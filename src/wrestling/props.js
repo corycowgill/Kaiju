@@ -27,6 +27,8 @@
 // OWNER: spots.
 import * as THREE from 'three';
 import { EV } from './events.js';
+import { buildingKey } from '../online/protocol.js';
+import { originalMatrix } from '../online/buildings.js';
 
 /** Tuning (exported for the AI and the sims). */
 export const PROP_TUNE = {
@@ -134,7 +136,7 @@ export function createProps(ctx, W, hooks) {
     P.slots.length = 0; P.m0.length = 0;
     const add = (im, idx) => {
       if (!im || idx < 0) return;
-      const m = new THREE.Matrix4(); im.getMatrixAt(idx, m); P.slots.push(im, idx); P.m0.push(m);
+      const m = new THREE.Matrix4(); originalMatrix(b, im, idx, m); P.slots.push(im, idx); P.m0.push(m);
       // The city's instanced meshes are culled by their own tile's sphere: carried off its tile, this one must still draw
       if (im.frustumCulled) { im.frustumCulled = false; uncull.set(im, (uncull.get(im) || 0) + 1); }
     };
@@ -144,10 +146,11 @@ export function createProps(ctx, W, hooks) {
   }
   /** Pose every slot: C is the building's frame (its base centre) in the world. */
   function place(P, C) {
+    P.netMatrix ||= new THREE.Matrix4(); P.netMatrix.copy(C);
     if (P.chunk) { P.chunk.set(C); return; }
     _o.makeTranslation(-P.ox, 0, -P.oz);
     _r.multiplyMatrices(C, _o);
-    if (P.obj) { P.obj.matrix.multiplyMatrices(_r, P.objM); P.obj.matrixWorldNeedsUpdate = true; }
+    if (P.obj) { if(!P.obj.parent)ctx.scene.add(P.obj); P.obj.matrix.multiplyMatrices(_r, P.objM); P.obj.matrixWorldNeedsUpdate = true; }
     for (let i = 0, k = 0; i < P.slots.length; i += 2, k++) {
       const im = P.slots[i];
       _m.multiplyMatrices(_r, P.m0[k]);
@@ -265,7 +268,7 @@ export function createProps(ctx, W, hooks) {
     P.phase = 'windup'; P.t = 0; P.smash = true;
     P.tx = foe.pos.x; P.tz = foe.pos.z;
     f.yaw = Math.atan2(P.tx - f.pos.x, P.tz - f.pos.z);
-    const wu = T.smashWindup * Math.min(1.3, P.k) + (f.isPlayer ? 0 : (W.match && W.match.state.defense === 0 ? T.rivalEasy : 0));
+    const wu = T.smashWindup * Math.min(1.3, P.k) + ((f.isPlayer || W.online) ? 0 : (W.match && W.match.state.defense === 0 ? T.rivalEasy : 0));
     P.wu = wu;
     W.anims.play(f, 'throw', { fade: 0.08, timeScale: 1, duration: wu / 0.4, commit: wu / 0.4 });
     const e = bus.ev(EV.POWER_TELEGRAPH);
@@ -314,7 +317,7 @@ export function createProps(ctx, W, hooks) {
     P.tx = foe.pos.x; P.tz = foe.pos.z;
     f.yaw = Math.atan2(P.tx - f.pos.x, P.tz - f.pos.z);
     // (a title match against the rival: a little longer to read it coming; a defense goes back to normal)
-    const wu = T.windup * P.k + (f.isPlayer ? 0 : (W.match && W.match.state.defense === 0 ? T.rivalEasy : 0));
+    const wu = T.windup * P.k + ((f.isPlayer || W.online) ? 0 : (W.match && W.match.state.defense === 0 ? T.rivalEasy : 0));
     P.wu = wu;
     W.anims.play(f, 'throw', { fade: 0.08, timeScale: 1, duration: wu / 0.4, commit: wu / 0.4 });
     const r = foe.radius + Math.max(P.b.w, P.b.d) * 0.5;
@@ -470,6 +473,25 @@ export function createProps(ctx, W, hooks) {
 
   return {
     TUNE: T,
+    networkState() {
+      return Object.entries(props).filter(([,p])=>p.on).map(([who,p])=>({who,b:buildingKey(p.chunk?.b||p.b),phase:p.phase,t:p.t,matrix:p.netMatrix?.toArray(),chunk:!!p.chunk,name:p.name,h:p.h,smash:p.smash,x:p.x,y:p.y,z:p.z,tx:p.tx,tz:p.tz,vx:p.vx,vz:p.vz,eta:p.eta}));
+    },
+    applyNetworkState(values, find) {
+      const present=new Set();
+      for(const value of values||[]){
+        present.add(value.who);const P=props[value.who],f=W[value.who];if(!P||!f)continue;
+        if(P._remoteKey!==value.b||!P.on){
+          if(P.on)hide(P);const b=find(value.b);if(!b)continue;
+          Object.assign(P,{on:true,f,b,ox:b.x,oz:b.z,h:value.h,chunk:null,name:value.name,_remoteKey:value.b});
+          if(!value.chunk){if(b.isProp){P.slots.push(b.im,b.idx);P.m0.push(b.m0.clone());b.alive=false;}else{capture(P,b);if(b.customMesh){P.obj=b.customMesh;P.obj.updateMatrix();P.objM.copy(P.obj.matrix);P.obj.matrixAutoUpdate=false;ctx.scene.add(P.obj);}}}
+        }
+        Object.assign(P,{phase:value.phase,t:value.t,smash:value.smash,x:value.x,y:value.y,z:value.z,tx:value.tx,tz:value.tz,vx:value.vx,vz:value.vz,eta:value.eta});
+        P._remoteChunk=value.chunk;
+        if(!value.chunk&&value.matrix)place(P,_c.fromArray(value.matrix));
+      }
+      for(const [who,P]of Object.entries(props))if(P.on&&!present.has(who)){hide(P);P.on=false;}
+    },
+
     /** Before the fighters read their intents: rip / throw / keep the carrier's hands busy. True when it took f's intent. */
     pre(f, dt, girderNear) {
       if (cd[f.id] > 0) cd[f.id] -= dt;
@@ -520,7 +542,7 @@ export function createProps(ctx, W, hooks) {
       if (!P || !P.on || P.phase === 'fly') return null;
       carryRes.phase = P.phase; carryRes.t = P.t;
       // smash: the attack button would bring it down over the foe's head now; chunk: a torn piece; name: the landmark's
-      carryRes.smash = P.phase === 'windup' ? P.smash : smashable(P); carryRes.chunk = !!P.chunk; carryRes.name = P.name;
+      carryRes.smash = P.phase === 'windup' ? P.smash : smashable(P); carryRes.chunk = !!P.chunk || !!P._remoteChunk; carryRes.name = P.name;
       return carryRes;
     },
     /** A building in the air thrown by `by`'s foe at `by`... any building in flight: { x, y, z, vx, vz, tx, tz, eta (s left), by, r } or null. */

@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 // Read-only presentation of authoritative state. Never runs damage or match rules.
 import { createFighter } from '../wrestling/fighter.js';
 import { createAnims, ANIMS } from '../wrestling/anims.js';
@@ -5,7 +6,64 @@ import { createBus, EV } from '../wrestling/events.js';
 import { createSfx } from '../wrestling/sfx.js';
 import { createVfx } from '../wrestling/vfx.js';
 import { createArena } from '../levels/chicago_arena.js';
-export function createOnlinePresentation(ctx, client, { onResult, i18n }) {
+import { createInput } from '../wrestling/input.js';
+import { createHud } from '../wrestling/hud.js';
+import { createFightCam } from '../wrestling/fightCam.js';
+import { createGrapple } from '../wrestling/grapple.js';
+import { createSpots } from '../wrestling/spots.js';
+import { createCommentary } from '../wrestling/commentary.js';
+import { createWorldSync } from './world.js';
+import { sendOnlineInput } from './input.js';
+const matrices = [new THREE.Matrix4(), new THREE.Matrix4()],
+  positions = [new THREE.Vector3(), new THREE.Vector3()],
+  rotations = [new THREE.Quaternion(), new THREE.Quaternion()],
+  scales = [new THREE.Vector3(), new THREE.Vector3()];
+function mixMatrix(from, to, t) {
+  if (!from || !to) return to;
+  for (let i = 0; i < 2; i++)
+    matrices[i].fromArray(i ? to : from).decompose(positions[i], rotations[i], scales[i]);
+  return matrices[0]
+    .compose(
+      positions[0].lerp(positions[1], t),
+      rotations[0].slerp(rotations[1], t),
+      scales[0].lerp(scales[1], t),
+    )
+    .toArray();
+}
+function mixSpots(from, to, t) {
+  if (!to) return {};
+  const piece = (a, b) => (a && b ? { ...b, matrix: mixMatrix(a.matrix, b.matrix, t) } : b);
+  return {
+    ...to,
+    props: (to.props || []).map((p) => ({
+      ...p,
+      matrix: mixMatrix(
+        from?.props?.find((q) => q.who === p.who && q.b === p.b)?.matrix,
+        p.matrix,
+        t,
+      ),
+    })),
+    carve: to.carve
+      ? {
+          ...to.carve,
+          chunks: to.carve.chunks.map((c) => ({
+            ...c,
+            piece: piece(from?.carve?.chunks.find((a) => a.id === c.id)?.piece, c.piece),
+          })),
+          wounds: to.carve.wounds.map((w) => {
+            const a = from?.carve?.wounds.find((a) => a.key === w.key && a.tears === w.tears);
+            return {
+              ...w,
+              stump: piece(a?.stump, w.stump),
+              upper: piece(a?.upper, w.upper),
+              rest: piece(a?.rest, w.rest),
+            };
+          }),
+        }
+      : undefined,
+  };
+}
+export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, inputEnabled }) {
   const bus = createBus(),
     W = {
       bus,
@@ -13,7 +71,18 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n }) {
       running: false,
       player: null,
       rival: null,
-      match: { state: {} },
+      online: client,
+      match: {
+        state: {
+          phase: 'idle',
+          fall: 0,
+          playerFalls: 0,
+          rivalFalls: 0,
+          bestOf: 3,
+          time: 0,
+          defense: 0,
+        },
+      },
       grapple: { hold: {}, pin: {}, fin: {} },
       input: { ui: {} },
       hitStop: () => {},
@@ -23,11 +92,10 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n }) {
     lastEvent = 0,
     lastTick = -1,
     reported = false;
-  const hud = document.createElement('section');
-  hud.id = 'online-match-hud';
-  hud.innerHTML = `<div class="on-fighter" data-seat="0"><b></b><label>Health<meter min="0" max="1" value="1"></meter></label><label>Stamina<meter min="0" max="100" value="100"></meter></label><label>Momentum<meter min="0" max="100" value="0"></meter></label><span></span></div><div class="on-clock"><b></b><small></small><p role="status"></p></div><div class="on-fighter" data-seat="1"><b></b><label>Health<meter min="0" max="1" value="1"></meter></label><label>Stamina<meter min="0" max="100" value="100"></meter></label><label>Momentum<meter min="0" max="100" value="0"></meter></label><span></span></div>`;
-  const rows = [...hud.querySelectorAll('.on-fighter')],
-    clock = hud.querySelector('.on-clock');
+  let sync;
+  const status = document.createElement('p');
+  status.id = 'online-match-status';
+  status.setAttribute('role', 'status');
   const mapId = (id) =>
     client.seat === 1 ? (id === 'player' ? 'rival' : id === 'rival' ? 'player' : id) : id;
   const receive = ({ detail: s }) => {
@@ -41,7 +109,11 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n }) {
     return d;
   };
   const render = (dt) => {
-    if (!queue.length) return;
+    sendOnlineInput(ctx, W, client, dt, inputEnabled());
+    if (!queue.length) {
+      status.textContent = i18n.t('Loading fighters…');
+      return;
+    }
     // Both bodies use the same clock; holds and throws must stay paired.
     const target = performance.now() - 75;
     while (queue.length > 2 && queue[1].at <= target) queue.shift();
@@ -83,6 +155,25 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n }) {
       f.held = v.held;
       f.lie = v.lie;
       f.cd = { ...v.cd };
+      if (i === 0) Object.assign(ctx.player.cooldowns, v.cd);
+      f.move = v.move;
+      f.stateDur = v.stateDur;
+      f.maxStamina = v.maxStamina || 100;
+      f.vel.fromArray(v.vel || [0, 0, 0]);
+      for (const key of [
+        'lieByClip',
+        'comeback',
+        'comebackPhase',
+        'finished',
+        'falling',
+        'invuln',
+        'invulnT',
+        'tired',
+        'blockT',
+        'targetable',
+        'solid',
+      ])
+        if (v[key] !== undefined) f[key] = v[key];
       if (v.anim !== f._netAnim || v.stateT < (f._netT || 0) - 0.05) {
         if (v.anim && ANIMS[v.anim]) W.anims.play(f, v.anim);
         else W.anims.stop(f);
@@ -91,40 +182,29 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n }) {
       f._netT = v.stateT;
       f.root.visible = true;
       f.glb.mixer.update(dt * (s.timeScale ?? 1));
-      const row = rows[i];
-      row.querySelector('b').textContent = f.name;
-      const bars = row.querySelectorAll('meter');
-      bars[0].value = v.hp / Math.max(1, v.maxHp);
-      bars[1].value = v.stamina;
-      bars[2].value = v.momentum;
-      row.querySelector('span').textContent =
-        i18n.t('Falls') + ': ' + (i ? m.rivalFalls : m.playerFalls);
     }
+    W.player._syncGate();
+    const mixed = mixSpots(a.state.spots, s.spots, t);
+    const spotState = {
+      ...mixed,
+      props: (mixed.props || []).map(fields),
+      weapons: (mixed.weapons || []).map((v) => ({ ...v, owner: mapId(v.owner) })),
+    };
+    W.spots.applyNetworkState(spotState, sync.lookup);
+    sync.apply(s.world);
+    W.spots.applyNetworkState(spotState, sync.lookup);
     W.anims.update(dt * (s.timeScale ?? 1), dt);
     W.vfx.update(dt * (s.timeScale ?? 1), dt);
     W.sfx.update(dt, dt);
     W.arena.update(dt, dt);
-    const elapsed = Math.floor(m.time || 0);
-    clock.querySelector('b').textContent =
-      `${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, '0')}`;
-    clock.querySelector('small').textContent =
-      i18n.t(client.room?.mode === 'vs' ? 'VS' : 'Wrestling') + ' · ' + client.ping + ' ms';
+    W.spots.updateReplica(dt);
+    W.cam.update(dt, dt);
+    W.hud.update(dt, dt);
+    W.booth.update(dt, dt);
     const stale = performance.now() - client.receivedAt > 1500,
-      waiting = !client.connected || stale;
-    const own = client.seat === 0 ? 'player' : 'rival';
-    clock.querySelector('p').textContent = s.result
-      ? i18n.t('Match complete.')
-      : waiting
-        ? i18n.t('Connection lost. Reconnecting…')
-        : s.pin.active
-          ? (s.pin.target === own ? i18n.t('Mash to escape!') : i18n.t('Pin count')) +
-            ' ' +
-            s.pin.count
-          : s.hold.active && s.hold.target === own
-            ? i18n.t('Mash to escape!')
-            : m.phase === 'between'
-              ? i18n.t('Next fall…')
-              : i18n.t('Arena match');
+      own = client.seat === 0 ? 'player' : 'rival';
+    status.textContent =
+      !s.result && (!client.connected || stale) ? i18n.t('Connection lost. Reconnecting…') : '';
     if (s.tick !== lastTick) {
       lastTick = s.tick;
       for (const event of s.events) {
@@ -159,18 +239,34 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n }) {
       W.vfx = createVfx(ctx, W);
       W.sfx = createSfx(ctx, W);
       W.arena = createArena(ctx, W);
+      W.grapple = createGrapple(ctx, W);
+      W.input = createInput(ctx, W);
+      W.cam = createFightCam(ctx, W);
+      W.hud = createHud(ctx, W);
+      W.spots = createSpots(ctx, W);
+      W.booth = createCommentary(ctx, W);
+      sync = createWorldSync(ctx, hooks, { replica: true });
+      W.grapple.start();
+      W.input.start();
+      W.cam.start();
+      W.hud.start();
+      W.spots.start({ replica: true });
+      W.booth.start();
       W.anims.start();
       W.vfx.start();
       W.sfx.start();
       W.arena.start();
       W.running = true;
-      document.body.append(hud);
+      document.body.append(status);
       client.addEventListener('snapshot', receive);
       if (client.snapshot) receive({ detail: client.snapshot });
     },
     update: render,
     updateIdle: render,
-    onGameOver() {},
+    onGameOver(won) {
+      W.hud.onGameOver(won);
+      document.getElementById('wr-defend-btn')?.setAttribute('hidden', '');
+    },
     onBuildingDestroyed() {},
     gameOverText() {
       return { keepPose: true };
@@ -178,12 +274,25 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n }) {
     dispose() {
       client.removeEventListener('snapshot', receive);
       W.running = false;
-      for (const module of [W.anims, W.vfx, W.sfx, W.arena]) module?.dispose();
+      for (const module of [
+        W.input,
+        W.cam,
+        W.hud,
+        W.booth,
+        W.spots,
+        W.grapple,
+        W.anims,
+        W.vfx,
+        W.sfx,
+        W.arena,
+      ])
+        module?.dispose();
       ctx.setRivalBody(null);
       W.player?.dispose();
       W.rival?.dispose();
       W.rival?.root.removeFromParent();
-      hud.remove();
+      sync?.dispose();
+      status.remove();
       bus.clear();
     },
   };

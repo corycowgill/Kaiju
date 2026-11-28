@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.28.0', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.0', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -40,7 +40,7 @@ import { bindWater, wadeSpeedMult, wadeSink, updateWading, footfall as waterFoot
 import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady } from './vfx.js';
 import { createLocalMatch } from './localMultiplayer.js';
 import { createOnlineUI } from './online/ui.js';
-import { createOnlineInput } from './online/input.js';
+import { createOnlineHost } from './online/host.js';
 import { createOnlinePresentation } from './online/presentation.js';
 import { frameLocalPlayers, constrainLocalPosition } from './localCamera.js';
 import { createWrestling } from './wrestling/index.js';
@@ -68,6 +68,7 @@ i18n.bindStorage(playerStorage);
 installLocalizationDOM(i18n);
 let localMatch = null;
 let onlineSession = null;
+let _onlineInputBlocked = false;
 const localSeatPoint = new THREE.Vector3();
 window.__dbg && window.__dbg('DBG · all imports OK');
 
@@ -121,7 +122,7 @@ const _dataLevel = (lv) => !!(LEVELS[lv] && LEVELS[lv].data);
 function _runModeId(level) {
   const pick = document.getElementById('game-mode');
   const title = pick ? pick.value === 'title' : /[?&]mode=wrestling\b/.test(location.search);
-  return (title || (pick?.value === 'vs' && document.getElementById('match-players')?.value === 'local')) && LEVELS[level] && LEVELS[level].arena ? 'wrestling' : 'waves';
+  return (title || (pick?.value === 'vs' && (onlineSession || document.getElementById('match-players')?.value === 'local'))) && LEVELS[level] && LEVELS[level].arena ? 'wrestling' : 'waves';
 }
 const LEVEL_KEY = 'kaijuLevel';
 function _detectLevel() {
@@ -2582,10 +2583,10 @@ const onlineUI = createOnlineUI({ monsters: MONSTERS, profile: () => playerProfi
     if (state.kaiju) restartInPlace(true);
     onlineSession = client;
     const own = room.seats[client.seat], other = room.seats[1 - client.seat];
-    modePicker.value = room.mode; playersPicker.value = 'local'; _setLevel(room.city); _syncDeployment();
+    modePicker.value = room.mode; playersPicker.value = 'solo'; _setLevel(room.city); _syncDeployment();
     _cardEls[own.fighter].click(); rivalPicker.value = other.fighter;
-    localMatch = createOnlineInput(client, { touch: touchUI, paused: () => state.paused || state.gameOver });
-    document.body.classList.add('local-play', 'online-play');
+    localMatch = null;
+    document.body.classList.add('online-play');
     audio.init(); audio.resume();
     if (!await startGame(own.fighter)) { _hideRunHUD(); restartInPlace(); throw Error('Match load failed'); }
   },
@@ -2596,6 +2597,12 @@ onlineUI.client.addEventListener('error', ({detail}) => {
   if (onlineSession && ['This room is no longer available.', 'The reconnect window has ended.', 'Loading timed out. Create a new room.', 'Match interrupted. No result recorded.', 'Game versions differ. Reload both games.'].includes(detail)) {
     playerHistory.finish('interrupted');
     gameOver(false, {keepPose:true, title:'MATCH INTERRUPTED', subtitle:'Match interrupted. No result recorded.', waveLabel:'Falls', waveValue:'—'});
+  }
+});
+onlineUI.client.addEventListener('snapshot', ({detail:s}) => {
+  if (onlineSession?.seat === 0 && s.result && !state.gameOver) {
+    const won=s.result.winner==='player';playerHistory.finish(won?'won':'lost',{seconds:s.match.time,playerFalls:s.match.playerFalls,rivalFalls:s.match.rivalFalls});
+    gameOver(won,{keepPose:true,title:won?'YOU WIN':'OPPONENT WINS',subtitle:'Opponent disconnected. Match ended by forfeit.',waveLabel:'Falls',waveValue:`${s.match.playerFalls} – ${s.match.rivalFalls}`});
   }
 });
 document.getElementById('online-play-btn').addEventListener('click', () => onlineUI.open(modePicker.value, selectedLevel, state.monsterKey));
@@ -3463,7 +3470,7 @@ async function startGame(key) {
       document.getElementById('local-connection').textContent = '';
     }
     await _startGameInner(key);
-    if (modePicker.value !== 'title' && !localMatch) beginPlayerHistory();
+    if (modePicker.value !== 'title' && !localMatch && !onlineSession) beginPlayerHistory();
     return true;
   } catch (e) {
     reportLoadError('startGame', key, e);
@@ -3800,7 +3807,7 @@ async function _startGameInner(key) {
   scene.add(sun.target);
   scene.add(k.root);
   state.kaiju = k;
-  if (gameMode === 'vs' && !localMatch) await startDuel(key, loadingStatus);
+  if (gameMode === 'vs' && !localMatch && !onlineSession) await startDuel(key, loadingStatus);
   // _startingGame reset is handled by the outer try/finally in startGame().
 
   document.getElementById('menu').classList.add('hidden');
@@ -3834,7 +3841,7 @@ async function _startGameInner(key) {
   // falls back to a procedural ambient drone if no asset is present.
   audio.startMusic();
 
-  achievements.beginRun({ mode: localMatch ? null : gameMode === 'title' ? 'wrestling' : gameMode === 'havoc' ? 'havoc' : null,
+  achievements.beginRun({ mode: (localMatch || onlineSession) ? null : gameMode === 'title' ? 'wrestling' : gameMode === 'havoc' ? 'havoc' : null,
     monster: key, level: world.level || selectedLevel });
   if (gameMode === 'lone') {
     const role = document.getElementById('lone-role').value;
@@ -4656,6 +4663,7 @@ function gameOver(victory, text) {
   achievements.flush();
   if (achievements.mode === 'havoc') achievements.endRun();
   state.gameOver = true;
+  if (onlineSession?.seat === 0) _wr?.finish?.(victory);
   wrestling?.reset();
   text = text || _mode.gameOverText(victory) || null;
   // Play death or dance animation on GLB model
@@ -4730,12 +4738,12 @@ function gameOver(victory, text) {
   else goEl.classList.remove('victory');
   audio.gameOver();
   audio.stopMusic();
-  const isNewHigh = !duel && !localMatch && trySetHighScore(state.score);
+  const isNewHigh = !duel && !localMatch && !onlineSession && trySetHighScore(state.score);
   const newHighEl = document.getElementById('newHighScore');
   if (newHighEl) newHighEl.style.display = isNewHigh ? 'block' : 'none';
   const highScore = document.getElementById('goHighScore');
   highScore.textContent = getHighScore().toLocaleString();
-  highScore.closest('.stats-row').hidden = !!duel || !!localMatch;
+  highScore.closest('.stats-row').hidden = !!duel || !!localMatch || !!onlineSession;
   document.getElementById('finalScore').textContent = state.score.toLocaleString();
   document.getElementById('finalWaveLabel').textContent = duel ? 'Duel Result' : (text && text.waveLabel) || 'Waves Survived';
   document.getElementById('finalWave').textContent = duel ? (victory ? 'Won' : 'Lost') : text && text.waveValue !== undefined ? text.waveValue : state.wave;
@@ -5048,6 +5056,7 @@ function beginAtomicBreath(cfg) {
 }
 
 function fireBeam() {
+  if (onlineSession?.seat === 1) return onlineSession.queuePower('beam');
   if (!challengePowerAllowed('beam')) return;
   if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   const cfg = state.monsterCfg.beam;
@@ -5222,6 +5231,7 @@ function fireBeam() {
 }
 
 function fireRoar() {
+  if (onlineSession?.seat === 1) return onlineSession.queuePower('roar');
   if (!challengePowerAllowed('roar')) return;
   if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   const cfg = state.monsterCfg.roar;
@@ -5294,6 +5304,7 @@ function fireRoar() {
 }
 
 function fireCharge() {
+  if (onlineSession?.seat === 1) return onlineSession.queuePower('charge');
   if (!challengePowerAllowed('charge')) return;
   if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   const cfg = state.monsterCfg.charge;
@@ -5389,6 +5400,7 @@ function fireCharge() {
 }
 
 function fireStomp() {
+  if (onlineSession?.seat === 1) return onlineSession.queuePower('stomp');
   if (!challengePowerAllowed('stomp')) return;
   if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   if (state.rage < 15 || state.cooldowns.stomp > 0) return;
@@ -5411,6 +5423,7 @@ function fireStomp() {
 }
 
 function fireUltimate() {
+  if (onlineSession?.seat === 1) return onlineSession.queuePower('ult');
   if (!challengePowerAllowed('ult')) return;
   if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   if (state.rage < 100 || state.cooldowns.ult > 0) return;
@@ -5542,6 +5555,7 @@ function fireUltimate() {
 }
 
 function fireMelee() {
+  if (onlineSession?.seat === 1) return;
   if (lone) { lone.shoot(); return; }
   if (wrestling) { wrestling.punch(state.yaw); return; }
   if (state.cooldowns.melee > 0) return;
@@ -5686,6 +5700,7 @@ function updatePlayer(dt) {
     mx += padInput.moveX;
     mz += padInput.moveZ;
   }
+  if (_onlineInputBlocked) { mx = mz = 0; }
   // This frame's raw input for modes with their own actions (ctx.input)
   {
     const l = Math.hypot(mx, mz), s = l > 1 ? 1 / l : 1;
@@ -5694,6 +5709,7 @@ function updatePlayer(dt) {
     _in.attack = !!(state.mouseDown || touchInput.attackHeld || padInput.attack);
   }
 
+  if (onlineSession?.seat === 1) { if (padInput.pressed.pause) togglePause(); return; }
   // Movement basis: the facing, unless a mode's camera supplies its own
   const basis = C.moveYaw !== null ? C.moveYaw : state.yaw;
   const sy = Math.sin(basis), cy = Math.cos(basis);
@@ -5712,7 +5728,7 @@ function updatePlayer(dt) {
 
   // ext: an outside system (a grapple, a knockdown, a cinematic) owns the
   // root for now, so nothing below moves, turns or poses it from input
-  const ext = C.external;
+  const ext = C.external || _onlineInputBlocked;
   if (ext) {
     state.vel.x = 0; state.vel.z = 0;
   } else {
@@ -6089,14 +6105,14 @@ function updatePlayer(dt) {
   }
 
   // Trigger powers (each group only while the control gate leaves it to the input)
-  if (!ext && C.powers) {
+  if (!ext && C.powers && !_onlineInputBlocked) {
     if (keys.Digit1 || padInput.pressed.beam) fireBeam();
     if (keys.Digit2 || padInput.pressed.roar) fireRoar();
     if (keys.Digit3 || padInput.pressed.charge) fireCharge();
     if (C.ult && (keys.KeyQ || padInput.pressed.ult)) fireUltimate();
     if (keys.Space  || padInput.pressed.stomp) fireStomp();
   }
-  if (!ext && C.melee && (state.mouseDown || touchInput.attackHeld || padInput.attack)) fireMelee();
+  if (!ext && C.melee && !_onlineInputBlocked && (state.mouseDown || touchInput.attackHeld || padInput.attack)) fireMelee();
   if (padInput.pressed.pause) togglePause();
 }
 
@@ -6306,7 +6322,7 @@ function _disposeDebris(d) {
   });
 }
 
-function updateWorld(dt, dtReal = dt) {
+function updateWorldEffects(dt) {
   world._fxSpawned = 0;
   world._dbSpawned = 0;
   // Shared instanced sparks/shrapnel/embers (one draw for all of them).
@@ -6369,6 +6385,10 @@ function updateWorld(dt, dtReal = dt) {
   }
 
 
+  flushBodiesIM(world.bodiesIM);
+}
+function updateWorld(dt, dtReal = dt) {
+  updateWorldEffects(dt);
   // Enemies
   const kpos = state.kaiju ? state.kaiju.root.position : new THREE.Vector3();
   for (let i = world.enemies.length - 1; i >= 0; i--) {
@@ -7235,6 +7255,7 @@ function _rivalWorldTick(dt) {
   _dmgSrc = null;
 }
 function _pickRivalKey(playerKey) {
+  if (onlineSession) return onlineSession.room.seats[1-onlineSession.seat].fighter;
   if (localMatch) return rivalKey(playerKey);
   if (tourRun && tourRun.fighter === playerKey) return tourRun.rival;
   const others = Object.keys(MONSTERS).filter((k) => k !== playerKey);
@@ -7245,7 +7266,7 @@ function _pickRivalKey(playerKey) {
  *  let go of the old one's root; resolves to the new { key, cfg, glb }. */
 async function loadRival(key) {
   if (_rivalCache && _rivalCache.key === key) return _rivalCache;
-  if (!MONSTERS[key] || (!localMatch && key === state.monsterKey)) throw new Error(`loadRival: '${key}' is not a possible rival`);
+  if (!MONSTERS[key] || (!localMatch && !onlineSession && key === state.monsterKey)) throw new Error(`loadRival: '${key}' is not a possible rival`);
   // The title defense's next challenger, loaded behind the loading screen like a START: the
   // model, its textures and programs, its baked match clips and the booth lines for the new
   // pair (nothing of it is fetched, decoded or linked once the next match is on)
@@ -7465,7 +7486,7 @@ const ctx = {
   get local() { return localMatch; },
   playerStorage,
   achievements: { wrestling(event, payload) {
-    achievements.wrestling(event, payload);
+    if (!onlineSession) achievements.wrestling(event, payload);
     if (event === 'match:start') beginPlayerHistory();
     else if (event === 'match:won' || event === 'match:lost') playerHistory.finish(event === 'match:won' ? 'won' : 'lost', {
       seconds: payload.time, score: state.score, wave: state.wave,
@@ -7525,23 +7546,23 @@ const ctx = {
   // raw input (edges last one frame; see _setKey / readGamepad)
   input: {
     keys,
-    held(code) { return !!keys[code]; },
-    pressed(code) { return !!_keyHit[code]; },
+    held(code) { return !_onlineInputBlocked && !!keys[code]; },
+    pressed(code) { return !_onlineInputBlocked && !!_keyHit[code]; },
     released(code) { return !!_keyUp[code]; },
-    get moveX() { return _in.moveX; },
-    get moveZ() { return _in.moveZ; },
+    get moveX() { return _onlineInputBlocked ? 0 : _in.moveX; },
+    get moveZ() { return _onlineInputBlocked ? 0 : _in.moveZ; },
     get sprint() { return _in.sprint; },
-    get attack() { return _in.attack; },
+    get attack() { return !_onlineInputBlocked && _in.attack; },
     get wheel() { return _in.wheel; },
     get lookX() { return padInput.lookX; },
     get lookY() { return padInput.lookY; },
     get pointerLocked() { return document.pointerLockElement === renderer.domElement; },
     pad: {
       get connected() { return padInput.connected; },
-      down(i) { return !!padInput.down[i]; },
-      pressed(i) { return !!padInput.hit[i]; },
+      down(i) { return !_onlineInputBlocked && !!padInput.down[i]; },
+      pressed(i) { return !_onlineInputBlocked && !!padInput.hit[i]; },
       axis(i) { return padInput.axes[i] || 0; },
-      get lt() { return padInput.lt; },
+      get lt() { return _onlineInputBlocked ? 0 : padInput.lt; },
       get rt() { return padInput.rt; },
       /** Take button i off its classic job (0 A melee, 1 B roar, 2 X beam, 3 Y charge, 5 RB stomp, 6 LT sprint, 7 RT ult, 8 Back pause) or give it back. */
       reserve(i, on = true) { if (on) _padReserved.add(i); else _padReserved.delete(i); },
@@ -7576,8 +7597,8 @@ const ctx = {
 };
 
 function beginPlayerHistory() {
-  playerHistory.begin({ mode: onlineSession ? localMatch.versus ? 'online-vs' : 'online-title' : localMatch ? localMatch.versus ? 'local-vs' : 'local-title' : challengeRun ? 'challenge' : tourRun ? 'tour' : modePicker.value,
-    fighter: state.monsterKey, opponent: localMatch ? _rivalCache?.key || '' : '', city: world.level || selectedLevel,
+  playerHistory.begin({ mode: onlineSession ? onlineSession.room.mode === 'vs' ? 'online-vs' : 'online-title' : localMatch ? localMatch.versus ? 'local-vs' : 'local-title' : challengeRun ? 'challenge' : tourRun ? 'tour' : modePicker.value,
+    fighter: state.monsterKey, opponent: (localMatch || onlineSession) ? _rivalCache?.key || '' : '', city: world.level || selectedLevel,
     mission: challengeRun?.mission.name || tourRun?.name || '' });
 }
 
@@ -7649,14 +7670,16 @@ const MODES = {
   wrestling: {
     id: 'wrestling', needsRival: true, ownsKO: true,
     start() {
-      if (onlineSession) {
-        _wr = createOnlinePresentation(ctx, onlineSession, { i18n, onResult(result) {
+      const hooks = { ambient: () => ({cars:[...state.cars],civilians:[...state.civilians]}), makeAmbient: type => (type==='cars'?spawnCars:spawnCivilians)(scene,1,380)[0], disposeEnemy: e => disposeInstance(e.root), collapse: collapseBuilding, enemy: (type,x,z) => _RUN_IN[type] ? new _RUN_IN[type](x,z) : null, artillery: () => state.artyShells, timeScale: () => _lastDt > 0 ? state.slowMoUntil > performance.now() ? state.slowMoScale : 1 : 0 };
+      if (onlineSession?.seat === 1) {
+        _wr = createOnlinePresentation(ctx, onlineSession, { i18n, hooks, inputEnabled: () => !state.paused && !state.gameOver, onResult(result) {
           playerHistory.finish(result.won ? 'won' : 'lost', { seconds: result.match.time, playerFalls: result.match.playerFalls, rivalFalls: result.match.rivalFalls });
           gameOver(result.won, { keepPose: true, title: result.won ? 'YOU WIN' : 'OPPONENT WINS', subtitle: result.reason === 'disconnect' ? result.won ? 'Opponent disconnected. Match ended by forfeit.' : 'Connection lost. Match ended by forfeit.' : 'ONLINE MATCH COMPLETE', waveLabel: 'Falls', waveValue: `${result.match.playerFalls} – ${result.match.rivalFalls}` });
         } });
-        document.getElementById('goRetryBtn').textContent = 'REQUEST REMATCH';
         beginPlayerHistory();
-      } else _wr = createWrestling(ctx);
+      } else if (onlineSession) _wr = createOnlineHost(createWrestling(ctx, {online:onlineSession}),ctx,onlineSession,hooks);
+      else _wr = createWrestling(ctx);
+      document.getElementById('goRetryBtn').textContent = onlineSession ? 'REQUEST REMATCH' : 'PLAY AGAIN';
       _wr.start({ rival: _rivalCache });
     },
     update(dt, dtReal) { if (_wr) _wr.update(dt, dtReal); },
@@ -7768,14 +7791,21 @@ function tick(now) {
     readGamepad();if(padInput.pressed.pause&&!trophyUI.isOpen&&!tourUI.isOpen&&!challengeUI.isOpen&&!profileUI.isOpen)togglePause(false);
   }
   const loadingUp = _loadingScreenEl && _loadingScreenEl.classList.contains('visible') && !_settling; // (_settleGpu: the first frames play under it)
-  if (!state.paused && !state.gameOver && !loadingUp) {
+  const onlineHost = onlineSession?.seat === 0 && state.kaiju && !loadingUp && onlineSession.room?.phase === 'playing' && !state.gameOver;
+  if (onlineHost) {
+    const paused = state.paused; _onlineInputBlocked = paused;
+    state.paused = false; playerHistory.advance(dtRaw,state.score,state.wave); state.elapsedTime += dtRaw; world.time += dt; skyMat.uniforms.time.value = world.time;
+    updatePlayer(dt); if(!state.gameOver) updateWorld(dt,dtReal);
+    state.paused = (paused || state.paused) && !state.gameOver; _onlineInputBlocked = false;
+    updateCamera(Math.min(.1,dtRaw)); updateHUD();
+  } else if (!state.paused && !state.gameOver && !loadingUp) {
     if (state.kaiju && !_startingGame) { achievements.advance(dtRaw, state.score); playerHistory.advance(dtRaw, state.score, state.wave); }
     state.elapsedTime += dtRaw;
     world.time += dt;
     skyMat.uniforms.time.value = world.time;
     if (state.kaiju) {
       if (lone) updateLoneSoldier(dt);
-      else if (onlineSession) { _mode.update(dt, dtReal); }
+      else if (onlineSession) { if(onlineSession.seat===1) {updatePlayer(dt); _mode.update(dt,dtReal);updateWorldEffects(dt);} else _mode.updateIdle(dtReal); }
       else { updatePlayer(dt); if (!state.paused && !state.gameOver) updateWorld(dt, dtReal); }
       if (!_startingGame && !state.paused && !state.gameOver) challengeMode?.update(Math.max(0, dtRaw));
       _dynResTick(dtRaw);

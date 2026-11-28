@@ -6,8 +6,8 @@ export function createOnlineUI({ monsters, profile, onLoad, onLeave, i18n }) {
   dialog.id = 'online-lobby';
   dialog.className = 'on-dialog';
   dialog.innerHTML = `<form method="dialog" class="on-head"><div><small>ONLINE MULTIPLAYER</small><h2>FIGHT TOGETHER. COMPETE ONLINE.</h2></div><button aria-label="Close">×</button></form>
-  <div class="on-scroll"><p>Private arena matches. Wrestling is best of three falls. VS is a one-fall brawl.</p><p class="on-muted">Online fights stay inside the arena. City destruction and carried buildings are available in solo and local play.</p>
-  <form id="on-connect"><label>Multiplayer server<input id="on-server" type="url" placeholder="https://your-server.onrender.com" required autocomplete="url"></label>
+  <div class="on-scroll"><p>Private city matches. Wrestling is best of three falls. VS is a one-fall brawl.</p><p class="on-muted">The original cities, controls and wrestling moves, against a human opponent. Keep the room host’s game open during play.</p>
+  <form id="on-connect"><details class="on-settings"><summary>Connection settings</summary><label>Multiplayer server<input id="on-server" type="url" placeholder="https://your-server.onrender.com" required autocomplete="url"></label></details>
   <div class="on-grid"><label>Fighter<select id="on-fighter" translate="no"></select></label><label>Mode<select id="on-mode"><option value="title">Wrestling</option><option value="vs">VS</option></select></label><label>City<select id="on-city"></select></label></div>
   <label>Room code<input id="on-code" maxlength="6" pattern="[A-Fa-f0-9]{6}" autocomplete="off" placeholder="ABC123" translate="no"></label><div class="on-actions"><button type="submit" value="create">CREATE ROOM</button><button type="submit" value="join">JOIN ROOM</button></div></form>
   <section id="on-room" hidden><h3><span>ROOM CODE</span> <b id="on-room-code" translate="no"></b></h3><p id="on-rules"></p><div id="on-seats"></div><div class="on-actions"><button id="on-invite">COPY INVITE LINK</button><button id="on-ready">READY</button><button id="on-leave">LEAVE ROOM</button></div></section>
@@ -47,6 +47,9 @@ export function createOnlineUI({ monsters, profile, onLoad, onLeave, i18n }) {
   const invite = new URLSearchParams(location.search);
   $('#on-server').value = invite.get('server') || address;
   $('#on-code').value = invite.get('room') || '';
+  $('#on-server').addEventListener('invalid', () => {
+    $('.on-settings').open = true;
+  });
   let joining = false,
     pendingAvailable = null,
     padPrev = {},
@@ -197,7 +200,7 @@ export function createOnlineUI({ monsters, profile, onLoad, onLeave, i18n }) {
       if (!pad || !dialog.open) return;
       const hit = (i) => pad.buttons[i]?.pressed && !padPrev[i];
       padCool = Math.max(0, padCool - dt);
-      const targets = [...dialog.querySelectorAll('button,input,select')].filter(
+      const targets = [...dialog.querySelectorAll('button,input,select,summary')].filter(
         (el) => el.getClientRects().length && !el.disabled,
       );
       const focused = document.activeElement,
@@ -228,7 +231,7 @@ export function createOnlineUI({ monsters, profile, onLoad, onLeave, i18n }) {
           padCool = 0.2;
         }
       }
-      if (hit(0) && focused?.tagName === 'BUTTON') focused.click();
+      if (hit(0) && ['BUTTON', 'SUMMARY'].includes(focused?.tagName)) focused.click();
       for (let i = 0; i < 17; i++) padPrev[i] = !!pad.buttons[i]?.pressed;
     },
     open(mode, city, fighter) {

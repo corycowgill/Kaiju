@@ -95,7 +95,7 @@ export function createSpots(ctx, W) {
   for (let i = 0; i < T.slots; i++) weapons.push({ id: i, kind: 'girder', state: 'off', x: 0, z: 0, yaw: 0, owner: null, hits: 0, dirty: true });
   const pick2 = { player: null, rival: null };  // pickup in progress: { w, t }
   const pickRec = { player: { w: null, t: 0 }, rival: { w: null, t: 0 } };
-  let spawnCd = 0, mesh = null;
+  let spawnCd = 0, mesh = null, networkReplica = false;
   // scratch results
   const spotRes = { id: '', name: '', x: 0, z: 0, dirX: 0, dirZ: 0, dist: 0 };
   const wRes = { id: 0, kind: '', x: 0, z: 0, dist: 0 };
@@ -442,6 +442,14 @@ export function createSpots(ctx, W) {
 
   const api = {
     TUNE: T,
+    networkState() { return {carve:carve?.networkState(),props:props.networkState(),weapons:weapons.map(w=>({id:w.id,kind:w.kind,state:w.state,x:w.x,z:w.z,hits:w.hits,owner:w.owner?.id||'',yaw:w.yaw,matrix:w.matrix?.toArray?.()})),throwables:(W.arena.info?.throwables?.items||[]).map(b=>b.alive!==false)}; },
+    applyNetworkState(state,find) {
+      if(!state)return;
+      carve?.applyNetworkState(state.carve,find);props.applyNetworkState(state.props,find);
+      for(const value of state.weapons||[]){const w=weapons.find(w=>w.id===value.id);if(w){Object.assign(w,{kind:value.kind,state:value.state,x:value.x,z:value.z,yaw:value.yaw,hits:value.hits,owner:W[value.owner]||null,dirty:true});}}
+      const items=W.arena.info?.throwables?.items||[];state.throwables?.forEach((alive,i)=>{if(items[i]){items[i].alive=alive;if(!alive){items[i].im.setMatrixAt(items[i].idx,_zero);items[i].im.instanceMatrix.needsUpdate=true;}}});drawWeapons();
+    },
+    updateReplica(dt) { drawWeapons(); carve?.updateMark(dt); },
     /** Torn buildings (carve.js), or null without a real scene: kind(b, limits), tear(b, f), wounds(). */
     carve,
     /** Thrown buildings (props.js): the nearest building f could rip up (gap from its body's edge <= maxGap) { x, z, h, dist } or null. */
@@ -519,7 +527,7 @@ export function createSpots(ctx, W) {
       zap.player = zap.rival = 0; zapDown.player = zapDown.rival = 0;
       pick2.player = pick2.rival = null; spawnCd = 0;
       placeInitial();
-      subscribe();
+      if(!networkReplica)subscribe();
       drawWeapons();
     },
     update(dt, dtReal) {
@@ -559,7 +567,7 @@ export function createSpots(ctx, W) {
       live = false;
       for (const off of offs) off();
       offs = [];
-      props.clear(); resetThrowables();
+      if(networkReplica)props.applyNetworkState([],()=>null);else props.clear(); resetThrowables();
       if (carve) carve.dispose();
       if (jets) jets.scale.y = 1;
       if (fountainB && fountainHp > 0) { fountainB.maxHp = fountainHp; fountainB.hp = Math.min(fountainB.hp, fountainHp); }

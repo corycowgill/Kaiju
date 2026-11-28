@@ -4,8 +4,14 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { WebSocketServer, WebSocket } from 'ws';
-import { createSimulation } from './simulation.js';
-import { PROTOCOL, CITIES, FIGHTERS, TICK_RATE } from '../src/online/protocol.js';
+
+import {
+  PROTOCOL,
+  CITIES,
+  FIGHTERS,
+  sanitizeInput,
+  validHostState,
+} from '../src/online/protocol.js';
 const token = () => randomBytes(24).toString('base64url');
 const cleanName = (v) =>
   Array.from(
@@ -43,7 +49,8 @@ export function createOnlineServer({
   let closing = false;
   const send = (ws, data) => {
     if (ws?.readyState === WebSocket.OPEN) {
-      if (ws.bufferedAmount > 256 * 1024) {
+      if(data.type==='snapshot'&&!data.state?.result&&ws.bufferedAmount>128*1024)return;
+      if (ws.bufferedAmount > 1024 * 1024) {
         ws.close(1013, 'Connection too slow');
         return;
       }
@@ -80,14 +87,26 @@ export function createOnlineServer({
     s.ws = null;
     s.lostAt = now();
     s.ready = false;
-    if (explicit && r.sim) r.sim.forfeit(seat);
-    if (r.phase === 'lobby' || (explicit && !r.sim)) r.seats[seat] = null;
+    if (explicit && r.game) forfeit(r, seat);
+    if (r.phase === 'lobby' || (explicit && !r.game)) r.seats[seat] = null;
     ws.roomCode = null;
     roomUpdate(r);
   }
+  function forfeit(r, seat) {
+    if (r.phase === 'over') return;
+    const state = r.game?.snapshot;
+    r.phase = 'over';
+    r.started = now();
+    roomUpdate(r);
+    if (state) {
+      state.result = { winner: seat === 0 ? 'rival' : 'player', reason: 'disconnect' };
+      state.tick++;
+      r.game.snapshot = state;
+      broadcast(r, { type: 'snapshot', matchId: r.matchId, state });
+    } else broadcast(r, { type: 'error', message: 'Match interrupted. No result recorded.' });
+  }
   function beginLoading(r) {
-    r.sim?.dispose();
-    r.sim = null;
+    r.game = null;
     r.phase = 'loading';
     r.started = now();
     r.matchId = token();
@@ -138,9 +157,15 @@ export function createOnlineServer({
   });
   const wss = new WebSocketServer({
     server,
-    maxPayload: 4096,
+    maxPayload: 1024 * 1024,
     path: '/online',
-    perMessageDeflate: false,
+    perMessageDeflate: {
+      threshold: 1024,
+      serverNoContextTakeover: true,
+      clientNoContextTakeover: true,
+      zlibDeflateOptions: { level: 1 },
+      concurrencyLimit: 2,
+    },
     verifyClient: ({ origin }, done) =>
       done(!allowedOrigins.length || allowedOrigins.includes(origin), 403, 'Origin not allowed'),
   });
@@ -153,6 +178,7 @@ export function createOnlineServer({
     ws.alive = true;
     ws.lastRate = now();
     ws.rate = 0;
+    ws.bytes = 0;
     ws.on('pong', () => {
       ws.alive = true;
     });
@@ -163,6 +189,15 @@ export function createOnlineServer({
         if (time - ws.lastRate >= 1000) {
           ws.lastRate = time;
           ws.rate = 0;
+          ws.bytes = 0;
+        }
+        ws.bytes += bytes.length;
+        if (
+          ((ws.seat !== 0 || !ws.roomCode) && bytes.length > 4096) ||
+          ws.bytes > 8 * 1024 * 1024
+        ) {
+          ws.close(1008, 'Message budget exceeded');
+          return;
         }
         if (++ws.rate > 100) {
           ws.close(1008, 'Too many messages');
@@ -221,7 +256,7 @@ export function createOnlineServer({
               seats: [null, null],
               created: time,
               started: time,
-              sim: null,
+              game: null,
             };
             rooms.set(id, r);
           } else {
@@ -259,21 +294,43 @@ export function createOnlineServer({
           if (m.matchId !== r.matchId || !['loading', 'playing', 'over'].includes(r.phase)) return;
           s.loaded = true;
           if (r.phase === 'loading' && r.seats.every((v) => v?.loaded && v.ws)) {
-            r.sim = createSimulation({
-              fighters: r.seats.map((v) => v.fighter),
-              mode: r.mode,
-              arena: arenas[r.city],
-            });
+            r.game = { snapshot: null, tick: -1 };
             r.phase = 'playing';
             r.started = time;
+            r.lastState = time;
             roomUpdate(r);
           }
-          if (r.sim) send(ws, { type: 'snapshot', matchId: r.matchId, state: r.sim.snapshot() });
+          if (r.game?.snapshot)
+            send(ws, { type: 'snapshot', matchId: r.matchId, state: r.game.snapshot });
         } else if (m.type === 'input') {
           if (r.phase !== 'playing' || !s.loaded || m.matchId !== r.matchId) return;
           if (!Number.isSafeInteger(m.seq) || m.seq <= s.seq) return;
           s.seq = m.seq;
-          r.sim.input(ws.seat, m.input);
+          if (ws.seat === 1)
+            send(r.seats[0]?.ws, {
+              type: 'remote-input',
+              matchId: r.matchId,
+              input: sanitizeInput(m.input),
+            });
+        } else if (m.type === 'state') {
+          if (
+            ws.seat !== 0 ||
+            r.phase !== 'playing' ||
+            m.matchId !== r.matchId ||
+            !validHostState(m.state) ||
+            !m.state.fighters.every((f, i) => f.key === r.seats[i].fighter) ||
+            m.state.tick <= r.game.tick
+          )
+            return;
+          r.game.tick = m.state.tick;
+          r.game.snapshot = m.state;
+          r.lastState = time;
+          if (m.state.result) {
+            r.phase = 'over';
+            r.started = time;
+            roomUpdate(r);
+          }
+          broadcast(r, { type: 'snapshot', matchId: r.matchId, state: m.state });
         } else if (m.type === 'rematch') {
           if (r.phase !== 'over') return;
           s.rematch = true;
@@ -290,66 +347,28 @@ export function createOnlineServer({
     });
     ws.on('error', () => {});
   });
-  const arenas = {};
   async function listen(port = process.env.PORT || 8787, host = '0.0.0.0') {
-    for (const city of CITIES) {
-      const d = JSON.parse(
-        await readFile(path.join(ROOT, 'assets/levels', `${city}_layout.json`), 'utf8'),
-      );
-      arenas[city] = { cx: d.ring?.x ?? 4, cz: d.ring?.z ?? 62, half: 42 };
-    }
     await new Promise((resolve) => server.listen(port, host, resolve));
     return server.address();
   }
-  let last = performance.now(),
-    accumulator = 0,
-    frames = 0;
   const timer = setInterval(() => {
-    const current = performance.now();
-    accumulator += Math.min(0.25, (current - last) / 1000);
-    last = current;
-    while (accumulator >= 1 / TICK_RATE) {
-      accumulator -= 1 / TICK_RATE;
-      frames++;
-      for (const r of rooms.values())
-        if (r.sim && r.phase === 'playing') {
-          try {
-            r.sim.step();
-          } catch (error) {
-            console.error('Online match interrupted:', error);
-            broadcast(r, { type: 'error', message: 'Match interrupted. No result recorded.' });
-            r.seats.forEach((s) => {
-              if (s?.ws) s.ws.roomCode = null;
-            });
-            r.sim.dispose();
-            rooms.delete(r.code);
-            continue;
-          }
-          if (r.seats.some((s) => !s?.ws))
-            for (let i = 0; i < 2; i++)
-              if (!r.seats[i]?.ws && now() - (r.seats[i]?.lostAt || r.started) > reconnectMs)
-                r.sim.forfeit(i);
-          if (r.sim.result) {
-            r.phase = 'over';
-            r.started = now();
-            roomUpdate(r);
-          }
-          if (frames % 3 === 0 || r.sim.result)
-            broadcast(r, {
-              type: 'snapshot',
-              matchId: r.matchId,
-              ack: r.seats.map((s) => s?.seq ?? -1),
-              state: r.sim.snapshot(),
-            });
+    for (const r of rooms.values())
+      if (r.game && r.phase === 'playing') {
+        if (now() - r.lastState > 20000) {
+          forfeit(r, 0);
+          continue;
         }
-    }
+        for (let i = 0; i < 2; i++)
+          if (!r.seats[i]?.ws && now() - (r.seats[i]?.lostAt || r.started) > reconnectMs)
+            forfeit(r, i);
+      }
     for (const [id, r] of rooms) {
       if (r.phase === 'loading' && now() - r.started > 120000) {
         broadcast(r, { type: 'error', message: 'Loading timed out. Create a new room.' });
         r.seats.forEach((s) => {
           if (s?.ws) s.ws.roomCode = null;
         });
-        r.sim?.dispose();
+        r.game = null;
         rooms.delete(id);
       } else if (
         (!r.seats.some((s) => s?.ws) &&
@@ -361,11 +380,11 @@ export function createOnlineServer({
         r.seats.forEach((s) => {
           if (s?.ws) s.ws.roomCode = null;
         });
-        r.sim?.dispose();
+        r.game = null;
         rooms.delete(id);
       }
     }
-  }, 1000 / TICK_RATE);
+  }, 100);
   const heartbeat = setInterval(() => {
     for (const ws of peers) {
       if (!ws.alive) ws.terminate();
@@ -384,7 +403,7 @@ export function createOnlineServer({
       clearInterval(timer);
       clearInterval(heartbeat);
       for (const ws of peers) ws.terminate();
-      for (const r of rooms.values()) r.sim?.dispose();
+      for (const r of rooms.values()) r.game = null;
       await new Promise((resolve) => wss.close(resolve));
       await new Promise((resolve) => server.close(resolve));
     },

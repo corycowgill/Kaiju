@@ -1,4 +1,4 @@
-import { PROTOCOL, sanitizeInput, EDGES } from './protocol.js';
+import { PROTOCOL, sanitizeInput, EDGES, clearInputEdges } from './protocol.js';
 export function serverURL(value) {
   const u = new URL(value, globalThis.location?.href || 'http://localhost');
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
@@ -28,6 +28,9 @@ export class OnlineClient extends EventTarget {
     this.closed = true;
     this.generation = 0;
     this.ping = 0;
+    this.remotePending = sanitizeInput();
+    this.remoteAt = 0;
+    this.power = '';
   }
   emit(type, detail) {
     this.dispatchEvent(new CustomEvent(type, { detail }));
@@ -83,6 +86,14 @@ export class OnlineClient extends EventTarget {
         }
         this.emit('load', { ...m, fresh });
       }
+      if (m.type === 'remote-input' && m.matchId === this.matchId) {
+        const next = sanitizeInput(m.input);
+        for (const k of EDGES) next[k] ||= this.remotePending[k];
+        next.power ||= this.remotePending.power;
+        next.mash = Math.max(next.mash, this.remotePending.mash);
+        this.remotePending = next;
+        this.remoteAt = performance.now();
+      }
       if (m.type === 'snapshot' && m.matchId === this.matchId) {
         this.snapshot = m.state;
         this.receivedAt = performance.now();
@@ -107,7 +118,8 @@ export class OnlineClient extends EventTarget {
         }
       }
     };
-    ws.onclose = () => {
+    ws.onclose = (event) => {
+      this.lastClose = { code: event.code, reason: event.reason };
       if (gen !== this.generation) return;
       this.connected = false;
       this.emit('connection', false);
@@ -119,6 +131,29 @@ export class OnlineClient extends EventTarget {
   }
   send(data) {
     if (this.ws?.readyState === 1) this.ws.send(JSON.stringify({ protocol: PROTOCOL, ...data }));
+  }
+  consumeRemoteInput() {
+    const v = performance.now() - this.remoteAt > 250 ? sanitizeInput() : { ...this.remotePending };
+    clearInputEdges(this.remotePending);
+    if (v.mash) {
+      const now = performance.now();
+      if (now - (this.lastRemoteMash || 0) < 1000 / 12) v.mash = 0;
+      else this.lastRemoteMash = now;
+    }
+    return v;
+  }
+  queuePower(id) {
+    this.power = id;
+    return true;
+  }
+  consumePower() {
+    const id = this.power;
+    this.power = '';
+    return id;
+  }
+  publish(state) {
+    if (this.seat === 0 && this.connected && this.room?.phase === 'playing' && this.ws.bufferedAmount < 128*1024)
+      this.send({ type: 'state', matchId: this.matchId, state });
   }
   input(raw) {
     const input = sanitizeInput(raw),
@@ -158,5 +193,8 @@ export class OnlineClient extends EventTarget {
     this.snapshot = null;
     this.connected = false;
     this.pending = sanitizeInput();
+    this.remotePending = sanitizeInput();
+    this.remoteAt = 0;
+    this.power = '';
   }
 }

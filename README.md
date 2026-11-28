@@ -68,8 +68,10 @@ Plug it in. The game auto-detects it via the Gamepad API.
 
 ### Online multiplayer
 
-Choose **ONLINE MULTIPLAYER** for private Wrestling or VS arena matches. Create
+Choose **ONLINE MULTIPLAYER** for private Wrestling or VS city matches. Create
 a room, share its code or invite link, and have both players press **Ready**.
+Wrestling keeps its original controls, HUD, camera, destructible cities, carried
+buildings and military run-ins, with a human controlling the rival.
 Online play requires a separate running match server; GitHub Pages hosts only the
 frontend. See [server setup, controls, deployment and current limits](docs/online-multiplayer.md).
 
@@ -345,7 +347,7 @@ smoke checks validate actual mission targets and protected structures in every c
 
 ## How It Was Built
 
-This is a single-page web app -- no build step, no bundler, no npm install ritual. Just static files and an `<script type="importmap">` pointing at three.js on a CDN. A web server is the only "infrastructure."
+This is a single-page web app -- no build step, no bundler, no npm install ritual. Just static files and an `<script type="importmap">` pointing at three.js on a CDN. Offline play needs only static hosting. Online rooms use the separate relay described in [Online multiplayer](docs/online-multiplayer.md).
 
 ### Stack
 - **[three.js](https://threejs.org/) 0.160.0** for the WebGL renderer, scene graph, shaders, and `EffectComposer` postprocessing (bloom, god rays)

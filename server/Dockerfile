@@ -7,7 +7,6 @@ RUN --mount=type=secret,id=build_ca \
     npm ci --omit=dev --ignore-scripts && npm cache clean --force
 COPY --chown=node:node server ./server
 COPY --chown=node:node src ./src
-COPY --chown=node:node assets/levels/*_layout.json ./assets/levels/
 ENV NODE_ENV=production PORT=8787
 EXPOSE 8787
 USER node

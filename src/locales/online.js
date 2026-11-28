@@ -3,8 +3,6 @@ Online multiplayer|Multijugador en línea|Multijoueur en ligne|オンライン�
 Fight together. Compete online.|Lucha juntos. Compite en línea.|Combattez ensemble. Affrontez-vous en ligne.|共に戦い、オンラインで対決。|一起战斗，在线竞技。
 Private matches|Partidas privadas|Matchs privés|プライベート対戦|私人对局
 Play online|Jugar en línea|Jouer en ligne|オンラインで遊ぶ|在线游玩
-Private arena matches. Wrestling is best of three falls. VS is a one-fall brawl.|Partidas privadas en la arena. Lucha al mejor de tres caídas. VS se decide en una caída.|Matchs privés en arène. Catch en deux manches gagnantes. VS en une manche.|プライベートのアリーナ対戦。レスリングは3本勝負、VSは1本勝負。|私人竞技场对局。摔跤为三局两胜，VS为一局定胜负。
-Online fights stay inside the arena. City destruction and carried buildings are available in solo and local play.|Los combates en línea se disputan dentro de la arena. La destrucción de ciudades y el uso de edificios están disponibles en solitario y en local.|Les combats en ligne restent dans l’arène. La destruction et le transport de bâtiments sont disponibles en solo et en local.|オンライン対戦はアリーナ内で行います。街の破壊や建物の持ち上げはソロ・ローカル対戦で楽しめます。|在线战斗限于竞技场内。单人和本地对战可破坏城市、搬起建筑。
 Multiplayer server|Servidor multijugador|Serveur multijoueur|対戦サーバー|多人游戏服务器
 Fighter|Luchador|Combattant|ファイター|斗士
 Wrestling|Lucha libre|Catch|レスリング|摔跤
@@ -70,4 +68,7 @@ Online match continues while the menu is open.|La partida en línea continúa co
 Match interrupted. No result recorded.|Partida interrumpida. No se registró resultado.|Match interrompu. Aucun résultat enregistré.|対戦が中断されました。勝敗は記録されません。|对局中断，未记录胜负。
 Match interrupted|Partida interrumpida|Match interrompu|対戦中断|对局中断
 Connection lost. Match ended by forfeit.|Conexión perdida. Derrota por abandono.|Connexion perdue. Défaite par forfait.|接続が切れました。不戦敗です。|连接已断开，判定弃权。
+Private city matches. Wrestling is best of three falls. VS is a one-fall brawl.|Partidas privadas en la ciudad. Lucha al mejor de tres caídas. VS se decide en una caída.|Matchs privés en ville. Catch en deux manches gagnantes. VS en une manche.|街でのプライベート対戦。レスリングは3本勝負、VSは1本勝負。|私人城市对局。摔跤为三局两胜，VS为一局定胜负。
+The original cities, controls and wrestling moves, against a human opponent. Keep the room host’s game open during play.|Las ciudades, controles y movimientos originales, contra un rival humano. El anfitrión debe mantener el juego abierto.|Les villes, commandes et prises d’origine, face à un adversaire humain. L’hôte doit garder son jeu ouvert.|いつもの都市、操作、レスリング技で人間と対戦。ホストはプレイ中ゲームを開いたままにしてください。|原版城市、操作与摔跤招式，对战真人玩家。对局期间请房主保持游戏开启。
+Connection settings|Ajustes de conexión|Paramètres de connexion|接続設定|连接设置
 `;

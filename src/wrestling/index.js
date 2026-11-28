@@ -25,20 +25,21 @@ import { createSpots } from './spots.js';
 import { createCommentary } from './commentary.js';
 import { bindWrestlingAchievements } from './achievements.js';
 import { bindTourMatch } from '../championshipTour.js';
+import { writeIntent } from '../online/protocol.js';
 
 /**
  * @param ctx  the context game.js builds (see notes/wrestling_api.md)
  * @returns the mode lifecycle: { start, update, updateIdle, dispose,
  *   onGameOver, onBuildingDestroyed, gameOverText, W, qa }
  */
-export function createWrestling(ctx) {
+export function createWrestling(ctx, { online = null } = {}) {
   const bus = createBus();
   let releaseAchievements = () => {};
   let releaseTour = () => {};
   ctx.events = bus;
   /** The wrestling runtime every module factory receives next to ctx. */
   const W = {
-    ctx, bus, EV,
+    ctx, bus, EV, online,
     running: false,
     player: null, rival: null,   // Fighters, valid between start() and dispose()
     anims: null, match: null, grapple: null, ai: null, input: null, cam: null, hud: null, vfx: null, sfx: null, arena: null, spots: null,
@@ -131,7 +132,7 @@ export function createWrestling(ctx) {
       ctx.rules.oocRegen = false;
       W.running = true;
       W.input.start();
-      if (ctx.local?.enabled) W.ai.enabled = false; else W.ai.start();
+      if (ctx.local?.enabled || online) W.ai.enabled = false; else W.ai.start();
       W.grapple.start(); W.anims.start();
       for (const m of show) if (!ctx.local?.enabled || m !== W.cam) m.start();
       releaseAchievements = bindWrestlingAchievements(bus, ctx.achievements);
@@ -142,7 +143,7 @@ export function createWrestling(ctx) {
     update(dt, dtReal) {
       if (!W.running) return;
       if (ctx.local?.enabled) ctx.local.fillFighters(W);
-      else { W.input.update(dt); W.ai.update(dt); }
+      else { W.input.update(dt); if(online) { const raw=online.consumeRemoteInput(); writeIntent(W.rival,W.player,raw,['fight','pin','finisher'].includes(W.match.state.phase)); W.input.ui.skip ||= raw.skip; } else W.ai.update(dt); }
       W.spots.pre(dt);   // pick-ups and weapon swings read the intents before the fighters do
       W.grapple.update(dt);
       W.player.update(dt);

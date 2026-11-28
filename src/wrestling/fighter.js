@@ -293,7 +293,7 @@ export class Fighter {
     if (s !== 'neutral' && s !== 'blocking' && s !== 'staggered' && s !== 'stunned' && !(s === 'downed' && this.falling <= 0)) return false;
     const mine = this.hp / this.maxHp;
     // (the first title match is forgiving: the rival's comeback asks for a deeper hole there)
-    const grace = !this.isPlayer && !this.ctx.local?.enabled && !(this.W.match.state.defense > 0) ? TUNE.cbRivalGrace : 0;
+    const grace = !this.isPlayer && !this.ctx.local?.enabled && !this.W.online && !(this.W.match.state.defense > 0) ? TUNE.cbRivalGrace : 0;
     return mine > 0 && mine < T.cbHp - grace && foe.hp / foe.maxHp - mine >= T.cbBehind + grace && this._beat >= T.cbBeaten * this.maxHp;
   }
   /** 0..1 progress of this fighter's kick-out (pinned) or escape (held); 0 when neither. For the HUD's mash meter. */
@@ -757,7 +757,7 @@ export class Fighter {
    * reversing guard in time (free, not locked out of its guard).
    */
   /** How long before contact a guard raised by `foe` against move `m` still reverses it (the player gets a reaction allowance on the cued big strikes). */
-  _revWindow(m, foe) { return (foe.isPlayer || this.ctx.local?.enabled) && cued(m) ? TUNE.reversalWindowPlayer : TUNE.reversalWindow; }
+  _revWindow(m, foe) { return (foe.isPlayer || this.ctx.local?.enabled || this.W.online) && cued(m) ? TUNE.reversalWindowPlayer : TUNE.reversalWindow; }
   _cueReversal(m, t) {
     const foe = this.opponent;
     if (!foe || this._cueMove === m || !cued(m)) return;

@@ -21,6 +21,8 @@
 // Driven by props.js (tear) and spots.js (update / onDestroyed / dispose).
 // OWNER: spots.
 import * as THREE from 'three';
+import { buildingKey } from '../online/protocol.js';
+import { originalMatrix } from '../online/buildings.js';
 
 export const CARVE_TUNE = {
   stump: 6,          // u of a snapped tower left under the break
@@ -123,6 +125,7 @@ const _plain = new THREE.Material(); // (what an unhooked material's program key
 export function createCarver(ctx, W) {
   const T = CARVE_TUNE, scene = ctx.scene;
   const wounded = [];        // wounds, oldest first
+  const remoteWounds = new Map(), remoteChunks = new Map(); let nextChunk=0;
   const chunks = new Set();  // chunks in hands / in the air
   const vaos = new Map();    // a building mesh's geometry -> our copy of it (its own vertex array object, the same GPU buffers)
   const shadows = !!(ctx.quality && ctx.quality.shadows && ctx.quality.full);
@@ -165,7 +168,7 @@ export function createCarver(ctx, W) {
     const out = [];
     for (const s of b._glbSlots) {
       if (s.im.userData.lodFar) continue; // the far twin of a slot already taken
-      const m0 = new THREE.Matrix4(); s.im.getMatrixAt(s.idx, m0);
+      const m0 = new THREE.Matrix4(); originalMatrix(b,s.im,s.idx,m0);
       out.push({ im: s.im, m0, wp: null });
     }
     return out;
@@ -423,6 +426,28 @@ export function createCarver(ctx, W) {
 
   return {
     TUNE: T,
+    networkState() {
+      const piece=P=>P?{matrix:P.M.toArray(),mode:P.U.uCarveMode.value,glow:P.U.uCarveGlow.value,min:P.U.uCarveMin.value.map(v=>v.toArray()),max:P.U.uCarveMax.value.map(v=>v.toArray()),caps:P.caps.map(c=>c.userData.local.toArray())}:null;
+      return {wounds:wounded.map(w=>({key:buildingKey(w.b),kind:w.kind,by:w.by,removed:w.removed,tears:w.tears,bites:w.bitesAt,half:w.biteHalf,stump:piece(w.stump),upper:piece(w.upper),rest:piece(w.rest)})),chunks:[...chunks].map(ch=>({id:ch.networkId||=(++nextChunk),key:buildingKey(ch.b),piece:piece(ch.piece)}))};
+    },
+    applyNetworkState(state,find) {
+      const sync=(wd,old,data)=>{
+        if(!data){freePiece(old);return null;}const P=old||mkPiece(wd,data.mode,false);
+        P.U.uCarveMode.value=data.mode;P.U.uCarveGlow.value=data.glow;
+        data.min.forEach((v,i)=>P.U.uCarveMin.value[i].fromArray(v));data.max.forEach((v,i)=>P.U.uCarveMax.value[i].fromArray(v));
+        while(P.caps.length<data.caps.length){const c=capMesh();c.userData.local=new THREE.Matrix4();P.caps.push(c);}
+        data.caps.forEach((m,i)=>P.caps[i].userData.local.fromArray(m));setPiece(P,_m.fromArray(data.matrix));return P;
+      };
+      const liveW=new Set(),liveC=new Set();
+      for(const value of state?.wounds||[]){liveW.add(value.key);let wd=remoteWounds.get(value.key);if(!wd){const b=find(value.key);if(!b?._glbSlots?.length)continue;wd=open(b,value.kind,value.by);if(!wd)continue;remoteWounds.set(value.key,wd);}
+        wd.removed=value.removed;wd.tears=value.tears;wd.bitesAt=value.bites;wd.biteHalf=value.half;
+        for(const k of ['stump','upper','rest'])wd[k]=sync(wd,wd[k],value[k]);
+      }
+      for(const [key,wd]of remoteWounds)if(!liveW.has(key)){close(wd);remoteWounds.delete(key);}
+      for(const value of state?.chunks||[]){liveC.add(value.id);let r=remoteChunks.get(value.id);if(!r){const b=find(value.key);if(!b?._glbSlots?.length)continue;r={slots:readSlots(b),piece:null};remoteChunks.set(value.id,r);}r.piece=sync(r,r.piece,value.piece);}
+      for(const [id,r]of remoteChunks)if(!liveC.has(id)){freePiece(r.piece);remoteChunks.delete(id);}
+    },
+
     /** How b would come away for a kaiju: '' (it would not), 'snap' or 'bite'. limits: props' { maxH, maxSide }. */
     kind(b, limits) {
       if (!b || b.destroyed || !b._glbSlots || !b._glbSlots.length) return '';
@@ -492,6 +517,7 @@ export function createCarver(ctx, W) {
     /** Torn buildings standing: [{ b, kind, tears }] (QA / AI). */
     wounds() { return wounded.map((wd) => ({ b: wd.b, kind: wd.kind, tears: wd.tears, removed: wd.removed })); },
     dispose() {
+      for(const r of remoteChunks.values())freePiece(r.piece);remoteChunks.clear();remoteWounds.clear();
       for (const ch of [...chunks]) ch.remove();
       for (const wd of [...wounded]) close(wd);
       // our geometry copies share the city's GPU buffers: drop the references first, so disposing frees only the vertex array objects

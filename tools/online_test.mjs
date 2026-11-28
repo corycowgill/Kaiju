@@ -1,378 +1,475 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import * as THREE from 'three';
 import { WebSocket } from 'ws';
 import { createOnlineServer } from '../server/index.js';
-import { createSimulation } from '../server/simulation.js';
-import { sanitizeInput, PROTOCOL } from '../src/online/protocol.js';
+import {
+  PROTOCOL,
+  sanitizeInput,
+  writeIntent,
+  validHostState,
+  buildingKey,
+} from '../src/online/protocol.js';
 import { serverURL } from '../src/online/client.js';
-const advance = (s, n) => {
-  for (let i = 0; i < n; i++) s.step();
-};
-const setup = (mode = 'title') => createSimulation({ fighters: ['godzilla', 'mecha'], mode });
-test('wire input rejects client state, invalid axes and invented powers; diagonals stay bounded', () => {
-  const input = sanitizeInput({
-    x: Infinity,
-    z: 2,
-    hp: 999,
-    power: 'kill',
-    strike: 1,
-    heavy: true,
+import { createCarver } from '../src/wrestling/carve.js';
+import { createProps } from '../src/wrestling/props.js';
+import { createBus } from '../src/wrestling/events.js';
+import { rememberBuilding } from '../src/online/buildings.js';
+import { createWorldSync } from '../src/online/world.js';
+const noop = () => {};
+function state(tick = 1) {
+  const fighter = (key) => ({
+    key,
+    pos: [0, 0, 62],
+    rot: [0, 0, 0],
+    hp: 220,
+    maxHp: 220,
+    stamina: 100,
+    momentum: 20,
   });
-  assert.equal(input.x, 0);
-  assert.equal(input.z, 1);
-  assert.equal(input.power, '');
-  assert.equal(input.strike, false);
-  assert.equal(input.heavy, true);
-  assert.ok(!('hp' in input));
-  assert.equal(Math.hypot(...['x', 'z'].map((k) => sanitizeInput({ x: 1, z: 1 })[k])), 1);
-  assert.equal(serverURL('https://game.example.com'), 'wss://game.example.com/online');
-  assert.equal(serverURL('http://localhost:8787'), 'ws://localhost:8787/online');
-  assert.throws(() => serverURL('ws://untrusted.example.com'));
-  assert.throws(() => serverURL('javascript:alert(1)'));
-});
-test('headless simulation runs shipped wrestling rules and caps stale input and mash', () => {
-  const s = setup();
-  assert.equal(s.snapshot().match.bestOf, 3);
-  assert.equal(s.snapshot().match.phase, 'fight');
-  const initial = s.W.player.pos.clone();
-  s.input(0, { x: 1 });
-  advance(s, 90);
-  const stopped = s.W.player.pos.clone();
-  advance(s, 60);
-  assert.ok(stopped.distanceTo(s.W.player.pos) < 0.1);
-  assert.ok(initial.distanceTo(stopped) > 0);
-  assert.ok(s.snapshot().events.every((e) => typeof e.id === 'number'));
-  s.dispose();
-});
-test('server resolves real strikes, grapple reversals, pins, fall transitions and match result', () => {
-  const s = setup();
-  const { player: p, rival: r } = s.W;
-  function near() {
-    p.reset(15, 62, -Math.PI / 2);
-    r.reset(-10, 62, Math.PI / 2);
-    p.invuln = false;
-    r.invuln = false;
-    p.hp = p.maxHp;
-    r.hp = r.maxHp;
-  }
-  near();
-  const hp = r.hp;
-  s.input(0, { heavy: true });
-  advance(s, 90);
-  assert.ok(r.hp < hp, 'heavy lands through original fighter rules');
-  near();
-  s.input(0, { grab: true, grabHeld: true });
-  advance(s, 22);
-  assert.ok(s.W.grapple.hold.active, 'grab connects');
-  s.input(1, { grab: true });
-  advance(s, 1);
-  assert.ok(s.snapshot().events.some((e) => e.name === 'grab:reversed'));
-  s.W.grapple.clear();
-  near();
-  r.setState('downed', 20);
-  r.lie = 1;
-  r.lieTarget = 1;
-  r.falling = 0;
-  r.finished = 10;
-  r.hp = 1;
-  p.pos.copy(r.pos).add({ x: 5, y: 0, z: 0 });
-  s.input(0, { grab: true, grabHeld: true });
-  for (let i = 0; i < 360; i++) {
-    if (i % 5 === 0) s.input(0, { grabHeld: true });
-    s.step();
-  }
-  assert.ok(
-    s.snapshot().events.some((e) => e.name === 'pin:fall'),
-    'pin completed',
-  );
-  advance(s, 600);
-  assert.ok(s.snapshot().match.playerFalls >= 1);
-  s.W.match.end('player');
-  advance(s, 600);
-  assert.equal(s.result?.winner, 'player');
-  assert.equal(s.snapshot().match.playerFalls, 2);
-  s.dispose();
-});
-test('one-fall VS and forfeits use authoritative results', () => {
-  const s = setup('vs');
-  assert.equal(s.snapshot().match.bestOf, 1);
-  s.W.match.end('rival');
-  advance(s, 600);
-  assert.equal(s.result.winner, 'rival');
-  s.dispose();
-  const f = setup();
-  f.forfeit(1);
-  assert.equal(f.result.winner, 'player');
-  assert.equal(f.result.reason, 'disconnect');
-  f.dispose();
-});
+  return {
+    tick,
+    match: { phase: 'fight', bestOf: 3, playerFalls: 0, rivalFalls: 0, time: 1 },
+    fighters: [fighter('godzilla'), fighter('mecha')],
+    events: [],
+    world: { destroyed: [], damaged: [], units: [], projectiles: [], time: 1 },
+    hold: {},
+    pin: {},
+    fin: {},
+    result: null,
+  };
+}
 function peer(url) {
   const ws = new WebSocket(url),
     messages = [],
-    waiters = [];
+    waiting = [];
   ws.on('message', (bytes) => {
     const value = JSON.parse(bytes);
     messages.push(value);
-    for (const w of [...waiters])
+    for (const w of [...waiting])
       if (w.p(value)) {
-        waiters.splice(waiters.indexOf(w), 1);
+        waiting.splice(waiting.indexOf(w), 1);
         clearTimeout(w.timer);
         w.resolve(value);
       }
   });
-  const wait = (p, timeout = 6000) => {
-    const existing = messages.find(p);
-    if (existing) return Promise.resolve(existing);
-    return new Promise((resolve, reject) => {
-      const w = {
-        p,
-        resolve,
-        timer: setTimeout(() => {
-          waiters.splice(waiters.indexOf(w), 1);
-          reject(Error('Timed out: ' + messages.map((m) => m.type).join(',')));
-        }, timeout),
-      };
-      waiters.push(w);
-    });
-  };
   return {
     ws,
     messages,
-    wait,
     send: (m) => ws.send(JSON.stringify({ protocol: PROTOCOL, ...m })),
     ready: new Promise((resolve, reject) => {
       ws.on('open', resolve);
       ws.on('error', reject);
     }),
+    wait(p) {
+      const previous = messages.find(p);
+      if (previous) return Promise.resolve(previous);
+      return new Promise((resolve, reject) => {
+        const w = {
+          p,
+          resolve,
+          timer: setTimeout(() => {
+            waiting.splice(waiting.indexOf(w), 1);
+            reject(Error('Timed out: ' + messages.map((v) => v.type).join(',')));
+          }, 5000),
+        };
+        waiting.push(w);
+      });
+    },
   };
 }
-test(
-  'two real WebSocket clients create, join, ready, load, play, reconnect and mutually rematch',
-  { timeout: 20000 },
-  async () => {
-    const service = createOnlineServer({ reconnectMs: 200 });
-    const address = await service.listen(0, '127.0.0.1'),
-      url = `ws://127.0.0.1:${address.port}/online`;
-    let a, b, c;
-    try {
-      a = peer(url);
-      b = peer(url);
-      await Promise.all([a.ready, b.ready]);
-      a.send({ type: 'create', city: 'chicago', mode: 'vs', fighter: 'godzilla', name: 'Alice' });
-      const joined = await a.wait((m) => m.type === 'joined'),
-        id = joined.room.code;
-      b.send({ type: 'join', code: id, fighter: 'mecha', name: 'Bob' });
-      const bj = await b.wait((m) => m.type === 'joined');
-      assert.equal(bj.seat, 1);
-      a.send({ type: 'ready', ready: true });
-      b.send({ type: 'ready', ready: true });
-      const load = await a.wait((m) => m.type === 'load');
+async function room({ reconnectMs = 20000, mode = 'title', city = 'chicago' } = {}) {
+  const service = createOnlineServer({ reconnectMs }),
+    address = await service.listen(0, '127.0.0.1'),
+    url = `ws://127.0.0.1:${address.port}/online`,
+    a = peer(url),
+    b = peer(url);
+  await Promise.all([a.ready, b.ready]);
+  a.send({ type: 'create', city, mode, fighter: 'godzilla' });
+  const joined = await a.wait((m) => m.type === 'joined');
+  b.send({ type: 'join', code: joined.room.code, fighter: 'mecha' });
+  const bj = await b.wait((m) => m.type === 'joined');
+  a.send({ type: 'ready', ready: true });
+  b.send({ type: 'ready', ready: true });
+  const load = await a.wait((m) => m.type === 'load');
+  return {
+    service,
+    url,
+    a,
+    b,
+    bj,
+    code: joined.room.code,
+    matchId: load.matchId,
+    async start() {
       a.send({ type: 'loaded', matchId: load.matchId });
-      assert.equal(service.rooms.get(id).phase, 'loading');
       b.send({ type: 'loaded', matchId: load.matchId });
-      const snapshot = await a.wait((m) => m.type === 'snapshot');
-      assert.equal(snapshot.state.match.bestOf, 1);
-      const start = snapshot.state.fighters[0].pos;
-      a.send({ type: 'input', matchId: load.matchId, seq: 1, input: { x: 1 } });
-      const moved = await b.wait((m) => m.type === 'snapshot' && m.state.tick > 6);
-      assert.notEqual(moved.state.fighters[0].pos[0], start[0]);
-      b.ws.close();
-      await new Promise((resolve) => b.ws.once('close', resolve));
-      c = peer(url);
-      await c.ready;
-      c.send({ type: 'resume', code: id, token: bj.token });
-      const resumed = await c.wait((m) => m.type === 'joined');
-      assert.equal(resumed.seat, 1);
-      c.send({ type: 'loaded', matchId: load.matchId });
-      await c.wait((m) => m.type === 'snapshot');
-      service.rooms.get(id).sim.forfeit(1);
-      const over = await a.wait((m) => m.type === 'snapshot' && m.state.result);
-      assert.equal(over.state.result.winner, 'player');
-      a.send({ type: 'rematch' });
-      assert.equal(service.rooms.get(id).phase, 'over');
-      c.send({ type: 'rematch' });
-      const next = await a.wait((m) => m.type === 'load' && m.matchId !== load.matchId);
-      assert.notEqual(next.matchId, load.matchId);
-    } finally {
-      a?.ws.terminate();
-      b?.ws.terminate();
-      c?.ws.terminate();
+      await a.wait((m) => m.type === 'room' && m.room.phase === 'playing');
+    },
+    async close() {
+      a.ws.terminate();
+      b.ws.terminate();
       await service.close();
+    },
+  };
+}
+test('online input preserves the original world-space movement, facing and grapple flicks', () => {
+  const raw = sanitizeInput({
+    moveX: 1,
+    moveZ: 1,
+    faceYaw: 2.1,
+    dirX: -1,
+    dirZ: 0,
+    strike: true,
+    grabHeld: true,
+    power: 'beam',
+    hp: 999,
+  });
+  assert.ok(Math.abs(Math.hypot(raw.moveX, raw.moveZ) - 1) < 1e-8);
+  assert.ok(Math.abs(raw.faceYaw - 2.1) < 1e-12);
+  assert.equal(raw.dirX, -1);
+  assert.ok(!('hp' in raw));
+  const f = {
+    intent: {
+      moveX: 0,
+      moveZ: 0,
+      faceYaw: null,
+      dirX: 0,
+      dirZ: 0,
+      strike: false,
+      grabHeld: false,
+      power: '',
+      block: false,
+      sprint: false,
+      mash: 0,
+    },
+  };
+  writeIntent(f, null, raw);
+  assert.equal(f.intent.moveX, raw.moveX);
+  assert.equal(f.intent.strike, true);
+  assert.equal(f.intent.power, 'beam');
+  assert.equal(sanitizeInput({ moveX: Infinity, power: 'kill' }).moveX, 0);
+  assert.equal(sanitizeInput(null).power, '');
+});
+test('secure server URLs and host snapshot shape reject unsupported values', () => {
+  assert.equal(PROTOCOL, 2);
+  assert.equal(serverURL('https://game.example.com'), 'wss://game.example.com/online');
+  assert.throws(() => serverURL('ws://elsewhere.example.com'));
+  assert.ok(validHostState(state()));
+  const bad = state();
+  bad.fighters[0].pos[0] = Infinity;
+  assert.equal(validHostState(bad), false);
+  assert.equal(buildingKey({ x: 1.123, z: 2, landmarkId: 'tower' }), 'tower@1.12,2.00');
+});
+test(
+  'two clients load the same city, relay guest input and accept state only from the room host',
+  { timeout: 15000 },
+  async () => {
+    const r = await room({ city: 'sf' });
+    try {
+      r.a.send({ type: 'loaded', matchId: r.matchId });
+      assert.equal(r.service.rooms.get(r.code).phase, 'loading');
+      await r.start();
+      r.b.send({
+        type: 'input',
+        matchId: r.matchId,
+        seq: 1,
+        input: { moveX: 0.5, moveZ: 0.3, faceYaw: 1.1, strike: true },
+      });
+      const input = await r.a.wait((m) => m.type === 'remote-input');
+      assert.equal(input.input.moveX, 0.5);
+      assert.equal(input.input.strike, true);
+      r.b.send({ type: 'state', matchId: r.matchId, state: state(500) });
+      r.a.send({ type: 'state', matchId: r.matchId, state: state(1) });
+      const view = await r.b.wait((m) => m.type === 'snapshot');
+      assert.equal(view.state.tick, 1);
+      assert.equal(r.service.rooms.get(r.code).city, 'sf');
+      assert.equal(r.service.rooms.get(r.code).game.snapshot.tick, 1);
+    } finally {
+      await r.close();
     }
   },
 );
 test(
-  'room admission rejects invalid versions, full rooms and foreign reconnect tokens',
+  'whole-city destruction and held-object state survive reconnect; loading can resume too',
   { timeout: 15000 },
   async () => {
-    const service = createOnlineServer();
-    const address = await service.listen(0, '127.0.0.1');
-    const url = `ws://127.0.0.1:${address.port}/online`,
-      a = peer(url),
-      b = peer(url),
-      c = peer(url);
+    const r = await room();
+    let c;
     try {
-      await Promise.all([a.ready, b.ready, c.ready]);
-      a.send({ type: 'create', city: 'chicago', mode: 'title', fighter: 'godzilla' });
-      const joined = await a.wait((m) => m.type === 'joined');
-      b.send({ type: 'join', code: joined.room.code, fighter: 'godzilla' });
-      await b.wait((m) => m.type === 'joined');
-      c.send({ type: 'join', code: joined.room.code, fighter: 'mecha' });
-      assert.match((await c.wait((m) => m.type === 'error')).message, /full/);
-      c.send({ type: 'resume', code: joined.room.code, token: 'fake' });
-      assert.match(
-        (await c.wait((m) => m.type === 'error' && m.message.includes('available'))).message,
-        /available/,
-      );
-      c.ws.send(JSON.stringify({ type: 'ping', protocol: 999 }));
+      await r.start();
+      const snapshot = state();
+      snapshot.world.destroyed = ['tower@1.00,2.00'];
+      snapshot.spots = { props: [{ who: 'player', b: 'tower', phase: 'carry' }] };
+      r.a.send({ type: 'state', matchId: r.matchId, state: snapshot });
+      await r.b.wait((m) => m.type === 'snapshot');
+      r.b.ws.close();
+      await new Promise((resolve) => r.b.ws.once('close', resolve));
+      c = peer(r.url);
+      await c.ready;
+      c.send({ type: 'resume', code: r.code, token: r.bj.token });
+      await c.wait((m) => m.type === 'load');
+      c.send({ type: 'loaded', matchId: r.matchId });
+      const resumed = await c.wait((m) => m.type === 'snapshot');
+      assert.deepEqual(resumed.state.world.destroyed, snapshot.world.destroyed);
+      assert.deepEqual(resumed.state.spots, snapshot.spots);
+    } finally {
+      c?.ws.terminate();
+      await r.close();
+    }
+  },
+);
+test(
+  'disconnects forfeit through the room service and rematches need both players',
+  { timeout: 15000 },
+  async () => {
+    const r = await room({ reconnectMs: 80 });
+    try {
+      await r.start();
+      r.a.send({ type: 'state', matchId: r.matchId, state: state() });
+      await r.b.wait((m) => m.type === 'snapshot');
+      r.b.ws.close();
+      const ended = await r.a.wait((m) => m.type === 'snapshot' && m.state.result);
+      assert.equal(ended.state.result.winner, 'player');
+      assert.equal(ended.state.result.reason, 'disconnect');
+    } finally {
+      await r.close();
+    }
+    const m = await room();
+    try {
+      await m.start();
+      const result = state();
+      result.result = { winner: 'player', reason: 'match' };
+      m.a.send({ type: 'state', matchId: m.matchId, state: result });
+      await m.b.wait((v) => v.type === 'snapshot' && v.state.result);
+      m.a.send({ type: 'rematch' });
+      assert.equal(m.service.rooms.get(m.code).phase, 'over');
+      m.b.send({ type: 'rematch' });
+      const next = await m.a.wait((v) => v.type === 'load' && v.matchId !== m.matchId);
+      assert.notEqual(next.matchId, m.matchId);
+    } finally {
+      await m.close();
+    }
+  },
+);
+test(
+  'a reconnect during loading receives the existing load barrier',
+  { timeout: 12000 },
+  async () => {
+    const r = await room();
+    let c;
+    try {
+      r.a.send({ type: 'loaded', matchId: r.matchId });
+      r.b.ws.close();
+      await new Promise((resolve) => r.b.ws.once('close', resolve));
+      c = peer(r.url);
+      await c.ready;
+      c.send({ type: 'resume', code: r.code, token: r.bj.token });
+      assert.equal((await c.wait((m) => m.type === 'load')).matchId, r.matchId);
+      c.send({ type: 'loaded', matchId: r.matchId });
+      await r.a.wait((m) => m.type === 'room' && m.room.phase === 'playing');
+    } finally {
+      c?.ws.terminate();
+      await r.close();
+    }
+  },
+);
+test(
+  'foreign origins, incompatible clients and full rooms are rejected',
+  { timeout: 12000 },
+  async () => {
+    const r = await room();
+    let c;
+    try {
+      c = peer(r.url);
+      await c.ready;
+      c.send({ type: 'join', code: r.code, fighter: 'godzilla' });
+      assert.match((await c.wait((m) => m.type === 'error')).message, /available|full/);
+      c.ws.send(JSON.stringify({ type: 'ping', protocol: 1 }));
       assert.match(
         (await c.wait((m) => m.type === 'error' && m.message.includes('versions'))).message,
         /versions/,
       );
     } finally {
-      a.ws.terminate();
-      b.ws.terminate();
-      c.ws.terminate();
-      await service.close();
+      c?.ws.terminate();
+      await r.close();
     }
-  },
-);
-test(
-  'disconnect timeout awards a forfeit and keeps the surviving seat authoritative',
-  { timeout: 10000 },
-  async () => {
-    const service = createOnlineServer({ reconnectMs: 80 }),
-      address = await service.listen(0, '127.0.0.1'),
-      url = `ws://127.0.0.1:${address.port}/online`,
-      a = peer(url),
-      b = peer(url);
+    const service = createOnlineServer({ allowedOrigins: ['https://game.example.com'] });
+    const address = await service.listen(0, '127.0.0.1');
     try {
-      await Promise.all([a.ready, b.ready]);
-      a.send({ type: 'create', city: 'tokyo', mode: 'title', fighter: 'godzilla' });
-      const joined = await a.wait((m) => m.type === 'joined');
-      b.send({ type: 'join', code: joined.room.code, fighter: 'godzilla' });
-      await b.wait((m) => m.type === 'joined');
-      a.send({ type: 'ready', ready: true });
-      b.send({ type: 'ready', ready: true });
-      const load = await a.wait((m) => m.type === 'load');
-      a.send({ type: 'loaded', matchId: load.matchId });
-      b.send({ type: 'loaded', matchId: load.matchId });
-      await a.wait((m) => m.type === 'snapshot');
-      b.ws.close();
-      const result = await a.wait((m) => m.type === 'snapshot' && m.state.result);
-      assert.equal(result.state.result.reason, 'disconnect');
-      assert.equal(result.state.result.winner, 'player');
-      assert.equal(result.state.fighters[0].key, result.state.fighters[1].key);
-    } finally {
-      a.ws.terminate();
-      b.ws.terminate();
-      await service.close();
-    }
-  },
-);
-test(
-  'production origin policy and static file boundaries reject unrelated access',
-  { timeout: 10000 },
-  async () => {
-    const service = createOnlineServer({
-        allowedOrigins: ['https://game.example.com'],
-        serveGame: true,
-      }),
-      address = await service.listen(0, '127.0.0.1'),
-      base = `http://127.0.0.1:${address.port}`;
-    try {
-      assert.equal((await fetch(base + '/health')).status, 200);
-      assert.equal((await fetch(base + '/src/online/protocol.js')).status, 200);
-      assert.equal((await fetch(base + '/server/index.js')).status, 404);
-      assert.equal((await fetch(base + '/assets/%2e%2e%2fserver/index.js')).status, 404);
       await new Promise((resolve, reject) => {
-        const ws = new WebSocket(base.replace('http:', 'ws:') + '/online', {
+        const ws = new WebSocket(`ws://127.0.0.1:${address.port}/online`, {
           origin: 'https://wrong.example.com',
         });
-        ws.on('unexpected-response', (_req, res) => {
+        ws.on('unexpected-response', (_, res) => {
           assert.equal(res.statusCode, 403);
           res.resume();
           resolve();
         });
         ws.on('open', () => {
           ws.terminate();
-          reject(Error('wrong origin connected'));
+          reject(Error('Wrong origin connected'));
         });
-        ws.on('error', () => {});
+        ws.on('error', noop);
       });
     } finally {
       await service.close();
     }
   },
 );
-test('all nine fighters simulate powers with finite authoritative state', () => {
-  for (const key of [
-    'godzilla',
-    'ghidorah',
-    'mecha',
-    'cindervault',
-    'brineveil',
-    'rimehorn',
-    'vesperax',
-    'thornwake',
-    'ferrumaw',
-  ]) {
-    const s = createSimulation({ fighters: [key, key] });
-    for (let tick = 0; tick < 900; tick++) {
-      if (tick % 120 === 0) {
-        s.W.grapple.clear();
-        for (const [i, f] of [s.W.player, s.W.rival].entries()) {
-          f.reset(i ? -10 : 15, 62, i ? Math.PI / 2 : -Math.PI / 2);
-          f.momentum = 100;
-          f.hp = f.maxHp;
-        }
-        s.input(0, {
-          power: ['beam', 'roar', 'charge', 'stomp', 'ult'][Math.floor(tick / 120) % 5],
-        });
-      }
-      s.step();
-      for (const f of s.snapshot().fighters)
-        assert.ok([...f.pos, ...f.rot, f.hp, f.momentum].every(Number.isFinite), key);
-    }
-    s.dispose();
-  }
+function lot(h = 80) {
+  const scene = new THREE.Scene(),
+    im = new THREE.InstancedMesh(
+      new THREE.BoxGeometry(1, 1, 1),
+      new THREE.MeshStandardMaterial(),
+      1,
+    ),
+    matrix = new THREE.Matrix4().compose(
+      new THREE.Vector3(0, h / 2, 0),
+      new THREE.Quaternion(),
+      new THREE.Vector3(20, h, 20),
+    );
+  im.setMatrixAt(0, matrix);
+  scene.add(im);
+  const b = {
+    x: 0,
+    z: 0,
+    w: 20,
+    d: 20,
+    h,
+    hp: 500,
+    maxHp: 500,
+    landmarkId: 'tower',
+    _glbSlots: [{ im, idx: 0 }],
+    destroyed: false,
+  };
+  return { scene, im, b };
+}
+test('torn tower sections and flying chunks round-trip through the original carving renderer', () => {
+  const host = lot(),
+    guest = lot();
+  rememberBuilding(guest.b);
+  const ctx = (o) => ({
+    scene: o.scene,
+    quality: { full: false },
+    world: {},
+    landmarkName: () => 'Test Tower',
+    collapseBuilding: (b) => {
+      b.destroyed = true;
+    },
+    fx: { dustBurst: noop },
+    shake: noop,
+  });
+  const a = createCarver(ctx(host), {}),
+    b = createCarver(ctx(guest), {}),
+    f = { id: 'player', pos: new THREE.Vector3(-18, 0, 0), yaw: Math.PI / 2 };
+  const chunk = a.tear(host.b, f, { maxH: 50, maxSide: 30 });
+  assert.ok(chunk);
+  chunk.set(new THREE.Matrix4().makeTranslation(30, 50, 10));
+  const data = a.networkState();
+  assert.equal(data.wounds.length, 1);
+  assert.equal(data.chunks.length, 1);
+  b.applyNetworkState(data, () => guest.b);
+  assert.equal(b.wounds()[0].removed, a.wounds()[0].removed);
+  assert.ok(guest.scene.children.length > 1);
+  a.dispose();
+  b.dispose();
 });
-test(
-  'reconnecting during loading reissues the same load barrier instead of stranding the room',
-  { timeout: 12000 },
-  async () => {
-    const service = createOnlineServer(),
-      address = await service.listen(0, '127.0.0.1'),
-      url = `ws://127.0.0.1:${address.port}/online`,
-      a = peer(url),
-      b = peer(url);
-    let c;
-    try {
-      await Promise.all([a.ready, b.ready]);
-      a.send({ type: 'create', city: 'chicago', mode: 'title', fighter: 'godzilla' });
-      const joined = await a.wait((m) => m.type === 'joined');
-      b.send({ type: 'join', code: joined.room.code, fighter: 'mecha' });
-      const bj = await b.wait((m) => m.type === 'joined');
-      a.send({ type: 'ready', ready: true });
-      b.send({ type: 'ready', ready: true });
-      const load = await a.wait((m) => m.type === 'load');
-      a.send({ type: 'loaded', matchId: load.matchId });
-      b.ws.close();
-      await new Promise((resolve) => b.ws.once('close', resolve));
-      c = peer(url);
-      await c.ready;
-      c.send({ type: 'resume', code: joined.room.code, token: bj.token });
-      const reissued = await c.wait((m) => m.type === 'load');
-      assert.equal(reissued.matchId, load.matchId);
-      assert.equal(service.rooms.get(joined.room.code).phase, 'loading');
-      c.send({ type: 'loaded', matchId: load.matchId });
-      await a.wait((m) => m.type === 'snapshot');
-      assert.equal(service.rooms.get(joined.room.code).phase, 'playing');
-    } finally {
-      a.ws.terminate();
-      b.ws.terminate();
-      c?.ws.terminate();
-      await service.close();
-    }
-  },
-);
+test('carried whole buildings retain their own mesh after city collapse on the joining client', () => {
+  const h = lot(20),
+    g = lot(20);
+  rememberBuilding(g.b);
+  const make = (o) => {
+    const bus = createBus(),
+      f = {
+        id: 'player',
+        isPlayer: true,
+        pos: new THREE.Vector3(0, 0, -22),
+        yaw: 0,
+        radius: 12,
+        height: 30,
+        intent: { grab: true, moveX: 0, moveZ: 0 },
+        _buf: {},
+        canAct: true,
+        opponent: { state: 'neutral' },
+        gapTo: () => 100,
+        facing: () => false,
+        recover() {
+          this.state = 'attacking';
+        },
+        _syncGate: noop,
+      };
+    const W = {
+      bus,
+      player: f,
+      rival: null,
+      arena: { info: {} },
+      match: { state: { phase: 'fight' } },
+      anims: { play: noop, carryY: () => 38 },
+    };
+    const ctx = {
+      scene: o.scene,
+      world: {},
+      player: { control: {} },
+      quality: { full: false },
+      forEachBuildingNear: (x, z, r, cb) => cb(o.b),
+      landmarkName: () => 'Tower',
+      collapseBuilding: (b) => {
+        b.destroyed = true;
+        o.im.setMatrixAt(0, new THREE.Matrix4().makeScale(0, 0, 0));
+      },
+      fx: { dustBurst: noop },
+      shake: noop,
+    };
+    return { f, props: createProps(ctx, W, { callout: noop, say: noop, pop: noop }) };
+  };
+  const a = make(h),
+    b = make(g);
+  assert.ok(a.props.pre(a.f, 0.016, false));
+  a.props.update(0.4);
+  const data = a.props.networkState();
+  b.props.applyNetworkState(data, () => g.b);
+  assert.equal(b.props.carrying(b.f).name, 'Tower');
+  const m = new THREE.Matrix4();
+  g.im.getMatrixAt(0, m);
+  assert.ok(m.determinant() > 0);
+  const expected = new THREE.Matrix4()
+    .fromArray(data[0].matrix)
+    .multiply(
+      new THREE.Matrix4().compose(
+        new THREE.Vector3(0, 10, 0),
+        new THREE.Quaternion(),
+        new THREE.Vector3(20, 20, 20),
+      ),
+    );
+  assert.ok(m.elements.every((v, i) => Math.abs(v - expected.elements[i]) < 1e-5));
+});
+test('city sync removes the same landmark and mirrors original military poses without executing guest AI', () => {
+  const a = lot(),
+    b = lot();
+  a.b.destroyed = true;
+  const enemy = { type: 'tank', hp: 20, maxHp: 50, root: new THREE.Group() };
+  enemy.root.position.set(70, 0, 160);
+  const ctx = (o) => ({
+    scene: o.scene,
+    world: { buildings: [o.b], enemies: [], shells: [], time: 15 },
+  });
+  const ca = ctx(a),
+    cb = ctx(b);
+  ca.world.enemies.push(enemy);
+  const source = createWorldSync(ca, {}),
+    target = createWorldSync(
+      cb,
+      {
+        collapse: (v) => {
+          v.destroyed = true;
+        },
+        enemy: () => ({ root: new THREE.Group() }),
+      },
+      { replica: true },
+    );
+  target.apply(source.capture());
+  assert.equal(b.b.destroyed, true);
+  assert.deepEqual(cb.world.enemies[0].root.position.toArray(), [70, 0, 160]);
+  source.dispose();
+  target.dispose();
+});

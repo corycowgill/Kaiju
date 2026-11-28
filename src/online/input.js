@@ -1,76 +1,21 @@
-import { createLocalMatch, LOCAL_KEYS } from '../localMultiplayer.js';
-export function createOnlineInput(client, { touch = false, paused = () => false } = {}) {
-  const pads = [...(navigator.getGamepads?.() || [])].filter((p) => p?.connected),
-    pad = pads[0];
-  const capture = createLocalMatch({
-    scheme: pad ? 'pads' : 'keyboard',
-    pads: pad ? [pad, pad] : [],
+// Reuse the shipped keyboard/mouse, controller and touch reader verbatim.
+import { sanitizeInput } from './protocol.js';
+export function sendOnlineInput(ctx, W, client, dt, enabled = true) {
+  W.input.update(dt);
+  const input = sanitizeInput({
+    ...W.player.intent,
+    faceYaw: ctx.player.yaw,
+    skip: W.input.ui.skip,
+    power: client.consumePower(),
   });
-  const pressed = {},
-    touchKeys = {},
-    overlay = document.createElement('div');
-  overlay.id = 'online-touch';
-  const buttons = [
-    ['up', '↑'],
-    ['left', '←'],
-    ['down', '↓'],
-    ['right', '→'],
-    ['strike', 'Strike'],
-    ['heavy', 'Heavy'],
-    ['grab', 'Grab'],
-    ['block', 'Block'],
-    ['finisher', 'Finisher'],
-    ['taunt', 'Taunt'],
-    ['beam', 'Beam'],
-    ['roar', 'Roar'],
-    ['charge', 'Charge'],
-    ['stomp', 'Stomp'],
-    ['sprint', 'Sprint'],
-  ];
-  for (const [action, label] of buttons) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = label;
-    button.dataset.action = action;
-    const key = LOCAL_KEYS[0][action];
-    button.onpointerdown = (e) => {
-      e.preventDefault();
-      button.setPointerCapture(e.pointerId);
-      touchKeys[key] = true;
-      pressed[key] = true;
-    };
-    const release = (e) => {
-      e.preventDefault();
-      delete touchKeys[key];
-    };
-    button.onpointerup = release;
-    button.onpointercancel = release;
-    button.onlostpointercapture = release;
-    overlay.append(button);
+  const pad = ctx.input.pad;
+  if (!input.power) {
+    if (ctx.input.held('Digit1') || pad.pressed(2)) input.power = 'beam';
+    else if (ctx.input.held('Digit2') || pad.pressed(13)) input.power = 'roar';
+    else if (ctx.input.held('Digit3') || pad.pressed(3)) input.power = 'charge';
+    else if (ctx.input.held('Space') || pad.pressed(5)) input.power = 'stomp';
+    else if (input.finisher && !W.grapple.canFinisher(W.player)) input.power = 'ult';
   }
-  if (touch) document.body.append(overlay);
-  return {
-    enabled: true,
-    online: true,
-    versus: client.room.mode === 'vs',
-    missing: [],
-    seats: capture.seats,
-    pausePressed: false,
-    label: (i) => client.room.seats[i === 0 ? client.seat : 1 - client.seat]?.name || '',
-    suppress() {
-      capture.suppress();
-      for (const k in touchKeys) delete touchKeys[k];
-    },
-    poll(keys, padsNow, now, keyHits) {
-      capture.poll({ ...keys, ...touchKeys }, padsNow, now, { ...keyHits, ...pressed });
-      for (const k in pressed) delete pressed[k];
-      const raw = capture.seats[0].input;
-      this.pausePressed = capture.pausePressed;
-      if (paused() || document.hidden || capture.missing.length) client.input({});
-      else client.input(raw);
-    },
-    dispose() {
-      overlay.remove();
-    },
-  };
+  if (!enabled) client.input({});
+  else client.input(input);
 }
