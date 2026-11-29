@@ -14,6 +14,7 @@ import { createSpots } from '../wrestling/spots.js';
 import { createCommentary } from '../wrestling/commentary.js';
 import { createWorldSync } from './world.js';
 import { sendOnlineInput } from './input.js';
+import { matchConnectionStatus } from './client.js';
 const matrices = [new THREE.Matrix4(), new THREE.Matrix4()],
   positions = [new THREE.Vector3(), new THREE.Vector3()],
   rotations = [new THREE.Quaternion(), new THREE.Quaternion()],
@@ -109,9 +110,9 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
     return d;
   };
   const render = (dt) => {
-    sendOnlineInput(ctx, W, client, dt, inputEnabled());
+    sendOnlineInput(ctx, W, client, dt, inputEnabled() && client.room?.hostActive !== false);
     if (!queue.length) {
-      status.textContent = i18n.t('Loading fighters…');
+      status.textContent = i18n.t(matchConnectionStatus(client));
       return;
     }
     // Both bodies use the same clock; holds and throws must stay paired.
@@ -130,7 +131,10 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
     Object.assign(W.match.state, m);
     for (const key of ['hold', 'pin', 'fin']) {
       const value = fields(s[key]);
-      Object.assign(W.grapple[key], value, { A: W[value.who] || null, V: W[value.target] || null });
+      Object.assign(W.grapple[key], value, {
+        A: W[value.who] || null,
+        V: W[value.target] || null,
+      });
     }
     for (let i = 0; i < 2; i++) {
       const f = i ? W.rival : W.player,
@@ -188,7 +192,10 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
     const spotState = {
       ...mixed,
       props: (mixed.props || []).map(fields),
-      weapons: (mixed.weapons || []).map((v) => ({ ...v, owner: mapId(v.owner) })),
+      weapons: (mixed.weapons || []).map((v) => ({
+        ...v,
+        owner: mapId(v.owner),
+      })),
     };
     W.spots.applyNetworkState(spotState, sync.lookup);
     sync.apply(s.world);
@@ -201,10 +208,8 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
     W.cam.update(dt, dt);
     W.hud.update(dt, dt);
     W.booth.update(dt, dt);
-    const stale = performance.now() - client.receivedAt > 1500,
-      own = client.seat === 0 ? 'player' : 'rival';
-    status.textContent =
-      !s.result && (!client.connected || stale) ? i18n.t('Connection lost. Reconnecting…') : '';
+    const own = client.seat === 0 ? 'player' : 'rival';
+    status.textContent = s.result ? '' : i18n.t(matchConnectionStatus(client));
     if (s.tick !== lastTick) {
       lastTick = s.tick;
       for (const event of s.events) {
@@ -229,7 +234,12 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
     W,
     start({ rival }) {
       const P = ctx.player;
-      W.player = createFighter(ctx, W, { id: 'player', key: P.key, cfg: P.cfg, glb: P.glb });
+      W.player = createFighter(ctx, W, {
+        id: 'player',
+        key: P.key,
+        cfg: P.cfg,
+        glb: P.glb,
+      });
       W.rival = createFighter(ctx, W, { id: 'rival', ...rival });
       W.player.opponent = W.rival;
       W.rival.opponent = W.player;

@@ -20,6 +20,7 @@ export class OnlineClient extends EventTarget {
     this.token = '';
     this.matchId = '';
     this.snapshot = null;
+    this.receivedAt = 0;
     this.connected = false;
     this.seq = 0;
     this.pending = sanitizeInput();
@@ -31,6 +32,11 @@ export class OnlineClient extends EventTarget {
     this.remotePending = sanitizeInput();
     this.remoteAt = 0;
     this.power = '';
+    this.activityChanged = () => this.sendActivity();
+  }
+  sendActivity() {
+    if (this.token && this.seat === 0)
+      this.send({ type: 'activity', active: !globalThis.document?.hidden });
   }
   emit(type, detail) {
     this.dispatchEvent(new CustomEvent(type, { detail }));
@@ -39,6 +45,7 @@ export class OnlineClient extends EventTarget {
     this.close();
     this.url = serverURL(address);
     this.closed = false;
+    globalThis.document?.addEventListener('visibilitychange', this.activityChanged);
     this.openSocket();
   }
   openSocket() {
@@ -47,11 +54,13 @@ export class OnlineClient extends EventTarget {
     this.ws = ws;
     ws.onopen = () => {
       if (gen !== this.generation) return;
-      this.connected = true;
-      this.emit('connection', true);
       if (this.token && this.room)
         this.send({ type: 'resume', code: this.room.code, token: this.token });
-      else this.emit('available');
+      else {
+        this.connected = true;
+        this.emit('connection', true);
+        this.emit('available');
+      }
     };
     ws.onmessage = ({ data }) => {
       if (gen !== this.generation) return;
@@ -71,6 +80,9 @@ export class OnlineClient extends EventTarget {
         this.seat = m.seat;
         this.token = m.token;
         this.seq = 0;
+        this.connected = true;
+        this.emit('connection', true);
+        this.sendActivity();
         this.emit('room', this.room);
       }
       if (m.type === 'room') {
@@ -119,8 +131,8 @@ export class OnlineClient extends EventTarget {
       }
     };
     ws.onclose = (event) => {
-      this.lastClose = { code: event.code, reason: event.reason };
       if (gen !== this.generation) return;
+      this.lastClose = { code: event.code, reason: event.reason };
       this.connected = false;
       this.emit('connection', false);
       if (!this.closed && this.token) this.retry = setTimeout(() => this.openSocket(), 1500);
@@ -183,6 +195,7 @@ export class OnlineClient extends EventTarget {
   }
   close() {
     this.closed = true;
+    globalThis.document?.removeEventListener('visibilitychange', this.activityChanged);
     clearTimeout(this.retry);
     this.generation++;
     this.ws?.close();
@@ -191,10 +204,22 @@ export class OnlineClient extends EventTarget {
     this.token = '';
     this.matchId = '';
     this.snapshot = null;
+    this.receivedAt = 0;
     this.connected = false;
     this.pending = sanitizeInput();
     this.remotePending = sanitizeInput();
     this.remoteAt = 0;
     this.power = '';
   }
+}
+
+// A delayed host frame is different from a lost WebSocket connection.
+export function matchConnectionStatus(client, now = performance.now()) {
+  if (!client.connected) return 'Connection lost. Reconnecting…';
+  if (client.room?.seats?.some((s) => s && !s.connected))
+    return 'Waiting for opponent to reconnect…';
+  if (client.room?.phase === 'loading') return 'Waiting for both players to finish loading…';
+  if (client.room?.hostActive === false) return 'Host switched away. Match paused…';
+  if (!client.snapshot || now - client.receivedAt > 3000) return 'Waiting for host game state…';
+  return '';
 }

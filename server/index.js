@@ -64,6 +64,7 @@ export function createOnlineServer({
       mode: r.mode,
       city: r.city,
       phase: r.phase,
+      hostActive: r.seats[0]?.active !== false,
       seats: r.seats.map((s) =>
         s
           ? {
@@ -88,7 +89,8 @@ export function createOnlineServer({
     s.lostAt = now();
     s.ready = false;
     if (explicit && r.game) forfeit(r, seat);
-    if (r.phase === 'lobby' || (explicit && !r.game)) r.seats[seat] = null;
+    // Keep the resume token through temporary Wi-Fi drops, including in the lobby.
+    if (explicit && !r.game) r.seats[seat] = null;
     ws.roomCode = null;
     roomUpdate(r);
   }
@@ -99,11 +101,18 @@ export function createOnlineServer({
     r.started = now();
     roomUpdate(r);
     if (state) {
-      state.result = { winner: seat === 0 ? 'rival' : 'player', reason: 'disconnect' };
+      state.result = {
+        winner: seat === 0 ? 'rival' : 'player',
+        reason: 'disconnect',
+      };
       state.tick++;
       r.game.snapshot = state;
       broadcast(r, { type: 'snapshot', matchId: r.matchId, state });
-    } else broadcast(r, { type: 'error', message: 'Match interrupted. No result recorded.' });
+    } else
+      broadcast(r, {
+        type: 'error',
+        message: 'Match interrupted. No result recorded.',
+      });
   }
   function beginLoading(r) {
     r.game = null;
@@ -120,8 +129,18 @@ export function createOnlineServer({
   }
   const server = http.createServer(async (req, res) => {
     if (req.url === '/health') {
-      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-      res.end(JSON.stringify({ ok: true, protocol: PROTOCOL, rooms: rooms.size }));
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store',
+      });
+      res.end(
+        JSON.stringify({
+          ok: true,
+          protocol: PROTOCOL,
+          rooms: rooms.size,
+          build: process.env.RENDER_GIT_COMMIT?.slice(0, 12) || 'development',
+        }),
+      );
       return;
     }
     if (serveGame && ['GET', 'HEAD'].includes(req.method))
@@ -231,7 +250,12 @@ export function createOnlineServer({
           s.seq = -1;
           ws.roomCode = r.code;
           ws.seat = seat;
-          send(ws, { type: 'joined', seat, token: s.token, room: publicRoom(r) });
+          send(ws, {
+            type: 'joined',
+            seat,
+            token: s.token,
+            room: publicRoom(r),
+          });
           roomUpdate(r);
           if (r.matchId && ['loading', 'playing', 'over'].includes(r.phase))
             send(ws, { type: 'load', matchId: r.matchId, room: publicRoom(r) });
@@ -272,6 +296,7 @@ export function createOnlineServer({
             token: token(),
             ws,
             ready: false,
+            active: true,
             loaded: false,
             rematch: false,
             seq: -1,
@@ -280,7 +305,12 @@ export function createOnlineServer({
           r.seats[seat] = s;
           ws.roomCode = r.code;
           ws.seat = seat;
-          send(ws, { type: 'joined', seat, token: s.token, room: publicRoom(r) });
+          send(ws, {
+            type: 'joined',
+            seat,
+            token: s.token,
+            room: publicRoom(r),
+          });
           roomUpdate(r);
           return;
         }
@@ -290,6 +320,11 @@ export function createOnlineServer({
           s.ready = !!m.ready;
           if (r.seats.every((v) => v?.ready && v.ws)) beginLoading(r);
           else roomUpdate(r);
+        } else if (m.type === 'activity') {
+          if (ws.seat === 0 && typeof m.active === 'boolean' && s.active !== m.active) {
+            s.active = m.active;
+            roomUpdate(r);
+          }
         } else if (m.type === 'loaded') {
           if (m.matchId !== r.matchId || !['loading', 'playing', 'over'].includes(r.phase)) return;
           s.loaded = true;
@@ -301,7 +336,11 @@ export function createOnlineServer({
             roomUpdate(r);
           }
           if (r.game?.snapshot)
-            send(ws, { type: 'snapshot', matchId: r.matchId, state: r.game.snapshot });
+            send(ws, {
+              type: 'snapshot',
+              matchId: r.matchId,
+              state: r.game.snapshot,
+            });
         } else if (m.type === 'input') {
           if (r.phase !== 'playing' || !s.loaded || m.matchId !== r.matchId) return;
           if (!Number.isSafeInteger(m.seq) || m.seq <= s.seq) return;
@@ -330,7 +369,11 @@ export function createOnlineServer({
             r.started = time;
             roomUpdate(r);
           }
-          broadcast(r, { type: 'snapshot', matchId: r.matchId, state: m.state });
+          broadcast(r, {
+            type: 'snapshot',
+            matchId: r.matchId,
+            state: m.state,
+          });
         } else if (m.type === 'rematch') {
           if (r.phase !== 'over') return;
           s.rematch = true;
@@ -354,7 +397,9 @@ export function createOnlineServer({
   const timer = setInterval(() => {
     for (const r of rooms.values())
       if (r.game && r.phase === 'playing') {
-        if (now() - r.lastState > 20000) {
+        // Allow a backgrounded host or a slow first frame to recover.
+        // Actual socket disconnects still use the normal reconnect window.
+        if (r.seats[0]?.ws && now() - r.lastState > 120000) {
           forfeit(r, 0);
           continue;
         }
@@ -363,8 +408,21 @@ export function createOnlineServer({
             forfeit(r, i);
       }
     for (const [id, r] of rooms) {
-      if (r.phase === 'loading' && now() - r.started > 120000) {
-        broadcast(r, { type: 'error', message: 'Loading timed out. Create a new room.' });
+      if (r.phase === 'lobby') {
+        let changed = false;
+        r.seats.forEach((s, i) => {
+          if (s && !s.ws && now() - s.lostAt > reconnectMs) {
+            r.seats[i] = null;
+            changed = true;
+          }
+        });
+        if (changed) roomUpdate(r);
+      }
+      if (r.phase === 'loading' && now() - r.started > 300000) {
+        broadcast(r, {
+          type: 'error',
+          message: 'Loading timed out. Create a new room.',
+        });
         r.seats.forEach((s) => {
           if (s?.ws) s.ws.roomCode = null;
         });
@@ -376,7 +434,10 @@ export function createOnlineServer({
         (r.phase === 'lobby' && now() - r.created > 1800000) ||
         (r.phase === 'over' && now() - r.started > 600000)
       ) {
-        broadcast(r, { type: 'error', message: 'This room is no longer available.' });
+        broadcast(r, {
+          type: 'error',
+          message: 'This room is no longer available.',
+        });
         r.seats.forEach((s) => {
           if (s?.ws) s.ws.roomCode = null;
         });

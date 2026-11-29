@@ -28,8 +28,12 @@ Use the normal wrestling controls:
 Each player has their own original fight/free camera and HUD. Menus do not pause
 an online match: your fighter receives neutral controls while your menu is open.
 Keep the room host's game active; the host simulates the city for both players.
-An unavailable host or lost connection has a 20-second reconnect window, then a
-forfeit. There is no host migration or page-reload resume. Both players must
+A lost socket connection has a 20-second reconnect window, including in the
+lobby. If the host switches away, the guest sees a paused-host message; returning
+to the game resumes synchronization. A connected host has up to two minutes to
+resume sending state before a forfeit, including while rendering the first frames.
+Cold city downloads have a five-minute loading window. Loading, delayed host state
+and a disconnected socket have distinct status messages. There is no host migration or page-reload resume. Both players must
 request a rematch; online matches never silently replace a human with AI.
 
 Each player's active local profile records their own result as Online Wrestling
@@ -78,7 +82,7 @@ The optional development static server serves game files, not private/server fil
 ## Render deployment
 
 GitHub Pages serves the game; Render serves the WebSocket endpoint `/online` and
-health endpoint `/health`. Existing manually created Render services continue to
+health endpoint `/health` (including the deployed commit in `build`). Existing manually created Render services continue to
 use `server/Dockerfile` on branch `main`.
 
 | Setting | Value |

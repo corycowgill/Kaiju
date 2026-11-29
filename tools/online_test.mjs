@@ -10,7 +10,7 @@ import {
   validHostState,
   buildingKey,
 } from '../src/online/protocol.js';
-import { serverURL } from '../src/online/client.js';
+import { serverURL, matchConnectionStatus, OnlineClient } from '../src/online/client.js';
 import { createCarver } from '../src/wrestling/carve.js';
 import { createProps } from '../src/wrestling/props.js';
 import { createBus } from '../src/wrestling/events.js';
@@ -29,7 +29,13 @@ function state(tick = 1) {
   });
   return {
     tick,
-    match: { phase: 'fight', bestOf: 3, playerFalls: 0, rivalFalls: 0, time: 1 },
+    match: {
+      phase: 'fight',
+      bestOf: 3,
+      playerFalls: 0,
+      rivalFalls: 0,
+      time: 1,
+    },
     fighters: [fighter('godzilla'), fighter('mecha')],
     events: [],
     world: { destroyed: [], damaged: [], units: [], projectiles: [], time: 1 },
@@ -78,8 +84,8 @@ function peer(url) {
     },
   };
 }
-async function room({ reconnectMs = 20000, mode = 'title', city = 'chicago' } = {}) {
-  const service = createOnlineServer({ reconnectMs }),
+async function room({ reconnectMs = 20000, mode = 'title', city = 'chicago', now } = {}) {
+  const service = createOnlineServer({ reconnectMs, now }),
     address = await service.listen(0, '127.0.0.1'),
     url = `ws://127.0.0.1:${address.port}/online`,
     a = peer(url),
@@ -199,7 +205,9 @@ test(
       await r.start();
       const snapshot = state();
       snapshot.world.destroyed = ['tower@1.00,2.00'];
-      snapshot.spots = { props: [{ who: 'player', b: 'tower', phase: 'carry' }] };
+      snapshot.spots = {
+        props: [{ who: 'player', b: 'tower', phase: 'carry' }],
+      };
       r.a.send({ type: 'state', matchId: r.matchId, state: snapshot });
       await r.b.wait((m) => m.type === 'snapshot');
       r.b.ws.close();
@@ -293,7 +301,9 @@ test(
       c?.ws.terminate();
       await r.close();
     }
-    const service = createOnlineServer({ allowedOrigins: ['https://game.example.com'] });
+    const service = createOnlineServer({
+      allowedOrigins: ['https://game.example.com'],
+    });
     const address = await service.listen(0, '127.0.0.1');
     try {
       await new Promise((resolve, reject) => {
@@ -420,7 +430,10 @@ test('carried whole buildings retain their own mesh after city collapse on the j
       fx: { dustBurst: noop },
       shake: noop,
     };
-    return { f, props: createProps(ctx, W, { callout: noop, say: noop, pop: noop }) };
+    return {
+      f,
+      props: createProps(ctx, W, { callout: noop, say: noop, pop: noop }),
+    };
   };
   const a = make(h),
     b = make(g);
@@ -472,4 +485,152 @@ test('city sync removes the same landmark and mirrors original military poses wi
   assert.deepEqual(cb.world.enemies[0].root.position.toArray(), [70, 0, 160]);
   source.dispose();
   target.dispose();
+});
+
+// A room must retain both identities while mobile browsers reconnect.
+test('temporary lobby disconnect preserves the seat and token before ready', async () => {
+  const service = createOnlineServer();
+  const address = await service.listen(0, '127.0.0.1');
+  const url = `ws://127.0.0.1:${address.port}/online`;
+  const a = peer(url),
+    b = peer(url);
+  let resumed;
+  try {
+    await Promise.all([a.ready, b.ready]);
+    a.send({
+      type: 'create',
+      city: 'chicago',
+      mode: 'title',
+      fighter: 'godzilla',
+    });
+    const host = await a.wait((m) => m.type === 'joined');
+    b.send({ type: 'join', code: host.room.code, fighter: 'mecha' });
+    const guest = await b.wait((m) => m.type === 'joined');
+    b.ws.close();
+    await a.wait((m) => m.type === 'room' && m.room.seats[1]?.connected === false);
+    resumed = peer(url);
+    await resumed.ready;
+    resumed.send({ type: 'resume', code: host.room.code, token: guest.token });
+    const joined = await resumed.wait((m) => m.type === 'joined');
+    assert.equal(joined.seat, 1);
+    assert.equal(joined.token, guest.token);
+    a.send({ type: 'ready', ready: true });
+    resumed.send({ type: 'ready', ready: true });
+    await resumed.wait((m) => m.type === 'load');
+  } finally {
+    a.ws.terminate();
+    b.ws.terminate();
+    resumed?.ws.terminate();
+    await service.close();
+  }
+});
+
+test('slow first frames and a backgrounded host recover without a false disconnect forfeit', async () => {
+  let clock = Date.now();
+  const r = await room({ now: () => clock });
+  try {
+    await r.start();
+    clock += 25000;
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    assert.equal(r.service.rooms.get(r.code).phase, 'playing');
+    r.a.send({ type: 'state', matchId: r.matchId, state: state() });
+    await r.b.wait((m) => m.type === 'snapshot');
+    r.a.send({ type: 'activity', active: false });
+    await r.b.wait((m) => m.type === 'room' && m.room.hostActive === false);
+    clock += 25000;
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    assert.equal(r.service.rooms.get(r.code).phase, 'playing');
+    r.a.send({ type: 'activity', active: true });
+    await r.b.wait((m) => m.type === 'room' && m.room.hostActive === true);
+    r.a.send({ type: 'state', matchId: r.matchId, state: state(2) });
+    await r.b.wait((m) => m.type === 'snapshot' && m.state.tick === 2);
+  } finally {
+    await r.close();
+  }
+});
+test('match status distinguishes transport loss, loading, host pause and delayed frames', () => {
+  const client = {
+    connected: true,
+    room: {
+      phase: 'loading',
+      seats: [{ connected: true }, { connected: true }],
+    },
+  };
+  assert.match(matchConnectionStatus(client, 5000), /finish loading/);
+  client.room.phase = 'playing';
+  assert.match(matchConnectionStatus(client, 5000), /host game state/);
+  client.room.hostActive = false;
+  assert.match(matchConnectionStatus(client, 5000), /Match paused/);
+  client.room.hostActive = true;
+  client.snapshot = state();
+  client.receivedAt = 4500;
+  assert.equal(matchConnectionStatus(client, 5000), '');
+  client.room.seats[0].connected = false;
+  assert.match(matchConnectionStatus(client, 5000), /opponent to reconnect/);
+  client.connected = false;
+  assert.match(matchConnectionStatus(client, 5000), /Connection lost/);
+});
+function event(client, type, predicate = () => true) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      client.removeEventListener(type, receive);
+      reject(Error('Timed out waiting for ' + type));
+    }, 8000);
+    const receive = (e) => {
+      if (predicate(e.detail)) {
+        clearTimeout(timer);
+        client.removeEventListener(type, receive);
+        resolve(e.detail);
+      }
+    };
+    client.addEventListener(type, receive);
+  });
+}
+test(
+  'real browser client resumes the same loading match after a socket drop',
+  { timeout: 15000 },
+  async () => {
+    const r = await room();
+    const client = new OnlineClient();
+    try {
+      const available = event(client, 'available');
+      client.connect(r.url);
+      await available;
+      // Transfer the guest seat to the actual game client during the loading barrier.
+      const load = event(client, 'load');
+      client.send({ type: 'resume', code: r.code, token: r.bj.token });
+      assert.equal((await load).fresh, true);
+      const disconnected = event(client, 'connection', (v) => !v);
+      client.ws.close();
+      await disconnected;
+      const resumed = await event(client, 'load');
+      assert.equal(resumed.fresh, false);
+      assert.equal(resumed.matchId, r.matchId);
+      assert.equal(client.connected, true);
+      assert.equal(client.seat, 1);
+      const playing = event(client, 'room', (v) => v.phase === 'playing');
+      r.a.send({ type: 'loaded', matchId: r.matchId });
+      client.send({ type: 'loaded', matchId: r.matchId });
+      await playing;
+      const snapshot = event(client, 'snapshot');
+      r.a.send({ type: 'state', matchId: r.matchId, state: state() });
+      assert.equal((await snapshot).tick, 1);
+    } finally {
+      client.leave();
+      await r.close();
+    }
+  },
+);
+
+test('cold city downloads can finish after two minutes without losing the room', async () => {
+  let clock = Date.now();
+  const r = await room({now: () => clock});
+  try {
+    clock += 125000;
+    await new Promise(resolve => setTimeout(resolve, 150));
+    assert.equal(r.service.rooms.get(r.code).phase, 'loading');
+    await r.start();
+    r.a.send({type:'state',matchId:r.matchId,state:state()});
+    await r.b.wait(m => m.type === 'snapshot');
+  } finally {await r.close();}
 });
