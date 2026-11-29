@@ -64,7 +64,7 @@ export function createOnlineHost(mode, ctx, client, hooks) {
   };
   const publish = (force = false) => {
     const now = performance.now();
-    if (!sync || (!force && now - last < 50)) return;
+    if (!sync || (!force && now - last < 50) || !client.canPublish(force || !!result)) return;
     last = now;
     client.publish(capture());
   };

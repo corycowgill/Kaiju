@@ -678,3 +678,89 @@ test('silent sockets outside loading are still removed by the heartbeat deadline
     assert.equal(a.ws.readyState,WebSocket.CLOSED);
   } finally {a.ws.terminate();await service.close();}
 });
+
+test('20 replay-created input readers release every touch and mash handler', async () => {
+  const {createInput} = await import('../src/wrestling/input.js');
+  const previous = globalThis.document;
+  class Control extends EventTarget {
+    live = 0;
+    addEventListener(...args) {super.addEventListener(...args);this.live++;}
+    removeEventListener(...args) {super.removeEventListener(...args);this.live--;}
+  }
+  const controls = new Map();
+  globalThis.document = {getElementById(id) {if(!controls.has(id))controls.set(id,new Control());return controls.get(id);}};
+  const held = new Set();
+  const ctx = {quality:{touchUI:true},player:{yaw:0,control:{moveYaw:0}},input:{
+    moveX:0,moveZ:0,sprint:false,attack:false,held:code=>held.has(code),pressed:()=>false,
+    registerTouchControl:noop,pad:{connected:false,reserve:noop,pressed:()=>false,down:()=>false,lt:0,axis:()=>0},
+    bindTouchButton(el,code) {const down=()=>held.add(code),up=()=>held.delete(code);el.addEventListener('touchstart',down);el.addEventListener('touchend',up);return()=>{el.removeEventListener('touchstart',down);el.removeEventListener('touchend',up);held.delete(code);};},
+  }};
+  try {
+    let count;
+    for(let replay=0;replay<20;replay++) {
+      const W={bus:createBus(),player:{intent:{},state:'neutral'},grapple:{hold:{}},match:{state:{phase:'fight'}}};
+      const reader=createInput(ctx,W);reader.start();
+      const live=[...controls.values()].reduce((n,el)=>n+el.live,0);
+      count ??= live;assert.equal(live,count,'listeners must not grow across replays');
+      controls.get('wr-btn-grab').dispatchEvent(new Event('touchstart'));
+      reader.update(1/60);assert.equal(W.player.intent.grabHeld,true);
+      controls.get('wr-mash-zone').dispatchEvent(new Event('touchstart'));
+      reader.update(1/60);assert.equal(W.player.intent.mash,1);
+      reader.dispose();
+      assert.equal(held.size,0);
+      assert.equal([...controls.values()].reduce((n,el)=>n+el.live,0),0);
+    }
+  } finally {globalThis.document=previous;}
+});
+
+test('a release bypasses input throttling, cancels queued attacks, and sends only once', () => {
+  const c=new OnlineClient(),sent=[];
+  c.connected=true;c.seat=1;c.room={phase:'playing'};c.matchId='test';c.send=m=>sent.push(m);
+  c.lastSend=performance.now();c.input({moveX:1,strike:true,block:true});
+  c.releaseInput();for(let i=0;i<240;i++)c.releaseInput();
+  assert.equal(sent.length,1);assert.equal(sent[0].type,'input');
+  for(const k of ['strike','block','grabHeld'])assert.equal(sent[0].input[k],false);
+  assert.equal(sent[0].input.moveX,0);assert.equal(c.pending.strike,false);
+  c.input({moveZ:1});c.releaseInput();assert.equal(sent.length,2);
+});
+
+test('stale held controls, power and mash state do not cross rematch boundaries', () => {
+  const c=new OnlineClient();
+  for(let i=0;i<20;i++){
+    c.pending=sanitizeInput({grab:true,moveX:1});c.remotePending=sanitizeInput({block:true,moveZ:1});
+    c.remoteAt=performance.now();c.power='beam';c.lastRemoteMash=performance.now();
+    c.resetInput();assert.equal(c.pending.grab,false);assert.equal(c.remotePending.block,false);
+    assert.equal(c.power,'');assert.equal(c.remoteAt,0);assert.equal(c.lastRemoteMash,0);
+  }
+});
+
+test('host skips all snapshot traversal while loading or transport is backed up', async () => {
+  const {createOnlineHost}=await import('../src/online/host.js');
+  let visits=0;
+  const world={time:0,enemies:[],shells:[],buildings:new Proxy([], {get(target,key){if(key===Symbol.iterator)visits++;return Reflect.get(target,key);}})};
+  const client=new OnlineClient();client.seat=0;client.connected=true;client.room={phase:'loading'};client.ws={readyState:1,bufferedAmount:0};
+  const fighter=()=>({key:'godzilla',pos:new THREE.Vector3(),root:new THREE.Group(),vel:new THREE.Vector3(),cd:{}});
+  const mode={W:{bus:createBus(),player:fighter(),rival:fighter(),match:{state:{phase:'idle'}},grapple:{hold:{},pin:{},fin:{}},spots:{networkState(){visits++;return {};}}},start:noop,update:noop,updateIdle:noop,dispose:noop};
+  const host=createOnlineHost(mode,{world},client,{timeScale:()=>1});host.start();
+  visits=0;for(let i=0;i<100;i++)host.update(1/60,1/60);
+  assert.equal(visits,0,'a loading match must not capture its entire world');
+  client.room.phase='playing';client.ws.bufferedAmount=64000;
+  for(let i=0;i<100;i++)host.updateIdle(1/60);
+  assert.equal(visits,0,'backpressure must skip capture, not only the final send');
+  host.dispose();
+});
+
+test('normal world frames reach only the guest, with results still acknowledged by both players', async () => {
+  const r=await room();
+  try {
+    await r.start();
+    for(let i=1;i<=20;i++)r.a.send({type:'state',matchId:r.matchId,state:state(i)});
+    await r.b.wait(m=>m.type==='snapshot'&&m.state.tick===20);
+    assert.equal(r.a.messages.filter(m=>m.type==='snapshot').length,0);
+    assert.equal(r.b.messages.filter(m=>m.type==='snapshot').length,20);
+    const result=state(21);result.result={winner:'player',reason:'match'};
+    r.a.send({type:'state',matchId:r.matchId,state:result});
+    await r.a.wait(m=>m.type==='snapshot'&&m.state.result);
+    await r.b.wait(m=>m.type==='snapshot'&&m.state.result);
+  } finally {await r.close();}
+});

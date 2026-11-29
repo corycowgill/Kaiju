@@ -93,7 +93,7 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
     lastEvent = 0,
     lastTick = -1,
     reported = false;
-  let sync;
+  let sync, lastWorld = null;
   const status = document.createElement('p');
   status.id = 'online-match-status';
   status.setAttribute('role', 'status');
@@ -198,8 +198,10 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
       })),
     };
     W.spots.applyNetworkState(spotState, sync.lookup);
-    sync.apply(s.world);
-    W.spots.applyNetworkState(spotState, sync.lookup);
+    if (s.world && s.world !== lastWorld) {
+      sync.apply(s.world); lastWorld = s.world;
+      W.spots.applyNetworkState(spotState, sync.lookup);
+    } else sync.update(dt * (s.timeScale ?? 1));
     W.anims.update(dt * (s.timeScale ?? 1), dt);
     W.vfx.update(dt * (s.timeScale ?? 1), dt);
     W.sfx.update(dt, dt);
@@ -283,6 +285,7 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
     },
     dispose() {
       client.removeEventListener('snapshot', receive);
+      queue.length = 0; lastWorld = null;
       W.running = false;
       for (const module of [
         W.input,

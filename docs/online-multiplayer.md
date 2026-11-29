@@ -129,3 +129,26 @@ whole carried buildings and military poses through the original modules.
 `npm run smoke` also exercises the original wrestling director and city assets.
 Browser checks use independent players and verify original HUD/camera/controls,
 travel outside the ring, city destruction, carried objects and military run-ins.
+
+## Replay and performance checks
+
+Online winners and losers can both request a rematch. Match disposal removes touch
+handlers and snapshot listeners. Scene teardown clears mover instance batches,
+and batches unused for 60 render frames expire without freeing source geometry; held keys, attacks and pending network commands
+are reset on rematch, focus loss and pause boundaries. A neutral release bypasses
+normal input throttling without flooding the connection while a menu stays open.
+
+The host checks transport backpressure before capturing the city. Normal snapshots
+go to the guest; the host keeps its own state locally. Results and forfeits still
+reach both players. The guest applies world poses once per received state and
+advances ambient animation between packets.
+
+For repeated original-rules CPU simulations with real city and rig assets:
+
+```sh
+KAIJU_REPLAY_ROUNDS=6 KAIJU_NETWORK_PROFILE=1 node tools/smoke_test.mjs --run desktop low chicago wrestling
+```
+
+The optional payload profile measures capture, JSON encoding/decoding and replica
+application with the seven military rigs and traffic. It reports CPU timings and
+packet size, without a GPU frame-rate claim.

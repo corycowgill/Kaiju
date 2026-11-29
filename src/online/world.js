@@ -91,6 +91,9 @@ export function createWorldSync(ctx, hooks, { replica = false } = {}) {
         time: ctx.world.time,
       };
     },
+    update(dt) {
+      for (const actor of ambient.values()) actor.mixer?.update(dt);
+    },
     apply(state) {
       if (!state) return;
       ctx.world.time = state.time;
@@ -187,6 +190,9 @@ export function createWorldSync(ctx, hooks, { replica = false } = {}) {
       shotMaterial.dispose();
       enemies.clear();
       shots.clear();
+      ambient.clear();
+      buildings.clear();
+      crowd.length = 0;
     },
   };
 }

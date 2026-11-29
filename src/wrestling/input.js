@@ -99,6 +99,7 @@ export function createInput(ctx, W) {
   let lastMash = -1, touchTaps = 0;
   let phaseT = 0;
   let touchBound = false;
+  const touchOffs = [];
   const touchUI = !!(ctx.quality && ctx.quality.touchUI);
 
   const onMashTouch = (e) => {
@@ -109,13 +110,14 @@ export function createInput(ctx, W) {
     if (touchBound) return;
     const doc = typeof document !== 'undefined' && document.getElementById ? document : null;
     if (!doc || !inp.bindTouchButton) return;
-    touchBound = true; // bindTouchButton has no undo: once per page
-    for (const [id, code] of TOUCH_IDS) { const el = doc.getElementById(id); if (el) inp.bindTouchButton(el, code); }
+    touchBound = true; // bindings belong to this match, including replay-created readers
+    for (const [id, code] of TOUCH_IDS) { const el = doc.getElementById(id); if (el) { const off = inp.bindTouchButton(el, code); if (off) touchOffs.push(off); } }
     const zone = doc.getElementById('wr-mash-zone');
     if (zone) {
       inp.registerTouchControl(zone);
       zone.addEventListener('touchstart', onMashTouch, { passive: false });
       zone.addEventListener('mousedown', onMashTouch);
+      touchOffs.push(() => { zone.removeEventListener('touchstart', onMashTouch); zone.removeEventListener('mousedown', onMashTouch); });
     }
   }
   function detectDevice() {
@@ -217,6 +219,8 @@ export function createInput(ctx, W) {
         && (inp.pressed(KEY.skip) || inp.pressed(KEY.skipAlt) || pad.pressed(PAD.skip) || inp.pressed(TOUCH.skip));
     },
     dispose() {
+      for (const off of touchOffs.splice(0)) off();
+      touchBound = false; touchTaps = 0; heavyArmed = false;
       for (const off of offs) off();
       offs = [];
       inp.pad.reserve(PAD.block, false);

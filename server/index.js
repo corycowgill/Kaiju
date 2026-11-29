@@ -373,11 +373,9 @@ export function createOnlineServer({
             r.started = time;
             roomUpdate(r);
           }
-          broadcast(r, {
-            type: 'snapshot',
-            matchId: r.matchId,
-            state: m.state,
-          });
+          const packet = { type: 'snapshot', matchId: r.matchId, state: m.state };
+          if (m.state.result) broadcast(r, packet);
+          else send(r.seats[1]?.ws, packet);
         } else if (m.type === 'rematch') {
           if (r.phase !== 'over') return;
           s.rematch = true;

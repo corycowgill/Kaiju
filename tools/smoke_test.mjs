@@ -322,6 +322,29 @@ await step('military animation holds', () => {
     if (soldier._currentAnim !== 'runAndShoot' || soldier._moveSpeed <= 0) fail('military: infantry run-and-shoot plays without movement');
   }
 });
+if (process.env.KAIJU_NETWORK_PROFILE) await step('online CPU payload profile', async () => {
+  const {createWorldSync} = await imp('online/world.js');
+  const units=Object.values(spawned).filter(e=>e.type&&e.root);
+  const ctors=new Map(units.map(e=>[e.type,e.constructor]));
+  const guestScene=new THREE.Scene();
+  const host=createWorldSync({scene,world:{...world,buildings:res.buildings,enemies:units,shells:[]}}, {ambient:()=>({cars:traffic.cars,civilians:traffic.civs})});
+  const guest=createWorldSync({scene:guestScene,world:{...world,buildings:res.buildings,enemies:[],shells:[]}}, {
+    ambient:()=>({cars:[],civilians:[]}),
+    enemy:(type,x,z)=>new (ctors.get(type))(x,z),
+    makeAmbient:type=>(type==='cars'?city.spawnCars:city.spawnCivilians)(guestScene,1,350)[0],
+    collapse:noop,
+    disposeEnemy:e=>e.root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton?.dispose();}),
+  },{replica:true});
+  const samples=[];let bytes=0;
+  for(let frame=0;frame<64;frame++){
+    const start=performance.now(),data=JSON.stringify(host.capture());bytes=Math.max(bytes,Buffer.byteLength(data));
+    guest.apply(JSON.parse(data));guest.update(1/60);samples.push(performance.now()-start);
+  }
+  samples.sort((a,b)=>a-b);
+  log(`[online CPU] ${units.length} real military rigs, 16 traffic actors, ${bytes} bytes/frame; capture+encode+decode+apply p50=${samples[32].toFixed(2)} ms p95=${samples[60].toFixed(2)} ms; normal host echo bytes=0`);
+  if(bytes+4096>8*1024*1024/20)fail('online snapshot exceeds the server per-second byte budget at 20Hz');
+  host.dispose();guest.dispose();
+});
 const trisOf = (root) => { let t = 0; root?.traverse((o) => { if (o.isMesh) { const g = o.geometry; t += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return t; };
 
 // Wrestling mode (src/wrestling/, composed by index.js; game.js itself is not importable
@@ -452,7 +475,10 @@ if (mode === 'wrestling') await step('wrestling', async () => {
       return gu.call(this, dt);
     };
   }
-  for (let round = 0; round < 2; round++) {
+  let replaySceneRoots = null;
+  const replayRounds = Math.max(2, Math.min(20, Number(process.env.KAIJU_REPLAY_ROUNDS) || 2));
+  for (let round = 0; round < replayRounds; round++) {
+    const replayStart = performance.now();
     over = null; P.hp = P.maxHp; P.rage = 0; upgradesOffered = 0;
     blocks.length = 0;
     drive.player = {}; drive.rival = {};
@@ -698,6 +724,9 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     for (const name of Object.keys(qa.events.counts)) if (!EVENTS[name]) fail(`wrestling: emitted an unlisted event '${name}'`);
     const rivalRoot = W.rival.root;
     wr.dispose();
+    if (replaySceneRoots === null) replaySceneRoots = scene.children.length;
+    else if (scene.children.length !== replaySceneRoots) fail('wrestling replay leaked scene roots');
+    if (process.env.KAIJU_REPLAY_ROUNDS) log(`[replay ${round+1}/${replayRounds}] simulation ${(performance.now()-replayStart).toFixed(1)} ms; scene roots ${scene.children.length}`);
     if (rivalRoot.parent || kaijuGLB.mecha.root.parent) fail('wrestling: dispose() left the rival in the scene');
     if (rivalBody !== null || control.external) fail('wrestling: dispose() left the rival registered / the player under external control');
     if (kaijuGLB.godzilla.root.rotation.order !== 'XYZ' || kaijuGLB.godzilla.root.rotation.x !== 0) fail('wrestling: dispose() left the player root tilted / with a changed rotation order');

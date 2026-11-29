@@ -5,3 +5,5 @@ body.online-play #wr-defend-btn{display:none!important}body:not(.online-play) .o
 @media(max-width:600px){.on-head,.on-scroll{padding:16px}.on-grid{grid-template-columns:1fr}.on-dialog{max-height:95dvh}}
 
 .on-settings { margin:14px 0; padding:10px 12px; border:1px solid #665840;color:#c6b38d;font-size:14px }.on-settings summary {cursor:pointer;letter-spacing:1px}.on-settings label{font-size:14px}
+/* Solo title wins offer Defend; an online winner must request the human rematch. */
+body.online-play #gameover.wr-win #goRetryBtn { display: inline-block; }

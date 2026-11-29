@@ -1099,3 +1099,27 @@ test('every booth line a match can speak is in its preloaded voice set (matchVoi
     }
   }
 });
+
+test('mover batches release their buffers on replay and expire unused debris without freeing live source geometry', async () => {
+  const {batchMovers,resetMoverBatches}=await import('../src/carBatch.js');
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(60,1,.1,100);
+  camera.position.z=20;
+  const material=new THREE.MeshBasicMaterial();let freed=0;
+  resetMoverBatches();
+  for(let replay=0;replay<20;replay++){
+    const geometry=new THREE.BoxGeometry(),part=new THREE.Mesh(geometry,material),actor={root:new THREE.Group()};
+    let sourceFreed=0;geometry.addEventListener('dispose',()=>sourceFreed++);
+    actor.root.add(part);scene.add(actor.root);
+    batchMovers([[[actor],a=>a.root]],scene,camera,false);
+    const batches=scene.children.filter(o=>o.userData.carBatch);assert.equal(batches.length,1);
+    batches[0].addEventListener('dispose',()=>freed++);
+    resetMoverBatches();assert.equal(scene.children.filter(o=>o.userData.carBatch).length,0);
+    assert.equal(sourceFreed,0,'a batch does not own a live actor’s geometry');
+    batchMovers([[[actor],a=>a.root]],scene,camera,false);
+    for(let frame=0;frame<60;frame++)batchMovers([],scene,camera);
+    assert.equal(scene.children.filter(o=>o.userData.carBatch).length,0,'unused batches must expire');
+    assert.equal(sourceFreed,0);
+    actor.root.removeFromParent();geometry.dispose();
+  }
+  assert.equal(freed,20);assert.equal(scene.children.length,0);material.dispose();resetMoverBatches();
+});

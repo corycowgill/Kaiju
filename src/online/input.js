@@ -16,6 +16,6 @@ export function sendOnlineInput(ctx, W, client, dt, enabled = true) {
     else if (ctx.input.held('Space') || pad.pressed(5)) input.power = 'stomp';
     else if (input.finisher && !W.grapple.canFinisher(W.player)) input.power = 'ult';
   }
-  if (!enabled) client.input({});
+  if (!enabled) client.releaseInput();
   else client.input(input);
 }

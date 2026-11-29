@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.2', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.3', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -32,7 +32,7 @@ import { Pickup, rollDrop } from './pickups.js';
 import audio from './audio.js';
 import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps } from './assetCache.js';
 import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, setQualityAndReload } from './quality.js';
-import { batchCars, batchMovers } from './carBatch.js';
+import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { KAIJU_POWERS, spawnKaijuPower, updateKaijuPowers, resetKaijuPowers } from './kaijuPowers.js';
 import { releasePowerPart, warmPowerPool } from './powerVfx.js';
@@ -209,6 +209,7 @@ function togglePause(on = !state.paused) {
   if (state.upgradePending || state.gameOver) return;
   if (!on && localMatch?.missing.length) { toast('RECONNECT THE MISSING CONTROLLER TO RESUME', 'bad'); return; }
   localMatch?.suppress();
+  clearRunInput();
   state.paused = on;
   if (on) document.exitPointerLock?.();
 }
@@ -1619,7 +1620,7 @@ window.addEventListener('mouseup', (e) => { if (e.button === 0) state.mouseDown 
 // The right button is a gameplay button outside the classic mode: no browser menu mid-match
 window.addEventListener('contextmenu', (e) => { if (state.kaiju && !state.gameOver && _mode !== MODES.waves) e.preventDefault(); });
 renderer.domElement.addEventListener('contextmenu',e=>{if(lone)e.preventDefault();});
-window.addEventListener('blur',()=>{state.mouseDown=state.aimDown=false;for(const key of Object.keys(keys))if(keys[key])_setKey(key,false);});
+
 window.addEventListener('wheel', (e) => { _in.wheel += e.deltaY; }, { passive: true });
 
 renderer.domElement.addEventListener('click', () => {
@@ -2010,6 +2011,23 @@ function resetJoystick() {
   setKnob(0, 0);
   if (joystickEl) { joystickEl.style.transform = ''; joystickEl.classList.remove('active'); }
 }
+
+// Reset held controls at focus/menu/match boundaries; a lost key-up must not
+// carry a held attack, joystick or keyboard direction into the next match.
+function clearRunInput() {
+  state.mouseDown = state.aimDown = false;
+  for (const code of Object.keys(keys)) keys[code] = false;
+  for (const code of Object.keys(_keyHit)) delete _keyHit[code];
+  for (const code of Object.keys(_keyUp)) delete _keyUp[code];
+  _edgeCodes.length = 0;
+  resetJoystick();
+  touchInput.attackHeld = touchInput.sprint = false;
+  touchInput.lookId = null;
+  _in.moveX = _in.moveZ = _in.wheel = 0; _in.attack = _in.sprint = false;
+  onlineSession?.releaseInput();
+}
+window.addEventListener('blur', clearRunInput);
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearRunInput(); });
 
 // Floating joystick: a touch anywhere in the lower-left zone moves the base
 // under the thumb (kept fully on screen); it returns to its rest spot on release.
@@ -3330,6 +3348,7 @@ function _playAgain() {
   startGame(key);
 }
 function restartInPlace(preserveOnline = false) {
+  clearRunInput();
   if (onlineSession) document.getElementById('goRetryBtn').innerHTML = 'PLAY AGAIN<small></small>';
   localMatch?.dispose?.();
   if (!preserveOnline && onlineSession) { onlineSession.leave(); onlineSession = null; }
@@ -3382,6 +3401,7 @@ function restartInPlace(preserveOnline = false) {
 /** Remove (and dispose) everything added to the scene since boot: the
  *  city, and after a run the kaiju, enemies, effects, debris and traffic. */
 function _teardownScene() {
+  resetMoverBatches();
   for (const e of world.effects) finishEffect(e);
   world.effects.length = 0;
   // The kaiju GLB stays alive in _kaijuCache: reused if the same monster
@@ -7551,7 +7571,7 @@ const ctx = {
     released(code) { return !!_keyUp[code]; },
     get moveX() { return _onlineInputBlocked ? 0 : _in.moveX; },
     get moveZ() { return _onlineInputBlocked ? 0 : _in.moveZ; },
-    get sprint() { return _in.sprint; },
+    get sprint() { return !_onlineInputBlocked && _in.sprint; },
     get attack() { return !_onlineInputBlocked && _in.attack; },
     get wheel() { return _in.wheel; },
     get lookX() { return padInput.lookX; },
@@ -7577,6 +7597,11 @@ const ctx = {
       el.addEventListener('touchstart', down, { passive: false });
       el.addEventListener('touchend', up); el.addEventListener('touchcancel', up);
       el.addEventListener('mousedown', down); el.addEventListener('mouseup', up); el.addEventListener('mouseleave', up);
+      return () => {
+        for (const name of ['touchstart', 'mousedown']) el.removeEventListener(name, down);
+        for (const name of ['touchend', 'touchcancel', 'mouseup', 'mouseleave']) el.removeEventListener(name, up);
+        _setKey(code, false);
+      };
     },
   },
   // flow
@@ -7672,7 +7697,7 @@ const MODES = {
     start() {
       const hooks = { ambient: () => ({cars:[...state.cars],civilians:[...state.civilians]}), makeAmbient: type => (type==='cars'?spawnCars:spawnCivilians)(scene,1,380)[0], disposeEnemy: e => disposeInstance(e.root), collapse: collapseBuilding, enemy: (type,x,z) => _RUN_IN[type] ? new _RUN_IN[type](x,z) : null, artillery: () => state.artyShells, timeScale: () => _lastDt > 0 ? state.slowMoUntil > performance.now() ? state.slowMoScale : 1 : 0 };
       if (onlineSession?.seat === 1) {
-        _wr = createOnlinePresentation(ctx, onlineSession, { i18n, hooks, inputEnabled: () => !state.paused && !state.gameOver, onResult(result) {
+        _wr = createOnlinePresentation(ctx, onlineSession, { i18n, hooks, inputEnabled: () => !state.paused && !state.gameOver && document.hasFocus(), onResult(result) {
           playerHistory.finish(result.won ? 'won' : 'lost', { seconds: result.match.time, playerFalls: result.match.playerFalls, rivalFalls: result.match.rivalFalls });
           gameOver(result.won, { keepPose: true, title: result.won ? 'YOU WIN' : 'OPPONENT WINS', subtitle: result.reason === 'disconnect' ? result.won ? 'Opponent disconnected. Match ended by forfeit.' : 'Connection lost. Match ended by forfeit.' : 'ONLINE MATCH COMPLETE', waveLabel: 'Falls', waveValue: `${result.match.playerFalls} – ${result.match.rivalFalls}` });
         } });
@@ -7687,7 +7712,7 @@ const MODES = {
     onGameOver(victory) { if (_wr) _wr.onGameOver(victory); },
     onBuildingDestroyed(b, by) { if (_wr) _wr.onBuildingDestroyed(b, by); },
     gameOverText(victory) { return _wr ? _wr.gameOverText(victory) : null; },
-    dispose() { if (_wr) _wr.dispose(); },
+    dispose() { if (_wr) { _wr.dispose(); _wr = null; } },
   },
 };
 let _mode = MODES.waves;
@@ -7793,7 +7818,7 @@ function tick(now) {
   const loadingUp = _loadingScreenEl && _loadingScreenEl.classList.contains('visible') && !_settling; // (_settleGpu: the first frames play under it)
   const onlineHost = onlineSession?.seat === 0 && state.kaiju && !loadingUp && onlineSession.room?.phase === 'playing' && !state.gameOver;
   if (onlineHost) {
-    const paused = state.paused; _onlineInputBlocked = paused;
+    const paused = state.paused; _onlineInputBlocked = paused || !document.hasFocus();
     state.paused = false; playerHistory.advance(dtRaw,state.score,state.wave); state.elapsedTime += dtRaw; world.time += dt; skyMat.uniforms.time.value = world.time;
     updatePlayer(dt); if(!state.gameOver) updateWorld(dt,dtReal);
     state.paused = (paused || state.paused) && !state.gameOver; _onlineInputBlocked = false;

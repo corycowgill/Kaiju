@@ -32,7 +32,9 @@ export class OnlineClient extends EventTarget {
     this.remotePending = sanitizeInput();
     this.remoteAt = 0;
     this.power = '';
-    this.activityChanged = () => this.sendActivity();
+    this.controlsReleased = true;
+    this.activityChanged = () => { if (globalThis.document?.hidden) this.releaseInput(); this.sendActivity(); };
+    this.focusLost = () => this.releaseInput();
   }
   sendActivity() {
     if (this.token && this.seat === 0)
@@ -46,6 +48,7 @@ export class OnlineClient extends EventTarget {
     this.url = serverURL(address);
     this.closed = false;
     globalThis.document?.addEventListener('visibilitychange', this.activityChanged);
+    globalThis.window?.addEventListener('blur', this.focusLost);
     this.openSocket();
   }
   openSocket() {
@@ -93,6 +96,7 @@ export class OnlineClient extends EventTarget {
         const fresh = this.matchId !== m.matchId;
         this.matchId = m.matchId;
         if (fresh) {
+          this.resetInput();
           this.snapshot = null;
           this.seq = 0;
         }
@@ -134,6 +138,7 @@ export class OnlineClient extends EventTarget {
       if (gen !== this.generation) return;
       this.lastClose = { code: event.code, reason: event.reason };
       this.connected = false;
+      this.resetInput();
       this.emit('connection', false);
       if (!this.closed && this.token) this.retry = setTimeout(() => this.openSocket(), 1500);
     };
@@ -145,7 +150,7 @@ export class OnlineClient extends EventTarget {
     if (this.ws?.readyState === 1) this.ws.send(JSON.stringify({ protocol: PROTOCOL, ...data }));
   }
   consumeRemoteInput() {
-    const v = performance.now() - this.remoteAt > 250 ? sanitizeInput() : { ...this.remotePending };
+    const v = !this.connected || this.room?.seats?.[1]?.connected === false || performance.now() - this.remoteAt > 250 ? sanitizeInput() : { ...this.remotePending };
     clearInputEdges(this.remotePending);
     if (v.mash) {
       const now = performance.now();
@@ -163,11 +168,38 @@ export class OnlineClient extends EventTarget {
     this.power = '';
     return id;
   }
+  canPublish(force = false) {
+    return this.seat === 0 && this.connected && this.room?.phase === 'playing' &&
+      this.ws?.readyState === 1 && (force || this.ws.bufferedAmount < 32 * 1024);
+  }
   publish(state) {
-    if (this.seat === 0 && this.connected && this.room?.phase === 'playing' && this.ws.bufferedAmount < 128*1024)
-      this.send({ type: 'state', matchId: this.matchId, state });
+    if (!this.canPublish(!!state.result)) return false;
+    // The host owns this state already; normal frames need no full-world echo.
+    this.snapshot = state;
+    this.receivedAt = performance.now();
+    this.send({ type: 'state', matchId: this.matchId, state });
+    return true;
+  }
+  resetInput() {
+    this.pending = sanitizeInput();
+    this.remotePending = sanitizeInput();
+    this.remoteAt = 0;
+    this.power = '';
+    this.lastSend = 0;
+    this.lastRemoteMash = 0;
+    this.controlsReleased = true;
+  }
+  releaseInput() {
+    const wasReleased = this.controlsReleased;
+    this.controlsReleased = true;
+    this.pending = sanitizeInput(); this.power = '';
+    if (!wasReleased && this.connected && this.seat === 1 && this.room?.phase === 'playing') {
+      this.send({ type: 'input', matchId: this.matchId, seq: ++this.seq, input: this.pending });
+      this.lastSend = performance.now();
+    }
   }
   input(raw) {
+    this.controlsReleased = false;
     const input = sanitizeInput(raw),
       old = this.pending;
     for (const key of EDGES) input[key] ||= old[key];
@@ -175,7 +207,7 @@ export class OnlineClient extends EventTarget {
     input.mash = Math.max(input.mash, old.mash);
     this.pending = input;
     const now = performance.now();
-    if (now - this.lastSend < 1000 / 30) return;
+    if (now - this.lastSend < 1000 / 30 || this.ws?.bufferedAmount > 4096) return;
     this.send({ type: 'input', matchId: this.matchId, seq: ++this.seq, input });
     this.pending = sanitizeInput({
       ...input,
@@ -196,6 +228,7 @@ export class OnlineClient extends EventTarget {
   close() {
     this.closed = true;
     globalThis.document?.removeEventListener('visibilitychange', this.activityChanged);
+    globalThis.window?.removeEventListener('blur', this.focusLost);
     clearTimeout(this.retry);
     this.generation++;
     this.ws?.close();
@@ -206,10 +239,7 @@ export class OnlineClient extends EventTarget {
     this.snapshot = null;
     this.receivedAt = 0;
     this.connected = false;
-    this.pending = sanitizeInput();
-    this.remotePending = sanitizeInput();
-    this.remoteAt = 0;
-    this.power = '';
+    this.resetInput();
   }
 }
 
