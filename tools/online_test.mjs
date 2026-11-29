@@ -764,3 +764,46 @@ test('normal world frames reach only the guest, with results still acknowledged 
     await r.b.wait(m=>m.type==='snapshot'&&m.state.result);
   } finally {await r.close();}
 });
+
+test('slow render frames preserve simulation time with bounded steps and one-shot input edges', async () => {
+  const {stepOnlineFrame}=await import('../src/framePerformance.js');
+  for(const hz of [60,30,20,10,5]) {
+    let time=0,position=0,attacks=0,edge=true,steps=0;
+    for(let frame=0;frame<hz*3;frame++)stepOnlineFrame(1/hz,dt=>{
+      assert.ok(dt<=.05+1e-9);time+=dt;position+=dt*18;attacks+=Number(edge);steps++;
+    },()=>{edge=false;});
+    assert.ok(Math.abs(time-3)<1e-9);assert.ok(Math.abs(position-54)<1e-9);
+    assert.equal(attacks,1);assert.ok(steps<=hz*3*4);
+  }
+  let calls=0;
+  assert.ok(Math.abs(stepOnlineFrame(5,()=>{calls++;})-.2)<1e-9);
+  assert.equal(calls,4,'a long stall cannot start an unbounded catch-up loop');
+  calls=0;stepOnlineFrame(.2,()=>{calls++;return false;});assert.equal(calls,1,'a result stops remaining steps');
+});
+
+test('adaptive resolution responds to sustained and severe load, respects floors and recovers gradually', async () => {
+  const {createResolutionState,resolutionForFrame}=await import('../src/framePerformance.js');
+  const s=createResolutionState();let now=0,ratio=1.5;
+  const frame=(seconds,enabled=true)=>{now+=seconds*1000;ratio=resolutionForFrame(s,{seconds,now,ratio,min:.7,max:1.5,enabled});};
+  for(let i=0;i<70;i++)frame(1/30);
+  assert.ok(ratio<1.5);assert.ok(ratio>=.7);
+  for(let i=0;i<100;i++)frame(.5);
+  assert.ok(Math.abs(ratio-.7)<1e-9,'severe >250ms frames must still reduce resolution');
+  for(let i=0;i<3600;i++)frame(1/60);
+  assert.ok(ratio>.7&&ratio<=1.5);
+  const before=JSON.stringify(s);frame(.5,false);assert.equal(JSON.stringify(s),before);
+});
+
+test('host publishes once after all substeps, while a match result bypasses deferral', async () => {
+  const {createOnlineHost}=await import('../src/online/host.js');
+  const fighter=()=>({key:'godzilla',pos:new THREE.Vector3(),root:new THREE.Group(),vel:new THREE.Vector3(),cd:{}});
+  const ctx={world:{time:0,buildings:[],enemies:[],shells:[]}};
+  const frames=[];const W={bus:createBus(),player:fighter(),rival:fighter(),match:{state:{phase:'fight'}},grapple:{hold:{},pin:{},fin:{}},spots:{networkState:()=>({})}};
+  const mode={W,start:noop,update:dt=>{W.player.pos.x+=dt*18;ctx.world.time+=dt;},updateIdle:noop,dispose:noop};
+  const host=createOnlineHost(mode,ctx,{canPublish:()=>true,publish:s=>frames.push(s)},{timeScale:()=>1});
+  host.start();host.beginFrame();host.update(.05,.05);host.update(.05,.05);
+  assert.equal(frames.length,0);host.endFrame();assert.equal(frames.length,1);
+  assert.ok(Math.abs(frames[0].fighters[0].pos[0]-1.8)<1e-9);
+  host.beginFrame();host.finish(true);assert.equal(frames.length,2);assert.equal(frames[1].result.winner,'player');
+  host.endFrame();host.dispose();
+});

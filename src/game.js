@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.3', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.4', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -33,6 +33,7 @@ import audio from './audio.js';
 import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps } from './assetCache.js';
 import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, setQualityAndReload } from './quality.js';
 import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
+import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { KAIJU_POWERS, spawnKaijuPower, updateKaijuPowers, resetKaijuPowers } from './kaijuPowers.js';
 import { releasePowerPart, warmPowerPool } from './powerVfx.js';
@@ -1590,6 +1591,11 @@ function _setKey(code, down) {
   keys[code] = down;
   (down ? _keyHit : _keyUp)[code] = true;
   _edgeCodes.push(code);
+}
+function clearFrameEdges() {
+  for (const code of _edgeCodes) { _keyHit[code] = false; _keyUp[code] = false; }
+  _edgeCodes.length = 0;
+  _in.wheel = 0;
 }
 window.addEventListener('keydown', (e) => {
   if (_startingGame && !state.kaiju) return;
@@ -5665,7 +5671,7 @@ function resolveBuildingCollisions(pos, dt, radius = 0, wearDps = 35) {
   return _bumped;
 }
 
-function updatePlayer(dt) {
+function updatePlayer(dt, lookDt = 1 / 60) {
   const k = state.kaiju;
   if (!k) return;
   if (localMatch) { readGamepad(); state.vel.set(0, 0, 0); k.glb?.mixer.update(dt); return; }
@@ -5675,8 +5681,8 @@ function updatePlayer(dt) {
   const C = _pctl;
   // Right stick aims the camera
   if (C.look && (padInput.lookX !== 0 || padInput.lookY !== 0)) {
-    if (C.faceYaw === null) state.yaw -= padInput.lookX * 0.045;
-    state.pitch -= padInput.lookY * 0.030;
+    if (C.faceYaw === null) state.yaw -= padInput.lookX * 0.045 * lookDt * 60;
+    state.pitch -= padInput.lookY * 0.030 * lookDt * 60;
     state.pitch = THREE.MathUtils.clamp(state.pitch, lone ? -1.35 : -0.6, lone ? 1.35 : 0.4);
   }
   if (wrestling) {
@@ -7759,29 +7765,18 @@ let last = performance.now();
 // rule could never recover a lowered PR. A PR that proved too slow becomes
 // a ceiling for 30 s so it doesn't oscillate. Only measured during
 // gameplay frames (menus are throttled to ~15 fps).
-const _dyn = { ema: 16.7, slowT: 0, fastT: 0, ceil: Infinity, ceilUntil: 0 };
+const _dyn = createResolutionState();
 document.addEventListener('visibilitychange',()=>{
   last=performance.now();_dyn.ema=16.7;_dyn.slowT=_dyn.fastT=0;
   if(!document.hidden)audio.resume();
 });
 function _dynResTick(dtRaw) {
-  if (!RP.dynRes || dtRaw <= 0 || dtRaw > 0.25) return;
-  const ms = dtRaw * 1000;
-  _dyn.ema += (ms - _dyn.ema) * 0.1;
-  const now = performance.now();
-  if (now > _dyn.ceilUntil) _dyn.ceil = Infinity;
-  const maxPR = Math.min(window.devicePixelRatio, QUALITY_PR, _dyn.ceil);
-  const minPR = Math.min(Math.min(window.devicePixelRatio, QUALITY_PR), RP.prMin);
-  if (_dyn.ema > 20) { _dyn.slowT += dtRaw; _dyn.fastT = 0; }
-  else if (_dyn.ema <= 17.5) { _dyn.fastT += dtRaw; _dyn.slowT = 0; }
-  else { _dyn.slowT = 0; _dyn.fastT = 0; }
-  let next = _curPR;
-  if (_dyn.slowT > 2 && _curPR > minPR + 1e-3) {
-    _dyn.ceil = _curPR - 0.01; _dyn.ceilUntil = now + 30000;
-    next = Math.max(minPR, _curPR - 0.1);
-  } else if (_dyn.fastT > 5 && _curPR < maxPR - 1e-3) {
-    next = Math.min(maxPR, _curPR + 0.05);
-  }
+  if (_startingGame) return;
+  const next = resolutionForFrame(_dyn, {
+    seconds: dtRaw, now: performance.now(), ratio: _curPR, enabled: RP.dynRes,
+    max: Math.min(window.devicePixelRatio, QUALITY_PR),
+    min: Math.min(window.devicePixelRatio, QUALITY_PR, RP.prMin),
+  });
   if (next !== _curPR) {
     _curPR = next;
     _dyn.slowT = 0; _dyn.fastT = 0;
@@ -7818,11 +7813,33 @@ function tick(now) {
   const loadingUp = _loadingScreenEl && _loadingScreenEl.classList.contains('visible') && !_settling; // (_settleGpu: the first frames play under it)
   const onlineHost = onlineSession?.seat === 0 && state.kaiju && !loadingUp && onlineSession.room?.phase === 'playing' && !state.gameOver;
   if (onlineHost) {
-    const paused = state.paused; _onlineInputBlocked = paused || !document.hasFocus();
-    state.paused = false; playerHistory.advance(dtRaw,state.score,state.wave); state.elapsedTime += dtRaw; world.time += dt; skyMat.uniforms.time.value = world.time;
-    updatePlayer(dt); if(!state.gameOver) updateWorld(dt,dtReal);
-    state.paused = (paused || state.paused) && !state.gameOver; _onlineInputBlocked = false;
-    updateCamera(Math.min(.1,dtRaw)); updateHUD();
+    let menuPaused = state.paused;
+    _onlineInputBlocked = menuPaused || !document.hasFocus();
+    state.paused = false;
+    playerHistory.advance(dtRaw,state.score,state.wave); state.elapsedTime += dtRaw;
+    _wr.beginFrame();
+    try {
+      stepOnlineFrame(dtRaw, (real) => {
+        const stopped = performance.now() < _hitStopUntil;
+        const slow = performance.now() < state.slowMoUntil;
+        if (stopped && slow && !frozen) state.slowMoUntil += real * 1000;
+        const step = stopped ? 0 : real * (slow ? state.slowMoScale : 1);
+        _lastDt = step; world.time += step; skyMat.uniforms.time.value = world.time;
+        state.paused = false;
+        _onlineInputBlocked = menuPaused || !document.hasFocus();
+        updatePlayer(step, real);
+        menuPaused ||= state.paused;
+        _onlineInputBlocked = menuPaused || !document.hasFocus();
+        state.paused = false; // an online menu only suppresses its owner's controls
+        if (!state.gameOver) updateWorld(step, real);
+        menuPaused ||= state.paused;
+        return !state.gameOver;
+      }, clearFrameEdges);
+    } finally {
+      _wr.endFrame();
+      state.paused = (menuPaused || state.paused) && !state.gameOver; _onlineInputBlocked = false;
+    }
+    updateCamera(Math.min(.1,dtRaw)); updateHUD(); _dynResTick(dtRaw);
   } else if (!state.paused && !state.gameOver && !loadingUp) {
     if (state.kaiju && !_startingGame) { achievements.advance(dtRaw, state.score); playerHistory.advance(dtRaw, state.score, state.wave); }
     state.elapsedTime += dtRaw;
@@ -7830,7 +7847,7 @@ function tick(now) {
     skyMat.uniforms.time.value = world.time;
     if (state.kaiju) {
       if (lone) updateLoneSoldier(dt);
-      else if (onlineSession) { if(onlineSession.seat===1) {updatePlayer(dt); _mode.update(dt,dtReal);updateWorldEffects(dt);} else _mode.updateIdle(dtReal); }
+      else if (onlineSession) { if(onlineSession.seat===1) { const real = frameSeconds(dtRaw); updatePlayer(dt,real); _mode.update(dt,real); updateWorldEffects(real * (onlineSession.snapshot?.timeScale ?? 1)); } else _mode.updateIdle(dtReal); }
       else { updatePlayer(dt); if (!state.paused && !state.gameOver) updateWorld(dt, dtReal); }
       if (!_startingGame && !state.paused && !state.gameOver) challengeMode?.update(Math.max(0, dtRaw));
       _dynResTick(dtRaw);
@@ -7845,16 +7862,17 @@ function tick(now) {
       state.kaiju.mixer.update(Math.min(0.05, dtRaw));
       if (state._topple) _updateTopple(Math.min(0.05, dtRaw));
     }
-    _mode.updateIdle(dtReal); // the mode's own actors (the rival kaiju's mixer, its camera and HUD)
+    const idleReal = onlineSession?.seat === 1 ? frameSeconds(dtRaw) : dtReal;
+    _mode.updateIdle(idleReal); // the mode's actors and online replica keep up with elapsed time
+    if (onlineSession?.seat === 1 && !state.gameOver && !loadingUp) {
+      updateWorldEffects(idleReal * (onlineSession.snapshot?.timeScale ?? 1));
+      skyMat.uniforms.time.value = world.time;
+    }
     if (state.gameOver) duel?.updateResult(Math.min(.05, dtRaw));
     updateCamera(Math.min(.1,dtRaw));
   }
-  // This frame's key / button edges have been seen by everything that ran
-  if (_edgeCodes.length) {
-    for (let i = 0; i < _edgeCodes.length; i++) { _keyHit[_edgeCodes[i]] = false; _keyUp[_edgeCodes[i]] = false; }
-    _edgeCodes.length = 0;
-  }
-  _in.wheel = 0;
+  // Every raw edge is consumed once, even when the host took multiple steps.
+  clearFrameEdges();
   // Menu navigation (gamepad) -- runs whenever the menu or upgrade modal
   // is on screen, regardless of paused/gameOver state.
   const trophyWasOpen = trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen;

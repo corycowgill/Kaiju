@@ -343,6 +343,13 @@ if (process.env.KAIJU_NETWORK_PROFILE) await step('online CPU payload profile', 
   samples.sort((a,b)=>a-b);
   log(`[online CPU] ${units.length} real military rigs, 16 traffic actors, ${bytes} bytes/frame; capture+encode+decode+apply p50=${samples[32].toFixed(2)} ms p95=${samples[60].toFixed(2)} ms; normal host echo bytes=0`);
   if(bytes+4096>8*1024*1024/20)fail('online snapshot exceeds the server per-second byte budget at 20Hz');
+  const {buildingKey}=await imp('online/protocol.js');
+  const full=host.capture();full.destroyed=res.buildings.map(buildingKey);
+  const bulk=[];let fullBytes=0;
+  for(let i=0;i<64;i++){const start=performance.now(),data=JSON.stringify(full);fullBytes=Buffer.byteLength(data);guest.apply(JSON.parse(data));bulk.push(performance.now()-start);}
+  bulk.sort((a,b)=>a-b);
+  log(`[online full-city payload] ${full.destroyed.length} destroyed lots, ${fullBytes} bytes/frame, ${(fullBytes*20/1048576).toFixed(2)} MiB/s at 20Hz; encode+decode+apply p95=${bulk[60].toFixed(2)} ms`);
+  if(fullBytes+4096>8*1024*1024/20)fail('full-city snapshot exceeds the server per-second byte budget at 20Hz');
   host.dispose();guest.dispose();
 });
 const trisOf = (root) => { let t = 0; root?.traverse((o) => { if (o.isMesh) { const g = o.geometry; t += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return t; };
@@ -816,6 +823,36 @@ if (mode === 'wrestling') await step('wrestling', async () => {
       if (!over || over.victory !== false || m.rivalFalls !== (versus ? 1 : 2)) fail('local: P2 victory not reported correctly');
       if (W.match.defend()) fail('local: allowed AI title defense');
       wr.dispose(); ctx.local = null;
+    }
+  }
+
+  if (process.env.KAIJU_FRAME_RATE_CHECK) {
+    const {stepOnlineFrame}=await imp('framePerformance.js');
+    for (const onlineMode of ['title','vs']) {
+    let baseline=null;
+    for(const hz of [60,30,20,10,5]) {
+      let walking=true,strike=false,landed=0;
+      const online={room:{mode:onlineMode},consumeRemoteInput(){const input={moveX:walking?1:0,faceYaw:walking?Math.PI/2:Math.PI,strike};strike=false;return input;}};
+      over=null;P.hp=P.maxHp;
+      wr=createWrestling(ctx,{online});wr.start({rival:{key:'mecha',cfg:MON.mecha,glb:kaijuGLB.mecha}});
+      const W=wr.W;W.match.skipEntrance();
+      if (W.match.state.bestOf !== (onlineMode === 'vs' ? 1 : 3)) fail('online mode changed its original fall rules');
+      W.player.pos.set(-200,0,-200);W.rival.pos.set(0,0,-200);W.rival.yaw=Math.PI/2;
+      for(let frame=0;frame<hz*3;frame++)stepOnlineFrame(1/hz,dt=>wr.update(dt,dt));
+      const distance=W.rival.pos.x;
+      if(Math.abs(W.match.state.time-3)>1e-5)fail(`online ${hz}Hz: match clock lost simulation time`);
+      walking=false;W.player.pos.set(0,0,0);W.rival.pos.set(0,0,25);W.rival.yaw=Math.PI;
+      W.player.setState('neutral');W.rival.setState('neutral');W.player.invuln=W.rival.invuln=false;
+      const hp=P.hp;const off=W.bus.on(EV.STRIKE_LANDED,e=>{if(e.who==='rival')landed++;});
+      strike=true;
+      for(let frame=0;frame<hz*4;frame++)stepOnlineFrame(1/hz,dt=>wr.update(dt,dt));
+      off();const damage=hp-P.hp;
+      if(!baseline)baseline={distance,damage};
+      if(Math.abs(distance-baseline.distance)>.01)fail(`online ${hz}Hz: movement differs from 60Hz (${distance} vs ${baseline.distance})`);
+      if(landed!==1||Math.abs(damage-baseline.damage)>.01)fail(`online ${hz}Hz: one input produced ${landed} hits / ${damage} damage (expected ${baseline.damage})`);
+      log(`[online ${onlineMode} ${hz}Hz] 3s move=${distance.toFixed(3)}, one strike=${landed}, damage=${damage.toFixed(2)}, clock=${W.match.state.time.toFixed(3)}`);
+      wr.dispose();
+    }
     }
   }
 

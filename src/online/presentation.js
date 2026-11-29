@@ -15,6 +15,7 @@ import { createCommentary } from '../wrestling/commentary.js';
 import { createWorldSync } from './world.js';
 import { sendOnlineInput } from './input.js';
 import { matchConnectionStatus } from './client.js';
+import { frameSeconds } from '../framePerformance.js';
 const matrices = [new THREE.Matrix4(), new THREE.Matrix4()],
   positions = [new THREE.Vector3(), new THREE.Vector3()],
   rotations = [new THREE.Quaternion(), new THREE.Quaternion()],
@@ -109,7 +110,8 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
       if (typeof d[key] === 'string') d[key] = mapId(d[key]);
     return d;
   };
-  const render = (dt) => {
+  const render = (dt, real = dt) => {
+    real = frameSeconds(real);
     sendOnlineInput(ctx, W, client, dt, inputEnabled() && client.room?.hostActive !== false);
     if (!queue.length) {
       status.textContent = i18n.t(matchConnectionStatus(client));
@@ -122,6 +124,7 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
       b = queue[1] || a,
       t = a === b ? 1 : Math.max(0, Math.min(1, (target - a.at) / Math.max(1, b.at - a.at)));
     const s = b.state,
+      scaled = real * (Number.isFinite(s.timeScale) ? Math.max(0, Math.min(1, s.timeScale)) : 1),
       order = client.seat === 0 ? [0, 1] : [1, 0];
     const m = { ...s.match };
     if (client.seat === 1) {
@@ -185,7 +188,7 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
       }
       f._netT = v.stateT;
       f.root.visible = true;
-      f.glb.mixer.update(dt * (s.timeScale ?? 1));
+      f.glb.mixer.update(scaled);
     }
     W.player._syncGate();
     const mixed = mixSpots(a.state.spots, s.spots, t);
@@ -201,15 +204,15 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
     if (s.world && s.world !== lastWorld) {
       sync.apply(s.world); lastWorld = s.world;
       W.spots.applyNetworkState(spotState, sync.lookup);
-    } else sync.update(dt * (s.timeScale ?? 1));
-    W.anims.update(dt * (s.timeScale ?? 1), dt);
-    W.vfx.update(dt * (s.timeScale ?? 1), dt);
-    W.sfx.update(dt, dt);
-    W.arena.update(dt, dt);
-    W.spots.updateReplica(dt);
-    W.cam.update(dt, dt);
-    W.hud.update(dt, dt);
-    W.booth.update(dt, dt);
+    } else sync.update(scaled);
+    W.anims.update(scaled, real);
+    W.vfx.update(scaled, real);
+    W.sfx.update(real, real);
+    W.arena.update(scaled, real);
+    W.spots.updateReplica(scaled);
+    W.cam.update(real, real);
+    W.hud.update(real, real);
+    W.booth.update(real, real);
     const own = client.seat === 0 ? 'player' : 'rival';
     status.textContent = s.result ? '' : i18n.t(matchConnectionStatus(client));
     if (s.tick !== lastTick) {

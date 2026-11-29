@@ -152,3 +152,27 @@ KAIJU_REPLAY_ROUNDS=6 KAIJU_NETWORK_PROFILE=1 node tools/smoke_test.mjs --run de
 The optional payload profile measures capture, JSON encoding/decoding and replica
 application with the seven military rigs and traffic. It reports CPU timings and
 packet size, without a GPU frame-rate claim.
+
+## Low-frame-rate behavior
+
+The online host now uses the same adaptive-resolution control as solo play.
+Sustained slow frames (including visible hitches over 250 ms) can lower pixel
+ratio within the selected quality floor; stable fast frames recover gradually.
+Loading frames are excluded.
+
+A host render frame advances gameplay in steps of at most 50 ms, up to 200 ms
+in total. This preserves movement and match time at 5–60 render FPS without an
+unbounded catch-up loop after a long stall. Raw key/button edges are consumed
+once; snapshots are published after the whole frame's simulation. Host menus
+still suppress only the host's controls. Guest animation and controller look
+use elapsed real time, with the host's slow-motion/freeze scale applied to visuals.
+
+To exercise the original Wrestling and VS movement, strike damage, single-input
+handling, match clocks and fall rules at 60, 30, 20, 10 and 5 FPS:
+
+```sh
+KAIJU_FRAME_RATE_CHECK=1 KAIJU_REPLAY_ROUNDS=6 node tools/smoke_test.mjs --run desktop low chicago wrestling
+```
+
+These are CPU/gameplay checks. They do not certify GPU frame rate or latency on
+all devices or internet connections.

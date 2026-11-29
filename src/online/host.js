@@ -4,7 +4,8 @@ export function createOnlineHost(mode, ctx, client, hooks) {
   let tick = 0,
     eventId = 0,
     last = 0,
-    result = null;
+    result = null,
+    deferred = false;
   const events = [];
   let sync;
   const capture = () => {
@@ -64,7 +65,7 @@ export function createOnlineHost(mode, ctx, client, hooks) {
   };
   const publish = (force = false) => {
     const now = performance.now();
-    if (!sync || (!force && now - last < 50) || !client.canPublish(force || !!result)) return;
+    if ((!force && deferred) || !sync || (!force && now - last < 50) || !client.canPublish(force || !!result)) return;
     last = now;
     client.publish(capture());
   };
@@ -82,6 +83,8 @@ export function createOnlineHost(mode, ctx, client, hooks) {
       mode.start(o);
       sync = createWorldSync(ctx, hooks);
     },
+    beginFrame() { deferred = true; },
+    endFrame() { deferred = false; publish(); },
     update(dt, real) {
       mode.update(dt, real);
       publish();
