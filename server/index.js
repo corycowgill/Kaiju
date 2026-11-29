@@ -42,6 +42,8 @@ export function createOnlineServer({
   serveGame = false,
   maxRooms = 100,
   reconnectMs = 20000,
+  heartbeatMs = 10000,
+  heartbeatTimeoutMs = 60000,
   now = Date.now,
 } = {}) {
   const rooms = new Map(),
@@ -194,12 +196,12 @@ export function createOnlineServer({
       return;
     }
     peers.add(ws);
-    ws.alive = true;
+    ws.lastSeen = now();
     ws.lastRate = now();
     ws.rate = 0;
     ws.bytes = 0;
     ws.on('pong', () => {
-      ws.alive = true;
+      ws.lastSeen = now();
     });
     send(ws, { type: 'hello', protocol: PROTOCOL });
     ws.on('message', (bytes) => {
@@ -225,6 +227,7 @@ export function createOnlineServer({
         const m = JSON.parse(bytes);
         if (!m || typeof m !== 'object') throw Error('Invalid message.');
         if (m.protocol !== PROTOCOL) throw Error('Game versions differ. Reload both games.');
+        ws.lastSeen = time;
         let r = rooms.get(ws.roomCode),
           s = r?.seats[ws.seat];
         if (m.type === 'ping') {
@@ -242,7 +245,8 @@ export function createOnlineServer({
           const seat = r?.seats.findIndex((v) => v?.token === m.token);
           if (seat === undefined || seat < 0) throw Error('This room is no longer available.');
           s = r.seats[seat];
-          if (!s.ws && time - s.lostAt > reconnectMs)
+          const resumeWindow = r.phase === 'loading' ? Math.max(reconnectMs, 300000) : reconnectMs;
+          if (!s.ws && time - s.lostAt > resumeWindow)
             throw Error('The reconnect window has ended.');
           s.ws?.close(4001, 'Session resumed elsewhere');
           s.ws = ws;
@@ -448,13 +452,14 @@ export function createOnlineServer({
   }, 100);
   const heartbeat = setInterval(() => {
     for (const ws of peers) {
-      if (!ws.alive) ws.terminate();
-      else {
-        ws.alive = false;
-        ws.ping();
-      }
+      // Shader compilation can block a browser's networking callbacks. Keep
+      // the socket and seat alive through the existing city-loading window.
+      const loading = rooms.get(ws.roomCode)?.phase === 'loading';
+      const timeout = loading ? Math.max(heartbeatTimeoutMs, 300000) : heartbeatTimeoutMs;
+      if (now() - ws.lastSeen > timeout) ws.terminate();
+      else ws.ping();
     }
-  }, 10000);
+  }, heartbeatMs);
   return {
     server,
     rooms,

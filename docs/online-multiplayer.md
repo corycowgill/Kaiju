@@ -32,7 +32,10 @@ A lost socket connection has a 20-second reconnect window, including in the
 lobby. If the host switches away, the guest sees a paused-host message; returning
 to the game resumes synchronization. A connected host has up to two minutes to
 resume sending state before a forfeit, including while rendering the first frames.
-Cold city downloads have a five-minute loading window. Loading, delayed host state
+Cold city downloads have a five-minute loading window. Heartbeats and seat
+resumption use that same grace while loading, so shader compilation cannot
+consume the normal 20-second reconnect allowance. Outside loading, any valid
+message or pong refreshes a 60-second heartbeat deadline. Loading, delayed host state
 and a disconnected socket have distinct status messages. There is no host migration or page-reload resume. Both players must
 request a rematch; online matches never silently replace a human with AI.
 

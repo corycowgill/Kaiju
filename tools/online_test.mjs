@@ -45,8 +45,8 @@ function state(tick = 1) {
     result: null,
   };
 }
-function peer(url) {
-  const ws = new WebSocket(url),
+function peer(url, options) {
+  const ws = new WebSocket(url, options),
     messages = [],
     waiting = [];
   ws.on('message', (bytes) => {
@@ -633,4 +633,48 @@ test('cold city downloads can finish after two minutes without losing the room',
     r.a.send({type:'state',matchId:r.matchId,state:state()});
     await r.b.wait(m => m.type === 'snapshot');
   } finally {await r.close();}
+});
+
+test('shader warm-up can defer pongs and still resume the loading seat after a long stall', async () => {
+  let clock = Date.now();
+  const service = createOnlineServer({now: () => clock, heartbeatMs: 10, heartbeatTimeoutMs: 1000});
+  const address = await service.listen(0, '127.0.0.1');
+  const url = `ws://127.0.0.1:${address.port}/online`;
+  const a = peer(url, {autoPong:false}), b = peer(url, {autoPong:false});
+  let c;
+  try {
+    await Promise.all([a.ready,b.ready]);
+    a.send({type:'create',city:'tokyo',mode:'title',fighter:'godzilla'});
+    const host = await a.wait(m=>m.type==='joined');
+    b.send({type:'join',code:host.room.code,fighter:'mecha'});
+    const guest = await b.wait(m=>m.type==='joined');
+    a.send({type:'ready',ready:true});b.send({type:'ready',ready:true});
+    const load = await a.wait(m=>m.type==='load');
+    clock += 90000;
+    await new Promise(resolve=>setTimeout(resolve,150));
+    assert.equal(a.ws.readyState,WebSocket.OPEN);
+    assert.equal(b.ws.readyState,WebSocket.OPEN);
+    b.ws.terminate();
+    await a.wait(m=>m.type==='room'&&m.room.seats[1]?.connected===false);
+    clock += 60000;
+    c = peer(url);await c.ready;
+    c.send({type:'resume',code:host.room.code,token:guest.token});
+    assert.equal((await c.wait(m=>m.type==='load')).matchId,load.matchId);
+    a.send({type:'loaded',matchId:load.matchId});c.send({type:'loaded',matchId:load.matchId});
+    await c.wait(m=>m.type==='room'&&m.room.phase==='playing');
+    assert.equal(a.ws.readyState,WebSocket.OPEN);
+  } finally {a.ws.terminate();b.ws.terminate();c?.ws.terminate();await service.close();}
+});
+test('silent sockets outside loading are still removed by the heartbeat deadline', async () => {
+  let clock = Date.now();
+  const service = createOnlineServer({now:()=>clock,heartbeatMs:10,heartbeatTimeoutMs:1000});
+  const address = await service.listen(0,'127.0.0.1');
+  const a = peer(`ws://127.0.0.1:${address.port}/online`,{autoPong:false});
+  try {
+    await a.ready;
+    const closed = new Promise(resolve=>a.ws.once('close',resolve));
+    clock += 1001;
+    await closed;
+    assert.equal(a.ws.readyState,WebSocket.CLOSED);
+  } finally {a.ws.terminate();await service.close();}
 });
