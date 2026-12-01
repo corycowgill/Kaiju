@@ -7,6 +7,7 @@ const CONTACTS={
   ghidorah:{stomp:[1.08,1.6],punch:[1.0,2.5]},
   mecha:{stomp:[.67,1.47],punch:[1.15,2.35]},
   cindervault:{stomp:[.67,1.47],punch:[1.6,2.8]},       // double-fist hammer: the 2nd, full-reach strike
+  brineveil:{stomp:[.68,1.48],punch:[.63,1.83]},
 };
 const TRELLIS_CONTACTS = { stomp: [.78, 1.5], punch: [1.15, 2.3] };
 
