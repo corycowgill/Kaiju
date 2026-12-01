@@ -9,6 +9,7 @@ const CONTACTS={
   cindervault:{stomp:[.67,1.47],punch:[1.6,2.8]},       // double-fist hammer: the 2nd, full-reach strike
   brineveil:{stomp:[.68,1.48],punch:[.63,1.83]},
   rimehorn:{stomp:[.63,1.43],punch:[1.87,3.07]},        // Punch_Combo_2 (5.0 s): the first full-reach hook
+  vesperax:{stomp:[1.17,2.0],punch:[.63,1.83]},         // stomp = the Roundhouse_Kick apex
 };
 const TRELLIS_CONTACTS = { stomp: [.78, 1.5], punch: [1.15, 2.3] };
 
