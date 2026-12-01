@@ -332,7 +332,7 @@ export const DEFS = {
     P.tLp = 0.25 + 0.45 * sin(a); P.kLb = 0.6 + 0.5 * Math.max(0, sin(a + 1)); P.tRp = 0.25 - 0.45 * sin(a); P.kRb = 0.6 + 0.5 * Math.max(0, -sin(a + 1));
     P.hdp = -0.45 + 0.1 * sin(a * 2); P.hdy = 0.25 * sin(a); torso(P, -0.15, 0.1 * sin(a), 0.08 * sin(a + 1));
     tail(P, R, 0.35 * sin(a * 1.5)); wings(P, R, -0.35 + 0.15 * sin(a * 2), 0.45); // (wings folded: a held Tridon would fill the screen)
-    if (R.iTail >= 0) { P.tlp = -0.6; P.kLb = 1.0; }
+    if (R.iTail >= 0) { P.tlp = -0.6; if (R.leg[0].kneeOnly) P.kLb = 1.0; }
   } },
 
   // ---- the rival's signature powers: anticipation -> `fire` -> the pose held through the active window -> recovery (fighter.js POWERS) ----
@@ -432,7 +432,7 @@ function limp(P, R) {
   P.nkp = -0.15; P.hdp = -0.3; P.hdy = 0.2;
   hand(P, 'L', 0.72, 0.3, -0.3); elbow(P, 'L', 0.2, -0.4, -1); hand(P, 'R', 0.78, 0.05, -0.34); elbow(P, 'R', 0.2, -0.4, -1);
   P.hLp = 0.4; P.hRp = 0.4;
-  if (R.iTail >= 0) { P.tlp = -1.1; P.kLb = 1.3; }
+  if (R.iTail >= 0) { P.tlp = -1.1; if (R.leg[0].kneeOnly) P.kLb = 1.3; }
   wings(P, R, -0.15, 0.25);
   return P;
 }
@@ -446,7 +446,7 @@ function sprawl(P, R) {
   P.hLp = 0.3; P.hRp = 0.3;
   P.hz = LIE_Z[R.key] || 0;
   // Tridon: swing the tail (and the thigh skinned to it) up off the mat so it lies between the legs instead of spearing the ground
-  if (R.iTail >= 0) { P.tly = -1.45; P.tlp = -0.2; P.kLb = 0.5; }
+  if (R.iTail >= 0) { P.tly = -1.45; P.tlp = -0.2; if (R.leg[0].kneeOnly) P.kLb = 0.5; }
   wings(P, R, -0.35, -0.2);
   return P;
 }
@@ -517,13 +517,13 @@ const K = {
   spread(Q, R) {
     limp(Q, R); torso(Q, -0.1, 0, 0); Q.tLp = -0.4; Q.tRp = -0.3; Q.tLr = 0.4; Q.tRr = 0.4; Q.kLb = 0.6; Q.kRb = 0.5;
     hand(Q, 'L', 0.82, 0.45, 0.3); hand(Q, 'R', 0.82, 0.45, 0.3); elbow(Q, 'L', 0.3, 0.3, -1); elbow(Q, 'R', 0.3, 0.3, -1); Q.hdp = -0.45; wings(Q, R, 0.9, -0.2);
-    if (R.iTail >= 0) { Q.tlp = 0.3; Q.kLb = 0.6; }
+    if (R.iTail >= 0) { Q.tlp = 0.3; if (R.leg[0].kneeOnly) Q.kLb = 0.6; }
   },
   // from limp: belly-down on the target
   belly(Q, R) {
     limp(Q, R); torso(Q, 0.4, 0, 0); Q.tLp = -0.1; Q.tRp = -0.05; Q.tLr = 0.35; Q.tRr = 0.35; Q.kLb = 0.3; Q.kRb = 0.3;
     hand(Q, 'L', 0.85, 0.15, 0.4); hand(Q, 'R', 0.85, 0.15, 0.4); Q.hdp = -0.5; wings(Q, R, 0.2, 0.2);
-    if (R.iTail >= 0) { Q.tlp = -0.5; Q.kLb = 0.7; }
+    if (R.iTail >= 0) { Q.tlp = -0.5; if (R.leg[0].kneeOnly) Q.kLb = 0.7; }
   },
   // -- powers --
   inhale(Q, R) {
@@ -554,7 +554,7 @@ const K = {
     limp(Q, R); resetSpine(Q); torso(Q, 0.2, 0, 0); Q.hdp = 0.1; Q.hdy = 0; Q.nkp = 0;
     Q.tLp = 1.0; Q.tRp = 0.9; Q.kLb = 1.5; Q.kRb = 1.4; Q.tLr = 0.35; Q.tRr = 0.35; Q.anLp = 0.3; Q.anRp = 0.3;
     hand(Q, 'L', 0.6, 0.75, 0.1); hand(Q, 'R', 0.6, 0.75, 0.1); wings(Q, R, 1.0, -0.2);
-    if (R.iTail >= 0) { Q.tlp = 0.3; Q.kLb = 1.0; }
+    if (R.iTail >= 0) { Q.tlp = 0.3; if (R.leg[0].kneeOnly) Q.kLb = 1.0; }
   },
   slamLand(Q, R) {
     Q.hy -= 4.4; Q.hz += 0.8; Q.hyaw = 0; torso(Q, 0.6, 0, 0); Q.hdp = -0.45; Q.fLx = 2.8; Q.fRx = 2.8; Q.fLz = 0.8; Q.fRz = -0.8;
