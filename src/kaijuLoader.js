@@ -435,8 +435,9 @@ function _cleanClips(clips) {
 
 // The retargeted clips push the feet through the ground on Tridon and Mechra
 // (up to 0.15 body heights in the runs). Sample each clip once and raise the
-// hips, key by key, by however far the lower foot is under its bind height.
-// Never lowers anything, so jumps and steps keep their air.
+// hips, key by key, by however far the lower foot is under the ground.
+// Lowers a clip only when its feet never reach the ground in any key: jumps and
+// steps land somewhere and keep their air.
 const SOLE_BONES = ['LeftFoot', 'LeftToeBase', 'LeftLeg', 'RightFoot', 'RightToeBase', 'RightLeg'];
 function _groundClips(root, clips, rest) {
   if (!rest) return;
@@ -463,13 +464,16 @@ function _groundClips(root, clips, rest) {
       const step = Math.max(1, Math.floor(low.length / 12));
       for (let n = 0; n < low.length; n += step) {
         rest.mesh.getVertexPosition(low[n], v).applyMatrix4(rest.mesh.matrixWorld);   // skinned (bind) world position
-        const y0 = v.y;
-        probes.push({ bone: rest.bones[bi], p: rest.bones[bi].worldToLocal(v.clone()), y0 });
+        probes.push({ bone: rest.bones[bi], p: rest.bones[bi].worldToLocal(v.clone()) });
       }
     }
   }
   const hips = rest.bones[rest.index.Hips];
   if (!probes.length || !hips) return;
+  // The ground is the root's floor. The bind soles used to be the reference, but a Meshy
+  // T-pose bind can stand its soles above the root (the tail hangs lowest), and the clips
+  // then hover by that much.
+  const ground = root.position.y;
   const mixer = new THREE.AnimationMixer(root);
   const v = new THREE.Vector3();
   for (const clip of clips) {
@@ -478,18 +482,23 @@ function _groundClips(root, clips, rest) {
     const action = mixer.clipAction(clip);
     action.play();
     const n = track.times.length, lift = new Float32Array(n);
-    let any = false;
+    let any = false, floor = Infinity;
     for (let k = 0; k < n; k++) {
       mixer.setTime(Math.min(track.times[k], clip.duration - 1e-4));
       hips.updateWorldMatrix(true, true);
-      let low = 0;
-      for (const p of probes) low = Math.min(low, v.copy(p.p).applyMatrix4(p.bone.matrixWorld).y - p.y0);
+      let sole = Infinity;
+      for (const p of probes) sole = Math.min(sole, v.copy(p.p).applyMatrix4(p.bone.matrixWorld).y - ground);
+      const low = Math.min(0, sole);
       lift[k] = -low;
+      floor = Math.min(floor, sole);
       if (low < -0.05) any = true;
     }
     action.stop();
     mixer.uncacheAction(clip);
-    if (!any) continue;
+    if (!any) {
+      if (floor > 0.3) for (let k = 0; k < n; k++) track.values[k * 3 + 1] -= floor / rest.unit;
+      continue;
+    }
     // Soften the correction (a per-key clamp alone makes the hips judder)
     const out = track.values;
     for (let k = 0; k < n; k++) {
