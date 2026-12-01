@@ -5,7 +5,7 @@ import * as THREE from 'three';
 const CONTACTS={
   godzilla:{stomp:[.78,1.8333334],punch:[1.15,2.5]},
   ghidorah:{stomp:[1.08,1.6],punch:[1.0,2.5]},
-  mecha:{stomp:[1.08,1.6],punch:[1.25,2.5]},
+  mecha:{stomp:[.67,1.47],punch:[1.15,2.35]},
 };
 const TRELLIS_CONTACTS = { stomp: [.78, 1.5], punch: [1.15, 2.3] };
 

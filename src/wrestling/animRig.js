@@ -31,11 +31,11 @@ import * as THREE from 'three';
  *    that bone is its tail (the left leg only bends at the knee); the wings
  *    are skinned to the clavicles (they can flap); LeftFoot / LeftToeBase
  *    carry no vertices; the three heads are one block on Head.
- *  - Mechra: tail rigid on Hips. */
+ *  - Mechra: a real tail chain Tail -> Tail02 -> Tail03 from the pelvis. */
 const QUIRKS = {
   godzilla: { headOnNeck: true, tailBone: '', wings: 0.3, tailLen: 6, name: 'Gorrak' },
   ghidorah: { headOnNeck: false, tailBone: 'LeftUpLeg', wings: 1, tailLen: 34, name: 'Tridon' },
-  mecha:    { headOnNeck: false, tailBone: '', wings: 0.4, tailLen: 26, name: 'Mechra' },
+  mecha:    { headOnNeck: false, tailBone: 'Tail', wings: 0.4, tailLen: 33, name: 'Mechra' },
 };
 
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _v4 = new THREE.Vector3(), _v5 = new THREE.Vector3();

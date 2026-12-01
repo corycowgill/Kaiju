@@ -694,7 +694,7 @@ const KAIJU_RAMP = 0.75;
 const KAIJU_STYLE = {
   godzilla: { gain: 1.2, sat: 1.6, rough: 0.72, radius: 9, height: 30 },
   ghidorah: { gain: 0.9, sat: 1.0, rough: 0.66, radius: 11, height: 36 },
-  mecha:    { gain: 1.15, sat: 1.4, rough: 0.5, radius: 8.5, height: 28 },
+  mecha:    { gain: 1.0, sat: 1.0, rough: 0.5, radius: 8.5, height: 28 },
 };
 /** Tag a kaiju's materials for the family treatment. slot 0: the player,
  *  1: the rival (its own rim colour, so a mirror match stays readable;

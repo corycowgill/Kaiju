@@ -58,6 +58,7 @@ export const MONSTERS = {
     bg: 'linear-gradient(135deg,#3a3a4a,#1a1a2a)',
     description: 'Cybernetic war machine. Armored, missiles and plasma.',
     stats: { hp: 260, speed: 1.25, melee: 70, scale: 1.05 },
+    stride: { walk: 0.42, run: 4.6 },
     color: 0x99aabb,
     bellyColor: 0x445566,
     spineColor: 0xff3344,
