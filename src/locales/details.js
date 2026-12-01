@@ -118,7 +118,7 @@ The amethyst blade|La hoja amatista|La lame d’améthyste|紫水晶の刃|紫�
 The uprooted forest|El bosque desarraigado|La forêt déracinée|歩き出した森|拔根而起的森林
 The polarity beast|La bestia magnética|La bête magnétique|磁極の獣|磁极巨兽
 Reptilian tyrant. Massive HP, devastating atomic breath.|Tirano reptiliano. Mucha salud y aliento atómico devastador.|Tyran reptilien. Santé immense, souffle atomique dévastateur.|爬虫類の暴君。高い体力と壊滅的な核ブレス。|爬行类暴君。生命值极高，原子吐息威力惊人。
-Three-headed dragon. Faster, electric lightning attacks.|Dragón de tres cabezas. Rápido y con ataques eléctricos.|Dragon à trois têtes. Rapide, attaques électriques.|三つ首の竜。素早い移動と電撃攻撃。|三头巨龙。速度更快，擅长闪电攻击。
+Three-headed storm brute. Faster, electric lightning attacks.|Bestia tormentosa de tres cabezas. Rápida y con ataques eléctricos.|Brute des tempêtes à trois têtes. Rapide, attaques électriques.|三つ首の嵐の巨獣。素早い移動と電撃攻撃。|三头风暴巨兽。速度更快，擅长闪电攻击。
 Cybernetic war machine. Armored, missiles and plasma.|Máquina de guerra cibernética. Blindaje, misiles y plasma.|Machine de guerre cybernétique. Blindage, missiles et plasma.|サイボーグ戦闘機械。装甲、ミサイル、プラズマ。|机械战争机器。拥有装甲、导弹和等离子武器。
 A basalt gorilla with molten seams and fists that crack the ground. Hits hard at close range.|Gorila de basalto con grietas de magma y puños que parten el suelo. Potente a corta distancia.|Gorille de basalte aux fissures de magma et aux poings dévastateurs. Puissant au corps à corps.|溶岩が流れる玄武岩のゴリラ。大地を砕く拳で近距離戦を制する。|熔岩流淌的玄武岩巨猩，双拳可震裂大地。近战攻击强大。
 An abyssal angler with a luminous lure and a pressure wave that scatters enemies.|Rape abisal con señuelo luminoso y ondas de presión que dispersan enemigos.|Baudroie abyssale au leurre lumineux et aux ondes de pression qui dispersent les ennemis.|光る誘引器を持つ深海魚。圧力波で敵を吹き飛ばす。|带有发光诱饵的深渊鮟鱇，以压力波击散敌人。

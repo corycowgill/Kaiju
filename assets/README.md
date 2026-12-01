@@ -9,7 +9,7 @@ The game loads these via `kaijuLoader.js` which de-duplicates files and creates 
 
 ```
 kaiju_model/    # Gorrak (Godzilla) - 18 animations
-ghidorah_model/ # Tridon (Ghidorah) - 21 animations
+ghidorah_model/ # Tridon (key ghidorah) - 21 animations incl. death
 mecha_model/    # Mechra (Mecha)    - 20 animations
 ```
 

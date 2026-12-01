@@ -610,7 +610,7 @@ export function _makeAtomicDomeLegacy(world, pos, maxRadius = 130, color = 0x66f
 }
 
 // Crescent wing-slash arc: a curved ring segment that flashes through.
-// Used for Ghidorah's Wing Slam charge.
+// Used for Tridon's Thunder Slam charge (in its electric cyan).
 // Public makeWingSlash shim. Routes through vfx.spawn for the shader-based
 // arc in src/vfx.js, with the legacy fallback preserved.
 export function makeWingSlash(world, pos, yawRad, color = 0xff66ff) {

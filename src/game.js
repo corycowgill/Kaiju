@@ -5413,8 +5413,8 @@ function fireCharge() {
 
   // Per-variant signature trail
   if (variant === 'ghidorah') {
-    // WING SLAM: magenta crescent slash arc at the end of the dash plus
-    // big visible wing-flap fans from each side so the wing-attack reads.
+    // THUNDER SLAM: an electric-cyan crescent slash at the end of the dash plus
+    // a crackling fan off each side (the shared slash / flap effects in cfg.color).
     world.effects.push(makeWingSlash(world, endPos, state.yaw, cfg.color));
     world.effects.push(makeWingFlap(world, endPos, -1, cfg.color));
     world.effects.push(makeWingFlap(world, endPos,  1, cfg.color));

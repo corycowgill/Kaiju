@@ -21,7 +21,7 @@ Pick your monster:
 | Name | Vibe |
 |---|---|
 | Gorrak | Reptilian tyrant. Big HP, atomic breath. The classic. |
-| Tridon | Three-headed dragon. Faster, electric. Loud at parties. |
+| Tridon | Three-headed storm brute. Faster, electric. Loud at parties. |
 | Mechra | Cybernetic war machine. Plasma cannon, missile barrage. Doesn't sleep. |
 | Cindervault | A basalt gorilla with molten seams and fists that crack the ground. |
 | Brineveil | A deep-sea angler with a luminous lure and a pressure wave that scatters enemies. |
