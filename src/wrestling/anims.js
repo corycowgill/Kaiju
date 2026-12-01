@@ -169,7 +169,7 @@ const ANCHORS = {
   // the TRELLIS six: measured on the rest-pose surface (devtools/trellis/bake)
   cindervault: { head: ['Head', 0, 0.5, 3.4], crown: ['Head', 0, 6.2, 1.2],  mouth: ['Head', 0, -4.1, 6.8], chest: ['Spine', 0, -1.8, 6.5], back: ['Spine', 0, -1.8, -3.7] },
   brineveil:   { head: ['Head', 0, 0.5, 3.6], crown: ['Head', 0, 5.2, 0.4],  mouth: ['Head', 0, 3.8, 7.2],  chest: ['Spine', 0, -1.8, 3.1], back: ['Spine', 0, -1.8, -3.7] }, // mouth = lure tip; the jaw is ~4 u lower
-  rimehorn:    { head: ['Head', 0, 0.5, 3.3], crown: ['Head', 0, 7.2, -2.7], mouth: ['Head', 0, 0.5, 6.6], chest: ['Spine', 0, -1.6, 3.4], back: ['Spine', 0, -0.9, -10.5] },
+  rimehorn:    { head: ['Head', 0, 0.5, 6.4], crown: ['Head', 0, 7.7, 3.5],  mouth: ['Head', 0, 1, 12.8],   chest: ['Spine', 0, -1.8, 5],   back: ['Spine', 0, -1.8, -5] },
   vesperax:    { head: ['Head', 0, 0.5, 1.2], crown: ['Head', 0, 4, 1.5], mouth: ['Head', 0, -0.3, 2.4], chest: ['Spine', 0, -1.8, 1.6], back: ['Spine', 0, -1.9, -3.4] },
   thornwake:   { head: ['Head', 0, 0.5, 1.6], crown: ['Head', 0, 6.2, -1], mouth: ['Head', 0, -2, 3.3], chest: ['Spine', 0, -1.7, 1.5], back: ['Spine', 0, -0.7, -6.5] },
   ferrumaw:    { head: ['Head', 0, 0.5, 5.3], crown: ['Head', 0, 5.2, 1.8], mouth: ['Head', 0, 0.2, 10.5], chest: ['Spine', 0, -2, 6], back: ['Spine', 0, -2, -5.6] },
