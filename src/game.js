@@ -5827,7 +5827,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
       loco = 'idle'; fade = 0.4;
     }
     if (C.loco && !ext && loco !== glb.currentName && (mecha || state._locoHoldT <= 0 || glb.oneShotActive)) {
-      if (glb.play(loco, fade)) state._locoHoldT = 0.3;
+      if (glb.play(loco, fade, locoRate(state.monsterCfg, loco))) state._locoHoldT = 0.3;
     }
 
     // Mechra's turn clips contain baked translation and rotation. Use its
@@ -7203,6 +7203,15 @@ function setRivalBody(body) {
   _rival = body || null;
   _rivalView.root = body ? body.root : null;
   if (body) _rivalView.aimY = body.aimY || 16;
+}
+// Walk / run playback speed, so the planted foot keeps pace with the ground the body
+// covers. MONSTERS[key].stride holds each clip's planted-foot speed (model m/s); the body
+// moves at stats.speed walking and 1.78 x stats.speed running in the same units.
+function locoRate(cfg, loco) {
+  const clip = cfg.stride?.[loco];
+  if (!clip) return 1;
+  const ground = cfg.stats.speed * (loco === 'run' ? 1.78 : 1);
+  return Math.min(1.8, Math.max(0.7, ground / clip));
 }
 // Kaiju-vs-kaiju spacing: the models' real girth (torso, not wings or tail),
 // against which KAIJU_BODY_RADIUS (8.1, building collision) lets two of them
