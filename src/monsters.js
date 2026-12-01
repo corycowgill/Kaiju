@@ -186,6 +186,7 @@ export const MONSTERS = {
     description: 'A bio-metal pangolin whose magnetic scales pull in scrap and fire it back at railgun speed.',
     bg: 'linear-gradient(135deg,#594957,#241b29)',
     stats: { hp: 228, speed: 1.49, melee: 66, scale: 1.01 },
+    stride: { walk: 0.5, run: 5.34 },
     fightRadius: 12,
     look: { gain: 1.0, sat: 0.85, rough: 0.48 },
     color: 0x696173,
