@@ -28,7 +28,6 @@ const filter = args.find((a) => !a.startsWith('--')) ? new RegExp(args.find((a) 
 // saturation 0.17, luminance 0.53). sat / lum are multipliers applied once to the base
 // colour textures; the texture is tagged in its extras so a re-run doesn't stack them.
 const TONE = [
-  [/^ghidorah_model\/ghidorah\.glb$/,{ sat: 0.7, lum: 0.62 }],  // Tridon: luminance 0.63 / saturation 0.71 beside Gorrak 0.27 / 0.18
   [/^trees\/tree_zelkova/, { sat: 0.62, lum: 0.92 }],          // lime canopy at saturation 0.82
   [/^buildings\/chicago\/cna_center_333_s_wabash/, { sat: 0.72 }], // facade at saturation 0.71
   [/^buildings\/chicago\/gen_low2_/, { lum: 1.22 }],           // AI-baked blocks: luminance 0.33 beside 0.72 procedural ones

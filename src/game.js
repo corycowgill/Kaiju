@@ -4699,8 +4699,8 @@ function gameOver(victory, text) {
       // As a one-shot so per-frame locomotion 'idle' can't override it.
       kaijuOneShot(['dance'], 0.3);
     } else {
-      // Godzilla/Mechra have a death anim (hold: stay on the final frame).
-      // Rigs without one (Tridon) get a procedural topple instead of
+      // Every bundled kaiju has a death anim (hold: stay on the final frame).
+      // A rig without one gets a procedural topple instead of
       // standing upright on a stomp end-frame.
       if (!kaijuOneShot(['death', 'dead'], 0.2, 1, { hold: true })) {
         kaijuOneShot(['stomp'], 0.2, 1.6, { hold: true });

@@ -27,14 +27,13 @@ import * as THREE from 'three';
  *  devtools/anims):
  *  - Gorrak: the head mesh hangs on the `neck` bone (Head carries a sliver);
  *    its spike coat is skinned to the clavicles and upper arms.
- *  - Tridon: the whole tail AND the left thigh are skinned to LeftUpLeg, so
- *    that bone is its tail (the left leg only bends at the knee); the wings
- *    are skinned to the clavicles (they can flap); LeftFoot / LeftToeBase
- *    carry no vertices; the three heads are one block on Head.
+ *  - Tridon: a real tail chain Tail -> Tail06 under Hips; no wings (the
+ *    clavicles stay still); the centre head is on Head and the side heads
+ *    hang on their own neck chains (NeckL.. / NeckR.. under Spine).
  *  - Mechra: a real tail chain Tail -> Tail02 -> Tail03 from the pelvis. */
 const QUIRKS = {
   godzilla: { headOnNeck: true, tailBone: '', wings: 0.3, tailLen: 6, name: 'Gorrak' },
-  ghidorah: { headOnNeck: false, tailBone: 'LeftUpLeg', wings: 1, tailLen: 34, name: 'Tridon' },
+  ghidorah: { headOnNeck: false, tailBone: 'Tail', wings: 0, clav: 0.25, tailLen: 27, name: 'Tridon' },
   mecha:    { headOnNeck: false, tailBone: 'Tail', wings: 0.4, tailLen: 33, name: 'Mechra' },
 };
 
@@ -248,11 +247,13 @@ export function solvePose(R, P, outQ, outHip, outScale) {
   else { setLocal(R.iNeck, P.nkp, P.nky, P.nkr); refresh(R.iHead); setLocal(R.iHead, P.hdp, P.hdy, P.hdr); }
   for (let i = 0; i < R.n; i++) if (par[i] === R.iHead) { refresh(i); D[i].copy(D[R.iHead]); }
   // ---- arms ----
+  // (a rig without wings still gets the wing-flap poses' clavicle channels: clav damps them to a shoulder shrug)
+  const ck = Q.clav ?? 1;
   for (let s = 0; s < 2; s++) {
     const A = R.arm[s], L = s === 0, sg = A.sign;
     refresh(A.iSh);
     // clavicle: raise about Z (outward-up), sweep about Y, pitch about X
-    D[A.iSh].copy(D[R.iS3]).multiply(eulerQuat(_q1, L ? P.cLp : P.cRp, sg * (L ? P.cLy : P.cRy), sg * (L ? P.cLr : P.cRr)));
+    D[A.iSh].copy(D[R.iS3]).multiply(eulerQuat(_q1, ck * (L ? P.cLp : P.cRp), sg * ck * (L ? P.cLy : P.cRy), sg * ck * (L ? P.cLr : P.cRr)));
     refresh(A.iUp);
     _S.copy(pos[A.iUp]);
     _T.set(sg * (L ? P.aLx : P.aRx), L ? P.aLy : P.aRy, L ? P.aLz : P.aRz).multiplyScalar(A.len).applyQuaternion(D[R.iS3]).add(_S);

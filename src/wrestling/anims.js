@@ -164,7 +164,7 @@ function sigGrip(name, key) {
 // Measured by eye on the bind meshes: good to a couple of units.
 const ANCHORS = {
   godzilla: { head: ['neck', 0, 3, 3], crown: ['neck', 0, 6.5, 1], mouth: ['neck', 0, 0, 6], chest: ['Spine', 0, -1, 6], back: ['Spine', 0, 2, -6] },
-  ghidorah: { head: ['Head', 0, 3.5, 9], headL: ['Head', 5, 2.5, 9], headR: ['Head', -5, 2.5, 9], crown: ['Head', 0, 7.5, 6], mouth: ['Head', 0, 1.5, 13], chest: ['Spine', 0, -3, 4], back: ['Spine', 0, 1, -5] },
+  ghidorah: { head: ['Head', 0, 1.1, 2.3], headL: ['NeckL03', 1.1, 0.2, 2.3], headR: ['NeckR03', -1.1, 0.2, 2.3], crown: ['Head', 0, 4.3, 0], mouth: ['Head', 0, -0.4, 6.8], chest: ['Spine', 0, -0.7, 5.2], back: ['Spine', 0, 2, -4.7] },
   mecha:    { head: ['Head', 0, 0.5, 6],   crown: ['Head', 0, 4.3, 7.4],  mouth: ['Head', 0, 1.3, 11.9], chest: ['Spine', 0, -1.8, 4.9], back: ['Spine', 0, -1.8, -4.8] },
   // the TRELLIS six: measured on the rest-pose surface (devtools/trellis/bake)
   cindervault: { head: ['Head', 0, 0.5, 3.4], crown: ['Head', 0, 6.2, 1.2],  mouth: ['Head', 0, -4.1, 6.8], chest: ['Spine', 0, -1.8, 6.5], back: ['Spine', 0, -1.8, -3.7] },

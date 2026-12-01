@@ -39,7 +39,7 @@ const GODZILLA_ANIMS = {
   cast3:      'Animation_mage_soell_cast_withSkin.glb',
 };
 
-// ---- Ghidorah (three-headed dragon kaiju) ----
+// ---- Ghidorah (Tridon: three-headed storm brute) ----
 const GHIDORAH_ANIMS = {
   idle:       'Animation_Alert_withSkin.glb',
   idle2:      'Animation_Idle_3_withSkin.glb',
@@ -61,6 +61,7 @@ const GHIDORAH_ANIMS = {
   cast1:      'Animation_mage_soell_cast_1_withSkin.glb',
   cast2:      'Animation_mage_soell_cast_2_withSkin.glb',
   cast3:      'Animation_mage_soell_cast_3_withSkin.glb',
+  death:      'Animation_Shot_and_Slow_Fall_Backward_withSkin.glb',
 };
 
 // ---- Mecha (robot kaiju) ----
