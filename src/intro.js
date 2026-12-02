@@ -17,6 +17,7 @@ import { isMobile } from './quality.js';
 import { MONSTERS } from './monsters.js';
 
 const VID = 'assets/video/';
+const VIDEO_V = '?v=3';                      // bump with game.js _REEL_V whenever an assets/video file changes (Pages caches by URL)
 const SUFFIX = isMobile ? '_480p' : '';       // 854x480 baseline encodes for phones
 const SEEN_KEY = 'kh_intro_seen';
 
@@ -77,7 +78,7 @@ const _bootImgs = [];                         // (held: the decoded copies stay 
 const _bootVideos = new Map();                // 'assets/video/x.mp4' -> blob: URL
 window.__bootMedia = _bootVideos;             // (game.js reads the reel's)
 /** The blob: URL of a menu video loaded at boot, else its own URL (streams). */
-function bootVideoURL(path) { return _bootVideos.get(path) || path; }
+function bootVideoURL(path) { return _bootVideos.get(path) || path + VIDEO_V; }
 async function fetchWhole(url, onBytes) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
@@ -120,7 +121,7 @@ async function bootMedia() {
         _bootImgs.push(im);
         return timeout(im.decode(), 30000).catch(() => {}).then(() => { prog.set(p, [IMG, IMG]); report(); });
       }),
-      ...MENU_VIDEOS.map((p) => timeout(fetchWhole(p, (got, tot) => { prog.set(p, [got, Math.max(tot, got)]); report(); })
+      ...MENU_VIDEOS.map((p) => timeout(fetchWhole(p + VIDEO_V, (got, tot) => { prog.set(p, [got, Math.max(tot, got)]); report(); })
         .then((blob) => { if (blob) _bootVideos.set(p, URL.createObjectURL(blob)); }), 60000)
         .catch(() => { /* streams on demand instead, as before */ })
         .then(() => { const v = prog.get(p); prog.set(p, [v[1], v[1]]); report(); })),
@@ -180,7 +181,7 @@ function addSources(v, base, webm = true) {
   if (webm) list.push(['.webm', 'video/webm']);       // only the trailer (= intro) ships a WebM fallback (keeps the repo small)
   for (const [ext, type] of list) {
     const s = document.createElement('source');
-    s.src = VID + base + ext; s.type = type;
+    s.src = VID + base + ext + VIDEO_V; s.type = type;
     v.appendChild(s);
   }
   return v.lastElementChild;

@@ -2669,6 +2669,7 @@ document.getElementById('startBtn').addEventListener('click', () => {
 const _reelOk = !isMobile && !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
 let _reel = null;
 const _REEL_URL = 'assets/video/menu_loop.mp4';
+const _REEL_V = '?v=3';  // keep in step with intro.js VIDEO_V
 let _reelWait = null; // the boot media wait: a promise, then true
 function _menuReel(on) {
   if (!_reelOk) return;
@@ -2689,7 +2690,7 @@ function _menuReel(on) {
       _reel.addEventListener('error', () => { if (_reel.getAttribute('src')) _reel.classList.remove('on'); });
       menuEl.querySelector('.mn-sun').before(_reel);
     }
-    if (!_reel.getAttribute('src')) _reel.src = window.__bootMedia?.get(_REEL_URL) || _REEL_URL;
+    if (!_reel.getAttribute('src')) _reel.src = window.__bootMedia?.get(_REEL_URL) || _REEL_URL + _REEL_V;
     _reel.play().catch(() => {});
   } else if (_reel) {
     _reel.pause();
