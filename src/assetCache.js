@@ -37,7 +37,7 @@ export function assetURL(url) {
 }
 
 // ---- Bump this when assets change to force a re-download ----
-const ASSET_VERSION = '1.8.0';
+const ASSET_VERSION = '1.8.1';
 
 const DB_NAME = 'KaijuAssetCache';
 const DB_VERSION = 1;
