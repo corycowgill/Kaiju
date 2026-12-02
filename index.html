@@ -2702,7 +2702,46 @@ window.__boot = (function () {
 </div>
 <script>
 (function () {
-  const FACTS = [
+  // Temporarily the loading line rotates original kaiju jokes instead of film
+  // trivia; set USE_JOKES = false to bring FILM_FACTS back.
+  const USE_JOKES = true;
+  const KAIJU_JOKES = [
+    'Why did the kaiju skip the buffet? It already ate downtown.',
+    'A kaiju walks into a bar. Then the bar next door. Then the whole block.',
+    'Kaiju fitness tracker: 4 steps, 12 city blocks, 0 regrets.',
+    'Weather forecast: cloudy, with a 90% chance of Gorrak.',
+    'Gorrak\'s realtor lists every building as "recently renovated."',
+    'Tridon never loses an argument. It\'s always two heads against one.',
+    'Tridon\'s three heads finally agreed on something: your tank looks crunchy.',
+    'Three heads, one stomach, zero dinner reservations. Tridon eats wherever it lands.',
+    'Mechra\'s warranty does not cover "stepped on a stadium."',
+    'The army asked Mechra to surrender. Mechra asked where to download surrender.exe.',
+    'Cindervault\'s doctor said to cut back on magma. Cindervault said no. Loudly.',
+    'Brineveil\'s lure is just a nightlight. It\'s not scary. You\'re scary.',
+    'Brineveil\'s favourite city? San Fran-SEA-sco.',
+    'Rimehorn\'s idea of a light snack: one frozen food truck, truck included.',
+    'Rimehorn doesn\'t do small talk. It does glacier talk: slow, then devastating.',
+    'Vesperax has two moods: elegant, and "who left this tank here?"',
+    'Thornwake is technically a tree, so every rampage counts as landscaping.',
+    'Thornwake\'s dating profile: tall, woody, loves long walks through downtown.',
+    'Ferrumaw collects scrap metal. Your car is now "vintage."',
+    'Ferrumaw rolls into a ball when nervous. Downtown gets nervous when Ferrumaw rolls.',
+    'Parking enforcement stopped ticketing kaiju. The meters keep disappearing.',
+    'Kaiju don\'t use GPS. They make their own shortcuts.',
+    'Why don\'t kaiju play chess? They keep eating the castles.',
+    'How do kaiju say goodbye? "See you in the rubble."',
+    'Kaiju diet tip: low carb, high concrete.',
+    'City council approved the new bridge. Again. Fifth time this week.',
+    'Why are kaiju bad at hide-and-seek? They ARE the tallest building.',
+    'Home insurance covers fire, flood and theft. Stomping is extra.',
+    'Lake Michigan is now rated "mostly kaiju-free." Mostly.',
+    'A polite kaiju is still a kaiju. It just says sorry after the stomp.',
+    'Tip: Buildings in the city center are taller — more destruction, more points!',
+    'Tip: Your atomic breath charges faster when you stomp buildings.',
+    'Tip: Watch out for the military jets — they pack a punch!',
+    'Tip: The river makes good cover from tank fire.',
+  ];
+  const FILM_FACTS = [
     '"Kaiju" (怪獣) literally means "strange beast" in Japanese.',
     'The first Godzilla film (1954) was a metaphor for nuclear devastation.',
     'Godzilla\'s Japanese name, "Gojira," combines gorilla (ゴリラ) and whale (クジラ).',
@@ -2740,6 +2779,7 @@ window.__boot = (function () {
     'Space Godzilla was created from Godzilla cells that drifted into a black hole.',
     'Kumonga is a giant spider kaiju that first appeared in Son of Godzilla (1967).',
   ];
+  const FACTS = USE_JOKES ? KAIJU_JOKES : FILM_FACTS;
   var idx = Math.floor(Math.random() * FACTS.length);
   var el = document.getElementById('loading-fact');
   if (!el) return;
