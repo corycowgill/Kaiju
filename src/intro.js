@@ -186,6 +186,7 @@ function addSources(v, base, webm = true) {
   }
   return v.lastElementChild;
 }
+const INTRO_CARD_ONLY_S = 3.0;                // fades out just before the cold open at 3.2 s
 function playIntro() {
   const q = new URLSearchParams(location.search).get('intro');
   if (q !== '1' && (q === '0' || /[?&]nointro\b/.test(location.search) || navigator.webdriver || sessionGet(SEEN_KEY))) return;
@@ -230,12 +231,16 @@ function playIntro() {
     snd.remove();
   });
   v.addEventListener('ended', close);
+  // Temporarily the intro is only the studio card (the trailer's first 3.2 s);
+  // set INTRO_CARD_ONLY_S to 0 to play the whole trailer again.
+  if (INTRO_CARD_ONLY_S) v.addEventListener('timeupdate', () => { if (v.currentTime >= INTRO_CARD_ONLY_S) close(); });
   lastSource.addEventListener('error', close);          // every source failed
   // A gamepad press (on any button) skips too. Wait for every button to be
   // released first so a held button doesn't skip it straight away.
   let armed = false;
   const poll = () => {
     if (done) return;
+    if (INTRO_CARD_ONLY_S && v.currentTime >= INTRO_CARD_ONLY_S) { close(); return; }
     const pads = navigator.getGamepads ? navigator.getGamepads() : [];
     let any = false;
     for (const p of pads) if (p) for (const b of p.buttons) if (b.pressed) any = true;

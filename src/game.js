@@ -1787,7 +1787,7 @@ function _menuRows() {
   const step = document.getElementById('menu').dataset.step;
   const shown = (el) => el.getClientRects().length > 0;
   const rows = step === 'mode' ? [
-    Array.from(document.querySelectorAll('#modeCards .mode-card')),
+    Array.from(document.querySelectorAll('#modeCards .mode-card')).filter(shown),
     Array.from(document.querySelectorAll('.tour-entry button, .menu-extras button')).filter(shown),
   ] : step === 'fighter' ? [
     ..._rosterRows(),
