@@ -351,7 +351,7 @@ registerBuilder('wrestlingFx', (opts) => {
 // ---- Palette -------------------------------------------------------------------
 
 // [main (the beam colour when the config has one), accent]
-const SIG = { godzilla: [0x66ff66, 0xc8ff7a], ghidorah: [0xffee66, 0x66ccff], mecha: [0xff3366, 0xff8800],
+const SIG = { godzilla: [0x66ff66, 0xc8ff7a], ghidorah: [0x5fe3ff, 0x9ff3ff], mecha: [0xff3366, 0xff8800],
   cindervault: [0xff6627, 0xffb347], brineveil: [0x39dfd7, 0x5eafff], rimehorn: [0x73baff, 0xe7faff],
   vesperax: [0xbe62ff, 0xf4ccff], thornwake: [0xa4c653, 0xd8b45a], ferrumaw: [0xff6589, 0x8fb0ff] };
 const C = (r, g, b) => new THREE.Color(r, g, b);
