@@ -9,7 +9,7 @@
 // every webfont glyph the game can show, and every image / video the title menu
 // can show, are in memory before the menu is revealed (bootFonts, bootMedia).
 // The trailer (intro and WATCH TRAILER) is the one thing that still streams:
-// 14 MB, played only on a first visit or when asked for.
+// 11 MB, played only on a first visit or when asked for.
 //
 // ?intro=0 / ?nointro skip the intro (automated browsers skip it by default).
 
@@ -325,6 +325,12 @@ const REELS = [
   ['GORRAK', 'battle_gorrak'],
   ['TRIDON', 'battle_tridon'],
   ['MECHRA', 'battle_mechra'],
+  ['CINDERVAULT', 'battle_cindervault'],
+  ['BRINEVEIL', 'battle_brineveil'],
+  ['RIMEHORN', 'battle_rimehorn'],
+  ['VESPERAX', 'battle_vesperax'],
+  ['THORNWAKE', 'battle_thornwake'],
+  ['FERRUMAW', 'battle_ferrumaw'],
 ];
 function hookTrailer() {
   const btn = document.getElementById('trailerBtn');

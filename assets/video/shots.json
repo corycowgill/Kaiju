@@ -1,263 +1,252 @@
 {
- "note": "Trailer v2 (2026-11-05): every cloud generation behind assets/video, with prompts, cost and Kimi K3 review. Rejected/test clips are listed too.",
- "kimi_k3_calls": 33,
- "kimi_k3_usd": 0.532,
- "total_usd": 5.59,
+ "note": "Intro v3 (2026-12-01): every cloud generation behind the 9-kaiju rebuild, with prompts, cost and review. Rejected/test generations are listed too. Cap lowered to $10 by the user mid-job; paid generation stopped at $9.77.",
+ "cap_usd": 10.0,
+ "total_usd": 9.767,
  "generations": [
-  {
-   "clip": "g_military_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.0,
-   "status": "error: result 422 {\"detail\":[{\"loc\":[\"body\",\"image_urls\"],\"msg\":\"The content cou",
-   "prompt": "Photoreal cinematic still, 16:9, night Tokyo avenue slick with rain, neon reflections. Low street-level angle: line of Type-10 battle tanks firing cannons, bright muzzle flashes, tracer streaks; attack helicopters strafing with rockets; jets streaking overhead through smoke and searchlight beams. Towering at avenue's end: Gorrak, the horned grey-brown reptilian kaiju from the reference render, exact design and colours, jagged dorsal spines glowing green, shells bursting on its hide. Immense scale, atmospheric haze, subtle film grain. No text, no logos."
-  },
-  {
-   "clip": "co_crosswalk_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
-   "status": "ok",
-   "prompt": "Photoreal cinematic still, 16:9 anamorphic, 1990s Japanese giant-monster film homage: low angle on a packed Shibuya-style scramble crosswalk at night in heavy rain, neon signs reflecting on wet asphalt, dozens of umbrellas tilting upward as the terrified crowd looks up; a police officer in a reflective vest blows a whistle, arm raised waving people back; puddles rippling from tremors. Far down the avenue between skyscrapers looms the reference kaiju, exact design and colours preserved: hulking horned reptilian tyrant with dorsal spikes. Searchlights, drifting smoke, light film grain, no text."
-  },
-  {
-   "clip": "g_evac_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
-   "status": "ok",
-   "prompt": "Transform into a photoreal cinematic film still, 16:9, low-angle night shot on a rain-slick Tokyo scramble crosswalk. Crowds of civilians flee toward camera mid-stride, police officers direct them with glowing light batons, abandoned cars with headlights on. Behind them towers Gorrak exactly as in reference: grey-brown horned reptilian kaiju, muscular build, fanged open jaws, jagged dorsal spines glowing green, dwarfing neon-lit skyscrapers. Searchlights cut through smoke and rain haze, wet asphalt reflections, anamorphic lens flare, subtle film grain, immense scale, no text or signage lettering."
-  },
-  {
-   "clip": "co_sirens_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
-   "status": "ok",
-   "prompt": "Photoreal cinematic film still, 16:9 anamorphic frame, vintage giant-monster movie homage. Wide low-angle night skyline of rain-soaked Tokyo: glowing neon signs, slick reflective streets, air-raid sirens on poles, military searchlights sweeping low storm clouds, drifting smoke. A lightning flash backlights an immense dark horned silhouette — the reference kaiju's exact hulking reptilian build and crown of horns, faint green rim-light on wet hide — looming behind distant skyscrapers, otherwise no surface detail. Ominous stillness, deep purple-teal palette, light film grain, immense scale. No text."
-  },
   {
    "clip": "t_military_kf",
    "model": "fal-ai/flux-2/edit",
    "provider": "fal-ai",
    "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.0,
-   "status": "error: result 422 {\"detail\":[{\"loc\":[\"body\",\"image_urls\"],\"msg\":\"The content cou",
-   "prompt": "Photoreal cinematic 16:9 still, homage to classic Japanese giant-monster movie trailers: night thunderstorm over rain-slick Tokyo, neon glow, searchlights sweeping smoke. Tridon — golden three-headed winged dragon kaiju, orange wings spread wide, cream segmented underbelly, exactly matching reference render — towers between skyscrapers, heads rearing skyward. Attack helicopters circle in from frame edges, rocket pods armed; tanks on elevated expressway below aim upward, first tracer rounds streaking. Lightning splits clouds behind him. Immense scale, low anamorphic-style angle, light film grain. No text."
-  },
-  {
-   "clip": "g_attack_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
+   "refs": [
+    "renders\\tridon\\ref_mil_c.png",
+    "renders\\tridon\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Tokyo, rain-slick avenue, wide low angle: a line of battle tanks firing their cannons with bright muzzle flashes and tracer streaks, attack helicopters with searchlights firing rockets, shells bursting in sparks against the kaiju's armored hide. At the end of the avenue towers the kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its three heads close up). Tridon is an original three-headed storm brute: a hulking, gorilla-heavy armored biped with massive forearms and clawed hands, obsidian-black and slate-blue plated hide split by glowing electric-cyan lightning fissures, a tall jagged crest of glowing cyan crystal spikes rising from its back and shoulders, and three reptilian heads sitting low on short thick necks across a broad shoulder yoke (a large central head crowned with conductor horns, a tusked side head and a hook-beaked side head), all with glowing cyan eyes; one heavy tail ending in a three-pronged spear tip; no wings and no gold. All three heads roar at the helicopters, arms flung wide as in the reference pose. Smoke, searchlight beams, neon reflections, immense scale, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\t_military.png",
    "status": "ok",
-   "prompt": "Photoreal 16:9 cinematic still, classic Japanese giant-monster movie homage: the horned grey-brown reptilian kaiju from the reference rears back between rain-slick Tokyo skyscrapers at night, jaws parting, jagged dorsal spines igniting with a building green glow (#66ff66) a heartbeat before its atomic breath fires. Neon signage, sweeping searchlights, drifting smoke, wet reflective streets, immense low-angle scale, anamorphic composition with headroom for the coming beam, light film grain. Keep the kaiju's exact design and colours. No text."
+   "est_usd": 0.0321,
+   "seed": 1703463425
   },
   {
    "clip": "t_evac_kf",
    "model": "fal-ai/flux-2/edit",
    "provider": "fal-ai",
    "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
+   "refs": [
+    "renders\\tridon\\ref_evac_c.png",
+    "renders\\tridon\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Tokyo in heavy rain, low angle from street level outside a brightly lit train station entrance: commuters with umbrellas flee toward camera, a police officer with a glowing red light baton waves them on, red emergency beacons, abandoned taxis, wet asphalt reflections. Towering behind the station between skyscrapers is the kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its three heads close up). Tridon is an original three-headed storm brute: a hulking, gorilla-heavy armored biped with massive forearms and clawed hands, obsidian-black and slate-blue plated hide split by glowing electric-cyan lightning fissures, a tall jagged crest of glowing cyan crystal spikes rising from its back and shoulders, and three reptilian heads sitting low on short thick necks across a broad shoulder yoke (a large central head crowned with conductor horns, a tusked side head and a hook-beaked side head), all with glowing cyan eyes; one heavy tail ending in a three-pronged spear tip; no wings and no gold. It looms in the pose shown, arms spread, cyan fissures and crystal crest glowing through the rain. Searchlights sweep low clouds, a red-and-white lattice broadcast tower in the distance, lightning in the clouds. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\t_evac.png",
    "status": "ok",
-   "prompt": "Photoreal cinematic film still, 16:9, night. Rain-lashed Tokyo avenue: commuters in business attire surge from a subway station entrance toward camera, umbrellas scattering, red emergency sirens strobing across wet asphalt and neon glow. Above, Tridon — golden three-headed dragon kaiju, orange bat wings spread wide, cream segmented underbelly, exactly matching the reference render — descends from storm clouds beside the red-and-white Tokyo Tower, lightning forking behind him. Searchlights sweep the smoke-filled sky. Low angle, immense scale, light film grain, motion-ready composition. No text."
+   "est_usd": 0.0326,
+   "seed": 245551819
   },
   {
    "clip": "t_attack_kf",
    "model": "fal-ai/flux-2/edit",
    "provider": "fal-ai",
    "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
+   "refs": [
+    "renders\\tridon\\ref_mil_c.png",
+    "renders\\tridon\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Tokyo in a lightning storm, low angle across a wrecked intersection. The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its three heads close up). Tridon is an original three-headed storm brute: a hulking, gorilla-heavy armored biped with massive forearms and clawed hands, obsidian-black and slate-blue plated hide split by glowing electric-cyan lightning fissures, a tall jagged crest of glowing cyan crystal spikes rising from its back and shoulders, and three reptilian heads sitting low on short thick necks across a broad shoulder yoke (a large central head crowned with conductor horns, a tusked side head and a hook-beaked side head), all with glowing cyan eyes; one heavy tail ending in a three-pronged spear tip; no wings and no gold. All three heads rear back with jaws wide, crackling electric-cyan lightning charging in their throats and arcing between the glowing crystal spikes of its crest; forked lightning strikes down from the storm clouds into the crest; a red-and-white lattice broadcast tower behind it sparks. Rain, drifting smoke, sweeping searchlights, blue-white light bouncing off wet asphalt, immense scale, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\t_attack.png",
    "status": "ok",
-   "prompt": "Photoreal cinematic film still, 16:9 anamorphic, night Tokyo in heavy rain. The golden three-headed winged dragon kaiju from the reference—exact design and colours: golden scales, orange wings spread wide, cream segmented underbelly—rears all three necks back between skyscrapers, jaws opening as crackling golden volt energy (#ffee66) charges in their throats. Lightning storm arcs across Tokyo Tower, the lattice glowing and sparking. Neon signs, sweeping searchlights, drifting smoke, rain-slick street reflections, immense scale, light film grain. No text."
+   "est_usd": 0.0321,
+   "seed": 641015214
   },
   {
-   "clip": "m_military_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.0,
-   "status": "error: result 422 {\"detail\":[{\"loc\":[\"body\",\"image_urls\"],\"msg\":\"The content cou",
-   "prompt": "Photoreal cinematic still, 16:9 anamorphic, homage to classic Japanese giant-monster films: rain-slick Tokyo intersection at night, neon signs, sweeping searchlights, drifting smoke. The exact kaiju from the reference render—towering chrome cybernetic war machine, glowing red chest core, shoulder missile pods—advances between skyscrapers. Camouflaged Type-10 tanks hold the glistening foreground, barrels raised; fighter jets dive from above with lit afterburners, missiles moments from launch. Low camera angle, immense scale, wet-street reflections, light film grain. No text."
-  },
-  {
-   "clip": "m_evac_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
-   "status": "ok",
-   "prompt": "Photoreal cinematic still, 16:9, rain-slick Tokyo avenue at night. Foreground: a police officer in rain cape, back to camera, arm raised directing a column of fleeing cars with glaring headlights and panicked civilians. Behind the neon-lit towers, the exact chrome cybernetic kaiju from the reference image strides between skyscrapers — silver armor, glowing red chest cores, shoulder missile pods — searchlights raking its wet chrome, smoke drifting, reflections on wet asphalt. Abstract glowing signage, no readable text. Anamorphic depth, film grain."
-  },
-  {
-   "clip": "m_attack_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
-   "status": "ok",
-   "prompt": "Transform into a photoreal cinematic still, 16:9, classic Japanese giant-monster movie homage: Mechra, the chrome cybernetic war-machine kaiju exactly as in the reference render—mirror-polished silver armor, glowing red chest core, twin shoulder missile pods—towering between Tokyo skyscrapers at night, low heroic angle. Rain-slick streets reflect neon signs and sweeping searchlights; drifting smoke, haze, immense scale. First frame: shoulder pods angled skyward, hatch covers open, first missiles igniting with bright orange flashes and fresh white smoke trails beginning to arc. Anamorphic lens flare, light film grain, moody teal-amber grade. No text."
-  },
-  {
-   "clip": "g_military_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
-   "status": "ok",
-   "prompt": "DESIGN LOCK: the kaiju is exactly the reference creature: a hulking horned brute with two massive curved bull horns, a bony horned skull, gorilla-like hunched shoulders, huge long forearms with knuckles near the ground, grey-brown armoured hide, a mane of long grey-green quills; NOT a dinosaur, no upright reptile silhouette. Photoreal cinematic still, 16:9, night Tokyo avenue slick with rain, neon reflections. Low street-level angle: line of Type-10 battle tanks firing cannons, bright muzzle flashes, tracer streaks; attack helicopters strafing with rockets; jets streaking overhead through smoke and searchlight beams. Towering at avenue's end: Gorrak, the horned grey-brown reptilian kaiju from the reference render, exact design and colours, jagged dorsal spines glowing green, shells bursting on its hide. Immense scale, atmospheric haze, subtle film grain. No text, no logos."
-  },
-  {
-   "clip": "t_military_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
-   "status": "ok",
-   "prompt": "DESIGN LOCK: exactly the reference creature: golden scaled three-headed dragon, three long necks with horned heads, broad orange bat wings, cream segmented belly, thick tail. Photoreal cinematic 16:9 still, homage to classic Japanese giant-monster movie trailers: night thunderstorm over rain-slick Tokyo, neon glow, searchlights sweeping smoke. Tridon — golden three-headed winged dragon kaiju, orange wings spread wide, cream segmented underbelly, exactly matching reference render — towers between skyscrapers, heads rearing skyward. Attack helicopters circle in from frame edges, rocket pods armed; tanks on elevated expressway below aim upward, first tracer rounds streaking. Lightning splits clouds behind him. Immense scale, low anamorphic-style angle, light film grain. No text."
-  },
-  {
-   "clip": "g_attack_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
-   "status": "ok",
-   "prompt": "DESIGN LOCK: the kaiju is exactly the reference creature: a hulking horned brute with two massive curved bull horns, a bony horned skull, gorilla-like hunched shoulders, huge long forearms with knuckles near the ground, grey-brown armoured hide, a mane of long grey-green quills; NOT a dinosaur, no upright reptile silhouette. Photoreal 16:9 cinematic still, classic Japanese giant-monster movie homage: the horned grey-brown reptilian kaiju from the reference rears back between rain-slick Tokyo skyscrapers at night, jaws parting, jagged dorsal spines igniting with a building green glow (#66ff66) a heartbeat before its atomic breath fires. Neon signage, sweeping searchlights, drifting smoke, wet reflective streets, immense low-angle scale, anamorphic composition with headroom for the coming beam, light film grain. Keep the kaiju's exact design and colours. No text."
-  },
-  {
-   "clip": "g_evac_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
-   "status": "ok",
-   "prompt": "DESIGN LOCK: the kaiju is exactly the reference creature: a hulking horned brute with two massive curved bull horns, a bony horned skull, gorilla-like hunched shoulders, huge long forearms with knuckles near the ground, grey-brown armoured hide, a mane of long grey-green quills; NOT a dinosaur, no upright reptile silhouette. Transform into a photoreal cinematic film still, 16:9, low-angle night shot on a rain-slick Tokyo scramble crosswalk. Crowds of civilians flee toward camera mid-stride, police officers direct them with glowing light batons, abandoned cars with headlights on. Behind them towers Gorrak exactly as in reference: grey-brown horned reptilian kaiju, muscular build, fanged open jaws, jagged dorsal spines glowing green, dwarfing neon-lit skyscrapers. Searchlights cut through smoke and rain haze, wet asphalt reflections, anamorphic lens flare, subtle film grain, immense scale, no text or signage lettering."
-  },
-  {
-   "clip": "m_military_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
-   "status": "ok",
-   "prompt": "DESIGN LOCK: exactly the reference machine: chrome and gunmetal armour plates, long crested chrome head, glowing red gem in the chest, shoulder missile pods, clawed mechanical feet, long segmented tail. Photoreal cinematic still, 16:9 anamorphic, homage to classic Japanese giant-monster films: rain-slick Tokyo intersection at night, neon signs, sweeping searchlights, drifting smoke. The exact kaiju from the reference render—towering chrome cybernetic war machine, glowing red chest core, shoulder missile pods—advances between skyscrapers. Camouflaged Type-10 tanks hold the glistening foreground, barrels raised; fighter jets dive from above with lit afterburners, missiles moments from launch. Low camera angle, immense scale, wet-street reflections, light film grain. No text."
-  },
-  {
-   "clip": "t_evac_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
-   "status": "ok",
-   "prompt": "DESIGN LOCK: exactly the reference creature: golden scaled three-headed dragon, three long necks with horned heads, broad orange bat wings, cream segmented belly, thick tail. Photoreal cinematic film still, 16:9, night. Rain-lashed Tokyo avenue: commuters in business attire surge from a subway station entrance toward camera, umbrellas scattering, red emergency sirens strobing across wet asphalt and neon glow. Above, Tridon — golden three-headed dragon kaiju, orange bat wings spread wide, cream segmented underbelly, exactly matching the reference render — descends from storm clouds beside the red-and-white Tokyo Tower, lightning forking behind him. Searchlights sweep the smoke-filled sky. Low angle, immense scale, light film grain, motion-ready composition. No text. The dragon is colossal, filling the upper half of the frame, photoreal scales, not cartoonish, low camera angle looking up past the fleeing commuters."
-  },
-  {
-   "clip": "g_attack_ltx",
-   "model": "fal-ai/ltx-2-19b/distilled/image-to-video",
-   "provider": "fal-ai",
-   "resolution": "1248x704",
-   "seconds": "6",
-   "est_usd": 0.111,
-   "status": "ok",
-   "prompt": "Slow push-in at low angle. Gorrak, exactly as framed—horned grey-brown reptilian kaiju—rears back, jagged dorsal spines flaring #66ff66, then unleashes a torrent of green atomic breath that sweeps through a row of skyscrapers; towers explode in sequence, concrete debris and glass cascading, dust clouds billowing, a shockwave rippling across rain-slick streets. Climax: a towering green-tinged mushroom cloud rises over the neon skyline. Lighting: green beam glow bouncing off wet asphalt, sweeping searchlights, flickering neon through rain and smoke; anamorphic 2.39:1, light film grain. Sound: air-raid sirens, distant screams, tank cannon booms, helicopter rotors, jet roar, deep guttural monster roar, rumbling footsteps, massive sequential explosions. No dialogue, no music, no on-screen text."
-  },
-  {
-   "clip": "g_attack",
+   "clip": "t_military",
    "model": "minimax/h3/image-to-video",
    "provider": "fal-ai",
    "resolution": "768P",
-   "seconds": "6",
+   "seconds": 5,
+   "start_frame": "kf\\t_military.png",
+   "end_frame": null,
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hulking dark armored three-headed brute with obsidian and slate-blue plates, glowing cyan lightning fissures and a crest of glowing cyan crystal spikes on its back; it always has exactly three heads on short thick necks, never grows wings, never turns gold, never becomes a long-necked dragon. Low-angle dolly forward down the rain-slick avenue toward Tridon. Beat 1: the tanks fire in sequence, muzzle flashes, shells burst in sparks across its armored chest. Beat 2: attack helicopters sweep in firing rockets, explosions bloom on its shoulders; Tridon swipes a massive clawed arm and roars with all three heads, cyan lightning arcing from its crystal crest. Beat 3: it strides forward, asphalt cracking, cars bouncing. Lighting: muzzle flashes, searchlights, neon reflections. Sound: air-raid sirens, tank cannon booms, helicopter rotors, rocket whooshes, explosions, a deep triple-throated roar, rumbling footsteps. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\t_military.mp4",
+   "status": "ok",
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 5,
+     "verdict": "reroll",
+     "reason": "Core palette and identity survive (obsidian/slate plates, cyan lightning fissures, crystal crest, no wings, no gold, no famous-monster resemblance), but the head rig is unstable across the sequence: head count reads as two in several frames, heads migrate between shoulder and neck positions, and frame 4 shows a contorted, half-melted torso with an elongated serpentine neck that breaks the 'short thick necks' lock. Motion itself is lively (progressing explosions, shifting poses), but the inconsistent three-headed anatomy and mid-shot melting geometry drift from the design lock enough to reroll."
+    }
+   },
+   "director": "rejected: head count unstable mid-shot (Kimi 5); rerolled pinned end=start"
+  },
+  {
+   "clip": "t_evac",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 5,
+   "start_frame": "kf\\t_evac.png",
+   "end_frame": null,
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hulking dark armored three-headed brute with obsidian and slate-blue plates, glowing cyan lightning fissures and a crest of glowing cyan crystal spikes on its back; it always has exactly three heads on short thick necks, never grows wings, never turns gold, never becomes a long-necked dragon. Slow push-in, low angle, night rain. Beat 1: commuters surge out of the station toward camera, umbrellas tumbling, splashing through puddles, a police officer waving them on with a red light baton. Beat 2: Tridon takes a heavy step forward between the towers, the street shakes, all three heads roar, cyan lightning crawls over its armored hide. Beat 3: lightning flashes across the sky, windows rattle, a car alarm flashes. Lighting: red siren strobes, sweeping searchlights, neon reflections on wet asphalt. Sound: wailing air-raid sirens, screaming crowd, thunder, a deep triple-throated roar, heavy footstep. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\t_evac.mp4",
+   "status": "ok",
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 4,
+     "verdict": "reroll",
+     "reason": "Armor color, cyan fissures, crystal crest and no wings/no gold are consistent, but the head design drifts badly: early frames read as a single small head buried in crystal spikes, later frames read as two large side maws on the shoulders with no clear central head — never a stable 'exactly three reptilian heads on short thick necks.' Tail and its three-pronged tip are not readable in any frame, and the side heads shift shape/position between frames (melting anatomy). Wrong head count breaks the design lock, so reroll."
+    }
+   },
+   "director": "rejected: side heads melt into gaping masks after 2 s (agree with Kimi); rerolled pinned end=start"
+  },
+  {
+   "clip": "t_attack",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 6,
+   "start_frame": "kf\\t_attack.png",
+   "end_frame": null,
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hulking dark armored three-headed brute with obsidian and slate-blue plates, glowing cyan lightning fissures and a crest of glowing cyan crystal spikes on its back; it always has exactly three heads on short thick necks, never grows wings, never turns gold, never becomes a long-necked dragon. Slow low-angle push-in. Beat 1: all three heads rear back, cyan lightning charging in their throats and climbing the crystal crest. Beat 2: the three heads fire three crackling electric-cyan lightning beams that braid into one blinding volt beam, raking across the skyline; skyscrapers burst into blue-white sparks, glass and debris cascade, the lattice tower behind glows and sparks. Beat 3: a shockwave rolls down the wet street flipping cars while lightning forks from the clouds into its crest. Lighting: strobing lightning, blue-white beam glow on rain-slick asphalt, searchlights. Sound: crackling electric charge, thunderclaps, a deep triple-throated roar, chained explosions, collapsing steel, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\t_attack.mp4",
+   "status": "ok",
    "est_usd": 0.36,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 3,
+     "verdict": "reroll",
+     "reason": "Breaks the design lock: only one head is visible in all 8 frames instead of exactly three heads on short thick necks, and the three-pronged spear tail tip disappears after frame 3. From frame 4 onward the creature fully drifts into a single-headed, upright, dorsal-plated lizard firing a mouth beam — a clear resemblance to the famous atomic film monster, with the cyan crystal crest morphing into Godzilla-style dorsal fins. Identity is not consistent across the shot, so despite strong mood, lighting, and kaiju scale, it must be rerolled."
+    }
+   },
+   "director": "rejected: drifts to a single-headed dorsal-plated lizard firing a breath beam, the famous likeness; rerolled pinned to t_attack_end"
+  },
+  {
+   "clip": "t_attack_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
    "status": "ok",
-   "prompt": "Slow push-in at low angle. Gorrak, exactly as framed—horned grey-brown reptilian kaiju—rears back, jagged dorsal spines flaring #66ff66, then unleashes a torrent of green atomic breath that sweeps through a row of skyscrapers; towers explode in sequence, concrete debris and glass cascading, dust clouds billowing, a shockwave rippling across rain-slick streets. Climax: a towering green-tinged mushroom cloud rises over the neon skyline. Lighting: green beam glow bouncing off wet asphalt, sweeping searchlights, flickering neon through rain and smoke; anamorphic 2.39:1, light film grain. Sound: air-raid sirens, distant screams, tank cannon booms, helicopter rotors, jet roar, deep guttural monster roar, rumbling footsteps, massive sequential explosions. No dialogue, no music, no on-screen text.",
-   "end_frame": "g_attack_end",
-   "kimi_review": {
-    "score": 7,
-    "verdict": "keep",
-    "reason": "Gorrak stays on-model across all six frames: spiky dorsal plates, nasal horn, hulking reptilian bulk, and signature green atomic breath. Clear action progression (beam fire -> impact bloom -> sweeping beam -> turn -> advance through the blast cloud) with moody night-city searchlights giving strong classic kaiju-trailer homage energy. Minor head/snout silhouette drift in frame 6 and slightly soft anatomy in the quadruped frames, but no identity change, melting, broken geometry, or frozen motion that would justify a reroll."
+   "est_usd": 0.0124,
+   "usage": {
+    "prompt_tokens": 1558,
+    "completion_tokens": 562,
+    "total_tokens": 2120,
+    "cost": 0.0124488,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0124488,
+     "upstream_inference_prompt_cost": 0.0044403,
+     "upstream_inference_completions_cost": 0.0080085
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 410,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
    }
   },
   {
-   "clip": "g_evac",
-   "model": "minimax/h3/image-to-video",
-   "provider": "fal-ai",
-   "resolution": "768P",
-   "seconds": "5",
-   "est_usd": 0.3,
+   "clip": "t_evac_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
    "status": "ok",
-   "prompt": "The kaiju keeps EXACTLY its first-frame shape for the whole shot: a hulking horned brute with two huge curved bull horns, gorilla-like hunched shoulders and long knuckle-dragging forearms, short stubby tail, grey-green quill mane; it never becomes a dinosaur or grows a long tail. 5-second shot, exact start frame: Gorrak, horned grey-brown kaiju with quill mane glowing green, towering between neon skyscrapers over rain-soaked Tokyo scramble crosswalk, unchanged. Camera: slow low-angle dolly forward through fleeing crowd. Lighting: cold neon reflections on wet asphalt, sweeping searchlights, green spine glow, smoke haze. Atmosphere: heavy rain, mist, film grain, anamorphic 2.39:1. Motion beats: (1) civilians sprint toward camera as police wave glowing batons; (2) Gorrak stomps down, asphalt cracks, shockwave ripples puddles, abandoned cars bounce and shed debris; (3) it exhales a low roar, dust and glass shards burst from a nearby facade. Sound: air-raid sirens, screams, rumbling footsteps, tank cannon booms, helicopter rotors, distant jet roar, deep monster roar, explosion. No dialogue, no music, no text.",
-   "kimi_review": {
-    "score": 7,
-    "verdict": "keep",
-    "reason": "Gorrak reads as the same horned reptilian tyrant with the green dorsal glow across the sequence; scale, night-city spotlights, wet-street reflections, fleeing civilians and military lights sell the classic trailer homage, and the dust/crowd shift shows real motion rather than a frozen loop. The final black frame plays like a trailer fade. Minor AI softness in the crowds and slight horn-angle drift keep it from an 8+, but no identity swap, melting anatomy, or broken geometry."
+   "est_usd": 0.0137,
+   "usage": {
+    "prompt_tokens": 1558,
+    "completion_tokens": 651,
+    "total_tokens": 2209,
+    "cost": 0.01371705,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.01371705,
+     "upstream_inference_prompt_cost": 0.0044403,
+     "upstream_inference_completions_cost": 0.00927675
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 505,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
    }
   },
   {
-   "clip": "g_military",
-   "model": "minimax/h3/image-to-video",
-   "provider": "fal-ai",
-   "resolution": "768P",
-   "seconds": "5",
-   "est_usd": 0.3,
+   "clip": "t_military_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
    "status": "ok",
-   "prompt": "The kaiju keeps EXACTLY its first-frame shape for the whole shot: a hulking horned brute with two huge curved bull horns, gorilla-like hunched shoulders and long knuckle-dragging forearms, short stubby tail, grey-green quill mane; it never becomes a dinosaur or grows a long tail. Image-to-video, 5s, anamorphic 2.39:1, photoreal, light film grain. Camera: slow low-angle dolly push-in toward Gorrak, the horned grey-brown kaiju with green-glowing quill mane, exactly as in frame. Lighting: neon signs, sweeping searchlights, muzzle flashes, rain-slick reflections. Atmosphere: night rain, smoke, haze. Beats: (1) tank line fires, shells burst on Gorrak's hide in sparks and dust, shockwaves ripple puddles; (2) helicopters strafe, rocket tracers streak past, debris and asphalt chunks scatter; (3) Gorrak steps forward, ground trembles, unleashes a deep roar as jets streak overhead. Sound: air-raid sirens, distant screams, cannon booms, rotor chop, jet roar, rumbling footsteps, explosions, monster roar. No dialogue, no music, no text.",
-   "kimi_review": {
-    "score": 7,
-    "verdict": "keep",
-    "reason": "Creature identity holds across the sequence: a bulky, green-spiked reptilian kaiju consistent with Gorrak, with the large curved horns in frame 5 reading as the same horned design revealed by the closer angle rather than a morph. Strong trailer language throughout — rain-slicked neon streets, searchlights, tank volleys, muzzle flashes, and a clear forward-lunging motion arc from distant silhouette to close-up. Frame 3's running pose is slightly rubbery and frame 6 fades to black, but the fade works as a trailer beat and no melting anatomy, broken geometry, or frozen motion is present."
+   "est_usd": 0.0144,
+   "usage": {
+    "prompt_tokens": 1558,
+    "completion_tokens": 700,
+    "total_tokens": 2258,
+    "cost": 0.0144153,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0144153,
+     "upstream_inference_prompt_cost": 0.0044403,
+     "upstream_inference_completions_cost": 0.009975
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 700,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
    }
   },
   {
-   "clip": "co_crosswalk",
-   "model": "minimax/h3/image-to-video",
+   "clip": "t_attack_end_kf",
+   "model": "fal-ai/flux-2/edit",
    "provider": "fal-ai",
-   "resolution": "768P",
-   "seconds": "5",
-   "est_usd": 0.3,
+   "resolution": "1344x768",
+   "refs": [
+    "kf\\t_attack.png",
+    "renders\\tridon\\ref_head_c.png"
+   ],
+   "prompt": "Same scene, same camera angle and same kaiju as image 1, a moment later, photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. The kaiju still faces the camera, front view, exact design preserved (image 2 shows its three heads close up). Tridon is an original three-headed storm brute: a hulking, gorilla-heavy armored biped with massive forearms and clawed hands, obsidian-black and slate-blue plated hide split by glowing electric-cyan lightning fissures, a tall jagged crest of glowing cyan crystal spikes rising from its back and shoulders, and three reptilian heads sitting low on short thick necks across a broad shoulder yoke (a large central head crowned with conductor horns, a tusked side head and a hook-beaked side head), all with glowing cyan eyes; one heavy tail ending in a three-pronged spear tip; no wings and no gold. Now all three heads fire: three crackling electric-cyan lightning beams blast from the three open jaws, braiding together into one blinding blue-white volt beam that slams into a skyscraper at the left of frame, which explodes in blue-white sparks, glass and concrete debris; cars flipped in the street, a shockwave of spray across the wet crossing; lightning forks from the storm clouds into its crystal crest. No text, no logos.",
+   "file": "kf\\t_attack_end.png",
    "status": "ok",
-   "prompt": "The kaiju keeps EXACTLY its first-frame shape for the whole shot: a hulking horned brute with two huge curved bull horns, gorilla-like hunched shoulders and long knuckle-dragging forearms, short stubby tail, grey-green quill mane; it never becomes a dinosaur or grows a long tail. Low-angle dolly pushes forward through the panicked crowd, the horned kaiju Gorrak held center-frame between neon towers, unchanged. Lighting: cold night rain, neon reflections on wet asphalt, searchlight beams slicing smoke. Atmosphere: heavy rain, drifting smoke, trembling haze. Beats: (1) ground trembles—puddles ripple, umbrellas tilt up, the officer blows his whistle, waving people back; (2) Gorrak's foot slams down, a shockwave ripples the street, debris and dust burst from a crumbling storefront, neon signs shatter; (3) the crowd scatters as Gorrak steps closer, jaws opening. Sound: wailing air-raid sirens, screams, tank cannon booms, helicopter rotors, jet roar overhead, rumbling footsteps, deep guttural monster roar, explosions. No dialogue, no music, no text.",
-   "kimi_review": {
-    "score": 7,
-    "verdict": "keep",
-    "reason": "The horned kaiju silhouette stays consistent across all frames—no identity morphing, melting anatomy, or broken geometry. Strong classic-kaiju trailer mood: rain, neon signage, umbrella crowd, spotlight beams, and the monster visibly advancing through rising dust. Deductions for very subtle motion in the first three frames and an abrupt cut to black on the final frame, though that works as a trailer punctuation beat."
-   }
+   "est_usd": 0.0331,
+   "seed": 1773415734
   },
   {
-   "clip": "co_sirens",
-   "model": "minimax/h3/image-to-video",
-   "provider": "fal-ai",
-   "resolution": "768P",
-   "seconds": "6",
-   "est_usd": 0.36,
+   "clip": "t_military_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
    "status": "ok",
-   "prompt": "The kaiju keeps EXACTLY its first-frame shape for the whole shot: a hulking horned brute with two huge curved bull horns, gorilla-like hunched shoulders and long knuckle-dragging forearms, short stubby tail, grey-green quill mane; it never becomes a dinosaur or grows a long tail. Slow push-in from rain-slick street level. Night storm over a neon-lit Tokyo skyline; military searchlights sweep low clouds, lightning flickers, light film grain, anamorphic 2.39:1. Beat 1: searchlight beams converge on the immense horned silhouette as it shifts weight behind the towers, dislodging debris and dust from rooftops. Beat 2: a lightning flash reveals the dark shape advancing; a rumbling footstep sends a shockwave rippling across wet asphalt, shaking neon signs and scattering sparks. Beat 3: smoke billows as explosions bloom at its feet. Sound: wailing air-raid sirens, distant screams, tank cannon booms, helicopter rotors, jet roar overhead, deep monster roar, thunderous footsteps, explosions. No dialogue, no music, no text. Keep the kaiju exactly as framed, dark and undefined.",
-   "kimi_review": {
-    "score": 7,
-    "verdict": "keep",
-    "reason": "Gorrak holds identity across all six frames — same twin curved horns, bulky bipedal silhouette, green chest glow — with no melting, morphing, or broken geometry. Clear temporal progression as the kaiju advances through the rain-soaked neon city, searchlights and lightning shifting naturally, wet-street reflections and foreground traffic adding trailer-grade depth. Minor pose jitter and a slight position jump between frames 3-4, but it reads as camera/monster movement rather than a failure. Atmospheric, coherent, and cuttable."
+   "est_usd": 0.0243,
+   "usage": {
+    "prompt_tokens": 1558,
+    "completion_tokens": 1391,
+    "total_tokens": 2949,
+    "cost": 0.02032221,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 1536,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.02032221,
+     "upstream_inference_prompt_cost": 0.00050046,
+     "upstream_inference_completions_cost": 0.01982175
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1229,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
    }
   },
   {
@@ -265,14 +254,89 @@
    "model": "minimax/h3/image-to-video",
    "provider": "fal-ai",
    "resolution": "768P",
-   "seconds": "5",
-   "est_usd": 0.3,
+   "seconds": 5,
+   "start_frame": "kf\\t_evac.png",
+   "end_frame": "kf\\t_evac.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hulking dark armored three-headed brute with obsidian and slate-blue plates, glowing cyan lightning fissures and a crest of glowing cyan crystal spikes on its back; it always has exactly three heads on short thick necks side by side, never grows wings, never turns gold, never becomes a single-headed lizard. It stays facing the camera; the camera never circles to its side. The kaiju stays where it is behind the station, only shifting its weight, its three heads turning and snarling with jaws barely open, cyan lightning crawling over its armored hide. Slow push-in, low angle, night rain. Beat 1: commuters surge out of the station toward camera, umbrellas tumbling, splashing through puddles, a police officer waving them on with a red light baton. Beat 2: the street shakes, lightning flashes across the sky. Beat 3: windows rattle, red beacons strobe. Lighting: red siren strobes, sweeping searchlights, neon reflections on wet asphalt. Sound: wailing air-raid sirens, screaming crowd, thunder, a deep triple-throated growl, heavy footstep. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\t_evac_r1.mp4",
    "status": "ok",
-   "prompt": "The dragon keeps EXACTLY its first-frame design for the whole shot: three long necks and three horned golden heads, orange bat wings, cream belly. Slow push-in, low angle. Night rain, neon reflections on wet asphalt, red siren strobes, sweeping searchlights, drifting smoke, lightning flicker. Beat 1: commuters surge from the station, umbrellas tumbling, splashing through puddles. Beat 2: Tridon's orange wings slam downward, gust blasting umbrellas and debris across the street; all three golden heads rear and roar as lightning strikes Tokyo Tower beside him. Beat 3: shockwave rattles windows, dust and paper whirl, a sedan tips onto its side. Sound: wailing air-raid sirens, screaming crowd, helicopter rotors, jet roar overhead, deep triple-throated monster roar, thunder cracks, distant tank cannon booms, rumbling explosion. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
-   "kimi_review": {
-    "score": 7,
-    "verdict": "keep",
-    "reason": "Tridon holds identity across all six frames: golden scales, three necks/heads, and wings remain consistent with no melting or morphing into another creature. Pose progression reads as intentional trailer motion — rearing up, wings spreading, then lunging forward over the building. Environment stays coherent (Tokyo Tower, spotlights, military vehicles with red beacons, civilian silhouettes), and the lighting is genuinely cinematic. Frame 3's wide-spread flying silhouette is slightly ambiguous and a couple of heads blur together in motion, but nothing crosses into broken geometry or frozen frames. Solid homage shot."
+   "est_usd": 0.3,
+   "seed": null,
+   "director": "kept: three heads stable, crowd motion good"
+  },
+  {
+   "clip": "t_attack",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 6,
+   "start_frame": "kf\\t_attack.png",
+   "end_frame": "kf\\t_attack_end.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hulking dark armored three-headed brute with obsidian and slate-blue plates, glowing cyan lightning fissures and a crest of glowing cyan crystal spikes on its back; it always has exactly three heads on short thick necks side by side, never grows wings, never turns gold, never becomes a single-headed lizard. It stays facing the camera; the camera never circles to its side. Slow low-angle push-in. Beat 1: all three heads rear back, cyan lightning charging in their throats and climbing the crystal crest. Beat 2: the three heads fire three crackling electric-cyan lightning beams that braid into one blinding volt beam aimed left of camera; a skyscraper bursts into blue-white sparks, glass and debris cascade. Beat 3: a shockwave rolls down the wet street flipping cars while lightning forks from the clouds into its crest. Lighting: strobing lightning, blue-white beam glow on rain-slick asphalt, searchlights. Sound: crackling electric charge, thunderclaps, a deep triple-throated roar, chained explosions, collapsing steel, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\t_attack_r1.mp4",
+   "status": "ok",
+   "est_usd": 0.36,
+   "seed": null,
+   "director": "kept (director override of Kimi 4): three heads read in the start, beam and end frames; front-facing, no likeness drift; used 2.0-5.5 s slowed 1.3x"
+  },
+  {
+   "clip": "t_evac_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.016,
+   "usage": {
+    "prompt_tokens": 1558,
+    "completion_tokens": 810,
+    "total_tokens": 2368,
+    "cost": 0.0159828,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0159828,
+     "upstream_inference_prompt_cost": 0.0044403,
+     "upstream_inference_completions_cost": 0.0115425
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 634,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "t_attack_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0164,
+   "usage": {
+    "prompt_tokens": 1558,
+    "completion_tokens": 836,
+    "total_tokens": 2394,
+    "cost": 0.0163533,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0163533,
+     "upstream_inference_prompt_cost": 0.0044403,
+     "upstream_inference_completions_cost": 0.011913
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 629,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
    }
   },
   {
@@ -280,14 +344,433 @@
    "model": "minimax/h3/image-to-video",
    "provider": "fal-ai",
    "resolution": "768P",
-   "seconds": "5",
-   "est_usd": 0.3,
+   "seconds": 5,
+   "start_frame": "kf\\t_military.png",
+   "end_frame": "kf\\t_military.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hulking dark armored three-headed brute with obsidian and slate-blue plates, glowing cyan lightning fissures and a crest of glowing cyan crystal spikes on its back; it always has exactly three heads on short thick necks, never grows wings, never turns gold, never becomes a long-necked dragon. Low-angle dolly forward down the rain-slick avenue toward Tridon. Beat 1: the tanks fire in sequence, muzzle flashes, shells burst in sparks across its armored chest. Beat 2: attack helicopters sweep in firing rockets, explosions bloom on its shoulders; Tridon swipes a massive clawed arm and its three heads snarl side by side, cyan lightning arcing from its crystal crest. Beat 3: it strides forward, asphalt cracking, cars bouncing. Lighting: muzzle flashes, searchlights, neon reflections. Sound: air-raid sirens, tank cannon booms, helicopter rotors, rocket whooshes, explosions, a deep triple-throated roar, rumbling footsteps. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\t_military_r1.mp4",
    "status": "ok",
-   "prompt": "The dragon keeps EXACTLY its first-frame design for the whole shot: three long necks and three horned golden heads, orange bat wings, cream belly. Low-angle dolly pushes slowly toward Tridon, the golden three-headed winged dragon, exactly as framed, towering over Tokyo in a thunderstorm. Lighting: strobing lightning, sweeping helicopter searchlights, orange muzzle flashes, neon reflections on rain-slick streets; atmosphere of smoke, rain haze, light film grain. Beats: 1) tanks on the elevated expressway fire upward—cannon booms, tracer rounds streak, shockwaves ripple puddles; 2) helicopters bank and launch rockets, detonations bursting across Tridon's scales, debris and dust cascading onto the expressway; 3) all three heads rear back and unleash a deep triple roar, wings flaring, lightning cracking behind. Sound: air-raid sirens, distant screams, rotor chop, jet roar, tank booms, explosions, rumbling footsteps. No dialogue, no music, no text.",
-   "kimi_review": {
-    "score": 7,
-    "verdict": "keep",
-    "reason": "Tridon stays a consistent golden three-headed winged dragon across all six frames, with coherent night-city geography, searchlight-wielding helicopters, and escalating fires. Frame 3's intense orange glow reads as a volt-beam charge-up beat rather than an identity morph, and the head/wing silhouette wobble there is minor. No melting anatomy, broken geometry, or frozen motion — the sequence has clear cinematic progression (wide attack, charge-up, close menace). Trailer-usable."
+   "est_usd": 0.3,
+   "seed": null,
+   "director": "kept: used 2.4-5.1 s (three heads, explosions, lightning)"
+  },
+  {
+   "clip": "c_evac_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\cindervault\\ref_b_c.png",
+    "renders\\cindervault\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Chicago-style downtown by a river, elevated train tracks, light rain. low angle beneath elevated train tracks: civilians flee toward camera across a bridge over the river, a police officer waving them on with a flashlight, stalled taxis, orange glow reflecting on wet pavement. Towering behind them: The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Cindervault is an original volcanic rock titan: a hulking gorilla-shaped body made of cracked charcoal-black basalt stone, glowing orange-yellow magma seams running through every crack, jagged angular volcanic rock plates on its shoulders and back, a heavy stone face with a deep brow and glowing orange eyes, huge stone fists and short thick legs; it is living rock, not a furry ape. It stands knee-deep in the river between towers, magma seams glowing, steam rising off its stone body. Searchlights sweep low clouds. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\c_evac.png",
+   "status": "ok",
+   "est_usd": 0.0299,
+   "seed": 1666646312
+  },
+  {
+   "clip": "m_evac_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\mecha\\ref_a_c.png",
+    "renders\\mecha\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Tokyo in heavy rain. street level on a wide boulevard: a police officer in a rain cape points civilians toward the subway entrance, crowds with umbrellas run past camera, police cars with red beacons, wet asphalt reflections. Towering behind them: The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Mechra is an original chrome war machine kaiju: a hunched armored robot body of polished gunmetal and silver plates, a long flat crocodile-like chrome visor head with narrow glowing red eyes, red chevron power gems glowing on its chest and hips, a cluster of six red-tipped missile tubes mounted on its shoulder, segmented piston arms with clawed steel hands, digitigrade armored legs and a heavy segmented armored tail. It stands at the end of the boulevard between skyscrapers, red eyes and chest gems glowing through the rain. Searchlights sweep low clouds. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\m_evac.png",
+   "status": "ok",
+   "est_usd": 0.0309,
+   "seed": 728678388
+  },
+  {
+   "clip": "g_military_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\godzilla\\ref_b_c.png",
+    "renders\\godzilla\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Tokyo in heavy rain. Wide low angle down a rain-slick avenue: a line of battle tanks firing with bright muzzle flashes and tracer streaks, attack helicopters with searchlights firing rockets, shells bursting against its hide. At the end of the street towers kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Gorrak is an original hunched horned brute: slate-blue-grey scaled hide, gorilla-heavy shoulders and long clawed forearms that nearly drag on the ground, a bony skull-like head with a heavy brow, bared teeth and two thick ram horns curling down beside its jaw, and a wild mane of long pale bone quills bristling down its back; short thick legs with talons; it is never a dinosaur and never an upright lizard. It bellows at the helicopters, long forearms spread wide, quill mane bristling with green light. Smoke, searchlight beams, neon reflections. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\g_military.png",
+   "status": "ok",
+   "est_usd": 0.0335,
+   "seed": 1773855113
+  },
+  {
+   "clip": "g_evac_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\godzilla\\ref_a_c.png",
+    "renders\\godzilla\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Tokyo in heavy rain. low angle on a packed scramble crosswalk: crowds of civilians flee toward camera, police officers in reflective vests wave glowing light batons, abandoned cars with headlights on, neon reflections on wet asphalt. Towering behind them: The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Gorrak is an original hunched horned brute: slate-blue-grey scaled hide, gorilla-heavy shoulders and long clawed forearms that nearly drag on the ground, a bony skull-like head with a heavy brow, bared teeth and two thick ram horns curling down beside its jaw, and a wild mane of long pale bone quills bristling down its back; short thick legs with talons; it is never a dinosaur and never an upright lizard. It looms at the end of the avenue between skyscrapers, hunched, glowing green light seeping between its bone quills. Searchlights sweep low clouds. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\g_evac.png",
+   "status": "ok",
+   "est_usd": 0.0318,
+   "seed": 84037232
+  },
+  {
+   "clip": "v_attack_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\vesperax\\ref_a_c.png",
+    "renders\\vesperax\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night New York-style avenue canyon of neon billboards in light rain. Low angle across a wrecked street, the kaiju facing camera, front view. The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Vesperax is an original giant mantis duelist kaiju: a tall, slender insect body standing upright on two thin digitigrade legs, glossy saturated violet-purple chitin plates, a narrow triangular head with two large glowing pink-white compound eyes and two long curling antennae, two arms with long hooked chitin scythe blades along the outside of the forearms, and folded wing cases flat on its back. It crosses its scythe arms in front of its face, violet light gathering along the blade edges. Rain, drifting smoke, sweeping searchlights, violet light on wet asphalt. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\v_attack.png",
+   "status": "ok",
+   "est_usd": 0.0345,
+   "seed": 74304450
+  },
+  {
+   "clip": "v_evac_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\vesperax\\ref_b_c.png",
+    "renders\\vesperax\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night New York-style avenue canyon of neon billboards in light rain. low angle in a neon-lit avenue: civilians flee toward camera, yellow taxis stalled, a police officer waving a light baton, steam rising from manholes, neon reflections on wet asphalt. Towering behind them: The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Vesperax is an original giant mantis duelist kaiju: a tall, slender insect body standing upright on two thin digitigrade legs, glossy saturated violet-purple chitin plates, a narrow triangular head with two large glowing pink-white compound eyes and two long curling antennae, two arms with long hooked chitin scythe blades along the outside of the forearms, and folded wing cases flat on its back. It stands between the skyscrapers at the end of the avenue, scythe arms folded like a praying mantis, eyes glowing. Searchlights sweep low clouds. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\v_evac.png",
+   "status": "ok",
+   "est_usd": 0.0331,
+   "seed": 1251737362
+  },
+  {
+   "clip": "f_attack_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\ferrumaw\\ref_a_c.png",
+    "renders\\ferrumaw\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night industrial rail yard and steel bridge at the edge of a city, light rain. Low angle across a wrecked street, the kaiju facing camera, front view. The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Ferrumaw is an original armored pangolin kaiju: a stocky bipedal body completely covered in large overlapping serrated pangolin scales of dark gunmetal with copper-bronze edges, a long wedge-shaped scale-covered snout, small glowing red eyes, heavy curved shovel claws, a thick scaled tail; obviously organic armor, no machinery. Its scales flare open and pulse with pink-red magnetic light; scrap metal, cars and steel beams are pulled off the ground into a whirling orbit around it. Rain, drifting smoke, sweeping searchlights, pink-red light on wet asphalt. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\f_attack.png",
+   "status": "ok",
+   "est_usd": 0.03,
+   "seed": 1021889304
+  },
+  {
+   "clip": "c_attack_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\cindervault\\ref_a_c.png",
+    "renders\\cindervault\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Chicago-style downtown by a river, elevated train tracks, light rain. Low angle across a wrecked street, the kaiju facing camera, front view. The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Cindervault is an original volcanic rock titan: a hulking gorilla-shaped body made of cracked charcoal-black basalt stone, glowing orange-yellow magma seams running through every crack, jagged angular volcanic rock plates on its shoulders and back, a heavy stone face with a deep brow and glowing orange eyes, huge stone fists and short thick legs; it is living rock, not a furry ape. It hunches forward, magma seams flaring white-hot across its whole body, orange light boiling in its open mouth. Rain, drifting smoke, sweeping searchlights, molten orange light on wet asphalt. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\c_attack.png",
+   "status": "ok",
+   "est_usd": 0.0321,
+   "seed": 1393783548
+  },
+  {
+   "clip": "f_military_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\ferrumaw\\ref_b_c.png",
+    "renders\\ferrumaw\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night industrial rail yard and steel bridge at the edge of a city, light rain. Wide low angle down a rail yard and freeway: battle tanks firing, attack helicopters with searchlights firing rockets, shells ricocheting off its scales in sparks. At the end of the street towers kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Ferrumaw is an original armored pangolin kaiju: a stocky bipedal body completely covered in large overlapping serrated pangolin scales of dark gunmetal with copper-bronze edges, a long wedge-shaped scale-covered snout, small glowing red eyes, heavy curved shovel claws, a thick scaled tail; obviously organic armor, no machinery. It curls its shoulders forward and its scales flare open like a shield as shells bounce off. Smoke, searchlight beams, neon reflections. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\f_military.png",
+   "status": "ok",
+   "est_usd": 0.0305,
+   "seed": 1184227188
+  },
+  {
+   "clip": "m_attack_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\mecha\\ref_a_c.png",
+    "renders\\mecha\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Tokyo in heavy rain. Low angle across a wrecked street, the kaiju facing camera, front view. The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Mechra is an original chrome war machine kaiju: a hunched armored robot body of polished gunmetal and silver plates, a long flat crocodile-like chrome visor head with narrow glowing red eyes, red chevron power gems glowing on its chest and hips, a cluster of six red-tipped missile tubes mounted on its shoulder, segmented piston arms with clawed steel hands, digitigrade armored legs and a heavy segmented armored tail. Its shoulder missile pod fires a full volley of missiles with long white smoke trails arcing over the street, while the red chevron gem on its chest glows white-hot, charging. Rain, drifting smoke, sweeping searchlights, magenta-red light on wet asphalt. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\m_attack.png",
+   "status": "ok",
+   "est_usd": 0.0309,
+   "seed": 366734499
+  },
+  {
+   "clip": "c_military_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\cindervault\\ref_a_c.png",
+    "renders\\cindervault\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Chicago-style downtown by a river, elevated train tracks, light rain. Wide low angle down a wide avenue under elevated tracks: battle tanks firing, attack helicopters with searchlights firing rockets, shells shattering chips of basalt off its body in showers of sparks. At the end of the street towers kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Cindervault is an original volcanic rock titan: a hulking gorilla-shaped body made of cracked charcoal-black basalt stone, glowing orange-yellow magma seams running through every crack, jagged angular volcanic rock plates on its shoulders and back, a heavy stone face with a deep brow and glowing orange eyes, huge stone fists and short thick legs; it is living rock, not a furry ape. It roars and raises both huge stone fists overhead, magma glowing through every crack. Smoke, searchlight beams, neon reflections. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\c_military.png",
+   "status": "ok",
+   "est_usd": 0.0321,
+   "seed": 1183496435
+  },
+  {
+   "clip": "b_military_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\brineveil\\ref_a_c.png",
+    "renders\\brineveil\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. A foggy night harbor city in heavy rain, piers and a red suspension bridge in the distance. Wide low angle down the waterfront: coast-guard patrol boats and battle tanks on the quay firing, helicopters with searchlights firing rockets, water spouts erupting around it. At the end of the street towers kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Brineveil is an original deep-sea angler humanoid kaiju: a lean, long-limbed body with glossy blue-black and teal scales, a broad flattened angler-fish head with a wide jaw full of ivory needle teeth, a single hooked lure on its forehead ending in a glowing cyan bioluminescent bulb, pale violet-pink spiny gill frills around its neck and arms, webbed clawed hands and feet. It hisses with its needle-toothed jaw wide open, webbed claws raised, gill frills flared. Smoke, searchlight beams, neon reflections. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\b_military.png",
+   "status": "ok",
+   "est_usd": 0.0351,
+   "seed": 273086116
+  },
+  {
+   "clip": "b_attack_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\brineveil\\ref_a_c.png",
+    "renders\\brineveil\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. A foggy night harbor city in heavy rain, piers and a red suspension bridge in the distance. Low angle across a wrecked street, the kaiju facing camera, front view. The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Brineveil is an original deep-sea angler humanoid kaiju: a lean, long-limbed body with glossy blue-black and teal scales, a broad flattened angler-fish head with a wide jaw full of ivory needle teeth, a single hooked lure on its forehead ending in a glowing cyan bioluminescent bulb, pale violet-pink spiny gill frills around its neck and arms, webbed clawed hands and feet. Its cyan lure blazes like a star and its gill frills flare as cyan light gathers in its wide open jaw. Rain, drifting smoke, sweeping searchlights, cyan light on wet asphalt. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\b_attack.png",
+   "status": "ok",
+   "est_usd": 0.0351,
+   "seed": 1448356412
+  },
+  {
+   "clip": "b_evac_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\brineveil\\ref_b_c.png",
+    "renders\\brineveil\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. A foggy night harbor city in heavy rain, piers and a red suspension bridge in the distance. low angle on a waterfront street: civilians flee toward camera away from the piers, a police officer with a megaphone and light baton, flooded pavement, overturned boats. Towering behind them: The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Brineveil is an original deep-sea angler humanoid kaiju: a lean, long-limbed body with glossy blue-black and teal scales, a broad flattened angler-fish head with a wide jaw full of ivory needle teeth, a single hooked lure on its forehead ending in a glowing cyan bioluminescent bulb, pale violet-pink spiny gill frills around its neck and arms, webbed clawed hands and feet. It rises out of the churning bay behind the piers, water pouring off its scales, its cyan lure glowing through the fog. Searchlights sweep low clouds. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\b_evac.png",
+   "status": "ok",
+   "est_usd": 0.0292,
+   "seed": 1832850917
+  },
+  {
+   "clip": "m_military_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\mecha\\ref_b_c.png",
+    "renders\\mecha\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Tokyo in heavy rain. Wide low angle down a rain-slick intersection: battle tanks firing with muzzle flashes and tracer streaks, fighter jets streaking overhead firing missiles, sparks bursting off its chrome armor. At the end of the street towers kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Mechra is an original chrome war machine kaiju: a hunched armored robot body of polished gunmetal and silver plates, a long flat crocodile-like chrome visor head with narrow glowing red eyes, red chevron power gems glowing on its chest and hips, a cluster of six red-tipped missile tubes mounted on its shoulder, segmented piston arms with clawed steel hands, digitigrade armored legs and a heavy segmented armored tail. It turns its visor head toward the jets, missile pod raised, red chest gems flaring. Smoke, searchlight beams, neon reflections. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\m_military.png",
+   "status": "ok",
+   "est_usd": 0.0313,
+   "seed": 466093631
+  },
+  {
+   "clip": "v_military_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\vesperax\\ref_a_c.png",
+    "renders\\vesperax\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night New York-style avenue canyon of neon billboards in light rain. Wide low angle down the neon avenue: armored vehicles and tanks firing, attack helicopters with searchlights firing rockets between the towers. At the end of the street towers kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Vesperax is an original giant mantis duelist kaiju: a tall, slender insect body standing upright on two thin digitigrade legs, glossy saturated violet-purple chitin plates, a narrow triangular head with two large glowing pink-white compound eyes and two long curling antennae, two arms with long hooked chitin scythe blades along the outside of the forearms, and folded wing cases flat on its back. It spreads its scythe arms wide and shrieks, antennae thrashing, sparks bursting off its chitin. Smoke, searchlight beams, neon reflections. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\v_military.png",
+   "status": "ok",
+   "est_usd": 0.0345,
+   "seed": 1441643652
+  },
+  {
+   "clip": "g_attack_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\godzilla\\ref_b_c.png",
+    "renders\\godzilla\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Tokyo in heavy rain. Low angle across a wrecked street, the kaiju facing camera, front view. The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Gorrak is an original hunched horned brute: slate-blue-grey scaled hide, gorilla-heavy shoulders and long clawed forearms that nearly drag on the ground, a bony skull-like head with a heavy brow, bared teeth and two thick ram horns curling down beside its jaw, and a wild mane of long pale bone quills bristling down its back; short thick legs with talons; it is never a dinosaur and never an upright lizard. Its bone quill mane blazes bright green from root to tip and it opens its skull-like jaws, a green glow building in its throat. Rain, drifting smoke, sweeping searchlights, green light on wet asphalt. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\g_attack.png",
+   "status": "ok",
+   "est_usd": 0.0335,
+   "seed": 733563810
+  },
+  {
+   "clip": "f_evac_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\ferrumaw\\ref_a_c.png",
+    "renders\\ferrumaw\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night industrial rail yard and steel bridge at the edge of a city, light rain. low angle in a rail yard by a city street: workers and civilians flee toward camera between freight cars, a police officer waving a flashlight, sparks raining from torn power lines. Towering behind them: The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Ferrumaw is an original armored pangolin kaiju: a stocky bipedal body completely covered in large overlapping serrated pangolin scales of dark gunmetal with copper-bronze edges, a long wedge-shaped scale-covered snout, small glowing red eyes, heavy curved shovel claws, a thick scaled tail; obviously organic armor, no machinery. It stands over the freight trains, scales bristling, loose steel beams and cars levitating around its body on a pink magnetic glow. Searchlights sweep low clouds. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\f_evac.png",
+   "status": "ok",
+   "est_usd": 0.03,
+   "seed": 1114007363,
+   "director": "rejected: whole body tinted pink by the magnetic glow; regenerated as kf/f_evac_r1.png"
+  },
+  {
+   "clip": "b_attack_end_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "kf\\b_attack.png",
+    "renders\\brineveil\\ref_head_c.png"
+   ],
+   "prompt": "Same scene, same camera angle and same kaiju as image 1, a moment later, photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. The kaiju still faces the camera, exact design preserved (image 2 shows its head close up). Brineveil is an original deep-sea angler humanoid kaiju: a lean, long-limbed body with glossy blue-black and teal scales, a broad flattened angler-fish head with a wide jaw full of ivory needle teeth, a single hooked lure on its forehead ending in a glowing cyan bioluminescent bulb, pale violet-pink spiny gill frills around its neck and arms, webbed clawed hands and feet. Now a piercing beam of cyan abyssal light lances from its jaw across the frame into a tower on the waterfront, which explodes in a burst of spray and blue-white debris; a ring-shaped pressure wave blasts outward across the harbor water. No text, no logos.",
+   "file": "kf\\b_attack_end.png",
+   "status": "ok",
+   "est_usd": 0.0357,
+   "seed": 907311080
+  },
+  {
+   "clip": "m_attack_end_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "kf\\m_attack.png",
+    "renders\\mecha\\ref_head_c.png"
+   ],
+   "prompt": "Same scene, same camera angle and same kaiju as image 1, a moment later, photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. The kaiju still faces the camera, exact design preserved (image 2 shows its head close up). Mechra is an original chrome war machine kaiju: a hunched armored robot body of polished gunmetal and silver plates, a long flat crocodile-like chrome visor head with narrow glowing red eyes, red chevron power gems glowing on its chest and hips, a cluster of six red-tipped missile tubes mounted on its shoulder, segmented piston arms with clawed steel hands, digitigrade armored legs and a heavy segmented armored tail. Now a blinding magenta-red plasma cannon beam blasts from its chest gem straight across the frame into a skyscraper, which explodes in red-white fire and falling glass; missile explosions bloom across the skyline behind; the street glows red. No text, no logos.",
+   "file": "kf\\m_attack_end.png",
+   "status": "ok",
+   "est_usd": 0.0328,
+   "seed": 1214218255
+  },
+  {
+   "clip": "f_attack_end_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "kf\\f_attack.png",
+    "renders\\ferrumaw\\ref_head_c.png"
+   ],
+   "prompt": "Same scene, same camera angle and same kaiju as image 1, a moment later, photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. The kaiju still faces the camera, exact design preserved (image 2 shows its head close up). Ferrumaw is an original armored pangolin kaiju: a stocky bipedal body completely covered in large overlapping serrated pangolin scales of dark gunmetal with copper-bronze edges, a long wedge-shaped scale-covered snout, small glowing red eyes, heavy curved shovel claws, a thick scaled tail; obviously organic armor, no machinery. Now it hurls the orbiting scrap forward: a pink-red streak of railgun-fast steel slugs and cars blasts across the frame into a steel bridge, which explodes in sparks and twisted girders; magnetic arcs crackle across its scales. No text, no logos.",
+   "file": "kf\\f_attack_end.png",
+   "status": "ok",
+   "est_usd": 0.0318,
+   "seed": 1610924798
+  },
+  {
+   "clip": "c_attack_end_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "kf\\c_attack.png",
+    "renders\\cindervault\\ref_head_c.png"
+   ],
+   "prompt": "Same scene, same camera angle and same kaiju as image 1, a moment later, photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. The kaiju still faces the camera, exact design preserved (image 2 shows its head close up). Cindervault is an original volcanic rock titan: a hulking gorilla-shaped body made of cracked charcoal-black basalt stone, glowing orange-yellow magma seams running through every crack, jagged angular volcanic rock plates on its shoulders and back, a heavy stone face with a deep brow and glowing orange eyes, huge stone fists and short thick legs; it is living rock, not a furry ape. Now it slams both stone fists into the street: the asphalt ruptures in a ring of erupting lava geysers and a jet of molten magma blasts from its mouth across the frame into a building, which bursts into flame; embers and ash fill the air. No text, no logos.",
+   "file": "kf\\c_attack_end.png",
+   "status": "ok",
+   "est_usd": 0.032,
+   "seed": 2137427570
+  },
+  {
+   "clip": "g_attack_end_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "kf\\g_attack.png",
+    "renders\\godzilla\\ref_head_c.png"
+   ],
+   "prompt": "Same scene, same camera angle and same kaiju as image 1, a moment later, photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. The kaiju still faces the camera, exact design preserved (image 2 shows its head close up). Gorrak is an original hunched horned brute: slate-blue-grey scaled hide, gorilla-heavy shoulders and long clawed forearms that nearly drag on the ground, a bony skull-like head with a heavy brow, bared teeth and two thick ram horns curling down beside its jaw, and a wild mane of long pale bone quills bristling down its back; short thick legs with talons; it is never a dinosaur and never an upright lizard. Now a torrent of searing green energy breath blasts from its jaws into a row of skyscrapers at the left of frame, which explode in green-white fireballs, glass and concrete raining down; a shockwave of spray rolls up the wet street; green light glows through every bone quill. No text, no logos.",
+   "file": "kf\\g_attack_end.png",
+   "status": "ok",
+   "est_usd": 0.0338,
+   "seed": 1536133516
+  },
+  {
+   "clip": "v_attack_end_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "kf\\v_attack.png",
+    "renders\\vesperax\\ref_head_c.png"
+   ],
+   "prompt": "Same scene, same camera angle and same kaiju as image 1, a moment later, photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. The kaiju still faces the camera, exact design preserved (image 2 shows its head close up). Vesperax is an original giant mantis duelist kaiju: a tall, slender insect body standing upright on two thin digitigrade legs, glossy saturated violet-purple chitin plates, a narrow triangular head with two large glowing pink-white compound eyes and two long curling antennae, two arms with long hooked chitin scythe blades along the outside of the forearms, and folded wing cases flat on its back. Now it sweeps both scythes outward and a razor-thin violet prism beam slices from the blades across the frame, cutting a skyscraper cleanly in two in a spray of violet sparks and glass; prismatic light refracts across the neon street. No text, no logos.",
+   "file": "kf\\v_attack_end.png",
+   "status": "ok",
+   "est_usd": 0.0366,
+   "seed": 1956311237
+  },
+  {
+   "clip": "f_evac_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\ferrumaw\\ref_a_c.png",
+    "renders\\ferrumaw\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night industrial rail yard and steel bridge at the edge of a city, light rain. low angle in a rail yard by a city street: workers and civilians flee toward camera between freight cars, a police officer waving a flashlight, sparks raining from torn power lines. Towering behind them: The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Ferrumaw is an original armored pangolin kaiju: a stocky bipedal body completely covered in large overlapping serrated pangolin scales of dark gunmetal with copper-bronze edges, a long wedge-shaped scale-covered snout, small glowing red eyes, heavy curved shovel claws, a thick scaled tail; obviously organic armor, no machinery. It stands over the freight trains, scales bristling; its scales stay dark gunmetal with copper edges, and only a faint pink magnetic shimmer surrounds a few loose steel beams floating near its claws. Searchlights sweep low clouds. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\f_evac_r1.png",
+   "status": "ok",
+   "est_usd": 0.03,
+   "seed": 795086277
+  },
+  {
+   "clip": "g_military",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 5,
+   "start_frame": "kf\\g_military.png",
+   "end_frame": "kf\\g_military.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hunched slate-blue-grey horned brute with a skull-like head, curled ram horns, long knuckle-dragging forearms and a wild mane of pale bone quills; it never becomes a dinosaur, never grows dorsal plates, never stands like an upright lizard. Low-angle dolly forward toward Gorrak. Beat 1: the tanks fire in sequence, shells burst in sparks across its chest. Beat 2: helicopters sweep in firing rockets, explosions bloom on its shoulders; it swipes a long clawed forearm and bellows. Beat 3: it lunges forward on its knuckles, asphalt cracking, cars bouncing. Lighting: muzzle flashes, searchlights, fire glow. Sound: tank cannon booms, helicopter rotors, rocket whooshes, a deep guttural bellow, the crackling roar of the energy breath, chained explosions, collapsing steel, distant air-raid sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\g_military.mp4",
+   "status": "ok",
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 8,
+     "verdict": "keep",
+     "reason": "Gorrak stays on-model across all 8 frames: single skull-like head with curled ram horns, slate-blue-grey hide, pale quill mane, and long knuckle-dragging forearms. Clear motion arc — advancing under searchlights, taking tank fire, rearing, then dropping into a low charge. No wings, no dorsal plates, no second heads, no drift toward Godzilla/King Ghidorah/Kong/Mechagodzilla territory, and no melting anatomy or broken geometry. Frames 1 and 5 are more upright than the 'hunched' lock ideally wants, but the posture reads as a rearing brute with dangling knuckle arms, not an upright lizard, so it passes."
+    }
+   },
+   "director": "kept: used 0-2.7 s (pale glow at 2.6-3.2 s avoided)"
+  },
+  {
+   "clip": "g_evac",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 5,
+   "start_frame": "kf\\g_evac.png",
+   "end_frame": "kf\\g_evac.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hunched slate-blue-grey horned brute with a skull-like head, curled ram horns, long knuckle-dragging forearms and a wild mane of pale bone quills; it never becomes a dinosaur, never grows dorsal plates, never stands like an upright lizard. Slow push-in, low angle, night Tokyo in heavy rain. Beat 1: civilians surge across the crosswalk toward camera, umbrellas tumbling, officers waving light batons. Beat 2: the street shakes with its heavy step, puddles ripple, a car alarm flashes. Beat 3: it snarls, green light pulsing through its quill mane. Lighting: red siren strobes, sweeping searchlights, wet reflections. Sound: wailing air-raid sirens, screaming crowd, a deep guttural bellow, the crackling roar of the energy breath, chained explosions, collapsing steel, distant air-raid sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\g_evac.mp4",
+   "status": "ok",
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 7,
+     "verdict": "keep",
+     "reason": "Design lock holds across all 8 frames: single skull-like head with curled ram horns, hunched knuckle-dragging posture, long forearms, and pale quill mane. No dorsal plates, no wings, no upright-lizard stance, no resemblance to famous kaiju. Frames 6-8 show the mane flaring green, but this reads as a genre-typical energy charge-up on the quills, not a body colour swap — the slate-blue-grey body stays intact. Minor drift: face washes pale under the green glow in later frames and posture lifts slightly in frames 3-4, but silhouette and identity remain consistent. Crowd motion, mouth open, and glow onset show real temporal progression, no frozen motion or melting geometry."
+    }
    }
   },
   {
@@ -295,61 +778,64 @@
    "model": "minimax/h3/image-to-video",
    "provider": "fal-ai",
    "resolution": "768P",
-   "seconds": "5",
-   "est_usd": 0.3,
+   "seconds": 5,
+   "start_frame": "kf\\m_evac.png",
+   "end_frame": "kf\\m_evac.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hunched chrome-and-gunmetal war machine with a long flat crocodile-like visor head and slit red eyes, red chevron chest gems and a six-tube missile pod on its shoulder; it stays a machine with no organic skin, no teeth and no dorsal fins. Slow push-in, low angle, night Tokyo in heavy rain. Beat 1: civilians run toward the subway entrance past camera, umbrellas bobbing, the officer pointing the way. Beat 2: the machine takes a heavy hydraulic step, the ground shakes, puddles ripple. Beat 3: its red visor eyes sweep across the street. Lighting: red siren strobes, sweeping searchlights, wet reflections. Sound: wailing air-raid sirens, screaming crowd, servo whine and hydraulic stomps, missile launch whooshes, the rising hum and blast of a plasma cannon, explosions, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\m_evac.mp4",
    "status": "ok",
-   "prompt": "The machine keeps EXACTLY its first-frame design for the whole shot: chrome armour, long crested head, glowing red chest gem, shoulder missile pods. Slow push-in from behind the rain-caped police officer as he waves fleeing civilians and cars down the neon avenue. Beat 1: crowd sprints past, headlights jitter on wet asphalt. Beat 2: Mechra's chrome foot slams down behind the skyline—shockwave ripples puddles, neon signs burst sparks, concrete debris and dust billow into the street. Beat 3: searchlights sweep its chrome hull, red chest core flares brighter, shoulder missile pods glow. Lighting: neon reflections, searchlight shafts cutting rain and smoke, red core underglow. Atmosphere: heavy rain, haze, film grain, anamorphic 2.39:1. Sound: air-raid sirens, screams, rumbling footsteps, tank cannon booms, helicopter rotors, jet roar, deep mechanical monster roar, explosion. No dialogue, no music, no text. Kaiju unchanged.",
-   "kimi_review": {
-    "score": 6,
-    "verdict": "keep",
-    "reason": "Strong trailer atmosphere: rain-slick neon street, silhouetted officer pointing, fleeing civilians, wet asphalt reflections, and a towering war machine backlit by spotlights. The chrome mecha keeps a consistent silhouette across frames 1-4, and its shift to a blinding pink-red bloom in frame 5 reads as Mechra's plasma cannon discharge rather than an identity morph. Civilians and traffic advance between frames, so motion isn't frozen. Deductions: the monster becomes an unreadable red blob at the discharge peak, and frame 6 cuts to pure black, which only works if treated as an intentional trailer beat. No melting anatomy or broken geometry, so it clears the reroll bar."
-   }
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 5,
+     "verdict": "reroll",
+     "reason": "Design drift on core identity features: the head reads as a domed multi-eye cluster of red lights rather than the locked long flat crocodile visor with slit red eyes, and the six-tube shoulder missile pod is not discernible in any frame. The prominent lashing lizard tail plus upright hunched stance pushes the silhouette toward a generic robot-lizard (Mechagodzilla-style) rather than Mechra's distinct war-machine profile. Positives: consistent chrome-gunmetal palette, red chevron chest gems, fully mechanical surface, no wings/extra heads/dorsal fins, coherent geometry and live motion across all 8 frames with strong 90s kaiju atmosphere — but the missing visor head and shoulder pod are design-lock violations."
+    }
+   },
+   "director": "kept for now (Kimi 5: domed head, pod unreadable at distance); reroll queued but blocked by HF 402 credits"
   },
   {
    "clip": "m_military",
    "model": "minimax/h3/image-to-video",
    "provider": "fal-ai",
    "resolution": "768P",
-   "seconds": "5",
-   "est_usd": 0.3,
+   "seconds": 5,
+   "start_frame": "kf\\m_military.png",
+   "end_frame": "kf\\m_military.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hunched chrome-and-gunmetal war machine with a long flat crocodile-like visor head and slit red eyes, red chevron chest gems and a six-tube missile pod on its shoulder; it stays a machine with no organic skin, no teeth and no dorsal fins. Low-angle dolly forward toward Mechra. Beat 1: tank shells spark off its chrome armor plates. Beat 2: jets dive overhead firing missiles, explosions bloom across its shoulders; it raises its missile pod. Beat 3: it strides forward through the smoke, asphalt cracking. Lighting: muzzle flashes, searchlights, fire glow. Sound: tank cannon booms, helicopter rotors, rocket whooshes, servo whine and hydraulic stomps, missile launch whooshes, the rising hum and blast of a plasma cannon, explosions, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\m_military.mp4",
    "status": "ok",
-   "prompt": "The machine keeps EXACTLY its first-frame design for the whole shot: chrome armour, long crested head, glowing red chest gem, shoulder missile pods. Low-angle dolly forward through rain-slick intersection toward Mechra, chrome cybernetic kaiju kept exactly as framed, red chest core pulsing. Lighting: neon reflections, sweeping searchlights, muzzle flashes. Atmosphere: heavy rain, drifting smoke, haze. Beat 1: Type-10 tanks fire, shells spark off chrome armour, debris and dust burst. Beat 2: jets dive overhead, missiles streak in, explosions bloom across shoulder pods, shockwaves ripple puddles. Beat 3: Mechra roars, strides forward, asphalt cracks, cars bounce. Sound: air-raid sirens, screams, tank cannon booms, helicopter rotors, jet roar, deep metallic monster roar, rumbling footsteps, explosions. No dialogue, no music, no on-screen text. Anamorphic 2.39:1, photoreal, light film grain.",
-   "end_frame": "m_military",
-   "kimi_review": {
-    "score": 3,
-    "verdict": "reroll",
-    "reason": "Clear failure: the kaiju changes identity across frames — it shifts from a dark chrome mech with a red core, to a golden glowing figure, to an orange energy variant, to a white-helmed creature with a different head and silhouette. Frame 6 is completely black (missing content). Searchlights, tanks, and wet-street reflections are atmospheric, but the monster's inconsistent design and the dead frame break the shot."
-   }
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 7,
+     "verdict": "keep",
+     "reason": "Monster identity holds across all 8 frames: single hunched chrome-and-gunmetal machine, red chevron chest gems, slit red eyes, shoulder missile pod firing, no organic skin, teeth, wings or dorsal fins, and motion progresses coherently (missile volley, pod launch, tank fire, explosions). Minor drift: frame 5's head reads smoother and more rounded than the locked long flat crocodile visor, briefly flirting with a generic robot-lizard look, and chest glow shifts orange under the explosion light — but identity and geometry stay intact, so it clears the bar."
+    }
+   },
+   "director": "kept: used 2.4-5.1 s"
   },
   {
    "clip": "g_attack",
    "model": "minimax/h3/image-to-video",
    "provider": "fal-ai",
    "resolution": "768P",
-   "seconds": "6",
-   "est_usd": 0.36,
+   "seconds": 6,
+   "start_frame": "kf\\g_attack.png",
+   "end_frame": "kf\\g_attack_end.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hunched slate-blue-grey horned brute with a skull-like head, curled ram horns, long knuckle-dragging forearms and a wild mane of pale bone quills; it never becomes a dinosaur, never grows dorsal plates, never stands like an upright lizard. It stays facing the camera; the camera never circles to its side. Slow low-angle push-in. Beat 1: its bone quill mane ignites bright green from root to tip, jaws opening. Beat 2: a torrent of green energy breath sweeps along the row of skyscrapers; tower after tower bursts into green-white fireballs and collapses, glass and concrete cascading. Beat 3: a shockwave rolls up the wet street flipping cars. Lighting: green glow on wet asphalt, searchlights, fire. Sound: a deep guttural bellow, the crackling roar of the energy breath, chained explosions, collapsing steel, distant air-raid sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\g_attack.mp4",
    "status": "ok",
-   "prompt": "The kaiju keeps EXACTLY its first-frame shape for the whole shot: a hulking horned brute with two huge curved bull horns, gorilla-like hunched shoulders and long knuckle-dragging forearms, short stubby tail, grey-green quill mane; it never becomes a dinosaur or grows a long tail. Slow push-in at low angle. Gorrak, exactly as framed—horned grey-brown kaiju—rears back, quill mane flaring #66ff66, then unleashes a torrent of green green energy breath that sweeps through a row of skyscrapers; towers explode in sequence, concrete debris and glass cascading, dust clouds billowing, a shockwave rippling across rain-slick streets. Climax: a towering green-tinged mushroom cloud rises over the neon skyline. Lighting: green beam glow bouncing off wet asphalt, sweeping searchlights, flickering neon through rain and smoke; anamorphic 2.39:1, light film grain. Sound: air-raid sirens, distant screams, tank cannon booms, helicopter rotors, jet roar, deep guttural monster roar, rumbling footsteps, massive sequential explosions. No dialogue, no music, no on-screen text.",
-   "end_frame": "g_attack_end",
-   "kimi_review": {
-    "score": 7,
-    "verdict": "keep",
-    "reason": "Gorrak stays on-model across all six frames: spiky dorsal plates, nasal horn, hulking reptilian bulk, and signature green atomic breath. Clear action progression (beam fire -> impact bloom -> sweeping beam -> turn -> advance through the blast cloud) with moody night-city searchlights giving strong classic kaiju-trailer homage energy. Minor head/snout silhouette drift in frame 6 and slightly soft anatomy in the quadruped frames, but no identity change, melting, broken geometry, or frozen motion that would justify a reroll."
-   }
-  },
-  {
-   "clip": "t_attack",
-   "model": "minimax/h3/image-to-video",
-   "provider": "fal-ai",
-   "resolution": "768P",
-   "seconds": "6",
    "est_usd": 0.36,
-   "status": "ok",
-   "prompt": "The dragon keeps EXACTLY its first-frame design for the whole shot: three long necks and three horned golden heads, orange bat wings, cream belly. Low-angle dolly pushes slowly toward Tridon, exactly as in frame—golden scales, orange wings, cream underbelly. Lighting: strobing lightning, neon reflections, golden #ffee66 beam glow on rain-slick asphalt. Atmosphere: heavy rain, drifting smoke, sweeping searchlights, anamorphic 2.39:1, film grain. Beats: (1) all three heads rear back, throats igniting, then unleash crackling golden volt beams skyward; (2) beams rake the skyline as lightning arcs across Tokyo Tower—the tower sparks, glows white-hot, windows burst, debris and dust cascade; (3) a shockwave ripples the street, flipping cars, as Tridon stomps forward, wings flexing. Sound: wailing air-raid sirens, distant screams, tank cannon booms, helicopter rotors, jet roar, deep triple-throated monster roar, rumbling footsteps, explosions. No dialogue, no music, no text.",
-   "kimi_review": {
-    "score": 8,
-    "verdict": "keep",
-    "reason": "Consistent golden three-headed winged kaiju across all six frames with coherent beams, smoke, wet-street reflections and a slow push-in; head/wing readability is sometimes obscured by the blast, but there is no identity morph, melting anatomy, broken geometry, or frozen motion."
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 8,
+     "verdict": "keep",
+     "reason": "Gorrak stays on-model across all 8 frames: hunched slate-blue-grey brute, single skull-like head with curled ram horns, long knuckle-dragging forearms, pale bone quill mane. No identity drift — never upright, never dorsal-plated, no wings, no extra heads, no colour swap, and it doesn't slide into any famous kaiju silhouette despite the atomic-style breath beam (the quills read as a spiky mane, not Godzilla plates). Motion progresses coherently: head turns, beam discharges, building impact and debris cascade build across frames 4-8 with no frozen frames. Anatomy holds up with no melting limbs or broken geometry. Minor nit: quills shift from head-ruff emphasis in early frames to a back-ridge look in later frames, and the green mouth-beam is an added flourish not in the lock, but neither breaks the design."
+    }
    }
   },
   {
@@ -357,67 +843,1022 @@
    "model": "minimax/h3/image-to-video",
    "provider": "fal-ai",
    "resolution": "768P",
-   "seconds": "6",
-   "est_usd": 0.36,
+   "seconds": 6,
+   "start_frame": "kf\\m_attack.png",
+   "end_frame": "kf\\m_attack_end.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hunched chrome-and-gunmetal war machine with a long flat crocodile-like visor head and slit red eyes, red chevron chest gems and a six-tube missile pod on its shoulder; it stays a machine with no organic skin, no teeth and no dorsal fins. It stays facing the camera; the camera never circles to its side. Slow low-angle push-in. Beat 1: its shoulder pod fires a volley of missiles that arc over the street on white smoke trails and burst across the skyline. Beat 2: the red chest gem charges white-hot and a magenta-red plasma cannon beam blasts across the city, a skyscraper exploding. Beat 3: shockwave, glass rain, cars tumbling. Lighting: magenta-red glow on wet asphalt, searchlights, fire. Sound: servo whine and hydraulic stomps, missile launch whooshes, the rising hum and blast of a plasma cannon, explosions, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\m_attack.mp4",
    "status": "ok",
-   "prompt": "The machine keeps EXACTLY its first-frame design for the whole shot: chrome armour, long crested head, glowing red chest gem, shoulder missile pods. Low-angle dolly push-in from the exact start frame. Mechra, chrome kaiju unchanged, stands in rain-slick neon Tokyo, searchlights sweeping smoke. Beat one: shoulder missile pods erupt, dozens of smoke trails arcing over skyscrapers, backblast shockwave rippling puddles. Beat two: chest core flares, firing a searing pink-red plasma beam (#ff3366) slicing through a skyscraper; glass and steel debris cascade, dust blooms, windows burst outward. Beat three: Mechra stomps forward through the haze. Lighting: teal night, neon reflections, orange muzzle flashes. Sound: air-raid sirens, screams, tank cannon booms, helicopter rotors, jet roar, deep mechanical roar, rumbling footsteps, explosions. No dialogue, no music, no on-screen text. Anamorphic 2.39:1, light film grain.",
-   "kimi_review": {
-    "score": 8,
-    "verdict": "keep",
-    "reason": "Mechra holds a consistent identity across all six frames — chrome war machine, red chest core, shoulder weapon pods — with a clear escalating action beat: missile volley, smoke trails, then plasma cannon charge-up and full beam blast. City geometry, searchlights, and wet-street reflections stay coherent, and the teal/amber grade with volumetric haze reads as genuinely trailer-worthy. No melting anatomy, morphing, or frozen motion; only minor softness in limb detail at this resolution, which is not a reroll-level failure."
+   "est_usd": 0.36,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 7,
+     "verdict": "keep",
+     "reason": "Mechra holds its identity across all 8 frames: hunched chrome-and-gunmetal machine, long flat crocodile visor head with red slit eyes, glowing red chevron chest gem, and six-tube shoulder missile pod with red tips all stay consistent. No extra heads, no wings, no teeth, no organic skin, no dorsal fins, and no color swap. Motion reads well: missile volleys, head turning to profile, then a sustained mouth beam with escalating explosions. It stays a visor-headed war machine rather than drifting into an upright dorsal-plated lizard. Minor deduction: in the first two frames the head reads as a rounded dome helmet before resolving into the flat croc visor by frame 3-4, a slight geometry wobble, but it reads as head rotation rather than an identity change. Tail segmentation is mechanical and within homage bounds."
+    }
    }
   },
   {
-   "clip": "g_attack_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
-   "status": "ok",
-   "prompt": "DESIGN LOCK: the kaiju is exactly the reference creature: a hulking horned brute with two massive curved bull horns, a bony horned skull, gorilla-like hunched shoulders, huge long forearms with knuckles near the ground, grey-brown armoured hide, a mane of grey-green quills glowing green; NOT a dinosaur, short stubby tail, no long tail. Photoreal cinematic night still, 16:9, rain-slick Tokyo avenue, low angle, the kaiju seen three-quarter front, filling the right half of frame, head thrust forward, jaws wide open, its quill mane blazing green, a thick torrent of green energy breath (hex color #66ff66) blasting from its mouth toward a row of skyscrapers on the left, the first tower's facade bursting with green fire; searchlights, rain, smoke, neon signs. No people in the foreground."
-  },
-  {
-   "clip": "g_attack_end_kf",
-   "model": "fal-ai/flux-2/edit",
-   "provider": "fal-ai",
-   "resolution": "1344x768",
-   "seconds": "0",
-   "est_usd": 0.024,
-   "status": "ok",
-   "prompt": "DESIGN LOCK: the kaiju is exactly the reference creature: a hulking horned brute with two massive curved bull horns, a bony horned skull, gorilla-like hunched shoulders, huge long forearms with knuckles near the ground, grey-brown armoured hide, a mane of grey-green quills glowing green; NOT a dinosaur, short stubby tail, no long tail. Photoreal cinematic night still, 16:9, same rain-slick Tokyo avenue, low angle, the kaiju seen three-quarter front on the right half of frame, roaring with jaws wide, quill mane blazing green, behind it on the left a row of skyscrapers collapsing in green-white fire and a towering green-tinged mushroom cloud rising into the storm clouds; debris and smoke, searchlights, rain."
-  },
-  {
-   "clip": "g_attack",
+   "clip": "c_evac",
    "model": "minimax/h3/image-to-video",
    "provider": "fal-ai",
    "resolution": "768P",
-   "seconds": "6",
-   "est_usd": 0.36,
+   "seconds": 5,
+   "start_frame": "kf\\c_evac.png",
+   "end_frame": "kf\\c_evac.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hulking charcoal basalt-stone titan with glowing orange magma cracks, angular volcanic rock shoulder plates and huge stone fists; it stays made of rock with no fur and never turns into an ape. Slow push-in, low angle, night Chicago-style downtown by a river, elevated train tracks, light rain. Beat 1: civilians stream across the bridge toward camera, an officer waving a flashlight. Beat 2: it wades forward through the river, steam hissing, the bridge shaking. Beat 3: its magma seams pulse brighter. Lighting: red siren strobes, sweeping searchlights, wet reflections. Sound: wailing air-raid sirens, screaming crowd, grinding stone, a deep volcanic roar, hissing steam, the boom of erupting lava, explosions, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\c_evac.mp4",
    "status": "ok",
-   "prompt": "The kaiju keeps EXACTLY its first-frame shape for the whole shot: a hulking horned brute with two huge curved bull horns, gorilla-like hunched shoulders and long knuckle-dragging forearms, short stubby tail, grey-green quill mane; it never becomes a dinosaur or grows a long tail. Slow low-angle push-in. The green energy breath sweeps left along the row of skyscrapers; tower after tower bursts into green-white fireballs and collapses in slow motion, glass and concrete raining down, a shockwave rolls up the wet street. Climax: a towering green-tinged mushroom cloud rises over the skyline. Sound: a deep guttural roar, the crackling roar of the energy beam, chained explosions, collapsing steel, distant air-raid sirens.",
-   "end_frame": "g_attack_end",
-   "kimi_review": {
-    "score": 7,
-    "verdict": "keep",
-    "reason": "Gorrak stays on-model across all six frames: spiky dorsal plates, nasal horn, hulking reptilian bulk, and signature green atomic breath. Clear action progression (beam fire -> impact bloom -> sweeping beam -> turn -> advance through the blast cloud) with moody night-city searchlights giving strong classic kaiju-trailer homage energy. Minor head/snout silhouette drift in frame 6 and slightly soft anatomy in the quadruped frames, but no identity change, melting, broken geometry, or frozen motion that would justify a reroll."
-   }
-  },
-  {
-   "clip": "m_military",
-   "model": "minimax/h3/image-to-video",
-   "provider": "fal-ai",
-   "resolution": "768P",
-   "seconds": "5",
    "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 4,
+     "verdict": "reroll",
+     "reason": "Core materials are right (charcoal rock, orange magma cracks, single head, no wings, big stone fists) but the silhouette drifts hard into giant-ape territory: hunched knuckle-forward posture, long simian arms, barrel chest and a gorilla-like head/muzzle in multiple frames, reading as a stone Kong — explicitly barred by the design lock and the famous-monster rule. Additionally frames 5-7 blow out to near-total orange glow, losing the charcoal basalt base (colour drift), before snapping back in frame 8. Reroll for a more upright titan silhouette and stable glow levels."
+    }
+   },
+   "director": "flagged: reads as a stone giant ape (Kimi 4, agree); reroll with upright golem keyframes blocked by HF 402 credits"
+  },
+  {
+   "clip": "c_military",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 5,
+   "start_frame": "kf\\c_military.png",
+   "end_frame": "kf\\c_military.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hulking charcoal basalt-stone titan with glowing orange magma cracks, angular volcanic rock shoulder plates and huge stone fists; it stays made of rock with no fur and never turns into an ape. Low-angle dolly forward toward Cindervault. Beat 1: tank shells shatter chips of basalt off its body in sparks. Beat 2: helicopters fire rockets, explosions bloom on its shoulders; it raises its stone fists and roars. Beat 3: it pounds forward, the elevated track buckling. Lighting: muzzle flashes, searchlights, fire glow. Sound: tank cannon booms, helicopter rotors, rocket whooshes, grinding stone, a deep volcanic roar, hissing steam, the boom of erupting lava, explosions, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\c_military.mp4",
    "status": "ok",
-   "prompt": "The machine keeps EXACTLY its first-frame design for the whole shot: chrome armour, long crested helmet-like head with no teeth or jaws, glowing red chest gem, shoulder missile pods. Low-angle dolly forward through rain-slick intersection toward Mechra, chrome cybernetic kaiju kept exactly as framed, red chest core pulsing. Lighting: neon reflections, sweeping searchlights, muzzle flashes. Atmosphere: heavy rain, drifting smoke, haze. Beat 1: Type-10 tanks fire, shells spark off chrome armour, debris and dust burst. Beat 2: jets dive overhead, missiles streak in, explosions bloom across shoulder pods, shockwaves ripple puddles. Beat 3: Mechra roars, strides forward, asphalt cracks, cars bounce. Sound: air-raid sirens, screams, tank cannon booms, helicopter rotors, jet roar, deep metallic monster roar, rumbling footsteps, explosions. No dialogue, no music, no on-screen text. Anamorphic 2.39:1, photoreal, light film grain.",
-   "end_frame": "m_military",
-   "kimi_review": {
-    "score": 3,
-    "verdict": "reroll",
-    "reason": "Clear failure: the kaiju changes identity across frames — it shifts from a dark chrome mech with a red core, to a golden glowing figure, to an orange energy variant, to a white-helmed creature with a different head and silhouette. Frame 6 is completely black (missing content). Searchlights, tanks, and wet-street reflections are atmospheric, but the monster's inconsistent design and the dead frame break the shot."
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 4,
+     "verdict": "reroll",
+     "reason": "Basalt body with glowing magma cracks, single head, no wings and consistent color are on-lock, and motion progresses naturally across frames. However, in the top-row frames the head and face read as a fur-textured gorilla with an ape muzzle and long-armed, knuckle-heavy King Kong silhouette, violating the explicit 'no fur, never turns into an ape' clause of the design lock and drifting toward a famous giant-ape resemblance. Bottom row partially recovers to a lava-filled rock skull, but the identity drift within the shot fails the lock."
+    }
+   },
+   "director": "flagged: ape face/chest-beat pose (Kimi 4, agree); reroll blocked by HF 402 credits"
+  },
+  {
+   "clip": "b_evac",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 5,
+   "start_frame": "kf\\b_evac.png",
+   "end_frame": "kf\\b_evac.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a lean blue-black and teal scaled angler-fish humanoid with a wide needle-toothed jaw, a glowing cyan lure bulb on its forehead and violet gill frills; it never becomes a lizard and never loses its lure. Slow push-in, low angle, a foggy night harbor city in heavy rain, piers and a red suspension bridge in the distance. Beat 1: civilians run along the flooded waterfront toward camera, an officer shouting through a megaphone. Beat 2: it surges up out of the bay, a wall of water crashing over the pier. Beat 3: its glowing lure sways through the fog. Lighting: red siren strobes, sweeping searchlights, wet reflections. Sound: wailing air-raid sirens, screaming crowd, crashing waves, a gurgling shriek, a high resonant hum building into a beam blast, explosions, foghorns, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\b_evac.mp4",
+   "status": "ok",
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 8,
+     "verdict": "keep",
+     "reason": "Brineveil stays a single-headed blue-black/teal angler-fish humanoid with needle teeth, violet gill frills and a glowing cyan forehead lure across the sequence; no wings, extra heads, lizard/ape/robot drift or famous-monster resemblance. Minor extra glowing cranial fin and heavy spray occlusion, but identity remains locked."
+    }
+   },
+   "director": "kept: used 0-2.8 s (cuts to a head close-up at 3.2 s, unused)"
+  },
+  {
+   "clip": "c_attack",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 6,
+   "start_frame": "kf\\c_attack.png",
+   "end_frame": "kf\\c_attack_end.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hulking charcoal basalt-stone titan with glowing orange magma cracks, angular volcanic rock shoulder plates and huge stone fists; it stays made of rock with no fur and never turns into an ape. It stays facing the camera; the camera never circles to its side. Slow low-angle push-in. Beat 1: its magma seams flare white-hot, molten light boiling in its mouth. Beat 2: it slams both fists into the street, the asphalt ruptures in a ring of lava geysers. Beat 3: a jet of molten magma blasts from its mouth into a building, embers and ash swirling. Lighting: molten orange glow on wet asphalt, searchlights, fire. Sound: grinding stone, a deep volcanic roar, hissing steam, the boom of erupting lava, explosions, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\c_attack.mp4",
+   "status": "ok",
+   "est_usd": 0.36,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 5,
+     "verdict": "reroll",
+     "reason": "Core identity holds across the sheet: single-headed charcoal basalt titan with glowing magma cracks, angular shoulder plates and stone fists, no fur, no wings, no drift toward famous kaiju. However frame 4 shows broken geometry — the raised fists/forearms appear detached and floating with gaps from the upper arms — and frame 5's fists smear into mushy, melting anatomy under motion. Per the broken-geometry/melting rule this needs a reroll despite otherwise strong design-lock adherence."
+    }
+   },
+   "director": "flagged with c_evac/c_military for a consistent reroll; used 2.8-6.3 s"
+  },
+  {
+   "clip": "b_military",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 5,
+   "start_frame": "kf\\b_military.png",
+   "end_frame": "kf\\b_military.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a lean blue-black and teal scaled angler-fish humanoid with a wide needle-toothed jaw, a glowing cyan lure bulb on its forehead and violet gill frills; it never becomes a lizard and never loses its lure. Low-angle dolly forward toward Brineveil. Beat 1: patrol boats and tanks fire, shells bursting in spray around it. Beat 2: helicopters fire rockets, explosions on its shoulders; it hisses and lashes a webbed claw. Beat 3: it wades forward, waves surging over the quay. Lighting: muzzle flashes, searchlights, fire glow. Sound: tank cannon booms, helicopter rotors, rocket whooshes, crashing waves, a gurgling shriek, a high resonant hum building into a beam blast, explosions, foghorns, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\b_military.mp4",
+   "status": "ok",
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 7,
+     "verdict": "keep",
+     "reason": "Brineveil holds the design lock across all 8 frames: lean blue-black/teal scaled angler-fish humanoid, single wide needle-toothed head, violet gill frills, and the glowing cyan lure present throughout (clearly on the forehead in frames 1-4 and 8, on the extended angler stalk in 5-6). No wings, no extra heads, no colour swap, no dorsal plates — it never drifts toward an atomic lizard, golden dragon, ape or robot. Motion reads as a real progression (rising from the harbor, splashing, flinching from helicopter fire, crouching, roaring) rather than frozen. Deductions: in frame 6 the lure bulb reads slightly detached from the head, frame 7's crouched pose obscures the forehead lure behind glowing eyes, and frame 5's explosion crowds the head silhouette — minor, but worth noting."
+    }
+   },
+   "director": "kept: used 0-2.7 s (lure drifts after 3 s)"
+  },
+  {
+   "clip": "b_attack",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 6,
+   "start_frame": "kf\\b_attack.png",
+   "end_frame": "kf\\b_attack_end.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a lean blue-black and teal scaled angler-fish humanoid with a wide needle-toothed jaw, a glowing cyan lure bulb on its forehead and violet gill frills; it never becomes a lizard and never loses its lure. It stays facing the camera; the camera never circles to its side. Slow low-angle push-in. Beat 1: its lure blazes bright cyan and its gill frills flare. Beat 2: a piercing cyan beam lances from its jaw into a waterfront tower, which explodes. Beat 3: a ring-shaped pressure wave tears across the water, boats tossed. Lighting: cyan glow on wet asphalt, searchlights, fire. Sound: crashing waves, a gurgling shriek, a high resonant hum building into a beam blast, explosions, foghorns, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\b_attack.mp4",
+   "status": "ok",
+   "est_usd": 0.36,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 8,
+     "verdict": "keep",
+     "reason": "Brineveil remains a lean blue-black/teal angler-fish humanoid with a cyan forehead lure and violet gill frills across all frames; no extra heads, wings, colour swap or famous-monster drift. Main flaw is the frontal lure glare blooming into a large halo that hides the needle jaw, plus mild background continuity wobble."
+    }
+   },
+   "director": "kept: used 3.0-6.5 s"
+  },
+  {
+   "clip": "v_evac",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 5,
+   "start_frame": "kf\\v_evac.png",
+   "end_frame": "kf\\v_evac.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a tall slender violet chitin mantis standing on two legs, with glowing pink-white compound eyes, long curling antennae and hooked scythe blades on its forearms; it keeps exactly two arms and two legs and stays violet. Slow push-in, low angle, night New York-style avenue canyon of neon billboards in light rain. Beat 1: civilians sprint toward camera past stalled taxis, steam billowing. Beat 2: it steps forward on thin legs, head tilting, antennae twitching. Beat 3: it unfolds one scythe arm. Lighting: red siren strobes, sweeping searchlights, wet reflections. Sound: wailing air-raid sirens, screaming crowd, a piercing insect shriek, clicking chitin, the whine of a slicing beam, steel shearing, explosions, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\v_evac.mp4",
+   "status": "ok",
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 5,
+     "verdict": "reroll",
+     "reason": "Core identity is on-model across all 8 frames: slender violet chitin mantis, single head, glowing pink-white compound eyes, long curling antennae, hooked scythe forearms, two legs, no famous-monster resemblance. However, prominent wing/elytra structures fan out from the creature's back in most frames (1, 2, 4, 5, 6, 8), and the design lock specifies exactly two arms and two legs with wings appearing listed as an explicit drift violation. Motion and anatomy are otherwise coherent, but the persistent wings break the lock, so reroll."
+    }
+   },
+   "director": "kept (director override of Kimi 5): the flared elytra are the model's own wing cases, not added wings"
+  },
+  {
+   "clip": "v_military",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 5,
+   "start_frame": "kf\\v_military.png",
+   "end_frame": "kf\\v_military.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a tall slender violet chitin mantis standing on two legs, with glowing pink-white compound eyes, long curling antennae and hooked scythe blades on its forearms; it keeps exactly two arms and two legs and stays violet. Low-angle dolly forward toward Vesperax. Beat 1: tanks fire, shells spark off its chitin. Beat 2: it springs and slashes a helicopter out of the air with a scythe, fireball. Beat 3: it lands in a crouch, shrieking. Lighting: muzzle flashes, searchlights, fire glow. Sound: tank cannon booms, helicopter rotors, rocket whooshes, a piercing insect shriek, clicking chitin, the whine of a slicing beam, steel shearing, explosions, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\v_military.mp4",
+   "status": "ok",
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 8,
+     "verdict": "keep",
+     "reason": "Vesperax stays on-model across all 8 frames: tall slender violet chitin mantis, exactly two arms with hooked scythe blades, two legs, curling antennae, glowing pink-white eyes, single head. No colour swap, no wings, no extra heads or limbs, and no resemblance to any famous kaiju. Motion reads clearly (standing under fire, impact sparks, leap, low lunge, recovery) with no frozen frames. Frame 3's spark burst and frame 4's airborne splay briefly obscure anatomy but the silhouette resolves cleanly again in frames 7-8. Minor limb wobble in the crouched frame 5, not enough to reroll."
+    }
    }
+  },
+  {
+   "clip": "f_evac",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 5,
+   "start_frame": "kf\\f_evac_r1.png",
+   "end_frame": "kf\\f_evac_r1.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a stocky bipedal pangolin covered in overlapping gunmetal scales with copper edges, a long wedge-shaped snout, small red eyes and heavy shovel claws; it stays an organic scaled beast with no machinery. Slow push-in, low angle, night industrial rail yard and steel bridge at the edge of a city, light rain. Beat 1: workers run between freight cars toward camera, sparks raining from torn power lines. Beat 2: its scales ripple and a freight car lifts off the rails. Beat 3: it lowers its snout and sniffs, red eyes glowing. Lighting: red siren strobes, sweeping searchlights, wet reflections. Sound: wailing air-raid sirens, screaming crowd, a metallic grinding roar, magnetic hum and crackle, screeching metal, a railgun crack, explosions, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\f_evac.mp4",
+   "status": "ok",
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 7,
+     "verdict": "keep",
+     "reason": "Ferrumaw holds the design lock across all 8 frames: stocky bipedal pangolin silhouette, overlapping gunmetal scales with copper-toned edges, long wedge snout, small red eyes, heavy claws. No head count changes, no wings, no colour swap, no drift toward Godzilla (no dorsal plates, pangolin scale texture and snout read clearly). It remains organic — the girders in its claws are held debris, not body machinery. Motion progresses coherently (advancing through the rail yard, swinging beams, light flares growing) with no melting anatomy or frozen frames. Docked points because the red eye glow flares so intensely in frames 5–7 that it nearly whites out the face, and the crossed-beam pose reads slightly like weapon-wielding, which skirts the organic-beast brief. Solid enough to keep."
+    }
+   }
+  },
+  {
+   "clip": "v_attack",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 6,
+   "start_frame": "kf\\v_attack.png",
+   "end_frame": "kf\\v_attack_end.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a tall slender violet chitin mantis standing on two legs, with glowing pink-white compound eyes, long curling antennae and hooked scythe blades on its forearms; it keeps exactly two arms and two legs and stays violet. It stays facing the camera; the camera never circles to its side. Slow low-angle push-in. Beat 1: violet light gathers along its crossed scythe blades. Beat 2: it sweeps both scythes outward and a razor-thin violet prism beam slices a skyscraper in two. Beat 3: the upper half of the tower slides and collapses, prismatic sparks raining. Lighting: violet glow on wet asphalt, searchlights, fire. Sound: a piercing insect shriek, clicking chitin, the whine of a slicing beam, steel shearing, explosions, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\v_attack.mp4",
+   "status": "ok",
+   "est_usd": 0.36,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 7,
+     "verdict": "keep",
+     "reason": "Vesperax holds the design lock across all 8 frames: tall slender violet chitin mantis, single head, glowing pink-white compound eyes, curling antennae, two arms and two legs, violet colour throughout. The bright pink wing-like flares in frames 1-5 read as transient attack charge-up energy, not anatomy - they vanish when the forearm beams fire in frames 6-8, which show clean two-arm/two-leg silhouettes. Clear motion progression (idle, charge, beam blast with sparks), no melting or broken geometry, and no resemblance to Godzilla, Ghidorah, Kong or Mechagodzilla. Minor deductions for soft limb detail and the energy flare briefly echoing wings."
+    }
+   }
+  },
+  {
+   "clip": "f_military",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 5,
+   "start_frame": "kf\\f_military.png",
+   "end_frame": "kf\\f_military.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a stocky bipedal pangolin covered in overlapping gunmetal scales with copper edges, a long wedge-shaped snout, small red eyes and heavy shovel claws; it stays an organic scaled beast with no machinery. Low-angle dolly forward toward Ferrumaw. Beat 1: tank shells ricochet off its scales in sparks. Beat 2: helicopters fire rockets, explosions on its back; its scales flare open like a shield. Beat 3: it charges forward on all fours, then rears up. Lighting: muzzle flashes, searchlights, fire glow. Sound: tank cannon booms, helicopter rotors, rocket whooshes, a metallic grinding roar, magnetic hum and crackle, screeching metal, a railgun crack, explosions, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\f_military.mp4",
+   "status": "ok",
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 8,
+     "verdict": "keep",
+     "reason": "Ferrumaw stays on-model across all 8 frames: stocky bipedal pangolin silhouette, overlapping gunmetal scales with copper-orange edges, long wedge snout, and small red eyes visible in frames 6-8. Single head, no wings, no dorsal plates, fully organic with no mechanical parts, and it does not echo Godzilla/King Ghidorah/Kong/Mechagodzilla. Motion reads as a continuous rear-up-and-lunge beat with no frozen frames. Minor deductions: frame 3 has an ambiguous black debris/smoke mass trailing off the monster's right side that briefly reads as an extra appendage, and frame 5's close-up anatomy is cluttered with blade-like foreground shapes, but the shovel claws and scale pattern remain identifiable. Overall a coherent, design-locked shot."
+    }
+   }
+  },
+  {
+   "clip": "co_sirens_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\godzilla\\ref_b_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic frame, vintage giant-monster movie homage. Wide low-angle night skyline of rain-soaked Tokyo: glowing neon signs, slick reflective streets, air-raid sirens on poles, military searchlights sweeping low storm clouds, drifting smoke. A lightning flash backlights an immense dark silhouette looming behind distant skyscrapers: the kaiju from image 1, exact build preserved, a hunched brute with gorilla-heavy shoulders and long forearms, a skull-like head with two thick ram horns curling down beside its jaw and a wild mane of long bone quills, faint green light glowing between the quills; otherwise almost no surface detail. It is never a dinosaur or an upright lizard. Ominous stillness, deep purple-teal palette, light film grain, immense scale. No text, no readable signage.",
+   "file": "kf\\co_sirens.png",
+   "status": "ok",
+   "est_usd": 0.0245,
+   "seed": 1420010896
+  },
+  {
+   "clip": "co_crosswalk_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\tridon\\ref_evac_c.png",
+    "renders\\tridon\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage: low angle on a packed Shibuya-style scramble crosswalk at night in heavy rain, neon signs reflecting on wet asphalt, dozens of umbrellas tilting upward as the terrified crowd looks up; a police officer in a reflective vest blows a whistle, arm raised waving people back; puddles rippling from tremors. Far down the avenue between skyscrapers looms the kaiju from image 1, exact design and colours preserved: Tridon, an original hulking armored three-headed brute with obsidian-black and slate-blue plates split by glowing electric-cyan lightning fissures, a tall crest of glowing cyan crystal spikes, three reptilian heads on short thick necks across a broad shoulder yoke; no wings and no gold. Searchlights, drifting smoke, light film grain. No text, no readable signage.",
+   "file": "kf\\co_crosswalk.png",
+   "status": "ok",
+   "est_usd": 0.0326,
+   "seed": 289978621
+  },
+  {
+   "clip": "f_attack",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 6,
+   "start_frame": "kf\\f_attack.png",
+   "end_frame": "kf\\f_attack_end.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a stocky bipedal pangolin covered in overlapping gunmetal scales with copper edges, a long wedge-shaped snout, small red eyes and heavy shovel claws; it stays an organic scaled beast with no machinery. It stays facing the camera; the camera never circles to its side. Slow low-angle push-in. Beat 1: its scales flare with pink-red magnetic light and cars and steel beams rise into orbit around it. Beat 2: it hurls the scrap forward in a railgun streak that smashes into a steel bridge. Beat 3: the bridge explodes, girders twisting, sparks raining. Lighting: pink-red glow on wet asphalt, searchlights, fire. Sound: a metallic grinding roar, magnetic hum and crackle, screeching metal, a railgun crack, explosions, distant sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\f_attack.mp4",
+   "status": "ok",
+   "est_usd": 0.36,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 7,
+     "verdict": "keep",
+     "reason": "Ferrumaw's identity holds across all 8 frames: stocky bipedal pangolin build, overlapping dark gunmetal scales with copper-red edges, single wedge-snouted head, no wings or extra heads, and heavy shovel claws visible throughout. No resemblance to any famous film monster, and motion progresses clearly (debris swirling, energy ring, beam discharge in frames 7-8) rather than freezing. Minor deductions: the chest's hexagonal segmented plating with glowing red seams flirts with a mechanical/armored look against the 'organic, no machinery' lock, and the intense pink beam effect nearly obscures the monster in the final frame. Not enough to constitute identity drift, so it passes."
+    }
+   }
+  },
+  {
+   "clip": "co_crosswalk",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 5,
+   "start_frame": "kf\\co_crosswalk.png",
+   "end_frame": "kf\\co_crosswalk.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame design for the whole shot: a hulking dark armored three-headed brute with glowing cyan lightning fissures and a crest of glowing cyan crystal spikes; it always has exactly three heads, never grows wings, never turns gold. Static low-angle shot on the crowded crosswalk in heavy rain. Beat 1: the crowd freezes, umbrellas tilting up, faces lit by neon. Beat 2: far down the avenue the kaiju takes one slow step, cyan lightning crawling across its crest, puddles ripple from the tremor. Beat 3: the police officer blows his whistle and waves the crowd back as people begin to turn and run. Sound: heavy rain, a police whistle, a murmuring crowd turning to screams, a distant thunderous footstep, air-raid sirens. No dialogue, no music, no on-screen text. Photoreal, anamorphic 2.39:1, light film grain.",
+   "file": "clips\\co_crosswalk.mp4",
+   "status": "ok",
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 4,
+     "verdict": "reroll",
+     "reason": "Design lock breach: across all 8 frames the monster reads as a single-headed creature — there is one central face/skull with red eyes beneath the crystal crest, not three reptilian heads on short thick necks. The body is also overwhelmingly glowing cyan/translucent energy rather than obsidian-black and slate-blue armor plates with cyan fissures, so the color balance has drifted into a spectral apparition rather than an armored brute. Positives: no wings, no gold, consistent silhouette and motion across frames, strong 90s kaiju street-scene atmosphere with rain, crowds and signage, no obvious melting geometry in the environment. But the wrong head count changes the monster's identity, so it must be rerolled."
+    }
+   },
+   "director": "flagged (Kimi 4): body glows too much, side heads unreadable at distance; reroll blocked by HF 402 credits"
+  },
+  {
+   "clip": "co_sirens",
+   "model": "minimax/h3/image-to-video",
+   "provider": "fal-ai",
+   "resolution": "768P",
+   "seconds": 5,
+   "start_frame": "kf\\co_sirens.png",
+   "end_frame": "kf\\co_sirens.png",
+   "prompt": "The kaiju keeps EXACTLY its first-frame silhouette for the whole shot: a hunched horned brute with curled ram horns, long knuckle-dragging forearms and a wild mane of bone quills glowing faint green; it never becomes a dinosaur, never grows dorsal plates, never stands like an upright lizard. Slow push-in from rain-slick street level. Night storm over a neon-lit Tokyo skyline; military searchlights sweep low clouds, lightning flickers. Beat 1: searchlight beams converge on the immense silhouette as it shifts its weight behind the towers, dislodging debris and dust from rooftops. Beat 2: a lightning flash reveals the dark shape; a rumbling footstep sends a ripple across wet asphalt, neon signs shaking. Beat 3: smoke drifts across the searchlights. Sound: wailing air-raid sirens, distant thunder, a deep rumbling footstep, a low distant growl. No dialogue, no music, no on-screen text. Anamorphic 2.39:1, light film grain.",
+   "file": "clips\\co_sirens.mp4",
+   "status": "ok",
+   "est_usd": 0.3,
+   "seed": null,
+   "review": {
+    "kimi_k3": {
+     "score": 8,
+     "verdict": "keep",
+     "reason": "Identity holds across all 8 frames: hunched slate-dark brute, skull-like pale head, curled ram horns, wild bone-quill mane, long knuckle-dragging forearms. No dorsal plates, no wings, single head, never stands like an upright lizard, no drift toward any famous film monster. Anatomy and geometry stay coherent; motion is subtle but present (head tilt, weight shift, lightning flashes in frames 5 and 7, drifting smoke). Minor deductions: quills read slightly greenish under the searchlights and the pose change between frames is minimal, but both are within lighting/pacing tolerance."
+    }
+   }
+  },
+  {
+   "clip": "g_military_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0125,
+   "usage": {
+    "prompt_tokens": 1556,
+    "completion_tokens": 568,
+    "total_tokens": 2124,
+    "cost": 0.0125286,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0125286,
+     "upstream_inference_prompt_cost": 0.0044346,
+     "upstream_inference_completions_cost": 0.008094
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 392,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "m_military_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0116,
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 501,
+    "total_tokens": 2058,
+    "cost": 0.0115767,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0115767,
+     "upstream_inference_prompt_cost": 0.00443745,
+     "upstream_inference_completions_cost": 0.00713925
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 348,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "g_attack_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0139,
+   "usage": {
+    "prompt_tokens": 1556,
+    "completion_tokens": 662,
+    "total_tokens": 2218,
+    "cost": 0.0138681,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0138681,
+     "upstream_inference_prompt_cost": 0.0044346,
+     "upstream_inference_completions_cost": 0.0094335
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 446,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "c_attack_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0108,
+   "usage": {
+    "prompt_tokens": 1543,
+    "completion_tokens": 449,
+    "total_tokens": 1992,
+    "cost": 0.0107958,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0107958,
+     "upstream_inference_prompt_cost": 0.00439755,
+     "upstream_inference_completions_cost": 0.00639825
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 314,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "co_sirens_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.014,
+   "usage": {
+    "prompt_tokens": 1555,
+    "completion_tokens": 672,
+    "total_tokens": 2227,
+    "cost": 0.01400775,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.01400775,
+     "upstream_inference_prompt_cost": 0.00443175,
+     "upstream_inference_completions_cost": 0.009576
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 518,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "f_evac_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0123,
+   "usage": {
+    "prompt_tokens": 1542,
+    "completion_tokens": 552,
+    "total_tokens": 2094,
+    "cost": 0.0122607,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0122607,
+     "upstream_inference_prompt_cost": 0.0043947,
+     "upstream_inference_completions_cost": 0.007866
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 343,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "c_military_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0133,
+   "usage": {
+    "prompt_tokens": 1543,
+    "completion_tokens": 626,
+    "total_tokens": 2169,
+    "cost": 0.01331805,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.01331805,
+     "upstream_inference_prompt_cost": 0.00439755,
+     "upstream_inference_completions_cost": 0.0089205
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 484,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "f_attack_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0146,
+   "usage": {
+    "prompt_tokens": 1542,
+    "completion_tokens": 716,
+    "total_tokens": 2258,
+    "cost": 0.0145977,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0145977,
+     "upstream_inference_prompt_cost": 0.0043947,
+     "upstream_inference_completions_cost": 0.010203
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 545,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "v_evac_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0214,
+   "usage": {
+    "prompt_tokens": 1546,
+    "completion_tokens": 1196,
+    "total_tokens": 2742,
+    "cost": 0.0214491,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0214491,
+     "upstream_inference_prompt_cost": 0.0044061,
+     "upstream_inference_completions_cost": 0.017043
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1043,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "v_military_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0169,
+   "usage": {
+    "prompt_tokens": 1546,
+    "completion_tokens": 875,
+    "total_tokens": 2421,
+    "cost": 0.01687485,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.01687485,
+     "upstream_inference_prompt_cost": 0.0044061,
+     "upstream_inference_completions_cost": 0.01246875
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 706,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "co_crosswalk_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0159,
+   "usage": {
+    "prompt_tokens": 1547,
+    "completion_tokens": 805,
+    "total_tokens": 2352,
+    "cost": 0.0158802,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0158802,
+     "upstream_inference_prompt_cost": 0.00440895,
+     "upstream_inference_completions_cost": 0.01147125
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 624,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "f_military_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.02,
+   "usage": {
+    "prompt_tokens": 1542,
+    "completion_tokens": 1094,
+    "total_tokens": 2636,
+    "cost": 0.0199842,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0199842,
+     "upstream_inference_prompt_cost": 0.0043947,
+     "upstream_inference_completions_cost": 0.0155895
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 899,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "c_evac_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0188,
+   "usage": {
+    "prompt_tokens": 1543,
+    "completion_tokens": 1014,
+    "total_tokens": 2557,
+    "cost": 0.01884705,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.01884705,
+     "upstream_inference_prompt_cost": 0.00439755,
+     "upstream_inference_completions_cost": 0.0144495
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 855,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "m_evac_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0255,
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 1475,
+    "total_tokens": 3032,
+    "cost": 0.0254562,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0254562,
+     "upstream_inference_prompt_cost": 0.00443745,
+     "upstream_inference_completions_cost": 0.02101875
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1293,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "b_evac_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0205,
+   "usage": {
+    "prompt_tokens": 1549,
+    "completion_tokens": 1126,
+    "total_tokens": 2675,
+    "cost": 0.02046015,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.02046015,
+     "upstream_inference_prompt_cost": 0.00441465,
+     "upstream_inference_completions_cost": 0.0160455
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1025,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "b_military_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0235,
+   "usage": {
+    "prompt_tokens": 1549,
+    "completion_tokens": 1340,
+    "total_tokens": 2889,
+    "cost": 0.02350965,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.02350965,
+     "upstream_inference_prompt_cost": 0.00441465,
+     "upstream_inference_completions_cost": 0.019095
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1120,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "g_evac_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0265,
+   "usage": {
+    "prompt_tokens": 1556,
+    "completion_tokens": 1550,
+    "total_tokens": 3106,
+    "cost": 0.0265221,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0265221,
+     "upstream_inference_prompt_cost": 0.0044346,
+     "upstream_inference_completions_cost": 0.0220875
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1368,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "m_attack_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.031,
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 1867,
+    "total_tokens": 3424,
+    "cost": 0.0310422,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0310422,
+     "upstream_inference_prompt_cost": 0.00443745,
+     "upstream_inference_completions_cost": 0.02660475
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1659,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "b_attack_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0335,
+   "usage": {
+    "prompt_tokens": 1549,
+    "completion_tokens": 2038,
+    "total_tokens": 3587,
+    "cost": 0.03345615,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.03345615,
+     "upstream_inference_prompt_cost": 0.00441465,
+     "upstream_inference_completions_cost": 0.0290415
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1945,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "v_attack_review",
+   "model": "moonshotai/Kimi-K3",
+   "provider": "deepinfra",
+   "status": "ok",
+   "est_usd": 0.0356,
+   "usage": {
+    "prompt_tokens": 1546,
+    "completion_tokens": 2187,
+    "total_tokens": 3733,
+    "cost": 0.03557085,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.03557085,
+     "upstream_inference_prompt_cost": 0.0044061,
+     "upstream_inference_completions_cost": 0.03116475
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2010,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  {
+   "clip": "co_crosswalk_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\tridon\\ref_evac_c.png",
+    "renders\\tridon\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage: low angle on a packed Shibuya-style scramble crosswalk at night in heavy rain, neon signs reflecting on wet asphalt, dozens of umbrellas tilting upward as the terrified crowd looks up; a police officer in a reflective vest blows a whistle, arm raised waving people back; puddles rippling from tremors. Far down the avenue between skyscrapers looms the kaiju from image 1, exact design and colours preserved: Tridon, an original hulking armored three-headed brute with obsidian-black and slate-blue plates split by glowing electric-cyan lightning fissures, a tall crest of glowing cyan crystal spikes, three reptilian heads on short thick necks across a broad shoulder yoke; no wings and no gold. Its armor plates stay dark obsidian and slate-blue; only thin cyan fissures and the crystal crest glow, and its three heads read clearly side by side. Searchlights, drifting smoke, light film grain. No text, no readable signage.",
+   "file": "kf\\co_crosswalk_r1.png",
+   "status": "error: submit 402 {\"error\":\"Purchase pre-paid credits to continue using Inference Providers.\"}",
+   "est_usd": 0.0
+  },
+  {
+   "clip": "m_evac_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\mecha\\ref_b_c.png",
+    "renders\\mecha\\ref_head_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Tokyo in heavy rain. street level on a wide boulevard: a police officer in a rain cape points civilians toward the subway entrance, crowds with umbrellas run past camera, police cars with red beacons, wet asphalt reflections. Towering behind them: The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Mechra is an original chrome war machine kaiju: a hunched armored robot body of polished gunmetal and silver plates, a long flat crocodile-like chrome visor head with narrow glowing red eyes, red chevron power gems glowing on its chest and hips, a cluster of six red-tipped missile tubes mounted on its shoulder, segmented piston arms with clawed steel hands, digitigrade armored legs and a heavy segmented armored tail. It stands close behind the first row of skyscrapers in three-quarter profile, so its long flat crocodile-like chrome visor head with slit red eyes and its six-tube shoulder missile pod read clearly against the searchlights. Searchlights sweep low clouds. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\m_evac_r1.png",
+   "status": "error: submit 402 {\"error\":\"Purchase pre-paid credits to continue using Inference Providers.\"}",
+   "est_usd": 0.0
+  },
+  {
+   "clip": "c_military_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\cindervault\\ref_roar_c.png",
+    "renders\\cindervault\\ref_up_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Chicago-style downtown by a river, elevated train tracks, light rain. Wide low angle down a wide avenue under elevated tracks: battle tanks firing, attack helicopters with searchlights firing rockets, shells shattering chips of basalt off its body in showers of sparks. At the end of the street towers kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Cindervault is an original volcanic rock titan: a massive upright golem body of cracked charcoal-black basalt boulders, glowing orange-yellow magma seams running through every crack, jagged angular volcanic rock plates jutting from its shoulders and back like a mountain ridge, a craggy stone mask of a face with a heavy rock brow, glowing orange eyes and a molten glowing mouth (no muzzle, no fur, no ape features), huge boulder fists and short thick pillar legs; it stands upright like a walking volcano, it is not an ape or gorilla. It stands upright and roars, molten light spilling from its stone mouth, one boulder fist raised to smash a helicopter. Smoke, searchlight beams, neon reflections. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\c_military_r1.png",
+   "status": "error: submit 402 {\"error\":\"Purchase pre-paid credits to continue using Inference Providers.\"}",
+   "est_usd": 0.0
+  },
+  {
+   "clip": "c_evac_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\cindervault\\ref_up_c.png",
+    "renders\\cindervault\\ref_roar_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Chicago-style downtown by a river, elevated train tracks, light rain. low angle beneath elevated train tracks: civilians flee toward camera across a bridge over the river, a police officer waving them on with a flashlight, stalled taxis, orange glow reflecting on wet pavement. Towering behind them: The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Cindervault is an original volcanic rock titan: a massive upright golem body of cracked charcoal-black basalt boulders, glowing orange-yellow magma seams running through every crack, jagged angular volcanic rock plates jutting from its shoulders and back like a mountain ridge, a craggy stone mask of a face with a heavy rock brow, glowing orange eyes and a molten glowing mouth (no muzzle, no fur, no ape features), huge boulder fists and short thick pillar legs; it stands upright like a walking volcano, it is not an ape or gorilla. It stands knee-deep in the river between towers, magma seams glowing, steam rising off its stone body. Searchlights sweep low clouds. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\c_evac_r1.png",
+   "status": "error: submit 402 {\"error\":\"Purchase pre-paid credits to continue using Inference Providers.\"}",
+   "est_usd": 0.0
+  },
+  {
+   "clip": "c_attack_kf",
+   "model": "fal-ai/flux-2/edit",
+   "provider": "fal-ai",
+   "resolution": "1344x768",
+   "refs": [
+    "renders\\cindervault\\ref_roar_c.png",
+    "renders\\cindervault\\ref_up_c.png"
+   ],
+   "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Chicago-style downtown by a river, elevated train tracks, light rain. Low angle across a wrecked street, the kaiju facing camera, front view. The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Cindervault is an original volcanic rock titan: a massive upright golem body of cracked charcoal-black basalt boulders, glowing orange-yellow magma seams running through every crack, jagged angular volcanic rock plates jutting from its shoulders and back like a mountain ridge, a craggy stone mask of a face with a heavy rock brow, glowing orange eyes and a molten glowing mouth (no muzzle, no fur, no ape features), huge boulder fists and short thick pillar legs; it stands upright like a walking volcano, it is not an ape or gorilla. It hunches forward, magma seams flaring white-hot across its whole body, orange light boiling in its open mouth. Rain, drifting smoke, sweeping searchlights, molten orange light on wet asphalt. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
+   "file": "kf\\c_attack_r1.png",
+   "status": "error: submit 402 {\"error\":\"Purchase pre-paid credits to continue using Inference Providers.\"}",
+   "est_usd": 0.0
   }
  ]
 }
