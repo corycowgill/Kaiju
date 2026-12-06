@@ -1,0 +1,47 @@
+{
+ "id": "franklin_lake_self_park",
+ "building": "b435",
+ "name": "Franklin-Lake Self Park",
+ "address": "174 North Franklin Street",
+ "replaces": [
+  "b435"
+ ],
+ "heightM": 49.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "garage",
+  "wall": "#b5b1a7",
+  "glass": "#1f2123",
+  "floorM": 3.2,
+  "bayM": 2.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.5,
+     -27.0
+    ],
+    [
+     -25.0,
+     27.0
+    ],
+    [
+     26.5,
+     27.0
+    ],
+    [
+     25.5,
+     -27.0
+    ]
+   ],
+   "min": 0,
+   "top": 49.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148680447"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

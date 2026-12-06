@@ -1,0 +1,60 @@
+{
+ "id": "burnham_park_plaza_b420",
+ "building": "b420",
+ "name": "Burnham Park Plaza",
+ "address": "850 South Wabash Avenue",
+ "replaces": [
+  "b420"
+ ],
+ "heightM": 76.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.0,
+     -13.0
+    ],
+    [
+     -24.5,
+     14.5
+    ],
+    [
+     10.0,
+     13.5
+    ],
+    [
+     9.5,
+     11.0
+    ],
+    [
+     20.5,
+     11.5
+    ],
+    [
+     24.5,
+     9.0
+    ],
+    [
+     24.5,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 76.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/149372428"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

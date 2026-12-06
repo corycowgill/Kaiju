@@ -1,0 +1,71 @@
+{
+ "id": "amli_900",
+ "building": "b336",
+ "name": "AMLI 900",
+ "address": "900 South Clark Street",
+ "replaces": [
+  "b336"
+ ],
+ "heightM": 77.7,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.5,
+     -40.0
+    ],
+    [
+     -20.5,
+     -15.5
+    ],
+    [
+     -16.0,
+     8.5
+    ],
+    [
+     -1.0,
+     8.5
+    ],
+    [
+     0.5,
+     40.5
+    ],
+    [
+     18.5,
+     40.0
+    ],
+    [
+     20.0,
+     12.0
+    ],
+    [
+     15.5,
+     -12.0
+    ],
+    [
+     4.5,
+     -11.0
+    ],
+    [
+     4.0,
+     -40.0
+    ]
+   ],
+   "min": 0,
+   "top": 77.7
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/185528573"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

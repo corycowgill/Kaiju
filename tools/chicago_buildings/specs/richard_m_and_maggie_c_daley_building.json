@@ -1,0 +1,48 @@
+{
+ "id": "richard_m_and_maggie_c_daley_building",
+ "building": "b414",
+ "name": "Richard M. and Maggie C. Daley Building",
+ "address": "14 East Jackson Boulevard",
+ "replaces": [
+  "b414"
+ ],
+ "heightM": 72.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.5,
+     -17.0
+    ],
+    [
+     -22.0,
+     18.5
+    ],
+    [
+     22.5,
+     17.5
+    ],
+    [
+     21.5,
+     -18.5
+    ]
+   ],
+   "min": 0,
+   "top": 72.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/145203361"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

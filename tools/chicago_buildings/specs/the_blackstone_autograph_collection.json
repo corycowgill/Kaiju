@@ -1,0 +1,52 @@
+{
+ "id": "the_blackstone_autograph_collection",
+ "building": "b376",
+ "name": "The Blackstone, Autograph Collection",
+ "address": "636 South Michigan Avenue",
+ "replaces": [
+  "b376"
+ ],
+ "heightM": 87.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8a4a3a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.5,
+     -11.5
+    ],
+    [
+     -26.0,
+     13.5
+    ],
+    [
+     26.5,
+     11.5
+    ],
+    [
+     26.0,
+     -13.0
+    ]
+   ],
+   "min": 0,
+   "top": 87.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147077312",
+  "Wikidata Q2905596",
+  "Wikipedia: The Blackstone Hotel",
+  "Photo: https://commons.wikimedia.org/wiki/File:20080409_Blackstone_Hotel_Exterior2.JPG",
+  "Photo: https://commons.wikimedia.org/wiki/File:20080409_Blackstone_Hotel_Exterior.JPG"
+ ],
+ "review": "Facade colours chosen from the reference photo and the written record; massing from map data."
+}

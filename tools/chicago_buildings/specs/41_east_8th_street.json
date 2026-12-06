@@ -1,0 +1,49 @@
+{
+ "id": "41_east_8th_street",
+ "building": "b342",
+ "name": "41 East 8th Street",
+ "address": "41 East 8th Street",
+ "replaces": [
+  "b342",
+  "b534"
+ ],
+ "heightM": 118.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     10.5,
+     20.5
+    ],
+    [
+     9.0,
+     -21.5
+    ],
+    [
+     -10.5,
+     -21.0
+    ],
+    [
+     -9.5,
+     21.0
+    ]
+   ],
+   "min": 0,
+   "top": 118.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/149372396"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

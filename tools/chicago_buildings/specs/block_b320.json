@@ -1,0 +1,66 @@
+{
+ "id": "block_b320",
+ "building": "b320",
+ "name": "625 North Michigan Avenue",
+ "address": "625 North Michigan Avenue",
+ "replaces": [
+  "b320"
+ ],
+ "heightM": 102.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.0,
+     15.5
+    ],
+    [
+     17.0,
+     14.5
+    ],
+    [
+     17.0,
+     8.5
+    ],
+    [
+     25.5,
+     8.0
+    ],
+    [
+     25.0,
+     -4.0
+    ],
+    [
+     16.5,
+     -3.5
+    ],
+    [
+     16.5,
+     -15.5
+    ],
+    [
+     -26.0,
+     -14.5
+    ]
+   ],
+   "min": 0,
+   "top": 102.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210680706"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

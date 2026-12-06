@@ -1,0 +1,84 @@
+{
+ "id": "cook_county_building",
+ "building": "b395",
+ "name": "Cook County Building",
+ "address": "118 North Clark Street",
+ "replaces": [
+  "b395"
+ ],
+ "heightM": 45.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b5b0a4",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     11.0
+    ],
+    [
+     -7.0,
+     28.5
+    ],
+    [
+     -24.0,
+     28.5
+    ],
+    [
+     -24.0,
+     56.0
+    ],
+    [
+     25.5,
+     55.5
+    ],
+    [
+     24.0,
+     -56.0
+    ],
+    [
+     -22.0,
+     -55.5
+    ],
+    [
+     -22.0,
+     -28.5
+    ],
+    [
+     0.5,
+     -28.5
+    ],
+    [
+     1.0,
+     -11.5
+    ],
+    [
+     -22.5,
+     -11.0
+    ],
+    [
+     -22.0,
+     11.5
+    ]
+   ],
+   "min": 0,
+   "top": 45.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/108240968",
+  "Wikidata Q295396",
+  "Wikipedia: Chicago City Hall",
+  "Photo: https://commons.wikimedia.org/wiki/File:Chicago_-_Daley_Plaza_-_City_Hall.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:Chicago_City_Hall.jpg"
+ ],
+ "review": "Facade colours chosen from the reference photo and the written record; massing from map data."
+}

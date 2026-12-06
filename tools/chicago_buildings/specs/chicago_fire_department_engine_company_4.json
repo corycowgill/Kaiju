@@ -1,0 +1,64 @@
+{
+ "id": "chicago_fire_department_engine_company_4",
+ "building": "b410",
+ "name": "Chicago Fire Department Engine Company 42",
+ "address": "55 West Illinois Street",
+ "replaces": [
+  "b410"
+ ],
+ "heightM": 80.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.0,
+     -16.5
+    ],
+    [
+     -15.0,
+     -13.5
+    ],
+    [
+     -21.5,
+     -13.0
+    ],
+    [
+     -21.0,
+     3.0
+    ],
+    [
+     -14.5,
+     3.0
+    ],
+    [
+     -14.0,
+     17.5
+    ],
+    [
+     21.0,
+     17.0
+    ],
+    [
+     20.5,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 80.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/153291613"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

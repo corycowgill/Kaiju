@@ -1,0 +1,48 @@
+{
+ "id": "block_b360",
+ "building": "b360",
+ "name": "55 East 11th Street",
+ "address": "55 East 11th Street",
+ "replaces": [
+  "b360"
+ ],
+ "heightM": 93.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.0,
+     -11.5
+    ],
+    [
+     -25.0,
+     12.5
+    ],
+    [
+     26.0,
+     11.5
+    ],
+    [
+     25.5,
+     -13.0
+    ]
+   ],
+   "min": 0,
+   "top": 93.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/150720485"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

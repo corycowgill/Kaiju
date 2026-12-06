@@ -1,0 +1,48 @@
+{
+ "id": "holiday_inn_chicago_city_centre",
+ "building": "gap_572",
+ "name": "Holiday Inn - Chicago City Centre",
+ "address": "311 East Ontario Street",
+ "replaces": [
+  "gap_572"
+ ],
+ "heightM": 76.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.0,
+     24.5
+    ],
+    [
+     23.0,
+     23.5
+    ],
+    [
+     21.5,
+     -24.0
+    ],
+    [
+     -23.0,
+     -23.0
+    ]
+   ],
+   "min": 0,
+   "top": 76.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210678668"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

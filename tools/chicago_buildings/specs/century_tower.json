@@ -1,0 +1,116 @@
+{
+ "id": "century_tower",
+ "building": "b347",
+ "name": "Century Tower",
+ "address": "182 West Lake Street",
+ "replaces": [
+  "b347"
+ ],
+ "heightM": 102.4,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     8.11,
+     16.0
+    ],
+    [
+     -6.77,
+     16.28
+    ],
+    [
+     -7.19,
+     0.59
+    ],
+    [
+     7.7,
+     0.47
+    ]
+   ],
+   "min": 0.0,
+   "top": 102.4
+  },
+  {
+   "poly": [
+    [
+     -12.22,
+     22.53
+    ],
+    [
+     -12.18,
+     3.56
+    ],
+    [
+     -12.27,
+     -4.3
+    ],
+    [
+     -12.29,
+     -6.64
+    ],
+    [
+     -12.37,
+     -14.51
+    ],
+    [
+     -12.41,
+     -16.99
+    ],
+    [
+     -12.47,
+     -22.71
+    ],
+    [
+     3.85,
+     -22.93
+    ],
+    [
+     4.11,
+     -4.91
+    ],
+    [
+     12.03,
+     -4.73
+    ],
+    [
+     12.15,
+     3.33
+    ],
+    [
+     12.45,
+     22.29
+    ],
+    [
+     9.8,
+     22.32
+    ],
+    [
+     0.98,
+     22.4
+    ],
+    [
+     -11.27,
+     22.52
+    ]
+   ],
+   "min": 0.0,
+   "top": 72.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124873936",
+  "Wikidata Q5063211",
+  "Wikipedia: Century Tower (Chicago)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

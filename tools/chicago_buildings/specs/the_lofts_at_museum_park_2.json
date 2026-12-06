@@ -1,0 +1,56 @@
+{
+ "id": "the_lofts_at_museum_park_2",
+ "building": "b348",
+ "name": "The Lofts At Museum Park 2",
+ "address": "1303-1321 South Michigan Avenue",
+ "replaces": [
+  "b348"
+ ],
+ "heightM": 80.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     -26.0
+    ],
+    [
+     -17.5,
+     22.0
+    ],
+    [
+     -0.5,
+     21.5
+    ],
+    [
+     -0.5,
+     26.5
+    ],
+    [
+     18.5,
+     26.0
+    ],
+    [
+     17.0,
+     -26.5
+    ]
+   ],
+   "min": 0,
+   "top": 80.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210542706"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,48 @@
+{
+ "id": "homewood_suites_by_hilton_chicago_downto",
+ "building": "b437",
+ "name": "Homewood Suites by Hilton Chicago Downtown",
+ "address": "40 East Grand Avenue",
+ "replaces": [
+  "b437"
+ ],
+ "heightM": 76.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.0,
+     10.5
+    ],
+    [
+     30.0,
+     9.0
+    ],
+    [
+     29.5,
+     -10.5
+    ],
+    [
+     -30.0,
+     -9.5
+    ]
+   ],
+   "min": 0,
+   "top": 76.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/686333247"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

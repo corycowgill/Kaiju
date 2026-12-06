@@ -1,0 +1,86 @@
+{
+ "id": "metropolitan_place",
+ "building": "b514_p1",
+ "name": "Metropolitan Place",
+ "address": "130 South Canal Street",
+ "replaces": [
+  "b514_p1"
+ ],
+ "heightM": 39.6,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -31.34,
+     2.19
+    ],
+    [
+     28.35,
+     1.4
+    ],
+    [
+     28.99,
+     28.16
+    ],
+    [
+     49.3,
+     27.34
+    ],
+    [
+     48.48,
+     -29.66
+    ],
+    [
+     -48.44,
+     -28.29
+    ],
+    [
+     -48.44,
+     28.77
+    ],
+    [
+     -31.01,
+     28.44
+    ]
+   ],
+   "min": 0.0,
+   "top": 39.6
+  },
+  {
+   "poly": [
+    [
+     28.35,
+     1.4
+    ],
+    [
+     -31.34,
+     2.19
+    ],
+    [
+     -31.01,
+     28.44
+    ],
+    [
+     28.99,
+     28.16
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/145814409"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

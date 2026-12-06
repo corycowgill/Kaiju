@@ -1,0 +1,72 @@
+{
+ "id": "block_b280",
+ "building": "b280",
+ "name": "233 East 13th Street",
+ "address": "233 East 13th Street",
+ "replaces": [
+  "b280"
+ ],
+ "heightM": 88.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.5,
+     22.5
+    ],
+    [
+     7.0,
+     23.0
+    ],
+    [
+     13.0,
+     19.5
+    ],
+    [
+     13.0,
+     14.0
+    ],
+    [
+     31.0,
+     14.0
+    ],
+    [
+     28.5,
+     2.5
+    ],
+    [
+     24.0,
+     2.5
+    ],
+    [
+     23.0,
+     -24.0
+    ],
+    [
+     -31.5,
+     -22.5
+    ],
+    [
+     -30.5,
+     3.0
+    ]
+   ],
+   "min": 0,
+   "top": 88.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/151543012"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

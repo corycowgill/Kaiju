@@ -1,0 +1,78 @@
+{
+ "id": "block_b349",
+ "building": "b349",
+ "name": "565 West Quincy Street",
+ "address": "565 West Quincy Street",
+ "replaces": [
+  "b349"
+ ],
+ "heightM": 64.8,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.32,
+     -4.87
+    ],
+    [
+     23.13,
+     -5.33
+    ],
+    [
+     22.81,
+     -26.13
+    ],
+    [
+     -24.06,
+     -25.37
+    ],
+    [
+     -23.22,
+     26.52
+    ],
+    [
+     -4.82,
+     26.21
+    ]
+   ],
+   "min": 0.0,
+   "top": 64.8
+  },
+  {
+   "poly": [
+    [
+     23.13,
+     -5.33
+    ],
+    [
+     -5.32,
+     -4.87
+    ],
+    [
+     -4.82,
+     26.21
+    ],
+    [
+     23.64,
+     25.76
+    ]
+   ],
+   "min": 0.0,
+   "top": 25.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/149372346"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

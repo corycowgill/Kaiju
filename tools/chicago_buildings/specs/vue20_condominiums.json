@@ -1,0 +1,47 @@
+{
+ "id": "vue20_condominiums",
+ "building": "b429",
+ "name": "Vue20 Condominiums",
+ "address": "1845 South Michigan Avenue",
+ "replaces": [
+  "b429"
+ ],
+ "heightM": 76.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.0,
+     22.0
+    ],
+    [
+     14.0,
+     21.5
+    ],
+    [
+     13.5,
+     -22.0
+    ],
+    [
+     -14.5,
+     -21.5
+    ]
+   ],
+   "min": 0,
+   "top": 76.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210539631"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

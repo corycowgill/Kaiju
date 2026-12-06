@@ -1,0 +1,72 @@
+{
+ "id": "the_allegro_royal_sonesta_hotel_chicago",
+ "building": "b392",
+ "name": "The Allegro Royal Sonesta Hotel Chicago Loop",
+ "address": "171 West Randolph Street",
+ "replaces": [
+  "b392"
+ ],
+ "heightM": 72.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.5,
+     17.5
+    ],
+    [
+     -28.5,
+     21.0
+    ],
+    [
+     -15.0,
+     20.5
+    ],
+    [
+     -16.5,
+     -1.5
+    ],
+    [
+     1.0,
+     -2.0
+    ],
+    [
+     1.0,
+     -5.5
+    ],
+    [
+     37.5,
+     -6.0
+    ],
+    [
+     37.5,
+     -21.5
+    ],
+    [
+     -38.0,
+     -20.5
+    ],
+    [
+     -37.5,
+     17.5
+    ]
+   ],
+   "min": 0,
+   "top": 72.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210671541"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

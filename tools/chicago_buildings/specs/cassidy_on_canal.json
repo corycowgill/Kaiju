@@ -1,0 +1,72 @@
+{
+ "id": "cassidy_on_canal",
+ "building": "b208",
+ "name": "Cassidy on Canal",
+ "address": "350 North Canal Street",
+ "replaces": [
+  "b208"
+ ],
+ "heightM": 118.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.0,
+     18.5
+    ],
+    [
+     -19.0,
+     20.0
+    ],
+    [
+     -19.0,
+     24.0
+    ],
+    [
+     14.0,
+     24.5
+    ],
+    [
+     14.0,
+     22.0
+    ],
+    [
+     23.0,
+     15.5
+    ],
+    [
+     22.5,
+     -6.0
+    ],
+    [
+     13.0,
+     -9.5
+    ],
+    [
+     12.5,
+     -23.0
+    ],
+    [
+     -23.0,
+     -24.0
+    ]
+   ],
+   "min": 0,
+   "top": 118.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1259062071"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

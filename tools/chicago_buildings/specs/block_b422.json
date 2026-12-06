@@ -1,0 +1,63 @@
+{
+ "id": "block_b422",
+ "building": "b422",
+ "name": "230 East Ontario Street",
+ "address": "230 East Ontario Street",
+ "replaces": [
+  "b422"
+ ],
+ "heightM": 106.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.0,
+     17.5
+    ],
+    [
+     13.0,
+     17.0
+    ],
+    [
+     12.0,
+     -17.5
+    ],
+    [
+     0.5,
+     -17.0
+    ],
+    [
+     1.0,
+     -7.5
+    ],
+    [
+     -12.5,
+     -7.5
+    ],
+    [
+     -12.5,
+     12.0
+    ],
+    [
+     4.0,
+     11.5
+    ]
+   ],
+   "min": 0,
+   "top": 106.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210680697"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

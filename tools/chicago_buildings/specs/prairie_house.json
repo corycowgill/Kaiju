@@ -1,0 +1,72 @@
+{
+ "id": "prairie_house",
+ "building": "b381",
+ "name": "Prairie House",
+ "address": "1515 South Prairie Avenue",
+ "replaces": [
+  "b381"
+ ],
+ "heightM": 53.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -11.5,
+     -45.5
+    ],
+    [
+     -11.5,
+     -40.0
+    ],
+    [
+     -13.5,
+     -39.5
+    ],
+    [
+     -2.5,
+     25.0
+    ],
+    [
+     -30.5,
+     27.0
+    ],
+    [
+     -30.5,
+     46.5
+    ],
+    [
+     32.0,
+     45.5
+    ],
+    [
+     17.5,
+     -44.5
+    ],
+    [
+     9.0,
+     -43.0
+    ],
+    [
+     8.0,
+     -46.0
+    ]
+   ],
+   "min": 0,
+   "top": 53.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/95473940"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

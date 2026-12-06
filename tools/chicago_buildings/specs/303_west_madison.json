@@ -1,0 +1,50 @@
+{
+ "id": "303_west_madison",
+ "building": "b338",
+ "name": "303 West Madison",
+ "address": "303 West Madison Street",
+ "replaces": [
+  "b338"
+ ],
+ "heightM": 99.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#9a8f88",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     10.5,
+     -28.5
+    ],
+    [
+     -11.5,
+     -28.5
+    ],
+    [
+     -10.5,
+     29.0
+    ],
+    [
+     11.0,
+     28.5
+    ]
+   ],
+   "min": 0,
+   "top": 99.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/145890499"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

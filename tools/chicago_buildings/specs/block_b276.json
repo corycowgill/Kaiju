@@ -1,0 +1,56 @@
+{
+ "id": "block_b276",
+ "building": "b276",
+ "name": "600 North Lake Shore Drive",
+ "address": "600 North Lake Shore Drive",
+ "replaces": [
+  "b276"
+ ],
+ "heightM": 138.08,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.01,
+     12.75
+    ],
+    [
+     -22.04,
+     13.55
+    ],
+    [
+     -22.76,
+     -12.5
+    ],
+    [
+     -18.87,
+     -12.6
+    ],
+    [
+     10.77,
+     -13.34
+    ],
+    [
+     22.35,
+     12.57
+    ]
+   ],
+   "min": 0.0,
+   "top": 138.08
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/178936172"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

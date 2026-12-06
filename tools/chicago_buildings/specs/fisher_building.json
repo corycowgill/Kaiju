@@ -1,0 +1,52 @@
+{
+ "id": "fisher_building",
+ "building": "b428",
+ "name": "Fisher Building",
+ "address": "343 South Dearborn Street",
+ "replaces": [
+  "b428"
+ ],
+ "heightM": 84.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9a06a",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     11.5,
+     22.5
+    ],
+    [
+     10.5,
+     -23.0
+    ],
+    [
+     -11.5,
+     -22.5
+    ],
+    [
+     -10.0,
+     22.5
+    ]
+   ],
+   "min": 0,
+   "top": 84.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/73672919",
+  "Wikidata Q5454770",
+  "Wikipedia: Fisher Building (Chicago)",
+  "Photo: https://commons.wikimedia.org/wiki/File:2010-03-03_1968x2952_chicago_fisher_building.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:2010-03-03_1968x2952_chicago_fisher_building.jpg"
+ ],
+ "review": "Facade colours chosen from the reference photo and the written record; massing from map data."
+}

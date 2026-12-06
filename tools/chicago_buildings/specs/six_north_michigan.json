@@ -1,0 +1,48 @@
+{
+ "id": "six_north_michigan",
+ "building": "b370",
+ "name": "Six North Michigan",
+ "address": "6 North Michigan Avenue",
+ "replaces": [
+  "b370"
+ ],
+ "heightM": 86.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdbb98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     24.5,
+     -14.0
+    ],
+    [
+     -25.0,
+     -13.5
+    ],
+    [
+     -24.5,
+     14.0
+    ],
+    [
+     25.0,
+     13.5
+    ]
+   ],
+   "min": 0,
+   "top": 86.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/126982631"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,48 @@
+{
+ "id": "the_farallon",
+ "building": "b359",
+ "name": "The Farallon",
+ "address": "600 North Dearborn Street",
+ "replaces": [
+  "b359"
+ ],
+ "heightM": 83.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.0,
+     -14.0
+    ],
+    [
+     -25.5,
+     15.5
+    ],
+    [
+     26.0,
+     14.0
+    ],
+    [
+     25.5,
+     -15.5
+    ]
+   ],
+   "min": 0,
+   "top": 83.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/199519257"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

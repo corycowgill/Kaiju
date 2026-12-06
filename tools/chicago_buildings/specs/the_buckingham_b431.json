@@ -1,0 +1,51 @@
+{
+ "id": "the_buckingham_b431",
+ "building": "b431",
+ "name": "The Buckingham",
+ "address": "59 East Van Buren Street",
+ "replaces": [
+  "b431"
+ ],
+ "heightM": 93.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7d6f60",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.5,
+     -15.0
+    ],
+    [
+     -14.0,
+     -14.5
+    ],
+    [
+     -13.5,
+     14.5
+    ],
+    [
+     14.0,
+     14.0
+    ]
+   ],
+   "min": 0,
+   "top": 93.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/145204661",
+  "Wikidata Q16985591",
+  "Wikipedia: Buckingham Building",
+  "Photo: https://commons.wikimedia.org/wiki/File:20080703_Buckingham_Building.JPG"
+ ],
+ "review": "Facade colours chosen from the reference photo and the written record; massing from map data."
+}

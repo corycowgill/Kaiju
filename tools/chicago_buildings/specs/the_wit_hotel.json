@@ -1,0 +1,47 @@
+{
+ "id": "the_wit_hotel",
+ "building": "b434",
+ "name": "The Wit Hotel",
+ "address": "201 North State Street",
+ "replaces": [
+  "b434"
+ ],
+ "heightM": 91.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5d8f6a",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.5,
+     -20.5
+    ],
+    [
+     -9.5,
+     21.0
+    ],
+    [
+     10.0,
+     20.5
+    ],
+    [
+     10.0,
+     -21.0
+    ]
+   ],
+   "min": 0,
+   "top": 91.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/144846553"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

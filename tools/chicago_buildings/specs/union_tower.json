@@ -1,0 +1,55 @@
+{
+ "id": "union_tower",
+ "building": "b389",
+ "name": "Union Tower",
+ "address": "550 West Van Buren Street",
+ "replaces": [
+  "b389"
+ ],
+ "heightM": 68.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     17.0,
+     -20.0
+    ],
+    [
+     17.0,
+     -22.5
+    ],
+    [
+     -23.0,
+     -22.0
+    ],
+    [
+     -22.0,
+     23.0
+    ],
+    [
+     23.0,
+     22.0
+    ],
+    [
+     22.0,
+     -20.0
+    ]
+   ],
+   "min": 0,
+   "top": 68.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/150864798"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,48 @@
+{
+ "id": "mda_city_apartments",
+ "building": "b409",
+ "name": "MDA City Apartments",
+ "address": "185 North Wabash Avenue",
+ "replaces": [
+  "b409"
+ ],
+ "heightM": 88.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     15.5
+    ],
+    [
+     18.5,
+     15.0
+    ],
+    [
+     17.5,
+     -15.0
+    ],
+    [
+     -18.5,
+     -14.5
+    ]
+   ],
+   "min": 0,
+   "top": 88.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147397554"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,71 @@
+{
+ "id": "sullivan_center",
+ "building": "b372",
+ "name": "Sullivan Center",
+ "address": "1 South State Street",
+ "replaces": [
+  "b372"
+ ],
+ "heightM": 45.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e4e0d4",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.5,
+     -50.0
+    ],
+    [
+     -25.5,
+     55.0
+    ],
+    [
+     -0.5,
+     54.5
+    ],
+    [
+     -1.0,
+     33.0
+    ],
+    [
+     28.0,
+     32.0
+    ],
+    [
+     27.5,
+     -5.0
+    ],
+    [
+     16.5,
+     -5.0
+    ],
+    [
+     15.5,
+     -54.0
+    ],
+    [
+     -24.0,
+     -53.5
+    ]
+   ],
+   "min": 0,
+   "top": 45.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148164109",
+  "Wikidata Q1324863",
+  "Wikipedia: Sullivan Center",
+  "Photo: https://commons.wikimedia.org/wiki/File:Carson%2C_Pirie%2C_Scott_and_Company_Building_%28Sullivan_Center%29%2C_Chicago%2C_Illinois_%289179422705%29.jpg"
+ ],
+ "review": "Facade colours chosen from the reference photo and the written record; massing from map data."
+}
