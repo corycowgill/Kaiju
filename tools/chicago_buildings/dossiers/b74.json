@@ -1,0 +1,73 @@
+{
+ "building": "b74",
+ "name": "",
+ "osmRef": "way/144126594",
+ "layout": {
+  "xz": [
+   -136,
+   -427.9
+  ],
+  "heightM": 197.5,
+  "levels": 52,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -50.0,
+    -23.0
+   ],
+   [
+    -50.0,
+    -8.5
+   ],
+   [
+    -26.0,
+    -2.5
+   ],
+   [
+    -25.5,
+    8.5
+   ],
+   [
+    -1.5,
+    8.5
+   ],
+   [
+    -1.0,
+    24.0
+   ],
+   [
+    29.0,
+    23.5
+   ],
+   [
+    28.0,
+    -5.0
+   ],
+   [
+    32.5,
+    -10.5
+   ],
+   [
+    49.5,
+    -10.5
+   ],
+   [
+    42.5,
+    -24.5
+   ]
+  ],
+  "areaM2": 2891
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1",
+  "addr:street": "West Superior Street",
+  "building": "apartments",
+  "building:levels": "52"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 197.5
+ }
+}

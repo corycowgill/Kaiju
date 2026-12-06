@@ -1,0 +1,90 @@
+{
+ "building": "b67",
+ "name": "680 North Lake Shore Drive",
+ "osmRef": "way/151989532",
+ "layout": {
+  "xz": [
+   67.7,
+   -412.8
+  ],
+  "heightM": 110.0,
+  "levels": 29,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -84.5,
+    -32.5
+   ],
+   [
+    -83.5,
+    34.5
+   ],
+   [
+    84.5,
+    32.0
+   ],
+   [
+    52.0,
+    -34.5
+   ]
+  ],
+  "areaM2": 10200
+ },
+ "podiums": [],
+ "osm": {
+  "name": "680 North Lake Shore Drive",
+  "old_name": "American Furniture Mart",
+  "addr:housenumber": "680",
+  "addr:street": "North Lake Shore Drive",
+  "building": "apartments",
+  "building:levels": "29",
+  "wikidata": "Q4642314",
+  "wikipedia": "en:680 N Lake Shore Drive",
+  "chicago:building_id": "341177"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4642314",
+  "label": "680 N Lake Shore Drive",
+  "description": "chicago, Illinois office building",
+  "floors": [
+   29
+  ],
+  "year": "1926",
+  "images": [
+   "American Furniture Mart Building 2.JPG"
+  ],
+  "commonsCategory": "680 North Lake Shore Drive",
+  "enwiki": "680 North Lake Shore Drive"
+ },
+ "wikipedia": {
+  "title": "680 North Lake Shore Drive",
+  "infoboxImage": "American Furniture Mart Building 2.JPG",
+  "infobox": {
+   "architect": "Nimmons & Co.",
+   "architectural_style": "neo-gothic",
+   "floor_count": "29",
+   "completion_date": "1926"
+  },
+  "lead": "680 North Lake Shore Drive (a.k.a. Lake Shore Place) is a 29-story building located in the Streeterville neighborhood of Chicago, Illinois. Originally named the American Furniture Mart, was completed in 1926. The two halves were designed separately: the eastern half by Raeder, George C. Nimmons, and Max Dunning; and the western half by Nimmons and Dunning alone. At 474&nbsp;ft (144 m) tall and encompassing the entire block between Lake Shore Drive and McClurg Court, it was the largest building in the world when it was completed.",
+  "sections": {
+   "Architecture": "Construction of the American Furniture Mart was undertaken in two phases: the eastern section was completed in 1923, and the western portion (including the tower) in 1926. The eastern half is constructed with reinforced concrete, whereas the western half, as well as the tower, is steel. A 1959 newspaper story, based on reminiscences by the building's president, claimed the building included provisions for mooring airships, but nothing about airships appears in the descriptions of the building when it was being planned or built.\nThe building was converted by David L. Paul into condominium and office space between 1979 and 1984. Paul hired Lohan Associates, Inc. to be one of two architects. The design concept was Paul's. It is now home to 415 condo units divided amongst the building's three separate condominium associations: the Tower, the Lake, and the South residences. There is also of commercial office space, of retail space, and seven levels of indoor parking."
+  }
+ },
+ "city": {
+  "address": "666-680 N LAKE SHORE DR",
+  "name": "AMERICAN FURNITURE MART / NORTHWESTERN UNIVERSITY MEDICAL OFFICES",
+  "stories": 29.0,
+  "yearBuilt": 1926.0
+ },
+ "photos": [
+  {
+   "file": "American Furniture Mart Building 2.JPG",
+   "cache": "photos/b67_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:American_Furniture_Mart_Building_2.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 110.0
+ }
+}

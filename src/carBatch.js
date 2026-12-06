@@ -35,7 +35,7 @@ function _batchFor(part, root) {
       b.im.dispose();
       b.im = im;
     } else {
-      b = { im, n: 0 };
+      b = { im, n: 0, idle: 0 };
       _batches.set(key, b);
     }
   }
@@ -110,7 +110,14 @@ export function batchMovers(sets, root, camera, cull = true) {
       }
     }
   }
-  for (const b of _batches.values()) {
+  for (const [key, b] of _batches) {
+    if (b.n || !cull) b.idle = 0;
+    else if (++b.idle >= 60) {
+      b.im.removeFromParent();
+      b.im.dispose();
+      _batches.delete(key);
+      continue;
+    }
     b.im.count = b.n;
     b.im.visible = b.n > 0 || !cull;
     if (b.n) b.im.instanceMatrix.needsUpdate = true;
@@ -133,3 +140,13 @@ function _showFar(c) {
 const _carRoot = (c) => c.root;
 /** Cars only (the START shader prewarm's staged traffic). */
 export function batchCars(cars, root, camera, cull = true) { batchMovers([[cars, _carRoot]], root, camera, cull); }
+
+/** Scene ownership ends on replay/level change. Geometry and materials belong
+ * to the source actors/templates; only the batch's instance buffers are ours. */
+export function resetMoverBatches() {
+  for (const b of _batches.values()) {
+    b.im.removeFromParent();
+    b.im.dispose();
+  }
+  _batches.clear();
+}

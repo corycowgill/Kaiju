@@ -1,14 +1,29 @@
 import * as THREE from 'three';
+import { BuildingGrid } from './buildingGrid.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as skinnedClone } from 'three/addons/utils/SkeletonUtils.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { chicagoWeather } from './levels/chicagoMaterials.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
-import { cachedFetch, cachedBlobURL, normalizeGLTFMaterials, disposeInstance, assetURL, withParseSlot, reportLoadError, isCodeBug, setKTX2Enabled } from './assetCache.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { cachedFetch, cachedBlobURL, normalizeGLTFMaterials, disposeInstance, assetURL, withParseSlot, reportLoadError, isCodeBug, setKTX2Enabled, markShared } from './assetCache.js';
+import { isMobile } from './quality.js';
 import { buildChicago, loadChicagoLayout, chicagoBuildingGLBs, chicagoPropGLBs, chicagoVehicleGLBs, chicagoLod1GLBs } from './levels/chicago.js';
+import { buildDc, loadDcLayout, dcBuildingGLBs, dcPropGLBs, dcVehicleGLBs, dcLod1GLBs } from './levels/dc.js';
+import { DC_DEBRIS_GLBS } from './levels/dcManifest.js';
+import { buildNyc, loadNycLayout, nycBuildingGLBs, nycPropGLBs, nycVehicleGLBs, nycLod1GLBs } from './levels/nyc.js';
+import { NYC_DEBRIS_GLBS } from './levels/nycManifest.js';
+import { buildSeattle, loadSeattleLayout, seattleBuildingGLBs, seattlePropGLBs, seattleVehicleGLBs, seattleLod1GLBs } from './levels/seattle.js';
+import { SEATTLE_DEBRIS_GLBS } from './levels/seattleManifest.js';
+import { buildSf, loadSfLayout, sfBuildingGLBs, sfPropGLBs, sfVehicleGLBs, sfLod1GLBs } from './levels/sf.js';
+import { SF_DEBRIS_GLBS } from './levels/sfManifest.js';
+import { buildTokyo as buildTokyoLevel, loadTokyoLayout, tokyoBuildingGLBs, tokyoPropGLBs, tokyoVehicleGLBs, tokyoLod1GLBs } from './levels/tokyo.js';
+import { TOKYO_DEBRIS_GLBS } from './levels/tokyoManifest.js';
+import { setArenaSite } from './levels/chicago_arena.js';
 
 // Shared GLTFLoader instance — must be declared early because loadTreeTemplates()
 // and loadPedestrianTemplates() run at module-load time via top-level await in game.js.
-const _glbLoader = new GLTFLoader();
+const _glbLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); // GLBs are meshopt-compressed (tools/optimize_assets.mjs)
 
 // Procedural Tokyo: districts of buildings on a city grid, with streets, lamps, and props.
 // Each building exposes hp, max_hp, height and methods damage()/destroy().
@@ -167,13 +182,9 @@ function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 // missing assets never 404 at load.
 const TREE_GLBS = [
   { url: './assets/trees/tree_zelkova.glb',    h: 7.0, ready: true },
-  { url: './assets/trees/tree_sakura.glb',     h: 5.6, ready: true },
-  { url: './assets/trees/tree_black_pine.glb', h: 4.8, ready: true },
-  { url: './assets/trees/tree_ginkgo.glb',     h: 8.0, ready: true },
 ].filter((t) => t.ready);
 const TREE_GLBS_FALLBACK = [
   { url: './assets/trees/normal_tree.glb' },
-  { url: './assets/trees/cherry_tree.glb' },
 ];
 const _treeTemplates = [];  // array of { scene, box, h } after loading
 
@@ -182,19 +193,9 @@ const _treeTemplates = [];  // array of { scene, box, h } after loading
 // faces +Z. Each one replaces (or adds to) a procedural builder below; when a
 // file fails to load, the procedural version is used instead.
 const PROP_GLB_BASE = './assets/props/';
-// Add a name to PROP_GLBS_READY only once its file is on disk and has passed
-// preview; unlisted props keep their procedural builders and never 404.
-const PROP_GLBS_PLANNED = [
-  'koban', 'yatai_stall', 'subway_entrance', 'torii_gate', 'bench',
-  'vending_machine', 'street_lamp', 'traffic_signal', 'street_sign',
-  'roof_water_tank', 'roof_ac_cluster', 'roof_antenna',
-];
-const PROP_GLBS_READY = new Set([
-  'vending_machine', 'street_lamp', 'traffic_signal', 'street_sign', 'bench',
-  'torii_gate', 'koban', 'yatai_stall', 'subway_entrance',
-  'roof_water_tank', 'roof_ac_cluster', 'roof_antenna',
-]);
-const PROP_GLBS = PROP_GLBS_PLANNED.filter((n) => PROP_GLBS_READY.has(n));
+// The shared props every level may use: the plain lamp and the rooftop kit (each level's own street
+// furniture comes from its manifest)
+const PROP_GLBS_READY = new Set(['street_lamp', 'roof_water_tank', 'roof_ac_cluster', 'roof_antenna']);
 const _propTemplates = new Map(); // name -> { scene, size }
 
 // --------------- LOD1 (far) geometry ---------------
@@ -204,13 +205,28 @@ const _propTemplates = new Map(); // name -> { scene, size }
 // matched to the LOD0 meshes by traversal order. List a URL only once its
 // _lod1 file is on disk.
 const LOD1_READY = new Set([
-  './assets/vehicles/kei_van.glb', './assets/vehicles/taxi_black.glb', './assets/vehicles/police_car.glb',
-  './assets/vehicles/small_truck.glb', './assets/vehicles/city_bus.glb',
-  './assets/trees/tree_zelkova.glb', './assets/trees/tree_sakura.glb', './assets/trees/tree_black_pine.glb',
-  './assets/trees/tree_ginkgo.glb',
-  './assets/props/traffic_signal.glb', './assets/props/street_lamp.glb', './assets/props/vending_machine.glb',
+  './assets/trees/tree_zelkova.glb', './assets/props/street_lamp.glb',
 ]);
 for (const u of chicagoLod1GLBs()) LOD1_READY.add(u);
+// The map-built levels after Chicago (src/levels/<key>.js), all on Chicago's
+// US street kit: layout loader, builder, asset lists, own debris (set when
+// the level has any) and phone LOW's box-rubble tint
+const MAP_LEVELS = {
+  dc: { load: loadDcLayout, build: buildDc, buildings: dcBuildingGLBs, props: dcPropGLBs, vehicles: dcVehicleGLBs, lod1: dcLod1GLBs, debris: DC_DEBRIS_GLBS, boxTint: 0xd6d0c4 },
+  nyc: { load: loadNycLayout, build: buildNyc, buildings: nycBuildingGLBs, props: nycPropGLBs, vehicles: nycVehicleGLBs, lod1: nycLod1GLBs, debris: NYC_DEBRIS_GLBS, boxTint: null },
+  seattle: { load: loadSeattleLayout, build: buildSeattle, buildings: seattleBuildingGLBs, props: seattlePropGLBs, vehicles: seattleVehicleGLBs, lod1: seattleLod1GLBs, debris: SEATTLE_DEBRIS_GLBS, boxTint: null },
+  tokyo: { load: loadTokyoLayout, build: buildTokyoLevel, buildings: tokyoBuildingGLBs, props: tokyoPropGLBs, vehicles: tokyoVehicleGLBs, lod1: tokyoLod1GLBs, debris: TOKYO_DEBRIS_GLBS, boxTint: null },
+  sf: { load: loadSfLayout, build: buildSf, buildings: sfBuildingGLBs, props: sfPropGLBs, vehicles: sfVehicleGLBs, lod1: sfLod1GLBs, debris: SF_DEBRIS_GLBS, boxTint: null },
+};
+const _usLevel = (level) => level === 'chicago' || !!MAP_LEVELS[level];
+for (const k in MAP_LEVELS) for (const u of MAP_LEVELS[k].lod1()) LOD1_READY.add(u);
+// Twins whose shape is checked against their LOD0 on attach (DC's: a twin
+// that lost its dome failed silently at distance). Chicago's box LODs differ
+// from their LOD0 by design (the bascule leaves), so the check is opt-in.
+const LOD1_STRICT = new Set([...dcLod1GLBs(), ...nycLod1GLBs(), ...seattleLod1GLBs(), ...sfLod1GLBs(), ...tokyoLod1GLBs()]);
+const _lod1Rejected = new Map(); // url -> why (smoke test lists them)
+/** LOD1 twins left out because their shape does not match their LOD0 (url -> reason). */
+export function lod1Rejected() { return _lod1Rejected; }
 const _lod1ByGeom = new Map(); // LOD0 BufferGeometry -> LOD1 BufferGeometry
 const _lod1Attached = new Set(); // LOD0 urls whose twin registered (smoke test)
 // Beyond this distance (camera to a 120u instancing tile's centre, or kaiju to
@@ -247,10 +263,29 @@ function _attachLod1(url, scene) {
     // scale / offset on the mesh node) is moved into its LOD0's mesh space
     scene.updateMatrixWorld(true); gltf.scene.updateMatrixWorld(true);
     const rel = new THREE.Matrix4();
-    m0.forEach((m, i) => {
+    const twins = m0.map((m, i) => {
       rel.copy(m.matrixWorld).invert().multiply(m1[i].matrixWorld);
-      _lod1ByGeom.set(m.geometry, _isIdentity(rel) ? m1[i].geometry : _floatGeom(m1[i].geometry).applyMatrix4(rel));
+      return _isIdentity(rel) ? m1[i].geometry : _floatGeom(m1[i].geometry).applyMatrix4(rel);
     });
+    // Same count is not enough: a twin that lost a part (a dome decimated
+    // away, meshes in another order) would draw that building without it
+    // from LOD1_DIST on. Each twin's box must match its LOD0's to 8% of the
+    // model's size, else the model keeps LOD0 everywhere (and it is reported)
+    const all = new THREE.Box3(), b0 = new THREE.Box3(), b1 = new THREE.Box3();
+    for (const m of m0) { m.geometry.computeBoundingBox(); all.union(m.geometry.boundingBox); }
+    const tol = all.getSize(new THREE.Vector3()).length() * 0.08;
+    for (let i = 0; i < m0.length && LOD1_STRICT.has(url); i++) {
+      b0.copy(m0[i].geometry.boundingBox);
+      twins[i].computeBoundingBox(); b1.copy(twins[i].boundingBox);
+      if (b0.min.distanceTo(b1.min) > tol || b0.max.distanceTo(b1.max) > tol) {
+        // The model keeps LOD0 at every distance: correct, a little dearer. An
+        // asset to fix, not a load failure (listed by the smoke test, logged here)
+        _lod1Rejected.set(url, `mesh ${i} box off by more than 8% of the model`);
+        console.info('[LOD] ' + url + ': LOD1 mesh ' + i + ' does not match its LOD0, LOD0 kept');
+        return;
+      }
+    }
+    m0.forEach((m, i) => _lod1ByGeom.set(m.geometry, twins[i]));
     _lod1Attached.add(url);
   }).catch((err) => {
     // LOD0 still works; the tile just keeps drawing full detail
@@ -258,9 +293,6 @@ function _attachLod1(url, scene) {
   });
 }
 
-// Street props a non-Tokyo level uses from the Tokyo kit: rooftop kit and
-// the plain lamp (no koban, yatai, torii, subway kiosk, vending machines,
-// Japanese signals or street signs).
 const PROP_GLBS_GENERIC = ['street_lamp', 'roof_water_tank', 'roof_ac_cluster', 'roof_antenna'];
 const _propLoading = new Map(); // name -> Promise (each prop loads once)
 
@@ -283,13 +315,11 @@ function _loadProps(list) {
   }));
 }
 
-/** The level's prop list as [{ name, url }]. */
+/** The level's prop list as [{ name, url }]: the shared kit, Chicago's US street kit on the US levels
+ *  (its acorn lamp is the Washington globe), and the level's own. */
 function _levelProps(level) {
-  if (level === 'chicago') {
-    return [...PROP_GLBS_GENERIC.filter((n) => PROP_GLBS_READY.has(n)).map((name) => ({ name, url: PROP_GLB_BASE + name + '.glb' })),
-      ...chicagoPropGLBs()];
-  }
-  return PROP_GLBS.map((name) => ({ name, url: PROP_GLB_BASE + name + '.glb' }));
+  return [...PROP_GLBS_GENERIC.filter((n) => PROP_GLBS_READY.has(n)).map((name) => ({ name, url: PROP_GLB_BASE + name + '.glb' })),
+    ...(level === 'tokyo' ? [] : chicagoPropGLBs()), ...(MAP_LEVELS[level] ? MAP_LEVELS[level].props() : [])];
 }
 
 function loadPropTemplates(level = 'tokyo') {
@@ -303,14 +333,6 @@ function _cloneProp(name, height) {
   const clone = _cloneTreeScene(tpl);
   clone.scale.setScalar(height / tpl.size.y);
   return clone;
-}
-
-/** The GLB prop at the procedural builder's height, or the procedural group. */
-function _propOrProc(name, procFn) {
-  const proc = procFn();
-  if (!_propTemplates.has(name)) return proc;
-  const box = new THREE.Box3().setFromObject(proc);
-  return _cloneProp(name, box.max.y - box.min.y);
 }
 
 /** Deep-clone a GLTF scene by rebuilding the mesh hierarchy (more robust than scene.clone). */
@@ -405,9 +427,10 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
     c.traverse((m) => {
       if (!m.isMesh) return;
       const e = m.matrixWorld.elements;
-      const key = `${m.geometry.uuid}|${m.material.uuid}|${t}:${Math.floor(e[12] / t)},${Math.floor(e[14] / t)}`;
+      // (t Infinity: one tile for the whole map; a finite one splits at the origin's axes at least)
+      const key = `${m.geometry.uuid}|${m.material.uuid}|${t}:${t === Infinity ? 'all' : Math.floor(e[12] / t) + ',' + Math.floor(e[14] / t)}`;
       let b = buckets.get(key);
-      if (!b) buckets.set(key, b = { geometry: m.geometry, material: m.material, recv: m.receiveShadow, matrices: [] });
+      if (!b) buckets.set(key, b = { geometry: m.geometry, material: m.material, recv: m.receiveShadow, lodDistance:c.userData.instanceLodDistance, matrices: [] });
       b.matrices.push(m.matrixWorld.clone());
     });
   }
@@ -416,7 +439,7 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
   for (const b of buckets.values()) {
     const cull2 = smallCull ? _smallCullDist2(b, smallCull) : 0;
     const ims = [b.geometry, _lod1ByGeom.get(b.geometry)].filter(Boolean).map((geom) => {
-      const im = new THREE.InstancedMesh(geom, b.material, b.matrices.length);
+      const im = new THREE.InstancedMesh(_ownVAO(geom), b.material, b.matrices.length);
       b.matrices.forEach((mat, i) => im.setMatrixAt(i, mat));
       // Small static props (trees, parked cars, street props) don't cast: the
       // tiles inside the shadow frustum were redrawing ~millions of triangles
@@ -433,10 +456,41 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
     if (ims.length === 2) ims[1].visible = false;
     if (ims.length === 2 || cull2) {
       const bs = ims[0].boundingSphere;
-      lodPairs.push({ near: ims[0], far: ims[1] || null, center: bs.center, cull2: cull2 && (Math.sqrt(cull2) + bs.radius) ** 2 });
+      lodPairs.push({ near: ims[0], far: ims[1] || null, center: bs.center, dist2:b.lodDistance?b.lodDistance*b.lodDistance:0, cull2: cull2 && (Math.sqrt(cull2) + bs.radius) ** 2 });
     }
   }
   if (lodPairs.length) _makeLodController(scene, lodPairs, lodDist);
+}
+
+/** A geometry of its own over the same buffers (index, attributes, groups,
+ *  bounds and userData shared, so nothing is uploaded twice). three keys a
+ *  vertex-array object by geometry and program, not by mesh: the tile
+ *  batches of one template, each with its own instanceMatrix, rebuilt that
+ *  VAO (a vertexAttribPointer per attribute) on every draw of every frame.
+ *  Teardown leaves a template's copies alone like the template itself, so
+ *  the next buildCity disposes them (_releaseVAOCopies): three then deletes
+ *  the shared buffers too and uploads them again on their next draw. */
+const _vaoCopies = new Set();
+function _releaseVAOCopies() {
+  for (const g of _vaoCopies) g.dispose();
+  _vaoCopies.clear();
+}
+function _ownVAO(geom) {
+  const g = new THREE.BufferGeometry();
+  _vaoCopies.add(g);
+  g.name = geom.name;
+  g.index = geom.index;
+  for (const k in geom.attributes) g.attributes[k] = geom.attributes[k];
+  g.morphAttributes = geom.morphAttributes;
+  g.morphTargetsRelative = geom.morphTargetsRelative;
+  g.groups = geom.groups;
+  g.drawRange = geom.drawRange;
+  if (!geom.boundingBox) geom.computeBoundingBox();
+  if (!geom.boundingSphere) geom.computeBoundingSphere();
+  g.boundingBox = geom.boundingBox;
+  g.boundingSphere = geom.boundingSphere;
+  g.userData = geom.userData;
+  return g;
 }
 
 // Squared distance past which a bucket's props are under smallCull.px tall
@@ -484,7 +538,7 @@ function _makeLodController(scene, pairs, dist = LOD1_DIST) {
         if (p.far) p.far.visible = false;
         continue;
       }
-      const far = !!p.far && c2 > d2;
+      const far = !!p.far && c2 > (p.dist2||d2);
       p.near.visible = !far;
       if (p.far) p.far.visible = far;
     }
@@ -548,7 +602,9 @@ function _tintTree(group) {
     let t = _treeTintMats.get(key);
     if (!t) {
       t = m.material.clone();
-      t.color.multiply(_treeTint);
+      // Only foliage is muted by the summer shader; bark retains its brown.
+      t.color.multiplyScalar(.94);t.metalness=0;t.roughness=.94;
+      chicagoWeather(t,5);
       _treeTintMats.set(key, t);
     }
     m.material = t;
@@ -611,1217 +667,7 @@ function makeTree(x = 0, z = 0, scale = 1) {
 }
 let _fallbackTree = null;
 
-// City park: grass square with a path, scattered trees, optional pond.
-function makePark(x, z, size = 32) {
-  const group = new THREE.Group();
-  group.position.set(x, 0, z);
-  const grassMat = new THREE.MeshStandardMaterial({ color: 0x346a2a, roughness: 0.95 });
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(size, size), grassMat);
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = 0.12;
-  ground.receiveShadow = true;
-  group.add(ground);
-  // Cross-shaped path
-  const pathMat = new THREE.MeshStandardMaterial({ color: 0xb0a890, roughness: 0.95 });
-  const p1 = new THREE.Mesh(new THREE.PlaneGeometry(2.4, size * 0.95), pathMat);
-  p1.rotation.x = -Math.PI / 2; p1.position.y = 0.16; group.add(p1);
-  const p2 = new THREE.Mesh(new THREE.PlaneGeometry(size * 0.95, 2.4), pathMat);
-  p2.rotation.x = -Math.PI / 2; p2.position.y = 0.16; group.add(p2);
-  // Trees scattered (avoiding the cross paths)
-  const half = size / 2 - 2;
-  for (let i = 0; i < 14; i++) {
-    const tx = rand(-half, half), tz = rand(-half, half);
-    if (Math.abs(tx) < 1.6 || Math.abs(tz) < 1.6) continue; // skip on path
-    const sc = 0.8 + Math.random() * 0.5;
-    group.add(makeTree(tx, tz, sc));
-  }
-  // Optional pond
-  if (Math.random() < 0.6) {
-    const pondMat = new THREE.MeshStandardMaterial({
-      color: 0x336a99, roughness: 0.2, metalness: 0.6,
-      emissive: 0x224466, emissiveIntensity: 0.2,
-    });
-    const pond = new THREE.Mesh(new THREE.CircleGeometry(size * 0.18, 18), pondMat);
-    pond.rotation.x = -Math.PI / 2;
-    pond.position.set(size * 0.22, 0.18, size * 0.15);
-    group.add(pond);
-  }
-  // Park bench (stylized)
-  const benchMat = new THREE.MeshStandardMaterial({ color: 0x664433, roughness: 0.9 });
-  for (let i = 0; i < 3; i++) {
-    // v2 GLB bench (~2.4u wide like the procedural one) or boxes
-    let bench = _cloneProp('bench', 1.2);
-    if (!bench) {
-      bench = new THREE.Group();
-      const seat = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.18, 0.7), benchMat);
-      seat.position.y = 0.7;
-      bench.add(seat);
-      const back = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.1, 0.12), benchMat);
-      back.position.set(0, 1.25, -0.3);
-      bench.add(back);
-    }
-    bench.position.set(rand(-half + 1, half - 1), 0, rand(-half + 1, half - 1));
-    bench.rotation.y = Math.random() * Math.PI * 2;
-    group.add(bench);
-  }
-  group.matrixAutoUpdate = false; group.updateMatrix();
-  return group;
-}
-
-// Tokyo Tower: red/white lattice with observation deck, antenna spire, and beacon.
-function makeTokyoTowerMesh(height = 90) {
-  const group = new THREE.Group();
-  const redMat   = new THREE.MeshStandardMaterial({ color: 0xd72b35, roughness: 0.55, metalness: 0.2 });
-  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xeeeeee, roughness: 0.7  });
-  const darkMat  = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.9  });
-
-  const baseR = 7.0, midR = 2.6, topR = 0.9;
-  // Four legs - tapered along the height. We split into two segments so the
-  // colour can split red/white realistically.
-  function leg(sx, sz) {
-    const segs = 12;
-    const path = [];
-    for (let i = 0; i <= segs; i++) {
-      const t = i / segs;
-      const r = baseR * (1 - t) + topR * t;
-      path.push(new THREE.Vector3(sx * r, t * height, sz * r));
-    }
-    // Use a simple cylinder strip approximated by a thin box per segment.
-    for (let i = 0; i < segs; i++) {
-      const a = path[i], b = path[i + 1];
-      const mid = a.clone().add(b).multiplyScalar(0.5);
-      const len = a.distanceTo(b);
-      const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, len + 0.1, 5), redMat);
-      seg.position.copy(mid);
-      // orient cylinder Y-axis along (a -> b)
-      const dir = new THREE.Vector3().subVectors(b, a).normalize();
-      const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
-      seg.quaternion.copy(q);
-      group.add(seg);
-    }
-  }
-  leg(-1, -1); leg( 1, -1); leg(-1,  1); leg( 1,  1);
-
-  // Horizontal cross-bracing rings every ~12u
-  for (let i = 1; i < 8; i++) {
-    const t = i / 8;
-    const y = t * height * 0.85;
-    const r = baseR * (1 - t) + topR * t;
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 1.05, 0.18, 5, 12), redMat);
-    ring.rotation.x = Math.PI / 2;
-    ring.position.y = y;
-    group.add(ring);
-    // X bracing
-    for (const ang of [Math.PI / 4, -Math.PI / 4]) {
-      const brace = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, r * 2.2, 4), redMat);
-      brace.position.y = y;
-      brace.rotation.z = ang;
-      group.add(brace);
-    }
-  }
-
-  // Lower observation deck (small white box with windows)
-  const deck1 = new THREE.Mesh(new THREE.CylinderGeometry(midR * 1.2, midR * 1.4, 4.0, 12), whiteMat);
-  deck1.position.y = height * 0.55;
-  group.add(deck1);
-  // Window strip
-  const windows = new THREE.Mesh(
-    new THREE.CylinderGeometry(midR * 1.21, midR * 1.21, 1.6, 12, 1, true),
-    new THREE.MeshStandardMaterial({ color: 0x223344, emissive: 0xffeeaa, emissiveIntensity: 0.7 })
-  );
-  windows.position.y = height * 0.55;
-  group.add(windows);
-
-  // Upper observation deck (smaller, higher)
-  const deck2 = new THREE.Mesh(new THREE.CylinderGeometry(topR * 2.2, topR * 2.8, 2.5, 10), whiteMat);
-  deck2.position.y = height * 0.78;
-  group.add(deck2);
-
-  // Antenna spire (dark)
-  const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.55, height * 0.22, 6), darkMat);
-  spire.position.y = height * 0.91;
-  group.add(spire);
-
-  // Red beacon at top
-  const beacon = new THREE.Mesh(
-    new THREE.SphereGeometry(0.7, 10, 10),
-    new THREE.MeshStandardMaterial({ color: 0xff3344, emissive: 0xff3344, emissiveIntensity: 2.5 })
-  );
-  beacon.position.y = height * 1.02;
-  group.add(beacon);
-
-  group.matrixAutoUpdate = false; group.updateMatrix();
-  return group;
-}
-
-// Industrial factory complex: warehouses, smokestacks with banded
-// red/white striping, big storage tanks, and pipes.
-function makeFactoryDistrict() {
-  const group = new THREE.Group();
-  const concreteMat = new THREE.MeshStandardMaterial({ color: 0x6a6a68, roughness: 0.95 });
-  const wallMat     = new THREE.MeshStandardMaterial({ color: 0x8a7a5a, roughness: 0.9  });
-  const metalMat    = new THREE.MeshStandardMaterial({ color: 0x9a9a9a, roughness: 0.4, metalness: 0.7 });
-  const pipeMat     = new THREE.MeshStandardMaterial({ color: 0x4a4a4a, roughness: 0.5, metalness: 0.5 });
-  const stackMat    = new THREE.MeshStandardMaterial({ color: 0xeeeeee, roughness: 0.6 });
-  const stackRedMat = new THREE.MeshStandardMaterial({ color: 0xc23333, roughness: 0.6 });
-  const tankMat     = new THREE.MeshStandardMaterial({ color: 0xaaa388, roughness: 0.5, metalness: 0.3 });
-  const beaconMat   = new THREE.MeshStandardMaterial({ color: 0xff3344, emissive: 0xff3344, emissiveIntensity: 2.2 });
-
-  // Concrete pad
-  const pad = new THREE.Mesh(new THREE.PlaneGeometry(120, 90), concreteMat);
-  pad.rotation.x = -Math.PI / 2; pad.position.y = 0.12;
-  pad.receiveShadow = true;
-  group.add(pad);
-
-  // Two large warehouses (low and wide with sloped corrugated roofs)
-  for (const [px, pz, w, d, hh] of [
-    [-30, -10, 40, 26, 14],
-    [ 30,  10, 40, 26, 12],
-  ]) {
-    const wh = new THREE.Mesh(new THREE.BoxGeometry(w, hh, d), wallMat);
-    wh.position.set(px, hh / 2, pz);
-    group.add(wh);
-    // Sloped roof: a thin angled box
-    const roofMat = new THREE.MeshStandardMaterial({ color: 0x556655, roughness: 0.85, metalness: 0.2 });
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 1, 0.6, d + 1), roofMat);
-    roof.position.set(px, hh + 0.3, pz);
-    group.add(roof);
-    // Vent stacks on top
-    for (let i = 0; i < 3; i++) {
-      const v = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 2.5, 8), pipeMat);
-      v.position.set(px - w * 0.3 + i * w * 0.3, hh + 1.85, pz);
-      group.add(v);
-    }
-  }
-
-  // Two banded smokestacks
-  for (const [sx, sz] of [[-45, 22], [45, -22]]) {
-    const totalH = 38;
-    const stack = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.8, totalH, 14), stackMat);
-    stack.position.set(sx, totalH / 2, sz);
-    group.add(stack);
-    // Red bands (3)
-    for (let b = 0; b < 3; b++) {
-      const ring = new THREE.Mesh(
-        new THREE.CylinderGeometry(2.45, 2.85, 2.4, 14, 1, true),
-        stackRedMat
-      );
-      ring.position.set(sx, 6 + b * 10, sz);
-      group.add(ring);
-    }
-    // Beacon at top
-    const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.7, 8, 8), beaconMat);
-    beacon.position.set(sx, totalH + 0.5, sz);
-    group.add(beacon);
-    // A thin smoke column (drifting puff effect could be added later, but
-    // a soft semi-transparent cone is enough for static look)
-    const smokeMat = new THREE.MeshStandardMaterial({ color: 0xccc4b8, transparent: true, opacity: 0.45, depthWrite: false });
-    const smoke = new THREE.Mesh(new THREE.ConeGeometry(3.2, 9, 10), smokeMat);
-    smoke.position.set(sx, totalH + 4, sz);
-    smoke.rotation.x = Math.PI;
-    group.add(smoke);
-  }
-
-  // Three big storage tanks (cylinders) with capped tops
-  for (const [tx, tz] of [[-15, 32], [0, 36], [15, 32]]) {
-    const r = 5, hh = 9;
-    const t = new THREE.Mesh(new THREE.CylinderGeometry(r, r, hh, 18), tankMat);
-    t.position.set(tx, hh / 2, tz);
-    group.add(t);
-    const cap = new THREE.Mesh(
-      new THREE.SphereGeometry(r * 0.95, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2),
-      tankMat
-    );
-    cap.position.set(tx, hh, tz);
-    group.add(cap);
-    // Thin pipe between tanks
-    const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 8, 6), pipeMat);
-    pipe.position.set(tx, hh + 1.5, tz - 4);
-    pipe.rotation.x = Math.PI / 2;
-    group.add(pipe);
-  }
-  // Catwalk pipe connecting warehouses to tanks
-  const catwalk = new THREE.Mesh(new THREE.BoxGeometry(60, 0.4, 0.8), pipeMat);
-  catwalk.position.set(0, 12, 22);
-  group.add(catwalk);
-
-  // Chain-link fence (low gray boxes around perimeter)
-  const fenceMat = new THREE.MeshStandardMaterial({ color: 0x3a3a3a, roughness: 0.95 });
-  for (const [px, pz, w, d] of [
-    [0,  44, 116, 0.2],
-    [0, -44, 116, 0.2],
-    [ 58, 0, 0.2, 88],
-    [-58, 0, 0.2, 88],
-  ]) {
-    const f = new THREE.Mesh(new THREE.BoxGeometry(w, 2.0, d), fenceMat);
-    f.position.set(px, 1.0, pz);
-    group.add(f);
-  }
-
-  group.matrixAutoUpdate = false; group.updateMatrix();
-  return group;
-}
-
-// Nuclear plant: two cooling towers (hyperboloid via lathe), reactor dome,
-// concrete base, perimeter fence, and a static steam puff at each tower.
-// Construction site: a half-built skyscraper (concrete shell + visible
-// rebar floors) standing next to a tall yellow tower crane with a
-// counterweight, hook, and cable. Surrounded by orange-and-white safety
-// fencing and a couple of porta-potties / material pallets for flavour.
-function makeConstructionSite() {
-  const group = new THREE.Group();
-  const concreteMat = new THREE.MeshStandardMaterial({ color: 0x8a8478, roughness: 0.9 });
-  const concreteDark = new THREE.MeshStandardMaterial({ color: 0x554d40, roughness: 0.95 });
-  const steelMat   = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.45, metalness: 0.7 });
-  const yellowMat  = new THREE.MeshStandardMaterial({ color: 0xffd11a, roughness: 0.55, metalness: 0.3, emissive: 0xff8811, emissiveIntensity: 0.25 });
-  const orangeMat  = new THREE.MeshStandardMaterial({ color: 0xff7733, roughness: 0.6 });
-  const cableMat   = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.9 });
-  const fenceMat   = new THREE.MeshStandardMaterial({ color: 0x3a3a3a, roughness: 0.95 });
-
-  // Concrete pad / dirt
-  const dirtMat = new THREE.MeshStandardMaterial({ color: 0x7a6a52, roughness: 0.95 });
-  const pad = new THREE.Mesh(new THREE.PlaneGeometry(56, 56), dirtMat);
-  pad.rotation.x = -Math.PI / 2; pad.position.y = 0.13;
-  pad.receiveShadow = true;
-  group.add(pad);
-
-  // Half-built skyscraper: concrete frame with 6 visible floors, no
-  // facade above the bottom 2.
-  const floors = 6;
-  const floorH = 4;
-  const w = 16, d = 16;
-  for (let f = 0; f < floors; f++) {
-    const slab = new THREE.Mesh(new THREE.BoxGeometry(w, 0.5, d), concreteMat);
-    slab.position.set(-12, f * floorH + 0.25, 0);
-    group.add(slab);
-    // Corner columns
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      const col = new THREE.Mesh(new THREE.BoxGeometry(0.7, floorH, 0.7), concreteDark);
-      col.position.set(-12 + sx * (w / 2 - 0.4), f * floorH + floorH / 2, sz * (d / 2 - 0.4));
-      group.add(col);
-    }
-    // Edge rebar / safety rail along open floors (top 3)
-    if (f >= 3) {
-      for (const sx of [-1, 1]) {
-        const rail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.0, d), orangeMat);
-        rail.position.set(-12 + sx * (w / 2 - 0.05), f * floorH + 1.0, 0);
-        group.add(rail);
-      }
-    }
-    // Bottom 2 floors get a partial facade
-    if (f < 2) {
-      const facade = new THREE.Mesh(new THREE.BoxGeometry(w * 0.95, floorH * 0.95, 0.2), concreteMat);
-      facade.position.set(-12, f * floorH + floorH / 2, d / 2);
-      group.add(facade);
-    }
-  }
-  // Rebar sprouting from the top floor (8 thin rusty cylinders)
-  for (let i = 0; i < 8; i++) {
-    const rebar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.4, 5), orangeMat);
-    rebar.position.set(-12 + (Math.random() - 0.5) * 12, floors * floorH + 0.7, (Math.random() - 0.5) * 12);
-    group.add(rebar);
-  }
-
-  // Tower crane next to the building
-  const craneX = 8;
-  const mastH = floors * floorH + 12;
-  // Square mast (4 vertical struts + horizontal cross-bracing)
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    const strut = new THREE.Mesh(new THREE.BoxGeometry(0.18, mastH, 0.18), yellowMat);
-    strut.position.set(craneX + sx * 0.7, mastH / 2, sz * 0.7);
-    group.add(strut);
-  }
-  // Cross-bracing at intervals along the mast
-  for (let i = 1; i < 8; i++) {
-    const y = (i / 8) * mastH;
-    const brace1 = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.1, 0.1), yellowMat);
-    brace1.position.set(craneX, y, 0.7); group.add(brace1);
-    const brace2 = brace1.clone(); brace2.position.z = -0.7; group.add(brace2);
-    const brace3 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 1.5), yellowMat);
-    brace3.position.set(craneX + 0.7, y, 0); group.add(brace3);
-    const brace4 = brace3.clone(); brace4.position.x = craneX - 0.7; group.add(brace4);
-    // Diagonal X bracing per face
-    const xb1 = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.08, 0.08), yellowMat);
-    xb1.position.set(craneX, y - 0.5, 0.7); xb1.rotation.z = 0.6; group.add(xb1);
-    const xb2 = xb1.clone(); xb2.rotation.z = -0.6; group.add(xb2);
-  }
-  // Operator cab at the top
-  const cab = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.6, 1.8), yellowMat);
-  cab.position.set(craneX, mastH + 1.2, 0);
-  group.add(cab);
-  const cabWindow = new THREE.Mesh(
-    new THREE.BoxGeometry(2.62, 0.9, 1.82),
-    new THREE.MeshStandardMaterial({ color: 0x3366aa, emissive: 0x224488, emissiveIntensity: 0.5, roughness: 0.2, metalness: 0.5 })
-  );
-  cabWindow.position.copy(cab.position);
-  cabWindow.position.y -= 0.1;
-  group.add(cabWindow);
-  // Long horizontal jib (working arm)
-  const jibLen = 18;
-  const jib = new THREE.Mesh(new THREE.BoxGeometry(jibLen, 0.7, 0.7), yellowMat);
-  jib.position.set(craneX + jibLen / 2 - 2, mastH + 2.3, 0);
-  group.add(jib);
-  // Jib tower (small triangle frame on top)
-  const apex = new THREE.Mesh(new THREE.ConeGeometry(0.25, 3.5, 4), yellowMat);
-  apex.position.set(craneX, mastH + 4.0, 0);
-  group.add(apex);
-  // Cables from apex to jib tip and to counter-jib
-  function cable(fromX, fromY, toX, toY) {
-    const dx = toX - fromX, dy = toY - fromY;
-    const len = Math.hypot(dx, dy);
-    const cab = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, len, 4), cableMat);
-    cab.position.set((fromX + toX) / 2, (fromY + toY) / 2, 0);
-    cab.rotation.z = Math.atan2(dy, dx) - Math.PI / 2;
-    group.add(cab);
-  }
-  cable(craneX, mastH + 5.7, craneX + jibLen - 2, mastH + 2.7);
-  cable(craneX, mastH + 5.7, craneX - 5, mastH + 2.7);
-  // Counter-jib (short arm with counterweight)
-  const cjib = new THREE.Mesh(new THREE.BoxGeometry(7, 0.7, 0.7), yellowMat);
-  cjib.position.set(craneX - 4.5, mastH + 2.3, 0);
-  group.add(cjib);
-  const counterweight = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.6, 1.6), concreteDark);
-  counterweight.position.set(craneX - 7.0, mastH + 1.7, 0);
-  group.add(counterweight);
-  // Hoist trolley + hook hanging from the jib
-  const trolley = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.4, 0.7), steelMat);
-  trolley.position.set(craneX + jibLen - 4, mastH + 1.95, 0);
-  group.add(trolley);
-  // Hook cable (long)
-  cable(trolley.position.x, mastH + 1.85, trolley.position.x, 6);
-  const hook = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.18, 6, 12), steelMat);
-  hook.position.set(trolley.position.x, 5.6, 0);
-  hook.rotation.x = Math.PI / 2;
-  group.add(hook);
-  // Suspended construction load (concrete block)
-  const load = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.4, 1.6), concreteMat);
-  load.position.set(trolley.position.x, 4.2, 0);
-  group.add(load);
-
-  // Orange-and-white safety fence around the perimeter (instanced strips)
-  for (const [px, pz, w2, d2] of [
-    [0,  26, 56, 0.18],
-    [0, -26, 56, 0.18],
-    [ 26, 0, 0.18, 52],
-    [-26, 0, 0.18, 52],
-  ]) {
-    const f = new THREE.Mesh(new THREE.BoxGeometry(w2, 1.6, d2), fenceMat);
-    f.position.set(px, 0.8, pz);
-    group.add(f);
-    // Orange caution ribbon along the top
-    const ribbon = new THREE.Mesh(new THREE.BoxGeometry(w2 + 0.05, 0.18, d2 + 0.05), orangeMat);
-    ribbon.position.set(px, 1.7, pz);
-    group.add(ribbon);
-  }
-
-  // Material pallets + porta-potty for flavour
-  const palletMat = new THREE.MeshStandardMaterial({ color: 0x8a6a3a, roughness: 0.95 });
-  for (let i = 0; i < 3; i++) {
-    const pallet = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.5, 1.6), palletMat);
-    pallet.position.set(-2 - i * 3, 0.3, 16);
-    group.add(pallet);
-    // Stacked rebar bundles on top
-    const bundle = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 2.4, 8), orangeMat);
-    bundle.rotation.z = Math.PI / 2;
-    bundle.position.set(pallet.position.x, 0.85, 16);
-    group.add(bundle);
-  }
-  // Porta-potty
-  const potty = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.6, 1.4), new THREE.MeshStandardMaterial({ color: 0x66aa55, roughness: 0.7 }));
-  potty.position.set(15, 1.3, -18);
-  group.add(potty);
-  const pottyDoor = new THREE.Mesh(new THREE.BoxGeometry(1.42, 2.0, 0.05), concreteDark);
-  pottyDoor.position.set(15, 1.0, -17.27);
-  group.add(pottyDoor);
-
-  // Big "工事中" (UNDER CONSTRUCTION) sign on the front fence
-  const signFace = new THREE.Mesh(
-    new THREE.BoxGeometry(8, 2.4, 0.2),
-    new THREE.MeshStandardMaterial({ color: 0xffd11a, emissive: 0xffaa11, emissiveIntensity: 0.6 })
-  );
-  signFace.position.set(0, 3.2, 26.2);
-  group.add(signFace);
-
-  return group;
-}
-
-function makeNuclearPlant() {
-  const group = new THREE.Group();
-  const concreteMat = new THREE.MeshStandardMaterial({ color: 0xa6a6a4, roughness: 0.92 });
-  const concreteDark = new THREE.MeshStandardMaterial({ color: 0x6a6a68, roughness: 0.95 });
-  const reactorMat  = new THREE.MeshStandardMaterial({ color: 0xc8c8d0, roughness: 0.4, metalness: 0.55 });
-  const containmentMat = new THREE.MeshStandardMaterial({ color: 0xb6b6b0, roughness: 0.7 });
-  const hazardMat   = new THREE.MeshStandardMaterial({ color: 0xffd11a, emissive: 0xff7700, emissiveIntensity: 0.7, roughness: 0.55 });
-  const hazardBlack = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.9 });
-  const trefoilMat  = new THREE.MeshStandardMaterial({ color: 0xffd11a, emissive: 0xffaa00, emissiveIntensity: 1.6 });
-  const reactorGlow = new THREE.MeshStandardMaterial({ color: 0x66ff99, emissive: 0x33ee88, emissiveIntensity: 1.8 });
-  const blueWindow  = new THREE.MeshStandardMaterial({ color: 0x335577, emissive: 0x66bbff, emissiveIntensity: 0.9 });
-
-  // Larger concrete pad
-  const pad = new THREE.Mesh(new THREE.PlaneGeometry(140, 120), concreteDark);
-  pad.rotation.x = -Math.PI / 2; pad.position.y = 0.12;
-  pad.receiveShadow = true;
-  group.add(pad);
-  // Ground hazard stripes (yellow + black diagonal at the entry)
-  for (let i = 0; i < 8; i++) {
-    const stripe = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.6, 8),
-      i % 2 === 0 ? hazardMat : hazardBlack
-    );
-    stripe.rotation.x = -Math.PI / 2;
-    stripe.position.set(-50 + i * 3, 0.16, 50);
-    group.add(stripe);
-  }
-
-  // ----------- Cooling towers (taller, more pinched waist) -----------
-  function makeCoolingTower(x, z, height = 88) {
-    const points = [];
-    const segs = 22;
-    const r0 = 14;       // base radius
-    const rWaist = 9;    // pinched waist radius
-    const rTop = 11;     // flared top radius
-    const waistT = 0.62; // proportional height of the waist
-    for (let i = 0; i <= segs; i++) {
-      const t = i / segs;
-      let r;
-      if (t < waistT) {
-        const k = t / waistT;
-        r = r0 * (1 - k) + rWaist * k;
-      } else {
-        const k = (t - waistT) / (1 - waistT);
-        r = rWaist * (1 - k) + rTop * k;
-      }
-      points.push(new THREE.Vector2(r, t * height));
-    }
-    const lathe = new THREE.Mesh(new THREE.LatheGeometry(points, 28), concreteMat);
-    lathe.position.set(x, 0, z);
-    group.add(lathe);
-    // Yellow hazard band near the base
-    const band = new THREE.Mesh(new THREE.CylinderGeometry(14.1, 14.1, 1.4, 28, 1, true), hazardMat);
-    band.position.set(x, 4, z);
-    group.add(band);
-    // Inner shadow ring at top
-    const innerRing = new THREE.Mesh(new THREE.CylinderGeometry(rTop * 0.95, rTop * 0.95, 0.4, 24), hazardBlack);
-    innerRing.position.set(x, height + 0.2, z);
-    group.add(innerRing);
-    // Steam plume: stacked white spheres rising tall + wide
-    const steamMat = new THREE.MeshStandardMaterial({
-      color: 0xfafafa, transparent: true, opacity: 0.7, depthWrite: false,
-      emissive: 0xddeeff, emissiveIntensity: 0.15,
-    });
-    for (let i = 0; i < 8; i++) {
-      const r = 6 + i * 1.8 + Math.random() * 2;
-      const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8), steamMat);
-      puff.position.set(
-        x + (Math.random() - 0.5) * (8 + i * 2),
-        height + 3 + i * 4.5,
-        z + (Math.random() - 0.5) * (8 + i * 2),
-      );
-      puff.scale.y = 0.65 + Math.random() * 0.3;
-      group.add(puff);
-    }
-    // Hot vent at the lip
-    const vent = new THREE.Mesh(
-      new THREE.TorusGeometry(rTop * 0.85, 0.4, 8, 24),
-      new THREE.MeshStandardMaterial({ color: 0x442200, emissive: 0xff5522, emissiveIntensity: 1.2 })
-    );
-    vent.rotation.x = Math.PI / 2;
-    vent.position.set(x, height + 0.6, z);
-    group.add(vent);
-  }
-  makeCoolingTower(-32,  6, 92);
-  makeCoolingTower( 32,  6, 88);
-
-  // ----------- Containment building (big rectangular hall around / behind dome) -----------
-  const hall = new THREE.Mesh(new THREE.BoxGeometry(50, 14, 26), containmentMat);
-  hall.position.set(0, 7, -36);
-  group.add(hall);
-  // Big yellow stripe along the hall front
-  const hallStripe = new THREE.Mesh(new THREE.BoxGeometry(50.2, 1.4, 26.2), hazardMat);
-  hallStripe.position.set(0, 12.8, -36);
-  group.add(hallStripe);
-  // Window strip on the hall (lit from within)
-  const hallWin = new THREE.Mesh(new THREE.BoxGeometry(50.05, 1.6, 26.05), blueWindow);
-  hallWin.position.set(0, 8.5, -36);
-  group.add(hallWin);
-  // Roof vents on the hall
-  for (let i = 0; i < 4; i++) {
-    const v = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 2.2, 10), concreteDark);
-    v.position.set(-18 + i * 12, 15.2, -36);
-    group.add(v);
-    const cap = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.0, 0.4, 10), hazardBlack);
-    cap.position.set(-18 + i * 12, 16.4, -36);
-    group.add(cap);
-  }
-
-  // ----------- Reactor dome -----------
-  const domeR = 14;
-  const domeBase = new THREE.Mesh(new THREE.CylinderGeometry(domeR, domeR, 12, 24), concreteMat);
-  domeBase.position.set(0, 6, -10);
-  group.add(domeBase);
-  // Yellow + black hazard ring at dome-base ground level
-  for (let i = 0; i < 24; i++) {
-    const seg = new THREE.Mesh(
-      new THREE.BoxGeometry(2.4, 1.0, 0.6),
-      i % 2 === 0 ? hazardMat : hazardBlack
-    );
-    const a = (i / 24) * Math.PI * 2;
-    seg.position.set(Math.cos(a) * domeR * 1.05, 0.6, -10 + Math.sin(a) * domeR * 1.05);
-    seg.rotation.y = a + Math.PI / 2;
-    group.add(seg);
-  }
-  // Dome itself
-  const dome = new THREE.Mesh(
-    new THREE.SphereGeometry(domeR, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2),
-    reactorMat
-  );
-  dome.position.set(0, 12, -10);
-  group.add(dome);
-  // Concrete ring at dome equator
-  const equator = new THREE.Mesh(new THREE.TorusGeometry(domeR + 0.2, 0.6, 6, 28), concreteDark);
-  equator.rotation.x = Math.PI / 2;
-  equator.position.set(0, 12, -10);
-  group.add(equator);
-  // Glowing reactor windows around the base of the dome (4 sides)
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2;
-    const win = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.6, 0.4), reactorGlow);
-    win.position.set(Math.cos(a) * (domeR + 0.05), 8, -10 + Math.sin(a) * (domeR + 0.05));
-    win.rotation.y = a + Math.PI / 2;
-    group.add(win);
-  }
-  // Antenna / lightning rod on top
-  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.32, 4, 6), hazardBlack);
-  rod.position.set(0, 12 + domeR + 1.6, -10);
-  group.add(rod);
-  const beacon = new THREE.Mesh(
-    new THREE.SphereGeometry(0.5, 8, 8),
-    new THREE.MeshStandardMaterial({ color: 0xff3344, emissive: 0xff3344, emissiveIntensity: 2.4 })
-  );
-  beacon.position.set(0, 12 + domeR + 3.6, -10);
-  group.add(beacon);
-
-  // ----------- Radioactive trefoil signs (yellow, glowing) -----------
-  function makeTrefoil(cx, cy, cz, ry = 0) {
-    const t = new THREE.Group();
-    // Yellow circular plate
-    const plate = new THREE.Mesh(new THREE.CircleGeometry(2.2, 18), hazardMat);
-    t.add(plate);
-    // Three black trefoil "blades" (thin pie wedges)
-    for (let i = 0; i < 3; i++) {
-      const blade = new THREE.Mesh(
-        new THREE.CircleGeometry(1.6, 12, -Math.PI / 6, Math.PI / 3),
-        trefoilMat
-      );
-      blade.rotation.z = (i / 3) * Math.PI * 2;
-      blade.position.z = 0.05;
-      t.add(blade);
-    }
-    // Center black disc
-    const center = new THREE.Mesh(new THREE.CircleGeometry(0.55, 14), hazardBlack);
-    center.position.z = 0.06;
-    t.add(center);
-    t.position.set(cx, cy, cz);
-    t.rotation.y = ry;
-    return t;
-  }
-  // Trefoil on the dome face (visible from the south approach)
-  group.add(makeTrefoil(0, 12, 4.05, 0));
-  // Trefoils on the containment hall ends
-  group.add(makeTrefoil(-25.2, 8, -36, -Math.PI / 2));
-  group.add(makeTrefoil( 25.2, 8, -36,  Math.PI / 2));
-
-  // ----------- Pipework -----------
-  const pipeMat = new THREE.MeshStandardMaterial({ color: 0x7a7a7a, roughness: 0.4, metalness: 0.65 });
-  // Cooling-tower outflow trunk (large diameter pipes from each tower into hall)
-  for (const cx of [-32, 32]) {
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 28, 12), pipeMat);
-    trunk.position.set(cx * 0.5, 6, -22);
-    trunk.rotation.x = Math.PI / 2;
-    trunk.rotation.y = Math.atan2(cx * 0.5 - cx, -22 - 6);
-    group.add(trunk);
-  }
-  // Catwalk pipework along the back
-  for (let i = 0; i < 5; i++) {
-    const sup = new THREE.Mesh(new THREE.BoxGeometry(0.4, 7, 0.4), concreteDark);
-    sup.position.set(-30 + i * 15, 3.5, -52);
-    group.add(sup);
-    if (i < 4) {
-      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 15, 8), pipeMat);
-      pipe.position.set(-30 + i * 15 + 7.5, 7, -52);
-      pipe.rotation.z = Math.PI / 2;
-      group.add(pipe);
-    }
-  }
-
-  // ----------- Perimeter fence (chain-link feel via vertical posts + crossbars) -----------
-  const fenceMat = new THREE.MeshStandardMaterial({ color: 0x3a3a3a, roughness: 0.95 });
-  for (const [px, pz, w, d] of [
-    [0,  56, 130, 0.18],
-    [0, -56, 130, 0.18],
-    [ 64, 0, 0.18, 116],
-    [-64, 0, 0.18, 116],
-  ]) {
-    const f = new THREE.Mesh(new THREE.BoxGeometry(w, 2.4, d), fenceMat);
-    f.position.set(px, 1.2, pz);
-    group.add(f);
-  }
-  // Fence posts every 8u along the front edge
-  for (let i = -8; i <= 8; i++) {
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.25, 3.0, 0.25), fenceMat);
-    post.position.set(i * 8, 1.5, 56);
-    group.add(post);
-  }
-
-  // ----------- "NUCLEAR" sign on the front fence -----------
-  const signMat = new THREE.MeshStandardMaterial({
-    color: 0xffd11a, emissive: 0xffaa22, emissiveIntensity: 0.9,
-  });
-  const signFrame = new THREE.Mesh(new THREE.BoxGeometry(28, 5, 0.6), hazardBlack);
-  signFrame.position.set(0, 6, 56.1);
-  group.add(signFrame);
-  const signFace = new THREE.Mesh(new THREE.BoxGeometry(26, 3.4, 0.3), signMat);
-  signFace.position.set(0, 6, 56.4);
-  group.add(signFace);
-  // Trefoil on the sign
-  group.add(makeTrefoil(-10, 6, 56.6, 0));
-
-  group.matrixAutoUpdate = false; group.updateMatrix();
-  return group;
-}
-
-// River: animated water plane spanning E-W across the city, with PBR
-// shoreline strips and a subtle animated surface.
-function makeRiver(cityRadius, riverZ, riverWidth) {
-  const group = new THREE.Group();
-
-  // Water surface — reflective, semi-transparent, animated
-  const waterMat = new THREE.MeshStandardMaterial({
-    color: 0x1a5276,
-    roughness: 0.08,
-    metalness: 0.7,
-    emissive: 0x0a2e42,
-    emissiveIntensity: 0.25,
-    transparent: true,
-    opacity: 0.85,
-  });
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(cityRadius * 2 + 80, riverWidth), waterMat);
-  water.rotation.x = -Math.PI / 2;
-  water.position.set(0, 0.20, riverZ);
-  water.receiveShadow = true;
-  group.add(water);
-
-  // Riverbed (darker, visible through transparent water)
-  const riverbedMat = new THREE.MeshStandardMaterial({
-    color: 0x1a3040, roughness: 0.95, metalness: 0.0,
-  });
-  const riverbed = new THREE.Mesh(new THREE.PlaneGeometry(cityRadius * 2 + 80, riverWidth - 2), riverbedMat);
-  riverbed.rotation.x = -Math.PI / 2;
-  riverbed.position.set(0, -0.05, riverZ);
-  group.add(riverbed);
-
-  // Stone embankment walls (raised edges along the river)
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0x555555, roughness: 0.9 });
-  for (const sz of [-1, 1]) {
-    // Vertical wall face
-    const wall = new THREE.Mesh(new THREE.BoxGeometry(cityRadius * 2 + 80, 0.6, 0.8), wallMat);
-    wall.position.set(0, 0.1, riverZ + sz * (riverWidth / 2 + 0.4));
-    group.add(wall);
-    // Top cap (walkable ledge)
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(cityRadius * 2 + 80, 0.15, 1.4), wallMat);
-    cap.position.set(0, 0.42, riverZ + sz * (riverWidth / 2 + 0.4));
-    group.add(cap);
-  }
-
-  // Animate water surface: gentle wave motion via position oscillation
-  group._waterMesh = water;
-  group._waterTime = 0;
-
-  group.matrixAutoUpdate = false; group.updateMatrix();
-  return group;
-}
-
-// Bridge crossing the river at a given x. Matches road width with sidewalks,
-// concrete deck, steel railings, and support pylons.
-function makeBridge(x, riverZ, riverWidth) {
-  const g = new THREE.Group();
-  const deckMat = new THREE.MeshStandardMaterial({ color: 0x555555, roughness: 0.8, metalness: 0.05 });
-  const railMat = new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.5, metalness: 0.6 });
-  const pylonMat = new THREE.MeshStandardMaterial({ color: 0x666666, roughness: 0.85 });
-  const sidewalkMat = new THREE.MeshStandardMaterial({ color: 0x888888, roughness: 0.9 });
-
-  const deckLen = riverWidth + 8;
-  const deckW = 8 + 3 * 2; // road width + sidewalks on both sides
-  // Main deck
-  const deck = new THREE.Mesh(new THREE.BoxGeometry(deckW, 0.5, deckLen), deckMat);
-  deck.position.set(x, 0.55, riverZ);
-  deck.castShadow = true; deck.receiveShadow = true;
-  g.add(deck);
-  // Road surface on top of deck (asphalt strip)
-  const roadSurface = new THREE.Mesh(
-    new THREE.PlaneGeometry(8, deckLen - 0.5),
-    new THREE.MeshStandardMaterial({ color: 0x444444, roughness: 0.85 })
-  );
-  roadSurface.rotation.x = -Math.PI / 2;
-  roadSurface.position.set(x, 0.82, riverZ);
-  g.add(roadSurface);
-  // Sidewalk strips on both sides of the bridge
-  for (const sx of [-1, 1]) {
-    const sw = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.15, deckLen), sidewalkMat);
-    sw.position.set(x + sx * (8 / 2 + 1.4), 0.88, riverZ);
-    sw.receiveShadow = true;
-    g.add(sw);
-  }
-  // Dashed yellow centre line on the bridge
-  const bridgeLineMat = new THREE.MeshStandardMaterial({ color: 0xffd14a, emissive: 0xffd14a, emissiveIntensity: 0.4 });
-  for (let d = -deckLen / 2 + 1; d < deckLen / 2; d += 10) {
-    const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.25, 5), bridgeLineMat);
-    dash.rotation.x = -Math.PI / 2;
-    dash.position.set(x, 0.83, riverZ + d + 2.5);
-    g.add(dash);
-  }
-  // Railings on both sides (steel look)
-  for (const sx of [-1, 1]) {
-    // Top rail
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, deckLen), railMat);
-    rail.position.set(x + sx * (deckW / 2 - 0.15), 1.7, riverZ);
-    g.add(rail);
-    // Mid rail
-    const midRail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, deckLen), railMat);
-    midRail.position.set(x + sx * (deckW / 2 - 0.15), 1.3, riverZ);
-    g.add(midRail);
-    // Rail posts every 3u
-    const posts = Math.floor(deckLen / 3);
-    for (let p = 0; p <= posts; p++) {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.0, 0.12), railMat);
-      post.position.set(x + sx * (deckW / 2 - 0.15), 1.3, riverZ - deckLen / 2 + p * 3);
-      g.add(post);
-    }
-  }
-  // Support pylons under the deck (concrete pillars)
-  for (const sz of [-0.3, 0.3]) {
-    const pylon = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.0, 1.2), pylonMat);
-    pylon.position.set(x, 0.0, riverZ + sz * deckLen);
-    pylon.castShadow = true;
-    g.add(pylon);
-  }
-  // Center support pylon
-  const centerPylon = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.0, 1.2, 8), pylonMat);
-  centerPylon.position.set(x, -0.1, riverZ);
-  centerPylon.castShadow = true;
-  g.add(centerPylon);
-
-  g.matrixAutoUpdate = false; g.updateMatrix();
-  return g;
-}
-
 // ---------- Real Tokyo landmark mesh helpers ----------
-
-// Tokyo Skytree: triangular base widening then transitioning to a slim
-// circular shaft with two observation pods and a long antenna mast.
-function makeSkytreeMesh(height = 130) {
-  const g = new THREE.Group();
-  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xeeeeee, roughness: 0.5, metalness: 0.3 });
-  const blueMat  = new THREE.MeshStandardMaterial({ color: 0xb6cad4, roughness: 0.45, metalness: 0.5, emissive: 0x4488aa, emissiveIntensity: 0.18 });
-  const darkMat  = new THREE.MeshStandardMaterial({ color: 0x222222 });
-  const beaconMat = new THREE.MeshStandardMaterial({ color: 0xff3344, emissive: 0xff3344, emissiveIntensity: 2.4 });
-
-  // Tapered triangular base (3-sided cylinder) -> circular waist
-  const baseSeg = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 11, height * 0.55, 3), whiteMat);
-  baseSeg.position.y = height * 0.275;
-  baseSeg.rotation.y = Math.PI / 6;
-  g.add(baseSeg);
-  // Cross bracing rings on the base
-  for (let i = 1; i < 5; i++) {
-    const t = i / 5;
-    const r = 11 - (11 - 7.5) * t;
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 1.05, 0.18, 5, 14), darkMat);
-    ring.rotation.x = Math.PI / 2;
-    ring.position.y = t * height * 0.55;
-    g.add(ring);
-  }
-  // Mid shaft (circular)
-  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 7.5, height * 0.2, 18), whiteMat);
-  shaft.position.y = height * 0.55 + height * 0.1;
-  g.add(shaft);
-  // Lower observation pod
-  const pod1 = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 5, 18), blueMat);
-  pod1.position.y = height * 0.65;
-  g.add(pod1);
-  // Upper shaft (slimmer)
-  const shaft2 = new THREE.Mesh(new THREE.CylinderGeometry(2.8, 4.5, height * 0.18, 14), whiteMat);
-  shaft2.position.y = height * 0.78;
-  g.add(shaft2);
-  // Upper observation pod
-  const pod2 = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.5, 3.5, 14), blueMat);
-  pod2.position.y = height * 0.86;
-  g.add(pod2);
-  // Antenna mast
-  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 1.6, height * 0.18, 8), darkMat);
-  mast.position.y = height * 0.96;
-  g.add(mast);
-  // Beacon
-  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.7, 10, 10), beaconMat);
-  beacon.position.y = height * 1.05;
-  g.add(beacon);
-  return g;
-}
-
-// Mode Gakuen Cocoon Tower: bullet/cocoon-shaped tower with a diagonal
-// lattice criss-cross pattern over a white inner skin.
-function makeCocoonTowerMesh(height = 80) {
-  const g = new THREE.Group();
-  const skinMat = new THREE.MeshStandardMaterial({ color: 0xeae6dc, roughness: 0.55 });
-  const meshMat = new THREE.MeshStandardMaterial({ color: 0x444c55, roughness: 0.4, metalness: 0.6 });
-  // Cocoon profile via lathe
-  const pts = [];
-  const segs = 18;
-  for (let i = 0; i <= segs; i++) {
-    const t = i / segs;
-    const r = 7 * Math.sin(t * Math.PI) ** 0.6 + 0.5;
-    pts.push(new THREE.Vector2(Math.max(0.5, r), t * height));
-  }
-  const inner = new THREE.Mesh(new THREE.LatheGeometry(pts, 22), skinMat);
-  g.add(inner);
-  // Diagonal lattice via two helical torus-like rings
-  for (let i = 0; i < 16; i++) {
-    const a = (i / 16) * Math.PI * 2;
-    const strut = new THREE.Mesh(
-      new THREE.BoxGeometry(0.18, height * 1.04, 0.18),
-      meshMat
-    );
-    strut.position.set(Math.cos(a) * 6.5, height / 2, Math.sin(a) * 6.5);
-    strut.rotation.y = a;
-    strut.rotation.z = 0.3;
-    g.add(strut);
-  }
-  // Horizontal bands every 12u
-  for (let i = 1; i < 6; i++) {
-    const y = (i / 6) * height;
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(7 * Math.sin((i / 6) * Math.PI) ** 0.6 + 0.5, 0.22, 6, 22), meshMat);
-    ring.rotation.x = Math.PI / 2;
-    ring.position.y = y;
-    g.add(ring);
-  }
-  return g;
-}
-
-// Asahi Group HQ: black "beer mug" tower with a white "foam" head and the
-// adjacent gold "Asahi Flame" sculpture on a low pedestal.
-function makeAsahiMesh() {
-  const g = new THREE.Group();
-  const mugMat   = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.4, metalness: 0.4 });
-  const foamMat  = new THREE.MeshStandardMaterial({ color: 0xf3eee2, roughness: 0.7 });
-  const goldMat  = new THREE.MeshStandardMaterial({ color: 0xc99227, roughness: 0.35, metalness: 0.85, emissive: 0x553300, emissiveIntensity: 0.35 });
-  const concreteMat = new THREE.MeshStandardMaterial({ color: 0x6a6a68, roughness: 0.95 });
-
-  // Concrete base shared between both
-  const pad = new THREE.Mesh(new THREE.BoxGeometry(38, 0.5, 24), concreteMat);
-  pad.position.set(0, 0.25, 0);
-  g.add(pad);
-
-  // Beer-mug tower
-  const mug = new THREE.Mesh(new THREE.CylinderGeometry(7, 7.4, 36, 20), mugMat);
-  mug.position.set(-9, 18, 0);
-  g.add(mug);
-  // Window strip emissive
-  const winMat = new THREE.MeshStandardMaterial({ color: 0x113344, emissive: 0xffeeaa, emissiveIntensity: 0.5 });
-  for (let i = 0; i < 6; i++) {
-    const ring = new THREE.Mesh(new THREE.CylinderGeometry(7.05, 7.45, 1.4, 20, 1, true), winMat);
-    ring.position.set(-9, 4 + i * 6, 0);
-    g.add(ring);
-  }
-  // Beer foam head (white scalloped top)
-  const foamMain = new THREE.Mesh(
-    new THREE.SphereGeometry(7.3, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2),
-    foamMat
-  );
-  foamMain.position.set(-9, 36, 0);
-  g.add(foamMain);
-  // Foam drip on side
-  const drip = new THREE.Mesh(new THREE.SphereGeometry(2.4, 10, 8), foamMat);
-  drip.position.set(-15, 34, 0);
-  drip.scale.set(1, 1.3, 1);
-  g.add(drip);
-
-  // Gold flame sculpture (curved horizontal flame)
-  const flame = new THREE.Mesh(
-    new THREE.ConeGeometry(3.5, 14, 12),
-    goldMat
-  );
-  flame.position.set(11, 10, 0);
-  flame.rotation.z = -Math.PI / 2.5;
-  g.add(flame);
-  // Flame tip elongation
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(1.4, 10, 10), goldMat);
-  tip.position.set(18, 12, 0);
-  tip.rotation.z = -Math.PI / 2;
-  g.add(tip);
-  // Black flame pedestal
-  const ped = new THREE.Mesh(new THREE.BoxGeometry(8, 4, 6), mugMat);
-  ped.position.set(11, 2.5, 0);
-  g.add(ped);
-  return g;
-}
-
-// NTT DOCOMO Yoyogi: tall stepped tower with a clock-tower mast at top.
-function makeNTTDocomoMesh(height = 78) {
-  const g = new THREE.Group();
-  const tanMat   = new THREE.MeshStandardMaterial({ color: 0xa5957a, roughness: 0.7 });
-  const darkMat  = new THREE.MeshStandardMaterial({ color: 0x444444, roughness: 0.6 });
-  const winMat   = new THREE.MeshStandardMaterial({ color: 0x223355, emissive: 0xffeeaa, emissiveIntensity: 0.6 });
-
-  // Stepped main shaft (3 setbacks)
-  const w0 = 12, d0 = 12;
-  for (let i = 0; i < 4; i++) {
-    const t = i / 4;
-    const w = w0 - i * 1.4;
-    const d = d0 - i * 1.4;
-    const segH = height * 0.18;
-    const seg = new THREE.Mesh(new THREE.BoxGeometry(w, segH, d), tanMat);
-    seg.position.y = i * segH + segH / 2;
-    g.add(seg);
-    // Window band per segment
-    const win = new THREE.Mesh(new THREE.BoxGeometry(w * 0.95, segH * 0.7, d * 0.95), winMat);
-    win.position.y = seg.position.y;
-    g.add(win);
-  }
-  // Setback collar
-  const collar = new THREE.Mesh(new THREE.BoxGeometry(8, 2, 8), darkMat);
-  collar.position.y = height * 0.74;
-  g.add(collar);
-  // Clock-tower mast (rectangular shaft)
-  const mast = new THREE.Mesh(new THREE.BoxGeometry(4.5, height * 0.18, 4.5), tanMat);
-  mast.position.y = height * 0.84;
-  g.add(mast);
-  // Clock face on each side
-  const clockFace = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffeecc, emissiveIntensity: 0.6 });
-  const clockHands = new THREE.MeshStandardMaterial({ color: 0x000000 });
-  for (const [rotY, x, z] of [[0, 0, 2.31], [Math.PI, 0, -2.31], [Math.PI/2, 2.31, 0], [-Math.PI/2, -2.31, 0]]) {
-    const face = new THREE.Mesh(new THREE.CircleGeometry(1.6, 16), clockFace);
-    face.rotation.y = rotY;
-    face.position.set(x, height * 0.84, z);
-    g.add(face);
-    const hand1 = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.2, 0.05), clockHands);
-    hand1.rotation.y = rotY;
-    hand1.position.set(x + 0.001, height * 0.84, z + 0.001);
-    g.add(hand1);
-  }
-  // Spire
-  const spire = new THREE.Mesh(new THREE.ConeGeometry(0.6, height * 0.12, 6), darkMat);
-  spire.position.y = height * 0.99;
-  g.add(spire);
-  return g;
-}
-
-// Kabukiza Theatre: traditional Japanese building with sweeping curved gable
-// roof tiers and red trim. Wide and low.
-function makeKabukizaMesh() {
-  const g = new THREE.Group();
-  const wallMat   = new THREE.MeshStandardMaterial({ color: 0xeeeae0, roughness: 0.7 });
-  const roofMat   = new THREE.MeshStandardMaterial({ color: 0x222a30, roughness: 0.55, metalness: 0.3 });
-  const accentMat = new THREE.MeshStandardMaterial({ color: 0xa61f24, roughness: 0.55, emissive: 0x440a0a, emissiveIntensity: 0.2 });
-
-  // Main wide hall
-  const hall = new THREE.Mesh(new THREE.BoxGeometry(34, 12, 18), wallMat);
-  hall.position.y = 6;
-  g.add(hall);
-  // Red plinth
-  const plinth = new THREE.Mesh(new THREE.BoxGeometry(34.6, 1.2, 18.6), accentMat);
-  plinth.position.y = 0.6;
-  g.add(plinth);
-  // First curved roof (gable across the long axis) -- approximated with a wide flat triangle prism
-  function gable(yBase, w, d, h, depthOffset) {
-    const r = new THREE.Mesh(new THREE.ConeGeometry(w * 0.62, h, 4), roofMat);
-    r.rotation.y = Math.PI / 4;
-    r.scale.set(1, 1, d / w);
-    r.position.set(0, yBase + h / 2, depthOffset || 0);
-    return r;
-  }
-  g.add(gable(12, 36, 22, 6));
-  // Upper smaller roof tier (the central ornamental one)
-  g.add(gable(15, 22, 14, 4.5));
-  // Roof ridge ornaments (shachihoko-like fish)
-  const ornMat = new THREE.MeshStandardMaterial({ color: 0xddc066, roughness: 0.4, metalness: 0.6 });
-  for (const sx of [-1, 1]) {
-    const orn = new THREE.Mesh(new THREE.ConeGeometry(0.7, 2.5, 4), ornMat);
-    orn.position.set(sx * 9, 17, 0);
-    orn.rotation.x = -0.3;
-    g.add(orn);
-  }
-  // Front entry awning / red lanterns
-  const awning = new THREE.Mesh(new THREE.BoxGeometry(20, 0.8, 4), roofMat);
-  awning.position.set(0, 7, 11);
-  g.add(awning);
-  const lanternMat = new THREE.MeshStandardMaterial({ color: 0xa61f24, emissive: 0xff4422, emissiveIntensity: 0.7 });
-  for (let i = 0; i < 5; i++) {
-    const lan = new THREE.Mesh(new THREE.SphereGeometry(0.7, 10, 10), lanternMat);
-    lan.position.set(-8 + i * 4, 5, 11.5);
-    lan.scale.set(1, 1.3, 1);
-    g.add(lan);
-  }
-  return g;
-}
-
-// Azabudai Hills Mori JP Tower: tall sleek dark-glass slab. Just very tall.
-function makeMoriJPMesh(height = 110) {
-  const g = new THREE.Group();
-  const glassMat = new THREE.MeshStandardMaterial({
-    color: 0x2a3540, roughness: 0.18, metalness: 0.85, emissive: 0x1a2530, emissiveIntensity: 0.25,
-  });
-  const accentMat = new THREE.MeshStandardMaterial({ color: 0x445566, roughness: 0.4, metalness: 0.7 });
-  // Subtle tapered profile
-  const lower = new THREE.Mesh(new THREE.BoxGeometry(13, height * 0.55, 13), glassMat);
-  lower.position.y = height * 0.275;
-  g.add(lower);
-  const upper = new THREE.Mesh(new THREE.BoxGeometry(11, height * 0.45, 11), glassMat);
-  upper.position.y = height * 0.55 + height * 0.225;
-  g.add(upper);
-  // Crown
-  const crown = new THREE.Mesh(new THREE.BoxGeometry(8, 4, 8), accentMat);
-  crown.position.y = height + 2;
-  g.add(crown);
-  // Window strips (horizontal bands, very subtle emissive)
-  const winMat = new THREE.MeshStandardMaterial({ color: 0x66aacc, emissive: 0x4488bb, emissiveIntensity: 0.4, roughness: 0.3, metalness: 0.6 });
-  const bandCount = Math.floor(height / 3.5);
-  for (let i = 0; i < bandCount; i++) {
-    const y = i * 3.5 + 1.5;
-    const w = y < height * 0.55 ? 13.05 : 11.05;
-    const band = new THREE.Mesh(new THREE.BoxGeometry(w, 0.5, w), winMat);
-    band.position.y = y;
-    g.add(band);
-  }
-  return g;
-}
-
-// Shibuya Scramble Square: blocky modern skyscraper with a notched crown
-// (Shibuya Sky observation deck) and a slight cantilever at the top.
-function makeShibuyaScrambleMesh(height = 70) {
-  const g = new THREE.Group();
-  const facadeMat = new THREE.MeshStandardMaterial({ color: 0x6a7480, roughness: 0.4, metalness: 0.55 });
-  const glassMat  = new THREE.MeshStandardMaterial({ color: 0x4488aa, emissive: 0x336688, emissiveIntensity: 0.35, roughness: 0.2, metalness: 0.7 });
-  const darkMat   = new THREE.MeshStandardMaterial({ color: 0x222222 });
-  // Main blocky tower
-  const main = new THREE.Mesh(new THREE.BoxGeometry(20, height * 0.85, 20), facadeMat);
-  main.position.y = height * 0.425;
-  g.add(main);
-  // Window grids (3 visible faces with slight emissive)
-  const win = new THREE.Mesh(new THREE.BoxGeometry(20.05, height * 0.85, 20.05), glassMat);
-  win.position.y = main.position.y;
-  win.scale.set(1, 0.98, 1);
-  g.add(win);
-  // Cantilevered observation deck (notched corner overhanging)
-  const deck = new THREE.Mesh(new THREE.BoxGeometry(24, 4, 24), facadeMat);
-  deck.position.y = height * 0.88;
-  g.add(deck);
-  // Open-air notch (simulated by a darker inset on top)
-  const notch = new THREE.Mesh(new THREE.BoxGeometry(16, 1.4, 16), darkMat);
-  notch.position.y = height * 0.92;
-  g.add(notch);
-  // Crown spire
-  const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.5, height * 0.08, 6), darkMat);
-  spire.position.y = height * 0.96;
-  g.add(spire);
-  return g;
-}
-
-// Imperial Palace: walled compound with a main pagoda-roofed building, two
-// flanking pavilions, garden ground, and trees inside the walls.
-function makeImperialPalaceMesh(size = 60) {
-  const group = new THREE.Group();
-  const wallMat   = new THREE.MeshStandardMaterial({ color: 0xa49888, roughness: 0.85 });
-  const palaceMat = new THREE.MeshStandardMaterial({ color: 0xeae3d2, roughness: 0.65 });
-  const roofMat   = new THREE.MeshStandardMaterial({ color: 0x223844, roughness: 0.5, metalness: 0.35 });
-  const accentMat = new THREE.MeshStandardMaterial({ color: 0xa12b2b, roughness: 0.6 });
-  const grassMat  = new THREE.MeshStandardMaterial({ color: 0x346a2a, roughness: 0.95 });
-  const stoneMat  = new THREE.MeshStandardMaterial({ color: 0x666666, roughness: 0.95 });
-
-  // Garden ground inside the walls
-  const garden = new THREE.Mesh(new THREE.PlaneGeometry(size - 2, size - 2), grassMat);
-  garden.rotation.x = -Math.PI / 2; garden.position.y = 0.12;
-  garden.receiveShadow = true;
-  group.add(garden);
-
-  // Stone pathway from "south gate" to main palace
-  const path = new THREE.Mesh(new THREE.PlaneGeometry(3, size * 0.45), stoneMat);
-  path.rotation.x = -Math.PI / 2;
-  path.position.set(0, 0.16, size * 0.25);
-  group.add(path);
-
-  // Outer wall (4 sides), short
-  const wallH = 4;
-  const wallT = 1.2;
-  for (const [px, pz, w, d] of [
-    [0,  size / 2, size, wallT],
-    [0, -size / 2, size, wallT],
-    [ size / 2, 0, wallT, size],
-    [-size / 2, 0, wallT, size],
-  ]) {
-    const wall = new THREE.Mesh(new THREE.BoxGeometry(w, wallH, d), wallMat);
-    wall.position.set(px, wallH / 2, pz);
-    group.add(wall);
-    // Tile cap (slightly wider, dark)
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(w * 1.02, 0.5, d * 1.5), roofMat);
-    cap.position.set(px, wallH + 0.25, pz);
-    group.add(cap);
-  }
-
-  // Main palace building
-  const main = new THREE.Mesh(new THREE.BoxGeometry(28, 12, 18), palaceMat);
-  main.position.y = 6;
-  group.add(main);
-  // Red accent strip below the roof
-  const accent = new THREE.Mesh(new THREE.BoxGeometry(28.2, 1.0, 18.2), accentMat);
-  accent.position.y = 11.5;
-  group.add(accent);
-  // Pagoda-style sloped roof: a wide flat box + a 4-sided pyramid (cone with 4 segments)
-  const roofBase = new THREE.Mesh(new THREE.BoxGeometry(34, 1.2, 22), roofMat);
-  roofBase.position.y = 12.6;
-  group.add(roofBase);
-  const pyramid = new THREE.Mesh(new THREE.ConeGeometry(20, 7, 4), roofMat);
-  pyramid.position.y = 17;
-  pyramid.rotation.y = Math.PI / 4;
-  group.add(pyramid);
-  // Roof finial / ornament
-  const finial = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.4, 1.6, 6), accentMat);
-  finial.position.y = 21;
-  group.add(finial);
-
-  // Two flanking pavilions
-  for (const sx of [-1, 1]) {
-    const flank = new THREE.Mesh(new THREE.BoxGeometry(10, 6, 8), palaceMat);
-    flank.position.set(sx * 18, 3, -7);
-    group.add(flank);
-    const fRoof = new THREE.Mesh(new THREE.ConeGeometry(8, 4, 4), roofMat);
-    fRoof.position.set(sx * 18, 8, -7);
-    fRoof.rotation.y = Math.PI / 4;
-    group.add(fRoof);
-    const fAccent = new THREE.Mesh(new THREE.BoxGeometry(10.2, 0.6, 8.2), accentMat);
-    fAccent.position.set(sx * 18, 5.7, -7);
-    group.add(fAccent);
-  }
-
-  // South gate (small structure on the wall facing +Z)
-  const gate = new THREE.Mesh(new THREE.BoxGeometry(7, 5, 3), palaceMat);
-  gate.position.set(0, 2.5, size / 2 - 1);
-  group.add(gate);
-  const gateRoof = new THREE.Mesh(new THREE.ConeGeometry(6, 3, 4), roofMat);
-  gateRoof.position.set(0, 6.5, size / 2 - 1);
-  gateRoof.rotation.y = Math.PI / 4;
-  group.add(gateRoof);
-
-  // Trees scattered inside the walls (avoiding the path + buildings)
-  for (let i = 0; i < 14; i++) {
-    const tx = rand(-size / 2 + 4, size / 2 - 4);
-    const tz = rand(-size / 2 + 4, size / 2 - 4);
-    if (Math.abs(tx) < 16 && Math.abs(tz) < 12) continue; // skip palace + flanks zone
-    if (Math.abs(tx) < 2 && tz > 0) continue;             // skip path
-    group.add(makeTree(tx, tz, 0.9 + Math.random() * 0.4));
-  }
-
-  group.matrixAutoUpdate = false; group.updateMatrix();
-  return group;
-}
 
 // Flush any pending body-IM color/matrix changes once per frame.
 export function flushBodiesIM(im) {
@@ -1856,8 +702,10 @@ function buildGlobalBodies(scene, buildings) {
   im.receiveShadow = true;
   const dummy = new THREE.Object3D();
   const _skipMatrix = new THREE.Matrix4().makeScale(0.0001, 0.0001, 0.0001);
+  let shown = 0;
   for (let i = 0; i < buildings.length; i++) {
     const b = buildings[i];
+    if (!b._skipBodyIM) shown++;
     if (b._skipBodyIM) {
       // Landmark with its own custom mesh -- park its IM slot at zero scale
       // but still register the index so collapse() can address it.
@@ -1875,6 +723,10 @@ function buildGlobalBodies(scene, buildings) {
   }
   im.instanceMatrix.needsUpdate = true;
   if (im.instanceColor) im.instanceColor.needsUpdate = true;
+  // Every body parked (Chicago: all GLB): nothing to draw. It was still one
+  // draw of 12 x count triangles each frame, and an instance-colour upload on
+  // every frame a building took damage. Raycasts don't need it visible.
+  im.visible = shown > 0;
   scene.add(im);
   return im;
 }
@@ -1968,46 +820,7 @@ export function setBuildingLite(v) { LITE_MODE = !!v; }
 // Spatial grid keyed by 60u cells. Lets per-frame queries (collisions, AOE
 // damage, camera collision raycast) skip the 90% of buildings that aren't
 // nearby instead of iterating the whole list.
-export class BuildingGrid {
-  constructor(cellSize = 60) {
-    this.cellSize = cellSize;
-    this.cells = new Map();
-  }
-  _key(cx, cz) { return cx + ':' + cz; }
-  add(b) {
-    const cs = this.cellSize;
-    const k = this._key(Math.floor(b.x / cs), Math.floor(b.z / cs));
-    let arr = this.cells.get(k);
-    if (!arr) { arr = []; this.cells.set(k, arr); }
-    arr.push(b);
-    b._gridKey = k;
-    b._grid = this;
-  }
-  remove(b) {
-    if (!b._gridKey) return;
-    const arr = this.cells.get(b._gridKey);
-    if (arr) {
-      const i = arr.indexOf(b);
-      if (i >= 0) arr.splice(i, 1);
-    }
-    b._gridKey = null;
-  }
-  // Run cb against every building whose cell footprint overlaps the query AABB.
-  forEachNear(x, z, radius, cb) {
-    const cs = this.cellSize;
-    const minX = Math.floor((x - radius) / cs);
-    const maxX = Math.floor((x + radius) / cs);
-    const minZ = Math.floor((z - radius) / cs);
-    const maxZ = Math.floor((z + radius) / cs);
-    for (let cx = minX; cx <= maxX; cx++) {
-      for (let cz = minZ; cz <= maxZ; cz++) {
-        const arr = this.cells.get(this._key(cx, cz));
-        if (!arr) continue;
-        for (let i = 0; i < arr.length; i++) cb(arr[i]);
-      }
-    }
-  }
-}
+export { BuildingGrid };
 
 // Global window pipeline. Buildings push their window matrices here;
 // after all buildings exist, buildCity merges them into 2 InstancedMesh
@@ -2373,155 +1186,185 @@ export class Building {
         if (!seen.has(e.im)) { e.im.instanceMatrix.needsUpdate = true; seen.add(e.im); }
       }
     }
-    const pos = this.group.position.clone();
-    pos.y += this.h / 2;
-
-    // Big initial fireball + a couple of staggered smaller explosions
-    if (world) {
-      world.spawnExplosion(pos.clone(), 1.6 + Math.min(2.0, this.h / 30));
-      const w2 = world;
-      setTimeout(() => { if (w2.scene) w2.spawnExplosion(pos.clone().setY(this.h * 0.5).add(new THREE.Vector3(rand(-3,3), 0, rand(-3,3))), 1.0); }, 90);
-      setTimeout(() => { if (w2.scene) w2.spawnExplosion(this.group.position.clone().setY(this.h * 0.2), 1.2); }, 200);
-    }
-
-    // Lots of debris chunks for satisfying spray
-    const useGLBDebris = _debrisTemplates.length > 0;
-    // More, smaller pieces with the v2 kit (facade panels, rebar, beams, glass)
-    let chunks = 10 + Math.floor(Math.random() * 4) + Math.min(6, Math.floor(this.h / 15)) + (useGLBDebris ? 6 : 0);
-    // A frame's flying debris is capped (world.debrisRoom: the world keeps
-    // only that many anyway); a lone collapse still gets every chunk
-    const room = world && typeof world.debrisRoom === 'function' ? world.debrisRoom(chunks) : chunks;
-    if (Number.isFinite(room)) chunks = room;
-    for (let i = 0; i < chunks; i++) {
-      // Capped in world units so wide GLB footprints don't throw kaiju-sized chunks
-      const targetSize = useGLBDebris
-        ? THREE.MathUtils.clamp(Math.max(this.w, this.d) * rand(0.06, 0.16), 1.2, 5.5)
-        : Math.max(this.w, this.d) * rand(0.25, 0.65);
-      let m;
-      if (useGLBDebris) {
-        m = _cloneDebris(targetSize);
-      }
-      if (!m) {
-        // Fallback to procedural box if GLBs not loaded. The geom + material
-        // are unique to this mesh (not shared with a template), so flag them
-        // for disposal when the debris expires (see updateWorld in game.js).
-        const cw = this.w * rand(0.18, 0.55);
-        const ch = this.h * rand(0.08, 0.32);
-        const cd = this.d * rand(0.18, 0.55);
-        m = new THREE.Mesh(
-          new THREE.BoxGeometry(cw, ch, cd),
-          new THREE.MeshStandardMaterial({ color: this.body.material.color, roughness: 0.95 })
-        );
-        m.userData._ownedMat = true;
-      }
-      m.position.copy(this.group.position);
-      m.position.y = this.h * rand(0.2, 0.7);
-      m.position.x += rand(-this.w / 3, this.w / 3);
-      m.position.z += rand(-this.d / 3, this.d / 3);
-      m.rotation.set(rand(0, Math.PI), rand(0, Math.PI), rand(0, Math.PI));
-      m.userData.vel = new THREE.Vector3(rand(-12, 12), rand(10, 22), rand(-12, 12));
-      m.userData.angVel = new THREE.Vector3(rand(-5, 5), rand(-5, 5), rand(-5, 5));
-      m.userData.life = 6.5;
-      // Flying chunks are small and fast: skip the shadow pass (it doubled
-      // their draw calls in multi-collapse storms). Ground rubble below
-      // still casts.
-      m.traverse((o) => { if (o.isMesh) o.castShadow = false; });
-      world.scene.add(m);
-      world.debris.push(m);
-    }
-
-    // Ground rubble (stays permanently)
-    const rubbleCount = 3 + Math.floor(Math.random() * 2);
-    for (let i = 0; i < rubbleCount; i++) {
+    // Festival fabric and truss collapse into dust and sparks, not a row
+    // of petrol fireballs. Masonry keeps the larger explosive silhouette.
+    const festival = !!this.fest;
+    // Ground rubble (stays permanently): placed at once, so the lot is never bare
+    const useGLBDebris = !festival && _debrisTemplates.length > 0;
+    const rubbleCount = festival ? 2 : 3 + Math.floor(Math.random() * 2);
+    for (let i = 0; i < rubbleCount && world; i++) {
       const rubSize = THREE.MathUtils.clamp(Math.max(this.w, this.d) * rand(0.15, 0.3), 2.5, 8);
-      if (useGLBDebris && _placeRubbleInstanced(world.scene, rubSize,
+      if (useGLBDebris && _placeRubbleInstanced(world.scene, rubSize, this.debrisTint ?? null,
           this.group.position.x + rand(-this.w / 4, this.w / 4),
           rubSize * 0.15,
           this.group.position.z + rand(-this.d / 4, this.d / 4),
           rand(-0.2, 0.2), rand(0, Math.PI), rand(-0.2, 0.2))) {
         continue;
       }
-      // Fallback (no debris GLBs, e.g. mobile LOW): procedural box.
-      const rw = this.w * rand(0.3, 0.7);
-      const rd = this.d * rand(0.3, 0.7);
-      const rh = rand(1.2, 2.6);
-      const rub = new THREE.Mesh(
-        new THREE.BoxGeometry(rw, rh, rd),
-        new THREE.MeshStandardMaterial({ color: this.body.material.color, roughness: 1.0 })
-      );
-      rub.position.set(
+      // Fallback (no debris GLBs, e.g. mobile LOW; festival pieces): procedural box, instanced
+      const rw = festival ? rand(.3, 1.1) : this.w * rand(0.3, 0.7);
+      const rd = festival ? rand(.2, .7) : this.d * rand(0.3, 0.7);
+      const rh = festival ? rand(.06, .18) : rand(1.2, 2.6);
+      _placeBoxRubble(world.scene, this.debrisTint != null ? new THREE.Color(this.debrisTint) : _boxDebrisTint || this.body.material.color, rw, rh, rd,
         this.group.position.x + rand(-this.w / 4, this.w / 4),
-        rubSize * 0.15,
+        festival ? rh / 2 : rubSize * 0.15,
         this.group.position.z + rand(-this.d / 4, this.d / 4),
-      );
-      rub.rotation.set(rand(-0.2, 0.2), rand(0, Math.PI), rand(-0.2, 0.2));
-      // Permanent + low: receive shadows only (no shadow-pass draw).
-      rub.castShadow = false; rub.receiveShadow = true;
-      world.scene.add(rub);
+        rand(-0.2, 0.2), rand(0, Math.PI), rand(-0.2, 0.2));
     }
 
-    // Dust plume: many smoke puffs spreading from base
     if (world) {
-      const base = this.group.position.clone().setY(0);
-      for (let i = 0; i < 8; i++) {
-        const dust = base.clone().add(new THREE.Vector3(rand(-this.w * 0.6, this.w * 0.6), rand(0, 4), rand(-this.d * 0.6, this.d * 0.6)));
-        world.spawnSmoke(dust, 1.4 + Math.random() * 1.2);
-      }
-      // Ground dust ring
-      world.spawnShockwave(base, 0xaa8866, Math.max(this.w, this.d) * 1.4);
-      world.shake(0.9 + Math.min(0.7, this.h / 40), 0.7);
-      // Lingering smoke column visible from afar
-      world.spawnSmokeColumn?.(base, this.h);
+      world.shake(festival ? .16 : .9 + Math.min(.7, this.h / 40), festival ? .18 : .7);
+      // Fireballs, flying debris, the dust plume and ring, the burning column:
+      // queued, and built a few buildings per frame (_drainCollapseFx)
+      _queueCollapseFx(world, this);
+      world.onBuildingDestroyed?.(this);
     }
-
-    if (world) world.onBuildingDestroyed?.(this);
 
     // remove building from scene
     this.group.parent && this.group.parent.remove(this.group);
+    // ...and free its own geometry (procedural bodies, landmark parts: the
+    // fountain's jets, basins, rims), as _teardownScene would have. Removed
+    // here, teardown never saw them: ~10-30 geometries leaked per restart
+    // after a finisher's collapses. Template / shared geometry stays.
+    this.group.traverse((n) => {
+      const g = n.geometry;
+      if (g && !g.userData.template && !g.userData.shared) g.dispose();
+    });
   }
+}
+
+// ---- Collapse effects queue ----
+// A collapse used to build its whole show inside collapse(): 3 explosions (two
+// on setTimeout), 16-25 flying chunks, 8 dust puffs, a shock ring and a smoke
+// column. One building is fine; an ultimate, a finisher or a body thrown
+// through a block brings down 5-300 in the same frame, and that frame (and the
+// two timer bursts after it) was the game's worst spike: 39 ms on a desktop,
+// 130-440 ms at 4x CPU slowdown. Now collapse() does the structural part at
+// once (instances hidden, grid, rubble, score) and queues the show:
+//  - the first _FX_INLINE collapses of a frame still get theirs in the same
+//    call, so one or two buildings behave exactly as before;
+//  - the rest are built by the city animator, oldest first, for at most
+//    _FX_BUDGET_MS per frame (always at least one);
+//  - when a burst leaves a backlog, the buildings at its head get a cheaper
+//    show: the effect and debris caps kept only ~15 buildings' worth on screen
+//    anyway, and dropped the rest after they had been paid for.
+// The follow-up explosions run on game time (world.time), so they hold during
+// hit-stop and pause and stretch with slow motion, and a restart drops them.
+const _FX_INLINE = isMobile ? 1 : 2;           // collapses per frame that get their effects inside collapse()
+const _FX_BUDGET_MS = isMobile ? 2.5 : 1.5;    // per frame, for the queued ones
+const _FX_FULL_BACKLOG = isMobile ? 3 : 8;     // jobs waiting behind this one: up to here the full show,
+const _FX_MID_BACKLOG = isMobile ? 8 : 24;     // up to here a reduced one, beyond it a fireball and (below) a ring
+const _FX_RING_BACKLOG = isMobile ? 30 : 80;
+const _FX_STALE = 0.6;                         // s of game time in the queue after which a job is only worth the cheap show
+const _fxJobs = [];       // waiting for their main burst: { x, z, w, d, h, color, t }
+const _fxLater = [];      // follow-up explosions: { x, y, z, scale, at }
+let _fxHead = 0;
+let _fxInlineT = -1, _fxInlineN = 0;
+const _fxV = new THREE.Vector3();
+
+function _queueCollapseFx(world, b) {
+  const t = typeof world.time === 'number' ? world.time : 0;
+  const kp = world.kaijuPos; // chunks fly away from the kaiju
+  _fxJobs.push({ x: b.group.position.x, z: b.group.position.z, w: b.w, d: b.d, h: b.h, color: b.debrisTint != null ? new THREE.Color(b.debrisTint) : _boxDebrisTint || b.body.material.color, tint: b.debrisTint ?? null, t,
+    fest: !!b.fest, fence: !!b.isFence, metal: b.destructionMaterial === 'metal', kx: kp ? kp.x : NaN, kz: kp ? kp.z : NaN });
+  if (_fxInlineT !== t) { _fxInlineT = t; _fxInlineN = 0; }
+  if (_fxJobs.length - _fxHead === 1 && _fxInlineN < _FX_INLINE) {
+    _fxInlineN++;
+    _collapseFx(world, _fxJobs[_fxHead++], 2);
+    _fxJobs.length = 0; _fxHead = 0;
+  }
+}
+
+/** The queued collapses' effects, within the frame's budget, and the
+ *  follow-up explosions that have come due. Called once per frame. */
+function _drainCollapseFx(world) {
+  const now = typeof world.time === 'number' ? world.time : 0;
+  for (let i = _fxLater.length - 1; i >= 0; i--) {
+    const e = _fxLater[i];
+    if (e.at > now) continue;
+    _fxLater[i] = _fxLater[_fxLater.length - 1]; _fxLater.pop();
+    world.spawnExplosion(new THREE.Vector3(e.x, e.y, e.z), e.scale);
+  }
+  if (_fxHead >= _fxJobs.length) return;
+  const t0 = performance.now();
+  do {
+    const backlog = _fxJobs.length - _fxHead - 1;
+    const j = _fxJobs[_fxHead++];
+    const stale = now - j.t > _FX_STALE;
+    _collapseFx(world, j, backlog > _FX_MID_BACKLOG || stale ? (backlog > _FX_RING_BACKLOG ? -1 : 0) : (backlog > _FX_FULL_BACKLOG ? 1 : 2));
+  } while (_fxHead < _fxJobs.length && performance.now() - t0 < _FX_BUDGET_MS);
+  if (_fxHead >= _fxJobs.length) { _fxJobs.length = 0; _fxHead = 0; }
+}
+
+/** A new city (restart, level switch): nothing of the old one is owed. */
+function _resetCollapseFx() {
+  _fxJobs.length = 0; _fxLater.length = 0; _fxHead = 0; _fxInlineT = -1; _fxInlineN = 0;
+}
+
+/** One collapsed building's show. level 2: all of it (what collapse() always
+ *  built). 1: one follow-up explosion, half the chunks and dust puffs.
+ *  0: the fireball and the dust ring. -1: the fireball. */
+function _collapseFx(world, j, level) {
+  const now = typeof world.time === 'number' ? world.time : 0;
+  // Festival fabric and truss collapse into dust and sparks, not a row of
+  // petrol fireballs. Masonry keeps the larger explosive silhouette (one
+  // fireball; the staggered follow-ups are gone).
+  const festival = j.fest;
+  if (!festival) world.spawnExplosion(new THREE.Vector3(j.x, j.h / 2, j.z), 1.6 + Math.min(2.0, j.h / 30));
+  else if (j.metal) world.spawnSparks(new THREE.Vector3(j.x, j.h / 2, j.z), 12);
+  const spread = Math.max(1.5, Math.min(24, Math.hypot(j.w, j.d) * .65));
+  if (level >= 0) {
+    // Ground dust ring
+    world.spawnShockwave(new THREE.Vector3(j.x, 0, j.z), festival ? 0xc4b18a : 0xaa8866, spread * 1.6);
+  }
+  if (level < 1) return;
+
+  // Lots of debris chunks for satisfying spray
+  const useGLBDebris = !festival && _debrisTemplates.length > 0;
+  // More, smaller pieces with the v2 kit (facade panels, rebar, beams, glass)
+  let chunks = 10 + Math.floor(Math.random() * 4) + Math.min(6, Math.floor(j.h / 15)) + (useGLBDebris ? 6 : 0);
+  if (festival) chunks = j.fence ? 3 : 6;
+  if (level < 2) chunks = Math.ceil(chunks / 2);
+  let awayX = j.x - j.kx, awayZ = j.z - j.kz;
+  if (!(awayX === awayX)) { awayX = 0; awayZ = 0; } // no kaiju position (NaN)
+  const awayL = Math.hypot(awayX, awayZ) || 1;
+  // A frame's flying debris is capped (world.debrisRoom: the world keeps
+  // only that many anyway); a lone collapse still gets every chunk
+  const room = typeof world.debrisRoom === 'function' ? world.debrisRoom(chunks) : chunks;
+  if (Number.isFinite(room)) chunks = room;
+  for (let i = 0; i < chunks; i++) {
+    // Capped in world units so wide GLB footprints don't throw kaiju-sized chunks
+    const targetSize = useGLBDebris
+      ? THREE.MathUtils.clamp(Math.max(j.w, j.d) * rand(0.06, 0.16), 1.2, 5.5)
+      : Math.max(j.w, j.d) * rand(0.25, 0.65);
+    let m;
+    if (useGLBDebris) {
+      m = _cloneDebris(targetSize, _pickDebrisTemplate(j.tint));
+    }
+    if (!m) {
+      // Fallback to a procedural box if GLBs not loaded (pooled, see _boxDebris)
+      m = festival ? _boxDebris(j.color, rand(.25, 1.1), rand(.04, .16), rand(.2, .8))
+        : _boxDebris(j.color, j.w * rand(0.18, 0.55), j.h * rand(0.08, 0.32), j.d * rand(0.18, 0.55));
+    }
+    m.position.set(j.x + rand(-j.w / 3, j.w / 3), j.h * rand(0.2, 0.7), j.z + rand(-j.d / 3, j.d / 3));
+    m.rotation.set(rand(0, Math.PI), rand(0, Math.PI), rand(0, Math.PI));
+    const u = m.userData;
+    (u.vel || (u.vel = new THREE.Vector3())).set(rand(-6, 6) + awayX / awayL * 7, festival ? rand(3, 8) : rand(10, 22), rand(-6, 6) + awayZ / awayL * 7);
+    (u.angVel || (u.angVel = new THREE.Vector3())).set(rand(-5, 5), rand(-5, 5), rand(-5, 5));
+    u.life = 6.5;
+    u.landed = false; u.sunk = false; // a reused chunk's last flight
+    world.scene.add(m);
+    world.debris.push(m);
+  }
+
+  // Dust plume spreading from the base
+  world.spawnDustBurst?.(new THREE.Vector3(j.x, 0, j.z), spread, festival ? 5 : (level >= 2 ? 9 : 5));
+  // Lingering smoke column visible from afar
+  if (!festival) world.spawnSmokeColumn?.(_fxV.set(j.x, 0, j.z).clone(), j.h);
 }
 
 // --------------- GLB building system ---------------
 const _glbTemplates = new Map();
-
-const BLDG_GLB_BASE = './assets/buildings/';
-const BLDG_POOL_TALL = [
-  BLDG_GLB_BASE + 'skyscraper_large_1.glb',
-  BLDG_GLB_BASE + 'skyscraper_large_2.glb',
-  BLDG_GLB_BASE + 'skyscraper_large_3.glb',
-  BLDG_GLB_BASE + 'narrow_tall_1.glb',
-  BLDG_GLB_BASE + 'narrow_tall_2.glb',
-];
-const BLDG_POOL_MEDIUM = [
-  BLDG_GLB_BASE + 'skyscraper_medium_1.glb',
-  BLDG_GLB_BASE + 'skyscraper_medium_2.glb',
-  BLDG_GLB_BASE + 'condo_1.glb',
-  BLDG_GLB_BASE + 'condo_2.glb',
-  BLDG_GLB_BASE + 'bldg_zakkyo.glb', // v2 pipeline: 8-storey zakkyo with sign stacks (12k tris)
-  BLDG_GLB_BASE + 'bldg_danchi.glb', // v2 pipeline: 1970s concrete danchi slab block (12k tris)
-];
-const BLDG_POOL_SHORT = [
-  BLDG_GLB_BASE + 'shopping_1.glb',
-  BLDG_GLB_BASE + 'shopping_2.glb',
-  BLDG_GLB_BASE + 'shopping_3.glb',
-];
-
-const ALL_BUILDING_GLBS = [
-  ...BLDG_POOL_TALL, ...BLDG_POOL_MEDIUM, ...BLDG_POOL_SHORT,
-  BLDG_GLB_BASE + 'tokyo_tower.glb',
-  BLDG_GLB_BASE + 'tokyo_skytree.glb',
-  BLDG_GLB_BASE + 'cocoon_tower.glb',
-  BLDG_GLB_BASE + 'twin_towers.glb',
-  BLDG_GLB_BASE + 'nuclear_plant.glb',
-  BLDG_GLB_BASE + 'pagoda.glb',
-  BLDG_GLB_BASE + 'roppongi_hills.glb',
-  BLDG_GLB_BASE + 'tokyo_dome.glb',
-  BLDG_GLB_BASE + 'buddhist_temple.glb',
-  BLDG_GLB_BASE + 'shinto_shrine.glb',
-  BLDG_GLB_BASE + 'bridge_1.glb',
-  BLDG_GLB_BASE + 'bridge_2.glb',
-  BLDG_GLB_BASE + 'electronics_district_1.glb',
-];
 
 /** Fetch a GLB via the asset cache, then parse with GLTFLoader. */
 // GPU-compressed building textures (desktop). The transcoder comes from the
@@ -2547,9 +1390,9 @@ function _cachedGLB(url, original = false) {
   )).then((gltf) => { normalizeGLTFMaterials(gltf.scene); return gltf; });
 }
 
-/** Building GLB urls a level loads (Tokyo: every Tokyo template). */
+/** Building GLB urls a level loads. */
 function _levelBuildingGLBs(level) {
-  return level === 'chicago' ? chicagoBuildingGLBs() : ALL_BUILDING_GLBS;
+  return level === 'chicago' ? chicagoBuildingGLBs() : (MAP_LEVELS[level] || MAP_LEVELS.tokyo).buildings();
 }
 
 /** Load the level's unique building GLB templates (already-loaded ones are skipped). */
@@ -2599,34 +1442,88 @@ const DEBRIS_GLBS_FALLBACK = [
   DEBRIS_GLB_BASE + 'debris_concrete_3.glb',
   DEBRIS_GLB_BASE + 'debris_chunk_1.glb',
 ];
-const _debrisTemplates = [];  // array of { scene, box } after loading
+const _debrisTemplates = [];  // array of { scene, box, set } after loading
+// A level's own debris (DC: marble and limestone chunks), used there instead of
+// the concrete / rebar kit; set by buildCity
+const LEVEL_DEBRIS = Object.fromEntries(Object.entries(MAP_LEVELS).filter(([, v]) => v.debris.length).map(([k, v]) => [k, v.debris]));
+const _debrisLoaded = new Set(); // urls requested
+let _debrisSet = 'default';
+// Phone LOW's procedural chunks and rubble take the building's colour; a
+// level may tint them instead (DC: stone, not brick / glass)
+let _boxDebrisTint = null;
 
-export async function loadDebrisTemplates() {
-  await _loadDebrisList(DEBRIS_GLBS);
-  if (_debrisTemplates.length === 0) await _loadDebrisList(DEBRIS_GLBS_FALLBACK);
+/** The shared debris kit, plus the level's own (call again for a level picked later). */
+export async function loadDebrisTemplates(level = 'tokyo') {
+  if (!_debrisLoaded.has(DEBRIS_GLBS[0])) {
+    await _loadDebrisList(DEBRIS_GLBS);
+    if (!_debrisTemplates.some((t) => t.set === 'default')) await _loadDebrisList(DEBRIS_GLBS_FALLBACK);
+  }
+  if (LEVEL_DEBRIS[level]) await _loadDebrisList(LEVEL_DEBRIS[level], level);
 }
 
-function _loadDebrisList(list) {
+function _loadDebrisList(list, set = 'default') {
+  list = list.filter((u) => !_debrisLoaded.has(u));
+  for (const u of list) _debrisLoaded.add(u);
   return Promise.all(list.map((url) =>
     _cachedGLB(url).then((gltf) => {
       const s = gltf.scene;
       s.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-      _debrisTemplates.push({ scene: s, box: new THREE.Box3().setFromObject(s) });
+      _debrisTemplates.push({ scene: s, box: new THREE.Box3().setFromObject(s), set });
     }).catch((err) => {
       reportLoadError('DebrisGLB', url, err);
     })
   ));
 }
 
-function _pickDebrisTemplate() {
+/** A debris template for the level in play; tint (0xRRGGBB, a level's own
+ *  kit only): the fallen building's stone, as a tinted copy of the template
+ *  (made once per template and stone: same program, its own material). */
+function _pickDebrisTemplate(tint = null) {
   if (_debrisTemplates.length === 0) return null;
-  return _debrisTemplates[Math.floor(Math.random() * _debrisTemplates.length)];
+  const own = _debrisTemplates.filter((t) => t.set === _debrisSet);
+  const list = own.length ? own : _debrisTemplates.filter((t) => t.set === 'default');
+  const tpl = list[Math.floor(Math.random() * list.length)] || null;
+  return tpl && tint != null && tpl.set !== 'default' ? _tintedDebris(tpl, tint) : tpl;
+}
+// The level kit is authored in marble: other stones scale its colour by stone / marble
+const DEBRIS_MARBLE = new THREE.Color(0xd6d0c4);
+const _tinted = new Map(); // template -> Map(hex -> tinted template)
+function _tintedDebris(tpl, hex) {
+  let byHex = _tinted.get(tpl);
+  if (!byHex) _tinted.set(tpl, (byHex = new Map()));
+  let t = byHex.get(hex);
+  if (!t) {
+    const c = new THREE.Color(hex), k = [c.r / DEBRIS_MARBLE.r, c.g / DEBRIS_MARBLE.g, c.b / DEBRIS_MARBLE.b];
+    const scene = tpl.scene.clone(true), mats = new Map();
+    scene.traverse((o) => {
+      if (!o.isMesh) return;
+      if (!mats.has(o.material)) { const m = o.material.clone(); m.color.setRGB(m.color.r * k[0], m.color.g * k[1], m.color.b * k[2]); mats.set(o.material, m); }
+      o.material = mats.get(o.material);
+    });
+    t = { scene, box: tpl.box, set: tpl.set, tint: hex };
+    byHex.set(hex, t);
+  }
+  return t;
 }
 
-function _cloneDebris(targetSize) {
-  const tpl = _pickDebrisTemplate();
+// Flying chunks are reused: a chunk the game has dropped (expired, trimmed or
+// swept by a restart: no parent any more) flies again instead of a fresh
+// tpl.scene.clone(true) per chunk, 16-25 per collapse. Its template geometry
+// and materials were always shared; what is saved is the Object3D tree.
+const _debrisPool = new Map(); // tpl -> clones made so far
+function _cloneDebris(targetSize, tpl = _pickDebrisTemplate()) {
   if (!tpl) return null;
-  const root = tpl.scene.clone(true);
+  let list = _debrisPool.get(tpl);
+  if (!list) _debrisPool.set(tpl, (list = []));
+  let root = null;
+  for (let i = 0; i < list.length; i++) if (!list[i].parent) { root = list[i]; break; }
+  if (!root) {
+    root = tpl.scene.clone(true);
+    // Flying chunks are small and fast: skip the shadow pass (it doubled
+    // their draw calls in multi-collapse storms). Ground rubble still receives.
+    root.traverse((o) => { if (o.isMesh) o.castShadow = false; });
+    list.push(root);
+  }
   const rawSize = Math.max(
     tpl.box.max.x - tpl.box.min.x,
     tpl.box.max.y - tpl.box.min.y,
@@ -2635,6 +1532,64 @@ function _cloneDebris(targetSize) {
   const s = rawSize > 0 ? targetSize / rawSize : 1;
   root.scale.setScalar(s);
   return root;
+}
+
+// The procedural stand-ins (no debris GLBs: phone LOW). Each chunk and each
+// rubble piece used to be a Mesh with its own BoxGeometry and its own
+// MeshStandardMaterial: a draw each (rubble for the rest of the run: 3-4 more
+// draws per collapsed building, forever) and a program lookup per new
+// material. Chunks now share one unit box and one material per body colour,
+// so carBatch draws them instanced; rubble is one InstancedMesh.
+const _G_BOX = new THREE.BoxGeometry(1, 1, 1);
+markShared(_G_BOX);
+const _boxMats = new Map(); // body colour (5 bits a channel) -> material
+function _boxMat(color) {
+  const key = ((color.r * 31) | 0) << 10 | ((color.g * 31) | 0) << 5 | ((color.b * 31) | 0);
+  let m = _boxMats.get(key);
+  if (!m) {
+    if (_boxMats.size >= 24) return _boxMats.values().next().value; // a damaged building's darkened shade: close enough
+    m = new THREE.MeshStandardMaterial({ color: color.clone(), roughness: 0.95 });
+    _boxMats.set(key, m);
+  }
+  return m;
+}
+const _boxDebrisPool = [];
+function _boxDebris(color, w, h, d) {
+  let m = null;
+  for (let i = 0; i < _boxDebrisPool.length; i++) if (!_boxDebrisPool[i].parent) { m = _boxDebrisPool[i]; break; }
+  if (!m) {
+    m = new THREE.Mesh(_G_BOX, _boxMat(color));
+    m.castShadow = false;
+    _boxDebrisPool.push(m);
+  }
+  m.material = _boxMat(color);
+  m.scale.set(w, h, d);
+  return m;
+}
+const BOX_RUBBLE_CAP = 360; // pieces kept (oldest overwritten): ~100 collapsed buildings
+let _boxRubble = null;
+function _placeBoxRubble(scene, color, w, h, d, x, y, z, rx, ry, rz) {
+  let R = _boxRubble;
+  if (!R) {
+    const im = new THREE.InstancedMesh(_G_BOX, new THREE.MeshStandardMaterial({ roughness: 1.0 }), BOX_RUBBLE_CAP);
+    im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(BOX_RUBBLE_CAP * 3), 3);
+    im.count = 0;
+    // Permanent + low: receive shadows only (no shadow-pass draw).
+    im.castShadow = false; im.receiveShadow = true;
+    im.frustumCulled = false; // instances span the whole city
+    im.userData.rubblePool = true;
+    R = _boxRubble = { im, next: 0 };
+  }
+  if (R.im.parent !== scene) { R.next = 0; R.im.count = 0; scene.add(R.im); } // new city / after a restart swept it
+  const i = R.next;
+  R.next = (R.next + 1) % BOX_RUBBLE_CAP;
+  R.im.count = Math.min(BOX_RUBBLE_CAP, Math.max(R.im.count, i + 1));
+  _rubQ.setFromEuler(_rubE.set(rx, ry, rz));
+  _rubM.compose(_rubP.set(x, y, z), _rubQ, _rubS.set(w, h, d));
+  R.im.setMatrixAt(i, _rubM);
+  R.im.setColorAt(i, color);
+  R.im.instanceMatrix.needsUpdate = true;
+  R.im.instanceColor.needsUpdate = true;
 }
 
 // Permanent ground rubble, instanced per debris template: one
@@ -2686,8 +1641,8 @@ function _rubblePool(tpl, scene) {
   return pool;
 }
 /** Place one rubble piece (instanced). Returns false if no template. */
-function _placeRubbleInstanced(scene, targetSize, x, y, z, rx, ry, rz) {
-  const tpl = _pickDebrisTemplate();
+function _placeRubbleInstanced(scene, targetSize, tint, x, y, z, rx, ry, rz) {
+  const tpl = _pickDebrisTemplate(tint);
   if (!tpl) return false;
   const rawSize = Math.max(
     tpl.box.max.x - tpl.box.min.x,
@@ -2743,6 +1698,52 @@ export function cullRubble(camera, all = false) {
       pt.im.instanceMatrix.needsUpdate = true;
     }
   }
+}
+
+/** Shader prewarm (game.js _prewarmShaders): one of everything a collapse
+ *  builds lazily, parented to `stage`, so that START links their programs and
+ *  the warm frame draws them once: a flying chunk of every debris template
+ *  (drawn through carBatch: the caller batches the returned `debris`), every
+ *  rubble pool with one (zero-sized) instance, and on the procedural tier the
+ *  box chunk and box rubble. The first collapse of a run used to create these
+ *  buffers and link the instanced variants on its own frame. Call release()
+ *  after the warm frame. */
+export function stageDestruction(stage) {
+  const debris = [], ims = [], cars = [];
+  // Every vehicle model of the level, near and far (LOD1) geometry: traffic is a
+  // weighted random pick, so a handful of staged cars missed the rare models,
+  // and none of them was far
+  for (const tpl of _carTemplates.filter(_carFor)) {
+    for (const far of [false, true]) {
+      const c = new Car(0, 0, 'z', 1, tpl);
+      if (far) { if (!c._lodMeshes || !c._lodMeshes.length) continue; for (const l of c._lodMeshes) l.mesh.geometry = l.g1; }
+      stage.add(c.root);
+      cars.push(c);
+    }
+  }
+  for (const tpl of _debrisTemplates) {
+    const d = _cloneDebris(1, tpl);
+    stage.add(d);
+    debris.push(d);
+    for (const pt of _rubblePool(tpl, stage).parts) { pt.im.count = 1; ims.push(pt.im); }
+  }
+  if (!_debrisTemplates.length) {
+    const c = new THREE.Color(BUILDING_PALETTE[0]);
+    const d = _boxDebris(c, 1, 1, 1);
+    stage.add(d);
+    debris.push(d);
+    _placeBoxRubble(stage, c, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    ims.push(_boxRubble.im);
+  }
+  return {
+    debris, cars,
+    release() {
+      for (const d of debris) if (d.parent) d.parent.remove(d);
+      // Off the stage with nothing in them: the first real piece re-adds each to the scene
+      for (const im of ims) { im.count = 0; if (im.parent) im.parent.remove(im); }
+      if (_boxRubble) _boxRubble.next = 0;
+    },
+  };
 }
 
 // ---- Clone-free GLB placement ----
@@ -2812,14 +1813,17 @@ class _Placed {
 // generic block fills its footprint and reaches its height (Chicago kit)
 // atOrigin: put the model's own origin (not its bbox centre) on the
 // building position, for models authored around a meaningful centre
-function placeBuildingGLB(url, targetHeight, building, scene, maxW, maxD, rotY, stretch = 1, atOrigin = false) {
+function placeBuildingGLB(url, targetHeight, building, scene, maxW, maxD, rotY, stretch = 1, atOrigin = false, lot = null, y0 = null) {
   const tpl = _glbTemplates.get(url);
   if (!tpl || building.destroyed) return;
 
   const P = new _Placed(tpl.scene), root = P.top;
 
+  // A turned lot (lot: its own w x d, e.g. the Manhattan grid's 29 deg): the
+  // model is fitted to the lot in its own frame, then turned
+  if (lot) { maxW = lot.w; maxD = lot.d; }
   // Apply Y rotation before measuring if specified
-  if (rotY) root.rotation.y = rotY;
+  else if (rotY) root.rotation.y = rotY;
 
   const rawBox = P.box();
   const rawW = rawBox.max.x - rawBox.min.x;
@@ -2842,18 +1846,21 @@ function placeBuildingGLB(url, targetHeight, building, scene, maxW, maxD, rotY, 
     const sy = Math.min(targetHeight / rawH, s * stretch);
     // Scale is applied before the Y rotation: a quarter-turned model's
     // local X lies along world Z
-    const quarter = Math.abs(Math.sin(rotY || 0)) > Math.SQRT1_2;
+    const quarter = !lot && Math.abs(Math.sin(rotY || 0)) > Math.SQRT1_2;
     root.scale.set(quarter ? sz : sx, sy, quarter ? sx : sz);
   } else {
     root.scale.setScalar(s);
   }
+  if (lot && rotY) root.rotation.y = rotY;
 
   const boxScaled = P.box();
   building.w = boxScaled.max.x - boxScaled.min.x;
   building.d = boxScaled.max.z - boxScaled.min.z;
+  building._grid?.expandBounds(building);
   building.h = boxScaled.max.y - boxScaled.min.y;
 
-  const yOffset = Math.abs(boxScaled.min.y) > 0.5 ? -boxScaled.min.y : 0;
+  // (y0: the model's origin goes to that height as it is, e.g. a ship's waterline on the river)
+  const yOffset = y0 != null ? y0 : Math.abs(boxScaled.min.y) > 0.5 ? -boxScaled.min.y : 0;
   const centerX = (boxScaled.min.x + boxScaled.max.x) / 2;
   const centerZ = (boxScaled.min.z + boxScaled.max.z) / 2;
   if (atOrigin) root.position.set(building.x, yOffset, building.z);
@@ -2864,20 +1871,44 @@ function placeBuildingGLB(url, targetHeight, building, scene, maxW, maxD, rotY, 
 
 /** Every mesh of a placed building ([{ node, matrix }] from _Placed.nodes,
  *  world matrices) becomes a pending instance slot of the building. */
-function _bucketGLBNodes(nodes, url, building) {
-  building._glbSlots = [];
+function _bucketGLBNodes(nodes, url, building, append = false) {
+  if (!append) building._glbSlots = [];
   for (const { node: m, matrix } of nodes) {
     if (!m.isMesh) continue;
     const e = matrix.elements;
     // building.glbBucket: a compact group (a festival) batches as one tile
-    const tile = building.glbBucket || `${Math.floor(e[12] / _bldgTile)},${Math.floor(e[14] / _bldgTile)}`;
+    // (_bldgTile Infinity: the whole map is one tile; a finite one splits at the origin's axes at least)
+    const tile = building.glbBucket || (_bldgTile === Infinity ? 'all' : `${Math.floor(e[12] / _bldgTile)},${Math.floor(e[14] / _bldgTile)}`);
     const key = `${m.geometry.uuid}|${m.material.uuid}|${tile}`;
     let b = _glbBuckets.get(key);
     if (!b) _glbBuckets.set(key, b = { geometry: m.geometry, material: m.material, cast: m.castShadow, recv: m.receiveShadow, items: [], lod1Only: !!building.lod1Only });
     b.items.push({ matrix: matrix.clone(), building });
   }
+  if (append) return;
   building.customMesh = _GLB_MARKER;
   building.glbUrl = url; // what stands there (smoke_test: no procedural fallbacks)
+}
+
+/** Rooftop kit on a placed building (entry.roof: [{ url, fx, fz, ry, s }], NYC's
+ *  water tanks): each piece at true scale s, at (fx, fz) of the lot's half
+ *  sizes in its own frame (entry.lot, else the axis box), on the roof (the
+ *  placed model's top less 2%), instanced with the building's own slots so it
+ *  falls with it. */
+function _placeRoofKit(entry) {
+  const b = entry.building;
+  if (b.destroyed || !b._glbSlots || !entry.roof) return;
+  const r = entry.lot ? entry.rotY || 0 : 0, c = Math.cos(r), sn = Math.sin(r);
+  const hw = (entry.lot ? entry.lot.w : b.w) / 2, hd = (entry.lot ? entry.lot.d : b.d) / 2;
+  for (const k of entry.roof) {
+    const tpl = _glbTemplates.get(k.url);
+    if (!tpl) continue;
+    const P = new _Placed(tpl.scene), top = P.top;
+    const lx = k.fx * hw, lz = k.fz * hd;
+    top.position.set(b.x + lx * c + lz * sn, b.h * 0.98, b.z - lx * sn + lz * c);
+    top.rotation.y = r + (k.ry || 0);
+    top.scale.setScalar(k.s || 1);
+    _bucketGLBNodes(P.nodes(), k.url, b, true);
+  }
 }
 
 // Repeat-fill never uses these (a row of them reads as residential)
@@ -2891,8 +1922,11 @@ const FILL_NO_REPEAT = /brick_hotel/;
 function _placeFillGLB(entry, scene) {
   const b = entry.building;
   if (b.destroyed) return;
-  const rotY = entry.rotY || 0, h = entry.h, W = entry.maxW, D = entry.maxD;
-  const quarter = Math.abs(Math.sin(rotY)) > Math.SQRT1_2;
+  const rotY = entry.rotY || 0, h = entry.h, lot = entry.lot || null;
+  // (a turned lot: cells laid out and fitted in the lot's own frame, offsets turned to the world)
+  const W = lot ? lot.w : entry.maxW, D = lot ? lot.d : entry.maxD;
+  const quarter = !lot && Math.abs(Math.sin(rotY)) > Math.SQRT1_2;
+  const ca = Math.cos(rotY), sa = Math.sin(rotY);
   const urls = [...new Set([entry.url, ...(entry.pool || [])])].filter((u) => _glbTemplates.has(u));
   const dim = new Map();
   for (const u of urls) {
@@ -2915,7 +1949,7 @@ function _placeFillGLB(entry, scene) {
     return top[Math.floor(Math.random() * top.length)] || c[0];
   };
   const [u0, c0] = best(W, D, null);
-  if (c0 >= 0.75 || W * D < 12) { placeBuildingGLB(u0, h, b, scene, W, D, rotY, 1.25); return; }
+  if (c0 >= 0.75 || W * D < 12) { placeBuildingGLB(u0, h, b, scene, W, D, rotY, 1.25, false, lot); return; }
   const alongX = W >= D, len = alongX ? W : D, dep = alongX ? D : W;
   const [pw, , pd] = dim.get(u0), plong = (alongX ? pw : pd) * h / dim.get(u0)[1];
   const n = Math.max(2, Math.min(4, Math.round(len / Math.max(plong * 1.1, 1e-3))));
@@ -2943,11 +1977,13 @@ function _placeFillGLB(entry, scene) {
     c.scale.set(quarter ? sz : sx, s, quarter ? sx : sz);
     const bx = P.box();
     const off = -len / 2 + (i + 0.5) * cl;
-    const tx = b.x + (alongX ? off : 0), tz = b.z + (alongX ? 0 : off);
+    const ox = alongX ? off : 0, oz = alongX ? 0 : off;
+    const tx = b.x + (lot ? ox * ca + oz * sa : ox), tz = b.z + (lot ? -ox * sa + oz * ca : oz);
     c.position.set(tx - (bx.min.x + bx.max.x) / 2, -bx.min.y, tz - (bx.min.z + bx.max.z) / 2);
     cells.push(P);
   }
-  b.w = W; b.d = D; b.h = h;
+  b.w = lot ? entry.maxW : W; b.d = lot ? entry.maxD : D; b.h = h;
+  b._grid?.expandBounds(b);
   _bucketGLBNodes(cells.flatMap((P) => P.nodes(rootW)), u0, b);
 }
 
@@ -2999,7 +2035,7 @@ function _buildGLBBuildingInstances(scene) {
     const lod1 = _lod1ByGeom.get(b.geometry);
     const geoms = b.lod1Only && lod1 ? [lod1] : [b.geometry, lod1].filter(Boolean);
     const ims = geoms.map((geom) => {
-      const im = new THREE.InstancedMesh(geom, b.material, b.items.length);
+      const im = new THREE.InstancedMesh(_ownVAO(geom), b.material, b.items.length);
       b.items.forEach((it, i) => {
         im.setMatrixAt(i, it.building.destroyed ? _zeroMatrix : it.matrix);
         it.building._glbSlots.push({ im, idx: i });
@@ -3013,6 +2049,7 @@ function _buildGLBBuildingInstances(scene) {
     });
     if (ims.length === 2) {
       ims[1].visible = false;
+      ims[1].userData.lodFar = true; // (wrestling/carve.js: a building's far twins are skipped when it is redrawn in pieces)
       lodPairs.push({ near: ims[0], far: ims[1], center: ims[0].boundingSphere.center });
     }
   }
@@ -3023,22 +2060,10 @@ function _buildGLBBuildingInstances(scene) {
 const _pendingGLBBuildings = [];
 const _flushHooks = []; // run once by the next flushPendingGLBBuildings
 
-function pickBuildingGLB(h) {
-  if (h >= 40) return BLDG_POOL_TALL[Math.floor(Math.random() * BLDG_POOL_TALL.length)];
-  if (h >= 18) return BLDG_POOL_MEDIUM[Math.floor(Math.random() * BLDG_POOL_MEDIUM.length)];
-  return BLDG_POOL_SHORT[Math.floor(Math.random() * BLDG_POOL_SHORT.length)];
-}
-
-/** A loaded template for height h when the picked one failed (same pool first).
- *  levelPool: the level's own pool for that height (non-Tokyo levels). */
+/** A loaded template for height h when the picked one failed: another from the level's own pool. */
 function _fallbackBuildingGLB(h, levelPool) {
   const lp = levelPool ? levelPool.filter((u) => _glbTemplates.has(u)) : [];
-  if (lp.length) return lp[Math.floor(Math.random() * lp.length)];
-  const pool = h >= 40 ? BLDG_POOL_TALL : (h >= 18 ? BLDG_POOL_MEDIUM : BLDG_POOL_SHORT);
-  const ok = pool.filter((u) => _glbTemplates.has(u));
-  if (ok.length) return ok[Math.floor(Math.random() * ok.length)];
-  const any = [...BLDG_POOL_TALL, ...BLDG_POOL_MEDIUM, ...BLDG_POOL_SHORT].filter((u) => _glbTemplates.has(u));
-  return any.length ? any[Math.floor(Math.random() * any.length)] : null;
+  return lp.length ? lp[Math.floor(Math.random() * lp.length)] : null;
 }
 
 /** Last resort: show the placeholder's procedural box so it never stays invisible. */
@@ -3049,6 +2074,7 @@ function _revealProceduralBody(b) {
     new THREE.Vector3(b.x, b.h / 2, b.z), new THREE.Quaternion(), new THREE.Vector3(b.w, b.h, b.d));
   b._bodyIM.setMatrixAt(b._bodyIndex, m);
   b._bodyIM._matrixDirty = true;
+  b._bodyIM.visible = true;
 }
 
 /** Called after templates load to clone + place every queued building. */
@@ -3065,8 +2091,10 @@ export function flushPendingGLBBuildings(scene) {
       _placeTiledGLB(url, entry);
     } else if (url && entry.fill) {
       _placeFillGLB({ ...entry, url }, scene);
+      _placeRoofKit(entry);
     } else if (url) {
-      placeBuildingGLB(url, entry.h, entry.building, scene, entry.maxW || 0, entry.maxD || 0, entry.rotY || 0, entry.stretch || 1, !!entry.atOrigin);
+      placeBuildingGLB(url, entry.h, entry.building, scene, entry.maxW || 0, entry.maxD || 0, entry.rotY || 0, entry.stretch || 1, !!entry.atOrigin, entry.lot || null, entry.y0 ?? null);
+      _placeRoofKit(entry);
     } else if (!entry.building.destroyed) {
       _revealProceduralBody(entry.building);
       boxed++;
@@ -3082,7 +2110,7 @@ export function flushPendingGLBBuildings(scene) {
 
 /** Fetch the level's map data before buildCity (Tokyo is procedural: none). */
 export function loadLevelData(level) {
-  return level === 'chicago' ? loadChicagoLayout() : Promise.resolve();
+  return level === 'chicago' ? loadChicagoLayout() : MAP_LEVELS[level] ? MAP_LEVELS[level].load() : Promise.resolve();
 }
 
 /** Build the selected level's city. opts.level: 'tokyo' (default) | 'chicago'.
@@ -3097,1413 +2125,27 @@ export function buildCity(scene, world, opts = {}) {
   // ...nor its camera hooks (LOD flips, harbour bands) on the reused scene
   if (scene.userData.camHooks) scene.userData.camHooks.length = 0;
   _glbBuckets.clear();
+  _releaseVAOCopies();
   _windowQueue = [];
   _pedCfg = null;
   _carNet = null;
-  _carLevel = opts.level === 'chicago' ? 'chicago' : 'tokyo';
+  _carLevel = _usLevel(opts.level) ? opts.level : 'tokyo';
   // Chicago: zelkova only (elm-like summer green; the ginkgo read neon yellow)
   _bldgTile = BLDG_TILE;
-  _treeTint = opts.level === 'chicago' ? new THREE.Color(0.62, 0.78, 0.55) : null;
-  _treeExclude = new Set(opts.level === 'chicago' ? ['./assets/trees/tree_sakura.glb', './assets/trees/tree_black_pine.glb', './assets/trees/tree_ginkgo.glb'] : []);
-  if (opts.level === 'chicago') return buildChicago(scene, world, opts, CITY_KIT);
-  return { ...buildTokyo(scene, world, opts), level: 'tokyo' };
-}
-
-function buildTokyo(scene, world, opts = {}) {
-  const buildings = [];
-  const grid = new BuildingGrid(60);
-  const lite = !!opts.lite;
-  // GLB buildings/landmarks (placeholders filled by flushPendingGLBBuildings).
-  // Independent of `lite` (smaller, sparser city) so phones get the GLB city.
-  const glb = opts.glb !== undefined ? !!opts.glb : !lite;
-  setBuildingLite(lite);
-  const CITY_RADIUS = lite ? 250 : 320;
-  const BLOCK = lite ? 48 : 40; // block size including streets
-  const STREET = 8;
-
-  // Ground plane: PBR concrete texture tiled across the whole city floor.
-  const groundGeom = new THREE.PlaneGeometry(1600, 1600, 1, 1);
-  groundGeom.setAttribute('uv2', groundGeom.getAttribute('uv'));
-  const groundMat = new THREE.MeshStandardMaterial({
-    map: _groundColor, normalMap: _groundNorm, roughnessMap: _groundRough,
-    normalScale: new THREE.Vector2(1.2, 1.2),
-    aoMap: _groundAO, aoMapIntensity: 0.6,
-    roughness: 0.95, color: 0x8a8580,
-  });
-  const ground = new THREE.Mesh(groundGeom, groundMat);
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  // Draw the 1600 u ground plane after the rest of the opaque city: it
-  // sits below every street/sidewalk/lot layer and building, so the depth
-  // test rejects most of its pixels before its (PBR, 4-map) shading runs.
-  ground.renderOrder = 1;
-  ground.matrixAutoUpdate = false; ground.updateMatrix();
-  scene.add(ground);
-
-  // Street grid (asphalt PBR) + glowing center lines + flanking sidewalks.
-  // Each street strip gets its own texture repeat count based on its length.
-  const streetLen = CITY_RADIUS * 2;
-  const streetRepeatL = streetLen / STREET_TILE;
-  const streetRepeatW = STREET / STREET_TILE;
-
-  function makeStreetMat(repX, repY) {
-    return new THREE.MeshStandardMaterial({
-      map: _loadTileTex('asphalt_color.jpg', repX, repY),
-      normalMap: _loadDataTex('asphalt_normal.jpg', repX, repY),
-      normalScale: new THREE.Vector2(1.4, 1.4),
-      roughnessMap: _loadDataTex('asphalt_roughness.jpg', repX, repY),
-      aoMap: _loadDataTex('asphalt_ao.jpg', repX, repY),
-      aoMapIntensity: 0.7,
-      roughness: 0.82,
-      metalness: 0.08,
-      color: 0x999999,
-    });
-  }
-  const streetMatX = makeStreetMat(streetRepeatL, streetRepeatW);
-  const streetMatZ = makeStreetMat(streetRepeatW, streetRepeatL);
-
-  function makeSidewalkMat(repX, repY) {
-    return new THREE.MeshStandardMaterial({
-      map: _loadTileTex('sidewalk_color.jpg', repX, repY),
-      normalMap: _loadDataTex('sidewalk_normal.jpg', repX, repY),
-      normalScale: new THREE.Vector2(1.4, 1.4),
-      roughnessMap: _loadDataTex('sidewalk_roughness.jpg', repX, repY),
-      aoMap: _loadDataTex('sidewalk_ao.jpg', repX, repY),
-      aoMapIntensity: 0.8,
-      roughness: 0.9,
-      color: 0xbbbbbb,
-    });
-  }
-  const SIDEWALK_W = 3.0;
-  const swRepeatL = streetLen / SIDEWALK_TILE;
-  const swRepeatW = SIDEWALK_W / SIDEWALK_TILE;
-  const sidewalkMatX = makeSidewalkMat(swRepeatL, swRepeatW);
-  const sidewalkMatZ = makeSidewalkMat(swRepeatW, swRepeatL);
-
-  const lineMat   = new THREE.MeshStandardMaterial({ color: 0xffe066, emissive: 0xffd14a, emissiveIntensity: 0.45, roughness: 0.6 });
-  const curbMat   = new THREE.MeshStandardMaterial({ color: 0x222226, roughness: 1.0 });
-
-  // River zone — defined early so roads/lines can skip the river area
-  const RIVER_Z = lite ? 60 : 80;
-  const RIVER_WIDTH = 26;
-  const RIVER_MIN = RIVER_Z - RIVER_WIDTH / 2 - 2;
-  const RIVER_MAX = RIVER_Z + RIVER_WIDTH / 2 + 2;
-  _pedRiverMin = RIVER_Z - RIVER_WIDTH / 2 - 1;
-  _pedRiverMax = RIVER_Z + RIVER_WIDTH / 2 + 1;
-  /** Returns true if a z-position falls inside the river zone */
-  function inRiver(z) { return z > RIVER_MIN && z < RIVER_MAX; }
-  /** Returns true if a range [zMin, zMax] overlaps the river zone */
-  function overlapsRiver(zMin, zMax) { return zMax > RIVER_MIN && zMin < RIVER_MAX; }
-
-  // Helper: add a flat plane as a road/sidewalk/line mesh, skipping if in river zone
-  function addStrip(geom, mat, x, y, z, opts = {}) {
-    if (opts.uv2) geom.setAttribute('uv2', geom.getAttribute('uv'));
-    const m = new THREE.Mesh(geom, mat);
-    m.rotation.x = -Math.PI / 2;
-    m.position.set(x, y, z);
-    if (opts.shadow) m.receiveShadow = true;
-    m.matrixAutoUpdate = false; m.updateMatrix();
-    m.userData.batch = true; // merged per material by _mergeStaticMeshes
-    scene.add(m);
-    return m;
-  }
-
-  // For N-S running strips (along z-axis), split into two segments around the river
-  function addSplitZStrip(w, mat, x, y, opts = {}) {
-    const segSouth = RIVER_MIN - (-CITY_RADIUS);
-    const segNorth = CITY_RADIUS - RIVER_MAX;
-    const southCenter = (-CITY_RADIUS + RIVER_MIN) / 2;
-    const northCenter = (RIVER_MAX + CITY_RADIUS) / 2;
-    // South segment
-    const g1 = new THREE.PlaneGeometry(w, segSouth);
-    addStrip(g1, mat, x, y, southCenter, opts);
-    // North segment
-    const g2 = new THREE.PlaneGeometry(w, segNorth);
-    addStrip(g2, mat, x, y, northCenter, opts);
-  }
-
-  const edgeLineMat = new THREE.MeshStandardMaterial({
-    color: 0xdddddd, roughness: 0.5,
-    polygonOffset: true, polygonOffsetFactor: -1,
-  });
-  const EDGE_W = 0.15;
-  const EDGE_OFF = STREET / 2 - 1.0;
-
-  for (let i = -CITY_RADIUS; i <= CITY_RADIUS; i += BLOCK) {
-    const isEWInRiver = inRiver(i);
-
-    // E-W streets: skip entirely if this grid line is inside the river
-    if (!isEWInRiver) {
-      const sxGeom = new THREE.PlaneGeometry(streetLen, STREET);
-      addStrip(sxGeom, streetMatX, 0, 0.05, i, { uv2: true, shadow: true });
-      // E-W sidewalks
-      for (const off of [STREET / 2 + SIDEWALK_W / 2, -(STREET / 2 + SIDEWALK_W / 2)]) {
-        const swxGeom = new THREE.PlaneGeometry(streetLen, SIDEWALK_W);
-        addStrip(swxGeom, sidewalkMatX, 0, 0.06, i + off, { uv2: true, shadow: true });
-      }
-      // E-W curbs
-      addStrip(new THREE.PlaneGeometry(streetLen, 0.4), curbMat, 0, 0.06, i + STREET / 2 - 0.2);
-      addStrip(new THREE.PlaneGeometry(streetLen, 0.4), curbMat, 0, 0.06, i - STREET / 2 + 0.2);
-      // E-W edge lines
-      for (const side of [1, -1]) {
-        addStrip(new THREE.PlaneGeometry(streetLen, EDGE_W), edgeLineMat, 0, 0.07, i + side * EDGE_OFF);
-      }
-    }
-
-    // N-S streets: split around the river
-    addSplitZStrip(STREET, streetMatZ, i, 0.05, { uv2: true, shadow: true });
-    // N-S sidewalks
-    for (const off of [STREET / 2 + SIDEWALK_W / 2, -(STREET / 2 + SIDEWALK_W / 2)]) {
-      addSplitZStrip(SIDEWALK_W, sidewalkMatZ, i + off, 0.06, { uv2: true, shadow: true });
-    }
-    // N-S curbs
-    addSplitZStrip(0.4, curbMat, i + STREET / 2 - 0.2, 0.06);
-    addSplitZStrip(0.4, curbMat, i - STREET / 2 + 0.2, 0.06);
-    // N-S edge lines
-    for (const side of [1, -1]) {
-      addSplitZStrip(EDGE_W, edgeLineMat, i + side * EDGE_OFF, 0.07);
-    }
-
-    // Dashed center yellow lines (skip dashes that land in the river)
-    const DASH_LEN = 5, DASH_GAP = 5, DASH_W = 0.25;
-    const dashGeom = new THREE.PlaneGeometry(DASH_LEN, DASH_W);
-    const dashGeomZ = new THREE.PlaneGeometry(DASH_W, DASH_LEN);
-    for (let d = -CITY_RADIUS; d < CITY_RADIUS; d += DASH_LEN + DASH_GAP) {
-      // E-W dashes (along x, at z=i) — skip if this street is in river
-      if (!isEWInRiver) {
-        addStrip(dashGeom, lineMat, d + DASH_LEN / 2, 0.07, i);
-      }
-      // N-S dashes (along z, at x=i) — skip if this dash overlaps river
-      const dashZ = d + DASH_LEN / 2;
-      if (!inRiver(dashZ)) {
-        addStrip(dashGeomZ, lineMat, i, 0.07, dashZ);
-      }
-    }
-  }
-
-  // Zebra crosswalks: one on each approach arm of every intersection, just
-  // outside the junction box (the old version centred both stripe sets on
-  // the junction itself, so they overlapped into a glowing plaid). All
-  // bars + stop lines go into a single merged BufferGeometry: one draw
-  // call instead of ~20 meshes per intersection. Matte white with a
-  // speckled "worn paint" alpha texture; bars sample random sub-regions
-  // so no two crossings wear identically.
-  const crossMat = new THREE.MeshStandardMaterial({
-    color: 0xd9d9d2, roughness: 0.85, metalness: 0.0,
-    map: _wornPaintTex || (_wornPaintTex = _makeWornPaintTexture()),
-    transparent: true, depthWrite: false,
-    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-  });
-  {
-    const pos = [], uv = [], idx = [];
-    // Axis-aligned quad on the ground plane, centred (cx, cz), size sx by sz.
-    function quad(cx, cz, sx, sz) {
-      const v = pos.length / 3;
-      const hx = sx / 2, hz = sz / 2;
-      pos.push(cx - hx, 0, cz - hz,  cx + hx, 0, cz - hz,  cx + hx, 0, cz + hz,  cx - hx, 0, cz + hz);
-      const u0 = Math.random() * 0.7, v0 = Math.random() * 0.7;
-      const du = Math.min(0.3, sx * 0.08), dv = Math.min(0.3, sz * 0.08);
-      uv.push(u0, v0,  u0 + du, v0,  u0 + du, v0 + dv,  u0, v0 + dv);
-      idx.push(v, v + 2, v + 1,  v, v + 3, v + 2);
-    }
-    const JUNCTION = STREET / 2 + SIDEWALK_W;   // half-size of the junction box
-    const CROSS_D = 3.2;                         // crossing depth (walk direction)
-    const CROSS_C = JUNCTION + 0.4 + CROSS_D / 2; // arm offset of crossing centre
-    const BAR_W = 0.45, BAR_GAP = 0.45;
-    const BAR_N = Math.floor((STREET - 0.8 + BAR_GAP) / (BAR_W + BAR_GAP));
-    const barSpan = BAR_N * BAR_W + (BAR_N - 1) * BAR_GAP;
-    const STOP_OFF = CROSS_C + CROSS_D / 2 + 1.0; // stop line behind the crossing
-    const STOP_T = 0.35;
-    const edge = CITY_RADIUS - 1;
-    for (let bx = -CITY_RADIUS; bx <= CITY_RADIUS; bx += BLOCK) {
-      for (let bz = -CITY_RADIUS; bz <= CITY_RADIUS; bz += BLOCK) {
-        if (inRiver(bz)) continue; // no junction on the water
-        for (const dir of [-1, 1]) {
-          // N/S arms cross the N-S street (bars run along z, arrayed across x).
-          const az = bz + dir * CROSS_C;
-          const armA = bz + dir * JUNCTION, armB = bz + dir * (STOP_OFF + STOP_T);
-          if (Math.abs(az) < edge && !overlapsRiver(Math.min(armA, armB), Math.max(armA, armB))) {
-            for (let b = 0; b < BAR_N; b++) {
-              quad(bx - barSpan / 2 + BAR_W / 2 + b * (BAR_W + BAR_GAP), az, BAR_W, CROSS_D);
-            }
-            // Japan drives on the left: inbound lane on the north arm is
-            // x < bx (heading -z), on the south arm x > bx.
-            quad(bx - dir * STREET / 4, bz + dir * STOP_OFF, STREET / 2 - 0.4, STOP_T);
-          }
-          // E/W arms cross the E-W street (bars run along x, arrayed across z).
-          const ax = bx + dir * CROSS_C;
-          if (Math.abs(ax) < edge) {
-            for (let b = 0; b < BAR_N; b++) {
-              quad(ax, bz - barSpan / 2 + BAR_W / 2 + b * (BAR_W + BAR_GAP), CROSS_D, BAR_W);
-            }
-            quad(bx + dir * STOP_OFF, bz + dir * STREET / 4, STOP_T, STREET / 2 - 0.4);
-          }
-        }
-      }
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    const nrm = new Float32Array(pos.length);
-    for (let i = 1; i < nrm.length; i += 3) nrm[i] = 1;
-    g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
-    g.setIndex(idx);
-    const cw = new THREE.Mesh(g, crossMat);
-    cw.position.y = 0.075;
-    cw.receiveShadow = true;
-    cw.matrixAutoUpdate = false; cw.updateMatrix();
-    scene.add(cw);
-  }
-
-  // Reserved zones where landmarks / parks / districts live. Procedural
-  // buildings skip any block whose centre lands inside one.
-  // Each entry is either a circle { kind:'c', x, z, r } (default) or a
-  // rect { kind:'r', x1, z1, x2, z2 }.
-  const RESERVED = [
-    { kind: 'c', x: 160, z: -160, r: 28 },     // Tokyo Tower
-    { kind: 'c', x: -180, z: 140, r: 50 },     // Imperial Palace pagoda
-    { kind: 'c', x: 200, z: 200, r: 28 },      // Park 1
-    { kind: 'c', x: -200, z: -200, r: 28 },    // Park 2
-    { kind: 'c', x: 220, z: 60, r: 22 },       // Park 3
-    { kind: 'c', x: -240, z: -200, r: 60 },    // Nuclear plant
-    // Landmark towers
-    { kind: 'c', x:  -90, z: -40,  r: 26 },    // Twin Towers (TMG)
-    { kind: 'c', x:  220, z: -40,  r: 22 },    // Tokyo Skytree
-    { kind: 'c', x:  120, z:  160, r: 18 },    // Cocoon Tower
-    { kind: 'c', x:  -60, z: -100, r: 18 },    // Roppongi Hills Mori Tower
-    { kind: 'c', x:   80, z:   60, r: 30 },    // Tokyo Dome Stadium
-    // Temples/shrines
-    { kind: 'c', x: -260, z:  100, r: 18 },    // Western pagoda
-    { kind: 'c', x:  180, z:  260, r: 18 },    // Northeast pagoda
-    // Small street-level landmarks (koban / yatai cluster)
-    // Street-level landmarks in two corners of the open spawn plaza. The
-    // old anchors were (40,50), the middle of the x=40 N-S street, and
-    // (-150,-10), which didn't cover its block centre so a building
-    // spawned on top. `owner` lets the landmark ignore its own zone.
-    { kind: 'c', x:   27, z:   27, r: 7, owner: 'koban' },  // Police koban
-    { kind: 'c', x:  -28, z:   29, r: 8, owner: 'yatai' },  // Ramen yatai cluster
-    // Electronics district blocks (Akihabara-style)
-    { kind: 'c', x:  -40, z:  200, r: 28 },
-    { kind: 'c', x: -160, z: -260, r: 28 },
-    { kind: 'c', x:  260, z:  160, r: 28 },
-    // River: a horizontal strip across the whole map at z = RIVER_Z
-    { kind: 'r',
-      x1: -CITY_RADIUS - 50, z1: RIVER_Z - RIVER_WIDTH / 2 - 4,
-      x2:  CITY_RADIUS + 50, z2: RIVER_Z + RIVER_WIDTH / 2 + 4 },
-  ];
-  // `ignoreOwner`: skip the zone a landmark reserved for itself, while
-  // still rejecting every other zone (river, parks, other landmarks).
-  function isReserved(bx, bz, ignoreOwner) {
-    for (let i = 0; i < RESERVED.length; i++) {
-      const r = RESERVED[i];
-      if (ignoreOwner && r.owner === ignoreOwner) continue;
-      if (r.kind === 'r') {
-        if (bx > r.x1 && bx < r.x2 && bz > r.z1 && bz < r.z2) return true;
-      } else {
-        const dx = bx - r.x, dz = bz - r.z;
-        if (dx * dx + dz * dz < r.r * r.r) return true;
-      }
-    }
-    return false;
-  }
-
-  // Building lot ground patches — dark concrete pad under each city block
-  {
-    const lotSize = BLOCK - STREET; // buildable area within each block
-    const lotRepeat = lotSize / LOT_TILE;
-    const lotMat = new THREE.MeshStandardMaterial({
-      map: _loadTileTex('lot_color.jpg', lotRepeat, lotRepeat),
-      normalMap: _loadDataTex('lot_normal.jpg', lotRepeat, lotRepeat),
-      normalScale: new THREE.Vector2(1.3, 1.3),
-      roughnessMap: _loadDataTex('lot_roughness.jpg', lotRepeat, lotRepeat),
-      roughness: 0.95,
-      color: 0x777777,
-    });
-    for (let bx = -CITY_RADIUS + BLOCK / 2; bx <= CITY_RADIUS - BLOCK / 2; bx += BLOCK) {
-      for (let bz = -CITY_RADIUS + BLOCK / 2; bz <= CITY_RADIUS - BLOCK / 2; bz += BLOCK) {
-        if (Math.abs(bx) < BLOCK && Math.abs(bz) < BLOCK) continue; // spawn plaza
-        if (isReserved(bx, bz)) continue;
-        const lotGeom = new THREE.PlaneGeometry(lotSize, lotSize);
-        const lot = new THREE.Mesh(lotGeom, lotMat);
-        lot.rotation.x = -Math.PI / 2;
-        lot.position.set(bx, 0.13, bz);
-        lot.receiveShadow = true;
-        lot.matrixAutoUpdate = false; lot.updateMatrix();
-        lot.userData.batch = true;
-        scene.add(lot);
-      }
-    }
-  }
-
-  // Buildings on each block (skipping center for spawn)
-  for (let bx = -CITY_RADIUS + BLOCK / 2; bx <= CITY_RADIUS - BLOCK / 2; bx += BLOCK) {
-    for (let bz = -CITY_RADIUS + BLOCK / 2; bz <= CITY_RADIUS - BLOCK / 2; bz += BLOCK) {
-      // leave central plaza open
-      if (Math.abs(bx) < BLOCK && Math.abs(bz) < BLOCK) continue;
-      // skip blocks inside a landmark / park reservation
-      if (isReserved(bx, bz)) continue;
-      const distFromCenter = Math.sqrt(bx*bx + bz*bz);
-
-      // skip some blocks entirely on lite mode (lower than before for fuller city)
-      // (procedural-only LOW tier; the GLB city shares templates, so phones get every block)
-      if (lite && !glb && Math.random() < 0.18) continue;
-      // Available buildable area within this block
-      const buildableW = BLOCK - STREET;
-      const buildableD = BLOCK - STREET;
-      // 1-2 buildings per block (was 1-3, reduced to prevent crowding with GLBs)
-      const n = lite
-        ? (Math.random() < 0.3 ? 2 : 1)
-        : (Math.random() < 0.45 ? 2 : 1);
-      for (let i = 0; i < n; i++) {
-        // Subdivide the buildable area for multi-building blocks
-        const cellW = n === 1 ? buildableW : buildableW / 2;
-        const cellD = buildableD;
-        const maxW = cellW - 2; // 2-unit gap between buildings
-        const maxD = cellD - 2;
-        const w = Math.min(rand(8, buildableW) * (n === 1 ? 1.0 : 0.5), maxW);
-        const d = Math.min(rand(8, buildableD) * (n === 1 ? 1.0 : 0.5), maxD);
-        const tallness = THREE.MathUtils.clamp(1.0 - distFromCenter / (CITY_RADIUS * 1.2), 0.2, 1.0);
-        const h = rand(8, 60) * (0.4 + tallness);
-        // Position within the subdivided cell
-        let offX, offZ;
-        if (n === 2) {
-          offX = i === 0 ? -cellW / 2 : cellW / 2;
-          offZ = rand(-2, 2);
-        } else {
-          offX = rand(-2, 2);
-          offZ = rand(-2, 2);
-        }
-        if (!glb) {
-          // Procedural-only city (phone on LOW): visible via InstancedMesh body
-          const b = new Building(bx + offX, bz + offZ, w, d, h);
-          b.group.matrixAutoUpdate = false;
-          b.group.updateMatrix();
-          scene.add(b.group);
-          buildings.push(b);
-          grid.add(b);
-        } else {
-          // Desktop: invisible placeholder → replaced by GLB after templates load
-          const b = new Building(bx + offX, bz + offZ, w, d, h, { skipWindows: true });
-          b._skipBodyIM = true;
-          b.group.matrixAutoUpdate = false;
-          b.group.updateMatrix();
-          scene.add(b.group);
-          buildings.push(b);
-          grid.add(b);
-          _pendingGLBBuildings.push({ url: pickBuildingGLB(h), h, building: b, maxW, maxD });
-        }
-      }
-    }
-  }
-
-  // ---------- GLB Landmark helper ----------
-  function addGLBLandmark(x, z, w, d, h, hp, url, rotY) {
-    if (!glb) {
-      // Procedural-only city: procedural building as landmark (no GLB download)
-      const b = new Building(x, z, w, d, h);
-      b.group.matrixAutoUpdate = false; b.group.updateMatrix();
-      b.maxHp = hp; b.hp = hp;
-      scene.add(b.group);
-      buildings.push(b);
-      grid.add(b);
-      return b;
-    }
-    const b = new Building(x, z, w, d, h, { skipWindows: true });
-    b.group.matrixAutoUpdate = false; b.group.updateMatrix();
-    b._skipBodyIM = true;
-    b.maxHp = hp; b.hp = hp;
-    scene.add(b.group);
-    buildings.push(b);
-    grid.add(b);
-    _pendingGLBBuildings.push({ url, h, building: b, maxW: w * 2, maxD: d * 2, rotY: rotY || 0, landmark: true });
-    return b;
-  }
-
-  // ---------- Iconic Tokyo landmarks (all GLB) ----------
-  addGLBLandmark( 160, -160, 14, 14,  90, 220, BLDG_GLB_BASE + 'tokyo_tower.glb');
-  addGLBLandmark(-90,  -40,  22, 22,  75, 300, BLDG_GLB_BASE + 'twin_towers.glb');
-  addGLBLandmark( 220, -40,  18, 18, 130, 320, BLDG_GLB_BASE + 'tokyo_skytree.glb');
-  addGLBLandmark( 120,  160, 14, 14,  80, 220, BLDG_GLB_BASE + 'cocoon_tower.glb');
-  addGLBLandmark(-60,  -100, 14, 14,  80, 280, BLDG_GLB_BASE + 'roppongi_hills.glb');
-  addGLBLandmark(  80,   60, 30, 30,  20, 300, BLDG_GLB_BASE + 'tokyo_dome.glb');
-
-  // Imperial Palace area + scattered temples/shrines
-  addGLBLandmark(-180,  140, 28, 28,  30, 280, BLDG_GLB_BASE + 'pagoda.glb');
-  addGLBLandmark(-260,  100, 16, 16,  22, 140, BLDG_GLB_BASE + 'buddhist_temple.glb');
-  addGLBLandmark( 180,  260, 16, 16,  18, 120, BLDG_GLB_BASE + 'shinto_shrine.glb');
-
-  // Parks: indestructible decoration, no collision.
-  for (const p of [
-    { x: 200, z: 200, size: 36 },
-    { x: -200, z: -200, size: 36 },
-    { x: 220, z: 60, size: 28 },
-  ]) {
-    scene.add(makePark(p.x, p.z, p.size));
-  }
-
-  // ---------- Electronics District (Akihabara-style blocks) ----------
-  addGLBLandmark( -40,  200, 40, 40, 25, 350, BLDG_GLB_BASE + 'electronics_district_1.glb');
-  addGLBLandmark(-160, -260, 40, 40, 25, 350, BLDG_GLB_BASE + 'electronics_district_1.glb');
-  addGLBLandmark( 260,  160, 40, 40, 25, 350, BLDG_GLB_BASE + 'electronics_district_1.glb');
-
-  // ---------- Industrial ----------
-  addGLBLandmark(-240, -200, 60, 60, 45, 900, BLDG_GLB_BASE + 'nuclear_plant.glb');
-
-  // ---------- River + bridges ----------
-  scene.add(makeRiver(CITY_RADIUS, RIVER_Z, RIVER_WIDTH));
-  // A destructible GLB bridge at every N-S road crossing over the river
-  {
-    const bridgeGLBs = [
-      BLDG_GLB_BASE + 'bridge_1.glb',
-      BLDG_GLB_BASE + 'bridge_2.glb',
-    ];
-    let bridgeIdx = 0;
-    const deckLen = RIVER_WIDTH + 8;
-    const deckW = 8 + 3 * 2; // road width + sidewalks
-    for (let bx = -CITY_RADIUS; bx <= CITY_RADIUS; bx += BLOCK) {
-      const url = bridgeGLBs[bridgeIdx % bridgeGLBs.length];
-      bridgeIdx++;
-      addGLBLandmark(bx, RIVER_Z, deckW, deckLen, 8, 120, url, Math.PI / 2);
-    }
-  }
-
-  // Build the global body + window InstancedMeshes now that all buildings exist.
-  const bodiesIM = buildGlobalBodies(scene, buildings);
-  const windowPulse = buildGlobalWindows(scene);
-
-  // Lamp posts -- one InstancedMesh for posts and one for bulbs (was 2
-  // draw calls per lamp; ~30 lamps → 60 draws → 2 draws total).
-  {
-    const lampStep = BLOCK * 4;
-    const positions = [];
-    for (let i = -CITY_RADIUS + BLOCK; i < CITY_RADIUS; i += lampStep) {
-      for (let j = -CITY_RADIUS + BLOCK; j < CITY_RADIUS; j += lampStep) {
-        positions.push([i + BLOCK / 2 - 1, j + BLOCK / 2 - 1]);
-      }
-    }
-    if (positions.length && _propTemplates.has('street_lamp')) {
-      // v2 GLB lamps, folded into InstancedMeshes by _instanceStaticClones
-      for (const [x, z] of positions) {
-        const lamp = _cloneProp('street_lamp', 5.6);
-        lamp.position.set(x, 0, z);
-        lamp.rotation.y = Math.PI / 4;
-        lamp.matrixAutoUpdate = false; lamp.updateMatrix();
-        lamp.userData.instance = true;
-        scene.add(lamp);
-      }
-    } else if (positions.length) {
-      const postGeom = new THREE.CylinderGeometry(0.15, 0.18, 5, 6);
-      const postMat = new THREE.MeshStandardMaterial({ color: 0x222222 });
-      const bulbGeom = new THREE.SphereGeometry(0.3, 6, 6);
-      const bulbMat = new THREE.MeshStandardMaterial({ color: 0xffeeaa, emissive: 0xffeeaa, emissiveIntensity: 1.4 });
-      const postIM = new THREE.InstancedMesh(postGeom, postMat, positions.length);
-      const bulbIM = new THREE.InstancedMesh(bulbGeom, bulbMat, positions.length);
-      postIM.frustumCulled = false; bulbIM.frustumCulled = false;
-      const dummy = new THREE.Object3D();
-      for (let k = 0; k < positions.length; k++) {
-        const [x, z] = positions[k];
-        dummy.position.set(x, 2.5, z);
-        dummy.rotation.set(0, 0, 0);
-        dummy.scale.set(1, 1, 1);
-        dummy.updateMatrix();
-        postIM.setMatrixAt(k, dummy.matrix);
-        dummy.position.y = 5.0;
-        dummy.updateMatrix();
-        bulbIM.setMatrixAt(k, dummy.matrix);
-      }
-      postIM.instanceMatrix.needsUpdate = true;
-      bulbIM.instanceMatrix.needsUpdate = true;
-      scene.add(postIM);
-      scene.add(bulbIM);
-    }
-  }
-
-  let signalAnimator = null; // cycles the GLB signals' lamps (set below when the GLB is loaded)
-  // ---- Stoplights at major intersections ----
-  // 4 InstancedMeshes per stoplight component (pole, head box, red, yellow,
-  // green) shared by every intersection. Placed every 3rd block so we don't
-  // light up every single corner.
-  {
-    const intersections = [];
-    const stoplightStep = BLOCK;
-    for (let i = -CITY_RADIUS + BLOCK; i <= CITY_RADIUS - BLOCK; i += stoplightStep) {
-      for (let j = -CITY_RADIUS + BLOCK; j <= CITY_RADIUS - BLOCK; j += stoplightStep) {
-        // Skip near central plaza + reserved zones
-        if (Math.abs(i) < BLOCK && Math.abs(j) < BLOCK) continue;
-        if (isReserved(i, j)) continue;
-        intersections.push([i, j]);
-      }
-    }
-    if (intersections.length && _propTemplates.has('traffic_signal')) {
-      // v2 GLB signals on the SE corner (same spot as the procedural poles),
-      // folded into InstancedMeshes by _instanceStaticClones. The head faces +X:
-      // the near lane at this corner (z = iz + 2) carries -X traffic arriving
-      // from the east, so the lamps face that oncoming lane.
-      // Lamp lens centres in the GLB, as fractions of its height (measured from
-      // the baked texture, checked in a Blender render): red top, amber, green
-      // bottom, just in front of the +Z face.
-      const tplH = _propTemplates.get('traffic_signal').size.y;
-      const LAMPS = [
-        { color: new THREE.Color(0xff2a1a), off: [0.007, 0.889, 0.06] },
-        { color: new THREE.Color(0xffaa22), off: [0.0, 0.775, 0.06] },
-        { color: new THREE.Color(0x33ff88), off: [0.0, 0.665, 0.06] },
-      ];
-      const N = intersections.length;
-      const bulbGeom = new THREE.SphereGeometry(0.038 * tplH, 8, 6);
-      const lampIMs = LAMPS.map((l) => {
-        // One unlit material per colour; on/off is the per-instance colour
-        const im = new THREE.InstancedMesh(bulbGeom, new THREE.MeshBasicMaterial({ color: 0xffffff }), N);
-        im.frustumCulled = false;
-        return im;
-      });
-      const v = new THREE.Vector3();
-      const dummy = new THREE.Object3D();
-      const phase = new Float32Array(N);
-      for (let k = 0; k < N; k++) {
-        const [ix, iz] = intersections[k];
-        const sig = _cloneProp('traffic_signal', 6.4);
-        sig.position.set(ix + STREET / 2 + SIDEWALK_W * 0.6, 0, iz + STREET / 2 + SIDEWALK_W * 0.6);
-        sig.rotation.y = Math.PI / 2; // GLB front (+Z) -> +X, toward the oncoming lane
-        sig.matrixAutoUpdate = false; sig.updateMatrix();
-        sig.userData.instance = true;
-        scene.add(sig);
-        LAMPS.forEach((l, li) => {
-          v.set(l.off[0] * tplH, l.off[1] * tplH, l.off[2] * tplH).applyMatrix4(sig.matrix);
-          dummy.position.copy(v); dummy.updateMatrix();
-          lampIMs[li].setMatrixAt(k, dummy.matrix);
-        });
-        // Deterministic per-intersection offset so neighbouring signals are out of step
-        phase[k] = ((ix * 73856093) ^ (iz * 19349663)) >>> 0;
-      }
-      lampIMs.forEach((im) => { im.instanceMatrix.needsUpdate = true; scene.add(im); });
-      // Cycle: green 7s -> amber 2s -> red 7s. Lit lamps get a modest >1 colour
-      // so bloom picks them up without a halo; unlit lamps stay dark lenses.
-      const CYCLE = 16, ON = 1.6, OFF = 0.07;
-      const lit = new Int8Array(N).fill(-1);
-      const tmp = new THREE.Color();
-      const stateAt = (t) => (t < 7 ? 2 : t < 9 ? 1 : 0); // index into LAMPS
-      signalAnimator = {
-        update(dt, time) {
-          let changed = false;
-          for (let k = 0; k < N; k++) {
-            const st = stateAt((time + (phase[k] % 1600) / 100) % CYCLE);
-            if (st === lit[k]) continue;
-            lit[k] = st; changed = true;
-            LAMPS.forEach((l, li) => {
-              lampIMs[li].setColorAt(k, tmp.copy(l.color).multiplyScalar(li === st ? ON : OFF));
-            });
-          }
-          if (changed) lampIMs.forEach((im) => { im.instanceColor.needsUpdate = true; });
-        },
-      };
-      signalAnimator.update(0, 0);
-    } else if (intersections.length) {
-      const poleMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.85, metalness: 0.4 });
-      const headMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.7, metalness: 0.5 });
-      const redMat   = new THREE.MeshStandardMaterial({ color: 0x440000, emissive: 0xff2200, emissiveIntensity: 0.0 });
-      const yelMat   = new THREE.MeshStandardMaterial({ color: 0x443300, emissive: 0xffaa11, emissiveIntensity: 0.0 });
-      const grnMat   = new THREE.MeshStandardMaterial({ color: 0x004411, emissive: 0x33ff66, emissiveIntensity: 0.0 });
-      // We want one of {red, yellow, green} on per stoplight, so we'll
-      // create three separate IMs sized to whatever subset of intersections
-      // gets that colour and bake the live colour by setting its emissive
-      // intensity at construction time. Per-instance emissive intensity
-      // isn't directly supported, so we colour the bucket and skip per-
-      // instance variation.
-      const poleGeom = new THREE.CylinderGeometry(0.18, 0.22, 5.5, 6);
-      const headGeom = new THREE.BoxGeometry(0.7, 1.6, 0.5);
-      const lightGeom = new THREE.SphereGeometry(0.18, 8, 8);
-      const N = intersections.length;
-      const poleIM = new THREE.InstancedMesh(poleGeom, poleMat, N);
-      const headIM = new THREE.InstancedMesh(headGeom, headMat, N);
-      const redIM  = new THREE.InstancedMesh(lightGeom, redMat, N);
-      const yelIM  = new THREE.InstancedMesh(lightGeom, yelMat, N);
-      const grnIM  = new THREE.InstancedMesh(lightGeom, grnMat, N);
-      poleIM.frustumCulled = headIM.frustumCulled = redIM.frustumCulled = yelIM.frustumCulled = grnIM.frustumCulled = false;
-      const dummy = new THREE.Object3D();
-      // Use instance color attr on the light IMs to selectively light one
-      // bulb per stoplight. Off bulbs get a near-black colour modulator
-      // (with the IM's MeshStandardMaterial having low base emissiveIntensity
-      // already, this kills the glow). Since per-instance EMISSIVE isn't
-      // supported, we instead use 3 different base materials with full
-      // emissive intensity and use a SEPARATE OFF-stack of small black
-      // capper boxes drawn over the inactive bulbs. Simpler: just keep
-      // all 3 bulbs always lit but dimmed -- works fine visually given
-      // bloom is doing the heavy lifting.
-      for (let k = 0; k < N; k++) {
-        const [ix, iz] = intersections[k];
-        // Place on the SE corner of the intersection so it doesn't sit in
-        // the road. The pole centre is offset diagonally outward by one
-        // sidewalk + half-block.
-        const cornerX = ix + STREET / 2 + SIDEWALK_W * 0.6;
-        const cornerZ = iz + STREET / 2 + SIDEWALK_W * 0.6;
-        // Pole
-        dummy.position.set(cornerX, 2.75, cornerZ);
-        dummy.rotation.set(0, 0, 0);
-        dummy.scale.set(1, 1, 1);
-        dummy.updateMatrix();
-        poleIM.setMatrixAt(k, dummy.matrix);
-        // Head (signal box on top of pole)
-        dummy.position.set(cornerX, 5.6, cornerZ);
-        dummy.updateMatrix();
-        headIM.setMatrixAt(k, dummy.matrix);
-        // Three lights stacked vertically (red top, yellow mid, green bottom)
-        for (const [im, yOff] of [[redIM, 6.15], [yelIM, 5.6], [grnIM, 5.05]]) {
-          dummy.position.set(cornerX, yOff, cornerZ + 0.27);
-          dummy.updateMatrix();
-          im.setMatrixAt(k, dummy.matrix);
-        }
-      }
-      poleIM.instanceMatrix.needsUpdate = true;
-      headIM.instanceMatrix.needsUpdate = true;
-      // Set the active emissive intensity. We dim 2 of 3 lights heavily so
-      // it reads as one colour active + two dim, like a real signal.
-      redMat.emissiveIntensity = 1.8;
-      yelMat.emissiveIntensity = 0.3;
-      grnMat.emissiveIntensity = 0.3;
-      redIM.instanceMatrix.needsUpdate = true;
-      yelIM.instanceMatrix.needsUpdate = true;
-      grnIM.instanceMatrix.needsUpdate = true;
-      scene.add(poleIM); scene.add(headIM);
-      scene.add(redIM); scene.add(yelIM); scene.add(grnIM);
-    }
-  }
-
-  // ---- Street name signs ----
-  // Cross-arm signs at every other intersection on the NW corner (so
-  // they don't pile up with the stoplights on the SE corner). One pole
-  // + horizontal cross-arm + two white sign plates per intersection.
-  // Five IMs total drive the entire grid.
-  {
-    const signStep = BLOCK * 2;
-    const corners = [];
-    for (let i = -CITY_RADIUS + BLOCK; i <= CITY_RADIUS - BLOCK; i += signStep) {
-      for (let j = -CITY_RADIUS + BLOCK; j <= CITY_RADIUS - BLOCK; j += signStep) {
-        if (Math.abs(i) < BLOCK && Math.abs(j) < BLOCK) continue;
-        if (isReserved(i, j)) continue;
-        corners.push([i, j]);
-      }
-    }
-    if (corners.length && _propTemplates.has('street_sign')) {
-      // v2 GLB blue street-name signs on the NW corner
-      for (const [ix, iz] of corners) {
-        const sign = _cloneProp('street_sign', 4.6);
-        sign.position.set(ix - STREET / 2 - SIDEWALK_W * 0.6, 0, iz - STREET / 2 - SIDEWALK_W * 0.6);
-        sign.rotation.y = Math.PI / 4;
-        sign.matrixAutoUpdate = false; sign.updateMatrix();
-        sign.userData.instance = true;
-        scene.add(sign);
-      }
-    } else if (corners.length) {
-      const N = corners.length;
-      const poleMat  = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.85, metalness: 0.4 });
-      const armMat   = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.85 });
-      const plateMat = new THREE.MeshStandardMaterial({
-        color: 0xeeeeee, roughness: 0.5,
-        emissive: 0xeeeeee, emissiveIntensity: 0.3,
-      });
-      const textMat  = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.7 });
-      const poleGeom  = new THREE.CylinderGeometry(0.13, 0.16, 4.5, 6);
-      const armGeom   = new THREE.BoxGeometry(2.6, 0.12, 0.12);
-      const plateGeom = new THREE.BoxGeometry(2.0, 0.55, 0.06);
-      // "Text" stripe: tiny darker box on top of the plate that reads as
-      // a placeholder for the street name without requiring a canvas.
-      const textGeom  = new THREE.BoxGeometry(1.6, 0.18, 0.02);
-      const poleIM  = new THREE.InstancedMesh(poleGeom, poleMat, N);
-      const armIM   = new THREE.InstancedMesh(armGeom, armMat, N);
-      // Two plates per intersection (one per cross street, perpendicular)
-      const plateIM = new THREE.InstancedMesh(plateGeom, plateMat, N * 2);
-      const textIM  = new THREE.InstancedMesh(textGeom, textMat, N * 2);
-      [poleIM, armIM, plateIM, textIM].forEach(im => { im.frustumCulled = false; });
-      const dummy = new THREE.Object3D();
-      for (let k = 0; k < N; k++) {
-        const [ix, iz] = corners[k];
-        // NW corner of the intersection
-        const cx = ix - STREET / 2 - SIDEWALK_W * 0.6;
-        const cz = iz - STREET / 2 - SIDEWALK_W * 0.6;
-        // Pole
-        dummy.position.set(cx, 2.25, cz);
-        dummy.rotation.set(0, 0, 0);
-        dummy.scale.set(1, 1, 1); dummy.updateMatrix();
-        poleIM.setMatrixAt(k, dummy.matrix);
-        // Cross-arm (single horizontal arm; signs hang off both sides)
-        dummy.position.set(cx, 4.2, cz);
-        dummy.rotation.set(0, Math.PI / 4, 0); // diagonal so two perpendicular signs read clearly
-        dummy.updateMatrix();
-        armIM.setMatrixAt(k, dummy.matrix);
-        // Sign plate 1 -- N/S street, on +X end of the arm
-        const arm1 = { dx: Math.cos(Math.PI / 4) * 0.95, dz: Math.sin(Math.PI / 4) * 0.95 };
-        dummy.position.set(cx + arm1.dx, 4.0, cz + arm1.dz);
-        dummy.rotation.set(0, 0, 0); // facing +Z
-        dummy.updateMatrix();
-        plateIM.setMatrixAt(k * 2, dummy.matrix);
-        // Text band on plate 1
-        dummy.position.set(cx + arm1.dx, 4.05, cz + arm1.dz + 0.04);
-        dummy.updateMatrix();
-        textIM.setMatrixAt(k * 2, dummy.matrix);
-        // Sign plate 2 -- E/W street, on -X end of the arm, perpendicular
-        const arm2 = { dx: -arm1.dx, dz: -arm1.dz };
-        dummy.position.set(cx + arm2.dx, 4.0, cz + arm2.dz);
-        dummy.rotation.set(0, Math.PI / 2, 0); // facing +X
-        dummy.updateMatrix();
-        plateIM.setMatrixAt(k * 2 + 1, dummy.matrix);
-        // Text band on plate 2
-        dummy.position.set(cx + arm2.dx + 0.04, 4.05, cz + arm2.dz);
-        dummy.updateMatrix();
-        textIM.setMatrixAt(k * 2 + 1, dummy.matrix);
-      }
-      [poleIM, armIM, plateIM, textIM].forEach(im => {
-        im.instanceMatrix.needsUpdate = true; scene.add(im);
-      });
-    }
-  }
-
-  // ---- Crosswalks at major (every-3rd-block) intersections ----
-  // Each crossing is 5 white stripes; we lay them on the four approach
-  // sides per intersection. Instanced once for the whole city.
-  {
-    const stoplightStep = BLOCK;
-    const stripeMat = new THREE.MeshStandardMaterial({ color: 0xeeeeee, roughness: 0.8, emissive: 0x333333, emissiveIntensity: 0.05 });
-    const stripeGeom = new THREE.PlaneGeometry(0.7, STREET - 1.6);
-    const positions = [];
-    const dummy = new THREE.Object3D();
-    const STRIPES = 5;
-    const STRIPE_SPACING = 0.95;
-    for (let i = -CITY_RADIUS + BLOCK; i <= CITY_RADIUS - BLOCK; i += stoplightStep) {
-      for (let j = -CITY_RADIUS + BLOCK; j <= CITY_RADIUS - BLOCK; j += stoplightStep) {
-        if (Math.abs(i) < BLOCK && Math.abs(j) < BLOCK) continue;
-        if (isReserved(i, j)) continue;
-        // Four crossings per intersection: N, S, E, W of the intersection centre
-        const crossings = [
-          { x: i, z: j + STREET / 2 + 1.2, axis: 'x' }, // north crossing (perpendicular to z-street)
-          { x: i, z: j - STREET / 2 - 1.2, axis: 'x' },
-          { x: i + STREET / 2 + 1.2, z: j, axis: 'z' },
-          { x: i - STREET / 2 - 1.2, z: j, axis: 'z' },
-        ];
-        for (const c of crossings) {
-          for (let s = 0; s < STRIPES; s++) {
-            const offset = (s - (STRIPES - 1) / 2) * STRIPE_SPACING;
-            if (c.axis === 'x') {
-              positions.push({ x: c.x + offset, y: 0.075, z: c.z, rotY: 0 });
-            } else {
-              positions.push({ x: c.x, y: 0.075, z: c.z + offset, rotY: Math.PI / 2 });
-            }
-          }
-        }
-      }
-    }
-    if (positions.length) {
-      const im = new THREE.InstancedMesh(stripeGeom, stripeMat, positions.length);
-      im.frustumCulled = false;
-      im.receiveShadow = true;
-      for (let k = 0; k < positions.length; k++) {
-        const p = positions[k];
-        dummy.position.set(p.x, p.y, p.z);
-        dummy.rotation.set(-Math.PI / 2, 0, p.rotY);
-        dummy.scale.set(1, 1, 1);
-        dummy.updateMatrix();
-        im.setMatrixAt(k, dummy.matrix);
-      }
-      im.instanceMatrix.needsUpdate = true;
-      scene.add(im);
-    }
-  }
-
-  // ---- Street trees scattered on sidewalks ----
-  // Uses GLB tree templates if loaded, else procedural fallback via makeTree.
-  {
-    const treePositions = [];
-    const STREET_OFFSET = STREET / 2 + 2.4;
-    for (let i = -CITY_RADIUS + BLOCK; i <= CITY_RADIUS - BLOCK; i += BLOCK) {
-      for (let along = -CITY_RADIUS + 12; along < CITY_RADIUS; along += 18) {
-        if (isReserved(along, i + STREET_OFFSET) || Math.abs(along) < BLOCK / 2) continue;
-        if (Math.random() < 0.55) {
-          treePositions.push({ x: along, z: i + STREET_OFFSET, scale: 0.8 + Math.random() * 0.5 });
-        }
-        if (Math.random() < 0.55) {
-          treePositions.push({ x: along, z: i - STREET_OFFSET, scale: 0.8 + Math.random() * 0.5 });
-        }
-      }
-    }
-    for (const t of treePositions) {
-      scene.add(makeTree(t.x, t.z, t.scale));
-    }
-  }
-
-  // ---- Vending machines at street corners ----
-  // 3 instanced meshes, one per colour. Iconic Tokyo street furniture --
-  // cheap, glowing, and a great bloom contributor.
-  {
-    const VENDING_COLORS = [
-      { color: 0xc12030, name: 'red'  },
-      { color: 0x2266aa, name: 'blue' },
-      { color: 0x33aa55, name: 'green'},
-    ];
-    const buckets = VENDING_COLORS.map(() => []);
-    const vGeom = new THREE.BoxGeometry(1.1, 2.4, 0.7);
-    // Place at every 5th intersection corner (spacing dense enough to feel
-    // urban but not blanket-cover the entire city)
-    const step = BLOCK * 2;
-    for (let i = -CITY_RADIUS + BLOCK; i <= CITY_RADIUS - BLOCK; i += step) {
-      for (let j = -CITY_RADIUS + BLOCK; j <= CITY_RADIUS - BLOCK; j += step) {
-        if (Math.abs(i) < BLOCK && Math.abs(j) < BLOCK) continue;
-        if (isReserved(i, j)) continue;
-        const cornerX = i + STREET / 2 + 2.0;
-        const cornerZ = j + STREET / 2 + 2.0;
-        const bIdx = Math.floor(Math.random() * VENDING_COLORS.length);
-        buckets[bIdx].push({ x: cornerX, z: cornerZ });
-        // Sometimes add a 2nd machine adjacent to make a bank-of-vendors
-        if (Math.random() < 0.4) {
-          const bIdx2 = Math.floor(Math.random() * VENDING_COLORS.length);
-          buckets[bIdx2].push({ x: cornerX + 1.3, z: cornerZ });
-        }
-      }
-    }
-    const dummy = new THREE.Object3D();
-    for (let i = 0; i < VENDING_COLORS.length; i++) {
-      const list = buckets[i];
-      if (!list.length) continue;
-      const c = VENDING_COLORS[i].color;
-      const mat = new THREE.MeshStandardMaterial({
-        color: c, emissive: c, emissiveIntensity: 0.6, roughness: 0.55, metalness: 0.3,
-      });
-      const im = new THREE.InstancedMesh(vGeom, mat, list.length);
-      im.frustumCulled = false;
-      for (let k = 0; k < list.length; k++) {
-        const p = list[k];
-        dummy.position.set(p.x, 1.2, p.z);
-        dummy.rotation.set(0, Math.random() * Math.PI * 2, 0);
-        dummy.scale.set(1, 1, 1);
-        dummy.updateMatrix();
-        im.setMatrixAt(k, dummy.matrix);
-      }
-      im.instanceMatrix.needsUpdate = true;
-      scene.add(im);
-    }
-  }
-
-  // ---- Lamp-post ground glow patches ----
-  // A small amber glow disc under every lamp so the lighting reads even
-  // when the actual point lights are off (which they always are -- the
-  // lamps were always emissive bulbs without dynamic light, but the glow
-  // patches sell the illusion of dropped light).
-  {
-    const glowMat = new THREE.MeshBasicMaterial({
-      color: 0xffd180, transparent: true, opacity: 0.25, depthWrite: false,
-    });
-    const glowGeom = new THREE.CircleGeometry(3.6, 16);
-    const lampStep = BLOCK * 4;
-    const positions = [];
-    for (let i = -CITY_RADIUS + BLOCK; i < CITY_RADIUS; i += lampStep) {
-      for (let j = -CITY_RADIUS + BLOCK; j < CITY_RADIUS; j += lampStep) {
-        positions.push([i + BLOCK / 2 - 1, j + BLOCK / 2 - 1]);
-      }
-    }
-    if (positions.length) {
-      const im = new THREE.InstancedMesh(glowGeom, glowMat, positions.length);
-      im.frustumCulled = false;
-      const dummy = new THREE.Object3D();
-      for (let k = 0; k < positions.length; k++) {
-        const [x, z] = positions[k];
-        dummy.position.set(x, 0.18, z);
-        dummy.rotation.set(-Math.PI / 2, 0, 0);
-        dummy.scale.set(1, 1, 1);
-        dummy.updateMatrix();
-        im.setMatrixAt(k, dummy.matrix);
-      }
-      im.instanceMatrix.needsUpdate = true;
-      scene.add(im);
-    }
-  }
-
-  // ---- Telephone poles + sagging power lines ----
-  // Poles run along every other E-W street, alternating sides. Each
-  // pole is a wooden cylinder + horizontal cross-arm + 3 ceramic
-  // insulators + 3 power lines sagging to the next pole.
-  {
-    const poleMat   = new THREE.MeshStandardMaterial({ color: 0x4a3a28, roughness: 0.95 });
-    const armMat    = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.85 });
-    const insMat    = new THREE.MeshStandardMaterial({ color: 0xeae3d0, roughness: 0.5 });
-    const cableMat  = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.95 });
-    const POLE_H = 7.0;
-    const ARM_W = 2.4;
-    const SPAN = BLOCK;            // distance between consecutive poles
-    const STREET_OFFSET_P = STREET / 2 + 1.6;
-    const poles = []; // {x, z}
-    for (let i = -CITY_RADIUS + BLOCK * 2; i <= CITY_RADIUS - BLOCK * 2; i += BLOCK * 2) {
-      // Alternate side per row so the sky doesn't get a uniform grid
-      const side = (Math.floor((i + CITY_RADIUS) / BLOCK) % 2 === 0) ? 1 : -1;
-      const z = i + side * STREET_OFFSET_P;
-      for (let x = -CITY_RADIUS + BLOCK; x <= CITY_RADIUS - BLOCK; x += SPAN) {
-        if (isReserved(x, z) || Math.abs(x) < BLOCK) continue;
-        poles.push({ x, z });
-      }
-    }
-    if (poles.length) {
-      // Pole InstancedMesh
-      const poleGeom = new THREE.CylinderGeometry(0.18, 0.22, POLE_H, 6);
-      const poleIM = new THREE.InstancedMesh(poleGeom, poleMat, poles.length);
-      poleIM.frustumCulled = false;
-      // Cross-arm IM (one per pole)
-      const armGeom = new THREE.BoxGeometry(ARM_W, 0.18, 0.18);
-      const armIM = new THREE.InstancedMesh(armGeom, armMat, poles.length);
-      armIM.frustumCulled = false;
-      // Insulator IM (3 per pole)
-      const insGeom = new THREE.CylinderGeometry(0.13, 0.13, 0.4, 6);
-      const insIM = new THREE.InstancedMesh(insGeom, insMat, poles.length * 3);
-      insIM.frustumCulled = false;
-      const dummy = new THREE.Object3D();
-      for (let k = 0; k < poles.length; k++) {
-        const p = poles[k];
-        dummy.position.set(p.x, POLE_H / 2, p.z); dummy.rotation.set(0,0,0); dummy.scale.set(1,1,1); dummy.updateMatrix();
-        poleIM.setMatrixAt(k, dummy.matrix);
-        dummy.position.set(p.x, POLE_H - 0.4, p.z); dummy.updateMatrix();
-        armIM.setMatrixAt(k, dummy.matrix);
-        for (let i = -1; i <= 1; i++) {
-          dummy.position.set(p.x + i * (ARM_W / 2 - 0.2), POLE_H - 0.2, p.z);
-          dummy.updateMatrix();
-          insIM.setMatrixAt(k * 3 + (i + 1), dummy.matrix);
-        }
-      }
-      poleIM.instanceMatrix.needsUpdate = true;
-      armIM.instanceMatrix.needsUpdate = true;
-      insIM.instanceMatrix.needsUpdate = true;
-      scene.add(poleIM); scene.add(armIM); scene.add(insIM);
-
-      // Sagging cables between consecutive poles in each row
-      // Group poles by z (same row) and sort by x
-      const rows = new Map();
-      for (const p of poles) {
-        const key = Math.round(p.z);
-        if (!rows.has(key)) rows.set(key, []);
-        rows.get(key).push(p);
-      }
-      for (const arr of rows.values()) {
-        arr.sort((a, b) => a.x - b.x);
-        for (let n = 0; n + 1 < arr.length; n++) {
-          const a = arr[n], b = arr[n + 1];
-          if (b.x - a.x > SPAN * 1.5) continue; // skip across reserved gaps
-          for (let line = 0; line < 3; line++) {
-            const offset = (line - 1) * (ARM_W / 2 - 0.2);
-            const start = new THREE.Vector3(a.x + offset, POLE_H - 0.2, a.z);
-            const sag   = new THREE.Vector3((a.x + b.x) / 2 + offset, POLE_H - 0.7, (a.z + b.z) / 2);
-            const end   = new THREE.Vector3(b.x + offset, POLE_H - 0.2, b.z);
-            const curve = new THREE.QuadraticBezierCurve3(start, sag, end);
-            const tube = new THREE.Mesh(
-              new THREE.TubeGeometry(curve, 8, 0.04, 4, false),
-              cableMat
-            );
-            tube.matrixAutoUpdate = false; tube.updateMatrix();
-            tube.userData.batch = true;
-            scene.add(tube);
-          }
-        }
-      }
-    }
-  }
-
-  // ---- Manhole covers on streets ----
-  {
-    const manholeMat = new THREE.MeshStandardMaterial({ color: 0x252525, roughness: 0.8, metalness: 0.4 });
-    const manholeGeom = new THREE.CylinderGeometry(1.05, 1.05, 0.06, 18);
-    const manholes = [];
-    // Drop a manhole every BLOCK along each street, slight offset variation
-    for (let i = -CITY_RADIUS + BLOCK; i <= CITY_RADIUS - BLOCK; i += BLOCK) {
-      for (let j = -CITY_RADIUS + BLOCK; j <= CITY_RADIUS - BLOCK; j += BLOCK) {
-        // E-W street at z=i, manhole somewhere along x mid-block
-        const x1 = j + (Math.random() - 0.5) * (BLOCK * 0.6);
-        if (Math.abs(x1) > 8 && !isReserved(x1, i)) {
-          manholes.push({ x: x1, z: i + (Math.random() - 0.5) * 1.5 });
-        }
-      }
-    }
-    if (manholes.length) {
-      const im = new THREE.InstancedMesh(manholeGeom, manholeMat, manholes.length);
-      im.frustumCulled = false;
-      const dummy = new THREE.Object3D();
-      for (let k = 0; k < manholes.length; k++) {
-        const m = manholes[k];
-        dummy.position.set(m.x, 0.085, m.z);
-        dummy.rotation.set(0, Math.random() * Math.PI * 2, 0);
-        dummy.scale.set(1, 1, 1);
-        dummy.updateMatrix();
-        im.setMatrixAt(k, dummy.matrix);
-      }
-      im.instanceMatrix.needsUpdate = true;
-      scene.add(im);
-    }
-  }
-
-  // ---- Parked cars along sidewalks (GLB clones) ----
-  {
-    const STREET_OFFSET_P = STREET / 2 + 4.8;
-    const positions = [];
-    for (let i = -CITY_RADIUS + BLOCK; i <= CITY_RADIUS - BLOCK; i += BLOCK) {
-      for (let along = -CITY_RADIUS + 14; along < CITY_RADIUS; along += 6) {
-        if (isReserved(along, i + STREET_OFFSET_P) || Math.abs(along) < BLOCK / 2) continue;
-        if (Math.random() < 0.18) positions.push({ x: along, z: i + STREET_OFFSET_P, dir: 1 });
-        if (Math.random() < 0.18) positions.push({ x: along, z: i - STREET_OFFSET_P, dir: -1 });
-      }
-    }
-    const parkable = _carTemplates.filter((t) => t.parked && _carFor(t));
-    if (parkable.length > 0) {
-      for (const p of positions) {
-        const tpl = parkable[Math.floor(Math.random() * parkable.length)];
-        const clone = _cloneCarScene(tpl);
-        const size = tpl.box.getSize(new THREE.Vector3());
-        const targetLen = _carTargetLen(tpl);
-        const s = targetLen / Math.max(size.x, size.y, size.z);
-        clone.scale.setScalar(s);
-        clone.updateMatrixWorld(true);
-        const cloneBox = new THREE.Box3().setFromObject(clone);
-        const yaw = p.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
-        clone.position.set(p.x, -cloneBox.min.y, p.z);
-        clone.rotation.y = yaw;
-        clone.matrixAutoUpdate = false; clone.updateMatrix();
-        clone.userData.instance = true; // folded into InstancedMeshes by _instanceStaticClones
-        scene.add(clone);
-      }
-    }
-  }
-
-  // ---- Bicycles parked at sidewalks ----
-  // Iconic Tokyo street-side cycle parking. We use 3 IMs (frame, front
-  // wheel, back wheel) so the whole population renders in 3 draw calls.
-  // Wheels are vertical (rotated to align with the bike's travel axis).
-  {
-    const bikePoses = [];
-    const STREET_OFF_BIKE = STREET / 2 + SIDEWALK_W * 0.55;
-    for (let i = -CITY_RADIUS + BLOCK; i <= CITY_RADIUS - BLOCK; i += BLOCK) {
-      for (let along = -CITY_RADIUS + 8; along < CITY_RADIUS; along += 4.5) {
-        if (Math.abs(along) < BLOCK / 2) continue;
-        // North side of E-W street
-        if (Math.random() < 0.10) {
-          const z = i + STREET_OFF_BIKE + (Math.random() - 0.5) * 0.5;
-          if (!isReserved(along, z)) bikePoses.push({ x: along, z, yaw: Math.PI / 2 + (Math.random() - 0.5) * 0.4 });
-        }
-        // South side of E-W street
-        if (Math.random() < 0.10) {
-          const z = i - STREET_OFF_BIKE + (Math.random() - 0.5) * 0.5;
-          if (!isReserved(along, z)) bikePoses.push({ x: along, z, yaw: Math.PI / 2 + (Math.random() - 0.5) * 0.4 });
-        }
-      }
-    }
-    if (bikePoses.length) {
-      const frameMat = new THREE.MeshStandardMaterial({ color: 0x222a33, roughness: 0.55, metalness: 0.6 });
-      const wheelMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.95 });
-      // Frame approximated as a thin box (1.6u long, 0.7u tall, 0.06u wide)
-      const frameGeom = new THREE.BoxGeometry(1.6, 0.7, 0.06);
-      const wheelGeom = new THREE.CylinderGeometry(0.32, 0.32, 0.05, 10);
-      const seatGeom  = new THREE.BoxGeometry(0.22, 0.08, 0.08);
-      const handleGeom = new THREE.BoxGeometry(0.45, 0.06, 0.06);
-      const frameIM = new THREE.InstancedMesh(frameGeom, frameMat, bikePoses.length);
-      const fwIM    = new THREE.InstancedMesh(wheelGeom, wheelMat, bikePoses.length);
-      const bwIM    = new THREE.InstancedMesh(wheelGeom, wheelMat, bikePoses.length);
-      const seatIM  = new THREE.InstancedMesh(seatGeom, frameMat, bikePoses.length);
-      const handleIM = new THREE.InstancedMesh(handleGeom, frameMat, bikePoses.length);
-      [frameIM, fwIM, bwIM, seatIM, handleIM].forEach(im => { im.frustumCulled = false; });
-      const dummy = new THREE.Object3D();
-      for (let k = 0; k < bikePoses.length; k++) {
-        const b = bikePoses[k];
-        // Frame: tilted ~12° "leaning on a kickstand" lean for realism
-        const lean = (Math.random() < 0.5 ? 1 : -1) * 0.18;
-        // Travel direction is along the street (axis depends on placement),
-        // approximated by the yaw stored above. Frame box's long axis is X
-        // so we rotate Y by yaw to align with the street.
-        dummy.position.set(b.x, 0.5, b.z);
-        dummy.rotation.set(0, b.yaw, lean);
-        dummy.scale.set(1, 1, 1); dummy.updateMatrix();
-        frameIM.setMatrixAt(k, dummy.matrix);
-        // Wheels: vertical (rot.x = π/2), positioned at frame ends along yaw
-        const fwd = new THREE.Vector3(Math.cos(b.yaw), 0, -Math.sin(b.yaw));
-        dummy.position.set(b.x + fwd.x * 0.7, 0.32, b.z + fwd.z * 0.7);
-        dummy.rotation.set(Math.PI / 2, 0, b.yaw);
-        dummy.updateMatrix(); fwIM.setMatrixAt(k, dummy.matrix);
-        dummy.position.set(b.x - fwd.x * 0.7, 0.32, b.z - fwd.z * 0.7);
-        dummy.rotation.set(Math.PI / 2, 0, b.yaw);
-        dummy.updateMatrix(); bwIM.setMatrixAt(k, dummy.matrix);
-        // Seat
-        dummy.position.set(b.x - fwd.x * 0.2, 0.95, b.z - fwd.z * 0.2);
-        dummy.rotation.set(0, b.yaw, lean);
-        dummy.updateMatrix(); seatIM.setMatrixAt(k, dummy.matrix);
-        // Handlebar
-        dummy.position.set(b.x + fwd.x * 0.55, 0.9, b.z + fwd.z * 0.55);
-        dummy.rotation.set(0, b.yaw + Math.PI / 2, lean);
-        dummy.updateMatrix(); handleIM.setMatrixAt(k, dummy.matrix);
-      }
-      [frameIM, fwIM, bwIM, seatIM, handleIM].forEach(im => {
-        im.instanceMatrix.needsUpdate = true; scene.add(im);
-      });
-    }
-  }
-
-  // ---- Vending machines (v2 GLB) ----
-  // Pairs of drink machines backed against the NE corner of intersections,
-  // facing the sidewalk. Only placed when the GLB loaded (no procedural one).
-  if (_propTemplates.has('vending_machine')) {
-    const vmStep = BLOCK * 2;
-    for (let i = -CITY_RADIUS + BLOCK; i <= CITY_RADIUS - BLOCK; i += vmStep) {
-      for (let j = -CITY_RADIUS + BLOCK * 2; j <= CITY_RADIUS - BLOCK; j += vmStep) {
-        if (Math.abs(i) < BLOCK && Math.abs(j) < BLOCK) continue;
-        if (isReserved(i, j)) continue;
-        // Building side of the sidewalk, a few units along the street from the corner
-        const z = j - STREET / 2 - SIDEWALK_W * 0.85;
-        for (let n = 0; n < 2; n++) {
-          const vm = _cloneProp('vending_machine', 2.2);
-          vm.position.set(i + STREET / 2 + 3 + n * 1.0, 0, z);
-          vm.rotation.y = 0; // front (+Z) faces the street at z=j; back is against the block
-          vm.matrixAutoUpdate = false; vm.updateMatrix();
-          vm.userData.instance = true;
-          scene.add(vm);
-        }
-      }
-    }
-  }
-
-  // ---- Police koban (交番) ----
-  // Small two-story police box. Iconic blue uniformed officer would stand
-  // outside, but at this scale the box itself reads as one. Single Group.
-  {
-    const koban = _propOrProc('koban', makePoliceKoban);
-    const kx = 27, kz = 27; // NE corner of the spawn plaza, facing the street
-    if (!isReserved(kx, kz, 'koban')) {
-      koban.position.set(kx, 0, kz);
-      // v2 GLB door faces +Z: turn it toward the plaza centre
-      if (_propTemplates.has('koban')) koban.rotation.y = -3 * Math.PI / 4;
-      koban.matrixAutoUpdate = false; koban.updateMatrix();
-      scene.add(koban);
-    }
-  }
-
-  // ---- Ramen yatai cluster (ramen food carts) ----
-  // 2 carts side-by-side with red chochin lanterns + steam rising. Placed
-  // at a corner of the spawn plaza.
-  {
-    // v2: two GLB carts along +x (same footprint as the procedural pair)
-    let yatai = makeRamenYatai();
-    if (_propTemplates.has('yatai_stall')) {
-      const pair = new THREE.Group();
-      for (const cx of [2.75, 8.25]) {
-        const cart = _cloneProp('yatai_stall', 3.4);
-        cart.position.x = cx;
-        cart.rotation.y = (Math.random() - 0.5) * 0.3;
-        pair.add(cart);
-      }
-      yatai = pair;
-    }
-    // Carts extend +x from the anchor (2 x 5.5u), so the cluster spans
-    // roughly x -33..-23 in the NW corner of the spawn plaza.
-    const yx = -31, yz = 29;
-    if (!isReserved(yx, yz, 'yatai')) {
-      yatai.position.set(yx, 0, yz);
-      yatai.matrixAutoUpdate = false; yatai.updateMatrix();
-      scene.add(yatai);
-    }
-  }
-
-  // ---- Torii gate (神社の鳥居) ----
-  // Big red Japanese gate at the entrance to Park 1. Two pillars, kasagi
-  // (top beam), nuki (lower cross-beam). Pure visual landmark.
-  {
-    const torii = _propOrProc('torii_gate', makeToriiGate);
-    torii.position.set(200, 0, 175); // just south of Park 1 (200, 200)
-    torii.rotation.y = 0;
-    // Freeze after positioning. (The factory used to freeze the matrix
-    // itself, so this gate stayed at the origin and clipped the kaiju at
-    // every spawn.)
-    torii.matrixAutoUpdate = false; torii.updateMatrix();
-    scene.add(torii);
-  }
-
-  // ---- Pigeon flock (animated) ----
-  // 14 small bird silhouettes flying in a slow circular pattern overhead.
-  // Wings flap on a cosine curve. Returns an animator pushed onto
-  // cityAnimators that the main game loop will tick each frame.
-  const flock = makePigeonFlock(scene);
-
-  // ---- Subway entrance kiosks ----
-  // Small 4u-tall kiosk with a roof, dark stairwell descending into it,
-  // yellow safety railings, and a "地下鉄" sign. Dropped at a few major
-  // intersections.
-  {
-    const subwayPositions = [
-      { x:  60, z:  60 }, { x: -100, z: 100 }, { x:  60, z: -200 },
-      { x: -60, z: -60 }, { x: 200, z: 100 }, { x: -200, z:  40 },
-    ];
-    for (const p of subwayPositions) {
-      if (isReserved(p.x, p.z)) continue;
-      const sub = _propOrProc('subway_entrance', makeSubwayEntrance);
-      sub.position.set(p.x, 0, p.z);
-      sub.matrixAutoUpdate = false; sub.updateMatrix();
-      scene.add(sub);
-    }
-  }
-
-  // Fold static props into a handful of draw calls (was ~1 per tree/car/strip).
-  _instanceStaticClones(scene);
-  _mergeStaticMeshes(scene);
-
-  const animators = [flock];
-  if (signalAnimator) animators.push(signalAnimator);
-  if (windowPulse) animators.push(windowPulse);
-  return { buildings, grid, bodiesIM, cityAnimators: animators, cityRadius: CITY_RADIUS };
-}
-
-// Tokyo "koban" -- small two-story police box. Sky-blue trim, white wall,
-// red rooflight, "交番" sign over the door.
-function makePoliceKoban() {
-  const g = new THREE.Group();
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0xd0d8d0, roughness: 0.7 });
-  const trimMat = new THREE.MeshStandardMaterial({ color: 0x2a4a8a, roughness: 0.5, metalness: 0.3 });
-  const roofMat = new THREE.MeshStandardMaterial({ color: 0x223344, roughness: 0.6 });
-  const lightMat = new THREE.MeshStandardMaterial({ color: 0xff3344, emissive: 0xff3344, emissiveIntensity: 2.5 });
-  const doorMat  = new THREE.MeshStandardMaterial({ color: 0x88aacc, emissive: 0x445577, emissiveIntensity: 0.4, roughness: 0.2 });
-  // Body (two-story)
-  const body = new THREE.Mesh(new THREE.BoxGeometry(6, 7, 5.5), wallMat);
-  body.position.y = 3.5; g.add(body);
-  // Blue trim band
-  const trim = new THREE.Mesh(new THREE.BoxGeometry(6.05, 0.5, 5.55), trimMat);
-  trim.position.y = 4.0; g.add(trim);
-  // Pitched roof
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(4.2, 1.6, 4), roofMat);
-  roof.position.y = 7 + 0.8;
-  roof.rotation.y = Math.PI / 4;
-  g.add(roof);
-  // Roof "police" red light
-  const lightStand = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.6, 0.2), trimMat);
-  lightStand.position.set(0, 7.7 + 0.4, 0); g.add(lightStand);
-  const redLight = new THREE.Mesh(new THREE.SphereGeometry(0.5, 12, 8), lightMat);
-  redLight.position.set(0, 7.7 + 1.0, 0); g.add(redLight);
-  // Glass door (front)
-  const door = new THREE.Mesh(new THREE.BoxGeometry(1.8, 3.0, 0.1), doorMat);
-  door.position.set(0, 1.5, 5.5 / 2 + 0.06); g.add(door);
-  // 交番 sign band over the door
-  const signMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xeeeeee, emissiveIntensity: 0.6 });
-  const sign = new THREE.Mesh(new THREE.BoxGeometry(4, 0.6, 0.1), signMat);
-  sign.position.set(0, 4.4, 5.5 / 2 + 0.06); g.add(sign);
-  // Side small windows
-  const winMat = new THREE.MeshStandardMaterial({ color: 0x224466, emissive: 0x336688, emissiveIntensity: 0.5, roughness: 0.2 });
-  for (const sx of [-1, 1]) {
-    const w1 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.2, 1.6), winMat);
-    w1.position.set(sx * 3.05, 5.0, 0); g.add(w1);
-    const w2 = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.2, 0.1), winMat);
-    w2.position.set(sx * 1.6, 5.0, 5.5 / 2 + 0.05); g.add(w2);
-  }
-  // Matrix is left auto-updating: callers position the group and then
-  // freeze it (matrixAutoUpdate=false + updateMatrix()) themselves.
-  // Freezing here meant a later position.set() never took effect.
-  return g;
-}
-
-// Ramen yatai (food cart) cluster. 2 carts joined by a chochin lantern
-// row, with a steam wisp rising from each kettle.
-function makeRamenYatai() {
-  const g = new THREE.Group();
-  const woodMat = new THREE.MeshStandardMaterial({ color: 0x8a5a30, roughness: 0.85 });
-  const cartTopMat = new THREE.MeshStandardMaterial({ color: 0xd64030, roughness: 0.7 });
-  const counterMat = new THREE.MeshStandardMaterial({ color: 0x3a2818, roughness: 0.85 });
-  const lanternMat = new THREE.MeshStandardMaterial({ color: 0xff4422, emissive: 0xff4422, emissiveIntensity: 2.2, roughness: 0.5 });
-  const lanternFrameMat = new THREE.MeshStandardMaterial({ color: 0x111111 });
-  const kettleMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.4, metalness: 0.7 });
-  const wheelMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.95 });
-  const steamMat = new THREE.MeshStandardMaterial({ color: 0xeeeeee, transparent: true, opacity: 0.4, depthWrite: false });
-  for (let i = 0; i < 2; i++) {
-    const cart = new THREE.Group();
-    cart.position.set(i * 5.5, 0, 0);
-    // Counter
-    const counter = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.0, 1.6), counterMat);
-    counter.position.y = 1.0; cart.add(counter);
-    // Roof posts (4)
-    const postGeom = new THREE.BoxGeometry(0.15, 2.4, 0.15);
-    for (const dx of [-1.9, 1.9]) {
-      for (const dz of [-0.7, 0.7]) {
-        const p = new THREE.Mesh(postGeom, woodMat);
-        p.position.set(dx, 1.5 + 1.2, dz); cart.add(p);
-      }
-    }
-    // Red roof
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.3, 1.9), cartTopMat);
-    roof.position.y = 3.7; cart.add(roof);
-    // Kettle on counter
-    const kettle = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.5, 0.7, 12), kettleMat);
-    kettle.position.set(-0.8, 1.85, 0); cart.add(kettle);
-    // Steam wisp
-    const steam = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), steamMat);
-    steam.position.set(-0.8, 2.7, 0); steam.scale.y = 1.4; cart.add(steam);
-    const steam2 = new THREE.Mesh(new THREE.SphereGeometry(0.4, 10, 8), steamMat);
-    steam2.position.set(-0.7, 3.5, 0.1); cart.add(steam2);
-    // Wheels
-    const wheelGeom = new THREE.CylinderGeometry(0.4, 0.4, 0.2, 10);
-    for (const dx of [-1.6, 1.6]) {
-      for (const dz of [-0.65, 0.65]) {
-        const w = new THREE.Mesh(wheelGeom, wheelMat);
-        w.rotation.z = Math.PI / 2;
-        w.position.set(dx, 0.4, dz); cart.add(w);
-      }
-    }
-    g.add(cart);
-  }
-  // 4 chochin lanterns hanging on the connecting beam between carts
-  const beam = new THREE.Mesh(new THREE.BoxGeometry(8, 0.12, 0.12), lanternFrameMat);
-  beam.position.set(2.75, 4.0, 0); g.add(beam);
-  for (let i = 0; i < 4; i++) {
-    const lan = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.85, 10), lanternMat);
-    lan.position.set(0.5 + i * 1.6, 3.4, 0); g.add(lan);
-    // Black string
-    const str = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.55, 0.04), lanternFrameMat);
-    str.position.set(0.5 + i * 1.6, 3.78, 0); g.add(str);
-  }
-  // Matrix is left auto-updating: callers position the group and then
-  // freeze it (matrixAutoUpdate=false + updateMatrix()) themselves.
-  // Freezing here meant a later position.set() never took effect.
-  return g;
-}
-
-// Big red Japanese torii gate. Two pillars, top beam (kasagi) with curved
-// uplifted ends, and a horizontal cross-beam (nuki) below it.
-function makeToriiGate() {
-  const g = new THREE.Group();
-  const redMat = new THREE.MeshStandardMaterial({ color: 0xc8302a, roughness: 0.55, metalness: 0.05 });
-  const blackMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.7 });
-  const PILLAR_H = 11, PILLAR_R = 0.65, SPAN = 9;
-  // Two pillars (slight inward taper at the top, matched by classical gates)
-  for (const sx of [-1, 1]) {
-    const pillar = new THREE.Mesh(
-      new THREE.CylinderGeometry(PILLAR_R, PILLAR_R * 1.1, PILLAR_H, 14),
-      redMat,
-    );
-    pillar.position.set(sx * SPAN / 2, PILLAR_H / 2, 0);
-    g.add(pillar);
-    // Pillar base (small black plinth)
-    const base = new THREE.Mesh(new THREE.BoxGeometry(PILLAR_R * 2.6, 0.35, PILLAR_R * 2.6), blackMat);
-    base.position.set(sx * SPAN / 2, 0.18, 0);
-    g.add(base);
-  }
-  // Nuki -- lower cross-beam (passes through the pillars)
-  const nuki = new THREE.Mesh(new THREE.BoxGeometry(SPAN + 1.6, 0.85, 0.85), redMat);
-  nuki.position.set(0, PILLAR_H * 0.78, 0);
-  g.add(nuki);
-  // Kasagi -- top beam with curved uplifted ends. We approximate by stacking
-  // a long thin beam plus two angled "horns" at each end.
-  const kasagi = new THREE.Mesh(new THREE.BoxGeometry(SPAN + 4, 0.95, 1.4), redMat);
-  kasagi.position.set(0, PILLAR_H + 0.85, 0); g.add(kasagi);
-  // Shimaki (a black thin layer just under the kasagi)
-  const shimaki = new THREE.Mesh(new THREE.BoxGeometry(SPAN + 3.2, 0.35, 1.2), blackMat);
-  shimaki.position.set(0, PILLAR_H + 0.35, 0); g.add(shimaki);
-  // Upturned ends (crown horns)
-  for (const sx of [-1, 1]) {
-    const horn = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.85, 1.4), redMat);
-    horn.position.set(sx * (SPAN / 2 + 1.8), PILLAR_H + 1.15, 0);
-    horn.rotation.z = sx * 0.18;
-    g.add(horn);
-  }
-  // Center plaque (white "鳥居" tag-ish, just a white box)
-  const plaque = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.6, 0.18), new THREE.MeshStandardMaterial({ color: 0xeeeeec, emissive: 0xeeeeec, emissiveIntensity: 0.4 }));
-  plaque.position.set(0, PILLAR_H * 0.92, 0.6);
-  g.add(plaque);
-  // Matrix is left auto-updating: callers position the group and then
-  // freeze it (matrixAutoUpdate=false + updateMatrix()) themselves.
-  // Freezing here meant a later position.set() never took effect.
-  return g;
+  // (DC: the same; its cherry trees round the Tidal Basin are its own landscape's)
+  const usTrees = _usLevel(opts.level);
+  _treeTint = usTrees ? new THREE.Color(0.62, 0.78, 0.55) : null;
+  _treeExclude = new Set();
+  _resetCollapseFx();
+  _debrisSet = LEVEL_DEBRIS[opts.level] ? opts.level : 'default';
+  _boxDebrisTint = MAP_LEVELS[opts.level]?.boxTint != null ? new THREE.Color(MAP_LEVELS[opts.level].boxTint) : null;
+  // The ring stands on Hutchinson Field unless a level moves it (dc.js does)
+  setArenaSite();
+  const res = opts.level === 'chicago' ? buildChicago(scene, world, opts, CITY_KIT)
+    : (MAP_LEVELS[opts.level] || MAP_LEVELS.tokyo).build(scene, world, opts, CITY_KIT);
+  // Queued collapse effects, a few buildings per frame (see _drainCollapseFx)
+  (res.cityAnimators || (res.cityAnimators = [])).push({ update: () => _drainCollapseFx(world) });
+  return res;
 }
 
 // Pigeon flock: 14 birds drifting in slow lazy circles overhead. Wings
@@ -4568,66 +2210,6 @@ function makePigeonFlock(scene) {
   return { update };
 }
 
-function makeSubwayEntrance() {
-  const g = new THREE.Group();
-  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x9a948c, roughness: 0.9 });
-  const railMat  = new THREE.MeshStandardMaterial({ color: 0xffd11a, roughness: 0.6, emissive: 0xff8811, emissiveIntensity: 0.3 });
-  const darkMat  = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 1.0 });
-  const signMat  = new THREE.MeshStandardMaterial({ color: 0x223a66, emissive: 0x4477aa, emissiveIntensity: 1.2, roughness: 0.4 });
-  const stepMat  = new THREE.MeshStandardMaterial({ color: 0x666666, roughness: 0.95 });
-
-  // Concrete pad rim around the stairwell opening
-  const rim = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.5, 4.4), stoneMat);
-  rim.position.y = 0.25; g.add(rim);
-  // Dark stairwell hole
-  const hole = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.6, 3.0), darkMat);
-  hole.position.set(0, 0.3, 0.4); g.add(hole);
-  // Visible stairs descending into the dark
-  for (let i = 0; i < 4; i++) {
-    const step = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.18, 0.6), stepMat);
-    step.position.set(0, 0.5 - i * 0.15, -0.6 + i * 0.6);
-    g.add(step);
-  }
-  // Yellow safety railings on three sides
-  for (const [px, pz, w, d] of [
-    [-2.6, 0, 0.18, 4.4],
-    [ 2.6, 0, 0.18, 4.4],
-    [0, -2.1, 5.4, 0.18],
-  ]) {
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(w, 1.1, d), railMat);
-    rail.position.set(px, 1.05, pz);
-    g.add(rail);
-    // Railing posts at corners
-    if (w > 1) {
-      for (const ox of [-w/2 + 0.3, 0, w/2 - 0.3]) {
-        const post = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.4, 0.18), railMat);
-        post.position.set(px + ox, 0.9, pz);
-        g.add(post);
-      }
-    } else {
-      for (const oz of [-d/2 + 0.3, 0, d/2 - 0.3]) {
-        const post = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.4, 0.18), railMat);
-        post.position.set(px, 0.9, pz + oz);
-        g.add(post);
-      }
-    }
-  }
-  // 地下鉄 sign panel on a small post above the entrance
-  const signPost = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.6, 0.18), darkMat);
-  signPost.position.set(0, 2.1, 2.2); g.add(signPost);
-  const signPanel = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.0, 0.18), signMat);
-  signPanel.position.set(0, 3.5, 2.3); g.add(signPanel);
-  // White "M" symbol on the sign (simulating the metro mark)
-  const mark = new THREE.Mesh(
-    new THREE.RingGeometry(0.25, 0.4, 16),
-    new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.0 })
-  );
-  mark.position.set(0, 3.5, 2.42);
-  g.add(mark);
-
-  return g;
-}
-
 // -------------------- Cars --------------------
 const CAR_COLORS = [0xff3344, 0x33aaff, 0xffcc33, 0xffffff, 0x222222, 0x44aa66, 0xaa44ff];
 
@@ -4637,14 +2219,8 @@ const CAR_COLORS = [0xff3344, 0x33aaff, 0xffcc33, 0xffffff, 0x222222, 0x44aa66, 
 // parked:false keeps long vehicles out of the 6u-spaced kerbside parking rows.
 // weight = relative share of moving traffic (bus ≈ 6%).
 // levels: the levels whose traffic uses it (default: every level).
-const CAR_GLBS = [
-  { url: './assets/vehicles/kei_van.glb',     len: 3.4,  weight: 34, levels: ['tokyo'] },
-  { url: './assets/vehicles/taxi_black.glb',  len: 4.7,  weight: 30, levels: ['tokyo'] }, // Chicago: yellow cab
-  { url: './assets/vehicles/police_car.glb',  len: 4.8,  weight: 10, levels: ['tokyo'] }, // Japanese livery
-  { url: './assets/vehicles/small_truck.glb', len: 4.7,  weight: 20, levels: ['tokyo'] }, // Japanese kei truck
-  // Tokyo-only until the CTA bus GLB lands (green Japanese livery)
-  { url: './assets/vehicles/city_bus.glb',    len: 11.0, weight: 6, parked: false, levels: ['tokyo'] },
-];
+// (every level's traffic comes from its own manifest; Chicago's US fleet is shared by the US levels)
+const CAR_GLBS = [];
 // Old Meshy cars, loaded only if none of the v2 vehicles load
 const CAR_GLBS_FALLBACK = [
   { url: './assets/cars/car_1.glb' },
@@ -4690,7 +2266,11 @@ function _loadCarList(list, onProgress) {
 
 /** The level's vehicle defs (shared v2 vehicles plus the level's own). */
 function _levelCars(level) {
-  const own = level === 'chicago' ? chicagoVehicleGLBs() : [];
+  // DC drives Chicago's US fleet (less the CTA bus) plus its own; tagging
+  // both levels on the shared templates leaves Chicago's traffic as it was
+  // (NYC the same)
+  const us = chicagoVehicleGLBs().map((v) => ({ ...v, levels: /cta_bus/.test(v.url) ? ['chicago'] : ['chicago', ...Object.keys(MAP_LEVELS).filter((k) => k !== 'tokyo')] }));
+  const own = level === 'chicago' ? us : MAP_LEVELS[level] ? [...us.filter((v) => v.levels.includes(level)), ...MAP_LEVELS[level].vehicles()] : [];
   return [...CAR_GLBS.filter((d) => !d.levels || d.levels.includes(level)), ...own];
 }
 
@@ -4728,7 +2308,7 @@ const _lightBarMat = new THREE.MeshStandardMaterial({ color: 0x111111, emissive:
 const markSharedGeom = (g) => { g.userData.shared = true; return g; };
 
 export class Car {
-  constructor(x, z, axis /* 'x' or 'z' */, dir /* +1/-1 */) {
+  constructor(x, z, axis /* 'x' or 'z' */, dir /* +1/-1 */, model = null /* a _carTemplates entry: this one, not a weighted pick */) {
     this.dead = false;
     this.axis = axis; this.dir = dir;
     this.speed = 12 + Math.random() * 8;
@@ -4743,6 +2323,7 @@ export class Car {
       let pick = Math.random() * tpls.reduce((s, t) => s + t.weight, 0);
       let tpl = tpls[tpls.length - 1];
       for (const t of tpls) { pick -= t.weight; if (pick < 0) { tpl = t; break; } }
+      if (model) tpl = model;
       const clone = _cloneCarScene(tpl);
       // Long vehicles (buses, 10 m+; or a model's own minRoadW) keep to the
       // major streets: Loop bus routes run on State, Michigan, Madison,
@@ -5296,7 +2877,7 @@ export function getTemplateStats(level = 'tokyo') {
   return {
     trees: { loaded: _treeTemplates.length, expected: TREE_GLBS.length },
     buildings: { loaded: [..._glbTemplates.keys()], expected: [...new Set(_levelBuildingGLBs(level))] },
-    debris: { loaded: _debrisTemplates.length, expected: DEBRIS_GLBS.length },
+    debris: { loaded: _debrisTemplates.length, expected: DEBRIS_GLBS.length + (LEVEL_DEBRIS[level] || []).length },
     cars: { loaded: _carTemplates.length, expected: _levelCars(level).length },
     props: { loaded: [..._propTemplates.keys()], expected: _levelProps(level).map((p) => p.name) },
     pedestrian: { loaded: _pedTemplate ? Object.keys(_pedTemplate.animations) : [], expected: Object.keys(PED_ANIMS) },
@@ -5311,6 +2892,7 @@ const CITY_KIT = {
   Building, BuildingGrid, setBuildingLite, buildGlobalBodies, buildGlobalWindows,
   instanceStaticClones: _instanceStaticClones, mergeStaticMeshes: _mergeStaticMeshes,
   makeTree, makePigeonFlock, onCamera: _onCamera, lod1Of: (geom) => _lod1ByGeom.get(geom) || null, cloneProp: _cloneProp, hasProp: (n) => _propTemplates.has(n),
+  registerLod1: (geometry, lod) => _lod1ByGeom.set(geometry, lod),
   propSize: (n) => _propTemplates.get(n)?.size || null,
   propScene: (n) => _propTemplates.get(n)?.scene || null,
   loadTileTex: _loadTileTex, loadDataTex: _loadDataTex,
@@ -5321,7 +2903,14 @@ const CITY_KIT = {
   onTemplatesReady: (fn) => _flushHooks.push(fn),
   setBuildingTile: (t) => { _bldgTile = t; },
   hasTemplate: (url) => _glbTemplates.has(url),
-  pickTokyoBuildingGLB: pickBuildingGLB,
+  /** A level's own procedural model as a building template under url (Seattle's
+   *  unready landmarks: placed through queueGLB like a GLB, so they get instance
+   *  slots and can be lifted or torn like one). Built once: a known url is kept. */
+  registerTemplate: (url, scene) => {
+    if (_glbTemplates.has(url)) return;
+    scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    _glbTemplates.set(url, { scene, box: new THREE.Box3().setFromObject(scene) });
+  },
   buildRoadNet,
   /** A parked car (random level-appropriate template) at x, z facing yaw, tagged for instancing; null if none loaded. */
   makeParkedCar: (x, z, yaw) => {

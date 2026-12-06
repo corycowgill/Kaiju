@@ -1,0 +1,120 @@
+{
+ "building": "b81",
+ "name": "181 West Madison",
+ "osmRef": "way/124865458",
+ "layout": {
+  "xz": [
+   -208.9,
+   -123.5
+  ],
+  "heightM": 207.0,
+  "levels": 50,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -27.0,
+    -22.5
+   ],
+   [
+    -26.0,
+    24.0
+   ],
+   [
+    19.5,
+    23.0
+   ],
+   [
+    20.5,
+    3.0
+   ],
+   [
+    27.0,
+    3.0
+   ],
+   [
+    27.0,
+    -16.0
+   ],
+   [
+    19.0,
+    -16.0
+   ],
+   [
+    19.0,
+    -23.0
+   ],
+   [
+    11.0,
+    -24.0
+   ]
+  ],
+  "areaM2": 2302
+ },
+ "podiums": [],
+ "osm": {
+  "name": "181 West Madison",
+  "addr:housenumber": "181",
+  "addr:street": "West Madison Street",
+  "building": "office",
+  "height": "207",
+  "building:levels": "50",
+  "wikidata": "Q200780",
+  "wikipedia": "en:181 West Madison Street",
+  "chicago:building_id": "357030"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q200780",
+  "label": "181 West Madison Street",
+  "description": "multi-storey urban building",
+  "heightM": [
+   207.3
+  ],
+  "floors": [
+   50
+  ],
+  "year": "1990",
+  "architect": [
+   "César Pelli"
+  ],
+  "images": [
+   "181 West Madison Street 08.JPG"
+  ],
+  "commonsCategory": "181 West Madison Street",
+  "enwiki": "181 West Madison Street"
+ },
+ "wikipedia": {
+  "title": "181 West Madison Street",
+  "infoboxImage": "181 West Madison Street 08.JPG",
+  "infobox": {
+   "architect": "Cesar Pelli & Associates",
+   "architecture_firm": "| developer = Miglin-Beitler Developments",
+   "architectural_style": "| classification =",
+   "floor_count": "50",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "| opened_date = 1990",
+   "material": "Composite"
+  },
+  "lead": "181 West Madison Street is a skyscraper located in Chicago managed and leased by MB Real Estate. Built in 1990, the building is 680 feet (207 m) tall and contains 50 floors. It is architect Cesar Pelli's first and only completed tower in the city.\n\nThe building was constructed by Miglin-Beitler Developments.\n\nThe glassy office tower's most distinctive feature is its recessed crown. The top of the building is illuminated white at the corners, as well as other various colors depending on the holiday.\n\nIn 1989, the same combination of developer (Miglin-Beitler Developments) and architect envisioned the Miglin-Beitler Skyneedle nearby. The 2,000 foot (610 m) and 125-story building would have been the tallest skyscraper in the world if completed, but plans were scrapped because of a sluggish real estate market."
+ },
+ "city": {
+  "address": "181-181 W MADISON ST",
+  "name": "181 WEST MADISON",
+  "stories": 50.0,
+  "yearBuilt": 1990.0
+ },
+ "photos": [
+  {
+   "file": "181 West Madison Street 08.JPG",
+   "cache": "photos/b81_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:181_West_Madison_Street_08.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 207.0,
+  "osm": 207.0,
+  "wikidata": 207.3
+ }
+}

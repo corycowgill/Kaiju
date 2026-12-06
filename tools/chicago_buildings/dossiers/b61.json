@@ -1,0 +1,96 @@
+{
+ "building": "b61",
+ "name": "155 North Wacker",
+ "osmRef": "way/136662656",
+ "layout": {
+  "xz": [
+   -258.1,
+   -195.2
+  ],
+  "heightM": 194.0,
+  "levels": 45,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -31.5,
+    -27.0
+   ],
+   [
+    -32.0,
+    -14.5
+   ],
+   [
+    -33.5,
+    -14.5
+   ],
+   [
+    -33.5,
+    27.0
+   ],
+   [
+    33.5,
+    27.0
+   ],
+   [
+    32.5,
+    -27.0
+   ]
+  ],
+  "areaM2": 3569
+ },
+ "podiums": [],
+ "osm": {
+  "name": "155 North Wacker",
+  "addr:housenumber": "155",
+  "addr:street": "North Wacker Drive",
+  "building": "office",
+  "height": "194",
+  "building:levels": "45",
+  "wikidata": "Q4550543",
+  "wikipedia": "en:155 North Wacker",
+  "chicago:building_id": "880172"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4550543",
+  "label": "155 North Wacker",
+  "description": "Skyscraper in Chicago",
+  "floors": [
+   45
+  ],
+  "year": "2010",
+  "images": [
+   "155NWacker.jpg"
+  ],
+  "commonsCategory": "155 North Wacker",
+  "enwiki": "155 North Wacker"
+ },
+ "wikipedia": {
+  "title": "155 North Wacker",
+  "infoboxImage": "155 North Wacker Chicago 2021.jpg",
+  "infobox": {
+   "architect": "| structural_engineer = Magnusson Klemencic Associates",
+   "floor_count": "45",
+   "antenna_spire": "| roof =",
+   "completion_date": "2010"
+  },
+  "lead": "155 North Wacker is a 48-story skyscraper located in Chicago, Illinois designed by Goettsch Partners and was developed by the John Buck Company. It stands 638 feet (195 m). It has received LEED silver pre-certification. The construction started in 2007 and was completed in 2010. The building is featured in Transformers Dark of The Moon as the building the Driller destroys."
+ },
+ "city": {
+  "address": "151-151 N WACKER DR",
+  "name": "155 NORTH WACKER",
+  "stories": 11.0,
+  "yearBuilt": 1954.0
+ },
+ "photos": [
+  {
+   "file": "155NWacker.jpg",
+   "cache": "photos/b61_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:155NWacker.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 194.0,
+  "osm": 194.0
+ }
+}

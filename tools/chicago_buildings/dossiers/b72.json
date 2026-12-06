@@ -1,0 +1,111 @@
+{
+ "building": "b72",
+ "name": "111 South Wacker",
+ "osmRef": "way/64887962",
+ "layout": {
+  "xz": [
+   -258.1,
+   -94.8
+  ],
+  "heightM": 208.0,
+  "levels": 51,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -25.0,
+    -23.5
+   ],
+   [
+    -24.5,
+    23.5
+   ],
+   [
+    -15.0,
+    23.5
+   ],
+   [
+    -15.0,
+    28.0
+   ],
+   [
+    25.0,
+    27.5
+   ],
+   [
+    24.0,
+    -29.0
+   ],
+   [
+    -16.0,
+    -28.0
+   ],
+   [
+    -16.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 2686
+ },
+ "podiums": [],
+ "osm": {
+  "name": "111 South Wacker",
+  "addr:housenumber": "111",
+  "addr:street": "South Wacker Drive",
+  "building": "commercial",
+  "height": "208",
+  "building:levels": "51",
+  "wikidata": "Q170442",
+  "wikipedia": "en:111 South Wacker Drive",
+  "chicago:building_id": "824755"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q170442",
+  "label": "111 South Wacker Drive",
+  "description": "high-rise office building located in Chicago, Illinois",
+  "heightM": [
+   207.6
+  ],
+  "floors": [
+   45
+  ],
+  "year": "2005",
+  "images": [
+   "111 south wacker chicago.jpg"
+  ],
+  "commonsCategory": "111 South Wacker Drive Chicago",
+  "enwiki": "111 South Wacker Drive"
+ },
+ "wikipedia": {
+  "title": "111 South Wacker Drive",
+  "infoboxImage": "111 south wacker chicago.jpg",
+  "infobox": {
+   "architect": "Goettsch Partners",
+   "floor_count": "51",
+   "antenna_spire": "|roof =",
+   "completion_date": "2005"
+  },
+  "lead": "111 South Wacker Drive is a high-rise office building located in Chicago, Illinois. Completed in 2005 and standing at 681 feet (208 m), the 51 story blue-glass structure is one of the tallest in the city. It sits on the site of the former U.S. Gypsum Building, one of the tallest buildings in Chicago to be demolished.\n\nDesigned by Lohan Caprile Goettsch Architects, the building is noted for its unique parking ramp. The ramp's cyclical form creates a dramatic sloped ceiling for the building's main lobby underneath. The ramp's corkscrew design is reflected outside as well; the pavement follows the radiating lines set inside.\n\nThe building is also noteworthy for its sustainable design, becoming the first-ever project to be certified LEED-CS Gold by the U.S. Green Building Council.",
+  "sections": {
+   "Original design": "The original design called for a more extreme building. This 35 story, 638 foot (194 m) tower utilizes many of the existing caissons of the former U.S. Gypsum Building. The bulk of the building would be supported by a 120-foot (37 m) base and 20 large diagonal braces connected from the corners of the base to the bottom of the office structure. The effect would have been a nearly symmetrical shape and a building that seemingly looked unstable.\nThe minimalistic lobby would have been enclosed in glass and left space for an exterior plaza with artwork.\nThe plan was eventually abandoned with the current design chosen instead."
+  }
+ },
+ "city": {
+  "address": "101-101 S WACKER DR",
+  "name": "111 SOUTH WACKER",
+  "stories": 51.0,
+  "yearBuilt": 2005.0
+ },
+ "photos": [
+  {
+   "file": "111 south wacker chicago.jpg",
+   "cache": "photos/b72_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:111_south_wacker_chicago.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 208.0,
+  "osm": 208.0,
+  "wikidata": 207.6
+ }
+}

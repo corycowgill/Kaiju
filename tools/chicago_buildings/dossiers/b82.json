@@ -1,0 +1,175 @@
+{
+ "building": "b82",
+ "name": "151 North Franklin",
+ "osmRef": "way/676025639",
+ "layout": {
+  "xz": [
+   -234.5,
+   -195.3
+  ],
+  "heightM": 183.0,
+  "levels": 36,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    28.0,
+    27.5
+   ],
+   [
+    27.5,
+    -27.5
+   ],
+   [
+    -27.5,
+    -27.0
+   ],
+   [
+    -27.5,
+    27.5
+   ]
+  ],
+  "areaM2": 3025
+ },
+ "podiums": [],
+ "osm": {
+  "name": "151 North Franklin",
+  "addr:housenumber": "151",
+  "addr:street": "North Franklin Street",
+  "building": "office",
+  "height": "183",
+  "building:levels": "36",
+  "wikidata": "Q60763905",
+  "wikipedia": "en:151 North Franklin"
+ },
+ "parts": [
+  {
+   "osm": "way/686316001",
+   "poly": [
+    [
+     16.5,
+     -27.18
+    ],
+    [
+     -6.26,
+     -27.14
+    ],
+    [
+     -27.69,
+     -27.1
+    ],
+    [
+     -27.61,
+     -14.08
+    ],
+    [
+     -27.53,
+     -1.97
+    ],
+    [
+     -27.55,
+     8.99
+    ],
+    [
+     -27.53,
+     10.89
+    ],
+    [
+     -27.36,
+     27.37
+    ],
+    [
+     -21.09,
+     27.33
+    ],
+    [
+     -12.13,
+     27.28
+    ],
+    [
+     16.31,
+     27.11
+    ]
+   ],
+   "top": 183.0,
+   "min": 0.0,
+   "areaM2": 2390
+  },
+  {
+   "osm": "way/686316000",
+   "poly": [
+    [
+     16.31,
+     27.11
+    ],
+    [
+     22.21,
+     27.2
+    ],
+    [
+     28.11,
+     27.3
+    ],
+    [
+     27.56,
+     -27.26
+    ],
+    [
+     22.03,
+     -27.22
+    ],
+    [
+     16.5,
+     -27.18
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 622
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 183.0,
+ "wikidata": {
+  "id": "Q60763905",
+  "label": "151 North Franklin",
+  "description": "skyscraper in Chicago",
+  "heightM": [
+   173.0
+  ],
+  "floors": [
+   35
+  ],
+  "year": "2018",
+  "architect": [
+   "John Ronan"
+  ],
+  "images": [
+   "20181222 151 North Franklin from Randolph.jpg"
+  ],
+  "enwiki": "151 North Franklin"
+ },
+ "wikipedia": {
+  "title": "151 North Franklin",
+  "infoboxImage": "20181222 151 North Franklin from Randolph.jpg",
+  "infobox": {
+   "architect": "John Ronan Architects, AAI Associates, Inc. (as architect of record)",
+   "floor_count": "35",
+   "roof": "}}",
+   "completion_date": "2018"
+  },
+  "lead": "151 North Franklin (officially named CNA Center) is a skyscraper located at 151 North Franklin Street Floor 9 in the Chicago Loop. Completed in 2018 and standing at tall with 35 floors at the northeast corner of West Randolph Street and North Franklin Street, the building is the current corporate headquarters of namesake tenant CNA Insurance, which has been headquartered in the Loop since 1900. It also hosts large office spaces for Facebook and the law firm Hinshaw & Culbertson."
+ },
+ "photos": [
+  {
+   "file": "20181222 151 North Franklin from Randolph.jpg",
+   "cache": "photos/b82_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20181222_151_North_Franklin_from_Randolph.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 183.0,
+  "osm": 183.0,
+  "parts": 183.0,
+  "wikidata": 173.0
+ }
+}

@@ -1,0 +1,107 @@
+import { createWorldSync } from './world.js';
+import { EVENTS } from '../wrestling/events.js';
+export function createOnlineHost(mode, ctx, client, hooks) {
+  let tick = 0,
+    eventId = 0,
+    last = 0,
+    result = null,
+    deferred = false;
+  const events = [];
+  let sync;
+  const capture = () => {
+    const fighter = (f) => ({
+      key: f.key,
+      pos: f.pos.toArray(),
+      rot: [f.root.rotation.x, f.yaw, f.root.rotation.z],
+      hp: f.hp,
+      maxHp: f.maxHp,
+      stamina: f.stamina,
+      maxStamina: f.maxStamina,
+      momentum: f.momentum,
+      state: f.state,
+      stateT: f.stateT,
+      stateDur: f.stateDur,
+      held: f.held,
+      anim: f.animName,
+      move: f.move ? { ...f.move } : null,
+      cd: { ...f.cd },
+      lie: f.lie,
+      lieByClip: f.lieByClip,
+      comeback: f.comeback,
+      comebackPhase: f.comebackPhase,
+      finished: f.finished,
+      falling: f.falling,
+      invuln: f.invuln,
+      invulnT: f.invulnT,
+      tired: f.tired,
+      struggle: f.struggle || 0,
+      blockT: f.blockT,
+      vel: f.vel.toArray(),
+      targetable: f.targetable,
+      solid: f.solid,
+    });
+    const short = (v) => {
+      const value = {};
+      for (const [k, n] of Object.entries(v))
+        if (n === null || ['number', 'boolean', 'string'].includes(typeof n))
+          value[k] = Number.isFinite(n) || typeof n !== 'number' ? n : 0;
+      return value;
+    };
+    const W = mode.W;
+    return {
+      tick: ++tick,
+      serverTime: ctx.world.time,
+      timeScale: hooks.timeScale(),
+      match: { ...W.match.state },
+      fighters: [fighter(W.player), fighter(W.rival)],
+      hold: short(W.grapple.hold),
+      pin: short(W.grapple.pin),
+      fin: short(W.grapple.fin),
+      events: [...events],
+      spots: W.spots.networkState(),
+      world: sync.capture(),
+      result,
+    };
+  };
+  const publish = (force = false) => {
+    const now = performance.now();
+    if ((!force && deferred) || !sync || (!force && now - last < 50) || !client.canPublish(force || !!result)) return;
+    last = now;
+    client.publish(capture());
+  };
+  return {
+    ...mode,
+    start(o) {
+      for (const name of Object.keys(EVENTS))
+        mode.W.bus.on(name, (p) => {
+          const data = {};
+          for (const [k, v] of Object.entries(p))
+            if (v === null || ['string', 'number', 'boolean'].includes(typeof v)) data[k] = v;
+          events.push({ id: ++eventId, tick, name, data });
+          if (events.length > 128) events.shift();
+        });
+      mode.start(o);
+      sync = createWorldSync(ctx, hooks);
+    },
+    beginFrame() { deferred = true; },
+    endFrame() { deferred = false; publish(); },
+    update(dt, real) {
+      mode.update(dt, real);
+      publish();
+    },
+    updateIdle(real) {
+      mode.updateIdle(real);
+      publish();
+    },
+    finish(won) {
+      if (result) return;
+      result = { winner: won ? 'player' : 'rival', reason: 'match' };
+      publish(true);
+    },
+    publish,
+    dispose() {
+      sync?.dispose();
+      mode.dispose();
+    },
+  };
+}

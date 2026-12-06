@@ -1,0 +1,477 @@
+{
+ "building": "b71",
+ "name": "River North Point",
+ "osmRef": "way/149215043",
+ "layout": {
+  "xz": [
+   -280.5,
+   -277.2
+  ],
+  "heightM": 95.0,
+  "levels": 3,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -73.0,
+    51.5
+   ],
+   [
+    75.0,
+    49.0
+   ],
+   [
+    63.0,
+    26.5
+   ],
+   [
+    47.5,
+    28.5
+   ],
+   [
+    57.5,
+    16.5
+   ],
+   [
+    45.5,
+    -5.5
+   ],
+   [
+    45.0,
+    -51.5
+   ],
+   [
+    -75.0,
+    -49.5
+   ]
+  ],
+  "areaM2": 12793
+ },
+ "podiums": [],
+ "osm": {
+  "name": "River North Point",
+  "alt_name": "Apparel Center",
+  "addr:housenumber": "350",
+  "addr:street": "North Orleans Street",
+  "building": "office",
+  "building:levels": "3",
+  "wikidata": "Q4635474",
+  "wikipedia": "en:350 North Orleans",
+  "chicago:building_id": "350999"
+ },
+ "parts": [
+  {
+   "osm": "way/1276517190",
+   "poly": [
+    [
+     -55.67,
+     8.85
+    ],
+    [
+     -36.03,
+     8.45
+    ],
+    [
+     -35.96,
+     12.04
+    ],
+    [
+     -39.84,
+     12.12
+    ],
+    [
+     -39.8,
+     14.22
+    ],
+    [
+     -39.74,
+     16.87
+    ],
+    [
+     -52.36,
+     17.12
+    ],
+    [
+     -52.41,
+     14.66
+    ],
+    [
+     -52.46,
+     12.67
+    ],
+    [
+     -55.6,
+     12.74
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 131
+  },
+  {
+   "osm": "way/1276517191",
+   "poly": [
+    [
+     -18.46,
+     37.49
+    ],
+    [
+     -18.24,
+     45.95
+    ],
+    [
+     -8.66,
+     45.7
+    ],
+    [
+     -8.89,
+     37.24
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 81
+  },
+  {
+   "osm": "way/1276517180",
+   "poly": [
+    [
+     -22.43,
+     50.66
+    ],
+    [
+     -24.57,
+     50.7
+    ],
+    [
+     -25.93,
+     50.71
+    ],
+    [
+     -46.36,
+     51.0
+    ],
+    [
+     -49.75,
+     51.04
+    ],
+    [
+     -53.15,
+     51.08
+    ],
+    [
+     -72.98,
+     51.35
+    ],
+    [
+     -73.0,
+     50.28
+    ],
+    [
+     -73.11,
+     45.72
+    ],
+    [
+     -73.36,
+     34.84
+    ],
+    [
+     -73.72,
+     19.47
+    ],
+    [
+     -74.1,
+     6.47
+    ],
+    [
+     -74.05,
+     5.23
+    ],
+    [
+     -28.37,
+     4.22
+    ],
+    [
+     -0.49,
+     3.61
+    ],
+    [
+     8.64,
+     3.4
+    ],
+    [
+     9.01,
+     15.72
+    ],
+    [
+     9.75,
+     39.45
+    ],
+    [
+     10.07,
+     49.98
+    ],
+    [
+     -1.03,
+     50.18
+    ],
+    [
+     -2.57,
+     50.21
+    ],
+    [
+     -3.85,
+     50.23
+    ]
+   ],
+   "top": 86.4,
+   "min": 0.0,
+   "areaM2": 3849
+  },
+  {
+   "osm": "way/1276517181",
+   "poly": [
+    [
+     -28.37,
+     4.22
+    ],
+    [
+     -28.43,
+     -3.71
+    ],
+    [
+     -28.51,
+     -14.19
+    ],
+    [
+     -0.64,
+     -14.63
+    ],
+    [
+     -0.55,
+     -4.42
+    ],
+    [
+     -0.49,
+     3.61
+    ]
+   ],
+   "top": 64.8,
+   "min": 0.0,
+   "areaM2": 511
+  },
+  {
+   "osm": "way/1276517182",
+   "poly": [
+    [
+     -28.43,
+     -3.71
+    ],
+    [
+     -37.98,
+     -3.36
+    ],
+    [
+     -38.56,
+     -50.11
+    ],
+    [
+     -36.96,
+     -50.15
+    ],
+    [
+     44.87,
+     -51.66
+    ],
+    [
+     44.95,
+     -46.65
+    ],
+    [
+     45.07,
+     -38.31
+    ],
+    [
+     45.28,
+     -25.8
+    ],
+    [
+     45.3,
+     -21.54
+    ],
+    [
+     45.36,
+     -9.73
+    ],
+    [
+     45.38,
+     -5.28
+    ],
+    [
+     40.34,
+     -5.19
+    ],
+    [
+     33.32,
+     -5.05
+    ],
+    [
+     26.3,
+     -4.92
+    ],
+    [
+     -0.55,
+     -4.42
+    ],
+    [
+     -0.64,
+     -14.63
+    ],
+    [
+     -28.51,
+     -14.19
+    ]
+   ],
+   "top": 50.4,
+   "min": 0.0,
+   "areaM2": 3589
+  },
+  {
+   "osm": "way/1276517183",
+   "poly": [
+    [
+     43.32,
+     12.78
+    ],
+    [
+     43.4,
+     16.67
+    ],
+    [
+     43.48,
+     19.83
+    ],
+    [
+     43.49,
+     21.32
+    ],
+    [
+     36.33,
+     21.47
+    ],
+    [
+     36.21,
+     15.69
+    ],
+    [
+     39.23,
+     15.62
+    ],
+    [
+     39.17,
+     12.86
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 53
+  },
+  {
+   "osm": "way/1276517184",
+   "poly": [
+    [
+     55.13,
+     49.22
+    ],
+    [
+     55.06,
+     43.51
+    ],
+    [
+     55.85,
+     43.5
+    ],
+    [
+     64.44,
+     43.43
+    ],
+    [
+     64.45,
+     49.05
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 53
+  },
+  {
+   "osm": "way/1276517185",
+   "poly": [
+    [
+     17.9,
+     29.2
+    ],
+    [
+     18.16,
+     37.73
+    ],
+    [
+     28.86,
+     37.41
+    ],
+    [
+     28.6,
+     28.87
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 91
+  }
+ ],
+ "partsCoverage": 0.65,
+ "partsTopM": 90.0,
+ "wikidata": {
+  "id": "Q4635474",
+  "label": "350 West Mart Center",
+  "description": "building in Chicago",
+  "floors": [
+   24
+  ],
+  "year": "1977",
+  "images": [
+   "Chicago River from Lake Street bridge.jpg"
+  ],
+  "commonsCategory": "Apparel Center",
+  "enwiki": "350 North Orleans"
+ },
+ "wikipedia": {
+  "title": "350 North Orleans",
+  "infoboxImage": "Chicago River from Lake Street bridge.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "24",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 24",
+   "completion_date": "1977"
+  },
+  "lead": "350 North Orleans (formerly known as River North Point) is the official name of the 24-floor multipurpose building located in the River North community area of Chicago, at the intersection of the North Branch and the Main Branch of the Chicago River. It was designed by Skidmore, Owings & Merrill. In 1988, Helmut Jahn designed an enclosed pedestrian walking bridge over Orleans Street connecting the building to Merchandise Mart. Originally built to serve as the world's largest wholesale buying center for the clothing industry, the building has more commonly known by several other names including River North Point, The Apparel Mart, and the Chicago Apparel Center. The building opened on November 6, 1976.\n\nThe property was formerly owned by Marshall Field who sold it to Joseph P. Kennedy and the building's grand opening was attended by the entire Kennedy family. The family owned the land upon which the building was constructed for over 50 years. After the building was constructed in 1976, it remained in the family for over 20 years, but was sold to Vornado Realty Trust in 1998 as part of a larger $625 million ($ million today) transaction including Merchandise Mart and several other properties. Shorenstein Realty Services purchased the building in 2012 and subsequently sold to The Blackstone Group in 2015.\n\nAs of 2025 The Blackstone Group faces foreclosure on the property."
+ },
+ "city": {
+  "address": "350-350 N ORLEANS ST",
+  "name": "MERCHANDISE MART APPAREL CENTER / HOLIDAY INN APPAREL CENTER",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [
+  {
+   "file": "Chicago River from Lake Street bridge.jpg",
+   "cache": "photos/b71_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_River_from_Lake_Street_bridge.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 95.0,
+  "parts": 90.0
+ }
+}

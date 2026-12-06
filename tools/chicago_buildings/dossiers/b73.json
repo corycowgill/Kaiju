@@ -1,0 +1,123 @@
+{
+ "building": "b73",
+ "name": "River Point",
+ "osmRef": "way/330309437",
+ "layout": {
+  "xz": [
+   -310,
+   -225.1
+  ],
+  "heightM": 222.0,
+  "levels": 52,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -13.0,
+    -29.5
+   ],
+   [
+    -21.5,
+    -31.5
+   ],
+   [
+    -21.5,
+    -9.0
+   ],
+   [
+    -15.0,
+    19.5
+   ],
+   [
+    -6.5,
+    37.5
+   ],
+   [
+    1.5,
+    32.0
+   ],
+   [
+    11.0,
+    30.0
+   ],
+   [
+    20.5,
+    32.0
+   ],
+   [
+    19.5,
+    1.5
+   ],
+   [
+    5.5,
+    -37.5
+   ],
+   [
+    -1.5,
+    -32.0
+   ]
+  ],
+  "areaM2": 2235
+ },
+ "podiums": [],
+ "osm": {
+  "name": "River Point",
+  "addr:housenumber": "444",
+  "addr:street": "West Lake Street",
+  "building": "office",
+  "height": "222",
+  "building:levels": "52",
+  "building:material": "glass",
+  "wikidata": "Q4616395",
+  "wikipedia": "en:River Point"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4616395",
+  "label": "200 North Riverside Plaza",
+  "description": "Skyscraper in Chicago, Illinois",
+  "heightM": [
+   732.0
+  ],
+  "floors": [
+   52
+  ],
+  "year": "2017",
+  "architect": [
+   "Pickard Chilton"
+  ],
+  "images": [
+   "200NRiverside Chicago Construction 9 20 15.JPG"
+  ],
+  "commonsCategory": "River Point",
+  "enwiki": "River Point"
+ },
+ "wikipedia": {
+  "title": "River Point",
+  "infoboxImage": "Chicago September 2016-13.jpg",
+  "infobox": {
+   "architect": "Pickard Chilton",
+   "floor_count": "52",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 52",
+   "completion_date": "2017"
+  },
+  "lead": "River Point, previously known as 200 North Riverside Plaza, is a 52-story 730&nbsp;ft. (213&nbsp;m) tall skyscraper in Chicago, Illinois, located at 444 West Lake Street. The 52-story building has of floor space. It sits on air rights above active railroad tracks and as well the subway portion of the CTA Blue Line, which affected the angle of some support columns, which in turn produced the parabolic arch in the base of the building."
+ },
+ "photos": [
+  {
+   "file": "Chicago September 2016-13.jpg",
+   "cache": "photos/b73_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_September_2016-13.jpg"
+  },
+  {
+   "file": "200NRiverside Chicago Construction 9 20 15.JPG",
+   "cache": "photos/b73_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:200NRiverside_Chicago_Construction_9_20_15.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 222.0,
+  "osm": 222.0,
+  "wikidata": 732.0
+ }
+}

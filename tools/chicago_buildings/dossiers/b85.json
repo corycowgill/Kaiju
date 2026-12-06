@@ -1,0 +1,93 @@
+{
+ "building": "b85",
+ "name": "400 Lake Shore - North Tower",
+ "osmRef": "way/1361811949",
+ "layout": {
+  "xz": [
+   97.3,
+   -307.3
+  ],
+  "heightM": 267.0,
+  "levels": 72,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -29.5,
+    0.5
+   ],
+   [
+    -23.5,
+    19.0
+   ],
+   [
+    -6.0,
+    19.0
+   ],
+   [
+    30.0,
+    0.0
+   ],
+   [
+    25.5,
+    -14.5
+   ],
+   [
+    -9.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 1313
+ },
+ "podiums": [],
+ "osm": {
+  "name": "400 Lake Shore - North Tower",
+  "addr:housenumber": "462",
+  "addr:street": "East North Water Street",
+  "building": "residential",
+  "height": "267",
+  "building:levels": "72",
+  "wikidata": "Q56280353",
+  "wikipedia": "en:400 Lake Shore"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q56280353",
+  "label": "400 Lake Shore Drive",
+  "description": "Under construction building in Chicago",
+  "images": [
+   "400 Lake Shore Drive under construction 10-26-25.jpg"
+  ],
+  "commonsCategory": "400 Lake Shore",
+  "enwiki": "400 Lake Shore"
+ },
+ "wikipedia": {
+  "title": "400 Lake Shore",
+  "infoboxImage": "400 Lake Shore - Chicago, IL - June 2026.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings and Merrill David Childs Scott Duncan",
+   "architectural_style": "| current_tenants =",
+   "floor_count": "North tower: 72 South tower: 64",
+   "top_floor": "| floor_count = North tower: 72 South tower: 64"
+  },
+  "lead": "400 Lake Shore is a skyscraper complex under construction in the Streeterville neighborhood of Chicago, Illinois, United States. The development is located on the site of the previously proposed Chicago Spire, along the Chicago River and Lake Shore Drive at the Link Bridge. Its plan features two connected residential towers with a height of 875 feet (267 m) for the northern tower, and 765 feet (233 m) for the southern tower. The first phase of the construction also includes the long awaited landscaping and build-out of DuSable Park, as a public park for the Chicago Park District at the mouth of the Chicago River.\n\nRelated Midwest is developing the project and the lead designer is David Childs, of the architecture and urban planning firm Skidmore, Owings, and Merrill. The project had undergone a number of revisions before its approval in 2020. Completion of the northern tower is scheduled for 2027. An official groundbreaking ceremony occurred in June 2024.",
+  "sections": {
+   "Description": "400 Lake Shore consists of two towers, which are oriented at an angle. The north tower, which is being built first, measures tall. There are 635 apartments in the north tower, ranging from studio apartments to three-bedroom units; one-fifth of the units are to be affordable. The south tower will be tall and have 500 units. The towers will have setbacks, which form exterior terraces on several levels. Each tower will also have design features similar to Chicago windows."
+  }
+ },
+ "photos": [
+  {
+   "file": "400 Lake Shore - Chicago, IL - June 2026.jpg",
+   "cache": "photos/b85_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:400_Lake_Shore_-_Chicago%2C_IL_-_June_2026.jpg"
+  },
+  {
+   "file": "400 Lake Shore Drive under construction 10-26-25.jpg",
+   "cache": "photos/b85_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:400_Lake_Shore_Drive_under_construction_10-26-25.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 267.0,
+  "osm": 267.0
+ }
+}

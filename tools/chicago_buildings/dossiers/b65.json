@@ -1,0 +1,291 @@
+{
+ "building": "b65",
+ "name": "Boeing World Headquarters",
+ "osmRef": "way/124434705",
+ "layout": {
+  "xz": [
+   -298.4,
+   -173
+  ],
+  "heightM": 171.0,
+  "levels": 36,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    11.0,
+    -58.0
+   ],
+   [
+    -24.0,
+    -57.5
+   ],
+   [
+    -21.5,
+    58.0
+   ],
+   [
+    13.5,
+    57.0
+   ],
+   [
+    12.0,
+    -11.0
+   ],
+   [
+    17.0,
+    -11.0
+   ],
+   [
+    16.0,
+    -39.0
+   ],
+   [
+    20.0,
+    -39.0
+   ],
+   [
+    21.5,
+    -49.0
+   ],
+   [
+    20.0,
+    -53.5
+   ],
+   [
+    11.0,
+    -53.5
+   ]
+  ],
+  "areaM2": 4306
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Boeing World Headquarters",
+  "addr:housenumber": "100",
+  "addr:street": "North Riverside Plaza",
+  "building": "office",
+  "building:levels": "36",
+  "wikidata": "Q961568",
+  "wikipedia": "en:Boeing Building",
+  "chicago:building_id": "354511"
+ },
+ "parts": [
+  {
+   "osm": "way/685624518",
+   "poly": [
+    [
+     -22.93,
+     -10.79
+    ],
+    [
+     -18.07,
+     -10.88
+    ],
+    [
+     -17.9,
+     -1.77
+    ],
+    [
+     7.49,
+     -2.21
+    ],
+    [
+     7.34,
+     -10.8
+    ],
+    [
+     9.71,
+     -10.85
+    ],
+    [
+     12.13,
+     -10.98
+    ],
+    [
+     16.76,
+     -11.11
+    ],
+    [
+     16.22,
+     -39.0
+    ],
+    [
+     20.17,
+     -39.06
+    ],
+    [
+     20.09,
+     -43.84
+    ],
+    [
+     21.42,
+     -43.86
+    ],
+    [
+     21.37,
+     -46.4
+    ],
+    [
+     21.32,
+     -49.05
+    ],
+    [
+     19.98,
+     -49.0
+    ],
+    [
+     19.84,
+     -53.55
+    ],
+    [
+     18.63,
+     -53.53
+    ],
+    [
+     10.83,
+     -53.38
+    ],
+    [
+     10.75,
+     -58.1
+    ],
+    [
+     4.15,
+     -57.98
+    ],
+    [
+     -5.68,
+     -57.81
+    ],
+    [
+     -19.1,
+     -57.57
+    ],
+    [
+     -23.78,
+     -57.49
+    ]
+   ],
+   "top": 171.0,
+   "min": 0.0,
+   "areaM2": 2128
+  },
+  {
+   "osm": "way/685624514",
+   "poly": [
+    [
+     -22.93,
+     -10.79
+    ],
+    [
+     -21.43,
+     52.1
+    ],
+    [
+     -21.47,
+     57.92
+    ],
+    [
+     -18.48,
+     57.89
+    ],
+    [
+     -6.85,
+     57.52
+    ],
+    [
+     -1.23,
+     57.35
+    ],
+    [
+     11.04,
+     56.93
+    ],
+    [
+     13.42,
+     57.09
+    ],
+    [
+     13.39,
+     55.36
+    ],
+    [
+     12.19,
+     -7.42
+    ],
+    [
+     12.13,
+     -10.98
+    ],
+    [
+     9.71,
+     -10.85
+    ],
+    [
+     7.34,
+     -10.8
+    ],
+    [
+     7.49,
+     -2.21
+    ],
+    [
+     -17.9,
+     -1.77
+    ],
+    [
+     -18.07,
+     -10.88
+    ]
+   ],
+   "top": 43.2,
+   "min": 0.0,
+   "areaM2": 2158
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 171.0,
+ "wikidata": {
+  "id": "Q961568",
+  "label": "Boeing International Headquarters",
+  "description": "building located in Arlington, Virginia, United States of America",
+  "floors": [
+   6
+  ],
+  "year": "1990",
+  "images": [
+   "2004-09-14 1680x3000 chicago boeing building.jpg"
+  ],
+  "commonsCategory": "Boeing International Headquarters",
+  "enwiki": "Boeing Building"
+ },
+ "wikipedia": {
+  "title": "Boeing Building",
+  "infoboxImage": "2004-09-14 1680x3000 chicago boeing building.jpg",
+  "infobox": {
+   "architect": "Perkins and Will",
+   "floor_count": "36",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 36",
+   "completion_date": "1990"
+  },
+  "lead": "The Boeing Building (formerly known as the Boeing International Headquarters and previously to that as the Morton-Thiokol International Building) is a 36-floor skyscraper located in the Near West Side of Chicago. The building, at 100 North Riverside Plaza, is located on the west side of the Chicago River directly across from the downtown Loop. The building was designed with a structural system that uses steel trusses to support its suspended southwest corner in order to clear the Metra railroad tracks immediately beneath it.\n\nThe building was originally constructed for the Morton Salt Company in 1990, but became largely vacant a decade later after the company was acquired and downsized. Boeing moved its corporate headquarters there in 2001 when they opted to leave Seattle for Chicago. By 2021, with Boeing executives handling political and economical fallout from the Boeing 737 MAX groundings and the impact of the COVID-19 pandemic on aviation, Reuters reported that the shift in priorities rendered the building a \"ghost town\". Boeing ultimately announced the following year that it would move its corporate headquarters to Arlington, Virginia, where its defense division is located; the division relocated there from St. Louis in 2017."
+ },
+ "city": {
+  "address": "100-100 N RIVERSIDE PLZ",
+  "name": "BOEING WORLD HDQ. / NAVTEQ",
+  "stories": 36.0,
+  "yearBuilt": 1990.0
+ },
+ "photos": [
+  {
+   "file": "2004-09-14 1680x3000 chicago boeing building.jpg",
+   "cache": "photos/b65_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2004-09-14_1680x3000_chicago_boeing_building.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 171.0,
+  "parts": 171.0
+ }
+}

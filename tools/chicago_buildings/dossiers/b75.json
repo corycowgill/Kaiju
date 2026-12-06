@@ -1,0 +1,97 @@
+{
+ "building": "b75",
+ "name": "Onterie Center",
+ "osmRef": "way/159798681",
+ "layout": {
+  "xz": [
+   74.6,
+   -395
+  ],
+  "heightM": 173.5,
+  "levels": 58,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -37.5,
+    -31.0
+   ],
+   [
+    -36.5,
+    32.5
+   ],
+   [
+    37.5,
+    31.0
+   ],
+   [
+    36.5,
+    -0.5
+   ],
+   [
+    3.5,
+    0.5
+   ],
+   [
+    3.0,
+    -32.0
+   ]
+  ],
+  "areaM2": 3619
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Onterie Center",
+  "addr:housenumber": "446",
+  "addr:street": "East Ontario Street",
+  "building": "apartments",
+  "height": "173.74",
+  "building:levels": "58",
+  "wikidata": "Q2240739",
+  "wikipedia": "en:Onterie Center",
+  "chicago:building_id": "342661"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2240739",
+  "label": "Onterie Center",
+  "description": "building in Chicago, Illinois, United States",
+  "floors": [
+   60
+  ],
+  "year": "1986",
+  "images": [
+   "Onterie Center.jpg"
+  ],
+  "commonsCategory": "Onterie Center",
+  "enwiki": "Axis Apartments"
+ },
+ "wikipedia": {
+  "title": "Axis Apartments",
+  "infoboxImage": "Onterie Center.jpg",
+  "infobox": {
+   "architect": "Fazlur Rahman Khan(Skidmore, Owings & Merrill)",
+   "floor_count": "60",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 60",
+   "completion_date": "1986"
+  },
+  "lead": "Axis Apartments is a sixty-story high rise apartment tower in downtown Chicago, Illinois, United States.\n\nDesigned by Skidmore, Owings & Merrill, it was completed in 1986 as Onterie Center. The name was a conflation of \"Ontario\" and \"Erie\", the streets at its two entrances. The building consists of two towers: a 60-story Main Tower and an 11-story Auxiliary Tower. At 570 feet (174 m), the Main Tower claims its place among the 50 tallest buildings in Chicago.\n\nThe building is considered the \"final work\" by respected Bangladeshi-American structural engineer and designer Fazlur Rahman Khan. Completed after his death, the diagonal brace structure is dedicated to Khan, and serves as an architectural nod to his John Hancock Center. The X formations on the exterior are concrete infill panels which act together to form a truss tube. There are no steel beams behind them. A similar structured building, 780 Third Avenue in New York City, was completed in 1983. Onterie Center is the first concrete high-rise in the world to use diagonal shearwalls at the building perimeter. This type of design uses fewer columns and allows for a distinct unit layout. In 1986 this building won the Best Structure Award from the Structural Engineers Association of Illinois.\n\nIn addition to its 594 apartments, Onterie Center also includes more than of office space (13,000 square meter), nearly 16,000 square feet (1,500 square meter) of ground-floor retail space, an 11,750-square-foot (1,100 square meter) health club facility with indoor swimming pool, and a 363-space, above-grade parking garage.\n\nIn 2023, the Chicago City Council approved the conversion of the structure's vacant office portion, on floors 6-10, into a 101-room hotel."
+ },
+ "city": {
+  "address": "444-448 E ONTARIO ST",
+  "name": "ONTERIE CENTER",
+  "stories": 58.0,
+  "yearBuilt": 1985.0
+ },
+ "photos": [
+  {
+   "file": "Onterie Center.jpg",
+   "cache": "photos/b75_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Onterie_Center.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 173.5,
+  "osm": 173.74
+ }
+}

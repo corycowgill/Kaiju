@@ -1,5 +1,5 @@
 // Headless asset-load smoke test: loads every template the game loads (trees, props, cars,
-// pedestrian, buildings + landmarks, debris, enemies, all three kaiju, VFX flipbooks, ground
+// pedestrian, buildings + landmarks, debris, enemies, all kaiju, VFX flipbooks, ground
 // textures, LOD1 twins), builds the city and spawns one of each actor, for desktop HIGH and iPhone MED
 // (which loads the assets/m/ mobile variants). Exits non-zero on ANY console.warn/error,
 // uncaught error, window.__loadErrors entry or missing template. Silent fallbacks (a loader
@@ -25,21 +25,76 @@ import { register } from 'node:module';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // (iphone low chicago: the procedural-only tier, where Chicago still loads its building GLBs)
-const CONFIGS = [['desktop', 'high', 'tokyo'], ['iphone', 'med', 'tokyo'], ['desktop', 'high', 'chicago'], ['iphone', 'med', 'chicago'], ['iphone', 'low', 'chicago']];
+// Chicago configs without a mode build the Title Match city (ring, ringside crowd); the 'waves' configs build
+// the classic city that Kaiju Havoc, VS and Lone Soldier play on, with the festival and its rigged crowd.
+// Washington DC (src/levels/dc.js) runs the same six data-level configs as Chicago; New York
+// (src/levels/nyc.js), Seattle (src/levels/seattle.js) and San Francisco (src/levels/sf.js) desktop HIGH, desktop LOW and
+// iPhone LOW in both builds.
+const CONFIGS = [['desktop', 'high', 'tokyo'], ['desktop', 'low', 'tokyo'], ['iphone', 'low', 'tokyo'],
+  ['desktop', 'high', 'tokyo', 'waves'], ['desktop', 'low', 'tokyo', 'waves'], ['iphone', 'low', 'tokyo', 'waves'], ['desktop', 'high', 'chicago'], ['iphone', 'med', 'chicago'], ['iphone', 'low', 'chicago'],
+  ['desktop', 'high', 'chicago', 'waves'], ['iphone', 'med', 'chicago', 'waves'], ['iphone', 'low', 'chicago', 'waves'],
+  ['desktop', 'high', 'dc'], ['iphone', 'med', 'dc'], ['iphone', 'low', 'dc'],
+  ['desktop', 'high', 'dc', 'waves'], ['iphone', 'med', 'dc', 'waves'], ['iphone', 'low', 'dc', 'waves'],
+  ['desktop', 'high', 'nyc'], ['desktop', 'low', 'nyc'], ['iphone', 'low', 'nyc'],
+  ['desktop', 'high', 'nyc', 'waves'], ['desktop', 'low', 'nyc', 'waves'], ['iphone', 'low', 'nyc', 'waves'],
+  ['desktop', 'high', 'seattle'], ['desktop', 'low', 'seattle'], ['iphone', 'low', 'seattle'],
+  ['desktop', 'high', 'seattle', 'waves'], ['desktop', 'low', 'seattle', 'waves'], ['iphone', 'low', 'seattle', 'waves'],
+  ['desktop', 'high', 'sf'], ['desktop', 'low', 'sf'], ['iphone', 'low', 'sf'],
+  ['desktop', 'high', 'sf', 'waves'], ['desktop', 'low', 'sf', 'waves'], ['iphone', 'low', 'sf', 'waves']];
 
 const argv = process.argv.slice(2);
 if (argv[0] !== '--run') {
   // Parent: one child process per config (quality tier is fixed at module load).
   let failed = 0;
-  for (const [device, tier, level] of CONFIGS) {
-    const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--run', device, tier, level], { stdio: 'inherit' });
+  // Generated asset lists against the files on disk (a list entry without its file is a
+  // 404 and a fallback at runtime; the configs below never load the desktop KTX2 copies,
+  // no KTX2Loader in node, so those are checked here: present, and really KTX2)
+  {
+    const gen = async (f) => import(pathToFileURL(path.join(REPO, 'src', f)).href);
+    const [{ ASSET_HASHES }, { MOBILE_VARIANTS }, { KTX2_VARIANTS }] = await Promise.all([gen('assetManifest.js'), gen('mobileAssets.js'), gen('ktx2Assets.js')]);
+    const bad = [];
+    for (const p of Object.keys(ASSET_HASHES)) if (!fs.existsSync(path.join(REPO, p))) bad.push(`assetManifest.js lists ${p}: no such file`);
+    for (const p of MOBILE_VARIANTS) for (const q of [`assets/m/${p}`, `assets/${p}`]) if (!fs.existsSync(path.join(REPO, q)) && !(q === `assets/${p}` && fs.existsSync(path.join(REPO, 'assets/m', p)) && /soldier_field/.test(p))) bad.push(`mobileAssets.js lists ${p}: ${q} missing`);
+    for (const p of KTX2_VARIANTS) {
+      const f = path.join(REPO, 'assets/ktx2', p);
+      if (!fs.existsSync(f) || !fs.existsSync(path.join(REPO, 'assets', p))) { bad.push(`ktx2Assets.js lists ${p}: copy or original missing`); continue; }
+      const b = fs.readFileSync(f);
+      const j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString('utf8'));
+      if (!(j.extensionsRequired || []).includes('KHR_texture_basisu')) bad.push(`assets/ktx2/${p} has no KTX2 texture`);
+      if (!ASSET_HASHES[`assets/ktx2/${p}`]) bad.push(`assets/ktx2/${p} is not in assetManifest.js (re-run tools/make_asset_manifest.mjs)`);
+    }
+    // LOD1 twins: as many mesh primitives as their LOD0, in every tree the game loads from (a
+    // mismatched twin is skipped at runtime and the model keeps LOD0; city.js also checks DC twins' shapes)
+    const prims = (f) => {
+      const b = fs.readFileSync(f), j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString('utf8'));
+      return (j.nodes || []).reduce((n, nd) => n + (nd.mesh !== undefined ? j.meshes[nd.mesh].primitives.length : 0), 0);
+    };
+    let lodPairs = 0;
+    for (const tree of ['assets', 'assets/m', 'assets/ktx2']) for (const sub of ['buildings/chicago', 'buildings/dc', 'buildings/nyc', 'buildings/seattle', 'buildings/sf', 'buildings/tokyo', 'trees', 'props']) {
+      const dir = path.join(REPO, tree, sub);
+      if (!fs.existsSync(dir)) continue;
+      for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('_lod1.glb'))) {
+        const lod0 = path.join(dir, f.replace(/_lod1\.glb$/, '.glb'));
+        if (!fs.existsSync(lod0)) continue;
+        lodPairs++;
+        const a = prims(lod0), c = prims(path.join(dir, f));
+        if (a !== c) bad.push(`${tree}/${sub}/${f}: ${c} meshes, its LOD0 has ${a}`);
+      }
+    }
+    if (bad.length) { failed++; console.log(`[asset lists] FAIL (${bad.length})`); for (const l of bad.slice(0, 12)) console.log('  - ' + l); }
+    else console.log(`[asset lists] ok: ${Object.keys(ASSET_HASHES).length} hashed GLBs, ${MOBILE_VARIANTS.size} mobile variants, ${KTX2_VARIANTS.size} KTX2 variants on disk, ${lodPairs} LOD1 pairs matched`);
+  }
+  for (const [device, tier, level, modeArg] of CONFIGS) {
+    const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--run', device, tier, level, ...(modeArg ? [modeArg] : [])], { stdio: 'inherit' });
     if (r.status !== 0) failed++;
   }
   console.log(failed ? `SMOKE TEST FAILED (${failed}/${CONFIGS.length} configs)` : 'SMOKE TEST PASSED');
   process.exit(failed ? 1 : 0);
 }
 
-const [, device, tier, level = 'tokyo'] = argv;
+const [, device, tier, level = 'tokyo', modeArg = ''] = argv;
+// Levels built from a map layout (GLB buildings on every tier, a ring, bounds and water)
+const DATA = level === 'tokyo' || level === 'chicago' || level === 'dc' || level === 'nyc' || level === 'seattle' || level === 'sf';
 const failures = [];
 const fail = (msg) => failures.push(msg);
 
@@ -88,9 +143,16 @@ globalThis.devicePixelRatio = 1;
 globalThis.localStorage = globalThis.sessionStorage = { getItem: () => null, setItem: noop };
 globalThis.ProgressEvent = class { constructor(t, o) { Object.assign(this, o); } };
 globalThis.createImageBitmap = async () => ({ width: 4, height: 4, close: noop });
+// GLTFLoader's EXT_texture_webp support probe (new Image() with a 1x1 WebP data: URL):
+// every browser the game runs on decodes WebP, so the probe loads
+globalThis.Image = class { constructor() { this.height = 1; } set src(v) { setTimeout(() => this.onload?.({ target: this }), 0); } };
 URL.createObjectURL = () => 'blob:stub';
 URL.revokeObjectURL = noop;
 const fetched = new Set();
+// Up-front loading: once the run is built (templates in, buildings placed: the game's loading
+// screen ends here), playing it must fetch nothing (owner, 2026-11-15)
+let afterStart = false;
+const lateFetches = [];
 let fetchedBytes = 0; // GLBs + JSON through fetch (images via <img> not counted)
 globalThis.fetch = async (u) => {
   const url = typeof u === 'string' ? u : u.url;
@@ -99,6 +161,7 @@ globalThis.fetch = async (u) => {
   if (!fs.existsSync(p)) return new Response(null, { status: 404 });
   if (!fetched.has(url)) fetchedBytes += fs.statSync(p).size;
   fetched.add(url);
+  if (afterStart) lateFetches.push(url);
   return new Response(fs.readFileSync(p));
 };
 
@@ -128,8 +191,10 @@ const Q = await imp('quality.js');
 const city = await imp('city.js');
 const enemies = await imp('enemies.js');
 const { loadKaijuModel } = await imp('kaijuLoader.js');
+const { MONSTERS } = await imp('monsters.js');
 const vfx = await imp('vfx.js');
 const assetCache = await imp('assetCache.js');
+const { loadLoneView } = await imp('loneSoldier.js');
 const carBatch = await imp('carBatch.js');
 const effects = await imp('effects.js');
 
@@ -137,19 +202,97 @@ const scene = new THREE.Scene();
 const world = new Proxy({ scene, enemies: [], effects: [], shells: [], debris: [], time: 0 },
   { get: (t, k) => (k in t ? t[k] : noop) });
 await step('vfx.init', () => { vfx.init(scene); vfx.registerAllBuilders(effects); });
+for (const role of ['infantry','tank','helicopter']) await step(`first-person ${role} asset`, async () => {
+  const view = await loadLoneView(role);
+  let draws = 0, tris = 0, pbr = 0, occluded = 0;
+  const materials = new Set();
+  view.traverse(o => { if (o.isMesh) {
+    draws++; tris += (o.geometry.index?.count || o.geometry.attributes.position.count) / 3;
+    materials.add(o.material.name);
+    if(o.material.normalMap && o.material.roughnessMap)pbr++;
+    if(o.geometry.attributes.color)occluded++;
+    const normals=o.geometry.attributes.normal;
+    for(let i=0;i<normals.count;i++) {
+      const length=Math.hypot(normals.getX(i),normals.getY(i),normals.getZ(i));
+      if(!Number.isFinite(length)||length<.9||length>1.1){fail(`${role} view contains invalid normals`);break;}
+    }
+  } });
+  if (draws > 24 || tris > 40000) fail(`${role} view budget: ${draws} draws, ${tris} tris`);
+  if (![...materials].some(n => /sleeve/i.test(n)) || ![...materials].some(n => /glove/i.test(n))) fail(`${role} view missing arms/glove materials`);
+  if(!view.getObjectByName('MUZZLE'))fail(`${role} view missing muzzle anchor`);
+  if(role!=='infantry'&&!view.getObjectByName('CREW_CONTROLS'))fail(`${role} view missing crew controls`);
+  if(pbr<4||!occluded)fail(`${role} view missing PBR surfaces / baked occlusion`);
+    if(role==='infantry') {
+      const clip=view.animations.find(c=>c.name==='reload');
+      if(!clip||clip.duration<2)fail('infantry: authored reload missing');
+      const second=await loadLoneView(role),a=view.getObjectByName('L_hand'),b=second.getObjectByName('L_hand');
+      if(!a||!b||a===b)fail('infantry: skeletons must be independently cloned');
+      else {
+        view.updateMatrixWorld(true);const before=new THREE.Vector3();a.getWorldPosition(before);
+        const mixer=new THREE.AnimationMixer(view);mixer.clipAction(clip).play();mixer.update(.8);view.updateMatrixWorld(true);
+        const after=new THREE.Vector3();a.getWorldPosition(after);
+        if(before.distanceTo(after)<.08)fail('infantry: reload does not move support hand');
+        const magazine=view.getObjectByName('MAGAZINE');
+        if(!magazine)fail('infantry: animated magazine missing');
+        else if(magazine.position.length()<.15)fail('infantry: magazine track is not synchronized with the hand');
+        mixer.stopAllAction();mixer.uncacheRoot(view);
+        const empty=view.animations.find(c=>c.name==='reload_empty');
+        if(!empty||Math.abs(empty.duration-2.7)>.01||Math.abs(clip.duration-2.2)>.01)fail('infantry: empty and partial reload timing invalid');
+      }
+    }
+  if(role!=='infantry') {
+    view.updateMatrixWorld(true);
+    for(const direction of [new THREE.Vector3(0,1,-.15),new THREE.Vector3(0,-1,-.1),
+      new THREE.Vector3(1,0,-.15),new THREE.Vector3(-1,0,-.15),new THREE.Vector3(0,0,-1)]) {
+      const ray=new THREE.Raycaster(new THREE.Vector3(),direction.normalize(),.01,3);
+      if(!ray.intersectObject(view,true).length)fail(`${role} cabin has an unsealed roof/floor/side/window`);
+    }
+  }
+});
 await step('level data', () => city.loadLevelData(level));
 if (Q.GLB_CONTENT) await step('tree/ped/car templates', () => Promise.all([city.loadTreeTemplates(undefined, level), city.loadPedestrianTemplates(), city.loadCarTemplates(undefined, level)]));
-else if (level === 'chicago') await step('car templates', () => city.loadCarTemplates(undefined, level)); // as game.js: GLB cars on Chicago LOW
-const res = await step('buildCity', () => city.buildCity(scene, world, { lite: Q.isMobile, glb: Q.GLB_CONTENT, level }));
-for (const key of ['godzilla', 'ghidorah', 'mecha']) await step(`kaiju ${key}`, () => loadKaijuModel(key));
+else if (DATA) await step('car templates', () => city.loadCarTemplates(undefined, level)); // as game.js: GLB cars on Chicago / DC LOW
+// Chicago without a mode argument: the Title Match build, ring included (game.js: MODE = Title Match)
+const mode = modeArg || (DATA ? 'wrestling' : 'waves');
+const res = await step('buildCity', () => city.buildCity(scene, world, { lite: Q.isMobile, glb: Q.GLB_CONTENT, level, mode }));
+if (res) await step('City Challenge objectives', async () => {
+  const { CHALLENGES, selectChallengeTargets } = await imp('havocChallenges.js');
+  for (const mission of CHALLENGES.filter((m) => m.city === level)) {
+    const selected = selectChallengeTargets(mission, res.buildings, res.spawn);
+    if (mission.kind !== 'siege' && selected.targets.length !== mission.goal) fail(`challenge ${mission.id}: missing targets`);
+    if (mission.kind === 'precision' && (!selected.targets[0].landmarkId || selected.protected.length !== 3)) fail(`challenge ${mission.id}: missing landmark / protected structures`);
+  }
+});
+if (res) world.level = res.level; // as game.js (the wrestling modules read it: venue.js)
+// (the classic Chicago build: in the title match the lawns are empty, everyone is at ringside)
+if (level === 'chicago' && mode === 'waves') await step('rigged festival crowd', async () => {
+  const { festivalPeopleStats } = await import('../src/levels/festivalPeople.js');
+  const stats = festivalPeopleStats();
+  if (stats.variants !== 9 || stats.clips.length !== 9) fail(`festival: ${stats.variants} variants / ${stats.clips.length} clips`);
+  const crowd = scene.children.find(o => o.userData.festivalPeople);
+  if (!crowd) { fail('festival: rigged crowd missing'); return; }
+  world.crowdViewPosition = new THREE.Vector3(-35, 2, -80);
+  for (const animator of res.cityAnimators) animator.update(.04, .04);
+  const visible = crowd.children.reduce((sum, mesh) => sum + mesh.count, 0);
+  if (!visible) fail('festival: all crowd instance batches are empty');
+  if (crowd.children.filter(o=>o.name==='festival_GLB').length !== 27) fail('festival: expected 9 model / 3 LOD batches');
+  const contacts=crowd.getObjectByName('festival_contacts');
+  if(!contacts||contacts.count>256)fail('festival: contact shadow batch missing or unbounded');
+});
+const kaijuGLB = {};
+for (const [key, { model, portrait }] of Object.entries(MONSTERS)) {
+  for (const file of [model, portrait]) if (!fs.existsSync(repoFile(`assets/${file}`))) fail(`kaiju ${key}: missing ${file}`);
+  kaijuGLB[key] = await step(`kaiju ${key}`, () => loadKaijuModel(key));
+}
 if (Q.GLB_CONTENT) {
-  await step('building/debris/enemy templates', () => Promise.all([city.loadBuildingTemplates(undefined, level), city.loadDebrisTemplates(), enemies.loadEnemyTemplates()]));
+  await step('building/debris/enemy templates', () => Promise.all([city.loadBuildingTemplates(undefined, level), city.loadDebrisTemplates(level), enemies.loadEnemyTemplates()]));
   await step('flushPendingGLBBuildings', () => city.flushPendingGLBBuildings(scene));
-} else if (level === 'chicago') {
-  // Chicago's buildings are GLB on every tier, the procedural-only phone LOW included (as game.js)
-  await step('chicago building templates', () => city.loadBuildingTemplates(undefined, level));
+} else if (DATA) {
+  // Chicago's and DC's buildings are GLB on every tier, the procedural-only phone LOW included (as game.js)
+  await step(`${level} building templates`, () => city.loadBuildingTemplates(undefined, level));
   await step('flushPendingGLBBuildings', () => city.flushPendingGLBBuildings(scene));
 }
+afterStart = true; // (the run starts: from here on nothing may be fetched)
 const spawned = {};
 let traffic = { cars: [], civs: [] };
 await step('spawn cars/civilians', () => {
@@ -160,13 +303,603 @@ await step('spawn cars/civilians', () => {
 for (const C of [enemies.Tank, enemies.Helicopter, enemies.Mech, enemies.Jet, enemies.Artillery, enemies.Soldier, enemies.BossMech]) {
   await step(`spawn ${C.name}`, () => { const e = new C(10, 10); scene.add(e.root); e.update(1 / 60, world, new THREE.Vector3()); spawned[C.name] = e; });
 }
+await step('military animation holds', () => {
+  const quiet = { time: 0, enemies: [], buildings: [], spawnShell() {}, spawnMuzzleFlash() {}, spawnHitPulse() {}, spawnExplosion() {}, spawnSparks() {}, shake() {} };
+  const mech = spawned.Mech, soldier = spawned.Soldier;
+  if (mech?.mixer) {
+    mech.root.position.set(0, 0, 0); mech.cooldown = 0;
+    const target = new THREE.Vector3(0, 0, 65);
+    for (let i = 0; i < 30; i++) mech.update(1 / 60, quiet, target);
+    if (mech._currentAnim !== 'attack' || mech._actions.attack.time < .2) fail('military: the real mech attack clip is overwritten during windup');
+    mech.cooldown = 100; mech._windup = mech._attackHold = 0; target.z = 140;
+    for (let i = 0; i < 90; i++) mech.update(1 / 60, quiet, target);
+    if (!['run', 'runFast'].includes(mech._currentAnim) || mech._actions[mech._currentAnim].getEffectiveTimeScale() <= 0 || mech._moveSpeed <= 0) fail('military: the real mech run clip does not track movement');
+  }
+  if (soldier?.mixer) {
+    soldier.root.position.set(0, 0, 0); soldier.cooldown = 100;
+    const target = new THREE.Vector3(0, 0, 30);
+    for (let i = 0; i < 30; i++) soldier.update(1 / 60, quiet, target);
+    if (soldier._currentAnim !== 'runAndShoot' || soldier._moveSpeed <= 0) fail('military: infantry run-and-shoot plays without movement');
+  }
+});
+if (process.env.KAIJU_NETWORK_PROFILE) await step('online CPU payload profile', async () => {
+  const {createWorldSync} = await imp('online/world.js');
+  const units=Object.values(spawned).filter(e=>e.type&&e.root);
+  const ctors=new Map(units.map(e=>[e.type,e.constructor]));
+  const guestScene=new THREE.Scene();
+  const host=createWorldSync({scene,world:{...world,buildings:res.buildings,enemies:units,shells:[]}}, {ambient:()=>({cars:traffic.cars,civilians:traffic.civs})});
+  const guest=createWorldSync({scene:guestScene,world:{...world,buildings:res.buildings,enemies:[],shells:[]}}, {
+    ambient:()=>({cars:[],civilians:[]}),
+    enemy:(type,x,z)=>new (ctors.get(type))(x,z),
+    makeAmbient:type=>(type==='cars'?city.spawnCars:city.spawnCivilians)(guestScene,1,350)[0],
+    collapse:noop,
+    disposeEnemy:e=>e.root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton?.dispose();}),
+  },{replica:true});
+  const samples=[];let bytes=0;
+  for(let frame=0;frame<64;frame++){
+    const start=performance.now(),data=JSON.stringify(host.capture());bytes=Math.max(bytes,Buffer.byteLength(data));
+    guest.apply(JSON.parse(data));guest.update(1/60);samples.push(performance.now()-start);
+  }
+  samples.sort((a,b)=>a-b);
+  log(`[online CPU] ${units.length} real military rigs, 16 traffic actors, ${bytes} bytes/frame; capture+encode+decode+apply p50=${samples[32].toFixed(2)} ms p95=${samples[60].toFixed(2)} ms; normal host echo bytes=0`);
+  if(bytes+4096>8*1024*1024/20)fail('online snapshot exceeds the server per-second byte budget at 20Hz');
+  const {buildingKey}=await imp('online/protocol.js');
+  const full=host.capture();full.destroyed=res.buildings.map(buildingKey);
+  const bulk=[];let fullBytes=0;
+  for(let i=0;i<64;i++){const start=performance.now(),data=JSON.stringify(full);fullBytes=Buffer.byteLength(data);guest.apply(JSON.parse(data));bulk.push(performance.now()-start);}
+  bulk.sort((a,b)=>a-b);
+  log(`[online full-city payload] ${full.destroyed.length} destroyed lots, ${fullBytes} bytes/frame, ${(fullBytes*20/1048576).toFixed(2)} MiB/s at 20Hz; encode+decode+apply p95=${bulk[60].toFixed(2)} ms`);
+  if(fullBytes+4096>8*1024*1024/20)fail('full-city snapshot exceeds the server per-second byte budget at 20Hz');
+  host.dispose();guest.dispose();
+});
 const trisOf = (root) => { let t = 0; root?.traverse((o) => { if (o.isMesh) { const g = o.geometry; t += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return t; };
+
+// Wrestling mode (src/wrestling/, composed by index.js; game.js itself is not importable
+// here): the modules load without a DOM, the event bus delivers, every anim name's stand-in
+// clips exist on some rig, and matches run headless against a stub of game.js's ctx with
+// scripted intents: entrance and bell, the light string, block and reversal, every throw
+// (through a building, off the ropes), the ground game, a pin kick-out, the finisher, a
+// fall by pin and one by knockout, corner advice, the win and a title defense; then the
+// rival's grabs and powers against the player, a mash-out, and a best-of-three loss.
+let wrestlingSummary = '';
+if (mode === 'wrestling') await step('wrestling', async () => {
+  const { createWrestling } = await imp('wrestling/index.js');
+  const { EV, EVENTS, createBus } = await imp('wrestling/events.js');
+  const { ANIMS } = await imp('wrestling/anims.js');
+  const { STATES } = await imp('wrestling/fighter.js');
+  // bus: payload reuse, unsubscribe, unknown names rejected
+  {
+    const bus = createBus();
+    let got = 0;
+    const off = bus.on(EV.STRIKE_LANDED, (e) => { got += e.damage; });
+    bus.ev(EV.STRIKE_LANDED).damage = 7; bus.emit(EV.STRIKE_LANDED);
+    off();
+    bus.ev(EV.STRIKE_LANDED).damage = 5; bus.emit(EV.STRIKE_LANDED);
+    if (got !== 7) fail(`wrestling bus: listener saw ${got}, expected 7`);
+    if (bus.ev(EV.STRIKE_LANDED).damage !== 0) fail('wrestling bus: ev() did not reset the payload');
+    let threw = false;
+    try { bus.emit('no:such-event'); } catch (e) { threw = true; }
+    if (!threw) fail('wrestling bus: an unknown event name was accepted');
+  }
+  const clipKeys = new Set(Object.values(kaijuGLB).flatMap((g) => (g ? Object.keys(g.actions) : [])));
+  for (const [name, def] of Object.entries(ANIMS)) {
+    for (const c of def.clips) if (!clipKeys.has(c)) fail(`wrestling anim '${name}': stand-in clip '${c}' is not a kaijuLoader key on any rig`);
+  }
+  if (!world.arena || !world.arena.crowd) fail(`wrestling: ${level} built without its ring / ringside crowd (world.arena)`);
+  const A = world.arena || { cx: 0, cz: 0, half: 0 };
+  const inRing = res.buildings.filter((b) => !b.destroyed && Math.abs(b.x - A.cx) < A.half - b.w / 2 && Math.abs(b.z - A.cz) < A.half - b.d / 2);
+  if (inRing.length) fail(`wrestling: ${inRing.length} buildings stand inside the ring, e.g. (${inRing[0].x.toFixed(1)}, ${inRing[0].z.toFixed(1)})`);
+  // A stub of game.js's ctx (the members the modules use; see notes/wrestling_api.md)
+  const P = { hp: 220, maxHp: 220, rage: 0, yaw: 0 };
+  const cfg = (name, hp) => ({ name, stats: { hp, speed: 1.4, melee: 60, scale: 1 }, beam: { name: 'BEAM', cost: 40 }, roar: { name: 'ROAR', radius: 70, cost: 30 }, charge: { name: 'CHARGE', cost: 40 } });
+  const MON = { godzilla: cfg('Gorrak', 220), mecha: cfg('Mechra', 260), ghidorah: cfg('Tridon', 170) };
+  const control = { external: false, move: 1, melee: true, powers: true, ult: true, look: true, loco: true, faceYaw: null, faceRate: 10, moveYaw: null, damageMult: 1 };
+  const never = () => false;
+  let over = null, rivalBody = null, upgradesOffered = 0, wr = null;
+  // Stand-in blocks for throws to go through (the city's own buildings are left standing for the checks below)
+  const blocks = [];
+  const sweepBlocks = (x0, z0, x1, z1, r, cb) => {
+    for (const b of blocks) {
+      if (b.destroyed) continue;
+      for (let i = 0; i <= 8; i++) {
+        const x = x0 + (x1 - x0) * i / 8, z = z0 + (z1 - z0) * i / 8;
+        if (Math.abs(x - b.x) < b.w / 2 + r && Math.abs(z - b.z) < b.d / 2 + r) { cb(b, i / 8); break; }
+      }
+    }
+  };
+  world.bounds = res.bounds || { minX: -330, maxX: 330, minZ: -330, maxZ: 330 };
+  const { createAchievementTracker } = await imp('achievements.js');
+  const achievements = createAchievementTracker({ storage: globalThis.localStorage });
+  const ctx = {
+    local: null,
+    playerStorage: globalThis.localStorage,
+    achievements,
+    tour: null,
+    scene, camera: new THREE.PerspectiveCamera(), world, audio: new Proxy({}, { get: () => noop }), debug: true, MONSTERS: MON,
+    quality: { tier: tier, isMobile: Q.isMobile, particleMul: 1 }, events: null, renderer: null, vfx, frozen: false,
+    get rival() { return { key: 'mecha', cfg: MON.mecha, glb: kaijuGLB.mecha }; },
+    slowMo: noop, hitStop: noop, shake: noop, shakeOffset: (o) => o.set(0, 0, 0), setCameraOverride: noop, camClearDist: (o, d, dist) => dist,
+    player: {
+      root: kaijuGLB.godzilla.root, glb: kaijuGLB.godzilla, head: kaijuGLB.godzilla.head, key: 'godzilla', cfg: MON.godzilla,
+      get hp() { return P.hp; }, set hp(v) { P.hp = v; }, get maxHp() { return P.maxHp; }, set maxHp(v) { P.maxHp = v; },
+      get rage() { return P.rage; }, set rage(v) { P.rage = Math.max(0, Math.min(100, v)); }, get yaw() { return P.yaw; }, set yaw(v) { P.yaw = v; },
+      control, upgrades: { dmgMult: 1, rageGainMult: 1 }, cooldowns: { beam: 0, roar: 0, charge: 0, stomp: 0, melee: 0, ult: 0 },
+      maxRage: 100, pitch: -0.15, vel: new THREE.Vector3(), airborne: false, bodyRadius: 12, collideRadius: 8.1,
+      releaseControl: noop, playOnce: never, firePower: never,
+    },
+    setRivalBody: (b) => { rivalBody = b; }, bodyRadius: () => 12, collideRadius: () => 8.1,
+    loadRival: async (key) => ({ key, cfg: MON[key], glb: kaijuGLB[key] }), continueRun: () => { over = null; return true; },
+    hurtPlayer: (a) => { const d = Math.min(a, Math.max(0, P.hp)); P.hp -= d; return d; },
+    damageInRadius: noop, forEachBuildingNear: noop, sweepBuildings: sweepBlocks, damageBuilding: (b, a) => a,
+    buildingAt: (x, z) => blocks.find((b) => !b.destroyed && Math.abs(x - b.x) < b.w / 2 && Math.abs(z - b.z) < b.d / 2) || null,
+    collapseBuilding: (b, src) => { if (!b.destroyed) { b.destroyed = true; wr.onBuildingDestroyed(b, src); } },
+    resolveBuildingCollisions: () => null, clampToBounds: noop, isWater: never, waterDepth: () => 0, landmarkName: (b) => (b.landmarkId ? 'Test Tower' : ''),
+    fx: { dustBurst: noop, add: noop, waterImpact: never }, markShadowCaster: noop,
+    ui: { popup: noop, message: noop, banner: noop, toast: noop, toastMini: noop, warnIndicator: noop, damageIndicator: noop },
+    input: { keys: {}, held: never, pressed: never, released: never, moveX: 0, moveZ: 0, sprint: false, attack: false, wheel: 0, lookX: 0, lookY: 0, pointerLocked: false, registerTouchControl: noop, bindTouchButton: noop, pad: { connected: false, down: never, pressed: never, axis: () => 0, lt: 0, rt: 0, reserve: noop } },
+    rules: { oocRegen: true, passiveRage: true }, addScore: noop, addRage: noop,
+    gameOver: (victory, text) => { over = { victory, text }; },
+    offerUpgrades: (cb) => { upgradesOffered++; if (cb) cb({}); }, // corner advice: picked at once
+    military: { spawn: (k, n) => n, clear: noop, count: 0 },
+  };
+  // The stub must offer everything game.js's real ctx does (game.js cannot be imported here, so its
+  // source is read): a member added there and to wrestling_api.md but not here fails now, not when a
+  // module first calls it mid-match.
+  {
+    const src = fs.readFileSync(path.join(REPO, 'src', 'game.js'), 'utf8').replace(/\r/g, '');
+    const block = (open) => { const i = src.indexOf(open); if (i < 0) { fail(`ctx stub check: '${open}' not found in game.js`); return ''; } return src.slice(i + open.length, src.indexOf('\n};', i)); };
+    const keysAt = (text, indent) => {
+      const keys = new Set(), pad = ' '.repeat(indent);
+      for (const line of text.split('\n')) {
+        if (!line.startsWith(pad) || line[indent] === ' ' || line[indent] === '/' || line[indent] === '}' || line[indent] === '*') continue;
+        const body = line.slice(indent);
+        const m = body.match(/^(?:get |set |async )?([A-Za-z_]\w*)\s*[:(]/);
+        if (m) { keys.add(m[1]); continue; }
+        if (/^[\w\s,]+,?$/.test(body)) for (const k of body.split(',')) if (k.trim()) keys.add(k.trim()); // shorthand list
+      }
+      return keys;
+    };
+    const ctxSrc = block('\nconst ctx = {');
+    const sub = (name) => { const i = ctxSrc.indexOf(`\n  ${name}: {`); return i < 0 ? '' : ctxSrc.slice(i + 1, ctxSrc.indexOf('\n  },', i)); };
+    const missing = [];
+    for (const k of keysAt(ctxSrc, 2)) if (!(k in ctx)) missing.push('ctx.' + k);
+    for (const k of keysAt(block('\nconst _playerView = {'), 2)) if (!(k in ctx.player)) missing.push('ctx.player.' + k);
+    for (const [name, obj] of [['input', ctx.input], ['fx', ctx.fx], ['ui', ctx.ui], ['military', ctx.military]]) {
+      for (const k of keysAt(sub(name), 4)) if (!(k in obj)) missing.push(`ctx.${name}.${k}`);
+    }
+    if (missing.length) fail(`wrestling: the smoke test's stub ctx lacks ${missing.join(', ')} (game.js has them: add them to the stub above)`);
+  }
+  kaijuGLB.godzilla.root.position.set(res.spawn.x, 0, res.spawn.z);
+  scene.add(kaijuGLB.godzilla.root);
+  wr = createWrestling(ctx);
+  // Scripted input for both fighters: merged into their intents after input.js and the AI have written theirs
+  const drive = { player: {}, rival: {} };
+  const EDGES = ['strike', 'heavy', 'grab', 'pin', 'taunt', 'finisher', 'mash', 'power'];
+  {
+    const g = wr.W.grapple, gu = g.update;
+    g.update = function (dt) {
+      for (const id of ['player', 'rival']) { Object.assign(wr.W[id].intent, drive[id]); for (const k of EDGES) delete drive[id][k]; }
+      return gu.call(this, dt);
+    };
+  }
+  let replaySceneRoots = null;
+  const replayRounds = Math.max(2, Math.min(20, Number(process.env.KAIJU_REPLAY_ROUNDS) || 2));
+  for (let round = 0; round < replayRounds; round++) {
+    const replayStart = performance.now();
+    over = null; P.hp = P.maxHp; P.rage = 0; upgradesOffered = 0;
+    blocks.length = 0;
+    drive.player = {}; drive.rival = {};
+    kaijuGLB.godzilla.root.position.set(res.spawn.x, 0, res.spawn.z);
+    achievements.beginRun({ mode: 'wrestling', monster: 'godzilla', level });
+    wr.start({ rival: { key: 'mecha', cfg: MON.mecha, glb: kaijuGLB.mecha } });
+    const { W } = wr, qa = wr.qa, M = W.match.state;
+    const pl = W.player;
+    let rv = W.rival;
+    qa.events.start();
+    // (every frame: no layer on top of the clips may leave a bone without a number in it)
+    let badBone = '';
+    const bonesOk = () => {
+      for (const id of ['player', 'rival']) {
+        const fr = wr.W[id], rest = fr && fr.glb && fr.glb.rest;
+        if (!rest) continue;
+        for (let i = 0; i < rest.bones.length; i++) { const q = rest.bones[i].quaternion; if (!(q.x + q.y + q.z + q.w === q.x + q.y + q.z + q.w)) { badBone = `${fr.key} ${rest.names[i]} (${fr.state}, anim '${fr.animName}')`; return; } }
+      }
+    };
+    const tick = (frames = 1) => { for (let f = 0; f < frames; f++) { wr.update(1 / 60, 1 / 60); if (!badBone) { bonesOk(); if (badBone) fail(`wrestling: NaN bone rotation on ${badBone}`); } } };
+    const until = (cond, sec = 10) => { for (let f = 0; f < sec * 60 && !cond(); f++) tick(); return !!cond(); };
+    const n = (name) => qa.events.counts[name] || 0;
+    const expect = (ok, what) => { if (!ok) fail(`wrestling (round ${round + 1}): ${what}`); };
+    const cx = A.cx, cz = A.cz, _mid = new THREE.Vector3();
+    const thrown = {};
+    W.bus.on(EV.THROW_LAUNCH, (e) => { if (e.who === 'player' && e.speed > 0) thrown[e.type] = true; }); // (this event's own `type` field is the throw type)
+    // Both on their feet, chest to chest, rested (ox: where along the east-west line through the ring centre)
+    const faceOff = (ox = 0) => {
+      W.grapple.clear();
+      for (const f of [pl, rv]) {
+        f.held = false; f.invuln = false; f.invulnT = 0; f.lie = 0; f._lieP = 0; f.lieTarget = 0; f.vel.set(0, 0, 0);
+        f.stamina = 100; f.tired = false; f.grabChain = 0; f.lockT = 0; f.lockHits = 0; f.targetable = true;
+        if (f.state !== 'neutral') f.setState('neutral');
+      }
+      pl.root.position.set(cx + ox + 13, 0, cz); pl.root.rotation.set(0, -Math.PI / 2, 0); P.yaw = -Math.PI / 2;
+      rv.root.position.set(cx + ox - 12, 0, cz); rv.root.rotation.set(0, Math.PI / 2, 0);
+      drive.player = {}; drive.rival = {};
+      tick(2);
+    };
+    if (!W.rival || W.rival.root.parent !== scene) fail('wrestling: the rival is not in the scene after start()');
+    if (rivalBody !== W.rival) fail('wrestling: the rival was not registered with ctx.setRivalBody');
+    if (!STATES.includes(W.rival.state)) fail(`wrestling: rival state '${W.rival.state}'`);
+    // ---- entrance, then the bell ----
+    expect(M.phase === 'entrance' && n(EV.MATCH_START) === 1 && n(EV.ENTRANCE_START) >= 1, `match did not open on the entrance (phase '${M.phase}')`);
+    tick(60);
+    if (round === 0) expect(until(() => M.phase === 'fight', 20), 'the entrance never reached the bell');
+    else { W.match.skipEntrance(); expect(M.phase === 'fight', 'skipping the entrance did not start the fight'); }
+    expect(n(EV.BELL) >= 1 && n(EV.FALL_START) === 1 && M.fall === 1 && pl.state === 'neutral' && rv.state === 'neutral', 'no bell / fall 1 / neutral fighters after the entrance');
+    expect(Math.abs(pl.pos.x - cx) < A.half && Math.abs(pl.pos.z - cz) < A.half, 'the player is not in the ring at the bell');
+    expect(control.melee === false && ctx.rules.passiveRage === false, 'the match did not take strikes / passive momentum over');
+    W.ai.enabled = false;
+    rv.maxHp = 5000; rv.hp = 5000; P.maxHp = 5000; P.hp = 5000; // room for the whole move list
+    if (round === 0) {
+      // ---- a classic player attack on the rival ----
+      faceOff();
+      const hp0 = rv.hp;
+      if (!(rv.takeHit(100, 'melee', pl.pos.x, pl.pos.z) > 0) || !(rv.hp < hp0)) fail('wrestling: a player melee hit did not reduce the rival\'s HP');
+      if (!n(EV.STRIKE_LANDED)) fail('wrestling: no strike:landed event for the hit');
+      qa.force('rival', 'downed', 0.2);
+      // (a downed fighter may pass through other states on its way up: get-up, its invulnerable window)
+      until(() => rv.state === 'neutral', 10);
+      if (rv.state !== 'neutral') fail(`wrestling: a forced timed state did not lead back to neutral within 10 s (rival is '${rv.state}')`);
+      // ---- the light string: three presses, three hits, the last one staggers ----
+      faceOff();
+      let landed = n(EV.STRIKE_LANDED);
+      for (let i = 0; i < 80; i++) { if (i % 9 === 0) drive.player.strike = true; tick(); }
+      expect(n(EV.STRIKE_LANDED) - landed >= 3 && n(EV.STAGGER) >= 1, `light string landed ${n(EV.STRIKE_LANDED) - landed} of 3 hits (staggers: ${n(EV.STAGGER)})`);
+      // ---- block, and the just-in-time reversal ----
+      faceOff();
+      drive.player.block = true; tick(30);
+      drive.rival.strike = true;
+      expect(until(() => n(EV.STRIKE_BLOCKED) >= 1, 2), 'a held guard did not block the rival\'s strike');
+      faceOff();
+      drive.rival.strike = true; tick(8); drive.player.block = true;
+      expect(until(() => n(EV.STRIKE_REVERSED) >= 1, 2) && rv.state === 'staggered', 'a guard raised just before the hit was not a reversal');
+      // ---- (drama) the reversal cue on a heavy, the guard raised on it, the counter that floors the attacker ----
+      faceOff(); drive.player.block = false; pl.intent.block = false; tick(30);
+      {
+        const c0 = n(EV.REVERSAL_CUE), r0 = n(EV.STRIKE_REVERSED);
+        drive.rival.heavy = true;
+        expect(until(() => n(EV.REVERSAL_CUE) > c0, 1), 'a heavy at the player raised no reversal:cue');
+        tick(10); drive.player.block = true;
+        expect(until(() => n(EV.STRIKE_REVERSED) > r0, 1.5) && until(() => rv.state === 'downed', 1), `a guard raised on the cue did not reverse the heavy and floor the rival (rival '${rv.state}')`);
+        drive.player.block = false; pl.intent.block = false;
+        until(() => rv.state === 'neutral' && pl.state === 'neutral', 10);
+      }
+      // ---- (drama) the comeback: beaten, behind, a taunt press fires it up; hits are no-sold; it runs out ----
+      faceOff();
+      {
+        const hp0 = P.hp;
+        P.hp = P.maxHp * 0.2; pl.momentum = 60; pl._beat = P.maxHp * 0.3;
+        expect(pl.comebackReady, 'a beaten, behind player with momentum was not offered the comeback');
+        drive.player.taunt = true; tick(2);
+        expect(n(EV.COMEBACK_START) >= 1 && pl.comebackPhase === 'fire', 'the taunt press did not fire the comeback up');
+        drive.rival.heavy = true;
+        expect(until(() => n(EV.COMEBACK_NOSELL) >= 1, 1.5) && pl.state === 'taunting', `a hit in the fire-up was not no-sold (player '${pl.state}')`);
+        expect(until(() => pl.comebackPhase === 'flurry', 2) && until(() => !pl.comebackPhase, 6) && n(EV.COMEBACK_END) >= 1, 'the comeback did not go through its flurry and end');
+        expect(!pl.comebackReady, 'the comeback was offered twice in one fall');
+        P.hp = hp0; pl._cbMatch = 0; pl._cbFall = false; pl._beat = 0;
+        until(() => rv.state === 'neutral' && pl.state === 'neutral', 10);
+      }
+      // ---- every throw ----
+      const throwIt = (label, type, dir, ox, during) => {
+        faceOff(ox);
+        const l0 = n(EV.THROW_LAUNCH), g0 = n(EV.GRAB_MOVE);
+        drive.player.grab = true;
+        expect(until(() => W.grapple.hold.active, 2), `${label}: the grab did not lock up`);
+        Object.assign(drive.player, dir);
+        until(() => n(EV.GRAB_MOVE) > g0, 2);
+        expect(W.grapple.hold.type === type || n(EV.THROW_LAUNCH) > l0, `${label}: the lock-up chose '${W.grapple.hold.type}'`);
+        if (during) during();
+        expect(until(() => n(EV.THROW_LAUNCH) > l0, 8), `${label}: nothing was thrown`);
+        drive.player = {};
+        expect(until(() => !W.grapple.active && (rv.state === 'downed' || rv.state === 'staggered' || rv.state === 'stunned' || rv.state === 'neutral'), 12), `${label}: the body never came to rest (rival '${rv.state}')`);
+        expect(pl.state !== 'grappling' && !pl.held && control.external === pl.helpless, `${label}: the thrower was not released`);
+        until(() => rv.state === 'neutral' && pl.state === 'neutral', 10);
+      };
+      const lands0 = n(EV.THROW_LAND);
+      throwIt('suplex', 'suplex', { dirZ: -1 }, 0);
+      expect(n(EV.THROW_LAND) === lands0 + 1 && n(EV.KNOCKDOWN) >= 1, 'suplex: no throw:land / knockdown');
+      throwIt('irish whip in the ring', 'whip', { dirZ: 1 }, 0);
+      expect(n(EV.ROPE_REBOUND) >= 1, 'whip: the body did not rebound off the ropes');
+      blocks.push({ x: cx - 190, z: cz, w: 22, d: 22, h: 40, destroyed: false, landmarkId: 'test_tower' }, { x: cx - 225, z: cz, w: 22, d: 22, h: 30, destroyed: false, landmarkId: '' });
+      throwIt('irish whip outside', 'whip', { dirZ: 1 }, -110);
+      expect(n(EV.BUILDING_IMPACT) >= 1 && blocks[0].destroyed && n(EV.BUILDING_DESTROYED) >= 1, 'whip: the body did not go through the building in its path');
+      expect(qa.events.list.some((e) => /TEST TOWER/.test(e.text || '')), 'whip through a landmark: no landmark callout');
+      throwIt('press slam', 'slam', {}, 0, () => { until(() => W.grapple.hold.phase === 'carry', 3); tick(20); drive.player.grab = true; });
+      expect(n(EV.LIFT_START) >= 1, 'press slam: no lift:start');
+      throwIt('toss', 'slam', {}, 0, () => { until(() => W.grapple.hold.phase === 'carry', 3); drive.player.moveX = -1; drive.player.moveZ = 0; tick(20); drive.player.grab = true; });
+      throwIt('giant swing', 'swing', { dirX: 1 }, 0, () => { until(() => W.grapple.hold.turns >= 1, 6); drive.player.grab = true; });
+      expect(n(EV.SWING_SPIN) >= 1, 'giant swing: no swing:spin');
+      for (const t of ['whip', 'suplex', 'slam', 'toss', 'swing']) expect(thrown[t], `throw '${t}': no throw:launch of that type`);
+      // ---- ground game: stomp, splash, pick-up, pin with a kick-out ----
+      // (knocked down, then the player steps in beside the body)
+      const beside = (a, v) => { v.mid(_mid); a.root.position.set(_mid.x, 0, _mid.z + a.radius + 8); a.root.rotation.y = Math.PI; if (a.isPlayer) P.yaw = Math.PI; };
+      const floor = () => { faceOff(); rv.knockDown('player', 'strike', 0.5, -1, 0, 10); until(() => rv.state === 'downed' && rv.falling <= 0, 2); tick(20); beside(pl, rv); };
+      floor();
+      landed = n(EV.STRIKE_LANDED);
+      drive.player.strike = true;
+      expect(until(() => n(EV.STRIKE_LANDED) > landed, 2), 'ground stomp did not hit the downed rival');
+      until(() => pl.state === 'neutral', 2);
+      if (rv.state === 'downed') {
+        landed = n(EV.STRIKE_LANDED);
+        const whiffs = n(EV.STRIKE_WHIFFED);
+        drive.player.heavy = true;
+        expect(until(() => n(EV.STRIKE_LANDED) > landed || n(EV.STRIKE_WHIFFED) > whiffs, 3), 'diving splash never came down');
+      }
+      until(() => rv.state === 'neutral' && pl.state === 'neutral', 10);
+      floor();
+      drive.player.grab = true;
+      expect(until(() => n(EV.PICKUP) >= 1 && W.grapple.hold.phase === 'lockup', 3), 'grab on a downed rival did not pick it up into a lock-up');
+      drive.player.dirZ = -1;
+      until(() => !W.grapple.active && rv.state === 'downed', 6);
+      drive.player = {};
+      until(() => pl.state === 'neutral', 3);
+      beside(pl, rv);
+      drive.player.pin = true;
+      expect(until(() => W.grapple.pin.active, 3) && M.phase === 'pin' && pl.state === 'pinning' && rv.state === 'pinned', 'pin: no cover on the downed rival');
+      expect(until(() => n(EV.PIN_KICKOUT) >= 1, 4) && M.phase === 'fight', 'pin: a healthy rival did not kick out');
+      until(() => rv.state === 'neutral' && pl.state === 'neutral', 6);
+      // ---- finisher ----
+      faceOff();
+      pl.momentum = 100; rv.stun(3, 'player'); tick(2);
+      expect(W.grapple.canFinisher(pl), 'finisher: conditions (full momentum + stunned foe in reach) not recognised');
+      const hpF = rv.hp;
+      drive.player.finisher = true;
+      expect(until(() => n(EV.FINISHER_START) >= 1, 1) && M.phase === 'finisher', 'finisher did not start');
+      expect(until(() => n(EV.FINISHER_END) >= 1, 8) && n(EV.FINISHER_IMPACT) === 1 && n(EV.FINISHER_BEAT) >= 4 && rv.hp < hpF && pl.momentum < 50, 'finisher did not play through (beats, impact, damage, momentum spent)');
+      expect(rv.state === 'downed' && pl.state === 'neutral' && M.phase === 'fight', `after the finisher: player '${pl.state}', rival '${rv.state}', phase '${M.phase}'`);
+      // ---- fall 1 by pinfall on a beaten rival, corner advice, fall 2 ----
+      rv.hp = rv.maxHp * 0.02; rv.stamina = 0;
+      beside(pl, rv);
+      drive.player.pin = true;
+      expect(until(() => n(EV.PIN_FALL) >= 1, 8), 'pin: three count never came on a beaten rival');
+      expect(n(EV.PIN_COUNT) >= 3 && n(EV.FALL_END) === 1 && M.playerFalls === 1 && M.phase === 'between', `fall 1 not scored (falls ${M.playerFalls}, phase '${M.phase}')`);
+      expect(until(() => M.phase === 'fight' && M.fall === 2, 12), 'no second fall after the first');
+      expect(upgradesOffered === 0, 'the title match offered a power-up pick between falls (owner: it must not)');
+      expect(pl.state === 'neutral' && rv.state === 'neutral' && rv.hp > rv.maxHp * 0.5, 'fighters were not reset for the second fall');
+      // ---- a knockout is a fall: forced cover, three count, the match is won ----
+      qa.ko('rival');
+      expect(n(EV.KO) === 1, 'no ko event');
+      expect(until(() => !!over, 20), 'a rival KO in the deciding fall did not end the match');
+      if (!over || over.victory !== true || !over.text || !over.text.title) fail('wrestling: a rival KO did not end the match as a win with result text');
+      expect(M.by === 'ko' && qa.events.list.some((e) => e.forced === true && e.count === 3), 'the knockout was not scored through a forced pin');
+      for (const name of [EV.MATCH_START, EV.BELL, EV.KO, EV.FALL_END, EV.MATCH_OVER, EV.MATCH_WON, EV.CALLOUT, EV.COMMENTARY, EV.CROWD_INTENSITY, EV.CROWD_POP, EV.PROMPT, EV.GRAB_START, EV.THROW_LAND, EV.DAMAGE]) if (!n(name)) fail(`wrestling: '${name}' was never emitted`);
+      wr.onGameOver(true);
+      for (let f = 0; f < 5; f++) wr.updateIdle(1 / 60);
+      // ---- title defense: same run, the other kaiju ----
+      expect(W.match.defend() === true, 'title defense did not start');
+      await new Promise((r) => setTimeout(r, 0));
+      await new Promise((r) => setTimeout(r, 0));
+      rv = W.rival;
+      expect(rv.key === 'ghidorah' && rv.root.parent === scene && !kaijuGLB.mecha.root.parent && rivalBody === rv, 'title defense: the rival was not swapped for the third kaiju');
+      expect(M.defense === 1 && M.phase === 'entrance' && n(EV.MATCH_START) === 2 && M.playerFalls === 0, 'title defense: no new match');
+      expect(until(() => M.phase === 'fight', 15), 'title defense: the challenger\'s entrance never reached the bell');
+    } else {
+      // ---- the rival's side: grab + suplex on the player, a mash escape, its powers, and a loss ----
+      faceOff();
+      drive.rival.grab = true;
+      expect(until(() => W.grapple.hold.active && W.grapple.hold.A === rv, 2) && control.external === true, 'the rival\'s grab did not take hold of the player');
+      drive.rival.dirZ = -1;
+      expect(until(() => pl.state === 'downed', 5) && P.hp < 5000, 'the rival\'s suplex did not put the player down');
+      drive.rival = {};
+      until(() => pl.state === 'neutral' && rv.state === 'neutral', 10);
+      expect(control.external === false, 'the player did not get its body back after getting up');
+      faceOff();
+      drive.rival.grab = true;
+      until(() => W.grapple.hold.active, 2);
+      for (let i = 0; i < 40 && W.grapple.hold.active; i++) { drive.player.mash = 2; tick(); }
+      expect(n(EV.GRAB_ESCAPED) >= 1 && !W.grapple.hold.active, 'mashing did not break the rival\'s lock-up');
+      for (const pw of ['beam', 'roar', 'charge', 'stomp', 'ult']) {
+        faceOff();
+        if (pw === 'beam' || pw === 'charge' || pw === 'stomp') rv.root.position.x -= 20;
+        rv.momentum = 100; rv.cd[pw] = 0;
+        const f0 = n(EV.POWER_FIRED), h0 = n(EV.POWER_HIT), t0 = n(EV.POWER_TELEGRAPH);
+        drive.rival.power = pw;
+        expect(until(() => n(EV.POWER_FIRED) > f0, 4) && n(EV.POWER_TELEGRAPH) > t0, `rival power '${pw}': no telegraph + fire`);
+        until(() => rv.state === 'neutral', 5);
+        expect(n(EV.POWER_HIT) > h0, `rival power '${pw}' did not hit a player standing in it`);
+        until(() => pl.state === 'neutral' && rv.state === 'neutral', 10);
+      }
+      // pinned by the rival: mash out once, then lose two falls
+      faceOff();
+      pl.knockDown('rival', 'strike', 0.5, 1, 0, 10);
+      until(() => pl.state === 'downed' && pl.falling <= 0, 2);
+      tick(20);
+      pl.mid(_mid); rv.root.position.set(_mid.x, 0, _mid.z + rv.radius + 8); rv.root.rotation.y = Math.PI;
+      drive.rival.pin = true;
+      expect(until(() => W.grapple.pin.active && W.grapple.pin.V === pl, 3), 'the rival did not cover the downed player');
+      for (let i = 0; i < 200 && W.grapple.pin.active; i++) { if (i % 3 === 0) drive.player.mash = 1; tick(); }
+      expect(n(EV.PIN_KICKOUT) >= 1, 'the player could not mash out of a pin at full health');
+      until(() => pl.state === 'neutral', 5);
+      for (let fall = 1; fall <= 2; fall++) {
+        qa.ko('player');
+        expect(until(() => M.rivalFalls === fall, 12), `the rival was not given fall ${fall} for a knockout`);
+        if (fall === 1) expect(until(() => M.phase === 'fight' && M.fall === 2, 12) && P.hp > 0, 'no second fall after the player lost the first');
+      }
+      expect(until(() => !!over, 10) && over && over.victory === false && /WINS/.test(over.text.title), 'losing two falls did not end the match as a loss');
+      if (!n(EV.MATCH_LOST)) fail('wrestling: match:lost was never emitted');
+      wr.onGameOver(false);
+      for (let f = 0; f < 5; f++) wr.updateIdle(1 / 60);
+    }
+    for (const name of Object.keys(qa.events.counts)) if (!EVENTS[name]) fail(`wrestling: emitted an unlisted event '${name}'`);
+    const rivalRoot = W.rival.root;
+    wr.dispose();
+    if (replaySceneRoots === null) replaySceneRoots = scene.children.length;
+    else if (scene.children.length !== replaySceneRoots) fail('wrestling replay leaked scene roots');
+    if (process.env.KAIJU_REPLAY_ROUNDS) log(`[replay ${round+1}/${replayRounds}] simulation ${(performance.now()-replayStart).toFixed(1)} ms; scene roots ${scene.children.length}`);
+    if (rivalRoot.parent || kaijuGLB.mecha.root.parent) fail('wrestling: dispose() left the rival in the scene');
+    if (rivalBody !== null || control.external) fail('wrestling: dispose() left the rival registered / the player under external control');
+    if (kaijuGLB.godzilla.root.rotation.order !== 'XYZ' || kaijuGLB.godzilla.root.rotation.x !== 0) fail('wrestling: dispose() left the player root tilted / with a changed rotation order');
+    if (achievements.unlockedAt('main-event-debut') === null || achievements.unlockedAt('and-new') === null) fail('wrestling: real match start / victory did not award trophies');
+    achievements.endRun();
+  }
+  // Tour finale: the real director must require three falls, retain its
+  // difficulty across falls, report once, and refuse exhibition defenses.
+  {
+    const { tourEncounter } = await imp('championshipTour.js');
+    const results = [];
+    let starts = 0;
+    ctx.tour = { ...tourEncounter('godzilla', 6), onStart: () => starts++, onResult: (e) => results.push(e) };
+    over = null;
+    wr.start({ rival: { key: 'mecha', cfg: MON.mecha, glb: kaijuGLB.mecha } });
+    wr.qa.ai(false); wr.W.match.skipEntrance();
+    if (wr.W.match.state.bestOf !== 5 || starts !== 1) fail('tour: final did not start as a best-of-five');
+    if (wr.W.rival.atkMult < 1.1 || wr.W.rival.maxHp < 300) fail('tour: final rival did not receive campaign tuning');
+    const untilTour = (condition) => { for (let i = 0; i < 1800 && !condition(); i++) wr.update(1 / 60, 1 / 60); return condition(); };
+    for (let fall = 1; fall <= 3; fall++) {
+      wr.W.match.end('player');
+      if (fall < 3) {
+        if (over || results.length) fail('tour: final awarded before three falls');
+        if (!untilTour(() => wr.W.match.state.phase === 'fight')) fail('tour: final did not continue to its next fall');
+      } else if (!untilTour(() => !!over)) fail('tour: final did not produce a result');
+    }
+    if (results.length !== 1 || results[0].playerFalls !== 3 || results[0].winner !== 'player') fail('tour: final result was not reported exactly once');
+    if (wr.W.match.defend()) fail('tour: campaign accidentally entered exhibition title defense');
+    wr.dispose(); ctx.tour = null;
+  }
+  // Both local seats use real combat and equal human rules, without the AI.
+  {
+    const { createLocalMatch } = await imp('localMultiplayer.js');
+    for (const versus of [false, true]) {
+      ctx.local = createLocalMatch({ scheme: 'keyboard', versus });
+      over = null;
+      wr.start({ rival: { key: 'mecha', cfg: MON.mecha, glb: kaijuGLB.mecha } });
+      const W = wr.W, m = W.match.state;
+      W.match.skipEntrance();
+      const expected = versus ? 1 : 3;
+      if (m.bestOf !== expected || W.ai.enabled) fail('local: wrong fall count or AI still enabled');
+      if (W.rival.atkMult !== 1 || m.difficulty !== 0) fail('local: rival retained solo AI tuning');
+      const keys = {};
+      let clock = 0;
+      const step = (n = 1) => { for (let i = 0; i < n; i++) { clock += 1000 / 60; ctx.local.poll(keys, [], clock); wr.update(1 / 60, 1 / 60); } };
+      step(2);
+      const x1 = W.player.pos.x, x2 = W.rival.pos.x;
+      keys.ArrowRight = true; step(12); keys.ArrowRight = false;
+      if (!(W.rival.pos.x < x2 - 1) || Math.abs(W.player.pos.x - x1) > .1) fail('local: P2 movement did not stay on its seat');
+      // Both human attackers track a sidestepping opponent during wind-up.
+      for (const [f, other, key, yaw] of [[W.player, W.rival, 'KeyV', -Math.PI / 2], [W.rival, W.player, 'KeyJ', Math.PI / 2]]) {
+        const arena = W.arena.info;
+        W.player.pos.set(arena.cx + 13, 0, arena.cz); W.rival.pos.set(arena.cx - 12, 0, arena.cz);
+        for (const actor of [f, other]) { actor.held = false; actor.vel.set(0, 0, 0); actor.setState('neutral'); }
+        f.yaw = yaw;
+        keys[key] = true; step(); keys[key] = false;
+        other.pos.z += 20; step(6);
+        if (Math.abs(f.yaw - yaw) < .1) fail(`local: ${f.id} did not track its opponent during strike wind-up`);
+        step(120);
+      }
+      // Powers are driven by each human, using the same combat path.
+      for (const [f, key] of [[W.player, 'Digit1'], [W.rival, 'Digit7']]) {
+        f.momentum = 100; f.cd.beam = 0; f.setState('neutral');
+        keys[key] = true; step(); keys[key] = false;
+        if (f.move?.power !== 'beam') fail(`local: ${f.id} could not fire its own power`);
+        step(240);
+      }
+      // A P2 pin must require human mashing, not an AI timed kickout.
+      W.grapple.clear();
+      W.player.setState('neutral'); W.rival.setState('downed', 8);
+      W.rival.invuln = false; W.rival.hp = W.rival.maxHp; W.rival.stamina = 100;
+      if (!W.grapple.startPin(W.player, W.rival, false)) fail('local: failed to pin P2');
+      if (W.grapple.pin.kickAt !== Infinity) fail('local: P2 got an automatic AI kickout');
+      let escaped = false;
+      const off = W.bus.on('pin:kickout', () => { escaped = true; });
+      for (let i = 0; i < 22 && W.grapple.pin.active; i++) {
+        keys.KeyJ = true; step(); keys.KeyJ = false; step(5);
+      }
+      off();
+      if (!escaped) fail('local: P2 human input did not kick out of a pin');
+      W.grapple.clear(); W.player.held = W.rival.held = false;
+      if (m.phase !== 'fight') W.match.skipEntrance();
+      for (let i = 0; i < (versus ? 1 : 2); i++) {
+        W.match.end('rival');
+        for (let t = 0; t < 1200 && !(over || m.phase === 'fight'); t++) step();
+      }
+      if (!over || over.victory !== false || m.rivalFalls !== (versus ? 1 : 2)) fail('local: P2 victory not reported correctly');
+      if (W.match.defend()) fail('local: allowed AI title defense');
+      wr.dispose(); ctx.local = null;
+    }
+  }
+
+  if (process.env.KAIJU_FRAME_RATE_CHECK) {
+    const {stepOnlineFrame}=await imp('framePerformance.js');
+    for (const onlineMode of ['title','vs']) {
+    let baseline=null;
+    for(const hz of [60,30,20,10,5]) {
+      let walking=true,strike=false,landed=0;
+      const online={room:{mode:onlineMode},consumeRemoteInput(){const input={moveX:walking?1:0,faceYaw:walking?Math.PI/2:Math.PI,strike};strike=false;return input;}};
+      over=null;P.hp=P.maxHp;
+      wr=createWrestling(ctx,{online});wr.start({rival:{key:'mecha',cfg:MON.mecha,glb:kaijuGLB.mecha}});
+      const W=wr.W;W.match.skipEntrance();
+      if (W.match.state.bestOf !== (onlineMode === 'vs' ? 1 : 3)) fail('online mode changed its original fall rules');
+      W.player.pos.set(-200,0,-200);W.rival.pos.set(0,0,-200);W.rival.yaw=Math.PI/2;
+      for(let frame=0;frame<hz*3;frame++)stepOnlineFrame(1/hz,dt=>wr.update(dt,dt));
+      const distance=W.rival.pos.x;
+      if(Math.abs(W.match.state.time-3)>1e-5)fail(`online ${hz}Hz: match clock lost simulation time`);
+      walking=false;W.player.pos.set(0,0,0);W.rival.pos.set(0,0,25);W.rival.yaw=Math.PI;
+      W.player.setState('neutral');W.rival.setState('neutral');W.player.invuln=W.rival.invuln=false;
+      const hp=P.hp;const off=W.bus.on(EV.STRIKE_LANDED,e=>{if(e.who==='rival')landed++;});
+      strike=true;
+      for(let frame=0;frame<hz*4;frame++)stepOnlineFrame(1/hz,dt=>wr.update(dt,dt));
+      off();const damage=hp-P.hp;
+      if(!baseline)baseline={distance,damage};
+      if(Math.abs(distance-baseline.distance)>.01)fail(`online ${hz}Hz: movement differs from 60Hz (${distance} vs ${baseline.distance})`);
+      if(landed!==1||Math.abs(damage-baseline.damage)>.01)fail(`online ${hz}Hz: one input produced ${landed} hits / ${damage} damage (expected ${baseline.damage})`);
+      log(`[online ${onlineMode} ${hz}Hz] 3s move=${distance.toFixed(3)}, one strike=${landed}, damage=${damage.toFixed(2)}, clock=${W.match.state.time.toFixed(3)}`);
+      wr.dispose();
+    }
+    }
+  }
+
+  scene.remove(kaijuGLB.godzilla.root);
+  if (!(A.throwables && A.throwables.items.length >= 8)) fail(`wrestling: only ${A.throwables ? A.throwables.items.length : 0} park throwables placed round the ring (spots)`);
+  wrestlingSummary = `wrestling ok (${Object.keys(EVENTS).length} events, ${Object.keys(ANIMS).length} anims, ring at ${A.cx}, ${A.cz}, crowd ${A.crowd ? A.crowd.alive.length : 0}, throwables ${A.throwables ? A.throwables.items.length : 0}); `;
+});
 await new Promise((r) => setTimeout(r, 300)); // flipbooks + ground textures (async image loads) settle
 
 // ---------------------------------------------------------------- assertions
 for (const e of globalThis.__loadErrors || []) fail(`__loadErrors: ${e.bug ? 'CODE BUG ' : ''}${e.where} ${e.url}: ${e.message}`);
 if (!res || !res.buildings || !res.buildings.length) fail('buildCity returned no buildings');
-let summary = '';
+
+if (res?.buildings?.length) {
+  const {findDuelSpawns} = await import('../src/kaijuDuel.js');
+  const {player, rival} = findDuelSpawns({
+    level, bounds: res.bounds, isWater: res.isWater, buildings: res.buildings, buildingGrid: res.grid, duelSpawns: res.duelSpawns,
+  });
+  if (player.distanceTo(rival) < (level === 'chicago' ? 295 : 245)) fail('VS spawns are too close');
+  if ((level === 'dc' || level === 'nyc' || level === 'seattle' || level === 'sf' || level === 'tokyo') && res.isWater && (res.isWater(player.x, player.z) || res.isWater(rival.x, rival.z))) fail(`${level}: a VS spawn is on water`);
+  log(`VS SPAWNS ${player.toArray()} / ${rival.toArray()}`);
+}
+
+
+// The mech rig's authored toe direction should agree with the actor's muzzle.
+for (const name of ['Mech', 'BossMech']) {
+  const actor = spawned[name];
+  if (!actor?.mixer) continue;
+  // A mid-stride toe can point down/back naturally; audit the authored
+  // forward axis in a repeatable neutral pose after the animation tests.
+  actor.mixer.stopAllAction();
+  actor._actions.walk?.reset().play(); actor.mixer.update(0);
+  actor._visual.rotation.set(0, 0, 0); actor.root.updateMatrixWorld(true);
+  const forward = actor.root.getWorldDirection(new THREE.Vector3());
+  let toeDirection = 0;
+  for (const side of ['Left', 'Right']) {
+    const foot = actor.root.getObjectByName(side + 'Foot');
+    const toe = actor.root.getObjectByName(side + 'ToeBase');
+    if (foot && toe) {
+      toeDirection += toe.getWorldPosition(new THREE.Vector3())
+        .sub(foot.getWorldPosition(new THREE.Vector3())).dot(forward);
+    }
+  }
+  if (toeDirection <= 0) fail(name + ' faces away from its movement and muzzle axis');
+}
+
+let summary = wrestlingSummary;
 if (res && res.level !== level) fail(`buildCity built level '${res && res.level}', expected '${level}'`);
 
 // Scene totals, no frustum culling (an upper bound on what the renderer can draw):
@@ -194,6 +927,19 @@ const sceneTotals = () => {
   scene.traverse((o) => { if (o.onBeforeRender !== base) o.onBeforeRender(null, scene, cam); });
 }
 const totals = sceneTotals();
+if(level==='chicago') {
+  if(!world.chicagoSurfaceWear || world.chicagoSurfaceWear.sources<1 || world.chicagoSurfaceWear.bytes>256*256*4)fail('Chicago localized wear field missing or over budget');
+  const surfaces=new Set();
+  scene.traverse(o=>{for(const material of [].concat(o.material||[])) {
+    const data=material.userData?.chicagoSurface;if(!data)continue;
+    if(data.kind<2.5) {
+      surfaces.add(data.kind);
+      if(!material.map||!material.normalMap||!material.roughnessMap)fail('Chicago terrain is missing a PBR map');
+      if(!(data.tile>0&&data.tile<=3))fail('Chicago terrain texture scale is invalid');
+    }
+  }});
+  if(surfaces.size!==3)fail('Chicago is missing grass, paving or asphalt surface materials');
+}
 // Lit shader programs (a proxy for three's program keys): one per distinct
 // standard-material variant in the scene, after the shared texture slots are
 // filled as game.js does before START links them (assetCache.canonMaterialMaps).
@@ -206,14 +952,22 @@ const litPrograms = (() => {
     for (const m of [].concat(o.material || [])) {
       if (!m || !m.isMeshStandardMaterial) continue;
       canonMaterialMaps(m);
-      keys.add([m.type, ...['map', 'normalMap', 'emissiveMap', 'metalnessMap', 'roughnessMap', 'aoMap', 'alphaMap', 'lightMap', 'bumpMap', 'displacementMap'].map((k) => (m[k] ? 1 : 0)),
+      const signature=[m.type, ...['map', 'normalMap', 'emissiveMap', 'metalnessMap', 'roughnessMap', 'aoMap', 'alphaMap', 'lightMap', 'bumpMap', 'displacementMap'].map((k) => (m[k] ? 1 : 0)),
         m.alphaTest > 0, m.transparent, m.side, m.vertexColors, m.flatShading, m.fog, !!o.isInstancedMesh, !!(o.isInstancedMesh && o.instanceColor),
-        !!o.isSkinnedMesh, !!(o.morphTargetInfluences && o.morphTargetInfluences.length), m.customProgramCacheKey()].join('|'));
+        !!o.isSkinnedMesh, !!(o.morphTargetInfluences && o.morphTargetInfluences.length), m.customProgramCacheKey()].join('|');
+      if(process.env.SMOKE_PROGRAMS && !keys.has(signature))log('PROGRAM '+m.name+' '+signature);
+      keys.add(signature);
     }
   });
+  if (process.env.SMOKE_BREAKDOWN === 'lit') for (const k of [...keys].sort()) log('LIT ' + k);
   return keys.size;
 })();
-const LIT_PROGRAM_BUDGET = 16; // Tokyo 10, Chicago 13 (Chicago in the browser: 26 lit programs before canonMaterialMaps)
+// Chicago's shared terrain/prop weather family replaces the old lawn shader:
+// two new variants, one removed, net +1. Geometry/draw budgets stay unchanged.
+// (Chicago 18 since the merge of main's surface materials with the title-match branch's: each side fitted its
+// own budget, 17 and 16; the union is 18. SMOKE_BREAKDOWN=lit lists them.)
+// (DC: Chicago's materials and surfaces, so Chicago's budget)
+const LIT_PROGRAM_BUDGET = DATA?18:16;
 if (litPrograms > LIT_PROGRAM_BUDGET) fail(`${litPrograms} lit shader programs in the scene, budget ${LIT_PROGRAM_BUDGET} (a new material variant? see assetCache.canonMaterialMaps)`);
 if (process.env.SMOKE_BREAKDOWN) {
   // Top triangle contributors (debug aid): by geometry name / material
@@ -250,49 +1004,63 @@ if (process.env.SMOKE_ASSETS) {
   const rows = [...by].map(([k, e]) => ({ material: k, instancesVisible: e.vis, instancesHiddenLodTwin: e.hid, draws: e.draws, tris: Math.round(e.tris), trisPerCopy: [...e.triEach] }));
   fs.appendFileSync(process.env.SMOKE_ASSETS, JSON.stringify({ config: `${device} ${tier} ${level}`, rows }) + '\n');
 }
+{ const rej = city.lod1Rejected(); if (rej.size) summary += `${rej.size} LOD1 twins kept at LOD0 (shape mismatch: ${[...rej.keys()].map((u) => u.split('/').pop()).join(', ')}); `; }
 summary += `${res && res.buildings ? res.buildings.length : 0} buildings, scene ${totals.draws} meshes (${totals.shadowDraws} cast), ${(totals.tris / 1e6).toFixed(2)}M tris, ${litPrograms} lit programs; `;
 // Chicago budget (desktop): Tokyo's own totals with this counter (desktop HIGH ~710 meshes /
 // ~5.0M tris) plus ~15%; phones: the MED target of ~450 draws and 4-5M tris (Tokyo MED: ~365 / ~2.3M)
+// No fetch after the run started (the up-front loading rule): every request listed
+if (lateFetches.length) fail(`${lateFetches.length} files fetched after the run started (load them behind the loading screen): ${[...new Set(lateFetches)].slice(0, 8).join(', ')}`);
 const BUDGET = Q.isMobile ? { draws: 450, tris: 4.5e6 } : { draws: 815, tris: 5.8e6 };
-if (level === 'chicago' && res && res.bounds) {
+if (DATA && res && res.bounds) {
   const B = res.bounds;
   // Footprint centres (edge blocks may overhang the play limit a little)
   const outside = res.buildings.filter((b) => b.x < B.minX || b.x > B.maxX || b.z < B.minZ || b.z > B.maxZ);
-  if (outside.length) fail(`chicago: ${outside.length} buildings outside bounds, e.g. (${outside[0].x.toFixed(1)}, ${outside[0].z.toFixed(1)})`);
-  const wet = res.buildings.filter((b) => !b.isBridge && b.h > 4 && res.isWater && res.isWater(b.x, b.z));
-  if (wet.length) fail(`chicago: ${wet.length} buildings stand on water, e.g. (${wet[0].x.toFixed(1)}, ${wet[0].z.toFixed(1)})`);
+  if (outside.length) fail(`${level}: ${outside.length} buildings outside bounds, e.g. (${outside[0].x.toFixed(1)}, ${outside[0].z.toFixed(1)})`);
+  // (onWater: the level puts it there on purpose: NYC's pier sheds, the Intrepid, the Queensboro)
+  const wet = res.buildings.filter((b) => !b.isBridge && !b.onWater && b.h > 4 && res.isWater && res.isWater(b.x, b.z));
+  if (wet.length) fail(`${level}: ${wet.length} buildings stand on water, e.g. (${wet[0].x.toFixed(1)}, ${wet[0].z.toFixed(1)})`);
   // The kaiju wades in from Lake Michigan: open water, nothing solid (shore,
   // breakwater, festival) within 10u of the spawn
-  if (res.isWater) {
+  // (DC: out of the Tidal Basin, when the layout puts it in water)
+  if (res.isWater && (level === 'chicago' || res.isWater(res.spawn.x, res.spawn.z))) {
     const { x, z } = res.spawn;
     const dry = [];
     for (let dx = -10; dx <= 10; dx += 2.5) for (let dz = -10; dz <= 10; dz += 2.5) if (!res.isWater(x + dx, z + dz)) dry.push([x + dx, z + dz]);
-    if (dry.length) fail(`chicago: kaiju spawn (${x}, ${z}) is not in open water (land at ${dry[0].join(', ')})`);
+    if (dry.length) fail(`${level}: kaiju spawn (${x}, ${z}) is not in open water (land at ${dry[0].join(', ')})`);
     const near = res.buildings.filter((b) => !b.destroyed && Math.abs(b.x - x) < b.w / 2 + 10 && Math.abs(b.z - z) < b.d / 2 + 10);
-    if (near.length) fail(`chicago: ${near.length} buildings within 10u of the kaiju spawn`);
+    if (near.length) fail(`${level}: ${near.length} buildings within 10u of the kaiju spawn`);
   }
-  if (res.spawn.x < B.minX || res.spawn.x > B.maxX || res.spawn.z < B.minZ || res.spawn.z > B.maxZ) fail('chicago: kaiju spawn outside bounds');
+  // DC / NYC on land: clear of buildings
+  if ((level === 'dc' || level === 'nyc' || level === 'seattle' || level === 'sf' || level === 'tokyo') && !(res.isWater && res.isWater(res.spawn.x, res.spawn.z))) {
+    const { x, z } = res.spawn;
+    const near = res.buildings.filter((b) => !b.destroyed && Math.abs(b.x - x) < b.w / 2 + 8 && Math.abs(b.z - z) < b.d / 2 + 8);
+    if (near.length) fail(`${level}: ${near.length} buildings within 8u of the kaiju spawn`);
+  }
+  if (res.spawn.x < B.minX || res.spawn.x > B.maxX || res.spawn.z < B.minZ || res.spawn.z > B.maxZ) fail(`${level}: kaiju spawn outside bounds`);
   const tooTall = res.buildings.filter((b) => !(b.h > 0 && b.h < 140));
-  if (tooTall.length) fail(`chicago: ${tooTall.length} buildings with height outside 0..140u`);
+  if (tooTall.length) fail(`${level}: ${tooTall.length} buildings with height outside 0..140u`);
   // No Tokyo dressing: cherry blossom / black pine trees or Japanese street props
   // (Tokyo kit material names exactly; Chicago's own pieces, e.g. traffic_signal_palette, are fine)
   const tokyoOnly = /^(tree_sakura|tree_black_pine|koban|yatai_stall|torii_gate|vending_machine|subway_entrance|street_sign|traffic_signal)$/;
   const leaks = new Set();
   scene.traverse((o) => { if (o.isMesh && tokyoOnly.test(o.material?.name || '')) leaks.add(o.material.name); });
-  if (leaks.size) fail(`chicago: Tokyo-only meshes in the scene: ${[...leaks].join(', ')}`);
+  if (leaks.size && level !== 'tokyo') fail(`${level}: Tokyo-only meshes in the scene: ${[...leaks].join(', ')}`);
   // Every Chicago building and landmark is a pipeline GLB once templates load:
   // procedural massing or a box is only a load-failure fallback. Assets still
   // marked pending in chicago.js (not delivered) are listed, not failed.
   {
-    const proc = res.buildings.filter((b) => !b.isBridge && !b.glbUrl);
+    // (a level's own procedural template, 'proc:' url, stands in for a GLB not delivered yet: pending)
+    const proc = res.buildings.filter((b) => !b.isBridge && (!b.glbUrl || /^proc:/.test(b.glbUrl)));
     const pending = proc.filter((b) => b.pendingGLB);
     const bad = proc.filter((b) => !b.pendingGLB);
-    if (bad.length) fail(`chicago: ${bad.length} buildings are procedural, not GLB: ${bad.slice(0, 6).map((b) => b.landmarkId || `(${b.x.toFixed(0)},${b.z.toFixed(0)} h${b.h.toFixed(1)})`).join(', ')}`);
+    if (bad.length) fail(`${level}: ${bad.length} buildings are procedural, not GLB: ${bad.slice(0, 6).map((b) => b.landmarkId || `(${b.x.toFixed(0)},${b.z.toFixed(0)} h${b.h.toFixed(1)})`).join(', ')}`);
     summary += `${res.buildings.length - proc.length} GLB buildings${pending.length ? `, ${pending.length} pending GLB (${[...new Set(pending.map((b) => b.pendingGLB))].join(', ')})` : ''}; `;
+    // (a level's own dressing counts: trees, lamps, parked cars, props; seattle.js world.levelStats)
+    if (world.levelStats && typeof world.levelStats === 'object') summary += `dressing ${JSON.stringify(world.levelStats)}; `;
   }
   // Kaijupalooza! (on by default): its stages, tents and fence runs are
   // buildings too, so the GLB check above covers them; here just that it's there
-  {
+  if (level === 'chicago') {
     const fest = res.buildings.filter((b) => b.fest);
     if (!fest.length) fail('chicago: Kaijupalooza! festival not built');
     const fp = fest.filter((b) => !b.glbUrl).length;
@@ -300,17 +1068,17 @@ if (level === 'chicago' && res && res.bounds) {
   }
   const lms = res.buildings.filter((b) => b.landmarkId);
   summary += `${lms.length} landmarks; `;
-  if (!lms.length) fail('chicago: no landmarks built');
+  if (!lms.length) fail(`${level}: no landmarks built`);
   for (const [kind, list] of [['car', traffic.cars], ['civilian', traffic.civs]]) {
     for (const a of list) {
       const p = a.root.position;
       if (!(p.y >= 0 && p.y < 2) || p.x < B.minX - 40 || p.x > B.maxX + 40 || p.z < B.minZ - 40 || p.z > B.maxZ + 40) {
-        fail(`chicago: ${kind} spawned at (${p.x.toFixed(1)}, ${p.y.toFixed(2)}, ${p.z.toFixed(1)})`);
-      } else if (kind === 'civilian' && res.isWater(p.x, p.z)) fail(`chicago: civilian spawned on water at (${p.x.toFixed(1)}, ${p.z.toFixed(1)})`);
+        fail(`${level}: ${kind} spawned at (${p.x.toFixed(1)}, ${p.y.toFixed(2)}, ${p.z.toFixed(1)})`);
+      } else if (kind === 'civilian' && res.isWater(p.x, p.z)) fail(`${level}: civilian spawned on water at (${p.x.toFixed(1)}, ${p.z.toFixed(1)})`);
     }
   }
-  if (BUDGET.draws && totals.draws > BUDGET.draws) fail(`chicago: ${totals.draws} meshes in the scene, budget ${BUDGET.draws}`);
-  if (BUDGET.tris && totals.tris > BUDGET.tris) fail(`chicago: ${(totals.tris / 1e6).toFixed(2)}M tris in the scene, budget ${(BUDGET.tris / 1e6).toFixed(2)}M`);
+  if (BUDGET.draws && totals.draws > BUDGET.draws) fail(`${level}: ${totals.draws} meshes in the scene, budget ${BUDGET.draws}`);
+  if (BUDGET.tris && totals.tris > BUDGET.tris) fail(`${level}: ${(totals.tris / 1e6).toFixed(2)}M tris in the scene, budget ${(BUDGET.tris / 1e6).toFixed(2)}M`);
 }
 if (Q.GLB_CONTENT) {
   const s = city.getTemplateStats(level);
@@ -321,7 +1089,9 @@ if (Q.GLB_CONTENT) {
   };
   count('trees', s.trees); count('debris', s.debris); count('cars', s.cars);
   set('buildings', s.buildings); set('props', s.props); set('pedestrian clips', s.pedestrian);
-  set('LOD1 twins attached', s.lod1);
+  // (a twin left out for a shape mismatch is listed in the summary, not failed: its model keeps LOD0)
+  const rejected = city.lod1Rejected();
+  set('LOD1 twins attached', { loaded: s.lod1.loaded, expected: s.lod1.expected.filter((u) => !rejected.has(u)) });
   const exact = (name, { loaded, expected }) => { if (loaded.length !== expected.length) fail(`${name}: ${loaded.length} clips (${loaded.join(',')}), expected ${expected.length} (${expected.join(',')})`); };
   exact('pedestrian clips', s.pedestrian);
   const en = enemies.getTemplateStats();
@@ -392,7 +1162,7 @@ await step('rampage', () => {
   summary += `rampage ${live.length} collapses, ${world.debris.length} debris; `;
 });
 
-const label = `[${device} ${tier} ${level}]`;
+const label = `[${device} ${tier} ${level}${modeArg ? ' ' + modeArg : ''}]`;
 finished = true;
 if (failures.length) {
   log(`${label} FAIL (${failures.length}), ${fetched.size} files fetched; ${summary}`);

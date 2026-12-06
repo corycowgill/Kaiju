@@ -9,7 +9,7 @@ The game loads these via `kaijuLoader.js` which de-duplicates files and creates 
 
 ```
 kaiju_model/    # Gorrak (Godzilla) - 18 animations
-ghidorah_model/ # Tridon (Ghidorah) - 21 animations
+ghidorah_model/ # Tridon (key ghidorah) - 21 animations incl. death
 mecha_model/    # Mechra (Mecha)    - 20 animations
 ```
 
@@ -57,9 +57,9 @@ debris_chunk_1.glb     # Massive irregular concrete chunk
 Portrait images used on the title screen monster selection cards:
 
 ```
-godzilla.jpeg
-ghidorah.jpeg
-mecha.jpeg
+godzilla.webp
+ghidorah.webp
+mecha.webp
 ```
 
 If a file is missing, the game falls back to the monster's emoji glyph.

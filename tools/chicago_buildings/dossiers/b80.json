@@ -1,0 +1,550 @@
+{
+ "building": "b80",
+ "name": "One South Wacker",
+ "osmRef": "way/147013359",
+ "layout": {
+  "xz": [
+   -255.4,
+   -123.2
+  ],
+  "heightM": 167.0,
+  "levels": 40,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    31.0,
+    28.0
+   ],
+   [
+    35.5,
+    22.0
+   ],
+   [
+    34.5,
+    -23.0
+   ],
+   [
+    30.5,
+    -28.5
+   ],
+   [
+    -26.0,
+    -27.5
+   ],
+   [
+    -25.5,
+    -8.5
+   ],
+   [
+    -35.0,
+    0.5
+   ],
+   [
+    -34.5,
+    29.0
+   ]
+  ],
+  "areaM2": 3701
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One South Wacker",
+  "addr:housenumber": "1",
+  "addr:street": "South Wacker Drive",
+  "building": "office",
+  "height": "167",
+  "building:levels": "40",
+  "wikidata": "Q2259682",
+  "chicago:building_id": "357025"
+ },
+ "parts": [
+  {
+   "osm": "way/1175801184",
+   "poly": [
+    [
+     21.55,
+     -9.89
+    ],
+    [
+     22.57,
+     -9.02
+    ],
+    [
+     22.57,
+     -8.1
+    ],
+    [
+     22.86,
+     8.3
+    ],
+    [
+     22.86,
+     9.02
+    ],
+    [
+     21.83,
+     10.14
+    ],
+    [
+     -6.24,
+     10.54
+    ],
+    [
+     -14.61,
+     10.66
+    ],
+    [
+     -15.43,
+     9.88
+    ],
+    [
+     -15.6,
+     0.77
+    ],
+    [
+     -6.52,
+     -9.34
+    ],
+    [
+     2.42,
+     -9.54
+    ]
+   ],
+   "top": 167.0,
+   "min": 0.0,
+   "areaM2": 717,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#B4B1A7"
+  },
+  {
+   "osm": "way/1581003336",
+   "poly": [
+    [
+     -6.24,
+     10.54
+    ],
+    [
+     21.83,
+     10.14
+    ],
+    [
+     22.86,
+     9.02
+    ],
+    [
+     22.86,
+     8.3
+    ],
+    [
+     30.9,
+     8.19
+    ],
+    [
+     31.8,
+     8.9
+    ],
+    [
+     32.15,
+     27.2
+    ],
+    [
+     31.36,
+     28.07
+    ],
+    [
+     -5.21,
+     28.7
+    ],
+    [
+     -5.91,
+     27.98
+    ]
+   ],
+   "top": 163.0,
+   "min": 0.0,
+   "areaM2": 706,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#B4B1A7"
+  },
+  {
+   "osm": "way/1581003337",
+   "poly": [
+    [
+     2.97,
+     -27.8
+    ],
+    [
+     2.23,
+     -26.98
+    ],
+    [
+     2.42,
+     -9.54
+    ],
+    [
+     21.55,
+     -9.89
+    ],
+    [
+     22.57,
+     -9.02
+    ],
+    [
+     22.57,
+     -8.1
+    ],
+    [
+     30.66,
+     -8.22
+    ],
+    [
+     31.42,
+     -9.1
+    ],
+    [
+     31.32,
+     -27.28
+    ],
+    [
+     30.38,
+     -28.23
+    ],
+    [
+     25.26,
+     -28.14
+    ]
+   ],
+   "top": 163.0,
+   "min": 0.0,
+   "areaM2": 544,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#B4B1A7"
+  },
+  {
+   "osm": "way/1175801185",
+   "poly": [
+    [
+     2.97,
+     -27.8
+    ],
+    [
+     -6.11,
+     -27.66
+    ],
+    [
+     -6.89,
+     -26.84
+    ],
+    [
+     -6.52,
+     -9.34
+    ],
+    [
+     2.42,
+     -9.54
+    ],
+    [
+     2.23,
+     -26.98
+    ]
+   ],
+   "top": 153.0,
+   "min": 0.0,
+   "areaM2": 165,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#B4B1A7"
+  },
+  {
+   "osm": "way/1175801186",
+   "poly": [
+    [
+     -15.43,
+     9.88
+    ],
+    [
+     -15.16,
+     28.2
+    ],
+    [
+     -14.37,
+     28.85
+    ],
+    [
+     -5.21,
+     28.7
+    ],
+    [
+     -5.91,
+     27.98
+    ],
+    [
+     -6.24,
+     10.54
+    ],
+    [
+     -14.61,
+     10.66
+    ]
+   ],
+   "top": 153.0,
+   "min": 0.0,
+   "areaM2": 168,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#B4B1A7"
+  },
+  {
+   "osm": "way/1581003335",
+   "poly": [
+    [
+     22.86,
+     8.3
+    ],
+    [
+     30.9,
+     8.19
+    ],
+    [
+     30.66,
+     -8.22
+    ],
+    [
+     22.57,
+     -8.1
+    ]
+   ],
+   "top": 153.0,
+   "min": 0.0,
+   "areaM2": 132,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#B4B1A7"
+  },
+  {
+   "osm": "way/1175801187",
+   "poly": [
+    [
+     -23.37,
+     29.01
+    ],
+    [
+     -24.2,
+     28.49
+    ],
+    [
+     -24.68,
+     0.92
+    ],
+    [
+     -15.69,
+     -8.4
+    ],
+    [
+     -15.95,
+     -26.81
+    ],
+    [
+     -15.25,
+     -27.52
+    ],
+    [
+     -6.11,
+     -27.66
+    ],
+    [
+     -6.89,
+     -26.84
+    ],
+    [
+     -6.52,
+     -9.34
+    ],
+    [
+     -15.6,
+     0.77
+    ],
+    [
+     -15.43,
+     9.88
+    ],
+    [
+     -15.16,
+     28.2
+    ],
+    [
+     -14.37,
+     28.85
+    ]
+   ],
+   "top": 111.0,
+   "min": 0.0,
+   "areaM2": 509,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#B4B1A7"
+  },
+  {
+   "osm": "way/1175801188",
+   "poly": [
+    [
+     -23.37,
+     29.01
+    ],
+    [
+     -32.54,
+     29.16
+    ],
+    [
+     -33.47,
+     28.43
+    ],
+    [
+     -33.98,
+     2.04
+    ],
+    [
+     -33.91,
+     0.89
+    ],
+    [
+     -29.55,
+     -3.79
+    ],
+    [
+     -24.99,
+     -8.39
+    ],
+    [
+     -25.14,
+     -22.96
+    ],
+    [
+     -25.23,
+     -26.65
+    ],
+    [
+     -24.42,
+     -27.37
+    ],
+    [
+     -15.25,
+     -27.52
+    ],
+    [
+     -15.95,
+     -26.81
+    ],
+    [
+     -15.69,
+     -8.4
+    ],
+    [
+     -24.68,
+     0.92
+    ],
+    [
+     -24.2,
+     28.49
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 525,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#B4B1A7"
+  },
+  {
+   "osm": "way/1581003334",
+   "poly": [
+    [
+     31.32,
+     -27.28
+    ],
+    [
+     34.64,
+     -22.95
+    ],
+    [
+     35.44,
+     21.81
+    ],
+    [
+     32.15,
+     27.2
+    ],
+    [
+     31.8,
+     8.9
+    ],
+    [
+     30.9,
+     8.19
+    ],
+    [
+     30.66,
+     -8.22
+    ],
+    [
+     31.42,
+     -9.1
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 183,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#B4B1A7"
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 167.0,
+ "wikidata": {
+  "id": "Q2259682",
+  "label": "One South Wacker",
+  "description": "office in Chicago, Illinois",
+  "floors": [
+   40
+  ],
+  "year": "1982",
+  "images": [
+   "One South Wacker Drive, Chicago.jpg"
+  ],
+  "enwiki": "One South Wacker"
+ },
+ "wikipedia": {
+  "title": "One South Wacker",
+  "infoboxImage": "One South Wacker Drive, Chicago.jpg",
+  "infobox": {
+   "architect": "Murphy/Jahn, Inc. Architects",
+   "floor_count": "40",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 40",
+   "completion_date": "1982"
+  },
+  "lead": "__NOTOC__\nOne South Wacker is a 550&nbsp;ft (168 m) tall 40-floor skyscraper in Chicago, Illinois, United States, designed by Murphy/Jahn, Inc. Architects, and constructed from 1979 to 1982. As of April 2025, it is the 91st tallest building in Chicago.\n\nThe music video for \"Burnin'\" by Daft Punk was filmed at the tower.\n\nIn 2018, the building was purchased by 601W Companies for $310 million."
+ },
+ "city": {
+  "address": "1-1 S WACKER DR",
+  "name": "ONE SOUTH WACKER",
+  "stories": 40.0,
+  "yearBuilt": 1982.0
+ },
+ "photos": [
+  {
+   "file": "One South Wacker Drive, Chicago.jpg",
+   "cache": "photos/b80_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:One_South_Wacker_Drive%2C_Chicago.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 167.0,
+  "osm": 167.0,
+  "parts": 167.0
+ }
+}

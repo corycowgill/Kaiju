@@ -1,0 +1,89 @@
+{
+ "building": "b64",
+ "name": "BMO Tower",
+ "osmRef": "way/846471647",
+ "layout": {
+  "xz": [
+   -319.1,
+   -28
+  ],
+  "heightM": 194.0,
+  "levels": 51,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -12.0,
+    -43.0
+   ],
+   [
+    -11.5,
+    -37.5
+   ],
+   [
+    -21.0,
+    -37.5
+   ],
+   [
+    -19.0,
+    43.0
+   ],
+   [
+    21.0,
+    42.5
+   ],
+   [
+    19.5,
+    -37.5
+   ],
+   [
+    11.0,
+    -38.0
+   ],
+   [
+    10.5,
+    -43.5
+   ]
+  ],
+  "areaM2": 3362
+ },
+ "podiums": [],
+ "osm": {
+  "name": "BMO Tower",
+  "addr:housenumber": "320",
+  "addr:street": "South Canal Street",
+  "building": "office",
+  "building:levels": "51",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q107646016",
+  "wikipedia": "en:BMO Tower (Chicago)",
+  "website": "https://320southcanal.com"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q107646016",
+  "label": "BMO Tower",
+  "description": "skyscraper under construction in Chicago",
+  "images": [
+   "BMO Tower, Downtown Chicago, IL.jpg"
+  ],
+  "commonsCategory": "BMO Tower (Chicago)",
+  "enwiki": "BMO Tower (Chicago)"
+ },
+ "wikipedia": {
+  "title": "BMO Tower (Chicago)",
+  "infoboxImage": "BMO Tower, Downtown Chicago, IL.jpg",
+  "infobox": {
+   "architect": "Goettsch Partners",
+   "architectural_style": "| current_tenants = Bank of Montreal",
+   "floor_count": "51",
+   "top_floor": "| floor_count = 51",
+   "completion_date": "2022"
+  },
+  "lead": "The BMO Tower, also known as 320 South Canal, is a 51-story, skyscraper in the West Loop neighborhood of Chicago, Illinois, and sits directly south of the Union Station rail terminal. When completed, it became the 24th-tallest building in Chicago, and the tallest to the west of Canal Street. The building, designed by Goettsch Partners and consulted by Magnusson Klemencic Associates, added of office space to the city.\n\nThe project is managed by Convexity Properties and Riverside Investment and Development. The building serves as the headquarters for BMO Bank, the U.S. commercial banking subsidiary of the Bank of Montreal, and was opened in Spring 2022."
+ },
+ "photos": [],
+ "heights": {
+  "layout": 194.0
+ }
+}

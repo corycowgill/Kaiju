@@ -1,0 +1,153 @@
+{
+ "building": "b56",
+ "name": "Millennium Centre",
+ "osmRef": "way/158621274",
+ "layout": {
+  "xz": [
+   -140.7,
+   -372.8
+  ],
+  "heightM": 220.5,
+  "levels": 59,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -25.0,
+    30.5
+   ],
+   [
+    26.0,
+    30.0
+   ],
+   [
+    25.0,
+    -30.5
+   ],
+   [
+    -25.5,
+    -29.0
+   ]
+  ],
+  "areaM2": 3046
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Millennium Centre",
+  "addr:housenumber": "33",
+  "addr:street": "West Ontario Street",
+  "building": "apartments",
+  "building:levels": "59",
+  "wikidata": "Q2342206",
+  "wikipedia": "en:Millennium Centre (Chicago)",
+  "chicago:building_id": "815144"
+ },
+ "parts": [
+  {
+   "osm": "way/686189824",
+   "poly": [
+    [
+     25.12,
+     -30.34
+    ],
+    [
+     25.44,
+     -7.92
+    ],
+    [
+     -25.32,
+     -7.16
+    ],
+    [
+     -25.63,
+     -29.18
+    ]
+   ],
+   "top": 208.8,
+   "min": 0.0,
+   "areaM2": 1128
+  },
+  {
+   "osm": "way/686189825",
+   "poly": [
+    [
+     26.02,
+     29.86
+    ],
+    [
+     11.72,
+     30.07
+    ],
+    [
+     -24.75,
+     30.63
+    ],
+    [
+     -25.32,
+     -7.16
+    ],
+    [
+     25.44,
+     -7.92
+    ]
+   ],
+   "top": 50.4,
+   "min": 0.0,
+   "areaM2": 1918
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 208.8,
+ "wikidata": {
+  "id": "Q2342206",
+  "label": "Millennium Centre",
+  "description": "high-rise residential postmodern skyscraper in Chicago, Illinois",
+  "heightM": [
+   186.0
+  ],
+  "floors": [
+   59
+  ],
+  "year": "2001",
+  "architect": [
+   "Solomon Cordwell Buenz"
+  ],
+  "images": [
+   "20070509 Rock 26 Roll McDonalds from 7th fl of Sports Authority.jpg"
+  ],
+  "commonsCategory": "Millennium Centre (Chicago, Illinois)",
+  "enwiki": "Millennium Centre (Chicago)"
+ },
+ "wikipedia": {
+  "title": "Millennium Centre (Chicago)",
+  "infoboxImage": "Millennium Centre Tower, Chicago.jpg",
+  "infobox": {
+   "architect": "Solomon Cordwell Buenz & Associates",
+   "floor_count": "59",
+   "completion_date": "2003"
+  },
+  "lead": "Millennium Centre is a postmodern skyscraper in Chicago, Illinois in the city's Near North Side neighborhood. The building rises 610 feet (186 m). It contains 59 floors, and was completed in 2003. The architectural firm who designed the building was Solomon Cordwell Buenz & Associates. \nMillennium Centre notably sold over 95% of its 350 residential units in September 2000, only two days after the developer had released information about the proposed structure; this occurred before the building had even been approved for construction by the City of Chicago. The building's design incorporates a high-rise park on the roof of the 14th floor, with six two-story townhomes circling the park. Millennium Centre is topped off by a 10-foot (3 m) illuminated spire, which is included in the building's structural height."
+ },
+ "city": {
+  "address": "33-33 W ONTARIO ST",
+  "name": "MILLENIUM CENTRE",
+  "stories": 58.0,
+  "yearBuilt": 2003.0
+ },
+ "photos": [
+  {
+   "file": "Millennium Centre Tower, Chicago.jpg",
+   "cache": "photos/b56_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Millennium_Centre_Tower%2C_Chicago.jpg"
+  },
+  {
+   "file": "20070509 Rock 26 Roll McDonalds from 7th fl of Sports Authority.jpg",
+   "cache": "photos/b56_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20070509_Rock_26_Roll_McDonalds_from_7th_fl_of_Sports_Authority.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 220.5,
+  "parts": 208.8,
+  "wikidata": 186.0
+ }
+}

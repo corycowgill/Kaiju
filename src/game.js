@@ -1,7 +1,11 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', 'f7892c5+', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.4', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
+import { LoneSoldier, loadLoneView } from './loneSoldier.js';
+import { firstPersonEnvironment, lightFirstPerson, followSoldierShadow, applyEnvironmentStrength, soldierSunExposure } from './firstPersonLighting.js';
+import { resolveStructureContact, obbTouch, obbPush } from './buildingCollision.js';
+import { StructureRayQuery, cameraFollowAlpha } from './structureRayQuery.js';
 window.__dbg && window.__dbg('DBG · three imported OK');
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -11,11 +15,13 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { MONSTERS, buildKaiju, renderMonsterPreviews } from './monsters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
-import { Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, flushPendingGLBBuildings, enableKTX2, cullRubble } from './city.js';
+import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
+import { KaijuWrestling } from './kaijuWrestling.js';
+import { Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction } from './city.js';
 import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, loadEnemyTemplates } from './enemies.js';
 import * as legacyEffects from './effects.js';
 import {
-  Effect, makeExplosion, makeSparks, makeShockwave,
+  Effect, finishEffect, makeExplosion, makeSparks, makeShockwave,
   makeMuzzleFlash, makeSmokePuff, makeBeam, makeHitPulse, makeSmokeColumn,
   makeChainLightning, makeMissileSwarm, makeAtomicDome, makeAtomicDevastation,
   makeWingSlash, makeTailSweep, makeAfterburnerTrail, makeDustBurst,
@@ -26,21 +32,73 @@ import { Pickup, rollDrop } from './pickups.js';
 import audio from './audio.js';
 import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps } from './assetCache.js';
 import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, setQualityAndReload } from './quality.js';
-import { batchCars, batchMovers } from './carBatch.js';
+import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
+import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
-import { bindWater, wadeSpeedMult, wadeSink, updateWading, footfall as waterFootfall, impact as waterImpact, boatSunk } from './waterPlay.js';
-import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures } from './vfx.js';
+import { KAIJU_POWERS, spawnKaijuPower, updateKaijuPowers, resetKaijuPowers } from './kaijuPowers.js';
+import { releasePowerPart, warmPowerPool } from './powerVfx.js';
+import { bindWater, wadeSpeedMult, wadeSink, updateWading, footfall as waterFootfall, impact as waterImpact, boatSunk, waterDepth } from './waterPlay.js';
+import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady } from './vfx.js';
+import { createLocalMatch } from './localMultiplayer.js';
+import { createOnlineUI } from './online/ui.js';
+import { createOnlineHost } from './online/host.js';
+import { createOnlinePresentation } from './online/presentation.js';
+import { frameLocalPlayers, constrainLocalPosition } from './localCamera.js';
+import { createWrestling } from './wrestling/index.js';
+import { createAchievementTracker } from './achievements.js';
+import { createAchievementUI } from './achievementUI.js';
+import { createChampionshipTour } from './championshipTour.js';
+import { createChampionshipTourUI } from './championshipTourUI.js';
+import { playerProfiles, playerStorage } from './playerStorage.js';
+import { i18n } from './i18n.js';
+import { installLocalizationDOM } from './i18nDOM.js';
+import { createPlayerHistory } from './playerHistory.js';
+import { createPlayerProfilesUI } from './playerProfilesUI.js';
+import { createHavocChallenges } from './havocChallenges.js';
+import { createHavocChallengesUI } from './havocChallengesUI.js';
+import { createHavocChallengeMode, missionClock } from './havocChallengeMode.js';
+import { prebakeAnims } from './wrestling/anims.js';
+import { matchVoiceIds } from './wrestling/commentary.js';
+import { DC_LOOK } from './levels/dcLook.js';
+import { NYC_LOOK } from './levels/nycLook.js';
+import { SEATTLE_LOOK } from './levels/seattleLook.js';
+import { SF_LOOK } from './levels/sfLook.js';
+import { TOKYO_LOOK } from './levels/tokyoLook.js';
+import { initLook, bindLook, setLookLevel, updateLook, buildLookMap, tagLookScene, styleKaiju, makeLookSky, resetLookClock, lookSunDir, lookSunUp, withLookEnvSky, setLookDip } from './look.js';
+i18n.bindStorage(playerStorage);
+installLocalizationDOM(i18n);
+let localMatch = null;
+let onlineSession = null;
+let _onlineInputBlocked = false;
+const localSeatPoint = new THREE.Vector3();
 window.__dbg && window.__dbg('DBG · all imports OK');
+
+const galleryDialog = document.getElementById('model-gallery');
+let openModelGallery;
+document.getElementById('galleryBtn').addEventListener('click', async () => {
+  galleryDialog.showModal();
+  try {
+    if (!openModelGallery) {
+      const { createModelGallery } = await import('./modelGallery.js');
+      openModelGallery ??= createModelGallery(galleryDialog);
+    }
+    if (galleryDialog.open) openModelGallery();
+  } catch (error) {
+    galleryDialog.querySelector('#gallery-status').textContent = 'The 3D gallery could not open.';
+    console.warn('Gallery unavailable', error);
+  }
+});
+
 
 // ------------------------- High score (localStorage) -------------------------
 const HIGH_SCORE_KEY = 'kaiju_highscore';
 function getHighScore() {
-  try { return parseInt(localStorage.getItem(HIGH_SCORE_KEY) || '0', 10) || 0; } catch { return 0; }
+  try { return parseInt(playerStorage.getItem(HIGH_SCORE_KEY) || '0', 10) || 0; } catch { return 0; }
 }
 function trySetHighScore(s) {
   try {
     const cur = getHighScore();
-    if (s > cur) { localStorage.setItem(HIGH_SCORE_KEY, String(s)); return true; }
+    if (s > cur) { playerStorage.setItem(HIGH_SCORE_KEY, String(s)); return true; }
   } catch {}
   return false;
 }
@@ -48,15 +106,31 @@ function trySetHighScore(s) {
 // ------------------------- Level select -------------------------
 // ?level= wins (testing), then the saved menu pick, then Tokyo.
 const LEVELS = {
-  tokyo:   { name: 'TOKYO',   jp: '東京', tag: 'NEON DUSK · SHINJUKU', h2: 'TOKYO DESTRUCTION', h2jp: '東京破壊' },
-  chicago: { name: 'CHICAGO', jp: 'シカゴ', tag: 'HIGH NOON · THE LOOP', h2: 'CHICAGO DESTRUCTION', h2jp: 'シカゴ破壊' },
+  tokyo: { name: 'TOKYO', short: 'TOKYO', jp: '東京', tag: 'NEON DUSK · TOKYO BAY', h2: 'TOKYO DESTRUCTION', h2jp: '東京破壊', arena: true, data: true, title: 'TOKYO HEAVYWEIGHT TITLE' },
+  chicago: { name: 'CHICAGO', short: 'CHICAGO', jp: 'シカゴ', tag: 'GOLDEN HOUR · THE LOOP', h2: 'CHICAGO DESTRUCTION', h2jp: 'シカゴ破壊', arena: true, data: true, title: 'CHICAGO HEAVYWEIGHT TITLE' },
+  dc: { name: 'WASHINGTON DC', short: 'DC', jp: 'ワシントン', tag: 'LATE MORNING · THE NATIONAL MALL', h2: 'WASHINGTON DC DESTRUCTION', h2jp: 'ワシントン破壊', arena: true, data: true, title: 'NATIONAL MALL HEAVYWEIGHT TITLE' },
+  nyc: { name: 'NEW YORK CITY', short: 'NYC', jp: 'ニューヨーク', tag: 'AFTERNOON · MIDTOWN MANHATTAN', h2: 'NEW YORK CITY DESTRUCTION', h2jp: 'ニューヨーク破壊', arena: true, data: true, title: 'NEW YORK HEAVYWEIGHT TITLE' },
+  seattle: { name: 'SEATTLE', short: 'SEATTLE', jp: 'シアトル', tag: 'LATE AFTERNOON · ELLIOTT BAY', h2: 'SEATTLE DESTRUCTION', h2jp: 'シアトル破壊', arena: true, data: true, title: 'SEATTLE HEAVYWEIGHT TITLE' },
+  sf: { name: 'SAN FRANCISCO', short: 'SF', jp: 'サンフランシスコ', tag: 'MORNING · SAN FRANCISCO BAY', h2: 'SAN FRANCISCO DESTRUCTION', h2jp: 'サンフランシスコ破壊', arena: true, data: true, title: 'SAN FRANCISCO HEAVYWEIGHT TITLE' },
 };
+// data: built from a map layout (src/levels/<level>.js): GLB buildings on
+// every tier, the look layer, open water, explicit bounds and spawns
+const _dataLevel = (lv) => !!(LEVELS[lv] && LEVELS[lv].data);
+// The game mode a run on `level` plays: 'waves', the city-destruction loop
+// (Kaiju Havoc, and the classic city that VS and Lone Soldier play on), or
+// 'wrestling', the Title Match, picked from the menu's MODE list
+// (?mode=wrestling preselects it) and staged only on a level with an arena.
+function _runModeId(level) {
+  const pick = document.getElementById('game-mode');
+  const title = pick ? pick.value === 'title' : /[?&]mode=wrestling\b/.test(location.search);
+  return (title || (pick?.value === 'vs' && (onlineSession || document.getElementById('match-players')?.value === 'local'))) && LEVELS[level] && LEVELS[level].arena ? 'wrestling' : 'waves';
+}
 const LEVEL_KEY = 'kaijuLevel';
 function _detectLevel() {
   const m = location.search.match(/[?&]level=(\w+)/);
   if (m && LEVELS[m[1]]) return m[1];
   try {
-    const saved = localStorage.getItem(LEVEL_KEY);
+    const saved = playerStorage.getItem(LEVEL_KEY);
     if (saved && LEVELS[saved]) return saved;
   } catch (e) { /* storage blocked: default */ }
   return 'tokyo';
@@ -65,7 +139,8 @@ let selectedLevel = _detectLevel();
 function _setLevel(level) {
   if (!LEVELS[level]) return;
   selectedLevel = level;
-  try { localStorage.setItem(LEVEL_KEY, level); } catch (e) { /* not persisted */ }
+  try { playerStorage.setItem(LEVEL_KEY, level); } catch (e) { /* not persisted */ }
+  _syncDeployment();
 }
 
 // Mobile + quality flags now live in src/quality.js so the VFX manager and
@@ -79,11 +154,7 @@ console.info('[KAIJU HAVOC] quality tier =', QUALITY);
 // Highlight the active quality pick on the title screen.
 {
   const pick = document.querySelector(`#quality-picker a[href="?q=${QUALITY}"]`);
-  if (pick) {
-    pick.style.color = '#ffe6c8';
-    pick.style.borderColor = '#ffcc66';
-    pick.style.background = 'rgba(255,200,100,0.12)';
-  }
+  if (pick) { pick.classList.add('on'); pick.setAttribute('aria-current', 'true'); }
 }
 // Persist the choice (localStorage) so it sticks across visits. The picker
 // is also cloned into the pause sheet so phones (no title screen mid-run)
@@ -97,8 +168,25 @@ const _pauseMenu = document.getElementById('pause-menu');
   el.id = 'quality-picker-pause';
   slot.appendChild(el);
 })();
+let _qualityArmed = null, _qualityArmT = 0;
 document.querySelectorAll('#quality-picker a, #quality-picker-pause a').forEach((a) => {
-  const pick = (e) => { e.preventDefault(); setQualityAndReload(a.getAttribute('href').replace('?q=', '')); };
+  const pick = (e) => {
+    e.preventDefault();
+    const tier = a.getAttribute('href').replace('?q=', '');
+    // In the pause sheet the run would be thrown away by the reload: the first press only warns
+    // (the sheet's hint line says what will happen), a second press of the same tier within 4 s goes
+    if (a.closest('#quality-picker-pause') && state.kaiju && !state.gameOver && tier !== QUALITY) {
+      const now = performance.now();
+      if (_qualityArmed !== tier || now - _qualityArmT > 4000) {
+        _qualityArmed = tier; _qualityArmT = now;
+        document.querySelectorAll('#quality-picker-pause a').forEach((x) => x.classList.toggle('armed', x === a));
+        const hint = document.querySelector('#pause-menu .sheet-hint');
+        if (hint) { hint.dataset.idle ??= hint.textContent; hint.textContent = `PRESS ${tier.toUpperCase()} AGAIN TO RELOAD · THIS RUN ENDS`; hint.classList.add('warn'); }
+        return;
+      }
+    }
+    setQualityAndReload(tier);
+  };
   a.addEventListener('click', pick);
   a.addEventListener('touchend', pick);
 });
@@ -108,11 +196,21 @@ function _syncPauseMenu() {
   const show = !!(state.paused && state.kaiju && !state.gameOver && !state.upgradePending);
   if (!_pauseMenu || show === _pauseMenuShown) return;
   _pauseMenuShown = show;
+  _qualityArmed = null;
+  document.querySelectorAll('#quality-picker-pause a.armed').forEach((x) => x.classList.remove('armed'));
+  { const hint = document.querySelector('#pause-menu .sheet-hint'); if (hint && hint.dataset.idle) { hint.textContent = hint.dataset.idle; hint.classList.remove('warn'); } }
+  // (keys / pad: the cursor starts on RESUME)
+  _menuPad.focused = show ? 0 : -1;
+  // (after this frame: the sheet is shown below, and only a shown button is a target)
+  if (show) requestAnimationFrame(() => _setFocus(_sheetTargets(), _menuPad.focused)); else _setFocus(_sheetTargets(true), -1);
   _pauseMenu.classList.toggle('hidden', !show);
 }
 /** Pause / resume from Esc, the HUD menu button, the sheet or a gamepad's Start. */
 function togglePause(on = !state.paused) {
   if (state.upgradePending || state.gameOver) return;
+  if (!on && localMatch?.missing.length) { toast('RECONNECT THE MISSING CONTROLLER TO RESUME', 'bad'); return; }
+  localMatch?.suppress();
+  clearRunInput();
   state.paused = on;
   if (on) document.exitPointerLock?.();
 }
@@ -162,7 +260,7 @@ const RP = isMobile ? {
   cine:      !Q_LOW,
   cineCA: true, cineGrain: true, godRays: true,
   shadows:   Q_HIGH,
-  shadowMap: 1024,
+  shadowMap: Q_HIGH ? 2048 : 1024,
   shadowHalf: 112,
   shadowType: THREE.PCFSoftShadowMap,
   shadowEvery: 2,
@@ -206,6 +304,15 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 game.appendChild(renderer.domElement);
+// The shared look layer (look.js) patches three's shader chunks: before any
+// material compiles. Phone LOW runs it without the city map; tiers without a
+// shadow map get the kaiju's shadows analytically.
+initLook({
+  q: isMobile ? (Q_LOW ? 0 : 1) : (Q_HIGH ? 2 : 1),
+  blob: !RP.shadows,
+  mapSize: isMobile ? 512 : 1024,
+  mapBudget: isMobile ? 16000 : 60000, // map texels re-swept per frame while it updates
+});
 
 // Every parsed GLB's textures are queued for upload: drained while START
 // loads (behind the loading bar) and, in play, by tick() on a ~4 ms
@@ -292,6 +399,68 @@ scene.fog = new THREE.FogExp2(0x3a3048, 0.0032);
 
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.5, 2000);
 
+// Opaque draw order (desktop). three sorts the opaque list by material id
+// first and depth second, so the city's ~75 materials drew in effectively
+// random depth order: every pixel ran the full PBR shader 2.3-3.5 times in
+// the opaque pass (measured headless, 4 headings). Desktop GPUs reject
+// fragments behind what is already in the depth buffer before shading them
+// (early-z), so the near objects now go first, front to back: ~18% fewer
+// shaded fragments in Tokyo (13-25% by heading), ~7% in Chicago, same image
+// (the depth test decides what is visible either way; 0-3 of 518k pixels
+// differed, on faces that coincide). The rest keeps three's material order,
+// so material switches go ~75 -> ~140 instead of ~4.5x for a full depth sort.
+// City-spanning meshes (merged street strips, global window/body IMs) stay
+// in material order (their depth is meaningless), and so do flat ones (see
+// _isFlat). renderOrder groups (ground, sky, VFX) are untouched. Phones keep
+// three's order: tile-based mobile GPUs remove hidden fragments in hardware,
+// so there it would only add CPU work (~0.5 ms/frame of sort + switches).
+const _NEAR_DRAW = 120;    // u: camera distance of the front-to-back band
+const _NEAR_MAX_R = 150;   // u: bounding radius above which a mesh is city-spanning
+// NDC depth of _NEAR_DRAW (render items carry NDC z): perspective z_ndc(d)
+const _nearZ = (camera.far + camera.near) / (camera.far - camera.near)
+  - 2 * camera.far * camera.near / ((camera.far - camera.near) * _NEAR_DRAW);
+// Flat meshes (ground layers: paths, pads, lot and festival floors) stay in
+// material order too: stacked a few cm apart, their pixel ties must resolve
+// in a fixed order, or they could shimmer as the camera moves. Measured once
+// per object (world-space bounding box height).
+const _flatCache = new WeakMap();
+const _flatBox = new THREE.Box3();
+function _isFlat(o, g) {
+  let f = _flatCache.get(o);
+  if (f === undefined) {
+    if (o.isSkinnedMesh) f = false;
+    else {
+      if (o.isInstancedMesh) { if (!o.boundingBox) o.computeBoundingBox(); _flatBox.copy(o.boundingBox); }
+      else { if (!g.boundingBox) g.computeBoundingBox(); _flatBox.copy(g.boundingBox); }
+      _flatBox.applyMatrix4(o.matrixWorld);
+      f = !(_flatBox.max.y - _flatBox.min.y >= 0.5); // (an empty box counts as flat)
+    }
+    _flatCache.set(o, f);
+  }
+  return f;
+}
+// Only instanced tiles (buildings, trees, props, traffic) and skinned meshes
+// (kaiju, mechs, pedestrians) are depth-sorted: that is where the overdraw
+// was. Plain merged meshes (festival stages, signs) can carry faces that
+// coincide with another mesh's; they keep the fixed material order.
+function _nearItem(it) {
+  if (!(it.z < _nearZ)) return false;
+  if (!it.object.isInstancedMesh && !it.object.isSkinnedMesh) return false;
+  const bs = it.object.boundingSphere || it.geometry.boundingSphere;
+  return !!bs && bs.radius < _NEAR_MAX_R && !_isFlat(it.object, it.geometry);
+}
+function _opaqueSort(a, b) {
+  if (a.groupOrder !== b.groupOrder) return a.groupOrder - b.groupOrder;
+  if (a.renderOrder !== b.renderOrder) return a.renderOrder - b.renderOrder;
+  const an = _nearItem(a), bn = _nearItem(b);
+  if (an !== bn) return an ? -1 : 1;
+  if (an && a.z !== b.z) return a.z - b.z;
+  if (a.material.id !== b.material.id) return a.material.id - b.material.id;
+  if (a.z !== b.z) return a.z - b.z;
+  return a.id - b.id;
+}
+if (!isMobile) renderer.setOpaqueSort(_opaqueSort);
+
 // Postprocessing pipeline:
 //   RenderPass -> UnrealBloomPass -> OutputPass (tone-map + sRGB at the end).
 // Bloom runs at half-res to keep mobile-class GPUs in the budget.
@@ -334,9 +503,13 @@ class GodRayPass extends Pass {
           float decay = 1.0;
           for (int i = 0; i < ${samples}; i++) {
             float t = float(i) / float(${samples});
-            vec3 s = texture2D(tDiffuse, vUv + toSun * (t * 0.45)).rgb;
+            vec2 sampleUv = vUv + toSun * (t * 0.45);
+            vec3 s = texture2D(tDiffuse, sampleUv).rgb;
             float lum = dot(s, vec3(0.299, 0.587, 0.114));
-            ray += s * smoothstep(0.55, 1.4, lum) * decay;
+            // Shafts belong to the sun, not every explosion or beam pixel.
+            // Bound HDR energy so a near-camera flash cannot wash out the city.
+            float sunMask = 1.0 - smoothstep(.08, .32, distance(sampleUv, sunPos));
+            ray += min(s, vec3(2.0)) * smoothstep(1.1, 2.0, lum) * decay * sunMask;
             decay *= 0.92;
           }
           ray /= float(${samples});
@@ -363,10 +536,15 @@ if (RP.post) {
   composer.addPass(new RenderPass(scene, camera));
   bloomPass = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth * RP.bloomScale, window.innerHeight * RP.bloomScale),
-    Q_HIGH ? 0.85 : (Q_MED ? 0.65 : 0.45), // strength
-    Q_HIGH ? 0.55 : (Q_MED ? 0.50 : 0.40), // radius
-    0.85                                    // threshold (0.7 bloomed lit props/flipbook smoke)
+    Q_HIGH ? 0.45 : (Q_MED ? 0.35 : 0.25), // restrained energy highlights
+    Q_HIGH ? 0.25 : 0.22,                    // narrow halo preserves texture detail
+    1.10                                     // ordinary smoke/white surfaces stay out of bloom
   );
+  // Composer supplies drawing-buffer dimensions. Keep bloom at its existing
+  // CSS-sized budget here, rather than allocating a full-sized target first
+  // and immediately resizing it again in fitRenderer().
+  const resizeBloom=bloomPass.setSize.bind(bloomPass);
+  bloomPass.setSize=(w,h)=>resizeBloom(w/_curPR*RP.bloomScale,h/_curPR*RP.bloomScale);
   composer.addPass(bloomPass);
   if (RP.bloomMips && RP.bloomMips < bloomPass.nMips) {
     // Phones: fewer blur levels (-2 levels x 2 draws). The composite still
@@ -522,9 +700,11 @@ if (RP.shadows) {
   sun.shadow.camera.left = -H; sun.shadow.camera.right = H;
   sun.shadow.camera.top = H;   sun.shadow.camera.bottom = -H;
   sun.shadow.camera.near = 1;   sun.shadow.camera.far = 290;
-  sun.shadow.bias = -0.0005;
+  sun.shadow.bias = -0.00015;
+  sun.shadow.normalBias = .045;
 }
 scene.add(sun);
+const soldierShadowAnchor=new THREE.Object3D();scene.add(soldierShadowAnchor);
 /** Phones: mark root as a shadow caster (RP.shadowCasterLayer on every mesh
  *  under it). The layer is only a marker: three r160's shadow pass tests
  *  object layers against the MAIN camera, not the shadow camera, so the
@@ -614,6 +794,9 @@ const skyMat = new THREE.ShaderMaterial({
     }`
 });
 const sky = new THREE.Mesh(skyGeom, skyMat);
+// Chicago's dome: look.js's sky model (the fog and the reflections share it)
+// plus a sun disc and cloud decks; fewer cloud octaves on phones
+const _chiSkyMat = makeLookSky(isMobile ? (Q_LOW ? 2 : 3) : 4);
 // Sky dome last among opaques: it is behind everything (r=1500), so drawn
 // after the city the depth test skips it wherever buildings/ground cover it.
 sky.renderOrder = 2;
@@ -624,6 +807,7 @@ scene.add(sky);
 // PMREM, and feed it as scene.environment. All MeshStandardMaterials get
 // reflections/ambient automatically. Skipped on mobile to keep the GPU
 // budget for bloom + emissive windows.
+scene.userData.envStrength=.55;
 function _captureEnv() {
   try {
     if (scene.environment) scene.environment.dispose();
@@ -632,109 +816,36 @@ function _captureEnv() {
     // Render the sky into a small cube render target by temporarily replacing
     // scene.background with a copy of the sky and using fromScene.
     // Cheaper alternative: use a CubeCamera to capture the sky dome.
-    const cubeTarget = new THREE.WebGLCubeRenderTarget(256, { generateMipmaps: false });
+    // Chicago's sky is HDR around the sun: a float target keeps that range
+    const chi = sky.material === _chiSkyMat;
+    const cubeTarget = new THREE.WebGLCubeRenderTarget(256, chi ? { generateMipmaps: false, type: THREE.HalfFloatType } : { generateMipmaps: false });
     const cubeCam = new THREE.CubeCamera(1, 2000, cubeTarget);
     // Update the sky shader once before capture
     skyMat.uniforms.time.value = 0;
     cubeCam.position.set(0, 50, 0);
+    if (chi) { sky.position.copy(cubeCam.position); _chiSkyMat.uniforms.uEnv.value = 1; }
     // Sky (and lights) only: a recapture after a level switch must not bake
     // the city into the environment map
     const hidden = scene.children.filter((o) => o.visible && o !== sky && !o.isLight);
     for (const o of hidden) o.visible = false;
-    cubeCam.update(renderer, scene);
+    // (Chicago: under a fixed mid-slide sky; the look layer tints it as dusk comes on)
+    withLookEnvSky(() => cubeCam.update(renderer, scene));
     for (const o of hidden) o.visible = true;
+    _chiSkyMat.uniforms.uEnv.value = 0;
     const env = pmrem.fromCubemap(cubeTarget.texture).texture;
     scene.environment = env;
-    scene.environmentIntensity = 0.55;
+    // Strength: scene.environmentIntensity does not exist in three r160 (it
+    // was a silent no-op here); the look layer scales the IBL in the shader
+    // instead (look.js ENV: 1 in Tokyo, which was tuned at full strength)
     cubeTarget.dispose();
     pmrem.dispose();
   } catch (e) { console.warn('PMREM env failed:', e); }
 }
 if (Q_HIGH) _captureEnv();
 
-// Tokyo's backdrop (skyline ring, mountains, barrier): hidden on levels that
-// bring their own (see applyLevelLook).
-const _horizon = [];
-// Distant horizon scenery: silhouette skyline + far mountains. Without
-// this, walking to the edge of the play area shows blank ground meeting
-// blank sky. This populates the 480-1300u radius zone with non-interactive
-// dark scenery so the boundary reads as "city continues into haze."
+// A stand-in play-limit barrier until the first city is built (every level brings its own: buildWorldCity
+// swaps it in); never added to the scene
 {
-  // ---- Silhouette skyline ring ----
-  // ~120 dark buildings ringed around the play area at radius 480-720.
-  // Single InstancedMesh, no shadows, frustum-cull off (it's not worth
-  // computing per-instance bounds for a backdrop).
-  const RING_COUNT = 120;
-  const ringMat = new THREE.MeshStandardMaterial({
-    color: 0x141022, roughness: 0.95, metalness: 0.0,
-    emissive: 0x2a1a3a, emissiveIntensity: 0.15,
-  });
-  const ringGeom = new THREE.BoxGeometry(1, 1, 1);
-  const ringIM = new THREE.InstancedMesh(ringGeom, ringMat, RING_COUNT);
-  ringIM.frustumCulled = false;
-  _horizon.push(ringIM);
-  const ringDummy = new THREE.Object3D();
-  for (let i = 0; i < RING_COUNT; i++) {
-    const a = (i / RING_COUNT) * Math.PI * 2 + (Math.random() - 0.5) * 0.04;
-    const r = 480 + Math.random() * 240;
-    const w = 18 + Math.random() * 36;
-    const d = 18 + Math.random() * 36;
-    const h = 30 + Math.random() * 110;
-    ringDummy.position.set(Math.cos(a) * r, h / 2, Math.sin(a) * r);
-    ringDummy.rotation.set(0, Math.random() * Math.PI * 2, 0);
-    ringDummy.scale.set(w, h, d);
-    ringDummy.updateMatrix();
-    ringIM.setMatrixAt(i, ringDummy.matrix);
-  }
-  ringIM.instanceMatrix.needsUpdate = true;
-  scene.add(ringIM);
-
-  // ---- A few "lit" silhouette towers with a faint emissive face ----
-  // Just enough scattered glow so the backdrop reads as alive at night.
-  const litMat = new THREE.MeshStandardMaterial({
-    color: 0x1a1430, roughness: 0.85,
-    emissive: 0xff66cc, emissiveIntensity: 0.45,
-  });
-  const litIM = new THREE.InstancedMesh(ringGeom, litMat, 14);
-  litIM.frustumCulled = false;
-  _horizon.push(litIM);
-  for (let i = 0; i < 14; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const r = 500 + Math.random() * 200;
-    const w = 14 + Math.random() * 18;
-    const d = 14 + Math.random() * 18;
-    const h = 80 + Math.random() * 100;
-    ringDummy.position.set(Math.cos(a) * r, h / 2, Math.sin(a) * r);
-    ringDummy.rotation.set(0, Math.random() * Math.PI * 2, 0);
-    ringDummy.scale.set(w, h, d);
-    ringDummy.updateMatrix();
-    litIM.setMatrixAt(i, ringDummy.matrix);
-  }
-  litIM.instanceMatrix.needsUpdate = true;
-  scene.add(litIM);
-
-  // ---- Distant mountain silhouettes ----
-  // 9 low-poly cones at radius ~1000, dark blue-purple matching the
-  // horizon haze. Inside the fog falloff so they fade to sky color.
-  const mountMat = new THREE.MeshStandardMaterial({
-    color: 0x2a1f3a, roughness: 1.0, metalness: 0.0,
-    emissive: 0x1a0f2a, emissiveIntensity: 0.2,
-  });
-  const mountGeom = new THREE.ConeGeometry(1, 1, 6);
-  for (let i = 0; i < 9; i++) {
-    const a = (i / 9) * Math.PI * 2 + (Math.random() - 0.5) * 0.3;
-    const r = 950 + Math.random() * 350;
-    const baseR = 120 + Math.random() * 180;
-    const h = 180 + Math.random() * 220;
-    const m = new THREE.Mesh(mountGeom, mountMat);
-    m.position.set(Math.cos(a) * r, h / 2, Math.sin(a) * r);
-    m.rotation.y = Math.random() * Math.PI * 2;
-    m.scale.set(baseR, h, baseR * (0.8 + Math.random() * 0.5));
-    m.matrixAutoUpdate = false; m.updateMatrix();
-    scene.add(m);
-    _horizon.push(m);
-  }
-
   // ---- Soft barrier ring at the play limit ----
   // Faint cyan vertical band at radius 330 to give the player a visible
   // edge they're not meant to push against. Low opacity, no z-write so
@@ -746,11 +857,9 @@ const _horizon = [];
   const barrierGeom = new THREE.CylinderGeometry(338, 338, 22, 64, 1, true);
   const barrier = new THREE.Mesh(barrierGeom, barrierMat);
   barrier.position.y = 11;
-  scene.add(barrier);
   // Animate barrier opacity each frame so it pulses faintly when the
   // kaiju gets close. Stash refs for the main update loop to read.
   window.__barrier = { mesh: barrier, mat: barrierMat };
-  _horizon.push(barrier);
 }
 
 // ------------------------- World object -------------------------
@@ -778,6 +887,7 @@ for (const p of Object.values(SHELL_PROFILES)) p.mat.color.multiplyScalar(2.6);
 // and stamps the time for out-of-combat regen. Shells are also stopped
 // by buildings (see _shellHitsBuilding), so cover matters.
 function incomingDamageMult() {
+  if (duel) return 1;
   return Math.min(1, 0.20 + 0.16 * Math.max(0, (state.wave || 1) - 1));
 }
 const OOC_REGEN_DELAY = 5.0; // seconds without taking damage
@@ -789,6 +899,7 @@ const OOC_REGEN_RATE  = 2.5; // HP per second once out of combat
 // HP in 5 s) from deleting the player before they can react.
 const DPS_WINDOW = 3.0;
 function dpsCapFrac() {
+  if (duel) return .10;
   const w = state.wave || 1;
   const base = w <= 3 ? 0.025 + 0.005 * (w - 1) : Math.min(0.10, 0.035 + 0.008 * (w - 3));
   // Boss waves (every 4th) get 20% headroom off: the boss fight should be
@@ -796,14 +907,17 @@ function dpsCapFrac() {
   return state.boss && !state.boss.dead ? base * 0.8 : base;
 }
 function hurtKaiju(amount) {
-  let dmg = amount * incomingDamageMult();
+  let dmg = amount * incomingDamageMult() * _pctl.damageMult;
   const limit = dpsCapFrac() * state.maxHp * DPS_WINDOW;
   const room = Math.max(0, limit - (state._dmgWindow || 0));
   if (dmg > room) dmg = room + (dmg - room) * 0.05;
   state._dmgWindow = (state._dmgWindow || 0) + dmg;
   state.hp -= dmg;
   state._lastHurtT = world.time;
-  if (state.hp <= 0 && !state.gameOver) gameOver(false);
+  if (state.hp <= 0 && !state.gameOver) {
+    // A mode that scores knockouts itself (wrestling: a KO is a fall) ends the run when it decides to
+    if (_mode.ownsKO) state.hp = 0; else gameOver(false);
+  }
   return dmg;
 }
 // Boss ground-pound warning: a red disc that grows to the blast radius over
@@ -834,11 +948,14 @@ function _spawnBossTelegraph(pos, radius, delay) {
       const pulse = 0.5 + 0.5 * Math.sin(t * (8 + 14 * k));
       discMat.opacity = 0.12 + 0.22 * k * pulse;
       ringMat.opacity = 0.55 + 0.45 * pulse;
-      if (t >= delay) {
-        this.dead = true;
-        scene.remove(g);
-        discMat.dispose(); ringMat.dispose();
-      }
+      if (t >= delay) this.cancel();
+    },
+    cancel() {
+      if (this.dead) return;
+      this.dead = true;
+      scene.remove(g);
+      discMat.dispose();
+      ringMat.dispose();
     },
   };
 }
@@ -921,6 +1038,7 @@ function _rayGLBBuildingsAll(ray, maxDist) {
 }
 
 const world = {
+  crowdViewPosition: camera.position,
   scene,
   time: 0,
   effects: [],
@@ -955,12 +1073,41 @@ const world = {
   spawnMuzzleFlash: function (pos, s) { if (this._fxRoom()) this.effects.push(makeMuzzleFlash(this, pos, s)); },
   spawnSmoke: function (pos, s) { if (this._fxRoom()) this.effects.push(makeSmokePuff(this, pos, s)); },
   spawnHitPulse: function (pos, color) { if (this._fxRoom()) this.effects.push(makeHitPulse(this, pos, color)); },
+  spawnDustBurst: function (pos, r, n = 8) { if (this._fxRoom()) this.effects.push(makeDustBurst(this, pos, r, n)); },
   spawnSmokeColumn: function (pos, height) { if (this._fxRoom()) this.effects.push(makeSmokeColumn(this, pos, height)); },
   spawnBeam: function (origin, dir, len, color, glow) {
     this.effects.push(makeBeam(this, origin, dir, len, color, glow));
   },
+  spawnKaijuPower: function (cfg, move, pos, options) {
+    return spawnKaijuPower(this, cfg, move, pos, options);
+  },
+  spawnWeaponTracer: function (origin, dir, length, role) {
+    if(!this._fxRoom())return;
+    const e=vfx.spawn('weaponTracer',{world:this,origin,dir,length,role});if(e)this.effects.push(e);
+  },
+  prepareFirstPerson: function (model) {
+    lightFirstPerson(model,firstPersonEnvironment(renderer));
+  },
+  soldierExposure: function (pos) { return soldierSunExposure(this,pos,_sunOffset); },
+  spawnBallisticImpact: function (pos, normal, role, kind) {
+    if(!this._fxRoom())return;
+    const e=vfx.spawn('ballisticImpact',{world:this,pos,normal,role,kind});if(e)this.effects.push(e);
+  },
+  spawnKaijuCharge: function (source, life) {
+    audio.charge();
+    if(!this._fxRoom())return;
+    const e=vfx.spawn('kaijuCharge',{world:this,source,life});if(e)this.effects.push(e);
+    return e;
+  },
+  spawnEnergyImpact: function (pos, normal) {
+    audio.energyImpact();
+    if(!this._fxRoom())return;
+    const e=vfx.spawn('beamImpact',{world:this,pos,normal});if(e)this.effects.push(e);
+  },
   spawnBossTelegraph: function (pos, radius, delay) {
-    this.effects.push(_spawnBossTelegraph(pos, radius, delay));
+    const effect = _spawnBossTelegraph(pos, radius, delay);
+    this.effects.push(effect);
+    return effect;
   },
   spawnShell: function (origin, dir, type) {
     const profile = SHELL_PROFILES[type] || SHELL_PROFILES.tank;
@@ -969,7 +1116,7 @@ const world = {
     m.scale.setScalar(profile.size / 0.35); // base geom is r=0.35
     scene.add(m);
     this.shells.push({ mesh: m, vel: dir.clone().multiplyScalar(profile.speed), life: 4.0, damage: profile.damage, type });
-    audio.shoot(type);
+    audio.shoot(type, origin.distanceTo(camera.position));
   },
   showMessage,
 };
@@ -998,7 +1145,7 @@ if (GLB_CONTENT) {
   window.__dbg && window.__dbg('DBG · LOW phone: skipping tree/ped GLB preload');
   // Chicago on phone LOW still gets its GLB vehicles: one mesh a car (the
   // procedural fallback car is ~6 draws, the level's biggest draw cost there)
-  if (selectedLevel === 'chicago') {
+  if (_dataLevel(selectedLevel)) {
     try {
       await initAssetCache();
       await loadCarTemplates(undefined, selectedLevel);
@@ -1024,24 +1171,24 @@ const _TOKYO_LOOK = {
   sun: sun.color.getHex(), sunI: sun.intensity, rim: rimLight.color.getHex(), rimI: rimLight.intensity,
   amb: ambient.color.getHex(), ambI: ambient.intensity, neonI: _neonLights.map((l) => l.intensity),
   sky: Object.fromEntries(['horizon', 'midCol', 'zenith', 'sunRim'].map((k) => [k, skyMat.uniforms[k].value.toArray()])),
-  nebula: skyMat.uniforms.nebula.value, env: scene.environmentIntensity,
+  nebula: skyMat.uniforms.nebula.value, env: scene.userData.envStrength,
   bloom: bloomPass && { threshold: bloomPass.threshold, strength: bloomPass.strength },
   grade: window.__cinePass && {
     mix: window.__cinePass.uniforms.gradeMix.value,
     shadow: window.__cinePass.uniforms.shadowTint.value.toArray(), high: window.__cinePass.uniforms.highTint.value.toArray(),
   },
 };
-// Chicago: clear high noon. The player looks west at the skyline from
-// Grant Park, so the sun stands ~70 degrees up and a little south (+Z): never
-// in that view, short readable shadows. Neutral-warm white light, clear blue
-// sky with a pale horizon, light haze pushed back, a near-neutral grade;
-// no stars, nebula or neon.
+// Chicago: golden hour sliding into dusk, lit like a main event. The light,
+// sky, fog, exposure, bloom and grade are written every frame by the look
+// layer (look.js: its time-of-day keys are the place to tune them); the
+// values here only stand until its first write. What this table still
+// decides: no neon, no Tokyo night-sky dressing.
 const _CHICAGO_LOOK = {
-  bg: 0x9ec3e6, fog: 0xcad8e6, fogDensity: 0.0016,
+  bg: 0xcdb9ac, fog: 0xcdb9ac, fogDensity: 0.00095, // look.js's golden-hour haze
   hemiSky: 0xdcecff, hemiGround: 0x6b6355, hemiI: Q_HIGH ? 0.55 : (Q_MED ? 0.68 : 0.75),
   sun: 0xfff3e2, sunI: 2.35, rim: 0xb4cdf5, rimI: Q_LOW ? 0.30 : 0.40,
   amb: 0x8a9bb0, ambI: Q_HIGH ? 0.18 : (Q_MED ? 0.30 : 0.42), neonI: _neonLights.map(() => 0),
-  sky: { horizon: [0.80, 0.88, 0.96], midCol: [0.50, 0.68, 0.92], zenith: [0.20, 0.42, 0.82], sunRim: [1.0, 0.97, 0.88] },
+  sky: { horizon: [0.68, 0.80, 0.91], midCol: [0.39, 0.61, 0.88], zenith: [0.17, 0.37, 0.73], sunRim: [1.0, 0.97, 0.88] },
   // Direction to the sun: elevation ~70 deg, azimuth just south of overhead
   sunOffset: [6, 140, 50],
   nebula: 0.0, env: 0.85,
@@ -1050,15 +1197,62 @@ const _CHICAGO_LOOK = {
   // the threshold so only real light sources bloom
   bloom: bloomPass && { threshold: 1.05, strength: bloomPass.strength * 0.7 },
 };
+// Washington DC: clear late morning held all match (look.js DC_KEY writes
+// the light every frame; these stand until its first write)
+const _DC_LOOK = {
+  ..._CHICAGO_LOOK, ...DC_LOOK.statics, // (src/levels/dcLook.js: dc-design's values)
+  bloom: bloomPass && { threshold: DC_LOOK.statics.bloomThreshold, strength: bloomPass.strength * DC_LOOK.statics.bloomK }, // sunlit marble must not bloom
+};
+// New York City: one afternoon key held all match (src/levels/nycLook.js: nyc-design's values)
+const _NYC_LOOK = {
+  ..._CHICAGO_LOOK, ...NYC_LOOK.statics,
+  bloom: bloomPass && { threshold: NYC_LOOK.statics.bloomThreshold, strength: bloomPass.strength * NYC_LOOK.statics.bloomK },
+};
+// Seattle: one late-afternoon key held all match (src/levels/seattleLook.js: seattle-design's values)
+const _SEATTLE_LOOK = {
+  ..._CHICAGO_LOOK, ...SEATTLE_LOOK.statics,
+  bloom: bloomPass && { threshold: SEATTLE_LOOK.statics.bloomThreshold, strength: bloomPass.strength * SEATTLE_LOOK.statics.bloomK },
+};
+// San Francisco: one morning key held all match (src/levels/sfLook.js)
+const _SF_LOOK = {
+  ..._CHICAGO_LOOK, ...SF_LOOK.statics,
+  bloom: bloomPass && { threshold: SF_LOOK.statics.bloomThreshold, strength: bloomPass.strength * SF_LOOK.statics.bloomK },
+};
+// Tokyo: one blue-hour dusk key held all match (src/levels/tokyoLook.js)
+const _TOKYO_MAP_LOOK = {
+  ..._CHICAGO_LOOK, ...TOKYO_LOOK.statics,
+  bloom: bloomPass && { threshold: TOKYO_LOOK.statics.bloomThreshold, strength: bloomPass.strength * TOKYO_LOOK.statics.bloomK },
+};
+const _LAYER_LOOKS = { tokyo: _TOKYO_MAP_LOOK, chicago: _CHICAGO_LOOK, dc: _DC_LOOK, nyc: _NYC_LOOK, seattle: _SEATTLE_LOOK, sf: _SF_LOOK };
 // Sun position relative to the kaiju (shadow camera follows it). Tokyo's
 // low west rake; levels may override (see sunOffset in the looks above)
 const _TOKYO_SUN = [-100, 100, 45];
 const _sunOffset = new THREE.Vector3(..._TOKYO_SUN);
+bindLook({
+  renderer, scene, sun, sunOffset: _sunOffset, hemi, ambient, fill: rimLight, sky, hasEnv: Q_HIGH,
+  bloom: () => bloomPass, bloomK: bloomPass ? bloomPass.strength / 0.85 : 1, cine: () => window.__cinePass,
+});
 let _lookLevel = 'tokyo';
 function applyLevelLook(level) {
-  if (level === _lookLevel) return;
+  const changed = level !== _lookLevel;
+  if (changed) _applyLevelStatics(level);
+  // Every (re)built city: the slide toward dusk starts over, and the look
+  // layer gets its top-down map of the new buildings (shadows, contact
+  // darkening). The world fades into the horizon inside the ground plane
+  // (1600u square centred 200u west of the map)
+  resetLookClock();
+  setLookLevel(level);
+  // (DC, NYC, Seattle, San Francisco: centred on the map, a long fade from its corners out over the surround)
+  buildLookMap(world, level === 'chicago' ? { x: world.center.x - 200, z: world.center.z, r0: 520, r1: 775 }
+    : level === 'dc' || level === 'nyc' || level === 'seattle' || level === 'sf' || level === 'tokyo' ? { x: world.center.x, z: world.center.z, r0: _dcEdge(world.bounds, 0), r1: _dcEdge(world.bounds, 650) } : null);
+  if (_LAYER_LOOKS[level]) sun.position.copy(_sunOffset); // until a kaiju exists to follow
+  if (changed && Q_HIGH) _captureEnv();
+}
+/** Radius from the map centre to its corner plus `pad` (DC's and NYC's world-edge fade). */
+function _dcEdge(b, pad) { return Math.hypot(b.maxX - b.minX, b.maxZ - b.minZ) / 2 + pad; }
+function _applyLevelStatics(level) {
   _lookLevel = level;
-  const L = level === 'chicago' ? _CHICAGO_LOOK : _TOKYO_LOOK;
+  const L = _LAYER_LOOKS[level] || _TOKYO_LOOK;
   scene.background.setHex(L.bg);
   scene.fog.color.setHex(L.fog); scene.fog.density = L.fogDensity;
   hemi.color.setHex(L.hemiSky); hemi.groundColor.setHex(L.hemiGround); hemi.intensity = L.hemiI;
@@ -1071,7 +1265,7 @@ function applyLevelLook(level) {
   // light-uniform uploads. Hide them outside Tokyo; the lit programs relink
   // once on a level switch (accepted on phones). A/B, emulated phone MED at
   // 4x CPU: composer CPU p50 17.7 -> 16.9 ms, frame p50 22.5 -> 21.9 ms.
-  if (isMobile) _neonLights.forEach((l) => { l.visible = level === 'tokyo'; });
+  if (isMobile) _neonLights.forEach((l) => { l.visible = false; }); // (the old Tokyo's neon: off on every level)
   for (const k of Object.keys(L.sky)) skyMat.uniforms[k].value.fromArray(L.sky[k]);
   skyMat.uniforms.nebula.value = L.nebula;
   _sunOffset.fromArray(L.sunOffset || _TOKYO_SUN);
@@ -1079,7 +1273,7 @@ function applyLevelLook(level) {
   if (L.sunOffset) skyMat.uniforms.sunDir.value.fromArray(L.sunOffset).normalize();
   else skyMat.uniforms.sunDir.value.set(-0.55, 0.12, 0.25).normalize();
   // Until a kaiju exists to follow; Tokyo's boot position otherwise
-  if (level !== 'tokyo') sun.position.copy(_sunOffset); else sun.position.set(-90, 60, 40);
+  sun.position.copy(_sunOffset);
   if (bloomPass && L.bloom) { bloomPass.threshold = L.bloom.threshold; bloomPass.strength = L.bloom.strength; }
   const cine = window.__cinePass;
   if (cine && L.grade) {
@@ -1088,18 +1282,27 @@ function applyLevelLook(level) {
     cine.uniforms.highTint.value.fromArray(L.grade.high);
   }
   // The Tokyo backdrop ring/mountains/barrier would stand in Lake Michigan
-  for (const o of _horizon) o.visible = level === 'tokyo';
-  if (Q_HIGH) { _captureEnv(); scene.environmentIntensity = L.env; }
+  // Chicago's dome follows the camera (look.js); Tokyo's stays at the origin
+  sky.material = _LAYER_LOOKS[level] ? _chiSkyMat : skyMat;
+  sky.position.set(0, 0, 0);
+  rimLight.position.set(80, 70, -60); // Tokyo's; Chicago's fill sits opposite its sun
+  renderer.toneMappingExposure = 1.15; // Tokyo's; Chicago's is written per frame
+  // IBL strength lives on the materials (three r160 has no scene-level
+  // control). Tokyo: the level's own value. Chicago: 1, the look layer scales
+  // its IBL in the shader (look.js ENV) and was tuned against full strength.
+  scene.userData.envStrength = _LAYER_LOOKS[level] ? 1 : L.env;
+  applyEnvironmentStrength(scene, scene.userData.envStrength);
 }
 
 function buildWorldCity() {
   world.crowdHit = null; // a level with festival crowds sets it (Chicago)
   world.festStages = null; // ...and its stages (chicago_fest.js: id, name, x, z, rot, h, group, destroyed)
   world.water = null; // ...and its water surface API (chicago_water.js waterFX)
-  const res = buildCity(scene, world, { lite: isMobile, glb: GLB_CONTENT, level: selectedLevel });
+  world.arena = null; // ...and, built for the wrestling mode, its ring (chicago_arena.js)
+  const res = buildCity(scene, world, { lite: isMobile, glb: GLB_CONTENT, level: selectedLevel, mode: (world.builtMode = _runModeId(selectedLevel)) });
   const { buildings, grid, bodiesIM, cityAnimators, cityRadius } = res;
   world.buildings = buildings;
-  world.buildingGrid = grid;
+  world.buildingGrid = grid; world._militaryNavigation = null;
   world.bodiesIM = bodiesIM;
   world.cityAnimators = cityAnimators || [];
   world.cityRadius = cityRadius;
@@ -1113,6 +1316,17 @@ function buildWorldCity() {
   bindWater(world);
   world.landPoint = res.landPoint || null;
   world.mapWater = res.mapWater || null;
+  // Layout spawns beyond the player's (DC: VS pair, Lone Soldier start, the ring site)
+  world.duelSpawns = res.duelSpawns || null;
+  world.soldierSpawn = res.soldierSpawn || null;
+  world.enemySpawns = res.enemySpawns || null;
+  // The title belt's plate names the level's championship (the arc fits ~19 letters at 14 px)
+  const beltName = document.getElementById('wr-belt-name');
+  if (beltName) {
+    const t = (LEVELS[res.level] && LEVELS[res.level].title || 'CHICAGO HEAVYWEIGHT TITLE').replace(/ TITLE$/, '');
+    beltName.textContent = t;
+    beltName.parentNode.setAttribute('font-size', String(Math.min(14, Math.round(14 * 19 / t.length * 10) / 10)));
+  }
   window.__barrier = res.barrier || _tokyoBarrier;
   applyLevelLook(res.level);
 }
@@ -1146,10 +1360,12 @@ _linkAsync(_flipWarm).then(() => _flipWarm.children.forEach((m) => {
   const pr = renderer.properties.get(m.material).currentProgram;
   if (pr) { pr.getUniforms(); pr.getAttributes(); }
 }));
-// Desktop: about a second after the title menu is up (past its own first
-// frames' stall), link the effect set in the background
-// (_linkVfxBehindMenu); a START before then skips this.
-if (!isMobile) setTimeout(() => { if (!state.kaiju && !_startingGame) _linkVfxBehindMenu(); }, 3700);
+// Desktop: link the effect set at once, behind the boot screen (it waits for
+// _vfxMenuDone before revealing the menu); a START before then skips this.
+// (The links used to start 3.7 s after the menu showed: 1-6 s menu stalls.)
+// (on the next task: its state is declared further down this module)
+let _vfxMenuDone = null;
+if (!isMobile) setTimeout(() => { if (!state.kaiju && !_startingGame) _linkVfxBehindMenu(); }, 0);
 
 // ------------------------- Game state -------------------------
 const state = {
@@ -1194,7 +1410,6 @@ const state = {
   damageFlash: 0,    // 0..1 fade, > 0 means recently hit
   upgrades: { hpBonus: 0, dmgMult: 1, speedMult: 1, regenRate: 0, comboTimerBonus: 0, rageGainMult: 1 },
   upgradePending: false,
-  popups: [],          // floating score numbers
   slowMoUntil: 0,      // performance.now() ms until slow-mo ends
   slowMoScale: 1,
   civilians: [],       // tiny pedestrians fleeing the kaiju
@@ -1212,67 +1427,257 @@ for (const k of Object.keys(state)) {
   _STATE_INIT[k] = (v && v.isVector3) ? v.clone() : (v && typeof v === 'object') ? JSON.parse(JSON.stringify(v)) : v;
 }
 
+// The career ledger lives outside per-run state, so restart and title defenses
+// retain earned trophies. Storage can be disabled without breaking gameplay.
+let trophyUI;
+const trophyStorage = playerStorage;
+const playerHistory = createPlayerHistory({ storage: playerStorage });
+const achievements = createAchievementTracker({ storage: trophyStorage,
+  onUnlock: (a) => trophyUI?.enqueue(a), onChange: () => trophyUI?.refresh(),
+});
+let _trophyWasPaused = false;
+trophyUI = createAchievementUI(achievements, {
+  onOpen() {
+    _trophyWasPaused = state.paused;
+    if (state.kaiju && !state.gameOver) state.paused = true;
+    state.mouseDown = false;
+    for (const code of Object.keys(keys)) _setKey(code, false);
+    document.exitPointerLock?.();
+  },
+  onClose() {
+    if (state.kaiju && !state.gameOver && !state.upgradePending) state.paused = _trophyWasPaused;
+    const pad = [...(navigator.getGamepads?.() || [])].find((p) => p?.connected);
+    if (pad) for (const i of [0, 1, 9, 12, 13, 14, 15]) _menuPad.prevDown[i] = !!pad.buttons[i]?.pressed;
+  },
+  chime: (tier) => audio.achievement(tier),
+});
+trophyUI.refresh();
+let tourUI, tourRun = null, _tourWasPaused = false;
+const championshipTour = createChampionshipTour({ storage: trophyStorage, onChange: () => tourUI?.refresh() });
+tourUI = createChampionshipTourUI(championshipTour, MONSTERS, {
+  canLaunch: () => !_startingGame && (!state.kaiju || state.gameOver),
+  onOpen() {
+    _tourWasPaused = state.paused;
+    if (state.kaiju && !state.gameOver) state.paused = true;
+    state.mouseDown = state.aimDown = false;
+    for (const code of Object.keys(keys)) _setKey(code, false);
+    document.exitPointerLock?.();
+  },
+  onClose() {
+    if (state.kaiju && !state.gameOver && !state.upgradePending) state.paused = _tourWasPaused;
+    const pad = [...(navigator.getGamepads?.() || [])].find((p) => p?.connected);
+    if (pad) for (const i of [0, 1, 9, 12, 13, 14, 15]) _menuPad.prevDown[i] = !!pad.buttons[i]?.pressed;
+  },
+  async onLaunch() {
+    const planned = championshipTour.prepare();
+    if (!planned) return;
+    if (state.kaiju) restartInPlace();
+    playersPicker.value = 'solo';
+    modePicker.value = 'title'; modePicker.dispatchEvent(new Event('change'));
+    document.querySelector(`#levelCards .level-card[data-level="${planned.encounter.level}"]`).click();
+    _cardEls[planned.encounter.fighter].click();
+    const run = tourRun = { ...planned.encounter, ticket: planned.ticket, result: null,
+      onStart() { championshipTour.start(planned.ticket); },
+      onResult(result) { run.result = championshipTour.finish(planned.ticket, result); },
+    };
+    if (!await startGame(run.fighter)) {
+      championshipTour.cancel(run.ticket);
+      if (state.kaiju) restartInPlace();
+      tourRun = null;
+      throw new Error('Tour match did not start');
+    }
+  },
+});
+tourUI.refresh();
+let challengeUI, challengeRun = null, challengeMode = null, _challengeWasPaused = false;
+const cityChallenges = createHavocChallenges({ storage: trophyStorage, onChange() {
+  challengeUI?.refresh(); achievements.challenges(cityChallenges.summary());
+} });
+challengeUI = createHavocChallengesUI(cityChallenges, MONSTERS, {
+  canLaunch: () => !_startingGame && (!state.kaiju || state.gameOver),
+  onOpen() {
+    _challengeWasPaused = state.paused;
+    if (state.kaiju && !state.gameOver) state.paused = true;
+    state.mouseDown = state.aimDown = false;
+    for (const code of Object.keys(keys)) _setKey(code, false);
+    document.exitPointerLock?.();
+  },
+  onClose() {
+    if (state.kaiju && !state.gameOver && !state.upgradePending) state.paused = _challengeWasPaused;
+    const pad = [...(navigator.getGamepads?.() || [])].find((p) => p?.connected);
+    if (pad) for (const i of [0, 1, 9, 12, 13, 14, 15]) _menuPad.prevDown[i] = !!pad.buttons[i]?.pressed;
+  },
+  async onLaunch(id) {
+    const planned = cityChallenges.prepare(id); if (!planned) return;
+    if (state.kaiju) restartInPlace();
+    playersPicker.value = 'solo';
+    modePicker.value = 'havoc'; modePicker.dispatchEvent(new Event('change'));
+    document.querySelector(`#levelCards .level-card[data-level="${planned.mission.city}"]`).click();
+    _cardEls[planned.fighter].click();
+    challengeRun = { ...planned, result: null };
+    if (!await startGame(planned.fighter)) {
+      cityChallenges.cancel(planned.ticket);
+      if (state.kaiju) restartInPlace();
+      challengeRun = null; throw Error('Mission did not start');
+    }
+  },
+});
+challengeUI.refresh(); achievements.challenges(cityChallenges.summary());
+let _profileWasPaused = false;
+function flushPlayer() { achievements.flush(); championshipTour.flush(); cityChallenges.flush(); playerHistory.flush(); }
+const profileUI = createPlayerProfilesUI(playerProfiles, playerHistory, MONSTERS, {
+  canSwitch: () => !_startingGame && (!state.kaiju || state.gameOver),
+  onOpen() {
+    _profileWasPaused = state.paused;
+    if (state.kaiju && !state.gameOver) state.paused = true;
+    state.mouseDown = state.aimDown = false;
+    for (const code of Object.keys(keys)) _setKey(code, false);
+    document.exitPointerLock?.(); flushPlayer();
+  },
+  onClose() {
+    if (state.kaiju && !state.gameOver && !state.upgradePending) state.paused = _profileWasPaused;
+    const pad = [...(navigator.getGamepads?.() || [])].find((p) => p?.connected);
+    if (pad) for (const i of [0, 1, 9, 12, 13, 14, 15]) _menuPad.prevDown[i] = !!pad.buttons[i]?.pressed;
+  },
+  onBackup: flushPlayer,
+  onSwitch(id) {
+    flushPlayer();
+    if (!playerProfiles.persistent) throw Error('Progress could not be saved. Free browser storage before switching players.');
+    playerProfiles.switchTo(id); location.reload();
+  },
+});
+profileUI.refresh();
+window.addEventListener('pagehide', () => playerHistory.flush());
+window.addEventListener('pagehide', () => cityChallenges.flush());
+window.addEventListener('pagehide', () => championshipTour.flush());
+window.addEventListener('pagehide', () => achievements.flush());
+document.addEventListener('visibilitychange', () => { if (document.hidden) { achievements.flush(); playerHistory.flush(); if (localMatch && state.kaiju && !state.gameOver) togglePause(true); } });
+
 // requestPointerLock() returns a Promise in modern browsers and rejects
 // (WrongDocumentError, or "user exited lock too recently") when called
 // from a non-focused/transitioning document. Swallow those so they don't
 // surface as unhandled rejections; older browsers return undefined.
 function _requestPointerLock() {
+  if (localMatch) return;
   try {
     const p = renderer.domElement.requestPointerLock?.();
     if (p && typeof p.catch === 'function') p.catch(() => {});
   } catch (e) { /* not lockable right now */ }
 }
 
-const keys = {};
-window.addEventListener('keydown', (e) => {
-  keys[e.code] = true;
-  if (e.code === 'Escape') togglePause();
-});
-window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+// Player control gate: what updatePlayer and the look handlers may do with
+// the kaiju. The defaults are the classic game; a mode that needs the body
+// (wrestling: grapples, knockdowns, lock-on, cinematics) writes it through
+// ctx.player.control, and _resetSeams() puts the defaults back.
+//   external   an outside system owns the root: no input motion, collision,
+//              yaw copy, y write, locomotion clips or attacks from here
+//   move       input speed multiplier (0 = rooted)
+//   melee / powers / ult   input may fire fireMelee / the powers / the ultimate
+//   look       mouse, touch and stick look may turn yaw and pitch
+//   loco       the per-frame idle / walk / run clip pick runs
+//   faceYaw    rad or null: state.yaw eases to it at faceRate (1/s) and look
+//              input no longer turns yaw (lock-on)
+//   moveYaw    rad or null: basis for the movement input instead of state.yaw
+//   damageMult scales wave-scaled damage taken (shells, artillery, air strikes)
+const _PCTL_DEFAULTS = { external: false, move: 1, melee: true, powers: true, ult: true, look: true, loco: true, faceYaw: null, faceRate: 10, moveYaw: null, damageMult: 1 };
+const _pctl = { ..._PCTL_DEFAULTS };
 
-window.addEventListener('mousedown', (e) => { if (e.button === 0) state.mouseDown = true; });
-window.addEventListener('mouseup', (e) => { if (e.button === 0) state.mouseDown = false; });
+const keys = {};
+// Press / release edges for the frame in progress (cleared at the end of
+// tick): keyboard codes, 'Mouse0'..'Mouse2' and codes bound to touch buttons.
+const _keyHit = {}, _keyUp = {}, _edgeCodes = [];
+function _setKey(code, down) {
+  if (down === !!keys[code]) return; // key repeat
+  keys[code] = down;
+  (down ? _keyHit : _keyUp)[code] = true;
+  _edgeCodes.push(code);
+}
+function clearFrameEdges() {
+  for (const code of _edgeCodes) { _keyHit[code] = false; _keyUp[code] = false; }
+  _edgeCodes.length = 0;
+  _in.wheel = 0;
+}
+window.addEventListener('keydown', (e) => {
+  if (_startingGame && !state.kaiju) return;
+  if (galleryDialog.open) return;
+  if (wrestling && !state.paused && !state.gameOver && !e.repeat) {
+    if (e.code === 'KeyE') wrestleInput.grab = true;
+    if (e.code === 'KeyF') wrestleInput.kick = true;
+  }
+  if(e.code==='Space' && lone && !state.paused && !state.gameOver){
+    e.preventDefault();if(!e.repeat&&lone.role==='infantry')lone.jumpRequested=true;
+  }
+  _setKey(e.code, true);
+  if (localMatch && state.kaiju && !state.gameOver && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code)) e.preventDefault();
+  if (e.code === 'Escape' && !e.repeat) togglePause();
+  // Tab is a gameplay key in a run (free for a mode to bind), not focus traversal
+  if (e.code === 'Tab' && !localMatch && state.kaiju && !state.gameOver && !state.paused) e.preventDefault();
+});
+window.addEventListener('keyup', (e) => { _setKey(e.code, false); });
+
+window.addEventListener('mousedown', (e) => {
+  if (e.button === 0) state.mouseDown = true;
+  if (e.button === 2) state.aimDown = true;
+  if (e.button < 3) _setKey('Mouse' + e.button, true);
+  // (middle button: a gameplay button outside the classic mode, not autoscroll)
+  if (e.button === 1 && state.kaiju && !state.gameOver && _mode !== MODES.waves) e.preventDefault();
+});
+window.addEventListener('mouseup', (e) => { if (e.button === 0) state.mouseDown = false; if (e.button === 2) state.aimDown = false; if (e.button < 3) _setKey('Mouse' + e.button, false); });
+// The right button is a gameplay button outside the classic mode: no browser menu mid-match
+window.addEventListener('contextmenu', (e) => { if (state.kaiju && !state.gameOver && _mode !== MODES.waves) e.preventDefault(); });
+renderer.domElement.addEventListener('contextmenu',e=>{if(lone)e.preventDefault();});
+
+window.addEventListener('wheel', (e) => { _in.wheel += e.deltaY; }, { passive: true });
 
 renderer.domElement.addEventListener('click', () => {
   if (!state.gameOver && state.kaiju) _requestPointerLock();
 });
 window.addEventListener('mousemove', (e) => {
-  if (document.pointerLockElement === renderer.domElement) {
-    state.yaw -= e.movementX * 0.0024;
-    state.pitch -= e.movementY * 0.0018;
-    state.pitch = THREE.MathUtils.clamp(state.pitch, -0.6, 0.4);
+  if (document.pointerLockElement === renderer.domElement && _pctl.look) {
+    const aimSensitivity=1-(lone?.aimBlend||0)*.45;
+    if(lone)lone.lookSway.add(new THREE.Vector2(e.movementX*.00025,e.movementY*.00025)).clampLength(0,.035);
+    if (_pctl.faceYaw === null) state.yaw -= e.movementX * 0.0024*aimSensitivity;
+    state.pitch -= e.movementY * 0.0018*aimSensitivity;
+    state.pitch = THREE.MathUtils.clamp(state.pitch, lone ? -1.35 : -0.6, lone ? 1.35 : 0.4);
   }
 });
 
+let _fitWidth=0,_fitHeight=0,_fitPR=-1,_fitQueued=false,_fitCount=0;
 function fitRenderer() {
   // Prefer visualViewport on iOS Safari -- it tracks the actually-visible area
   // (excludes the dynamic URL bar / keyboard) and updates after rotation.
   const vv = window.visualViewport;
-  const w = vv ? vv.width  : window.innerWidth;
-  const h = vv ? vv.height : window.innerHeight;
+  const w = Math.max(1,Math.round(vv ? vv.width  : window.innerWidth));
+  const h = Math.max(1,Math.round(vv ? vv.height : window.innerHeight));
+  const sizeChanged=w!==_fitWidth||h!==_fitHeight,prChanged=_curPR!==_fitPR;
+  if(!sizeChanged&&!prChanged)return;
+  _fitWidth=w;_fitHeight=h;_fitPR=_curPR;_fitCount++;
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  renderer.setPixelRatio(_curPR);
-  renderer.setSize(w, h, true); // updateStyle=true: also sets canvas style.width/height
+  if(prChanged)renderer.setPixelRatio(_curPR);
+  if(sizeChanged)renderer.setSize(w, h, true); // pixel-ratio-only changes keep the CSS size
   if (composer) {
-    composer.setPixelRatio(_curPR);
-    composer.setSize(w, h);
-    if (bloomPass) bloomPass.setSize(w * RP.bloomScale, h * RP.bloomScale);
+    if(prChanged)composer.setPixelRatio(_curPR);
+    if(sizeChanged)composer.setSize(w, h);
   }
   updateOrientationClass();
 }
+function queueFitRenderer(){
+  if(_fitQueued)return;_fitQueued=true;
+  requestAnimationFrame(()=>{_fitQueued=false;fitRenderer();});
+}
 fitRenderer();
-window.addEventListener('resize', fitRenderer);
+window.addEventListener('resize', queueFitRenderer);
 window.addEventListener('orientationchange', () => {
   // iOS Safari fires orientationchange before layout settles; re-fit a few times.
-  fitRenderer();
-  setTimeout(fitRenderer, 120);
-  setTimeout(fitRenderer, 400);
-  setTimeout(fitRenderer, 900);
+  queueFitRenderer();
+  setTimeout(queueFitRenderer, 120);
+  setTimeout(queueFitRenderer, 400);
+  setTimeout(queueFitRenderer, 900);
 });
 if (window.visualViewport) {
-  window.visualViewport.addEventListener('resize', fitRenderer);
-  window.visualViewport.addEventListener('scroll', fitRenderer);
+  window.visualViewport.addEventListener('resize', queueFitRenderer);
+  window.visualViewport.addEventListener('scroll', queueFitRenderer);
 }
 // iOS sometimes leaves the page scrolled after rotation -- snap back to top
 window.addEventListener('scroll', () => window.scrollTo(0, 0), { passive: true });
@@ -1281,21 +1686,31 @@ window.addEventListener('scroll', () => window.scrollTo(0, 0), { passive: true }
 const padInput = {
   moveX: 0, moveZ: 0,
   lookX: 0, lookY: 0,
-  attack: false, sprint: false,
+  attack: false, sprint: false, soldierFire:false, soldierAim:false, soldierSprint:false,
   // edge-trigger latches: button-X-pressed-this-frame
-  pressed: { beam: false, roar: false, charge: false, stomp: false, ult: false, pause: false },
+  pressed: { beam: false, roar: false, charge: false, stomp: false, ult: false, pause: false, grab: false, kick: false },
   prevDown: {},
+  // Raw state of every button for modes with their own bindings (ctx.input.pad):
+  // held, pressed-this-frame, and the analog triggers
+  connected: false, down: [], hit: [], axes: [0, 0, 0, 0], lt: 0, rt: 0,
 };
+// Buttons a mode has taken over from their classic job (6 = LT sprint, 8 = Back pause)
+const _padReserved = new Set();
 
 function readGamepad() {
   if (!navigator.getGamepads) return false;
   const pads = navigator.getGamepads();
   let pad = null;
-  for (const p of pads) { if (p && p.connected) { pad = p; break; } }
+  for (const p of pads) { if (p?.connected && (!localMatch || (p.index === localMatch.seats[0].padIndex && p.id === localMatch.seats[0].padId))) { pad = p; break; } }
   if (!pad) {
     padInput.moveX = padInput.moveZ = padInput.lookX = padInput.lookY = 0;
     padInput.attack = padInput.sprint = false;
+    padInput.soldierFire=padInput.soldierAim=padInput.soldierSprint=false;
     for (const k of Object.keys(padInput.pressed)) padInput.pressed[k] = false;
+    if (padInput.connected) {
+      padInput.connected = false; padInput.lt = padInput.rt = 0;
+      padInput.down.length = 0; padInput.hit.length = 0; padInput.axes.fill(0);
+    }
     return false;
   }
   // Standard mapping (Xbox / PS layout):
@@ -1310,18 +1725,33 @@ function readGamepad() {
   const isDown = (i) => !!(pad.buttons[i] && pad.buttons[i].pressed);
   const press = (i) => isDown(i) && !padInput.prevDown[i];
   // Continuous
-  padInput.attack = isDown(0); // A held = melee
-  padInput.sprint = isDown(4) || (pad.buttons[6]?.value || 0) > 0.4; // LB or LT
+  // (a button a mode has reserved - ctx.input.pad.reserve - skips its job here)
+  padInput.attack = !_padReserved.has(0) && isDown(0); // A held = melee
+  padInput.soldierFire=(pad.buttons[7]?.value||0)>.4;
+  padInput.soldierAim=(pad.buttons[6]?.value||0)>.4;
+  padInput.soldierSprint=isDown(10)||isDown(4);
+  padInput.sprint = isDown(4) || (!_padReserved.has(6) && (pad.buttons[6]?.value || 0) > 0.4); // LB or LT
   // Edge-triggered: only fire once per press
-  padInput.pressed.beam   = press(2); // X
-  padInput.pressed.roar   = press(1); // B
-  padInput.pressed.charge = press(3); // Y
-  padInput.pressed.stomp  = press(5); // RB
-  padInput.pressed.ult    = press(7) || ((pad.buttons[7]?.value || 0) > 0.6 && !padInput.prevDown[7]); // RT
-  padInput.pressed.pause  = press(9) || press(8); // Start / Back
+  padInput.pressed.beam   = !_padReserved.has(2) && press(2); // X
+  padInput.pressed.roar   = !_padReserved.has(1) && press(1); // B
+  padInput.pressed.charge = !_padReserved.has(3) && press(3); // Y
+  padInput.pressed.stomp  = !_padReserved.has(5) && press(5); // RB
+  padInput.pressed.ult    = !_padReserved.has(7) && (press(7) || ((pad.buttons[7]?.value || 0) > 0.6 && !padInput.prevDown[7])); // RT
+  padInput.pressed.grab = press(12); // D-pad up
+  padInput.pressed.kick = press(13); // D-pad down
+  padInput.pressed.pause  = press(9) || (!_padReserved.has(8) && press(8)); // Start / Back
 
+  padInput.connected = true;
+  padInput.lt = pad.buttons[6]?.value || 0;
+  padInput.rt = pad.buttons[7]?.value || 0;
+  for (let i = 0; i < 4; i++) padInput.axes[i] = dz(pad.axes[i] || 0);
   // Cache button-down state for edge-detection next frame
-  for (let i = 0; i < pad.buttons.length; i++) padInput.prevDown[i] = isDown(i);
+  for (let i = 0; i < pad.buttons.length; i++) {
+    const d = isDown(i);
+    padInput.hit[i] = d && !padInput.prevDown[i];
+    padInput.down[i] = d;
+    padInput.prevDown[i] = d;
+  }
   return true;
 }
 
@@ -1349,35 +1779,65 @@ function _setFocus(items, idx) {
     items[i].classList.toggle('pad-focus', i === idx);
   }
 }
-// Title menu rows, top to bottom: level cards, monster cards, START.
+// Title menu rows for the step on screen (see _setMenuStep), top to bottom.
+// Mode select: the four mode cards, then the extras (trailer, gallery).
+// Fighter select: rows of fighters, the cities this mode offers, its option list
+// (VS rival / soldier role) and START. The attract step has none.
 function _menuRows() {
-  return [
-    Array.from(document.querySelectorAll('#levelCards .level-card')),
-    Array.from(document.querySelectorAll('#monsterCards .monster-card')),
+  const step = document.getElementById('menu').dataset.step;
+  const shown = (el) => el.getClientRects().length > 0;
+  const rows = step === 'mode' ? [
+    Array.from(document.querySelectorAll('#modeCards .mode-card')).filter(shown),
+    Array.from(document.querySelectorAll('.tour-entry button, .menu-extras button')).filter(shown),
+  ] : step === 'fighter' ? [
+    ..._rosterRows(),
+    Array.from(document.querySelectorAll('#levelCards .level-card')).filter(shown),
+    Array.from(document.querySelectorAll('#menu .deployment-options select, #online-fighter-btn')).filter(shown),
     [document.getElementById('startBtn')],
-  ].filter((r) => r.length && r[0]);
+  ] : [];
+  if (step !== 'title') rows.push([document.querySelector('#menu [data-open-profiles]')]);
+  return rows.filter((r) => r.length && r[0]);
 }
 function _menuTargets() {
   if (_upgradeVisible()) return Array.from(document.querySelectorAll('#upgrade-cards .ucard'));
   if (_menuVisible()) return _menuRows().flat();
-  return [];
+  return _sheetTargets();
 }
-/** Jump the menu focus one row down (+1) or up (-1): first item of that row,
- *  or the selected card if the row has one. */
-function navigateMenuRow(dir) {
+/** The buttons of the sheet on screen over a run: the pause menu, or the result screen (any: every
+ *  button in both, for clearing the cursor). Top to bottom; the keys and the pad step through them. */
+function _sheetTargets(any = false) {
+  const shown = (el) => el.getClientRects().length > 0 && !el.disabled;
+  const go = document.getElementById('gameover');
+  const out = [];
+  if (any || (state.gameOver && !go.classList.contains('hidden'))) out.push(...[...go.querySelectorAll('button')].filter((b) => any || shown(b)));
+  if (any || (_pauseMenuShown && !state.gameOver)) out.push(...[...document.querySelectorAll('#pause-menu .sheet > button, #quality-picker-pause a')].filter((b) => any || shown(b)));
+  return out;
+}
+let _sheetWasUp = false;
+/** Title menu cursor: dx steps along the focused row (or through an option
+ *  list), dy jumps rows, landing on the row's selected card when it has one.
+ *  With nothing focused yet, the first press shows the cursor where it starts. */
+function _menuNav(dx, dy) {
   const rows = _menuRows();
-  const flat = rows.flat();
-  let r = 0;
-  for (let acc = 0; r < rows.length; r++) {
-    if (_menuPad.focused < acc + rows[r].length) break;
-    acc += rows[r].length;
+  if (!rows.length) return;
+  const cur = rows.flat()[_menuPad.focused];
+  let r = cur ? rows.findIndex((row) => row.includes(cur)) : -1;
+  if (r < 0) { _menuFocus(_menuDefaultFocus(rows)); return; }
+  let c = rows[r].indexOf(cur);
+  if (dx && cur.tagName === 'SELECT') {
+    const n = cur.options.length;
+    cur.selectedIndex = (cur.selectedIndex + dx + n) % n;
+    cur.dispatchEvent(new Event('change'));
+    audio.ui?.('move');
+    return;
   }
-  if (_menuPad.focused < 0) r = dir > 0 ? -1 : rows.length;
-  const nr = Math.max(0, Math.min(rows.length - 1, r + dir));
-  const row = rows[nr];
-  const sel = row.find((el) => el.classList.contains('selected'));
-  _menuPad.focused = flat.indexOf(sel || row[0]);
-  _setFocus(flat, _menuPad.focused);
+  if (dx) c = Math.max(0, Math.min(rows[r].length - 1, c + dx));
+  if (dy) {
+    r = Math.max(0, Math.min(rows.length - 1, r + dy));
+    const sel = rows[r].findIndex((el) => el.classList.contains('selected'));
+    c = sel >= 0 ? sel : Math.min(c, rows[r].length - 1);
+  }
+  _menuFocus(rows[r][c]);
 }
 function navigateMenu(dir) {
   const items = _menuTargets();
@@ -1397,10 +1857,18 @@ function confirmMenu() {
   // The startBtn is disabled until a monster is picked; calling click()
   // on a disabled button does nothing, which is the right behaviour.
   if (target.disabled) return;
+  if (target.tagName === 'SELECT') { _menuNav(1, 0); return; } // A / Enter on a list steps through it
   target.click();
+  // Fighter picked from the keys / pad: the cursor goes on to GO
+  if (target.classList.contains('monster-card') && _menuVisible()) _menuFocus(document.getElementById('startBtn'));
 }
 function pollMenuGamepad(dt) {
-  if (!_menuVisible() && !_upgradeVisible()) return;
+  if (_startingGame) return;
+  if (trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen || document.getElementById('online-lobby')?.open) return;
+  const sheet = !_menuVisible() && !_upgradeVisible() && _sheetTargets().length > 0;
+  if (!sheet) _sheetWasUp = false;
+  if (!_menuVisible() && !_upgradeVisible() && !sheet) return;
+  if (window.__boot && !window.__boot.done && !_upgradeVisible()) return; // (not under the boot screen)
   if (!navigator.getGamepads) return;
   const pads = navigator.getGamepads();
   let pad = null;
@@ -1412,45 +1880,102 @@ function pollMenuGamepad(dt) {
   }
   _menuPad.cool = Math.max(0, _menuPad.cool - dt);
   const ax = pad.axes[0] || 0;
+  if (galleryDialog.open) {
+    const pressed = index => pad.buttons[index]?.pressed && !_menuPad.prevDown[index];
+    if (pressed(1)) galleryDialog.close();
+    if (pressed(14)) galleryDialog.querySelector('[data-gallery-step="-1"]').click();
+    if (pressed(15)) galleryDialog.querySelector('[data-gallery-step="1"]').click();
+    for (const index of [0, 1, 9, 12, 13, 14, 15]) _menuPad.prevDown[index] = !!pad.buttons[index]?.pressed;
+    return;
+  }
   const dpadL = !!(pad.buttons[14] && pad.buttons[14].pressed);
   const dpadR = !!(pad.buttons[15] && pad.buttons[15].pressed);
   const dpadU = !!(pad.buttons[12] && pad.buttons[12].pressed);
   const dpadD = !!(pad.buttons[13] && pad.buttons[13].pressed);
   const aPressed = !!(pad.buttons[0] && pad.buttons[0].pressed) && !_menuPad.prevDown[0];
+  const bPressed = !!(pad.buttons[1] && pad.buttons[1].pressed) && !_menuPad.prevDown[1];
   const startPressed = !!(pad.buttons[9] && pad.buttons[9].pressed) && !_menuPad.prevDown[9];
+  const titleMenu = _menuVisible() && !_upgradeVisible();
+  const step = titleMenu ? _menuStepNow() : '';
+  if (titleMenu && (aPressed || bPressed || startPressed || dpadL || dpadR || dpadU || dpadD)) _menuInputFrom('pad');
 
   // Horizontal nav (left-stick + D-pad). Cooldown so a held direction
   // doesn't sprint through items.
   const wantLeft  = (ax < -0.55 || dpadL);
   const wantRight = (ax > 0.55 || dpadR);
-  if (_menuPad.cool === 0) {
-    if (wantLeft)  { navigateMenu(-1); _menuPad.cool = 0.20; }
-    else if (wantRight) { navigateMenu(+1); _menuPad.cool = 0.20; }
-  }
-  // On the title menu only, vertical jump between rows (levels, monsters, start)
-  if (_menuVisible() && !_upgradeVisible()) {
+  if (step === 'title') {
+    // Attract screen: any face button or Start moves on to the mode select
+    if (aPressed || bPressed || startPressed) _menuAdvance();
+  } else if (titleMenu) {
     const ay = pad.axes[1] || 0;
-    if (_menuPad.cool === 0 && (dpadD || ay > 0.6)) {
-      navigateMenuRow(+1); _menuPad.cool = 0.20;
-    } else if (_menuPad.cool === 0 && (dpadU || ay < -0.6)) {
-      navigateMenuRow(-1); _menuPad.cool = 0.20;
+    if (_menuPad.cool === 0) {
+      const dx = wantLeft ? -1 : wantRight ? 1 : 0;
+      const dy = (dpadD || ay > 0.6) ? 1 : (dpadU || ay < -0.6) ? -1 : 0;
+      if (dx || dy) { _menuNav(dx, dx ? 0 : dy); _menuPad.cool = 0.20; }
     }
-  }
-  if (aPressed) confirmMenu();
-  if (startPressed) {
-    // Start button shortcut: if a monster is picked, jump straight in.
-    const start = document.getElementById('startBtn');
-    if (start && !start.disabled) start.click();
+    if (bPressed) _menuBack();
+    else if (aPressed) confirmMenu();
+    else if (startPressed) {
+      // Start: on the mode select, takes the focused mode; on the fighter
+      // select, jumps straight in once a monster is picked.
+      if (step === 'mode') confirmMenu();
+      else { const start = document.getElementById('startBtn'); if (start && !start.disabled) start.click(); }
+    }
+  } else if (sheet) {
+    // Pause / result sheet: up and down (or left and right) through its buttons, A presses. A button
+    // still held from play when the sheet comes up (the punch that ended the fight) is not a press.
+    if (!_sheetWasUp) {
+      _sheetWasUp = true;
+      _menuPad.cool = 0.5;
+      for (const i of [0, 1, 9, 12, 13, 14, 15]) _menuPad.prevDown[i] = !!(pad.buttons[i] && pad.buttons[i].pressed);
+      return;
+    }
+    const ay = pad.axes[1] || 0;
+    if (_menuPad.cool === 0) {
+      const d = (wantLeft || dpadU || ay < -0.6) ? -1 : (wantRight || dpadD || ay > 0.6) ? 1 : 0;
+      if (d) { navigateMenu(d); _menuPad.cool = 0.2; audio.ui?.('move'); }
+    }
+    if (aPressed) confirmMenu();
+  } else {
+    if (_menuPad.cool === 0) {
+      if (wantLeft)  { navigateMenu(-1); _menuPad.cool = 0.20; }
+      else if (wantRight) { navigateMenu(+1); _menuPad.cool = 0.20; }
+    }
+    if (aPressed) confirmMenu();
   }
   // Cache button state for next frame's edge detection
-  for (const i of [0, 9, 12, 13, 14, 15]) {
+  for (const i of [0, 1, 9, 12, 13, 14, 15]) {
     _menuPad.prevDown[i] = !!(pad.buttons[i] && pad.buttons[i].pressed);
   }
 }
 
 // Keyboard fallback: arrow keys + Enter while the menu / upgrade modal are open.
 window.addEventListener('keydown', (e) => {
-  if (!_menuVisible() && !_upgradeVisible()) return;
+  // Pause / result sheet: arrows step through its buttons, Enter / Space presses (Esc stays the pause key)
+  if (_startingGame || document.getElementById('online-lobby')?.open) return;
+  if (!galleryDialog.open && !_menuVisible() && !_upgradeVisible() && _sheetTargets().length) {
+    const d = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
+    if (d) { e.preventDefault(); navigateMenu(d); audio.ui?.('move'); return; }
+    if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); confirmMenu(); return; }
+  }
+  if (galleryDialog.open || (!_menuVisible() && !_upgradeVisible())) return;
+  if (e.target?.closest?.('.menu-extras, .tour-entry, [data-open-profiles]') && (e.key === 'Enter' || e.key === ' ')) return;
+  if (_menuVisible() && !_upgradeVisible()) {
+    // Title menu: steps (attract -> mode -> fighter), rows, Esc / Backspace back
+    if (e.ctrlKey || e.metaKey || e.altKey || /^F\d/.test(e.key) || e.key === 'Tab') return;
+    if (e.target?.tagName === 'SELECT' && e.key !== 'Escape') return; // an open native list keeps its keys
+    _menuInputFrom('key');
+    const step = _menuStepNow();
+    if (step === 'title') {
+      if (e.key !== 'Escape' && !e.repeat) { e.preventDefault(); _menuAdvance(); }
+      return;
+    }
+    const nav = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (nav) { e.preventDefault(); _menuNav(nav[0], nav[1]); }
+    else if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); _menuBack(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); confirmMenu(); }
+    return;
+  }
   if (e.key === 'ArrowLeft')  { e.preventDefault(); navigateMenu(-1); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); navigateMenu(+1); }
   else if (e.key === 'ArrowDown' && _menuVisible() && !_upgradeVisible()) {
@@ -1492,6 +2017,23 @@ function resetJoystick() {
   setKnob(0, 0);
   if (joystickEl) { joystickEl.style.transform = ''; joystickEl.classList.remove('active'); }
 }
+
+// Reset held controls at focus/menu/match boundaries; a lost key-up must not
+// carry a held attack, joystick or keyboard direction into the next match.
+function clearRunInput() {
+  state.mouseDown = state.aimDown = false;
+  for (const code of Object.keys(keys)) keys[code] = false;
+  for (const code of Object.keys(_keyHit)) delete _keyHit[code];
+  for (const code of Object.keys(_keyUp)) delete _keyUp[code];
+  _edgeCodes.length = 0;
+  resetJoystick();
+  touchInput.attackHeld = touchInput.sprint = false;
+  touchInput.lookId = null;
+  _in.moveX = _in.moveZ = _in.wheel = 0; _in.attack = _in.sprint = false;
+  onlineSession?.releaseInput();
+}
+window.addEventListener('blur', clearRunInput);
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearRunInput(); });
 
 // Floating joystick: a touch anywhere in the lower-left zone moves the base
 // under the thumb (kept fully on screen); it returns to its rest spot on release.
@@ -1547,9 +2089,10 @@ if (joystickEl && joyZone) {
 
 if (attackBtn) {
   attackBtn.addEventListener('touchstart', (e) => {
-    e.preventDefault(); touchInput.attackHeld = true;
+    e.preventDefault(); touchInput.attackHeld = true; _setKey('TouchAttack', true);
+    if (wrestling && !state.gameOver && !state.paused) wrestleInput.punch = true;
   }, { passive: false });
-  const endAtk = (e) => { e.preventDefault(); touchInput.attackHeld = false; };
+  const endAtk = (e) => { e.preventDefault(); touchInput.attackHeld = false; _setKey('TouchAttack', false); };
   attackBtn.addEventListener('touchend', endAtk);
   attackBtn.addEventListener('touchcancel', endAtk);
 }
@@ -1571,6 +2114,7 @@ document.getElementById('resume-btn')?.addEventListener('click', () => {
   togglePause(false);
   if (!touchUI && state.kaiju) _requestPointerLock();
 });
+document.getElementById('goRetryBtn')?.addEventListener('click', _playAgain);
 document.getElementById('quit-btn')?.addEventListener('click', () => {
   if (!state.kaiju || state.gameOver) return;
   state.paused = false;
@@ -1580,9 +2124,11 @@ document.getElementById('quit-btn')?.addEventListener('click', () => {
 });
 
 // Camera drag: any touch outside the controls (and the joystick zone) looks
+const _touchControls = []; // extra control elements a mode registered (ctx.input.registerTouchControl)
 function isOnControl(target) {
   if (!target || !target.closest) return false;
-  return !!target.closest('#joy-zone, #attack-btn, #sprint-btn, #pause-btn, #powers, #menu, #gameover, #pause-menu, #upgrade-modal');
+  for (let i = 0; i < _touchControls.length; i++) if (_touchControls[i].contains(target)) return true;
+  return !!target.closest('#joy-zone, #attack-btn, #sprint-btn, #pause-btn, #vs-moves, #lone-hud button, #powers, #menu, #gameover, #pause-menu, #upgrade-modal, #trophy-room, #championship-tour, #havoc-challenges, #player-profiles, #local-controls');
 }
 window.addEventListener('touchstart', (e) => {
   if (!touchUI || state.gameOver || !state.kaiju) return;
@@ -1603,9 +2149,10 @@ window.addEventListener('touchmove', (e) => {
     const dy = t.clientY - touchInput.lookLastY;
     touchInput.lookLastX = t.clientX;
     touchInput.lookLastY = t.clientY;
-    state.yaw -= dx * 0.005;
+    if (!_pctl.look) continue;
+    if (_pctl.faceYaw === null) state.yaw -= dx * 0.005;
     state.pitch -= dy * 0.004;
-    state.pitch = THREE.MathUtils.clamp(state.pitch, -0.6, 0.4);
+    state.pitch = THREE.MathUtils.clamp(state.pitch, lone ? -1.35 : -0.6, lone ? 1.35 : 0.4);
   }
 }, { passive: true });
 const endLook = (e) => {
@@ -1617,6 +2164,7 @@ window.addEventListener('touchend', endLook);
 window.addEventListener('touchcancel', endLook);
 
 // ------------------------- Level select UI -------------------------
+let _showLevel = () => {}; // highlights a level card (set by the block below)
 // Two cards above the monsters. Picking one only records the choice; the
 // city is swapped when the run starts (_startGameInner -> _switchLevel),
 // behind the loading screen.
@@ -1633,12 +2181,18 @@ window.addEventListener('touchcancel', endLook);
       const card = document.createElement('div');
       card.className = 'level-card';
       card.dataset.level = lv;
-      card.innerHTML = `<b><span class="jp">${L.jp}</span>${L.name}</b><span>${L.tag}</span>`;
-      card.addEventListener('click', () => { _setLevel(lv); showLevel(lv); });
+      card.innerHTML = `<b><span class="jp">${L.jp}</span><span class="nm">${L.name}</span><span class="sn">${L.short || L.name}</span></b><span>${L.tag}</span>`;
+      card.title = L.name;
+      card.addEventListener('click', () => {
+        // The Title Match needs an arena: another city goes back to Kaiju Havoc
+        if (modePicker.value === 'title' && !L.arena) modePicker.value = 'havoc';
+        _setLevel(lv); showLevel(lv);
+      });
       levelDiv.appendChild(card);
     }
   }
   showLevel(selectedLevel);
+  _showLevel = showLevel;
 }
 
 // Slot icons: 32x32 filled glyphs, drawn for a distinct silhouette at
@@ -1673,17 +2227,136 @@ const POWER_ICONS = {
     + '<circle class="d" cx="16" cy="16" r="2.6"/>',
 };
 
+let lone = null;
+let duel = null;
+let wrestling = null;
+const wrestleInput = { grab: false, kick: false, punch: false };
+const grapplePrompt = document.getElementById('grapple-prompt');
+const grappleControls = document.getElementById('vs-moves');
+const grappleButton = document.getElementById('vs-grab');
+for (const [id, key] of [['vs-grab', 'grab'], ['vs-kick', 'kick']]) {
+  document.getElementById(id).addEventListener('pointerdown', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (wrestling && !state.gameOver && !state.paused) wrestleInput[key] = true;
+  });
+}
+const modePicker = document.getElementById('game-mode');
+const playersPicker = document.getElementById('match-players');
+const devicesPicker = document.getElementById('local-devices');
+const rivalPicker = document.getElementById('vs-rival');
+for (const [key, monster] of Object.entries(MONSTERS)) rivalPicker.add(new Option(monster.name, key));
+const vsWarning = document.getElementById('vs-warning');
+const bossName = document.getElementById('boss-name');
+const militaryBossName = bossName.textContent;
+
+function rivalKey(playerKey) {
+  return rivalPicker.value || Object.keys(MONSTERS).find(key => key !== playerKey);
+}
+
+/** A stage's name for a narrow label: the full name and the short one, CSS shows the one that fits (.lv-nm / .lv-sn). */
+const _lvName = (lv) => `<span class="lv-nm">${LEVELS[lv].name}</span><span class="lv-sn">${LEVELS[lv].short || LEVELS[lv].name}</span>`;
+function _syncDeployment() {
+  const active = modePicker.value === 'lone';
+  const vs = modePicker.value === 'vs';
+  const title = modePicker.value === 'title';
+  const local = (vs || title) && playersPicker.value === 'local';
+  document.getElementById('menu').classList.toggle('local-setup', local);
+  document.getElementById('match-players-label').hidden = !(vs || title);
+  document.getElementById('local-devices-label').hidden = !local;
+  document.getElementById('local-menu-help').hidden = !local;
+  document.querySelector('#vs-rival-label > span').textContent = local ? 'PLAYER 2 · 相手' : 'AI RIVAL · 相手';
+  // The Title Match is staged in Chicago's arena: picking it moves the menu there
+  if (title && !LEVELS[selectedLevel].arena) {
+    const lv = Object.keys(LEVELS).find((k) => LEVELS[k].arena);
+    _setLevel(lv); _showLevel(lv);
+    return; // _setLevel synced again
+  }
+  document.getElementById('vs-rival-label').hidden = !(vs || local);
+  document.getElementById('vs-menu-help').hidden = !vs;
+  document.getElementById('title-menu-help').hidden = !title;
+  if (title) document.getElementById('title-menu-help').textContent = `Best of three falls in a ring raised in the middle of ${LEVELS[selectedLevel].name === 'WASHINGTON DC' ? 'Washington DC' : LEVELS[selectedLevel].name.replace(/\B\w+/g, (w) => w.toLowerCase())}. Strike, grapple, whip your rival through the streets and pin for the three-count.`;
+  document.getElementById('lone-role-label').hidden = !active;
+  document.getElementById('lone-menu-help').hidden = !active;
+  document.getElementById('startBtn').textContent = active ? 'DEPLOY · LONE SOLDIER' : vs ? 'FIGHT · VS' : title ? 'RING THE BELL · TITLE MATCH' : 'UNLEASH HAVOC';
+  document.getElementById('menu').classList.toggle('soldier-deployment',active);
+  document.querySelector('#menu .starring').textContent=active?'CHOOSE YOUR OPPONENT':vs||title?'CHOOSE YOUR FIGHTER':'CHOOSE YOUR KAIJU';
+  document.querySelector('#rotate-hint .rh-sub').textContent=active?'Move with your left thumb · Look and fire with your right':'Kaiju Havoc plays sideways: one thumb moves, the other smashes';
+  const hints={infantry:'SPACE / A JUMP · RMB / LT AIM · R / X RELOAD',tank:'MOUSE AIM · LMB / RT CANNON · SHIFT MOVE FASTER',helicopter:'E / SPACE ASCEND · Q / C DESCEND · LMB / RT FIRE'};
+  document.querySelector('#menu .menu-hint').innerHTML=active
+    ? `WASD MOVE · MOUSE LOOK · LMB / RT FIRE<br>${hints[document.getElementById('lone-role').value]}`
+    : 'WASD MOVE · MOUSE LOOK · LMB ATTACK<br>1-3 POWERS · SPACE STOMP · ESC PAUSE';
+  const monster=MONSTERS[state.monsterKey],role=document.getElementById('lone-role').selectedOptions[0]?.textContent.split(' · ')[0];
+  if (local) {
+    document.getElementById('startBtn').textContent = title ? 'FIGHT · LOCAL WRESTLING' : 'FIGHT · LOCAL BRAWL';
+    document.querySelector('#menu .menu-hint').innerHTML = 'P1: WASD · V STRIKE · F HEAVY · E GRAB · C BLOCK<br>P2: ARROWS · J STRIKE · K HEAVY · L GRAB · O BLOCK<br>CONTROLLERS: STICK MOVE · A STRIKE · B GRAB · LT BLOCK · START PAUSE';
+    if (vs) document.getElementById('vs-menu-help').textContent = 'Local brawl: one fall decides it. Fight in the city ring, grapple and pin, or knock your opponent out.';
+  } else document.getElementById('vs-menu-help').textContent = 'Two Kaiju Enter, One Kaiju Leaves. Punch, grapple, and throw your rival through the city.';
+  const matchup = (vs || local) && monster ? `${monster.name} vs ${MONSTERS[rivalKey(state.monsterKey)].name}` : null;
+  document.getElementById('deployment-selection').innerHTML=monster
+    ? `${matchup || `${active?`${role} vs `:''}${monster.name}`} · ${_lvName(selectedLevel)}${title ? ' · TITLE MATCH' : ''}`
+    : active?'CHOOSE YOUR OPPONENT':'CHOOSE YOUR KAIJU';
+  _menuSyncMode();
+}
+if (/[?&]mode=wrestling\b/.test(location.search)) modePicker.value = 'title';
+modePicker.addEventListener('change',_syncDeployment);
+playersPicker.addEventListener('change', _syncDeployment);
+devicesPicker.addEventListener('change', _syncDeployment);
+rivalPicker.addEventListener('change', _syncDeployment);
+document.getElementById('lone-role').addEventListener('change',_syncDeployment);
+_syncDeployment();
+function updateLoneSoldier(dt) {
+  readGamepad();
+  if(padInput.pressed.pause){togglePause();return;}
+  lone.update(dt, {
+    x: (+!!keys.KeyD)-(+!!keys.KeyA)+touchInput.moveX+padInput.moveX,
+    z: (+!!keys.KeyW)-(+!!keys.KeyS)+touchInput.moveZ+padInput.moveZ,
+    vertical: (+!!(keys.KeyE || keys.Space || lone.touchAscend))-(+!!(keys.KeyQ || keys.KeyC || lone.touchDescend)),
+    jump: keys.Space || padInput.attack || lone.touchJump || lone.jumpRequested,
+    sprint: keys.ShiftLeft || padInput.soldierSprint || touchInput.sprint,
+    fire: state.mouseDown || touchInput.attackHeld || padInput.soldierFire,
+    aim: state.aimDown || padInput.soldierAim || lone.touchAim,
+    reload: keys.KeyR || padInput.pressed.beam || lone.touchReload,
+    lookX: padInput.lookX, lookY: padInput.lookY,
+  });
+  lone.touchReload=false;
+  lone.jumpRequested=false;
+  followSoldierShadow(sun,soldierShadowAnchor,lone.pos,_sunOffset);
+  world._fxSpawned = world._dbSpawned = 0;
+  vfx.tickParticles(dt); updateAtomicBlasts(dt); updateKaijuPowers(dt);
+  for (let i=world.effects.length-1;i>=0;i--) { const e=world.effects[i];e.tick(dt);if(e.dead)world.effects.splice(i,1); }
+  while(world.effects.length>MAX_EFFECTS) finishEffect(world.effects.shift());
+  for(let i=world.debris.length-1;i>=0;i--) {
+    const d=world.debris[i];d.userData.life-=dt;
+    if(d.userData.life<=0){d.removeFromParent();_disposeDebris(d);world.debris.splice(i,1);continue;}
+    d.userData.vel.y-=25*dt;d.position.addScaledVector(d.userData.vel,dt);
+    if(d.position.y<.2){d.position.y=.2;d.userData.vel.multiplyScalar(.2);}
+  }
+  while(world.debris.length>MAX_DEBRIS){const d=world.debris.shift();d.removeFromParent();_disposeDebris(d);}
+  flushBodiesIM(world.bodiesIM);
+  for(const a of world.cityAnimators || [])a.update(dt,world.time);
+}
+
 // ------------------------- Monster select UI -------------------------
 // Build cards immediately with the emoji visible, THEN swap in rendered 3D
 // portraits async so the title screen never appears blank if the preview
 // renderer is slow (e.g. iPhone) or fails.
+window.__boot?.set('city', 1); // (the boot screen's first part: the top-level build above is done)
 const cardsDiv = document.getElementById('monsterCards');
 const _cardEls = {};
+function _rosterRows() {
+  const columns = Number(getComputedStyle(cardsDiv).getPropertyValue('--roster-columns')) || 3;
+  const cards = Array.from(cardsDiv.children);
+  const rows = [];
+  for (let i = 0; i < cards.length; i += columns) rows.push(cards.slice(i, i + columns));
+  return rows;
+}
 for (const key of Object.keys(MONSTERS)) {
   const m = MONSTERS[key];
   const card = document.createElement('div');
   card.className = 'monster-card';
   card.dataset.key = key;
+  if (m.previewVideo) card.dataset.previewVideo = m.previewVideo;
   card.innerHTML = `
     <div class="preview" style="background:${m.bg}"><span class="preview-emoji">${m.emoji}</span></div>
     <h3>${m.name}</h3>
@@ -1698,11 +2371,36 @@ for (const key of Object.keys(MONSTERS)) {
     card.classList.add('selected');
     state.monsterKey = key;
     document.getElementById('startBtn').disabled = false;
+    _syncDeployment();
   });
   cardsDiv.appendChild(card);
   _cardEls[key] = card;
 }
 console.info('[KAIJU HAVOC] menu cards built:', cardsDiv.children.length, 'isMobile:', isMobile);
+// The last run's choices come back (mode, fighter, VS rival, soldier role; the stage has its own key,
+// LEVEL_KEY), and a fighter is always picked, so GO works the moment the fighter step opens: the one
+// played last, else the first in the roster (the one the showcase opens on)
+const MENU_PICK_KEY = 'kaijuMenuPick';
+function _saveMenuPick() {
+  try {
+    playerStorage.setItem(MENU_PICK_KEY, JSON.stringify({ mode: modePicker.value, monster: state.monsterKey,
+      rival: rivalPicker.value, players: playersPicker.value, devices: devicesPicker.value, role: document.getElementById('lone-role').value }));
+  } catch (e) { /* not persisted */ }
+}
+{
+  let saved = null;
+  try { saved = JSON.parse(playerStorage.getItem(MENU_PICK_KEY) || 'null'); } catch (e) { /* none */ }
+  const has = (sel, v) => v != null && [...sel.options].some((o) => o.value === v);
+  if (saved && !/[?&]mode=/.test(location.search) && has(modePicker, saved.mode)) modePicker.value = saved.mode;
+  if (saved && has(playersPicker, saved.players)) playersPicker.value = saved.players;
+  if (saved && has(devicesPicker, saved.devices)) devicesPicker.value = saved.devices;
+  if (saved && has(rivalPicker, saved.rival)) rivalPicker.value = saved.rival;
+  const role = document.getElementById('lone-role');
+  if (saved && has(role, saved.role)) role.value = saved.role;
+  const key = saved && MONSTERS[saved.monster] ? saved.monster : Object.keys(MONSTERS)[0];
+  _cardEls[key]?.click();
+  _syncDeployment();
+}
 window.__dbg && window.__dbg('DBG · cards built: ' + cardsDiv.children.length + ' · isMobile=' + isMobile, '#9f9');
 // Portrait priority chain:
 //   1. Static image at assets/<key>.{png,jpg,jpeg,webp}  (artist-supplied; wins)
@@ -1718,42 +2416,41 @@ function _setCardImage(key, url) {
   prev.style.background = `url(${url}) center/contain no-repeat, ${m.bg}`;
   const emo = prev.querySelector('.preview-emoji');
   if (emo) emo.style.display = 'none';
+  if (key === _shownFighter) _showFighter(key, true);
 }
 function _tryStaticImage(key) {
   return new Promise((resolve) => {
-    const exts = ['png', 'jpg', 'jpeg', 'webp'];
-    let i = 0;
-    const tryNext = () => {
-      if (i >= exts.length) return resolve(false);
-      const url = `assets/${key}.${exts[i++]}`;
-      const img = new Image();
-      img.onload = () => { _setCardImage(key, url); _staticCovered.add(key); resolve(true); };
-      img.onerror = tryNext;
-      img.src = url;
-    };
-    tryNext();
+    // One file per monster, one format (rendered by tools/portraits.html): a
+    // single request, no probing of other extensions (each miss was a 404)
+    const url = `assets/${MONSTERS[key].portrait}`;
+    const img = new Image();
+    img.src = url;
+    // decoded before it is shown (the boot screen waits on _portraitsReady)
+    img.decode().then(() => { _staticCovered.add(key); _setCardImage(key, url); resolve(true); }, () => resolve(false));
   });
 }
 const _renderPreviewsLazy = () => {
   try {
-    const previews = renderMonsterPreviews(isMobile ? 160 : 220);
+    const missing = Object.keys(MONSTERS).filter(key => !_staticCovered.has(key));
+    if (!missing.length) return;
+    const previews = renderMonsterPreviews(isMobile ? 160 : 220, missing);
     for (const key of Object.keys(previews)) {
       if (_staticCovered.has(key)) continue; // artist asset already loaded
       if (previews[key]) _setCardImage(key, previews[key]);
     }
   } catch (e) { console.warn('preview render failed; keeping emoji fallback', e); }
 };
-// Kick off both. Static images are probed in parallel; 3D fallback runs once
-// the menu has painted (idleCallback / setTimeout). Whichever finishes first
-// wins per monster, with static taking precedence if both complete.
-Promise.all(Object.keys(MONSTERS).map(_tryStaticImage)).then((results) => {
+// Static images are probed in parallel; the 3D fallback renders right after,
+// only for a monster whose image failed (every monster ships one, so normally
+// never). Both happen under the boot screen: "Boot prewarm" waits on this.
+const _portraitsReady = Promise.all(Object.keys(MONSTERS).map(_tryStaticImage)).then((results) => {
   // If every monster got a static image, skip the 3D render entirely.
   if (results.every(Boolean)) return;
-  if (typeof requestIdleCallback === 'function') requestIdleCallback(_renderPreviewsLazy, { timeout: 500 });
-  else setTimeout(_renderPreviewsLazy, 50);
+  _renderPreviewsLazy();
 });
 document.getElementById('startBtn').addEventListener('click', () => {
   if (!state.monsterKey) return;
+  _saveMenuPick();
   audio.init();
   audio.resume();
   startGame(state.monsterKey);
@@ -1766,8 +2463,305 @@ document.getElementById('startBtn').addEventListener('click', () => {
   if (el) el.textContent = hs > 0 ? `BEST · ${hs.toLocaleString()}` : 'NEW CITY · NO RECORDS YET';
 }
 
+// ------------------------- Title screen flow -------------------------
+// #menu[data-step]: 'title' (attract: logo, PRESS ANY BUTTON) -> 'mode' (four
+// mode cards; picking one sets #game-mode, which stays the source of truth)
+// -> 'fighter' (roster + showcase, stage, mode options, GO). Esc / B / BACK
+// steps back. QA scripts and the capture tool still drive the hidden
+// controls directly (.monster-card / #startBtn clicks, #game-mode change),
+// which works on any step. _menuSyncMode and _menuStepNow run from
+// _syncDeployment at load, so they only touch the DOM.
+function _modeName(id) {
+  return { havoc: 'KAIJU HAVOC', title: 'TITLE MATCH', vs: 'VS DUEL', lone: 'LONE SOLDIER' }[id] || 'KAIJU HAVOC';
+}
+function _menuStepNow() { return document.getElementById('menu').dataset.step; }
+function _menuSyncMode() {
+  const mode = document.getElementById('game-mode').value;
+  document.getElementById('menu').dataset.mode = mode;
+  for (const c of document.querySelectorAll('#modeCards .mode-card')) c.classList.toggle('current', c.dataset.mode === mode);
+  document.getElementById('mn-modechip').innerHTML = `${_modeName(mode)} · ${_lvName(selectedLevel)}`;
+  document.getElementById('fs-role').textContent = mode === 'lone' ? 'YOUR OPPONENT' : 'PLAYER 1';
+}
+const menuEl = document.getElementById('menu');
+let _menuInput = touchUI ? 'touch' : 'mouse'; // what drives the cursor: mouse | touch | key | pad
+function _menuInputFrom(kind) {
+  if (_menuInput === kind) return;
+  _menuInput = kind;
+  _menuLegend();
+}
+/** Button legend in the command bar, for the input in use. */
+function _menuLegend() {
+  const pad = _menuInput === 'pad', step = _menuStepNow();
+  const g = (t, cls = '') => `<span class="g${cls}">${t}</span>`;
+  const back = document.querySelector('#mn-back .g');
+  back.textContent = pad ? 'B' : 'ESC';
+  back.hidden = _menuInput === 'touch';
+  document.getElementById('mn-legend').innerHTML = _menuInput === 'touch'
+    ? `<span>${step === 'mode' ? 'TAP A MODE' : 'TAP TO PICK'}</span>`
+    : `<span>${pad ? g('✥', ' pad') : g('←') + g('→')} SELECT</span><span>${pad ? g('A', ' pad') : g('ENTER')} CONFIRM</span>`
+      + (step === 'fighter' ? `<span>${pad ? g('START') + ' FIGHT' : g('↑') + g('↓') + ' ROWS'}</span>` : '');
+}
+function _menuDefaultFocus(rows) {
+  const items = rows.flat();
+  return items.find((el) => el.matches('.monster-card.selected, .mode-card.current')) || items[0];
+}
+/** Put the keys / pad cursor on `el` (a title-menu item of the step on screen). */
+function _menuFocus(el, quiet = false) {
+  const flat = _menuRows().flat();
+  const i = el ? flat.indexOf(el) : -1;
+  if (i < 0) return;
+  const moved = i !== _menuPad.focused;
+  _menuPad.focused = i;
+  _setFocus(flat, i);
+  const panel = el.closest('.fs-side');
+  if (panel) {
+    const bounds = el.getBoundingClientRect();
+    const viewport = panel.getBoundingClientRect();
+    if (bounds.top < viewport.top) panel.scrollTop -= viewport.top - bounds.top;
+    else if (bounds.bottom > viewport.bottom) panel.scrollTop += bounds.bottom - viewport.bottom;
+  }
+  if (moved && !quiet) audio.ui?.('move');
+  if (el.classList.contains('monster-card')) _showFighter(el.dataset.key);
+}
+function _setMenuStep(step, back = false) {
+  if (menuEl.dataset.step === step) return;
+  menuEl.classList.remove('mn-warm'); // (the boot prewarm ends here at the latest)
+  menuEl.dataset.dir = back ? 'back' : 'fwd';
+  menuEl.dataset.step = step;
+  for (const el of menuEl.querySelectorAll('.pad-focus')) el.classList.remove('pad-focus');
+  _menuPad.focused = -1;
+  const wipe = menuEl.querySelector('.mn-wipe');
+  wipe.classList.remove('go');
+  void wipe.offsetWidth; // restart the sweep
+  wipe.classList.add('go');
+  if (step === 'fighter') _showFighter(state.monsterKey || _shownFighter || Object.keys(MONSTERS)[0], true);
+  if (_menuInput === 'key' || _menuInput === 'pad') _menuFocus(_menuDefaultFocus(_menuRows()), true);
+  _menuLegend();
+}
+function _menuAdvance() {
+  if (_menuStepNow() !== 'title') return;
+  audio.ui?.('press');
+  _setMenuStep('mode');
+}
+function _menuBack() {
+  const step = _menuStepNow();
+  if (step === 'title') return;
+  audio.ui?.('back');
+  _setMenuStep(step === 'fighter' ? 'mode' : 'title', true);
+}
+
+// Fighter showcase: the fighter under the cursor (or picked), big
+const _statMax = { hp: 0, speed: 0, melee: 0 };
+for (const m of Object.values(MONSTERS)) for (const k in _statMax) _statMax[k] = Math.max(_statMax[k], m.stats[k]);
+const _fsShow = document.getElementById('fs-show');
+const _fsStats = document.getElementById('fs-stats');
+_fsStats.innerHTML = ['HEALTH', 'SPEED', 'POWER'].map((label) => `<span>${label}</span><div class="fs-bar"><i></i></div><b></b>`).join('');
+let _shownFighter = null;
+function _showFighter(key, quiet = false) {
+  const m = MONSTERS[key];
+  if (!m) return;
+  // (the portrait can arrive after the first showing: static image, then the 3D fallback)
+  const pic = _fsShow.querySelector('.fs-pic');
+  const url = _staticCovered.has(key) ? `url("assets/${m.portrait}")` : (_cardEls[key]?.querySelector('.preview')?.style.backgroundImage || '');
+  if (url !== pic.style.backgroundImage) pic.style.backgroundImage = url;
+  if (key === _shownFighter) return;
+  _shownFighter = key;
+  _fsShow.dataset.kanji = m.kanji;
+  document.getElementById('fs-name').textContent = m.name;
+  document.getElementById('fs-jp').textContent = m.kanji;
+  document.getElementById('fs-epi').textContent = m.epithet;
+  document.getElementById('fs-description').textContent = m.description;
+  const bars = _fsStats.querySelectorAll('i'), nums = _fsStats.querySelectorAll('b');
+  [['hp', m.stats.hp], ['speed', m.stats.speed], ['melee', m.stats.melee]].forEach(([k, v], i) => {
+    bars[i].style.setProperty('--v', (v / _statMax[k]).toFixed(3));
+    nums[i].textContent = v;
+  });
+  const powers = [['beam', m.beam.name], ['roar', m.roar.name], ['charge', m.charge.name]];
+  if (m.ultimateName) powers.push(['ult', m.ultimateName]);
+  document.getElementById('fs-powers').innerHTML = powers
+    .map(([p, name]) => `<span class="${p}"><svg viewBox="0 0 32 32" aria-hidden="true">${POWER_ICONS[p]}</svg>${name}</span>`).join('');
+  if (quiet) return;
+  _fsShow.classList.remove('swap');
+  void _fsShow.offsetWidth; // restart the slide-in
+  _fsShow.classList.add('swap');
+}
+
+// Mode cards set the MODE list (game.js reads #game-mode), then on to the fighters
+for (const card of document.querySelectorAll('#modeCards .mode-card')) {
+  card.addEventListener('click', () => {
+    if (modePicker.value !== card.dataset.mode) {
+      modePicker.value = card.dataset.mode;
+      modePicker.dispatchEvent(new Event('change'));
+    }
+    audio.ui?.('select');
+    audio.ui?.('step');
+    _setMenuStep('fighter');
+  });
+}
+document.getElementById('local-play-btn').addEventListener('click', () => {
+  playersPicker.value = 'local'; modePicker.value = 'title'; _syncDeployment();
+  _setMenuStep('fighter'); audio.ui?.('step');
+});
+const onlineUI = createOnlineUI({ monsters: MONSTERS, profile: () => playerProfiles.current.name, i18n,
+  async onLoad(client, room) {
+    if (state.kaiju) restartInPlace(true);
+    onlineSession = client;
+    const own = room.seats[client.seat], other = room.seats[1 - client.seat];
+    modePicker.value = room.mode; playersPicker.value = 'solo'; _setLevel(room.city); _syncDeployment();
+    _cardEls[own.fighter].click(); rivalPicker.value = other.fighter;
+    localMatch = null;
+    document.body.classList.add('online-play');
+    audio.init(); audio.resume();
+    if (!await startGame(own.fighter)) { _hideRunHUD(); restartInPlace(); throw Error('Match load failed'); }
+  },
+  onLeave() { if (onlineSession) { _hideRunHUD(); restartInPlace(); } },
+});
+const onlinePauseNote = document.createElement('p'); onlinePauseNote.className = 'on-pause-note'; onlinePauseNote.textContent = 'Online match continues while the menu is open.'; document.getElementById('pause-menu').append(onlinePauseNote);
+onlineUI.client.addEventListener('error', ({detail}) => {
+  if (onlineSession && ['This room is no longer available.', 'The reconnect window has ended.', 'Loading timed out. Create a new room.', 'Match interrupted. No result recorded.', 'Game versions differ. Reload both games.'].includes(detail)) {
+    playerHistory.finish('interrupted');
+    gameOver(false, {keepPose:true, title:'MATCH INTERRUPTED', subtitle:'Match interrupted. No result recorded.', waveLabel:'Falls', waveValue:'—'});
+  }
+});
+onlineUI.client.addEventListener('snapshot', ({detail:s}) => {
+  if (onlineSession?.seat === 0 && s.result && !state.gameOver) {
+    const won=s.result.winner==='player';playerHistory.finish(won?'won':'lost',{seconds:s.match.time,playerFalls:s.match.playerFalls,rivalFalls:s.match.rivalFalls});
+    gameOver(won,{keepPose:true,title:won?'YOU WIN':'OPPONENT WINS',subtitle:'Opponent disconnected. Match ended by forfeit.',waveLabel:'Falls',waveValue:`${s.match.playerFalls} – ${s.match.rivalFalls}`});
+  }
+});
+document.getElementById('online-play-btn').addEventListener('click', () => onlineUI.open(modePicker.value, selectedLevel, state.monsterKey));
+document.getElementById('online-fighter-btn').addEventListener('click', () => onlineUI.open(modePicker.value, selectedLevel, state.monsterKey));
+document.getElementById('mn-back').addEventListener('click', _menuBack);
+menuEl.addEventListener('pointerdown', (e) => _menuInputFrom(e.pointerType === 'touch' ? 'touch' : 'mouse'));
+// Attract screen: a click or tap anywhere (but the quality links) starts
+menuEl.addEventListener('click', (e) => {
+  if (_menuStepNow() === 'title' && !e.target.closest('#quality-picker, [data-open-profiles]')) _menuAdvance();
+});
+// Hover ticks, and the showcase follows the mouse over the roster
+menuEl.addEventListener('pointerover', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const t = e.target.closest('.mode-card, .monster-card, .level-card, .trailer-btn, .mn-back, #startBtn');
+  if (!t || t.contains(e.relatedTarget)) return;
+  if (!t.disabled) audio.ui?.('move');
+  if (t.classList.contains('monster-card')) _showFighter(t.dataset.key);
+});
+cardsDiv.addEventListener('pointerleave', () => { if (state.monsterKey) _showFighter(state.monsterKey); });
+cardsDiv.addEventListener('click', (e) => {
+  const card = e.target.closest('.monster-card');
+  if (!card) return;
+  audio.ui?.('select');
+  _showFighter(card.dataset.key);
+});
+document.getElementById('levelCards').addEventListener('click', (e) => { if (e.target.closest('.level-card')) audio.ui?.('select'); });
+// GO (after the start listener above): sound, and the loading screen shows who and where
+document.getElementById('startBtn').addEventListener('click', () => {
+  const key = state.monsterKey;
+  if (!key) return;
+  audio.ui?.('confirm');
+  const mode = modePicker.value;
+  document.getElementById('loading-art').style.backgroundImage = _staticCovered.has(key) ? `url(assets/${MONSTERS[key].portrait})` : '';
+  document.getElementById('loading-title').textContent = mode === 'lone' ? 'DEPLOYING' : `SUMMONING ${MONSTERS[key].name.toUpperCase()}`;
+  document.getElementById('loading-mode').textContent = `${_modeName(mode)} · ${LEVELS[selectedLevel].name}${mode === 'lone' ? ` · VS ${MONSTERS[key].name.toUpperCase()}` : ''}`;
+});
+
+// Backdrop reel (desktop): plays only while the menu is up; leaving the
+// menu stops it and drops its decoder. Phones keep the still.
+const _reelOk = !isMobile && !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+let _reel = null;
+const _REEL_URL = 'assets/video/menu_loop.mp4';
+const _REEL_V = '?v=3';  // keep in step with intro.js VIDEO_V
+let _reelWait = null; // the boot media wait: a promise, then true
+function _menuReel(on) {
+  if (!_reelOk) return;
+  // The session's intro trailer plays over the menu first: wait for it
+  if (on && document.getElementById('intro-video')) { setTimeout(() => _menuReel(_menuVisible()), 700); return; }
+  // At boot it plays from the blob: URL intro.js fetched whole (window.__bootMedia), never streaming
+  if (on && window.__boot && _reelWait !== true && !window.__bootMedia?.has(_REEL_URL)) {
+    if (!_reelWait) _reelWait = window.__boot.until('media').then(() => { _reelWait = true; _menuReel(_menuVisible() && !menuEl.classList.contains('mn-loading')); });
+    return;
+  }
+  if (on) {
+    if (!_reel) {
+      _reel = document.createElement('video');
+      _reel.muted = true; _reel.loop = true; _reel.playsInline = true; _reel.preload = 'auto';
+      _reel.setAttribute('muted', ''); _reel.setAttribute('playsinline', '');
+      _reel.addEventListener('playing', () => _reel.classList.add('on'));
+      _reel.addEventListener('loadedmetadata', () => { _reel.currentTime = 2.2; }); // open on the first big beam, not the dark fade-in
+      _reel.addEventListener('error', () => { if (_reel.getAttribute('src')) _reel.classList.remove('on'); });
+      menuEl.querySelector('.mn-sun').before(_reel);
+    }
+    if (!_reel.getAttribute('src')) _reel.src = window.__bootMedia?.get(_REEL_URL) || _REEL_URL + _REEL_V;
+    _reel.play().catch(() => {});
+  } else if (_reel) {
+    _reel.pause();
+    _reel.classList.remove('on');
+    _reel.removeAttribute('src');
+    _reel.load();
+  }
+}
+// Back from a run (restartInPlace): straight to the fighter select with the
+// last picks (the run reset state.monsterKey, the card is still marked)
+let _menuWasShown = _menuVisible();
+new MutationObserver(() => {
+  const shown = _menuVisible();
+  if (shown === _menuWasShown) return;
+  _menuWasShown = shown;
+  _menuReel(shown);
+  if (!shown) return;
+  const sel = cardsDiv.querySelector('.monster-card.selected');
+  if (sel && !state.monsterKey) state.monsterKey = sel.dataset.key;
+  document.getElementById('startBtn').disabled = !state.monsterKey;
+  _setMenuStep('fighter', true);
+  _syncDeployment();
+}).observe(menuEl, { attributes: true, attributeFilter: ['class'] });
+_menuReel(_menuWasShown);
+_menuLegend();
+// (perf) Nothing of the menu may run under the loading screen: the reel's
+// decoder and the CSS loops would compete with the START prewarm. The menu
+// goes display:none while it is up and comes back if the load fails.
+const _menuLoadingEl = document.getElementById('loading-screen');
+new MutationObserver(() => {
+  const loading = _menuLoadingEl.classList.contains('visible');
+  if (loading === menuEl.classList.contains('mn-loading')) return;
+  menuEl.classList.toggle('mn-loading', loading);
+  _menuReel(!loading && _menuVisible());
+}).observe(_menuLoadingEl, { attributes: true, attributeFilter: ['class'] });
+// Boot prewarm (see .mn-warm in index.html) behind the boot screen (window.__boot,
+// index.html): the menu is drawn under it with every step showing until the
+// webfonts, the menu's images and videos (intro.js bootFonts / bootMedia) and the
+// portraits are in memory, then until the menu's first raster and the city's
+// first frames behind it have settled (30 frames in a row under 50 ms). Only then
+// is the menu revealed. A step change (a run started under it) ends the warm early.
+_showFighter(Object.keys(MONSTERS)[0], true);
+menuEl.classList.add('mn-warm');
+{
+  const boot = window.__boot;
+  const wait = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(r, ms))]);
+  const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
+  (async () => {
+    // (a face or file that never arrives fails open: the menu still shows, that asset loads on use)
+    await wait(Promise.all([boot?.until('fonts'), boot?.until('media'), _portraitsReady]), 60000);
+    // desktop: the effect set's programs, linked behind the boot screen too (_linkVfxBehindMenu)
+    if (!isMobile) await wait(_vfxMenuDone || Promise.resolve(), 20000);
+    let calm = 0, last = performance.now();
+    const warmStarted = last;
+    // Font/layout cost varies by language and device; a low frame rate must
+    // never leave a translated menu behind the loading screen indefinitely.
+    while (calm < 30 && menuEl.classList.contains('mn-warm') && performance.now() - warmStarted < 6000) {
+      await frame();
+      const now = performance.now();
+      calm = now - last < 50 ? calm + 1 : 0;
+      last = now;
+      boot?.set('warm', calm / 30);
+    }
+    menuEl.classList.remove('mn-warm');
+    await frame(); await frame(); // (the steps back to hidden, under the boot screen)
+    boot?.finish();
+  })();
+}
+if (/[?&]debug\b/.test(location.search)) window.__menuQA = { pad: _menuPad, rows: () => _menuRows().map((r) => r.length), step: (s) => _setMenuStep(s) };
+
 // Resume audio after iOS suspends it on tab background
-document.addEventListener('visibilitychange', () => { if (!document.hidden) audio.resume(); });
 window.addEventListener('touchstart', () => audio.resume(), { passive: true, once: false });
 window.addEventListener('mousedown', () => audio.resume());
 
@@ -1782,13 +2776,16 @@ function _showMobileDataWarning() {
     if (cs.enabled && cs.hits > 0) { resolve(true); return; }
     // Show the download size for this device/tier
     const sizeEl = document.getElementById('data-warn-size');
-    // Measured first-load downloads per tier (GLBs + textures + flipbooks +
-    // one audio format; the trailer video only streams if played). Re-measure
-    // with the headless tier harness when assets change. Chicago swaps Tokyo's
-    // buildings for its own (~35 MB of mobile GLBs, loaded on every tier incl.
-    // LOW); smoke_test fetch totals: MED +8 MB, desktop -50 MB vs Tokyo.
-    const chi = selectedLevel === 'chicago';
-    if (sizeEl) sizeEl.textContent = isMobile ? (GLB_CONTENT ? (chi ? '~60 MB' : '~52 MB') : (chi ? '~45 MB' : '~9 MB')) : (chi ? '~100 MB' : '~150 MB');
+    // Measured first-run downloads per tier, cold cache in Chrome (everything
+    // the page fetches up to the first minute of play, served uncompressed; the
+    // trailer video only streams if played). Re-measure when assets change.
+    // 2026-11, after tools/optimize_assets.mjs: desktop Chicago 64.7 / Tokyo 73.9,
+    // phone MED 37.0 / 28.5, phone LOW 31.7 / 10.3 MB.
+    // Washington DC (2026-11-15, after dc-design's detail passes; every response
+    // counted incl. code and audio, 30 s of play): desktop 58.6, phone MED 35.4, phone LOW 30.1 MB.
+    // New York City, Seattle, San Francisco: DC's figures until measured
+    const chi = selectedLevel === 'chicago', dc = selectedLevel === 'dc' || selectedLevel === 'nyc' || selectedLevel === 'seattle' || selectedLevel === 'sf' || selectedLevel === 'tokyo';
+    if (sizeEl) sizeEl.textContent = isMobile ? (GLB_CONTENT ? (chi ? '~37 MB' : dc ? '~35 MB' : '~29 MB') : (chi ? '~32 MB' : dc ? '~30 MB' : '~10 MB')) : (chi ? '~65 MB' : dc ? '~59 MB' : '~74 MB');
     warn.classList.remove('hidden');
     warn.style.display = 'flex';
     const okBtn = document.getElementById('data-warn-ok');
@@ -1819,6 +2816,10 @@ const _bldgLevelsLoaded = new Set(); // levels whose building GLB templates are 
 // correct to dispose them here even though normalizeGLTFMaterials tags
 // the geometry userData.template.
 let _kaijuCache = null; // { key, glb }
+// The rival kaiju of a mode that fields one (wrestling), under the same
+// policy: its own parsed copy (never the player's instance), kept across
+// restarts while the same rival is drawn, disposed when another is.
+let _rivalCache = null; // { key, cfg, glb }
 function _disposeKaijuGLB(glb) {
   if (!glb) return;
   glb.mixer.stopAllAction();
@@ -1927,7 +2928,7 @@ function _stageVfx() {
     try {
       vfx.spawn(name, { world: stubWorld, pos: P.clone(), origin: P.clone(), dir: D.clone(), length: 20,
         color: 0xffaa33, glowColor: 0xffffff, a: P.clone(), b: B.clone(), life: 0.5, segs: 6, radius: 10,
-        count: 2, fromPos: P.clone(), toPos: B.clone(), args: [] });
+        count: 2, fromPos: P.clone(), toPos: B.clone(), args: [], source: stage, normal: D.clone() });
     } catch (e) {
       // Builder needs a fuller world: its shaders compile on first use instead
       warnOnce('prewarm|' + name, `[prewarm] vfx '${name}' not prewarmed (compiles on first use):`, e.message);
@@ -1938,6 +2939,7 @@ function _stageVfx() {
   return groups;
 }
 let _vfxLinked = null, _vfxStaged = null;
+let _vfxWarmLevel = null; // level whose START prewarm linked and drew the whole effect set (_prewarmShaders)
 /** Every effect program in one compile() call, not waited on or polled (a
  *  readiness poll is a sync round trip to the busy GPU process): the links
  *  run on the GPU process's workers while the menu or the game goes on. The
@@ -1959,6 +2961,8 @@ function _queueVfxLinks() {
  *  the first frames (_linkVfxInSlices). */
 function _linkVfxBehindMenu() {
   if (_vfxLinked) return;
+  let done;
+  _vfxMenuDone = new Promise((r) => { done = r; });
   const t0 = performance.now();
   _vfxStaged = new THREE.Group();
   const items = [], seen = new Set();
@@ -1984,7 +2988,7 @@ function _linkVfxBehindMenu() {
   let i = 0;
   const inFlight = [];
   const next = () => {
-    if (state.kaiju || _startingGame) { _vfxLinked = null; return; }
+    if (state.kaiju || _startingGame) { _vfxLinked = null; done(); return; }
     for (let k = inFlight.length - 1; k >= 0; k--) if (!pending(inFlight[k])) inFlight.splice(k, 1);
     while (i < items.length && inFlight.length < CAP) {
       const o = items[i++];
@@ -1993,6 +2997,7 @@ function _linkVfxBehindMenu() {
     }
     if (inFlight.length) { setTimeout(next, 100); return; }
     console.log(`[prewarm:vfx] ${items.length} effect materials linked behind the menu in ${(performance.now() - t0).toFixed(0)} ms (${renderer.info.programs.length} programs)`);
+    done();
   };
   _vfxLinked = Promise.resolve();
   next();
@@ -2009,29 +3014,71 @@ function _linkVfxInSlices() {
   return _vfxLinked;
 }
 
-async function _prewarmShaders(kaijuRoot, onProgress) {
+async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   const t0 = performance.now();
+  // Look layer: tag the level's facade / backdrop materials and the two
+  // kaiju for their shader variants before anything links (look.js)
+  tagLookScene(scene, world);
+  styleKaiju(kaijuRoot, 0, state.monsterKey);
+  styleKaiju(rivalRoot, 1, _rivalCache ? _rivalCache.key : null);
   const stage = new THREE.Group();
   if (kaijuRoot) stage.add(kaijuRoot);
+  if (rivalRoot) stage.add(rivalRoot); // a second kaiju staged like the first
+  const stagedEnemies = [];
   for (const C of [Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech]) {
-    try { stage.add(new C(0, 0).root); } catch (e) {
+    try { const r = new C(0, 0).root; stagedEnemies.push(r); stage.add(r); } catch (e) {
       warnOnce('prewarm|' + C.name, `[prewarm] ${C.name} not prewarmed (template missing?):`, e.message);
     }
   }
   // Traffic and pedestrians spawn right after this, in the first frames
   // (drawn batched: the batches' instanced programs are what links)
-  try { batchCars(spawnCars(stage, 16, 10, 40), stage, camera, false); } catch (e) { warnOnce('prewarm|cars', '[prewarm] car spawn failed:', e); }
+  // ...and one of everything a collapse builds lazily: a flying chunk of each
+  // debris template (batched with the cars, in one call: each call rebuilds
+  // every batch) and the rubble pools (city.js stageDestruction). The first
+  // collapse of a run linked their instanced variants and made their buffers.
+  let destr = null;
+  try { destr = stageDestruction(stage); } catch (e) { warnOnce('prewarm|debris', '[prewarm] debris not prewarmed:', e); }
+  for (const t of ['hp', 'rage', 'score']) stage.add(new Pickup(t, 0, 0, 0).root); // the first building's drop
+  // ...the artillery shell, its ground marker and the air-strike ring (made when the first one is
+  // fired: their unlit transparent double-sided variant linked mid-run, measured by the up-front
+  // loading audit on Tokyo and DC)
+  { const m = new THREE.Mesh(new THREE.SphereGeometry(0.4, 6, 6), new THREE.MeshBasicMaterial({ color: 0xffaa44 })); stagedEnemies.push(m); stage.add(m); }
+  { const m = new THREE.Mesh(new THREE.RingGeometry(17.2, 18.0, 48), new THREE.MeshBasicMaterial({ color: 0xff3344, side: THREE.DoubleSide, transparent: true, opacity: 0.6 })); stagedEnemies.push(m); stage.add(m); }
+  { const m = new THREE.Mesh(new THREE.RingGeometry(18, 22, 32), new THREE.MeshBasicMaterial({ color: 0xff5544, side: THREE.DoubleSide, transparent: true, opacity: 0.7 })); stagedEnemies.push(m); stage.add(m); }
+  // ...and every element power of the run's kaiju (player and rival): drawn in the warm frame,
+  // then their puff layers and ribbons go to powerVfx's pool, so a power in play reuses them
+  // instead of making buffers (resetKaijuPowers after the warm frame)
+  {
+    const stub = Object.create(world);
+    stub.scene = stage; stub.effects = []; stub.shells = []; stub.debris = [];
+    const P = new THREE.Vector3(0, 2, 0), D = new THREE.Vector3(0, 0, 1);
+    for (const cfg of [state.monsterCfg, _rivalCache && _rivalCache.cfg]) {
+      if (!cfg) continue;
+      for (const move of ['beam', 'impact', 'roar', 'charge', 'ult']) {
+        try { spawnKaijuPower(stub, cfg, move, P, { direction: D, extent: 20 }); } catch (e) { warnOnce('prewarm|kp|' + move, '[prewarm] kaiju power not staged:', e && e.message); }
+      }
+    }
+  }
+  try { batchMovers([[spawnCars(stage, 16, 10, 40).concat(destr ? destr.cars : []), (c) => c.root], [destr ? destr.debris : null, (d) => d]], stage, camera, false); } catch (e) { warnOnce('prewarm|cars', '[prewarm] car spawn failed:', e); }
   try { spawnCivilians(stage, 2, 10); } catch (e) { warnOnce('prewarm|civs', '[prewarm] civilian spawn failed:', e); }
   // Gameplay set first: kaiju + enemies, and the whole scene (the GLB
   // buildings were just flushed in; after a level switch nothing of the new
   // city is linked yet). Awaited in full, with linked/total on the bar.
   const run = _linkAsync(stage);
   if (kaijuRoot) stage.remove(kaijuRoot); // compile() already ran synchronously
+  if (rivalRoot) stage.remove(rivalRoot);
   const city = _linkAsync(scene);
-  // Phones: the effect set too. Queued at the first frame, it hadn't drained
-  // when the first powers fired (0.4-1 s blocks at +4 s).
+  // The effect set too, on every platform, once per level (the level's light
+  // count is in every program's key). On phones, queued at the first frame, it
+  // hadn't drained when the first powers fired (0.4-1 s blocks at +4 s); on
+  // desktop a START before the menu had linked it left the rest to link
+  // during the first seconds of play, and each effect's first draw then
+  // waited on those links (70 ms alone, 0.4-1.5 s with the GPU shared).
+  // Staged after the flipbook sheets are in: a builder staged without its
+  // sheet takes the procedural fallback, not the variant it plays with.
   let fxLink = null;
-  if (isMobile && !_vfxLinked) {
+  if (_vfxWarmLevel !== world.level) {
+    await Promise.race([flipbooksReady(), new Promise((r) => setTimeout(r, 4000))]);
     _vfxStaged = new THREE.Group();
     for (const g of _stageVfx()) _vfxStaged.add(g);
     _vfxLinked = fxLink = _linkAsync(_vfxStaged);
@@ -2040,7 +3087,7 @@ async function _prewarmShaders(kaijuRoot, onProgress) {
   // with the scene's lights but a null scene, so no fog in their keys.
   const fog = scene.fog;
   scene.fog = null;
-  const depth = _linkAsync(_depthStandIns([scene, stage, kaijuRoot].filter(Boolean)));
+  const depth = _linkAsync(_depthStandIns([scene, stage, kaijuRoot, rivalRoot].filter(Boolean)));
   scene.fog = fog;
   let finished = false;
   const all = Promise.all([run, city, fxLink, depth]).then(() => { finished = true; });
@@ -2060,21 +3107,206 @@ async function _prewarmShaders(kaijuRoot, onProgress) {
   // The effect sheets aren't in the scene: their first upload (and mipmaps)
   // stalled the GPU 0.9-3.8 s when the first powers fired
   for (const t of effectTextures()) _texQueue.add(t);
-  await _preuploadTextures([scene, stage, kaijuRoot]);
+  await _preuploadTextures([scene, stage, kaijuRoot, rivalRoot]);
+  _miniWarm(); // (the minimap layer's first paints, behind the loading screen)
   // One warm frame behind the opaque loading screen, shadow pass back on and
   // the staged kaiju/enemies in the scene unculled: links the shadow-depth
   // variants (compile() can't build them) with nothing else queued.
   if (kaijuRoot) stage.add(kaijuRoot);
+  if (rivalRoot) stage.add(rivalRoot);
   stage.traverse((o) => { if (o.isMesh) o.frustumCulled = false; });
-  scene.add(stage);
+  // The staged effects are drawn in it too (and the collapse pieces, already
+  // on the stage): linking is not the whole first-use cost. A program's first
+  // draw with its real vertex layout into this target is where the driver
+  // builds the pipeline it will use, and the effect's buffers are created.
+  // Their hidden parts are shown for this one frame, then put back.
+  const fxShown = [], fxCulled = [];
+  if (fxLink) {
+    _vfxStaged.traverse((o) => {
+      if (!o.visible) { o.visible = true; fxShown.push(o); }
+      if (o.isMesh && o.frustumCulled) { o.frustumCulled = false; fxCulled.push(o); }
+    });
+    stage.add(_vfxStaged);
+  }
+  // ...and the whole level, in view or not, shown or not (far tiles, the LOD
+  // twins the camera hooks keep hidden, batched parts): what first came into
+  // view during play paid its first draw there. With the quantized GLBs that
+  // is a real cost: ANGLE/D3D11 builds a vertex shader per program x attribute
+  // format set on the first draw that uses the pair (0.4-0.7 s stalls walking
+  // into the Loop on a cold shader cache). Lights are left alone: their count
+  // is in every program's key.
+  const wasHidden = [], wasCulled = [];
+  scene.traverse((o) => {
+    if (o.isLight) return;
+    if (!o.visible) { o.visible = true; wasHidden.push(o); }
+    if ((o.isMesh || o.isPoints || o.isLine) && o.frustumCulled) { o.frustumCulled = false; wasCulled.push(o); }
+  });
+  scene.add(stage); // (after the sweep: the stage's hidden parts are the batched ones, drawn through their batches)
+  const undoCounts = _drawableCounts(scene);
+  const camHook = scene.onBeforeRender;
+  scene.onBeforeRender = () => {}; // the LOD and band switches would hide half of it again
+  // The shadow pass too: with RP.shadowEvery > 1 it only runs when asked, so
+  // the warm frame skipped it and every caster's depth program met the driver
+  // in play (one tank's first depth draw held the GPU process 6.7 s)
+  renderer.shadowMap.needsUpdate = true;
   try { if (composer) composer.render(); else renderer.render(scene, camera); } catch (e) {
     warnOnce('prewarm|frame', '[prewarm] warm frame failed:', e && e.message);
   }
+  scene.onBeforeRender = camHook;
+  undoCounts();
+  for (const o of wasHidden) o.visible = false;
+  for (const o of wasCulled) o.frustumCulled = true;
   scene.remove(stage);
+  if (fxLink) {
+    stage.remove(_vfxStaged);
+    // (their pooled parts, warm now, wait for the effects in play: powerVfx.js)
+    const parts = [];
+    _vfxStaged.traverse((o) => { if (o.userData.poolKey) parts.push(o); });
+    for (const o of parts) releasePowerPart(o);
+    for (const o of fxShown) o.visible = false;
+    for (const o of fxCulled) o.frustumCulled = true;
+    _vfxWarmLevel = world.level;
+  }
+  if (destr) destr.release();
+  resetKaijuPowers(); // (the staged powers: their parts into the pool)
+  // ...topped up to a run's worth of simultaneous effects and drawn once (no buffers made in play)
+  try { warmPowerPool(renderer, camera, scene.fog, isMobile ? 4 : 8, isMobile ? 24 : 80); } catch (e) { warnOnce('prewarm|pool', '[prewarm] power pool not warmed:', e && e.message); }
   if (kaijuRoot) stage.remove(kaijuRoot);
+  if (rivalRoot) stage.remove(rivalRoot);
   stage.traverse((n) => { if (n.isSkinnedMesh && n.skeleton) n.skeleton.dispose(); });
+  // (their own procedural parts too, e.g. the jet's burner cone: one per START was left on the GPU)
+  for (const r of stagedEnemies) disposeInstance(r);
   if (onProgress) onProgress(renderer.info.programs.length, renderer.info.programs.length);
   console.log(`[prewarm:start] gameplay set linked + uploaded in ${(performance.now() - t0).toFixed(0)} ms (${renderer.info.programs.length} programs)`);
+}
+
+/** For the warm frame: every instanced draw under root with nothing to draw
+ *  yet (count / instanceCount / drawRange 0: crowds, rubble and particle
+ *  pools, effect batches) drawn with one instance, a zero instance matrix
+ *  made identity. An empty draw is skipped by ANGLE, so the D3D shaders
+ *  for its vertex layout were first built when it filled up in play (the
+ *  festival crowd's: a 1.9 s freeze 0.4 s in). Returns the undo. */
+function _drawableCounts(root) {
+  const undo = [];
+  root.traverse((o) => {
+    if (!o.isMesh && !o.isPoints && !o.isLine) return;
+    const g = o.geometry;
+    if (o.isInstancedMesh && o.count === 0 && o.instanceMatrix.count > 0) {
+      const a = o.instanceMatrix.array, m0 = Array.from(a.subarray(0, 16));
+      if (m0.every((v) => v === 0)) { a[0] = a[5] = a[10] = a[15] = 1; o.instanceMatrix.needsUpdate = true; }
+      o.count = 1;
+      undo.push(() => { o.count = 0; a.set(m0, 0); o.instanceMatrix.needsUpdate = true; });
+    }
+    if (g && g.isInstancedBufferGeometry && g.instanceCount === 0) { g.instanceCount = 1; undo.push(() => { g.instanceCount = 0; }); }
+    if (g && g.drawRange && g.drawRange.count === 0) { g.drawRange.count = Infinity; undo.push(() => { g.drawRange.count = 0; }); }
+  });
+  return () => { for (const f of undo) f(); };
+}
+
+/** The last step behind the loading screen: the run's first frames play
+ *  under it (the tick runs as in play while _settling, 4 frames; then the
+ *  view is drawn without advancing the game), with the loading
+ *  screen 99.2% opaque so the compositor rasters and draws the page under it
+ *  exactly as play starts it (HUD and its first updates, the help card, the
+ *  mode's own overlays, the 3D view; extraRoots, added after _prewarmShaders,
+ *  drawn unculled in the first one). Then wait, without blocking, until the
+ *  GPU has executed them and frames come back at a steady rate. Each first
+ *  use is a raster program or D3D shader build, and this machine's driver
+ *  took 0.2-4.5 s for some: as the loading screen went, Kaiju Havoc's powers
+ *  bar and Lone Soldier's HUD froze the first frame for that long. */
+let _settling = false;
+async function _settleGpu(extraRoots = [], timeoutMs = 8000) {
+  const t0 = performance.now();
+  const ls = document.getElementById('loading-screen');
+  if (ls) ls.style.opacity = '0.992';
+  const culled = [];
+  for (const root of extraRoots) {
+    if (!root) continue;
+    root.traverse((o) => { if (o.isMesh && o.frustumCulled) { o.frustumCulled = false; culled.push(o); } });
+  }
+  _settling = true;
+  try {
+    await _settleFrames(t0, timeoutMs, culled);
+  } finally {
+    _settling = false;
+    for (const o of culled) o.frustumCulled = true;
+  }
+  // A match opens on its entrance (letterboxed, HUD away): the page as the
+  // bell leaves it is drawn here too, then put back (letterbox included) while
+  // still covered. Its first raster at the bell cost 0.2-2.5 s.
+  const wrRoot = _mode && _mode.id === 'wrestling' ? document.getElementById('wr-hud') : null;
+  if (wrRoot) {
+    const body = document.body, had = [wrRoot.classList.contains('lbox'), wrRoot.classList.contains('cine'), body.classList.contains('wr-cine')];
+    // (the top band straight to its place, no slide: it is rastered at rest,
+    // at full image quality, which is the program the bell was missing)
+    const top = document.getElementById('wr-top');
+    if (top) top.style.transition = 'none';
+    wrRoot.classList.remove('lbox', 'cine'); body.classList.remove('wr-cine');
+    // ...with what the bell itself brings up: the commentary ticker and the
+    // FIGHT! call (either one, first drawn at the bell, built a 0.2-0.8 s
+    // raster program there, with the hud's prewarm drawn or not)
+    const ticker = document.getElementById('wr-ticker'), call = wrRoot.querySelector('.wr-call');
+    const was = { tk: ticker && ticker.className, call: call && [call.className, call.style.opacity, ...[...call.children].map((c) => c.textContent)] };
+    // (in the booth's own dress: the speaker's tag, and a line long enough to be clamped to its two rows)
+    const tkLine = ticker && ticker.querySelector('.line'), wasLine = tkLine && tkLine.textContent;
+    if (ticker) ticker.className = 'on mike hype';
+    if (tkLine) tkLine.textContent = 'There is the bell! We are under way in Chicago, a hundred thousand strong in Grant Park, and what a night it is going to be for the heavyweight title!';
+    if (call && call.children.length >= 3) {
+      call.className = 'wr-call t-result'; call.style.opacity = '1';
+      call.children[1].textContent = 'FIGHT!'; call.children[2].textContent = (LEVELS[world.level] && LEVELS[world.level].title) || 'CHICAGO HEAVYWEIGHT TITLE';
+    }
+    await _steadyFrames(1500, 3500, true);
+    if (ticker) ticker.className = was.tk;
+    if (tkLine) tkLine.textContent = wasLine;
+    if (call && was.call) { call.className = was.call[0]; call.style.opacity = was.call[1]; [...call.children].forEach((c, i) => { c.textContent = was.call[2 + i]; }); }
+    wrRoot.classList.toggle('lbox', had[0]); wrRoot.classList.toggle('cine', had[1]); body.classList.toggle('wr-cine', had[2]);
+    await _steadyFrames(600, 3000, true); // (the letterbox's 0.4 s slide back)
+    if (top) top.style.transition = '';
+  }
+  if (ls) ls.style.opacity = '';
+  console.log(`[prewarm:gpu] first frames played behind the loading screen in ${(performance.now() - t0).toFixed(0)} ms`);
+}
+async function _settleFrames(t0, timeoutMs, culled) {
+  // (rAF callbacks queued now run after this frame's tick)
+  await new Promise((r) => requestAnimationFrame(() => r()));
+  for (const o of culled) o.frustumCulled = true;
+  culled.length = 0;
+  // Four ticks of play (~70 ms of game time: the HUD's and the mode's first
+  // updates), then the view is only drawn (_steadyFrames below), so the
+  // player doesn't miss the start of an entrance or a wave
+  for (let i = 0; i < 3; i++) await new Promise((r) => requestAnimationFrame(() => r()));
+  _settling = false;
+  const gl = renderer.getContext();
+  if (gl.fenceSync) {
+    const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    await new Promise((resolve) => {
+      const poll = () => {
+        if (gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.SIGNALED || performance.now() - t0 > timeoutMs) { gl.deleteSync(sync); resolve(); }
+        else setTimeout(poll, 25);
+      };
+      poll();
+    });
+  }
+  // Raster is asynchronous: 6 frames in a row under 50 ms (as _hudPrewarmEnd)
+  await _steadyFrames(0, Math.max(0, timeoutMs - (performance.now() - t0)), true);
+}
+/** Resolves after minMs and 6 frames in a row under 50 ms (raster and the
+ *  GPU process caught up), or after maxMs. draw: the 3D view is drawn every
+ *  frame meanwhile (without it the GPU idled down to its lowest clocks, and
+ *  play's first frames took 40-200 ms each while it clocked back up). */
+function _steadyFrames(minMs, maxMs, draw = false) {
+  return new Promise((resolve) => {
+    const t0 = performance.now();
+    let last = t0, ok = 0;
+    const step = () => {
+      const now = performance.now();
+      if (draw) { try { if (composer) composer.render(); else renderer.render(scene, camera); } catch (e) { draw = false; } }
+      ok = now - last < 50 ? ok + 1 : 0; last = now;
+      if ((ok >= 6 && now - t0 >= minMs) || now - t0 > maxMs) resolve(); else requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
 }
 
 // Upload every texture the run samples (city, kaiju, staged enemies, and
@@ -2109,9 +3341,47 @@ async function _preuploadTextures(roots) {
 // added since boot (kaiju, enemies, effects, debris, cars, civilians and
 // the city itself), rebuilds a fresh city from the cached templates,
 // resets per-run state and returns to the monster-select menu.
-function restartInPlace() {
+/** The result screen's PLAY AGAIN: the same fighter, mode, stage (and rival / unit) straight into loading. */
+function _playAgain() {
+  if (onlineSession) {
+    if (!onlineSession.room?.seats[1-onlineSession.seat]?.connected) { onlineUI.open(modePicker.value, selectedLevel, state.monsterKey); return; }
+    onlineSession.send({type:'rematch'}); document.getElementById('goRetryBtn').textContent = 'WAITING FOR REMATCH'; return;
+  }
+  if (challengeRun) { challengeUI.open('missions'); return; }
+  if (tourRun) { tourUI.open('route'); return; }
+  const key = state.monsterKey;
+  if (!key || _startingGame) return;
+  restartInPlace();
+  startGame(key);
+}
+function restartInPlace(preserveOnline = false) {
+  clearRunInput();
+  if (onlineSession) document.getElementById('goRetryBtn').innerHTML = 'PLAY AGAIN<small></small>';
+  localMatch?.dispose?.();
+  if (!preserveOnline && onlineSession) { onlineSession.leave(); onlineSession = null; }
+  document.body.classList.remove('online-play');
+  combatHitUntil = combatKillUntil = 0; lastCombatImpact = -Infinity; combatMarker.hidden = true;
+  playerHistory.finish('left', { score: state.score, wave: state.wave });
+  challengeMode?.dispose(); challengeMode = null;
+  if (challengeRun) cityChallenges.cancel(challengeRun.ticket);
+  challengeRun = null;
+  document.getElementById('gameover').classList.remove('hc-result');
+  document.getElementById('hc-result').hidden = document.getElementById('hc-next-btn').hidden = true;
+  if (tourRun) championshipTour.cancel(tourRun.ticket);
+  tourRun = null;
+  document.getElementById('gameover').classList.remove('tour-result', 'tour-champion');
+  document.getElementById('tour-next-btn').hidden = true;
+  achievements.endRun();
+  _mode.dispose(); // the mode's own objects, DOM and listeners (before the scene goes)
+  localMatch = null; document.body.classList.remove('local-play');
+  document.getElementById('local-connection').textContent = '';
+  document.getElementById('local-controls').hidden = true;
+  document.getElementById('local-markers').hidden = true;
+  _resetSeams();
+  clearDuel();
+  lone?.dispose(); lone = null;
   _teardownScene();
-  resetAtomicBlasts();
+  resetAtomicBlasts(); resetKaijuPowers();
   if (state.kaiju && state.kaiju.mixer && !state.kaiju.glb) state.kaiju.mixer.stopAllAction();
   world.effects.length = 0;
   world.shells.length = 0;
@@ -2138,26 +3408,45 @@ function restartInPlace() {
 /** Remove (and dispose) everything added to the scene since boot: the
  *  city, and after a run the kaiju, enemies, effects, debris and traffic. */
 function _teardownScene() {
+  resetMoverBatches();
+  for (const e of world.effects) finishEffect(e);
+  world.effects.length = 0;
   // The kaiju GLB stays alive in _kaijuCache: reused if the same monster
   // is picked again, disposed by _startGameInner if a different one is.
   const keepRoot = state.kaiju && state.kaiju.glb ? state.kaiju.root : null;
   if (keepRoot) state.kaiju.glb.mixer.stopAllAction();
+  const keepRival = _rivalCache ? _rivalCache.glb.root : null; // likewise cached
+  const cityTex = new Set();
   for (const o of [...scene.children]) {
     // Pooled point lights (effects.js / vfx.js) are added lazily and are
     // reused forever, so they stay.
     if (_sceneBaseline.has(o) || o.isLight) continue;
     scene.remove(o);
-    if (o === keepRoot) continue; // cached kaiju: detach only
+    if (o === keepRoot || o === keepRival) continue; // cached kaiju: detach only
     o.traverse((n) => {
       // Template-owned GLB geometry (userData.template, set in assetCache.js)
       // is shared by every clone and reused by the next city, and markShared
       // module geometry is reused by every later spawn; keep both.
       if (n.geometry && !n.geometry.userData.template && !n.geometry.userData.shared) n.geometry.dispose();
-      if (n.isInstancedMesh) n.dispose();
+      // (not the pooled spark mesh, which vfx.js puts back in the scene as it
+      // is: its kept geometry's vertex-array state still points at these
+      // buffers, and freeing them left every spark after a restart undrawn
+      // behind a WebGL INVALID_OPERATION)
+      if (n.isInstancedMesh && !n.userData.vfxPool) n.dispose();
       // Each skinned clone (civilians, soldiers, mechs) owns a GPU bone texture.
       if (n.isSkinnedMesh && n.skeleton) n.skeleton.dispose();
+      // (perf) Textures a city build makes itself (data and canvas: the
+      // shore field, wave and wear maps, festival screens, splash sprites)
+      // were left on the GPU: ~8 per restart. Freed with the city; a cached
+      // one that the next build reuses is simply uploaded again. Image
+      // textures (GLB, effect sheets) belong to their caches and stay.
+      if (!n.userData.vfxPool) for (const m of [].concat(n.material || [])) {
+        for (const v of Object.values(m)) if (v && (v.isDataTexture || v.isCanvasTexture)) cityTex.add(v);
+        if (m.uniforms) for (const u of Object.values(m.uniforms)) if (u && u.value && (u.value.isDataTexture || u.value.isCanvasTexture)) cityTex.add(u.value);
+      }
     });
   }
+  for (const t of cityTex) t.dispose();
 }
 
 /** The menu picked a different level than the one built: swap the city
@@ -2173,31 +3462,159 @@ window.__restartInPlace = restartInPlace;
 // ?debug test hooks (QA scripts): inspect state and trigger abilities
 if (/[?&]debug\b/.test(location.search)) {
   // composer(): the post chain (bloom, grade) for in-game-look screenshots
-  window.__qa = { state, world, camera, renderer, composer: () => composer, ult: () => { state.rage = 100; state.cooldowns.ult = 0; fireUltimate(); }, wave: (n) => startWave(n), objective: (kind) => progressObjective(kind), pause: (on) => togglePause(on), gameOver: (v) => gameOver(!!v), upgrades: () => offerUpgrades() };
+  window.__qa = { state, world, camera, renderer, locale: i18n,
+    online: () => onlineSession, onlineUI: () => onlineUI, onlineView: () => _wr?.W,
+    challenge: () => challengeMode,
+    history: playerHistory,
+    graphics:()=>({width:_fitWidth,height:_fitHeight,pixelRatio:_fitPR,resizeCount:_fitCount,cameraCandidates:_cameraQuery.candidates||0}),
+    soldier:()=>lone,
+    duel:()=>duel,
+    wrestling:()=>wrestling,
+    power: (name) => {
+      const action = { beam: fireBeam, roar: fireRoar, charge: fireCharge, stomp: fireStomp, ult: fireUltimate }[name];
+      if (action && state.kaiju) { state.rage = 100; state.cooldowns[name] = 0; action(); }
+    }, composer: () => composer, opaqueSort: isMobile ? null : _opaqueSort, ult: () => { state.rage = 100; state.cooldowns.ult = 0; fireUltimate(); }, wave: (n) => startWave(n), objective: (kind) => progressObjective(kind), pause: (on) => togglePause(on), gameOver: (v) => gameOver(!!v), upgrades: () => offerUpgrades() };
 }
 async function startGame(key) {
-  if (_startingGame) return;
-
-  // On mobile, warn about data usage before downloading (first play only)
-  if (isMobile && !_mobileDataAccepted) {
-    const proceed = await _showMobileDataWarning();
-    if (!proceed) return;
-  }
-
+  if (_startingGame) return false;
   _startingGame = true;
   try {
+    // Reserve the launch while the download prompt is open as well as while
+    // loading, so a controller cannot start a second campaign underneath it.
+    if (isMobile && !_mobileDataAccepted) {
+      const proceed = await _showMobileDataWarning();
+      if (!proceed) return false;
+    }
+    if (!onlineSession && !tourRun && !challengeRun && playersPicker.value === 'local' && ['title', 'vs'].includes(modePicker.value)) {
+      try { localMatch = createLocalMatch({ pads: navigator.getGamepads?.() || [], scheme: devicesPicker.value, versus: modePicker.value === 'vs' }); }
+      catch (e) { toast(e.message, 'bad'); return false; }
+      localMatch.constrain = constrainLocalPosition;
+      document.body.classList.add('local-play');
+      const strip = document.getElementById('local-controls'); strip.hidden = false;
+      document.getElementById('local-markers').hidden = false;
+      strip.querySelector('[data-seat="0"]').textContent = localMatch.label(0);
+      strip.querySelector('[data-seat="1"]').textContent = localMatch.label(1);
+      document.getElementById('local-connection').textContent = '';
+    }
     await _startGameInner(key);
+    if (modePicker.value !== 'title' && !localMatch && !onlineSession) beginPlayerHistory();
+    return true;
   } catch (e) {
     reportLoadError('startGame', key, e);
+    playerHistory.cancel();
+    achievements.endRun();
+    if (localMatch) { _hideRunHUD(); restartInPlace(); }
+    else if (modePicker.value === 'vs') {
+      clearDuel();
+      state.kaiju?.root.removeFromParent();
+      state.kaiju = null;
+    }
     document.getElementById('loading-screen')?.classList.remove('visible');
     if (_hudPrewarm) { _hudPrewarm.restore(); _hudPrewarm = null; }
+    localMatch = null; document.body.classList.remove('local-play'); document.getElementById('local-controls').hidden = true; document.getElementById('local-markers').hidden = true;
     toast('LOADING FAILED · TAP START TO RETRY', 'bad');
+    return false;
   } finally {
     _startingGame = false;
   }
 }
 
+function clearDuel() {
+  wrestling?.reset();
+  wrestling = null;
+  wrestleInput.grab = wrestleInput.kick = wrestleInput.punch = false;
+  grappleControls.hidden = true;
+  document.getElementById('vs-controls-hint').hidden = true;
+  if (!duel) return;
+  const index = world.enemies.indexOf(duel);
+  if (index >= 0) world.enemies.splice(index, 1);
+  _disposeKaijuGLB(duel.glb);
+  if (state.boss === duel) state.boss = null;
+  duel = null;
+  vsWarning.hidden = true;
+  bossName.textContent = militaryBossName;
+  document.getElementById('wave-label').hidden = false;
+  document.getElementById('waveText').hidden = false;
+  document.getElementById('vs-hud-tag').hidden = true;
+}
+
+async function startDuel(playerKey, loadingStatus) {
+  const key = rivalKey(playerKey);
+  const config = MONSTERS[key];
+  loadingStatus.textContent = `LOADING RIVAL · ${config.name.toUpperCase()}`;
+  const spawns = findDuelSpawns(world);
+  const glb = await loadKaijuModel(key);
+  const player = state.kaiju.root;
+  player.position.copy(spawns.player);
+  const spawn = spawns.rival;
+  state.yaw = Math.atan2(spawn.x - player.position.x, spawn.z - player.position.z);
+  player.rotation.y = state.yaw;
+  glb.root.rotation.y = state.yaw + Math.PI;
+  duel = new KaijuDuelRival(glb, config, spawn, {
+    hurtPlayer(amount, source) {
+      if (state.gameOver) return;
+      if (duel.kind === 'punch' && !wrestling?.action) wrestling?.markPlayerStagger();
+      const dealt = hurtKaiju(amount);
+      state.damageFlash = Math.min(1, state.damageFlash + dealt / 85);
+      world.shake(.35, .22);
+      addDamageIndicator(source.x, source.z);
+    },
+    onWarning(text) {
+      vsWarning.textContent = text;
+      vsWarning.hidden = !text;
+    },
+    onDefeat() {
+      if (!state.gameOver) gameOver(true);
+    },
+  });
+  const rivalSize = new THREE.Box3().setFromObject(glb.root).getSize(new THREE.Vector3());
+  glb.root.userData.wrestleHeight = rivalSize.y;
+  player.userData.wrestleHeight = state.kaiju._camH;
+  wrestling = new KaijuWrestling(world, {...state.kaiju, config: state.monsterCfg}, duel, {
+    hurtPlayer: (amount, source) => duel.hurtPlayer(amount, source),
+    feedback(kind) {
+      world.shake(kind === 'slam' ? 1.7 : .42, kind === 'slam' ? .55 : .22);
+      audio.meleeImpact(kind);
+    },
+    prompt(label) {
+      grapplePrompt.textContent = label;
+      grapplePrompt.hidden = !label;
+      grappleButton.textContent = label.startsWith('HOLDING') ? 'SLAM' : label.startsWith('HELD') ? 'BREAK' : 'GRAB';
+    },
+  });
+  duel.cancelTelegraph = () => {
+    if (duel.telegraph?.cancel) duel.telegraph.cancel();
+    else finishEffect(duel.telegraph);
+    duel.telegraph = null;
+    duel.onWarning('');
+    if (_warnInd?.src === duel) {
+      _warnInd.t = 0;
+      _warnInd.el.style.opacity = '0';
+    }
+  };
+  duel.tryWrestle = () => wrestling?.tryRival();
+  duel.wantsGrab = () => wrestling?.rivalWantsGrab();
+  grappleControls.hidden = !touchUI;
+  document.getElementById('vs-controls-hint').hidden = touchUI;
+  styleKaiju(glb.root, 1, key);
+  markShadowCaster(glb.root);
+  scene.add(glb.root);
+  world.enemies.push(duel);
+  state.boss = duel;
+  state.rage = 55;
+  bossName.textContent = config.name.toUpperCase() + ' · RIVAL';
+  document.getElementById('wave-label').hidden = true;
+  document.getElementById('waveText').hidden = true;
+  document.getElementById('vs-hud-tag').hidden = false;
+  hudRefs.bossHp.style.transform = 'scaleX(1)';
+  document.getElementById('boss-bar').style.display = 'block';
+  loadingStatus.textContent = 'WARMING UP RIVAL';
+  await _linkAsync(glb.root);
+}
+
 async function _startGameInner(key) {
+  clearDuel();
+  const gameMode = modePicker.value;
   // Clean up any previous kaiju from scene (restart / retry)
   if (state.kaiju && state.kaiju.root) {
     scene.remove(state.kaiju.root);
@@ -2208,7 +3625,7 @@ async function _startGameInner(key) {
   state.monsterKey = key;
   state.monsterCfg = MONSTERS[key];
   audio.setMonster(state.monsterCfg.variant);
-  state.maxHp = state.monsterCfg.stats.hp;
+  state.maxHp = gameMode === 'vs' ? duelHealth(state.monsterCfg) : state.monsterCfg.stats.hp;
   state.hp = state.maxHp;
   state.score = 0;
   state.rage = 0;
@@ -2222,8 +3639,9 @@ async function _startGameInner(key) {
   const loadingStatus = document.getElementById('loading-status');
 
   let k;
-  const hasGLB = key === 'godzilla' || key === 'ghidorah' || key === 'mecha';
-  const needSwitch = world.level !== selectedLevel;
+  const hasGLB = Boolean(state.monsterCfg.model);
+  // (also when the same level was built for another mode: Chicago with / without the ring)
+  const needSwitch = world.level !== selectedLevel || world.builtMode !== _runModeId(selectedLevel);
   if (!hasGLB && needSwitch) await _switchLevel(null);
   if (hasGLB) {
     // Show loading screen
@@ -2238,9 +3656,19 @@ async function _startGameInner(key) {
     loadingStatus.textContent = cacheWarm ? 'LOADING FROM CACHE' : 'DOWNLOADING ASSETS';
     if (needSwitch) await _switchLevel(loadingStatus);
 
+    // The mode this level plays and, for one that fields a rival kaiju
+    // (wrestling), which opponent it is. A cached rival that isn't
+    // wanted is freed first (phones also drop it for a run without one).
+    _mode = MODES[world.builtMode];
+    const rivalKey = _mode.needsRival ? _pickRivalKey(key) : null;
+    if (_rivalCache && _rivalCache.key !== rivalKey && (rivalKey || isMobile)) {
+      _disposeKaijuGLB(_rivalCache.glb);
+      _rivalCache = null;
+    }
+
     // Track combined progress
     const progress = { kaijuLoaded: 0, kaijuTotal: 1, bldgLoaded: 0, bldgTotal: 1,
-                       enemyLoaded: 0, enemyTotal: 1 };
+                       enemyLoaded: 0, enemyTotal: 1, rivalLoaded: 0, rivalTotal: 0 };
     const onBldgProgress = (loaded, total, label) => {
       progress.bldgLoaded = loaded;
       progress.bldgTotal = total;
@@ -2248,11 +3676,24 @@ async function _startGameInner(key) {
       updateLoadingUI();
     };
     function updateLoadingUI() {
-      const totalItems = progress.kaijuTotal + progress.bldgTotal + progress.enemyTotal;
-      const loadedItems = progress.kaijuLoaded + progress.bldgLoaded + progress.enemyLoaded;
+      const totalItems = progress.kaijuTotal + progress.bldgTotal + progress.enemyTotal + progress.rivalTotal;
+      const loadedItems = progress.kaijuLoaded + progress.bldgLoaded + progress.enemyLoaded + progress.rivalLoaded;
       const pct = Math.round((loadedItems / totalItems) * 100);
       loadingBar.style.width = pct + '%';
       loadingPct.textContent = pct + '%';
+    }
+    // The rival's model loads alongside the player's and the world templates
+    // (awaited once those are in; a failure surfaces there, not as an
+    // unhandled rejection meanwhile).
+    let rivalLoad = null;
+    if (rivalKey && !_rivalCache) {
+      progress.rivalTotal = 1;
+      rivalLoad = loadKaijuModel(rivalKey, (loaded, total) => {
+        progress.rivalLoaded = loaded;
+        progress.rivalTotal = total;
+        updateLoadingUI();
+      });
+      rivalLoad.catch(() => {});
     }
 
     // On mobile: only load the kaiju model to stay under iOS memory limits (~1.5GB).
@@ -2290,7 +3731,7 @@ async function _startGameInner(key) {
           updateLoadingUI();
         }),
         loadBuildingTemplates(onBldgProgress, world.level),
-        loadDebrisTemplates(),
+        loadDebrisTemplates(world.level),
         loadEnemyTemplates((loaded, total, label) => {
           progress.enemyLoaded = loaded;
           progress.enemyTotal = total;
@@ -2302,13 +3743,15 @@ async function _startGameInner(key) {
       _bldgLevelsLoaded.add(world.level);
     }
     // Chicago's buildings are GLB on every tier (phone LOW included)
-    const bldgGLB = GLB_CONTENT || world.level === 'chicago';
+    const bldgGLB = GLB_CONTENT || _dataLevel(world.level);
     if (bldgGLB && !_bldgLevelsLoaded.has(world.level)) {
       // First run on this level (another level's templates are already parsed)
-      await loadBuildingTemplates(onBldgProgress, world.level);
+      await Promise.all([loadBuildingTemplates(onBldgProgress, world.level), GLB_CONTENT ? loadDebrisTemplates(world.level) : null]);
       _bldgLevelsLoaded.add(world.level);
     }
     _kaijuCache = { key, glb };
+    if (rivalLoad) _rivalCache = { key: rivalKey, cfg: MONSTERS[rivalKey], glb: await rivalLoad };
+    else if (rivalKey) _rivalCache.glb.resetAnim(); // same rival as last run: reused like the player's
 
     // Clone + place every queued building now that templates are loaded
     if (bldgGLB) {
@@ -2331,9 +3774,29 @@ async function _startGameInner(key) {
       loadingBar.style.width = pct + '%';
       loadingPct.textContent = pct + '%';
       loadingStatus.textContent = `WARMING UP SHADERS \u2022 ${ready}/${total}`;
-    });
+    }, rivalKey ? _rivalCache.glb.root : null);
+    // The match's procedural clips, both kaiju (once per model: see prebakeAnims)
+    if (_mode.id === 'wrestling') {
+      loadingStatus.textContent = 'REHEARSING THE MATCH';
+      try { await prebakeAnims(glb); if (rivalKey) await prebakeAnims(_rivalCache.glb); } catch (e) { warnOnce('prewarm|anims', '[prewarm] anim bake failed (bakes at the bell instead):', e && e.message); }
+      // The booth: every line this match can speak, fetched now (the opening's decoded too), so
+      // the commentary never fetches in play (audio.voPreload). Off with the booth's voice off.
+      let vo = true;
+      try { vo = !/[?&]vo=0/.test(location.search) && localStorage.getItem('kh_vo') !== '0'; } catch (e) { /* private mode */ }
+      const voKey = `${key}|${rivalKey}|${world.level}`;
+      if (vo && rivalKey && _voKey !== voKey) {
+        audio.voRelease();
+        const { all, first } = matchVoiceIds(key, rivalKey, world.level, world.buildings.filter((b) => b.landmarkId).map((b) => b.landmarkId));
+        loadingStatus.textContent = 'THE BOOTH TAKES ITS SEATS';
+        await audio.voPreload(all, first, (n, total) => {
+          const pct = Math.round(n / total * 100);
+          loadingBar.style.width = pct + '%'; loadingPct.textContent = pct + '%';
+          loadingStatus.textContent = `THE BOOTH TAKES ITS SEATS • ${n}/${total} LINES`;
+        });
+        _voKey = voKey;
+      }
+    }
     await _hudPrewarmEnd();
-    loadingScreen.classList.remove('visible');
 
     k = { root: glb.root, head: glb.head, tail: glb.tail, mixer: glb.mixer, glb };
   } else {
@@ -2371,6 +3834,7 @@ async function _startGameInner(key) {
   scene.add(sun.target);
   scene.add(k.root);
   state.kaiju = k;
+  if (gameMode === 'vs' && !localMatch && !onlineSession) await startDuel(key, loadingStatus);
   // _startingGame reset is handled by the outer try/finally in startGame().
 
   document.getElementById('menu').classList.add('hidden');
@@ -2404,22 +3868,59 @@ async function _startGameInner(key) {
   // falls back to a procedural ambient drone if no asset is present.
   audio.startMusic();
 
-  startWave(1);
+  achievements.beginRun({ mode: (localMatch || onlineSession) ? null : gameMode === 'title' ? 'wrestling' : gameMode === 'havoc' ? 'havoc' : null,
+    monster: key, level: world.level || selectedLevel });
+  if (gameMode === 'lone') {
+    const role = document.getElementById('lone-role').value;
+    const viewModel = await loadLoneView(role);
+    lone = new LoneSoldier({world, state, camera, role, viewModel,
+      pause:()=>togglePause(),
+      sound: () => audio.shoot(role==='infantry'?'rifle':role==='helicopter'?'heli':'tank'),
+      impactSound: (kind,strength)=>audio.meleeImpact(kind,strength),
+      handlingSound: phase=>audio.reloadPhase(phase), finish: won => {
+        gameOver(won); lone.hud.style.display = 'none';
+        document.getElementById('goTitle').textContent = won ? 'KAIJU NEUTRALIZED' : 'SOLDIER DOWN';
+        document.getElementById('goSubtitle').textContent = won ? 'The city survives. You held the line.' : 'The Kaiju prevailed. Redeploy and try again.';
+      }});
+    document.getElementById('powers').classList.add('hidden');
+    document.getElementById('help').classList.add('hidden');
+    document.getElementById('hud').classList.add('hidden');
+    document.getElementById('minimap').classList.add('hidden');
+  } else if (duel) {
+    showWaveBanner('VS', `${state.monsterCfg.name} vs ${duel.config.name}`);
+  } else _mode.start(); // waves: startWave(1); wrestling: the title match
+  applyEnvironmentStrength(scene,scene.userData.envStrength);
+  if(lone){
+    loadingStatus.textContent=`DEPLOYING ${lone.unit.name.toUpperCase()}`;
+    if(renderer.compileAsync)await renderer.compileAsync(scene,camera);
+    else renderer.compile(scene,camera);
+  }
+  await _preloadUpgradeArt(); // (the upgrade screen's art, decoded before play)
+  // Kaijupalooza!'s stage PAs (Chicago): their music fetched (desktop: decoded) before play
+  if (world.level === 'chicago') { loadingStatus.textContent = 'SOUNDCHECK'; await audio.stagePreload(); }
+  await _settleGpu([duel && duel.glb && duel.glb.root, lone && camera]); // (perf) the first frame's GPU work, behind the loading screen
+  loadingScreen.classList.remove('visible');
   // Effects not linked behind the menu: phones queue them all now, desktop
   // links them one at a time after the first frames
-  if (isMobile) _queueVfxLinks();
+  // (only a run that skipped the START prewarm: the procedural kaiju)
+  if (_vfxWarmLevel === world.level) { /* linked and drawn behind the loading screen */ }
+  else if (isMobile) _queueVfxLinks();
   else setTimeout(_linkVfxInSlices, 500);
-  _preloadUpgradeArt();
   if (!touchUI) _requestPointerLock();
 }
 let _helpDimTimer = 0;
+let _voKey = ''; // the match whose voice lines are loaded (audio.voPreload)
 /** Hide the in-run HUD (game over, quit to menu). */
 function _hideRunHUD() {
+  document.getElementById('local-controls').hidden = true;
+  document.getElementById('local-markers').hidden = true;
   document.exitPointerLock?.();
   document.getElementById('hud').classList.add('hidden');
   document.getElementById('powers').classList.add('hidden');
   document.getElementById('help').classList.add('hidden');
   document.getElementById('boss-bar').style.display = 'none';
+  grappleControls.hidden = true;
+  document.getElementById('vs-controls-hint').hidden = true;
   const oo = document.getElementById('wave-objective');
   if (oo) oo.style.display = 'none';
   const ce = document.getElementById('combo');
@@ -2488,7 +3989,7 @@ function buildPowersBar() {
     { key: '2', id: 'roar', name: cfg.roar.name, cost: cfg.roar.cost },
     { key: '3', id: 'charge', name: cfg.charge.name, cost: cfg.charge.cost },
     { key: 'SPC', id: 'stomp', name: 'STOMP', cost: 15 },
-    { key: 'Q',   id: 'ult',   name: 'ULTIMATE', cost: 100 },
+    { key: 'Q',   id: 'ult',   name: cfg.ultimateName || 'ULTIMATE', cost: 100 },
   ];
   for (const it of items) {
     it.short = it.id === 'ult' ? 'ULT' : it.name.trim().split(/\s+/).pop();
@@ -2505,10 +4006,16 @@ function buildPowersBar() {
       <span class="lbl">${it.short}</span>`;
     bar.appendChild(w);
     const pwEl = w.querySelector('.power');
+    if (!challengePowerAllowed(it.id)) {
+      w.classList.add('challenge-blocked'); pwEl.setAttribute('aria-disabled', 'true');
+      pwEl.title = 'Unavailable in this Power Trial';
+    }
     hudRefs.pw[it.id] = w;
     hudRefs.cd[it.id] = w.querySelector('.cd-num');
     const fire = (e) => {
       e.preventDefault();
+      _setKey('Power_' + it.id, true); // also a raw button for a mode's own bindings (ctx.input)
+      if (_pctl.external || !_pctl.powers || (it.id === 'ult' && !_pctl.ult)) return; // the body is spoken for
       if (it.id === 'beam') fireBeam();
       else if (it.id === 'roar') fireRoar();
       else if (it.id === 'charge') fireCharge();
@@ -2517,6 +4024,8 @@ function buildPowersBar() {
     };
     pwEl.addEventListener('touchstart', fire, { passive: false });
     pwEl.addEventListener('mousedown', fire);
+    const fireEnd = () => _setKey('Power_' + it.id, false);
+    for (const t of ['touchend', 'touchcancel', 'mouseup', 'mouseleave']) pwEl.addEventListener(t, fireEnd);
   }
 }
 
@@ -2663,6 +4172,46 @@ function toastMini(text, kind = '') {
   wrap.appendChild(el);
   setTimeout(() => el.remove(), 2200);
 }
+// Havoc callouts: the title match's callout (index.html .wr-call, src/wrestling/hud.js) for wave mode.
+// tier 'move' | 'landmark'; pre: the small line above ("DOWN GOES"); sub: the small line below.
+const HV_CALL_DUR = { move: 1.25, landmark: 1.9 };
+let _hvCalls = null;
+function havocCallout(text, sub = '', tier = 'move', pre = '') {
+  if (!_hvCalls) { const w = document.getElementById('hv-calls'); _hvCalls = w && w.children ? Array.from(w.children) : []; }
+  if (!_hvCalls.length || !text) return;
+  const now = performance.now();
+  // a landmark owns the screen while it is up
+  if (tier !== 'landmark' && _hvCalls.some((c) => c._tier === 'landmark' && c._until > now + 250)) return;
+  const node = _hvCalls[tier === 'landmark' ? 1 : 0] || _hvCalls[0];
+  const ms = (HV_CALL_DUR[tier] || HV_CALL_DUR.move) * 1000;
+  node._tier = tier; node._until = now + ms;
+  node.className = 'wr-call' + (tier === 'landmark' ? ' t-landmark' : '');
+  node.children[0].textContent = pre; node.children[1].textContent = text; node.children[2].textContent = sub;
+  if (node._anim) node._anim.cancel();
+  if (!node.animate) return;
+  node._anim = node.animate(_reducedMotion() ? [{ opacity: 1 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }] : [
+    { opacity: 0, transform: 'scale(1.8)' },
+    { opacity: 1, transform: 'scale(0.95)', offset: 110 / ms },
+    { opacity: 1, transform: 'scale(1.03)', offset: 190 / ms },
+    { opacity: 1, transform: 'scale(1)', offset: 260 / ms },
+    { opacity: 1, transform: 'scale(1.02)', offset: 1 - 220 / ms },
+    { opacity: 0, transform: 'translateY(-10px) scale(1.02)' },
+  ], { duration: ms, easing: 'linear', fill: 'none' });
+}
+const _reducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+// What the kaiju brings down in wave mode: a landmark by name, a tower, and a run of buildings one after another
+const HV_RUN = { gap: 1.7, steps: [3, 5, 8, 12, 18, 25, 40], words: ['', '', 'RAMPAGE', 'DEMOLITION', 'CITY BLOCK GONE', 'UNSTOPPABLE', 'TOTAL HAVOC'] };
+const _hvRun = { n: 0, t: -99 };
+function havocBuildingCall(b) {
+  const name = landmarkName(b);
+  const t = world.time || 0;
+  _hvRun.n = t - _hvRun.t <= HV_RUN.gap && t >= _hvRun.t ? _hvRun.n + 1 : 1;
+  _hvRun.t = t;
+  if (name) { havocCallout(name.toUpperCase() + '!', 'LANDMARK DESTROYED', 'landmark', 'DOWN GOES'); return; }
+  const i = HV_RUN.steps.indexOf(_hvRun.n);
+  if (i >= 0) havocCallout(`${_hvRun.n} BUILDINGS!`, HV_RUN.words[i]);
+  else if (_hvRun.n === 1 && b.h >= 40 && !b.fest) havocCallout('TOWER DOWN!');
+}
 function showWaveBanner(text, sub) {
   const el = document.getElementById('wave-banner');
   el.innerHTML = text + (sub ? `<small>${sub}</small>` : '');
@@ -2735,7 +4284,7 @@ function startWave(n) {
   const maxSpawnR = cityRadius - spawnMargin;
   // Levels with explicit bounds (Chicago) spawn inside the play rectangle and
   // off the water; ground units retry until both hold.
-  const bd = world.level !== 'tokyo' ? world.bounds : null;
+  const bd = world.bounds || null;
   const spawnOK = (x, z, air) => (bd
     ? x > bd.minX + spawnMargin && x < bd.maxX - spawnMargin && z > bd.minZ + spawnMargin && z < bd.maxZ - spawnMargin
       && (air || !world.isWater || !world.isWater(x, z))
@@ -2822,46 +4371,25 @@ function startWave(n) {
   for (const e of enemies) restrictShadowCasters(e.root);
 }
 
-// ---- Floating score popups (HTML overlay) ----
-const popupContainer = document.getElementById('popups');
-function spawnPopup(worldPos, text, color = '#ffee66') {
-  if (!popupContainer) return;
-  const el = document.createElement('div');
-  el.className = 'popup';
-  el.textContent = text;
-  el.style.color = color;
-  popupContainer.appendChild(el);
-  state.popups.push({ el, worldPos: worldPos.clone(), life: 1.1, maxLife: 1.1 });
-}
-// Reused projection vector so we don't clone Vector3 28x per frame
-const _popV = new THREE.Vector3();
-function updatePopups(dt) {
-  for (let i = state.popups.length - 1; i >= 0; i--) {
-    const p = state.popups[i];
-    p.life -= dt;
-    if (p.life <= 0) { p.el.remove(); state.popups.splice(i, 1); continue; }
-    const t = 1 - p.life / p.maxLife;
-    _popV.copy(p.worldPos);
-    _popV.y += t * 7;
-    _popV.project(camera);
-    if (_popV.z > 1 || _popV.z < -1) { p.el.style.opacity = '0'; continue; }
-    const x = (_popV.x * 0.5 + 0.5) * window.innerWidth;
-    const y = (-_popV.y * 0.5 + 0.5) * window.innerHeight;
-    p.el.style.transform = `translate(${x}px, ${y}px) scale(${1 + t * 0.4})`;
-    p.el.style.opacity = String(Math.max(0, 1 - t * 1.2));
-  }
-}
-
 // ---- Slow-motion on big moments ----
-function slowMo(scale, durSec) {
+// prio: a request below the priority of the slow-mo still running is dropped;
+// equal or higher replaces it (the classic callers are all 0: last one wins).
+function slowMo(scale, durSec, prio = 0) {
+  const now = performance.now();
+  if (now < state.slowMoUntil && prio < _slowPrio) return;
+  _slowPrio = prio;
   state.slowMoScale = scale;
-  state.slowMoUntil = performance.now() + durSec * 1000;
+  state.slowMoUntil = now + durSec * 1000;
 }
 
 // ---- Combo + scoring helpers ----
+// (_dmgSrc is set while damage dealt by someone other than the player is
+// being applied, e.g. the rival kaiju: none of that scores for the player)
 function comboMult() { return Math.min(5, 1 + state.combo * 0.1); }
 function bumpCombo() {
+  if (_dmgSrc) return;
   state.combo += 1;
+  achievements.havoc('combo', state.combo);
   state.comboTimer = state.comboMaxTimer;
   if (state.combo === 10) toastMini('COMBO x2!', 'good');
   if (state.combo === 25) toastMini('UNSTOPPABLE!', 'good');
@@ -2880,6 +4408,7 @@ const MULTIKILL_TIERS = [
   { label: 'KAIJU CARNAGE', color: 'good', score: 4000, slow: 0.25, slowDur: 0.40 },
 ];
 function registerKill() {
+  if (_dmgSrc) return;
   const now = world.time;
   if (now - (state._lastKillT || 0) <= MULTIKILL_WINDOW) {
     state._multikill = (state._multikill || 1) + 1;
@@ -2887,21 +4416,20 @@ function registerKill() {
     state._multikill = 1;
   }
   state._lastKillT = now;
+  achievements.havoc('multikill', state._multikill);
   const tier = MULTIKILL_TIERS[Math.min(state._multikill, MULTIKILL_TIERS.length - 1)];
   if (tier) {
     toastMini(`${tier.label} +${tier.score}`, tier.color);
     state.score += tier.score;
     if (tier.slow && typeof slowMo === 'function') slowMo(tier.slow, tier.slowDur);
-    if (state.kaiju) {
-      _tmpV1.copy(state.kaiju.root.position); _tmpV1.y += 18;
-      spawnPopup(_tmpV1, tier.label + '!', '#ffaa66');
-    }
   }
 }
 function addScore(base) {
+  if (_dmgSrc) return;
   state.score += Math.floor(base * comboMult());
 }
 function addRage(amount) {
+  if (_dmgSrc) return;
   state.rage = Math.min(state.maxRage, state.rage + amount * (state.upgrades?.rageGainMult || 1));
   if (state.rage >= state.maxRage && !state._announcedUlt) {
     state._announcedUlt = true;
@@ -2911,49 +4439,75 @@ function addRage(amount) {
 }
 
 // ---- Drop helper: spawn a pickup at world pos ----
+// A burst (an ultimate, a finisher, a body through a block) rolled a drop per
+// building: ~130 pickups in one frame, 4-6 draws each for 14 s (two thirds of
+// the frame's draw calls). At most MAX_PICKUPS lie around and two drop per
+// frame. A heart the player needs (under half health) still drops: one more
+// that frame, and over the cap it takes the place of the oldest non-heart.
+const MAX_PICKUPS = isMobile ? 10 : 24;
+let _dropT = -1, _dropN = 0;
 function maybeDropPickup(pos, source = 'building') {
+  if (_mode.id === 'wrestling') return; // (owner: no power-ups in the title match, whatever falls)
   const t = rollDrop(source);
   if (!t) return;
+  const heart = t === 'hp' && state.hp < state.maxHp * 0.5;
+  if (_dropT !== world.time) { _dropT = world.time; _dropN = 0; }
+  if (_dropN >= (heart ? 3 : 2)) return;
+  let live = 0;
+  for (const q of state.pickups) if (!q.dead) live++;
+  if (live >= MAX_PICKUPS) {
+    const old = heart && state.pickups.find((q) => !q.dead && q.type !== 'hp');
+    if (!old) return;
+    old.destroy(); // spliced by updateWorld's pickup loop
+  }
+  _dropN++;
   const p = new Pickup(t, pos.x, 2.5, pos.z);
   scene.add(p.root);
   state.pickups.push(p);
 }
 
 world.onTankKilled = () => {
-  state.tanksKilled++;
+  if (!_dmgSrc) achievements.havoc('kill', 'tank');
+  if (!_dmgSrc) state.tanksKilled++;
   audio.vehicleDestroyed('tank');
   addScore(250); addRage(8); bumpCombo(); registerKill();
   progressObjective('tanks');
 };
 world.onHeliKilled = () => {
-  state.helisKilled++;
+  if (!_dmgSrc) achievements.havoc('kill', 'heli');
+  if (!_dmgSrc) state.helisKilled++;
   audio.vehicleDestroyed('heli');
   addScore(350); addRage(10); bumpCombo(); registerKill();
 };
 world.onMechKilled = () => {
-  state.mechsKilled++;
+  if (!_dmgSrc) achievements.havoc('kill', 'mech');
+  if (!_dmgSrc) state.mechsKilled++;
   addScore(700); addRage(18); bumpCombo(); registerKill();
 };
 world.onJetKilled = () => {
-  state.jetsKilled++;
+  if (!_dmgSrc) achievements.havoc('kill', 'jet');
+  if (!_dmgSrc) state.jetsKilled++;
   audio.vehicleDestroyed('jet');
   addScore(450); addRage(12); bumpCombo(); registerKill();
   toastMini('JET DOWN!', 'good');
 };
 world.onArtilleryKilled = () => {
-  state.artilleryKilled++;
+  if (!_dmgSrc) achievements.havoc('kill', 'artillery');
+  if (!_dmgSrc) state.artilleryKilled++;
   addScore(400); addRage(10); bumpCombo(); registerKill();
 };
 world.onSoldierKilled = () => {
-  state.soldiersKilled++;
+  if (!_dmgSrc) achievements.havoc('kill', 'soldier');
+  if (!_dmgSrc) state.soldiersKilled++;
   addScore(50); addRage(2); registerKill();
 };
 world.onBossKilled = () => {
+  challengeMode?.kill('boss', _dmgSrc || 'player');
+  if (!_dmgSrc) achievements.havoc('kill', 'boss');
   state.bossesKilled++;
   addScore(5000); addRage(40);
   toast('BOSS DESTROYED · +5000', 'good');
   document.getElementById('boss-bar').style.display = 'none';
-  if (state.boss) spawnPopup(state.boss.root.position.clone().setY(14), '+5000', '#ff66aa');
   state.boss = null;
   slowMo(0.25, 0.7);
   world.shake(2.0, 1.0);
@@ -2971,34 +4525,30 @@ world.onBossSlam = () => {
 };
 world.onBoatSunk = (x, z) => boatSunk(world, x, z);
 world.onCarDestroyed = () => {
-  state.carsCrushed++;
   audio.carCrush();
+  if (_dmgSrc) return; // not the player's doing
+  state.carsCrushed++;
+  achievements.havoc('cars');
   addScore(80); addRage(2);
   progressObjective('cars');
 };
 world.onCivilianStomped = () => {
-  state.civiliansStomped++;
   audio.scream();
+  if (_dmgSrc) return; // not the player's doing
+  state.civiliansStomped++;
   addScore(35); addRage(1);
   progressObjective('civilians');
-  // Tiny popup so the player gets feedback on every flatten
-  if (state.kaiju) {
-    _tmpV1.copy(state.kaiju.root.position); _tmpV1.y += 6;
-    spawnPopup(_tmpV1, '+35', '#ffaaaa');
-  }
 };
 world.onPickup = (type, pos) => {
+  achievements.havoc('pickups');
   audio.pickup(type);
   if (pos) world.spawnSparks(pos.clone().setY(2.5), 12);
   if (type === 'hp') {
     state.hp = Math.min(state.maxHp, state.hp + 25);
-    if (pos) spawnPopup(pos.clone().setY(4), '+25 HP', '#66ff99');
   } else if (type === 'rage') {
     addRage(30);
-    if (pos) spawnPopup(pos.clone().setY(4), '+30 RAGE', '#88ccff');
   } else if (type === 'score') {
     addScore(500);
-    if (pos) spawnPopup(pos.clone().setY(4), '+500', '#ffcc44');
   }
 };
 // One objective channel: the chip at the top of the HUD. Completion turns
@@ -3025,11 +4575,12 @@ function updateWaveObjectiveText(bonus) {
 }
 function progressObjective(kind) {
   const obj = state.waveObjective;
-  if (!obj || obj.complete || obj.kind !== kind) return;
+  if (!obj || obj.complete || obj.kind !== kind || _dmgSrc) return;
   obj.current++;
   let shown = 0;
   if (obj.current >= obj.goal) {
     obj.complete = true;
+    achievements.havoc('objectives');
     const bonus = 1500 + state.wave * 250;
     addScore(bonus);
     shown = Math.floor(bonus * comboMult());
@@ -3047,8 +4598,14 @@ function progressObjective(kind) {
 }
 
 world.onBuildingDestroyed = (b) => {
-  _miniDirty = true; // its minimap dot goes
+  challengeMode?.building(b, _dmgSrc || 'player');
+  _miniErase(b); // its minimap dot goes
+  if (_mode.onBuildingDestroyed) _mode.onBuildingDestroyed(b, _dmgSrc || 'player');
+  // Brought down by someone else (the rival kaiju): no score, rage, combo, objective or pickup
+  if (_dmgSrc) { audio.collapse(); return; }
   state.buildingsDestroyed++;
+  achievements.havoc('building', b);
+  if (_mode.id !== 'wrestling') havocBuildingCall(b); // (the title match calls its own: spots.js, match.js)
   audio.collapse();
   progressObjective('buildings');
   const base = Math.floor(b.maxHp * 1.5);
@@ -3057,11 +4614,37 @@ world.onBuildingDestroyed = (b) => {
   bumpCombo();
   // Drop a pickup at the rubble
   maybeDropPickup(b.group.position.clone(), 'building');
-  // Floating "+N" with combo multiplier shown
-  const shown = Math.floor(base * comboMult());
-  spawnPopup(b.group.position.clone().setY(b.h * 0.6), `+${shown}`,
-    state.combo >= 5 ? '#ff66aa' : '#ffee66');
 };
+
+// Confirm contacts without amplifying continuous beam ticks or rival/environment damage.
+const combatMarker = document.getElementById('combat-hit-confirm');
+const reducedCombatMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let combatHitUntil = 0, combatKillUntil = 0, lastCombatImpact = -Infinity;
+world.onMilitaryHit = (enemy, damage, killed) => {
+  if (_dmgSrc) return;
+  const now = performance.now();
+  if (achievements.mode === 'havoc') {
+    combatHitUntil = Math.max(combatHitUntil, now + (killed ? 190 : 120));
+    if (killed) combatKillUntil = now + 190;
+    combatMarker.classList.toggle('kill', now < combatKillUntil);
+    combatMarker.hidden = state.paused || state.gameOver;
+  }
+  if (now - (enemy._lastImpactAt ?? -Infinity) < 100 && !killed) return;
+  enemy._lastImpactAt = now;
+  _tmpV1.copy(enemy.root.position); _tmpV1.y += enemy.type === 'boss' ? 9 : enemy.type === 'mech' ? 5 : enemy.type === 'soldier' ? 1 : 2;
+  world.spawnHitPulse(_tmpV1, killed ? 0xffcc66 : enemy.armored ? 0x99dfff : 0xffffff);
+  world.spawnSparks(_tmpV1, enemy.armored ? 6 : 3);
+};
+function militaryContactFeedback(kind, armored) {
+  const now = performance.now();
+  if (now - lastCombatImpact < 180 || achievements.mode !== 'havoc') return;
+  lastCombatImpact = now;
+  audio.meleeImpact(kind === 'stomp' ? 'stomp' : 'punch', armored ? .85 : .55);
+  if (!reducedCombatMotion) {
+    hitStop(kind === 'stomp' ? .055 : armored ? .045 : .03);
+    world.shake(kind === 'stomp' ? .22 : .12, .12);
+  }
+}
 
 // ---- Artillery shell support (parabolic) ----
 world.spawnArtilleryShell = (origin, target) => {
@@ -3080,30 +4663,45 @@ world.spawnArtilleryShell = (origin, target) => {
 
   // Ground marker at predicted impact
   const ring = new THREE.Mesh(
-    new THREE.RingGeometry(2.5, 3.0, 24),
+    new THREE.RingGeometry(17.2, 18.0, 48),
     new THREE.MeshBasicMaterial({ color: 0xff3344, side: THREE.DoubleSide, transparent: true, opacity: 0.6 })
   );
   ring.rotation.x = -Math.PI / 2;
   ring.position.set(target.x, 0.3, target.z);
+  const countdown = new THREE.Mesh(ring.geometry, ring.material.clone());
+  countdown.material.opacity = .35; ring.add(countdown);
   scene.add(ring);
 
   state.artyShells.push({
     mesh: m, ring, vel: new THREE.Vector3(vx, vy, vz),
-    target, life: T + 1.0, damage: 25, gravity: g,
+    target: target.clone(), life: T + 1.0, damage: 25, gravity: g,
   });
 };
 
-function gameOver(victory) {
+// text (optional; else the mode's own, else the classic strings):
+// { title, subtitle, waveLabel, waveValue (the "Waves Survived" row),
+//   keepPose (the mode has posed the kaiju: no death / dance clip from here) }
+function gameOver(victory, text) {
+  if (state.gameOver) return;
+  if (challengeRun && !challengeRun.result) challengeMode?.finishFromGameOver();
+  playerHistory.finish(victory ? 'won' : 'lost', { score: state.score, wave: state.wave,
+    ...(challengeRun?.result ? { seconds: challengeRun.result.time, medal: challengeRun.result.medal } : {}) });
+  achievements.havoc('score', state.score);
+  achievements.flush();
+  if (achievements.mode === 'havoc') achievements.endRun();
   state.gameOver = true;
+  if (onlineSession?.seat === 0) _wr?.finish?.(victory);
+  wrestling?.reset();
+  text = text || _mode.gameOverText(victory) || null;
   // Play death or dance animation on GLB model
-  if (state.kaiju && state.kaiju.glb) {
+  if (state.kaiju && state.kaiju.glb && !(text && text.keepPose)) {
     const glb = state.kaiju.glb;
-    if (victory) {
+    if (lone ? !victory : victory) {
       // As a one-shot so per-frame locomotion 'idle' can't override it.
       kaijuOneShot(['dance'], 0.3);
     } else {
-      // Godzilla/Mechra have a death anim (hold: stay on the final frame).
-      // Rigs without one (Tridon) get a procedural topple instead of
+      // Every bundled kaiju has a death anim (hold: stay on the final frame).
+      // A rig without one gets a procedural topple instead of
       // standing upright on a stomp end-frame.
       if (!kaijuOneShot(['death', 'dead'], 0.2, 1, { hold: true })) {
         kaijuOneShot(['stomp'], 0.2, 1.6, { hold: true });
@@ -3112,21 +4710,71 @@ function gameOver(victory) {
     }
   }
   _hideRunHUD();
+  _mode.onGameOver(victory);
   const goEl = document.getElementById('gameover');
-  document.getElementById('goTitle').textContent = victory ? `${LEVELS[world.level || 'tokyo'].name} FALLS` : 'DEFEATED';
-  document.getElementById('goSubtitle').textContent = victory
+  if (challengeRun?.result) {
+    const r = challengeRun.result, m = challengeRun.mission;
+    const medal = ['NO MEDAL', 'BRONZE', 'SILVER', 'GOLD'][r.medal];
+    text = { title: r.won ? `${medal} MEDAL` : 'MISSION FAILED',
+      subtitle: `${m.name.toUpperCase()} · ${LEVELS[m.city].name} · ${r.reason}`,
+      waveLabel: 'Mission Time', waveValue: missionClock(Math.floor(r.time)) };
+    goEl.classList.add('hc-result');
+    const detail = document.getElementById('hc-result'); detail.hidden = false;
+    detail.textContent = `${r.personalBest ? '★ NEW PERSONAL BEST · ' : ''}${r.best.bestTime === null ? 'NO RECORD YET' : 'BEST ' + missionClock(Math.floor(r.best.bestTime))} · ${cityChallenges.persistent ? 'MEDALS SAVED' : 'SESSION PROGRESS ONLY'}`;
+    document.getElementById('hc-next-btn').hidden = false;
+    if (r.won) audio.achievement(r.medal === 3 ? 'gold' : r.medal === 2 ? 'silver' : 'bronze');
+  }
+  if (tourRun) {
+    const result = tourRun.result;
+    text = { ...(text || {}), keepPose: true, waveLabel: 'Falls Won',
+      waveValue: `${_wr.W.match.state.playerFalls} - ${_wr.W.match.state.rivalFalls}`,
+      title: result?.won ? tourRun.final ? 'WORLD CHAMPION' : 'CITY BELT WON' : 'THE TOUR CONTINUES',
+      subtitle: result?.won ? tourRun.final
+        ? `${state.monsterCfg.name} · UNDISPUTED WORLD HEAVYWEIGHT CHAMPION · ALL SIX CITY BELTS`
+        : `${tourRun.name.toUpperCase()} CONQUERED · ${result.belts} OF 6 CITY BELTS · ${championshipTour.persistent ? 'PROGRESS SAVED' : 'SESSION PROGRESS ONLY'}`
+        : `${tourRun.name.toUpperCase()} · RETRY THIS MATCH · YOUR EARNED BELTS ARE SAFE`,
+    };
+    goEl.classList.add('tour-result');
+    document.getElementById('goAgainBtn').textContent = 'EXIT TOUR';
+    goEl.classList.toggle('tour-champion', !!(result?.won && tourRun.final));
+    document.getElementById('wr-belt-name').textContent = tourRun.final ? 'WORLD HEAVYWEIGHT' : `${tourRun.name.toUpperCase()} HEAVYWEIGHT`;
+    const next = document.getElementById('tour-next-btn');
+    next.hidden = false;
+    next.textContent = !result?.won ? 'RETRY TOUR MATCH' : result.complete ? 'VIEW CHAMPION’S TROPHY' : result.belts === 6 ? 'WORLD TITLE SHOT' : 'NEXT CITY';
+    if (result?.won && tourRun.final) audio.achievement('platinum');
+  }
+  if (localMatch && !onlineSession && _wr) {
+    const m = _wr.W.match.state;
+    text = { keepPose: true, title: `PLAYER ${victory ? 1 : 2} WINS`,
+      subtitle: `${state.monsterCfg.name} vs ${MONSTERS[_rivalCache.key].name} · ${LEVELS[world.level].name} · LOCAL ${localMatch.versus ? 'BRAWL' : 'WRESTLING'}`,
+      waveLabel: 'Falls · P1 – P2', waveValue: `${m.playerFalls} – ${m.rivalFalls}` };
+  }
+  document.getElementById('goTitle').textContent = (text && text.title)
+    || (victory ? `${LEVELS[world.level || 'tokyo'].name} FALLS` : 'DEFEATED');
+  document.getElementById('goSubtitle').textContent = (text && text.subtitle) || (victory
     ? 'The kaiju reigns supreme.'
-    : 'The military has prevailed...';
+    : 'The military has prevailed...');
+  if (duel) {
+    if (!victory) duel.glb.playOnce('dance', .3);
+    const winner = victory ? state.monsterCfg.name : duel.config.name;
+    const loser = victory ? duel.config.name : state.monsterCfg.name;
+    document.getElementById('goTitle').textContent = `${winner.toUpperCase()} WINS`;
+    document.getElementById('goSubtitle').textContent = `${loser} went down in ${LEVELS[world.level || 'tokyo'].name}.`;
+  }
   if (victory) goEl.classList.add('victory');
   else goEl.classList.remove('victory');
   audio.gameOver();
   audio.stopMusic();
-  const isNewHigh = trySetHighScore(state.score);
+  const isNewHigh = !duel && !localMatch && !onlineSession && trySetHighScore(state.score);
   const newHighEl = document.getElementById('newHighScore');
   if (newHighEl) newHighEl.style.display = isNewHigh ? 'block' : 'none';
-  document.getElementById('goHighScore').textContent = getHighScore().toLocaleString();
+  const highScore = document.getElementById('goHighScore');
+  highScore.textContent = getHighScore().toLocaleString();
+  highScore.closest('.stats-row').hidden = !!duel || !!localMatch || !!onlineSession;
   document.getElementById('finalScore').textContent = state.score.toLocaleString();
-  document.getElementById('finalWave').textContent = state.wave;
+  document.getElementById('finalWaveLabel').textContent = duel ? 'Duel Result' : (text && text.waveLabel) || 'Waves Survived';
+  document.getElementById('finalWave').textContent = duel ? (victory ? 'Won' : 'Lost') : text && text.waveValue !== undefined ? text.waveValue : state.wave;
+  document.getElementById('finalTanks').closest('.stats-row').hidden = !!duel;
   document.getElementById('finalBuildings').textContent = state.buildingsDestroyed;
   const totalKills = state.tanksKilled + state.helisKilled + state.mechsKilled +
                      state.jetsKilled + state.artilleryKilled + state.soldiersKilled +
@@ -3136,15 +4784,29 @@ function gameOver(victory) {
   const mins = Math.floor(state.elapsedTime / 60);
   const secs = Math.floor(state.elapsedTime % 60);
   document.getElementById('finalTime').textContent = mins + ':' + String(secs).padStart(2, '0');
+  // PLAY AGAIN says what it replays; the cursor (keys / pad) starts on it, or on the Title Match's own first button
+  { const rs = document.querySelector('#goRetryBtn small'), m = MONSTERS[state.monsterKey];
+    if (rs) rs.textContent = m ? `${m.name.toUpperCase()} · ${LEVELS[world.level || selectedLevel]?.name || ''}` : ''; }
   goEl.classList.remove('hidden');
+  _menuPad.focused = 0; _sheetWasUp = false;
+  requestAnimationFrame(() => _setFocus(_sheetTargets(), 0));
 }
 
 // ------------------------- Powers / damage -------------------------
 // isTrample = true means the damage source is a footstep stomp. Armoured
 // enemies (mech, boss) shrug most of it off - the player has to commit
 // to a real attack to kill them rather than just jogging through.
-function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample = false) {
-  amount = amount * (state.upgrades?.dmgMult || 1);
+// kind names the attack for whoever is hit ('melee' | 'roar' | 'charge' |
+// 'stomp' | 'ult' | 'atomic' | 'military' | 'aoe'). src: who dealt it - null
+// or 'player' = the player (upgrade bonus, score, rage, combo); anything else
+// ('rival', 'env') gets no bonus and credits nobody, and 'rival' cannot hit
+// the rival itself. The player is never damaged here.
+// rivalScale: share of the damage main's VS rival (duel) takes from this hit.
+function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample = false, kind = 'aoe', src = null, rivalScale = 1) {
+  const other = src && src !== 'player' ? src : null;
+  if (!other) amount = amount * (state.upgrades?.dmgMult || 1);
+  const srcWas = _dmgSrc;
+  _dmgSrc = other;
   const radiusSq = radius * radius;
   // Spatial-grid query so we only touch buildings in nearby cells
   const grid = world.buildingGrid;
@@ -3162,25 +4824,27 @@ function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample =
     });
   }
   // Damage enemies
+  let militaryContacts = 0, armoredContact = false;
   for (let i = 0; i < world.enemies.length; i++) {
     const e = world.enemies[i];
     if (e.dead) continue;
-    if (!isAerialAlso && e.type === 'heli') continue;
+    if (!isAerialAlso && (e.type === 'heli' || e.type === 'jet')) continue;
     const ep = e.root.position;
     const dx = ep.x - center.x;
     const dz = ep.z - center.z;
     if (dx * dx + dz * dz < radiusSq) {
       const dealt = (isTrample && e.armored) ? amount * 0.15 : amount;
-      e.damage(dealt, world);
-      _tmpV1.set(ep.x, ep.y + 4, ep.z);
-      world.spawnHitPulse(_tmpV1, 0xffffff);
-      if (e.dead && e.type !== 'soldier') {
-        _tmpV2.set(ep.x, ep.y + 8, ep.z);
-        spawnPopup(_tmpV2,
-          e.type === 'boss' ? '+5000' : (e.type === 'mech' ? '+700' : (e.type === 'jet' ? '+450' : '+250')),
-          '#ffee44');
-      }
+      if (e !== duel && dealt > 0) { militaryContacts++; armoredContact ||= !!e.armored; }
+      e.damage(e === duel ? dealt * rivalScale : dealt, world);
+      if (e === duel) { _tmpV1.set(ep.x, ep.y + 4, ep.z); world.spawnHitPulse(_tmpV1, 0xffffff); }
     }
+  }
+  // The rival kaiju (wrestling): a body-sized target, so its radius counts.
+  // Footstep trample is not an attack on it.
+  if (_rival && _rival.targetable && !isTrample && other !== 'rival') {
+    const rp = _rival.root.position;
+    const dx = rp.x - center.x, dz = rp.z - center.z, reach = radius + _rival.radius;
+    if (dx * dx + dz * dz < reach * reach) _rival.takeHit(amount, kind, center.x, center.z);
   }
   // Catch cars + civilians too -- any attack in their radius should
   // wreck them outright, not just stomping. Both are 1-shot squishy.
@@ -3210,6 +4874,9 @@ function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample =
     const n = world.crowdHit(center.x, center.z, radiusSq);
     for (let i = 0; i < Math.min(n, 3); i++) world.onCivilianStomped();
   }
+  _dmgSrc = srcWas;
+  if (militaryContacts && !other && !isTrample && ['melee', 'stomp', 'charge'].includes(kind)) militaryContactFeedback(kind, armoredContact);
+  return militaryContacts;
 }
 
 // Aim assist: the live enemy closest to the ray (origin, dir) within
@@ -3223,8 +4890,11 @@ function _assistTarget(origin, dir, maxAngle, maxDist, groundOnly, maxAngleGroun
   const fl = Math.hypot(dir.x, dir.z) || 1;
   const fx = dir.x / fl, fz = dir.z / fl;
   const cosAir = Math.cos(maxAngle), cosGround = Math.cos(maxAngleGround);
-  for (const e of world.enemies) {
-    if (e.dead) continue;
+  // (the rival kaiju, when there is one, is a ground candidate like any other)
+  const list = world.enemies, n = list.length;
+  for (let i = 0; i <= n; i++) {
+    const e = i < n ? list[i] : (_rival ? _rivalView : null);
+    if (!e || e.dead) continue;
     const air = e.type === 'heli' || e.type === 'jet';
     if (groundOnly && air) continue;
     const cosMax = air ? cosAir : cosGround;
@@ -3244,7 +4914,7 @@ function _assistTarget(origin, dir, maxAngle, maxDist, groundOnly, maxAngleGroun
 // bounds once (lazily cached; 0.35x the max horizontal extent so arms and
 // cannons don't hold the kaiju off), kaiju radius matches the building
 // collision. Small units are crushed instead (crushUnderfoot).
-const _SOLID_TYPES = new Set(['boss', 'mech']);
+const _SOLID_TYPES = new Set(['boss', 'mech', 'rival']);
 const _solidBox = new THREE.Box3();
 const _solidSize = new THREE.Vector3();
 function resolveBigEnemyCollisions(pos) {
@@ -3281,10 +4951,6 @@ function crushUnderfoot() {
     const dx = ep.x - p.x, dz = ep.z - p.z;
     if (dx * dx + dz * dz < r * r) {
       e.damage(999, world);
-      if (e.dead && e.type !== 'soldier') {
-        _tmpV2.set(ep.x, ep.y + 6, ep.z);
-        spawnPopup(_tmpV2, 'CRUSHED!', '#ffee44');
-      }
     }
   }
 }
@@ -3323,7 +4989,7 @@ function kaijuOneShot(names, fade = 0.15, timeScale = 1, opts) {
 }
 
 // Gorrak's atomic breath detonation (atomicBlast.js calls this at the
-// detonation instant, a beat after the bolt arrives). Radial damage with
+// detonation instant, when the bolt arrives). Radial damage with
 // falloff: the core flattens what it touches, the outer ring softens.
 const ATOMIC_RANGE = 190;
 const ATOMIC_CORE_R = 30, ATOMIC_OUTER_R = 60;
@@ -3336,18 +5002,96 @@ function _atomicDetonate(pos) {
   world.spawnSmokeColumn(_tmpV2.set(pos.x, 0, pos.z).clone(), isMobile ? 28 : 55);
   if (!isMobile) world.spawnExplosion(_tmpV2.set(pos.x, Math.max(pos.y, 6), pos.z).clone(), 3); // fireball + pooled light
   world.shake(1.5, 0.9);
-  damageInRadius(pos, ATOMIC_CORE_R, cfg.damage * 2.2, true);
-  damageInRadius(pos, ATOMIC_OUTER_R, cfg.damage * 0.5, true);
+  damageInRadius(pos, ATOMIC_CORE_R, cfg.damage * 2.2, true, false, 'atomic', null, .3);
+  damageInRadius(pos, ATOMIC_OUTER_R, cfg.damage * 0.5, true, false, 'atomic', null, .3);
   waterImpact(world, pos.x, pos.z, 3, 'ult');
   if (typeof audio.atomicBlast === 'function') audio.atomicBlast(isMobile ? 0.8 : 1);
   else audio.explosion(3);
 }
 
+const atomicCoverQuery = new StructureRayQuery();
+
+function beginAtomicBreath(cfg) {
+  const kaiju = state.kaiju;
+  const origin = new THREE.Vector3();
+  const aim = _aimDir(new THREE.Vector3());
+  const dir = aim.clone();
+  const ray = new THREE.Ray(origin, dir);
+  let building, enemy;
+  const damage = cfg.damage * (state.upgrades.dmgMult || 1);
+  const getMouth = (point) => {
+    kaiju.head.getWorldPosition(point);
+    point.y += 1;
+    point.addScaledVector(dir, 5.5);
+  };
+  getMouth(origin);
+
+  fireAtomicBreath(scene, origin, dir, ATOMIC_RANGE, cfg.color, pos => {
+    if (state.gameOver || state.kaiju !== kaiju) return;
+    if (building && !building.destroyed) building.damage(damage, pos, world);
+    if (enemy && !enemy.dead) {
+      _tmpV1.copy(enemy.root.position);
+      _tmpV1.y += enemy.aimY || 3;
+      if (_tmpV1.distanceToSquared(pos) <= 100) enemy.damage(damage * (enemy === duel ? .55 : .7), world);
+    }
+    _atomicDetonate(pos);
+  }, {
+    kaijuRoot: kaiju.root, world, getMouth,
+    onRelease() {
+      getMouth(origin);
+      const target = _assistTarget(origin, aim, .25, ATOMIC_RANGE, false, .35);
+      if (target) {
+        dir.copy(target.root.position);
+        dir.y += target.aimY || 3;
+        dir.sub(origin).normalize();
+      }
+
+      let distance = ATOMIC_RANGE;
+      if (dir.y < -1e-3) distance = Math.min(distance, -origin.y / dir.y);
+      const cover = atomicCoverQuery.nearest(world, ray, distance, true, .5);
+      if (cover) {
+        distance = cover.distance;
+        building = cover.building;
+      }
+      for (const candidate of world.enemies) {
+        if (candidate.dead) continue;
+        _tmpV1.copy(candidate.root.position).sub(origin);
+        _tmpV1.y += 3;
+        const along = _tmpV1.dot(dir);
+        if (along <= 0 || along >= distance) continue;
+        const lateralSq = Math.max(0, _tmpV1.lengthSq() - along * along);
+        if (lateralSq > 36) continue;
+        distance = along;
+        enemy = candidate;
+        building = null;
+      }
+      // The title match's rival: the same test around its chest, grown by its body
+      if (_rival && !_rivalView.dead) {
+        _tmpV1.copy(_rival.root.position).sub(origin);
+        _tmpV1.y += _rivalView.aimY;
+        const along = _tmpV1.dot(dir), tube = 6 + _rival.radius;
+        if (along > 0 && along < distance && Math.max(0, _tmpV1.lengthSq() - along * along) <= tube * tube) {
+          distance = along; enemy = _rivalView; building = null;
+        }
+      }
+      world.shake(.3, .4);
+      audio.beam();
+      return { origin, dir, distance };
+    },
+  });
+  audio.atomicCharge?.();
+}
+
 function fireBeam() {
+  if (onlineSession?.seat === 1) return onlineSession.queuePower('beam');
+  if (!challengePowerAllowed('beam')) return;
+  if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   const cfg = state.monsterCfg.beam;
   if (state.rage < cfg.cost || state.cooldowns.beam > 0) return;
   state.rage -= cfg.cost;
+  achievements.havoc('power', 'beam');
   const variant = state.monsterCfg.variant;
+  const profile = KAIJU_POWERS[variant];
   // Gorrak's breath ends in an atomic detonation: a longer recharge
   const atomic = variant === 'gojira';
   state.cooldowns.beam = atomic ? 6.0 : 4.0;
@@ -3358,48 +5102,90 @@ function fireBeam() {
     const anim = v === 'ghidorah' ? 'cast1' : v === 'mecha' ? 'cast1' : 'skill1';
     kaijuOneShot([anim, 'skill1'], 0.15, 1.3, { commit: 0.6 });
   }
+  if (atomic) {
+    beginAtomicBreath(cfg);
+    return;
+  }
   state.kaiju.head.getWorldPosition(_beamOrigin);
   _beamOrigin.y += 1;
   // direction = camera forward, biased horizontally toward enemies
-  camera.getWorldDirection(_beamDir);
-  _beamDir.y *= 0.4; _beamDir.normalize();
+  _aimDir(_beamDir);
   _beamOrigin.addScaledVector(_beamDir, 5.5);
 
-  const length = atomic ? ATOMIC_RANGE : 260;
+  const length = profile?.range ?? 260;
   // Snap onto an enemy near the aim (horizontal angle only): ground units
   // within ~20 deg (they sit far below the beam's pitch and are small),
   // air units within ~14 deg. The snapped target is hit directly below,
   // not via the tube test, so a snap can't visually connect yet miss.
   const tgt = _assistTarget(_beamOrigin, _beamDir, 0.25, length, false, 0.35);
   if (tgt) {
-    _tmpV1.copy(tgt.root.position); _tmpV1.y += 3;
+    _tmpV1.copy(tgt.root.position); _tmpV1.y += tgt.aimY || 3; // (a kaiju-sized target: its chest)
     _beamDir.subVectors(_tmpV1, _beamOrigin).normalize();
   }
-  // The atomic breath travels as a bolt instead (fired below, once the
-  // detonation point is known)
-  if (!atomic) world.spawnBeam(_beamOrigin, _beamDir, length, cfg.color, cfg.glow);
+
   world.shake(0.3, 0.4);
   audio.beam();
-  if (atomic && typeof audio.atomicCharge === 'function') audio.atomicCharge();
 
+  // Hit detection along ray -- single raycast against the global body IM
+  _beamRay.set(_beamOrigin, _beamDir);
+  _beamRay.near = 0.5; _beamRay.far = length;
+  const beamDmg = cfg.damage * (state.upgrades.dmgMult || 1);
+  // The beam stops at the NEAREST building, whether it's an instance in
+  // bodiesIM (procedural) or a GLB tower (customMesh, not in bodiesIM, so
+  // tested via its footprint AABB). Exactly one building takes the hit,
+  // so nothing can be damaged twice by one shot.
+  let impactDist = length;
+  let hitB = null;
+  const groundDist = _beamDir.y < -1e-3 ? -_beamOrigin.y / _beamDir.y : Infinity;
+  if (world.bodiesIM) {
+    const hits = _beamRay.intersectObject(world.bodiesIM, false);
+    for (let hi = 0; hi < hits.length; hi++) {
+      const h = hits[hi];
+      const b = world.buildings[h.instanceId];
+      if (!b || b.destroyed) continue;
+      impactDist = h.distance; hitB = b; _beamImpact.copy(h.point);
+      break;
+    }
+  }
+  const nearestGLB = _rayNearestGLBBuilding(_beamRay.ray, impactDist, _beamBoxHit);
+  if (nearestGLB) { hitB = nearestGLB.b; impactDist = nearestGLB.d; _beamImpact.copy(_beamBoxHit); }
+  if (profile && groundDist > 0 && groundDist < impactDist) {
+    hitB = null;
+    impactDist = groundDist;
+    _beamImpact.copy(_beamOrigin).addScaledVector(_beamDir, groundDist).setY(0);
+  }
+  if (hitB) {
+    const hp = _beamImpact.clone();
+    hitB.damage(beamDmg, hp, world);
+    world.spawnExplosion(hp, 0.8);
+    // Variant-specific impact signature at the hit point
+    if (variant === 'mecha') {
+      // Plasma cannon: secondary explosion ring for double-impact
+      world.spawnShockwave(hp.clone().setY(0.3), cfg.color, 14);
+    } else if (variant === 'ghidorah') {
+      // Final lightning crack from origin to hit point
+      world.effects.push(makeChainLightning(world, _beamOrigin, hp, cfg.color, 0.3));
+    }
+  }
+  if (groundDist > 0 && groundDist < impactDist) {
+    impactDist = groundDist;
+    _beamImpact.copy(_beamOrigin).addScaledVector(_beamDir, groundDist).setY(0);
+  }
+  const visualLength = Math.max(1, impactDist);
+  if (profile) {
+    world.spawnKaijuPower(state.monsterCfg, 'beam', _beamOrigin, { direction: _beamDir, extent: visualLength });
+  }
+  if (variant === 'mecha') world.spawnBeam(_beamOrigin, _beamDir, visualLength, cfg.color, cfg.glow);
   // Per-variant beam signature: a few extras spawned alongside the beam.
   if (variant === 'ghidorah') {
-    // GRAVITY BEAM = a continuous chain of lightning bolts running the
-    // FULL beam length, plus extra branching arcs every 50u for the
-    // electrical-storm read. Bolts are thick + last 0.65s so they're
-    // dominant, not a subtle fork next to a green tube.
-    //
-    // Visibility from the chase cam: the camera looks straight down the
-    // beam from behind Tridon, so bolts ON the beam axis were end-on and
-    // hidden by its wings/body. The main bolt now starts 10 u ahead of the
-    // head and coils around the axis (helix, radius ~3.5 u), and two
-    // extra bolts leap from the wing tips (beside the body, in view) and
-    // converge onto the beam ~50 u out.
+    // Electrical discharge has no solid beam tube: narrow re-striking
+    // branches converge on the first visible contact, with wing arcs
+    // keeping the discharge readable from the chase camera.
     const right = _tmpV1.crossVectors(_beamDir, THREE.Object3D.DEFAULT_UP).normalize().clone();
     const up2 = new THREE.Vector3().crossVectors(right, _beamDir).normalize();
     const SEGS = 6;
-    const START = 10;
-    const segLen = (length - START) / SEGS;
+    const START = Math.min(10, visualLength * .15);
+    const segLen = (visualLength - START) / SEGS;
     const ph0 = Math.random() * Math.PI * 2;
     const helix = (i) => {
       const p = _beamOrigin.clone().addScaledVector(_beamDir, START + i * segLen);
@@ -3416,12 +5202,12 @@ function fireBeam() {
     for (const side of [-1, 1]) {
       const wing = _beamOrigin.clone()
         .addScaledVector(right, side * 11).addScaledVector(up2, 4).addScaledVector(_beamDir, -2);
-      const meet = _beamOrigin.clone().addScaledVector(_beamDir, 45 + Math.random() * 15);
+      const meet = _beamOrigin.clone().addScaledVector(_beamDir, Math.min(visualLength, 45 + Math.random() * 15));
       world.effects.push(makeChainLightning(world, wing, meet, cfg.color, 1.2, 10));
     }
     // Branching forks coming off the main bolt
     for (let f = 0; f < 5; f++) {
-      const distAlong = 40 + Math.random() * (length - 80);
+      const distAlong = visualLength * (.2 + Math.random() * .6);
       const fromP = _beamOrigin.clone().addScaledVector(_beamDir, distAlong);
       const toP = fromP.clone();
       toP.x += (Math.random() - 0.5) * 18;
@@ -3431,65 +5217,19 @@ function fireBeam() {
     }
   }
 
-  // Hit detection along ray -- single raycast against the global body IM
-  _beamRay.set(_beamOrigin, _beamDir);
-  _beamRay.near = 0.5; _beamRay.far = length;
-  const beamDmg = cfg.damage * (state.upgrades.dmgMult || 1);
-  // The beam stops at the NEAREST building, whether it's an instance in
-  // bodiesIM (procedural) or a GLB tower (customMesh, not in bodiesIM, so
-  // tested via its footprint AABB). Exactly one building takes the hit,
-  // so nothing can be damaged twice by one shot.
-  let impactDist = length;
-  let hitB = null;
-  if (world.bodiesIM) {
-    const hits = _beamRay.intersectObject(world.bodiesIM, false);
-    for (let hi = 0; hi < hits.length; hi++) {
-      const h = hits[hi];
-      const b = world.buildings[h.instanceId];
-      if (!b || b.destroyed) continue;
-      impactDist = h.distance; hitB = b; _beamImpact.copy(h.point);
-      break;
-    }
-  }
-  const nearestGLB = _rayNearestGLBBuilding(_beamRay.ray, impactDist, _beamBoxHit);
-  if (nearestGLB) { hitB = nearestGLB.b; impactDist = nearestGLB.d; _beamImpact.copy(_beamBoxHit); }
-  if (hitB) {
-    const hp = _beamImpact.clone();
-    hitB.damage(beamDmg, hp, world);
-    // (the atomic breath's impact visuals are its detonation)
-    if (!atomic) world.spawnExplosion(hp, 0.8);
-    // Variant-specific impact signature at the hit point
-    if (variant === 'mecha') {
-      // Plasma cannon: secondary explosion ring for double-impact
-      world.spawnShockwave(hp.clone().setY(0.3), cfg.color, 14);
-    } else if (variant === 'ghidorah') {
-      // Final lightning crack from origin to hit point
-      world.effects.push(makeChainLightning(world, _beamOrigin, hp, cfg.color, 0.3));
-    }
-  }
-  if (_beamDir.y < -1e-3) {
-    const tg = -_beamOrigin.y / _beamDir.y;
-    if (tg > 0 && tg < impactDist) { impactDist = tg; _beamImpact.copy(_beamOrigin).addScaledVector(_beamDir, tg).setY(0); }
-  }
-  if (atomic) {
-    // Detonate at the first building / ground hit, the snapped target, or
-    // max range, whichever comes first
-    let det = impactDist;
-    if (tgt) {
-      const td = _tmpV1.copy(tgt.root.position).sub(_beamOrigin).dot(_beamDir);
-      if (td > 0 && td < det) det = td;
-    }
-    fireAtomicBreath(scene, _beamOrigin, _beamDir, det, cfg.color, _atomicDetonate, { kaijuRoot: state.kaiju.root, world });
-  } else if (impactDist < length) {
+  if (impactDist < length) {
     if (_beamImpact.y < 1.5) waterImpact(world, _beamImpact.x, _beamImpact.z, 2, 'beam');
+    if (profile) world.spawnKaijuPower(state.monsterCfg, 'impact', _beamImpact, { extent: profile.width * 2 });
     const fx = vfx.spawn('beamImpact', { world, pos: _beamImpact.clone(), color: cfg.color });
     if (fx) world.effects.push(fx);
     else world.spawnHitPulse(_beamImpact.clone(), cfg.color);
   }
   if (tgt && !tgt.dead) {
-    _tmpV1.copy(tgt.root.position); _tmpV1.y += 4;
-    tgt.damage(beamDmg * 0.7, world);
-    world.spawnExplosion(_tmpV1, 0.7);
+    _tmpV1.copy(tgt.root.position); _tmpV1.y += tgt.aimY || 4;
+    if (!profile || _tmpV1.distanceTo(_beamOrigin) <= impactDist) {
+      tgt.damage(beamDmg * 0.7, world);
+      world.spawnExplosion(_tmpV1, 0.7);
+    }
   }
   // Enemy hits along beam (sphere check; uses module-level scratch vectors)
   for (const e of world.enemies) {
@@ -3497,33 +5237,50 @@ function fireBeam() {
     _tmpV1.copy(e.root.position); _tmpV1.y += 4;
     _tmpV2.copy(_tmpV1).sub(_beamOrigin);
     const along = _tmpV2.dot(_beamDir);
-    if (along < 0 || along > length) continue;
+    if (along < 0 || along > (profile ? impactDist : length)) continue;
     _tmpV3.copy(_beamOrigin).addScaledVector(_beamDir, along);
     const distSq = _tmpV3.distanceToSquared(_tmpV1);
-    if (distSq < 36) { // 6 u hit tube (was 3 u)
+    if (distSq < (profile?.width ?? 6) ** 2) {
       e.damage(beamDmg * 0.7, world);
+      world.spawnExplosion(_tmpV1, 0.7);
+    }
+  }
+  // The rival kaiju, when the aim didn't snap to it: the same tube around its chest, grown by its body
+  if (_rival && tgt !== _rivalView && !_rivalView.dead) {
+    _tmpV1.copy(_rival.root.position); _tmpV1.y += _rivalView.aimY;
+    const along = _tmpV2.copy(_tmpV1).sub(_beamOrigin).dot(_beamDir);
+    const tube = (profile?.width ?? 6) + _rival.radius;
+    if (along > 0 && along < (profile ? impactDist : length) && _tmpV3.copy(_beamOrigin).addScaledVector(_beamDir, along).distanceToSquared(_tmpV1) < tube * tube) {
+      _rivalView.damage(beamDmg * 0.7, world);
       world.spawnExplosion(_tmpV1, 0.7);
     }
   }
 }
 
 function fireRoar() {
+  if (onlineSession?.seat === 1) return onlineSession.queuePower('roar');
+  if (!challengePowerAllowed('roar')) return;
+  if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   const cfg = state.monsterCfg.roar;
+  const variant = state.monsterCfg.variant;
+  const profile = KAIJU_POWERS[variant];
   if (state.rage < cfg.cost || state.cooldowns.roar > 0) return;
   state.rage -= cfg.cost;
+  achievements.havoc('power', 'roar');
   state.cooldowns.roar = 5.0;
   state._roarStanceT = 0.7; // pose: head tilts BACK, jaw wide open
   if (state.kaiju.glb) {
     const v = state.monsterCfg.variant;
-    const anim = v === 'ghidorah' ? 'cast2' : v === 'mecha' ? 'cast2' : 'tantrum';
+    const anim = profile ? 'skill2' : v === 'ghidorah' || v === 'mecha' ? 'cast2' : 'tantrum';
     kaijuOneShot([anim, 'skill2'], 0.15, 1.2, { commit: 0.7 });
   }
 
-  const variant = state.monsterCfg.variant;
   const center = state.kaiju.root.position.clone();
-  world.spawnShockwave(center, cfg.color, cfg.radius);
+  if (!world.spawnKaijuPower(state.monsterCfg, 'roar', center, { extent: cfg.radius })) {
+    world.spawnShockwave(center, cfg.color, cfg.radius);
+  }
   world.shake(0.8, 0.5);
-  damageInRadius(center, cfg.radius, cfg.damage, true);
+  damageInRadius(center, cfg.radius, cfg.damage, true, false, 'roar');
   audio.roar();
 
   // Universal "this is literally a roar" visuals: head-locked breath cone
@@ -3533,8 +5290,10 @@ function fireRoar() {
   const roarHeadPos = new THREE.Vector3();
   roarHead.getWorldPosition(roarHeadPos);
   const roarDir = new THREE.Vector3(Math.sin(state.yaw), 0.05, Math.cos(state.yaw));
-  world.effects.push(makeSoundWaveRings(world, roarHeadPos, cfg.color, 3, cfg.radius * 0.95, 1.4));
-  world.effects.push(makeBreathCone(world, roarHeadPos, roarDir, 45, cfg.color, 0.8));
+  if (!profile && variant !== 'mecha') {
+    world.effects.push(makeSoundWaveRings(world, roarHeadPos, cfg.color, 3, cfg.radius * 0.95, 1.4));
+    world.effects.push(makeBreathCone(world, roarHeadPos, roarDir, 45, cfg.color, 0.8));
+  }
 
   // Per-variant signature VFX layered on top of the shared shockwave.
   if (variant === 'gojira') {
@@ -3565,25 +5324,30 @@ function fireRoar() {
     }
   } else if (variant === 'mecha') {
     // MISSILE BARRAGE: 8 missiles arcing outward, each exploding on impact.
-    makeMissileSwarm(world, center, cfg.radius, 8);
+    makeMissileSwarm(world, roarHeadPos.clone().setY(Math.max(12, roarHeadPos.y * .7)), cfg.radius, 8);
     // Visible launch flash at the kaiju so the player sees the source
     world.effects.push(makeMissileLaunchFlash(world, roarHeadPos));
   }
 }
 
 function fireCharge() {
+  if (onlineSession?.seat === 1) return onlineSession.queuePower('charge');
+  if (!challengePowerAllowed('charge')) return;
+  if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   const cfg = state.monsterCfg.charge;
+  const variant = state.monsterCfg.variant;
+  const profile = KAIJU_POWERS[variant];
   if (state.rage < cfg.cost || state.cooldowns.charge > 0) return;
   state.rage -= cfg.cost;
+  achievements.havoc('power', 'charge');
   state.cooldowns.charge = 6.0;
   state._chargeStanceT = 0.45; // pose: deep forward lean, head down
   if (state.kaiju.glb) {
     const v = state.monsterCfg.variant;
-    const anim = v === 'ghidorah' ? 'skill3' : v === 'mecha' ? 'skill3' : 'stomp';
+    const anim = profile || v === 'ghidorah' || v === 'mecha' ? 'skill3' : 'stomp';
     kaijuOneShot([anim, 'stomp'], 0.15, 1.2, { commit: 0.45 });
   }
 
-  const variant = state.monsterCfg.variant;
   const startPos = state.kaiju.root.position.clone();
   const forward = new THREE.Vector3(Math.sin(state.yaw), 0, Math.cos(state.yaw));
 
@@ -3595,7 +5359,7 @@ function fireCharge() {
     if (state.kaiju.glb) {
       // GLB model: apply tail sweep damage directly (animation handles visuals)
       const sweepCenter = state.kaiju.root.position.clone().addScaledVector(forward, -11);
-      damageInRadius(sweepCenter, 25, cfg.damage, false);
+      damageInRadius(sweepCenter, 25, cfg.damage, false, false, 'charge');
       world.spawnShockwave(sweepCenter, cfg.color, 28);
       world.shake(0.8, 0.4);
       world.effects.push(makeTailSweep(world, state.kaiju.root.position, state.yaw, cfg.color));
@@ -3610,25 +5374,48 @@ function fireCharge() {
   }
 
   // Other variants DASH forward.
-  const cone = startPos.clone().addScaledVector(forward, 17);
-  damageInRadius(cone, 28, cfg.damage, false);
-  state.kaiju.root.position.addScaledVector(forward, 32);
-  resolveBuildingCollisions(state.kaiju.root.position, 0.5);
+  const dash = profile?.dash ?? 32;
+  const rootPos = state.kaiju.root.position;
+  if (profile) {
+    const steps = Math.ceil(dash / 6);
+    const bounds = world.bounds;
+    for (let i = 0; i < steps; i++) {
+      rootPos.addScaledVector(forward, dash / steps);
+      if (bounds) {
+        rootPos.x = THREE.MathUtils.clamp(rootPos.x, bounds.minX, bounds.maxX);
+        rootPos.z = THREE.MathUtils.clamp(rootPos.z, bounds.minZ, bounds.maxZ);
+      }
+      if (resolveBuildingCollisions(rootPos, .5 / steps, 0, 0)) break;
+    }
+    const cone = startPos.clone().lerp(rootPos, .53);
+    damageInRadius(cone, profile.impact, cfg.damage, false, false, 'charge');
+  } else {
+    const cone = startPos.clone().addScaledVector(forward, 17);
+    damageInRadius(cone, 28, cfg.damage, false, false, 'charge');
+    rootPos.addScaledVector(forward, dash);
+    resolveBuildingCollisions(rootPos, 0.5);
+  }
   const endPos = state.kaiju.root.position.clone();
-  world.spawnShockwave(endPos, cfg.color, 32);
+  world.spawnShockwave(endPos, cfg.color, profile?.impact ?? 32);
   world.shake(0.7, 0.4);
-  damageInRadius(endPos, 25, cfg.damage * 0.5, false);
+  damageInRadius(endPos, profile ? profile.impact * .9 : 25, cfg.damage * 0.5, false, false, 'charge');
   audio.charge();
 
   // Universal motion read: 10 wind streaks fanning forward from the dash
   // start so the player sees the impact direction even from behind.
   const streakOrigin = startPos.clone(); streakOrigin.y += 11;
-  world.effects.push(makeWindStreaks(world, streakOrigin, forward, 0xffffff, 10));
+  if (profile) {
+    const path = endPos.clone().sub(startPos);
+    world.spawnKaijuPower(state.monsterCfg, 'charge', startPos, { direction: path, extent: Math.max(8, path.length()) });
+    world.spawnKaijuPower(state.monsterCfg, 'impact', endPos, { extent: profile.impact });
+  } else {
+    world.effects.push(makeWindStreaks(world, streakOrigin, forward, 0xffffff, 10));
+  }
 
   // Per-variant signature trail
   if (variant === 'ghidorah') {
-    // WING SLAM: magenta crescent slash arc at the end of the dash plus
-    // big visible wing-flap fans from each side so the wing-attack reads.
+    // THUNDER SLAM: an electric-cyan crescent slash at the end of the dash plus
+    // a crackling fan off each side (the shared slash / flap effects in cfg.color).
     world.effects.push(makeWingSlash(world, endPos, state.yaw, cfg.color));
     world.effects.push(makeWingFlap(world, endPos, -1, cfg.color));
     world.effects.push(makeWingFlap(world, endPos,  1, cfg.color));
@@ -3640,8 +5427,12 @@ function fireCharge() {
 }
 
 function fireStomp() {
+  if (onlineSession?.seat === 1) return onlineSession.queuePower('stomp');
+  if (!challengePowerAllowed('stomp')) return;
+  if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   if (state.rage < 15 || state.cooldowns.stomp > 0) return;
   state.rage -= 15;
+  achievements.havoc('power', 'stomp');
   state.cooldowns.stomp = 1.5;
   // Begin a JUMP. The actual ground impact (shockwave + AOE damage) fires
   // at the apex's down-leg in updateKaijuAnim when the jump phase lands.
@@ -3659,36 +5450,44 @@ function fireStomp() {
 }
 
 function fireUltimate() {
+  if (onlineSession?.seat === 1) return onlineSession.queuePower('ult');
+  if (!challengePowerAllowed('ult')) return;
+  if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   if (state.rage < 100 || state.cooldowns.ult > 0) return;
   state.rage = 0;
+  achievements.havoc('power', 'ult');
   // Long cooldown to keep ultimates as a real moment of power instead
   // of a spammable spell. The HUD power bar already shows the countdown
   // generically from state.cooldowns[id].
   state.cooldowns.ult = 20.0;
   state._announcedUlt = false;
+  const cfg = state.monsterCfg;
+  const profile = KAIJU_POWERS[cfg.variant];
   toast('ULTIMATE UNLEASHED!', 'good');
-  showMessage('!!! KAIJU FURY !!!', 1.4);
+  showMessage(cfg.ultimateName || '!!! KAIJU FURY !!!', 1.4);
   audio.ult();
   if (state.kaiju.glb) {
     const v = state.monsterCfg.variant;
-    const anim = v === 'ghidorah' ? 'cast3' : v === 'mecha' ? 'cast3' : 'stomp2';
+    const anim = profile || v === 'ghidorah' || v === 'mecha' ? 'cast3' : 'stomp2';
     kaijuOneShot([anim, 'stomp', 'skill2'], 0.1, 1.2, { commit: 1.0 });
   }
   slowMo(0.45, 0.5);
 
-  const cfg = state.monsterCfg;
   const head = state.kaiju.head;
   const origin = new THREE.Vector3();
   head.getWorldPosition(origin);
-  const dir = new THREE.Vector3();
-  camera.getWorldDirection(dir); dir.y *= 0.4; dir.normalize();
+  const dir = _aimDir(new THREE.Vector3());
   origin.addScaledVector(dir, 7.0);
 
   world.shake(2.5, 1.4);
   const center = state.kaiju.root.position.clone();
-  // Massive AOE damage in all variants -- the *visual* differs.
-  damageInRadius(center, 130, 250, true);
+  damageInRadius(center, profile?.ult ?? 130, 250, true, false, 'ult');
   waterImpact(world, center.x, center.z, 3, 'ult');
+  if (profile) {
+    const surface = center.clone().setY(Math.max(.3, center.y));
+    world.spawnKaijuPower(cfg, 'ult', surface, { extent: profile.ult }); // (its own shockwave, on its own beat)
+    return;
+  }
 
   if (cfg.variant === 'gojira') {
     // GOJIRA -- ATOMIC DEVASTATION
@@ -3783,6 +5582,9 @@ function fireUltimate() {
 }
 
 function fireMelee() {
+  if (onlineSession?.seat === 1) return;
+  if (lone) { lone.shoot(); return; }
+  if (wrestling) { wrestling.punch(state.yaw); return; }
   if (state.cooldowns.melee > 0) return;
   state.cooldowns.melee = 0.6;
   const forward = _fwd.set(Math.sin(state.yaw), 0, Math.cos(state.yaw));
@@ -3798,7 +5600,7 @@ function fireMelee() {
     if (_tmpV3.length() > 30) center.copy(state.kaiju.root.position).addScaledVector(_tmpV3.normalize(), 30);
   }
   const dmg = state.monsterCfg.stats.melee;
-  damageInRadius(center, 17, dmg, false);
+  const contacts = damageInRadius(center, 17, dmg, false, false, 'melee');
   state.rage = Math.min(state.maxRage, state.rage + 4);
   // Animate arm swing (GLB uses punch combo, procedural uses armR swing)
   if (state.kaiju.glb) {
@@ -3808,83 +5610,107 @@ function fireMelee() {
     const armR = state.kaiju.bones?.armR;
     if (armR) armR.userData.swing = 0.4;
   }
-  audio.hit();
+  if (!contacts) audio.hit();
 }
 
 // ------------------------- Collision -------------------------
-// Resolve kaiju-vs-buildings as a circle-vs-AABB push, while wearing the
-// building down. Walking into a building no longer phases through it; you
-// have to crush it down (or use beam/charge/melee) to pass.
+// Low structures crush on contact without reducing walking speed. Taller
+// buildings use a circle/AABB push and continuous contact damage.
 const KAIJU_BODY_RADIUS = 8.1;
-function resolveBuildingCollisions(pos, dt) {
-  if (!state.monsterCfg) return;
-  const radius = KAIJU_BODY_RADIUS * (state.monsterCfg.stats.scale || 1);
+// radius / wearDps default to the player's body and the classic 35 dps; a
+// mode passes its own for another body (the rival kaiju). Returns the last
+// building pushed against this call, or null.
+let _bumped = null;
+// Circle-vs-footprint push for a body that is not the classic walking player
+// (a mode's own wear rate, 0 = none): no crush-on-contact, the building
+// simply holds the body out while it stands.
+function _pushOutOfStructure(pos, radius, b, dt, wearDps) {
+  if (b.obb) {
+    // a turned lot (the Manhattan grid): its own frame (buildingCollision.js)
+    const t = obbTouch(pos, radius, b);
+    if (!t) return;
+    const hx = t.x, hz = t.z;
+    obbPush(pos, radius, b, t);
+    _bumped = b;
+    if (wearDps) b.damage(wearDps * dt, _tmpV1.set(hx, b.h * 0.6, hz), world);
+    return;
+  }
+  const hw = b.w / 2, hd = b.d / 2;
+  const cx = THREE.MathUtils.clamp(pos.x, b.x - hw, b.x + hw), cz = THREE.MathUtils.clamp(pos.z, b.z - hd, b.z + hd);
+  const dx = pos.x - cx, dz = pos.z - cz, d2 = dx * dx + dz * dz;
+  if (d2 >= radius * radius) return;
+  if (d2 > 1e-6) {
+    const d = Math.sqrt(d2);
+    pos.x = cx + dx / d * radius; pos.z = cz + dz / d * radius;
+  } else {
+    // Centre inside the box: out by the nearest edge
+    const eL = pos.x - (b.x - hw), eR = (b.x + hw) - pos.x, eN = pos.z - (b.z - hd), eS = (b.z + hd) - pos.z;
+    const m = Math.min(eL, eR, eN, eS);
+    if (m === eL) pos.x = b.x - hw - radius; else if (m === eR) pos.x = b.x + hw + radius;
+    else if (m === eN) pos.z = b.z - hd - radius; else pos.z = b.z + hd + radius;
+  }
+  _bumped = b;
+  if (wearDps) b.damage(wearDps * dt, _tmpV1.set(cx, b.h * 0.6, cz), world);
+}
+function resolveBuildingCollisions(pos, dt, radius = 0, wearDps = 35) {
+  if (!radius) {
+    if (!state.monsterCfg) return null;
+    radius = KAIJU_BODY_RADIUS * (state.monsterCfg.stats.scale || 1);
+  }
   const grid = world.buildingGrid;
-  if (!grid) return;
+  if (!grid) return null;
+  _bumped = null;
   // Only query the cells the kaiju overlaps -- typically 1-4 buildings.
   grid.forEachNear(pos.x, pos.z, radius + 30, (b) => {
+    // (wearDps 35: the classic contact, low structures crushed outright - buildingCollision.js)
     if (b.destroyed) return;
-    const bx = b.group.position.x;
-    const bz = b.group.position.z;
-    const halfW = b.w / 2;
-    const halfD = b.d / 2;
-
-    // Quick reject (single-distance test against bounding circle of building)
-    const ddx = pos.x - bx;
-    const ddz = pos.z - bz;
-    const maxR = Math.max(halfW, halfD) + radius;
-    if (ddx * ddx + ddz * ddz > maxR * maxR) return;
-
-    // Closest point on the AABB footprint
-    const cx = THREE.MathUtils.clamp(pos.x, bx - halfW, bx + halfW);
-    const cz = THREE.MathUtils.clamp(pos.z, bz - halfD, bz + halfD);
-    const dx = pos.x - cx;
-    const dz = pos.z - cz;
-    const dist2 = dx * dx + dz * dz;
-    if (dist2 >= radius * radius) return;
-
-    let contactX, contactZ;
-    if (dist2 < 1e-4) {
-      // Center is inside the box -- pop out the nearest edge
-      const exitL = pos.x - (bx - halfW);
-      const exitR = (bx + halfW) - pos.x;
-      const exitN = pos.z - (bz - halfD);
-      const exitS = (bz + halfD) - pos.z;
-      const m = Math.min(exitL, exitR, exitN, exitS);
-      if (m === exitL)      { pos.x = bx - halfW - radius; contactX = bx - halfW; contactZ = pos.z; }
-      else if (m === exitR) { pos.x = bx + halfW + radius; contactX = bx + halfW; contactZ = pos.z; }
-      else if (m === exitN) { pos.z = bz - halfD - radius; contactZ = bz - halfD; contactX = pos.x; }
-      else                  { pos.z = bz + halfD + radius; contactZ = bz + halfD; contactX = pos.x; }
-    } else {
-      const dist = Math.sqrt(dist2);
-      const nx = dx / dist, nz = dz / dist;
-      pos.x = cx + nx * radius;
-      pos.z = cz + nz * radius;
-      contactX = cx; contactZ = cz;
-    }
-
-    // Continuous wear-down: ~35 dps to the building you push into
-    _tmpV1.set(contactX, b.h * 0.6, contactZ);
-    b.damage(35 * dt, _tmpV1, world);
+    const px = pos.x, pz = pos.z, hp = b.hp;
+    if (wearDps === 35) resolveStructureContact(pos, radius, b, dt, world, _tmpV1);
+    else _pushOutOfStructure(pos, radius, b, dt, wearDps);
+    if (pos.x !== px || pos.z !== pz || b.hp !== hp || b.destroyed) _bumped = b;
   });
+  return _bumped;
 }
 
-function updatePlayer(dt) {
+function updatePlayer(dt, lookDt = 1 / 60) {
   const k = state.kaiju;
   if (!k) return;
+  if (localMatch) { readGamepad(); state.vel.set(0, 0, 0); k.glb?.mixer.update(dt); return; }
   // Pull live gamepad state once per frame
   readGamepad();
+  // The control gate (_pctl): all defaults in the classic mode
+  const C = _pctl;
   // Right stick aims the camera
-  if (padInput.lookX !== 0 || padInput.lookY !== 0) {
-    state.yaw   -= padInput.lookX * 0.045;
-    state.pitch -= padInput.lookY * 0.030;
-    state.pitch = THREE.MathUtils.clamp(state.pitch, -0.6, 0.4);
+  if (C.look && (padInput.lookX !== 0 || padInput.lookY !== 0)) {
+    if (C.faceYaw === null) state.yaw -= padInput.lookX * 0.045 * lookDt * 60;
+    state.pitch -= padInput.lookY * 0.030 * lookDt * 60;
+    state.pitch = THREE.MathUtils.clamp(state.pitch, lone ? -1.35 : -0.6, lone ? 1.35 : 0.4);
+  }
+  if (wrestling) {
+    if (padInput.pressed.pause) { togglePause(); return; }
+    wrestling.step(dt);
+    if (state.gameOver) return;
+    if (wrestleInput.grab || padInput.pressed.grab) wrestling.grabInput(state.yaw);
+    if (wrestleInput.kick || padInput.pressed.kick) wrestling.kick(state.yaw);
+    if (wrestleInput.punch) wrestling.punch(state.yaw);
+    wrestleInput.grab = wrestleInput.kick = wrestleInput.punch = false;
+    if (wrestling.locked(wrestling.player)) {
+      state.vel.set(0, 0, 0);
+      state._stompJumpT = state._stompJumpD = 0;
+      for (const name of Object.keys(state.cooldowns)) state.cooldowns[name] = Math.max(0, state.cooldowns[name] - dt);
+      return;
+    }
+  }
+  // Lock-on: the facing (and with it the chase cam and the aim) is steered for the player
+  if (C.faceYaw !== null) {
+    const d = C.faceYaw - state.yaw;
+    state.yaw += Math.atan2(Math.sin(d), Math.cos(d)) * (1 - Math.exp(-C.faceRate * dt));
   }
   const sprint = keys.ShiftLeft || keys.ShiftRight || touchInput.sprint || padInput.sprint;
   // Speed multipliers bumped: walk ~16 (was 11), sprint ~28 (was 18). Combined
   // with the per-monster `stats.speed` scalar this is roughly +50% across the
   // board so the kaiju actually feels like a kaiju.
-  const speed = state.monsterCfg.stats.speed * (sprint ? 32 : 18) * state.upgrades.speedMult * wadeSpeedMult();
+  const speed = state.monsterCfg.stats.speed * (sprint ? 32 : 18) * state.upgrades.speedMult * wadeSpeedMult() * C.move;
 
   let mx = 0, mz = 0;
   if (keys.KeyW) mz += 1;
@@ -3901,8 +5727,19 @@ function updatePlayer(dt) {
     mx += padInput.moveX;
     mz += padInput.moveZ;
   }
+  if (_onlineInputBlocked) { mx = mz = 0; }
+  // This frame's raw input for modes with their own actions (ctx.input)
+  {
+    const l = Math.hypot(mx, mz), s = l > 1 ? 1 / l : 1;
+    _in.moveX = mx * s; _in.moveZ = mz * s;
+    _in.sprint = !!sprint;
+    _in.attack = !!(state.mouseDown || touchInput.attackHeld || padInput.attack);
+  }
 
-  const sy = Math.sin(state.yaw), cy = Math.cos(state.yaw);
+  if (onlineSession?.seat === 1) { if (padInput.pressed.pause) togglePause(); return; }
+  // Movement basis: the facing, unless a mode's camera supplies its own
+  const basis = C.moveYaw !== null ? C.moveYaw : state.yaw;
+  const sy = Math.sin(basis), cy = Math.cos(basis);
   const forward = _fwd.set(sy, 0, cy);
   // Camera-right vector. forward x up in a right-handed system gives
   // (-cos(yaw), 0, sin(yaw)) -- the previous (cos, 0, -sin) was the
@@ -3916,10 +5753,17 @@ function updatePlayer(dt) {
   state.vel.x = move.x * speed;
   state.vel.z = move.z * speed;
 
+  // ext: an outside system (a grapple, a knockdown, a cinematic) owns the
+  // root for now, so nothing below moves, turns or poses it from input
+  const ext = C.external || _onlineInputBlocked;
+  if (ext) {
+    state.vel.x = 0; state.vel.z = 0;
+  } else {
   k.root.position.x += state.vel.x * dt;
   k.root.position.z += state.vel.z * dt;
   resolveBuildingCollisions(k.root.position, dt);
   resolveBigEnemyCollisions(k.root.position);
+  resolveRivalCollision(k.root.position);
   crushUnderfoot();
   // Clamp to play area. The visible distant scenery (silhouette skyline +
   // mountains) starts beyond ~480u so the boundary always reads as
@@ -3928,9 +5772,10 @@ function updatePlayer(dt) {
   const bd = world.bounds;
   k.root.position.x = THREE.MathUtils.clamp(k.root.position.x, bd.minX, bd.maxX);
   k.root.position.z = THREE.MathUtils.clamp(k.root.position.z, bd.minZ, bd.maxZ);
+  }
 
   // ============== Animation ==============
-  const moving = move.lengthSq() > 0;
+  const moving = !ext && speed > 0 && move.lengthSq() > 0;
 
   // --- GLB model animation (Godzilla with loaded model) ---
   if (k.glb) {
@@ -3961,9 +5806,14 @@ function updatePlayer(dt) {
     // meanwhile are deferred by glb.play until the clip's commit window
     // passes (moving) or it finishes (idle), then crossfade back.
     let loco, fade;
+    const mecha = state.monsterCfg.variant === 'mecha';
+    const backingUp = mecha && mz < 0 && Math.abs(mz) >= Math.abs(mx);
     if (moving) {
       const sprint = keys.ShiftLeft || keys.ShiftRight || touchInput.sprint || padInput.sprint;
-      if (state._turnDir) {
+      if (mecha) {
+        loco = backingUp ? 'walkBackIP' : sprint ? 'run' : 'walk';
+        fade = .2;
+      } else if (state._turnDir) {
         // Turning while moving — fall back to walk turns if run turns unavailable
         const left = state._turnDir > 0;
         if (sprint && glb.actions.turnLeft) loco = left ? 'turnLeft' : 'turnRight';
@@ -3977,16 +5827,26 @@ function updatePlayer(dt) {
     } else {
       loco = 'idle'; fade = 0.4;
     }
-    if (loco !== glb.currentName && (state._locoHoldT <= 0 || glb.oneShotActive)) {
-      if (glb.play(loco, fade)) state._locoHoldT = 0.3;
+    if (C.loco && !ext && loco !== glb.currentName && (mecha || state._locoHoldT <= 0 || glb.oneShotActive)) {
+      if (glb.play(loco, fade, locoRate(state.monsterCfg, loco))) state._locoHoldT = 0.3;
     }
 
-    // Keep yaw rotation driven by player input
-    k.root.rotation.y = state.yaw;
+    // Mechra's turn clips contain baked translation and rotation. Use its
+    // in-place gait and point the actor along the movement the game applied.
+    if (ext) { /* an outside system owns the root's facing */ }
+    else if (mecha && moving && !glb.oneShotActive && C.faceYaw === null) {
+      const sign = backingUp ? -1 : 1;
+      k.root.rotation.y = Math.atan2(move.x * sign, move.z * sign);
+    } else {
+      k.root.rotation.y = state.yaw;
+    }
 
     // Vertical bob for stomp jump (parabolic arc)
     state._stompJumpT = Math.max(0, (state._stompJumpT || 0) - dt);
-    if (state._stompJumpT > 0) {
+    if (ext) {
+      // Taken over mid-jump: the jump is over, its landing blast with it
+      state._stompJumpT = 0; state._stompJumpD = 0;
+    } else if (state._stompJumpT > 0) {
       const dur = state._stompJumpD || 0.55;
       const t = 1 - state._stompJumpT / dur;
       const JUMP_PEAK_H = 28;
@@ -4001,7 +5861,7 @@ function updatePlayer(dt) {
         // In water the splash replaces the dust (dust read as dirt on the lake)
         if (!waterImpact(world, impactPos.x, impactPos.z, 2, 'stomp')) world.effects.push(makeDustBurst(world, impactPos, 22, 14));
         world.shake(1.2, 0.55);
-        damageInRadius(impactPos, 36, 220, true);
+        damageInRadius(impactPos, 36, 220, true, false, 'stomp');
         audio.stomp();
       }
       k.root.position.y = 0;
@@ -4263,19 +6123,23 @@ function updatePlayer(dt) {
   // feeds the wake. The GLB path leaves root y alone outside a stomp jump,
   // the procedural path rewrites it every frame (bob), so set vs. offset.
   const airborne = (state._stompJumpT || 0) > 0;
-  updateWading(world, k.root.position, state.vel.x * (moving ? 1 : 0), state.vel.z * (moving ? 1 : 0), dt, airborne);
-  if (!airborne) {
-    if (k.glb) k.root.position.y = -wadeSink();
-    else k.root.position.y -= wadeSink();
+  if (!ext) {
+    updateWading(world, k.root.position, state.vel.x * (moving ? 1 : 0), state.vel.z * (moving ? 1 : 0), dt, airborne);
+    if (!airborne) {
+      if (k.glb) k.root.position.y = -wadeSink();
+      else k.root.position.y -= wadeSink();
+    }
   }
 
-  // Trigger powers
-  if (keys.Digit1 || padInput.pressed.beam) fireBeam();
-  if (keys.Digit2 || padInput.pressed.roar) fireRoar();
-  if (keys.Digit3 || padInput.pressed.charge) fireCharge();
-  if (keys.KeyQ   || padInput.pressed.ult) fireUltimate();
-  if (keys.Space  || padInput.pressed.stomp) fireStomp();
-  if (state.mouseDown || touchInput.attackHeld || padInput.attack) fireMelee();
+  // Trigger powers (each group only while the control gate leaves it to the input)
+  if (!ext && C.powers && !_onlineInputBlocked) {
+    if (keys.Digit1 || padInput.pressed.beam) fireBeam();
+    if (keys.Digit2 || padInput.pressed.roar) fireRoar();
+    if (keys.Digit3 || padInput.pressed.charge) fireCharge();
+    if (C.ult && (keys.KeyQ || padInput.pressed.ult)) fireUltimate();
+    if (keys.Space  || padInput.pressed.stomp) fireStomp();
+  }
+  if (!ext && C.melee && !_onlineInputBlocked && (state.mouseDown || touchInput.attackHeld || padInput.attack)) fireMelee();
   if (padInput.pressed.pause) togglePause();
 }
 
@@ -4356,15 +6220,24 @@ function updateDamageIndicators(dt) {
   }
 }
 
-const _camRay = new THREE.Raycaster();
+const _camRay = new THREE.Ray();
+const _cameraQuery = new StructureRayQuery();
 const _camHead = new THREE.Vector3();
 const _camOffset = new THREE.Vector3();
 const _camTarget = new THREE.Vector3();
 const _camLook = new THREE.Vector3();
-const _camCandidates = []; // reused across frames -- we only mutate length
-const _camBox = new THREE.Box3();
-const _camHit = new THREE.Vector3();
-function updateCamera() {
+/** Camera boom length from origin along dir (unit) that stays out of the
+ *  buildings: desiredDist, pulled in to 1.5u short of the first wall (never
+ *  under minDist). Also the occlusion test for a mode's own camera. */
+const _clearRay = new THREE.Ray(), _clearQuery = new StructureRayQuery();
+function _camClearDist(origin, dir, desiredDist, minDist = 11) {
+  _clearRay.set(origin, dir);
+  const hit = _clearQuery.nearest(world, _clearRay, desiredDist + 2, true, .1);
+  return hit && hit.distance < desiredDist ? Math.max(minDist, hit.distance - 1.5) : desiredDist;
+}
+// dt: real seconds since the last frame (clamped), also handed to a mode's camera
+function updateCamera(dt=1/60) {
+  if (lone) { lone.cameraUpdate(); return; }
   const k = state.kaiju;
   if (!k) return;
   // Sun offset stays constant relative to the kaiju so shadows follow it
@@ -4372,45 +6245,57 @@ function updateCamera() {
   if (sun && (sun.castShadow || _lookLevel !== 'tokyo')) {
     sun.position.copy(k.root.position).add(_sunOffset);
   }
+  if (localMatch && _wr?.W.running) {
+    frameLocalPlayers(camera, _wr.W.player, _wr.W.rival);
+    for (const [i, f] of [_wr.W.player, _wr.W.rival].entries()) {
+      localSeatPoint.copy(f.pos); localSeatPoint.y += f.height + 5; localSeatPoint.project(camera);
+      const label = document.getElementById('local-marker-' + i);
+      label.style.left = `${(localSeatPoint.x + 1) * 50}%`; label.style.top = `${(1 - localSeatPoint.y) * 50}%`;
+    }
+    return;
+  }
+  // A mode's camera (wrestling: fight cam, entrances, finishers) takes the
+  // frame when it returns true; the chase cam below is the fallback.
+  if (_camOverride && _camOverride(camera, Math.min(0.05, dt))) { _camOverridden = true; return; }
+  if (_camOverridden) {
+    _camOverridden = false;
+    if (camera.fov !== CAM_FOV) { camera.fov = CAM_FOV; camera.updateProjectionMatrix(); }
+  }
   k.head.getWorldPosition(_camHead);
-  const desiredDist = 51;
+  let desiredDist = 51;
+  const grapple = wrestling?.action;
+  const paired = grapple?.paired;
+  if (paired) {
+    const a = grapple.attacker.root.position, b = grapple.defender.root.position;
+    _camHead.addVectors(a, b).multiplyScalar(.5);
+    _camHead.y += 14;
+    desiredDist = 51 + Math.min(19, a.distanceTo(b) * .32);
+  }
   _camOffset.set(
     -Math.sin(state.yaw),
     (28 - state.pitch * 25) / desiredDist,
     -Math.cos(state.yaw)
   ).normalize();
 
+  if (paired) {
+    const {x, z} = grapple.direction;
+    _camOffset.set(z, .49, -x).normalize();
+    if (!grapple.cameraSide) {
+      _camRay.set(_camHead, _camOffset);
+      const right = _cameraQuery.nearest(world, _camRay, desiredDist, true, .1)?.distance ?? desiredDist;
+      _camOffset.x *= -1;
+      _camOffset.z *= -1;
+      _camRay.set(_camHead, _camOffset);
+      const left = _cameraQuery.nearest(world, _camRay, desiredDist, true, .1)?.distance ?? desiredDist;
+      grapple.cameraSide = left > right ? -1 : 1;
+    }
+    _camOffset.set(z * grapple.cameraSide - x * .16, .49,
+      -x * grapple.cameraSide - z * .16).normalize();
+  }
   let dist = desiredDist;
   _camRay.set(_camHead, _camOffset);
-  _camRay.far = desiredDist + 2;
-  _camRay.near = 0.1;
-
-  // One raycast against the global building InstancedMesh -- Three.js does
-  // the per-instance bounds tests internally, no candidate filtering needed.
-  if (world.bodiesIM) {
-    const hit = _camRay.intersectObject(world.bodiesIM, false)[0];
-    if (hit && hit.distance < dist) dist = Math.max(11, hit.distance - 1.5);
-  }
-  // GLB towers and landmarks are separate customMesh roots, not instances
-  // in bodiesIM, so the raycast above misses them and the camera dives
-  // inside. Test the ray against each nearby building's footprint AABB
-  // (w/d/h are rewritten to the GLB's scaled bounds on placement). Boxes
-  // that already contain the head are skipped so smashing through a
-  // building doesn't yank the camera in.
-  if (world.buildingGrid) {
-    const midX = _camHead.x + _camOffset.x * desiredDist * 0.5;
-    const midZ = _camHead.z + _camOffset.z * desiredDist * 0.5;
-    world.buildingGrid.forEachNear(midX, midZ, desiredDist * 0.5 + 30, (b) => {
-      if (b.destroyed || !b.customMesh) return;
-      _camBox.min.set(b.x - b.w / 2, 0, b.z - b.d / 2);
-      _camBox.max.set(b.x + b.w / 2, b.h, b.z + b.d / 2);
-      if (_camBox.containsPoint(_camHead)) return;
-      if (_camRay.ray.intersectBox(_camBox, _camHit)) {
-        const d = _camHit.distanceTo(_camHead);
-        if (d < dist) dist = Math.max(11, d - 1.5);
-      }
-    });
-  }
+  const obstruction=_cameraQuery.nearest(world,_camRay,desiredDist+2,true,.1);
+  if(obstruction&&obstruction.distance<dist)dist=Math.max(11,obstruction.distance-1.5);
 
   _camTarget.copy(_camHead).addScaledVector(_camOffset, dist);
   const target = _camTarget;
@@ -4433,19 +6318,21 @@ function updateCamera() {
     target.x += (Math.random() - 0.5) * world._shakeMag * 2;
     target.y += (Math.random() - 0.5) * world._shakeMag * 2;
     target.z += (Math.random() - 0.5) * world._shakeMag * 2;
-    world._shakeTime -= 1 / 60;
+    world._shakeTime -= dt;
     if (world._shakeTime <= 0) world._shakeMag = 0;
   }
-  camera.position.lerp(target, 0.18);
+  camera.position.lerp(target, cameraFollowAlpha(dt));
   _camLook.copy(_camHead);
-  _camLook.y += state.pitch * 27;
+  if (!paired) _camLook.y += state.pitch * 27;
   camera.lookAt(_camLook);
 }
 
 // ------------------------- World tick -------------------------
-const MAX_EFFECTS = isMobile ? 90 : 180;
-const MAX_DEBRIS  = isMobile ? 60 : 140;
-const MAX_POPUPS  = 28;
+// (perf) phones: each live effect is 1-6 draws, and in a brawl or a rampage
+// they were ~500 of a phone frame's ~750 draws (21-28 ms at 4x CPU); the
+// oldest give way first (smoke and dust tails), the newest always show
+const MAX_EFFECTS = isMobile ? (Q_LOW ? 45 : 60) : 180;
+const MAX_DEBRIS  = isMobile ? (Q_LOW ? 30 : 40) : 140;
 
 // Debris cleanup: only dispose geometries / materials that the mesh owns.
 // GLB-cloned debris shares geom + material with the template (Three.js
@@ -4462,7 +6349,7 @@ function _disposeDebris(d) {
   });
 }
 
-function updateWorld(dt) {
+function updateWorldEffects(dt) {
   world._fxSpawned = 0;
   world._dbSpawned = 0;
   // Shared instanced sparks/shrapnel/embers (one draw for all of them).
@@ -4473,13 +6360,13 @@ function updateWorld(dt) {
     if (world.effects[i].dead) world.effects.splice(i, 1);
   }
   updateAtomicBlasts(dt); // pooled breath bolts + detonations (not in world.effects: never trimmed)
+  updateKaijuPowers(dt); // the newer kaiju's powers (likewise)
   // Cap effect count -- splice once instead of shifting in a loop (O(n) vs O(n^2))
   if (world.effects.length > MAX_EFFECTS) {
     const drop = world.effects.length - MAX_EFFECTS;
     for (let i = 0; i < drop; i++) {
       const e = world.effects[i];
-      if (e && e.mesh && e.mesh.parent) e.mesh.parent.remove(e.mesh);
-      if (e && e.mesh) disposeInstance(e.mesh);
+      finishEffect(e); // (ends it through its own cleanup: sprites, layers, pooled lights)
     }
     world.effects.splice(0, drop);
   }
@@ -4523,21 +6410,20 @@ function updateWorld(dt) {
     }
     world.debris.splice(0, drop);
   }
-  if (state.popups.length > MAX_POPUPS) {
-    const drop = state.popups.length - MAX_POPUPS;
-    for (let i = 0; i < drop; i++) {
-      const p = state.popups[i];
-      if (p && p.el) p.el.remove();
-    }
-    state.popups.splice(0, drop);
-  }
 
+
+  flushBodiesIM(world.bodiesIM);
+}
+function updateWorld(dt, dtReal = dt) {
+  updateWorldEffects(dt);
   // Enemies
   const kpos = state.kaiju ? state.kaiju.root.position : new THREE.Vector3();
   for (let i = world.enemies.length - 1; i >= 0; i--) {
     const e = world.enemies[i];
     if (e.dead) { world.enemies.splice(i, 1); continue; }
-    e.update(dt, world, kpos);
+    if (e === duel && wrestling?.locked(wrestling.rival)) continue;
+    // (a run-in sent after the rival kaiju hunts it instead: spawnRunIn)
+    e.update(dt, world, e._tgtRival && _rival ? _rival.root.position : kpos);
   }
   audio.updateAmbience(world.enemies, kpos);
   audio.updateStages(world.festStages, kpos, camera);
@@ -4565,6 +6451,18 @@ function updateWorld(dt) {
         continue;
       }
     }
+    // The rival kaiju stops shells too (its body as an upright cylinder)
+    if (_rival && _rival.targetable) {
+      const rp = _rival.root.position, sp = s.mesh.position;
+      const dx = sp.x - rp.x, dz = sp.z - rp.z, hitR = _rival.radius * 0.6;
+      if (dx * dx + dz * dz < hitR * hitR && sp.y > rp.y && sp.y < rp.y + _rival.height) {
+        _rival.takeHit(s.damage, 'military', sp.x - s.vel.x, sp.z - s.vel.z);
+        world.spawnExplosion(sp.clone(), 0.5);
+        scene.remove(s.mesh);
+        world.shells.splice(i, 1);
+        continue;
+      }
+    }
     // Buildings block fire: a shell entering a footprint bursts on it.
     if (_shellHitsBuilding(s.mesh.position)) {
       world.spawnExplosion(s.mesh.position.clone(), 0.35);
@@ -4579,31 +6477,19 @@ function updateWorld(dt) {
     }
   }
 
-  // Wave check
-  if (state.inWave && world.enemies.length === 0) {
-    state.inWave = false;
-    setTimeout(() => {
-      if (state.gameOver) return;
-      state.score += 1000;
-      state.hp = Math.min(state.maxHp, state.hp + 30);
-      audio.waveClear();
-      offerUpgrades();
-    }, 1800);
-    showMessage('WAVE CLEARED · +1000', 2.0);
-    // Victory dance on wave clear
-    // (one-shot lock, commit 0: dances while standing, moving cuts it off)
-    kaijuOneShot(['dance'], 0.3, 1, { commit: 0 });
-  }
+  // The game mode's turn: the wave check (waves), or the match (wrestling)
+  _mode.update(dt, dtReal);
+  if (_rival) _rivalWorldTick(dt); // the rival kaiju wades and crushes what it stands on, as the player does
 
   // Slowly regenerate small rage when idle (rageGain upgrade)
-  state.rage = Math.min(state.maxRage, state.rage + dt * 1.5 * state.upgrades.rageGainMult);
+  if (_rules.passiveRage) state.rage = Math.min(state.maxRage, state.rage + dt * (duel ? 5 : 1.5) * state.upgrades.rageGainMult);
   // Passive HP regen if upgraded
   if (state.upgrades.regenRate > 0) {
     state.hp = Math.min(state.maxHp, state.hp + state.upgrades.regenRate * dt);
   }
   if (state._dmgWindow) state._dmgWindow *= Math.exp(-dt / DPS_WINDOW);
   // Out-of-combat regen: after OOC_REGEN_DELAY s without taking damage.
-  if (!state.gameOver && state.hp > 0 && world.time - (state._lastHurtT || 0) > OOC_REGEN_DELAY) {
+  if (_rules.oocRegen && !duel && !state.gameOver && state.hp > 0 && world.time - (state._lastHurtT || 0) > OOC_REGEN_DELAY) {
     state.hp = Math.min(state.maxHp, state.hp + OOC_REGEN_RATE * dt);
   }
   // Decay damage flash
@@ -4632,9 +6518,15 @@ function updateWorld(dt) {
   // ----- City animators (pigeon flocks etc.) -----
   if (world.cityAnimators) {
     world.kaijuPos = state.kaiju ? state.kaiju.root.position : null; // L train stomp test
+    // The level's boats and trains know one kaiju position: with a rival
+    // kaiju on the ground, the two take quarter-second turns being it (and
+    // what the rival wrecks is not the player's score)
+    const rivalTurn = _rival && _rival.root.position.y < 8 && (world.time % 0.5) < 0.25;
+    if (rivalTurn) { world.kaijuPos = _rival.root.position; _dmgSrc = 'rival'; }
     for (let i = 0; i < world.cityAnimators.length; i++) {
       world.cityAnimators[i].update(dt, world.time);
     }
+    if (rivalTurn) _dmgSrc = null;
   }
 
   // ----- Boundary barrier pulse -----
@@ -4690,15 +6582,15 @@ function updateWorld(dt) {
     // Pulse the marker
     if (s.ring) {
       const t01 = 1 - Math.max(0, s.life - 1.0) / 2.4;
-      s.ring.material.opacity = 0.3 + Math.sin(world.time * 8) * 0.3;
-      s.ring.scale.setScalar(1 + t01 * 0.4);
+      s.ring.material.opacity = 0.6 + Math.sin(world.time * 8) * 0.2;
+      s.ring.children[0]?.scale.setScalar(Math.max(.03, 1 - t01));
     }
     if (s.mesh.position.y <= 0 || s.life <= 0) {
-      const impact = s.mesh.position.clone().setY(0);
+      const impact = s.target.clone().setY(0);
       world.spawnExplosion(impact, 1.5);
       world.shake(0.4, 0.4);
       // AOE damage to player and buildings
-      damageInRadius(impact, 18, s.damage * 0.6, false);
+      damageInRadius(impact, 18, s.damage * 0.6, false, false, 'military', 'env');
       const dx = state.kaiju.root.position.x - impact.x;
       const dz = state.kaiju.root.position.z - impact.z;
       if (dx * dx + dz * dz < 18 * 18) {
@@ -4729,7 +6621,7 @@ function updateWorld(dt) {
       const impact = new THREE.Vector3(a.x, 0, a.z);
       world.spawnExplosion(impact, 2.0);
       world.shake(1.0, 0.7);
-      damageInRadius(impact, 22, 40, false);
+      damageInRadius(impact, 22, 40, false, false, 'military', 'env');
       const dx = state.kaiju.root.position.x - a.x;
       const dz = state.kaiju.root.position.z - a.z;
       if (dx * dx + dz * dz < 22 * 22) {
@@ -4763,7 +6655,7 @@ const minimapCanvas = document.getElementById('minimap');
 const minimapCtx = minimapCanvas ? minimapCanvas.getContext('2d') : null;
 const MINIMAP_RANGE = 380; // world units shown half-extent
 
-let _mini = null, _miniDirty = true;
+let _mini = null, _miniDirty = true, _miniWater = null;
 function _miniLayer(scale) {
   if (_mini && !_miniDirty && _mini.buildings === world.buildings && _mini.water === world.mapWater && _mini.scale === scale) return _mini;
   _miniDirty = false;
@@ -4775,10 +6667,21 @@ function _miniLayer(scale) {
   const pad = MINIMAP_RANGE * 1.5;
   x0 -= pad; z0 -= pad; x1 += pad; z1 += pad;
   const canvas = (_mini && _mini.canvas) || document.createElement('canvas');
-  canvas.width = Math.ceil((x1 - x0) * scale); canvas.height = Math.ceil((z1 - z0) * scale);
+  const cw = Math.ceil((x1 - x0) * scale), chh = Math.ceil((z1 - z0) * scale);
+  if (canvas.width !== cw || canvas.height !== chh) { canvas.width = cw; canvas.height = chh; }
   const c = canvas.getContext('2d');
-  // Water (levels that carry outlines): lake, river, ponds; holes cut out
-  if (world.mapWater) {
+  c.clearRect(0, 0, cw, chh);
+  // Water (levels that carry outlines): filled once per city into its own
+  // canvas and copied in on every redraw, not refilled whenever a building
+  // falls. (NYC's first layout froze 1-14 s on the first collapse inside the
+  // GPU process's canvas raster (RasterDecoder, an ANGLE worker task) and not
+  // with the minimap hidden; this repaint is the cheaper part to remove.)
+  const wk = world.mapWater && `${x0}|${z0}|${cw}|${chh}`;
+  if (wk && !(_miniWater && _miniWater.water === world.mapWater && _miniWater.key === wk)) {
+    const wc = (_miniWater && _miniWater.canvas) || document.createElement('canvas');
+    wc.width = cw; wc.height = chh;
+    _miniWater = { canvas: wc, water: world.mapWater, key: wk };
+    const c = wc.getContext('2d');
     c.fillStyle = 'rgba(40, 110, 170, 0.55)';
     // One path per body so overlaps (river mouth into the lake) don't cancel
     for (const w of world.mapWater) {
@@ -4793,15 +6696,41 @@ function _miniLayer(scale) {
       c.fill('evenodd');
     }
   }
+  if (wk) c.drawImage(_miniWater.canvas, 0, 0);
   // Buildings (simple dots, sampled)
   c.fillStyle = 'rgba(180, 180, 200, 0.35)';
   for (let i = 0; i < world.buildings.length; i += 3) {
     const b = world.buildings[i];
     if (b.destroyed) continue;
     c.fillRect((b.group.position.x - x0) * scale - 1, (b.group.position.z - z0) * scale - 1, 2, 2);
+    b._miniDot = true;
   }
   _mini = { canvas, x0, z0, scale, buildings: world.buildings, water: world.mapWater };
   return _mini;
+}
+/** A fallen building's dot off the cached layer: that 2 px square cleared and
+ *  the water under it copied back, not the whole layer repainted. Repainting
+ *  it on a collapse froze the first collapse of a run for 0.4-14 s (Chrome's
+ *  2D raster in the GPU process: traced on NYC; gone with the minimap hidden). */
+function _miniErase(b) {
+  if (!_mini || _mini.buildings !== world.buildings) { _miniDirty = true; return; }
+  if (!b._miniDot) return;
+  b._miniDot = false;
+  const c = _mini.canvas.getContext('2d'), x = Math.floor((b.group.position.x - _mini.x0) * _mini.scale - 1), y = Math.floor((b.group.position.z - _mini.z0) * _mini.scale - 1);
+  c.clearRect(x, y, 3, 3);
+  if (_miniWater) c.drawImage(_miniWater.canvas, x, y, 3, 3, x, y, 3, 3);
+}
+/** START prewarm: the layer painted and every op a run makes on it (an erase,
+ *  the blit into the minimap) done once while the loading screen is up. */
+function _miniWarm() {
+  if (!minimapCtx || !world.buildings) return;
+  try {
+    const L = _miniLayer((minimapCanvas.width / 2) / MINIMAP_RANGE), c = L.canvas.getContext('2d');
+    c.clearRect(0, 0, 3, 3);
+    if (_miniWater) c.drawImage(_miniWater.canvas, 0, 0, 3, 3, 0, 0, 3, 3);
+    minimapCtx.drawImage(L.canvas, 0, 0);
+    minimapCtx.clearRect(0, 0, minimapCanvas.width, minimapCanvas.height);
+  } catch (e) { /* the first real frame paints it */ }
 }
 function drawMinimap() {
   if (!minimapCtx || !state.kaiju) return;
@@ -4858,8 +6787,16 @@ function drawMinimap() {
     else if (e.type === 'soldier') { ctx.fillStyle = '#ffaa66'; ctx.fillRect(x - 1, y - 1, 2, 2); }
     else { ctx.fillStyle = '#ff5544'; ctx.fillRect(x - 2, y - 2, 4, 4); }
   }
+  // The rival kaiju: a large marker, pinned to the map's edge when it is off it
+  if (_rival) {
+    const [rx, ry] = w2m(_rival.root.position.x, _rival.root.position.z);
+    const x = Math.max(5, Math.min(cw - 5, rx)), y = Math.max(5, Math.min(ch - 5, ry));
+    ctx.fillStyle = '#ff44aa'; ctx.fillRect(x - 5, y - 5, 10, 10);
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.strokeRect(x - 5, y - 5, 10, 10);
+  }
 
   // Kaiju arrow at center.
+  challengeMode?.minimap(ctx, w2m, cw, ch);
   // Forward in world is (sin(yaw), 0, cos(yaw)). The minimap maps world
   // (+X, +Z) to screen (+X, +Y), so the arrow tip should aim at screen
   // (sin(yaw), cos(yaw)) from center. The triangle is drawn pointing
@@ -4891,17 +6828,27 @@ const UPGRADE_POOL = [
 
 // Decode the card art when a run starts so the picker never pops in empty.
 let _upgradeArtLoaded = false;
+// The upgrade cards' art, fetched and decoded behind the START loading screen and kept: the
+// cards show these very elements (no request or decode when the upgrade screen opens)
+const _upgradeImgs = new Map();
 function _preloadUpgradeArt() {
-  if (_upgradeArtLoaded) return;
-  _upgradeArtLoaded = true;
-  for (const u of UPGRADE_POOL) { const im = new Image(); im.decoding = 'async'; im.src = u.img; }
+  if (_upgradeArtLoaded) return _upgradeArtLoaded;
+  _upgradeArtLoaded = Promise.all(UPGRADE_POOL.map((u) => {
+    const im = new Image(); im.decoding = 'async'; im.src = u.img;
+    _upgradeImgs.set(u.img, im);
+    return im.decode().catch(() => { _upgradeImgs.delete(u.img); });
+  }));
+  return _upgradeArtLoaded;
 }
 
 function _fillUpgradeCard(card, u) {
   card.className = 'ucard';
   card.style.setProperty('--ac', u.ac);
   card.innerHTML = `<div class="u-art"><img class="icon" src="${u.img}" alt="" width="256" height="256" decoding="async"><span class="u-emoji" aria-hidden="true">${u.icon}</span></div><h3>${u.name}</h3><p>${u.desc}</p>`;
-  const img = card.querySelector('img');
+  let img = card.querySelector('img');
+  // (the preloaded, decoded element in its place)
+  const pre = _upgradeImgs.get(u.img);
+  if (pre) { pre.className = 'icon'; pre.alt = ''; pre.width = 256; pre.height = 256; img.replaceWith(pre); img = pre; }
   img.addEventListener('error', () => img.parentElement.classList.add('noimg'), { once: true });
   return img;
 }
@@ -4923,9 +6870,11 @@ function _hudPrewarmBegin() {
   const modal = $('upgrade-modal'), cards = $('upgrade-cards'), msg = $('message'), banner = $('wave-banner');
   const extra = [];
   const touchIds = ['joy-zone', 'joystick', 'attack-btn', 'sprint-btn'];
-  _hudPrewarm = { imgs: [], anim: 0, restore: () => {
+  _hudPrewarm = { imgs: [], anim: 0, wr: null, restore: () => {
     clearInterval(_hudPrewarm && _hudPrewarm.anim);
+    try { if (_hudPrewarm && _hudPrewarm.wr) _hudPrewarm.wr(); } catch (e) { /* hud.start() restores it too */ }
     for (const el of extra) el.remove();
+    hud.style.removeProperty('opacity'); powers.style.removeProperty('opacity');
     for (const id of ['hud-toasts', 'mini-toasts']) { const w = $(id); if (w) w.innerHTML = ''; }
     hud.classList.add('hidden');
     powers.classList.add('hidden');
@@ -4933,6 +6882,7 @@ function _hudPrewarmBegin() {
     obj.classList.remove('complete'); obj.style.display = 'none';
     boss.style.display = 'none';
     if (hudRefs.combo) hudRefs.combo.style.opacity = '0';
+    if (hudRefs.comboBar) hudRefs.comboBar.style.transform = 'scaleX(0)';
     $('vitals')?.classList.remove('low');
     hudRefs.lowHp?.classList.remove('active');
     if (hudRefs.damageFlash) hudRefs.damageFlash.style.opacity = '0';
@@ -4941,14 +6891,59 @@ function _hudPrewarmBegin() {
     modal.style.display = 'none'; cards.innerHTML = '';
     _pauseMenu?.classList.add('hidden');
     if (!state.kaiju) minimapCanvas?.classList.add('hidden');
+    $('help')?.classList.add('hidden'); // (startGame shows it again on desktop)
     _hudComboOn = false; _hudLowHp = false; _hudKey = {};
+    if (_hudPrewarm && _hudPrewarm.wrMode) document.body.classList.remove('wr-mode'); // (the match's hud.start() sets it again)
     document.body.classList.remove('hud-prewarm');
   } };
+  // The match HUD too (wrestling runs): every state of it, drawn the same
+  // way by its own module. Its first appearances were 0.3-0.6 s raster
+  // program builds each, in the middle of a match.
+  try {
+    if (_runModeId(selectedLevel) === 'wrestling') {
+      if (!_wr) _wr = createWrestling(ctx);
+      _hudPrewarm.wr = _wr.W.hud.prewarm();
+      // ...and the classic HUD and help card in their match look (wr-mode),
+      // which first showed at the bell (a 1.5 s raster build there)
+      document.body.classList.add('wr-mode');
+      _hudPrewarm.wrMode = true;
+      // The fighters' portraits decoded first (_hudPrewarmEnd waits on these):
+      // a background image not yet decoded is rastered around (checker-imaged),
+      // so the skewed, rounded portrait frames' masked-image program was first
+      // built at the bell (0.5-2.4 s)
+      for (const { portrait } of Object.values(MONSTERS)) {
+        const im = new Image();
+        im.src = `assets/${portrait}`;
+        _hudPrewarm.imgs.push(im);
+      }
+    }
+  } catch (e) {
+    warnOnce('prewarm|wrhud', '[prewarm] match HUD prewarm failed:', e && e.message);
+  }
   try {
     document.body.classList.add('hud-prewarm');
+    // Kaiju Havoc's callouts in motion (their slam-in, as havocCallout plays it): shown still, their first slam in
+    // play built a raster program (an 8 s freeze on this machine's driver, at the first building of a run)
+    for (const c of document.querySelectorAll('#hv-calls .wr-call')) {
+      if (!c.animate) continue;
+      const a = c.animate([{ opacity: 0, transform: 'scale(1.8)' }, { opacity: 1, transform: 'scale(0.95)', offset: 0.3 }, { opacity: 1, transform: 'scale(1.03)', offset: 0.6 }, { opacity: 0, transform: 'translateY(-10px) scale(1.02)' }],
+        { duration: 600, iterations: Infinity, direction: 'alternate' });
+      extra.push({ remove: () => a.cancel() });
+    }
     hud.classList.remove('hidden');
     powers.classList.remove('hidden');
     if (touchUI) for (const id of touchIds) $(id)?.classList.remove('hidden');
+    // The controls card (desktop) and its dimmed copy: a blurred, rounded
+    // backdrop over the game, shown as play starts (a 0.4-0.8 s raster
+    // program build there on a cold cache, Kaiju Havoc)
+    const help = $('help');
+    if (help && !touchUI) {
+      help.classList.remove('hidden', 'dim');
+      const dim = help.cloneNode(true);
+      dim.classList.add('dim'); // (same id, after the real one: getElementById still finds that)
+      dim.style.cssText = 'right:40%!important;opacity:0.28!important;pointer-events:none';
+      help.parentElement.appendChild(dim); extra.push(dim);
+    }
     // Every power state: ready, cooling (sweep + badge), short of rage, ult charging / ready
     buildPowersBar();
     const st = { beam: 'is-ready', roar: 'is-cd', charge: 'is-low', stomp: 'is-ready', ult: 'is-ready' };
@@ -4986,6 +6981,12 @@ function _hudPrewarmBegin() {
       if (u) _ring(u, (tick % 20) / 20);
       // the callouts' fade transitions (ultimate / wave banner)
       if (tick % 16 === 0) { msg.classList.toggle('show'); banner.classList.toggle('show'); }
+      // match runs: the classic HUD and powers fade in at each bell (wr-mode's
+      // opacity transition): run that fade, part-faded states and all
+      if (_hudPrewarm && _hudPrewarm.wrMode && tick % 10 === 0) {
+        const o = (tick / 10) % 2 ? '0.2' : '1';
+        for (const n of [hud, powers]) n.style.setProperty('opacity', o, 'important');
+      }
     }, 50);
     for (const v of [0, 0.25, 0.75, 1]) variant(hudRefs.pw.ult, 'is-low', _ring, v);
     _prewarmMinimap();
@@ -4996,6 +6997,9 @@ function _hudPrewarmBegin() {
     obj.classList.add('complete');
     boss.style.display = 'block';
     if (hudRefs.combo) hudRefs.combo.style.opacity = '1';
+    // (its bar is a layer of its own clipped by the rounded track: drawn empty,
+    // the compositor's rounded-clip program was first built at the first combo)
+    if (hudRefs.comboBar) hudRefs.comboBar.style.transform = 'scaleX(0.6)';
     $('vitals')?.classList.add('low');
     hudRefs.lowHp?.classList.add('active');
     if (hudRefs.damageFlash) hudRefs.damageFlash.style.opacity = '0.85';
@@ -5009,12 +7013,6 @@ function _hudPrewarmBegin() {
     }
     msg.textContent = '☢︎ WARM UP'; msg.classList.add('show');
     banner.innerHTML = 'WAVE 1<small>WARM UP</small>'; banner.classList.add('show');
-    for (const color of ['#ffee66', '#ff66aa']) {
-      const pop = document.createElement('div');
-      pop.className = 'popup'; pop.textContent = '+1500'; pop.style.color = color;
-      pop.style.transform = 'translate(50vw, 50vh) scale(1.2)'; pop.style.opacity = '0.6';
-      popupContainer?.appendChild(pop); extra.push(pop);
-    }
     const di = $('dmg-indicators');
     for (const cls of ['dmg-ind', 'dmg-ind warn']) {
       const d = document.createElement('div');
@@ -5065,13 +7063,36 @@ async function _hudPrewarmEnd() {
       };
       requestAnimationFrame(step);
     });
+    // Then the same states under the page's real styles (body.hud-settle in
+    // place of the hud-prewarm overrides), the loading screen 99.2% opaque.
+    // Chrome keys raster and compositor programs on the stacking and opacity
+    // a layer is drawn with: after the forced-opacity pass alone a match still
+    // built 0.6-2.5 s of them at its bell and first pin.
+    const ls = document.getElementById('loading-screen');
+    if (ls) ls.style.opacity = '0.992';
+    document.body.classList.add('hud-settle');
+    document.body.classList.remove('hud-prewarm');
+    await new Promise((resolve) => {
+      const t0 = performance.now(); let last = t0, ok = 0;
+      const step = (now) => {
+        ok = now - last < 50 ? ok + 1 : 0; last = now;
+        // (1.2 s at least: the looping prewarm animations go through their states)
+        if ((ok >= 6 && now - t0 > 1200) || now - t0 > 4000) resolve(); else requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
   } finally {
+    document.body.classList.remove('hud-settle');
+    const ls = document.getElementById('loading-screen');
+    if (ls) ls.style.opacity = '';
     pw.restore();
     _hudPrewarm = null;
   }
 }
 
-function offerUpgrades() {
+// onChosen: what happens once a card is picked (default: the next wave). A
+// mode passes its own continuation (wrestling: back to the bell).
+function offerUpgrades(onChosen) {
   state.upgradePending = true;
   state.paused = true;
   document.exitPointerLock?.();
@@ -5099,7 +7120,8 @@ function offerUpgrades() {
       _menuPad.focused = -1;
       if (!touchUI) _requestPointerLock();
       // Now actually advance the wave
-      if (!state.gameOver) startWave(state.wave + 1);
+      if (state.gameOver) return;
+      if (onChosen) onChosen(u); else startWave(state.wave + 1);
     };
     card.addEventListener('click', choose);
     card.addEventListener('touchstart', (e) => { e.preventDefault(); choose(); }, { passive: false });
@@ -5118,6 +7140,632 @@ if (muteBtn) {
   muteBtn.textContent = audio.muted ? 'SOUND · OFF' : 'SOUND · ON';
 }
 
+// ------------------------- Game modes + the wrestling seam -------------------------
+// A run plays one game mode (see _runModeId): 'waves', the classic survival
+// loop, or 'wrestling', Chicago's title match, which lives in src/wrestling/
+// and never imports this file. Everything those modules may do here goes
+// through the ctx object below (the contract: notes/wrestling_api.md).
+
+// ---- time ----
+let _hitStopUntil = 0; // performance.now() ms: the simulation is frozen (dt = 0) until then
+let _slowPrio = 0;     // priority of the slow-mo in force (the classic callers use 0)
+let _lastDt = 0;       // last frame's simulation dt (QA)
+/** Freeze the simulation for sec real seconds (0.5 at most). Overlapping
+ *  calls keep the later end; see tick for how it sits over slow-mo. */
+function hitStop(sec) {
+  _hitStopUntil = Math.max(_hitStopUntil, performance.now() + Math.min(0.5, sec) * 1000);
+}
+
+// ---- damage attribution (see damageInRadius) ----
+let _dmgSrc = null;
+// ---- this frame's raw input (written by updatePlayer and the listeners) ----
+const _in = { moveX: 0, moveZ: 0, sprint: false, attack: false, wheel: 0 };
+// ---- mode rules read by updateWorld ----
+const _rules = { oocRegen: true, passiveRage: true };
+
+// ---- camera ----
+const CAM_FOV = 70; // the chase cam's; an override that changes it gets it put back
+let _camOverride = null, _camOverridden = false;
+function setCameraOverride(fn) { _camOverride = fn || null; }
+/** This frame's world.shake offset for a camera that replaces the chase cam
+ *  (which applies it itself); spends the shake timer the same way. */
+function shakeOffset(out) {
+  if (!(world._shakeTime > 0)) return out.set(0, 0, 0);
+  out.set((Math.random() - 0.5) * world._shakeMag * 2, (Math.random() - 0.5) * world._shakeMag * 2, (Math.random() - 0.5) * world._shakeMag * 2);
+  world._shakeTime -= 1 / 60;
+  if (world._shakeTime <= 0) world._shakeMag = 0;
+  return out;
+}
+/** Aim of the beam and the ultimate: the camera's forward, flattened. Under a
+ *  camera override (a fight cam is not behind the kaiju) the kaiju's facing. */
+function _aimDir(out) {
+  if (_camOverridden) return out.set(Math.sin(state.yaw), -0.12, Math.cos(state.yaw)).normalize();
+  camera.getWorldDirection(out);
+  out.y *= 0.4;
+  return out.normalize();
+}
+
+// ---- the rival kaiju as this file sees it ----
+// Registered by the mode (ctx.setRivalBody) for as long as it is in play:
+// { root, radius, height, aimY, targetable, solid, pushShare,
+//   takeHit(amount, kind, srcX, srcZ) }. Every player attack reaches it through
+// takeHit: damageInRadius, the beam (snap + tube), shells.
+let _rival = null;
+// What _assistTarget and the beam's snapped-target path expect of an enemy
+const _rivalView = {
+  type: 'rival', root: null, aimY: 16,
+  get dead() { return !_rival || !_rival.targetable; },
+  damage(amount) {
+    const p = state.kaiju.root.position;
+    if (_rival) _rival.takeHit(amount, 'beam', p.x, p.z);
+  },
+};
+function setRivalBody(body) {
+  _rival = body || null;
+  _rivalView.root = body ? body.root : null;
+  if (body) _rivalView.aimY = body.aimY || 16;
+}
+// Walk / run playback speed, so the planted foot keeps pace with the ground the body
+// covers. MONSTERS[key].stride holds each clip's planted-foot speed (model m/s); the body
+// moves at stats.speed walking and 1.78 x stats.speed running in the same units.
+function locoRate(cfg, loco) {
+  const clip = cfg.stride?.[loco];
+  if (!clip) return 1;
+  const ground = cfg.stats.speed * (loco === 'run' ? 1.78 : 1);
+  return Math.min(1.8, Math.max(0.7, ground / clip));
+}
+// Kaiju-vs-kaiju spacing: the models' real girth (torso, not wings or tail),
+// against which KAIJU_BODY_RADIUS (8.1, building collision) lets two of them
+// stand inside each other.
+function fightRadius(key) { return MONSTERS[key]?.fightRadius ?? 12; }
+function collideRadius(key) { return KAIJU_BODY_RADIUS * ((MONSTERS[key] && MONSTERS[key].stats.scale) || 1); }
+/** Player and rival push each other apart (pos: the player's root position);
+ *  the rival gives way by its pushShare of the overlap. */
+function resolveRivalCollision(pos) {
+  const r = _rival;
+  if (!r || !r.solid) return;
+  const rp = r.root.position;
+  let dx = pos.x - rp.x, dz = pos.z - rp.z;
+  const minD = fightRadius(state.monsterKey) + r.radius;
+  const d2 = dx * dx + dz * dz;
+  if (d2 >= minD * minD) return;
+  let d = Math.sqrt(d2);
+  if (d < 1e-3) { dx = -Math.sin(state.yaw); dz = -Math.cos(state.yaw); d = 1; }
+  const push = minD - d, give = r.pushShare === undefined ? 0.5 : r.pushShare;
+  pos.x += dx / d * push * (1 - give); pos.z += dz / d * push * (1 - give);
+  rp.x -= dx / d * push * give; rp.z -= dz / d * push * give;
+}
+// The rival's share of what updatePlayer does for the player's body, every
+// frame it is registered: its own wading state, written onto the body for
+// its owner to apply (waterDepth 0..1, waterSink = how far to lower the root,
+// waterSlow = speed multiplier), ripples and splashes as it moves through
+// water, and whatever it stands on crushed (cars, civilians, crowd, small
+// military) with nobody scoring. Skipped while it is in the air (root above
+// 8 u) or has body.crushes === false.
+const _rw = { depth: 0, x: 0, z: 0, rippleT: 0, wasIn: false };
+function _rivalWorldTick(dt) {
+  const b = _rival, p = b.root.position;
+  const grounded = p.y < 8;
+  // wading
+  const raw = grounded ? waterDepth(p.x, p.z) : 0;
+  _rw.depth += (raw - _rw.depth) * (1 - Math.exp(-dt / 0.4));
+  b.waterDepth = _rw.depth;
+  b.waterSink = 3.2 * _rw.depth;
+  b.waterSlow = 1 - 0.22 * _rw.depth;
+  const moved = Math.hypot(p.x - _rw.x, p.z - _rw.z);
+  _rw.x = p.x; _rw.z = p.z;
+  if (raw > 0 && world.water) {
+    // (the lake's wake trail is a single uniform, the player's: rings and spray instead)
+    if (!_rw.wasIn) waterImpact(world, p.x, p.z, 2, 'stomp');
+    _rw.rippleT -= dt * (moved > 0.02 ? 3 : 1);
+    if (_rw.rippleT <= 0) {
+      _rw.rippleT = 1.6;
+      world.water.ripple?.(p.x, p.z, moved > 0.02 ? 0.5 : 0.2);
+      if (moved > 0.02) world.water.splash?.(p.x, p.z, 0.5 + 0.5 * _rw.depth, 'foot');
+    }
+  }
+  _rw.wasIn = raw > 0;
+  if (!grounded || b.crushes === false || dt <= 0) return;
+  // underfoot
+  const r = KAIJU_BODY_RADIUS + 1, r2 = r * r;
+  _dmgSrc = 'rival';
+  for (let i = 0; i < state.cars.length; i++) {
+    const c = state.cars[i];
+    if (c.dead) continue;
+    const dx = c.root.position.x - p.x, dz = c.root.position.z - p.z;
+    if (dx * dx + dz * dz < r2) c.explode(world);
+  }
+  for (let i = 0; i < state.civilians.length; i++) {
+    const cv = state.civilians[i];
+    if (cv.dead) continue;
+    const dx = cv.root.position.x - p.x, dz = cv.root.position.z - p.z;
+    if (dx * dx + dz * dz < r2) cv.die(world);
+  }
+  for (let i = 0; i < world.enemies.length; i++) {
+    const e = world.enemies[i];
+    if (e.dead || !_CRUSH_TYPES.has(e.type)) continue;
+    const dx = e.root.position.x - p.x, dz = e.root.position.z - p.z;
+    if (dx * dx + dz * dz < r2) e.damage(999, world);
+  }
+  if (world.crowdHit && moved > 0.02) world.crowdHit(p.x, p.z, r2);
+  _dmgSrc = null;
+}
+function _pickRivalKey(playerKey) {
+  if (onlineSession) return onlineSession.room.seats[1-onlineSession.seat].fighter;
+  if (localMatch) return rivalKey(playerKey);
+  if (tourRun && tourRun.fighter === playerKey) return tourRun.rival;
+  const others = Object.keys(MONSTERS).filter((k) => k !== playerKey);
+  const m = location.search.match(/[?&]rival=(\w+)/); // QA: force the opponent
+  return m && others.includes(m[1]) ? m[1] : others[Math.floor(Math.random() * others.length)];
+}
+/** Swap the rival for another kaiju mid-run (a title defense). The caller has
+ *  let go of the old one's root; resolves to the new { key, cfg, glb }. */
+async function loadRival(key) {
+  if (_rivalCache && _rivalCache.key === key) return _rivalCache;
+  if (!MONSTERS[key] || (!localMatch && !onlineSession && key === state.monsterKey)) throw new Error(`loadRival: '${key}' is not a possible rival`);
+  // The title defense's next challenger, loaded behind the loading screen like a START: the
+  // model, its textures and programs, its baked match clips and the booth lines for the new
+  // pair (nothing of it is fetched, decoded or linked once the next match is on)
+  const screen = document.getElementById('loading-screen'), status = document.getElementById('loading-status');
+  screen.classList.add('visible');
+  if (status) status.textContent = 'THE NEXT CHALLENGER';
+  try {
+    const glb = await loadKaijuModel(key);
+    if (_rivalCache) _disposeKaijuGLB(_rivalCache.glb);
+    _rivalCache = { key, cfg: MONSTERS[key], glb };
+    styleKaiju(glb.root, 1, key);
+    markShadowCaster(glb.root);
+    await _preuploadTextures([glb.root]);
+    await _linkAsync(glb.root);
+    try { await prebakeAnims(glb); } catch (e) { warnOnce('prewarm|anims', '[prewarm] anim bake failed (bakes at the bell instead):', e && e.message); }
+    let vo = true;
+    try { vo = !/[?&]vo=0/.test(location.search) && localStorage.getItem('kh_vo') !== '0'; } catch (e) { /* private mode */ }
+    if (vo) {
+      const { all, first } = matchVoiceIds(state.monsterKey, key, world.level, world.buildings.filter((b) => b.landmarkId).map((b) => b.landmarkId));
+      await audio.voPreload(all, first, (n, total) => { if (status) status.textContent = `THE NEXT CHALLENGER • ${n}/${total} LINES`; });
+      _voKey = `${state.monsterKey}|${key}|${world.level}`;
+    }
+    return _rivalCache;
+  } finally {
+    screen.classList.remove('visible');
+  }
+}
+
+// ---- damage and buildings for a body that is not the player ----
+/** Hurt the player. o: { raw = true, x, z, flash = true }. raw skips the
+ *  wave-keyed scaling and burst cap (a kaiju's blow lands in full) and never
+ *  ends the run: HP stops at 0 and the mode decides. raw: false is the classic
+ *  path (hurtKaiju). x, z: where it came from, for the damage chevron. */
+function hurtPlayer(amount, o) {
+  if (!state.kaiju || state.gameOver || !(amount > 0)) return 0;
+  let dealt;
+  if (o && o.raw === false) dealt = hurtKaiju(amount);
+  else {
+    dealt = Math.min(amount, Math.max(0, state.hp));
+    state.hp -= dealt;
+    state._lastHurtT = world.time;
+  }
+  if (!o || o.flash !== false) state.damageFlash = Math.min(1, state.damageFlash + dealt / 60);
+  if (o && o.x !== undefined) addDamageIndicator(o.x, o.z);
+  return dealt;
+}
+const _otherSrc = (src) => (src && src !== 'player' ? src : null);
+/** resolveBuildingCollisions for any body; src other than 'player' keeps the wear from scoring. */
+function resolveBodyVsBuildings(pos, radius, dt, wearDps = 35, src = 'player') {
+  const was = _dmgSrc;
+  _dmgSrc = _otherSrc(src);
+  const hit = resolveBuildingCollisions(pos, dt, radius, wearDps);
+  _dmgSrc = was;
+  return hit;
+}
+function damageBuilding(b, amount, point, src = 'player') {
+  const was = _dmgSrc;
+  _dmgSrc = _otherSrc(src);
+  const r = b.damage(amount, point || null, world);
+  _dmgSrc = was;
+  return r;
+}
+function collapseBuilding(b, src = 'player') {
+  if (b.destroyed) return;
+  const was = _dmgSrc;
+  _dmgSrc = _otherSrc(src);
+  b.collapse(world);
+  _dmgSrc = was;
+}
+// Building queries (module-level visitors: no closure per call)
+const _bq = { x: 0, z: 0, r: 0, dx: 0, dz: 0, cb: null, hit: null };
+function _bqNear(b) {
+  if (b.destroyed) return;
+  const cx = THREE.MathUtils.clamp(_bq.x, b.x - b.w / 2, b.x + b.w / 2), cz = THREE.MathUtils.clamp(_bq.z, b.z - b.d / 2, b.z + b.d / 2);
+  const dx = _bq.x - cx, dz = _bq.z - cz;
+  if (dx * dx + dz * dz <= _bq.r * _bq.r) _bq.cb(b);
+}
+/** cb(b) for every standing building whose footprint is within r of (x, z). */
+function forEachBuildingNear(x, z, r, cb) {
+  const grid = world.buildingGrid;
+  if (!grid) return;
+  _bq.x = x; _bq.z = z; _bq.r = r; _bq.cb = cb;
+  grid.forEachNear(x, z, r + 30, _bqNear);
+}
+function _bqAt(b) {
+  if (!_bq.hit && !b.destroyed && Math.abs(_bq.x - b.x) < b.w / 2 && Math.abs(_bq.z - b.z) < b.d / 2) _bq.hit = b;
+}
+/** The standing building whose footprint contains (x, z), or null. */
+function buildingAt(x, z) {
+  const grid = world.buildingGrid;
+  if (!grid) return null;
+  _bq.x = x; _bq.z = z; _bq.hit = null;
+  grid.forEachNear(x, z, 34, _bqAt);
+  return _bq.hit;
+}
+function _bqSweep(b) {
+  if (b.destroyed) return;
+  // The segment against the footprint grown by the body's radius (slab test)
+  const hw = b.w / 2 + _bq.r, hd = b.d / 2 + _bq.r, ox = _bq.x - b.x, oz = _bq.z - b.z;
+  let t0 = 0, t1 = 1;
+  if (Math.abs(_bq.dx) < 1e-6) { if (Math.abs(ox) > hw) return; } else {
+    const a = (-hw - ox) / _bq.dx, c = (hw - ox) / _bq.dx;
+    t0 = Math.max(t0, Math.min(a, c)); t1 = Math.min(t1, Math.max(a, c));
+    if (t0 > t1) return;
+  }
+  if (Math.abs(_bq.dz) < 1e-6) { if (Math.abs(oz) > hd) return; } else {
+    const a = (-hd - oz) / _bq.dz, c = (hd - oz) / _bq.dz;
+    t0 = Math.max(t0, Math.min(a, c)); t1 = Math.min(t1, Math.max(a, c));
+    if (t0 > t1) return;
+  }
+  _bq.cb(b, t0);
+}
+/** cb(b, t) for every standing building a body of `radius` crosses moving
+ *  from (x0, z0) to (x1, z1); t = 0..1 where along the move it first touches.
+ *  Not sorted: order by t if the order matters. */
+function sweepBuildings(x0, z0, x1, z1, radius, cb) {
+  const grid = world.buildingGrid;
+  if (!grid) return;
+  _bq.x = x0; _bq.z = z0; _bq.dx = x1 - x0; _bq.dz = z1 - z0; _bq.r = radius; _bq.cb = cb;
+  grid.forEachNear((x0 + x1) / 2, (z0 + z1) / 2, Math.hypot(_bq.dx, _bq.dz) / 2 + radius + 30, _bqSweep);
+}
+/** A landmark's display name ('Willis Tower'), '' for an ordinary building. */
+function landmarkName(b) {
+  if (!b || !b.landmarkId) return '';
+  if (b._lmName === undefined) {
+    b._lmName = b.landmarkName ? b.landmarkName.replace(/\s*\(.*\)\s*$/, '')
+      : b.landmarkId.replace(/_(rear|twin)$/, '').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  }
+  return b._lmName;
+}
+
+// ---- military run-ins (wrestling interference) ----
+const _RUN_IN = { tank: Tank, heli: Helicopter, mech: Mech, jet: Jet, artillery: Artillery, soldier: Soldier, boss: BossMech };
+/** Spawn `count` units of kind ('tank' | 'heli' | 'mech' | 'jet' | 'artillery'
+ *  | 'soldier') on a ring around a point, outside any wave bookkeeping.
+ *  o: { x, z (centre; default the player), rMin = 150, rMax = 220,
+ *  target: 'player' (default) | 'rival' }. Returns how many spawned. */
+function spawnRunIn(kind, count = 1, o) {
+  const C = _RUN_IN[kind];
+  if (!C || !state.kaiju) return 0;
+  const air = kind === 'heli' || kind === 'jet';
+  const kp = state.kaiju.root.position;
+  const cx = o && o.x !== undefined ? o.x : kp.x, cz = o && o.z !== undefined ? o.z : kp.z;
+  const rMin = (o && o.rMin) || 150, rMax = (o && o.rMax) || 220;
+  const bd = world.bounds, m = 25;
+  for (let i = 0; i < count; i++) {
+    let x = 0, z = 0, ok = false;
+    for (let a = 0; a < 20 && !ok; a++) {
+      const ang = Math.random() * Math.PI * 2, r = rMin + Math.random() * (rMax - rMin);
+      x = cx + Math.cos(ang) * r; z = cz + Math.sin(ang) * r;
+      ok = x > bd.minX + m && x < bd.maxX - m && z > bd.minZ + m && z < bd.maxZ - m && (air || !world.isWater || !world.isWater(x, z));
+    }
+    if (!ok) { const p = world.landPoint ? world.landPoint() : [world.center.x, world.center.z]; x = p[0]; z = p[1]; }
+    const e = new C(x, z);
+    if (kind === 'mech' || kind === 'boss') markShadowCaster(e.root);
+    if (kind === 'boss') { state.boss = e; document.getElementById('boss-bar').style.display = 'block'; audio.bossSpawn(); }
+    e._tgtRival = !!(o && o.target === 'rival');
+    scene.add(e.root);
+    world.enemies.push(e);
+    restrictShadowCasters(e.root);
+  }
+  return count;
+}
+
+// The powers by id (function declarations: hoisted)
+const _POWER_FN = { beam: fireBeam, roar: fireRoar, charge: fireCharge, stomp: fireStomp, ult: fireUltimate };
+/** Take the result screen back down and carry on with the same run (a title
+ *  defense after a win): the simulation runs again, the run HUD and music
+ *  return. The mode resets its own actors. False if no result screen is up. */
+function continueRun() {
+  if (!state.gameOver || !state.kaiju) return false;
+  state.gameOver = false;
+  document.getElementById('gameover').classList.add('hidden');
+  document.getElementById('hud').classList.remove('hidden');
+  document.getElementById('powers').classList.remove('hidden');
+  if (!touchUI) document.getElementById('help').classList.remove('hidden');
+  else for (const id of ['joy-zone', 'joystick', 'attack-btn', 'sprint-btn']) document.getElementById(id)?.classList.remove('hidden');
+  audio.startMusic();
+  if (!touchUI) _requestPointerLock();
+  return true;
+}
+
+// ---- the player as a mode sees it ----
+const _playerView = {
+  get root() { return state.kaiju ? state.kaiju.root : null; },
+  get glb() { return state.kaiju ? state.kaiju.glb : null; },
+  get head() { return state.kaiju ? state.kaiju.head : null; },
+  get key() { return state.monsterKey; },
+  get cfg() { return state.monsterCfg; },
+  get hp() { return state.hp; }, set hp(v) { state.hp = v; },
+  get maxHp() { return state.maxHp; }, set maxHp(v) { state.maxHp = v; },
+  get rage() { return state.rage; }, set rage(v) { state.rage = Math.max(0, Math.min(state.maxRage, v)); },
+  get maxRage() { return state.maxRage; },
+  get yaw() { return state.yaw; }, set yaw(v) { state.yaw = v; },
+  get pitch() { return state.pitch; }, set pitch(v) { state.pitch = THREE.MathUtils.clamp(v, -0.6, 0.4); },
+  get vel() { return state.vel; },
+  get cooldowns() { return state.cooldowns; },
+  get upgrades() { return state.upgrades; },
+  get airborne() { return (state._stompJumpT || 0) > 0; },
+  get bodyRadius() { return fightRadius(state.monsterKey); },
+  get collideRadius() { return collideRadius(state.monsterKey); },
+  control: _pctl,
+  releaseControl() { Object.assign(_pctl, _PCTL_DEFAULTS); },
+  playOnce: kaijuOneShot,
+  /** Fire 'beam' | 'roar' | 'charge' | 'stomp' | 'ult' as its key would (same gate, rage and cooldown checks); true if it fired. */
+  firePower(id) {
+    const fn = _POWER_FN[id];
+    if (!fn || !state.kaiju || state.gameOver || _pctl.external || !_pctl.powers || (id === 'ult' && !_pctl.ult)) return false;
+    const cd = state.cooldowns[id];
+    fn();
+    return state.cooldowns[id] > cd;
+  },
+};
+
+// ---- ctx: the one object the wrestling modules get ----
+const ctx = {
+  get local() { return localMatch; },
+  playerStorage,
+  achievements: { wrestling(event, payload) {
+    if (!onlineSession) achievements.wrestling(event, payload);
+    if (event === 'match:start') beginPlayerHistory();
+    else if (event === 'match:won' || event === 'match:lost') playerHistory.finish(event === 'match:won' ? 'won' : 'lost', {
+      seconds: payload.time, score: state.score, wave: state.wave,
+      playerFalls: payload.playerFalls, rivalFalls: payload.rivalFalls,
+    });
+  } },
+  get tour() { return tourRun; },
+  scene, camera, renderer, world, audio, vfx, MONSTERS,
+  debug: /[?&]debug\b/.test(location.search),
+  quality: Object.freeze({ tier: QUALITY, high: Q_HIGH, med: Q_MED, low: Q_LOW, isMobile, touchUI, glbContent: GLB_CONTENT,
+    full: !isMobile && !Q_LOW, shadows: RP.shadows, post: RP.post, particleMul: QUALITY_PROFILE.particleMul }),
+  events: null, // the wrestling event bus (createWrestling sets it)
+  // time and feel
+  slowMo, hitStop,
+  get frozen() { return performance.now() < _hitStopUntil; },
+  shake(mag, dur) { world.shake(mag, dur); },
+  shakeOffset,
+  // camera
+  setCameraOverride, camClearDist: _camClearDist,
+  // the two kaiju
+  player: _playerView,
+  get rival() { return _rivalCache; },
+  loadRival, setRivalBody,
+  bodyRadius: fightRadius, collideRadius,
+  // damage
+  hurtPlayer,
+  /** o: { kind = 'aoe', src = 'player', aerial = true } (see damageInRadius). */
+  damageInRadius(center, radius, amount, o) {
+    damageInRadius(center, radius, amount, !o || o.aerial !== false, false, (o && o.kind) || 'aoe', (o && o.src) || 'player');
+  },
+  // buildings and the map
+  resolveBuildingCollisions: resolveBodyVsBuildings,
+  forEachBuildingNear, sweepBuildings, buildingAt, damageBuilding, collapseBuilding, landmarkName,
+  clampToBounds(pos) {
+    const bd = world.bounds;
+    pos.x = THREE.MathUtils.clamp(pos.x, bd.minX, bd.maxX);
+    pos.z = THREE.MathUtils.clamp(pos.z, bd.minZ, bd.maxZ);
+  },
+  isWater(x, z) { return !!world.isWater && world.isWater(x, z); },
+  /** 0 on land, 0..1 with the depth of the water at (x, z). */
+  waterDepth,
+  // effects (the budgeted world.spawn* family is on ctx.world)
+  fx: {
+    dustBurst(pos, radius = 14, count = 8) { const e = makeDustBurst(world, pos, radius, count); if (e) world.effects.push(e); },
+    add(effect) { world.effects.push(effect); },
+    /** Splash + ripple + sound if (x, z) is water; returns whether it was. */
+    waterImpact(x, z, size = 2, kind = 'stomp') { return waterImpact(world, x, z, size, kind); },
+  },
+  /** Phones: only marked casters keep their shadow. Mark a root you add mid-run. */
+  markShadowCaster(root) { markShadowCaster(root); restrictShadowCasters(root); },
+  // screen feedback
+  ui: {
+    popup() {}, // (floating world popups were removed from the game; kept so old callers do nothing)
+    message: showMessage, banner: showWaveBanner, toast, toastMini,
+    warnIndicator: addWarnIndicator, damageIndicator: addDamageIndicator,
+  },
+  // raw input (edges last one frame; see _setKey / readGamepad)
+  input: {
+    keys,
+    held(code) { return !_onlineInputBlocked && !!keys[code]; },
+    pressed(code) { return !_onlineInputBlocked && !!_keyHit[code]; },
+    released(code) { return !!_keyUp[code]; },
+    get moveX() { return _onlineInputBlocked ? 0 : _in.moveX; },
+    get moveZ() { return _onlineInputBlocked ? 0 : _in.moveZ; },
+    get sprint() { return !_onlineInputBlocked && _in.sprint; },
+    get attack() { return !_onlineInputBlocked && _in.attack; },
+    get wheel() { return _in.wheel; },
+    get lookX() { return padInput.lookX; },
+    get lookY() { return padInput.lookY; },
+    get pointerLocked() { return document.pointerLockElement === renderer.domElement; },
+    pad: {
+      get connected() { return padInput.connected; },
+      down(i) { return !_onlineInputBlocked && !!padInput.down[i]; },
+      pressed(i) { return !_onlineInputBlocked && !!padInput.hit[i]; },
+      axis(i) { return padInput.axes[i] || 0; },
+      get lt() { return _onlineInputBlocked ? 0 : padInput.lt; },
+      get rt() { return padInput.rt; },
+      /** Take button i off its classic job (0 A melee, 1 B roar, 2 X beam, 3 Y charge, 5 RB stomp, 6 LT sprint, 7 RT ult, 8 Back pause) or give it back. */
+      reserve(i, on = true) { if (on) _padReserved.add(i); else _padReserved.delete(i); },
+    },
+    /** A new on-screen control: touches on it no longer start a camera drag. */
+    registerTouchControl(el) { if (el && !_touchControls.includes(el)) _touchControls.push(el); },
+    /** Make el a held button reporting as `code` through held / pressed / released (touch, and mouse for desktop testing). */
+    bindTouchButton(el, code) {
+      ctx.input.registerTouchControl(el);
+      const down = (e) => { e.preventDefault(); _setKey(code, true); };
+      const up = (e) => { e.preventDefault(); _setKey(code, false); };
+      el.addEventListener('touchstart', down, { passive: false });
+      el.addEventListener('touchend', up); el.addEventListener('touchcancel', up);
+      el.addEventListener('mousedown', down); el.addEventListener('mouseup', up); el.addEventListener('mouseleave', up);
+      return () => {
+        for (const name of ['touchstart', 'mousedown']) el.removeEventListener(name, down);
+        for (const name of ['touchend', 'touchcancel', 'mouseup', 'mouseleave']) el.removeEventListener(name, up);
+        _setKey(code, false);
+      };
+    },
+  },
+  // flow
+  rules: _rules,
+  addScore, addRage,
+  gameOver, offerUpgrades, continueRun,
+  military: {
+    spawn: spawnRunIn,
+    get count() { return world.enemies.length; },
+    /** Remove every unit on the field (nobody scores). */
+    clear() {
+      const was = _dmgSrc;
+      _dmgSrc = 'env';
+      for (const e of world.enemies) if (!e.dead) e.damage(1e6, world);
+      _dmgSrc = was;
+    },
+  },
+};
+
+function beginPlayerHistory() {
+  playerHistory.begin({ mode: onlineSession ? onlineSession.room.mode === 'vs' ? 'online-vs' : 'online-title' : localMatch ? localMatch.versus ? 'local-vs' : 'local-title' : challengeRun ? 'challenge' : tourRun ? 'tour' : modePicker.value,
+    fighter: state.monsterKey, opponent: (localMatch || onlineSession) ? _rivalCache?.key || '' : '', city: world.level || selectedLevel,
+    mission: challengeRun?.mission.name || tourRun?.name || '' });
+}
+
+// ---- the modes ----
+function challengePowerAllowed(power) {
+  return !challengeRun?.mission.allowed || challengeRun.mission.allowed.includes(power);
+}
+function startCityChallenge() {
+  const run = challengeRun, mission = run.mission;
+  state.inWave = false; state.rage = 100; state.upgrades.rageGainMult = 3;
+  document.getElementById('wave-objective').style.display = 'none';
+  challengeMode = createHavocChallengeMode({ mission, scene, world, state,
+    onStart() { cityChallenges.start(run.ticket); },
+    onWave(index, siege) {
+      state.wave = 1 + mission.rank + index;
+      const near = { rMin: 70, rMax: 130 }, rank = mission.rank;
+      if (siege) {
+        spawnRunIn('tank', 2 + rank + index, near);
+        if (index === 0) spawnRunIn('soldier', 4 + rank, near);
+        if (index === 1) { spawnRunIn('heli', 1 + Math.floor(rank / 2), near); spawnRunIn('mech', 1 + Math.floor(rank / 3), near); }
+        if (index === 2) spawnRunIn('boss', 1, near);
+        showWaveBanner(`ASSAULT ${index + 1} / 3`, mission.name.toUpperCase());
+      } else {
+        spawnRunIn('tank', 2 + Math.floor(rank / 2), near); spawnRunIn('soldier', 3 + rank, near);
+        showWaveBanner('CITY CHALLENGE', mission.name.toUpperCase());
+      }
+    },
+    onFinish(result, notify) {
+      run.result = cityChallenges.finish(run.ticket, result);
+      if (notify && run.result) gameOver(run.result.won);
+    },
+  });
+  challengeMode.start();
+}
+// waves: the classic loop, exactly as it was (startWave, the wave-clear
+// check, upgrades between waves).
+function _wavesUpdate() {
+  if (challengeRun) return;
+  // Wave check
+  if (state.inWave && world.enemies.length === 0) {
+    state.inWave = false;
+    achievements.havoc('wave', state.wave);
+    setTimeout(() => {
+      if (state.gameOver) return;
+      state.score += 1000;
+      state.hp = Math.min(state.maxHp, state.hp + 30);
+      audio.waveClear();
+      offerUpgrades();
+    }, 1800);
+    showMessage('WAVE CLEARED · +1000', 2.0);
+    // Victory dance on wave clear
+    // (one-shot lock, commit 0: dances while standing, moving cuts it off)
+    kaijuOneShot(['dance'], 0.3, 1, { commit: 0 });
+  }
+}
+let _wr = null; // the wrestling composer, built on first use
+const MODES = {
+  // needsRival: a second kaiju is loaded for the run. ownsKO: the mode ends
+  // the run itself (the player's HP reaching 0 is a fall, not game over).
+  waves: {
+    id: 'waves', needsRival: false, ownsKO: false, onBuildingDestroyed: null,
+    start() { if (challengeRun) startCityChallenge(); else startWave(1); },
+    update() { _wavesUpdate(); },
+    updateIdle() {},
+    onGameOver() {},
+    gameOverText() { return null; },
+    dispose() {},
+  },
+  wrestling: {
+    id: 'wrestling', needsRival: true, ownsKO: true,
+    start() {
+      const hooks = { ambient: () => ({cars:[...state.cars],civilians:[...state.civilians]}), makeAmbient: type => (type==='cars'?spawnCars:spawnCivilians)(scene,1,380)[0], disposeEnemy: e => disposeInstance(e.root), collapse: collapseBuilding, enemy: (type,x,z) => _RUN_IN[type] ? new _RUN_IN[type](x,z) : null, artillery: () => state.artyShells, timeScale: () => _lastDt > 0 ? state.slowMoUntil > performance.now() ? state.slowMoScale : 1 : 0 };
+      if (onlineSession?.seat === 1) {
+        _wr = createOnlinePresentation(ctx, onlineSession, { i18n, hooks, inputEnabled: () => !state.paused && !state.gameOver && document.hasFocus(), onResult(result) {
+          playerHistory.finish(result.won ? 'won' : 'lost', { seconds: result.match.time, playerFalls: result.match.playerFalls, rivalFalls: result.match.rivalFalls });
+          gameOver(result.won, { keepPose: true, title: result.won ? 'YOU WIN' : 'OPPONENT WINS', subtitle: result.reason === 'disconnect' ? result.won ? 'Opponent disconnected. Match ended by forfeit.' : 'Connection lost. Match ended by forfeit.' : 'ONLINE MATCH COMPLETE', waveLabel: 'Falls', waveValue: `${result.match.playerFalls} – ${result.match.rivalFalls}` });
+        } });
+        beginPlayerHistory();
+      } else if (onlineSession) _wr = createOnlineHost(createWrestling(ctx, {online:onlineSession}),ctx,onlineSession,hooks);
+      else _wr = createWrestling(ctx);
+      document.getElementById('goRetryBtn').textContent = onlineSession ? 'REQUEST REMATCH' : 'PLAY AGAIN';
+      _wr.start({ rival: _rivalCache });
+    },
+    update(dt, dtReal) { if (_wr) _wr.update(dt, dtReal); },
+    updateIdle(dtReal) { if (_wr) _wr.updateIdle(dtReal); },
+    onGameOver(victory) { if (_wr) _wr.onGameOver(victory); },
+    onBuildingDestroyed(b, by) { if (_wr) _wr.onBuildingDestroyed(b, by); },
+    gameOverText(victory) { return _wr ? _wr.gameOverText(victory) : null; },
+    dispose() { if (_wr) { _wr.dispose(); _wr = null; } },
+  },
+};
+let _mode = MODES.waves;
+/** Everything a mode may have changed in this file, back to the classic defaults (restart-in-place). */
+function _resetSeams() {
+  Object.assign(_pctl, _PCTL_DEFAULTS);
+  _camOverride = null;
+  _hitStopUntil = 0; _slowPrio = 0; _dmgSrc = null;
+  _rules.oocRegen = true; _rules.passiveRage = true;
+  _padReserved.clear();
+  setRivalBody(null);
+  if (camera.fov !== CAM_FOV) { camera.fov = CAM_FOV; camera.updateProjectionMatrix(); }
+}
+// QA (?debug): the seams, drivable from scripts
+if (window.__qa) {
+  Object.assign(window.__qa, {
+    ctx,
+    mode: () => _mode.id,
+    rivalKey: () => (_rivalCache ? _rivalCache.key : null),
+    control: _pctl,
+    hitStop: (sec) => hitStop(sec),
+    slowMo: (scale, sec, prio) => slowMo(scale, sec, prio),
+    time: () => ({ now: world.time, dt: _lastDt, frozen: performance.now() < _hitStopUntil, slow: performance.now() < state.slowMoUntil ? state.slowMoScale : 1, slowPrio: _slowPrio }),
+    camOverride: (fn) => setCameraOverride(fn),
+    hurt: (amount, raw = true) => hurtPlayer(amount, { raw }),
+    runIn: (kind, n, o) => spawnRunIn(kind, n, o),
+    // fire('melee' | 'beam' | 'roar' | 'charge' | 'stomp' | 'ult'): rage and cooldown topped up first
+    fire: (what) => {
+      state.rage = state.maxRage;
+      state.cooldowns[what] = 0;
+      ({ melee: fireMelee, beam: fireBeam, roar: fireRoar, charge: fireCharge, stomp: fireStomp, ult: fireUltimate })[what]();
+    },
+  });
+  // __qa.wr: the wrestling composer's hooks (rival, player, match, events, force, ko...), null before the first match
+  Object.defineProperty(window.__qa, 'wr', { get: () => (_wr ? _wr.qa : null) });
+}
+
 // ------------------------- Main loop -------------------------
 let last = performance.now();
 // Dynamic resolution (desktop floor 1.0, mobile RP.prMin): if the
@@ -5127,25 +7775,18 @@ let last = performance.now();
 // rule could never recover a lowered PR. A PR that proved too slow becomes
 // a ceiling for 30 s so it doesn't oscillate. Only measured during
 // gameplay frames (menus are throttled to ~15 fps).
-const _dyn = { ema: 16.7, slowT: 0, fastT: 0, ceil: Infinity, ceilUntil: 0 };
+const _dyn = createResolutionState();
+document.addEventListener('visibilitychange',()=>{
+  last=performance.now();_dyn.ema=16.7;_dyn.slowT=_dyn.fastT=0;
+  if(!document.hidden)audio.resume();
+});
 function _dynResTick(dtRaw) {
-  if (!RP.dynRes || dtRaw <= 0 || dtRaw > 0.25) return;
-  const ms = dtRaw * 1000;
-  _dyn.ema += (ms - _dyn.ema) * 0.1;
-  const now = performance.now();
-  if (now > _dyn.ceilUntil) _dyn.ceil = Infinity;
-  const maxPR = Math.min(window.devicePixelRatio, QUALITY_PR, _dyn.ceil);
-  const minPR = Math.min(Math.min(window.devicePixelRatio, QUALITY_PR), RP.prMin);
-  if (_dyn.ema > 20) { _dyn.slowT += dtRaw; _dyn.fastT = 0; }
-  else if (_dyn.ema <= 17.5) { _dyn.fastT += dtRaw; _dyn.slowT = 0; }
-  else { _dyn.slowT = 0; _dyn.fastT = 0; }
-  let next = _curPR;
-  if (_dyn.slowT > 2 && _curPR > minPR + 1e-3) {
-    _dyn.ceil = _curPR - 0.01; _dyn.ceilUntil = now + 30000;
-    next = Math.max(minPR, _curPR - 0.1);
-  } else if (_dyn.fastT > 5 && _curPR < maxPR - 1e-3) {
-    next = Math.min(maxPR, _curPR + 0.05);
-  }
+  if (_startingGame) return;
+  const next = resolutionForFrame(_dyn, {
+    seconds: dtRaw, now: performance.now(), ratio: _curPR, enabled: RP.dynRes,
+    max: Math.min(window.devicePixelRatio, QUALITY_PR),
+    min: Math.min(window.devicePixelRatio, QUALITY_PR, RP.prMin),
+  });
   if (next !== _curPR) {
     _curPR = next;
     _dyn.slowT = 0; _dyn.fastT = 0;
@@ -5157,49 +7798,128 @@ window.__dynRes = () => ({ pr: _curPR, emaMs: +_dyn.ema.toFixed(1) });
 function tick(now) {
   const dtRaw = (now - last) / 1000;
   last = now;
+  if(document.hidden){if(onlineSession)onlineSession.input({});requestAnimationFrame(tick);return;}
+  if (localMatch && state.kaiju && !_startingGame && !state.gameOver) {
+    localMatch.poll(keys, navigator.getGamepads?.() || [], now, _keyHit);
+    const missing = localMatch.missing;
+    document.getElementById('local-connection').textContent = missing.length ? `P${missing.join(' / P')} CONTROLLER DISCONNECTED · RECONNECT TO RESUME` : '';
+    if (missing.length && !state.paused && !onlineSession) togglePause(true);
+    else if (localMatch.pausePressed && !onlineUI.isOpen && !trophyUI.isOpen && !tourUI.isOpen && !challengeUI.isOpen && !profileUI.isOpen) togglePause();
+  }
+  const markerHidden = now > combatHitUntil || state.paused || state.gameOver || !state.kaiju;
+  if (combatMarker.hidden !== markerHidden) combatMarker.hidden = markerHidden;
   const slowActive = now < state.slowMoUntil;
-  const dt = Math.min(0.05, dtRaw) * (slowActive ? state.slowMoScale : 1);
-  if (!state.paused && !state.gameOver) {
+  // Hit-stop outranks slow-mo: the simulation holds still (dt = 0) while the
+  // camera, HUD and audio keep running on real time, and a slow-mo in force
+  // is put on hold for the freeze rather than burning down under it.
+  const frozen = now < _hitStopUntil;
+  if (frozen && slowActive) state.slowMoUntil += dtRaw * 1000;
+  const dtReal = Math.min(0.05, dtRaw);
+  const dt = frozen ? 0 : dtReal * (slowActive ? state.slowMoScale : 1);
+  _lastDt = dt;
+  if(!localMatch&&state.paused&&state.kaiju&&!state.gameOver&&!state.upgradePending){
+    readGamepad();if(padInput.pressed.pause&&!trophyUI.isOpen&&!tourUI.isOpen&&!challengeUI.isOpen&&!profileUI.isOpen)togglePause(false);
+  }
+  const loadingUp = _loadingScreenEl && _loadingScreenEl.classList.contains('visible') && !_settling; // (_settleGpu: the first frames play under it)
+  const onlineHost = onlineSession?.seat === 0 && state.kaiju && !loadingUp && onlineSession.room?.phase === 'playing' && !state.gameOver;
+  if (onlineHost) {
+    let menuPaused = state.paused;
+    _onlineInputBlocked = menuPaused || !document.hasFocus();
+    state.paused = false;
+    playerHistory.advance(dtRaw,state.score,state.wave); state.elapsedTime += dtRaw;
+    _wr.beginFrame();
+    try {
+      stepOnlineFrame(dtRaw, (real) => {
+        const stopped = performance.now() < _hitStopUntil;
+        const slow = performance.now() < state.slowMoUntil;
+        if (stopped && slow && !frozen) state.slowMoUntil += real * 1000;
+        const step = stopped ? 0 : real * (slow ? state.slowMoScale : 1);
+        _lastDt = step; world.time += step; skyMat.uniforms.time.value = world.time;
+        state.paused = false;
+        _onlineInputBlocked = menuPaused || !document.hasFocus();
+        updatePlayer(step, real);
+        menuPaused ||= state.paused;
+        _onlineInputBlocked = menuPaused || !document.hasFocus();
+        state.paused = false; // an online menu only suppresses its owner's controls
+        if (!state.gameOver) updateWorld(step, real);
+        menuPaused ||= state.paused;
+        return !state.gameOver;
+      }, clearFrameEdges);
+    } finally {
+      _wr.endFrame();
+      state.paused = (menuPaused || state.paused) && !state.gameOver; _onlineInputBlocked = false;
+    }
+    updateCamera(Math.min(.1,dtRaw)); updateHUD(); _dynResTick(dtRaw);
+  } else if (!state.paused && !state.gameOver && !loadingUp) {
+    if (state.kaiju && !_startingGame) { achievements.advance(dtRaw, state.score); playerHistory.advance(dtRaw, state.score, state.wave); }
     state.elapsedTime += dtRaw;
     world.time += dt;
     skyMat.uniforms.time.value = world.time;
     if (state.kaiju) {
-      updatePlayer(dt);
-      updateWorld(dt);
+      if (lone) updateLoneSoldier(dt);
+      else if (onlineSession) { if(onlineSession.seat===1) { const real = frameSeconds(dtRaw); updatePlayer(dt,real); _mode.update(dt,real); updateWorldEffects(real * (onlineSession.snapshot?.timeScale ?? 1)); } else _mode.updateIdle(dtReal); }
+      else { updatePlayer(dt); if (!state.paused && !state.gameOver) updateWorld(dt, dtReal); }
+      if (!_startingGame && !state.paused && !state.gameOver) challengeMode?.update(Math.max(0, dtRaw));
       _dynResTick(dtRaw);
     }
-    updateCamera();
+    updateCamera(Math.min(.1,dtRaw));
     updateHUD();
     // Minimap is a full canvas redraw; ~15Hz is plenty
     if (now - (state._lastMini || 0) > 66) { drawMinimap(); state._lastMini = now; }
-    updatePopups(dt);
   } else if (state.kaiju) {
-    // Keep GLB animation mixer running during pause/gameOver so
-    // death, dance, and idle animations continue playing
-    if (state.kaiju.mixer) {
+    // Keep victory and defeat animations playing after the simulation stops.
+    if (!onlineSession && state.kaiju.mixer && (state.gameOver || !state.paused)) {
       state.kaiju.mixer.update(Math.min(0.05, dtRaw));
       if (state._topple) _updateTopple(Math.min(0.05, dtRaw));
     }
-    updateCamera();
-    updatePopups(dt);
+    const idleReal = onlineSession?.seat === 1 ? frameSeconds(dtRaw) : dtReal;
+    _mode.updateIdle(idleReal); // the mode's actors and online replica keep up with elapsed time
+    if (onlineSession?.seat === 1 && !state.gameOver && !loadingUp) {
+      updateWorldEffects(idleReal * (onlineSession.snapshot?.timeScale ?? 1));
+      skyMat.uniforms.time.value = world.time;
+    }
+    if (state.gameOver) duel?.updateResult(Math.min(.05, dtRaw));
+    updateCamera(Math.min(.1,dtRaw));
   }
+  // Every raw edge is consumed once, even when the host took multiple steps.
+  clearFrameEdges();
   // Menu navigation (gamepad) -- runs whenever the menu or upgrade modal
   // is on screen, regardless of paused/gameOver state.
-  pollMenuGamepad(dtRaw);
+  const trophyWasOpen = trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen;
+  trophyUI.update(dtRaw, !_startingGame && !_loadingScreenEl?.classList.contains('visible'));
+  tourUI.update(dtRaw);
+  challengeUI.update(dtRaw);
+  profileUI.update(dtRaw);
+  onlineUI.update(dtRaw);
+  challengeMode?.pause(state.paused || state.gameOver || _startingGame);
+  if (!trophyWasOpen) pollMenuGamepad(dtRaw);
+  // Look layer (look.js): the slide toward dusk advances with play time; the
+  // kaiju positions feed the analytic shadows. The ultimate's additive domes
+  // fill the frame for ~2 s after it fires (its 20 s cooldown is the clock):
+  // exposure dips under them so they read as light instead of clipping.
+  {
+    const k = state.kaiju, playing = k && !state.paused && !state.gameOver;
+    const ultT = k && state.cooldowns.ult > 0 ? 20 - state.cooldowns.ult : 9;
+    setLookDip(ultT < 2.6 ? Math.min(1, ultT / 0.12) * Math.min(1, (2.6 - ultT) / 1.3) : 0);
+    updateLook(playing ? dt : 0, world.time, camera, k ? k.root : null, _rival?.root ?? duel?.glb.root ?? null);
+  }
   if (window.__cinePass) {
     window.__cinePass.uniforms.time.value = world.time;
     // Project the sun's world position into screen space so god rays
     // streak from wherever the sun actually is in the camera's view.
     // When the sun is behind the camera the screen-pos is off-screen
     // and the god-ray contribution naturally fades to zero.
-    _tmpSun.copy(sun.position).project(camera);
+    // (Chicago: the sun disc's direction, a far point along it)
+    if (_LAYER_LOOKS[_lookLevel]) _tmpSun.copy(lookSunDir()).multiplyScalar(1200).add(camera.position).project(camera);
+    else _tmpSun.copy(sun.position).project(camera);
     window.__cinePass.uniforms.sunPos.value.set(
       (_tmpSun.x + 1) * 0.5,
       (_tmpSun.y + 1) * 0.5,
     );
     // Cull god rays when sun is well off-screen (clip space outside +/-1.4)
     const off = Math.max(Math.abs(_tmpSun.x), Math.abs(_tmpSun.y)) > 1.4 || _tmpSun.z > 1;
-    window.__cinePass.uniforms.godStr.value = off ? 0.0 : (Q_HIGH ? 0.55 : 0.30);
+    // (Chicago: fading out as its sun sets; lit windows would streak instead)
+    window.__cinePass.uniforms.godStr.value = off ? 0.0 : (Q_HIGH ? 0.55 : 0.30) * (_LAYER_LOOKS[_lookLevel] ? lookSunUp() * 0.8 : 1);
   }
   vfx.tick(dt);
   // Behind the title/monster menu, loading screen and pause overlay the
@@ -5214,7 +7934,6 @@ function tick(now) {
   // No draws behind the (opaque) loading screen: a draw there would link the
   // just-flushed GLB buildings' programs on first use, behind the
   // compileAsync queue (_prewarmShaders).
-  const loadingUp = _loadingScreenEl && _loadingScreenEl.classList.contains('visible');
   if (!loadingUp && (!idleScreen || now - _lastIdleRender >= IDLE_RENDER_MS)) {
     _lastIdleRender = now;
     if (RP.shadows && RP.shadowEvery > 1 && ++_shadowFrame >= RP.shadowEvery) {

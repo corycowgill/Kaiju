@@ -1,0 +1,230 @@
+{
+ "building": "b69",
+ "name": "The Fordham",
+ "osmRef": "way/210680523",
+ "layout": {
+  "xz": [
+   -108.8,
+   -426.7
+  ],
+  "heightM": 197.5,
+  "levels": 52,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -29.5,
+    -8.5
+   ],
+   [
+    -29.5,
+    1.0
+   ],
+   [
+    -18.0,
+    0.5
+   ],
+   [
+    -17.0,
+    32.5
+   ],
+   [
+    28.0,
+    31.5
+   ],
+   [
+    29.0,
+    -28.5
+   ],
+   [
+    13.5,
+    -28.5
+   ],
+   [
+    13.5,
+    -32.0
+   ],
+   [
+    -11.5,
+    -31.5
+   ],
+   [
+    -11.5,
+    -28.5
+   ],
+   [
+    -24.0,
+    -28.5
+   ],
+   [
+    -23.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 3102
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Fordham",
+  "addr:housenumber": "11-25",
+  "addr:street": "East Superior Street",
+  "building": "apartments",
+  "building:levels": "52",
+  "wikidata": "Q866660",
+  "wikipedia": "en:The Fordham",
+  "chicago:building_id": "815890"
+ },
+ "parts": [
+  {
+   "osm": "way/686187395",
+   "poly": [
+    [
+     -11.24,
+     -11.13
+    ],
+    [
+     -11.57,
+     -28.72
+    ],
+    [
+     -11.64,
+     -31.63
+    ],
+    [
+     13.67,
+     -32.18
+    ],
+    [
+     13.75,
+     -28.32
+    ],
+    [
+     28.83,
+     -28.65
+    ],
+    [
+     29.42,
+     -2.29
+    ],
+    [
+     28.01,
+     -2.26
+    ],
+    [
+     13.66,
+     -2.18
+    ],
+    [
+     13.55,
+     -7.7
+    ],
+    [
+     1.54,
+     -7.15
+    ],
+    [
+     1.54,
+     -11.46
+    ]
+   ],
+   "top": 187.2,
+   "min": 0.0,
+   "areaM2": 971
+  },
+  {
+   "osm": "way/686187394",
+   "poly": [
+    [
+     -11.57,
+     -28.72
+    ],
+    [
+     -23.82,
+     -28.45
+    ],
+    [
+     -23.38,
+     -8.88
+    ],
+    [
+     -29.62,
+     -8.75
+    ],
+    [
+     -29.39,
+     0.98
+    ],
+    [
+     -17.8,
+     0.73
+    ],
+    [
+     -17.08,
+     32.59
+    ],
+    [
+     27.77,
+     31.61
+    ],
+    [
+     27.53,
+     21.02
+    ],
+    [
+     28.53,
+     20.99
+    ],
+    [
+     28.01,
+     -2.26
+    ],
+    [
+     13.66,
+     -2.18
+    ],
+    [
+     13.55,
+     -7.7
+    ],
+    [
+     1.54,
+     -7.15
+    ],
+    [
+     1.54,
+     -11.46
+    ],
+    [
+     -11.24,
+     -11.13
+    ]
+   ],
+   "top": 50.4,
+   "min": 0.0,
+   "areaM2": 2140
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 187.2,
+ "wikidata": {
+  "id": "Q866660",
+  "label": "The Fordham",
+  "description": "skyscraper",
+  "commonsCategory": "The Fordham",
+  "enwiki": "The Fordham"
+ },
+ "wikipedia": {
+  "title": "The Fordham",
+  "lead": "The Fordham is one of the tallest residential buildings in Chicago. The 52-story building was completed in 2003 at a height of 574&nbsp;ft (175 m) and features a château-like roof. It was designed by Solomon, Cordwell, Buenz and Associates and developed by the Fordham Company.\n\nDeveloper Christopher T. Carley also included townhomes on the eleventh floor of the building. The townhomes face a private courtyard on top of the parking garage and each is equipped with its own elevator.\n\nThe Fordham contains some of the most expensive residential units in Chicago with penthouses occupying the top ten floors of the building."
+ },
+ "city": {
+  "address": "11-25 E SUPERIOR ST",
+  "name": "THE FORDHAM",
+  "stories": 52.0,
+  "yearBuilt": 2002.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 197.5,
+  "parts": 187.2
+ }
+}

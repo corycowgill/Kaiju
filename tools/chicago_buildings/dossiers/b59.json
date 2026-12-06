@@ -1,0 +1,99 @@
+{
+ "building": "b59",
+ "name": "150 N Riverside",
+ "osmRef": "way/330879260",
+ "layout": {
+  "xz": [
+   -293.4,
+   -205.3
+  ],
+  "heightM": 229.0,
+  "levels": 54,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -19.0,
+    -35.5
+   ],
+   [
+    -17.0,
+    37.0
+   ],
+   [
+    17.5,
+    36.0
+   ],
+   [
+    19.0,
+    26.0
+   ],
+   [
+    16.0,
+    -36.5
+   ]
+  ],
+  "areaM2": 2583
+ },
+ "podiums": [],
+ "osm": {
+  "name": "150 N Riverside",
+  "addr:housenumber": "150",
+  "addr:street": "North Riverside Plaza",
+  "building": "office",
+  "height": "229",
+  "building:levels": "54",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q21011003"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q21011003",
+  "label": "150 North Riverside Chicago",
+  "description": "Skyscraper in Chicago, Illinois",
+  "heightM": [
+   226.0
+  ],
+  "floors": [
+   54
+  ],
+  "year": "2017",
+  "images": [
+   "150 N RiversidePlaza 8 26 16.jpg"
+  ],
+  "commonsCategory": "150 North Riverside",
+  "enwiki": "150 North Riverside"
+ },
+ "wikipedia": {
+  "title": "150 North Riverside",
+  "infoboxImage": "150 North Riverside, Wolf Point, Chicago.jpg",
+  "infobox": {
+   "architect": "Goettsch Partners",
+   "floor_count": "54",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 54",
+   "completion_date": "2017"
+  },
+  "lead": "150 North Riverside Plaza is a skyscraper in Chicago, Illinois, completed in 2017 and anchored by William Blair and Co. The building is 54 stories tall and was designed by Goettsch Partners. The building occupies a two-acre site on the west bank of the Chicago River, whose size and location demanded an unusually small base for the building. The building features of leasable office space. Due to its unique superstructure design, it encompasses just 25 percent of the lot. In 2019, the building was given the Chicago Chapter of the American Institute of Architects' highest award for design excellence.\n\nAmong the building's tenants is the Hyatt Corporation, who moved their headquarters to the building upon its completion.",
+  "sections": {
+   "Design": "The west side of the building features a lobby with a glass wall that is nearly tall at its peak. The architect's intention is to connect the interior and exterior visually.\nOne signature aspect of 150 North Riverside building is the way the office floors cantilever out from the central core. The building is constructed with a smaller base for a height of 8 stories (104&nbsp;ft), and cantilevers out to the full size of the office floor space. This gives it a slenderness ratio of 1:20 at its base.\nWith its slender profile, the building was designed with a \"tuned liquid damper\" system. This system consists of two water-filled concrete vaults, located near the top of the skyscraper. As strong winds push up against the face of the building, the water sloshes in the opposite direction. These counteracting forces eliminate any sway that could occur during harsh weather.\nStanding 752 ft (229m) tall, it is the tallest building in Chicago that is located west of the Chicago River."
+  }
+ },
+ "photos": [
+  {
+   "file": "150 North Riverside, Wolf Point, Chicago.jpg",
+   "cache": "photos/b59_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:150_North_Riverside%2C_Wolf_Point%2C_Chicago.jpg"
+  },
+  {
+   "file": "150 N RiversidePlaza 8 26 16.jpg",
+   "cache": "photos/b59_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:150_N_RiversidePlaza_8_26_16.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 229.0,
+  "osm": 229.0,
+  "wikidata": 226.0
+ }
+}
