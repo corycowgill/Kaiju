@@ -1,0 +1,48 @@
+{
+ "id": "block_gap_51",
+ "building": "gap_51",
+ "name": "411 South Wells Street",
+ "address": "411 South Wells Street",
+ "replaces": [
+  "gap_51"
+ ],
+ "heightM": 42.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     14.5,
+     -8.0
+    ],
+    [
+     -15.5,
+     -7.5
+    ],
+    [
+     -15.0,
+     8.0
+    ],
+    [
+     15.0,
+     7.5
+    ]
+   ],
+   "min": 0,
+   "top": 42.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/844152169"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

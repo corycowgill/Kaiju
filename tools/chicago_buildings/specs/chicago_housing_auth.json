@@ -1,0 +1,49 @@
+{
+ "id": "chicago_housing_auth",
+ "building": "gap_436",
+ "name": "Chicago Housing Auth",
+ "address": "626 West Jackson Boulevard",
+ "replaces": [
+  "gap_436"
+ ],
+ "heightM": 30.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a8755a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.0,
+     -15.0
+    ],
+    [
+     -22.5,
+     15.5
+    ],
+    [
+     23.5,
+     15.0
+    ],
+    [
+     23.0,
+     -15.5
+    ]
+   ],
+   "min": 0,
+   "top": 30.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/160062325",
+  "Wikipedia: Chicago Housing Authority"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,48 @@
+{
+ "id": "intertec_publishing",
+ "building": "gap_19",
+ "name": "Intertec Publishing",
+ "address": "29 North Wacker Drive",
+ "replaces": [
+  "gap_19"
+ ],
+ "heightM": 38.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#6e5546",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -11.5,
+     -28.0
+    ],
+    [
+     -10.5,
+     27.5
+    ],
+    [
+     11.0,
+     27.5
+    ],
+    [
+     10.5,
+     -28.0
+    ]
+   ],
+   "min": 0,
+   "top": 38.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124865484"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

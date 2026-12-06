@@ -1,0 +1,48 @@
+{
+ "id": "morton_building",
+ "building": "gap_57",
+ "name": "Morton Building",
+ "address": "538 South Dearborn Street",
+ "replaces": [
+  "gap_57"
+ ],
+ "heightM": 45.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bdb6a6",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.5,
+     8.0
+    ],
+    [
+     10.5,
+     8.0
+    ],
+    [
+     9.5,
+     -8.0
+    ],
+    [
+     -10.5,
+     -7.5
+    ]
+   ],
+   "min": 0,
+   "top": 45.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148517225"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

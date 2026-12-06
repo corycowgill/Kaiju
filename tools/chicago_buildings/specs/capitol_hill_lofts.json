@@ -1,0 +1,48 @@
+{
+ "id": "capitol_hill_lofts",
+ "building": "b512_p0",
+ "name": "Capitol Hill Lofts",
+ "address": "625 West Jackson Boulevard",
+ "replaces": [
+  "b512_p0"
+ ],
+ "heightM": 30.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.0,
+     -14.0
+    ],
+    [
+     -22.5,
+     15.5
+    ],
+    [
+     23.5,
+     15.0
+    ],
+    [
+     22.5,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/160062318"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

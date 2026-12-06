@@ -1,0 +1,48 @@
+{
+ "id": "helene_curtis_building",
+ "building": "gap_429",
+ "name": "Helene Curtis Building",
+ "address": "325 North Wells Street",
+ "replaces": [
+  "gap_429"
+ ],
+ "heightM": 38.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7a5a48",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.8,
+     -24.75
+    ],
+    [
+     -10.35,
+     24.3
+    ],
+    [
+     11.25,
+     25.2
+    ],
+    [
+     10.35,
+     -23.85
+    ]
+   ],
+   "min": 0,
+   "top": 38.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/149215047"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

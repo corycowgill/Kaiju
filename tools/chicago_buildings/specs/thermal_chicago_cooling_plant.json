@@ -1,0 +1,48 @@
+{
+ "id": "thermal_chicago_cooling_plant",
+ "building": "b571_p5",
+ "name": "Thermal Chicago Cooling Plant",
+ "address": "137 South State Street",
+ "replaces": [
+  "b571_p5"
+ ],
+ "heightM": 30.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b0aca2",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.5,
+     -11.0
+    ],
+    [
+     -22.0,
+     12.0
+    ],
+    [
+     23.0,
+     10.5
+    ],
+    [
+     22.5,
+     -12.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147489622"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

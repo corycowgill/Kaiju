@@ -1,0 +1,60 @@
+{
+ "id": "block_b632_p3",
+ "building": "b632_p3",
+ "name": "560-570 West Fulton Street",
+ "address": "560-570 West Fulton Street",
+ "replaces": [
+  "b632_p3"
+ ],
+ "heightM": 34.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.5,
+     14.5
+    ],
+    [
+     4.5,
+     14.5
+    ],
+    [
+     4.5,
+     11.0
+    ],
+    [
+     23.0,
+     11.0
+    ],
+    [
+     23.0,
+     -11.0
+    ],
+    [
+     -4.0,
+     -11.0
+    ],
+    [
+     -22.5,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 34.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210270504"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

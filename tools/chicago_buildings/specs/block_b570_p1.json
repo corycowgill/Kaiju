@@ -1,0 +1,48 @@
+{
+ "id": "block_b570_p1",
+ "building": "b570_p1",
+ "name": "725-729 South Wells Street",
+ "address": "725-729 South Wells Street",
+ "replaces": [
+  "b570_p1"
+ ],
+ "heightM": 34.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.0,
+     -11.0
+    ],
+    [
+     -15.5,
+     11.0
+    ],
+    [
+     16.0,
+     10.5
+    ],
+    [
+     15.5,
+     -11.5
+    ]
+   ],
+   "min": 0,
+   "top": 34.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148788289"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

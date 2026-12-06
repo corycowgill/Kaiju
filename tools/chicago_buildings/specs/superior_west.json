@@ -1,0 +1,48 @@
+{
+ "id": "superior_west",
+ "building": "b552_p0",
+ "name": "Superior West",
+ "address": "101 West Superior Street",
+ "replaces": [
+  "b552_p0"
+ ],
+ "heightM": 45.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.0,
+     -12.5
+    ],
+    [
+     -16.5,
+     14.0
+    ],
+    [
+     16.5,
+     13.0
+    ],
+    [
+     16.5,
+     -13.5
+    ]
+   ],
+   "min": 0,
+   "top": 45.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210680516"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

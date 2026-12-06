@@ -1,0 +1,48 @@
+{
+ "id": "hunter_building",
+ "building": "gap_70",
+ "name": "Hunter Building",
+ "address": "527 South Wells Street",
+ "replaces": [
+  "gap_70"
+ ],
+ "heightM": 30.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.5,
+     -8.0
+    ],
+    [
+     -14.5,
+     8.5
+    ],
+    [
+     14.5,
+     8.0
+    ],
+    [
+     14.0,
+     -8.5
+    ]
+   ],
+   "min": 0,
+   "top": 30.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148803811"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,48 @@
+{
+ "id": "block_gap_47",
+ "building": "gap_47",
+ "name": "180 West Washington Street",
+ "address": "180 West Washington Street",
+ "replaces": [
+  "gap_47"
+ ],
+ "heightM": 49.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdbb98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.0,
+     -15.5
+    ],
+    [
+     -6.5,
+     -15.5
+    ],
+    [
+     -6.0,
+     15.0
+    ],
+    [
+     6.0,
+     15.0
+    ]
+   ],
+   "min": 0,
+   "top": 49.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147096410"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

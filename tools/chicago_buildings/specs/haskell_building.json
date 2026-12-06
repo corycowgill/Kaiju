@@ -1,0 +1,51 @@
+{
+ "id": "haskell_building",
+ "building": "gap_177",
+ "name": "Haskell Building",
+ "address": "18 South Wabash Avenue",
+ "replaces": [
+  "gap_177"
+ ],
+ "heightM": 45.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dedacd",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     24.0,
+     6.0
+    ],
+    [
+     23.5,
+     -7.0
+    ],
+    [
+     -24.0,
+     -6.0
+    ],
+    [
+     -24.0,
+     6.5
+    ]
+   ],
+   "min": 0,
+   "top": 45.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148164098",
+  "Wikidata Q118896140",
+  "Wikipedia: Haskell-Barker-Atwater Buildings",
+  "Photo: https://commons.wikimedia.org/wiki/File:Haskell-Barker-Atwater_Buildings_28_South_Wabash_Avenue.jpg"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

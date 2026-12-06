@@ -1,0 +1,72 @@
+{
+ "id": "home2_suites_by_hilton_chicago_river_nor",
+ "building": "b552_p4",
+ "name": "Home2 Suites by Hilton Chicago River North",
+ "address": "110 West Huron Street",
+ "replaces": [
+  "b552_p4"
+ ],
+ "heightM": 64.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.5,
+     -5.0
+    ],
+    [
+     -4.5,
+     -2.5
+    ],
+    [
+     -11.5,
+     -4.5
+    ],
+    [
+     -13.0,
+     13.0
+    ],
+    [
+     14.0,
+     12.5
+    ],
+    [
+     13.5,
+     -13.0
+    ],
+    [
+     -4.0,
+     -12.5
+    ],
+    [
+     -4.0,
+     -6.5
+    ],
+    [
+     4.5,
+     -7.0
+    ],
+    [
+     4.5,
+     -5.0
+    ]
+   ],
+   "min": 0,
+   "top": 64.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/531702526"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

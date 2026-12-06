@@ -1,0 +1,56 @@
+{
+ "id": "block_gap_428",
+ "building": "gap_428",
+ "name": "664 North Michigan Avenue",
+ "address": "664 North Michigan Avenue",
+ "replaces": [
+  "gap_428"
+ ],
+ "heightM": 42.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9c2b2",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -6.0,
+     -8.0
+    ],
+    [
+     -5.5,
+     21.0
+    ],
+    [
+     16.5,
+     20.5
+    ],
+    [
+     16.0,
+     -21.5
+    ],
+    [
+     -16.5,
+     -21.0
+    ],
+    [
+     -16.0,
+     -8.0
+    ]
+   ],
+   "min": 0,
+   "top": 42.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210680184"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

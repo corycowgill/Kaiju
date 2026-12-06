@@ -1,0 +1,48 @@
+{
+ "id": "ronald_mcdonald_house",
+ "building": "gap_424",
+ "name": "Ronald McDonald House",
+ "address": "211 East Grand Avenue",
+ "replaces": [
+  "gap_424"
+ ],
+ "heightM": 60.33,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b79a",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -11.5,
+     -14.5
+    ],
+    [
+     -11.0,
+     15.0
+    ],
+    [
+     11.5,
+     15.0
+    ],
+    [
+     11.0,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 60.33
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/159919753"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

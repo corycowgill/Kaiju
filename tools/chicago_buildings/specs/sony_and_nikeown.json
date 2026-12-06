@@ -1,0 +1,48 @@
+{
+ "id": "sony_and_nikeown",
+ "building": "gap_463",
+ "name": "Sony & Nikeown",
+ "address": "663 North Michigan Avenue",
+ "replaces": [
+  "gap_463"
+ ],
+ "heightM": 34.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a8755a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.5,
+     -5.5
+    ],
+    [
+     -21.5,
+     6.5
+    ],
+    [
+     22.0,
+     5.5
+    ],
+    [
+     21.5,
+     -6.5
+    ]
+   ],
+   "min": 0,
+   "top": 34.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210678673"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

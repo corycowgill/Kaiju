@@ -1,0 +1,48 @@
+{
+ "id": "l7_chicago_by_lotte",
+ "building": "b550_p1",
+ "name": "L7 Chicago by Lotte",
+ "address": "225 North Wabash Avenue",
+ "replaces": [
+  "b550_p1"
+ ],
+ "heightM": 49.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     10.0,
+     -21.0
+    ],
+    [
+     -10.5,
+     -21.0
+    ],
+    [
+     -9.5,
+     21.0
+    ],
+    [
+     11.0,
+     21.0
+    ]
+   ],
+   "min": 0,
+   "top": 49.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148544835"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

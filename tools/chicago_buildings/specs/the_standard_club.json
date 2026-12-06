@@ -1,0 +1,48 @@
+{
+ "id": "the_standard_club",
+ "building": "gap_13",
+ "name": "The Standard Club",
+ "address": "320 South Plymouth Court",
+ "replaces": [
+  "gap_13"
+ ],
+ "heightM": 42.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a6a50",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     10.5,
+     -30.0
+    ],
+    [
+     -11.5,
+     -29.5
+    ],
+    [
+     -10.0,
+     30.5
+    ],
+    [
+     12.0,
+     30.0
+    ]
+   ],
+   "min": 0,
+   "top": 42.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/73685403"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,52 @@
+{
+ "id": "block_b584_p8",
+ "building": "b584_p8",
+ "name": "1020 South Wabash Avenue",
+ "address": "1020 South Wabash Avenue",
+ "replaces": [
+  "b584_p8"
+ ],
+ "heightM": 30.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     25.5,
+     8.5
+    ],
+    [
+     25.0,
+     -13.0
+    ],
+    [
+     -25.0,
+     -11.5
+    ],
+    [
+     -25.0,
+     13.0
+    ],
+    [
+     20.5,
+     11.5
+    ]
+   ],
+   "min": 0,
+   "top": 30.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/151216594"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, name, OSM tags and the written record; low confidence, recheck."
+}
