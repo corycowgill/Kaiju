@@ -1,0 +1,63 @@
+{
+ "id": "33_north_lasalle",
+ "building": "b181",
+ "name": "33 North LaSalle",
+ "address": "33 North LaSalle Street",
+ "replaces": [
+  "b181"
+ ],
+ "heightM": 146.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9a78c",
+  "glass": "#30363c",
+  "spandrel": "#8c7d66",
+  "mullion": 0.45,
+  "spandrelH": 0.3,
+  "floorM": 3.7,
+  "bayM": 2.1,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     17.0,
+     -28.0
+    ],
+    [
+     -18.0,
+     -27.5
+    ],
+    [
+     -17.0,
+     28.0
+    ],
+    [
+     17.5,
+     27.5
+    ]
+   ],
+   "min": 0,
+   "top": 146.0,
+   "steps": [
+    {
+     "from": 95,
+     "scale": 0.82
+    },
+    {
+     "from": 125,
+     "scale": 0.6
+    }
+   ]
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/145625873",
+  "Wikidata Q131375297",
+  "Photo: https://commons.wikimedia.org/wiki/File:33_North_LaSalle_up.jpg"
+ ],
+ "review": "Photo: tan limestone Art Deco tower with stepped top (setbacks added by hand)."
+}

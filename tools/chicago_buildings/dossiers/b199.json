@@ -1,0 +1,76 @@
+{
+ "building": "b199",
+ "name": "The Tides",
+ "osmRef": "way/95486945",
+ "layout": {
+  "xz": [
+   44.5,
+   -236.7
+  ],
+  "heightM": 152.0,
+  "levels": 51,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    34.0,
+    10.5
+   ],
+   [
+    33.5,
+    -11.5
+   ],
+   [
+    -34.0,
+    -10.0
+   ],
+   [
+    -33.5,
+    11.5
+   ]
+  ],
+  "areaM2": 1469
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Tides",
+  "addr:housenumber": "360",
+  "addr:street": "East South Water Street",
+  "building": "apartments",
+  "height": "152",
+  "building:levels": "51",
+  "wikidata": "Q2220723",
+  "chicago:building_id": "883628",
+  "website": "https://www.shorehamtides.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2220723",
+  "label": "The Tides",
+  "description": "tower bock in Illinois, United States",
+  "floors": [
+   51
+  ],
+  "year": "2008",
+  "images": [
+   "The tides.JPG"
+  ],
+  "commonsCategory": "The Tides"
+ },
+ "city": {
+  "address": "360-360 E SOUTH WATER ST",
+  "name": "THE TIDES",
+  "stories": 0.0,
+  "yearBuilt": 2007.0
+ },
+ "photos": [
+  {
+   "file": "The tides.JPG",
+   "cache": "photos/b199_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_tides.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 152.0,
+  "osm": 152.0
+ }
+}

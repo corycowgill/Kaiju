@@ -1,0 +1,51 @@
+{
+ "id": "191_north_wacker",
+ "building": "b132",
+ "name": "191 North Wacker",
+ "address": "191 North Wacker Drive",
+ "replaces": [
+  "b132"
+ ],
+ "heightM": 157.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6f95b5",
+  "wall": "#c5d0d8",
+  "spandrel": "#84a6c2",
+  "floorM": 4.0,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.0,
+     27.0
+    ],
+    [
+     21.5,
+     26.5
+    ],
+    [
+     20.5,
+     -27.5
+    ],
+    [
+     -22.0,
+     -26.5
+    ]
+   ],
+   "min": 0,
+   "top": 157.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147013355",
+  "Wikidata Q2731989",
+  "Wikipedia: 191 North Wacker",
+  "Photo: https://commons.wikimedia.org/wiki/File:191-n-wacker.jpg"
+ ],
+ "review": "Photo: pale silver-blue glass (191 N Wacker)."
+}

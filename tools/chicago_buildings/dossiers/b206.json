@@ -1,0 +1,72 @@
+{
+ "building": "b206",
+ "name": "Riverbend",
+ "osmRef": "way/149372306",
+ "layout": {
+  "xz": [
+   -312.2,
+   -254.1
+  ],
+  "heightM": 138.0,
+  "levels": 38,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -14.0,
+    -36.5
+   ],
+   [
+    -13.0,
+    9.0
+   ],
+   [
+    1.0,
+    36.5
+   ],
+   [
+    19.5,
+    36.0
+   ],
+   [
+    11.5,
+    2.0
+   ],
+   [
+    8.5,
+    -32.0
+   ],
+   [
+    3.5,
+    -31.5
+   ],
+   [
+    3.0,
+    -37.0
+   ]
+  ],
+  "areaM2": 1669
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Riverbend",
+  "addr:housenumber": "333",
+  "addr:street": "North Canal Street",
+  "building": "apartments",
+  "height": "138",
+  "building:levels": "38",
+  "building:material": "concrete",
+  "chicago:building_id": "814224"
+ },
+ "parts": [],
+ "city": {
+  "address": "333-333 N CANAL ST",
+  "name": "RIVERBEND CONDOMINIUMS",
+  "stories": 38.0,
+  "yearBuilt": 2002.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 138.0,
+  "osm": 138.0
+ }
+}

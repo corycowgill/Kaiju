@@ -1,0 +1,71 @@
+{
+ "id": "wolf_point_east",
+ "building": "b145",
+ "name": "Wolf Point East",
+ "address": "313 West Wolf Point Plaza",
+ "replaces": [
+  "b145"
+ ],
+ "heightM": 207.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a86a8",
+  "wall": "#c8d3db",
+  "spandrel": "#6f98b8",
+  "floorM": 3.2,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.5,
+     -11.0
+    ],
+    [
+     -28.0,
+     12.0
+    ],
+    [
+     16.5,
+     10.5
+    ],
+    [
+     23.5,
+     9.0
+    ],
+    [
+     26.0,
+     3.5
+    ],
+    [
+     28.0,
+     3.0
+    ],
+    [
+     28.0,
+     -6.0
+    ],
+    [
+     26.0,
+     -6.0
+    ],
+    [
+     23.0,
+     -11.5
+    ]
+   ],
+   "min": 0,
+   "top": 207.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/509957160",
+  "Wikidata Q26710810",
+  "Wikipedia: Wolf Point East Tower",
+  "Photo: https://commons.wikimedia.org/wiki/File:Wolf_Point_East~2_-_Chicago.jpg"
+ ],
+ "review": "Photo: blue-grey glass residential slab."
+}

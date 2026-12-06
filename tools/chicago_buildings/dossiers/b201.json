@@ -1,0 +1,56 @@
+{
+ "building": "b201",
+ "name": "Omni Chicago Hotel",
+ "osmRef": "way/210679106",
+ "layout": {
+  "xz": [
+   -69.3,
+   -414.1
+  ],
+  "heightM": 143.0,
+  "levels": 40,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    34.0,
+    11.5
+   ],
+   [
+    33.5,
+    -13.0
+   ],
+   [
+    -34.0,
+    -11.0
+   ],
+   [
+    -33.5,
+    13.0
+   ]
+  ],
+  "areaM2": 1638
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Omni Chicago Hotel",
+  "addr:housenumber": "676",
+  "addr:street": "North Michigan Avenue",
+  "building": "hotel",
+  "height": "143",
+  "building:levels": "40",
+  "chicago:building_id": "813762",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "676-676 N MICHIGAN AVE",
+  "name": "CITY PLACE / OMNI HOTEL",
+  "stories": 40.0,
+  "yearBuilt": 1989.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 143.0,
+  "osm": 143.0
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "lasalle_wacker_building",
+ "building": "b157",
+ "name": "LaSalle - Wacker Building",
+ "address": "221 North LaSalle Street",
+ "replaces": [
+  "b157"
+ ],
+ "heightM": 156.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#d2c9b3",
+  "glass": "#353c43",
+  "spandrel": "#9f9784",
+  "mullion": 0.45,
+  "spandrelH": 0.3,
+  "floorM": 3.7,
+  "bayM": 2.1,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.5,
+     -22.5
+    ],
+    [
+     -21.5,
+     -22.5
+    ],
+    [
+     -21.0,
+     22.5
+    ],
+    [
+     21.0,
+     22.0
+    ]
+   ],
+   "min": 0,
+   "top": 156.0,
+   "steps": [
+    {
+     "from": 75,
+     "scale": 0.8
+    },
+    {
+     "from": 125,
+     "scale": 0.55
+    }
+   ]
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124873924",
+  "Wikidata Q1960267",
+  "Wikipedia: LaSalle–Wacker Building",
+  "Photo: https://commons.wikimedia.org/wiki/File:LaSalle-Wacker_Building%2C_Chicago_in_May_2016.jpg"
+ ],
+ "review": "Photo: limestone Art Deco tower with H-plan wings and a central shaft (setbacks added by hand)."
+}

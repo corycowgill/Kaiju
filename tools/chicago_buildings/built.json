@@ -15,6 +15,22 @@
   "tris": 94,
   "kb": 269
  },
+ "10_south_lasalle": {
+  "id": "10_south_lasalle",
+  "file": "10_south_lasalle.glb",
+  "bboxM": [
+   39.5,
+   153.0,
+   56.5
+  ],
+  "roofM": 153.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 34,
+  "kb": 218
+ },
  "110_north_wacker": {
   "id": "110_north_wacker",
   "file": "110_north_wacker.glb",
@@ -143,6 +159,54 @@
   "tris": 94,
   "kb": 252
  },
+ "191_north_wacker": {
+  "id": "191_north_wacker",
+  "file": "191_north_wacker.glb",
+  "bboxM": [
+   43.5,
+   157.0,
+   54.5
+  ],
+  "roofM": 157.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 223
+ },
+ "200_south_wacker": {
+  "id": "200_south_wacker",
+  "file": "200_south_wacker.glb",
+  "bboxM": [
+   49.89,
+   152.0,
+   50.97
+  ],
+  "roofM": 152.0,
+  "originOffsetM": [
+   -3.25,
+   -3.57
+  ],
+  "tris": 27,
+  "kb": 220
+ },
+ "235_west_van_buren_street": {
+  "id": "235_west_van_buren_street",
+  "file": "235_west_van_buren_street.glb",
+  "bboxM": [
+   66.5,
+   150.0,
+   34.0
+  ],
+  "roofM": 150.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 211
+ },
  "300_north_lasalle": {
   "id": "300_north_lasalle",
   "file": "300_north_lasalle.glb",
@@ -158,6 +222,22 @@
   ],
   "tris": 74,
   "kb": 251
+ },
+ "30_east_huron_private_residences": {
+  "id": "30_east_huron_private_residences",
+  "file": "30_east_huron_private_residences.glb",
+  "bboxM": [
+   22.05,
+   201.6,
+   40.68
+  ],
+  "roofM": 201.6,
+  "originOffsetM": [
+   0.12,
+   0.2
+  ],
+  "tris": 22,
+  "kb": 299
  },
  "30_north_lasalle": {
   "id": "30_north_lasalle",
@@ -191,6 +271,54 @@
   "tris": 22,
   "kb": 202
  },
+ "333_wacker_drive": {
+  "id": "333_wacker_drive",
+  "file": "333_wacker_drive.glb",
+  "bboxM": [
+   66.5,
+   148.0,
+   67.0
+  ],
+  "roofM": 148.0,
+  "originOffsetM": [
+   -5.75,
+   -5.5
+  ],
+  "tris": 19,
+  "kb": 224
+ },
+ "33_north_lasalle": {
+  "id": "33_north_lasalle",
+  "file": "33_north_lasalle.glb",
+  "bboxM": [
+   35.5,
+   146.0,
+   56.0
+  ],
+  "roofM": 146.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 30,
+  "kb": 226
+ },
+ "340_on_the_park": {
+  "id": "340_on_the_park",
+  "file": "340_on_the_park.glb",
+  "bboxM": [
+   60.03,
+   205.0,
+   26.46
+  ],
+  "roofM": 205.0,
+  "originOffsetM": [
+   -0.36,
+   -1.35
+  ],
+  "tris": 41,
+  "kb": 266
+ },
  "353_north_clark": {
   "id": "353_north_clark",
   "file": "353_north_clark.glb",
@@ -206,6 +334,22 @@
   ],
   "tris": 16,
   "kb": 219
+ },
+ "35_east_wacker": {
+  "id": "35_east_wacker",
+  "file": "35_east_wacker.glb",
+  "bboxM": [
+   51.04,
+   160.65,
+   44.06
+  ],
+  "roofM": 160.65,
+  "originOffsetM": [
+   0.2,
+   -0.1
+  ],
+  "tris": 23,
+  "kb": 244
  },
  "400_lake_shore_north_tower": {
   "id": "400_lake_shore_north_tower",
@@ -527,6 +671,54 @@
   "tris": 91,
   "kb": 230
  },
+ "dirksen_federal_building_and_us_courthou": {
+  "id": "dirksen_federal_building_and_us_courthou",
+  "file": "dirksen_federal_building_and_us_courthou.glb",
+  "bboxM": [
+   37.0,
+   117.0,
+   111.5
+  ],
+  "roofM": 117.0,
+  "originOffsetM": [
+   0.5,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 180
+ },
+ "equitable_building": {
+  "id": "equitable_building",
+  "file": "equitable_building.glb",
+  "bboxM": [
+   37.5,
+   139.0,
+   60.0
+  ],
+  "roofM": 139.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 217
+ },
+ "essex_on_the_park": {
+  "id": "essex_on_the_park",
+  "file": "essex_on_the_park.glb",
+  "bboxM": [
+   50.0,
+   189.0,
+   32.5
+  ],
+  "roofM": 189.0,
+  "originOffsetM": [
+   0.5,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 248
+ },
  "field_building": {
   "id": "field_building",
   "file": "field_building.glb",
@@ -574,6 +766,22 @@
   ],
   "tris": 35,
   "kb": 241
+ },
+ "harbor_point": {
+  "id": "harbor_point",
+  "file": "harbor_point.glb",
+  "bboxM": [
+   57.6,
+   168.0,
+   54.64
+  ],
+  "roofM": 168.0,
+  "originOffsetM": [
+   1.87,
+   -1.8
+  ],
+  "tris": 230,
+  "kb": 217
  },
  "heller_international_building": {
   "id": "heller_international_building",
@@ -639,6 +847,22 @@
   "tris": 159,
   "kb": 250
  },
+ "kemper_building": {
+  "id": "kemper_building",
+  "file": "kemper_building.glb",
+  "bboxM": [
+   55.16,
+   159.0,
+   42.66
+  ],
+  "roofM": 159.0,
+  "originOffsetM": [
+   -0.15,
+   0.01
+  ],
+  "tris": 29,
+  "kb": 245
+ },
  "kingsbury_plaza": {
   "id": "kingsbury_plaza",
   "file": "kingsbury_plaza.glb",
@@ -687,6 +911,22 @@
   "tris": 155,
   "kb": 245
  },
+ "lasalle_wacker_building": {
+  "id": "lasalle_wacker_building",
+  "file": "lasalle_wacker_building.glb",
+  "bboxM": [
+   42.5,
+   156.0,
+   45.0
+  ],
+  "roofM": 156.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 30,
+  "kb": 233
+ },
  "legacy_at_millennium_park": {
   "id": "legacy_at_millennium_park",
   "file": "legacy_at_millennium_park.glb",
@@ -734,6 +974,22 @@
   ],
   "tris": 28,
   "kb": 248
+ },
+ "macys": {
+  "id": "macys",
+  "file": "macys.glb",
+  "bboxM": [
+   107.16,
+   46.8,
+   117.35
+  ],
+  "roofM": 46.8,
+  "originOffsetM": [
+   -0.09,
+   0.07
+  ],
+  "tris": 71,
+  "kb": 98
  },
  "madison_plaza": {
   "id": "madison_plaza",
@@ -847,6 +1103,22 @@
   "tris": 130,
   "kb": 275
  },
+ "north_harbor_tower": {
+  "id": "north_harbor_tower",
+  "file": "north_harbor_tower.glb",
+  "bboxM": [
+   25.97,
+   169.0,
+   49.08
+  ],
+  "roofM": 169.0,
+  "originOffsetM": [
+   0.21,
+   0.22
+  ],
+  "tris": 438,
+  "kb": 253
+ },
  "north_pier_tower": {
   "id": "north_pier_tower",
   "file": "north_pier_tower.glb",
@@ -910,6 +1182,22 @@
   ],
   "tris": 530,
   "kb": 303
+ },
+ "one_north_lasalle": {
+  "id": "one_north_lasalle",
+  "file": "one_north_lasalle.glb",
+  "bboxM": [
+   31.5,
+   161.0,
+   53.5
+  ],
+  "roofM": 161.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 233
  },
  "one_south_dearborn": {
   "id": "one_south_dearborn",
@@ -991,6 +1279,38 @@
   "tris": 16,
   "kb": 243
  },
+ "outer_drive_east": {
+  "id": "outer_drive_east",
+  "file": "outer_drive_east.glb",
+  "bboxM": [
+   102.78,
+   115.0,
+   67.86
+  ],
+  "roofM": 115.0,
+  "originOffsetM": [
+   0.39,
+   3.94
+  ],
+  "tris": 250,
+  "kb": 238
+ },
+ "pittsfield_building": {
+  "id": "pittsfield_building",
+  "file": "pittsfield_building.glb",
+  "bboxM": [
+   50.5,
+   168.0,
+   36.5
+  ],
+  "roofM": 168.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 30,
+  "kb": 238
+ },
  "plaza_440": {
   "id": "plaza_440",
   "file": "plaza_440.glb",
@@ -1038,6 +1358,22 @@
   ],
   "tris": 113,
   "kb": 123
+ },
+ "river_plaza": {
+  "id": "river_plaza",
+  "file": "river_plaza.glb",
+  "bboxM": [
+   56.56,
+   166.0,
+   48.0
+  ],
+  "roofM": 166.0,
+  "originOffsetM": [
+   -0.53,
+   -0.5
+  ],
+  "tris": 130,
+  "kb": 264
  },
  "river_point": {
   "id": "river_point",
@@ -1119,6 +1455,38 @@
   "tris": 703,
   "kb": 289
  },
+ "streeter_place": {
+  "id": "streeter_place",
+  "file": "streeter_place.glb",
+  "bboxM": [
+   31.12,
+   168.76,
+   53.48
+  ],
+  "roofM": 168.76,
+  "originOffsetM": [
+   -0.56,
+   0.38
+  ],
+  "tris": 43,
+  "kb": 250
+ },
+ "the_coast_at_lakeshore_east": {
+  "id": "the_coast_at_lakeshore_east",
+  "file": "the_coast_at_lakeshore_east.glb",
+  "bboxM": [
+   45.0,
+   141.48,
+   55.5
+  ],
+  "roofM": 141.48,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 228
+ },
  "the_fordham": {
   "id": "the_fordham",
   "file": "the_fordham.glb",
@@ -1182,6 +1550,22 @@
   ],
   "tris": 222,
   "kb": 131
+ },
+ "the_parkshore": {
+  "id": "the_parkshore",
+  "file": "the_parkshore.glb",
+  "bboxM": [
+   50.0,
+   169.0,
+   26.0
+  ],
+  "roofM": 169.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 25,
+  "kb": 269
  },
  "the_pinnacle": {
   "id": "the_pinnacle",
@@ -1278,5 +1662,21 @@
   ],
   "tris": 90,
   "kb": 266
+ },
+ "wolf_point_east": {
+  "id": "wolf_point_east",
+  "file": "wolf_point_east.glb",
+  "bboxM": [
+   56.5,
+   207.0,
+   23.5
+  ],
+  "roofM": 207.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 25,
+  "kb": 255
  }
 }

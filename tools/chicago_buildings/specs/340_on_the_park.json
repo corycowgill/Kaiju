@@ -1,0 +1,110 @@
+{
+ "id": "340_on_the_park",
+ "building": "b136",
+ "name": "340 on the Park",
+ "address": "340 East Randolph Street",
+ "replaces": [
+  "b136"
+ ],
+ "heightM": 205.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f76a6",
+  "wall": "#d2dbe2",
+  "spandrel": "#5589b6",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -29.18,
+     -14.44
+    ],
+    [
+     -30.37,
+     11.88
+    ],
+    [
+     12.85,
+     11.38
+    ],
+    [
+     12.71,
+     9.0
+    ],
+    [
+     15.98,
+     8.91
+    ],
+    [
+     25.83,
+     -2.52
+    ],
+    [
+     29.66,
+     -6.33
+    ],
+    [
+     16.72,
+     -9.8
+    ],
+    [
+     12.36,
+     -10.63
+    ],
+    [
+     6.12,
+     -11.96
+    ],
+    [
+     -6.89,
+     -13.64
+    ],
+    [
+     -21.26,
+     -14.36
+    ],
+    [
+     -25.95,
+     -14.58
+    ]
+   ],
+   "min": 0.0,
+   "top": 205.0
+  },
+  {
+   "poly": [
+    [
+     15.98,
+     8.91
+    ],
+    [
+     22.56,
+     8.8
+    ],
+    [
+     25.77,
+     8.74
+    ],
+    [
+     25.83,
+     -2.52
+    ]
+   ],
+   "min": 0.0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/95486949",
+  "Wikidata Q226246",
+  "Wikipedia: 340 on the Park",
+  "Photo: https://commons.wikimedia.org/wiki/File:340_on_the_Park%2C_Chicago_in_May_2016.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:340OnThePark_06_03_07.jpg"
+ ],
+ "review": "Photo: blue glass slab with white balcony edges."
+}

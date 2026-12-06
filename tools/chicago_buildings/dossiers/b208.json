@@ -1,0 +1,119 @@
+{
+ "building": "b208",
+ "name": "Cassidy on Canal",
+ "osmRef": "way/1259062071",
+ "layout": {
+  "xz": [
+   -324.9,
+   -271.2
+  ],
+  "heightM": 125.5,
+  "levels": 4,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -22.0,
+    18.5
+   ],
+   [
+    -19.0,
+    20.0
+   ],
+   [
+    -19.0,
+    24.0
+   ],
+   [
+    14.0,
+    24.5
+   ],
+   [
+    14.0,
+    22.0
+   ],
+   [
+    23.0,
+    15.5
+   ],
+   [
+    22.5,
+    -6.0
+   ],
+   [
+    13.0,
+    -9.5
+   ],
+   [
+    12.5,
+    -23.0
+   ],
+   [
+    -23.0,
+    -24.0
+   ]
+  ],
+  "areaM2": 1938
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Cassidy on Canal",
+  "addr:housenumber": "350",
+  "addr:street": "North Canal Street",
+  "building": "apartments",
+  "building:levels": "4",
+  "start_date": "2024",
+  "building:material": "brick",
+  "website": "https://www.cassidyoncanal.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/1259062072",
+   "poly": [
+    [
+     -23.22,
+     -18.4
+    ],
+    [
+     -20.38,
+     -20.37
+    ],
+    [
+     13.01,
+     -9.29
+    ],
+    [
+     22.52,
+     -5.83
+    ],
+    [
+     23.19,
+     15.47
+    ],
+    [
+     20.21,
+     17.5
+    ],
+    [
+     13.7,
+     15.15
+    ],
+    [
+     -22.55,
+     2.62
+    ]
+   ],
+   "top": 118.8,
+   "min": 0.0,
+   "areaM2": 1091,
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.56,
+ "partsTopM": 118.8,
+ "photos": [],
+ "heights": {
+  "layout": 125.5,
+  "parts": 118.8
+ }
+}

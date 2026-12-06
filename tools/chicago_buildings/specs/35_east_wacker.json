@@ -1,0 +1,126 @@
+{
+ "id": "35_east_wacker",
+ "building": "b127",
+ "name": "35 East Wacker",
+ "address": "35 East Wacker Drive",
+ "replaces": [
+  "b127"
+ ],
+ "heightM": 160.65,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc6b0",
+  "glass": "#2f353b",
+  "floorM": 3.7,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -11.89,
+     -12.35
+    ],
+    [
+     -11.92,
+     13.11
+    ],
+    [
+     10.25,
+     13.15
+    ],
+    [
+     10.28,
+     -12.32
+    ]
+   ],
+   "min": 0.0,
+   "top": 160.65
+  },
+  {
+   "poly": [
+    [
+     25.72,
+     21.64
+    ],
+    [
+     25.65,
+     18.83
+    ],
+    [
+     25.62,
+     17.39
+    ],
+    [
+     25.58,
+     15.51
+    ],
+    [
+     25.34,
+     -5.86
+    ],
+    [
+     24.95,
+     -18.49
+    ],
+    [
+     24.83,
+     -22.13
+    ],
+    [
+     20.27,
+     -22.12
+    ],
+    [
+     4.88,
+     -22.01
+    ],
+    [
+     0.08,
+     -21.98
+    ],
+    [
+     -5.71,
+     -21.95
+    ],
+    [
+     -21.61,
+     -21.86
+    ],
+    [
+     -25.32,
+     -21.84
+    ],
+    [
+     -25.32,
+     -20.66
+    ],
+    [
+     -25.26,
+     -11.5
+    ],
+    [
+     -25.07,
+     20.82
+    ],
+    [
+     -25.06,
+     21.93
+    ]
+   ],
+   "min": 0.0,
+   "top": 82.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124865488",
+  "Wikidata Q2816312",
+  "Wikipedia: 35 East Wacker",
+  "Photo: https://commons.wikimedia.org/wiki/File:35_East_Wacker%2C_Chicago_September_2016-41.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:20070513_35_East_Wacker.JPG"
+ ],
+ "review": "Photo: cream terracotta Jewelers Building, corner tempietti and a domed tower (from OSM parts)."
+}

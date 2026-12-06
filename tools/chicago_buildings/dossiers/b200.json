@@ -1,0 +1,74 @@
+{
+ "building": "b200",
+ "name": "Hyatt Centric Chicago Magnificent Mile",
+ "osmRef": "way/210680554",
+ "layout": {
+  "xz": [
+   -24.6,
+   -393.2
+  ],
+  "heightM": 102.5,
+  "levels": 27,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -26.0,
+    33.5
+   ],
+   [
+    12.5,
+    27.0
+   ],
+   [
+    11.0,
+    -8.5
+   ],
+   [
+    31.5,
+    -9.0
+   ],
+   [
+    31.0,
+    -27.5
+   ],
+   [
+    25.5,
+    -33.0
+   ],
+   [
+    -27.5,
+    -31.5
+   ],
+   [
+    -32.5,
+    -26.0
+   ],
+   [
+    -31.0,
+    28.0
+   ]
+  ],
+  "areaM2": 3155
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hyatt Centric Chicago Magnificent Mile",
+  "addr:housenumber": "215",
+  "addr:street": "East Erie Street",
+  "building": "hotel",
+  "building:levels": "27",
+  "chicago:building_id": "342854",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "215-215 E ERIE ST",
+  "name": "WYNDHAM HOTEL",
+  "stories": 27.0,
+  "yearBuilt": 1991.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 102.5
+ }
+}

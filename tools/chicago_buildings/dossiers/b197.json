@@ -1,0 +1,70 @@
+{
+ "building": "b197",
+ "name": "",
+ "osmRef": "way/136662655",
+ "layout": {
+  "xz": [
+   -260.9,
+   -179.4
+  ],
+  "heightM": 132.0,
+  "levels": 30,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -18.5,
+    -26.5
+   ],
+   [
+    -18.0,
+    27.0
+   ],
+   [
+    15.5,
+    26.5
+   ],
+   [
+    15.0,
+    19.5
+   ],
+   [
+    18.5,
+    19.5
+   ],
+   [
+    18.0,
+    -20.5
+   ],
+   [
+    14.5,
+    -20.5
+   ],
+   [
+    14.5,
+    -27.0
+   ]
+  ],
+  "areaM2": 1908
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "123",
+  "addr:street": "North Wacker Drive",
+  "building": "office",
+  "height": "132",
+  "building:levels": "30",
+  "chicago:building_id": "354486"
+ },
+ "parts": [],
+ "city": {
+  "address": "123-123 N WACKER DR",
+  "name": "123 NORTH WACKER",
+  "stories": 30.0,
+  "yearBuilt": 1986.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 132.0,
+  "osm": 132.0
+ }
+}

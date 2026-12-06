@@ -1,0 +1,49 @@
+{
+ "building": "b203",
+ "name": "73 East Lake",
+ "osmRef": "way/231319685",
+ "layout": {
+  "xz": [
+   -78.4,
+   -208.4
+  ],
+  "heightM": 143.0,
+  "levels": 42,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -16.0,
+    -25.5
+   ],
+   [
+    -15.0,
+    26.0
+   ],
+   [
+    15.5,
+    25.5
+   ],
+   [
+    14.5,
+    -25.5
+   ]
+  ],
+  "areaM2": 1563
+ },
+ "podiums": [],
+ "osm": {
+  "name": "73 East Lake",
+  "old_name": "Summit on Lake",
+  "addr:housenumber": "73",
+  "addr:street": "East Lake Street",
+  "building": "apartments",
+  "height": "143",
+  "building:levels": "42"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 143.0,
+  "osm": 143.0
+ }
+}

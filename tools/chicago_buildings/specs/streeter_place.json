@@ -1,0 +1,95 @@
+{
+ "id": "streeter_place",
+ "building": "b180",
+ "name": "Streeter Place",
+ "address": "355 East Ohio Street",
+ "replaces": [
+  "b180"
+ ],
+ "heightM": 168.76,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f93b0",
+  "wall": "#c9d6dc",
+  "spandrel": "#63a2bc",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -8.25,
+     27.12
+    ],
+    [
+     -10.87,
+     20.06
+    ],
+    [
+     -13.67,
+     11.28
+    ],
+    [
+     -15.27,
+     0.28
+    ],
+    [
+     -16.12,
+     -24.31
+    ],
+    [
+     -9.59,
+     -24.31
+    ],
+    [
+     -9.41,
+     -21.92
+    ],
+    [
+     -5.97,
+     -21.75
+    ],
+    [
+     -5.97,
+     -26.36
+    ],
+    [
+     9.33,
+     -24.82
+    ],
+    [
+     15.0,
+     -23.63
+    ],
+    [
+     14.82,
+     0.26
+    ],
+    [
+     14.03,
+     11.17
+    ],
+    [
+     12.34,
+     19.6
+    ],
+    [
+     9.92,
+     26.61
+    ]
+   ],
+   "min": 0.0,
+   "top": 168.76
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/173328311",
+  "Wikidata Q7623091",
+  "Wikipedia: Atwater Apartments",
+  "Photo: https://commons.wikimedia.org/wiki/File:Streeter_Place%2C_Chicago.jpg"
+ ],
+ "review": "Photo: blue-green glass residential tower with a curved face."
+}

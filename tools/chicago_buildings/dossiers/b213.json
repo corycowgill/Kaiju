@@ -1,0 +1,119 @@
+{
+ "building": "b213",
+ "name": "200 N Dearborn",
+ "osmRef": "way/1177727287",
+ "layout": {
+  "xz": [
+   -151.9,
+   -222.6
+  ],
+  "heightM": 141.0,
+  "levels": 47,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -17.5,
+    -22.5
+   ],
+   [
+    -17.0,
+    22.0
+   ],
+   [
+    17.5,
+    22.0
+   ],
+   [
+    17.0,
+    -15.5
+   ],
+   [
+    11.5,
+    -15.5
+   ],
+   [
+    11.5,
+    -22.5
+   ]
+  ],
+  "areaM2": 1495
+ },
+ "podiums": [],
+ "osm": {
+  "name": "200 N Dearborn",
+  "addr:housenumber": "200",
+  "addr:street": "North Dearborn Street",
+  "building": "apartments",
+  "height": "141",
+  "building:levels": "47",
+  "chicago:building_id": "352785"
+ },
+ "parts": [
+  {
+   "osm": "way/147397555",
+   "poly": [
+    [
+     -3.64,
+     21.92
+    ],
+    [
+     -3.64,
+     18.87
+    ],
+    [
+     -4.22,
+     -15.19
+    ],
+    [
+     11.4,
+     -15.32
+    ],
+    [
+     16.93,
+     -15.35
+    ],
+    [
+     17.22,
+     -0.14
+    ],
+    [
+     17.28,
+     2.98
+    ],
+    [
+     17.35,
+     6.59
+    ],
+    [
+     17.54,
+     16.38
+    ],
+    [
+     17.6,
+     19.81
+    ],
+    [
+     17.64,
+     21.78
+    ]
+   ],
+   "top": 141.0,
+   "min": 0.0,
+   "areaM2": 787
+  }
+ ],
+ "partsCoverage": 0.53,
+ "partsTopM": 141.0,
+ "city": {
+  "address": "200-200 N DEARBORN ST",
+  "name": "200 NORTH DEARBORN APARTMENTS",
+  "stories": 47.0,
+  "yearBuilt": 1989.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 141.0,
+  "osm": 141.0,
+  "parts": 141.0
+ }
+}

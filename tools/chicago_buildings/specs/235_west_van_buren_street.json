@@ -1,0 +1,60 @@
+{
+ "id": "235_west_van_buren_street",
+ "building": "b152",
+ "name": "235 West Van Buren Street",
+ "address": "235 West Van Buren Street",
+ "replaces": [
+  "b152"
+ ],
+ "heightM": 150.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#2b2d31",
+  "glass": "#3a424a",
+  "floorM": 3.0,
+  "bayM": 1.6,
+  "mullion": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -33.0,
+     -8.0
+    ],
+    [
+     -32.5,
+     17.0
+    ],
+    [
+     33.5,
+     16.0
+    ],
+    [
+     33.0,
+     -17.0
+    ],
+    [
+     -26.0,
+     -16.5
+    ],
+    [
+     -25.5,
+     -8.0
+    ]
+   ],
+   "min": 0,
+   "top": 150.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/74267847",
+  "Wikidata Q4631505",
+  "Wikipedia: 235 Van Buren",
+  "Photo: https://commons.wikimedia.org/wiki/File:235_Van_Buren%2C_Chicago_in_May_2016.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:2010-07-12_1580x2800_chicago_235_van_buren.jpg"
+ ],
+ "review": "Photo: dark charcoal concrete grid with irregular balconies."
+}

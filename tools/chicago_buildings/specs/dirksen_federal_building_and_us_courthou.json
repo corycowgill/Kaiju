@@ -1,0 +1,52 @@
+{
+ "id": "dirksen_federal_building_and_us_courthou",
+ "building": "b143",
+ "name": "Dirksen Federal Building and US Courthouse",
+ "address": "219 South Dearborn Street",
+ "replaces": [
+  "b143"
+ ],
+ "heightM": 117.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#1b1c1e",
+  "glass": "#272d33",
+  "floorM": 3.7,
+  "bayM": 1.5,
+  "mullion": 0.16
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.0,
+     55.5
+    ],
+    [
+     19.0,
+     55.5
+    ],
+    [
+     16.0,
+     -56.0
+    ],
+    [
+     -18.0,
+     -55.0
+    ]
+   ],
+   "min": 0,
+   "top": 117.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/73693773",
+  "Wikidata Q5417036",
+  "Wikipedia: Everett McKinley Dirksen United States Courthouse",
+  "Photo: https://commons.wikimedia.org/wiki/File:Chicago_Federal_Center.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:Dirksen_United_States_Courthouse%2C_Chicago_Loop%2C_Chicago%2C_Illinois_%2811004376983%29.jpg"
+ ],
+ "review": "Photo: black steel and bronze glass Mies slab (Dirksen)."
+}

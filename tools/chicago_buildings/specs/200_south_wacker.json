@@ -1,0 +1,100 @@
+{
+ "id": "200_south_wacker",
+ "building": "b149",
+ "name": "200 South Wacker",
+ "address": "200 South Wacker Drive",
+ "replaces": [
+  "b149"
+ ],
+ "heightM": 152.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#d9dbd8",
+  "glass": "#3d4f5f",
+  "spandrelH": 0.42,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     0.08
+    ],
+    [
+     0.14,
+     -22.48
+    ],
+    [
+     8.62,
+     -15.56
+    ],
+    [
+     -10.0,
+     7.0
+    ]
+   ],
+   "min": 0.0,
+   "top": 152.0
+  },
+  {
+   "poly": [
+    [
+     -20.59,
+     21.91
+    ],
+    [
+     -28.2,
+     -20.03
+    ],
+    [
+     17.67,
+     -28.39
+    ],
+    [
+     21.24,
+     -29.06
+    ]
+   ],
+   "min": 0.0,
+   "top": 149.0
+  },
+  {
+   "poly": [
+    [
+     21.24,
+     -29.06
+    ],
+    [
+     21.59,
+     18.36
+    ],
+    [
+     21.69,
+     21.12
+    ],
+    [
+     -4.1,
+     21.44
+    ],
+    [
+     -20.59,
+     21.91
+    ]
+   ],
+   "min": 0.0,
+   "top": 124.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/64888042",
+  "Wikidata Q2739407",
+  "Wikipedia: 200 South Wacker Drive",
+  "Photo: https://commons.wikimedia.org/wiki/File:200_South_Wacker%2C_Chicago%2C_Illinois.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:200_S._Wacker_West_View.jpg"
+ ],
+ "review": "Photo: white aluminium bands, dark strip windows, diagonal cut plan."
+}

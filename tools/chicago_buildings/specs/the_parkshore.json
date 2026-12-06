@@ -1,0 +1,73 @@
+{
+ "id": "the_parkshore",
+ "building": "b195",
+ "name": "The Parkshore",
+ "address": "195 North Harbor Drive",
+ "replaces": [
+  "b195"
+ ],
+ "heightM": 169.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6f8f95",
+  "wall": "#d0d2cc",
+  "spandrel": "#b9bcb5",
+  "floorM": 2.9,
+  "bayM": 1.5,
+  "mullion": 0.15
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.0,
+     -6.5
+    ],
+    [
+     -23.0,
+     12.5
+    ],
+    [
+     7.0,
+     13.0
+    ],
+    [
+     10.0,
+     9.0
+    ],
+    [
+     14.0,
+     13.0
+    ],
+    [
+     25.0,
+     10.5
+    ],
+    [
+     24.0,
+     -12.5
+    ],
+    [
+     -18.5,
+     -13.0
+    ],
+    [
+     -23.5,
+     -12.0
+    ]
+   ],
+   "min": 0,
+   "top": 169.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/95486959",
+  "Wikidata Q2667628",
+  "Wikipedia: The Parkshore",
+  "Photo: https://commons.wikimedia.org/wiki/File:2008-05-25_The_Parkshore_edit1.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:2008-05-25_The_Parkshore.JPG"
+ ],
+ "review": "Photo: pale concrete frame with grey-green glass bays."
+}

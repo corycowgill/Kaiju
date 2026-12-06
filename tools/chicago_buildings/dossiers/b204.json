@@ -1,0 +1,56 @@
+{
+ "building": "b204",
+ "name": "303 East Wacker",
+ "osmRef": "way/95486958",
+ "layout": {
+  "xz": [
+   7.8,
+   -249.7
+  ],
+  "heightM": 106.0,
+  "levels": 29,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -18.0,
+    37.5
+   ],
+   [
+    20.0,
+    37.0
+   ],
+   [
+    18.5,
+    -37.5
+   ],
+   [
+    -19.0,
+    -36.0
+   ]
+  ],
+  "areaM2": 2795
+ },
+ "podiums": [],
+ "osm": {
+  "name": "303 East Wacker",
+  "addr:housenumber": "303",
+  "addr:street": "East Wacker Drive",
+  "building": "office",
+  "height": "106",
+  "building:levels": "29",
+  "architect": "Fujikawa Conterato Lohan and Associates",
+  "chicago:building_id": "351943"
+ },
+ "parts": [],
+ "city": {
+  "address": "303-303 E WACKER DR",
+  "name": "KPMG BUILDING / THREE ILLINOIS CENTER",
+  "stories": 29.0,
+  "yearBuilt": 1979.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 106.0,
+  "osm": 106.0
+ }
+}

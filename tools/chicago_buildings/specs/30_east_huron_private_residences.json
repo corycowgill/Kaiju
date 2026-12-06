@@ -1,0 +1,69 @@
+{
+ "id": "30_east_huron_private_residences",
+ "building": "b188",
+ "name": "30 East Huron Private Residences",
+ "address": "30 East Huron Street",
+ "replaces": [
+  "b188"
+ ],
+ "heightM": 201.6,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#c9a98a",
+  "glass": "#3d4750",
+  "spandrel": "#ad8f74",
+  "mullion": 0.3,
+  "spandrelH": 0.3,
+  "floorM": 3.0,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     10.22,
+     -20.14
+    ],
+    [
+     11.15,
+     14.96
+    ],
+    [
+     7.79,
+     14.96
+    ],
+    [
+     7.87,
+     20.23
+    ],
+    [
+     -6.91,
+     20.54
+    ],
+    [
+     -6.98,
+     15.34
+    ],
+    [
+     -10.17,
+     15.37
+    ],
+    [
+     -10.9,
+     -19.8
+    ]
+   ],
+   "min": 0.0,
+   "top": 201.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210679944",
+  "Wikidata Q2370872",
+  "Wikipedia: Huron Plaza",
+  "Photo: https://commons.wikimedia.org/wiki/File:Huron_Plaza.jpg"
+ ],
+ "review": "Photo: tan-pink concrete residential tower with bay stacks."
+}

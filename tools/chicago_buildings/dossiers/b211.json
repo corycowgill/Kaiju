@@ -1,0 +1,348 @@
+{
+ "building": "b211",
+ "name": "Macy's",
+ "osmRef": "way/114824291",
+ "layout": {
+  "xz": [
+   -104.5,
+   -173.9
+  ],
+  "heightM": 49.5,
+  "levels": 13,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -53.5,
+    -57.5
+   ],
+   [
+    -51.5,
+    58.5
+   ],
+   [
+    53.5,
+    57.5
+   ],
+   [
+    51.0,
+    -58.5
+   ]
+  ],
+  "areaM2": 12153
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Macy's",
+  "old_name": "Marshall Field's",
+  "addr:housenumber": "101-137",
+  "addr:street": "North State Street",
+  "building": "retail",
+  "building:use": "shop",
+  "building:levels": "13",
+  "wikidata": "Q6773573",
+  "wikipedia": "en:Marshall Field and Company Building",
+  "chicago:building_id": "354383",
+  "website": "https://www.macys.com/stores/il/chicago/state-street_215.html"
+ },
+ "parts": [
+  {
+   "osm": "way/1176847737",
+   "poly": [
+    [
+     -4.63,
+     58.37
+    ],
+    [
+     -5.7,
+     -3.05
+    ],
+    [
+     6.72,
+     -3.23
+    ],
+    [
+     7.07,
+     25.48
+    ],
+    [
+     7.63,
+     58.28
+    ],
+    [
+     3.64,
+     58.23
+    ],
+    [
+     -1.78,
+     58.32
+    ]
+   ],
+   "top": 46.8,
+   "min": 0.0,
+   "areaM2": 756,
+   "name": "24 East Washington"
+  },
+  {
+   "osm": "way/1176847738",
+   "poly": [
+    [
+     7.07,
+     25.48
+    ],
+    [
+     52.92,
+     24.69
+    ],
+    [
+     53.3,
+     46.91
+    ],
+    [
+     53.49,
+     57.51
+    ],
+    [
+     44.52,
+     57.65
+    ],
+    [
+     33.55,
+     57.84
+    ],
+    [
+     30.12,
+     57.91
+    ],
+    [
+     26.24,
+     57.98
+    ],
+    [
+     7.63,
+     58.28
+    ]
+   ],
+   "top": 46.8,
+   "min": 0.0,
+   "areaM2": 1505
+  },
+  {
+   "osm": "way/1176847739",
+   "poly": [
+    [
+     6.72,
+     -3.23
+    ],
+    [
+     5.95,
+     -58.34
+    ],
+    [
+     -0.96,
+     -58.25
+    ],
+    [
+     -6.49,
+     -58.17
+    ],
+    [
+     -5.7,
+     -3.05
+    ]
+   ],
+   "top": 46.8,
+   "min": 0.0,
+   "areaM2": 685
+  },
+  {
+   "osm": "way/1176847740",
+   "poly": [
+    [
+     5.95,
+     -58.34
+    ],
+    [
+     18.08,
+     -58.4
+    ],
+    [
+     27.1,
+     -58.46
+    ],
+    [
+     36.63,
+     -58.51
+    ],
+    [
+     50.9,
+     -58.6
+    ],
+    [
+     51.07,
+     -46.82
+    ],
+    [
+     51.22,
+     -35.04
+    ],
+    [
+     51.71,
+     1.98
+    ],
+    [
+     52.92,
+     24.69
+    ],
+    [
+     7.07,
+     25.48
+    ],
+    [
+     6.72,
+     -3.23
+    ]
+   ],
+   "top": 46.8,
+   "min": 0.0,
+   "areaM2": 3765
+  },
+  {
+   "osm": "way/1176847741",
+   "poly": [
+    [
+     -6.49,
+     -58.17
+    ],
+    [
+     -5.7,
+     -3.05
+    ],
+    [
+     -4.63,
+     58.37
+    ],
+    [
+     -17.58,
+     58.26
+    ],
+    [
+     -27.38,
+     58.32
+    ],
+    [
+     -33.72,
+     58.36
+    ],
+    [
+     -36.67,
+     58.38
+    ],
+    [
+     -51.56,
+     58.75
+    ],
+    [
+     -51.79,
+     46.43
+    ],
+    [
+     -51.9,
+     40.29
+    ],
+    [
+     -52.35,
+     11.15
+    ],
+    [
+     -52.62,
+     0.78
+    ],
+    [
+     -52.63,
+     -0.5
+    ],
+    [
+     -52.82,
+     -10.82
+    ],
+    [
+     -53.47,
+     -46.56
+    ],
+    [
+     -53.67,
+     -57.73
+    ],
+    [
+     -39.86,
+     -57.97
+    ],
+    [
+     -30.89,
+     -58.13
+    ],
+    [
+     -20.65,
+     -58.32
+    ]
+   ],
+   "top": 46.8,
+   "min": 0.0,
+   "areaM2": 5476
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 46.8,
+ "wikidata": {
+  "id": "Q6773573",
+  "label": "Marshall Field and Company Building",
+  "description": "department store in Chicago, United States of America",
+  "architect": [
+   "Daniel Burnham"
+  ],
+  "style": [
+   "Chicago School"
+  ],
+  "images": [
+   "20080602 Marshall Field & Company Building.JPG"
+  ],
+  "commonsCategory": "Marshall Field & Company Building",
+  "enwiki": "Marshall Field and Company Building"
+ },
+ "wikipedia": {
+  "title": "Marshall Field and Company Building",
+  "infoboxImage": "Marshall Field and Company Building, Chicago, Illinois (9179423451).jpg",
+  "infobox": {
+   "architect": "Daniel Burnham",
+   "architecture_firm": "| embedded = {{Infobox NRHP",
+   "architectural_style": "Beaux-Arts and Commercial style",
+   "floor_count": "14"
+  },
+  "lead": "902, and the south end in 1905&ndash;1906. It was the flagship store of the Marshall Field's department store chain until The May Department Stores Company was acquired by Federated Department Stores and converted the store to Macy's in 2006, and remains the Midwest Macy's flagship store.\nField and partners founded their Chicago store in 1852, and first built an expansive shopping emporium on this site in 1868. The 1901 building was the fourth for the department store at this site. Marshall Field's established numerous important business \"firsts\" in this building and in the series of previous elaborate decorative structures on this site for the last century and a half, and it is regarded as one of the three most influential establishments in the nationwide development of the department store and in the commercial business economic history of the United States. The name of the stores formerly headquartered at this building changed on September 9, 2006, as a result of the merger that produced Macy's, Inc. and led to the integration of the Marshall Field's stores into the Macy's now-nationwide retailing network.\nThe building, which is the third largest store in the world, was both declared a National Historic Landmark and listed on the National Register of Historic Places on June 2, 1978, and it was designated a Chicago Landmark on November 1, 2005. The building architecture is known for its multiple atria (several balconied atrium - \"Great Hall\") and for having been built in stages over the course of more than two decades. Its ornamentation includes a mosaic vaulted ceiling designed by Louis Comfort Tiffany and a pair of well-known outdoor street-corner clocks at State and Washington, and later at State and Randolph Streets, which serve as symbols of the store since 1897.",
+  "sections": {
+   "Building details": "The 13-story granite building on State Street was constructed in stages between 1902 and 1906 on a partitioned block with sections that were added to the building in 1902, 1906, 1907, and 1914. Daniel H. Burnham, (1846–1912), designed the two primary sections along State Street (the north building built in 1902 and the south in 1905–06). For a time, the building was the largest store in the world at of floorspace, with the largest book, china, shoe, and toy departments of all the world's department stores.\nThe current building has several atria: A Louis Comfort Tiffany mosaic vaulted ceiling dome caps a 5-story balconied atrium in the southwest corner; the northwest section has a 13-story skylit atrium, and a newer atrium with a fountain in the center is bridged by double escalator banks. Crafted by a group of 50 artisans over 18 months, the Tiffany ceiling is over and made up of 1.6 million pieces of iridescent glass. It is the first iridescent glass dome and it continues to be the largest glass mosaic of its kind. Only Egypt's 3,000-year-old Temple of Karnak, with its columns rivals the four Ionic-style capped granite columns on the State Street façade. The building is estimated to be high.\n\" construction project underway across State Street.]]\nThe building is known for its two exterior clocks, which weigh about each, on its northwest and southwest corners along State Street at both Randolph and Washington Streets. The southwest clock at the original Washington Street inter"
+  }
+ },
+ "city": {
+  "address": "101-137 N STATE ST",
+  "name": "MACYS / MARSHALL FIELDS",
+  "stories": 13.0,
+  "yearBuilt": 1914.0
+ },
+ "photos": [
+  {
+   "file": "Marshall Field and Company Building, Chicago, Illinois (9179423451).jpg",
+   "cache": "photos/b211_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Marshall_Field_and_Company_Building%2C_Chicago%2C_Illinois_%289179423451%29.jpg"
+  },
+  {
+   "file": "20080602 Marshall Field & Company Building.JPG",
+   "cache": "photos/b211_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20080602_Marshall_Field_%26_Company_Building.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 49.5,
+  "parts": 46.8
+ }
+}

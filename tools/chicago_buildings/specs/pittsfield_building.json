@@ -1,0 +1,66 @@
+{
+ "id": "pittsfield_building",
+ "building": "b187",
+ "name": "Pittsfield Building",
+ "address": "55 East Washington Street",
+ "replaces": [
+  "b187"
+ ],
+ "heightM": 168.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#d6cfbd",
+  "glass": "#353c43",
+  "spandrel": "#a8a08e",
+  "mullion": 0.45,
+  "spandrelH": 0.3,
+  "floorM": 3.7,
+  "bayM": 2.0,
+  "weather": 0.25,
+  "roof": "#4f7f6a"
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.5,
+     -17.5
+    ],
+    [
+     -25.0,
+     18.5
+    ],
+    [
+     25.0,
+     18.0
+    ],
+    [
+     24.5,
+     -18.0
+    ]
+   ],
+   "min": 0,
+   "top": 168.0,
+   "steps": [
+    {
+     "from": 80,
+     "scale": 0.5
+    },
+    {
+     "from": 125,
+     "scale": 0.38
+    }
+   ]
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124865459",
+  "Wikidata Q2056267",
+  "Wikipedia: Pittsfield Building",
+  "Photo: https://commons.wikimedia.org/wiki/File:2005-10-13_1600x2400_chicago_pittsfield_building.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:2005-10-13_1600x2400_chicago_pittsfield_building.jpg"
+ ],
+ "review": "Photo: Gothic-Deco terracotta tower rising from a 21-storey base, green copper roof (setbacks added by hand)."
+}

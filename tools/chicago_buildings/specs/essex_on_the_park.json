@@ -1,0 +1,52 @@
+{
+ "id": "essex_on_the_park",
+ "building": "b129",
+ "name": "Essex on the Park",
+ "address": "800 South Michigan Avenue",
+ "replaces": [
+  "b129"
+ ],
+ "heightM": 189.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f8f96",
+  "wall": "#bccacb",
+  "spandrel": "#4f9da3",
+  "floorM": 3.2,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -24.0,
+     -15.5
+    ],
+    [
+     -24.5,
+     16.5
+    ],
+    [
+     25.5,
+     15.5
+    ],
+    [
+     24.0,
+     -16.0
+    ]
+   ],
+   "min": 0,
+   "top": 189.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/530011771",
+  "Wikidata Q85759658",
+  "Wikipedia: Essex on the Park",
+  "Photo: https://commons.wikimedia.org/wiki/File:Essex_on_the_Park_Chicago_2020-0446.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:Essex_on_the_Park_Chicago_2020-0446.jpg"
+ ],
+ "review": "Photo: teal glass residential tower."
+}

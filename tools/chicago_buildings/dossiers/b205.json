@@ -1,0 +1,62 @@
+{
+ "building": "b205",
+ "name": "Adler Place",
+ "osmRef": "way/210542856",
+ "layout": {
+  "xz": [
+   5.3,
+   365.4
+  ],
+  "heightM": 121.5,
+  "levels": 32,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    20.0,
+    28.0
+   ],
+   [
+    19.0,
+    -14.0
+   ],
+   [
+    14.5,
+    -13.5
+   ],
+   [
+    14.0,
+    -28.5
+   ],
+   [
+    -19.5,
+    -28.0
+   ],
+   [
+    -19.0,
+    28.5
+   ]
+  ],
+  "areaM2": 2114
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Adler Place",
+  "addr:housenumber": "1621-1629",
+  "addr:street": "South Prairie Avenue",
+  "building": "apartments",
+  "building:levels": "32",
+  "start_date": "2009",
+  "chicago:building_id": "886006"
+ },
+ "parts": [],
+ "city": {
+  "address": "1621-1629 S PRAIRIE AVE",
+  "name": "1600 MUSEUM PARK",
+  "stories": 32.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 121.5
+ }
+}

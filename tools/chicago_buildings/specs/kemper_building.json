@@ -1,0 +1,116 @@
+{
+ "id": "kemper_building",
+ "building": "b142",
+ "name": "Kemper Building",
+ "address": "1 East Wacker Drive",
+ "replaces": [
+  "b142"
+ ],
+ "heightM": 159.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#d5d6d2",
+  "glass": "#4a5a66",
+  "spandrel": "#b9bcba",
+  "mullion": 0.4,
+  "spandrelH": 0.3,
+  "floorM": 3.7,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.89,
+     -11.2
+    ],
+    [
+     6.77,
+     -18.96
+    ],
+    [
+     6.75,
+     -20.37
+    ],
+    [
+     6.62,
+     -21.32
+    ],
+    [
+     3.87,
+     -21.26
+    ],
+    [
+     -7.63,
+     -20.99
+    ],
+    [
+     -27.73,
+     -20.84
+    ],
+    [
+     -27.15,
+     1.17
+    ],
+    [
+     -26.71,
+     20.94
+    ],
+    [
+     7.21,
+     20.27
+    ]
+   ],
+   "min": 0.0,
+   "top": 159.0
+  },
+  {
+   "poly": [
+    [
+     7.21,
+     20.27
+    ],
+    [
+     6.89,
+     -11.2
+    ],
+    [
+     16.87,
+     -11.35
+    ],
+    [
+     24.77,
+     -11.47
+    ],
+    [
+     27.24,
+     -11.5
+    ],
+    [
+     27.43,
+     20.82
+    ],
+    [
+     24.44,
+     20.9
+    ],
+    [
+     7.3,
+     21.34
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/64389514",
+  "Wikidata Q2793789",
+  "Wikipedia: Kemper Building (Chicago)",
+  "Photo: https://commons.wikimedia.org/wiki/File:Kemper_Building%2C_Chicago_in_May_2016.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:Kemper_Building-Jewelers_Building_-_Chicago.JPG"
+ ],
+ "review": "Photo: pale grey limestone and steel piers, continuous to the roof (Kemper Building)."
+}

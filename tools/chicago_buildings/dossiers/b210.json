@@ -1,0 +1,60 @@
+{
+ "building": "b210",
+ "name": "The Royal Sonesta Chicago Downtown",
+ "osmRef": "way/147399561",
+ "layout": {
+  "xz": [
+   -81.6,
+   -251.6
+  ],
+  "heightM": 148.0,
+  "levels": 39,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -26.5,
+    10.5
+   ],
+   [
+    -3.0,
+    24.5
+   ],
+   [
+    3.0,
+    22.0
+   ],
+   [
+    26.0,
+    -10.0
+   ],
+   [
+    0.5,
+    -26.5
+   ]
+  ],
+  "areaM2": 1370
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Royal Sonesta Chicago Downtown",
+  "alt_name": "Sonesta Hotel",
+  "addr:housenumber": "71",
+  "addr:street": "East Wacker Drive",
+  "building": "hotel",
+  "building:levels": "39",
+  "chicago:building_id": "880573",
+  "website": "https://www.sonesta.com/us/illinois/chicago/royal-sonesta-chicago-downtown",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "63-71 E WACKER DR",
+  "name": "",
+  "stories": 39.0,
+  "yearBuilt": 1960.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 148.0
+ }
+}

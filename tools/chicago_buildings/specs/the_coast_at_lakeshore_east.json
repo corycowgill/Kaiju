@@ -1,0 +1,68 @@
+{
+ "id": "the_coast_at_lakeshore_east",
+ "building": "b153",
+ "name": "The Coast at Lakeshore East",
+ "address": "345 East Wacker Drive",
+ "replaces": [
+  "b153"
+ ],
+ "heightM": 141.48,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7f7f",
+  "wall": "#b9c4c2",
+  "spandrel": "#5f8e8d",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.5,
+     -27.0
+    ],
+    [
+     -22.0,
+     -0.5
+    ],
+    [
+     -19.0,
+     -1.0
+    ],
+    [
+     -19.0,
+     3.5
+    ],
+    [
+     -21.5,
+     3.5
+    ],
+    [
+     -21.5,
+     28.0
+    ],
+    [
+     22.5,
+     27.0
+    ],
+    [
+     21.0,
+     -27.5
+    ]
+   ],
+   "min": 0,
+   "top": 141.48
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/235391301",
+  "Wikidata Q5138215",
+  "Wikipedia: Coast at Lakeshore East",
+  "Photo: https://commons.wikimedia.org/wiki/File:20170924_Coast_at_Lakeshore_East.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:20120623_Coast_at_Lakeshore_East.JPG"
+ ],
+ "review": "Photo: green-grey glass residential slab."
+}

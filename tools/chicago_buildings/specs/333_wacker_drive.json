@@ -1,0 +1,66 @@
+{
+ "id": "333_wacker_drive",
+ "building": "b131",
+ "name": "333 Wacker Drive",
+ "address": "333 West Wacker Drive",
+ "replaces": [
+  "b131"
+ ],
+ "heightM": 148.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f9aa6",
+  "wall": "#9fb0b0",
+  "spandrel": "#3f7f8c",
+  "floorM": 3.9,
+  "bayM": 1.5,
+  "spandrelH": 0.3,
+  "roughness": 0.35
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -39.0,
+     28.0
+    ],
+    [
+     1.0,
+     28.0
+    ],
+    [
+     27.5,
+     0.5
+    ],
+    [
+     27.0,
+     -39.0
+    ],
+    [
+     2.5,
+     -27.5
+    ],
+    [
+     -14.0,
+     -14.0
+    ],
+    [
+     -31.0,
+     8.5
+    ]
+   ],
+   "min": 0,
+   "top": 148.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/116017092",
+  "Wikidata Q225835",
+  "Wikipedia: 333 Wacker Drive",
+  "Photo: https://commons.wikimedia.org/wiki/File:330_West_Wacker_Chicago_2021.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:333_Wacker_Drive_Chicago.jpg"
+ ],
+ "review": "Photo + OSM colour #7db9c4: curved green glass with dark horizontal bands (333 W Wacker)."
+}
