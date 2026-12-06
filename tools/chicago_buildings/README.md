@@ -97,6 +97,6 @@ its dossier has `partsCoverage` of 0.6 or more. Otherwise:
 
 ## Budgets to watch (smoke test output)
 
-Desktop (Chicago): 1400 draws, raised from 815 (then 1000) for these heroes (973 used after batch 6, 270 heroes: the budget is now nearly full, so further heroes need draw-call savings elsewhere or a higher limit).
-Each hero is its own draw call and about 0.14 MB of download (Chicago desktop: 128 MB, 104 MB before any heroes).
+Desktop (Chicago): 1400 draws in the whole scene (raised from 815, then 1000). After 271 heroes: 884 in the scene from the spawn view; a real camera view issues 341 on average and 749 at worst (smoke test, `in view max / mean`).
+Each hero is its own draw call up close. Beyond 300 units a 120-unit tile of heroes is drawn as one merged mesh, textured from `heroes_far.png` (one colour column per hero, written by place.py from `.cache/tex`, so place.py needs the heroes built locally). Colour maps ship KTX2-compressed for desktop (`node tools/make_ktx2_assets.mjs 'buildings/chicago/'` after building) and normal maps are half size: about a quarter of the texture memory of the first version. Chicago desktop download: 118 MB (104 MB before any heroes).
 Phones: 450 draws; heroes stay off phones unless `phone: true`.

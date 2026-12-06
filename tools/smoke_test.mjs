@@ -932,25 +932,32 @@ const totals = sceneTotals();
 // far 2000), worst and mean over chase-camera spots across the map, 8 headings each. The scene
 // total above is the cap; this is what frustum culling leaves (LOD state as set above).
 const inView = (() => {
-  const meshes = [];
-  scene.traverseVisible((o) => {
-    if (!o.isMesh || !o.geometry.attributes.position) return;
-    if (o.isInstancedMesh ? !o.count : false) return;
-    let sphere = null;
-    if (o.frustumCulled) {
-      if (o.isInstancedMesh) { if (!o.boundingSphere) o.computeBoundingSphere(); sphere = o.boundingSphere.clone(); }
-      else { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); sphere = o.geometry.boundingSphere.clone(); }
-      o.updateWorldMatrix(true, false); sphere.applyMatrix4(o.matrixWorld);
-    }
-    meshes.push(sphere);
-  });
+  const base = THREE.Object3D.prototype.onBeforeRender;
+  const lod = (cam) => scene.traverse((o) => { if (o.onBeforeRender !== base) o.onBeforeRender(null, scene, cam); });
+  const collect = () => {
+    const meshes = [];
+    scene.traverseVisible((o) => {
+      if (!o.isMesh || !o.geometry.attributes.position) return;
+      if (o.isInstancedMesh ? !o.count : false) return;
+      let sphere = null;
+      if (o.frustumCulled) {
+        if (o.isInstancedMesh) { if (!o.boundingSphere) o.computeBoundingSphere(); sphere = o.boundingSphere.clone(); }
+        else { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); sphere = o.geometry.boundingSphere.clone(); }
+        o.updateWorldMatrix(true, false); sphere.applyMatrix4(o.matrixWorld);
+      }
+      meshes.push(sphere);
+    });
+    return meshes;
+  };
   const sp = (res && res.spawn) || { x: 0, z: 0 };
   const cam = new THREE.PerspectiveCamera(70, 16 / 9, 0.5, 2000), fr = new THREE.Frustum(), pm = new THREE.Matrix4();
   let max = 0, sum = 0, n = 0;
   for (const [dx, dz] of [[0, 0], [150, 0], [-150, 0], [0, 150], [0, -150], [300, 300], [-300, -300]]) {
+    cam.position.set(sp.x + dx, 40, sp.z + dz); cam.updateMatrixWorld(true);
+    lod(cam); // (LOD and far-merge state as from this spot)
+    const meshes = collect();
     for (let k = 0; k < 8; k++) {
       const a = k * Math.PI / 4;
-      cam.position.set(sp.x + dx, 40, sp.z + dz);
       cam.lookAt(sp.x + dx + Math.sin(a) * 100, 25, sp.z + dz + Math.cos(a) * 100);
       cam.updateMatrixWorld(true);
       fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
@@ -959,6 +966,7 @@ const inView = (() => {
       max = Math.max(max, c); sum += c; n++;
     }
   }
+  cam.position.set(sp.x, 40, sp.z + 40); cam.updateMatrixWorld(true); lod(cam); // back to the spawn view's state
   return { max, mean: Math.round(sum / n) };
 })();
 if(level==='chicago') {

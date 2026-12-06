@@ -11,7 +11,7 @@ import { createChicagoTrees, planParkGroves } from './chicagoLandscape.js';
 import { isMobile, Q_HIGH } from '../quality.js';
 import { buildHarbor, splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, swellGrid, waterFX } from './chicago_water.js';
-import { CHICAGO_HEROES } from './chicago_heroes.js';
+import { CHICAGO_HEROES, CHICAGO_HEROES_FAR } from './chicago_heroes.js';
 import { loadFest, festBuildingGLBs, festClearFence, festCutRoads, festInside, festNoTree, buildFest } from './chicago_fest.js';
 import { buildArena, arenaDisplaces, arenaNoTree } from './chicago_arena.js';
 
@@ -193,7 +193,7 @@ const CHICAGO_LANDMARK_GLBS = [
 // scale, one draw each, tiny meshes (no LOD1 twin). Phones keep the kit block
 // for desktopOnly ones (draw budget).
 const _HEROES = CHICAGO_HEROES.filter((h) => !(isMobile && h.desktopOnly));
-for (const h of _HEROES) CHICAGO_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true });
+for (const h of _HEROES) CHICAGO_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far });
 // Generic downtown blocks, picked by height bucket like Tokyo's pools.
 // share: fraction of that bucket's blocks that use it (the rest stay boxes),
 // so one model doesn't repeat on every block.
@@ -2394,6 +2394,11 @@ export function buildChicago(scene, world, opts, K) {
         // stretch); phones draw its LOD1 twin only (def.phoneLod1)
         const sc = L.scale || 0.2;
         if (def.phoneLod1 && isMobile) b.lod1Only = true;
+        if (def.far && !isMobile) {
+          // Its column in the heroes' far atlas: merged with its neighbours beyond FAR_HERO_DIST
+          b.farSlot = { u: (def.far[0] + 0.5) / CHICAGO_HEROES_FAR.cols, v0: def.far[1] / CHICAGO_HEROES_FAR.bands, vs: 1 / CHICAGO_HEROES_FAR.bands };
+          K.setFarAtlas(CHI_BASE + CHICAGO_HEROES_FAR.file);
+        }
         K.queueGLB({ url, h: def.trueHeightM * sc, building: b, maxW: 0, maxD: 0, rotY, landmark: true, atOrigin: !!def.atOrigin });
       } else if (def.front) {
         // Front block on the street edge (+Z side of the site), a separate

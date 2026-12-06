@@ -1177,6 +1177,13 @@ export class Building {
         sl.im.instanceMatrix.needsUpdate = true;
       }
     }
+    // ...and its triangles in the far merged mesh of its tile (_buildFarHeroProxies)
+    if (this._farProxy) {
+      const { index, start, count } = this._farProxy;
+      index.array.fill(0, start, start + count);
+      index.needsUpdate = true;
+      this._farProxy = null;
+    }
     // Hide our slots in the global window InstancedMesh(es)
     if (this.windowEntries && this.windowEntries.length) {
       for (const e of this.windowEntries) e.im.setMatrixAt(e.idx, _zeroMatrix);
@@ -2027,7 +2034,7 @@ const BLDG_TILE = 120;
 let _bldgTile = BLDG_TILE;
 const _glbBuckets = new Map();
 function _buildGLBBuildingInstances(scene) {
-  const lodPairs = [];
+  const lodPairs = [], farHeroes = [];
   for (const b of _glbBuckets.values()) {
     // Templates with a registered LOD1 twin get a far copy of the bucket;
     // the LOD controller shows exactly one of the pair (Tokyo has none)
@@ -2052,9 +2059,79 @@ function _buildGLBBuildingInstances(scene) {
       ims[1].userData.lodFar = true; // (wrestling/carve.js: a building's far twins are skipped when it is redrawn in pieces)
       lodPairs.push({ near: ims[0], far: ims[1], center: ims[0].boundingSphere.center });
     }
+    const one = b.items.length === 1 && ims.length === 1 ? b.items[0] : null;
+    if (one && one.building.farSlot && !one.building.destroyed && _farAtlasURL) farHeroes.push({ im: ims[0], geometry: b.geometry, matrix: one.matrix, building: one.building, material: b.material });
   }
   if (lodPairs.length) _makeLodController(scene, lodPairs);
+  if (farHeroes.length) _buildFarHeroProxies(scene, farHeroes);
   _glbBuckets.clear();
+}
+
+// One-off hero buildings (a level sets building.farSlot = { u, v0, vs }: its column in the
+// level's far atlas, K.setFarAtlas) are a draw call each. Past FAR_HERO_DIST from the camera
+// a FAR_HERO_TILE tile of them is drawn as one merged mesh instead, textured from the atlas
+// column (the building's colours up its height, averaged across the facade): at that range a
+// tower is a few dozen pixels tall. A destroyed building's triangles are cut from the mesh
+// (Building.destroy -> _farProxy).
+const FAR_HERO_TILE = 120, FAR_HERO_DIST = 300, FAR_HERO_MIN = 3;
+let _farAtlasURL = null, _farAtlasTex = null;
+function _buildFarHeroProxies(scene, heroes) {
+  const groups = new Map();
+  for (const h of heroes) {
+    const e = h.matrix.elements, k = `${Math.floor(e[12] / FAR_HERO_TILE)},${Math.floor(e[14] / FAR_HERO_TILE)}`;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(h);
+  }
+  if (!_farAtlasTex || _farAtlasTex.userData.url !== _farAtlasURL) {
+    _farAtlasTex = _texLoader.load(assetURL(_farAtlasURL));
+    _farAtlasTex.userData.url = _farAtlasURL;
+    _farAtlasTex.flipY = false; // rows as in the heroes' own (glTF) maps
+    _farAtlasTex.colorSpace = THREE.SRGBColorSpace;
+  }
+  const src = heroes[0].material;
+  const mat = new THREE.MeshStandardMaterial({ map: _farAtlasTex, roughness: src.roughness, metalness: src.metalness, side: src.side });
+  const sets = [];
+  for (const g of groups.values()) {
+    if (g.length < FAR_HERO_MIN) continue;
+    const parts = g.map((h) => {
+      const f = _floatGeom(h.geometry), slot = h.building.farSlot;
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', f.attributes.position);
+      geo.setAttribute('normal', f.attributes.normal);
+      const uv = new Float32Array(f.attributes.position.count * 2), u0 = f.attributes.uv;
+      for (let i = 0; i < uv.length / 2; i++) {
+        uv[i * 2] = slot.u;
+        uv[i * 2 + 1] = slot.v0 + THREE.MathUtils.clamp(u0 ? u0.getY(i) : 0.5, 0.004, 0.996) * slot.vs;
+      }
+      geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      geo.setIndex(f.index ? Array.from(f.index.array) : Array.from({ length: f.attributes.position.count }, (_, i) => i));
+      geo.applyMatrix4(h.matrix);
+      return geo;
+    });
+    const merged = mergeGeometries(parts, false);
+    let at = 0;
+    g.forEach((h, i) => { const n = parts[i].index.count; h.building._farProxy = { index: merged.index, start: at, count: n }; at += n; });
+    const mesh = new THREE.Mesh(merged, mat);
+    mesh.matrixAutoUpdate = false;
+    mesh.castShadow = false; mesh.receiveShadow = false; // (far past the shadow frustum)
+    mesh.visible = false;
+    mesh.userData.lodFar = true;
+    merged.computeBoundingSphere();
+    scene.add(mesh);
+    sets.push({ mesh, nears: g.map((h) => h.im), center: merged.boundingSphere.center, r: merged.boundingSphere.radius });
+  }
+  if (!sets.length) return;
+  const camPos = new THREE.Vector3();
+  _onCamera(scene, (camera) => {
+    camera.getWorldPosition(camPos);
+    for (const s of sets) {
+      // (by the tile's nearest edge, so a building never swaps closer than FAR_HERO_DIST)
+      const far = s.center.distanceTo(camPos) - s.r > FAR_HERO_DIST;
+      if (s.mesh.visible === far) continue;
+      s.mesh.visible = far;
+      for (const im of s.nears) im.visible = !far;
+    }
+  });
 }
 
 const _pendingGLBBuildings = [];
@@ -2132,6 +2209,7 @@ export function buildCity(scene, world, opts = {}) {
   _carLevel = _usLevel(opts.level) ? opts.level : 'tokyo';
   // Chicago: zelkova only (elm-like summer green; the ginkgo read neon yellow)
   _bldgTile = BLDG_TILE;
+  _farAtlasURL = null;
   // (DC: the same; its cherry trees round the Tidal Basin are its own landscape's)
   const usTrees = _usLevel(opts.level);
   _treeTint = usTrees ? new THREE.Color(0.62, 0.78, 0.55) : null;
@@ -2902,6 +2980,8 @@ const CITY_KIT = {
   queueGLB: (entry) => _pendingGLBBuildings.push(entry),
   onTemplatesReady: (fn) => _flushHooks.push(fn),
   setBuildingTile: (t) => { _bldgTile = t; },
+  /** The level's far atlas for one-off heroes (see _buildFarHeroProxies); null for none. */
+  setFarAtlas: (url) => { _farAtlasURL = url; },
   hasTemplate: (url) => _glbTemplates.has(url),
   /** A level's own procedural model as a building template under url (Seattle's
    *  unready landmarks: placed through queueGLB like a GLB, so they get instance
