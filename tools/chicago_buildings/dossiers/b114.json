@@ -1,0 +1,111 @@
+{
+ "building": "b114",
+ "name": "425 South Financial Place",
+ "osmRef": "way/148882920",
+ "layout": {
+  "xz": [
+   -190.3,
+   1.1
+  ],
+  "heightM": 157.0,
+  "levels": 40,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -27.0,
+    20.0
+   ],
+   [
+    31.5,
+    19.0
+   ],
+   [
+    34.5,
+    15.0
+   ],
+   [
+    34.0,
+    -18.0
+   ],
+   [
+    32.5,
+    -19.5
+   ],
+   [
+    -29.5,
+    -18.5
+   ],
+   [
+    -33.5,
+    -9.5
+   ],
+   [
+    -34.0,
+    4.0
+   ],
+   [
+    -32.0,
+    14.0
+   ]
+  ],
+  "areaM2": 2559
+ },
+ "podiums": [],
+ "osm": {
+  "name": "425 South Financial Place",
+  "addr:housenumber": "440",
+  "addr:street": "South LaSalle Street",
+  "building": "office",
+  "height": "157",
+  "building:levels": "40",
+  "start_date": "1985",
+  "building:colour": "brown",
+  "wikidata": "Q2615799",
+  "wikipedia": "en:425 South Financial Place",
+  "chicago:building_id": "363197",
+  "website": "https://www.425sfinancialpl.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2615799",
+  "label": "425 South Financial Place",
+  "description": "building in Chicago, Illinois, United States",
+  "floors": [
+   40
+  ],
+  "year": "1985",
+  "images": [
+   "2010-07-12 1760x2640 chicago one financial place.jpg"
+  ],
+  "commonsCategory": "425 South Financial Place",
+  "enwiki": "425 South Financial Place"
+ },
+ "wikipedia": {
+  "title": "425 South Financial Place",
+  "infoboxImage": "2010-07-12 1760x2640 chicago one financial place.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "40",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 40"
+  },
+  "lead": "425 South Financial Place (formerly known as FOUR40 prior to 2017, and as One Financial Place prior) is a 515&nbsp;ft (157&nbsp;m) tall skyscraper in Chicago, Illinois. It was completed in 1985 and has 40 floors. Skidmore, Owings & Merrill designed the building. It ranks 78th on the list of tallest buildings in Chicago.\n\nIn 2018, owner CIM Group completed renovations to the building.\n\n425 South Financial Place houses the Chicago Stock Exchange. There is a boutique hotel on the top floor. 425 South Financial Place was the home of Michelin-starred restaurant Everest before it closed in 2020. LaSalle Street Station is attached to the building."
+ },
+ "city": {
+  "address": "442-442 S LA SALLE ST",
+  "name": "STOCK EXCHANGE",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [
+  {
+   "file": "2010-07-12 1760x2640 chicago one financial place.jpg",
+   "cache": "photos/b114_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2010-07-12_1760x2640_chicago_one_financial_place.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 157.0,
+  "osm": 157.0
+ }
+}
