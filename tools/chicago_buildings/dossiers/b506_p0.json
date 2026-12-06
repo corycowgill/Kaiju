@@ -1,0 +1,53 @@
+{
+ "building": "b506_p0",
+ "name": "McKinlock Building",
+ "osmRef": "way/73763986",
+ "layout": {
+  "xz": [
+   -222.4,
+   -42.1
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    23.0,
+    12.5
+   ],
+   [
+    22.5,
+    -13.5
+   ],
+   [
+    -23.0,
+    -13.0
+   ],
+   [
+    -23.0,
+    14.0
+   ]
+  ],
+  "areaM2": 1213
+ },
+ "podiums": [],
+ "osm": {
+  "name": "McKinlock Building",
+  "addr:housenumber": "209",
+  "addr:street": "West Jackson Boulevard",
+  "building": "commercial",
+  "building:levels": "12",
+  "chicago:building_id": "360584"
+ },
+ "parts": [],
+ "city": {
+  "address": "209-219 W JACKSON BLVD",
+  "name": "",
+  "stories": 12.0,
+  "yearBuilt": 1918.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

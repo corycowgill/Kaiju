@@ -1,0 +1,56 @@
+{
+ "building": "gap_424",
+ "name": "Ronald McDonald House",
+ "osmRef": "way/159919753",
+ "layout": {
+  "xz": [
+   -24.7,
+   -343.5
+  ],
+  "heightM": 60.5,
+  "levels": 14,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -11.5,
+    -14.5
+   ],
+   [
+    -11.0,
+    15.0
+   ],
+   [
+    11.5,
+    15.0
+   ],
+   [
+    11.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 670
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Ronald McDonald House",
+  "addr:housenumber": "211",
+  "addr:street": "East Grand Avenue",
+  "building": "apartments",
+  "height": "60.33",
+  "building:levels": "14",
+  "chicago:building_id": "881857",
+  "amenity": "social_facility"
+ },
+ "parts": [],
+ "city": {
+  "address": "211-211 E GRAND AVE",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 60.5,
+  "osm": 60.33
+ }
+}
