@@ -97,6 +97,6 @@ its dossier has `partsCoverage` of 0.6 or more. Otherwise:
 
 ## Budgets to watch (smoke test output)
 
-Desktop (Chicago): 1400 draws in the whole scene (raised from 815, then 1000). After 392 heroes (batch 7): 948 in the scene from the spawn view; a real camera view issues 356 on average and 793 at worst (smoke test, `in view max / mean`).
-Each hero is its own draw call up close. Beyond 300 units a 120-unit tile of heroes is drawn as one merged mesh, textured from `heroes_far.png` (one colour column per hero, written by place.py from `.cache/tex`, so place.py needs the heroes built locally). Colour maps ship KTX2-compressed for desktop (`node tools/make_ktx2_assets.mjs 'buildings/chicago/'` after building) and normal maps are half size: about a quarter of the texture memory of the first version. Chicago desktop download: 127 MB (104 MB before any heroes).
+Desktop (Chicago): 1400 draws in the whole scene (raised from 815, then 1000). After 485 heroes (batch 8): 1014 in the scene from the spawn view; a real camera view issues 371 on average and 838 at worst (smoke test, `in view max / mean`).
+Each hero is its own draw call up close. Beyond 300 units a 120-unit tile of heroes is drawn as one merged mesh, textured from `heroes_far.png` (one colour column per hero, written by place.py from `.cache/tex`, so place.py needs the heroes built locally). Colour maps ship KTX2-compressed for desktop (`node tools/make_ktx2_assets.mjs 'buildings/chicago/'` after building) and normal maps are half size: about a quarter of the texture memory of the first version. Chicago desktop download: 132 MB (104 MB before any heroes).
 Phones: 450 draws; heroes stay off phones unless `phone: true`.

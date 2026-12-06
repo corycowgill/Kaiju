@@ -10,7 +10,7 @@
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
  "facade": {
   "style": "punched",
-  "wall": "#c9c2b0",
+  "wall": "#8a6f52",
   "glass": "#2c3035",
   "floorM": 3.2,
   "bayM": 1.6,
@@ -47,5 +47,5 @@
   "Wikipedia: Metropolitan Correctional Center, Chicago",
   "Photo: https://commons.wikimedia.org/wiki/File:Metropolitan_Correctional_Center%2C_Chicago.JPG"
  ],
- "review": "Facade colours chosen from the reference photo and the written record; massing from map data."
+ "review": "Photo: brown concrete triangular tower with narrow slit windows."
 }
