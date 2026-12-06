@@ -10,11 +10,12 @@
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
  "facade": {
   "style": "punched",
-  "wall": "#7d6f60",
-  "glass": "#3d4750",
-  "floorM": 3.0,
-  "bayM": 1.8,
-  "windowW": 0.6
+  "wall": "#8a5a48",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55,
+  "weather": 0.25
  },
  "parts": [
   {
@@ -47,5 +48,5 @@
   "Wikipedia: Buckingham Building",
   "Photo: https://commons.wikimedia.org/wiki/File:20080703_Buckingham_Building.JPG"
  ],
- "review": "Facade colours chosen from the reference photo and the written record; massing from map data."
+ "review": "Photo: red-brown brick residential tower."
 }

@@ -10,11 +10,12 @@
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
  "facade": {
   "style": "punched",
-  "wall": "#8e5f4a",
-  "glass": "#2f3439",
-  "floorM": 3.5,
-  "bayM": 2.2,
-  "weather": 0.3
+  "wall": "#b9b4a8",
+  "glass": "#33393f",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "windowW": 0.55,
+  "weather": 0.25
  },
  "parts": [
   {
@@ -47,5 +48,5 @@
   "Wikipedia: Union League Club of Chicago",
   "Photo: https://commons.wikimedia.org/wiki/File:Jackson_Boulevard%2C_Chicago_Loop%2C_Chicago%2C_Illinois_%289179345703%29.jpg"
  ],
- "review": "Facade colours chosen from the reference photo and the written record; massing from map data."
+ "review": "Photo: grey limestone club building with arched windows."
 }
