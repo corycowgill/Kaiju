@@ -1,0 +1,124 @@
+{
+ "building": "b55",
+ "name": "UBS Tower",
+ "osmRef": "way/147013360",
+ "layout": {
+  "xz": [
+   -255.2,
+   -140.1
+  ],
+  "heightM": 198.0,
+  "levels": 50,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -41.5,
+    -15.0
+   ],
+   [
+    -43.0,
+    5.0
+   ],
+   [
+    -40.5,
+    25.0
+   ],
+   [
+    41.5,
+    24.0
+   ],
+   [
+    43.5,
+    10.5
+   ],
+   [
+    41.0,
+    -17.5
+   ],
+   [
+    35.5,
+    -17.5
+   ],
+   [
+    35.0,
+    -21.5
+   ],
+   [
+    -17.0,
+    -20.5
+   ],
+   [
+    -17.0,
+    -24.0
+   ],
+   [
+    -36.0,
+    -24.0
+   ],
+   [
+    -35.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 3832
+ },
+ "podiums": [],
+ "osm": {
+  "name": "UBS Tower",
+  "alt_name": "One North Wacker",
+  "addr:housenumber": "1",
+  "addr:street": "North Wacker Drive",
+  "building": "office",
+  "height": "198",
+  "building:levels": "50",
+  "wikidata": "Q1876150",
+  "wikipedia": "en:One North Wacker",
+  "chicago:building_id": "814558"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1876150",
+  "label": "One North Wacker",
+  "description": "building in Illinois, United States",
+  "floors": [
+   50
+  ],
+  "year": "2002",
+  "images": [
+   "1 North Wacker.jpg"
+  ],
+  "commonsCategory": "One North Wacker",
+  "enwiki": "One North Wacker"
+ },
+ "wikipedia": {
+  "title": "One North Wacker",
+  "infoboxImage": "1 North Wacker.jpg",
+  "infobox": {
+   "architect": "Lohan Associates (now Goettsch Partners)",
+   "floor_count": "50",
+   "completion_date": "2002"
+  },
+  "lead": "One North Wacker is a 50-story () skyscraper at One North Wacker Drive in downtown Chicago, Illinois. The tower was built from 1999 to 2002 to accommodate Swiss investment bank UBS AG's Chicago headquarters. Originally UBS Tower, as it was solely known then, housed four different branches of the bank including its investment banking, wealth management advisory, asset management, and private banking businesses.\n\nOne North Wacker was designed by Lohan Associates (now Goettsch Partners) and developed by John Buck Company. It is owned by Pontegadea Inversiones, the family office of Amancio Ortega, the founder of Zara and parent company Inditex.",
+  "sections": {
+   "Building": "It was the first large multi-tenant tower to be constructed in Chicago for six years since 1993.",
+   "Architecture": "The tower's main lobby's glass wall was a first in the United States. The wall was made out of 5'&nbsp;x&nbsp;5' glass panes attached to a system of medallions and cable. This cable system was tested at pressures above 150&nbsp;psf, or a wind speed of nearly 250&nbsp;mph. The glass itself is also noteworthy: an optical interference anti-reflective glass (designed by Schott AG) with an unusually low surface reflectivity of 1% is used. This imbues the lobby with an almost transparent appearance.\nExterior landscaping was designed by the Berkeley, California-based firm, Peter Walker and Partners Landscape Architecture Inc.\nEnclos, a facade engineering and curtain wall design company, designed and installed the first ever cable net glass wall in the United States at the lobby area of One North Wacker in downtown Chicago. The cable net strategy developed effectively minimized the sightlines of the steel support structure supporting the glass, allowing architect Goettsch Partners to achieve maximum transparency with a series of 15 meter glass facades that wrap the perimeter of the lobby space in over 1,500 square meters of glass."
+  }
+ },
+ "city": {
+  "address": "1-1 N WACKER DR",
+  "name": "UBS TOWER",
+  "stories": 50.0,
+  "yearBuilt": 2001.0
+ },
+ "photos": [
+  {
+   "file": "1 North Wacker.jpg",
+   "cache": "photos/b55_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1_North_Wacker.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 198.0,
+  "osm": 198.0
+ }
+}

@@ -1,0 +1,394 @@
+"""Step 4: build. Blender script: specs/<id>.json -> assets/buildings/chicago/<id>.glb
+(+ a preview render in .cache/previews/ with --preview) and an entry in built.json.
+
+usage: blender -b -P tools/chicago_buildings/build.py -- <id> [<id> ...] [--preview] [--all]
+
+The model is authored in the game's world axes and real metres: glTF +X east,
++Y up, +Z south, origin on the ground at the centre of its plan bounding box,
+so the level places it at exact scale with no rotation or fitting.
+
+Geometry: one prism per massing part (OSM building:part or hand-written),
+flat or pyramid roof, plus spires / masts. One mesh, one material (base
+colour + normal map, the same variant as the other Chicago heroes: no new
+shader program, one draw call).
+
+Texture: a 'column' strip, WPX wide x HPX tall. U repeats along the walls
+(NB window bays per repeat, each wall edge snapped to whole bays); V is the
+building's height in metres from the ground to its top, so the lobby, shaft,
+mechanical floors and crown each get their own treatment (facade.zones). The
+top rows hold the flat roof and accent (spire) colours.
+"""
+import bpy, bmesh, json, math, os, sys
+import numpy as np
+from mathutils import Vector
+from mathutils.geometry import tessellate_polygon
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+SPECS = os.path.join(HERE, 'specs')
+OUT = os.path.join(REPO, 'assets/buildings/chicago')
+PREV = os.path.join(HERE, '.cache/previews')
+BUILT = os.path.join(HERE, 'built.json')
+
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+PREVIEW = '--preview' in argv
+ids = [a for a in argv if not a.startswith('--')]
+if '--all' in argv:
+    ids = sorted(f[:-5] for f in os.listdir(SPECS) if f.endswith('.json'))
+
+NB = 8          # window bays per texture repeat
+WPX = 256
+V_WALL = 0.955  # walls use v 0..V_WALL; above: roof and accent bands
+V_ROOF = 0.972
+V_ACCENT = 0.992
+
+
+def rgb(h):
+    h = h.lstrip('#')
+    return np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)], dtype=np.float32)
+
+
+def hash01(a):
+    """Cheap integer hash -> 0..1, vectorised."""
+    a = (a.astype(np.int64) * 2654435761) & 0xFFFFFFFF
+    a ^= a >> 15
+    a = (a * 2246822519) & 0xFFFFFFFF
+    a ^= a >> 13
+    return (a & 0xFFFF) / 65535.0
+
+
+DEFAULTS = {
+    'style': 'curtain', 'floorM': 3.9, 'bayM': 1.5,
+    'wall': '#8a8f96', 'glass': '#3d5568', 'spandrel': None,
+    'mullion': 0.08,      # mullion / pier width, share of a bay
+    'spandrelH': 0.24,    # spandrel height, share of a floor
+    'windowW': 0.58, 'windowH': 0.55, 'sill': 0.22,   # punched windows
+    'vary': 0.05,         # pane-to-pane brightness variation
+    'blinds': 0.06,       # share of panes with pale blinds drawn
+}
+
+
+def facade_block(y, p, seed):
+    """Rows at heights y (metres above the zone's foot) -> rgb (n, WPX, 3), relief (n, WPX)."""
+    n = len(y)
+    fm = p['floorM']
+    f = np.floor(y / fm).astype(np.int64)
+    T = (y / fm - f)[:, None]
+    col = np.arange(WPX)
+    bay = (col * NB // WPX)[None, :]
+    S = ((col * NB / WPX) % 1.0)[None, :]
+    wall, glass = rgb(p['wall']), rgb(p['glass'])
+    sp = rgb(p['spandrel']) if p.get('spandrel') else wall
+    hs = hash01(f[:, None] * 7919 + bay * 104729 + seed)
+    style = p['style']
+    mw = p['mullion']
+    is_wall = np.zeros((n, WPX), bool)
+    is_sp = np.zeros((n, WPX), bool)
+    if style in ('curtain', 'grid'):
+        is_wall = (S < mw / 2) | (S > 1 - mw / 2)
+        is_sp = (T < p['spandrelH']) & ~is_wall
+        if style == 'grid':   # spandrel in the frame colour, with a floor line
+            is_wall = is_wall | (T < 0.05)
+    elif style == 'ribbon':   # strip windows between solid bands
+        band = (T > p['spandrelH']) & (T < 0.94)
+        is_wall = ~band | ((S < mw / 2) | (S > 1 - mw / 2)) & band & False
+        is_sp = band & ((S < mw / 2) | (S > 1 - mw / 2))
+    elif style == 'piers':    # vertical piers, dark spandrels between them
+        is_wall = (S < mw / 2) | (S > 1 - mw / 2)
+        is_sp = (T < p['spandrelH']) & ~is_wall
+    elif style == 'punched':  # masonry wall with single windows
+        ww, wh, sill = p['windowW'], p['windowH'], p['sill']
+        win = (np.abs(S - 0.5) < ww / 2) & (T > sill) & (T < sill + wh)
+        is_wall = ~win
+    elif style == 'lobby':    # tall glazing between piers, a fascia above
+        pier = ((col * (NB // 2) / WPX) % 1.0)[None, :]
+        is_wall = (pier < 0.14) | (pier > 0.86) | (y[:, None] > y.max() - 0.9)
+        is_sp = np.zeros((n, WPX), bool)
+    elif style == 'louver':   # mechanical floor: fine horizontal blades
+        is_wall = np.ones((n, WPX), bool)
+    elif style == 'solid':
+        is_wall = np.ones((n, WPX), bool)
+    elif style == 'garage':   # open parking decks: dark slots between slabs
+        is_wall = (T < 0.42) | ((S < 0.06) | (S > 0.94))
+    else:
+        raise SystemExit(f'unknown facade style {style}')
+    is_glass = ~is_wall & ~is_sp
+    out = np.empty((n, WPX, 3), np.float32)
+    relief = np.zeros((n, WPX), np.float32)
+    # Glass: pane variation, a soft top-to-bottom gradient in each pane, blinds
+    shade = 1 - p['vary'] + 2 * p['vary'] * hs
+    shade = shade * (0.94 + 0.12 * T) if style != 'lobby' else shade * 0.9
+    g = glass[None, None, :] * shade[:, :, None]
+    if p['blinds'] > 0 and style not in ('lobby', 'garage'):
+        hb = hash01(f[:, None] * 3571 + bay * 9973 + seed + 77)
+        drawn = (hb < p['blinds']) & (T > (0.55 if style == 'punched' else 0.7))
+        g = np.where(drawn[:, :, None], g * 0.55 + np.array([0.80, 0.78, 0.72], np.float32) * 0.45, g)
+    if style == 'garage':
+        g = g * 0.35
+    out[:] = g
+    w = np.broadcast_to(wall, (n, WPX, 3)).copy()
+    if style == 'louver':
+        blade = ((y * 5.0) % 1.0 < 0.5)[:, None]
+        w = w * np.where(blade, 0.78, 1.0)[:, :, None]
+        relief = np.broadcast_to(np.where(blade, 0.3, 1.0), (n, WPX)).astype(np.float32).copy()
+    elif style == 'punched':  # shadow under the lintel, a pale sill
+        ww, wh, sill = p['windowW'], p['windowH'], p['sill']
+        inx = np.abs(S - 0.5) < ww / 2 + 0.03
+        w = np.where((inx & (T > sill + wh) & (T < sill + wh + 0.05))[:, :, None], w * 0.82, w)
+        w = np.where((inx & (T < sill) & (T > sill - 0.05))[:, :, None], np.minimum(w * 1.08, 1), w)
+    out = np.where(is_wall[:, :, None], w, out)
+    out = np.where(is_sp[:, :, None], np.broadcast_to(sp, (n, WPX, 3)) * (0.95 + 0.1 * hs)[:, :, None], out)
+    if style != 'louver':
+        relief = np.where(is_wall, 1.0, np.where(is_sp, 0.55, 0.0)).astype(np.float32)
+    return out, relief
+
+
+def make_textures(spec, H, name):
+    """Column textures for a building H metres tall: saves <name>_bc.jpg / _n.jpg, returns bpy images."""
+    fac = {**DEFAULTS, **{k: v for k, v in spec['facade'].items() if k not in ('zones', 'roof', 'accent', 'weather')}}
+    hpx = 2048 if H > 110 else 1024 if H > 45 else 512
+    rows = int(hpx * V_WALL)
+    y = (np.arange(rows) + 0.5) / rows * H
+    img = np.zeros((hpx, WPX, 3), np.float32)
+    rel = np.zeros((hpx, WPX), np.float32)
+    seed = sum(ord(c) for c in name)
+    zones = sorted(spec['facade'].get('zones', []), key=lambda z: z['from'])
+    cuts = [(0.0, H + 1, fac)]
+    for z in zones:   # later zones overwrite the shaft
+        cuts.append((z['from'], z['to'], {**fac, **{k: v for k, v in z.items() if k not in ('from', 'to')}}))
+    for lo, hi, p in cuts:
+        m = (y >= lo) & (y < hi)
+        if m.any():
+            c, r = facade_block(y[m] - lo, p, seed + int(lo * 13))
+            img[:rows][m] = c
+            rel[:rows][m] = r
+    # Sky gradient up the building and a little grain / weathering
+    grad = (0.93 + 0.14 * (y / H))[:, None, None]
+    img[:rows] *= grad
+    rng = np.random.default_rng(seed)
+    img[:rows] *= (1 + (rng.random((rows, WPX, 1), dtype=np.float32) - 0.5) * 0.05)
+    wth = spec['facade'].get('weather', 0.0)
+    if wth:
+        streak = np.cumsum(rng.random((rows, WPX), dtype=np.float32) - 0.5, axis=0)
+        streak = (streak - streak.min()) / max(float(np.ptp(streak)), 1e-6)
+        img[:rows] *= (1 - wth * 0.35 * streak)[:, :, None]
+    roof = rgb(spec['facade'].get('roof', '#4a4d52'))
+    accent = rgb(spec['facade'].get('accent', '#c9ccd0'))
+    r0, a0 = rows, int(hpx * (V_ROOF + V_ACCENT) / 2)
+    img[r0:a0] = roof * (1 + (rng.random((a0 - r0, WPX, 1), dtype=np.float32) - 0.5) * 0.08)
+    img[a0:] = accent
+    rel[r0:] = 0.5
+    img = np.clip(img, 0, 1)
+    # Normal map from the relief (U wraps)
+    k = 2.2
+    dx = (np.roll(rel, -1, 1) - np.roll(rel, 1, 1)) * k
+    dy = np.zeros_like(rel)
+    dy[1:-1] = (rel[2:] - rel[:-2]) * k
+    nz = 1.0 / np.sqrt(dx * dx + dy * dy + 1)
+    nrm = np.stack([-dx * nz * 0.5 + 0.5, -dy * nz * 0.5 + 0.5, nz * 0.5 + 0.5], -1)
+    os.makedirs(os.path.join(HERE, '.cache/tex'), exist_ok=True)
+    images = []
+    for arr, suffix, cs, q in ((img, 'bc', 'sRGB', 88), (nrm, 'n', 'Non-Color', 85)):
+        im = bpy.data.images.new(f'{name}_{suffix}', WPX, hpx, alpha=False)
+        px = np.ones((hpx, WPX, 4), np.float32)
+        px[:, :, :3] = arr
+        im.pixels.foreach_set(px.ravel())
+        im.filepath_raw = os.path.join(HERE, '.cache/tex', f'{name}_{suffix}.jpg')
+        im.file_format = 'JPEG'
+        bpy.context.scene.render.image_settings.quality = q
+        im.save(quality=q)
+        im.source = 'FILE'
+        im.reload()
+        im.colorspace_settings.name = cs
+        images.append(im)
+    return images
+
+
+def clean_poly(poly, tol=0.08):
+    """Drop repeated and collinear points; return it counter-clockwise in Blender XY (x east, y north)."""
+    pts = [(float(x), -float(z)) for x, z in poly]
+    out = []
+    for p in pts:
+        if not out or math.hypot(p[0] - out[-1][0], p[1] - out[-1][1]) > tol:
+            out.append(p)
+    if len(out) > 1 and math.hypot(out[0][0] - out[-1][0], out[0][1] - out[-1][1]) <= tol:
+        out.pop()
+    keep = []
+    n = len(out)
+    for i in range(n):
+        a, b, c = out[i - 1], out[i], out[(i + 1) % n]
+        cross = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
+        if abs(cross) > tol * max(math.hypot(b[0] - a[0], b[1] - a[1]), math.hypot(c[0] - b[0], c[1] - b[1])):
+            keep.append(b)
+    out = keep if len(keep) >= 3 else out
+    area = sum(out[i][0] * out[(i + 1) % len(out)][1] - out[(i + 1) % len(out)][0] * out[i][1] for i in range(len(out))) / 2
+    return out if area > 0 else out[::-1]
+
+
+def build(spec):
+    name = spec['id']
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    parts = [p for p in spec['parts'] if p.get('top') and len(p['poly']) >= 3]
+    if not parts:
+        raise SystemExit(f'{name}: no parts')
+    extras = spec.get('extras', [])
+    H = max([p['top'] + (p.get('roofH', 0) if p.get('roof') == 'pyramid' else 0) for p in parts])
+    Hfull = max([H] + [e['top'] for e in extras])
+    fac = {**DEFAULTS, **spec['facade']}
+    bay = fac['bayM']
+    verts, uvs, faces = [], [], []   # faces: tuples of vertex indices (verts are per-face: flat shading)
+
+    def quad(pts, uv):
+        i = len(verts)
+        verts.extend(pts)
+        uvs.extend(uv)
+        faces.append(tuple(range(i, i + len(pts))))
+
+    vw = lambda yy: yy / H * V_WALL
+    for pi, p in enumerate(parts):
+        poly = clean_poly(p['poly'])
+        lo, hi = float(p.get('min', 0)), float(p['top'])
+        if hi - lo < 0.2:
+            continue
+        n = len(poly)
+        for i in range(n):
+            a, b = poly[i], poly[(i + 1) % n]
+            ln = math.hypot(b[0] - a[0], b[1] - a[1])
+            if ln < 0.05:
+                continue
+            nb = max(1, round(ln / bay))
+            u0 = ((pi * 3 + i * 5) % NB) / NB
+            u1 = u0 + nb / NB
+            quad([(a[0], a[1], lo), (b[0], b[1], lo), (b[0], b[1], hi), (a[0], a[1], hi)],
+                 [(u0, vw(lo)), (u1, vw(lo)), (u1, vw(hi)), (u0, vw(hi))])
+        ruv = lambda q: (q[0] / (bay * NB), V_ROOF + 0.004 * math.sin(q[1] * 0.1))
+        if p.get('roof') == 'pyramid' and p.get('roofH'):
+            cx = sum(q[0] for q in poly) / n
+            cy = sum(q[1] for q in poly) / n
+            apex = (cx, cy, hi + p['roofH'])
+            for i in range(n):
+                a, b = poly[i], poly[(i + 1) % n]
+                if p.get('roofFacade'):   # a glazed / clad pyramid: carry the wall texture up it
+                    ln = math.hypot(b[0] - a[0], b[1] - a[1])
+                    nb = max(1, round(ln / bay))
+                    quad([(a[0], a[1], hi), (b[0], b[1], hi), apex], [(0, vw(hi)), (nb / NB, vw(hi)), (nb / NB / 2, vw(min(apex[2], H)))])
+                else:
+                    quad([(a[0], a[1], hi), (b[0], b[1], hi), apex], [ruv(a), ruv(b), ruv(apex)])
+        else:
+            for tri in tessellate_polygon([[Vector((q[0], q[1], 0)) for q in poly]]):
+                t = [poly[k] for k in tri]
+                # tessellate_polygon's winding varies: make the cap face up
+                if (t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]) < 0:
+                    t = t[::-1]
+                quad([(q[0], q[1], hi) for q in t], [ruv(q) for q in t])
+    for e in extras:   # spires, masts, flagpoles: tapered prisms in the accent colour
+        if e['type'] != 'spire':
+            raise SystemExit(f"{name}: unknown extra {e['type']}")
+        sides = e.get('sides', 6)
+        r0, r1 = e.get('r', 1.0), e.get('rTop', e.get('r', 1.0) * 0.25)
+        ex, ey = e['x'], -e['z']
+        ring = lambda r, zz: [(ex + r * math.cos(2 * math.pi * k / sides), ey + r * math.sin(2 * math.pi * k / sides), zz) for k in range(sides)]
+        lo, hi = ring(r0, e['base']), ring(r1, e['top'])
+        v = V_ACCENT + 0.003 if not e.get('roofColour') else V_ROOF
+        for k in range(sides):
+            k2 = (k + 1) % sides
+            quad([lo[k], lo[k2], hi[k2], hi[k]], [(0.1, v), (0.2, v), (0.2, v + 0.002), (0.1, v + 0.002)])
+        quad(hi, [(0.1 + 0.01 * k, v) for k in range(sides)])
+    # Centre the plan bounding box on the origin; remember where that is in the layout frame
+    xs, ys = [v[0] for v in verts], [v[1] for v in verts]
+    ox, oy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    verts = [(v[0] - ox, v[1] - oy, v[2]) for v in verts]
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    uvl = mesh.uv_layers.new(name='UVMap')
+    for poly in mesh.polygons:
+        for li in poly.loop_indices:
+            uvl.data[li].uv = uvs[mesh.loops[li].vertex_index]
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    bc, nm = make_textures(spec, H, name)
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    mat.use_backface_culling = False
+    nt = mat.node_tree
+    bsdf = nt.nodes['Principled BSDF']
+    bsdf.inputs['Roughness'].default_value = spec['facade'].get('roughness', 0.45 if fac['style'] in ('curtain', 'grid') else 0.8)
+    bsdf.inputs['Metallic'].default_value = 0.0
+    t1 = nt.nodes.new('ShaderNodeTexImage')
+    t1.image = bc
+    nt.links.new(t1.outputs['Color'], bsdf.inputs['Base Color'])
+    t2 = nt.nodes.new('ShaderNodeTexImage')
+    t2.image = nm
+    nmap = nt.nodes.new('ShaderNodeNormalMap')
+    nt.links.new(t2.outputs['Color'], nmap.inputs['Color'])
+    nt.links.new(nmap.outputs['Normal'], bsdf.inputs['Normal'])
+    mesh.materials.append(mat)
+    bpy.context.view_layer.objects.active = obj
+    obj.select_set(True)
+    os.makedirs(OUT, exist_ok=True)
+    path = os.path.join(OUT, name + '.glb')
+    bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True, export_yup=True, export_apply=True,
+                              export_image_format='AUTO', export_animations=False, export_cameras=False, export_lights=False,
+                              export_tangents=False, export_vertex_color='NONE')
+    tris = sum(len(f) - 2 for f in faces)
+    info = {'id': name, 'file': name + '.glb', 'bboxM': [round(max(xs) - min(xs), 2), round(Hfull, 2), round(max(ys) - min(ys), 2)],
+            'roofM': round(H, 2), 'originOffsetM': [round(ox, 2), round(-oy, 2)], 'tris': tris,
+            'kb': round(os.path.getsize(path) / 1024)}
+    if PREVIEW:
+        render_preview(obj, name, Hfull, max(max(xs) - min(xs), max(ys) - min(ys)))
+    return info
+
+
+def render_preview(obj, name, H, W):
+    sc = bpy.context.scene
+    sc.render.engine = 'CYCLES'
+    sc.cycles.samples = 12
+    sc.cycles.use_denoising = False
+    sc.render.resolution_x, sc.render.resolution_y = 1280, 900
+    sc.view_settings.view_transform = 'Standard'
+    world = bpy.data.worlds.new('w')
+    world.use_nodes = True
+    world.node_tree.nodes['Background'].inputs[0].default_value = (0.55, 0.70, 0.95, 1)
+    world.node_tree.nodes['Background'].inputs[1].default_value = 0.9
+    sc.world = world
+    sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN'))
+    sun.data.energy = 3.5
+    sun.rotation_euler = (math.radians(55), 0, math.radians(-35))
+    sc.collection.objects.link(sun)
+    bpy.ops.mesh.primitive_plane_add(size=max(W, H) * 8)
+    g = bpy.context.object
+    gm = bpy.data.materials.new('g')
+    gm.diffuse_color = (0.32, 0.33, 0.34, 1)
+    g.data.materials.append(gm)
+    cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))
+    cam.data.lens = 45
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    os.makedirs(PREV, exist_ok=True)
+    dist = max(H * 1.45, W * 2.6)
+    # Two views side by side: from the south-west (street level-ish) and the north-east (higher)
+    for tag, az, el in (('sw', 215, 12), ('ne', 40, 28)):
+        a, e = math.radians(az), math.radians(el)
+        # az: compass bearing of the camera from the building (0 north, 90 east)
+        cam.location = (dist * math.sin(a) * math.cos(e), dist * math.cos(a) * math.cos(e), H * 0.45 + dist * math.sin(e))
+        d = Vector((0, 0, H * 0.48)) - cam.location
+        cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+        sc.render.resolution_x, sc.render.resolution_y = 640, 900
+        sc.render.filepath = os.path.join(PREV, f'{name}_{tag}.png')
+        bpy.ops.render.render(write_still=True)
+
+
+built = {}
+if os.path.exists(BUILT):
+    with open(BUILT) as f:
+        built = json.load(f)
+for i in ids:
+    with open(os.path.join(SPECS, i + '.json')) as f:
+        spec = json.load(f)
+    info = build(spec)
+    built[i] = info
+    print(f"BUILT {i}: {info['bboxM'][0]:.0f} x {info['bboxM'][2]:.0f} x {info['bboxM'][1]:.0f} m, {info['tris']} tris, {info['kb']} KB")
+with open(BUILT, 'w') as f:
+    json.dump(dict(sorted(built.items())), f, indent=1)
+    f.write('\n')

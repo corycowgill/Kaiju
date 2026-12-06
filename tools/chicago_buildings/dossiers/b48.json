@@ -1,0 +1,291 @@
+{
+ "building": "b48",
+ "name": "Block 37 Shops",
+ "osmRef": "way/124865494",
+ "layout": {
+  "xz": [
+   -132,
+   -174
+  ],
+  "heightM": 122.0,
+  "levels": 32,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -47.0,
+    59.5
+   ],
+   [
+    51.0,
+    58.0
+   ],
+   [
+    49.0,
+    -58.5
+   ],
+   [
+    -51.0,
+    -58.0
+   ],
+   [
+    -49.5,
+    -4.0
+   ],
+   [
+    -25.5,
+    -4.5
+   ],
+   [
+    -25.0,
+    19.0
+   ],
+   [
+    -49.5,
+    19.5
+   ],
+   [
+    -49.0,
+    54.0
+   ],
+   [
+    -47.0,
+    54.0
+   ]
+  ],
+  "areaM2": 11093
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Block 37 Shops",
+  "alt_name": "Block 37",
+  "addr:housenumber": "108",
+  "addr:street": "North State Street",
+  "building": "retail",
+  "wikidata": "Q4546763",
+  "wikipedia": "en:Block 37",
+  "chicago:building_id": "847027"
+ },
+ "parts": [
+  {
+   "osm": "way/686325218",
+   "poly": [
+    [
+     -50.11,
+     -33.68
+    ],
+    [
+     -50.85,
+     -57.79
+    ],
+    [
+     39.59,
+     -58.46
+    ],
+    [
+     39.91,
+     -36.13
+    ],
+    [
+     4.93,
+     -35.19
+    ],
+    [
+     5.05,
+     -30.57
+    ],
+    [
+     -17.24,
+     -29.96
+    ],
+    [
+     -17.43,
+     -34.24
+    ]
+   ],
+   "top": 122.0,
+   "min": 0.0,
+   "areaM2": 2204,
+   "name": "The Marquee at Block 37"
+  },
+  {
+   "osm": "way/686325215",
+   "poly": [
+    [
+     20.85,
+     21.78
+    ],
+    [
+     21.75,
+     58.96
+    ],
+    [
+     17.77,
+     58.99
+    ],
+    [
+     -46.9,
+     59.57
+    ],
+    [
+     -47.01,
+     54.0
+    ],
+    [
+     -48.82,
+     53.99
+    ],
+    [
+     -49.14,
+     29.63
+    ],
+    [
+     -49.3,
+     23.62
+    ],
+    [
+     -24.99,
+     22.98
+    ]
+   ],
+   "top": 61.2,
+   "min": 0.0,
+   "areaM2": 2561,
+   "name": "CBS 2 Broadcast Center"
+  },
+  {
+   "osm": "way/686325213",
+   "poly": [
+    [
+     39.59,
+     -58.46
+    ],
+    [
+     39.91,
+     -36.13
+    ],
+    [
+     4.93,
+     -35.19
+    ],
+    [
+     5.05,
+     -30.57
+    ],
+    [
+     -17.24,
+     -29.96
+    ],
+    [
+     -17.43,
+     -34.24
+    ],
+    [
+     -50.11,
+     -33.68
+    ],
+    [
+     -49.88,
+     -17.99
+    ],
+    [
+     -49.49,
+     -3.87
+    ],
+    [
+     -25.71,
+     -4.47
+    ],
+    [
+     -25.48,
+     1.99
+    ],
+    [
+     -25.54,
+     3.91
+    ],
+    [
+     -25.23,
+     17.19
+    ],
+    [
+     -25.14,
+     20.5
+    ],
+    [
+     -24.99,
+     22.98
+    ],
+    [
+     20.85,
+     21.78
+    ],
+    [
+     21.75,
+     58.96
+    ],
+    [
+     51.15,
+     58.23
+    ],
+    [
+     49.94,
+     1.58
+    ],
+    [
+     49.16,
+     -58.55
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 6248
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 122.0,
+ "wikidata": {
+  "id": "Q4546763",
+  "label": "108 North State Street",
+  "description": "development in Chicago",
+  "year": "2009",
+  "images": [
+   "Block 37 March 2008.jpg"
+  ],
+  "commonsCategory": "108 North State Street",
+  "enwiki": "Block 37"
+ },
+ "wikipedia": {
+  "title": "Block 37",
+  "infoboxImage": "Block 37_March_2008.jpg",
+  "infobox": {
+   "architect": "| number_of_stores ="
+  },
+  "lead": "108 North State Street, often referred to as Block 37, is a shopping mall and development situated in the Loop area of downtown Chicago, Illinois. This site is defined by the square block bordered by West Randolph Street, North State Street, West Washington Street, and North Dearborn Street, originally designated as one of the city's 58 blocks. While the above-ground redevelopment has been finished, construction on an underground station was halted, leaving it only partially completed.\n\nThe previous buildings on the block were demolished in 1989 for a hotly contested redevelopment plan under the then Chicago Mayor Richard M. Daley. The debates included the demolition of the Chicago Landmark McCarthy Building, which proceeded after the Illinois Supreme Court decided private preservation groups did not have standing to challenge the city's decision.\n\nAfter the site was cleared, the original redevelopment plan collapsed, along with several others that followed. The Mills Corporation began construction in 2005, but its previous financial struggles cast a shadow over the project. This troubled history, coupled with a shifting economic landscape, led to delays in 2006 as contractors hesitated, fearing they might not be compensated. By November 2009, the developer was declared in default, prompting CB Richard Ellis to step in as receiver. The project was then taken over by Joseph Freed and Associates LLC, but in 2011, Bank of America foreclosed on the property, ultimately selling it to CIM Group in 2012. The three new buildings were finally completed by 2016.",
+  "sections": {
+   "Buildings": "According to original plans, the complex was to be composed of three united structures: a 21-story residential condominium tower called 108 North State Condominium Tower at North State Street and West Randolph Street; a 20-story hotel tower called 108 North State Hotel Tower at West Randolph Street and North Dearborn Street; and a 17-story tower called CBS Broadcast Center at North State Street and West Washington Street (for WBBM-TV, CBS 2). At one point, there was talk that the hotel tower has been abandoned in favor of a second residential tower, though later plans indicated that the hotel tower was still anticipated. These structures rise above lower level retail space, with an eclectic mix of shopping, entertainment, and dining in its lower retail floors. In November 2008, the city proposed financing to enable Loews Hotels to build a 354-room hotel.\nArchitecturally, the main floor features transparent cornered project facades and clear glass street level views. The multiple structures feature approximately of retail, entertainment and dining space, and of office space. The 38-story Marquee at Block 37, also known as 25 West Randolph Street, was completed in 2016 with 690 residential units.",
+   "Apartment building": "In 2014, CIM began moving forward with adding a rental residential tower atop Block 37. In March 2014, rumors began that an apartment building exceeding 500 units was being planned. On September 11, CIM issued a press release that it had obtained permits for a 34-story, 690-unit apartment tower, which Crain's Chicago Business described as \"the biggest apartment tower the Loop has seen in decades\". The official commencement of the glass-walled project was on October 29 with expected completion by Summer 2016 to include amenities such as outdoor pool and spa, plus a rooftop spa and fitness center. At the time the retail spaces were only 52 percent occupied. The apartment building construction eliminated the plans to build a hotel atop the structure. The apartment building construction coincided with plans to bring an 11-screen AMC Theatres dine-in movie theater to the building. The 4th floor AMC theater opened its doors on December 17, 2015, as scheduled as the Loop's only major chain movie theatre. The theatre is Chicago's first Dine-In Theatre in which patrons order food by the touch of a button from their seats.\nOn June 1, 2016, the 38-story, 690-unit Marquee at Block 37 opened at 25 West Randolph St., marking the conclusion of construction at Block 37. CIM and its partner in the project, Canadian firm Morguard, attempted to put the building for sale in 2017 at $414&nbsp;million. After no one offered to buy 25 West Randolph St., the companies refinanced the building in late "
+  }
+ },
+ "city": {
+  "address": "1-45 W RANDOLPH ST",
+  "name": "BLOCK 37",
+  "stories": 0.0,
+  "yearBuilt": 2009.0
+ },
+ "photos": [
+  {
+   "file": "Block 37_March_2008.jpg",
+   "cache": "photos/b48_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Block_37_March_2008.jpg"
+  },
+  {
+   "file": "Block 37 March 2008.jpg",
+   "cache": "photos/b48_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Block_37_March_2008.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 122.0,
+  "parts": 122.0
+ }
+}

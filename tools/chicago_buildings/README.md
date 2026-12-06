@@ -1,0 +1,98 @@
+# Chicago realistic buildings
+
+Replaces the Chicago level's repeated generic kit blocks with models of the
+real buildings that stand on those lots, built from public data. One building
+at a time, in ranked order, with every decision recorded so any session can
+pick up where the last one stopped.
+
+## The loop
+
+| Step | Command | Writes |
+|---|---|---|
+| 1. Inventory | `python3 tools/chicago_buildings/queue.py` | `queue.json`: every kit-block building of 30 m or more, ranked by skyline weight, with a status |
+| 2. Research | `python3 tools/chicago_buildings/research.py --next 20` | `dossiers/<building>.json`, reference photos in `.cache/photos/` |
+| 3. Spec | `python3 tools/chicago_buildings/spec.py b36` | `specs/<hero id>.json`: massing + a first-guess facade |
+| 3b. Review | `python3 tools/chicago_buildings/sheet.py b36 b37 --previews` | a photo-versus-render contact sheet; correct the spec's `facade`, `parts`, `extras`, and write what you saw in `review` |
+| 4. Build | `blender -b -P tools/chicago_buildings/build.py -- <hero id> --preview` | `assets/buildings/chicago/<hero id>.glb`, `built.json`, preview renders |
+| 5. Place | `python3 tools/chicago_buildings/place.py` | `src/levels/chicago_heroes.js` (generated), queue status `placed` |
+| 6. Verify | `node tools/make_asset_manifest.mjs && node tools/smoke_test.mjs` | must pass; bump `?v` in `index.html` |
+
+Statuses in `queue.json`: `todo` -> `researched` -> `placed`, or `skipped`
+with a `notes` reason. Re-running `queue.py` keeps statuses and notes.
+
+## What the research gathers
+
+- **OpenStreetMap** (api.openstreetmap.org): the outline's tags (address, name,
+  height, levels, year, colour, material) and every `building:part` inside it.
+  The parts are the Simple 3D Buildings massing: a polygon with `height` and
+  `min_height` per section, so setbacks, stepped crowns and podiums come from
+  survey data, not guesswork.
+- **Wikidata** (via the OSM `wikidata` tag): height, floors, year, architect,
+  image file names, the Wikipedia title.
+- **Wikipedia**: the lead and the architecture / design paragraphs.
+- **City of Chicago building footprints** (data.cityofchicago.org, dataset
+  syp8-uezg, via `chicago:building_id`): address range, stories, year built.
+- **Wikimedia Commons**: one or two reference photos, cached locally only.
+  The photo's Commons page goes in the spec's `sources`; photos are never
+  committed or used as textures.
+
+`heights` in the dossier compares the layout, OSM tag, OSM parts and Wikidata.
+Where they disagree the spec takes the parts, then Wikidata, then OSM, then the
+layout (NEMA: the layout said 292 m, the record says 273-277 m).
+
+## The spec
+
+```json
+{
+  "id": "civic_opera_house", "building": "b38", "replaces": ["b38"],
+  "facade": { "style": "punched", "wall": "#cdc3ac", "glass": "#2b3138", "floorM": 3.7, "bayM": 2.6,
+              "zones": [{ "from": 0, "to": 13, "style": "lobby" }] },
+  "parts":  [{ "poly": [[x, z], ...], "min": 0, "top": 162.0 }],
+  "extras": [{ "type": "spire", "x": 0, "z": 0, "base": 162, "top": 190, "r": 1.2 }],
+  "sources": ["OpenStreetMap way/...", "Wikidata Q...", "Photo: https://commons.wikimedia.org/wiki/File:..."],
+  "review": "what the photo shows and what was changed"
+}
+```
+
+- `parts`: prisms in building-local metres (+X east, +Z south, origin at the
+  layout building's centre). `roof: "pyramid"` with `roofH` for pointed tops.
+- `facade.style`: `curtain` (glass wall), `grid` (frame and glass), `ribbon`
+  (strip windows between solid bands), `piers` (vertical piers, dark
+  spandrels), `punched` (masonry with single windows); zone-only styles
+  `lobby`, `louver`, `garage`, `solid`. `zones` override any facade key
+  between two heights (lobby, mechanical floors, a podium, the crown).
+- `phone: true` also places the hero on phones (run `make_mobile_assets` then).
+  Default is desktop only: each hero is one draw call and the phone budget
+  (450 draws, smoke test) has about 25 to spare.
+- `hold: "reason"` keeps a built spec out of the level.
+
+## The model
+
+World axes, real metres, origin on the ground at the centre of the plan
+bounding box, so the level places it at exact scale with no rotation or
+fitting. One mesh, one material (base colour + normal, the existing hero
+variant: no new shader program), typically under 200 triangles and 200-300 KB.
+The texture is a 256 px wide column: U repeats along the walls in whole window
+bays, V is the building's real height, so each floor is drawn once at its true
+elevation.
+
+## Choosing what to do next
+
+Take the queue from the top. A building is a good candidate for this path when
+its dossier has `partsCoverage` of 0.6 or more. Otherwise:
+
+- **No OSM parts, simple tower**: the spec starts as one prism of the layout
+  footprint. Add setbacks to `parts` by hand from the photo and the Wikipedia
+  description before building.
+- **Ornate or sculptural low-rise** (churches, theatres, terracotta fronts):
+  the column texture cannot carry it. Use the generative path the earlier
+  Tier A heroes used (image-to-3D from the reference photo, then fit to the
+  footprint) and register the result in `CHICAGO_LANDMARK_GLBS` in
+  `src/levels/chicago.js` by hand.
+- **One name, several footprints** (Presidential Towers, AT&T): one spec per
+  footprint, or one spec whose `replaces` lists them all.
+
+## Budgets to watch (smoke test output)
+
+Desktop: 815 draws (695 used after batch 1), about 0.25 MB download per hero.
+Phones: 450 draws; heroes stay off phones unless `phone: true`.

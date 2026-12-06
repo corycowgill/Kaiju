@@ -1,0 +1,340 @@
+{
+ "building": "b38",
+ "name": "Civic Opera House",
+ "osmRef": "way/124865443",
+ "layout": {
+  "xz": [
+   -277.7,
+   -145.1
+  ],
+  "heightM": 171.0,
+  "levels": 45,
+  "heightSource": "default",
+  "footprint": [
+   [
+    25.0,
+    -59.5
+   ],
+   [
+    -21.0,
+    -59.0
+   ],
+   [
+    -29.5,
+    6.0
+   ],
+   [
+    -31.0,
+    60.0
+   ],
+   [
+    27.0,
+    59.0
+   ],
+   [
+    27.0,
+    55.5
+   ],
+   [
+    33.0,
+    55.5
+   ],
+   [
+    30.5,
+    -57.5
+   ],
+   [
+    25.5,
+    -57.0
+   ]
+  ],
+  "areaM2": 7003
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Civic Opera House",
+  "addr:housenumber": "20",
+  "addr:street": "North Wacker Drive",
+  "building": "commercial",
+  "architect": "Graham, Anderson, Probst & White",
+  "wikidata": "Q1833594",
+  "wikipedia": "en:Civic Opera House (Chicago)",
+  "chicago:building_id": "355637",
+  "website": "https://www.lyricopera.org/",
+  "amenity": "theatre"
+ },
+ "parts": [
+  {
+   "osm": "way/686203621",
+   "poly": [
+    [
+     6.05,
+     -28.32
+    ],
+    [
+     6.43,
+     -9.04
+    ],
+    [
+     3.75,
+     -8.99
+    ],
+    [
+     4.13,
+     10.35
+    ],
+    [
+     6.2,
+     10.31
+    ],
+    [
+     6.55,
+     28.01
+    ],
+    [
+     26.54,
+     27.62
+    ],
+    [
+     26.03,
+     1.36
+    ],
+    [
+     25.45,
+     -28.68
+    ]
+   ],
+   "top": 162.0,
+   "min": 0.0,
+   "areaM2": 1155,
+   "roof_shape": "hipped",
+   "material": "limestone",
+   "roof_material": "tile"
+  },
+  {
+   "osm": "way/590536156",
+   "poly": [
+    [
+     25.45,
+     -28.68
+    ],
+    [
+     25.3,
+     -57.2
+    ],
+    [
+     25.11,
+     -59.71
+    ],
+    [
+     -2.51,
+     -59.61
+    ],
+    [
+     -19.33,
+     -58.93
+    ],
+    [
+     -20.93,
+     -58.88
+    ],
+    [
+     -23.73,
+     -39.05
+    ],
+    [
+     5.71,
+     -39.72
+    ],
+    [
+     6.05,
+     -28.32
+    ]
+   ],
+   "top": 79.2,
+   "min": 0.0,
+   "areaM2": 1170,
+   "roof_shape": "flat",
+   "material": "limestone",
+   "roof_material": "asphalt"
+  },
+  {
+   "osm": "way/686203620",
+   "poly": [
+    [
+     26.54,
+     27.62
+    ],
+    [
+     6.55,
+     28.01
+    ],
+    [
+     6.84,
+     39.6
+    ],
+    [
+     -30.34,
+     40.14
+    ],
+    [
+     -30.92,
+     59.94
+    ],
+    [
+     27.22,
+     58.92
+    ],
+    [
+     27.06,
+     55.64
+    ]
+   ],
+   "top": 79.2,
+   "min": 0.0,
+   "areaM2": 1367,
+   "roof_shape": "flat",
+   "material": "limestone",
+   "roof_material": "asphalt"
+  },
+  {
+   "osm": "way/686203619",
+   "poly": [
+    [
+     6.84,
+     39.6
+    ],
+    [
+     -30.34,
+     40.14
+    ],
+    [
+     -29.32,
+     5.9
+    ],
+    [
+     -23.73,
+     -39.05
+    ],
+    [
+     5.71,
+     -39.72
+    ],
+    [
+     6.05,
+     -28.32
+    ],
+    [
+     6.43,
+     -9.04
+    ],
+    [
+     3.75,
+     -8.99
+    ],
+    [
+     4.13,
+     10.35
+    ],
+    [
+     6.2,
+     10.31
+    ],
+    [
+     6.55,
+     28.01
+    ]
+   ],
+   "top": 50.4,
+   "min": 0.0,
+   "areaM2": 2667,
+   "roof_shape": "flat",
+   "material": "limestone",
+   "roof_material": "asphalt"
+  },
+  {
+   "osm": "way/686203622",
+   "poly": [
+    [
+     27.06,
+     55.64
+    ],
+    [
+     30.34,
+     55.57
+    ],
+    [
+     32.94,
+     55.5
+    ],
+    [
+     30.46,
+     -57.26
+    ],
+    [
+     28.48,
+     -57.24
+    ],
+    [
+     25.3,
+     -57.2
+    ],
+    [
+     25.45,
+     -28.68
+    ],
+    [
+     26.03,
+     1.36
+    ],
+    [
+     26.54,
+     27.62
+    ]
+   ],
+   "top": null,
+   "min": 3.6,
+   "areaM2": 639,
+   "roof_shape": "flat",
+   "material": "limestone"
+  }
+ ],
+ "partsCoverage": 0.91,
+ "partsTopM": 162.0,
+ "wikidata": {
+  "id": "Q1833594",
+  "label": "Civic Opera House",
+  "description": "opera house in Chicago, Illinois, United States",
+  "year": "1929",
+  "style": [
+   "Art Deco"
+  ],
+  "images": [
+   "Civic Opera House 060528.jpg"
+  ],
+  "commonsCategory": "Civic Opera House (Chicago)",
+  "enwiki": "Civic Opera House"
+ },
+ "wikipedia": {
+  "title": "Civic Opera House",
+  "infoboxImage": "Lyric Opera of Chicago interior.jpg",
+  "lead": "The Civic Opera House, also often referred to as the Lyric Opera House, is an opera house located at 20 North Wacker Drive in Chicago. The Civic's main performance space, named for Ardis Krainik, seats 3,276, making it the second-largest opera auditorium in North America, after the Metropolitan Opera House. Built for the Chicago Civic Opera, it has been home to the Lyric Opera of Chicago since 1954 and the Joffrey Ballet since 2021. It is part of a complex with a 45-story office tower and two 22-story wings, known as the Civic Opera Building that opened November 4, 1929 and features Art Deco details.\n\n]]"
+ },
+ "city": {
+  "address": "20-20 N WACKER DR",
+  "name": "CIVIC OPERA BUILDING / LYRIC OPERA",
+  "stories": 45.0,
+  "yearBuilt": 1929.0
+ },
+ "photos": [
+  {
+   "file": "Lyric Opera of Chicago interior.jpg",
+   "cache": "photos/b38_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lyric_Opera_of_Chicago_interior.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 171.0,
+  "parts": 162.0
+ }
+}

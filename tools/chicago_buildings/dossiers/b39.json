@@ -1,0 +1,380 @@
+{
+ "building": "b39",
+ "name": "110 North Wacker",
+ "osmRef": "way/137127809",
+ "layout": {
+  "xz": [
+   -277.3,
+   -171.5
+  ],
+  "heightM": 249.0,
+  "levels": 57,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -18.5,
+    48.5
+   ],
+   [
+    21.0,
+    48.0
+   ],
+   [
+    20.5,
+    -48.0
+   ],
+   [
+    -2.0,
+    -42.0
+   ],
+   [
+    -2.5,
+    -35.0
+   ],
+   [
+    -9.5,
+    -35.0
+   ],
+   [
+    -20.0,
+    34.5
+   ]
+  ],
+  "areaM2": 3248
+ },
+ "podiums": [],
+ "osm": {
+  "name": "110 North Wacker",
+  "alt_name": "Bank of America Tower",
+  "addr:housenumber": "110",
+  "addr:street": "North Wacker Drive",
+  "building": "office",
+  "height": "249",
+  "building:levels": "57",
+  "wikidata": "Q85341956",
+  "wikipedia": "en:110 North Wacker",
+  "chicago:building_id": "354568"
+ },
+ "parts": [
+  {
+   "osm": "way/1580785438",
+   "poly": [
+    [
+     4.2,
+     3.37
+    ],
+    [
+     4.34,
+     15.92
+    ],
+    [
+     -3.98,
+     16.02
+    ],
+    [
+     -4.01,
+     13.5
+    ],
+    [
+     -4.13,
+     3.47
+    ]
+   ],
+   "top": 249.0,
+   "min": 0.0,
+   "areaM2": 104
+  },
+  {
+   "osm": "way/1580785439",
+   "poly": [
+    [
+     -4.01,
+     13.5
+    ],
+    [
+     -6.14,
+     13.53
+    ],
+    [
+     -6.01,
+     21.99
+    ],
+    [
+     -3.83,
+     21.96
+    ],
+    [
+     -3.78,
+     25.13
+    ],
+    [
+     4.46,
+     25.01
+    ],
+    [
+     4.34,
+     15.92
+    ],
+    [
+     -3.98,
+     16.02
+    ]
+   ],
+   "top": 245.0,
+   "min": 0.0,
+   "areaM2": 93
+  },
+  {
+   "osm": "way/1176285166",
+   "poly": [
+    [
+     -11.21,
+     -25.89
+    ],
+    [
+     19.22,
+     -26.46
+    ],
+    [
+     19.47,
+     -21.95
+    ],
+    [
+     20.89,
+     -22.04
+    ],
+    [
+     21.7,
+     19.34
+    ],
+    [
+     22.04,
+     43.23
+    ],
+    [
+     20.75,
+     43.42
+    ],
+    [
+     20.86,
+     48.1
+    ],
+    [
+     -9.92,
+     48.3
+    ],
+    [
+     -12.66,
+     48.31
+    ],
+    [
+     -18.35,
+     48.34
+    ],
+    [
+     -18.45,
+     44.08
+    ],
+    [
+     -19.92,
+     43.91
+    ],
+    [
+     -19.99,
+     34.49
+    ],
+    [
+     -18.67,
+     34.39
+    ],
+    [
+     -18.81,
+     25.0
+    ],
+    [
+     -17.37,
+     24.9
+    ],
+    [
+     -17.6,
+     15.88
+    ],
+    [
+     -16.14,
+     15.9
+    ],
+    [
+     -16.38,
+     6.9
+    ],
+    [
+     -14.9,
+     6.9
+    ],
+    [
+     -15.14,
+     -2.27
+    ],
+    [
+     -13.63,
+     -2.33
+    ],
+    [
+     -13.92,
+     -11.38
+    ],
+    [
+     -12.39,
+     -11.47
+    ],
+    [
+     -12.59,
+     -21.21
+    ],
+    [
+     -11.05,
+     -21.29
+    ]
+   ],
+   "top": 240.0,
+   "min": 0.0,
+   "areaM2": 2780,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1176285165",
+   "poly": [
+    [
+     -11.21,
+     -25.89
+    ],
+    [
+     19.22,
+     -26.46
+    ],
+    [
+     19.47,
+     -21.95
+    ],
+    [
+     20.89,
+     -22.04
+    ],
+    [
+     20.67,
+     -31.24
+    ],
+    [
+     19.39,
+     -31.15
+    ],
+    [
+     19.13,
+     -35.75
+    ],
+    [
+     -2.27,
+     -35.15
+    ],
+    [
+     -8.25,
+     -35.09
+    ],
+    [
+     -9.66,
+     -35.06
+    ],
+    [
+     -9.8,
+     -30.41
+    ],
+    [
+     -11.36,
+     -30.33
+    ]
+   ],
+   "top": 108.0,
+   "min": 0.0,
+   "areaM2": 287,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1176285164",
+   "poly": [
+    [
+     -2.27,
+     -35.15
+    ],
+    [
+     19.13,
+     -35.75
+    ],
+    [
+     19.39,
+     -31.15
+    ],
+    [
+     20.67,
+     -31.24
+    ],
+    [
+     20.27,
+     -48.13
+    ],
+    [
+     -2.16,
+     -42.2
+    ]
+   ],
+   "top": 21.0,
+   "min": 0.0,
+   "areaM2": 226,
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 1.07,
+ "partsTopM": 249.0,
+ "wikidata": {
+  "id": "Q85341956",
+  "label": "110 North Wacker",
+  "description": "skyscraper in Chicago",
+  "images": [
+   "110 N Wacker.jpg"
+  ],
+  "commonsCategory": "110 North Wacker",
+  "enwiki": "110 North Wacker"
+ },
+ "wikipedia": {
+  "title": "110 North Wacker",
+  "infoboxImage": "110 N Wacker.jpg",
+  "infobox": {
+   "architect": "Goettsch Partners",
+   "architecture_firm": "| developer = Howard Hughes Corporation",
+   "architectural_style": "| classification =",
+   "floor_count": "57",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "2020",
+   "material": "| size ="
+  },
+  "lead": "110 North Wacker, also known as the Bank of America Tower, is a 57-floor skyscraper in Chicago located at 110 North Wacker Drive. It was developed by the Howard Hughes Corporation and Riverside Investment & Development. It was designed by Goettsch Partners with construction by Clark Construction. Structural engineering was by Thornton Tomasetti. A topping-out ceremony was held in September 2019 and the building officially opened in on October 14, 2020.\n\nWith a height of and containing 57 stories, it is the tallest all-commercial building in Chicago since Two Prudential Plaza in 1990. Bank of America has committed to leasing of office space in the building. Perkins Coie has also signed a lease to the building."
+ },
+ "city": {
+  "address": "100-110 N WACKER DR",
+  "name": "GENERAL GROWTH",
+  "stories": 4.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [
+  {
+   "file": "110 N Wacker.jpg",
+   "cache": "photos/b39_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:110_N_Wacker.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 249.0,
+  "osm": 249.0,
+  "parts": 249.0
+ }
+}

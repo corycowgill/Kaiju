@@ -1,0 +1,110 @@
+{
+ "building": "b49",
+ "name": "One Bennett Park",
+ "osmRef": "way/509906353",
+ "layout": {
+  "xz": [
+   83.3,
+   -342.5
+  ],
+  "heightM": 257.0,
+  "levels": 69,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -33.0,
+    -30.0
+   ],
+   [
+    -33.0,
+    -8.0
+   ],
+   [
+    6.5,
+    -8.0
+   ],
+   [
+    7.0,
+    30.5
+   ],
+   [
+    33.5,
+    30.0
+   ],
+   [
+    32.0,
+    -31.0
+   ]
+  ],
+  "areaM2": 2474
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One Bennett Park",
+  "addr:housenumber": "451",
+  "addr:street": "East Grand Avenue",
+  "building": "apartments",
+  "height": "257",
+  "building:levels": "69",
+  "wikipedia": "en:One Bennett Park"
+ },
+ "parts": [
+  {
+   "osm": "way/846471649",
+   "poly": [
+    [
+     -19.48,
+     -30.29
+    ],
+    [
+     -19.48,
+     -8.13
+    ],
+    [
+     3.86,
+     -8.11
+    ],
+    [
+     6.44,
+     -8.11
+    ],
+    [
+     32.62,
+     -8.82
+    ],
+    [
+     32.21,
+     -31.24
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 1166
+  }
+ ],
+ "partsCoverage": 0.47,
+ "partsTopM": null,
+ "wikipedia": {
+  "title": "One Bennett Park",
+  "infoboxImage": "One bennett park for cropping.jpg",
+  "infobox": {
+   "architect": "Robert A.M. Stern Architects",
+   "floor_count": "69"
+  },
+  "lead": "One Bennett Park is a skyscraper at 451 East Grand Avenue, in the Streeterville neighborhood of Chicago. The project was first announced as the building at 451 E. Grand Ave. in July 2014, approved in December 2014, and named One Bennett Park in October 2015. Both the building and the adjacent park are named for Edward H. Bennett, the Chicago architect and urban planner who coauthored the 1909 Plan of Chicago. The building topped-out in late 2018, and later opened in the spring of 2019. It is among Chicago's tallest skyscrapers.",
+  "sections": {
+   "Design": ", 2022]]\nThe building was designed by Robert A.M. Stern Architects who have designed similar buildings, such as 15 Central Park West, 30 Park Place, and 220 Central Park South. It will reach 843 feet at its architectural height and total 69 stories, making it the 12th tallest building in Chicago. The tower will also be overseen by GREC Architects as the Architect of Record. Consultants include Thornton Tomasetti as the structural engineer and WMA Consulting Engineers LLC as the MEP/FP Engineer and the sustainability consultant.\nThe building has been favorably compared to buildings in New York City. It will be his second project in Chicago; previously, he created the plans for the JCDecaux bus shelters. 451 E. Grand Avenue will be built with a limestone base, while the rest of the building will be precast concrete, similar to many of Stern's buildings elsewhere. However, the concrete will be colored and textured to resemble other buildings in the Streeterville area and adhere to the neo-deco and neo-Gothic styles prevalent in Chicago. The interiors, including much of the lobby and common spaces, will be designed by Robert A.M. Stern Interiors.\nThe top two floors will be dedicated to a mechanical penthouse designed to mirror lantern towers and other unique cornices of Chicago skyscrapers. The 68th floor will also house a tuned mass damper. Due to the tower's narrow profile, the mass damper is intended to decrease the lateral sway from wind at high altitudes and remove any motio"
+  }
+ },
+ "photos": [
+  {
+   "file": "One bennett park for cropping.jpg",
+   "cache": "photos/b49_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:One_bennett_park_for_cropping.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 257.0,
+  "osm": 257.0
+ }
+}

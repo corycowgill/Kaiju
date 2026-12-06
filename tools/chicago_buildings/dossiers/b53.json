@@ -1,0 +1,296 @@
+{
+ "building": "b53",
+ "name": "1000M",
+ "osmRef": "way/1013794039",
+ "layout": {
+  "xz": [
+   -67.7,
+   134.7
+  ],
+  "heightM": 240.0,
+  "levels": 74,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -37.0,
+    -17.5
+   ],
+   [
+    -35.5,
+    17.0
+   ],
+   [
+    9.0,
+    16.0
+   ],
+   [
+    9.0,
+    21.0
+   ],
+   [
+    36.5,
+    20.5
+   ],
+   [
+    36.0,
+    -19.0
+   ],
+   [
+    33.0,
+    -19.0
+   ],
+   [
+    31.5,
+    -22.0
+   ],
+   [
+    15.0,
+    -19.0
+   ]
+  ],
+  "areaM2": 2679
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1000M",
+  "addr:housenumber": "1000",
+  "addr:street": "South Michigan Avenue",
+  "building": "apartments",
+  "height": "240",
+  "building:levels": "74",
+  "start_date": "2024",
+  "architect": "Jahn/",
+  "wikidata": "Q21609042",
+  "wikipedia": "en:1000M"
+ },
+ "parts": [
+  {
+   "osm": "way/1433561729",
+   "poly": [
+    [
+     8.81,
+     16.23
+    ],
+    [
+     36.7,
+     15.85
+    ],
+    [
+     36.66,
+     13.29
+    ],
+    [
+     36.43,
+     -1.65
+    ],
+    [
+     36.16,
+     -19.22
+    ],
+    [
+     32.97,
+     -19.2
+    ],
+    [
+     31.52,
+     -22.17
+    ],
+    [
+     15.18,
+     -18.97
+    ],
+    [
+     11.7,
+     -18.87
+    ],
+    [
+     9.47,
+     -16.36
+    ],
+    [
+     8.23,
+     -13.73
+    ],
+    [
+     7.42,
+     -9.53
+    ],
+    [
+     6.73,
+     -5.45
+    ],
+    [
+     6.61,
+     -1.87
+    ],
+    [
+     6.61,
+     3.22
+    ],
+    [
+     7.16,
+     7.68
+    ],
+    [
+     8.02,
+     12.52
+    ]
+   ],
+   "top": 240.0,
+   "min": 0.0,
+   "areaM2": 1037,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1433561728",
+   "poly": [
+    [
+     -36.39,
+     -4.52
+    ],
+    [
+     -36.76,
+     -17.45
+    ],
+    [
+     11.7,
+     -18.87
+    ],
+    [
+     9.47,
+     -16.36
+    ],
+    [
+     8.23,
+     -13.73
+    ],
+    [
+     7.42,
+     -9.53
+    ],
+    [
+     6.73,
+     -5.45
+    ]
+   ],
+   "top": 36.0,
+   "min": 0.0,
+   "areaM2": 588,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1433561727",
+   "poly": [
+    [
+     -36.39,
+     -4.52
+    ],
+    [
+     6.73,
+     -5.45
+    ],
+    [
+     6.61,
+     -1.87
+    ],
+    [
+     6.61,
+     3.22
+    ],
+    [
+     7.16,
+     7.68
+    ],
+    [
+     8.02,
+     12.52
+    ],
+    [
+     8.81,
+     16.23
+    ],
+    [
+     -1.95,
+     16.43
+    ],
+    [
+     -35.42,
+     17.19
+    ]
+   ],
+   "top": 28.8,
+   "min": 0.0,
+   "areaM2": 936
+  },
+  {
+   "osm": "way/1433561730",
+   "poly": [
+    [
+     8.81,
+     16.23
+    ],
+    [
+     8.97,
+     21.07
+    ],
+    [
+     36.74,
+     20.64
+    ],
+    [
+     36.7,
+     15.85
+    ]
+   ],
+   "top": 240.0,
+   "min": 43.2,
+   "areaM2": 134,
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.96,
+ "partsTopM": 240.0,
+ "wikidata": {
+  "id": "Q21609042",
+  "label": "1000 South Michigan",
+  "description": "skyscraper under construction in downtown Chicago",
+  "floors": [
+   74
+  ],
+  "architect": [
+   "Helmut Jahn"
+  ],
+  "images": [
+   "20231024 1000M from Roosevelt near Columbus 02~2.jpg"
+  ],
+  "commonsCategory": "1000M",
+  "enwiki": "1000M"
+ },
+ "wikipedia": {
+  "title": "1000M",
+  "infoboxImage": "Chicago Near South Side and South Loop (cropped).jpg",
+  "infobox": {
+   "architect": "Helmut Jahn",
+   "floor_count": "74",
+   "antenna_spire": "| roof ="
+  },
+  "lead": "1000M is an apartment complex in the Historic Michigan Boulevard District portion of Michigan Avenue in the Chicago Loop. Designed by Helmut Jahn and Kara Mann, the building is a 73-story, tall tower located at 1000 South Michigan Avenue.\n\nConstruction on 1000M began in December 2019 but was halted for a time due to the COVID-19 pandemic. It ultimately opened in June 2024. The building was the final project designed by Jahn.",
+  "sections": {
+   "Architecture": "Helmut Jahn was the lead architect on the project. The tower is largely composed of glass with aluminum horizontal spandrels flanking each floor. The tower is capped with a 2-story east facing amenity space including a protected terrace with views toward Lake Michigan.",
+   "Interior design": "Kara Mann, of Kara Mann Design, designed the interiors of the building, including the outdoor and amenity spaces to have \"a purity and lightness.\"",
+   "Previous building designs": "Plans for the building were released in August 2015. Although the historic district zoning has height restrictions of 425 feet (129.5m), on September 23, 2015, the City Clerk of Chicago's website posted that the building was planned to have a rooftop terrace reaching . Blair Kamin of the Chicago Tribune later wrote that plans called for a tower. Eventually, the building was redesigned to stand . The plan was approved on April 22, 2016. Instead of the more common setback architectural design, the original building would have had overhangs on its south face with successively larger rising cubes that Blair Kamin referred to as presenting a \"striking, if somewhat precarious, effect\".\nThe early designs for the building included an 85th-floor roof deck for condo residents. The property, which overlooks Grant Park, had been owned by Warren Barr who had plans for a 40-story condominium tower until he lost ownership through foreclosure to First American Bank in a July 2010 proceeding that saw the property sell for $11.3 million. If completed, the building will surpass the Metropolitan Tower at 310 South Michigan as the Historic Michigan Boulevard District's tallest structure. Even after redesigns reducing the building's height, it remained the tallest building along Michigan Avenue across from Grant Park."
+  }
+ },
+ "photos": [
+  {
+   "file": "20231024 1000M from Roosevelt near Columbus 02~2.jpg",
+   "cache": "photos/b53_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20231024_1000M_from_Roosevelt_near_Columbus_02~2.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 240.0,
+  "osm": 240.0,
+  "parts": 240.0
+ }
+}

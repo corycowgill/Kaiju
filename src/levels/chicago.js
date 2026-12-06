@@ -9,6 +9,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { isMobile, Q_HIGH } from '../quality.js';
 import { buildHarbor, splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, swellGrid, waterFX } from './chicago_water.js';
+import { CHICAGO_HEROES } from './chicago_heroes.js';
 import { loadFest, festBuildingGLBs, festClearFence, festCutRoads, festInside, festNoTree, buildFest } from './chicago_fest.js';
 
 const LAYOUT_URL = './assets/levels/chicago_layout.json';
@@ -184,6 +185,12 @@ const CHICAGO_LANDMARK_GLBS = [
   { id: 'st_peters_in_the_loop', file: 'st_peters_in_the_loop.glb', trueHeightM: 26.6, face: 'south', ready: true },
   { id: 'chicago_club', file: 'chicago_club.glb', trueHeightM: 32, face: 'north', ready: true },
 ];
+// Real buildings from public data (tools/chicago_buildings: OSM 3D massing +
+// a facade reviewed against photos), generated list. World axes at exact
+// scale, one draw each, tiny meshes (no LOD1 twin). Phones keep the kit block
+// for desktopOnly ones (draw budget).
+const _HEROES = CHICAGO_HEROES.filter((h) => !(isMobile && h.desktopOnly));
+for (const h of _HEROES) CHICAGO_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true });
 // Generic downtown blocks, picked by height bucket like Tokyo's pools.
 // share: fraction of that bucket's blocks that use it (the rest stay boxes),
 // so one model doesn't repeat on every block.
@@ -444,6 +451,12 @@ const KIT_IDS = new Set(['bascule_bridge', 'l_track_segment', 'l_track_curve', '
  *  buildings, spawn.player) and the older dev placeholder. */
 function _normalizeLayout(L) {
   const out = {};
+  if (_HEROES.length && L.buildings && L.landmarks) {
+    // Each hero stands in for its kit blocks, as one more landmark
+    const gone = new Set(_HEROES.flatMap((h) => h.replaces));
+    L = { ...L, buildings: L.buildings.filter((o) => !gone.has(o.id)),
+      landmarks: [...L.landmarks, ...(_HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building' })))] };
+  }
   // Real-scale map (0.2 u/m): street furniture and sidewalks shrink to match
   out.scale = L.meta?.scale || L.unitsPerMeter || 0;
   out.real = out.scale > 0 && out.scale < 0.5 && !L.devPlaceholder;

@@ -1,0 +1,549 @@
+{
+ "building": "b52",
+ "name": "Legacy at Millennium Park",
+ "osmRef": "way/147478372",
+ "layout": {
+  "xz": [
+   -81.5,
+   -117.8
+  ],
+  "heightM": 249.5,
+  "levels": 66,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -27.0,
+    -24.0
+   ],
+   [
+    -26.5,
+    24.5
+   ],
+   [
+    25.5,
+    24.0
+   ],
+   [
+    27.0,
+    4.0
+   ],
+   [
+    25.5,
+    4.0
+   ],
+   [
+    25.0,
+    -25.0
+   ]
+  ],
+  "areaM2": 2555
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Legacy at Millennium Park",
+  "addr:housenumber": "21-39",
+  "addr:street": "South Wabash Avenue",
+  "building": "apartments",
+  "wikidata": "Q1812350",
+  "wikipedia": "en:Legacy at Millennium Park"
+ },
+ "parts": [
+  {
+   "osm": "way/147478375",
+   "poly": [
+    [
+     27.18,
+     4.24
+    ],
+    [
+     27.27,
+     9.17
+    ],
+    [
+     23.73,
+     9.9
+    ],
+    [
+     -3.18,
+     15.49
+    ],
+    [
+     -10.64,
+     17.03
+    ],
+    [
+     -11.45,
+     11.56
+    ],
+    [
+     -11.78,
+     6.92
+    ],
+    [
+     -11.85,
+     2.62
+    ],
+    [
+     -11.7,
+     -3.36
+    ]
+   ],
+   "top": 249.56,
+   "min": 0.0,
+   "areaM2": 494,
+   "colour": "#536992",
+   "material": "glass"
+  },
+  {
+   "osm": "way/1179837736",
+   "poly": [
+    [
+     -11.78,
+     6.92
+    ],
+    [
+     -14.57,
+     7.06
+    ],
+    [
+     -14.61,
+     -0.44
+    ],
+    [
+     -14.44,
+     -5.09
+    ],
+    [
+     -13.82,
+     -10.79
+    ],
+    [
+     -12.56,
+     -16.47
+    ],
+    [
+     25.14,
+     -7.66
+    ],
+    [
+     25.3,
+     0.83
+    ],
+    [
+     23.17,
+     0.9
+    ],
+    [
+     23.17,
+     3.19
+    ],
+    [
+     22.41,
+     3.05
+    ],
+    [
+     -11.7,
+     -3.36
+    ],
+    [
+     -11.85,
+     2.62
+    ]
+   ],
+   "top": 242.0,
+   "min": 0.0,
+   "areaM2": 496,
+   "colour": "#536992",
+   "material": "glass"
+  },
+  {
+   "osm": "way/1179837738",
+   "poly": [
+    [
+     -14.44,
+     -5.09
+    ],
+    [
+     -16.01,
+     -5.18
+    ],
+    [
+     -16.3,
+     0.2
+    ],
+    [
+     -16.21,
+     4.97
+    ],
+    [
+     -15.97,
+     10.17
+    ],
+    [
+     -15.23,
+     15.13
+    ],
+    [
+     -14.11,
+     19.84
+    ],
+    [
+     -10.27,
+     19.69
+    ],
+    [
+     -3.19,
+     19.39
+    ],
+    [
+     -3.18,
+     15.49
+    ],
+    [
+     -10.64,
+     17.03
+    ],
+    [
+     -11.45,
+     11.56
+    ],
+    [
+     -11.78,
+     6.92
+    ],
+    [
+     -14.57,
+     7.06
+    ],
+    [
+     -14.61,
+     -0.44
+    ]
+   ],
+   "top": 194.4,
+   "min": 0.0,
+   "areaM2": 98,
+   "colour": "#536992",
+   "material": "glass"
+  },
+  {
+   "osm": "way/1179837739",
+   "poly": [
+    [
+     -15.97,
+     10.17
+    ],
+    [
+     -17.9,
+     10.13
+    ],
+    [
+     -17.99,
+     7.27
+    ],
+    [
+     -17.81,
+     0.2
+    ],
+    [
+     -17.75,
+     -2.55
+    ],
+    [
+     -16.75,
+     -11.35
+    ],
+    [
+     -15.0,
+     -20.33
+    ],
+    [
+     -10.05,
+     -20.42
+    ],
+    [
+     -3.95,
+     -20.52
+    ],
+    [
+     -3.96,
+     -15.1
+    ],
+    [
+     -12.56,
+     -16.47
+    ],
+    [
+     -13.82,
+     -10.79
+    ],
+    [
+     -14.44,
+     -5.09
+    ],
+    [
+     -16.01,
+     -5.18
+    ],
+    [
+     -16.3,
+     0.2
+    ],
+    [
+     -16.21,
+     4.97
+    ]
+   ],
+   "top": 133.0,
+   "min": 0.0,
+   "areaM2": 111,
+   "colour": "#536992",
+   "material": "glass"
+  },
+  {
+   "osm": "way/1178245971",
+   "poly": [
+    [
+     -10.27,
+     19.69
+    ],
+    [
+     -10.25,
+     24.41
+    ],
+    [
+     2.87,
+     24.22
+    ],
+    [
+     13.26,
+     24.08
+    ],
+    [
+     25.73,
+     23.9
+    ],
+    [
+     25.68,
+     21.08
+    ],
+    [
+     25.64,
+     19.5
+    ],
+    [
+     25.62,
+     18.11
+    ],
+    [
+     25.52,
+     13.01
+    ],
+    [
+     23.89,
+     12.99
+    ],
+    [
+     23.73,
+     9.9
+    ],
+    [
+     -3.18,
+     15.49
+    ],
+    [
+     -3.19,
+     19.39
+    ]
+   ],
+   "top": 47.7,
+   "min": 0.0,
+   "areaM2": 362,
+   "material": "cement_block"
+  },
+  {
+   "osm": "way/1178245973",
+   "poly": [
+    [
+     -10.06,
+     -24.32
+    ],
+    [
+     -10.05,
+     -20.42
+    ],
+    [
+     -3.95,
+     -20.52
+    ],
+    [
+     -3.96,
+     -15.1
+    ],
+    [
+     25.14,
+     -7.66
+    ],
+    [
+     24.81,
+     -25.03
+    ],
+    [
+     20.86,
+     -25.03
+    ]
+   ],
+   "top": 47.7,
+   "min": 0.0,
+   "areaM2": 411,
+   "material": "cement_block"
+  },
+  {
+   "osm": "way/1179837735",
+   "poly": [
+    [
+     -10.05,
+     -20.42
+    ],
+    [
+     -10.06,
+     -24.32
+    ],
+    [
+     -26.84,
+     -23.94
+    ],
+    [
+     -26.72,
+     -19.48
+    ],
+    [
+     -26.58,
+     -13.86
+    ],
+    [
+     -26.65,
+     -9.33
+    ],
+    [
+     -26.61,
+     -6.54
+    ],
+    [
+     -26.46,
+     3.22
+    ],
+    [
+     -26.29,
+     12.93
+    ],
+    [
+     -26.34,
+     22.88
+    ],
+    [
+     -26.31,
+     24.64
+    ],
+    [
+     -24.48,
+     24.62
+    ],
+    [
+     -10.25,
+     24.41
+    ],
+    [
+     -10.27,
+     19.69
+    ],
+    [
+     -14.11,
+     19.84
+    ],
+    [
+     -15.23,
+     15.13
+    ],
+    [
+     -15.97,
+     10.17
+    ],
+    [
+     -17.9,
+     10.13
+    ],
+    [
+     -17.99,
+     7.27
+    ],
+    [
+     -17.81,
+     0.2
+    ],
+    [
+     -17.75,
+     -2.55
+    ],
+    [
+     -16.75,
+     -11.35
+    ],
+    [
+     -15.0,
+     -20.33
+    ]
+   ],
+   "top": 20.4,
+   "min": 0.0,
+   "areaM2": 535,
+   "material": "cement_block"
+  }
+ ],
+ "partsCoverage": 0.98,
+ "partsTopM": 249.56,
+ "wikidata": {
+  "id": "Q1812350",
+  "label": "Legacy at Millennium Park",
+  "description": "skyscraper in Chicago, Illinois",
+  "heightM": [
+   250.0
+  ],
+  "floors": [
+   72
+  ],
+  "year": "2009",
+  "images": [
+   "20090814 Legacy Tower.JPG"
+  ],
+  "commonsCategory": "Legacy at Millennium Park",
+  "enwiki": "Legacy at Millennium Park"
+ },
+ "wikipedia": {
+  "title": "Legacy at Millennium Park",
+  "infoboxImage": "Calle E Monroe St, Chicago, Illinois, Estados Unidos, 2012-10-20, DD 04.jpg",
+  "infobox": {
+   "architect": "Solomon Cordwell Buenz & Associates",
+   "floor_count": "72",
+   "completion_date": "2009"
+  },
+  "lead": "The Legacy at Millennium Park is a 72-story skyscraper in Chicago, Illinois, United States, located along S. Wabash Avenue, near E. Monroe Street. At , it is the 18th-tallest building in Chicago.\n\nThe residential tower and mixed-use podium, designed by the architectural firm Solomon, Cordwell, Buenz, contains 360 luxury condominium units and 460 parking spaces. The building includes of classroom space for the School of the Art Institute of Chicago in the lower floors, athletic facilities for the neighboring University Club, a sky-bridge between the University Club and the building podium, and private amenities for tower residents including an athletics and aquatic center as well as residential lounges located throughout the tower. The building preserves the historic masonry and terracotta facades of the Chicago Landmark Jewelers Row District along Wabash Avenue.\n\nThe building's narrow design is intended to maximize vantage points to Lake Michigan and Millennium Park from all residences in the tower."
+ },
+ "photos": [
+  {
+   "file": "Calle E Monroe St, Chicago, Illinois, Estados Unidos, 2012-10-20, DD 04.jpg",
+   "cache": "photos/b52_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Calle_E_Monroe_St%2C_Chicago%2C_Illinois%2C_Estados_Unidos%2C_2012-10-20%2C_DD_04.jpg"
+  },
+  {
+   "file": "20090814 Legacy Tower.JPG",
+   "cache": "photos/b52_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20090814_Legacy_Tower.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 249.5,
+  "parts": 249.56,
+  "wikidata": 250.0
+ }
+}

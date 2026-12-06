@@ -1,0 +1,357 @@
+{
+ "building": "b46",
+ "name": "Chicago Title & Trust Building",
+ "osmRef": "way/144846547",
+ "layout": {
+  "xz": [
+   -162,
+   -197
+  ],
+  "heightM": 230.0,
+  "levels": 50,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -20.0,
+    -34.5
+   ],
+   [
+    -20.5,
+    -2.0
+   ],
+   [
+    -24.5,
+    0.0
+   ],
+   [
+    -24.0,
+    24.0
+   ],
+   [
+    -20.5,
+    24.0
+   ],
+   [
+    -20.5,
+    34.0
+   ],
+   [
+    24.5,
+    34.0
+   ],
+   [
+    24.0,
+    -34.5
+   ]
+  ],
+  "areaM2": 3151
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chicago Title & Trust Building",
+  "addr:housenumber": "161",
+  "addr:street": "North Clark Street",
+  "building": "office",
+  "height": "230",
+  "building:levels": "50",
+  "wikidata": "Q934401",
+  "wikipedia": "en:Grant Thornton Tower",
+  "chicago:building_id": "814411"
+ },
+ "parts": [
+  {
+   "osm": "way/686318732",
+   "poly": [
+    [
+     18.78,
+     -12.28
+    ],
+    [
+     -19.81,
+     -11.96
+    ],
+    [
+     -20.54,
+     -11.94
+    ],
+    [
+     -20.35,
+     -1.85
+    ],
+    [
+     -24.35,
+     -1.77
+    ],
+    [
+     -24.46,
+     -0.25
+    ],
+    [
+     -24.41,
+     3.04
+    ],
+    [
+     -24.37,
+     6.34
+    ],
+    [
+     -24.34,
+     7.8
+    ],
+    [
+     -24.3,
+     11.04
+    ],
+    [
+     -24.26,
+     14.46
+    ],
+    [
+     -24.24,
+     15.98
+    ],
+    [
+     -24.21,
+     19.2
+    ],
+    [
+     -24.17,
+     22.45
+    ],
+    [
+     -24.15,
+     24.05
+    ],
+    [
+     -20.36,
+     24.06
+    ],
+    [
+     -20.33,
+     29.07
+    ],
+    [
+     -20.3,
+     34.06
+    ],
+    [
+     7.16,
+     33.93
+    ],
+    [
+     13.26,
+     33.91
+    ],
+    [
+     19.58,
+     33.99
+    ],
+    [
+     19.57,
+     -12.27
+    ]
+   ],
+   "top": 230.0,
+   "min": 0.0,
+   "areaM2": 1943
+  },
+  {
+   "osm": "way/686318731",
+   "poly": [
+    [
+     -20.11,
+     -34.46
+    ],
+    [
+     -20.09,
+     -32.41
+    ],
+    [
+     -20.77,
+     -32.4
+    ],
+    [
+     -20.73,
+     -30.04
+    ],
+    [
+     -20.69,
+     -27.73
+    ],
+    [
+     -20.64,
+     -23.2
+    ],
+    [
+     -20.59,
+     -18.68
+    ],
+    [
+     -20.59,
+     -15.9
+    ],
+    [
+     -20.58,
+     -13.7
+    ],
+    [
+     -19.84,
+     -13.72
+    ],
+    [
+     -19.81,
+     -11.96
+    ],
+    [
+     18.78,
+     -12.28
+    ],
+    [
+     18.79,
+     -13.79
+    ],
+    [
+     19.66,
+     -13.8
+    ],
+    [
+     19.51,
+     -32.68
+    ],
+    [
+     18.77,
+     -32.68
+    ],
+    [
+     18.8,
+     -34.59
+    ]
+   ],
+   "top": 43.2,
+   "min": 0.0,
+   "areaM2": 896
+  },
+  {
+   "osm": "way/686318735",
+   "poly": [
+    [
+     23.92,
+     -34.72
+    ],
+    [
+     18.8,
+     -34.59
+    ],
+    [
+     18.77,
+     -32.68
+    ],
+    [
+     19.51,
+     -32.68
+    ],
+    [
+     19.66,
+     -13.8
+    ],
+    [
+     18.79,
+     -13.79
+    ],
+    [
+     18.78,
+     -12.28
+    ],
+    [
+     19.57,
+     -12.27
+    ],
+    [
+     19.58,
+     33.99
+    ],
+    [
+     21.99,
+     34.0
+    ],
+    [
+     24.41,
+     34.02
+    ],
+    [
+     24.35,
+     32.12
+    ],
+    [
+     24.26,
+     9.45
+    ],
+    [
+     24.08,
+     -25.85
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 320
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 230.0,
+ "wikidata": {
+  "id": "Q934401",
+  "label": "Chicago Title and Trust Center",
+  "description": "building",
+  "heightM": [
+   230.0
+  ],
+  "floors": [
+   50
+  ],
+  "year": "1992",
+  "architect": [
+   "Kohn Pedersen Fox"
+  ],
+  "images": [
+   "2004-08-31 1600x2840 chicago chicago title and trust building.jpg"
+  ],
+  "commonsCategory": "Grant Thornton Tower",
+  "enwiki": "Grant Thornton Tower"
+ },
+ "wikipedia": {
+  "title": "Grant Thornton Tower",
+  "infoboxImage": "2004-08-31_1600x2840_chicago_chicago_title_and_trust_building.jpg",
+  "infobox": {
+   "architect": "Kohn Pedersen Fox Associates",
+   "floor_count": "50",
+   "roof": "|top_floor =",
+   "top_floor": "|floor_count = 50",
+   "completion_date": "1992"
+  },
+  "lead": "e & Trust Center, 161 North Clark and sometimes Chicago Title Tower) is an office tower located in Chicago designed by the firm Kohn Pedersen Fox Associates.\nBefore completion in 1990 the twin tower design was awarded The Chicago Athenaeum's \"Best Building\" Architecture Award, the award was received by one of the lead designers Kevin Flanagan. (view PLP Architects).\nThe fifty-storey building rises 756 feet (230 m) in the Loop and was completed in 1992, on the site of Chicago's Greyhound Bus Station. Previously, a structure at 111 West Washington was known as the Chicago Title & Trust Building. After CT&T moved to the new tower in 1992, its former home became known as the Burnham Center.\nOne of the tower's most notable features is its eastern-facing slanted roof at upper levels. At night, the top of the building facing east and west is flooded with light, creating a memorable presence on the Chicago skyline.\nThe building was originally intended to have a twin at 181 N. Clark Street, but the plan has been dropped twice: initially, after the completion of the first tower, and then a second time in 2001 after the 9/11 terror attacks. A multi-level parking structure currently occupies the space where the north tower may someday be constructed.\nIt has a basement-level pedway connection westward to the south-east corner of the James R. Thompson Center's food court.\nAs initial tenant CT&T reduced its presence in the building, it became known by its address (161 North Clark). In 2012, Grant Thornton International acquired the naming rights to the building for its 2015 lease. The official address has moved as Grant Thornton's official address is Grant Thornton Tower, 171 North Clark, Suite 200, Chicago, Illinois, 60601 according to U.S. Securities and Exchange Commission filings."
+ },
+ "city": {
+  "address": "161-171 N CLARK ST",
+  "name": "CHICAGO TITLE AND TRUST CENTER",
+  "stories": 50.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [
+  {
+   "file": "2004-08-31_1600x2840_chicago_chicago_title_and_trust_building.jpg",
+   "cache": "photos/b46_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2004-08-31_1600x2840_chicago_chicago_title_and_trust_building.jpg"
+  },
+  {
+   "file": "2004-08-31 1600x2840 chicago chicago title and trust building.jpg",
+   "cache": "photos/b46_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2004-08-31_1600x2840_chicago_chicago_title_and_trust_building.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 230.0,
+  "osm": 230.0,
+  "parts": 230.0,
+  "wikidata": 230.0
+ }
+}

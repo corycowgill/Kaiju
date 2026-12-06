@@ -1,0 +1,210 @@
+{
+ "110_north_wacker": {
+  "id": "110_north_wacker",
+  "file": "110_north_wacker.glb",
+  "bboxM": [
+   42.03,
+   249.0,
+   96.47
+  ],
+  "roofM": 249.0,
+  "originOffsetM": [
+   1.03,
+   0.11
+  ],
+  "tris": 152,
+  "kb": 244
+ },
+ "300_north_lasalle": {
+  "id": "300_north_lasalle",
+  "file": "300_north_lasalle.glb",
+  "bboxM": [
+   65.15,
+   239.12,
+   56.68
+  ],
+  "roofM": 239.12,
+  "originOffsetM": [
+   -0.04,
+   -0.05
+  ],
+  "tris": 74,
+  "kb": 251
+ },
+ "71_south_wacker": {
+  "id": "71_south_wacker",
+  "file": "71_south_wacker.glb",
+  "bboxM": [
+   98.16,
+   205.0,
+   57.77
+  ],
+  "roofM": 205.0,
+  "originOffsetM": [
+   0.18,
+   -0.47
+  ],
+  "tris": 101,
+  "kb": 235
+ },
+ "block_37_shops": {
+  "id": "block_37_shops",
+  "file": "block_37_shops.glb",
+  "bboxM": [
+   102.0,
+   122.0,
+   118.12
+  ],
+  "roofM": 122.0,
+  "originOffsetM": [
+   0.15,
+   0.51
+  ],
+  "tris": 96,
+  "kb": 197
+ },
+ "blue_cross_blue_shield_tower": {
+  "id": "blue_cross_blue_shield_tower",
+  "file": "blue_cross_blue_shield_tower.glb",
+  "bboxM": [
+   92.71,
+   227.0,
+   43.19
+  ],
+  "roofM": 227.0,
+  "originOffsetM": [
+   0.08,
+   3.92
+  ],
+  "tris": 35,
+  "kb": 241
+ },
+ "chicago_mercantile_exchange_center": {
+  "id": "chicago_mercantile_exchange_center",
+  "file": "chicago_mercantile_exchange_center.glb",
+  "bboxM": [
+   66.74,
+   144.0,
+   121.25
+  ],
+  "roofM": 144.0,
+  "originOffsetM": [
+   0.17,
+   -0.02
+  ],
+  "tris": 164,
+  "kb": 189
+ },
+ "chicago_title_and_trust_building": {
+  "id": "chicago_title_and_trust_building",
+  "file": "chicago_title_and_trust_building.glb",
+  "bboxM": [
+   48.87,
+   230.0,
+   68.78
+  ],
+  "roofM": 230.0,
+  "originOffsetM": [
+   -0.03,
+   -0.33
+  ],
+  "tris": 93,
+  "kb": 292
+ },
+ "citadel_center": {
+  "id": "citadel_center",
+  "file": "citadel_center.glb",
+  "bboxM": [
+   104.51,
+   180.0,
+   56.67
+  ],
+  "roofM": 180.0,
+  "originOffsetM": [
+   0.11,
+   0.11
+  ],
+  "tris": 141,
+  "kb": 239
+ },
+ "civic_opera_house": {
+  "id": "civic_opera_house",
+  "file": "civic_opera_house.glb",
+  "bboxM": [
+   58.14,
+   162.0,
+   119.65
+  ],
+  "roofM": 162.0,
+  "originOffsetM": [
+   -1.85,
+   0.11
+  ],
+  "tris": 91,
+  "kb": 230
+ },
+ "heller_international_building": {
+  "id": "heller_international_building",
+  "file": "heller_international_building.glb",
+  "bboxM": [
+   98.56,
+   183.0,
+   55.23
+  ],
+  "roofM": 183.0,
+  "originOffsetM": [
+   0.16,
+   -0.15
+  ],
+  "tris": 44,
+  "kb": 270
+ },
+ "mid_continental_plaza": {
+  "id": "mid_continental_plaza",
+  "file": "mid_continental_plaza.glb",
+  "bboxM": [
+   40.22,
+   178.0,
+   106.95
+  ],
+  "roofM": 178.0,
+  "originOffsetM": [
+   -6.53,
+   0.09
+  ],
+  "tris": 16,
+  "kb": 218
+ },
+ "nema_chicago": {
+  "id": "nema_chicago",
+  "file": "nema_chicago.glb",
+  "bboxM": [
+   47.21,
+   277.2,
+   69.59
+  ],
+  "roofM": 277.2,
+  "originOffsetM": [
+   0.07,
+   -0.0
+  ],
+  "tris": 130,
+  "kb": 275
+ },
+ "one_museum_park_east": {
+  "id": "one_museum_park_east",
+  "file": "one_museum_park_east.glb",
+  "bboxM": [
+   64.82,
+   252.0,
+   93.45
+  ],
+  "roofM": 252.0,
+  "originOffsetM": [
+   5.12,
+   -2.23
+  ],
+  "tris": 530,
+  "kb": 303
+ }
+}

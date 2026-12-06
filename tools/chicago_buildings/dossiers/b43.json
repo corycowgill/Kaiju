@@ -1,0 +1,405 @@
+{
+ "building": "b43",
+ "name": "Chicago Mercantile Exchange Center",
+ "osmRef": "way/217881356",
+ "layout": {
+  "xz": [
+   -278.2,
+   -116.3
+  ],
+  "heightM": 152.0,
+  "levels": 10,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -23.0,
+    -60.5
+   ],
+   [
+    -31.0,
+    -50.5
+   ],
+   [
+    -33.0,
+    50.5
+   ],
+   [
+    -26.0,
+    53.5
+   ],
+   [
+    -22.5,
+    60.5
+   ],
+   [
+    23.5,
+    60.0
+   ],
+   [
+    23.5,
+    56.0
+   ],
+   [
+    33.5,
+    49.5
+   ],
+   [
+    32.0,
+    -51.0
+   ],
+   [
+    25.5,
+    -53.5
+   ],
+   [
+    22.0,
+    -60.5
+   ]
+  ],
+  "areaM2": 7569
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chicago Mercantile Exchange Center",
+  "addr:housenumber": "10-30",
+  "addr:street": "South Wacker Drive",
+  "building": "commercial",
+  "building:levels": "10",
+  "building:colour": "#826e67",
+  "roof:shape": "flat",
+  "wikidata": "Q2187086",
+  "wikipedia": "en:Chicago Mercantile Exchange Center"
+ },
+ "parts": [
+  {
+   "osm": "way/217881357",
+   "poly": [
+    [
+     22.18,
+     -60.65
+    ],
+    [
+     22.21,
+     -56.92
+    ],
+    [
+     23.73,
+     -56.93
+    ],
+    [
+     25.27,
+     -56.93
+    ],
+    [
+     25.3,
+     -53.71
+    ],
+    [
+     27.41,
+     -53.73
+    ],
+    [
+     28.38,
+     -53.73
+    ],
+    [
+     28.38,
+     -52.49
+    ],
+    [
+     28.4,
+     -50.81
+    ],
+    [
+     31.99,
+     -50.83
+    ],
+    [
+     32.06,
+     -39.79
+    ],
+    [
+     32.14,
+     -27.94
+    ],
+    [
+     28.5,
+     -27.92
+    ],
+    [
+     28.52,
+     -24.53
+    ],
+    [
+     25.55,
+     -24.51
+    ],
+    [
+     25.56,
+     -21.29
+    ],
+    [
+     22.55,
+     -21.27
+    ],
+    [
+     22.57,
+     -17.73
+    ],
+    [
+     -23.17,
+     -17.44
+    ],
+    [
+     -23.19,
+     -20.87
+    ],
+    [
+     -25.71,
+     -20.85
+    ],
+    [
+     -25.73,
+     -23.86
+    ],
+    [
+     -27.96,
+     -23.84
+    ],
+    [
+     -27.97,
+     -26.7
+    ],
+    [
+     -30.92,
+     -26.68
+    ],
+    [
+     -31.07,
+     -50.25
+    ],
+    [
+     -28.25,
+     -50.28
+    ],
+    [
+     -28.26,
+     -53.5
+    ],
+    [
+     -25.85,
+     -53.53
+    ],
+    [
+     -25.88,
+     -56.32
+    ],
+    [
+     -22.99,
+     -56.34
+    ],
+    [
+     -23.02,
+     -60.36
+    ],
+    [
+     -17.51,
+     -60.39
+    ],
+    [
+     -9.8,
+     -60.44
+    ],
+    [
+     8.65,
+     -60.56
+    ]
+   ],
+   "top": 144.0,
+   "min": 0.0,
+   "areaM2": 2464,
+   "roof_shape": "flat",
+   "colour": "#826e67"
+  },
+  {
+   "osm": "way/217881360",
+   "poly": [
+    [
+     23.2,
+     16.49
+    ],
+    [
+     23.27,
+     20.3
+    ],
+    [
+     26.33,
+     20.26
+    ],
+    [
+     26.39,
+     23.49
+    ],
+    [
+     29.48,
+     23.43
+    ],
+    [
+     29.52,
+     26.35
+    ],
+    [
+     33.15,
+     26.3
+    ],
+    [
+     33.35,
+     38.06
+    ],
+    [
+     33.54,
+     49.47
+    ],
+    [
+     30.12,
+     49.53
+    ],
+    [
+     30.15,
+     51.47
+    ],
+    [
+     30.18,
+     52.69
+    ],
+    [
+     28.39,
+     52.72
+    ],
+    [
+     26.62,
+     52.75
+    ],
+    [
+     26.68,
+     55.95
+    ],
+    [
+     24.98,
+     55.99
+    ],
+    [
+     23.32,
+     56.01
+    ],
+    [
+     23.39,
+     59.8
+    ],
+    [
+     12.56,
+     59.99
+    ],
+    [
+     -10.1,
+     60.39
+    ],
+    [
+     -22.35,
+     60.6
+    ],
+    [
+     -22.4,
+     56.98
+    ],
+    [
+     -25.73,
+     57.04
+    ],
+    [
+     -25.79,
+     53.62
+    ],
+    [
+     -27.54,
+     53.65
+    ],
+    [
+     -29.07,
+     53.68
+    ],
+    [
+     -29.12,
+     50.63
+    ],
+    [
+     -32.81,
+     50.7
+    ],
+    [
+     -33.2,
+     27.26
+    ],
+    [
+     -29.59,
+     27.19
+    ],
+    [
+     -29.64,
+     24.33
+    ],
+    [
+     -25.82,
+     24.26
+    ],
+    [
+     -25.88,
+     20.93
+    ],
+    [
+     -22.71,
+     20.88
+    ],
+    [
+     -22.77,
+     17.26
+    ]
+   ],
+   "top": 144.0,
+   "min": 0.0,
+   "areaM2": 2587,
+   "roof_shape": "flat",
+   "colour": "#826e67"
+  }
+ ],
+ "partsCoverage": 0.67,
+ "partsTopM": 144.0,
+ "wikidata": {
+  "id": "Q2187086",
+  "label": "Chicago Mercantile Exchange Center",
+  "description": "building in Chicago",
+  "images": [
+   "Cme building aerial view.jpg"
+  ],
+  "commonsCategory": "Chicago Mercantile Exchange Center",
+  "enwiki": "Chicago Mercantile Exchange Center"
+ },
+ "wikipedia": {
+  "title": "Chicago Mercantile Exchange Center",
+  "lead": "Chicago Mercantile Exchange Center is an office complex of two towers in Chicago, Illinois, US. They were completed in 1987 and have 40 floors. Fujikawa Johnson designed the buildings, which are the 87th tallest in Chicago. \"The Merc\" is also known by its address, 30 South Wacker. It is headquarters for the Chicago Mercantile Exchange",
+  "sections": {
+   "Architecture and history": "Completed in 1987, the 40-floor twin towers are joined at their first several floors by a city-block long podium containing a large trading floor.\nThe building contain over of floorspace.\nA 2020 lobby-level renovation altered the shape of the glass walls on its lower level to better-accommodate pedestrian patterns.\nThe building's ground level contains a promenade along the Chicago River, considered to be a component of a greater system of riverwalks along the river."
+  }
+ },
+ "photos": [
+  {
+   "file": "Cme building aerial view.jpg",
+   "cache": "photos/b43_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cme_building_aerial_view.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 152.0,
+  "parts": 144.0
+ }
+}

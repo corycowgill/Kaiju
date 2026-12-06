@@ -1,0 +1,113 @@
+{
+ "id": "heller_international_building",
+ "building": "b44",
+ "name": "Heller International Building",
+ "address": "500 West Monroe Street",
+ "replaces": [
+  "b44"
+ ],
+ "heightM": 183.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "grid",
+  "glass": "#587382",
+  "wall": "#bdb6a5",
+  "floorM": 3.9,
+  "bayM": 1.6,
+  "mullion": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.1,
+     -13.66
+    ],
+    [
+     -10.31,
+     -26.73
+    ],
+    [
+     48.47,
+     -27.77
+    ],
+    [
+     49.44,
+     25.57
+    ],
+    [
+     -9.37,
+     26.62
+    ],
+    [
+     -9.53,
+     16.47
+    ],
+    [
+     -18.18,
+     16.6
+    ],
+    [
+     -18.66,
+     -13.53
+    ]
+   ],
+   "min": 0.0,
+   "top": 183.0
+  },
+  {
+   "poly": [
+    [
+     -18.66,
+     -13.53
+    ],
+    [
+     -10.1,
+     -13.66
+    ],
+    [
+     -10.31,
+     -26.73
+    ],
+    [
+     -49.12,
+     -25.88
+    ],
+    [
+     -48.99,
+     -20.53
+    ],
+    [
+     -48.54,
+     -0.35
+    ],
+    [
+     -47.94,
+     27.46
+    ],
+    [
+     -9.37,
+     26.62
+    ],
+    [
+     -9.53,
+     16.47
+    ],
+    [
+     -18.18,
+     16.6
+    ]
+   ],
+   "min": 0.0,
+   "top": 36.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/145814406",
+  "Wikidata Q2513875",
+  "Wikipedia: 500 West Monroe",
+  "Photo: https://commons.wikimedia.org/wiki/File:Heller_International_building_Chicago.jpg"
+ ],
+ "review": "Photo: pale granite grid with grey-blue glass, stepped crown (500 W Madison)."
+}

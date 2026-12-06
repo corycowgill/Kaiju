@@ -1,0 +1,495 @@
+{
+ "building": "b34",
+ "name": "NEMA Chicago",
+ "osmRef": "way/509032412",
+ "layout": {
+  "xz": [
+   -38.7,
+   199.6
+  ],
+  "heightM": 292.5,
+  "levels": 15,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    22.5,
+    -36.0
+   ],
+   [
+    -23.5,
+    -35.5
+   ],
+   [
+    -22.5,
+    36.0
+   ],
+   [
+    23.5,
+    35.0
+   ]
+  ],
+  "areaM2": 3278
+ },
+ "podiums": [],
+ "osm": {
+  "name": "NEMA Chicago",
+  "old_name": "One Grant Park",
+  "addr:housenumber": "113",
+  "addr:street": "East Roosevelt Road",
+  "building": "apartments",
+  "height": "273.1",
+  "building:levels": "81",
+  "wikidata": "Q21609043",
+  "wikipedia": "en:NEMA (Chicago)"
+ },
+ "parts": [
+  {
+   "osm": "way/1333503945",
+   "poly": [
+    [
+     -0.18,
+     -10.29
+    ],
+    [
+     0.01,
+     1.35
+    ],
+    [
+     11.48,
+     1.21
+    ],
+    [
+     11.31,
+     -10.41
+    ]
+   ],
+   "top": 277.2,
+   "min": 0.0,
+   "areaM2": 134,
+   "roof_shape": "flat",
+   "colour": "#609293",
+   "material": "glass",
+   "roof_colour": "#D8D2D2"
+  },
+  {
+   "osm": "way/1333503943",
+   "poly": [
+    [
+     -0.34,
+     -22.75
+    ],
+    [
+     -0.18,
+     -10.29
+    ],
+    [
+     11.31,
+     -10.41
+    ],
+    [
+     11.13,
+     -22.9
+    ]
+   ],
+   "top": 255.0,
+   "min": 0.0,
+   "areaM2": 143,
+   "roof_shape": "flat",
+   "colour": "#609293",
+   "material": "glass",
+   "roof_material": "grass"
+  },
+  {
+   "osm": "way/1333503944",
+   "poly": [
+    [
+     -0.18,
+     -10.29
+    ],
+    [
+     -11.91,
+     -10.12
+    ],
+    [
+     -12.1,
+     -23.04
+    ],
+    [
+     -12.27,
+     -34.33
+    ],
+    [
+     -0.51,
+     -34.48
+    ],
+    [
+     -0.34,
+     -22.75
+    ]
+   ],
+   "top": 242.0,
+   "min": 0.0,
+   "areaM2": 284,
+   "roof_shape": "flat",
+   "colour": "#609293",
+   "material": "glass",
+   "roof_material": "grass"
+  },
+  {
+   "osm": "way/1333503942",
+   "poly": [
+    [
+     -0.51,
+     -34.48
+    ],
+    [
+     -0.34,
+     -22.75
+    ],
+    [
+     11.13,
+     -22.9
+    ],
+    [
+     10.96,
+     -34.64
+    ]
+   ],
+   "top": 226.0,
+   "min": 0.0,
+   "areaM2": 135,
+   "roof_shape": "flat",
+   "colour": "#609293",
+   "material": "glass",
+   "roof_material": "grass"
+  },
+  {
+   "osm": "way/1333503946",
+   "poly": [
+    [
+     -11.91,
+     -10.12
+    ],
+    [
+     -11.74,
+     1.51
+    ],
+    [
+     0.01,
+     1.35
+    ],
+    [
+     -0.18,
+     -10.29
+    ]
+   ],
+   "top": 216.0,
+   "min": 0.0,
+   "areaM2": 137,
+   "roof_shape": "flat",
+   "colour": "#609293",
+   "material": "glass",
+   "roof_material": "grass"
+  },
+  {
+   "osm": "way/1333503941",
+   "poly": [
+    [
+     11.31,
+     -10.41
+    ],
+    [
+     11.13,
+     -22.9
+    ],
+    [
+     10.96,
+     -34.64
+    ],
+    [
+     22.7,
+     -34.8
+    ],
+    [
+     23.04,
+     -10.57
+    ]
+   ],
+   "top": 203.0,
+   "min": 0.0,
+   "areaM2": 284,
+   "roof_shape": "flat",
+   "colour": "#609293",
+   "material": "glass",
+   "roof_material": "grass"
+  },
+  {
+   "osm": "way/1333503940",
+   "poly": [
+    [
+     11.48,
+     1.21
+    ],
+    [
+     11.31,
+     -10.41
+    ],
+    [
+     23.04,
+     -10.57
+    ],
+    [
+     23.2,
+     1.05
+    ]
+   ],
+   "top": 180.0,
+   "min": 0.0,
+   "areaM2": 136,
+   "roof_shape": "flat",
+   "colour": "#609293",
+   "material": "glass",
+   "roof_material": "grass"
+  },
+  {
+   "osm": "way/1333503939",
+   "poly": [
+    [
+     11.62,
+     10.91
+    ],
+    [
+     11.48,
+     1.21
+    ],
+    [
+     23.2,
+     1.05
+    ],
+    [
+     23.34,
+     10.74
+    ]
+   ],
+   "top": 135.0,
+   "min": 0.0,
+   "areaM2": 114,
+   "roof_shape": "flat",
+   "colour": "#609293",
+   "material": "glass",
+   "roof_material": "grass"
+  },
+  {
+   "osm": "way/1333503938",
+   "poly": [
+    [
+     11.78,
+     22.54
+    ],
+    [
+     11.62,
+     10.91
+    ],
+    [
+     23.34,
+     10.74
+    ],
+    [
+     23.51,
+     22.37
+    ]
+   ],
+   "top": 108.0,
+   "min": 0.0,
+   "areaM2": 136,
+   "roof_shape": "flat",
+   "colour": "#609293",
+   "material": "glass",
+   "roof_material": "grass"
+  },
+  {
+   "osm": "way/1333503937",
+   "poly": [
+    [
+     11.96,
+     34.32
+    ],
+    [
+     11.78,
+     22.54
+    ],
+    [
+     23.51,
+     22.37
+    ],
+    [
+     23.68,
+     34.15
+    ]
+   ],
+   "top": 81.0,
+   "min": 0.0,
+   "areaM2": 138,
+   "roof_shape": "flat",
+   "colour": "#609293",
+   "material": "glass",
+   "roof_material": "grass"
+  },
+  {
+   "osm": "way/1581043623",
+   "poly": [
+    [
+     -11.74,
+     1.51
+    ],
+    [
+     -23.0,
+     1.68
+    ],
+    [
+     -23.37,
+     -22.87
+    ],
+    [
+     -12.1,
+     -23.04
+    ],
+    [
+     -11.91,
+     -10.12
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 277,
+   "roof_shape": "flat",
+   "colour": "#609293",
+   "material": "glass",
+   "roof_material": "grass"
+  },
+  {
+   "osm": "way/1581043622",
+   "poly": [
+    [
+     -23.53,
+     -34.16
+    ],
+    [
+     -12.27,
+     -34.33
+    ],
+    [
+     -12.1,
+     -23.04
+    ],
+    [
+     -23.37,
+     -22.87
+    ]
+   ],
+   "top": 49.0,
+   "min": 0.0,
+   "areaM2": 127,
+   "roof_shape": "flat",
+   "colour": "#609293",
+   "material": "glass",
+   "roof_colour": "#D8D2D2"
+  },
+  {
+   "osm": "way/1581043624",
+   "poly": [
+    [
+     -23.0,
+     1.68
+    ],
+    [
+     -11.74,
+     1.51
+    ],
+    [
+     0.01,
+     1.35
+    ],
+    [
+     11.48,
+     1.21
+    ],
+    [
+     11.62,
+     10.91
+    ],
+    [
+     11.78,
+     22.54
+    ],
+    [
+     11.96,
+     34.32
+    ],
+    [
+     -22.54,
+     34.79
+    ]
+   ],
+   "top": 49.0,
+   "min": 0.0,
+   "areaM2": 1142,
+   "roof_shape": "flat",
+   "colour": "#609293",
+   "material": "glass",
+   "roof_colour": "#D8D2D2"
+  }
+ ],
+ "partsCoverage": 0.97,
+ "partsTopM": 277.2,
+ "wikidata": {
+  "id": "Q21609043",
+  "label": "NEMA Chicago",
+  "description": "residential skyscraper in Chicago, Illinois, United States",
+  "heightM": [
+   273.1
+  ],
+  "floors": [
+   76
+  ],
+  "year": "2019",
+  "architect": [
+   "Rafael Viñoly"
+  ],
+  "images": [
+   "20170924 One Grant Park.jpg"
+  ],
+  "commonsCategory": "NEMA Chicago",
+  "enwiki": "NEMA Chicago"
+ },
+ "wikipedia": {
+  "title": "NEMA Chicago",
+  "infoboxImage": "NEMA Building, Near South Side, Downtown Chicago, Illinois.jpg",
+  "infobox": {
+   "architect": "Rafael Viñoly",
+   "floor_count": "76"
+  },
+  "lead": "NEMA Chicago (also 1210 South Indiana; formerly 113 East Roosevelt or One Grant Park) is a 76-story residential skyscraper in Chicago, Illinois in the Central Station neighborhood, of the Near South Side. The tower, built by developer Crescent Heights, has 800 apartments and rises making it the city's tallest rental apartment building. NEMA is the tenth-tallest building in Chicago and the forty first-tallest building in the United States. \n\nNEMA Chicago is designed by Rafael Viñoly as the first of a three phase development that includes an even taller 648-unit structure as the second phase and a 100-unit townhouse development with a public park as the third phase. Building interiors are designed by David Rockwell.",
+  "sections": {
+   "Design, architecture and amenities": "Chicago's NEMA Tower consists of three stacked parts: a site-filling base; a square middle section with a southern extension that looks like a giant staircase; and an upper section with several indents. Together, these parts form a sculptural whole reminiscent of Willis, even though the structural systems of the two buildings are quite different.\nThe building has 70,000 square feet of amenities.\nThe interior of the South Loop Tower, including 70,000 square feet of communal space, was designed by David Rockwell, an American architect and designer from New York City. The building is LEED Silver certified."
+  }
+ },
+ "photos": [
+  {
+   "file": "NEMA Building, Near South Side, Downtown Chicago, Illinois.jpg",
+   "cache": "photos/b34_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:NEMA_Building%2C_Near_South_Side%2C_Downtown_Chicago%2C_Illinois.jpg"
+  },
+  {
+   "file": "20170924 One Grant Park.jpg",
+   "cache": "photos/b34_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20170924_One_Grant_Park.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 292.5,
+  "osm": 273.1,
+  "parts": 277.2,
+  "wikidata": 273.1
+ }
+}

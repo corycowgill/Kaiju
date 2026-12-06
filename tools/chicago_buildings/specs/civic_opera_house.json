@@ -1,0 +1,209 @@
+{
+ "id": "civic_opera_house",
+ "building": "b38",
+ "name": "Civic Opera House",
+ "address": "20 North Wacker Drive",
+ "replaces": [
+  "b38"
+ ],
+ "heightM": 162.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ac",
+  "glass": "#2b3138",
+  "floorM": 3.7,
+  "bayM": 2.6,
+  "windowW": 0.5,
+  "windowH": 0.6,
+  "weather": 0.35,
+  "roof": "#6a665c",
+  "zones": [
+   {
+    "from": 0,
+    "to": 13,
+    "style": "lobby",
+    "wall": "#c4b99f",
+    "glass": "#3a3128"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.05,
+     -28.32
+    ],
+    [
+     6.43,
+     -9.04
+    ],
+    [
+     3.75,
+     -8.99
+    ],
+    [
+     4.13,
+     10.35
+    ],
+    [
+     6.2,
+     10.31
+    ],
+    [
+     6.55,
+     28.01
+    ],
+    [
+     26.54,
+     27.62
+    ],
+    [
+     26.03,
+     1.36
+    ],
+    [
+     25.45,
+     -28.68
+    ]
+   ],
+   "min": 0.0,
+   "top": 162.0
+  },
+  {
+   "poly": [
+    [
+     25.45,
+     -28.68
+    ],
+    [
+     25.3,
+     -57.2
+    ],
+    [
+     25.11,
+     -59.71
+    ],
+    [
+     -2.51,
+     -59.61
+    ],
+    [
+     -19.33,
+     -58.93
+    ],
+    [
+     -20.93,
+     -58.88
+    ],
+    [
+     -23.73,
+     -39.05
+    ],
+    [
+     5.71,
+     -39.72
+    ],
+    [
+     6.05,
+     -28.32
+    ]
+   ],
+   "min": 0.0,
+   "top": 79.2
+  },
+  {
+   "poly": [
+    [
+     26.54,
+     27.62
+    ],
+    [
+     6.55,
+     28.01
+    ],
+    [
+     6.84,
+     39.6
+    ],
+    [
+     -30.34,
+     40.14
+    ],
+    [
+     -30.92,
+     59.94
+    ],
+    [
+     27.22,
+     58.92
+    ],
+    [
+     27.06,
+     55.64
+    ]
+   ],
+   "min": 0.0,
+   "top": 79.2
+  },
+  {
+   "poly": [
+    [
+     6.84,
+     39.6
+    ],
+    [
+     -30.34,
+     40.14
+    ],
+    [
+     -29.32,
+     5.9
+    ],
+    [
+     -23.73,
+     -39.05
+    ],
+    [
+     5.71,
+     -39.72
+    ],
+    [
+     6.05,
+     -28.32
+    ],
+    [
+     6.43,
+     -9.04
+    ],
+    [
+     3.75,
+     -8.99
+    ],
+    [
+     4.13,
+     10.35
+    ],
+    [
+     6.2,
+     10.31
+    ],
+    [
+     6.55,
+     28.01
+    ]
+   ],
+   "min": 0.0,
+   "top": 50.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124865443",
+  "Wikidata Q1833594",
+  "Wikipedia: Civic Opera House",
+  "Photo: https://commons.wikimedia.org/wiki/File:Lyric_Opera_of_Chicago_interior.jpg"
+ ],
+ "review": "Wikipedia: Art Deco limestone \"throne\" (45-storey tower, two 22-storey wings), colonnade on Wacker. The Commons photo is the auditorium interior; facade from the description."
+}

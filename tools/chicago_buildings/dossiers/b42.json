@@ -1,0 +1,110 @@
+{
+ "building": "b42",
+ "name": "Accenture Tower",
+ "osmRef": "way/210268206",
+ "layout": {
+  "xz": [
+   -327.2,
+   -140.3
+  ],
+  "heightM": 159.5,
+  "levels": 42,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -48.0,
+    23.0
+   ],
+   [
+    -42.5,
+    23.0
+   ],
+   [
+    -42.0,
+    38.5
+   ],
+   [
+    43.0,
+    37.5
+   ],
+   [
+    43.0,
+    25.0
+   ],
+   [
+    49.0,
+    25.0
+   ],
+   [
+    48.0,
+    -39.0
+   ],
+   [
+    -48.5,
+    -37.0
+   ]
+  ],
+  "areaM2": 7192
+ },
+ "podiums": [
+  "b635"
+ ],
+ "osm": {
+  "name": "Accenture Tower",
+  "old_name": "Citicorp Center",
+  "addr:housenumber": "500",
+  "addr:street": "West Madison Street",
+  "building": "office",
+  "building:levels": "42",
+  "building:material": "glass",
+  "wikidata": "Q2425550",
+  "wikipedia": "en:Accenture Tower (Chicago)",
+  "chicago:building_id": "356082"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2425550",
+  "label": "Accenture Tower",
+  "description": "skyscraper in Chicago",
+  "floors": [
+   42
+  ],
+  "year": "1987",
+  "architect": [
+   "Helmut Jahn"
+  ],
+  "images": [
+   "CitigroupCenterChicago.jpg"
+  ],
+  "commonsCategory": "Citigroup Center (Chicago, Illinois)",
+  "enwiki": "Accenture Tower (Chicago)"
+ },
+ "wikipedia": {
+  "title": "Accenture Tower (Chicago)",
+  "infoboxImage": "CitigroupCenterChicago.jpg",
+  "infobox": {
+   "architect": "Murphy/Jahn",
+   "floor_count": "42",
+   "antenna_spire": "| top_floor =",
+   "top_floor": "| roof =",
+   "completion_date": "1987"
+  },
+  "lead": "Accenture Tower (500 West Madison) is a 42-story, 588-foot (180&nbsp;m) skyscraper in Chicago, Illinois. Located between Clinton and Canal Streets on Madison Street, the structure was designed by the architecture firm Murphy/Jahn in a late modernist style. The building, previously named the Northwestern Atrium Center and Citigroup Center, was constructed between 1984 and 1987 on the air rights obtained by the destruction of the head house of the 1911 North Western Station. The building contains retail and offices, and is connected to the platforms of Ogilvie Transportation Center.\n\nOn July 10, 2019, the building was officially renamed to Accenture Tower after a commitment from Accenture PLC."
+ },
+ "city": {
+  "address": "500-500 W MADISON ST",
+  "name": "CITICORP CENTER",
+  "stories": 42.0,
+  "yearBuilt": 1988.0
+ },
+ "photos": [
+  {
+   "file": "CitigroupCenterChicago.jpg",
+   "cache": "photos/b42_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:CitigroupCenterChicago.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 159.5
+ }
+}

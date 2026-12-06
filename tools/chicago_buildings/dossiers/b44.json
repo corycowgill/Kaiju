@@ -1,0 +1,179 @@
+{
+ "building": "b44",
+ "name": "Heller International Building",
+ "osmRef": "way/145814406",
+ "layout": {
+  "xz": [
+   -326,
+   -108.6
+  ],
+  "heightM": 183.0,
+  "levels": 42,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -48.0,
+    27.5
+   ],
+   [
+    49.5,
+    25.5
+   ],
+   [
+    48.5,
+    -28.0
+   ],
+   [
+    -49.0,
+    -26.0
+   ]
+  ],
+  "areaM2": 5218
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Heller International Building",
+  "addr:housenumber": "500",
+  "addr:street": "West Monroe Street",
+  "building": "commercial",
+  "height": "183",
+  "building:levels": "42",
+  "wikidata": "Q2513875",
+  "wikipedia": "en:Heller International Building",
+  "chicago:building_id": "357561"
+ },
+ "parts": [
+  {
+   "osm": "way/685624520",
+   "poly": [
+    [
+     -10.1,
+     -13.66
+    ],
+    [
+     -10.31,
+     -26.73
+    ],
+    [
+     48.47,
+     -27.77
+    ],
+    [
+     49.44,
+     25.57
+    ],
+    [
+     -9.37,
+     26.62
+    ],
+    [
+     -9.53,
+     16.47
+    ],
+    [
+     -18.18,
+     16.6
+    ],
+    [
+     -18.66,
+     -13.53
+    ]
+   ],
+   "top": 183.0,
+   "min": 0.0,
+   "areaM2": 3397
+  },
+  {
+   "osm": "way/685624519",
+   "poly": [
+    [
+     -18.66,
+     -13.53
+    ],
+    [
+     -10.1,
+     -13.66
+    ],
+    [
+     -10.31,
+     -26.73
+    ],
+    [
+     -49.12,
+     -25.88
+    ],
+    [
+     -48.99,
+     -20.53
+    ],
+    [
+     -48.54,
+     -0.35
+    ],
+    [
+     -47.94,
+     27.46
+    ],
+    [
+     -9.37,
+     26.62
+    ],
+    [
+     -9.53,
+     16.47
+    ],
+    [
+     -18.18,
+     16.6
+    ]
+   ],
+   "top": 36.0,
+   "min": 0.0,
+   "areaM2": 1805
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 183.0,
+ "wikidata": {
+  "id": "Q2513875",
+  "label": "Heller International Building",
+  "description": "skyscraper in Chicago, Illinois",
+  "floors": [
+   45
+  ],
+  "year": "1992",
+  "images": [
+   "Heller International building Chicago.jpg"
+  ],
+  "commonsCategory": "Heller International Building",
+  "enwiki": "500 West Monroe"
+ },
+ "wikipedia": {
+  "title": "500 West Monroe",
+  "infoboxImage": "Heller International building Chicago.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "45",
+   "completion_date": "1992"
+  },
+  "lead": "The 500 West Monroe Building (previously Heller International Building) is a skyscraper in Chicago, Illinois. The building rises 600 feet (183 m) in Chicago's Near West Side neighborhood. It contains 45 floors, and was completed in 1992. The 500 W Monroe Building currently stands as the 44th-tallest building in the city. The architectural firm who designed the building was Skidmore, Owings & Merrill, the same firm who designed Chicago's Sears Tower and John Hancock Center and the Burj Khalifa in Dubai.\n\nThe 500 West Monroe Building was the tallest building in Chicago situated west of the Chicago River at the time of its construction. It lost the title of the tallest building in Chicago west of the Chicago River with the completion of construction on River Point in 2017.\n\nOne year after its completion, in 1993, the building won the \"Best Structure Award\" from the Structural Engineers Association of Illinois. The building's design incorporated a unique turret-like structure on the structure's southeastern corner. The turret stands as the building's highest architectural point, and is illuminated in white lights at night."
+ },
+ "city": {
+  "address": "500-500 W MONROE ST",
+  "name": "CITIGROUP CENTER",
+  "stories": 42.0,
+  "yearBuilt": 1991.0
+ },
+ "photos": [
+  {
+   "file": "Heller International building Chicago.jpg",
+   "cache": "photos/b44_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Heller_International_building_Chicago.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 183.0,
+  "osm": 183.0,
+  "parts": 183.0
+ }
+}

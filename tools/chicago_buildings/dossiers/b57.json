@@ -1,0 +1,335 @@
+{
+ "building": "b57",
+ "name": "Leo Burnett Building",
+ "osmRef": "way/64390087",
+ "layout": {
+  "xz": [
+   -138.1,
+   -227.4
+  ],
+  "heightM": 193.5,
+  "levels": 51,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -21.5,
+    4.5
+   ],
+   [
+    -24.0,
+    46.5
+   ],
+   [
+    25.5,
+    46.0
+   ],
+   [
+    25.0,
+    20.0
+   ],
+   [
+    21.5,
+    20.0
+   ],
+   [
+    20.0,
+    4.0
+   ],
+   [
+    20.0,
+    -46.0
+   ],
+   [
+    -24.0,
+    -45.5
+   ]
+  ],
+  "areaM2": 4083
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Leo Burnett Building",
+  "addr:housenumber": "35",
+  "addr:street": "West Wacker Drive",
+  "building": "office",
+  "building:use": "office",
+  "wikidata": "Q2556762",
+  "wikipedia": "en:Leo Burnett Building",
+  "chicago:building_id": "352492"
+ },
+ "parts": [
+  {
+   "osm": "way/1177752207",
+   "poly": [
+    [
+     -23.92,
+     -45.39
+    ],
+    [
+     -23.74,
+     -36.25
+    ],
+    [
+     -22.11,
+     -36.37
+    ],
+    [
+     -21.71,
+     -16.07
+    ],
+    [
+     -21.3,
+     4.57
+    ],
+    [
+     -23.05,
+     4.63
+    ],
+    [
+     -22.67,
+     13.78
+    ],
+    [
+     -13.57,
+     13.55
+    ],
+    [
+     -13.57,
+     12.19
+    ],
+    [
+     -0.35,
+     12.01
+    ],
+    [
+     12.42,
+     11.77
+    ],
+    [
+     12.53,
+     13.18
+    ],
+    [
+     20.23,
+     13.08
+    ],
+    [
+     21.47,
+     13.08
+    ],
+    [
+     21.29,
+     3.75
+    ],
+    [
+     19.78,
+     3.76
+    ],
+    [
+     19.37,
+     -17.13
+    ],
+    [
+     18.99,
+     -36.93
+    ],
+    [
+     20.57,
+     -36.99
+    ],
+    [
+     20.2,
+     -46.24
+    ],
+    [
+     11.12,
+     -46.08
+    ],
+    [
+     11.25,
+     -44.41
+    ],
+    [
+     0.28,
+     -44.24
+    ],
+    [
+     -1.48,
+     -44.21
+    ],
+    [
+     -14.54,
+     -43.97
+    ],
+    [
+     -14.73,
+     -45.52
+    ]
+   ],
+   "top": 193.55,
+   "min": 0.0,
+   "areaM2": 2413
+  },
+  {
+   "osm": "way/1177752208",
+   "poly": [
+    [
+     -22.67,
+     13.78
+    ],
+    [
+     -13.57,
+     13.55
+    ],
+    [
+     -13.57,
+     12.19
+    ],
+    [
+     -0.35,
+     12.01
+    ],
+    [
+     12.42,
+     11.77
+    ],
+    [
+     12.53,
+     13.18
+    ],
+    [
+     20.23,
+     13.08
+    ],
+    [
+     20.31,
+     20.0
+    ],
+    [
+     23.79,
+     19.89
+    ],
+    [
+     24.96,
+     19.86
+    ],
+    [
+     25.17,
+     35.78
+    ],
+    [
+     25.26,
+     45.77
+    ],
+    [
+     23.14,
+     45.8
+    ],
+    [
+     23.09,
+     44.18
+    ],
+    [
+     20.48,
+     44.3
+    ],
+    [
+     19.36,
+     44.3
+    ],
+    [
+     11.31,
+     44.34
+    ],
+    [
+     -8.26,
+     44.54
+    ],
+    [
+     -8.21,
+     46.19
+    ],
+    [
+     -19.29,
+     46.32
+    ],
+    [
+     -24.17,
+     46.39
+    ],
+    [
+     -24.2,
+     39.35
+    ],
+    [
+     -24.25,
+     30.43
+    ],
+    [
+     -22.34,
+     30.38
+    ]
+   ],
+   "top": 10.8,
+   "min": 0.0,
+   "areaM2": 1537
+  }
+ ],
+ "partsCoverage": 0.97,
+ "partsTopM": 193.55,
+ "wikidata": {
+  "id": "Q2556762",
+  "label": "Leo Burnett Building",
+  "description": "skyscraper located in Chicago",
+  "floors": [
+   46
+  ],
+  "year": "1989",
+  "architect": [
+   "Kevin Roche"
+  ],
+  "style": [
+   "postmodern architecture"
+  ],
+  "images": [
+   "Leo Burnett Building.jpg"
+  ],
+  "commonsCategory": "Leo Burnett Building",
+  "enwiki": "Leo Burnett Building"
+ },
+ "wikipedia": {
+  "title": "Leo Burnett Building",
+  "infoboxImage": "Chicago September 2016-42 cropped.jpg",
+  "infobox": {
+   "architect": "Roche-Dinkeloo",
+   "floor_count": "50",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 50",
+   "completion_date": "1989"
+  },
+  "lead": "The Leo Burnett Building, located on 35 West Wacker Drive at North Dearborn Street in the Chicago Loop, is a 50-story, 635 foot (193 m) tall skyscraper above the Chicago River's Main Stem on the southern bank. When built in 1989, it was the 12th tallest structure in Chicago. It was designed by Kevin Roche-John Dinkeloo and Associates and Shaw & Associates. It is a postmodern design made with granite, masonry, glass, steel and concrete. The windows are divided by stainless steel bars, which is typical of \"Chicago windows.\""
+ },
+ "city": {
+  "address": "35-35 W WACKER DR",
+  "name": "LEO BURNETT BUILDING",
+  "stories": 50.0,
+  "yearBuilt": 1988.0
+ },
+ "photos": [
+  {
+   "file": "Chicago September 2016-42 cropped.jpg",
+   "cache": "photos/b57_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_September_2016-42_cropped.jpg"
+  },
+  {
+   "file": "Leo Burnett Building.jpg",
+   "cache": "photos/b57_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Leo_Burnett_Building.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 193.5,
+  "parts": 193.55
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "building": "b60",
+ "name": "Salesforce Tower",
+ "osmRef": "way/839664090",
+ "layout": {
+  "xz": [
+   -280.3,
+   -251.8
+  ],
+  "heightM": 255.0,
+  "levels": 61,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -12.5,
+    30.0
+   ],
+   [
+    5.5,
+    31.5
+   ],
+   [
+    5.5,
+    30.0
+   ],
+   [
+    13.0,
+    29.5
+   ],
+   [
+    13.0,
+    26.0
+   ],
+   [
+    18.5,
+    26.0
+   ],
+   [
+    17.5,
+    -30.5
+   ],
+   [
+    -0.5,
+    -32.0
+   ],
+   [
+    -18.5,
+    -30.0
+   ],
+   [
+    -17.5,
+    26.5
+   ],
+   [
+    -12.5,
+    26.5
+   ]
+  ],
+  "areaM2": 2173
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Salesforce Tower",
+  "addr:housenumber": "333",
+  "addr:street": "West Wolf Point Plaza",
+  "building": "office",
+  "height": "255",
+  "building:levels": "61",
+  "building:material": "glass",
+  "wikidata": "Q17039466",
+  "wikipedia": "en:Salesforce Tower Chicago"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q17039466",
+  "label": "Wolf Point South Tower",
+  "description": "skyscraper under construction in Chicago",
+  "images": [
+   "Chicago, Illinois, U.S. (2023) - 111~3.jpg"
+  ],
+  "commonsCategory": "Salesforce Tower Chicago",
+  "enwiki": "Salesforce Tower Chicago"
+ },
+ "wikipedia": {
+  "title": "Salesforce Tower Chicago",
+  "infoboxImage": "Chicago, Illinois, U.S. (2023) - 111~3.jpg",
+  "infobox": {
+   "architect": "Pelli Clarke Pelli Architects",
+   "floor_count": "60",
+   "completion_date": "2023"
+  },
+  "lead": "Salesforce Tower Chicago (initially named Wolf Point South Tower during construction) is a skyscraper at Wolf Point in downtown Chicago, Illinois. It is the tallest and last built of a three tower megadevelopment partly owned by the Kennedy family. The -tall tower was designed by Pelli Clarke and was completed in 2023. It is the regional headquarters of software company Salesforce."
+ },
+ "photos": [
+  {
+   "file": "Chicago, Illinois, U.S. (2023) - 111~3.jpg",
+   "cache": "photos/b60_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago%2C_Illinois%2C_U.S._%282023%29_-_111~3.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 255.0,
+  "osm": 255.0
+ }
+}

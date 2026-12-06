@@ -1,0 +1,370 @@
+{
+ "building": "b36",
+ "name": "71 South Wacker",
+ "osmRef": "way/148685510",
+ "layout": {
+  "xz": [
+   -253.6,
+   -110.4
+  ],
+  "heightM": 207.0,
+  "levels": 54,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -49.0,
+    -27.5
+   ],
+   [
+    -48.5,
+    3.5
+   ],
+   [
+    -45.5,
+    8.0
+   ],
+   [
+    -48.5,
+    11.5
+   ],
+   [
+    -26.0,
+    24.0
+   ],
+   [
+    -6.5,
+    28.5
+   ],
+   [
+    18.5,
+    26.5
+   ],
+   [
+    40.0,
+    17.5
+   ],
+   [
+    49.5,
+    10.5
+   ],
+   [
+    46.5,
+    6.5
+   ],
+   [
+    49.0,
+    2.5
+   ],
+   [
+    48.5,
+    -29.5
+   ]
+  ],
+  "areaM2": 4958
+ },
+ "podiums": [],
+ "osm": {
+  "name": "71 South Wacker",
+  "addr:housenumber": "71",
+  "addr:street": "South Wacker Drive",
+  "building": "office",
+  "height": "207",
+  "wikidata": "Q1639792"
+ },
+ "parts": [
+  {
+   "osm": "way/1175801189",
+   "poly": [
+    [
+     -48.34,
+     3.66
+    ],
+    [
+     -45.67,
+     7.87
+    ],
+    [
+     -48.67,
+     11.56
+    ],
+    [
+     -43.2,
+     15.45
+    ],
+    [
+     -40.87,
+     17.11
+    ],
+    [
+     -35.12,
+     20.48
+    ],
+    [
+     -32.19,
+     21.7
+    ],
+    [
+     -25.83,
+     24.18
+    ],
+    [
+     -16.94,
+     26.64
+    ],
+    [
+     -6.63,
+     28.41
+    ],
+    [
+     6.52,
+     28.29
+    ],
+    [
+     18.41,
+     26.25
+    ],
+    [
+     30.37,
+     22.03
+    ],
+    [
+     33.44,
+     20.55
+    ],
+    [
+     35.8,
+     19.42
+    ],
+    [
+     40.14,
+     17.33
+    ],
+    [
+     44.9,
+     13.89
+    ],
+    [
+     45.97,
+     13.12
+    ],
+    [
+     49.26,
+     10.6
+    ],
+    [
+     46.73,
+     6.69
+    ],
+    [
+     49.08,
+     2.62
+    ],
+    [
+     39.53,
+     -4.23
+    ],
+    [
+     30.85,
+     -9.02
+    ],
+    [
+     30.13,
+     -9.28
+    ],
+    [
+     21.58,
+     -12.38
+    ],
+    [
+     10.95,
+     -14.51
+    ],
+    [
+     0.91,
+     -15.0
+    ],
+    [
+     -10.21,
+     -13.94
+    ],
+    [
+     -20.19,
+     -11.88
+    ],
+    [
+     -20.62,
+     -11.72
+    ],
+    [
+     -29.68,
+     -8.19
+    ],
+    [
+     -30.17,
+     -8.0
+    ],
+    [
+     -38.16,
+     -3.58
+    ],
+    [
+     -43.44,
+     -0.32
+    ]
+   ],
+   "top": 205.0,
+   "min": 0.0,
+   "areaM2": 3111,
+   "roof_shape": "flat",
+   "material": "glass"
+  },
+  {
+   "osm": "way/284786849",
+   "poly": [
+    [
+     -48.9,
+     -27.54
+    ],
+    [
+     -48.77,
+     -19.93
+    ],
+    [
+     -48.64,
+     -11.88
+    ],
+    [
+     -48.49,
+     -4.11
+    ],
+    [
+     -48.34,
+     3.66
+    ],
+    [
+     -43.44,
+     -0.32
+    ],
+    [
+     -38.16,
+     -3.58
+    ],
+    [
+     -30.17,
+     -8.0
+    ],
+    [
+     -29.68,
+     -8.19
+    ],
+    [
+     -20.62,
+     -11.72
+    ],
+    [
+     -20.19,
+     -11.88
+    ],
+    [
+     -10.21,
+     -13.94
+    ],
+    [
+     0.91,
+     -15.0
+    ],
+    [
+     10.95,
+     -14.51
+    ],
+    [
+     21.58,
+     -12.38
+    ],
+    [
+     30.13,
+     -9.28
+    ],
+    [
+     30.85,
+     -9.02
+    ],
+    [
+     39.53,
+     -4.23
+    ],
+    [
+     49.08,
+     2.62
+    ],
+    [
+     48.88,
+     -6.72
+    ],
+    [
+     48.56,
+     -21.83
+    ],
+    [
+     48.4,
+     -29.36
+    ],
+    [
+     22.73,
+     -28.89
+    ],
+    [
+     5.75,
+     -28.57
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 1879,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 205.0,
+ "wikidata": {
+  "id": "Q1639792",
+  "label": "Hyatt Center",
+  "description": "office tower based in Chicago",
+  "heightM": [
+   207.0
+  ],
+  "floors": [
+   48
+  ],
+  "year": "2005",
+  "images": [
+   "Hyatt Center.jpg"
+  ],
+  "commonsCategory": "71 South Wacker",
+  "enwiki": "71 South Wacker"
+ },
+ "wikipedia": {
+  "title": "71 South Wacker",
+  "infoboxImage": "Hyatt Center.jpg",
+  "infobox": {
+   "architect": "Pei Cobb Freed & Partners",
+   "floor_count": "48"
+  },
+  "lead": "71 South Wacker (previously known as the \"Hyatt Center\") is an American office tower in Chicago completed in 2005. The 48-story skyscraper stands at 679 feet (207 m) on 71 South Wacker Drive. It is owned by the California-based Irvine Company, which also owns One North Wacker and 300 North LaSalle.\n\nThe architects were Pei Cobb Freed & Partners. The tower is notable for the lozenge shaped plan and the resulting convex curves of the steel and glass north and south facades.\n\nThe 1,765,000 square foot (164,000 m2) building contains 65,000 cubic yards (50,000 m3) of concrete and 12,000 tons of structural steel. It took about 2,700 truckloads to excavate the building's foundation, and 1,300,000 man hours over nearly two years to finish. Twenty-eight high speed elevators serve the building.\n\nThe building features extensive landscape design by Chicago's Hoerr Schaudt Landscape Architects, both inside and outside, from bamboo groves, complete with fountains, lining the modern lobby to lush green grass in raised curved stone planters on the building's south side. 71 South Wacker also contains art panels by Keith Tyson and a trompe-l'œil mural by Ricci Albenda.\n\nThe anchor tenants of the building include Colliers International, Benesch Law, EVRAZ North America, Columbia Threadneedle Investments and Mayer Brown LLP. The floor 2 cafe is available to all tenants and registered guests.\n\nThe building was formerly the headquarters of the Hyatt Corporation, who relocated their headquarters to 150 North Riverside in 2017. After Hyatt relocated their headquarters, its name was removed from the building's title, and the building began using its address of 71 South Wacker as its title."
+ },
+ "photos": [
+  {
+   "file": "Hyatt Center.jpg",
+   "cache": "photos/b36_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hyatt_Center.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 207.0,
+  "osm": 207.0,
+  "parts": 205.0,
+  "wikidata": 207.0
+ }
+}

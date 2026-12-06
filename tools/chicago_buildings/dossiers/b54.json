@@ -1,0 +1,189 @@
+{
+ "building": "b54",
+ "name": "Chicago Place",
+ "osmRef": "way/159142371",
+ "layout": {
+  "xz": [
+   -69.5,
+   -427.6
+  ],
+  "heightM": 185.0,
+  "levels": 49,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -35.0,
+    -31.5
+   ],
+   [
+    -34.0,
+    33.5
+   ],
+   [
+    33.0,
+    31.0
+   ],
+   [
+    34.5,
+    26.5
+   ],
+   [
+    35.0,
+    1.5
+   ],
+   [
+    33.0,
+    -31.0
+   ],
+   [
+    30.0,
+    -33.0
+   ]
+  ],
+  "areaM2": 4434
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chicago Place",
+  "addr:housenumber": "700",
+  "addr:street": "North Michigan Avenue",
+  "building": "apartments",
+  "height": "185",
+  "building:levels": "49",
+  "wikidata": "Q2963328",
+  "wikipedia": "en:Chicago Place",
+  "chicago:building_id": "340007"
+ },
+ "parts": [
+  {
+   "osm": "way/686189833",
+   "poly": [
+    [
+     -24.22,
+     29.7
+    ],
+    [
+     -6.1,
+     29.48
+    ],
+    [
+     -6.83,
+     -26.6
+    ],
+    [
+     -25.06,
+     -26.15
+    ]
+   ],
+   "top": 185.0,
+   "min": 0.0,
+   "areaM2": 1017
+  },
+  {
+   "osm": "way/686189835",
+   "poly": [
+    [
+     32.94,
+     -30.84
+    ],
+    [
+     30.0,
+     -33.2
+    ],
+    [
+     -35.12,
+     -31.73
+    ],
+    [
+     -34.17,
+     33.45
+    ],
+    [
+     -17.84,
+     33.23
+    ],
+    [
+     -12.38,
+     33.12
+    ],
+    [
+     27.78,
+     32.67
+    ],
+    [
+     30.27,
+     32.52
+    ],
+    [
+     32.8,
+     31.21
+    ],
+    [
+     34.06,
+     29.31
+    ],
+    [
+     34.67,
+     26.72
+    ],
+    [
+     33.9,
+     5.99
+    ],
+    [
+     34.79,
+     1.69
+    ],
+    [
+     34.76,
+     -1.88
+    ],
+    [
+     33.51,
+     -6.98
+    ]
+   ],
+   "top": 32.4,
+   "min": 0.0,
+   "areaM2": 4480
+  }
+ ],
+ "partsCoverage": 1.24,
+ "partsTopM": 185.0,
+ "wikidata": {
+  "id": "Q2963328",
+  "label": "Chicago Place",
+  "description": "building in Chicago, Illinois",
+  "floors": [
+   49
+  ],
+  "year": "1991",
+  "images": [
+   "Chicago Place.JPG"
+  ],
+  "commonsCategory": "Chicago Place",
+  "enwiki": "Chicago Place"
+ },
+ "wikipedia": {
+  "title": "Chicago Place",
+  "infoboxImage": "Chicago Place.JPG",
+  "infobox": {
+   "architect": "Skidmore, Owings and Merrill (mall portion) Solomon Cordwell Buenz (tower portion)",
+   "floor_count": "49",
+   "completion_date": "1991"
+  },
+  "lead": "Chicago Place is a mixed-use high-rise on the 700 block of North Michigan Avenue (between Huron and Superior) in Chicago along the Magnificent Mile, completed in 1991. The lower levels originally contained a vertical mall anchored by Saks Fifth Avenue. Above that, is a tower containing condominiums.\n\nBy 2009, the mall portion had closed and largely been abandoned, with only the Saks store remaining. The abandoned mall has frequently been the site of \"urban exploration\" videos posted online. The Saks anchor store closed on May 16, 2026.\n\n]]"
+ },
+ "city": {
+  "address": "700-700 N MICHIGAN AVE",
+  "name": "CHICAGO PLACE / SAK'S FIFTH AVENUE",
+  "stories": 49.0,
+  "yearBuilt": 1991.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 185.0,
+  "osm": 185.0,
+  "parts": 185.0
+ }
+}

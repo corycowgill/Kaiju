@@ -1,0 +1,231 @@
+{
+ "building": "b45",
+ "name": "Mid-Continental Plaza",
+ "osmRef": "way/64391613",
+ "layout": {
+  "xz": [
+   -81.2,
+   -92.3
+  ],
+  "heightM": 178.0,
+  "levels": 47,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -26.5,
+    -52.5
+   ],
+   [
+    -24.5,
+    53.5
+   ],
+   [
+    13.5,
+    53.0
+   ],
+   [
+    13.5,
+    50.5
+   ],
+   [
+    26.5,
+    50.5
+   ],
+   [
+    25.0,
+    -51.5
+   ],
+   [
+    12.0,
+    -51.5
+   ],
+   [
+    11.5,
+    -53.5
+   ]
+  ],
+  "areaM2": 5392
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mid-Continental Plaza",
+  "addr:housenumber": "55",
+  "addr:street": "East Monroe Street",
+  "building": "commercial",
+  "building:use": "office",
+  "wikidata": "Q2783742",
+  "wikipedia": "en:Mid-Continental Plaza",
+  "chicago:building_id": "357849"
+ },
+ "parts": [
+  {
+   "osm": "way/1179832209",
+   "poly": [
+    [
+     11.96,
+     -53.39
+    ],
+    [
+     12.13,
+     -51.34
+    ],
+    [
+     13.58,
+     50.64
+    ],
+    [
+     13.34,
+     53.22
+    ],
+    [
+     10.27,
+     53.21
+    ],
+    [
+     7.19,
+     53.21
+    ],
+    [
+     2.95,
+     53.27
+    ],
+    [
+     -3.15,
+     53.36
+    ],
+    [
+     -9.38,
+     53.46
+    ],
+    [
+     -13.49,
+     53.53
+    ],
+    [
+     -24.64,
+     53.56
+    ],
+    [
+     -24.68,
+     51.03
+    ],
+    [
+     -25.19,
+     15.8
+    ],
+    [
+     -25.3,
+     9.61
+    ],
+    [
+     -25.35,
+     5.23
+    ],
+    [
+     -25.41,
+     -0.73
+    ],
+    [
+     -25.47,
+     -7.01
+    ],
+    [
+     -25.52,
+     -11.07
+    ],
+    [
+     -25.58,
+     -13.49
+    ],
+    [
+     -26.48,
+     -46.85
+    ],
+    [
+     -26.58,
+     -50.28
+    ],
+    [
+     -26.64,
+     -52.62
+    ],
+    [
+     -15.34,
+     -52.85
+    ],
+    [
+     -11.39,
+     -52.92
+    ],
+    [
+     -5.12,
+     -53.06
+    ],
+    [
+     0.93,
+     -53.17
+    ],
+    [
+     5.09,
+     -53.26
+    ],
+    [
+     5.73,
+     -53.27
+    ],
+    [
+     8.6,
+     -53.35
+    ],
+    [
+     11.47,
+     -53.44
+    ]
+   ],
+   "top": 178.0,
+   "min": 0.0,
+   "areaM2": 4081,
+   "colour": "grey",
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.76,
+ "partsTopM": 178.0,
+ "wikidata": {
+  "id": "Q2783742",
+  "label": "Mid-Continental Plaza",
+  "description": "building in Chicago, Illinois, United States",
+  "floors": [
+   49
+  ],
+  "year": "1972",
+  "images": [
+   "Mid-Continental Plaza from Grant Park, Chicago, Illinois.jpg"
+  ],
+  "commonsCategory": "Mid-Continental Plaza",
+  "enwiki": "Mid-Continental Plaza"
+ },
+ "wikipedia": {
+  "title": "Mid-Continental Plaza",
+  "infoboxImage": "Mid-Continental Plaza, Chicago Loop.jpg",
+  "infobox": {
+   "architect": "Shaw and Associates",
+   "floor_count": "49",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 49",
+   "completion_date": "1972"
+  },
+  "lead": "Mid-Continental Plaza is a 583&nbsp;ft (178m) tall skyscraper in Chicago, Illinois. It was completed in 1972 and has 49 floors. Shaw and Associates designed the building, which is the 66th tallest building in Chicago. It was originally planned as two 40-story black glass towers. The top 10 floors have been converted to condominiums called The Park Monroe."
+ },
+ "city": {
+  "address": "55-55 E MONROE ST",
+  "name": "MID CONTINENTAL PLAZA",
+  "stories": 50.0,
+  "yearBuilt": 1972.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 178.0,
+  "parts": 178.0
+ }
+}

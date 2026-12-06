@@ -1,0 +1,164 @@
+{
+ "id": "blue_cross_blue_shield_tower",
+ "building": "b37",
+ "name": "Blue Cross-Blue Shield Tower",
+ "address": "300 East Randolph Street",
+ "replaces": [
+  "b37"
+ ],
+ "heightM": 227.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3d6a94",
+  "wall": "#8fa3b3",
+  "spandrel": "#4f7aa0",
+  "spandrelH": 0.3,
+  "floorM": 4.0,
+  "bayM": 1.5,
+  "zones": [
+   {
+    "from": 100,
+    "to": 104,
+    "style": "louver",
+    "wall": "#5f7f9c"
+   },
+   {
+    "from": 160,
+    "to": 164,
+    "style": "louver",
+    "wall": "#5f7f9c"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -32.91,
+     -16.65
+    ],
+    [
+     -33.43,
+     -11.91
+    ],
+    [
+     -36.83,
+     17.86
+    ],
+    [
+     -37.13,
+     20.5
+    ],
+    [
+     -37.23,
+     23.43
+    ],
+    [
+     -37.35,
+     25.52
+    ],
+    [
+     -23.91,
+     25.35
+    ],
+    [
+     0.78,
+     24.99
+    ],
+    [
+     24.22,
+     24.69
+    ],
+    [
+     38.2,
+     24.45
+    ],
+    [
+     37.47,
+     19.65
+    ],
+    [
+     32.81,
+     -13.29
+    ],
+    [
+     32.23,
+     -17.67
+    ],
+    [
+     21.65,
+     -17.46
+    ],
+    [
+     -22.93,
+     -16.8
+    ]
+   ],
+   "min": 0.0,
+   "top": 227.0
+  },
+  {
+   "poly": [
+    [
+     45.52,
+     -13.13
+    ],
+    [
+     32.81,
+     -13.29
+    ],
+    [
+     -33.43,
+     -11.91
+    ],
+    [
+     -46.27,
+     -11.5
+    ],
+    [
+     -45.88,
+     17.99
+    ],
+    [
+     -45.84,
+     20.84
+    ],
+    [
+     -37.13,
+     20.5
+    ],
+    [
+     37.47,
+     19.65
+    ],
+    [
+     42.19,
+     19.55
+    ],
+    [
+     43.92,
+     19.6
+    ],
+    [
+     46.44,
+     19.65
+    ],
+    [
+     45.82,
+     -2.63
+    ]
+   ],
+   "min": 0.0,
+   "top": 212.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/95486960",
+  "Wikidata Q885672",
+  "Wikipedia: Blue Cross Blue Shield Tower",
+  "Photo: https://commons.wikimedia.org/wiki/File:BlueCrossBlueShield7_11_10_edit.jpg"
+ ],
+ "review": "Photo: blue glass, strong floor lines, dark louvred bands at the vertical-expansion joints."
+}
