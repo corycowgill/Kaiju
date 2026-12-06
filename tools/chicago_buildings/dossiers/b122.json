@@ -1,0 +1,103 @@
+{
+ "building": "b122",
+ "name": "321 North Clark",
+ "osmRef": "way/118061326",
+ "layout": {
+  "xz": [
+   -163.6,
+   -271
+  ],
+  "heightM": 155.0,
+  "levels": 35,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -19.5,
+    33.0
+   ],
+   [
+    18.0,
+    32.0
+   ],
+   [
+    18.0,
+    19.5
+   ],
+   [
+    21.0,
+    19.5
+   ],
+   [
+    20.5,
+    -4.5
+   ],
+   [
+    17.5,
+    -4.5
+   ],
+   [
+    16.5,
+    -32.5
+   ],
+   [
+    -20.5,
+    -32.0
+   ]
+  ],
+  "areaM2": 2499
+ },
+ "podiums": [],
+ "osm": {
+  "name": "321 North Clark",
+  "old_name": "Quaker Tower",
+  "addr:housenumber": "321",
+  "addr:street": "North Clark Street",
+  "building": "office",
+  "height": "155",
+  "building:levels": "35",
+  "start_date": "1987",
+  "building:colour": "#B1BEAC",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q2308936",
+  "wikipedia": "en:321 North Clark",
+  "chicago:building_id": "814194"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2308936",
+  "label": "321 North Clark",
+  "description": "skyscraper in downtown Chicago",
+  "floors": [
+   35
+  ],
+  "year": "1987",
+  "images": [
+   "321 North Clark 2.jpg"
+  ],
+  "commonsCategory": "321 North Clark",
+  "enwiki": "321 North Clark"
+ },
+ "wikipedia": {
+  "title": "321 North Clark",
+  "infoboxImage": "321 North Clark Chicago 2021 2.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "architectural_style": "modernism",
+   "floor_count": "35",
+   "completion_date": "1987"
+  },
+  "lead": "321 North Clark at Riverfront Plaza is a 35-story, skyscraper constructed from 1983 to 1987 in Chicago, Illinois, United States. The tower was built by BCE Development Properties and designed by Skidmore, Owings & Merrill as part of the Riverfront Plaza development on the north bank of the Chicago River.\n\n321 North Clark opened in April 1987 and was named \"city development of the year\" by the Chicago Sun-Times. The building was originally named Quaker Tower after its anchor tenant, the Quaker Oats Company. Quaker moved to a new headquarters in 2002. Currently 321 North Clark is owned by Hines Interests Limited Partnership and houses the headquarters of the American Bar Association, Hummer Mower Associates, among other tenants."
+ },
+ "city": {
+  "address": "321-321 N CLARK ST",
+  "name": "QUAKER OATS BUILDING",
+  "stories": 34.0,
+  "yearBuilt": 1988.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 155.0,
+  "osm": 155.0
+ }
+}

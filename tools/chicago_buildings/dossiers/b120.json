@@ -1,0 +1,114 @@
+{
+ "building": "b120",
+ "name": "Loews Chicago Downtown",
+ "osmRef": "way/330309811",
+ "layout": {
+  "xz": [
+   27.5,
+   -306.6
+  ],
+  "heightM": 174.0,
+  "levels": 50,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -27.0,
+    26.5
+   ],
+   [
+    16.5,
+    25.5
+   ],
+   [
+    17.0,
+    28.5
+   ],
+   [
+    31.5,
+    29.5
+   ],
+   [
+    31.5,
+    -29.5
+   ],
+   [
+    11.0,
+    -29.0
+   ],
+   [
+    11.5,
+    6.0
+   ],
+   [
+    -32.0,
+    6.0
+   ],
+   [
+    -30.0,
+    24.5
+   ],
+   [
+    -27.0,
+    24.5
+   ]
+  ],
+  "areaM2": 2002
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Loews Chicago Downtown",
+  "addr:housenumber": "455",
+  "addr:street": "North Park Drive",
+  "building": "hotel",
+  "height": "174",
+  "building:levels": "50",
+  "wikidata": "Q27975185",
+  "wikipedia": "en:Loews Hotel Tower",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q27975185",
+  "label": "Loews Hotel Tower",
+  "description": "tall skyscraper hotel in Chicago Illinois",
+  "heightM": [
+   166.0
+  ],
+  "floors": [
+   49
+  ],
+  "year": "2015",
+  "architect": [
+   "Solomon Cordwell Buenz"
+  ],
+  "images": [
+   "Loews Hotel Tower in Chicago 2.jpg"
+  ],
+  "commonsCategory": "Loews Chicago Hotel",
+  "enwiki": "Loews Hotel Tower"
+ },
+ "wikipedia": {
+  "title": "Loews Hotel Tower",
+  "infoboxImage": "Loews Hotel Tower in Chicago 2.jpg",
+  "infobox": {
+   "architect": "Solomon Cordwell Buenz",
+   "floor_count": "54",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 54",
+   "completion_date": "2015"
+  },
+  "lead": "455 North Park Drive or Loews Hotel Tower, also known as Loews North Park Drive, is a 54-story tall skyscraper located at 455 North Park Drive in Chicago, Illinois that is owned by Loews Hotels. The 52-floor building has of floor space. It has 400 hotel rooms, 398 rental apartments, and assorted ballrooms, bars, restaurants and parking spaces. All apartments were sold for $240.4 million. It is based on an L-shaped twelve-storey podium. It was the tallest building built in the city in 2015.\n\nIt was designed by Chicago architects Solomon Cordwell Buenz and developed by the DRW Trading Group of Chicago. The construction cost was about $200 million."
+ },
+ "photos": [
+  {
+   "file": "Loews Hotel Tower in Chicago 2.jpg",
+   "cache": "photos/b120_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Loews_Hotel_Tower_in_Chicago_2.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 174.0,
+  "osm": 174.0,
+  "wikidata": 166.0
+ }
+}

@@ -66,6 +66,9 @@ export const ACHIEVEMENTS = Object.freeze([
     trophy('medal-titan', 'Medal Titan', 'Earn gold medals in all 24 City Challenges.', 'havoc', 'gold', 'c.gold', 24),
   ].map((a, artIndex) => ({ ...a, art: 'challenges', artIndex })),
   { ...trophy('america-first', 'America First', 'Destroyed Trump Tower in Havoc mode.', 'havoc', 'gold', 'h.trumpTower', 1), art: 'america-first' },
+  // Fusion Risk Management's HQ: 2 North Riverside Plaza, Chicago (the hero
+  // building riverside_plaza_2_n from tools/chicago_buildings)
+  { ...trophy('business-continuity', 'Business Continuity Activated!', 'Destroyed Fusion HQ at 2 North Riverside Plaza, Chicago, in Havoc mode.', 'havoc', 'gold', 'h.fusionHQ', 1), art: 'business-continuity' },
 ].map((a, icon) => Object.freeze({ ...a, icon })));
 
 // New content never revokes or expands the original Platinum requirement.
@@ -152,6 +155,7 @@ export function createAchievementTracker({ storage, now = Date.now, onUnlock = (
       if (event === 'building') {
         inc('h.buildings'); max('h.buildingsRun', ++run.buildings);
         if (value?.landmarkId === 'trump_tower' || (run.level === 'chicago' && value?.landmarkId === 'tower_401_n_wabash')) max('h.trumpTower', 1);
+        if (run.level === 'chicago' && value?.landmarkId === 'riverside_plaza_2_n') max('h.fusionHQ', 1);
       }
       else if (event === 'kill') {
         if (!['tank', 'heli', 'jet', 'mech', 'boss', 'soldier', 'artillery'].includes(value)) return;

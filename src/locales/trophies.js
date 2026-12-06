@@ -55,4 +55,5 @@ urban-surgeon|Cirujano urbano|Chirurgien urbain|都市の外科医|城市外科�
 power-specialist|Especialista en poderes|Spécialiste des pouvoirs|パワーの専門家|技能专家|Completa Prueba de poder en las seis ciudades.|Terminez Épreuve de pouvoir dans les six villes.|6都市すべてでパワートライアルをクリアする。|在全部六座城市中完成技能试炼。
 medal-titan|Titán de las medallas|Titan des médailles|メダルの巨人|奖牌巨人|Gana medallas de oro en los 24 desafíos urbanos.|Gagnez l’or dans les 24 défis urbains.|24種類すべてのシティチャレンジでゴールドメダルを獲得する。|在全部24个城市挑战中获得金牌。
 america-first|América primero|L’Amérique d’abord|アメリカ・ファースト|美国优先|Destruye Trump Tower en el modo Havoc.|Détruisez la Trump Tower en mode Havoc.|ハヴォックモードでトランプ・タワーを破壊する。|在浩劫模式中摧毁特朗普大厦。
+business-continuity|¡Continuidad de negocio activada!|Continuité d’activité activée !|事業継続プラン発動！|业务连续性计划已启动！|Destruye la sede de Fusion en 2 North Riverside Plaza, Chicago, en el modo Havoc.|Détruisez le siège de Fusion au 2 North Riverside Plaza, Chicago, en mode Havoc.|ハヴォックモードでシカゴの2 North Riverside PlazaにあるFusion本社を破壊する。|在浩劫模式中摧毁位于芝加哥 2 North Riverside Plaza 的 Fusion 总部。
 `;

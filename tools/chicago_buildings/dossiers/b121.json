@@ -1,0 +1,46 @@
+{
+ "building": "b121",
+ "name": "The Reed",
+ "osmRef": "way/1011916999",
+ "layout": {
+  "xz": [
+   -232.1,
+   79.8
+  ],
+  "heightM": 156.0,
+  "levels": 41,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    31.0,
+    19.5
+   ],
+   [
+    30.5,
+    -20.5
+   ],
+   [
+    -31.0,
+    -19.5
+   ],
+   [
+    -30.5,
+    21.0
+   ]
+  ],
+  "areaM2": 2476
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Reed",
+  "addr:housenumber": "234",
+  "addr:street": "West Polk Street",
+  "building": "residential",
+  "building:levels": "41"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 156.0
+ }
+}

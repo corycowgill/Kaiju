@@ -607,6 +607,22 @@
   "tris": 31,
   "kb": 248
  },
+ "riverside_plaza_2_n": {
+  "id": "riverside_plaza_2_n",
+  "file": "riverside_plaza_2_n.glb",
+  "bboxM": [
+   66.77,
+   93.6,
+   119.08
+  ],
+  "roofM": 93.6,
+  "originOffsetM": [
+   -0.2,
+   0.64
+  ],
+  "tris": 552,
+  "kb": 162
+ },
  "riverview_condominiums": {
   "id": "riverview_condominiums",
   "file": "riverview_condominiums.glb",

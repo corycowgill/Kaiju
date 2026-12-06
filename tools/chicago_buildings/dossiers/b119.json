@@ -1,0 +1,125 @@
+{
+ "building": "b119",
+ "name": "Fifth Third Center",
+ "osmRef": "way/148910677",
+ "layout": {
+  "xz": [
+   -302.5,
+   -59.7
+  ],
+  "heightM": 137.0,
+  "levels": 35,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -34.0,
+    -24.5
+   ],
+   [
+    -32.5,
+    25.5
+   ],
+   [
+    34.0,
+    24.0
+   ],
+   [
+    32.5,
+    -26.0
+   ]
+  ],
+  "areaM2": 3327
+ },
+ "podiums": [
+  "b569"
+ ],
+ "osm": {
+  "name": "Fifth Third Center",
+  "old_name": "Gateway Center III",
+  "addr:housenumber": "222",
+  "addr:street": "South Riverside Plaza",
+  "building": "office",
+  "height": "137",
+  "building:levels": "35",
+  "chicago:building_id": "359044"
+ },
+ "parts": [
+  {
+   "osm": "way/443259148",
+   "poly": [
+    [
+     -33.08,
+     6.0
+    ],
+    [
+     -33.0,
+     8.71
+    ],
+    [
+     -32.99,
+     9.14
+    ],
+    [
+     -31.4,
+     9.14
+    ],
+    [
+     -31.42,
+     8.63
+    ],
+    [
+     -31.47,
+     5.98
+    ],
+    [
+     -31.48,
+     5.99
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 5
+  },
+  {
+   "osm": "way/443259151",
+   "poly": [
+    [
+     -33.35,
+     -4.48
+    ],
+    [
+     -33.43,
+     -7.34
+    ],
+    [
+     -33.43,
+     -7.57
+    ],
+    [
+     -31.87,
+     -7.62
+    ],
+    [
+     -31.78,
+     -4.55
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 5
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": null,
+ "city": {
+  "address": "222-222 S RIVERSIDE PLZ",
+  "name": "GATEWAY CENTER III / 222 SOUTH RIVERSIDE PLAZA",
+  "stories": 35.0,
+  "yearBuilt": 1972.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 137.0,
+  "osm": 137.0
+ }
+}

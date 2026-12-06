@@ -17,11 +17,11 @@ function fixture(t, initial) {
   return { tracker, earned, storage, begin, has, progress, saved: () => saved };
 }
 
-test('catalogue has 55 unique illustrated trophies with mode, tier and valid targets', () => {
-  assert.equal(ACHIEVEMENTS.length, 55);
-  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.id)).size, 55);
-  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.icon)).size, 55);
-  assert.deepEqual(['havoc', 'wrestling', 'legacy'].map((mode) => ACHIEVEMENTS.filter((a) => a.mode === mode).length), [31, 20, 4]);
+test('catalogue has 56 unique illustrated trophies with mode, tier and valid targets', () => {
+  assert.equal(ACHIEVEMENTS.length, 56);
+  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.id)).size, 56);
+  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.icon)).size, 56);
+  assert.deepEqual(['havoc', 'wrestling', 'legacy'].map((mode) => ACHIEVEMENTS.filter((a) => a.mode === mode).length), [32, 20, 4]);
   for (const a of ACHIEVEMENTS) { assert.ok(a.goal > 0); assert.ok(a.points > 0); assert.ok(a.description); }
   const atlas = fs.readFileSync(new URL('../assets/ui/achievements/trophies.webp', import.meta.url));
   assert.equal(atlas.toString('ascii', 8, 12), 'WEBP');
@@ -219,4 +219,26 @@ test('Chicago Trump Tower uses its real street-address landmark ID and shares th
   reverse.begin('havoc', 'godzilla', 'nyc'); reverse.tracker.havoc('building', { landmarkId: 'trump_tower' });
   reverse.begin('havoc', 'godzilla', 'chicago'); reverse.tracker.havoc('building', { landmarkId: tower.id });
   assert.equal(reverse.earned.filter((id) => id === 'america-first').length, 1);
+});
+
+test('Business Continuity Activated! needs Fusion HQ (2 North Riverside Plaza) destroyed in a Chicago Havoc run', (t) => {
+  const f = fixture(t);
+  for (const mode of [null, 'vs', 'lone', 'wrestling']) {
+    f.begin(mode, 'godzilla', 'chicago'); f.tracker.havoc('building', { landmarkId: 'riverside_plaza_2_n' });
+    assert.ok(!f.has('business-continuity'));
+  }
+  f.begin('havoc', 'godzilla', 'nyc'); f.tracker.havoc('building', { landmarkId: 'riverside_plaza_2_n' });
+  assert.ok(!f.has('business-continuity'));
+  f.begin('havoc', 'godzilla', 'chicago');
+  for (const landmarkId of [undefined, 'civic_opera_house', '150_n_riverside']) f.tracker.havoc('building', { landmarkId });
+  assert.ok(!f.has('business-continuity'));
+  f.tracker.havoc('building', { landmarkId: 'riverside_plaza_2_n' }); f.tracker.havoc('building', { landmarkId: 'riverside_plaza_2_n' });
+  assert.ok(f.has('business-continuity'));
+  assert.equal(f.earned.filter((id) => id === 'business-continuity').length, 1);
+  assert.ok(!f.has('kaiju-immortal')); // not one of the original Platinum requirements
+  assert.ok(fixture(t, f.saved()).has('business-continuity'));
+  assert.match(fs.readFileSync(new URL('../assets/ui/achievements/business-continuity.svg', import.meta.url), 'utf8'), /<svg/);
+  // The trophy's landmark is a placed Chicago hero, also on phones
+  const heroes = fs.readFileSync(new URL('../src/levels/chicago_heroes.js', import.meta.url), 'utf8');
+  assert.match(heroes, /"id": "riverside_plaza_2_n".*"desktopOnly": false/);
 });

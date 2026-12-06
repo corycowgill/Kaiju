@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Business Continuity Activated! achievement</title>
+  <desc id="desc">A cracked limestone Art Deco office slab on the Chicago River under a flashing alarm beacon, framed in gold on navy.</desc>
+  <defs>
+    <linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#fff1b1"/><stop offset=".45" stop-color="#d9a647"/><stop offset="1" stop-color="#8a5420"/></linearGradient>
+    <linearGradient id="stone" x2="1" y2=".5"><stop stop-color="#efe6cf"/><stop offset=".55" stop-color="#cdbf9f"/><stop offset="1" stop-color="#8f8468"/></linearGradient>
+    <radialGradient id="night"><stop stop-color="#2a4d6e"/><stop offset="1" stop-color="#0b1529"/></radialGradient>
+    <radialGradient id="glow"><stop stop-color="#ff7a4a" stop-opacity=".95"/><stop offset="1" stop-color="#ff7a4a" stop-opacity="0"/></radialGradient>
+    <clipPath id="shield"><path d="M128 19 220 52v87c0 44-52 76-92 98-40-22-92-54-92-98V52Z"/></clipPath>
+  </defs>
+  <rect x="3" y="3" width="250" height="250" rx="28" fill="#0a111f" stroke="#d6a94f" stroke-width="5"/>
+  <path d="M128 19 220 52v87c0 44-52 76-92 98-40-22-92-54-92-98V52Z" fill="url(#night)" stroke="url(#gold)" stroke-width="6"/>
+  <g clip-path="url(#shield)">
+    <circle cx="128" cy="58" r="52" fill="url(#glow)"/>
+    <path d="M36 186h184v60H36Z" fill="#17466b"/>
+    <path d="M44 198h40m20 8h52m16-10h40M60 214h36m40 4h48" stroke="#5fa0cf" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <!-- the slab with stepped ends and plaza wings -->
+  <path d="M78 186V92h8V80h10V70h64v10h10v12h8v94Z" fill="url(#stone)" stroke="#5b5038" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 186v-22h18v22Zm118 0v-22h18v22Z" fill="#d8ccb0" stroke="#5b5038" stroke-width="3"/>
+  <g stroke="#3a3f47" stroke-width="3.2" opacity=".85"><path d="M90 98v80m10-94v94m10-102v102m10-102v102m10-102v102m10-102v102m10-102v102m10-94v94m10-80v80"/></g>
+  <g stroke="#cdbf9f" stroke-width="2.4"><path d="M80 110h96M80 128h96M80 146h96M80 164h96"/></g>
+  <!-- the crack and rubble -->
+  <path d="m136 70-14 34 12-2-20 38 14-4-12 50" fill="none" stroke="#1a1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="m136 70-14 34 12-2-20 38 14-4-12 50" fill="none" stroke="#ffb35c" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="m64 190 14-9 16 7 15-8 18 9 16-7 17 8 14-6 16 12H56Z" fill="#8d7d5e" stroke="#e8b65b" stroke-width="3"/>
+  <!-- alarm beacon -->
+  <path d="M114 62a14 14 0 0 1 28 0v6h-28Z" fill="#ff5a36" stroke="#3c1410" stroke-width="3"/>
+  <rect x="109" y="66" width="38" height="6" rx="2" fill="#2a2f3a" stroke="#d6a94f" stroke-width="2"/>
+  <path d="M128 36V26M103 44l-8-7M153 44l8-7M95 62H84M161 62h11" stroke="#ffd08a" stroke-width="4" stroke-linecap="round"/>
+  <!-- checklist banner: the plan is now live -->
+  <path d="M61 204h134l-12 22H73Z" fill="#101c30" stroke="url(#gold)" stroke-width="3"/>
+  <g fill="none" stroke="#ffe0a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m90 214 4 5 8-9M120 214l4 5 8-9M150 214l4 5 8-9"/></g>
+</svg>

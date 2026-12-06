@@ -1,0 +1,56 @@
+{
+ "building": "b118",
+ "name": "30 North LaSalle",
+ "osmRef": "way/108240966",
+ "layout": {
+  "xz": [
+   -201.6,
+   -151.4
+  ],
+  "heightM": 167.0,
+  "levels": 44,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    24.5,
+    22.5
+   ],
+   [
+    25.0,
+    -22.0
+   ],
+   [
+    -25.5,
+    -22.5
+   ],
+   [
+    -25.0,
+    22.5
+   ]
+  ],
+  "areaM2": 2238
+ },
+ "podiums": [],
+ "osm": {
+  "name": "30 North LaSalle",
+  "addr:housenumber": "30",
+  "addr:street": "North LaSalle Street",
+  "building": "office",
+  "height": "167",
+  "building:levels": "44",
+  "chicago:building_id": "355660",
+  "website": "https://30northlasalle.com/"
+ },
+ "parts": [],
+ "city": {
+  "address": "30-30 N LA SALLE ST",
+  "name": "30 NORTH LASALLE",
+  "stories": 44.0,
+  "yearBuilt": 1974.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 167.0,
+  "osm": 167.0
+ }
+}

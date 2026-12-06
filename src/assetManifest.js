@@ -240,6 +240,7 @@ export const ASSET_HASHES = {
   "assets/buildings/chicago/renelle_403_n_wabash_lod1.glb": "4937f332cf",
   "assets/buildings/chicago/river_north_point.glb": "7f1408760e",
   "assets/buildings/chicago/river_point.glb": "3b0d623d4e",
+  "assets/buildings/chicago/riverside_plaza_2_n.glb": "f74a4cba49",
   "assets/buildings/chicago/riverview_condominiums.glb": "202331f090",
   "assets/buildings/chicago/riverwalk.glb": "89a66b93d3",
   "assets/buildings/chicago/riverwalk_lod1.glb": "bcec38315f",

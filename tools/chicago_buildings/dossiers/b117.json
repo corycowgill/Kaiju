@@ -1,0 +1,259 @@
+{
+ "building": "b117",
+ "name": "The Pinnacle",
+ "osmRef": "way/210680531",
+ "layout": {
+  "xz": [
+   -106,
+   -409
+  ],
+  "heightM": 163.0,
+  "levels": 48,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -19.0,
+    -32.5
+   ],
+   [
+    -17.5,
+    33.0
+   ],
+   [
+    18.5,
+    32.0
+   ],
+   [
+    17.5,
+    -33.5
+   ]
+  ],
+  "areaM2": 2376
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Pinnacle",
+  "addr:housenumber": "21",
+  "addr:street": "East Huron Street",
+  "building": "apartments",
+  "height": "163",
+  "building:levels": "48",
+  "wikidata": "Q2180787",
+  "chicago:building_id": "825001"
+ },
+ "parts": [
+  {
+   "osm": "way/686189827",
+   "poly": [
+    [
+     17.92,
+     5.05
+    ],
+    [
+     14.59,
+     8.06
+    ],
+    [
+     14.43,
+     18.68
+    ],
+    [
+     13.27,
+     19.68
+    ],
+    [
+     -4.59,
+     20.28
+    ],
+    [
+     -6.06,
+     19.12
+    ],
+    [
+     -6.14,
+     7.26
+    ],
+    [
+     -7.82,
+     5.78
+    ],
+    [
+     -8.13,
+     -16.93
+    ],
+    [
+     -6.98,
+     -18.36
+    ],
+    [
+     -7.08,
+     -29.9
+    ],
+    [
+     -6.02,
+     -31.19
+    ],
+    [
+     12.51,
+     -31.42
+    ],
+    [
+     13.77,
+     -30.19
+    ],
+    [
+     14.06,
+     -19.49
+    ],
+    [
+     17.56,
+     -17.35
+    ]
+   ],
+   "top": 163.0,
+   "min": 0.0,
+   "areaM2": 1185
+  },
+  {
+   "osm": "way/686189828",
+   "poly": [
+    [
+     17.92,
+     5.05
+    ],
+    [
+     18.33,
+     31.98
+    ],
+    [
+     -17.47,
+     32.98
+    ],
+    [
+     -18.27,
+     0.43
+    ],
+    [
+     -18.22,
+     -2.5
+    ],
+    [
+     -18.83,
+     -32.55
+    ],
+    [
+     17.31,
+     -33.28
+    ],
+    [
+     17.56,
+     -17.35
+    ],
+    [
+     14.06,
+     -19.49
+    ],
+    [
+     13.77,
+     -30.19
+    ],
+    [
+     12.51,
+     -31.42
+    ],
+    [
+     -6.02,
+     -31.19
+    ],
+    [
+     -7.08,
+     -29.9
+    ],
+    [
+     -6.98,
+     -18.36
+    ],
+    [
+     -8.13,
+     -16.93
+    ],
+    [
+     -7.82,
+     5.78
+    ],
+    [
+     -6.14,
+     7.26
+    ],
+    [
+     -6.06,
+     19.12
+    ],
+    [
+     -4.59,
+     20.28
+    ],
+    [
+     13.27,
+     19.68
+    ],
+    [
+     14.43,
+     18.68
+    ],
+    [
+     14.59,
+     8.06
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 1171
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 163.0,
+ "wikidata": {
+  "id": "Q2180787",
+  "label": "The Pinnacle",
+  "description": "residential skyscraper in Chicago, Illinois",
+  "floors": [
+   49
+  ],
+  "year": "2004",
+  "architect": [
+   "Lucien Lagrange Architects"
+  ],
+  "images": [
+   "KM 6167 sears tower august 2007 D.jpg"
+  ],
+  "enwiki": "The Pinnacle (Chicago)"
+ },
+ "wikipedia": {
+  "title": "The Pinnacle (Chicago)",
+  "infobox": {
+   "architect": "Lucien Lagrange Architects",
+   "floor_count": "49",
+   "completion_date": "2004"
+  },
+  "lead": "The Pinnacle is a residential skyscraper in downtown Chicago, Illinois. It was designed by Lucien Lagrange Architects and was developed by the Fordham Company. Completed in 2004 the building measures 535&nbsp;ft (169 m) tall with 49 stories. The building houses its own on-site auto repair and wine tasting rooms."
+ },
+ "city": {
+  "address": "21-21 E HURON ST",
+  "name": "THE PINNACLE",
+  "stories": 48.0,
+  "yearBuilt": 2004.0
+ },
+ "photos": [
+  {
+   "file": "KM 6167 sears tower august 2007 D.jpg",
+   "cache": "photos/b117_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:KM_6167_sears_tower_august_2007_D.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 163.0,
+  "osm": 163.0,
+  "parts": 163.0
+ }
+}

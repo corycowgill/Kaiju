@@ -3,8 +3,9 @@ import { ACHIEVEMENTS } from './achievements.js';
 
 const number = (n) => i18n.formatNumber(Math.floor(n));
 const icon = (a, extra = '') => {
-  const artClass = a.art === 'america-first' ? 'america-first-trophy-art' : a.art === 'challenges' ? 'challenge-trophy-art' : '';
-  const position = a.art === 'america-first' ? '50% 50%' : a.art === 'challenges'
+  const own = a.art === 'america-first' || a.art === 'business-continuity'; // its own SVG
+  const artClass = own ? `${a.art}-trophy-art` : a.art === 'challenges' ? 'challenge-trophy-art' : '';
+  const position = own ? '50% 50%' : a.art === 'challenges'
     ? `${a.artIndex % 3 * 50}% ${Math.floor(a.artIndex / 3) * 100}%`
     : `${a.icon % 8 * 100 / 7}% ${Math.floor(a.icon / 8) * 20}%`;
   return `<span class="trophy-art ${artClass} ${extra}" aria-hidden="true" style="background-position:${position}"></span>`;
