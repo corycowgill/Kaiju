@@ -1,0 +1,218 @@
+{
+ "id": "plaza_440",
+ "building": "b104",
+ "name": "Plaza 440",
+ "address": "440 North Wabash Avenue",
+ "replaces": [
+  "b104"
+ ],
+ "heightM": 146.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d5cfc0",
+  "glass": "#434d56",
+  "floorM": 3.0,
+  "bayM": 1.7,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.65,
+     27.86
+    ],
+    [
+     1.11,
+     27.9
+    ],
+    [
+     2.1,
+     21.83
+    ],
+    [
+     1.39,
+     18.74
+    ],
+    [
+     2.09,
+     15.8
+    ],
+    [
+     0.62,
+     9.37
+    ],
+    [
+     4.23,
+     8.89
+    ],
+    [
+     4.12,
+     4.89
+    ],
+    [
+     20.47,
+     5.8
+    ],
+    [
+     38.98,
+     3.53
+    ],
+    [
+     38.9,
+     6.11
+    ],
+    [
+     38.84,
+     7.9
+    ],
+    [
+     41.84,
+     7.95
+    ],
+    [
+     41.44,
+     11.15
+    ],
+    [
+     40.96,
+     14.81
+    ],
+    [
+     41.79,
+     17.28
+    ],
+    [
+     40.72,
+     20.02
+    ],
+    [
+     41.69,
+     24.16
+    ],
+    [
+     42.41,
+     27.18
+    ],
+    [
+     39.65,
+     26.99
+    ],
+    [
+     39.6,
+     29.34
+    ],
+    [
+     39.55,
+     31.47
+    ],
+    [
+     28.81,
+     30.7
+    ],
+    [
+     15.47,
+     30.73
+    ],
+    [
+     4.19,
+     32.2
+    ],
+    [
+     3.99,
+     30.94
+    ]
+   ],
+   "min": 0.0,
+   "top": 146.0
+  },
+  {
+   "poly": [
+    [
+     4.12,
+     4.89
+    ],
+    [
+     4.23,
+     8.89
+    ],
+    [
+     0.62,
+     9.37
+    ],
+    [
+     2.09,
+     15.8
+    ],
+    [
+     1.39,
+     18.74
+    ],
+    [
+     2.1,
+     21.83
+    ],
+    [
+     1.11,
+     27.9
+    ],
+    [
+     3.65,
+     27.86
+    ],
+    [
+     3.99,
+     30.94
+    ],
+    [
+     1.77,
+     31.19
+    ],
+    [
+     1.96,
+     33.0
+    ],
+    [
+     -40.82,
+     33.83
+    ],
+    [
+     -42.56,
+     -31.91
+    ],
+    [
+     -25.54,
+     -32.25
+    ],
+    [
+     -12.84,
+     -32.51
+    ],
+    [
+     -11.8,
+     -2.44
+    ],
+    [
+     -11.29,
+     3.37
+    ],
+    [
+     3.58,
+     3.27
+    ]
+   ],
+   "min": 0.0,
+   "top": 54.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/153291615",
+  "Wikidata Q7203573",
+  "Wikipedia: Plaza 440",
+  "Photo: https://commons.wikimedia.org/wiki/File:Plaza_440_Private_Residences%2C_440_N_Wabash_Ave%2C_Chicago%2C_Illinois_USA%2C_Wide_Shot_Between_Trump_Tower_and_River_Plaza.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:Plaza_440_Private_Residences%2C_440_N_Wabash_Ave%2C_Chicago%2C_Illinois_USA%2C_Wide_Shot_Between_Trump_Tower_and_River_Plaza.jpg"
+ ],
+ "review": "Photo: pale concrete residential tower with rounded bays."
+}

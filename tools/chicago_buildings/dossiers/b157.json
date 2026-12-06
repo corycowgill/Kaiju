@@ -1,0 +1,98 @@
+{
+ "building": "b157",
+ "name": "LaSalle - Wacker Building",
+ "osmRef": "way/124873924",
+ "layout": {
+  "xz": [
+   -186.5,
+   -232.5
+  ],
+  "heightM": 156.0,
+  "levels": 41,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    20.5,
+    -22.5
+   ],
+   [
+    -21.5,
+    -22.5
+   ],
+   [
+    -21.0,
+    22.5
+   ],
+   [
+    21.0,
+    22.0
+   ]
+  ],
+  "areaM2": 1880
+ },
+ "podiums": [],
+ "osm": {
+  "name": "LaSalle - Wacker Building",
+  "addr:housenumber": "221",
+  "addr:street": "North LaSalle Street",
+  "building": "office",
+  "height": "156",
+  "building:levels": "41",
+  "wikidata": "Q1960267",
+  "chicago:building_id": "352495"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1960267",
+  "label": "LaSalle-Wacker Building",
+  "description": "office in Illinois, United States",
+  "floors": [
+   41
+  ],
+  "year": "1930",
+  "architect": [
+   "Holabird & Root"
+  ],
+  "style": [
+   "Art Deco"
+  ],
+  "images": [
+   "LaSalle-Wacker Building, Chicago in May 2016.jpg"
+  ],
+  "commonsCategory": "LaSalle-Wacker Building",
+  "enwiki": "LaSalle–Wacker Building"
+ },
+ "wikipedia": {
+  "title": "LaSalle–Wacker Building",
+  "infoboxImage": "LaSalle-Wacker Building, Chicago in May 2016.jpg",
+  "infobox": {
+   "architect": "Holabird and Root",
+   "architectural_style": "Art Deco",
+   "floor_count": "41",
+   "roof": "| top_floor =",
+   "antenna_spire": "| floor_count = 41",
+   "completion_date": "1930"
+  },
+  "lead": "The LaSalle–Wacker Building, at 221 North LaSalle Street (also known as 121 West Wacker Drive), is a 41-story skyscraper at the north end of the LaSalle Street canyon in the Loop community area of Chicago, Illinois, United States.",
+  "sections": {
+   "Design": "Originally planned as a 37-story building, the developer bought an L-shaped building aside original lot and expanded the site. Clad in limestone and granite, the Holabird and Root-designed structure (Andrew Rebori was the associate architect) serves as an office building. When built, the beacon on the top of the building could be seen from as far as 200 miles. As with other buildings in Chicago, the structure is upwardly lit at night with moonlight, and the peak of building is typically lit in cobalt blue. The nights illumination design was a common contemporary Chicago architectural theme, seen also in the Wrigley Building, Tribune Tower, Jewelers Building, Palmolive Building, and Chicago Board of Trade Building."
+  }
+ },
+ "city": {
+  "address": "221-225 N LA SALLE ST",
+  "name": "LASALLE-WACKER BUILDING",
+  "stories": 41.0,
+  "yearBuilt": 1930.0
+ },
+ "photos": [
+  {
+   "file": "LaSalle-Wacker Building, Chicago in May 2016.jpg",
+   "cache": "photos/b157_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:LaSalle-Wacker_Building%2C_Chicago_in_May_2016.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 156.0,
+  "osm": 156.0
+ }
+}

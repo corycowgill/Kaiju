@@ -1,0 +1,143 @@
+{
+ "id": "nbc_tower",
+ "building": "b112",
+ "name": "NBC Tower",
+ "address": "454 North Columbus Drive",
+ "replaces": [
+  "b112"
+ ],
+ "heightM": 151.5,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#d6cdb8",
+  "glass": "#3a434c",
+  "spandrel": "#a39a86",
+  "mullion": 0.4,
+  "spandrelH": 0.3,
+  "floorM": 3.8,
+  "bayM": 1.9
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -35.23,
+     -14.56
+    ],
+    [
+     -31.25,
+     -14.6
+    ],
+    [
+     -31.35,
+     -20.61
+    ],
+    [
+     31.22,
+     -21.57
+    ],
+    [
+     31.64,
+     -16.01
+    ],
+    [
+     35.96,
+     -16.07
+    ],
+    [
+     36.02,
+     -6.85
+    ],
+    [
+     37.79,
+     -4.97
+    ],
+    [
+     37.92,
+     3.35
+    ],
+    [
+     36.31,
+     5.2
+    ],
+    [
+     36.02,
+     13.04
+    ],
+    [
+     31.61,
+     13.16
+    ],
+    [
+     31.66,
+     18.98
+    ],
+    [
+     24.3,
+     19.31
+    ],
+    [
+     10.63,
+     19.93
+    ],
+    [
+     -0.19,
+     20.16
+    ],
+    [
+     -31.08,
+     21.28
+    ],
+    [
+     -31.14,
+     15.72
+    ],
+    [
+     -34.57,
+     15.79
+    ],
+    [
+     -34.79,
+     7.29
+    ],
+    [
+     -36.93,
+     4.81
+    ],
+    [
+     -37.89,
+     1.47
+    ],
+    [
+     -36.94,
+     -3.05
+    ],
+    [
+     -34.91,
+     -5.01
+    ]
+   ],
+   "min": 0.0,
+   "top": 151.5
+  }
+ ],
+ "extras": [
+  {
+   "type": "spire",
+   "x": 0.2,
+   "z": 2.3,
+   "base": 151.5,
+   "top": 191,
+   "r": 2.0,
+   "rTop": 0.3
+  }
+ ],
+ "sources": [
+  "OpenStreetMap way/153567403",
+  "Wikidata Q1810949",
+  "Wikipedia: NBC Tower",
+  "Photo: https://commons.wikimedia.org/wiki/File:NBC_Tower_070723.jpg"
+ ],
+ "review": "Photo (night): limestone Deco-revival tower with flying buttresses and a spire to 191 m (spire added)."
+}

@@ -1,0 +1,60 @@
+{
+ "id": "oneeleven",
+ "building": "b97",
+ "name": "OneEleven",
+ "address": "111 West Wacker Drive",
+ "replaces": [
+  "b97"
+ ],
+ "heightM": 190.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3a6a98",
+  "wall": "#b6c4d0",
+  "spandrel": "#4879a6",
+  "floorM": 3.3,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     -21.5
+    ],
+    [
+     -18.0,
+     -19.5
+    ],
+    [
+     -24.5,
+     -19.5
+    ],
+    [
+     -24.0,
+     21.5
+    ],
+    [
+     24.5,
+     21.5
+    ],
+    [
+     24.5,
+     -22.0
+    ]
+   ],
+   "min": 0,
+   "top": 190.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124865463",
+  "Wikidata Q2302438",
+  "Wikipedia: OneEleven",
+  "Photo: https://commons.wikimedia.org/wiki/File:OneEleven%2C_Chicago_in_May_2016.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:WaterviewChicago04_05_08.jpg"
+ ],
+ "review": "Photo: deep blue glass with a slot near the top (OneEleven)."
+}

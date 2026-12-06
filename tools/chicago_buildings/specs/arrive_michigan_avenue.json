@@ -1,0 +1,48 @@
+{
+ "id": "arrive_michigan_avenue",
+ "building": "b98",
+ "name": "Arrive Michigan Avenue",
+ "address": "1326 South Michigan Avenue",
+ "replaces": [
+  "b98"
+ ],
+ "heightM": 178.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c2ccd3",
+  "spandrel": "#628cab",
+  "floorM": 3.2,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.5,
+     -23.0
+    ],
+    [
+     -25.5,
+     23.5
+    ],
+    [
+     25.0,
+     23.0
+    ],
+    [
+     25.0,
+     -23.5
+    ]
+   ],
+   "min": 0,
+   "top": 178.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/313781973"
+ ],
+ "review": "No usable Commons photo; facade from the tags and the written record, low confidence: recheck when a photo is found. Recent glass residential tower on Michigan Ave."
+}

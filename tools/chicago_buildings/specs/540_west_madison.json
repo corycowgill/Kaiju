@@ -1,0 +1,133 @@
+{
+ "id": "540_west_madison",
+ "building": "b107",
+ "name": "540 West Madison",
+ "address": "540 West Madison Street",
+ "replaces": [
+  "b107"
+ ],
+ "heightM": 104.4,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#aeb8b0",
+  "glass": "#4d7a6e",
+  "spandrelH": 0.35,
+  "floorM": 4.1,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -8.87,
+     -55.94
+    ],
+    [
+     -0.79,
+     -56.01
+    ],
+    [
+     6.72,
+     -56.09
+    ],
+    [
+     6.75,
+     -53.35
+    ],
+    [
+     10.71,
+     -53.39
+    ],
+    [
+     14.67,
+     -53.44
+    ],
+    [
+     14.65,
+     -56.13
+    ],
+    [
+     29.42,
+     -56.28
+    ],
+    [
+     29.8,
+     -20.21
+    ],
+    [
+     30.4,
+     36.06
+    ],
+    [
+     30.6,
+     55.23
+    ],
+    [
+     19.99,
+     44.95
+    ],
+    [
+     -8.11,
+     17.73
+    ],
+    [
+     -8.68,
+     -37.67
+    ]
+   ],
+   "min": 0.0,
+   "top": 104.4
+  },
+  {
+   "poly": [
+    [
+     -28.61,
+     45.72
+    ],
+    [
+     -29.86,
+     -32.4
+    ],
+    [
+     -29.93,
+     -37.37
+    ],
+    [
+     -21.56,
+     -37.49
+    ],
+    [
+     -13.86,
+     -37.6
+    ],
+    [
+     -8.68,
+     -37.67
+    ],
+    [
+     -8.11,
+     17.73
+    ],
+    [
+     19.99,
+     44.95
+    ],
+    [
+     16.86,
+     44.93
+    ]
+   ],
+   "min": 0.0,
+   "top": 21.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/149215041",
+  "Wikidata Q4856038",
+  "Wikipedia: 540 West Madison",
+  "Photo: https://commons.wikimedia.org/wiki/File:540_West_Madison_Street.jpg"
+ ],
+ "review": "Photo: green glass bands with a steel exoskeleton and sloping face."
+}

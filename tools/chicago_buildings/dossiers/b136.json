@@ -1,0 +1,210 @@
+{
+ "building": "b136",
+ "name": "340 on the Park",
+ "osmRef": "way/95486949",
+ "layout": {
+  "xz": [
+   32.3,
+   -194.2
+  ],
+  "heightM": 205.0,
+  "levels": 62,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -30.5,
+    12.0
+   ],
+   [
+    13.0,
+    11.5
+   ],
+   [
+    12.5,
+    9.0
+   ],
+   [
+    26.0,
+    8.5
+   ],
+   [
+    26.0,
+    -2.5
+   ],
+   [
+    29.5,
+    -6.5
+   ],
+   [
+    6.0,
+    -12.0
+   ],
+   [
+    -29.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 1291
+ },
+ "podiums": [],
+ "osm": {
+  "name": "340 on the Park",
+  "addr:housenumber": "340",
+  "addr:street": "East Randolph Street",
+  "building": "apartments",
+  "building:levels": "62",
+  "start_date": "2007",
+  "wikidata": "Q226246",
+  "wikipedia": "en:340 on the Park",
+  "chicago:building_id": "843458"
+ },
+ "parts": [
+  {
+   "osm": "way/284789056",
+   "poly": [
+    [
+     -29.18,
+     -14.44
+    ],
+    [
+     -30.37,
+     11.88
+    ],
+    [
+     12.85,
+     11.38
+    ],
+    [
+     12.71,
+     9.0
+    ],
+    [
+     15.98,
+     8.91
+    ],
+    [
+     25.83,
+     -2.52
+    ],
+    [
+     29.66,
+     -6.33
+    ],
+    [
+     16.72,
+     -9.8
+    ],
+    [
+     12.36,
+     -10.63
+    ],
+    [
+     6.12,
+     -11.96
+    ],
+    [
+     -6.89,
+     -13.64
+    ],
+    [
+     -21.26,
+     -14.36
+    ],
+    [
+     -25.95,
+     -14.58
+    ]
+   ],
+   "top": 205.0,
+   "min": 0.0,
+   "areaM2": 1248,
+   "roof_shape": "flat",
+   "colour": "#7592A1",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/284789058",
+   "poly": [
+    [
+     15.98,
+     8.91
+    ],
+    [
+     22.56,
+     8.8
+    ],
+    [
+     25.77,
+     8.74
+    ],
+    [
+     25.83,
+     -2.52
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 55,
+   "roof_shape": "flat",
+   "colour": "#7592A1",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 205.0,
+ "wikidata": {
+  "id": "Q226246",
+  "label": "340 on the Park",
+  "description": "architectural structure",
+  "heightM": [
+   205.0
+  ],
+  "floors": [
+   62
+  ],
+  "year": "2007",
+  "architect": [
+   "Solomon Cordwell Buenz"
+  ],
+  "images": [
+   "340OnThePark 06 03 07.jpg"
+  ],
+  "commonsCategory": "340 on the Park",
+  "enwiki": "340 on the Park"
+ },
+ "wikipedia": {
+  "title": "340 on the Park",
+  "infoboxImage": "340 on the Park, Chicago in May 2016.jpg",
+  "infobox": {
+   "architect": "Solomon Cordwell Buenz & Associates",
+   "floor_count": "62",
+   "completion_date": "2007"
+  },
+  "lead": "340 on the Park is a residential tower in the Lakeshore East development of the neighborhood of New Eastside/ East Loop Chicago completed in 2007. The building was the tallest all-residential building in Chicago until the completion of One Museum Park.\n\nThe architectural firm Solomon Cordwell Buenz designed the tower and it was built by Magellan Development. The structural engineering firm Magnusson Klemencic Associates designed the building using prestressed concrete in order increase the floor-to-ceiling heights. James McHugh Construction Co installed post-tensioning tendons supplied by Amsysco Inc.\n\n340 on the Park is set flush next to Randolph Street, allowing unobstructed views of Millennium Park, Grant Park, The Park at Lakeshore East and Lake Michigan. The tower's design also allows for nearby buildings to maintain some views of the park.\n\n340 on the Park was the first residential tower in the Midwestern United States to achieve Silver LEED certification for its \"green\" design, including a large winter garden for residents. Additional benefits include a connection to the Chicago Pedway system, low-flow water fixtures for both residential and public spaces, and energy-efficient fixtures such as lights and mechanical equipment.\n\nThe north side of the building is contoured so that views from The Buckingham next to the building are not interfered with.\n]]"
+ },
+ "city": {
+  "address": "340-340 E RANDOLPH ST",
+  "name": "340 on the Park",
+  "stories": 64.0,
+  "yearBuilt": 2006.0
+ },
+ "photos": [
+  {
+   "file": "340 on the Park, Chicago in May 2016.jpg",
+   "cache": "photos/b136_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:340_on_the_Park%2C_Chicago_in_May_2016.jpg"
+  },
+  {
+   "file": "340OnThePark 06 03 07.jpg",
+   "cache": "photos/b136_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:340OnThePark_06_03_07.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 205.0,
+  "parts": 205.0,
+  "wikidata": 205.0
+ }
+}

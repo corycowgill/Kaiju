@@ -1,0 +1,177 @@
+{
+ "building": "b149",
+ "name": "200 South Wacker",
+ "osmRef": "way/64888042",
+ "layout": {
+  "xz": [
+   -274.9,
+   -66.4
+  ],
+  "heightM": 152.0,
+  "levels": 41,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    21.0,
+    21.0
+   ],
+   [
+    20.5,
+    -28.5
+   ],
+   [
+    -29.5,
+    -19.5
+   ],
+   [
+    -21.5,
+    21.5
+   ]
+  ],
+  "areaM2": 2113
+ },
+ "podiums": [],
+ "osm": {
+  "name": "200 South Wacker",
+  "addr:housenumber": "200",
+  "addr:street": "South Wacker Drive",
+  "building": "commercial",
+  "building:use": "office",
+  "height": "152",
+  "building:levels": "41",
+  "wikidata": "Q2739407",
+  "wikipedia": "en:200 South Wacker Drive",
+  "chicago:building_id": "358869"
+ },
+ "parts": [
+  {
+   "osm": "way/1580945198",
+   "poly": [
+    [
+     -18.5,
+     0.08
+    ],
+    [
+     0.14,
+     -22.48
+    ],
+    [
+     8.62,
+     -15.56
+    ],
+    [
+     -10.0,
+     7.0
+    ]
+   ],
+   "top": 152.0,
+   "min": 0.0,
+   "areaM2": 320
+  },
+  {
+   "osm": "way/1580945197",
+   "poly": [
+    [
+     -20.59,
+     21.91
+    ],
+    [
+     -28.2,
+     -20.03
+    ],
+    [
+     17.67,
+     -28.39
+    ],
+    [
+     21.24,
+     -29.06
+    ]
+   ],
+   "top": 149.0,
+   "min": 0.0,
+   "areaM2": 1071,
+   "roof_shape": "flat"
+  },
+  {
+   "osm": "way/1580945196",
+   "poly": [
+    [
+     21.24,
+     -29.06
+    ],
+    [
+     21.59,
+     18.36
+    ],
+    [
+     21.69,
+     21.12
+    ],
+    [
+     -4.1,
+     21.44
+    ],
+    [
+     -20.59,
+     21.91
+    ]
+   ],
+   "top": 124.0,
+   "min": 0.0,
+   "areaM2": 1056,
+   "roof_shape": "flat"
+  }
+ ],
+ "partsCoverage": 1.16,
+ "partsTopM": 152.0,
+ "wikidata": {
+  "id": "Q2739407",
+  "label": "200 South Wacker Drive",
+  "description": "office in Chicago, Illinois",
+  "floors": [
+   41
+  ],
+  "year": "1981",
+  "images": [
+   "200 S. Wacker West View.jpg"
+  ],
+  "commonsCategory": "200 South Wacker",
+  "enwiki": "200 South Wacker Drive"
+ },
+ "wikipedia": {
+  "title": "200 South Wacker Drive",
+  "infoboxImage": "200 South Wacker, Chicago, Illinois.jpg",
+  "infobox": {
+   "architect": "Harry Weese Associates",
+   "floor_count": "41",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 41",
+   "completion_date": "1981"
+  },
+  "lead": "200 South Wacker Drive is a high-rise office building located in Chicago, Illinois. Construction of the building began in 1979 and was completed in 1981. Harry Weese Associates designed the building, which has 41 stories and stands at a height of 500&nbsp;ft (152m), making it the 92nd tallest building in Chicago."
+ },
+ "city": {
+  "address": "200-200 S WACKER DR",
+  "name": "200 SOUTH WACKER",
+  "stories": 41.0,
+  "yearBuilt": 1981.0
+ },
+ "photos": [
+  {
+   "file": "200 South Wacker, Chicago, Illinois.jpg",
+   "cache": "photos/b149_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:200_South_Wacker%2C_Chicago%2C_Illinois.jpg"
+  },
+  {
+   "file": "200 S. Wacker West View.jpg",
+   "cache": "photos/b149_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:200_S._Wacker_West_View.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 152.0,
+  "osm": 152.0,
+  "parts": 152.0
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "building": "b153",
+ "name": "The Coast at Lakeshore East",
+ "osmRef": "way/235391301",
+ "layout": {
+  "xz": [
+   35.2,
+   -248.2
+  ],
+  "heightM": 141.5,
+  "levels": 37,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -22.5,
+    -27.0
+   ],
+   [
+    -22.0,
+    -0.5
+   ],
+   [
+    -19.0,
+    -1.0
+   ],
+   [
+    -19.0,
+    3.5
+   ],
+   [
+    -21.5,
+    3.5
+   ],
+   [
+    -21.5,
+    28.0
+   ],
+   [
+    22.5,
+    27.0
+   ],
+   [
+    21.0,
+    -27.5
+   ]
+  ],
+  "areaM2": 2378
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Coast at Lakeshore East",
+  "addr:housenumber": "345",
+  "addr:street": "East Wacker Drive",
+  "building": "apartments",
+  "wikidata": "Q5138215"
+ },
+ "parts": [
+  {
+   "osm": "way/235391305",
+   "poly": [
+    [
+     -19.15,
+     -0.77
+    ],
+    [
+     21.51,
+     -1.32
+    ],
+    [
+     21.34,
+     -21.5
+    ],
+    [
+     21.2,
+     -27.43
+    ],
+    [
+     -22.54,
+     -26.92
+    ],
+    [
+     -22.02,
+     -0.66
+    ]
+   ],
+   "top": 141.48,
+   "min": 0.0,
+   "areaM2": 1142
+  }
+ ],
+ "partsCoverage": 0.48,
+ "partsTopM": 141.48,
+ "wikidata": {
+  "id": "Q5138215",
+  "label": "Coast at Lakeshore East",
+  "description": "Chicago residential skyscraper",
+  "floors": [
+   51
+  ],
+  "year": "2013",
+  "architect": [
+   "bKL Architecture"
+  ],
+  "images": [
+   "20120623 Coast at Lakeshore East.JPG"
+  ],
+  "commonsCategory": "Coast at Lakeshore East",
+  "enwiki": "Coast at Lakeshore East"
+ },
+ "wikipedia": {
+  "title": "Coast at Lakeshore East",
+  "infoboxImage": "20170924 Coast at Lakeshore East.jpg",
+  "infobox": {
+   "architect": "bKL Architecture",
+   "floor_count": "51",
+   "antenna_spire": "|height =",
+   "completion_date": "2013"
+  },
+  "lead": "Coast at Lakeshore East (sometimes Coast), originally known as Lakeshore East Building 2-A, is a 46-story residential skyscraper in the Lakeshore East development in the Loop community area of downtown Chicago. The building is located at 345 East Wacker Drive. It is the eighth 21st century skyscraper at Lakeshore East. It is the first smoke-free residential building in Lakeshore East.\n\nGroundbreaking for the building occurred in June 2011 and occupancy is expected to commence in 2013. The tower is designed by the architectural firm of bKL Architecture LLC, while Magellan Development Group is the developer along with its equity partner, JPMorgan Asset Management. James McHugh Construction Co., which has constructed six buildings at Lakeshore East, is the general contractor for the new tower. Magellan was informed by the City of Chicago that it would not be granted public way permits for scaffolding during May 2012 due to the 2012 NATO Summit held in Chicago. They also spoke with the Federal Bureau of Investigation and United States Secret Service on the issue and did not apply for permits after gathering information. In November 2011, the designing architectural firm disbanded. Chicago Tribune architecture critic Blair Kamin has described the building as \"a boxy, 49-story, metal-and-glass apartment tower\". Coast will comprise 499 apartments, retail space, a 272-car parking facility, amenities such as an outdoor pool and landscaped deck, a fitness center, resident lounge, business center, media room, and an indoor spa. As of June 2011 initial occupancy was targeted for February 2013. In February 2013, leasing offices opened for occupancy beginning in March 2013."
+ },
+ "photos": [
+  {
+   "file": "20170924 Coast at Lakeshore East.jpg",
+   "cache": "photos/b153_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20170924_Coast_at_Lakeshore_East.jpg"
+  },
+  {
+   "file": "20120623 Coast at Lakeshore East.JPG",
+   "cache": "photos/b153_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20120623_Coast_at_Lakeshore_East.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 141.5,
+  "parts": 141.48
+ }
+}

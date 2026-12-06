@@ -1,0 +1,92 @@
+{
+ "building": "b132",
+ "name": "191 North Wacker",
+ "osmRef": "way/147013355",
+ "layout": {
+  "xz": [
+   -260.8,
+   -207.2
+  ],
+  "heightM": 157.0,
+  "levels": 37,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -21.0,
+    27.0
+   ],
+   [
+    21.5,
+    26.5
+   ],
+   [
+    20.5,
+    -27.5
+   ],
+   [
+    -22.0,
+    -26.5
+   ]
+  ],
+  "areaM2": 2285
+ },
+ "podiums": [],
+ "osm": {
+  "name": "191 North Wacker",
+  "addr:housenumber": "191",
+  "addr:street": "North Wacker Drive",
+  "building": "office",
+  "height": "157",
+  "building:levels": "37",
+  "wikidata": "Q2731989",
+  "wikipedia": "en:191 North Wacker",
+  "chicago:building_id": "814363"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2731989",
+  "label": "191 North Wacker",
+  "description": "skyscraper in Chicago, Illinois",
+  "floors": [
+   37
+  ],
+  "year": "2002",
+  "architect": [
+   "Kohn Pedersen Fox"
+  ],
+  "images": [
+   "191-n-wacker.jpg"
+  ],
+  "commonsCategory": "191 North Wacker",
+  "enwiki": "191 North Wacker"
+ },
+ "wikipedia": {
+  "title": "191 North Wacker",
+  "infoboxImage": "191-n-wacker.jpg",
+  "infobox": {
+   "architect": "Kohn Pedersen Fox",
+   "floor_count": "37",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 37",
+   "completion_date": "2002"
+  },
+  "lead": "191 North Wacker is a 516&nbsp;ft (157m) tall skyscraper in Chicago, Illinois. It was constructed from 2000 to 2002 and has 37 floors, 14 elevators, and 737,759 square feet of floor space. Kohn Pedersen Fox Associates designed the building, which is the 77th tallest in Chicago. Tenants include LSC Communications."
+ },
+ "city": {
+  "address": "191-191 N WACKER DR",
+  "name": "191 NORTH WACKER",
+  "stories": 37.0,
+  "yearBuilt": 2002.0
+ },
+ "photos": [
+  {
+   "file": "191-n-wacker.jpg",
+   "cache": "photos/b132_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:191-n-wacker.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 157.0,
+  "osm": 157.0
+ }
+}

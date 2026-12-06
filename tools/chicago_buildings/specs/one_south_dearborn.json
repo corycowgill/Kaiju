@@ -1,0 +1,52 @@
+{
+ "id": "one_south_dearborn",
+ "building": "b101",
+ "name": "One South Dearborn",
+ "address": "1 South Dearborn Street",
+ "replaces": [
+  "b101"
+ ],
+ "heightM": 174.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a7ba3",
+  "wall": "#c2ced7",
+  "spandrel": "#5b8bb0",
+  "floorM": 4.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.0,
+     -27.5
+    ],
+    [
+     -21.5,
+     28.5
+    ],
+    [
+     22.5,
+     27.5
+    ],
+    [
+     21.0,
+     -28.5
+    ]
+   ],
+   "min": 0,
+   "top": 174.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124865479",
+  "Wikidata Q2736389",
+  "Wikipedia: One South Dearborn",
+  "Photo: https://commons.wikimedia.org/wiki/File:2006-03-30_1760x2640_chicago_1_south_dearborn.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:2006-03-30_1760x2640_chicago_1_south_dearborn.jpg"
+ ],
+ "review": "Photo: blue glass, glass screen walls rising past the roof."
+}

@@ -1,0 +1,113 @@
+{
+ "building": "b131",
+ "name": "333 Wacker Drive",
+ "osmRef": "way/116017092",
+ "layout": {
+  "xz": [
+   -251.4,
+   -223.2
+  ],
+  "heightM": 148.0,
+  "levels": 36,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -39.0,
+    28.0
+   ],
+   [
+    1.0,
+    28.0
+   ],
+   [
+    27.5,
+    0.5
+   ],
+   [
+    27.0,
+    -39.0
+   ],
+   [
+    2.5,
+    -27.5
+   ],
+   [
+    -14.0,
+    -14.0
+   ],
+   [
+    -31.0,
+    8.5
+   ]
+  ],
+  "areaM2": 2565
+ },
+ "podiums": [],
+ "osm": {
+  "name": "333 Wacker Drive",
+  "addr:housenumber": "333",
+  "addr:street": "West Wacker Drive",
+  "building": "office",
+  "height": "148",
+  "building:levels": "36",
+  "building:colour": "#7db9c4",
+  "building:material": "glass",
+  "wikidata": "Q225835",
+  "wikipedia": "en:333 Wacker Drive",
+  "chicago:building_id": "352713"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q225835",
+  "label": "333 Wacker Drive",
+  "description": "architectural structure",
+  "floors": [
+   36
+  ],
+  "year": "1983",
+  "architect": [
+   "Kohn Pedersen Fox"
+  ],
+  "images": [
+   "333 Wacker Drive Chicago.jpg"
+  ],
+  "commonsCategory": "333 Wacker Drive",
+  "enwiki": "333 Wacker Drive"
+ },
+ "wikipedia": {
+  "title": "333 Wacker Drive",
+  "infoboxImage": "330 West Wacker Chicago 2021.jpg",
+  "infobox": {
+   "architect": "Kohn Pedersen FoxHKS",
+   "floor_count": "36",
+   "top_floor": "| floor_count = 36",
+   "completion_date": "1983"
+  },
+  "lead": "333 West Wacker Drive is a high-rise office building in Chicago, Illinois owned by Beacon Capital Partners. It is noted for its reflection of the curves of the Chicago River on its river-facing side. The building has 36 stories.",
+  "sections": {
+   "Design features": "On the side facing the Chicago River, the building features a curved green glass façade, while on the other side the building adheres to the usual rectangular street grid. This results in its \"slice of pie\" shape. The glass reflects both the sky and the river flowing next to it. The architecture firm Kohn Pedersen Fox Associates who designed 333 also designed the high-rise buildings 225 W Wacker to the east, and 191 N Wacker Drive to the south.\nThe building marks the division between North Wacker Drive and West Wacker Drive as the street makes a 90 degree turn. Based on the Chicago grid system for street numbers, if the building had been given an address on North Wacker, the street number would have been an odd number between 200 and 300."
+  }
+ },
+ "city": {
+  "address": "333-333 W WACKER DR",
+  "name": "NUVEEN / 333 WEST WACKER",
+  "stories": 36.0,
+  "yearBuilt": 1983.0
+ },
+ "photos": [
+  {
+   "file": "330 West Wacker Chicago 2021.jpg",
+   "cache": "photos/b131_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:330_West_Wacker_Chicago_2021.jpg"
+  },
+  {
+   "file": "333 Wacker Drive Chicago.jpg",
+   "cache": "photos/b131_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:333_Wacker_Drive_Chicago.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 148.0,
+  "osm": 148.0
+ }
+}

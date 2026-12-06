@@ -1,0 +1,98 @@
+{
+ "building": "b143",
+ "name": "Dirksen Federal Building and US Courthouse",
+ "osmRef": "way/73693773",
+ "layout": {
+  "xz": [
+   -136.2,
+   -62.3
+  ],
+  "heightM": 117.0,
+  "levels": 30,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -16.0,
+    55.5
+   ],
+   [
+    19.0,
+    55.5
+   ],
+   [
+    16.0,
+    -56.0
+   ],
+   [
+    -18.0,
+    -55.0
+   ]
+  ],
+  "areaM2": 3831
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Dirksen Federal Building and US Courthouse",
+  "addr:housenumber": "219",
+  "addr:street": "South Dearborn Street",
+  "building": "government",
+  "height": "117",
+  "building:levels": "30",
+  "architect": "Ludwig Mies van der Rohe",
+  "wikidata": "Q5417036",
+  "wikipedia": "en:Everett McKinley Dirksen United States Courthouse",
+  "chicago:building_id": "358763",
+  "amenity": "courthouse"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5417036",
+  "label": "Everett McKinley Dirksen United States Courthouse",
+  "description": "government office building in Chicago, Illinois",
+  "year": "1964",
+  "architect": [
+   "Ludwig Mies van der Rohe"
+  ],
+  "images": [
+   "Dirksen United States Courthouse, Chicago Loop, Chicago, Illinois (11004376983).jpg"
+  ],
+  "commonsCategory": "Dirksen Federal Building",
+  "enwiki": "Everett McKinley Dirksen United States Courthouse"
+ },
+ "wikipedia": {
+  "title": "Everett McKinley Dirksen United States Courthouse",
+  "infoboxImage": "Chicago Federal Center.jpg",
+  "infobox": {
+   "architect": "Ludwig Mies van der Rohe",
+   "architectural_style": "international style",
+   "floor_count": "27 floors"
+  },
+  "lead": "The Everett McKinley Dirksen United States Courthouse, commonly referred to as the Dirksen Federal Building, is a skyscraper in the Chicago Loop at 219 South Dearborn Street. It was designed by Ludwig Mies van der Rohe and completed in 1964. The building is tall with 30 floors; it was named for U.S. Congressman Everett Dirksen. \n\nThe building houses the United States Court of Appeals for the Seventh Circuit, the United States District Court for the Northern District of Illinois, the United States Bankruptcy Court, the United States Marshal for the Northern District of Illinois, United States Attorney for the Northern District of Illinois, and local offices for various court-related federal agencies, such as the Federal Public Defender, United States Probation Service, United States Trustee, and National Labor Relations Board. \n\nIt is one of three buildings making up the modernist Chicago Federal Center complex designed by van der Rohe, along with Federal Plaza, the U.S. Post Office (Loop Station) and the Kluczynski Federal Building. Separate from the Federal Plaza, but opposite the Kluczynski Building across Jackson Boulevard, is the Metcalfe Federal Building.",
+  "sections": {
+   "Architecture": "]]\nThe Federal Center extends over two blocks; a one-block site, bounded by Jackson, Clark, Adams, and Dearborn streets, contains the John C. Kluczynski Federal Building and U.S. Post Office Loop Station, while a parcel on an adjacent block to the east contains the courthouse. A glass-enclosed great hall, wide and high, spans the center of the courthouse, serving as a visual gateway through the complex. From State Street on the east, one can look west down Quincy Street, through the courthouse, across Dearborn Street to the central plaza and post office beyond.\nTo its northwest is the freestanding Loop Station post office, which is one story with two workroom levels below grade. Directly across the street from the Kluczynski building is the thirty-story Everett M. Dirksen U.S. Courthouse. The courthouse contains 1.4 million gross square feet of space and is set at a right angle to the Federal Building high-rise across Dearborn Street. The Dirksen courthouse was designed with fifteen, two-story courtrooms located on the top ten stories of the building. Courtrooms were located away from the curtain walls to reduce audio and visual distractions. The simple but elegant book-matched black-walnut paneling and molded-plywood spectator benches are lit by ceiling fixtures covered with an aluminum grid. During the 1990s, additional courtrooms were created within the building in a style complementing the original details; Mies's initial design planned for future expansion of this nature",
+   "Building facts": "* Architects: Ludwig Mies van der Rohe; Schmidt, Garden and Erikson; C. F. Murphy Associates; A. Epstein and Sons\n* Construction Dates: 1960–1964\n* Location: Dearborn Street between Jackson Boulevard and Adams Street in downtown Chicago's central Loop\n* Architectural Style: International Style\n* Primary Materials: Steel and bronze-tinted glass; granite paving\n* Prominent Features: Striking glass tower; Projecting steel I-beam mullions; Open colonnades at tower bases; Flamingo stabile"
+  }
+ },
+ "city": {
+  "address": "219-219 S DEARBORN ST",
+  "name": "DIRKSEN FEDERAL BUILDING",
+  "stories": 30.0,
+  "yearBuilt": 1965.0
+ },
+ "photos": [
+  {
+   "file": "Chicago Federal Center.jpg",
+   "cache": "photos/b143_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_Federal_Center.jpg"
+  },
+  {
+   "file": "Dirksen United States Courthouse, Chicago Loop, Chicago, Illinois (11004376983).jpg",
+   "cache": "photos/b143_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dirksen_United_States_Courthouse%2C_Chicago_Loop%2C_Chicago%2C_Illinois_%2811004376983%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 117.0,
+  "osm": 117.0
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "building": "b155",
+ "name": "225 West Randolph",
+ "osmRef": "way/147397538",
+ "layout": {
+  "xz": [
+   -232.9,
+   -179.4
+  ],
+  "heightM": 130.0,
+  "levels": 31,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -31.5,
+    -22.5
+   ],
+   [
+    -31.0,
+    22.0
+   ],
+   [
+    31.5,
+    21.5
+   ],
+   [
+    31.5,
+    -22.5
+   ]
+  ],
+  "areaM2": 2777
+ },
+ "podiums": [],
+ "osm": {
+  "name": "225 West Randolph",
+  "addr:housenumber": "225",
+  "addr:street": "West Randolph Street",
+  "building": "office",
+  "height": "130",
+  "building:levels": "31",
+  "chicago:building_id": "354519"
+ },
+ "parts": [],
+ "city": {
+  "address": "225-225 W RANDOLPH ST",
+  "name": "AT&T",
+  "stories": 31.0,
+  "yearBuilt": 1966.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 130.0,
+  "osm": 130.0
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "building": "b168",
+ "name": "American Medical Association",
+ "osmRef": "way/144126597",
+ "layout": {
+  "xz": [
+   -109.2,
+   -341.2
+  ],
+  "heightM": 130.0,
+  "levels": 30,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -40.5,
+    -16.5
+   ],
+   [
+    -34.0,
+    -10.0
+   ],
+   [
+    -33.5,
+    18.0
+   ],
+   [
+    40.5,
+    16.0
+   ],
+   [
+    40.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 2563
+ },
+ "podiums": [],
+ "osm": {
+  "name": "American Medical Association",
+  "addr:housenumber": "515",
+  "addr:street": "North State Street",
+  "building": "office",
+  "height": "130",
+  "building:levels": "30",
+  "wikidata": "Q465697",
+  "wikipedia": "en:American Medical Association",
+  "chicago:building_id": "886007"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q465697",
+  "label": "American Medical Association",
+  "description": "United States association of physicians and medical students",
+  "year": "1847",
+  "images": [
+   "American Medical Association HQ.JPG"
+  ],
+  "commonsCategory": "American Medical Association",
+  "enwiki": "American Medical Association"
+ },
+ "wikipedia": {
+  "title": "American Medical Association",
+  "lead": "The American Medical Association (AMA) is an American professional association and lobbying group of physicians and medical students. This medical association was founded in 1847 and is headquartered in Chicago, Illinois. Membership was 271,660 in 2022.\n\nThe AMA's stated mission is \"to promote the art and science of medicine and the betterment of public health\". The organization was founded with the goal to raise the standards of medicine in the 19th century primarily through gaining control of education and licensing. In the 20th century, the AMA has frequently lobbied to restrict the supply of physicians, contributing to a doctor shortage in the United States. The organization has also lobbied against allowing physician assistants and other health care providers to perform basic forms of health care. The organization has historically lobbied against various forms of universal healthcare.\n\nThe Association also publishes the Journal of the American Medical Association (JAMA). The AMA also publishes a list of Physician Specialty Codes which are the standard method in the U.S. for identifying physician and practice specialties.\n\nThe American Medical Association is governed by a House of Delegates as well as a board of trustees in addition to executive management. The organization maintains the AMA Code of Medical Ethics, and the AMA Physician Masterfile containing data on United States Physicians. The Current Procedural Terminology coding system was first published in 1966 and is maintained by the Association. It has also published works such as the Guides to Evaluation of Permanent Impairment and established the American Medical Association Foundation and the American Medical Political Action Committee.",
+  "sections": {
+   "Structure": "The AMA is composed of policy discussion groups that meet twice a year for an annual meeting and an Interim meeting. Within the AMA, there are sections that include Medical Students, Resident and Fellows, Academic physicians, Medical School Deans and Faculty, Physicians in group practice setting, Retired and Senior Physicians, International Medical graduates, Woman physicians, Physician Diversity and Minority health, GLBT, USAN, AMA board of Trustees, Foundation and Council. External organizations, called AMA member organizations, come to these meetings by sending representatives. Representatives come from a state, specialty or the federal services/government service medical societies."
+  }
+ },
+ "city": {
+  "address": "515-515 N STATE ST",
+  "name": "AMERICAN MEDICAL ASSOCIATION",
+  "stories": 0.0,
+  "yearBuilt": 1989.0
+ },
+ "photos": [
+  {
+   "file": "American Medical Association HQ.JPG",
+   "cache": "photos/b168_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:American_Medical_Association_HQ.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 130.0,
+  "osm": 130.0
+ }
+}

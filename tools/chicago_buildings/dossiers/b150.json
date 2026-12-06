@@ -1,0 +1,123 @@
+{
+ "building": "b150",
+ "name": "10 South LaSalle",
+ "osmRef": "way/124865439",
+ "layout": {
+  "xz": [
+   -198.9,
+   -123.9
+  ],
+  "heightM": 153.0,
+  "levels": 37,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -16.5,
+    -22.0
+   ],
+   [
+    -16.5,
+    -16.0
+   ],
+   [
+    -19.5,
+    -16.0
+   ],
+   [
+    -19.0,
+    16.5
+   ],
+   [
+    -16.0,
+    16.5
+   ],
+   [
+    -16.0,
+    22.5
+   ],
+   [
+    -12.5,
+    22.5
+   ],
+   [
+    -12.5,
+    28.5
+   ],
+   [
+    20.0,
+    28.0
+   ],
+   [
+    19.0,
+    -28.0
+   ],
+   [
+    -12.5,
+    -27.5
+   ],
+   [
+    -12.5,
+    -22.0
+   ]
+  ],
+  "areaM2": 2057
+ },
+ "podiums": [],
+ "osm": {
+  "name": "10 South LaSalle",
+  "addr:housenumber": "10",
+  "addr:street": "South LaSalle Street",
+  "building": "office",
+  "height": "153",
+  "building:levels": "37",
+  "wikidata": "Q2598533",
+  "wikipedia": "en:10 South LaSalle",
+  "chicago:building_id": "356929"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2598533",
+  "label": "10 South LaSalle",
+  "description": "skyscraper in Chicago, Illinois",
+  "floors": [
+   37
+  ],
+  "images": [
+   "10 South LaSalle.jpg"
+  ],
+  "commonsCategory": "10 South LaSalle",
+  "enwiki": "10 South LaSalle"
+ },
+ "wikipedia": {
+  "title": "10 South LaSalle",
+  "infoboxImage": "10 South LaSalle.jpg",
+  "infobox": {
+   "architect": "| architecture_firm = Moriyama & Teshima Architects",
+   "architecture_firm": "Moriyama & Teshima Architects",
+   "architectural_style": "| structural_system =",
+   "floor_count": "37",
+   "completion_date": "1989"
+  },
+  "lead": "10 South LaSalle (formerly Chemical Plaza, Manufacturers Hanover Plaza, and Chase Plaza) is a skyscraper in the LaSalle Street financial district of Chicago, Illinois. It was completed in 1989 and has 37 floors, and is tied with One Superior Place for the 124th tallest building in the city.\n\nThe building is owned by The Feil Organization, which purchased it from MetLife in 2002 for $139.4&nbsp;million. In 2025, Wilmington Trust moved to foreclose on the building over an unpaid $105million loan.",
+  "sections": {
+   "Architecture": "The first four floors of the facade along Madison and LaSalle streets are made of the original marble facade from the Otis Building, the previous building on this site. The remainder of the facade is a dark cobalt blue with details in bright green. The east wall has two additional distinguishing features, a \"zipper\" of bay windows that run from the 19th floor to the top, and a semicircular indentation that runs from sidewalk level to the seventh floor.\nMoriyama & Teshima Architects designed this building, making it the tallest building in Chicago designed by a Canadian architecture firm. Holabird & Root, whose predecessor firm had designed the Otis Building on the site in 1912, served as associate architects.\nThe use of the lower facade of the Otis Building, an example of facadism, has received mixed reviews. Chicago Tribune architecture critic Paul Gapp lauded the reuse of the old facade as a brave gamble that paid off and \"fits its financial canyon environs in fine fashion and friendly compatibility.\" Gapp particularly hailed the work of the structural engineering firm Cohen-Barreto-Marchertas in preserving the Otis Building's perimeter caissons. Gapp's successor Blair Kamin, in contrast, named it among downtown Chicago's ugliest buildings, calling it a \"garish intruder\" that \"disrupts the stately architectural canyon of LaSalle Street with its blue and Ghostbusters-green upper stories\". To Kamin, the mismatch between the old and new facades was \"an object lesson in why fac"
+  }
+ },
+ "city": {
+  "address": "10-10 S LA SALLE ST",
+  "name": "CHEMICAL PLAZA/HANOVER PLAZA",
+  "stories": 37.0,
+  "yearBuilt": 1949.0
+ },
+ "photos": [
+  {
+   "file": "10 South LaSalle.jpg",
+   "cache": "photos/b150_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:10_South_LaSalle.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 153.0,
+  "osm": 153.0
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "id": "77_west_wacker",
+ "building": "b89",
+ "name": "77 West Wacker",
+ "address": "77 West Wacker Drive",
+ "replaces": [
+  "b89"
+ ],
+ "heightM": 204.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#d9dbd8",
+  "glass": "#4f6f8c",
+  "floorM": 4.0,
+  "bayM": 1.6,
+  "mullion": 0.2
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.0,
+     -21.0
+    ],
+    [
+     -22.0,
+     -17.5
+    ],
+    [
+     -25.5,
+     -17.5
+    ],
+    [
+     -24.5,
+     18.5
+    ],
+    [
+     -21.0,
+     18.5
+    ],
+    [
+     -21.0,
+     21.5
+    ],
+    [
+     23.0,
+     21.0
+    ],
+    [
+     22.5,
+     18.0
+    ],
+    [
+     25.5,
+     18.0
+    ],
+    [
+     25.0,
+     -18.5
+    ],
+    [
+     21.5,
+     -18.5
+    ],
+    [
+     21.5,
+     -21.5
+    ]
+   ],
+   "min": 0,
+   "top": 204.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/64391028",
+  "Wikidata Q268559",
+  "Wikipedia: 77 West Wacker Drive",
+  "Photo: https://commons.wikimedia.org/wiki/File:77_West_Wacker_Drive_May_2016_%282%29.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:UnitedAirlinesBuildingChicagoIL.jpg"
+ ],
+ "review": "Photo: white-grey granite frame over blue glass, pedimented top (77 W Wacker, Bofill)."
+}

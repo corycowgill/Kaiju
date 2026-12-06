@@ -47,6 +47,22 @@
   "tris": 22,
   "kb": 239
  },
+ "1130_south_michigan": {
+  "id": "1130_south_michigan",
+  "file": "1130_south_michigan.glb",
+  "bboxM": [
+   53.0,
+   131.0,
+   108.0
+  ],
+  "roofM": 131.0,
+  "originOffsetM": [
+   -0.5,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 240
+ },
  "150_n_riverside": {
   "id": "150_n_riverside",
   "file": "150_n_riverside.glb",
@@ -111,6 +127,22 @@
   "tris": 25,
   "kb": 276
  },
+ "190_south_lasalle": {
+  "id": "190_south_lasalle",
+  "file": "190_south_lasalle.glb",
+  "bboxM": [
+   42.47,
+   175.0,
+   56.5
+  ],
+  "roofM": 175.0,
+  "originOffsetM": [
+   0.31,
+   -0.03
+  ],
+  "tris": 94,
+  "kb": 252
+ },
  "300_north_lasalle": {
   "id": "300_north_lasalle",
   "file": "300_north_lasalle.glb",
@@ -126,6 +158,38 @@
   ],
   "tris": 74,
   "kb": 251
+ },
+ "30_north_lasalle": {
+  "id": "30_north_lasalle",
+  "file": "30_north_lasalle.glb",
+  "bboxM": [
+   50.5,
+   167.0,
+   45.0
+  ],
+  "roofM": 167.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 209
+ },
+ "321_north_clark": {
+  "id": "321_north_clark",
+  "file": "321_north_clark.glb",
+  "bboxM": [
+   41.5,
+   155.0,
+   65.5
+  ],
+  "roofM": 155.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 202
  },
  "353_north_clark": {
   "id": "353_north_clark",
@@ -159,6 +223,70 @@
   "tris": 16,
   "kb": 275
  },
+ "425_south_financial_place": {
+  "id": "425_south_financial_place",
+  "file": "425_south_financial_place.glb",
+  "bboxM": [
+   68.5,
+   157.0,
+   39.5
+  ],
+  "roofM": 157.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 25,
+  "kb": 210
+ },
+ "540_west_madison": {
+  "id": "540_west_madison",
+  "file": "540_west_madison.glb",
+  "bboxM": [
+   60.53,
+   104.4,
+   111.51
+  ],
+  "roofM": 104.4,
+  "originOffsetM": [
+   0.34,
+   -0.53
+  ],
+  "tris": 35,
+  "kb": 120
+ },
+ "55_east_erie": {
+  "id": "55_east_erie",
+  "file": "55_east_erie.glb",
+  "bboxM": [
+   85.27,
+   197.0,
+   33.55
+  ],
+  "roofM": 197.0,
+  "originOffsetM": [
+   2.46,
+   0.46
+  ],
+  "tris": 23,
+  "kb": 296
+ },
+ "600_lake_shore_drive": {
+  "id": "600_lake_shore_drive",
+  "file": "600_lake_shore_drive.glb",
+  "bboxM": [
+   60.03,
+   156.36,
+   66.52
+  ],
+  "roofM": 156.36,
+  "originOffsetM": [
+   3.76,
+   -0.08
+  ],
+  "tris": 20,
+  "kb": 270
+ },
  "680_north_lake_shore_drive": {
   "id": "680_north_lake_shore_drive",
   "file": "680_north_lake_shore_drive.glb",
@@ -191,6 +319,22 @@
   "tris": 101,
   "kb": 235
  },
+ "77_west_wacker": {
+  "id": "77_west_wacker",
+  "file": "77_west_wacker.glb",
+  "bboxM": [
+   51.0,
+   204.0,
+   43.0
+  ],
+  "roofM": 204.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 289
+ },
  "accenture_tower": {
   "id": "accenture_tower",
   "file": "accenture_tower.glb",
@@ -206,6 +350,38 @@
   ],
   "tris": 22,
   "kb": 225
+ },
+ "alta_at_k_station": {
+  "id": "alta_at_k_station",
+  "file": "alta_at_k_station.glb",
+  "bboxM": [
+   84.0,
+   127.0,
+   61.5
+  ],
+  "roofM": 127.0,
+  "originOffsetM": [
+   -0.5,
+   -0.25
+  ],
+  "tris": 34,
+  "kb": 224
+ },
+ "arrive_michigan_avenue": {
+  "id": "arrive_michigan_avenue",
+  "file": "arrive_michigan_avenue.glb",
+  "bboxM": [
+   50.5,
+   178.5,
+   47.0
+  ],
+  "roofM": 178.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 244
  },
  "block_37_shops": {
   "id": "block_37_shops",
@@ -367,6 +543,22 @@
   "tris": 199,
   "kb": 245
  },
+ "fifth_third_center": {
+  "id": "fifth_third_center",
+  "file": "fifth_third_center.glb",
+  "bboxM": [
+   68.0,
+   137.0,
+   51.5
+  ],
+  "roofM": 137.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 233
+ },
  "franklin_center_south_tower": {
   "id": "franklin_center_south_tower",
   "file": "franklin_center_south_tower.glb",
@@ -399,6 +591,54 @@
   "tris": 44,
   "kb": 270
  },
+ "hyatt_regency_chicago": {
+  "id": "hyatt_regency_chicago",
+  "file": "hyatt_regency_chicago.glb",
+  "bboxM": [
+   150.16,
+   111.0,
+   108.86
+  ],
+  "roofM": 111.0,
+  "originOffsetM": [
+   0.98,
+   -4.26
+  ],
+  "tris": 149,
+  "kb": 212
+ },
+ "insurance_exchange_building": {
+  "id": "insurance_exchange_building",
+  "file": "insurance_exchange_building.glb",
+  "bboxM": [
+   63.0,
+   91.0,
+   120.5
+  ],
+  "roofM": 91.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 131
+ },
+ "intercontinental_chicago_hotel": {
+  "id": "intercontinental_chicago_hotel",
+  "file": "intercontinental_chicago_hotel.glb",
+  "bboxM": [
+   62.19,
+   143.0,
+   67.44
+  ],
+  "roofM": 143.0,
+  "originOffsetM": [
+   -0.26,
+   0.24
+  ],
+  "tris": 159,
+  "kb": 250
+ },
  "kingsbury_plaza": {
   "id": "kingsbury_plaza",
   "file": "kingsbury_plaza.glb",
@@ -414,6 +654,38 @@
   ],
   "tris": 34,
   "kb": 277
+ },
+ "kluczynski_federal_building": {
+  "id": "kluczynski_federal_building",
+  "file": "kluczynski_federal_building.glb",
+  "bboxM": [
+   69.5,
+   166.0,
+   36.0
+  ],
+  "roofM": 166.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 202
+ },
+ "lake_shore_plaza": {
+  "id": "lake_shore_plaza",
+  "file": "lake_shore_plaza.glb",
+  "bboxM": [
+   91.37,
+   123.4,
+   67.23
+  ],
+  "roofM": 123.4,
+  "originOffsetM": [
+   -0.71,
+   2.34
+  ],
+  "tris": 155,
+  "kb": 245
  },
  "legacy_at_millennium_park": {
   "id": "legacy_at_millennium_park",
@@ -447,6 +719,54 @@
   "tris": 104,
   "kb": 228
  },
+ "loews_chicago_downtown": {
+  "id": "loews_chicago_downtown",
+  "file": "loews_chicago_downtown.glb",
+  "bboxM": [
+   63.5,
+   166.0,
+   59.0
+  ],
+  "roofM": 166.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 248
+ },
+ "madison_plaza": {
+  "id": "madison_plaza",
+  "file": "madison_plaza.glb",
+  "bboxM": [
+   53.5,
+   182.0,
+   53.0
+  ],
+  "roofM": 182.0,
+  "originOffsetM": [
+   -0.25,
+   0.5
+  ],
+  "tris": 28,
+  "kb": 241
+ },
+ "michigan_plaza_south": {
+  "id": "michigan_plaza_south",
+  "file": "michigan_plaza_south.glb",
+  "bboxM": [
+   65.0,
+   169.0,
+   43.0
+  ],
+  "roofM": 169.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 200
+ },
  "mid_continental_plaza": {
   "id": "mid_continental_plaza",
   "file": "mid_continental_plaza.glb",
@@ -479,6 +799,38 @@
   "tris": 20,
   "kb": 291
  },
+ "moment": {
+  "id": "moment",
+  "file": "moment.glb",
+  "bboxM": [
+   87.0,
+   145.0,
+   66.0
+  ],
+  "roofM": 145.0,
+  "originOffsetM": [
+   -0.5,
+   0.5
+  ],
+  "tris": 16,
+  "kb": 237
+ },
+ "nbc_tower": {
+  "id": "nbc_tower",
+  "file": "nbc_tower.glb",
+  "bboxM": [
+   75.81,
+   191,
+   42.85
+  ],
+  "roofM": 151.5,
+  "originOffsetM": [
+   0.02,
+   -0.14
+  ],
+  "tris": 83,
+  "kb": 246
+ },
  "nema_chicago": {
   "id": "nema_chicago",
   "file": "nema_chicago.glb",
@@ -494,6 +846,22 @@
   ],
   "tris": 130,
   "kb": 275
+ },
+ "north_pier_tower": {
+  "id": "north_pier_tower",
+  "file": "north_pier_tower.glb",
+  "bboxM": [
+   61.0,
+   177.09,
+   38.5
+  ],
+  "roofM": 177.09,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 214
  },
  "old_chicago_post_office": {
   "id": "old_chicago_post_office",
@@ -543,6 +911,22 @@
   "tris": 530,
   "kb": 303
  },
+ "one_south_dearborn": {
+  "id": "one_south_dearborn",
+  "file": "one_south_dearborn.glb",
+  "bboxM": [
+   45.5,
+   174.0,
+   57.0
+  ],
+  "roofM": 174.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 230
+ },
  "one_south_wacker": {
   "id": "one_south_wacker",
   "file": "one_south_wacker.glb",
@@ -559,6 +943,22 @@
   "tris": 219,
   "kb": 252
  },
+ "oneeleven": {
+  "id": "oneeleven",
+  "file": "oneeleven.glb",
+  "bboxM": [
+   49.0,
+   190.0,
+   43.5
+  ],
+  "roofM": 190.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 244
+ },
  "onterie_center": {
   "id": "onterie_center",
   "file": "onterie_center.glb",
@@ -574,6 +974,54 @@
   ],
   "tris": 16,
   "kb": 255
+ },
+ "optima_signature": {
+  "id": "optima_signature",
+  "file": "optima_signature.glb",
+  "bboxM": [
+   68.0,
+   178.9,
+   39.0
+  ],
+  "roofM": 178.9,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 243
+ },
+ "plaza_440": {
+  "id": "plaza_440",
+  "file": "plaza_440.glb",
+  "bboxM": [
+   84.97,
+   146.0,
+   66.34
+  ],
+  "roofM": 146.0,
+  "originOffsetM": [
+   -0.08,
+   0.66
+  ],
+  "tris": 110,
+  "kb": 262
+ },
+ "river_east_center": {
+  "id": "river_east_center",
+  "file": "river_east_center.glb",
+  "bboxM": [
+   52.5,
+   196.29,
+   52.0
+  ],
+  "roofM": 196.29,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 31,
+  "kb": 292
  },
  "river_north_point": {
   "id": "river_north_point",
@@ -687,6 +1135,22 @@
   "tris": 74,
   "kb": 283
  },
+ "the_grant": {
+  "id": "the_grant",
+  "file": "the_grant.glb",
+  "bboxM": [
+   61.57,
+   194.4,
+   45.11
+  ],
+  "roofM": 194.4,
+  "originOffsetM": [
+   5.64,
+   0.46
+  ],
+  "tris": 241,
+  "kb": 273
+ },
  "the_heritage_at_millennium_park": {
   "id": "the_heritage_at_millennium_park",
   "file": "the_heritage_at_millennium_park.glb",
@@ -702,6 +1166,86 @@
   ],
   "tris": 150,
   "kb": 284
+ },
+ "the_palmer_house_hilton": {
+  "id": "the_palmer_house_hilton",
+  "file": "the_palmer_house_hilton.glb",
+  "bboxM": [
+   103.66,
+   93.6,
+   79.91
+  ],
+  "roofM": 93.6,
+  "originOffsetM": [
+   -0.1,
+   -0.34
+  ],
+  "tris": 222,
+  "kb": 131
+ },
+ "the_pinnacle": {
+  "id": "the_pinnacle",
+  "file": "the_pinnacle.glb",
+  "bboxM": [
+   37.16,
+   163.0,
+   66.26
+  ],
+  "roofM": 163.0,
+  "originOffsetM": [
+   -0.25,
+   -0.15
+  ],
+  "tris": 110,
+  "kb": 273
+ },
+ "the_reed": {
+  "id": "the_reed",
+  "file": "the_reed.glb",
+  "bboxM": [
+   62.0,
+   156.0,
+   41.5
+  ],
+  "roofM": 156.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 235
+ },
+ "the_sterling": {
+  "id": "the_sterling",
+  "file": "the_sterling.glb",
+  "bboxM": [
+   67.0,
+   142.0,
+   55.0
+  ],
+  "roofM": 142.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 251
+ },
+ "the_streeter": {
+  "id": "the_streeter",
+  "file": "the_streeter.glb",
+  "bboxM": [
+   59.5,
+   156.67,
+   66.5
+  ],
+  "roofM": 156.67,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 270
  },
  "ubs_tower": {
   "id": "ubs_tower",

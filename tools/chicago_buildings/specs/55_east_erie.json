@@ -1,0 +1,97 @@
+{
+ "id": "55_east_erie",
+ "building": "b88",
+ "name": "55 East Erie",
+ "address": "55 East Erie Street",
+ "replaces": [
+  "b88"
+ ],
+ "heightM": 197.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#e2ddd0",
+  "glass": "#3d4750",
+  "floorM": 3.1,
+  "bayM": 1.8,
+  "windowW": 0.62
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -0.67,
+     -15.27
+    ],
+    [
+     -0.3,
+     5.28
+    ],
+    [
+     0.1,
+     17.24
+    ],
+    [
+     45.09,
+     16.16
+    ],
+    [
+     45.03,
+     12.46
+    ],
+    [
+     44.91,
+     4.73
+    ],
+    [
+     44.7,
+     -9.4
+    ],
+    [
+     44.62,
+     -14.09
+    ],
+    [
+     44.59,
+     -16.31
+    ]
+   ],
+   "min": 0.0,
+   "top": 197.0
+  },
+  {
+   "poly": [
+    [
+     -0.67,
+     -15.27
+    ],
+    [
+     -0.3,
+     5.28
+    ],
+    [
+     -39.72,
+     6.27
+    ],
+    [
+     -40.13,
+     -12.24
+    ],
+    [
+     -40.18,
+     -14.65
+    ]
+   ],
+   "min": 0.0,
+   "top": 54.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210680704",
+  "Wikidata Q1839186",
+  "Wikipedia: 55 East Erie Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:20080514_Foot_of_Rush_Street_%26_55_East_Erie.JPG"
+ ],
+ "review": "Photo (distant): white concrete residential tower with punched windows and balconies."
+}

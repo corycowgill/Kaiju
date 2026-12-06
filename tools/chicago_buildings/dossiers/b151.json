@@ -1,0 +1,75 @@
+{
+ "building": "b151",
+ "name": "Two Illinois Center",
+ "osmRef": "way/236770799",
+ "layout": {
+  "xz": [
+   -38.2,
+   -242.3
+  ],
+  "heightM": 121.5,
+  "levels": 32,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -42.5,
+    -17.0
+   ],
+   [
+    -41.5,
+    20.0
+   ],
+   [
+    42.5,
+    17.5
+   ],
+   [
+    40.5,
+    -19.5
+   ]
+  ],
+  "areaM2": 3093
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Two Illinois Center",
+  "addr:housenumber": "233",
+  "addr:street": "North Michigan Avenue",
+  "building": "office",
+  "building:levels": "32",
+  "wikidata": "Q5999368",
+  "wikipedia": "en:Illinois Center",
+  "chicago:building_id": "352279"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5999368",
+  "label": "Illinois Center",
+  "description": "mixed-use urban development in Chicago, Illinois, United States",
+  "images": [
+   "Illinois-Center-3-View.jpg"
+  ],
+  "commonsCategory": "Illinois Center",
+  "enwiki": "Illinois Center"
+ },
+ "wikipedia": {
+  "title": "Illinois Center",
+  "lead": "\n freight terminal with 333 North Michigan, Wrigley Building and Tribune Tower in the background (April 1943)]]\nIllinois Center is a mixed-use urban development in downtown Chicago, Illinois, United States, lying east of Michigan Avenue. It is notable in that the streets running through it have three levels. Elsewhere in Chicago, some streets have two levels, with the lower level for through traffic and service vehicles and the upper level for other local traffic. In Illinois Center, the lower level has been split, with a middle level for through traffic and a lower level for service vehicles.\nThe development was built on land that had formerly been used for railroad yards by the Illinois Central Railroad, which merged into the Canadian National Railway in 1999. The earliest building is One Illinois Center designed by Ludwig Mies van der Rohe and completed in 1970. The west half of the rail yards were built out first; the east half was for a time turned into a temporary golf course on the lowest level, where the rail yards had been. The golf course has since been turned into a park, now surrounded by an urban village of high-rise buildings called Lakeshore East.\nThe development consists of four blocks with a large area to the east. It is bounded on the west by Michigan Avenue, which has two levels. Just east of that road, the upper level rises to become a higher third level, only accessible on the west edge of the development and at the east end of Upper Wacker Drive. Stetson Avenue and Columbus Drive run north-south, and Lake Street, South Water Street, and Wacker Drive run east-west. Randolph Street lies a block south of the main part, and forms the south border of the east half.\nOne Prudential Plaza, Two Prudential Plaza and the Aon Center are south of the main part."
+ },
+ "city": {
+  "address": "233-233 N MICHIGAN AVE",
+  "name": "TWO ILLINOIS CENTER",
+  "stories": 32.0,
+  "yearBuilt": 1972.0
+ },
+ "photos": [
+  {
+   "file": "Illinois-Center-3-View.jpg",
+   "cache": "photos/b151_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Illinois-Center-3-View.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 121.5
+ }
+}

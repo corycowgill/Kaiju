@@ -1,0 +1,83 @@
+{
+ "building": "b129",
+ "name": "Essex on the Park",
+ "osmRef": "way/530011771",
+ "layout": {
+  "xz": [
+   -66.2,
+   99.8
+  ],
+  "heightM": 189.0,
+  "levels": 56,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -24.0,
+    -15.5
+   ],
+   [
+    -24.5,
+    16.5
+   ],
+   [
+    25.5,
+    15.5
+   ],
+   [
+    24.0,
+    -16.0
+   ]
+  ],
+  "areaM2": 1556
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Essex on the Park",
+  "addr:housenumber": "800",
+  "addr:street": "South Michigan Avenue",
+  "building": "apartments",
+  "height": "189",
+  "building:levels": "56",
+  "building:colour": "grey",
+  "building:material": "glass",
+  "wikidata": "Q85759658",
+  "wikipedia": "en:Essex on the Park"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q85759658",
+  "label": "Essex on the Park",
+  "description": "apartment building in Chicago",
+  "images": [
+   "Essex on the Park Chicago 2020-0446.jpg"
+  ],
+  "commonsCategory": "Sentral Michigan Avenue",
+  "enwiki": "Essex on the Park"
+ },
+ "wikipedia": {
+  "title": "Essex on the Park",
+  "infoboxImage": "Essex_on_the_Park_Chicago_2020-0446.jpg",
+  "infobox": {
+   "architect": "Hartshorne Plunkard Architecture",
+   "floor_count": "56",
+   "completion_date": "December 2018"
+  },
+  "lead": "Sentral Michigan Avenue or 808 South Michigan (Avenue) is a 479-unit apartment building on South Michigan Avenue in the Loop community area, Chicago, Illinois. It is connected to Le Méridien Essex Chicago at 800 South Michigan Avenue.\n\nThe development was marketed and opened as Essex on the Park on March 1, 2019, but rebranded as Sentral (stylized as Sen+ral) Michigan Avenue in July 2021."
+ },
+ "photos": [
+  {
+   "file": "Essex_on_the_Park_Chicago_2020-0446.jpg",
+   "cache": "photos/b129_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Essex_on_the_Park_Chicago_2020-0446.jpg"
+  },
+  {
+   "file": "Essex on the Park Chicago 2020-0446.jpg",
+   "cache": "photos/b129_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Essex_on_the_Park_Chicago_2020-0446.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 189.0,
+  "osm": 189.0
+ }
+}

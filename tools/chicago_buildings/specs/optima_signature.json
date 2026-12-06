@@ -1,0 +1,59 @@
+{
+ "id": "optima_signature",
+ "building": "b110",
+ "name": "Optima Signature",
+ "address": "220 East Illinois Street",
+ "replaces": [
+  "b110"
+ ],
+ "heightM": 178.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#2f8f84",
+  "wall": "#b9c9c6",
+  "spandrel": "#3a9a8e",
+  "floorM": 3.2,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -34.0,
+     -17.5
+    ],
+    [
+     -33.0,
+     19.5
+    ],
+    [
+     -24.0,
+     19.0
+    ],
+    [
+     -24.5,
+     12.0
+    ],
+    [
+     34.0,
+     11.0
+    ],
+    [
+     33.5,
+     -19.5
+    ]
+   ],
+   "min": 0,
+   "top": 178.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/357501101",
+  "Wikidata Q41811212",
+  "Wikipedia: Optima Signature",
+  "Photo: https://commons.wikimedia.org/wiki/File:20170924_Optima_Signature_02.jpg"
+ ],
+ "review": "Photo + OSM colour #3F9689: teal glass tower over a red podium (OSM parts cover only the podium: single prism)."
+}

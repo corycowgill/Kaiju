@@ -280,13 +280,15 @@ for bid in ids:
           'wikidata': max((d.get('wikidata') or {}).get('heightM') or [0]) or None}
     d['heights'] = {k: v for k, v in hs.items() if v}
     save_json(path, d)
-    q = QB.get(bid)
-    if q and q['status'] == 'todo':
-        q['status'] = 'researched'
     done += 1
     print(f"   parts {len(d['parts'])} (coverage {d.get('partsCoverage', 0)}), heights {d['heights']}, "
           f"wikidata {'yes' if d.get('wikidata') else 'no'}, wikipedia {'yes' if d.get('wikipedia') else 'no'}, photos {len(d.get('photos', []))}")
 if done:
+    # Re-read the queue: a long run must not write back statuses that changed meanwhile
+    Q = load_json(QUEUE)
+    for e in Q['buildings']:
+        if e['status'] == 'todo' and os.path.exists(os.path.join(DOSSIERS, e['building'] + '.json')):
+            e['status'] = 'researched'
     Q['counts'] = {}
     for e in Q['buildings']:
         Q['counts'][e['status']] = Q['counts'].get(e['status'], 0) + 1

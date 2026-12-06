@@ -1,0 +1,50 @@
+{
+ "building": "b140",
+ "name": "369 Grand",
+ "osmRef": "way/508827814",
+ "layout": {
+  "xz": [
+   -283.6,
+   -338.6
+  ],
+  "heightM": 136.5,
+  "levels": 42,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    52.0,
+    -14.5
+   ],
+   [
+    -52.0,
+    -13.0
+   ],
+   [
+    -52.0,
+    14.5
+   ],
+   [
+    52.5,
+    13.0
+   ]
+  ],
+  "areaM2": 2867
+ },
+ "podiums": [],
+ "osm": {
+  "name": "369 Grand",
+  "addr:housenumber": "369",
+  "addr:street": "West Grand Avenue",
+  "building": "apartments",
+  "height": "136.55",
+  "building:levels": "42",
+  "architect": "Brininstool + Lynch",
+  "building:material": "glass"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 136.5,
+  "osm": 136.55
+ }
+}

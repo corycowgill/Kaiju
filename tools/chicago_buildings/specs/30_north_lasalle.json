@@ -1,0 +1,48 @@
+{
+ "id": "30_north_lasalle",
+ "building": "b118",
+ "name": "30 North LaSalle",
+ "address": "30 North LaSalle Street",
+ "replaces": [
+  "b118"
+ ],
+ "heightM": 167.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#2f4a66",
+  "wall": "#7f8f9c",
+  "spandrel": "#38546f",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     24.5,
+     22.5
+    ],
+    [
+     25.0,
+     -22.0
+    ],
+    [
+     -25.5,
+     -22.5
+    ],
+    [
+     -25.0,
+     22.5
+    ]
+   ],
+   "min": 0,
+   "top": 167.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/108240966"
+ ],
+ "review": "No usable Commons photo; facade from the tags and the written record, low confidence: recheck when a photo is found. 1975 dark glass office tower."
+}

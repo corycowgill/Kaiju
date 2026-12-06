@@ -1,0 +1,55 @@
+{
+ "building": "b130",
+ "name": "Parkview West",
+ "osmRef": "way/173328363",
+ "layout": {
+  "xz": [
+   58,
+   -341.7
+  ],
+  "heightM": 151.5,
+  "levels": 49,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -20.5,
+    -31.0
+   ],
+   [
+    -19.0,
+    32.0
+   ],
+   [
+    20.0,
+    31.5
+   ],
+   [
+    18.5,
+    -32.0
+   ]
+  ],
+  "areaM2": 2468
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Parkview West",
+  "addr:housenumber": "400",
+  "addr:street": "East Illinois Street",
+  "building": "apartments",
+  "height": "151.64",
+  "building:levels": "49",
+  "chicago:building_id": "847031"
+ },
+ "parts": [],
+ "city": {
+  "address": "505-505 N MCCLURG CT",
+  "name": "PARKVIEW WEST",
+  "stories": 49.0,
+  "yearBuilt": 2006.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 151.5,
+  "osm": 151.64
+ }
+}

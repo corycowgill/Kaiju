@@ -1,0 +1,98 @@
+{
+ "building": "b152",
+ "name": "235 West Van Buren Street",
+ "osmRef": "way/74267847",
+ "layout": {
+  "xz": [
+   -230.6,
+   -13.2
+  ],
+  "heightM": 150.0,
+  "levels": 46,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -33.0,
+    -8.0
+   ],
+   [
+    -32.5,
+    17.0
+   ],
+   [
+    33.5,
+    16.0
+   ],
+   [
+    33.0,
+    -17.0
+   ],
+   [
+    -26.0,
+    -16.5
+   ],
+   [
+    -25.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 2134
+ },
+ "podiums": [],
+ "osm": {
+  "name": "235 West Van Buren Street",
+  "addr:housenumber": "235",
+  "addr:street": "West Van Buren Street",
+  "building": "apartments",
+  "building:use": "condominium",
+  "height": "150",
+  "building:levels": "46",
+  "wikidata": "Q4631505",
+  "wikipedia": "en:235 Van Buren"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4631505",
+  "label": "235 Van Buren",
+  "description": "residential in Chicago, Illinois",
+  "floors": [
+   46
+  ],
+  "year": "2010",
+  "architect": [
+   "Perkins & Will"
+  ],
+  "images": [
+   "2010-07-12 1580x2800 chicago 235 van buren.jpg"
+  ],
+  "commonsCategory": "235 West Van Buren",
+  "enwiki": "235 Van Buren"
+ },
+ "wikipedia": {
+  "title": "235 Van Buren",
+  "infoboxImage": "235 Van Buren, Chicago in May 2016.jpg",
+  "infobox": {
+   "architect": "Perkins&Will",
+   "floor_count": "46",
+   "roof": "490 ft.",
+   "completion_date": "2010"
+  },
+  "lead": "235 Van Buren is a high-rise condominium building located in Chicago's Loop neighborhood near the Willis Tower and the 311 South Wacker Drive Building. The 46 story skyscraper was designed by Perkins&Will and built by CMK Companies, a Chicago-based real estate development company.\nAs the building's name suggests, it is located at 235 West Van Buren Street adjacent to the Chicago River at the eastern terminus of Eisenhower Expressway.\n\nCompleted in January 2010, it is a residential building with 714 condominium units, an 11-story, 570-spot parking garage, as well as approximately 10,000 sq. ft. of retail space located on the building's first two floors. The building is currently home to the [http://southloopmarket.com South Loop Market], [http://www.vbgents.com Van Buren Gentlemen's Salon], and the 235 Van Buren On-Site Sales Center.\n\nEach residence has modern interiors with floor-to-ceiling windows, 10 foot ceilings, and exposed concrete accents.\nThe building has 1 to 3 bedroom condos. It also has a penthouse on the top floor which was featured on an episode of HGTV's House Hunters TV show."
+ },
+ "photos": [
+  {
+   "file": "235 Van Buren, Chicago in May 2016.jpg",
+   "cache": "photos/b152_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:235_Van_Buren%2C_Chicago_in_May_2016.jpg"
+  },
+  {
+   "file": "2010-07-12 1580x2800 chicago 235 van buren.jpg",
+   "cache": "photos/b152_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2010-07-12_1580x2800_chicago_235_van_buren.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 150.0,
+  "osm": 150.0
+ }
+}

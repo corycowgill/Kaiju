@@ -1,0 +1,78 @@
+{
+ "building": "b166",
+ "name": "Builders Building",
+ "osmRef": "way/124865436",
+ "layout": {
+  "xz": [
+   -207.3,
+   -232.5
+  ],
+  "heightM": 104.0,
+  "levels": 26,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -45.5,
+    -22.5
+   ],
+   [
+    -45.5,
+    22.5
+   ],
+   [
+    46.0,
+    22.5
+   ],
+   [
+    45.0,
+    -22.5
+   ]
+  ],
+  "areaM2": 4095
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Builders Building",
+  "addr:housenumber": "222",
+  "addr:street": "North LaSalle Street",
+  "building": "office",
+  "height": "104",
+  "building:levels": "26",
+  "wikidata": "Q96095716",
+  "wikipedia": "en:Builders Building",
+  "chicago:building_id": "352500"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q96095716",
+  "label": "Builders Building",
+  "description": "building in Chicago",
+  "commonsCategory": "222 North LaSalle",
+  "enwiki": "Builders Building"
+ },
+ "wikipedia": {
+  "title": "Builders Building",
+  "infoboxImage": "Builders Building.jpg",
+  "infobox": {
+   "floor_count": "Originally 22, now 26"
+  },
+  "lead": "222 North LaSalle, also known as the Builders Building, is a building located at 222&nbsp;North&nbsp;LaSalle&nbsp;Street in the Chicago&nbsp;Loop. Built in 1927, it was significantly renovated between 1980 and 1986. It faces the south side of the Chicago River. A contributing property to the West Loop–LaSalle Street Historic District since 2013, it is owned by Tishman Speyer.\n\nOriginally constructed with 22 stories, the renovation gave it an extra four stories and a western addition that resembles the original."
+ },
+ "city": {
+  "address": "222-228 N LA SALLE ST",
+  "name": "Merrill Lynch / WACKER PLAZA",
+  "stories": 26.0,
+  "yearBuilt": 1986.0
+ },
+ "photos": [
+  {
+   "file": "Builders Building.jpg",
+   "cache": "photos/b166_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Builders_Building.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 104.0,
+  "osm": 104.0
+ }
+}

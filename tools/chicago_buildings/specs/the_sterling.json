@@ -1,0 +1,65 @@
+{
+ "id": "the_sterling",
+ "building": "b116",
+ "name": "The Sterling",
+ "address": "345 North LaSalle Drive",
+ "replaces": [
+  "b116",
+  "b574"
+ ],
+ "heightM": 142.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.62
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -33.5,
+     -1.5
+    ],
+    [
+     -33.5,
+     26.5
+    ],
+    [
+     33.5,
+     27.5
+    ],
+    [
+     33.0,
+     -24.0
+    ],
+    [
+     27.5,
+     -27.5
+    ],
+    [
+     2.0,
+     -27.0
+    ],
+    [
+     -2.5,
+     -9.5
+    ],
+    [
+     -28.0,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 142.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/153322244"
+ ],
+ "review": "No usable Commons photo; facade from the tags and the written record, low confidence: recheck when a photo is found. Concrete residential tower."
+}

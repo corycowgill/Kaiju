@@ -1,0 +1,65 @@
+{
+ "id": "the_streeter",
+ "building": "b100",
+ "name": "The Streeter",
+ "address": "345 East Ohio Street",
+ "replaces": [
+  "b100"
+ ],
+ "heightM": 156.67,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a7c90",
+  "wall": "#c9c7bd",
+  "spandrel": "#b3b0a5",
+  "floorM": 3.0,
+  "bayM": 1.5,
+  "mullion": 0.15
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.0,
+     -26.5
+    ],
+    [
+     -28.5,
+     33.0
+    ],
+    [
+     11.0,
+     32.5
+    ],
+    [
+     10.0,
+     -3.0
+    ],
+    [
+     27.5,
+     -3.0
+    ],
+    [
+     29.5,
+     -13.0
+    ],
+    [
+     26.5,
+     -33.5
+    ],
+    [
+     -3.5,
+     -32.5
+    ]
+   ],
+   "min": 0,
+   "top": 156.67
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/178938275"
+ ],
+ "review": "No usable Commons photo; facade from the tags and the written record, low confidence: recheck when a photo is found. Glass and concrete residential tower."
+}

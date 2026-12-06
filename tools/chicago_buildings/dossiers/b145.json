@@ -1,0 +1,90 @@
+{
+ "building": "b145",
+ "name": "Wolf Point East",
+ "osmRef": "way/509957160",
+ "layout": {
+  "xz": [
+   -265.4,
+   -260.8
+  ],
+  "heightM": 207.0,
+  "levels": 60,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -28.5,
+    -11.0
+   ],
+   [
+    -28.0,
+    12.0
+   ],
+   [
+    16.5,
+    10.5
+   ],
+   [
+    23.5,
+    9.0
+   ],
+   [
+    26.0,
+    3.5
+   ],
+   [
+    28.0,
+    3.0
+   ],
+   [
+    28.0,
+    -6.0
+   ],
+   [
+    26.0,
+    -6.0
+   ],
+   [
+    23.0,
+    -11.5
+   ]
+  ],
+  "areaM2": 1209
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Wolf Point East",
+  "addr:housenumber": "313",
+  "addr:street": "West Wolf Point Plaza",
+  "building": "apartments",
+  "height": "207",
+  "building:levels": "60",
+  "building:material": "glass",
+  "wikidata": "Q26710810",
+  "wikipedia": "en:Wolf Point East Tower"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q26710810",
+  "label": "Wolf Point East Tower",
+  "description": "skyscraper in Chicago",
+  "images": [
+   "Wolf Point East~2 - Chicago.jpg"
+  ],
+  "enwiki": "Wolf Point East Tower"
+ },
+ "wikipedia": {
+  "title": "Wolf Point East Tower",
+  "lead": "Wolf Point East Tower is the second tallest of three buildings being developed in the Near North Side community area on the Wolf Point property at a fork in the Chicago River in downtown Chicago. The building is planned to be approximately 60 stories and tall. It will have 698 units. Although originally intended to be a mixed use building when planned in 2012 and approved in 2013, the building was reenvisioned as an apartment building in 2016. Construction began in 2017 and is currently finished."
+ },
+ "photos": [
+  {
+   "file": "Wolf Point East~2 - Chicago.jpg",
+   "cache": "photos/b145_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Wolf_Point_East~2_-_Chicago.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 207.0,
+  "osm": 207.0
+ }
+}

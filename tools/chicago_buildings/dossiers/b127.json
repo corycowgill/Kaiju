@@ -1,0 +1,291 @@
+{
+ "building": "b127",
+ "name": "35 East Wacker",
+ "osmRef": "way/124865488",
+ "layout": {
+  "xz": [
+   -100.2,
+   -232.8
+  ],
+  "heightM": 160.5,
+  "levels": 40,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -25.5,
+    -22.0
+   ],
+   [
+    -25.0,
+    22.0
+   ],
+   [
+    25.5,
+    21.5
+   ],
+   [
+    25.0,
+    -22.0
+   ]
+  ],
+  "areaM2": 2210
+ },
+ "podiums": [],
+ "osm": {
+  "name": "35 East Wacker",
+  "old_name": "Jewelers' Building",
+  "addr:housenumber": "35",
+  "addr:street": "East Wacker Drive",
+  "building": "office",
+  "height": "160.65",
+  "building:levels": "40",
+  "architect": "Joachim Giæver, Frederick P. Dinkelberg",
+  "wikidata": "Q2816312",
+  "wikipedia": "en:35 East Wacker",
+  "chicago:building_id": "352480"
+ },
+ "parts": [
+  {
+   "osm": "way/686198235",
+   "poly": [
+    [
+     -11.89,
+     -12.35
+    ],
+    [
+     -11.92,
+     13.11
+    ],
+    [
+     10.25,
+     13.15
+    ],
+    [
+     10.28,
+     -12.32
+    ]
+   ],
+   "top": 160.65,
+   "min": 0.0,
+   "areaM2": 565
+  },
+  {
+   "osm": "way/686198237",
+   "poly": [
+    [
+     25.72,
+     21.64
+    ],
+    [
+     25.65,
+     18.83
+    ],
+    [
+     25.62,
+     17.39
+    ],
+    [
+     25.58,
+     15.51
+    ],
+    [
+     25.34,
+     -5.86
+    ],
+    [
+     24.95,
+     -18.49
+    ],
+    [
+     24.83,
+     -22.13
+    ],
+    [
+     20.27,
+     -22.12
+    ],
+    [
+     4.88,
+     -22.01
+    ],
+    [
+     0.08,
+     -21.98
+    ],
+    [
+     -5.71,
+     -21.95
+    ],
+    [
+     -21.61,
+     -21.86
+    ],
+    [
+     -25.32,
+     -21.84
+    ],
+    [
+     -25.32,
+     -20.66
+    ],
+    [
+     -25.26,
+     -11.5
+    ],
+    [
+     -25.07,
+     20.82
+    ],
+    [
+     -25.06,
+     21.93
+    ]
+   ],
+   "top": 82.8,
+   "min": 0.0,
+   "areaM2": 2212
+  },
+  {
+   "osm": "way/686198236",
+   "poly": [
+    [
+     -1.62,
+     6.72
+    ],
+    [
+     0.57,
+     6.72
+    ],
+    [
+     2.64,
+     5.98
+    ],
+    [
+     4.04,
+     4.9
+    ],
+    [
+     5.27,
+     3.08
+    ],
+    [
+     5.81,
+     0.96
+    ],
+    [
+     5.58,
+     -1.22
+    ],
+    [
+     4.93,
+     -2.7
+    ],
+    [
+     3.49,
+     -4.36
+    ],
+    [
+     1.57,
+     -5.43
+    ],
+    [
+     -0.6,
+     -5.77
+    ],
+    [
+     -1.91,
+     -5.62
+    ],
+    [
+     -3.94,
+     -4.78
+    ],
+    [
+     -5.56,
+     -3.3
+    ],
+    [
+     -6.57,
+     -1.36
+    ],
+    [
+     -6.85,
+     0.66
+    ],
+    [
+     -6.43,
+     2.81
+    ],
+    [
+     -5.29,
+     4.68
+    ],
+    [
+     -3.57,
+     6.04
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 123
+  }
+ ],
+ "partsCoverage": 1.31,
+ "partsTopM": 160.65,
+ "wikidata": {
+  "id": "Q2816312",
+  "label": "35 East Wacker",
+  "description": "building in Chicago, Illinois",
+  "floors": [
+   40
+  ],
+  "year": "1927",
+  "architect": [
+   "Frederick P. Dinkelberg"
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "20070513 35 East Wacker.JPG"
+  ],
+  "commonsCategory": "35 East Wacker",
+  "enwiki": "35 East Wacker"
+ },
+ "wikipedia": {
+  "title": "35 East Wacker",
+  "infoboxImage": "35 East Wacker, Chicago September 2016-41.jpg",
+  "infobox": {
+   "architect": "Joachim GiæverFrederick P. Dinkelberg",
+   "floor_count": "40",
+   "completion_date": "1927"
+  },
+  "lead": "35 East Wacker, also known as the Jewelers' Building, is a 40-story historic building in the Loop community area of Chicago, Illinois, United States, located at the intersection of Wabash Avenue and East Wacker Drive, facing the Chicago River. It was built from 1925 to 1927, and was co-designed by Joachim Giæver and Frederick P. Dinkelberg. At the time of its completion in 1927, it was the tallest building in the world outside New York City. Formerly the Pure Oil Building and North American Life Insurance Building, 35 East Wacker was listed in 1978 as a contributing property to the Michigan–Wacker Historic District on the National Register of Historic Places, and was designated a Chicago Landmark on February 9, 1994.\n\nFor its first 14 years, the building had a car lift that served the first 23 floors, later converted to office space. There was no access between the offices and the parking garage, except at the Lower Wacker Drive level, where drivers would leave their cars with an attendant.\n\nThe dome at the top of the building once held the showroom of architect Helmut Jahn. Before that, it was home to the Stratosphere Club, a restaurant often erroneously said to be run by Al Capone. (In reality, the Stratosphere Club opened in 1937, long after Capone was imprisoned and too late for the building to have been an illegal speakeasy.) The building is currently being renovated, by Goettsch Partners, and the façade is being maintained, but the interiors converted into a more modern configuration. Both the Chicago chapter of the American Institute of Architects and the City of Chicago have recognized the renovation project with awards.",
+  "sections": {
+   "Architecture": "Although 35 East Wacker Drive generally follows early Renaissance precedent, its design is eclectic, blending secular and ecclesiastical motifs. While its massing recalls large Renaissance palazzi, details such as the rectangular frames around arches, the portal designs with circular tondi, and the lantern and dome atop the tower reflect church models. Contemporary marketing even claimed inspiration from the 15th-century Certosa di Pavia, famous for its decorative richness. Carl Condit later observed that terra cotta was here used “more lavishly for strictly ornamental ends” than anywhere else in Chicago, the surface being encrusted in a manner recalling Baroque architecture. The link to Pavia is clear in the arches, cornices, balusters, and relief panels, as well as in the spiral staircases of the lobby, modeled on those of the monastery.\nThe terra cotta treatment departs from Renaissance precedent. Unlike the colorful slip-glazed panels of the Della Robbia in 15th-century Florence, the building’s surface is largely monochrome tan, relieved only by dark green accents at the 20th–22nd floors.\nFunctionally, the building was innovative for its vast internal parking facility. Following the courtyard-block type, but surrounded on all sides by streets and alleys, it allowed every office access to light and air, freeing the core for parking. Cars entered from Lower Wacker Drive and were raised by elevators to upper floors, where a mechanized system placed them in preassigned spaces"
+  }
+ },
+ "city": {
+  "address": "35-39 E WACKER DR",
+  "name": "35 EAST WACKER DRIVE BUILDING",
+  "stories": 40.0,
+  "yearBuilt": 1926.0
+ },
+ "photos": [
+  {
+   "file": "35 East Wacker, Chicago September 2016-41.jpg",
+   "cache": "photos/b127_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:35_East_Wacker%2C_Chicago_September_2016-41.jpg"
+  },
+  {
+   "file": "20070513 35 East Wacker.JPG",
+   "cache": "photos/b127_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20070513_35_East_Wacker.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 160.5,
+  "osm": 160.65,
+  "parts": 160.65
+ }
+}

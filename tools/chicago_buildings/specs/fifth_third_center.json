@@ -1,0 +1,51 @@
+{
+ "id": "fifth_third_center",
+ "building": "b119",
+ "name": "Fifth Third Center",
+ "address": "222 South Riverside Plaza",
+ "replaces": [
+  "b119",
+  "b569"
+ ],
+ "heightM": 137.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c9c3b5",
+  "glass": "#44525e",
+  "spandrel": "#a9a396",
+  "mullion": 0.3,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -34.0,
+     -24.5
+    ],
+    [
+     -32.5,
+     25.5
+    ],
+    [
+     34.0,
+     24.0
+    ],
+    [
+     32.5,
+     -26.0
+    ]
+   ],
+   "min": 0,
+   "top": 137.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148910677"
+ ],
+ "review": "No usable Commons photo; facade from the tags and the written record, low confidence: recheck when a photo is found. Stone-clad office tower (single prism)."
+}

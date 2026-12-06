@@ -1,0 +1,147 @@
+{
+ "building": "b173",
+ "name": "Time-Life Building",
+ "osmRef": "way/173328304",
+ "layout": {
+  "xz": [
+   17.3,
+   -358.6
+  ],
+  "heightM": 123.0,
+  "levels": 30,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -24.0,
+    33.5
+   ],
+   [
+    25.5,
+    32.0
+   ],
+   [
+    24.0,
+    -33.0
+   ],
+   [
+    -25.5,
+    -32.5
+   ]
+  ],
+  "areaM2": 3244
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Time-Life Building",
+  "addr:housenumber": "541",
+  "addr:street": "North Fairbanks Court",
+  "building": "office",
+  "height": "123.14",
+  "building:levels": "30",
+  "building:colour": "#A96E51",
+  "building:material": "glass",
+  "wikidata": "Q3528911",
+  "wikipedia": "en:541 North Fairbanks Court",
+  "chicago:building_id": "345865"
+ },
+ "parts": [
+  {
+   "osm": "way/1580997088",
+   "poly": [
+    [
+     17.21,
+     -32.71
+    ],
+    [
+     25.12,
+     -32.91
+    ],
+    [
+     26.77,
+     32.78
+    ],
+    [
+     18.34,
+     32.99
+    ],
+    [
+     18.06,
+     22.06
+    ],
+    [
+     9.32,
+     13.23
+    ],
+    [
+     4.34,
+     13.32
+    ],
+    [
+     3.8,
+     -12.44
+    ],
+    [
+     8.65,
+     -12.53
+    ],
+    [
+     17.48,
+     -21.64
+    ]
+   ],
+   "top": 27.0,
+   "min": 0.0,
+   "areaM2": 969
+  }
+ ],
+ "partsCoverage": 0.3,
+ "partsTopM": 27.0,
+ "wikidata": {
+  "id": "Q3528911",
+  "label": "Time-Life Building",
+  "description": "skyscraper in Chicago, Illinois, USA",
+  "images": [
+   "KM 6167 sears tower august 2007 D.jpg"
+  ],
+  "enwiki": "541 North Fairbanks Court"
+ },
+ "wikipedia": {
+  "title": "541 North Fairbanks Court",
+  "infoboxImage": "541-North-Fairbanks-Court-Chicago-September-2014.jpg",
+  "infobox": {
+   "architect": "Harry Weese",
+   "architecture_firm": "| parking =",
+   "architectural_style": "| address = 541 North Fairbanks Court",
+   "floor_count": "30",
+   "completion_date": "1969",
+   "material": "| size ="
+  },
+  "lead": "541 North Fairbanks Court, formerly the Time-Life Building, is a , 30-story skyscraper in Chicago, Illinois, designed by Harry Weese and completed in 1969. Located on the Near North Side, it was among the first in the U.S. to use double-deck elevators. The odd-numbered floors are accessible from the lower lobby, with even floors serviced from the upper level.\n\nIn 2014, the building was purchased by Northwestern Memorial Hospital, which already housed several back-office functions there, for $28 million (equivalent to $ in ).. The Chicago Park District planned to vacate floors 3 through 7, which it used as its headquarters, in 2018. It then negotiated an extension with rent of the lease while preparing a move to a new facility.",
+  "sections": {
+   "Architecture": "The structure is clad in Cor-Ten steel, the material used for the Daley Center and the Picasso sculpture in the Center's plaza. The metal rusts with age, an effect intended by the architects. The lobby floor is ½ level below ground, and an underground retail concourse is found another half level below. The coffered ceilings in the lobby and outdoor arcade are similar to Washington, D.C.'s subway system, designed by the same architect.\nThe lobby has a base of with bay windows."
+  }
+ },
+ "city": {
+  "address": "541-541 N FAIRBANKS CT",
+  "name": "TIME & LIFE BUILDING / 541 N FAIRBANKS CT",
+  "stories": 30.0,
+  "yearBuilt": 1969.0
+ },
+ "photos": [
+  {
+   "file": "541-North-Fairbanks-Court-Chicago-September-2014.jpg",
+   "cache": "photos/b173_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:541-North-Fairbanks-Court-Chicago-September-2014.jpg"
+  },
+  {
+   "file": "KM 6167 sears tower august 2007 D.jpg",
+   "cache": "photos/b173_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:KM_6167_sears_tower_august_2007_D.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 123.0,
+  "osm": 123.14,
+  "parts": 27.0
+ }
+}

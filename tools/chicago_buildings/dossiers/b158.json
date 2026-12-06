@@ -1,0 +1,73 @@
+{
+ "building": "b158",
+ "name": "Metropolitan Tower",
+ "osmRef": "relation/17414022",
+ "layout": {
+  "xz": [
+   -68.7,
+   -43.5
+  ],
+  "heightM": 140.5,
+  "levels": 37,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    26.0,
+    23.5
+   ],
+   [
+    25.5,
+    -24.5
+   ],
+   [
+    -27.0,
+    -23.0
+   ],
+   [
+    -26.0,
+    25.0
+   ]
+  ],
+  "areaM2": 2509
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Metropolitan Tower",
+  "addr:housenumber": "310",
+  "addr:street": "South Michigan Avenue",
+  "building": "apartments",
+  "building:levels": "37",
+  "building:colour": "tan",
+  "wikidata": "Q6825278",
+  "chicago:building_id": "822751"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6825278",
+  "label": "Metropolitan Tower",
+  "description": "Residential skyscraper in Chicago, Illinois",
+  "heightM": [
+   144.78
+  ],
+  "images": [
+   "Metropolitan Tower.JPG"
+  ],
+  "commonsCategory": "Metropolitan Tower (Chicago)",
+  "enwiki": "Metropolitan Tower (Chicago)"
+ },
+ "wikipedia": {
+  "title": "Metropolitan Tower (Chicago)",
+  "lead": "The Metropolitan Tower is a skyscraper located at 310 S. Michigan Avenue in Chicago's Historic Michigan Boulevard District in the Loop community area in Cook County, Illinois, United States. Developed by Metropolitan Properties of Chicago, it has been renovated as a condominium complex with 242 units. Residences range in size from to . Penthouses feature 360 degree city views and private elevators. Prices run from $300,000 for a one-bedroom unit to $1.365 million for a three-bedroom. The Metropolitan Tower was also for a time home to a branch of Chase Bank. The space was also previously occupied by a CVS which has since closed."
+ },
+ "city": {
+  "address": "310-310 S MICHIGAN AVE",
+  "name": "STRAUS BUILDING",
+  "stories": 37.0,
+  "yearBuilt": 1924.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 140.5,
+  "wikidata": 144.78
+ }
+}

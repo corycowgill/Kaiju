@@ -1,0 +1,51 @@
+{
+ "id": "north_pier_tower",
+ "building": "b106",
+ "name": "North Pier Tower",
+ "address": "474 North Lake Shore Drive",
+ "replaces": [
+  "b106"
+ ],
+ "heightM": 177.09,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#5c3a30",
+  "glass": "#2a2d32",
+  "floorM": 3.1,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.0,
+     19.5
+    ],
+    [
+     30.5,
+     18.0
+    ],
+    [
+     30.0,
+     -19.0
+    ],
+    [
+     -30.5,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 177.09
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/173328352",
+  "Wikidata Q2166184",
+  "Wikipedia: 474 North Lake Shore Drive",
+  "Photo: https://commons.wikimedia.org/wiki/File:North_Pier_Apartments%2C_Chicago.jpg"
+ ],
+ "review": "Photo: dark red-brown masonry tower with a stepped top (North Pier)."
+}

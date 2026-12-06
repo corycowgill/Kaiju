@@ -1,0 +1,48 @@
+{
+ "id": "the_reed",
+ "building": "b121",
+ "name": "The Reed",
+ "address": "234 West Polk Street",
+ "replaces": [
+  "b121"
+ ],
+ "heightM": 156.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#527f9e",
+  "wall": "#c5cfd6",
+  "spandrel": "#648fad",
+  "floorM": 3.2,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     31.0,
+     19.5
+    ],
+    [
+     30.5,
+     -20.5
+    ],
+    [
+     -31.0,
+     -19.5
+    ],
+    [
+     -30.5,
+     21.0
+    ]
+   ],
+   "min": 0,
+   "top": 156.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1011916999"
+ ],
+ "review": "No usable Commons photo; facade from the tags and the written record, low confidence: recheck when a photo is found. Recent glass residential tower on the river."
+}

@@ -1,0 +1,72 @@
+{
+ "building": "b126",
+ "name": "AT&T",
+ "osmRef": "way/149215071",
+ "layout": {
+  "xz": [
+   -322.5,
+   -121.1
+  ],
+  "heightM": 148.0,
+  "levels": 27,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    22.0,
+    9.0
+   ],
+   [
+    28.5,
+    9.0
+   ],
+   [
+    28.0,
+    -25.5
+   ],
+   [
+    -28.5,
+    -25.0
+   ],
+   [
+    -28.0,
+    9.5
+   ],
+   [
+    -20.0,
+    9.0
+   ],
+   [
+    -20.0,
+    25.5
+   ],
+   [
+    22.5,
+    24.5
+   ]
+  ],
+  "areaM2": 2614
+ },
+ "podiums": [],
+ "osm": {
+  "name": "AT&T",
+  "addr:housenumber": "10",
+  "addr:street": "South Canal Street",
+  "building": "office",
+  "height": "148",
+  "building:levels": "27",
+  "building:material": "concrete",
+  "chicago:building_id": "357168"
+ },
+ "parts": [],
+ "city": {
+  "address": "10-10 S CANAL ST",
+  "name": "10 SOUTH CANAL / AT&T",
+  "stories": 27.0,
+  "yearBuilt": 1972.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 148.0,
+  "osm": 148.0
+ }
+}

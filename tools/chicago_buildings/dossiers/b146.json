@@ -1,0 +1,85 @@
+{
+ "building": "b146",
+ "name": "Graphic Arts Building",
+ "osmRef": "way/150720482",
+ "layout": {
+  "xz": [
+   -64.2,
+   140.3
+  ],
+  "heightM": 240.0,
+  "levels": 8,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -19.0,
+    12.0
+   ],
+   [
+    19.5,
+    11.0
+   ],
+   [
+    19.0,
+    -12.0
+   ],
+   [
+    -19.5,
+    -11.5
+   ]
+  ],
+  "areaM2": 896
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Graphic Arts Building",
+  "alt_name": "Lightner Building",
+  "addr:housenumber": "1006",
+  "addr:street": "South Michigan Avenue",
+  "building": "office",
+  "building:levels": "8",
+  "start_date": "1904",
+  "building:colour": "#c5c8c2",
+  "chicago:building_id": "369520"
+ },
+ "parts": [
+  {
+   "osm": "way/1433561730",
+   "poly": [
+    [
+     -8.69,
+     -11.77
+    ],
+    [
+     -8.53,
+     -6.93
+    ],
+    [
+     19.24,
+     -7.36
+    ],
+    [
+     19.2,
+     -12.15
+    ]
+   ],
+   "top": 240.0,
+   "min": 43.2,
+   "areaM2": 134,
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 240.0,
+ "city": {
+  "address": "1006-1006 S MICHIGAN AVE",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 1904.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 240.0,
+  "parts": 240.0
+ }
+}

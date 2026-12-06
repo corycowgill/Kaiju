@@ -1,0 +1,55 @@
+{
+ "building": "b167",
+ "name": "The Concourse at 203",
+ "osmRef": "way/145208577",
+ "layout": {
+  "xz": [
+   -181.5,
+   -222.5
+  ],
+  "heightM": 103.0,
+  "levels": 28,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -46.0,
+    -22.5
+   ],
+   [
+    -45.5,
+    23.0
+   ],
+   [
+    45.5,
+    22.5
+   ],
+   [
+    45.5,
+    -23.0
+   ]
+  ],
+  "areaM2": 4152
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Concourse at 203",
+  "addr:housenumber": "203",
+  "addr:street": "North LaSalle Street",
+  "building": "office",
+  "height": "103",
+  "building:levels": "28",
+  "chicago:building_id": "352788"
+ },
+ "parts": [],
+ "city": {
+  "address": "203-203 N LA SALLE ST",
+  "name": "THE CONCOURSE AT 203 / LOOP TRANSPORTATION CENTER",
+  "stories": 28.0,
+  "yearBuilt": 1986.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 103.0,
+  "osm": 103.0
+ }
+}

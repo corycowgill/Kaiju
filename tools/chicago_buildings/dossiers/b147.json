@@ -1,0 +1,53 @@
+{
+ "building": "b147",
+ "name": "1720 S Michigan",
+ "osmRef": "way/210542858",
+ "layout": {
+  "xz": [
+   -61,
+   384.5
+  ],
+  "heightM": 125.5,
+  "levels": 33,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    26.5,
+    30.0
+   ],
+   [
+    25.0,
+    -31.5
+   ],
+   [
+    -26.0,
+    -30.0
+   ],
+   [
+    -25.0,
+    31.0
+   ]
+  ],
+  "areaM2": 3141
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1720 S Michigan",
+  "addr:housenumber": "1720",
+  "addr:street": "South Michigan Avenue",
+  "building": "residential",
+  "building:levels": "33",
+  "chicago:building_id": "885989"
+ },
+ "parts": [],
+ "city": {
+  "address": "1720-1720 S MICHIGAN AVE",
+  "name": "1720 SOUTH MICHIGAN AVENUE",
+  "stories": 32.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 125.5
+ }
+}

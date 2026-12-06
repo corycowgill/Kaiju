@@ -1,0 +1,71 @@
+{
+ "building": "b159",
+ "name": "Grand Plaza Apartments",
+ "osmRef": "way/205124174",
+ "layout": {
+  "xz": [
+   -129.3,
+   -352.1
+  ],
+  "heightM": 195.0,
+  "levels": 57,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -23.5,
+    -13.5
+   ],
+   [
+    -22.0,
+    6.0
+   ],
+   [
+    -12.0,
+    16.5
+   ],
+   [
+    23.0,
+    13.5
+   ],
+   [
+    22.5,
+    3.5
+   ],
+   [
+    18.5,
+    3.5
+   ],
+   [
+    18.5,
+    -6.5
+   ],
+   [
+    8.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 1198
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Grand Plaza Apartments",
+  "addr:housenumber": "540",
+  "addr:street": "North State Street",
+  "building": "apartments",
+  "height": "195",
+  "building:levels": "57",
+  "chicago:building_id": "815889"
+ },
+ "parts": [],
+ "city": {
+  "address": "540-540 N STATE ST",
+  "name": "GRAND PLAZA I",
+  "stories": 57.0,
+  "yearBuilt": 2003.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 195.0,
+  "osm": 195.0
+ }
+}

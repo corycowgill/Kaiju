@@ -1,0 +1,55 @@
+{
+ "building": "b156",
+ "name": "33 West Monroe",
+ "osmRef": "way/124865481",
+ "layout": {
+  "xz": [
+   -133.9,
+   -96.9
+  ],
+  "heightM": 114.0,
+  "levels": 28,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    32.5,
+    27.0
+   ],
+   [
+    31.5,
+    -28.0
+   ],
+   [
+    -33.0,
+    -27.0
+   ],
+   [
+    -32.0,
+    28.0
+   ]
+  ],
+  "areaM2": 3548
+ },
+ "podiums": [],
+ "osm": {
+  "name": "33 West Monroe",
+  "addr:housenumber": "33",
+  "addr:street": "West Monroe Street",
+  "building": "office",
+  "height": "114",
+  "building:levels": "28",
+  "chicago:building_id": "357885"
+ },
+ "parts": [],
+ "city": {
+  "address": "33-33 W MONROE ST",
+  "name": "FIRST AMERICAN BANK / 33 WEST MONROE",
+  "stories": 28.0,
+  "yearBuilt": 1934.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 114.0,
+  "osm": 114.0
+ }
+}

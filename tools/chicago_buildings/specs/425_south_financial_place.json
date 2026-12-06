@@ -1,0 +1,71 @@
+{
+ "id": "425_south_financial_place",
+ "building": "b114",
+ "name": "425 South Financial Place",
+ "address": "440 South LaSalle Street",
+ "replaces": [
+  "b114"
+ ],
+ "heightM": 157.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8a5446",
+  "glass": "#2e3238",
+  "floorM": 3.8,
+  "bayM": 1.7,
+  "windowW": 0.62
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.0,
+     20.0
+    ],
+    [
+     31.5,
+     19.0
+    ],
+    [
+     34.5,
+     15.0
+    ],
+    [
+     34.0,
+     -18.0
+    ],
+    [
+     32.5,
+     -19.5
+    ],
+    [
+     -29.5,
+     -18.5
+    ],
+    [
+     -33.5,
+     -9.5
+    ],
+    [
+     -34.0,
+     4.0
+    ],
+    [
+     -32.0,
+     14.0
+    ]
+   ],
+   "min": 0,
+   "top": 157.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148882920",
+  "Wikidata Q2615799",
+  "Wikipedia: 425 South Financial Place",
+  "Photo: https://commons.wikimedia.org/wiki/File:2010-07-12_1760x2640_chicago_one_financial_place.jpg"
+ ],
+ "review": "Photo + OSM colour brown: red granite octagonal tower with punched windows."
+}

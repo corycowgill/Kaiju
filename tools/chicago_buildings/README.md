@@ -94,5 +94,6 @@ its dossier has `partsCoverage` of 0.6 or more. Otherwise:
 
 ## Budgets to watch (smoke test output)
 
-Desktop: 815 draws (695 used after batch 1), about 0.25 MB download per hero.
+Desktop: 815 draws (785 used after batch 3, 80 heroes): about 30 heroes of headroom left.
+Each hero is its own draw call and about 0.25 MB of download (Chicago desktop: 112 MB).
 Phones: 450 draws; heroes stay off phones unless `phone: true`.

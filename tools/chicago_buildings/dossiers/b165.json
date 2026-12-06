@@ -1,0 +1,70 @@
+{
+ "building": "b165",
+ "name": "Wintrust Financial Corparation",
+ "osmRef": "way/64888155",
+ "layout": {
+  "xz": [
+   -178.6,
+   -55
+  ],
+  "heightM": 93.0,
+  "levels": 20,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -47.0,
+    28.0
+   ],
+   [
+    48.5,
+    26.5
+   ],
+   [
+    47.5,
+    -27.5
+   ],
+   [
+    -48.0,
+    -26.0
+   ]
+  ],
+  "areaM2": 5158
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Wintrust Financial Corparation",
+  "addr:housenumber": "230",
+  "addr:street": "South Clark Street",
+  "building": "office",
+  "building:use": "office",
+  "height": "93",
+  "building:levels": "20",
+  "wikidata": "Q5165293",
+  "wikipedia": "en:Continental Illinois",
+  "chicago:building_id": "359462"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5165293",
+  "label": "Continental Illinois",
+  "description": "bank in the United States",
+  "year": "1910",
+  "commonsCategory": "Continental Illinois Bank Building",
+  "enwiki": "Continental Illinois"
+ },
+ "wikipedia": {
+  "title": "Continental Illinois",
+  "lead": "The Continental Illinois National Bank and Trust Company was an American bank established in 1910, which was at its peak the seventh-largest commercial bank in the United States as measured by deposits, with approximately $40 billion in assets. \n\nIn 1984, Continental Illinois faced what was then the largest bank failure in U.S. history, when a run on the bank led to its seizure by the Federal Deposit Insurance Corporation (FDIC). The bank nearly collapsed under the weight of bad debt associated with oil industry financing associated with the energy price boom of the late 1970s. Regulators in the 1980s determined the bank was \"too big to fail\", and instead arranged a rescue under new management. Continental Illinois was eventually bought out and its former assets are now part of Bank of America.\n\nThe later failure of Washington Mutual in 2008 during the 2008 financial crisis dwarfed the failure of Continental Illinois."
+ },
+ "city": {
+  "address": "230-230 S CLARK ST",
+  "name": "BANK OF AMERICA CENTER",
+  "stories": 20.0,
+  "yearBuilt": 1924.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 93.0,
+  "osm": 93.0
+ }
+}

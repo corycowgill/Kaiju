@@ -1,0 +1,166 @@
+{
+ "building": "b138",
+ "name": "225 West Wacker",
+ "osmRef": "way/64391366",
+ "layout": {
+  "xz": [
+   -237.7,
+   -227.4
+  ],
+  "heightM": 132.0,
+  "levels": 28,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -15.5,
+    48.5
+   ],
+   [
+    16.5,
+    48.0
+   ],
+   [
+    15.0,
+    -47.5
+   ],
+   [
+    -17.0,
+    -47.5
+   ]
+  ],
+  "areaM2": 3064
+ },
+ "podiums": [],
+ "osm": {
+  "name": "225 West Wacker",
+  "addr:housenumber": "225",
+  "addr:street": "West Wacker Drive",
+  "building": "office",
+  "building:use": "office",
+  "height": "132",
+  "building:levels": "28",
+  "start_date": "1989",
+  "architect": "Kohn Pedersen Fox",
+  "building:material": "marble",
+  "chicago:building_id": "352508",
+  "website": "https://www.225westwacker.org"
+ },
+ "parts": [
+  {
+   "osm": "way/686315996",
+   "poly": [
+    [
+     -16.07,
+     26.46
+    ],
+    [
+     -16.25,
+     21.23
+    ],
+    [
+     -16.32,
+     16.09
+    ],
+    [
+     -16.67,
+     -8.29
+    ],
+    [
+     -16.73,
+     -13.07
+    ],
+    [
+     -16.8,
+     -17.41
+    ],
+    [
+     -16.86,
+     -21.85
+    ],
+    [
+     -17.19,
+     -47.44
+    ],
+    [
+     -12.16,
+     -47.55
+    ],
+    [
+     -1.24,
+     -47.8
+    ],
+    [
+     0.43,
+     -47.83
+    ],
+    [
+     9.76,
+     -47.77
+    ],
+    [
+     15.17,
+     -47.72
+    ],
+    [
+     16.44,
+     15.37
+    ],
+    [
+     16.5,
+     20.76
+    ],
+    [
+     16.34,
+     26.05
+    ]
+   ],
+   "top": 132.0,
+   "min": 0.0,
+   "areaM2": 2410,
+   "colour": "#d3c4c7",
+   "material": "marble"
+  },
+  {
+   "osm": "way/686315990",
+   "poly": [
+    [
+     -16.07,
+     26.46
+    ],
+    [
+     -15.57,
+     48.45
+    ],
+    [
+     16.39,
+     47.92
+    ],
+    [
+     16.34,
+     26.05
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 706,
+   "roof_shape": "flat",
+   "colour": "#d3c4c7",
+   "material": "marble",
+   "roof_material": "grass"
+  }
+ ],
+ "partsCoverage": 1.02,
+ "partsTopM": 132.0,
+ "city": {
+  "address": "225-233 W WACKER DR",
+  "name": "225 WEST WACKER",
+  "stories": 28.0,
+  "yearBuilt": 1989.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 132.0,
+  "osm": 132.0,
+  "parts": 132.0
+ }
+}

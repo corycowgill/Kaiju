@@ -1,0 +1,80 @@
+{
+ "id": "alta_at_k_station",
+ "building": "b103",
+ "name": "Alta at K Station",
+ "address": "555 West Kinzie Street",
+ "replaces": [
+  "b103"
+ ],
+ "heightM": 127.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#bdb8ac",
+  "glass": "#40505c",
+  "spandrelH": 0.35,
+  "floorM": 3.0,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -42.5,
+     -29.0
+    ],
+    [
+     -41.5,
+     15.0
+    ],
+    [
+     -29.0,
+     14.5
+    ],
+    [
+     -29.0,
+     19.5
+    ],
+    [
+     -23.0,
+     19.0
+    ],
+    [
+     -23.0,
+     26.0
+    ],
+    [
+     -16.5,
+     27.5
+    ],
+    [
+     -16.0,
+     30.5
+    ],
+    [
+     36.5,
+     29.5
+    ],
+    [
+     36.0,
+     -1.0
+    ],
+    [
+     41.5,
+     -2.5
+    ],
+    [
+     41.0,
+     -31.0
+    ]
+   ],
+   "min": 0,
+   "top": 127.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/149509848"
+ ],
+ "review": "No usable Commons photo; facade from the tags and the written record, low confidence: recheck when a photo is found. OSM material concrete: residential tower with strip glazing."
+}

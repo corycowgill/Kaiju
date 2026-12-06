@@ -1,0 +1,66 @@
+{
+ "id": "321_north_clark",
+ "building": "b122",
+ "name": "321 North Clark",
+ "address": "321 North Clark Street",
+ "replaces": [
+  "b122"
+ ],
+ "heightM": 155.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#8fa596",
+  "wall": "#b1beac",
+  "spandrel": "#9fb3a3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.5,
+     33.0
+    ],
+    [
+     18.0,
+     32.0
+    ],
+    [
+     18.0,
+     19.5
+    ],
+    [
+     21.0,
+     19.5
+    ],
+    [
+     20.5,
+     -4.5
+    ],
+    [
+     17.5,
+     -4.5
+    ],
+    [
+     16.5,
+     -32.5
+    ],
+    [
+     -20.5,
+     -32.0
+    ]
+   ],
+   "min": 0,
+   "top": 155.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/118061326",
+  "Wikidata Q2308936",
+  "Wikipedia: 321 North Clark"
+ ],
+ "review": "OSM colour #B1BEAC, glass: pale green glass box on the river (321 N Clark). No Commons photo."
+}
