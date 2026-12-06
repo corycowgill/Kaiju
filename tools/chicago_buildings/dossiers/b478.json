@@ -1,0 +1,54 @@
+{
+ "building": "b478",
+ "name": "",
+ "osmRef": "way/173328329",
+ "layout": {
+  "xz": [
+   15.3,
+   -371.6
+  ],
+  "heightM": 79.5,
+  "levels": 27,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -22.0,
+    9.5
+   ],
+   [
+    23.0,
+    8.5
+   ],
+   [
+    22.5,
+    -9.0
+   ],
+   [
+    -22.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 788
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "300",
+  "addr:street": "East Ohio Street",
+  "building": "hotel",
+  "height": "79.25",
+  "building:levels": "27",
+  "chicago:building_id": "344226"
+ },
+ "parts": [],
+ "city": {
+  "address": "300-300 E OHIO ST",
+  "name": "HOLIDAY INN - CHICAGO CITY CENTRE",
+  "stories": 27.0,
+  "yearBuilt": 1976.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 79.5,
+  "osm": 79.25
+ }
+}

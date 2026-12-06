@@ -1,0 +1,52 @@
+{
+ "building": "b626_p2",
+ "name": "",
+ "osmRef": "way/210542412",
+ "layout": {
+  "xz": [
+   -35.9,
+   303.8
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    23.5,
+    -28.0
+   ],
+   [
+    -25.0,
+    -26.5
+   ],
+   [
+    -23.5,
+    28.0
+   ],
+   [
+    25.5,
+    26.5
+   ]
+  ],
+  "areaM2": 2660
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1460-1500",
+  "addr:street": "South Indiana Avenue",
+  "building": "yes",
+  "building:levels": "9",
+  "chicago:building_id": "374687"
+ },
+ "parts": [],
+ "city": {
+  "address": "1460-1500 S INDIANA AVE",
+  "name": "",
+  "stories": 9.0,
+  "yearBuilt": 1942.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 34.0
+ }
+}

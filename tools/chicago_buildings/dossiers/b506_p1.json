@@ -1,0 +1,103 @@
+{
+ "building": "b506_p1",
+ "name": "Brooks Building",
+ "osmRef": "way/73766157",
+ "layout": {
+  "xz": [
+   -232.8,
+   -41.7
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    23.0,
+    -15.5
+   ],
+   [
+    -23.5,
+    -14.5
+   ],
+   [
+    -23.0,
+    15.5
+   ],
+   [
+    23.5,
+    14.5
+   ]
+  ],
+  "areaM2": 1396
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Brooks Building",
+  "addr:housenumber": "223",
+  "addr:street": "West Jackson Boulevard",
+  "building": "commercial",
+  "building:levels": "12",
+  "wikidata": "Q4974982",
+  "wikipedia": "en:Brooks Building",
+  "chicago:building_id": "360610"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4974982",
+  "label": "Brooks Building",
+  "description": "high-rise building in Chicago",
+  "heightM": [
+   139.09
+  ],
+  "floors": [
+   12
+  ],
+  "year": "1909",
+  "architect": [
+   "William Holabird",
+   "Martin Roche"
+  ],
+  "style": [
+   "Chicago School"
+  ],
+  "material": [
+   "terracotta",
+   "steel"
+  ],
+  "images": [
+   "2010-07-12 1880x2820 chicago brooks building.jpg"
+  ],
+  "enwiki": "Brooks Building"
+ },
+ "wikipedia": {
+  "title": "Brooks Building",
+  "infoboxImage": "2010-07-12 1880x2820 chicago brooks building.jpg",
+  "infobox": {
+   "architecture_firm": "Holabird & Roche",
+   "architectural_style": "Chicago School",
+   "floor_count": "12",
+   "roof": "| top_floor =",
+   "antenna_spire": "| floor_count = 12",
+   "top_floor": "| antenna_spire =",
+   "completion_date": "1910"
+  },
+  "lead": "The Brooks Building is a high-rise building in Chicago's commercial core, the Loop. It was built 1909–1910, in the Chicago School architectural style. An early example steel-framed high-rise building, the structure was commissioned by Peter Brooks and Shepard Brooks and designed by architects Holabird & Roche. The building was designated a Chicago Landmark on January 14, 1997. It was also determined eligible for listing in the National Register of Historic Places (NRHP) on October 8, 1982; however, it is not formally included in the NRHP due to the wishes of the property's owner."
+ },
+ "city": {
+  "address": "223-233 W JACKSON BLVD",
+  "name": "BROOKS BLDG",
+  "stories": 12.0,
+  "yearBuilt": 1910.0
+ },
+ "photos": [
+  {
+   "file": "2010-07-12 1880x2820 chicago brooks building.jpg",
+   "cache": "photos/b506_p1_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2010-07-12_1880x2820_chicago_brooks_building.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 45.5,
+  "wikidata": 139.09
+ }
+}

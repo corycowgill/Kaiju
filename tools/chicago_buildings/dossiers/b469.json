@@ -1,0 +1,64 @@
+{
+ "building": "b469",
+ "name": "London House Chicago",
+ "osmRef": "way/330535225",
+ "layout": {
+  "xz": [
+   -75.5,
+   -260
+  ],
+  "heightM": 97.5,
+  "levels": 21,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -7.5,
+    -15.5
+   ],
+   [
+    -18.5,
+    -1.0
+   ],
+   [
+    7.0,
+    16.0
+   ],
+   [
+    18.5,
+    1.0
+   ]
+  ],
+  "areaM2": 568
+ },
+ "podiums": [],
+ "osm": {
+  "name": "London House Chicago",
+  "alt_name": "London House",
+  "addr:housenumber": "85",
+  "addr:street": "East Wacker Drive",
+  "building": "hotel",
+  "height": "97.5",
+  "building:levels": "21",
+  "wikidata": "Q7748047",
+  "wikipedia": "en:London House (Chicago)",
+  "website": "https://londonhousechicago.com",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7748047",
+  "label": "London House",
+  "description": "defunct jazz club and restaurant in Chicago, United States",
+  "year": "1946",
+  "enwiki": "London House (Chicago)"
+ },
+ "wikipedia": {
+  "title": "London House (Chicago)",
+  "lead": "The London House was a jazz club and restaurant in Chicago located at the corner of Wacker Drive and Michigan Avenue, in the London Guaranty and Accident Company Building."
+ },
+ "photos": [],
+ "heights": {
+  "layout": 97.5,
+  "osm": 97.5
+ }
+}

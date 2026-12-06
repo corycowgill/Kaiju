@@ -3,8 +3,8 @@
  "minHeightM": 30,
  "counts": {
   "placed": 392,
-  "researched": 28,
-  "todo": 231
+  "researched": 148,
+  "todo": 111
  },
  "buildings": [
   {
@@ -8816,7 +8816,7 @@
     -337.2
    ],
    "score": 26.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 421
   },
   {
@@ -8836,7 +8836,7 @@
     412.9
    ],
    "score": 26.0,
-   "status": "todo",
+   "status": "researched",
    "rank": 422
   },
   {
@@ -8856,7 +8856,7 @@
     -208.1
    ],
    "score": 25.9,
-   "status": "todo",
+   "status": "researched",
    "rank": 423
   },
   {
@@ -8876,7 +8876,7 @@
     -392.7
    ],
    "score": 25.8,
-   "status": "todo",
+   "status": "researched",
    "rank": 424
   },
   {
@@ -8896,7 +8896,7 @@
     -141.9
    ],
    "score": 25.7,
-   "status": "todo",
+   "status": "researched",
    "rank": 425
   },
   {
@@ -8916,7 +8916,7 @@
     365.9
    ],
    "score": 25.7,
-   "status": "todo",
+   "status": "researched",
    "rank": 426
   },
   {
@@ -8936,7 +8936,7 @@
     -65.6
    ],
    "score": 25.7,
-   "status": "todo",
+   "status": "researched",
    "rank": 427
   },
   {
@@ -8956,7 +8956,7 @@
     -37.5
    ],
    "score": 25.6,
-   "status": "todo",
+   "status": "researched",
    "rank": 428
   },
   {
@@ -8976,7 +8976,7 @@
     -111.1
    ],
    "score": 25.6,
-   "status": "todo",
+   "status": "researched",
    "rank": 429
   },
   {
@@ -8996,7 +8996,7 @@
     -307.5
    ],
    "score": 25.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 430
   },
   {
@@ -9016,7 +9016,7 @@
     -54.95
    ],
    "score": 25.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 431
   },
   {
@@ -9036,7 +9036,7 @@
     -205.3
    ],
    "score": 25.3,
-   "status": "todo",
+   "status": "researched",
    "rank": 432
   },
   {
@@ -9056,7 +9056,7 @@
     -207.4
    ],
    "score": 25.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 433
   },
   {
@@ -9076,7 +9076,7 @@
     -111.2
    ],
    "score": 25.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 434
   },
   {
@@ -9096,7 +9096,7 @@
     49.5
    ],
    "score": 25.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 435
   },
   {
@@ -9116,7 +9116,7 @@
     -426.2
    ],
    "score": 25.0,
-   "status": "todo",
+   "status": "researched",
    "rank": 436
   },
   {
@@ -9136,7 +9136,7 @@
     231.5
    ],
    "score": 24.9,
-   "status": "todo",
+   "status": "researched",
    "rank": 437
   },
   {
@@ -9156,7 +9156,7 @@
     -408.5
    ],
    "score": 24.9,
-   "status": "todo",
+   "status": "researched",
    "rank": 438
   },
   {
@@ -9176,7 +9176,7 @@
     114.7
    ],
    "score": 24.8,
-   "status": "todo",
+   "status": "researched",
    "rank": 439
   },
   {
@@ -9196,7 +9196,7 @@
     -252.9
    ],
    "score": 24.7,
-   "status": "todo",
+   "status": "researched",
    "rank": 440
   },
   {
@@ -9216,7 +9216,7 @@
     -410.8
    ],
    "score": 24.6,
-   "status": "todo",
+   "status": "researched",
    "rank": 441
   },
   {
@@ -9236,7 +9236,7 @@
     -165
    ],
    "score": 24.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 442
   },
   {
@@ -9256,7 +9256,7 @@
     -123.4
    ],
    "score": 24.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 443
   },
   {
@@ -9276,7 +9276,7 @@
     -109.7
    ],
    "score": 24.3,
-   "status": "todo",
+   "status": "researched",
    "rank": 444
   },
   {
@@ -9296,7 +9296,7 @@
     -371.5
    ],
    "score": 24.3,
-   "status": "todo",
+   "status": "researched",
    "rank": 445
   },
   {
@@ -9316,7 +9316,7 @@
     -429.4
    ],
    "score": 24.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 446
   },
   {
@@ -9336,7 +9336,7 @@
     -325
    ],
    "score": 23.8,
-   "status": "todo",
+   "status": "researched",
    "rank": 447
   },
   {
@@ -9356,7 +9356,7 @@
     306.6
    ],
    "score": 23.8,
-   "status": "todo",
+   "status": "researched",
    "rank": 448
   },
   {
@@ -9376,7 +9376,7 @@
     -349.4
    ],
    "score": 23.7,
-   "status": "todo",
+   "status": "researched",
    "rank": 449
   },
   {
@@ -9396,7 +9396,7 @@
     -405
    ],
    "score": 23.6,
-   "status": "todo",
+   "status": "researched",
    "rank": 450
   },
   {
@@ -9416,7 +9416,7 @@
     -222.6
    ],
    "score": 23.6,
-   "status": "todo",
+   "status": "researched",
    "rank": 451
   },
   {
@@ -9436,7 +9436,7 @@
     -102
    ],
    "score": 23.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 452
   },
   {
@@ -9456,7 +9456,7 @@
     -195.5
    ],
    "score": 23.3,
-   "status": "todo",
+   "status": "researched",
    "rank": 453
   },
   {
@@ -9476,7 +9476,7 @@
     -207.8
    ],
    "score": 23.2,
-   "status": "todo",
+   "status": "researched",
    "rank": 454
   },
   {
@@ -9496,7 +9496,7 @@
     42.5
    ],
    "score": 23.2,
-   "status": "todo",
+   "status": "researched",
    "rank": 455
   },
   {
@@ -9516,7 +9516,7 @@
     -260
    ],
    "score": 23.2,
-   "status": "todo",
+   "status": "researched",
    "rank": 456
   },
   {
@@ -9536,7 +9536,7 @@
     -298.9
    ],
    "score": 23.0,
-   "status": "todo",
+   "status": "researched",
    "rank": 457
   },
   {
@@ -9556,7 +9556,7 @@
     -44
    ],
    "score": 23.0,
-   "status": "todo",
+   "status": "researched",
    "rank": 458
   },
   {
@@ -9576,7 +9576,7 @@
     -97.1
    ],
    "score": 22.9,
-   "status": "todo",
+   "status": "researched",
    "rank": 459
   },
   {
@@ -9596,7 +9596,7 @@
     108.2
    ],
    "score": 22.9,
-   "status": "todo",
+   "status": "researched",
    "rank": 460
   },
   {
@@ -9616,7 +9616,7 @@
     -409.7
    ],
    "score": 22.9,
-   "status": "todo",
+   "status": "researched",
    "rank": 461
   },
   {
@@ -9636,7 +9636,7 @@
     -225.4
    ],
    "score": 22.8,
-   "status": "todo",
+   "status": "researched",
    "rank": 462
   },
   {
@@ -9656,7 +9656,7 @@
     -148.5
    ],
    "score": 22.8,
-   "status": "todo",
+   "status": "researched",
    "rank": 463
   },
   {
@@ -9676,7 +9676,7 @@
     -12.2
    ],
    "score": 22.8,
-   "status": "todo",
+   "status": "researched",
    "rank": 464
   },
   {
@@ -9696,7 +9696,7 @@
     -378.2
    ],
    "score": 22.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 465
   },
   {
@@ -9716,7 +9716,7 @@
     -126.1
    ],
    "score": 22.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 466
   },
   {
@@ -9736,7 +9736,7 @@
     -7
    ],
    "score": 22.4,
-   "status": "todo",
+   "status": "researched",
    "rank": 467
   },
   {
@@ -9756,7 +9756,7 @@
     -108.6
    ],
    "score": 22.3,
-   "status": "todo",
+   "status": "researched",
    "rank": 468
   },
   {
@@ -9776,7 +9776,7 @@
     -371.6
    ],
    "score": 22.3,
-   "status": "todo",
+   "status": "researched",
    "rank": 469
   },
   {
@@ -9796,7 +9796,7 @@
     -110.7
    ],
    "score": 22.2,
-   "status": "todo",
+   "status": "researched",
    "rank": 470
   },
   {
@@ -9816,7 +9816,7 @@
     -53
    ],
    "score": 22.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 471
   },
   {
@@ -9836,7 +9836,7 @@
     111.8
    ],
    "score": 22.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 472
   },
   {
@@ -9856,7 +9856,7 @@
     -147.1
    ],
    "score": 21.9,
-   "status": "todo",
+   "status": "researched",
    "rank": 473
   },
   {
@@ -9876,7 +9876,7 @@
     -299.7
    ],
    "score": 21.9,
-   "status": "todo",
+   "status": "researched",
    "rank": 474
   },
   {
@@ -9896,7 +9896,7 @@
     -120.8
    ],
    "score": 21.8,
-   "status": "todo",
+   "status": "researched",
    "rank": 475
   },
   {
@@ -9916,7 +9916,7 @@
     -404.7
    ],
    "score": 21.6,
-   "status": "todo",
+   "status": "researched",
    "rank": 476
   },
   {
@@ -9936,7 +9936,7 @@
     -66.7
    ],
    "score": 21.4,
-   "status": "todo",
+   "status": "researched",
    "rank": 477
   },
   {
@@ -9956,7 +9956,7 @@
     -322.5
    ],
    "score": 21.4,
-   "status": "todo",
+   "status": "researched",
    "rank": 478
   },
   {
@@ -9976,7 +9976,7 @@
     -72
    ],
    "score": 21.3,
-   "status": "todo",
+   "status": "researched",
    "rank": 479
   },
   {
@@ -9996,7 +9996,7 @@
     384.9
    ],
    "score": 21.2,
-   "status": "todo",
+   "status": "researched",
    "rank": 480
   },
   {
@@ -10016,7 +10016,7 @@
     -108.2
    ],
    "score": 21.2,
-   "status": "todo",
+   "status": "researched",
    "rank": 481
   },
   {
@@ -10036,7 +10036,7 @@
     -13.7
    ],
    "score": 21.2,
-   "status": "todo",
+   "status": "researched",
    "rank": 482
   },
   {
@@ -10056,7 +10056,7 @@
     -82.1
    ],
    "score": 21.2,
-   "status": "todo",
+   "status": "researched",
    "rank": 483
   },
   {
@@ -10076,7 +10076,7 @@
     -373.1
    ],
    "score": 21.0,
-   "status": "todo",
+   "status": "researched",
    "rank": 484
   },
   {
@@ -10096,7 +10096,7 @@
     -38.4
    ],
    "score": 20.9,
-   "status": "todo",
+   "status": "researched",
    "rank": 485
   },
   {
@@ -10116,7 +10116,7 @@
     -244.3
    ],
    "score": 20.8,
-   "status": "todo",
+   "status": "researched",
    "rank": 486
   },
   {
@@ -10136,7 +10136,7 @@
     -384.8
    ],
    "score": 20.8,
-   "status": "todo",
+   "status": "researched",
    "rank": 487
   },
   {
@@ -10156,7 +10156,7 @@
     -419.5
    ],
    "score": 20.8,
-   "status": "todo",
+   "status": "researched",
    "rank": 488
   },
   {
@@ -10176,7 +10176,7 @@
     -14.4
    ],
    "score": 20.7,
-   "status": "todo",
+   "status": "researched",
    "rank": 489
   },
   {
@@ -10196,7 +10196,7 @@
     59.1
    ],
    "score": 20.7,
-   "status": "todo",
+   "status": "researched",
    "rank": 490
   },
   {
@@ -10216,7 +10216,7 @@
     -53.7
    ],
    "score": 20.6,
-   "status": "todo",
+   "status": "researched",
    "rank": 491
   },
   {
@@ -10236,7 +10236,7 @@
     80
    ],
    "score": 20.6,
-   "status": "todo",
+   "status": "researched",
    "rank": 492
   },
   {
@@ -10256,7 +10256,7 @@
     -398.3
    ],
    "score": 20.6,
-   "status": "todo",
+   "status": "researched",
    "rank": 493
   },
   {
@@ -10276,7 +10276,7 @@
     -408.9
    ],
    "score": 20.6,
-   "status": "todo",
+   "status": "researched",
    "rank": 494
   },
   {
@@ -10296,7 +10296,7 @@
     -28.6
    ],
    "score": 20.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 495
   },
   {
@@ -10316,7 +10316,7 @@
     -232.5
    ],
    "score": 20.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 496
   },
   {
@@ -10336,7 +10336,7 @@
     -207.9
    ],
    "score": 20.3,
-   "status": "todo",
+   "status": "researched",
    "rank": 497
   },
   {
@@ -10356,7 +10356,7 @@
     -31.390979247359983
    ],
    "score": 20.2,
-   "status": "todo",
+   "status": "researched",
    "rank": 498
   },
   {
@@ -10376,7 +10376,7 @@
     -125.4
    ],
    "score": 20.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 499
   },
   {
@@ -10396,7 +10396,7 @@
     44.7
    ],
    "score": 20.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 500
   },
   {
@@ -10416,7 +10416,7 @@
     -72.5
    ],
    "score": 20.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 501
   },
   {
@@ -10436,7 +10436,7 @@
     -25.2
    ],
    "score": 20.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 502
   },
   {
@@ -10456,7 +10456,7 @@
     -407.1
    ],
    "score": 19.9,
-   "status": "todo",
+   "status": "researched",
    "rank": 503
   },
   {
@@ -10476,7 +10476,7 @@
     -193.7
    ],
    "score": 19.9,
-   "status": "todo",
+   "status": "researched",
    "rank": 504
   },
   {
@@ -10496,7 +10496,7 @@
     -43.2
    ],
    "score": 19.8,
-   "status": "todo",
+   "status": "researched",
    "rank": 505
   },
   {
@@ -10516,7 +10516,7 @@
     -96.3
    ],
    "score": 19.7,
-   "status": "todo",
+   "status": "researched",
    "rank": 506
   },
   {
@@ -10536,7 +10536,7 @@
     -117.8
    ],
    "score": 19.6,
-   "status": "todo",
+   "status": "researched",
    "rank": 507
   },
   {
@@ -10556,7 +10556,7 @@
     -66.1
    ],
    "score": 19.6,
-   "status": "todo",
+   "status": "researched",
    "rank": 508
   },
   {
@@ -10576,7 +10576,7 @@
     -326.15
    ],
    "score": 19.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 509
   },
   {
@@ -10596,7 +10596,7 @@
     -377.2
    ],
    "score": 19.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 510
   },
   {
@@ -10616,7 +10616,7 @@
     -426.5
    ],
    "score": 19.3,
-   "status": "todo",
+   "status": "researched",
    "rank": 511
   },
   {
@@ -10636,7 +10636,7 @@
     -383.9
    ],
    "score": 19.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 512
   },
   {
@@ -10656,7 +10656,7 @@
     -2.7
    ],
    "score": 19.0,
-   "status": "todo",
+   "status": "researched",
    "rank": 513
   },
   {
@@ -10676,7 +10676,7 @@
     -248.1
    ],
    "score": 19.0,
-   "status": "todo",
+   "status": "researched",
    "rank": 514
   },
   {
@@ -10696,7 +10696,7 @@
     38.8
    ],
    "score": 18.9,
-   "status": "todo",
+   "status": "researched",
    "rank": 515
   },
   {
@@ -10716,7 +10716,7 @@
     -32.9
    ],
    "score": 18.7,
-   "status": "todo",
+   "status": "researched",
    "rank": 516
   },
   {
@@ -10736,7 +10736,7 @@
     -222.6
    ],
    "score": 18.7,
-   "status": "todo",
+   "status": "researched",
    "rank": 517
   },
   {
@@ -10756,7 +10756,7 @@
     -222.5
    ],
    "score": 18.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 518
   },
   {
@@ -10776,7 +10776,7 @@
     19.7
    ],
    "score": 18.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 519
   },
   {
@@ -10796,7 +10796,7 @@
     -425.1
    ],
    "score": 18.4,
-   "status": "todo",
+   "status": "researched",
    "rank": 520
   },
   {
@@ -10816,7 +10816,7 @@
     -148.8
    ],
    "score": 18.2,
-   "status": "todo",
+   "status": "researched",
    "rank": 521
   },
   {
@@ -10836,7 +10836,7 @@
     -138.9
    ],
    "score": 18.2,
-   "status": "todo",
+   "status": "researched",
    "rank": 522
   },
   {
@@ -10856,7 +10856,7 @@
     -407.4
    ],
    "score": 18.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 523
   },
   {
@@ -10876,7 +10876,7 @@
     278.8
    ],
    "score": 18.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 524
   },
   {
@@ -10896,7 +10896,7 @@
     330
    ],
    "score": 18.0,
-   "status": "todo",
+   "status": "researched",
    "rank": 525
   },
   {
@@ -10916,7 +10916,7 @@
     40.3
    ],
    "score": 17.9,
-   "status": "todo",
+   "status": "researched",
    "rank": 526
   },
   {
@@ -10936,7 +10936,7 @@
     91.9
    ],
    "score": 17.8,
-   "status": "todo",
+   "status": "researched",
    "rank": 527
   },
   {
@@ -10956,7 +10956,7 @@
     -113.9
    ],
    "score": 17.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 528
   },
   {
@@ -10976,7 +10976,7 @@
     303.8
    ],
    "score": 17.5,
-   "status": "todo",
+   "status": "researched",
    "rank": 529
   },
   {
@@ -10996,7 +10996,7 @@
     -317.7
    ],
    "score": 17.3,
-   "status": "todo",
+   "status": "researched",
    "rank": 530
   },
   {
@@ -11016,7 +11016,7 @@
     106.6
    ],
    "score": 17.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 531
   },
   {
@@ -11036,7 +11036,7 @@
     -41.7
    ],
    "score": 17.0,
-   "status": "todo",
+   "status": "researched",
    "rank": 532
   },
   {
@@ -11056,7 +11056,7 @@
     50.2
    ],
    "score": 16.7,
-   "status": "todo",
+   "status": "researched",
    "rank": 533
   },
   {
@@ -11076,7 +11076,7 @@
     -53.3
    ],
    "score": 16.6,
-   "status": "todo",
+   "status": "researched",
    "rank": 534
   },
   {
@@ -11096,7 +11096,7 @@
     182.5
    ],
    "score": 16.4,
-   "status": "todo",
+   "status": "researched",
    "rank": 535
   },
   {
@@ -11116,7 +11116,7 @@
     -334.2
    ],
    "score": 16.4,
-   "status": "todo",
+   "status": "researched",
    "rank": 536
   },
   {
@@ -11136,7 +11136,7 @@
     -23.4
    ],
    "score": 16.4,
-   "status": "todo",
+   "status": "researched",
    "rank": 537
   },
   {
@@ -11156,7 +11156,7 @@
     -207.8
    ],
    "score": 16.4,
-   "status": "todo",
+   "status": "researched",
    "rank": 538
   },
   {
@@ -11176,7 +11176,7 @@
     -340
    ],
    "score": 16.3,
-   "status": "todo",
+   "status": "researched",
    "rank": 539
   },
   {
@@ -11196,7 +11196,7 @@
     66.6
    ],
    "score": 16.1,
-   "status": "todo",
+   "status": "researched",
    "rank": 540
   },
   {

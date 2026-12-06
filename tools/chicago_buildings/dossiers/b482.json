@@ -1,0 +1,52 @@
+{
+ "building": "b482",
+ "name": "",
+ "osmRef": "way/210680143",
+ "layout": {
+  "xz": [
+   -161.1,
+   -404.7
+  ],
+  "heightM": 76.0,
+  "levels": 20,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    12.0,
+    -16.5
+   ],
+   [
+    -13.0,
+    -16.0
+   ],
+   [
+    -12.0,
+    16.5
+   ],
+   [
+    12.5,
+    16.0
+   ]
+  ],
+  "areaM2": 805
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "60-64",
+  "addr:street": "West Erie Street",
+  "building": "yes",
+  "building:levels": "20",
+  "chicago:building_id": "815873"
+ },
+ "parts": [],
+ "city": {
+  "address": "60-64 W ERIE ST",
+  "name": "",
+  "stories": 20.0,
+  "yearBuilt": 2003.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 76.0
+ }
+}

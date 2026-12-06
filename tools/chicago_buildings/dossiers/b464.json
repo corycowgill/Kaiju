@@ -1,0 +1,56 @@
+{
+ "building": "b464",
+ "name": "Monroe Building",
+ "osmRef": "way/145498713",
+ "layout": {
+  "xz": [
+   -69.8,
+   -102
+  ],
+  "heightM": 61.0,
+  "levels": 16,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    27.0,
+    -14.0
+   ],
+   [
+    -27.5,
+    -12.5
+   ],
+   [
+    -27.5,
+    14.0
+   ],
+   [
+    27.5,
+    13.5
+   ]
+  ],
+  "areaM2": 1478
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Monroe Building",
+  "addr:housenumber": "104",
+  "addr:street": "South Michigan Avenue",
+  "building": "office",
+  "building:levels": "16",
+  "building:colour": "lightgrey",
+  "building:material": "cement_block",
+  "roof:shape": "gabled",
+  "chicago:building_id": "881851"
+ },
+ "parts": [],
+ "city": {
+  "address": "104-104 S MICHIGAN AVE",
+  "name": "",
+  "stories": 16.0,
+  "yearBuilt": 1912.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 61.0
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "building": "b488",
+ "name": "JeffJack Apartments",
+ "osmRef": "way/330295613",
+ "layout": {
+  "xz": [
+   -368.2,
+   -38.4
+  ],
+  "heightM": 57.0,
+  "levels": 15,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -23.0,
+    -19.5
+   ],
+   [
+    -22.5,
+    1.0
+   ],
+   [
+    2.0,
+    1.0
+   ],
+   [
+    2.5,
+    20.0
+   ],
+   [
+    23.0,
+    20.0
+   ],
+   [
+    22.5,
+    -20.5
+   ]
+  ],
+  "areaM2": 1345
+ },
+ "podiums": [],
+ "osm": {
+  "name": "JeffJack Apartments",
+  "addr:housenumber": "601",
+  "addr:street": "West Jackson Boulevard",
+  "building": "apartments",
+  "building:levels": "15",
+  "building:material": "concrete",
+  "roof:shape": "flat",
+  "website": "https://jeffjackapartments.com/"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 57.0
+ }
+}

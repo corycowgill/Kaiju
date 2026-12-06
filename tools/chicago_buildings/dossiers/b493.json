@@ -1,0 +1,52 @@
+{
+ "building": "b493",
+ "name": "",
+ "osmRef": "way/210679947",
+ "layout": {
+  "xz": [
+   -301.3,
+   -419.5
+  ],
+  "heightM": 57.0,
+  "levels": 15,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -22.5,
+    -14.5
+   ],
+   [
+    -21.5,
+    15.5
+   ],
+   [
+    22.5,
+    14.5
+   ],
+   [
+    22.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 1328
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "400",
+  "addr:street": "West Huron Street",
+  "building": "yes",
+  "building:levels": "15",
+  "chicago:building_id": "836122"
+ },
+ "parts": [],
+ "city": {
+  "address": "400-400 W HURON ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 57.0
+ }
+}

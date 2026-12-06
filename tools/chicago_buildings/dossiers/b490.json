@@ -1,0 +1,100 @@
+{
+ "building": "b490",
+ "name": "19 South LaSalle Street",
+ "osmRef": "way/131670518",
+ "layout": {
+  "xz": [
+   -184.2,
+   -120.8
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -28.0,
+    -3.5
+   ],
+   [
+    -28.0,
+    12.0
+   ],
+   [
+    28.0,
+    11.0
+   ],
+   [
+    27.5,
+    -12.5
+   ],
+   [
+    -6.5,
+    -12.0
+   ],
+   [
+    -6.5,
+    -4.0
+   ]
+  ],
+  "areaM2": 1142
+ },
+ "podiums": [],
+ "osm": {
+  "name": "19 South LaSalle Street",
+  "addr:housenumber": "19",
+  "addr:street": "South LaSalle Street",
+  "building": "office",
+  "building:levels": "17",
+  "wikidata": "Q4595705",
+  "chicago:building_id": "868400"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4595705",
+  "label": "19 South LaSalle Street",
+  "description": "mixed-use in Chicago, Illinois",
+  "year": "1893",
+  "architect": [
+   "William Le Baron Jenney"
+  ],
+  "images": [
+   "20120929 19 South LaSalle.JPG"
+  ],
+  "commonsCategory": "19 South LaSalle Street (Chicago)",
+  "enwiki": "19 South LaSalle Street"
+ },
+ "wikipedia": {
+  "title": "19 South LaSalle Street",
+  "infoboxImage": "20120929 19 South LaSalle.JPG",
+  "infobox": {
+   "architect": "| architecture_firm = Jenney & Mundie",
+   "architecture_firm": "Jenney & Mundie",
+   "architectural_style": "| structural_system =",
+   "floor_count": "| floor_area =",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| other_dimensions =",
+   "completion_date": "1893"
+  },
+  "lead": "19 South LaSalle Street, formerly known as the Central YMCA Association Building, is a building in downtown Chicago, Illinois. It was constructed in 1893 and designed by the architecture firm Jenney & Mundie.",
+  "sections": {
+   "Architecture": "19 South LaSalle Street has been described as one of Jenney's most \"uncompromising\" facades due to its rectangularity which is only interrupted by horizontal banding at the 11th and 12th stories. Although, the horizontal courses and the building's shifting design are typical of Jenney's work around this time period. 19 South LaSalle is designed in an \"L\" shape with its more narrow 54 foot facade facing toward LaSalle Street while a longer, more elaborate 187 foot facade faces a small alley known as Arcade Place. The building stands 16 stories and was originally topped with a peaked roof which was replaced by an additional three stories. 19 South LaSalle Street was mentioned in the 2004 American Institute of Architects Guide to Chicago."
+  }
+ },
+ "city": {
+  "address": "19-19 W ARCADE PL",
+  "name": "",
+  "stories": 17.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [
+  {
+   "file": "20120929 19 South LaSalle.JPG",
+   "cache": "photos/b490_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20120929_19_South_LaSalle.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 64.5
+ }
+}

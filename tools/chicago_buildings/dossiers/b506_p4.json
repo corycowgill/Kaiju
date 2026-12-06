@@ -1,0 +1,74 @@
+{
+ "building": "b506_p4",
+ "name": "Traders Self Park",
+ "osmRef": "way/74268686",
+ "layout": {
+  "xz": [
+   -222.4,
+   -32.9
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    13.5,
+    32.5
+   ],
+   [
+    13.0,
+    8.5
+   ],
+   [
+    22.5,
+    9.5
+   ],
+   [
+    22.0,
+    1.5
+   ],
+   [
+    22.0,
+    -5.0
+   ],
+   [
+    12.5,
+    -5.0
+   ],
+   [
+    12.5,
+    -33.0
+   ],
+   [
+    -23.0,
+    -32.0
+   ],
+   [
+    -21.5,
+    33.5
+   ]
+  ],
+  "areaM2": 2430
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Traders Self Park",
+  "addr:housenumber": "326",
+  "addr:street": "South Wells Street",
+  "building": "parking",
+  "building:levels": "10",
+  "chicago:building_id": "814813",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "city": {
+  "address": "308-320 S WELLS ST",
+  "name": "",
+  "stories": 10.0,
+  "yearBuilt": 1901.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 38.0
+ }
+}

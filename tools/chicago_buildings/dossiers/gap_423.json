@@ -1,0 +1,53 @@
+{
+ "building": "gap_423",
+ "name": "Contemporaine",
+ "osmRef": "way/210679110",
+ "layout": {
+  "xz": [
+   -226.4,
+   -340
+  ],
+  "heightM": 57.0,
+  "levels": 15,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -17.0,
+    -11.5
+   ],
+   [
+    -16.5,
+    13.0
+   ],
+   [
+    17.0,
+    12.0
+   ],
+   [
+    16.5,
+    -12.5
+   ]
+  ],
+  "areaM2": 821
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Contemporaine",
+  "addr:housenumber": "516",
+  "addr:street": "North Wells Street",
+  "building": "apartments",
+  "building:levels": "15",
+  "chicago:building_id": "815884"
+ },
+ "parts": [],
+ "city": {
+  "address": "516-516 N WELLS ST",
+  "name": "CONTEMPORAINE",
+  "stories": 15.0,
+  "yearBuilt": 2004.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 57.0
+ }
+}

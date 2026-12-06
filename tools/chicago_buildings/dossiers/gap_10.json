@@ -1,0 +1,61 @@
+{
+ "building": "gap_10",
+ "name": "Millennium on LaSalle",
+ "osmRef": "way/131670516",
+ "layout": {
+  "xz": [
+   -183.4,
+   -113.9
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -32.0,
+    -12.5
+   ],
+   [
+    -31.0,
+    14.0
+   ],
+   [
+    -18.0,
+    13.5
+   ],
+   [
+    -18.0,
+    10.0
+   ],
+   [
+    32.0,
+    9.0
+   ],
+   [
+    31.0,
+    -13.5
+   ]
+  ],
+  "areaM2": 1476
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Millennium on LaSalle",
+  "addr:housenumber": "29",
+  "addr:street": "South LaSalle Street",
+  "building": "apartments",
+  "building:levels": "12",
+  "chicago:building_id": "357404"
+ },
+ "parts": [],
+ "city": {
+  "address": "29-29 S LA SALLE ST",
+  "name": "NATIONAL LIFE BUILDING / BARRISTER HALL",
+  "stories": 12.0,
+  "yearBuilt": 1902.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

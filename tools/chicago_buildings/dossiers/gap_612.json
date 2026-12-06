@@ -1,0 +1,73 @@
+{
+ "building": "gap_612",
+ "name": "Metropolitan Water Reclamation District of Greater Chicago",
+ "osmRef": "way/210679166",
+ "layout": {
+  "xz": [
+   -72,
+   -407.4
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "heuristic:block-median(92 m) clamped 4-12 storeys",
+  "footprint": [
+   [
+    -20.0,
+    -20.5
+   ],
+   [
+    -19.0,
+    21.5
+   ],
+   [
+    19.5,
+    20.5
+   ],
+   [
+    19.0,
+    -8.5
+   ],
+   [
+    15.5,
+    -8.5
+   ],
+   [
+    15.0,
+    -21.5
+   ]
+  ],
+  "areaM2": 1578
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Metropolitan Water Reclamation District of Greater Chicago",
+  "addr:housenumber": "100",
+  "addr:street": "East Erie Street",
+  "building": "office",
+  "wikidata": "Q6825322",
+  "wikipedia": "en:Metropolitan Water Reclamation District of Greater Chicago",
+  "chicago:building_id": "815082"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6825322",
+  "label": "Metropolitan Water Reclamation District of Greater Chicago",
+  "description": "special-purpose district in Chicago, IL, USA",
+  "commonsCategory": "Metropolitan Water Reclamation District of Greater Chicago",
+  "enwiki": "Metropolitan Water Reclamation District of Greater Chicago"
+ },
+ "wikipedia": {
+  "title": "Metropolitan Water Reclamation District of Greater Chicago",
+  "lead": "The Metropolitan Water Reclamation District of Greater Chicago (MWRD), originally known as the Sanitary District of Chicago, is a special-purpose district chartered to operate in Cook County, Illinois, since 1889. Although its name may imply otherwise, it is not a part of the City of Chicago's local government and, as with all other local agencies, is created by Illinois state government with an elected Board of Commissioners. The MWRD's main purposes are the reclamation and treatment of wastewater and flood water abatement in Cook County to protect the health and safety of citizens and of area waterways. In 1900, the District notably reversed the flow of the Chicago River, and it is currently involved in the large multi-decade construction of the \"Deep Tunnel\", Tunnel and Reservoir Plan (TARP)."
+ },
+ "city": {
+  "address": "100-100 E ERIE ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

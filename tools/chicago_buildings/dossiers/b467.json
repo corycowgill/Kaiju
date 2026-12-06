@@ -1,0 +1,177 @@
+{
+ "building": "b467",
+ "name": "Chicago and North Western Railway Power House",
+ "osmRef": "way/210270117",
+ "layout": {
+  "xz": [
+   -337.1,
+   -225.4
+  ],
+  "heightM": 69.0,
+  "levels": 3,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -7.5,
+    39.5
+   ],
+   [
+    5.0,
+    39.5
+   ],
+   [
+    4.0,
+    8.0
+   ],
+   [
+    8.5,
+    8.0
+   ],
+   [
+    7.5,
+    -27.0
+   ],
+   [
+    -7.0,
+    -39.0
+   ],
+   [
+    -9.5,
+    -37.0
+   ]
+  ],
+  "areaM2": 1092
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chicago and North Western Railway Power House",
+  "addr:housenumber": "201-211",
+  "addr:street": "North Clinton Street",
+  "building": "commercial",
+  "building:levels": "3",
+  "wikidata": "Q5095868",
+  "wikipedia": "en:Chicago and North Western Railway Power House",
+  "chicago:building_id": "352661"
+ },
+ "parts": [
+  {
+   "osm": "way/685620396",
+   "poly": [
+    [
+     -6.27,
+     -32.82
+    ],
+    [
+     -7.04,
+     -33.04
+    ],
+    [
+     -7.68,
+     -33.51
+    ],
+    [
+     -8.12,
+     -34.12
+    ],
+    [
+     -8.33,
+     -34.88
+    ],
+    [
+     -8.23,
+     -35.8
+    ],
+    [
+     -7.86,
+     -36.5
+    ],
+    [
+     -7.24,
+     -37.06
+    ],
+    [
+     -6.49,
+     -37.34
+    ],
+    [
+     -5.91,
+     -37.39
+    ],
+    [
+     -5.13,
+     -37.21
+    ],
+    [
+     -4.27,
+     -36.58
+    ],
+    [
+     -3.87,
+     -35.9
+    ],
+    [
+     -3.76,
+     -34.76
+    ],
+    [
+     -4.01,
+     -33.99
+    ],
+    [
+     -4.72,
+     -33.22
+    ],
+    [
+     -5.45,
+     -32.89
+    ]
+   ],
+   "top": 69.0,
+   "min": 0.0,
+   "areaM2": 16
+  }
+ ],
+ "partsCoverage": 0.01,
+ "partsTopM": 69.0,
+ "wikidata": {
+  "id": "Q5095868",
+  "label": "Chicago and North Western Railway Power House",
+  "description": "historic power house",
+  "architect": [
+   "Frost & Granger"
+  ],
+  "style": [
+   "Renaissance Revival architecture",
+   "Mediterranean Revival architecture"
+  ],
+  "images": [
+   "CNW Powerhouse.JPG"
+  ],
+  "enwiki": "Chicago and North Western Railway Power House"
+ },
+ "wikipedia": {
+  "title": "Chicago and North Western Railway Power House",
+  "infoboxImage": "CNW Powerhouse.JPG",
+  "infobox": {
+   "architect": "Frost & Granger"
+  },
+  "lead": "r house which served the 1911 Chicago and North Western Terminal in Chicago, Illinois. The building was designed by Frost & Granger in 1909; it was mainly designed in the Beaux Arts style but also exhibits elements of the Italian Renaissance Revival style. Construction on the building finished in 1911, the same year the terminal opened. The irregularly shaped building borders Clinton Street, Milwaukee Avenue, Lake Street, and the former Chicago and North Western tracks, which are now used by Metra for its Union Pacific District. The power house was built in cream brick with terra cotta trim, cornices, and ornamentation; the corner of the house at Clinton and Milwaukee features a brick smokestack. The building contained four rooms, a large engine room and boiler room and a smaller engineer's office and reception room. The Chicago Tribune reported in 1948 that the power house output enough power to serve a city of 15,000 people. The power house ceased to serve the station in the 1960s, but when the terminal was demolished and replaced by Ogilvie Transportation Center in 1984, the power house survived. It is one of two remaining railroad power houses in Chicago and the only remaining power house for the Chicago and North Western.\nThe power house was added to the National Register of Historic Places on December 10, 2004. It was designated as a Chicago Landmark on January 11, 2006.\nPrior to its designation as a landmark, the building had long been slated for demolition, and its sub-basements were damaged by the 1992 Chicago Flood. A real estate developer purchased the building and, by adding two additional interior floors, re-developed the structure into a mixed-use office and retail building. The renovations won the Best Adaptive Reuse award from Landmarks Illinois in 2007."
+ },
+ "city": {
+  "address": "201-211 N CLINTON ST",
+  "name": "",
+  "stories": 3.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [
+  {
+   "file": "CNW Powerhouse.JPG",
+   "cache": "photos/b467_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:CNW_Powerhouse.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 69.0,
+  "parts": 69.0
+ }
+}

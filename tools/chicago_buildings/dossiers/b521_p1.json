@@ -1,0 +1,92 @@
+{
+ "building": "b521_p1",
+ "name": "One Congress Center",
+ "osmRef": "way/124873929",
+ "layout": {
+  "xz": [
+   -106.9,
+   -7
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -23.5,
+    -61.0
+   ],
+   [
+    -21.0,
+    61.5
+   ],
+   [
+    23.0,
+    61.0
+   ],
+   [
+    20.5,
+    -61.5
+   ]
+  ],
+  "areaM2": 5391
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One Congress Center",
+  "old_name": "Second Leiter Building",
+  "addr:housenumber": "401",
+  "addr:street": "South State Street",
+  "building": "university",
+  "building:levels": "8",
+  "wikidata": "Q3477008",
+  "wikipedia": "en:Second Leiter Building",
+  "chicago:building_id": "361991"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3477008",
+  "label": "Second Leiter Building",
+  "description": "building in Chicago, Illinois",
+  "floors": [
+   8
+  ],
+  "year": "1891",
+  "architect": [
+   "William Le Baron Jenney"
+  ],
+  "material": [
+   "brick",
+   "granite",
+   "steel"
+  ],
+  "images": [
+   "Leiter II Building.jpg"
+  ],
+  "commonsCategory": "Second Leiter Building",
+  "enwiki": "Second Leiter Building"
+ },
+ "wikipedia": {
+  "title": "Second Leiter Building",
+  "infoboxImage": "Leiter II Building.jpg",
+  "infobox": {
+   "architect": "William Le Baron Jenney"
+  },
+  "lead": "t store of Siegel, Cooper and Company who occupied it for approximately seven years. After Siegel Cooper closed, the building hosted various tenants until it became the downtown flagship store of Sears, Roebuck and Company in 1931. Sears occupied the space the until 1986 when it decided to close the store and the space was leased to other tenants.\nThe structure is eight floors and occupies the entire block of State Street between Ida B. Wells Drive and Van Buren Street. The State Street facade consists of nine bays separated by wide pilasters. The pilasters are capped by simple capitals and an unadorned cornice crowns the entire structure. The Ida B. Wells and Van Buren facades are three bays wide with measurements of by . Within each bay are four windows on each floor aligned vertically. The building is faced with a pink granite. Each floor contains with ceilings and could be divided to house multiple tenants.\nIts predecessor, the First Leiter Building, was designed by Jenney in 1879 and stood at Wells and Monroe until it was demolished in 1972. The Second Leiter Building was designated a National Historic Landmark in 1976, and a Chicago Landmark on January 14, 1997. From 1998 to 2020, the building was home to the Chicago campus of Robert Morris University, which vacated the space following its merger with Roosevelt University on March 9, 2020. Ownership of the property was subsequently reverted to the lender of the $47.8 million in outstanding debt. \nA venture of Marc Calabria paid $4.2 million for the vacated building in October 2025. Plans for the property were not disclosed at the time of transaction, although sources speculate Calabria could undertake a residential conversion similar to its existing venture with Primera Group for the 41-story Clark Adams Building."
+ },
+ "city": {
+  "address": "401-401 S STATE ST",
+  "name": "ROBERT MORRIS",
+  "stories": 8.0,
+  "yearBuilt": 1998.0
+ },
+ "photos": [
+  {
+   "file": "Leiter II Building.jpg",
+   "cache": "photos/b521_p1_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Leiter_II_Building.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 30.5
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "building": "b536_p1",
+ "name": "Government Center Self Park",
+ "osmRef": "way/144846551",
+ "layout": {
+  "xz": [
+   -161,
+   -207.8
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    20.0,
+    19.5
+   ],
+   [
+    24.5,
+    27.0
+   ],
+   [
+    31.5,
+    26.5
+   ],
+   [
+    30.0,
+    -27.0
+   ],
+   [
+    -31.0,
+    -26.5
+   ],
+   [
+    -30.5,
+    11.5
+   ],
+   [
+    -28.5,
+    11.5
+   ],
+   [
+    -28.0,
+    19.5
+   ]
+  ],
+  "areaM2": 2887
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Government Center Self Park",
+  "addr:housenumber": "181",
+  "addr:street": "North Clark Street",
+  "building": "parking",
+  "building:levels": "8",
+  "chicago:building_id": "857936",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "city": {
+  "address": "181-191 N CLARK ST",
+  "name": "181 NORTH CLARK",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

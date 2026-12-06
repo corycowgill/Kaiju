@@ -1,0 +1,59 @@
+{
+ "building": "b486",
+ "name": "1717 Michigan",
+ "osmRef": "way/1285985967",
+ "layout": {
+  "xz": [
+   -45.3,
+   384.9
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -23.5,
+    -27.5
+   ],
+   [
+    -25.0,
+    -2.5
+   ],
+   [
+    -22.5,
+    28.5
+   ],
+   [
+    14.0,
+    28.0
+   ],
+   [
+    13.0,
+    -22.0
+   ],
+   [
+    24.0,
+    -22.0
+   ],
+   [
+    24.0,
+    -28.5
+   ]
+  ],
+  "areaM2": 2171
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1717 Michigan",
+  "addr:housenumber": "1717",
+  "addr:street": "South Michigan Avenue",
+  "building": "yes",
+  "building:levels": "12",
+  "architect": "Gensler"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

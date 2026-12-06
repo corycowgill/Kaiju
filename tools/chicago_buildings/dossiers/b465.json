@@ -1,0 +1,62 @@
+{
+ "building": "b465",
+ "name": "State-Kinzie-Wabash Self Park",
+ "osmRef": "way/205087670",
+ "layout": {
+  "xz": [
+   -109,
+   -298.9
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -44.5,
+    15.5
+   ],
+   [
+    37.0,
+    13.5
+   ],
+   [
+    42.5,
+    9.5
+   ],
+   [
+    45.0,
+    3.5
+   ],
+   [
+    45.0,
+    -15.0
+   ],
+   [
+    -46.0,
+    -13.5
+   ]
+  ],
+  "areaM2": 2560
+ },
+ "podiums": [],
+ "osm": {
+  "name": "State-Kinzie-Wabash Self Park",
+  "addr:housenumber": "401",
+  "addr:street": "North State Street",
+  "building": "garage",
+  "building:levels": "12",
+  "chicago:building_id": "350368",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "city": {
+  "address": "401-401 N STATE ST",
+  "name": "STATE- KINZIE, WABASH SELF-PARK",
+  "stories": 12.0,
+  "yearBuilt": 1974.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

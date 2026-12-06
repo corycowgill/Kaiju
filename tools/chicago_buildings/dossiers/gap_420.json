@@ -1,0 +1,70 @@
+{
+ "building": "gap_420",
+ "name": "The RIVVY, Chicago Downtown, a Tribute Portfolio Hotel",
+ "osmRef": "way/158621282",
+ "layout": {
+  "xz": [
+   -83.6,
+   -377.2
+  ],
+  "heightM": 60.0,
+  "levels": 16,
+  "heightSource": "city:stories",
+  "footprint": [
+   [
+    -21.0,
+    -16.0
+   ],
+   [
+    -20.0,
+    16.5
+   ],
+   [
+    -7.0,
+    16.5
+   ],
+   [
+    -7.5,
+    -2.5
+   ],
+   [
+    7.5,
+    -3.0
+   ],
+   [
+    8.0,
+    16.0
+   ],
+   [
+    21.0,
+    16.0
+   ],
+   [
+    20.0,
+    -17.0
+   ]
+  ],
+  "areaM2": 1058
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The RIVVY, Chicago Downtown, a Tribute Portfolio Hotel",
+  "addr:housenumber": "55",
+  "addr:street": "East Ontario Street",
+  "building": "hotel",
+  "chicago:building_id": "813884",
+  "website": "https://therivvyhotel.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "612-620 N RUSH ST",
+  "name": "LENOX SUITES HOTEL AT 616",
+  "stories": 16.0,
+  "yearBuilt": 1929.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 60.0
+ }
+}

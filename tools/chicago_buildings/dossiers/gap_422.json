@@ -1,0 +1,53 @@
+{
+ "building": "gap_422",
+ "name": "Boyce Building",
+ "osmRef": "way/153291616",
+ "layout": {
+  "xz": [
+   -153.1,
+   -334.2
+  ],
+  "heightM": 49.5,
+  "levels": 13,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -14.5,
+    18.5
+   ],
+   [
+    15.5,
+    18.0
+   ],
+   [
+    14.0,
+    -18.5
+   ],
+   [
+    -15.5,
+    -18.5
+   ]
+  ],
+  "areaM2": 1094
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Boyce Building",
+  "addr:housenumber": "510",
+  "addr:street": "North Dearborn Street",
+  "building": "apartments",
+  "building:levels": "13",
+  "chicago:building_id": "814033"
+ },
+ "parts": [],
+ "city": {
+  "address": "50-54 W ILLINOIS ST",
+  "name": "BOYCE BUILDING",
+  "stories": 13.0,
+  "yearBuilt": 1912.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 49.5
+ }
+}

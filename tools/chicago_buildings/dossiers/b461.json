@@ -1,0 +1,71 @@
+{
+ "building": "b461",
+ "name": "Eurostars Magnificent Mile",
+ "osmRef": "way/210679115",
+ "layout": {
+  "xz": [
+   -127.3,
+   -405
+  ],
+  "heightM": 99.0,
+  "levels": 26,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    10.0,
+    15.0
+   ],
+   [
+    9.5,
+    -16.0
+   ],
+   [
+    -7.5,
+    -15.5
+   ],
+   [
+    -7.5,
+    -7.5
+   ],
+   [
+    -10.5,
+    -7.5
+   ],
+   [
+    -10.0,
+    7.5
+   ],
+   [
+    -6.5,
+    7.5
+   ],
+   [
+    -6.5,
+    15.5
+   ]
+  ],
+  "areaM2": 568
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Eurostars Magnificent Mile",
+  "addr:housenumber": "660",
+  "addr:street": "North State Street",
+  "building": "hotel",
+  "building:levels": "26",
+  "chicago:building_id": "885988",
+  "website": "https://www.eurostarshotels.com/eurostars-magnificent-mile.html",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "2-2 W ERIE ST",
+  "name": "DANA HOTEL & SPA",
+  "stories": 26.0,
+  "yearBuilt": 2007.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 99.0
+ }
+}

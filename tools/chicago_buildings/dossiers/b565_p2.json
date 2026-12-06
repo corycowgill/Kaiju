@@ -1,0 +1,53 @@
+{
+ "building": "b565_p2",
+ "name": "Burnham Station",
+ "osmRef": "way/153273202",
+ "layout": {
+  "xz": [
+   -152.8,
+   330
+  ],
+  "heightM": 42.0,
+  "levels": 11,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -13.0,
+    -36.5
+   ],
+   [
+    -12.0,
+    37.0
+   ],
+   [
+    13.0,
+    36.5
+   ],
+   [
+    12.0,
+    -37.0
+   ]
+  ],
+  "areaM2": 1838
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Burnham Station",
+  "addr:housenumber": "61",
+  "addr:street": "West 15th Street",
+  "building": "apartments",
+  "building:levels": "11",
+  "chicago:building_id": "838357"
+ },
+ "parts": [],
+ "city": {
+  "address": "61-61 W 15TH ST",
+  "name": "",
+  "stories": 11.0,
+  "yearBuilt": 2002.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 42.0
+ }
+}

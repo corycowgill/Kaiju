@@ -1,0 +1,86 @@
+{
+ "building": "b498",
+ "name": "ABC Building",
+ "osmRef": "way/145208573",
+ "layout": {
+  "xz": [
+   -128,
+   -207.9
+  ],
+  "heightM": 49.5,
+  "levels": 13,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -25.5,
+    -26.5
+   ],
+   [
+    -25.0,
+    -8.5
+   ],
+   [
+    3.5,
+    -8.5
+   ],
+   [
+    4.0,
+    27.0
+   ],
+   [
+    25.5,
+    27.0
+   ],
+   [
+    24.5,
+    -27.5
+   ]
+  ],
+  "areaM2": 1684
+ },
+ "podiums": [],
+ "osm": {
+  "name": "ABC Building",
+  "old_name": "State-Lake Building",
+  "addr:housenumber": "190",
+  "addr:street": "North State Street",
+  "building": "office",
+  "building:levels": "13",
+  "wikidata": "Q3050972",
+  "wikipedia": "en:WLS-TV",
+  "chicago:building_id": "353189",
+  "amenity": "studio"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3050972",
+  "label": "WLS-TV",
+  "description": "ABC TV station in Chicago",
+  "year": "1948",
+  "images": [
+   "WLS-TV WMVP Studios & Gene Siskel Film Center.jpg"
+  ],
+  "commonsCategory": "WLS-TV",
+  "enwiki": "WLS-TV"
+ },
+ "wikipedia": {
+  "title": "WLS-TV",
+  "lead": "WLS-TV (channel 7) is a television station in Chicago, Illinois, United States. It has been owned and operated by the ABC television network through its ABC Owned Television Stations division since the station's inception. WLS-TV's studios are located on North State Street in the Chicago Loop, and its transmitter is located atop the Willis Tower."
+ },
+ "city": {
+  "address": "172-190 N STATE ST",
+  "name": "WLS-TV (ABC)",
+  "stories": 13.0,
+  "yearBuilt": 1917.0
+ },
+ "photos": [
+  {
+   "file": "WLS-TV WMVP Studios & Gene Siskel Film Center.jpg",
+   "cache": "photos/b498_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:WLS-TV_WMVP_Studios_%26_Gene_Siskel_Film_Center.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 49.5
+ }
+}

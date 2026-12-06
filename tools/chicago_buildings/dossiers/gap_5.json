@@ -1,0 +1,53 @@
+{
+ "building": "gap_5",
+ "name": "Bell Savings Building",
+ "osmRef": "way/124865491",
+ "layout": {
+  "xz": [
+   -162.1,
+   -96.3
+  ],
+  "heightM": 49.5,
+  "levels": 13,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -14.5,
+    -28.5
+   ],
+   [
+    -13.5,
+    29.0
+   ],
+   [
+    14.0,
+    28.5
+   ],
+   [
+    13.0,
+    -29.0
+   ]
+  ],
+  "areaM2": 1582
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bell Savings Building",
+  "addr:housenumber": "79",
+  "addr:street": "West Monroe Street",
+  "building": "office",
+  "building:levels": "13",
+  "chicago:building_id": "357905"
+ },
+ "parts": [],
+ "city": {
+  "address": "79-79 W MONROE ST",
+  "name": "WALGREENS",
+  "stories": 12.0,
+  "yearBuilt": 1905.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 49.5
+ }
+}

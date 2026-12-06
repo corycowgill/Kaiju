@@ -1,0 +1,56 @@
+{
+ "building": "b476",
+ "name": "",
+ "osmRef": "way/210679685",
+ "layout": {
+  "xz": [
+   -21.4,
+   -378.2
+  ],
+  "heightM": 68.5,
+  "levels": 18,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    15.0,
+    -17.5
+   ],
+   [
+    -15.5,
+    -17.0
+   ],
+   [
+    -15.5,
+    17.5
+   ],
+   [
+    14.5,
+    17.5
+   ],
+   [
+    16.0,
+    15.5
+   ]
+  ],
+  "areaM2": 1077
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "211-219",
+  "addr:street": "East Ontario Street",
+  "building": "office",
+  "building:levels": "18",
+  "chicago:building_id": "813880"
+ },
+ "parts": [],
+ "city": {
+  "address": "211-219 E ONTARIO ST",
+  "name": "",
+  "stories": 18.0,
+  "yearBuilt": 1985.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 68.5
+ }
+}

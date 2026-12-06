@@ -1,0 +1,81 @@
+{
+ "building": "b549_p5",
+ "name": "John Marshall Law School",
+ "osmRef": "way/73736266",
+ "layout": {
+  "xz": [
+   -121.3,
+   -43.2
+  ],
+  "heightM": 62.0,
+  "levels": 16,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -15.5,
+    16.5
+   ],
+   [
+    16.5,
+    16.0
+   ],
+   [
+    15.5,
+    -14.0
+   ],
+   [
+    11.5,
+    -17.0
+   ],
+   [
+    -14.5,
+    -16.5
+   ]
+  ],
+  "areaM2": 1016
+ },
+ "podiums": [],
+ "osm": {
+  "name": "John Marshall Law School",
+  "alt_name": "Building 682",
+  "addr:housenumber": "300",
+  "addr:street": "South State Street",
+  "building": "university",
+  "height": "62",
+  "building:levels": "12",
+  "wikidata": "Q6246903",
+  "wikipedia": "en:University of Illinois Chicago School of Law",
+  "chicago:building_id": "868392"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6246903",
+  "label": "University of Illinois Chicago School of Law",
+  "description": "public law school in Chicago",
+  "year": "1899",
+  "commonsCategory": "University of Illinois Chicago School of Law",
+  "enwiki": "University of Illinois Chicago School of Law"
+ },
+ "wikipedia": {
+  "title": "University of Illinois Chicago School of Law",
+  "infoboxImage": "University_of_Illinois_Chicago_School_of_Law_(51575326034).jpg",
+  "lead": "The University of Illinois Chicago School of Law (UIC Law) is the law school of the University of Illinois Chicago, a public research university in Chicago, Illinois. Founded in 1899, it became affiliated with the university in 2019. The school offers programs for both part-time and full-time students, with both day and night classes available, and offers January enrollment."
+ },
+ "city": {
+  "address": "300-312 S STATE ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [
+  {
+   "file": "University_of_Illinois_Chicago_School_of_Law_(51575326034).jpg",
+   "cache": "photos/b549_p5_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:University_of_Illinois_Chicago_School_of_Law_%2851575326034%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 62.0,
+  "osm": 62.0
+ }
+}

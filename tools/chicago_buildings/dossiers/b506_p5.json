@@ -1,0 +1,65 @@
+{
+ "building": "b506_p5",
+ "name": "330 South Wells Apartments",
+ "osmRef": "way/74268908",
+ "layout": {
+  "xz": [
+   -220.4,
+   -23.4
+  ],
+  "heightM": 62.0,
+  "levels": 16,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    15.0,
+    12.5
+   ],
+   [
+    15.0,
+    -13.0
+   ],
+   [
+    -9.0,
+    -12.5
+   ],
+   [
+    -9.0,
+    -2.5
+   ],
+   [
+    -14.5,
+    -2.5
+   ],
+   [
+    -14.5,
+    13.0
+   ]
+  ],
+  "areaM2": 696
+ },
+ "podiums": [],
+ "osm": {
+  "name": "330 South Wells Apartments",
+  "addr:housenumber": "330",
+  "addr:street": "South Wells Street",
+  "building": "apartments",
+  "building:use": "office",
+  "height": "62",
+  "building:levels": "16",
+  "chicago:building_id": "880248",
+  "website": "https://330swells.com/"
+ },
+ "parts": [],
+ "city": {
+  "address": "330-330 S WELLS ST",
+  "name": "",
+  "stories": 16.0,
+  "yearBuilt": 1926.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 62.0,
+  "osm": 62.0
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "building": "b504_p8",
+ "name": "Gallery 400",
+ "osmRef": "way/686179131",
+ "layout": {
+  "xz": [
+   -300,
+   -383.9
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -15.5,
+    -14.5
+   ],
+   [
+    -15.0,
+    14.5
+   ],
+   [
+    14.5,
+    14.5
+   ],
+   [
+    14.5,
+    -15.5
+   ]
+  ],
+  "areaM2": 878
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Gallery 400",
+  "addr:housenumber": "400",
+  "addr:street": "West Ontario Street",
+  "building": "apartments",
+  "height": "64.6",
+  "building:levels": "18",
+  "building:material": "brick",
+  "chicago:building_id": "876279"
+ },
+ "parts": [],
+ "city": {
+  "address": "400-400 W ONTARIO ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 64.5,
+  "osm": 64.6
+ }
+}

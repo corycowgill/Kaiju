@@ -1,0 +1,54 @@
+{
+ "building": "b508_p0",
+ "name": "Columbia College Chicago Alexandroff Campus Center",
+ "osmRef": "way/147077310",
+ "layout": {
+  "xz": [
+   -67.3,
+   38.8
+  ],
+  "heightM": 53.0,
+  "levels": 14,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -27.0,
+    -11.0
+   ],
+   [
+    -26.0,
+    13.0
+   ],
+   [
+    26.0,
+    11.5
+   ],
+   [
+    26.0,
+    -13.0
+   ]
+  ],
+  "areaM2": 1274
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Columbia College Chicago Alexandroff Campus Center",
+  "addr:housenumber": "600",
+  "addr:street": "South Michigan Avenue",
+  "building": "college",
+  "building:levels": "14",
+  "building:colour": "brown",
+  "chicago:building_id": "364630"
+ },
+ "parts": [],
+ "city": {
+  "address": "600-600 S MICHIGAN AVE",
+  "name": "COLUMBIA COLLEGE",
+  "stories": 14.0,
+  "yearBuilt": 1907.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 53.0
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "building": "b606",
+ "name": "",
+ "osmRef": "merged:way/126982636,way/124865450,way/126982639",
+ "layout": {
+  "xz": [
+   -69.6,
+   -117.8
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "merged",
+  "footprint": [
+   [
+    -25.0,
+    -25.0
+   ],
+   [
+    -24.5,
+    25.5
+   ],
+   [
+    24.0,
+    25.0
+   ],
+   [
+    24.0,
+    -26.0
+   ]
+  ],
+  "areaM2": 2474
+ },
+ "podiums": [],
+ "osm": {},
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

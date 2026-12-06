@@ -1,0 +1,48 @@
+{
+ "building": "gap_8",
+ "name": "Hyatt Place Chicago/Downtown - The Loop",
+ "osmRef": "way/147397556",
+ "layout": {
+  "xz": [
+   -247.1,
+   -148.8
+  ],
+  "heightM": 68.5,
+  "levels": 18,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    13.0,
+    -13.5
+   ],
+   [
+    -12.5,
+    -13.5
+   ],
+   [
+    -13.5,
+    13.5
+   ],
+   [
+    13.5,
+    13.0
+   ]
+  ],
+  "areaM2": 702
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hyatt Place Chicago/Downtown - The Loop",
+  "addr:housenumber": "29",
+  "addr:street": "North Franklin Street",
+  "building": "hotel",
+  "building:levels": "18",
+  "website": "https://www.hyatt.com/hyatt-place/en-us/chizp-hyatt-place-chicago-downtown-the-loop",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 68.5
+ }
+}

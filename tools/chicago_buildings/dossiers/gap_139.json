@@ -1,0 +1,59 @@
+{
+ "building": "gap_139",
+ "name": "",
+ "osmRef": "way/226824871",
+ "layout": {
+  "xz": [
+   -77.1,
+   182.5
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "heuristic:block-median(93 m) clamped 4-12 storeys",
+  "footprint": [
+   [
+    -19.0,
+    16.0
+   ],
+   [
+    22.0,
+    14.5
+   ],
+   [
+    21.0,
+    -12.5
+   ],
+   [
+    17.5,
+    -15.5
+   ],
+   [
+    -22.0,
+    -14.5
+   ],
+   [
+    -21.5,
+    13.5
+   ]
+  ],
+  "areaM2": 1302
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1147",
+  "addr:street": "South Wabash Avenue",
+  "building": "retail",
+  "chicago:building_id": "370915"
+ },
+ "parts": [],
+ "city": {
+  "address": "1157-1157 S WABASH AVE",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

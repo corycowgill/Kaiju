@@ -1,0 +1,58 @@
+{
+ "building": "b471",
+ "name": "Stevens Building",
+ "osmRef": "way/1175466069",
+ "layout": {
+  "xz": [
+   -109.7,
+   -148.5
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -23.5,
+    -13.0
+   ],
+   [
+    -22.5,
+    14.5
+   ],
+   [
+    23.0,
+    13.5
+   ],
+   [
+    22.0,
+    -14.0
+   ]
+  ],
+  "areaM2": 1252
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Stevens Building",
+  "addr:housenumber": "17",
+  "addr:street": "North State Street",
+  "building": "office",
+  "building:levels": "17",
+  "wikidata": "Q5087018",
+  "wikipedia": "en:Chas A. Stevens"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5087018",
+  "label": "Chas A. Stevens",
+  "description": null,
+  "enwiki": "Chas A. Stevens"
+ },
+ "wikipedia": {
+  "title": "Chas A. Stevens",
+  "lead": "Chas A. Stevens was a Chicago department store. It started in 1886 as a catalog business and eventually grew to 29 locations in the Chicago metropolitan area. In 1988 the chain filed for bankruptcy and liquidated.\n\nIts flagship State Street store was the hub of fashion during the 1940s, 50s and 60s in Chicago. It featured six floors of exclusively women's clothing. The top floor housed a beauty salon named The Powder Box, and employed more than 50 operators. The salon was noted for catering to visiting celebrities and dignitaries. Window displays at the store received several awards for design and display.\n\nThe store's State Street building was built in 1912, and is still standing as of 2023."
+ },
+ "photos": [],
+ "heights": {
+  "layout": 64.5
+ }
+}

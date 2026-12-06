@@ -1,0 +1,101 @@
+{
+ "building": "b495",
+ "name": "Old Colony Building",
+ "osmRef": "way/73650872",
+ "layout": {
+  "xz": [
+   -136.8,
+   -13.7
+  ],
+  "heightM": 66.0,
+  "levels": 17,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -11.5,
+    -18.5
+   ],
+   [
+    -10.5,
+    22.5
+   ],
+   [
+    11.5,
+    23.5
+   ],
+   [
+    11.5,
+    -21.0
+   ],
+   [
+    9.5,
+    -23.0
+   ],
+   [
+    -9.0,
+    -23.0
+   ]
+  ],
+  "areaM2": 1029
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Old Colony Building",
+  "addr:housenumber": "407",
+  "addr:street": "South Dearborn Street",
+  "building": "apartments",
+  "height": "66",
+  "building:levels": "17",
+  "wikidata": "Q14687991",
+  "wikipedia": "en:The Arc at Old Colony",
+  "chicago:building_id": "362038",
+  "heritage": "2"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q14687991",
+  "label": "Old Colony Building",
+  "description": "office building in Chicago",
+  "architect": [
+   "Holabird & Root"
+  ],
+  "style": [
+   "Chicago School"
+  ],
+  "images": [
+   "20070513 Old Colony Building.JPG"
+  ],
+  "commonsCategory": "Old Colony Building (Chicago, Illinois)",
+  "enwiki": "The Arc at Old Colony"
+ },
+ "wikipedia": {
+  "title": "The Arc at Old Colony",
+  "infoboxImage": "20070513_Old_Colony_Building.JPG",
+  "infobox": {
+   "architect": "Holabird & Roche"
+  },
+  "lead": "The Arc at Old Colony (Old Colony Building until 2015) is a 17-story landmark building in the Chicago Loop community area of Chicago, Illinois. Designed by the architectural firm Holabird & Roche in 1893–94, it stands at approximately 215 feet (65.5 m) and was one of the tallest building in Chicago at the time it was completed. The building was designated a Chicago Landmark on July 7, 1978. It was the first tall building to use a system of internal portal arches as a means of bracing the structure against high winds.\n\nThe building was added to the National Register of Historic Places in 1976. It is directly across the street to the west of the Harold Washington Library. The address of the Old Colony Building is 407 S. Dearborn Street.\n\nBuilt as an office building, the Old Colony was converted to an apartment building in 2015. The building was fully remodeled and modernized upon the opening of the apartments, providing residents with amenities, public areas, and contemporary designs. The units are marketed to college students attending school in the South Loop.\n\nThe exterior of the building was used to represent the offices of the Independent News Service in the television series Kolchak The Night Stalker."
+ },
+ "city": {
+  "address": "407-415 S DEARBORN ST",
+  "name": "OLD COLONY BLDG",
+  "stories": 17.0,
+  "yearBuilt": 1894.0
+ },
+ "photos": [
+  {
+   "file": "20070513_Old_Colony_Building.JPG",
+   "cache": "photos/b495_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20070513_Old_Colony_Building.JPG"
+  },
+  {
+   "file": "20070513 Old Colony Building.JPG",
+   "cache": "photos/b495_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20070513_Old_Colony_Building.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 66.0,
+  "osm": 66.0
+ }
+}

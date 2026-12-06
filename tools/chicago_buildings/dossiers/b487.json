@@ -1,0 +1,99 @@
+{
+ "building": "b487",
+ "name": "The Kimpton Gray Hotel",
+ "osmRef": "way/147486327",
+ "layout": {
+  "xz": [
+   -182.6,
+   -108.2
+  ],
+  "heightM": 53.0,
+  "levels": 14,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -18.5,
+    -11.5
+   ],
+   [
+    -35.5,
+    -11.5
+   ],
+   [
+    -35.0,
+    12.5
+   ],
+   [
+    35.5,
+    11.5
+   ],
+   [
+    35.0,
+    -11.5
+   ],
+   [
+    -2.0,
+    -12.0
+   ],
+   [
+    -2.0,
+    -7.5
+   ],
+   [
+    -18.5,
+    -7.0
+   ]
+  ],
+  "areaM2": 1596
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Kimpton Gray Hotel",
+  "addr:housenumber": "39",
+  "addr:street": "South LaSalle Street",
+  "building": "hotel",
+  "building:levels": "14",
+  "wikidata": "Q7013714",
+  "wikipedia": "en:New York Life Insurance Building (Chicago)",
+  "chicago:building_id": "357601",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7013714",
+  "label": "New York Life Insurance Building, Chicago",
+  "description": "building in Illinois, United States",
+  "floors": [
+   14
+  ],
+  "year": "1894",
+  "architect": [
+   "William Le Baron Jenney"
+  ],
+  "images": [
+   "NYLife Bldg Chicago.jpg"
+  ],
+  "commonsCategory": "New York Life Insurance Building, Chicago",
+  "enwiki": "New York Life Insurance Building (Chicago)"
+ },
+ "wikipedia": {
+  "title": "New York Life Insurance Building (Chicago)",
+  "infoboxImage": "NYLife Bldg Chicago.jpg",
+  "infobox": {
+   "architect": "William Le Baron Jenney",
+   "floor_count": "14",
+   "completion_date": "1894"
+  },
+  "lead": "__NOTOC__\n\n\n\nThe New York Life Insurance Building is a 14-story building at 39 South LaSalle Street in the Loop neighborhood in Chicago, Illinois. Designed by William Le Baron Jenney, it was completed as a 12-story structure in 1894 at a cost of $800,000, . In 1898, Jenney designed a addition to the east of the original structure. This expanded the Monroe Street facade to . The addition contained 13 floors and an additional floor was added to the first structure. The expansion also added an entrance on Monroe Street and enlarged the lobby. In 1903, a fourteenth floor was added bring the building to its current height.\n\nThe building is faced with brick and terra cotta trim in the classical style. Prior to the additions, a cornice and parapet encircled the top, however these were removed to accommodate the expansion. The lobby retains its Georgia gray marble cladding and mosaic tile floor. Light fixtures are deco and appear to be from the 1920s.\n\nThe building received preliminary landmark status in 2002, but in 2006, Preservation Chicago considered the building one of Chicago's most threatened. In June of that year a company submitted an application to the Chicago Plan Commission including plans to renovate the structure and build 29 South LaSalle, an adjacent 51 story office building. Later that month, the building was declared an official Chicago landmark, amended in 2009.\n\nIn August 2014, KHP Capital Partners announced it purchased the structure and would convert it to a 293-room Kimpton hotel that will include a rooftop restaurant, meeting rooms, and retail space. The hotel, officially named The Kimpton Gray Hotel, opened in 2016."
+ },
+ "city": {
+  "address": "37-41 S LA SALLE ST",
+  "name": "MARMON BUILDING / LASALLE-MONROE BUILDING",
+  "stories": 14.0,
+  "yearBuilt": 1894.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 53.0
+ }
+}

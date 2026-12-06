@@ -1,0 +1,54 @@
+{
+ "building": "b466",
+ "name": "Theater District Self Park",
+ "osmRef": "way/124873944",
+ "layout": {
+  "xz": [
+   -137.8,
+   -207.8
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -24.5,
+    -27.0
+   ],
+   [
+    -24.0,
+    27.5
+   ],
+   [
+    24.0,
+    27.0
+   ],
+   [
+    23.5,
+    -27.0
+   ]
+  ],
+  "areaM2": 2604
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Theater District Self Park",
+  "addr:housenumber": "181",
+  "addr:street": "North Dearborn Street",
+  "building": "parking",
+  "building:levels": "12",
+  "chicago:building_id": "814346",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "city": {
+  "address": "181-195 N DEARBORN ST",
+  "name": "THEATER DISTRICT SELF PARK",
+  "stories": 12.0,
+  "yearBuilt": 1987.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

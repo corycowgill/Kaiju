@@ -1,0 +1,84 @@
+{
+ "building": "b567_p0",
+ "name": "",
+ "osmRef": "way/155078588",
+ "layout": {
+  "xz": [
+   -347.6,
+   19.7
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -49.0,
+    -13.0
+   ],
+   [
+    -48.0,
+    15.0
+   ],
+   [
+    49.0,
+    13.0
+   ],
+   [
+    48.0,
+    -14.5
+   ],
+   [
+    33.5,
+    -14.5
+   ],
+   [
+    33.5,
+    -8.5
+   ],
+   [
+    4.0,
+    -8.0
+   ],
+   [
+    3.5,
+    -14.0
+   ],
+   [
+    -18.5,
+    -13.5
+   ],
+   [
+    -18.5,
+    -2.5
+   ],
+   [
+    -33.0,
+    -2.0
+   ],
+   [
+    -33.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 2359
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "500",
+  "addr:street": "South Clinton Street",
+  "building": "apartments",
+  "building:levels": "10",
+  "chicago:building_id": "363814"
+ },
+ "parts": [],
+ "city": {
+  "address": "517-517 S JEFFERSON ST",
+  "name": "",
+  "stories": 10.0,
+  "yearBuilt": 1949.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 38.0
+ }
+}

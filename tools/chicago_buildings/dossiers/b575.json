@@ -1,0 +1,40 @@
+{
+ "building": "b575",
+ "name": "",
+ "osmRef": "merged:way/616957629,way/401080812,way/210680199,way/210679606,way/210679612",
+ "layout": {
+  "xz": [
+   -206.4,
+   -407.1
+  ],
+  "heightM": 33.0,
+  "levels": 9,
+  "heightSource": "merged",
+  "footprint": [
+   [
+    -28.5,
+    -32.0
+   ],
+   [
+    -27.5,
+    34.0
+   ],
+   [
+    27.0,
+    32.5
+   ],
+   [
+    27.5,
+    -33.5
+   ]
+  ],
+  "areaM2": 3647
+ },
+ "podiums": [],
+ "osm": {},
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 33.0
+ }
+}

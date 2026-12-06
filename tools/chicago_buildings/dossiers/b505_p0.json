@@ -1,0 +1,69 @@
+{
+ "building": "b505_p0",
+ "name": "Home Federal Building",
+ "osmRef": "way/148043655",
+ "layout": {
+  "xz": [
+   -108.1,
+   -72.5
+  ],
+  "heightM": 57.0,
+  "levels": 15,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -20.5,
+    15.0
+   ],
+   [
+    22.0,
+    14.5
+   ],
+   [
+    21.5,
+    9.0
+   ],
+   [
+    18.5,
+    9.5
+   ],
+   [
+    18.5,
+    2.5
+   ],
+   [
+    21.5,
+    2.5
+   ],
+   [
+    21.0,
+    -15.0
+   ],
+   [
+    -22.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 1238
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Home Federal Building",
+  "addr:housenumber": "11",
+  "addr:street": "East Adams Street",
+  "building": "office",
+  "building:levels": "15",
+  "chicago:building_id": "358667"
+ },
+ "parts": [],
+ "city": {
+  "address": "201-201 S STATE ST",
+  "name": "HOME FEDERAL BUILDING",
+  "stories": 15.0,
+  "yearBuilt": 1962.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 57.0
+ }
+}

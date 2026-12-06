@@ -1,0 +1,56 @@
+{
+ "building": "b470",
+ "name": "Macclean Center",
+ "osmRef": "way/145498712",
+ "layout": {
+  "xz": [
+   -69.8,
+   -97.1
+  ],
+  "heightM": 68.5,
+  "levels": 18,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -26.0,
+    -10.5
+   ],
+   [
+    -25.5,
+    11.5
+   ],
+   [
+    26.0,
+    10.5
+   ],
+   [
+    25.5,
+    -11.0
+   ]
+  ],
+  "areaM2": 1120
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Macclean Center",
+  "alt_name": "Wolberg Hall",
+  "addr:housenumber": "112",
+  "addr:street": "South Michigan Avenue",
+  "building": "office",
+  "building:levels": "18",
+  "building:colour": "lightgrey",
+  "building:material": "stone",
+  "chicago:building_id": "881849"
+ },
+ "parts": [],
+ "city": {
+  "address": "112-112 S MICHIGAN AVE",
+  "name": "",
+  "stories": 14.0,
+  "yearBuilt": 1906.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 68.5
+ }
+}

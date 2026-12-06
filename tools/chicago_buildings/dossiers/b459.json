@@ -1,0 +1,52 @@
+{
+ "building": "b459",
+ "name": "",
+ "osmRef": "way/210542702",
+ "layout": {
+  "xz": [
+   -102.2,
+   306.6
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -16.5,
+    -20.0
+   ],
+   [
+    -16.5,
+    20.5
+   ],
+   [
+    17.5,
+    20.0
+   ],
+   [
+    16.5,
+    -20.5
+   ]
+  ],
+  "areaM2": 1357
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1",
+  "addr:street": "East 14th Place",
+  "building": "apartments",
+  "building:levels": "17",
+  "chicago:building_id": "815892"
+ },
+ "parts": [],
+ "city": {
+  "address": "1-5 E 14TH PL",
+  "name": "ONE EAST 14TH PLACE",
+  "stories": 17.0,
+  "yearBuilt": 2000.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 64.5
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "building": "b485",
+ "name": "Hilton Garden Inn Chicago / North Loop",
+ "osmRef": "way/305717626",
+ "layout": {
+  "xz": [
+   -80.7,
+   -244.3
+  ],
+  "heightM": 102.5,
+  "levels": 27,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -7.5,
+    -12.0
+   ],
+   [
+    -7.0,
+    15.0
+   ],
+   [
+    7.5,
+    15.0
+   ],
+   [
+    7.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 410
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hilton Garden Inn Chicago / North Loop",
+  "addr:housenumber": "66",
+  "addr:street": "East Wacker Place",
+  "building": "hotel",
+  "building:levels": "27",
+  "website": "https://www.hilton.com/en/hotels/chinlgi-hilton-garden-inn-chicago-downtown-riverwalk/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 102.5
+ }
+}

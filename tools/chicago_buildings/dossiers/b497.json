@@ -1,0 +1,54 @@
+{
+ "building": "b497",
+ "name": "318 South Federal",
+ "osmRef": "way/73748001",
+ "layout": {
+  "xz": [
+   -153.4,
+   -28.6
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    15.5,
+    33.0
+   ],
+   [
+    14.5,
+    -33.5
+   ],
+   [
+    -16.0,
+    -33.0
+   ],
+   [
+    -14.5,
+    34.0
+   ]
+  ],
+  "areaM2": 2020
+ },
+ "podiums": [],
+ "osm": {
+  "name": "318 South Federal",
+  "addr:housenumber": "318",
+  "addr:street": "South Federal Street",
+  "building": "parking",
+  "building:levels": "12",
+  "chicago:building_id": "814819",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "city": {
+  "address": "332-332 S FEDERAL ST",
+  "name": "",
+  "stories": 12.0,
+  "yearBuilt": 1988.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

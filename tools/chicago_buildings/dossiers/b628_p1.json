@@ -1,0 +1,76 @@
+{
+ "building": "b628_p1",
+ "name": "",
+ "osmRef": "way/210542296",
+ "layout": {
+  "xz": [
+   -33.3,
+   278.8
+  ],
+  "heightM": 76.0,
+  "levels": 20,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    9.5,
+    20.0
+   ],
+   [
+    9.0,
+    4.5
+   ],
+   [
+    5.0,
+    4.5
+   ],
+   [
+    4.5,
+    -11.0
+   ],
+   [
+    9.0,
+    -11.0
+   ],
+   [
+    9.0,
+    -20.5
+   ],
+   [
+    -5.5,
+    -20.0
+   ],
+   [
+    -5.0,
+    5.0
+   ],
+   [
+    -8.5,
+    5.0
+   ],
+   [
+    -8.5,
+    20.5
+   ]
+  ],
+  "areaM2": 565
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1430",
+  "addr:street": "South Indiana Avenue",
+  "building": "apartments",
+  "building:levels": "20",
+  "chicago:building_id": "871017"
+ },
+ "parts": [],
+ "city": {
+  "address": "1430-1430 S INDIANA AVE",
+  "name": "",
+  "stories": 20.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 76.0
+ }
+}

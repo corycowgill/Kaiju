@@ -1,0 +1,236 @@
+{
+ "building": "b492",
+ "name": "Hilton Garden Inn Chicago Central Loop",
+ "osmRef": "way/73751803",
+ "layout": {
+  "xz": [
+   -234.4,
+   -53.7
+  ],
+  "heightM": 53.0,
+  "levels": 14,
+  "heightSource": "default",
+  "footprint": [
+   [
+    11.0,
+    -12.5
+   ],
+   [
+    15.5,
+    -12.5
+   ],
+   [
+    15.0,
+    -25.5
+   ],
+   [
+    -17.5,
+    -25.0
+   ],
+   [
+    -15.5,
+    25.0
+   ],
+   [
+    17.0,
+    24.5
+   ],
+   [
+    17.0,
+    12.0
+   ],
+   [
+    11.5,
+    12.5
+   ]
+  ],
+  "areaM2": 1511
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hilton Garden Inn Chicago Central Loop",
+  "alt_name": "Chicago & North Western Railway Building",
+  "addr:housenumber": "226",
+  "addr:street": "West Jackson Boulevard",
+  "building": "yes",
+  "chicago:building_id": "814769",
+  "website": "https://www.hilton.com/en/hotels/chiwjgi-hilton-garden-inn-chicago-central-loop/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/1181791599",
+   "poly": [
+    [
+     14.99,
+     -25.44
+    ],
+    [
+     15.27,
+     -12.74
+    ],
+    [
+     11.91,
+     -12.71
+    ],
+    [
+     10.5,
+     -12.66
+    ],
+    [
+     2.34,
+     -12.61
+    ],
+    [
+     2.4,
+     6.02
+    ],
+    [
+     11.37,
+     5.88
+    ],
+    [
+     11.49,
+     12.29
+    ],
+    [
+     16.82,
+     12.11
+    ],
+    [
+     17.11,
+     24.61
+    ],
+    [
+     -1.14,
+     24.79
+    ],
+    [
+     -15.73,
+     24.83
+    ],
+    [
+     -16.42,
+     3.39
+    ],
+    [
+     -16.6,
+     -1.92
+    ],
+    [
+     -17.34,
+     -25.05
+    ],
+    [
+     2.12,
+     -25.36
+    ]
+   ],
+   "top": 50.4,
+   "min": 0.0,
+   "areaM2": 1347,
+   "material": "concrete"
+  },
+  {
+   "osm": "way/1181791600",
+   "poly": [
+    [
+     12.1,
+     -12.09
+    ],
+    [
+     11.64,
+     -12.45
+    ],
+    [
+     11.08,
+     -12.65
+    ],
+    [
+     10.5,
+     -12.66
+    ],
+    [
+     9.93,
+     -12.49
+    ],
+    [
+     9.45,
+     -12.15
+    ],
+    [
+     9.1,
+     -11.67
+    ],
+    [
+     8.92,
+     -11.12
+    ],
+    [
+     8.92,
+     -10.53
+    ],
+    [
+     9.1,
+     -9.98
+    ],
+    [
+     9.45,
+     -9.51
+    ],
+    [
+     9.94,
+     -9.17
+    ],
+    [
+     10.5,
+     -9.0
+    ],
+    [
+     11.09,
+     -9.02
+    ],
+    [
+     11.64,
+     -9.21
+    ],
+    [
+     12.11,
+     -9.57
+    ],
+    [
+     12.44,
+     -10.06
+    ],
+    [
+     12.6,
+     -10.62
+    ],
+    [
+     12.58,
+     -11.13
+    ],
+    [
+     12.43,
+     -11.61
+    ]
+   ],
+   "top": 50.4,
+   "min": 0.0,
+   "areaM2": 11
+  }
+ ],
+ "partsCoverage": 0.9,
+ "partsTopM": 50.4,
+ "city": {
+  "address": "226-226 W JACKSON BLVD",
+  "name": "CITY COLLEGES OF CHICAGO",
+  "stories": 14.0,
+  "yearBuilt": 1949.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 53.0,
+  "parts": 50.4
+ }
+}

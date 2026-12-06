@@ -1,0 +1,53 @@
+{
+ "building": "b468",
+ "name": "U-Stor-It",
+ "osmRef": "way/147078398",
+ "layout": {
+  "xz": [
+   -78.8,
+   42.5
+  ],
+  "heightM": 80.0,
+  "levels": 21,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -26.0,
+    -7.5
+   ],
+   [
+    -25.5,
+    9.0
+   ],
+   [
+    26.0,
+    7.5
+   ],
+   [
+    25.5,
+    -8.5
+   ]
+  ],
+  "areaM2": 838
+ },
+ "podiums": [],
+ "osm": {
+  "name": "U-Stor-It",
+  "addr:housenumber": "615-617",
+  "addr:street": "South Wabash Avenue",
+  "building": "commercial",
+  "building:levels": "21",
+  "chicago:building_id": "814908"
+ },
+ "parts": [],
+ "city": {
+  "address": "615-615 S WABASH AVE",
+  "name": "HARRISON HOTEL ELECTRIC GARAGE",
+  "stories": 21.0,
+  "yearBuilt": 1930.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 80.0
+ }
+}

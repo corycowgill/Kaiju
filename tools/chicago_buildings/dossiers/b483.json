@@ -1,0 +1,108 @@
+{
+ "building": "b483",
+ "name": "Consumers Building",
+ "osmRef": "way/147613442",
+ "layout": {
+  "xz": [
+   -122.8,
+   -66.7
+  ],
+  "heightM": 72.0,
+  "levels": 19,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    21.5,
+    -8.5
+   ],
+   [
+    -13.5,
+    -8.0
+   ],
+   [
+    -13.5,
+    -11.5
+   ],
+   [
+    -19.5,
+    -11.5
+   ],
+   [
+    -22.0,
+    -8.5
+   ],
+   [
+    -22.0,
+    12.0
+   ],
+   [
+    21.5,
+    11.0
+   ]
+  ],
+  "areaM2": 883
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Consumers Building",
+  "addr:housenumber": "220",
+  "addr:street": "South State Street",
+  "building": "office",
+  "building:levels": "19",
+  "wikidata": "Q83303180",
+  "wikipedia": "en:Consumers Building",
+  "chicago:building_id": "359036"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q83303180",
+  "label": "Consumers Building",
+  "description": "skyscraper in Chicago, Illinois",
+  "floors": [
+   22
+  ],
+  "year": "1913",
+  "architect": [
+   "Mundie & Jensen"
+  ],
+  "style": [
+   "Chicago School"
+  ],
+  "material": [
+   "steel",
+   "terracotta"
+  ],
+  "images": [
+   "Consumers Building (Chicago) 2.jpg"
+  ],
+  "commonsCategory": "Consumers Building",
+  "enwiki": "Consumers Building"
+ },
+ "wikipedia": {
+  "title": "Consumers Building",
+  "infoboxImage": "Consumers Building (Chicago) 2.jpg",
+  "infobox": {
+   "architect": "Jenney, Mundie & Jensen",
+   "architectural_style": "Chicago School",
+   "floor_count": "21",
+   "completion_date": "1913"
+  },
+  "lead": "The Consumers Building is a Chicago school high rise office building in the Chicago Loop. It was designed by Jenney, Mundie & Jensen, and was built by Jacob L. Kesner in 1913. The building is owned by the General Services Administration and currently sits vacant. It is a contributing property to the Loop Retail Historic District.\n\nIn 2022, the building was proposed to be demolished, with $52 million earmarked for tearing down both the Consumers Building and the neighboring Century Building."
+ },
+ "city": {
+  "address": "218-220 S STATE ST",
+  "name": "1 QUINCY COURT",
+  "stories": 19.0,
+  "yearBuilt": 1913.0
+ },
+ "photos": [
+  {
+   "file": "Consumers Building (Chicago) 2.jpg",
+   "cache": "photos/b483_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Consumers_Building_%28Chicago%29_2.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 72.0
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "building": "b505_p10",
+ "name": "Steger Building",
+ "osmRef": "way/148043650",
+ "layout": {
+  "xz": [
+   -95.2,
+   -53.3
+  ],
+  "heightM": 72.0,
+  "levels": 19,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -16.5,
+    -7.5
+   ],
+   [
+    -16.5,
+    8.5
+   ],
+   [
+    17.0,
+    8.0
+   ],
+   [
+    16.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 532
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Steger Building",
+  "addr:housenumber": "28",
+  "addr:street": "East Jackson Boulevard",
+  "building": "office",
+  "building:levels": "19",
+  "wikidata": "Q96942466",
+  "chicago:building_id": "358653"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q96942466",
+  "label": "Steger Building",
+  "description": "building in Chicago, Illinois",
+  "images": [
+   "Steger Building.jpg"
+  ]
+ },
+ "city": {
+  "address": "236-236 S WABASH AVE",
+  "name": "COSI",
+  "stories": 20.0,
+  "yearBuilt": 1910.0
+ },
+ "photos": [
+  {
+   "file": "Steger Building.jpg",
+   "cache": "photos/b505_p10_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Steger_Building.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 72.0
+ }
+}

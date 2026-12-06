@@ -1,0 +1,55 @@
+{
+ "building": "b462",
+ "name": "The Grand Orleans",
+ "osmRef": "way/210680527",
+ "layout": {
+  "xz": [
+   -264,
+   -349.4
+  ],
+  "heightM": 72.0,
+  "levels": 22,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -18.0,
+    -14.5
+   ],
+   [
+    -17.5,
+    15.5
+   ],
+   [
+    18.5,
+    15.0
+   ],
+   [
+    18.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 1080
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Grand Orleans",
+  "addr:housenumber": "330",
+  "addr:street": "West Grand Avenue",
+  "building": "apartments",
+  "height": "72",
+  "building:levels": "22",
+  "chicago:building_id": "837920"
+ },
+ "parts": [],
+ "city": {
+  "address": "330-330 W GRAND AVE",
+  "name": "THE GRAND ORLEANS",
+  "stories": 22.0,
+  "yearBuilt": 2005.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 72.0,
+  "osm": 72.0
+ }
+}

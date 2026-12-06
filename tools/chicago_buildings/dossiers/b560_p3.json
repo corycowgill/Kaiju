@@ -1,0 +1,77 @@
+{
+ "building": "b560_p3",
+ "name": "Art Institute Dormitory",
+ "osmRef": "way/145208574",
+ "layout": {
+  "xz": [
+   -126.5,
+   -193.7
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -18.5,
+    -5.5
+   ],
+   [
+    -18.5,
+    9.0
+   ],
+   [
+    -5.5,
+    8.5
+   ],
+   [
+    -5.0,
+    17.0
+   ],
+   [
+    19.0,
+    16.5
+   ],
+   [
+    19.0,
+    -16.5
+   ],
+   [
+    9.5,
+    -16.5
+   ],
+   [
+    9.5,
+    -13.5
+   ],
+   [
+    -5.5,
+    -14.0
+   ],
+   [
+    -5.5,
+    -5.5
+   ]
+  ],
+  "areaM2": 957
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Art Institute Dormitory",
+  "addr:housenumber": "150",
+  "addr:street": "North State Street",
+  "building": "dormitory",
+  "building:levels": "17",
+  "chicago:building_id": "874125"
+ },
+ "parts": [],
+ "city": {
+  "address": "150-150 N STATE ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 64.5
+ }
+}

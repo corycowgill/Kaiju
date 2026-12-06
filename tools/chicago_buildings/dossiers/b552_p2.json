@@ -1,0 +1,68 @@
+{
+ "building": "b552_p2",
+ "name": "Catholic Charities of the Archdiocese of Chicago",
+ "osmRef": "way/210680509",
+ "layout": {
+  "xz": [
+   -189.1,
+   -425.1
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -28.0,
+    -32.0
+   ],
+   [
+    -27.0,
+    33.5
+   ],
+   [
+    28.5,
+    32.5
+   ],
+   [
+    27.0,
+    -33.5
+   ]
+  ],
+  "areaM2": 3634
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Catholic Charities of the Archdiocese of Chicago",
+  "old_name": "St. Vincent Center",
+  "addr:housenumber": "721",
+  "addr:street": "North LaSalle Drive",
+  "building": "office",
+  "building:levels": "8",
+  "wikidata": "Q5053103",
+  "wikipedia": "en:Catholic Charities of the Archdiocese of Chicago",
+  "chicago:building_id": "340338",
+  "website": "https://www.catholiccharities.net/",
+  "amenity": "social_facility"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5053103",
+  "label": "Catholic Charities of the Archdiocese of Chicago",
+  "description": "organization in Chicago, United States",
+  "enwiki": "Catholic Charities of the Archdiocese of Chicago"
+ },
+ "wikipedia": {
+  "title": "Catholic Charities of the Archdiocese of Chicago",
+  "lead": "Catholic Charities of the Archdiocese of Chicago is the largest in a nationwide network of faith-based social service providers that form Catholic Charities. Together they form the largest private network of social service providers in the United States. More than 1,400 agencies, institutions, and organizations make up the Catholic Charities network, which provides services to nearly 10 million people in need each year regardless of religious, social, or economic backgrounds. The network also seeks to advocate for issues of importance to those in need."
+ },
+ "city": {
+  "address": "721-721 N LA SALLE DR",
+  "name": "ST. VINCENT CENTER",
+  "stories": 8.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

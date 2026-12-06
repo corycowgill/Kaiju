@@ -1,0 +1,55 @@
+{
+ "building": "b463",
+ "name": "Sports Illustrated",
+ "osmRef": "way/147397545",
+ "layout": {
+  "xz": [
+   -87.5,
+   -222.6
+  ],
+  "heightM": 95.0,
+  "levels": 25,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -7.5,
+    -21.0
+   ],
+   [
+    -7.0,
+    21.5
+   ],
+   [
+    7.5,
+    21.5
+   ],
+   [
+    7.0,
+    -21.0
+   ]
+  ],
+  "areaM2": 616
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Sports Illustrated",
+  "addr:housenumber": "203",
+  "addr:street": "North Wabash Avenue",
+  "building": "hotel",
+  "building:levels": "25",
+  "chicago:building_id": "352770",
+  "website": "https://stays.sportsillustratedresorts.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "203-209 N WABASH AVE",
+  "name": "203 NORTH WABASH",
+  "stories": 25.0,
+  "yearBuilt": 1928.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 95.0
+ }
+}

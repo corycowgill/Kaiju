@@ -1,0 +1,54 @@
+{
+ "building": "b474",
+ "name": "East-West University Student Life Center",
+ "osmRef": "way/181842577",
+ "layout": {
+  "xz": [
+   -77.3,
+   108.2
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -26.5,
+    13.0
+   ],
+   [
+    27.0,
+    11.5
+   ],
+   [
+    26.5,
+    -7.0
+   ],
+   [
+    22.0,
+    -7.0
+   ],
+   [
+    22.0,
+    -12.0
+   ],
+   [
+    -27.5,
+    -11.0
+   ]
+  ],
+  "areaM2": 1256
+ },
+ "podiums": [],
+ "osm": {
+  "name": "East-West University Student Life Center",
+  "addr:housenumber": "825",
+  "addr:street": "South Wabash Avenue",
+  "building": "university",
+  "building:levels": "17"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 64.5
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "building": "b491",
+ "name": "Traders Building",
+ "osmRef": "way/124873935",
+ "layout": {
+  "xz": [
+   -178,
+   -14.4
+  ],
+  "heightM": 68.5,
+  "levels": 18,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -15.5,
+    -14.5
+   ],
+   [
+    -15.0,
+    15.5
+   ],
+   [
+    15.5,
+    15.0
+   ],
+   [
+    15.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 915
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Traders Building",
+  "addr:housenumber": "401",
+  "addr:street": "South LaSalle Street",
+  "building": "office",
+  "building:levels": "18",
+  "chicago:building_id": "868404"
+ },
+ "parts": [],
+ "city": {
+  "address": "119-119 W VAN BUREN ST",
+  "name": "",
+  "stories": 18.0,
+  "yearBuilt": 1914.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 68.5
+ }
+}

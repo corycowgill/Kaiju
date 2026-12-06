@@ -1,0 +1,52 @@
+{
+ "building": "gap_417",
+ "name": "",
+ "osmRef": "way/155075909",
+ "layout": {
+  "xz": [
+   -183.3,
+   -322.5
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "city:stories",
+  "footprint": [
+   [
+    -23.5,
+    -3.0
+   ],
+   [
+    -23.5,
+    15.5
+   ],
+   [
+    45.5,
+    14.0
+   ],
+   [
+    45.0,
+    -16.0
+   ],
+   [
+    -28.5,
+    -14.5
+   ],
+   [
+    -45.5,
+    -3.0
+   ]
+  ],
+  "areaM2": 2222
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "111",
+  "addr:street": "West Illinois Street",
+  "building": "office"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

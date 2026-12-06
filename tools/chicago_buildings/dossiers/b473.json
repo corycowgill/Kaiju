@@ -1,0 +1,75 @@
+{
+ "building": "b473",
+ "name": "Metropolitan Correctional Center",
+ "osmRef": "way/73729265",
+ "layout": {
+  "xz": [
+   -161.5,
+   -12.2
+  ],
+  "heightM": 102.5,
+  "levels": 27,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    24.0,
+    7.5
+   ],
+   [
+    -5.0,
+    -20.5
+   ],
+   [
+    -8.0,
+    -23.5
+   ],
+   [
+    -7.5,
+    8.0
+   ]
+  ],
+  "areaM2": 495
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Metropolitan Correctional Center",
+  "addr:housenumber": "71",
+  "addr:street": "West Van Buren Street",
+  "building": "yes",
+  "building:levels": "27",
+  "wikidata": "Q6825064",
+  "wikipedia": "en:Metropolitan Correctional Center, Chicago",
+  "website": "https://prisonerresource.com/federal-bureau-prisons/mcc-chicago/",
+  "amenity": "prison"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6825064",
+  "label": "Metropolitan Correctional Center, Chicago",
+  "description": "Federal prison in Illinois, United States",
+  "year": "1975",
+  "images": [
+   "Metropolitan Correctional Center, Chicago.JPG"
+  ],
+  "commonsCategory": "Metropolitan Correctional Center, Chicago",
+  "enwiki": "Metropolitan Correctional Center, Chicago"
+ },
+ "wikipedia": {
+  "title": "Metropolitan Correctional Center, Chicago",
+  "infoboxImage": "[[Metropolitan Correctional Center, Chicago.JPG",
+  "lead": "The Metropolitan Correctional Center, Chicago (MCC Chicago) is a United States federal prison in Chicago, Illinois, United States. It holds imprisoned men and women of all security levels before and during court proceedings in the Northern District of Illinois, and for brief sentences. It is operated by the Federal Bureau of Prisons, a division of the United States Department of Justice.",
+  "sections": {
+   "History and design": "MCC Chicago was designed by architect Harry Weese. Construction began in 1971 and the facility opened in 1975. The 28-story building has the plan form of a right triangle.\nUnlike other federal prison facilities, each cell has a floor-to-ceiling slit window, long by wide, narrow enough not to require bars, and beveled out to allow natural light to pass inside. The cells were designed to feel as comfortable as possible, based on sailboat cabins, with built-in hardwood beds and desks. Most of these features have since been removed."
+  }
+ },
+ "photos": [
+  {
+   "file": "Metropolitan Correctional Center, Chicago.JPG",
+   "cache": "photos/b473_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Metropolitan_Correctional_Center%2C_Chicago.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 102.5
+ }
+}

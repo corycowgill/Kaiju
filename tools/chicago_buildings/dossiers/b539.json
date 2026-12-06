@@ -1,0 +1,40 @@
+{
+ "building": "b539",
+ "name": "",
+ "osmRef": "merged:way/152449872",
+ "layout": {
+  "xz": [
+   -321.5,
+   111.8
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "merged",
+  "footprint": [
+   [
+    41.5,
+    31.5
+   ],
+   [
+    40.0,
+    -33.0
+   ],
+   [
+    -41.0,
+    -31.5
+   ],
+   [
+    -39.5,
+    33.0
+   ]
+  ],
+  "areaM2": 5227
+ },
+ "podiums": [],
+ "osm": {},
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

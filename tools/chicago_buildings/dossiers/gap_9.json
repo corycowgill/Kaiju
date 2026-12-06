@@ -1,0 +1,53 @@
+{
+ "building": "gap_9",
+ "name": "Patten Building",
+ "osmRef": "way/148788183",
+ "layout": {
+  "xz": [
+   -201.3,
+   40.3
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -15.5,
+    -24.5
+   ],
+   [
+    -15.0,
+    25.0
+   ],
+   [
+    16.0,
+    25.0
+   ],
+   [
+    15.5,
+    -25.0
+   ]
+  ],
+  "areaM2": 1542
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Patten Building",
+  "addr:housenumber": "161",
+  "addr:street": "West Harrison Street",
+  "building": "apartments",
+  "building:levels": "12",
+  "chicago:building_id": "364637"
+ },
+ "parts": [],
+ "city": {
+  "address": "161-161 W HARRISON ST",
+  "name": "",
+  "stories": 12.0,
+  "yearBuilt": 1905.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

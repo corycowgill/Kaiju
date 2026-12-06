@@ -1,0 +1,53 @@
+{
+ "building": "b494",
+ "name": "Printers Corner",
+ "osmRef": "way/148803800",
+ "layout": {
+  "xz": [
+   -207.9,
+   80
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -16.0,
+    -16.0
+   ],
+   [
+    -15.5,
+    17.0
+   ],
+   [
+    15.5,
+    16.0
+   ],
+   [
+    15.5,
+    -16.5
+   ]
+  ],
+  "areaM2": 1024
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Printers Corner",
+  "addr:housenumber": "733",
+  "addr:street": "South Wells Street",
+  "building": "apartments",
+  "building:levels": "17",
+  "chicago:building_id": "886018"
+ },
+ "parts": [],
+ "city": {
+  "address": "170-170 W POLK ST",
+  "name": "PRINTERS CORNER",
+  "stories": 17.0,
+  "yearBuilt": 2007.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 64.5
+ }
+}

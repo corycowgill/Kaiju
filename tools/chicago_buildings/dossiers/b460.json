@@ -1,0 +1,72 @@
+{
+ "building": "b460",
+ "name": "Chicago Athletic Association Hotel (rear; Michigan front is the landmark)",
+ "osmRef": "way/147476152",
+ "layout": {
+  "xz": [
+   -71.55,
+   -125.4
+  ],
+  "heightM": 68.5,
+  "levels": 18,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -18.75,
+    13.0
+   ],
+   [
+    19.75,
+    12.0
+   ],
+   [
+    19.75,
+    -13.0
+   ],
+   [
+    10.25,
+    -12.5
+   ],
+   [
+    10.75,
+    -6.0
+   ],
+   [
+    -5.25,
+    -6.0
+   ],
+   [
+    -5.25,
+    -12.0
+   ],
+   [
+    -19.75,
+    -11.5
+   ]
+  ],
+  "areaM2": 865
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chicago Athletic Association Hotel",
+  "addr:housenumber": "12",
+  "addr:street": "South Michigan Avenue",
+  "building": "hotel",
+  "building:levels": "18",
+  "building:colour": "tan",
+  "chicago:building_id": "814583",
+  "website": "https://www.chicagoathletichotel.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "12-12 S MICHIGAN AVE",
+  "name": "CHICAGO ATHLELIC ASSOC.",
+  "stories": 18.0,
+  "yearBuilt": 1912.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 68.5
+ }
+}
