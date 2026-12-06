@@ -1,0 +1,53 @@
+{
+ "building": "gap_36",
+ "name": "Terminals Building",
+ "osmRef": "way/148517222",
+ "layout": {
+  "xz": [
+   -136,
+   24.9
+  ],
+  "heightM": 53.0,
+  "levels": 14,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -10.0,
+    -11.5
+   ],
+   [
+    -10.0,
+    11.5
+   ],
+   [
+    9.5,
+    11.0
+   ],
+   [
+    10.0,
+    -11.5
+   ]
+  ],
+  "areaM2": 449
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Terminals Building",
+  "addr:housenumber": "537",
+  "addr:street": "South Dearborn Street",
+  "building": "apartments",
+  "building:levels": "14",
+  "chicago:building_id": "814894"
+ },
+ "parts": [],
+ "city": {
+  "address": "537-539 S DEARBORN ST",
+  "name": "",
+  "stories": 14.0,
+  "yearBuilt": 1892.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 53.0
+ }
+}

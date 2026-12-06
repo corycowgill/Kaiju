@@ -1,0 +1,54 @@
+{
+ "building": "gap_419",
+ "name": "Fulton House",
+ "osmRef": "way/149372388",
+ "layout": {
+  "xz": [
+   -313.72548566725993,
+   -272.0951647447305
+  ],
+  "heightM": 61.0,
+  "levels": 16,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -7.38,
+    -14.76
+   ],
+   [
+    -6.5,
+    14.17
+   ],
+   [
+    7.68,
+    14.76
+   ],
+   [
+    3.54,
+    -14.47
+   ]
+  ],
+  "areaM2": 364
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Fulton House",
+  "addr:housenumber": "345",
+  "addr:street": "North Canal Street",
+  "building": "apartments",
+  "building:levels": "16",
+  "building:material": "brick",
+  "chicago:building_id": "351471"
+ },
+ "parts": [],
+ "city": {
+  "address": "345-345 N CANAL ST",
+  "name": "",
+  "stories": 16.0,
+  "yearBuilt": 1980.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 61.0
+ }
+}

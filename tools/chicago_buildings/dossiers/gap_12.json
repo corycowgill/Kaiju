@@ -1,0 +1,52 @@
+{
+ "building": "gap_12",
+ "name": "",
+ "osmRef": "way/73751946",
+ "layout": {
+  "xz": [
+   -228,
+   -53.8
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -17.0,
+    -25.0
+   ],
+   [
+    -15.0,
+    25.0
+   ],
+   [
+    17.0,
+    25.0
+   ],
+   [
+    15.5,
+    -25.5
+   ]
+  ],
+  "areaM2": 1621
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "216",
+  "addr:street": "West Jackson Boulevard",
+  "building": "office",
+  "building:levels": "10",
+  "chicago:building_id": "359596"
+ },
+ "parts": [],
+ "city": {
+  "address": "214-220 W JACKSON BLVD",
+  "name": "",
+  "stories": 10.0,
+  "yearBuilt": 1899.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 38.0
+ }
+}

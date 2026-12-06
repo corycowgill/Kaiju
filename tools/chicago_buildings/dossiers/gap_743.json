@@ -1,0 +1,66 @@
+{
+ "building": "gap_743",
+ "name": "",
+ "osmRef": "way/381783834",
+ "layout": {
+  "xz": [
+   -165,
+   -287.4
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "heuristic:block-median(155 m) clamped 4-12 storeys",
+  "footprint": [
+   [
+    -18.0,
+    1.0
+   ],
+   [
+    -16.5,
+    10.0
+   ],
+   [
+    -13.0,
+    13.0
+   ],
+   [
+    13.5,
+    13.0
+   ],
+   [
+    13.5,
+    -8.0
+   ],
+   [
+    14.0,
+    -12.0
+   ],
+   [
+    18.0,
+    -13.0
+   ],
+   [
+    -8.0,
+    -12.5
+   ],
+   [
+    -15.0,
+    -7.5
+   ],
+   [
+    -16.0,
+    1.0
+   ]
+  ],
+  "areaM2": 741
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

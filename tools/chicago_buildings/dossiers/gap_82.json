@@ -1,0 +1,79 @@
+{
+ "building": "gap_82",
+ "name": "Singer Building",
+ "osmRef": "way/147613453",
+ "layout": {
+  "xz": [
+   -122.5,
+   -91.9
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -17.5,
+    -4.0
+   ],
+   [
+    -17.0,
+    4.0
+   ],
+   [
+    17.5,
+    3.5
+   ],
+   [
+    17.5,
+    -4.5
+   ]
+  ],
+  "areaM2": 278
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Singer Building",
+  "addr:housenumber": "120",
+  "addr:street": "South State Street",
+  "building": "office",
+  "building:levels": "9",
+  "wikidata": "Q7523388",
+  "wikipedia": "en:Singer Building (Chicago)",
+  "chicago:building_id": "358194",
+  "heritage": "yes"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7523388",
+  "label": "Singer Building",
+  "description": "skyscraper on the National Register of Historic Places",
+  "images": [
+   "20080703 Singer Building.JPG"
+  ],
+  "enwiki": "Singer Building (Chicago)"
+ },
+ "wikipedia": {
+  "title": "Singer Building (Chicago)",
+  "infoboxImage": "20080703 Singer Building.JPG",
+  "infobox": {
+   "architect": "Mundie, William Bryce; Jensen, Elmer C."
+  },
+  "lead": "The Singer Building is a skyscraper located at 120 S. State St. in the Loop community area of Chicago, Illinois. The ten-story building was designed by Mundie & Jensen and built from 1925 to 1926. The building's Gothic Revival design features terra cotta decorations, piers at the corners, and sets of three double-hung windows on each story separated by two thin piers. The Singer Corporation initially used the building as office space; the building has had many owners since the Singer Corporation left the building, and was nearly demolished in the 1970s. It is currently owned by FDN Network.\n\nThe Singer Building was added to the National Register of Historic Places on February 10, 1983."
+ },
+ "city": {
+  "address": "120-120 S STATE ST",
+  "name": "",
+  "stories": 9.0,
+  "yearBuilt": 1926.0
+ },
+ "photos": [
+  {
+   "file": "20080703 Singer Building.JPG",
+   "cache": "photos/gap_82_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20080703_Singer_Building.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 34.0
+ }
+}

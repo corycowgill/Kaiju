@@ -1,0 +1,54 @@
+{
+ "building": "gap_13",
+ "name": "The Standard Club",
+ "osmRef": "way/73685403",
+ "layout": {
+  "xz": [
+   -137.1,
+   -37.2
+  ],
+  "heightM": 42.0,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    10.5,
+    -30.0
+   ],
+   [
+    -11.5,
+    -29.5
+   ],
+   [
+    -10.0,
+    30.5
+   ],
+   [
+    12.0,
+    30.0
+   ]
+  ],
+  "areaM2": 1321
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Standard Club",
+  "addr:housenumber": "320",
+  "addr:street": "South Plymouth Court",
+  "building": "office",
+  "building:levels": "11",
+  "chicago:building_id": "814809",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "306-332 S PLYMOUTH CT",
+  "name": "",
+  "stories": 10.0,
+  "yearBuilt": 1926.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 42.0
+ }
+}

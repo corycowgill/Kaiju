@@ -1,0 +1,51 @@
+{
+ "building": "b552_p1",
+ "name": "",
+ "osmRef": "way/210680226",
+ "layout": {
+  "xz": [
+   -179.1,
+   -426
+  ],
+  "heightM": 36.5,
+  "levels": 10,
+  "heightSource": "merged-lot height",
+  "footprint": [
+   [
+    16.0,
+    3.0
+   ],
+   [
+    15.5,
+    -4.0
+   ],
+   [
+    -16.0,
+    -3.0
+   ],
+   [
+    -16.0,
+    3.5
+   ]
+  ],
+  "areaM2": 214
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "712",
+  "addr:street": "North Clark Street",
+  "building": "yes",
+  "chicago:building_id": "879990"
+ },
+ "parts": [],
+ "city": {
+  "address": "712-712 N CLARK ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 36.5
+ }
+}

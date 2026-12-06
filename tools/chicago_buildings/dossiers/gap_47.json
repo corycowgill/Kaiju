@@ -1,0 +1,52 @@
+{
+ "building": "gap_47",
+ "name": "",
+ "osmRef": "way/147096410",
+ "layout": {
+  "xz": [
+   -211.6,
+   -165.1
+  ],
+  "heightM": 49.5,
+  "levels": 13,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    6.0,
+    -15.5
+   ],
+   [
+    -6.5,
+    -15.5
+   ],
+   [
+    -6.0,
+    15.0
+   ],
+   [
+    6.0,
+    15.0
+   ]
+  ],
+  "areaM2": 374
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "180",
+  "addr:street": "West Washington Street",
+  "building": "office",
+  "building:levels": "13",
+  "chicago:building_id": "814497"
+ },
+ "parts": [],
+ "city": {
+  "address": "178-180 W WASHINGTON ST",
+  "name": "",
+  "stories": 13.0,
+  "yearBuilt": 1927.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 49.5
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "building": "b512_p0",
+ "name": "Capitol Hill Lofts",
+ "osmRef": "way/160062318",
+ "layout": {
+  "xz": [
+   -378.4,
+   -39.3
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -23.0,
+    -14.0
+   ],
+   [
+    -22.5,
+    15.5
+   ],
+   [
+    23.5,
+    15.0
+   ],
+   [
+    22.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 1362
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Capitol Hill Lofts",
+  "addr:housenumber": "625",
+  "addr:street": "West Jackson Boulevard",
+  "building": "apartments",
+  "building:levels": "8",
+  "building:material": "brick",
+  "roof:shape": "flat",
+  "chicago:building_id": "360767"
+ },
+ "parts": [],
+ "city": {
+  "address": "625-629 W JACKSON BLVD",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 2000.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

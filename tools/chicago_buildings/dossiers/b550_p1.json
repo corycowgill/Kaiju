@@ -1,0 +1,54 @@
+{
+ "building": "b550_p1",
+ "name": "L7 Chicago by Lotte",
+ "osmRef": "way/148544835",
+ "layout": {
+  "xz": [
+   -87.2,
+   -232.9
+  ],
+  "heightM": 49.5,
+  "levels": 13,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    10.0,
+    -21.0
+   ],
+   [
+    -10.5,
+    -21.0
+   ],
+   [
+    -9.5,
+    21.0
+   ],
+   [
+    11.0,
+    21.0
+   ]
+  ],
+  "areaM2": 861
+ },
+ "podiums": [],
+ "osm": {
+  "name": "L7 Chicago by Lotte",
+  "addr:housenumber": "225",
+  "addr:street": "North Wabash Avenue",
+  "building": "hotel",
+  "building:levels": "13",
+  "chicago:building_id": "352481",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "223-225 N WABASH AVE",
+  "name": "HOTEL MONACO",
+  "stories": 13.0,
+  "yearBuilt": 1912.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 49.5
+ }
+}

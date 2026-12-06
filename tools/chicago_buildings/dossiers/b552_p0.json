@@ -1,0 +1,53 @@
+{
+ "building": "b552_p0",
+ "name": "Superior West",
+ "osmRef": "way/210680516",
+ "layout": {
+  "xz": [
+   -179.3,
+   -429.4
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -17.0,
+    -12.5
+   ],
+   [
+    -16.5,
+    14.0
+   ],
+   [
+    16.5,
+    13.0
+   ],
+   [
+    16.5,
+    -13.5
+   ]
+  ],
+  "areaM2": 881
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Superior West",
+  "addr:housenumber": "101",
+  "addr:street": "West Superior Street",
+  "building": "apartments",
+  "building:levels": "12",
+  "chicago:building_id": "824936"
+ },
+ "parts": [],
+ "city": {
+  "address": "101-101 W SUPERIOR ST",
+  "name": "SUPERIOR WEST",
+  "stories": 12.0,
+  "yearBuilt": 2004.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

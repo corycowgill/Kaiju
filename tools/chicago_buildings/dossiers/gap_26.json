@@ -1,0 +1,53 @@
+{
+ "building": "gap_26",
+ "name": "New Franklin Building",
+ "osmRef": "way/148261311",
+ "layout": {
+  "xz": [
+   -143.5,
+   71.4
+  ],
+  "heightM": 49.5,
+  "levels": 13,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -9.5,
+    -18.0
+   ],
+   [
+    -9.0,
+    18.0
+   ],
+   [
+    9.0,
+    18.0
+   ],
+   [
+    9.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 657
+ },
+ "podiums": [],
+ "osm": {
+  "name": "New Franklin Building",
+  "addr:housenumber": "720-736",
+  "addr:street": "South Dearborn Street",
+  "building": "apartments",
+  "building:levels": "13",
+  "chicago:building_id": "814942"
+ },
+ "parts": [],
+ "city": {
+  "address": "720-736 S DEARBORN ST",
+  "name": "NEW FRANKIN BUILDING",
+  "stories": 13.0,
+  "yearBuilt": 1910.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 49.5
+ }
+}

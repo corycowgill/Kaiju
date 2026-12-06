@@ -1,0 +1,92 @@
+{
+ "building": "b511_p3",
+ "name": "Ludington Building",
+ "osmRef": "way/151216577",
+ "layout": {
+  "xz": [
+   -93.2,
+   154.6
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -25.5,
+    -17.5
+   ],
+   [
+    -24.5,
+    19.0
+   ],
+   [
+    25.0,
+    17.5
+   ],
+   [
+    24.5,
+    -19.0
+   ]
+  ],
+  "areaM2": 1817
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Ludington Building",
+  "addr:housenumber": "1104",
+  "addr:street": "South Wabash Avenue",
+  "building": "university",
+  "building:levels": "8",
+  "wikidata": "Q3266057",
+  "wikipedia": "en:Ludington Building",
+  "chicago:building_id": "370125",
+  "heritage": "yes"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3266057",
+  "label": "Ludington Building",
+  "description": "building in Illinois, United States",
+  "year": "1892",
+  "architect": [
+   "William Le Baron Jenney"
+  ],
+  "style": [
+   "Chicago School"
+  ],
+  "images": [
+   "20070613 Ludington Building crop.JPG"
+  ],
+  "commonsCategory": "Ludington Building",
+  "enwiki": "Ludington Building"
+ },
+ "wikipedia": {
+  "title": "Ludington Building",
+  "infoboxImage": "Ludington Building (51556478809).jpg",
+  "infobox": {
+   "architect": "Jenney & Mundie"
+  },
+  "lead": "The Ludington Building in Chicago, Illinois is a steel-frame building that is the oldest surviving structure of its kind in the city. It is located in the Chicago Loop community area. It was designed by William Le Baron Jenney and was named a Chicago Landmark on June 10, 1996. It was added to the National Register of Historic Places on May 8, 1980. The Ludington Building \"was commissioned by Mary Ludington Barnes for the American Book Company\"; presently it is one of twenty buildings that comprise the campus of Columbia College Chicago."
+ },
+ "city": {
+  "address": "1104-1104 S WABASH AVE",
+  "name": "COLUMBIA COLLEGE",
+  "stories": 8.0,
+  "yearBuilt": 1893.0
+ },
+ "photos": [
+  {
+   "file": "Ludington Building (51556478809).jpg",
+   "cache": "photos/b511_p3_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ludington_Building_%2851556478809%29.jpg"
+  },
+  {
+   "file": "20070613 Ludington Building crop.JPG",
+   "cache": "photos/b511_p3_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20070613_Ludington_Building_crop.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 30.5
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "building": "gap_479",
+ "name": "",
+ "osmRef": "way/153966967",
+ "layout": {
+  "xz": [
+   -110.8,
+   -306.1
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    7.5,
+    -15.5
+   ],
+   [
+    -8.0,
+    -14.5
+   ],
+   [
+    -7.0,
+    15.5
+   ],
+   [
+    8.0,
+    14.5
+   ]
+  ],
+  "areaM2": 458
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "11",
+  "addr:street": "East Hubbard Street",
+  "building": "office",
+  "building:levels": "8",
+  "chicago:building_id": "814122"
+ },
+ "parts": [],
+ "city": {
+  "address": "11-11 E HUBBARD ST",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 1949.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

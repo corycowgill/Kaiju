@@ -1,0 +1,45 @@
+{
+ "building": "gap_43",
+ "name": "",
+ "osmRef": "way/235391302",
+ "layout": {
+  "xz": [
+   33,
+   -236.2
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -24.0,
+    -9.0
+   ],
+   [
+    -23.5,
+    10.0
+   ],
+   [
+    24.0,
+    9.0
+   ],
+   [
+    23.5,
+    -9.5
+   ]
+  ],
+  "areaM2": 891
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "350",
+  "addr:street": "East South Water Street",
+  "building": "school",
+  "building:levels": "9"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 34.0
+ }
+}

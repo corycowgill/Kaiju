@@ -1,0 +1,76 @@
+{
+ "building": "gap_16",
+ "name": "Computing and Digital Media Center",
+ "osmRef": "way/35601477",
+ "layout": {
+  "xz": [
+   -80.5,
+   -55.1
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -26.5,
+    -13.5
+   ],
+   [
+    -25.5,
+    15.0
+   ],
+   [
+    26.5,
+    14.0
+   ],
+   [
+    26.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 1490
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Computing and Digital Media Center",
+  "addr:housenumber": "243",
+  "addr:street": "South Wabash Avenue",
+  "building": "university",
+  "building:levels": "10",
+  "wikidata": "Q1179603",
+  "wikipedia": "en:DePaul University",
+  "chicago:building_id": "814766"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1179603",
+  "label": "DePaul University",
+  "description": "private Catholic university in Chicago, Illinois, USA",
+  "year": "1898",
+  "images": [
+   "StudentCenterDePaul.jpg"
+  ],
+  "commonsCategory": "DePaul University",
+  "enwiki": "DePaul University"
+ },
+ "wikipedia": {
+  "title": "DePaul University",
+  "lead": "DePaul University is a private Catholic research university in Chicago, Illinois, United States. Founded by the Vincentians in 1898, the university takes its name from the 17th-century French priest Saint Vincent de Paul. In 1998, it became the largest Catholic university in terms of enrollment in North America. DePaul is classified among \"R2: Doctoral Universities – High research activity\" and has two campuses; one located in Lincoln Park and one in the Loop.\n\nFollowing in the footsteps of its founders, DePaul places special emphasis on recruiting first-generation students and others from disadvantaged backgrounds. The university enrolls around 14,500 undergraduates and about 7,900 graduate/law students. In 2017, about 90% of DePaul's students commuted or lived off campus. The student body represents a wide array of religious, ethnic, and geographic backgrounds, including over 118 foreign countries.\n\nDePaul's intercollegiate athletic teams, known as the DePaul Blue Demons, compete in the Big East Conference. DePaul's men's basketball team has made 18 NCAA tournament appearances and appeared in two Final Fours. DePaul's softball team in 2019 had their third consecutive Big East Tournament title and 21st NCAA Tournament appearance in program history under head coach Tracie Adix-Zins."
+ },
+ "city": {
+  "address": "243-245 S WABASH AVE",
+  "name": "DEPAUL UNIVERSITY CTI CENTER",
+  "stories": 11.0,
+  "yearBuilt": 1916.0
+ },
+ "photos": [
+  {
+   "file": "StudentCenterDePaul.jpg",
+   "cache": "photos/gap_16_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:StudentCenterDePaul.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 38.0
+ }
+}

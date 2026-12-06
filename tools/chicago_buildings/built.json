@@ -1055,6 +1055,22 @@
   "tris": 10,
   "kb": 87
  },
+ "400_east_ohio": {
+  "id": "400_east_ohio",
+  "file": "400_east_ohio.glb",
+  "bboxM": [
+   35.25,
+   154.0,
+   19.61
+  ],
+  "roofM": 154.0,
+  "originOffsetM": [
+   -12.23,
+   6.64
+  ],
+  "tris": 10,
+  "kb": 95
+ },
  "400_lake_shore_north_tower": {
   "id": "400_lake_shore_north_tower",
   "file": "400_lake_shore_north_tower.glb",
@@ -4831,6 +4847,22 @@
   "tris": 70,
   "kb": 69
  },
+ "mcclurg_court_center_east": {
+  "id": "mcclurg_court_center_east",
+  "file": "mcclurg_court_center_east.glb",
+  "bboxM": [
+   21.78,
+   131.0,
+   50.57
+  ],
+  "roofM": 131.0,
+  "originOffsetM": [
+   -0.24,
+   -0.02
+  ],
+  "tris": 55,
+  "kb": 68
+ },
  "mccormick_building": {
   "id": "mccormick_building",
   "file": "mccormick_building.glb",
@@ -5838,6 +5870,22 @@
   ],
   "tris": 28,
   "kb": 83
+ },
+ "presidential_towers": {
+  "id": "presidential_towers",
+  "file": "presidential_towers.glb",
+  "bboxM": [
+   95.35,
+   140,
+   120.74
+  ],
+  "roofM": 140,
+  "originOffsetM": [
+   0.32,
+   0.13
+  ],
+  "tris": 63,
+  "kb": 85
  },
  "printers_corner": {
   "id": "printers_corner",
@@ -7310,6 +7358,38 @@
   ],
   "tris": 10,
   "kb": 58
+ },
+ "three_first_national_plaza": {
+  "id": "three_first_national_plaza",
+  "file": "three_first_national_plaza.glb",
+  "bboxM": [
+   53.0,
+   234.0,
+   51.0
+  ],
+  "roofM": 234.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 118
+ },
+ "time_life_building": {
+  "id": "time_life_building",
+  "file": "time_life_building.glb",
+  "bboxM": [
+   51.0,
+   123.14,
+   66.5
+  ],
+  "roofM": 123.14,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 84
  },
  "traders_building": {
   "id": "traders_building",

@@ -1,0 +1,52 @@
+{
+ "building": "gap_22",
+ "name": "",
+ "osmRef": "way/147397536",
+ "layout": {
+  "xz": [
+   -98.3,
+   -208.2
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -18.5,
+    -26.0
+   ],
+   [
+    -17.5,
+    26.0
+   ],
+   [
+    18.0,
+    25.5
+   ],
+   [
+    17.0,
+    -26.5
+   ]
+  ],
+  "areaM2": 1846
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "180",
+  "addr:street": "North Wabash Avenue",
+  "building": "office",
+  "building:levels": "8",
+  "chicago:building_id": "814342"
+ },
+ "parts": [],
+ "city": {
+  "address": "174-184 N WABASH AVE",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

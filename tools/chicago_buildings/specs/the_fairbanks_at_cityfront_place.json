@@ -4,7 +4,8 @@
  "name": "The Fairbanks at Cityfront Place",
  "address": "280 East Illinois Street",
  "replaces": [
-  "b275"
+  "b275",
+  "b134"
  ],
  "heightM": 117.91,
  "massing": "osm building:part",

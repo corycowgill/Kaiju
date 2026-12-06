@@ -1,0 +1,54 @@
+{
+ "building": "b571_p5",
+ "name": "Thermal Chicago Cooling Plant",
+ "osmRef": "way/147489622",
+ "layout": {
+  "xz": [
+   -108.2,
+   -81.8
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -22.5,
+    -11.0
+   ],
+   [
+    -22.0,
+    12.0
+   ],
+   [
+    23.0,
+    10.5
+   ],
+   [
+    22.5,
+    -12.0
+   ]
+  ],
+  "areaM2": 1024
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Thermal Chicago Cooling Plant",
+  "addr:housenumber": "137",
+  "addr:street": "South State Street",
+  "building": "commercial",
+  "building:levels": "8",
+  "building:material": "concrete",
+  "chicago:building_id": "814699"
+ },
+ "parts": [],
+ "city": {
+  "address": "137-137 S STATE ST",
+  "name": "CVS",
+  "stories": 8.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

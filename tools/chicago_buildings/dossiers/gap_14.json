@@ -1,0 +1,53 @@
+{
+ "building": "gap_14",
+ "name": "Intercounty Title Building",
+ "osmRef": "way/145080935",
+ "layout": {
+  "xz": [
+   -181.8,
+   -139.9
+  ],
+  "heightM": 53.0,
+  "levels": 14,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -7.0,
+    27.0
+   ],
+   [
+    8.0,
+    26.5
+   ],
+   [
+    7.0,
+    -26.0
+   ],
+   [
+    -8.5,
+    -26.0
+   ]
+  ],
+  "areaM2": 805
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Intercounty Title Building",
+  "addr:housenumber": "120",
+  "addr:street": "West Madison Street",
+  "building": "office",
+  "building:levels": "14",
+  "chicago:building_id": "356146"
+ },
+ "parts": [],
+ "city": {
+  "address": "120-120 W MADISON ST",
+  "name": "INTERCOUNTY TITLE BUILDING",
+  "stories": 14.0,
+  "yearBuilt": 1906.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 53.0
+ }
+}

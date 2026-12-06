@@ -1,0 +1,75 @@
+{
+ "building": "gap_447",
+ "name": "Woman's Athletic Club",
+ "osmRef": "way/210679316",
+ "layout": {
+  "xz": [
+   -64.4,
+   -388.9
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -11.5,
+    -16.5
+   ],
+   [
+    -11.0,
+    16.5
+   ],
+   [
+    12.0,
+    16.0
+   ],
+   [
+    11.0,
+    -17.0
+   ]
+  ],
+  "areaM2": 751
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Woman's Athletic Club",
+  "addr:housenumber": "116",
+  "addr:street": "East Ontario Street",
+  "building": "commercial",
+  "building:levels": "9",
+  "wikidata": "Q8030618",
+  "wikipedia": "en:Woman's Athletic Club",
+  "chicago:building_id": "880975"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q8030618",
+  "label": "Woman's Athletic Club",
+  "description": null,
+  "images": [
+   "20070701 Woman's Athletic Club.JPG"
+  ],
+  "commonsCategory": "Woman's Athletic Club (Chicago)",
+  "enwiki": "Woman's Athletic Club"
+ },
+ "wikipedia": {
+  "title": "Woman's Athletic Club",
+  "lead": "locations of Cartier and Van Cleef & Arpels at the street level.]]\nWoman's Athletic Club is a historic building located along the Magnificent Mile in the Near North Side community area of Chicago, Illinois. Founded in 1898, it is the home of the first athletic club for women in the United States. It was named a Chicago Landmark on October 2, 1991."
+ },
+ "city": {
+  "address": "116-116 E ONTARIO ST",
+  "name": "",
+  "stories": 9.0,
+  "yearBuilt": 1931.0
+ },
+ "photos": [
+  {
+   "file": "20070701 Woman's Athletic Club.JPG",
+   "cache": "photos/gap_447_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20070701_Woman%27s_Athletic_Club.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 34.0
+ }
+}

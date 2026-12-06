@@ -1,0 +1,85 @@
+{
+ "building": "gap_23",
+ "name": "The Oaks",
+ "osmRef": "way/148261331",
+ "layout": {
+  "xz": [
+   -154.2,
+   93.9
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -26.0,
+    -33.0
+   ],
+   [
+    -26.0,
+    -25.0
+   ],
+   [
+    -23.0,
+    -25.0
+   ],
+   [
+    -23.0,
+    -9.0
+   ],
+   [
+    -29.5,
+    -9.0
+   ],
+   [
+    -29.0,
+    33.5
+   ],
+   [
+    -9.5,
+    33.5
+   ],
+   [
+    -10.0,
+    -9.0
+   ],
+   [
+    -16.5,
+    -9.0
+   ],
+   [
+    -16.5,
+    -14.5
+   ],
+   [
+    29.0,
+    -15.5
+   ],
+   [
+    28.5,
+    -34.0
+   ]
+  ],
+  "areaM2": 1851
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Oaks",
+  "addr:housenumber": "820",
+  "addr:street": "South Park Terrace",
+  "building": "apartments",
+  "building:levels": "8",
+  "chicago:building_id": "367029"
+ },
+ "parts": [],
+ "city": {
+  "address": "820-820 S PARK TER",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 1949.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

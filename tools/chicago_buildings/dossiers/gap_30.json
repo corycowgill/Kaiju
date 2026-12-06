@@ -1,0 +1,54 @@
+{
+ "building": "gap_30",
+ "name": "Best Western Grant Park Hotel",
+ "osmRef": "way/147217807",
+ "layout": {
+  "xz": [
+   -65.3,
+   152.5
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "city:stories",
+  "footprint": [
+   [
+    -25.5,
+    -11.0
+   ],
+   [
+    -26.0,
+    13.0
+   ],
+   [
+    26.0,
+    11.5
+   ],
+   [
+    26.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 1242
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Best Western Grant Park Hotel",
+  "addr:housenumber": "1100",
+  "addr:street": "South Michigan Avenue",
+  "building": "hotel",
+  "chicago:building_id": "814994",
+  "website": "https://www.bestwestern.com/en_US/book/hotels-in-chicago/best-western-grant-park-hotel/propertyCode.14120.html",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "1100-1100 S MICHIGAN AVE",
+  "name": "BEST WESTERN",
+  "stories": 9.0,
+  "yearBuilt": 1961.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 34.0
+ }
+}

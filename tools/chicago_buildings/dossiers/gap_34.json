@@ -1,0 +1,67 @@
+{
+ "building": "gap_34",
+ "name": "I Am Temple",
+ "osmRef": "way/147096409",
+ "layout": {
+  "xz": [
+   -209.1,
+   -165.3
+  ],
+  "heightM": 57.0,
+  "levels": 15,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    6.5,
+    16.0
+   ],
+   [
+    6.5,
+    -16.5
+   ],
+   [
+    -6.5,
+    -16.5
+   ],
+   [
+    -6.5,
+    16.0
+   ]
+  ],
+  "areaM2": 422
+ },
+ "podiums": [],
+ "osm": {
+  "name": "I Am Temple",
+  "addr:housenumber": "176",
+  "addr:street": "West Washington Street",
+  "building": "temple",
+  "building:levels": "15",
+  "wikidata": "Q3312310",
+  "wikipedia": "en:\"I AM\" Activity",
+  "chicago:building_id": "814498",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3312310",
+  "label": "\"I AM\" Activity",
+  "description": "Ascended Master Teachings religious movement",
+  "year": "1931",
+  "enwiki": "\"I AM\" Activity"
+ },
+ "wikipedia": {
+  "title": "\"I AM\" Activity",
+  "lead": "The I AM Activity, also referred to as the I AM Temple, is a neo-Theosophical religious movement founded in the early 1930s by Guy Ballard (1878&ndash;1939) and his wife Edna Anne Wheeler Ballard (1886–1971) in Chicago, Illinois, based on the purported teachings of \"ascended masters.\" It is an offshoot of theosophy and a major precursor of several New Age religions including the Church Universal and Triumphant.\n\nThe movement had up to a million followers in 1938 and is still active today on a smaller scale. Upon Ballard's death, several members founded their own splinter groups, adding their own beliefs and teachings to those of the original movement.\n\nThe parent organization of the movement is the Saint Germain Foundation, which maintains its worldwide headquarters in Schaumburg, Illinois. In 2007, the Foundation's website said the movement was represented internationally by 300 groups, operating under names such as \"'I AM' Sanctuary\" and \"'I AM' Temple.\" As of 2025, the website describes \"hundreds\" of Sanctuaries and Temples, in major cities throughout the United States, Canada, Western Europe, and Australia; additional groups are located in Latin America, India, and Africa. The organization has stated that its purpose is \"spiritual, educational and practical\", and that no admission fee is charged for their activities.\n\nThe term \"I AM\" is a reference to the ancient Sanskrit mantra So Ham and the divine biblical name \"I Am that I Am\"."
+ },
+ "city": {
+  "address": "176-176 W WASHINGTON ST",
+  "name": "I AM TEMPLE",
+  "stories": 15.0,
+  "yearBuilt": 1916.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 57.0
+ }
+}

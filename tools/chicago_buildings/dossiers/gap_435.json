@@ -1,0 +1,61 @@
+{
+ "building": "gap_435",
+ "name": "Urban Innovations",
+ "osmRef": "way/210680542",
+ "layout": {
+  "xz": [
+   -263.6,
+   -409.6
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -26.0,
+    15.5
+   ],
+   [
+    3.5,
+    14.5
+   ],
+   [
+    3.0,
+    9.0
+   ],
+   [
+    26.0,
+    8.5
+   ],
+   [
+    25.5,
+    -15.5
+   ],
+   [
+    -26.5,
+    -14.5
+   ]
+  ],
+  "areaM2": 1420
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Urban Innovations",
+  "addr:housenumber": "321-325",
+  "addr:street": "West Huron Street",
+  "building": "yes",
+  "building:levels": "8",
+  "chicago:building_id": "341969"
+ },
+ "parts": [],
+ "city": {
+  "address": "321-325 W HURON ST",
+  "name": "URBAN INNOVATIONS",
+  "stories": 8.0,
+  "yearBuilt": 1930.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

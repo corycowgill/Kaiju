@@ -1,0 +1,54 @@
+{
+ "building": "gap_429",
+ "name": "Helene Curtis Building",
+ "osmRef": "way/149215047",
+ "layout": {
+  "xz": [
+   -214.75265986351295,
+   -269.34592901610006
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -10.8,
+    -24.75
+   ],
+   [
+    -10.35,
+    24.3
+   ],
+   [
+    11.25,
+    25.2
+   ],
+   [
+    10.35,
+    -23.85
+   ]
+  ],
+  "areaM2": 1048
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Helene Curtis Building",
+  "addr:housenumber": "325",
+  "addr:street": "North Wells Street",
+  "building": "office",
+  "building:levels": "10",
+  "building:material": "brick",
+  "chicago:building_id": "351485"
+ },
+ "parts": [],
+ "city": {
+  "address": "325-325 N WELLS ST",
+  "name": "HELENE CURTIS",
+  "stories": 10.0,
+  "yearBuilt": 1983.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 38.0
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "building": "b609_p1",
+ "name": "Loftrium",
+ "osmRef": "way/150184526",
+ "layout": {
+  "xz": [
+   -78.2,
+   103.1
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -23.5,
+    -13.5
+   ],
+   [
+    -23.0,
+    14.5
+   ],
+   [
+    23.0,
+    13.5
+   ],
+   [
+    22.5,
+    -14.5
+   ]
+  ],
+  "areaM2": 1288
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Loftrium",
+  "addr:housenumber": "819",
+  "addr:street": "South Wabash Avenue",
+  "building": "office",
+  "building:levels": "8",
+  "chicago:building_id": "367341"
+ },
+ "parts": [],
+ "city": {
+  "address": "815-819 S WABASH AVE",
+  "name": "EAST-WEST UNIVERSITY",
+  "stories": 8.0,
+  "yearBuilt": 1912.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

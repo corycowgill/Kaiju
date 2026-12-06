@@ -1,0 +1,54 @@
+{
+ "building": "b523_p3",
+ "name": "20 North Michigan",
+ "osmRef": "way/126982634",
+ "layout": {
+  "xz": [
+   -70.3,
+   -147.1
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    25.0,
+    -21.5
+   ],
+   [
+    -25.0,
+    -21.0
+   ],
+   [
+    -24.5,
+    21.0
+   ],
+   [
+    25.0,
+    20.5
+   ]
+  ],
+  "areaM2": 2090
+ },
+ "podiums": [],
+ "osm": {
+  "name": "20 North Michigan",
+  "addr:housenumber": "20",
+  "addr:street": "North Michigan Avenue",
+  "building": "office",
+  "building:levels": "8",
+  "building:colour": "brown",
+  "chicago:building_id": "814542"
+ },
+ "parts": [],
+ "city": {
+  "address": "12-24 N MICHIGAN AVE",
+  "name": "ILLINOIS STATE MEDICAL S.",
+  "stories": 8.0,
+  "yearBuilt": 1893.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

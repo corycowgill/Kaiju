@@ -1,0 +1,51 @@
+{
+ "building": "gap_783",
+ "name": "",
+ "osmRef": "way/210679596",
+ "layout": {
+  "xz": [
+   -43.7,
+   -371.4
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "heuristic:block-median(84 m) clamped 4-12 storeys",
+  "footprint": [
+   [
+    -11.0,
+    15.0
+   ],
+   [
+    11.5,
+    14.5
+   ],
+   [
+    10.5,
+    -15.0
+   ],
+   [
+    -11.5,
+    -14.5
+   ]
+  ],
+  "areaM2": 657
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "148-154",
+  "addr:street": "West Ohio Street",
+  "building": "yes",
+  "chicago:building_id": "865991"
+ },
+ "parts": [],
+ "city": {
+  "address": "148-154 W OHIO ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

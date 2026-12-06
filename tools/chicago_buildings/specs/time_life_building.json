@@ -1,0 +1,52 @@
+{
+ "id": "time_life_building",
+ "building": "b173",
+ "name": "Time-Life Building",
+ "address": "541 North Fairbanks Court",
+ "replaces": [
+  "b173"
+ ],
+ "heightM": 123.14,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#2e2622",
+  "glass": "#a8823f",
+  "mullion": 0.2,
+  "floorM": 4.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -24.0,
+     33.5
+    ],
+    [
+     25.5,
+     32.0
+    ],
+    [
+     24.0,
+     -33.0
+    ],
+    [
+     -25.5,
+     -32.5
+    ]
+   ],
+   "min": 0,
+   "top": 123.14
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/173328304",
+  "Wikidata Q3528911",
+  "Wikipedia: 541 North Fairbanks Court",
+  "Photo: https://commons.wikimedia.org/wiki/File:541-North-Fairbanks-Court-Chicago-September-2014.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:KM_6167_sears_tower_august_2007_D.jpg"
+ ],
+ "review": "Photo: near-black weathering-steel frame with gold-bronze glass; 30 storeys, 123 m."
+}

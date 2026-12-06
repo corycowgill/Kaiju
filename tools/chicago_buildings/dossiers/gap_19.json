@@ -1,0 +1,52 @@
+{
+ "building": "gap_19",
+ "name": "Intertec Publishing",
+ "osmRef": "way/124865484",
+ "layout": {
+  "xz": [
+   -261.9,
+   -151.5
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -11.5,
+    -28.0
+   ],
+   [
+    -10.5,
+    27.5
+   ],
+   [
+    11.0,
+    27.5
+   ],
+   [
+    10.5,
+    -28.0
+   ]
+  ],
+  "areaM2": 1207
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "29",
+  "addr:street": "North Wacker Drive",
+  "building": "office",
+  "building:levels": "10",
+  "chicago:building_id": "814529"
+ },
+ "parts": [],
+ "city": {
+  "address": "29-29 N WACKER DR",
+  "name": "INTERTEC PUBLISHING",
+  "stories": 10.0,
+  "yearBuilt": 1962.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 38.0
+ }
+}

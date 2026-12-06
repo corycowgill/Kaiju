@@ -1,0 +1,50 @@
+{
+ "building": "b560_p2",
+ "name": "",
+ "osmRef": "way/1176482826",
+ "layout": {
+  "xz": [
+   -128.7,
+   -198
+  ],
+  "heightM": 41.0,
+  "levels": 11,
+  "heightSource": "merged-lot height",
+  "footprint": [
+   [
+    -8.0,
+    -16.5
+   ],
+   [
+    -7.5,
+    16.0
+   ],
+   [
+    5.5,
+    16.0
+   ],
+   [
+    4.0,
+    -2.5
+   ],
+   [
+    7.5,
+    -2.5
+   ],
+   [
+    7.5,
+    -16.5
+   ]
+  ],
+  "areaM2": 445
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 41.0
+ }
+}

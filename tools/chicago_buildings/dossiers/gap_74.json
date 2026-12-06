@@ -1,0 +1,53 @@
+{
+ "building": "gap_74",
+ "name": "Rowe Building",
+ "osmRef": "way/148261329",
+ "layout": {
+  "xz": [
+   -143.6,
+   66.1
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -9.5,
+    -9.0
+   ],
+   [
+    -9.0,
+    8.5
+   ],
+   [
+    9.5,
+    8.5
+   ],
+   [
+    9.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 324
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Rowe Building",
+  "addr:housenumber": "714",
+  "addr:street": "South Dearborn Street",
+  "building": "apartments",
+  "building:levels": "9",
+  "chicago:building_id": "365859"
+ },
+ "parts": [],
+ "city": {
+  "address": "714-714 S DEARBORN ST",
+  "name": "",
+  "stories": 9.0,
+  "yearBuilt": 1949.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 34.0
+ }
+}

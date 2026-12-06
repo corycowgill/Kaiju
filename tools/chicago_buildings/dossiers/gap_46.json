@@ -1,0 +1,53 @@
+{
+ "building": "gap_46",
+ "name": "Regal Apartments",
+ "osmRef": "way/148788180",
+ "layout": {
+  "xz": [
+   -208.4,
+   53.4
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -15.5,
+    -17.0
+   ],
+   [
+    -15.0,
+    17.5
+   ],
+   [
+    16.0,
+    17.0
+   ],
+   [
+    15.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 1061
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Regal Apartments",
+  "addr:housenumber": "651",
+  "addr:street": "South Wells Street",
+  "building": "apartments",
+  "building:levels": "8",
+  "chicago:building_id": "365333"
+ },
+ "parts": [],
+ "city": {
+  "address": "651-651 S WELLS ST",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 1986.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

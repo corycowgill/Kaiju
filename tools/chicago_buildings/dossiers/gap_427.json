@@ -1,0 +1,72 @@
+{
+ "building": "gap_427",
+ "name": "Gsp",
+ "osmRef": "way/210679153",
+ "layout": {
+  "xz": [
+   -260.9,
+   -366.9
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    31.0,
+    -15.5
+   ],
+   [
+    -36.5,
+    -14.5
+   ],
+   [
+    -36.0,
+    15.5
+   ],
+   [
+    31.5,
+    15.0
+   ],
+   [
+    31.5,
+    11.5
+   ],
+   [
+    36.5,
+    11.5
+   ],
+   [
+    36.0,
+    -3.0
+   ],
+   [
+    35.0,
+    -5.5
+   ],
+   [
+    31.0,
+    -5.5
+   ]
+  ],
+  "areaM2": 2124
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "320",
+  "addr:street": "West Ohio Street",
+  "building": "yes",
+  "building:levels": "8",
+  "chicago:building_id": "345609"
+ },
+ "parts": [],
+ "city": {
+  "address": "320-320 W OHIO ST",
+  "name": "GSP",
+  "stories": 8.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "building": "gap_37",
+ "name": "Folio Square",
+ "osmRef": "way/148803816",
+ "layout": {
+  "xz": [
+   -176,
+   80.1
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -15.0,
+    -14.5
+   ],
+   [
+    -14.5,
+    15.0
+   ],
+   [
+    15.0,
+    14.5
+   ],
+   [
+    14.5,
+    -14.5
+   ]
+  ],
+  "areaM2": 863
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Folio Square",
+  "addr:housenumber": "124",
+  "addr:street": "West Polk Street",
+  "building": "apartments",
+  "building:levels": "10",
+  "chicago:building_id": "366527"
+ },
+ "parts": [],
+ "city": {
+  "address": "124-124 W POLK ST",
+  "name": "",
+  "stories": 10.0,
+  "yearBuilt": 1989.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 38.0
+ }
+}

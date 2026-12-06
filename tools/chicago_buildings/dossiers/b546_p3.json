@@ -1,0 +1,54 @@
+{
+ "building": "b546_p3",
+ "name": "Ivy Hotel",
+ "osmRef": "way/210680698",
+ "layout": {
+  "xz": [
+   -10.7,
+   -378.5
+  ],
+  "heightM": 53.0,
+  "levels": 14,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    8.5,
+    18.0
+   ],
+   [
+    7.5,
+    -18.5
+   ],
+   [
+    -8.5,
+    -18.0
+   ],
+   [
+    -7.0,
+    18.5
+   ]
+  ],
+  "areaM2": 576
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Ivy Hotel",
+  "addr:housenumber": "233",
+  "addr:street": "East Ontario Street",
+  "building": "hotel",
+  "building:levels": "14",
+  "chicago:building_id": "880212",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "233-233 E ONTARIO ST",
+  "name": "233 EAST ONTARIO",
+  "stories": 14.0,
+  "yearBuilt": 1971.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 53.0
+ }
+}

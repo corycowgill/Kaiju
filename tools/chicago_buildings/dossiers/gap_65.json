@@ -1,0 +1,48 @@
+{
+ "building": "gap_65",
+ "name": "Sonder Plymouth",
+ "osmRef": "way/73651473",
+ "layout": {
+  "xz": [
+   -136.5,
+   -7.5
+  ],
+  "heightM": 42.0,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    10.0,
+    7.0
+   ],
+   [
+    10.0,
+    -7.5
+   ],
+   [
+    -10.5,
+    -7.0
+   ],
+   [
+    -10.5,
+    7.5
+   ]
+  ],
+  "areaM2": 297
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Sonder Plymouth",
+  "addr:housenumber": "417",
+  "addr:street": "South Dearborn Street",
+  "building": "hotel",
+  "building:use": "office",
+  "building:levels": "11",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 42.0
+ }
+}

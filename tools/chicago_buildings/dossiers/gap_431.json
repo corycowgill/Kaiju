@@ -1,0 +1,55 @@
+{
+ "building": "gap_431",
+ "name": "Hotel Felix",
+ "osmRef": "way/210680547",
+ "layout": {
+  "xz": [
+   -179,
+   -412
+  ],
+  "heightM": 49.5,
+  "levels": 13,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    17.0,
+    11.0
+   ],
+   [
+    16.5,
+    -11.0
+   ],
+   [
+    -17.0,
+    -10.5
+   ],
+   [
+    -17.0,
+    9.5
+   ]
+  ],
+  "areaM2": 709
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Felix",
+  "old_name": "Wacker Apartments Hotel",
+  "addr:housenumber": "111",
+  "addr:street": "West Huron Street",
+  "building": "hotel",
+  "building:levels": "13",
+  "chicago:building_id": "341769",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "111-111 W HURON ST",
+  "name": "WACKER APARTMENTS HOTEL",
+  "stories": 13.0,
+  "yearBuilt": 1926.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 49.5
+ }
+}

@@ -4,7 +4,8 @@
  "name": "Lewis Center",
  "address": "25 East Jackson Boulevard",
  "replaces": [
-  "b472"
+  "b472",
+  "b516_p0"
  ],
  "heightM": 61.0,
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",

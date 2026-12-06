@@ -1,0 +1,53 @@
+{
+ "building": "gap_450",
+ "name": "Law Bulletin Building",
+ "osmRef": "way/153966978",
+ "layout": {
+  "xz": [
+   -115.3,
+   -306
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    14.5,
+    -15.0
+   ],
+   [
+    -15.5,
+    -14.5
+   ],
+   [
+    -15.0,
+    15.5
+   ],
+   [
+    15.5,
+    15.0
+   ]
+  ],
+  "areaM2": 908
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Law Bulletin Building",
+  "addr:housenumber": "415",
+  "addr:street": "North State Street",
+  "building": "office",
+  "building:levels": "8",
+  "chicago:building_id": "814123"
+ },
+ "parts": [],
+ "city": {
+  "address": "415-415 N STATE ST",
+  "name": "LAW BULLETIN BUILDING AT 415",
+  "stories": 8.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

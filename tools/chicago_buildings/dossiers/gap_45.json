@@ -1,0 +1,45 @@
+{
+ "building": "gap_45",
+ "name": "Ten North Dearborn",
+ "osmRef": "way/941930055",
+ "layout": {
+  "xz": [
+   -148.7,
+   -142.2
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "city:stories",
+  "footprint": [
+   [
+    -12.5,
+    -14.0
+   ],
+   [
+    -12.0,
+    14.5
+   ],
+   [
+    12.5,
+    14.0
+   ],
+   [
+    12.5,
+    -14.5
+   ]
+  ],
+  "areaM2": 706
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Ten North Dearborn",
+  "addr:housenumber": "10",
+  "addr:street": "North Dearborn Street",
+  "building": "office"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 38.0
+ }
+}

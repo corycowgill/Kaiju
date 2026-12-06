@@ -1,0 +1,55 @@
+{
+ "building": "gap_428",
+ "name": "",
+ "osmRef": "way/210680184",
+ "layout": {
+  "xz": [
+   -65.7,
+   -407.5
+  ],
+  "heightM": 42.0,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -6.0,
+    -8.0
+   ],
+   [
+    -5.5,
+    21.0
+   ],
+   [
+    16.5,
+    20.5
+   ],
+   [
+    16.0,
+    -21.5
+   ],
+   [
+    -16.5,
+    -21.0
+   ],
+   [
+    -16.0,
+    -8.0
+   ]
+  ],
+  "areaM2": 1063
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "664",
+  "addr:street": "North Michigan Avenue",
+  "building": "retail",
+  "building:levels": "11",
+  "chicago:building_id": "341493"
+ },
+ "parts": [],
+ "city": null,
+ "photos": [],
+ "heights": {
+  "layout": 42.0
+ }
+}

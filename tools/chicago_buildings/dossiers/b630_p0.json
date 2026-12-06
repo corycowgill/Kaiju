@@ -1,0 +1,46 @@
+{
+ "building": "b630_p0",
+ "name": "Bowne Building",
+ "osmRef": "way/212058628",
+ "layout": {
+  "xz": [
+   -263.1,
+   -356.3
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    21.0,
+    -16.0
+   ],
+   [
+    -21.5,
+    -15.0
+   ],
+   [
+    -21.0,
+    15.5
+   ],
+   [
+    22.0,
+    14.5
+   ]
+  ],
+  "areaM2": 1305
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bowne Building",
+  "addr:housenumber": "325",
+  "addr:street": "West Ohio Street",
+  "building": "apartments",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "building": "gap_52",
+ "name": "Vogue Building",
+ "osmRef": "way/74269405",
+ "layout": {
+  "xz": [
+   -220.1,
+   -11.1
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    15.0,
+    8.5
+   ],
+   [
+    14.5,
+    -9.5
+   ],
+   [
+    -15.5,
+    -9.0
+   ],
+   [
+    -15.0,
+    9.0
+   ]
+  ],
+  "areaM2": 540
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Vogue Building",
+  "addr:housenumber": "412",
+  "addr:street": "South Wells Street",
+  "building": "yes",
+  "building:use": "office",
+  "building:levels": "10",
+  "chicago:building_id": "814852"
+ },
+ "parts": [],
+ "city": {
+  "address": "412-412 S WELLS ST",
+  "name": "",
+  "stories": 10.0,
+  "yearBuilt": 1908.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 38.0
+ }
+}

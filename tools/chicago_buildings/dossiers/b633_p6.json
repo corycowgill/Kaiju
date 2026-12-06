@@ -1,0 +1,54 @@
+{
+ "building": "b633_p6",
+ "name": "Three Sixty West",
+ "osmRef": "way/210679924",
+ "layout": {
+  "xz": [
+   -288.3,
+   -402
+  ],
+  "heightM": 42.0,
+  "levels": 11,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    23.5,
+    14.5
+   ],
+   [
+    23.0,
+    -15.0
+   ],
+   [
+    -23.0,
+    -14.5
+   ],
+   [
+    -23.0,
+    15.0
+   ]
+  ],
+  "areaM2": 1364
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Three Sixty West",
+  "addr:housenumber": "360",
+  "addr:street": "West Erie Street",
+  "building": "apartments",
+  "building:levels": "11",
+  "start_date": "2019",
+  "chicago:building_id": "342594"
+ },
+ "parts": [],
+ "city": {
+  "address": "360-364 W ERIE ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 42.0
+ }
+}

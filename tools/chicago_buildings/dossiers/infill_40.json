@@ -1,0 +1,40 @@
+{
+ "building": "infill_40",
+ "name": "",
+ "osmRef": "",
+ "layout": {
+  "xz": [
+   -190.90743408888827,
+   37.49909366088031
+  ],
+  "heightM": 38.0,
+  "levels": null,
+  "heightSource": "infill",
+  "footprint": [
+   [
+    -24.96,
+    10.5
+   ],
+   [
+    25.04,
+    9.5
+   ],
+   [
+    25.04,
+    -10.5
+   ],
+   [
+    -25.46,
+    -9.5
+   ]
+  ],
+  "areaM2": 1005
+ },
+ "podiums": [],
+ "osm": {},
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 38.0
+ }
+}

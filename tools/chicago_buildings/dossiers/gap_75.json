@@ -1,0 +1,82 @@
+{
+ "building": "gap_75",
+ "name": "Delaware Building",
+ "osmRef": "way/124873941",
+ "layout": {
+  "xz": [
+   -140.6,
+   -192.3
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -9.5,
+    -11.0
+   ],
+   [
+    -9.0,
+    9.5
+   ],
+   [
+    9.5,
+    11.0
+   ],
+   [
+    9.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 393
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Delaware Building",
+  "addr:housenumber": "36",
+  "addr:street": "West Randolph Street",
+  "building": "office",
+  "building:levels": "8",
+  "wikidata": "Q3021484",
+  "chicago:building_id": "814436"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3021484",
+  "label": "Delaware Building",
+  "description": "building in Illinois, United States",
+  "year": "1874",
+  "style": [
+   "Italianate architecture"
+  ],
+  "images": [
+   "Delaware Building Chicago 2.JPG"
+  ],
+  "commonsCategory": "Delaware Building",
+  "enwiki": "Delaware Building"
+ },
+ "wikipedia": {
+  "title": "Delaware Building",
+  "infoboxImage": "Delaware Building Chicago 2.JPG",
+  "infobox": {
+   "architect": "Wheelock & Thomasç"
+  },
+  "lead": "The Delaware Building is a building in the Chicago Loop built in the massive rebuilding effort after the 1871 Great Chicago Fire. It is significant for being one of the few buildings to maintain its 1870s character, as an Italianate structure, in an area dominated by more modern structures. The building is also notable for its early use of a precast concrete façade. The building was designated a Chicago Landmark on November 23, 1983, and listed on the National Register of Historic Places on July 18, 1974.\n\nAs built, the building had five floors with a basement. The first two stories were primarily metal and glass to provide storefront windows for displays. In 1889, two additional floors were added, and three bays were removed from the Randolph Avenue façade."
+ },
+ "city": {
+  "address": "34-40 W RANDOLPH ST",
+  "name": "DELAWARE BUILDING",
+  "stories": 8.0,
+  "yearBuilt": 1949.0
+ },
+ "photos": [
+  {
+   "file": "Delaware Building Chicago 2.JPG",
+   "cache": "photos/gap_75_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Delaware_Building_Chicago_2.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 30.5
+ }
+}

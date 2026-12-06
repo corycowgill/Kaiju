@@ -1,0 +1,53 @@
+{
+ "building": "b516_p0",
+ "name": "O'Malley Place",
+ "osmRef": "way/145203362",
+ "layout": {
+  "xz": [
+   -100.2,
+   -45.1
+  ],
+  "heightM": 57.0,
+  "levels": 15,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    9.0,
+    -12.5
+   ],
+   [
+    -9.5,
+    -12.0
+   ],
+   [
+    -7.0,
+    12.0
+   ],
+   [
+    9.5,
+    12.0
+   ]
+  ],
+  "areaM2": 425
+ },
+ "podiums": [],
+ "osm": {
+  "name": "O'Malley Place",
+  "addr:housenumber": "23",
+  "addr:street": "East Jackson Boulevard",
+  "building": "university",
+  "building:levels": "15",
+  "chicago:building_id": "874143"
+ },
+ "parts": [],
+ "city": {
+  "address": "23-23 E JACKSON BLVD",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 57.0
+ }
+}

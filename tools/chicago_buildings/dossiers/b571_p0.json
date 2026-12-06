@@ -1,0 +1,83 @@
+{
+ "building": "b571_p0",
+ "name": "",
+ "osmRef": "way/147489625",
+ "layout": {
+  "xz": [
+   -108.2,
+   -87.4
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -22.5,
+    4.5
+   ],
+   [
+    22.5,
+    3.5
+   ],
+   [
+    22.5,
+    -5.0
+   ],
+   [
+    -23.0,
+    -4.0
+   ]
+  ],
+  "areaM2": 385
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "127",
+  "addr:street": "South State Street",
+  "building": "commercial",
+  "building:levels": "8",
+  "building:material": "cement_block",
+  "chicago:building_id": "814684"
+ },
+ "parts": [
+  {
+   "osm": "way/1179811462",
+   "poly": [
+    [
+     -8.96,
+     -4.25
+    ],
+    [
+     15.28,
+     -4.72
+    ],
+    [
+     15.21,
+     -8.72
+    ],
+    [
+     -9.04,
+     -8.27
+    ]
+   ],
+   "top": 25.2,
+   "min": 0.0,
+   "areaM2": 97,
+   "colour": "#a95151",
+   "material": "brick"
+  }
+ ],
+ "partsCoverage": 0.25,
+ "partsTopM": 25.2,
+ "city": {
+  "address": "127-127 S STATE ST",
+  "name": "BEEF 'N' BRANDY",
+  "stories": 2.0,
+  "yearBuilt": 1919.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5,
+  "parts": 25.2
+ }
+}

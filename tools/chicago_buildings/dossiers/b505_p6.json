@@ -1,0 +1,52 @@
+{
+ "building": "b505_p6",
+ "name": "",
+ "osmRef": "way/148043657",
+ "layout": {
+  "xz": [
+   -97.1,
+   -58
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -25.5,
+    9.0
+   ],
+   [
+    26.0,
+    8.0
+   ],
+   [
+    25.5,
+    -8.5
+   ],
+   [
+    -26.0,
+    -7.0
+   ]
+  ],
+  "areaM2": 838
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "228",
+  "addr:street": "South Wabash Avenue",
+  "building": "office",
+  "building:levels": "10",
+  "chicago:building_id": "874142"
+ },
+ "parts": [],
+ "city": {
+  "address": "224-224 S WABASH AVE",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 38.0
+ }
+}

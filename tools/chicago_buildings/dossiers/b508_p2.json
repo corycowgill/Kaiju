@@ -1,0 +1,55 @@
+{
+ "building": "b508_p2",
+ "name": "Columbia College 618 South Michigan Building",
+ "osmRef": "way/147077309",
+ "layout": {
+  "xz": [
+   -67.1,
+   48.7
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -26.5,
+    -11.5
+   ],
+   [
+    -26.0,
+    13.0
+   ],
+   [
+    26.0,
+    11.5
+   ],
+   [
+    26.0,
+    -13.5
+   ]
+  ],
+  "areaM2": 1294
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Columbia College 618 South Michigan Building",
+  "addr:housenumber": "618",
+  "addr:street": "South Michigan Avenue",
+  "building": "college",
+  "building:levels": "10",
+  "building:colour": "grey",
+  "building:material": "glass",
+  "chicago:building_id": "815091"
+ },
+ "parts": [],
+ "city": {
+  "address": "618-622 S MICHIGAN AVE",
+  "name": "SPERTUS INSTITUTE OF JEWISH STUDIES / SPERTUS COLLEGE",
+  "stories": 10.0,
+  "yearBuilt": 1949.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 38.0
+ }
+}

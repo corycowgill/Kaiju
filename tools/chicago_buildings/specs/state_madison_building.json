@@ -4,7 +4,8 @@
  "name": "State-Madison Building",
  "address": "1 North Dearborn Street",
  "replaces": [
-  "b271"
+  "b271",
+  "infill_18"
  ],
  "heightM": 64.5,
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",

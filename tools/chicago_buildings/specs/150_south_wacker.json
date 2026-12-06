@@ -4,7 +4,8 @@
  "name": "150 South Wacker",
  "address": "150 South Wacker Drive",
  "replaces": [
-  "b237"
+  "b237",
+  "infill_25"
  ],
  "heightM": 126.0,
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",

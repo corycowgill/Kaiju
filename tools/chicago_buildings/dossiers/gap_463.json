@@ -1,0 +1,52 @@
+{
+ "building": "gap_463",
+ "name": "Sony & Nikeown",
+ "osmRef": "way/210678673",
+ "layout": {
+  "xz": [
+   -49.4,
+   -404.9
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -21.5,
+    -5.5
+   ],
+   [
+    -21.5,
+    6.5
+   ],
+   [
+    22.0,
+    5.5
+   ],
+   [
+    21.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 519
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "663",
+  "addr:street": "North Michigan Avenue",
+  "building": "commercial",
+  "building:levels": "9",
+  "chicago:building_id": "813798"
+ },
+ "parts": [],
+ "city": {
+  "address": "663-663 N MICHIGAN AVE",
+  "name": "SONY & NIKEOWN",
+  "stories": 9.0,
+  "yearBuilt": 1992.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 34.0
+ }
+}

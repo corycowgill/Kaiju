@@ -1,0 +1,64 @@
+{
+ "building": "b571_p2",
+ "name": "The Alfred",
+ "osmRef": "way/147489621",
+ "layout": {
+  "xz": [
+   -96.5,
+   -83.4
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -21.0,
+    -16.5
+   ],
+   [
+    -20.5,
+    -5.0
+   ],
+   [
+    -9.5,
+    -5.0
+   ],
+   [
+    -9.0,
+    17.5
+   ],
+   [
+    20.5,
+    17.0
+   ],
+   [
+    20.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 1149
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Alfred",
+  "addr:housenumber": "30",
+  "addr:street": "East Adams Street",
+  "building": "apartments",
+  "building:levels": "12",
+  "architect": "Alfred Alschuler",
+  "building:material": "brick",
+  "chicago:building_id": "814691",
+  "website": "https://www.flatslife.com/apartments/il/chicago/30-e-adams-st/index.aspx"
+ },
+ "parts": [],
+ "city": {
+  "address": "30-32 E ADAMS ST",
+  "name": "",
+  "stories": 12.0,
+  "yearBuilt": 1925.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

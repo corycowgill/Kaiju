@@ -1,0 +1,53 @@
+{
+ "building": "gap_33",
+ "name": "Peterson Building",
+ "osmRef": "way/149119626",
+ "layout": {
+  "xz": [
+   -126.8,
+   20.2
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -15.0,
+    -11.0
+   ],
+   [
+    -14.5,
+    11.0
+   ],
+   [
+    15.0,
+    11.0
+   ],
+   [
+    14.5,
+    -11.0
+   ]
+  ],
+  "areaM2": 649
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Peterson Building",
+  "addr:housenumber": "523",
+  "addr:street": "South Plymouth Court",
+  "building": "apartments",
+  "building:levels": "12",
+  "chicago:building_id": "814889"
+ },
+ "parts": [],
+ "city": {
+  "address": "523-529 S PLYMOUTH CT",
+  "name": "",
+  "stories": 12.0,
+  "yearBuilt": 1917.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "building": "gap_18",
+ "name": "309 W Washington",
+ "osmRef": "way/147013356",
+ "layout": {
+  "xz": [
+   -247.5,
+   -154.7
+  ],
+  "heightM": 49.5,
+  "levels": 13,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -15.0,
+    12.5
+   ],
+   [
+    15.0,
+    12.5
+   ],
+   [
+    15.0,
+    -12.0
+   ],
+   [
+    -15.0,
+    -12.0
+   ]
+  ],
+  "areaM2": 735
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "309",
+  "addr:street": "West Washington Street",
+  "building": "office",
+  "building:levels": "13",
+  "chicago:building_id": "814527"
+ },
+ "parts": [],
+ "city": {
+  "address": "309-309 W WASHINGTON ST",
+  "name": "309 W WASHINGTON",
+  "stories": 13.0,
+  "yearBuilt": 1901.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 49.5
+ }
+}

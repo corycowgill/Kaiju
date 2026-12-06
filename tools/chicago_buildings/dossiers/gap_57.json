@@ -1,0 +1,52 @@
+{
+ "building": "gap_57",
+ "name": "Morton Building",
+ "osmRef": "way/148517225",
+ "layout": {
+  "xz": [
+   -145,
+   22.6
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -10.5,
+    8.0
+   ],
+   [
+    10.5,
+    8.0
+   ],
+   [
+    9.5,
+    -8.0
+   ],
+   [
+    -10.5,
+    -7.5
+   ]
+  ],
+  "areaM2": 323
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "538",
+  "addr:street": "South Dearborn Street",
+  "building": "yes",
+  "building:levels": "12",
+  "chicago:building_id": "814892"
+ },
+ "parts": [],
+ "city": {
+  "address": "538-538 S DEARBORN ST",
+  "name": "MORTON BUILDING",
+  "stories": 12.0,
+  "yearBuilt": 1896.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

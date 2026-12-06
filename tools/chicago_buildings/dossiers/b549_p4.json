@@ -1,0 +1,56 @@
+{
+ "building": "b549_p4",
+ "name": "",
+ "osmRef": "way/73747822",
+ "layout": {
+  "xz": [
+   -127.9,
+   -29.8
+  ],
+  "heightM": 36.0,
+  "levels": 9,
+  "heightSource": "merged-lot height",
+  "footprint": [
+   [
+    -13.5,
+    10.5
+   ],
+   [
+    11.0,
+    10.0
+   ],
+   [
+    14.0,
+    6.5
+   ],
+   [
+    14.0,
+    -11.0
+   ],
+   [
+    -14.0,
+    -10.5
+   ]
+  ],
+  "areaM2": 577
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "331",
+  "addr:street": "South Plymouth Court",
+  "building": "parking",
+  "chicago:building_id": "814822",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "city": {
+  "address": "331-331 S PLYMOUTH CT",
+  "name": "",
+  "stories": 3.0,
+  "yearBuilt": 1933.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 36.0
+ }
+}

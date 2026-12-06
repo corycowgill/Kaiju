@@ -1,0 +1,53 @@
+{
+ "building": "gap_70",
+ "name": "Hunter Building",
+ "osmRef": "way/148803811",
+ "layout": {
+  "xz": [
+   -208.8,
+   17.8
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -14.5,
+    -8.0
+   ],
+   [
+    -14.5,
+    8.5
+   ],
+   [
+    14.5,
+    8.0
+   ],
+   [
+    14.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 474
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hunter Building",
+  "addr:housenumber": "527",
+  "addr:street": "South Wells Street",
+  "building": "yes",
+  "building:levels": "8",
+  "chicago:building_id": "363745"
+ },
+ "parts": [],
+ "city": {
+  "address": "527-527 S WELLS ST",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 1909.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

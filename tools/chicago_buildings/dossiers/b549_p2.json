@@ -1,0 +1,54 @@
+{
+ "building": "b549_p2",
+ "name": "Chicago Bar Assocication Building",
+ "osmRef": "way/73683576",
+ "layout": {
+  "xz": [
+   -127.9,
+   -35.8
+  ],
+  "heightM": 61.0,
+  "levels": 16,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -14.0,
+    -10.0
+   ],
+   [
+    -14.0,
+    10.5
+   ],
+   [
+    14.5,
+    10.5
+   ],
+   [
+    14.0,
+    -10.5
+   ]
+  ],
+  "areaM2": 586
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chicago Bar Assocication Building",
+  "alt_name": "Building 683",
+  "addr:housenumber": "321",
+  "addr:street": "South Plymouth Court",
+  "building": "office",
+  "building:levels": "16",
+  "chicago:building_id": "814815"
+ },
+ "parts": [],
+ "city": {
+  "address": "321-321 S PLYMOUTH CT",
+  "name": "CHICAGO BAR ASSOCIATION",
+  "stories": 17.0,
+  "yearBuilt": 1990.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 61.0
+ }
+}

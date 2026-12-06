@@ -1,0 +1,54 @@
+{
+ "building": "gap_604",
+ "name": "Fogo de Chão",
+ "osmRef": "way/210679146",
+ "layout": {
+  "xz": [
+   -188.5,
+   -403.7
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(32 m) clamped 4-12 storeys",
+  "footprint": [
+   [
+    28.5,
+    14.0
+   ],
+   [
+    27.5,
+    -16.0
+   ],
+   [
+    -28.5,
+    -14.5
+   ],
+   [
+    -28.0,
+    15.5
+   ]
+  ],
+  "areaM2": 1689
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Fogo de Chão",
+  "addr:housenumber": "661",
+  "addr:street": "North LaSalle Drive",
+  "building": "retail",
+  "chicago:building_id": "342353",
+  "website": "https://fogodechao.com/location/chicago",
+  "amenity": "restaurant"
+ },
+ "parts": [],
+ "city": {
+  "address": "661-661 N LA SALLE DR",
+  "name": "FAGO DE CHAO",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

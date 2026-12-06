@@ -1,0 +1,59 @@
+{
+ "building": "b632_p3",
+ "name": "",
+ "osmRef": "way/210270504",
+ "layout": {
+  "xz": [
+   -358.7,
+   -244.5
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -22.5,
+    14.5
+   ],
+   [
+    4.5,
+    14.5
+   ],
+   [
+    4.5,
+    11.0
+   ],
+   [
+    23.0,
+    11.0
+   ],
+   [
+    23.0,
+    -11.0
+   ],
+   [
+    -4.0,
+    -11.0
+   ],
+   [
+    -22.5,
+    -14.0
+   ]
+  ],
+  "areaM2": 1123
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "560-570",
+  "addr:street": "West Fulton Street",
+  "building": "apartments",
+  "building:levels": "9",
+  "chicago:building_id": "814247"
+ },
+ "parts": [],
+ "city": null,
+ "photos": [],
+ "heights": {
+  "layout": 34.0
+ }
+}

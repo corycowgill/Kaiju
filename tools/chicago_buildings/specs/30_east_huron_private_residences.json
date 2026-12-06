@@ -4,7 +4,8 @@
  "name": "30 East Huron Private Residences",
  "address": "30 East Huron Street",
  "replaces": [
-  "b188"
+  "b188",
+  "b78"
  ],
  "heightM": 201.6,
  "massing": "osm building:part",

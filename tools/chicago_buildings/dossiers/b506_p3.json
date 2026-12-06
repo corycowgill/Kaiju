@@ -1,0 +1,54 @@
+{
+ "building": "b506_p3",
+ "name": "Van Buren Building",
+ "osmRef": "way/74268911",
+ "layout": {
+  "xz": [
+   -225,
+   -23.1
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -8.5,
+    -12.0
+   ],
+   [
+    -7.5,
+    12.0
+   ],
+   [
+    8.5,
+    11.5
+   ],
+   [
+    8.0,
+    -12.0
+   ]
+  ],
+  "areaM2": 386
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Van Buren Building",
+  "alt_name": "The Van Buren",
+  "addr:housenumber": "212",
+  "addr:street": "West Van Buren Street",
+  "building": "office",
+  "building:levels": "10",
+  "chicago:building_id": "880247"
+ },
+ "parts": [],
+ "city": {
+  "address": "212-214 W VAN BUREN ST",
+  "name": "",
+  "stories": 10.0,
+  "yearBuilt": 1892.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 38.0
+ }
+}

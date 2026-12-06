@@ -1,0 +1,53 @@
+{
+ "building": "b570_p0",
+ "name": "Swigart Building",
+ "osmRef": "way/148788177",
+ "layout": {
+  "xz": [
+   -208.1,
+   69.5
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -15.5,
+    -14.5
+   ],
+   [
+    -15.5,
+    14.5
+   ],
+   [
+    16.0,
+    14.0
+   ],
+   [
+    15.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 899
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Swigart Building",
+  "addr:housenumber": "717-723",
+  "addr:street": "South Wells Street",
+  "building": "office",
+  "building:levels": "10",
+  "chicago:building_id": "366002"
+ },
+ "parts": [],
+ "city": {
+  "address": "717-723 S WELLS ST",
+  "name": "",
+  "stories": 10.0,
+  "yearBuilt": 1923.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 38.0
+ }
+}

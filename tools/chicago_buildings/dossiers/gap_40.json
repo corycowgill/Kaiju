@@ -1,0 +1,55 @@
+{
+ "building": "gap_40",
+ "name": "Arlo Chicago",
+ "osmRef": "way/210671685",
+ "layout": {
+  "xz": [
+   -70,
+   -201.9
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -18.5,
+    -7.0
+   ],
+   [
+    -19.5,
+    7.0
+   ],
+   [
+    19.0,
+    7.0
+   ],
+   [
+    19.0,
+    -7.0
+   ]
+  ],
+  "areaM2": 532
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Arlo Chicago",
+  "addr:housenumber": "168",
+  "addr:street": "North Michigan Avenue",
+  "building": "yes",
+  "building:levels": "12",
+  "chicago:building_id": "814387",
+  "website": "https://arlohotels.com/chicago/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "168-168 N MICHIGAN AVE",
+  "name": "ATLANTIC BANK BUILDING",
+  "stories": 12.0,
+  "yearBuilt": 1916.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "building": "b549_p1",
+ "name": "Building 680",
+ "osmRef": "way/73744743",
+ "layout": {
+  "xz": [
+   -127.9,
+   -39.4
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -14.5,
+    -7.0
+   ],
+   [
+    -14.0,
+    8.0
+   ],
+   [
+    14.0,
+    7.5
+   ],
+   [
+    14.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 424
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Building 680",
+  "addr:housenumber": "315",
+  "addr:street": "South Plymouth Court",
+  "building": "university",
+  "building:levels": "9",
+  "chicago:building_id": "814811"
+ },
+ "parts": [],
+ "city": {
+  "address": "315-315 S PLYMOUTH CT",
+  "name": "JOHN MARSHALL LAW SCHOOL",
+  "stories": 9.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 34.0
+ }
+}

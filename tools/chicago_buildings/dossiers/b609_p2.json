@@ -1,0 +1,49 @@
+{
+ "building": "b609_p2",
+ "name": "Le Méridien Essex",
+ "osmRef": "way/150184506",
+ "layout": {
+  "xz": [
+   -66.4,
+   95.1
+  ],
+  "heightM": 53.0,
+  "levels": 14,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -23.0,
+    8.0
+   ],
+   [
+    23.5,
+    7.5
+   ],
+   [
+    23.5,
+    -8.5
+   ],
+   [
+    -23.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 732
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Le Méridien Essex",
+  "addr:housenumber": "800",
+  "addr:street": "South Michigan Avenue",
+  "building": "hotel",
+  "building:levels": "14",
+  "building:colour": "grey",
+  "building:material": "glass",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 53.0
+ }
+}

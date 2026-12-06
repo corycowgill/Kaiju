@@ -1,0 +1,84 @@
+{
+ "building": "b511_p13",
+ "name": "Hotel Roosevelt",
+ "osmRef": "way/226825349",
+ "layout": {
+  "xz": [
+   -90.6,
+   184.4
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    14.5,
+    -8.0
+   ],
+   [
+    -14.5,
+    -7.0
+   ],
+   [
+    -14.0,
+    8.0
+   ],
+   [
+    14.5,
+    7.5
+   ]
+  ],
+  "areaM2": 439
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Roosevelt",
+  "old_name": "Hotel Somerset",
+  "addr:housenumber": "1152",
+  "addr:street": "South Wabash Avenue",
+  "building": "residential",
+  "building:levels": "8",
+  "wikidata": "Q14688092",
+  "wikipedia": "en:Somerset Hotel",
+  "chicago:building_id": "815035",
+  "heritage": "yes"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q14688092",
+  "label": "Somerset Hotel",
+  "description": "hotel in Illinois, United States of America",
+  "style": [
+   "Romanesque Revival architecture"
+  ],
+  "images": [
+   "Hotel Somerset 1152-1154 South Wabash Avenue Roosevelt Road facade.jpg"
+  ],
+  "commonsCategory": "Somerset Hotel, Chicago",
+  "enwiki": "Somerset Hotel"
+ },
+ "wikipedia": {
+  "title": "Somerset Hotel",
+  "infoboxImage": "Hotel Somerset 1152-1154 South Wabash Avenue Roosevelt Road facade.jpg",
+  "infobox": {
+   "architect": "De Horvath, Jules"
+  },
+  "lead": "The Somerset Hotel is a historic hotel building located at 1152-1154 S. Wabash Ave. in downtown Chicago, Illinois. Built in 1892&ndash;93, the hotel was originally owned by physician Frank Stringfield. Architect Jules De Horvath designed the hotel in the Romanesque Revival style. De Horvath's design bore similarities to many other Chicago buildings, most notably the 1888 Virginia Hotel at Ohio and Rush Streets. The Somerset Hotel was a significant part of a hotel and commercial district which formed between the 12th Street station on the South Side Elevated Railroad and Central Station. The hotel changed its name to the Mayer Hotel in 1910; in the 1920s, it again changed its name to the Hotel Roosevelt, which it was called until the 1990s.\n\nThe hotel was added to the National Register of Historic Places on March 3, 2000."
+ },
+ "city": {
+  "address": "28-30 E ROOSEVELT RD",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [
+  {
+   "file": "Hotel Somerset 1152-1154 South Wabash Avenue Roosevelt Road facade.jpg",
+   "cache": "photos/b511_p13_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hotel_Somerset_1152-1154_South_Wabash_Avenue_Roosevelt_Road_facade.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 30.5
+ }
+}

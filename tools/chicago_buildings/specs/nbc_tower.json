@@ -4,7 +4,8 @@
  "name": "NBC Tower",
  "address": "454 North Columbus Drive",
  "replaces": [
-  "b112"
+  "b112",
+  "b62"
  ],
  "heightM": 151.5,
  "massing": "osm building:part; setbacks added by hand (steps)",

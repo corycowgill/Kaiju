@@ -1,0 +1,55 @@
+{
+ "building": "b508_p3",
+ "name": "Travelodge Chicago",
+ "osmRef": "way/25885878",
+ "layout": {
+  "xz": [
+   -78.8,
+   38.9
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -26.5,
+    -9.5
+   ],
+   [
+    -26.0,
+    10.5
+   ],
+   [
+    25.5,
+    9.5
+   ],
+   [
+    26.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 1053
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Travelodge Chicago",
+  "addr:housenumber": "65",
+  "addr:street": "East Harrison Street",
+  "building": "hotel",
+  "building:levels": "12",
+  "chicago:building_id": "814906",
+  "website": "https://www.wyndhamhotels.com/travelodge/chicago-illinois/travelodge-hotel-downtown-chicago/overview",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "65-65 E HARRISON ST",
+  "name": "TRAVEL LODGE",
+  "stories": 12.0,
+  "yearBuilt": 1930.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

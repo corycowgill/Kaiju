@@ -1,0 +1,77 @@
+{
+ "building": "b508_p1",
+ "name": "Spertus Institute of Jewish Studies",
+ "osmRef": "way/147077313",
+ "layout": {
+  "xz": [
+   -67.1,
+   43.7
+  ],
+  "heightM": 33.0,
+  "levels": 9,
+  "heightSource": "merged-lot height",
+  "footprint": [
+   [
+    -27.0,
+    -11.5
+   ],
+   [
+    -26.5,
+    13.5
+   ],
+   [
+    26.0,
+    11.5
+   ],
+   [
+    27.0,
+    -7.5
+   ],
+   [
+    25.0,
+    -13.0
+   ]
+  ],
+  "areaM2": 1316
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Spertus Institute of Jewish Studies",
+  "addr:housenumber": "610",
+  "addr:street": "South Michigan Avenue",
+  "building": "office",
+  "building:colour": "grey",
+  "building:material": "glass",
+  "wikidata": "Q2896792",
+  "wikipedia": "en:Spertus Institute for Jewish Learning and Leadership"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2896792",
+  "label": "Spertus Institute for Jewish Learning and Leadership",
+  "description": "building in Illinois, United States",
+  "year": "1924",
+  "images": [
+   "Spertus1.jpg"
+  ],
+  "commonsCategory": "Spertus Institute",
+  "enwiki": "Spertus Institute for Jewish Learning and Leadership"
+ },
+ "wikipedia": {
+  "title": "Spertus Institute for Jewish Learning and Leadership",
+  "lead": "Spertus Institute for Jewish Learning and Leadership (DBA for Spertus College) is an institution of higher Jewish education headquartered in Chicago, Illinois.\n\nIt offers learning opportunities that are \"rooted in Jewish wisdom and culture and open to all.\" At its core are graduate degree and certificate programs in which students engage with Jewish ideas in the service of personal growth, community leadership, and professional advancement. These offerings educate Jewish professionals, community leaders, and those pursuing advanced education in Jewish Studies.\n\nSpertus Institute's academic and professional offerings are complemented by public programs, in an array of onsite and online formats.\n\nSpertus Institute is accredited by the Higher Learning Commission.",
+  "sections": {
+   "Architecture of the Spertus Institute building": "In November 2007, Spertus Institute opened a noteworthy new facility at 610 S. Michigan Avenue. Designed by Chicago-based Krueck Sexton Partners, the building features interconnected interior spaces and an unusual ten-story faceted window wall that offers views of the Chicago skyline, Grant Park, and Lake Michigan. This window wall is built from 726 individual pieces of glass in 556 different shapes. The building houses classrooms, offices, a library, a 400-seat theater, and a variety of open event spaces.\nThe Spertus building was the first new construction in the Historic Michigan Boulevard District after the area was designated a Chicago Landmark in 2002. The cost of the Spertus project was approximately $50 million .\nThe building has been recognized with a number of awards, including the Distinguished Building Award and Divine Detail Award from the American Institute of Architects's Chicago Chapter and Best Building of the Year from Interior Design Magazine."
+  }
+ },
+ "photos": [
+  {
+   "file": "Spertus1.jpg",
+   "cache": "photos/b508_p1_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Spertus1.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 33.0
+ }
+}

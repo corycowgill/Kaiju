@@ -1,0 +1,61 @@
+{
+ "building": "gap_79",
+ "name": "",
+ "osmRef": "way/147217800",
+ "layout": {
+  "xz": [
+   -62.7,
+   177.8
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -13.0,
+    4.0
+   ],
+   [
+    1.5,
+    4.0
+   ],
+   [
+    1.5,
+    7.0
+   ],
+   [
+    15.0,
+    6.5
+   ],
+   [
+    14.5,
+    -8.0
+   ],
+   [
+    -15.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 361
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1142",
+  "addr:street": "South Michigan Avenue",
+  "building": "residential",
+  "building:levels": "8",
+  "building:colour": "brown",
+  "chicago:building_id": "880227"
+ },
+ "parts": [],
+ "city": {
+  "address": "1142-1142 S MICHIGAN AVE",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 1891.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

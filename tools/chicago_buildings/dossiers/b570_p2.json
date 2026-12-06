@@ -1,0 +1,53 @@
+{
+ "building": "b570_p2",
+ "name": "Printer's Row Lofts",
+ "osmRef": "way/148803814",
+ "layout": {
+  "xz": [
+   -200.6,
+   77.1
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -16.0,
+    -31.5
+   ],
+   [
+    -15.5,
+    31.5
+   ],
+   [
+    15.5,
+    31.0
+   ],
+   [
+    15.0,
+    -32.0
+   ]
+  ],
+  "areaM2": 1953
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Printer's Row Lofts",
+  "addr:housenumber": "732",
+  "addr:street": "South Financial Place",
+  "building": "apartments",
+  "building:levels": "8",
+  "chicago:building_id": "366163"
+ },
+ "parts": [],
+ "city": {
+  "address": "730-732 S FINANCIAL PL",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 1939.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

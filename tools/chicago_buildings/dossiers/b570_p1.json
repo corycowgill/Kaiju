@@ -1,0 +1,52 @@
+{
+ "building": "b570_p1",
+ "name": "",
+ "osmRef": "way/148788289",
+ "layout": {
+  "xz": [
+   -208,
+   74.6
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -16.0,
+    -11.0
+   ],
+   [
+    -15.5,
+    11.0
+   ],
+   [
+    16.0,
+    10.5
+   ],
+   [
+    15.5,
+    -11.5
+   ]
+  ],
+  "areaM2": 693
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "725-729",
+  "addr:street": "South Wells Street",
+  "building": "office",
+  "building:levels": "9",
+  "chicago:building_id": "814949"
+ },
+ "parts": [],
+ "city": {
+  "address": "725-725 S WELLS ST",
+  "name": "",
+  "stories": 9.0,
+  "yearBuilt": 1913.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 34.0
+ }
+}

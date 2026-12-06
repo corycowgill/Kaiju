@@ -1,0 +1,58 @@
+{
+ "id": "three_first_national_plaza",
+ "building": "b66",
+ "name": "Three First National Plaza",
+ "address": "",
+ "replaces": [
+  "b66"
+ ],
+ "heightM": 234.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#8f5f4e",
+  "glass": "#4a4038",
+  "spandrel": "#7a5244",
+  "mullion": 0.3,
+  "spandrelH": 0.3,
+  "floorM": 4.1,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     2.0,
+     23.0
+    ],
+    [
+     24.5,
+     0.5
+    ],
+    [
+     26.5,
+     -5.0
+    ],
+    [
+     25.5,
+     -25.5
+    ],
+    [
+     -26.5,
+     -25.0
+    ],
+    [
+     -26.5,
+     25.5
+    ]
+   ],
+   "min": 0,
+   "top": 234.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/686200364"
+ ],
+ "review": "Identified from its 57 storeys and 234 m at Madison and Dearborn: carnelian granite and bronze glass from the written record; the sawtooth plan is not modelled (single footprint prism). No photo checked."
+}

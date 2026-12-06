@@ -1,0 +1,44 @@
+{
+ "building": "gap_150",
+ "name": "",
+ "osmRef": "way/1267997226",
+ "layout": {
+  "xz": [
+   -159.9,
+   -25.7
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "heuristic:block-median(60 m) clamped 4-12 storeys",
+  "footprint": [
+   [
+    -13.0,
+    -18.5
+   ],
+   [
+    -12.5,
+    18.5
+   ],
+   [
+    13.5,
+    18.0
+   ],
+   [
+    12.5,
+    -19.0
+   ]
+  ],
+  "areaM2": 953
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "78",
+  "addr:street": "West Van Buren Street",
+  "building": "office"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "building": "gap_51",
+ "name": "",
+ "osmRef": "way/844152169",
+ "layout": {
+  "xz": [
+   -209.1,
+   -9.3
+  ],
+  "heightM": 42.0,
+  "levels": 11,
+  "heightSource": "city:stories",
+  "footprint": [
+   [
+    14.5,
+    -8.0
+   ],
+   [
+    -15.5,
+    -7.5
+   ],
+   [
+    -15.0,
+    8.0
+   ],
+   [
+    15.0,
+    7.5
+   ]
+  ],
+  "areaM2": 465
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "411",
+  "addr:street": "South Wells Street",
+  "building": "apartments"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 42.0
+ }
+}

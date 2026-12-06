@@ -1,0 +1,51 @@
+{
+ "building": "gap_1094",
+ "name": "",
+ "osmRef": "way/210542692",
+ "layout": {
+  "xz": [
+   -59.9,
+   352.6
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "cook:condo-building-sf ~8 storeys",
+  "footprint": [
+   [
+    -3.5,
+    12.0
+   ],
+   [
+    4.0,
+    11.5
+   ],
+   [
+    3.5,
+    -11.5
+   ],
+   [
+    -4.0,
+    -11.5
+   ]
+  ],
+  "areaM2": 174
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "75",
+  "addr:street": "East 16th Street",
+  "building": "yes",
+  "chicago:building_id": "880744"
+ },
+ "parts": [],
+ "city": {
+  "address": "75-75 E 16TH ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "building": "gap_21",
+ "name": "",
+ "osmRef": "way/1175442342",
+ "layout": {
+  "xz": [
+   -212.5,
+   -153.4
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "city:stories",
+  "footprint": [
+   [
+    -13.0,
+    -18.0
+   ],
+   [
+    -12.0,
+    18.5
+   ],
+   [
+    9.0,
+    18.0
+   ],
+   [
+    8.5,
+    -0.5
+   ],
+   [
+    12.0,
+    -0.5
+   ],
+   [
+    12.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 834
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "117",
+  "addr:street": "West Washington Street",
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

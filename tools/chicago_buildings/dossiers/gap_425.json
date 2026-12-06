@@ -1,0 +1,53 @@
+{
+ "building": "gap_425",
+ "name": "Illinois Department of Human Services",
+ "osmRef": "way/149372370",
+ "layout": {
+  "xz": [
+   -330.5,
+   -7.6
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -16.0,
+    -36.0
+   ],
+   [
+    -14.5,
+    36.5
+   ],
+   [
+    15.5,
+    36.0
+   ],
+   [
+    14.0,
+    -36.5
+   ]
+  ],
+  "areaM2": 2176
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Illinois Department of Human Services",
+  "addr:housenumber": "401",
+  "addr:street": "South Clinton Street",
+  "building": "office",
+  "building:levels": "8",
+  "chicago:building_id": "362333"
+ },
+ "parts": [],
+ "city": {
+  "address": "401-431 S CLINTON ST",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 1996.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

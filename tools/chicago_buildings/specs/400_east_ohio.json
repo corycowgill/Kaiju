@@ -1,0 +1,48 @@
+{
+ "id": "400_east_ohio",
+ "building": "b163",
+ "name": "400 East Ohio",
+ "address": "400 East Ohio Street",
+ "replaces": [
+  "b163"
+ ],
+ "heightM": 154.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9b2a4",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -29.43,
+     16.45
+    ],
+    [
+     -29.85,
+     -2.58
+    ],
+    [
+     5.04,
+     -3.16
+    ],
+    [
+     5.4,
+     15.76
+    ]
+   ],
+   "min": 0.0,
+   "top": 154.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/227604500"
+ ],
+ "review": "Identified by address (400 East Ohio Street, concrete residential tower); no photo checked, low confidence."
+}

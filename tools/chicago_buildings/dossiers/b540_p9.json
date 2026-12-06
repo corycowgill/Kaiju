@@ -1,0 +1,52 @@
+{
+ "building": "b540_p9",
+ "name": "",
+ "osmRef": "way/210542174",
+ "layout": {
+  "xz": [
+   -74.8,
+   260.3
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -26.0,
+    -7.0
+   ],
+   [
+    -26.0,
+    8.5
+   ],
+   [
+    26.0,
+    7.5
+   ],
+   [
+    26.0,
+    -8.0
+   ]
+  ],
+  "areaM2": 806
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1353-1357",
+  "addr:street": "South Wabash Avenue",
+  "building": "yes",
+  "building:levels": "8",
+  "chicago:building_id": "821278"
+ },
+ "parts": [],
+ "city": {
+  "address": "1353-1357 S WABASH AVE",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 1949.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

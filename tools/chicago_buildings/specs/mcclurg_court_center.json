@@ -4,7 +4,8 @@
  "name": "McClurg Court Center",
  "address": "333 East Ontario Street",
  "replaces": [
-  "b269"
+  "b269",
+  "b50"
  ],
  "heightM": 131.0,
  "massing": "osm building:part",

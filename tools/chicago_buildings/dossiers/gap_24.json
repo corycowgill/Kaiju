@@ -1,0 +1,69 @@
+{
+ "building": "gap_24",
+ "name": "",
+ "osmRef": "way/149119618",
+ "layout": {
+  "xz": [
+   -94.4,
+   43.3
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -19.5,
+    30.5
+   ],
+   [
+    21.5,
+    30.0
+   ],
+   [
+    20.0,
+    -26.5
+   ],
+   [
+    14.0,
+    -26.5
+   ],
+   [
+    14.0,
+    -30.5
+   ],
+   [
+    -7.0,
+    -30.0
+   ],
+   [
+    -6.0,
+    17.0
+   ],
+   [
+    -20.5,
+    17.5
+   ]
+  ],
+  "areaM2": 1799
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "600",
+  "addr:street": "South Wabash Avenue",
+  "building": "residential",
+  "building:levels": "8",
+  "roof:shape": "flat",
+  "chicago:building_id": "834527"
+ },
+ "parts": [],
+ "city": {
+  "address": "600-618 S WABASH AVE",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 2005.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

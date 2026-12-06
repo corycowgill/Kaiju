@@ -1,0 +1,61 @@
+{
+ "building": "gap_452",
+ "name": "Spaces",
+ "osmRef": "way/210680507",
+ "layout": {
+  "xz": [
+   -203.5,
+   -375.2
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -12.0,
+    15.0
+   ],
+   [
+    16.5,
+    14.5
+   ],
+   [
+    16.0,
+    -15.5
+   ],
+   [
+    -16.0,
+    -14.5
+   ],
+   [
+    -15.5,
+    -3.5
+   ],
+   [
+    -12.5,
+    -3.5
+   ]
+  ],
+  "areaM2": 888
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Spaces",
+  "addr:housenumber": "620",
+  "addr:street": "North LaSalle Drive",
+  "building": "retail",
+  "building:levels": "8",
+  "chicago:building_id": "344859"
+ },
+ "parts": [],
+ "city": {
+  "address": "610-610 N LA SALLE DR",
+  "name": "SPORTSMART",
+  "stories": 8.0,
+  "yearBuilt": 1949.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

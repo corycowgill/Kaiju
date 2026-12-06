@@ -1,0 +1,108 @@
+{
+ "building": "gap_72",
+ "name": "",
+ "osmRef": "way/74451056",
+ "layout": {
+  "xz": [
+   -210.8,
+   -78.4
+  ],
+  "heightM": 34.0,
+  "levels": 8,
+  "heightSource": "osm:parts",
+  "footprint": [
+   [
+    -13.5,
+    -6.0
+   ],
+   [
+    -13.5,
+    6.5
+   ],
+   [
+    14.0,
+    6.5
+   ],
+   [
+    13.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 348
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "180",
+  "addr:street": "West Adams Street",
+  "building": "office",
+  "building:levels": "8",
+  "chicago:building_id": "358321"
+ },
+ "parts": [
+  {
+   "osm": "way/1179617803",
+   "poly": [
+    [
+     -13.75,
+     -10.31
+    ],
+    [
+     -13.57,
+     -5.83
+    ],
+    [
+     6.12,
+     -6.14
+    ],
+    [
+     6.08,
+     -10.53
+    ]
+   ],
+   "top": 32.4,
+   "min": 0.0,
+   "areaM2": 88,
+   "material": "glass",
+   "roof_colour": "#4e4e5d"
+  },
+  {
+   "osm": "way/1179617804",
+   "poly": [
+    [
+     6.12,
+     -6.14
+    ],
+    [
+     13.63,
+     -6.25
+    ],
+    [
+     13.29,
+     -10.69
+    ],
+    [
+     6.08,
+     -10.53
+    ]
+   ],
+   "top": 28.8,
+   "min": 0.0,
+   "areaM2": 33,
+   "material": "concrete",
+   "roof_colour": "#050535"
+  }
+ ],
+ "partsCoverage": 0.35,
+ "partsTopM": 32.4,
+ "city": {
+  "address": "180-186 W ADAMS ST",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 1914.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 34.0,
+  "parts": 32.4
+ }
+}

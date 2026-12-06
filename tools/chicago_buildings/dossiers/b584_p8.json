@@ -1,0 +1,56 @@
+{
+ "building": "b584_p8",
+ "name": "",
+ "osmRef": "way/151216594",
+ "layout": {
+  "xz": [
+   -93.4,
+   144.5
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    25.5,
+    8.5
+   ],
+   [
+    25.0,
+    -13.0
+   ],
+   [
+    -25.0,
+    -11.5
+   ],
+   [
+    -25.0,
+    13.0
+   ],
+   [
+    20.5,
+    11.5
+   ]
+  ],
+  "areaM2": 1221
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1020",
+  "addr:street": "South Wabash Avenue",
+  "building": "residential",
+  "building:levels": "8",
+  "chicago:building_id": "814990"
+ },
+ "parts": [],
+ "city": {
+  "address": "1020-1020 S WABASH AVE",
+  "name": "11TH ST CONDO ASSOCIATION",
+  "stories": 8.0,
+  "yearBuilt": 1909.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

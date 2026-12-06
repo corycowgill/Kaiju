@@ -1,0 +1,45 @@
+{
+ "building": "b611_p0",
+ "name": "",
+ "osmRef": "way/486587826",
+ "layout": {
+  "xz": [
+   -226.2,
+   -303.6
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -16.0,
+    -12.5
+   ],
+   [
+    -15.5,
+    13.0
+   ],
+   [
+    16.0,
+    12.5
+   ],
+   [
+    -0.5,
+    -5.5
+   ]
+  ],
+  "areaM2": 484
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "412",
+  "addr:street": "North Wells Street",
+  "building": "office",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

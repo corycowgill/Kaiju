@@ -1,0 +1,86 @@
+{
+ "building": "gap_59",
+ "name": "Italian VIllage",
+ "osmRef": "way/147482998",
+ "layout": {
+  "xz": [
+   -155.8,
+   -96.4
+  ],
+  "heightM": 38.0,
+  "levels": 3,
+  "heightSource": "osm:parts",
+  "footprint": [
+   [
+    -4.5,
+    -28.5
+   ],
+   [
+    -3.5,
+    29.0
+   ],
+   [
+    4.0,
+    28.5
+   ],
+   [
+    3.5,
+    -28.5
+   ]
+  ],
+  "areaM2": 444
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Italian VIllage",
+  "addr:housenumber": "71",
+  "addr:street": "West Monroe Street",
+  "building": "retail",
+  "building:levels": "3",
+  "chicago:building_id": "814640",
+  "website": "https://italianvillage-chicago.com/",
+  "amenity": "restaurant"
+ },
+ "parts": [
+  {
+   "osm": "way/1179638483",
+   "poly": [
+    [
+     6.14,
+     -28.59
+    ],
+    [
+     7.02,
+     22.51
+    ],
+    [
+     4.05,
+     22.57
+    ],
+    [
+     3.29,
+     -28.48
+    ]
+   ],
+   "top": 36.0,
+   "min": 0.0,
+   "areaM2": 149,
+   "roof_shape": "skillion",
+   "roof_levels": "4",
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.34,
+ "partsTopM": 36.0,
+ "city": {
+  "address": "71-71 W MONROE ST",
+  "name": "ITALIAN VILLAGE",
+  "stories": 2.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 38.0,
+  "parts": 36.0
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "building": "gap_177",
+ "name": "Haskell Building",
+ "osmRef": "way/148164098",
+ "layout": {
+  "xz": [
+   -97.7,
+   -121.2
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "heuristic:block-median(57 m) clamped 4-12 storeys",
+  "footprint": [
+   [
+    24.0,
+    6.0
+   ],
+   [
+    23.5,
+    -7.0
+   ],
+   [
+    -24.0,
+    -6.0
+   ],
+   [
+    -24.0,
+    6.5
+   ]
+  ],
+  "areaM2": 609
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Haskell Building",
+  "addr:housenumber": "18",
+  "addr:street": "South Wabash Avenue",
+  "building": "office",
+  "wikidata": "Q118896140",
+  "wikipedia": "en:Haskell-Barker-Atwater Buildings",
+  "chicago:building_id": "881854"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q118896140",
+  "label": "Haskell-Barker-Atwater Buildings",
+  "description": "building in Chicago",
+  "commonsCategory": "Haskell-Barker-Atwater Buildings",
+  "enwiki": "Haskell-Barker-Atwater Buildings"
+ },
+ "wikipedia": {
+  "title": "Haskell-Barker-Atwater Buildings",
+  "infoboxImage": "Haskell-Barker-Atwater Buildings 28 South Wabash Avenue.jpg",
+  "infobox": {
+   "architect": "| architecture_firm = Wheelock & Thomas (Haskell and Barker buildings),John M. Van Osdel (Atwater building)",
+   "architecture_firm": "Wheelock & Thomas (Haskell and Barker buildings),John M. Van Osdel (Atwater building)",
+   "architectural_style": "Classical Revival",
+   "floor_count": "| floor_area =",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "| opened_date = 1877"
+  },
+  "lead": "The Haskell-Barker-Atwater Buildings are a trio of buildings located in the Loop community area of Chicago that were together declared a Chicago Landmark in 1996. The buildings, constructed between 1875 and 1877, represent some of the last remaining pre-skyscraper architecture in the East Loop. The bottom two floors of the Haskell building's facade were completely remodeled and spanned with decorative ironwork in 1896 by Louis Sullivan."
+ },
+ "city": {
+  "address": "16-16 S WABASH AVE",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [
+  {
+   "file": "Haskell-Barker-Atwater Buildings 28 South Wabash Avenue.jpg",
+   "cache": "photos/gap_177_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Haskell-Barker-Atwater_Buildings_28_South_Wabash_Avenue.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 45.5
+ }
+}

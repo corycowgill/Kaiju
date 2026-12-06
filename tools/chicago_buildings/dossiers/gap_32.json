@@ -1,0 +1,45 @@
+{
+ "building": "gap_32",
+ "name": "The Childrens Place On State St",
+ "osmRef": "way/148164096",
+ "layout": {
+  "xz": [
+   -110.6,
+   -109.1
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -12.5,
+    -6.5
+   ],
+   [
+    -12.5,
+    7.0
+   ],
+   [
+    12.5,
+    6.5
+   ],
+   [
+    12.5,
+    -7.0
+   ]
+  ],
+  "areaM2": 338
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "39",
+  "addr:street": "South State Street",
+  "building": "apartments",
+  "building:levels": "17"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 64.5
+ }
+}

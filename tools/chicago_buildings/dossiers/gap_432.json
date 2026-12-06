@@ -1,0 +1,52 @@
+{
+ "building": "gap_432",
+ "name": "",
+ "osmRef": "way/210542464",
+ "layout": {
+  "xz": [
+   -101.9,
+   317.9
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -17.5,
+    26.0
+   ],
+   [
+    18.0,
+    25.5
+   ],
+   [
+    17.0,
+    -26.0
+   ],
+   [
+    -18.5,
+    -25.0
+   ]
+  ],
+  "areaM2": 1820
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1503",
+  "addr:street": "South State Street",
+  "building": "apartments",
+  "building:levels": "8",
+  "chicago:building_id": "374832"
+ },
+ "parts": [],
+ "city": {
+  "address": "1501-1507 S STATE ST",
+  "name": "",
+  "stories": 8.0,
+  "yearBuilt": 1894.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

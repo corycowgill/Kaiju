@@ -1,0 +1,53 @@
+{
+ "building": "gap_29",
+ "name": "Williams Building",
+ "osmRef": "way/124873938",
+ "layout": {
+  "xz": [
+   -221.6,
+   -97.4
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -14.0,
+    -18.5
+   ],
+   [
+    -13.5,
+    19.5
+   ],
+   [
+    14.0,
+    19.0
+   ],
+   [
+    13.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 1029
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Williams Building",
+  "addr:housenumber": "205",
+  "addr:street": "West Monroe Street",
+  "building": "office",
+  "building:levels": "10",
+  "chicago:building_id": "357993"
+ },
+ "parts": [],
+ "city": {
+  "address": "205-205 W MONROE ST",
+  "name": "",
+  "stories": 10.0,
+  "yearBuilt": 1949.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 38.0
+ }
+}

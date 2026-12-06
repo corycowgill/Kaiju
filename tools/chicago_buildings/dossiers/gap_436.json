@@ -1,0 +1,57 @@
+{
+ "building": "gap_436",
+ "name": "Chicago Housing Auth",
+ "osmRef": "way/160062325",
+ "layout": {
+  "xz": [
+   -378.5,
+   -49.2
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -23.0,
+    -15.0
+   ],
+   [
+    -22.5,
+    15.5
+   ],
+   [
+    23.5,
+    15.0
+   ],
+   [
+    23.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 1403
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "626",
+  "addr:street": "West Jackson Boulevard",
+  "building": "commercial",
+  "building:levels": "8",
+  "wikipedia": "en:Chicago Housing Authority",
+  "chicago:building_id": "360095"
+ },
+ "parts": [],
+ "wikipedia": {
+  "title": "Chicago Housing Authority",
+  "lead": "The Chicago Housing Authority (CHA) is a municipal corporation that oversees public housing within the city of Chicago. The agency's Board of Commissioners is appointed by the city's mayor, and has a budget independent from that of the city of Chicago. CHA is the largest rental landlord in Chicago, with more than 50,000 households. CHA owns over 21,000 apartments (9,200 units reserved for seniors and over 11,400 units in family and other housing types). It also oversees the administration of 37,000 Section 8 vouchers. The current CEO is Keith Pettigrew."
+ },
+ "city": {
+  "address": "620-626 W JACKSON BLVD",
+  "name": "CHICAGO HOUSING AUTH",
+  "stories": 8.0,
+  "yearBuilt": 1949.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

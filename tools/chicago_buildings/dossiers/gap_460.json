@@ -1,0 +1,61 @@
+{
+ "building": "gap_460",
+ "name": "Pepper Construction",
+ "osmRef": "way/210680485",
+ "layout": {
+  "xz": [
+   -266.2,
+   -385.2
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -6.5,
+    8.0
+   ],
+   [
+    2.0,
+    16.5
+   ],
+   [
+    11.0,
+    18.0
+   ],
+   [
+    10.5,
+    -18.5
+   ],
+   [
+    -11.0,
+    -18.0
+   ],
+   [
+    -10.5,
+    7.5
+   ]
+  ],
+  "areaM2": 680
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Pepper Construction",
+  "addr:housenumber": "641-643",
+  "addr:street": "North Orleans Street",
+  "building": "office",
+  "building:levels": "8",
+  "chicago:building_id": "343955"
+ },
+ "parts": [],
+ "city": {
+  "address": "641-643 N ORLEANS ST",
+  "name": "PEPPER CONSTRUCTION",
+  "stories": 8.0,
+  "yearBuilt": 1985.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

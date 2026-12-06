@@ -1,0 +1,53 @@
+{
+ "building": "b505_p9",
+ "name": "Gibbons Building",
+ "osmRef": "way/148043652",
+ "layout": {
+  "xz": [
+   -100.7,
+   -53.9
+  ],
+  "heightM": 61.0,
+  "levels": 16,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -7.5,
+    -11.5
+   ],
+   [
+    -7.5,
+    11.5
+   ],
+   [
+    8.0,
+    11.5
+   ],
+   [
+    7.5,
+    -12.0
+   ]
+  ],
+  "areaM2": 355
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Gibbons Building",
+  "addr:housenumber": "20",
+  "addr:street": "East Jackson Boulevard",
+  "building": "office",
+  "building:levels": "16",
+  "chicago:building_id": "814774"
+ },
+ "parts": [],
+ "city": {
+  "address": "20-20 E JACKSON BLVD",
+  "name": "GIBBONS BUILDING",
+  "stories": 16.0,
+  "yearBuilt": 1912.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 61.0
+ }
+}

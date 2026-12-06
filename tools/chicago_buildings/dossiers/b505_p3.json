@@ -1,0 +1,85 @@
+{
+ "building": "b505_p3",
+ "name": "McClurg Building",
+ "osmRef": "way/148043648",
+ "layout": {
+  "xz": [
+   -96.8,
+   -63.7
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -24.0,
+    13.0
+   ],
+   [
+    24.0,
+    12.0
+   ],
+   [
+    23.5,
+    -13.0
+   ],
+   [
+    -24.5,
+    -12.0
+   ]
+  ],
+  "areaM2": 1200
+ },
+ "podiums": [],
+ "osm": {
+  "name": "McClurg Building",
+  "addr:housenumber": "218-224",
+  "addr:street": "South Wabash Avenue",
+  "building": "office",
+  "building:levels": "9",
+  "wikidata": "Q6800407",
+  "wikipedia": "en:McClurg Building (Chicago, Illinois)",
+  "chicago:building_id": "814750",
+  "heritage": "yes"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6800407",
+  "label": "McClurg Building",
+  "description": "building in Illinois, United States of America",
+  "architect": [
+   "Holabird & Root"
+  ],
+  "style": [
+   "Chicago School"
+  ],
+  "images": [
+   "20080703 McClurg Building.JPG"
+  ],
+  "enwiki": "McClurg Building (Chicago)"
+ },
+ "wikipedia": {
+  "title": "McClurg Building (Chicago)",
+  "infoboxImage": "20080703 McClurg Building.JPG",
+  "infobox": {
+   "architect": "Holabird & Roche"
+  },
+  "lead": "The McClurg Building is a historic skyscraper in the Loop community area of Chicago, Illinois. The building was built in 1899 and designed by Chicago school architects Holabird & Roche. At nine stories tall and by at its base, the building is one of the smallest skyscrapers in Chicago. The building's Wabash Street facade has of windows bordered by terra cotta piers and spandrels; the amount of window space was necessitated by the absence of windows on the sides of the building. The A.C. McClurg publishing company was the building's main occupant and gave the building its name.\n\nThe McClurg Building was added to the National Register of Historic Places on August 17, 1970."
+ },
+ "city": {
+  "address": "218-224 S WABASH AVE",
+  "name": "MCCLURG BUILDING / ASHWOOD PROPERTIES",
+  "stories": 10.0,
+  "yearBuilt": 1894.0
+ },
+ "photos": [
+  {
+   "file": "20080703 McClurg Building.JPG",
+   "cache": "photos/b505_p3_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20080703_McClurg_Building.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 34.0
+ }
+}

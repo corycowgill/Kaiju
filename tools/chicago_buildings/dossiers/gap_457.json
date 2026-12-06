@@ -1,0 +1,48 @@
+{
+ "building": "gap_457",
+ "name": "Moxy Chicago Downtown",
+ "osmRef": "way/541367512",
+ "layout": {
+  "xz": [
+   -202.8,
+   -350.5
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -12.5,
+    -14.5
+   ],
+   [
+    -12.0,
+    15.5
+   ],
+   [
+    13.0,
+    15.0
+   ],
+   [
+    12.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 750
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Moxy Chicago Downtown",
+  "addr:housenumber": "530",
+  "addr:street": "North LaSalle Drive",
+  "building": "apartments",
+  "building:levels": "8",
+  "website": "https://www.marriott.com/en-us/hotels/chiox-moxy-chicago-downtown/overview/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

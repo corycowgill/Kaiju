@@ -1,0 +1,78 @@
+{
+ "building": "b548_p0",
+ "name": "Chapin & Gore Building",
+ "osmRef": "way/145493033",
+ "layout": {
+  "xz": [
+   -78.1,
+   -73.8
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -11.5,
+    12.0
+   ],
+   [
+    13.0,
+    11.5
+   ],
+   [
+    12.0,
+    -12.5
+   ],
+   [
+    -12.0,
+    -12.0
+   ]
+  ],
+  "areaM2": 582
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chapin & Gore Building",
+  "addr:housenumber": "63-67",
+  "addr:street": "East Adams Street",
+  "building": "office",
+  "building:levels": "9",
+  "wikidata": "Q5073178",
+  "chicago:building_id": "814713",
+  "heritage": "yes"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5073178",
+  "label": "Chapin and Gore Building",
+  "description": "building in Illinois, United States of America",
+  "architect": [
+   "Richard E. Schmidt"
+  ],
+  "style": [
+   "Chicago School"
+  ],
+  "images": [
+   "Chapin & Gore Building, 63 East Adams Street, Chicago (Cook County, Illinois).jpg"
+  ],
+  "enwiki": "Chapin and Gore Building"
+ },
+ "wikipedia": {
+  "title": "Chapin and Gore Building",
+  "infoboxImage": "Chapin & Gore Building, 63 East Adams Street, Chicago (Cook County, Illinois).jpg",
+  "infobox": {
+   "architect": "Schmidt, Richard Ernest and Garden, Hugh M.G."
+  },
+  "lead": "The Chapin and Gore Building is a historic building located at 63 East Adams Street in downtown Chicago, Illinois. The distilling company of Chapin and Gore had the building constructed in 1904 for their business; the original building consisted a first-floor bar and store and offices and warehouse space in the remainder of the building. Architectural partners Richard E. Schmidt and Hugh M. G. Garden designed the building, which has a functional plan but includes substantial ornamentation such as terra cotta and brickwork. The building's ornamental capitals and cornice were removed in the 1950s. The building was listed on the National Register of Historic Places on June 27, 1979, and later designated as a Chicago Landmark on January 21, 1982.\n\nThe Chapin and Gore Building is currently the home of the Chicago Symphony Orchestra administration. It is part of the Symphony Center campus, attached in 1997 to Orchestra Hall. The Forte restaurant and café is on the ground floor."
+ },
+ "city": {
+  "address": "57-67 E ADAMS ST",
+  "name": "CHICAGO SYMPHONY ORCHESTRA SYMPHONY CENTER / RHAPSODY (RESTAURANT)",
+  "stories": 9.0,
+  "yearBuilt": 1997.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 34.0
+ }
+}
