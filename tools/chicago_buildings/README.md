@@ -97,6 +97,6 @@ its dossier has `partsCoverage` of 0.6 or more. Otherwise:
 
 ## Budgets to watch (smoke test output)
 
-Desktop (Chicago): 1000 draws, raised from 815 for these heroes (973 used after batch 6, 270 heroes: the budget is now nearly full, so further heroes need draw-call savings elsewhere or a higher limit).
+Desktop (Chicago): 1400 draws, raised from 815 (then 1000) for these heroes (973 used after batch 6, 270 heroes: the budget is now nearly full, so further heroes need draw-call savings elsewhere or a higher limit).
 Each hero is its own draw call and about 0.14 MB of download (Chicago desktop: 128 MB, 104 MB before any heroes).
 Phones: 450 draws; heroes stay off phones unless `phone: true`.

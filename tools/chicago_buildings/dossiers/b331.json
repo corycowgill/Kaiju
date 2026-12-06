@@ -1,0 +1,189 @@
+{
+ "building": "b331",
+ "name": "London Guarantee Building",
+ "osmRef": "way/147399567",
+ "layout": {
+  "xz": [
+   -70.8,
+   -264.4
+  ],
+  "heightM": 97.0,
+  "levels": 21,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -31.0,
+    6.5
+   ],
+   [
+    -5.0,
+    23.0
+   ],
+   [
+    1.5,
+    14.0
+   ],
+   [
+    18.5,
+    14.0
+   ],
+   [
+    17.5,
+    -14.5
+   ],
+   [
+    1.0,
+    -16.0
+   ],
+   [
+    -9.5,
+    -23.0
+   ]
+  ],
+  "areaM2": 1376
+ },
+ "podiums": [],
+ "osm": {
+  "name": "London Guarantee Building",
+  "addr:housenumber": "360",
+  "addr:street": "North Michigan Avenue",
+  "building": "hotel",
+  "height": "97",
+  "building:levels": "21",
+  "wikidata": "Q3258962",
+  "wikipedia": "en:London Guarantee Building",
+  "chicago:building_id": "351612"
+ },
+ "parts": [
+  {
+   "osm": "way/443449381",
+   "poly": [
+    [
+     -2.75,
+     -10.03
+    ],
+    [
+     -3.4,
+     -8.71
+    ],
+    [
+     -3.58,
+     -7.25
+    ],
+    [
+     -3.26,
+     -5.82
+    ],
+    [
+     -2.48,
+     -4.57
+    ],
+    [
+     -1.34,
+     -3.64
+    ],
+    [
+     0.05,
+     -3.14
+    ],
+    [
+     1.53,
+     -3.12
+    ],
+    [
+     2.94,
+     -3.58
+    ],
+    [
+     4.07,
+     -4.45
+    ],
+    [
+     4.88,
+     -5.63
+    ],
+    [
+     5.26,
+     -7.0
+    ],
+    [
+     5.17,
+     -8.43
+    ],
+    [
+     4.64,
+     -9.75
+    ],
+    [
+     3.7,
+     -10.84
+    ],
+    [
+     2.46,
+     -11.57
+    ],
+    [
+     1.06,
+     -11.87
+    ],
+    [
+     -0.36,
+     -11.7
+    ],
+    [
+     -1.7,
+     -11.07
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 60
+  }
+ ],
+ "partsCoverage": 0.04,
+ "partsTopM": null,
+ "wikidata": {
+  "id": "Q3258962",
+  "label": "London Guarantee Building",
+  "description": "building in Chicago, Illinois, USA",
+  "year": "1923",
+  "style": [
+   "Beaux-Arts"
+  ],
+  "images": [
+   "London Guarantee & Accident Building (7185085677).jpg"
+  ],
+  "commonsCategory": "London Guarantee Building",
+  "enwiki": "London Guarantee Building"
+ },
+ "wikipedia": {
+  "title": "London Guarantee Building",
+  "infoboxImage": "London Guarantee Building - Chicago (51556707545).jpg",
+  "infobox": {
+   "architect": "Alfred S. Alschuler"
+  },
+  "lead": "The London Guarantee Building or London Guaranty & Accident Building is a historic 1923 commercial skyscraper whose primary occupant since 2016 is the LondonHouse Chicago Hotel. This neoclassical building, which has also been known as the Stone Container Building for a past tenant, is located near the Loop in Chicago. It is one of four historic 1920s skyscrapers that surround the Michigan Avenue Bridge over the Chicago River (the others are the Wrigley Building, Tribune Tower and 333 North Michigan Avenue) and is a contributing property to the Michigan–Wacker Historic District. The building stands on part of the former site of Fort Dearborn and was designated a Chicago Landmark on April 16, 1996."
+ },
+ "city": {
+  "address": "85-85 E WACKER DR",
+  "name": "LONDON GUARANTEE BLDG",
+  "stories": 21.0,
+  "yearBuilt": 1923.0
+ },
+ "photos": [
+  {
+   "file": "London Guarantee Building - Chicago (51556707545).jpg",
+   "cache": "photos/b331_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:London_Guarantee_Building_-_Chicago_%2851556707545%29.jpg"
+  },
+  {
+   "file": "London Guarantee & Accident Building (7185085677).jpg",
+   "cache": "photos/b331_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:London_Guarantee_%26_Accident_Building_%287185085677%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 97.0,
+  "osm": 97.0
+ }
+}
