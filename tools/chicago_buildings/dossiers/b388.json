@@ -1,0 +1,59 @@
+{
+ "building": "b388",
+ "name": "Kinzie Hotel",
+ "osmRef": "way/153291624",
+ "layout": {
+  "xz": [
+   -135.3,
+   -298.3
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -38.0,
+    -14.0
+   ],
+   [
+    -37.5,
+    9.0
+   ],
+   [
+    -32.0,
+    15.5
+   ],
+   [
+    38.0,
+    14.0
+   ],
+   [
+    37.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 2232
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Kinzie Hotel",
+  "alt_name": "Dearborn Plaza",
+  "addr:housenumber": "401",
+  "addr:street": "North Dearborn Street",
+  "building": "hotel",
+  "building:levels": "17",
+  "chicago:building_id": "814154",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "401-401 N DEARBORN ST",
+  "name": "DEARBORN PLAZA",
+  "stories": 17.0,
+  "yearBuilt": 2000.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 64.5
+ }
+}

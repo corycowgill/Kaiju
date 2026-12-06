@@ -1,0 +1,177 @@
+{
+ "building": "b347",
+ "name": "Century Tower",
+ "osmRef": "way/124873936",
+ "layout": {
+  "xz": [
+   -214,
+   -222.3
+  ],
+  "heightM": 102.5,
+  "levels": 28,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -12.5,
+    -22.5
+   ],
+   [
+    -12.0,
+    22.5
+   ],
+   [
+    12.5,
+    22.5
+   ],
+   [
+    12.0,
+    -23.0
+   ]
+  ],
+  "areaM2": 1109
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Century Tower",
+  "old_name": "Trustees System Service Building",
+  "addr:housenumber": "182",
+  "addr:street": "West Lake Street",
+  "building": "apartments",
+  "height": "102.4",
+  "building:levels": "28",
+  "wikidata": "Q5063211",
+  "wikipedia": "en:Century Tower (Chicago)",
+  "chicago:building_id": "352805"
+ },
+ "parts": [
+  {
+   "osm": "way/686315999",
+   "poly": [
+    [
+     8.11,
+     16.0
+    ],
+    [
+     -6.77,
+     16.28
+    ],
+    [
+     -7.19,
+     0.59
+    ],
+    [
+     7.7,
+     0.47
+    ]
+   ],
+   "top": 102.4,
+   "min": 0.0,
+   "areaM2": 232
+  },
+  {
+   "osm": "way/686315991",
+   "poly": [
+    [
+     -12.22,
+     22.53
+    ],
+    [
+     -12.18,
+     3.56
+    ],
+    [
+     -12.27,
+     -4.3
+    ],
+    [
+     -12.29,
+     -6.64
+    ],
+    [
+     -12.37,
+     -14.51
+    ],
+    [
+     -12.41,
+     -16.99
+    ],
+    [
+     -12.47,
+     -22.71
+    ],
+    [
+     3.85,
+     -22.93
+    ],
+    [
+     4.11,
+     -4.91
+    ],
+    [
+     12.03,
+     -4.73
+    ],
+    [
+     12.15,
+     3.33
+    ],
+    [
+     12.45,
+     22.29
+    ],
+    [
+     9.8,
+     22.32
+    ],
+    [
+     0.98,
+     22.4
+    ],
+    [
+     -11.27,
+     22.52
+    ]
+   ],
+   "top": 72.0,
+   "min": 0.0,
+   "areaM2": 960
+  }
+ ],
+ "partsCoverage": 1.07,
+ "partsTopM": 102.4,
+ "wikidata": {
+  "id": "Q5063211",
+  "label": "Century Tower",
+  "description": "building in Chicago, Illinois, United States",
+  "heightM": [
+   102.4
+  ],
+  "year": "1930",
+  "images": [
+   "Century of Progress - by Payton Chung.jpg"
+  ],
+  "commonsCategory": "Century Tower (Chicago)",
+  "enwiki": "Century Tower (Chicago)"
+ },
+ "wikipedia": {
+  "title": "Century Tower (Chicago)",
+  "infoboxImage": "Century of Progress - by Payton Chung.jpg",
+  "infobox": {
+   "architect": "Thielbar, Frederick J.; Fugard John Reed"
+  },
+  "lead": "The Century Tower Condominiums, formerly known as the Trustees System Service Building, is a historic building located at 182 West Lake Street in the Loop in Chicago, Illinois."
+ },
+ "city": {
+  "address": "201-201 N WELLS ST",
+  "name": "CENTURY TOWER / CORN PRODUCTS BUILDING",
+  "stories": 28.0,
+  "yearBuilt": 1930.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 102.5,
+  "osm": 102.4,
+  "parts": 102.4,
+  "wikidata": 102.4
+ }
+}

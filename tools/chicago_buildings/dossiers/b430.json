@@ -1,0 +1,47 @@
+{
+ "building": "b430",
+ "name": "The Residences at 8 East Huron",
+ "osmRef": "way/439899802",
+ "layout": {
+  "xz": [
+   -118.2,
+   -422.9
+  ],
+  "heightM": 99.0,
+  "levels": 26,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -12.5,
+    -14.5
+   ],
+   [
+    -12.0,
+    14.5
+   ],
+   [
+    12.5,
+    14.0
+   ],
+   [
+    12.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 711
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Residences at 8 East Huron",
+  "old_name": "The Huron",
+  "addr:housenumber": "8",
+  "addr:street": "East Huron Street",
+  "building": "residential",
+  "building:levels": "26"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 99.0
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "building": "b392",
+ "name": "The Allegro Royal Sonesta Hotel Chicago Loop",
+ "osmRef": "way/210671541",
+ "layout": {
+  "xz": [
+   -208,
+   -180.8
+  ],
+  "heightM": 72.0,
+  "levels": 19,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -28.5,
+    17.5
+   ],
+   [
+    -28.5,
+    21.0
+   ],
+   [
+    -15.0,
+    20.5
+   ],
+   [
+    -16.5,
+    -1.5
+   ],
+   [
+    1.0,
+    -2.0
+   ],
+   [
+    1.0,
+    -5.5
+   ],
+   [
+    37.5,
+    -6.0
+   ],
+   [
+    37.5,
+    -21.5
+   ],
+   [
+    -38.0,
+    -20.5
+   ],
+   [
+    -37.5,
+    17.5
+   ]
+  ],
+  "areaM2": 1768
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Allegro Royal Sonesta Hotel Chicago Loop",
+  "alt_name": "Sonesta Hotel",
+  "addr:housenumber": "171",
+  "addr:street": "West Randolph Street",
+  "building": "hotel",
+  "building:levels": "19",
+  "chicago:building_id": "814454",
+  "website": "https://www.sonesta.com/royal-sonesta/il/chicago/allegro-royal-sonesta-hotel-chicago-loop/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "171-181 W RANDOLPH ST",
+  "name": "HOTEL ALLEGRO",
+  "stories": 18.0,
+  "yearBuilt": 1926.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 72.0
+ }
+}

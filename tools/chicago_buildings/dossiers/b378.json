@@ -1,0 +1,53 @@
+{
+ "building": "b378",
+ "name": "",
+ "osmRef": "way/173328322",
+ "layout": {
+  "xz": [
+   81.7,
+   -377.6
+  ],
+  "heightM": 49.5,
+  "levels": 13,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -30.0,
+    33.5
+   ],
+   [
+    31.0,
+    32.0
+   ],
+   [
+    30.0,
+    -34.0
+   ],
+   [
+    -31.5,
+    -32.0
+   ]
+  ],
+  "areaM2": 4029
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "441",
+  "addr:street": "East Ontario Street",
+  "building": "parking",
+  "building:levels": "13",
+  "chicago:building_id": "815728",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "city": {
+  "address": "441-441 E ONTARIO ST",
+  "name": "",
+  "stories": 2.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 49.5
+ }
+}

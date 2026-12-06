@@ -1,0 +1,47 @@
+{
+ "building": "b360",
+ "name": "",
+ "osmRef": "way/150720485",
+ "layout": {
+  "xz": [
+   -76.9,
+   152.9
+  ],
+  "heightM": 93.0,
+  "levels": 30,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -26.0,
+    -11.5
+   ],
+   [
+    -25.0,
+    12.5
+   ],
+   [
+    26.0,
+    11.5
+   ],
+   [
+    25.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 1244
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "55",
+  "addr:street": "East 11th Street",
+  "building": "hotel",
+  "height": "93",
+  "building:levels": "30"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 93.0,
+  "osm": 93.0
+ }
+}

@@ -188,9 +188,13 @@ def make_textures(spec, H, name):
     nrm = np.stack([-dx * nz * 0.5 + 0.5, -dy * nz * 0.5 + 0.5, nz * 0.5 + 0.5], -1)
     os.makedirs(os.path.join(HERE, '.cache/tex'), exist_ok=True)
     images = []
-    for arr, suffix, cs, q in ((img, 'bc', 'sRGB', 80), (nrm, 'n', 'Non-Color', 72)):
-        im = bpy.data.images.new(f'{name}_{suffix}', WPX, hpx, alpha=False)
-        px = np.ones((hpx, WPX, 4), np.float32)
+    # The normal map is saved at half size: it stays uncompressed on the GPU (ETC1S wrecks
+    # normals), so at full size it was 4/5 of a hero's texture memory once the colour map is KTX2
+    nrm = nrm.reshape(hpx // 2, 2, WPX // 2, 2, 3).mean((1, 3))
+    for arr, suffix, cs, q in ((img, 'bc', 'sRGB', 80), (nrm, 'n', 'Non-Color', 78)):
+        hh, ww = arr.shape[:2]
+        im = bpy.data.images.new(f'{name}_{suffix}', ww, hh, alpha=False)
+        px = np.ones((hh, ww, 4), np.float32)
         px[:, :, :3] = arr
         im.pixels.foreach_set(px.ravel())
         im.filepath_raw = os.path.join(HERE, '.cache/tex', f'{name}_{suffix}.jpg')

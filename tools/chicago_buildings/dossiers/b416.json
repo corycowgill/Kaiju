@@ -1,0 +1,59 @@
+{
+ "building": "b416",
+ "name": "Franklin-Van Buren Parking Garage",
+ "osmRef": "way/74268219",
+ "layout": {
+  "xz": [
+   -232.5,
+   -26.9
+  ],
+  "heightM": 53.0,
+  "levels": 14,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    23.5,
+    31.0
+   ],
+   [
+    22.0,
+    -32.0
+   ],
+   [
+    -23.0,
+    -31.0
+   ],
+   [
+    -22.0,
+    30.0
+   ],
+   [
+    -19.0,
+    31.5
+   ]
+  ],
+  "areaM2": 2838
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Franklin-Van Buren Parking Garage",
+  "alt_name": "SP Plus",
+  "addr:housenumber": "321-337",
+  "addr:street": "South Franklin Street",
+  "building": "parking",
+  "building:levels": "14",
+  "chicago:building_id": "361281",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "city": {
+  "address": "321-337 S FRANKLIN ST",
+  "name": "STANDARD PARKING",
+  "stories": 0.0,
+  "yearBuilt": 1989.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 53.0
+ }
+}

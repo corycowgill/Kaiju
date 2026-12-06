@@ -1,0 +1,55 @@
+{
+ "building": "b373",
+ "name": "Sharp Building",
+ "osmRef": "way/147478374",
+ "layout": {
+  "xz": [
+   -81.5,
+   -110.6
+  ],
+  "heightM": 92.5,
+  "levels": 13,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -26.5,
+    -11.5
+   ],
+   [
+    -26.0,
+    12.0
+   ],
+   [
+    26.5,
+    11.0
+   ],
+   [
+    25.5,
+    -12.0
+   ]
+  ],
+  "areaM2": 1215
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Sharp Building",
+  "addr:housenumber": "37",
+  "addr:street": "South Wabash Avenue",
+  "building": "office",
+  "height": "92.4",
+  "building:levels": "13",
+  "chicago:building_id": "814621"
+ },
+ "parts": [],
+ "city": {
+  "address": "37-37 S WABASH AVE",
+  "name": "CHAMPLAIN BUILDING / SCHOOL OF THE ART INSTITUTE OF CHICAGO",
+  "stories": 13.0,
+  "yearBuilt": 1902.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 92.5,
+  "osm": 92.4
+ }
+}

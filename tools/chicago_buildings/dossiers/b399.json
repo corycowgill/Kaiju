@@ -1,0 +1,243 @@
+{
+ "building": "b399",
+ "name": "Chicago City Hall",
+ "osmRef": "way/108240964",
+ "layout": {
+  "xz": [
+   -185.6,
+   -173.5
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -23.0,
+    56.0
+   ],
+   [
+    21.0,
+    55.5
+   ],
+   [
+    21.0,
+    28.0
+   ],
+   [
+    2.5,
+    28.5
+   ],
+   [
+    2.0,
+    11.5
+   ],
+   [
+    23.0,
+    11.0
+   ],
+   [
+    22.5,
+    -11.5
+   ],
+   [
+    2.0,
+    -11.5
+   ],
+   [
+    1.5,
+    -28.5
+   ],
+   [
+    23.0,
+    -29.0
+   ],
+   [
+    23.0,
+    -56.0
+   ],
+   [
+    -24.5,
+    -55.5
+   ]
+  ],
+  "areaM2": 4433
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chicago City Hall",
+  "addr:housenumber": "121",
+  "addr:street": "North LaSalle Street",
+  "building": "public",
+  "wikidata": "Q295396",
+  "wikipedia": "en:City Hall-County Building",
+  "chicago:building_id": "837879",
+  "website": "https://www.cityofchicago.org/city/en.html",
+  "amenity": "townhall"
+ },
+ "parts": [
+  {
+   "osm": "way/1178167014",
+   "poly": [
+    [
+     23.19,
+     -28.82
+    ],
+    [
+     22.84,
+     -55.78
+    ],
+    [
+     19.3,
+     -55.88
+    ],
+    [
+     -24.32,
+     -55.28
+    ],
+    [
+     -23.6,
+     -3.94
+    ],
+    [
+     -23.23,
+     22.8
+    ],
+    [
+     -22.77,
+     55.99
+    ],
+    [
+     19.22,
+     55.4
+    ],
+    [
+     21.23,
+     55.62
+    ],
+    [
+     20.87,
+     28.02
+    ],
+    [
+     -4.01,
+     28.58
+    ],
+    [
+     -4.11,
+     21.31
+    ],
+    [
+     2.32,
+     21.22
+    ],
+    [
+     2.13,
+     7.67
+    ],
+    [
+     12.96,
+     7.51
+    ],
+    [
+     13.01,
+     11.13
+    ],
+    [
+     22.9,
+     10.87
+    ],
+    [
+     22.6,
+     -11.62
+    ],
+    [
+     13.48,
+     -11.63
+    ],
+    [
+     13.53,
+     -8.38
+    ],
+    [
+     1.95,
+     -8.22
+    ],
+    [
+     1.77,
+     -21.48
+    ],
+    [
+     -4.12,
+     -21.4
+    ],
+    [
+     -4.22,
+     -28.33
+    ]
+   ],
+   "top": 43.2,
+   "min": 0.0,
+   "areaM2": 4241,
+   "material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.96,
+ "partsTopM": 43.2,
+ "wikidata": {
+  "id": "Q295396",
+  "label": "Chicago City Hall",
+  "description": "1911 building housing the governments of the City of Chicago and Cook County, Illinois",
+  "architect": [
+   "Holabird & Root"
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "Chicago City Hall.jpg"
+  ],
+  "commonsCategory": "Chicago City Hall",
+  "enwiki": "Chicago City Hall"
+ },
+ "wikipedia": {
+  "title": "Chicago City Hall",
+  "infoboxImage": "Chicago - Daley Plaza - City Hall.jpg",
+  "infobox": {
+   "architect": "Holabird & Roche",
+   "architecture_firm": "| developer =",
+   "architectural_style": "Neoclassical architecture",
+   "floor_count": "12",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "material": "| size ="
+  },
+  "lead": "The City Hall–County Building, most commonly known as the Chicago City Hall, is a 12-story building in Chicago, Illinois, that houses the seats of government of the City of Chicago and Cook County. The building's west side (City Hall, 121 N. LaSalle St.) holds the offices of the mayor, city clerk, and city treasurer; some city departments; offices of alderpersons of Chicago's 50 wards; and the Chicago City Council's chambers. The building's east side (County Building, 118 N. Clark St.) houses offices of the Government of Cook County, including the Cook County Board of Commissioners' chambers.\n\nThe building spans a city block bounded by Randolph Street to the north, Washington Street to the south, Clark Street to the east, and LaSalle Street to the west. It is the seventh building to serve as Chicago's city hall, the fourth built at its location, and the third shared by the governments of Chicago and Cook County. Its location has served as the seat of the city and county governments since 1853, except for a period from 1871—when the Great Chicago Fire destroyed the building—to 1885.\n\nThe building was designed by the architectural firm Holabird & Roche in the classical revival style. Its two sections were finished three years apart: the county building (east) was completed in 1908; the city hall (west) was completed in 1911. It was officially dedicated on February 27, 1911.\n\nThe \"fifth floor\" is sometimes used as a metonym for the office and power of the mayor, whose office is located on the fifth floor of the building.",
+  "sections": {
+   "Past buildings (1837–1908)": "The first Chicago City Hall in 1837 was in leased chambers in the Saloon Building on the corner of Lake and Clark Streets. The city next leased space in a building owned by Nancy Chapman, from 1842 until 1848, when Old Market Hall was constructed in LaSalle Street. The city owned market hall held city council business on its second floor, with shops below until 1853. A new combined city hall and county courthouse was then constructed in the public square made by Randolph, LaSalle, Washington, and Clark Streets (this building, which later burned, is sometimes referred to as Old Chicago Courthouse). President Abraham Lincoln's body lay in state at the old courthouse city hall prior to his burial in Springfield in 1865. The courthouse bell was rung in 1871 to raise the alarm during the Great Chicago Fire before the hall burned to the ground.\nA hastily constructed hall nicknamed the 'old rookery' was built around a water tank that survived the fire at LaSalle and Adams streets—today, that site houses the Rookery Building (built 1888). In 1885, the city and county completed construction of a new combined building in the French Empire style at the present site (and the site of the old courthouse). This building was demolished and replaced in 1905 by the present and larger classical revival structure.",
+   "Holabird & Roche Building (1908–present)": "The city and county jointly sponsored an architectural competition that Holabird & Roche won by unanimous vote. Construction of the county building (east wing) began in 1905, and by 1907 some county offices were already beginning to move in. Construction of city hall (the west wing) was delayed until 1909 because the city had to wait for the State to increase its borrowing authority. Despite the delay, the two wings were easily linked together because the builders of the first wing arranged all necessary steel structural connections on its westernmost wall (where the wings meet) in anticipation of the second wing. Four construction workers died during the demolition of the old building and construction of the new one.\n-designed building shortly before construction was completed in 1911]]\nThe building is distinguished by its colossal, 118 feet-tall, 9 feet-wide Woodbury granite Corinthian orders – among the largest ever built. The columns are hollow and were built in 5 feet-high segments. Altogether, the outer walls and orders are clad in 180,000 cubic feet of granite weighing 30 million pounds.\nThe ground floor lobby is clad in solid polished Botticino marble.\nThe exterior cornice was removed in 1948 and on March 21, 1957, a fire destroyed the original, Italian Renaissance-style City Council Chamber, which featured murals by Frederick Clay Bartlett and oak paneling imported from England. A completely remodeled, contemporary-style chamber reopened in 1958. as seen from Daley P"
+  }
+ },
+ "city": {
+  "address": "100-118 N CLARK ST",
+  "name": "CITY HALL & COUNTY BUILDING",
+  "stories": 12.0,
+  "yearBuilt": 1911.0
+ },
+ "photos": [
+  {
+   "file": "Chicago - Daley Plaza - City Hall.jpg",
+   "cache": "photos/b399_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_-_Daley_Plaza_-_City_Hall.jpg"
+  },
+  {
+   "file": "Chicago City Hall.jpg",
+   "cache": "photos/b399_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_City_Hall.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 45.5,
+  "parts": 43.2
+ }
+}

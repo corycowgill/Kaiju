@@ -1,0 +1,49 @@
+{
+ "building": "b434",
+ "name": "The Wit Hotel",
+ "osmRef": "way/144846553",
+ "layout": {
+  "xz": [
+   -113.9,
+   -222.5
+  ],
+  "heightM": 91.0,
+  "levels": 26,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -10.5,
+    -20.5
+   ],
+   [
+    -9.5,
+    21.0
+   ],
+   [
+    10.0,
+    20.5
+   ],
+   [
+    10.0,
+    -21.0
+   ]
+  ],
+  "areaM2": 830
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Wit Hotel",
+  "addr:housenumber": "201",
+  "addr:street": "North State Street",
+  "building": "hotel",
+  "height": "91 m",
+  "building:levels": "26",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 91.0,
+  "osm": 91.0
+ }
+}

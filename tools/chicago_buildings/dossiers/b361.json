@@ -1,0 +1,67 @@
+{
+ "building": "b361",
+ "name": "Mallers Building",
+ "osmRef": "way/147478105",
+ "layout": {
+  "xz": [
+   -81.8,
+   -129.6
+  ],
+  "heightM": 87.0,
+  "levels": 21,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -25.5,
+    15.0
+   ],
+   [
+    1.5,
+    14.0
+   ],
+   [
+    7.0,
+    10.0
+   ],
+   [
+    26.0,
+    9.5
+   ],
+   [
+    25.5,
+    -15.0
+   ],
+   [
+    -26.5,
+    -14.0
+   ]
+  ],
+  "areaM2": 1399
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mallers Building",
+  "alt_name": "Jewelers Center",
+  "addr:housenumber": "5",
+  "addr:street": "South Wabash Avenue",
+  "building": "office",
+  "height": "87 m",
+  "building:levels": "21",
+  "start_date": "1910",
+  "architect": "Christian A. Eckstorm",
+  "chicago:building_id": "814569",
+  "website": "https://jewelerscenter.com/"
+ },
+ "parts": [],
+ "city": {
+  "address": "1-7 S WABASH AVE",
+  "name": "MALLERS BUILDING / JEWELERS CENTER",
+  "stories": 21.0,
+  "yearBuilt": 1910.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 87.0,
+  "osm": 87.0
+ }
+}

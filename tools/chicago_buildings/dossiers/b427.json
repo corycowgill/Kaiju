@@ -1,0 +1,46 @@
+{
+ "building": "b427",
+ "name": "Marlowe",
+ "osmRef": "way/401080811",
+ "layout": {
+  "xz": [
+   -216.4,
+   -407
+  ],
+  "heightM": 57.0,
+  "levels": 15,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -17.0,
+    -32.5
+   ],
+   [
+    -16.0,
+    33.5
+   ],
+   [
+    17.0,
+    33.0
+   ],
+   [
+    16.5,
+    -33.0
+   ]
+  ],
+  "areaM2": 2195
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Marlowe",
+  "addr:housenumber": "675",
+  "addr:street": "North Wells Street",
+  "building": "apartments",
+  "building:levels": "15"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 57.0
+ }
+}

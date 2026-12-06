@@ -1,0 +1,48 @@
+{
+ "building": "b425",
+ "name": "Roosevelt University Wabash Building",
+ "osmRef": "way/143274999",
+ "layout": {
+  "xz": [
+   -79.7,
+   -8.3
+  ],
+  "heightM": 68.5,
+  "levels": 18,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -26.0,
+    -15.0
+   ],
+   [
+    -24.0,
+    16.0
+   ],
+   [
+    26.5,
+    14.5
+   ],
+   [
+    25.5,
+    -15.5
+   ]
+  ],
+  "areaM2": 1557
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Roosevelt University Wabash Building",
+  "addr:housenumber": "425",
+  "addr:street": "South Wabash Avenue",
+  "building": "university",
+  "building:levels": "18",
+  "chicago:building_id": "814855"
+ },
+ "parts": [],
+ "city": null,
+ "photos": [],
+ "heights": {
+  "layout": 68.5
+ }
+}

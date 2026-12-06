@@ -1,0 +1,46 @@
+{
+ "building": "b433",
+ "name": "1411 South Michigan",
+ "osmRef": "way/486427685",
+ "layout": {
+  "xz": [
+   -47.4,
+   273.1
+  ],
+  "heightM": 57.0,
+  "levels": 15,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -24.0,
+    -22.0
+   ],
+   [
+    -23.0,
+    23.0
+   ],
+   [
+    24.5,
+    22.0
+   ],
+   [
+    23.5,
+    -23.0
+   ]
+  ],
+  "areaM2": 2138
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1411 South Michigan",
+  "addr:housenumber": "1411",
+  "addr:street": "South Michigan Avenue",
+  "building": "apartments",
+  "building:levels": "15"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 57.0
+ }
+}

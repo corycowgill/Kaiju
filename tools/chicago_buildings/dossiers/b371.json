@@ -1,0 +1,93 @@
+{
+ "building": "b371",
+ "name": "Marquette Building",
+ "osmRef": "way/124865455",
+ "layout": {
+  "xz": [
+   -149.3,
+   -83.9
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -21.0,
+    29.0
+   ],
+   [
+    21.5,
+    28.0
+   ],
+   [
+    21.0,
+    -28.5
+   ],
+   [
+    -21.5,
+    -28.5
+   ]
+  ],
+  "areaM2": 2423
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Marquette Building",
+  "addr:housenumber": "140",
+  "addr:street": "South Dearborn Street",
+  "building": "office",
+  "building:levels": "17",
+  "wikidata": "Q6772574",
+  "wikipedia": "en:Marquette Building (Chicago)",
+  "chicago:building_id": "358289"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6772574",
+  "label": "Marquette Building",
+  "description": "building in Chicago by Holabird & Roche (a firm now known as Holabird & Root)",
+  "architect": [
+   "Holabird & Root"
+  ],
+  "style": [
+   "Chicago School"
+  ],
+  "images": [
+   "2010-03-03 1968x2952 chicago marquette building.jpg"
+  ],
+  "commonsCategory": "Marquette Building",
+  "enwiki": "Marquette Building (Chicago)"
+ },
+ "wikipedia": {
+  "title": "Marquette Building (Chicago)",
+  "infoboxImage": "2010-03-03_1968x2952_chicago_marquette_building.jpg",
+  "infobox": {
+   "architect": "Holabird & Roche"
+  },
+  "lead": "The Marquette Building, completed in 1895, is a Chicago Landmark that was built by the George A. Fuller Company and designed by architects Holabird & Roche. The building is currently owned by the John D. and Catherine T. MacArthur Foundation. It is located in the community area known as the \"Loop\" in Chicago, Illinois, United States.\n\nThe building was one of the early steel frame skyscrapers of its day, and is considered one of the best examples of the Chicago School of architecture. The building originally had a reddish, terra cotta exterior that, prior to restoration, was somewhat blackened due to decades of Loop soot. It is noted both for its then cutting edge frame and its ornate interior.\n\nSince construction, the building has received numerous awards and honors. It was designated a Chicago Landmark on June 9, 1975, and is considered an architectural masterpiece. It was added to the National Register of Historic Places on August 17, 1973, and named a National Historic Landmark on January 7, 1976. The building's preservation has been a major focus of the Landmarks Preservation Council of Illinois. The John D. and Catherine T. MacArthur Foundation completed an extensive four-year restoration in 2006.",
+  "sections": {
+   "Architecture": "The building features several distinct elements that have earned it honors as a Chicago Landmark, a National Historic Landmark, and a National Register Historic Place. It is considered an exemplary model of the Chicago School of Architecture. The architects, Holabird & Roche, used trademark long horizontal bay \"Chicago windows\" on the Marquette Building. These are large panes of glass flanked by narrow sash windows. The grid-like window frames and spandrels are facilitated by the steel structure which enables non-load-bearing masonry walls. The Marquette is 16 stories tall. This was one of the first steel framed skyscrapers. Wave-like moldings decorate the façade, which is made of horizontally banded brown terra cotta. The building is constructed around a central light court and features an ornate, two-story lobby.\nThe ensemble of mosaics, sculptures, and bronze of the Marquette Building entry and interior honors Jacques Marquette's 1674-5 expedition. Four bas relief panels over the main entrance by sculptor Hermon Atkins MacNeil show different scenes from Marquette's trip through the Great Lakes region, ending with one depicting his burial. The revolving door panels feature carvings of panther's heads. The hexagonal railing around the lobby atrium is decorated with a mosaic frieze by the Tiffany studio depicting events in the life of Jacques Marquette, his exploration of Illinois, and Native Americans he met. The mosaics are by Louis Comfort Tiffany and his chief designer an"
+  }
+ },
+ "city": {
+  "address": "132-146 S DEARBORN ST",
+  "name": "",
+  "stories": 15.0,
+  "yearBuilt": 1895.0
+ },
+ "photos": [
+  {
+   "file": "2010-03-03_1968x2952_chicago_marquette_building.jpg",
+   "cache": "photos/b371_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2010-03-03_1968x2952_chicago_marquette_building.jpg"
+  },
+  {
+   "file": "2010-03-03 1968x2952 chicago marquette building.jpg",
+   "cache": "photos/b371_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2010-03-03_1968x2952_chicago_marquette_building.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 64.5
+ }
+}

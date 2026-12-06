@@ -1,0 +1,85 @@
+{
+ "building": "b377",
+ "name": "Abbott Hall",
+ "osmRef": "way/159142393",
+ "layout": {
+  "xz": [
+   67.9,
+   -427.9
+  ],
+  "heightM": 68.5,
+  "levels": 18,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -28.0,
+    -16.0
+   ],
+   [
+    -27.5,
+    8.5
+   ],
+   [
+    -34.5,
+    14.5
+   ],
+   [
+    -34.0,
+    19.0
+   ],
+   [
+    29.5,
+    18.0
+   ],
+   [
+    35.0,
+    5.5
+   ],
+   [
+    27.0,
+    -11.0
+   ],
+   [
+    25.0,
+    -10.0
+   ],
+   [
+    21.5,
+    -16.5
+   ],
+   [
+    4.0,
+    -18.0
+   ],
+   [
+    4.0,
+    -16.5
+   ],
+   [
+    -25.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 2100
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Abbott Hall",
+  "addr:housenumber": "710",
+  "addr:street": "North Lake Shore Drive",
+  "building": "dormitory",
+  "building:levels": "18",
+  "chicago:building_id": "815081"
+ },
+ "parts": [],
+ "city": {
+  "address": "710-710 N LAKE SHORE DR",
+  "name": "NWU ABBOTT HALL",
+  "stories": 18.0,
+  "yearBuilt": 1939.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 68.5
+ }
+}

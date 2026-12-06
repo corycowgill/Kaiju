@@ -1,0 +1,55 @@
+{
+ "building": "b402",
+ "name": "Avenue East",
+ "osmRef": "way/153735897",
+ "layout": {
+  "xz": [
+   -37.5,
+   -336.1
+  ],
+  "heightM": 88.5,
+  "levels": 26,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -18.5,
+    -15.0
+   ],
+   [
+    -17.5,
+    16.0
+   ],
+   [
+    18.0,
+    15.0
+   ],
+   [
+    17.5,
+    -15.5
+   ]
+  ],
+  "areaM2": 1100
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Avenue East",
+  "addr:housenumber": "160",
+  "addr:street": "East Illinois Street",
+  "building": "apartments",
+  "height": "88.55",
+  "building:levels": "26",
+  "chicago:building_id": "814030"
+ },
+ "parts": [],
+ "city": {
+  "address": "160-160 E ILLINOIS ST",
+  "name": "KIEFFER BUILDING",
+  "stories": 8.0,
+  "yearBuilt": 1935.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 88.5,
+  "osm": 88.55
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "building": "b350",
+ "name": "33 North Dearborn Building",
+ "osmRef": "way/145625876",
+ "layout": {
+  "xz": [
+   -138.9,
+   -151.8
+  ],
+  "heightM": 95.0,
+  "levels": 25,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    11.0,
+    -28.0
+   ],
+   [
+    -12.0,
+    -27.0
+   ],
+   [
+    -11.0,
+    28.0
+   ],
+   [
+    11.5,
+    27.0
+   ]
+  ],
+  "areaM2": 1252
+ },
+ "podiums": [],
+ "osm": {
+  "name": "33 North Dearborn Building",
+  "addr:housenumber": "33",
+  "addr:street": "North Dearborn Street",
+  "building": "office",
+  "building:levels": "25",
+  "chicago:building_id": "355522"
+ },
+ "parts": [],
+ "city": {
+  "address": "19-33 N DEARBORN ST",
+  "name": "33 N DEARBORN BUILDING",
+  "stories": 25.0,
+  "yearBuilt": 1966.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 95.0
+ }
+}

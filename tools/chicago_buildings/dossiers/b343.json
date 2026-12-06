@@ -1,0 +1,57 @@
+{
+ "building": "b343",
+ "name": "1212 South Michigan",
+ "osmRef": "way/151477506",
+ "layout": {
+  "xz": [
+   -60.7,
+   199.4
+  ],
+  "heightM": 118.0,
+  "levels": 31,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    8.0,
+    23.5
+   ],
+   [
+    7.0,
+    -24.5
+   ],
+   [
+    -8.0,
+    -25.5
+   ],
+   [
+    -8.5,
+    25.0
+   ],
+   [
+    5.5,
+    26.0
+   ]
+  ],
+  "areaM2": 794
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1212 South Michigan",
+  "addr:housenumber": "1212",
+  "addr:street": "South Michigan Avenue",
+  "building": "apartments",
+  "building:levels": "31",
+  "chicago:building_id": "371292"
+ },
+ "parts": [],
+ "city": {
+  "address": "1208-1234 S MICHIGAN AVE",
+  "name": "1212 SOUTH MICHIGAN",
+  "stories": 31.0,
+  "yearBuilt": 1980.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 118.0
+ }
+}

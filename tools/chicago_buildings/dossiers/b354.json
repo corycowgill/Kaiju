@@ -1,0 +1,65 @@
+{
+ "building": "b354",
+ "name": "West77 Apartments",
+ "osmRef": "way/210680298",
+ "layout": {
+  "xz": [
+   -164.8,
+   -411.7
+  ],
+  "heightM": 95.0,
+  "levels": 25,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -30.0,
+    7.5
+   ],
+   [
+    11.0,
+    13.5
+   ],
+   [
+    30.0,
+    13.0
+   ],
+   [
+    30.0,
+    -5.0
+   ],
+   [
+    18.0,
+    -5.0
+   ],
+   [
+    -9.5,
+    -13.5
+   ],
+   [
+    -30.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 1274
+ },
+ "podiums": [],
+ "osm": {
+  "name": "West77 Apartments",
+  "addr:housenumber": "77",
+  "addr:street": "West Huron Street",
+  "building": "apartments",
+  "building:levels": "25",
+  "chicago:building_id": "880563"
+ },
+ "parts": [],
+ "city": {
+  "address": "77-77 W HURON ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 95.0
+ }
+}

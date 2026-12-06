@@ -1,0 +1,61 @@
+{
+ "building": "b389",
+ "name": "Union Tower",
+ "osmRef": "way/150864798",
+ "layout": {
+  "xz": [
+   -343.5,
+   -23.2
+  ],
+  "heightM": 68.5,
+  "levels": 18,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    17.0,
+    -20.0
+   ],
+   [
+    17.0,
+    -22.5
+   ],
+   [
+    -23.0,
+    -22.0
+   ],
+   [
+    -22.0,
+    23.0
+   ],
+   [
+    23.0,
+    22.0
+   ],
+   [
+    22.0,
+    -20.0
+   ]
+  ],
+  "areaM2": 2002
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Union Tower",
+  "addr:housenumber": "550",
+  "addr:street": "West Van Buren Street",
+  "building": "office",
+  "building:levels": "18",
+  "chicago:building_id": "815880"
+ },
+ "parts": [],
+ "city": {
+  "address": "550-550 W VAN BUREN ST",
+  "name": "UNION TOWER",
+  "stories": 18.0,
+  "yearBuilt": 1998.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 68.5
+ }
+}

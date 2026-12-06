@@ -1,0 +1,53 @@
+{
+ "building": "b358",
+ "name": "Burnham Park Plaza",
+ "osmRef": "way/149372342",
+ "layout": {
+  "xz": [
+   -94,
+   108.7
+  ],
+  "heightM": 72.0,
+  "levels": 19,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    24.5,
+    -21.5
+   ],
+   [
+    -25.5,
+    -20.0
+   ],
+   [
+    -24.5,
+    21.5
+   ],
+   [
+    25.0,
+    19.5
+   ]
+  ],
+  "areaM2": 2054
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Burnham Park Plaza",
+  "addr:housenumber": "826-828",
+  "addr:street": "South Wabash Avenue",
+  "building": "apartments",
+  "building:levels": "19",
+  "chicago:building_id": "367873"
+ },
+ "parts": [],
+ "city": {
+  "address": "826-828 S WABASH AVE",
+  "name": "BURNHAM PARK PLAZA",
+  "stories": 19.0,
+  "yearBuilt": 1915.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 72.0
+ }
+}

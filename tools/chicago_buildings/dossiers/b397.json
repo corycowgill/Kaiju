@@ -1,0 +1,67 @@
+{
+ "building": "b397",
+ "name": "Residence Inn Chicago Downtown Magnificent Mile",
+ "osmRef": "way/210679194",
+ "layout": {
+  "xz": [
+   -71.3,
+   -394.1
+  ],
+  "heightM": 68.5,
+  "levels": 18,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -22.5,
+    19.0
+   ],
+   [
+    8.0,
+    18.5
+   ],
+   [
+    8.0,
+    22.5
+   ],
+   [
+    23.0,
+    22.0
+   ],
+   [
+    22.5,
+    -23.5
+   ],
+   [
+    -15.5,
+    -22.5
+   ],
+   [
+    -23.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 1920
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Residence Inn Chicago Downtown Magnificent Mile",
+  "addr:housenumber": "101",
+  "addr:street": "East Erie Street",
+  "building": "yes",
+  "building:levels": "18",
+  "chicago:building_id": "342981",
+  "website": "https://www.marriott.com/en-us/hotels/chigr-residence-inn-chicago-downtown-magnificent-mile/overview/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "101-111 E ERIE ST",
+  "name": "",
+  "stories": 18.0,
+  "yearBuilt": 1985.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 68.5
+ }
+}

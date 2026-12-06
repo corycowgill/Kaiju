@@ -1,0 +1,57 @@
+{
+ "building": "b401",
+ "name": "Zurich",
+ "osmRef": "way/210270722",
+ "layout": {
+  "xz": [
+   -347,
+   -166.7
+  ],
+  "heightM": 61.0,
+  "levels": 16,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    21.5,
+    -26.5
+   ],
+   [
+    -23.0,
+    -26.0
+   ],
+   [
+    -22.0,
+    26.5
+   ],
+   [
+    20.5,
+    25.5
+   ],
+   [
+    23.0,
+    23.5
+   ]
+  ],
+  "areaM2": 2337
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Zurich",
+  "addr:housenumber": "550",
+  "addr:street": "West Washington Boulevard",
+  "building": "commercial",
+  "building:levels": "16",
+  "chicago:building_id": "814489"
+ },
+ "parts": [],
+ "city": {
+  "address": "550-550 W WASHINGTON BLVD",
+  "name": "ZURICH INSURANCE CO.",
+  "stories": 16.0,
+  "yearBuilt": 2000.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 61.0
+ }
+}

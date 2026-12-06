@@ -1,0 +1,48 @@
+{
+ "building": "b437",
+ "name": "Homewood Suites by Hilton Chicago Downtown",
+ "osmRef": "way/686333247",
+ "layout": {
+  "xz": [
+   -91.1,
+   -351.5
+  ],
+  "heightM": 76.0,
+  "levels": 20,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -30.0,
+    10.5
+   ],
+   [
+    30.0,
+    9.0
+   ],
+   [
+    29.5,
+    -10.5
+   ],
+   [
+    -30.0,
+    -9.5
+   ]
+  ],
+  "areaM2": 1180
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Homewood Suites by Hilton Chicago Downtown",
+  "addr:housenumber": "40",
+  "addr:street": "East Grand Avenue",
+  "building": "hotel",
+  "building:levels": "20",
+  "website": "https://www.hilton.com/en/hotels/chihwhw-homewood-suites-chicago-downtown/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 76.0
+ }
+}

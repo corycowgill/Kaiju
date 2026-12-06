@@ -1,0 +1,53 @@
+{
+ "building": "b394",
+ "name": "",
+ "osmRef": "way/153734164",
+ "layout": {
+  "xz": [
+   40.1,
+   -429.9
+  ],
+  "heightM": 72.0,
+  "levels": 19,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    13.5,
+    -32.0
+   ],
+   [
+    -14.0,
+    -31.5
+   ],
+   [
+    -13.0,
+    31.5
+   ],
+   [
+    14.5,
+    31.0
+   ]
+  ],
+  "areaM2": 1733
+ },
+ "podiums": [],
+ "osm": {
+  "old_name": "Rehabilitation Institute of Chicago",
+  "addr:housenumber": "345",
+  "addr:street": "East Superior Street",
+  "building": "university",
+  "building:levels": "19",
+  "chicago:building_id": "339641"
+ },
+ "parts": [],
+ "city": {
+  "address": "345-345 E SUPERIOR ST",
+  "name": "REHABILITATION INSTITUTE OF CHICAGO",
+  "stories": 19.0,
+  "yearBuilt": 1973.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 72.0
+ }
+}

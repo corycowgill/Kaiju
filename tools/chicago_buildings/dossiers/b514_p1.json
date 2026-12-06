@@ -1,0 +1,121 @@
+{
+ "building": "b514_p1",
+ "name": "Metropolitan Place",
+ "osmRef": "way/145814409",
+ "layout": {
+  "xz": [
+   -325.5,
+   -80.8
+  ],
+  "heightM": 42.0,
+  "levels": 11,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -48.5,
+    -28.5
+   ],
+   [
+    -48.5,
+    29.0
+   ],
+   [
+    49.5,
+    27.5
+   ],
+   [
+    48.5,
+    -29.5
+   ]
+  ],
+  "areaM2": 5582
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Metropolitan Place",
+  "addr:housenumber": "130",
+  "addr:street": "South Canal Street",
+  "building": "apartments",
+  "building:levels": "11",
+  "chicago:building_id": "358412"
+ },
+ "parts": [
+  {
+   "osm": "way/685624522",
+   "poly": [
+    [
+     -31.34,
+     2.19
+    ],
+    [
+     28.35,
+     1.4
+    ],
+    [
+     28.99,
+     28.16
+    ],
+    [
+     49.3,
+     27.34
+    ],
+    [
+     48.48,
+     -29.66
+    ],
+    [
+     -48.44,
+     -28.29
+    ],
+    [
+     -48.44,
+     28.77
+    ],
+    [
+     -31.01,
+     28.44
+    ]
+   ],
+   "top": 39.6,
+   "min": 0.0,
+   "areaM2": 3983
+  },
+  {
+   "osm": "way/685624517",
+   "poly": [
+    [
+     28.35,
+     1.4
+    ],
+    [
+     -31.34,
+     2.19
+    ],
+    [
+     -31.01,
+     28.44
+    ],
+    [
+     28.99,
+     28.16
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 1586
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 39.6,
+ "city": {
+  "address": "130-130 S CANAL ST",
+  "name": "",
+  "stories": 11.0,
+  "yearBuilt": 1999.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 42.0,
+  "parts": 39.6
+ }
+}

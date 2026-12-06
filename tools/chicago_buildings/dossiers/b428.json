@@ -1,0 +1,93 @@
+{
+ "building": "b428",
+ "name": "Fisher Building",
+ "osmRef": "way/73672919",
+ "layout": {
+  "xz": [
+   -136.8,
+   -26.6
+  ],
+  "heightM": 84.0,
+  "levels": 20,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    11.5,
+    22.5
+   ],
+   [
+    10.5,
+    -23.0
+   ],
+   [
+    -11.5,
+    -22.5
+   ],
+   [
+    -10.0,
+    22.5
+   ]
+  ],
+  "areaM2": 984
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Fisher Building",
+  "addr:housenumber": "343",
+  "addr:street": "South Dearborn Street",
+  "building": "office",
+  "height": "84",
+  "building:levels": "20",
+  "wikidata": "Q5454770",
+  "wikipedia": "en:Fisher Building (Chicago)",
+  "chicago:building_id": "814824",
+  "heritage": "2"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5454770",
+  "label": "Fisher Building",
+  "description": "office building in Chicago, United States of America",
+  "architect": [
+   "D. H. Burnham & Company"
+  ],
+  "style": [
+   "Chicago School"
+  ],
+  "images": [
+   "2010-03-03 1968x2952 chicago fisher building.jpg"
+  ],
+  "commonsCategory": "Fisher Building (Chicago)",
+  "enwiki": "Fisher Building (Chicago)"
+ },
+ "wikipedia": {
+  "title": "Fisher Building (Chicago)",
+  "infoboxImage": "2010-03-03_1968x2952_chicago_fisher_building.jpg",
+  "infobox": {
+   "architect": "D.H. Burnham & Company; Atwood, Charles"
+  },
+  "lead": "The Fisher Building is 20-story, neo-Gothic landmark building located at 343 South Dearborn Street in the Chicago Loop community area of Chicago. Commissioned by paper magnate Lucius Fisher, the original building was completed in 1896 by D.H. Burnham & Company with an addition later added in 1907.\n\nScholar Thomas Leslie says that there are good reasons to consider the Fisher Building the first modern skyscraper, though it is a complex question."
+ },
+ "city": {
+  "address": "343-343 S DEARBORN ST",
+  "name": "FISHER BUILDING",
+  "stories": 20.0,
+  "yearBuilt": 1906.0
+ },
+ "photos": [
+  {
+   "file": "2010-03-03_1968x2952_chicago_fisher_building.jpg",
+   "cache": "photos/b428_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2010-03-03_1968x2952_chicago_fisher_building.jpg"
+  },
+  {
+   "file": "2010-03-03 1968x2952 chicago fisher building.jpg",
+   "cache": "photos/b428_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2010-03-03_1968x2952_chicago_fisher_building.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 84.0,
+  "osm": 84.0
+ }
+}

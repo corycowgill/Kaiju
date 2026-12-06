@@ -1,0 +1,52 @@
+{
+ "building": "b412",
+ "name": "Library Tower",
+ "osmRef": "way/148517228",
+ "layout": {
+  "xz": [
+   -120,
+   19.5
+  ],
+  "heightM": 61.0,
+  "levels": 16,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -16.0,
+    -36.5
+   ],
+   [
+    -14.5,
+    37.5
+   ],
+   [
+    15.5,
+    37.0
+   ],
+   [
+    14.0,
+    -37.5
+   ]
+  ],
+  "areaM2": 2229
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Library Tower",
+  "addr:housenumber": "518",
+  "addr:street": "South State Street",
+  "building": "apartments",
+  "building:levels": "16",
+  "wikidata": "Q6542530"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6542530",
+  "label": "Library Tower",
+  "description": null
+ },
+ "photos": [],
+ "heights": {
+  "layout": 61.0
+ }
+}

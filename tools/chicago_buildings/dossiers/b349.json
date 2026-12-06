@@ -1,0 +1,112 @@
+{
+ "building": "b349",
+ "name": "",
+ "osmRef": "way/149372346",
+ "layout": {
+  "xz": [
+   -353.9,
+   -51.8
+  ],
+  "heightM": 68.5,
+  "levels": 18,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    23.0,
+    -26.0
+   ],
+   [
+    -24.0,
+    -25.5
+   ],
+   [
+    -23.0,
+    26.5
+   ],
+   [
+    23.5,
+    26.0
+   ]
+  ],
+  "areaM2": 2431
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "565",
+  "addr:street": "West Quincy Street",
+  "building": "apartments",
+  "building:levels": "18",
+  "chicago:building_id": "359775"
+ },
+ "parts": [
+  {
+   "osm": "way/685625786",
+   "poly": [
+    [
+     -5.32,
+     -4.87
+    ],
+    [
+     23.13,
+     -5.33
+    ],
+    [
+     22.81,
+     -26.13
+    ],
+    [
+     -24.06,
+     -25.37
+    ],
+    [
+     -23.22,
+     26.52
+    ],
+    [
+     -4.82,
+     26.21
+    ]
+   ],
+   "top": 64.8,
+   "min": 0.0,
+   "areaM2": 1547
+  },
+  {
+   "osm": "way/685625785",
+   "poly": [
+    [
+     23.13,
+     -5.33
+    ],
+    [
+     -5.32,
+     -4.87
+    ],
+    [
+     -4.82,
+     26.21
+    ],
+    [
+     23.64,
+     25.76
+    ]
+   ],
+   "top": 25.2,
+   "min": 0.0,
+   "areaM2": 885
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 64.8,
+ "city": {
+  "address": "231-231 S JEFFERSON ST",
+  "name": "",
+  "stories": 7.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 68.5,
+  "parts": 64.8
+ }
+}

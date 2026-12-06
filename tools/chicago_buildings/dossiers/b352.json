@@ -1,0 +1,89 @@
+{
+ "building": "b352",
+ "name": "Railway Exchange Building",
+ "osmRef": "way/124873931",
+ "layout": {
+  "xz": [
+   -69,
+   -57.7
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    26.5,
+    25.5
+   ],
+   [
+    25.5,
+    -26.0
+   ],
+   [
+    -26.5,
+    -25.5
+   ],
+   [
+    -25.5,
+    27.0
+   ]
+  ],
+  "areaM2": 2705
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Railway Exchange Building",
+  "addr:housenumber": "224-226",
+  "addr:street": "South Michigan Avenue",
+  "building": "office",
+  "building:levels": "17",
+  "building:colour": "tan",
+  "wikidata": "Q7419507",
+  "wikipedia": "en:Railway Exchange Building (Chicago)",
+  "chicago:building_id": "258603"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7419507",
+  "label": "Railway Exchange Building",
+  "description": "building in Chicago (between Michigan Ave. & Jackson Blvd.)",
+  "architect": [
+   "D. H. Burnham & Company"
+  ],
+  "style": [
+   "Chicago School"
+  ],
+  "images": [
+   "Railway Exchange Building - Chicago (51575329179).jpg"
+  ],
+  "commonsCategory": "Santa Fe Building (Chicago)",
+  "enwiki": "Railway Exchange Building (Chicago)"
+ },
+ "wikipedia": {
+  "title": "Railway Exchange Building (Chicago)",
+  "infoboxImage": "Railway Exchange Building - Chicago (51575329179).jpg",
+  "infobox": {
+   "architect": "D. H. Burnham & CompanyF. P. Dinkelberg"
+  },
+  "lead": "The Railway Exchange Building, also known as Santa Fe Building, is a 17-story office building in the Historic Michigan Boulevard District of the Loop community area of Chicago in Cook County, Illinois, United States. It was designed by Frederick P. Dinkelberg of D. H. Burnham & Company in the Chicago style. Dinkelberg was also the associate designer to Daniel Burnham for the Flatiron Building in New York City.\n\nIt opened in 1904 at 224 South Michigan Avenue.\n\nThe building is recognizable by the large \"Motorola\" logo on the roof, which is visible from Grant Park across Michigan Ave and from Lake Michigan. It is also notable for the round, porthole-like windows along the cornice. The center of the building features a lightwell, which was covered with a skylight in the 1980s.",
+  "sections": {
+   "Architecture": "The formal entrance to the building is located on Jackson Boulevard, which in 1904 was a more important street than Michigan Avenue. The impressive entrance is believed to have been required by Daniel Burnham, head of the architectural firm and the building's main stockholder. The firm moved its offices to the fourteenth floor, and Burnham's descendants continued ownership in the building until 1952. This Chicago School of Architecture building with Beaux Arts detailing is organized as a classicization of John Wellborn Root's Rookery. A street-level, two-story enclosed court designed in a symmetrical Beaux-Arts style was surmounted by an open lightwell which was surrounded by a ring of offices. By the formal arched entrance on Jackson Boulevard, a large staircase led to shops and a second-floor balcony. White-glazed terracotta sheaths the exterior façade and interior court and the lightwell is lined with white-glazed brick. Classical designs were used for the ornamental dentils, balusters, and column capitals. The building is completely steel-framed. In July 2012, the Santa Fe sign was replaced with an illuminated Motorola sign when Motorola Solutions began a lease on one floor of the building. The Santa Fe letters were given to the Illinois Railway Museum. After a four-year restoration, the sign was put on display at the museum in 2016.\n \nThe building is significant as a historic site because Daniel Burnham and his staff made the 1909 Plan of Chicago in a penthouse on the no"
+  }
+ },
+ "city": {
+  "address": "224-226 S MICHIGAN AVE",
+  "name": "RAILWAY EXCHANGE / CHICAGO ARCHITECTURE CENTER",
+  "stories": 16.0,
+  "yearBuilt": 1904.0
+ },
+ "photos": [
+  {
+   "file": "Railway Exchange Building - Chicago (51575329179).jpg",
+   "cache": "photos/b352_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Railway_Exchange_Building_-_Chicago_%2851575329179%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 64.5
+ }
+}

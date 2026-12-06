@@ -1,0 +1,65 @@
+{
+ "building": "b383",
+ "name": "Randolph-Wells Building",
+ "osmRef": "way/147397552",
+ "layout": {
+  "xz": [
+   -222.9,
+   -179.5
+  ],
+  "heightM": 87.5,
+  "levels": 23,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -12.5,
+    -23.0
+   ],
+   [
+    -12.0,
+    18.5
+   ],
+   [
+    -4.5,
+    19.0
+   ],
+   [
+    -4.5,
+    27.5
+   ],
+   [
+    12.5,
+    27.5
+   ],
+   [
+    11.5,
+    -28.0
+   ],
+   [
+    -6.0,
+    -27.5
+   ]
+  ],
+  "areaM2": 1257
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Randolph-Wells Building",
+  "addr:housenumber": "205",
+  "addr:street": "West Randolph Street",
+  "building": "office",
+  "building:levels": "23",
+  "chicago:building_id": "354471"
+ },
+ "parts": [],
+ "city": {
+  "address": "205-205 W RANDOLPH ST",
+  "name": "RANDOLPH-WELLS BUILDING",
+  "stories": 23.0,
+  "yearBuilt": 1928.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 87.5
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "building": "b342",
+ "name": "41 East 8th Street",
+ "osmRef": "way/149372396",
+ "layout": {
+  "xz": [
+   -91.2,
+   98.3
+  ],
+  "heightM": 118.0,
+  "levels": 33,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    10.5,
+    20.5
+   ],
+   [
+    9.0,
+    -21.5
+   ],
+   [
+    -10.5,
+    -21.0
+   ],
+   [
+    -9.5,
+    21.0
+   ]
+  ],
+  "areaM2": 830
+ },
+ "podiums": [
+  "b534"
+ ],
+ "osm": {
+  "name": "41 East 8th Street",
+  "addr:housenumber": "41",
+  "addr:street": "East 8th Street",
+  "building": "apartments",
+  "height": "118",
+  "building:levels": "33"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 118.0,
+  "osm": 118.0
+ }
+}

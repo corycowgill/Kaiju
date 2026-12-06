@@ -1,0 +1,53 @@
+{
+ "building": "b335",
+ "name": "500 North Michigan",
+ "osmRef": "way/153320987",
+ "layout": {
+  "xz": [
+   -65.6,
+   -335.5
+  ],
+  "heightM": 95.0,
+  "levels": 25,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -23.0,
+    15.5
+   ],
+   [
+    23.5,
+    14.5
+   ],
+   [
+    22.5,
+    -15.0
+   ],
+   [
+    -23.5,
+    -14.0
+   ]
+  ],
+  "areaM2": 1365
+ },
+ "podiums": [],
+ "osm": {
+  "name": "500 North Michigan",
+  "addr:housenumber": "500",
+  "addr:street": "North Michigan Avenue",
+  "building": "office",
+  "building:levels": "25",
+  "chicago:building_id": "348062"
+ },
+ "parts": [],
+ "city": {
+  "address": "500-510 N MICHIGAN AVE",
+  "name": "500 N MICHIGAN",
+  "stories": 25.0,
+  "yearBuilt": 1972.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 95.0
+ }
+}

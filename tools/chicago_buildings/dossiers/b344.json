@@ -1,0 +1,52 @@
+{
+ "building": "b344",
+ "name": "",
+ "osmRef": "way/149372356",
+ "layout": {
+  "xz": [
+   -344.4,
+   -51.9
+  ],
+  "heightM": 68.5,
+  "levels": 18,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -24.0,
+    26.5
+   ],
+   [
+    25.0,
+    25.5
+   ],
+   [
+    24.0,
+    -26.5
+   ],
+   [
+    -24.5,
+    -25.5
+   ]
+  ],
+  "areaM2": 2536
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "550",
+  "addr:street": "West Jackson Boulevard",
+  "building": "commercial",
+  "building:levels": "18",
+  "chicago:building_id": "814778"
+ },
+ "parts": [],
+ "city": {
+  "address": "550-570 W JACKSON BLVD",
+  "name": "",
+  "stories": 18.0,
+  "yearBuilt": 2002.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 68.5
+ }
+}

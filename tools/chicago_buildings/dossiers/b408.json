@@ -1,0 +1,48 @@
+{
+ "building": "b408",
+ "name": "Harris Bank East Building",
+ "osmRef": "way/147013358",
+ "layout": {
+  "xz": [
+   -172.1,
+   -96.7
+  ],
+  "heightM": 87.5,
+  "levels": 23,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -11.0,
+    24.5
+   ],
+   [
+    12.0,
+    24.0
+   ],
+   [
+    10.5,
+    -24.0
+   ],
+   [
+    -12.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 1093
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Harris Bank East Building",
+  "alt_name": "The Monroe Residences and Hotel",
+  "addr:housenumber": "111",
+  "addr:street": "West Monroe Street",
+  "building": "office",
+  "building:levels": "23",
+  "building:material": "metal"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 87.5
+ }
+}

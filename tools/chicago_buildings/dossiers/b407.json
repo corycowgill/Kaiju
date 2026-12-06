@@ -1,0 +1,54 @@
+{
+ "building": "b407",
+ "name": "Aloft Chicago - Magnificent Mile",
+ "osmRef": "way/210679751",
+ "layout": {
+  "xz": [
+   -6.3,
+   -378.6
+  ],
+  "heightM": 91.0,
+  "levels": 24,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -13.5,
+    18.5
+   ],
+   [
+    14.0,
+    18.0
+   ],
+   [
+    13.5,
+    -18.5
+   ],
+   [
+    -14.5,
+    -18.0
+   ]
+  ],
+  "areaM2": 1013
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Aloft Chicago - Magnificent Mile",
+  "addr:housenumber": "237",
+  "addr:street": "East Ontario Street",
+  "building": "hotel",
+  "building:levels": "24",
+  "chicago:building_id": "880213",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "237-237 E ONTARIO ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 91.0
+ }
+}

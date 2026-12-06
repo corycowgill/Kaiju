@@ -1,0 +1,54 @@
+{
+ "building": "b415",
+ "name": "Columbia College South Campus Building",
+ "osmRef": "way/147077315",
+ "layout": {
+  "xz": [
+   -67.1,
+   53.5
+  ],
+  "heightM": 80.0,
+  "levels": 21,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -26.0,
+    -11.0
+   ],
+   [
+    -26.0,
+    13.0
+   ],
+   [
+    26.5,
+    11.5
+   ],
+   [
+    26.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 1254
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Columbia College South Campus Building",
+  "addr:housenumber": "624-628",
+  "addr:street": "South Michigan Avenue",
+  "building": "college",
+  "building:levels": "21",
+  "building:colour": "brown",
+  "chicago:building_id": "814918"
+ },
+ "parts": [],
+ "city": {
+  "address": "624-630 S MICHIGAN AVE",
+  "name": "THE BLACKSTONE",
+  "stories": 21.0,
+  "yearBuilt": 1910.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 80.0
+ }
+}

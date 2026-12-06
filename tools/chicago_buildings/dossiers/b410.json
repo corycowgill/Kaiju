@@ -1,0 +1,70 @@
+{
+ "building": "b410",
+ "name": "Chicago Fire Department Engine Company 42",
+ "osmRef": "way/153291613",
+ "layout": {
+  "xz": [
+   -154.3,
+   -322.3
+  ],
+  "heightM": 80.0,
+  "levels": 21,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -15.0,
+    -16.5
+   ],
+   [
+    -15.0,
+    -13.5
+   ],
+   [
+    -21.5,
+    -13.0
+   ],
+   [
+    -21.0,
+    3.0
+   ],
+   [
+    -14.5,
+    3.0
+   ],
+   [
+    -14.0,
+    17.5
+   ],
+   [
+    21.0,
+    17.0
+   ],
+   [
+    20.5,
+    -17.5
+   ]
+  ],
+  "areaM2": 1316
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chicago Fire Department Engine Company 42",
+  "addr:housenumber": "55",
+  "addr:street": "West Illinois Street",
+  "building": "fire_station",
+  "building:levels": "21",
+  "chicago:building_id": "349012",
+  "amenity": "fire_station"
+ },
+ "parts": [],
+ "city": {
+  "address": "444-444 N DEARBORN ST",
+  "name": "COURT HOUSE PLACE",
+  "stories": 21.0,
+  "yearBuilt": 1926.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 80.0
+ }
+}

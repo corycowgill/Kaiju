@@ -1,0 +1,52 @@
+{
+ "building": "b393",
+ "name": "",
+ "osmRef": "way/210679628",
+ "layout": {
+  "xz": [
+   -37.6,
+   -360.9
+  ],
+  "heightM": 99.0,
+  "levels": 26,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -16.0,
+    -15.0
+   ],
+   [
+    -15.0,
+    15.0
+   ],
+   [
+    16.0,
+    15.0
+   ],
+   [
+    15.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 938
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "167",
+  "addr:street": "East Ohio Street",
+  "building": "yes",
+  "building:levels": "26",
+  "chicago:building_id": "847025"
+ },
+ "parts": [],
+ "city": {
+  "address": "167-167 E OHIO ST",
+  "name": "",
+  "stories": 5.0,
+  "yearBuilt": 2007.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 99.0
+ }
+}

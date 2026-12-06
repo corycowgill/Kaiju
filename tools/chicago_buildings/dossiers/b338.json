@@ -1,0 +1,101 @@
+{
+ "building": "b338",
+ "name": "303 West Madison",
+ "osmRef": "way/145890499",
+ "layout": {
+  "xz": [
+   -246.2,
+   -123.3
+  ],
+  "heightM": 99.0,
+  "levels": 26,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    10.5,
+    -28.5
+   ],
+   [
+    -11.5,
+    -28.5
+   ],
+   [
+    -10.5,
+    29.0
+   ],
+   [
+    11.0,
+    28.5
+   ]
+  ],
+  "areaM2": 1245
+ },
+ "podiums": [],
+ "osm": {
+  "name": "303 West Madison",
+  "addr:housenumber": "303",
+  "addr:street": "West Madison Street",
+  "building": "office",
+  "building:levels": "26",
+  "chicago:building_id": "814582",
+  "website": "http://303westmadison.com/home.axis"
+ },
+ "parts": [
+  {
+   "osm": "way/1581003334",
+   "poly": [
+    [
+     -14.68,
+     -26.78
+    ],
+    [
+     -11.36,
+     -22.45
+    ],
+    [
+     -10.56,
+     22.31
+    ],
+    [
+     -13.85,
+     27.7
+    ],
+    [
+     -14.2,
+     9.4
+    ],
+    [
+     -15.1,
+     8.69
+    ],
+    [
+     -15.34,
+     -7.72
+    ],
+    [
+     -14.58,
+     -8.6
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 183,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#B4B1A7"
+  }
+ ],
+ "partsCoverage": 0.15,
+ "partsTopM": 18.0,
+ "city": {
+  "address": "301-307 W MADISON ST",
+  "name": "NW MUTUAL LIFE / 303 WEST MADISON",
+  "stories": 26.0,
+  "yearBuilt": 1987.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 99.0,
+  "parts": 18.0
+ }
+}

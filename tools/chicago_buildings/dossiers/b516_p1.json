@@ -1,0 +1,53 @@
+{
+ "building": "b516_p1",
+ "name": "DePaul Center",
+ "osmRef": "way/35601478",
+ "layout": {
+  "xz": [
+   -107.4,
+   -34.1
+  ],
+  "heightM": 42.0,
+  "levels": 11,
+  "heightSource": "osm",
+  "footprint": [
+   [
+    -23.0,
+    -54.5
+   ],
+   [
+    -21.0,
+    55.0
+   ],
+   [
+    23.0,
+    54.0
+   ],
+   [
+    20.5,
+    -55.5
+   ]
+  ],
+  "areaM2": 4793
+ },
+ "podiums": [],
+ "osm": {
+  "name": "DePaul Center",
+  "addr:housenumber": "1",
+  "addr:street": "East Jackson Boulevard",
+  "building": "university",
+  "building:levels": "11",
+  "chicago:building_id": "360285"
+ },
+ "parts": [],
+ "city": {
+  "address": "1-1 E JACKSON BLVD",
+  "name": "DEPAUL (UNIVERSITY) CENTER",
+  "stories": 11.0,
+  "yearBuilt": 1911.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 42.0
+ }
+}

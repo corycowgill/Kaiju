@@ -1,0 +1,80 @@
+{
+ "building": "b336",
+ "name": "AMLI 900",
+ "osmRef": "way/185528573",
+ "layout": {
+  "xz": [
+   -170.7,
+   125.6
+  ],
+  "heightM": 77.5,
+  "levels": 24,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -17.5,
+    -40.0
+   ],
+   [
+    -20.5,
+    -15.5
+   ],
+   [
+    -16.0,
+    8.5
+   ],
+   [
+    -1.0,
+    8.5
+   ],
+   [
+    0.5,
+    40.5
+   ],
+   [
+    18.5,
+    40.0
+   ],
+   [
+    20.0,
+    12.0
+   ],
+   [
+    15.5,
+    -12.0
+   ],
+   [
+    4.5,
+    -11.0
+   ],
+   [
+    4.0,
+    -40.0
+   ]
+  ],
+  "areaM2": 1994
+ },
+ "podiums": [],
+ "osm": {
+  "name": "AMLI 900",
+  "addr:housenumber": "900",
+  "addr:street": "South Clark Street",
+  "building": "apartments",
+  "height": "77.7",
+  "building:levels": "24",
+  "chicago:building_id": "886064",
+  "website": "https://www.amli.com/apartments/chicago/south-loop/chicago/900-s-clark/"
+ },
+ "parts": [],
+ "city": {
+  "address": "900-900 S CLARK ST",
+  "name": "AMLI 900",
+  "stories": 24.0,
+  "yearBuilt": 2008.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 77.5,
+  "osm": 77.7
+ }
+}

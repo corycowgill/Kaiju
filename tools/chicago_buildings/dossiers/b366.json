@@ -1,0 +1,63 @@
+{
+ "building": "b366",
+ "name": "The Grand on Grand",
+ "osmRef": "way/210680526",
+ "layout": {
+  "xz": [
+   -226.7,
+   -351.4
+  ],
+  "heightM": 87.0,
+  "levels": 28,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -17.0,
+    -22.0
+   ],
+   [
+    -16.5,
+    22.5
+   ],
+   [
+    7.5,
+    22.0
+   ],
+   [
+    7.5,
+    9.5
+   ],
+   [
+    16.5,
+    9.0
+   ],
+   [
+    16.5,
+    -22.5
+   ]
+  ],
+  "areaM2": 1363
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Grand on Grand",
+  "addr:housenumber": "200",
+  "addr:street": "West Grand Avenue",
+  "building": "apartments",
+  "height": "87",
+  "building:levels": "28",
+  "chicago:building_id": "815885"
+ },
+ "parts": [],
+ "city": {
+  "address": "200-200 W GRAND AVE",
+  "name": "THE GRAND ON GRAND",
+  "stories": 28.0,
+  "yearBuilt": 2004.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 87.0,
+  "osm": 87.0
+ }
+}

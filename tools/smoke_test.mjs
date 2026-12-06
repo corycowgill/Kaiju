@@ -928,6 +928,39 @@ const sceneTotals = () => {
   scene.traverse((o) => { if (o.onBeforeRender !== base) o.onBeforeRender(null, scene, cam); });
 }
 const totals = sceneTotals();
+// Draws a real frame can issue: meshes whose bounds meet the game camera's frustum (70 deg,
+// far 2000), worst and mean over chase-camera spots across the map, 8 headings each. The scene
+// total above is the cap; this is what frustum culling leaves (LOD state as set above).
+const inView = (() => {
+  const meshes = [];
+  scene.traverseVisible((o) => {
+    if (!o.isMesh || !o.geometry.attributes.position) return;
+    if (o.isInstancedMesh ? !o.count : false) return;
+    let sphere = null;
+    if (o.frustumCulled) {
+      if (o.isInstancedMesh) { if (!o.boundingSphere) o.computeBoundingSphere(); sphere = o.boundingSphere.clone(); }
+      else { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); sphere = o.geometry.boundingSphere.clone(); }
+      o.updateWorldMatrix(true, false); sphere.applyMatrix4(o.matrixWorld);
+    }
+    meshes.push(sphere);
+  });
+  const sp = (res && res.spawn) || { x: 0, z: 0 };
+  const cam = new THREE.PerspectiveCamera(70, 16 / 9, 0.5, 2000), fr = new THREE.Frustum(), pm = new THREE.Matrix4();
+  let max = 0, sum = 0, n = 0;
+  for (const [dx, dz] of [[0, 0], [150, 0], [-150, 0], [0, 150], [0, -150], [300, 300], [-300, -300]]) {
+    for (let k = 0; k < 8; k++) {
+      const a = k * Math.PI / 4;
+      cam.position.set(sp.x + dx, 40, sp.z + dz);
+      cam.lookAt(sp.x + dx + Math.sin(a) * 100, 25, sp.z + dz + Math.cos(a) * 100);
+      cam.updateMatrixWorld(true);
+      fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+      let c = 0;
+      for (const s of meshes) if (!s || fr.intersectsSphere(s)) c++;
+      max = Math.max(max, c); sum += c; n++;
+    }
+  }
+  return { max, mean: Math.round(sum / n) };
+})();
 if(level==='chicago') {
   if(!world.chicagoSurfaceWear || world.chicagoSurfaceWear.sources<1 || world.chicagoSurfaceWear.bytes>256*256*4)fail('Chicago localized wear field missing or over budget');
   const surfaces=new Set();
@@ -1006,7 +1039,7 @@ if (process.env.SMOKE_ASSETS) {
   fs.appendFileSync(process.env.SMOKE_ASSETS, JSON.stringify({ config: `${device} ${tier} ${level}`, rows }) + '\n');
 }
 { const rej = city.lod1Rejected(); if (rej.size) summary += `${rej.size} LOD1 twins kept at LOD0 (shape mismatch: ${[...rej.keys()].map((u) => u.split('/').pop()).join(', ')}); `; }
-summary += `${res && res.buildings ? res.buildings.length : 0} buildings, scene ${totals.draws} meshes (${totals.shadowDraws} cast), ${(totals.tris / 1e6).toFixed(2)}M tris, ${litPrograms} lit programs; `;
+summary += `${res && res.buildings ? res.buildings.length : 0} buildings, scene ${totals.draws} meshes (${totals.shadowDraws} cast; in view max ${inView.max}, mean ${inView.mean}), ${(totals.tris / 1e6).toFixed(2)}M tris, ${litPrograms} lit programs; `;
 // Chicago budget (desktop): Tokyo's own totals with this counter (desktop HIGH ~710 meshes /
 // ~5.0M tris) plus ~15%; phones: the MED target of ~450 draws and 4-5M tris (Tokyo MED: ~365 / ~2.3M)
 // No fetch after the run started (the up-front loading rule): every request listed

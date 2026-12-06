@@ -1,0 +1,58 @@
+{
+ "building": "b370",
+ "name": "Six North Michigan",
+ "osmRef": "way/126982631",
+ "layout": {
+  "xz": [
+   -70.2,
+   -140.2
+  ],
+  "heightM": 86.0,
+  "levels": 22,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    24.5,
+    -14.0
+   ],
+   [
+    -25.0,
+    -13.5
+   ],
+   [
+    -24.5,
+    14.0
+   ],
+   [
+    25.0,
+    13.5
+   ]
+  ],
+  "areaM2": 1362
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Six North Michigan",
+  "addr:housenumber": "6",
+  "addr:street": "North Michigan Avenue",
+  "building": "apartments",
+  "height": "86 m",
+  "building:levels": "22",
+  "start_date": "1899",
+  "architect": "Holabird & Roche;Schmidt, Garden & Martin",
+  "building:colour": "tan",
+  "chicago:building_id": "814561"
+ },
+ "parts": [],
+ "city": {
+  "address": "6-6 N MICHIGAN AVE",
+  "name": "6 N. MICHIGAN BUILDING",
+  "stories": 19.0,
+  "yearBuilt": 1899.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 86.0,
+  "osm": 86.0
+ }
+}

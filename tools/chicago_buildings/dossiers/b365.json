@@ -1,0 +1,55 @@
+{
+ "building": "b365",
+ "name": "Borg-Warner Building",
+ "osmRef": "way/124873918",
+ "layout": {
+  "xz": [
+   -69.3,
+   -73.2
+  ],
+  "heightM": 80.0,
+  "levels": 21,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -26.0,
+    -15.5
+   ],
+   [
+    -25.5,
+    16.0
+   ],
+   [
+    26.5,
+    14.5
+   ],
+   [
+    25.5,
+    -16.5
+   ]
+  ],
+  "areaM2": 1618
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Borg-Warner Building",
+  "addr:housenumber": "200",
+  "addr:street": "South Michigan Avenue",
+  "building": "office",
+  "building:levels": "21",
+  "building:colour": "lightblue",
+  "building:material": "glass",
+  "chicago:building_id": "814712"
+ },
+ "parts": [],
+ "city": {
+  "address": "200-200 S MICHIGAN AVE",
+  "name": "",
+  "stories": 21.0,
+  "yearBuilt": 1958.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 80.0
+ }
+}

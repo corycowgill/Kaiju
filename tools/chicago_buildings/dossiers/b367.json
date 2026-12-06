@@ -1,0 +1,71 @@
+{
+ "building": "b367",
+ "name": "Two River Place",
+ "osmRef": "way/210308545",
+ "layout": {
+  "xz": [
+   -374.8,
+   -424
+  ],
+  "heightM": 66.0,
+  "levels": 17,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -26.5,
+    -20.5
+   ],
+   [
+    -25.5,
+    24.0
+   ],
+   [
+    17.5,
+    23.0
+   ],
+   [
+    17.5,
+    19.5
+   ],
+   [
+    27.0,
+    19.0
+   ],
+   [
+    26.0,
+    -20.5
+   ],
+   [
+    18.0,
+    -20.0
+   ],
+   [
+    18.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 2337
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Two River Place",
+  "addr:housenumber": "718-720",
+  "addr:street": "North Larrabee Street",
+  "building": "apartments",
+  "height": "66",
+  "building:levels": "17",
+  "chicago:building_id": "825025"
+ },
+ "parts": [],
+ "city": {
+  "address": "718-720 N LARRABEE ST",
+  "name": "Two River Place",
+  "stories": 17.0,
+  "yearBuilt": 2004.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 66.0,
+  "osm": 66.0
+ }
+}

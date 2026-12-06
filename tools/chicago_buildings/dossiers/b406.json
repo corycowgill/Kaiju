@@ -1,0 +1,49 @@
+{
+ "building": "b406",
+ "name": "Cortland River North",
+ "osmRef": "way/304102672",
+ "layout": {
+  "xz": [
+   -235.5,
+   -332
+  ],
+  "heightM": 76.0,
+  "levels": 25,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    24.0,
+    -16.0
+   ],
+   [
+    -24.0,
+    -15.0
+   ],
+   [
+    -23.5,
+    15.5
+   ],
+   [
+    24.5,
+    15.0
+   ]
+  ],
+  "areaM2": 1476
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Cortland River North",
+  "addr:housenumber": "220",
+  "addr:street": "West Illinois Street",
+  "building": "apartments",
+  "height": "76",
+  "building:levels": "25",
+  "website": "https://cortland.com/apartments/cortland-river-north/"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 76.0,
+  "osm": 76.0
+ }
+}

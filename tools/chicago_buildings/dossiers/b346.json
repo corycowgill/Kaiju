@@ -1,0 +1,53 @@
+{
+ "building": "b346",
+ "name": "Transportation Building",
+ "osmRef": "way/148517232",
+ "layout": {
+  "xz": [
+   -144.3,
+   43.3
+  ],
+  "heightM": 83.5,
+  "levels": 22,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -10.0,
+    -45.0
+   ],
+   [
+    -8.5,
+    45.5
+   ],
+   [
+    10.0,
+    45.0
+   ],
+   [
+    8.5,
+    -45.5
+   ]
+  ],
+  "areaM2": 1675
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Transportation Building",
+  "addr:housenumber": "600",
+  "addr:street": "South Dearborn Street",
+  "building": "apartments",
+  "building:levels": "22",
+  "chicago:building_id": "364561"
+ },
+ "parts": [],
+ "city": {
+  "address": "600-620 S DEARBORN ST",
+  "name": "TRANSPORTATION BUILDING",
+  "stories": 22.0,
+  "yearBuilt": 1911.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 83.5
+ }
+}

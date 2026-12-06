@@ -1,0 +1,55 @@
+{
+ "building": "b385",
+ "name": "55 West Wacker",
+ "osmRef": "way/124865490",
+ "layout": {
+  "xz": [
+   -151.7,
+   -232.6
+  ],
+  "heightM": 78.0,
+  "levels": 16,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -18.0,
+    -22.0
+   ],
+   [
+    -17.5,
+    22.5
+   ],
+   [
+    18.5,
+    22.0
+   ],
+   [
+    18.0,
+    -21.5
+   ]
+  ],
+  "areaM2": 1584
+ },
+ "podiums": [],
+ "osm": {
+  "name": "55 West Wacker",
+  "addr:housenumber": "55",
+  "addr:street": "West Wacker Drive",
+  "building": "office",
+  "height": "78",
+  "building:levels": "16",
+  "chicago:building_id": "352493"
+ },
+ "parts": [],
+ "city": {
+  "address": "55-55 W WACKER DR",
+  "name": "LAKE SIDE BANK",
+  "stories": 16.0,
+  "yearBuilt": 1966.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 78.0,
+  "osm": 78.0
+ }
+}

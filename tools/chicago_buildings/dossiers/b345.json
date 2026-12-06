@@ -1,0 +1,50 @@
+{
+ "building": "b345",
+ "name": "Erie Centre",
+ "osmRef": "way/686179132",
+ "layout": {
+  "xz": [
+   -317.9,
+   -390.9
+  ],
+  "heightM": 80.0,
+  "levels": 23,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    30.5,
+    14.5
+   ],
+   [
+    30.5,
+    -15.5
+   ],
+   [
+    -31.5,
+    -14.5
+   ],
+   [
+    -30.5,
+    15.0
+   ]
+  ],
+  "areaM2": 1830
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Erie Centre",
+  "addr:housenumber": "401-441",
+  "addr:street": "West Erie Street",
+  "building": "apartments",
+  "height": "80",
+  "building:levels": "23",
+  "chicago:building_id": "880959"
+ },
+ "parts": [],
+ "city": null,
+ "photos": [],
+ "heights": {
+  "layout": 80.0,
+  "osm": 80.0
+ }
+}

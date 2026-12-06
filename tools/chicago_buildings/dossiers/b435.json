@@ -1,0 +1,54 @@
+{
+ "building": "b435",
+ "name": "Franklin-Lake Self Park",
+ "osmRef": "way/148680447",
+ "layout": {
+  "xz": [
+   -250.8,
+   -207.3
+  ],
+  "heightM": 49.5,
+  "levels": 13,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -26.5,
+    -27.0
+   ],
+   [
+    -25.0,
+    27.0
+   ],
+   [
+    26.5,
+    27.0
+   ],
+   [
+    25.5,
+    -27.0
+   ]
+  ],
+  "areaM2": 2794
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Franklin-Lake Self Park",
+  "addr:housenumber": "174",
+  "addr:street": "North Franklin Street",
+  "building": "yes",
+  "building:levels": "13",
+  "chicago:building_id": "353264",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "city": {
+  "address": "170-180 N FRANKLIN ST",
+  "name": "FRANKLIN LAKE SELF PARK",
+  "stories": 13.0,
+  "yearBuilt": 1990.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 49.5
+ }
+}

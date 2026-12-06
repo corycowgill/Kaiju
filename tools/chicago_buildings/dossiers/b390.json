@@ -1,0 +1,53 @@
+{
+ "building": "b390",
+ "name": "Streeterville Centre",
+ "osmRef": "way/210680514",
+ "layout": {
+  "xz": [
+   -12.6,
+   -397.6
+  ],
+  "heightM": 99.0,
+  "levels": 26,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -20.0,
+    -11.5
+   ],
+   [
+    -19.5,
+    13.0
+   ],
+   [
+    19.5,
+    12.0
+   ],
+   [
+    19.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 956
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Streeterville Centre",
+  "addr:housenumber": "233",
+  "addr:street": "East Erie Street",
+  "building": "apartments",
+  "building:levels": "26",
+  "chicago:building_id": "342804"
+ },
+ "parts": [],
+ "city": {
+  "address": "233-233 E ERIE ST",
+  "name": "STREETERVILLE CENTRE",
+  "stories": 26.0,
+  "yearBuilt": 1969.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 99.0
+ }
+}

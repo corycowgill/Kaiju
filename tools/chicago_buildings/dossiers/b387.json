@@ -1,0 +1,53 @@
+{
+ "building": "b387",
+ "name": "Garland Building",
+ "osmRef": "way/147397544",
+ "layout": {
+  "xz": [
+   -82.9,
+   -165.2
+  ],
+  "heightM": 80.0,
+  "levels": 21,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -24.5,
+    -15.5
+   ],
+   [
+    -24.5,
+    15.0
+   ],
+   [
+    25.0,
+    15.0
+   ],
+   [
+    24.5,
+    -15.5
+   ]
+  ],
+  "areaM2": 1502
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Garland Building",
+  "addr:housenumber": "111",
+  "addr:street": "North Wabash Avenue",
+  "building": "office",
+  "building:levels": "21",
+  "chicago:building_id": "355046"
+ },
+ "parts": [],
+ "city": {
+  "address": "101-115 N WABASH AVE",
+  "name": "GARLAND BULIDING",
+  "stories": 21.0,
+  "yearBuilt": 1915.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 80.0
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "building": "b374",
+ "name": "Heyworth Building",
+ "osmRef": "way/148164130",
+ "layout": {
+  "xz": [
+   -98.7,
+   -129.9
+  ],
+  "heightM": 86.0,
+  "levels": 19,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    27.5,
+    -12.5
+   ],
+   [
+    -28.0,
+    -11.0
+   ],
+   [
+    -27.5,
+    12.5
+   ],
+   [
+    28.0,
+    12.0
+   ]
+  ],
+  "areaM2": 1332
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Heyworth Building",
+  "addr:housenumber": "29",
+  "addr:street": "East Madison Street",
+  "building": "office",
+  "height": "86m",
+  "building:levels": "19",
+  "start_date": "1904",
+  "architect": "D. H. Burnham & Company",
+  "wikidata": "Q14687545",
+  "wikipedia": "en:Heyworth Building",
+  "chicago:building_id": "815100"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q14687545",
+  "label": "Heyworth Building",
+  "description": "building in Chicago, Illinois, United States",
+  "architect": [
+   "D. H. Burnham & Company"
+  ],
+  "images": [
+   "Heyworth Building.JPG"
+  ],
+  "enwiki": "Heyworth Building"
+ },
+ "wikipedia": {
+  "title": "Heyworth Building",
+  "infoboxImage": "Heyworth Building.JPG",
+  "infobox": {
+   "architect": "Frederick P. Dinkelberg",
+   "architecture_firm": "D. H. Burnham & Company",
+   "architectural_style": "| structural_system =",
+   "floor_count": "19",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "| opened_date = 1904"
+  },
+  "lead": "ding was constructed in 1904 by the architectural firm of D. H. Burnham & Company under the commission of Otto Young, a real estate investor and wholesale jeweler. It received its name from Lawrence Heyworth, the son-in-law of Otto Young, who also supervised construction of the building. Like many other buildings along Wabash Avenue, the Heyworth historically housed watchmakers, jewelers, and associated businesses. This structure was one of the final buildings designed by Frederick P. Dinkelberg at the firm before administration was turned over to Ernest Robert Graham.\nThe Heyworth stands 19 stories tall with a gross square footage of . Its style strays from the typical designs of Burnham and Root, appearing more rigid and geometrical than their other works done in a classical style. It combined the Chicago School's structurally expressive character with decorative appearance common in traditional masonry architecture. The tapestry-like ornament of the building pairs well with the ornamentation designed by Louis Sullivan on the adjacent Sullivan Center building. The Heyworth is also noted for its intact finely crafted decorative cornice, which is an uncommon feature among the other commercial buildings of Chicago. The building was designated a Chicago Landmark on September 27, 2000.\nAccording to a real estate firm that manages the property, the height of the building is listed in various documents as .\nThe building underwent an $11 million (equivalent to $ in ) renovation in 2001. As part of the renovation, the façade was cleaned and the famous cornice was rebuilt after having undergone a stripping in years past. It is currently the home of Computer Systems Institute, the ESL Academy's Chicago campus, MacCormac College in Chicago and to the Center for Economic Progress."
+ },
+ "city": {
+  "address": "19-29 E MADISON ST",
+  "name": "",
+  "stories": 18.0,
+  "yearBuilt": 1905.0
+ },
+ "photos": [
+  {
+   "file": "Heyworth Building.JPG",
+   "cache": "photos/b374_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Heyworth_Building.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 86.0,
+  "osm": 86.0
+ }
+}

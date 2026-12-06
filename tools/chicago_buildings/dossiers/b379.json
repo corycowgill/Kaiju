@@ -1,0 +1,58 @@
+{
+ "building": "b379",
+ "name": "State Place",
+ "osmRef": "way/151216590",
+ "layout": {
+  "xz": [
+   -104.2,
+   153.8
+  ],
+  "heightM": 99.0,
+  "levels": 26,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    18.5,
+    -12.0
+   ],
+   [
+    -20.0,
+    -11.0
+   ],
+   [
+    -21.5,
+    -8.5
+   ],
+   [
+    -21.0,
+    12.0
+   ],
+   [
+    19.0,
+    11.5
+   ],
+   [
+    20.5,
+    -9.0
+   ],
+   [
+    19.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 949
+ },
+ "podiums": [],
+ "osm": {
+  "name": "State Place",
+  "addr:housenumber": "1101",
+  "addr:street": "South State Street",
+  "building": "apartments",
+  "building:levels": "26"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 99.0
+ }
+}

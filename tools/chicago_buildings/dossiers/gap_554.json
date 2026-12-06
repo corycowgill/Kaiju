@@ -1,0 +1,51 @@
+{
+ "building": "gap_554",
+ "name": "",
+ "osmRef": "way/210307637",
+ "layout": {
+  "xz": [
+   -354.7,
+   -418.6
+  ],
+  "heightM": 61.0,
+  "levels": 16,
+  "heightSource": "cook:condo-units(422) ~16 storeys",
+  "footprint": [
+   [
+    -46.0,
+    -14.5
+   ],
+   [
+    -27.0,
+    15.5
+   ],
+   [
+    46.0,
+    14.0
+   ],
+   [
+    45.0,
+    -16.0
+   ]
+  ],
+  "areaM2": 2475
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "500-522",
+  "addr:street": "West Huron Street",
+  "building": "apartments",
+  "chicago:building_id": "886351"
+ },
+ "parts": [],
+ "city": {
+  "address": "500-522 W HURON ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 61.0
+ }
+}

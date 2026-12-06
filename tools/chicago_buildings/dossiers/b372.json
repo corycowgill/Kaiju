@@ -1,0 +1,113 @@
+{
+ "building": "b372",
+ "name": "Sullivan Center",
+ "osmRef": "way/148164109",
+ "layout": {
+  "xz": [
+   -108,
+   -121.4
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -28.5,
+    -50.0
+   ],
+   [
+    -25.5,
+    55.0
+   ],
+   [
+    -0.5,
+    54.5
+   ],
+   [
+    -1.0,
+    33.0
+   ],
+   [
+    28.0,
+    32.0
+   ],
+   [
+    27.5,
+    -5.0
+   ],
+   [
+    16.5,
+    -5.0
+   ],
+   [
+    15.5,
+    -54.0
+   ],
+   [
+    -24.0,
+    -53.5
+   ]
+  ],
+  "areaM2": 4731
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Sullivan Center",
+  "addr:housenumber": "1",
+  "addr:street": "South State Street",
+  "building": "office",
+  "building:levels": "12",
+  "start_date": "1899",
+  "architect": "Louis Sullivan",
+  "wikidata": "Q1324863",
+  "wikipedia": "en:Sullivan Center",
+  "chicago:building_id": "880593"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1324863",
+  "label": "Sullivan Center",
+  "description": "former Carson, Pirie, Scott & Co. building in the Chicago Loop",
+  "floors": [
+   12
+  ],
+  "architect": [
+   "Louis Sullivan"
+  ],
+  "images": [
+   "2010-03-03 1888x2832 chicago sullivan center with heyworth building.jpg",
+   "Carsons Pirie Scott & Co.jpg"
+  ],
+  "commonsCategory": "Sullivan Center",
+  "enwiki": "Sullivan Center"
+ },
+ "wikipedia": {
+  "title": "Sullivan Center",
+  "infoboxImage": "Carson, Pirie, Scott and Company Building (Sullivan Center), Chicago, Illinois (9179422705).jpg",
+  "infobox": {
+   "architect": "Louis Sullivan; D. H. Burnham & Company"
+  },
+  "lead": "son Pirie Scott (Carson's), which also occupied other properties on the same block. The building is a Chicago Landmark and National Historic Landmark and is part of the Loop Retail Historic District.\nSchlesinger & Mayer previously occupied the Bowen Building on the same site and expanded it gradually during the 1880s and early 1890s. They originally commissioned Sullivan in the 1890s to expand the existing building before hiring him to complete a new structure. Sullivan oversaw both the original 1899 building and a 1903 annex. The building was sold in 1904 to H. G. Selfridge & Co., who sold the building to Otto Young and leased it to Carson's. Subsequent additions were completed by D. H. Burnham & Company in 1906–1907 and Holabird & Root in 1961. Carson's occupied the store until 2006, during which it gradually acquired both the building and the site. Following renovations in the late 2000s, it became Sullivan Center, an office complex.\nThe main elevations of the building's facade, on State and Madison streets, are connected by a curved corner. On each elevation, piers divide the facade into bays with wide Chicago windows. The lowest two stories are clad with decorative cast iron, with an entrance at the corner and large windows on either elevation. The windows on the upper stories are framed by white terracotta bands. The foundation includes a mixture of caissons and pilings, while the superstructure consists of cast iron and steel columns, which support terracotta floor slabs. The store's interior layout was arranged to maximize selling space, with open plan spaces between the columns. Sullivan Center was Sullivan's last major commercial design. It has been praised over the years for its engineering and architecture, despite mixed views of the exterior design details.",
+  "sections": {
+   "Previous building": "State Street's commercial strip was leveled during the Chicago Fire of 1871 and then rebuilt. Among the structures built after the fire was the Bowen Building at the southwest corner of State and Madison, designed by William Boyington and completed in 1872. This building originally housed clothing firm Clement, Morton & Co. That company leased the Bowen Building for five years but moved to another building in 1875 before the lease had expired. The next occupant, the Wilson Sewing Machine Company, moved into the building in 1876. The third occupant was Schlesinger & Meyer, a dry-goods store, which opened in April 1881. The land itself was acquired by Levi Z. Leiter in 1878 and leased to the building's successive owners under a leasehold agreement.\nThe Bowen Building originally measured six stories high and across, with the wider frontage on Madison Street. The misalignment of State and Madison streets had created a \"prominent projection\" at their southeast corner; Boyington took advantage of this by adding a rounded pavilion at the corner. The corner pavilion was topped by a circular dome with dormers, while the rest of the building had a mansard roof. Cornices ran across the facade, splitting it into two tiers of double-height columns and pilasters. Inside, the building had steam heat and elevators, both technologically advanced for the time. Adjoining it were several buildings of different heights.",
+   "New building": "The rest of Schlesinger & Mayer's original plans, including the 10-story building on Wabash Avenue, were never carried out. The new storefront at 141–143 Wabash was the only pre-1898 design that survived the store's redevelopment over the next decade. The Lansing Journal later said that Schlesinger & Mayer's central location had attracted so many customers, \"a mammoth new store has become necessary for their business\".\n{| class=\"wikitable\"\n|+ Development\n! width=5% scope=col| Year\n! width=20% scope=col| Architect\n! width=60% scope=col| Phase\n! width=15% scope=col| Refs\n|-\n| 1898\n| Louis Sullivan\n| – Eastern three bays on Madison Street adjoining Bowen Building\n|\n|-\n|1903\n|Louis Sullivan\n| – Main section (western three bays on Madison Street, northern seven bays on State Street)\n|\n|-\n| 1906\n| D. H. Burnham & Company\n| – Southern five bays on State Street added to new building\n|\n|}",
+   "Architecture": "Sullivan Center is an example of the Chicago school of architecture. The style is generally characterized by limited decoration, tripartite windows, steel frames, and masonry facades, though Sullivan Center has elaborate ornamentation. It was constructed in three phases: the first two by Louis Sullivan and the third by Daniel Burnham's D. H. Burnham & Company. George Grant Elmslie, Sullivan's colleague, is credited with much of the ornamental detail. Many of Elmslie's decorations have egg-and-dart moldings and other motifs of classical or Gothic origin, while others were variations of naturally occurring motifs. William Gray Purcell, one of Sullivan's young apprentices, also worked on some details. The ornamentation contrasted with that of earlier department stores, which were largely utilitarian. The building is among the relative few Sullivan works still standing in Chicago, as most of his designs there have been demolished over the years.\nWhen Carson's was in existence, it occupied a number of other buildings on the same block, which were internally connected with the Carson Pirie Scott Building. These included the Thomas H. Church Building at 32–34 South Wabash Avenue, a 13-story building designed by Hill & Woltersdorf and built in 1903. Also connected was the Wabash Monroe Building, designed by Burnham & Co. and completed in 1927. Rising 16 stories, the Wabash Monroe Building continued the design of the Carson Pirie Scott Building. Holabird & Root's annex copies the exte"
+  }
+ },
+ "city": {
+  "address": "1-9 S STATE ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [
+  {
+   "file": "Carson, Pirie, Scott and Company Building (Sullivan Center), Chicago, Illinois (9179422705).jpg",
+   "cache": "photos/b372_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Carson%2C_Pirie%2C_Scott_and_Company_Building_%28Sullivan_Center%29%2C_Chicago%2C_Illinois_%289179422705%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 45.5
+ }
+}

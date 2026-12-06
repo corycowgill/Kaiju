@@ -1,0 +1,48 @@
+{
+ "building": "b532",
+ "name": "",
+ "osmRef": "merged:way/117996137,way/445359458",
+ "layout": {
+  "xz": [
+   -182.3,
+   -267.9
+  ],
+  "heightM": 40.5,
+  "levels": 11,
+  "heightSource": "merged",
+  "footprint": [
+   [
+    -46.5,
+    -29.5
+   ],
+   [
+    -45.5,
+    25.5
+   ],
+   [
+    46.5,
+    29.5
+   ],
+   [
+    45.5,
+    7.5
+   ],
+   [
+    21.5,
+    7.0
+   ],
+   [
+    21.0,
+    -27.0
+   ]
+  ],
+  "areaM2": 4247
+ },
+ "podiums": [],
+ "osm": {},
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 40.5
+ }
+}

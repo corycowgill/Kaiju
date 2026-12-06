@@ -1,0 +1,54 @@
+{
+ "building": "b333",
+ "name": "",
+ "osmRef": "way/147476151",
+ "layout": {
+  "xz": [
+   -275.2,
+   -193.9
+  ],
+  "heightM": 120.0,
+  "levels": 32,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -9.5,
+    -20.0
+   ],
+   [
+    -12.0,
+    19.5
+   ],
+   [
+    9.0,
+    20.5
+   ],
+   [
+    11.5,
+    -20.0
+   ]
+  ],
+  "areaM2": 841
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "150",
+  "addr:street": "North Wacker Drive",
+  "building": "office",
+  "height": "120",
+  "building:levels": "32",
+  "chicago:building_id": "814425"
+ },
+ "parts": [],
+ "city": {
+  "address": "150-150 N WACKER DR",
+  "name": "150 NORTH WACKER DRIVE",
+  "stories": 32.0,
+  "yearBuilt": 1971.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 120.0,
+  "osm": 120.0
+ }
+}

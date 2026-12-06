@@ -1,0 +1,57 @@
+{
+ "building": "b409",
+ "name": "MDA City Apartments",
+ "osmRef": "way/147397554",
+ "layout": {
+  "xz": [
+   -85.1,
+   -210.5
+  ],
+  "heightM": 87.5,
+  "levels": 23,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -18.0,
+    15.5
+   ],
+   [
+    18.5,
+    15.0
+   ],
+   [
+    17.5,
+    -15.0
+   ],
+   [
+    -18.5,
+    -14.5
+   ]
+  ],
+  "areaM2": 1088
+ },
+ "podiums": [],
+ "osm": {
+  "name": "MDA City Apartments",
+  "addr:housenumber": "185",
+  "addr:street": "North Wabash Avenue",
+  "building": "office",
+  "building:use": "apartments;commerical",
+  "height": "88",
+  "building:levels": "23",
+  "architect": "Daniel Burnham Jr.",
+  "chicago:building_id": "814341"
+ },
+ "parts": [],
+ "city": {
+  "address": "51-63 W LAKE ST",
+  "name": "",
+  "stories": 23.0,
+  "yearBuilt": 1927.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 87.5,
+  "osm": 88.0
+ }
+}

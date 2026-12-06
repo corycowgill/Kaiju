@@ -1,0 +1,71 @@
+{
+ "building": "b369",
+ "name": "Harris Bank Center Building",
+ "osmRef": "way/147013361",
+ "layout": {
+  "xz": [
+   -177.7,
+   -96
+  ],
+  "heightM": 76.0,
+  "levels": 20,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -16.0,
+    -28.0
+   ],
+   [
+    -15.5,
+    28.5
+   ],
+   [
+    12.5,
+    28.0
+   ],
+   [
+    12.0,
+    18.0
+   ],
+   [
+    16.5,
+    18.0
+   ],
+   [
+    16.0,
+    -25.5
+   ],
+   [
+    11.0,
+    -25.5
+   ],
+   [
+    11.0,
+    -28.5
+   ]
+  ],
+  "areaM2": 1753
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Harris Bank Center Building",
+  "alt_name": "The Monroe Residences and Hotel",
+  "addr:housenumber": "119",
+  "addr:street": "West Monroe Street",
+  "building": "office",
+  "building:levels": "20",
+  "building:material": "marble",
+  "chicago:building_id": "868397"
+ },
+ "parts": [],
+ "city": {
+  "address": "111-111 W MONROE ST",
+  "name": "HARRIS BANK ADDITION",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 76.0
+ }
+}

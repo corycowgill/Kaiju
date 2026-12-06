@@ -1,0 +1,102 @@
+{
+ "building": "b444",
+ "name": "Fine Arts Building",
+ "osmRef": "way/124873922",
+ "layout": {
+  "xz": [
+   -68.2,
+   -10.4
+  ],
+  "heightM": 68.5,
+  "levels": 18,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -26.0,
+    16.5
+   ],
+   [
+    27.0,
+    15.0
+   ],
+   [
+    26.0,
+    -16.5
+   ],
+   [
+    5.5,
+    -16.0
+   ],
+   [
+    5.5,
+    -13.5
+   ],
+   [
+    -26.5,
+    -12.5
+   ]
+  ],
+  "areaM2": 1586
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Fine Arts Building",
+  "alt_name": "Studebaker Building",
+  "addr:housenumber": "410-412",
+  "addr:street": "South Michigan Avenue",
+  "building": "commercial",
+  "building:levels": "18",
+  "building:colour": "tan",
+  "building:material": "stone",
+  "wikidata": "Q5450045",
+  "wikipedia": "en:Fine Arts Building (Chicago)",
+  "chicago:building_id": "814849",
+  "heritage": "yes"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5450045",
+  "label": "Fine Arts Building",
+  "description": "building in Chicago, Illinois, United States",
+  "architect": [
+   "Solon Spencer Beman"
+  ],
+  "style": [
+   "Art Nouveau architecture"
+  ],
+  "images": [
+   "Fine Arts Building 410 South Michigan Avenue.jpg"
+  ],
+  "commonsCategory": "Fine Arts Building (Chicago)",
+  "enwiki": "Fine Arts Building (Chicago)"
+ },
+ "wikipedia": {
+  "title": "Fine Arts Building (Chicago)",
+  "infoboxImage": "Fine Arts Building - Chicago (51575569360).jpg",
+  "infobox": {
+   "architect": "Solon Beman"
+  },
+  "lead": "The Fine Arts Building, formerly known as the Studebaker Building, is a 10-story edifice at 410 S Michigan Avenue across from Grant Park in Chicago in the Chicago Landmark Historic Michigan Boulevard District. It was built for the Studebaker company in 1884–1885 by Solon Spencer Beman, and extensively remodeled in 1898, when Beman removed the building's eighth (top) story and added three new stories. Studebaker constructed the building as a carriage sales and service operation with manufacturing on upper floors. The two granite columns at the main entrance, in diameter and high, were said to be the largest polished monolithic shafts in the country. The interior features Art Nouveau motifs and murals by artists such as Martha Susan Baker, Frederic Clay Bartlett, Oliver Dennett Grover, Frank Xavier Leyendecker, and Bertha Sophia Menzler-Peyton dating from the 1898 renovation. In the early 20th century, the Kalo Shop and Wilro Shop, firms owned by women and specializing in Arts and Crafts items, were established in the renamed Fine Arts Building.\n\nTrue to its name, it houses artists' lofts, art galleries, theatre, dance and recording studios, interior and web design firms, musical instrument makers, and other businesses associated with the arts. It also holds offices of the Chicago Youth Symphony Orchestras, the Jazz Institute of Chicago, Chicago Opera Theater, and the Chicago International Puppet Theater Festival. The Fine Arts Building was designated a Chicago Landmark on June 7, 1978. , the Fine Arts Building had Chicago's last remaining manually operated elevators, which were being replaced through 2026."
+ },
+ "city": {
+  "address": "410-412 S MICHIGAN AVE",
+  "name": "FINE ARTS BUILDING",
+  "stories": 18.0,
+  "yearBuilt": 1925.0
+ },
+ "photos": [
+  {
+   "file": "Fine Arts Building - Chicago (51575569360).jpg",
+   "cache": "photos/b444_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fine_Arts_Building_-_Chicago_%2851575569360%29.jpg"
+  },
+  {
+   "file": "Fine Arts Building 410 South Michigan Avenue.jpg",
+   "cache": "photos/b444_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fine_Arts_Building_410_South_Michigan_Avenue.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 68.5
+ }
+}

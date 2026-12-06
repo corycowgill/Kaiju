@@ -1,0 +1,72 @@
+{
+ "building": "b426",
+ "name": "Old Republic Building",
+ "osmRef": "way/127107033",
+ "layout": {
+  "xz": [
+   -57.1,
+   -245.3
+  ],
+  "heightM": 91.0,
+  "levels": 24,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    10.0,
+    -20.0
+   ],
+   [
+    -11.0,
+    -20.0
+   ],
+   [
+    -10.5,
+    20.5
+   ],
+   [
+    11.5,
+    20.0
+   ]
+  ],
+  "areaM2": 866
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Old Republic Building",
+  "addr:housenumber": "307",
+  "addr:street": "North Michigan Avenue",
+  "building": "office",
+  "building:levels": "24",
+  "wikidata": "Q65073426",
+  "wikipedia": "en:Old Republic Building",
+  "chicago:building_id": "352220"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q65073426",
+  "label": "Old Republic Building",
+  "description": "historic building in Chicago",
+  "architect": [
+   "Karl M. Vitzthum"
+  ],
+  "material": [
+   "terracotta"
+  ],
+  "commonsCategory": "Old Republic Building",
+  "enwiki": "Old Republic Building"
+ },
+ "wikipedia": {
+  "title": "Old Republic Building",
+  "lead": "The Old Republic Building, at 307 North Michigan Avenue in Chicago, Illinois, was built in 1924. It was designed by architects Vitzthum & Burns.\n\nIt was listed as a Chicago Landmark in 2010.\n\nIt was known as the Bell Building until 1956.\n\nIt was the first high-rise building in its area."
+ },
+ "city": {
+  "address": "307-307 N MICHIGAN AVE",
+  "name": "OLD REPUBLIC BUILDING",
+  "stories": 24.0,
+  "yearBuilt": 1925.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 91.0
+ }
+}

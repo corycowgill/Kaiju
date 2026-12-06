@@ -1,0 +1,187 @@
+{
+ "building": "b368",
+ "name": "Hotel Chicago Downtown, Autograph Collection",
+ "osmRef": "way/1098655256",
+ "layout": {
+  "xz": [
+   -134.3,
+   -280.3
+  ],
+  "heightM": 49.5,
+  "levels": 4,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -47.5,
+    -20.5
+   ],
+   [
+    -48.0,
+    23.5
+   ],
+   [
+    48.5,
+    20.5
+   ],
+   [
+    46.0,
+    -23.0
+   ]
+  ],
+  "areaM2": 4159
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Chicago Downtown, Autograph Collection",
+  "addr:housenumber": "333",
+  "addr:street": "North Dearborn Street",
+  "building": "yes",
+  "building:levels": "4",
+  "chicago:building_id": "351057",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/153291627",
+   "poly": [
+    [
+     -47.78,
+     23.43
+    ],
+    [
+     -47.82,
+     21.8
+    ],
+    [
+     -48.22,
+     8.67
+    ],
+    [
+     -48.32,
+     5.06
+    ],
+    [
+     -47.57,
+     5.04
+    ],
+    [
+     -47.03,
+     5.03
+    ],
+    [
+     -41.53,
+     4.84
+    ],
+    [
+     43.14,
+     2.62
+    ],
+    [
+     46.58,
+     2.47
+    ],
+    [
+     47.47,
+     2.46
+    ],
+    [
+     48.22,
+     2.44
+    ],
+    [
+     48.69,
+     19.7
+    ],
+    [
+     48.71,
+     20.73
+    ],
+    [
+     42.08,
+     20.91
+    ],
+    [
+     32.72,
+     21.16
+    ],
+    [
+     5.37,
+     21.9
+    ],
+    [
+     4.11,
+     21.93
+    ],
+    [
+     -40.79,
+     23.25
+    ]
+   ],
+   "top": 46.8,
+   "min": 0.0,
+   "areaM2": 1769
+  },
+  {
+   "osm": "way/1272876403",
+   "poly": [
+    [
+     43.54,
+     17.75
+    ],
+    [
+     43.14,
+     2.62
+    ],
+    [
+     -41.53,
+     4.84
+    ],
+    [
+     -41.14,
+     19.96
+    ],
+    [
+     -37.72,
+     19.87
+    ],
+    [
+     -22.2,
+     19.47
+    ],
+    [
+     -16.69,
+     19.31
+    ],
+    [
+     14.22,
+     18.52
+    ],
+    [
+     29.41,
+     18.12
+    ],
+    [
+     40.88,
+     17.82
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 1282,
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.73,
+ "partsTopM": 46.8,
+ "city": {
+  "address": "333-333 N DEARBORN ST",
+  "name": "HOUSE OF BLUES HOTEL ON DEARBORN / CRUNCH GYM ON N STATE",
+  "stories": 13.0,
+  "yearBuilt": 1962.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 49.5,
+  "parts": 46.8
+ }
+}

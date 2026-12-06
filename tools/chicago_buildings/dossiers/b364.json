@@ -1,0 +1,53 @@
+{
+ "building": "b364",
+ "name": "Kingsbury on the Park",
+ "osmRef": "way/210308485",
+ "layout": {
+  "xz": [
+   -337,
+   -390.6
+  ],
+  "heightM": 95.0,
+  "levels": 25,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    20.0,
+    14.5
+   ],
+   [
+    19.0,
+    -15.0
+   ],
+   [
+    -20.0,
+    -14.5
+   ],
+   [
+    -19.0,
+    15.0
+   ]
+  ],
+  "areaM2": 1151
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Kingsbury on the Park",
+  "addr:housenumber": "653",
+  "addr:street": "North Kingsbury Street",
+  "building": "apartments",
+  "building:levels": "25",
+  "chicago:building_id": "880951"
+ },
+ "parts": [],
+ "city": {
+  "address": "653-653 N KINGSBURY ST",
+  "name": "KINGSBURY ON THE PARK",
+  "stories": 0.0,
+  "yearBuilt": 2000.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 95.0
+ }
+}

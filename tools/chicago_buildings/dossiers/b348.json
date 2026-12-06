@@ -1,0 +1,63 @@
+{
+ "building": "b348",
+ "name": "The Lofts At Museum Park 2",
+ "osmRef": "way/210542706",
+ "layout": {
+  "xz": [
+   -49.2,
+   235.4
+  ],
+  "heightM": 80.0,
+  "levels": 21,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -18.0,
+    -26.0
+   ],
+   [
+    -17.5,
+    22.0
+   ],
+   [
+    -0.5,
+    21.5
+   ],
+   [
+    -0.5,
+    26.5
+   ],
+   [
+    18.5,
+    26.0
+   ],
+   [
+    17.0,
+    -26.5
+   ]
+  ],
+  "areaM2": 1787
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Lofts At Museum Park 2",
+  "addr:housenumber": "1303-1321",
+  "addr:street": "South Michigan Avenue",
+  "building": "apartments",
+  "height": "80",
+  "building:levels": "21",
+  "chicago:building_id": "834944"
+ },
+ "parts": [],
+ "city": {
+  "address": "1303-1321 S MICHIGAN AVE",
+  "name": "THE LOFTS AT MUSEUM PARK II",
+  "stories": 21.0,
+  "yearBuilt": 2006.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 80.0,
+  "osm": 80.0
+ }
+}

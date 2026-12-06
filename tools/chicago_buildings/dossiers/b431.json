@@ -1,0 +1,96 @@
+{
+ "building": "b431",
+ "name": "The Buckingham",
+ "osmRef": "way/145204661",
+ "layout": {
+  "xz": [
+   -77.4,
+   -17
+  ],
+  "heightM": 93.0,
+  "levels": 27,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    13.5,
+    -15.0
+   ],
+   [
+    -14.0,
+    -14.5
+   ],
+   [
+    -13.5,
+    14.5
+   ],
+   [
+    14.0,
+    14.0
+   ]
+  ],
+  "areaM2": 798
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Buckingham",
+  "alt_name": "Socony-Vacuum Building",
+  "addr:housenumber": "59",
+  "addr:street": "East Van Buren Street",
+  "building": "apartments",
+  "height": "93",
+  "building:levels": "27",
+  "wikidata": "Q16985591",
+  "wikipedia": "en:Buckingham Building",
+  "chicago:building_id": "361899",
+  "website": "https://thebuckinghamchicago.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q16985591",
+  "label": "Buckingham Building",
+  "description": "skyscraper in Chicago, United States of America",
+  "floors": [
+   27
+  ],
+  "year": "1930",
+  "architect": [
+   "Holabird & Root"
+  ],
+  "style": [
+   "Art Deco architecture"
+  ],
+  "images": [
+   "20080703 Buckingham Building.JPG"
+  ],
+  "commonsCategory": "Buckingham Building",
+  "enwiki": "Buckingham Building"
+ },
+ "wikipedia": {
+  "title": "Buckingham Building",
+  "infoboxImage": "20080703 Buckingham Building.JPG",
+  "infobox": {
+   "architect": "Holabird & Root"
+  },
+  "lead": "The Buckingham Building is a 27-story skyscraper located at 59-67 E. Van Buren St. in the Loop neighborhood of Chicago, Illinois. The building, which opened in 1930, has historically served as a mixed-use retail and office building. Chicago architects Holabird and Root designed the building in the Art Deco style. It was added to the National Register of Historic Places on August 10, 2000.",
+  "sections": {
+   "Architecture": "Chicago architects Holabird and Root, the successors to Chicago school pioneers Holabird and Roche, designed the Buckingham Building. The firm designed the building in the Art Deco style. The building has a concrete and steel frame, and its exterior is faced in brick, granite, and terra cotta. The front facade is composed of five bays divided by piers; the three central bays are faced with dark terra cotta to add vertical emphasis to the lighter piers. Floral-patterned spandrels separate each story's windows on the central bays. The first three floors are faced in black granite, and the storefronts are framed by dentillated aluminum. The twenty-second floor features decorative chocolate-colored terra cotta panels with a floral design, while the twenty-fifth floor has additional terra cotta decorations with a keystone motif."
+  }
+ },
+ "city": {
+  "address": "59-59 E VAN BUREN ST",
+  "name": "SOCONY-VACUUM BUILDING",
+  "stories": 27.0,
+  "yearBuilt": 1929.0
+ },
+ "photos": [
+  {
+   "file": "20080703 Buckingham Building.JPG",
+   "cache": "photos/b431_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20080703_Buckingham_Building.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 93.0,
+  "osm": 93.0
+ }
+}

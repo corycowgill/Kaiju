@@ -1,5 +1,5 @@
 {
- "id": "",
+ "id": "block_b286",
  "building": "b286",
  "name": "",
  "address": "",
@@ -11,9 +11,8 @@
  "massing": "osm building:part",
  "facade": {
   "style": "curtain",
-  "glass": "#4f7089",
-  "wall": "#aeb4ba",
-  "spandrel": "#3f5a6e",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
   "floorM": 3.9,
   "bayM": 1.5
  },
@@ -275,5 +274,5 @@
  "sources": [
   "OpenStreetMap way/641291399"
  ],
- "review": "UNREVIEWED: facade is a guess from tags"
+ "review": "Not individually reviewed against a photo: unnamed block, facade preset from the building type; low confidence, recheck."
 }

@@ -1,0 +1,44 @@
+{
+ "building": "gap_572",
+ "name": "Holiday Inn - Chicago City Centre",
+ "osmRef": "way/210678668",
+ "layout": {
+  "xz": [
+   15.2,
+   -378.1
+  ],
+  "heightM": 76.0,
+  "levels": 20,
+  "heightSource": "heuristic:block-median(131 m) clamped 4-20 storeys",
+  "footprint": [
+   [
+    -22.0,
+    24.5
+   ],
+   [
+    23.0,
+    23.5
+   ],
+   [
+    21.5,
+    -24.0
+   ],
+   [
+    -23.0,
+    -23.0
+   ]
+  ],
+  "areaM2": 2127
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "311",
+  "addr:street": "East Ontario Street",
+  "building": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 76.0
+ }
+}

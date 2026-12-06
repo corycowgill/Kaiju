@@ -1,0 +1,53 @@
+{
+ "building": "b436",
+ "name": "Metropolitan Building",
+ "osmRef": "way/210671543",
+ "layout": {
+  "xz": [
+   -199,
+   -179.6
+  ],
+  "heightM": 83.5,
+  "levels": 22,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -7.5,
+    -27.5
+   ],
+   [
+    -9.5,
+    27.5
+   ],
+   [
+    9.5,
+    27.5
+   ],
+   [
+    9.0,
+    -27.5
+   ]
+  ],
+  "areaM2": 976
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Metropolitan Building",
+  "addr:housenumber": "134",
+  "addr:street": "North LaSalle Street",
+  "building": "office",
+  "building:levels": "22",
+  "chicago:building_id": "814451"
+ },
+ "parts": [],
+ "city": {
+  "address": "134-134 N LA SALLE ST",
+  "name": "METROPOLITAN BLDG",
+  "stories": 22.0,
+  "yearBuilt": 1926.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 83.5
+ }
+}

@@ -60,7 +60,7 @@ for bid in a.buildings:
     d = load_json(os.path.join(DOSSIERS, bid + '.json'))
     if not d:
         raise SystemExit(f'{bid}: no dossier (run research.py {bid})')
-    hid = a.id if a.id and len(a.buildings) == 1 else slug(d['name'] or (d.get('osm', {}).get('addr:housenumber', '') + ' ' + d.get('osm', {}).get('addr:street', '')) or bid)
+    hid = a.id if a.id and len(a.buildings) == 1 else slug(d['name'] or (d.get('osm', {}).get('addr:housenumber', '') + ' ' + d.get('osm', {}).get('addr:street', '')) or bid) or f'block_{bid}'
     path = os.path.join(SPECS, hid + '.json')
     if os.path.exists(path) and not a.force:
         print(f'{hid}: spec exists (--force to overwrite)')

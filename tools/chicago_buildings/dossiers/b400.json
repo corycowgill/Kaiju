@@ -1,0 +1,93 @@
+{
+ "building": "b400",
+ "name": "Monadnock Building",
+ "osmRef": "way/73671128",
+ "layout": {
+  "xz": [
+   -145.9,
+   -34
+  ],
+  "heightM": 60.0,
+  "levels": 17,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    8.5,
+    -61.0
+   ],
+   [
+    -11.5,
+    -60.5
+   ],
+   [
+    -9.0,
+    60.5
+   ],
+   [
+    11.5,
+    60.5
+   ]
+  ],
+  "areaM2": 2456
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Monadnock Building",
+  "addr:housenumber": "53",
+  "addr:street": "West Jackson Boulevard",
+  "building": "office",
+  "height": "60",
+  "building:levels": "17",
+  "wikidata": "Q1199833",
+  "wikipedia": "en:Monadnock Building",
+  "chicago:building_id": "360441",
+  "heritage": "2"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1199833",
+  "label": "Monadnock Building",
+  "description": "tower block in Chicago, Illinois, USA",
+  "year": "1891",
+  "architect": [
+   "Burnham and Root"
+  ],
+  "style": [
+   "Chicago School"
+  ],
+  "images": [
+   "Monadnock.jpg"
+  ],
+  "commonsCategory": "Monadnock Building, Chicago",
+  "enwiki": "Monadnock Building"
+ },
+ "wikipedia": {
+  "title": "Monadnock Building",
+  "infoboxImage": "Monadnock.jpg",
+  "infobox": {
+   "architect": "Burnham & Root and Holabird & Roche"
+  },
+  "lead": "ne and halt the demolition of Chicago's aging skyscrapers. It was sold in 1979 to owners who restored the building to its original condition, in one of the most comprehensive skyscraper restorations attempted as of 1992. The project was recognized as one of the top restoration projects in the US by the National Trust for Historic Preservation in 1987. The building is divided into offices from to in size, and primarily serves independent professional firms. \nThe north half is an unornamented vertical mass of purple-brown brick, flaring gently out at the base and top, with vertically continuous oriel windows projecting out. The south half is vertically divided by brickwork at the base and rises to a large copper cornice at the roof. Projecting oriel windows in both halves allow large exposures of glass, giving the building an open appearance despite its mass. The Monadnock is part of the Printing House Row District, which also includes the Fisher Building, the Manhattan Building, and the Old Colony Building.\nWhen it was built, many critics called the building too extreme, and lacking in style. Others found in its lack of ornamentation the natural extension of its commercial purpose and an expression of modern business life. Early 20th-century European architects found inspiration in its attention to purpose and functional expression. It was one of the first buildings named a Chicago Architectural Landmark in 1958. It was added to the National Register of Historic Places in 1970, and named as part of the National Historic Landmark South Dearborn Street – Printing House Row North Historic District in 1976. Modern critics have called it a \"classic\", a \"triumph of unified design\", and \"one of the most exciting aesthetic experiences America's commercial architecture produced\".",
+  "sections": {
+   "Architecture": "s in the north half. The chamfered brick at the bottom of the window bay is visible in the drawing.]] Together, the two parts of the building have a frontage of on Dearborn Street with a depth of . The original northern half presents a plain, unbroken vertical mass of purple-brown brick, which is contoured to create a gentle curve at the base of the building and an outward flare to form an austere parapet at the top. The gentle swelling at base and cornice, observed historian Donald Hoffman, \"came very close to the bell-shaped column the Egyptians had derived from papyrus\". The corners of the building are gracefully chamfered as they rise to the top and the oriel windows are chamfered at their base. The floor divisions are not marked on the exterior; the unbroken edifice is interrupted only by a series of oriel windows, separated by rows of single thin silled windows set into the vertical face. The entryways are small, single-height portals topped with plain stone lintels.\nThe south half preserves the lines and color of the older building, but is vertically divided by a string course over the second story, emphasizing the building's base, and a large ornamental copper cornice at the roof line. Massive blocks of red granite, thick, frame the large, two-story entrances. The projecting oriel windows of the original are repeated, but alternate in a pattern of two four-window bays to one recessed strip of windows to create the undulating appearance of the facade that was an early ",
+   "Landmark designations": "The building was one of the first five selected by the Chicago Commission on Architectural Landmarks in 1958, \"in recognition of its original design and its historical interest as the highest wall-bearing structure in Chicago\". The commission went on to note that the \"restrained use of brick, soaring massive walls, omission of ornamental forms, unite in a building simple yet majestic.\" In 1973, the Chicago City Council voted unanimously to designate the Monadnock a Chicago Landmark, stating that \"The two halves of this building provide a unique perspective for examining the history and development of modern architecture. ... Together, they mark the end of one building tradition and the beginning of another.\" Critics of the Monadnock's landmark status objected that it would prevent the necessary demolition of the building, which was \"an excellent example of a building that is ... no longer fulfilling the functions it was designed to fulfill\" and \"a wasting asset\" that underperformed the market and was far less valuable than the land on which it stood would be.\nWhen the building was added to the National Register of Historic Places in 1970, the National Park Service noted that \"the sheer, unadorned walls of this building forming a powerful mass became, prophetically, a forerunner of the 'slab skyscraper'—a style not popular until the late 1920s\" and that \"the two sections ... make, as an ensemble, one of the strongest, yet refined architectural statements in the development of "
+  }
+ },
+ "city": {
+  "address": "53-53 W JACKSON BLVD",
+  "name": "MONADNOCK BLDG",
+  "stories": 17.0,
+  "yearBuilt": 1891.0
+ },
+ "photos": [
+  {
+   "file": "Monadnock.jpg",
+   "cache": "photos/b400_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Monadnock.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 60.0,
+  "osm": 60.0
+ }
+}

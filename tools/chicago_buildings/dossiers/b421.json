@@ -1,0 +1,48 @@
+{
+ "building": "b421",
+ "name": "Hubbard221",
+ "osmRef": "way/486587825",
+ "layout": {
+  "xz": [
+   -234,
+   -303.8
+  ],
+  "heightM": 81.0,
+  "levels": 23,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -19.0,
+    -14.5
+   ],
+   [
+    -18.5,
+    15.5
+   ],
+   [
+    19.5,
+    14.5
+   ],
+   [
+    18.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 1124
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hubbard221",
+  "addr:housenumber": "215",
+  "addr:street": "West Hubbard Street",
+  "building": "apartments",
+  "height": "81",
+  "building:levels": "23"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 81.0,
+  "osm": 81.0
+ }
+}

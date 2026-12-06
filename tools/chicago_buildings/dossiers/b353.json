@@ -1,0 +1,296 @@
+{
+ "building": "b353",
+ "name": "THE MIDLAND HOTEL, Chicago, a Tribute Portfolio Hotel",
+ "osmRef": "way/74451017",
+ "layout": {
+  "xz": [
+   -205.5,
+   -83
+  ],
+  "heightM": 83.5,
+  "levels": 22,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -14.5,
+    -29.0
+   ],
+   [
+    -12.5,
+    29.5
+   ],
+   [
+    14.5,
+    29.0
+   ],
+   [
+    14.0,
+    -29.0
+   ]
+  ],
+  "areaM2": 1617
+ },
+ "podiums": [],
+ "osm": {
+  "name": "THE MIDLAND HOTEL, Chicago, a Tribute Portfolio Hotel",
+  "old_name": "Midland Hotel",
+  "addr:housenumber": "172",
+  "addr:street": "West Adams Street",
+  "building": "hotel",
+  "building:material": "brick",
+  "chicago:building_id": "814688",
+  "website": "https://www.marriott.com/en-us/hotels/chibw-the-midland-hotel-chicago-a-tribute-portfolio-hotel/overview/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/1179624200",
+   "poly": [
+    [
+     -14.21,
+     -24.0
+    ],
+    [
+     13.84,
+     -24.48
+    ],
+    [
+     14.08,
+     -10.26
+    ],
+    [
+     -2.45,
+     -10.16
+    ],
+    [
+     -1.97,
+     13.68
+    ],
+    [
+     14.49,
+     13.58
+    ],
+    [
+     14.63,
+     22.34
+    ],
+    [
+     14.73,
+     27.35
+    ],
+    [
+     14.69,
+     28.89
+    ],
+    [
+     0.87,
+     29.07
+    ],
+    [
+     -10.13,
+     29.22
+    ],
+    [
+     -12.68,
+     29.32
+    ],
+    [
+     -12.87,
+     16.75
+    ],
+    [
+     -13.21,
+     12.31
+    ],
+    [
+     -13.41,
+     5.1
+    ],
+    [
+     -13.49,
+     2.42
+    ],
+    [
+     -13.53,
+     0.33
+    ],
+    [
+     -13.9,
+     -12.99
+    ],
+    [
+     -13.96,
+     -15.08
+    ]
+   ],
+   "top": 79.2,
+   "min": 0.0,
+   "areaM2": 1085,
+   "material": "cement_block"
+  },
+  {
+   "osm": "way/1179617804",
+   "poly": [
+    [
+     -20.38,
+     16.86
+    ],
+    [
+     -12.87,
+     16.75
+    ],
+    [
+     -13.21,
+     12.31
+    ],
+    [
+     -20.42,
+     12.47
+    ]
+   ],
+   "top": 28.8,
+   "min": 0.0,
+   "areaM2": 33,
+   "material": "concrete",
+   "roof_colour": "#050535"
+  },
+  {
+   "osm": "way/1179624201",
+   "poly": [
+    [
+     -14.21,
+     -24.0
+    ],
+    [
+     13.84,
+     -24.48
+    ],
+    [
+     13.76,
+     -29.22
+    ],
+    [
+     -14.34,
+     -28.91
+    ]
+   ],
+   "top": 10.8,
+   "min": 0.0,
+   "areaM2": 136,
+   "material": "brick"
+  },
+  {
+   "osm": "way/1179624208",
+   "poly": [
+    [
+     19.35,
+     22.33
+    ],
+    [
+     19.19,
+     14.67
+    ],
+    [
+     19.02,
+     6.34
+    ],
+    [
+     18.79,
+     -5.09
+    ],
+    [
+     18.69,
+     -10.33
+    ],
+    [
+     16.42,
+     -10.3
+    ],
+    [
+     14.08,
+     -10.26
+    ],
+    [
+     14.49,
+     13.58
+    ],
+    [
+     14.63,
+     22.34
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 152,
+   "material": "cement_block"
+  },
+  {
+   "osm": "way/1179624202",
+   "poly": [
+    [
+     -2.45,
+     -10.16
+    ],
+    [
+     -1.97,
+     13.68
+    ],
+    [
+     14.49,
+     13.58
+    ],
+    [
+     14.08,
+     -10.26
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 393,
+   "material": "brick"
+  },
+  {
+   "osm": "way/1179624214",
+   "poly": [
+    [
+     14.63,
+     22.34
+    ],
+    [
+     19.35,
+     22.33
+    ],
+    [
+     19.45,
+     27.27
+    ],
+    [
+     17.09,
+     27.31
+    ],
+    [
+     14.73,
+     27.35
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 23,
+   "material": "glass",
+   "roof_colour": "#000000"
+  }
+ ],
+ "partsCoverage": 1.13,
+ "partsTopM": 79.2,
+ "city": {
+  "address": "172-176 W ADAMS ST",
+  "name": "CITY CENTER",
+  "stories": 22.0,
+  "yearBuilt": 1927.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 83.5,
+  "parts": 79.2
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "building": "b398",
+ "name": "212 West Washington Condominium Association",
+ "osmRef": "way/147095658",
+ "layout": {
+  "xz": [
+   -230.7,
+   -167.4
+  ],
+  "heightM": 76.0,
+  "levels": 20,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    21.0,
+    -28.0
+   ],
+   [
+    2.5,
+    -27.5
+   ],
+   [
+    3.5,
+    7.5
+   ],
+   [
+    -21.5,
+    7.5
+   ],
+   [
+    -21.5,
+    27.0
+   ],
+   [
+    22.5,
+    27.5
+   ]
+  ],
+  "areaM2": 1515
+ },
+ "podiums": [],
+ "osm": {
+  "name": "212 West Washington Condominium Association",
+  "addr:housenumber": "212",
+  "addr:street": "West Washington Street",
+  "building": "apartments",
+  "building:levels": "20",
+  "chicago:building_id": "814483",
+  "website": "https://loopchicago.com/listings/212-w-washington-condo-assn"
+ },
+ "parts": [],
+ "city": {
+  "address": "212-220 W WASHINGTON ST",
+  "name": "CITY CENTER CLUB",
+  "stories": 20.0,
+  "yearBuilt": 1912.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 76.0
+ }
+}

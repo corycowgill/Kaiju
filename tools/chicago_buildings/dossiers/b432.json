@@ -1,0 +1,52 @@
+{
+ "building": "b432",
+ "name": "",
+ "osmRef": "way/210542855",
+ "layout": {
+  "xz": [
+   -73.4,
+   342.6
+  ],
+  "heightM": 53.0,
+  "levels": 14,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    25.5,
+    -24.5
+   ],
+   [
+    -26.0,
+    -24.0
+   ],
+   [
+    -25.5,
+    24.5
+   ],
+   [
+    26.0,
+    23.5
+   ]
+  ],
+  "areaM2": 2485
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "50",
+  "addr:street": "East 16th Street",
+  "building": "apartments",
+  "building:levels": "14",
+  "chicago:building_id": "885961"
+ },
+ "parts": [],
+ "city": {
+  "address": "1555-1555 S WABASH AVE",
+  "name": "1555 WABASH",
+  "stories": 14.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 53.0
+ }
+}

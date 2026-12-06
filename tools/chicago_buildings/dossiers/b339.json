@@ -1,0 +1,59 @@
+{
+ "building": "b339",
+ "name": "River Place on the Park",
+ "osmRef": "way/210308541",
+ "layout": {
+  "xz": [
+   -374.4,
+   -413.4
+  ],
+  "heightM": 84.0,
+  "levels": 21,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -27.5,
+    -15.5
+   ],
+   [
+    -27.0,
+    14.5
+   ],
+   [
+    -10.5,
+    16.0
+   ],
+   [
+    27.5,
+    13.0
+   ],
+   [
+    26.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 1682
+ },
+ "podiums": [],
+ "osm": {
+  "name": "River Place on the Park",
+  "addr:housenumber": "700",
+  "addr:street": "North Larrabee Street",
+  "building": "apartments",
+  "height": "84",
+  "building:levels": "21",
+  "chicago:building_id": "834544"
+ },
+ "parts": [],
+ "city": {
+  "address": "700-700 N LARRABEE ST",
+  "name": "RIVER PLACE ON THE PARK",
+  "stories": 21.0,
+  "yearBuilt": 2005.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 84.0,
+  "osm": 84.0
+ }
+}

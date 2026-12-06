@@ -1,0 +1,55 @@
+{
+ "building": "b391",
+ "name": "Courtyard Chicago Downtown/Magnificent Mile",
+ "osmRef": "way/210679112",
+ "layout": {
+  "xz": [
+   -39,
+   -378.6
+  ],
+  "heightM": 87.5,
+  "levels": 23,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -20.0,
+    15.5
+   ],
+   [
+    21.0,
+    14.5
+   ],
+   [
+    20.5,
+    -15.0
+   ],
+   [
+    -21.0,
+    -14.0
+   ]
+  ],
+  "areaM2": 1218
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Courtyard Chicago Downtown/Magnificent Mile",
+  "addr:housenumber": "165",
+  "addr:street": "East Ontario Street",
+  "building": "hotel",
+  "building:levels": "23",
+  "chicago:building_id": "824835",
+  "website": "https://www.marriott.com/chimm",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "155-167 E ONTARIO ST",
+  "name": "Courtyard Chicago Magnificent Mile",
+  "stories": 23.0,
+  "yearBuilt": 2004.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 87.5
+ }
+}

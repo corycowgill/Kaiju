@@ -1,0 +1,53 @@
+{
+ "building": "b411",
+ "name": "Millinery Mart Building",
+ "osmRef": "way/147400414",
+ "layout": {
+  "xz": [
+   -79.7,
+   -233
+  ],
+  "heightM": 95.0,
+  "levels": 25,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    11.0,
+    21.0
+   ],
+   [
+    10.5,
+    -21.0
+   ],
+   [
+    -11.5,
+    -21.0
+   ],
+   [
+    -10.5,
+    21.5
+   ]
+  ],
+  "areaM2": 919
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Millinery Mart Building",
+  "addr:housenumber": "65",
+  "addr:street": "East Wacker Place",
+  "building": "office",
+  "building:levels": "25",
+  "chicago:building_id": "352484"
+ },
+ "parts": [],
+ "city": {
+  "address": "61-69 E WACKER PL",
+  "name": "MILLIERY MART BUILDING",
+  "stories": 25.0,
+  "yearBuilt": 1928.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 95.0
+ }
+}

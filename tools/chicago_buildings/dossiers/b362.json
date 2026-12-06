@@ -1,0 +1,53 @@
+{
+ "building": "b362",
+ "name": "Engineering Building",
+ "osmRef": "way/124873921",
+ "layout": {
+  "xz": [
+   -224.6,
+   -232.5
+  ],
+  "heightM": 87.5,
+  "levels": 23,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -15.5,
+    -22.5
+   ],
+   [
+    -15.0,
+    23.0
+   ],
+   [
+    16.0,
+    22.5
+   ],
+   [
+    15.0,
+    -22.5
+   ]
+  ],
+  "areaM2": 1392
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Engineering Building",
+  "addr:housenumber": "205",
+  "addr:street": "West Wacker Drive",
+  "building": "office",
+  "building:levels": "23",
+  "chicago:building_id": "352506"
+ },
+ "parts": [],
+ "city": {
+  "address": "205-205 W WACKER DR",
+  "name": "ENGINEERING BUILDING / 205 WEST WACKER DRIVE BUILDING",
+  "stories": 23.0,
+  "yearBuilt": 1928.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 87.5
+ }
+}

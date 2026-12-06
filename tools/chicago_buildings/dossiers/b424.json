@@ -1,0 +1,61 @@
+{
+ "building": "b424",
+ "name": "Lakeside on the Park",
+ "osmRef": "way/151543014",
+ "layout": {
+  "xz": [
+   -37.6,
+   215.8
+  ],
+  "heightM": 53.0,
+  "levels": 14,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -20.5,
+    11.5
+   ],
+   [
+    -2.0,
+    11.5
+   ],
+   [
+    -1.5,
+    37.0
+   ],
+   [
+    21.5,
+    36.5
+   ],
+   [
+    20.5,
+    -36.0
+   ],
+   [
+    -21.0,
+    -36.5
+   ]
+  ],
+  "areaM2": 2568
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Lakeside on the Park",
+  "addr:housenumber": "1250",
+  "addr:street": "South Indiana Avenue",
+  "building": "apartments",
+  "building:levels": "14",
+  "chicago:building_id": "824851"
+ },
+ "parts": [],
+ "city": {
+  "address": "1250-1250 S INDIANA AVE",
+  "name": "Lakeside on the Park",
+  "stories": 14.0,
+  "yearBuilt": 2005.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 53.0
+ }
+}

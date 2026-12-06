@@ -1,0 +1,54 @@
+{
+ "building": "b423",
+ "name": "Rush-Ohio-Wabash Self Park",
+ "osmRef": "way/158621269",
+ "layout": {
+  "xz": [
+   -88.4,
+   -370.6
+  ],
+  "heightM": 49.5,
+  "levels": 13,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -45.0,
+    17.5
+   ],
+   [
+    45.5,
+    15.5
+   ],
+   [
+    45.0,
+    -17.0
+   ],
+   [
+    -45.5,
+    -15.5
+   ]
+  ],
+  "areaM2": 2965
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Rush-Ohio-Wabash Self Park",
+  "addr:housenumber": "50",
+  "addr:street": "East Ohio Street",
+  "building": "parking",
+  "building:levels": "13",
+  "chicago:building_id": "813913",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "city": {
+  "address": "50-66 E OHIO ST",
+  "name": "",
+  "stories": 13.0,
+  "yearBuilt": 1998.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 49.5
+ }
+}

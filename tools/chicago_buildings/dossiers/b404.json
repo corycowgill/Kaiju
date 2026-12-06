@@ -1,0 +1,53 @@
+{
+ "building": "b404",
+ "name": "180 North Michigan Avenue",
+ "osmRef": "way/210671714",
+ "layout": {
+  "xz": [
+   -70.2,
+   -210.6
+  ],
+  "heightM": 87.5,
+  "levels": 23,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    19.5,
+    14.0
+   ],
+   [
+    19.0,
+    -14.5
+   ],
+   [
+    -20.0,
+    -14.0
+   ],
+   [
+    -19.5,
+    14.5
+   ]
+  ],
+  "areaM2": 1112
+ },
+ "podiums": [],
+ "osm": {
+  "name": "180 North Michigan Avenue",
+  "addr:housenumber": "180",
+  "addr:street": "North Michigan Avenue",
+  "building": "office",
+  "building:levels": "23",
+  "chicago:building_id": "814340"
+ },
+ "parts": [],
+ "city": {
+  "address": "180-180 N MICHIGAN AVE",
+  "name": "LAKE-MICHIGAN BUILDING / HARVESTER BUILDING",
+  "stories": 23.0,
+  "yearBuilt": 1927.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 87.5
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "building": "b376",
+ "name": "The Blackstone, Autograph Collection",
+ "osmRef": "way/147077312",
+ "layout": {
+  "xz": [
+   -67,
+   58.4
+  ],
+  "heightM": 87.5,
+  "levels": 23,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -26.5,
+    -11.5
+   ],
+   [
+    -26.0,
+    13.5
+   ],
+   [
+    26.5,
+    11.5
+   ],
+   [
+    26.0,
+    -13.0
+   ]
+  ],
+  "areaM2": 1300
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Blackstone, Autograph Collection",
+  "old_name": "Blackstone Hotel",
+  "addr:housenumber": "636",
+  "addr:street": "South Michigan Avenue",
+  "building": "hotel",
+  "building:levels": "23",
+  "start_date": "1910",
+  "building:colour": "brown",
+  "wikidata": "Q2905596",
+  "wikipedia": "en:The Blackstone Hotel",
+  "chicago:building_id": "365095",
+  "website": "https://www.marriott.com/en-us/hotels/chiab-the-blackstone-autograph-collection/overview/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2905596",
+  "label": "The Blackstone Hotel",
+  "description": "hotel in Chicago, Illinois",
+  "year": "1910",
+  "architect": [
+   "Marshall and Fox"
+  ],
+  "style": [
+   "Second Empire style",
+   "Beaux-Arts"
+  ],
+  "images": [
+   "20080409 Blackstone Hotel Exterior.JPG"
+  ],
+  "commonsCategory": "Blackstone Hotel (Chicago)",
+  "enwiki": "The Blackstone Hotel"
+ },
+ "wikipedia": {
+  "title": "The Blackstone Hotel",
+  "infoboxImage": "20080409 Blackstone Hotel Exterior2.JPG",
+  "infobox": {
+   "architect": "Benjamin Marshall"
+  },
+  "lead": "The Blackstone Hotel is a historic 21-story hotel on the corner of Michigan Avenue and Balbo Drive in the Michigan Boulevard Historic District in the Loop community area of Chicago, Illinois. Built between 1908 and 1910, it is on the National Register of Historic Places. The Blackstone is famous for hosting celebrity guests, including numerous U.S. presidents, for which it was known as the \"Hotel of Presidents\" for much of the 20th century, and for contributing the term \"smoke-filled room\" to political parlance.",
+  "sections": {
+   "Architecture": "The Blackstone Hotel was designed by architect Benjamin Marshall, of Marshall and Fox, in 1909. Sources vary as to the precise style in which Marshall designed the building. According to the Landmarks Division of the City of Chicago's Department of Planning and Development, the hotel's exterior and interior are considered an excellent example of neoclassical Beaux-Arts architecture; the nomination form for the building's listing on the U.S. National Register of Historic Places classifies the structure as distinctly Second Empire. However, the two styles are related, and the Blackstone Hotel demonstrates elements from both schools. The design was influenced by Marshall's trip to Paris, after which he completed the hotel.\nThe Blackstone is a 22-floor rectangular structure and its structural steel frame is cased in tile and plaster fireproofing. On the exterior south and east (front) elevations is a one-story base of pink granite, with high arched openings; it supports the red brick- and terra cotta-trimmed building shaft. Above the granite base are four stories of white, glazed terra cotta. The large windows of the second and third floor, which once poured natural light into the lobby, ballroom, and restaurants, had mostly been covered for the Mayfair Theatre which was the home of the Chicago production of Shear Madness for 17 years from September 22, 1982, to November 11, 1999. The majority of the building rises as a 12-story shaft of red brick dotted with white, terra cotta w"
+  }
+ },
+ "city": {
+  "address": "78-78 E BALBO AVE",
+  "name": "BLACKSTONE HOTEL",
+  "stories": 21.0,
+  "yearBuilt": 1910.0
+ },
+ "photos": [
+  {
+   "file": "20080409 Blackstone Hotel Exterior2.JPG",
+   "cache": "photos/b376_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20080409_Blackstone_Hotel_Exterior2.JPG"
+  },
+  {
+   "file": "20080409 Blackstone Hotel Exterior.JPG",
+   "cache": "photos/b376_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20080409_Blackstone_Hotel_Exterior.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 87.5
+ }
+}

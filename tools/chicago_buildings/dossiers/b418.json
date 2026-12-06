@@ -1,0 +1,85 @@
+{
+ "building": "b418",
+ "name": "Terraces of Dearborn Park",
+ "osmRef": "way/118075730",
+ "layout": {
+  "xz": [
+   -122.1,
+   96.7
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -31.0,
+    -56.0
+   ],
+   [
+    -31.0,
+    -37.5
+   ],
+   [
+    11.0,
+    -38.5
+   ],
+   [
+    12.5,
+    17.0
+   ],
+   [
+    18.0,
+    17.0
+   ],
+   [
+    18.5,
+    43.0
+   ],
+   [
+    -14.0,
+    43.5
+   ],
+   [
+    -14.5,
+    -4.0
+   ],
+   [
+    -27.5,
+    -3.5
+   ],
+   [
+    -26.5,
+    56.5
+   ],
+   [
+    31.5,
+    56.0
+   ],
+   [
+    29.5,
+    -57.0
+   ]
+  ],
+  "areaM2": 3838
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Terraces of Dearborn Park",
+  "addr:housenumber": "801",
+  "addr:street": "South Plymouth Court",
+  "building": "apartments",
+  "building:levels": "12",
+  "chicago:building_id": "366904"
+ },
+ "parts": [],
+ "city": {
+  "address": "801-801 S PLYMOUTH CT",
+  "name": "THE TERRACES AT DEARBORN PARK",
+  "stories": 12.0,
+  "yearBuilt": 1983.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

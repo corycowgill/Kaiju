@@ -1,0 +1,53 @@
+{
+ "building": "b429",
+ "name": "Vue20 Condominiums",
+ "osmRef": "way/210539631",
+ "layout": {
+  "xz": [
+   -46.6,
+   430.4
+  ],
+  "heightM": 76.0,
+  "levels": 20,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -14.0,
+    22.0
+   ],
+   [
+    14.0,
+    21.5
+   ],
+   [
+    13.5,
+    -22.0
+   ],
+   [
+    -14.5,
+    -21.5
+   ]
+  ],
+  "areaM2": 1218
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Vue20 Condominiums",
+  "addr:housenumber": "1845",
+  "addr:street": "South Michigan Avenue",
+  "building": "apartments",
+  "building:levels": "20",
+  "chicago:building_id": "815894"
+ },
+ "parts": [],
+ "city": {
+  "address": "1845-1845 S MICHIGAN AVE",
+  "name": "VUE20 CONDOMINIUMS",
+  "stories": 20.0,
+  "yearBuilt": 2003.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 76.0
+ }
+}

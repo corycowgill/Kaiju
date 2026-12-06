@@ -1,0 +1,77 @@
+{
+ "building": "b381",
+ "name": "Prairie House",
+ "osmRef": "way/95473940",
+ "layout": {
+  "xz": [
+   7.9,
+   314.7
+  ],
+  "heightM": 53.0,
+  "levels": 14,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -11.5,
+    -45.5
+   ],
+   [
+    -11.5,
+    -40.0
+   ],
+   [
+    -13.5,
+    -39.5
+   ],
+   [
+    -2.5,
+    25.0
+   ],
+   [
+    -30.5,
+    27.0
+   ],
+   [
+    -30.5,
+    46.5
+   ],
+   [
+    32.0,
+    45.5
+   ],
+   [
+    17.5,
+    -44.5
+   ],
+   [
+    9.0,
+    -43.0
+   ],
+   [
+    8.0,
+    -46.0
+   ]
+  ],
+  "areaM2": 3448
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Prairie House",
+  "addr:housenumber": "1515",
+  "addr:street": "South Prairie Avenue",
+  "building": "apartments",
+  "building:levels": "14",
+  "chicago:building_id": "821019"
+ },
+ "parts": [],
+ "city": {
+  "address": "1501-1515 S PRAIRIE AVE",
+  "name": "PRAIRIE HOUSE",
+  "stories": 14.0,
+  "yearBuilt": 2003.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 53.0
+ }
+}

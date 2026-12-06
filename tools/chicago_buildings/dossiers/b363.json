@@ -1,0 +1,80 @@
+{
+ "building": "b363",
+ "name": "The Lancaster",
+ "osmRef": "way/95486961",
+ "layout": {
+  "xz": [
+   77.9,
+   -226.6
+  ],
+  "heightM": 99.0,
+  "levels": 30,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    11.0,
+    25.0
+   ],
+   [
+    10.0,
+    -26.5
+   ],
+   [
+    -11.0,
+    -26.5
+   ],
+   [
+    -10.0,
+    9.5
+   ],
+   [
+    -6.0,
+    26.5
+   ]
+  ],
+  "areaM2": 1058
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Lancaster",
+  "addr:housenumber": "201",
+  "addr:street": "North Westshore Drive",
+  "building": "apartments",
+  "height": "99",
+  "building:levels": "30",
+  "building:material": "glass",
+  "wikidata": "Q7745324",
+  "chicago:building_id": "824984"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7745324",
+  "label": "The Lancaster",
+  "description": "building in Chicago, Illinois, United States",
+  "floors": [
+   30
+  ],
+  "year": "2005",
+  "images": [
+   "20080525 The Lancaster.JPG"
+  ],
+  "commonsCategory": "The Lancaster"
+ },
+ "city": {
+  "address": "201-201 N WESTSHORE DR",
+  "name": "The Lancaster",
+  "stories": 30.0,
+  "yearBuilt": 2005.0
+ },
+ "photos": [
+  {
+   "file": "20080525 The Lancaster.JPG",
+   "cache": "photos/b363_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20080525_The_Lancaster.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 99.0,
+  "osm": 99.0
+ }
+}

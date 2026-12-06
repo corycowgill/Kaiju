@@ -1,0 +1,74 @@
+{
+ "building": "b357",
+ "name": "First United Methodist Church of Chicago",
+ "osmRef": "way/137060374",
+ "layout": {
+  "xz": [
+   -163.5,
+   -151.7
+  ],
+  "heightM": 87.5,
+  "levels": 23,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -13.0,
+    -27.5
+   ],
+   [
+    -12.5,
+    28.0
+   ],
+   [
+    13.0,
+    27.5
+   ],
+   [
+    12.5,
+    -28.0
+   ]
+  ],
+  "areaM2": 1416
+ },
+ "podiums": [],
+ "osm": {
+  "name": "First United Methodist Church of Chicago",
+  "alt_name": "Chicago Temple Building",
+  "addr:housenumber": "77",
+  "addr:street": "West Washington Street",
+  "building": "office",
+  "building:levels": "23",
+  "wikidata": "Q14687499",
+  "wikipedia": "en:First United Methodist Church of Chicago",
+  "chicago:building_id": "355586",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q14687499",
+  "label": "First United Methodist Church of Chicago",
+  "description": "church in Chicago, Illinois, USA",
+  "floors": [
+   23
+  ],
+  "year": "1924",
+  "architect": [
+   "Holabird & Root"
+  ],
+  "images": [
+   "Chicago Temple Building.jpg"
+  ],
+  "enwiki": "First United Methodist Church of Chicago"
+ },
+ "wikipedia": null,
+ "city": {
+  "address": "77-77 W WASHINGTON ST",
+  "name": "CHICAGO TEMPLE",
+  "stories": 23.0,
+  "yearBuilt": 1924.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 87.5
+ }
+}

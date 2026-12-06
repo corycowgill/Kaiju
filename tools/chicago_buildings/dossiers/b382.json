@@ -1,0 +1,61 @@
+{
+ "building": "b382",
+ "name": "Majestic Building",
+ "osmRef": "way/145203367",
+ "layout": {
+  "xz": [
+   -129.7,
+   -112.3
+  ],
+  "heightM": 80.0,
+  "levels": 21,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -14.5,
+    -29.5
+   ],
+   [
+    -14.5,
+    29.5
+   ],
+   [
+    12.5,
+    29.0
+   ],
+   [
+    14.0,
+    11.0
+   ],
+   [
+    11.0,
+    8.0
+   ],
+   [
+    10.0,
+    -29.5
+   ]
+  ],
+  "areaM2": 1525
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Majestic Building",
+  "addr:housenumber": "16-22",
+  "addr:street": "West Monroe Street",
+  "building": "hotel",
+  "building:levels": "21",
+  "chicago:building_id": "868395"
+ },
+ "parts": [],
+ "city": {
+  "address": "30-30 W MONROE ST",
+  "name": "",
+  "stories": 21.0,
+  "yearBuilt": 2006.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 80.0
+ }
+}

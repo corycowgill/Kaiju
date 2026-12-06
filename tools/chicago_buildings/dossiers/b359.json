@@ -1,0 +1,53 @@
+{
+ "building": "b359",
+ "name": "The Farallon",
+ "osmRef": "way/199519257",
+ "layout": {
+  "xz": [
+   -156.2,
+   -369
+  ],
+  "heightM": 83.5,
+  "levels": 22,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -26.0,
+    -14.0
+   ],
+   [
+    -25.5,
+    15.5
+   ],
+   [
+    26.0,
+    14.0
+   ],
+   [
+    25.5,
+    -15.5
+   ]
+  ],
+  "areaM2": 1520
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Farallon",
+  "addr:housenumber": "600",
+  "addr:street": "North Dearborn Street",
+  "building": "apartments",
+  "building:levels": "22",
+  "chicago:building_id": "813923"
+ },
+ "parts": [],
+ "city": {
+  "address": "600-600 N DEARBORN ST",
+  "name": "THE FARALLON",
+  "stories": 22.0,
+  "yearBuilt": 2001.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 83.5
+ }
+}

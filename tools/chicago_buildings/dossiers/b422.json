@@ -1,0 +1,68 @@
+{
+ "building": "b422",
+ "name": "",
+ "osmRef": "way/210680697",
+ "layout": {
+  "xz": [
+   -9.6,
+   -390.2
+  ],
+  "heightM": 106.5,
+  "levels": 28,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    3.0,
+    17.5
+   ],
+   [
+    13.0,
+    17.0
+   ],
+   [
+    12.0,
+    -17.5
+   ],
+   [
+    0.5,
+    -17.0
+   ],
+   [
+    1.0,
+    -7.5
+   ],
+   [
+    -12.5,
+    -7.5
+   ],
+   [
+    -12.5,
+    12.0
+   ],
+   [
+    4.0,
+    11.5
+   ]
+  ],
+  "areaM2": 646
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "230",
+  "addr:street": "East Ontario Street",
+  "building": "apartments",
+  "building:levels": "28",
+  "chicago:building_id": "343329"
+ },
+ "parts": [],
+ "city": {
+  "address": "230-238 E ONTARIO ST",
+  "name": "230 EAST ONTARIO",
+  "stories": 28.0,
+  "yearBuilt": 1972.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 106.5
+ }
+}

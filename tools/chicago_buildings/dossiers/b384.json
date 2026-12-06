@@ -1,0 +1,76 @@
+{
+ "building": "b384",
+ "name": "Union League Club",
+ "osmRef": "way/73717433",
+ "layout": {
+  "xz": [
+   -153.7,
+   -41.4
+  ],
+  "heightM": 83.5,
+  "levels": 22,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -14.5,
+    23.0
+   ],
+   [
+    15.5,
+    22.5
+   ],
+   [
+    15.0,
+    -22.5
+   ],
+   [
+    -15.5,
+    -22.0
+   ]
+  ],
+  "areaM2": 1362
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Union League Club",
+  "addr:housenumber": "65",
+  "addr:street": "West Jackson Boulevard",
+  "building": "yes",
+  "building:levels": "22",
+  "wikidata": "Q7885811",
+  "chicago:building_id": "815090",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7885811",
+  "label": "Union League Club of Chicago",
+  "description": "civic and social club",
+  "year": "1879",
+  "images": [
+   "Jackson Boulevard, Chicago Loop, Chicago, Illinois (9179345703).jpg"
+  ],
+  "commonsCategory": "Union League Club of Chicago",
+  "enwiki": "Union League Club of Chicago"
+ },
+ "wikipedia": {
+  "title": "Union League Club of Chicago",
+  "lead": "The Union League Club of Chicago is a prominent civic and social club in Chicago that was founded in 1879. Its second and current clubhouse is located at 65 W Jackson Boulevard on the corner of Federal Street, in the Loop neighborhood of Chicago. The club is considered one of the most prestigious in Chicago, ranking fourth in the United States and first in the Midwest on the Five Star Platinum Club list.\n\nUnion League clubs, which are legally separate but share similar histories and maintain reciprocal links with one another, are also located in New York City and Philadelphia. Additional Union League clubs were formerly located in Brooklyn, New York and New Haven.\n\nThe Union League Club of Chicago Architectural Preservation Foundation is a 501(c)(3) Public Charity. The Union League Club of Chicago operates with 501(c)(7) Social and Recreation Clubs status. In 2024 it had $23,834,915 in total revenue and total assets of $24,482,158. The Luminarts Cultural Foundation the Union League Club of Chicago at the same address is a 501(c)(3) Public Charity. In 2025 it claimed total revenue of $568,667 and total assets of $2,856,288."
+ },
+ "city": {
+  "address": "65-67 W JACKSON BLVD",
+  "name": "UNION LEAGUE CLUB",
+  "stories": 22.0,
+  "yearBuilt": 1926.0
+ },
+ "photos": [
+  {
+   "file": "Jackson Boulevard, Chicago Loop, Chicago, Illinois (9179345703).jpg",
+   "cache": "photos/b384_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jackson_Boulevard%2C_Chicago_Loop%2C_Chicago%2C_Illinois_%289179345703%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 83.5
+ }
+}
