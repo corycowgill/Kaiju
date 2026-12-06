@@ -1,0 +1,81 @@
+{
+ "building": "b221",
+ "name": "Florsheim Tower",
+ "osmRef": "way/124865466",
+ "layout": {
+  "xz": [
+   -204.8,
+   -222.4
+  ],
+  "heightM": 107.0,
+  "levels": 30,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -34.0,
+    -22.5
+   ],
+   [
+    -34.0,
+    4.0
+   ],
+   [
+    -19.5,
+    5.5
+   ],
+   [
+    -16.5,
+    22.5
+   ],
+   [
+    2.5,
+    22.5
+   ],
+   [
+    2.5,
+    19.5
+   ],
+   [
+    27.0,
+    16.0
+   ],
+   [
+    30.0,
+    -8.5
+   ],
+   [
+    33.5,
+    -8.5
+   ],
+   [
+    33.5,
+    -22.5
+   ]
+  ],
+  "areaM2": 2474
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Florsheim Tower",
+  "addr:housenumber": "200",
+  "addr:street": "North LaSalle Street",
+  "building": "office",
+  "height": "107",
+  "building:levels": "30",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "chicago:building_id": "352799"
+ },
+ "parts": [],
+ "city": {
+  "address": "200-200 N LA SALLE ST",
+  "name": "FLORSHEIM TOWER / FOCEL",
+  "stories": 30.0,
+  "yearBuilt": 1984.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 107.0,
+  "osm": 107.0
+ }
+}

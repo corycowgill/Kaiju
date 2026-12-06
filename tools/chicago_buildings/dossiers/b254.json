@@ -1,0 +1,107 @@
+{
+ "building": "b254",
+ "name": "Quaker Plaza",
+ "osmRef": "way/150857018",
+ "layout": {
+  "xz": [
+   -350.1,
+   -94.9
+  ],
+  "heightM": 79.0,
+  "levels": 18,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -48.0,
+    -18.5
+   ],
+   [
+    -48.0,
+    19.0
+   ],
+   [
+    48.5,
+    18.0
+   ],
+   [
+    47.5,
+    -19.5
+   ]
+  ],
+  "areaM2": 3600
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Quaker Plaza",
+  "addr:housenumber": "555",
+  "addr:street": "West Monroe Street",
+  "building": "commercial",
+  "height": "79",
+  "building:levels": "18",
+  "chicago:building_id": "814660"
+ },
+ "parts": [
+  {
+   "osm": "way/685625644",
+   "poly": [
+    [
+     -19.41,
+     -18.47
+    ],
+    [
+     47.73,
+     -19.58
+    ],
+    [
+     48.47,
+     17.83
+    ],
+    [
+     -19.12,
+     18.94
+    ]
+   ],
+   "top": 79.0,
+   "min": 0.0,
+   "areaM2": 2521
+  },
+  {
+   "osm": "way/685625641",
+   "poly": [
+    [
+     -19.12,
+     18.94
+    ],
+    [
+     -47.86,
+     19.16
+    ],
+    [
+     -48.15,
+     -18.25
+    ],
+    [
+     -19.41,
+     -18.47
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 1075
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 79.0,
+ "city": {
+  "address": "555-555 W MONROE ST",
+  "name": "QUAKER PLAZA",
+  "stories": 18.0,
+  "yearBuilt": 2002.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 79.0,
+  "osm": 79.0,
+  "parts": 79.0
+ }
+}

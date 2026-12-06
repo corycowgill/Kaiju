@@ -1,0 +1,47 @@
+{
+ "id": "369_grand",
+ "building": "b140",
+ "name": "369 Grand",
+ "address": "369 West Grand Avenue",
+ "replaces": [
+  "b140"
+ ],
+ "heightM": 136.55,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7f9f",
+  "wall": "#c2ccd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     52.0,
+     -14.5
+    ],
+    [
+     -52.0,
+     -13.0
+    ],
+    [
+     -52.0,
+     14.5
+    ],
+    [
+     52.5,
+     13.0
+    ]
+   ],
+   "min": 0,
+   "top": 136.55
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/508827814"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. OSM material glass: residential tower."
+}

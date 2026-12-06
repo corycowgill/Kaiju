@@ -1,0 +1,76 @@
+{
+ "id": "1_west_superior_street",
+ "building": "b74",
+ "name": "1 West Superior Street",
+ "address": "1 West Superior Street",
+ "replaces": [
+  "b74"
+ ],
+ "heightM": 197.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.1,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -50.0,
+     -23.0
+    ],
+    [
+     -50.0,
+     -8.5
+    ],
+    [
+     -26.0,
+     -2.5
+    ],
+    [
+     -25.5,
+     8.5
+    ],
+    [
+     -1.5,
+     8.5
+    ],
+    [
+     -1.0,
+     24.0
+    ],
+    [
+     29.0,
+     23.5
+    ],
+    [
+     28.0,
+     -5.0
+    ],
+    [
+     32.5,
+     -10.5
+    ],
+    [
+     49.5,
+     -10.5
+    ],
+    [
+     42.5,
+     -24.5
+    ]
+   ],
+   "min": 0,
+   "top": 197.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/144126594"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. Concrete residential tower (One Superior Place)."
+}

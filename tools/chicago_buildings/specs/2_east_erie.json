@@ -1,0 +1,98 @@
+{
+ "id": "2_east_erie",
+ "building": "b176",
+ "name": "2 East Erie",
+ "address": "2 East Erie Street",
+ "replaces": [
+  "b176"
+ ],
+ "heightM": 140.4,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5d8094",
+  "wall": "#cfcdc2",
+  "floorM": 3.1,
+  "bayM": 1.5,
+  "mullion": 0.14
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.39,
+     -16.4
+    ],
+    [
+     3.36,
+     -18.32
+    ],
+    [
+     -5.03,
+     -18.16
+    ],
+    [
+     -27.59,
+     -18.12
+    ],
+    [
+     -27.53,
+     17.99
+    ],
+    [
+     -15.22,
+     17.97
+    ],
+    [
+     -13.4,
+     18.03
+    ],
+    [
+     -12.63,
+     18.05
+    ],
+    [
+     -12.01,
+     18.05
+    ],
+    [
+     3.62,
+     17.63
+    ],
+    [
+     3.6,
+     16.84
+    ]
+   ],
+   "min": 0.0,
+   "top": 140.4
+  },
+  {
+   "poly": [
+    [
+     3.6,
+     16.84
+    ],
+    [
+     3.39,
+     -16.4
+    ],
+    [
+     26.73,
+     -16.57
+    ],
+    [
+     27.53,
+     15.98
+    ]
+   ],
+   "min": 0.0,
+   "top": 18.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210680694"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. Residential tower over retail."
+}

@@ -1,0 +1,48 @@
+{
+ "id": "gallery_on_wells_apartments",
+ "building": "b186",
+ "name": "Gallery on Wells Apartments",
+ "address": "167 West Erie Street",
+ "replaces": [
+  "b186"
+ ],
+ "heightM": 148.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#557d93",
+  "wall": "#c4c2b8",
+  "floorM": 3.1,
+  "bayM": 1.5,
+  "mullion": 0.14
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.5,
+     -31.0
+    ],
+    [
+     -14.5,
+     -30.5
+    ],
+    [
+     -13.5,
+     31.0
+    ],
+    [
+     14.5,
+     30.0
+    ]
+   ],
+   "min": 0,
+   "top": 148.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/331693155"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. Residential tower."
+}

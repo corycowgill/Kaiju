@@ -1,0 +1,79 @@
+{
+ "id": "cirrus",
+ "building": "b184",
+ "name": "Cirrus",
+ "address": "211 North Harbor Drive",
+ "replaces": [
+  "b184"
+ ],
+ "heightM": 178.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a82a8",
+  "wall": "#c6d2da",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -8.0,
+     17.0
+    ],
+    [
+     -5.5,
+     17.0
+    ],
+    [
+     -3.5,
+     23.0
+    ],
+    [
+     0.0,
+     26.0
+    ],
+    [
+     14.0,
+     26.5
+    ],
+    [
+     17.5,
+     22.5
+    ],
+    [
+     8.5,
+     -15.5
+    ],
+    [
+     5.5,
+     -14.5
+    ],
+    [
+     2.5,
+     -24.0
+    ],
+    [
+     -0.5,
+     -26.5
+    ],
+    [
+     -14.0,
+     -26.5
+    ],
+    [
+     -17.5,
+     -22.5
+    ]
+   ],
+   "min": 0,
+   "top": 178.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/723250169"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. OSM material glass: Cirrus, blue glass."
+}

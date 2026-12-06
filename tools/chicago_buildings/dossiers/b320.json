@@ -1,0 +1,68 @@
+{
+ "building": "b320",
+ "name": "",
+ "osmRef": "way/210680706",
+ "layout": {
+  "xz": [
+   -48.1,
+   -378.4
+  ],
+  "heightM": 102.5,
+  "levels": 27,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -25.0,
+    15.5
+   ],
+   [
+    17.0,
+    14.5
+   ],
+   [
+    17.0,
+    8.5
+   ],
+   [
+    25.5,
+    8.0
+   ],
+   [
+    25.0,
+    -4.0
+   ],
+   [
+    16.5,
+    -3.5
+   ],
+   [
+    16.5,
+    -15.5
+   ],
+   [
+    -26.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 1369
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "625",
+  "addr:street": "North Michigan Avenue",
+  "building": "office",
+  "building:levels": "27",
+  "chicago:building_id": "344505"
+ },
+ "parts": [],
+ "city": {
+  "address": "0-0",
+  "name": "625 NORTH MICHIGAN",
+  "stories": 27.0,
+  "yearBuilt": 1970.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 102.5
+ }
+}

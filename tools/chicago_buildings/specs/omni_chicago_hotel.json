@@ -1,0 +1,50 @@
+{
+ "id": "omni_chicago_hotel",
+ "building": "b201",
+ "name": "Omni Chicago Hotel",
+ "address": "676 North Michigan Avenue",
+ "replaces": [
+  "b201"
+ ],
+ "heightM": 143.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c2a892",
+  "glass": "#3f4a54",
+  "spandrel": "#a38b77",
+  "mullion": 0.3,
+  "spandrelH": 0.3,
+  "floorM": 3.3,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     34.0,
+     11.5
+    ],
+    [
+     33.5,
+     -13.0
+    ],
+    [
+     -34.0,
+     -11.0
+    ],
+    [
+     -33.5,
+     13.0
+    ]
+   ],
+   "min": 0,
+   "top": 143.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210679106"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. Granite-clad hotel tower."
+}

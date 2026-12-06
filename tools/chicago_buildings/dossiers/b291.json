@@ -1,0 +1,76 @@
+{
+ "building": "b291",
+ "name": "Museum Park Tower 1",
+ "osmRef": "way/151479985",
+ "layout": {
+  "xz": [
+   -16,
+   238.5
+  ],
+  "heightM": 85.0,
+  "levels": 20,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -17.0,
+    30.0
+   ],
+   [
+    -3.5,
+    33.0
+   ],
+   [
+    17.5,
+    32.5
+   ],
+   [
+    17.5,
+    28.5
+   ],
+   [
+    19.0,
+    28.5
+   ],
+   [
+    18.0,
+    -29.0
+   ],
+   [
+    16.0,
+    -29.0
+   ],
+   [
+    16.0,
+    -33.0
+   ],
+   [
+    -14.5,
+    -32.5
+   ],
+   [
+    -14.5,
+    -25.0
+   ],
+   [
+    -19.5,
+    -24.5
+   ]
+  ],
+  "areaM2": 2344
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Museum Park Tower 1",
+  "addr:housenumber": "1301",
+  "addr:street": "South Indiana Avenue",
+  "building": "apartments",
+  "height": "85",
+  "building:levels": "20"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 85.0,
+  "osm": 85.0
+ }
+}

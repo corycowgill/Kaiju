@@ -1,0 +1,248 @@
+{
+ "building": "b228",
+ "name": "Randolph Tower",
+ "osmRef": "way/147013786",
+ "layout": {
+  "xz": [
+   -213.5,
+   -195.4
+  ],
+  "heightM": 141.0,
+  "levels": 45,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    12.0,
+    -27.5
+   ],
+   [
+    -13.0,
+    -27.5
+   ],
+   [
+    -12.0,
+    27.5
+   ],
+   [
+    12.5,
+    27.0
+   ]
+  ],
+  "areaM2": 1355
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Randolph Tower",
+  "old_name": "Steuben Club Building",
+  "addr:housenumber": "188",
+  "addr:street": "West Randolph Street",
+  "building": "apartments",
+  "height": "140.8",
+  "building:levels": "45",
+  "wikidata": "Q7291873",
+  "wikipedia": "en:Randolph Tower",
+  "chicago:building_id": "814415"
+ },
+ "parts": [
+  {
+   "osm": "way/686315998",
+   "poly": [
+    [
+     6.7,
+     4.91
+    ],
+    [
+     -12.35,
+     5.26
+    ],
+    [
+     -11.99,
+     25.92
+    ],
+    [
+     -11.97,
+     27.7
+    ],
+    [
+     -10.47,
+     27.68
+    ],
+    [
+     8.46,
+     27.42
+    ],
+    [
+     12.73,
+     27.36
+    ],
+    [
+     12.42,
+     4.86
+    ]
+   ],
+   "top": 140.8,
+   "min": 0.0,
+   "areaM2": 556
+  },
+  {
+   "osm": "way/686315993",
+   "poly": [
+    [
+     6.7,
+     4.91
+    ],
+    [
+     6.23,
+     -19.92
+    ],
+    [
+     -1.25,
+     -19.78
+    ],
+    [
+     -1.31,
+     -22.83
+    ],
+    [
+     -7.66,
+     -22.71
+    ],
+    [
+     -7.61,
+     -19.87
+    ],
+    [
+     -12.83,
+     -19.77
+    ],
+    [
+     -12.4,
+     2.77
+    ],
+    [
+     -12.35,
+     5.26
+    ]
+   ],
+   "top": 86.4,
+   "min": 0.0,
+   "areaM2": 494
+  },
+  {
+   "osm": "way/1580823408",
+   "poly": [
+    [
+     12.42,
+     4.86
+    ],
+    [
+     11.83,
+     -27.48
+    ],
+    [
+     -12.88,
+     -27.09
+    ],
+    [
+     -12.82,
+     -23.5
+    ],
+    [
+     -12.83,
+     -19.77
+    ],
+    [
+     -7.61,
+     -19.87
+    ],
+    [
+     -7.66,
+     -22.71
+    ],
+    [
+     -1.31,
+     -22.83
+    ],
+    [
+     -1.25,
+     -19.78
+    ],
+    [
+     6.23,
+     -19.92
+    ],
+    [
+     6.7,
+     4.91
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 307
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 140.8,
+ "wikidata": {
+  "id": "Q7291873",
+  "label": "Randolph Tower",
+  "description": "building in Chicago, Illinois, United States",
+  "floors": [
+   45
+  ],
+  "year": "1929",
+  "architect": [
+   "Vitzthum & Burns"
+  ],
+  "style": [
+   "Gothic Revival"
+  ],
+  "material": [
+   "limestone"
+  ],
+  "images": [
+   "188 W Randolph.JPG",
+   "Steuben Club Building.JPG"
+  ],
+  "commonsCategory": "Randolph Tower",
+  "enwiki": "Randolph Tower"
+ },
+ "wikipedia": {
+  "title": "Randolph Tower",
+  "infoboxImage": "188 W Randolph.JPG",
+  "infobox": {
+   "architect": "Karl M. Vitzthum",
+   "architecture_firm": "| structural_engineer =",
+   "architectural_style": "Gothic Revival",
+   "floor_count": "45",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "| opened_date = 1929"
+  },
+  "lead": "Randolph Tower, formerly known as the Steuben Club Building, is a historic Gothic Revival skyscraper in Downtown Chicago, Illinois. The building was constructed in 1929 and designed by architect Karl M. Vitzthum, who designed another Chicago landmark, the historic One North LaSalle Building.\n\nRandolph Tower was built for the Steuben Club of Chicago to promote German-American heritage. After the first World War, American citizens of German descent sought to found clubs to serve as a testimonial of their loyalty to the ideals of American citizenship. The first 25 floors were built for retail and offices and the club was located at the top floors. Several of the tenants were also club members.\n\nRandolph Tower is recognizable for its terra-cotta clad exterior and was depicted in the 2009 film Public Enemies as a hangout for the main character, John Dillinger, who dated one of the coat-check girls. The city of Chicago designated the structure a landmark on July 26, 2006. On May 22, 2007, the building was officially listed on the National Register of Historic Places listings in Central Chicago. Randolph Tower was added to the National Register of Historic Places on May 22, 2007. In 2011, the building began receiving an exterior renovation and remodeling of the interior by Randolph Tower Development Company. It is now used as an apartment building with 312 apartments. The renovation was completed in 2012."
+ },
+ "city": {
+  "address": "188-190 W RANDOLPH ST",
+  "name": "RANDOLPH TOWER",
+  "stories": 45.0,
+  "yearBuilt": 1929.0
+ },
+ "photos": [
+  {
+   "file": "188 W Randolph.JPG",
+   "cache": "photos/b228_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:188_W_Randolph.JPG"
+  },
+  {
+   "file": "Steuben Club Building.JPG",
+   "cache": "photos/b228_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Steuben_Club_Building.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 141.0,
+  "osm": 140.8,
+  "parts": 140.8
+ }
+}

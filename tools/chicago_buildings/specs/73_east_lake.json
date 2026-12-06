@@ -1,0 +1,47 @@
+{
+ "id": "73_east_lake",
+ "building": "b203",
+ "name": "73 East Lake",
+ "address": "73 East Lake Street",
+ "replaces": [
+  "b203"
+ ],
+ "heightM": 143.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#507f9f",
+  "wall": "#c5cfd6",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.0,
+     -25.5
+    ],
+    [
+     -15.0,
+     26.0
+    ],
+    [
+     15.5,
+     25.5
+    ],
+    [
+     14.5,
+     -25.5
+    ]
+   ],
+   "min": 0,
+   "top": 143.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231319685"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. Glass residential tower."
+}

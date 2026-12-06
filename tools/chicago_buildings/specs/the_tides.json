@@ -1,0 +1,49 @@
+{
+ "id": "the_tides",
+ "building": "b199",
+ "name": "The Tides",
+ "address": "360 East South Water Street",
+ "replaces": [
+  "b199"
+ ],
+ "heightM": 152.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4d86a5",
+  "wall": "#c9d5da",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     34.0,
+     10.5
+    ],
+    [
+     33.5,
+     -11.5
+    ],
+    [
+     -34.0,
+     -10.0
+    ],
+    [
+     -33.5,
+     11.5
+    ]
+   ],
+   "min": 0,
+   "top": 152.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/95486945",
+  "Wikidata Q2220723",
+  "Photo: https://commons.wikimedia.org/wiki/File:The_tides.JPG"
+ ],
+ "review": "Photo exists but small: blue glass residential tower (The Tides)."
+}

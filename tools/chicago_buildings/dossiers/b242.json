@@ -1,0 +1,55 @@
+{
+ "building": "b242",
+ "name": "Silver Tower",
+ "osmRef": "way/212058631",
+ "layout": {
+  "xz": [
+   -253,
+   -356.6
+  ],
+  "heightM": 132.0,
+  "levels": 39,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -23.5,
+    -14.5
+   ],
+   [
+    -22.5,
+    16.0
+   ],
+   [
+    23.5,
+    14.5
+   ],
+   [
+    22.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 1404
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Silver Tower",
+  "addr:housenumber": "325",
+  "addr:street": "West Ohio Street",
+  "building": "apartments",
+  "height": "132",
+  "building:levels": "39",
+  "chicago:building_id": "886022"
+ },
+ "parts": [],
+ "city": {
+  "address": "325-325 W OHIO ST",
+  "name": "SILVER TOWER",
+  "stories": 39.0,
+  "yearBuilt": 2007.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 132.0,
+  "osm": 132.0
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "building": "b287",
+ "name": "200 West Jackson",
+ "osmRef": "way/73751952",
+ "layout": {
+  "xz": [
+   -221.4,
+   -53.9
+  ],
+  "heightM": 102.5,
+  "levels": 27,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -16.0,
+    25.0
+   ],
+   [
+    17.5,
+    24.5
+   ],
+   [
+    16.5,
+    -24.5
+   ],
+   [
+    -17.5,
+    -25.0
+   ]
+  ],
+  "areaM2": 1671
+ },
+ "podiums": [],
+ "osm": {
+  "name": "200 West Jackson",
+  "addr:housenumber": "200",
+  "addr:street": "West Jackson Boulevard",
+  "building": "office",
+  "building:use": "office",
+  "building:levels": "27",
+  "chicago:building_id": "814767"
+ },
+ "parts": [],
+ "city": {
+  "address": "200-200 W JACKSON BLVD",
+  "name": "200 WEST JACKSON",
+  "stories": 27.0,
+  "yearBuilt": 1970.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 102.5
+ }
+}

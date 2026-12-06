@@ -1,0 +1,83 @@
+{
+ "building": "b276",
+ "name": "",
+ "osmRef": "way/178936172",
+ "layout": {
+  "xz": [
+   93.7,
+   -381.9
+  ],
+  "heightM": 138.0,
+  "levels": 41,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    22.5,
+    12.5
+   ],
+   [
+    11.0,
+    -13.5
+   ],
+   [
+    -23.0,
+    -12.5
+   ],
+   [
+    -22.0,
+    13.5
+   ]
+  ],
+  "areaM2": 1027
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "600",
+  "addr:street": "North Lake Shore Drive",
+  "building": "apartments",
+  "height": "138.08",
+  "building:levels": "41"
+ },
+ "parts": [
+  {
+   "osm": "way/178936172",
+   "poly": [
+    [
+     13.01,
+     12.75
+    ],
+    [
+     -22.04,
+     13.55
+    ],
+    [
+     -22.76,
+     -12.5
+    ],
+    [
+     -18.87,
+     -12.6
+    ],
+    [
+     10.77,
+     -13.34
+    ],
+    [
+     22.35,
+     12.57
+    ]
+   ],
+   "top": 138.08,
+   "min": 0.0,
+   "areaM2": 1017
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 138.08,
+ "photos": [],
+ "heights": {
+  "layout": 138.0,
+  "osm": 138.08,
+  "parts": 138.08
+ }
+}

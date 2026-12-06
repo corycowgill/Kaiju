@@ -1,0 +1,105 @@
+{
+ "building": "b214",
+ "name": "Wolf Point West",
+ "osmRef": "way/330745077",
+ "layout": {
+  "xz": [
+   -290.4,
+   -257.2
+  ],
+  "heightM": 150.0,
+  "levels": 48,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -12.0,
+    -29.0
+   ],
+   [
+    -15.0,
+    6.0
+   ],
+   [
+    -10.5,
+    22.0
+   ],
+   [
+    15.5,
+    28.5
+   ],
+   [
+    15.0,
+    -3.5
+   ],
+   [
+    6.0,
+    -3.5
+   ],
+   [
+    5.5,
+    -25.5
+   ]
+  ],
+  "areaM2": 1263
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Wolf Point West",
+  "addr:housenumber": "343",
+  "addr:street": "West Wolf Point Plaza",
+  "building": "apartments",
+  "height": "150",
+  "building:levels": "48",
+  "building:material": "glass"
+ },
+ "parts": [
+  {
+   "osm": "way/1581013036",
+   "poly": [
+    [
+     5.76,
+     -3.28
+    ],
+    [
+     6.06,
+     17.97
+    ],
+    [
+     1.99,
+     18.11
+    ],
+    [
+     2.08,
+     21.86
+    ],
+    [
+     2.22,
+     29.11
+    ],
+    [
+     15.4,
+     28.74
+    ],
+    [
+     15.36,
+     26.0
+    ],
+    [
+     14.94,
+     -3.44
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 340
+  }
+ ],
+ "partsCoverage": 0.27,
+ "partsTopM": 3.6,
+ "photos": [],
+ "heights": {
+  "layout": 150.0,
+  "osm": 150.0,
+  "parts": 3.6
+ }
+}

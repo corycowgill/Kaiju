@@ -1,0 +1,56 @@
+{
+ "building": "b249",
+ "name": "Two North LaSalle",
+ "osmRef": "way/64888442",
+ "layout": {
+  "xz": [
+   -199.9,
+   -139.6
+  ],
+  "heightM": 96.0,
+  "levels": 26,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -23.5,
+    27.0
+   ],
+   [
+    24.5,
+    26.0
+   ],
+   [
+    23.5,
+    -27.5
+   ],
+   [
+    -24.5,
+    -26.5
+   ]
+  ],
+  "areaM2": 2569
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Two North LaSalle",
+  "addr:housenumber": "2",
+  "addr:street": "North LaSalle Street",
+  "building": "office",
+  "height": "96",
+  "building:levels": "26",
+  "chicago:building_id": "356153",
+  "website": "https://www.2nlasalle.com/"
+ },
+ "parts": [],
+ "city": {
+  "address": "2-2 N LA SALLE ST",
+  "name": "TWO NORTH LASALLE",
+  "stories": 26.0,
+  "yearBuilt": 1978.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 96.0,
+  "osm": 96.0
+ }
+}

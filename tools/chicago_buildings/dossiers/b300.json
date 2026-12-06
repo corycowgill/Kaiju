@@ -1,0 +1,127 @@
+{
+ "building": "b300",
+ "name": "The Buckingham",
+ "osmRef": "way/95486940",
+ "layout": {
+  "xz": [
+   46.3,
+   -194.9
+  ],
+  "heightM": 122.0,
+  "levels": 44,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -17.0,
+    18.0
+   ],
+   [
+    17.5,
+    15.5
+   ],
+   [
+    16.5,
+    -16.0
+   ],
+   [
+    -17.0,
+    -17.0
+   ]
+  ],
+  "areaM2": 1131
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Buckingham",
+  "addr:housenumber": "360",
+  "addr:street": "East Randolph Street",
+  "building": "apartments",
+  "height": "119",
+  "building:levels": "44",
+  "start_date": "1982",
+  "building:colour": "#A69E93",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q7720479",
+  "wikipedia": "en:The Buckingham (Chicago)",
+  "chicago:building_id": "353785"
+ },
+ "parts": [
+  {
+   "osm": "way/284790189",
+   "poly": [
+    [
+     -9.64,
+     -4.48
+    ],
+    [
+     10.15,
+     -4.54
+    ],
+    [
+     10.18,
+     4.36
+    ],
+    [
+     -9.62,
+     4.41
+    ]
+   ],
+   "top": 122.0,
+   "min": 0.0,
+   "areaM2": 176,
+   "colour": "#A69E93",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.16,
+ "partsTopM": 122.0,
+ "wikidata": {
+  "id": "Q7720479",
+  "label": "The Buckingham",
+  "description": "building in Illinois, United States",
+  "floors": [
+   44
+  ],
+  "year": "1982",
+  "images": [
+   "Buckingham chicago.JPG"
+  ],
+  "commonsCategory": "The Buckingham (Chicago)",
+  "enwiki": "The Buckingham (Chicago)"
+ },
+ "wikipedia": {
+  "title": "The Buckingham (Chicago)",
+  "infoboxImage": "buckingham chicago.JPG",
+  "infobox": {
+   "architect": "Fujikawa Johnson & Associates",
+   "floor_count": "44",
+   "top_floor": "|floor_count = 44",
+   "completion_date": "1982"
+  },
+  "lead": "The Buckingham, formerly known as Buckingham Plaza, is a 44-story all-residential condominium designed by Fujikawa Johnson & Associates. Located on East Randolph Street in Chicago, Illinois, the building sits between the new 340 on the Park building to its west and the older Outer Drive East building to its east. Two parks, Millennium Park and Lakeshore East Park, are immediately located to the Buckingham's south and north faces respectively. It is one of the few buildings that predates the new Lakeshore East development in the New Eastside neighborhood.\n\nThere are 7 rooms located on every residential floor of the building, for a total of 306 units. An indoor pool, sauna, laundry room, fitness center and open roof deck are located on the top floor. The Buckingham has 3 high-speed elevators that run the length of the building plus one elevator that runs from the first floor to each floor of the 4-story underground parking garage.\n]]"
+ },
+ "city": {
+  "address": "360-360 E RANDOLPH ST",
+  "name": "BUCKINGHAM PLAZA",
+  "stories": 44.0,
+  "yearBuilt": 1979.0
+ },
+ "photos": [
+  {
+   "file": "buckingham chicago.JPG",
+   "cache": "photos/b300_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:buckingham_chicago.JPG"
+  },
+  {
+   "file": "Buckingham chicago.JPG",
+   "cache": "photos/b300_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Buckingham_chicago.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 122.0,
+  "osm": 119.0,
+  "parts": 122.0
+ }
+}

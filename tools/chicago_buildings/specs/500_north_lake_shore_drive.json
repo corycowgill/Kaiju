@@ -1,0 +1,47 @@
+{
+ "id": "500_north_lake_shore_drive",
+ "building": "b141",
+ "name": "500 North Lake Shore Drive",
+ "address": "500 North Lake Shore Drive",
+ "replaces": [
+  "b141"
+ ],
+ "heightM": 142.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f879c",
+  "wall": "#cfd3d2",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.0,
+     28.5
+    ],
+    [
+     24.5,
+     27.0
+    ],
+    [
+     21.5,
+     -28.5
+    ],
+    [
+     -24.5,
+     -27.5
+    ]
+   ],
+   "min": 0,
+   "top": 142.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/173328373"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. Glass residential tower on the lake."
+}

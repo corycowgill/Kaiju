@@ -1,0 +1,76 @@
+{
+ "building": "b252",
+ "name": "Cascade",
+ "osmRef": "way/723250168",
+ "layout": {
+  "xz": [
+   88.2,
+   -233.2
+  ],
+  "heightM": 140.5,
+  "levels": 37,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -6.0,
+    -24.0
+   ],
+   [
+    -15.5,
+    21.0
+   ],
+   [
+    -15.5,
+    24.5
+   ],
+   [
+    -11.5,
+    29.0
+   ],
+   [
+    0.5,
+    28.0
+   ],
+   [
+    4.0,
+    26.0
+   ],
+   [
+    14.5,
+    -15.0
+   ],
+   [
+    12.0,
+    -15.5
+   ],
+   [
+    14.0,
+    -24.0
+   ],
+   [
+    9.5,
+    -29.0
+   ],
+   [
+    -2.0,
+    -28.0
+   ]
+  ],
+  "areaM2": 1165
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Cascade",
+  "addr:housenumber": "455",
+  "addr:street": "East Waterside Drive",
+  "building": "apartments",
+  "building:levels": "37",
+  "architect": "bKL Architecture",
+  "building:material": "glass"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 140.5
+ }
+}

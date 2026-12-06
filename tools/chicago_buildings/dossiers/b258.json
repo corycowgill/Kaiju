@@ -1,0 +1,56 @@
+{
+ "building": "b258",
+ "name": "Linea",
+ "osmRef": "way/147398352",
+ "layout": {
+  "xz": [
+   -229.6,
+   -207.4
+  ],
+  "heightM": 106.0,
+  "levels": 33,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    17.5,
+    -27.5
+   ],
+   [
+    -18.0,
+    -27.0
+   ],
+   [
+    -17.5,
+    27.5
+   ],
+   [
+    18.0,
+    27.0
+   ]
+  ],
+  "areaM2": 1935
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Linea",
+  "addr:housenumber": "215",
+  "addr:street": "West Lake Street",
+  "building": "apartments",
+  "height": "106",
+  "building:levels": "33",
+  "building:material": "concrete",
+  "chicago:building_id": "814358"
+ },
+ "parts": [],
+ "city": {
+  "address": "215-215 W LAKE ST",
+  "name": "PARKING",
+  "stories": 3.0,
+  "yearBuilt": 1929.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 106.0,
+  "osm": 106.0
+ }
+}

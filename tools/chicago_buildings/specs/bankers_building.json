@@ -1,0 +1,61 @@
+{
+ "id": "bankers_building",
+ "building": "b169",
+ "name": "Bankers Building",
+ "address": "105 West Adams Street",
+ "replaces": [
+  "b169"
+ ],
+ "heightM": 145.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a6a50",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "windowW": 0.6,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     27.5
+    ],
+    [
+     19.5,
+     26.5
+    ],
+    [
+     18.5,
+     -27.5
+    ],
+    [
+     -19.0,
+     -27.0
+    ]
+   ],
+   "min": 0,
+   "top": 145.0,
+   "steps": [
+    {
+     "from": 95,
+     "scale": 0.75
+    },
+    {
+     "from": 125,
+     "scale": 0.5
+    }
+   ]
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/73711002",
+  "Wikidata Q18347828",
+  "Wikipedia: Clark Adams Building"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. 1927 brick tower with setbacks (setbacks added by hand)."
+}

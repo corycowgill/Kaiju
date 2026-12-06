@@ -1,0 +1,54 @@
+{
+ "building": "b318",
+ "name": "Prairie District Tower",
+ "osmRef": "way/210542551",
+ "layout": {
+  "xz": [
+   15.1,
+   387.7
+  ],
+  "heightM": 87.5,
+  "levels": 23,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -26.0,
+    -18.5
+   ],
+   [
+    -25.5,
+    19.5
+   ],
+   [
+    25.5,
+    18.5
+   ],
+   [
+    25.0,
+    -19.0
+   ]
+  ],
+  "areaM2": 1926
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Prairie District Tower",
+  "addr:housenumber": "1717",
+  "addr:street": "South Prairie Avenue",
+  "building": "apartments",
+  "building:levels": "23",
+  "start_date": "2004",
+  "chicago:building_id": "836580"
+ },
+ "parts": [],
+ "city": {
+  "address": "1717-1717 S PRAIRIE AVE",
+  "name": "",
+  "stories": 23.0,
+  "yearBuilt": 2005.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 87.5
+ }
+}

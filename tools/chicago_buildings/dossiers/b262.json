@@ -1,0 +1,48 @@
+{
+ "building": "b262",
+ "name": "Vetro",
+ "osmRef": "way/148788176",
+ "layout": {
+  "xz": [
+   -208.6,
+   42.7
+  ],
+  "heightM": 99.0,
+  "levels": 31,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    14.5,
+    -36.0
+   ],
+   [
+    -15.5,
+    -35.5
+   ],
+   [
+    -14.5,
+    36.5
+   ],
+   [
+    16.0,
+    36.0
+   ]
+  ],
+  "areaM2": 2179
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Vetro",
+  "addr:housenumber": "611",
+  "addr:street": "South Wells Street",
+  "building": "apartments",
+  "height": "99",
+  "building:levels": "31"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 99.0,
+  "osm": 99.0
+ }
+}

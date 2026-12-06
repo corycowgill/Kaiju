@@ -1,0 +1,71 @@
+{
+ "building": "b238",
+ "name": "Marmon Building",
+ "osmRef": "way/64889199",
+ "layout": {
+  "xz": [
+   -236.2,
+   -151.6
+  ],
+  "heightM": 120.0,
+  "levels": 28,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    16.0,
+    -24.5
+   ],
+   [
+    12.5,
+    -27.5
+   ],
+   [
+    -12.5,
+    -27.0
+   ],
+   [
+    -16.5,
+    -22.0
+   ],
+   [
+    -16.5,
+    23.5
+   ],
+   [
+    -13.0,
+    27.5
+   ],
+   [
+    13.0,
+    27.0
+   ],
+   [
+    17.0,
+    23.0
+   ]
+  ],
+  "areaM2": 1769
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Marmon Building",
+  "addr:housenumber": "225",
+  "addr:street": "West Washington Street",
+  "building": "office",
+  "height": "120",
+  "building:levels": "28",
+  "chicago:building_id": "355610"
+ },
+ "parts": [],
+ "city": {
+  "address": "225-225 W WASHINGTON ST",
+  "name": "MARMON BLDG / KELLER SCH. OF MANAGEMENT",
+  "stories": 28.0,
+  "yearBuilt": 1986.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 120.0,
+  "osm": 120.0
+ }
+}

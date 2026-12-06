@@ -1,0 +1,60 @@
+{
+ "id": "wintrust_financial_corparation",
+ "building": "b165",
+ "name": "Wintrust Financial Corparation",
+ "address": "230 South Clark Street",
+ "replaces": [
+  "b165"
+ ],
+ "heightM": 93.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d3cab4",
+  "glass": "#343a40",
+  "floorM": 4.0,
+  "bayM": 2.6,
+  "windowW": 0.6,
+  "weather": 0.25,
+  "zones": [
+   {
+    "from": 0,
+    "to": 16,
+    "style": "lobby",
+    "wall": "#cdc3ab",
+    "glass": "#35302a"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -47.0,
+     28.0
+    ],
+    [
+     48.5,
+     26.5
+    ],
+    [
+     47.5,
+     -27.5
+    ],
+    [
+     -48.0,
+     -26.0
+    ]
+   ],
+   "min": 0,
+   "top": 93.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/64888155",
+  "Wikidata Q5165293",
+  "Wikipedia: Continental Illinois"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. 1924 classical limestone bank block with a colonnade."
+}

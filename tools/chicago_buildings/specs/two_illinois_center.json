@@ -1,0 +1,51 @@
+{
+ "id": "two_illinois_center",
+ "building": "b151",
+ "name": "Two Illinois Center",
+ "address": "233 North Michigan Avenue",
+ "replaces": [
+  "b151"
+ ],
+ "heightM": 121.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#232527",
+  "glass": "#2c3339",
+  "floorM": 3.7,
+  "bayM": 1.5,
+  "mullion": 0.16
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -42.5,
+     -17.0
+    ],
+    [
+     -41.5,
+     20.0
+    ],
+    [
+     42.5,
+     17.5
+    ],
+    [
+     40.5,
+     -19.5
+    ]
+   ],
+   "min": 0,
+   "top": 121.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/236770799",
+  "Wikidata Q5999368",
+  "Wikipedia: Illinois Center",
+  "Photo: https://commons.wikimedia.org/wiki/File:Illinois-Center-3-View.jpg"
+ ],
+ "review": "Photo: dark Miesian slab (Two Illinois Center)."
+}

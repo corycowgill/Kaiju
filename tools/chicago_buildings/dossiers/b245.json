@@ -1,0 +1,65 @@
+{
+ "building": "b245",
+ "name": "The Residences at Grand Plaza",
+ "osmRef": "way/205124172",
+ "layout": {
+  "xz": [
+   -140.8,
+   -358.1
+  ],
+  "heightM": 140.0,
+  "levels": 39,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -23.0,
+    -14.0
+   ],
+   [
+    -20.5,
+    6.0
+   ],
+   [
+    -11.5,
+    16.5
+   ],
+   [
+    22.5,
+    14.0
+   ],
+   [
+    20.0,
+    -6.5
+   ],
+   [
+    9.5,
+    -16.5
+   ]
+  ],
+  "areaM2": 1217
+ },
+ "podiums": [
+  "b639"
+ ],
+ "osm": {
+  "name": "The Residences at Grand Plaza",
+  "addr:housenumber": "545",
+  "addr:street": "North Dearborn Street",
+  "building": "apartments",
+  "height": "140",
+  "building:levels": "39",
+  "chicago:building_id": "815143"
+ },
+ "parts": [],
+ "city": {
+  "address": "545-545 N DEARBORN ST",
+  "name": "THE RESIDENCES AT GRAND PLAZA",
+  "stories": 38.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 140.0,
+  "osm": 140.0
+ }
+}

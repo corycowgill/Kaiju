@@ -1,0 +1,55 @@
+{
+ "building": "b240",
+ "name": "200 West Monroe",
+ "osmRef": "way/108240981",
+ "layout": {
+  "xz": [
+   -224.6,
+   -110.8
+  ],
+  "heightM": 96.0,
+  "levels": 26,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    25.0,
+    27.0
+   ],
+   [
+    24.0,
+    -28.0
+   ],
+   [
+    -25.0,
+    -27.0
+   ],
+   [
+    -24.0,
+    28.0
+   ]
+  ],
+  "areaM2": 2696
+ },
+ "podiums": [],
+ "osm": {
+  "name": "200 West Monroe",
+  "addr:housenumber": "200",
+  "addr:street": "West Monroe Street",
+  "building": "office",
+  "height": "96",
+  "building:levels": "26",
+  "chicago:building_id": "357426"
+ },
+ "parts": [],
+ "city": {
+  "address": "200-200 W MONROE ST",
+  "name": "200 WEST MONROE BUILDING",
+  "stories": 23.0,
+  "yearBuilt": 1973.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 96.0,
+  "osm": 96.0
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "building": "b246",
+ "name": "Auditorium Building",
+ "osmRef": "way/124873917",
+ "layout": {
+  "xz": [
+   -73.7,
+   -1.4
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -55.0,
+    30.0
+   ],
+   [
+    54.5,
+    26.5
+   ],
+   [
+    55.5,
+    0.5
+   ],
+   [
+    53.0,
+    -25.0
+   ],
+   [
+    46.5,
+    -24.5
+   ],
+   [
+    46.5,
+    -29.5
+   ],
+   [
+    1.5,
+    -28.5
+   ],
+   [
+    2.0,
+    -20.0
+   ],
+   [
+    -56.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 5714
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Auditorium Building",
+  "addr:housenumber": "430",
+  "addr:street": "South Michigan Avenue",
+  "building": "university",
+  "building:levels": "17",
+  "architect": "Dankmar Adler & Louis Sullivan",
+  "building:colour": "tan",
+  "building:material": "stone",
+  "wikidata": "Q546009",
+  "wikipedia": "en:Auditorium Building",
+  "chicago:building_id": "814863"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q546009",
+  "label": "Auditorium Building",
+  "description": "building in Chicago, Illinois",
+  "architect": [
+   "Adler & Sullivan"
+  ],
+  "style": [
+   "Stile Liberty"
+  ],
+  "images": [
+   "Auditorium Building4.jpg"
+  ],
+  "commonsCategory": "Auditorium Building, Chicago",
+  "enwiki": "Auditorium Building"
+ },
+ "wikipedia": {
+  "title": "Auditorium Building",
+  "infoboxImage": "Auditorium Building Chicago June 30, 2012-92.jpg",
+  "infobox": {
+   "architect": "Adler & Sullivan (Dankmar Adler, Louis Sullivan, George Grant Elmslie, Frank Lloyd Wright)"
+  },
+  "lead": " avenues. It originally included the Auditorium Theatre, offices, and a hotel; the theater still exists, but the rest of the building has since been converted into classrooms for Roosevelt University. The building is a Chicago Landmark and a National Historic Landmark, and it is listed on the National Register of Historic Places.\nFollowing the success of the 1885 Grand Opera Festival, Chicago businessman Ferdinand Peck formed a syndicate to develop a theater, office, and hotel building. The building was dedicated on December 9, 1889, and the hotel opened the next year. Originally, the Chicago Auditorium Association (CAA) owned the building, and ownership of the land was split three ways. The CAA began looking to replace the building as early as 1922; it subsequently went bankrupt, and the landowners took over in 1932. The building was renovated but was closed in 1941. It was briefly used as a servicemen's center during World War II before being taken over by Roosevelt University in 1946. The university converted the former offices and hotel into classrooms, and the theater inside was renovated between 1958 and 1967. The building has undergone additional modifications throughout the years, including renovations in the early 2000s.\nThe building is generally 10 stories high, except for a 17-story, tower to the south. The facade is generally made of darker granite and lighter limestone and is divided into three horizontal sections. Its structural design includes a foundation of grillages and pyramidal footings, along with an iron and steel superstructure. Inside, the theater occupies 40% of the building's volume, with 4,200 seats spread across three seating levels. Surrounding the theater is classroom space formerly used by the hotel to the east and the offices to the west.",
+  "sections": {
+   "Incorporation, funding, and design": "After acquiring the land, Peck immediately announced plans for a hotel, office, and theater building. Illinois law at the time forbade the creation of corporations solely for real estate development. Accordingly, Peck and his partners incorporated the Chicago Grand Auditorium Association (CGAA) that July to both develop the building and operate the theater. By then, Walker, the Peck family, and Studebaker Bros. had consolidated ownership of the site, which had been merged into five lots. Adler & Sullivan had drawn their first known plan for the site by August 1886, although they had not been hired yet. Sullivan's first design, published the next month, called for a Romanesque structure with a brick, stone, and terracotta facade, along with a central tower and a high pitched roof. The ornate facade was intended to draw the attention of passengers riding trains along the nearby waterfront.\nMeanwhile, the CGAA sold $2 million of stock and issued $900,000 in bonds. The stock sales funded only construction, not any of the theater's operating expenses, and stockholders were not given any incentives such as box seats. An initial tranche of stock worth $750,000 was issued in November 1886 at $100 per share. Early shareholders included Marshall Field, the Chicago City Railway, Martin A. Ryerson, Charles L. Hutchinson, and N. K. Fairbank, along with Adler & Sullivan and Peck. The CGAA selected a board of directors on December 4; before the board's first meeting the next week, Sullivan ",
+   "Architecture": "The Auditorium Building was designed by Dankmar Adler and Louis Sullivan of Adler & Sullivan. Two draftsmen, George Grant Elmslie and Frank Lloyd Wright, helped with design details, while Paul Mueller was involved with engineering. Adler & Sullivan's plans are no longer extant, so the roles of each architect are unknown, but Adler is sometimes cited as the primary architect. Wright wrote that the design was largely a product of Adler's \"good judgment and restraining influence\", writing that Sullivan had been \"a novice in those days\". Architect Arthur Woltersdorf wrote that \"Adler remained the commanding architect of this great structure to its end\". Other sources credit Sullivan with esthetic details and Adler with engineering details, given that Adler had convened with the building's structural and mechanical contractors, while Sullivan had met with interior designers and artists. Numerous subcontractors were involved with the mechanical features, although the building is not attributed to any general contractor.\nThe building is an early skyscraper standing mostly 10 stories high, with a main roof above ground. On the southern frontage is a 17-story tower, measuring about across. The tower rises approximately above the main roof, for a total height of about . The Auditorium Building was one of the first major mixed-use buildings in the US; the hotel and offices, which wrapped around the Auditorium Theatre, were intended to offset losses from the theater. It was also the coun",
+   "Facade": "The Auditorium Building has load-bearing exterior walls, similar to other early skyscrapers of the time, when skeletal-framed buildings with non-load-bearing facades were still uncommon. The facade was simple by contemporary standards and is divided vertically into bays measuring wide. It is articulated as three horizontal sections: a three-story base, four-story midsection, and three-story capital. Smaller horizontal subdivisions further distinguish the first and tenth stories, creating a 1-2-4-2-1 pattern. The building also has light courts at its rear, which are sparsely decorated and have been mostly filled in. None of the street-facing elevations overlook the theater.\nThe exterior appearance was based partly on the design of H.H. Richardson's Marshall Field Warehouse, also in Chicago. At the time, round-arched Richardson Romanesque buildings were gaining popularity in Chicago, and Sullivan tended to use Chicago-area buildings as architectural inspiration. Other possible factors in the facade's simplicity included Peck's appreciation of the Field Warehouse's architecture, Adler & Sullivan's newfound avoidance of ornate exterior ornamentation, and the CAA's needs and budget. One anecdote has it that Sullivan had changed his original plans after another architect disparaged Sullivan's use of ornament. The New York Produce Exchange Building may have influenced the design as well, and Sullivan also incorporated classical elements such as round arches and Tuscan columns. Histo"
+  }
+ },
+ "city": {
+  "address": "430-430 S MICHIGAN AVE",
+  "name": "AUDITORIUM BUILDING / AUDITORIUM THEATRE",
+  "stories": 17.0,
+  "yearBuilt": 1890.0
+ },
+ "photos": [
+  {
+   "file": "Auditorium Building Chicago June 30, 2012-92.jpg",
+   "cache": "photos/b246_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Auditorium_Building_Chicago_June_30%2C_2012-92.jpg"
+  },
+  {
+   "file": "Auditorium Building4.jpg",
+   "cache": "photos/b246_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Auditorium_Building4.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 64.5
+ }
+}

@@ -1,0 +1,274 @@
+{
+ "building": "b284",
+ "name": "The Masonic Building",
+ "osmRef": "way/145203363",
+ "layout": {
+  "xz": [
+   -134.6,
+   -195.7
+  ],
+  "heightM": 87.5,
+  "levels": 23,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -22.0,
+    -27.5
+   ],
+   [
+    -20.5,
+    28.0
+   ],
+   [
+    22.5,
+    27.0
+   ],
+   [
+    21.5,
+    -28.0
+   ]
+  ],
+  "areaM2": 2390
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Masonic Building",
+  "addr:housenumber": "24-32",
+  "addr:street": "West Randolph Street",
+  "building": "commercial",
+  "wikidata": "Q3077068",
+  "chicago:building_id": "814395"
+ },
+ "parts": [
+  {
+   "osm": "way/1176482824",
+   "poly": [
+    [
+     -21.05,
+     10.45
+    ],
+    [
+     -14.36,
+     10.39
+    ],
+    [
+     -12.53,
+     12.77
+    ],
+    [
+     -10.31,
+     12.87
+    ],
+    [
+     -10.31,
+     14.8
+    ],
+    [
+     7.74,
+     14.95
+    ],
+    [
+     11.2,
+     14.97
+    ],
+    [
+     11.09,
+     12.92
+    ],
+    [
+     13.87,
+     12.92
+    ],
+    [
+     15.76,
+     11.05
+    ],
+    [
+     22.07,
+     10.88
+    ],
+    [
+     22.18,
+     18.77
+    ],
+    [
+     22.31,
+     25.05
+    ],
+    [
+     22.35,
+     27.17
+    ],
+    [
+     18.92,
+     27.22
+    ],
+    [
+     13.34,
+     27.31
+    ],
+    [
+     7.75,
+     27.39
+    ],
+    [
+     -3.78,
+     27.57
+    ],
+    [
+     -9.65,
+     27.66
+    ],
+    [
+     -13.93,
+     27.73
+    ],
+    [
+     -14.69,
+     27.74
+    ],
+    [
+     -16.59,
+     27.76
+    ],
+    [
+     -18.57,
+     27.8
+    ],
+    [
+     -20.61,
+     27.83
+    ]
+   ],
+   "top": 82.8,
+   "min": 0.0,
+   "areaM2": 618,
+   "name": "Cambria Chicago Loop - Theatre District"
+  },
+  {
+   "osm": "way/1176482825",
+   "poly": [
+    [
+     7.75,
+     27.39
+    ],
+    [
+     7.74,
+     14.95
+    ],
+    [
+     -10.31,
+     14.8
+    ],
+    [
+     -10.31,
+     12.87
+    ],
+    [
+     -12.53,
+     12.77
+    ],
+    [
+     -14.36,
+     10.39
+    ],
+    [
+     -21.05,
+     10.45
+    ],
+    [
+     -21.86,
+     -27.48
+    ],
+    [
+     -12.99,
+     -27.55
+    ],
+    [
+     21.5,
+     -27.87
+    ],
+    [
+     21.76,
+     4.6
+    ],
+    [
+     22.07,
+     10.88
+    ],
+    [
+     22.18,
+     18.77
+    ],
+    [
+     22.31,
+     25.05
+    ],
+    [
+     22.35,
+     27.17
+    ],
+    [
+     18.92,
+     27.22
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 1974,
+   "name": "James M. Nederlander Theatre"
+  }
+ ],
+ "partsCoverage": 1.08,
+ "partsTopM": 82.8,
+ "wikidata": {
+  "id": "Q3077068",
+  "label": "Nederlander Theatre",
+  "description": "theater in Chicago, Illinois",
+  "year": "1926",
+  "architect": [
+   "Rapp and Rapp"
+  ],
+  "style": [
+   "Gothic Revival"
+  ],
+  "images": [
+   "Nederlander Theatre Chicago 2.jpg"
+  ],
+  "commonsCategory": "Nederlander Theatre (New Masonic Building and Oriental Theater)",
+  "enwiki": "Nederlander Theatre (Chicago)"
+ },
+ "wikipedia": {
+  "title": "Nederlander Theatre (Chicago)",
+  "infoboxImage": "Nederlander Theater Chicago.jpg",
+  "infobox": {
+   "architect": "Rapp and Rapp"
+  },
+  "lead": "The James M. Nederlander Theatre is a theater located at 24 West Randolph Street in the Loop area of downtown Chicago, Illinois. It opened in 1926, named the Oriental Theater, as a deluxe movie palace and vaudeville venue. Today the Nederlander, which seats 2,253, presents live touring Broadway theater productions, and is operated by Broadway In Chicago.\n\nThe multi-story theater-house was constructed within what was the New Masonic office building and both the skyscraper and theater were listed in 1978 on the National Register of Historic Places as, New Masonic Building and Oriental Theater. The office building part is now a hotel. In 2019, the theater was re-named for theater impresario James M. Nederlander, of the Nederlander Organization.",
+  "sections": {
+   "Architecture": "The exterior of the Iroquois was intact and the theater reopened nine months later as Hyde & Behman's Music Hall. The building later reopened as the Colonial Theater, which was demolished in 1925 to make way for the Oriental Theatre, which was later renamed the Nederlander Theatre in 2019.\nThe Oriental Theater opened in 1926 as one of many ornate movie palaces built in Chicago during the 1920s by the firm Rapp and Rapp. It featured ornate interiors, with gilded ornamental design in the lobby and main theater spaces. \nThe architects of the Nederlander Theatre were George L. and Cornelius W. Rapp, who also designed the Palace and Chicago Theatres. The Nederlander Theatre features decor inspired by the architecture of India. The city's dominant theater chain, Balaban and Katz (a subsidiary of Paramount Pictures) operated the 3,250-seat venue."
+  }
+ },
+ "city": {
+  "address": "24-32 W RANDOLPH ST",
+  "name": "ORIENTAL THEATER",
+  "stories": 23.0,
+  "yearBuilt": 1926.0
+ },
+ "photos": [
+  {
+   "file": "Nederlander Theater Chicago.jpg",
+   "cache": "photos/b284_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Nederlander_Theater_Chicago.jpg"
+  },
+  {
+   "file": "Nederlander Theatre Chicago 2.jpg",
+   "cache": "photos/b284_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Nederlander_Theatre_Chicago_2.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 87.5,
+  "parts": 82.8
+ }
+}

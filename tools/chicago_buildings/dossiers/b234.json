@@ -1,0 +1,56 @@
+{
+ "building": "b234",
+ "name": "Marquee Michigan Avenue",
+ "osmRef": "way/210542699",
+ "layout": {
+  "xz": [
+   -62.6,
+   303.6
+  ],
+  "heightM": 95.0,
+  "levels": 25,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    27.0,
+    30.0
+   ],
+   [
+    25.5,
+    -17.0
+   ],
+   [
+    7.5,
+    -17.0
+   ],
+   [
+    7.5,
+    -30.0
+   ],
+   [
+    -27.0,
+    -29.0
+   ],
+   [
+    -26.0,
+    30.0
+   ]
+  ],
+  "areaM2": 2904
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Marquee Michigan Avenue",
+  "addr:housenumber": "1454-1464",
+  "addr:street": "South Michigan Avenue",
+  "building": "apartments",
+  "building:levels": "25",
+  "chicago:building_id": "885987"
+ },
+ "parts": [],
+ "city": null,
+ "photos": [],
+ "heights": {
+  "layout": 95.0
+ }
+}

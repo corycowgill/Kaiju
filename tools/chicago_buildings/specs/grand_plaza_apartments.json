@@ -1,0 +1,64 @@
+{
+ "id": "grand_plaza_apartments",
+ "building": "b159",
+ "name": "Grand Plaza Apartments",
+ "address": "540 North State Street",
+ "replaces": [
+  "b159"
+ ],
+ "heightM": 195.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6ccb8",
+  "glass": "#3d4750",
+  "floorM": 3.1,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.5,
+     -13.5
+    ],
+    [
+     -22.0,
+     6.0
+    ],
+    [
+     -12.0,
+     16.5
+    ],
+    [
+     23.0,
+     13.5
+    ],
+    [
+     22.5,
+     3.5
+    ],
+    [
+     18.5,
+     3.5
+    ],
+    [
+     18.5,
+     -6.5
+    ],
+    [
+     8.5,
+     -16.0
+    ]
+   ],
+   "min": 0,
+   "top": 195.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/205124174"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. Precast residential tower."
+}

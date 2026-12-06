@@ -1,0 +1,56 @@
+{
+ "building": "b309",
+ "name": "",
+ "osmRef": "way/210542477",
+ "layout": {
+  "xz": [
+   -101.7,
+   328.9
+  ],
+  "heightM": 87.5,
+  "levels": 23,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    15.5,
+    -19.5
+   ],
+   [
+    17.0,
+    -29.5
+   ],
+   [
+    -18.5,
+    -29.0
+   ],
+   [
+    -17.0,
+    30.0
+   ],
+   [
+    18.5,
+    29.5
+   ]
+  ],
+  "areaM2": 2044
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1519-1529",
+  "addr:street": "South State Street",
+  "building": "apartments",
+  "building:levels": "23",
+  "chicago:building_id": "859046"
+ },
+ "parts": [],
+ "city": {
+  "address": "1519-1529 S STATE ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 2006.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 87.5
+ }
+}

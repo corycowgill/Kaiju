@@ -1,0 +1,112 @@
+{
+ "building": "b247",
+ "name": "Residence Inn Chicago Downtown/Loop",
+ "osmRef": "way/147096407",
+ "layout": {
+  "xz": [
+   -185.7,
+   -125.7
+  ],
+  "heightM": 138.0,
+  "levels": 37,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -4.5,
+    5.5
+   ],
+   [
+    21.5,
+    5.0
+   ],
+   [
+    21.0,
+    -21.5
+   ],
+   [
+    -21.5,
+    -20.5
+   ],
+   [
+    -20.5,
+    21.0
+   ],
+   [
+    -4.0,
+    20.5
+   ]
+  ],
+  "areaM2": 1369
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Residence Inn Chicago Downtown/Loop",
+  "alt_name": "Roanoke Building",
+  "old_name": "Lumber Exchange Building",
+  "addr:housenumber": "11",
+  "addr:street": "South LaSalle Street",
+  "building": "hotel",
+  "height": "138",
+  "building:levels": "37",
+  "wikidata": "Q7339772",
+  "wikipedia": "en:Roanoke Building",
+  "chicago:building_id": "868399",
+  "website": "https://www.marriott.com/chirl",
+  "heritage": "yes",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7339772",
+  "label": "Roanoke Building",
+  "description": "Chicago skyscraper",
+  "floors": [
+   37
+  ],
+  "architect": [
+   "Holabird & Root"
+  ],
+  "style": [
+   "Portuguese Gothic architecture"
+  ],
+  "images": [
+   "20080402 Roanoke Building.JPG"
+  ],
+  "commonsCategory": "Roanoke Building (Chicago, Illinois)",
+  "enwiki": "Roanoke Building"
+ },
+ "wikipedia": {
+  "title": "Roanoke Building",
+  "infoboxImage": "20120929 11 South LaSalle.JPG",
+  "infobox": {
+   "architect": "Holabird & Roche"
+  },
+  "lead": "11 South LaSalle Street Building or Eleven South LaSalle Street Building (formerly Roanoke Building and Tower and originally Lumber Exchange Building and Tower Addition or simply the Roanoke Building and Lumber Exchange Building) is a Chicago Landmark building that is listed on the National Register of Historic Places and that is located at 11 South LaSalle Street in the Loop community area of Chicago, Illinois, United States. This address is located on the southeast corner of LaSalle and Madison Street in Cook County, Illinois, across the Madison Street from the One North LaSalle Building. The building sits on a site of a former Roanoke building (once known as Major Block 2) that once served as a National Weather Service Weather Forecast official climate site and replaced Major Block 1 after the Great Chicago Fire. The current building has incorporated the frontage of other buildings east of the original site of Major Block 1.\n\nThe building was listed on the National Register of Historic Places (under the name Lumber Exchange Building and Tower Addition) on December 6, 2007, and named a Chicago Landmark on December 12, 2007. It incorporates the lands of the former DeSoto Building and former Farwell Hall. The building was renovated to become the world's largest Residence Inn in 2015.",
+  "sections": {
+   "Original Roanoke Building": "A four-story Major Block 1 building, designed by T. V. Widskier, sat on this location until the Great Chicago Fire. After the fire, this was replaced with the Major Block 2, which eventually became known as the Roanoke Building. Major Block 2 stood from 1872 to 1912 as a seven-story building on spread foundations. It was designed by Dixon & Hamilton and had a length of along South LaSalle Street and a width of along West Madison Street. A commonly published illustration of this building shows it as a five-story building. From June 8, 1873, to January 1, 1887, the original Roanoke building served as the Chicago location for the National Weather Service Weather Forecast official climate site. The building is mentioned in Saul Bellow's More Die of Heartbreak but there it is referred to as a wealthy residence building and not as an office building.",
+   "The original current building": "(light grey) on right from South on LaSalle Street]]\nThe current building was designed in three phases: in 1915 Holabird & Roche's design for the first 16 floors was built, and five floors were added in 1922. It was built originally as the sixteen-story high Lumber Exchange Building and later renamed as the 11 South LaSalle Street Building. The Holabird & Roche design had three basements and rock caissons. The original 16-floor building was a late Chicago school commercial building that incorporated arches at both the fourth and the top floor, but when the top five floors were added in 1922 under the original cornice, the top rank of arches disappeared. The building uses dark terra cotta with italianate designs. The vaulted ceiling and marble wall lobby contribute to what is described as a classical entrance and lobby. The Palladian entrance uses contrasting variegated white and black marble."
+  }
+ },
+ "city": {
+  "address": "11-11 S LA SALLE ST",
+  "name": "",
+  "stories": 37.0,
+  "yearBuilt": 1919.0
+ },
+ "photos": [
+  {
+   "file": "20120929 11 South LaSalle.JPG",
+   "cache": "photos/b247_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20120929_11_South_LaSalle.JPG"
+  },
+  {
+   "file": "20080402 Roanoke Building.JPG",
+   "cache": "photos/b247_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20080402_Roanoke_Building.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 138.0,
+  "osm": 138.0
+ }
+}

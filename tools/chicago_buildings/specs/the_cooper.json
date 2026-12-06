@@ -1,0 +1,63 @@
+{
+ "id": "the_cooper",
+ "building": "b178",
+ "name": "The Cooper",
+ "address": "720 South Wells Street",
+ "replaces": [
+  "b178"
+ ],
+ "heightM": 110.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7790",
+  "wall": "#b9bfc2",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     14.5,
+     -38.5
+    ],
+    [
+     -10.0,
+     -38.0
+    ],
+    [
+     -10.5,
+     -41.0
+    ],
+    [
+     -22.5,
+     -41.0
+    ],
+    [
+     -20.5,
+     41.0
+    ],
+    [
+     22.5,
+     40.5
+    ],
+    [
+     21.0,
+     -34.0
+    ],
+    [
+     14.5,
+     -34.0
+    ]
+   ],
+   "min": 0,
+   "top": 110.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/13894979"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. Glass residential tower (The Cooper)."
+}

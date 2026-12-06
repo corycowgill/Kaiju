@@ -1,0 +1,50 @@
+{
+ "id": "225_west_randolph",
+ "building": "b155",
+ "name": "225 West Randolph",
+ "address": "225 West Randolph Street",
+ "replaces": [
+  "b155"
+ ],
+ "heightM": 130.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#e2e0d8",
+  "glass": "#3a444d",
+  "spandrel": "#bdbbb2",
+  "mullion": 0.5,
+  "spandrelH": 0.3,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -31.5,
+     -22.5
+    ],
+    [
+     -31.0,
+     22.0
+    ],
+    [
+     31.5,
+     21.5
+    ],
+    [
+     31.5,
+     -22.5
+    ]
+   ],
+   "min": 0,
+   "top": 130.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147397538"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. 1967 white marble piers."
+}

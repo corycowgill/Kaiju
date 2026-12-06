@@ -1,0 +1,94 @@
+{
+ "building": "b326",
+ "name": "Warwick Allerton Hotel Chicago",
+ "osmRef": "way/159959828",
+ "layout": {
+  "xz": [
+   -49.9,
+   -424.7
+  ],
+  "heightM": 99.0,
+  "levels": 26,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -21.5,
+    -16.5
+   ],
+   [
+    -21.0,
+    17.0
+   ],
+   [
+    21.5,
+    16.0
+   ],
+   [
+    21.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 1424
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Warwick Allerton Hotel Chicago",
+  "addr:housenumber": "701",
+  "addr:street": "North Michigan Avenue",
+  "building": "hotel",
+  "building:levels": "26",
+  "wikidata": "Q2837946",
+  "wikipedia": "en:Warwick Allerton - Chicago",
+  "chicago:building_id": "339927",
+  "website": "https://www.warwickhotels.com/allerton-hotel-chicago",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2837946",
+  "label": "Allerton Hotel",
+  "description": "hotel skyscraper in Chicago, Illinois",
+  "floors": [
+   25
+  ],
+  "year": "1924",
+  "images": [
+   "20120929 Allerton Hotel.JPG"
+  ],
+  "commonsCategory": "The Allerton Hotel Chicago",
+  "enwiki": "Warwick Allerton - Chicago"
+ },
+ "wikipedia": {
+  "title": "Warwick Allerton - Chicago",
+  "infoboxImage": "20070513_Allerton_Hotel_and_Michigan_Ave_edit_cropped.jpg",
+  "infobox": {
+   "architect": "Murgatroyd & Ogden, with Fugard & Knapp",
+   "floor_count": "25",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 25",
+   "completion_date": "1924"
+  },
+  "lead": "he 1940s and 1950s, the hotel housed a swanky lounge on its top floor, called the \"Tip Top Tap\". Although the lounge closed in 1961, the sign proclaiming its existence is still displayed on the building's exterior. By 1963, the room was home to a new restaurant, the Cloud Room, when Don McNeill moved his broadcast of Don McNeill's Breakfast Club to the location. While the show was broadcast from the Allerton, McNeill's guests included regular Fran Allison.\nAfter the Allerton Hotel was declared a Chicago landmark, it closed in August 1998 through May 1999 for a $40 million renovation. The firm of Eckenhoff Saunders Architects oversaw restoration work which restored the hotel's bygone grandeur and upgraded mechanical systems. When the hotel reopened as the Allerton Crowne Plaza Hotel, the twenty-third floor, which previously housed the Tip Top Tap and the Cloud Room, became the Renaissance Ballroom and a lounge opened on the second floor called Taps on Two featuring one of the Tip Top Tap's signature drinks, a Moscow mule.\nIn November 2006, a partnership of Oxford Lodging and Perry Capital purchased the hotel from FelCor Lodging for $70 million. The new owners ended the affiliation with Crowne Plaza and on February 2, 2007, the property was re-christened The Allerton Hotel. Shortly after the purchase, Oxford announced further renovations to the property.\nIn March 2014, Warwick International Hotels, a New York–based hotel chain, purchased the Allerton and renamed it the \"Warwick Allerton Hotel\". Warwick acquired the Allerton from New York–based hedge fund manager Petra Capital Management LLC, which won a 2012-battle for control of the property in bankruptcy court. They announced renovation plans which included a possible reopening the Tip Top Tap on the hotel's 23rd floor."
+ },
+ "city": {
+  "address": "140-140 E HURON ST",
+  "name": "ALLERTON CROWNE PLAZA",
+  "stories": 26.0,
+  "yearBuilt": 1926.0
+ },
+ "photos": [
+  {
+   "file": "20070513_Allerton_Hotel_and_Michigan_Ave_edit_cropped.jpg",
+   "cache": "photos/b326_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20070513_Allerton_Hotel_and_Michigan_Ave_edit_cropped.jpg"
+  },
+  {
+   "file": "20120929 Allerton Hotel.JPG",
+   "cache": "photos/b326_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20120929_Allerton_Hotel.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 99.0
+ }
+}

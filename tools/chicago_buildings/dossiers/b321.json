@@ -1,0 +1,60 @@
+{
+ "building": "b321",
+ "name": "",
+ "osmRef": "way/210680707",
+ "layout": {
+  "xz": [
+   -128.4,
+   -389.2
+  ],
+  "heightM": 102.5,
+  "levels": 27,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -15.0,
+    25.5
+   ],
+   [
+    16.0,
+    25.0
+   ],
+   [
+    15.0,
+    -26.0
+   ],
+   [
+    -3.5,
+    -25.5
+   ],
+   [
+    -3.5,
+    -8.0
+   ],
+   [
+    -16.0,
+    -8.0
+   ]
+  ],
+  "areaM2": 1368
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "630",
+  "addr:street": "North State Street",
+  "building": "apartments",
+  "building:levels": "27",
+  "chicago:building_id": "815146"
+ },
+ "parts": [],
+ "city": {
+  "address": "626-630 N STATE ST",
+  "name": "630 NORTH STATE",
+  "stories": 27.0,
+  "yearBuilt": 2000.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 102.5
+ }
+}

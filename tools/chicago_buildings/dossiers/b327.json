@@ -1,0 +1,116 @@
+{
+ "building": "b327",
+ "name": "Reliance Building",
+ "osmRef": "way/145625877",
+ "layout": {
+  "xz": [
+   -129.1,
+   -151.8
+  ],
+  "heightM": 61.5,
+  "levels": 15,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    37.5,
+    -11.5
+   ],
+   [
+    12.0,
+    -11.5
+   ],
+   [
+    11.5,
+    -28.5
+   ],
+   [
+    -38.0,
+    -28.0
+   ],
+   [
+    -37.5,
+    11.5
+   ],
+   [
+    -25.5,
+    11.5
+   ],
+   [
+    -25.5,
+    27.0
+   ],
+   [
+    37.5,
+    28.0
+   ]
+  ],
+  "areaM2": 3568
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Reliance Building",
+  "addr:housenumber": "20",
+  "addr:street": "North State Street",
+  "building": "hotel",
+  "height": "61.5 m",
+  "building:levels": "15",
+  "wikidata": "Q786387",
+  "wikipedia": "en:Reliance Building",
+  "chicago:building_id": "814515"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q786387",
+  "label": "Reliance Building",
+  "description": "building",
+  "floors": [
+   15
+  ],
+  "year": "1895",
+  "architect": [
+   "Daniel Burnham",
+   "John Wellborn Root"
+  ],
+  "style": [
+   "Chicago School"
+  ],
+  "images": [
+   "Reliance Building, Chicago, Illinois (November 2005).jpg"
+  ],
+  "commonsCategory": "Reliance Building",
+  "enwiki": "Reliance Building"
+ },
+ "wikipedia": {
+  "title": "Reliance Building",
+  "infoboxImage": "Reliance Building in September 2015.jpg",
+  "infobox": {
+   "architect": "John Root, Charles B. Atwood"
+  },
+  "lead": "The Reliance Building is a skyscraper at 1 West Washington Street in the Loop community area of Chicago, Illinois. The first floor and basement were designed by John Root of the Burnham and Root architectural firm in 1890, while the rest of the building was completed by Charles B. Atwood in 1895. It is the first skyscraper to have large plate glass windows covering the majority of its surface area—a design feature that became dominant in the 20th century. The building fell into disrepair starting in the 1940s, and was restored in the late 1990s. Since 1999, the building has housed the 122-room Staypineapple, An Iconic Hotel, The Loop (formerly the Hotel Burnham) and Atwood Cafe.\n\nThe Reliance Building was listed on the National Register of Historic Places in 1970 and designated a National Historic Landmark in 1976. The Reliance Building is also part of the Loop Retail Historic District, a collection of over one hundred buildings concentrated around State and Wabash Streets.",
+  "sections": {
+   "Architecture": "The addition of the remaining floors in 1894&ndash;1895 completed the building and marked the \"first comprehensive achievement\" of the Chicago construction method. The building's plate-glass windows are set within the terra-cotta-tiled facade. Its steel-frame superstructure is built atop concrete caissons sunk as much as 125 feet beneath the footing.\nThe Reliance Building has been called \"proto-Modernist\" in its lack of the hierarchy found in Classical facades. Its stacks of projecting bay windows and terra-cotta cladding create an effect of extraordinary lightness. Its steel frame construction is physically light as well, being one-third the weight of an equivalent stone structure. It was a direct precursor of the all-glass Friedrichstrasse skyscraper proposed by Mies van der Rohe in 1921. Richardson's Marshall Field Warehouse, built only eight years earlier, seems in comparison to be heavy, ponderous, and of another era."
+  }
+ },
+ "city": {
+  "address": "9-21 W WASHINGTON ST",
+  "name": "MID AMERICA ASSET",
+  "stories": 12.0,
+  "yearBuilt": 1979.0
+ },
+ "photos": [
+  {
+   "file": "Reliance Building in September 2015.jpg",
+   "cache": "photos/b327_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Reliance_Building_in_September_2015.jpg"
+  },
+  {
+   "file": "Reliance Building, Chicago, Illinois (November 2005).jpg",
+   "cache": "photos/b327_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Reliance_Building%2C_Chicago%2C_Illinois_%28November_2005%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 61.5,
+  "osm": 61.5
+ }
+}

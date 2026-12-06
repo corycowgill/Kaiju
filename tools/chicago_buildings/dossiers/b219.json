@@ -1,0 +1,89 @@
+{
+ "building": "b219",
+ "name": "444 North Michigan",
+ "osmRef": "way/151974818",
+ "layout": {
+  "xz": [
+   -66.9,
+   -324.9
+  ],
+  "heightM": 135.5,
+  "levels": 36,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    30.5,
+    -13.0
+   ],
+   [
+    -31.5,
+    -11.5
+   ],
+   [
+    -31.0,
+    13.5
+   ],
+   [
+    31.0,
+    12.0
+   ]
+  ],
+  "areaM2": 1551
+ },
+ "podiums": [],
+ "osm": {
+  "name": "444 North Michigan",
+  "addr:housenumber": "444",
+  "addr:street": "North Michigan Avenue",
+  "building": "office",
+  "height": "128",
+  "building:levels": "36",
+  "start_date": "1976",
+  "building:colour": "#BFB7AA",
+  "roof:shape": "flat",
+  "chicago:building_id": "348832"
+ },
+ "parts": [
+  {
+   "osm": "way/285867836",
+   "poly": [
+    [
+     -16.6,
+     -4.48
+    ],
+    [
+     -3.08,
+     -4.85
+    ],
+    [
+     -2.79,
+     10.34
+    ],
+    [
+     -16.24,
+     10.64
+    ]
+   ],
+   "top": 135.6,
+   "min": 0.0,
+   "areaM2": 204,
+   "roof_shape": "flat",
+   "colour": "#BFB7AA",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.13,
+ "partsTopM": 135.6,
+ "city": {
+  "address": "444-444 N MICHIGAN AVE",
+  "name": "444 N MICHIGAN",
+  "stories": 37.0,
+  "yearBuilt": 1976.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 135.5,
+  "osm": 128.0,
+  "parts": 135.6
+ }
+}

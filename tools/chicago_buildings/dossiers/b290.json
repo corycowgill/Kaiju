@@ -1,0 +1,60 @@
+{
+ "building": "b290",
+ "name": "",
+ "osmRef": "way/153320968",
+ "layout": {
+  "xz": [
+   -152,
+   -301.7
+  ],
+  "heightM": 102.5,
+  "levels": 27,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -15.0,
+    -33.5
+   ],
+   [
+    -14.0,
+    3.0
+   ],
+   [
+    -6.0,
+    3.0
+   ],
+   [
+    -5.5,
+    34.0
+   ],
+   [
+    15.0,
+    33.5
+   ],
+   [
+    13.0,
+    -33.5
+   ]
+  ],
+  "areaM2": 1648
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "400",
+  "addr:street": "North Dearborn Street",
+  "building": "hotel",
+  "building:levels": "27",
+  "chicago:building_id": "886021"
+ },
+ "parts": [],
+ "city": {
+  "address": "410-410 N DEARBORN ST",
+  "name": "RIVER NORTH MARRIOTT SUITES",
+  "stories": 27.0,
+  "yearBuilt": 2008.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 102.5
+ }
+}

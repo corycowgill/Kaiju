@@ -1,0 +1,79 @@
+{
+ "building": "b223",
+ "name": "Burnham Center",
+ "osmRef": "way/124873920",
+ "layout": {
+  "xz": [
+   -176.8,
+   -151.8
+  ],
+  "heightM": 91.0,
+  "levels": 22,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    30.0,
+    -24.5
+   ],
+   [
+    26.5,
+    -28.0
+   ],
+   [
+    -30.5,
+    -27.0
+   ],
+   [
+    -29.5,
+    27.5
+   ],
+   [
+    29.5,
+    27.0
+   ]
+  ],
+  "areaM2": 3268
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Burnham Center",
+  "addr:housenumber": "111",
+  "addr:street": "West Washington Street",
+  "building": "office",
+  "height": "91",
+  "building:levels": "22",
+  "wikidata": "Q18589155",
+  "wikipedia": "en:Burnham Center",
+  "chicago:building_id": "355584"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q18589155",
+  "label": "Burnham Center",
+  "description": "office skyscraper in Chicago, Illinois",
+  "images": [
+   "Conway bldg 357 cleaned up.jpeg"
+  ],
+  "commonsCategory": "Chicago Title & Trust Building",
+  "enwiki": "Burnham Center"
+ },
+ "wikipedia": {
+  "title": "Burnham Center",
+  "infoboxImage": "Conway bldg 357 cleaned up.jpeg",
+  "infobox": {
+   "architect": "Daniel H. Burnham & Co.; Graham, Burnham, & Co."
+  },
+  "lead": "The Burnham Center, originally known as the Conway Building and later as the Chicago Title & Trust Building, is a historic skyscraper in Chicago, Illinois. Built with funds from the Marshall Field estate, it was the last building designed by Daniel Burnham before his death on June 1, 1912, and was completed in 1913."
+ },
+ "city": {
+  "address": "101-121 W WASHINGTON ST",
+  "name": "BURNHAM CENTER",
+  "stories": 21.0,
+  "yearBuilt": 1915.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 91.0,
+  "osm": 91.0
+ }
+}

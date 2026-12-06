@@ -1,0 +1,45 @@
+{
+ "building": "b288",
+ "name": "",
+ "osmRef": "way/210542189",
+ "layout": {
+  "xz": [
+   -102.1,
+   272.5
+  ],
+  "heightM": 83.5,
+  "levels": 22,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    20.0,
+    32.5
+   ],
+   [
+    18.5,
+    -32.5
+   ],
+   [
+    -19.5,
+    -32.0
+   ],
+   [
+    -19.0,
+    32.5
+   ]
+  ],
+  "areaM2": 2493
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1401",
+  "addr:street": "South State Street",
+  "building": "apartments",
+  "building:levels": "22"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 83.5
+ }
+}

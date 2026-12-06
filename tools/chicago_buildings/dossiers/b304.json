@@ -1,0 +1,53 @@
+{
+ "building": "b304",
+ "name": "25 East Washington",
+ "osmRef": "way/147776393",
+ "layout": {
+  "xz": [
+   -98.3,
+   -153.1
+  ],
+  "heightM": 87.5,
+  "levels": 23,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -23.0,
+    22.5
+   ],
+   [
+    24.0,
+    22.0
+   ],
+   [
+    23.5,
+    -22.0
+   ],
+   [
+    -23.5,
+    -22.0
+   ]
+  ],
+  "areaM2": 2080
+ },
+ "podiums": [],
+ "osm": {
+  "name": "25 East Washington",
+  "addr:housenumber": "25",
+  "addr:street": "East Washington Street",
+  "building": "office",
+  "building:levels": "23",
+  "chicago:building_id": "868623"
+ },
+ "parts": [],
+ "city": {
+  "address": "25-25 E WASHINGTON ST",
+  "name": "METROPOLITAN PLANNING COUNCIL",
+  "stories": 23.0,
+  "yearBuilt": 1913.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 87.5
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "building": "b306",
+ "name": "Congress Center",
+ "osmRef": "way/149372380",
+ "layout": {
+  "xz": [
+   -322.1,
+   -6.8
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -19.5,
+    -40.5
+   ],
+   [
+    -19.5,
+    -35.5
+   ],
+   [
+    -23.5,
+    -35.0
+   ],
+   [
+    -22.0,
+    42.5
+   ],
+   [
+    18.0,
+    41.5
+   ],
+   [
+    18.0,
+    33.5
+   ],
+   [
+    23.5,
+    33.0
+   ],
+   [
+    21.5,
+    -41.5
+   ],
+   [
+    -16.0,
+    -42.5
+   ]
+  ],
+  "areaM2": 3738
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Congress Center",
+  "addr:housenumber": "525",
+  "addr:street": "West Van Buren Street",
+  "building": "office",
+  "building:levels": "17",
+  "chicago:building_id": "815881"
+ },
+ "parts": [],
+ "city": {
+  "address": "525-525 W VAN BUREN ST",
+  "name": "CONGRESS CENTER",
+  "stories": 17.0,
+  "yearBuilt": 2000.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 64.5
+ }
+}

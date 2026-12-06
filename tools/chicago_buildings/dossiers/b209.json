@@ -1,0 +1,83 @@
+{
+ "building": "b209",
+ "name": "Park Millennium",
+ "osmRef": "way/144697864",
+ "layout": {
+  "xz": [
+   -12.7,
+   -234.2
+  ],
+  "heightM": 166.0,
+  "levels": 57,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -28.0,
+    1.5
+   ],
+   [
+    -22.5,
+    9.5
+   ],
+   [
+    -4.5,
+    11.0
+   ],
+   [
+    -0.5,
+    4.5
+   ],
+   [
+    5.5,
+    10.5
+   ],
+   [
+    23.0,
+    8.5
+   ],
+   [
+    28.5,
+    1.0
+   ],
+   [
+    28.0,
+    -7.5
+   ],
+   [
+    24.5,
+    -11.0
+   ],
+   [
+    -24.0,
+    -10.5
+   ],
+   [
+    -28.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 1072
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Park Millennium",
+  "addr:housenumber": "222",
+  "addr:street": "North Columbus Drive",
+  "building": "apartments",
+  "height": "166",
+  "building:levels": "57",
+  "chicago:building_id": "814261"
+ },
+ "parts": [],
+ "city": {
+  "address": "222-222 N COLUMBUS DR",
+  "name": "PARK MILLENNIUM",
+  "stories": 57.0,
+  "yearBuilt": 2002.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 166.0,
+  "osm": 166.0
+ }
+}

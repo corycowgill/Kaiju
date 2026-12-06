@@ -1,0 +1,75 @@
+{
+ "building": "b261",
+ "name": "Museum Tower",
+ "osmRef": "way/151477490",
+ "layout": {
+  "xz": [
+   -10.4,
+   217.7
+  ],
+  "heightM": 124.0,
+  "levels": 62,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -12.5,
+    -22.0
+   ],
+   [
+    -17.0,
+    -5.0
+   ],
+   [
+    -13.5,
+    19.5
+   ],
+   [
+    -11.0,
+    23.0
+   ],
+   [
+    10.0,
+    23.0
+   ],
+   [
+    15.0,
+    13.0
+   ],
+   [
+    16.0,
+    0.0
+   ],
+   [
+    10.0,
+    -22.5
+   ],
+   [
+    -1.0,
+    -24.5
+   ]
+  ],
+  "areaM2": 1312
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Museum Tower",
+  "addr:housenumber": "1235",
+  "addr:street": "South Prairie Avenue",
+  "building": "apartments",
+  "height": "124",
+  "building:levels": "62",
+  "chicago:building_id": "836576"
+ },
+ "parts": [],
+ "city": {
+  "address": "1211-1235 S PRAIRIE AVE",
+  "name": "",
+  "stories": 62.0,
+  "yearBuilt": 2005.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 124.0,
+  "osm": 124.0
+ }
+}

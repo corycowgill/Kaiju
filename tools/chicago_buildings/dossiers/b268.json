@@ -1,0 +1,55 @@
+{
+ "building": "b268",
+ "name": "Randolph Place Lofts",
+ "osmRef": "way/149215054",
+ "layout": {
+  "xz": [
+   -309.3,
+   -201
+  ],
+  "heightM": 61.0,
+  "levels": 16,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -24.5,
+    -58.0
+   ],
+   [
+    -22.5,
+    58.5
+   ],
+   [
+    24.0,
+    57.5
+   ],
+   [
+    22.0,
+    -59.0
+   ]
+  ],
+  "areaM2": 5419
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Randolph Place Lofts",
+  "addr:housenumber": "165",
+  "addr:street": "North Canal Street",
+  "building": "apartments",
+  "building:levels": "16",
+  "building:material": "brick",
+  "roof:shape": "flat",
+  "chicago:building_id": "353290"
+ },
+ "parts": [],
+ "city": {
+  "address": "165-165 N CANAL ST",
+  "name": "",
+  "stories": 16.0,
+  "yearBuilt": 1922.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 61.0
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "building": "b259",
+ "name": "Optima Center Chicago",
+ "osmRef": "way/153567401",
+ "layout": {
+  "xz": [
+   -25.7,
+   -336.3
+  ],
+  "heightM": 135.0,
+  "levels": 42,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -19.0,
+    15.5
+   ],
+   [
+    20.5,
+    14.0
+   ],
+   [
+    19.5,
+    -15.5
+   ],
+   [
+    -20.5,
+    -14.5
+   ]
+  ],
+  "areaM2": 1184
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Optima Center Chicago",
+  "addr:housenumber": "200",
+  "addr:street": "East Illinois Street",
+  "building": "commercial",
+  "height": "135",
+  "building:levels": "42"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 135.0,
+  "osm": 135.0
+ }
+}

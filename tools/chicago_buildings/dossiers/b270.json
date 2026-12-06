@@ -1,0 +1,386 @@
+{
+ "building": "b270",
+ "name": "122 South Michigan",
+ "osmRef": "relation/15953438",
+ "layout": {
+  "xz": [
+   -69.6,
+   -86.5
+  ],
+  "heightM": 80.0,
+  "levels": 21,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -25.5,
+    30.5
+   ],
+   [
+    27.0,
+    29.5
+   ],
+   [
+    25.5,
+    -30.5
+   ],
+   [
+    -26.5,
+    -29.5
+   ]
+  ],
+  "areaM2": 3136
+ },
+ "podiums": [],
+ "osm": {
+  "name": "122 South Michigan",
+  "addr:housenumber": "122",
+  "addr:street": "South Michigan Avenue",
+  "building": "office",
+  "wikidata": "Q7166063",
+  "wikipedia": "en:Peoples Gas Building",
+  "chicago:building_id": "357799"
+ },
+ "parts": [
+  {
+   "osm": "way/1179833658",
+   "poly": [
+    [
+     -17.31,
+     -27.49
+    ],
+    [
+     -17.09,
+     -14.66
+    ],
+    [
+     -15.99,
+     -14.68
+    ],
+    [
+     -15.84,
+     -10.15
+    ],
+    [
+     -10.85,
+     -10.29
+    ],
+    [
+     -2.05,
+     -10.4
+    ],
+    [
+     -2.28,
+     -14.93
+    ],
+    [
+     16.28,
+     -15.25
+    ],
+    [
+     16.28,
+     -25.59
+    ],
+    [
+     6.14,
+     -25.42
+    ],
+    [
+     -6.6,
+     -25.22
+    ],
+    [
+     -6.64,
+     -27.58
+    ]
+   ],
+   "top": 75.6,
+   "min": 0.0,
+   "areaM2": 434,
+   "colour": "#decfb7",
+   "material": "cement_block"
+  },
+  {
+   "osm": "way/1179833660",
+   "poly": [
+    [
+     -6.68,
+     -30.02
+    ],
+    [
+     -26.38,
+     -29.6
+    ],
+    [
+     -25.47,
+     30.59
+    ],
+    [
+     -21.97,
+     30.5
+    ],
+    [
+     0.17,
+     30.08
+    ],
+    [
+     24.22,
+     29.59
+    ],
+    [
+     26.84,
+     29.55
+    ],
+    [
+     26.75,
+     26.49
+    ],
+    [
+     26.53,
+     16.29
+    ],
+    [
+     26.37,
+     9.42
+    ],
+    [
+     26.29,
+     5.91
+    ],
+    [
+     26.2,
+     2.39
+    ],
+    [
+     26.05,
+     -4.21
+    ],
+    [
+     25.98,
+     -7.01
+    ],
+    [
+     25.9,
+     -10.57
+    ],
+    [
+     25.72,
+     -17.93
+    ],
+    [
+     25.69,
+     -19.43
+    ],
+    [
+     25.62,
+     -22.49
+    ],
+    [
+     25.49,
+     -27.79
+    ],
+    [
+     25.34,
+     -30.66
+    ],
+    [
+     5.94,
+     -30.22
+    ],
+    [
+     6.14,
+     -25.42
+    ],
+    [
+     16.28,
+     -25.59
+    ],
+    [
+     16.28,
+     -15.25
+    ],
+    [
+     -2.28,
+     -14.93
+    ],
+    [
+     -2.05,
+     -10.4
+    ],
+    [
+     6.67,
+     -10.51
+    ],
+    [
+     7.18,
+     19.35
+    ],
+    [
+     -14.82,
+     19.65
+    ],
+    [
+     -15.84,
+     -10.15
+    ],
+    [
+     -15.99,
+     -14.68
+    ],
+    [
+     -17.09,
+     -14.66
+    ],
+    [
+     -17.31,
+     -27.49
+    ],
+    [
+     -6.64,
+     -27.58
+    ]
+   ],
+   "top": 72.0,
+   "min": 0.0,
+   "areaM2": 1974,
+   "colour": "#decfb7",
+   "material": "cement_block"
+  },
+  {
+   "osm": "way/1179833661",
+   "poly": [
+    [
+     -10.85,
+     -10.29
+    ],
+    [
+     -15.84,
+     -10.15
+    ],
+    [
+     -14.82,
+     19.65
+    ],
+    [
+     7.18,
+     19.35
+    ],
+    [
+     7.04,
+     10.68
+    ],
+    [
+     -10.34,
+     10.68
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 297,
+   "colour": "#decfb7",
+   "material": "cement_block"
+  },
+  {
+   "osm": "way/1179833659",
+   "poly": [
+    [
+     -10.85,
+     -10.29
+    ],
+    [
+     -10.34,
+     10.68
+    ],
+    [
+     7.04,
+     10.68
+    ],
+    [
+     6.67,
+     -10.51
+    ],
+    [
+     -2.05,
+     -10.4
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 368
+  },
+  {
+   "osm": "way/1179842408",
+   "poly": [
+    [
+     -6.68,
+     -30.02
+    ],
+    [
+     5.94,
+     -30.22
+    ],
+    [
+     6.14,
+     -25.42
+    ],
+    [
+     -6.6,
+     -25.22
+    ],
+    [
+     -6.64,
+     -27.58
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 61
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 75.6,
+ "wikidata": {
+  "id": "Q7166063",
+  "label": "Peoples Gas Building",
+  "description": "office building in Chicago, Illinois",
+  "year": "1911",
+  "architect": [
+   "Daniel Burnham"
+  ],
+  "style": [
+   "Beaux-Arts"
+  ],
+  "images": [
+   "Peoples Gas Company Building 122 South Michigan Avenue.jpg"
+  ],
+  "commonsCategory": "Peoples Gas Building",
+  "enwiki": "Peoples Gas Building"
+ },
+ "wikipedia": {
+  "title": "Peoples Gas Building",
+  "infoboxImage": "Peoples Gas Company Building 122 South Michigan Avenue.jpg",
+  "infobox": {
+   "architect": "Daniel Burnham & Company"
+  },
+  "lead": "The Peoples Gas Building is an office building at 122 South Michigan Avenue on the corner of Adams Street in the Loop community area of Chicago, Illinois.",
+  "sections": {
+   "Description and history": "The 21-story office building was built from 1910 to 1911 and was designed by D.H. Burnham & Company.\nThe building was added to the National Register of Historic Places in 1984, and is also a contributing property for Chicago's Michigan Boulevard Historic District.\nSince 1999 the building hosts National Louis University.\nSince November 5, 2012, the building's sixteenth floor has hosted the chancery of the Philippine Consulate General in Chicago."
+  }
+ },
+ "city": {
+  "address": "122-150 S MICHIGAN AVE",
+  "name": "NATIONAL LOUIS UNIVERSITY",
+  "stories": 20.0,
+  "yearBuilt": 1908.0
+ },
+ "photos": [
+  {
+   "file": "Peoples Gas Company Building 122 South Michigan Avenue.jpg",
+   "cache": "photos/b270_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Peoples_Gas_Company_Building_122_South_Michigan_Avenue.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 80.0,
+  "parts": 75.6
+ }
+}

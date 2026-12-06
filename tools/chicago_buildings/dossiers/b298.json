@@ -1,0 +1,55 @@
+{
+ "building": "b298",
+ "name": "Michigan Avenue Tower 1",
+ "osmRef": "way/153273207",
+ "layout": {
+  "xz": [
+   -63.5,
+   221.5
+  ],
+  "heightM": 110.0,
+  "levels": 29,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    24.0,
+    -14.0
+   ],
+   [
+    -25.0,
+    -13.0
+   ],
+   [
+    -24.5,
+    14.5
+   ],
+   [
+    24.5,
+    14.0
+   ]
+  ],
+  "areaM2": 1360
+ },
+ "podiums": [
+  "b531"
+ ],
+ "osm": {
+  "name": "Michigan Avenue Tower 1",
+  "addr:housenumber": "1250",
+  "addr:street": "South Michigan Avenue",
+  "building": "apartments",
+  "building:levels": "29",
+  "chicago:building_id": "837924"
+ },
+ "parts": [],
+ "city": {
+  "address": "1250-1250 S MICHIGAN AVE",
+  "name": "",
+  "stories": 29.0,
+  "yearBuilt": 2005.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 110.0
+ }
+}

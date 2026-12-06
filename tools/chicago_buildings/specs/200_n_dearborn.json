@@ -1,0 +1,56 @@
+{
+ "id": "200_n_dearborn",
+ "building": "b213",
+ "name": "200 N Dearborn",
+ "address": "200 North Dearborn Street",
+ "replaces": [
+  "b213"
+ ],
+ "heightM": 141.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#587c8f",
+  "wall": "#cbc8bd",
+  "floorM": 3.1,
+  "bayM": 1.5,
+  "mullion": 0.14
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.5,
+     -22.5
+    ],
+    [
+     -17.0,
+     22.0
+    ],
+    [
+     17.5,
+     22.0
+    ],
+    [
+     17.0,
+     -15.5
+    ],
+    [
+     11.5,
+     -15.5
+    ],
+    [
+     11.5,
+     -22.5
+    ]
+   ],
+   "min": 0,
+   "top": 141.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1177727287"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. Residential tower."
+}

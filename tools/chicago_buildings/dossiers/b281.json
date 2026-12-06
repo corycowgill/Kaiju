@@ -1,0 +1,87 @@
+{
+ "building": "b281",
+ "name": "University Center",
+ "osmRef": "way/124873937",
+ "layout": {
+  "xz": [
+   -105.2,
+   22.4
+  ],
+  "heightM": 72.0,
+  "levels": 19,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -23.5,
+    -55.0
+   ],
+   [
+    -26.0,
+    54.0
+   ],
+   [
+    24.0,
+    54.5
+   ],
+   [
+    23.5,
+    35.0
+   ],
+   [
+    -7.5,
+    36.5
+   ],
+   [
+    -8.0,
+    11.0
+   ],
+   [
+    19.0,
+    11.5
+   ],
+   [
+    18.0,
+    -9.5
+   ],
+   [
+    -8.5,
+    -8.0
+   ],
+   [
+    -9.0,
+    -35.0
+   ],
+   [
+    12.5,
+    -35.0
+   ],
+   [
+    12.5,
+    -54.5
+   ]
+  ],
+  "areaM2": 3335
+ },
+ "podiums": [
+  "b563"
+ ],
+ "osm": {
+  "name": "University Center",
+  "addr:housenumber": "525",
+  "addr:street": "South State Street",
+  "building": "dormitory",
+  "building:levels": "19",
+  "chicago:building_id": "825026"
+ },
+ "parts": [],
+ "city": {
+  "address": "525-553 S STATE ST",
+  "name": "University Center of Chicago",
+  "stories": 19.0,
+  "yearBuilt": 2004.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 72.0
+ }
+}

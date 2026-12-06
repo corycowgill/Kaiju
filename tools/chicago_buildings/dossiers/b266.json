@@ -1,0 +1,69 @@
+{
+ "building": "b266",
+ "name": "Dearborn Tower",
+ "osmRef": "way/153273213",
+ "layout": {
+  "xz": [
+   -121.4,
+   330.8
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -51.0,
+    -9.5
+   ],
+   [
+    -50.5,
+    29.5
+   ],
+   [
+    50.5,
+    28.0
+   ],
+   [
+    50.0,
+    -11.0
+   ],
+   [
+    6.5,
+    -10.5
+   ],
+   [
+    6.0,
+    -28.5
+   ],
+   [
+    -49.0,
+    -28.0
+   ],
+   [
+    -48.5,
+    -9.5
+   ]
+  ],
+  "areaM2": 4950
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Dearborn Tower",
+  "addr:housenumber": "1530",
+  "addr:street": "South State Street",
+  "building": "apartments",
+  "building:levels": "17",
+  "chicago:building_id": "375204"
+ },
+ "parts": [],
+ "city": {
+  "address": "1526-1530 S STATE ST",
+  "name": "DEARBORN TOWER",
+  "stories": 17.0,
+  "yearBuilt": 2001.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 64.5
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "building": "b293",
+ "name": "Concord City Centre",
+ "osmRef": "way/147095676",
+ "layout": {
+  "xz": [
+   -223.3,
+   -167.5
+  ],
+  "heightM": 101.0,
+  "levels": 23,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -16.0,
+    -27.5
+   ],
+   [
+    -14.5,
+    28.0
+   ],
+   [
+    16.0,
+    28.0
+   ],
+   [
+    15.5,
+    -28.0
+   ],
+   [
+    -1.5,
+    -27.5
+   ],
+   [
+    -1.0,
+    -22.0
+   ],
+   [
+    -9.0,
+    -22.0
+   ]
+  ],
+  "areaM2": 1663
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Concord City Centre",
+  "addr:housenumber": "208",
+  "addr:street": "West Washington Street",
+  "building": "apartments",
+  "height": "101",
+  "building:levels": "23",
+  "chicago:building_id": "354924"
+ },
+ "parts": [],
+ "city": {
+  "address": "100-118 N WELLS ST",
+  "name": "CONCORD CITY CENTRE",
+  "stories": 23.0,
+  "yearBuilt": 1927.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 101.0,
+  "osm": 101.0
+ }
+}

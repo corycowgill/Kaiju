@@ -1,0 +1,55 @@
+{
+ "building": "b241",
+ "name": "230 West Monroe",
+ "osmRef": "way/145890500",
+ "layout": {
+  "xz": [
+   -234.8,
+   -110.8
+  ],
+  "heightM": 107.5,
+  "levels": 29,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    19.5,
+    27.5
+   ],
+   [
+    18.5,
+    -27.5
+   ],
+   [
+    -20.0,
+    -27.0
+   ],
+   [
+    -19.0,
+    28.0
+   ]
+  ],
+  "areaM2": 2118
+ },
+ "podiums": [],
+ "osm": {
+  "name": "230 West Monroe",
+  "addr:housenumber": "230",
+  "addr:street": "West Monroe Street",
+  "building": "office",
+  "height": "107.5",
+  "building:levels": "29",
+  "chicago:building_id": "357442"
+ },
+ "parts": [],
+ "city": {
+  "address": "230-230 W MONROE ST",
+  "name": "230 WEST MONROE",
+  "stories": 29.0,
+  "yearBuilt": 1970.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 107.5,
+  "osm": 107.5
+ }
+}

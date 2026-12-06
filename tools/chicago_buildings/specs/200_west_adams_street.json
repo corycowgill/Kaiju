@@ -1,0 +1,48 @@
+{
+ "id": "200_west_adams_street",
+ "building": "b194",
+ "name": "200 West Adams Street",
+ "address": "200 West Adams Street",
+ "replaces": [
+  "b194"
+ ],
+ "heightM": 124.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "spandrel": "#567890",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.0,
+     -29.5
+    ],
+    [
+     -19.0,
+     30.5
+    ],
+    [
+     19.5,
+     30.0
+    ],
+    [
+     18.0,
+     -30.0
+    ]
+   ],
+   "min": 0,
+   "top": 124.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/144351492"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. 1985 glass office tower."
+}

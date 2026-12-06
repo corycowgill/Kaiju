@@ -1,0 +1,114 @@
+{
+ "id": "heitman_center",
+ "building": "b162",
+ "name": "Heitman Center",
+ "address": "180 North LaSalle Street",
+ "replaces": [
+  "b162"
+ ],
+ "heightM": 125.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "grid",
+  "wall": "#3a3c3f",
+  "glass": "#2c343b",
+  "floorM": 3.8,
+  "bayM": 1.6,
+  "mullion": 0.18
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -9.51,
+     -21.03
+    ],
+    [
+     -9.67,
+     -27.4
+    ],
+    [
+     10.26,
+     -27.41
+    ],
+    [
+     27.42,
+     -27.42
+    ],
+    [
+     27.37,
+     -18.13
+    ],
+    [
+     27.39,
+     -6.48
+    ],
+    [
+     27.42,
+     -0.3
+    ],
+    [
+     27.44,
+     5.68
+    ],
+    [
+     27.59,
+     17.82
+    ],
+    [
+     27.63,
+     27.11
+    ],
+    [
+     -9.0,
+     27.63
+    ]
+   ],
+   "min": 0.0,
+   "top": 125.0
+  },
+  {
+   "poly": [
+    [
+     -9.51,
+     -21.03
+    ],
+    [
+     -12.97,
+     -21.02
+    ],
+    [
+     -24.96,
+     -21.01
+    ],
+    [
+     -28.06,
+     -21.01
+    ],
+    [
+     -28.02,
+     -18.65
+    ],
+    [
+     -27.29,
+     27.52
+    ],
+    [
+     -18.15,
+     27.57
+    ],
+    [
+     -9.0,
+     27.63
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124873923"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. Dark framed office tower."
+}

@@ -1,0 +1,89 @@
+{
+ "building": "b222",
+ "name": "The Shoreham",
+ "osmRef": "way/95486956",
+ "layout": {
+  "xz": [
+   65,
+   -237
+  ],
+  "heightM": 137.0,
+  "levels": 47,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -33.5,
+    -11.0
+   ],
+   [
+    -33.0,
+    11.5
+   ],
+   [
+    14.5,
+    11.5
+   ],
+   [
+    34.0,
+    8.5
+   ],
+   [
+    33.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 1474
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Shoreham",
+  "addr:housenumber": "400",
+  "addr:street": "East South Water Street",
+  "building": "apartments",
+  "height": "137",
+  "building:levels": "47",
+  "wikidata": "Q7763967",
+  "wikipedia": "en:The Shoreham",
+  "chicago:building_id": "825006",
+  "website": "https://www.shorehamtides.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7763967",
+  "label": "The Shoreham",
+  "description": "skyscraper in Chicago, Illinois, U.S.A.",
+  "floors": [
+   46
+  ],
+  "year": "2005",
+  "images": [
+   "The shoreham.jpg"
+  ],
+  "commonsCategory": "The Shoreham",
+  "enwiki": "The Shoreham"
+ },
+ "wikipedia": {
+  "title": "Lakeshore East",
+  "lead": "stside. The development is bordered by Wacker Drive to the north, Columbus Drive to the west, Lake Shore Drive to the east, and East Randolph Street to the south. Skidmore, Owings & Merrill created the master plan for the area. The development, which had been scheduled for completion in 2011, was set for completion in 2013 by 2008. Development continued with revised plans for more buildings in 2018 and continuing construction of the Vista Tower in 2019.\nAlthough the majority of the buildings in the neighborhood will be 21st century constructions resulting from the master plan, some of the current buildings were built as early as the 1960s and 1970s decades. Thus, the term \"Lakeshore East\" refers only to the components of the new master plan, while the term New Eastside refers to the greater neighborhood surrounding Lakeshore East that extends westward to Michigan Avenue. In the 1960s, Illinois Center near Michigan Avenue was developed. There is little formal distinction between buildings in the masterplan and other buildings in the neighborhood because the pre-existing buildings are referred to as being located in the Lakeshore East area.\nLakeshore East features several of the tallest buildings in Chicago and may include a few of the tallest buildings in the United States. The overall planned development, the park, and several of the individual buildings have won awards for architecture and/or urban planning. The buildings are planned for various types of residential use (condominiums, apartments, or hotels). Due to the neighborhood's proximity to both Lake Michigan to the east and the Chicago River to the north, many of the buildings are named with aquatic or nautical themes. As of August 2008, 1,500 condominiums have been sold and 1,200 apartments have been completed.",
+  "sections": {
+   "Buildings": "from Grant Park on July 29, 2007]]\n, Art Institute of Chicago, Historic Michigan Boulevard District and Chicago Loop]]\n]]\n{|class=\"wikitable sortable\"\n|-\n! Name\n! Address\n! Completed\n! Floors\n! Heightft (m)\n! Use\n|-\n| 195 North Columbus || 195 N. Columbus Drive || Proposed || 60 || || TBD\n|-\n| 340 on the Park|| 340 E. Randolph Street || 2007 || 64 || || Condominium/Retail\n|-\n| 400 East Randolph || 400 E. Randolph Street || 1963 || 40 || || Condominium\n|-\n| Aqua|| 225 N. Columbus Dr. || 2009 || 82 || || Hotel/Apartment/Condominium\n|-\n| Blue Cross Blue Shield Tower || 300 E. Randolph Street || 2010 || 54|| || Office\n|-\n| Cascade || 455 E. Waterside Drive || 2021 || 37 || || Apartment\n|-\n| Cirrus|| 211 N. Harbor Drive || 2021 || 47 || || Condominium\n|-\n| Coast at Lakeshore East || 345 E. Wacker Drive || 2013 || 45 || || Apartment\n|-\n| GEMS World Academy || 350 E. South Water Street || 2014 || 9 || || School\n|-\n| Harbor Point || 155 N. Harbor Drive || 1975 || 54 || || Condominium/Retail\n|-\n| Lakeshore East I Tower || 475 E. Wacker Drive || Proposed || 80 || || TBD\n|-\n| North Harbor Tower || 175 N. Harbor Drive || 1988 || 55 || || Apartment\n|-\n| Swissôtel Chicago || 323 E. Wacker Drive || 1989 || 45 || || Hotel\n|-\n| The Buckingham || 360 E. Randolph Street || 1982 || 44 || || Condominium\n|-\n| The Chandler || 450 E. Waterside Drive || 2008 || 36 || || Condominium\n|-\n| The Lancaster || 201 N. Westshore Drive || 2005 || 30 || || Condominium\n|-\n| The Parkshore || 195 N. Harbor Drive |"
+  }
+ },
+ "city": {
+  "address": "400-400 E SOUTH WATER ST",
+  "name": "The Shoreham",
+  "stories": 47.0,
+  "yearBuilt": 2005.0
+ },
+ "photos": [
+  {
+   "file": "The shoreham.jpg",
+   "cache": "photos/b222_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_shoreham.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 137.0,
+  "osm": 137.0
+ }
+}

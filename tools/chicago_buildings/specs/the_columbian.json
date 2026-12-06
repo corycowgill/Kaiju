@@ -1,0 +1,50 @@
+{
+ "id": "the_columbian",
+ "building": "b183",
+ "name": "The Columbian",
+ "address": "1180 South Michigan Avenue",
+ "replaces": [
+  "b183"
+ ],
+ "heightM": 158.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9cdb2",
+  "glass": "#3b444c",
+  "floorM": 3.1,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     25.5,
+     -16.0
+    ],
+    [
+     -25.5,
+     -14.0
+    ],
+    [
+     -25.5,
+     16.0
+    ],
+    [
+     26.0,
+     14.5
+    ]
+   ],
+   "min": 0,
+   "top": 158.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147217811",
+  "Wikidata Q2788256",
+  "Wikipedia: The Columbian (Chicago)"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. OSM colour beige: precast residential tower (The Columbian)."
+}

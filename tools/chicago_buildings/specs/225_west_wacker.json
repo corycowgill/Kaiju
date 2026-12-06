@@ -1,0 +1,120 @@
+{
+ "id": "225_west_wacker",
+ "building": "b138",
+ "name": "225 West Wacker",
+ "address": "225 West Wacker Drive",
+ "replaces": [
+  "b138"
+ ],
+ "heightM": 132.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b3a8",
+  "glass": "#44525e",
+  "spandrel": "#9a948a",
+  "mullion": 0.3,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.07,
+     26.46
+    ],
+    [
+     -16.25,
+     21.23
+    ],
+    [
+     -16.32,
+     16.09
+    ],
+    [
+     -16.67,
+     -8.29
+    ],
+    [
+     -16.73,
+     -13.07
+    ],
+    [
+     -16.8,
+     -17.41
+    ],
+    [
+     -16.86,
+     -21.85
+    ],
+    [
+     -17.19,
+     -47.44
+    ],
+    [
+     -12.16,
+     -47.55
+    ],
+    [
+     -1.24,
+     -47.8
+    ],
+    [
+     0.43,
+     -47.83
+    ],
+    [
+     9.76,
+     -47.77
+    ],
+    [
+     15.17,
+     -47.72
+    ],
+    [
+     16.44,
+     15.37
+    ],
+    [
+     16.5,
+     20.76
+    ],
+    [
+     16.34,
+     26.05
+    ]
+   ],
+   "min": 0.0,
+   "top": 132.0
+  },
+  {
+   "poly": [
+    [
+     -16.07,
+     26.46
+    ],
+    [
+     -15.57,
+     48.45
+    ],
+    [
+     16.39,
+     47.92
+    ],
+    [
+     16.34,
+     26.05
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/64391366"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. OSM material marble: 1989 stone-clad office tower."
+}

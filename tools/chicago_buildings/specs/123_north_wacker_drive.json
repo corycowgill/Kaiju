@@ -1,0 +1,66 @@
+{
+ "id": "123_north_wacker_drive",
+ "building": "b197",
+ "name": "123 North Wacker Drive",
+ "address": "123 North Wacker Drive",
+ "replaces": [
+  "b197"
+ ],
+ "heightM": 132.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b5a89a",
+  "glass": "#44525e",
+  "spandrel": "#978a7d",
+  "mullion": 0.3,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     -26.5
+    ],
+    [
+     -18.0,
+     27.0
+    ],
+    [
+     15.5,
+     26.5
+    ],
+    [
+     15.0,
+     19.5
+    ],
+    [
+     18.5,
+     19.5
+    ],
+    [
+     18.0,
+     -20.5
+    ],
+    [
+     14.5,
+     -20.5
+    ],
+    [
+     14.5,
+     -27.0
+    ]
+   ],
+   "min": 0,
+   "top": 132.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/136662655"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. 1986 granite office tower with a pyramid crown."
+}

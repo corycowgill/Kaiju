@@ -1,0 +1,85 @@
+{
+ "building": "b323",
+ "name": "Vision on State",
+ "osmRef": "way/153273210",
+ "layout": {
+  "xz": [
+   -103,
+   217.6
+  ],
+  "heightM": 72.0,
+  "levels": 19,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -22.5,
+    -18.5
+   ],
+   [
+    -15.0,
+    -18.5
+   ],
+   [
+    -14.5,
+    29.5
+   ],
+   [
+    -12.5,
+    29.5
+   ],
+   [
+    -11.0,
+    37.5
+   ],
+   [
+    10.0,
+    37.0
+   ],
+   [
+    10.0,
+    31.0
+   ],
+   [
+    22.0,
+    31.0
+   ],
+   [
+    21.0,
+    -31.5
+   ],
+   [
+    13.5,
+    -31.5
+   ],
+   [
+    13.5,
+    -37.0
+   ],
+   [
+    -22.5,
+    -36.5
+   ]
+  ],
+  "areaM2": 2687
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Vision on State",
+  "addr:housenumber": "1255",
+  "addr:street": "South State Street",
+  "building": "apartments",
+  "building:levels": "19",
+  "chicago:building_id": "881830"
+ },
+ "parts": [],
+ "city": {
+  "address": "1235-1255 S STATE ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 72.0
+ }
+}

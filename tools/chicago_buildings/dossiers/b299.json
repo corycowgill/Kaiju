@@ -1,0 +1,55 @@
+{
+ "building": "b299",
+ "name": "Avondale Center",
+ "osmRef": "way/145080934",
+ "layout": {
+  "xz": [
+   -173,
+   -139.4
+  ],
+  "heightM": 122.0,
+  "levels": 36,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -12.5,
+    -22.5
+   ],
+   [
+    -11.5,
+    23.5
+   ],
+   [
+    12.0,
+    23.0
+   ],
+   [
+    11.5,
+    -23.5
+   ]
+  ],
+  "areaM2": 1099
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Avondale Center",
+  "addr:housenumber": "10-20",
+  "addr:street": "North Clark Street",
+  "building": "office",
+  "height": "122",
+  "building:levels": "36",
+  "chicago:building_id": "356188"
+ },
+ "parts": [],
+ "city": {
+  "address": "10-20 N CLARK ST",
+  "name": "AVONDALE CENTER",
+  "stories": 36.0,
+  "yearBuilt": 1922.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 122.0,
+  "osm": 122.0
+ }
+}

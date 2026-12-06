@@ -1,0 +1,53 @@
+{
+ "building": "b277",
+ "name": "Michigan Terrace Condos",
+ "osmRef": "way/210680060",
+ "layout": {
+  "xz": [
+   -46.7,
+   -352.6
+  ],
+  "heightM": 125.5,
+  "levels": 33,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    29.0,
+    -11.0
+   ],
+   [
+    -29.5,
+    -10.0
+   ],
+   [
+    -29.5,
+    11.0
+   ],
+   [
+    29.5,
+    9.5
+   ]
+  ],
+  "areaM2": 1219
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Michigan Terrace Condos",
+  "addr:housenumber": "535",
+  "addr:street": "North Michigan Avenue",
+  "building": "apartments",
+  "building:levels": "33",
+  "chicago:building_id": "346539"
+ },
+ "parts": [],
+ "city": {
+  "address": "535-535 N MICHIGAN AVE",
+  "name": "",
+  "stories": 33.0,
+  "yearBuilt": 1966.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 125.5
+ }
+}

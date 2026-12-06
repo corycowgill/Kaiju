@@ -1,0 +1,66 @@
+{
+ "building": "b329",
+ "name": "Willoughby Tower",
+ "osmRef": "way/124873939",
+ "layout": {
+  "xz": [
+   -68.3,
+   -130.4
+  ],
+  "heightM": 133.5,
+  "levels": 38,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -17.0,
+    -11.5
+   ],
+   [
+    -17.0,
+    5.0
+   ],
+   [
+    -6.0,
+    5.0
+   ],
+   [
+    -6.0,
+    12.5
+   ],
+   [
+    17.0,
+    12.0
+   ],
+   [
+    16.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 733
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Willoughby Tower",
+  "addr:housenumber": "8",
+  "addr:street": "South Michigan Avenue",
+  "building": "office",
+  "height": "133.5 m",
+  "building:levels": "38",
+  "start_date": "1929",
+  "architect": "Samuel N. Crowen & Associates",
+  "building:colour": "tan",
+  "chicago:building_id": "814568"
+ },
+ "parts": [],
+ "city": {
+  "address": "73-81 E MADISON ST",
+  "name": "A. SULKA AND CO. / WILLOUGHBY TOWER",
+  "stories": 38.0,
+  "yearBuilt": 1929.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 133.5,
+  "osm": 133.5
+ }
+}

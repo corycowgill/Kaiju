@@ -1,0 +1,75 @@
+{
+ "building": "b253",
+ "name": "River Center",
+ "osmRef": "way/149215065",
+ "layout": {
+  "xz": [
+   -308.7,
+   -173
+  ],
+  "heightM": 64.5,
+  "levels": 17,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -24.5,
+    -58.0
+   ],
+   [
+    -22.0,
+    58.0
+   ],
+   [
+    24.5,
+    58.0
+   ],
+   [
+    22.0,
+    -58.5
+   ]
+  ],
+  "areaM2": 5406
+ },
+ "podiums": [],
+ "osm": {
+  "name": "River Center",
+  "addr:housenumber": "111",
+  "addr:street": "North Canal Street",
+  "building": "office",
+  "building:levels": "17",
+  "building:material": "brick",
+  "roof:shape": "sawtooth",
+  "wikidata": "Q21016260",
+  "chicago:building_id": "354513"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q21016260",
+  "label": "The Gogo Building",
+  "description": "commercial in N. Canal Street, Chicago",
+  "images": [
+   "Gogo Building.jpg"
+  ],
+  "commonsCategory": "The Gogo Building",
+  "enwiki": "The Gogo Building"
+ },
+ "wikipedia": {
+  "title": "The Gogo Building",
+  "infoboxImage": "Gogo Building.jpg",
+  "infobox": {
+   "architectural_style": "Warehouse",
+   "completion_date": "1913"
+  },
+  "lead": "The Gogo Building, formerly known as the River Center, is an commercial building located at 111 N. Canal Street in the West Loop community area of Chicago, Illinois. Originally constructed as a warehouse in the early 1900s, the vintage, loft-style building is now home to various commercial tenants, most notably Gogo Inflight Internet, which has its logo on the cube topping the building. Other tenants include Twitter, Uber, Vivid Seats, SAP Fieldglass, and Potbelly Sandwich Works The building is one of the best surviving examples in downtown Chicago of the once vibrant industrial district along the Chicago River."
+ },
+ "city": {
+  "address": "111-111 N CANAL ST",
+  "name": "RIVER CENTER",
+  "stories": 17.0,
+  "yearBuilt": 1913.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 64.5
+ }
+}

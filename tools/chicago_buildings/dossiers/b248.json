@@ -1,0 +1,55 @@
+{
+ "building": "b248",
+ "name": "",
+ "osmRef": "way/136662653",
+ "layout": {
+  "xz": [
+   -259.9,
+   -167.4
+  ],
+  "heightM": 99.0,
+  "levels": 23,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -23.0,
+    -27.0
+   ],
+   [
+    -21.5,
+    27.5
+   ],
+   [
+    23.0,
+    26.5
+   ],
+   [
+    22.0,
+    -27.0
+   ]
+  ],
+  "areaM2": 2417
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "101",
+  "addr:street": "North Wacker Drive",
+  "building": "office",
+  "height": "99",
+  "building:levels": "23",
+  "chicago:building_id": "354943",
+  "website": "https://www.101northwacker.com/"
+ },
+ "parts": [],
+ "city": {
+  "address": "101-101 N WACKER DR",
+  "name": "HARTMARX / 101 NORTH WACKER",
+  "stories": 23.0,
+  "yearBuilt": 1980.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 99.0,
+  "osm": 99.0
+ }
+}

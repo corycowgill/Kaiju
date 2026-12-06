@@ -1,0 +1,85 @@
+{
+ "building": "b233",
+ "name": "530 Lake Shore Drive",
+ "osmRef": "way/211064212",
+ "layout": {
+  "xz": [
+   95.6,
+   -356.7
+  ],
+  "heightM": 114.0,
+  "levels": 30,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -31.5,
+    17.0
+   ],
+   [
+    7.5,
+    15.0
+   ],
+   [
+    15.5,
+    13.0
+   ],
+   [
+    15.5,
+    11.0
+   ],
+   [
+    28.5,
+    11.0
+   ],
+   [
+    32.5,
+    5.5
+   ],
+   [
+    32.0,
+    -3.5
+   ],
+   [
+    33.5,
+    -4.5
+   ],
+   [
+    35.0,
+    -17.0
+   ],
+   [
+    -35.0,
+    -14.5
+   ],
+   [
+    -34.5,
+    13.5
+   ],
+   [
+    -32.0,
+    13.5
+   ]
+  ],
+  "areaM2": 2033
+ },
+ "podiums": [],
+ "osm": {
+  "name": "530 Lake Shore Drive",
+  "addr:housenumber": "530",
+  "addr:street": "North Lake Shore Drive",
+  "building": "apartments",
+  "building:levels": "30",
+  "chicago:building_id": "813958"
+ },
+ "parts": [],
+ "city": {
+  "address": "530-530 N LAKE SHORE DR",
+  "name": "",
+  "stories": 30.0,
+  "yearBuilt": 2003.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 114.0
+ }
+}

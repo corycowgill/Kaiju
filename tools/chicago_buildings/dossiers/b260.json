@@ -1,0 +1,56 @@
+{
+ "building": "b260",
+ "name": "Columbus Plaza",
+ "osmRef": "way/144710193",
+ "layout": {
+  "xz": [
+   -7.6,
+   -256.9
+  ],
+  "heightM": 143.0,
+  "levels": 47,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -20.5,
+    -12.5
+   ],
+   [
+    -20.0,
+    13.5
+   ],
+   [
+    20.0,
+    12.5
+   ],
+   [
+    19.5,
+    -14.0
+   ]
+  ],
+  "areaM2": 1051
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Columbus Plaza",
+  "addr:housenumber": "233",
+  "addr:street": "East Wacker Drive",
+  "building": "apartments",
+  "height": "143",
+  "building:levels": "47",
+  "architect": "Fujikawa Conterato Lohan and Associates",
+  "chicago:building_id": "351869"
+ },
+ "parts": [],
+ "city": {
+  "address": "233-233 E WACKER DR",
+  "name": "COLUMBUS PLAZA",
+  "stories": 47.0,
+  "yearBuilt": 1980.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 143.0,
+  "osm": 143.0
+ }
+}

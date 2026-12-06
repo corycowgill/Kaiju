@@ -1,0 +1,55 @@
+{
+ "building": "b274",
+ "name": "Two First National Building",
+ "osmRef": "way/124865462",
+ "layout": {
+  "xz": [
+   -173.1,
+   -117.2
+  ],
+  "heightM": 124.0,
+  "levels": 30,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    14.0,
+    -22.0
+   ],
+   [
+    -15.0,
+    -21.5
+   ],
+   [
+    -14.5,
+    22.0
+   ],
+   [
+    15.0,
+    21.5
+   ]
+  ],
+  "areaM2": 1273
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Two First National Building",
+  "addr:housenumber": "20",
+  "addr:street": "South Clark Street",
+  "building": "office",
+  "height": "124",
+  "building:levels": "30",
+  "chicago:building_id": "357247"
+ },
+ "parts": [],
+ "city": {
+  "address": "20-20 S CLARK ST",
+  "name": "TWO FIRST NATIONAL PLAZA",
+  "stories": 30.0,
+  "yearBuilt": 1973.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 124.0,
+  "osm": 124.0
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "building": "gap_512",
+ "name": "Electric Railcar Service",
+ "osmRef": "way/95357369",
+ "layout": {
+  "xz": [
+   27.6,
+   313.8
+  ],
+  "heightM": 76.0,
+  "levels": 20,
+  "heightSource": "heuristic:block-median(88 m) clamped 3-20 storeys",
+  "footprint": [
+   [
+    -6.0,
+    -73.0
+   ],
+   [
+    -29.0,
+    -69.0
+   ],
+   [
+    -3.0,
+    74.5
+   ],
+   [
+    21.5,
+    70.0
+   ],
+   [
+    22.0,
+    56.0
+   ],
+   [
+    15.0,
+    7.5
+   ],
+   [
+    17.5,
+    7.0
+   ],
+   [
+    16.0,
+    0.0
+   ],
+   [
+    13.5,
+    0.5
+   ],
+   [
+    9.0,
+    -25.0
+   ],
+   [
+    3.0,
+    -24.0
+   ]
+  ],
+  "areaM2": 3935
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Electric Railcar Service",
+  "addr:housenumber": "1501",
+  "addr:street": "South Prairie Avenue",
+  "building": "yes",
+  "chicago:building_id": "374706"
+ },
+ "parts": [],
+ "city": {
+  "address": "1501-1501 S PRAIRIE AVE",
+  "name": "ELEC. CAR SERVICE",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 76.0
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "building": "b311",
+ "name": "Federal Reserve Bank of Chicago",
+ "osmRef": "way/64888136",
+ "layout": {
+  "xz": [
+   -203.5,
+   -54.2
+  ],
+  "heightM": 57.0,
+  "levels": 15,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -48.5,
+    -23.5
+   ],
+   [
+    -47.5,
+    25.5
+   ],
+   [
+    48.0,
+    24.0
+   ],
+   [
+    47.5,
+    -25.5
+   ]
+  ],
+  "areaM2": 4717
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Federal Reserve Bank of Chicago",
+  "addr:housenumber": "230",
+  "addr:street": "South LaSalle Street",
+  "building": "office",
+  "building:levels": "15",
+  "wikidata": "Q965251",
+  "wikipedia": "en:Federal Reserve Bank of Chicago",
+  "chicago:building_id": "814763"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q965251",
+  "label": "Federal Reserve Bank of Chicago",
+  "description": "Federal Reserve Bank in Chicago, United States",
+  "images": [
+   "Federal reserve bank of chicago.jpg",
+   "20120929 Federal Reserve Building of Chicago.JPG",
+   "Federal Reserve Bank of Chicago (51574643886).jpg"
+  ],
+  "commonsCategory": "Federal Reserve Bank of Chicago",
+  "enwiki": "Federal Reserve Bank of Chicago"
+ },
+ "wikipedia": {
+  "title": "Federal Reserve Bank of Chicago",
+  "infoboxImage": "Federal_Reserve_Bank_of_Chicago_(51574643886).jpg",
+  "lead": "The Federal Reserve Bank of Chicago (informally the Chicago Fed) is one of the twelve Federal Reserve Banks of the United States. It is responsible for the Seventh District of the Federal Reserve System, which encompasses the northern portions of Illinois and Indiana, southern Wisconsin, the Lower Peninsula of Michigan, and Iowa. The district is headquartered in Chicago and has a branch office in Detroit. The bank's chief executive officer and president is Austan Goolsbee.\n\nIn addition to participation in the formulation of monetary policy, each Reserve Bank supervises member banks and bank holding companies, provides financial services to depository institutions and the U.S. government, and monitors economic conditions in its district. The Chicago Fed was established on May 18, 1914, when representatives from five Seventh District banks formally signed the Chicago Fed's organization certificate. The Bank officially opened for business on Monday, November 16, 1914."
+ },
+ "city": {
+  "address": "230-230 S LA SALLE ST",
+  "name": "FEDERAL RESERVE BANK",
+  "stories": 15.0,
+  "yearBuilt": 1922.0
+ },
+ "photos": [
+  {
+   "file": "Federal_Reserve_Bank_of_Chicago_(51574643886).jpg",
+   "cache": "photos/b311_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_Chicago_%2851574643886%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 57.0
+ }
+}

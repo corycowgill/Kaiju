@@ -1,0 +1,55 @@
+{
+ "building": "b239",
+ "name": "TransUnion Building",
+ "osmRef": "way/73723924",
+ "layout": {
+  "xz": [
+   -175.2,
+   -40.9
+  ],
+  "heightM": 102.0,
+  "levels": 24,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -32.5,
+    18.5
+   ],
+   [
+    33.5,
+    18.0
+   ],
+   [
+    32.5,
+    -19.0
+   ],
+   [
+    -32.5,
+    -18.0
+   ]
+  ],
+  "areaM2": 2408
+ },
+ "podiums": [],
+ "osm": {
+  "name": "TransUnion Building",
+  "addr:housenumber": "111",
+  "addr:street": "West Jackson Boulevard",
+  "building": "office",
+  "height": "102",
+  "building:levels": "24",
+  "chicago:building_id": "360585"
+ },
+ "parts": [],
+ "city": {
+  "address": "111-115 W JACKSON BLVD",
+  "name": "TRANSUNION BUILDING / 111 WEST JACKSON BOULEVARD BUILDING",
+  "stories": 24.0,
+  "yearBuilt": 1961.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 102.0,
+  "osm": 102.0
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "id": "river_north_park",
+ "building": "b216",
+ "name": "River North Park",
+ "address": "500-512 North Franklin Street",
+ "replaces": [
+  "b216"
+ ],
+ "heightM": 82.8,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.33,
+     31.67
+    ],
+    [
+     20.01,
+     14.01
+    ],
+    [
+     -27.24,
+     14.63
+    ],
+    [
+     -48.01,
+     15.22
+    ],
+    [
+     -47.69,
+     32.88
+    ]
+   ],
+   "min": 0.0,
+   "top": 82.8
+  },
+  {
+   "poly": [
+    [
+     36.81,
+     13.79
+    ],
+    [
+     48.82,
+     13.56
+    ],
+    [
+     47.7,
+     -33.08
+    ],
+    [
+     -48.75,
+     -31.51
+    ],
+    [
+     -48.01,
+     15.22
+    ],
+    [
+     -27.24,
+     14.63
+    ],
+    [
+     -27.68,
+     -18.69
+    ],
+    [
+     36.37,
+     -19.53
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  },
+  {
+   "poly": [
+    [
+     36.81,
+     13.79
+    ],
+    [
+     28.26,
+     13.9
+    ],
+    [
+     20.01,
+     14.01
+    ],
+    [
+     20.33,
+     31.67
+    ],
+    [
+     28.02,
+     31.65
+    ],
+    [
+     27.91,
+     25.14
+    ],
+    [
+     28.8,
+     25.13
+    ],
+    [
+     28.73,
+     21.79
+    ],
+    [
+     28.62,
+     17.87
+    ],
+    [
+     37.09,
+     17.57
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/9522023"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. Brick residential blocks."
+}

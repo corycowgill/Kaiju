@@ -1,0 +1,47 @@
+{
+ "id": "1720_s_michigan",
+ "building": "b147",
+ "name": "1720 S Michigan",
+ "address": "1720 South Michigan Avenue",
+ "replaces": [
+  "b147"
+ ],
+ "heightM": 125.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7a98",
+  "wall": "#c2ccd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     26.5,
+     30.0
+    ],
+    [
+     25.0,
+     -31.5
+    ],
+    [
+     -26.0,
+     -30.0
+    ],
+    [
+     -25.0,
+     31.0
+    ]
+   ],
+   "min": 0,
+   "top": 125.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210542858"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. Residential tower."
+}

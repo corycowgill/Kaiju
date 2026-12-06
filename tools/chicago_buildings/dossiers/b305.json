@@ -1,0 +1,66 @@
+{
+ "building": "b305",
+ "name": "1111 South Wabash",
+ "osmRef": "way/150720471",
+ "layout": {
+  "xz": [
+   -77.2,
+   159.9
+  ],
+  "heightM": 112.0,
+  "levels": 36,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -18.5,
+    -18.5
+   ],
+   [
+    -18.5,
+    -15.5
+   ],
+   [
+    -23.5,
+    -15.0
+   ],
+   [
+    -22.0,
+    19.5
+   ],
+   [
+    -1.0,
+    19.0
+   ],
+   [
+    -1.0,
+    2.5
+   ],
+   [
+    23.5,
+    1.5
+   ],
+   [
+    23.0,
+    -16.0
+   ]
+  ],
+  "areaM2": 1252
+ },
+ "podiums": [
+  "b612"
+ ],
+ "osm": {
+  "name": "1111 South Wabash",
+  "addr:housenumber": "1111",
+  "addr:street": "South Wabash Avenue",
+  "building": "apartments",
+  "height": "112",
+  "building:levels": "36"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 112.0,
+  "osm": 112.0
+ }
+}

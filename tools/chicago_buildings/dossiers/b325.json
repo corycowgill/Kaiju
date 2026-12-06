@@ -1,0 +1,52 @@
+{
+ "building": "b325",
+ "name": "Seven 7 Seven",
+ "osmRef": "way/150182919",
+ "layout": {
+  "xz": [
+   -107.1,
+   84.3
+  ],
+  "heightM": 106.5,
+  "levels": 28,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    8.5,
+    30.0
+   ],
+   [
+    13.0,
+    -27.5
+   ],
+   [
+    2.0,
+    -30.0
+   ],
+   [
+    -8.0,
+    -28.5
+   ],
+   [
+    -13.0,
+    29.0
+   ]
+  ],
+  "areaM2": 1247
+ },
+ "podiums": [
+  "b613"
+ ],
+ "osm": {
+  "name": "Seven 7 Seven",
+  "addr:housenumber": "777",
+  "addr:street": "South State Street",
+  "building": "apartments",
+  "building:levels": "28"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 106.5
+ }
+}

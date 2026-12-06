@@ -1,0 +1,110 @@
+{
+ "building": "b244",
+ "name": "120 Riverside Plaza",
+ "osmRef": "way/148680444",
+ "layout": {
+  "xz": [
+   -303.4,
+   -88.5
+  ],
+  "heightM": 80.0,
+  "levels": 1,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -22.5,
+    45.5
+   ],
+   [
+    18.5,
+    45.0
+   ],
+   [
+    18.0,
+    11.5
+   ],
+   [
+    23.0,
+    11.5
+   ],
+   [
+    22.0,
+    -45.5
+   ],
+   [
+    2.5,
+    -45.0
+   ],
+   [
+    2.5,
+    -37.0
+   ],
+   [
+    -24.5,
+    -36.5
+   ]
+  ],
+  "areaM2": 3799
+ },
+ "podiums": [],
+ "osm": {
+  "name": "120 Riverside Plaza",
+  "addr:housenumber": "120",
+  "addr:street": "South Riverside Plaza",
+  "building": "office",
+  "building:levels": "1",
+  "building:colour": "#3c4c63",
+  "building:material": "steel",
+  "roof:shape": "flat",
+  "chicago:building_id": "358139"
+ },
+ "parts": [
+  {
+   "osm": "way/1476568765",
+   "poly": [
+    [
+     2.46,
+     -37.16
+    ],
+    [
+     17.83,
+     -37.53
+    ],
+    [
+     18.02,
+     11.37
+    ],
+    [
+     18.72,
+     44.8
+    ],
+    [
+     -22.53,
+     45.74
+    ],
+    [
+     -24.47,
+     -36.55
+    ]
+   ],
+   "top": 75.6,
+   "min": 0.0,
+   "areaM2": 3426,
+   "colour": "#3c4c63",
+   "material": "steel"
+  }
+ ],
+ "partsCoverage": 0.9,
+ "partsTopM": 75.6,
+ "city": {
+  "address": "120-120 S RIVERSIDE PLZ",
+  "name": "120 RIVERSIDE PLAZA / TCF BANK",
+  "stories": 21.0,
+  "yearBuilt": 1965.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 80.0,
+  "parts": 75.6
+ }
+}

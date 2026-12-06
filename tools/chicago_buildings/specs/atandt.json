@@ -1,0 +1,63 @@
+{
+ "id": "atandt",
+ "building": "b126",
+ "name": "AT&T",
+ "address": "10 South Canal Street",
+ "replaces": [
+  "b126"
+ ],
+ "heightM": 148.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "solid",
+  "wall": "#b9b2a4",
+  "glass": "#b9b2a4",
+  "floorM": 5,
+  "bayM": 3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     22.0,
+     9.0
+    ],
+    [
+     28.5,
+     9.0
+    ],
+    [
+     28.0,
+     -25.5
+    ],
+    [
+     -28.5,
+     -25.0
+    ],
+    [
+     -28.0,
+     9.5
+    ],
+    [
+     -20.0,
+     9.0
+    ],
+    [
+     -20.0,
+     25.5
+    ],
+    [
+     22.5,
+     24.5
+    ]
+   ],
+   "min": 0,
+   "top": 148.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/149215071"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. OSM material concrete: near-windowless telephone switching block."
+}

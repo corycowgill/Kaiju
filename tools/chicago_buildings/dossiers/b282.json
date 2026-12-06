@@ -1,0 +1,92 @@
+{
+ "building": "b282",
+ "name": "The Chandler",
+ "osmRef": "way/95486951",
+ "layout": {
+  "xz": [
+   88.7,
+   -246.5
+  ],
+  "heightM": 118.0,
+  "levels": 33,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -24.0,
+    9.0
+   ],
+   [
+    -7.5,
+    15.0
+   ],
+   [
+    9.5,
+    14.5
+   ],
+   [
+    23.5,
+    11.5
+   ],
+   [
+    24.5,
+    -9.5
+   ],
+   [
+    23.0,
+    -11.5
+   ],
+   [
+    -1.0,
+    -14.5
+   ],
+   [
+    -24.0,
+    -10.5
+   ]
+  ],
+  "areaM2": 1247
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Chandler",
+  "addr:housenumber": "455",
+  "addr:street": "East Wacker Drive",
+  "building": "apartments",
+  "height": "118",
+  "building:levels": "33",
+  "building:material": "glass",
+  "wikidata": "Q7722070",
+  "chicago:building_id": "883627"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7722070",
+  "label": "The Chandler",
+  "description": "building in Chicago, Illinois, United States",
+  "floors": [
+   36
+  ],
+  "year": "2008",
+  "images": [
+   "The Chandler.JPG"
+  ],
+  "commonsCategory": "The Chandler"
+ },
+ "city": {
+  "address": "450-450 E WATERSIDE DR",
+  "name": "THE CHANDLER",
+  "stories": 33.0,
+  "yearBuilt": 2008.0
+ },
+ "photos": [
+  {
+   "file": "The Chandler.JPG",
+   "cache": "photos/b282_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Chandler.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 118.0,
+  "osm": 118.0
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "building": "b251",
+ "name": "",
+ "osmRef": "way/154079705",
+ "layout": {
+  "xz": [
+   -112.6,
+   -334.3
+  ],
+  "heightM": 116.0,
+  "levels": 36,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -33.5,
+    -13.5
+   ],
+   [
+    -32.5,
+    15.5
+   ],
+   [
+    34.0,
+    13.5
+   ],
+   [
+    33.5,
+    2.5
+   ],
+   [
+    16.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 1713
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "505",
+  "addr:street": "North State Street",
+  "building": "hotel",
+  "height": "116",
+  "building:levels": "36"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 116.0,
+  "osm": 116.0
+ }
+}

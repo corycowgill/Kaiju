@@ -1,0 +1,46 @@
+{
+ "building": "b297",
+ "name": "Eleven40",
+ "osmRef": "way/460460180",
+ "layout": {
+  "xz": [
+   -92.6,
+   176.4
+  ],
+  "heightM": 99.0,
+  "levels": 26,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -25.0,
+    -17.5
+   ],
+   [
+    -21.5,
+    18.0
+   ],
+   [
+    24.5,
+    17.0
+   ],
+   [
+    24.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 1688
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Eleven40",
+  "addr:housenumber": "1136",
+  "addr:street": "South Wabash Avenue",
+  "building": "apartments",
+  "building:levels": "26"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 99.0
+ }
+}

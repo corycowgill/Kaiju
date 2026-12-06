@@ -1,0 +1,47 @@
+{
+ "building": "b263",
+ "name": "",
+ "osmRef": "way/159959833",
+ "layout": {
+  "xz": [
+   -40.3,
+   -425
+  ],
+  "heightM": 120.0,
+  "levels": 40,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -23.0,
+    -15.5
+   ],
+   [
+    -22.5,
+    17.0
+   ],
+   [
+    22.5,
+    16.0
+   ],
+   [
+    22.0,
+    -16.5
+   ]
+  ],
+  "areaM2": 1463
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "150",
+  "addr:street": "East Huron Street",
+  "building": "hotel",
+  "height": "120",
+  "building:levels": "40"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 120.0,
+  "osm": 120.0
+ }
+}

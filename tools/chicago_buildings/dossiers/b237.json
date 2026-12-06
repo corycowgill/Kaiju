@@ -1,0 +1,56 @@
+{
+ "building": "b237",
+ "name": "150 South Wacker",
+ "osmRef": "way/147350199",
+ "layout": {
+  "xz": [
+   -277.2,
+   -80.8
+  ],
+  "heightM": 126.0,
+  "levels": 33,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    19.5,
+    -20.5
+   ],
+   [
+    -20.5,
+    -20.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    20.0,
+    19.5
+   ]
+  ],
+  "areaM2": 1600
+ },
+ "podiums": [],
+ "osm": {
+  "name": "150 South Wacker",
+  "alt_name": "Hartford Plaza South",
+  "addr:housenumber": "150",
+  "addr:street": "South Wacker Drive",
+  "building": "commercial",
+  "height": "126",
+  "building:levels": "33",
+  "chicago:building_id": "358416"
+ },
+ "parts": [],
+ "city": {
+  "address": "150-150 S WACKER DR",
+  "name": "Charles Schwab",
+  "stories": 33.0,
+  "yearBuilt": 1969.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 126.0,
+  "osm": 126.0
+ }
+}

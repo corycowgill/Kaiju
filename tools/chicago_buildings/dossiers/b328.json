@@ -1,0 +1,61 @@
+{
+ "building": "b328",
+ "name": "One North State Street",
+ "osmRef": "way/147776395",
+ "layout": {
+  "xz": [
+   -108.4,
+   -141.2
+  ],
+  "heightM": 72.0,
+  "levels": 19,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -28.5,
+    23.0
+   ],
+   [
+    29.5,
+    20.0
+   ],
+   [
+    28.5,
+    -21.0
+   ],
+   [
+    17.0,
+    -20.5
+   ],
+   [
+    16.5,
+    -23.0
+   ],
+   [
+    -29.0,
+    -22.0
+   ]
+  ],
+  "areaM2": 2521
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One North State Street",
+  "addr:housenumber": "1",
+  "addr:street": "North State Street",
+  "building": "office",
+  "building:levels": "19",
+  "chicago:building_id": "868627"
+ },
+ "parts": [],
+ "city": {
+  "address": "1-15 N STATE ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 72.0
+ }
+}

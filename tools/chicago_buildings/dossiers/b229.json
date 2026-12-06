@@ -1,0 +1,166 @@
+{
+ "building": "b229",
+ "name": "Swissotel Chicago",
+ "osmRef": "way/95486966",
+ "layout": {
+  "xz": [
+   20.2,
+   -251.3
+  ],
+  "heightM": 139.0,
+  "levels": 45,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    8.0,
+    -10.5
+   ],
+   [
+    0.0,
+    -23.0
+   ],
+   [
+    -25.5,
+    23.5
+   ],
+   [
+    26.5,
+    22.5
+   ],
+   [
+    17.0,
+    5.0
+   ],
+   [
+    25.5,
+    0.0
+   ],
+   [
+    16.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 1388
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Swissotel Chicago",
+  "alt_name": "Swissotel",
+  "addr:housenumber": "323",
+  "addr:street": "East Wacker Drive",
+  "building": "hotel",
+  "height": "139",
+  "building:levels": "45",
+  "wikidata": "Q21609099",
+  "chicago:building_id": "351992",
+  "website": "https://www.swissotel.com/hotels/chicago/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/641288601",
+   "poly": [
+    [
+     10.05,
+     -6.85
+    ],
+    [
+     -0.21,
+     -22.91
+    ],
+    [
+     -11.98,
+     -2.56
+    ],
+    [
+     -23.78,
+     19.11
+    ],
+    [
+     24.9,
+     18.39
+    ],
+    [
+     12.97,
+     -2.31
+    ]
+   ],
+   "top": 139.0,
+   "min": 0.0,
+   "areaM2": 1035
+  },
+  {
+   "osm": "way/641288600",
+   "poly": [
+    [
+     10.05,
+     -6.85
+    ],
+    [
+     11.85,
+     -7.7
+    ],
+    [
+     9.7,
+     -11.54
+    ],
+    [
+     16.03,
+     -15.24
+    ],
+    [
+     25.52,
+     0.18
+    ],
+    [
+     19.01,
+     3.85
+    ],
+    [
+     14.69,
+     -3.3
+    ],
+    [
+     12.97,
+     -2.31
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 145
+  }
+ ],
+ "partsCoverage": 0.85,
+ "partsTopM": 139.0,
+ "wikidata": {
+  "id": "Q21609099",
+  "label": "Swissôtel Chicago",
+  "description": "hotel in Chicago, United States",
+  "year": "1988",
+  "architect": [
+   "Harry Weese"
+  ],
+  "images": [
+   "Triangular Building (Chicago).JPG"
+  ],
+  "commonsCategory": "Swissôtel Chicago"
+ },
+ "city": {
+  "address": "323-323 E WACKER DR",
+  "name": "SWISSôTEL CHICAGO",
+  "stories": 45.0,
+  "yearBuilt": 1989.0
+ },
+ "photos": [
+  {
+   "file": "Triangular Building (Chicago).JPG",
+   "cache": "photos/b229_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Triangular_Building_%28Chicago%29.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 139.0,
+  "osm": 139.0,
+  "parts": 139.0
+ }
+}

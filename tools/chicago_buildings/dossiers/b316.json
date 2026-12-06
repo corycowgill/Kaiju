@@ -1,0 +1,56 @@
+{
+ "building": "b316",
+ "name": "100 South Wacker",
+ "osmRef": "way/124865451",
+ "layout": {
+  "xz": [
+   -277.5,
+   -95.3
+  ],
+  "heightM": 74.0,
+  "levels": 20,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -30.0,
+    -22.5
+   ],
+   [
+    -29.0,
+    23.5
+   ],
+   [
+    30.0,
+    22.5
+   ],
+   [
+    29.5,
+    -23.5
+   ]
+  ],
+  "areaM2": 2726
+ },
+ "podiums": [],
+ "osm": {
+  "name": "100 South Wacker",
+  "alt_name": "Hartford Plaza North",
+  "addr:housenumber": "100",
+  "addr:street": "South Wacker Drive",
+  "building": "commercial",
+  "height": "74",
+  "building:levels": "20",
+  "chicago:building_id": "358051"
+ },
+ "parts": [],
+ "city": {
+  "address": "100-120 S WACKER DR",
+  "name": "THE HARTFORD BUILDING",
+  "stories": 20.0,
+  "yearBuilt": 1962.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 74.0,
+  "osm": 74.0
+ }
+}

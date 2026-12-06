@@ -1,0 +1,96 @@
+{
+ "building": "b301",
+ "name": "Kinzie Station Tower",
+ "osmRef": "way/149372399",
+ "layout": {
+  "xz": [
+   -384.5,
+   -259.2
+  ],
+  "heightM": 95.0,
+  "levels": 2,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    18.0,
+    -24.0
+   ],
+   [
+    -19.0,
+    -23.5
+   ],
+   [
+    -17.5,
+    24.0
+   ],
+   [
+    19.0,
+    23.5
+   ]
+  ],
+  "areaM2": 1746
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Kinzie Station Tower",
+  "addr:housenumber": "330",
+  "addr:street": "North Jefferson Street",
+  "building": "apartments",
+  "building:levels": "2",
+  "building:material": "brick",
+  "chicago:building_id": "814218"
+ },
+ "parts": [
+  {
+   "osm": "way/1267859903",
+   "poly": [
+    [
+     18.94,
+     -19.11
+    ],
+    [
+     -5.2,
+     -18.97
+    ],
+    [
+     -5.08,
+     -0.33
+    ],
+    [
+     -4.96,
+     18.95
+    ],
+    [
+     19.19,
+     18.82
+    ],
+    [
+     19.15,
+     14.04
+    ],
+    [
+     19.05,
+     -1.73
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 916,
+   "colour": "#ba817f",
+   "material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.52,
+ "partsTopM": 90.0,
+ "city": {
+  "address": "330-330 N JEFFERSON ST",
+  "name": "KINZIE STATION TOWER",
+  "stories": 25.0,
+  "yearBuilt": 2000.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 95.0,
+  "parts": 90.0
+ }
+}

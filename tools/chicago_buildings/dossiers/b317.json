@@ -1,0 +1,76 @@
+{
+ "building": "b317",
+ "name": "Michael A. Bilandic Building",
+ "osmRef": "way/147013781",
+ "layout": {
+  "xz": [
+   -201.8,
+   -195
+  ],
+  "heightM": 83.5,
+  "levels": 20,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    21.0,
+    -25.0
+   ],
+   [
+    -21.5,
+    -24.0
+   ],
+   [
+    -21.0,
+    25.5
+   ],
+   [
+    22.0,
+    24.5
+   ]
+  ],
+  "areaM2": 2117
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Michael A. Bilandic Building",
+  "addr:housenumber": "160",
+  "addr:street": "North LaSalle Street",
+  "building": "office",
+  "height": "83.5",
+  "building:levels": "20",
+  "wikidata": "Q4907547",
+  "wikipedia": "en:Bilandic Building",
+  "chicago:building_id": "814410"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4907547",
+  "label": "Bilandic Building",
+  "description": "building in United States of America",
+  "images": [
+   "20120929 Michael Bilandic Building.JPG"
+  ],
+  "enwiki": "Bilandic Building"
+ },
+ "wikipedia": {
+  "title": "Bilandic Building",
+  "lead": "The Michael A. Bilandic Building, (formally the Justice Michael Bilandic State of Illinois Building and formerly known as the State of Illinois Annex Building, State of Illinois Building and the Burnham Building) is a building located at 160 North LaSalle Street in the Loop community area of Chicago, Illinois. The 21-story building was constructed in 1920. \n\nIn early 1945, the state of Illinois signed a 30-day conditional option to purchase the building (at the time known as the \"Burnham Building\") for $4.85 million. The state let this lapse. However, in October 1946, through its Postwar Planning Department, the state acquired the building at a cost of $6 million.\n\nFollowing the 1985 completion of the James R. Thompson Center, which served as the primary Chicago building for the State of Illinois, the building became known as the \"State of Illinois Annex Building\". The 92nd General Assembly of the State of Illinois passed a resolution to rename the State of Illinois Building the Justice Michael Bilandic State of Illinois Building. The legislation was adopted on February 5, 2003. In 2012, the building was renamed after Michael Anthony Bilandic, a former mayor of Chicago, a chief justice of the Supreme Court of Illinois and a United States Marine Corps first lieutenant, shortly after his death."
+ },
+ "city": {
+  "address": "150-160 N LA SALLE ST",
+  "name": "MICHAEL BILANDIC BUILDING",
+  "stories": 20.0,
+  "yearBuilt": 1920.0
+ },
+ "photos": [
+  {
+   "file": "20120929 Michael Bilandic Building.JPG",
+   "cache": "photos/b317_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20120929_Michael_Bilandic_Building.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 83.5,
+  "osm": 83.5
+ }
+}

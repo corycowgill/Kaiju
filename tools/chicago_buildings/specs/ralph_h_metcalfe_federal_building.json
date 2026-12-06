@@ -1,0 +1,49 @@
+{
+ "id": "ralph_h_metcalfe_federal_building",
+ "building": "b193",
+ "name": "Ralph H. Metcalfe Federal Building",
+ "address": "77 West Jackson Boulevard",
+ "replaces": [
+  "b193"
+ ],
+ "heightM": 121.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#5a5f63",
+  "glass": "#2e363d",
+  "floorM": 3.9,
+  "bayM": 1.6,
+  "mullion": 0.2
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     16.0,
+     40.0
+    ],
+    [
+     14.5,
+     -41.0
+    ],
+    [
+     -15.5,
+     -40.5
+    ],
+    [
+     -14.0,
+     41.0
+    ]
+   ],
+   "min": 0,
+   "top": 121.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/73696288",
+  "Wikidata Q131339054"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. 1991 grey steel and dark glass federal building."
+}

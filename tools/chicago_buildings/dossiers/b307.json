@@ -1,0 +1,61 @@
+{
+ "building": "b307",
+ "name": "The Caravel",
+ "osmRef": "way/210680520",
+ "layout": {
+  "xz": [
+   -141.8,
+   -387.3
+  ],
+  "heightM": 110.0,
+  "levels": 29,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -21.5,
+    -13.0
+   ],
+   [
+    -21.0,
+    16.0
+   ],
+   [
+    22.0,
+    15.5
+   ],
+   [
+    21.0,
+    -16.5
+   ],
+   [
+    3.0,
+    -16.0
+   ],
+   [
+    3.0,
+    -13.5
+   ]
+  ],
+  "areaM2": 1296
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Caravel",
+  "addr:housenumber": "635",
+  "addr:street": "North Dearborn Street",
+  "building": "apartments",
+  "building:levels": "29",
+  "chicago:building_id": "815145"
+ },
+ "parts": [],
+ "city": {
+  "address": "635-635 N DEARBORN ST",
+  "name": "THE CARAVEL",
+  "stories": 29.0,
+  "yearBuilt": 2003.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 110.0
+ }
+}

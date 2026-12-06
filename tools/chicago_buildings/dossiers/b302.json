@@ -1,0 +1,103 @@
+{
+ "building": "b302",
+ "name": "Cadillac Palace Theatre",
+ "osmRef": "way/210671540",
+ "layout": {
+  "xz": [
+   -206,
+   -179.5
+  ],
+  "heightM": 83.5,
+  "levels": 22,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -26.5,
+    -8.0
+   ],
+   [
+    -27.0,
+    27.5
+   ],
+   [
+    25.5,
+    27.0
+   ],
+   [
+    27.5,
+    -28.0
+   ],
+   [
+    9.0,
+    -27.5
+   ],
+   [
+    9.5,
+    -12.5
+   ],
+   [
+    -9.0,
+    -12.0
+   ],
+   [
+    -9.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 2299
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Cadillac Palace Theatre",
+  "addr:housenumber": "151",
+  "addr:street": "West Randolph Street",
+  "building": "theatre",
+  "building:levels": "22",
+  "wikidata": "Q5016482",
+  "wikipedia": "en:Cadillac Palace Theatre",
+  "chicago:building_id": "354460",
+  "website": "https://www.broadwayinchicago.com/chicago-theater-guide/cadillac-palace-theatre-chicago/",
+  "amenity": "theatre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5016482",
+  "label": "Cadillac Palace Theatre",
+  "description": "theater in Chicago, Illinois, United States",
+  "architect": [
+   "Rapp and Rapp"
+  ],
+  "images": [
+   "Cadillac Palace Theatre.jpg"
+  ],
+  "commonsCategory": "Cadillac Palace Theatre",
+  "enwiki": "Cadillac Palace Theatre"
+ },
+ "wikipedia": {
+  "title": "Cadillac Palace Theatre",
+  "infoboxImage": "Cadillac Palace Theatre - Marquee (51574890793).jpg",
+  "infobox": {
+   "architect": "Rapp and Rapp"
+  },
+  "lead": "The Cadillac Palace Theatre is a theater in the Loop community area of Chicago, Illinois, United States. Operated by Broadway In Chicago of the Nederlander Organization, it seats 2,344 and is located at 151 West Randolph Street.\n\nOpened in 1926 as the New Palace Theatre and designed largely in the French Baroque style, it is connected to the historic Eitel Brothers' Bismarck Hotel (Allegro Royal). It was known as the RKO Palace Theatre from 1931 to 1953, as the Eitel's Palace Theatre from 1953 to 1972, and as the Bismarck Theatre from 1984 to 1999. The automobile manufacturer Cadillac has held the naming rights since 1999.",
+  "sections": {
+   "Architecture": "style of the interior.]]\nThe Rapp Brothers, George and Cornelius, were responsible for the design of the Cadillac Palace Theatre. The two men were also the architects behind the Nederlander Theatre and the Chicago Theatre, as well as dozens of other theaters around the country. Their inspiration for the look and feel of the Palace Theatre came from the Fontainebleau and the Palace of Versailles, both found in France. The interior includes huge decorative mirrors, breche violet and white marble. The walls inside are adorned with gold leafing and wood decorations, as well as a series of complex arches and detailed brass ornamentation."
+  }
+ },
+ "city": {
+  "address": "151-151 W RANDOLPH ST",
+  "name": "CADILLAC PALACE THEATRE",
+  "stories": 22.0,
+  "yearBuilt": 1926.0
+ },
+ "photos": [
+  {
+   "file": "Cadillac Palace Theatre - Marquee (51574890793).jpg",
+   "cache": "photos/b302_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cadillac_Palace_Theatre_-_Marquee_%2851574890793%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 83.5
+ }
+}

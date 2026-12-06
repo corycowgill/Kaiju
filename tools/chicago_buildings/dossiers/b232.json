@@ -1,0 +1,153 @@
+{
+ "building": "b232",
+ "name": "Joffrey Tower",
+ "osmRef": "way/124873943",
+ "layout": {
+  "xz": [
+   -112,
+   -195.5
+  ],
+  "heightM": 125.0,
+  "levels": 33,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -17.0,
+    -25.0
+   ],
+   [
+    -16.0,
+    25.5
+   ],
+   [
+    17.5,
+    25.0
+   ],
+   [
+    16.5,
+    -25.5
+   ]
+  ],
+  "areaM2": 1692
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Joffrey Tower",
+  "addr:housenumber": "8",
+  "addr:street": "East Randolph Street",
+  "building": "apartments",
+  "start_date": "2008",
+  "architect": "Booth Hansen",
+  "wikidata": "Q931979",
+  "wikipedia": "en:Joffrey Tower",
+  "chicago:building_id": "844182"
+ },
+ "parts": [
+  {
+   "osm": "way/1446193243",
+   "poly": [
+    [
+     -4.41,
+     -25.07
+    ],
+    [
+     -4.24,
+     25.17
+    ],
+    [
+     7.24,
+     24.99
+    ],
+    [
+     17.27,
+     24.83
+    ],
+    [
+     16.55,
+     -18.89
+    ],
+    [
+     16.45,
+     -25.41
+    ]
+   ],
+   "top": 125.0,
+   "min": 0.0,
+   "areaM2": 1064,
+   "material": "steel"
+  },
+  {
+   "osm": "way/1446193244",
+   "poly": [
+    [
+     -16.9,
+     -24.86
+    ],
+    [
+     -4.41,
+     -25.07
+    ],
+    [
+     -4.24,
+     25.17
+    ],
+    [
+     -11.92,
+     25.3
+    ],
+    [
+     -16.08,
+     25.37
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 611,
+   "material": "steel",
+   "roof_material": "grass"
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 125.0,
+ "wikidata": {
+  "id": "Q931979",
+  "label": "Joffrey Tower",
+  "description": "skyscraper",
+  "floors": [
+   31
+  ],
+  "year": "2008",
+  "images": [
+   "20080602 Joffrey Tower.JPG"
+  ],
+  "commonsCategory": "Joffrey Tower",
+  "enwiki": "Joffrey Tower"
+ },
+ "wikipedia": {
+  "title": "Joffrey Tower",
+  "infoboxImage": "20080602 Joffrey Tower.JPG",
+  "infobox": {
+   "architect": "Booth Hansen",
+   "floor_count": "31",
+   "antenna_spire": "|location = 8 East Randolph Street (@ State Street)Chicago, Illinois"
+  },
+  "lead": "The Joffrey Tower is a high-rise commercial real estate development on the northeast corner of North State Street and East Randolph Street in the Loop community area of Chicago in Cook County, Illinois, United States that is the permanent home of the Joffrey Ballet. It is located immediately south of the Chicago Theatre and directly across the street from Macy's largest Chicago (and its second largest overall) department store on State Street, within the Loop Retail Historic District. Its address had once been the site of the Chicago Masonic Temple. The placement of the Joffrey Ballet in this building appears to have involved political dealings with the Mayor of Chicago, Richard M. Daley and his brother, William M. Daley, a co-chairman of the Joffrey board of trustees. The building was scheduled for completion in December 2007, but was not finished until September 12, 2008."
+ },
+ "city": {
+  "address": "151-167 N STATE ST",
+  "name": "MOMO",
+  "stories": 31.0,
+  "yearBuilt": 2007.0
+ },
+ "photos": [
+  {
+   "file": "20080602 Joffrey Tower.JPG",
+   "cache": "photos/b232_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20080602_Joffrey_Tower.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 125.0,
+  "parts": 125.0
+ }
+}

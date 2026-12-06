@@ -146,7 +146,7 @@ def facade_block(y, p, seed):
 def make_textures(spec, H, name):
     """Column textures for a building H metres tall: saves <name>_bc.jpg / _n.jpg, returns bpy images."""
     fac = {**DEFAULTS, **{k: v for k, v in spec['facade'].items() if k not in ('zones', 'roof', 'accent', 'weather')}}
-    hpx = 2048 if H > 110 else 1024 if H > 45 else 512
+    hpx = 2048 if H > 170 else 1024 if H > 45 else 512
     rows = int(hpx * V_WALL)
     y = (np.arange(rows) + 0.5) / rows * H
     img = np.zeros((hpx, WPX, 3), np.float32)
@@ -188,7 +188,7 @@ def make_textures(spec, H, name):
     nrm = np.stack([-dx * nz * 0.5 + 0.5, -dy * nz * 0.5 + 0.5, nz * 0.5 + 0.5], -1)
     os.makedirs(os.path.join(HERE, '.cache/tex'), exist_ok=True)
     images = []
-    for arr, suffix, cs, q in ((img, 'bc', 'sRGB', 88), (nrm, 'n', 'Non-Color', 85)):
+    for arr, suffix, cs, q in ((img, 'bc', 'sRGB', 80), (nrm, 'n', 'Non-Color', 72)):
         im = bpy.data.images.new(f'{name}_{suffix}', WPX, hpx, alpha=False)
         px = np.ones((hpx, WPX, 4), np.float32)
         px[:, :, :3] = arr

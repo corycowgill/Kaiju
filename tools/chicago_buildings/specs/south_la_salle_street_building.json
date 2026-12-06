@@ -1,0 +1,52 @@
+{
+ "id": "south_la_salle_street_building",
+ "building": "b191",
+ "name": "South La Salle Street Building",
+ "address": "208 South LaSalle Street",
+ "replaces": [
+  "b191"
+ ],
+ "heightM": 87.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc5ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "windowW": 0.6,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -48.5,
+     25.5
+    ],
+    [
+     49.0,
+     24.0
+    ],
+    [
+     47.5,
+     -25.5
+    ],
+    [
+     -49.0,
+     -24.0
+    ]
+   ],
+   "min": 0,
+   "top": 87.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/64888193",
+  "Wikidata Q48850400",
+  "Wikipedia: Continental and Commercial National Bank",
+  "Photo: https://commons.wikimedia.org/wiki/File:Continental_S_LaSalle.JPG"
+ ],
+ "review": "Photo: early limestone office block."
+}

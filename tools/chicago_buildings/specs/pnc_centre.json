@@ -1,0 +1,50 @@
+{
+ "id": "pnc_centre",
+ "building": "b172",
+ "name": "PNC Centre",
+ "address": "1 North Franklin Street",
+ "replaces": [
+  "b172"
+ ],
+ "heightM": 150.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#46586a",
+  "spandrel": "#9a978f",
+  "mullion": 0.3,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.0,
+     27.5
+    ],
+    [
+     18.0,
+     27.0
+    ],
+    [
+     16.5,
+     -27.0
+    ],
+    [
+     -17.5,
+     -26.5
+    ]
+   ],
+   "min": 0,
+   "top": 150.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/64889208"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. 1991 granite and glass office tower."
+}

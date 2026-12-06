@@ -1,0 +1,70 @@
+{
+ "building": "b278",
+ "name": "Museum Park Place 1",
+ "osmRef": "way/204864335",
+ "layout": {
+  "xz": [
+   30.8,
+   417.6
+  ],
+  "heightM": 87.5,
+  "levels": 23,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -25.5,
+    -34.0
+   ],
+   [
+    -6.0,
+    26.0
+   ],
+   [
+    -9.5,
+    27.0
+   ],
+   [
+    -4.0,
+    43.0
+   ],
+   [
+    26.5,
+    34.0
+   ],
+   [
+    25.0,
+    30.0
+   ],
+   [
+    27.0,
+    29.0
+   ],
+   [
+    3.5,
+    -43.5
+   ]
+  ],
+  "areaM2": 2501
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Museum Park Place 1",
+  "addr:housenumber": "1841",
+  "addr:street": "South Calumet Avenue",
+  "building": "apartments",
+  "building:levels": "23",
+  "architect": "Pappageorge Haymes Partners",
+  "chicago:building_id": "835949"
+ },
+ "parts": [],
+ "city": {
+  "address": "1841-1841 S CALUMET AVE",
+  "name": "MUSEUM PARK PLACE 1",
+  "stories": 23.0,
+  "yearBuilt": 2006.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 87.5
+ }
+}

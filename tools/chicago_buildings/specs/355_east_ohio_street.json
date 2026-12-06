@@ -1,0 +1,60 @@
+{
+ "id": "355_east_ohio_street",
+ "building": "b105",
+ "name": "355 East Ohio Street",
+ "address": "355 East Ohio Street",
+ "replaces": [
+  "b105"
+ ],
+ "heightM": 168.76,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d2cbbc",
+  "glass": "#3d4750",
+  "floorM": 3.1,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.5,
+     5.5
+    ],
+    [
+     2.0,
+     32.0
+    ],
+    [
+     20.0,
+     31.5
+    ],
+    [
+     24.0,
+     16.0
+    ],
+    [
+     24.5,
+     -32.0
+    ],
+    [
+     -25.0,
+     -31.5
+    ],
+    [
+     -23.5,
+     6.0
+    ]
+   ],
+   "min": 0,
+   "top": 168.76
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/178938274"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. Concrete residential tower."
+}

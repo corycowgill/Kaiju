@@ -1,0 +1,85 @@
+{
+ "building": "b296",
+ "name": "Catalyst",
+ "osmRef": "way/234055046",
+ "layout": {
+  "xz": [
+   -381.4,
+   -167.9
+  ],
+  "heightM": 76.0,
+  "levels": 2,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -24.0,
+    -34.0
+   ],
+   [
+    -22.5,
+    34.5
+   ],
+   [
+    23.0,
+    33.5
+   ],
+   [
+    23.0,
+    9.0
+   ],
+   [
+    17.0,
+    9.0
+   ],
+   [
+    16.0,
+    -34.5
+   ]
+  ],
+  "areaM2": 2876
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Catalyst",
+  "addr:housenumber": "123",
+  "addr:street": "North Desplaines Street",
+  "building": "apartments",
+  "building:levels": "2",
+  "start_date": "2014",
+  "building:material": "wood"
+ },
+ "parts": [
+  {
+   "osm": "way/1452023459",
+   "poly": [
+    [
+     -21.18,
+     -30.5
+    ],
+    [
+     0.73,
+     -30.95
+    ],
+    [
+     2.68,
+     33.85
+    ],
+    [
+     -20.14,
+     34.29
+    ]
+   ],
+   "top": 72.0,
+   "min": 0.0,
+   "areaM2": 1450,
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.5,
+ "partsTopM": 72.0,
+ "photos": [],
+ "heights": {
+  "layout": 76.0,
+  "parts": 72.0
+ }
+}

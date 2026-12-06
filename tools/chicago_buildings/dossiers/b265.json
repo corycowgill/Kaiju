@@ -1,0 +1,77 @@
+{
+ "building": "b265",
+ "name": "Prairie Pointe",
+ "osmRef": "way/210542493",
+ "layout": {
+  "xz": [
+   -8.6,
+   354.9
+  ],
+  "heightM": 91.0,
+  "levels": 24,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -24.0,
+    -23.0
+   ],
+   [
+    -24.0,
+    -18.0
+   ],
+   [
+    -27.0,
+    -16.0
+   ],
+   [
+    -26.5,
+    25.5
+   ],
+   [
+    27.0,
+    24.5
+   ],
+   [
+    26.0,
+    -15.5
+   ],
+   [
+    16.0,
+    -15.0
+   ],
+   [
+    16.0,
+    -23.5
+   ],
+   [
+    -12.5,
+    -25.0
+   ],
+   [
+    -12.5,
+    -23.0
+   ]
+  ],
+  "areaM2": 2494
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Prairie Pointe",
+  "addr:housenumber": "1600",
+  "addr:street": "South Prairie Avenue",
+  "building": "apartments",
+  "building:levels": "24",
+  "chicago:building_id": "866141"
+ },
+ "parts": [],
+ "city": {
+  "address": "1600-1600 S PRAIRIE AVE",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 91.0
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "building": "b295",
+ "name": "Simpson Querrey Biomedical Research Center",
+ "osmRef": "way/351485290",
+ "layout": {
+  "xz": [
+   26.6,
+   -429.9
+  ],
+  "heightM": 53.0,
+  "levels": 14,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -49.0,
+    -29.0
+   ],
+   [
+    -47.5,
+    35.0
+   ],
+   [
+    48.5,
+    32.5
+   ],
+   [
+    47.5,
+    -17.0
+   ],
+   [
+    37.5,
+    -16.5
+   ],
+   [
+    37.5,
+    -20.0
+   ],
+   [
+    27.0,
+    -19.5
+   ],
+   [
+    26.5,
+    -25.0
+   ],
+   [
+    -1.5,
+    -33.5
+   ],
+   [
+    -1.0,
+    -31.5
+   ]
+  ],
+  "areaM2": 5878
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Simpson Querrey Biomedical Research Center",
+  "addr:housenumber": "302",
+  "addr:street": "East Huron Street",
+  "building": "university",
+  "building:levels": "14"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 53.0
+ }
+}

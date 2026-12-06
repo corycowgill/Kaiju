@@ -1,0 +1,48 @@
+{
+ "id": "the_concourse_at_203",
+ "building": "b167",
+ "name": "The Concourse at 203",
+ "address": "203 North LaSalle Street",
+ "replaces": [
+  "b167"
+ ],
+ "heightM": 103.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4d6a7c",
+  "wall": "#a8b0b4",
+  "spandrel": "#59788b",
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -46.0,
+     -22.5
+    ],
+    [
+     -45.5,
+     23.0
+    ],
+    [
+     45.5,
+     22.5
+    ],
+    [
+     45.5,
+     -23.0
+    ]
+   ],
+   "min": 0,
+   "top": 103.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/145208577"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. 1985 glass office and parking tower."
+}

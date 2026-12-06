@@ -1011,7 +1011,9 @@ summary += `${res && res.buildings ? res.buildings.length : 0} buildings, scene 
 // ~5.0M tris) plus ~15%; phones: the MED target of ~450 draws and 4-5M tris (Tokyo MED: ~365 / ~2.3M)
 // No fetch after the run started (the up-front loading rule): every request listed
 if (lateFetches.length) fail(`${lateFetches.length} files fetched after the run started (load them behind the loading screen): ${[...new Set(lateFetches)].slice(0, 8).join(', ')}`);
-const BUDGET = Q.isMobile ? { draws: 450, tris: 4.5e6 } : { draws: 815, tris: 5.8e6 };
+// Chicago desktop: 1000 draws (raised from 815 on the owner's say-so) for its real-building
+// heroes (tools/chicago_buildings): one draw each, under 600 tris. Phones and the other cities unchanged.
+const BUDGET = Q.isMobile ? { draws: 450, tris: 4.5e6 } : { draws: level === 'chicago' ? 1000 : 815, tris: 5.8e6 };
 if (DATA && res && res.bounds) {
   const B = res.bounds;
   // Footprint centres (edge blocks may overhang the play limit a little)

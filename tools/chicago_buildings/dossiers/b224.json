@@ -1,0 +1,59 @@
+{
+ "building": "b224",
+ "name": "Millennium Park Plaza",
+ "osmRef": "way/127107026",
+ "layout": {
+  "xz": [
+   -56.4,
+   -204.4
+  ],
+  "heightM": 122.0,
+  "levels": 40,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    9.5,
+    -45.5
+   ],
+   [
+    -10.5,
+    -45.0
+   ],
+   [
+    -9.5,
+    43.5
+   ],
+   [
+    -7.5,
+    45.5
+   ],
+   [
+    11.5,
+    43.5
+   ]
+  ],
+  "areaM2": 1841
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Millennium Park Plaza",
+  "addr:housenumber": "151-155",
+  "addr:street": "North Michigan Avenue",
+  "building": "apartments",
+  "height": "122",
+  "building:levels": "40",
+  "chicago:building_id": "353205"
+ },
+ "parts": [],
+ "city": {
+  "address": "155-183 N MICHIGAN AVE",
+  "name": "DORAL PLAZA",
+  "stories": 40.0,
+  "yearBuilt": 1982.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 122.0,
+  "osm": 122.0
+ }
+}

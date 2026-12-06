@@ -1,0 +1,57 @@
+{
+ "building": "b230",
+ "name": "Embassy Suites by Hilton Chicago Downtown Magnificent Mile",
+ "osmRef": "way/173328328",
+ "layout": {
+  "xz": [
+   18,
+   -340.9
+  ],
+  "heightM": 86.5,
+  "levels": 13,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -30.0,
+    -30.0
+   ],
+   [
+    -28.5,
+    31.5
+   ],
+   [
+    29.5,
+    29.5
+   ],
+   [
+    28.0,
+    -31.0
+   ]
+  ],
+  "areaM2": 3540
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Embassy Suites by Hilton Chicago Downtown Magnificent Mile",
+  "addr:housenumber": "511",
+  "addr:street": "North Columbus Drive",
+  "building": "hotel",
+  "height": "86.59",
+  "building:levels": "13",
+  "chicago:building_id": "814006",
+  "website": "https://www.hilton.com/en/hotels/chirees-embassy-suites-chicago-downtown-magnificent-mile/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "511-511 N COLUMBUS DR",
+  "name": "EMBASSY SUITES HOTEL / RIVER EAST CENTER",
+  "stories": 13.0,
+  "yearBuilt": 2001.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 86.5,
+  "osm": 86.59
+ }
+}

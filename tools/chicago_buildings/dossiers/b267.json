@@ -1,0 +1,53 @@
+{
+ "building": "b267",
+ "name": "The Hermitage on Huron",
+ "osmRef": "way/210680528",
+ "layout": {
+  "xz": [
+   -167.6,
+   -425.6
+  ],
+  "heightM": 99.0,
+  "levels": 26,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -16.0,
+    32.5
+   ],
+   [
+    17.0,
+    31.5
+   ],
+   [
+    16.0,
+    -32.0
+   ],
+   [
+    -16.0,
+    -31.5
+   ]
+  ],
+  "areaM2": 2072
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Hermitage on Huron",
+  "addr:housenumber": "70",
+  "addr:street": "West Huron Street",
+  "building": "apartments",
+  "building:levels": "26",
+  "chicago:building_id": "340322"
+ },
+ "parts": [],
+ "city": {
+  "address": "70-70 W HURON ST",
+  "name": "THE HERMITAGE ON HURON",
+  "stories": 26.0,
+  "yearBuilt": 1985.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 99.0
+ }
+}

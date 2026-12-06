@@ -1,0 +1,83 @@
+{
+ "building": "b283",
+ "name": "The National Building",
+ "osmRef": "way/124865447",
+ "layout": {
+  "xz": [
+   -159.1,
+   -83.8
+  ],
+  "heightM": 76.0,
+  "levels": 20,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -27.0,
+    29.5
+   ],
+   [
+    28.0,
+    28.5
+   ],
+   [
+    27.5,
+    -29.0
+   ],
+   [
+    -28.0,
+    -28.0
+   ]
+  ],
+  "areaM2": 3178
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The National Building",
+  "alt_name": "Commercial National Bank Building",
+  "old_name": "Edison Building",
+  "addr:housenumber": "72",
+  "addr:street": "West Adams Street",
+  "building": "office",
+  "building:levels": "20",
+  "wikidata": "Q55635411",
+  "wikipedia": "en:The National, Chicago",
+  "chicago:building_id": "814680"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q55635411",
+  "label": "The National (building)",
+  "description": "building in Chicago",
+  "year": "1907",
+  "images": [
+   "125 South Clark.JPG"
+  ],
+  "enwiki": "The National, Chicago"
+ },
+ "wikipedia": {
+  "title": "The National, Chicago",
+  "infoboxImage": "125 South Clark.JPG",
+  "infobox": {
+   "architect": "D. H. Burnham & Company",
+   "floor_count": "20",
+   "completion_date": "1907"
+  },
+  "lead": "The National is a landmark high-rise building in the Chicago Loop and originally named the Commercial National Bank Building."
+ },
+ "city": {
+  "address": "72-72 W ADAMS ST",
+  "name": "EDISON BUILDING",
+  "stories": 20.0,
+  "yearBuilt": 1907.0
+ },
+ "photos": [
+  {
+   "file": "125 South Clark.JPG",
+   "cache": "photos/b283_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:125_South_Clark.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 76.0
+ }
+}

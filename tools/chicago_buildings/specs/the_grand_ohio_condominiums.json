@@ -1,0 +1,64 @@
+{
+ "id": "the_grand_ohio_condominiums",
+ "building": "b139",
+ "name": "The Grand Ohio Condominiums",
+ "address": "207-215 East Ohio Street",
+ "replaces": [
+  "b139"
+ ],
+ "heightM": 99.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#c5beb0",
+  "glass": "#3c4852",
+  "spandrelH": 0.42,
+  "floorM": 3.0,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -6.0,
+     33.0
+    ],
+    [
+     59.0,
+     31.5
+    ],
+    [
+     57.5,
+     -28.5
+    ],
+    [
+     5.0,
+     -27.5
+    ],
+    [
+     -6.5,
+     -33.0
+    ],
+    [
+     -58.5,
+     -31.5
+    ],
+    [
+     -57.5,
+     -1.5
+    ],
+    [
+     -7.0,
+     -3.0
+    ]
+   ],
+   "min": 0,
+   "top": 99.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210680525"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. 1980s concrete residential tower."
+}

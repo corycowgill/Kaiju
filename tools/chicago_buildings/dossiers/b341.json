@@ -1,0 +1,103 @@
+{
+ "building": "b341",
+ "name": "Inland Steel Building",
+ "osmRef": "way/145203366",
+ "layout": {
+  "xz": [
+   -136.9,
+   -111.9
+  ],
+  "heightM": 91.0,
+  "levels": 24,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -18.0,
+    -26.0
+   ],
+   [
+    -17.0,
+    26.5
+   ],
+   [
+    -0.5,
+    26.0
+   ],
+   [
+    -0.5,
+    18.5
+   ],
+   [
+    17.5,
+    18.5
+   ],
+   [
+    16.5,
+    -26.0
+   ]
+  ],
+  "areaM2": 1667
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Inland Steel Building",
+  "addr:housenumber": "30",
+  "addr:street": "West Monroe Street",
+  "building": "office",
+  "building:levels": "24",
+  "wikidata": "Q3151358",
+  "wikipedia": "en:Inland Steel Building",
+  "chicago:building_id": "868396"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3151358",
+  "label": "Inland Steel Building",
+  "description": "skyscraper in Chicago, Illinois",
+  "floors": [
+   19
+  ],
+  "year": "1957",
+  "style": [
+   "International Style"
+  ],
+  "images": [
+   "Inland Steel Building 2007 05 21.jpg"
+  ],
+  "commonsCategory": "Inland Steel Building",
+  "enwiki": "Inland Steel Building"
+ },
+ "wikipedia": {
+  "title": "Inland Steel Building",
+  "infoboxImage": "Inland Steel Building 2007 05 21.jpg",
+  "infobox": {
+   "architect": "Bruce Graham and Walter Netsch of Skidmore, Owings & Merrill",
+   "floor_count": "19",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 19",
+   "completion_date": "| opening_date = February 3, 1958"
+  },
+  "lead": " in its previous headquarters, the First National Bank Building. In August 1954, Inland Steel announced plans to lease a site at Monroe and Dearborn streets from the Chicago Board of Education. SOM prepared plans for the site, which were announced in March 1955, and work began in January 1956. The building was nearly fully leased before it opened on February 3, 1958. Inland Steel owned the building until the late 1980s and eventually came to occupy two-thirds of the space. After a Japanese firm briefly owned the building, JPS Interests acquired it in 1989 and conducted renovations. Following another change of ownership, a syndicate that included the architect Frank Gehry bought the building in 2005 and resold it in 2007 to Capital Properties, which conducted another renovation. The New York Life Insurance Company seized ownership in 2025.\nThe Inland Steel Building consists of two distinct masses: a 19-story main structure at the corner of Monroe and Dearborn, and a 25-story mechanical tower to the east. The main building's facade consists of a curtain wall with green-tinted glass and stainless steel spandrel panels, columns, and mullions. The facade's columns carry the building's entire weight, allowing the majority of the spaces inside to be designed without any interior columns. The first two stories are recessed from ground level, while the upper stories were largely designed as offices with a modular floor grid and movable partitions. SOM also built a dining suite on the 13th floor and an executive suite on the 19th floor. The mechanical tower contains all the stairs, elevators, and utility ducts. Over the years, the building has received praise for its design and materials, and its architecture, while not widely copied, has influenced the design of other buildings.",
+  "sections": {
+   "Architecture": "The Inland Steel Building was designed in a modernist style, particularly the International Style. The design is attributed to Bruce Graham and Walter Netsch of Skidmore, Owings, & Merrill, who were longtime rivals. Netsch had drawn up the preliminary design, while Graham was the main designer, having taken over after Netsch dropped the commission in favor of designing the Air Force Academy. It was SOM's first major structure in downtown Chicago, in addition to being either man's first major Chicago design. Gordon Bunshaft, the head of SOM's New York office, advised Graham and Netsch on the design; Metropolis Magazine wrote that the Inland Steel Building's design benefited from Bunshaft's influence. Fazlur Rahman Khan of SOM was responsible for the structural design. After completing the Inland Steel Building, Graham went on to design other skyscrapers in the city, such as the John Hancock Center and the Sears Tower.\nWhen the Inland Steel Building was finished, it was described as having included several architectural innovations. These included steel pilings, stainless-steel curtain walls, a superstructure without exterior columns, an open plan interior design, and an underground garage. The building uses of steel, which is used extensively both inside and outside. The use of steel cladding was a reference to Inland Steel's presence, and it also served to promote their products.",
+   "Form and facade": "The building's form consists of two distinct masses, namely a 19-story main structure and a 25-story mechanical tower. Including the mechanical tower, the building measures tall. The mechanical structure—which houses the building's utilities, stairs, and elevators—is positioned east of the main structure. The idea for the mechanical tower dates from Netsch's original proposal of 1955. Nathaniel A. Owings, one of SOM's cofounders, said the design allowed the building to occupy only 57% of its land lot. The historian Carl W. Condit said the design split the building into \"served\" and \"servant\" spaces, much like Louis Kahn's Richards Medical Research Laboratories. The Inland Steel Building was also one of the first skyscrapers in Chicago to use steel on its facade. Allegheny Ludlum manufactured the building's stainless steel, and Pittsburgh Plate Glass manufactured the glass panes.",
+   "Main building": "The 1st (ground) and 2nd stories are set back from the rest of the building and have a glass facade. On Dearborn Street, these two levels are recessed from the lot line, while on Monroe Street, these levels are recessed , creating a ground-level plaza. The recessed lower-story facade allowed the sidewalk outside the building, on both Dearborn and Monroe streets, to be widened. The 3rd through 19th stories extend outward to the lot line, protruding above the first and second stories. There is a soffit on the underside of the third floor; the portions of the soffit on the building's northern and southern elevations feature square light boxes. Although the 1st and 2nd stories can be cleaned using standard window washing equipment, the 3rd through 19th stories must be cleaned from a scaffold that is suspended from mechanical arms on the roof. The arms, in turn, run on a narrow-gauge railroad track along the perimeter of the roof.\nThe curtain wall measures thick. It consists of 1,491 glass panes, which each measure tall and cover about two-thirds of the facade. As built, the facade is tinted a deep green and is double-layered to help regulate the building's temperature during the winter and summer. Netsch had originally proposed sandwiching the ducts for the building's HVAC system between the two layers of panes, but Graham's final design removed this feature. Unlike in older buildings, where the windows could be opened to take advantage of natural breezes, the Inland Steel Buildi"
+  }
+ },
+ "city": {
+  "address": "65-65 S DEARBORN ST",
+  "name": "",
+  "stories": 24.0,
+  "yearBuilt": 2006.0
+ },
+ "photos": [
+  {
+   "file": "Inland Steel Building 2007 05 21.jpg",
+   "cache": "photos/b341_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Inland_Steel_Building_2007_05_21.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 91.0
+ }
+}

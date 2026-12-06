@@ -1,0 +1,54 @@
+{
+ "building": "b315",
+ "name": "McCormick Building",
+ "osmRef": "way/124873926",
+ "layout": {
+  "xz": [
+   -68.5,
+   -30
+  ],
+  "heightM": 76.0,
+  "levels": 20,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -27.0,
+    -28.0
+   ],
+   [
+    -25.5,
+    29.0
+   ],
+   [
+    26.0,
+    27.5
+   ],
+   [
+    25.5,
+    -28.0
+   ]
+  ],
+  "areaM2": 2926
+ },
+ "podiums": [],
+ "osm": {
+  "name": "McCormick Building",
+  "addr:housenumber": "332-338",
+  "addr:street": "South Michigan Avenue",
+  "building": "office",
+  "building:levels": "20",
+  "building:colour": "beige",
+  "chicago:building_id": "814823"
+ },
+ "parts": [],
+ "city": {
+  "address": "332-338 S MICHIGAN AVE",
+  "name": "",
+  "stories": 19.0,
+  "yearBuilt": 1910.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 76.0
+ }
+}

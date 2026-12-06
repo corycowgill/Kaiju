@@ -1,0 +1,51 @@
+{
+ "building": "gap_890",
+ "name": "",
+ "osmRef": "way/210542108",
+ "layout": {
+  "xz": [
+   -89.2,
+   248.2
+  ],
+  "heightM": 194.0,
+  "levels": 51,
+  "heightSource": "cook:condo-units(197) ~51 storeys",
+  "footprint": [
+   [
+    -14.0,
+    -6.5
+   ],
+   [
+    -13.5,
+    6.5
+   ],
+   [
+    13.5,
+    6.5
+   ],
+   [
+    13.0,
+    -7.0
+   ]
+  ],
+  "areaM2": 358
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1332-1334",
+  "addr:street": "South Wabash Avenue",
+  "building": "yes",
+  "chicago:building_id": "871091"
+ },
+ "parts": [],
+ "city": {
+  "address": "1332-1334 S WABASH AVE",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 194.0
+ }
+}

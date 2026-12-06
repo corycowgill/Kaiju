@@ -1,0 +1,52 @@
+{
+ "building": "b322",
+ "name": "",
+ "osmRef": "way/210679989",
+ "layout": {
+  "xz": [
+   -91.2,
+   -358
+  ],
+  "heightM": 72.0,
+  "levels": 19,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -30.5,
+    -22.5
+   ],
+   [
+    -29.5,
+    23.0
+   ],
+   [
+    30.0,
+    22.0
+   ],
+   [
+    29.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 2708
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "43",
+  "addr:street": "East Ohio Street",
+  "building": "yes",
+  "building:levels": "19",
+  "chicago:building_id": "837926"
+ },
+ "parts": [],
+ "city": {
+  "address": "43-43 E OHIO ST",
+  "name": "",
+  "stories": 19.0,
+  "yearBuilt": 1999.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 72.0
+ }
+}

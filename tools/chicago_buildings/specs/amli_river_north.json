@@ -1,0 +1,48 @@
+{
+ "id": "amli_river_north",
+ "building": "b192",
+ "name": "AMLI River North",
+ "address": "435 North Clark Street",
+ "replaces": [
+  "b192"
+ ],
+ "heightM": 165.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a7f90",
+  "wall": "#c7c4b8",
+  "floorM": 3.1,
+  "bayM": 1.5,
+  "mullion": 0.15
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     -18.0
+    ],
+    [
+     -18.0,
+     18.0
+    ],
+    [
+     19.0,
+     17.5
+    ],
+    [
+     18.0,
+     -18.5
+    ]
+   ],
+   "min": 0,
+   "top": 165.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/153320989"
+ ],
+ "review": "No Commons photo: facade from tags and the written record, low confidence; recheck against a photo. Glass and concrete residential tower."
+}

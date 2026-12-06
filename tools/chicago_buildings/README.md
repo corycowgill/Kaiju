@@ -74,7 +74,7 @@ layout (NEMA: the layout said 292 m, the record says 273-277 m).
 World axes, real metres, origin on the ground at the centre of the plan
 bounding box, so the level places it at exact scale with no rotation or
 fitting. One mesh, one material (base colour + normal, the existing hero
-variant: no new shader program), typically under 200 triangles and 200-300 KB.
+variant: no new shader program), typically under 200 triangles and 100-200 KB.
 The texture is a 256 px wide column: U repeats along the walls in whole window
 bays, V is the building's real height, so each floor is drawn once at its true
 elevation.
@@ -97,6 +97,6 @@ its dossier has `partsCoverage` of 0.6 or more. Otherwise:
 
 ## Budgets to watch (smoke test output)
 
-Desktop: 815 draws (795 used after batch 4, 105 heroes): little headroom left; ask before going past it.
-Each hero is its own draw call and about 0.25 MB of download (Chicago desktop: 118 MB).
+Desktop (Chicago): 1000 draws, raised from 815 for these heroes (863 used after batch 5, 169 heroes).
+Each hero is its own draw call and about 0.14 MB of download (Chicago desktop: 117 MB, 104 MB before any heroes).
 Phones: 450 draws; heroes stay off phones unless `phone: true`.

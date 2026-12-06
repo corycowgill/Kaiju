@@ -1,0 +1,188 @@
+{
+ "building": "b313",
+ "name": "Club Quarters Hotel, Wacker at Michigan",
+ "osmRef": "way/147399564",
+ "layout": {
+  "xz": [
+   -77.8,
+   -256.8
+  ],
+  "heightM": 158.0,
+  "levels": 41,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -18.5,
+    -0.5
+   ],
+   [
+    7.0,
+    16.0
+   ],
+   [
+    18.5,
+    0.0
+   ],
+   [
+    -7.0,
+    -17.0
+   ]
+  ],
+  "areaM2": 607
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Club Quarters Hotel, Wacker at Michigan",
+  "alt_name": "Mather Tower",
+  "addr:housenumber": "75",
+  "addr:street": "East Wacker Drive",
+  "building": "hotel",
+  "height": "158",
+  "building:levels": "41",
+  "wikidata": "Q3117510",
+  "wikipedia": "en:Mather Tower",
+  "chicago:building_id": "880576",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/592122465",
+   "poly": [
+    [
+     -4.91,
+     -6.03
+    ],
+    [
+     -7.66,
+     -2.16
+    ],
+    [
+     -7.15,
+     2.47
+    ],
+    [
+     -3.76,
+     5.0
+    ],
+    [
+     1.08,
+     4.05
+    ],
+    [
+     3.58,
+     0.69
+    ],
+    [
+     2.81,
+     -4.01
+    ],
+    [
+     -0.7,
+     -6.41
+    ]
+   ],
+   "top": 158.0,
+   "min": 0.0,
+   "areaM2": 98
+  },
+  {
+   "osm": "way/686198765",
+   "poly": [
+    [
+     7.07,
+     15.98
+    ],
+    [
+     -3.03,
+     9.51
+    ],
+    [
+     -18.42,
+     -0.34
+    ],
+    [
+     -17.41,
+     -1.79
+    ],
+    [
+     -13.64,
+     -7.18
+    ],
+    [
+     -12.55,
+     -8.75
+    ],
+    [
+     -11.46,
+     -10.31
+    ],
+    [
+     -7.69,
+     -15.72
+    ],
+    [
+     -6.86,
+     -16.91
+    ],
+    [
+     5.85,
+     -8.51
+    ],
+    [
+     18.57,
+     -0.1
+    ]
+   ],
+   "top": 82.8,
+   "min": 0.0,
+   "areaM2": 607
+  }
+ ],
+ "partsCoverage": 1.16,
+ "partsTopM": 158.0,
+ "wikidata": {
+  "id": "Q3117510",
+  "label": "Mather Tower",
+  "description": "skyscraper in Chicago, Illinois",
+  "heightM": [
+   158.8
+  ],
+  "floors": [
+   42
+  ],
+  "style": [
+   "Gothic Revival"
+  ],
+  "images": [
+   "Mather Tower, Chicago in May 2016.jpg"
+  ],
+  "commonsCategory": "Mather Tower",
+  "enwiki": "Mather Tower"
+ },
+ "wikipedia": {
+  "title": "Mather Tower",
+  "lead": "Mather Tower (later Lincoln Tower, as designated on the Michigan–Wacker Historic District roster; now identified primarily by its address) is a Neo-Gothic, terra cotta-clad high-rise structure in Chicago, Illinois, United States. It is located at 75 East Wacker Drive in the downtown \"loop\" area, adjacent to the Chicago River.\n\nThe -high building is sometimes called \"The Inverted Spyglass\" by Chicagoans due to its highly unusual design, an 18-story octagonal tower atop a more conventional 24-story rectangular \"box.\" Briefly the tallest building in Chicago at the time of its completion in 1928, it remains the city's most slender high-rise structure at only at its base. Its needle-like form was encouraged by the 1923 Chicago Zoning Ordinance, which called for \"setback\" buildings. The interior space within the upper octagonal spire contains the least square footage per floor of any Chicago skyscraper.",
+  "sections": {
+   "Architecture and structure": "The Neo-Gothic, otherwise referred to as the Gothic Revival, Style used in the design was part of the result of the search for a style of American architecture at the time. The style had heavy influence on American architecture after its birth in England during the mid-18th century. Neo-Gothic is a founding style seen in other late 19th century and early 20th century buildings in Chicago, and was a long-lasting style around America of the time in general.\nThe Mather Tower was clad in a terra cotta, which was a façade gaining in popularity at the time. Terra cotta itself was widely used for pottery dating back to antiquity. The cladding is a strong, weather-resistant material. Given that terra cotta cladding is simply hardened clay, it is a natural product and avoids the use of chemicals. Fast-growing city of Chicago, like other cities in the early 20th century, was densely populated. Terra cotta is also known for its ability to absorb sound waves, giving it more desirable properties addressing the sound pollution in cities during building design. As more buildings grew taller, the move from heavy, masonry walls to lightweight structure was inevitable, and terra cotta cladding arose as a lightweight solution.\nContrary to what it may seem, the deterioration of the Mather Tower, prior to its restoration in the early 2000s, did not originate in the falling terra cotta cladding itself. Although the material is durable and long lasting, it was still a relatively new kind of claddin"
+  }
+ },
+ "city": {
+  "address": "77-77 E WACKER DR",
+  "name": "MATHER TOWER",
+  "stories": 41.0,
+  "yearBuilt": 1928.0
+ },
+ "photos": [
+  {
+   "file": "Mather Tower, Chicago in May 2016.jpg",
+   "cache": "photos/b313_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mather_Tower%2C_Chicago_in_May_2016.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 158.0,
+  "osm": 158.0,
+  "parts": 158.0,
+  "wikidata": 158.8
+ }
+}

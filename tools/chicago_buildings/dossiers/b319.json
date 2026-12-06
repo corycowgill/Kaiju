@@ -1,0 +1,74 @@
+{
+ "building": "b319",
+ "name": "Michigan Avenue Lofts",
+ "osmRef": "relation/7641335",
+ "layout": {
+  "xz": [
+   -67.5,
+   125.8
+  ],
+  "heightM": 72.0,
+  "levels": 19,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    35.0,
+    19.0
+   ],
+   [
+    34.5,
+    -21.0
+   ],
+   [
+    -35.5,
+    -19.0
+   ],
+   [
+    -34.5,
+    21.0
+   ]
+  ],
+  "areaM2": 2792
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Michigan Avenue Lofts",
+  "addr:housenumber": "910",
+  "addr:street": "South Michigan Avenue",
+  "building": "apartments",
+  "building:levels": "19",
+  "building:colour": "tan",
+  "wikidata": "Q97703730",
+  "chicago:building_id": "368657"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q97703730",
+  "label": "910 South Michigan Avenue",
+  "description": "building in Chicago, Illinois",
+  "year": "1911",
+  "architect": [
+   "Marshall and Fox"
+  ],
+  "images": [
+   "910 South Michigan Avenue Chicago 2020-0443.jpg"
+  ],
+  "commonsCategory": "910 South Michigan Avenue"
+ },
+ "city": {
+  "address": "900-910 S MICHIGAN AVE",
+  "name": "",
+  "stories": 19.0,
+  "yearBuilt": 1911.0
+ },
+ "photos": [
+  {
+   "file": "910 South Michigan Avenue Chicago 2020-0443.jpg",
+   "cache": "photos/b319_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:910_South_Michigan_Avenue_Chicago_2020-0443.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 72.0
+ }
+}

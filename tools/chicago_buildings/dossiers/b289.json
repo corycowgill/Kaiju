@@ -1,0 +1,46 @@
+{
+ "building": "b289",
+ "name": "Flair Tower",
+ "osmRef": "way/216923153",
+ "layout": {
+  "xz": [
+   -239.3,
+   -402.9
+  ],
+  "heightM": 99.0,
+  "levels": 26,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    29.5,
+    14.5
+   ],
+   [
+    28.5,
+    -16.0
+   ],
+   [
+    -29.0,
+    -15.0
+   ],
+   [
+    -28.5,
+    16.0
+   ]
+  ],
+  "areaM2": 1777
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Flair Tower",
+  "addr:housenumber": "222",
+  "addr:street": "West Erie Street",
+  "building": "apartments",
+  "building:levels": "26"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 99.0
+ }
+}

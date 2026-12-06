@@ -1,0 +1,55 @@
+{
+ "building": "b308",
+ "name": "Hilton Garden Inn Chicago Downtown/Magnificent Mile",
+ "osmRef": "way/210679156",
+ "layout": {
+  "xz": [
+   -116.3,
+   -355.4
+  ],
+  "heightM": 91.0,
+  "levels": 24,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    14.0,
+    -33.5
+   ],
+   [
+    -14.5,
+    -32.5
+   ],
+   [
+    -13.5,
+    33.0
+   ],
+   [
+    15.0,
+    32.0
+   ]
+  ],
+  "areaM2": 1868
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hilton Garden Inn Chicago Downtown/Magnificent Mile",
+  "addr:housenumber": "10",
+  "addr:street": "East Grand Avenue",
+  "building": "hotel",
+  "building:levels": "24",
+  "chicago:building_id": "813956",
+  "website": "https://www.hilton.com/en/hotels/chidngi-hilton-garden-inn-chicago-downtown-magnificent-mile/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "10-10 E GRAND AVE",
+  "name": "HILTON GARDEN INN RIVER NORTH",
+  "stories": 24.0,
+  "yearBuilt": 1999.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 91.0
+ }
+}

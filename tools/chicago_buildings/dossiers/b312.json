@@ -1,0 +1,57 @@
+{
+ "building": "b312",
+ "name": "Admiral's Pointe",
+ "osmRef": "way/210306936",
+ "layout": {
+  "xz": [
+   -332.7,
+   -383.5
+  ],
+  "heightM": 102.5,
+  "levels": 27,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -21.5,
+    15.0
+   ],
+   [
+    24.5,
+    14.5
+   ],
+   [
+    24.5,
+    -15.0
+   ],
+   [
+    -24.0,
+    -15.0
+   ],
+   [
+    -24.0,
+    11.5
+   ]
+  ],
+  "areaM2": 1439
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Admiral's Pointe",
+  "addr:housenumber": "645",
+  "addr:street": "North Kingsbury Street",
+  "building": "apartments",
+  "building:levels": "27",
+  "chicago:building_id": "815882"
+ },
+ "parts": [],
+ "city": {
+  "address": "645-645 N KINGSBURY ST",
+  "name": "ADMIRAL'S POINTE",
+  "stories": 27.0,
+  "yearBuilt": 2002.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 102.5
+ }
+}
