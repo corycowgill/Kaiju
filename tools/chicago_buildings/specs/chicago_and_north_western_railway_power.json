@@ -1,0 +1,63 @@
+{
+ "id": "chicago_and_north_western_railway_power",
+ "building": "b467",
+ "name": "Chicago and North Western Railway Power House",
+ "address": "201-211 North Clinton Street",
+ "replaces": [
+  "b467"
+ ],
+ "heightM": 69.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdb98f",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     39.5
+    ],
+    [
+     5.0,
+     39.5
+    ],
+    [
+     4.0,
+     8.0
+    ],
+    [
+     8.5,
+     8.0
+    ],
+    [
+     7.5,
+     -27.0
+    ],
+    [
+     -7.0,
+     -39.0
+    ],
+    [
+     -9.5,
+     -37.0
+    ]
+   ],
+   "min": 0,
+   "top": 69.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210270117",
+  "Wikidata Q5095868",
+  "Wikipedia: Chicago and North Western Railway Power House",
+  "Photo: https://commons.wikimedia.org/wiki/File:CNW_Powerhouse.JPG"
+ ],
+ "review": "Facade colours chosen from the reference photo and the written record; massing from map data."
+}

@@ -1,0 +1,56 @@
+{
+ "id": "250_south_wacker",
+ "building": "b479",
+ "name": "250 South Wacker",
+ "address": "250 South Wacker Drive",
+ "replaces": [
+  "b479"
+ ],
+ "heightM": 53.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#3c4c63",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     19.5,
+     -26.0
+    ],
+    [
+     -22.0,
+     -24.5
+    ],
+    [
+     -8.0,
+     25.5
+    ],
+    [
+     5.5,
+     22.0
+    ],
+    [
+     5.5,
+     24.5
+    ],
+    [
+     20.5,
+     24.0
+    ]
+   ],
+   "min": 0,
+   "top": 53.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147350207"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

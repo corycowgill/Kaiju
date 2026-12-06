@@ -1,0 +1,48 @@
+{
+ "id": "block_b489",
+ "building": "b489",
+ "name": "630 North Franklin Street",
+ "address": "630 North Franklin Street",
+ "replaces": [
+  "b489"
+ ],
+ "heightM": 45.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -36.5,
+     -13.5
+    ],
+    [
+     -36.0,
+     15.5
+    ],
+    [
+     36.5,
+     14.0
+    ],
+    [
+     36.0,
+     -14.5
+    ]
+   ],
+   "min": 0,
+   "top": 45.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210679816"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

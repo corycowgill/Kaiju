@@ -1,0 +1,63 @@
+{
+ "id": "lurie_medical_research_building",
+ "building": "b458",
+ "name": "Lurie Medical Research Building",
+ "address": "303 East Superior Street",
+ "replaces": [
+  "b458"
+ ],
+ "heightM": 49.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.5,
+     -33.0
+    ],
+    [
+     -14.5,
+     -30.0
+    ],
+    [
+     -19.5,
+     -30.0
+    ],
+    [
+     -18.5,
+     11.0
+    ],
+    [
+     -15.5,
+     11.0
+    ],
+    [
+     -15.0,
+     33.0
+    ],
+    [
+     19.0,
+     32.5
+    ],
+    [
+     17.5,
+     -33.5
+    ]
+   ],
+   "min": 0,
+   "top": 49.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/151989548"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,47 @@
+{
+ "id": "theater_district_self_park",
+ "building": "b466",
+ "name": "Theater District Self Park",
+ "address": "181 North Dearborn Street",
+ "replaces": [
+  "b466"
+ ],
+ "heightM": 45.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "garage",
+  "wall": "#b5b1a7",
+  "glass": "#1f2123",
+  "floorM": 3.2,
+  "bayM": 2.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -24.5,
+     -27.0
+    ],
+    [
+     -24.0,
+     27.5
+    ],
+    [
+     24.0,
+     27.0
+    ],
+    [
+     23.5,
+     -27.0
+    ]
+   ],
+   "min": 0,
+   "top": 45.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124873944"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

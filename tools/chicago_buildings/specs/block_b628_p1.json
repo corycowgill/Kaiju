@@ -1,0 +1,71 @@
+{
+ "id": "block_b628_p1",
+ "building": "b628_p1",
+ "name": "1430 South Indiana Avenue",
+ "address": "1430 South Indiana Avenue",
+ "replaces": [
+  "b628_p1"
+ ],
+ "heightM": 76.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     9.5,
+     20.0
+    ],
+    [
+     9.0,
+     4.5
+    ],
+    [
+     5.0,
+     4.5
+    ],
+    [
+     4.5,
+     -11.0
+    ],
+    [
+     9.0,
+     -11.0
+    ],
+    [
+     9.0,
+     -20.5
+    ],
+    [
+     -5.5,
+     -20.0
+    ],
+    [
+     -5.0,
+     5.0
+    ],
+    [
+     -8.5,
+     5.0
+    ],
+    [
+     -8.5,
+     20.5
+    ]
+   ],
+   "min": 0,
+   "top": 76.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210542296"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

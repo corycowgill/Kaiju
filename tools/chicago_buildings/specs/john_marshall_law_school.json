@@ -1,0 +1,55 @@
+{
+ "id": "john_marshall_law_school",
+ "building": "b549_p5",
+ "name": "John Marshall Law School",
+ "address": "300 South State Street",
+ "replaces": [
+  "b549_p5"
+ ],
+ "heightM": 62.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.5,
+     16.5
+    ],
+    [
+     16.5,
+     16.0
+    ],
+    [
+     15.5,
+     -14.0
+    ],
+    [
+     11.5,
+     -17.0
+    ],
+    [
+     -14.5,
+     -16.5
+    ]
+   ],
+   "min": 0,
+   "top": 62.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/73736266",
+  "Wikidata Q6246903",
+  "Wikipedia: University of Illinois Chicago School of Law",
+  "Photo: https://commons.wikimedia.org/wiki/File:University_of_Illinois_Chicago_School_of_Law_%2851575326034%29.jpg"
+ ],
+ "review": "Facade colours chosen from the reference photo and the written record; massing from map data."
+}

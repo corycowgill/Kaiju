@@ -1,0 +1,48 @@
+{
+ "id": "block_b493",
+ "building": "b493",
+ "name": "400 West Huron Street",
+ "address": "400 West Huron Street",
+ "replaces": [
+  "b493"
+ ],
+ "heightM": 57.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.5,
+     -14.5
+    ],
+    [
+     -21.5,
+     15.5
+    ],
+    [
+     22.5,
+     14.5
+    ],
+    [
+     22.0,
+     -15.5
+    ]
+   ],
+   "min": 0,
+   "top": 57.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210679947"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

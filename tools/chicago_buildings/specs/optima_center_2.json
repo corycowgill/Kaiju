@@ -1,0 +1,47 @@
+{
+ "id": "optima_center_2",
+ "building": "gap_675",
+ "name": "Optima Center 2",
+ "address": "220 East Illinois Street",
+ "replaces": [
+  "gap_675"
+ ],
+ "heightM": 80.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.0,
+     -17.0
+    ],
+    [
+     -15.0,
+     18.0
+    ],
+    [
+     15.5,
+     16.5
+    ],
+    [
+     14.5,
+     -18.0
+    ]
+   ],
+   "min": 0,
+   "top": 80.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/310094889"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

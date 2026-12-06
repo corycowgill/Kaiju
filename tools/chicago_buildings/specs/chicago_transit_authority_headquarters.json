@@ -1,0 +1,50 @@
+{
+ "id": "chicago_transit_authority_headquarters",
+ "building": "b446",
+ "name": "Chicago Transit Authority Headquarters",
+ "address": "567 West Lake Street",
+ "replaces": [
+  "b446"
+ ],
+ "heightM": 45.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8f7f",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.5,
+     -35.0
+    ],
+    [
+     -21.0,
+     36.0
+    ],
+    [
+     22.5,
+     35.0
+    ],
+    [
+     21.0,
+     -36.0
+    ]
+   ],
+   "min": 0,
+   "top": 45.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210270507",
+  "Wikidata Q117309",
+  "Wikipedia: Chicago Transit Authority",
+  "Photo: https://commons.wikimedia.org/wiki/File:Washington-LaSalle_CTA_Stop.jpg"
+ ],
+ "review": "Facade colours chosen from the reference photo and the written record; massing from map data."
+}

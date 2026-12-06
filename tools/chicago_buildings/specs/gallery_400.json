@@ -1,0 +1,48 @@
+{
+ "id": "gallery_400",
+ "building": "b504_p8",
+ "name": "Gallery 400",
+ "address": "400 West Ontario Street",
+ "replaces": [
+  "b504_p8"
+ ],
+ "heightM": 64.6,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.5,
+     -14.5
+    ],
+    [
+     -15.0,
+     14.5
+    ],
+    [
+     14.5,
+     14.5
+    ],
+    [
+     14.5,
+     -15.5
+    ]
+   ],
+   "min": 0,
+   "top": 64.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/686179131"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

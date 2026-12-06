@@ -1,0 +1,48 @@
+{
+ "id": "the_residences_at_hudson_and_huron",
+ "building": "b450",
+ "name": "The Residences at Hudson & Huron",
+ "address": "451 West Huron Street",
+ "replaces": [
+  "b450"
+ ],
+ "heightM": 61.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     28.0,
+     14.0
+    ],
+    [
+     28.0,
+     -15.5
+    ],
+    [
+     -28.5,
+     -14.5
+    ],
+    [
+     -27.5,
+     15.5
+    ]
+   ],
+   "min": 0,
+   "top": 61.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210308830"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

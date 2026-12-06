@@ -1,0 +1,56 @@
+{
+ "id": "330_south_wells_apartments",
+ "building": "b506_p5",
+ "name": "330 South Wells Apartments",
+ "address": "330 South Wells Street",
+ "replaces": [
+  "b506_p5"
+ ],
+ "heightM": 62.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     15.0,
+     12.5
+    ],
+    [
+     15.0,
+     -13.0
+    ],
+    [
+     -9.0,
+     -12.5
+    ],
+    [
+     -9.0,
+     -2.5
+    ],
+    [
+     -14.5,
+     -2.5
+    ],
+    [
+     -14.5,
+     13.0
+    ]
+   ],
+   "min": 0,
+   "top": 62.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/74268908"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

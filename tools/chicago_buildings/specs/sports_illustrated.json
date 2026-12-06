@@ -1,0 +1,47 @@
+{
+ "id": "sports_illustrated",
+ "building": "b463",
+ "name": "Sports Illustrated",
+ "address": "203 North Wabash Avenue",
+ "replaces": [
+  "b463"
+ ],
+ "heightM": 95.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     -21.0
+    ],
+    [
+     -7.0,
+     21.5
+    ],
+    [
+     7.5,
+     21.5
+    ],
+    [
+     7.0,
+     -21.0
+    ]
+   ],
+   "min": 0,
+   "top": 95.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147397545"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

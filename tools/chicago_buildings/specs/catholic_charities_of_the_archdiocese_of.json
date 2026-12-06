@@ -1,0 +1,50 @@
+{
+ "id": "catholic_charities_of_the_archdiocese_of",
+ "building": "b552_p2",
+ "name": "Catholic Charities of the Archdiocese of Chicago",
+ "address": "721 North LaSalle Drive",
+ "replaces": [
+  "b552_p2"
+ ],
+ "heightM": 30.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.0,
+     -32.0
+    ],
+    [
+     -27.0,
+     33.5
+    ],
+    [
+     28.5,
+     32.5
+    ],
+    [
+     27.0,
+     -33.5
+    ]
+   ],
+   "min": 0,
+   "top": 30.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210680509",
+  "Wikidata Q5053103",
+  "Wikipedia: Catholic Charities of the Archdiocese of Chicago"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

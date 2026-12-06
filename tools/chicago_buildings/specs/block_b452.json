@@ -1,0 +1,54 @@
+{
+ "id": "block_b452",
+ "building": "b452",
+ "name": "320 North Michigan Avenue",
+ "address": "320 North Michigan Avenue",
+ "replaces": [
+  "b452"
+ ],
+ "heightM": 102.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.0,
+     7.5
+    ],
+    [
+     20.0,
+     7.5
+    ],
+    [
+     20.0,
+     -8.0
+    ],
+    [
+     -15.0,
+     -7.0
+    ],
+    [
+     -20.0,
+     -1.0
+    ]
+   ],
+   "min": 0,
+   "top": 102.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147399566"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,51 @@
+{
+ "id": "metropolitan_correctional_center",
+ "building": "b473",
+ "name": "Metropolitan Correctional Center",
+ "address": "71 West Van Buren Street",
+ "replaces": [
+  "b473"
+ ],
+ "heightM": 102.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9c2b0",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     24.0,
+     7.5
+    ],
+    [
+     -5.0,
+     -20.5
+    ],
+    [
+     -8.0,
+     -23.5
+    ],
+    [
+     -7.5,
+     8.0
+    ]
+   ],
+   "min": 0,
+   "top": 102.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/73729265",
+  "Wikidata Q6825064",
+  "Wikipedia: Metropolitan Correctional Center, Chicago",
+  "Photo: https://commons.wikimedia.org/wiki/File:Metropolitan_Correctional_Center%2C_Chicago.JPG"
+ ],
+ "review": "Facade colours chosen from the reference photo and the written record; massing from map data."
+}

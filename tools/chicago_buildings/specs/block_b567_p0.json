@@ -1,0 +1,80 @@
+{
+ "id": "block_b567_p0",
+ "building": "b567_p0",
+ "name": "500 South Clinton Street",
+ "address": "500 South Clinton Street",
+ "replaces": [
+  "b567_p0"
+ ],
+ "heightM": 38.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -49.0,
+     -13.0
+    ],
+    [
+     -48.0,
+     15.0
+    ],
+    [
+     49.0,
+     13.0
+    ],
+    [
+     48.0,
+     -14.5
+    ],
+    [
+     33.5,
+     -14.5
+    ],
+    [
+     33.5,
+     -8.5
+    ],
+    [
+     4.0,
+     -8.0
+    ],
+    [
+     3.5,
+     -14.0
+    ],
+    [
+     -18.5,
+     -13.5
+    ],
+    [
+     -18.5,
+     -2.5
+    ],
+    [
+     -33.0,
+     -2.0
+    ],
+    [
+     -33.5,
+     -13.0
+    ]
+   ],
+   "min": 0,
+   "top": 38.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/155078588"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

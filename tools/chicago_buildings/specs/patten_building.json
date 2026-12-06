@@ -1,0 +1,48 @@
+{
+ "id": "patten_building",
+ "building": "gap_9",
+ "name": "Patten Building",
+ "address": "161 West Harrison Street",
+ "replaces": [
+  "gap_9"
+ ],
+ "heightM": 45.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.5,
+     -24.5
+    ],
+    [
+     -15.0,
+     25.0
+    ],
+    [
+     16.0,
+     25.0
+    ],
+    [
+     15.5,
+     -25.0
+    ]
+   ],
+   "min": 0,
+   "top": 45.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148788183"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

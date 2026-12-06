@@ -1,0 +1,50 @@
+{
+ "id": "block_b523_p5",
+ "building": "b523_p5",
+ "name": "5 North Wabash Avenue",
+ "address": "5 North Wabash Avenue",
+ "replaces": [
+  "b523_p5"
+ ],
+ "heightM": 64.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.0,
+     -8.0
+    ],
+    [
+     -24.5,
+     8.5
+    ],
+    [
+     25.0,
+     7.0
+    ],
+    [
+     25.0,
+     -8.5
+    ]
+   ],
+   "min": 0,
+   "top": 64.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147476135"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

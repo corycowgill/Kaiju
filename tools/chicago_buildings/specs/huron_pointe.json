@@ -1,0 +1,48 @@
+{
+ "id": "huron_pointe",
+ "building": "b545_p2",
+ "name": "Huron Pointe",
+ "address": "421-433 West Huron Street",
+ "replaces": [
+  "b545_p2"
+ ],
+ "heightM": 53.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.0,
+     15.5
+    ],
+    [
+     26.0,
+     14.0
+    ],
+    [
+     25.5,
+     -15.5
+    ],
+    [
+     -25.5,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 53.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210680433"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

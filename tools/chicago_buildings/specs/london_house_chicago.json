@@ -1,0 +1,50 @@
+{
+ "id": "london_house_chicago",
+ "building": "b469",
+ "name": "London House Chicago",
+ "address": "85 East Wacker Drive",
+ "replaces": [
+  "b469"
+ ],
+ "heightM": 97.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc6b2",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     -15.5
+    ],
+    [
+     -18.5,
+     -1.0
+    ],
+    [
+     7.0,
+     16.0
+    ],
+    [
+     18.5,
+     1.0
+    ]
+   ],
+   "min": 0,
+   "top": 97.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/330535225",
+  "Wikidata Q7748047",
+  "Wikipedia: London House (Chicago)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}
