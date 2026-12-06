@@ -34,15 +34,17 @@ test('catalogue has 55 unique illustrated trophies with mode, tier and valid tar
 
 test('unlocks are saved before the callback, delivered once and never replayed on reload', (t) => {
   const f = fixture(t); f.begin();
+  for (let i = 0; i < 9; i++) f.tracker.havoc('building');
+  assert.ok(!f.has('first-impact'));
   f.tracker.havoc('building');
   assert.ok(JSON.parse(f.saved()).unlocked['first-impact']);
   f.tracker.havoc('building');
   assert.deepEqual(f.earned, ['first-impact']);
   const reload = fixture(t, f.saved());
-  assert.ok(reload.has('first-impact')); assert.equal(reload.progress('demolition-career'), 1);
+  assert.ok(reload.has('first-impact')); assert.equal(reload.progress('demolition-career'), 10);
   assert.equal(reload.earned.length, 0);
   f.tracker.flush();
-  assert.equal(JSON.parse(f.saved()).stats['h.buildings'], 2);
+  assert.equal(JSON.parse(f.saved()).stats['h.buildings'], 11);
 });
 
 test('run targets cannot be accumulated over multiple runs; career totals can', (t) => {
@@ -91,7 +93,7 @@ test('wrestling bus awards player actions only and distinguishes forced pins and
   emit('pin:fall', { who: 'player', forced: true }); emit('pin:kickout', { who: 'player', count: 2, near: false });
   emit('building:impact', { who: 'player', by: 'rival', type: 'whip', count: 3 });
   for (const id of ['finishing-touch', 'lights-out', 'one-two-three', 'not-today', 'urban-renewal']) assert.ok(!f.has(id));
-  emit('pin:fall', { who: 'player', forced: false }); emit('ko', { who: 'rival', by: 'player' });
+  for (let i = 0; i < 3; i++) { emit('pin:fall', { who: 'player', forced: false }); emit('ko', { who: 'rival', by: 'player' }); }
   emit('pin:kickout', { who: 'player', near: true });
   emit('building:impact', { who: 'rival', by: 'player', type: 'whip', count: 3 });
   for (const id of ['lights-out', 'one-two-three', 'not-today', 'urban-renewal']) assert.ok(f.has(id));
@@ -120,19 +122,19 @@ test('corrupt saves and unavailable storage never break gameplay or repeat unloc
   }
   const earned = [], broken = createAchievementTracker({ storage: { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('quota'); } }, onUnlock: (a) => earned.push(a.id) });
   t.after(() => broken.endRun());
-  broken.beginRun({ mode: 'havoc' }); broken.havoc('building'); broken.havoc('building'); broken.flush();
+  broken.beginRun({ mode: 'havoc' }); for (let i = 0; i < 11; i++) broken.havoc('building'); broken.flush();
   assert.equal(broken.persistent, false); assert.deepEqual(earned, ['first-impact']);
 });
 
 test('all 48 trophies are reachable through gameplay events, including the final platinum', (t) => {
   const f = fixture(t); f.begin();
   for (let i = 0; i < 500; i++) f.tracker.havoc('building');
-  for (let i = 0; i < 50; i++) f.tracker.havoc('cars');
-  for (const [kind, n] of [['tank', 25], ['heli', 25], ['mech', 10], ['boss', 5], ['soldier', 185]]) for (let i = 0; i < n; i++) f.tracker.havoc('kill', kind);
+  for (let i = 0; i < 150; i++) f.tracker.havoc('cars');
+  for (const [kind, n] of [['tank', 40], ['heli', 25], ['mech', 10], ['boss', 5], ['soldier', 170]]) for (let i = 0; i < n; i++) f.tracker.havoc('kill', kind);
   for (const [event, value] of [['combo', 40], ['multikill', 6], ['score', 100000], ['wave', 12]]) f.tracker.havoc(event, value);
   for (let i = 0; i < 10; i++) f.tracker.havoc('objectives');
-  for (let i = 0; i < 25; i++) f.tracker.havoc('pickups');
-  for (const power of ['beam', 'roar', 'charge', 'stomp', 'ult']) f.tracker.havoc('power', power);
+  for (let i = 0; i < 40; i++) f.tracker.havoc('pickups');
+  for (const power of ['beam', 'roar', 'charge', 'stomp', 'ult', 'ult', 'ult']) f.tracker.havoc('power', power);
   for (let i = 0; i < 2400; i++) f.tracker.advance(.25, 100000);
   for (const monster of TROPHY_ROSTER) f.begin('havoc', monster);
   for (let match = 0; match < 10; match++) {
@@ -179,6 +181,7 @@ test('America First requires Trump Tower destruction in an active Havoc run, sav
   f.tracker.havoc('building', { landmarkId: 'trump_tower' });
   assert.ok(f.has('america-first'));
   assert.ok(JSON.parse(f.saved()).unlocked['america-first']);
+  for (let i = 0; i < 5; i++) f.tracker.havoc('building'); // 10 buildings: First Impact
   assert.equal(f.progress('kaiju-immortal'), 1); // Only First Impact is an original requirement.
   assert.ok(!f.has('kaiju-immortal'));
   f.tracker.havoc('building', { landmarkId: 'trump_tower' });

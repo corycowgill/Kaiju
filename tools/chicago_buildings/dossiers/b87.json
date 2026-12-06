@@ -1,0 +1,210 @@
+{
+ "building": "b87",
+ "name": "Franklin Center South Tower",
+ "osmRef": "way/144351493",
+ "layout": {
+  "xz": [
+   -232.3,
+   -82.9
+  ],
+  "heightM": 164.0,
+  "levels": 35,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -28.5,
+    -29.0
+   ],
+   [
+    -29.0,
+    30.0
+   ],
+   [
+    30.5,
+    29.0
+   ],
+   [
+    29.5,
+    -30.0
+   ]
+  ],
+  "areaM2": 3466
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Franklin Center South Tower",
+  "addr:housenumber": "125",
+  "addr:street": "South Franklin Street",
+  "building": "office",
+  "height": "163.9",
+  "building:levels": "35",
+  "wikipedia": "en:AT&T Corporate Center",
+  "chicago:building_id": "357973"
+ },
+ "parts": [
+  {
+   "osm": "way/686191941",
+   "poly": [
+    [
+     12.76,
+     -29.75
+    ],
+    [
+     -28.54,
+     -28.89
+    ],
+    [
+     -29.87,
+     -28.9
+    ],
+    [
+     -29.71,
+     -20.53
+    ],
+    [
+     -29.5,
+     -2.53
+    ],
+    [
+     -29.45,
+     1.01
+    ],
+    [
+     -29.4,
+     4.6
+    ],
+    [
+     -29.03,
+     30.2
+    ],
+    [
+     -21.91,
+     30.13
+    ],
+    [
+     -17.24,
+     30.09
+    ],
+    [
+     -9.97,
+     30.02
+    ],
+    [
+     -9.92,
+     29.19
+    ],
+    [
+     -5.66,
+     29.18
+    ],
+    [
+     -5.56,
+     29.99
+    ],
+    [
+     -3.2,
+     29.97
+    ],
+    [
+     4.2,
+     29.9
+    ],
+    [
+     10.73,
+     29.84
+    ],
+    [
+     13.78,
+     29.81
+    ],
+    [
+     13.74,
+     28.95
+    ],
+    [
+     13.02,
+     -14.08
+    ]
+   ],
+   "top": 163.9,
+   "min": 0.0,
+   "areaM2": 2530
+  },
+  {
+   "osm": "way/686191943",
+   "poly": [
+    [
+     13.74,
+     28.95
+    ],
+    [
+     13.02,
+     -14.08
+    ],
+    [
+     12.76,
+     -29.75
+    ],
+    [
+     29.48,
+     -29.94
+    ],
+    [
+     29.74,
+     -14.43
+    ],
+    [
+     30.46,
+     28.87
+    ],
+    [
+     26.81,
+     28.93
+    ],
+    [
+     21.96,
+     29.01
+    ]
+   ],
+   "top": 61.2,
+   "min": 0.0,
+   "areaM2": 983
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 163.9,
+ "wikipedia": {
+  "title": "Franklin Center (Chicago)",
+  "infoboxImage": "20120929 Franklin Center.JPG",
+  "infobox": {
+   "architect": "Adrian D. Smith, Skidmore, Owings & Merrill",
+   "architectural_style": "Postmodern",
+   "floor_count": "62",
+   "completion_date": "1989"
+  },
+  "lead": "The Franklin Center is a 60-story supertall skyscraper in the Loop, the downtown neighborhood of Chicago. Completed in 1989 as the AT&T Corporate Center to consolidate the central region headquarters of the American Telephone & Telegraph Company (AT&T), it stands at a height of and contains of floor space. It is located two blocks east of the Chicago River and northeast of the Willis Tower with a main address of 227 West Monroe Street and an alternate address of 100 South Franklin Street.\n\nThe building is the tallest constructed in Chicago in the last quarter of the 20th century. It is the 6th tallest building in Chicago and the 23rd tallest in the United States. It contains office and retail space and a 350-space garage.\n\nTishman Speyer acquired the property in 2004 and renamed the adjacent USG Building as Franklin Center in 2007 after USG relocated its offices. The name was later applied to the entire complex.",
+  "sections": {
+   "Architecture": "Designed by Adrian D. Smith of Skidmore, Owings & Merrill, the Franklin Center is one of the most famous and recognized buildings in Chicago. The building's form features setbacks at the 15th, 30th and 45th floors. Designed in the postmodern architectural style, it is a granite-clad steel-framed building resting on pile foundations. The structure is characterized by strong vertical lines, spiked roof pinnacles, granite cladding and setbacks. The granite is a deep red color at the base, but changes shade to rose-beige at the top. Above the 5th floor, the lighter rose-beige granite is protected by silk-screened aluminum panels. The building relies on Gothic detailing to showcase verticality. The building's verticality evokes images of 1920s buildings, and the sturdiness of the structure is reminiscent of the Chicago Board of Trade Building. In addition to its design, the building relies on its location at the farthest corner from the Willis Tower to set it apart.",
+   "Exterior lighting": "As with other downtown buildings, the tower's setbacks and spires are accented by colored lights at night. The building's managers were praised for dimming their lights during bird migrations, reducing bird mortality 80%.",
+   "USG Building": "The USG Corporation developed the 35-story structure originally known as the USG Building as its corporate headquarters building immediately adjacent to and connected to the AT&T Corporate Center in 1992. Located at 125 South Franklin Street, the same developers, architects and design teams were chosen, and the two buildings were built jointly as a block-long complex on an site. They share a 16-story atrium which houses a grand arcade and serves as a common base to the two separate towers. When USG Corporation moved to a new facility in 2007, the building was renamed Franklin Center."
+  }
+ },
+ "city": {
+  "address": "227-227 W MONROE ST",
+  "name": "USG BUILDING",
+  "stories": 35.0,
+  "yearBuilt": 1992.0
+ },
+ "photos": [
+  {
+   "file": "20120929 Franklin Center.JPG",
+   "cache": "photos/b87_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20120929_Franklin_Center.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 164.0,
+  "osm": 163.9,
+  "parts": 163.9
+ }
+}

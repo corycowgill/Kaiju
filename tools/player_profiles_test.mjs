@@ -11,7 +11,7 @@ function fixture(seed = {}) {
     setItem(key, value) { if (fail) throw Error('Quota exceeded'); values.set(key, value); }, removeItem: (key) => values.delete(key) };
   return { values, storage, fail: () => { fail = true; }, manager: () => createPlayerProfiles({ storage, now: () => 1795564800000, makeId: () => `player-${++id + 1}` }) };
 }
-function trophy(storage) { const t = createAchievementTracker({ storage }); t.beginRun({ mode: 'havoc', monster: 'godzilla', level: 'chicago' }); t.havoc('building'); t.endRun(); return t; }
+function trophy(storage) { const t = createAchievementTracker({ storage }); t.beginRun({ mode: 'havoc', monster: 'godzilla', level: 'chicago' }); for (let i = 0; i < 10; i++) t.havoc('building'); t.endRun(); return t; }
 
 test('migration snapshots every existing player save once, retaining original keys', () => {
   const old = Object.fromEntries(PROFILE_SAVE_KEYS.map((key) => [key, `old-${key}`]));
