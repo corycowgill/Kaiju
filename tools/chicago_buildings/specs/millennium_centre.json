@@ -1,0 +1,80 @@
+{
+ "id": "millennium_centre",
+ "building": "b56",
+ "name": "Millennium Centre",
+ "address": "33 West Ontario Street",
+ "replaces": [
+  "b56"
+ ],
+ "heightM": 208.8,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#c9a58c",
+  "glass": "#4a5560",
+  "spandrel": "#b08f78",
+  "mullion": 0.3,
+  "spandrelH": 0.3,
+  "floorM": 3.2,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     25.12,
+     -30.34
+    ],
+    [
+     25.44,
+     -7.92
+    ],
+    [
+     -25.32,
+     -7.16
+    ],
+    [
+     -25.63,
+     -29.18
+    ]
+   ],
+   "min": 0.0,
+   "top": 208.8
+  },
+  {
+   "poly": [
+    [
+     26.02,
+     29.86
+    ],
+    [
+     11.72,
+     30.07
+    ],
+    [
+     -24.75,
+     30.63
+    ],
+    [
+     -25.32,
+     -7.16
+    ],
+    [
+     25.44,
+     -7.92
+    ]
+   ],
+   "min": 0.0,
+   "top": 50.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/158621274",
+  "Wikidata Q2342206",
+  "Wikipedia: Millennium Centre (Chicago)",
+  "Photo: https://commons.wikimedia.org/wiki/File:Millennium_Centre_Tower%2C_Chicago.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:20070509_Rock_26_Roll_McDonalds_from_7th_fl_of_Sports_Authority.jpg"
+ ],
+ "review": "Photo: salmon precast piers, rounded bays, crown lantern."
+}

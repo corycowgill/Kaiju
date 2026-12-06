@@ -1,0 +1,89 @@
+{
+ "building": "b106",
+ "name": "North Pier Tower",
+ "osmRef": "way/173328352",
+ "layout": {
+  "xz": [
+   99.1,
+   -328.1
+  ],
+  "heightM": 177.0,
+  "levels": 62,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -30.0,
+    19.5
+   ],
+   [
+    30.5,
+    18.0
+   ],
+   [
+    30.0,
+    -19.0
+   ],
+   [
+    -30.5,
+    -17.5
+   ]
+  ],
+  "areaM2": 2239
+ },
+ "podiums": [],
+ "osm": {
+  "name": "North Pier Tower",
+  "addr:housenumber": "474",
+  "addr:street": "North Lake Shore Drive",
+  "building": "apartments",
+  "height": "177.09",
+  "building:levels": "62",
+  "wikidata": "Q2166184",
+  "wikipedia": "en:North Pier Apartments",
+  "chicago:building_id": "815085"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2166184",
+  "label": "North Pier Apartments",
+  "description": "residential skyscraper in Chicago, Illinois",
+  "floors": [
+   61
+  ],
+  "year": "1990",
+  "images": [
+   "North Pier Apartments, Chicago.jpg"
+  ],
+  "commonsCategory": "474 North Lake Shore Drive",
+  "enwiki": "474 North Lake Shore Drive"
+ },
+ "wikipedia": {
+  "title": "474 North Lake Shore Drive",
+  "infoboxImage": "North Pier Apartments, Chicago.jpg",
+  "infobox": {
+   "architect": "Dubin, Dubin, Black & Moutoussamy",
+   "floor_count": "61",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 61",
+   "completion_date": "1990"
+  },
+  "lead": "474 North Lake Shore Drive is a 581&nbsp;ft (177m) tall residential skyscraper in Chicago, Illinois.\n\nIt was completed in 1990 as North Pier Apartments and has 61 floors. Dubin, Dubin, Black & Moutoussamy designed the building, which is the 43rd tallest and the tallest precast concrete panel clad building when completed, in Chicago. The buildings façade has dark gray, maroon, and pink panels in an abstract pattern. It was named after North Pier, a long building to the west along Ogden Slip. It has been described by the architects to be masculine counterpart to the curvaceous Lake Point Tower nearby. It was renamed 474 North Lake Shore Drive in 2005, when the building was converted to condominiums."
+ },
+ "city": {
+  "address": "474-474 N LAKE SHORE DR",
+  "name": "NORTH PIER TOWER",
+  "stories": 62.0,
+  "yearBuilt": 1989.0
+ },
+ "photos": [
+  {
+   "file": "North Pier Apartments, Chicago.jpg",
+   "cache": "photos/b106_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:North_Pier_Apartments%2C_Chicago.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 177.0,
+  "osm": 177.09
+ }
+}

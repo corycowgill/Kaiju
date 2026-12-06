@@ -1,0 +1,47 @@
+{
+ "building": "b98",
+ "name": "Arrive Michigan Avenue",
+ "osmRef": "way/313781973",
+ "layout": {
+  "xz": [
+   -63.5,
+   245.3
+  ],
+  "heightM": 178.5,
+  "levels": 47,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -25.5,
+    -23.0
+   ],
+   [
+    -25.5,
+    23.5
+   ],
+   [
+    25.0,
+    23.0
+   ],
+   [
+    25.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 2348
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Arrive Michigan Avenue",
+  "addr:housenumber": "1326",
+  "addr:street": "South Michigan Avenue",
+  "building": "apartments",
+  "building:levels": "47",
+  "website": "https://www.theparagonchicago.com/"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 178.5
+ }
+}

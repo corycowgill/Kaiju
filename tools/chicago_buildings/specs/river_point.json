@@ -1,0 +1,80 @@
+{
+ "id": "river_point",
+ "building": "b73",
+ "name": "River Point",
+ "address": "444 West Lake Street",
+ "replaces": [
+  "b73"
+ ],
+ "heightM": 222.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8fb5",
+  "wall": "#cfdbe4",
+  "spandrel": "#77a2c4",
+  "floorM": 4.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -29.5
+    ],
+    [
+     -21.5,
+     -31.5
+    ],
+    [
+     -21.5,
+     -9.0
+    ],
+    [
+     -15.0,
+     19.5
+    ],
+    [
+     -6.5,
+     37.5
+    ],
+    [
+     1.5,
+     32.0
+    ],
+    [
+     11.0,
+     30.0
+    ],
+    [
+     20.5,
+     32.0
+    ],
+    [
+     19.5,
+     1.5
+    ],
+    [
+     5.5,
+     -37.5
+    ],
+    [
+     -1.5,
+     -32.0
+    ]
+   ],
+   "min": 0,
+   "top": 222.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/330309437",
+  "Wikidata Q4616395",
+  "Wikipedia: River Point",
+  "Photo: https://commons.wikimedia.org/wiki/File:Chicago_September_2016-13.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:200NRiverside_Chicago_Construction_9_20_15.JPG"
+ ],
+ "review": "Photo: pale blue glass, parabolic arch crown and base (not modelled: single prism)."
+}

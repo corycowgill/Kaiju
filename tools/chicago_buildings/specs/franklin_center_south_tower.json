@@ -1,0 +1,154 @@
+{
+ "id": "franklin_center_south_tower",
+ "building": "b87",
+ "name": "Franklin Center South Tower",
+ "address": "125 South Franklin Street",
+ "replaces": [
+  "b87"
+ ],
+ "heightM": 163.9,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#a98a7c",
+  "glass": "#3d4853",
+  "spandrel": "#8c7266",
+  "mullion": 0.35,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     12.76,
+     -29.75
+    ],
+    [
+     -28.54,
+     -28.89
+    ],
+    [
+     -29.87,
+     -28.9
+    ],
+    [
+     -29.71,
+     -20.53
+    ],
+    [
+     -29.5,
+     -2.53
+    ],
+    [
+     -29.45,
+     1.01
+    ],
+    [
+     -29.4,
+     4.6
+    ],
+    [
+     -29.03,
+     30.2
+    ],
+    [
+     -21.91,
+     30.13
+    ],
+    [
+     -17.24,
+     30.09
+    ],
+    [
+     -9.97,
+     30.02
+    ],
+    [
+     -9.92,
+     29.19
+    ],
+    [
+     -5.66,
+     29.18
+    ],
+    [
+     -5.56,
+     29.99
+    ],
+    [
+     -3.2,
+     29.97
+    ],
+    [
+     4.2,
+     29.9
+    ],
+    [
+     10.73,
+     29.84
+    ],
+    [
+     13.78,
+     29.81
+    ],
+    [
+     13.74,
+     28.95
+    ],
+    [
+     13.02,
+     -14.08
+    ]
+   ],
+   "min": 0.0,
+   "top": 163.9
+  },
+  {
+   "poly": [
+    [
+     13.74,
+     28.95
+    ],
+    [
+     13.02,
+     -14.08
+    ],
+    [
+     12.76,
+     -29.75
+    ],
+    [
+     29.48,
+     -29.94
+    ],
+    [
+     29.74,
+     -14.43
+    ],
+    [
+     30.46,
+     28.87
+    ],
+    [
+     26.81,
+     28.93
+    ],
+    [
+     21.96,
+     29.01
+    ]
+   ],
+   "min": 0.0,
+   "top": 61.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/144351493",
+  "Wikipedia: Franklin Center (Chicago)",
+  "Photo: https://commons.wikimedia.org/wiki/File:20120929_Franklin_Center.JPG"
+ ],
+ "review": "Photo: red-brown granite piers, setback crown with spikes."
+}

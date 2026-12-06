@@ -1,0 +1,59 @@
+{
+ "id": "155_north_wacker",
+ "building": "b61",
+ "name": "155 North Wacker",
+ "address": "155 North Wacker Drive",
+ "replaces": [
+  "b61"
+ ],
+ "heightM": 194.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#27405c",
+  "wall": "#8fa0ae",
+  "spandrel": "#2e4a68",
+  "floorM": 4.0,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -31.5,
+     -27.0
+    ],
+    [
+     -32.0,
+     -14.5
+    ],
+    [
+     -33.5,
+     -14.5
+    ],
+    [
+     -33.5,
+     27.0
+    ],
+    [
+     33.5,
+     27.0
+    ],
+    [
+     32.5,
+     -27.0
+    ]
+   ],
+   "min": 0,
+   "top": 194.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/136662656",
+  "Wikidata Q4550543",
+  "Wikipedia: 155 North Wacker",
+  "Photo: https://commons.wikimedia.org/wiki/File:155NWacker.jpg"
+ ],
+ "review": "Photo: dark blue glass."
+}

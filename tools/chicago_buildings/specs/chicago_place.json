@@ -1,0 +1,118 @@
+{
+ "id": "chicago_place",
+ "building": "b54",
+ "name": "Chicago Place",
+ "address": "700 North Michigan Avenue",
+ "replaces": [
+  "b54"
+ ],
+ "heightM": 185.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#c9b8a8",
+  "glass": "#46525c",
+  "spandrel": "#a99a8c",
+  "mullion": 0.3,
+  "spandrelH": 0.3,
+  "floorM": 3.8,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -24.22,
+     29.7
+    ],
+    [
+     -6.1,
+     29.48
+    ],
+    [
+     -6.83,
+     -26.6
+    ],
+    [
+     -25.06,
+     -26.15
+    ]
+   ],
+   "min": 0.0,
+   "top": 185.0
+  },
+  {
+   "poly": [
+    [
+     32.94,
+     -30.84
+    ],
+    [
+     30.0,
+     -33.2
+    ],
+    [
+     -35.12,
+     -31.73
+    ],
+    [
+     -34.17,
+     33.45
+    ],
+    [
+     -17.84,
+     33.23
+    ],
+    [
+     -12.38,
+     33.12
+    ],
+    [
+     27.78,
+     32.67
+    ],
+    [
+     30.27,
+     32.52
+    ],
+    [
+     32.8,
+     31.21
+    ],
+    [
+     34.06,
+     29.31
+    ],
+    [
+     34.67,
+     26.72
+    ],
+    [
+     33.9,
+     5.99
+    ],
+    [
+     34.79,
+     1.69
+    ],
+    [
+     34.76,
+     -1.88
+    ],
+    [
+     33.51,
+     -6.98
+    ]
+   ],
+   "min": 0.0,
+   "top": 32.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/159142371",
+  "Wikidata Q2963328",
+  "Wikipedia: Chicago Place"
+ ],
+ "review": "No Commons photo; facade from the tags and the written record, low confidence: recheck when a photo is found. Olympia Centre / Chicago Place: pink granite."
+}

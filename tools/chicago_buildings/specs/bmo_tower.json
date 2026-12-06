@@ -1,0 +1,66 @@
+{
+ "id": "bmo_tower",
+ "building": "b64",
+ "name": "BMO Tower",
+ "address": "320 South Canal Street",
+ "replaces": [
+  "b64"
+ ],
+ "heightM": 194.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4d7697",
+  "wall": "#bcc8d1",
+  "spandrel": "#5c86a8",
+  "floorM": 4.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.0,
+     -43.0
+    ],
+    [
+     -11.5,
+     -37.5
+    ],
+    [
+     -21.0,
+     -37.5
+    ],
+    [
+     -19.0,
+     43.0
+    ],
+    [
+     21.0,
+     42.5
+    ],
+    [
+     19.5,
+     -37.5
+    ],
+    [
+     11.0,
+     -38.0
+    ],
+    [
+     10.5,
+     -43.5
+    ]
+   ],
+   "min": 0,
+   "top": 194.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/846471647",
+  "Wikidata Q107646016",
+  "Wikipedia: BMO Tower (Chicago)"
+ ],
+ "review": "No Commons photo; facade from the tags and the written record, low confidence: recheck when a photo is found. 2022 glass office tower (no OSM parts: single prism)."
+}

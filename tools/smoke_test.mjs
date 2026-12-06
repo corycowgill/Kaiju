@@ -408,7 +408,7 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     }
   };
   world.bounds = res.bounds || { minX: -330, maxX: 330, minZ: -330, maxZ: 330 };
-  const { createAchievementTracker } = await imp('achievements.js');
+  const { createAchievementTracker, ACHIEVEMENTS } = await imp('achievements.js');
   const achievements = createAchievementTracker({ storage: globalThis.localStorage });
   const ctx = {
     local: null,
@@ -737,7 +737,8 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     if (rivalRoot.parent || kaijuGLB.mecha.root.parent) fail('wrestling: dispose() left the rival in the scene');
     if (rivalBody !== null || control.external) fail('wrestling: dispose() left the rival registered / the player under external control');
     if (kaijuGLB.godzilla.root.rotation.order !== 'XYZ' || kaijuGLB.godzilla.root.rotation.x !== 0) fail('wrestling: dispose() left the player root tilted / with a changed rotation order');
-    if (achievements.unlockedAt('main-event-debut') === null || achievements.unlockedAt('and-new') === null) fail('wrestling: real match start / victory did not award trophies');
+    // (Main Event Debut needs three matches: one real match start shows as progress)
+    if (!achievements.progress(ACHIEVEMENTS.find((t) => t.id === 'main-event-debut')) || achievements.unlockedAt('and-new') === null) fail('wrestling: real match start / victory did not count toward trophies');
     achievements.endRun();
   }
   // Tour finale: the real director must require three falls, retain its

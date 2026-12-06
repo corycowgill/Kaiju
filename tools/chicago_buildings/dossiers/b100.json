@@ -1,0 +1,124 @@
+{
+ "building": "b100",
+ "name": "The Streeter",
+ "osmRef": "way/178938275",
+ "layout": {
+  "xz": [
+   28.8,
+   -359
+  ],
+  "heightM": 156.5,
+  "levels": 41,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -30.0,
+    -26.5
+   ],
+   [
+    -28.5,
+    33.0
+   ],
+   [
+    11.0,
+    32.5
+   ],
+   [
+    10.0,
+    -3.0
+   ],
+   [
+    27.5,
+    -3.0
+   ],
+   [
+    29.5,
+    -13.0
+   ],
+   [
+    26.5,
+    -33.5
+   ],
+   [
+    -3.5,
+    -32.5
+   ]
+  ],
+  "areaM2": 3057
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Streeter",
+  "addr:housenumber": "345",
+  "addr:street": "East Ohio Street",
+  "building": "apartments",
+  "chicago:building_id": "836180"
+ },
+ "parts": [
+  {
+   "osm": "way/173328370",
+   "poly": [
+    [
+     -30.05,
+     -26.65
+    ],
+    [
+     -15.15,
+     -30.01
+    ],
+    [
+     -3.63,
+     -32.56
+    ],
+    [
+     26.25,
+     -33.54
+    ],
+    [
+     29.02,
+     -22.24
+    ],
+    [
+     29.43,
+     -12.94
+    ],
+    [
+     27.26,
+     -3.18
+    ],
+    [
+     10.06,
+     -2.92
+    ],
+    [
+     -3.71,
+     -2.71
+    ],
+    [
+     -14.24,
+     -5.71
+    ],
+    [
+     -29.5,
+     -10.02
+    ]
+   ],
+   "top": 156.67,
+   "min": 0.0,
+   "areaM2": 1571
+  }
+ ],
+ "partsCoverage": 0.51,
+ "partsTopM": 156.67,
+ "city": {
+  "address": "345-345 E OHIO ST",
+  "name": "STREETER PLACE",
+  "stories": 53.0,
+  "yearBuilt": 2005.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 156.5,
+  "parts": 156.67
+ }
+}

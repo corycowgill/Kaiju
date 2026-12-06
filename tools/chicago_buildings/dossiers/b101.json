@@ -1,0 +1,92 @@
+{
+ "building": "b101",
+ "name": "One South Dearborn",
+ "osmRef": "way/124865479",
+ "layout": {
+  "xz": [
+   -132.3,
+   -125
+  ],
+  "heightM": 174.0,
+  "levels": 39,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -23.0,
+    -27.5
+   ],
+   [
+    -21.5,
+    28.5
+   ],
+   [
+    22.5,
+    27.5
+   ],
+   [
+    21.0,
+    -28.5
+   ]
+  ],
+  "areaM2": 2466
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One South Dearborn",
+  "addr:housenumber": "1",
+  "addr:street": "South Dearborn Street",
+  "building": "office",
+  "height": "174",
+  "building:levels": "39",
+  "wikidata": "Q2736389",
+  "chicago:building_id": "820540"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2736389",
+  "label": "One South Dearborn",
+  "description": "building in Chicago, Illinois, United States",
+  "floors": [
+   39
+  ],
+  "year": "2005",
+  "images": [
+   "2006-03-30 1760x2640 chicago 1 south dearborn.jpg"
+  ],
+  "commonsCategory": "One South Dearborn",
+  "enwiki": "One South Dearborn"
+ },
+ "wikipedia": {
+  "title": "One South Dearborn",
+  "infoboxImage": "2006-03-30_1760x2640_chicago_1_south_dearborn.jpg",
+  "infobox": {
+   "architect": "DeStefano Keating Partners",
+   "floor_count": "39",
+   "antenna_spire": "|roof =",
+   "completion_date": "2005"
+  },
+  "lead": "One South Dearborn is a 571&nbsp;ft (174m) tall skyscraper in Chicago, Illinois. An earlier proposal for the same site proposed a much taller 112-story building. The current anchor tenant is Sidley Austin LLP, which moved into One South Dearborn in November 2005 from Bank One Plaza."
+ },
+ "city": {
+  "address": "1-1 S DEARBORN ST",
+  "name": "One South Dearborn",
+  "stories": 39.0,
+  "yearBuilt": 2005.0
+ },
+ "photos": [
+  {
+   "file": "2006-03-30_1760x2640_chicago_1_south_dearborn.jpg",
+   "cache": "photos/b101_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2006-03-30_1760x2640_chicago_1_south_dearborn.jpg"
+  },
+  {
+   "file": "2006-03-30 1760x2640 chicago 1 south dearborn.jpg",
+   "cache": "photos/b101_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2006-03-30_1760x2640_chicago_1_south_dearborn.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 174.0,
+  "osm": 174.0
+ }
+}

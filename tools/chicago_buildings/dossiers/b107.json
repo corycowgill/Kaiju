@@ -1,0 +1,203 @@
+{
+ "building": "b107",
+ "name": "540 West Madison",
+ "osmRef": "way/149215041",
+ "layout": {
+  "xz": [
+   -348,
+   -145.1
+  ],
+  "heightM": 110.0,
+  "levels": 29,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -8.5,
+    -37.5
+   ],
+   [
+    -30.0,
+    -37.5
+   ],
+   [
+    -28.5,
+    45.5
+   ],
+   [
+    20.0,
+    45.0
+   ],
+   [
+    30.5,
+    55.0
+   ],
+   [
+    29.5,
+    -56.5
+   ],
+   [
+    -9.0,
+    -56.0
+   ]
+  ],
+  "areaM2": 5675
+ },
+ "podiums": [],
+ "osm": {
+  "name": "540 West Madison",
+  "addr:housenumber": "540",
+  "addr:street": "West Madison Street",
+  "building": "office",
+  "wikidata": "Q4856038",
+  "wikipedia": "en:Bank of America Plaza (Chicago)"
+ },
+ "parts": [
+  {
+   "osm": "way/149215074",
+   "poly": [
+    [
+     -8.87,
+     -55.94
+    ],
+    [
+     -0.79,
+     -56.01
+    ],
+    [
+     6.72,
+     -56.09
+    ],
+    [
+     6.75,
+     -53.35
+    ],
+    [
+     10.71,
+     -53.39
+    ],
+    [
+     14.67,
+     -53.44
+    ],
+    [
+     14.65,
+     -56.13
+    ],
+    [
+     29.42,
+     -56.28
+    ],
+    [
+     29.8,
+     -20.21
+    ],
+    [
+     30.4,
+     36.06
+    ],
+    [
+     30.6,
+     55.23
+    ],
+    [
+     19.99,
+     44.95
+    ],
+    [
+     -8.11,
+     17.73
+    ],
+    [
+     -8.68,
+     -37.67
+    ]
+   ],
+   "top": 104.4,
+   "min": 0.0,
+   "areaM2": 3525,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1423596470",
+   "poly": [
+    [
+     -28.61,
+     45.72
+    ],
+    [
+     -29.86,
+     -32.4
+    ],
+    [
+     -29.93,
+     -37.37
+    ],
+    [
+     -21.56,
+     -37.49
+    ],
+    [
+     -13.86,
+     -37.6
+    ],
+    [
+     -8.68,
+     -37.67
+    ],
+    [
+     -8.11,
+     17.73
+    ],
+    [
+     19.99,
+     44.95
+    ],
+    [
+     16.86,
+     44.93
+    ]
+   ],
+   "top": 21.6,
+   "min": 0.0,
+   "areaM2": 2130,
+   "roof_shape": "flat",
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 104.4,
+ "wikidata": {
+  "id": "Q4856038",
+  "label": "Bank of America Plaza",
+  "description": "office building located in the West Loop area of Chicago, Illinois, United States",
+  "floors": [
+   29
+  ],
+  "year": "2003",
+  "images": [
+   "540 West Madison Street.jpg"
+  ],
+  "enwiki": "540 West Madison"
+ },
+ "wikipedia": {
+  "title": "540 West Madison",
+  "infoboxImage": "540 West Madison Street.jpg",
+  "infobox": {
+   "architect": "DeStefano and Partners",
+   "floor_count": "29",
+   "completion_date": "2003"
+  },
+  "lead": "540 West Madison, formerly known as ABN AMRO Plaza, is an office building located in the West Loop area of Chicago, Illinois, United States. The building was built for ABN AMRO, parent company of Chicago financial institution LaSalle Bank. To the east sits Citicorp Center building and to the south, residential-complex of Presidential Towers. In the base of the building, there is a Starbucks Coffee and a restaurant bar, Slightly Toasted.\n\nThe building is anchored by West Madison Street, West Washington Street, North Jefferson Street and North Clinton streets. It was completed in 2003. The building has a total of 29 floors that span . Cost are estimated to have been near US$387 million. It took approximately three years to erect. The goal was to bring together all office workers in Chicago who comprised the staff of the five buildings the company occupied previous to the construction of the Plaza.\n\nWhen the building was acquired by Bank of America as part of the company's acquisition of LaSalle Bank from ABN AMRO in the spring of 2008, the green and yellow shield icon was removed from the building's top. In December 2012, Bank of America sold the building to a group of New York investors for $350 million. It was the largest office transaction in Chicago that year, both in price and cost per square foot."
+ },
+ "photos": [
+  {
+   "file": "540 West Madison Street.jpg",
+   "cache": "photos/b107_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:540_West_Madison_Street.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 110.0,
+  "parts": 104.4
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "building": "b89",
+ "name": "77 West Wacker",
+ "osmRef": "way/64391028",
+ "layout": {
+  "xz": [
+   -162.5,
+   -232.6
+  ],
+  "heightM": 203.5,
+  "levels": 49,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -22.0,
+    -21.0
+   ],
+   [
+    -22.0,
+    -17.5
+   ],
+   [
+    -25.5,
+    -17.5
+   ],
+   [
+    -24.5,
+    18.5
+   ],
+   [
+    -21.0,
+    18.5
+   ],
+   [
+    -21.0,
+    21.5
+   ],
+   [
+    23.0,
+    21.0
+   ],
+   [
+    22.5,
+    18.0
+   ],
+   [
+    25.5,
+    18.0
+   ],
+   [
+    25.0,
+    -18.5
+   ],
+   [
+    21.5,
+    -18.5
+   ],
+   [
+    21.5,
+    -21.5
+   ]
+  ],
+  "areaM2": 2095
+ },
+ "podiums": [],
+ "osm": {
+  "name": "77 West Wacker",
+  "alt_name": "77 West Wacker Drive",
+  "old_name": "United Building",
+  "addr:housenumber": "77",
+  "addr:street": "West Wacker Drive",
+  "building": "office",
+  "building:use": "office",
+  "height": "203.61",
+  "building:levels": "49",
+  "wikidata": "Q268559",
+  "wikipedia": "en:77 West Wacker Drive",
+  "chicago:building_id": "352489"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q268559",
+  "label": "77 West Wacker Drive",
+  "description": "office building in Chicago, Illinois, United States",
+  "heightM": [
+   204.0
+  ],
+  "floors": [
+   49
+  ],
+  "year": "1992",
+  "architect": [
+   "Ricardo Bofill"
+  ],
+  "style": [
+   "postmodern architecture"
+  ],
+  "material": [
+   "glass",
+   "granite"
+  ],
+  "images": [
+   "UnitedAirlinesBuildingChicagoIL.jpg"
+  ],
+  "commonsCategory": "77 West Wacker Drive",
+  "enwiki": "77 West Wacker Drive"
+ },
+ "wikipedia": {
+  "title": "77 West Wacker Drive",
+  "infoboxImage": "77 West Wacker Drive May 2016 (2).jpg",
+  "infobox": {
+   "architect": "Ricardo Bofill Taller de Arquitectura",
+   "floor_count": "51",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 51",
+   "completion_date": "1992"
+  },
+  "lead": "77 West Wacker Drive is an office skyscraper in the Chicago Loop in Chicago, Illinois. Completed in 1992, the 51-story building rises to and contains approximately of interior space. It was designed by Bofill Taller de Arquitectura.\n\nThe building was originally known as the RR Donnelley Building, reflecting its primary tenant, RR Donnelley. The company relocated its corporate headquarters in May 2005, and in 2007 the building was renamed the United Building after United Airlines moved its corporate headquarters there from suburban Chicago. In 2012, United relocated its headquarters to the Willis Tower.\n\nIn August 2014, Archer Daniels Midland moved its corporate headquarters to 77 West Wacker Drive from Decatur, Illinois.",
+  "sections": {
+   "Design": "and the partially constructed Waterview Tower.]]\n77 West Wacker is one of the most prominent examples of postmodern architecture in the city of Chicago.\nThe facade consists of glass surfaces framed in Portuguese white granite, with the dividers between the different floors linked by columns. The top floor is shaped like a Greek pediment. The ground floor houses a atrium in gray and white marble. To enhance its panoramic view over the city, the building's skin is predominantly glazed.\nThe interior is similarly styled. The classical Greek style is repeated inside, with Thassos marble walls and a 40&nbsp;ft (12 m) tall coffered ceiling made of white oak wood.\nA sculpture by Xavier Corberó called \"Three Lawyers and A Judge\" graces the building, as does Antoni Tàpies' artwork called \"Big Eyelids\". Bofill further contributed by creating a sculpture entitled \"Twisted Columns\" which appears to float above a reflecting pool. At night, 540 lamps light the building and its surroundings.\nSteve Baron, president of Prime Group Realty, said in 1990 that 77 West Wacker had \"very compact floors with virtually no columns.\" Therefore, tenant companies would not pay for space that they would be unable to use."
+  }
+ },
+ "city": {
+  "address": "77-77 W WACKER DR",
+  "name": "",
+  "stories": 50.0,
+  "yearBuilt": 1990.0
+ },
+ "photos": [
+  {
+   "file": "77 West Wacker Drive May 2016 (2).jpg",
+   "cache": "photos/b89_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:77_West_Wacker_Drive_May_2016_%282%29.jpg"
+  },
+  {
+   "file": "UnitedAirlinesBuildingChicagoIL.jpg",
+   "cache": "photos/b89_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:UnitedAirlinesBuildingChicagoIL.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 203.5,
+  "osm": 203.61,
+  "wikidata": 204.0
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "id": "400_lake_shore_north_tower",
+ "building": "b85",
+ "name": "400 Lake Shore - North Tower",
+ "address": "462 East North Water Street",
+ "replaces": [
+  "b85"
+ ],
+ "heightM": 267.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f79a8",
+  "wall": "#c6d3dd",
+  "spandrel": "#5590ba",
+  "floorM": 3.3,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -29.5,
+     0.5
+    ],
+    [
+     -23.5,
+     19.0
+    ],
+    [
+     -6.0,
+     19.0
+    ],
+    [
+     30.0,
+     0.0
+    ],
+    [
+     25.5,
+     -14.5
+    ],
+    [
+     -9.0,
+     -11.0
+    ]
+   ],
+   "min": 0,
+   "top": 267.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1361811949",
+  "Wikidata Q56280353",
+  "Wikipedia: 400 Lake Shore",
+  "Photo: https://commons.wikimedia.org/wiki/File:400_Lake_Shore_-_Chicago%2C_IL_-_June_2026.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:400_Lake_Shore_Drive_under_construction_10-26-25.jpg"
+ ],
+ "review": "Photo (under construction): blue glass, stepped terraces (single prism)."
+}

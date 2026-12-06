@@ -1,0 +1,402 @@
+{
+ "building": "b109",
+ "name": "190 South Lasalle",
+ "osmRef": "way/64393495",
+ "layout": {
+  "xz": [
+   -198.5,
+   -83
+  ],
+  "heightM": 175.0,
+  "levels": 46,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -15.5,
+    28.0
+   ],
+   [
+    21.5,
+    27.5
+   ],
+   [
+    20.0,
+    -28.5
+   ],
+   [
+    -16.5,
+    -28.0
+   ],
+   [
+    -16.5,
+    -10.5
+   ],
+   [
+    -21.0,
+    -10.5
+   ],
+   [
+    -20.5,
+    22.5
+   ],
+   [
+    -15.5,
+    22.5
+   ]
+  ],
+  "areaM2": 2221
+ },
+ "podiums": [],
+ "osm": {
+  "name": "190 South Lasalle",
+  "alt_name": "U.S. Bank Building",
+  "addr:housenumber": "190",
+  "addr:street": "South LaSalle Street",
+  "building": "office",
+  "building:use": "office",
+  "wikidata": "Q1886439",
+  "wikipedia": "en:U.S. Bank Building (Chicago)",
+  "chicago:building_id": "358320"
+ },
+ "parts": [
+  {
+   "osm": "way/1179624203",
+   "poly": [
+    [
+     -5.61,
+     -28.1
+    ],
+    [
+     -5.61,
+     -22.55
+    ],
+    [
+     -16.56,
+     -22.25
+    ],
+    [
+     -16.4,
+     -14.48
+    ],
+    [
+     -16.31,
+     -10.33
+    ],
+    [
+     -16.21,
+     -5.09
+    ],
+    [
+     -15.98,
+     6.34
+    ],
+    [
+     -15.81,
+     14.67
+    ],
+    [
+     -15.65,
+     22.33
+    ],
+    [
+     -5.03,
+     21.94
+    ],
+    [
+     -4.74,
+     28.0
+    ],
+    [
+     3.29,
+     27.83
+    ],
+    [
+     10.74,
+     27.67
+    ],
+    [
+     10.83,
+     22.04
+    ],
+    [
+     21.42,
+     21.84
+    ],
+    [
+     21.22,
+     13.77
+    ],
+    [
+     21.02,
+     5.67
+    ],
+    [
+     20.86,
+     -0.63
+    ],
+    [
+     20.71,
+     -6.92
+    ],
+    [
+     20.52,
+     -15.04
+    ],
+    [
+     20.33,
+     -22.75
+    ],
+    [
+     9.96,
+     -22.75
+    ],
+    [
+     9.96,
+     -28.21
+    ],
+    [
+     1.94,
+     -28.16
+    ]
+   ],
+   "top": 175.0,
+   "min": 0.0,
+   "areaM2": 1828,
+   "roof_shape": "gabled",
+   "roof_levels": "1",
+   "material": "cement_block",
+   "roof_colour": "#77ac9c"
+  },
+  {
+   "osm": "way/1179624204",
+   "poly": [
+    [
+     -16.56,
+     -22.25
+    ],
+    [
+     -16.68,
+     -28.03
+    ],
+    [
+     -5.61,
+     -28.1
+    ],
+    [
+     -5.61,
+     -22.55
+    ]
+   ],
+   "top": 151.2,
+   "min": 0.0,
+   "areaM2": 62,
+   "material": "cement_block",
+   "roof_colour": "#f2ebc4"
+  },
+  {
+   "osm": "way/1179624205",
+   "poly": [
+    [
+     9.96,
+     -22.75
+    ],
+    [
+     20.33,
+     -22.75
+    ],
+    [
+     20.2,
+     -28.28
+    ],
+    [
+     9.96,
+     -28.21
+    ]
+   ],
+   "top": 151.2,
+   "min": 0.0,
+   "areaM2": 57,
+   "material": "cement_block",
+   "roof_colour": "#f2ebc4"
+  },
+  {
+   "osm": "way/1179624206",
+   "poly": [
+    [
+     -15.65,
+     22.33
+    ],
+    [
+     -5.03,
+     21.94
+    ],
+    [
+     -4.74,
+     28.0
+    ],
+    [
+     -15.53,
+     28.22
+    ],
+    [
+     -15.55,
+     27.27
+    ]
+   ],
+   "top": 151.2,
+   "min": 0.0,
+   "areaM2": 64,
+   "material": "cement_block",
+   "roof_colour": "#f2ebc4"
+  },
+  {
+   "osm": "way/1179624207",
+   "poly": [
+    [
+     10.74,
+     27.67
+    ],
+    [
+     10.83,
+     22.04
+    ],
+    [
+     21.42,
+     21.84
+    ],
+    [
+     21.55,
+     27.44
+    ]
+   ],
+   "top": 151.2,
+   "min": 0.0,
+   "areaM2": 60,
+   "material": "cement_block",
+   "roof_colour": "#f2ebc4"
+  },
+  {
+   "osm": "way/1179624208",
+   "poly": [
+    [
+     -15.65,
+     22.33
+    ],
+    [
+     -15.81,
+     14.67
+    ],
+    [
+     -15.98,
+     6.34
+    ],
+    [
+     -16.21,
+     -5.09
+    ],
+    [
+     -16.31,
+     -10.33
+    ],
+    [
+     -18.58,
+     -10.3
+    ],
+    [
+     -20.92,
+     -10.26
+    ],
+    [
+     -20.51,
+     13.58
+    ],
+    [
+     -20.37,
+     22.34
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 152,
+   "material": "cement_block"
+  },
+  {
+   "osm": "way/1179624214",
+   "poly": [
+    [
+     -20.37,
+     22.34
+    ],
+    [
+     -15.65,
+     22.33
+    ],
+    [
+     -15.55,
+     27.27
+    ],
+    [
+     -17.91,
+     27.31
+    ],
+    [
+     -20.27,
+     27.35
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 23,
+   "material": "glass",
+   "roof_colour": "#000000"
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 175.0,
+ "wikidata": {
+  "id": "Q1886439",
+  "label": "190 South LaSalle Street",
+  "description": "skyscraper in Chicago, Illinois",
+  "floors": [
+   40
+  ],
+  "year": "1987",
+  "images": [
+   "190 South LaSalle Street, Chicago.jpg",
+   "2011-08-07 1200x1800 chicago 190 south lasalle.jpg",
+   "Gold Leafed Ceiling of 190 S LaSalle Lobby.jpg"
+  ],
+  "commonsCategory": "190 South LaSalle Street",
+  "enwiki": "U.S. Bank Building (Chicago)"
+ },
+ "wikipedia": {
+  "title": "U.S. Bank Building (Chicago)",
+  "infoboxImage": "2011-08-07_1200x1800_chicago_190_south_lasalle.jpg",
+  "infobox": {
+   "architect": "Johnson Burgee Architects",
+   "architectural_style": "Postmodern",
+   "floor_count": "40",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 40",
+   "completion_date": "1987"
+  },
+  "lead": "U.S. Bank Building, formerly 190 South LaSalle Street, is a tall skyscraper in Chicago, Illinois."
+ },
+ "city": {
+  "address": "190-190 S LA SALLE ST",
+  "name": "190 SOUTH LASALLE",
+  "stories": 40.0,
+  "yearBuilt": 1985.0
+ },
+ "photos": [
+  {
+   "file": "190 South LaSalle Street, Chicago.jpg",
+   "cache": "photos/b109_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:190_South_LaSalle_Street%2C_Chicago.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 175.0,
+  "parts": 175.0
+ }
+}

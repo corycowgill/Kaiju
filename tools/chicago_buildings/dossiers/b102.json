@@ -1,0 +1,687 @@
+{
+ "building": "b102",
+ "name": "The Palmer House Hilton",
+ "osmRef": "way/147489619",
+ "layout": {
+  "xz": [
+   -102.8,
+   -95.8
+  ],
+  "heightM": 99.0,
+  "levels": 26,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -4.5,
+    37.0
+   ],
+   [
+    -4.5,
+    39.5
+   ],
+   [
+    51.5,
+    38.5
+   ],
+   [
+    51.0,
+    -25.0
+   ],
+   [
+    24.5,
+    -24.5
+   ],
+   [
+    24.0,
+    -40.5
+   ],
+   [
+    -52.0,
+    -39.0
+   ],
+   [
+    -50.0,
+    38.0
+   ]
+  ],
+  "areaM2": 7579
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Palmer House Hilton",
+  "addr:housenumber": "17",
+  "addr:street": "East Monroe Street",
+  "building": "hotel",
+  "wikidata": "Q7755965",
+  "wikipedia": "en:The Palmer House Hilton",
+  "chicago:building_id": "814667",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/1179811456",
+   "poly": [
+    [
+     -4.34,
+     17.69
+    ],
+    [
+     -4.42,
+     13.15
+    ],
+    [
+     12.16,
+     12.85
+    ],
+    [
+     25.17,
+     12.63
+    ],
+    [
+     25.3,
+     19.58
+    ],
+    [
+     25.52,
+     32.3
+    ],
+    [
+     -4.07,
+     32.83
+    ],
+    [
+     -4.12,
+     29.79
+    ]
+   ],
+   "top": 93.6,
+   "min": 0.0,
+   "areaM2": 583,
+   "colour": "#a95151",
+   "material": "brick"
+  },
+  {
+   "osm": "way/1179811454",
+   "poly": [
+    [
+     24.27,
+     -10.7
+    ],
+    [
+     25.07,
+     6.9
+    ],
+    [
+     25.17,
+     12.63
+    ],
+    [
+     12.16,
+     12.85
+    ],
+    [
+     11.9,
+     -10.53
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 298,
+   "colour": "#a95151",
+   "material": "brick"
+  },
+  {
+   "osm": "way/1179811455",
+   "poly": [
+    [
+     -4.34,
+     17.69
+    ],
+    [
+     -4.12,
+     29.79
+    ],
+    [
+     -17.08,
+     30.18
+    ],
+    [
+     -17.29,
+     20.44
+    ],
+    [
+     -17.34,
+     18.07
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 157,
+   "colour": "#a95151",
+   "material": "brick"
+  },
+  {
+   "osm": "way/1179811453",
+   "poly": [
+    [
+     24.09,
+     -20.55
+    ],
+    [
+     21.26,
+     -20.5
+    ],
+    [
+     21.23,
+     -22.14
+    ],
+    [
+     19.26,
+     -22.11
+    ],
+    [
+     19.09,
+     -30.74
+    ],
+    [
+     24.36,
+     -30.83
+    ],
+    [
+     24.17,
+     -40.3
+    ],
+    [
+     18.94,
+     -40.19
+    ],
+    [
+     7.51,
+     -39.97
+    ],
+    [
+     3.33,
+     -39.9
+    ],
+    [
+     -1.15,
+     -39.81
+    ],
+    [
+     -11.64,
+     -39.61
+    ],
+    [
+     -17.44,
+     -39.5
+    ],
+    [
+     -51.93,
+     -38.84
+    ],
+    [
+     -51.83,
+     -33.43
+    ],
+    [
+     -51.59,
+     -21.03
+    ],
+    [
+     -17.93,
+     -21.67
+    ],
+    [
+     -17.71,
+     -9.88
+    ],
+    [
+     -51.15,
+     -9.24
+    ],
+    [
+     -50.99,
+     -0.58
+    ],
+    [
+     -50.89,
+     4.29
+    ],
+    [
+     -50.81,
+     8.37
+    ],
+    [
+     -17.54,
+     7.73
+    ],
+    [
+     -17.34,
+     18.07
+    ],
+    [
+     -17.29,
+     20.44
+    ],
+    [
+     -50.26,
+     21.07
+    ],
+    [
+     -50.19,
+     24.62
+    ],
+    [
+     -50.09,
+     29.54
+    ],
+    [
+     -49.94,
+     38.02
+    ],
+    [
+     -35.96,
+     37.75
+    ],
+    [
+     -36.04,
+     33.73
+    ],
+    [
+     -11.79,
+     33.28
+    ],
+    [
+     -11.72,
+     37.28
+    ],
+    [
+     -4.55,
+     37.15
+    ],
+    [
+     -1.43,
+     37.09
+    ],
+    [
+     -1.38,
+     39.61
+    ],
+    [
+     51.73,
+     38.63
+    ],
+    [
+     51.49,
+     25.75
+    ],
+    [
+     51.43,
+     22.43
+    ],
+    [
+     51.37,
+     19.1
+    ],
+    [
+     25.3,
+     19.58
+    ],
+    [
+     25.17,
+     12.63
+    ],
+    [
+     25.07,
+     6.9
+    ],
+    [
+     51.21,
+     6.43
+    ],
+    [
+     51.13,
+     1.57
+    ],
+    [
+     51.1,
+     0.46
+    ],
+    [
+     51.0,
+     -4.61
+    ],
+    [
+     50.89,
+     -10.94
+    ],
+    [
+     24.28,
+     -10.44
+    ],
+    [
+     24.27,
+     -10.7
+    ]
+   ],
+   "top": 86.4,
+   "min": 0.0,
+   "areaM2": 5895,
+   "colour": "#a95151",
+   "material": "brick"
+  },
+  {
+   "osm": "way/1179811463",
+   "poly": [
+    [
+     -45.63,
+     -19.04
+    ],
+    [
+     -45.49,
+     -11.25
+    ],
+    [
+     -19.99,
+     -11.73
+    ],
+    [
+     -20.14,
+     -19.52
+    ]
+   ],
+   "top": 36.0,
+   "min": 0.0,
+   "areaM2": 199,
+   "colour": "#a95151",
+   "material": "brick"
+  },
+  {
+   "osm": "way/1179811464",
+   "poly": [
+    [
+     -44.79,
+     10.69
+    ],
+    [
+     -44.64,
+     18.47
+    ],
+    [
+     -19.14,
+     17.99
+    ],
+    [
+     -19.29,
+     10.21
+    ]
+   ],
+   "top": 36.0,
+   "min": 0.0,
+   "areaM2": 198,
+   "colour": "#a95151",
+   "material": "brick"
+  },
+  {
+   "osm": "way/1179811458",
+   "poly": [
+    [
+     -51.59,
+     -21.03
+    ],
+    [
+     -51.47,
+     -17.7
+    ],
+    [
+     -51.3,
+     -13.19
+    ],
+    [
+     -51.15,
+     -9.24
+    ],
+    [
+     -17.71,
+     -9.88
+    ],
+    [
+     -17.93,
+     -21.67
+    ]
+   ],
+   "top": 25.2,
+   "min": 0.0,
+   "areaM2": 396,
+   "colour": "#a95151",
+   "material": "brick"
+  },
+  {
+   "osm": "way/1179811459",
+   "poly": [
+    [
+     -50.81,
+     8.37
+    ],
+    [
+     -50.67,
+     11.8
+    ],
+    [
+     -50.4,
+     17.93
+    ],
+    [
+     -50.26,
+     21.07
+    ],
+    [
+     -17.29,
+     20.44
+    ],
+    [
+     -17.34,
+     18.07
+    ],
+    [
+     -17.54,
+     7.73
+    ]
+   ],
+   "top": 25.2,
+   "min": 0.0,
+   "areaM2": 421,
+   "colour": "#a95151",
+   "material": "brick"
+  },
+  {
+   "osm": "way/1179811460",
+   "poly": [
+    [
+     24.36,
+     -30.83
+    ],
+    [
+     19.09,
+     -30.74
+    ],
+    [
+     19.26,
+     -22.11
+    ],
+    [
+     21.23,
+     -22.14
+    ],
+    [
+     21.26,
+     -20.5
+    ],
+    [
+     24.09,
+     -20.55
+    ],
+    [
+     24.27,
+     -10.7
+    ],
+    [
+     50.89,
+     -10.94
+    ],
+    [
+     50.87,
+     -13.93
+    ],
+    [
+     50.87,
+     -15.4
+    ],
+    [
+     50.82,
+     -25.08
+    ],
+    [
+     24.54,
+     -24.58
+    ]
+   ],
+   "top": 25.2,
+   "min": 0.0,
+   "areaM2": 423,
+   "colour": "#a95151",
+   "material": "brick"
+  },
+  {
+   "osm": "way/1179811461",
+   "poly": [
+    [
+     25.07,
+     6.9
+    ],
+    [
+     25.17,
+     12.63
+    ],
+    [
+     25.3,
+     19.58
+    ],
+    [
+     51.37,
+     19.1
+    ],
+    [
+     51.29,
+     12.85
+    ],
+    [
+     51.24,
+     7.59
+    ],
+    [
+     51.21,
+     6.43
+    ]
+   ],
+   "top": 25.2,
+   "min": 0.0,
+   "areaM2": 331,
+   "colour": "#a95151",
+   "material": "brick"
+  },
+  {
+   "osm": "way/1179811462",
+   "poly": [
+    [
+     -35.96,
+     37.75
+    ],
+    [
+     -11.72,
+     37.28
+    ],
+    [
+     -11.79,
+     33.28
+    ],
+    [
+     -36.04,
+     33.73
+    ]
+   ],
+   "top": 25.2,
+   "min": 0.0,
+   "areaM2": 97,
+   "colour": "#a95151",
+   "material": "brick"
+  },
+  {
+   "osm": "way/1179811457",
+   "poly": [
+    [
+     11.57,
+     -22.59
+    ],
+    [
+     11.9,
+     -10.53
+    ],
+    [
+     12.16,
+     12.85
+    ],
+    [
+     -4.42,
+     13.15
+    ],
+    [
+     -4.98,
+     -22.59
+    ]
+   ],
+   "top": 21.6,
+   "min": 0.0,
+   "areaM2": 592,
+   "material": "brick"
+  }
+ ],
+ "partsCoverage": 1.27,
+ "partsTopM": 93.6,
+ "wikidata": {
+  "id": "Q7755965",
+  "label": "Palmer House, a Hilton Hotel",
+  "description": "historic hotel in the theatre district in Chicago, United States",
+  "year": "1871",
+  "images": [
+   "Palmer House lobby (3428900164).jpg"
+  ],
+  "commonsCategory": "Palmer House Hilton",
+  "enwiki": "The Palmer House Hilton"
+ },
+ "wikipedia": {
+  "title": "The Palmer House Hilton",
+  "infoboxImage": "Palmer House (7184381863).jpg",
+  "infobox": {
+   "architect": "John M. Van Osdel (2nd)Holabird & Roche (current)"
+  },
+  "lead": "The Palmer House – A Hilton Hotel is a historic hotel in Chicago's Loop area, the third by that name. The first opened in 1870, and the present building in 1925. In the 19th century, the Palmer House was the city's first hotel with elevators, and the first hotel with electric light bulbs and telephones in the guest rooms. The hotel has been dubbed the longest continuously operating hotel in North America, although it temporarily closed in 2020-2021, due to the COVID-19 pandemic. It is a member of the Historic Hotels of America program of the National Trust for Historic Preservation."
+ },
+ "city": {
+  "address": "11-23 E MONROE ST",
+  "name": "PALMER HOUSE HOTEL",
+  "stories": 25.0,
+  "yearBuilt": 1927.0
+ },
+ "photos": [
+  {
+   "file": "Palmer House (7184381863).jpg",
+   "cache": "photos/b102_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Palmer_House_%287184381863%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 99.0,
+  "parts": 93.6
+ }
+}

@@ -1,0 +1,317 @@
+{
+ "building": "b104",
+ "name": "Plaza 440",
+ "osmRef": "way/153291615",
+ "layout": {
+  "xz": [
+   -110.4,
+   -320.3
+  ],
+  "heightM": 146.0,
+  "levels": 49,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -41.0,
+    34.0
+   ],
+   [
+    39.5,
+    31.5
+   ],
+   [
+    39.5,
+    27.0
+   ],
+   [
+    42.5,
+    27.0
+   ],
+   [
+    42.0,
+    8.0
+   ],
+   [
+    39.0,
+    8.0
+   ],
+   [
+    39.0,
+    3.5
+   ],
+   [
+    20.5,
+    6.0
+   ],
+   [
+    -11.5,
+    3.5
+   ],
+   [
+    -13.0,
+    -32.5
+   ],
+   [
+    -42.5,
+    -32.0
+   ]
+  ],
+  "areaM2": 3419
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Plaza 440",
+  "addr:housenumber": "440",
+  "addr:street": "North Wabash Avenue",
+  "building": "apartments",
+  "building:levels": "49",
+  "wikidata": "Q7203573",
+  "wikipedia": "en:Plaza 440",
+  "chicago:building_id": "814085"
+ },
+ "parts": [
+  {
+   "osm": "way/686333245",
+   "poly": [
+    [
+     3.65,
+     27.86
+    ],
+    [
+     1.11,
+     27.9
+    ],
+    [
+     2.1,
+     21.83
+    ],
+    [
+     1.39,
+     18.74
+    ],
+    [
+     2.09,
+     15.8
+    ],
+    [
+     0.62,
+     9.37
+    ],
+    [
+     4.23,
+     8.89
+    ],
+    [
+     4.12,
+     4.89
+    ],
+    [
+     20.47,
+     5.8
+    ],
+    [
+     38.98,
+     3.53
+    ],
+    [
+     38.9,
+     6.11
+    ],
+    [
+     38.84,
+     7.9
+    ],
+    [
+     41.84,
+     7.95
+    ],
+    [
+     41.44,
+     11.15
+    ],
+    [
+     40.96,
+     14.81
+    ],
+    [
+     41.79,
+     17.28
+    ],
+    [
+     40.72,
+     20.02
+    ],
+    [
+     41.69,
+     24.16
+    ],
+    [
+     42.41,
+     27.18
+    ],
+    [
+     39.65,
+     26.99
+    ],
+    [
+     39.6,
+     29.34
+    ],
+    [
+     39.55,
+     31.47
+    ],
+    [
+     28.81,
+     30.7
+    ],
+    [
+     15.47,
+     30.73
+    ],
+    [
+     4.19,
+     32.2
+    ],
+    [
+     3.99,
+     30.94
+    ]
+   ],
+   "top": 146.0,
+   "min": 0.0,
+   "areaM2": 1007
+  },
+  {
+   "osm": "way/686333248",
+   "poly": [
+    [
+     4.12,
+     4.89
+    ],
+    [
+     4.23,
+     8.89
+    ],
+    [
+     0.62,
+     9.37
+    ],
+    [
+     2.09,
+     15.8
+    ],
+    [
+     1.39,
+     18.74
+    ],
+    [
+     2.1,
+     21.83
+    ],
+    [
+     1.11,
+     27.9
+    ],
+    [
+     3.65,
+     27.86
+    ],
+    [
+     3.99,
+     30.94
+    ],
+    [
+     1.77,
+     31.19
+    ],
+    [
+     1.96,
+     33.0
+    ],
+    [
+     -40.82,
+     33.83
+    ],
+    [
+     -42.56,
+     -31.91
+    ],
+    [
+     -25.54,
+     -32.25
+    ],
+    [
+     -12.84,
+     -32.51
+    ],
+    [
+     -11.8,
+     -2.44
+    ],
+    [
+     -11.29,
+     3.37
+    ],
+    [
+     3.58,
+     3.27
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 2373
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 146.0,
+ "wikidata": {
+  "id": "Q7203573",
+  "label": "Plaza 440",
+  "description": "residential in Chicago, Illinois",
+  "floors": [
+   49
+  ],
+  "year": "1992",
+  "architect": [
+   "Solomon Cordwell Buenz"
+  ],
+  "images": [
+   "Plaza 440 Private Residences, 440 N Wabash Ave, Chicago, Illinois USA, Wide Shot Between Trump Tower and River Plaza.jpg"
+  ],
+  "commonsCategory": "Plaza 440",
+  "enwiki": "Plaza 440"
+ },
+ "wikipedia": {
+  "title": "Plaza 440",
+  "infoboxImage": "Plaza_440_Private_Residences,_440_N_Wabash_Ave,_Chicago,_Illinois_USA,_Wide_Shot_Between_Trump_Tower_and_River_Plaza.jpg",
+  "infobox": {
+   "architect": "Solomon Cordwell Buenz",
+   "floor_count": "49",
+   "completion_date": "1992"
+  },
+  "lead": "Plaza 440 is a 49-story residential condominium building located in downtown Chicago, Illinois.\n\nOriginally built in 1992, it underwent a condominium conversion in 2005. The building contains 457 residential units and shares a mixed-use development with a 336-room Marriott hotel and a 400-space parking garage. It rises from the northwest corner of Wabash and Hubbard streets in the River North district of Chicago's Near North Side.\n\nPlaza 440 was designed by Solomon, Cordwell, Buenz and Associates, built by the John Buck Company and originally managed by its subsidiary, the John Buck Management Group. The building opened to residents in October 1991, but construction was not fully completed until 1992. 90% of the building's units were leased by August 1992. Plaza 440 was the last residential high-rise built in Chicago for years to come.\n\nThe building was sold to American Invsco in September 2004 at a price of US$107 million. The previous owners, Archstone-Smith, had purchased the building two years previously for US$24 million. This is the current equivalent of US$ and US$, respectively."
+ },
+ "city": {
+  "address": "440-440 N WABASH AVE",
+  "name": "PLAZA 440",
+  "stories": 49.0,
+  "yearBuilt": 1991.0
+ },
+ "photos": [
+  {
+   "file": "Plaza_440_Private_Residences,_440_N_Wabash_Ave,_Chicago,_Illinois_USA,_Wide_Shot_Between_Trump_Tower_and_River_Plaza.jpg",
+   "cache": "photos/b104_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Plaza_440_Private_Residences%2C_440_N_Wabash_Ave%2C_Chicago%2C_Illinois_USA%2C_Wide_Shot_Between_Trump_Tower_and_River_Plaza.jpg"
+  },
+  {
+   "file": "Plaza 440 Private Residences, 440 N Wabash Ave, Chicago, Illinois USA, Wide Shot Between Trump Tower and River Plaza.jpg",
+   "cache": "photos/b104_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Plaza_440_Private_Residences%2C_440_N_Wabash_Ave%2C_Chicago%2C_Illinois_USA%2C_Wide_Shot_Between_Trump_Tower_and_River_Plaza.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 146.0,
+  "parts": 146.0
+ }
+}

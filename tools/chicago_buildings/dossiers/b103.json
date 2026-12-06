@@ -1,0 +1,153 @@
+{
+ "building": "b103",
+ "name": "Alta at K Station",
+ "osmRef": "way/149509848",
+ "layout": {
+  "xz": [
+   -357.1,
+   -280.4
+  ],
+  "heightM": 127.0,
+  "levels": 33,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -42.5,
+    -29.0
+   ],
+   [
+    -41.5,
+    15.0
+   ],
+   [
+    -29.0,
+    14.5
+   ],
+   [
+    -29.0,
+    19.5
+   ],
+   [
+    -23.0,
+    19.0
+   ],
+   [
+    -23.0,
+    26.0
+   ],
+   [
+    -16.5,
+    27.5
+   ],
+   [
+    -16.0,
+    30.5
+   ],
+   [
+    36.5,
+    29.5
+   ],
+   [
+    36.0,
+    -1.0
+   ],
+   [
+    41.5,
+    -2.5
+   ],
+   [
+    41.0,
+    -31.0
+   ]
+  ],
+  "areaM2": 4553
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Alta at K Station",
+  "addr:housenumber": "555",
+  "addr:street": "West Kinzie Street",
+  "building": "apartments",
+  "building:material": "concrete",
+  "website": "https://www.altaatkstation.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/149509852",
+   "poly": [
+    [
+     6.9,
+     -30.21
+    ],
+    [
+     7.65,
+     -1.36
+    ],
+    [
+     36.83,
+     -2.18
+    ],
+    [
+     41.53,
+     -2.3
+    ],
+    [
+     40.83,
+     -31.03
+    ]
+   ],
+   "top": 127.0,
+   "min": 0.0,
+   "areaM2": 977,
+   "material": "concrete",
+   "roof_material": "concrete",
+   "name": "East Tower"
+  },
+  {
+   "osm": "way/149509842",
+   "poly": [
+    [
+     -28.87,
+     14.58
+    ],
+    [
+     -16.25,
+     14.22
+    ],
+    [
+     -17.17,
+     -20.43
+    ],
+    [
+     -16.26,
+     -20.46
+    ],
+    [
+     -16.5,
+     -29.65
+    ],
+    [
+     -42.55,
+     -29.02
+    ],
+    [
+     -41.48,
+     14.88
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 1114,
+   "material": "concrete",
+   "roof_material": "concrete",
+   "name": "West Tower"
+  }
+ ],
+ "partsCoverage": 0.46,
+ "partsTopM": 127.0,
+ "photos": [],
+ "heights": {
+  "layout": 127.0,
+  "parts": 127.0
+ }
+}

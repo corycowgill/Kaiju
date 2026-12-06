@@ -1,0 +1,396 @@
+{
+ "building": "b91",
+ "name": "Hyatt Regency Chicago",
+ "osmRef": "way/235920251",
+ "layout": {
+  "xz": [
+   -24.8,
+   -253.3
+  ],
+  "heightM": 111.0,
+  "levels": 33,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -25.0,
+    -58.5
+   ],
+   [
+    -74.0,
+    -53.0
+   ],
+   [
+    -73.5,
+    -0.5
+   ],
+   [
+    5.0,
+    -9.0
+   ],
+   [
+    5.0,
+    50.0
+   ],
+   [
+    76.0,
+    49.5
+   ],
+   [
+    59.0,
+    -23.0
+   ],
+   [
+    -23.5,
+    -13.5
+   ]
+  ],
+  "areaM2": 7212
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hyatt Regency Chicago",
+  "addr:housenumber": "151",
+  "addr:street": "East Wacker Drive",
+  "building": "hotel",
+  "building:levels": "33",
+  "wikidata": "Q5952876",
+  "wikipedia": "en:Hyatt Regency Chicago",
+  "chicago:building_id": "352202",
+  "website": "https://chicago.regency.hyatt.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/235920252",
+   "poly": [
+    [
+     -42.39,
+     -14.72
+    ],
+    [
+     -50.37,
+     -14.39
+    ],
+    [
+     -50.24,
+     -0.71
+    ],
+    [
+     -50.21,
+     4.13
+    ],
+    [
+     -24.59,
+     3.4
+    ],
+    [
+     -24.44,
+     -6.27
+    ],
+    [
+     -23.15,
+     -6.31
+    ],
+    [
+     -23.26,
+     -8.16
+    ],
+    [
+     -23.35,
+     -10.77
+    ],
+    [
+     -23.37,
+     -13.35
+    ],
+    [
+     -24.22,
+     -48.74
+    ],
+    [
+     -25.2,
+     -48.82
+    ],
+    [
+     -25.17,
+     -58.69
+    ],
+    [
+     -51.37,
+     -58.05
+    ],
+    [
+     -51.25,
+     -53.62
+    ],
+    [
+     -50.98,
+     -39.37
+    ],
+    [
+     -43.14,
+     -39.41
+    ]
+   ],
+   "top": 111.0,
+   "min": 0.0,
+   "areaM2": 1459
+  },
+  {
+   "osm": "way/235920254",
+   "poly": [
+    [
+     12.2,
+     19.65
+    ],
+    [
+     18.31,
+     19.69
+    ],
+    [
+     23.87,
+     24.95
+    ],
+    [
+     56.77,
+     24.54
+    ],
+    [
+     61.59,
+     19.28
+    ],
+    [
+     75.47,
+     19.38
+    ],
+    [
+     76.06,
+     49.3
+    ],
+    [
+     61.87,
+     49.45
+    ],
+    [
+     56.51,
+     44.0
+    ],
+    [
+     40.42,
+     44.23
+    ],
+    [
+     24.05,
+     44.66
+    ],
+    [
+     19.43,
+     50.1
+    ],
+    [
+     5.01,
+     50.17
+    ],
+    [
+     4.7,
+     20.34
+    ]
+   ],
+   "top": 106.0,
+   "min": 0.0,
+   "areaM2": 1739
+  },
+  {
+   "osm": "way/235920253",
+   "poly": [
+    [
+     -73.35,
+     -0.42
+    ],
+    [
+     -74.1,
+     -53.18
+    ],
+    [
+     -51.25,
+     -53.62
+    ],
+    [
+     -50.98,
+     -39.37
+    ],
+    [
+     -43.14,
+     -39.41
+    ],
+    [
+     -42.39,
+     -14.72
+    ],
+    [
+     -50.37,
+     -14.39
+    ],
+    [
+     -50.24,
+     -0.71
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 1414
+  },
+  {
+   "osm": "way/235920255",
+   "poly": [
+    [
+     4.79,
+     -13.85
+    ],
+    [
+     4.96,
+     -11.18
+    ],
+    [
+     5.11,
+     -8.79
+    ],
+    [
+     5.12,
+     -5.32
+    ],
+    [
+     11.75,
+     -5.2
+    ],
+    [
+     12.2,
+     19.65
+    ],
+    [
+     18.31,
+     19.69
+    ],
+    [
+     23.87,
+     24.95
+    ],
+    [
+     56.77,
+     24.54
+    ],
+    [
+     61.59,
+     19.28
+    ],
+    [
+     59.44,
+     17.14
+    ],
+    [
+     59.31,
+     9.11
+    ],
+    [
+     58.75,
+     -23.12
+    ],
+    [
+     20.5,
+     -22.58
+    ],
+    [
+     20.56,
+     -19.74
+    ],
+    [
+     17.75,
+     -19.87
+    ],
+    [
+     4.9,
+     -19.56
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 2275
+  },
+  {
+   "osm": "way/235919285",
+   "poly": [
+    [
+     5.11,
+     -8.79
+    ],
+    [
+     4.96,
+     -11.18
+    ],
+    [
+     4.79,
+     -13.85
+    ],
+    [
+     -23.37,
+     -13.35
+    ],
+    [
+     -23.35,
+     -10.77
+    ],
+    [
+     -23.26,
+     -8.16
+    ]
+   ],
+   "top": 7.2,
+   "min": 3.6,
+   "areaM2": 145
+  }
+ ],
+ "partsCoverage": 0.95,
+ "partsTopM": 111.0,
+ "wikidata": {
+  "id": "Q5952876",
+  "label": "Hyatt Regency Chicago",
+  "description": "hotel in Chicago, Illinois, United States",
+  "year": "1974",
+  "images": [
+   "Hyatt Regency Chicago, circa 2007 (adjusted and cropped).jpg"
+  ],
+  "commonsCategory": "Hyatt Regency Chicago",
+  "enwiki": "Hyatt Regency Chicago"
+ },
+ "wikipedia": {
+  "title": "Hyatt Regency Chicago",
+  "infoboxImage": "Hyatt Regency Chicago, circa 2007 (adjusted).jpg",
+  "infobox": {
+   "architect": "| operator = Hyatt Hotels Corporation",
+   "floor_count": "34 (East Tower)36 (West Tower)"
+  },
+  "lead": "Hyatt Regency Chicago is a full-service hotel in downtown Chicago, Illinois, operated by Hyatt Hotels Corporation. Located along East Wacker Drive near the Chicago River, it has 2,032 guest rooms as well as meeting, dining, and event facilities. After more than four decades in operation, the property underwent a major renovation in 2024."
+ },
+ "city": {
+  "address": "201-201 E WACKER DR",
+  "name": "HYATT REGENCY HOTEL",
+  "stories": 33.0,
+  "yearBuilt": 1980.0
+ },
+ "photos": [
+  {
+   "file": "Hyatt Regency Chicago, circa 2007 (adjusted).jpg",
+   "cache": "photos/b91_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hyatt_Regency_Chicago%2C_circa_2007_%28adjusted%29.jpg"
+  },
+  {
+   "file": "Hyatt Regency Chicago, circa 2007 (adjusted and cropped).jpg",
+   "cache": "photos/b91_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hyatt_Regency_Chicago%2C_circa_2007_%28adjusted_and_cropped%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 111.0,
+  "parts": 111.0
+ }
+}

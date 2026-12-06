@@ -1,0 +1,132 @@
+{
+ "building": "b93",
+ "name": "600 Lake Shore Drive",
+ "osmRef": "way/173328321",
+ "layout": {
+  "xz": [
+   94.4,
+   -377.9
+  ],
+  "heightM": 156.5,
+  "levels": 41,
+  "heightSource": "default",
+  "footprint": [
+   [
+    19.0,
+    -7.5
+   ],
+   [
+    7.5,
+    -33.5
+   ],
+   [
+    -33.5,
+    -32.5
+   ],
+   [
+    -32.5,
+    33.5
+   ],
+   [
+    34.0,
+    32.0
+   ],
+   [
+    23.5,
+    8.5
+   ],
+   [
+    10.0,
+    8.5
+   ],
+   [
+    9.5,
+    -7.5
+   ]
+  ],
+  "areaM2": 3368
+ },
+ "podiums": [],
+ "osm": {
+  "name": "600 Lake Shore Drive",
+  "addr:housenumber": "600",
+  "addr:street": "North Lake Shore Drive",
+  "building": "apartments",
+  "chicago:building_id": "847030"
+ },
+ "parts": [
+  {
+   "osm": "way/173328331",
+   "poly": [
+    [
+     -16.73,
+     9.08
+    ],
+    [
+     10.06,
+     8.58
+    ],
+    [
+     23.3,
+     8.27
+    ],
+    [
+     33.77,
+     32.2
+    ],
+    [
+     -16.12,
+     33.18
+    ]
+   ],
+   "top": 156.36,
+   "min": 0.0,
+   "areaM2": 1084
+  },
+  {
+   "osm": "way/178936172",
+   "poly": [
+    [
+     9.51,
+     -7.25
+    ],
+    [
+     -25.54,
+     -6.45
+    ],
+    [
+     -26.26,
+     -32.5
+    ],
+    [
+     -22.37,
+     -32.6
+    ],
+    [
+     7.27,
+     -33.34
+    ],
+    [
+     18.85,
+     -7.43
+    ]
+   ],
+   "top": 138.08,
+   "min": 0.0,
+   "areaM2": 1017
+  }
+ ],
+ "partsCoverage": 0.62,
+ "partsTopM": 156.36,
+ "city": {
+  "address": "460-460 E OHIO ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 2006.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 156.5,
+  "parts": 156.36
+ }
+}

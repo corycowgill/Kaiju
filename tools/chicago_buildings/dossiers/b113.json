@@ -1,0 +1,97 @@
+{
+ "building": "b113",
+ "name": "Kluczynski Federal Building",
+ "osmRef": "way/64391487",
+ "layout": {
+  "xz": [
+   -151.7,
+   -54.3
+  ],
+  "heightM": 166.0,
+  "levels": 45,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -34.0,
+    18.0
+   ],
+   [
+    35.0,
+    16.5
+   ],
+   [
+    34.0,
+    -18.0
+   ],
+   [
+    -34.5,
+    -16.5
+   ]
+  ],
+  "areaM2": 2373
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Kluczynski Federal Building",
+  "addr:housenumber": "230",
+  "addr:street": "South Dearborn Street",
+  "building": "government",
+  "building:use": "office",
+  "height": "166",
+  "building:levels": "45",
+  "architect": "Ludwig Mies van der Rohe",
+  "wikidata": "Q2058889",
+  "wikipedia": "en:Kluczynski Federal Building",
+  "chicago:building_id": "814771"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2058889",
+  "label": "Kluczynski Federal Building",
+  "description": "skyscraper in downtown Chicago Loop",
+  "floors": [
+   42
+  ],
+  "year": "1974",
+  "architect": [
+   "Ludwig Mies van der Rohe"
+  ],
+  "images": [
+   "Kluczynski Federal Building.jpg"
+  ],
+  "commonsCategory": "Kluczynski Federal Building",
+  "enwiki": "Kluczynski Federal Building"
+ },
+ "wikipedia": {
+  "title": "Kluczynski Federal Building",
+  "infoboxImage": "Chicago Federal Center.jpg",
+  "infobox": {
+   "architect": "Ludwig Mies van der Rohe, Schmidt, Garden and Erikson; C. F. Murphy Associates; A. Epstein and Sons",
+   "floor_count": "1 to 42",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 1 to 42",
+   "completion_date": "1974"
+  },
+  "lead": "The John C. Kluczynski Federal Building is a skyscraper in the downtown Chicago Loop located at 230 South Dearborn Street. The 45-story structure was designed by Ludwig Mies van der Rohe and completed in 1974 as the last portion of the new Federal Center. It is tall and with the Mies designed post office and plaza stands on the site previously occupied by the Chicago Federal Building by the architect Henry Ives Cobb. It was named for U.S. Congressman John C. Kluczynski, who represented Illinois's 5th congressional district from 1951 to his death in 1975. This is one of three buildings by Mies in the Federal Center Plaza complex: the others are the Loop Station Post Office and the Everett McKinley Dirksen United States Courthouse.",
+  "sections": {
+   "Design": "The John C. Kluczynski Building is constructed of a steel frame and contains of space. The exterior is sheathed in bronze-tinted glass set into bright aluminum frames. Beneath the windows are steel spandrel panels painted flat black and windows are separated horizontally by steel mullions of projecting steel I-beams also painted black. The two-story lobby is recessed allowing for a colonnade or pilotis to encircle the building at street level. The interior walls and floors of the lobby are covered in granite which extends to the plaza. The lobby contains several commemorative tablets which were removed from the previous building.\nThe entire complex is based on a grid pattern so that seams of the granite pavers in the plaza extend into the building lobbies and up the sides to create unity among the three structures. The center is similar to Mies' earlier Toronto-Dominion Centre and was expanded in 1991 with the addition of the 28-story Metcalfe Federal Building to the south across Jackson Boulevard."
+  }
+ },
+ "city": {
+  "address": "230-230 S DEARBORN ST",
+  "name": "KLUCZYNSKI FEDERAL BUILDING",
+  "stories": 45.0,
+  "yearBuilt": 1975.0
+ },
+ "photos": [
+  {
+   "file": "Kluczynski Federal Building.jpg",
+   "cache": "photos/b113_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kluczynski_Federal_Building.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 166.0,
+  "osm": 166.0
+ }
+}

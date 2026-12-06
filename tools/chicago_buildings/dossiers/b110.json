@@ -1,0 +1,168 @@
+{
+ "building": "b110",
+ "name": "Optima Signature",
+ "osmRef": "way/357501101",
+ "layout": {
+  "xz": [
+   -14.1,
+   -343
+  ],
+  "heightM": 179.0,
+  "levels": 57,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -34.0,
+    -17.5
+   ],
+   [
+    -33.0,
+    19.5
+   ],
+   [
+    -24.0,
+    19.0
+   ],
+   [
+    -24.5,
+    12.0
+   ],
+   [
+    34.0,
+    11.0
+   ],
+   [
+    33.5,
+    -19.5
+   ]
+  ],
+  "areaM2": 2090
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Optima Signature",
+  "addr:housenumber": "220",
+  "addr:street": "East Illinois Street",
+  "building": "apartments",
+  "height": "179",
+  "building:levels": "57",
+  "building:colour": "#3F9689",
+  "building:material": "glass",
+  "wikidata": "Q41811212",
+  "wikipedia": "en:Optima Signature"
+ },
+ "parts": [
+  {
+   "osm": "way/1580996568",
+   "poly": [
+    [
+     -33.12,
+     19.29
+    ],
+    [
+     -22.91,
+     19.12
+    ],
+    [
+     -23.03,
+     12.17
+    ],
+    [
+     -23.43,
+     -17.93
+    ],
+    [
+     -34.01,
+     -17.63
+    ],
+    [
+     -33.28,
+     12.28
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 384
+  },
+  {
+   "osm": "way/1580996569",
+   "poly": [
+    [
+     34.21,
+     11.02
+    ],
+    [
+     34.14,
+     2.91
+    ],
+    [
+     33.42,
+     -19.55
+    ],
+    [
+     18.12,
+     -19.12
+    ],
+    [
+     18.68,
+     11.33
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 473
+  }
+ ],
+ "partsCoverage": 0.41,
+ "partsTopM": 35.0,
+ "wikidata": {
+  "id": "Q41811212",
+  "label": "Optima Signature",
+  "description": "residential skyscraper in the Streeterville neighborhood in Chicago",
+  "heightM": [
+   178.9
+  ],
+  "floors": [
+   57
+  ],
+  "year": "2017",
+  "style": [
+   "modern architecture"
+  ],
+  "material": [
+   "glass"
+  ],
+  "images": [
+   "20170924 Optima Signature 02.jpg"
+  ],
+  "commonsCategory": "Optima Signature",
+  "enwiki": "Optima Signature"
+ },
+ "wikipedia": {
+  "title": "Optima Signature",
+  "infoboxImage": "20170924 Optima Signature 02.jpg",
+  "infobox": {
+   "architect": "| owner =",
+   "floor_count": "57",
+   "roof": "}}",
+   "completion_date": "2017"
+  },
+  "lead": "Optima Signature (formerly Optima Chicago Center II) is a residential skyscraper in the Streeterville neighborhood of the Near North Side area in Chicago. The 57-story building is a joint venture between Optima Inc. and DeBartolo Development. It opened for occupancy in June 2017. The building has 490 units.",
+  "sections": {
+   "Description": "The building is 57 stories high and includes 490 apartments, which are divided into two luxury classes. The Tower residences on the lower floors comprise 351 studio one- and two-bedroom units, ranging from to . The Apex residences on the upper 15 floors include 139 one-, two- and three-bedroom units, as well as penthouse apartments, ranging from to . The Apex units have \"upgraded finishes and features\" as well as private club access.\nThe entire building has access to two floors of athletic and social facilities. The building also has of commercial space."
+  }
+ },
+ "photos": [
+  {
+   "file": "20170924 Optima Signature 02.jpg",
+   "cache": "photos/b110_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20170924_Optima_Signature_02.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 179.0,
+  "osm": 179.0,
+  "parts": 35.0,
+  "wikidata": 178.9
+ }
+}

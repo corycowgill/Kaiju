@@ -67,7 +67,15 @@ for bid in a.buildings:
         continue
     hs = d.get('heights', {})
     # Roof height: Wikidata / OSM tags are architectural heights, the parts are measured prisms
-    best = hs.get('parts') or hs.get('wikidata') or hs.get('osm') or hs['layout']
+    # A source more than 25% off the layout and unsupported by another is dropped
+    # (Wikidata heights are sometimes feet entered as metres)
+    def sane(k):
+        v = hs.get(k)
+        if not v:
+            return None
+        others = [hs[o] for o in hs if o != k]
+        return v if any(abs(v - o) <= 0.25 * o for o in others) or not others else None
+    best = sane('parts') or sane('wikidata') or sane('osm') or hs['layout']
     parts = []
     usable = [p for p in d.get('parts', []) if p.get('top')]
     if usable and d.get('partsCoverage', 0) >= 0.6:

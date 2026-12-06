@@ -1,0 +1,113 @@
+{
+ "building": "b97",
+ "name": "OneEleven",
+ "osmRef": "way/124865463",
+ "layout": {
+  "xz": [
+   -177.5,
+   -232.5
+  ],
+  "heightM": 192.0,
+  "levels": 60,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -18.0,
+    -21.5
+   ],
+   [
+    -18.0,
+    -19.5
+   ],
+   [
+    -24.5,
+    -19.5
+   ],
+   [
+    -24.0,
+    21.5
+   ],
+   [
+    24.5,
+    21.5
+   ],
+   [
+    24.5,
+    -22.0
+   ]
+  ],
+  "areaM2": 2094
+ },
+ "podiums": [],
+ "osm": {
+  "name": "OneEleven",
+  "alt_name": "OneEleven",
+  "old_name": "Waterview Tower",
+  "addr:housenumber": "111",
+  "addr:street": "West Wacker Drive",
+  "building": "apartments",
+  "height": "192",
+  "building:levels": "60",
+  "building:material": "glass",
+  "wikidata": "Q2302438",
+  "wikipedia": "en:OneEleven",
+  "chicago:building_id": "857901"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2302438",
+  "label": "Waterview Tower",
+  "description": "high-rise luxury rental apartment tower located in downtown Chicago, Illinois",
+  "heightM": [
+   190.0
+  ],
+  "floors": [
+   60
+  ],
+  "year": "2014",
+  "architect": [
+   "Handel Architects"
+  ],
+  "images": [
+   "WaterviewChicago04 05 08.jpg"
+  ],
+  "commonsCategory": "OneEleven",
+  "enwiki": "OneEleven"
+ },
+ "wikipedia": {
+  "title": "OneEleven",
+  "infoboxImage": "OneEleven, Chicago in May 2016.jpg",
+  "infobox": {
+   "architecture_firm": "Handel Architects",
+   "floor_count": "58 (4 below ground)",
+   "completion_date": "2014"
+  },
+  "lead": "OneEleven (formerly 111 W. Wacker and Waterview Tower) is a luxury rental apartment tower located in downtown Chicago, Illinois. The building is located between LaSalle Street and Clark Street, adjacent to River North and directly on the Chicago River.\n\nThe building was developed by Related Midwest in a joint venture with Clark Wacker LLC and designed by architect Gary Handel of Handel Architects LLP. Kara Mann of Kara Mann Design was selected for interior design. OneEleven was completed in 2014.\n\nOneEleven stands tall, with 504 units throughout located on 60 stories. The building has 470 total parking spaces, approximately of amenity space, and of retail space. The tower was built on Wacker Drive, between LaSalle Street and Clark Street, where a parking lot had been. The building's official address is 111 W. Wacker Drive.",
+  "sections": {
+   "Design and architecture": "OneEleven was designed as a retrofit for the abandoned Waterview Tower project, designed by Thomas Hoepf of Teng and Associates, Inc., and developed in association with Waterview LLC, of which only 26 floors were ever completed. The old building was salvaged and renovated. The original stone façade of the building was removed in favor of a glass exterior, and an additional 34 floors were added to its height. Where the old and new sections of building meet there is an amenities level with indoor pool, sun deck, fire pit and outdoor kitchens."
+  }
+ },
+ "city": {
+  "address": "101-111 W WACKER DR",
+  "name": "Waterview Tower / Shangri-la Hotel Condominiums",
+  "stories": 0.0,
+  "yearBuilt": 2007.0
+ },
+ "photos": [
+  {
+   "file": "OneEleven, Chicago in May 2016.jpg",
+   "cache": "photos/b97_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:OneEleven%2C_Chicago_in_May_2016.jpg"
+  },
+  {
+   "file": "WaterviewChicago04 05 08.jpg",
+   "cache": "photos/b97_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:WaterviewChicago04_05_08.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 192.0,
+  "osm": 192.0,
+  "wikidata": 190.0
+ }
+}

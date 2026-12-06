@@ -1,0 +1,51 @@
+{
+ "id": "680_north_lake_shore_drive",
+ "building": "b67",
+ "name": "680 North Lake Shore Drive",
+ "address": "680 North Lake Shore Drive",
+ "replaces": [
+  "b67"
+ ],
+ "heightM": 110.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8a6f58",
+  "glass": "#2c3339",
+  "floorM": 3.6,
+  "bayM": 2.4,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -84.5,
+     -32.5
+    ],
+    [
+     -83.5,
+     34.5
+    ],
+    [
+     84.5,
+     32.0
+    ],
+    [
+     52.0,
+     -34.5
+    ]
+   ],
+   "min": 0,
+   "top": 110.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/151989532",
+  "Wikidata Q4642314",
+  "Wikipedia: 680 North Lake Shore Drive",
+  "Photo: https://commons.wikimedia.org/wiki/File:American_Furniture_Mart_Building_2.JPG"
+ ],
+ "review": "Photo: brown brick block with Gothic tower (American Furniture Mart); tower not in the data, single prism."
+}

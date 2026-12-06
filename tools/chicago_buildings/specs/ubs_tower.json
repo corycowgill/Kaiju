@@ -1,0 +1,83 @@
+{
+ "id": "ubs_tower",
+ "building": "b55",
+ "name": "UBS Tower",
+ "address": "1 North Wacker Drive",
+ "replaces": [
+  "b55"
+ ],
+ "heightM": 198.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a5d6b",
+  "wall": "#aeb6bb",
+  "spandrel": "#566b7a",
+  "floorM": 4.0,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -41.5,
+     -15.0
+    ],
+    [
+     -43.0,
+     5.0
+    ],
+    [
+     -40.5,
+     25.0
+    ],
+    [
+     41.5,
+     24.0
+    ],
+    [
+     43.5,
+     10.5
+    ],
+    [
+     41.0,
+     -17.5
+    ],
+    [
+     35.5,
+     -17.5
+    ],
+    [
+     35.0,
+     -21.5
+    ],
+    [
+     -17.0,
+     -20.5
+    ],
+    [
+     -17.0,
+     -24.0
+    ],
+    [
+     -36.0,
+     -24.0
+    ],
+    [
+     -35.5,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 198.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147013360",
+  "Wikidata Q1876150",
+  "Wikipedia: One North Wacker",
+  "Photo: https://commons.wikimedia.org/wiki/File:1_North_Wacker.jpg"
+ ],
+ "review": "Photo: dark grey-blue glass, steel grid."
+}

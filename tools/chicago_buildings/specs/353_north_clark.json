@@ -1,0 +1,59 @@
+{
+ "id": "353_north_clark",
+ "building": "b86",
+ "name": "353 North Clark",
+ "address": "353 North Clark Street",
+ "replaces": [
+  "b86"
+ ],
+ "heightM": 190.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#566f74",
+  "wall": "#a9b3b5",
+  "spandrel": "#647e83",
+  "floorM": 4.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     32.0,
+     -21.0
+    ],
+    [
+     -31.5,
+     -20.0
+    ],
+    [
+     -32.0,
+     -16.0
+    ],
+    [
+     -30.5,
+     19.5
+    ],
+    [
+     -17.0,
+     21.0
+    ],
+    [
+     32.5,
+     18.5
+    ]
+   ],
+   "min": 0,
+   "top": 190.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/153320986",
+  "Wikidata Q4635502",
+  "Wikipedia: 353 North Clark",
+  "Photo: https://commons.wikimedia.org/wiki/File:353_North_Clark%2C_Chicago.jpg"
+ ],
+ "review": "Photo: grey-green glass, notched corner."
+}

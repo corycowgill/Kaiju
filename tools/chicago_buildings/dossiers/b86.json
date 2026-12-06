@@ -1,0 +1,184 @@
+{
+ "building": "b86",
+ "name": "353 North Clark",
+ "osmRef": "way/153320986",
+ "layout": {
+  "xz": [
+   -155.9,
+   -285.8
+  ],
+  "heightM": 190.0,
+  "levels": 44,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    32.0,
+    -21.0
+   ],
+   [
+    -31.5,
+    -20.0
+   ],
+   [
+    -32.0,
+    -16.0
+   ],
+   [
+    -30.5,
+    19.5
+   ],
+   [
+    -17.0,
+    21.0
+   ],
+   [
+    32.5,
+    18.5
+   ]
+  ],
+  "areaM2": 2565
+ },
+ "podiums": [],
+ "osm": {
+  "name": "353 North Clark",
+  "addr:housenumber": "353",
+  "addr:street": "North Clark Street",
+  "building": "office",
+  "height": "182",
+  "building:levels": "44",
+  "start_date": "2009",
+  "building:colour": "#84A6B5",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q4635502",
+  "wikipedia": "en:353 North Clark",
+  "chicago:building_id": "886000"
+ },
+ "parts": [
+  {
+   "osm": "way/285872981",
+   "poly": [
+    [
+     -18.61,
+     13.19
+    ],
+    [
+     20.36,
+     12.48
+    ],
+    [
+     22.29,
+     11.37
+    ],
+    [
+     23.27,
+     10.2
+    ],
+    [
+     23.99,
+     8.19
+    ],
+    [
+     23.28,
+     -10.63
+    ],
+    [
+     22.79,
+     -12.54
+    ],
+    [
+     21.56,
+     -13.89
+    ],
+    [
+     19.38,
+     -14.74
+    ],
+    [
+     -18.99,
+     -14.03
+    ],
+    [
+     -20.79,
+     -13.53
+    ],
+    [
+     -21.89,
+     -12.38
+    ],
+    [
+     -22.86,
+     -10.45
+    ],
+    [
+     -22.74,
+     8.02
+    ],
+    [
+     -21.91,
+     10.84
+    ],
+    [
+     -20.86,
+     12.13
+    ]
+   ],
+   "top": 190.0,
+   "min": 0.0,
+   "areaM2": 1245,
+   "roof_shape": "flat",
+   "colour": "#C5CBD3",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.49,
+ "partsTopM": 190.0,
+ "wikidata": {
+  "id": "Q4635502",
+  "label": "353 North Clark",
+  "description": "building in Illinois, United States",
+  "heightM": [
+   624.0,
+   190.0
+  ],
+  "floors": [
+   45
+  ],
+  "images": [
+   "353 North Clark, Chicago.jpg"
+  ],
+  "commonsCategory": "353 North Clark",
+  "enwiki": "353 North Clark"
+ },
+ "wikipedia": {
+  "title": "353 North Clark",
+  "infoboxImage": "353 north clark street.jpg",
+  "infobox": {
+   "architect": "Dirk Lohan of Lohan Anderson",
+   "floor_count": "45",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 45",
+   "completion_date": "|est_completion ="
+  },
+  "lead": "353 North Clark is a tall skyscraper in Chicago, Illinois. The building began construction in 2007 and was completed in 2009. It has 45 floors with a total of of floorspace. In 2014, Empire, a TV series created for FOX, began filming in its lobby."
+ },
+ "city": {
+  "address": "353-353 N CLARK ST",
+  "name": "353 NORTH CLARK",
+  "stories": 46.0,
+  "yearBuilt": 2008.0
+ },
+ "photos": [
+  {
+   "file": "353 North Clark, Chicago.jpg",
+   "cache": "photos/b86_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:353_North_Clark%2C_Chicago.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 190.0,
+  "osm": 182.0,
+  "parts": 190.0,
+  "wikidata": 624.0
+ }
+}

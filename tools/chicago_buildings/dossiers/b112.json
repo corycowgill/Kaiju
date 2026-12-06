@@ -1,0 +1,232 @@
+{
+ "building": "b112",
+ "name": "NBC Tower",
+ "osmRef": "way/153567403",
+ "layout": {
+  "xz": [
+   -4.7,
+   -307.1
+  ],
+  "heightM": 151.5,
+  "levels": 37,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -35.0,
+    -14.5
+   ],
+   [
+    -38.0,
+    1.5
+   ],
+   [
+    -31.0,
+    21.5
+   ],
+   [
+    31.5,
+    19.0
+   ],
+   [
+    31.5,
+    13.0
+   ],
+   [
+    36.0,
+    13.0
+   ],
+   [
+    38.0,
+    -5.0
+   ],
+   [
+    31.0,
+    -21.5
+   ],
+   [
+    -31.5,
+    -20.5
+   ],
+   [
+    -31.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 2887
+ },
+ "podiums": [],
+ "osm": {
+  "name": "NBC Tower",
+  "addr:housenumber": "454",
+  "addr:street": "North Columbus Drive",
+  "building": "office",
+  "height": "151.5",
+  "building:levels": "37",
+  "architect": "Skidmore, Owings & Merrill",
+  "wikidata": "Q1810949",
+  "wikipedia": "en:NBC Tower",
+  "chicago:building_id": "349416",
+  "amenity": "studio"
+ },
+ "parts": [
+  {
+   "osm": "way/153567403",
+   "poly": [
+    [
+     -35.23,
+     -14.56
+    ],
+    [
+     -31.25,
+     -14.6
+    ],
+    [
+     -31.35,
+     -20.61
+    ],
+    [
+     31.22,
+     -21.57
+    ],
+    [
+     31.64,
+     -16.01
+    ],
+    [
+     35.96,
+     -16.07
+    ],
+    [
+     36.02,
+     -6.85
+    ],
+    [
+     37.79,
+     -4.97
+    ],
+    [
+     37.92,
+     3.35
+    ],
+    [
+     36.31,
+     5.2
+    ],
+    [
+     36.02,
+     13.04
+    ],
+    [
+     31.61,
+     13.16
+    ],
+    [
+     31.66,
+     18.98
+    ],
+    [
+     24.3,
+     19.31
+    ],
+    [
+     10.63,
+     19.93
+    ],
+    [
+     -0.19,
+     20.16
+    ],
+    [
+     -31.08,
+     21.28
+    ],
+    [
+     -31.14,
+     15.72
+    ],
+    [
+     -34.57,
+     15.79
+    ],
+    [
+     -34.79,
+     7.29
+    ],
+    [
+     -36.93,
+     4.81
+    ],
+    [
+     -37.89,
+     1.47
+    ],
+    [
+     -36.94,
+     -3.05
+    ],
+    [
+     -34.91,
+     -5.01
+    ]
+   ],
+   "top": 151.5,
+   "min": 0.0,
+   "areaM2": 2876,
+   "name": "NBC Tower"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 151.5,
+ "wikidata": {
+  "id": "Q1810949",
+  "label": "NBC Tower",
+  "description": "Office tower in Chicago, Illinois, U.S.",
+  "heightM": [
+   191.0,
+   171.0,
+   160.0
+  ],
+  "floors": [
+   37
+  ],
+  "year": "1989",
+  "style": [
+   "postmodern architecture"
+  ],
+  "images": [
+   "NBCTowerJuly.jpg"
+  ],
+  "commonsCategory": "NBC Tower",
+  "enwiki": "NBC Tower"
+ },
+ "wikipedia": {
+  "title": "NBC Tower",
+  "infoboxImage": "NBC Tower 070723.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "architectural_style": "Art Deco",
+   "floor_count": "37",
+   "completion_date": "1989"
+  },
+  "lead": "Ron Magers, Carol Marin, John Coleman, and Mark Giangreco. Telemundo O&O WSNS-TV has also occupied the building since its purchase by NBC in 2001, and NBC's former radio properties, WKQX, and WLUP-FM, continue to maintain studios in the tower.\nThe design, by Adrian D. Smith of Skidmore, Owings & Merrill, is in the Art Deco style and bears a marked similarity to 30 Rockefeller Plaza in New York City, which is NBC's global headquarters. The tower is further enhanced by the use of limestone piers and recessed tinted glass with granite spandrels. The building takes additional cues from the nearby landmark Tribune Tower with the use of flying buttresses. A broadcast tower and spire tops the skyscraper. WMAQ and WSNS have STL and satellite facilities on the roof; the STLs link to WMAQ and WSNS's transmitter facilities atop the Willis Tower. WMAQ-AM (now WSCR) and STL were located in the building until 2006, when they relocated to Two Prudential Plaza.\nLocated in the Cityfront Plaza area, the building contains of space and three floors of underground parking with 261 spaces. Connected to the main tower is a four-story radio and television broadcasting facility where WSNS's newscasts and WMAQ's newscasts are currently taped, and was the former recording facility for Jerry Springer and The Steve Wilkos Show before their tax credit-influenced move to Stamford, Connecticut in 2009. It was also home to the 1990s syndicated improv/sketch show Kwik Witz, The Jenny Jones Show until its cancellation in 2003, Steve Harvey until its move to Los Angeles in 2017, and Judge Mathis until its cancellation in 2023.\nImage:NBC Building 060912.jpg| Looking north at night\nImage:NBC Chicago.jpg| Looking east\nImage:NBCTowerJuly.jpg| Looking north\nImage:NBC Tower Entrance.JPG| Columbus Drive entrance"
+ },
+ "city": {
+  "address": "454-454 N COLUMBUS DR",
+  "name": "NBC TOWER",
+  "stories": 37.0,
+  "yearBuilt": 1988.0
+ },
+ "photos": [
+  {
+   "file": "NBC Tower 070723.jpg",
+   "cache": "photos/b112_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:NBC_Tower_070723.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 151.5,
+  "osm": 151.5,
+  "parts": 151.5,
+  "wikidata": 191.0
+ }
+}

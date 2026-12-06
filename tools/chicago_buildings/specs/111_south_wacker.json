@@ -1,0 +1,67 @@
+{
+ "id": "111_south_wacker",
+ "building": "b72",
+ "name": "111 South Wacker",
+ "address": "111 South Wacker Drive",
+ "replaces": [
+  "b72"
+ ],
+ "heightM": 207.6,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3c6890",
+  "wall": "#b9c6d0",
+  "spandrel": "#4a779e",
+  "floorM": 4.0,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.0,
+     -23.5
+    ],
+    [
+     -24.5,
+     23.5
+    ],
+    [
+     -15.0,
+     23.5
+    ],
+    [
+     -15.0,
+     28.0
+    ],
+    [
+     25.0,
+     27.5
+    ],
+    [
+     24.0,
+     -29.0
+    ],
+    [
+     -16.0,
+     -28.0
+    ],
+    [
+     -16.0,
+     -23.5
+    ]
+   ],
+   "min": 0,
+   "top": 207.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/64887962",
+  "Wikidata Q170442",
+  "Wikipedia: 111 South Wacker Drive",
+  "Photo: https://commons.wikimedia.org/wiki/File:111_south_wacker_chicago.jpg"
+ ],
+ "review": "Photo: blue glass with stainless fins."
+}

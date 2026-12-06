@@ -1,0 +1,79 @@
+{
+ "id": "salesforce_tower",
+ "building": "b60",
+ "name": "Salesforce Tower",
+ "address": "333 West Wolf Point Plaza",
+ "replaces": [
+  "b60"
+ ],
+ "heightM": 255.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f6d94",
+  "wall": "#aebfcc",
+  "spandrel": "#4c7ba2",
+  "floorM": 4.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.5,
+     30.0
+    ],
+    [
+     5.5,
+     31.5
+    ],
+    [
+     5.5,
+     30.0
+    ],
+    [
+     13.0,
+     29.5
+    ],
+    [
+     13.0,
+     26.0
+    ],
+    [
+     18.5,
+     26.0
+    ],
+    [
+     17.5,
+     -30.5
+    ],
+    [
+     -0.5,
+     -32.0
+    ],
+    [
+     -18.5,
+     -30.0
+    ],
+    [
+     -17.5,
+     26.5
+    ],
+    [
+     -12.5,
+     26.5
+    ]
+   ],
+   "min": 0,
+   "top": 255.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/839664090",
+  "Wikidata Q17039466",
+  "Wikipedia: Salesforce Tower Chicago",
+  "Photo: https://commons.wikimedia.org/wiki/File:Chicago%2C_Illinois%2C_U.S._%282023%29_-_111~3.jpg"
+ ],
+ "review": "Photo: blue glass, faceted crown (no OSM parts: single prism)."
+}

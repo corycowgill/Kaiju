@@ -1,0 +1,171 @@
+{
+ "building": "b88",
+ "name": "55 East Erie",
+ "osmRef": "way/210680704",
+ "layout": {
+  "xz": [
+   -88.9,
+   -395.2
+  ],
+  "heightM": 197.0,
+  "levels": 57,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -45.5,
+    5.0
+   ],
+   [
+    2.5,
+    4.5
+   ],
+   [
+    3.0,
+    16.0
+   ],
+   [
+    46.0,
+    15.0
+   ],
+   [
+    45.5,
+    -16.5
+   ],
+   [
+    -46.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 2339
+ },
+ "podiums": [],
+ "osm": {
+  "name": "55 East Erie",
+  "addr:housenumber": "55",
+  "addr:street": "East Erie Street",
+  "building": "apartments",
+  "height": "197",
+  "building:levels": "57",
+  "wikidata": "Q1839186",
+  "wikipedia": "en:55 East Erie Street",
+  "chicago:building_id": "815139"
+ },
+ "parts": [
+  {
+   "osm": "way/686189836",
+   "poly": [
+    [
+     -0.67,
+     -15.27
+    ],
+    [
+     -0.3,
+     5.28
+    ],
+    [
+     0.1,
+     17.24
+    ],
+    [
+     45.09,
+     16.16
+    ],
+    [
+     45.03,
+     12.46
+    ],
+    [
+     44.91,
+     4.73
+    ],
+    [
+     44.7,
+     -9.4
+    ],
+    [
+     44.62,
+     -14.09
+    ],
+    [
+     44.59,
+     -16.31
+    ]
+   ],
+   "top": 197.0,
+   "min": 0.0,
+   "areaM2": 1469
+  },
+  {
+   "osm": "way/686189832",
+   "poly": [
+    [
+     -0.67,
+     -15.27
+    ],
+    [
+     -0.3,
+     5.28
+    ],
+    [
+     -39.72,
+     6.27
+    ],
+    [
+     -40.13,
+     -12.24
+    ],
+    [
+     -40.18,
+     -14.65
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 819
+  }
+ ],
+ "partsCoverage": 0.98,
+ "partsTopM": 197.0,
+ "wikidata": {
+  "id": "Q1839186",
+  "label": "55 East Erie Street",
+  "description": "all-residential skyscraper in Chicago",
+  "floors": [
+   56
+  ],
+  "year": "2004",
+  "images": [
+   "20080514 Foot of Rush Street & 55 East Erie.JPG"
+  ],
+  "commonsCategory": "55 East Erie",
+  "enwiki": "55 East Erie Street"
+ },
+ "wikipedia": {
+  "title": "55 East Erie Street",
+  "infoboxImage": "20080514 Foot of Rush Street & 55 East Erie.JPG",
+  "infobox": {
+   "architect": "Fujikawa Johnson & Associates Searl & Associates Architects, PC",
+   "floor_count": "56",
+   "completion_date": "2004"
+  },
+  "lead": "55 East Erie is an all-residential skyscraper in Chicago. It is at . Designed by Fujikawa Johnson & Associates and Searl & Associates Architects, the 56 story building was completed in 2004 and is the fourth-tallest all-residential building in the United States after Trump World Tower in New York City, One Museum Park in Chicago, and the nearby 340 on the Park completed in 2007 in Chicago.\n\nThe design called for flying buttresses around the mechanical penthouse, which were eventually dropped. Early on, the building was envisioned as much taller in order to house a Mandarin Oriental hotel, but a deal was never struck.\n\n55 East Erie has 194 residential units, including seven floors of split story penthouse homes. The building also features four “Skyhomes,” each a unique four story townhome with its own elevator. Amenities for residents include a swimming pool, fitness center, men's and women's locker rooms each with their own steam room, and a hospitality room."
+ },
+ "city": {
+  "address": "55-55 E ERIE ST",
+  "name": "55 E ERIE",
+  "stories": 8.0,
+  "yearBuilt": 2002.0
+ },
+ "photos": [
+  {
+   "file": "20080514 Foot of Rush Street & 55 East Erie.JPG",
+   "cache": "photos/b88_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20080514_Foot_of_Rush_Street_%26_55_East_Erie.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 197.0,
+  "osm": 197.0,
+  "parts": 197.0
+ }
+}

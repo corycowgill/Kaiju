@@ -1,0 +1,60 @@
+{
+ "id": "one_bennett_park",
+ "building": "b49",
+ "name": "One Bennett Park",
+ "address": "451 East Grand Avenue",
+ "replaces": [
+  "b49"
+ ],
+ "heightM": 257.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#e0d8c6",
+  "glass": "#39424b",
+  "spandrel": "#cfc6b2",
+  "mullion": 0.4,
+  "spandrelH": 0.3,
+  "floorM": 3.5,
+  "bayM": 1.9
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -33.0,
+     -30.0
+    ],
+    [
+     -33.0,
+     -8.0
+    ],
+    [
+     6.5,
+     -8.0
+    ],
+    [
+     7.0,
+     30.5
+    ],
+    [
+     33.5,
+     30.0
+    ],
+    [
+     32.0,
+     -31.0
+    ]
+   ],
+   "min": 0,
+   "top": 257.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/509906353",
+  "Wikipedia: One Bennett Park",
+  "Photo: https://commons.wikimedia.org/wiki/File:One_bennett_park_for_cropping.jpg"
+ ],
+ "review": "Photo: cream precast piers, dark windows, stepped Deco-style crown (OSM parts cover half: single prism, setbacks to add)."
+}

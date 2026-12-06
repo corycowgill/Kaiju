@@ -1,0 +1,152 @@
+{
+ "id": "the_fordham",
+ "building": "b69",
+ "name": "The Fordham",
+ "address": "11-25 East Superior Street",
+ "replaces": [
+  "b69"
+ ],
+ "heightM": 187.2,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8cdb5",
+  "glass": "#3b444c",
+  "floorM": 3.3,
+  "bayM": 1.9,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -11.24,
+     -11.13
+    ],
+    [
+     -11.57,
+     -28.72
+    ],
+    [
+     -11.64,
+     -31.63
+    ],
+    [
+     13.67,
+     -32.18
+    ],
+    [
+     13.75,
+     -28.32
+    ],
+    [
+     28.83,
+     -28.65
+    ],
+    [
+     29.42,
+     -2.29
+    ],
+    [
+     28.01,
+     -2.26
+    ],
+    [
+     13.66,
+     -2.18
+    ],
+    [
+     13.55,
+     -7.7
+    ],
+    [
+     1.54,
+     -7.15
+    ],
+    [
+     1.54,
+     -11.46
+    ]
+   ],
+   "min": 0.0,
+   "top": 187.2
+  },
+  {
+   "poly": [
+    [
+     -11.57,
+     -28.72
+    ],
+    [
+     -23.82,
+     -28.45
+    ],
+    [
+     -23.38,
+     -8.88
+    ],
+    [
+     -29.62,
+     -8.75
+    ],
+    [
+     -29.39,
+     0.98
+    ],
+    [
+     -17.8,
+     0.73
+    ],
+    [
+     -17.08,
+     32.59
+    ],
+    [
+     27.77,
+     31.61
+    ],
+    [
+     27.53,
+     21.02
+    ],
+    [
+     28.53,
+     20.99
+    ],
+    [
+     28.01,
+     -2.26
+    ],
+    [
+     13.66,
+     -2.18
+    ],
+    [
+     13.55,
+     -7.7
+    ],
+    [
+     1.54,
+     -7.15
+    ],
+    [
+     1.54,
+     -11.46
+    ],
+    [
+     -11.24,
+     -11.13
+    ]
+   ],
+   "min": 0.0,
+   "top": 50.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210680523",
+  "Wikidata Q866660",
+  "Wikipedia: The Fordham"
+ ],
+ "review": "No Commons photo; facade from the tags and the written record, low confidence: recheck when a photo is found. Cream precast residential tower with mansard crown."
+}

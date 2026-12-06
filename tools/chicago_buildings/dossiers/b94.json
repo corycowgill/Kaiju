@@ -1,0 +1,110 @@
+{
+ "building": "b94",
+ "name": "Madison Plaza",
+ "osmRef": "way/124873925",
+ "layout": {
+  "xz": [
+   -225.3,
+   -139.7
+  ],
+  "heightM": 182.0,
+  "levels": 44,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -27.0,
+    -18.5
+   ],
+   [
+    -25.0,
+    -18.5
+   ],
+   [
+    -24.5,
+    27.0
+   ],
+   [
+    -0.5,
+    26.5
+   ],
+   [
+    -1.0,
+    21.0
+   ],
+   [
+    22.0,
+    20.5
+   ],
+   [
+    21.5,
+    -1.0
+   ],
+   [
+    26.5,
+    -1.5
+   ],
+   [
+    26.0,
+    -25.5
+   ],
+   [
+    -27.0,
+    -26.0
+   ]
+  ],
+  "areaM2": 2433
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Madison Plaza",
+  "addr:housenumber": "200",
+  "addr:street": "West Madison Street",
+  "building": "commercial",
+  "height": "182",
+  "building:levels": "44",
+  "wikidata": "Q2672118",
+  "wikipedia": "en:200 West Madison",
+  "chicago:building_id": "356168"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2672118",
+  "label": "Madison Plaza",
+  "description": "skyscraper in Chicago, Illinois",
+  "floors": [
+   45
+  ],
+  "year": "1982",
+  "images": [
+   "Madison Plaza, Chicago.jpg"
+  ],
+  "enwiki": "200 West Madison"
+ },
+ "wikipedia": {
+  "title": "200 West Madison",
+  "infoboxImage": "Madison Plaza, Chicago.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "45",
+   "completion_date": "1982{{cite web|url=http://www.glasssteelandstone.com/BuildingDetail/1152.php|archive-url=https://web.archive.org/web/20060313121422/http://www.glasssteelandston"
+  },
+  "lead": "200 West Madison is a skyscraper in Chicago, Illinois. The building rises 599 feet (182 m) in the Chicago Loop. It contains 45 floors, and was completed in 1982. 200 West Madison currently stands as the 52nd-tallest building in the city. The architectural firm who designed the building was Skidmore, Owings & Merrill, the same firm who designed Chicago's Willis Tower and John Hancock Center and the Burj Khalifa in Dubai.\n\nThe building was designed with a \"sawtooth edge,\" and incorporates six corners onto the southeast face of the building. Thus, the building has nine corner offices on most of its floors. Originally named \"Madison Plaza,\" the building was proposed to have a twin tower located on the lot situated south of the tower. However, plans for a second tower were ultimately abandoned. Six years later, in 1988, the Miglin-Beitler Skyneedle was proposed for construction on the same lot, adjacent to 200 West Madison. Plans called for 125-story tower that was to rise 2,000&nbsp;ft (610 m). However, that plan was also eventually cancelled. The lot is now the site of a parking garage.\n\n200 West Madison is the location of \"Dawn Shadows,\" a famous black metal sculpture created by Louise Berliawsky Nevelson. The sculpture was brought to the plaza in 1983."
+ },
+ "city": {
+  "address": "200-200 W MADISON ST",
+  "name": "MADISON PLAZA / HYATT OFFICES",
+  "stories": 44.0,
+  "yearBuilt": 1982.0
+ },
+ "photos": [
+  {
+   "file": "Madison Plaza, Chicago.jpg",
+   "cache": "photos/b94_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Madison_Plaza%2C_Chicago.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 182.0,
+  "osm": 182.0
+ }
+}

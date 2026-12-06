@@ -1,0 +1,57 @@
+{
+ "id": "150_n_riverside",
+ "building": "b59",
+ "name": "150 N Riverside",
+ "address": "150 North Riverside Plaza",
+ "replaces": [
+  "b59"
+ ],
+ "heightM": 226.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f84ad",
+  "wall": "#c4d2dc",
+  "spandrel": "#6394b8",
+  "floorM": 4.1,
+  "bayM": 1.5,
+  "mullion": 0.12
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.0,
+     -35.5
+    ],
+    [
+     -17.0,
+     37.0
+    ],
+    [
+     17.5,
+     36.0
+    ],
+    [
+     19.0,
+     26.0
+    ],
+    [
+     16.0,
+     -36.5
+    ]
+   ],
+   "min": 0,
+   "top": 226.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/330879260",
+  "Wikidata Q21011003",
+  "Wikipedia: 150 North Riverside",
+  "Photo: https://commons.wikimedia.org/wiki/File:150_North_Riverside%2C_Wolf_Point%2C_Chicago.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:150_N_RiversidePlaza_8_26_16.jpg"
+ ],
+ "review": "Photo: blue glass with vertical fins; the narrow core base is not modelled (single prism)."
+}

@@ -5,8 +5,8 @@ Writes / refreshes queue.json, keeping each entry's status and notes.
 
 usage: python3 tools/chicago_buildings/queue.py [--min-height 30] [--top 40]
 """
-import argparse, math, re
-from common import HEROES_JS, QUEUE, load_json, load_layout, poly_area, save_json, slug
+import argparse, math, os, re
+from common import DOSSIERS, HEROES_JS, QUEUE, load_json, load_layout, poly_area, save_json, slug
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--min-height', type=float, default=30, help='metres; shorter blocks stay kit pieces')
@@ -39,6 +39,8 @@ for b in L['buildings']:
         for k in ('status', 'hero', 'notes', 'path', 'batch'):
             if k in prev:
                 e[k] = prev[k]
+    if e['status'] == 'todo' and os.path.exists(os.path.join(DOSSIERS, b['id'] + '.json')):
+        e['status'] = 'researched'
     rows.append(e)
 rows.sort(key=lambda e: -e['score'])
 for i, e in enumerate(rows):

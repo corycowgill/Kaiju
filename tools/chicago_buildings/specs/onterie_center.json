@@ -1,0 +1,59 @@
+{
+ "id": "onterie_center",
+ "building": "b75",
+ "name": "Onterie Center",
+ "address": "446 East Ontario Street",
+ "replaces": [
+  "b75"
+ ],
+ "heightM": 173.74,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9b2a4",
+  "glass": "#3d464d",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.62
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -37.5,
+     -31.0
+    ],
+    [
+     -36.5,
+     32.5
+    ],
+    [
+     37.5,
+     31.0
+    ],
+    [
+     36.5,
+     -0.5
+    ],
+    [
+     3.5,
+     0.5
+    ],
+    [
+     3.0,
+     -32.0
+    ]
+   ],
+   "min": 0,
+   "top": 173.74
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/159798681",
+  "Wikidata Q2240739",
+  "Wikipedia: Axis Apartments",
+  "Photo: https://commons.wikimedia.org/wiki/File:Onterie_Center.jpg"
+ ],
+ "review": "Photo: concrete tube with punched windows and diagonal infill bracing (diagonals not drawn)."
+}
