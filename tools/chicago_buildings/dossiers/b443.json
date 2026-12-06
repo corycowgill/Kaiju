@@ -1,0 +1,76 @@
+{
+ "building": "b443",
+ "name": "Northern Trust Bank",
+ "osmRef": "way/124865495",
+ "layout": {
+  "xz": [
+   -203.9,
+   -111.1
+  ],
+  "heightM": 49.5,
+  "levels": 13,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -24.5,
+    -27.5
+   ],
+   [
+    -23.0,
+    28.5
+   ],
+   [
+    24.5,
+    28.0
+   ],
+   [
+    23.5,
+    -28.0
+   ]
+  ],
+  "areaM2": 2675
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Northern Trust Bank",
+  "addr:housenumber": "150-156",
+  "addr:street": "West Monroe Street",
+  "building": "office",
+  "building:levels": "13",
+  "wikidata": "Q970695",
+  "wikipedia": "en:Northern Trust",
+  "chicago:building_id": "357386"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q970695",
+  "label": "Northern Trust",
+  "description": "American financial services company",
+  "year": "1889",
+  "images": [
+   "Northern Trust Company Building (51574881733).jpg"
+  ],
+  "enwiki": "Northern Trust"
+ },
+ "wikipedia": {
+  "title": "Northern Trust",
+  "infoboxImage": "Northern Trust Company Building (51574881733).jpg",
+  "lead": "Northern Trust Corporation is an American financial services company headquartered in Chicago, Illinois, that caters to corporations, institutional investors, and ultra-high-net-worth individuals. Northern Trust is one of the largest banking institutions in the United States and one of the oldest banks in continuous operation. As of December 31, 2025, it had $1.8trillion in assets under management and $14.9trillion in assets under custody. Northern Trust Corporation is incorporated in Delaware.\n\nThe company has offices in 24 US states and 22 international offices across countries in Canada, Europe, the Middle East, and the Asia-Pacific region. It is ranked 317 on the Fortune 500 as of late 2025."
+ },
+ "city": {
+  "address": "150-156 W MONROE ST",
+  "name": "NORTHERN TRUST BANK",
+  "stories": 13.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [
+  {
+   "file": "Northern Trust Company Building (51574881733).jpg",
+   "cache": "photos/b443_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Northern_Trust_Company_Building_%2851574881733%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 49.5
+ }
+}

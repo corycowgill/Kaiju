@@ -1,0 +1,73 @@
+{
+ "building": "b446",
+ "name": "Chicago Transit Authority Headquarters",
+ "osmRef": "way/210270507",
+ "layout": {
+  "xz": [
+   -358,
+   -205.3
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -22.5,
+    -35.0
+   ],
+   [
+    -21.0,
+    36.0
+   ],
+   [
+    22.5,
+    35.0
+   ],
+   [
+    21.0,
+    -36.0
+   ]
+  ],
+  "areaM2": 3090
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chicago Transit Authority Headquarters",
+  "addr:housenumber": "567",
+  "addr:street": "West Lake Street",
+  "building": "office",
+  "building:levels": "12",
+  "building:material": "glass",
+  "wikidata": "Q117309",
+  "wikipedia": "en:Chicago Transit Authority",
+  "chicago:building_id": "834537",
+  "website": "https://www.transitchicago.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q117309",
+  "label": "Chicago Transit Authority",
+  "description": "operator of mass transit in Cook County, Illinois",
+  "year": "1947",
+  "images": [
+   "Washington-LaSalle CTA Stop.jpg"
+  ],
+  "commonsCategory": "Chicago Transit Authority",
+  "enwiki": "Chicago Transit Authority"
+ },
+ "wikipedia": {
+  "title": "Chicago Transit Authority",
+  "lead": "The Chicago Transit Authority (CTA) is a public transit agency in Chicago, Illinois, United States and one of the three service boards of the Northern Illinois Transit Authority (NITA). It operates the Chicago \"L\" rapid transit system and CTA bus services.\n\nThe CTA was established as an independent governmental agency by the Metropolitan Transportation Act passed by the Illinois General Assembly on April 12, 1945. It started operations on October 1, 1947, upon the purchase and combination of the transportation assets of the Chicago Rapid Transit Company and the Chicago Surface Lines streetcar system. In 1952, CTA purchased the assets of the Chicago Motor Coach Company, resulting in a fully unified system. As of 2026, the CTA is one of the three service boards overseen by the Northern Illinois Transit Authority (NITA), along with Metra commuter rail and Pace Suburban Bus.\n\nIn , the system had a ridership of , or about per weekday as of ."
+ },
+ "city": null,
+ "photos": [
+  {
+   "file": "Washington-LaSalle CTA Stop.jpg",
+   "cache": "photos/b446_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Washington-LaSalle_CTA_Stop.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 45.5
+ }
+}

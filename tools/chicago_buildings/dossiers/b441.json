@@ -1,0 +1,65 @@
+{
+ "building": "b441",
+ "name": "Cityview",
+ "osmRef": "way/173328313",
+ "layout": {
+  "xz": [
+   43.2,
+   -307.5
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    21.5,
+    -30.5
+   ],
+   [
+    -23.5,
+    -29.5
+   ],
+   [
+    -27.5,
+    -26.0
+   ],
+   [
+    -25.0,
+    31.0
+   ],
+   [
+    5.0,
+    30.5
+   ],
+   [
+    27.5,
+    27.0
+   ],
+   [
+    25.0,
+    -25.0
+   ]
+  ],
+  "areaM2": 3131
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Cityview",
+  "addr:housenumber": "440",
+  "addr:street": "North McClurg Court",
+  "building": "apartments",
+  "building:levels": "12",
+  "chicago:building_id": "348534"
+ },
+ "parts": [],
+ "city": {
+  "address": "440-480 N MC CLURG CT",
+  "name": "CITYVIEW",
+  "stories": 12.0,
+  "yearBuilt": 1989.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

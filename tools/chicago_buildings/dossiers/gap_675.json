@@ -1,0 +1,45 @@
+{
+ "building": "gap_675",
+ "name": "Optima Center 2",
+ "osmRef": "way/310094889",
+ "layout": {
+  "xz": [
+   -10.2,
+   -337.2
+  ],
+  "heightM": 80.0,
+  "levels": 21,
+  "heightSource": "cook:condo-units(239) ~21 storeys",
+  "footprint": [
+   [
+    -16.0,
+    -17.0
+   ],
+   [
+    -15.0,
+    18.0
+   ],
+   [
+    15.5,
+    16.5
+   ],
+   [
+    14.5,
+    -18.0
+   ]
+  ],
+  "areaM2": 1061
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Optima Center 2",
+  "addr:housenumber": "220",
+  "addr:street": "East Illinois Street",
+  "building": "apartments"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 80.0
+ }
+}

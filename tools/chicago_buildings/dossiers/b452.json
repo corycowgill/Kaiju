@@ -1,0 +1,49 @@
+{
+ "building": "b452",
+ "name": "",
+ "osmRef": "way/147399566",
+ "layout": {
+  "xz": [
+   -71,
+   -252.9
+  ],
+  "heightM": 102.5,
+  "levels": 27,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -20.0,
+    7.5
+   ],
+   [
+    20.0,
+    7.5
+   ],
+   [
+    20.0,
+    -8.0
+   ],
+   [
+    -15.0,
+    -7.0
+   ],
+   [
+    -20.0,
+    -1.0
+   ]
+  ],
+  "areaM2": 582
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "320",
+  "addr:street": "North Michigan Avenue",
+  "building": "yes",
+  "building:levels": "27"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 102.5
+ }
+}

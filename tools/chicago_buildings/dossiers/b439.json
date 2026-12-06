@@ -1,0 +1,66 @@
+{
+ "building": "b439",
+ "name": "Washington-Madison-Wells Self Park",
+ "osmRef": "way/147095652",
+ "layout": {
+  "xz": [
+   -209.8,
+   -141.9
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -24.5,
+    35.5
+   ],
+   [
+    -20.5,
+    39.5
+   ],
+   [
+    26.0,
+    38.5
+   ],
+   [
+    25.0,
+    -16.0
+   ],
+   [
+    -6.5,
+    -15.5
+   ],
+   [
+    -7.0,
+    -39.5
+   ],
+   [
+    -25.5,
+    -39.0
+   ]
+  ],
+  "areaM2": 3186
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Washington-Madison-Wells Self Park",
+  "addr:housenumber": "172",
+  "addr:street": "West Madison Street",
+  "building": "parking",
+  "building:levels": "12",
+  "chicago:building_id": "355594",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "city": {
+  "address": "172-190 W MADISON ST",
+  "name": "PARKING GARAGE",
+  "stories": 12.0,
+  "yearBuilt": 1940.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

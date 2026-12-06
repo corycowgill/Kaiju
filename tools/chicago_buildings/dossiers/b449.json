@@ -1,0 +1,48 @@
+{
+ "building": "b449",
+ "name": "The Lofts at Museum Park 1",
+ "osmRef": "way/151543016",
+ "layout": {
+  "xz": [
+   -38.8,
+   231.5
+  ],
+  "heightM": 57.0,
+  "levels": 15,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    25.5,
+    -19.0
+   ],
+   [
+    -25.5,
+    -18.0
+   ],
+   [
+    -25.0,
+    19.5
+   ],
+   [
+    26.0,
+    18.5
+   ]
+  ],
+  "areaM2": 1913
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Lofts at Museum Park 1",
+  "addr:housenumber": "125",
+  "addr:street": "East 13th Street",
+  "building": "apartments",
+  "building:levels": "15",
+  "chicago:building_id": "824983"
+ },
+ "parts": [],
+ "city": null,
+ "photos": [],
+ "heights": {
+  "layout": 57.0
+ }
+}

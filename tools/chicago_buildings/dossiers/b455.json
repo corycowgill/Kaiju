@@ -1,0 +1,54 @@
+{
+ "building": "b455",
+ "name": "The Godfrey Hotel Chicago",
+ "osmRef": "way/210680513",
+ "layout": {
+  "xz": [
+   -188.8,
+   -410.8
+  ],
+  "heightM": 61.0,
+  "levels": 16,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    27.0,
+    -15.5
+   ],
+   [
+    -28.0,
+    -14.5
+   ],
+   [
+    -27.5,
+    15.0
+   ],
+   [
+    27.5,
+    14.0
+   ]
+  ],
+  "areaM2": 1623
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Godfrey Hotel Chicago",
+  "addr:housenumber": "127",
+  "addr:street": "West Huron Street",
+  "building": "hotel",
+  "building:levels": "16",
+  "chicago:building_id": "886024",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "127-127 W HURON ST",
+  "name": "STAYBRIDGE SUITES",
+  "stories": 17.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 61.0
+ }
+}

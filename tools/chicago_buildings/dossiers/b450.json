@@ -1,0 +1,49 @@
+{
+ "building": "b450",
+ "name": "The Residences at Hudson & Huron",
+ "osmRef": "way/210308830",
+ "layout": {
+  "xz": [
+   -326.9,
+   -408.5
+  ],
+  "heightM": 61.0,
+  "levels": 16,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    28.0,
+    14.0
+   ],
+   [
+    28.0,
+    -15.5
+   ],
+   [
+    -28.5,
+    -14.5
+   ],
+   [
+    -27.5,
+    15.5
+   ]
+  ],
+  "areaM2": 1667
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Residences at Hudson & Huron",
+  "addr:housenumber": "451",
+  "addr:street": "West Huron Street",
+  "building": "apartments",
+  "building:levels": "16",
+  "chicago:building_id": "885960",
+  "website": "https://www.hudsonandhuron.com/"
+ },
+ "parts": [],
+ "city": null,
+ "photos": [],
+ "heights": {
+  "layout": 61.0
+ }
+}

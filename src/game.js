@@ -4202,12 +4202,34 @@ const _reducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers
 // What the kaiju brings down in wave mode: a landmark by name, a tower, and a run of buildings one after another
 const HV_RUN = { gap: 1.7, steps: [3, 5, 8, 12, 18, 25, 40], words: ['', '', 'RAMPAGE', 'DEMOLITION', 'CITY BLOCK GONE', 'UNSTOPPABLE', 'TOTAL HAVOC'] };
 const _hvRun = { n: 0, t: -99 };
+// Landmark callouts take turns: one is shown in full, then a pause, then the next. Several
+// falling within a second or two (a beam down a street of named buildings) wait in line, and
+// when more than one is waiting they are announced together as a count, not one after another.
+const HV_LANDMARK_GAP = 0.9; // seconds between one landmark callout ending and the next starting
+const _hvLandmarks = { queue: [], busyUntil: 0, timer: 0 };
+function landmarkCallout(name) {
+  const L = _hvLandmarks;
+  L.queue.push(name);
+  if (L.timer) return;
+  const next = () => {
+    L.timer = 0;
+    if (!L.queue.length) return;
+    const names = L.queue.splice(0);
+    if (names.length === 1) havocCallout(names[0].toUpperCase() + '!', 'LANDMARK DESTROYED', 'landmark', 'DOWN GOES');
+    else havocCallout(`${names.length} LANDMARKS!`, names.slice(0, 2).join(' · ').toUpperCase() + (names.length > 2 ? ` +${names.length - 2}` : ''), 'landmark', 'DOWN GO');
+    L.busyUntil = performance.now() + ((HV_CALL_DUR.landmark || HV_CALL_DUR.move) + HV_LANDMARK_GAP) * 1000;
+    L.timer = setTimeout(next, L.busyUntil - performance.now());
+  };
+  const wait = L.busyUntil - performance.now();
+  if (wait > 0) L.timer = setTimeout(next, wait); else next();
+}
 function havocBuildingCall(b) {
-  const name = landmarkName(b);
+  // (an unnamed block that has its own model is a tower, not a landmark to announce)
+  const name = /^block_/.test(b.landmarkId || '') ? '' : landmarkName(b);
   const t = world.time || 0;
   _hvRun.n = t - _hvRun.t <= HV_RUN.gap && t >= _hvRun.t ? _hvRun.n + 1 : 1;
   _hvRun.t = t;
-  if (name) { havocCallout(name.toUpperCase() + '!', 'LANDMARK DESTROYED', 'landmark', 'DOWN GOES'); return; }
+  if (name) { landmarkCallout(name); return; }
   const i = HV_RUN.steps.indexOf(_hvRun.n);
   if (i >= 0) havocCallout(`${_hvRun.n} BUILDINGS!`, HV_RUN.words[i]);
   else if (_hvRun.n === 1 && b.h >= 40 && !b.fest) havocCallout('TOWER DOWN!');

@@ -1,0 +1,61 @@
+{
+ "building": "b442",
+ "name": "Burlington Building",
+ "osmRef": "way/150864779",
+ "layout": {
+  "xz": [
+   -343.9,
+   -37.5
+  ],
+  "heightM": 57.0,
+  "levels": 15,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -22.0,
+    11.5
+   ],
+   [
+    -13.0,
+    11.5
+   ],
+   [
+    16.5,
+    26.0
+   ],
+   [
+    23.5,
+    26.0
+   ],
+   [
+    22.5,
+    -26.5
+   ],
+   [
+    -23.0,
+    -25.5
+   ]
+  ],
+  "areaM2": 2015
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Burlington Building",
+  "addr:housenumber": "547",
+  "addr:street": "West Jackson Boulevard",
+  "building": "office",
+  "building:levels": "15",
+  "chicago:building_id": "360730"
+ },
+ "parts": [],
+ "city": {
+  "address": "318-318 S CLINTON ST",
+  "name": "",
+  "stories": 15.0,
+  "yearBuilt": 1911.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 57.0
+ }
+}

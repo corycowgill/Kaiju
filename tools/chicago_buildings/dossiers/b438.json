@@ -1,0 +1,65 @@
+{
+ "building": "b438",
+ "name": "180 North Jefferson",
+ "osmRef": "way/210270700",
+ "layout": {
+  "xz": [
+   -369.9,
+   -208.1
+  ],
+  "heightM": 85.0,
+  "levels": 28,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -12.0,
+    2.0
+   ],
+   [
+    -9.0,
+    2.0
+   ],
+   [
+    -9.0,
+    21.0
+   ],
+   [
+    11.5,
+    21.0
+   ],
+   [
+    11.5,
+    -21.0
+   ],
+   [
+    -12.0,
+    -21.0
+   ]
+  ],
+  "areaM2": 930
+ },
+ "podiums": [],
+ "osm": {
+  "name": "180 North Jefferson",
+  "addr:housenumber": "180",
+  "addr:street": "North Jefferson Street",
+  "building": "apartments",
+  "height": "85",
+  "building:levels": "28",
+  "building:material": "concrete",
+  "chicago:building_id": "824850",
+  "website": "https://www.180northjefferson.com/"
+ },
+ "parts": [],
+ "city": {
+  "address": "180-180 N JEFFERSON ST",
+  "name": "Jefferson Place",
+  "stories": 28.0,
+  "yearBuilt": 2004.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 85.0,
+  "osm": 85.0
+ }
+}

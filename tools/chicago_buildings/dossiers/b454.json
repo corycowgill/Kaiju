@@ -1,0 +1,54 @@
+{
+ "building": "b454",
+ "name": "Lawyers Building",
+ "osmRef": "way/147095666",
+ "layout": {
+  "xz": [
+   -199.6,
+   -165
+  ],
+  "heightM": 95.0,
+  "levels": 25,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -3.0,
+    -15.0
+   ],
+   [
+    -2.5,
+    -1.5
+   ],
+   [
+    -13.5,
+    -1.0
+   ],
+   [
+    -13.5,
+    15.0
+   ],
+   [
+    14.0,
+    14.5
+   ],
+   [
+    13.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 663
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Lawyers Building",
+  "addr:housenumber": "100",
+  "addr:street": "North LaSalle Street",
+  "building": "office",
+  "building:levels": "25"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 95.0
+ }
+}

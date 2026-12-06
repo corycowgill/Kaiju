@@ -1,0 +1,79 @@
+{
+ "building": "b451",
+ "name": "899 South Plymouth Court",
+ "osmRef": "way/148294250",
+ "layout": {
+  "xz": [
+   -119.6,
+   114.7
+  ],
+  "heightM": 82.0,
+  "levels": 27,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -20.5,
+    8.0
+   ],
+   [
+    -14.5,
+    12.0
+   ],
+   [
+    -9.0,
+    8.0
+   ],
+   [
+    -6.0,
+    11.5
+   ],
+   [
+    16.5,
+    11.5
+   ],
+   [
+    21.0,
+    6.5
+   ],
+   [
+    20.0,
+    -10.5
+   ],
+   [
+    16.5,
+    -12.5
+   ],
+   [
+    -18.5,
+    -11.0
+   ],
+   [
+    -20.5,
+    -7.0
+   ]
+  ],
+  "areaM2": 915
+ },
+ "podiums": [],
+ "osm": {
+  "name": "899 South Plymouth Court",
+  "addr:housenumber": "899",
+  "addr:street": "South Plymouth Court",
+  "building": "apartments",
+  "height": "82",
+  "building:levels": "27",
+  "chicago:building_id": "368218"
+ },
+ "parts": [],
+ "city": {
+  "address": "899-899 S STATE ST",
+  "name": "DEARBORN PARK HIGHRISE I",
+  "stories": 27.0,
+  "yearBuilt": 1980.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 82.0,
+  "osm": 82.0
+ }
+}

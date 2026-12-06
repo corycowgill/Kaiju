@@ -1,0 +1,49 @@
+{
+ "building": "b445",
+ "name": "Lake/Wells Self Park",
+ "osmRef": "way/147397541",
+ "layout": {
+  "xz": [
+   -212.5,
+   -207.4
+  ],
+  "heightM": 57.0,
+  "levels": 15,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    18.5,
+    26.5
+   ],
+   [
+    18.0,
+    -27.5
+   ],
+   [
+    -18.5,
+    -25.5
+   ],
+   [
+    -18.0,
+    27.0
+   ]
+  ],
+  "areaM2": 1944
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Lake/Wells Self Park",
+  "addr:housenumber": "177",
+  "addr:street": "North Wells Street",
+  "building": "parking",
+  "building:levels": "15",
+  "chicago:building_id": "353241",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "city": null,
+ "photos": [],
+ "heights": {
+  "layout": 57.0
+ }
+}

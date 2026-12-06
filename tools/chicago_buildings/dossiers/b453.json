@@ -1,0 +1,53 @@
+{
+ "building": "b453",
+ "name": "North American Building",
+ "osmRef": "way/147613455",
+ "layout": {
+  "xz": [
+   -122.9,
+   -109.7
+  ],
+  "heightM": 76.0,
+  "levels": 20,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -18.0,
+    -14.0
+   ],
+   [
+    -18.0,
+    14.5
+   ],
+   [
+    18.0,
+    14.0
+   ],
+   [
+    18.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 1026
+ },
+ "podiums": [],
+ "osm": {
+  "name": "North American Building",
+  "addr:housenumber": "36",
+  "addr:street": "South State Street",
+  "building": "apartments",
+  "building:levels": "20",
+  "chicago:building_id": "356814"
+ },
+ "parts": [],
+ "city": {
+  "address": "36-42 S STATE ST",
+  "name": "",
+  "stories": 20.0,
+  "yearBuilt": 2004.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 76.0
+ }
+}

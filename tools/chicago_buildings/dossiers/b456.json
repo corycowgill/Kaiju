@@ -1,0 +1,55 @@
+{
+ "building": "b456",
+ "name": "Inn of Chicago Magnificent Mile, an Ascend Collection hotel",
+ "osmRef": "way/210679086",
+ "layout": {
+  "xz": [
+   -37.7,
+   -371.5
+  ],
+  "heightM": 80.0,
+  "levels": 21,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -15.5,
+    15.5
+   ],
+   [
+    15.0,
+    14.5
+   ],
+   [
+    15.0,
+    -15.5
+   ],
+   [
+    -16.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 923
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Inn of Chicago Magnificent Mile, an Ascend Collection hotel",
+  "addr:housenumber": "162",
+  "addr:street": "East Ohio Street",
+  "building": "hotel",
+  "building:levels": "21",
+  "chicago:building_id": "345059",
+  "website": "https://www.theinnofchicago.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "city": {
+  "address": "162-162 E OHIO ST",
+  "name": "BEST WESTERN",
+  "stories": 21.0,
+  "yearBuilt": 1931.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 80.0
+ }
+}

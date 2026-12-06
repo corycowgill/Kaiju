@@ -1,0 +1,53 @@
+{
+ "building": "b440",
+ "name": "",
+ "osmRef": "way/449117033",
+ "layout": {
+  "xz": [
+   -61.4,
+   365.9
+  ],
+  "heightM": 45.5,
+  "levels": 12,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -3.0,
+    44.5
+   ],
+   [
+    26.5,
+    44.0
+   ],
+   [
+    25.0,
+    -45.0
+   ],
+   [
+    -27.0,
+    -44.0
+   ],
+   [
+    -26.5,
+    -18.5
+   ],
+   [
+    -4.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 3201
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1620",
+  "addr:street": "South Michigan Avenue",
+  "building": "apartments",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

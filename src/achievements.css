@@ -131,3 +131,14 @@
 
 .america-first-trophy-art { background-image:url('../assets/ui/achievements/america-first.svg');background-size:contain; }
 .business-continuity-trophy-art { background-image:url('../assets/ui/achievements/business-continuity.svg');background-size:contain; }
+/* Phones (portrait or landscape): a slim one-line strip in the top corner, so it never covers play.
+   Last in the file: it also overrides the reduced-motion transform above. */
+@media (max-width: 560px), (max-height: 550px), (pointer: coarse) and (max-width: 950px) {
+  #achievement-toast { left: auto; right: max(8px, env(safe-area-inset-right)); top: max(6px, env(safe-area-inset-top)); width: auto; max-width: min(250px, calc(100vw - 16px)); gap: 7px; padding: 5px 9px 6px 5px; border-radius: 9px; transform: translate(0, -160%); box-shadow: 0 6px 18px #0008; }
+  #achievement-toast.visible { transform: translate(0, 0); }
+  #achievement-toast .trophy-art { width: 28px; height: 28px; }
+  .achievement-toast-copy { gap: 1px; }
+  .achievement-toast-eyebrow { font-size: 6.5px; letter-spacing: .6px; }
+  .achievement-toast-copy strong { font-size: 11.5px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .achievement-toast-description, .achievement-toast-check { display: none; }
+}
