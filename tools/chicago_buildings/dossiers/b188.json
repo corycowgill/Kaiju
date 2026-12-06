@@ -1,0 +1,148 @@
+{
+ "building": "b188",
+ "name": "30 East Huron Private Residences",
+ "osmRef": "way/210679944",
+ "layout": {
+  "xz": [
+   -96.4,
+   -424.5
+  ],
+  "heightM": 213.0,
+  "levels": 56,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    10.0,
+    -20.0
+   ],
+   [
+    -11.0,
+    -20.0
+   ],
+   [
+    -10.0,
+    15.5
+   ],
+   [
+    -7.0,
+    15.5
+   ],
+   [
+    -7.0,
+    20.5
+   ],
+   [
+    8.0,
+    20.0
+   ],
+   [
+    8.0,
+    15.0
+   ],
+   [
+    11.0,
+    15.0
+   ]
+  ],
+  "areaM2": 816
+ },
+ "podiums": [],
+ "osm": {
+  "name": "30 East Huron Private Residences",
+  "old_name": "Huron Plaza",
+  "addr:housenumber": "30",
+  "addr:street": "East Huron Street",
+  "building": "apartments",
+  "building:levels": "56",
+  "wikidata": "Q2370872",
+  "chicago:building_id": "880200"
+ },
+ "parts": [
+  {
+   "osm": "way/210679944",
+   "poly": [
+    [
+     10.22,
+     -20.14
+    ],
+    [
+     11.15,
+     14.96
+    ],
+    [
+     7.79,
+     14.96
+    ],
+    [
+     7.87,
+     20.23
+    ],
+    [
+     -6.91,
+     20.54
+    ],
+    [
+     -6.98,
+     15.34
+    ],
+    [
+     -10.17,
+     15.37
+    ],
+    [
+     -10.9,
+     -19.8
+    ]
+   ],
+   "top": 201.6,
+   "min": 0.0,
+   "areaM2": 823,
+   "name": "30 East Huron Private Residences"
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 201.6,
+ "wikidata": {
+  "id": "Q2370872",
+  "label": "Huron Plaza",
+  "description": "Residential skyscraper in Chicago, Illinois, United States",
+  "floors": [
+   56
+  ],
+  "year": "1983",
+  "images": [
+   "Huron Plaza.jpg"
+  ],
+  "commonsCategory": "Huron Plaza",
+  "enwiki": "Huron Plaza"
+ },
+ "wikipedia": {
+  "title": "Huron Plaza",
+  "infoboxImage": "Huron Plaza.jpg",
+  "infobox": {
+   "architect": "Gordon and Levin",
+   "floor_count": "56",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 56",
+   "completion_date": "1983"
+  },
+  "lead": "Huron Plaza is a tall skyscraper in Chicago, Illinois. It was completed in 1983 and has 56 floors. Gordon and Levin designed the building, which is the 51st tallest in Chicago. It was the first residential high rise in the Near North Side's Cathedral District."
+ },
+ "city": {
+  "address": "40-40 E HURON ST",
+  "name": "",
+  "stories": 0.0,
+  "yearBuilt": 0.0
+ },
+ "photos": [
+  {
+   "file": "Huron Plaza.jpg",
+   "cache": "photos/b188_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Huron_Plaza.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 213.0,
+  "parts": 201.6
+ }
+}

@@ -124,8 +124,8 @@
    0.0,
    -0.0
   ],
-  "tris": 25,
-  "kb": 276
+  "tris": 75,
+  "kb": 280
  },
  "190_south_lasalle": {
   "id": "190_south_lasalle",
@@ -220,8 +220,8 @@
    0.25,
    2.25
   ],
-  "tris": 16,
-  "kb": 275
+  "tris": 48,
+  "kb": 277
  },
  "425_south_financial_place": {
   "id": "425_south_financial_place",
@@ -292,16 +292,16 @@
   "file": "680_north_lake_shore_drive.glb",
   "bboxM": [
    169.0,
-   110.0,
+   144,
    69.0
   ],
-  "roofM": 110.0,
+  "roofM": 144,
   "originOffsetM": [
    0.0,
    -0.0
   ],
-  "tris": 10,
-  "kb": 139
+  "tris": 20,
+  "kb": 213
  },
  "71_south_wacker": {
   "id": "71_south_wacker",
@@ -828,8 +828,8 @@
    0.02,
    -0.14
   ],
-  "tris": 83,
-  "kb": 246
+  "tris": 217,
+  "kb": 256
  },
  "nema_chicago": {
   "id": "nema_chicago",
@@ -860,8 +860,8 @@
    0.0,
    0.25
   ],
-  "tris": 10,
-  "kb": 214
+  "tris": 30,
+  "kb": 216
  },
  "old_chicago_post_office": {
   "id": "old_chicago_post_office",
@@ -892,8 +892,8 @@
    0.25,
    -0.25
   ],
-  "tris": 16,
-  "kb": 305
+  "tris": 64,
+  "kb": 309
  },
  "one_museum_park_east": {
   "id": "one_museum_park_east",

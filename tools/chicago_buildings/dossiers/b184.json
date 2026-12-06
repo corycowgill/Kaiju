@@ -1,0 +1,80 @@
+{
+ "building": "b184",
+ "name": "Cirrus",
+ "osmRef": "way/723250169",
+ "layout": {
+  "xz": [
+   101.5,
+   -228.7
+  ],
+  "heightM": 178.5,
+  "levels": 47,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -8.0,
+    17.0
+   ],
+   [
+    -5.5,
+    17.0
+   ],
+   [
+    -3.5,
+    23.0
+   ],
+   [
+    0.0,
+    26.0
+   ],
+   [
+    14.0,
+    26.5
+   ],
+   [
+    17.5,
+    22.5
+   ],
+   [
+    8.5,
+    -15.5
+   ],
+   [
+    5.5,
+    -14.5
+   ],
+   [
+    2.5,
+    -24.0
+   ],
+   [
+    -0.5,
+    -26.5
+   ],
+   [
+    -14.0,
+    -26.5
+   ],
+   [
+    -17.5,
+    -22.5
+   ]
+  ],
+  "areaM2": 1186
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Cirrus",
+  "addr:housenumber": "211",
+  "addr:street": "North Harbor Drive",
+  "building": "apartments",
+  "building:levels": "47",
+  "architect": "bKL Architecture",
+  "building:material": "glass"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 178.5
+ }
+}

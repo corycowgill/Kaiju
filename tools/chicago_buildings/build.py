@@ -229,6 +229,26 @@ def build(spec):
     name = spec['id']
     bpy.ops.wm.read_factory_settings(use_empty=True)
     parts = [p for p in spec['parts'] if p.get('top') and len(p['poly']) >= 3]
+    # steps: hand-written setbacks on a part. Above each step's `from` height the
+    # plan is the part's polygon scaled by `scale` about `about` ([x, z], default
+    # its centroid): {"from": 150, "scale": 0.85}
+    stepped = []
+    for p in parts:
+        steps = sorted(p.get('steps', []), key=lambda t: t['from'])
+        if not steps:
+            stepped.append(p)
+            continue
+        cx = sum(q[0] for q in p['poly']) / len(p['poly'])
+        cz = sum(q[1] for q in p['poly']) / len(p['poly'])
+        cuts = [{'from': p.get('min', 0), 'scale': 1.0}] + steps
+        for i, t in enumerate(cuts):
+            hi = cuts[i + 1]['from'] if i + 1 < len(cuts) else p['top']
+            ax, az = t.get('about', [cx, cz])
+            k = t['scale']
+            stepped.append({**{kk: v for kk, v in p.items() if kk != 'steps'}, 'min': t['from'], 'top': hi,
+                            'poly': [[ax + (q[0] - ax) * k, az + (q[1] - az) * k] for q in p['poly']],
+                            **({'roof': 'flat'} if i + 1 < len(cuts) else {})})
+    parts = stepped
     if not parts:
         raise SystemExit(f'{name}: no parts')
     extras = spec.get('extras', [])

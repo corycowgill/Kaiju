@@ -1,0 +1,48 @@
+{
+ "building": "b192",
+ "name": "AMLI River North",
+ "osmRef": "way/153320989",
+ "layout": {
+  "xz": [
+   -165,
+   -304.5
+  ],
+  "heightM": 165.0,
+  "levels": 50,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -18.5,
+    -18.0
+   ],
+   [
+    -18.0,
+    18.0
+   ],
+   [
+    19.0,
+    17.5
+   ],
+   [
+    18.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 1323
+ },
+ "podiums": [],
+ "osm": {
+  "name": "AMLI River North",
+  "addr:housenumber": "435",
+  "addr:street": "North Clark Street",
+  "building": "apartments",
+  "height": "165",
+  "building:levels": "50"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 165.0,
+  "osm": 165.0
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "building": "b171",
+ "name": "Jessie White State of Illinois Building",
+ "osmRef": "way/124865472",
+ "layout": {
+  "xz": [
+   -185.1,
+   -95.4
+  ],
+  "heightM": 155.0,
+  "levels": 38,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -21.5,
+    -20.5
+   ],
+   [
+    -21.0,
+    21.5
+   ],
+   [
+    21.5,
+    20.5
+   ],
+   [
+    21.0,
+    -21.0
+   ]
+  ],
+  "areaM2": 1775
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Jessie White State of Illinois Building",
+  "addr:housenumber": "115",
+  "addr:street": "South LaSalle Street",
+  "building": "office",
+  "height": "155",
+  "building:levels": "38",
+  "building:material": "metal"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 155.0,
+  "osm": 155.0
+ }
+}

@@ -7,7 +7,7 @@
   "b49"
  ],
  "heightM": 257.0,
- "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand; setbacks added by hand (steps)",
  "facade": {
   "style": "piers",
   "wall": "#e0d8c6",
@@ -47,7 +47,21 @@
     ]
    ],
    "min": 0,
-   "top": 257.0
+   "top": 257.0,
+   "steps": [
+    {
+     "from": 150,
+     "scale": 0.86
+    },
+    {
+     "from": 205,
+     "scale": 0.72
+    },
+    {
+     "from": 238,
+     "scale": 0.52
+    }
+   ]
   }
  ],
  "extras": [],
@@ -56,5 +70,5 @@
   "Wikipedia: One Bennett Park",
   "Photo: https://commons.wikimedia.org/wiki/File:One_bennett_park_for_cropping.jpg"
  ],
- "review": "Photo: cream precast piers, dark windows, stepped Deco-style crown (OSM parts cover half: single prism, setbacks to add)."
+ "review": "Photo: cream precast piers, dark windows, stepped Deco-style crown (OSM parts cover half: single prism, setbacks to add). Stepped crown added from the photo."
 }

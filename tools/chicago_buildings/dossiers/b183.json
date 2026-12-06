@@ -1,0 +1,79 @@
+{
+ "building": "b183",
+ "name": "The Columbian",
+ "osmRef": "way/147217811",
+ "layout": {
+  "xz": [
+   -64.8,
+   182.3
+  ],
+  "heightM": 158.0,
+  "levels": 47,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    25.5,
+    -16.0
+   ],
+   [
+    -25.5,
+    -14.0
+   ],
+   [
+    -25.5,
+    16.0
+   ],
+   [
+    26.0,
+    14.5
+   ]
+  ],
+  "areaM2": 1551
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Columbian",
+  "addr:housenumber": "1180",
+  "addr:street": "South Michigan Avenue",
+  "building": "apartments",
+  "height": "158",
+  "building:levels": "47",
+  "building:colour": "beige",
+  "wikidata": "Q2788256",
+  "wikipedia": "en:The Columbian (Chicago)",
+  "chicago:building_id": "880228"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2788256",
+  "label": "The Columbian",
+  "description": "building in Chicago, IL",
+  "floors": [
+   47
+  ],
+  "year": "2008",
+  "enwiki": "The Columbian (Chicago)"
+ },
+ "wikipedia": {
+  "title": "The Columbian (Chicago)",
+  "infobox": {
+   "architect": "|structural_engineer =",
+   "floor_count": "47",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 47",
+   "completion_date": "2008"
+  },
+  "lead": "The Columbian is a 517-foot-tall (158 m) skyscraper in Chicago, Illinois, United States. It was constructed from 2005 to 2008 and has 47 floors, 225 units and four elevators. It is the tallest brick-clad building, and 108th tallest building, in Chicago."
+ },
+ "city": {
+  "address": "1158-1160 S MICHIGAN AVE",
+  "name": "",
+  "stories": 47.0,
+  "yearBuilt": 2008.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 158.0,
+  "osm": 158.0
+ }
+}

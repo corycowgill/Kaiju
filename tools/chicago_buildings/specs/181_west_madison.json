@@ -7,7 +7,7 @@
   "b81"
  ],
  "heightM": 207.3,
- "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand; setbacks added by hand (steps)",
  "facade": {
   "style": "piers",
   "wall": "#e6e4de",
@@ -59,7 +59,17 @@
     ]
    ],
    "min": 0,
-   "top": 207.3
+   "top": 207.3,
+   "steps": [
+    {
+     "from": 178,
+     "scale": 0.86
+    },
+    {
+     "from": 195,
+     "scale": 0.7
+    }
+   ]
   }
  ],
  "extras": [],
@@ -69,5 +79,5 @@
   "Wikipedia: 181 West Madison Street",
   "Photo: https://commons.wikimedia.org/wiki/File:181_West_Madison_Street_08.JPG"
  ],
- "review": "Photo: white granite piers, blue glass, setback crown."
+ "review": "Photo: white granite piers, blue glass, setback crown. Crown setbacks added from the photo."
 }

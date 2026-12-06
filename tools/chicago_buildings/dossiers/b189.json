@@ -1,0 +1,122 @@
+{
+ "building": "b189",
+ "name": "Left Bank at K Station",
+ "osmRef": "way/149372289",
+ "layout": {
+  "xz": [
+   -324.5,
+   -250.9
+  ],
+  "heightM": 111.0,
+  "levels": 29,
+  "heightSource": "default",
+  "footprint": [
+   [
+    -23.5,
+    -41.5
+   ],
+   [
+    -21.5,
+    45.0
+   ],
+   [
+    -7.0,
+    45.0
+   ],
+   [
+    22.5,
+    15.0
+   ],
+   [
+    22.0,
+    -2.0
+   ],
+   [
+    13.5,
+    -2.0
+   ],
+   [
+    13.0,
+    -26.5
+   ],
+   [
+    0.0,
+    -33.0
+   ],
+   [
+    -0.5,
+    -39.0
+   ],
+   [
+    -11.5,
+    -44.5
+   ]
+  ],
+  "areaM2": 2942
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Left Bank at K Station",
+  "addr:housenumber": "300",
+  "addr:street": "North Canal Street",
+  "building": "apartments",
+  "building:material": "concrete",
+  "chicago:building_id": "834536"
+ },
+ "parts": [
+  {
+   "osm": "way/149372282",
+   "poly": [
+    [
+     -22.34,
+     30.19
+    ],
+    [
+     9.34,
+     -1.61
+    ],
+    [
+     13.38,
+     -1.71
+    ],
+    [
+     15.13,
+     -1.82
+    ],
+    [
+     21.99,
+     -1.92
+    ],
+    [
+     22.51,
+     14.83
+    ],
+    [
+     8.79,
+     28.89
+    ],
+    [
+     -6.86,
+     44.92
+    ],
+    [
+     -21.61,
+     45.09
+    ]
+   ],
+   "top": 111.0,
+   "min": 0.0,
+   "areaM2": 1135,
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.39,
+ "partsTopM": 111.0,
+ "city": null,
+ "photos": [],
+ "heights": {
+  "layout": 111.0,
+  "parts": 111.0
+ }
+}

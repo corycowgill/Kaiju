@@ -7,7 +7,7 @@
   "b106"
  ],
  "heightM": 177.09,
- "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand; setbacks added by hand (steps)",
  "facade": {
   "style": "punched",
   "wall": "#5c3a30",
@@ -37,7 +37,17 @@
     ]
    ],
    "min": 0,
-   "top": 177.09
+   "top": 177.09,
+   "steps": [
+    {
+     "from": 150,
+     "scale": 0.86
+    },
+    {
+     "from": 166,
+     "scale": 0.66
+    }
+   ]
   }
  ],
  "extras": [],
@@ -47,5 +57,5 @@
   "Wikipedia: 474 North Lake Shore Drive",
   "Photo: https://commons.wikimedia.org/wiki/File:North_Pier_Apartments%2C_Chicago.jpg"
  ],
- "review": "Photo: dark red-brown masonry tower with a stepped top (North Pier)."
+ "review": "Photo: dark red-brown masonry tower with a stepped top (North Pier). Stepped top added from the photo."
 }

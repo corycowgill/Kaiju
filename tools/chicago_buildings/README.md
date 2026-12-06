@@ -56,6 +56,9 @@ layout (NEMA: the layout said 292 m, the record says 273-277 m).
 
 - `parts`: prisms in building-local metres (+X east, +Z south, origin at the
   layout building's centre). `roof: "pyramid"` with `roofH` for pointed tops.
+- `steps` on a part: hand-written setbacks where the data has none. Above each
+  step's `from` height the plan is the part's polygon scaled by `scale` about
+  `about` (default its centroid): `{"from": 150, "scale": 0.85}`.
 - `facade.style`: `curtain` (glass wall), `grid` (frame and glass), `ribbon`
   (strip windows between solid bands), `piers` (vertical piers, dark
   spandrels), `punched` (masonry with single windows); zone-only styles

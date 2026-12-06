@@ -1,0 +1,168 @@
+{
+ "building": "b180",
+ "name": "Streeter Place",
+ "osmRef": "way/173328311",
+ "layout": {
+  "xz": [
+   44.3,
+   -358.4
+  ],
+  "heightM": 169.0,
+  "levels": 55,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -6.0,
+    -26.5
+   ],
+   [
+    -6.0,
+    -24.5
+   ],
+   [
+    -16.0,
+    -24.5
+   ],
+   [
+    -13.5,
+    11.5
+   ],
+   [
+    -8.0,
+    27.0
+   ],
+   [
+    10.0,
+    26.5
+   ],
+   [
+    14.0,
+    11.0
+   ],
+   [
+    15.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 1410
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Streeter Place",
+  "addr:housenumber": "355",
+  "addr:street": "East Ohio Street",
+  "building": "apartments",
+  "height": "168.76",
+  "building:levels": "55",
+  "wikidata": "Q7623091"
+ },
+ "parts": [
+  {
+   "osm": "way/173328311",
+   "poly": [
+    [
+     -8.25,
+     27.12
+    ],
+    [
+     -10.87,
+     20.06
+    ],
+    [
+     -13.67,
+     11.28
+    ],
+    [
+     -15.27,
+     0.28
+    ],
+    [
+     -16.12,
+     -24.31
+    ],
+    [
+     -9.59,
+     -24.31
+    ],
+    [
+     -9.41,
+     -21.92
+    ],
+    [
+     -5.97,
+     -21.75
+    ],
+    [
+     -5.97,
+     -26.36
+    ],
+    [
+     9.33,
+     -24.82
+    ],
+    [
+     15.0,
+     -23.63
+    ],
+    [
+     14.82,
+     0.26
+    ],
+    [
+     14.03,
+     11.17
+    ],
+    [
+     12.34,
+     19.6
+    ],
+    [
+     9.92,
+     26.61
+    ]
+   ],
+   "top": 168.76,
+   "min": 0.0,
+   "areaM2": 1444,
+   "name": "Streeter Place"
+  }
+ ],
+ "partsCoverage": 1.02,
+ "partsTopM": 168.76,
+ "wikidata": {
+  "id": "Q7623091",
+  "label": "Atwater Apartments",
+  "description": "apartment skyscraper adjacent to the Streeterville neighborhood in Chicago, Illinois",
+  "year": "2009",
+  "images": [
+   "Streeter Place, Chicago.jpg"
+  ],
+  "commonsCategory": "Atwater Apartments",
+  "enwiki": "Atwater Apartments"
+ },
+ "wikipedia": {
+  "title": "Atwater Apartments",
+  "infoboxImage": "Streeter Place, Chicago.jpg",
+  "infobox": {
+   "architect": "| structural_engineer =",
+   "floor_count": "54",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 54",
+   "completion_date": "2009"
+  },
+  "lead": "Atwater Apartments is an apartment skyscraper adjacent to the Streeterville neighborhood in Chicago, Illinois, in the United States. It was previously called Streeter Place.\n\nThe building was completed in 2009. It contains 54 stories, 480 units, and many amenities."
+ },
+ "photos": [
+  {
+   "file": "Streeter Place, Chicago.jpg",
+   "cache": "photos/b180_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Streeter_Place%2C_Chicago.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 169.0,
+  "osm": 168.76,
+  "parts": 168.76
+ }
+}

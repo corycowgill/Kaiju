@@ -7,7 +7,7 @@
   "b85"
  ],
  "heightM": 267.0,
- "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand; setbacks added by hand (steps)",
  "facade": {
   "style": "curtain",
   "glass": "#3f79a8",
@@ -45,7 +45,17 @@
     ]
    ],
    "min": 0,
-   "top": 267.0
+   "top": 267.0,
+   "steps": [
+    {
+     "from": 185,
+     "scale": 0.9
+    },
+    {
+     "from": 235,
+     "scale": 0.8
+    }
+   ]
   }
  ],
  "extras": [],
@@ -56,5 +66,5 @@
   "Photo: https://commons.wikimedia.org/wiki/File:400_Lake_Shore_-_Chicago%2C_IL_-_June_2026.jpg",
   "Photo: https://commons.wikimedia.org/wiki/File:400_Lake_Shore_Drive_under_construction_10-26-25.jpg"
  ],
- "review": "Photo (under construction): blue glass, stepped terraces (single prism)."
+ "review": "Photo (under construction): blue glass, stepped terraces (single prism). Upper terraces added from the photo."
 }

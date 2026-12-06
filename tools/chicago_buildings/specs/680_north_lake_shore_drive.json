@@ -6,8 +6,8 @@
  "replaces": [
   "b67"
  ],
- "heightM": 110.0,
- "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "heightM": 144,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand; setbacks added by hand (steps)",
  "facade": {
   "style": "punched",
   "wall": "#8a6f58",
@@ -37,7 +37,17 @@
     ]
    ],
    "min": 0,
-   "top": 110.0
+   "top": 144,
+   "steps": [
+    {
+     "from": 68,
+     "scale": 0.26,
+     "about": [
+      57.46,
+      0.0
+     ]
+    }
+   ]
   }
  ],
  "extras": [],
@@ -47,5 +57,5 @@
   "Wikipedia: 680 North Lake Shore Drive",
   "Photo: https://commons.wikimedia.org/wiki/File:American_Furniture_Mart_Building_2.JPG"
  ],
- "review": "Photo: brown brick block with Gothic tower (American Furniture Mart); tower not in the data, single prism."
+ "review": "Photo: brown brick block with Gothic tower (American Furniture Mart); tower not in the data, single prism. Sixteen-storey block with the Gothic tower at the Lake Shore Drive (east) end, from the photo; the tower top is taken as 144 m (474 ft, from the written record)."
 }

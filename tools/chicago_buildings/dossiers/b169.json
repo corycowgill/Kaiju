@@ -1,0 +1,86 @@
+{
+ "building": "b169",
+ "name": "Bankers Building",
+ "osmRef": "way/73711002",
+ "layout": {
+  "xz": [
+   -173,
+   -68.3
+  ],
+  "heightM": 145.0,
+  "levels": 41,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -18.5,
+    27.5
+   ],
+   [
+    19.5,
+    26.5
+   ],
+   [
+    18.5,
+    -27.5
+   ],
+   [
+    -19.0,
+    -27.0
+   ]
+  ],
+  "areaM2": 2048
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bankers Building",
+  "alt_name": "Clark Adams Building",
+  "addr:housenumber": "105",
+  "addr:street": "West Adams Street",
+  "building": "hotel",
+  "height": "145",
+  "building:levels": "41",
+  "wikidata": "Q18347828",
+  "chicago:building_id": "358766"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q18347828",
+  "label": "Clark Adams Building",
+  "description": "skyscraper in Chicago",
+  "floors": [
+   41
+  ],
+  "year": "1927",
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "Clark Adams Building.png"
+  ],
+  "commonsCategory": "Clark Adams Building",
+  "enwiki": "Clark Adams Building"
+ },
+ "wikipedia": {
+  "title": "Clark Adams Building",
+  "infoboxImage": "Clark Adams Building.png",
+  "infobox": {
+   "architect": "Burnham Brothers",
+   "architectural_style": "Neoclassical",
+   "floor_count": "41",
+   "roof": "|floor_count = 41",
+   "completion_date": "1927"
+  },
+  "lead": "The Clark Adams Building, also known as the Bankers Building, is a skyscraper located at 105 West Adams Street in Chicago, Illinois, United States. The building was designed by the Burnham Brothers who designed other buildings in Chicago such as the Carbide and Carbon Building. The building stands at 476 feet tall and has 41 floors. Construction of the Clark Adams Building began in 1926 and was completed in 1927."
+ },
+ "city": {
+  "address": "200-220 S CLARK ST",
+  "name": "BANKERS BUILDING / THE CLARK-ADAMS",
+  "stories": 41.0,
+  "yearBuilt": 1927.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 145.0,
+  "osm": 145.0
+ }
+}

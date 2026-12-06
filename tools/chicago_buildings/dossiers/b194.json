@@ -1,0 +1,47 @@
+{
+ "building": "b194",
+ "name": "",
+ "osmRef": "way/144351492",
+ "layout": {
+  "xz": [
+   -222.4,
+   -83
+  ],
+  "heightM": 124.0,
+  "levels": 30,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -20.0,
+    -29.5
+   ],
+   [
+    -19.0,
+    30.5
+   ],
+   [
+    19.5,
+    30.0
+   ],
+   [
+    18.0,
+    -30.0
+   ]
+  ],
+  "areaM2": 2296
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "200",
+  "addr:street": "West Adams Street",
+  "building": "office",
+  "height": "124",
+  "building:levels": "30"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 124.0,
+  "osm": 124.0
+ }
+}

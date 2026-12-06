@@ -1,0 +1,80 @@
+{
+ "building": "b181",
+ "name": "33 North LaSalle",
+ "osmRef": "way/145625873",
+ "layout": {
+  "xz": [
+   -186.9,
+   -151.6
+  ],
+  "heightM": 146.0,
+  "levels": 38,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    17.0,
+    -28.0
+   ],
+   [
+    -18.0,
+    -27.5
+   ],
+   [
+    -17.0,
+    28.0
+   ],
+   [
+    17.5,
+    27.5
+   ]
+  ],
+  "areaM2": 1929
+ },
+ "podiums": [],
+ "osm": {
+  "name": "33 North LaSalle",
+  "old_name": "American National Bank",
+  "addr:housenumber": "33",
+  "addr:street": "North LaSalle Street",
+  "building": "office",
+  "height": "146",
+  "building:levels": "38",
+  "wikidata": "Q131375297",
+  "chicago:building_id": "355588",
+  "website": "https://www.33northlasalle.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q131375297",
+  "label": "American National Bank Building",
+  "description": null,
+  "year": "1928",
+  "architect": [
+   "Graham, Anderson, Probst & White"
+  ],
+  "style": [
+   "Art Deco architecture"
+  ],
+  "images": [
+   "33 North LaSalle up.jpg"
+  ],
+  "commonsCategory": "American National Bank (Chicago)"
+ },
+ "city": {
+  "address": "33-33 N LA SALLE ST",
+  "name": "AMERICAN NATIONAL BANK",
+  "stories": 38.0,
+  "yearBuilt": 1928.0
+ },
+ "photos": [
+  {
+   "file": "33 North LaSalle up.jpg",
+   "cache": "photos/b181_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:33_North_LaSalle_up.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 146.0,
+  "osm": 146.0
+ }
+}

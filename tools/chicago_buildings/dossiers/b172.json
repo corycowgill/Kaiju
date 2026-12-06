@@ -1,0 +1,56 @@
+{
+ "building": "b172",
+ "name": "PNC Centre",
+ "osmRef": "way/64889208",
+ "layout": {
+  "xz": [
+   -235.8,
+   -139.5
+  ],
+  "heightM": 150.0,
+  "levels": 36,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -17.0,
+    27.5
+   ],
+   [
+    18.0,
+    27.0
+   ],
+   [
+    16.5,
+    -27.0
+   ],
+   [
+    -17.5,
+    -26.5
+   ]
+  ],
+  "areaM2": 1864
+ },
+ "podiums": [],
+ "osm": {
+  "name": "PNC Centre",
+  "addr:housenumber": "1",
+  "addr:street": "North Franklin Street",
+  "building": "commercial",
+  "building:use": "office",
+  "height": "150",
+  "building:levels": "36",
+  "chicago:building_id": "356208"
+ },
+ "parts": [],
+ "city": {
+  "address": "1-1 N FRANKLIN ST",
+  "name": "PRUDENTIAL SECURITIES / ONE NORTH FRANKLIN",
+  "stories": 36.0,
+  "yearBuilt": 1990.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 150.0,
+  "osm": 150.0
+ }
+}

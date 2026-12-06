@@ -1,0 +1,47 @@
+{
+ "building": "b186",
+ "name": "Gallery on Wells Apartments",
+ "osmRef": "way/331693155",
+ "layout": {
+  "xz": [
+   -216.4,
+   -389.1
+  ],
+  "heightM": 148.0,
+  "levels": 39,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    13.5,
+    -31.0
+   ],
+   [
+    -14.5,
+    -30.5
+   ],
+   [
+    -13.5,
+    31.0
+   ],
+   [
+    14.5,
+    30.0
+   ]
+  ],
+  "areaM2": 1716
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Gallery on Wells Apartments",
+  "addr:housenumber": "167",
+  "addr:street": "West Erie Street",
+  "building": "apartments",
+  "building:levels": "39",
+  "website": "https://www.rentatthegallery.com/"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 148.0
+ }
+}

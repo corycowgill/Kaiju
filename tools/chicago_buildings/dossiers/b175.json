@@ -1,0 +1,94 @@
+{
+ "building": "b175",
+ "name": "Equitable Building",
+ "osmRef": "way/127107027",
+ "layout": {
+  "xz": [
+   -37.2,
+   -301
+  ],
+  "heightM": 139.0,
+  "levels": 36,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    18.0,
+    -30.0
+   ],
+   [
+    -18.5,
+    -29.0
+   ],
+   [
+    -17.5,
+    30.0
+   ],
+   [
+    19.0,
+    29.5
+   ]
+  ],
+  "areaM2": 2163
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Equitable Building",
+  "addr:housenumber": "401",
+  "addr:street": "North Michigan Avenue",
+  "building": "office",
+  "height": "139",
+  "building:levels": "36",
+  "start_date": "1965",
+  "architect": "Skidmore, Owings, and Merrill",
+  "building:colour": "#878262",
+  "roof:shape": "flat",
+  "wikidata": "Q14687496",
+  "wikipedia": "en:Equitable Building (Chicago)",
+  "chicago:building_id": "350135"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q14687496",
+  "label": "Equitable Building (Chicago)",
+  "description": "building in Illinois, United States",
+  "year": "1963",
+  "images": [
+   "Equitable Chicago 1.jpg"
+  ],
+  "commonsCategory": "Equitable Building (Chicago)",
+  "enwiki": "Equitable Building (Chicago)"
+ },
+ "wikipedia": {
+  "title": "Equitable Building (Chicago)",
+  "infoboxImage": "Equitable Chicago 1.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "35 total",
+   "roof": "| top_floor =",
+   "antenna_spire": "| floor_area =",
+   "top_floor": "| antenna_spire =",
+   "completion_date": "1963–1965"
+  },
+  "lead": "401 North Michigan is a 35-story skyscraper in the Streeterville area of Chicago, built in 1965 at 401 North Michigan Avenue, along the north bank of the Chicago River. It was designed by Bruce Graham and Natalie de Blois in the international style. Along with the Tribune Tower and Wrigley Building, it forms the southern gateway to Chicago's famous Magnificent Mile. The building was built atop the site of a cabin belonging to Chicago's first permanent resident, Jean Baptiste Pointe du Sable. In reference to du Sable, the large plaza adjacent to the building has been named Pioneer Court.",
+  "sections": {
+   "Architecture": "The box-shaped building, designed by Bruce Graham and Natalie de Blois of Skidmore, Owings, and Merrill, was designed in the International Style with large columns and spandrel beams expressed on each facade and covered in anodized aluminum, complemented by large windows on all four sides of the building. As in many office towers, a core containing stairs, elevators, and bathrooms lies at the center.\nAt the urging of the Chicago Tribune, Graham designed the building with a 175-foot (53&nbsp;m) setback from Michigan Avenue, to avoid blocking views of the Chicago River from the Tribune's nearby building. A large plaza created by this setback was named Pioneer Court, envisioned by both Equitable and the Tribune as a monumental civic space in Chicago honoring various civic founders, including du Sable and Kinzie. The plaza is at the elevated level of Michigan Avenue, and would be paved in granite, with trees and a large reflecting pond. Underneath the building and plaza were to be commercial spaces and parking, as well as an existing single-track railroad line leading to Navy Pier. Along the river edge, Graham designed a curvilinear promenade for a riverfront restaurant with a helical staircase down from the plaza above."
+  }
+ },
+ "city": {
+  "address": "401-401 N MICHIGAN AVE",
+  "name": "EQUITABLE BUILDING / 401 N MICHIGAN AVENUE",
+  "stories": 36.0,
+  "yearBuilt": 1965.0
+ },
+ "photos": [
+  {
+   "file": "Equitable Chicago 1.jpg",
+   "cache": "photos/b175_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Equitable_Chicago_1.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 139.0,
+  "osm": 139.0
+ }
+}

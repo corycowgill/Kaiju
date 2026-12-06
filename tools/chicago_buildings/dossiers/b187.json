@@ -1,0 +1,102 @@
+{
+ "building": "b187",
+ "name": "Pittsfield Building",
+ "osmRef": "way/124865459",
+ "layout": {
+  "xz": [
+   -82.6,
+   -153.8
+  ],
+  "heightM": 144.5,
+  "levels": 38,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -25.5,
+    -17.5
+   ],
+   [
+    -25.0,
+    18.5
+   ],
+   [
+    25.0,
+    18.0
+   ],
+   [
+    24.5,
+    -18.0
+   ]
+  ],
+  "areaM2": 1800
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Pittsfield Building",
+  "addr:housenumber": "55",
+  "addr:street": "East Washington Street",
+  "building": "office",
+  "building:levels": "38",
+  "wikidata": "Q2056267",
+  "chicago:building_id": "355506"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2056267",
+  "label": "Pittsfield Building",
+  "description": "Office skyscraper in Chicago, Illinois",
+  "heightM": [
+   168.0
+  ],
+  "floors": [
+   38
+  ],
+  "year": "1927",
+  "architect": [
+   "Graham, Anderson, Probst & White"
+  ],
+  "style": [
+   "Gothic Revival"
+  ],
+  "images": [
+   "2005-10-13 1600x2400 chicago pittsfield building.jpg"
+  ],
+  "commonsCategory": "Pittsfield Building",
+  "enwiki": "Pittsfield Building"
+ },
+ "wikipedia": {
+  "title": "Pittsfield Building",
+  "infoboxImage": "2005-10-13_1600x2400_chicago_pittsfield_building.jpg",
+  "infobox": {
+   "architect": "Graham, Anderson, Probst & White",
+   "floor_count": "38",
+   "completion_date": "1927"
+  },
+  "lead": "The Pittsfield Building is a 38-story skyscraper located at 55 E. Washington Street in the Loop community area of Chicago, Illinois, United States, that was the city's second tallest building at the time of its completion, being surpassed only by the Chicago temple building. The building was designated as a Chicago Landmark on November 6, 2002.",
+  "sections": {
+   "Architecture": "Designed by Graham, Anderson, Probst and White, the structure combines both art deco and Gothic detailing, while complying with a 1923 zoning ordinance which mandated skyscrapers setbacks. The interior of the building features a five-story atrium, lined by balconies and shops, that is detailed with glowing marbles, gleaming brass and Spanish Gothic style carvings."
+  }
+ },
+ "city": {
+  "address": "31-41 N WABASH AVE",
+  "name": "PITTSFIELD BUILDING",
+  "stories": 38.0,
+  "yearBuilt": 1927.0
+ },
+ "photos": [
+  {
+   "file": "2005-10-13_1600x2400_chicago_pittsfield_building.jpg",
+   "cache": "photos/b187_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2005-10-13_1600x2400_chicago_pittsfield_building.jpg"
+  },
+  {
+   "file": "2005-10-13 1600x2400 chicago pittsfield building.jpg",
+   "cache": "photos/b187_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2005-10-13_1600x2400_chicago_pittsfield_building.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 144.5,
+  "wikidata": 168.0
+ }
+}

@@ -7,7 +7,7 @@
   "b112"
  ],
  "heightM": 151.5,
- "massing": "osm building:part",
+ "massing": "osm building:part; setbacks added by hand (steps)",
  "facade": {
   "style": "piers",
   "wall": "#d6cdb8",
@@ -119,7 +119,17 @@
     ]
    ],
    "min": 0.0,
-   "top": 151.5
+   "top": 151.5,
+   "steps": [
+    {
+     "from": 100,
+     "scale": 0.86
+    },
+    {
+     "from": 130,
+     "scale": 0.7
+    }
+   ]
   }
  ],
  "extras": [
@@ -139,5 +149,5 @@
   "Wikipedia: NBC Tower",
   "Photo: https://commons.wikimedia.org/wiki/File:NBC_Tower_070723.jpg"
  ],
- "review": "Photo (night): limestone Deco-revival tower with flying buttresses and a spire to 191 m (spire added)."
+ "review": "Photo (night): limestone Deco-revival tower with flying buttresses and a spire to 191 m (spire added). Deco setbacks added from the photo."
 }

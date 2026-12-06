@@ -1,0 +1,190 @@
+{
+ "building": "b170",
+ "name": "One North LaSalle",
+ "osmRef": "way/64888440",
+ "layout": {
+  "xz": [
+   -187,
+   -139.8
+  ],
+  "heightM": 161.0,
+  "levels": 48,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -15.0,
+    27.0
+   ],
+   [
+    16.0,
+    26.5
+   ],
+   [
+    15.0,
+    -26.5
+   ],
+   [
+    -15.5,
+    -26.0
+   ]
+  ],
+  "areaM2": 1630
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One North LaSalle",
+  "alt_name": "One LaSalle Street Building",
+  "addr:housenumber": "1",
+  "addr:street": "North LaSalle Street",
+  "building": "office",
+  "height": "161",
+  "building:levels": "48",
+  "wikidata": "Q2565075",
+  "wikipedia": "en:One North LaSalle",
+  "chicago:building_id": "814554"
+ },
+ "parts": [
+  {
+   "osm": "way/1175853202",
+   "poly": [
+    [
+     -15.64,
+     -26.12
+    ],
+    [
+     -15.45,
+     -10.37
+    ],
+    [
+     -12.57,
+     -10.37
+    ],
+    [
+     -12.31,
+     11.73
+    ],
+    [
+     -15.19,
+     11.89
+    ],
+    [
+     -15.0,
+     27.01
+    ],
+    [
+     16.25,
+     26.53
+    ],
+    [
+     15.82,
+     9.21
+    ],
+    [
+     7.04,
+     9.13
+    ],
+    [
+     6.82,
+     -8.61
+    ],
+    [
+     15.38,
+     -8.7
+    ],
+    [
+     14.94,
+     -26.58
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 1424
+  },
+  {
+   "osm": "way/1175853203",
+   "poly": [
+    [
+     -12.57,
+     -10.37
+    ],
+    [
+     -12.66,
+     -17.15
+    ],
+    [
+     6.71,
+     -17.39
+    ],
+    [
+     6.82,
+     -8.61
+    ],
+    [
+     7.04,
+     9.13
+    ],
+    [
+     7.15,
+     18.26
+    ],
+    [
+     -12.23,
+     18.49
+    ],
+    [
+     -12.31,
+     11.73
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 691
+  }
+ ],
+ "partsCoverage": 1.3,
+ "partsTopM": null,
+ "wikidata": {
+  "id": "Q2565075",
+  "label": "One North LaSalle",
+  "description": "building in the LaSalle Street corridor in the Loop community area of Chicago",
+  "floors": [
+   48
+  ],
+  "year": "1930",
+  "architect": [
+   "Karl M. Vitzthum"
+  ],
+  "style": [
+   "Art Deco architecture"
+  ],
+  "images": [
+   "20120929 One North LaSalle.JPG"
+  ],
+  "commonsCategory": "One North LaSalle",
+  "enwiki": "One North LaSalle"
+ },
+ "wikipedia": {
+  "title": "One North LaSalle",
+  "infobox": {
+   "architect": "Vitzthum, Karl Martin; Burns, John J."
+  },
+  "lead": ", from LaSalle Street.]]\nThe One North LaSalle Building or One LaSalle Street Building is a building in the LaSalle Street corridor in the Loop community area of Chicago managed by One North Realty LLC. It was for some time one of Chicago's tallest buildings. Built in 1930 by architects Vitzthum & Burns, it replaces the Tacoma Building by Holabird & Roche. The building is located across Madison Street from Roanoke Building. \n\nOne North LaSalle was designated a Chicago Landmark on April 16, 1996, and added to the National Register of Historic Places on November 22, 1999. Its 5th floor relief panels depict the explorations of René-Robert Cavelier, Sieur de La Salle."
+ },
+ "city": {
+  "address": "1-1 N LA SALLE ST",
+  "name": "ONE NORTH LASALLE",
+  "stories": 48.0,
+  "yearBuilt": 1930.0
+ },
+ "photos": [
+  {
+   "file": "20120929 One North LaSalle.JPG",
+   "cache": "photos/b170_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20120929_One_North_LaSalle.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 161.0,
+  "osm": 161.0
+ }
+}

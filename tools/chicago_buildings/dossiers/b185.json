@@ -1,0 +1,79 @@
+{
+ "building": "b185",
+ "name": "One Illinois Center",
+ "osmRef": "way/144710189",
+ "layout": {
+  "xz": [
+   -46.9,
+   -258.5
+  ],
+  "heightM": 110.0,
+  "levels": 30,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    18.5,
+    -42.0
+   ],
+   [
+    -19.5,
+    -41.5
+   ],
+   [
+    -18.0,
+    42.0
+   ],
+   [
+    19.5,
+    41.5
+   ]
+  ],
+  "areaM2": 3153
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One Illinois Center",
+  "addr:housenumber": "111",
+  "addr:street": "East Wacker Drive",
+  "building": "office",
+  "height": "110",
+  "building:levels": "30",
+  "wikidata": "Q123574408",
+  "wikipedia": "en:Illinois Center",
+  "chicago:building_id": "351639"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q123574408",
+  "label": null,
+  "description": null,
+  "architect": [
+   "Ludwig Mies van der Rohe"
+  ],
+  "images": [
+   "East Wacker 1.JPG"
+  ],
+  "commonsCategory": "111 East Wacker"
+ },
+ "wikipedia": {
+  "title": "Illinois Center",
+  "lead": "\n freight terminal with 333 North Michigan, Wrigley Building and Tribune Tower in the background (April 1943)]]\nIllinois Center is a mixed-use urban development in downtown Chicago, Illinois, United States, lying east of Michigan Avenue. It is notable in that the streets running through it have three levels. Elsewhere in Chicago, some streets have two levels, with the lower level for through traffic and service vehicles and the upper level for other local traffic. In Illinois Center, the lower level has been split, with a middle level for through traffic and a lower level for service vehicles.\nThe development was built on land that had formerly been used for railroad yards by the Illinois Central Railroad, which merged into the Canadian National Railway in 1999. The earliest building is One Illinois Center designed by Ludwig Mies van der Rohe and completed in 1970. The west half of the rail yards were built out first; the east half was for a time turned into a temporary golf course on the lowest level, where the rail yards had been. The golf course has since been turned into a park, now surrounded by an urban village of high-rise buildings called Lakeshore East.\nThe development consists of four blocks with a large area to the east. It is bounded on the west by Michigan Avenue, which has two levels. Just east of that road, the upper level rises to become a higher third level, only accessible on the west edge of the development and at the east end of Upper Wacker Drive. Stetson Avenue and Columbus Drive run north-south, and Lake Street, South Water Street, and Wacker Drive run east-west. Randolph Street lies a block south of the main part, and forms the south border of the east half.\nOne Prudential Plaza, Two Prudential Plaza and the Aon Center are south of the main part."
+ },
+ "city": {
+  "address": "111-111 E WACKER DR",
+  "name": "ONE ILLINOIS CENTER / HOULIHANS",
+  "stories": 30.0,
+  "yearBuilt": 1970.0
+ },
+ "photos": [
+  {
+   "file": "East Wacker 1.JPG",
+   "cache": "photos/b185_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:East_Wacker_1.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 110.0,
+  "osm": 110.0
+ }
+}

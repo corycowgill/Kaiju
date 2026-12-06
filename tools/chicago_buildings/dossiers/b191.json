@@ -1,0 +1,84 @@
+{
+ "building": "b191",
+ "name": "South La Salle Street Building",
+ "osmRef": "way/64888193",
+ "layout": {
+  "xz": [
+   -203.4,
+   -68.1
+  ],
+  "heightM": 87.0,
+  "levels": 21,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -48.5,
+    25.5
+   ],
+   [
+    49.0,
+    24.0
+   ],
+   [
+    47.5,
+    -25.5
+   ],
+   [
+    -49.0,
+    -24.0
+   ]
+  ],
+  "areaM2": 4803
+ },
+ "podiums": [],
+ "osm": {
+  "name": "South La Salle Street Building",
+  "addr:housenumber": "208",
+  "addr:street": "South LaSalle Street",
+  "building": "commercial",
+  "height": "87",
+  "building:levels": "21",
+  "wikidata": "Q48850400",
+  "wikipedia": "en:Continental and Commercial National Bank",
+  "chicago:building_id": "358801"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q48850400",
+  "label": "Continental and Commercial National Bank",
+  "description": "office building in Chicago",
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "Continental S LaSalle.JPG"
+  ],
+  "commonsCategory": "Continental and Commercial National Bank",
+  "enwiki": "Continental and Commercial National Bank"
+ },
+ "wikipedia": {
+  "title": "Continental and Commercial National Bank",
+  "infoboxImage": "Continental S LaSalle.JPG",
+  "infobox": {
+   "architect": "D.H. Burnham and Company"
+  },
+  "lead": "The Continental and Commercial National Bank is a historic office building located at 208 S. LaSalle Street in Chicago's Loop. The 21-story building was built in 1911–1914 for the Continental and Commercial National Bank, at the time one of the largest banks in the nation. Architect Daniel Burnham designed the building in the Classical Revival style; Burnham, who was perhaps best known for his 1909 plan of Chicago, was a proponent of the style and used it in office buildings in multiple cities. The building's main entrance features a three-story colonnade with eight Doric columns; the eighteenth through the twentieth floors feature a matching colonnade, which forms the building's capital. A frieze and belt course separate the fourth and seventeenth floors from the shaft of the building, giving the building a small amount of horizontal emphasis. An open court occupies the center of the building, allowing natural light to reach its interior offices.\n\nThe building was added to the National Register of Historic Places on February 14, 2007.\n\nThe JW Marriott Chicago opened on the building’s first 12 floors in 2010. The LaSalle Chicago hotel opened in the building in 2022.\n\nPrior to merging with the Continental National Bank to form the Continental and Commercial Nation Bank, the Commercial National Bank was previously located in the now landmark Commercial National Bank Building."
+ },
+ "city": {
+  "address": "208-208 S LA SALLE ST",
+  "name": "ABN AMRO BUILDING",
+  "stories": 20.0,
+  "yearBuilt": 1914.0
+ },
+ "photos": [
+  {
+   "file": "Continental S LaSalle.JPG",
+   "cache": "photos/b191_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Continental_S_LaSalle.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 87.0,
+  "osm": 87.0
+ }
+}

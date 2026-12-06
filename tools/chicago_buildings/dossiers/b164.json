@@ -1,0 +1,479 @@
+{
+ "building": "b164",
+ "name": "Harbor Point",
+ "osmRef": "way/95486952",
+ "layout": {
+  "xz": [
+   98.3,
+   -197.3
+  ],
+  "heightM": 168.0,
+  "levels": 54,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -8.5,
+    8.5
+   ],
+   [
+    -11.0,
+    21.0
+   ],
+   [
+    -5.5,
+    25.5
+   ],
+   [
+    2.0,
+    24.0
+   ],
+   [
+    17.0,
+    -5.0
+   ],
+   [
+    29.5,
+    -9.5
+   ],
+   [
+    29.0,
+    -19.0
+   ],
+   [
+    22.0,
+    -23.0
+   ],
+   [
+    -7.5,
+    -20.0
+   ],
+   [
+    -14.0,
+    -28.0
+   ],
+   [
+    -23.5,
+    -27.0
+   ],
+   [
+    -26.0,
+    -16.0
+   ]
+  ],
+  "areaM2": 1522
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Harbor Point",
+  "addr:housenumber": "155",
+  "addr:street": "North Harbor Drive",
+  "building": "apartments",
+  "height": "160",
+  "building:levels": "54",
+  "start_date": "1975",
+  "architect": "Solomon, Cordwell, Buenz and Associates",
+  "building:colour": "#152024",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q2415903",
+  "wikipedia": "en:Harbor Point (skyscraper)",
+  "chicago:building_id": "353629"
+ },
+ "parts": [
+  {
+   "osm": "way/284797357",
+   "poly": [
+    [
+     11.12,
+     -16.94
+    ],
+    [
+     -11.38,
+     -15.51
+    ],
+    [
+     -12.28,
+     -15.41
+    ],
+    [
+     -13.11,
+     -15.12
+    ],
+    [
+     -13.86,
+     -14.64
+    ],
+    [
+     -14.48,
+     -13.98
+    ],
+    [
+     -14.94,
+     -13.22
+    ],
+    [
+     -15.2,
+     -12.38
+    ],
+    [
+     -15.25,
+     -11.49
+    ],
+    [
+     -15.1,
+     -10.61
+    ],
+    [
+     -14.75,
+     -9.78
+    ],
+    [
+     -0.71,
+     9.32
+    ],
+    [
+     -0.03,
+     9.89
+    ],
+    [
+     0.76,
+     10.3
+    ],
+    [
+     1.64,
+     10.51
+    ],
+    [
+     2.53,
+     10.52
+    ],
+    [
+     3.41,
+     10.31
+    ],
+    [
+     4.2,
+     9.92
+    ],
+    [
+     4.9,
+     9.35
+    ],
+    [
+     5.44,
+     8.64
+    ],
+    [
+     14.78,
+     -11.99
+    ],
+    [
+     14.95,
+     -12.86
+    ],
+    [
+     14.9,
+     -13.76
+    ],
+    [
+     14.65,
+     -14.59
+    ],
+    [
+     14.2,
+     -15.38
+    ],
+    [
+     13.59,
+     -16.03
+    ],
+    [
+     12.86,
+     -16.52
+    ],
+    [
+     12.01,
+     -16.84
+    ]
+   ],
+   "top": 168.0,
+   "min": 0.0,
+   "areaM2": 519,
+   "roof_shape": "flat",
+   "colour": "#152024",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/95486952",
+   "poly": [
+    [
+     17.35,
+     -6.36
+    ],
+    [
+     4.61,
+     21.21
+    ],
+    [
+     3.37,
+     22.84
+    ],
+    [
+     1.77,
+     24.15
+    ],
+    [
+     -0.07,
+     25.06
+    ],
+    [
+     -2.09,
+     25.52
+    ],
+    [
+     -4.15,
+     25.5
+    ],
+    [
+     -5.73,
+     25.35
+    ],
+    [
+     -8.0,
+     24.09
+    ],
+    [
+     -9.56,
+     22.75
+    ],
+    [
+     -10.79,
+     21.1
+    ],
+    [
+     -11.6,
+     19.21
+    ],
+    [
+     -11.94,
+     17.2
+    ],
+    [
+     -11.81,
+     15.14
+    ],
+    [
+     -11.2,
+     13.18
+    ],
+    [
+     -10.16,
+     11.43
+    ],
+    [
+     -8.73,
+     9.93
+    ],
+    [
+     -7.78,
+     9.16
+    ],
+    [
+     -25.79,
+     -15.92
+    ],
+    [
+     -26.59,
+     -17.81
+    ],
+    [
+     -26.93,
+     -19.83
+    ],
+    [
+     -26.8,
+     -21.88
+    ],
+    [
+     -26.19,
+     -23.84
+    ],
+    [
+     -25.15,
+     -25.62
+    ],
+    [
+     -23.71,
+     -27.09
+    ],
+    [
+     -21.99,
+     -28.2
+    ],
+    [
+     -20.04,
+     -28.89
+    ],
+    [
+     -17.99,
+     -29.12
+    ],
+    [
+     -15.94,
+     -28.88
+    ],
+    [
+     -14.01,
+     -28.16
+    ],
+    [
+     -12.28,
+     -27.02
+    ],
+    [
+     -10.88,
+     -25.52
+    ],
+    [
+     -9.86,
+     -23.74
+    ],
+    [
+     -9.28,
+     -21.76
+    ],
+    [
+     -9.18,
+     -19.72
+    ],
+    [
+     19.8,
+     -22.55
+    ],
+    [
+     21.85,
+     -22.78
+    ],
+    [
+     23.91,
+     -22.52
+    ],
+    [
+     25.84,
+     -21.81
+    ],
+    [
+     27.55,
+     -20.67
+    ],
+    [
+     28.96,
+     -19.17
+    ],
+    [
+     29.98,
+     -17.39
+    ],
+    [
+     30.56,
+     -15.42
+    ],
+    [
+     30.67,
+     -13.38
+    ],
+    [
+     30.29,
+     -11.36
+    ],
+    [
+     29.46,
+     -9.48
+    ],
+    [
+     28.22,
+     -7.84
+    ],
+    [
+     26.63,
+     -6.53
+    ],
+    [
+     24.78,
+     -5.63
+    ],
+    [
+     22.76,
+     -5.17
+    ],
+    [
+     20.7,
+     -5.18
+    ],
+    [
+     18.69,
+     -5.66
+    ]
+   ],
+   "top": 160.0,
+   "min": 0.0,
+   "areaM2": 1600,
+   "roof_shape": "flat",
+   "colour": "#152024",
+   "material": "glass",
+   "roof_material": "concrete",
+   "name": "Harbor Point"
+  }
+ ],
+ "partsCoverage": 1.39,
+ "partsTopM": 168.0,
+ "wikidata": {
+  "id": "Q2415903",
+  "label": "Harbor Point",
+  "description": "residential and commercial building in Chicago, Illinois",
+  "floors": [
+   54
+  ],
+  "year": "1972",
+  "images": [
+   "Downtown Chicago Illinois Nov05 img 2574.jpg"
+  ],
+  "commonsCategory": "Harbor Point Tower",
+  "enwiki": "Harbor Point (Chicago)"
+ },
+ "wikipedia": {
+  "title": "Harbor Point (Chicago)",
+  "infoboxImage": "Harbor Point, Chicago.jpg",
+  "infobox": {
+   "architect": "Solomon, Cordwell, Buenz and Associates",
+   "floor_count": "54",
+   "roof": "| top_floor =",
+   "top_floor": "| floor_count = 54",
+   "completion_date": "1975"
+  },
+  "lead": "Harbor Point Condominiums is a residential and commercial building on the shoreline of Lake Michigan in Chicago, Illinois, United States. It was built in 1975.\n\nStanding with 54 floors, it is among the tallest buildings in Chicago. The building has views of both Grant and Millennium Parks and sits on Chicago's Monroe Harbor.\n\nResidents of the 742 units have access to the amenities such as an indoor pool and hot tub, outdoor sun deck, work-out facility, indoor basketball and racquetball courts, a hobby room for messy projects, a lounge with free wi-fi, an indoor children's playroom, two large hospitality rooms, private outdoor garden and park, valet parking and full-time doormen and security. The building has 22 commercial businesses, primarily located on the lower level such as a dry cleaner, grocery store, and realty agents.\n\nAccording to architecture critic Blair Kamin, the building's design followed the nearby Lake Point Tower, located at 505 North Lake Shore Drive."
+ },
+ "city": {
+  "address": "155-155 N HARBOR DR",
+  "name": "HARBOR POINT",
+  "stories": 54.0,
+  "yearBuilt": 1974.0
+ },
+ "photos": [
+  {
+   "file": "Harbor Point, Chicago.jpg",
+   "cache": "photos/b164_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Harbor_Point%2C_Chicago.jpg"
+  },
+  {
+   "file": "Downtown Chicago Illinois Nov05 img 2574.jpg",
+   "cache": "photos/b164_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Downtown_Chicago_Illinois_Nov05_img_2574.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 168.0,
+  "osm": 160.0,
+  "parts": 168.0
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "building": "b195",
+ "name": "The Parkshore",
+ "osmRef": "way/95486959",
+ "layout": {
+  "xz": [
+   100.2,
+   -213.8
+  ],
+  "heightM": 169.0,
+  "levels": 56,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -25.0,
+    -6.5
+   ],
+   [
+    -23.0,
+    12.5
+   ],
+   [
+    7.0,
+    13.0
+   ],
+   [
+    10.0,
+    9.0
+   ],
+   [
+    14.0,
+    13.0
+   ],
+   [
+    25.0,
+    10.5
+   ],
+   [
+    24.0,
+    -12.5
+   ],
+   [
+    -18.5,
+    -13.0
+   ],
+   [
+    -23.5,
+    -12.0
+   ]
+  ],
+  "areaM2": 1214
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Parkshore",
+  "addr:housenumber": "195",
+  "addr:street": "North Harbor Drive",
+  "building": "apartments",
+  "height": "169",
+  "building:levels": "56",
+  "building:material": "glass",
+  "wikidata": "Q2667628",
+  "wikipedia": "en:The Parkshore",
+  "chicago:building_id": "353029"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2667628",
+  "label": "The Parkshore",
+  "description": "skyscraper in Chicago, Illinois",
+  "floors": [
+   56
+  ],
+  "year": "1991",
+  "images": [
+   "2008-05-25 The Parkshore.JPG"
+  ],
+  "commonsCategory": "The Parkshore",
+  "enwiki": "The Parkshore"
+ },
+ "wikipedia": {
+  "title": "The Parkshore",
+  "infoboxImage": "2008-05-25 The Parkshore edit1.jpg",
+  "infobox": {
+   "architect": "Barancik Conte",
+   "floor_count": "56",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 56",
+   "completion_date": "October 1991"
+  },
+  "lead": "The ParkShore is a 556&nbsp;ft (169m) tall skyscraper in Chicago, Illinois. It was completed in 1991 and has 56 floors. Barancik Conte designed the building, which was the 34th tallest in Chicago in 1991. The pool on the 56th floor is the highest outdoor pool in Chicago."
+ },
+ "city": {
+  "address": "195-195 N HARBOR DR",
+  "name": "THE PARKSHORE",
+  "stories": 56.0,
+  "yearBuilt": 1991.0
+ },
+ "photos": [
+  {
+   "file": "2008-05-25 The Parkshore edit1.jpg",
+   "cache": "photos/b195_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2008-05-25_The_Parkshore_edit1.jpg"
+  },
+  {
+   "file": "2008-05-25 The Parkshore.JPG",
+   "cache": "photos/b195_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2008-05-25_The_Parkshore.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 169.0,
+  "osm": 169.0
+ }
+}

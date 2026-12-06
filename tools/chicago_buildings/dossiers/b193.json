@@ -1,0 +1,66 @@
+{
+ "building": "b193",
+ "name": "Ralph H. Metcalfe Federal Building",
+ "osmRef": "way/73696288",
+ "layout": {
+  "xz": [
+   -160.6,
+   -37.5
+  ],
+  "heightM": 121.0,
+  "levels": 27,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    16.0,
+    40.0
+   ],
+   [
+    14.5,
+    -41.0
+   ],
+   [
+    -15.5,
+    -40.5
+   ],
+   [
+    -14.0,
+    41.0
+   ]
+  ],
+  "areaM2": 2439
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Ralph H. Metcalfe Federal Building",
+  "addr:housenumber": "77",
+  "addr:street": "West Jackson Boulevard",
+  "building": "government",
+  "height": "121",
+  "building:levels": "27",
+  "wikidata": "Q131339054",
+  "chicago:building_id": "360472"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q131339054",
+  "label": "Ralph H. Metcalfe Federal Building",
+  "description": "skyscraper in downtown Chicago Loop",
+  "floors": [
+   28
+  ],
+  "year": "1991",
+  "commonsCategory": "Ralph H. Metcalfe Federal Building"
+ },
+ "city": {
+  "address": "77-77 W JACKSON BLVD",
+  "name": "RALPH H. METCALFE FEDERAL BUILDING",
+  "stories": 27.0,
+  "yearBuilt": 1991.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 121.0,
+  "osm": 121.0
+ }
+}

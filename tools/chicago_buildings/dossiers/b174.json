@@ -1,0 +1,50 @@
+{
+ "building": "b174",
+ "name": "MILA",
+ "osmRef": "way/147400406",
+ "layout": {
+  "xz": [
+   -70.4,
+   -223.7
+  ],
+  "heightM": 149.0,
+  "levels": 41,
+  "heightSource": "tag",
+  "footprint": [
+   [
+    -19.5,
+    24.5
+   ],
+   [
+    20.0,
+    24.0
+   ],
+   [
+    19.0,
+    -24.0
+   ],
+   [
+    -20.5,
+    -23.5
+   ]
+  ],
+  "areaM2": 1896
+ },
+ "podiums": [],
+ "osm": {
+  "name": "MILA",
+  "addr:housenumber": "200",
+  "addr:street": "North Michigan Avenue",
+  "building": "apartments",
+  "height": "149",
+  "building:levels": "41",
+  "chicago:building_id": "814293"
+ },
+ "parts": [],
+ "city": null,
+ "photos": [],
+ "heights": {
+  "layout": 149.0,
+  "osm": 149.0
+ }
+}
