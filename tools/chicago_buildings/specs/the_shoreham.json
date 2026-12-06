@@ -1,0 +1,54 @@
+{
+ "id": "the_shoreham",
+ "building": "b222",
+ "name": "The Shoreham",
+ "address": "400 East South Water Street",
+ "replaces": [
+  "b222"
+ ],
+ "heightM": 137.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4d86a5",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -33.5,
+     -11.0
+    ],
+    [
+     -33.0,
+     11.5
+    ],
+    [
+     14.5,
+     11.5
+    ],
+    [
+     34.0,
+     8.5
+    ],
+    [
+     33.0,
+     -11.0
+    ]
+   ],
+   "min": 0,
+   "top": 137.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/95486956",
+  "Wikidata Q7763967",
+  "Wikipedia: Lakeshore East",
+  "Photo: https://commons.wikimedia.org/wiki/File:The_shoreham.jpg"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

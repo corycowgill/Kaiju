@@ -1,0 +1,47 @@
+{
+ "id": "eleven40",
+ "building": "b297",
+ "name": "Eleven40",
+ "address": "1136 South Wabash Avenue",
+ "replaces": [
+  "b297"
+ ],
+ "heightM": 99.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.0,
+     -17.5
+    ],
+    [
+     -21.5,
+     18.0
+    ],
+    [
+     24.5,
+     17.0
+    ],
+    [
+     24.0,
+     -18.5
+    ]
+   ],
+   "min": 0,
+   "top": 99.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/460460180"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

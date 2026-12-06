@@ -1,0 +1,50 @@
+{
+ "id": "two_first_national_building",
+ "building": "b274",
+ "name": "Two First National Building",
+ "address": "20 South Clark Street",
+ "replaces": [
+  "b274"
+ ],
+ "heightM": 124.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#a8a59d",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     14.0,
+     -22.0
+    ],
+    [
+     -15.0,
+     -21.5
+    ],
+    [
+     -14.5,
+     22.0
+    ],
+    [
+     15.0,
+     21.5
+    ]
+   ],
+   "min": 0,
+   "top": 124.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124865462"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,60 @@
+{
+ "id": "concord_city_centre",
+ "building": "b293",
+ "name": "Concord City Centre",
+ "address": "208 West Washington Street",
+ "replaces": [
+  "b293"
+ ],
+ "heightM": 101.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.0,
+     -27.5
+    ],
+    [
+     -14.5,
+     28.0
+    ],
+    [
+     16.0,
+     28.0
+    ],
+    [
+     15.5,
+     -28.0
+    ],
+    [
+     -1.5,
+     -27.5
+    ],
+    [
+     -1.0,
+     -22.0
+    ],
+    [
+     -9.0,
+     -22.0
+    ]
+   ],
+   "min": 0,
+   "top": 101.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147095676"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

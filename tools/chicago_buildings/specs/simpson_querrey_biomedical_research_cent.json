@@ -1,0 +1,71 @@
+{
+ "id": "simpson_querrey_biomedical_research_cent",
+ "building": "b295",
+ "name": "Simpson Querrey Biomedical Research Center",
+ "address": "302 East Huron Street",
+ "replaces": [
+  "b295"
+ ],
+ "heightM": 53.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -49.0,
+     -29.0
+    ],
+    [
+     -47.5,
+     35.0
+    ],
+    [
+     48.5,
+     32.5
+    ],
+    [
+     47.5,
+     -17.0
+    ],
+    [
+     37.5,
+     -16.5
+    ],
+    [
+     37.5,
+     -20.0
+    ],
+    [
+     27.0,
+     -19.5
+    ],
+    [
+     26.5,
+     -25.0
+    ],
+    [
+     -1.5,
+     -33.5
+    ],
+    [
+     -1.0,
+     -31.5
+    ]
+   ],
+   "min": 0,
+   "top": 53.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/351485290"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

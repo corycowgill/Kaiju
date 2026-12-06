@@ -1,0 +1,117 @@
+{
+ "id": "club_quarters_hotel_wacker_at_michigan",
+ "building": "b313",
+ "name": "Club Quarters Hotel, Wacker at Michigan",
+ "address": "75 East Wacker Drive",
+ "replaces": [
+  "b313"
+ ],
+ "heightM": 158.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#e2ded2",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.91,
+     -6.03
+    ],
+    [
+     -7.66,
+     -2.16
+    ],
+    [
+     -7.15,
+     2.47
+    ],
+    [
+     -3.76,
+     5.0
+    ],
+    [
+     1.08,
+     4.05
+    ],
+    [
+     3.58,
+     0.69
+    ],
+    [
+     2.81,
+     -4.01
+    ],
+    [
+     -0.7,
+     -6.41
+    ]
+   ],
+   "min": 0.0,
+   "top": 158.0
+  },
+  {
+   "poly": [
+    [
+     7.07,
+     15.98
+    ],
+    [
+     -3.03,
+     9.51
+    ],
+    [
+     -18.42,
+     -0.34
+    ],
+    [
+     -17.41,
+     -1.79
+    ],
+    [
+     -13.64,
+     -7.18
+    ],
+    [
+     -12.55,
+     -8.75
+    ],
+    [
+     -11.46,
+     -10.31
+    ],
+    [
+     -7.69,
+     -15.72
+    ],
+    [
+     -6.86,
+     -16.91
+    ],
+    [
+     5.85,
+     -8.51
+    ],
+    [
+     18.57,
+     -0.1
+    ]
+   ],
+   "min": 0.0,
+   "top": 82.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147399564",
+  "Wikidata Q3117510",
+  "Wikipedia: Mather Tower",
+  "Photo: https://commons.wikimedia.org/wiki/File:Mather_Tower%2C_Chicago_in_May_2016.jpg"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

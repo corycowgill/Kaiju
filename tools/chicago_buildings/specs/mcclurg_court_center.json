@@ -1,0 +1,132 @@
+{
+ "id": "mcclurg_court_center",
+ "building": "b269",
+ "name": "McClurg Court Center",
+ "address": "333 East Ontario Street",
+ "replaces": [
+  "b269"
+ ],
+ "heightM": 131.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#6a5a4f",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     22.75,
+     -12.8
+    ],
+    [
+     24.61,
+     -11.03
+    ],
+    [
+     25.72,
+     -10.27
+    ],
+    [
+     26.46,
+     -9.15
+    ],
+    [
+     26.73,
+     -7.65
+    ],
+    [
+     26.93,
+     2.23
+    ],
+    [
+     26.72,
+     4.01
+    ],
+    [
+     25.99,
+     5.28
+    ],
+    [
+     24.86,
+     6.05
+    ],
+    [
+     23.21,
+     6.38
+    ],
+    [
+     16.4,
+     6.53
+    ],
+    [
+     16.5,
+     11.65
+    ],
+    [
+     -22.85,
+     12.57
+    ],
+    [
+     -24.4,
+     12.11
+    ],
+    [
+     -25.51,
+     11.29
+    ],
+    [
+     -26.33,
+     10.26
+    ],
+    [
+     -26.79,
+     8.55
+    ],
+    [
+     -27.05,
+     -2.85
+    ],
+    [
+     -26.74,
+     -4.41
+    ],
+    [
+     -25.87,
+     -5.63
+    ],
+    [
+     -24.48,
+     -6.24
+    ],
+    [
+     -22.83,
+     -6.49
+    ],
+    [
+     -13.45,
+     -6.77
+    ],
+    [
+     -13.49,
+     -11.88
+    ],
+    [
+     4.63,
+     -12.34
+    ]
+   ],
+   "min": 0.0,
+   "top": 131.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/178936175"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

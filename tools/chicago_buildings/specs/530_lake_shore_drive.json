@@ -1,0 +1,80 @@
+{
+ "id": "530_lake_shore_drive",
+ "building": "b233",
+ "name": "530 Lake Shore Drive",
+ "address": "530 North Lake Shore Drive",
+ "replaces": [
+  "b233"
+ ],
+ "heightM": 114.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -31.5,
+     17.0
+    ],
+    [
+     7.5,
+     15.0
+    ],
+    [
+     15.5,
+     13.0
+    ],
+    [
+     15.5,
+     11.0
+    ],
+    [
+     28.5,
+     11.0
+    ],
+    [
+     32.5,
+     5.5
+    ],
+    [
+     32.0,
+     -3.5
+    ],
+    [
+     33.5,
+     -4.5
+    ],
+    [
+     35.0,
+     -17.0
+    ],
+    [
+     -35.0,
+     -14.5
+    ],
+    [
+     -34.5,
+     13.5
+    ],
+    [
+     -32.0,
+     13.5
+    ]
+   ],
+   "min": 0,
+   "top": 114.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/211064212"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,53 @@
+{
+ "id": "the_buckingham",
+ "building": "b300",
+ "name": "The Buckingham",
+ "address": "360 East Randolph Street",
+ "replaces": [
+  "b300"
+ ],
+ "heightM": 122.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7d6f60",
+  "glass": "#33393f",
+  "floorM": 3.3,
+  "bayM": 2.0,
+  "windowW": 0.55,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.0,
+     18.0
+    ],
+    [
+     17.5,
+     15.5
+    ],
+    [
+     16.5,
+     -16.0
+    ],
+    [
+     -17.0,
+     -17.0
+    ]
+   ],
+   "min": 0,
+   "top": 122.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/95486940",
+  "Wikidata Q7720479",
+  "Wikipedia: The Buckingham (Chicago)",
+  "Photo: https://commons.wikimedia.org/wiki/File:buckingham_chicago.JPG",
+  "Photo: https://commons.wikimedia.org/wiki/File:Buckingham_chicago.JPG"
+ ],
+ "review": "Photo: dark tan concrete frame residential tower."
+}

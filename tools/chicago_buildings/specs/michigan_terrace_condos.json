@@ -1,0 +1,48 @@
+{
+ "id": "michigan_terrace_condos",
+ "building": "b277",
+ "name": "Michigan Terrace Condos",
+ "address": "535 North Michigan Avenue",
+ "replaces": [
+  "b277"
+ ],
+ "heightM": 125.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     29.0,
+     -11.0
+    ],
+    [
+     -29.5,
+     -10.0
+    ],
+    [
+     -29.5,
+     11.0
+    ],
+    [
+     29.5,
+     9.5
+    ]
+   ],
+   "min": 0,
+   "top": 125.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210680060"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

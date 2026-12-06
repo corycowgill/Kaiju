@@ -1,0 +1,58 @@
+{
+ "id": "inland_steel_building",
+ "building": "b341",
+ "name": "Inland Steel Building",
+ "address": "30 West Monroe Street",
+ "replaces": [
+  "b341"
+ ],
+ "heightM": 91.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7f72",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     -26.0
+    ],
+    [
+     -17.0,
+     26.5
+    ],
+    [
+     -0.5,
+     26.0
+    ],
+    [
+     -0.5,
+     18.5
+    ],
+    [
+     17.5,
+     18.5
+    ],
+    [
+     16.5,
+     -26.0
+    ]
+   ],
+   "min": 0,
+   "top": 91.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/145203366",
+  "Wikidata Q3151358",
+  "Wikipedia: Inland Steel Building",
+  "Photo: https://commons.wikimedia.org/wiki/File:Inland_Steel_Building_2007_05_21.jpg"
+ ],
+ "review": "Photo: stainless steel columns and green glass (Inland Steel)."
+}

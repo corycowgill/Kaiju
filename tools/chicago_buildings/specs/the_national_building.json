@@ -1,0 +1,52 @@
+{
+ "id": "the_national_building",
+ "building": "b283",
+ "name": "The National Building",
+ "address": "72 West Adams Street",
+ "replaces": [
+  "b283"
+ ],
+ "heightM": 76.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f7a66",
+  "glass": "#33393f",
+  "floorM": 3.3,
+  "bayM": 2.0,
+  "windowW": 0.55,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.0,
+     29.5
+    ],
+    [
+     28.0,
+     28.5
+    ],
+    [
+     27.5,
+     -29.0
+    ],
+    [
+     -28.0,
+     -28.0
+    ]
+   ],
+   "min": 0,
+   "top": 76.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124865447",
+  "Wikidata Q55635411",
+  "Wikipedia: The National, Chicago",
+  "Photo: https://commons.wikimedia.org/wiki/File:125_South_Clark.JPG"
+ ],
+ "review": "Photo: brown masonry office block with arched top storey."
+}

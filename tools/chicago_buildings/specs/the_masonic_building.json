@@ -1,0 +1,132 @@
+{
+ "id": "the_masonic_building",
+ "building": "b284",
+ "name": "The Masonic Building",
+ "address": "24-32 West Randolph Street",
+ "replaces": [
+  "b284"
+ ],
+ "heightM": 82.8,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.05,
+     10.45
+    ],
+    [
+     -14.36,
+     10.39
+    ],
+    [
+     -12.53,
+     12.77
+    ],
+    [
+     -10.31,
+     12.87
+    ],
+    [
+     -10.31,
+     14.8
+    ],
+    [
+     7.74,
+     14.95
+    ],
+    [
+     11.2,
+     14.97
+    ],
+    [
+     11.09,
+     12.92
+    ],
+    [
+     13.87,
+     12.92
+    ],
+    [
+     15.76,
+     11.05
+    ],
+    [
+     22.07,
+     10.88
+    ],
+    [
+     22.18,
+     18.77
+    ],
+    [
+     22.31,
+     25.05
+    ],
+    [
+     22.35,
+     27.17
+    ],
+    [
+     18.92,
+     27.22
+    ],
+    [
+     13.34,
+     27.31
+    ],
+    [
+     7.75,
+     27.39
+    ],
+    [
+     -3.78,
+     27.57
+    ],
+    [
+     -9.65,
+     27.66
+    ],
+    [
+     -13.93,
+     27.73
+    ],
+    [
+     -14.69,
+     27.74
+    ],
+    [
+     -16.59,
+     27.76
+    ],
+    [
+     -18.57,
+     27.8
+    ],
+    [
+     -20.61,
+     27.83
+    ]
+   ],
+   "min": 0.0,
+   "top": 82.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/145203363",
+  "Wikidata Q3077068",
+  "Wikipedia: Nederlander Theatre (Chicago)",
+  "Photo: https://commons.wikimedia.org/wiki/File:Nederlander_Theater_Chicago.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:Nederlander_Theatre_Chicago_2.jpg"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

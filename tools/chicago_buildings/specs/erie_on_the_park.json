@@ -1,0 +1,101 @@
+{
+ "id": "erie_on_the_park",
+ "building": "b314",
+ "name": "Erie on the Park",
+ "address": "510 West Huron Street",
+ "replaces": [
+  "b314"
+ ],
+ "heightM": 89.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.51,
+     1.14
+    ],
+    [
+     0.74,
+     9.09
+    ],
+    [
+     -5.3,
+     14.12
+    ],
+    [
+     7.1,
+     31.65
+    ],
+    [
+     33.95,
+     31.79
+    ],
+    [
+     33.83,
+     26.57
+    ],
+    [
+     18.92,
+     5.29
+    ],
+    [
+     15.63,
+     7.76
+    ]
+   ],
+   "min": 0.0,
+   "top": 89.0
+  },
+  {
+   "poly": [
+    [
+     -5.3,
+     14.12
+    ],
+    [
+     -30.7,
+     -23.48
+    ],
+    [
+     -30.77,
+     -33.37
+    ],
+    [
+     -8.41,
+     -33.71
+    ],
+    [
+     18.92,
+     5.29
+    ],
+    [
+     15.63,
+     7.76
+    ],
+    [
+     6.51,
+     1.14
+    ],
+    [
+     0.74,
+     9.09
+    ]
+   ],
+   "min": 0.0,
+   "top": 14.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210307668"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

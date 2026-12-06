@@ -1,0 +1,85 @@
+{
+ "id": "burnham_pointe",
+ "building": "b227",
+ "name": "Burnham Pointe",
+ "address": "720 South Clark Street",
+ "replaces": [
+  "b227"
+ ],
+ "heightM": 95.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.45,
+     -9.49
+    ],
+    [
+     -15.15,
+     -9.23
+    ],
+    [
+     -14.25,
+     50.18
+    ],
+    [
+     15.75,
+     49.68
+    ],
+    [
+     14.73,
+     -15.65
+    ],
+    [
+     -1.56,
+     -15.34
+    ]
+   ],
+   "min": 0.0,
+   "top": 95.0
+  },
+  {
+   "poly": [
+    [
+     14.07,
+     -50.16
+    ],
+    [
+     -15.92,
+     -49.59
+    ],
+    [
+     -15.15,
+     -9.23
+    ],
+    [
+     -1.45,
+     -9.49
+    ],
+    [
+     -1.56,
+     -15.34
+    ],
+    [
+     14.73,
+     -15.65
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148803821"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

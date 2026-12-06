@@ -1,0 +1,65 @@
+{
+ "id": "the_chandler",
+ "building": "b282",
+ "name": "The Chandler",
+ "address": "455 East Wacker Drive",
+ "replaces": [
+  "b282"
+ ],
+ "heightM": 118.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -24.0,
+     9.0
+    ],
+    [
+     -7.5,
+     15.0
+    ],
+    [
+     9.5,
+     14.5
+    ],
+    [
+     23.5,
+     11.5
+    ],
+    [
+     24.5,
+     -9.5
+    ],
+    [
+     23.0,
+     -11.5
+    ],
+    [
+     -1.0,
+     -14.5
+    ],
+    [
+     -24.0,
+     -10.5
+    ]
+   ],
+   "min": 0,
+   "top": 118.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/95486951",
+  "Wikidata Q7722070",
+  "Photo: https://commons.wikimedia.org/wiki/File:The_Chandler.JPG"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

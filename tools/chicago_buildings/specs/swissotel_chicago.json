@@ -1,0 +1,95 @@
+{
+ "id": "swissotel_chicago",
+ "building": "b229",
+ "name": "Swissotel Chicago",
+ "address": "323 East Wacker Drive",
+ "replaces": [
+  "b229"
+ ],
+ "heightM": 139.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f84a8",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     10.05,
+     -6.85
+    ],
+    [
+     -0.21,
+     -22.91
+    ],
+    [
+     -11.98,
+     -2.56
+    ],
+    [
+     -23.78,
+     19.11
+    ],
+    [
+     24.9,
+     18.39
+    ],
+    [
+     12.97,
+     -2.31
+    ]
+   ],
+   "min": 0.0,
+   "top": 139.0
+  },
+  {
+   "poly": [
+    [
+     10.05,
+     -6.85
+    ],
+    [
+     11.85,
+     -7.7
+    ],
+    [
+     9.7,
+     -11.54
+    ],
+    [
+     16.03,
+     -15.24
+    ],
+    [
+     25.52,
+     0.18
+    ],
+    [
+     19.01,
+     3.85
+    ],
+    [
+     14.69,
+     -3.3
+    ],
+    [
+     12.97,
+     -2.31
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/95486966",
+  "Wikidata Q21609099",
+  "Photo: https://commons.wikimedia.org/wiki/File:Triangular_Building_%28Chicago%29.JPG"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

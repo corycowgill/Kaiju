@@ -1,0 +1,72 @@
+{
+ "id": "auditorium_building",
+ "building": "b246",
+ "name": "Auditorium Building",
+ "address": "430 South Michigan Avenue",
+ "replaces": [
+  "b246"
+ ],
+ "heightM": 64.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9a88c",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -55.0,
+     30.0
+    ],
+    [
+     54.5,
+     26.5
+    ],
+    [
+     55.5,
+     0.5
+    ],
+    [
+     53.0,
+     -25.0
+    ],
+    [
+     46.5,
+     -24.5
+    ],
+    [
+     46.5,
+     -29.5
+    ],
+    [
+     1.5,
+     -28.5
+    ],
+    [
+     2.0,
+     -20.0
+    ],
+    [
+     -56.0,
+     -18.5
+    ]
+   ],
+   "min": 0,
+   "top": 64.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124873917",
+  "Wikidata Q546009",
+  "Wikipedia: Auditorium Building",
+  "Photo: https://commons.wikimedia.org/wiki/File:Auditorium_Building_Chicago_June_30%2C_2012-92.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:Auditorium_Building4.jpg"
+ ],
+ "review": "Photos: tan granite and limestone block with a tower on Congress (Auditorium Building)."
+}

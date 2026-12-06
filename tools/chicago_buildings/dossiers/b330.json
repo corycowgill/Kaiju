@@ -1,0 +1,55 @@
+{
+ "building": "b330",
+ "name": "550 West Adams Street",
+ "osmRef": "way/150857020",
+ "layout": {
+  "xz": [
+   -347.4,
+   -78.3
+  ],
+  "heightM": 72.0,
+  "levels": 19,
+  "heightSource": "levels",
+  "footprint": [
+   [
+    -35.5,
+    -17.5
+   ],
+   [
+    -35.0,
+    18.0
+   ],
+   [
+    36.0,
+    17.5
+   ],
+   [
+    35.5,
+    -18.0
+   ]
+  ],
+  "areaM2": 2521
+ },
+ "podiums": [],
+ "osm": {
+  "name": "550 West Adams Street",
+  "addr:housenumber": "550",
+  "addr:street": "West Adams Street",
+  "building": "commercial",
+  "building:levels": "19",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "chicago:building_id": "836307"
+ },
+ "parts": [],
+ "city": {
+  "address": "550-550 W ADAMS ST",
+  "name": "",
+  "stories": 19.0,
+  "yearBuilt": 2005.0
+ },
+ "photos": [],
+ "heights": {
+  "layout": 72.0
+ }
+}

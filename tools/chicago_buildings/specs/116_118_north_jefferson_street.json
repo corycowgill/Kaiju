@@ -1,0 +1,148 @@
+{
+ "id": "116_118_north_jefferson_street",
+ "building": "b303",
+ "name": "116-118 North Jefferson Street",
+ "address": "116-118 North Jefferson Street",
+ "replaces": [
+  "b303"
+ ],
+ "heightM": 82.8,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.47,
+     -0.33
+    ],
+    [
+     1.95,
+     -0.33
+    ],
+    [
+     2.39,
+     20.59
+    ],
+    [
+     20.24,
+     20.41
+    ],
+    [
+     19.83,
+     -8.58
+    ],
+    [
+     19.71,
+     -11.94
+    ],
+    [
+     -3.69,
+     -11.51
+    ]
+   ],
+   "min": 0.0,
+   "top": 82.8
+  },
+  {
+   "poly": [
+    [
+     -3.47,
+     -0.33
+    ],
+    [
+     -15.52,
+     -0.09
+    ],
+    [
+     -15.86,
+     -18.11
+    ],
+    [
+     19.58,
+     -18.77
+    ],
+    [
+     19.6,
+     -17.68
+    ],
+    [
+     19.71,
+     -11.94
+    ],
+    [
+     -3.69,
+     -11.51
+    ]
+   ],
+   "min": 0.0,
+   "top": 75.6
+  },
+  {
+   "poly": [
+    [
+     20.24,
+     20.41
+    ],
+    [
+     20.32,
+     26.03
+    ],
+    [
+     -18.97,
+     26.66
+    ],
+    [
+     -19.84,
+     -26.3
+    ],
+    [
+     19.45,
+     -26.93
+    ],
+    [
+     19.53,
+     -22.66
+    ],
+    [
+     19.58,
+     -18.77
+    ],
+    [
+     -15.86,
+     -18.11
+    ],
+    [
+     -15.52,
+     -0.09
+    ],
+    [
+     -3.47,
+     -0.33
+    ],
+    [
+     1.95,
+     -0.33
+    ],
+    [
+     2.39,
+     20.59
+    ]
+   ],
+   "min": 0.0,
+   "top": 10.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/204718505"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

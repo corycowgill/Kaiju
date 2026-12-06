@@ -1,0 +1,48 @@
+{
+ "id": "150_south_wacker",
+ "building": "b237",
+ "name": "150 South Wacker",
+ "address": "150 South Wacker Drive",
+ "replaces": [
+  "b237"
+ ],
+ "heightM": 126.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#2a2c2f",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     19.5,
+     -20.5
+    ],
+    [
+     -20.5,
+     -20.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     20.0,
+     19.5
+    ]
+   ],
+   "min": 0,
+   "top": 126.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147350199"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

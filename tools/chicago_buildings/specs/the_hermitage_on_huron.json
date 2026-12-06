@@ -1,0 +1,48 @@
+{
+ "id": "the_hermitage_on_huron",
+ "building": "b267",
+ "name": "The Hermitage on Huron",
+ "address": "70 West Huron Street",
+ "replaces": [
+  "b267"
+ ],
+ "heightM": 99.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.0,
+     32.5
+    ],
+    [
+     17.0,
+     31.5
+    ],
+    [
+     16.0,
+     -32.0
+    ],
+    [
+     -16.0,
+     -31.5
+    ]
+   ],
+   "min": 0,
+   "top": 99.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210680528"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

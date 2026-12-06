@@ -1,0 +1,48 @@
+{
+ "id": "prairie_district_tower",
+ "building": "b318",
+ "name": "Prairie District Tower",
+ "address": "1717 South Prairie Avenue",
+ "replaces": [
+  "b318"
+ ],
+ "heightM": 87.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.0,
+     -18.5
+    ],
+    [
+     -25.5,
+     19.5
+    ],
+    [
+     25.5,
+     18.5
+    ],
+    [
+     25.0,
+     -19.0
+    ]
+   ],
+   "min": 0,
+   "top": 87.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210542551"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

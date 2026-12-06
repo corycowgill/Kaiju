@@ -1,0 +1,69 @@
+{
+ "id": "quaker_plaza",
+ "building": "b254",
+ "name": "Quaker Plaza",
+ "address": "555 West Monroe Street",
+ "replaces": [
+  "b254"
+ ],
+ "heightM": 79.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8a82",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.41,
+     -18.47
+    ],
+    [
+     47.73,
+     -19.58
+    ],
+    [
+     48.47,
+     17.83
+    ],
+    [
+     -19.12,
+     18.94
+    ]
+   ],
+   "min": 0.0,
+   "top": 79.0
+  },
+  {
+   "poly": [
+    [
+     -19.12,
+     18.94
+    ],
+    [
+     -47.86,
+     19.16
+    ],
+    [
+     -48.15,
+     -18.25
+    ],
+    [
+     -19.41,
+     -18.47
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/150857018"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

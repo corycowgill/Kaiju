@@ -1,0 +1,47 @@
+{
+ "id": "silver_tower",
+ "building": "b242",
+ "name": "Silver Tower",
+ "address": "325 West Ohio Street",
+ "replaces": [
+  "b242"
+ ],
+ "heightM": 132.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#7f97a8",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.5,
+     -14.5
+    ],
+    [
+     -22.5,
+     16.0
+    ],
+    [
+     23.5,
+     14.5
+    ],
+    [
+     22.5,
+     -16.0
+    ]
+   ],
+   "min": 0,
+   "top": 132.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/212058631"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

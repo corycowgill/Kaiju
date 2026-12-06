@@ -1,0 +1,48 @@
+{
+ "id": "100_south_wacker",
+ "building": "b316",
+ "name": "100 South Wacker",
+ "address": "100 South Wacker Drive",
+ "replaces": [
+  "b316"
+ ],
+ "heightM": 74.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#6a6d70",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.0,
+     -22.5
+    ],
+    [
+     -29.0,
+     23.5
+    ],
+    [
+     30.0,
+     22.5
+    ],
+    [
+     29.5,
+     -23.5
+    ]
+   ],
+   "min": 0,
+   "top": 74.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124865451"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

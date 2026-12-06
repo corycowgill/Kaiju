@@ -1,0 +1,76 @@
+{
+ "id": "park_millennium",
+ "building": "b209",
+ "name": "Park Millennium",
+ "address": "222 North Columbus Drive",
+ "replaces": [
+  "b209"
+ ],
+ "heightM": 166.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.0,
+     1.5
+    ],
+    [
+     -22.5,
+     9.5
+    ],
+    [
+     -4.5,
+     11.0
+    ],
+    [
+     -0.5,
+     4.5
+    ],
+    [
+     5.5,
+     10.5
+    ],
+    [
+     23.0,
+     8.5
+    ],
+    [
+     28.5,
+     1.0
+    ],
+    [
+     28.0,
+     -7.5
+    ],
+    [
+     24.5,
+     -11.0
+    ],
+    [
+     -24.0,
+     -10.5
+    ],
+    [
+     -28.0,
+     -6.5
+    ]
+   ],
+   "min": 0,
+   "top": 166.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/144697864"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

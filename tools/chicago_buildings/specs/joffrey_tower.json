@@ -1,0 +1,84 @@
+{
+ "id": "joffrey_tower",
+ "building": "b232",
+ "name": "Joffrey Tower",
+ "address": "8 East Randolph Street",
+ "replaces": [
+  "b232"
+ ],
+ "heightM": 125.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.41,
+     -25.07
+    ],
+    [
+     -4.24,
+     25.17
+    ],
+    [
+     7.24,
+     24.99
+    ],
+    [
+     17.27,
+     24.83
+    ],
+    [
+     16.55,
+     -18.89
+    ],
+    [
+     16.45,
+     -25.41
+    ]
+   ],
+   "min": 0.0,
+   "top": 125.0
+  },
+  {
+   "poly": [
+    [
+     -16.9,
+     -24.86
+    ],
+    [
+     -4.41,
+     -25.07
+    ],
+    [
+     -4.24,
+     25.17
+    ],
+    [
+     -11.92,
+     25.3
+    ],
+    [
+     -16.08,
+     25.37
+    ]
+   ],
+   "min": 0.0,
+   "top": 14.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/124873943",
+  "Wikidata Q931979",
+  "Wikipedia: Joffrey Tower",
+  "Photo: https://commons.wikimedia.org/wiki/File:20080602_Joffrey_Tower.JPG"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

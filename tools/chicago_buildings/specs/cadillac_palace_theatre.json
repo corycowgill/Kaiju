@@ -1,0 +1,67 @@
+{
+ "id": "cadillac_palace_theatre",
+ "building": "b302",
+ "name": "Cadillac Palace Theatre",
+ "address": "151 West Randolph Street",
+ "replaces": [
+  "b302"
+ ],
+ "heightM": 83.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.5,
+     -8.0
+    ],
+    [
+     -27.0,
+     27.5
+    ],
+    [
+     25.5,
+     27.0
+    ],
+    [
+     27.5,
+     -28.0
+    ],
+    [
+     9.0,
+     -27.5
+    ],
+    [
+     9.5,
+     -12.5
+    ],
+    [
+     -9.0,
+     -12.0
+    ],
+    [
+     -9.0,
+     -8.5
+    ]
+   ],
+   "min": 0,
+   "top": 83.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/210671540",
+  "Wikidata Q5016482",
+  "Wikipedia: Cadillac Palace Theatre",
+  "Photo: https://commons.wikimedia.org/wiki/File:Cadillac_Palace_Theatre_-_Marquee_%2851574890793%29.jpg"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

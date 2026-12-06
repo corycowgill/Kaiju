@@ -1,0 +1,61 @@
+{
+ "id": "residence_inn_chicago_downtown_loop",
+ "building": "b247",
+ "name": "Residence Inn Chicago Downtown/Loop",
+ "address": "11 South LaSalle Street",
+ "replaces": [
+  "b247"
+ ],
+ "heightM": 138.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8a6a55",
+  "glass": "#33393f",
+  "floorM": 3.3,
+  "bayM": 2.0,
+  "windowW": 0.55,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.5,
+     5.5
+    ],
+    [
+     21.5,
+     5.0
+    ],
+    [
+     21.0,
+     -21.5
+    ],
+    [
+     -21.5,
+     -20.5
+    ],
+    [
+     -20.5,
+     21.0
+    ],
+    [
+     -4.0,
+     20.5
+    ]
+   ],
+   "min": 0,
+   "top": 138.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147096407",
+  "Wikidata Q7339772",
+  "Wikipedia: Roanoke Building",
+  "Photo: https://commons.wikimedia.org/wiki/File:20120929_11_South_LaSalle.JPG",
+  "Photo: https://commons.wikimedia.org/wiki/File:20080402_Roanoke_Building.JPG"
+ ],
+ "review": "Photo: brown brick and terracotta block."
+}
