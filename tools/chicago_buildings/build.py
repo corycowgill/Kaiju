@@ -25,10 +25,13 @@ from mathutils.geometry import tessellate_polygon
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-SPECS = os.path.join(HERE, 'specs')
-OUT = os.path.join(REPO, 'assets/buildings/chicago')
-PREV = os.path.join(HERE, '.cache/previews')
-BUILT = os.path.join(HERE, 'built.json')
+# (as common.py: KAIJU_CITY picks the city; Blender's Python does not import common)
+CITY = os.environ.get('KAIJU_CITY', 'chicago')
+DATA = HERE if CITY == 'chicago' else os.path.join(HERE, 'cities', CITY)
+SPECS = os.path.join(DATA, 'specs')
+OUT = os.path.join(REPO, {'chicago': 'assets/buildings/chicago', 'sf': 'assets/buildings/sf/heroes'}[CITY])
+PREV = os.path.join(DATA, '.cache/previews')
+BUILT = os.path.join(DATA, 'built.json')
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 PREVIEW = '--preview' in argv
@@ -186,7 +189,7 @@ def make_textures(spec, H, name):
     dy[1:-1] = (rel[2:] - rel[:-2]) * k
     nz = 1.0 / np.sqrt(dx * dx + dy * dy + 1)
     nrm = np.stack([-dx * nz * 0.5 + 0.5, -dy * nz * 0.5 + 0.5, nz * 0.5 + 0.5], -1)
-    os.makedirs(os.path.join(HERE, '.cache/tex'), exist_ok=True)
+    os.makedirs(os.path.join(DATA, '.cache/tex'), exist_ok=True)
     images = []
     # The normal map is saved at half size: it stays uncompressed on the GPU (ETC1S wrecks
     # normals), so at full size it was 4/5 of a hero's texture memory once the colour map is KTX2
@@ -197,7 +200,7 @@ def make_textures(spec, H, name):
         px = np.ones((hh, ww, 4), np.float32)
         px[:, :, :3] = arr
         im.pixels.foreach_set(px.ravel())
-        im.filepath_raw = os.path.join(HERE, '.cache/tex', f'{name}_{suffix}.jpg')
+        im.filepath_raw = os.path.join(DATA, '.cache/tex', f'{name}_{suffix}.jpg')
         im.file_format = 'JPEG'
         bpy.context.scene.render.image_settings.quality = q
         im.save(quality=q)

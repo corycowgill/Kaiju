@@ -1,0 +1,220 @@
+{
+ "building": "b35",
+ "name": "100 Pine Center",
+ "osmRef": "way/944025918",
+ "layout": {
+  "xz": [
+   96.7,
+   7.7
+  ],
+  "heightM": 145.0,
+  "levels": 43,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -22.5,
+    -17.0
+   ],
+   [
+    -16.0,
+    21.5
+   ],
+   [
+    -12.0,
+    20.5
+   ],
+   [
+    -12.0,
+    23.0
+   ],
+   [
+    18.5,
+    17.5
+   ],
+   [
+    18.0,
+    15.5
+   ],
+   [
+    22.0,
+    15.0
+   ],
+   [
+    17.5,
+    -12.5
+   ],
+   [
+    14.0,
+    -11.5
+   ],
+   [
+    13.5,
+    -14.0
+   ],
+   [
+    9.5,
+    -13.5
+   ],
+   [
+    8.0,
+    -22.0
+   ]
+  ],
+  "areaM2": 1488
+ },
+ "podiums": [],
+ "osm": {
+  "name": "100 Pine Center",
+  "addr:housenumber": "100;102",
+  "addr:street": "Pine Street",
+  "building": "yes",
+  "height": "145",
+  "building:levels": "32",
+  "wikidata": "Q4546170"
+ },
+ "parts": [
+  {
+   "osm": "way/32946479",
+   "poly": [
+    [
+     -20.55,
+     -6.2
+    ],
+    [
+     -16.74,
+     -6.84
+    ],
+    [
+     -17.1,
+     -8.96
+    ],
+    [
+     9.49,
+     -13.44
+    ],
+    [
+     13.52,
+     -14.1
+    ],
+    [
+     13.92,
+     -11.68
+    ],
+    [
+     17.54,
+     -12.28
+    ],
+    [
+     22.12,
+     14.88
+    ],
+    [
+     18.25,
+     15.52
+    ],
+    [
+     18.63,
+     17.74
+    ],
+    [
+     -11.76,
+     22.8
+    ],
+    [
+     -12.1,
+     20.75
+    ],
+    [
+     -15.92,
+     21.38
+    ],
+    [
+     -20.25,
+     -4.64
+    ]
+   ],
+   "top": 145.0,
+   "min": 0.0,
+   "areaM2": 1209
+  },
+  {
+   "osm": "way/944025919",
+   "poly": [
+    [
+     9.49,
+     -13.44
+    ],
+    [
+     8.25,
+     -20.81
+    ],
+    [
+     8.08,
+     -21.83
+    ],
+    [
+     -13.75,
+     -18.2
+    ],
+    [
+     -22.32,
+     -16.77
+    ],
+    [
+     -20.55,
+     -6.2
+    ],
+    [
+     -16.74,
+     -6.84
+    ],
+    [
+     -17.1,
+     -8.96
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 271
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 145.0,
+ "wikidata": {
+  "id": "Q4546170",
+  "label": "100 Pine Center",
+  "description": "skyscraper in San Francisco",
+  "floors": [
+   33
+  ],
+  "year": "1972",
+  "images": [
+   "100 Pine Center.jpg"
+  ],
+  "commonsCategory": "100 Pine Center",
+  "enwiki": "100 Pine Center"
+ },
+ "wikipedia": {
+  "title": "100 Pine Center",
+  "infoboxImage": "100 Pine Center.jpg",
+  "infobox": {
+   "architect": "Hertzka and Knowles",
+   "floor_count": "33",
+   "top_floor": "| floor_count = 33",
+   "completion_date": "1972"
+  },
+  "lead": "100 Pine Center is a class-A office building at the northwest corner of Pine Street and Front Street in San Francisco's Financial District. The building is with 33 floors, and of rentable office space, a 150-car garage including 30 valet parking spaces.\n\nCompleted in 1972 as headquarters of the Continental Insurance Company, the building is among the earlier of San Francisco's modern skyscrapers. It is one of 39 San Francisco high rises reported by the U.S. Geological Survey as potentially vulnerable to a large earthquake, due to a flawed welding technique.\n\nBy the start of the dot-com bubble the property, then owned by Grosvenor Properties, was outdated and suffered from deferred capital maintenance.\n\nIn 1997, the building was purchased by Walton Capital, which invested heavily in upgrades, re-measured the building at larger than before, then aggressively re-leased space at higher rates. After two failed transactions, Walton Capital sold the building to investors led by Unico Properties in May 2000 for US$156 million. Unico re-sold the property to the Alaska Permanent Fund based on a US$149 million price in August 2005, but retained a minority ownership share. The property was acquired by the Rockpoint Group in February 2017 for US$287.5 million."
+ },
+ "photos": [
+  {
+   "file": "100 Pine Center.jpg",
+   "cache": "photos/b35_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:100_Pine_Center.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 145.0,
+  "osm": 145.0,
+  "parts": 145.0
+ }
+}

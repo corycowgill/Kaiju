@@ -1,0 +1,86 @@
+{
+ "building": "b54",
+ "name": "JPMorgan Chase Building",
+ "osmRef": "way/79377216",
+ "layout": {
+  "xz": [
+   88.4,
+   93.7
+  ],
+  "heightM": 128.0,
+  "levels": 38,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    7.0,
+    32.0
+   ],
+   [
+    33.0,
+    6.0
+   ],
+   [
+    -6.5,
+    -32.5
+   ],
+   [
+    -33.0,
+    -5.5
+   ]
+  ],
+  "areaM2": 2051
+ },
+ "podiums": [],
+ "osm": {
+  "name": "JPMorgan Chase Building",
+  "addr:housenumber": "560",
+  "addr:street": "Mission Street",
+  "building": "yes",
+  "height": "128",
+  "building:levels": "30",
+  "wikidata": "Q6108711"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6108711",
+  "label": "JPMorgan Chase Building",
+  "description": "office building in San Francisco, California",
+  "floors": [
+   31
+  ],
+  "year": "2002",
+  "architect": [
+   "César Pelli"
+  ],
+  "images": [
+   "JP MorganChase Building.jpg"
+  ],
+  "commonsCategory": "JPMorgan Chase Building (San Francisco)",
+  "enwiki": "JPMorgan Chase Building (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "JPMorgan Chase Building (San Francisco)",
+  "infoboxImage": "560 Mission Street, San Francisco.jpg",
+  "infobox": {
+   "architect": "César Pelli & Associates ArchitectsKendall/Heaton Associates Inc.",
+   "floor_count": "31",
+   "top_floor": "| floor_count = 31",
+   "completion_date": "2002"
+  },
+  "lead": "The JPMorganChase Center is an office building in San Francisco, California, 560–584 Mission Street, on the border between South of Market and the Financial District. Designed by architect César Pelli, the building stands and has about of office space. It also has two levels of underground parking and a large plaza. About of the building is leased to the major tenant JPMorgan Chase. This is one of many new highrise projects completed or under construction on Mission Street since 2000.",
+  "sections": {
+   "Construction and design": "SF Curbed describes the building, designed by Cesar Pelli, as a \"circa-2002, 31-story minimalist tower wrapped in black steel.\" The 31-story building is located at 560 Mission Street. Pelli took visual inspiration from the Hallidie Building.\nSays SF Gate, the plaza at 560 Mission Street as \"outdoor slip of manicured heaven: terraces of grass, groves of bamboo, potted maples in between. Plus plenty of tables and a circular metal sculpture turning gently above a thin sheet of water,\" saying it has \" only bamboo, Japanese maple and grass growing, along with a granite-lined pool and granite and stainless-steel sculpture.\"\n==Plaza== \nThe building's public space has been noted in the press, called one of the \"best privately owned open places\" in the city by Curbed.\nThe Privately Owned Public Open Space at the foot of the tower consists of a parklet containing a water feature with seating, a bamboo grove and the kinetic sculpture Annular Eclipse by George Rickey.\nLandscape design for the parklet was done by Christian Lemon at the firm Hart Howerton.\n__NOTOC__"
+  }
+ },
+ "photos": [
+  {
+   "file": "560 Mission Street, San Francisco.jpg",
+   "cache": "photos/b54_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:560_Mission_Street%2C_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 128.0,
+  "osm": 128.0
+ }
+}

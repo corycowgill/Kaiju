@@ -1,0 +1,97 @@
+{
+ "building": "b36",
+ "name": "650 California Street",
+ "osmRef": "way/260520160",
+ "layout": {
+  "xz": [
+   -12.7,
+   3.0
+  ],
+  "heightM": 142.0,
+  "levels": 42,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -22.0,
+    -16.5
+   ],
+   [
+    -16.0,
+    22.0
+   ],
+   [
+    22.5,
+    16.0
+   ],
+   [
+    16.0,
+    -22.5
+   ]
+  ],
+  "areaM2": 1510
+ },
+ "podiums": [],
+ "osm": {
+  "name": "650 California Street",
+  "alt_name": "Hartford Building",
+  "addr:housenumber": "650",
+  "addr:street": "California Street",
+  "building": "yes",
+  "height": "142",
+  "building:levels": "33",
+  "wikidata": "Q4642077"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4642077",
+  "label": "650 California Street",
+  "description": "office building in San Francisco",
+  "heightM": [
+   466.0
+  ],
+  "floors": [
+   34
+  ],
+  "year": "1964",
+  "architect": [
+   "Edward Charles Bassett"
+  ],
+  "images": [
+   "650 California Street 2021.jpg"
+  ],
+  "commonsCategory": "650 California Street",
+  "enwiki": "650 California Street"
+ },
+ "wikipedia": {
+  "title": "650 California Street",
+  "infoboxImage": "650 California Street 02.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "34",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 34",
+   "completion_date": "1964; Dinwiddie Construction Company"
+  },
+  "lead": "650 California Street, also known as the Hartford Building, is a 34-story, 142 m (466 feet) office tower on the northwestern edge of San Francisco's Financial District. The tower is located on California Street on the edge of Chinatown, and not far from 555 California Street. 650 California is visible from every direction except from the southeast, where the Financial District skyscrapers block the view.",
+  "sections": {
+   "Description": "The building was designed by Edward Charles Bassett of Skidmore, Owings & Merrill for Hartford Insurance, its initial tenant. It is architecturally significant, featuring a tall modernist lobby, high ceilings, and an exterior skeleton of floor-to-ceiling windows recessed into a square gridwork of precast white reinforced concrete.\nWhen this tower was completed in 1964, it was the second in San Francisco larger than . For a time it was also California's tallest building, replacing both the Russ Building in San Francisco and the Los Angeles City Hall in Los Angeles, California. It is one of 39 San Francisco high rises reported by the U.S. Geological Survey as potentially vulnerable to a large earthquake, due to a structural deficiency.\n650 California was acquired for by the Pivotal Group in 2000, and later sold to private investors, A-650 California St. LLC, and AEW Capital Management in 2007. The tower was acquired by Tishman Speyer and partner Prudential Real Estate Investors in 2012 for about . Tishman undertook a renovation, which included a remodeled lobby by New York-based firm MdeAS Architects. Tishman sold 650 California to Columbia Property Trust Inc. in September 2014 for .\n650 California Street passed the certification requirements for the Gold Level of the Leadership in Energy and Environmental Design (LEED) rating in June 2011. The LEED building certification system is a program for rating the design, construction and operation of environmentally and socially respo"
+  }
+ },
+ "photos": [
+  {
+   "file": "650 California Street 02.jpg",
+   "cache": "photos/b36_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:650_California_Street_02.jpg"
+  },
+  {
+   "file": "650 California Street 2021.jpg",
+   "cache": "photos/b36_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:650_California_Street_2021.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 142.0,
+  "osm": 142.0,
+  "wikidata": 466.0
+ }
+}

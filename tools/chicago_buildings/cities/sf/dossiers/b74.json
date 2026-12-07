@@ -1,0 +1,129 @@
+{
+ "building": "b74",
+ "name": "199 Fremont",
+ "osmRef": "way/192883913",
+ "layout": {
+  "xz": [
+   169.8,
+   67.0
+  ],
+  "heightM": 115.0,
+  "levels": 34,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -7.5,
+    -33.0
+   ],
+   [
+    -34.5,
+    -5.5
+   ],
+   [
+    -17.0,
+    11.5
+   ],
+   [
+    -14.0,
+    8.5
+   ],
+   [
+    6.5,
+    28.0
+   ],
+   [
+    8.0,
+    27.0
+   ],
+   [
+    9.5,
+    28.5
+   ],
+   [
+    15.0,
+    23.0
+   ],
+   [
+    16.0,
+    24.0
+   ],
+   [
+    26.5,
+    14.0
+   ],
+   [
+    25.0,
+    12.5
+   ],
+   [
+    30.5,
+    7.0
+   ],
+   [
+    29.0,
+    5.0
+   ],
+   [
+    31.5,
+    2.5
+   ],
+   [
+    -1.0,
+    -28.5
+   ],
+   [
+    -2.0,
+    -27.5
+   ]
+  ],
+  "areaM2": 2075
+ },
+ "podiums": [],
+ "osm": {
+  "name": "199 Fremont",
+  "building": "yes",
+  "height": "115",
+  "wikidata": "Q4595673"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4595673",
+  "label": "199 Fremont Street",
+  "description": "skyscraper in San Francisco",
+  "floors": [
+   27
+  ],
+  "year": "2000",
+  "architect": [
+   "Kaplan McLaughlin Diaz"
+  ],
+  "images": [
+   "199 Fremont Street.jpg"
+  ],
+  "commonsCategory": "199 Fremont Street",
+  "enwiki": "199 Fremont Street"
+ },
+ "wikipedia": {
+  "title": "199 Fremont Street",
+  "infoboxImage": "199 Fremont Street.jpg",
+  "infobox": {
+   "architect": "KMD Architects",
+   "floor_count": "27",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 27",
+   "completion_date": "2000"
+  },
+  "lead": "199 Fremont Street, also known as 300 Howard Street, is a class-A office skyscraper in South of Market district of San Francisco, California. The , 27-story tower was designed by KMD Architects (Kaplan Mclaughlin Diaz), and completed in 2000.\n\nIn 2025, the building was purchased for $111 million by DivcoWest and Blackstone.\n\nFormer tenants include Fitbit and StubHub. As of late 2025, the building is vacant."
+ },
+ "photos": [
+  {
+   "file": "199 Fremont Street.jpg",
+   "cache": "photos/b74_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:199_Fremont_Street.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 115.0,
+  "osm": 115.0
+ }
+}

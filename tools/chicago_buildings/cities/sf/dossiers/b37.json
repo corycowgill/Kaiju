@@ -1,0 +1,102 @@
+{
+ "building": "b37",
+ "name": "One California Street Building",
+ "osmRef": "way/32612471",
+ "layout": {
+  "xz": [
+   128.9,
+   -5.2
+  ],
+  "heightM": 140.0,
+  "levels": 41,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -18.0,
+    22.0
+   ],
+   [
+    -14.0,
+    24.5
+   ],
+   [
+    21.5,
+    19.0
+   ],
+   [
+    24.5,
+    15.0
+   ],
+   [
+    18.5,
+    -21.0
+   ],
+   [
+    14.0,
+    -24.5
+   ],
+   [
+    -21.0,
+    -19.0
+   ],
+   [
+    -24.0,
+    -14.0
+   ]
+  ],
+  "areaM2": 1871
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One California Street Building",
+  "addr:housenumber": "1",
+  "addr:street": "California Street",
+  "building": "yes",
+  "height": "140 m",
+  "wikidata": "Q7092509"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7092509",
+  "label": "One California",
+  "description": "San Francisco office building",
+  "floors": [
+   32
+  ],
+  "year": "1969",
+  "architect": [
+   "Welton Becket"
+  ],
+  "images": [
+   "One California Street, San Francisco.jpg"
+  ],
+  "commonsCategory": "One California (San Francisco)",
+  "enwiki": "One California"
+ },
+ "wikipedia": {
+  "title": "One California",
+  "infoboxImage": "One California 2021 Front.jpg",
+  "infobox": {
+   "architect": "Welton Becket Associates",
+   "floor_count": "32",
+   "completion_date": "1969"
+  },
+  "lead": "One California is a , 32-story office skyscraper completed in 1969 in the Financial District of San Francisco, California. It is the 31st-tallest building in the city. The architect of the building was Welton Becket Associates."
+ },
+ "photos": [
+  {
+   "file": "One California 2021 Front.jpg",
+   "cache": "photos/b37_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:One_California_2021_Front.jpg"
+  },
+  {
+   "file": "One California Street, San Francisco.jpg",
+   "cache": "photos/b37_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:One_California_Street%2C_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 140.0,
+  "osm": 140.0
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "building": "b24",
+ "name": "425 Market",
+ "osmRef": "way/32946526",
+ "layout": {
+  "xz": [
+   111.8,
+   39.9
+  ],
+  "heightM": 156.0,
+  "levels": 46,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    8.0,
+    35.0
+   ],
+   [
+    35.5,
+    8.0
+   ],
+   [
+    -8.0,
+    -35.5
+   ],
+   [
+    -35.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 2375
+ },
+ "podiums": [],
+ "osm": {
+  "name": "425 Market",
+  "addr:housenumber": "425",
+  "addr:street": "Market Street",
+  "building": "office",
+  "height": "156",
+  "building:levels": "38",
+  "architect": "Skidmore, Owings & Merrill",
+  "roof:shape": "flat",
+  "wikidata": "Q2545137",
+  "website": "https://425marketstreet.info/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2545137",
+  "label": "425 Market Street",
+  "description": "skyscraper in San Francisco",
+  "floors": [
+   38
+  ],
+  "year": "1973",
+  "images": [
+   "425 Market Street, San Francisco.jpg"
+  ],
+  "commonsCategory": "425 Market Street",
+  "enwiki": "425 Market Street"
+ },
+ "wikipedia": {
+  "title": "425 Market Street",
+  "infoboxImage": "425 Market Street 2021 corner.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "38",
+   "top_floor": "| floor_count = 38",
+   "completion_date": "1973"
+  },
+  "lead": "425 Market Street is an office skyscraper located on the corner of Market and Fremont Streets in the financial district of San Francisco, California. The , 38 floor office tower was completed in 1973. It was built by the Metropolitan Life Insurance Company as their \"Pacific Coast Headquarters\" and was called \"1 Metropolitan Plaza\". It was built as a modern replacement for their older headquarters on Nob Hill at 600 Stockton Street (now remodeled as the Ritz-Carlton Hotel). It was among the first buildings in San Francisco to have a high-speed transport system (a glorified dumb waiter) for computer data cards, files and inner-office mail, at the time a state-of-the-art system.\n\nIts largest tenant today is law firm Morrison & Foerster LLP. The building is partially owned by the Government Pension Fund of Norway, who according to their 2015 report owns 47.5%."
+ },
+ "photos": [
+  {
+   "file": "425 Market Street 2021 corner.jpg",
+   "cache": "photos/b24_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:425_Market_Street_2021_corner.jpg"
+  },
+  {
+   "file": "425 Market Street, San Francisco.jpg",
+   "cache": "photos/b24_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:425_Market_Street%2C_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 156.0,
+  "osm": 156.0
+ }
+}

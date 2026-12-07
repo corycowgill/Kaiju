@@ -23,6 +23,13 @@ import { buildArena, arenaNoTree, setArenaSite } from './chicago_arena.js';
 import { setLookLayerKey } from '../look.js';
 import { SF_LOOK } from './sfLook.js';
 import { SF_BASE, SF_LANDMARK_GLBS, SF_GENERIC_GLBS, SF_PROP_GLBS, SF_VEHICLE_GLBS, SF_KIT_GLBS } from './sfManifest.js';
+import { SF_HEROES, SF_HEROES_FAR } from './sf_heroes.js';
+
+// Real San Francisco buildings from public data (tools/chicago_buildings/, KAIJU_CITY=sf): each
+// replaces the layout's kit blocks in `replaces` with its own model, in world axes at exact
+// scale, as Chicago's (chicago.js). Desktop only unless the spec says otherwise: a draw call each.
+const _HEROES = SF_HEROES.filter((h) => !(isMobile && h.desktopOnly));
+for (const h of _HEROES) SF_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
 
 // The cartographer's layout (the integrator's placeholder before it: sf_layout_placeholder.json,
 // devtools/sf/integrator/make_placeholder.mjs)
@@ -47,6 +54,11 @@ export async function loadSfLayout() {
   const r = await fetch(LAYOUT_URL, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`sf layout: HTTP ${r.status}`);
   const raw = await r.json();
+  if (_HEROES.length) {
+    const gone = new Set(_HEROES.flatMap((h) => h.replaces));
+    raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
+    raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building' }))];
+  }
   _layout = LK.normalizeLayout(raw, STREET_MIN || undefined);
   const pt = (p) => (p ? { x: +p.x, z: +p.z, rot: p.rot !== undefined ? +p.rot : undefined } : null);
   // Layout extras (DC's): the ring site, VS spawns, the Lone Soldier start, wave entry points
@@ -1075,6 +1087,11 @@ export function buildSf(scene, world, opts, K) {
         });
         b.customMesh = new THREE.Object3D(); // (AABB hit-test marker until placed)
         continue;
+      }
+      if (def.far && !isMobile) {
+        // Its column in the heroes' far atlas: merged with its neighbours at a distance (city.js _buildFarHeroProxies)
+        b.farSlot = { u: (def.far[0] + 0.5) / SF_HEROES_FAR.cols, v0: def.far[1] / SF_HEROES_FAR.bands, vs: 1 / SF_HEROES_FAR.bands };
+        K.setFarAtlas(SF_BASE + SF_HEROES_FAR.file);
       }
       if (def.exact) K.queueGLB({ url, h: def.trueHeightM * S, building: b, maxW: 0, maxD: 0, rotY, landmark: true, atOrigin: !!def.atOrigin, y0 });
       else if (def.fit === 'footprint') K.queueGLB({ url, h: lm.h * (def.maxH || 1.6), building: b, maxW: aw, maxD: ad, rotY, landmark: true, stretch: def.stretch || 1.3, lot: lotOf(lm.w, lm.d, lm.rotY) });

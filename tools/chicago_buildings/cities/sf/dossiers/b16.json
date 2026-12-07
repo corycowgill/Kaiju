@@ -1,0 +1,128 @@
+{
+ "building": "b16",
+ "name": "One Front Street",
+ "osmRef": "way/148710877",
+ "layout": {
+  "xz": [
+   99.8,
+   26.9
+  ],
+  "heightM": 171.0,
+  "levels": 50,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -25.5,
+    -24.0
+   ],
+   [
+    -20.0,
+    13.0
+   ],
+   [
+    -4.0,
+    28.0
+   ],
+   [
+    0.5,
+    27.5
+   ],
+   [
+    2.0,
+    26.0
+   ],
+   [
+    1.5,
+    22.0
+   ],
+   [
+    6.5,
+    20.5
+   ],
+   [
+    6.0,
+    16.0
+   ],
+   [
+    11.0,
+    15.5
+   ],
+   [
+    12.0,
+    14.0
+   ],
+   [
+    11.5,
+    11.0
+   ],
+   [
+    17.0,
+    9.5
+   ],
+   [
+    16.5,
+    5.0
+   ],
+   [
+    21.5,
+    4.5
+   ],
+   [
+    22.5,
+    3.0
+   ],
+   [
+    17.0,
+    -30.5
+   ]
+  ],
+  "areaM2": 1949
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One Front Street",
+  "addr:housenumber": "1",
+  "addr:street": "Front Street",
+  "building": "office",
+  "height": "171",
+  "architect": "Skidmore, Owings & Merrill",
+  "wikidata": "Q3498789",
+  "wikipedia": "en:One Front Street"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3498789",
+  "label": "One Front Street",
+  "description": "office skyscraper in the Financial District of San Francisco",
+  "floors": [
+   38
+  ],
+  "year": "1979",
+  "images": [
+   "Shaklee Terraces.jpg"
+  ],
+  "commonsCategory": "Shaklee Terraces",
+  "enwiki": "One Front Street"
+ },
+ "wikipedia": {
+  "title": "One Front Street",
+  "infoboxImage": "Shaklee Terraces.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "38",
+   "completion_date": "1979"
+  },
+  "lead": "One Front Street, formerly known as Shaklee Terraces, is an office skyscraper in the Financial District of San Francisco, California. The , 38-floor tower was completed in 1979, at which point the official address was 444 Market Street. The address was later changed as the number 4 is seen as causing bad luck in many Asian cultures. The composition of the façade closely resembles that of the Shell Building by Emil Fahrenkamp, which was built in Berlin in 1931. The Shaklee Corporation was once headquartered in the tower until the company relocated its corporate operations to east suburban Pleasanton in 1999. In 1999-2001 Scient Corporation, a dot-com era consulting firm, had its head office on the upper floors of the building, prior to its move to Southern Pacific Building.\n\n, Germany, built in 1931.]]"
+ },
+ "photos": [
+  {
+   "file": "Shaklee Terraces.jpg",
+   "cache": "photos/b16_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Shaklee_Terraces.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 171.0,
+  "osm": 171.0
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "building": "b22",
+ "name": "Four Seasons Private Residences at 706 Mission Street",
+ "osmRef": "way/693632325",
+ "layout": {
+  "xz": [
+   29.6,
+   154.3
+  ],
+  "heightM": 160.0,
+  "levels": 47,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -25.5,
+    -0.5
+   ],
+   [
+    0.0,
+    25.5
+   ],
+   [
+    26.0,
+    0.5
+   ],
+   [
+    4.0,
+    -22.0
+   ],
+   [
+    -4.0,
+    -14.5
+   ],
+   [
+    -7.5,
+    -18.0
+   ]
+  ],
+  "areaM2": 1263
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Four Seasons Private Residences at 706 Mission Street",
+  "building": "apartments",
+  "height": "160",
+  "building:levels": "43"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 160.0,
+  "osm": 160.0
+ }
+}

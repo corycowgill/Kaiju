@@ -1,0 +1,79 @@
+{
+ "building": "b32",
+ "name": "45 Fremont Center",
+ "osmRef": "way/32946535",
+ "layout": {
+  "xz": [
+   129.5,
+   39.3
+  ],
+  "heightM": 149.0,
+  "levels": 44,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    3.5,
+    29.5
+   ],
+   [
+    30.0,
+    3.0
+   ],
+   [
+    -3.5,
+    -30.0
+   ],
+   [
+    -30.0,
+    -3.0
+   ]
+  ],
+  "areaM2": 1764
+ },
+ "podiums": [],
+ "osm": {
+  "name": "45 Fremont Center",
+  "alt_name": "Bechtel Building",
+  "addr:housenumber": "45",
+  "addr:street": "Fremont Street",
+  "building": "office",
+  "height": "149",
+  "wikidata": "Q4638186"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4638186",
+  "label": "45 Fremont Center",
+  "description": "skyscraper in San Francisco",
+  "floors": [
+   34
+  ],
+  "year": "1978",
+  "images": [
+   "45 Fremont Center, San Francisco.jpg"
+  ],
+  "commonsCategory": "45 Fremont Street",
+  "enwiki": "45 Fremont Street"
+ },
+ "wikipedia": {
+  "title": "45 Fremont Street",
+  "infoboxImage": "45 Fremont Center, San Francisco.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "34",
+   "completion_date": "1978"
+  },
+  "lead": "45 Fremont Street is a 34-story, office skyscraper in the Financial District of San Francisco, California between Market Street and Mission Street. Completed in 1978, the tower is often referenced as the Bechtel Building because of the spillover of offices from the Bechtel Corporation world headquarters next door at 50 Beale Street.\n\nIn 2017, Blackstone obtained a 49.6% stake in the building for reportedly over $230 million, but wrote its investment down to zero in 2023 due to \"the well-known headwinds facing U.S. traditional office buildings at the time\"."
+ },
+ "photos": [
+  {
+   "file": "45 Fremont Center, San Francisco.jpg",
+   "cache": "photos/b32_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:45_Fremont_Center%2C_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 149.0,
+  "osm": 149.0
+ }
+}

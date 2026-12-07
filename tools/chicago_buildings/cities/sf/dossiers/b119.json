@@ -1,0 +1,92 @@
+{
+ "building": "b119",
+ "name": "Dolby Laboratories",
+ "osmRef": "way/35176298",
+ "layout": {
+  "xz": [
+   -195.1,
+   342.8
+  ],
+  "heightM": 95.0,
+  "levels": 28,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -9.5,
+    43.0
+   ],
+   [
+    23.5,
+    10.0
+   ],
+   [
+    16.5,
+    3.0
+   ],
+   [
+    23.0,
+    -3.5
+   ],
+   [
+    16.0,
+    -10.5
+   ],
+   [
+    21.5,
+    -16.0
+   ],
+   [
+    16.0,
+    -22.0
+   ],
+   [
+    23.0,
+    -29.0
+   ],
+   [
+    9.5,
+    -42.5
+   ],
+   [
+    -43.0,
+    10.0
+   ]
+  ],
+  "areaM2": 2953
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Dolby Laboratories",
+  "addr:housenumber": "1275",
+  "addr:street": "Market Street",
+  "building": "office",
+  "height": "95 m",
+  "wikidata": "Q261288",
+  "wikipedia": "en:Dolby"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q261288",
+  "label": "Dolby",
+  "description": "American company specializing in audio noise reduction and audio encoding/compression",
+  "year": "1965",
+  "commonsCategory": "Dolby Laboratories, Inc.",
+  "enwiki": "Dolby"
+ },
+ "wikipedia": {
+  "title": "Dolby",
+  "infoboxImage": "Dolby Laboratories, Inc. headquarters in San Francisco (TK1).jpg",
+  "lead": "Dolby Laboratories, Inc. (Dolby Labs or simply Dolby) is an American technology corporation specializing in audio noise reduction, audio encoding/compression, spatial audio, and high-dynamic-range television (HDR) imaging. Dolby licenses its technologies to consumer electronics manufacturers. Dolby is best known for their audio encoding format, Dolby Digital, which popularized the use of surround sound in media."
+ },
+ "photos": [
+  {
+   "file": "Dolby Laboratories, Inc. headquarters in San Francisco (TK1).jpg",
+   "cache": "photos/b119_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dolby_Laboratories%2C_Inc._headquarters_in_San_Francisco_%28TK1%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 95.0,
+  "osm": 95.0
+ }
+}

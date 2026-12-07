@@ -1,0 +1,185 @@
+{
+ "building": "b102",
+ "name": "225 Bush Street",
+ "osmRef": "way/942665601",
+ "layout": {
+  "xz": [
+   56.2,
+   48.0
+  ],
+  "heightM": 100.0,
+  "levels": 29,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -45.0,
+    -15.0
+   ],
+   [
+    -38.0,
+    28.0
+   ],
+   [
+    45.0,
+    15.0
+   ],
+   [
+    38.0,
+    -28.0
+   ]
+  ],
+  "areaM2": 3660
+ },
+ "podiums": [],
+ "osm": {
+  "name": "225 Bush Street",
+  "building": "yes",
+  "height": "100",
+  "building:levels": "22",
+  "wikidata": "Q4631257"
+ },
+ "parts": [
+  {
+   "osm": "way/260288933",
+   "poly": [
+    [
+     -44.81,
+     -14.89
+    ],
+    [
+     38.13,
+     -27.82
+    ],
+    [
+     44.86,
+     15.02
+    ],
+    [
+     27.44,
+     17.72
+    ],
+    [
+     23.76,
+     -5.95
+    ],
+    [
+     16.86,
+     -4.9
+    ],
+    [
+     17.29,
+     -2.12
+    ],
+    [
+     15.42,
+     2.83
+    ],
+    [
+     9.95,
+     3.66
+    ],
+    [
+     6.3,
+     -0.44
+    ],
+    [
+     5.87,
+     -3.23
+    ],
+    [
+     -18.54,
+     0.49
+    ],
+    [
+     -14.87,
+     24.33
+    ],
+    [
+     -38.07,
+     27.95
+    ],
+    [
+     -38.55,
+     24.96
+    ],
+    [
+     -43.63,
+     -7.4
+    ]
+   ],
+   "top": 100.0,
+   "min": 0.0,
+   "areaM2": 2680
+  },
+  {
+   "osm": "way/942665597",
+   "poly": [
+    [
+     -43.63,
+     -7.4
+    ],
+    [
+     -50.96,
+     -6.25
+    ],
+    [
+     -45.86,
+     26.1
+    ],
+    [
+     -38.55,
+     24.96
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 243
+  }
+ ],
+ "partsCoverage": 0.8,
+ "partsTopM": 100.0,
+ "wikidata": {
+  "id": "Q4631257",
+  "label": "225 Bush Street",
+  "description": "building in San Francisco",
+  "floors": [
+   22
+  ],
+  "year": "1922",
+  "architect": [
+   "George W. Kelham"
+  ],
+  "images": [
+   "Eastern side of 225 Bush Street.jpg"
+  ],
+  "commonsCategory": "225 Bush Street",
+  "enwiki": "225 Bush Street"
+ },
+ "wikipedia": {
+  "title": "225 Bush Street",
+  "infoboxImage": "225 Bush Street.jpg",
+  "infobox": {
+   "architect": "George W. Kelham",
+   "floor_count": "22",
+   "completion_date": "1922"
+  },
+  "lead": "225 Bush Street, originally known as the Standard Oil Building, is a , 25-floor office building in the financial district of San Francisco. The building includes 21 floors of office space, 1 floor of retail, 1 storage floor and 2 basement levels including the garage. It was the tallest building in the city from its completion in 1922 until 1925.\n\nIt contains approximately of rentable space. It is a historic building, serving as the headquarters for Standard Oil of California, now Chevron, for over half a century. Architect George W. Kelham designed the Standard Oil Building for John D. Rockefeller and modeled it on the Federal Reserve Bank of New York Building. Composed of two buildings, the old wing was built in the 1920s. The new wing was built in the 1950s."
+ },
+ "photos": [
+  {
+   "file": "225 Bush Street.jpg",
+   "cache": "photos/b102_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:225_Bush_Street.jpg"
+  },
+  {
+   "file": "Eastern side of 225 Bush Street.jpg",
+   "cache": "photos/b102_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Eastern_side_of_225_Bush_Street.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 100.0,
+  "osm": 100.0,
+  "parts": 100.0
+ }
+}

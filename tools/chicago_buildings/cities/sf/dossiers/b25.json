@@ -1,0 +1,122 @@
+{
+ "building": "b25",
+ "name": "Pacific Gas & Electric Building",
+ "osmRef": "way/260291405",
+ "layout": {
+  "xz": [
+   154.1,
+   27.0
+  ],
+  "heightM": 154.0,
+  "levels": 45,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -7.5,
+    34.0
+   ],
+   [
+    -3.5,
+    30.0
+   ],
+   [
+    -1.5,
+    32.0
+   ],
+   [
+    31.5,
+    -1.5
+   ],
+   [
+    29.5,
+    -3.5
+   ],
+   [
+    33.5,
+    -7.5
+   ],
+   [
+    6.5,
+    -34.5
+   ],
+   [
+    2.5,
+    -30.5
+   ],
+   [
+    1.5,
+    -31.5
+   ],
+   [
+    -32.0,
+    2.0
+   ],
+   [
+    -31.0,
+    3.0
+   ],
+   [
+    -34.5,
+    7.0
+   ]
+  ],
+  "areaM2": 2437
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Pacific Gas & Electric Building",
+  "addr:housenumber": "77",
+  "addr:street": "Beale Street",
+  "building": "office",
+  "height": "154",
+  "building:levels": "34",
+  "wikidata": "Q3486922",
+  "wikipedia": "en:Pacific Gas & Electric Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3486922",
+  "label": "Pacific Gas & Electric Building",
+  "description": "skyscraper in the financial district of San Francisco, California",
+  "heightM": [
+   150.0
+  ],
+  "floors": [
+   34
+  ],
+  "year": "1971",
+  "images": [
+   "77 Beale Street, San Francisco.jpg"
+  ],
+  "commonsCategory": "Pacific Gas & Electric Building",
+  "enwiki": "Pacific Gas & Electric Building"
+ },
+ "wikipedia": {
+  "title": "Pacific Gas & Electric Building",
+  "infoboxImage": "Pacific Gas & Electric Building 02.jpg",
+  "infobox": {
+   "architect": "Hertzka & Knowles",
+   "floor_count": "34",
+   "top_floor": "| floor_count = 34",
+   "completion_date": "1971"
+  },
+  "lead": "The Pacific Gas & Electric Building is a steel frame skyscraper located at 77 Beale Street (at Mission) in the financial district of San Francisco, California. Completed in 1971, the 34-story building was formerly the headquarters for Pacific Gas and Electric Company, the main utility provider for Northern California and parts of Southern California, and has been host to a nesting pair of peregrine falcons since 1987."
+ },
+ "photos": [
+  {
+   "file": "Pacific Gas & Electric Building 02.jpg",
+   "cache": "photos/b25_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pacific_Gas_%26_Electric_Building_02.jpg"
+  },
+  {
+   "file": "77 Beale Street, San Francisco.jpg",
+   "cache": "photos/b25_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:77_Beale_Street%2C_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 154.0,
+  "osm": 154.0,
+  "wikidata": 150.0
+ }
+}

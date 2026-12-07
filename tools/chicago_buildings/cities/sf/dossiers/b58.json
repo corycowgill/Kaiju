@@ -1,0 +1,153 @@
+{
+ "building": "b58",
+ "name": "",
+ "osmRef": "way/941649701",
+ "layout": {
+  "xz": [
+   65.3,
+   83.7
+  ],
+  "heightM": 125.0,
+  "levels": 37,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    0.0,
+    -29.0
+   ],
+   [
+    -29.0,
+    0.0
+   ],
+   [
+    0.0,
+    29.5
+   ],
+   [
+    29.5,
+    0.5
+   ]
+  ],
+  "areaM2": 1711
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "595",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "125",
+  "building:levels": "28",
+  "wikidata": "Q4640961"
+ },
+ "parts": [
+  {
+   "osm": "way/32946637",
+   "poly": [
+    [
+     0.17,
+     -29.2
+    ],
+    [
+     -14.69,
+     -14.54
+    ],
+    [
+     -14.85,
+     14.26
+    ],
+    [
+     0.1,
+     29.28
+    ],
+    [
+     15.13,
+     14.44
+    ],
+    [
+     14.78,
+     -14.52
+    ]
+   ],
+   "top": 125.0,
+   "min": 0.0,
+   "areaM2": 1298
+  },
+  {
+   "osm": "way/941649702",
+   "poly": [
+    [
+     15.13,
+     14.44
+    ],
+    [
+     29.49,
+     0.26
+    ],
+    [
+     14.78,
+     -14.52
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 210
+  },
+  {
+   "osm": "way/941649703",
+   "poly": [
+    [
+     -14.69,
+     -14.54
+    ],
+    [
+     -14.85,
+     14.26
+    ],
+    [
+     -29.23,
+     -0.19
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 208
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 125.0,
+ "wikidata": {
+  "id": "Q4640961",
+  "label": "595 Market Street",
+  "description": "office building in San Francisco",
+  "floors": [
+   30
+  ],
+  "year": "1979",
+  "images": [
+   "595 Market Street.jpg"
+  ],
+  "commonsCategory": "595 Market Street",
+  "enwiki": "595 Market Street"
+ },
+ "wikipedia": {
+  "title": "595 Market Street",
+  "infoboxImage": "595 Market Street.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "30"
+  },
+  "lead": "595 Market Street is a skyscraper at the corner of Second Street and Market Street in the Financial District of San Francisco, California. It contains 30 floors, and was completed in 1979. The hexagonal-shaped skyscraper was designed by Skidmore, Owings & Merrill.\n\nIn 2009, Visa Inc. moved its corporate headquarters to 595 Market Street from San Mateo, before deciding to move to Foster City in October 2012. Current tenants include LendingClub and the Consulate General of Sweden."
+ },
+ "photos": [
+  {
+   "file": "595 Market Street.jpg",
+   "cache": "photos/b58_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:595_Market_Street.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 125.0,
+  "osm": 125.0,
+  "parts": 125.0
+ }
+}

@@ -100,3 +100,20 @@ its dossier has `partsCoverage` of 0.6 or more. Otherwise:
 Desktop (Chicago): 1400 draws in the whole scene (raised from 815, then 1000). After 580 heroes (batch 9, the end of the queue): 1069 in the scene from the spawn view; a real camera view issues 382 on average and 873 at worst (smoke test, `in view max / mean`).
 Each hero is its own draw call up close. Beyond 300 units a 120-unit tile of heroes is drawn as one merged mesh, textured from `heroes_far.png` (one colour column per hero, written by place.py from `.cache/tex`, so place.py needs the heroes built locally). Colour maps ship KTX2-compressed for desktop (`node tools/make_ktx2_assets.mjs 'buildings/chicago/'` after building) and normal maps are half size: about a quarter of the texture memory of the first version. Chicago desktop download: 137 MB (104 MB before any heroes).
 Phones: 450 draws; heroes stay off phones unless `phone: true`.
+
+## Other cities
+
+The same scripts run for another city with `KAIJU_CITY=<city>` (see `CITIES` in common.py and
+the matching table at the top of build.py). Its working files live under `cities/<city>/`
+(queue.json, dossiers/, specs/, built.json, .cache/), its models in the city's own heroes
+folder, and place.py writes `src/levels/<city>_heroes.js`.
+
+- `sf`: models in `assets/buildings/sf/heroes/` (a subfolder, so tools/sf/make_manifest.mjs does
+  not take them for kit pieces); sf.js merges `SF_HEROES` into the layout and its landmark list.
+  After building: `node tools/make_ktx2_assets.mjs 'buildings/sf/heroes/'`.
+
+    KAIJU_CITY=sf python3 queue.py
+    KAIJU_CITY=sf python3 research.py --rank 1-60
+    KAIJU_CITY=sf python3 spec.py b23
+    KAIJU_CITY=sf blender -b -P build.py -- 50_california_street --preview
+    KAIJU_CITY=sf python3 place.py

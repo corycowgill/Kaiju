@@ -1,0 +1,114 @@
+{
+ "building": "b64",
+ "name": "One Maritime Plaza",
+ "osmRef": "way/28240176",
+ "layout": {
+  "xz": [
+   92.5,
+   -58.1
+  ],
+  "heightM": 121.0,
+  "levels": 36,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -21.0,
+    -29.0
+   ],
+   [
+    -11.5,
+    34.5
+   ],
+   [
+    21.5,
+    29.0
+   ],
+   [
+    11.0,
+    -34.5
+   ]
+  ],
+  "areaM2": 2119
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One Maritime Plaza",
+  "old_name": "Alcoa Building",
+  "addr:housenumber": "300",
+  "addr:street": "Clay Street",
+  "building": "yes",
+  "height": "121",
+  "building:levels": "27",
+  "architect": "Skidmore, Owings & Merrill",
+  "wikidata": "Q7092888"
+ },
+ "parts": [
+  {
+   "osm": "way/1391009947",
+   "poly": [
+    [
+     -5.55,
+     15.32
+    ],
+    [
+     8.79,
+     13.22
+    ],
+    [
+     2.4,
+     -25.65
+    ],
+    [
+     -11.47,
+     -23.56
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 561
+  }
+ ],
+ "partsCoverage": 0.26,
+ "partsTopM": null,
+ "wikidata": {
+  "id": "Q7092888",
+  "label": "One Maritime Plaza",
+  "description": "Office tower in San Francisco's Financial District",
+  "floors": [
+   27
+  ],
+  "year": "1967",
+  "images": [
+   "One Maritime Plaza, San Francisco.jpg"
+  ],
+  "commonsCategory": "One Maritime Plaza",
+  "enwiki": "One Maritime Plaza"
+ },
+ "wikipedia": {
+  "title": "One Maritime Plaza",
+  "infoboxImage": "2025-11-09 - One Maritime Plaza (FKA Alcoa Building) in San Francisco US.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "27",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 27"
+  },
+  "lead": "One Maritime Plaza is an office tower located in San Francisco's Financial District near the Embarcadero Center towers on Clay and Front Streets. The building, built as the Alcoa Building for Alcoa Corporation and completed in 1967, stands 121 m (398 feet) and has 25 floors of office space. It is surrounded by Maritime Plaza, an elevated public park finished in 1967. This is one of the earliest buildings to use seismic bracing in the form of external trusses and X-braces."
+ },
+ "photos": [
+  {
+   "file": "2025-11-09 - One Maritime Plaza (FKA Alcoa Building) in San Francisco US.jpg",
+   "cache": "photos/b64_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2025-11-09_-_One_Maritime_Plaza_%28FKA_Alcoa_Building%29_in_San_Francisco_US.jpg"
+  },
+  {
+   "file": "One Maritime Plaza, San Francisco.jpg",
+   "cache": "photos/b64_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:One_Maritime_Plaza%2C_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 121.0,
+  "osm": 121.0
+ }
+}

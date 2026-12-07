@@ -1,0 +1,357 @@
+{
+ "building": "b79",
+ "name": "Hilton San Francisco Financial District",
+ "osmRef": "way/260922316",
+ "layout": {
+  "xz": [
+   3.5,
+   -47.6
+  ],
+  "heightM": 111.0,
+  "levels": 33,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    39.0,
+    3.5
+   ],
+   [
+    37.5,
+    3.5
+   ],
+   [
+    37.0,
+    -2.0
+   ],
+   [
+    39.0,
+    -2.5
+   ],
+   [
+    38.0,
+    -10.5
+   ],
+   [
+    35.5,
+    -10.0
+   ],
+   [
+    35.0,
+    -15.5
+   ],
+   [
+    36.5,
+    -15.5
+   ],
+   [
+    35.0,
+    -24.5
+   ],
+   [
+    -25.0,
+    -15.5
+   ],
+   [
+    -26.5,
+    -14.0
+   ],
+   [
+    -26.0,
+    -10.5
+   ],
+   [
+    -24.5,
+    -9.5
+   ],
+   [
+    -19.5,
+    -10.0
+   ],
+   [
+    -19.5,
+    -9.0
+   ],
+   [
+    -35.5,
+    -6.5
+   ],
+   [
+    -39.0,
+    2.0
+   ],
+   [
+    -37.5,
+    9.5
+   ],
+   [
+    -32.0,
+    16.0
+   ],
+   [
+    -16.0,
+    13.5
+   ],
+   [
+    -16.0,
+    15.5
+   ],
+   [
+    -20.5,
+    16.0
+   ],
+   [
+    -21.5,
+    17.5
+   ],
+   [
+    -21.0,
+    21.0
+   ],
+   [
+    -19.5,
+    22.0
+   ],
+   [
+    40.5,
+    12.0
+   ]
+  ],
+  "areaM2": 2597
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hilton San Francisco Financial District",
+  "addr:housenumber": "750",
+  "addr:street": "Kearny Street",
+  "building": "hotel",
+  "height": "111",
+  "building:levels": "32",
+  "wikidata": "Q14682267",
+  "wikipedia": "en:Hilton San Francisco Financial District",
+  "website": "https://www3.hilton.com/en/hotels/california/hilton-san-francisco-financial-district-SFOFDHF/index.html",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/1092160236",
+   "poly": [
+    [
+     -25.24,
+     -15.55
+    ],
+    [
+     -26.42,
+     -14.13
+    ],
+    [
+     -25.88,
+     -10.47
+    ],
+    [
+     -24.31,
+     -9.29
+    ],
+    [
+     -19.68,
+     -9.98
+    ],
+    [
+     -19.52,
+     -8.91
+    ],
+    [
+     -20.94,
+     -8.69
+    ],
+    [
+     -19.94,
+     -1.98
+    ],
+    [
+     -23.88,
+     -1.39
+    ],
+    [
+     -22.63,
+     7.02
+    ],
+    [
+     -18.94,
+     6.48
+    ],
+    [
+     -17.85,
+     13.81
+    ],
+    [
+     -16.15,
+     13.54
+    ],
+    [
+     -15.86,
+     15.46
+    ],
+    [
+     -20.37,
+     16.13
+    ],
+    [
+     -21.46,
+     17.27
+    ],
+    [
+     -20.94,
+     20.75
+    ],
+    [
+     -19.46,
+     22.23
+    ],
+    [
+     40.44,
+     12.07
+    ],
+    [
+     40.24,
+     10.77
+    ],
+    [
+     39.19,
+     3.52
+    ],
+    [
+     37.71,
+     3.74
+    ],
+    [
+     36.84,
+     -2.02
+    ],
+    [
+     39.18,
+     -2.37
+    ],
+    [
+     37.99,
+     -10.32
+    ],
+    [
+     35.69,
+     -9.98
+    ],
+    [
+     34.89,
+     -15.38
+    ],
+    [
+     36.32,
+     -15.6
+    ],
+    [
+     35.15,
+     -23.44
+    ],
+    [
+     35.0,
+     -24.44
+    ]
+   ],
+   "top": 111.0,
+   "min": 0.0,
+   "areaM2": 2238
+  },
+  {
+   "osm": "way/1092160237",
+   "poly": [
+    [
+     -20.94,
+     -8.69
+    ],
+    [
+     -35.41,
+     -6.56
+    ],
+    [
+     -38.79,
+     2.1
+    ],
+    [
+     -38.26,
+     5.65
+    ],
+    [
+     -37.65,
+     9.67
+    ],
+    [
+     -32.04,
+     15.89
+    ],
+    [
+     -17.85,
+     13.81
+    ],
+    [
+     -18.94,
+     6.48
+    ],
+    [
+     -22.63,
+     7.02
+    ],
+    [
+     -23.88,
+     -1.39
+    ],
+    [
+     -19.94,
+     -1.98
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 366
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 111.0,
+ "wikidata": {
+  "id": "Q14682267",
+  "label": "Hilton San Francisco Financial District",
+  "description": "hotel in San Francisco, California",
+  "year": "1971",
+  "architect": [
+   "John Carl Warnecke",
+   "Chen Chi-kwan"
+  ],
+  "images": [
+   "Hilton San Francisco Financial District.jpg"
+  ],
+  "commonsCategory": "Hilton San Francisco Financial District",
+  "enwiki": "Hilton San Francisco Financial District"
+ },
+ "wikipedia": {
+  "title": "Hilton San Francisco Financial District",
+  "infoboxImage": "Hilton San Francisco Financial District.jpg",
+  "infobox": {
+   "architectural_style": "Brutalist",
+   "floor_count": "30"
+  },
+  "lead": "The Hilton San Francisco Financial District (originally the Holiday Inn Financial District but often referred to as the Holiday Inn Chinatown) is a skyscraper hotel located east across Kearny Street from Portsmouth Square on the border between the Financial District and Chinatown neighborhoods of San Francisco, California. It opened in 1971 on the site formerly occupied by the San Francisco Hall of Justice, which had served as the headquarters of the San Francisco Police Department until 1961. The Chinese Culture Center leases approximately within the building for rotating exhibitions at a nominal cost due to lobbying from the local Chinese-American community.",
+  "sections": {
+   "Design and construction": "stickers for the \"Sky Bridge\" installation by Beili Liu]]\nThe concept was developed by a team led by Chinese-American architects Clement Chen and Dartmond Cherk, with structural engineering by T.Y. Lin. The original concept called for a tower tall, with a pedestrian bridge across Kearny linking it to Portsmouth Square and Chinatown. Chen stated his design was meant to be \"a majestic landmark for Chinatown and San Francisco to serve as a symbol of the gateway to the Orient\". A heliport was proposed for the building's roof.\nThe firm of John Carl Warnecke and Associates was brought on to complete detail work on the original design. Because the cost of the original 48-storey design could not be covered, Chen redesigned the building, shortening it to 27 storeys. It has since been named eligible for listing on the California Register of Historical Resources in 2021, both as an exceptional example of Brutalist architecture and as a symbol of the growing political power of the Chinatown community.\nThe original Chen/Cherk design also included cultural space on one of the decks in their enclosed pedestrian bridge from the hotel to Portsmouth Square. By late 1967, the double-decker bridge design was discarded in favor of a single-level bridge, with the cultural space to be incorporated into the ground floor of the hotel tower. Taiwanese architect Chen Chi-kwan and American landscape architect Robert Royston were engaged by Justice Enterprises to contribute to the bridge design, a move p"
+  }
+ },
+ "photos": [
+  {
+   "file": "Hilton San Francisco Financial District.jpg",
+   "cache": "photos/b79_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hilton_San_Francisco_Financial_District.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 111.0,
+  "osm": 111.0,
+  "parts": 111.0
+ }
+}

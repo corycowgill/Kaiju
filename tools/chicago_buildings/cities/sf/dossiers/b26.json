@@ -1,0 +1,101 @@
+{
+ "building": "b26",
+ "name": "One Montgomery Tower",
+ "osmRef": "way/148716020",
+ "layout": {
+  "xz": [
+   20.5,
+   84.5
+  ],
+  "heightM": 152.0,
+  "levels": 45,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -29.5,
+    -11.5
+   ],
+   [
+    -24.5,
+    21.5
+   ],
+   [
+    -21.5,
+    23.5
+   ],
+   [
+    27.0,
+    14.5
+   ],
+   [
+    29.5,
+    11.5
+   ],
+   [
+    24.0,
+    -21.0
+   ],
+   [
+    21.0,
+    -23.0
+   ],
+   [
+    -27.5,
+    -14.5
+   ]
+  ],
+  "areaM2": 2074
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One Montgomery Tower",
+  "addr:housenumber": "120",
+  "addr:street": "Kearny Street",
+  "building": "office",
+  "height": "152",
+  "building:levels": "38",
+  "wikidata": "Q3498806",
+  "wikipedia": "en:One Montgomery Tower"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3498806",
+  "label": "One Montgomery Tower",
+  "description": "office building in San Francisco, California, United States",
+  "floors": [
+   38
+  ],
+  "year": "1982",
+  "images": [
+   "One Montgomery Tower - March 2018 (1341).jpg"
+  ],
+  "commonsCategory": "One Montgomery Tower",
+  "enwiki": "One Montgomery Tower"
+ },
+ "wikipedia": {
+  "title": "One Montgomery Tower",
+  "infoboxImage": "One Montgomery Tower 2021.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "architectural_style": "Art Deco Revival",
+   "floor_count": "38"
+  },
+  "lead": "One Montgomery Tower (also known as Montgomery Tower and formerly Pacific Telesis Tower), part of the Post Montgomery Center complex, is an office skyscraper located at the northeast corner of Post and Kearny Streets in the financial district of San Francisco, California. The , 38-story tower was completed in 1982, and is connected to the Crocker Galleria mall. It houses around 2,500 office workers (as of 2019).\n\nDespite the \"One Montgomery\" branding, the building's main entrance is on 120 Kearny Street, rather than on Montgomery Street. The building's structural steel columns are covered by a facade consisting of red granite and square tempered glass windows with aluminum frames, with small squares marking the intersections of each block of four windows (except for the first two floors, which use black granite and steel).\nThe construction of the tower and Crocker Galleria in 1982 also involved the tearing down of the top ten floors of the adjacent Crocker Bank building on 1 Montgomery Street, with its new roof being converted into a privately-owned public open space (POPOS)."
+ },
+ "photos": [
+  {
+   "file": "One Montgomery Tower 2021.jpg",
+   "cache": "photos/b26_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:One_Montgomery_Tower_2021.jpg"
+  },
+  {
+   "file": "One Montgomery Tower - March 2018 (1341).jpg",
+   "cache": "photos/b26_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:One_Montgomery_Tower_-_March_2018_%281341%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 152.0,
+  "osm": 152.0
+ }
+}

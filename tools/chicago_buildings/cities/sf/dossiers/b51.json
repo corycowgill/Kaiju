@@ -1,0 +1,75 @@
+{
+ "building": "b51",
+ "name": "",
+ "osmRef": "way/693630796",
+ "layout": {
+  "xz": [
+   228.1,
+   64.3
+  ],
+  "heightM": 129.0,
+  "levels": 38,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -2.5,
+    -31.0
+   ],
+   [
+    -30.0,
+    -4.0
+   ],
+   [
+    2.5,
+    31.0
+   ],
+   [
+    31.5,
+    2.5
+   ]
+  ],
+  "areaM2": 1890
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "120",
+  "addr:street": "Folsom Street",
+  "building": "yes",
+  "height": "129",
+  "building:levels": "39"
+ },
+ "parts": [
+  {
+   "osm": "way/693630796",
+   "poly": [
+    [
+     31.25,
+     2.51
+    ],
+    [
+     2.65,
+     31.09
+    ],
+    [
+     -29.79,
+     -3.98
+    ],
+    [
+     -2.65,
+     -31.12
+    ]
+   ],
+   "top": 129.0,
+   "min": 0.0,
+   "areaM2": 1881
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 129.0,
+ "photos": [],
+ "heights": {
+  "layout": 129.0,
+  "osm": 129.0,
+  "parts": 129.0
+ }
+}

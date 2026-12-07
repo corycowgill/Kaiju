@@ -1,0 +1,179 @@
+{
+ "building": "b23",
+ "name": "50 California Street",
+ "osmRef": "way/32612484",
+ "layout": {
+  "xz": [
+   125.4,
+   -24.0
+  ],
+  "heightM": 159.0,
+  "levels": 47,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -16.0,
+    33.5
+   ],
+   [
+    15.0,
+    28.5
+   ],
+   [
+    14.0,
+    20.5
+   ],
+   [
+    24.0,
+    19.0
+   ],
+   [
+    18.5,
+    -16.5
+   ],
+   [
+    8.5,
+    -15.0
+   ],
+   [
+    5.5,
+    -32.0
+   ],
+   [
+    -25.5,
+    -27.0
+   ]
+  ],
+  "areaM2": 2300
+ },
+ "podiums": [],
+ "osm": {
+  "name": "50 California Street",
+  "alt_name": "Union Bank Building",
+  "addr:housenumber": "50",
+  "addr:street": "California Street",
+  "building": "commercial",
+  "height": "159",
+  "building:levels": "37",
+  "wikidata": "Q3493608",
+  "wikipedia": "en:50 California Street",
+  "website": "https://www.50cal.com/our-building"
+ },
+ "parts": [
+  {
+   "osm": "way/944093113",
+   "poly": [
+    [
+     5.66,
+     -31.99
+    ],
+    [
+     -25.61,
+     -27.12
+    ],
+    [
+     -16.12,
+     33.27
+    ],
+    [
+     15.16,
+     28.4
+    ],
+    [
+     13.92,
+     20.38
+    ],
+    [
+     8.25,
+     -15.03
+    ]
+   ],
+   "top": 159.0,
+   "min": 0.0,
+   "areaM2": 1933
+  },
+  {
+   "osm": "way/944093114",
+   "poly": [
+    [
+     18.3,
+     -16.63
+    ],
+    [
+     18.9,
+     -13.18
+    ],
+    [
+     21.14,
+     0.22
+    ],
+    [
+     21.51,
+     3.41
+    ],
+    [
+     23.98,
+     18.79
+    ],
+    [
+     13.92,
+     20.38
+    ],
+    [
+     8.25,
+     -15.03
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 367
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 159.0,
+ "wikidata": {
+  "id": "Q3493608",
+  "label": "50 California Street",
+  "description": "skyscraper in San Francisco",
+  "floors": [
+   37
+  ],
+  "year": "1972",
+  "architect": [
+   "Welton Becket"
+  ],
+  "images": [
+   "50 California Street, San Francisco.jpg"
+  ],
+  "commonsCategory": "50 California Street",
+  "enwiki": "50 California Street"
+ },
+ "wikipedia": {
+  "title": "50 California Street",
+  "infoboxImage": "50 California Street, San Francisco (cropped).jpg",
+  "infobox": {
+   "architect": "Welton Becket & Associates",
+   "floor_count": "37",
+   "top_floor": "| floor_count = 37",
+   "completion_date": "1972"
+  },
+  "lead": "50 California Street (also known as the Union Bank Building) is a , 37-story office tower completed in 1972 at the foot of California Street in the Financial District of San Francisco, California. There is a plaza located at the base of the building. The building is owned and managed by affiliates of Shorenstein Properties."
+ },
+ "photos": [
+  {
+   "file": "50 California Street, San Francisco (cropped).jpg",
+   "cache": "photos/b23_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:50_California_Street%2C_San_Francisco_%28cropped%29.jpg"
+  },
+  {
+   "file": "50 California Street, San Francisco.jpg",
+   "cache": "photos/b23_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:50_California_Street%2C_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 159.0,
+  "osm": 159.0,
+  "parts": 159.0
+ }
+}

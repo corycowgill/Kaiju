@@ -1,0 +1,86 @@
+{
+ "building": "b10",
+ "name": "Chevron Tower",
+ "osmRef": "way/32963382",
+ "layout": {
+  "xz": [
+   72.6,
+   76.7
+  ],
+  "heightM": 175.0,
+  "levels": 51,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -6.0,
+    -26.5
+   ],
+   [
+    -22.0,
+    -10.5
+   ],
+   [
+    -21.0,
+    -10.0
+   ],
+   [
+    -25.5,
+    -5.0
+   ],
+   [
+    5.5,
+    26.5
+   ],
+   [
+    26.5,
+    6.0
+   ]
+  ],
+  "areaM2": 1327
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chevron Tower",
+  "alt_name": "575 Market Street",
+  "addr:housenumber": "575",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "175",
+  "building:levels": "40",
+  "wikidata": "Q3499097"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3499097",
+  "label": "Chevron Tower",
+  "description": "commercial offices complex in San Francisco",
+  "year": "1964",
+  "images": [
+   "555-575 Market Street.jpg"
+  ],
+  "commonsCategory": "Market Center (San Francisco)",
+  "enwiki": "Market Center (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "Market Center (San Francisco)",
+  "infoboxImage": "555-575 Market Street.jpg",
+  "infobox": {
+   "architect": "Hertzka & Knowles",
+   "floor_count": "22 / 40",
+   "top_floor": "| floor_count = 22 / 40",
+   "completion_date": "1964 / 1975"
+  },
+  "lead": "Market Center, formerly known as the Standard Oil Buildings and later the Chevron Towers, is a complex comprising two skyscrapers at 555–575 Market Street in the Financial District of downtown San Francisco, California. It served as the headquarters of the Chevron Corporation until 2001. As of 2025, it is owned by the Flynn Group.\n\n575 Market Street is a 40-story, building completed in 1975, the taller of the two towers. 555 Market Street is the shorter tower at with 22 stories, and was completed in 1964. Architect for both buildings was Hertzka & Knowles. The two buildings are situated on a large mid-block property with a central, landscaped plaza. Both building exteriors are precast terra cotta panels above a granite base."
+ },
+ "photos": [
+  {
+   "file": "555-575 Market Street.jpg",
+   "cache": "photos/b10_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:555-575_Market_Street.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 175.0,
+  "osm": 175.0
+ }
+}

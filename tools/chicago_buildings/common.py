@@ -3,13 +3,29 @@ import json, math, os, re, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-LAYOUT = os.path.join(REPO, 'assets/levels/chicago_layout.json')
-QUEUE = os.path.join(HERE, 'queue.json')
-DOSSIERS = os.path.join(HERE, 'dossiers')
-SPECS = os.path.join(HERE, 'specs')
-CACHE = os.path.join(HERE, '.cache')          # reference photos, raw API replies (not committed)
-GLB_DIR = os.path.join(REPO, 'assets/buildings/chicago')
-HEROES_JS = os.path.join(REPO, 'src/levels/chicago_heroes.js')
+# One pipeline, several cities: KAIJU_CITY=sf python3 queue.py ... (default chicago). Chicago's
+# working files live beside the scripts; another city's under cities/<city>/.
+CITY = os.environ.get('KAIJU_CITY', 'chicago')
+CITIES = {
+    # glb: where the models go; prefix: that folder relative to the level's asset base (the
+    # `file` in the heroes list); const: the export name in the heroes module; kx / kz: the
+    # layout's metres per degree when it states its own (meta.projection), else WGS84 at lat0
+    'chicago': {'layout': 'chicago_layout.json', 'glb': 'assets/buildings/chicago', 'prefix': '',
+                'heroes': 'src/levels/chicago_heroes.js', 'const': 'CHICAGO', 'data': HERE},
+    'sf': {'layout': 'sf_layout.json', 'glb': 'assets/buildings/sf/heroes', 'prefix': 'heroes/',
+           'heroes': 'src/levels/sf_heroes.js', 'const': 'SF', 'data': os.path.join(HERE, 'cities', 'sf'),
+           'kx': 88078.7, 'kz': 110992.5},
+}
+CFG = CITIES[CITY]
+DATA = CFG['data']
+LAYOUT = os.path.join(REPO, 'assets/levels', CFG['layout'])
+QUEUE = os.path.join(DATA, 'queue.json')
+DOSSIERS = os.path.join(DATA, 'dossiers')
+SPECS = os.path.join(DATA, 'specs')
+BUILT = os.path.join(DATA, 'built.json')
+CACHE = os.path.join(DATA, '.cache')          # reference photos, raw API replies (not committed)
+GLB_DIR = os.path.join(REPO, CFG['glb'])
+HEROES_JS = os.path.join(REPO, CFG['heroes'])
 UA = 'KaijuBuildingResearch/1.0 (hobby game level tooling)'
 
 
@@ -43,8 +59,8 @@ class Proj:
         m = layout['meta']
         self.lat0, self.lon0 = m['originLatLon']
         self.s = m['scale']
-        self.kx = 111320 * math.cos(math.radians(self.lat0))
-        self.kz = 110574
+        self.kx = CFG.get('kx') or 111320 * math.cos(math.radians(self.lat0))
+        self.kz = CFG.get('kz') or 110574
 
     def to_xz(self, lat, lon):
         return ((lon - self.lon0) * self.kx * self.s, -(lat - self.lat0) * self.kz * self.s)
