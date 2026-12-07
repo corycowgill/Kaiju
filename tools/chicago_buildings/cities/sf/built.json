@@ -3171,17 +3171,17 @@
   "id": "block_b262",
   "file": "block_b262.glb",
   "bboxM": [
-   17.0,
+   18.22,
    15.0,
-   24.0
+   24.93
   ],
   "roofM": 15.0,
   "originOffsetM": [
-   0.5,
-   -0.0
+   0.29,
+   0.39
   ],
-  "tris": 22,
-  "kb": 30
+  "tris": 40,
+  "kb": 17
  },
  "block_b2632": {
   "id": "block_b2632",
@@ -4045,7 +4045,7 @@
    -0.02
   ],
   "tris": 24,
-  "kb": 27
+  "kb": 28
  },
  "block_b351": {
   "id": "block_b351",
@@ -4509,7 +4509,7 @@
    -0.12
   ],
   "tris": 28,
-  "kb": 30
+  "kb": 31
  },
  "block_b406": {
   "id": "block_b406",
@@ -5261,7 +5261,7 @@
    0.01
   ],
   "tris": 20,
-  "kb": 26
+  "kb": 27
  },
  "block_b506": {
   "id": "block_b506",
@@ -5965,7 +5965,7 @@
    -0.0
   ],
   "tris": 16,
-  "kb": 23
+  "kb": 24
  },
  "cathedral_apartments": {
   "id": "cathedral_apartments",

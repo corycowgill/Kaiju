@@ -14,7 +14,8 @@
   "glass": "#33393f",
   "floorM": 3.1,
   "bayM": 1.9,
-  "windowW": 0.55
+  "windowW": 0.55,
+  "roof": "#5a5f66"
  },
  "parts": [
   {
