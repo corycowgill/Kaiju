@@ -1,0 +1,82 @@
+{
+ "building": "b220",
+ "name": "The Clift Royal Sonesta San Francisco",
+ "osmRef": "way/71504442",
+ "layout": {
+  "xz": [
+   -116.9,
+   139.5
+  ],
+  "heightM": 64.0,
+  "levels": 19,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -17.0,
+    23.5
+   ],
+   [
+    24.0,
+    17.0
+   ],
+   [
+    17.5,
+    -23.5
+   ],
+   [
+    -23.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 1703
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Clift Royal Sonesta San Francisco",
+  "addr:housenumber": "495",
+  "addr:street": "Geary Street",
+  "building": "hotel",
+  "height": "64",
+  "wikidata": "Q5133119",
+  "wikipedia": "en:The Clift Royal Sonesta Hotel",
+  "website": "https://www.sonesta.com/royal-sonesta/ca/san-francisco/clift-royal-sonesta-hotel/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5133119",
+  "label": "Clift Hotel",
+  "description": "historic hotel in San Francisco, California",
+  "floors": [
+   17
+  ],
+  "year": "1915",
+  "architect": [
+   "George Adrian Applegarth"
+  ],
+  "images": [
+   "The sophisticated Redwood Room bar in the Clift Hotel, San Francisco, California LCCN2011631777.tif"
+  ],
+  "commonsCategory": "Clift Hotel",
+  "enwiki": "The Clift Royal Sonesta Hotel"
+ },
+ "wikipedia": {
+  "title": "The Clift Royal Sonesta Hotel",
+  "infobox": {
+   "architect": "MacDonald & ApplegarthSchultze & Weaver",
+   "floor_count": "17"
+  },
+  "lead": "The Clift Royal Sonesta Hotel is a historic hotel located two blocks from Union Square at the intersection of Geary Street and Taylor Street, San Francisco, California."
+ },
+ "photos": [
+  {
+   "file": "The sophisticated Redwood Room bar in the Clift Hotel, San Francisco, California LCCN2011631777.tif",
+   "cache": "photos/b220_0.tif",
+   "page": "https://commons.wikimedia.org/wiki/File:The_sophisticated_Redwood_Room_bar_in_the_Clift_Hotel%2C_San_Francisco%2C_California_LCCN2011631777.tif"
+  }
+ ],
+ "heights": {
+  "layout": 64.0,
+  "osm": 64.0
+ }
+}

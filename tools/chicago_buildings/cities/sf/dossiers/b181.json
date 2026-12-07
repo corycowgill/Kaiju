@@ -1,0 +1,74 @@
+{
+ "building": "b181",
+ "name": "Verde",
+ "osmRef": "way/1311373437",
+ "layout": {
+  "xz": [
+   282.6,
+   395.1
+  ],
+  "heightM": 73.0,
+  "levels": 22,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -16.5,
+    -17.5
+   ],
+   [
+    -14.0,
+    20.0
+   ],
+   [
+    16.5,
+    17.5
+   ],
+   [
+    14.0,
+    -19.5
+   ]
+  ],
+  "areaM2": 1142
+ },
+ "podiums": [
+  "b3110"
+ ],
+ "osm": {
+  "height": "73.152",
+  "building:levels": "23"
+ },
+ "parts": [
+  {
+   "osm": "way/1311373437",
+   "poly": [
+    [
+     13.9,
+     -19.46
+    ],
+    [
+     -16.42,
+     -17.39
+    ],
+    [
+     -13.83,
+     19.85
+    ],
+    [
+     16.45,
+     17.75
+    ]
+   ],
+   "top": 73.152,
+   "min": 0.0,
+   "areaM2": 1133
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 73.152,
+ "photos": [],
+ "heights": {
+  "layout": 73.0,
+  "osm": 73.152,
+  "parts": 73.152
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "id": "block_b75",
+ "building": "b75",
+ "name": "535 Mission Street",
+ "address": "535 Mission Street",
+ "replaces": [
+  "b75"
+ ],
+ "heightM": 115.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a9fd0",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -6.5,
+     -25.5
+    ],
+    [
+     -26.0,
+     -6.0
+    ],
+    [
+     6.0,
+     25.5
+    ],
+    [
+     25.5,
+     6.5
+    ],
+    [
+     24.5,
+     5.5
+    ],
+    [
+     25.0,
+     5.0
+    ],
+    [
+     19.0,
+     -1.5
+    ],
+    [
+     18.0,
+     -0.5
+    ]
+   ],
+   "min": 0,
+   "top": 115.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/127460048",
+  "Wikidata Q14681523",
+  "Wikipedia: 535 Mission Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:535_Mission_Street_from_Salesforce_Park_02.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:535_Mission_Street%2C_San_Francisco.jpg"
+ ],
+ "review": "Photo: pale blue glass tower."
+}

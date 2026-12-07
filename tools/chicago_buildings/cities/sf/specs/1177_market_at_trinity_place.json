@@ -1,0 +1,63 @@
+{
+ "id": "1177_market_at_trinity_place",
+ "building": "b2832",
+ "name": "1177 Market at Trinity Place",
+ "address": "1177 Market Street",
+ "replaces": [
+  "b2832"
+ ],
+ "heightM": 59.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a7f8f",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     51.5,
+     -16.5
+    ],
+    [
+     17.0,
+     -51.0
+    ],
+    [
+     -51.5,
+     16.5
+    ],
+    [
+     -16.5,
+     51.5
+    ],
+    [
+     0.0,
+     35.0
+    ],
+    [
+     -19.5,
+     15.5
+    ],
+    [
+     6.0,
+     -9.5
+    ],
+    [
+     25.0,
+     9.5
+    ]
+   ],
+   "min": 0,
+   "top": 59.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/208345686"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

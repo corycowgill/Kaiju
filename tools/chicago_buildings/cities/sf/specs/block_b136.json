@@ -1,0 +1,66 @@
+{
+ "id": "block_b136",
+ "building": "b136",
+ "name": "555 Pine Street",
+ "address": "555 Pine Street",
+ "replaces": [
+  "b136"
+ ],
+ "heightM": 90.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.0,
+     9.5
+    ],
+    [
+     -4.0,
+     16.0
+    ],
+    [
+     29.5,
+     10.5
+    ],
+    [
+     28.5,
+     3.5
+    ],
+    [
+     29.5,
+     3.0
+    ],
+    [
+     26.0,
+     -20.0
+    ],
+    [
+     -31.0,
+     -11.0
+    ],
+    [
+     -27.5,
+     13.0
+    ]
+   ],
+   "min": 0,
+   "top": 90.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256076607"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

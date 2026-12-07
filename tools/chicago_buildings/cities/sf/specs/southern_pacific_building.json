@@ -1,0 +1,51 @@
+{
+ "id": "southern_pacific_building",
+ "building": "b235",
+ "name": "Southern Pacific Building",
+ "address": "1 Market Street",
+ "replaces": [
+  "b235"
+ ],
+ "heightM": 60.05,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5a48",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     53.5,
+     -5.0
+    ],
+    [
+     5.5,
+     -53.0
+    ],
+    [
+     -53.0,
+     5.0
+    ],
+    [
+     -5.5,
+     53.0
+    ]
+   ],
+   "min": 0,
+   "top": 60.05
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/132238425",
+  "Wikidata Q7570276",
+  "Wikipedia: Southern Pacific Building",
+  "Photo: https://commons.wikimedia.org/wiki/File:San_Francisco_-_Southern_Pacific_Building_01.jpg"
+ ],
+ "review": "Photo: brown brick block over a stone arcade."
+}

@@ -1,0 +1,71 @@
+{
+ "building": "b2267",
+ "name": "",
+ "osmRef": "way/80296753",
+ "layout": {
+  "xz": [
+   107.2,
+   163.0
+  ],
+  "heightM": 57.0,
+  "levels": 17,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -34.0,
+    10.0
+   ],
+   [
+    -30.5,
+    13.5
+   ],
+   [
+    -32.5,
+    15.5
+   ],
+   [
+    -11.5,
+    36.5
+   ],
+   [
+    36.5,
+    -11.5
+   ],
+   [
+    20.5,
+    -27.0
+   ],
+   [
+    16.0,
+    -23.0
+   ],
+   [
+    11.0,
+    -28.0
+   ],
+   [
+    -14.5,
+    -2.5
+   ],
+   [
+    -18.0,
+    -6.0
+   ]
+  ],
+  "areaM2": 2078
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "55",
+  "addr:street": "Hawthorne Street",
+  "building": "yes",
+  "height": "57 m",
+  "building:levels": "9"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 57.0,
+  "osm": 57.0
+ }
+}

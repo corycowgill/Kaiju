@@ -1,0 +1,78 @@
+{
+ "building": "b2015",
+ "name": "Medico-Dental Building",
+ "osmRef": "way/35537015",
+ "layout": {
+  "xz": [
+   -90.4,
+   101.3
+  ],
+  "heightM": 53.0,
+  "levels": 16,
+  "heightSource": "osm:height+osm:levels merged x2 (area-weighted)",
+  "footprint": [
+   [
+    8.5,
+    5.0
+   ],
+   [
+    -10.5,
+    8.0
+   ],
+   [
+    -11.5,
+    4.0
+   ],
+   [
+    -18.0,
+    5.0
+   ],
+   [
+    -21.5,
+    -18.0
+   ],
+   [
+    -37.5,
+    -15.5
+   ],
+   [
+    -31.0,
+    26.5
+   ],
+   [
+    37.5,
+    15.5
+   ],
+   [
+    30.5,
+    -26.5
+   ],
+   [
+    24.0,
+    -25.0
+   ],
+   [
+    24.5,
+    -22.5
+   ],
+   [
+    5.0,
+    -19.5
+   ]
+  ],
+  "areaM2": 2184
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Medico-Dental Building",
+  "addr:housenumber": "490",
+  "addr:street": "Post Street",
+  "building": "commercial",
+  "building:levels": "15"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 53.0
+ }
+}

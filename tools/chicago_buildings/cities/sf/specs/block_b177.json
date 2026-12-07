@@ -1,0 +1,106 @@
+{
+ "id": "block_b177",
+ "building": "b177",
+ "name": "600 California Street",
+ "address": "600 California Street",
+ "replaces": [
+  "b177"
+ ],
+ "heightM": 74.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c9b8a0",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.0,
+     -33.5
+    ],
+    [
+     -7.5,
+     37.0
+    ],
+    [
+     2.5,
+     36.0
+    ],
+    [
+     2.5,
+     35.5
+    ],
+    [
+     8.5,
+     34.5
+    ],
+    [
+     9.0,
+     35.5
+    ],
+    [
+     13.5,
+     34.5
+    ],
+    [
+     13.5,
+     33.5
+    ],
+    [
+     18.5,
+     33.0
+    ],
+    [
+     17.5,
+     26.0
+    ],
+    [
+     18.0,
+     26.0
+    ],
+    [
+     17.5,
+     21.0
+    ],
+    [
+     16.5,
+     21.0
+    ],
+    [
+     12.0,
+     -6.0
+    ],
+    [
+     13.0,
+     -6.5
+    ],
+    [
+     12.5,
+     -11.0
+    ],
+    [
+     11.5,
+     -11.0
+    ],
+    [
+     7.5,
+     -37.5
+    ]
+   ],
+   "min": 0,
+   "top": 74.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260520157"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

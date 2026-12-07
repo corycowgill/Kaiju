@@ -1,0 +1,77 @@
+{
+ "id": "block_b222",
+ "building": "b222",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b222",
+  "b3172"
+ ],
+ "heightM": 61.2,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -33.29,
+     -2.18
+    ],
+    [
+     -17.84,
+     14.68
+    ],
+    [
+     -7.36,
+     6.1
+    ],
+    [
+     -2.88,
+     9.93
+    ],
+    [
+     0.67,
+     12.93
+    ],
+    [
+     -2.7,
+     16.62
+    ],
+    [
+     7.46,
+     28.26
+    ],
+    [
+     33.81,
+     1.98
+    ],
+    [
+     20.44,
+     -11.43
+    ],
+    [
+     3.12,
+     -28.77
+    ],
+    [
+     -1.65,
+     -33.59
+    ]
+   ],
+   "min": 0.0,
+   "top": 61.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/945365795"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

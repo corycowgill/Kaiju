@@ -1,0 +1,102 @@
+{
+ "id": "paramount_b2160",
+ "building": "b2160",
+ "name": "Paramount",
+ "address": "",
+ "replaces": [
+  "b2160"
+ ],
+ "heightM": 49.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.01,
+     20.52
+    ],
+    [
+     4.31,
+     -12.95
+    ],
+    [
+     17.98,
+     0.74
+    ],
+    [
+     5.9,
+     12.52
+    ],
+    [
+     -16.77,
+     32.29
+    ]
+   ],
+   "min": 0.0,
+   "top": 127.0
+  },
+  {
+   "poly": [
+    [
+     4.31,
+     -12.95
+    ],
+    [
+     -2.59,
+     -19.87
+    ],
+    [
+     -11.57,
+     -10.99
+    ],
+    [
+     -17.35,
+     -16.79
+    ],
+    [
+     -44.17,
+     9.74
+    ],
+    [
+     -10.35,
+     43.64
+    ],
+    [
+     25.44,
+     8.23
+    ],
+    [
+     17.98,
+     0.74
+    ],
+    [
+     5.9,
+     12.52
+    ],
+    [
+     -16.77,
+     32.29
+    ],
+    [
+     -30.01,
+     20.52
+    ]
+   ],
+   "min": 0.0,
+   "top": 54.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/436648857"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

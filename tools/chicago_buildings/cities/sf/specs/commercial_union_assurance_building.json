@@ -1,0 +1,67 @@
+{
+ "id": "commercial_union_assurance_building",
+ "building": "b98",
+ "name": "Commercial Union Assurance Building",
+ "address": "315 Montgomery Street",
+ "replaces": [
+  "b98"
+ ],
+ "heightM": 101.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b99a78",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -24.5,
+     -16.0
+    ],
+    [
+     -22.0,
+     -0.5
+    ],
+    [
+     1.5,
+     -4.0
+    ],
+    [
+     3.5,
+     6.5
+    ],
+    [
+     -20.5,
+     10.5
+    ],
+    [
+     -18.5,
+     23.0
+    ],
+    [
+     24.5,
+     16.0
+    ],
+    [
+     18.5,
+     -22.5
+    ]
+   ],
+   "min": 0,
+   "top": 101.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32859357",
+  "Wikidata Q5152537",
+  "Wikipedia: Commercial Union Assurance Building",
+  "Photo: https://commons.wikimedia.org/wiki/File:Commercial_Union_Assurance_Building.jpg"
+ ],
+ "review": "Photo: tan masonry office block over a pale base."
+}

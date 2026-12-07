@@ -1,0 +1,50 @@
+{
+ "id": "block_b63",
+ "building": "b63",
+ "name": "100 Van Ness Avenue",
+ "address": "100 Van Ness Avenue",
+ "replaces": [
+  "b63"
+ ],
+ "heightM": 122.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f6f9f",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     11.0,
+     -25.0
+    ],
+    [
+     -18.0,
+     -20.5
+    ],
+    [
+     -11.0,
+     25.0
+    ],
+    [
+     18.0,
+     20.5
+    ]
+   ],
+   "min": 0,
+   "top": 122.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35174722",
+  "Wikidata Q5020250",
+  "Wikipedia: 100 Van Ness Avenue",
+  "Photo: https://commons.wikimedia.org/wiki/File:100_Van_Ness.jpg"
+ ],
+ "review": "Photo: blue glass residential tower."
+}

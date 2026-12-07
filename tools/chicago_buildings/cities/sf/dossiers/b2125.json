@@ -1,0 +1,93 @@
+{
+ "building": "b2125",
+ "name": "Neiman Marcus",
+ "osmRef": "way/332521036",
+ "layout": {
+  "xz": [
+   -24.4,
+   129.0
+  ],
+  "heightM": 30.5,
+  "levels": 9,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -52.0,
+    -33.5
+   ],
+   [
+    -38.5,
+    48.0
+   ],
+   [
+    38.0,
+    36.0
+   ],
+   [
+    31.5,
+    -5.0
+   ],
+   [
+    46.0,
+    -7.0
+   ],
+   [
+    39.5,
+    -48.5
+   ]
+  ],
+  "areaM2": 7055
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Neiman Marcus",
+  "addr:housenumber": "150",
+  "addr:street": "Stockton Street",
+  "building": "commercial",
+  "height": "28",
+  "building:levels": "5",
+  "wikidata": "Q5123857",
+  "website": "https://stores.neimanmarcus.com/stores/sanfrancisco/ca/sanfrancisco/1012"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5123857",
+  "label": "City of Paris Dry Goods Co.",
+  "description": "department store in San Francisco",
+  "style": [
+   "Beaux-Arts"
+  ],
+  "images": [
+   "City of paris after reconstruction.jpg"
+  ],
+  "commonsCategory": "City of Paris building",
+  "enwiki": "City of Paris Dry Goods Co."
+ },
+ "wikipedia": {
+  "title": "City of Paris Dry Goods Co.",
+  "infoboxImage": "City of paris after reconstruction.jpg",
+  "infobox": {
+   "architect": "Clinton Day",
+   "architecture_firm": "| developer =",
+   "architectural_style": "Beaux-Arts",
+   "floor_count": "| floor_area =",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "| opened_date = 1896",
+   "material": "| size ="
+  },
+  "lead": "The City of Paris Dry Goods Company (later City of Paris) was one of San Francisco's important department stores from 1850 to 1972, located diagonally opposite Union Square. In the mid-20th century, it opened a few branches in other cities of the Bay Area. The main San Francisco store was demolished in 1980 after a lengthy preservation fight to build a new Neiman Marcus, but the store's original rotunda and glass dome were preserved and incorporated into the new design."
+ },
+ "photos": [
+  {
+   "file": "City of paris after reconstruction.jpg",
+   "cache": "photos/b2125_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:City_of_paris_after_reconstruction.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 30.5,
+  "osm": 28.0
+ }
+}

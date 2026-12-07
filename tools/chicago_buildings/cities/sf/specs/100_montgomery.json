@@ -1,0 +1,54 @@
+{
+ "id": "100_montgomery",
+ "building": "b82",
+ "name": "100 Montgomery",
+ "address": "",
+ "replaces": [
+  "b82"
+ ],
+ "heightM": 108.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c9b98a",
+  "glass": "#4a5a5a",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.0,
+     -13.0
+    ],
+    [
+     -23.0,
+     20.5
+    ],
+    [
+     28.5,
+     13.0
+    ],
+    [
+     23.5,
+     -20.5
+    ]
+   ],
+   "min": 0,
+   "top": 108.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/132125166",
+  "Wikidata Q16149279",
+  "Wikipedia: 100 Montgomery Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:100_Montgomery_Street.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:100_Montgomery_St%2C_San_Francisco_%28entrance%29.jpg"
+ ],
+ "review": "Photo: gold-tan piers with dark glass."
+}

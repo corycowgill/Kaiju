@@ -1,0 +1,87 @@
+{
+ "building": "b1651",
+ "name": "Leidesdorff Place",
+ "osmRef": "way/260283286",
+ "layout": {
+  "xz": [
+   52.8,
+   10.5
+  ],
+  "heightM": 39.0,
+  "levels": 12,
+  "heightSource": "osm:height merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -35.0,
+    -32.0
+   ],
+   [
+    -33.5,
+    -32.0
+   ],
+   [
+    -29.5,
+    -2.5
+   ],
+   [
+    -30.5,
+    -2.0
+   ],
+   [
+    -29.5,
+    4.0
+   ],
+   [
+    -29.0,
+    4.0
+   ],
+   [
+    -22.5,
+    46.5
+   ],
+   [
+    36.0,
+    37.5
+   ],
+   [
+    27.5,
+    -18.5
+   ],
+   [
+    17.0,
+    -17.0
+   ],
+   [
+    16.5,
+    -18.0
+   ],
+   [
+    1.0,
+    -16.0
+   ],
+   [
+    -3.0,
+    -42.5
+   ],
+   [
+    -35.5,
+    -37.5
+   ]
+  ],
+  "areaM2": 4287
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Leidesdorff Place",
+  "addr:housenumber": "340;344",
+  "addr:street": "Pine Street",
+  "building": "yes",
+  "height": "31"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 39.0,
+  "osm": 31.0
+ }
+}

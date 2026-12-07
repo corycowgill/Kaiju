@@ -1,0 +1,58 @@
+{
+ "id": "block_b149",
+ "building": "b149",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b149"
+ ],
+ "heightM": 84.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     15.5,
+     12.0
+    ],
+    [
+     14.5,
+     4.5
+    ],
+    [
+     22.0,
+     3.0
+    ],
+    [
+     18.5,
+     -17.0
+    ],
+    [
+     -23.5,
+     -10.5
+    ],
+    [
+     -19.0,
+     17.0
+    ]
+   ],
+   "min": 0,
+   "top": 84.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148710883"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

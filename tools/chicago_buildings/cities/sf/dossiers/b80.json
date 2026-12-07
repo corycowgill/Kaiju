@@ -1,0 +1,48 @@
+{
+ "building": "b80",
+ "name": "Choulos, Choulos & Wyle",
+ "osmRef": "way/260283289",
+ "layout": {
+  "xz": [
+   55.1,
+   4.2
+  ],
+  "heightM": 109.0,
+  "levels": 32,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -11.0,
+    14.0
+   ],
+   [
+    14.0,
+    10.0
+   ],
+   [
+    10.5,
+    -14.0
+   ],
+   [
+    -14.5,
+    -10.0
+   ]
+  ],
+  "areaM2": 614
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Choulos, Choulos & Wyle",
+  "addr:housenumber": "425",
+  "addr:street": "California Street",
+  "building": "yes",
+  "height": "109",
+  "website": "https://www.ccwlawyers.com/"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 109.0,
+  "osm": 109.0
+ }
+}

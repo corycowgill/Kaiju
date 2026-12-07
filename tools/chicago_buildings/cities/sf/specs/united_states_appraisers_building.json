@@ -1,0 +1,71 @@
+{
+ "id": "united_states_appraisers_building",
+ "building": "b207",
+ "name": "United States Appraisers Building",
+ "address": "",
+ "replaces": [
+  "b207",
+  "b1286"
+ ],
+ "heightM": 64.8,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#c9c5bb",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.63,
+     -42.27
+    ],
+    [
+     -20.53,
+     -37.98
+    ],
+    [
+     -9.36,
+     34.81
+    ],
+    [
+     -8.24,
+     42.12
+    ],
+    [
+     20.49,
+     37.74
+    ],
+    [
+     17.68,
+     22.66
+    ],
+    [
+     10.02,
+     23.55
+    ],
+    [
+     2.28,
+     -28.19
+    ],
+    [
+     9.56,
+     -29.25
+    ]
+   ],
+   "min": 0.0,
+   "top": 64.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1411189721"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

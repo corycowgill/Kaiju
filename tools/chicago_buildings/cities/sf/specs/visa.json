@@ -1,0 +1,47 @@
+{
+ "id": "visa",
+ "building": "b217",
+ "name": "Visa",
+ "address": "300 Toni Stone Crossing",
+ "replaces": [
+  "b217"
+ ],
+ "heightM": 64.008,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     31.0,
+     26.5
+    ],
+    [
+     26.5,
+     -21.5
+    ],
+    [
+     -30.5,
+     -26.5
+    ],
+    [
+     -25.0,
+     31.5
+    ]
+   ],
+   "min": 0,
+   "top": 64.008
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1204801755"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

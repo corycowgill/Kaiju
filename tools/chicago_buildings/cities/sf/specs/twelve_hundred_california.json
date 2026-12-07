@@ -1,0 +1,49 @@
+{
+ "id": "twelve_hundred_california",
+ "building": "b140",
+ "name": "Twelve Hundred California",
+ "address": "",
+ "replaces": [
+  "b140",
+  "b1703"
+ ],
+ "heightM": 88.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.05,
+     20.52
+    ],
+    [
+     -17.95,
+     -15.5
+    ],
+    [
+     11.77,
+     -20.48
+    ],
+    [
+     17.87,
+     15.62
+    ]
+   ],
+   "min": 0.0,
+   "top": 88.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/259917768"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

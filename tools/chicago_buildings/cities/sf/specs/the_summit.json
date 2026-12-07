@@ -1,0 +1,91 @@
+{
+ "id": "the_summit",
+ "building": "b162",
+ "name": "The Summit",
+ "address": "999 Green Street",
+ "replaces": [
+  "b162"
+ ],
+ "heightM": 80.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a8a78",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.5,
+     -20.5
+    ],
+    [
+     3.0,
+     -23.0
+    ],
+    [
+     -10.0,
+     -21.0
+    ],
+    [
+     -9.5,
+     -18.5
+    ],
+    [
+     -16.0,
+     -17.0
+    ],
+    [
+     -15.5,
+     -13.5
+    ],
+    [
+     -18.0,
+     -13.0
+    ],
+    [
+     -12.5,
+     23.0
+    ],
+    [
+     3.0,
+     20.5
+    ],
+    [
+     2.5,
+     18.5
+    ],
+    [
+     6.5,
+     18.0
+    ],
+    [
+     7.0,
+     21.5
+    ],
+    [
+     19.0,
+     19.5
+    ],
+    [
+     13.0,
+     -22.0
+    ]
+   ],
+   "min": 0,
+   "top": 80.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262480462",
+  "Wikidata Q7767281",
+  "Wikipedia: The Summit (San Francisco)",
+  "Photo: https://commons.wikimedia.org/wiki/File:The_Summit_%28San_Francisco%29_2014.jpg"
+ ],
+ "review": "Photo: brown concrete residential tower."
+}

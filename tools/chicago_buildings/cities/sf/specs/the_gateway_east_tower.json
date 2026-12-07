@@ -1,0 +1,48 @@
+{
+ "id": "the_gateway_east_tower",
+ "building": "b205",
+ "name": "the Gateway East Tower",
+ "address": "440 Davis Court",
+ "replaces": [
+  "b205"
+ ],
+ "heightM": 67.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc6b4",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -43.0,
+     -5.0
+    ],
+    [
+     -39.5,
+     18.5
+    ],
+    [
+     43.0,
+     5.5
+    ],
+    [
+     39.5,
+     -18.0
+    ]
+   ],
+   "min": 0,
+   "top": 67.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32947577"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

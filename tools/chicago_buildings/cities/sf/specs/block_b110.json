@@ -1,0 +1,54 @@
+{
+ "id": "block_b110",
+ "building": "b110",
+ "name": "580 California Street",
+ "address": "580 California Street",
+ "replaces": [
+  "b110"
+ ],
+ "heightM": 98.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#dfe2e4",
+  "glass": "#5f7f9a",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.0,
+     22.5
+    ],
+    [
+     22.0,
+     16.5
+    ],
+    [
+     15.5,
+     -22.0
+    ],
+    [
+     -22.0,
+     -16.0
+    ]
+   ],
+   "min": 0,
+   "top": 98.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148741786",
+  "Wikidata Q2817725",
+  "Wikipedia: 580 California Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:580_California_Street.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:580_California.jpg"
+ ],
+ "review": "Photo: pale tower with blue glass."
+}

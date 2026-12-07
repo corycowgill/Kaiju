@@ -1,0 +1,54 @@
+{
+ "id": "embarcadero_center_west",
+ "building": "b60",
+ "name": "Embarcadero Center West",
+ "address": "",
+ "replaces": [
+  "b60"
+ ],
+ "heightM": 123.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#8f8f8a",
+  "glass": "#4a5258",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.0,
+     -14.5
+    ],
+    [
+     -17.0,
+     21.5
+    ],
+    [
+     23.5,
+     15.0
+    ],
+    [
+     17.5,
+     -21.5
+    ]
+   ],
+   "min": 0,
+   "top": 123.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32947500",
+  "Wikidata Q10954333",
+  "Wikipedia: 275 Battery Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:Embarcadero_West.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:275_Battery_Street%2C_San_Francisco.jpg"
+ ],
+ "review": "Photo: grey granite piers, dark glass."
+}

@@ -1,0 +1,50 @@
+{
+ "building": "b29",
+ "name": "",
+ "osmRef": "way/148710885",
+ "layout": {
+  "xz": [
+   94.2,
+   30.8
+  ],
+  "heightM": 150.5,
+  "levels": 44,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -6.5,
+    15.5
+   ],
+   [
+    -3.0,
+    12.5
+   ],
+   [
+    -4.0,
+    5.5
+   ],
+   [
+    8.0,
+    -6.5
+   ],
+   [
+    6.5,
+    -15.5
+   ],
+   [
+    -10.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 298
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 150.5
+ }
+}

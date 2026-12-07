@@ -1,0 +1,71 @@
+{
+ "id": "foundry_square_ii",
+ "building": "b2001",
+ "name": "Foundry Square II",
+ "address": "405 Howard Street",
+ "replaces": [
+  "b2001"
+ ],
+ "heightM": 55.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     59.0,
+     0.0
+    ],
+    [
+     0.5,
+     -59.0
+    ],
+    [
+     -42.5,
+     -16.5
+    ],
+    [
+     -26.0,
+     0.0
+    ],
+    [
+     -42.5,
+     16.5
+    ],
+    [
+     -17.0,
+     42.5
+    ],
+    [
+     -1.5,
+     27.0
+    ],
+    [
+     4.5,
+     33.0
+    ],
+    [
+     -10.5,
+     48.5
+    ],
+    [
+     0.0,
+     58.5
+    ]
+   ],
+   "min": 0,
+   "top": 55.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/136104349"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

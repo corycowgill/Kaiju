@@ -1,0 +1,72 @@
+{
+ "id": "fifteen_fifty",
+ "building": "b66",
+ "name": "Fifteen Fifty",
+ "address": "",
+ "replaces": [
+  "b66",
+  "b3196"
+ ],
+ "heightM": 121.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.23,
+     28.2
+    ],
+    [
+     -9.88,
+     26.18
+    ],
+    [
+     -18.42,
+     -8.62
+    ],
+    [
+     0.29,
+     -24.1
+    ],
+    [
+     3.41,
+     -20.31
+    ],
+    [
+     12.6,
+     -21.74
+    ],
+    [
+     15.31,
+     -19.16
+    ],
+    [
+     26.76,
+     -8.33
+    ],
+    [
+     28.18,
+     -4.36
+    ],
+    [
+     27.44,
+     -0.04
+    ]
+   ],
+   "min": 0.0,
+   "top": 121.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/945365790"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

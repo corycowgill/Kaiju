@@ -1,0 +1,68 @@
+{
+ "id": "nema_north_tower",
+ "building": "b85",
+ "name": "NEMA North Tower",
+ "address": "",
+ "replaces": [
+  "b85",
+  "b3038"
+ ],
+ "heightM": 106.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f4f5f",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.88,
+     -0.02
+    ],
+    [
+     -13.88,
+     12.04
+    ],
+    [
+     0.14,
+     18.89
+    ],
+    [
+     12.96,
+     13.19
+    ],
+    [
+     19.39,
+     0.4
+    ],
+    [
+     12.11,
+     -12.75
+    ],
+    [
+     6.4,
+     -16.88
+    ],
+    [
+     1.66,
+     -18.76
+    ],
+    [
+     -9.75,
+     -18.76
+    ]
+   ],
+   "min": 0.0,
+   "top": 106.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/679283973"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

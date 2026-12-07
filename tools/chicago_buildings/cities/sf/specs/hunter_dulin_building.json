@@ -1,0 +1,67 @@
+{
+ "id": "hunter_dulin_building",
+ "building": "b121",
+ "name": "Hunter-Dulin Building",
+ "address": "",
+ "replaces": [
+  "b121"
+ ],
+ "heightM": 94.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9c9a0",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.37,
+     -12.61
+    ],
+    [
+     21.61,
+     -20.47
+    ],
+    [
+     26.93,
+     12.43
+    ],
+    [
+     13.83,
+     14.54
+    ],
+    [
+     11.49,
+     0.21
+    ],
+    [
+     -5.11,
+     2.91
+    ],
+    [
+     -2.77,
+     17.19
+    ],
+    [
+     -22.05,
+     20.29
+    ]
+   ],
+   "min": 0.0,
+   "top": 94.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/942664247",
+  "Wikidata Q5944176",
+  "Wikipedia: Hunter–Dulin Building",
+  "Photo: https://commons.wikimedia.org/wiki/File:Hunter-Dulin_Building.jpg"
+ ],
+ "review": "Photo: cream terracotta tower; the mansard roof is not modelled."
+}

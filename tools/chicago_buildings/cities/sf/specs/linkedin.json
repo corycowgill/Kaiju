@@ -1,0 +1,59 @@
+{
+ "id": "linkedin",
+ "building": "b84",
+ "name": "LinkedIn",
+ "address": "222 2nd Street",
+ "replaces": [
+  "b84"
+ ],
+ "heightM": 106.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3c4a52",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -34.5,
+     -1.0
+    ],
+    [
+     -15.5,
+     18.0
+    ],
+    [
+     -11.0,
+     14.0
+    ],
+    [
+     5.0,
+     30.0
+    ],
+    [
+     34.0,
+     1.0
+    ],
+    [
+     -1.0,
+     -34.0
+    ]
+   ],
+   "min": 0,
+   "top": 106.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/80296717",
+  "Wikidata Q16154785",
+  "Wikipedia: 222 Second Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:222_Second_Street.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:222secondStreet.jpg"
+ ],
+ "review": "Photo: dark faceted glass tower."
+}

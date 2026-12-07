@@ -1,0 +1,64 @@
+{
+ "building": "b2653",
+ "name": "UC Law San Francisco",
+ "osmRef": "way/165846552",
+ "layout": {
+  "xz": [
+   -184.6,
+   260.7
+  ],
+  "heightM": 40.0,
+  "levels": 12,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    29.0,
+    -4.5
+   ],
+   [
+    27.5,
+    -14.5
+   ],
+   [
+    9.5,
+    -12.0
+   ],
+   [
+    4.0,
+    -43.5
+   ],
+   [
+    -36.0,
+    -37.5
+   ],
+   [
+    -22.5,
+    46.5
+   ],
+   [
+    26.5,
+    39.0
+   ],
+   [
+    20.0,
+    -3.0
+   ]
+  ],
+  "areaM2": 4030
+ },
+ "podiums": [],
+ "osm": {
+  "name": "UC Law San Francisco",
+  "addr:housenumber": "198",
+  "addr:street": "McAllister Street",
+  "building": "university",
+  "height": "45",
+  "building:levels": "14"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 40.0,
+  "osm": 45.0
+ }
+}

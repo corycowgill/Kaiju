@@ -1,0 +1,132 @@
+{
+ "id": "block_b41",
+ "building": "b41",
+ "name": "505 Montgomery Street",
+ "address": "505 Montgomery Street",
+ "replaces": [
+  "b41"
+ ],
+ "heightM": 134.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d9d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -0.94,
+     -1.03
+    ],
+    [
+     -1.08,
+     -0.68
+    ],
+    [
+     -1.09,
+     -0.32
+    ],
+    [
+     -1.0,
+     0.04
+    ],
+    [
+     -0.79,
+     0.35
+    ],
+    [
+     -0.5,
+     0.58
+    ],
+    [
+     -0.13,
+     0.73
+    ],
+    [
+     0.28,
+     0.73
+    ],
+    [
+     0.66,
+     0.59
+    ],
+    [
+     0.98,
+     0.34
+    ],
+    [
+     1.19,
+     -0.01
+    ],
+    [
+     1.27,
+     -0.4
+    ],
+    [
+     1.21,
+     -0.79
+    ],
+    [
+     1.03,
+     -1.15
+    ],
+    [
+     0.74,
+     -1.43
+    ],
+    [
+     0.37,
+     -1.58
+    ],
+    [
+     -0.04,
+     -1.62
+    ],
+    [
+     -0.4,
+     -1.52
+    ],
+    [
+     -0.71,
+     -1.32
+    ]
+   ],
+   "min": 0.0,
+   "top": 134.0
+  },
+  {
+   "poly": [
+    [
+     16.35,
+     -21.23
+    ],
+    [
+     -22.23,
+     -15.1
+    ],
+    [
+     -16.46,
+     20.95
+    ],
+    [
+     22.11,
+     14.83
+    ]
+   ],
+   "min": 0.0,
+   "top": 100.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260925344",
+  "Wikipedia: 505 Montgomery Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:505_Montgomery_Street.jpg"
+ ],
+ "review": "Photo: white stone tower with a regular window grid and a setback crown."
+}

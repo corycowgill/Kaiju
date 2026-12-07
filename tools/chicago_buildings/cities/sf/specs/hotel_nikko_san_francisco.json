@@ -1,0 +1,92 @@
+{
+ "id": "hotel_nikko_san_francisco",
+ "building": "b137",
+ "name": "Hotel Nikko San Francisco",
+ "address": "222 Mason Street",
+ "replaces": [
+  "b137"
+ ],
+ "heightM": 90.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e4de",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.5,
+     0.68
+    ],
+    [
+     -28.77,
+     -36.94
+    ],
+    [
+     15.46,
+     -44.28
+    ],
+    [
+     20.16,
+     -16.16
+    ],
+    [
+     16.86,
+     -15.61
+    ],
+    [
+     18.46,
+     -6.11
+    ],
+    [
+     15.9,
+     -5.69
+    ],
+    [
+     0.74,
+     -3.26
+    ]
+   ],
+   "min": 0.0,
+   "top": 90.0
+  },
+  {
+   "poly": [
+    [
+     8.14,
+     40.45
+    ],
+    [
+     -15.22,
+     44.41
+    ],
+    [
+     -22.5,
+     0.68
+    ],
+    [
+     0.74,
+     -3.26
+    ],
+    [
+     6.3,
+     28.99
+    ]
+   ],
+   "min": 0.0,
+   "top": 75.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/50832129",
+  "Wikidata Q24886057",
+  "Wikipedia: Hotel Nikko San Francisco"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

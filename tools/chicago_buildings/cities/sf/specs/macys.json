@@ -1,0 +1,56 @@
+{
+ "id": "macys",
+ "building": "b2142",
+ "name": "Macy's",
+ "address": "251-281 Geary Street",
+ "replaces": [
+  "b2142"
+ ],
+ "heightM": 45.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6d0c2",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     43.5,
+     -49.5
+    ],
+    [
+     -57.0,
+     -33.0
+    ],
+    [
+     -50.5,
+     8.5
+    ],
+    [
+     -48.5,
+     8.0
+    ],
+    [
+     -41.5,
+     49.0
+    ],
+    [
+     57.0,
+     33.0
+    ]
+   ],
+   "min": 0,
+   "top": 45.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32863633"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

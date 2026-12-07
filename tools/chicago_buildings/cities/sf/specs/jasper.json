@@ -1,0 +1,50 @@
+{
+ "id": "jasper",
+ "building": "b47",
+ "name": "Jasper",
+ "address": "45 Lansing Street",
+ "replaces": [
+  "b47"
+ ],
+ "heightM": 131.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a5560",
+  "wall": "#c9cccf",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.0,
+     -5.0
+    ],
+    [
+     5.0,
+     26.0
+    ],
+    [
+     26.5,
+     5.0
+    ],
+    [
+     -5.0,
+     -26.5
+    ]
+   ],
+   "min": 0,
+   "top": 131.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/227689990",
+  "Wikidata Q14681519",
+  "Wikipedia: Jasper (San Francisco)",
+  "Photo: https://commons.wikimedia.org/wiki/File:45_Lansing_Street%2C_San_Francisco.jpg"
+ ],
+ "review": "Photo: grey and dark glass residential tower."
+}

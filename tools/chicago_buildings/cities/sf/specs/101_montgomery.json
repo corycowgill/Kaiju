@@ -1,0 +1,51 @@
+{
+ "id": "101_montgomery",
+ "building": "b61",
+ "name": "101 Montgomery",
+ "address": "101;145 Montgomery Street",
+ "replaces": [
+  "b61"
+ ],
+ "heightM": 123.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0d8c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.5,
+     -30.5
+    ],
+    [
+     -3.5,
+     33.0
+    ],
+    [
+     13.5,
+     30.5
+    ],
+    [
+     3.5,
+     -33.0
+    ]
+   ],
+   "min": 0,
+   "top": 123.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/132125159",
+  "Wikidata Q4546310",
+  "Wikipedia: 101 Montgomery",
+  "Photo: https://commons.wikimedia.org/wiki/File:101_Montgomery_Street.jpg"
+ ],
+ "review": "Photo: cream precast tower with deep square windows."
+}

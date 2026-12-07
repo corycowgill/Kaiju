@@ -1,0 +1,91 @@
+{
+ "id": "340_fremont_street",
+ "building": "b44",
+ "name": "340 Fremont Street",
+ "address": "",
+ "replaces": [
+  "b44",
+  "b2138",
+  "b2156"
+ ],
+ "heightM": 134.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.13,
+     21.88
+    ],
+    [
+     21.72,
+     2.92
+    ],
+    [
+     -2.66,
+     -21.53
+    ],
+    [
+     -15.03,
+     -8.75
+    ],
+    [
+     -12.07,
+     -4.63
+    ],
+    [
+     -8.81,
+     1.13
+    ],
+    [
+     -7.18,
+     7.78
+    ],
+    [
+     -6.29,
+     12.66
+    ],
+    [
+     -1.1,
+     17.64
+    ]
+   ],
+   "min": 0.0,
+   "top": 134.0
+  },
+  {
+   "poly": [
+    [
+     21.72,
+     2.92
+    ],
+    [
+     26.89,
+     8.11
+    ],
+    [
+     8.02,
+     26.79
+    ],
+    [
+     3.13,
+     21.88
+    ]
+   ],
+   "min": 0.0,
+   "top": 25.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/945361243"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

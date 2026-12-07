@@ -1,0 +1,83 @@
+{
+ "id": "crown_zellerbach_building",
+ "building": "b105",
+ "name": "Crown-Zellerbach Building",
+ "address": "1 Bush Street",
+ "replaces": [
+  "b105"
+ ],
+ "heightM": 99.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7f76",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -34.5,
+     -14.0
+    ],
+    [
+     -31.0,
+     7.5
+    ],
+    [
+     -12.0,
+     4.5
+    ],
+    [
+     -11.0,
+     12.0
+    ],
+    [
+     -14.0,
+     12.5
+    ],
+    [
+     -12.5,
+     21.5
+    ],
+    [
+     11.0,
+     17.5
+    ],
+    [
+     9.5,
+     8.0
+    ],
+    [
+     6.5,
+     8.5
+    ],
+    [
+     5.5,
+     1.5
+    ],
+    [
+     32.0,
+     -2.5
+    ],
+    [
+     28.0,
+     -24.5
+    ]
+   ],
+   "min": 0,
+   "top": 99.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/93817367",
+  "Wikidata Q12064827",
+  "Wikipedia: One Bush Plaza",
+  "Photo: https://commons.wikimedia.org/wiki/File:One_Bush_Plaza.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:One_Bush_Plaza_from_Sansome_St.JPG"
+ ],
+ "review": "Photo: green glass curtain wall slab."
+}

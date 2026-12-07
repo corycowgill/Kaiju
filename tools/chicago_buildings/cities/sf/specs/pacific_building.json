@@ -1,0 +1,104 @@
+{
+ "id": "pacific_building",
+ "building": "b2294",
+ "name": "Pacific Building",
+ "address": "",
+ "replaces": [
+  "b2294"
+ ],
+ "heightM": 54.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#7a9478",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -36.4,
+     5.25
+    ],
+    [
+     -4.91,
+     36.61
+    ],
+    [
+     5.72,
+     25.91
+    ],
+    [
+     25.95,
+     5.55
+    ],
+    [
+     33.3,
+     -1.84
+    ],
+    [
+     36.81,
+     -5.14
+    ],
+    [
+     4.77,
+     -36.48
+    ]
+   ],
+   "min": 0.0,
+   "top": 54.0
+  },
+  {
+   "poly": [
+    [
+     6.69,
+     -13.73
+    ],
+    [
+     -20.2,
+     13.15
+    ],
+    [
+     -11.81,
+     21.94
+    ],
+    [
+     15.13,
+     -5.13
+    ]
+   ],
+   "min": 0.0,
+   "top": 32.0
+  },
+  {
+   "poly": [
+    [
+     -23.71,
+     17.66
+    ],
+    [
+     -27.13,
+     21.15
+    ],
+    [
+     -7.88,
+     40.1
+    ],
+    [
+     -4.91,
+     36.61
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256029754"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

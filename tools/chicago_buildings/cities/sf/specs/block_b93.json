@@ -1,0 +1,48 @@
+{
+ "id": "block_b93",
+ "building": "b93",
+ "name": "655 Montgomery Street",
+ "address": "655 Montgomery Street",
+ "replaces": [
+  "b93"
+ ],
+ "heightM": 103.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9c2b4",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.5,
+     21.0
+    ],
+    [
+     22.0,
+     15.0
+    ],
+    [
+     16.5,
+     -21.0
+    ],
+    [
+     -22.0,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 103.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256072715"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,50 @@
+{
+ "building": "b2673",
+ "name": "San Francisco Public Utilities Commission Headquarters",
+ "osmRef": "way/173725078",
+ "layout": {
+  "xz": [
+   -258.6,
+   267.8
+  ],
+  "heightM": 57.0,
+  "levels": 17,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -30.5,
+    -13.5
+   ],
+   [
+    -24.5,
+    22.5
+   ],
+   [
+    30.5,
+    13.5
+   ],
+   [
+    24.5,
+    -22.5
+   ]
+  ],
+  "areaM2": 2034
+ },
+ "podiums": [],
+ "osm": {
+  "name": "San Francisco Public Utilities Commission Headquarters",
+  "addr:housenumber": "525",
+  "addr:street": "Golden Gate Avenue",
+  "building": "government",
+  "height": "57",
+  "building:levels": "12",
+  "start_date": "2012-06",
+  "architect": "KMD Architects"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 57.0,
+  "osm": 57.0
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "bei_hotel_san_francisco",
+ "building": "b2923",
+ "name": "BEI Hotel San Francisco",
+ "address": "50 8th Street",
+ "replaces": [
+  "b2923"
+ ],
+ "heightM": 58.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -39.5,
+     18.5
+    ],
+    [
+     -17.5,
+     40.0
+    ],
+    [
+     39.5,
+     -19.0
+    ],
+    [
+     18.0,
+     -40.0
+    ]
+   ],
+   "min": 0,
+   "top": 58.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35176131"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

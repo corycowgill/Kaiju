@@ -1,0 +1,51 @@
+{
+ "id": "350_mission_street",
+ "building": "b50",
+ "name": "350 Mission Street",
+ "address": "340;350 Mission Street",
+ "replaces": [
+  "b50"
+ ],
+ "heightM": 129.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a7fb0",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.0,
+     27.0
+    ],
+    [
+     27.5,
+     1.0
+    ],
+    [
+     -0.5,
+     -27.0
+    ],
+    [
+     -27.0,
+     -0.5
+    ]
+   ],
+   "min": 0,
+   "top": 129.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/226514310",
+  "Wikidata Q4635473",
+  "Wikipedia: 350 Mission Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:Salesforce_East_2021.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:350_Mission_Street%2C_San_Francisco.jpg"
+ ],
+ "review": "Photo: blue glass tower with a patterned lower facade."
+}

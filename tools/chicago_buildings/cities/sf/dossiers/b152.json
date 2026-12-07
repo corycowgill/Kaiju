@@ -1,0 +1,92 @@
+{
+ "building": "b152",
+ "name": "Pacific Gas and Electric Company General Office Building",
+ "osmRef": "way/1279504252",
+ "layout": {
+  "xz": [
+   133.6,
+   12.4
+  ],
+  "heightM": 83.0,
+  "levels": 24,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    4.5,
+    14.0
+   ],
+   [
+    -1.5,
+    8.5
+   ],
+   [
+    18.5,
+    -11.0
+   ],
+   [
+    5.5,
+    -24.0
+   ],
+   [
+    -24.5,
+    5.5
+   ],
+   [
+    -6.0,
+    24.5
+   ]
+  ],
+  "areaM2": 892
+ },
+ "podiums": [],
+ "osm": {
+  "height": "83",
+  "building:levels": "17"
+ },
+ "parts": [
+  {
+   "osm": "way/1279504252",
+   "poly": [
+    [
+     -5.97,
+     24.51
+    ],
+    [
+     4.33,
+     14.22
+    ],
+    [
+     -1.32,
+     8.61
+    ],
+    [
+     18.42,
+     -11.14
+    ],
+    [
+     16.3,
+     -13.3
+    ],
+    [
+     5.63,
+     -24.14
+    ],
+    [
+     -24.71,
+     5.47
+    ]
+   ],
+   "top": 83.0,
+   "min": 0.0,
+   "areaM2": 900
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 83.0,
+ "photos": [],
+ "heights": {
+  "layout": 83.0,
+  "osm": 83.0,
+  "parts": 83.0
+ }
+}

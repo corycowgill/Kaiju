@@ -1,0 +1,47 @@
+{
+ "id": "one_steuart_lane",
+ "building": "b204",
+ "name": "One Steuart Lane",
+ "address": "1 Steuart Street",
+ "replaces": [
+  "b204"
+ ],
+ "heightM": 67.056,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -31.0,
+     2.0
+    ],
+    [
+     -2.0,
+     31.0
+    ],
+    [
+     31.0,
+     -2.5
+    ],
+    [
+     2.0,
+     -31.0
+    ]
+   ],
+   "min": 0,
+   "top": 67.056
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/667097308"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,65 @@
+{
+ "id": "four_fifty_sutter_building",
+ "building": "b87",
+ "name": "Four Fifty Sutter Building",
+ "address": "",
+ "replaces": [
+  "b87",
+  "b1890"
+ ],
+ "heightM": 105.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdb893",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -8.16,
+     6.29
+    ],
+    [
+     -17.3,
+     7.75
+    ],
+    [
+     -14.47,
+     25.44
+    ],
+    [
+     21.57,
+     19.96
+    ],
+    [
+     18.7,
+     1.64
+    ],
+    [
+     8.45,
+     3.24
+    ],
+    [
+     4.29,
+     -23.3
+    ],
+    [
+     -12.51,
+     -20.84
+    ]
+   ],
+   "min": 0.0,
+   "top": 105.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32946778"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

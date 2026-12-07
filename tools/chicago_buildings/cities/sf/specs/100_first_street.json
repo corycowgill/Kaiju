@@ -1,0 +1,79 @@
+{
+ "id": "100_first_street",
+ "building": "b40",
+ "name": "100 First Street",
+ "address": "",
+ "replaces": [
+  "b40",
+  "b1942"
+ ],
+ "heightM": 136.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#c9c5b8",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.05,
+     -19.67
+    ],
+    [
+     -1.68,
+     -16.76
+    ],
+    [
+     1.75,
+     -19.62
+    ],
+    [
+     20.14,
+     -0.88
+    ],
+    [
+     17.19,
+     2.59
+    ],
+    [
+     19.88,
+     4.83
+    ],
+    [
+     4.43,
+     20.42
+    ],
+    [
+     -2.16,
+     14.08
+    ],
+    [
+     -4.97,
+     16.96
+    ],
+    [
+     -16.91,
+     4.88
+    ],
+    [
+     -23.5,
+     -1.79
+    ]
+   ],
+   "min": 0.0,
+   "top": 136.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1410929341"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

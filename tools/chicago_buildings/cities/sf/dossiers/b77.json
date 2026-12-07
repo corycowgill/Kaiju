@@ -1,0 +1,81 @@
+{
+ "building": "b77",
+ "name": "UC Law San Francisco McAllister Tower",
+ "osmRef": "way/1258861094",
+ "layout": {
+  "xz": [
+   -167.0,
+   264.2
+  ],
+  "heightM": 114.0,
+  "levels": 34,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -13.0,
+    -9.5
+   ],
+   [
+    -9.0,
+    13.0
+   ],
+   [
+    13.0,
+    9.5
+   ],
+   [
+    9.5,
+    -13.5
+   ]
+  ],
+  "areaM2": 520
+ },
+ "podiums": [
+  "b2657"
+ ],
+ "osm": {
+  "height": "114"
+ },
+ "parts": [
+  {
+   "osm": "way/1258861094",
+   "poly": [
+    [
+     -12.89,
+     -9.63
+    ],
+    [
+     -11.83,
+     -3.21
+    ],
+    [
+     -9.1,
+     12.93
+    ],
+    [
+     13.04,
+     9.44
+    ],
+    [
+     9.43,
+     -13.26
+    ],
+    [
+     -6.64,
+     -10.66
+    ]
+   ],
+   "top": 114.0,
+   "min": 0.0,
+   "areaM2": 517
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 114.0,
+ "photos": [],
+ "heights": {
+  "layout": 114.0,
+  "osm": 114.0,
+  "parts": 114.0
+ }
+}

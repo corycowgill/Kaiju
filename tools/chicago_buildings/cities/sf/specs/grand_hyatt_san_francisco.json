@@ -1,0 +1,51 @@
+{
+ "id": "grand_hyatt_san_francisco",
+ "building": "b122",
+ "name": "Grand Hyatt San Francisco",
+ "address": "345 Stockton Street",
+ "replaces": [
+  "b122"
+ ],
+ "heightM": 94.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e4e2dc",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.5,
+     22.5
+    ],
+    [
+     17.5,
+     18.0
+    ],
+    [
+     11.0,
+     -22.5
+    ],
+    [
+     -17.0,
+     -18.0
+    ]
+   ],
+   "min": 0,
+   "top": 94.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32863494",
+  "Wikidata Q5594662",
+  "Wikipedia: Grand Hyatt San Francisco",
+  "Photo: https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco_2021.jpg"
+ ],
+ "review": "Photo: white concrete hotel tower."
+}

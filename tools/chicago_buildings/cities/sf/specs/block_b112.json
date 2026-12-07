@@ -1,0 +1,120 @@
+{
+ "id": "block_b112",
+ "building": "b112",
+ "name": "301;305;315 Howard Street",
+ "address": "301;305;315 Howard Street",
+ "replaces": [
+  "b112"
+ ],
+ "heightM": 97.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#b0a898",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.6,
+     -2.71
+    ],
+    [
+     -6.45,
+     17.23
+    ],
+    [
+     5.71,
+     16.93
+    ],
+    [
+     24.09,
+     -1.38
+    ],
+    [
+     26.22,
+     -3.71
+    ],
+    [
+     3.91,
+     -25.69
+    ],
+    [
+     -4.53,
+     -24.86
+    ]
+   ],
+   "min": 0.0,
+   "top": 97.0
+  },
+  {
+   "poly": [
+    [
+     -26.6,
+     -2.71
+    ],
+    [
+     -29.63,
+     0.33
+    ],
+    [
+     -7.78,
+     22.14
+    ],
+    [
+     -5.06,
+     19.44
+    ],
+    [
+     -3.11,
+     21.39
+    ],
+    [
+     -0.62,
+     18.93
+    ],
+    [
+     2.44,
+     21.99
+    ],
+    [
+     6.5,
+     17.98
+    ],
+    [
+     8.53,
+     20.02
+    ],
+    [
+     27.1,
+     1.6
+    ],
+    [
+     24.09,
+     -1.38
+    ],
+    [
+     5.71,
+     16.93
+    ],
+    [
+     -6.45,
+     17.23
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1309156966"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,74 @@
+{
+ "id": "block_b90",
+ "building": "b90",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b90"
+ ],
+ "heightM": 104.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc8b9",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     10.28,
+     -20.64
+    ],
+    [
+     -23.15,
+     -15.43
+    ],
+    [
+     -17.22,
+     21.83
+    ],
+    [
+     9.41,
+     17.74
+    ],
+    [
+     16.14,
+     16.6
+    ]
+   ],
+   "min": 0.0,
+   "top": 104.0
+  },
+  {
+   "poly": [
+    [
+     18.37,
+     -16.9
+    ],
+    [
+     11.04,
+     -15.75
+    ],
+    [
+     16.14,
+     16.6
+    ],
+    [
+     23.45,
+     15.46
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/132125163"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

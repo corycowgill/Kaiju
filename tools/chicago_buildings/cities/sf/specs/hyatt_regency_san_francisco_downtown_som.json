@@ -1,0 +1,58 @@
+{
+ "id": "hyatt_regency_san_francisco_downtown_som",
+ "building": "b53",
+ "name": "Hyatt Regency San Francisco Downtown SOMA",
+ "address": "",
+ "replaces": [
+  "b53",
+  "b2166",
+  "b2196"
+ ],
+ "heightM": 129.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d4c8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.84,
+     0.22
+    ],
+    [
+     -20.82,
+     -9.82
+    ],
+    [
+     21.43,
+     -9.03
+    ],
+    [
+     30.85,
+     0.28
+    ],
+    [
+     21.88,
+     9.39
+    ],
+    [
+     -21.57,
+     9.16
+    ]
+   ],
+   "min": 0.0,
+   "top": 129.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/436648856"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

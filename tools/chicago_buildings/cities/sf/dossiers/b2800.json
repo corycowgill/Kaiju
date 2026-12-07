@@ -1,0 +1,93 @@
+{
+ "building": "b2800",
+ "name": "Orpheum Building",
+ "osmRef": "way/35115840",
+ "layout": {
+  "xz": [
+   -179.4,
+   302.0
+  ],
+  "heightM": 43.0,
+  "levels": 13,
+  "heightSource": "heuristic:neighbour-median+osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    30.0,
+    -31.5
+   ],
+   [
+    -16.0,
+    -24.0
+   ],
+   [
+    -17.0,
+    -21.0
+   ],
+   [
+    -20.0,
+    -16.5
+   ],
+   [
+    -26.0,
+    -15.0
+   ],
+   [
+    -17.0,
+    46.0
+   ],
+   [
+    -4.0,
+    44.0
+   ],
+   [
+    50.0,
+    -8.5
+   ],
+   [
+    49.5,
+    -11.5
+   ]
+  ],
+  "areaM2": 3557
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Orpheum Building",
+  "building": "commercial",
+  "height": "46 m",
+  "building:levels": "4",
+  "wikidata": "Q121306407",
+  "heritage": "6"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q121306407",
+  "label": "Orpheum Building",
+  "description": "historic building in San Francisco, California, United States",
+  "floors": [
+   4
+  ],
+  "year": "1925",
+  "architect": [
+   "B. Marcus Priteca"
+  ],
+  "style": [
+   "Neo-Plateresque architecture"
+  ],
+  "images": [
+   "2017 Orpheum Theatre.jpg"
+  ],
+  "commonsCategory": "Orpheum Theatre Building (San Francisco)"
+ },
+ "photos": [
+  {
+   "file": "2017 Orpheum Theatre.jpg",
+   "cache": "photos/b2800_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2017_Orpheum_Theatre.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 43.0,
+  "osm": 46.0
+ }
+}

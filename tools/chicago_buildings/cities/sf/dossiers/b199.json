@@ -1,0 +1,47 @@
+{
+ "building": "b199",
+ "name": "",
+ "osmRef": "way/256067709",
+ "layout": {
+  "xz": [
+   96.3,
+   -0.5
+  ],
+  "heightM": 69.0,
+  "levels": 20,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    11.5,
+    -23.0
+   ],
+   [
+    -18.5,
+    -18.5
+   ],
+   [
+    -11.5,
+    23.0
+   ],
+   [
+    18.5,
+    18.0
+   ]
+  ],
+  "areaM2": 1271
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "201",
+  "addr:street": "California Street",
+  "building": "office",
+  "height": "69",
+  "building:levels": "16"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 69.0,
+  "osm": 69.0
+ }
+}

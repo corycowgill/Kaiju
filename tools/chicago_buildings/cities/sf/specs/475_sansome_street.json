@@ -1,0 +1,66 @@
+{
+ "id": "475_sansome_street",
+ "building": "b157",
+ "name": "475 Sansome Street",
+ "address": "475 Sansome Street",
+ "replaces": [
+  "b157"
+ ],
+ "heightM": 82.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -32.5,
+     -9.5
+    ],
+    [
+     -28.0,
+     21.0
+    ],
+    [
+     33.0,
+     12.0
+    ],
+    [
+     28.5,
+     -18.5
+    ],
+    [
+     23.5,
+     -18.0
+    ],
+    [
+     23.0,
+     -20.5
+    ],
+    [
+     -29.5,
+     -12.5
+    ],
+    [
+     -29.5,
+     -10.0
+    ]
+   ],
+   "min": 0,
+   "top": 82.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32859284"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

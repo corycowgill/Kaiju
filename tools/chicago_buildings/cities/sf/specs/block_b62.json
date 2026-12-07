@@ -1,0 +1,52 @@
+{
+ "id": "block_b62",
+ "building": "b62",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b62",
+  "b1661"
+ ],
+ "heightM": 122.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.15,
+     -12.84
+    ],
+    [
+     -15.82,
+     19.4
+    ],
+    [
+     -10.57,
+     18.54
+    ],
+    [
+     21.45,
+     13.29
+    ],
+    [
+     16.12,
+     -18.95
+    ]
+   ],
+   "min": 0.0,
+   "top": 122.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1244281564"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

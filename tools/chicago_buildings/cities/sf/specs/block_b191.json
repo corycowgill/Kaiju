@@ -1,0 +1,92 @@
+{
+ "id": "block_b191",
+ "building": "b191",
+ "name": "611 Folsom Street",
+ "address": "611 Folsom Street",
+ "replaces": [
+  "b191"
+ ],
+ "heightM": 71.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#b0aca0",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.43,
+     -13.91
+    ],
+    [
+     -0.51,
+     -20.73
+    ],
+    [
+     5.57,
+     -14.62
+    ],
+    [
+     -1.34,
+     -7.79
+    ]
+   ],
+   "min": 0.0,
+   "top": 52.2732
+  },
+  {
+   "poly": [
+    [
+     17.09,
+     10.26
+    ],
+    [
+     21.89,
+     5.6
+    ],
+    [
+     26.6,
+     10.41
+    ],
+    [
+     21.8,
+     15.06
+    ]
+   ],
+   "min": 0.0,
+   "top": 52.2732
+  },
+  {
+   "poly": [
+    [
+     -6.15,
+     -34.53
+    ],
+    [
+     34.3,
+     6.1
+    ],
+    [
+     5.9,
+     34.17
+    ],
+    [
+     -34.66,
+     -6.55
+    ]
+   ],
+   "min": 0.0,
+   "top": 48.1584
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/93817366"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

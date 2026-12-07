@@ -1,0 +1,106 @@
+{
+ "id": "w_san_francisco",
+ "building": "b114",
+ "name": "W San Francisco",
+ "address": "",
+ "replaces": [
+  "b114",
+  "b2271",
+  "b2285"
+ ],
+ "heightM": 96.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#a8a49a",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -2.45,
+     3.62
+    ],
+    [
+     -9.21,
+     10.46
+    ],
+    [
+     3.43,
+     24.23
+    ],
+    [
+     16.95,
+     10.4
+    ],
+    [
+     14.42,
+     7.64
+    ],
+    [
+     21.27,
+     0.35
+    ],
+    [
+     -3.36,
+     -24.64
+    ],
+    [
+     -16.6,
+     -11.48
+    ]
+   ],
+   "min": 0.0,
+   "top": 96.0
+  },
+  {
+   "poly": [
+    [
+     -3.36,
+     -24.64
+    ],
+    [
+     1.57,
+     -29.52
+    ],
+    [
+     28.21,
+     -2.65
+    ],
+    [
+     28.41,
+     -2.45
+    ],
+    [
+     27.12,
+     -0.99
+    ],
+    [
+     16.95,
+     10.4
+    ],
+    [
+     14.42,
+     7.64
+    ],
+    [
+     21.27,
+     0.35
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/436648189"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

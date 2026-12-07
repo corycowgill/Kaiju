@@ -1,0 +1,55 @@
+{
+ "id": "one_hawthorne_street",
+ "building": "b128",
+ "name": "One Hawthorne Street",
+ "address": "",
+ "replaces": [
+  "b128"
+ ],
+ "heightM": 93.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.5,
+     -7.0
+    ],
+    [
+     7.0,
+     28.5
+    ],
+    [
+     28.5,
+     7.0
+    ],
+    [
+     19.0,
+     -2.5
+    ],
+    [
+     12.5,
+     4.0
+    ],
+    [
+     -13.0,
+     -22.0
+    ]
+   ],
+   "min": 0,
+   "top": 93.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260318176"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

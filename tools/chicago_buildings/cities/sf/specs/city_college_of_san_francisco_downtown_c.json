@@ -1,0 +1,51 @@
+{
+ "id": "city_college_of_san_francisco_downtown_c",
+ "building": "b2355",
+ "name": "City College of San Francisco Downtown Campus",
+ "address": "",
+ "replaces": [
+  "b2355"
+ ],
+ "heightM": 54.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.0,
+     -37.0
+    ],
+    [
+     -37.0,
+     2.5
+    ],
+    [
+     -3.0,
+     37.5
+    ],
+    [
+     34.5,
+     0.0
+    ],
+    [
+     34.0,
+     -6.0
+    ]
+   ],
+   "min": 0,
+   "top": 54.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256029750"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

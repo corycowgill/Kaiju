@@ -1,0 +1,123 @@
+{
+ "id": "500_folsom",
+ "building": "b42",
+ "name": "500 Folsom",
+ "address": "",
+ "replaces": [
+  "b42",
+  "b2108",
+  "b2143"
+ ],
+ "heightM": 134.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     22.68,
+     -2.79
+    ],
+    [
+     2.96,
+     -22.68
+    ],
+    [
+     -22.48,
+     2.34
+    ],
+    [
+     -3.58,
+     21.39
+    ]
+   ],
+   "min": 0.0,
+   "top": 134.0
+  },
+  {
+   "poly": [
+    [
+     22.68,
+     -2.79
+    ],
+    [
+     31.08,
+     -11.04
+    ],
+    [
+     0.85,
+     -41.55
+    ],
+    [
+     -14.23,
+     -26.72
+    ],
+    [
+     -8.6,
+     -21.04
+    ],
+    [
+     -19.9,
+     -9.98
+    ],
+    [
+     -21.42,
+     -4.11
+    ],
+    [
+     -23.13,
+     2.31
+    ],
+    [
+     -25.04,
+     9.51
+    ],
+    [
+     -26.21,
+     13.9
+    ],
+    [
+     -27.74,
+     19.61
+    ],
+    [
+     -29.45,
+     26.07
+    ],
+    [
+     -31.64,
+     34.0
+    ],
+    [
+     -24.08,
+     41.55
+    ],
+    [
+     -3.58,
+     21.39
+    ],
+    [
+     -22.48,
+     2.34
+    ],
+    [
+     2.96,
+     -22.68
+    ]
+   ],
+   "min": 0.0,
+   "top": 25.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/693629259"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

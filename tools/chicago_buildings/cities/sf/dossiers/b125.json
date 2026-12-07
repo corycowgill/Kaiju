@@ -1,0 +1,52 @@
+{
+ "building": "b125",
+ "name": "",
+ "osmRef": "way/80296721",
+ "layout": {
+  "xz": [
+   106.2,
+   152.3
+  ],
+  "heightM": 93.0,
+  "levels": 27,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -15.0,
+    -20.5
+   ],
+   [
+    -24.5,
+    -11.0
+   ],
+   [
+    10.5,
+    24.0
+   ],
+   [
+    24.5,
+    10.5
+   ],
+   [
+    8.5,
+    -5.5
+   ],
+   [
+    4.0,
+    -1.5
+   ]
+  ],
+  "areaM2": 803
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "93 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 93.0,
+  "osm": 93.0
+ }
+}

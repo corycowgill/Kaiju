@@ -1,0 +1,195 @@
+{
+ "building": "b226",
+ "name": "Omni San Francisco Hotel",
+ "osmRef": "way/1279459281",
+ "layout": {
+  "xz": [
+   22.9,
+   -2.7
+  ],
+  "heightM": 62.0,
+  "levels": 18,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    18.0,
+    -24.5
+   ],
+   [
+    -24.0,
+    -17.5
+   ],
+   [
+    -17.5,
+    24.5
+   ],
+   [
+    24.5,
+    18.0
+   ]
+  ],
+  "areaM2": 1818
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Omni San Francisco Hotel",
+  "addr:housenumber": "500",
+  "addr:street": "California Street",
+  "building": "yes",
+  "height": "62",
+  "building:levels": "14",
+  "wikidata": "Q26699326",
+  "website": "https://www.omnihotels.com/hotels/san-francisco",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/151183780",
+   "poly": [
+    [
+     3.06,
+     -22.03
+    ],
+    [
+     17.76,
+     -24.32
+    ],
+    [
+     24.36,
+     17.85
+    ],
+    [
+     -17.31,
+     24.32
+    ],
+    [
+     -19.56,
+     9.91
+    ],
+    [
+     -15.48,
+     9.28
+    ],
+    [
+     -16.54,
+     2.52
+    ],
+    [
+     -0.99,
+     0.11
+    ],
+    [
+     -3.57,
+     -16.41
+    ],
+    [
+     3.75,
+     -17.56
+    ]
+   ],
+   "top": 62.0,
+   "min": 0.0,
+   "areaM2": 1315
+  },
+  {
+   "osm": "way/1279459278",
+   "poly": [
+    [
+     -19.56,
+     9.91
+    ],
+    [
+     -23.4,
+     10.55
+    ],
+    [
+     -21.08,
+     24.84
+    ],
+    [
+     -17.31,
+     24.32
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 56
+  },
+  {
+   "osm": "way/1279459282",
+   "poly": [
+    [
+     -19.56,
+     9.91
+    ],
+    [
+     -15.48,
+     9.28
+    ],
+    [
+     -16.54,
+     2.52
+    ],
+    [
+     -0.99,
+     0.11
+    ],
+    [
+     -3.57,
+     -16.41
+    ],
+    [
+     3.75,
+     -17.56
+    ],
+    [
+     3.06,
+     -22.03
+    ],
+    [
+     -18.18,
+     -18.64
+    ],
+    [
+     -24.02,
+     -17.73
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 484
+  }
+ ],
+ "partsCoverage": 1.02,
+ "partsTopM": 62.0,
+ "wikidata": {
+  "id": "Q26699326",
+  "label": "Omni San Francisco Hotel",
+  "description": "hotel in Downtown San Francisco, CA",
+  "images": [
+   "Omni San Francisco Hotel.jpg"
+  ],
+  "commonsCategory": "Omni San Francisco Hotel",
+  "enwiki": "Omni San Francisco Hotel"
+ },
+ "wikipedia": {
+  "title": "Omni San Francisco Hotel",
+  "infoboxImage": "Omni San Francisco Hotel.jpg",
+  "infobox": {
+   "completion_date": "1927"
+  },
+  "lead": "The Omni San Francisco Hotel, formerly the Financial Center Building, located at the northwest corner of Montgomery and California streets in the San Francisco Financial District, dates from 1927, when it was built as a bank."
+ },
+ "photos": [
+  {
+   "file": "Omni San Francisco Hotel.jpg",
+   "cache": "photos/b226_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Omni_San_Francisco_Hotel.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 62.0,
+  "osm": 62.0,
+  "parts": 62.0
+ }
+}

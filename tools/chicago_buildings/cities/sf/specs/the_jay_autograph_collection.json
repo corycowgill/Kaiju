@@ -1,0 +1,136 @@
+{
+ "id": "the_jay_autograph_collection",
+ "building": "b159",
+ "name": "The Jay, Autograph Collection",
+ "address": "433 Clay Street",
+ "replaces": [
+  "b159"
+ ],
+ "heightM": 81.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#a0624a",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     31.1,
+     -17.77
+    ],
+    [
+     -39.0,
+     -8.05
+    ],
+    [
+     -35.29,
+     20.05
+    ],
+    [
+     13.76,
+     13.14
+    ],
+    [
+     37.16,
+     -2.44
+    ],
+    [
+     37.92,
+     -8.46
+    ],
+    [
+     35.64,
+     -14.48
+    ]
+   ],
+   "min": 0.0,
+   "top": 81.0
+  },
+  {
+   "poly": [
+    [
+     13.76,
+     13.14
+    ],
+    [
+     36.38,
+     9.39
+    ],
+    [
+     43.68,
+     8.17
+    ],
+    [
+     39.12,
+     -19.1
+    ],
+    [
+     31.1,
+     -17.77
+    ],
+    [
+     35.64,
+     -14.48
+    ],
+    [
+     37.92,
+     -8.46
+    ],
+    [
+     37.16,
+     -2.44
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  },
+  {
+   "poly": [
+    [
+     -39.0,
+     -8.05
+    ],
+    [
+     -40.57,
+     -7.77
+    ],
+    [
+     -40.71,
+     -8.62
+    ],
+    [
+     -44.15,
+     -7.94
+    ],
+    [
+     -39.35,
+     21.73
+    ],
+    [
+     -35.64,
+     21.4
+    ],
+    [
+     -35.76,
+     20.11
+    ],
+    [
+     -35.29,
+     20.05
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35182441"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

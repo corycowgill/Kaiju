@@ -1,0 +1,44 @@
+{
+ "building": "b202",
+ "name": "",
+ "osmRef": "way/148428438",
+ "layout": {
+  "xz": [
+   -279.4,
+   132.3
+  ],
+  "heightM": 68.0,
+  "levels": 20,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -19.0,
+    21.5
+   ],
+   [
+    25.5,
+    14.5
+   ],
+   [
+    20.0,
+    -21.0
+   ],
+   [
+    -25.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 1639
+ },
+ "podiums": [],
+ "osm": {
+  "building": "apartments",
+  "height": "68 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 68.0,
+  "osm": 68.0
+ }
+}

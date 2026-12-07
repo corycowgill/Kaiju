@@ -1,0 +1,58 @@
+{
+ "id": "block_b109",
+ "building": "b109",
+ "name": "75 Hawthorne Street",
+ "address": "75 Hawthorne Street",
+ "replaces": [
+  "b109"
+ ],
+ "heightM": 99.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.0,
+     3.5
+    ],
+    [
+     -7.0,
+     26.0
+    ],
+    [
+     -10.0,
+     29.5
+    ],
+    [
+     -6.0,
+     33.5
+    ],
+    [
+     33.0,
+     -6.0
+    ],
+    [
+     6.0,
+     -33.0
+    ]
+   ],
+   "min": 0,
+   "top": 99.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/113347427"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}
