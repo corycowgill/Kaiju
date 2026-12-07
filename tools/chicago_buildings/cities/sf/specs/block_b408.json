@@ -141,7 +141,9 @@
     ]
    ],
    "min": 0,
-   "top": 13.0
+   "top": 11.4,
+   "roof": "gable",
+   "roofH": 3.2
   }
  ],
  "extras": [],

@@ -259,7 +259,7 @@ def build(spec):
     if not parts:
         raise SystemExit(f'{name}: no parts')
     extras = spec.get('extras', [])
-    H = max([p['top'] + (p.get('roofH', 0) if p.get('roof') == 'pyramid' else 0) for p in parts])
+    H = max([p['top'] + (p.get('roofH', 0) if p.get('roof') in ('pyramid', 'gable') else 0) for p in parts])
     Hfull = max([H] + [e['top'] for e in extras])
     fac = {**DEFAULTS, **spec['facade']}
     bay = fac['bayM']
@@ -301,6 +301,35 @@ def build(spec):
                     quad([(a[0], a[1], hi), (b[0], b[1], hi), apex], [(0, vw(hi)), (nb / NB, vw(hi)), (nb / NB / 2, vw(min(apex[2], H)))])
                 else:
                     quad([(a[0], a[1], hi), (b[0], b[1], hi), apex], [ruv(a), ruv(b), ruv(apex)])
+        elif p.get('roof') == 'gable' and p.get('roofH'):
+            # A pitched roof over the plan's tightest bounding rectangle, ridge along its long side
+            # (for near-rectangular plans: sheds, clubhouses, wharf restaurants), with a small overhang
+            best = None
+            for i in range(n):
+                a, b = poly[i], poly[(i + 1) % n]
+                ln = math.hypot(b[0] - a[0], b[1] - a[1])
+                if ln < 0.5:
+                    continue
+                ux, uz = (b[0] - a[0]) / ln, (b[1] - a[1]) / ln
+                ss = [q[0] * ux + q[1] * uz for q in poly]
+                tt = [-q[0] * uz + q[1] * ux for q in poly]
+                ar = (max(ss) - min(ss)) * (max(tt) - min(tt))
+                if best is None or ar < best[0]:
+                    best = (ar, ux, uz, min(ss), max(ss), min(tt), max(tt))
+            _, ux, uz, s0, s1, t0, t1 = best
+            if s1 - s0 < t1 - t0:   # ridge along the long side
+                ux, uz, s0, s1, t0, t1 = -uz, ux, t0, t1, -s1, -s0
+            ov = 0.4
+            s0, s1, t0, t1, tm = s0 - ov, s1 + ov, t0 - ov, t1 + ov, (t0 + t1) / 2
+            P = lambda s_, t_, y: (s_ * ux - t_ * uz, s_ * uz + t_ * ux, y)
+            rh = hi + p['roofH']
+            for ta, tb in ((t0, tm), (tm, t1)):
+                pts = [P(s0, ta, hi if ta != tm else rh), P(s1, ta, hi if ta != tm else rh), P(s1, tb, hi if tb != tm else rh), P(s0, tb, hi if tb != tm else rh)]
+                quad(pts, [(0, V_ROOF), ((s1 - s0) / (bay * NB), V_ROOF), ((s1 - s0) / (bay * NB), V_ROOF + 0.004), (0, V_ROOF + 0.004)])
+            for se in (s0 + ov, s1 - ov):   # gable ends, in the wall's top-floor texture
+                g = [P(se, t0 + ov, hi), P(se, t1 - ov, hi), P(se, tm, rh)]
+                quad(g, [(0, vw(hi) - 0.01), (0.02, vw(hi) - 0.01), (0.01, vw(hi) - 0.005)])
+            quad([P(s0, t0, hi), P(s0, t1, hi), P(s1, t1, hi), P(s1, t0, hi)], [(0, V_ROOF)] * 4)   # soffit
         else:
             for tri in tessellate_polygon([[Vector((q[0], q[1], 0)) for q in poly]]):
                 t = [poly[k] for k in tri]

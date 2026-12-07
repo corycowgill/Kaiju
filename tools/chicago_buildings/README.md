@@ -99,7 +99,7 @@ its dossier has `partsCoverage` of 0.6 or more. Otherwise:
 
 Desktop (Chicago): 1400 draws in the whole scene (raised from 815, then 1000). After 580 heroes (batch 9, the end of the queue): 1069 in the scene from the spawn view; a real camera view issues 382 on average and 873 at worst (smoke test, `in view max / mean`).
 Each hero is its own draw call up close. Beyond 300 units a 120-unit tile of heroes is drawn as one merged mesh, textured from `heroes_far.png` (one colour column per hero, written by place.py from `.cache/tex`, so place.py needs the heroes built locally). Colour maps ship KTX2-compressed for desktop (`node tools/make_ktx2_assets.mjs 'buildings/chicago/'` after building) and normal maps are half size: about a quarter of the texture memory of the first version. Chicago desktop download: 137 MB (104 MB before any heroes).
-San Francisco desktop: 425 heroes; 1031 in the scene, in view 932 at worst and 352 on average; download 93.5 MB (78.8 MB at 148 heroes).
+San Francisco desktop: 597 heroes (every block of 30 m and up, plus Fisherman's Wharf and the Moscone Center blocks whatever their height: `also` in common.py); in view 934 at worst and 362 on average; download 98.7 MB. A part with `"roof": "gable", "roofH": m` gets a pitched roof over its bounding rectangle (near-rectangular plans only).
 Phones: 450 draws; heroes stay off phones unless `phone: true`.
 
 ## Other cities
