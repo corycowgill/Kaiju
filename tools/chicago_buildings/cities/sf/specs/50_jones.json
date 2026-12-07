@@ -1,0 +1,80 @@
+{
+ "id": "50_jones",
+ "building": "b2591",
+ "name": "50 Jones",
+ "address": "",
+ "replaces": [
+  "b2591"
+ ],
+ "heightM": 42.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.0,
+     -28.5
+    ],
+    [
+     -23.0,
+     14.0
+    ],
+    [
+     -1.0,
+     11.0
+    ],
+    [
+     -3.0,
+     -2.5
+    ],
+    [
+     -7.5,
+     -2.0
+    ],
+    [
+     -9.0,
+     -12.0
+    ],
+    [
+     14.0,
+     -15.5
+    ],
+    [
+     18.0,
+     7.5
+    ],
+    [
+     12.5,
+     8.0
+    ],
+    [
+     16.5,
+     30.5
+    ],
+    [
+     28.0,
+     19.0
+    ],
+    [
+     19.0,
+     -36.0
+    ]
+   ],
+   "min": 0,
+   "top": 42.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32864968"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

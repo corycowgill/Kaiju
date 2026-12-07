@@ -1,0 +1,88 @@
+{
+ "id": "the_canyon",
+ "building": "b189",
+ "name": "The Canyon",
+ "address": "",
+ "replaces": [
+  "b189",
+  "b3062"
+ ],
+ "heightM": 73.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a7c92",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.85,
+     -18.02
+    ],
+    [
+     1.84,
+     -19.42
+    ],
+    [
+     2.15,
+     -15.4
+    ],
+    [
+     5.42,
+     -15.65
+    ],
+    [
+     5.61,
+     -12.99
+    ],
+    [
+     7.32,
+     -13.11
+    ],
+    [
+     7.88,
+     -5.58
+    ],
+    [
+     10.65,
+     -5.79
+    ],
+    [
+     11.17,
+     1.33
+    ],
+    [
+     13.86,
+     1.22
+    ],
+    [
+     14.35,
+     7.8
+    ],
+    [
+     15.97,
+     7.69
+    ],
+    [
+     16.74,
+     18.02
+    ],
+    [
+     -13.97,
+     19.99
+    ]
+   ],
+   "min": 0.0,
+   "top": 73.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1311373439"
+ ],
+ "review": "Known building: glass apartments."
+}

@@ -1,0 +1,86 @@
+{
+ "id": "prism",
+ "building": "b2588",
+ "name": "Prism",
+ "address": "1028 Market Street",
+ "replaces": [
+  "b2588"
+ ],
+ "heightM": 46.8,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.93,
+     -25.51
+    ],
+    [
+     5.45,
+     -29.1
+    ],
+    [
+     8.61,
+     -12.59
+    ],
+    [
+     19.16,
+     -2.33
+    ],
+    [
+     -14.27,
+     30.78
+    ],
+    [
+     -19.03,
+     3.39
+    ],
+    [
+     -18.34,
+     3.26
+    ],
+    [
+     -11.44,
+     2.1
+    ]
+   ],
+   "min": 0.0,
+   "top": 46.8
+  },
+  {
+   "poly": [
+    [
+     -15.93,
+     -25.51
+    ],
+    [
+     -11.44,
+     2.1
+    ],
+    [
+     -18.34,
+     3.26
+    ],
+    [
+     -22.82,
+     -24.4
+    ]
+   ],
+   "min": 0.0,
+   "top": 14.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32864957"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

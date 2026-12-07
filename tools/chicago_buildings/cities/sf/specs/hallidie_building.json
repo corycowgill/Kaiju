@@ -1,0 +1,74 @@
+{
+ "id": "hallidie_building",
+ "building": "b1849",
+ "name": "Hallidie Building",
+ "address": "130-150 Sutter Street",
+ "replaces": [
+  "b1849"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a7a80",
+  "wall": "#c9a84a",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -53.5,
+     -6.5
+    ],
+    [
+     -47.5,
+     31.0
+    ],
+    [
+     54.5,
+     14.5
+    ],
+    [
+     49.0,
+     -20.0
+    ],
+    [
+     29.5,
+     -16.5
+    ],
+    [
+     27.5,
+     -27.5
+    ],
+    [
+     -6.0,
+     -22.0
+    ],
+    [
+     -4.0,
+     -8.5
+    ],
+    [
+     -10.0,
+     -7.5
+    ],
+    [
+     -11.0,
+     -13.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/151195286",
+  "Wikidata Q5642964",
+  "Wikipedia: Hallidie Building",
+  "Photo: https://commons.wikimedia.org/wiki/File:Hallidie_Building_in_San_Francisco_dllu.jpg"
+ ],
+ "review": "Photo: glass curtain wall with gilt ironwork."
+}

@@ -1,0 +1,56 @@
+{
+ "id": "block_b2587",
+ "building": "b2587",
+ "name": "555;575 Polk Street",
+ "address": "555;575 Polk Street",
+ "replaces": [
+  "b2587"
+ ],
+ "heightM": 41.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfb8ab",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     17.5,
+     15.5
+    ],
+    [
+     11.5,
+     -20.5
+    ],
+    [
+     -8.5,
+     -17.0
+    ],
+    [
+     -4.0,
+     9.5
+    ],
+    [
+     -13.5,
+     11.0
+    ],
+    [
+     -12.0,
+     20.0
+    ]
+   ],
+   "min": 0,
+   "top": 41.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256045052"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

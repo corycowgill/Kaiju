@@ -1,0 +1,64 @@
+{
+ "id": "wandj_sloane_building",
+ "building": "b1864",
+ "name": "W&J Sloane Building",
+ "address": "",
+ "replaces": [
+  "b1864"
+ ],
+ "heightM": 31.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     16.0,
+     -21.5
+    ],
+    [
+     17.0,
+     -16.5
+    ],
+    [
+     -48.0,
+     -6.5
+    ],
+    [
+     -42.5,
+     30.0
+    ],
+    [
+     50.0,
+     15.5
+    ],
+    [
+     42.0,
+     -31.0
+    ],
+    [
+     23.0,
+     -28.0
+    ],
+    [
+     24.0,
+     -23.0
+    ]
+   ],
+   "min": 0,
+   "top": 31.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/333812662"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

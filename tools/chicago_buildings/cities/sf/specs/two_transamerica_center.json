@@ -1,0 +1,50 @@
+{
+ "id": "two_transamerica_center",
+ "building": "b175",
+ "name": "Two Transamerica Center",
+ "address": "505 Sansome Street",
+ "replaces": [
+  "b175"
+ ],
+ "heightM": 74.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b3aea2",
+  "glass": "#3d474f",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.5,
+     -16.0
+    ],
+    [
+     -9.5,
+     20.0
+    ],
+    [
+     15.0,
+     16.0
+    ],
+    [
+     9.5,
+     -19.5
+    ]
+   ],
+   "min": 0,
+   "top": 74.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32859283"
+ ],
+ "review": "Known building: grey piers, dark glass."
+}

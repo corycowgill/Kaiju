@@ -1,0 +1,92 @@
+{
+ "id": "the_masonic",
+ "building": "b1749",
+ "name": "The Masonic",
+ "address": "1111 California Street",
+ "replaces": [
+  "b1749"
+ ],
+ "heightM": 31.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e4e2dc",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -44.0,
+     -6.5
+    ],
+    [
+     -40.5,
+     16.0
+    ],
+    [
+     -5.5,
+     10.0
+    ],
+    [
+     -1.5,
+     33.5
+    ],
+    [
+     5.0,
+     32.5
+    ],
+    [
+     4.5,
+     28.5
+    ],
+    [
+     47.0,
+     21.5
+    ],
+    [
+     38.0,
+     -32.5
+    ],
+    [
+     36.5,
+     -32.0
+    ],
+    [
+     35.5,
+     -39.0
+    ],
+    [
+     -9.5,
+     -31.5
+    ],
+    [
+     -8.5,
+     -25.5
+    ],
+    [
+     -40.0,
+     -20.0
+    ],
+    [
+     -37.5,
+     -7.5
+    ]
+   ],
+   "min": 0,
+   "top": 31.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32947040",
+  "Wikidata Q7045580",
+  "Wikipedia: SF Masonic Auditorium",
+  "Photo: https://commons.wikimedia.org/wiki/File:Masonic_Temple1.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:Auditorium_at_Nob_Hill_Masonic_Center.jpg"
+ ],
+ "review": "Photo: white marble hall, nearly windowless."
+}

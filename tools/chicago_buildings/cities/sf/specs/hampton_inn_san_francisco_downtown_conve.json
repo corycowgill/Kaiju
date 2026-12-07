@@ -1,0 +1,79 @@
+{
+ "id": "hampton_inn_san_francisco_downtown_conve",
+ "building": "b2565",
+ "name": "Hampton Inn San Francisco Downtown/Convention Center",
+ "address": "942 Mission Street",
+ "replaces": [
+  "b2565"
+ ],
+ "heightM": 45.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.0,
+     -9.5
+    ],
+    [
+     -17.5,
+     -9.0
+    ],
+    [
+     -6.5,
+     3.5
+    ],
+    [
+     -5.0,
+     2.5
+    ],
+    [
+     5.5,
+     12.5
+    ],
+    [
+     3.5,
+     14.0
+    ],
+    [
+     10.0,
+     21.0
+    ],
+    [
+     21.0,
+     10.5
+    ],
+    [
+     1.5,
+     -9.5
+    ],
+    [
+     0.0,
+     -8.0
+    ],
+    [
+     -11.5,
+     -19.5
+    ],
+    [
+     -19.5,
+     -11.5
+    ]
+   ],
+   "min": 0,
+   "top": 45.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/929538709"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

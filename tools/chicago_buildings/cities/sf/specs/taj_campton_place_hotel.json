@@ -1,0 +1,64 @@
+{
+ "id": "taj_campton_place_hotel",
+ "building": "b1940",
+ "name": "Taj Campton Place Hotel",
+ "address": "340 Stockton Street",
+ "replaces": [
+  "b1940"
+ ],
+ "heightM": 33.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.0,
+     -14.5
+    ],
+    [
+     -17.0,
+     21.5
+    ],
+    [
+     22.5,
+     15.0
+    ],
+    [
+     21.0,
+     4.0
+    ],
+    [
+     9.0,
+     6.0
+    ],
+    [
+     8.0,
+     1.5
+    ],
+    [
+     20.0,
+     -0.5
+    ],
+    [
+     16.5,
+     -21.0
+    ]
+   ],
+   "min": 0,
+   "top": 33.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35536860"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

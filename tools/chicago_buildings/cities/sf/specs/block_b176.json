@@ -1,0 +1,116 @@
+{
+ "id": "block_b176",
+ "building": "b176",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b176"
+ ],
+ "heightM": 72.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfb8ab",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -8.83,
+     -1.51
+    ],
+    [
+     3.87,
+     -3.39
+    ],
+    [
+     7.46,
+     20.42
+    ],
+    [
+     -5.24,
+     22.32
+    ]
+   ],
+   "min": 0.0,
+   "top": 72.0
+  },
+  {
+   "poly": [
+    [
+     -9.67,
+     -6.46
+    ],
+    [
+     3.24,
+     -8.43
+    ],
+    [
+     1.19,
+     -21.68
+    ],
+    [
+     -0.42,
+     -21.43
+    ],
+    [
+     -11.71,
+     -19.71
+    ]
+   ],
+   "min": 0.0,
+   "top": 50.4
+  },
+  {
+   "poly": [
+    [
+     1.19,
+     -21.68
+    ],
+    [
+     5.34,
+     -22.32
+    ],
+    [
+     9.38,
+     3.79
+    ],
+    [
+     11.83,
+     19.65
+    ],
+    [
+     7.46,
+     20.42
+    ],
+    [
+     3.87,
+     -3.39
+    ],
+    [
+     -8.83,
+     -1.51
+    ],
+    [
+     -9.67,
+     -6.46
+    ],
+    [
+     3.24,
+     -8.43
+    ]
+   ],
+   "min": 0.0,
+   "top": 10.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260523200"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

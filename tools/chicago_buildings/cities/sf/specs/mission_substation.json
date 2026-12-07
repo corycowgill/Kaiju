@@ -1,0 +1,48 @@
+{
+ "id": "mission_substation",
+ "building": "b2940",
+ "name": "Mission Substation",
+ "address": "66 8th Street",
+ "replaces": [
+  "b2940"
+ ],
+ "heightM": 36.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a39f96",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.5,
+     -39.5
+    ],
+    [
+     -40.0,
+     8.5
+    ],
+    [
+     -8.0,
+     40.0
+    ],
+    [
+     39.5,
+     -8.0
+    ]
+   ],
+   "min": 0,
+   "top": 36.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35115839"
+ ],
+ "review": "Known building: windowless substation."
+}

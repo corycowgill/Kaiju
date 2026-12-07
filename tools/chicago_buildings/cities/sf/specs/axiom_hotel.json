@@ -1,0 +1,53 @@
+{
+ "id": "axiom_hotel",
+ "building": "b2332",
+ "name": "Axiom Hotel",
+ "address": "",
+ "replaces": [
+  "b2332"
+ ],
+ "heightM": 24.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     23.0,
+     -24.5
+    ],
+    [
+     -29.5,
+     -17.0
+    ],
+    [
+     -23.0,
+     24.5
+    ],
+    [
+     26.0,
+     17.5
+    ],
+    [
+     29.0,
+     13.0
+    ]
+   ],
+   "min": 0,
+   "top": 24.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256037015",
+  "Wikidata Q111393403"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

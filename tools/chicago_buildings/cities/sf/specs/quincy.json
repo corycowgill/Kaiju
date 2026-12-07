@@ -1,0 +1,48 @@
+{
+ "id": "quincy",
+ "building": "b2770",
+ "name": "Quincy",
+ "address": "555 Bryant Street",
+ "replaces": [
+  "b2770"
+ ],
+ "heightM": 48.768,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.0,
+     39.5
+    ],
+    [
+     40.0,
+     -4.5
+    ],
+    [
+     5.0,
+     -39.0
+    ],
+    [
+     -39.5,
+     5.0
+    ]
+   ],
+   "min": 0,
+   "top": 48.768
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1247989050"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

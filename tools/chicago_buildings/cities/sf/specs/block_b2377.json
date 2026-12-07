@@ -1,0 +1,75 @@
+{
+ "id": "block_b2377",
+ "building": "b2377",
+ "name": "340 Bryant Street",
+ "address": "340 Bryant Street",
+ "replaces": [
+  "b2377"
+ ],
+ "heightM": 34.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.0,
+     -8.0
+    ],
+    [
+     -35.0,
+     -5.0
+    ],
+    [
+     -32.5,
+     2.5
+    ],
+    [
+     -29.0,
+     8.0
+    ],
+    [
+     -24.5,
+     12.0
+    ],
+    [
+     -19.5,
+     14.5
+    ],
+    [
+     -13.0,
+     16.5
+    ],
+    [
+     -6.0,
+     16.5
+    ],
+    [
+     14.5,
+     12.0
+    ],
+    [
+     31.5,
+     -5.5
+    ],
+    [
+     13.5,
+     -23.0
+    ]
+   ],
+   "min": 0,
+   "top": 34.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/112864753"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

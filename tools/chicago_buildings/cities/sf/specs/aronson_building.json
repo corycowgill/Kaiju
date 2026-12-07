@@ -1,0 +1,51 @@
+{
+ "id": "aronson_building",
+ "building": "b2214",
+ "name": "Aronson Building",
+ "address": "706 Mission Street",
+ "replaces": [
+  "b2214"
+ ],
+ "heightM": 55.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a8a",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.5,
+     2.5
+    ],
+    [
+     -3.5,
+     21.0
+    ],
+    [
+     21.5,
+     -2.5
+    ],
+    [
+     3.5,
+     -21.5
+    ]
+   ],
+   "min": 0,
+   "top": 55.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/112878589",
+  "Wikidata Q23016604",
+  "Wikipedia: Four Seasons Private Residences at 706 Mission Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:706_Mission_Street_2021_02.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:706_Mission_Street.jpg"
+ ],
+ "review": "Photo: blue glass tower with white fins."
+}

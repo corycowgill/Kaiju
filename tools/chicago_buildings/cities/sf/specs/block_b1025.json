@@ -1,0 +1,96 @@
+{
+ "id": "block_b1025",
+ "building": "b1025",
+ "name": "1000 Green Street",
+ "address": "1000 Green Street",
+ "replaces": [
+  "b1025"
+ ],
+ "heightM": 45.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.0,
+     -5.5
+    ],
+    [
+     -11.0,
+     -7.0
+    ],
+    [
+     -10.0,
+     1.0
+    ],
+    [
+     -3.0,
+     0.0
+    ],
+    [
+     -3.5,
+     -2.0
+    ],
+    [
+     4.5,
+     -3.0
+    ],
+    [
+     5.5,
+     3.5
+    ],
+    [
+     -2.5,
+     4.5
+    ],
+    [
+     0.0,
+     19.5
+    ],
+    [
+     20.5,
+     16.0
+    ],
+    [
+     15.0,
+     -20.0
+    ],
+    [
+     6.0,
+     -19.0
+    ],
+    [
+     6.0,
+     -20.0
+    ],
+    [
+     -1.5,
+     -19.0
+    ],
+    [
+     -1.5,
+     -17.5
+    ],
+    [
+     -20.5,
+     -15.5
+    ]
+   ],
+   "min": 0,
+   "top": 45.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262482831"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

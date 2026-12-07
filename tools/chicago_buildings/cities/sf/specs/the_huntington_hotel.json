@@ -1,0 +1,68 @@
+{
+ "id": "the_huntington_hotel",
+ "building": "b1729",
+ "name": "The Huntington Hotel",
+ "address": "",
+ "replaces": [
+  "b1729"
+ ],
+ "heightM": 52.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#8a5a48",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.1,
+     24.33
+    ],
+    [
+     -1.63,
+     21.71
+    ],
+    [
+     -1.99,
+     19.62
+    ],
+    [
+     -5.23,
+     0.87
+    ],
+    [
+     -3.35,
+     -3.83
+    ],
+    [
+     20.51,
+     -6.46
+    ],
+    [
+     19.06,
+     -15.56
+    ],
+    [
+     17.67,
+     -24.24
+    ],
+    [
+     -24.8,
+     -17.48
+    ]
+   ],
+   "min": 0.0,
+   "top": 52.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/436477700"
+ ],
+ "review": "Known building: brick hotel."
+}

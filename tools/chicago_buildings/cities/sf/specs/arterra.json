@@ -1,0 +1,60 @@
+{
+ "id": "arterra",
+ "building": "b3197",
+ "name": "Arterra",
+ "address": "",
+ "replaces": [
+  "b3197",
+  "b3210"
+ ],
+ "heightM": 57.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.03,
+     1.75
+    ],
+    [
+     10.94,
+     21.51
+    ],
+    [
+     29.79,
+     2.85
+    ],
+    [
+     -2.56,
+     -29.53
+    ],
+    [
+     -29.86,
+     -3.59
+    ],
+    [
+     -17.6,
+     9.39
+    ],
+    [
+     -16.63,
+     10.53
+    ]
+   ],
+   "min": 0.0,
+   "top": 57.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/679290122"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,47 @@
+{
+ "id": "1190_mission_at_trinity_place",
+ "building": "b232",
+ "name": "1190 Mission at Trinity Place",
+ "address": "1190 Mission Street",
+ "replaces": [
+  "b232"
+ ],
+ "heightM": 62.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#55707f",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.0,
+     27.0
+    ],
+    [
+     27.0,
+     -10.0
+    ],
+    [
+     9.5,
+     -27.5
+    ],
+    [
+     -27.5,
+     10.0
+    ]
+   ],
+   "min": 0,
+   "top": 62.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/226283225"
+ ],
+ "review": "Known building: grey glass apartments."
+}

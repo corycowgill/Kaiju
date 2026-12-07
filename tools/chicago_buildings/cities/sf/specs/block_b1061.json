@@ -1,0 +1,108 @@
+{
+ "id": "block_b1061",
+ "building": "b1061",
+ "name": "945 Green Street",
+ "address": "945 Green Street",
+ "replaces": [
+  "b1061"
+ ],
+ "heightM": 56.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.5,
+     15.5
+    ],
+    [
+     -6.5,
+     14.0
+    ],
+    [
+     -8.5,
+     1.0
+    ],
+    [
+     -5.5,
+     0.5
+    ],
+    [
+     -6.5,
+     -4.5
+    ],
+    [
+     0.5,
+     -5.0
+    ],
+    [
+     1.5,
+     -4.5
+    ],
+    [
+     4.0,
+     14.0
+    ],
+    [
+     17.0,
+     12.0
+    ],
+    [
+     15.0,
+     -1.0
+    ],
+    [
+     18.5,
+     -1.5
+    ],
+    [
+     16.5,
+     -13.5
+    ],
+    [
+     13.0,
+     -13.0
+    ],
+    [
+     12.5,
+     -16.0
+    ],
+    [
+     -7.5,
+     -13.0
+    ],
+    [
+     -7.5,
+     -12.0
+    ],
+    [
+     -13.0,
+     -11.0
+    ],
+    [
+     -13.5,
+     -13.5
+    ],
+    [
+     -20.0,
+     -12.5
+    ]
+   ],
+   "min": 0,
+   "top": 56.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262480460"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

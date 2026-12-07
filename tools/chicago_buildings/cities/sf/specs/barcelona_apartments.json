@@ -1,0 +1,64 @@
+{
+ "id": "barcelona_apartments",
+ "building": "b2473",
+ "name": "Barcelona Apartments",
+ "address": "270;272 Turk Street",
+ "replaces": [
+  "b2473"
+ ],
+ "heightM": 35.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.5,
+     -16.5
+    ],
+    [
+     -8.5,
+     -3.5
+    ],
+    [
+     -2.5,
+     -4.5
+    ],
+    [
+     -0.5,
+     7.0
+    ],
+    [
+     -6.5,
+     8.0
+    ],
+    [
+     -4.5,
+     19.5
+    ],
+    [
+     10.5,
+     17.0
+    ],
+    [
+     5.0,
+     -19.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256047262"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

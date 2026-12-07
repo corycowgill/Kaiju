@@ -1,0 +1,48 @@
+{
+ "id": "block_b3121",
+ "building": "b3121",
+ "name": "1401;1415 Mission Street",
+ "address": "1401;1415 Mission Street",
+ "replaces": [
+  "b3121"
+ ],
+ "heightM": 40.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.5,
+     1.5
+    ],
+    [
+     -1.5,
+     23.5
+    ],
+    [
+     24.0,
+     -1.5
+    ],
+    [
+     1.5,
+     -23.0
+    ]
+   ],
+   "min": 0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/397182870"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,48 @@
+{
+ "id": "block_b2302",
+ "building": "b2302",
+ "name": "1000 Van Ness Avenue",
+ "address": "1000 Van Ness Avenue",
+ "replaces": [
+  "b2302"
+ ],
+ "heightM": 37.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -60.5,
+     -9.0
+    ],
+    [
+     -54.5,
+     26.5
+    ],
+    [
+     60.5,
+     8.5
+    ],
+    [
+     55.0,
+     -27.0
+    ]
+   ],
+   "min": 0,
+   "top": 37.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/72027748"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

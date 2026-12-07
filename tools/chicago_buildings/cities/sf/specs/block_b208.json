@@ -1,0 +1,89 @@
+{
+ "id": "block_b208",
+ "building": "b208",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b208",
+  "b2164"
+ ],
+ "heightM": 64.8,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.02,
+     -11.85
+    ],
+    [
+     2.33,
+     -15.8
+    ],
+    [
+     3.5,
+     -8.41
+    ],
+    [
+     9.02,
+     -9.26
+    ],
+    [
+     9.85,
+     -4.02
+    ],
+    [
+     19.92,
+     -5.6
+    ],
+    [
+     22.64,
+     11.68
+    ],
+    [
+     1.43,
+     14.99
+    ],
+    [
+     0.76,
+     10.72
+    ],
+    [
+     -5.22,
+     11.65
+    ],
+    [
+     -6.52,
+     3.46
+    ],
+    [
+     -11.89,
+     4.29
+    ],
+    [
+     -12.53,
+     0.17
+    ],
+    [
+     -20.94,
+     1.47
+    ]
+   ],
+   "min": 0.0,
+   "top": 64.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/435831003"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

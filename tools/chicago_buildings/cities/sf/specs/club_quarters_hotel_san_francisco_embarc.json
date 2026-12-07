@@ -1,0 +1,64 @@
+{
+ "id": "club_quarters_hotel_san_francisco_embarc",
+ "building": "b1385",
+ "name": "Club Quarters Hotel, San Francisco, Embarcadero",
+ "address": "500 Sansome Street",
+ "replaces": [
+  "b1385"
+ ],
+ "heightM": 34.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     12.5,
+     -4.0
+    ],
+    [
+     16.0,
+     16.5
+    ],
+    [
+     44.5,
+     11.5
+    ],
+    [
+     38.5,
+     -25.0
+    ],
+    [
+     -44.0,
+     -11.5
+    ],
+    [
+     -38.0,
+     25.0
+    ],
+    [
+     3.0,
+     18.5
+    ],
+    [
+     0.0,
+     -2.0
+    ]
+   ],
+   "min": 0,
+   "top": 34.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256072719"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

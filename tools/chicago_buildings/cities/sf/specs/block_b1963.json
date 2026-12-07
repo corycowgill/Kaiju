@@ -1,0 +1,51 @@
+{
+ "id": "block_b1963",
+ "building": "b1963",
+ "name": "1 Harrison Street",
+ "address": "1 Harrison Street",
+ "replaces": [
+  "b1963"
+ ],
+ "heightM": 33.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.5,
+     27.0
+    ],
+    [
+     -7.5,
+     37.5
+    ],
+    [
+     29.0,
+     0.0
+    ],
+    [
+     12.0,
+     -41.5
+    ],
+    [
+     -41.5,
+     11.5
+    ]
+   ],
+   "min": 0,
+   "top": 33.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32862740"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

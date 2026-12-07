@@ -1,0 +1,98 @@
+{
+ "id": "sailors_union_of_the_pacific",
+ "building": "b2185",
+ "name": "Sailors' Union of the Pacific",
+ "address": "450 Harrison Street",
+ "replaces": [
+  "b2185"
+ ],
+ "heightM": 54.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dccf",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     5.5,
+     22.0
+    ],
+    [
+     10.5,
+     18.0
+    ],
+    [
+     15.0,
+     11.0
+    ],
+    [
+     19.5,
+     6.5
+    ],
+    [
+     21.5,
+     8.5
+    ],
+    [
+     27.5,
+     2.5
+    ],
+    [
+     17.5,
+     -9.0
+    ],
+    [
+     21.5,
+     -12.5
+    ],
+    [
+     8.5,
+     -25.0
+    ],
+    [
+     4.5,
+     -21.0
+    ],
+    [
+     -2.0,
+     -27.5
+    ],
+    [
+     -32.0,
+     2.0
+    ],
+    [
+     -5.0,
+     29.0
+    ],
+    [
+     -1.5,
+     25.5
+    ],
+    [
+     -0.5,
+     26.5
+    ],
+    [
+     3.5,
+     22.0
+    ]
+   ],
+   "min": 0,
+   "top": 54.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260320985",
+  "Wikidata Q6765808",
+  "Wikipedia: Maritime Hall"
+ ],
+ "review": "Known building: white concrete hall."
+}

@@ -1,0 +1,50 @@
+{
+ "id": "mills_tower",
+ "building": "b131",
+ "name": "Mills Tower",
+ "address": "220 Bush Street",
+ "replaces": [
+  "b131"
+ ],
+ "heightM": 92.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b89a70",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.5,
+     22.5
+    ],
+    [
+     10.5,
+     20.5
+    ],
+    [
+     3.5,
+     -22.0
+    ],
+    [
+     -10.0,
+     -20.0
+    ]
+   ],
+   "min": 0,
+   "top": 92.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256066232",
+  "Wikipedia: Mills Building and Tower",
+  "Photo: https://commons.wikimedia.org/wiki/File:Mills_Building_wide.jpg"
+ ],
+ "review": "Photo: tan brick Chicago-school block over a pale base."
+}

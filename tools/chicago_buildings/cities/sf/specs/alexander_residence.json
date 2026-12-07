@@ -1,0 +1,88 @@
+{
+ "id": "alexander_residence",
+ "building": "b2366",
+ "name": "Alexander Residence",
+ "address": "230;232 Eddy Street",
+ "replaces": [
+  "b2366"
+ ],
+ "heightM": 33.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     19.5,
+     18.0
+    ],
+    [
+     18.0,
+     7.5
+    ],
+    [
+     15.0,
+     8.0
+    ],
+    [
+     12.5,
+     -9.0
+    ],
+    [
+     15.5,
+     -9.5
+    ],
+    [
+     14.0,
+     -20.0
+    ],
+    [
+     -4.0,
+     -17.5
+    ],
+    [
+     -4.5,
+     -20.5
+    ],
+    [
+     -9.0,
+     -20.0
+    ],
+    [
+     -8.0,
+     -15.5
+    ],
+    [
+     -14.5,
+     -14.5
+    ],
+    [
+     -15.0,
+     -19.0
+    ],
+    [
+     -19.5,
+     -18.5
+    ],
+    [
+     -13.5,
+     23.0
+    ]
+   ],
+   "min": 0,
+   "top": 33.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/259990934"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

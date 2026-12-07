@@ -1,0 +1,56 @@
+{
+ "id": "court_royal",
+ "building": "b1549",
+ "name": "Court Royal",
+ "address": "1310 Jones Street",
+ "replaces": [
+  "b1549"
+ ],
+ "heightM": 50.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.5,
+     12.0
+    ],
+    [
+     20.5,
+     6.0
+    ],
+    [
+     17.5,
+     -8.0
+    ],
+    [
+     18.5,
+     -8.0
+    ],
+    [
+     18.0,
+     -12.0
+    ],
+    [
+     -20.5,
+     -6.0
+    ]
+   ],
+   "min": 0,
+   "top": 50.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256755970"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

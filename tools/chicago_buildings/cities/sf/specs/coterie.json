@@ -1,0 +1,64 @@
+{
+ "id": "coterie",
+ "building": "b2316",
+ "name": "Coterie",
+ "address": "1001 Van Ness Avenue",
+ "replaces": [
+  "b2316"
+ ],
+ "heightM": 45.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     42.0,
+     12.5
+    ],
+    [
+     36.0,
+     -24.5
+    ],
+    [
+     24.5,
+     -23.0
+    ],
+    [
+     25.5,
+     -15.5
+    ],
+    [
+     -1.0,
+     -11.5
+    ],
+    [
+     -2.0,
+     -18.0
+    ],
+    [
+     -42.0,
+     -12.0
+    ],
+    [
+     -36.0,
+     24.5
+    ]
+   ],
+   "min": 0,
+   "top": 45.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/194908392"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

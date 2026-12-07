@@ -1,0 +1,50 @@
+{
+ "id": "250_montgomery",
+ "building": "b201",
+ "name": "250 Montgomery",
+ "address": "",
+ "replaces": [
+  "b201"
+ ],
+ "heightM": 68.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c9c4b8",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -8.0,
+     19.5
+    ],
+    [
+     14.0,
+     16.0
+    ],
+    [
+     8.5,
+     -19.0
+    ],
+    [
+     -14.0,
+     -15.5
+    ]
+   ],
+   "min": 0,
+   "top": 68.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256066242"
+ ],
+ "review": "Known building: pale piers, dark glass."
+}

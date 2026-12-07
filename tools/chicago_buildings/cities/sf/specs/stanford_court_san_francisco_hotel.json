@@ -1,0 +1,99 @@
+{
+ "id": "stanford_court_san_francisco_hotel",
+ "building": "b1726",
+ "name": "Stanford Court San Francisco Hotel",
+ "address": "901;905 California Street",
+ "replaces": [
+  "b1726"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b9a0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     24.5,
+     -37.5
+    ],
+    [
+     23.5,
+     -45.5
+    ],
+    [
+     -33.5,
+     -36.0
+    ],
+    [
+     -23.0,
+     30.0
+    ],
+    [
+     -25.0,
+     30.5
+    ],
+    [
+     -23.0,
+     45.5
+    ],
+    [
+     30.5,
+     37.0
+    ],
+    [
+     28.5,
+     23.5
+    ],
+    [
+     31.0,
+     23.0
+    ],
+    [
+     28.5,
+     6.5
+    ],
+    [
+     30.5,
+     6.5
+    ],
+    [
+     25.0,
+     -27.5
+    ],
+    [
+     23.0,
+     -27.0
+    ],
+    [
+     22.5,
+     -27.5
+    ],
+    [
+     25.5,
+     -28.0
+    ],
+    [
+     24.0,
+     -37.5
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/6480430",
+  "Wikidata Q7598736",
+  "Wikipedia: Stanford Court Hotel",
+  "Photo: https://commons.wikimedia.org/wiki/File:Stanford_Court_Hotel_San_Francisco_%283207364357%29.jpg"
+ ],
+ "review": "Known building: beige hotel block."
+}

@@ -1,0 +1,83 @@
+{
+ "id": "the_comstock",
+ "building": "b225",
+ "name": "The Comstock",
+ "address": "",
+ "replaces": [
+  "b225",
+  "b1522"
+ ],
+ "heightM": 62.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#e2ddd0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.35,
+     -35.19
+    ],
+    [
+     18.07,
+     31.29
+    ],
+    [
+     -7.43,
+     35.36
+    ],
+    [
+     -18.15,
+     -31.11
+    ]
+   ],
+   "min": 0.0,
+   "top": 62.0
+  },
+  {
+   "poly": [
+    [
+     10.13,
+     -43.77
+    ],
+    [
+     -25.67,
+     -37.95
+    ],
+    [
+     -12.2,
+     44.35
+    ],
+    [
+     17.13,
+     39.58
+    ],
+    [
+     23.62,
+     38.52
+    ],
+    [
+     13.49,
+     -23.26
+    ],
+    [
+     10.86,
+     -39.29
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256776441"
+ ],
+ "review": "Known building: white apartment slab."
+}

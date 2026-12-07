@@ -1,0 +1,47 @@
+{
+ "id": "city_college_of_san_francisco_ccsf_north",
+ "building": "b213",
+ "name": "City College of San Francisco (CCSF) North Beach / Chinatown",
+ "address": "808 Kearny Street",
+ "replaces": [
+  "b213"
+ ],
+ "heightM": 65.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6f8f9c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.5,
+     15.5
+    ],
+    [
+     20.0,
+     10.5
+    ],
+    [
+     16.5,
+     -15.5
+    ],
+    [
+     -20.0,
+     -10.5
+    ]
+   ],
+   "min": 0,
+   "top": 65.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256072706"
+ ],
+ "review": "Known building: glass college block."
+}

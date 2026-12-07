@@ -1,0 +1,107 @@
+{
+ "id": "avalon_at_mission_bay_phase_iii",
+ "building": "b3155",
+ "name": "Avalon at Mission Bay Phase III",
+ "address": "",
+ "replaces": [
+  "b3155",
+  "b3125"
+ ],
+ "heightM": 57.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.35,
+     -10.24
+    ],
+    [
+     -22.73,
+     8.14
+    ],
+    [
+     -8.3,
+     22.66
+    ],
+    [
+     -5.12,
+     19.53
+    ],
+    [
+     10.22,
+     4.35
+    ]
+   ],
+   "min": 0.0,
+   "top": 57.0
+  },
+  {
+   "poly": [
+    [
+     8.14,
+     -22.58
+    ],
+    [
+     1.38,
+     -15.84
+    ],
+    [
+     1.94,
+     -15.25
+    ],
+    [
+     -0.2,
+     -13.15
+    ],
+    [
+     -0.81,
+     -13.77
+    ],
+    [
+     -4.35,
+     -10.24
+    ],
+    [
+     10.22,
+     4.35
+    ],
+    [
+     13.76,
+     0.85
+    ],
+    [
+     13.11,
+     0.19
+    ],
+    [
+     15.12,
+     -1.81
+    ],
+    [
+     15.72,
+     -1.21
+    ],
+    [
+     22.36,
+     -7.77
+    ]
+   ],
+   "min": 0.0,
+   "top": 54.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/679290105"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,56 @@
+{
+ "id": "block_b1621",
+ "building": "b1621",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1621"
+ ],
+ "heightM": 46.8,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.06,
+     -14.33
+    ],
+    [
+     8.43,
+     -17.6
+    ],
+    [
+     13.09,
+     12.78
+    ],
+    [
+     10.27,
+     13.21
+    ],
+    [
+     10.44,
+     14.33
+    ],
+    [
+     -8.03,
+     17.14
+    ]
+   ],
+   "min": 0.0,
+   "top": 46.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1392472208"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

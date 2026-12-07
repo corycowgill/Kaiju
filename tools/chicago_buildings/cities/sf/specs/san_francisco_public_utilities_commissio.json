@@ -1,0 +1,47 @@
+{
+ "id": "san_francisco_public_utilities_commissio",
+ "building": "b2673",
+ "name": "San Francisco Public Utilities Commission Headquarters",
+ "address": "525 Golden Gate Avenue",
+ "replaces": [
+  "b2673"
+ ],
+ "heightM": 57.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8aa8",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.5,
+     -13.5
+    ],
+    [
+     -24.5,
+     22.5
+    ],
+    [
+     30.5,
+     13.5
+    ],
+    [
+     24.5,
+     -22.5
+    ]
+   ],
+   "min": 0,
+   "top": 57.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/173725078"
+ ],
+ "review": "Known building: blue glass office block."
+}

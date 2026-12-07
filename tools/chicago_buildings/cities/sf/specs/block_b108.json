@@ -1,0 +1,50 @@
+{
+ "id": "block_b108",
+ "building": "b108",
+ "name": "101 2nd Street",
+ "address": "101 2nd Street",
+ "replaces": [
+  "b108"
+ ],
+ "heightM": 99.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5aa0a0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.5,
+     -6.0
+    ],
+    [
+     5.5,
+     13.0
+    ],
+    [
+     13.5,
+     5.5
+    ],
+    [
+     -5.5,
+     -13.5
+    ]
+   ],
+   "min": 0,
+   "top": 99.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/80296724",
+  "Wikidata Q2806733",
+  "Wikipedia: 101 Second Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:101_Second_Street_from_Salesforce_Park.jpg"
+ ],
+ "review": "Photo: blue-green glass residential tower."
+}

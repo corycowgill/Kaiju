@@ -1,0 +1,95 @@
+{
+ "id": "block_b165",
+ "building": "b165",
+ "name": "155 Jackson Street",
+ "address": "155 Jackson Street",
+ "replaces": [
+  "b165"
+ ],
+ "heightM": 78.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.5,
+     -9.0
+    ],
+    [
+     -17.5,
+     -8.0
+    ],
+    [
+     -14.0,
+     13.0
+    ],
+    [
+     -11.0,
+     12.5
+    ],
+    [
+     -10.0,
+     17.0
+    ],
+    [
+     16.0,
+     12.5
+    ],
+    [
+     15.0,
+     8.5
+    ],
+    [
+     17.5,
+     8.0
+    ],
+    [
+     14.0,
+     -14.0
+    ],
+    [
+     11.5,
+     -13.5
+    ],
+    [
+     11.5,
+     -16.0
+    ],
+    [
+     9.0,
+     -15.5
+    ],
+    [
+     9.0,
+     -17.0
+    ],
+    [
+     -12.0,
+     -13.5
+    ],
+    [
+     -12.0,
+     -12.0
+    ],
+    [
+     -14.0,
+     -12.0
+    ]
+   ],
+   "min": 0,
+   "top": 78.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32612241"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

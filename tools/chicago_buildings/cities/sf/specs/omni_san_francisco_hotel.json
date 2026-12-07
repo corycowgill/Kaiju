@@ -1,0 +1,139 @@
+{
+ "id": "omni_san_francisco_hotel",
+ "building": "b226",
+ "name": "Omni San Francisco Hotel",
+ "address": "500 California Street",
+ "replaces": [
+  "b226"
+ ],
+ "heightM": 62.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5540",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.06,
+     -22.03
+    ],
+    [
+     17.76,
+     -24.32
+    ],
+    [
+     24.36,
+     17.85
+    ],
+    [
+     -17.31,
+     24.32
+    ],
+    [
+     -19.56,
+     9.91
+    ],
+    [
+     -15.48,
+     9.28
+    ],
+    [
+     -16.54,
+     2.52
+    ],
+    [
+     -0.99,
+     0.11
+    ],
+    [
+     -3.57,
+     -16.41
+    ],
+    [
+     3.75,
+     -17.56
+    ]
+   ],
+   "min": 0.0,
+   "top": 62.0
+  },
+  {
+   "poly": [
+    [
+     -19.56,
+     9.91
+    ],
+    [
+     -23.4,
+     10.55
+    ],
+    [
+     -21.08,
+     24.84
+    ],
+    [
+     -17.31,
+     24.32
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  },
+  {
+   "poly": [
+    [
+     -19.56,
+     9.91
+    ],
+    [
+     -15.48,
+     9.28
+    ],
+    [
+     -16.54,
+     2.52
+    ],
+    [
+     -0.99,
+     0.11
+    ],
+    [
+     -3.57,
+     -16.41
+    ],
+    [
+     3.75,
+     -17.56
+    ],
+    [
+     3.06,
+     -22.03
+    ],
+    [
+     -18.18,
+     -18.64
+    ],
+    [
+     -24.02,
+     -17.73
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1279459281",
+  "Wikidata Q26699326",
+  "Wikipedia: Omni San Francisco Hotel",
+  "Photo: https://commons.wikimedia.org/wiki/File:Omni_San_Francisco_Hotel.jpg"
+ ],
+ "review": "Photo: red brick over a stone arcade."
+}

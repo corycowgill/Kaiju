@@ -1,0 +1,59 @@
+{
+ "id": "neiman_marcus",
+ "building": "b2125",
+ "name": "Neiman Marcus",
+ "address": "150 Stockton Street",
+ "replaces": [
+  "b2125"
+ ],
+ "heightM": 28.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8b8a0",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -52.0,
+     -33.5
+    ],
+    [
+     -38.5,
+     48.0
+    ],
+    [
+     38.0,
+     36.0
+    ],
+    [
+     31.5,
+     -5.0
+    ],
+    [
+     46.0,
+     -7.0
+    ],
+    [
+     39.5,
+     -48.5
+    ]
+   ],
+   "min": 0,
+   "top": 28.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/332521036",
+  "Wikidata Q5123857",
+  "Wikipedia: City of Paris Dry Goods Co.",
+  "Photo: https://commons.wikimedia.org/wiki/File:City_of_paris_after_reconstruction.jpg"
+ ],
+ "review": "Photo: pale stone department store."
+}

@@ -1,0 +1,64 @@
+{
+ "id": "citizenm_union_square",
+ "building": "b2247",
+ "name": "CitizenM Union Square",
+ "address": "",
+ "replaces": [
+  "b2247"
+ ],
+ "heightM": 25.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     14.5,
+     -16.5
+    ],
+    [
+     18.0,
+     -17.0
+    ],
+    [
+     17.0,
+     -24.5
+    ],
+    [
+     -23.0,
+     -18.5
+    ],
+    [
+     -16.5,
+     24.0
+    ],
+    [
+     23.5,
+     18.0
+    ],
+    [
+     20.5,
+     -0.5
+    ],
+    [
+     17.0,
+     0.0
+    ]
+   ],
+   "min": 0,
+   "top": 25.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147689079"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

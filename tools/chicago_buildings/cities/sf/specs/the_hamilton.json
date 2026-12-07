@@ -1,0 +1,152 @@
+{
+ "id": "the_hamilton",
+ "building": "b195",
+ "name": "The Hamilton",
+ "address": "631 O'Farrell Street",
+ "replaces": [
+  "b195"
+ ],
+ "heightM": 70.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.99,
+     -18.28
+    ],
+    [
+     -12.37,
+     -0.96
+    ],
+    [
+     12.17,
+     -4.62
+    ],
+    [
+     9.58,
+     -21.96
+    ]
+   ],
+   "min": 0.0,
+   "top": 70.0
+  },
+  {
+   "poly": [
+    [
+     9.84,
+     -4.27
+    ],
+    [
+     -7.18,
+     -1.74
+    ],
+    [
+     -4.45,
+     16.43
+    ],
+    [
+     12.57,
+     13.89
+    ]
+   ],
+   "min": 0.0,
+   "top": 51.0
+  },
+  {
+   "poly": [
+    [
+     13.51,
+     -22.54
+    ],
+    [
+     9.58,
+     -21.96
+    ],
+    [
+     12.17,
+     -4.62
+    ],
+    [
+     16.11,
+     -5.2
+    ]
+   ],
+   "min": 0.0,
+   "top": 51.0
+  },
+  {
+   "poly": [
+    [
+     -18.58,
+     -17.75
+    ],
+    [
+     -15.89,
+     -0.46
+    ],
+    [
+     -12.37,
+     -0.96
+    ],
+    [
+     -14.99,
+     -18.28
+    ]
+   ],
+   "min": 0.0,
+   "top": 51.0
+  },
+  {
+   "poly": [
+    [
+     12.57,
+     13.89
+    ],
+    [
+     13.23,
+     18.23
+    ],
+    [
+     -13.77,
+     22.28
+    ],
+    [
+     -17.17,
+     -0.26
+    ],
+    [
+     -15.89,
+     -0.46
+    ],
+    [
+     -12.37,
+     -0.96
+    ],
+    [
+     -7.18,
+     -1.74
+    ],
+    [
+     -4.45,
+     16.43
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/71209418"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

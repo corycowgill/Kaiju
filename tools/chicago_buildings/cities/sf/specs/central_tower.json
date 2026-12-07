@@ -1,0 +1,51 @@
+{
+ "id": "central_tower",
+ "building": "b134",
+ "name": "Central Tower",
+ "address": "",
+ "replaces": [
+  "b134"
+ ],
+ "heightM": 91.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9cfae",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.0,
+     16.5
+    ],
+    [
+     16.5,
+     -0.5
+    ],
+    [
+     1.0,
+     -16.5
+    ],
+    [
+     -16.5,
+     0.5
+    ]
+   ],
+   "min": 0,
+   "top": 91.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/132127810",
+  "Wikidata Q5061922",
+  "Wikipedia: Central Tower (San Francisco)",
+  "Photo: https://commons.wikimedia.org/wiki/File:Central_Tower_San_Francisco.jpg"
+ ],
+ "review": "Photo: cream stepped Deco tower."
+}

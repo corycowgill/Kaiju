@@ -1,0 +1,63 @@
+{
+ "id": "foundry_square_iii",
+ "building": "b2054",
+ "name": "Foundry Square III",
+ "address": "505 Howard Street",
+ "replaces": [
+  "b2054"
+ ],
+ "heightM": 44.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8a96",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -40.0,
+     5.0
+    ],
+    [
+     -30.5,
+     14.5
+    ],
+    [
+     -32.5,
+     16.5
+    ],
+    [
+     -7.5,
+     41.5
+    ],
+    [
+     41.5,
+     -7.0
+    ],
+    [
+     23.5,
+     -25.5
+    ],
+    [
+     13.5,
+     -15.5
+    ],
+    [
+     -3.0,
+     -31.5
+    ]
+   ],
+   "min": 0,
+   "top": 44.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/242940296"
+ ],
+ "review": "Known building: green-blue glass office."
+}

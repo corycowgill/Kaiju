@@ -1,0 +1,144 @@
+{
+ "id": "nob_hill_community_apartments",
+ "building": "b178",
+ "name": "Nob Hill Community Apartments",
+ "address": "1170 Sacramento Street",
+ "replaces": [
+  "b178"
+ ],
+ "heightM": 74.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4bba8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.5,
+     -22.0
+    ],
+    [
+     -12.5,
+     -13.0
+    ],
+    [
+     -12.0,
+     -13.0
+    ],
+    [
+     -10.5,
+     -5.0
+    ],
+    [
+     -11.0,
+     -5.0
+    ],
+    [
+     -10.5,
+     -2.0
+    ],
+    [
+     -10.0,
+     -2.0
+    ],
+    [
+     -8.5,
+     5.5
+    ],
+    [
+     -9.5,
+     6.0
+    ],
+    [
+     -9.0,
+     8.0
+    ],
+    [
+     -8.5,
+     8.0
+    ],
+    [
+     -7.5,
+     18.5
+    ],
+    [
+     -6.5,
+     18.5
+    ],
+    [
+     -5.5,
+     25.0
+    ],
+    [
+     7.0,
+     23.0
+    ],
+    [
+     7.0,
+     23.5
+    ],
+    [
+     13.5,
+     22.0
+    ],
+    [
+     12.5,
+     15.5
+    ],
+    [
+     13.0,
+     15.5
+    ],
+    [
+     10.5,
+     5.0
+    ],
+    [
+     11.5,
+     5.0
+    ],
+    [
+     11.0,
+     2.5
+    ],
+    [
+     10.0,
+     2.5
+    ],
+    [
+     9.0,
+     -8.0
+    ],
+    [
+     8.5,
+     -8.0
+    ],
+    [
+     7.0,
+     -16.0
+    ],
+    [
+     8.0,
+     -16.0
+    ],
+    [
+     5.5,
+     -25.5
+    ]
+   ],
+   "min": 0,
+   "top": 74.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256749839"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

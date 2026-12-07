@@ -1,0 +1,66 @@
+{
+ "id": "hotel_adagio",
+ "building": "b2135",
+ "name": "Hotel Adagio",
+ "address": "550 Geary Street",
+ "replaces": [
+  "b2135"
+ ],
+ "heightM": 47.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6d2c6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -6.0,
+     20.0
+    ],
+    [
+     12.0,
+     17.0
+    ],
+    [
+     6.0,
+     -20.0
+    ],
+    [
+     -9.0,
+     -17.5
+    ],
+    [
+     -7.5,
+     -7.5
+    ],
+    [
+     -6.0,
+     -8.0
+    ],
+    [
+     -4.5,
+     1.0
+    ],
+    [
+     -9.0,
+     1.5
+    ]
+   ],
+   "min": 0,
+   "top": 47.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35024321",
+  "Wikidata Q111393407",
+  "Photo: https://commons.wikimedia.org/wiki/File:Hotel_Adagio%2C_San_Francisco%2C_California%2C_US.jpg"
+ ],
+ "review": "Photo: pale stucco hotel tower."
+}

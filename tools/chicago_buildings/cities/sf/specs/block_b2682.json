@@ -1,0 +1,63 @@
+{
+ "id": "block_b2682",
+ "building": "b2682",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b2682"
+ ],
+ "heightM": 59.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.5,
+     27.0
+    ],
+    [
+     27.0,
+     6.5
+    ],
+    [
+     -6.5,
+     -26.5
+    ],
+    [
+     -26.5,
+     -6.5
+    ],
+    [
+     -17.5,
+     2.5
+    ],
+    [
+     -15.5,
+     0.5
+    ],
+    [
+     -7.0,
+     9.5
+    ],
+    [
+     -9.0,
+     11.0
+    ]
+   ],
+   "min": 0,
+   "top": 59.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1258806534"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

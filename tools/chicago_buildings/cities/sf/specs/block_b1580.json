@@ -1,0 +1,92 @@
+{
+ "id": "block_b1580",
+ "building": "b1580",
+ "name": "550 California Street",
+ "address": "550 California Street",
+ "replaces": [
+  "b1580"
+ ],
+ "heightM": 55.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#c8c0b0",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.44,
+     8.91
+    ],
+    [
+     16.6,
+     9.55
+    ],
+    [
+     18.92,
+     23.84
+    ],
+    [
+     -14.35,
+     29.17
+    ],
+    [
+     -22.86,
+     -23.48
+    ],
+    [
+     -16.62,
+     -24.48
+    ],
+    [
+     -14.32,
+     -24.88
+    ],
+    [
+     14.58,
+     -29.18
+    ],
+    [
+     15.98,
+     -18.73
+    ]
+   ],
+   "min": 0.0,
+   "top": 55.0
+  },
+  {
+   "poly": [
+    [
+     20.44,
+     8.91
+    ],
+    [
+     16.6,
+     9.55
+    ],
+    [
+     18.92,
+     23.84
+    ],
+    [
+     22.69,
+     23.32
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/243794014"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,51 @@
+{
+ "id": "uc_law_san_francisco_parking_garage",
+ "building": "b2652",
+ "name": "UC Law San Francisco Parking Garage",
+ "address": "376 Larkin Street",
+ "replaces": [
+  "b2652"
+ ],
+ "heightM": 46.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "garage",
+  "wall": "#b5b1a7",
+  "glass": "#1f2123",
+  "floorM": 3.2,
+  "bayM": 2.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.0,
+     23.0
+    ],
+    [
+     31.0,
+     14.0
+    ],
+    [
+     25.0,
+     -23.0
+    ],
+    [
+     -26.5,
+     -14.5
+    ],
+    [
+     -30.5,
+     -9.5
+    ]
+   ],
+   "min": 0,
+   "top": 46.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/387313434"
+ ],
+ "review": "Known building: parking garage."
+}

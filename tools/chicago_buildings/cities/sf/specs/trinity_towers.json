@@ -1,0 +1,140 @@
+{
+ "id": "trinity_towers",
+ "building": "b2290",
+ "name": "Trinity Towers",
+ "address": "888 O'Farrell Street",
+ "replaces": [
+  "b2290"
+ ],
+ "heightM": 39.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.95,
+     9.06
+    ],
+    [
+     -28.24,
+     11.37
+    ],
+    [
+     -48.97,
+     14.72
+    ],
+    [
+     -52.79,
+     -8.78
+    ],
+    [
+     -17.77,
+     -14.43
+    ]
+   ],
+   "min": 0.0,
+   "top": 39.0
+  },
+  {
+   "poly": [
+    [
+     -6.62,
+     -5.77
+    ],
+    [
+     -3.35,
+     15.43
+    ],
+    [
+     32.7,
+     9.93
+    ],
+    [
+     31.87,
+     4.57
+    ],
+    [
+     29.43,
+     -11.28
+    ]
+   ],
+   "min": 0.0,
+   "top": 39.0
+  },
+  {
+   "poly": [
+    [
+     27.99,
+     -21.92
+    ],
+    [
+     29.07,
+     -15.25
+    ],
+    [
+     29.43,
+     -11.28
+    ],
+    [
+     -6.62,
+     -5.77
+    ],
+    [
+     -3.35,
+     15.43
+    ],
+    [
+     32.7,
+     9.93
+    ],
+    [
+     32.88,
+     11.65
+    ],
+    [
+     33.03,
+     12.26
+    ],
+    [
+     -26.14,
+     21.39
+    ],
+    [
+     -47.54,
+     24.68
+    ],
+    [
+     -48.97,
+     14.72
+    ],
+    [
+     -28.24,
+     11.37
+    ],
+    [
+     -13.95,
+     9.06
+    ],
+    [
+     -17.77,
+     -14.43
+    ]
+   ],
+   "min": 0.0,
+   "top": 10.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/36810595"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,48 @@
+{
+ "id": "verde",
+ "building": "b181",
+ "name": "Verde",
+ "address": "",
+ "replaces": [
+  "b181",
+  "b3110"
+ ],
+ "heightM": 73.152,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8f80",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.9,
+     -19.46
+    ],
+    [
+     -16.42,
+     -17.39
+    ],
+    [
+     -13.83,
+     19.85
+    ],
+    [
+     16.45,
+     17.75
+    ]
+   ],
+   "min": 0.0,
+   "top": 73.152
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1311373437"
+ ],
+ "review": "Known building: green glass apartments."
+}

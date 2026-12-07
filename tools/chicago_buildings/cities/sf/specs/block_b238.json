@@ -1,0 +1,66 @@
+{
+ "id": "block_b238",
+ "building": "b238",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b238"
+ ],
+ "heightM": 60.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -8.0,
+     -6.5
+    ],
+    [
+     0.5,
+     2.5
+    ],
+    [
+     -3.5,
+     7.0
+    ],
+    [
+     -0.5,
+     10.0
+    ],
+    [
+     8.5,
+     1.0
+    ],
+    [
+     11.0,
+     3.0
+    ],
+    [
+     12.5,
+     1.5
+    ],
+    [
+     -2.0,
+     -12.5
+    ]
+   ],
+   "min": 0,
+   "top": 60.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/941650784"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

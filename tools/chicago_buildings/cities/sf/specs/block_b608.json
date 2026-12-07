@@ -1,0 +1,64 @@
+{
+ "id": "block_b608",
+ "building": "b608",
+ "name": "1090 Chestnut Street",
+ "address": "1090 Chestnut Street",
+ "replaces": [
+  "b608"
+ ],
+ "heightM": 49.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4bba8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -6.0,
+     18.5
+    ],
+    [
+     11.0,
+     16.0
+    ],
+    [
+     10.0,
+     8.0
+    ],
+    [
+     6.5,
+     8.5
+    ],
+    [
+     4.0,
+     -6.0
+    ],
+    [
+     7.5,
+     -6.5
+    ],
+    [
+     5.5,
+     -18.5
+    ],
+    [
+     -11.5,
+     -16.0
+    ]
+   ],
+   "min": 0,
+   "top": 49.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262741035"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

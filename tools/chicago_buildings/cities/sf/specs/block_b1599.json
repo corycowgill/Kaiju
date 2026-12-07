@@ -1,0 +1,86 @@
+{
+ "id": "block_b1599",
+ "building": "b1599",
+ "name": "311 California Street",
+ "address": "311 California Street",
+ "replaces": [
+  "b1599"
+ ],
+ "heightM": 51.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a6850",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.93,
+     -12.07
+    ],
+    [
+     13.81,
+     -17.03
+    ],
+    [
+     18.32,
+     12.27
+    ],
+    [
+     8.21,
+     13.83
+    ],
+    [
+     6.26,
+     1.46
+    ],
+    [
+     -0.76,
+     2.56
+    ],
+    [
+     1.19,
+     14.92
+    ],
+    [
+     -13.33,
+     17.17
+    ]
+   ],
+   "min": 0.0,
+   "top": 51.0
+  },
+  {
+   "poly": [
+    [
+     6.26,
+     1.46
+    ],
+    [
+     -0.76,
+     2.56
+    ],
+    [
+     1.19,
+     14.92
+    ],
+    [
+     8.21,
+     13.83
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/944032189"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

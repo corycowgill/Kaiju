@@ -1,0 +1,49 @@
+{
+ "id": "san_francisco_proper_hotel",
+ "building": "b2674",
+ "name": "San Francisco Proper Hotel",
+ "address": "1100 Market Street",
+ "replaces": [
+  "b2674"
+ ],
+ "heightM": 47.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c2b49c",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -29.0,
+     3.5
+    ],
+    [
+     -3.0,
+     29.0
+    ],
+    [
+     28.5,
+     -3.0
+    ],
+    [
+     27.5,
+     -5.0
+    ]
+   ],
+   "min": 0,
+   "top": 47.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32864990",
+  "Wikidata Q111393410"
+ ],
+ "review": "Known building: tan flatiron hotel."
+}

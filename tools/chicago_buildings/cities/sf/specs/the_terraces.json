@@ -1,0 +1,70 @@
+{
+ "id": "the_terraces",
+ "building": "b1951",
+ "name": "The Terraces",
+ "address": "1330 Bush Street",
+ "replaces": [
+  "b1951"
+ ],
+ "heightM": 37.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -9.98,
+     -17.03
+    ],
+    [
+     10.44,
+     -20.36
+    ],
+    [
+     16.34,
+     15.52
+    ],
+    [
+     -3.88,
+     18.82
+    ]
+   ],
+   "min": 0.0,
+   "top": 37.0
+  },
+  {
+   "poly": [
+    [
+     -9.98,
+     -17.03
+    ],
+    [
+     -16.52,
+     -15.97
+    ],
+    [
+     -10.62,
+     19.92
+    ],
+    [
+     -3.88,
+     18.82
+    ]
+   ],
+   "min": 0.0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/261256050"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

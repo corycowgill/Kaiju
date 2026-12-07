@@ -1,0 +1,50 @@
+{
+ "id": "new_conservatory_theatre_center",
+ "building": "b3076",
+ "name": "New Conservatory Theatre Center",
+ "address": "25 Van Ness Avenue",
+ "replaces": [
+  "b3076"
+ ],
+ "heightM": 37.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     50.0,
+     11.0
+    ],
+    [
+     44.5,
+     -26.0
+    ],
+    [
+     -50.0,
+     -11.0
+    ],
+    [
+     -44.0,
+     25.5
+    ]
+   ],
+   "min": 0,
+   "top": 37.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35174721",
+  "Wikidata Q12063810",
+  "Wikipedia: New Conservatory Theatre Center"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

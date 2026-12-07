@@ -1,0 +1,88 @@
+{
+ "id": "saint_josephs_arts_society",
+ "building": "b3228",
+ "name": "Saint Joseph's Arts Society",
+ "address": "1401 Howard Street",
+ "replaces": [
+  "b3228"
+ ],
+ "heightM": 47.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.0,
+     -8.5
+    ],
+    [
+     -9.0,
+     8.0
+    ],
+    [
+     -13.0,
+     12.0
+    ],
+    [
+     -3.5,
+     22.0
+    ],
+    [
+     0.5,
+     18.0
+    ],
+    [
+     3.5,
+     21.0
+    ],
+    [
+     1.0,
+     23.5
+    ],
+    [
+     5.5,
+     28.5
+    ],
+    [
+     25.0,
+     9.5
+    ],
+    [
+     19.0,
+     3.0
+    ],
+    [
+     23.5,
+     -1.0
+    ],
+    [
+     11.0,
+     -13.5
+    ],
+    [
+     7.0,
+     -9.5
+    ],
+    [
+     -9.5,
+     -25.0
+    ]
+   ],
+   "min": 0,
+   "top": 47.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/160163535"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

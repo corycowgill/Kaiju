@@ -1,0 +1,48 @@
+{
+ "id": "mandarin_tower",
+ "building": "b1424",
+ "name": "Mandarin Tower",
+ "address": "Stockton Street",
+ "replaces": [
+  "b1424"
+ ],
+ "heightM": 57.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d2c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     22.0
+    ],
+    [
+     13.5,
+     19.0
+    ],
+    [
+     7.5,
+     -22.0
+    ],
+    [
+     -13.5,
+     -19.0
+    ]
+   ],
+   "min": 0,
+   "top": 57.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256730074"
+ ],
+ "review": "Known building: pale apartment tower."
+}

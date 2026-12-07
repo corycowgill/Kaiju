@@ -1,0 +1,100 @@
+{
+ "id": "fontana_east",
+ "building": "b379",
+ "name": "Fontana East",
+ "address": "1000 North Point Street",
+ "replaces": [
+  "b379"
+ ],
+ "heightM": 55.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#ece8dc",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.5,
+     -10.0
+    ],
+    [
+     -25.0,
+     -3.0
+    ],
+    [
+     -27.0,
+     -3.0
+    ],
+    [
+     -26.5,
+     1.5
+    ],
+    [
+     -24.5,
+     1.5
+    ],
+    [
+     -24.0,
+     5.5
+    ],
+    [
+     -12.0,
+     5.0
+    ],
+    [
+     3.0,
+     7.5
+    ],
+    [
+     21.0,
+     13.5
+    ],
+    [
+     22.5,
+     9.0
+    ],
+    [
+     25.0,
+     10.0
+    ],
+    [
+     26.5,
+     5.5
+    ],
+    [
+     24.5,
+     5.0
+    ],
+    [
+     27.5,
+     -1.5
+    ],
+    [
+     17.0,
+     -6.0
+    ],
+    [
+     2.5,
+     -9.5
+    ],
+    [
+     -12.0,
+     -10.5
+    ]
+   ],
+   "min": 0,
+   "top": 55.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32839432"
+ ],
+ "review": "Known building: white curved apartment slab."
+}

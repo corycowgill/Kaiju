@@ -1,0 +1,103 @@
+{
+ "id": "block_b2718",
+ "building": "b2718",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b2718"
+ ],
+ "heightM": 36.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -32.0,
+     39.5
+    ],
+    [
+     -33.5,
+     41.0
+    ],
+    [
+     -22.0,
+     52.5
+    ],
+    [
+     -17.0,
+     48.5
+    ],
+    [
+     -15.5,
+     49.0
+    ],
+    [
+     -10.0,
+     43.5
+    ],
+    [
+     -10.5,
+     41.5
+    ],
+    [
+     53.0,
+     -21.5
+    ],
+    [
+     20.5,
+     -54.5
+    ],
+    [
+     4.5,
+     -38.5
+    ],
+    [
+     25.0,
+     -18.0
+    ],
+    [
+     -18.0,
+     25.0
+    ],
+    [
+     -16.5,
+     26.5
+    ],
+    [
+     -21.0,
+     31.0
+    ],
+    [
+     -23.5,
+     30.0
+    ],
+    [
+     -28.5,
+     35.5
+    ],
+    [
+     -28.5,
+     37.0
+    ],
+    [
+     -31.5,
+     40.0
+    ]
+   ],
+   "min": 0,
+   "top": 36.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/617990577"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

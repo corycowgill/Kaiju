@@ -1,0 +1,71 @@
+{
+ "id": "block_b171",
+ "building": "b171",
+ "name": "160;180 Sansome Street",
+ "address": "160;180 Sansome Street",
+ "replaces": [
+  "b171"
+ ],
+ "heightM": 75.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.0,
+     13.5
+    ],
+    [
+     18.0,
+     11.5
+    ],
+    [
+     13.5,
+     -17.0
+    ],
+    [
+     -17.5,
+     -12.0
+    ],
+    [
+     -14.5,
+     9.0
+    ],
+    [
+     -11.5,
+     8.5
+    ],
+    [
+     -10.5,
+     16.5
+    ],
+    [
+     5.0,
+     14.0
+    ],
+    [
+     4.0,
+     6.5
+    ],
+    [
+     5.0,
+     6.0
+    ]
+   ],
+   "min": 0,
+   "top": 75.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260282401"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

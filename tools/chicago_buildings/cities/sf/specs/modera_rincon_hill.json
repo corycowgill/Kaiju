@@ -1,0 +1,48 @@
+{
+ "id": "modera_rincon_hill",
+ "building": "b2226",
+ "name": "Modera Rincon Hill",
+ "address": "",
+ "replaces": [
+  "b2226"
+ ],
+ "heightM": 42.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -2.0,
+     -29.0
+    ],
+    [
+     -29.0,
+     -2.0
+    ],
+    [
+     2.5,
+     29.5
+    ],
+    [
+     29.5,
+     1.5
+    ]
+   ],
+   "min": 0,
+   "top": 42.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/939497446"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}
