@@ -5,7 +5,8 @@
  "address": "",
  "replaces": [
   "b2105",
-  "b2082"
+  "b2082",
+  "b2117"
  ],
  "heightM": 50.0,
  "massing": "osm building:part",

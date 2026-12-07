@@ -5,7 +5,8 @@
  "address": "300 Montgomery Street",
  "replaces": [
   "b1662",
-  "b234"
+  "b234",
+  "b1633"
  ],
  "heightM": 58.0,
  "massing": "osm building:part",

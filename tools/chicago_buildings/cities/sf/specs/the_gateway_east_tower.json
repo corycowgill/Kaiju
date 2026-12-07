@@ -4,7 +4,8 @@
  "name": "the Gateway East Tower",
  "address": "440 Davis Court",
  "replaces": [
-  "b205"
+  "b205",
+  "b1238"
  ],
  "heightM": 67.0,
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",

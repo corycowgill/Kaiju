@@ -4,7 +4,8 @@
  "name": "Crystal Tower Apartments",
  "address": "",
  "replaces": [
-  "b706"
+  "b706",
+  "b694"
  ],
  "heightM": 39.0,
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",

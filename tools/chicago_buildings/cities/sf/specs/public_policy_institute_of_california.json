@@ -4,7 +4,8 @@
  "name": "Public Policy Institute of California",
  "address": "500 Washington Street",
  "replaces": [
-  "b1315"
+  "b1315",
+  "b1299"
  ],
  "heightM": 33.0,
  "massing": "osm building:part",
