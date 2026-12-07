@@ -1,0 +1,80 @@
+{
+ "id": "blue_hotel",
+ "building": "b2255",
+ "name": "Blue Hotel",
+ "address": "640 O'Farrell Street",
+ "replaces": [
+  "b2255"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.5,
+     -2.5
+    ],
+    [
+     -25.0,
+     4.5
+    ],
+    [
+     -26.5,
+     4.5
+    ],
+    [
+     -23.0,
+     25.0
+    ],
+    [
+     30.0,
+     16.5
+    ],
+    [
+     27.0,
+     -2.0
+    ],
+    [
+     12.0,
+     1.5
+    ],
+    [
+     8.0,
+     -23.0
+    ],
+    [
+     -7.0,
+     -20.5
+    ],
+    [
+     -4.0,
+     -2.5
+    ],
+    [
+     -11.5,
+     -1.5
+    ],
+    [
+     -12.0,
+     -5.0
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/71208652"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

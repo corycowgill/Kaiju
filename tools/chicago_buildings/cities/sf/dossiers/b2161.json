@@ -1,0 +1,59 @@
+{
+ "building": "b2161",
+ "name": "Presidio Graduate School",
+ "osmRef": "way/79377156",
+ "layout": {
+  "xz": [
+   66.6,
+   137.1
+  ],
+  "heightM": 24.0,
+  "levels": 7,
+  "heightSource": "datasf:hgt_median_m+heuristic:neighbour-median+osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -19.0,
+    54.5
+   ],
+   [
+    54.0,
+    -19.0
+   ],
+   [
+    39.5,
+    -33.5
+   ],
+   [
+    33.0,
+    -26.5
+   ],
+   [
+    27.0,
+    -32.5
+   ],
+   [
+    33.5,
+    -39.5
+   ],
+   [
+    18.5,
+    -54.0
+   ],
+   [
+    -54.0,
+    19.5
+   ]
+  ],
+  "areaM2": 5061
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "23"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.0,
+  "osm": 23.0
+ }
+}

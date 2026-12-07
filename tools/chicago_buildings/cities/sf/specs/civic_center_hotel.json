@@ -1,0 +1,72 @@
+{
+ "id": "civic_center_hotel",
+ "building": "b3200",
+ "name": "Civic Center Hotel",
+ "address": "",
+ "replaces": [
+  "b3200"
+ ],
+ "heightM": 16.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.5,
+     -5.0
+    ],
+    [
+     -15.5,
+     10.5
+    ],
+    [
+     4.5,
+     -9.5
+    ],
+    [
+     9.0,
+     -5.0
+    ],
+    [
+     -0.5,
+     4.0
+    ],
+    [
+     16.0,
+     20.5
+    ],
+    [
+     31.5,
+     5.0
+    ],
+    [
+     -5.0,
+     -31.5
+    ],
+    [
+     -11.5,
+     -25.5
+    ],
+    [
+     -10.0,
+     -24.5
+    ]
+   ],
+   "min": 0,
+   "top": 16.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/3437225"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

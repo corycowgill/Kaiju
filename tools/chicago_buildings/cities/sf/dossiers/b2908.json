@@ -1,0 +1,99 @@
+{
+ "building": "b2908",
+ "name": "SF Realtors",
+ "osmRef": "way/239622812",
+ "layout": {
+  "xz": [
+   -305.3,
+   339.0
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "heuristic:neighbour-median+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    2.0,
+    18.5
+   ],
+   [
+    21.0,
+    15.5
+   ],
+   [
+    22.5,
+    16.0
+   ],
+   [
+    24.0,
+    14.5
+   ],
+   [
+    21.5,
+    7.0
+   ],
+   [
+    17.5,
+    -22.0
+   ],
+   [
+    -18.0,
+    -16.0
+   ],
+   [
+    -18.0,
+    -17.5
+   ],
+   [
+    -23.0,
+    -17.0
+   ],
+   [
+    -23.0,
+    -15.5
+   ],
+   [
+    -24.5,
+    -15.0
+   ],
+   [
+    -19.0,
+    21.5
+   ],
+   [
+    -9.5,
+    20.0
+   ],
+   [
+    -8.0,
+    21.5
+   ],
+   [
+    -5.5,
+    21.0
+   ],
+   [
+    -5.0,
+    20.0
+   ],
+   [
+    1.0,
+    20.0
+   ]
+  ],
+  "areaM2": 1605
+ },
+ "podiums": [],
+ "osm": {
+  "name": "SF Realtors",
+  "addr:housenumber": "301",
+  "addr:street": "Grove Street",
+  "building": "yes",
+  "height": "9",
+  "building:levels": "2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5,
+  "osm": 9.0
+ }
+}

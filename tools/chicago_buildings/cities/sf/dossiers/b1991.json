@@ -1,0 +1,77 @@
+{
+ "building": "b1991",
+ "name": "The Francisca Club",
+ "osmRef": "way/79375208",
+ "layout": {
+  "xz": [
+   -93.8,
+   96.2
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "heuristic:neighbour-median+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -4.5,
+    7.5
+   ],
+   [
+    -1.0,
+    30.5
+   ],
+   [
+    5.5,
+    29.5
+   ],
+   [
+    6.5,
+    33.5
+   ],
+   [
+    25.5,
+    30.5
+   ],
+   [
+    22.0,
+    6.0
+   ],
+   [
+    23.0,
+    6.0
+   ],
+   [
+    22.5,
+    3.5
+   ],
+   [
+    -1.0,
+    7.0
+   ],
+   [
+    -7.0,
+    -33.5
+   ],
+   [
+    -26.5,
+    -30.5
+   ],
+   [
+    -20.5,
+    10.0
+   ]
+  ],
+  "areaM2": 1499
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "536",
+  "addr:street": "Mason Street",
+  "building": "yes",
+  "height": "18"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.0,
+  "osm": 18.0
+ }
+}

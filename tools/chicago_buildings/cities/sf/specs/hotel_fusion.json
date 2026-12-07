@@ -1,0 +1,56 @@
+{
+ "id": "hotel_fusion",
+ "building": "b2243",
+ "name": "Hotel Fusion",
+ "address": "",
+ "replaces": [
+  "b2243"
+ ],
+ "heightM": 18.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -36.5,
+     -36.0
+    ],
+    [
+     -30.0,
+     5.0
+    ],
+    [
+     -22.0,
+     3.5
+    ],
+    [
+     -15.5,
+     44.5
+    ],
+    [
+     36.5,
+     36.5
+    ],
+    [
+     23.5,
+     -45.5
+    ]
+   ],
+   "min": 0,
+   "top": 18.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147689070"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

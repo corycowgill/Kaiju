@@ -1,0 +1,152 @@
+{
+ "id": "the_winton_hotel",
+ "building": "b2260",
+ "name": "The Winton Hotel",
+ "address": "433;439;441;443;445 O'Farrell Street",
+ "replaces": [
+  "b2260"
+ ],
+ "heightM": 25.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.5,
+     5.5
+    ],
+    [
+     -26.5,
+     7.0
+    ],
+    [
+     -23.0,
+     6.5
+    ],
+    [
+     -23.0,
+     4.5
+    ],
+    [
+     -20.0,
+     4.0
+    ],
+    [
+     -20.0,
+     3.0
+    ],
+    [
+     -9.0,
+     1.0
+    ],
+    [
+     -9.0,
+     2.0
+    ],
+    [
+     -6.0,
+     1.5
+    ],
+    [
+     -2.5,
+     21.0
+    ],
+    [
+     15.0,
+     18.5
+    ],
+    [
+     12.0,
+     1.0
+    ],
+    [
+     20.0,
+     0.0
+    ],
+    [
+     19.5,
+     -1.5
+    ],
+    [
+     23.0,
+     -2.0
+    ],
+    [
+     23.5,
+     -0.5
+    ],
+    [
+     53.5,
+     -5.0
+    ],
+    [
+     53.0,
+     -6.0
+    ],
+    [
+     54.0,
+     -6.0
+    ],
+    [
+     51.5,
+     -22.0
+    ],
+    [
+     50.5,
+     -22.0
+    ],
+    [
+     50.0,
+     -27.0
+    ],
+    [
+     8.5,
+     -21.0
+    ],
+    [
+     8.5,
+     -22.0
+    ],
+    [
+     -56.5,
+     -11.5
+    ],
+    [
+     -52.0,
+     16.0
+    ],
+    [
+     -34.5,
+     13.5
+    ],
+    [
+     -35.0,
+     10.0
+    ],
+    [
+     -32.5,
+     9.5
+    ],
+    [
+     -33.0,
+     6.5
+    ]
+   ],
+   "min": 0,
+   "top": 25.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260126018"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

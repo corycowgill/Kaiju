@@ -1,0 +1,45 @@
+{
+ "building": "b2948",
+ "name": "Chevron",
+ "osmRef": "way/243356572",
+ "layout": {
+  "xz": [
+   -2.4,
+   348.4
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    5.5,
+    -13.5
+   ],
+   [
+    -13.5,
+    5.0
+   ],
+   [
+    -5.0,
+    13.5
+   ],
+   [
+    13.5,
+    -5.5
+   ]
+  ],
+  "areaM2": 309
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chevron",
+  "building": "roof",
+  "height": "6",
+  "amenity": "fuel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0,
+  "osm": 6.0
+ }
+}

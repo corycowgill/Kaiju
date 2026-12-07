@@ -1,0 +1,78 @@
+{
+ "building": "b2491",
+ "name": "Phoenix Hotel",
+ "osmRef": "way/222244880",
+ "layout": {
+  "xz": [
+   -240.5,
+   227.1
+  ],
+  "heightM": 8.5,
+  "levels": 3,
+  "heightSource": "osm:height+osm:levels merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -12.0,
+    2.5
+   ],
+   [
+    32.5,
+    -4.5
+   ],
+   [
+    28.5,
+    -28.5
+   ],
+   [
+    26.5,
+    -28.0
+   ],
+   [
+    24.0,
+    -45.5
+   ],
+   [
+    -21.5,
+    -39.0
+   ],
+   [
+    -21.0,
+    -37.0
+   ],
+   [
+    -25.0,
+    -36.5
+   ],
+   [
+    -24.5,
+    -32.0
+   ],
+   [
+    -37.5,
+    -30.0
+   ],
+   [
+    -25.5,
+    46.5
+   ],
+   [
+    -5.5,
+    43.5
+   ]
+  ],
+  "areaM2": 3456
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Phoenix Hotel",
+  "addr:housenumber": "601;605",
+  "addr:street": "Eddy Street",
+  "building": "yes",
+  "building:levels": "2",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.5
+ }
+}

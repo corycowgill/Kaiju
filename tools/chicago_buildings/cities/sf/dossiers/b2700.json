@@ -1,0 +1,116 @@
+{
+ "building": "b2700",
+ "name": "Earl Warren Building",
+ "osmRef": "way/260137839",
+ "layout": {
+  "xz": [
+   -235.0,
+   273.3
+  ],
+  "heightM": 27.0,
+  "levels": 8,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    36.0,
+    -21.0
+   ],
+   [
+    37.5,
+    -11.5
+   ],
+   [
+    12.0,
+    -7.5
+   ],
+   [
+    10.5,
+    -17.0
+   ],
+   [
+    -15.5,
+    -13.0
+   ],
+   [
+    -14.0,
+    -3.5
+   ],
+   [
+    -38.5,
+    0.0
+   ],
+   [
+    -40.0,
+    -9.0
+   ],
+   [
+    -54.5,
+    -7.0
+   ],
+   [
+    -52.5,
+    7.0
+   ],
+   [
+    -57.5,
+    8.0
+   ],
+   [
+    -55.0,
+    24.5
+   ],
+   [
+    59.5,
+    7.0
+   ],
+   [
+    57.0,
+    -9.5
+   ],
+   [
+    52.0,
+    -8.5
+   ],
+   [
+    50.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 2978
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Earl Warren Building",
+  "building": "government",
+  "height": "27",
+  "building:levels": "5",
+  "wikidata": "Q1829495"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1829495",
+  "label": "Earl Warren Building",
+  "description": "building in California, United States",
+  "floors": [
+   6
+  ],
+  "year": "1922",
+  "images": [
+   "Earl Warren Building (San Francisco).JPG"
+  ],
+  "enwiki": "Earl Warren Building"
+ },
+ "wikipedia": {
+  "title": "Earl Warren Building",
+  "infoboxImage": "Earl_Warren_Building_(San_Francisco).JPG",
+  "infobox": {
+   "architect": "Bliss & Faville and Page & Turnbull, Inc.",
+   "floor_count": "6"
+  },
+  "lead": "The Earl Warren Building located at 350 McAllister Street in San Francisco, California is the headquarters of the Supreme Court of California. The building was completed in 1922, and is named for 30th governor of California and 14th Chief Justice of the United States, Earl Warren. The Supreme Court first held oral argument in the building in 1923. The building is part of the Ronald M. George State Office Complex (the San Francisco Civic Center Complex) along with the Hiram W. Johnson State Office Building.\n\nThe building's facade features granite and terra-cotta masonry and is done in the Beaux-Arts architectural style. Inside, the courtroom for the Supreme Court is paneled in oak and features a coffered ceiling and a skylight 30 feet in height. A mural above the judges' bench depicts a California landscape. After the 1989 Loma Prieta earthquake, the court vacated the building, eventually returning in 1999."
+ },
+ "heights": {
+  "layout": 27.0,
+  "osm": 27.0
+ }
+}

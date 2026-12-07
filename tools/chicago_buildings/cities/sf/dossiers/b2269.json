@@ -1,0 +1,61 @@
+{
+ "building": "b2269",
+ "name": "The Abbey",
+ "osmRef": "way/260126014",
+ "layout": {
+  "xz": [
+   -144.8,
+   164.7
+  ],
+  "heightM": 19.0,
+  "levels": 6,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    10.5,
+    5.5
+   ],
+   [
+    2.0,
+    7.0
+   ],
+   [
+    1.5,
+    4.5
+   ],
+   [
+    10.0,
+    3.0
+   ],
+   [
+    6.0,
+    -20.5
+   ],
+   [
+    -12.5,
+    -17.0
+   ],
+   [
+    -6.5,
+    20.5
+   ],
+   [
+    12.0,
+    17.5
+   ]
+  ],
+  "areaM2": 702
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Abbey",
+  "building": "yes",
+  "height": "19",
+  "building:levels": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.0,
+  "osm": 19.0
+ }
+}

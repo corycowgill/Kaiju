@@ -1,0 +1,47 @@
+{
+ "id": "golden_gateway_garage",
+ "building": "b1350",
+ "name": "Golden Gateway Garage",
+ "address": "",
+ "replaces": [
+  "b1350"
+ ],
+ "heightM": 6.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "garage",
+  "wall": "#b5b1a7",
+  "glass": "#1f2123",
+  "floorM": 3.2,
+  "bayM": 2.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -96.0,
+     -20.5
+    ],
+    [
+     -84.5,
+     49.5
+    ],
+    [
+     96.0,
+     20.0
+    ],
+    [
+     84.5,
+     -50.0
+    ]
+   ],
+   "min": 0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1177704958"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

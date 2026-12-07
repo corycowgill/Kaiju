@@ -1,0 +1,49 @@
+{
+ "building": "b1189",
+ "name": "Vesuvio",
+ "osmRef": "way/148666783",
+ "layout": {
+  "xz": [
+   -32.5,
+   -95.2
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "osm:height merged x13 (area-weighted)",
+  "footprint": [
+   [
+    -38.5,
+    33.5
+   ],
+   [
+    45.5,
+    19.5
+   ],
+   [
+    47.0,
+    18.0
+   ],
+   [
+    -4.0,
+    -26.5
+   ],
+   [
+    -47.5,
+    -19.5
+   ]
+  ],
+  "areaM2": 3534
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1102;1110;1114;1116;1118",
+  "addr:street": "Grant Avenue",
+  "building": "yes",
+  "height": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.5,
+  "osm": 10.0
+ }
+}

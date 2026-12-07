@@ -1,0 +1,49 @@
+{
+ "building": "b2663",
+ "name": "Monarch",
+ "osmRef": "way/35115846",
+ "layout": {
+  "xz": [
+   -62.6,
+   265.6
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    40.5,
+    -6.0
+   ],
+   [
+    7.0,
+    -40.5
+   ],
+   [
+    -41.0,
+    6.5
+   ],
+   [
+    -24.5,
+    23.5
+   ],
+   [
+    3.0,
+    -3.5
+   ],
+   [
+    20.0,
+    14.0
+   ]
+  ],
+  "areaM2": 2289
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0
+ }
+}

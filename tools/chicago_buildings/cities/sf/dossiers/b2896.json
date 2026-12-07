@@ -1,0 +1,58 @@
+{
+ "building": "b2896",
+ "name": "Bennett Lofts",
+ "osmRef": "way/218185115",
+ "layout": {
+  "xz": [
+   120.4,
+   334.7
+  ],
+  "heightM": 17.5,
+  "levels": 5,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -41.0,
+    7.0
+   ],
+   [
+    -7.0,
+    41.0
+   ],
+   [
+    41.5,
+    -7.5
+   ],
+   [
+    27.5,
+    -21.5
+   ],
+   [
+    25.5,
+    -19.5
+   ],
+   [
+    19.0,
+    -26.0
+   ],
+   [
+    21.0,
+    -28.0
+   ],
+   [
+    7.5,
+    -41.5
+   ]
+  ],
+  "areaM2": 3272
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bennett Lofts",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.5
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "building": "b1698",
+ "name": "Crescent Nob Hill",
+ "osmRef": "way/941568179",
+ "layout": {
+  "xz": [
+   -73.8,
+   26.2
+  ],
+  "heightM": 24.0,
+  "levels": 7,
+  "heightSource": "osm:height+osm:levels merged x2 (area-weighted)",
+  "footprint": [
+   [
+    7.5,
+    6.5
+   ],
+   [
+    8.5,
+    12.5
+   ],
+   [
+    18.0,
+    11.0
+   ],
+   [
+    17.0,
+    5.5
+   ],
+   [
+    20.5,
+    5.0
+   ],
+   [
+    21.5,
+    10.5
+   ],
+   [
+    31.0,
+    9.0
+   ],
+   [
+    25.5,
+    -23.5
+   ],
+   [
+    17.0,
+    -22.0
+   ],
+   [
+    18.0,
+    -16.5
+   ],
+   [
+    13.5,
+    -15.5
+   ],
+   [
+    12.5,
+    -21.5
+   ],
+   [
+    -20.5,
+    -16.5
+   ],
+   [
+    -26.0,
+    -9.5
+   ],
+   [
+    -30.5,
+    -7.5
+   ],
+   [
+    -26.5,
+    23.5
+   ],
+   [
+    -8.0,
+    20.5
+   ],
+   [
+    -9.0,
+    14.0
+   ],
+   [
+    -0.5,
+    7.5
+   ]
+  ],
+  "areaM2": 1842
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Crescent Nob Hill",
+  "addr:housenumber": "875",
+  "addr:street": "California Street",
+  "building": "apartments",
+  "building:levels": "8",
+  "architect": "Robert A.M. Stern Architects, LLP"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.0
+ }
+}

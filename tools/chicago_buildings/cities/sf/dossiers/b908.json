@@ -1,0 +1,61 @@
+{
+ "building": "b908",
+ "name": "Tattoo Boogaloo",
+ "osmRef": "way/257000906",
+ "layout": {
+  "xz": [
+   -62.6,
+   -157.8
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+heuristic:neighbour-median+osm:height merged x21 (area-weighted)",
+  "footprint": [
+   [
+    -24.5,
+    -39.0
+   ],
+   [
+    -10.0,
+    44.5
+   ],
+   [
+    6.5,
+    42.0
+   ],
+   [
+    6.5,
+    41.0
+   ],
+   [
+    23.5,
+    39.0
+   ],
+   [
+    20.5,
+    21.5
+   ],
+   [
+    21.0,
+    21.5
+   ],
+   [
+    10.5,
+    -45.0
+   ]
+  ],
+  "areaM2": 2947
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "24;26;28;30;32;34;46",
+  "addr:street": "Jasper Place",
+  "building": "yes",
+  "height": "13"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5,
+  "osm": 13.0
+ }
+}

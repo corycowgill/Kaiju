@@ -1,0 +1,48 @@
+{
+ "id": "soma_park_inn_civic_center",
+ "building": "b3027",
+ "name": "SoMa Park Inn Civic Center",
+ "address": "101 9th Street",
+ "replaces": [
+  "b3027"
+ ],
+ "heightM": 11.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     4.5,
+     -38.5
+    ],
+    [
+     -39.0,
+     3.5
+    ],
+    [
+     -3.5,
+     38.5
+    ],
+    [
+     39.0,
+     -4.0
+    ]
+   ],
+   "min": 0,
+   "top": 11.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/12657684"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,60 @@
+{
+ "building": "b2705",
+ "name": "Filipino Education Center",
+ "osmRef": "way/243353700",
+ "layout": {
+  "xz": [
+   71.7,
+   274.0
+  ],
+  "heightM": 4.0,
+  "levels": 1,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    6.0,
+    19.5
+   ],
+   [
+    25.0,
+    0.5
+   ],
+   [
+    7.5,
+    -17.0
+   ],
+   [
+    3.0,
+    -12.5
+   ],
+   [
+    -4.5,
+    -20.0
+   ],
+   [
+    -24.5,
+    -0.5
+   ],
+   [
+    -16.0,
+    8.0
+   ],
+   [
+    -10.5,
+    2.5
+   ]
+  ],
+  "areaM2": 970
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Filipino Education Center",
+  "building": "school",
+  "height": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 4.0,
+  "osm": 4.0
+ }
+}

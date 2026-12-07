@@ -1,0 +1,56 @@
+{
+ "id": "chinese_hospital",
+ "building": "b1363",
+ "name": "Chinese Hospital",
+ "address": "",
+ "replaces": [
+  "b1363"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.0,
+     21.0
+    ],
+    [
+     26.5,
+     16.0
+    ],
+    [
+     20.0,
+     -23.5
+    ],
+    [
+     -27.0,
+     -16.0
+    ],
+    [
+     -21.5,
+     17.5
+    ],
+    [
+     -4.0,
+     15.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/403167643"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,59 @@
+{
+ "building": "b2861",
+ "name": "Wells Fargo",
+ "osmRef": "way/35112065",
+ "layout": {
+  "xz": [
+   -200.6,
+   322.9
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    19.0,
+    -24.5
+   ],
+   [
+    -18.5,
+    -18.5
+   ],
+   [
+    2.0,
+    2.0
+   ],
+   [
+    -8.5,
+    13.0
+   ],
+   [
+    -33.0,
+    -11.0
+   ],
+   [
+    -43.5,
+    -0.5
+   ],
+   [
+    0.5,
+    43.0
+   ],
+   [
+    43.5,
+    0.5
+   ]
+  ],
+  "areaM2": 2758
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1234",
+  "addr:street": "Market Street",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

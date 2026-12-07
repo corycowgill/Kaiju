@@ -1,0 +1,45 @@
+{
+ "building": "b1422",
+ "name": "Edwin and Anita Lee Newcomer School",
+ "osmRef": "way/256072720",
+ "layout": {
+  "xz": [
+   4.4,
+   -38.8
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    39.5,
+    -23.5
+   ],
+   [
+    -45.0,
+    -10.0
+   ],
+   [
+    -39.5,
+    24.0
+   ],
+   [
+    45.0,
+    10.0
+   ]
+  ],
+  "areaM2": 2928
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "660;662;664;668;670",
+  "addr:street": "Clay Street",
+  "building": "yes",
+  "height": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5,
+  "osm": 11.0
+ }
+}

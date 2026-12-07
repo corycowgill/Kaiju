@@ -1,0 +1,127 @@
+{
+ "id": "nob_hill_place_apartments",
+ "building": "b1675",
+ "name": "Nob Hill Place Apartments",
+ "address": "1155 Jones Street",
+ "replaces": [
+  "b1675"
+ ],
+ "heightM": 17.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.5,
+     -7.0
+    ],
+    [
+     -20.5,
+     -7.5
+    ],
+    [
+     -20.0,
+     -3.5
+    ],
+    [
+     -21.0,
+     -3.5
+    ],
+    [
+     -19.0,
+     7.0
+    ],
+    [
+     -9.0,
+     5.5
+    ],
+    [
+     -8.5,
+     8.0
+    ],
+    [
+     -2.0,
+     7.0
+    ],
+    [
+     -3.0,
+     0.5
+    ],
+    [
+     0.0,
+     -0.5
+    ],
+    [
+     1.0,
+     9.5
+    ],
+    [
+     1.5,
+     13.0
+    ],
+    [
+     2.0,
+     12.5
+    ],
+    [
+     3.5,
+     21.5
+    ],
+    [
+     11.5,
+     20.0
+    ],
+    [
+     11.0,
+     17.5
+    ],
+    [
+     15.0,
+     17.0
+    ],
+    [
+     15.5,
+     19.5
+    ],
+    [
+     23.0,
+     18.0
+    ],
+    [
+     16.0,
+     -23.0
+    ],
+    [
+     -1.5,
+     -20.5
+    ],
+    [
+     -5.5,
+     -20.0
+    ],
+    [
+     -6.0,
+     -21.0
+    ],
+    [
+     -23.5,
+     -18.0
+    ]
+   ],
+   "min": 0,
+   "top": 17.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/259917765"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,49 @@
+{
+ "building": "b2941",
+ "name": "Station I",
+ "osmRef": "way/580855918",
+ "layout": {
+  "xz": [
+   -142.6,
+   347.0
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -24.5,
+    -1.5
+   ],
+   [
+    0.5,
+    24.5
+   ],
+   [
+    24.5,
+    1.5
+   ],
+   [
+    8.0,
+    -16.0
+   ],
+   [
+    -2.0,
+    -7.0
+   ],
+   [
+    -10.5,
+    -15.5
+   ]
+  ],
+  "areaM2": 1049
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

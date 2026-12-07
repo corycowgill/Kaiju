@@ -1,0 +1,72 @@
+{
+ "id": "hotel_ikon",
+ "building": "b1927",
+ "name": "Hotel Ikon",
+ "address": "323;325;333 Sutter Street",
+ "replaces": [
+  "b1927"
+ ],
+ "heightM": 21.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     15.5,
+     -23.5
+    ],
+    [
+     -23.0,
+     -17.5
+    ],
+    [
+     -17.0,
+     18.5
+    ],
+    [
+     -11.0,
+     17.5
+    ],
+    [
+     -10.5,
+     22.5
+    ],
+    [
+     23.0,
+     17.0
+    ],
+    [
+     21.0,
+     3.5
+    ],
+    [
+     -4.0,
+     7.5
+    ],
+    [
+     -5.0,
+     2.5
+    ],
+    [
+     19.5,
+     -1.5
+    ]
+   ],
+   "min": 0,
+   "top": 21.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/172250618"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

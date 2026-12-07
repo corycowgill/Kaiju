@@ -1,0 +1,154 @@
+{
+ "building": "b1879",
+ "name": "Orchard Hotel",
+ "osmRef": "way/256499427",
+ "layout": {
+  "xz": [
+   -66.0,
+   71.9
+  ],
+  "heightM": 22.5,
+  "levels": 7,
+  "heightSource": "osm:height+osm:levels+osm:part height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -39.0,
+    -37.0
+   ],
+   [
+    -36.0,
+    -15.0
+   ],
+   [
+    8.5,
+    -21.5
+   ],
+   [
+    9.5,
+    -15.5
+   ],
+   [
+    -34.0,
+    -9.0
+   ],
+   [
+    -28.5,
+    26.0
+   ],
+   [
+    13.0,
+    19.5
+   ],
+   [
+    16.5,
+    40.5
+   ],
+   [
+    18.5,
+    40.0
+   ],
+   [
+    15.5,
+    21.5
+   ],
+   [
+    24.5,
+    20.0
+   ],
+   [
+    20.0,
+    -7.0
+   ],
+   [
+    32.5,
+    -9.0
+   ],
+   [
+    32.0,
+    -12.0
+   ],
+   [
+    27.5,
+    -11.5
+   ],
+   [
+    22.5,
+    -46.0
+   ]
+  ],
+  "areaM2": 3520
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Orchard Hotel",
+  "addr:housenumber": "665",
+  "addr:street": "Bush Street",
+  "building": "yes",
+  "height": "32",
+  "wikidata": "Q111395295",
+  "website": "https://www.theorchardhotel.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/1186086084",
+   "poly": [
+    [
+     32.11,
+     -11.97
+    ],
+    [
+     32.71,
+     -8.21
+    ],
+    [
+     20.99,
+     -6.34
+    ],
+    [
+     25.34,
+     20.79
+    ],
+    [
+     16.2,
+     22.25
+    ],
+    [
+     19.03,
+     39.94
+    ],
+    [
+     16.48,
+     40.35
+    ],
+    [
+     13.11,
+     19.32
+    ],
+    [
+     10.0,
+     -0.14
+    ],
+    [
+     8.7,
+     -8.25
+    ]
+   ],
+   "top": 25.2,
+   "min": 0.0,
+   "areaM2": 462
+  }
+ ],
+ "partsCoverage": 0.13,
+ "partsTopM": 25.2,
+ "wikidata": {
+  "id": "Q111395295",
+  "label": "Orchard Hotel",
+  "description": "hotel in San Francisco, United States"
+ },
+ "heights": {
+  "layout": 22.5,
+  "osm": 32.0,
+  "parts": 25.2
+ }
+}

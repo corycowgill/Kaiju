@@ -1,0 +1,55 @@
+{
+ "building": "b1723",
+ "name": "Crocker Garage",
+ "osmRef": "way/151316283",
+ "layout": {
+  "xz": [
+   -118.5,
+   33.7
+  ],
+  "heightM": 19.0,
+  "levels": 6,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    4.0,
+    22.0
+   ],
+   [
+    0.0,
+    -2.5
+   ],
+   [
+    31.5,
+    -7.5
+   ],
+   [
+    28.0,
+    -26.5
+   ],
+   [
+    -34.5,
+    -16.5
+   ],
+   [
+    -27.5,
+    27.0
+   ]
+  ],
+  "areaM2": 2015
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Crocker Garage",
+  "addr:housenumber": "1045",
+  "addr:street": "California Street",
+  "building": "parking",
+  "height": "14",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.0,
+  "osm": 14.0
+ }
+}

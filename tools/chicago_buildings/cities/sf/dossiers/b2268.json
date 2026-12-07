@@ -1,0 +1,85 @@
+{
+ "building": "b2268",
+ "name": "The Monarch Hotel",
+ "osmRef": "way/256917824",
+ "layout": {
+  "xz": [
+   -276.5,
+   164.8
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    18.0,
+    -22.0
+   ],
+   [
+    -23.5,
+    -15.0
+   ],
+   [
+    -21.0,
+    2.0
+   ],
+   [
+    -16.0,
+    1.5
+   ],
+   [
+    -15.5,
+    6.0
+   ],
+   [
+    -11.5,
+    5.0
+   ],
+   [
+    -10.5,
+    11.5
+   ],
+   [
+    -15.5,
+    12.5
+   ],
+   [
+    -14.0,
+    21.0
+   ],
+   [
+    23.5,
+    15.0
+   ],
+   [
+    21.5,
+    3.0
+   ],
+   [
+    18.0,
+    3.5
+   ],
+   [
+    15.5,
+    -10.5
+   ],
+   [
+    19.5,
+    -11.0
+   ]
+  ],
+  "areaM2": 1394
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1029;1031;1033;1035",
+  "addr:street": "Geary Street",
+  "building": "apartments",
+  "height": "22"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.0,
+  "osm": 22.0
+ }
+}

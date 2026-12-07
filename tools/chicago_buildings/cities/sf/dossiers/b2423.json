@@ -1,0 +1,55 @@
+{
+ "building": "b2423",
+ "name": "Tenderloin Police Station",
+ "osmRef": "way/35095789",
+ "layout": {
+  "xz": [
+   -149.1,
+   207.1
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -27.0,
+    -10.5
+   ],
+   [
+    -23.5,
+    10.5
+   ],
+   [
+    -15.5,
+    9.0
+   ],
+   [
+    -14.0,
+    17.0
+   ],
+   [
+    26.5,
+    10.5
+   ],
+   [
+    22.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 1370
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Tenderloin Police Station",
+  "addr:housenumber": "301",
+  "addr:street": "Eddy Street",
+  "building": "yes",
+  "height": "6",
+  "amenity": "police"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.0,
+  "osm": 6.0
+ }
+}

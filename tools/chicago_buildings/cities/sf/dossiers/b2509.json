@@ -1,0 +1,154 @@
+{
+ "building": "b2509",
+ "name": "Warfield Theatre",
+ "osmRef": "way/206723692",
+ "layout": {
+  "xz": [
+   -102.0,
+   229.0
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -19.5,
+    32.0
+   ],
+   [
+    -10.0,
+    30.5
+   ],
+   [
+    24.0,
+    -2.0
+   ],
+   [
+    0.5,
+    -25.0
+   ],
+   [
+    0.0,
+    -29.0
+   ],
+   [
+    -28.5,
+    -24.0
+   ]
+  ],
+  "areaM2": 1903
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Warfield Theatre",
+  "addr:housenumber": "982",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "22",
+  "building:levels": "9",
+  "wikidata": "Q7773549",
+  "wikipedia": "en:Warfield Theatre",
+  "website": "http://thewarfieldtheatre.com/",
+  "amenity": "theatre"
+ },
+ "parts": [
+  {
+   "osm": "way/1258054092",
+   "poly": [
+    [
+     -21.42,
+     15.88
+    ],
+    [
+     -18.35,
+     15.48
+    ],
+    [
+     -12.84,
+     18.86
+    ],
+    [
+     16.44,
+     -9.26
+    ],
+    [
+     23.79,
+     -2.18
+    ],
+    [
+     -9.88,
+     30.32
+    ],
+    [
+     -18.89,
+     31.71
+    ]
+   ],
+   "top": 32.4,
+   "min": 0.0,
+   "areaM2": 572
+  },
+  {
+   "osm": "way/1258054093",
+   "poly": [
+    [
+     16.44,
+     -9.26
+    ],
+    [
+     0.28,
+     -24.8
+    ],
+    [
+     -0.14,
+     -28.82
+    ],
+    [
+     -27.84,
+     -24.28
+    ],
+    [
+     -21.42,
+     15.88
+    ],
+    [
+     -18.35,
+     15.48
+    ],
+    [
+     -12.84,
+     18.86
+    ]
+   ],
+   "top": 10.8,
+   "min": 0.0,
+   "areaM2": 1278
+  }
+ ],
+ "partsCoverage": 0.97,
+ "partsTopM": 32.4,
+ "wikidata": {
+  "id": "Q7773549",
+  "label": "The Warfield",
+  "description": "music venue, former theater and movie theater, in San Francisco, California",
+  "year": "1922",
+  "images": [
+   "San Francisco Warfield.jpg"
+  ],
+  "commonsCategory": "Warfield Theatre",
+  "enwiki": "Warfield Theatre"
+ },
+ "wikipedia": {
+  "title": "Warfield Theatre",
+  "infoboxImage": "San Francisco Warfield.jpg",
+  "infobox": {
+   "architect": "| public_transit = Powell"
+  },
+  "lead": "The Warfield Theatre, colloquially called The Warfield, is a 2,454 capacity event venue located in the Theatre District in downtown San Francisco, California, United States. It was built as a vaudeville theater and opened as the Loews Warfield on May 13, 1922."
+ },
+ "heights": {
+  "layout": 22.0,
+  "osm": 22.0,
+  "parts": 32.4
+ }
+}

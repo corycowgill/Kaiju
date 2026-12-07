@@ -1,0 +1,47 @@
+{
+ "building": "b2646",
+ "name": "UC Law San Francisco Cotchett Law Center",
+ "osmRef": "way/397007754",
+ "layout": {
+  "xz": [
+   -206.3,
+   259.8
+  ],
+  "heightM": 19.0,
+  "levels": 6,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    16.0,
+    17.5
+   ],
+   [
+    9.5,
+    -22.0
+   ],
+   [
+    -16.5,
+    -17.5
+   ],
+   [
+    -10.0,
+    22.0
+   ]
+  ],
+  "areaM2": 1056
+ },
+ "podiums": [],
+ "osm": {
+  "name": "UC Law San Francisco Cotchett Law Center",
+  "addr:housenumber": "333",
+  "addr:street": "Golden Gate Avenue",
+  "building": "university",
+  "height": "19",
+  "building:levels": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.0,
+  "osm": 19.0
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "building": "b2694",
+ "name": "Yerba Buena Lofts",
+ "osmRef": "way/149086544",
+ "layout": {
+  "xz": [
+   41.1,
+   271.4
+  ],
+  "heightM": 26.0,
+  "levels": 8,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -2.0,
+    -33.0
+   ],
+   [
+    -0.5,
+    -31.0
+   ],
+   [
+    -6.5,
+    -25.0
+   ],
+   [
+    -8.0,
+    -27.0
+   ],
+   [
+    -24.5,
+    -10.5
+   ],
+   [
+    -22.5,
+    -8.0
+   ],
+   [
+    -28.5,
+    -2.5
+   ],
+   [
+    -30.5,
+    -4.5
+   ],
+   [
+    -54.0,
+    18.5
+   ],
+   [
+    -19.0,
+    53.5
+   ],
+   [
+    54.0,
+    -18.5
+   ],
+   [
+    19.0,
+    -53.5
+   ]
+  ],
+  "areaM2": 5030
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Yerba Buena Lofts",
+  "addr:housenumber": "855",
+  "addr:street": "Folsom Street",
+  "building": "apartments",
+  "height": "26"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 26.0,
+  "osm": 26.0
+ }
+}

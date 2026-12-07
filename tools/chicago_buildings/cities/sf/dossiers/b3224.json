@@ -1,0 +1,47 @@
+{
+ "building": "b3224",
+ "name": "PPG Paints",
+ "osmRef": "way/260472214",
+ "layout": {
+  "xz": [
+   0.6,
+   429.0
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    12.5,
+    23.5
+   ],
+   [
+    23.5,
+    12.0
+   ],
+   [
+    -12.0,
+    -23.0
+   ],
+   [
+    -23.5,
+    -11.5
+   ]
+  ],
+  "areaM2": 805
+ },
+ "podiums": [],
+ "osm": {
+  "name": "PPG Paints",
+  "addr:housenumber": "548",
+  "addr:street": "7th Street",
+  "building": "yes",
+  "height": "6",
+  "website": "https://www.ppgpaints.com/store-locator/us/california/san-francisco/ppg-paints-21443"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0,
+  "osm": 6.0
+ }
+}

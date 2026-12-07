@@ -1,0 +1,92 @@
+{
+ "id": "the_palace_at_washington_square",
+ "building": "b860",
+ "name": "The Palace at Washington Square",
+ "address": "601 Columbus Avenue",
+ "replaces": [
+  "b860"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -8.5,
+     -28.0
+    ],
+    [
+     -8.0,
+     -23.5
+    ],
+    [
+     -15.5,
+     -22.0
+    ],
+    [
+     -16.5,
+     -26.5
+    ],
+    [
+     -26.5,
+     -25.0
+    ],
+    [
+     -22.5,
+     0.5
+    ],
+    [
+     -21.0,
+     0.0
+    ],
+    [
+     -19.0,
+     10.5
+    ],
+    [
+     0.0,
+     7.5
+    ],
+    [
+     3.0,
+     28.5
+    ],
+    [
+     25.5,
+     25.5
+    ],
+    [
+     21.0,
+     -6.5
+    ],
+    [
+     19.5,
+     -6.0
+    ],
+    [
+     16.0,
+     -24.0
+    ],
+    [
+     8.5,
+     -30.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1395041690"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

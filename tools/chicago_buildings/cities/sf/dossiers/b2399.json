@@ -1,0 +1,46 @@
+{
+ "building": "b2399",
+ "name": "Yale Hotel",
+ "osmRef": "way/360267437",
+ "layout": {
+  "xz": [
+   -237.0,
+   200.8
+  ],
+  "heightM": 8.5,
+  "levels": 3,
+  "heightSource": "osm:height+osm:levels merged x4 (area-weighted)",
+  "footprint": [
+   [
+    11.0,
+    -20.0
+   ],
+   [
+    -16.5,
+    -16.0
+   ],
+   [
+    -10.0,
+    20.5
+   ],
+   [
+    16.0,
+    16.5
+   ]
+  ],
+  "areaM2": 999
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "645",
+  "addr:street": "Larkin Street",
+  "building": "yes",
+  "height": "7",
+  "building:levels": "1"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.5,
+  "osm": 7.0
+ }
+}

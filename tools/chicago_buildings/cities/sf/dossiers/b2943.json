@@ -1,0 +1,55 @@
+{
+ "building": "b2943",
+ "name": "Antonio's Antiques",
+ "osmRef": "way/243353690",
+ "layout": {
+  "xz": [
+   72.8,
+   346.7
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    3.5,
+    -29.5
+   ],
+   [
+    -29.5,
+    3.5
+   ],
+   [
+    -3.5,
+    30.0
+   ],
+   [
+    7.0,
+    19.5
+   ],
+   [
+    3.5,
+    16.0
+   ],
+   [
+    26.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 1586
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Antonio's Antiques",
+  "addr:housenumber": "701",
+  "addr:street": "Bryant Street",
+  "building": "yes",
+  "height": "13",
+  "website": "https://www.facebook.com/pages/Antonios-Antiques/141742059205605"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5,
+  "osm": 13.0
+ }
+}

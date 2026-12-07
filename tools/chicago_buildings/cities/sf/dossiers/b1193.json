@@ -1,0 +1,48 @@
+{
+ "building": "b1193",
+ "name": "Chinatown Public Health Center",
+ "osmRef": "way/206652621",
+ "layout": {
+  "xz": [
+   -124.0,
+   -93.2
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -21.0,
+    14.0
+   ],
+   [
+    24.5,
+    7.5
+   ],
+   [
+    21.0,
+    -14.0
+   ],
+   [
+    -24.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 994
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chinatown Public Health Center",
+  "addr:housenumber": "1490",
+  "addr:street": "Mason Street",
+  "building": "yes",
+  "height": "18",
+  "building:levels": "3",
+  "amenity": "clinic"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.0,
+  "osm": 18.0
+ }
+}

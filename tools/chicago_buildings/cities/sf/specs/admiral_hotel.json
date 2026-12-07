@@ -1,0 +1,96 @@
+{
+ "id": "admiral_hotel",
+ "building": "b2242",
+ "name": "Admiral Hotel",
+ "address": "535 Leavenworth Street",
+ "replaces": [
+  "b2242"
+ ],
+ "heightM": 18.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.5,
+     -12.0
+    ],
+    [
+     -19.0,
+     -9.0
+    ],
+    [
+     -15.5,
+     12.0
+    ],
+    [
+     -6.5,
+     10.5
+    ],
+    [
+     -6.5,
+     7.5
+    ],
+    [
+     8.5,
+     5.0
+    ],
+    [
+     9.5,
+     9.5
+    ],
+    [
+     5.5,
+     10.5
+    ],
+    [
+     5.0,
+     8.5
+    ],
+    [
+     -1.5,
+     9.5
+    ],
+    [
+     0.5,
+     22.0
+    ],
+    [
+     -3.5,
+     22.5
+    ],
+    [
+     -2.5,
+     31.0
+    ],
+    [
+     22.5,
+     27.0
+    ],
+    [
+     12.5,
+     -32.5
+    ],
+    [
+     -4.0,
+     -30.0
+    ]
+   ],
+   "min": 0,
+   "top": 18.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/71208651"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

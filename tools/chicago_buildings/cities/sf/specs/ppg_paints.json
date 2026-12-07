@@ -1,0 +1,48 @@
+{
+ "id": "ppg_paints",
+ "building": "b3224",
+ "name": "PPG Paints",
+ "address": "548 7th Street",
+ "replaces": [
+  "b3224"
+ ],
+ "heightM": 6.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d0b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     12.5,
+     23.5
+    ],
+    [
+     23.5,
+     12.0
+    ],
+    [
+     -12.0,
+     -23.0
+    ],
+    [
+     -23.5,
+     -11.5
+    ]
+   ],
+   "min": 0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260472214"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

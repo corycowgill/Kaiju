@@ -1,0 +1,45 @@
+{
+ "building": "b3241",
+ "name": "Mission Walk",
+ "osmRef": "way/56656119",
+ "layout": {
+  "xz": [
+   136.3,
+   432.5
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    1.0,
+    -35.0
+   ],
+   [
+    -35.0,
+    0.0
+   ],
+   [
+    -1.0,
+    35.0
+   ],
+   [
+    35.0,
+    0.0
+   ]
+  ],
+  "areaM2": 2450
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mission Walk",
+  "addr:housenumber": "330",
+  "addr:street": "Berry Street",
+  "building": "apartments",
+  "building:levels": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

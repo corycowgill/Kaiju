@@ -1,0 +1,88 @@
+{
+ "id": "maltby_electric_supply_co_inc",
+ "building": "b3057",
+ "name": "Maltby Electric Supply Co., Inc.",
+ "address": "336 7th Street",
+ "replaces": [
+  "b3057"
+ ],
+ "heightM": 8.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -54.5,
+     -20.5
+    ],
+    [
+     19.5,
+     54.0
+    ],
+    [
+     53.5,
+     20.5
+    ],
+    [
+     22.0,
+     -12.0
+    ],
+    [
+     3.5,
+     5.5
+    ],
+    [
+     -6.0,
+     -4.5
+    ],
+    [
+     12.5,
+     -22.0
+    ],
+    [
+     1.0,
+     -33.0
+    ],
+    [
+     -16.5,
+     -15.5
+    ],
+    [
+     -22.0,
+     -21.0
+    ],
+    [
+     -9.0,
+     -33.0
+    ],
+    [
+     -20.0,
+     -44.5
+    ],
+    [
+     -33.0,
+     -32.0
+    ],
+    [
+     -37.5,
+     -37.0
+    ]
+   ],
+   "min": 0,
+   "top": 8.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/243357039"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

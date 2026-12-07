@@ -1,0 +1,96 @@
+{
+ "id": "jones_hotel",
+ "building": "b2231",
+ "name": "Jones Hotel",
+ "address": "550 O'Farrell Street",
+ "replaces": [
+  "b2231"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -35.0,
+     7.5
+    ],
+    [
+     -52.0,
+     11.0
+    ],
+    [
+     -45.5,
+     50.5
+    ],
+    [
+     58.5,
+     34.0
+    ],
+    [
+     45.0,
+     -50.0
+    ],
+    [
+     27.0,
+     -47.0
+    ],
+    [
+     32.0,
+     -13.0
+    ],
+    [
+     34.5,
+     -13.5
+    ],
+    [
+     36.0,
+     -4.0
+    ],
+    [
+     10.5,
+     0.0
+    ],
+    [
+     12.0,
+     7.0
+    ],
+    [
+     -4.5,
+     9.5
+    ],
+    [
+     -5.5,
+     2.5
+    ],
+    [
+     -31.0,
+     6.5
+    ],
+    [
+     -31.0,
+     9.0
+    ],
+    [
+     -35.0,
+     9.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/71209419"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

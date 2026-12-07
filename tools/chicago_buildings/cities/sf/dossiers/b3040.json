@@ -1,0 +1,61 @@
+{
+ "building": "b3040",
+ "name": "Plaid",
+ "osmRef": "way/243357382",
+ "layout": {
+  "xz": [
+   -28.0,
+   376.5
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -41.0,
+    17.5
+   ],
+   [
+    -19.5,
+    39.5
+   ],
+   [
+    41.0,
+    -18.0
+   ],
+   [
+    18.0,
+    -41.0
+   ]
+  ],
+  "areaM2": 2635
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Plaid",
+  "addr:housenumber": "1098",
+  "addr:street": "Harrison Street",
+  "building": "yes",
+  "height": "9",
+  "wikidata": "Q30610132",
+  "wikipedia": "en:Plaid Inc.",
+  "website": "https://plaid.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q30610132",
+  "label": "Plaid",
+  "description": "financial technology company specializing in bank login verification",
+  "year": "2013",
+  "commonsCategory": "Plaid Inc.",
+  "enwiki": "Plaid Inc."
+ },
+ "wikipedia": {
+  "title": "Plaid Inc.",
+  "lead": "Plaid Inc. is an American financial services company based in San Francisco, California. The company builds a data transfer network that powers fintech and digital finance products.\n\nPlaid's product, a technology platform, enables applications to connect with users' bank accounts. It allows consumers and businesses to interact with their bank accounts, check balances, and make payments through different financial technology applications. The company operates in the US, Canada, the UK, France, Spain, Ireland, and the Netherlands."
+ },
+ "heights": {
+  "layout": 9.0,
+  "osm": 9.0
+ }
+}

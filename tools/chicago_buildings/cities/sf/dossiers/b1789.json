@@ -1,0 +1,62 @@
+{
+ "building": "b1789",
+ "name": "525",
+ "osmRef": "way/260181665",
+ "layout": {
+  "xz": [
+   -53.4,
+   49.0
+  ],
+  "heightM": 21.0,
+  "levels": 6,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    10.0,
+    10.0
+   ],
+   [
+    10.0,
+    11.0
+   ],
+   [
+    17.0,
+    9.5
+   ],
+   [
+    13.0,
+    -14.5
+   ],
+   [
+    -16.5,
+    -10.0
+   ],
+   [
+    -15.0,
+    1.5
+   ],
+   [
+    -10.5,
+    0.5
+   ],
+   [
+    -8.5,
+    13.0
+   ]
+  ],
+  "areaM2": 668
+ },
+ "podiums": [],
+ "osm": {
+  "name": "525",
+  "addr:housenumber": "525",
+  "addr:street": "Stockton Street",
+  "building": "apartments",
+  "height": "19"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 21.0,
+  "osm": 19.0
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "building": "b2602",
+ "name": "Lamplighters Music Theatre",
+ "osmRef": "way/147689540",
+ "layout": {
+  "xz": [
+   169.6,
+   248.8
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x7 (area-weighted)",
+  "footprint": [
+   [
+    15.0,
+    -32.0
+   ],
+   [
+    -32.0,
+    15.0
+   ],
+   [
+    -15.0,
+    32.0
+   ],
+   [
+    6.5,
+    10.5
+   ],
+   [
+    2.0,
+    6.0
+   ],
+   [
+    8.0,
+    0.0
+   ],
+   [
+    12.5,
+    4.5
+   ],
+   [
+    32.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 1544
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Lamplighters Music Theatre",
+  "addr:housenumber": "469",
+  "addr:street": "Bryant Street",
+  "building": "yes",
+  "height": "7",
+  "website": "https://lamplighters.org/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.0,
+  "osm": 7.0
+ }
+}

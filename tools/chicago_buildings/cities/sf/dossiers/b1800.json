@@ -1,0 +1,83 @@
+{
+ "building": "b1800",
+ "name": "svb",
+ "osmRef": "way/93817360",
+ "layout": {
+  "xz": [
+   73.6,
+   53.3
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -8.0,
+    -8.0
+   ],
+   [
+    -10.0,
+    -5.5
+   ],
+   [
+    -11.5,
+    1.0
+   ],
+   [
+    -10.5,
+    4.5
+   ],
+   [
+    -6.5,
+    9.5
+   ],
+   [
+    0.0,
+    11.5
+   ],
+   [
+    6.5,
+    9.5
+   ],
+   [
+    10.5,
+    4.0
+   ],
+   [
+    11.5,
+    0.5
+   ],
+   [
+    10.0,
+    -6.0
+   ],
+   [
+    7.5,
+    -8.5
+   ],
+   [
+    1.5,
+    -11.0
+   ],
+   [
+    -2.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 390
+ },
+ "podiums": [],
+ "osm": {
+  "name": "svb",
+  "addr:housenumber": "532",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "6",
+  "architect": "Skidmore, Owings & Merrill"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0,
+  "osm": 6.0
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "id": "united_playaz",
+ "building": "b2813",
+ "name": "United Playaz",
+ "address": "1038 Howard Street",
+ "replaces": [
+  "b2813"
+ ],
+ "heightM": 6.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.5,
+     -8.0
+    ],
+    [
+     -20.0,
+     -0.5
+    ],
+    [
+     -1.0,
+     19.0
+    ],
+    [
+     7.0,
+     11.0
+    ],
+    [
+     8.0,
+     11.5
+    ],
+    [
+     9.5,
+     10.0
+    ],
+    [
+     9.0,
+     9.0
+    ],
+    [
+     10.5,
+     8.0
+    ],
+    [
+     11.5,
+     8.0
+    ],
+    [
+     12.5,
+     7.0
+    ],
+    [
+     12.5,
+     5.5
+    ],
+    [
+     19.0,
+     -1.0
+    ],
+    [
+     0.0,
+     -20.0
+    ],
+    [
+     -6.5,
+     -14.0
+    ],
+    [
+     -5.5,
+     -13.0
+    ],
+    [
+     -12.0,
+     -7.0
+    ]
+   ],
+   "min": 0,
+   "top": 6.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260358486"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

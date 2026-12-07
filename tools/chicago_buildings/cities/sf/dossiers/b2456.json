@@ -1,0 +1,54 @@
+{
+ "building": "b2456",
+ "name": "Sacred Heart Cathedral Preparatory School",
+ "osmRef": "way/256487848",
+ "layout": {
+  "xz": [
+   -329.2,
+   215.7
+  ],
+  "heightM": 16.0,
+  "levels": 5,
+  "heightSource": "datasf:hgt_median_m merged x2 (area-weighted)",
+  "footprint": [
+   [
+    44.0,
+    11.5
+   ],
+   [
+    38.0,
+    -24.5
+   ],
+   [
+    -43.5,
+    -11.0
+   ],
+   [
+    -37.5,
+    25.0
+   ]
+  ],
+  "areaM2": 3015
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Sacred Heart Cathedral Preparatory School",
+  "building": "school",
+  "wikidata": "Q7397118"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7397118",
+  "label": "Sacred Heart Cathedral Preparatory",
+  "description": "co-ed Catholic school in San Francisco, California, United States",
+  "year": "1987",
+  "enwiki": "Sacred Heart Cathedral Preparatory"
+ },
+ "wikipedia": {
+  "title": "Sacred Heart Cathedral Preparatory",
+  "lead": "Sacred Heart Cathedral Preparatory, commonly known as SHC, is a Catholic school located in the Cathedral Hill neighborhood of San Francisco, California. Founded in 1852, Sacred Heart Cathedral is the oldest Catholic secondary school and was the first co-ed Catholic high school in San Francisco. SHC is owned by the Archdiocese of San Francisco."
+ },
+ "heights": {
+  "layout": 16.0
+ }
+}

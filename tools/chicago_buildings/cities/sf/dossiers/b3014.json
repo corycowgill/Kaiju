@@ -1,0 +1,53 @@
+{
+ "building": "b3014",
+ "name": "CosmoProf",
+ "osmRef": "way/243353694",
+ "layout": {
+  "xz": [
+   16.9,
+   369.4
+  ],
+  "heightM": 5.5,
+  "levels": 2,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -27.0,
+    9.0
+   ],
+   [
+    -20.0,
+    15.5
+   ],
+   [
+    -4.0,
+    -0.5
+   ],
+   [
+    7.0,
+    10.0
+   ],
+   [
+    26.5,
+    -9.0
+   ],
+   [
+    9.0,
+    -26.5
+   ]
+  ],
+  "areaM2": 893
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "444",
+  "addr:street": "6th Street",
+  "building": "yes",
+  "height": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.5,
+  "osm": 4.0
+ }
+}

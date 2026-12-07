@@ -1,0 +1,64 @@
+{
+ "id": "alexis_park_tenderloin",
+ "building": "b2373",
+ "name": "Alexis Park Tenderloin",
+ "address": "840;850 Ellis Street",
+ "replaces": [
+  "b2373"
+ ],
+ "heightM": 7.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     23.5,
+     14.5
+    ],
+    [
+     19.0,
+     -13.0
+    ],
+    [
+     27.5,
+     -14.5
+    ],
+    [
+     30.5,
+     4.0
+    ],
+    [
+     38.5,
+     2.5
+    ],
+    [
+     34.0,
+     -24.5
+    ],
+    [
+     -39.5,
+     -12.0
+    ],
+    [
+     -33.5,
+     24.5
+    ]
+   ],
+   "min": 0,
+   "top": 7.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256051612"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

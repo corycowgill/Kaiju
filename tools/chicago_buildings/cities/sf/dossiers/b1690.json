@@ -1,0 +1,53 @@
+{
+ "building": "b1690",
+ "name": "Fo Guang Shan San Bao Temple",
+ "osmRef": "way/261128338",
+ "layout": {
+  "xz": [
+   -309.8,
+   24.6
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    17.5,
+    4.0
+   ],
+   [
+    29.5,
+    2.0
+   ],
+   [
+    27.0,
+    -14.5
+   ],
+   [
+    -30.0,
+    -5.5
+   ],
+   [
+    -27.0,
+    14.0
+   ],
+   [
+    18.0,
+    7.0
+   ]
+  ],
+  "areaM2": 1104
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Fo Guang Shan San Bao Temple",
+  "addr:housenumber": "1750",
+  "addr:street": "Van Ness Avenue",
+  "building": "yes",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "building": "b2859",
+ "name": "Chris Hellman Center for Dance",
+ "osmRef": "way/256720199",
+ "layout": {
+  "xz": [
+   -306.5,
+   323.0
+  ],
+  "heightM": 20.5,
+  "levels": 6,
+  "heightSource": "datasf:hgt_median_m+heuristic:neighbour-median+osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    6.5,
+    -41.0
+   ],
+   [
+    -20.0,
+    -37.0
+   ],
+   [
+    -7.0,
+    41.5
+   ],
+   [
+    19.5,
+    37.5
+   ]
+  ],
+  "areaM2": 2132
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chris Hellman Center for Dance",
+  "addr:housenumber": "455",
+  "addr:street": "Franklin Street",
+  "building": "yes",
+  "height": "22",
+  "wikidata": "Q21188778"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q21188778",
+  "label": "Chris Hellman Center for Dance",
+  "description": "performing arts center in San Francisco, California",
+  "year": "1984",
+  "architect": [
+   "Beverly Willis"
+  ],
+  "style": [
+   "postmodern architecture"
+  ],
+  "images": [
+   "San Francisco Ballet.jpg"
+  ],
+  "commonsCategory": "Chris Hellman Center for Dance",
+  "enwiki": "Chris Hellman Center for Dance"
+ },
+ "wikipedia": {
+  "title": "Chris Hellman Center for Dance",
+  "infoboxImage": "San Francisco Ballet.jpg",
+  "infobox": {
+   "architect": "Beverly Willis",
+   "architectural_style": "Postmodern",
+   "completion_date": "1984"
+  },
+  "lead": "The Chris Hellman Center for Dance, formerly the San Francisco Ballet Building, is the studio and headquarters building of the San Francisco Ballet, located in the Civic Center neighborhood of San Francisco, California. The Postmodern-styled building was designed by architect Beverly Willis and completed in 1984, providing the company with a dedicated rehearsal space built to its own specifications. Dance critic Jennifer Dunning identified it as \"the first building in the United States to be designed and constructed exclusively for the use of a major ballet company.\" \n\nThe San Francisco Ballet School is located in the building, along with the San Francisco Ballet's administrative offices and rehearsal spaces. The San Francisco Ballet continues to perform at the adjacent War Memorial Opera House, where it has been in residence since its founding. The San Francisco Ballet Building was renamed in honor of longtime board member and former dancer Patricia \"Chris\" Hellman in 2010.",
+  "sections": {
+   "Design": "Beverly Willis performed exhaustive research into the function of a ballet building, conducting numerous interviews with dancers on their needs and visiting the studios of major European ballet companies. The building includes facilities to support all of the activities of the company and school with the exception of set storage. The eight rehearsal and classroom studios have 15 feet high ceilings, to accommodate lifts, and average 56x40 feet in size. Additionally, there are administrative offices, a library with audiovisual equipment, and multi-purpose rooms for conferences, academic and choreographic study. Student and company members have physical therapy and workout rooms with gymnastic equipment, locker rooms with showers, separate lounges, and a computer room. Spaces accessible to the public include the ballet shop and a ground-floor studio for community outreach programs.\nWhile the project would serve as a prototype for new ballet schools nationwide, the design was required to extend deference to the classical order of the Civic Center's architecture, characterized by grandeur of scale, simplicity of geometric forms, and dramatic use of columns. The San Francisco City Planning Department developed a set of design criteria for the building that specified a height of 96 feet, the location of cornice line levels, and the color and finishes of exterior materials, to ensure that the design was in context with the Neo-Renaissance architecture of the Civic Center.\nTo accompli"
+  }
+ },
+ "heights": {
+  "layout": 20.5,
+  "osm": 22.0
+ }
+}

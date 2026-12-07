@@ -1,0 +1,112 @@
+{
+ "id": "dalt_hotel",
+ "building": "b2430",
+ "name": "Dalt Hotel",
+ "address": "34;36;38;40;42;44;46;48 Turk Street",
+ "replaces": [
+  "b2430"
+ ],
+ "heightM": 26.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.5,
+     -10.5
+    ],
+    [
+     -21.5,
+     -10.5
+    ],
+    [
+     -17.5,
+     15.0
+    ],
+    [
+     -18.5,
+     15.0
+    ],
+    [
+     -17.0,
+     24.0
+    ],
+    [
+     16.0,
+     18.0
+    ],
+    [
+     16.5,
+     20.5
+    ],
+    [
+     23.5,
+     19.0
+    ],
+    [
+     21.5,
+     2.0
+    ],
+    [
+     20.5,
+     2.0
+    ],
+    [
+     18.0,
+     -12.0
+    ],
+    [
+     19.5,
+     -12.5
+    ],
+    [
+     17.0,
+     -26.0
+    ],
+    [
+     12.0,
+     -25.0
+    ],
+    [
+     12.5,
+     -22.5
+    ],
+    [
+     1.5,
+     -21.0
+    ],
+    [
+     1.0,
+     -22.5
+    ],
+    [
+     -3.5,
+     -22.0
+    ],
+    [
+     -3.0,
+     -20.0
+    ],
+    [
+     -24.0,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 26.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260127281"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

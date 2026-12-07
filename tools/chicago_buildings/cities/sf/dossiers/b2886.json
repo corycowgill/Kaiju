@@ -1,0 +1,49 @@
+{
+ "building": "b2886",
+ "name": "Donnelly Hotel",
+ "osmRef": "way/35176494",
+ "layout": {
+  "xz": [
+   -206.0,
+   332.6
+  ],
+  "heightM": 16.0,
+  "levels": 5,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    27.5,
+    -5.5
+   ],
+   [
+    5.0,
+    -28.0
+   ],
+   [
+    -16.5,
+    -6.0
+   ],
+   [
+    -13.0,
+    19.5
+   ],
+   [
+    2.5,
+    17.5
+   ]
+  ],
+  "areaM2": 1203
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1278",
+  "addr:street": "Market Street",
+  "building": "apartments",
+  "height": "16"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0,
+  "osm": 16.0
+ }
+}

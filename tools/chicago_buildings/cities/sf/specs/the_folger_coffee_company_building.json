@@ -1,0 +1,66 @@
+{
+ "id": "the_folger_coffee_company_building",
+ "building": "b1778",
+ "name": "The Folger Coffee Company Building",
+ "address": "",
+ "replaces": [
+  "b1778"
+ ],
+ "heightM": 17.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d0b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -2.0,
+     -32.0
+    ],
+    [
+     -32.5,
+     -2.0
+    ],
+    [
+     -2.0,
+     28.5
+    ],
+    [
+     10.0,
+     16.0
+    ],
+    [
+     14.5,
+     20.0
+    ],
+    [
+     23.0,
+     11.5
+    ],
+    [
+     18.5,
+     7.5
+    ],
+    [
+     28.0,
+     -2.0
+    ]
+   ],
+   "min": 0,
+   "top": 17.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/192305909",
+  "Wikidata Q5464348",
+  "Wikipedia: Folger Coffee Company Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

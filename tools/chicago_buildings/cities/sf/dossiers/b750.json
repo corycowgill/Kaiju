@@ -1,0 +1,47 @@
+{
+ "building": "b750",
+ "name": "1360",
+ "osmRef": "way/243596365",
+ "layout": {
+  "xz": [
+   -341.7,
+   -192.4
+  ],
+  "heightM": 25.0,
+  "levels": 7,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -11.0,
+    -13.0
+   ],
+   [
+    -6.5,
+    15.0
+   ],
+   [
+    11.0,
+    12.5
+   ],
+   [
+    6.5,
+    -15.5
+   ]
+  ],
+  "areaM2": 501
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1360",
+  "addr:housenumber": "1360",
+  "addr:street": "Lombard Street",
+  "building": "apartments",
+  "height": "25",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.0,
+  "osm": 25.0
+ }
+}

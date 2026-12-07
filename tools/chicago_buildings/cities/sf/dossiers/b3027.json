@@ -1,0 +1,45 @@
+{
+ "building": "b3027",
+ "name": "SoMa Park Inn Civic Center",
+ "osmRef": "relation/12657684",
+ "layout": {
+  "xz": [
+   -169.0,
+   371.5
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    4.5,
+    -38.5
+   ],
+   [
+    -39.0,
+    3.5
+   ],
+   [
+    -3.5,
+    38.5
+   ],
+   [
+    39.0,
+    -4.0
+   ]
+  ],
+  "areaM2": 2973
+ },
+ "podiums": [],
+ "osm": {
+  "name": "SoMa Park Inn Civic Center",
+  "addr:housenumber": "101",
+  "addr:street": "9th Street",
+  "building": "yes",
+  "tourism": "motel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "building": "b2973",
+ "name": "Nourse Theater",
+ "osmRef": "way/256732461",
+ "layout": {
+  "xz": [
+   -290.0,
+   357.5
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -14.5,
+    -14.0
+   ],
+   [
+    -22.5,
+    -13.0
+   ],
+   [
+    -17.0,
+    19.5
+   ],
+   [
+    22.5,
+    13.5
+   ],
+   [
+    17.0,
+    -20.0
+   ],
+   [
+    -14.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 1347
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Nourse Theater",
+  "addr:housenumber": "275",
+  "addr:street": "Hayes Street",
+  "building": "school",
+  "wikidata": "Q48797845",
+  "website": "https://www.cityarts.net/nourse/",
+  "amenity": "theatre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q48797845",
+  "label": "Nourse Theater",
+  "description": "theatre in San Francisco",
+  "images": [
+   "Nourse Theater.jpeg"
+  ],
+  "commonsCategory": "Nourse Theater",
+  "enwiki": "Nourse Theater"
+ },
+ "wikipedia": {
+  "title": "Nourse Theater",
+  "infoboxImage": "Nourse_Theater.jpeg",
+  "infobox": {
+   "architect": "| builder ="
+  },
+  "lead": "The Sydney Goldstein Theater, formerly the Nourse Theater, is a 1,687-seat venue located at 275 Hayes Street, San Francisco, California. It is host to the City Arts & Lectures series as well as podcast tapings and conversations with notable writers and cultural figures.",
+  "sections": {
+   "Architectural details": "Auditorium cupola - San Francisco, CA.jpg|Cupola of the theater\nAuditorium doorway- San Francisco, CA.jpg|Doorway, in the Spanish revival style\nSydney Goldstein theater, interior detail, 2026.jpg|Detail of the interior design"
+  }
+ },
+ "heights": {
+  "layout": 18.0
+ }
+}

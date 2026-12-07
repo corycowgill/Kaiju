@@ -1,0 +1,63 @@
+{
+ "id": "indoor_public_parking",
+ "building": "b3158",
+ "name": "Indoor Public Parking",
+ "address": "",
+ "replaces": [
+  "b3158"
+ ],
+ "heightM": 6.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "garage",
+  "wall": "#b5b1a7",
+  "glass": "#1f2123",
+  "floorM": 3.2,
+  "bayM": 2.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.0,
+     3.0
+    ],
+    [
+     -7.5,
+     -3.5
+    ],
+    [
+     -6.0,
+     -1.5
+    ],
+    [
+     -12.5,
+     4.5
+    ],
+    [
+     12.5,
+     30.0
+    ],
+    [
+     29.5,
+     13.0
+    ],
+    [
+     -12.5,
+     -29.5
+    ],
+    [
+     -29.5,
+     -12.5
+    ]
+   ],
+   "min": 0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256023479"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

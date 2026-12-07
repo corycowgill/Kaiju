@@ -1,0 +1,100 @@
+{
+ "building": "b2693",
+ "name": "Cruise",
+ "osmRef": "way/346093777",
+ "layout": {
+  "xz": [
+   209.6,
+   271.5
+  ],
+  "heightM": 16.0,
+  "levels": 5,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -20.5,
+    -38.5
+   ],
+   [
+    -8.0,
+    -25.5
+   ],
+   [
+    -15.5,
+    -19.0
+   ],
+   [
+    -27.5,
+    -30.5
+   ],
+   [
+    -44.5,
+    -13.5
+   ],
+   [
+    -28.0,
+    3.0
+   ],
+   [
+    -26.5,
+    1.5
+   ],
+   [
+    -0.5,
+    26.5
+   ],
+   [
+    -2.5,
+    28.5
+   ],
+   [
+    12.0,
+    42.5
+   ],
+   [
+    -5.0,
+    57.5
+   ],
+   [
+    -2.0,
+    61.0
+   ],
+   [
+    14.5,
+    46.0
+   ],
+   [
+    32.0,
+    26.5
+   ],
+   [
+    29.0,
+    23.5
+   ],
+   [
+    57.5,
+    -5.5
+   ],
+   [
+    2.0,
+    -60.5
+   ]
+  ],
+  "areaM2": 5150
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Cruise",
+  "addr:housenumber": "329;333",
+  "addr:street": "Brannan Street",
+  "building": "commercial",
+  "height": "16",
+  "building:levels": "5",
+  "website": "https://getcruise.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0,
+  "osm": 16.0
+ }
+}

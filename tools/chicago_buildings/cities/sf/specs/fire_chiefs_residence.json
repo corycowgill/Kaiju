@@ -1,0 +1,192 @@
+{
+ "id": "fire_chiefs_residence",
+ "building": "b1858",
+ "name": "Fire Chief's Residence",
+ "address": "890 Bush Street",
+ "replaces": [
+  "b1858"
+ ],
+ "heightM": 20.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4bba8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.5,
+     -8.0
+    ],
+    [
+     -29.0,
+     -7.5
+    ],
+    [
+     -24.0,
+     23.5
+    ],
+    [
+     5.0,
+     19.0
+    ],
+    [
+     4.5,
+     16.0
+    ],
+    [
+     20.0,
+     13.5
+    ],
+    [
+     20.5,
+     16.0
+    ],
+    [
+     30.0,
+     14.5
+    ],
+    [
+     29.0,
+     8.0
+    ],
+    [
+     28.0,
+     8.0
+    ],
+    [
+     27.5,
+     4.5
+    ],
+    [
+     26.0,
+     5.0
+    ],
+    [
+     25.0,
+     -1.0
+    ],
+    [
+     27.5,
+     -1.5
+    ],
+    [
+     26.5,
+     -7.5
+    ],
+    [
+     25.5,
+     -7.5
+    ],
+    [
+     25.0,
+     -10.5
+    ],
+    [
+     22.5,
+     -10.5
+    ],
+    [
+     22.0,
+     -15.0
+    ],
+    [
+     25.0,
+     -15.5
+    ],
+    [
+     24.0,
+     -23.5
+    ],
+    [
+     14.0,
+     -21.5
+    ],
+    [
+     16.0,
+     -10.5
+    ],
+    [
+     19.0,
+     -11.0
+    ],
+    [
+     20.5,
+     -3.5
+    ],
+    [
+     17.0,
+     -3.0
+    ],
+    [
+     18.0,
+     2.0
+    ],
+    [
+     22.0,
+     1.5
+    ],
+    [
+     22.5,
+     5.5
+    ],
+    [
+     18.5,
+     6.0
+    ],
+    [
+     18.5,
+     4.0
+    ],
+    [
+     4.5,
+     6.5
+    ],
+    [
+     4.5,
+     7.5
+    ],
+    [
+     1.0,
+     8.0
+    ],
+    [
+     0.0,
+     2.0
+    ],
+    [
+     2.0,
+     1.5
+    ],
+    [
+     0.5,
+     -8.5
+    ],
+    [
+     -13.5,
+     -6.0
+    ],
+    [
+     -13.5,
+     -9.0
+    ],
+    [
+     -26.0,
+     -7.0
+    ]
+   ],
+   "min": 0,
+   "top": 20.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/259928409"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

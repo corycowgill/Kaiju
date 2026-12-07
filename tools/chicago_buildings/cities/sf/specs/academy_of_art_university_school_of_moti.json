@@ -1,0 +1,80 @@
+{
+ "id": "academy_of_art_university_school_of_moti",
+ "building": "b3185",
+ "name": "Academy of Art University - School of Motion Pictures & Television",
+ "address": "466 Townsend Street",
+ "replaces": [
+  "b3185"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.5,
+     -50.5
+    ],
+    [
+     -15.0,
+     -28.5
+    ],
+    [
+     -1.5,
+     -15.0
+    ],
+    [
+     -15.5,
+     -2.0
+    ],
+    [
+     -28.5,
+     -15.0
+    ],
+    [
+     -50.0,
+     6.5
+    ],
+    [
+     -37.0,
+     19.5
+    ],
+    [
+     -38.5,
+     21.0
+    ],
+    [
+     -8.5,
+     51.0
+    ],
+    [
+     51.5,
+     -8.0
+    ],
+    [
+     21.5,
+     -38.0
+    ],
+    [
+     20.5,
+     -37.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/218185049"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

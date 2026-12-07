@@ -1,0 +1,47 @@
+{
+ "building": "b744",
+ "name": "1340",
+ "osmRef": "way/243596367",
+ "layout": {
+  "xz": [
+   -336.6,
+   -193.2
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -11.0,
+    -12.5
+   ],
+   [
+    -6.5,
+    15.0
+   ],
+   [
+    11.0,
+    12.0
+   ],
+   [
+    6.5,
+    -15.5
+   ]
+  ],
+  "areaM2": 495
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1340",
+  "addr:housenumber": "1340",
+  "addr:street": "Lombard Street",
+  "building": "yes",
+  "height": "22",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.0,
+  "osm": 22.0
+ }
+}

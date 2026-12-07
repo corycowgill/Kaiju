@@ -1,0 +1,78 @@
+{
+ "building": "b2558",
+ "name": "Kelly Cullen Community",
+ "osmRef": "way/260140485",
+ "layout": {
+  "xz": [
+   -172.6,
+   240.5
+  ],
+  "heightM": 28.5,
+  "levels": 8,
+  "heightSource": "osm:levels merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -23.0,
+    -11.0
+   ],
+   [
+    -19.5,
+    13.0
+   ],
+   [
+    -15.0,
+    12.0
+   ],
+   [
+    -14.0,
+    19.0
+   ],
+   [
+    -18.0,
+    19.5
+   ],
+   [
+    -16.5,
+    32.0
+   ],
+   [
+    -1.5,
+    30.0
+   ],
+   [
+    -1.5,
+    28.5
+   ],
+   [
+    25.0,
+    25.5
+   ],
+   [
+    16.0,
+    -31.5
+   ],
+   [
+    -24.0,
+    -25.5
+   ],
+   [
+    -22.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 2359
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Kelly Cullen Community",
+  "old_name": "YMCA",
+  "addr:housenumber": "220",
+  "addr:street": "Golden Gate Avenue",
+  "building": "apartments",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 28.5
+ }
+}

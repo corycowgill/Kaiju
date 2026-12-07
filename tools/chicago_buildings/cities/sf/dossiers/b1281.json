@@ -1,0 +1,93 @@
+{
+ "building": "b1281",
+ "name": "Sing Sing Center",
+ "osmRef": "way/256732472",
+ "layout": {
+  "xz": [
+   -46.2,
+   -76.1
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "osm:height+osm:levels merged x8 (area-weighted)",
+  "footprint": [
+   [
+    14.0,
+    -0.5
+   ],
+   [
+    17.0,
+    19.5
+   ],
+   [
+    -2.5,
+    22.5
+   ],
+   [
+    -2.5,
+    24.0
+   ],
+   [
+    -7.5,
+    24.5
+   ],
+   [
+    -8.0,
+    20.0
+   ],
+   [
+    13.5,
+    16.5
+   ],
+   [
+    11.0,
+    0.5
+   ],
+   [
+    -10.5,
+    4.0
+   ],
+   [
+    -11.0,
+    2.0
+   ],
+   [
+    -25.0,
+    4.5
+   ],
+   [
+    -18.5,
+    45.5
+   ],
+   [
+    32.0,
+    38.0
+   ],
+   [
+    18.5,
+    -45.5
+   ],
+   [
+    9.5,
+    -44.0
+   ],
+   [
+    16.5,
+    -0.5
+   ]
+  ],
+  "areaM2": 2332
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "716;720;722",
+  "addr:street": "Jackson Street",
+  "building": "yes",
+  "height": "14"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0,
+  "osm": 14.0
+ }
+}

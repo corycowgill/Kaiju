@@ -1,0 +1,80 @@
+{
+ "id": "allsteel",
+ "building": "b1335",
+ "name": "Allsteel",
+ "address": "250 Clay Street",
+ "replaces": [
+  "b1335"
+ ],
+ "heightM": 5.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.5,
+     -28.0
+    ],
+    [
+     -17.0,
+     -6.0
+    ],
+    [
+     -8.0,
+     -7.5
+    ],
+    [
+     -5.0,
+     13.0
+    ],
+    [
+     -14.0,
+     14.5
+    ],
+    [
+     -11.5,
+     33.0
+    ],
+    [
+     8.0,
+     30.0
+    ],
+    [
+     5.0,
+     11.5
+    ],
+    [
+     18.5,
+     9.5
+    ],
+    [
+     14.5,
+     -15.0
+    ],
+    [
+     2.0,
+     -13.0
+    ],
+    [
+     -1.0,
+     -31.0
+    ]
+   ],
+   "min": 0,
+   "top": 5.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/104682205"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

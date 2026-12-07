@@ -1,0 +1,51 @@
+{
+ "building": "b2804",
+ "name": "Hotel VIA",
+ "osmRef": "way/148547438",
+ "layout": {
+  "xz": [
+   238.9,
+   303.2
+  ],
+  "heightM": 5.5,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    20.0,
+    8.0
+   ],
+   [
+    -8.0,
+    -20.0
+   ],
+   [
+    -20.5,
+    -8.0
+   ],
+   [
+    8.0,
+    20.0
+   ]
+  ],
+  "areaM2": 682
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel VIA",
+  "addr:housenumber": "138",
+  "addr:street": "King Street",
+  "building": "yes",
+  "wikidata": "Q111393387",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393387",
+  "label": "Hotel Via",
+  "description": "hotel in San Francisco, United States"
+ },
+ "heights": {
+  "layout": 5.5
+ }
+}

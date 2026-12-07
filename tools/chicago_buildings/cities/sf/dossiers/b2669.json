@@ -1,0 +1,62 @@
+{
+ "building": "b2669",
+ "name": "Bayanihan Community Center",
+ "osmRef": "way/260345927",
+ "layout": {
+  "xz": [
+   -84.2,
+   266.1
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -3.5,
+    -32.0
+   ],
+   [
+    -32.0,
+    -3.0
+   ],
+   [
+    -29.0,
+    0.0
+   ],
+   [
+    -27.5,
+    -1.0
+   ],
+   [
+    -16.5,
+    10.0
+   ],
+   [
+    -17.5,
+    11.0
+   ],
+   [
+    3.5,
+    32.0
+   ],
+   [
+    32.0,
+    3.0
+   ]
+  ],
+  "areaM2": 1998
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bayanihan Community Center",
+  "building": "yes",
+  "height": "17",
+  "website": "https://www.bayanihancc.org/",
+  "amenity": "community_centre"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0,
+  "osm": 17.0
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "id": "hotel_boheme",
+ "building": "b980",
+ "name": "Hotel Boheme",
+ "address": "Columbus Avenue",
+ "replaces": [
+  "b980"
+ ],
+ "heightM": 9.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8ccc8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     8.5,
+     -22.0
+    ],
+    [
+     -35.0,
+     -15.0
+    ],
+    [
+     -35.5,
+     -12.5
+    ],
+    [
+     -23.0,
+     0.5
+    ],
+    [
+     2.0,
+     22.0
+    ],
+    [
+     28.5,
+     17.5
+    ],
+    [
+     28.0,
+     16.5
+    ],
+    [
+     35.5,
+     15.5
+    ],
+    [
+     29.0,
+     -25.5
+    ],
+    [
+     21.5,
+     -24.0
+    ],
+    [
+     21.0,
+     -25.0
+    ],
+    [
+     19.0,
+     -25.0
+    ],
+    [
+     18.5,
+     -23.5
+    ],
+    [
+     11.5,
+     -22.5
+    ],
+    [
+     11.0,
+     -23.5
+    ],
+    [
+     9.0,
+     -23.5
+    ]
+   ],
+   "min": 0,
+   "top": 9.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32611760"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

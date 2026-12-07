@@ -1,0 +1,64 @@
+{
+ "id": "shed_a",
+ "building": "b3190",
+ "name": "Shed A",
+ "address": "",
+ "replaces": [
+  "b3190"
+ ],
+ "heightM": 8.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9c2b0",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -103.5,
+     10.0
+    ],
+    [
+     -102.0,
+     29.5
+    ],
+    [
+     -79.0,
+     21.5
+    ],
+    [
+     103.5,
+     8.5
+    ],
+    [
+     102.0,
+     -26.0
+    ],
+    [
+     -70.0,
+     -12.5
+    ],
+    [
+     -93.0,
+     -2.0
+    ],
+    [
+     -93.0,
+     10.0
+    ]
+   ],
+   "min": 0,
+   "top": 8.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/104600005"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

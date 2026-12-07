@@ -1,0 +1,79 @@
+{
+ "building": "b1208",
+ "name": "Lady Shaw Senior Center / 邵逸夫爵士夫人康樂中心",
+ "osmRef": "way/257014128",
+ "layout": {
+  "xz": [
+   -140.0,
+   -90.4
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -32.0,
+    -5.5
+   ],
+   [
+    -29.0,
+    15.0
+   ],
+   [
+    32.5,
+    5.5
+   ],
+   [
+    31.0,
+    -2.5
+   ],
+   [
+    28.5,
+    -2.0
+   ],
+   [
+    27.0,
+    -6.0
+   ],
+   [
+    23.5,
+    -6.0
+   ],
+   [
+    23.0,
+    -8.5
+   ],
+   [
+    19.0,
+    -8.5
+   ],
+   [
+    18.5,
+    -11.5
+   ],
+   [
+    15.0,
+    -11.0
+   ],
+   [
+    14.5,
+    -12.5
+   ]
+  ],
+  "areaM2": 1181
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Lady Shaw Senior Center / 邵逸夫爵士夫人康樂中心",
+  "addr:housenumber": "1483",
+  "addr:street": "Mason Street",
+  "building": "yes",
+  "height": "12",
+  "amenity": "community_centre"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0,
+  "osm": 12.0
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "st_marys_square",
+ "building": "b1687",
+ "name": "St. Mary's Square",
+ "address": "500 Pine Street",
+ "replaces": [
+  "b1687"
+ ],
+ "heightM": 17.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.0,
+     22.0
+    ],
+    [
+     12.0,
+     -27.0
+    ],
+    [
+     -20.0,
+     -21.5
+    ],
+    [
+     -12.0,
+     27.0
+    ]
+   ],
+   "min": 0,
+   "top": 17.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/104627922"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

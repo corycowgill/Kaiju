@@ -1,0 +1,56 @@
+{
+ "id": "beresford_arms_hotel",
+ "building": "b2111",
+ "name": "Beresford Arms Hotel",
+ "address": "701 Post Street",
+ "replaces": [
+  "b2111"
+ ],
+ "heightM": 26.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     23.5,
+     15.0
+    ],
+    [
+     17.5,
+     -23.5
+    ],
+    [
+     -24.0,
+     -17.0
+    ],
+    [
+     -17.5,
+     24.0
+    ],
+    [
+     -1.0,
+     21.0
+    ],
+    [
+     -1.5,
+     19.0
+    ]
+   ],
+   "min": 0,
+   "top": 26.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/197354894"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

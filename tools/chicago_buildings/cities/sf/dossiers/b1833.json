@@ -1,0 +1,61 @@
+{
+ "building": "b1833",
+ "name": "Hotel Triton",
+ "osmRef": "way/135174111",
+ "layout": {
+  "xz": [
+   -10.7,
+   58.4
+  ],
+  "heightM": 29.5,
+  "levels": 9,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    33.0,
+    13.5
+   ],
+   [
+    27.5,
+    -23.5
+   ],
+   [
+    10.5,
+    -21.0
+   ],
+   [
+    13.5,
+    -2.5
+   ],
+   [
+    1.0,
+    -0.5
+   ],
+   [
+    -2.0,
+    -18.5
+   ],
+   [
+    -33.5,
+    -14.0
+   ],
+   [
+    -27.5,
+    23.0
+   ]
+  ],
+  "areaM2": 2061
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "461;463",
+  "addr:street": "Bush Street",
+  "building": "yes",
+  "height": "17"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 29.5,
+  "osm": 17.0
+ }
+}

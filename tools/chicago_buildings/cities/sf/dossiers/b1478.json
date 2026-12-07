@@ -1,0 +1,76 @@
+{
+ "building": "b1478",
+ "name": "Ferry Station Post Office Building",
+ "osmRef": "way/104599975",
+ "layout": {
+  "xz": [
+   217.5,
+   -25.7
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -2.0,
+    -29.5
+   ],
+   [
+    -34.0,
+    -7.0
+   ],
+   [
+    -4.0,
+    34.5
+   ],
+   [
+    34.5,
+    6.5
+   ],
+   [
+    28.0,
+    -2.5
+   ],
+   [
+    21.0,
+    2.5
+   ]
+  ],
+  "areaM2": 2083
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Ferry Station Post Office Building",
+  "old_name": "AG Building",
+  "building": "commercial",
+  "height": "15 m",
+  "roof:shape": "flat",
+  "wikidata": "Q38251704"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q38251704",
+  "label": "Ferry Station Post Office Building",
+  "description": "historic building in San Francisco, California, United States",
+  "images": [
+   "Ferry Station Post Office (San Francisco).jpg"
+  ],
+  "commonsCategory": "Ferry Station Post Office (San Francisco)",
+  "enwiki": "Ferry Station Post Office Building"
+ },
+ "wikipedia": {
+  "title": "Ferry Station Post Office Building",
+  "infoboxImage": "Ferry Station Post Office (San Francisco).jpg",
+  "infobox": {
+   "architect": "A. A. Pyle"
+  },
+  "lead": "The Ferry Station Post Office Building, also known as the Agriculture Building, is a historic building in San Francisco, California, United States. It was added to the U.S. National Register of Historic Places in 1978.",
+  "sections": {
+   "Building": "The building is located on the Embarcadero in the SoMa District, at the foot of Mission Street. Designed by A. A. Pyle of the California Board of State Harbor Commissioners, it is a two-story steel-framed building in Mediterranean Revival style reminiscent of a palazzo, of brick with trompe-l'œil stone trim of terracotta. It has a reinforced concrete foundation resting on a wharf built at the same time and supported on wood pilings. An arch over the double entrance doors has a phoenix and a flagpole in the center. The upper story is decorated with two terracotta shields and with patterned brick panels."
+  }
+ },
+ "heights": {
+  "layout": 15.0,
+  "osm": 15.0
+ }
+}

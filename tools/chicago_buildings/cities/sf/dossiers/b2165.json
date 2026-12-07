@@ -1,0 +1,51 @@
+{
+ "building": "b2165",
+ "name": "Digital Garage",
+ "osmRef": "way/149332503",
+ "layout": {
+  "xz": [
+   12.6,
+   136.7
+  ],
+  "heightM": 26.0,
+  "levels": 8,
+  "heightSource": "heuristic:neighbour-median+osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    17.0,
+    -22.0
+   ],
+   [
+    1.0,
+    -38.0
+   ],
+   [
+    -55.5,
+    18.0
+   ],
+   [
+    -18.5,
+    55.0
+   ],
+   [
+    55.0,
+    -17.5
+   ],
+   [
+    34.0,
+    -39.0
+   ]
+  ],
+  "areaM2": 4885
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "26"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 26.0,
+  "osm": 26.0
+ }
+}

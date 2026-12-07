@@ -1,0 +1,46 @@
+{
+ "building": "b2601",
+ "name": "The George",
+ "osmRef": "way/1122226054",
+ "layout": {
+  "xz": [
+   -46.5,
+   249.2
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "heuristic:neighbour-median",
+  "footprint": [
+   [
+    28.5,
+    7.5
+   ],
+   [
+    -7.0,
+    -28.0
+   ],
+   [
+    -27.0,
+    -8.0
+   ],
+   [
+    7.5,
+    28.0
+   ]
+  ],
+  "areaM2": 1442
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The George",
+  "alt_name": "The George at 5M",
+  "addr:housenumber": "434",
+  "addr:street": "Minna Street",
+  "building": "apartments",
+  "website": "https://www.thegeorgesf.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "building": "b2481",
+ "name": "Hotel Hurley",
+ "osmRef": "way/260142627",
+ "layout": {
+  "xz": [
+   -174.2,
+   221.0
+  ],
+  "heightM": 12.5,
+  "levels": 4,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -16.0,
+    -13.5
+   ],
+   [
+    -12.5,
+    10.5
+   ],
+   [
+    -10.0,
+    10.5
+   ],
+   [
+    -9.0,
+    16.0
+   ],
+   [
+    -10.5,
+    16.0
+   ],
+   [
+    -9.5,
+    22.0
+   ],
+   [
+    17.0,
+    19.0
+   ],
+   [
+    10.0,
+    -23.5
+   ],
+   [
+    -2.0,
+    -21.5
+   ],
+   [
+    -1.0,
+    -16.0
+   ]
+  ],
+  "areaM2": 1061
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Hurley",
+  "building": "yes",
+  "height": "21",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.5,
+  "osm": 21.0
+ }
+}

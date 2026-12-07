@@ -1,0 +1,62 @@
+{
+ "building": "b1532",
+ "name": "Hind Building",
+ "osmRef": "way/260286438",
+ "layout": {
+  "xz": [
+   90.0,
+   -12.9
+  ],
+  "heightM": 20.5,
+  "levels": 6,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    17.0,
+    17.0
+   ],
+   [
+    15.0,
+    3.5
+   ],
+   [
+    13.0,
+    4.0
+   ],
+   [
+    10.5,
+    -12.0
+   ],
+   [
+    12.0,
+    -12.5
+   ],
+   [
+    10.5,
+    -21.5
+   ],
+   [
+    -17.0,
+    -17.0
+   ],
+   [
+    -11.0,
+    21.5
+   ]
+  ],
+  "areaM2": 1071
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hind Building",
+  "addr:housenumber": "220;230",
+  "addr:street": "California Street",
+  "building": "yes",
+  "height": "26"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5,
+  "osm": 26.0
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "building": "b2057",
+ "name": "Academy of Art University - Academy Resource Center",
+ "osmRef": "relation/3493148",
+ "layout": {
+  "xz": [
+   70.4,
+   112.2
+  ],
+  "heightM": 25.5,
+  "levels": 8,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    37.0,
+    -3.0
+   ],
+   [
+    24.5,
+    -15.5
+   ],
+   [
+    15.0,
+    -6.0
+   ],
+   [
+    -6.5,
+    -28.0
+   ],
+   [
+    -37.5,
+    2.5
+   ],
+   [
+    -3.5,
+    37.0
+   ]
+  ],
+  "areaM2": 2338
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Academy of Art University - Academy Resource Center",
+  "addr:housenumber": "79",
+  "addr:street": "New Montgomery Street",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.5
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "id": "hippodrome",
+ "building": "b1214",
+ "name": "Hippodrome",
+ "address": "535 Pacific Avenue",
+ "replaces": [
+  "b1214"
+ ],
+ "heightM": 17.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.0,
+     -24.5
+    ],
+    [
+     15.0,
+     -23.5
+    ],
+    [
+     18.0,
+     -3.0
+    ],
+    [
+     14.0,
+     -2.5
+    ],
+    [
+     10.5,
+     -22.5
+    ],
+    [
+     -44.0,
+     -14.0
+    ],
+    [
+     -40.0,
+     12.0
+    ],
+    [
+     -10.0,
+     7.0
+    ],
+    [
+     -9.5,
+     12.0
+    ],
+    [
+     7.5,
+     9.0
+    ],
+    [
+     9.0,
+     20.0
+    ],
+    [
+     17.0,
+     19.0
+    ],
+    [
+     16.5,
+     16.0
+    ],
+    [
+     43.5,
+     12.0
+    ],
+    [
+     40.0,
+     -13.5
+    ],
+    [
+     22.0,
+     -11.0
+    ]
+   ],
+   "min": 0,
+   "top": 17.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256088648"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

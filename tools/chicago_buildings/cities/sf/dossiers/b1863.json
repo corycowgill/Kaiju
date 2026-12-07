@@ -1,0 +1,73 @@
+{
+ "building": "b1863",
+ "name": "Sutter Stockton Garage",
+ "osmRef": "way/332238072",
+ "layout": {
+  "xz": [
+   -31.8,
+   66.5
+  ],
+  "heightM": 29.5,
+  "levels": 9,
+  "heightSource": "osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    18.0,
+    -45.5
+   ],
+   [
+    -64.5,
+    -32.0
+   ],
+   [
+    -51.5,
+    47.5
+   ],
+   [
+    31.5,
+    34.5
+   ],
+   [
+    32.0,
+    38.5
+   ],
+   [
+    65.0,
+    33.0
+   ],
+   [
+    59.0,
+    -6.0
+   ],
+   [
+    19.0,
+    1.0
+   ],
+   [
+    15.0,
+    -21.5
+   ],
+   [
+    22.0,
+    -23.0
+   ]
+  ],
+  "areaM2": 7940
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Sutter Stockton Garage",
+  "addr:housenumber": "444",
+  "addr:street": "Stockton Street",
+  "building": "yes",
+  "height": "30",
+  "building:levels": "10",
+  "roof:shape": "flat",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 29.5,
+  "osm": 30.0
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "building": "b2990",
+ "name": "Poter Hotel",
+ "osmRef": "relation/12657685",
+ "layout": {
+  "xz": [
+   -180.8,
+   363.8
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -4.5,
+    -21.5
+   ],
+   [
+    -11.5,
+    -14.5
+   ],
+   [
+    -9.0,
+    -12.0
+   ],
+   [
+    -15.0,
+    -6.5
+   ],
+   [
+    -17.5,
+    -8.5
+   ],
+   [
+    -23.5,
+    -2.5
+   ],
+   [
+    2.5,
+    23.0
+   ],
+   [
+    23.5,
+    2.5
+   ],
+   [
+    8.0,
+    -13.0
+   ],
+   [
+    5.5,
+    -11.0
+   ]
+  ],
+  "areaM2": 1008
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Poter Hotel",
+  "building": "yes",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

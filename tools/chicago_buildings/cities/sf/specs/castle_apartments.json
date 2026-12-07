@@ -1,0 +1,80 @@
+{
+ "id": "castle_apartments",
+ "building": "b2230",
+ "name": "Castle Apartments",
+ "address": "835;837;839 Geary Street",
+ "replaces": [
+  "b2230"
+ ],
+ "heightM": 22.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     27.0,
+     -20.5
+    ],
+    [
+     -31.5,
+     -11.5
+    ],
+    [
+     -30.0,
+     -2.5
+    ],
+    [
+     -27.5,
+     -2.5
+    ],
+    [
+     -25.5,
+     10.5
+    ],
+    [
+     -28.0,
+     11.0
+    ],
+    [
+     -27.0,
+     20.0
+    ],
+    [
+     -10.0,
+     17.5
+    ],
+    [
+     -12.0,
+     5.5
+    ],
+    [
+     1.5,
+     3.5
+    ],
+    [
+     2.0,
+     7.5
+    ],
+    [
+     30.5,
+     3.5
+    ]
+   ],
+   "min": 0,
+   "top": 22.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/171178111"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

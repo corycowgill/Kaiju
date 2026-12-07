@@ -1,0 +1,51 @@
+{
+ "building": "b2902",
+ "name": "Multi-Service Center South",
+ "osmRef": "way/218185104",
+ "layout": {
+  "xz": [
+   84.4,
+   336.8
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -22.5,
+    16.5
+   ],
+   [
+    -22.0,
+    15.5
+   ],
+   [
+    -1.5,
+    36.0
+   ],
+   [
+    36.5,
+    -2.0
+   ],
+   [
+    2.0,
+    -36.5
+   ],
+   [
+    -37.0,
+    2.0
+   ]
+  ],
+  "areaM2": 2653
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.5,
+  "osm": 8.0
+ }
+}

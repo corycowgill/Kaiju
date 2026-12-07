@@ -1,0 +1,56 @@
+{
+ "id": "firestone",
+ "building": "b3211",
+ "name": "Firestone",
+ "address": "1501 Mission Street",
+ "replaces": [
+  "b3211"
+ ],
+ "heightM": 9.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e2d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     40.5,
+     -6.0
+    ],
+    [
+     11.0,
+     -33.5
+    ],
+    [
+     -4.5,
+     -16.5
+    ],
+    [
+     -12.0,
+     -24.5
+    ],
+    [
+     -41.0,
+     6.0
+    ],
+    [
+     -4.5,
+     41.0
+    ]
+   ],
+   "min": 0,
+   "top": 9.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/255951622"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

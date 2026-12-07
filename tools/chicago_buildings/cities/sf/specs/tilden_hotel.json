@@ -1,0 +1,96 @@
+{
+ "id": "tilden_hotel",
+ "building": "b2282",
+ "name": "Tilden Hotel",
+ "address": "345;375 Taylor Street",
+ "replaces": [
+  "b2282"
+ ],
+ "heightM": 25.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.5,
+     -15.0
+    ],
+    [
+     -21.0,
+     -10.5
+    ],
+    [
+     -8.5,
+     -12.0
+    ],
+    [
+     -7.5,
+     -8.0
+    ],
+    [
+     -20.5,
+     -6.0
+    ],
+    [
+     -16.0,
+     22.0
+    ],
+    [
+     -18.0,
+     22.0
+    ],
+    [
+     -16.5,
+     31.5
+    ],
+    [
+     24.5,
+     25.5
+    ],
+    [
+     22.0,
+     6.5
+    ],
+    [
+     20.5,
+     7.0
+    ],
+    [
+     20.0,
+     4.0
+    ],
+    [
+     22.0,
+     4.0
+    ],
+    [
+     16.0,
+     -32.0
+    ],
+    [
+     -22.0,
+     -26.0
+    ],
+    [
+     -20.5,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 25.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260126027"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

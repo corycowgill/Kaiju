@@ -1,0 +1,77 @@
+{
+ "building": "b3202",
+ "name": "San Francisco Public Defender",
+ "osmRef": "way/243357028",
+ "layout": {
+  "xz": [
+   12.6,
+   422.3
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m merged x3 (area-weighted)",
+  "footprint": [
+   [
+    14.5,
+    24.0
+   ],
+   [
+    15.0,
+    24.5
+   ],
+   [
+    19.5,
+    20.0
+   ],
+   [
+    14.0,
+    15.0
+   ],
+   [
+    21.0,
+    8.0
+   ],
+   [
+    23.0,
+    10.5
+   ],
+   [
+    34.0,
+    -0.5
+   ],
+   [
+    19.0,
+    -16.0
+   ],
+   [
+    12.5,
+    -10.0
+   ],
+   [
+    -8.5,
+    -31.0
+   ],
+   [
+    -37.0,
+    -2.5
+   ],
+   [
+    2.0,
+    36.5
+   ]
+  ],
+  "areaM2": 2327
+ },
+ "podiums": [],
+ "osm": {
+  "name": "San Francisco Public Defender",
+  "addr:housenumber": "555",
+  "addr:street": "7th Street",
+  "building": "office",
+  "website": "https://sfpublicdefender.org/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "lamplighters_music_theatre",
+ "building": "b2602",
+ "name": "Lamplighters Music Theatre",
+ "address": "469 Bryant Street",
+ "replaces": [
+  "b2602"
+ ],
+ "heightM": 7.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     15.0,
+     -32.0
+    ],
+    [
+     -32.0,
+     15.0
+    ],
+    [
+     -15.0,
+     32.0
+    ],
+    [
+     6.5,
+     10.5
+    ],
+    [
+     2.0,
+     6.0
+    ],
+    [
+     8.0,
+     0.0
+    ],
+    [
+     12.5,
+     4.5
+    ],
+    [
+     32.0,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 7.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147689540"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

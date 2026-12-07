@@ -1,0 +1,92 @@
+{
+ "building": "b3083",
+ "name": "French American International School",
+ "osmRef": "way/256720468",
+ "layout": {
+  "xz": [
+   -306.1,
+   391.0
+  ],
+  "heightM": 23.0,
+  "levels": 7,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    33.5,
+    -23.0
+   ],
+   [
+    -61.0,
+    -8.5
+   ],
+   [
+    -55.5,
+    27.0
+   ],
+   [
+    -41.5,
+    24.5
+   ],
+   [
+    -45.0,
+    2.5
+   ],
+   [
+    -1.5,
+    -4.0
+   ],
+   [
+    2.0,
+    17.5
+   ],
+   [
+    17.0,
+    15.0
+   ],
+   [
+    15.5,
+    6.0
+   ],
+   [
+    60.0,
+    -1.0
+   ],
+   [
+    58.0,
+    -14.0
+   ],
+   [
+    35.5,
+    -10.5
+   ]
+  ],
+  "areaM2": 2507
+ },
+ "podiums": [],
+ "osm": {
+  "name": "French American International School",
+  "addr:housenumber": "150",
+  "addr:street": "Oak Street",
+  "building": "school",
+  "height": "23",
+  "building:levels": "7",
+  "wikidata": "Q5501678"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5501678",
+  "label": "French American International School",
+  "description": "private school in San Francisco, US",
+  "year": "1962",
+  "enwiki": "The International School of San Francisco"
+ },
+ "wikipedia": {
+  "title": "The International School of San Francisco",
+  "infoboxImage": "611-Oak door vertical-Leica.jpg",
+  "lead": "The International School of San Francisco is an independent co-educational school located in San Francisco, California, United States of America. Until 2023, the school was known as the French American International School. The school provides primary and secondary education.\n\nThe lower school and middle schools both follow a bilingual curriculum in French and English. The high school (International High School) offers the International Baccalaureate (IB) degree as well as the French Baccalauréat."
+ },
+ "heights": {
+  "layout": 23.0,
+  "osm": 23.0
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "building": "b3064",
+ "name": "Storek Building",
+ "osmRef": "way/173237461",
+ "layout": {
+  "xz": [
+   -162.7,
+   382.0
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    9.5,
+    -7.0
+   ],
+   [
+    -9.0,
+    -25.5
+   ],
+   [
+    -28.0,
+    -6.5
+   ],
+   [
+    6.0,
+    27.5
+   ],
+   [
+    28.0,
+    6.0
+   ],
+   [
+    12.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 1383
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Storek Building",
+  "addr:housenumber": "155",
+  "addr:street": "9th Street",
+  "building": "office",
+  "height": "31 m",
+  "building:levels": "4",
+  "building:material": "brick",
+  "wikidata": "Q109918246"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q109918246",
+  "label": "Storek Building",
+  "description": "commercial building in San Francisco, California, United States",
+  "heightM": [
+   31.0
+  ],
+  "floors": [
+   4
+  ],
+  "year": "1924",
+  "material": [
+   "brick",
+   "structural wood"
+  ],
+  "images": [
+   "Code for America building 2013-04-13 12-27.jpg"
+  ]
+ },
+ "heights": {
+  "layout": 22.0,
+  "osm": 31.0,
+  "wikidata": 31.0
+ }
+}

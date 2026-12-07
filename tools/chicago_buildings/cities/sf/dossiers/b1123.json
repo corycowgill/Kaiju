@@ -1,0 +1,56 @@
+{
+ "building": "b1123",
+ "name": "North Beach Garage",
+ "osmRef": "way/162056251",
+ "layout": {
+  "xz": [
+   -84.7,
+   -112.0
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+heuristic:neighbour-median+osm:height merged x18 (area-weighted)",
+  "footprint": [
+   [
+    -40.5,
+    16.5
+   ],
+   [
+    -35.5,
+    48.5
+   ],
+   [
+    48.0,
+    33.5
+   ],
+   [
+    35.0,
+    -48.5
+   ],
+   [
+    -48.0,
+    -35.5
+   ],
+   [
+    -40.0,
+    16.0
+   ]
+  ],
+  "areaM2": 7083
+ },
+ "podiums": [],
+ "osm": {
+  "name": "North Beach Garage",
+  "addr:housenumber": "735",
+  "addr:street": "Vallejo Street",
+  "building": "yes",
+  "height": "13",
+  "building:levels": "5",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0,
+  "osm": 13.0
+ }
+}

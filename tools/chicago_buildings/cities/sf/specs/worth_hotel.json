@@ -1,0 +1,80 @@
+{
+ "id": "worth_hotel",
+ "building": "b2085",
+ "name": "Worth Hotel",
+ "address": "639;641;643 Post Street",
+ "replaces": [
+  "b2085"
+ ],
+ "heightM": 20.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     2.0,
+     0.0
+    ],
+    [
+     29.5,
+     -4.5
+    ],
+    [
+     26.0,
+     -25.5
+    ],
+    [
+     -32.0,
+     -15.5
+    ],
+    [
+     -28.0,
+     10.5
+    ],
+    [
+     -10.5,
+     7.5
+    ],
+    [
+     -8.0,
+     22.5
+    ],
+    [
+     8.5,
+     19.5
+    ],
+    [
+     6.0,
+     5.0
+    ],
+    [
+     -10.5,
+     7.5
+    ],
+    [
+     -11.0,
+     3.5
+    ],
+    [
+     2.0,
+     1.5
+    ]
+   ],
+   "min": 0,
+   "top": 20.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35024332"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

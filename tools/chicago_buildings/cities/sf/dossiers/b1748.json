@@ -1,0 +1,45 @@
+{
+ "building": "b1748",
+ "name": "Old First Garage",
+ "osmRef": "way/197614089",
+ "layout": {
+  "xz": [
+   -294.6,
+   40.2
+  ],
+  "heightM": 7.5,
+  "levels": 2,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    20.0,
+    -23.0
+   ],
+   [
+    -26.0,
+    -15.5
+   ],
+   [
+    -20.5,
+    22.5
+   ],
+   [
+    26.5,
+    14.5
+   ]
+  ],
+  "areaM2": 1802
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1545;1549;1553",
+  "addr:street": "Polk Street",
+  "building": "yes",
+  "height": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.5,
+  "osm": 6.0
+ }
+}

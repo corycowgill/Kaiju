@@ -1,0 +1,69 @@
+{
+ "building": "b2953",
+ "name": "The Bike Connection",
+ "osmRef": "way/260354454",
+ "layout": {
+  "xz": [
+   -59.1,
+   350.2
+  ],
+  "heightM": 7.5,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -14.0,
+    12.5
+   ],
+   [
+    3.0,
+    29.5
+   ],
+   [
+    33.5,
+    -0.5
+   ],
+   [
+    11.0,
+    -23.0
+   ],
+   [
+    -6.0,
+    -6.0
+   ],
+   [
+    -11.5,
+    -11.5
+   ],
+   [
+    6.5,
+    -28.5
+   ],
+   [
+    1.0,
+    -34.0
+   ],
+   [
+    -34.5,
+    1.0
+   ],
+   [
+    -18.0,
+    16.5
+   ]
+  ],
+  "areaM2": 1958
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1080;1082;1084",
+  "addr:street": "Folsom Street",
+  "building": "yes",
+  "height": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.5,
+  "osm": 11.0
+ }
+}

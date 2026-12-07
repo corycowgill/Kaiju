@@ -1,0 +1,94 @@
+{
+ "building": "b1431",
+ "name": "Lombardi Sports (closed)",
+ "osmRef": "way/252376979",
+ "layout": {
+  "xz": [
+   -309.6,
+   -33.6
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -45.0,
+    -32.5
+   ],
+   [
+    -40.0,
+    -1.0
+   ],
+   [
+    -2.0,
+    -7.0
+   ],
+   [
+    -3.0,
+    -13.0
+   ],
+   [
+    13.5,
+    -15.5
+   ],
+   [
+    12.0,
+    -25.5
+   ],
+   [
+    22.0,
+    -27.0
+   ],
+   [
+    24.0,
+    -15.5
+   ],
+   [
+    14.5,
+    -14.0
+   ],
+   [
+    15.5,
+    -7.0
+   ],
+   [
+    3.0,
+    -5.0
+   ],
+   [
+    4.0,
+    0.0
+   ],
+   [
+    -3.5,
+    1.0
+   ],
+   [
+    2.5,
+    39.0
+   ],
+   [
+    45.5,
+    32.5
+   ],
+   [
+    33.5,
+    -44.5
+   ]
+  ],
+  "areaM2": 4215
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Lombardi Sports (closed)",
+  "addr:housenumber": "1600",
+  "addr:street": "Jackson Street",
+  "building": "commercial",
+  "height": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.5,
+  "osm": 10.0
+ }
+}

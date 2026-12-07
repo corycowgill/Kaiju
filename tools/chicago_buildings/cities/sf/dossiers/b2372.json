@@ -1,0 +1,52 @@
+{
+ "building": "b2372",
+ "name": "Boeddeker Park Clubhouse",
+ "osmRef": "way/35176406",
+ "layout": {
+  "xz": [
+   -130.4,
+   193.2
+  ],
+  "heightM": 5.0,
+  "levels": 1,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    8.5,
+    -20.0
+   ],
+   [
+    -1.5,
+    -18.0
+   ],
+   [
+    2.5,
+    7.0
+   ],
+   [
+    -9.0,
+    9.5
+   ],
+   [
+    -8.5,
+    18.5
+   ],
+   [
+    13.5,
+    16.5
+   ]
+  ],
+  "areaM2": 474
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Boeddeker Park Clubhouse",
+  "building": "yes",
+  "height": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.0,
+  "osm": 5.0
+ }
+}

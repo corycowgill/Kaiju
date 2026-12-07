@@ -1,0 +1,126 @@
+{
+ "id": "golden_gate_theater",
+ "building": "b2518",
+ "name": "Golden Gate Theater",
+ "address": "1 Taylor Street",
+ "replaces": [
+  "b2518"
+ ],
+ "heightM": 24.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -36.5,
+     22.0
+    ],
+    [
+     -35.5,
+     21.5
+    ],
+    [
+     -33.0,
+     37.5
+    ],
+    [
+     -34.0,
+     37.5
+    ],
+    [
+     -32.5,
+     48.5
+    ],
+    [
+     -11.5,
+     45.0
+    ],
+    [
+     -11.5,
+     44.0
+    ],
+    [
+     42.0,
+     35.0
+    ],
+    [
+     45.5,
+     30.5
+    ],
+    [
+     32.5,
+     -48.5
+    ],
+    [
+     5.0,
+     -44.0
+    ],
+    [
+     7.5,
+     -28.5
+    ],
+    [
+     11.5,
+     -29.0
+    ],
+    [
+     13.5,
+     -15.0
+    ],
+    [
+     9.5,
+     -14.0
+    ],
+    [
+     11.5,
+     -2.0
+    ],
+    [
+     21.5,
+     -4.0
+    ],
+    [
+     22.0,
+     -1.0
+    ],
+    [
+     0.5,
+     2.0
+    ],
+    [
+     0.0,
+     -1.0
+    ],
+    [
+     -25.5,
+     4.0
+    ],
+    [
+     -25.0,
+     7.0
+    ],
+    [
+     -38.5,
+     9.0
+    ]
+   ],
+   "min": 0,
+   "top": 24.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260129387",
+  "Wikidata Q12058772",
+  "Wikipedia: Golden Gate Theatre"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

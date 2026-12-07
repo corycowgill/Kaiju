@@ -1,0 +1,46 @@
+{
+ "building": "b2065",
+ "name": "The Rapp Building",
+ "osmRef": "way/80296751",
+ "layout": {
+  "xz": [
+   93.3,
+   114.6
+  ],
+  "heightM": 27.0,
+  "levels": 8,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    15.0,
+    -1.0
+   ],
+   [
+    1.0,
+    -14.0
+   ],
+   [
+    -14.5,
+    1.5
+   ],
+   [
+    -1.5,
+    14.5
+   ]
+  ],
+  "areaM2": 417
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Rapp Building",
+  "addr:housenumber": "121",
+  "addr:street": "2nd Street",
+  "building": "yes",
+  "height": "27"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 27.0,
+  "osm": 27.0
+ }
+}

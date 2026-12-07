@@ -1,0 +1,112 @@
+{
+ "id": "walgreens",
+ "building": "b1269",
+ "name": "Walgreens",
+ "address": "2120 Polk Street",
+ "replaces": [
+  "b1269"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -34.5,
+     18.0
+    ],
+    [
+     5.0,
+     12.0
+    ],
+    [
+     6.5,
+     21.5
+    ],
+    [
+     5.5,
+     21.5
+    ],
+    [
+     6.5,
+     30.0
+    ],
+    [
+     17.5,
+     28.0
+    ],
+    [
+     17.5,
+     27.0
+    ],
+    [
+     34.0,
+     24.0
+    ],
+    [
+     32.0,
+     11.5
+    ],
+    [
+     29.0,
+     12.0
+    ],
+    [
+     28.0,
+     7.0
+    ],
+    [
+     25.0,
+     7.5
+    ],
+    [
+     24.5,
+     3.5
+    ],
+    [
+     37.0,
+     1.0
+    ],
+    [
+     34.5,
+     -15.0
+    ],
+    [
+     12.0,
+     -11.0
+    ],
+    [
+     9.0,
+     -32.5
+    ],
+    [
+     -2.0,
+     -30.5
+    ],
+    [
+     -1.5,
+     -26.5
+    ],
+    [
+     -40.5,
+     -20.5
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/173897600"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,51 @@
+{
+ "building": "b2031",
+ "name": "Johannes Vermeer Apartments",
+ "osmRef": "way/49429841",
+ "layout": {
+  "xz": [
+   -153.0,
+   107.8
+  ],
+  "heightM": 19.5,
+  "levels": 6,
+  "heightSource": "datasf:hgt_median_m merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -16.0,
+    -12.0
+   ],
+   [
+    -11.0,
+    17.0
+   ],
+   [
+    14.5,
+    13.0
+   ],
+   [
+    11.5,
+    -5.5
+   ],
+   [
+    13.0,
+    -5.5
+   ],
+   [
+    11.0,
+    -16.5
+   ]
+  ],
+  "areaM2": 782
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "736",
+  "addr:street": "Jones Street",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.5
+ }
+}

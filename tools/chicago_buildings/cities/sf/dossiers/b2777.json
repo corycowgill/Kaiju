@@ -1,0 +1,46 @@
+{
+ "building": "b2777",
+ "name": "Arc Light Co.",
+ "osmRef": "way/129176905",
+ "layout": {
+  "xz": [
+   210.9,
+   294.2
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    20.5,
+    37.5
+   ],
+   [
+    37.5,
+    20.5
+   ],
+   [
+    -20.5,
+    -37.5
+   ],
+   [
+    -37.5,
+    -21.0
+   ]
+  ],
+  "areaM2": 1962
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Arc Light Co.",
+  "addr:housenumber": "21",
+  "addr:street": "Clarence Place",
+  "building": "apartments",
+  "height": "17"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0,
+  "osm": 17.0
+ }
+}

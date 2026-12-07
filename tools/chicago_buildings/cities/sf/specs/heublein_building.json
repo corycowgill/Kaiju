@@ -1,0 +1,48 @@
+{
+ "id": "heublein_building",
+ "building": "b2880",
+ "name": "Heublein Building",
+ "address": "601 4th Street",
+ "replaces": [
+  "b2880"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -44.5,
+     -15.0
+    ],
+    [
+     14.5,
+     44.5
+    ],
+    [
+     44.5,
+     15.5
+    ],
+    [
+     -15.0,
+     -43.5
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148325261"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

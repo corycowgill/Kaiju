@@ -1,0 +1,47 @@
+{
+ "building": "b2575",
+ "name": "Wicklow SF",
+ "osmRef": "way/220376177",
+ "layout": {
+  "xz": [
+   -309.8,
+   242.9
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -15.5,
+    -17.0
+   ],
+   [
+    -9.5,
+    20.5
+   ],
+   [
+    16.0,
+    16.5
+   ],
+   [
+    10.0,
+    -21.0
+   ]
+  ],
+  "areaM2": 980
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Wicklow SF",
+  "addr:housenumber": "828",
+  "addr:street": "Franklin Street",
+  "building": "yes",
+  "height": "22",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.0,
+  "osm": 22.0
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "iheartmedia_san_francisco",
+ "building": "b3006",
+ "name": "iHeartMedia San Francisco",
+ "address": "340 Townsend Street",
+ "replaces": [
+  "b3006"
+ ],
+ "heightM": 16.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     51.5,
+     0.0
+    ],
+    [
+     -0.5,
+     -51.0
+    ],
+    [
+     -22.0,
+     -29.5
+    ],
+    [
+     4.0,
+     -4.0
+    ],
+    [
+     -25.5,
+     25.5
+    ],
+    [
+     0.0,
+     51.0
+    ]
+   ],
+   "min": 0,
+   "top": 16.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/218184948"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

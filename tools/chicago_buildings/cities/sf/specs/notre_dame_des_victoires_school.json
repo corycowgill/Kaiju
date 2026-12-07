@@ -1,0 +1,96 @@
+{
+ "id": "notre_dame_des_victoires_school",
+ "building": "b1753",
+ "name": "Notre Dame Des Victoires School",
+ "address": "649 Pine Street",
+ "replaces": [
+  "b1753"
+ ],
+ "heightM": 18.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -33.0,
+     -19.5
+    ],
+    [
+     -29.0,
+     3.0
+    ],
+    [
+     -25.0,
+     2.0
+    ],
+    [
+     -25.5,
+     -2.0
+    ],
+    [
+     -8.0,
+     -5.0
+    ],
+    [
+     -4.5,
+     15.5
+    ],
+    [
+     -3.5,
+     15.5
+    ],
+    [
+     -2.0,
+     24.5
+    ],
+    [
+     16.5,
+     22.0
+    ],
+    [
+     15.0,
+     15.0
+    ],
+    [
+     13.5,
+     15.0
+    ],
+    [
+     10.5,
+     -2.0
+    ],
+    [
+     16.0,
+     -2.5
+    ],
+    [
+     16.5,
+     0.5
+    ],
+    [
+     30.0,
+     -1.5
+    ],
+    [
+     25.5,
+     -29.0
+    ]
+   ],
+   "min": 0,
+   "top": 18.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260183826"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

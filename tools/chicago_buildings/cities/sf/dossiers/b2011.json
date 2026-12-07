@@ -1,0 +1,85 @@
+{
+ "building": "b2011",
+ "name": "Palace Garage",
+ "osmRef": "way/79377168",
+ "layout": {
+  "xz": [
+   63.2,
+   102.5
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    3.0,
+    -37.0
+   ],
+   [
+    -37.5,
+    2.5
+   ],
+   [
+    -20.0,
+    20.5
+   ],
+   [
+    -12.0,
+    12.5
+   ],
+   [
+    -8.0,
+    17.0
+   ],
+   [
+    6.0,
+    3.5
+   ],
+   [
+    2.5,
+    0.0
+   ],
+   [
+    9.0,
+    -6.0
+   ],
+   [
+    11.5,
+    -3.0
+   ],
+   [
+    12.5,
+    -4.0
+   ],
+   [
+    15.0,
+    -2.0
+   ],
+   [
+    14.0,
+    -1.0
+   ],
+   [
+    24.5,
+    10.0
+   ],
+   [
+    37.0,
+    -2.5
+   ]
+  ],
+  "areaM2": 1954
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Palace Garage",
+  "addr:housenumber": "111;125;127",
+  "addr:street": "Stevenson Street",
+  "building": "yes",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.0
+ }
+}

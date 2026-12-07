@@ -1,0 +1,94 @@
+{
+ "building": "b2024",
+ "name": "Liholiho Yacht Club",
+ "osmRef": "way/259942667",
+ "layout": {
+  "xz": [
+   -181.7,
+   106.3
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -17.5,
+    12.5
+   ],
+   [
+    -12.0,
+    11.5
+   ],
+   [
+    -12.0,
+    13.0
+   ],
+   [
+    -6.0,
+    12.0
+   ],
+   [
+    -6.5,
+    10.5
+   ],
+   [
+    7.5,
+    8.5
+   ],
+   [
+    7.5,
+    7.0
+   ],
+   [
+    15.0,
+    6.0
+   ],
+   [
+    16.5,
+    13.5
+   ],
+   [
+    24.0,
+    12.5
+   ],
+   [
+    19.0,
+    -18.5
+   ],
+   [
+    -3.5,
+    -14.5
+   ],
+   [
+    -3.5,
+    -15.0
+   ],
+   [
+    -23.5,
+    -12.0
+   ],
+   [
+    -19.5,
+    13.5
+   ],
+   [
+    -17.5,
+    13.5
+   ]
+  ],
+  "areaM2": 1116
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Liholiho Yacht Club",
+  "addr:housenumber": "871",
+  "addr:street": "Sutter Street",
+  "building": "retail",
+  "website": "https://lycsf.com/",
+  "amenity": "restaurant"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

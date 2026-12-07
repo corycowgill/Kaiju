@@ -1,0 +1,60 @@
+{
+ "building": "b2781",
+ "name": "Townsend Building",
+ "osmRef": "way/129176911",
+ "layout": {
+  "xz": [
+   240.1,
+   295.7
+  ],
+  "heightM": 22.5,
+  "levels": 7,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    59.0,
+    1.0
+   ],
+   [
+    -0.5,
+    -59.0
+   ],
+   [
+    -58.5,
+    -1.0
+   ],
+   [
+    -31.0,
+    26.5
+   ],
+   [
+    8.0,
+    -12.0
+   ],
+   [
+    12.0,
+    -8.5
+   ],
+   [
+    -14.0,
+    17.5
+   ],
+   [
+    14.0,
+    45.5
+   ]
+  ],
+  "areaM2": 5869
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Townsend Building",
+  "building": "yes",
+  "height": "23"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.5,
+  "osm": 23.0
+ }
+}

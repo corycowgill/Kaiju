@@ -1,0 +1,44 @@
+{
+ "building": "b1483",
+ "name": "Station J",
+ "osmRef": "way/256067736",
+ "layout": {
+  "xz": [
+   33.4,
+   -23.8
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:levels merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -29.5,
+    -14.0
+   ],
+   [
+    -24.0,
+    22.0
+   ],
+   [
+    29.5,
+    14.0
+   ],
+   [
+    24.5,
+    -22.0
+   ]
+  ],
+  "areaM2": 1977
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "215",
+  "addr:street": "Leidesdorff Street",
+  "building": "yes",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0
+ }
+}

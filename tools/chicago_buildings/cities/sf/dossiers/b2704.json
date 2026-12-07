@@ -1,0 +1,53 @@
+{
+ "building": "b2704",
+ "name": "Sunset Hotel",
+ "osmRef": "way/937957637",
+ "layout": {
+  "xz": [
+   -50.6,
+   274.2
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -20.5,
+    12.5
+   ],
+   [
+    -37.0,
+    28.5
+   ],
+   [
+    -25.5,
+    39.5
+   ],
+   [
+    40.0,
+    -25.5
+   ],
+   [
+    26.0,
+    -40.0
+   ],
+   [
+    -23.0,
+    9.5
+   ]
+  ],
+  "areaM2": 1744
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "474",
+  "addr:street": "Natoma Street",
+  "building": "yes",
+  "height": "15"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0,
+  "osm": 15.0
+ }
+}

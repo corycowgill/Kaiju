@@ -1,0 +1,48 @@
+{
+ "building": "b3013",
+ "name": "Valvoline",
+ "osmRef": "way/251387184",
+ "layout": {
+  "xz": [
+   -59.2,
+   367.7
+  ],
+  "heightM": 5.0,
+  "levels": 1,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    3.5,
+    -13.5
+   ],
+   [
+    -13.5,
+    3.5
+   ],
+   [
+    -4.0,
+    13.0
+   ],
+   [
+    13.0,
+    -4.0
+   ]
+  ],
+  "areaM2": 323
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Valvoline",
+  "addr:housenumber": "300",
+  "addr:street": "7th Street",
+  "building": "yes",
+  "height": "5",
+  "building:levels": "1",
+  "website": "https://store.vioc.com/ca/sanfrancisco/oil-change-ih0011.html"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.0,
+  "osm": 5.0
+ }
+}

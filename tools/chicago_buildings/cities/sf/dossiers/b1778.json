@@ -1,0 +1,84 @@
+{
+ "building": "b1778",
+ "name": "The Folger Coffee Company Building",
+ "osmRef": "way/192305909",
+ "layout": {
+  "xz": [
+   211.1,
+   47.3
+  ],
+  "heightM": 17.5,
+  "levels": 5,
+  "heightSource": "osm:levels merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -2.0,
+    -32.0
+   ],
+   [
+    -32.5,
+    -2.0
+   ],
+   [
+    -2.0,
+    28.5
+   ],
+   [
+    10.0,
+    16.0
+   ],
+   [
+    14.5,
+    20.0
+   ],
+   [
+    23.0,
+    11.5
+   ],
+   [
+    18.5,
+    7.5
+   ],
+   [
+    28.0,
+    -2.0
+   ]
+  ],
+  "areaM2": 1898
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Folger Coffee Company Building",
+  "building": "yes",
+  "building:levels": "5",
+  "wikidata": "Q5464348"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5464348",
+  "label": "Folger Coffee Company Building",
+  "description": "building in California, United States",
+  "style": [
+   "Renaissance Revival architecture"
+  ],
+  "images": [
+   "Folger Coffee Company Building, San Francisco 2023-07-18.jpg"
+  ],
+  "commonsCategory": "Folger Coffee Company Building",
+  "enwiki": "Folger Coffee Company Building"
+ },
+ "wikipedia": {
+  "title": "Folger Coffee Company Building",
+  "infoboxImage": "Folger Coffee Company Building, San Francisco 2023-07-18.jpg",
+  "infobox": {
+   "architect": "Schulze, Henry A."
+  },
+  "lead": "The Folger Coffee Company Building is a historic mid-rise office building located at 101 Howard Street in the Financial District, San Francisco.",
+  "sections": {
+   "Description and history": "The five-story plus basement, Renaissance Revival style building was built in 1904 as the headquarters of J. A. Folger & Company, and remained the main offices of the company until 1963 when Folger's Coffee was purchased by Procter & Gamble. As described by its NRHP designation, it is, “unusual and noteworthy in that the building survived both of the major San Francisco earthquakes in 1906 and 1989.” One reason for this is that it was, \nOn August 2, 2011, The Folger Building was purchased by the University of San Francisco, for almost $37 million. This marked the return of the university's downtown roots. It has no LEED certification, as is typical of buildings from its time, and has 83,500 square feet of rentable office space.\nThe building was listed on the National Register of Historic Places on June 21, 1996."
+  }
+ },
+ "heights": {
+  "layout": 17.5
+ }
+}

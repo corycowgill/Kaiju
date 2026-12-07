@@ -1,0 +1,55 @@
+{
+ "building": "b739",
+ "name": "1320",
+ "osmRef": "way/243596368",
+ "layout": {
+  "xz": [
+   -330.3,
+   -194.0
+  ],
+  "heightM": 19.0,
+  "levels": 6,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -13.0,
+    16.0
+   ],
+   [
+    17.0,
+    11.5
+   ],
+   [
+    13.0,
+    -16.0
+   ],
+   [
+    0.0,
+    -14.0
+   ],
+   [
+    0.5,
+    -12.5
+   ],
+   [
+    -17.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 819
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1320",
+  "addr:housenumber": "1320",
+  "addr:street": "Lombard Street",
+  "building": "yes",
+  "height": "23",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.0,
+  "osm": 23.0
+ }
+}

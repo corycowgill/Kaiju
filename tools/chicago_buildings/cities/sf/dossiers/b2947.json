@@ -1,0 +1,45 @@
+{
+ "building": "b2947",
+ "name": "Maison á SoMa",
+ "osmRef": "way/172250617",
+ "layout": {
+  "xz": [
+   -81.9,
+   348.4
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -26.0,
+    10.0
+   ],
+   [
+    -10.0,
+    26.0
+   ],
+   [
+    26.0,
+    -9.5
+   ],
+   [
+    9.5,
+    -25.5
+   ]
+  ],
+  "areaM2": 1149
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Maison á SoMa",
+  "addr:housenumber": "230",
+  "addr:street": "7th Street",
+  "building": "residential",
+  "building:levels": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.0
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "id": "carriage_inn",
+ "building": "b2869",
+ "name": "Carriage Inn",
+ "address": "150;154 7th Street",
+ "replaces": [
+  "b2869"
+ ],
+ "heightM": 9.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d0b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     12.5,
+     -46.0
+    ],
+    [
+     -31.0,
+     -3.5
+    ],
+    [
+     -13.0,
+     14.0
+    ],
+    [
+     -7.5,
+     9.0
+    ],
+    [
+     -9.5,
+     7.0
+    ],
+    [
+     1.5,
+     -3.5
+    ],
+    [
+     5.0,
+     0.0
+    ],
+    [
+     -7.5,
+     12.5
+    ],
+    [
+     -6.0,
+     14.5
+    ],
+    [
+     -9.0,
+     17.5
+    ],
+    [
+     -10.0,
+     18.0
+    ],
+    [
+     -12.0,
+     16.5
+    ],
+    [
+     -16.0,
+     20.5
+    ],
+    [
+     -14.5,
+     22.0
+    ],
+    [
+     -16.0,
+     24.0
+    ],
+    [
+     -17.5,
+     22.5
+    ],
+    [
+     -20.5,
+     25.5
+    ],
+    [
+     -19.5,
+     27.0
+    ],
+    [
+     -20.5,
+     28.0
+    ],
+    [
+     -19.0,
+     29.5
+    ],
+    [
+     -22.0,
+     32.5
+    ],
+    [
+     -23.5,
+     31.0
+    ],
+    [
+     -25.5,
+     33.0
+    ],
+    [
+     -13.0,
+     45.5
+    ],
+    [
+     -6.0,
+     40.0
+    ],
+    [
+     -6.5,
+     38.0
+    ],
+    [
+     -4.5,
+     38.5
+    ],
+    [
+     -3.0,
+     37.0
+    ],
+    [
+     -3.0,
+     35.5
+    ],
+    [
+     45.5,
+     -13.0
+    ]
+   ],
+   "min": 0,
+   "top": 9.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/439431797"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

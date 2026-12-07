@@ -1,0 +1,88 @@
+{
+ "id": "club_wyndham_canterbury",
+ "building": "b1961",
+ "name": "Club Wyndham Canterbury",
+ "address": "766;780;786 Sutter Street",
+ "replaces": [
+  "b1961"
+ ],
+ "heightM": 19.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     17.0,
+     -24.0
+    ],
+    [
+     -14.0,
+     -18.5
+    ],
+    [
+     -13.5,
+     -15.5
+    ],
+    [
+     -34.0,
+     -12.5
+    ],
+    [
+     -32.0,
+     0.0
+    ],
+    [
+     -27.5,
+     -0.5
+    ],
+    [
+     -25.0,
+     12.5
+    ],
+    [
+     -29.5,
+     13.5
+    ],
+    [
+     -27.5,
+     25.5
+    ],
+    [
+     34.5,
+     16.0
+    ],
+    [
+     32.0,
+     1.5
+    ],
+    [
+     30.5,
+     1.5
+    ],
+    [
+     27.0,
+     -21.5
+    ],
+    [
+     17.5,
+     -20.0
+    ]
+   ],
+   "min": 0,
+   "top": 19.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/71515246"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

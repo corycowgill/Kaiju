@@ -1,0 +1,112 @@
+{
+ "id": "mithila_hotel",
+ "building": "b1998",
+ "name": "Mithila Hotel",
+ "address": "952 Sutter Street",
+ "replaces": [
+  "b1998"
+ ],
+ "heightM": 24.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d0b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.0,
+     -18.0
+    ],
+    [
+     1.5,
+     -17.0
+    ],
+    [
+     -9.5,
+     -15.5
+    ],
+    [
+     -9.0,
+     -9.5
+    ],
+    [
+     -11.5,
+     -9.0
+    ],
+    [
+     -12.5,
+     -15.5
+    ],
+    [
+     -22.5,
+     -14.0
+    ],
+    [
+     -23.0,
+     -17.5
+    ],
+    [
+     -26.0,
+     -17.5
+    ],
+    [
+     -25.5,
+     -14.5
+    ],
+    [
+     -28.5,
+     -14.0
+    ],
+    [
+     -26.5,
+     1.5
+    ],
+    [
+     -35.5,
+     3.0
+    ],
+    [
+     -32.0,
+     26.0
+    ],
+    [
+     36.0,
+     16.0
+    ],
+    [
+     32.5,
+     -9.0
+    ],
+    [
+     35.0,
+     -9.0
+    ],
+    [
+     33.0,
+     -21.0
+    ],
+    [
+     18.5,
+     -19.0
+    ],
+    [
+     18.5,
+     -20.5
+    ]
+   ],
+   "min": 0,
+   "top": 24.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/179746885"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

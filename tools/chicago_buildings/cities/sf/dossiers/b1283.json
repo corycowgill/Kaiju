@@ -1,0 +1,129 @@
+{
+ "building": "b1283",
+ "name": "United States Customs House",
+ "osmRef": "way/32859013",
+ "layout": {
+  "xz": [
+   62.6,
+   -73.2
+  ],
+  "heightM": 25.0,
+  "levels": 7,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -22.5,
+    -37.0
+   ],
+   [
+    -20.0,
+    -18.0
+   ],
+   [
+    -4.0,
+    -20.0
+   ],
+   [
+    -2.5,
+    -10.0
+   ],
+   [
+    -6.5,
+    -9.0
+   ],
+   [
+    -7.5,
+    -17.0
+   ],
+   [
+    -11.0,
+    -17.5
+   ],
+   [
+    -16.5,
+    -16.5
+   ],
+   [
+    -19.0,
+    -15.0
+   ],
+   [
+    -14.0,
+    17.5
+   ],
+   [
+    -6.0,
+    18.0
+   ],
+   [
+    -2.0,
+    16.0
+   ],
+   [
+    -3.0,
+    10.0
+   ],
+   [
+    0.5,
+    9.0
+   ],
+   [
+    2.5,
+    20.0
+   ],
+   [
+    -13.0,
+    22.5
+   ],
+   [
+    -10.0,
+    41.5
+   ],
+   [
+    22.5,
+    37.0
+   ],
+   [
+    11.0,
+    -42.0
+   ]
+  ],
+  "areaM2": 2509
+ },
+ "podiums": [],
+ "osm": {
+  "name": "United States Customs House",
+  "addr:housenumber": "555",
+  "addr:street": "Battery Street",
+  "building": "public",
+  "height": "25",
+  "wikidata": "Q7889713"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7889713",
+  "label": "United States Customhouse",
+  "description": "historic custom house located in San Francisco, California",
+  "images": [
+   "U. S. Customhouse (San Francisco).JPG"
+  ],
+  "commonsCategory": "United States Customhouse (San Francisco)",
+  "enwiki": "United States Customhouse (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "United States Customhouse (San Francisco)",
+  "infoboxImage": "U. S. Customhouse (San Francisco).JPG",
+  "infobox": {
+   "architect": "Eames & Young"
+  },
+  "lead": "The U.S. Customhouse is a historic custom house located in San Francisco, California. It was built to house offices of the United States Customs Service.",
+  "sections": {
+   "Architecture": "The U.S. Custom House is an excellent example of the Beaux Arts Classicism style of architecture, which is characterized by classical yet exuberant details. Many important federal buildings were designed in this style during the late 19th century and early 20th century. Some elements of Beaux Arts Classicism that are found on the U.S. Custom House include a symmetrical facade and articulated entrances that are highlighted with granite entablatures and carvings. The main entrance on Battery Street has a grouping of sculptural figures over the cornice.\nThe imposing six-story building is faced in pale granite from Raymond, California. The concrete foundation of the building rests on timbers from the hull of the steamship Georgian, a vessel from San Francisco's gold rush days that was abandoned. The building essentially has a U-shaped plan that surrounds an oval, two-story pavilion that contains the post office and Custom Hall.\nLike many buildings with Beaux Arts Classicism features, the facade is divided into three horizontal zones. The lower zone is a rusticated granite base with deeply recessed joints that extends across the first story. The middle zone is characterized by smooth granite with windows topped with pediments and cartouches (decorative ovals). The upper zone is a recessed fifth story, where stylized eagle motifs separate the windows, and parapet.\nThe interior of the U.S. Custom House contains a variety of high-quality finishes. Oak parquet floors are set in a herr",
+   "Building facts": "*Location: 555 Battery Street\n*Architect: Eames & Young\n*Construction dates: 1906–1911\n*Landmark Status: Listed in the National Register of Historic Places\n*Architectural Style: Beaux Arts Classicism\n*Primary Material: Granite\n*Prominent Features: Classical Facade; Custom Hall; Port Director's Office"
+  }
+ },
+ "heights": {
+  "layout": 25.0,
+  "osm": 25.0
+ }
+}

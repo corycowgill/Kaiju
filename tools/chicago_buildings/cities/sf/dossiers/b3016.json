@@ -1,0 +1,69 @@
+{
+ "building": "b3016",
+ "name": "SFJAZZ Center",
+ "osmRef": "way/256720482",
+ "layout": {
+  "xz": [
+   -302.1,
+   369.2
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    30.5,
+    13.5
+   ],
+   [
+    24.5,
+    -22.0
+   ],
+   [
+    -30.0,
+    -13.5
+   ],
+   [
+    -24.5,
+    22.5
+   ]
+  ],
+  "areaM2": 2008
+ },
+ "podiums": [],
+ "osm": {
+  "name": "SFJAZZ Center",
+  "addr:housenumber": "201",
+  "addr:street": "Franklin Street",
+  "building": "yes",
+  "height": "13",
+  "building:levels": "3",
+  "wikidata": "Q7389961",
+  "wikipedia": "en:SFJAZZ Center",
+  "website": "https://www.sfjazz.org/",
+  "amenity": "arts_centre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7389961",
+  "label": "SFJAZZ Center",
+  "description": "non-profit organization in the USA",
+  "year": "2013",
+  "images": [
+   "SF Jazz Center 2013-05-06 20-22.jpg"
+  ],
+  "enwiki": "SFJAZZ Center"
+ },
+ "wikipedia": {
+  "title": "SFJAZZ Center",
+  "infoboxImage": "[[SF_Jazz_Center_2013-05-06_20-22.jpg",
+  "infobox": {
+   "architect": "Mark Cavagnero Associates"
+  },
+  "lead": "The SFJAZZ Center, also known as the SF Jazz Center, is an all-ages music venue in the Hayes Valley neighborhood of San Francisco, California, that opened in January 2013. It is recognized as the \"first free-standing building in America specifically built for jazz performance and education.\" It is home to SFJAZZ, a not-for-profit organization dedicated to presenting and facilitating jazz education in the San Francisco Bay Area. Since 1983, SFJAZZ has produced the San Francisco Jazz Festival, and since 2004, the SFJAZZ Collective. The SFJAZZ season, in addition to the SFJAZZ-produced San Francisco Jazz Festival and Summer Sessions, includes over 400 performances annually in the San Francisco Bay Area.\n\nMark Cavagnero Associates designed the building at a cost of $64 million. The primary performance space is the Robert N. Miner Auditorium, with a sound system provided by Meyer Sound Laboratories. An additional performance space is the Joe Henderson Lab, used for classes and smaller concerts. The Center features murals by artists Sandow Birk and Elyse Pignolet."
+ },
+ "heights": {
+  "layout": 13.0,
+  "osm": 13.0
+ }
+}

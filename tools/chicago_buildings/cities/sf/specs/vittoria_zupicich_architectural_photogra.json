@@ -1,0 +1,192 @@
+{
+ "id": "vittoria_zupicich_architectural_photogra",
+ "building": "b1484",
+ "name": "Vittoria Zupicich Architectural Photography",
+ "address": "1535 Jackson Street",
+ "replaces": [
+  "b1484"
+ ],
+ "heightM": 11.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4bba8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.5,
+     -18.5
+    ],
+    [
+     -50.0,
+     -15.5
+    ],
+    [
+     -48.5,
+     -6.0
+    ],
+    [
+     -47.0,
+     -6.0
+    ],
+    [
+     -45.5,
+     1.5
+    ],
+    [
+     -47.0,
+     2.0
+    ],
+    [
+     -46.0,
+     9.5
+    ],
+    [
+     -37.0,
+     8.0
+    ],
+    [
+     -35.5,
+     18.5
+    ],
+    [
+     -26.0,
+     17.0
+    ],
+    [
+     -29.0,
+     -1.0
+    ],
+    [
+     -20.5,
+     -2.0
+    ],
+    [
+     -19.5,
+     3.0
+    ],
+    [
+     -18.5,
+     3.0
+    ],
+    [
+     -18.0,
+     5.5
+    ],
+    [
+     -13.0,
+     4.5
+    ],
+    [
+     -14.0,
+     -0.5
+    ],
+    [
+     -11.5,
+     -0.5
+    ],
+    [
+     -8.5,
+     17.0
+    ],
+    [
+     4.0,
+     14.5
+    ],
+    [
+     1.5,
+     -2.0
+    ],
+    [
+     20.0,
+     -5.0
+    ],
+    [
+     21.0,
+     1.0
+    ],
+    [
+     19.5,
+     1.0
+    ],
+    [
+     21.0,
+     12.5
+    ],
+    [
+     15.5,
+     13.0
+    ],
+    [
+     17.0,
+     21.0
+    ],
+    [
+     36.5,
+     18.0
+    ],
+    [
+     36.0,
+     16.5
+    ],
+    [
+     47.5,
+     14.5
+    ],
+    [
+     43.5,
+     -10.0
+    ],
+    [
+     45.5,
+     -10.0
+    ],
+    [
+     43.0,
+     -28.5
+    ],
+    [
+     42.0,
+     -30.0
+    ],
+    [
+     39.5,
+     -30.5
+    ],
+    [
+     27.5,
+     -28.5
+    ],
+    [
+     27.5,
+     -28.0
+    ],
+    [
+     -23.5,
+     -19.5
+    ],
+    [
+     -23.5,
+     -18.5
+    ],
+    [
+     -30.5,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/257799744"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

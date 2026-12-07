@@ -1,0 +1,72 @@
+{
+ "id": "hotel_hurley",
+ "building": "b2481",
+ "name": "Hotel Hurley",
+ "address": "",
+ "replaces": [
+  "b2481"
+ ],
+ "heightM": 12.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.0,
+     -13.5
+    ],
+    [
+     -12.5,
+     10.5
+    ],
+    [
+     -10.0,
+     10.5
+    ],
+    [
+     -9.0,
+     16.0
+    ],
+    [
+     -10.5,
+     16.0
+    ],
+    [
+     -9.5,
+     22.0
+    ],
+    [
+     17.0,
+     19.0
+    ],
+    [
+     10.0,
+     -23.5
+    ],
+    [
+     -2.0,
+     -21.5
+    ],
+    [
+     -1.0,
+     -16.0
+    ]
+   ],
+   "min": 0,
+   "top": 12.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260142627"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

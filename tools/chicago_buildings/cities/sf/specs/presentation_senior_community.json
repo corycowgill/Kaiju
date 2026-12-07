@@ -1,0 +1,83 @@
+{
+ "id": "presentation_senior_community",
+ "building": "b2344",
+ "name": "Presentation Senior Community",
+ "address": "",
+ "replaces": [
+  "b2344"
+ ],
+ "heightM": 17.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     16.0,
+     -44.0
+    ],
+    [
+     13.0,
+     -45.5
+    ],
+    [
+     10.0,
+     -45.0
+    ],
+    [
+     8.0,
+     -43.0
+    ],
+    [
+     -28.0,
+     -38.0
+    ],
+    [
+     -23.0,
+     -6.0
+    ],
+    [
+     -5.5,
+     -9.0
+    ],
+    [
+     -4.0,
+     1.5
+    ],
+    [
+     -1.0,
+     1.0
+    ],
+    [
+     1.0,
+     16.0
+    ],
+    [
+     -1.0,
+     16.5
+    ],
+    [
+     2.5,
+     43.0
+    ],
+    [
+     27.5,
+     39.5
+    ]
+   ],
+   "min": 0,
+   "top": 17.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/259990935"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

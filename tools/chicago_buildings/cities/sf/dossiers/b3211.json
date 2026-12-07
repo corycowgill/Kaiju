@@ -1,0 +1,52 @@
+{
+ "building": "b3211",
+ "name": "Firestone",
+ "osmRef": "way/255951622",
+ "layout": {
+  "xz": [
+   -223.5,
+   426.0
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    40.5,
+    -6.0
+   ],
+   [
+    11.0,
+    -33.5
+   ],
+   [
+    -4.5,
+    -16.5
+   ],
+   [
+    -12.0,
+    -24.5
+   ],
+   [
+    -41.0,
+    6.0
+   ],
+   [
+    -4.5,
+    41.0
+   ]
+  ],
+  "areaM2": 3037
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Firestone",
+  "addr:housenumber": "1501",
+  "addr:street": "Mission Street",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.5
+ }
+}

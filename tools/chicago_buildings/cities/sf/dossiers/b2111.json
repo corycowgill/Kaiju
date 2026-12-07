@@ -1,0 +1,55 @@
+{
+ "building": "b2111",
+ "name": "Beresford Arms Hotel",
+ "osmRef": "way/197354894",
+ "layout": {
+  "xz": [
+   -161.3,
+   125.3
+  ],
+  "heightM": 24.5,
+  "levels": 7,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    23.5,
+    15.0
+   ],
+   [
+    17.5,
+    -23.5
+   ],
+   [
+    -24.0,
+    -17.0
+   ],
+   [
+    -17.5,
+    24.0
+   ],
+   [
+    -1.0,
+    21.0
+   ],
+   [
+    -1.5,
+    19.0
+   ]
+  ],
+  "areaM2": 1675
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Beresford Arms Hotel",
+  "addr:housenumber": "701",
+  "addr:street": "Post Street",
+  "building": "yes",
+  "height": "26",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.5,
+  "osm": 26.0
+ }
+}

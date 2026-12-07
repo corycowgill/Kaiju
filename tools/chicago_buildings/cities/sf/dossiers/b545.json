@@ -1,0 +1,93 @@
+{
+ "building": "b545",
+ "name": "Bimbo's 365 Club",
+ "osmRef": "way/262435071",
+ "layout": {
+  "xz": [
+   -195.2,
+   -238.3
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    34.0,
+    13.5
+   ],
+   [
+    -0.5,
+    -18.5
+   ],
+   [
+    -28.0,
+    -14.0
+   ],
+   [
+    -27.0,
+    -7.5
+   ],
+   [
+    -32.5,
+    -7.0
+   ],
+   [
+    -30.0,
+    8.0
+   ],
+   [
+    -28.5,
+    8.0
+   ],
+   [
+    -27.5,
+    12.5
+   ],
+   [
+    -21.5,
+    14.5
+   ],
+   [
+    -17.0,
+    14.0
+   ],
+   [
+    -15.5,
+    21.5
+   ]
+  ],
+  "areaM2": 1624
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bimbo's 365 Club",
+  "addr:housenumber": "1025",
+  "addr:street": "Columbus Avenue",
+  "building": "yes",
+  "height": "6",
+  "wikidata": "Q4913716",
+  "wikipedia": "en:Bimbo's 365 Club",
+  "website": "https://www.bimbos365club.com/",
+  "amenity": "nightclub"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4913716",
+  "label": "Bimbo's 365 Club",
+  "description": "restaurant in California, United States",
+  "images": [
+   "Bimbo's365Blade.jpg"
+  ],
+  "commonsCategory": "Bimbo's 365 Club",
+  "enwiki": "Bimbo's 365 Club"
+ },
+ "wikipedia": {
+  "title": "Bimbo's 365 Club",
+  "infoboxImage": "Bimbo's Marquee.jpg",
+  "lead": "Bimbo's 365 Club, also known as Bimbo's 365, is an entertainment club located at 1025 Columbus Avenue in San Francisco. It specializes in live rock and jazz shows. The location is one of San Francisco's oldest nightclub sites, and has operated under two names with a series of owners. The building started as Bal Tabarin in 1931, the same year that the 365 Club started at 365 Market Street. The two locations under separate ownership consolidated in 1951 to one location owned by Agostino \"Bimbo\" Giuntoli."
+ },
+ "heights": {
+  "layout": 6.0,
+  "osm": 6.0
+ }
+}

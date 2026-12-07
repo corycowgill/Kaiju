@@ -1,0 +1,85 @@
+{
+ "building": "b1460",
+ "name": "Chinese Independent Baptist Church of San Francisco",
+ "osmRef": "way/256917320",
+ "layout": {
+  "xz": [
+   -86.7,
+   -29.5
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "osm:height merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -16.0,
+    -39.5
+   ],
+   [
+    -4.0,
+    42.5
+   ],
+   [
+    15.5,
+    39.5
+   ],
+   [
+    11.5,
+    10.0
+   ],
+   [
+    9.0,
+    10.0
+   ],
+   [
+    4.0,
+    -22.5
+   ],
+   [
+    2.5,
+    -22.5
+   ],
+   [
+    2.0,
+    -26.0
+   ],
+   [
+    3.5,
+    -26.5
+   ],
+   [
+    3.5,
+    -28.5
+   ],
+   [
+    4.0,
+    -28.5
+   ],
+   [
+    2.5,
+    -39.5
+   ],
+   [
+    2.0,
+    -39.5
+   ],
+   [
+    1.5,
+    -42.0
+   ]
+  ],
+  "areaM2": 1521
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1024;1026;1028;1030;1032;1034",
+  "addr:street": "Powell Street",
+  "building": "yes",
+  "height": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0,
+  "osm": 12.0
+ }
+}

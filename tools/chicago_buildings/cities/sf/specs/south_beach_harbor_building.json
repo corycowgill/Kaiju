@@ -1,0 +1,48 @@
+{
+ "id": "south_beach_harbor_building",
+ "building": "b2764",
+ "name": "South Beach Harbor building",
+ "address": "",
+ "replaces": [
+  "b2764"
+ ],
+ "heightM": 8.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d0b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.0,
+     26.5
+    ],
+    [
+     8.5,
+     25.5
+    ],
+    [
+     4.0,
+     -27.0
+    ],
+    [
+     -8.5,
+     -26.0
+    ]
+   ],
+   "min": 0,
+   "top": 8.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/149167938"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

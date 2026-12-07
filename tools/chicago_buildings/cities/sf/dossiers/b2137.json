@@ -1,0 +1,45 @@
+{
+ "building": "b2137",
+ "name": "Startup HQ",
+ "osmRef": "way/80296743",
+ "layout": {
+  "xz": [
+   89.7,
+   130.7
+  ],
+  "heightM": 23.0,
+  "levels": 7,
+  "heightSource": "osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    7.0,
+    -41.5
+   ],
+   [
+    -41.5,
+    6.5
+   ],
+   [
+    -6.5,
+    41.5
+   ],
+   [
+    41.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 3357
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "144",
+  "addr:street": "2nd Street",
+  "building": "yes",
+  "height": "20"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.0,
+  "osm": 20.0
+ }
+}

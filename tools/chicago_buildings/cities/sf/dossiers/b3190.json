@@ -1,0 +1,58 @@
+{
+ "building": "b3190",
+ "name": "Shed A",
+ "osmRef": "way/104600005",
+ "layout": {
+  "xz": [
+   325.0,
+   418.6
+  ],
+  "heightM": 8.5,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -103.5,
+    10.0
+   ],
+   [
+    -102.0,
+    29.5
+   ],
+   [
+    -79.0,
+    21.5
+   ],
+   [
+    103.5,
+    8.5
+   ],
+   [
+    102.0,
+    -26.0
+   ],
+   [
+    -70.0,
+    -12.5
+   ],
+   [
+    -93.0,
+    -2.0
+   ],
+   [
+    -93.0,
+    10.0
+   ]
+  ],
+  "areaM2": 6740
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Shed A",
+  "building": "industrial"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.5
+ }
+}

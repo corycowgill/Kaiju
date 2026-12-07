@@ -1,0 +1,47 @@
+{
+ "building": "b1977",
+ "name": "Butterick Garage",
+ "osmRef": "way/197346084",
+ "layout": {
+  "xz": [
+   -174.4,
+   93.6
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -13.0,
+    -19.5
+   ],
+   [
+    -6.5,
+    22.0
+   ],
+   [
+    13.0,
+    19.0
+   ],
+   [
+    6.5,
+    -22.5
+   ]
+  ],
+  "areaM2": 829
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Butterick Garage",
+  "addr:housenumber": "840",
+  "addr:street": "Sutter Street",
+  "building": "parking",
+  "height": "9",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.0,
+  "osm": 9.0
+ }
+}

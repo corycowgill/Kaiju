@@ -1,0 +1,65 @@
+{
+ "building": "b3124",
+ "name": "Chu & Jaron Properties LLC",
+ "osmRef": "way/1298271365",
+ "layout": {
+  "xz": [
+   34.8,
+   401.9
+  ],
+  "heightM": 8.5,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    20.0,
+    -3.5
+   ],
+   [
+    -1.0,
+    -25.5
+   ],
+   [
+    -17.0,
+    -10.0
+   ],
+   [
+    -11.5,
+    -4.5
+   ],
+   [
+    -13.0,
+    -3.0
+   ],
+   [
+    3.0,
+    13.5
+   ],
+   [
+    -4.0,
+    20.0
+   ],
+   [
+    1.5,
+    25.5
+   ],
+   [
+    13.0,
+    14.0
+   ],
+   [
+    7.5,
+    8.5
+   ]
+  ],
+  "areaM2": 843
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.5
+ }
+}

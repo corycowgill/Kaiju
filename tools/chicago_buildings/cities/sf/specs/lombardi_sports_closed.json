@@ -1,0 +1,96 @@
+{
+ "id": "lombardi_sports_closed",
+ "building": "b1431",
+ "name": "Lombardi Sports (closed)",
+ "address": "1600 Jackson Street",
+ "replaces": [
+  "b1431"
+ ],
+ "heightM": 13.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -45.0,
+     -32.5
+    ],
+    [
+     -40.0,
+     -1.0
+    ],
+    [
+     -2.0,
+     -7.0
+    ],
+    [
+     -3.0,
+     -13.0
+    ],
+    [
+     13.5,
+     -15.5
+    ],
+    [
+     12.0,
+     -25.5
+    ],
+    [
+     22.0,
+     -27.0
+    ],
+    [
+     24.0,
+     -15.5
+    ],
+    [
+     14.5,
+     -14.0
+    ],
+    [
+     15.5,
+     -7.0
+    ],
+    [
+     3.0,
+     -5.0
+    ],
+    [
+     4.0,
+     0.0
+    ],
+    [
+     -3.5,
+     1.0
+    ],
+    [
+     2.5,
+     39.0
+    ],
+    [
+     45.5,
+     32.5
+    ],
+    [
+     33.5,
+     -44.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/252376979"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

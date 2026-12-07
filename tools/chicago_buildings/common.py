@@ -16,7 +16,8 @@ CITIES = {
            'heroes': 'src/levels/sf_heroes.js', 'const': 'SF', 'data': os.path.join(HERE, 'cities', 'sf'),
            'kx': 88078.7, 'kz': 110992.5,
            # Districts done in full whatever their height (queue.py): every block of 120 m2 and up
-           'also': {'zones': ['fishermans_wharf'], 'name': r'moscone', 'minAreaM2': 120}},
+           'also': {'zones': ['fishermans_wharf'], 'name': r'moscone', 'minAreaM2': 120,
+                    'namedMinAreaM2': 300}}   # ...and every named building of this size anywhere in the city,
 }
 CFG = CITIES[CITY]
 DATA = CFG['data']

@@ -1,0 +1,60 @@
+{
+ "building": "b2139",
+ "name": "Century Club of California",
+ "osmRef": "way/257965702",
+ "layout": {
+  "xz": [
+   -336.5,
+   132.2
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -9.5,
+    6.5
+   ],
+   [
+    -7.0,
+    6.5
+   ],
+   [
+    -6.5,
+    7.5
+   ],
+   [
+    -1.5,
+    6.5
+   ],
+   [
+    1.0,
+    21.0
+   ],
+   [
+    14.0,
+    19.0
+   ],
+   [
+    7.5,
+    -22.5
+   ],
+   [
+    -14.0,
+    -19.5
+   ]
+  ],
+  "areaM2": 783
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Century Club of California",
+  "addr:housenumber": "1355",
+  "addr:street": "Franklin Street",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

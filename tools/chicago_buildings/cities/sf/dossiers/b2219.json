@@ -1,0 +1,103 @@
+{
+ "building": "b2219",
+ "name": "Rossmoor",
+ "osmRef": "way/71208655",
+ "layout": {
+  "xz": [
+   -199.5,
+   152.4
+  ],
+  "heightM": 19.5,
+  "levels": 6,
+  "heightSource": "osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -4.5,
+    11.5
+   ],
+   [
+    -0.5,
+    11.0
+   ],
+   [
+    0.5,
+    19.0
+   ],
+   [
+    11.5,
+    17.0
+   ],
+   [
+    10.5,
+    9.5
+   ],
+   [
+    13.5,
+    9.0
+   ],
+   [
+    13.5,
+    10.5
+   ],
+   [
+    43.5,
+    5.5
+   ],
+   [
+    42.0,
+    -3.0
+   ],
+   [
+    39.0,
+    -4.0
+   ],
+   [
+    37.5,
+    -14.5
+   ],
+   [
+    40.0,
+    -16.5
+   ],
+   [
+    38.5,
+    -25.0
+   ],
+   [
+    -44.5,
+    -11.5
+   ],
+   [
+    -40.5,
+    15.5
+   ],
+   [
+    -19.5,
+    12.5
+   ],
+   [
+    -18.0,
+    21.0
+   ],
+   [
+    -3.5,
+    19.0
+   ]
+  ],
+  "areaM2": 2644
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "747",
+  "addr:street": "Geary Street",
+  "building": "yes",
+  "height": "19",
+  "building:levels": "5",
+  "building:material": "brick"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.5,
+  "osm": 19.0
+ }
+}

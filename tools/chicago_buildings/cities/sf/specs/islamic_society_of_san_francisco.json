@@ -1,0 +1,60 @@
+{
+ "id": "islamic_society_of_san_francisco",
+ "building": "b2626",
+ "name": "Islamic Society of San Francisco",
+ "address": "20 Jones Street",
+ "replaces": [
+  "b2626"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a6850",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.0,
+     -16.0
+    ],
+    [
+     -15.0,
+     22.0
+    ],
+    [
+     -4.5,
+     20.0
+    ],
+    [
+     18.0,
+     -2.0
+    ],
+    [
+     15.0,
+     -18.0
+    ],
+    [
+     3.5,
+     -16.0
+    ],
+    [
+     1.0,
+     -19.0
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32864985"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

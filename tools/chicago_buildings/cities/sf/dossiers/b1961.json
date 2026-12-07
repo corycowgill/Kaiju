@@ -1,0 +1,85 @@
+{
+ "building": "b1961",
+ "name": "Club Wyndham Canterbury",
+ "osmRef": "way/71515246",
+ "layout": {
+  "xz": [
+   -148.2,
+   89.4
+  ],
+  "heightM": 21.5,
+  "levels": 6,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    17.0,
+    -24.0
+   ],
+   [
+    -14.0,
+    -18.5
+   ],
+   [
+    -13.5,
+    -15.5
+   ],
+   [
+    -34.0,
+    -12.5
+   ],
+   [
+    -32.0,
+    0.0
+   ],
+   [
+    -27.5,
+    -0.5
+   ],
+   [
+    -25.0,
+    12.5
+   ],
+   [
+    -29.5,
+    13.5
+   ],
+   [
+    -27.5,
+    25.5
+   ],
+   [
+    34.5,
+    16.0
+   ],
+   [
+    32.0,
+    1.5
+   ],
+   [
+    30.5,
+    1.5
+   ],
+   [
+    27.0,
+    -21.5
+   ],
+   [
+    17.5,
+    -20.0
+   ]
+  ],
+  "areaM2": 2425
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "766;780;786",
+  "addr:street": "Sutter Street",
+  "building": "yes",
+  "height": "19"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 21.5,
+  "osm": 19.0
+ }
+}

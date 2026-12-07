@@ -1,0 +1,47 @@
+{
+ "building": "b2681",
+ "name": "Abigail Hotel",
+ "osmRef": "way/165846558",
+ "layout": {
+  "xz": [
+   -205.1,
+   268.8
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -2.0,
+    19.0
+   ],
+   [
+    8.0,
+    17.5
+   ],
+   [
+    2.0,
+    -19.0
+   ],
+   [
+    -7.5,
+    -17.5
+   ]
+  ],
+  "areaM2": 364
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Abigail Hotel",
+  "addr:housenumber": "246",
+  "addr:street": "McAllister Street",
+  "building": "yes",
+  "height": "22",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.0,
+  "osm": 22.0
+ }
+}

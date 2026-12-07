@@ -1,0 +1,55 @@
+{
+ "building": "b2750",
+ "name": "All American Automotive",
+ "osmRef": "way/243353699",
+ "layout": {
+  "xz": [
+   63.5,
+   285.6
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -12.0,
+    -6.5
+   ],
+   [
+    -22.5,
+    4.0
+   ],
+   [
+    -4.0,
+    22.5
+   ],
+   [
+    22.0,
+    -4.0
+   ],
+   [
+    5.0,
+    -21.5
+   ],
+   [
+    -11.0,
+    -5.5
+   ]
+  ],
+  "areaM2": 938
+ },
+ "podiums": [],
+ "osm": {
+  "name": "All American Automotive",
+  "addr:housenumber": "888",
+  "addr:street": "Folsom Street",
+  "building": "yes",
+  "height": "6",
+  "building:levels": "1"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0,
+  "osm": 6.0
+ }
+}

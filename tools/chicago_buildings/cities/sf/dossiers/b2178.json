@@ -1,0 +1,54 @@
+{
+ "building": "b2178",
+ "name": "Baldwin",
+ "osmRef": "way/260026196",
+ "layout": {
+  "xz": [
+   -264.6,
+   141.6
+  ],
+  "heightM": 16.0,
+  "levels": 5,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -3.5,
+    -19.0
+   ],
+   [
+    -24.5,
+    -15.5
+   ],
+   [
+    -18.5,
+    22.5
+   ],
+   [
+    25.0,
+    15.0
+   ],
+   [
+    19.0,
+    -21.5
+   ],
+   [
+    -3.5,
+    -18.0
+   ]
+  ],
+  "areaM2": 1663
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Baldwin",
+  "addr:housenumber": "1030;1032;1034;1036;1038;1040;1042",
+  "addr:street": "Polk Street",
+  "building": "yes",
+  "height": "18"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0,
+  "osm": 18.0
+ }
+}

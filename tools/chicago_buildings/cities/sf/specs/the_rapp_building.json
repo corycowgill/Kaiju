@@ -1,0 +1,48 @@
+{
+ "id": "the_rapp_building",
+ "building": "b2065",
+ "name": "The Rapp Building",
+ "address": "121 2nd Street",
+ "replaces": [
+  "b2065"
+ ],
+ "heightM": 27.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     15.0,
+     -1.0
+    ],
+    [
+     1.0,
+     -14.0
+    ],
+    [
+     -14.5,
+     1.5
+    ],
+    [
+     -1.5,
+     14.5
+    ]
+   ],
+   "min": 0,
+   "top": 27.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/80296751"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

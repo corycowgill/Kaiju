@@ -1,0 +1,65 @@
+{
+ "building": "b3092",
+ "name": "UserTesting",
+ "osmRef": "way/218185031",
+ "layout": {
+  "xz": [
+   120.5,
+   392.3
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    19.5,
+    -2.0
+   ],
+   [
+    3.5,
+    -18.0
+   ],
+   [
+    2.0,
+    -17.0
+   ],
+   [
+    1.5,
+    -18.0
+   ],
+   [
+    -19.5,
+    2.5
+   ],
+   [
+    -2.0,
+    19.5
+   ]
+  ],
+  "areaM2": 738
+ },
+ "podiums": [],
+ "osm": {
+  "name": "UserTesting",
+  "old_name": "Postmates",
+  "addr:housenumber": "690",
+  "addr:street": "5th Street",
+  "building": "yes",
+  "height": "6",
+  "wikidata": "Q137830275",
+  "website": "https://www.usertesting.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q137830275",
+  "label": "Bright Office, San Francisco",
+  "description": null,
+  "floors": [
+   2
+  ]
+ },
+ "heights": {
+  "layout": 6.0,
+  "osm": 6.0
+ }
+}

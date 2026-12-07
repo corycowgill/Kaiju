@@ -1,0 +1,57 @@
+{
+ "building": "b3065",
+ "name": "Unimart",
+ "osmRef": "way/1186893366",
+ "layout": {
+  "xz": [
+   -125.5,
+   382.7
+  ],
+  "heightM": 6.5,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+heuristic:neighbour-median+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -22.0,
+    -12.5
+   ],
+   [
+    -3.5,
+    6.5
+   ],
+   [
+    -15.5,
+    18.0
+   ],
+   [
+    -13.5,
+    20.0
+   ],
+   [
+    -12.5,
+    19.0
+   ],
+   [
+    1.5,
+    33.0
+   ],
+   [
+    34.0,
+    0.5
+   ],
+   [
+    0.0,
+    -34.0
+   ]
+  ],
+  "areaM2": 1844
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.5
+ }
+}

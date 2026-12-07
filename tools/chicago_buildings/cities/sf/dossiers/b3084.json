@@ -1,0 +1,54 @@
+{
+ "building": "b3084",
+ "name": "Digital Media Building",
+ "osmRef": "way/218185033",
+ "layout": {
+  "xz": [
+   115.2,
+   390.4
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    20.0,
+    -18.0
+   ],
+   [
+    -7.5,
+    -46.5
+   ],
+   [
+    -46.5,
+    -7.5
+   ],
+   [
+    6.5,
+    46.0
+   ],
+   [
+    24.5,
+    29.0
+   ],
+   [
+    -2.0,
+    2.5
+   ]
+  ],
+  "areaM2": 3047
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Digital Media Building",
+  "addr:housenumber": "410",
+  "addr:street": "Townsend Street",
+  "building": "yes",
+  "height": "19"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5,
+  "osm": 19.0
+ }
+}

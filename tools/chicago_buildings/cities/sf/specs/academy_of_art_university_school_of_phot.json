@@ -1,0 +1,64 @@
+{
+ "id": "academy_of_art_university_school_of_phot",
+ "building": "b1929",
+ "name": "Academy of Art University - School of Photography",
+ "address": "",
+ "replaces": [
+  "b1929"
+ ],
+ "heightM": 14.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     4.5,
+     0.5
+    ],
+    [
+     2.0,
+     -16.0
+    ],
+    [
+     -14.5,
+     -13.5
+    ],
+    [
+     -13.0,
+     -5.0
+    ],
+    [
+     -11.5,
+     -5.5
+    ],
+    [
+     -8.0,
+     17.0
+    ],
+    [
+     14.0,
+     13.5
+    ],
+    [
+     11.5,
+     -0.5
+    ]
+   ],
+   "min": 0,
+   "top": 14.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/135620209"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

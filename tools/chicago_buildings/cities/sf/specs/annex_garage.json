@@ -1,0 +1,71 @@
+{
+ "id": "annex_garage",
+ "building": "b1574",
+ "name": "Annex Garage",
+ "address": "925 Powell Street",
+ "replaces": [
+  "b1574"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "garage",
+  "wall": "#b5b1a7",
+  "glass": "#1f2123",
+  "floorM": 3.2,
+  "bayM": 2.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -8.5,
+     -20.0
+    ],
+    [
+     -6.0,
+     -3.5
+    ],
+    [
+     -20.5,
+     -1.0
+    ],
+    [
+     -18.5,
+     9.5
+    ],
+    [
+     -16.5,
+     9.5
+    ],
+    [
+     -16.0,
+     13.0
+    ],
+    [
+     -18.0,
+     13.0
+    ],
+    [
+     -16.5,
+     23.5
+    ],
+    [
+     22.5,
+     17.0
+    ],
+    [
+     16.0,
+     -24.0
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/259264591"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

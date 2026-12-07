@@ -1,0 +1,42 @@
+{
+ "building": "b1474",
+ "name": "Station J",
+ "osmRef": "way/165480949",
+ "layout": {
+  "xz": [
+   46.6,
+   -25.8
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    28.0,
+    -23.5
+   ],
+   [
+    -34.5,
+    -13.5
+   ],
+   [
+    -28.5,
+    23.5
+   ],
+   [
+    34.0,
+    13.0
+   ]
+  ],
+  "areaM2": 2358
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Station J",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.5
+ }
+}

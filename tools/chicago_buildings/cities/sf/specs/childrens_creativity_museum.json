@@ -1,0 +1,198 @@
+{
+ "id": "childrens_creativity_museum",
+ "building": "b2477",
+ "name": "Children's Creativity Museum",
+ "address": "",
+ "replaces": [
+  "b2477"
+ ],
+ "heightM": 10.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     2.5,
+     -23.0
+    ],
+    [
+     1.0,
+     -20.0
+    ],
+    [
+     0.0,
+     -20.0
+    ],
+    [
+     -2.0,
+     -26.0
+    ],
+    [
+     -7.5,
+     -30.0
+    ],
+    [
+     -11.0,
+     -30.5
+    ],
+    [
+     -15.5,
+     -29.5
+    ],
+    [
+     -20.0,
+     -26.0
+    ],
+    [
+     -22.0,
+     -19.5
+    ],
+    [
+     -20.0,
+     -13.0
+    ],
+    [
+     -16.5,
+     -10.0
+    ],
+    [
+     -17.0,
+     -9.5
+    ],
+    [
+     -20.5,
+     -12.5
+    ],
+    [
+     -22.0,
+     -11.0
+    ],
+    [
+     -23.0,
+     -11.5
+    ],
+    [
+     -27.5,
+     -7.0
+    ],
+    [
+     -22.0,
+     -1.5
+    ],
+    [
+     -23.5,
+     0.0
+    ],
+    [
+     -21.5,
+     4.5
+    ],
+    [
+     -18.5,
+     7.0
+    ],
+    [
+     -14.5,
+     8.5
+    ],
+    [
+     -15.5,
+     10.0
+    ],
+    [
+     -11.5,
+     16.0
+    ],
+    [
+     -6.5,
+     19.0
+    ],
+    [
+     -5.0,
+     18.0
+    ],
+    [
+     -4.0,
+     22.0
+    ],
+    [
+     -2.0,
+     24.0
+    ],
+    [
+     2.5,
+     25.5
+    ],
+    [
+     1.0,
+     27.0
+    ],
+    [
+     5.5,
+     33.0
+    ],
+    [
+     10.0,
+     36.0
+    ],
+    [
+     34.0,
+     12.5
+    ],
+    [
+     32.0,
+     5.0
+    ],
+    [
+     28.0,
+     1.5
+    ],
+    [
+     22.0,
+     -1.0
+    ],
+    [
+     15.0,
+     -0.5
+    ],
+    [
+     12.0,
+     -1.0
+    ],
+    [
+     6.0,
+     -5.0
+    ],
+    [
+     4.5,
+     -7.5
+    ],
+    [
+     3.5,
+     -12.5
+    ],
+    [
+     5.0,
+     -21.0
+    ]
+   ],
+   "min": 0,
+   "top": 10.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/288716388",
+  "Wikidata Q8069802",
+  "Wikipedia: Children's Creativity Museum"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

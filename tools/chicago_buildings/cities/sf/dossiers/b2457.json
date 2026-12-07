@@ -1,0 +1,63 @@
+{
+ "building": "b2457",
+ "name": "City College of San Francisco Alemany Campus",
+ "osmRef": "way/172111621",
+ "layout": {
+  "xz": [
+   -274.0,
+   216.3
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -10.0,
+    9.5
+   ],
+   [
+    -11.5,
+    10.0
+   ],
+   [
+    -10.0,
+    19.0
+   ],
+   [
+    15.5,
+    15.0
+   ],
+   [
+    14.0,
+    6.0
+   ],
+   [
+    12.5,
+    6.0
+   ],
+   [
+    8.5,
+    -18.5
+   ],
+   [
+    -14.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 807
+ },
+ "podiums": [],
+ "osm": {
+  "name": "City College of San Francisco Alemany Campus",
+  "addr:housenumber": "750",
+  "addr:street": "Eddy Street",
+  "building": "yes",
+  "height": "15",
+  "amenity": "college"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0,
+  "osm": 15.0
+ }
+}

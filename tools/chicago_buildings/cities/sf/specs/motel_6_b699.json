@@ -1,0 +1,112 @@
+{
+ "id": "motel_6_b699",
+ "building": "b699",
+ "name": "Motel 6",
+ "address": "2850 Van Ness Avenue",
+ "replaces": [
+  "b699"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e2d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -13.5
+    ],
+    [
+     -45.5,
+     -8.5
+    ],
+    [
+     -44.0,
+     1.5
+    ],
+    [
+     -19.5,
+     -2.5
+    ],
+    [
+     -17.5,
+     9.5
+    ],
+    [
+     -41.5,
+     13.0
+    ],
+    [
+     -40.5,
+     22.0
+    ],
+    [
+     -8.0,
+     17.0
+    ],
+    [
+     -8.5,
+     16.0
+    ],
+    [
+     19.5,
+     12.0
+    ],
+    [
+     19.5,
+     11.5
+    ],
+    [
+     28.5,
+     10.0
+    ],
+    [
+     28.5,
+     11.5
+    ],
+    [
+     45.5,
+     9.0
+    ],
+    [
+     44.0,
+     0.0
+    ],
+    [
+     42.5,
+     0.5
+    ],
+    [
+     40.5,
+     -11.5
+    ],
+    [
+     42.0,
+     -12.0
+    ],
+    [
+     40.5,
+     -21.5
+    ],
+    [
+     -12.5,
+     -13.0
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/33808504"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

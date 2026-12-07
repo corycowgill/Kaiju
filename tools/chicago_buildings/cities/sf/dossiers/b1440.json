@@ -1,0 +1,65 @@
+{
+ "building": "b1440",
+ "name": "Saint Mary's Chinese Mission",
+ "osmRef": "way/1116703327",
+ "layout": {
+  "xz": [
+   -66.8,
+   -34.9
+  ],
+  "heightM": 14.5,
+  "levels": 4,
+  "heightSource": "heuristic:neighbour-median+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -13.0,
+    -29.0
+   ],
+   [
+    -6.0,
+    12.5
+   ],
+   [
+    -11.0,
+    13.0
+   ],
+   [
+    -8.0,
+    32.5
+   ],
+   [
+    18.0,
+    28.5
+   ],
+   [
+    15.0,
+    9.0
+   ],
+   [
+    4.5,
+    10.5
+   ],
+   [
+    4.5,
+    -15.5
+   ],
+   [
+    9.5,
+    -18.0
+   ],
+   [
+    7.5,
+    -32.5
+   ]
+  ],
+  "areaM2": 1178
+ },
+ "podiums": [],
+ "osm": {
+  "building": "train_station"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.5
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "id": "the_inn_at_union_square_san_francisco",
+ "building": "b1979",
+ "name": "The Inn at Union Square San Francisco",
+ "address": "449;455;457;459;465 Powell Street",
+ "replaces": [
+  "b1979"
+ ],
+ "heightM": 21.6,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8ccc8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     8.0,
+     -11.0
+    ],
+    [
+     9.5,
+     -0.5
+    ],
+    [
+     2.0,
+     0.5
+    ],
+    [
+     2.5,
+     5.5
+    ],
+    [
+     -4.5,
+     6.5
+    ],
+    [
+     1.5,
+     42.0
+    ],
+    [
+     57.5,
+     33.0
+    ],
+    [
+     53.0,
+     8.0
+    ],
+    [
+     28.5,
+     12.0
+    ],
+    [
+     25.5,
+     -4.5
+    ],
+    [
+     50.5,
+     -8.5
+    ],
+    [
+     43.5,
+     -49.0
+    ],
+    [
+     -57.5,
+     -33.0
+    ],
+    [
+     -51.0,
+     5.0
+    ],
+    [
+     -17.0,
+     -0.5
+    ],
+    [
+     -16.5,
+     2.0
+    ],
+    [
+     -9.0,
+     1.0
+    ],
+    [
+     -9.5,
+     -1.0
+    ],
+    [
+     -7.0,
+     -1.5
+    ],
+    [
+     -8.0,
+     -8.5
+    ]
+   ],
+   "min": 0,
+   "top": 21.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35536969"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

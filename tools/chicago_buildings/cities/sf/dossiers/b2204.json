@@ -1,0 +1,65 @@
+{
+ "building": "b2204",
+ "name": "Rincon Green",
+ "osmRef": "relation/19306631",
+ "layout": {
+  "xz": [
+   232.6,
+   146.8
+  ],
+  "heightM": 21.0,
+  "levels": 6,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    10.0,
+    -46.5
+   ],
+   [
+    -10.5,
+    -27.0
+   ],
+   [
+    -33.0,
+    -18.0
+   ],
+   [
+    -26.5,
+    -5.5
+   ],
+   [
+    -17.0,
+    38.5
+   ],
+   [
+    -10.0,
+    54.0
+   ],
+   [
+    15.5,
+    32.5
+   ],
+   [
+    49.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 4241
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Rincon Green",
+  "addr:housenumber": "333",
+  "addr:street": "Harrison Street",
+  "building": "apartments",
+  "height": "21",
+  "building:levels": "7",
+  "roof:shape": "flat",
+  "website": "https://www.rincongreen.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 21.0,
+  "osm": 21.0
+ }
+}

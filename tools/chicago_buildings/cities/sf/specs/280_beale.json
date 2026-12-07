@@ -1,0 +1,60 @@
+{
+ "id": "280_beale",
+ "building": "b1981",
+ "name": "280 Beale",
+ "address": "280 Beale Street",
+ "replaces": [
+  "b1981"
+ ],
+ "heightM": 25.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.5,
+     -3.5
+    ],
+    [
+     5.5,
+     19.5
+    ],
+    [
+     18.0,
+     5.5
+    ],
+    [
+     16.5,
+     3.0
+    ],
+    [
+     17.5,
+     1.5
+    ],
+    [
+     4.0,
+     -8.5
+    ],
+    [
+     -4.5,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 25.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/320721968"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

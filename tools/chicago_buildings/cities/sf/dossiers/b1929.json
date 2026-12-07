@@ -1,0 +1,60 @@
+{
+ "building": "b1929",
+ "name": "Academy of Art University - School of Photography",
+ "osmRef": "way/135620209",
+ "layout": {
+  "xz": [
+   -128.1,
+   82.1
+  ],
+  "heightM": 12.5,
+  "levels": 4,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    4.5,
+    0.5
+   ],
+   [
+    2.0,
+    -16.0
+   ],
+   [
+    -14.5,
+    -13.5
+   ],
+   [
+    -13.0,
+    -5.0
+   ],
+   [
+    -11.5,
+    -5.5
+   ],
+   [
+    -8.0,
+    17.0
+   ],
+   [
+    14.0,
+    13.5
+   ],
+   [
+    11.5,
+    -0.5
+   ]
+  ],
+  "areaM2": 580
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "14",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.5,
+  "osm": 14.0
+ }
+}

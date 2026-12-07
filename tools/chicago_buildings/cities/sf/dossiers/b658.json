@@ -1,0 +1,52 @@
+{
+ "building": "b658",
+ "name": "North Beach Branch Library",
+ "osmRef": "way/35065740",
+ "layout": {
+  "xz": [
+   -152.2,
+   -213.8
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "heuristic:neighbour-median",
+  "footprint": [
+   [
+    4.5,
+    -12.0
+   ],
+   [
+    -27.5,
+    -7.5
+   ],
+   [
+    11.0,
+    26.0
+   ]
+  ],
+  "areaM2": 623
+ },
+ "podiums": [],
+ "osm": {
+  "name": "North Beach Branch Library",
+  "addr:housenumber": "850",
+  "addr:street": "Columbus Avenue",
+  "building": "yes",
+  "wikidata": "Q66362958",
+  "website": "https://sfpl.org/locations/north-beach",
+  "amenity": "library"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q66362958",
+  "label": "North Beach Branch Library",
+  "description": "public library in San Francisco, California, USA",
+  "images": [
+   "San Francisco Public Library North Beach Branch, 2000 Mason St., San Francisco, CA 3-4-2012 5-16-03 PM.JPG"
+  ],
+  "commonsCategory": "San Francisco Public Library - North Beach Branch"
+ },
+ "heights": {
+  "layout": 10.5
+ }
+}

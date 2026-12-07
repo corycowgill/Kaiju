@@ -1,0 +1,112 @@
+{
+ "id": "elk_hotel",
+ "building": "b2443",
+ "name": "Elk Hotel",
+ "address": "670;678 Eddy Street",
+ "replaces": [
+  "b2443"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     28.5,
+     -23.5
+    ],
+    [
+     -34.5,
+     -14.5
+    ],
+    [
+     -28.5,
+     23.0
+    ],
+    [
+     7.5,
+     17.0
+    ],
+    [
+     7.5,
+     18.0
+    ],
+    [
+     16.0,
+     17.0
+    ],
+    [
+     15.5,
+     15.5
+    ],
+    [
+     20.0,
+     14.5
+    ],
+    [
+     20.5,
+     16.0
+    ],
+    [
+     33.0,
+     14.0
+    ],
+    [
+     33.0,
+     12.5
+    ],
+    [
+     34.0,
+     12.5
+    ],
+    [
+     32.5,
+     3.0
+    ],
+    [
+     27.0,
+     4.0
+    ],
+    [
+     26.0,
+     -0.5
+    ],
+    [
+     27.5,
+     -1.0
+    ],
+    [
+     26.0,
+     -9.0
+    ],
+    [
+     25.0,
+     -9.0
+    ],
+    [
+     24.0,
+     -13.5
+    ],
+    [
+     30.0,
+     -14.5
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260133500"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

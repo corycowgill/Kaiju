@@ -1,0 +1,70 @@
+{
+ "building": "b1878",
+ "name": "George Perine House",
+ "osmRef": "way/256733817",
+ "layout": {
+  "xz": [
+   -81.1,
+   70.1
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -24.0,
+    -17.5
+   ],
+   [
+    -18.5,
+    15.0
+   ],
+   [
+    -11.5,
+    14.0
+   ],
+   [
+    -11.5,
+    15.5
+   ],
+   [
+    -2.0,
+    14.0
+   ],
+   [
+    -1.5,
+    18.0
+   ],
+   [
+    4.0,
+    17.0
+   ],
+   [
+    4.5,
+    20.5
+   ],
+   [
+    23.5,
+    17.5
+   ],
+   [
+    17.0,
+    -24.0
+   ]
+  ],
+  "areaM2": 1581
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "545",
+  "addr:street": "Powell Street",
+  "building": "yes",
+  "height": "14",
+  "building:material": "brick"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0,
+  "osm": 14.0
+ }
+}

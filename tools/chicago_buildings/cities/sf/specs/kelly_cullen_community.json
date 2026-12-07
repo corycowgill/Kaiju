@@ -1,0 +1,79 @@
+{
+ "id": "kelly_cullen_community",
+ "building": "b2558",
+ "name": "Kelly Cullen Community",
+ "address": "220 Golden Gate Avenue",
+ "replaces": [
+  "b2558"
+ ],
+ "heightM": 28.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.0,
+     -11.0
+    ],
+    [
+     -19.5,
+     13.0
+    ],
+    [
+     -15.0,
+     12.0
+    ],
+    [
+     -14.0,
+     19.0
+    ],
+    [
+     -18.0,
+     19.5
+    ],
+    [
+     -16.5,
+     32.0
+    ],
+    [
+     -1.5,
+     30.0
+    ],
+    [
+     -1.5,
+     28.5
+    ],
+    [
+     25.0,
+     25.5
+    ],
+    [
+     16.0,
+     -31.5
+    ],
+    [
+     -24.0,
+     -25.5
+    ],
+    [
+     -22.0,
+     -11.0
+    ]
+   ],
+   "min": 0,
+   "top": 28.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260140485"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

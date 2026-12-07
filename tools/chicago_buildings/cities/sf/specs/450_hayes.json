@@ -1,0 +1,160 @@
+{
+ "id": "450_hayes",
+ "building": "b2963",
+ "name": "450 Hayes",
+ "address": "450 Hayes Street",
+ "replaces": [
+  "b2963"
+ ],
+ "heightM": 11.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.0,
+     18.0
+    ],
+    [
+     19.5,
+     16.5
+    ],
+    [
+     34.0,
+     14.0
+    ],
+    [
+     34.0,
+     13.5
+    ],
+    [
+     40.0,
+     12.0
+    ],
+    [
+     47.0,
+     12.0
+    ],
+    [
+     49.0,
+     11.0
+    ],
+    [
+     49.5,
+     9.0
+    ],
+    [
+     48.0,
+     7.0
+    ],
+    [
+     45.0,
+     -12.5
+    ],
+    [
+     46.0,
+     -13.5
+    ],
+    [
+     45.0,
+     -15.5
+    ],
+    [
+     45.5,
+     -19.5
+    ],
+    [
+     44.5,
+     -26.5
+    ],
+    [
+     40.5,
+     -26.0
+    ],
+    [
+     40.5,
+     -25.5
+    ],
+    [
+     38.0,
+     -26.0
+    ],
+    [
+     36.0,
+     -25.5
+    ],
+    [
+     35.5,
+     -24.5
+    ],
+    [
+     31.5,
+     -24.5
+    ],
+    [
+     30.5,
+     -24.0
+    ],
+    [
+     27.5,
+     -23.5
+    ],
+    [
+     26.5,
+     -24.0
+    ],
+    [
+     24.0,
+     -23.0
+    ],
+    [
+     14.0,
+     -22.0
+    ],
+    [
+     14.0,
+     -17.0
+    ],
+    [
+     8.5,
+     -17.0
+    ],
+    [
+     10.0,
+     -20.5
+    ],
+    [
+     -38.5,
+     -11.5
+    ],
+    [
+     -36.0,
+     5.5
+    ],
+    [
+     -44.0,
+     26.5
+    ],
+    [
+     12.0,
+     17.0
+    ]
+   ],
+   "min": 0,
+   "top": 11.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/28015901"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

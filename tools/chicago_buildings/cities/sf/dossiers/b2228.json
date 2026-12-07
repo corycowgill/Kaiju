@@ -1,0 +1,46 @@
+{
+ "building": "b2228",
+ "name": "CPMC Van Ness Campus",
+ "osmRef": "way/288533921",
+ "layout": {
+  "xz": [
+   -314.8,
+   154.2
+  ],
+  "heightM": 20.0,
+  "levels": 6,
+  "heightSource": "heuristic:neighbour-median",
+  "footprint": [
+   [
+    51.0,
+    -50.0
+   ],
+   [
+    -64.0,
+    -31.5
+   ],
+   [
+    -50.5,
+    50.5
+   ],
+   [
+    64.5,
+    31.5
+   ]
+  ],
+  "areaM2": 9654
+ },
+ "podiums": [],
+ "osm": {
+  "name": "CPMC Van Ness Campus",
+  "addr:housenumber": "1101",
+  "addr:street": "Van Ness Avenue",
+  "building": "yes",
+  "website": "https://www.sutterhealth.org/find-location/facility/cpmc-van-ness-campus",
+  "amenity": "hospital"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.0
+ }
+}

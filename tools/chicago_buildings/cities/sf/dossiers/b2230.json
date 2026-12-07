@@ -1,0 +1,77 @@
+{
+ "building": "b2230",
+ "name": "Castle Apartments",
+ "osmRef": "way/171178111",
+ "layout": {
+  "xz": [
+   -217.8,
+   154.7
+  ],
+  "heightM": 25.5,
+  "levels": 7,
+  "heightSource": "osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    27.0,
+    -20.5
+   ],
+   [
+    -31.5,
+    -11.5
+   ],
+   [
+    -30.0,
+    -2.5
+   ],
+   [
+    -27.5,
+    -2.5
+   ],
+   [
+    -25.5,
+    10.5
+   ],
+   [
+    -28.0,
+    11.0
+   ],
+   [
+    -27.0,
+    20.0
+   ],
+   [
+    -10.0,
+    17.5
+   ],
+   [
+    -12.0,
+    5.5
+   ],
+   [
+    1.5,
+    3.5
+   ],
+   [
+    2.0,
+    7.5
+   ],
+   [
+    30.5,
+    3.5
+   ]
+  ],
+  "areaM2": 1462
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "835;837;839",
+  "addr:street": "Geary Street",
+  "building": "yes",
+  "height": "22"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.5,
+  "osm": 22.0
+ }
+}

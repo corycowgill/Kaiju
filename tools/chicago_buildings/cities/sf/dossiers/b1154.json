@@ -1,0 +1,47 @@
+{
+ "building": "b1154",
+ "name": "City Lights Booksellers",
+ "osmRef": "way/32858737",
+ "layout": {
+  "xz": [
+   -38.8,
+   -103.2
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -2.0,
+    -12.0
+   ],
+   [
+    -20.5,
+    -9.5
+   ],
+   [
+    -16.5,
+    15.0
+   ],
+   [
+    20.0,
+    9.0
+   ],
+   [
+    20.5,
+    7.5
+   ]
+  ],
+  "areaM2": 703
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "13"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0,
+  "osm": 13.0
+ }
+}

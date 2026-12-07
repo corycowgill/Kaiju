@@ -1,0 +1,44 @@
+{
+ "building": "b1569",
+ "name": "Occidental Board Presbyterian Mission House",
+ "osmRef": "way/256728503",
+ "layout": {
+  "xz": [
+   -69.6,
+   -6.3
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -6.5,
+    14.5
+   ],
+   [
+    10.5,
+    12.0
+   ],
+   [
+    6.5,
+    -14.0
+   ],
+   [
+    -10.5,
+    -11.5
+   ]
+  ],
+  "areaM2": 452
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Occidental Board Presbyterian Mission House",
+  "building": "yes",
+  "height": "14"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0,
+  "osm": 14.0
+ }
+}

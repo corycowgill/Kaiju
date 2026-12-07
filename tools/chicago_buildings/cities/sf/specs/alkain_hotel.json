@@ -1,0 +1,72 @@
+{
+ "id": "alkain_hotel",
+ "building": "b2585",
+ "name": "Alkain Hotel",
+ "address": "956;960 Mission Street",
+ "replaces": [
+  "b2585"
+ ],
+ "heightM": 11.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.0,
+     -30.5
+    ],
+    [
+     -35.5,
+     2.0
+    ],
+    [
+     -2.5,
+     35.0
+    ],
+    [
+     34.5,
+     -2.5
+    ],
+    [
+     16.0,
+     -22.0
+    ],
+    [
+     12.0,
+     -18.0
+    ],
+    [
+     14.0,
+     -16.0
+    ],
+    [
+     11.0,
+     -12.5
+    ],
+    [
+     8.5,
+     -15.0
+    ],
+    [
+     10.0,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256030638"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

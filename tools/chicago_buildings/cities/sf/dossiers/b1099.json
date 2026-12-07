@@ -1,0 +1,54 @@
+{
+ "building": "b1099",
+ "name": "Green Tortoise Hostel",
+ "osmRef": "way/70077928",
+ "layout": {
+  "xz": [
+   -14.2,
+   -117.0
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    13.5,
+    10.5
+   ],
+   [
+    10.0,
+    -14.0
+   ],
+   [
+    -13.5,
+    -10.5
+   ],
+   [
+    -10.0,
+    14.0
+   ]
+  ],
+  "areaM2": 588
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Green Tortoise Hostel",
+  "addr:housenumber": "494",
+  "addr:street": "Broadway",
+  "building": "yes",
+  "height": "11",
+  "wikidata": "Q111121525",
+  "website": "https://www.greentortoisesf.com/",
+  "tourism": "hostel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111121525",
+  "label": "Green Tortoise Hostel",
+  "description": "hostel in San Francisco"
+ },
+ "heights": {
+  "layout": 11.0,
+  "osm": 11.0
+ }
+}

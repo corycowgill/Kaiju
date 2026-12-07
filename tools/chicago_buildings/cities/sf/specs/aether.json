@@ -1,0 +1,92 @@
+{
+ "id": "aether",
+ "building": "b3001",
+ "name": "Aether",
+ "address": "",
+ "replaces": [
+  "b3001"
+ ],
+ "heightM": 11.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     -16.5
+    ],
+    [
+     -18.0,
+     -15.5
+    ],
+    [
+     -15.0,
+     5.5
+    ],
+    [
+     -12.0,
+     5.0
+    ],
+    [
+     -11.5,
+     9.5
+    ],
+    [
+     -19.5,
+     11.0
+    ],
+    [
+     -19.0,
+     15.0
+    ],
+    [
+     -13.0,
+     14.0
+    ],
+    [
+     -12.0,
+     21.0
+    ],
+    [
+     24.0,
+     15.5
+    ],
+    [
+     18.0,
+     -22.5
+    ],
+    [
+     0.0,
+     -19.5
+    ],
+    [
+     0.0,
+     -18.0
+    ],
+    [
+     -4.5,
+     -17.5
+    ],
+    [
+     -7.0,
+     -12.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/258139036"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,48 @@
+{
+ "id": "caltrans_sterling_sub_station",
+ "building": "b2334",
+ "name": "Caltrans Sterling Sub Station",
+ "address": "SF 80 PM 4.5",
+ "replaces": [
+  "b2334"
+ ],
+ "heightM": 7.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8ccc8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.0,
+     3.5
+    ],
+    [
+     12.0,
+     8.0
+    ],
+    [
+     14.0,
+     -4.0
+    ],
+    [
+     -12.0,
+     -8.5
+    ]
+   ],
+   "min": 0,
+   "top": 7.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/103383868"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

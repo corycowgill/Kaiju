@@ -1,0 +1,85 @@
+{
+ "building": "b1771",
+ "name": "Dashiell Hammett Place",
+ "osmRef": "way/260181658",
+ "layout": {
+  "xz": [
+   -55.8,
+   47.0
+  ],
+  "heightM": 19.5,
+  "levels": 6,
+  "heightSource": "osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -22.0,
+    14.5
+   ],
+   [
+    -18.5,
+    35.5
+   ],
+   [
+    -11.0,
+    34.0
+   ],
+   [
+    -11.0,
+    32.0
+   ],
+   [
+    -8.0,
+    31.5
+   ],
+   [
+    -8.0,
+    33.5
+   ],
+   [
+    -1.5,
+    32.5
+   ],
+   [
+    -8.0,
+    -2.5
+   ],
+   [
+    24.0,
+    -8.0
+   ],
+   [
+    19.5,
+    -35.5
+   ],
+   [
+    -30.5,
+    -27.5
+   ],
+   [
+    -24.0,
+    10.5
+   ],
+   [
+    -21.5,
+    10.0
+   ],
+   [
+    -21.0,
+    14.5
+   ]
+  ],
+  "areaM2": 2027
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "701",
+  "addr:street": "Pine Street",
+  "building": "apartments",
+  "height": "23"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.5,
+  "osm": 23.0
+ }
+}

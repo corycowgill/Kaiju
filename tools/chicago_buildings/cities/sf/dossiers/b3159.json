@@ -1,0 +1,120 @@
+{
+ "building": "b3159",
+ "name": "Kanbar Center",
+ "osmRef": "way/256728889",
+ "layout": {
+  "xz": [
+   -297.3,
+   411.0
+  ],
+  "heightM": 21.0,
+  "levels": 6,
+  "heightSource": "datasf:hgt_median_m+osm:height+osm:levels merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -26.0,
+    23.0
+   ],
+   [
+    -1.0,
+    19.5
+   ],
+   [
+    5.5,
+    18.5
+   ],
+   [
+    5.0,
+    17.5
+   ],
+   [
+    40.0,
+    11.5
+   ],
+   [
+    34.5,
+    -21.5
+   ],
+   [
+    35.0,
+    -24.5
+   ],
+   [
+    32.0,
+    -26.0
+   ],
+   [
+    31.0,
+    -24.5
+   ],
+   [
+    2.0,
+    -20.0
+   ],
+   [
+    3.0,
+    -10.0
+   ],
+   [
+    0.5,
+    -9.5
+   ],
+   [
+    0.5,
+    -11.0
+   ],
+   [
+    -1.5,
+    -10.5
+   ],
+   [
+    -1.0,
+    -9.5
+   ],
+   [
+    -5.5,
+    -9.0
+   ],
+   [
+    -7.0,
+    -17.5
+   ],
+   [
+    -31.5,
+    -14.0
+   ],
+   [
+    -29.0,
+    3.0
+   ],
+   [
+    -37.5,
+    4.5
+   ],
+   [
+    -34.5,
+    25.0
+   ],
+   [
+    -26.0,
+    23.5
+   ]
+  ],
+  "areaM2": 2594
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Kanbar Center",
+  "addr:housenumber": "44",
+  "addr:street": "Page Street",
+  "building": "yes",
+  "height": "24",
+  "start_date": "1912",
+  "website": "https://www.sfgirlschorus.org/kanbar-performing-arts-center"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 21.0,
+  "osm": 24.0
+ }
+}

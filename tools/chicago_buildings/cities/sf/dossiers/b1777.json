@@ -1,0 +1,89 @@
+{
+ "building": "b1777",
+ "name": "Orchard Garden Hotel",
+ "osmRef": "way/260279404",
+ "layout": {
+  "xz": [
+   -12.6,
+   46.5
+  ],
+  "heightM": 24.0,
+  "levels": 7,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    0.5,
+    -19.0
+   ],
+   [
+    -6.0,
+    -18.0
+   ],
+   [
+    -6.5,
+    -21.0
+   ],
+   [
+    -9.5,
+    -20.5
+   ],
+   [
+    -6.0,
+    -1.0
+   ],
+   [
+    -11.5,
+    0.0
+   ],
+   [
+    -8.0,
+    23.0
+   ],
+   [
+    14.5,
+    19.5
+   ],
+   [
+    9.0,
+    -14.0
+   ],
+   [
+    5.0,
+    -13.5
+   ],
+   [
+    4.5,
+    -15.0
+   ],
+   [
+    1.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 783
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Orchard Garden Hotel",
+  "addr:housenumber": "466",
+  "addr:street": "Bush Street",
+  "building": "yes",
+  "height": "31",
+  "wikidata": "Q111393383",
+  "website": "https://www.theorchardgardenhotel.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393383",
+  "label": "Orchard Garden Hotel",
+  "description": "hotel in San Francisco, United States",
+  "images": [
+   "Orchard Garden Hotel.jpg"
+  ]
+ },
+ "heights": {
+  "layout": 24.0,
+  "osm": 31.0
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "building": "b1981",
+ "name": "280 Beale",
+ "osmRef": "way/320721968",
+ "layout": {
+  "xz": [
+   198.9,
+   94.2
+  ],
+  "heightM": 25.0,
+  "levels": 7,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -19.5,
+    -3.5
+   ],
+   [
+    5.5,
+    19.5
+   ],
+   [
+    18.0,
+    5.5
+   ],
+   [
+    16.5,
+    3.0
+   ],
+   [
+    17.5,
+    1.5
+   ],
+   [
+    4.0,
+    -8.5
+   ],
+   [
+    -4.5,
+    -17.5
+   ]
+  ],
+  "areaM2": 667
+ },
+ "podiums": [],
+ "osm": {
+  "name": "280 Beale",
+  "addr:housenumber": "280",
+  "addr:street": "Beale Street",
+  "building": "apartments",
+  "height": "25",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.0,
+  "osm": 25.0
+ }
+}

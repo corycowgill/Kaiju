@@ -1,0 +1,70 @@
+{
+ "building": "b2482",
+ "name": "Mint Plaza",
+ "osmRef": "way/173725096",
+ "layout": {
+  "xz": [
+   -56.8,
+   222.4
+  ],
+  "heightM": 29.0,
+  "levels": 9,
+  "heightSource": "heuristic:neighbour-median+osm:height merged x7 (area-weighted)",
+  "footprint": [
+   [
+    31.5,
+    -31.5
+   ],
+   [
+    15.0,
+    -48.5
+   ],
+   [
+    -17.5,
+    -16.0
+   ],
+   [
+    -12.5,
+    -11.0
+   ],
+   [
+    -18.0,
+    -6.0
+   ],
+   [
+    -23.0,
+    -11.0
+   ],
+   [
+    -49.0,
+    14.5
+   ],
+   [
+    -15.0,
+    48.5
+   ],
+   [
+    -10.0,
+    43.5
+   ],
+   [
+    -27.0,
+    26.5
+   ]
+  ],
+  "areaM2": 2244
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mint Plaza",
+  "addr:housenumber": "1",
+  "addr:street": "Mint Plaza",
+  "building": "yes",
+  "height": "39"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 29.0,
+  "osm": 39.0
+ }
+}

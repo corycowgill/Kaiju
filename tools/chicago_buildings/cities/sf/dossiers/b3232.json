@@ -1,0 +1,66 @@
+{
+ "building": "b3232",
+ "name": "Zuni Café",
+ "osmRef": "way/256730304",
+ "layout": {
+  "xz": [
+   -301.5,
+   431.8
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    15.0,
+    -13.0
+   ],
+   [
+    15.0,
+    -15.5
+   ],
+   [
+    -18.5,
+    -10.5
+   ],
+   [
+    -14.5,
+    15.5
+   ]
+  ],
+  "areaM2": 482
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Zuni Café",
+  "addr:housenumber": "1658",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "7",
+  "wikidata": "Q8075291",
+  "website": "https://zunicafe.com/",
+  "amenity": "restaurant"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q8075291",
+  "label": "Zuni Café",
+  "description": "restaurant in San Francisco, California",
+  "year": "1979",
+  "images": [
+   "Zuni Cafe in San Francisco.jpg",
+   "Zuni Café (2023)-L1003559.jpg"
+  ],
+  "commonsCategory": "Zuni Café, San Francisco",
+  "enwiki": "Zuni Café"
+ },
+ "wikipedia": {
+  "title": "Zuni Café",
+  "infoboxImage": "Zuni Cafe in San Francisco.jpg",
+  "lead": "Zuni Café is a restaurant in San Francisco, California, named after the Zuni tribe of indigenous Pueblo peoples of Arizona and New Mexico. It occupies a triangular building on Market Street at the corner of Rose Street."
+ },
+ "heights": {
+  "layout": 11.0,
+  "osm": 7.0
+ }
+}

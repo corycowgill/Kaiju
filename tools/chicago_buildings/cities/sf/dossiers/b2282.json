@@ -1,0 +1,95 @@
+{
+ "building": "b2282",
+ "name": "Tilden Hotel",
+ "osmRef": "way/260126027",
+ "layout": {
+  "xz": [
+   -124.6,
+   168.9
+  ],
+  "heightM": 25.5,
+  "levels": 8,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -21.5,
+    -15.0
+   ],
+   [
+    -21.0,
+    -10.5
+   ],
+   [
+    -8.5,
+    -12.0
+   ],
+   [
+    -7.5,
+    -8.0
+   ],
+   [
+    -20.5,
+    -6.0
+   ],
+   [
+    -16.0,
+    22.0
+   ],
+   [
+    -18.0,
+    22.0
+   ],
+   [
+    -16.5,
+    31.5
+   ],
+   [
+    24.5,
+    25.5
+   ],
+   [
+    22.0,
+    6.5
+   ],
+   [
+    20.5,
+    7.0
+   ],
+   [
+    20.0,
+    4.0
+   ],
+   [
+    22.0,
+    4.0
+   ],
+   [
+    16.0,
+    -32.0
+   ],
+   [
+    -22.0,
+    -26.0
+   ],
+   [
+    -20.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 2260
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Tilden Hotel",
+  "old_name": "Mark Twain Hotel",
+  "addr:housenumber": "345;375",
+  "addr:street": "Taylor Street",
+  "building": "yes",
+  "height": "32"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.5,
+  "osm": 32.0
+ }
+}

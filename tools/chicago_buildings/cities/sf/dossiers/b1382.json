@@ -1,0 +1,55 @@
+{
+ "building": "b1382",
+ "name": "Chinese Hospital Parking Garage",
+ "osmRef": "way/260916204",
+ "layout": {
+  "xz": [
+   -88.3,
+   -49.4
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x17 (area-weighted)",
+  "footprint": [
+   [
+    -25.0,
+    -39.0
+   ],
+   [
+    -21.0,
+    -11.5
+   ],
+   [
+    -19.5,
+    -11.0
+   ],
+   [
+    -11.5,
+    44.0
+   ],
+   [
+    25.0,
+    38.5
+   ],
+   [
+    12.0,
+    -45.0
+   ]
+  ],
+  "areaM2": 3116
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chinese Hospital Parking Garage",
+  "addr:housenumber": "1140",
+  "addr:street": "Powell Street",
+  "building": "yes",
+  "height": "11",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0,
+  "osm": 11.0
+ }
+}

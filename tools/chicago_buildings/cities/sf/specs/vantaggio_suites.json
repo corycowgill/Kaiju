@@ -1,0 +1,48 @@
+{
+ "id": "vantaggio_suites",
+ "building": "b2278",
+ "name": "Vantaggio Suites",
+ "address": "505 O'Farrell Street",
+ "replaces": [
+  "b2278"
+ ],
+ "heightM": 23.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     17.0,
+     18.5
+    ],
+    [
+     10.5,
+     -22.5
+    ],
+    [
+     -16.5,
+     -18.0
+    ],
+    [
+     -10.5,
+     23.0
+    ]
+   ],
+   "min": 0,
+   "top": 23.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/147808255"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

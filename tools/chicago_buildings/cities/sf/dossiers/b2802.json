@@ -1,0 +1,45 @@
+{
+ "building": "b2802",
+ "name": "San Francisco Fire Station 1",
+ "osmRef": "way/225733614",
+ "layout": {
+  "xz": [
+   7.0,
+   301.5
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    18.0,
+    -1.5
+   ],
+   [
+    2.0,
+    -18.0
+   ],
+   [
+    -17.5,
+    2.0
+   ],
+   [
+    -1.5,
+    18.0
+   ]
+  ],
+  "areaM2": 633
+ },
+ "podiums": [],
+ "osm": {
+  "name": "San Francisco Fire Station 1",
+  "addr:housenumber": "935",
+  "addr:street": "Folsom Street",
+  "building": "yes",
+  "amenity": "fire_station"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

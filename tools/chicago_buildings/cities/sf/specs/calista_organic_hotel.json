@@ -1,0 +1,48 @@
+{
+ "id": "calista_organic_hotel",
+ "building": "b2022",
+ "name": "Calista Organic Hotel",
+ "address": "",
+ "replaces": [
+  "b2022"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4bba8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.5,
+     -13.5
+    ],
+    [
+     -22.0,
+     20.5
+    ],
+    [
+     27.5,
+     14.0
+    ],
+    [
+     21.5,
+     -21.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/149705537"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

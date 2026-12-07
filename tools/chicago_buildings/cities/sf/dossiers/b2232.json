@@ -1,0 +1,46 @@
+{
+ "building": "b2232",
+ "name": "Pacific Bay Inn",
+ "osmRef": "way/71359565",
+ "layout": {
+  "xz": [
+   -147.3,
+   153.8
+  ],
+  "heightM": 26.0,
+  "levels": 8,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    9.5,
+    15.5
+   ],
+   [
+    4.0,
+    -18.0
+   ],
+   [
+    -9.0,
+    -16.0
+   ],
+   [
+    -4.0,
+    17.5
+   ]
+  ],
+  "areaM2": 454
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Pacific Bay Inn",
+  "alt_name": "Pacific Bay Hotel",
+  "old_name": "Miles Hotel",
+  "building": "yes",
+  "height": "26"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 26.0,
+  "osm": 26.0
+ }
+}

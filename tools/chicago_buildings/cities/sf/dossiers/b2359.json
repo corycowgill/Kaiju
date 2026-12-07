@@ -1,0 +1,95 @@
+{
+ "building": "b2359",
+ "name": "Civic Center Inn",
+ "osmRef": "way/260132189",
+ "layout": {
+  "xz": [
+   -251.5,
+   191.4
+  ],
+  "heightM": 7.5,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    50.5,
+    10.5
+   ],
+   [
+    47.5,
+    -7.5
+   ],
+   [
+    46.5,
+    -7.5
+   ],
+   [
+    43.5,
+    -25.5
+   ],
+   [
+    11.0,
+    -20.5
+   ],
+   [
+    12.0,
+    -14.0
+   ],
+   [
+    -49.5,
+    -4.0
+   ],
+   [
+    -46.5,
+    15.0
+   ],
+   [
+    -38.0,
+    13.5
+   ],
+   [
+    -39.0,
+    8.0
+   ],
+   [
+    -20.5,
+    5.0
+   ],
+   [
+    -20.0,
+    9.0
+   ],
+   [
+    -14.5,
+    8.0
+   ],
+   [
+    -15.0,
+    4.5
+   ],
+   [
+    4.5,
+    1.5
+   ],
+   [
+    7.0,
+    17.5
+   ]
+  ],
+  "areaM2": 2322
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Civic Center Inn",
+  "addr:housenumber": "790",
+  "addr:street": "Ellis Street",
+  "building": "yes",
+  "height": "8",
+  "tourism": "motel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.5,
+  "osm": 8.0
+ }
+}

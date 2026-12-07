@@ -1,0 +1,86 @@
+{
+ "building": "b2523",
+ "name": "Hotel Mayfair",
+ "osmRef": "way/256045054",
+ "layout": {
+  "xz": [
+   -252.1,
+   232.0
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -3.0,
+    0.0
+   ],
+   [
+    12.5,
+    -2.5
+   ],
+   [
+    11.0,
+    -13.0
+   ],
+   [
+    -4.0,
+    -10.5
+   ],
+   [
+    -5.0,
+    -15.5
+   ],
+   [
+    5.0,
+    -17.5
+   ],
+   [
+    3.0,
+    -29.0
+   ],
+   [
+    -17.0,
+    -25.5
+   ],
+   [
+    -8.0,
+    29.5
+   ],
+   [
+    16.5,
+    25.0
+   ],
+   [
+    14.0,
+    8.5
+   ],
+   [
+    4.0,
+    10.0
+   ],
+   [
+    2.5,
+    1.5
+   ],
+   [
+    -2.5,
+    2.5
+   ]
+  ],
+  "areaM2": 1140
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Mayfair",
+  "addr:housenumber": "622;624;626;628;630;632",
+  "addr:street": "Polk Street",
+  "building": "yes",
+  "height": "23"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.0,
+  "osm": 23.0
+ }
+}

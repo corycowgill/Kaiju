@@ -1,0 +1,120 @@
+{
+ "id": "lers_ros_thai",
+ "building": "b2317",
+ "name": "Lers Ros Thai",
+ "address": "765 O'Farrell Street",
+ "replaces": [
+  "b2317"
+ ],
+ "heightM": 17.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -36.0,
+     -23.0
+    ],
+    [
+     -27.0,
+     26.5
+    ],
+    [
+     -28.5,
+     26.5
+    ],
+    [
+     -27.0,
+     34.0
+    ],
+    [
+     -5.0,
+     30.0
+    ],
+    [
+     -6.0,
+     23.0
+    ],
+    [
+     -8.0,
+     23.0
+    ],
+    [
+     -9.5,
+     14.5
+    ],
+    [
+     -6.5,
+     14.0
+    ],
+    [
+     -6.5,
+     15.5
+    ],
+    [
+     -1.5,
+     14.5
+    ],
+    [
+     -1.5,
+     13.5
+    ],
+    [
+     6.0,
+     12.0
+    ],
+    [
+     4.5,
+     3.0
+    ],
+    [
+     19.0,
+     0.5
+    ],
+    [
+     20.0,
+     4.0
+    ],
+    [
+     25.0,
+     3.5
+    ],
+    [
+     25.0,
+     4.5
+    ],
+    [
+     29.0,
+     4.0
+    ],
+    [
+     29.0,
+     2.5
+    ],
+    [
+     33.5,
+     2.0
+    ],
+    [
+     27.5,
+     -32.5
+    ]
+   ],
+   "min": 0,
+   "top": 17.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/259974358"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

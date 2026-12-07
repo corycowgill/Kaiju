@@ -1,0 +1,173 @@
+{
+ "building": "b938",
+ "name": "Club Fugazi",
+ "osmRef": "way/32866034",
+ "layout": {
+  "xz": [
+   -101.4,
+   -151.5
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x15 (area-weighted)",
+  "footprint": [
+   [
+    -36.5,
+    -13.0
+   ],
+   [
+    -26.5,
+    44.5
+   ],
+   [
+    15.0,
+    37.0
+   ],
+   [
+    16.0,
+    38.0
+   ],
+   [
+    18.0,
+    36.5
+   ],
+   [
+    21.0,
+    37.0
+   ],
+   [
+    22.0,
+    36.0
+   ],
+   [
+    23.0,
+    37.0
+   ],
+   [
+    30.5,
+    35.5
+   ],
+   [
+    31.5,
+    34.5
+   ],
+   [
+    30.0,
+    25.5
+   ],
+   [
+    29.0,
+    26.0
+   ],
+   [
+    28.5,
+    23.0
+   ],
+   [
+    29.5,
+    23.0
+   ],
+   [
+    27.0,
+    11.0
+   ],
+   [
+    19.5,
+    12.0
+   ],
+   [
+    20.0,
+    16.0
+   ],
+   [
+    4.5,
+    18.0
+   ],
+   [
+    4.0,
+    13.0
+   ],
+   [
+    18.0,
+    11.0
+   ],
+   [
+    16.0,
+    -2.5
+   ],
+   [
+    8.0,
+    -1.0
+   ],
+   [
+    7.5,
+    -4.0
+   ],
+   [
+    26.0,
+    -7.5
+   ],
+   [
+    26.5,
+    -5.5
+   ],
+   [
+    33.0,
+    -6.5
+   ],
+   [
+    32.0,
+    -13.0
+   ],
+   [
+    1.5,
+    -40.5
+   ],
+   [
+    5.0,
+    -19.5
+   ]
+  ],
+  "areaM2": 3419
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Club Fugazi",
+  "alt_name": "Fugazi Hall",
+  "addr:housenumber": "678",
+  "addr:street": "Green Street",
+  "building": "yes",
+  "height": "16",
+  "wikidata": "Q5136250",
+  "wikipedia": "en:Club Fugazi",
+  "website": "https://www.clubfugazisf.com/",
+  "amenity": "theatre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5136250",
+  "label": "Club Fugazi",
+  "description": "theater and nightclub in San Francisco",
+  "year": "1913",
+  "images": [
+   "Club Fugazi entrance, 2017-02-10.jpg"
+  ],
+  "commonsCategory": "Club Fugazi",
+  "enwiki": "Club Fugazi"
+ },
+ "wikipedia": {
+  "title": "Club Fugazi",
+  "infoboxImage": "Club Fugazi entrance, 2017-02-10.jpg",
+  "infobox": {
+   "architect": "Italo Zanolini"
+  },
+  "lead": "The Club Fugazi is a small theater and nightclub located in the North Beach district at 678 Green Street, San Francisco, California.",
+  "sections": {
+   "Original building and endowment": "The theater is on the ground floor in a building known as Casa Fugazi (inaugurated as Casa Coloniale Italiana John F. Fugazi), a community center for the Italian Colony of San Francisco. The building was financed by a donation from Cavaliere Ufficiale John F. Fugazi, who founded the Columbus Savings and Loan Society in 1893 as well as the Banca Popolare Operaia Italiana in 1906. Both banks eventually merged with the Bank of Italy, which was later renamed the Bank of America.\nFugazi had promised to establish a community center for the Italian Colony of San Francisco following the Great Earthquake and Fire of 1906, but it wasn't until 1913 that the project began.\nFugazi Hall was built in 1913 on a parcel of land donated by Fugazi's second wife, Johanna Fugazi. The building was designed by Italian architect Italo Zanolini, who also designed the Banca Popolare Operaia Italiana building at 2 Columbus Avenue (1906) most recently occupied by the Church of Scientology, as well as the building at 255 Columbus Avenue (1916), most recently occupied by Vesuvio Restaurant. Zanolini also designed John F. Fugazi's private mausoleum chapel at the Italian Cemetery in Colma.\nFugazi established a trust to ensure that future generations of Italian-Americans would be able to utilize the building. The Trust is administered by Italian Community Services (formally known as the Italian Board of Relief, the Italian Welfare Agency, and Italian-American Community Services Agency), established in 1916."
+  }
+ },
+ "heights": {
+  "layout": 11.5,
+  "osm": 16.0
+ }
+}

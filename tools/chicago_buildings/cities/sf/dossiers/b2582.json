@@ -1,0 +1,56 @@
+{
+ "building": "b2582",
+ "name": "La Cocina Municipal Marketplace",
+ "osmRef": "way/260146990",
+ "layout": {
+  "xz": [
+   -201.2,
+   244.6
+  ],
+  "heightM": 7.5,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    13.5,
+    -31.5
+   ],
+   [
+    -13.5,
+    -27.5
+   ],
+   [
+    -10.5,
+    -10.5
+   ],
+   [
+    -20.0,
+    -9.0
+   ],
+   [
+    -13.5,
+    32.0
+   ],
+   [
+    23.0,
+    26.0
+   ]
+  ],
+  "areaM2": 1992
+ },
+ "podiums": [],
+ "osm": {
+  "name": "La Cocina Municipal Marketplace",
+  "addr:housenumber": "101",
+  "addr:street": "Hyde Street",
+  "building": "yes",
+  "height": "7",
+  "website": "https://lacocinamarketplace.com/",
+  "amenity": "food_court"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.5,
+  "osm": 7.0
+ }
+}

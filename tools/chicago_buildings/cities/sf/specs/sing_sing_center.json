@@ -1,0 +1,96 @@
+{
+ "id": "sing_sing_center",
+ "building": "b1281",
+ "name": "Sing Sing Center",
+ "address": "716;720;722 Jackson Street",
+ "replaces": [
+  "b1281"
+ ],
+ "heightM": 14.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     14.0,
+     -0.5
+    ],
+    [
+     17.0,
+     19.5
+    ],
+    [
+     -2.5,
+     22.5
+    ],
+    [
+     -2.5,
+     24.0
+    ],
+    [
+     -7.5,
+     24.5
+    ],
+    [
+     -8.0,
+     20.0
+    ],
+    [
+     13.5,
+     16.5
+    ],
+    [
+     11.0,
+     0.5
+    ],
+    [
+     -10.5,
+     4.0
+    ],
+    [
+     -11.0,
+     2.0
+    ],
+    [
+     -25.0,
+     4.5
+    ],
+    [
+     -18.5,
+     45.5
+    ],
+    [
+     32.0,
+     38.0
+    ],
+    [
+     18.5,
+     -45.5
+    ],
+    [
+     9.5,
+     -44.0
+    ],
+    [
+     16.5,
+     -0.5
+    ]
+   ],
+   "min": 0,
+   "top": 14.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256732472"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

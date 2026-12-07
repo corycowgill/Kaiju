@@ -1,0 +1,95 @@
+{
+ "building": "b3022",
+ "name": "The Sanctuary",
+ "osmRef": "way/243357053",
+ "layout": {
+  "xz": [
+   -116.0,
+   369.8
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -0.5,
+    -17.0
+   ],
+   [
+    -30.0,
+    12.5
+   ],
+   [
+    -15.0,
+    27.5
+   ],
+   [
+    -14.0,
+    26.5
+   ],
+   [
+    -10.0,
+    30.5
+   ],
+   [
+    -7.5,
+    27.5
+   ],
+   [
+    -11.5,
+    23.5
+   ],
+   [
+    20.5,
+    -9.0
+   ],
+   [
+    22.0,
+    -7.0
+   ],
+   [
+    28.5,
+    -13.0
+   ],
+   [
+    12.5,
+    -29.5
+   ],
+   [
+    6.5,
+    -23.5
+   ],
+   [
+    4.5,
+    -23.5
+   ],
+   [
+    3.0,
+    -22.0
+   ],
+   [
+    3.0,
+    -20.0
+   ],
+   [
+    1.0,
+    -20.0
+   ]
+  ],
+  "areaM2": 1281
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Sanctuary",
+  "addr:housenumber": "201",
+  "addr:street": "8th Street",
+  "building": "yes",
+  "height": "9",
+  "amenity": "social_facility"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.0,
+  "osm": 9.0
+ }
+}

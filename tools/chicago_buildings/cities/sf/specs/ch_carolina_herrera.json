@@ -1,0 +1,56 @@
+{
+ "id": "ch_carolina_herrera",
+ "building": "b2121",
+ "name": "CH Carolina Herrera",
+ "address": "51;55 Grant Avenue",
+ "replaces": [
+  "b2121"
+ ],
+ "heightM": 21.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.0,
+     -40.0
+    ],
+    [
+     -10.5,
+     1.5
+    ],
+    [
+     -13.5,
+     2.0
+    ],
+    [
+     -7.0,
+     43.5
+    ],
+    [
+     19.5,
+     39.5
+    ],
+    [
+     6.5,
+     -43.5
+    ]
+   ],
+   "min": 0,
+   "top": 21.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256037011"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

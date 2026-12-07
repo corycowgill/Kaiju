@@ -1,0 +1,104 @@
+{
+ "id": "the_ambassador_hotel",
+ "building": "b2392",
+ "name": "The Ambassador Hotel",
+ "address": "",
+ "replaces": [
+  "b2392"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.0,
+     -19.0
+    ],
+    [
+     -17.0,
+     -18.0
+    ],
+    [
+     -32.5,
+     -15.5
+    ],
+    [
+     -31.0,
+     -6.0
+    ],
+    [
+     -24.5,
+     -7.0
+    ],
+    [
+     -24.0,
+     -4.0
+    ],
+    [
+     -30.5,
+     -3.0
+    ],
+    [
+     -29.0,
+     6.0
+    ],
+    [
+     -21.0,
+     5.0
+    ],
+    [
+     -20.5,
+     8.0
+    ],
+    [
+     -28.5,
+     9.0
+    ],
+    [
+     -27.0,
+     18.0
+    ],
+    [
+     -19.0,
+     17.0
+    ],
+    [
+     -18.5,
+     20.0
+    ],
+    [
+     -26.5,
+     21.0
+    ],
+    [
+     -26.0,
+     25.5
+    ],
+    [
+     33.0,
+     16.5
+    ],
+    [
+     26.0,
+     -26.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260127284"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

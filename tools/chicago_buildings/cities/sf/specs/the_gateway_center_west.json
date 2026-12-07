@@ -1,0 +1,167 @@
+{
+ "id": "the_gateway_center_west",
+ "building": "b1263",
+ "name": "The Gateway Center West",
+ "address": "",
+ "replaces": [
+  "b1263"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     76.5,
+     28.0
+    ],
+    [
+     78.5,
+     28.0
+    ],
+    [
+     78.0,
+     25.0
+    ],
+    [
+     80.0,
+     24.5
+    ],
+    [
+     68.0,
+     -51.5
+    ],
+    [
+     17.0,
+     -43.0
+    ],
+    [
+     17.0,
+     -44.0
+    ],
+    [
+     14.5,
+     -43.5
+    ],
+    [
+     14.5,
+     -45.0
+    ],
+    [
+     -6.5,
+     -41.5
+    ],
+    [
+     -6.5,
+     -40.0
+    ],
+    [
+     -8.5,
+     -40.0
+    ],
+    [
+     -8.0,
+     -37.0
+    ],
+    [
+     -12.0,
+     -36.0
+    ],
+    [
+     -6.0,
+     0.5
+    ],
+    [
+     -27.0,
+     3.5
+    ],
+    [
+     -33.0,
+     -35.5
+    ],
+    [
+     -81.0,
+     -28.0
+    ],
+    [
+     -68.0,
+     51.5
+    ],
+    [
+     -44.0,
+     48.0
+    ],
+    [
+     -44.0,
+     49.0
+    ],
+    [
+     -42.0,
+     48.5
+    ],
+    [
+     -42.0,
+     47.5
+    ],
+    [
+     -8.5,
+     42.0
+    ],
+    [
+     -8.0,
+     43.0
+    ],
+    [
+     -3.0,
+     42.0
+    ],
+    [
+     -3.0,
+     41.0
+    ],
+    [
+     29.0,
+     36.0
+    ],
+    [
+     29.5,
+     37.5
+    ],
+    [
+     32.0,
+     37.0
+    ],
+    [
+     32.0,
+     35.5
+    ],
+    [
+     56.0,
+     32.0
+    ],
+    [
+     56.0,
+     33.0
+    ],
+    [
+     77.0,
+     30.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/588365127"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

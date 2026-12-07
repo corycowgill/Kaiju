@@ -1,0 +1,73 @@
+{
+ "building": "b2221",
+ "name": "Ellis O'Farrell Garage",
+ "osmRef": "way/33617520",
+ "layout": {
+  "xz": [
+   -42.3,
+   153.3
+  ],
+  "heightM": 29.0,
+  "levels": 8,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    41.5,
+    -14.5
+   ],
+   [
+    37.5,
+    -39.5
+   ],
+   [
+    35.5,
+    -43.0
+   ],
+   [
+    32.0,
+    -46.0
+   ],
+   [
+    27.5,
+    -46.0
+   ],
+   [
+    -36.5,
+    -36.0
+   ],
+   [
+    -30.5,
+    3.0
+   ],
+   [
+    -42.5,
+    5.0
+   ],
+   [
+    -36.0,
+    47.5
+   ],
+   [
+    8.0,
+    40.0
+   ],
+   [
+    0.5,
+    -8.5
+   ]
+  ],
+  "areaM2": 4536
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Ellis O'Farrell Garage",
+  "building": "yes",
+  "height": "25",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 29.0,
+  "osm": 25.0
+ }
+}

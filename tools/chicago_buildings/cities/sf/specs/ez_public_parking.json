@@ -1,0 +1,63 @@
+{
+ "id": "ez_public_parking",
+ "building": "b2365",
+ "name": "EZ Public Parking",
+ "address": "333 Jones Street",
+ "replaces": [
+  "b2365"
+ ],
+ "heightM": 10.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "garage",
+  "wall": "#b5b1a7",
+  "glass": "#1f2123",
+  "floorM": 3.2,
+  "bayM": 2.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     17.5,
+     -16.5
+    ],
+    [
+     -6.5,
+     -12.5
+    ],
+    [
+     -8.5,
+     -11.0
+    ],
+    [
+     -7.5,
+     -3.5
+    ],
+    [
+     -4.5,
+     -1.5
+    ],
+    [
+     -20.0,
+     1.0
+    ],
+    [
+     -17.5,
+     16.5
+    ],
+    [
+     21.5,
+     10.0
+    ]
+   ],
+   "min": 0,
+   "top": 10.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/259979006"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

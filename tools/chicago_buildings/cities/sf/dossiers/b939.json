@@ -1,0 +1,53 @@
+{
+ "building": "b939",
+ "name": "Luke's Local Grocery",
+ "osmRef": "way/32839937",
+ "layout": {
+  "xz": [
+   -72.4,
+   -150.3
+  ],
+  "heightM": 8.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -31.0,
+    -7.0
+   ],
+   [
+    -27.0,
+    17.0
+   ],
+   [
+    31.5,
+    7.5
+   ],
+   [
+    28.0,
+    -15.0
+   ],
+   [
+    -5.5,
+    -10.0
+   ],
+   [
+    -6.0,
+    -11.5
+   ]
+  ],
+  "areaM2": 1405
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "570;574",
+  "addr:street": "Green Street",
+  "building": "yes",
+  "height": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.5,
+  "osm": 7.0
+ }
+}

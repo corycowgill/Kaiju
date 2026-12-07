@@ -1,0 +1,56 @@
+{
+ "id": "williams_sonoma",
+ "building": "b1967",
+ "name": "Williams-Sonoma",
+ "address": "419;421;423;425;427;429;431;433;435;437 Sutter Street",
+ "replaces": [
+  "b1967"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.0,
+     -39.0
+    ],
+    [
+     -13.0,
+     0.0
+    ],
+    [
+     -6.0,
+     -1.0
+    ],
+    [
+     1.0,
+     42.0
+    ],
+    [
+     19.0,
+     39.0
+    ],
+    [
+     5.0,
+     -42.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148758719"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

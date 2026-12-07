@@ -1,0 +1,74 @@
+{
+ "building": "b2262",
+ "name": "Maria Manor",
+ "osmRef": "way/35024397",
+ "layout": {
+  "xz": [
+   -79.7,
+   162.2
+  ],
+  "heightM": 20.0,
+  "levels": 6,
+  "heightSource": "osm:height+osm:levels merged x2 (area-weighted)",
+  "footprint": [
+   [
+    18.0,
+    24.0
+   ],
+   [
+    7.5,
+    -6.5
+   ],
+   [
+    3.0,
+    -28.0
+   ],
+   [
+    0.0,
+    -27.5
+   ],
+   [
+    1.5,
+    -18.0
+   ],
+   [
+    -1.0,
+    -17.5
+   ],
+   [
+    -0.5,
+    -14.5
+   ],
+   [
+    -13.0,
+    -12.5
+   ],
+   [
+    -8.5,
+    16.5
+   ],
+   [
+    -10.5,
+    17.0
+   ],
+   [
+    -9.0,
+    28.5
+   ]
+  ],
+  "areaM2": 958
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Maria Manor",
+  "addr:housenumber": "154;160;174",
+  "addr:street": "Ellis Street",
+  "building": "yes",
+  "height": "24"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.0,
+  "osm": 24.0
+ }
+}

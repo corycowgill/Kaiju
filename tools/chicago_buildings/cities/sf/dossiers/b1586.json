@@ -1,0 +1,62 @@
+{
+ "building": "b1586",
+ "name": "Steuart Place",
+ "osmRef": "way/193054132",
+ "layout": {
+  "xz": [
+   211.6,
+   -2.3
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "osm:levels merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -45.0,
+    -14.5
+   ],
+   [
+    14.0,
+    45.0
+   ],
+   [
+    44.0,
+    15.0
+   ],
+   [
+    14.0,
+    -15.0
+   ],
+   [
+    14.5,
+    -15.5
+   ],
+   [
+    5.5,
+    -25.0
+   ],
+   [
+    4.5,
+    -24.0
+   ],
+   [
+    -15.5,
+    -44.0
+   ]
+  ],
+  "areaM2": 3542
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Steuart Place",
+  "addr:housenumber": "131",
+  "addr:street": "Steuart Street",
+  "building": "commercial",
+  "building:levels": "7",
+  "roof:shape": "gabled"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.0
+ }
+}

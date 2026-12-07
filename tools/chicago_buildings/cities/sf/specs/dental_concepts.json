@@ -1,0 +1,60 @@
+{
+ "id": "dental_concepts",
+ "building": "b3170",
+ "name": "Dental Concepts",
+ "address": "",
+ "replaces": [
+  "b3170"
+ ],
+ "heightM": 7.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -55.0,
+     -15.0
+    ],
+    [
+     4.0,
+     44.5
+    ],
+    [
+     23.5,
+     25.0
+    ],
+    [
+     34.5,
+     36.0
+    ],
+    [
+     54.5,
+     15.5
+    ],
+    [
+     26.5,
+     -13.5
+    ],
+    [
+     -15.5,
+     -54.5
+    ]
+   ],
+   "min": 0,
+   "top": 7.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256471820"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

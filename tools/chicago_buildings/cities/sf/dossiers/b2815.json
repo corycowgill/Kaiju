@@ -1,0 +1,115 @@
+{
+ "building": "b2815",
+ "name": "Thriller Social Club",
+ "osmRef": "way/216220336",
+ "layout": {
+  "xz": [
+   114.1,
+   307.2
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height+osm:levels merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -24.5,
+    -11.0
+   ],
+   [
+    -23.5,
+    -10.0
+   ],
+   [
+    -28.0,
+    -5.5
+   ],
+   [
+    -9.5,
+    12.5
+   ],
+   [
+    -5.5,
+    8.5
+   ],
+   [
+    10.5,
+    24.5
+   ],
+   [
+    27.5,
+    8.0
+   ],
+   [
+    0.0,
+    -20.5
+   ],
+   [
+    0.5,
+    -22.5
+   ],
+   [
+    -5.0,
+    -26.5
+   ],
+   [
+    -4.0,
+    -27.0
+   ],
+   [
+    -5.5,
+    -28.5
+   ],
+   [
+    -7.5,
+    -28.0
+   ],
+   [
+    -13.5,
+    -20.5
+   ],
+   [
+    -14.5,
+    -21.0
+   ],
+   [
+    -16.0,
+    -19.0
+   ],
+   [
+    -15.5,
+    -18.5
+   ],
+   [
+    -18.0,
+    -16.0
+   ],
+   [
+    -18.5,
+    -17.0
+   ],
+   [
+    -22.0,
+    -12.0
+   ],
+   [
+    -22.5,
+    -12.5
+   ]
+  ],
+  "areaM2": 1357
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Thriller Social Club",
+  "addr:housenumber": "508",
+  "addr:street": "4th Street",
+  "building": "retail",
+  "building:levels": "2",
+  "website": "https://www.thrillersocialclub.com/",
+  "amenity": "pub"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.0
+ }
+}

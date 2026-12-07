@@ -1,0 +1,102 @@
+{
+ "building": "b2720",
+ "name": "United Nations Building",
+ "osmRef": "relation/19309896",
+ "layout": {
+  "xz": [
+   -175.8,
+   279.0
+  ],
+  "heightM": 29.0,
+  "levels": 9,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -51.5,
+    35.5
+   ],
+   [
+    -48.5,
+    35.5
+   ],
+   [
+    -45.0,
+    37.5
+   ],
+   [
+    -43.5,
+    41.0
+   ],
+   [
+    54.0,
+    25.5
+   ],
+   [
+    54.0,
+    22.0
+   ],
+   [
+    56.0,
+    19.0
+   ],
+   [
+    60.0,
+    17.5
+   ],
+   [
+    50.5,
+    -42.0
+   ],
+   [
+    -61.0,
+    -24.0
+   ]
+  ],
+  "areaM2": 7500
+ },
+ "podiums": [],
+ "osm": {
+  "name": "United Nations Building",
+  "addr:housenumber": "50",
+  "addr:street": "United Nations Plaza",
+  "building": "government",
+  "height": "29",
+  "start_date": "1933",
+  "wikidata": "Q5440315",
+  "wikipedia": "en:50 United Nations Plaza Federal Office Building (San Francisco)"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5440315",
+  "label": "Federal Office Building",
+  "description": "United States historic place",
+  "year": "1934",
+  "architect": [
+   "Arthur Brown, Jr."
+  ],
+  "style": [
+   "Renaissance Revival architecture"
+  ],
+  "images": [
+   "50 UN Plaza San Francisco outside.JPG"
+  ],
+  "commonsCategory": "50 United Nations Plaza Federal Office Building (San Francisco)",
+  "enwiki": "50 United Nations Plaza Federal Office Building (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "50 United Nations Plaza Federal Office Building (San Francisco)",
+  "infoboxImage": "2017 50 United Nations Plaza Federal Office Building.jpg",
+  "infobox": {
+   "architect": "Arthur Brown, Jr."
+  },
+  "lead": "The 50 United Nations Plaza Federal Office Building is a United States federal building located on United Nations Plaza between Hyde and McAllister Streets in San Francisco, California. The 1936 Neoclassical style building, designed by Arthur Brown, Jr., is listed on the National Register of Historic Places, and is a contributing property to the San Francisco Civic Center Historic District, which is a National Historic Landmark.",
+  "sections": {
+   "Building": "In 1906, a major earthquake devastated San Francisco and destroyed more than 28,000 buildings, many as a result of subsequent fires. As the city rebuilt, it adopted a plan for a civic center, first developed in 1899 by English architect B.J.S. Cahill, to consolidate government buildings in a central location. The last building completed for the San Francisco Civic Center, the Federal Building was a critical component of the seven-building complex that included government buildings, a library, and an opera house. The Civic Center design incorporates City Beautiful planning, a concept that relies on Beaux Arts design principles and classically inspired, monumental architecture. San Francisco's Civic Center is one of the nation's most successful examples of the City Beautiful movement.\nIn 1927, the government allocated $2.5 million for the Federal Building's design and construction, although final costs reached a total of $3 million. San Francisco city officials donated a site in 1930. Architect Arthur Brown, Jr. designed the building, which was constructed between 1934 and 1936, under the auspices of Supervising Architect of the Treasury Louis A. Simon. Brown studied at the Ecole des Beaux-Arts in Paris, the world's preeminent architectural school, graduating in 1901. He was the sole architect of the Federal Building, as well as the Opera House and Veterans Building, both significant components of the Civic Center. Brown and his partner John Bakewell, Jr. designed City Hall, a ",
+   "Architecture": "The Federal Building is an excellent example of Second Renaissance Revival architecture, displaying style-defining features such as distinct horizontal divisions, a rusticated base, and classical ornamentation including columns on the exterior elevations. The building occupies the block bounded by United Nations Plaza, and Hyde, McAllister, and Leavenworth streets. It has a rectangular footprint with an interior courtyard that allows natural light into the interior. The six-story steel frame is encased in fireproof concrete with concrete flooring and roof slabs, features that officials and architects agreed were important precautions after the fires resulting from the 1906 earthquake. The street elevation walls are constructed of brick but faced with granite, with the exception of a section of the McAllister Street elevation, which is faced in terracotta.\nAt the first two stories, the granite is rusticated to articulate the base of the building. The upper stories of the south facade, which faces United Nations Plaza, are covered with smooth-faced granite and dominated by a colonnade of detached two-story Doric columns that are aligned with Doric pilasters on the building. A classical balustrade supports the railing between the columns. Fenestration consists primarily of regularly spaced rectangular windows with multi-pane configurations. The attic story is set back from the wall plane of the building and is surrounded by a classical balustrade and topped by a molded cornice.\n"
+  }
+ },
+ "heights": {
+  "layout": 29.0,
+  "osm": 29.0
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "building": "b2373",
+ "name": "Alexis Park Tenderloin",
+ "osmRef": "way/256051612",
+ "layout": {
+  "xz": [
+   -272.6,
+   194.8
+  ],
+  "heightM": 7.5,
+  "levels": 2,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    23.5,
+    14.5
+   ],
+   [
+    19.0,
+    -13.0
+   ],
+   [
+    27.5,
+    -14.5
+   ],
+   [
+    30.5,
+    4.0
+   ],
+   [
+    38.5,
+    2.5
+   ],
+   [
+    34.0,
+    -24.5
+   ],
+   [
+    -39.5,
+    -12.0
+   ],
+   [
+    -33.5,
+    24.5
+   ]
+  ],
+  "areaM2": 2430
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "840;850",
+  "addr:street": "Ellis Street",
+  "building": "yes",
+  "height": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.5,
+  "osm": 7.0
+ }
+}

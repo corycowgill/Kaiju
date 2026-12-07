@@ -1,0 +1,45 @@
+{
+ "building": "b2810",
+ "name": "Bamboo Asia",
+ "osmRef": "way/32864112",
+ "layout": {
+  "xz": [
+   -120.5,
+   305.3
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "heuristic:neighbour-median",
+  "footprint": [
+   [
+    -1.5,
+    -14.5
+   ],
+   [
+    -15.0,
+    -1.5
+   ],
+   [
+    2.0,
+    15.0
+   ],
+   [
+    15.0,
+    2.0
+   ]
+  ],
+  "areaM2": 436
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bamboo Asia",
+  "addr:housenumber": "98",
+  "addr:street": "7th Street",
+  "building": "yes",
+  "amenity": "restaurant"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

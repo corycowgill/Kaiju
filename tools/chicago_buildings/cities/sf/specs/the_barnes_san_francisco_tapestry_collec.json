@@ -1,0 +1,64 @@
+{
+ "id": "the_barnes_san_francisco_tapestry_collec",
+ "building": "b2159",
+ "name": "The Barnes San Francisco, Tapestry Collection by Hilton",
+ "address": "225 Powell Street",
+ "replaces": [
+  "b2159"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.5,
+     -38.5
+    ],
+    [
+     -15.0,
+     1.5
+    ],
+    [
+     -13.5,
+     1.5
+    ],
+    [
+     -13.0,
+     5.5
+    ],
+    [
+     -28.0,
+     8.0
+    ],
+    [
+     -22.0,
+     45.5
+    ],
+    [
+     35.5,
+     36.5
+    ],
+    [
+     22.5,
+     -45.5
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35024381"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

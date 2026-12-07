@@ -1,0 +1,72 @@
+{
+ "id": "the_elizabeth_apartments",
+ "building": "b2107",
+ "name": "The Elizabeth Apartments",
+ "address": "675 Post Street",
+ "replaces": [
+  "b2107"
+ ],
+ "heightM": 20.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -31.0,
+     -5.5
+    ],
+    [
+     -3.0,
+     -10.0
+    ],
+    [
+     -2.5,
+     -6.0
+    ],
+    [
+     -30.5,
+     -1.5
+    ],
+    [
+     -24.5,
+     33.0
+    ],
+    [
+     16.5,
+     26.5
+    ],
+    [
+     14.0,
+     11.5
+    ],
+    [
+     31.5,
+     8.5
+    ],
+    [
+     24.5,
+     -33.0
+    ],
+    [
+     -34.0,
+     -23.5
+    ]
+   ],
+   "min": 0,
+   "top": 20.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/71504435"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

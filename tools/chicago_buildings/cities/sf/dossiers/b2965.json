@@ -1,0 +1,46 @@
+{
+ "building": "b2965",
+ "name": "Kelly Moore Paints",
+ "osmRef": "way/243356547",
+ "layout": {
+  "xz": [
+   -9.5,
+   354.3
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -32.0,
+    -6.5
+   ],
+   [
+    6.5,
+    32.5
+   ],
+   [
+    32.5,
+    6.5
+   ],
+   [
+    -7.0,
+    -32.0
+   ]
+  ],
+  "areaM2": 1992
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Kelly Moore Paints",
+  "addr:housenumber": "1020",
+  "addr:street": "Harrison Street",
+  "building": "yes",
+  "height": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0,
+  "osm": 5.0
+ }
+}

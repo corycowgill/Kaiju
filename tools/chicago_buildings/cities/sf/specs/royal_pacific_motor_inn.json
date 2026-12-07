@@ -1,0 +1,96 @@
+{
+ "id": "royal_pacific_motor_inn",
+ "building": "b1172",
+ "name": "Royal Pacific Motor Inn",
+ "address": "661 Broadway",
+ "replaces": [
+  "b1172"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     25.5,
+     4.0
+    ],
+    [
+     21.0,
+     -25.0
+    ],
+    [
+     4.0,
+     -22.0
+    ],
+    [
+     5.0,
+     -17.5
+    ],
+    [
+     2.0,
+     -17.0
+    ],
+    [
+     2.5,
+     -11.5
+    ],
+    [
+     -17.0,
+     -8.5
+    ],
+    [
+     -19.0,
+     -18.5
+    ],
+    [
+     -27.0,
+     -17.0
+    ],
+    [
+     -21.0,
+     23.0
+    ],
+    [
+     -12.5,
+     22.0
+    ],
+    [
+     -15.0,
+     8.0
+    ],
+    [
+     8.5,
+     4.5
+    ],
+    [
+     11.0,
+     20.0
+    ],
+    [
+     21.5,
+     18.5
+    ],
+    [
+     19.5,
+     5.0
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/196835921"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

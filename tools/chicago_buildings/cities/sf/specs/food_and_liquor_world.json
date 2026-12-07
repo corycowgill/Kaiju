@@ -1,0 +1,64 @@
+{
+ "id": "food_and_liquor_world",
+ "building": "b2063",
+ "name": "Food and Liquor World",
+ "address": "750 Post Street",
+ "replaces": [
+  "b2063"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.0,
+     -19.5
+    ],
+    [
+     -37.0,
+     -15.5
+    ],
+    [
+     -30.5,
+     25.5
+    ],
+    [
+     36.5,
+     15.0
+    ],
+    [
+     34.0,
+     -2.5
+    ],
+    [
+     4.0,
+     2.0
+    ],
+    [
+     4.0,
+     -0.5
+    ],
+    [
+     -8.5,
+     1.5
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/259942665"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

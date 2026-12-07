@@ -1,0 +1,156 @@
+{
+ "id": "nob_hill_inn",
+ "building": "b1780",
+ "name": "Nob Hill Inn",
+ "address": "1012;1014;1016 Pine Street",
+ "replaces": [
+  "b1780"
+ ],
+ "heightM": 13.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.0,
+     0.5
+    ],
+    [
+     -20.5,
+     0.0
+    ],
+    [
+     -20.5,
+     3.0
+    ],
+    [
+     -21.5,
+     3.5
+    ],
+    [
+     -20.0,
+     13.0
+    ],
+    [
+     -18.0,
+     14.0
+    ],
+    [
+     -15.0,
+     11.5
+    ],
+    [
+     -15.0,
+     13.0
+    ],
+    [
+     -10.5,
+     11.5
+    ],
+    [
+     -10.5,
+     13.0
+    ],
+    [
+     -2.0,
+     12.0
+    ],
+    [
+     -2.0,
+     10.5
+    ],
+    [
+     14.5,
+     8.0
+    ],
+    [
+     15.5,
+     9.5
+    ],
+    [
+     19.0,
+     8.0
+    ],
+    [
+     21.0,
+     9.0
+    ],
+    [
+     23.0,
+     6.5
+    ],
+    [
+     22.0,
+     5.0
+    ],
+    [
+     22.0,
+     -0.5
+    ],
+    [
+     21.0,
+     -1.0
+    ],
+    [
+     21.0,
+     -8.0
+    ],
+    [
+     19.5,
+     -12.0
+    ],
+    [
+     20.5,
+     -13.0
+    ],
+    [
+     20.0,
+     -14.5
+    ],
+    [
+     18.5,
+     -15.5
+    ],
+    [
+     11.0,
+     -12.5
+    ],
+    [
+     -5.0,
+     -10.0
+    ],
+    [
+     -4.5,
+     -8.5
+    ],
+    [
+     -15.0,
+     -6.5
+    ],
+    [
+     -15.5,
+     -9.0
+    ],
+    [
+     -23.5,
+     -8.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/941568712"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

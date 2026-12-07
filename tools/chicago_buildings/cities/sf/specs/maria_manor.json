@@ -1,0 +1,76 @@
+{
+ "id": "maria_manor",
+ "building": "b2262",
+ "name": "Maria Manor",
+ "address": "154;160;174 Ellis Street",
+ "replaces": [
+  "b2262"
+ ],
+ "heightM": 24.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     18.0,
+     24.0
+    ],
+    [
+     7.5,
+     -6.5
+    ],
+    [
+     3.0,
+     -28.0
+    ],
+    [
+     0.0,
+     -27.5
+    ],
+    [
+     1.5,
+     -18.0
+    ],
+    [
+     -1.0,
+     -17.5
+    ],
+    [
+     -0.5,
+     -14.5
+    ],
+    [
+     -13.0,
+     -12.5
+    ],
+    [
+     -8.5,
+     16.5
+    ],
+    [
+     -10.5,
+     17.0
+    ],
+    [
+     -9.0,
+     28.5
+    ]
+   ],
+   "min": 0,
+   "top": 24.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35024397"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

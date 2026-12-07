@@ -1,0 +1,57 @@
+{
+ "building": "b3158",
+ "name": "Indoor Public Parking",
+ "osmRef": "way/256023479",
+ "layout": {
+  "xz": [
+   13.3,
+   409.5
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -14.0,
+    3.0
+   ],
+   [
+    -7.5,
+    -3.5
+   ],
+   [
+    -6.0,
+    -1.5
+   ],
+   [
+    -12.5,
+    4.5
+   ],
+   [
+    12.5,
+    30.0
+   ],
+   [
+    29.5,
+    13.0
+   ],
+   [
+    -12.5,
+    -29.5
+   ],
+   [
+    -29.5,
+    -12.5
+   ]
+  ],
+  "areaM2": 1412
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0
+ }
+}

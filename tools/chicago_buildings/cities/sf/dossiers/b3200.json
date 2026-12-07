@@ -1,0 +1,66 @@
+{
+ "building": "b3200",
+ "name": "Civic Center Hotel",
+ "osmRef": "relation/3437225",
+ "layout": {
+  "xz": [
+   -275.9,
+   423.7
+  ],
+  "heightM": 16.0,
+  "levels": 5,
+  "heightSource": "datasf:hgt_median_m+osm:levels merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -30.5,
+    -5.0
+   ],
+   [
+    -15.5,
+    10.5
+   ],
+   [
+    4.5,
+    -9.5
+   ],
+   [
+    9.0,
+    -5.0
+   ],
+   [
+    -0.5,
+    4.0
+   ],
+   [
+    16.0,
+    20.5
+   ],
+   [
+    31.5,
+    5.0
+   ],
+   [
+    -5.0,
+    -31.5
+   ],
+   [
+    -11.5,
+    -25.5
+   ],
+   [
+    -10.0,
+    -24.5
+   ]
+  ],
+  "areaM2": 1357
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Civic Center Hotel",
+  "building": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0
+ }
+}

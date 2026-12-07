@@ -1,0 +1,46 @@
+{
+ "building": "b2845",
+ "name": "Yully Building",
+ "osmRef": "way/35112013",
+ "layout": {
+  "xz": [
+   -192.2,
+   318.3
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    23.0,
+    2.0
+   ],
+   [
+    13.5,
+    -7.5
+   ],
+   [
+    -23.0,
+    -1.5
+   ],
+   [
+    1.5,
+    23.5
+   ]
+  ],
+  "areaM2": 734
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Yully Building",
+  "addr:housenumber": "1212",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "15"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.5,
+  "osm": 15.0
+ }
+}

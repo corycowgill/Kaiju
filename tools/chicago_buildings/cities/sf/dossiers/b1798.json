@@ -1,0 +1,129 @@
+{
+ "building": "b1798",
+ "name": "Notre Dame Des Victoires Church",
+ "osmRef": "way/260183822",
+ "layout": {
+  "xz": [
+   -40.1,
+   51.1
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "osm:height+osm:levels merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -27.5,
+    26.0
+   ],
+   [
+    0.0,
+    22.0
+   ],
+   [
+    0.0,
+    21.0
+   ],
+   [
+    4.5,
+    20.0
+   ],
+   [
+    4.0,
+    18.5
+   ],
+   [
+    7.0,
+    18.0
+   ],
+   [
+    7.0,
+    16.5
+   ],
+   [
+    16.5,
+    15.0
+   ],
+   [
+    16.5,
+    15.5
+   ],
+   [
+    18.5,
+    15.5
+   ],
+   [
+    19.0,
+    17.5
+   ],
+   [
+    33.5,
+    15.5
+   ],
+   [
+    27.0,
+    -26.5
+   ],
+   [
+    9.5,
+    -23.5
+   ],
+   [
+    12.0,
+    -9.0
+   ],
+   [
+    15.0,
+    -9.0
+   ],
+   [
+    17.0,
+    4.5
+   ],
+   [
+    13.5,
+    5.0
+   ],
+   [
+    12.0,
+    -5.5
+   ],
+   [
+    -31.5,
+    1.5
+   ]
+  ],
+  "areaM2": 1752
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Notre Dame Des Victoires Church",
+  "addr:housenumber": "566",
+  "addr:street": "Bush Street",
+  "building": "church",
+  "height": "10",
+  "wikidata": "Q3580405",
+  "wikipedia": "en:Notre-Dame-des-Victoires, San Francisco",
+  "website": "https://www.ndvsf.org/church/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3580405",
+  "label": "Notre-Dame-des-Victoires, San Francisco",
+  "description": "church building in San Francisco, United States of America",
+  "images": [
+   "NDdesVictoiresSF.jpg"
+  ],
+  "commonsCategory": "Notre-Dame-des-Victoires, San Francisco",
+  "enwiki": "Notre-Dame-des-Victoires, San Francisco"
+ },
+ "wikipedia": {
+  "title": "Notre-Dame-des-Victoires, San Francisco",
+  "infoboxImage": "Notre-Dame-des-Victoires, San Francisco.jpg",
+  "lead": "Église Notre Dame Des Victoires is a Catholic church in San Francisco, California. The church was founded in 1856 to serve the French Catholic immigrants during the California gold rush. The architectural model for the church is the Basilique Notre-Dame de Fourvière in Lyon, France. In 1887, Pope Leo XIII signed the decree placing Eglise Notre Dame des Victoires under the charge of the Marists and giving it the designation of being a French National Church. In 2025, Archbishop Salvatore Cordileone appointed Rev. Gregory Heidenblut as the parish's [https://sfarch.org/new-pastor-installed-at-french-national-parish/ first Augustinian pastor.]\n\nThe church building was rededicated in 1915 after rising from the ashes of the 1906 earthquake and great fire, the same year its [https://pipeorgandatabase.org/instruments/54205 Johnston pipe organ (Opus 148)] was installed, one of the notable surviving organs of early twentieth-century San Francisco. In 1984, it was designated as a historical landmark. After the 1989 earthquake, the building including the rectory, underwent a retrofit in record time. The organ and its [https://churchstainedglasswindows.com/inspiration-gallery/notre-dame-des-victoires-church/ 63 stained glass windows] remain part of ongoing preservations today.\n\nThe church remains an important part of San Francisco's French community, and is located adjacent to the city's \"French Quarter\" centered on Belden Place. It's parish is a diverse, cross-cultural, cross-generational, and international community that celebrates Sunday mass in English and French."
+ },
+ "heights": {
+  "layout": 18.0,
+  "osm": 10.0
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "building": "b1914",
+ "name": "Hotel Cartwright",
+ "osmRef": "way/256733824",
+ "layout": {
+  "xz": [
+   -82.1,
+   78.9
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -1.0,
+    -20.5
+   ],
+   [
+    -12.5,
+    -18.5
+   ],
+   [
+    -6.0,
+    21.5
+   ],
+   [
+    12.0,
+    18.5
+   ],
+   [
+    6.0,
+    -20.5
+   ],
+   [
+    -1.0,
+    -19.5
+   ]
+  ],
+  "areaM2": 740
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Cartwright",
+  "addr:housenumber": "524",
+  "addr:street": "Sutter Street",
+  "building": "yes",
+  "height": "27",
+  "building:levels": "8",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.0,
+  "osm": 27.0
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "building": "b2365",
+ "name": "EZ Public Parking",
+ "osmRef": "way/259979006",
+ "layout": {
+  "xz": [
+   -150.5,
+   192.2
+  ],
+  "heightM": 8.5,
+  "levels": 3,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    17.5,
+    -16.5
+   ],
+   [
+    -6.5,
+    -12.5
+   ],
+   [
+    -8.5,
+    -11.0
+   ],
+   [
+    -7.5,
+    -3.5
+   ],
+   [
+    -4.5,
+    -1.5
+   ],
+   [
+    -20.0,
+    1.0
+   ],
+   [
+    -17.5,
+    16.5
+   ],
+   [
+    21.5,
+    10.0
+   ]
+  ],
+  "areaM2": 912
+ },
+ "podiums": [],
+ "osm": {
+  "name": "EZ Public Parking",
+  "addr:housenumber": "333",
+  "addr:street": "Jones Street",
+  "building": "yes",
+  "height": "10",
+  "website": "http://ezpublicparking.com",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.5,
+  "osm": 10.0
+ }
+}

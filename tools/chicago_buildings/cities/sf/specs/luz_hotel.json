@@ -1,0 +1,64 @@
+{
+ "id": "luz_hotel",
+ "building": "b2211",
+ "name": "Luz Hotel",
+ "address": "701;705;709;711;715 Geary Street",
+ "replaces": [
+  "b2211"
+ ],
+ "heightM": 17.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.0,
+     13.5
+    ],
+    [
+     2.0,
+     11.5
+    ],
+    [
+     0.5,
+     1.5
+    ],
+    [
+     21.5,
+     -2.0
+    ],
+    [
+     18.0,
+     -23.0
+    ],
+    [
+     -25.0,
+     -16.5
+    ],
+    [
+     -18.5,
+     23.5
+    ],
+    [
+     -11.0,
+     22.0
+    ]
+   ],
+   "min": 0,
+   "top": 17.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48995916"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

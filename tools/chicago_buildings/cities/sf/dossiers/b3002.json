@@ -1,0 +1,43 @@
+{
+ "building": "b3002",
+ "name": "Newton J. Tharp Commercial School",
+ "osmRef": "relation/3441095",
+ "layout": {
+  "xz": [
+   -287.4,
+   365.7
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -19.0,
+    23.0
+   ],
+   [
+    25.5,
+    15.5
+   ],
+   [
+    19.0,
+    -22.5
+   ],
+   [
+    -25.5,
+    -15.5
+   ]
+  ],
+  "areaM2": 1749
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Newton J. Tharp Commercial School",
+  "building": "school",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0
+ }
+}

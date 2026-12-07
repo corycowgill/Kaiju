@@ -1,0 +1,72 @@
+{
+ "id": "chu_and_jaron_properties_llc",
+ "building": "b3124",
+ "name": "Chu & Jaron Properties LLC",
+ "address": "",
+ "replaces": [
+  "b3124"
+ ],
+ "heightM": 8.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.0,
+     -3.5
+    ],
+    [
+     -1.0,
+     -25.5
+    ],
+    [
+     -17.0,
+     -10.0
+    ],
+    [
+     -11.5,
+     -4.5
+    ],
+    [
+     -13.0,
+     -3.0
+    ],
+    [
+     3.0,
+     13.5
+    ],
+    [
+     -4.0,
+     20.0
+    ],
+    [
+     1.5,
+     25.5
+    ],
+    [
+     13.0,
+     14.0
+    ],
+    [
+     7.5,
+     8.5
+    ]
+   ],
+   "min": 0,
+   "top": 8.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1298271365"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,54 @@
+{
+ "building": "b3234",
+ "name": "pariSoma Innovation Loft",
+ "osmRef": "way/173725077",
+ "layout": {
+  "xz": [
+   -199.2,
+   431.2
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -16.0,
+    0.0
+   ],
+   [
+    0.0,
+    16.0
+   ],
+   [
+    12.0,
+    4.5
+   ],
+   [
+    11.0,
+    3.5
+   ],
+   [
+    15.0,
+    -0.5
+   ],
+   [
+    0.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 497
+ },
+ "podiums": [],
+ "osm": {
+  "name": "pariSoma Innovation Loft",
+  "addr:housenumber": "169",
+  "addr:street": "11th Street",
+  "building": "yes",
+  "height": "14"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0,
+  "osm": 14.0
+ }
+}

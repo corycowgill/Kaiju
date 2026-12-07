@@ -1,0 +1,247 @@
+{
+ "building": "b1379",
+ "name": "Chinatown / Him Mark Lai Branch Library",
+ "osmRef": "way/162056246",
+ "layout": {
+  "xz": [
+   -102.9,
+   -50.0
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m merged x12 (area-weighted)",
+  "footprint": [
+   [
+    -32.0,
+    -23.0
+   ],
+   [
+    -33.5,
+    -22.0
+   ],
+   [
+    -37.0,
+    -22.0
+   ],
+   [
+    -38.0,
+    -21.5
+   ],
+   [
+    -35.0,
+    -5.0
+   ],
+   [
+    -31.5,
+    -5.5
+   ],
+   [
+    -31.0,
+    -3.0
+   ],
+   [
+    -25.0,
+    -4.0
+   ],
+   [
+    -25.5,
+    -6.0
+   ],
+   [
+    -21.5,
+    -7.0
+   ],
+   [
+    -20.5,
+    -1.0
+   ],
+   [
+    -34.0,
+    1.0
+   ],
+   [
+    -31.5,
+    17.5
+   ],
+   [
+    -18.0,
+    15.5
+   ],
+   [
+    -19.0,
+    8.0
+   ],
+   [
+    -6.0,
+    6.0
+   ],
+   [
+    -5.5,
+    9.0
+   ],
+   [
+    -7.0,
+    9.0
+   ],
+   [
+    -6.0,
+    16.0
+   ],
+   [
+    4.5,
+    14.5
+   ],
+   [
+    6.5,
+    26.5
+   ],
+   [
+    31.5,
+    22.5
+   ],
+   [
+    31.5,
+    24.0
+   ],
+   [
+    36.5,
+    23.5
+   ],
+   [
+    35.0,
+    15.0
+   ],
+   [
+    33.5,
+    15.0
+   ],
+   [
+    33.0,
+    11.5
+   ],
+   [
+    30.0,
+    12.0
+   ],
+   [
+    26.5,
+    -10.0
+   ],
+   [
+    33.0,
+    -11.0
+   ],
+   [
+    29.5,
+    -32.5
+   ],
+   [
+    -2.0,
+    -28.5
+   ],
+   [
+    -2.5,
+    -27.5
+   ],
+   [
+    -3.0,
+    -28.5
+   ],
+   [
+    -5.0,
+    -28.0
+   ],
+   [
+    -6.0,
+    -27.0
+   ],
+   [
+    -7.0,
+    -28.0
+   ],
+   [
+    -9.5,
+    -26.5
+   ],
+   [
+    -10.5,
+    -27.0
+   ],
+   [
+    -12.5,
+    -27.0
+   ],
+   [
+    -13.0,
+    -25.5
+   ],
+   [
+    -16.0,
+    -26.0
+   ],
+   [
+    -17.0,
+    -25.0
+   ],
+   [
+    -20.0,
+    -24.5
+   ],
+   [
+    -23.0,
+    -25.0
+   ],
+   [
+    -24.5,
+    -23.5
+   ],
+   [
+    -25.0,
+    -24.0
+   ],
+   [
+    -28.5,
+    -23.0
+   ],
+   [
+    -30.0,
+    -23.5
+   ],
+   [
+    -30.5,
+    -21.0
+   ]
+  ],
+  "areaM2": 2918
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chinatown / Him Mark Lai Branch Library",
+  "alt_name": "Him Mark Lai",
+  "addr:housenumber": "1135",
+  "addr:street": "Powell Street",
+  "building": "yes",
+  "start_date": "1921",
+  "architect": "G. Albert Lansburgh",
+  "wikidata": "Q66362947",
+  "website": "https://sfpl.org/chinatown",
+  "amenity": "library"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q66362947",
+  "label": "Chinatown - Him Mark Lai Branch Library",
+  "description": "public library in San Francisco, California, USA",
+  "year": "1921",
+  "architect": [
+   "G. Albert Lansburgh"
+  ],
+  "images": [
+   "San Francisco Public Library Chinatown (36826034965).jpg"
+  ],
+  "commonsCategory": "San Francisco Public Library - Chinatown Branch"
+ },
+ "heights": {
+  "layout": 10.5
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "building": "b2599",
+ "name": "Winsor Hotel",
+ "osmRef": "way/136100939",
+ "layout": {
+  "xz": [
+   -100.4,
+   249.2
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -3.0,
+    -31.0
+   ],
+   [
+    -31.0,
+    -3.5
+   ],
+   [
+    -12.0,
+    16.0
+   ],
+   [
+    -7.0,
+    11.0
+   ],
+   [
+    7.5,
+    25.5
+   ],
+   [
+    30.5,
+    3.0
+   ]
+  ],
+  "areaM2": 1731
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1009;1011",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0,
+  "osm": 11.0
+ }
+}

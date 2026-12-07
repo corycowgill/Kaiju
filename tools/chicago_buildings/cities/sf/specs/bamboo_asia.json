@@ -1,0 +1,48 @@
+{
+ "id": "bamboo_asia",
+ "building": "b2810",
+ "name": "Bamboo Asia",
+ "address": "98 7th Street",
+ "replaces": [
+  "b2810"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.5,
+     -14.5
+    ],
+    [
+     -15.0,
+     -1.5
+    ],
+    [
+     2.0,
+     15.0
+    ],
+    [
+     15.0,
+     2.0
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32864112"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

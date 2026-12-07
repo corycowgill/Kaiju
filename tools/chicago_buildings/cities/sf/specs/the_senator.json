@@ -1,0 +1,56 @@
+{
+ "id": "the_senator",
+ "building": "b2364",
+ "name": "The Senator",
+ "address": "515 Ellis Street",
+ "replaces": [
+  "b2364"
+ ],
+ "heightM": 23.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.0,
+     -18.0
+    ],
+    [
+     -10.0,
+     -6.0
+    ],
+    [
+     -7.5,
+     -6.0
+    ],
+    [
+     -3.0,
+     21.0
+    ],
+    [
+     11.5,
+     18.5
+    ],
+    [
+     5.0,
+     -21.0
+    ]
+   ],
+   "min": 0,
+   "top": 23.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/259977213"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

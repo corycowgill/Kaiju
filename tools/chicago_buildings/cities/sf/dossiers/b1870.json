@@ -1,0 +1,104 @@
+{
+ "building": "b1870",
+ "name": "Palihotel",
+ "osmRef": "way/256499440",
+ "layout": {
+  "xz": [
+   -51.9,
+   68.0
+  ],
+  "heightM": 25.5,
+  "levels": 8,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    18.5,
+    -24.0
+   ],
+   [
+    12.5,
+    -23.0
+   ],
+   [
+    12.5,
+    -21.0
+   ],
+   [
+    11.5,
+    -21.0
+   ],
+   [
+    12.0,
+    -17.5
+   ],
+   [
+    6.5,
+    -16.5
+   ],
+   [
+    6.0,
+    -20.0
+   ],
+   [
+    4.5,
+    -20.0
+   ],
+   [
+    4.0,
+    -22.0
+   ],
+   [
+    -0.5,
+    -21.0
+   ],
+   [
+    4.0,
+    8.5
+   ],
+   [
+    0.0,
+    9.5
+   ],
+   [
+    0.0,
+    10.5
+   ],
+   [
+    -10.5,
+    12.5
+   ],
+   [
+    -10.5,
+    11.0
+   ],
+   [
+    -20.0,
+    12.5
+   ],
+   [
+    -18.0,
+    24.0
+   ],
+   [
+    24.5,
+    17.5
+   ]
+  ],
+  "areaM2": 1034
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Palihotel",
+  "addr:housenumber": "417",
+  "addr:street": "Stockton Street",
+  "building": "yes",
+  "height": "27",
+  "website": "https://www.palisociety.com/hotels/san-francisco",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.5,
+  "osm": 27.0
+ }
+}

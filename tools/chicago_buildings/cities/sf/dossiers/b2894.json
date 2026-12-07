@@ -1,0 +1,49 @@
+{
+ "building": "b2894",
+ "name": "1015 Folsom",
+ "osmRef": "way/256022696",
+ "layout": {
+  "xz": [
+   -16.7,
+   333.7
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+heuristic:neighbour-median+osm:height merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -16.5,
+    -42.5
+   ],
+   [
+    -42.0,
+    -17.0
+   ],
+   [
+    -16.0,
+    11.0
+   ],
+   [
+    16.5,
+    42.0
+   ],
+   [
+    43.0,
+    16.0
+   ]
+  ],
+  "areaM2": 3099
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "322",
+  "addr:street": "6th Street",
+  "building": "yes",
+  "height": "16"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5,
+  "osm": 16.0
+ }
+}

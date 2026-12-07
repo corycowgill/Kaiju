@@ -1,0 +1,72 @@
+{
+ "building": "b3018",
+ "name": "Ukrainian Orthodox Church of Saint Michael",
+ "osmRef": "way/260459201",
+ "layout": {
+  "xz": [
+   -42.9,
+   369.1
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    3.0,
+    -14.5
+   ],
+   [
+    -9.0,
+    -4.5
+   ],
+   [
+    -8.5,
+    -3.5
+   ],
+   [
+    -14.5,
+    2.0
+   ],
+   [
+    -5.0,
+    11.5
+   ],
+   [
+    1.0,
+    5.5
+   ],
+   [
+    4.0,
+    9.0
+   ],
+   [
+    11.0,
+    2.0
+   ],
+   [
+    8.0,
+    -1.0
+   ],
+   [
+    12.0,
+    -5.0
+   ]
+  ],
+  "areaM2": 366
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Ukrainian Orthodox Church of Saint Michael",
+  "addr:housenumber": "345",
+  "addr:street": "7th Street",
+  "building": "church",
+  "height": "12",
+  "website": "https://stmichaeluocsf.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0,
+  "osm": 12.0
+ }
+}

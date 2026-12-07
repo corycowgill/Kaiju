@@ -1,0 +1,103 @@
+{
+ "building": "b1417",
+ "name": "Pacific Terrace Apts",
+ "osmRef": "way/225312186",
+ "layout": {
+  "xz": [
+   -292.5,
+   -39.3
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -31.5,
+    -20.5
+   ],
+   [
+    -25.5,
+    18.0
+   ],
+   [
+    15.5,
+    11.5
+   ],
+   [
+    15.0,
+    9.5
+   ],
+   [
+    20.0,
+    8.5
+   ],
+   [
+    20.5,
+    11.5
+   ],
+   [
+    16.0,
+    12.0
+   ],
+   [
+    16.5,
+    15.5
+   ],
+   [
+    17.5,
+    15.5
+   ],
+   [
+    18.5,
+    22.5
+   ],
+   [
+    25.0,
+    21.5
+   ],
+   [
+    24.0,
+    11.0
+   ],
+   [
+    22.5,
+    11.5
+   ],
+   [
+    20.5,
+    -1.0
+   ],
+   [
+    27.0,
+    -2.0
+   ],
+   [
+    26.0,
+    -6.5
+   ],
+   [
+    27.5,
+    -6.5
+   ],
+   [
+    24.0,
+    -29.0
+   ]
+  ],
+  "areaM2": 2150
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Pacific Terrace Apts",
+  "addr:housenumber": "1595",
+  "addr:street": "Pacific Avenue",
+  "building": "residential",
+  "height": "15",
+  "building:levels": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0,
+  "osm": 15.0
+ }
+}

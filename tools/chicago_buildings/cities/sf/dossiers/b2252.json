@@ -1,0 +1,69 @@
+{
+ "building": "b2252",
+ "name": "Hotel Hartland",
+ "osmRef": "way/260022004",
+ "layout": {
+  "xz": [
+   -245.7,
+   159.7
+  ],
+  "heightM": 25.5,
+  "levels": 8,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -24.5,
+    4.5
+   ],
+   [
+    -23.5,
+    4.5
+   ],
+   [
+    -22.0,
+    16.0
+   ],
+   [
+    -23.0,
+    16.0
+   ],
+   [
+    -21.5,
+    23.0
+   ],
+   [
+    24.5,
+    15.5
+   ],
+   [
+    24.5,
+    16.5
+   ],
+   [
+    28.5,
+    15.5
+   ],
+   [
+    22.0,
+    -23.0
+   ],
+   [
+    -28.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 1950
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "915;925",
+  "addr:street": "Geary Street",
+  "building": "yes",
+  "height": "20"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.5,
+  "osm": 20.0
+ }
+}

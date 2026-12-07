@@ -1,0 +1,110 @@
+{
+ "building": "b2977",
+ "name": "First California Press",
+ "osmRef": "way/260459219",
+ "layout": {
+  "xz": [
+   -46.1,
+   358.2
+  ],
+  "heightM": 8.5,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x16 (area-weighted)",
+  "footprint": [
+   [
+    -42.0,
+    6.0
+   ],
+   [
+    -48.0,
+    12.0
+   ],
+   [
+    -30.5,
+    29.0
+   ],
+   [
+    -25.0,
+    22.0
+   ],
+   [
+    -21.5,
+    25.5
+   ],
+   [
+    -27.0,
+    31.5
+   ],
+   [
+    -12.0,
+    46.5
+   ],
+   [
+    15.5,
+    20.0
+   ],
+   [
+    8.5,
+    13.0
+   ],
+   [
+    13.5,
+    8.0
+   ],
+   [
+    20.5,
+    15.0
+   ],
+   [
+    48.0,
+    -12.0
+   ],
+   [
+    12.0,
+    -47.0
+   ],
+   [
+    -17.0,
+    -17.5
+   ],
+   [
+    -7.5,
+    -8.5
+   ],
+   [
+    -13.0,
+    -2.0
+   ],
+   [
+    -15.0,
+    -4.0
+   ],
+   [
+    -17.0,
+    -2.0
+   ],
+   [
+    -25.5,
+    -10.0
+   ],
+   [
+    -41.5,
+    6.5
+   ]
+  ],
+  "areaM2": 3920
+ },
+ "podiums": [],
+ "osm": {
+  "name": "First California Press",
+  "addr:housenumber": "1075",
+  "addr:street": "Folsom Street",
+  "building": "yes",
+  "height": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.5,
+  "osm": 7.0
+ }
+}

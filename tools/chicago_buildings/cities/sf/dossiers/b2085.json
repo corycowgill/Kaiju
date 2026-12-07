@@ -1,0 +1,79 @@
+{
+ "building": "b2085",
+ "name": "Worth Hotel",
+ "osmRef": "way/35024332",
+ "layout": {
+  "xz": [
+   -134.3,
+   121.0
+  ],
+  "heightM": 20.0,
+  "levels": 6,
+  "heightSource": "osm:height+osm:levels merged x6 (area-weighted)",
+  "footprint": [
+   [
+    2.0,
+    0.0
+   ],
+   [
+    29.5,
+    -4.5
+   ],
+   [
+    26.0,
+    -25.5
+   ],
+   [
+    -32.0,
+    -15.5
+   ],
+   [
+    -28.0,
+    10.5
+   ],
+   [
+    -10.5,
+    7.5
+   ],
+   [
+    -8.0,
+    22.5
+   ],
+   [
+    8.5,
+    19.5
+   ],
+   [
+    6.0,
+    5.0
+   ],
+   [
+    -10.5,
+    7.5
+   ],
+   [
+    -11.0,
+    3.5
+   ],
+   [
+    2.0,
+    1.5
+   ]
+  ],
+  "areaM2": 1607
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Worth Hotel",
+  "addr:housenumber": "639;641;643",
+  "addr:street": "Post Street",
+  "building": "yes",
+  "height": "26",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.0,
+  "osm": 26.0
+ }
+}

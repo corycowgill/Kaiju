@@ -1,0 +1,120 @@
+{
+ "id": "wheel_works",
+ "building": "b2048",
+ "name": "Wheel Works",
+ "address": "1499 Franklin Street",
+ "replaces": [
+  "b2048"
+ ],
+ "heightM": 10.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -41.0,
+     -12.5
+    ],
+    [
+     -39.0,
+     1.0
+    ],
+    [
+     -37.0,
+     1.0
+    ],
+    [
+     -33.0,
+     25.0
+    ],
+    [
+     -25.0,
+     24.0
+    ],
+    [
+     -25.5,
+     21.5
+    ],
+    [
+     -22.0,
+     21.0
+    ],
+    [
+     -22.0,
+     22.0
+    ],
+    [
+     -17.5,
+     21.5
+    ],
+    [
+     -17.5,
+     20.5
+    ],
+    [
+     -6.5,
+     19.5
+    ],
+    [
+     -6.5,
+     18.5
+    ],
+    [
+     -3.0,
+     18.0
+    ],
+    [
+     -2.5,
+     19.0
+    ],
+    [
+     41.0,
+     12.0
+    ],
+    [
+     35.0,
+     -24.0
+    ],
+    [
+     -8.5,
+     -17.0
+    ],
+    [
+     -8.0,
+     -15.5
+    ],
+    [
+     -27.5,
+     -13.0
+    ],
+    [
+     -27.5,
+     -12.5
+    ],
+    [
+     -31.0,
+     -12.0
+    ],
+    [
+     -31.5,
+     -14.5
+    ]
+   ],
+   "min": 0,
+   "top": 10.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/257938579"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

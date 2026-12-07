@@ -25,6 +25,7 @@ for b in L['buildings']:
     area = abs(poly_area(b['footprint'])) / S / S
     also = CFG.get('also')   # districts the city does in full, low buildings included
     district = also and area >= also['minAreaM2'] and (b.get('zone') in also['zones'] or re.search(also['name'], b.get('name') or '', re.I))
+    district = district or (also and b.get('name') and area >= also.get('namedMinAreaM2', 1e9))
     if hm < a.min_height and not district:
         continue
     e = {

@@ -1,0 +1,102 @@
+{
+ "building": "b3167",
+ "name": "Dennis Gallagher Arts Pavilion",
+ "osmRef": "way/256728919",
+ "layout": {
+  "xz": [
+   -307.3,
+   412.5
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -14.0,
+    -9.0
+   ],
+   [
+    -13.0,
+    -9.0
+   ],
+   [
+    -12.5,
+    -6.5
+   ],
+   [
+    -13.5,
+    -5.0
+   ],
+   [
+    -11.5,
+    8.0
+   ],
+   [
+    -9.5,
+    9.0
+   ],
+   [
+    -9.0,
+    12.0
+   ],
+   [
+    -10.5,
+    13.0
+   ],
+   [
+    -9.5,
+    21.5
+   ],
+   [
+    -1.0,
+    20.0
+   ],
+   [
+    -1.0,
+    19.0
+   ],
+   [
+    15.5,
+    16.5
+   ],
+   [
+    10.0,
+    -20.0
+   ],
+   [
+    -6.5,
+    -17.5
+   ],
+   [
+    -7.5,
+    -18.5
+   ],
+   [
+    -9.5,
+    -18.5
+   ],
+   [
+    -10.0,
+    -17.5
+   ],
+   [
+    -15.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 943
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Dennis Gallagher Arts Pavilion",
+  "addr:housenumber": "66",
+  "addr:street": "Page Street",
+  "building": "school",
+  "height": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0,
+  "osm": 11.0
+ }
+}

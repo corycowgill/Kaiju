@@ -1,0 +1,54 @@
+{
+ "building": "b2772",
+ "name": "StartUp House",
+ "osmRef": "way/170706450",
+ "layout": {
+  "xz": [
+   52.3,
+   293.7
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    10.0,
+    -43.0
+   ],
+   [
+    -43.5,
+    8.0
+   ],
+   [
+    -27.0,
+    26.0
+   ],
+   [
+    -22.5,
+    21.5
+   ],
+   [
+    -5.5,
+    39.0
+   ],
+   [
+    44.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 3464
+ },
+ "podiums": [],
+ "osm": {
+  "name": "StartUp House",
+  "addr:housenumber": "185",
+  "addr:street": "Clara Street",
+  "building": "yes",
+  "height": "9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.5,
+  "osm": 9.0
+ }
+}

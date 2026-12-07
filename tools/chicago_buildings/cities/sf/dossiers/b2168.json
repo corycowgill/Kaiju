@@ -1,0 +1,45 @@
+{
+ "building": "b2168",
+ "name": "St. Moritz Hotel",
+ "osmRef": "way/35174695",
+ "layout": {
+  "xz": [
+   -58.8,
+   138.8
+  ],
+  "heightM": 15.5,
+  "levels": 5,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -15.5,
+    -18.5
+   ],
+   [
+    -9.0,
+    22.5
+   ],
+   [
+    15.5,
+    18.5
+   ],
+   [
+    8.5,
+    -22.5
+   ]
+  ],
+  "areaM2": 1021
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "226;228;230",
+  "addr:street": "Powell Street",
+  "building": "yes",
+  "height": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.5,
+  "osm": 12.0
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "building": "b2938",
+ "name": "Dunn-Edwards Paints",
+ "osmRef": "way/243246349",
+ "layout": {
+  "xz": [
+   54.3,
+   346.3
+  ],
+  "heightM": 5.0,
+  "levels": 1,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -16.0,
+    5.5
+   ],
+   [
+    5.5,
+    27.0
+   ],
+   [
+    38.0,
+    -5.5
+   ],
+   [
+    27.0,
+    -16.5
+   ],
+   [
+    18.0,
+    -7.5
+   ],
+   [
+    10.0,
+    -15.0
+   ],
+   [
+    17.5,
+    -22.5
+   ],
+   [
+    7.0,
+    -33.0
+   ],
+   [
+    -10.5,
+    -16.0
+   ],
+   [
+    -2.5,
+    -8.0
+   ],
+   [
+    -7.0,
+    -3.5
+   ],
+   [
+    -18.0,
+    -14.0
+   ],
+   [
+    -37.5,
+    5.5
+   ],
+   [
+    -26.5,
+    16.0
+   ]
+  ],
+  "areaM2": 1937
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Dunn-Edwards Paints",
+  "addr:housenumber": "750",
+  "addr:street": "Bryant Street",
+  "building": "yes",
+  "height": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.0,
+  "osm": 6.0
+ }
+}

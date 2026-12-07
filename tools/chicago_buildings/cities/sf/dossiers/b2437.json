@@ -1,0 +1,82 @@
+{
+ "building": "b2437",
+ "name": "Hotel Warfield",
+ "osmRef": "relation/3490693",
+ "layout": {
+  "xz": [
+   -105.4,
+   210.8
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -18.0,
+    20.5
+   ],
+   [
+    24.0,
+    14.0
+   ],
+   [
+    21.5,
+    -2.5
+   ],
+   [
+    19.5,
+    -2.0
+   ],
+   [
+    17.5,
+    -16.0
+   ],
+   [
+    19.0,
+    -16.5
+   ],
+   [
+    18.0,
+    -21.0
+   ],
+   [
+    6.5,
+    -19.0
+   ],
+   [
+    7.0,
+    -15.0
+   ],
+   [
+    -2.0,
+    -13.5
+   ],
+   [
+    -1.5,
+    -10.0
+   ],
+   [
+    -13.5,
+    -8.0
+   ],
+   [
+    -13.5,
+    -9.5
+   ],
+   [
+    -23.0,
+    -8.0
+   ]
+  ],
+  "areaM2": 1293
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Warfield",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.5
+ }
+}

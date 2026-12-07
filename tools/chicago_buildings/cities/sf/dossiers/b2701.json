@@ -1,0 +1,85 @@
+{
+ "building": "b2701",
+ "name": "Aida Hotel",
+ "osmRef": "way/1059927483",
+ "layout": {
+  "xz": [
+   -125.7,
+   273.9
+  ],
+  "heightM": 26.0,
+  "levels": 8,
+  "heightSource": "datasf:hgt_median_m+osm:height+osm:levels merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -35.5,
+    4.5
+   ],
+   [
+    -35.0,
+    4.0
+   ],
+   [
+    -26.5,
+    12.0
+   ],
+   [
+    -25.5,
+    10.5
+   ],
+   [
+    -5.0,
+    31.0
+   ],
+   [
+    -6.5,
+    32.0
+   ],
+   [
+    -1.5,
+    36.0
+   ],
+   [
+    37.0,
+    -2.5
+   ],
+   [
+    2.5,
+    -36.0
+   ],
+   [
+    -22.5,
+    -11.0
+   ],
+   [
+    -22.0,
+    -10.5
+   ],
+   [
+    -23.5,
+    -8.0
+   ],
+   [
+    -25.5,
+    -9.5
+   ],
+   [
+    -37.5,
+    2.5
+   ]
+  ],
+  "areaM2": 2601
+ },
+ "podiums": [],
+ "osm": {
+  "old_name": "Market Street Cinema",
+  "addr:housenumber": "1075",
+  "addr:street": "Market Street",
+  "building": "apartments",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 26.0
+ }
+}

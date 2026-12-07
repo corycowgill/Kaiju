@@ -1,0 +1,120 @@
+{
+ "id": "a_friscia_sea_foods",
+ "building": "b480",
+ "name": "A. Friscia Sea Foods",
+ "address": "581, 583, 585, 587, 589, 591 Francisco Street",
+ "replaces": [
+  "b480"
+ ],
+ "heightM": 7.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -24.0,
+     12.5
+    ],
+    [
+     -24.0,
+     14.0
+    ],
+    [
+     -20.5,
+     13.5
+    ],
+    [
+     -21.0,
+     12.5
+    ],
+    [
+     -9.5,
+     11.5
+    ],
+    [
+     -10.0,
+     10.0
+    ],
+    [
+     17.5,
+     6.0
+    ],
+    [
+     17.0,
+     3.5
+    ],
+    [
+     28.0,
+     2.0
+    ],
+    [
+     28.5,
+     4.5
+    ],
+    [
+     35.0,
+     3.5
+    ],
+    [
+     34.0,
+     -3.5
+    ],
+    [
+     39.0,
+     -4.0
+    ],
+    [
+     37.5,
+     -14.5
+    ],
+    [
+     25.5,
+     -13.5
+    ],
+    [
+     15.0,
+     -11.0
+    ],
+    [
+     -12.5,
+     -6.5
+    ],
+    [
+     -12.5,
+     -8.0
+    ],
+    [
+     -27.0,
+     -6.0
+    ],
+    [
+     -26.5,
+     -4.0
+    ],
+    [
+     -40.5,
+     -2.0
+    ],
+    [
+     -37.5,
+     14.5
+    ]
+   ],
+   "min": 0,
+   "top": 7.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262263387"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

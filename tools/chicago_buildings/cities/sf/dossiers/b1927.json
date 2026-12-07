@@ -1,0 +1,71 @@
+{
+ "building": "b1927",
+ "name": "Hotel Ikon",
+ "osmRef": "way/172250618",
+ "layout": {
+  "xz": [
+   -21.4,
+   81.6
+  ],
+  "heightM": 19.0,
+  "levels": 6,
+  "heightSource": "osm:height merged x8 (area-weighted)",
+  "footprint": [
+   [
+    15.5,
+    -23.5
+   ],
+   [
+    -23.0,
+    -17.5
+   ],
+   [
+    -17.0,
+    18.5
+   ],
+   [
+    -11.0,
+    17.5
+   ],
+   [
+    -10.5,
+    22.5
+   ],
+   [
+    23.0,
+    17.0
+   ],
+   [
+    21.0,
+    3.5
+   ],
+   [
+    -4.0,
+    7.5
+   ],
+   [
+    -5.0,
+    2.5
+   ],
+   [
+    19.5,
+    -1.5
+   ]
+  ],
+  "areaM2": 1471
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Ikon",
+  "addr:housenumber": "323;325;333",
+  "addr:street": "Sutter Street",
+  "building": "yes",
+  "height": "21",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.0,
+  "osm": 21.0
+ }
+}

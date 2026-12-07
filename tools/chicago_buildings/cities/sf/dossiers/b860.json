@@ -1,0 +1,89 @@
+{
+ "building": "b860",
+ "name": "The Palace at Washington Square",
+ "osmRef": "way/1395041690",
+ "layout": {
+  "xz": [
+   -119.1,
+   -167.5
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "osm:height+osm:levels merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -8.5,
+    -28.0
+   ],
+   [
+    -8.0,
+    -23.5
+   ],
+   [
+    -15.5,
+    -22.0
+   ],
+   [
+    -16.5,
+    -26.5
+   ],
+   [
+    -26.5,
+    -25.0
+   ],
+   [
+    -22.5,
+    0.5
+   ],
+   [
+    -21.0,
+    0.0
+   ],
+   [
+    -19.0,
+    10.5
+   ],
+   [
+    0.0,
+    7.5
+   ],
+   [
+    3.0,
+    28.5
+   ],
+   [
+    25.5,
+    25.5
+   ],
+   [
+    21.0,
+    -6.5
+   ],
+   [
+    19.5,
+    -6.0
+   ],
+   [
+    16.0,
+    -24.0
+   ],
+   [
+    8.5,
+    -30.5
+   ]
+  ],
+  "areaM2": 1955
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Palace at Washington Square",
+  "addr:housenumber": "601",
+  "addr:street": "Columbus Avenue",
+  "building": "yes",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

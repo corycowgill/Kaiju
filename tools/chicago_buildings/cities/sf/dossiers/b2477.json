@@ -1,0 +1,213 @@
+{
+ "building": "b2477",
+ "name": "Children's Creativity Museum",
+ "osmRef": "way/288716388",
+ "layout": {
+  "xz": [
+   49.0,
+   219.8
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    2.5,
+    -23.0
+   ],
+   [
+    1.0,
+    -20.0
+   ],
+   [
+    0.0,
+    -20.0
+   ],
+   [
+    -2.0,
+    -26.0
+   ],
+   [
+    -7.5,
+    -30.0
+   ],
+   [
+    -11.0,
+    -30.5
+   ],
+   [
+    -15.5,
+    -29.5
+   ],
+   [
+    -20.0,
+    -26.0
+   ],
+   [
+    -22.0,
+    -19.5
+   ],
+   [
+    -20.0,
+    -13.0
+   ],
+   [
+    -16.5,
+    -10.0
+   ],
+   [
+    -17.0,
+    -9.5
+   ],
+   [
+    -20.5,
+    -12.5
+   ],
+   [
+    -22.0,
+    -11.0
+   ],
+   [
+    -23.0,
+    -11.5
+   ],
+   [
+    -27.5,
+    -7.0
+   ],
+   [
+    -22.0,
+    -1.5
+   ],
+   [
+    -23.5,
+    0.0
+   ],
+   [
+    -21.5,
+    4.5
+   ],
+   [
+    -18.5,
+    7.0
+   ],
+   [
+    -14.5,
+    8.5
+   ],
+   [
+    -15.5,
+    10.0
+   ],
+   [
+    -11.5,
+    16.0
+   ],
+   [
+    -6.5,
+    19.0
+   ],
+   [
+    -5.0,
+    18.0
+   ],
+   [
+    -4.0,
+    22.0
+   ],
+   [
+    -2.0,
+    24.0
+   ],
+   [
+    2.5,
+    25.5
+   ],
+   [
+    1.0,
+    27.0
+   ],
+   [
+    5.5,
+    33.0
+   ],
+   [
+    10.0,
+    36.0
+   ],
+   [
+    34.0,
+    12.5
+   ],
+   [
+    32.0,
+    5.0
+   ],
+   [
+    28.0,
+    1.5
+   ],
+   [
+    22.0,
+    -1.0
+   ],
+   [
+    15.0,
+    -0.5
+   ],
+   [
+    12.0,
+    -1.0
+   ],
+   [
+    6.0,
+    -5.0
+   ],
+   [
+    4.5,
+    -7.5
+   ],
+   [
+    3.5,
+    -12.5
+   ],
+   [
+    5.0,
+    -21.0
+   ]
+  ],
+  "areaM2": 1946
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Children's Creativity Museum",
+  "building": "yes",
+  "height": "10",
+  "wikidata": "Q8069802",
+  "website": "https://creativity.org/",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q8069802",
+  "label": "Children's Creativity Museum",
+  "description": "museum in San Francisco, CA",
+  "images": [
+   "Zeum in SF.jpg"
+  ],
+  "commonsCategory": "Children's Creativity Museum",
+  "enwiki": "Children's Creativity Museum"
+ },
+ "wikipedia": {
+  "title": "Children's Creativity Museum",
+  "infoboxImage": "Zeum in SF.jpg",
+  "infobox": {
+   "architect": "| historian ="
+  },
+  "lead": "The Children's Creativity Museum is an interactive museum for children aged 2–12 years, located in Yerba Buena Gardens, in San Francisco, California. It offers workshops and exhibits that allow children to produce their own media through various interactive, creative processes: stop motion animation, programming robots, music video production, design challenges, art projects, and more. It has around 100,000 museum visitors annually (as of 2016/17). The Children's Creativity Museum is a nonprofit 501(c)(3) organization, with annual revenues of around $2.1 million (as of 2016/17), including $600,000 of funding from the city of San Francisco."
+ },
+ "heights": {
+  "layout": 10.0,
+  "osm": 10.0
+ }
+}

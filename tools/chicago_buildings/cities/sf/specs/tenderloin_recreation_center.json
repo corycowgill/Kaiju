@@ -1,0 +1,48 @@
+{
+ "id": "tenderloin_recreation_center",
+ "building": "b2330",
+ "name": "Tenderloin Recreation Center",
+ "address": "570 Ellis Street",
+ "replaces": [
+  "b2330"
+ ],
+ "heightM": 10.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.0,
+     17.0
+    ],
+    [
+     7.0,
+     -20.5
+    ],
+    [
+     -13.0,
+     -17.5
+    ],
+    [
+     -7.5,
+     20.0
+    ]
+   ],
+   "min": 0,
+   "top": 10.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/71209420"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

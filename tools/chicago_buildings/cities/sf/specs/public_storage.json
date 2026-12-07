@@ -1,0 +1,104 @@
+{
+ "id": "public_storage",
+ "building": "b3205",
+ "name": "Public Storage",
+ "address": "190 10th Street",
+ "replaces": [
+  "b3205"
+ ],
+ "heightM": 10.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b5b0a4",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -37.5,
+     34.5
+    ],
+    [
+     -18.5,
+     54.0
+    ],
+    [
+     54.5,
+     -18.0
+    ],
+    [
+     19.5,
+     -52.5
+    ],
+    [
+     -15.5,
+     -18.0
+    ],
+    [
+     1.5,
+     -2.0
+    ],
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     -5.0,
+     2.0
+    ],
+    [
+     -10.5,
+     7.5
+    ],
+    [
+     -6.5,
+     11.5
+    ],
+    [
+     -12.0,
+     17.0
+    ],
+    [
+     -16.5,
+     12.5
+    ],
+    [
+     -11.0,
+     7.0
+    ],
+    [
+     -13.5,
+     4.5
+    ],
+    [
+     -8.5,
+     -0.5
+    ],
+    [
+     -22.0,
+     -14.0
+    ],
+    [
+     -54.0,
+     17.5
+    ],
+    [
+     -37.0,
+     34.0
+    ]
+   ],
+   "min": 0,
+   "top": 10.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/18787243"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

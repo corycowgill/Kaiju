@@ -1,0 +1,78 @@
+{
+ "building": "b2255",
+ "name": "Blue Hotel",
+ "osmRef": "way/71208652",
+ "layout": {
+  "xz": [
+   -192.0,
+   160.2
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "osm:height+osm:levels merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -26.5,
+    -2.5
+   ],
+   [
+    -25.0,
+    4.5
+   ],
+   [
+    -26.5,
+    4.5
+   ],
+   [
+    -23.0,
+    25.0
+   ],
+   [
+    30.0,
+    16.5
+   ],
+   [
+    27.0,
+    -2.0
+   ],
+   [
+    12.0,
+    1.5
+   ],
+   [
+    8.0,
+    -23.0
+   ],
+   [
+    -7.0,
+    -20.5
+   ],
+   [
+    -4.0,
+    -2.5
+   ],
+   [
+    -11.5,
+    -1.5
+   ],
+   [
+    -12.0,
+    -5.0
+   ]
+  ],
+  "areaM2": 1534
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "640",
+  "addr:street": "O'Farrell Street",
+  "building": "industrial",
+  "height": "9",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0,
+  "osm": 9.0
+ }
+}

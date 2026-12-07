@@ -1,0 +1,72 @@
+{
+ "building": "b2176",
+ "name": "The Marker Union Square San Francisco",
+ "osmRef": "way/71504453",
+ "layout": {
+  "xz": [
+   -131.0,
+   141.8
+  ],
+  "heightM": 29.0,
+  "levels": 9,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -32.0,
+    -17.0
+   ],
+   [
+    -28.5,
+    6.5
+   ],
+   [
+    -10.5,
+    4.0
+   ],
+   [
+    -7.5,
+    23.0
+   ],
+   [
+    12.0,
+    20.0
+   ],
+   [
+    7.5,
+    -8.5
+   ],
+   [
+    12.0,
+    -9.0
+   ],
+   [
+    16.5,
+    19.5
+   ],
+   [
+    32.0,
+    17.0
+   ],
+   [
+    26.0,
+    -25.5
+   ]
+  ],
+  "areaM2": 2035
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Marker Union Square San Francisco",
+  "addr:housenumber": "501",
+  "addr:street": "Geary Street",
+  "building": "yes",
+  "height": "28",
+  "website": "http://themarkersanfrancisco.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 29.0,
+  "osm": 28.0
+ }
+}

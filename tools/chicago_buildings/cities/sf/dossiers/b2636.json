@@ -1,0 +1,86 @@
+{
+ "building": "b2636",
+ "name": "The Hibernia Bank Building",
+ "osmRef": "way/35536650",
+ "layout": {
+  "xz": [
+   -139.7,
+   258.0
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -16.0,
+    22.5
+   ],
+   [
+    11.5,
+    18.0
+   ],
+   [
+    15.0,
+    18.5
+   ],
+   [
+    18.0,
+    17.5
+   ],
+   [
+    20.5,
+    15.0
+   ],
+   [
+    21.0,
+    10.0
+   ],
+   [
+    14.5,
+    -22.5
+   ],
+   [
+    -22.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 1511
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Hibernia Bank Building",
+  "addr:housenumber": "1;45",
+  "addr:street": "Jones Street",
+  "building": "yes",
+  "height": "14",
+  "building:levels": "4",
+  "roof:shape": "flat",
+  "wikidata": "Q16912787"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q16912787",
+  "label": "Hibernia Bank (San Francisco)",
+  "description": "American bank located in San Francisco, California",
+  "year": "1892",
+  "images": [
+   "Hibernia Bank, San Francisco.jpg"
+  ],
+  "commonsCategory": "Hibernia Bank Building (San Francisco)",
+  "enwiki": "Hibernia Bank Building (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "Hibernia Bank Building (San Francisco)",
+  "infoboxImage": "2017 Hibernia Bank 1 Jones Street.jpg",
+  "infobox": {
+   "architect": "| structural_engineer =",
+   "floor_count": "| floor_area =",
+   "completion_date": "1892; 1906"
+  },
+  "lead": "The Hibernia Bank Building is a Beaux-Arts former bank building at 1 Jones Street, at the corner of McAllister and Market Streets, in San Francisco, California. It was built in 1892 as the headquarters of the Hibernia Savings and Loan Society and designed by Albert Pissis. Slightly damaged in the 1906 earthquake and fire, it re-opened again just five weeks after the calamity. Pissis designed an addition to the building in 1908.\n\nThe bank left the building in 1985, and, after a brief period in which it was used by the San Francisco Police Department, the building was vacant for decades, until it was restored and renovated in 2016. As of 2017, the building, re-branded as \"The Hibernia\", is being subdivided for leasing to tenants who need less than the building's overall of space.\n\nThe Hibernia Bank Building is a designated San Francisco landmark."
+ },
+ "heights": {
+  "layout": 14.0,
+  "osm": 14.0
+ }
+}

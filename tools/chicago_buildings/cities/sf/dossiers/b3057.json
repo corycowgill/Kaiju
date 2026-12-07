@@ -1,0 +1,87 @@
+{
+ "building": "b3057",
+ "name": "Maltby Electric Supply Co., Inc.",
+ "osmRef": "way/243357039",
+ "layout": {
+  "xz": [
+   -50.8,
+   379.4
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -54.5,
+    -20.5
+   ],
+   [
+    19.5,
+    54.0
+   ],
+   [
+    53.5,
+    20.5
+   ],
+   [
+    22.0,
+    -12.0
+   ],
+   [
+    3.5,
+    5.5
+   ],
+   [
+    -6.0,
+    -4.5
+   ],
+   [
+    12.5,
+    -22.0
+   ],
+   [
+    1.0,
+    -33.0
+   ],
+   [
+    -16.5,
+    -15.5
+   ],
+   [
+    -22.0,
+    -21.0
+   ],
+   [
+    -9.0,
+    -33.0
+   ],
+   [
+    -20.0,
+    -44.5
+   ],
+   [
+    -33.0,
+    -32.0
+   ],
+   [
+    -37.5,
+    -37.0
+   ]
+  ],
+  "areaM2": 4240
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Maltby Electric Supply Co., Inc.",
+  "addr:housenumber": "336",
+  "addr:street": "7th Street",
+  "building": "yes",
+  "height": "8",
+  "website": "http://maltbyelectric.com/sfbranch.html"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0,
+  "osm": 8.0
+ }
+}

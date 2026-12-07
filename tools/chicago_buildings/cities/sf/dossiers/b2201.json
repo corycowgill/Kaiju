@@ -1,0 +1,97 @@
+{
+ "building": "b2201",
+ "name": "SFMOMA Garage",
+ "osmRef": "way/80296754",
+ "layout": {
+  "xz": [
+   73.1,
+   147.2
+  ],
+  "heightM": 26.0,
+  "levels": 8,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    29.5,
+    5.5
+   ],
+   [
+    -5.0,
+    -29.5
+   ],
+   [
+    -30.0,
+    -4.5
+   ],
+   [
+    5.0,
+    30.0
+   ]
+  ],
+  "areaM2": 1720
+ },
+ "podiums": [],
+ "osm": {
+  "name": "SFMOMA Garage",
+  "addr:housenumber": "147",
+  "addr:street": "Minna Street",
+  "building": "parking",
+  "height": "26",
+  "building:levels": "9",
+  "roof:shape": "flat",
+  "amenity": "parking"
+ },
+ "parts": [
+  {
+   "osm": "way/1365384416",
+   "poly": [
+    [
+     -35.12,
+     0.64
+    ],
+    [
+     -29.79,
+     -4.73
+    ],
+    [
+     -18.9,
+     6.06
+    ],
+    [
+     5.15,
+     29.88
+    ],
+    [
+     1.76,
+     33.22
+    ],
+    [
+     -0.71,
+     30.69
+    ],
+    [
+     -3.9,
+     27.45
+    ],
+    [
+     -14.16,
+     18.47
+    ],
+    [
+     -23.16,
+     10.57
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 283
+  }
+ ],
+ "partsCoverage": 0.16,
+ "partsTopM": 7.2,
+ "heights": {
+  "layout": 26.0,
+  "osm": 26.0,
+  "parts": 7.2
+ }
+}

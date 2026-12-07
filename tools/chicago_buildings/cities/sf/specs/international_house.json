@@ -1,0 +1,104 @@
+{
+ "id": "international_house",
+ "building": "b1986",
+ "name": "International House",
+ "address": "860 Sutter Street",
+ "replaces": [
+  "b1986"
+ ],
+ "heightM": 23.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.0,
+     23.5
+    ],
+    [
+     30.5,
+     14.5
+    ],
+    [
+     29.0,
+     4.0
+    ],
+    [
+     26.0,
+     4.5
+    ],
+    [
+     23.0,
+     -15.5
+    ],
+    [
+     26.0,
+     -16.0
+    ],
+    [
+     24.5,
+     -23.5
+    ],
+    [
+     10.0,
+     -21.0
+    ],
+    [
+     11.5,
+     -14.0
+    ],
+    [
+     14.0,
+     -14.0
+    ],
+    [
+     17.0,
+     6.0
+    ],
+    [
+     14.5,
+     6.0
+    ],
+    [
+     13.5,
+     0.0
+    ],
+    [
+     4.5,
+     1.0
+    ],
+    [
+     4.5,
+     2.5
+    ],
+    [
+     -13.0,
+     5.5
+    ],
+    [
+     -13.5,
+     2.5
+    ],
+    [
+     -28.0,
+     5.0
+    ]
+   ],
+   "min": 0,
+   "top": 23.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/259941236"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

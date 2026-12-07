@@ -1,0 +1,77 @@
+{
+ "building": "b2009",
+ "name": "Fleur de Lys",
+ "osmRef": "way/247757130",
+ "layout": {
+  "xz": [
+   -149.1,
+   101.1
+  ],
+  "heightM": 19.5,
+  "levels": 6,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -8.0,
+    13.0
+   ],
+   [
+    13.0,
+    10.0
+   ],
+   [
+    13.5,
+    14.0
+   ],
+   [
+    41.5,
+    9.5
+   ],
+   [
+    36.5,
+    -21.0
+   ],
+   [
+    -41.0,
+    -9.0
+   ],
+   [
+    -36.0,
+    19.5
+   ],
+   [
+    -16.0,
+    16.0
+   ],
+   [
+    -19.0,
+    -0.5
+   ],
+   [
+    -15.5,
+    -1.0
+   ],
+   [
+    -12.5,
+    15.0
+   ],
+   [
+    -8.0,
+    14.5
+   ]
+  ],
+  "areaM2": 2210
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "745",
+  "addr:street": "Sutter Street",
+  "building": "residential",
+  "height": "17"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.5,
+  "osm": 17.0
+ }
+}

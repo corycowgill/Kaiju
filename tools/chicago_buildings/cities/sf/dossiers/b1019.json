@@ -1,0 +1,47 @@
+{
+ "building": "b1019",
+ "name": "KPIX TV",
+ "osmRef": "way/32947763",
+ "layout": {
+  "xz": [
+   52.5,
+   -133.9
+  ],
+  "heightM": 23.0,
+  "levels": 7,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -14.0,
+    44.5
+   ],
+   [
+    27.0,
+    38.5
+   ],
+   [
+    13.5,
+    -44.5
+   ],
+   [
+    -27.0,
+    -38.0
+   ]
+  ],
+  "areaM2": 3455
+ },
+ "podiums": [],
+ "osm": {
+  "name": "KPIX TV",
+  "addr:housenumber": "815;825;855;865;875",
+  "addr:street": "Battery Street",
+  "building": "yes",
+  "height": "23",
+  "amenity": "studio"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.0,
+  "osm": 23.0
+ }
+}

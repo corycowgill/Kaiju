@@ -1,0 +1,75 @@
+{
+ "building": "b3017",
+ "name": "Canon Kip Community House",
+ "osmRef": "way/227005952",
+ "layout": {
+  "xz": [
+   -137.8,
+   369.9
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    10.0,
+    -21.0
+   ],
+   [
+    10.5,
+    -23.0
+   ],
+   [
+    9.0,
+    -24.5
+   ],
+   [
+    6.0,
+    -23.5
+   ],
+   [
+    5.0,
+    -20.5
+   ],
+   [
+    -24.5,
+    9.5
+   ],
+   [
+    -13.5,
+    20.0
+   ],
+   [
+    7.0,
+    -1.0
+   ],
+   [
+    8.5,
+    -1.5
+   ],
+   [
+    13.5,
+    3.5
+   ],
+   [
+    24.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 820
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Canon Kip Community House",
+  "addr:housenumber": "705",
+  "addr:street": "Natoma Street",
+  "building": "yes",
+  "height": "15",
+  "amenity": "social_facility"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0,
+  "osm": 15.0
+ }
+}

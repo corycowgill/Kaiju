@@ -1,0 +1,144 @@
+{
+ "building": "b2518",
+ "name": "Golden Gate Theater",
+ "osmRef": "way/260129387",
+ "layout": {
+  "xz": [
+   -119.0,
+   229.1
+  ],
+  "heightM": 22.5,
+  "levels": 7,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -36.5,
+    22.0
+   ],
+   [
+    -35.5,
+    21.5
+   ],
+   [
+    -33.0,
+    37.5
+   ],
+   [
+    -34.0,
+    37.5
+   ],
+   [
+    -32.5,
+    48.5
+   ],
+   [
+    -11.5,
+    45.0
+   ],
+   [
+    -11.5,
+    44.0
+   ],
+   [
+    42.0,
+    35.0
+   ],
+   [
+    45.5,
+    30.5
+   ],
+   [
+    32.5,
+    -48.5
+   ],
+   [
+    5.0,
+    -44.0
+   ],
+   [
+    7.5,
+    -28.5
+   ],
+   [
+    11.5,
+    -29.0
+   ],
+   [
+    13.5,
+    -15.0
+   ],
+   [
+    9.5,
+    -14.0
+   ],
+   [
+    11.5,
+    -2.0
+   ],
+   [
+    21.5,
+    -4.0
+   ],
+   [
+    22.0,
+    -1.0
+   ],
+   [
+    0.5,
+    2.0
+   ],
+   [
+    0.0,
+    -1.0
+   ],
+   [
+    -25.5,
+    4.0
+   ],
+   [
+    -25.0,
+    7.0
+   ],
+   [
+    -38.5,
+    9.0
+   ]
+  ],
+  "areaM2": 4359
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Golden Gate Theater",
+  "addr:housenumber": "1",
+  "addr:street": "Taylor Street",
+  "building": "yes",
+  "height": "24",
+  "wikidata": "Q12058772",
+  "website": "https://www.goldengatetheatresf.com/",
+  "amenity": "theatre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q12058772",
+  "label": "Golden Gate Theatre",
+  "description": "theater and former movie theater in San Francisco, California, United States",
+  "year": "1922",
+  "images": [
+   "San Francisco Golden Gate Theatre 2.jpg"
+  ],
+  "commonsCategory": "Golden Gate Theatre (San Francisco)",
+  "enwiki": "Golden Gate Theatre"
+ },
+ "wikipedia": {
+  "title": "Golden Gate Theatre",
+  "infoboxImage": "2017 Golden Gate Theatre.jpg",
+  "infobox": {
+   "architect": "| owner = ATG Entertainment"
+  },
+  "lead": "The Golden Gate Theatre is a performance venue located at 1 Taylor Street at the corner of Golden Gate Avenue in San Francisco, California, United States. It opened in 1922 as a vaudeville house and later was a major movie theater. In the 1960s it boasted a Cinerama screen, but by the early 1970s it had declined and was showing blaxploitation films. It was restored and reopened as a performing arts venue in 1979.\n\nThe theatre is part of the Market Street Theatre and Loft District which is listed on the National Register of Historic Places."
+ },
+ "heights": {
+  "layout": 22.5,
+  "osm": 24.0
+ }
+}

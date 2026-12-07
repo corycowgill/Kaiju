@@ -1,0 +1,65 @@
+{
+ "building": "b2298",
+ "name": "Riviera Hotel",
+ "osmRef": "way/937969879",
+ "layout": {
+  "xz": [
+   -142.9,
+   173.6
+  ],
+  "heightM": 19.0,
+  "levels": 6,
+  "heightSource": "datasf:hgt_median_m merged x2 (area-weighted)",
+  "footprint": [
+   [
+    11.0,
+    -8.5
+   ],
+   [
+    8.5,
+    -23.0
+   ],
+   [
+    -15.0,
+    -19.0
+   ],
+   [
+    -8.5,
+    22.5
+   ],
+   [
+    3.5,
+    20.5
+   ],
+   [
+    1.5,
+    10.5
+   ],
+   [
+    -0.5,
+    11.0
+   ],
+   [
+    -2.0,
+    -0.5
+   ],
+   [
+    0.0,
+    -1.0
+   ],
+   [
+    -1.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 654
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.0
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "id": "element_apartments",
+ "building": "b2234",
+ "name": "Element Apartments",
+ "address": "",
+ "replaces": [
+  "b2234"
+ ],
+ "heightM": 22.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.0,
+     -16.0
+    ],
+    [
+     10.5,
+     -31.5
+    ],
+    [
+     3.0,
+     -30.5
+    ],
+    [
+     3.5,
+     -28.5
+    ],
+    [
+     -20.0,
+     -25.0
+    ],
+    [
+     -10.5,
+     31.5
+    ],
+    [
+     8.5,
+     28.0
+    ],
+    [
+     4.5,
+     3.5
+    ],
+    [
+     1.0,
+     4.0
+    ],
+    [
+     -2.0,
+     -13.5
+    ]
+   ],
+   "min": 0,
+   "top": 22.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/56723939"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

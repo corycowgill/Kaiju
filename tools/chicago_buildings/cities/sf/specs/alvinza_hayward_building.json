@@ -1,0 +1,138 @@
+{
+ "id": "alvinza_hayward_building",
+ "building": "b1576",
+ "name": "Alvinza Hayward Building",
+ "address": "400;404;408 Montgomery Street",
+ "replaces": [
+  "b1576"
+ ],
+ "heightM": 19.5,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a6850",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.17,
+     -9.78
+    ],
+    [
+     -13.02,
+     4.14
+    ],
+    [
+     -5.18,
+     2.94
+    ],
+    [
+     -4.89,
+     4.84
+    ],
+    [
+     -12.72,
+     6.03
+    ],
+    [
+     -10.64,
+     19.55
+    ],
+    [
+     16.03,
+     15.46
+    ],
+    [
+     14.3,
+     4.35
+    ],
+    [
+     8.57,
+     5.22
+    ],
+    [
+     7.63,
+     -0.91
+    ],
+    [
+     13.35,
+     -1.79
+    ],
+    [
+     11.96,
+     -10.7
+    ],
+    [
+     -5.2,
+     -8.09
+    ],
+    [
+     -5.69,
+     -11.24
+    ]
+   ],
+   "min": 0.0,
+   "top": 32.4
+  },
+  {
+   "poly": [
+    [
+     -10.64,
+     19.55
+    ],
+    [
+     -12.72,
+     6.03
+    ],
+    [
+     -13.02,
+     4.14
+    ],
+    [
+     -15.17,
+     -9.78
+    ],
+    [
+     -16.11,
+     -15.8
+    ],
+    [
+     4.53,
+     -18.96
+    ],
+    [
+     10.53,
+     -19.88
+    ],
+    [
+     11.96,
+     -10.7
+    ],
+    [
+     13.35,
+     -1.79
+    ],
+    [
+     14.3,
+     4.35
+    ],
+    [
+     16.03,
+     15.46
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/690663633"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

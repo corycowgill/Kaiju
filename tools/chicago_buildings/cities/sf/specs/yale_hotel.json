@@ -1,0 +1,48 @@
+{
+ "id": "yale_hotel",
+ "building": "b2399",
+ "name": "Yale Hotel",
+ "address": "645 Larkin Street",
+ "replaces": [
+  "b2399"
+ ],
+ "heightM": 7.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     11.0,
+     -20.0
+    ],
+    [
+     -16.5,
+     -16.0
+    ],
+    [
+     -10.0,
+     20.5
+    ],
+    [
+     16.0,
+     16.5
+    ]
+   ],
+   "min": 0,
+   "top": 7.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/360267437"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

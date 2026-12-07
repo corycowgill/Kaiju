@@ -1,0 +1,48 @@
+{
+ "id": "pinterest_b3127",
+ "building": "b3127",
+ "name": "Pinterest",
+ "address": "149 Bluxome Street",
+ "replaces": [
+  "b3127"
+ ],
+ "heightM": 10.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.0,
+     -6.0
+    ],
+    [
+     5.5,
+     21.0
+    ],
+    [
+     20.5,
+     6.0
+    ],
+    [
+     -6.0,
+     -20.5
+    ]
+   ],
+   "min": 0,
+   "top": 10.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/218185052"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

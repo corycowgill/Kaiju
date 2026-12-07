@@ -1,0 +1,53 @@
+{
+ "building": "b2357",
+ "name": "301",
+ "osmRef": "way/113103846",
+ "layout": {
+  "xz": [
+   231.7,
+   190.2
+  ],
+  "heightM": 20.5,
+  "levels": 6,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -9.5,
+    9.0
+   ],
+   [
+    -12.0,
+    11.5
+   ],
+   [
+    5.5,
+    27.5
+   ],
+   [
+    27.5,
+    4.0
+   ],
+   [
+    -5.5,
+    -27.5
+   ],
+   [
+    -25.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 1410
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "540",
+  "addr:street": "Delancey Street",
+  "building": "yes",
+  "height": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5,
+  "osm": 12.0
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "building": "b2063",
+ "name": "Food and Liquor World",
+ "osmRef": "way/259942665",
+ "layout": {
+  "xz": [
+   -166.0,
+   113.6
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "osm:height+osm:levels merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -12.0,
+    -19.5
+   ],
+   [
+    -37.0,
+    -15.5
+   ],
+   [
+    -30.5,
+    25.5
+   ],
+   [
+    36.5,
+    15.0
+   ],
+   [
+    34.0,
+    -2.5
+   ],
+   [
+    4.0,
+    2.0
+   ],
+   [
+    4.0,
+    -0.5
+   ],
+   [
+    -8.5,
+    1.5
+   ]
+  ],
+  "areaM2": 1844
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "750",
+  "addr:street": "Post Street",
+  "building": "yes",
+  "height": "9",
+  "building:levels": "1"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0,
+  "osm": 9.0
+ }
+}

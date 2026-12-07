@@ -1,0 +1,69 @@
+{
+ "building": "b3175",
+ "name": "Mr. S Leather",
+ "osmRef": "way/255967301",
+ "layout": {
+  "xz": [
+   -72.4,
+   414.6
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    4.0,
+    -22.0
+   ],
+   [
+    -27.5,
+    10.0
+   ],
+   [
+    -2.0,
+    35.5
+   ],
+   [
+    11.5,
+    21.5
+   ],
+   [
+    3.0,
+    13.0
+   ],
+   [
+    29.0,
+    -13.0
+   ],
+   [
+    12.0,
+    -29.5
+   ],
+   [
+    6.5,
+    -24.5
+   ],
+   [
+    -4.0,
+    -35.0
+   ],
+   [
+    -6.5,
+    -32.5
+   ]
+  ],
+  "areaM2": 1628
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mr. S Leather",
+  "addr:housenumber": "385",
+  "addr:street": "8th Street",
+  "building": "retail",
+  "website": "https://mr-s-leather.com"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.5
+ }
+}

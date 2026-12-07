@@ -1,0 +1,78 @@
+{
+ "id": "bimbos_365_club",
+ "building": "b545",
+ "name": "Bimbo's 365 Club",
+ "address": "1025 Columbus Avenue",
+ "replaces": [
+  "b545"
+ ],
+ "heightM": 6.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     34.0,
+     13.5
+    ],
+    [
+     -0.5,
+     -18.5
+    ],
+    [
+     -28.0,
+     -14.0
+    ],
+    [
+     -27.0,
+     -7.5
+    ],
+    [
+     -32.5,
+     -7.0
+    ],
+    [
+     -30.0,
+     8.0
+    ],
+    [
+     -28.5,
+     8.0
+    ],
+    [
+     -27.5,
+     12.5
+    ],
+    [
+     -21.5,
+     14.5
+    ],
+    [
+     -17.0,
+     14.0
+    ],
+    [
+     -15.5,
+     21.5
+    ]
+   ],
+   "min": 0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262435071",
+  "Wikidata Q4913716",
+  "Wikipedia: Bimbo's 365 Club"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

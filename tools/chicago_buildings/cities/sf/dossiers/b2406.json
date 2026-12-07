@@ -1,0 +1,51 @@
+{
+ "building": "b2406",
+ "name": "SIE",
+ "osmRef": "way/93817356",
+ "layout": {
+  "xz": [
+   162.7,
+   201.6
+  ],
+  "heightM": 20.0,
+  "levels": 6,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    28.0,
+    -7.0
+   ],
+   [
+    11.5,
+    -24.0
+   ],
+   [
+    3.5,
+    -24.0
+   ],
+   [
+    -27.5,
+    6.5
+   ],
+   [
+    -7.0,
+    27.5
+   ]
+  ],
+  "areaM2": 1426
+ },
+ "podiums": [],
+ "osm": {
+  "name": "SIE",
+  "addr:housenumber": "400",
+  "addr:street": "2nd Street",
+  "building": "office",
+  "height": "20",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.0,
+  "osm": 20.0
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "id": "jones_street_tank",
+ "building": "b1631",
+ "name": "Jones Street tank",
+ "address": "1348 Sacramento Street",
+ "replaces": [
+  "b1631"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8ccc8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     9.5
+    ],
+    [
+     -17.5,
+     9.5
+    ],
+    [
+     -14.0,
+     31.5
+    ],
+    [
+     11.0,
+     27.0
+    ],
+    [
+     13.5,
+     27.5
+    ],
+    [
+     15.5,
+     26.0
+    ],
+    [
+     13.0,
+     12.0
+    ],
+    [
+     11.5,
+     12.5
+    ],
+    [
+     11.0,
+     10.0
+    ],
+    [
+     21.0,
+     8.5
+    ],
+    [
+     16.0,
+     -23.0
+    ],
+    [
+     15.0,
+     -23.0
+    ],
+    [
+     13.5,
+     -31.5
+    ],
+    [
+     0.0,
+     -29.5
+    ],
+    [
+     1.0,
+     -21.0
+    ],
+    [
+     -1.0,
+     -20.5
+    ],
+    [
+     0.5,
+     -12.5
+    ],
+    [
+     -4.0,
+     -17.5
+    ],
+    [
+     -9.0,
+     -19.5
+    ],
+    [
+     -14.5,
+     -18.5
+    ],
+    [
+     -18.5,
+     -15.0
+    ],
+    [
+     -20.5,
+     -10.0
+    ],
+    [
+     -20.0,
+     -4.5
+    ],
+    [
+     -16.0,
+     0.0
+    ],
+    [
+     -11.0,
+     2.0
+    ],
+    [
+     -19.5,
+     3.0
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/259781637"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

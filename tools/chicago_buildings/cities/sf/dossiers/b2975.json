@@ -1,0 +1,56 @@
+{
+ "building": "b2975",
+ "name": "330 Townsend",
+ "osmRef": "way/176381865",
+ "layout": {
+  "xz": [
+   148.8,
+   357.4
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    20.0,
+    -17.5
+   ],
+   [
+    -7.0,
+    -45.0
+   ],
+   [
+    -45.0,
+    -6.5
+   ],
+   [
+    7.0,
+    44.5
+   ],
+   [
+    34.0,
+    17.5
+   ],
+   [
+    10.0,
+    -8.0
+   ]
+  ],
+  "areaM2": 3406
+ },
+ "podiums": [],
+ "osm": {
+  "name": "330 Townsend",
+  "addr:housenumber": "330",
+  "addr:street": "Townsend Street",
+  "building": "office",
+  "height": "7",
+  "building:levels": "4",
+  "website": "http://330townsend.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.0,
+  "osm": 7.0
+ }
+}

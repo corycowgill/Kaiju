@@ -1,0 +1,58 @@
+{
+ "building": "b3222",
+ "name": "Hall of Justice Service Station",
+ "osmRef": "way/256877086",
+ "layout": {
+  "xz": [
+   -25.7,
+   429.5
+  ],
+  "heightM": 4.0,
+  "levels": 1,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -10.0,
+    6.5
+   ],
+   [
+    -5.5,
+    2.0
+   ],
+   [
+    4.0,
+    11.5
+   ],
+   [
+    16.5,
+    -0.5
+   ],
+   [
+    0.5,
+    -16.5
+   ],
+   [
+    -12.0,
+    -4.5
+   ],
+   [
+    -15.0,
+    1.5
+   ]
+  ],
+  "areaM2": 444
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hall of Justice Service Station",
+  "addr:housenumber": "950",
+  "addr:street": "Bryant Street",
+  "building": "yes",
+  "height": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 4.0,
+  "osm": 4.0
+ }
+}

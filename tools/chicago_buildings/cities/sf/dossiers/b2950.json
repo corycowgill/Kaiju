@@ -1,0 +1,45 @@
+{
+ "building": "b2950",
+ "name": "San Francisco Fire Station 8",
+ "osmRef": "way/161502029",
+ "layout": {
+  "xz": [
+   136.8,
+   349.3
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -3.5,
+    -14.5
+   ],
+   [
+    -14.0,
+    -4.5
+   ],
+   [
+    4.0,
+    14.5
+   ],
+   [
+    14.5,
+    5.0
+   ]
+  ],
+  "areaM2": 378
+ },
+ "podiums": [],
+ "osm": {
+  "name": "San Francisco Fire Station 8",
+  "addr:housenumber": "36",
+  "addr:street": "Bluxome Street",
+  "building": "yes",
+  "amenity": "fire_station"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.5
+ }
+}

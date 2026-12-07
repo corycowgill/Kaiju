@@ -1,0 +1,132 @@
+{
+ "id": "160_brannan",
+ "building": "b2339",
+ "name": "160 Brannan",
+ "address": "160 Brannan Street",
+ "replaces": [
+  "b2339"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -37.0,
+     21.5
+    ],
+    [
+     -29.0,
+     14.0
+    ],
+    [
+     -31.0,
+     12.0
+    ],
+    [
+     -29.0,
+     9.5
+    ],
+    [
+     -1.0,
+     9.5
+    ],
+    [
+     -1.0,
+     18.5
+    ],
+    [
+     -20.0,
+     37.5
+    ],
+    [
+     -7.0,
+     51.0
+    ],
+    [
+     50.5,
+     -8.5
+    ],
+    [
+     47.0,
+     -12.0
+    ],
+    [
+     45.5,
+     -10.5
+    ],
+    [
+     44.0,
+     -12.0
+    ],
+    [
+     42.5,
+     -10.5
+    ],
+    [
+     41.0,
+     -12.5
+    ],
+    [
+     39.0,
+     -10.5
+    ],
+    [
+     37.5,
+     -12.0
+    ],
+    [
+     36.5,
+     -10.5
+    ],
+    [
+     33.0,
+     -13.5
+    ],
+    [
+     30.0,
+     -10.5
+    ],
+    [
+     29.5,
+     -11.5
+    ],
+    [
+     22.0,
+     -4.0
+    ],
+    [
+     12.5,
+     -4.0
+    ],
+    [
+     7.5,
+     -10.0
+    ],
+    [
+     -33.5,
+     -10.0
+    ],
+    [
+     -50.0,
+     7.5
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/37058255"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

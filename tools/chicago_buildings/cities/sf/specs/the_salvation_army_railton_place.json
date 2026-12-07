@@ -1,0 +1,80 @@
+{
+ "id": "the_salvation_army_railton_place",
+ "building": "b2464",
+ "name": "The Salvation Army Railton Place",
+ "address": "230;240;242 Turk Street",
+ "replaces": [
+  "b2464"
+ ],
+ "heightM": 28.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.5,
+     -9.0
+    ],
+    [
+     7.0,
+     -12.5
+    ],
+    [
+     4.5,
+     -12.0
+    ],
+    [
+     1.5,
+     -32.5
+    ],
+    [
+     -12.0,
+     -30.0
+    ],
+    [
+     -8.5,
+     -10.0
+    ],
+    [
+     -22.5,
+     -7.5
+    ],
+    [
+     -15.5,
+     34.0
+    ],
+    [
+     25.0,
+     27.5
+    ],
+    [
+     22.0,
+     9.0
+    ],
+    [
+     -8.0,
+     14.0
+    ],
+    [
+     -11.0,
+     -6.0
+    ]
+   ],
+   "min": 0,
+   "top": 28.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256047252"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

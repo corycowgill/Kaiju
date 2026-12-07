@@ -1,0 +1,52 @@
+{
+ "id": "city_lights_booksellers",
+ "building": "b1154",
+ "name": "City Lights Booksellers",
+ "address": "",
+ "replaces": [
+  "b1154"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -2.0,
+     -12.0
+    ],
+    [
+     -20.5,
+     -9.5
+    ],
+    [
+     -16.5,
+     15.0
+    ],
+    [
+     20.0,
+     9.0
+    ],
+    [
+     20.5,
+     7.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32858737"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

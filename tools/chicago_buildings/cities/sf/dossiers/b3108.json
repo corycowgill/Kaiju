@@ -1,0 +1,51 @@
+{
+ "building": "b3108",
+ "name": "El Dorado",
+ "osmRef": "way/227005934",
+ "layout": {
+  "xz": [
+   -164.8,
+   396.0
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -42.0,
+    -17.5
+   ],
+   [
+    -14.5,
+    10.0
+   ],
+   [
+    -12.0,
+    7.0
+   ],
+   [
+    19.5,
+    39.0
+   ],
+   [
+    41.0,
+    17.5
+   ],
+   [
+    -17.5,
+    -41.5
+   ]
+  ],
+  "areaM2": 2675
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.5,
+  "osm": 12.0
+ }
+}

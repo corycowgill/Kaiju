@@ -1,0 +1,46 @@
+{
+ "building": "b722",
+ "name": "Filbert Landing",
+ "osmRef": "way/37126456",
+ "layout": {
+  "xz": [
+   22.5,
+   -198.6
+  ],
+  "heightM": 24.0,
+  "levels": 7,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -15.0,
+    -10.0
+   ],
+   [
+    -11.5,
+    14.0
+   ],
+   [
+    15.5,
+    10.0
+   ],
+   [
+    12.0,
+    -14.0
+   ]
+  ],
+  "areaM2": 662
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Filbert Landing",
+  "addr:housenumber": "201",
+  "addr:street": "Filbert Street",
+  "building": "apartments",
+  "height": "24"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.0,
+  "osm": 24.0
+ }
+}

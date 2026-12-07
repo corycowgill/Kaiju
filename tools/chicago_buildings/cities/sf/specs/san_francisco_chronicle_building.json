@@ -1,0 +1,72 @@
+{
+ "id": "san_francisco_chronicle_building",
+ "building": "b2573",
+ "name": "San Francisco Chronicle Building",
+ "address": "901;905;925 Mission Street",
+ "replaces": [
+  "b2573"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d0b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     37.5,
+     -15.5
+    ],
+    [
+     29.0,
+     -23.5
+    ],
+    [
+     31.0,
+     -25.5
+    ],
+    [
+     -3.0,
+     -58.5
+    ],
+    [
+     -59.5,
+     -3.0
+    ],
+    [
+     -25.5,
+     31.5
+    ],
+    [
+     -12.0,
+     18.0
+    ],
+    [
+     15.5,
+     45.5
+    ],
+    [
+     59.5,
+     3.0
+    ],
+    [
+     39.5,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/693633427"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

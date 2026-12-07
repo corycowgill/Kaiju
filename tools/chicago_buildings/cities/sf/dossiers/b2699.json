@@ -1,0 +1,85 @@
+{
+ "building": "b2699",
+ "name": "San Francisco Fire Department Headquarters",
+ "osmRef": "way/112897757",
+ "layout": {
+  "xz": [
+   232.8,
+   272.0
+  ],
+  "heightM": 15.5,
+  "levels": 5,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -8.0,
+    26.5
+   ],
+   [
+    12.0,
+    6.5
+   ],
+   [
+    15.5,
+    10.0
+   ],
+   [
+    -5.0,
+    30.0
+   ],
+   [
+    13.5,
+    48.5
+   ],
+   [
+    48.5,
+    13.5
+   ],
+   [
+    30.0,
+    -4.5
+   ],
+   [
+    24.5,
+    1.0
+   ],
+   [
+    21.0,
+    -2.5
+   ],
+   [
+    27.0,
+    -8.0
+   ],
+   [
+    -13.5,
+    -49.0
+   ],
+   [
+    -31.0,
+    -31.5
+   ],
+   [
+    -29.5,
+    -29.5
+   ],
+   [
+    -46.5,
+    -12.5
+   ]
+  ],
+  "areaM2": 4097
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "680",
+  "addr:street": "2nd Street",
+  "building": "yes",
+  "height": "16"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.5,
+  "osm": 16.0
+ }
+}

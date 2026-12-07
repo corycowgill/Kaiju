@@ -1,0 +1,45 @@
+{
+ "building": "b3180",
+ "name": "The Sutherland",
+ "osmRef": "way/942675766",
+ "layout": {
+  "xz": [
+   -200.6,
+   415.6
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -7.5,
+    20.0
+   ],
+   [
+    20.5,
+    -7.5
+   ],
+   [
+    7.5,
+    -20.5
+   ],
+   [
+    -20.5,
+    7.5
+   ]
+  ],
+  "areaM2": 718
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Sutherland",
+  "addr:housenumber": "915",
+  "addr:street": "Minna Street",
+  "building": "yes",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0
+ }
+}

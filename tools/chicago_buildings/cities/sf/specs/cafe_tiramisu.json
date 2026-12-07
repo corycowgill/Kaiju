@@ -1,0 +1,83 @@
+{
+ "id": "cafe_tiramisu",
+ "building": "b1747",
+ "name": "Cafe Tiramisu",
+ "address": "364 Bush Street",
+ "replaces": [
+  "b1747"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     -1.5
+    ],
+    [
+     -7.0,
+     -1.5
+    ],
+    [
+     -5.5,
+     8.0
+    ],
+    [
+     -8.0,
+     8.5
+    ],
+    [
+     -2.5,
+     42.5
+    ],
+    [
+     16.0,
+     39.5
+    ],
+    [
+     5.0,
+     -24.5
+    ],
+    [
+     -7.0,
+     -22.5
+    ],
+    [
+     -10.0,
+     -40.0
+    ],
+    [
+     -14.5,
+     -39.5
+    ],
+    [
+     -15.5,
+     -38.0
+    ],
+    [
+     -11.0,
+     -10.0
+    ],
+    [
+     -9.0,
+     -10.0
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148741778"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

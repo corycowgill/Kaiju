@@ -1,0 +1,85 @@
+{
+ "building": "b1267",
+ "name": "Golden Plaza",
+ "osmRef": "way/256731477",
+ "layout": {
+  "xz": [
+   -76.6,
+   -77.1
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    29.5,
+    -7.5
+   ],
+   [
+    29.0,
+    -13.5
+   ],
+   [
+    27.0,
+    -13.0
+   ],
+   [
+    26.5,
+    -17.0
+   ],
+   [
+    -31.5,
+    -8.0
+   ],
+   [
+    -28.0,
+    17.0
+   ],
+   [
+    -12.0,
+    14.5
+   ],
+   [
+    -12.5,
+    11.0
+   ],
+   [
+    0.0,
+    9.0
+   ],
+   [
+    -1.0,
+    5.5
+   ],
+   [
+    6.0,
+    4.5
+   ],
+   [
+    6.5,
+    8.5
+   ],
+   [
+    30.0,
+    5.0
+   ],
+   [
+    28.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 1332
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "835",
+  "addr:street": "Pacific Avenue",
+  "building": "yes",
+  "height": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.0,
+  "osm": 7.0
+ }
+}

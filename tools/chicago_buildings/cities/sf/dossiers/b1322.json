@@ -1,0 +1,46 @@
+{
+ "building": "b1322",
+ "name": "Medical Dental Building",
+ "osmRef": "way/256764324",
+ "layout": {
+  "xz": [
+   -92.7,
+   -64.4
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "osm:height+osm:levels merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -12.0,
+    -20.0
+   ],
+   [
+    -5.0,
+    22.5
+   ],
+   [
+    12.0,
+    19.5
+   ],
+   [
+    5.0,
+    -22.5
+   ]
+  ],
+  "areaM2": 738
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Medical Dental Building",
+  "addr:housenumber": "890",
+  "addr:street": "Jackson Street",
+  "building": "yes",
+  "height": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0,
+  "osm": 12.0
+ }
+}

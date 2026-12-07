@@ -1,0 +1,45 @@
+{
+ "building": "b2334",
+ "name": "Caltrans Sterling Sub Station",
+ "osmRef": "way/103383868",
+ "layout": {
+  "xz": [
+   189.4,
+   183.2
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -14.0,
+    3.5
+   ],
+   [
+    12.0,
+    8.0
+   ],
+   [
+    14.0,
+    -4.0
+   ],
+   [
+    -12.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 321
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Caltrans Sterling Sub Station",
+  "addr:street": "SF 80 PM 4.5",
+  "building": "yes",
+  "height": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.0,
+  "osm": 7.0
+ }
+}

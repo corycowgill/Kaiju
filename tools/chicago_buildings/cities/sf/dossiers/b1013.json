@@ -1,0 +1,121 @@
+{
+ "building": "b1013",
+ "name": "National Shrine of Saint Francis of Assisi",
+ "osmRef": "way/32610420",
+ "layout": {
+  "xz": [
+   -57.0,
+   -135.7
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -1.0,
+    -20.5
+   ],
+   [
+    0.5,
+    -9.0
+   ],
+   [
+    -13.0,
+    -7.0
+   ],
+   [
+    -7.0,
+    33.5
+   ],
+   [
+    -1.0,
+    32.5
+   ],
+   [
+    -1.5,
+    30.5
+   ],
+   [
+    1.0,
+    30.0
+   ],
+   [
+    7.5,
+    29.0
+   ],
+   [
+    8.0,
+    31.0
+   ],
+   [
+    12.5,
+    30.0
+   ],
+   [
+    8.0,
+    0.5
+   ],
+   [
+    10.0,
+    0.5
+   ],
+   [
+    8.5,
+    -10.5
+   ],
+   [
+    10.5,
+    -10.5
+   ],
+   [
+    7.0,
+    -33.0
+   ],
+   [
+    -2.0,
+    -31.5
+   ],
+   [
+    0.0,
+    -20.5
+   ]
+  ],
+  "areaM2": 1021
+ },
+ "podiums": [],
+ "osm": {
+  "name": "National Shrine of Saint Francis of Assisi",
+  "old_name": "Saint Francis of Assisi Church",
+  "addr:housenumber": "624",
+  "addr:street": "Vallejo Street",
+  "building": "church",
+  "height": "19",
+  "wikidata": "Q99510742",
+  "website": "https://shrinesf.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q99510742",
+  "label": "National Shrine of St. Francis of Assisi",
+  "description": "Roman Catholic church in San Francisco, California, United States",
+  "year": "1860",
+  "style": [
+   "Gothic architecture"
+  ],
+  "images": [
+   "2017 National Shrine of St. Francis of Assissi 610 Vallejo Street.jpg"
+  ],
+  "commonsCategory": "National Shrine of St. Francis of Assisi (San Francisco)",
+  "enwiki": "Saint Francis of Assisi Church (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "Saint Francis of Assisi Church (San Francisco)",
+  "infoboxImage": "National Shrine of Saint Francis of Assisi.jpg",
+  "lead": "Saint Francis of Assisi Church is a historic Norman Gothic Catholic church building in the North Beach neighborhood of San Francisco, California, United States. Its an early church in California, outside of the Spanish missions. It is also known as the St. Francis Parish, and the National Shrine of St. Francis of Assisi.\n\nIt has been listed as a San Francisco Designated Landmark (no. 5) since September 3, 1968. On October 1, 1972, the building was declared to be a landmark by the California Historical Society; and in September 1999, it became known as the National Shrine of St. Francis of Assisi. It is a Pro-cathedral of the Roman Catholic Archdiocese of San Francisco."
+ },
+ "heights": {
+  "layout": 18.0,
+  "osm": 19.0
+ }
+}

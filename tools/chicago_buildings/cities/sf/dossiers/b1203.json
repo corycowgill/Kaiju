@@ -1,0 +1,51 @@
+{
+ "building": "b1203",
+ "name": "Miniwa Center",
+ "osmRef": "way/256767775",
+ "layout": {
+  "xz": [
+   -51.9,
+   -90.8
+  ],
+  "heightM": 26.5,
+  "levels": 8,
+  "heightSource": "datasf:hgt_median_m merged x2 (area-weighted)",
+  "footprint": [
+   [
+    16.0,
+    -2.0
+   ],
+   [
+    12.5,
+    -23.5
+   ],
+   [
+    -23.0,
+    -18.0
+   ],
+   [
+    -16.0,
+    23.5
+   ],
+   [
+    23.0,
+    17.5
+   ],
+   [
+    20.0,
+    -2.5
+   ]
+  ],
+  "areaM2": 1586
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Miniwa Center",
+  "addr:street": "Pacific Avenue",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 26.5
+ }
+}

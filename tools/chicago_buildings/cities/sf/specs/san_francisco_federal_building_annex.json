@@ -1,0 +1,58 @@
+{
+ "id": "san_francisco_federal_building_annex",
+ "building": "b2828",
+ "name": "San Francisco Federal Building Annex",
+ "address": "",
+ "replaces": [
+  "b2828"
+ ],
+ "heightM": 18.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.06,
+     -39.28
+    ],
+    [
+     8.97,
+     -16.0
+    ],
+    [
+     19.66,
+     -5.14
+    ],
+    [
+     39.27,
+     14.78
+    ],
+    [
+     14.12,
+     38.73
+    ],
+    [
+     -38.52,
+     -14.4
+    ]
+   ],
+   "min": 0.0,
+   "top": 18.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/783200256",
+  "Wikidata Q7414007",
+  "Wikipedia: San Francisco Federal Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

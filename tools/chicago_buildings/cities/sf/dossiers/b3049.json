@@ -1,0 +1,44 @@
+{
+ "building": "b3049",
+ "name": "Academy of Art University - School of Architecture",
+ "osmRef": "way/218185113",
+ "layout": {
+  "xz": [
+   102.1,
+   377.1
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -44.5,
+    -7.0
+   ],
+   [
+    6.5,
+    45.0
+   ],
+   [
+    44.0,
+    5.5
+   ],
+   [
+    -6.5,
+    -45.0
+   ]
+  ],
+  "areaM2": 3901
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Academy of Art University - School of Architecture",
+  "addr:housenumber": "601",
+  "addr:street": "Brannan Street",
+  "building": "university"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.0
+ }
+}

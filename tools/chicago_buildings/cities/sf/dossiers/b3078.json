@@ -1,0 +1,47 @@
+{
+ "building": "b3078",
+ "name": "Tempus Ex Machina",
+ "osmRef": "way/121786024",
+ "layout": {
+  "xz": [
+   90.7,
+   385.7
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    1.0,
+    20.5
+   ],
+   [
+    20.5,
+    1.0
+   ],
+   [
+    -1.5,
+    -20.5
+   ],
+   [
+    -20.5,
+    -1.0
+   ]
+  ],
+  "areaM2": 838
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Tempus Ex Machina",
+  "addr:housenumber": "635",
+  "addr:street": "Brannan Street",
+  "building": "yes",
+  "height": "8",
+  "website": "https://tempus-ex.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0,
+  "osm": 8.0
+ }
+}

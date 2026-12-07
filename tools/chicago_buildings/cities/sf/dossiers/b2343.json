@@ -1,0 +1,79 @@
+{
+ "building": "b2343",
+ "name": "Hotel Mentone",
+ "osmRef": "way/256047640",
+ "layout": {
+  "xz": [
+   -141.0,
+   185.8
+  ],
+  "heightM": 22.5,
+  "levels": 7,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -15.0,
+    -19.0
+   ],
+   [
+    -8.0,
+    22.5
+   ],
+   [
+    4.0,
+    20.5
+   ],
+   [
+    3.0,
+    17.0
+   ],
+   [
+    7.0,
+    16.0
+   ],
+   [
+    8.0,
+    20.0
+   ],
+   [
+    14.0,
+    19.0
+   ],
+   [
+    13.0,
+    13.5
+   ],
+   [
+    14.0,
+    13.5
+   ],
+   [
+    12.0,
+    3.5
+   ],
+   [
+    5.5,
+    4.5
+   ],
+   [
+    2.0,
+    -21.5
+   ]
+  ],
+  "areaM2": 781
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Mentone",
+  "addr:housenumber": "387;397",
+  "addr:street": "Ellis Street",
+  "building": "yes",
+  "height": "22",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.5,
+  "osm": 22.0
+ }
+}

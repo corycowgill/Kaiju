@@ -1,0 +1,45 @@
+{
+ "building": "b2100",
+ "name": "Al Tawheed Mosque",
+ "osmRef": "way/148428441",
+ "layout": {
+  "xz": [
+   -282.8,
+   123.4
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    28.0,
+    -22.5
+   ],
+   [
+    -34.0,
+    -12.5
+   ],
+   [
+    -28.5,
+    22.5
+   ],
+   [
+    33.5,
+    12.5
+   ]
+  ],
+  "areaM2": 2225
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Al Tawheed Mosque",
+  "addr:housenumber": "1227",
+  "addr:street": "Sutter Street",
+  "building": "yes",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0
+ }
+}

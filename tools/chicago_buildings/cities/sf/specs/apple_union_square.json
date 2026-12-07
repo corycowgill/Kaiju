@@ -1,0 +1,48 @@
+{
+ "id": "apple_union_square",
+ "building": "b1988",
+ "name": "Apple Union Square",
+ "address": "300 Post Street",
+ "replaces": [
+  "b1988"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.0,
+     15.0
+    ],
+    [
+     18.5,
+     9.5
+    ],
+    [
+     15.0,
+     -15.5
+    ],
+    [
+     -19.0,
+     -10.0
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/332223480"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

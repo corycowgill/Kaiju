@@ -1,0 +1,135 @@
+{
+ "id": "jackson_plaza",
+ "building": "b1505",
+ "name": "Jackson Plaza",
+ "address": "1591 Jackson Street",
+ "replaces": [
+  "b1505"
+ ],
+ "heightM": 16.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.5,
+     25.5
+    ],
+    [
+     -12.0,
+     25.5
+    ],
+    [
+     -11.0,
+     30.0
+    ],
+    [
+     -12.0,
+     30.5
+    ],
+    [
+     -11.0,
+     35.0
+    ],
+    [
+     -10.5,
+     35.0
+    ],
+    [
+     -10.5,
+     40.5
+    ],
+    [
+     16.5,
+     37.0
+    ],
+    [
+     13.0,
+     17.0
+    ],
+    [
+     4.0,
+     18.5
+    ],
+    [
+     3.5,
+     16.0
+    ],
+    [
+     5.0,
+     15.5
+    ],
+    [
+     4.5,
+     10.5
+    ],
+    [
+     11.0,
+     9.5
+    ],
+    [
+     10.5,
+     6.0
+    ],
+    [
+     17.5,
+     4.5
+    ],
+    [
+     16.5,
+     -3.5
+    ],
+    [
+     -4.5,
+     0.0
+    ],
+    [
+     0.0,
+     -4.5
+    ],
+    [
+     -2.5,
+     -21.0
+    ],
+    [
+     13.5,
+     -23.5
+    ],
+    [
+     12.5,
+     -30.0
+    ],
+    [
+     10.0,
+     -32.5
+    ],
+    [
+     12.5,
+     -33.0
+    ],
+    [
+     11.5,
+     -41.0
+    ],
+    [
+     -22.0,
+     -36.5
+    ]
+   ],
+   "min": 0,
+   "top": 16.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/252378680"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

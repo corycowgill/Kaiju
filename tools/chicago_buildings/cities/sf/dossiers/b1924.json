@@ -1,0 +1,81 @@
+{
+ "building": "b1924",
+ "name": "Grubstake",
+ "osmRef": "way/288531127",
+ "layout": {
+  "xz": [
+   -285.9,
+   81.1
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -9.0,
+    -17.0
+   ],
+   [
+    -8.5,
+    -14.5
+   ],
+   [
+    -16.5,
+    -13.0
+   ],
+   [
+    -14.0,
+    4.0
+   ],
+   [
+    -11.0,
+    3.5
+   ],
+   [
+    -10.5,
+    7.0
+   ],
+   [
+    -5.5,
+    6.0
+   ],
+   [
+    -4.0,
+    19.5
+   ],
+   [
+    17.0,
+    16.5
+   ],
+   [
+    11.0,
+    -20.5
+   ],
+   [
+    -5.0,
+    -18.5
+   ],
+   [
+    -5.5,
+    -16.5
+   ],
+   [
+    -7.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 928
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1343;1347;1351",
+  "addr:street": "Polk Street",
+  "building": "yes",
+  "height": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0,
+  "osm": 7.0
+ }
+}

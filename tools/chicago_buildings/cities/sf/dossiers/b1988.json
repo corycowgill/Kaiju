@@ -1,0 +1,48 @@
+{
+ "building": "b1988",
+ "name": "Apple Union Square",
+ "osmRef": "way/332223480",
+ "layout": {
+  "xz": [
+   -46.9,
+   96.1
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -15.0,
+    15.0
+   ],
+   [
+    18.5,
+    9.5
+   ],
+   [
+    15.0,
+    -15.5
+   ],
+   [
+    -19.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 864
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Apple Union Square",
+  "addr:housenumber": "300",
+  "addr:street": "Post Street",
+  "building": "retail",
+  "height": "15",
+  "building:levels": "2",
+  "website": "https://www.apple.com/retail/unionsquare"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0,
+  "osm": 15.0
+ }
+}

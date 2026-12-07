@@ -1,0 +1,53 @@
+{
+ "building": "b2453",
+ "name": "205 Jones Apartments",
+ "osmRef": "way/256047257",
+ "layout": {
+  "xz": [
+   -147.0,
+   215.4
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -2.5,
+    27.5
+   ],
+   [
+    24.5,
+    22.5
+   ],
+   [
+    16.5,
+    -30.0
+   ],
+   [
+    -24.5,
+    -23.5
+   ],
+   [
+    -23.0,
+    -12.5
+   ],
+   [
+    -9.5,
+    -14.5
+   ]
+  ],
+  "areaM2": 1638
+ },
+ "podiums": [],
+ "osm": {
+  "name": "205 Jones Apartments",
+  "building": "yes",
+  "height": "20",
+  "building:levels": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0,
+  "osm": 20.0
+ }
+}

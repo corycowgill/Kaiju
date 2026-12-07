@@ -1,0 +1,43 @@
+{
+ "building": "b2094",
+ "name": "Spring Valley Water Co. Building",
+ "osmRef": "way/937963043",
+ "layout": {
+  "xz": [
+   -102.8,
+   120.5
+  ],
+  "heightM": 17.5,
+  "levels": 5,
+  "heightSource": "osm:height+osm:levels merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -22.5,
+    -14.0
+   ],
+   [
+    -17.5,
+    20.0
+   ],
+   [
+    22.5,
+    14.5
+   ],
+   [
+    17.5,
+    -20.0
+   ]
+  ],
+  "areaM2": 1399
+ },
+ "podiums": [],
+ "osm": {
+  "building": "parking",
+  "building:levels": "3",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.5
+ }
+}

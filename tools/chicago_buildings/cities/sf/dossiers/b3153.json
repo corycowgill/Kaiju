@@ -1,0 +1,46 @@
+{
+ "building": "b3153",
+ "name": "Temper Insulation",
+ "osmRef": "way/243464432",
+ "layout": {
+  "xz": [
+   -100.8,
+   409.5
+  ],
+  "heightM": 5.5,
+  "levels": 2,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -4.0,
+    -15.0
+   ],
+   [
+    -15.0,
+    -4.5
+   ],
+   [
+    4.5,
+    15.0
+   ],
+   [
+    15.5,
+    4.0
+   ]
+  ],
+  "areaM2": 421
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Temper Insulation",
+  "addr:housenumber": "1213",
+  "addr:street": "Folsom Street",
+  "building": "yes",
+  "height": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.5,
+  "osm": 6.0
+ }
+}

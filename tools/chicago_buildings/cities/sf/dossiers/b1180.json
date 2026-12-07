@@ -1,0 +1,102 @@
+{
+ "building": "b1180",
+ "name": "SW Hotel",
+ "osmRef": "relation/3510222",
+ "layout": {
+  "xz": [
+   -48.2,
+   -95.8
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -16.5,
+    3.0
+   ],
+   [
+    -17.0,
+    1.5
+   ],
+   [
+    -2.0,
+    -0.5
+   ],
+   [
+    0.0,
+    12.0
+   ],
+   [
+    1.0,
+    12.0
+   ],
+   [
+    4.5,
+    29.0
+   ],
+   [
+    6.0,
+    29.0
+   ],
+   [
+    8.0,
+    41.5
+   ],
+   [
+    27.0,
+    38.5
+   ],
+   [
+    21.0,
+    -3.0
+   ],
+   [
+    20.5,
+    -3.0
+   ],
+   [
+    14.0,
+    -45.0
+   ],
+   [
+    -22.0,
+    -39.5
+   ],
+   [
+    -20.5,
+    -28.5
+   ],
+   [
+    -18.5,
+    -28.5
+   ],
+   [
+    -15.5,
+    -8.5
+   ],
+   [
+    -23.0,
+    -7.5
+   ],
+   [
+    -21.5,
+    4.0
+   ]
+  ],
+  "areaM2": 2459
+ },
+ "podiums": [],
+ "osm": {
+  "name": "SW Hotel",
+  "alt_name": "Sam Wong Hotel",
+  "addr:housenumber": "615",
+  "addr:street": "Broadway",
+  "building": "hotel",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

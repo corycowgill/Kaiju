@@ -1,0 +1,72 @@
+{
+ "building": "b2433",
+ "name": "Chelsea Court",
+ "osmRef": "relation/3463281",
+ "layout": {
+  "xz": [
+   -296.8,
+   210.5
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -19.0,
+    -16.0
+   ],
+   [
+    -15.5,
+    4.0
+   ],
+   [
+    -12.0,
+    3.5
+   ],
+   [
+    -11.5,
+    5.0
+   ],
+   [
+    -15.0,
+    6.0
+   ],
+   [
+    -12.5,
+    20.0
+   ],
+   [
+    9.5,
+    16.5
+   ],
+   [
+    13.0,
+    16.5
+   ],
+   [
+    13.0,
+    17.5
+   ],
+   [
+    19.0,
+    15.5
+   ],
+   [
+    12.5,
+    -21.0
+   ]
+  ],
+  "areaM2": 1166
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chelsea Court",
+  "addr:housenumber": "851",
+  "addr:street": "Van Ness Avenue",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

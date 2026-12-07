@@ -1,0 +1,45 @@
+{
+ "building": "b2045",
+ "name": "Taylor Hotel San Francisco",
+ "osmRef": "way/71739101",
+ "layout": {
+  "xz": [
+   -134.0,
+   111.1
+  ],
+  "heightM": 23.0,
+  "levels": 7,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    19.0,
+    -12.0
+   ],
+   [
+    -22.5,
+    -6.0
+   ],
+   [
+    -19.5,
+    12.0
+   ],
+   [
+    22.0,
+    6.0
+   ]
+  ],
+  "areaM2": 765
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "620",
+  "addr:street": "Post Street",
+  "building": "yes",
+  "height": "18"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.0,
+  "osm": 18.0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "building": "b3030",
+ "name": "fix Auto Collision",
+ "osmRef": "way/243353705",
+ "layout": {
+  "xz": [
+   45.3,
+   372.2
+  ],
+  "heightM": 5.0,
+  "levels": 1,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    0.5,
+    -15.5
+   ],
+   [
+    -15.5,
+    -0.5
+   ],
+   [
+    0.0,
+    15.5
+   ],
+   [
+    15.5,
+    0.0
+   ]
+  ],
+  "areaM2": 481
+ },
+ "podiums": [],
+ "osm": {
+  "name": "fix Auto Collision",
+  "addr:housenumber": "785",
+  "addr:street": "Bryant Street",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.0
+ }
+}

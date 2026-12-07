@@ -1,0 +1,61 @@
+{
+ "building": "b1552",
+ "name": "Citibank",
+ "osmRef": "way/436484074",
+ "layout": {
+  "xz": [
+   136.5,
+   -8.7
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -12.0,
+    -11.0
+   ],
+   [
+    -14.5,
+    -7.5
+   ],
+   [
+    -11.5,
+    11.5
+   ],
+   [
+    -7.5,
+    14.0
+   ],
+   [
+    12.0,
+    11.0
+   ],
+   [
+    14.5,
+    7.5
+   ],
+   [
+    11.0,
+    -11.5
+   ],
+   [
+    7.5,
+    -14.5
+   ]
+  ],
+  "areaM2": 648
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Citibank",
+  "building": "yes",
+  "height": "15 m",
+  "amenity": "bank"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0,
+  "osm": 15.0
+ }
+}

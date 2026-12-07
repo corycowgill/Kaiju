@@ -1,0 +1,41 @@
+{
+ "building": "b2022",
+ "name": "Calista Organic Hotel",
+ "osmRef": "way/149705537",
+ "layout": {
+  "xz": [
+   -298.1,
+   104.6
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x8 (area-weighted)",
+  "footprint": [
+   [
+    -27.5,
+    -13.5
+   ],
+   [
+    -22.0,
+    20.5
+   ],
+   [
+    27.5,
+    14.0
+   ],
+   [
+    21.5,
+    -21.5
+   ]
+  ],
+  "areaM2": 1753
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

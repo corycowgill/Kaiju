@@ -1,0 +1,47 @@
+{
+ "id": "butterick_garage",
+ "building": "b1977",
+ "name": "Butterick Garage",
+ "address": "840 Sutter Street",
+ "replaces": [
+  "b1977"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "garage",
+  "wall": "#b5b1a7",
+  "glass": "#1f2123",
+  "floorM": 3.2,
+  "bayM": 2.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -19.5
+    ],
+    [
+     -6.5,
+     22.0
+    ],
+    [
+     13.0,
+     19.0
+    ],
+    [
+     6.5,
+     -22.5
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/197346084"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,48 @@
+{
+ "building": "b3206",
+ "name": "Women's Resource Center",
+ "osmRef": "way/256877082",
+ "layout": {
+  "xz": [
+   -20.1,
+   423.8
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -1.0,
+    16.5
+   ],
+   [
+    16.5,
+    -0.5
+   ],
+   [
+    1.0,
+    -16.5
+   ],
+   [
+    -16.5,
+    0.5
+   ]
+  ],
+  "areaM2": 544
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Women's Resource Center",
+  "addr:housenumber": "930",
+  "addr:street": "Bryant Street",
+  "building": "yes",
+  "height": "7",
+  "website": "https://www.sfsheriff.com/division_community.html",
+  "amenity": "social_facility"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.0,
+  "osm": 7.0
+ }
+}

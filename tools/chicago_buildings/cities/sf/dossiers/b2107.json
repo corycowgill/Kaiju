@@ -1,0 +1,70 @@
+{
+ "building": "b2107",
+ "name": "The Elizabeth Apartments",
+ "osmRef": "way/71504435",
+ "layout": {
+  "xz": [
+   -147.2,
+   124.7
+  ],
+  "heightM": 20.5,
+  "levels": 6,
+  "heightSource": "osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -31.0,
+    -5.5
+   ],
+   [
+    -3.0,
+    -10.0
+   ],
+   [
+    -2.5,
+    -6.0
+   ],
+   [
+    -30.5,
+    -1.5
+   ],
+   [
+    -24.5,
+    33.0
+   ],
+   [
+    16.5,
+    26.5
+   ],
+   [
+    14.0,
+    11.5
+   ],
+   [
+    31.5,
+    8.5
+   ],
+   [
+    24.5,
+    -33.0
+   ],
+   [
+    -34.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 3021
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "675",
+  "addr:street": "Post Street",
+  "building": "yes",
+  "height": "12",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5,
+  "osm": 12.0
+ }
+}

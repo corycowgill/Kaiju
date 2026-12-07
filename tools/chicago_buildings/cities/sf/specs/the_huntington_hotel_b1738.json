@@ -1,0 +1,68 @@
+{
+ "id": "the_huntington_hotel_b1738",
+ "building": "b1738",
+ "name": "The Huntington Hotel",
+ "address": "1055 California Street",
+ "replaces": [
+  "b1738"
+ ],
+ "heightM": 30.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d0b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -37.1,
+     28.33
+    ],
+    [
+     -20.63,
+     25.71
+    ],
+    [
+     -20.99,
+     23.62
+    ],
+    [
+     -24.23,
+     4.87
+    ],
+    [
+     -22.35,
+     0.17
+    ],
+    [
+     1.51,
+     -2.46
+    ],
+    [
+     0.06,
+     -11.56
+    ],
+    [
+     -1.33,
+     -20.24
+    ],
+    [
+     -43.8,
+     -13.48
+    ]
+   ],
+   "min": 0.0,
+   "top": 52.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/151316272"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

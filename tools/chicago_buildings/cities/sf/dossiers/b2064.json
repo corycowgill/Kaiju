@@ -1,0 +1,72 @@
+{
+ "building": "b2064",
+ "name": "Academy of Art University - Liberal Arts",
+ "osmRef": "way/332374374",
+ "layout": {
+  "xz": [
+   -92.0,
+   114.5
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -13.0,
+    20.0
+   ],
+   [
+    -9.5,
+    19.5
+   ],
+   [
+    -9.0,
+    22.0
+   ],
+   [
+    19.5,
+    17.5
+   ],
+   [
+    13.5,
+    -20.0
+   ],
+   [
+    9.5,
+    -19.5
+   ],
+   [
+    9.5,
+    -22.0
+   ],
+   [
+    -15.0,
+    -18.0
+   ],
+   [
+    -14.5,
+    -15.5
+   ],
+   [
+    -19.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 1294
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Academy of Art University - Liberal Arts",
+  "old_name": "First Congregational Church",
+  "addr:housenumber": "491",
+  "addr:street": "Post Street",
+  "building": "university",
+  "height": "18",
+  "start_date": "1914"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.0,
+  "osm": 18.0
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "building": "b3109",
+ "name": "Andover",
+ "osmRef": "way/218185032",
+ "layout": {
+  "xz": [
+   110.0,
+   395.5
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    32.5,
+    20.5
+   ],
+   [
+    -20.5,
+    -33.0
+   ],
+   [
+    -33.0,
+    -20.5
+   ],
+   [
+    20.5,
+    33.5
+   ]
+  ],
+  "areaM2": 1337
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Andover",
+  "addr:housenumber": "424",
+  "addr:street": "Townsend Street",
+  "building": "yes",
+  "height": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.0,
+  "osm": 7.0
+ }
+}

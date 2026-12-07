@@ -1,0 +1,74 @@
+{
+ "building": "b1957",
+ "name": "Edgar Degas Apartments",
+ "osmRef": "way/135620236",
+ "layout": {
+  "xz": [
+   -126.6,
+   87.9
+  ],
+  "heightM": 21.5,
+  "levels": 6,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    12.5,
+    2.0
+   ],
+   [
+    14.0,
+    1.5
+   ],
+   [
+    11.5,
+    -14.5
+   ],
+   [
+    -2.0,
+    -12.5
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    -6.5,
+    1.0
+   ],
+   [
+    -8.0,
+    -12.0
+   ],
+   [
+    -15.5,
+    -11.0
+   ],
+   [
+    -11.5,
+    13.5
+   ],
+   [
+    -9.5,
+    14.0
+   ],
+   [
+    13.5,
+    11.0
+   ]
+  ],
+  "areaM2": 593
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Edgar Degas Apartments",
+  "addr:housenumber": "680",
+  "addr:street": "Sutter Street",
+  "building": "yes",
+  "height": "22"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 21.5,
+  "osm": 22.0
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "mission_walk",
+ "building": "b3241",
+ "name": "Mission Walk",
+ "address": "330 Berry Street",
+ "replaces": [
+  "b3241"
+ ],
+ "heightM": 18.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d0b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.0,
+     -35.0
+    ],
+    [
+     -35.0,
+     0.0
+    ],
+    [
+     -1.0,
+     35.0
+    ],
+    [
+     35.0,
+     0.0
+    ]
+   ],
+   "min": 0,
+   "top": 18.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/56656119"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,120 @@
+{
+ "id": "william_penn_hotel",
+ "building": "b2351",
+ "name": "William Penn Hotel",
+ "address": "156;160;166 Eddy Street",
+ "replaces": [
+  "b2351"
+ ],
+ "heightM": 17.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8ccc8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -45.0,
+     -12.5
+    ],
+    [
+     -38.5,
+     25.5
+    ],
+    [
+     44.5,
+     13.0
+    ],
+    [
+     42.0,
+     -4.0
+    ],
+    [
+     31.5,
+     -2.0
+    ],
+    [
+     32.0,
+     -1.0
+    ],
+    [
+     25.5,
+     0.0
+    ],
+    [
+     25.5,
+     -1.0
+    ],
+    [
+     17.0,
+     0.0
+    ],
+    [
+     18.5,
+     8.5
+    ],
+    [
+     16.0,
+     9.0
+    ],
+    [
+     15.5,
+     5.0
+    ],
+    [
+     13.0,
+     5.0
+    ],
+    [
+     12.5,
+     2.5
+    ],
+    [
+     14.5,
+     2.0
+    ],
+    [
+     13.5,
+     -6.0
+    ],
+    [
+     11.0,
+     -5.5
+    ],
+    [
+     10.5,
+     -7.0
+    ],
+    [
+     2.5,
+     -5.5
+    ],
+    [
+     3.0,
+     -4.5
+    ],
+    [
+     -1.0,
+     -3.5
+    ],
+    [
+     -3.5,
+     -19.5
+    ]
+   ],
+   "min": 0,
+   "top": 17.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260162831"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

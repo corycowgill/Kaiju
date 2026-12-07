@@ -1,0 +1,48 @@
+{
+ "id": "temper_insulation",
+ "building": "b3153",
+ "name": "Temper Insulation",
+ "address": "1213 Folsom Street",
+ "replaces": [
+  "b3153"
+ ],
+ "heightM": 6.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4bba8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.0,
+     -15.0
+    ],
+    [
+     -15.0,
+     -4.5
+    ],
+    [
+     4.5,
+     15.0
+    ],
+    [
+     15.5,
+     4.0
+    ]
+   ],
+   "min": 0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/243464432"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

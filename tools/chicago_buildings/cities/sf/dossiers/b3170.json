@@ -1,0 +1,53 @@
+{
+ "building": "b3170",
+ "name": "Dental Concepts",
+ "osmRef": "way/256471820",
+ "layout": {
+  "xz": [
+   -149.9,
+   414.1
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x9 (area-weighted)",
+  "footprint": [
+   [
+    -55.0,
+    -15.0
+   ],
+   [
+    4.0,
+    44.5
+   ],
+   [
+    23.5,
+    25.0
+   ],
+   [
+    34.5,
+    36.0
+   ],
+   [
+    54.5,
+    15.5
+   ],
+   [
+    26.5,
+    -13.5
+   ],
+   [
+    -15.5,
+    -54.5
+   ]
+  ],
+  "areaM2": 5171
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.0
+ }
+}

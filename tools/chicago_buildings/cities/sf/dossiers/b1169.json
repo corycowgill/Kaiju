@@ -1,0 +1,46 @@
+{
+ "building": "b1169",
+ "name": "Westlake Building",
+ "osmRef": "way/206621049",
+ "layout": {
+  "xz": [
+   7.5,
+   -100.1
+  ],
+  "heightM": 19.0,
+  "levels": 6,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -16.5,
+    23.0
+   ],
+   [
+    22.5,
+    17.0
+   ],
+   [
+    16.5,
+    -23.0
+   ],
+   [
+    -22.5,
+    -17.5
+   ]
+  ],
+  "areaM2": 1604
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Westlake Building",
+  "addr:housenumber": "909",
+  "addr:street": "Montgomery Street",
+  "building": "yes",
+  "height": "19"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.0,
+  "osm": 19.0
+ }
+}

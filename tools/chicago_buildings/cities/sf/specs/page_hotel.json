@@ -1,0 +1,96 @@
+{
+ "id": "page_hotel",
+ "building": "b2524",
+ "name": "Page Hotel",
+ "address": "311;315;321 Turk Street",
+ "replaces": [
+  "b2524"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.5,
+     -14.0
+    ],
+    [
+     -3.5,
+     -13.0
+    ],
+    [
+     -22.5,
+     -10.0
+    ],
+    [
+     -18.5,
+     17.0
+    ],
+    [
+     -11.0,
+     15.5
+    ],
+    [
+     -11.0,
+     14.0
+    ],
+    [
+     -4.0,
+     13.0
+    ],
+    [
+     -3.5,
+     14.5
+    ],
+    [
+     4.0,
+     13.0
+    ],
+    [
+     3.5,
+     8.5
+    ],
+    [
+     12.0,
+     7.0
+    ],
+    [
+     12.5,
+     12.0
+    ],
+    [
+     23.0,
+     10.5
+    ],
+    [
+     19.0,
+     -17.0
+    ],
+    [
+     4.0,
+     -14.0
+    ],
+    [
+     3.5,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260140484"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

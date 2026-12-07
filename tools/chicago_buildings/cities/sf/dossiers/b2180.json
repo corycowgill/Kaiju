@@ -1,0 +1,76 @@
+{
+ "building": "b2180",
+ "name": "Mason O'Farrell Garage",
+ "osmRef": "way/33571523",
+ "layout": {
+  "xz": [
+   -103.6,
+   141.6
+  ],
+  "heightM": 23.5,
+  "levels": 7,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    34.5,
+    -47.5
+   ],
+   [
+    -35.5,
+    -36.5
+   ],
+   [
+    -31.0,
+    -6.0
+   ],
+   [
+    -34.0,
+    -5.5
+   ],
+   [
+    -32.0,
+    4.5
+   ],
+   [
+    -41.0,
+    6.5
+   ],
+   [
+    -34.5,
+    47.5
+   ],
+   [
+    39.5,
+    36.0
+   ],
+   [
+    43.0,
+    33.5
+   ],
+   [
+    45.5,
+    29.0
+   ],
+   [
+    46.0,
+    23.5
+   ]
+  ],
+  "areaM2": 6427
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mason O'Farrell Garage",
+  "addr:housenumber": "325",
+  "addr:street": "Mason Street",
+  "building": "yes",
+  "height": "25",
+  "building:levels": "9",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.5,
+  "osm": 25.0
+ }
+}

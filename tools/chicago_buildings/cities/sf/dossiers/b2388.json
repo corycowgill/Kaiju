@@ -1,0 +1,85 @@
+{
+ "building": "b2388",
+ "name": "Hotel Western",
+ "osmRef": "way/259977211",
+ "layout": {
+  "xz": [
+   -178.6,
+   196.2
+  ],
+  "heightM": 15.5,
+  "levels": 5,
+  "heightSource": "osm:height+osm:levels merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -12.0,
+    2.5
+   ],
+   [
+    -17.0,
+    3.0
+   ],
+   [
+    -15.5,
+    10.0
+   ],
+   [
+    -14.5,
+    10.0
+   ],
+   [
+    -10.0,
+    44.5
+   ],
+   [
+    23.0,
+    39.5
+   ],
+   [
+    10.0,
+    -44.5
+   ],
+   [
+    -7.0,
+    -42.0
+   ],
+   [
+    -4.5,
+    -24.5
+   ],
+   [
+    -2.5,
+    -24.5
+   ],
+   [
+    1.5,
+    0.0
+   ],
+   [
+    -7.5,
+    1.5
+   ],
+   [
+    -7.0,
+    3.0
+   ],
+   [
+    -11.5,
+    3.5
+   ]
+  ],
+  "areaM2": 2080
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "345",
+  "addr:street": "Leavenworth Street",
+  "building": "yes",
+  "height": "14"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.5,
+  "osm": 14.0
+ }
+}

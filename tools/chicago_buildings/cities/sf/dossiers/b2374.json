@@ -1,0 +1,125 @@
+{
+ "building": "b2374",
+ "name": "Cadillac Hotel",
+ "osmRef": "way/259979000",
+ "layout": {
+  "xz": [
+   -163.7,
+   193.8
+  ],
+  "heightM": 17.5,
+  "levels": 5,
+  "heightSource": "osm:height+osm:levels merged x10 (area-weighted)",
+  "footprint": [
+   [
+    -44.5,
+    -35.0
+   ],
+   [
+    -31.5,
+    47.0
+   ],
+   [
+    45.0,
+    35.5
+   ],
+   [
+    43.5,
+    25.0
+   ],
+   [
+    39.5,
+    26.0
+   ],
+   [
+    37.0,
+    9.5
+   ],
+   [
+    41.0,
+    9.0
+   ],
+   [
+    39.0,
+    -2.0
+   ],
+   [
+    16.5,
+    1.5
+   ],
+   [
+    16.0,
+    -2.0
+   ],
+   [
+    13.0,
+    -1.5
+   ],
+   [
+    11.5,
+    -12.5
+   ],
+   [
+    10.0,
+    -12.0
+   ],
+   [
+    9.5,
+    -16.5
+   ],
+   [
+    17.5,
+    -17.5
+   ],
+   [
+    13.0,
+    -45.0
+   ],
+   [
+    -2.0,
+    -42.5
+   ],
+   [
+    -2.0,
+    -41.5
+   ]
+  ],
+  "areaM2": 5405
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Cadillac Hotel",
+  "addr:housenumber": "380",
+  "addr:street": "Eddy Street",
+  "building": "yes",
+  "height": "17",
+  "start_date": "1907",
+  "wikidata": "Q124288846",
+  "wikipedia": "en:Cadillac Hotel (San Francisco, California)",
+  "website": "http://www.cadillachotel.org"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q124288846",
+  "label": "Cadillac Hotel",
+  "description": "historic building in San Francisco, California",
+  "year": "1908",
+  "images": [
+   "Cadillac Hotel, San Francisco.png"
+  ],
+  "commonsCategory": "Cadillac Hotel (San Francisco)",
+  "enwiki": "Cadillac Hotel (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "Cadillac Hotel (San Francisco)",
+  "infoboxImage": "Cadillac Hotel, San Francisco.png",
+  "infobox": {
+   "architect": "Meyer and O'Brien"
+  },
+  "lead": "The Cadillac Hotel is a historic building from in the Tenderloin neighborhood of San Francisco, California, U.S.. It was the first non-profit single-residence occupancy (SRO) hotel in the Western United States. Since 2015, the first two floors of the building is the home to the Tenderloin Museum, a cultural history museum dedicated to the neighborhood. It was called the A.A. Louderback Building, and nicknamed \"The House of Welcome\" during the early 20th-century.\n\nThe Cadillac Hotel has been listed as a San Francisco Designated Landmark since 1985; and is part of the NRHP-listed Uptown Tenderloin Historic District since 2009. The building also has a historical marker, erected by Uptown Tenderloin, Inc."
+ },
+ "heights": {
+  "layout": 17.5,
+  "osm": 17.0
+ }
+}

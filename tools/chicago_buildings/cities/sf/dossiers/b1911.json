@@ -1,0 +1,62 @@
+{
+ "building": "b1911",
+ "name": "Pier 24",
+ "osmRef": "way/186071977",
+ "layout": {
+  "xz": [
+   295.5,
+   78.0
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    30.5,
+    16.0
+   ],
+   [
+    6.5,
+    -36.0
+   ],
+   [
+    -31.5,
+    -20.0
+   ],
+   [
+    -8.5,
+    37.0
+   ]
+  ],
+  "areaM2": 2533
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Pier 24",
+  "addr:housenumber": "94105",
+  "addr:street": "The Embarcadero",
+  "building": "yes",
+  "height": "9",
+  "wikidata": "Q25831311",
+  "website": "https://www.pier24.org/",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q25831311",
+  "label": "Pier 24 Photography",
+  "description": "nonprofit art museum in San Francisco, US",
+  "enwiki": "Pier 24 Photography"
+ },
+ "wikipedia": {
+  "title": "Pier 24 Photography",
+  "lead": "Pier 24 Photography is a non-profit art museum located on the Port of San Francisco directly under the San Francisco–Oakland Bay Bridge. The organization houses the permanent collection of the Pilara Foundation, which collects, preserves and exhibits photography. It produces exhibitions, publications, and public programs. Pier 24 Photography is the largest exhibition space in the world dedicated solely to photography.\n\nPier 24 photography museum closed in July 2025 with the expiration of their lease with the San Francisco Port. The Pilara Foundation struggled for five years to secure a new lease with the San Francisco Port and failed to do so when the Port wanted to triple the rent. They decided to close, as the money would be of better use to the community and their philanthropic focus would go towards arts, education, and health care research.",
+  "sections": {
+   "The building": "Located just south of the Ferry Building on the Port of San Francisco, Pier 24 Photography is housed in the Pier 24 annex. Originally designed to connect Piers 24 and Pier 26, the Pier 24 annex was originally built to be a 28,000 square foot cargo shed for truck side loading. Pier 24 was constructed between 1912 and 1916, and the annex followed in 1935-36. Several businesses were housed in Pier 24 annex over the twentieth century, including Nelson Steamship Company, American-Hawaiian Steamship Company and Williams, Diamond & Company. The principal cargo stored by these companies included sugar, copra, vanilla, whale oil, and hides. Pier 24 was demolished after its transit shed and bulkhead caught fire in 1997. While the last remnants of Pier 24’s substructure were fully demolished in 2004, the Pier 24 annex remained intact.\nThe building is rented from the Port of San Francisco, which until 2017 granted the museum rent credits in exchange for repairs and improvements; these expired with the end of the lease term in 2017, and since the museum refused to pay the increased rent, in December 2019 the port served the foundation with notice that it must vacate the building and may be sued for underpayment of rent during the two years since the lease expired."
+  }
+ },
+ "heights": {
+  "layout": 9.0,
+  "osm": 9.0
+ }
+}

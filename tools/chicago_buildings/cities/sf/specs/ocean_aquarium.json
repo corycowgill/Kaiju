@@ -1,0 +1,48 @@
+{
+ "id": "ocean_aquarium",
+ "building": "b2187",
+ "name": "Ocean Aquarium",
+ "address": "",
+ "replaces": [
+  "b2187"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     38.5,
+     -24.5
+    ],
+    [
+     -43.5,
+     -12.0
+    ],
+    [
+     -38.5,
+     24.0
+    ],
+    [
+     43.5,
+     12.0
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256479446"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

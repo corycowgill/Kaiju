@@ -1,0 +1,75 @@
+{
+ "building": "b1049",
+ "name": "John J. Delucchi Sheet Metal Works",
+ "osmRef": "way/196962895",
+ "layout": {
+  "xz": [
+   -98.9,
+   -130.5
+  ],
+  "heightM": 14.5,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x10 (area-weighted)",
+  "footprint": [
+   [
+    -35.0,
+    -33.5
+   ],
+   [
+    -23.0,
+    43.0
+   ],
+   [
+    31.0,
+    34.0
+   ],
+   [
+    30.0,
+    27.0
+   ],
+   [
+    34.5,
+    26.0
+   ],
+   [
+    28.5,
+    -8.5
+   ],
+   [
+    -2.5,
+    -3.5
+   ],
+   [
+    -4.5,
+    -13.5
+   ],
+   [
+    -17.5,
+    -11.5
+   ],
+   [
+    -19.5,
+    -23.5
+   ],
+   [
+    -16.0,
+    -24.0
+   ],
+   [
+    -18.0,
+    -36.0
+   ]
+  ],
+  "areaM2": 3140
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.5,
+  "osm": 12.0
+ }
+}

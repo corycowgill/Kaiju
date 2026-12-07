@@ -1,0 +1,132 @@
+{
+ "id": "2800",
+ "building": "b749",
+ "name": "2800",
+ "address": "2800 Van Ness Avenue",
+ "replaces": [
+  "b749"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.0,
+     -1.0
+    ],
+    [
+     -13.5,
+     1.5
+    ],
+    [
+     -14.5,
+     2.5
+    ],
+    [
+     -15.0,
+     4.0
+    ],
+    [
+     -12.5,
+     7.5
+    ],
+    [
+     -10.5,
+     7.0
+    ],
+    [
+     -10.0,
+     11.5
+    ],
+    [
+     -14.0,
+     12.0
+    ],
+    [
+     -12.5,
+     21.5
+    ],
+    [
+     18.5,
+     16.0
+    ],
+    [
+     17.0,
+     9.0
+    ],
+    [
+     11.0,
+     10.5
+    ],
+    [
+     10.0,
+     6.5
+    ],
+    [
+     3.0,
+     7.5
+    ],
+    [
+     2.5,
+     4.0
+    ],
+    [
+     1.5,
+     4.5
+    ],
+    [
+     -0.5,
+     -10.0
+    ],
+    [
+     5.5,
+     -11.0
+    ],
+    [
+     3.5,
+     -20.0
+    ],
+    [
+     -18.5,
+     -16.5
+    ],
+    [
+     -17.5,
+     -9.5
+    ],
+    [
+     -13.5,
+     -10.0
+    ],
+    [
+     -12.5,
+     -6.5
+    ],
+    [
+     -16.5,
+     -6.0
+    ],
+    [
+     -15.5,
+     -1.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/243596363"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

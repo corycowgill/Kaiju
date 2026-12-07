@@ -1,0 +1,52 @@
+{
+ "building": "b2817",
+ "name": "OneEleven",
+ "osmRef": "way/939441635",
+ "layout": {
+  "xz": [
+   -104.2,
+   307.2
+  ],
+  "heightM": 23.5,
+  "levels": 7,
+  "heightSource": "datasf:hgt_median_m+osm:levels merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -10.5,
+    -23.0
+   ],
+   [
+    -27.5,
+    -6.0
+   ],
+   [
+    6.5,
+    27.0
+   ],
+   [
+    27.0,
+    6.0
+   ],
+   [
+    10.5,
+    -9.5
+   ],
+   [
+    6.5,
+    -5.5
+   ]
+  ],
+  "areaM2": 1243
+ },
+ "podiums": [],
+ "osm": {
+  "name": "OneEleven",
+  "building": "residential",
+  "building:levels": "8",
+  "website": "https://www.oneelevensf.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.5
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "building": "b3056",
+ "name": "Webpass",
+ "osmRef": "way/256469085",
+ "layout": {
+  "xz": [
+   -108.5,
+   380.0
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -5.0,
+    -29.5
+   ],
+   [
+    -11.0,
+    -35.0
+   ],
+   [
+    -37.5,
+    -8.5
+   ],
+   [
+    9.0,
+    37.5
+   ],
+   [
+    34.5,
+    12.0
+   ],
+   [
+    11.5,
+    -10.5
+   ],
+   [
+    15.0,
+    -14.0
+   ],
+   [
+    -3.0,
+    -31.5
+   ]
+  ],
+  "areaM2": 2486
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Webpass",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

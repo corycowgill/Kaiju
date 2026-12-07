@@ -1,0 +1,57 @@
+{
+ "building": "b2692",
+ "name": "South Park Commons",
+ "osmRef": "way/124890322",
+ "layout": {
+  "xz": [
+   188.8,
+   270.1
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -18.5,
+    1.5
+   ],
+   [
+    -38.0,
+    19.5
+   ],
+   [
+    -21.0,
+    36.5
+   ],
+   [
+    -6.5,
+    22.5
+   ],
+   [
+    -6.0,
+    23.0
+   ],
+   [
+    37.5,
+    -20.5
+   ],
+   [
+    20.0,
+    -37.5
+   ]
+  ],
+  "areaM2": 1965
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "362;366",
+  "addr:street": "Brannan Street",
+  "building": "yes",
+  "height": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.0,
+  "osm": 6.0
+ }
+}

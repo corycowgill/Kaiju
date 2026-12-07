@@ -1,0 +1,87 @@
+{
+ "building": "b990",
+ "name": "Heritage Marina Hotel",
+ "osmRef": "way/33808712",
+ "layout": {
+  "xz": [
+   -336.6,
+   -138.1
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -31.0,
+    -23.0
+   ],
+   [
+    -22.5,
+    30.5
+   ],
+   [
+    -12.0,
+    29.0
+   ],
+   [
+    -12.0,
+    27.0
+   ],
+   [
+    -5.0,
+    26.0
+   ],
+   [
+    -4.5,
+    28.0
+   ],
+   [
+    5.0,
+    26.5
+   ],
+   [
+    3.5,
+    15.5
+   ],
+   [
+    8.5,
+    14.5
+   ],
+   [
+    9.5,
+    21.0
+   ],
+   [
+    24.5,
+    18.5
+   ],
+   [
+    24.0,
+    12.0
+   ],
+   [
+    29.0,
+    11.5
+   ],
+   [
+    22.5,
+    -31.0
+   ]
+  ],
+  "areaM2": 2719
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Heritage Marina Hotel",
+  "addr:housenumber": "2550",
+  "addr:street": "Van Ness Avenue",
+  "building": "yes",
+  "height": "13",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0,
+  "osm": 13.0
+ }
+}

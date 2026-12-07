@@ -1,0 +1,102 @@
+{
+ "building": "b1986",
+ "name": "International House",
+ "osmRef": "way/259941236",
+ "layout": {
+  "xz": [
+   -181.8,
+   95.1
+  ],
+  "heightM": 24.5,
+  "levels": 7,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -25.0,
+    23.5
+   ],
+   [
+    30.5,
+    14.5
+   ],
+   [
+    29.0,
+    4.0
+   ],
+   [
+    26.0,
+    4.5
+   ],
+   [
+    23.0,
+    -15.5
+   ],
+   [
+    26.0,
+    -16.0
+   ],
+   [
+    24.5,
+    -23.5
+   ],
+   [
+    10.0,
+    -21.0
+   ],
+   [
+    11.5,
+    -14.0
+   ],
+   [
+    14.0,
+    -14.0
+   ],
+   [
+    17.0,
+    6.0
+   ],
+   [
+    14.5,
+    6.0
+   ],
+   [
+    13.5,
+    0.0
+   ],
+   [
+    4.5,
+    1.0
+   ],
+   [
+    4.5,
+    2.5
+   ],
+   [
+    -13.0,
+    5.5
+   ],
+   [
+    -13.5,
+    2.5
+   ],
+   [
+    -28.0,
+    5.0
+   ]
+  ],
+  "areaM2": 1170
+ },
+ "podiums": [],
+ "osm": {
+  "name": "International House",
+  "addr:housenumber": "860",
+  "addr:street": "Sutter Street",
+  "building": "yes",
+  "height": "23"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.5,
+  "osm": 23.0
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "san_francisco_fire_station_13",
+ "building": "b1355",
+ "name": "San Francisco Fire Station 13",
+ "address": "530 Sansome Street",
+ "replaces": [
+  "b1355"
+ ],
+ "heightM": 10.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     39.0,
+     -21.5
+    ],
+    [
+     -43.0,
+     -8.0
+    ],
+    [
+     -38.5,
+     21.5
+    ],
+    [
+     43.5,
+     8.5
+    ]
+   ],
+   "min": 0,
+   "top": 10.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35266543"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

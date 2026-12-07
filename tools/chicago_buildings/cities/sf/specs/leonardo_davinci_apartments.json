@@ -1,0 +1,136 @@
+{
+ "id": "leonardo_davinci_apartments",
+ "building": "b1893",
+ "name": "Leonardo daVinci Apartments",
+ "address": "1060 Bush Street",
+ "replaces": [
+  "b1893"
+ ],
+ "heightM": 19.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -33.0,
+     0.0
+    ],
+    [
+     -31.0,
+     -0.5
+    ],
+    [
+     -32.5,
+     2.0
+    ],
+    [
+     -31.5,
+     4.5
+    ],
+    [
+     -29.5,
+     22.5
+    ],
+    [
+     -27.5,
+     24.5
+    ],
+    [
+     -14.5,
+     23.0
+    ],
+    [
+     -14.0,
+     21.0
+    ],
+    [
+     18.5,
+     16.5
+    ],
+    [
+     16.5,
+     5.5
+    ],
+    [
+     21.5,
+     5.0
+    ],
+    [
+     23.5,
+     15.5
+    ],
+    [
+     35.0,
+     13.5
+    ],
+    [
+     33.5,
+     3.5
+    ],
+    [
+     30.5,
+     4.0
+    ],
+    [
+     30.0,
+     1.0
+    ],
+    [
+     28.5,
+     1.5
+    ],
+    [
+     27.5,
+     -5.0
+    ],
+    [
+     25.0,
+     -4.5
+    ],
+    [
+     23.5,
+     -14.5
+    ],
+    [
+     30.0,
+     -15.5
+    ],
+    [
+     28.5,
+     -24.5
+    ],
+    [
+     -11.0,
+     -18.0
+    ],
+    [
+     -9.5,
+     -5.5
+    ],
+    [
+     -32.5,
+     -3.5
+    ],
+    [
+     -33.5,
+     -2.5
+    ]
+   ],
+   "min": 0,
+   "top": 19.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/259939117"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,109 @@
+{
+ "building": "b1998",
+ "name": "Mithila Hotel",
+ "osmRef": "way/179746885",
+ "layout": {
+  "xz": [
+   -204.4,
+   98.3
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "datasf:hgt_median_m+heuristic:neighbour-median+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    1.0,
+    -18.0
+   ],
+   [
+    1.5,
+    -17.0
+   ],
+   [
+    -9.5,
+    -15.5
+   ],
+   [
+    -9.0,
+    -9.5
+   ],
+   [
+    -11.5,
+    -9.0
+   ],
+   [
+    -12.5,
+    -15.5
+   ],
+   [
+    -22.5,
+    -14.0
+   ],
+   [
+    -23.0,
+    -17.5
+   ],
+   [
+    -26.0,
+    -17.5
+   ],
+   [
+    -25.5,
+    -14.5
+   ],
+   [
+    -28.5,
+    -14.0
+   ],
+   [
+    -26.5,
+    1.5
+   ],
+   [
+    -35.5,
+    3.0
+   ],
+   [
+    -32.0,
+    26.0
+   ],
+   [
+    36.0,
+    16.0
+   ],
+   [
+    32.5,
+    -9.0
+   ],
+   [
+    35.0,
+    -9.0
+   ],
+   [
+    33.0,
+    -21.0
+   ],
+   [
+    18.5,
+    -19.0
+   ],
+   [
+    18.5,
+    -20.5
+   ]
+  ],
+  "areaM2": 2510
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "952",
+  "addr:street": "Sutter Street",
+  "building": "apartments",
+  "height": "24"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.0,
+  "osm": 24.0
+ }
+}

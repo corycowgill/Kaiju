@@ -1,0 +1,301 @@
+{
+ "building": "b1174",
+ "name": "Nuestra Senora De Guadalupe Church",
+ "osmRef": "way/257008588",
+ "layout": {
+  "xz": [
+   -140.1,
+   -98.8
+  ],
+  "heightM": 14.5,
+  "levels": 4,
+  "heightSource": "osm:height merged x8 (area-weighted)",
+  "footprint": [
+   [
+    -33.5,
+    7.0
+   ],
+   [
+    -30.5,
+    26.0
+   ],
+   [
+    -29.0,
+    26.5
+   ],
+   [
+    -26.5,
+    25.5
+   ],
+   [
+    -25.0,
+    26.0
+   ],
+   [
+    -22.0,
+    24.5
+   ],
+   [
+    -19.5,
+    25.0
+   ],
+   [
+    -17.5,
+    23.5
+   ],
+   [
+    -16.0,
+    24.5
+   ],
+   [
+    -13.5,
+    23.0
+   ],
+   [
+    -13.0,
+    24.0
+   ],
+   [
+    -10.5,
+    23.5
+   ],
+   [
+    -10.0,
+    22.0
+   ],
+   [
+    -9.0,
+    23.5
+   ],
+   [
+    -6.5,
+    23.0
+   ],
+   [
+    -6.0,
+    20.5
+   ],
+   [
+    2.0,
+    20.0
+   ],
+   [
+    1.5,
+    17.0
+   ],
+   [
+    18.0,
+    14.5
+   ],
+   [
+    18.0,
+    16.5
+   ],
+   [
+    19.5,
+    17.5
+   ],
+   [
+    31.0,
+    16.5
+   ],
+   [
+    32.0,
+    14.5
+   ],
+   [
+    33.5,
+    16.0
+   ],
+   [
+    36.0,
+    15.5
+   ],
+   [
+    36.5,
+    13.5
+   ],
+   [
+    35.0,
+    11.5
+   ],
+   [
+    35.0,
+    6.0
+   ],
+   [
+    35.5,
+    5.0
+   ],
+   [
+    35.0,
+    3.0
+   ],
+   [
+    34.0,
+    2.5
+   ],
+   [
+    32.5,
+    -5.5
+   ],
+   [
+    33.5,
+    -6.5
+   ],
+   [
+    33.0,
+    -9.0
+   ],
+   [
+    32.0,
+    -9.5
+   ],
+   [
+    33.0,
+    -10.5
+   ],
+   [
+    31.0,
+    -18.0
+   ],
+   [
+    31.5,
+    -21.0
+   ],
+   [
+    30.0,
+    -22.5
+   ],
+   [
+    30.5,
+    -26.5
+   ],
+   [
+    29.5,
+    -27.0
+   ],
+   [
+    21.0,
+    -25.5
+   ],
+   [
+    21.0,
+    -24.0
+   ],
+   [
+    16.5,
+    -23.5
+   ],
+   [
+    16.5,
+    -25.0
+   ],
+   [
+    -1.5,
+    -22.0
+   ],
+   [
+    -0.5,
+    -17.0
+   ],
+   [
+    -6.5,
+    -16.0
+   ],
+   [
+    -5.0,
+    -7.0
+   ],
+   [
+    1.0,
+    -8.0
+   ],
+   [
+    1.5,
+    -4.5
+   ],
+   [
+    -4.0,
+    -3.5
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -12.5,
+    5.0
+   ],
+   [
+    -13.0,
+    2.5
+   ],
+   [
+    -17.0,
+    3.0
+   ],
+   [
+    -17.0,
+    5.0
+   ],
+   [
+    -20.0,
+    5.5
+   ],
+   [
+    -22.5,
+    7.0
+   ],
+   [
+    -23.0,
+    3.5
+   ],
+   [
+    -25.5,
+    3.5
+   ],
+   [
+    -25.0,
+    5.5
+   ],
+   [
+    -32.5,
+    5.5
+   ]
+  ],
+  "areaM2": 2061
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Nuestra Senora De Guadalupe Church",
+  "addr:housenumber": "906",
+  "addr:street": "Broadway",
+  "building": "yes",
+  "height": "18",
+  "wikidata": "Q60792939",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q60792939",
+  "label": "Our Lady of Guadalupe Church",
+  "description": "former Roman Catholic church in San Francisco, California, United States",
+  "images": [
+   "Our Lady of Guadalupe Church, San Francisco, California, US.jpg"
+  ],
+  "commonsCategory": "Our Lady of Guadalupe Church (San Francisco, California)",
+  "enwiki": "Our Lady of Guadalupe Church (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "Our Lady of Guadalupe Church (San Francisco)",
+  "lead": "The Church of Our Lady of Guadalupe (), is a former Catholic church located at 906 Broadway above the Broadway Tunnel in the Russian Hill neighborhood of San Francisco, California, United States. Built in 1912 as a replacement for an 1880 church that was destroyed by the 1906 San Francisco earthquake and ensuing fire, it closed in 1992 and has most recently been redeveloped as a tech business incubator and event space with the adjacent rectory converted to co-living spaces. It is a designated city landmark.",
+  "sections": {
+   "Building": "The present church was designed by architects Frank T. Shea and John D. Lofquist in the Mission Revival style. The primary facade, at the south end, is flanked by twin towers topped by gilded crosses. The main entrance is rectangular and recessed, flanked by a secondary entrance with a round arch and a rectangular bay with basket arched openings. At the second floor level, a central rose window surmounted by a mosaic figure is flanked by arched niches containing sculpted figures. It was one of the first churches in the United States built of reinforced concrete.\nThe interior is decorated with frescos in Renaissance and Baroque style by Luigi Brusatori, an Italian master painter, which were completed in 1916. The faces of the angels on the ceiling were modeled after members of the children's choir."
+  }
+ },
+ "heights": {
+  "layout": 14.5,
+  "osm": 18.0
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "building": "b2779",
+ "name": "CRV",
+ "osmRef": "way/160892693",
+ "layout": {
+  "xz": [
+   147.1,
+   294.8
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    0.0,
+    16.5
+   ],
+   [
+    18.0,
+    -1.0
+   ],
+   [
+    0.5,
+    -18.0
+   ],
+   [
+    -18.0,
+    0.5
+   ],
+   [
+    -7.0,
+    11.5
+   ],
+   [
+    -6.0,
+    10.5
+   ]
+  ],
+  "areaM2": 626
+ },
+ "podiums": [],
+ "osm": {
+  "name": "CRV",
+  "addr:housenumber": "52",
+  "addr:street": "Zoe Street",
+  "building": "yes",
+  "height": "7",
+  "wikidata": "Q5082088",
+  "wikipedia": "en:CRV (venture capital firm)",
+  "website": "https://www.crv.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5082088",
+  "label": "Charles River Ventures",
+  "description": "American venture capital firm focused on early",
+  "year": "1970",
+  "enwiki": "CRV (venture capital firm)"
+ },
+ "wikipedia": {
+  "title": "CRV (venture capital firm)",
+  "lead": "CRV, formerly Charles River Ventures, is an American venture capital firm focused on early-stage investments in technology. The firm was founded in 1970 to commercialize research that came out of MIT. Its name comes from the Boston area Charles River."
+ },
+ "heights": {
+  "layout": 7.0,
+  "osm": 7.0
+ }
+}

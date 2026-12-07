@@ -1,0 +1,107 @@
+{
+ "building": "b1328",
+ "name": "San Francisco Transition Structure",
+ "osmRef": "way/123559872",
+ "layout": {
+  "xz": [
+   224.6,
+   -61.5
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    21.5,
+    -6.5
+   ],
+   [
+    9.0,
+    -29.0
+   ],
+   [
+    -18.0,
+    -14.0
+   ],
+   [
+    -20.0,
+    -17.5
+   ],
+   [
+    -30.5,
+    -11.5
+   ],
+   [
+    -16.0,
+    14.5
+   ],
+   [
+    -8.5,
+    10.5
+   ],
+   [
+    -6.5,
+    13.5
+   ],
+   [
+    -15.0,
+    18.0
+   ],
+   [
+    -7.0,
+    32.0
+   ],
+   [
+    9.0,
+    23.0
+   ],
+   [
+    11.0,
+    16.5
+   ],
+   [
+    7.0,
+    10.0
+   ],
+   [
+    8.5,
+    9.5
+   ],
+   [
+    4.5,
+    3.0
+   ]
+  ],
+  "areaM2": 1578
+ },
+ "podiums": [],
+ "osm": {
+  "name": "San Francisco Transition Structure",
+  "building": "transportation",
+  "height": "16 m",
+  "building:levels": "3",
+  "roof:shape": "quadruple_saltbox",
+  "wikidata": "Q1688982",
+  "wikipedia": "en:Transbay Tube"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1688982",
+  "label": "Transbay Tube",
+  "description": "underwater rail tunnel under San Francisco Bay",
+  "images": [
+   "Toward the Transbay Tube.jpg"
+  ],
+  "commonsCategory": "Transbay Tube",
+  "enwiki": "Transbay Tube"
+ },
+ "wikipedia": {
+  "title": "Transbay Tube",
+  "infoboxImage": "Toward the Transbay Tube.jpg",
+  "lead": "The Transbay Tube is an underwater rail tunnel that carries Bay Area Rapid Transit's four transbay lines under San Francisco Bay between the cities of San Francisco and Oakland in California. The tube is long, and attaches to twin bored tunnels. The section of rail between the nearest stations (one of which is underground) totals in length. The tube has a maximum depth of below sea level.\n\nBuilt using the immersed tube technique, the Transbay Tube was constructed on land in 57 sections, transported to the site, and then submerged and fastened to the bottom&nbsp;– primarily by packing its sides with sand and gravel.\n\nOpened in 1974, the tunnel was the final segment of the original BART system to open. All BART lines except the Orange Line operate through the Transbay Tube, making it one of the busiest sections of the system in terms of passenger and train traffic. During peak commute times, over 28,000 passengers per hour travel through the tunnel with headways as short as 2.5&nbsp;minutes. BART trains can reach their highest speeds in the tube, up to , although trains typically operate at unless recovering from a delay."
+ },
+ "heights": {
+  "layout": 15.0,
+  "osm": 16.0
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "id": "shipley_house",
+ "building": "b2788",
+ "name": "Shipley House",
+ "address": "921;923;931 Folsom Street",
+ "replaces": [
+  "b2788"
+ ],
+ "heightM": 7.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     0.5,
+     -36.0
+    ],
+    [
+     -37.0,
+     2.0
+    ],
+    [
+     -13.0,
+     26.5
+    ],
+    [
+     -32.5,
+     46.0
+    ],
+    [
+     -22.0,
+     57.0
+    ],
+    [
+     57.0,
+     -21.0
+    ],
+    [
+     46.5,
+     -31.5
+    ],
+    [
+     30.5,
+     -16.0
+    ],
+    [
+     27.5,
+     -19.0
+    ],
+    [
+     22.0,
+     -13.5
+    ],
+    [
+     23.5,
+     -12.0
+    ],
+    [
+     20.5,
+     -9.0
+    ],
+    [
+     22.5,
+     -7.0
+    ],
+    [
+     -5.0,
+     15.0
+    ],
+    [
+     -12.5,
+     23.5
+    ],
+    [
+     -20.0,
+     16.0
+    ],
+    [
+     5.0,
+     -8.5
+    ],
+    [
+     7.5,
+     -6.0
+    ],
+    [
+     19.0,
+     -17.0
+    ],
+    [
+     18.0,
+     -18.0
+    ],
+    [
+     24.5,
+     -24.5
+    ],
+    [
+     10.5,
+     -38.5
+    ],
+    [
+     4.5,
+     -32.0
+    ]
+   ],
+   "min": 0,
+   "top": 7.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/617990575"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

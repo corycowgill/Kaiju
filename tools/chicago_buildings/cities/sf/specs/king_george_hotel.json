@@ -1,0 +1,120 @@
+{
+ "id": "king_george_hotel",
+ "building": "b2151",
+ "name": "King George Hotel",
+ "address": "347;349;351;353;357;373 Geary Street",
+ "replaces": [
+  "b2151"
+ ],
+ "heightM": 26.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.5,
+     16.5
+    ],
+    [
+     44.0,
+     10.0
+    ],
+    [
+     37.5,
+     -30.0
+    ],
+    [
+     -10.5,
+     -22.0
+    ],
+    [
+     -9.0,
+     -13.5
+    ],
+    [
+     -7.0,
+     -13.5
+    ],
+    [
+     -4.5,
+     0.5
+    ],
+    [
+     -7.0,
+     1.0
+    ],
+    [
+     -6.0,
+     6.5
+    ],
+    [
+     2.0,
+     5.0
+    ],
+    [
+     2.5,
+     9.5
+    ],
+    [
+     -8.0,
+     11.0
+    ],
+    [
+     -8.5,
+     9.5
+    ],
+    [
+     -15.5,
+     10.5
+    ],
+    [
+     -15.5,
+     12.0
+    ],
+    [
+     -30.0,
+     14.5
+    ],
+    [
+     -30.0,
+     13.0
+    ],
+    [
+     -39.5,
+     14.5
+    ],
+    [
+     -38.5,
+     24.5
+    ],
+    [
+     -14.0,
+     20.5
+    ],
+    [
+     -13.0,
+     26.5
+    ],
+    [
+     4.5,
+     23.5
+    ]
+   ],
+   "min": 0,
+   "top": 26.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35024386"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

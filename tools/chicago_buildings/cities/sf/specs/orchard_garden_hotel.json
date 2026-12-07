@@ -1,0 +1,81 @@
+{
+ "id": "orchard_garden_hotel",
+ "building": "b1777",
+ "name": "Orchard Garden Hotel",
+ "address": "466 Bush Street",
+ "replaces": [
+  "b1777"
+ ],
+ "heightM": 24.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     0.5,
+     -19.0
+    ],
+    [
+     -6.0,
+     -18.0
+    ],
+    [
+     -6.5,
+     -21.0
+    ],
+    [
+     -9.5,
+     -20.5
+    ],
+    [
+     -6.0,
+     -1.0
+    ],
+    [
+     -11.5,
+     0.0
+    ],
+    [
+     -8.0,
+     23.0
+    ],
+    [
+     14.5,
+     19.5
+    ],
+    [
+     9.0,
+     -14.0
+    ],
+    [
+     5.0,
+     -13.5
+    ],
+    [
+     4.5,
+     -15.0
+    ],
+    [
+     1.0,
+     -14.5
+    ]
+   ],
+   "min": 0,
+   "top": 24.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260279404",
+  "Wikidata Q111393383"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,60 @@
+{
+ "building": "b1239",
+ "name": "Gate B",
+ "osmRef": "way/288511114",
+ "layout": {
+  "xz": [
+   194.5,
+   -82.3
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    24.5,
+    -23.0
+   ],
+   [
+    -3.5,
+    -2.5
+   ],
+   [
+    -2.5,
+    -1.0
+   ],
+   [
+    -28.0,
+    18.0
+   ],
+   [
+    -26.0,
+    21.5
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    29.0,
+    -17.0
+   ]
+  ],
+  "areaM2": 387
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Gate B",
+  "building": "roof",
+  "height": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0,
+  "osm": 6.0
+ }
+}

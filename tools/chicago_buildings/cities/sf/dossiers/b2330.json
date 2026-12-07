@@ -1,0 +1,48 @@
+{
+ "building": "b2330",
+ "name": "Tenderloin Recreation Center",
+ "osmRef": "way/71209420",
+ "layout": {
+  "xz": [
+   -196.0,
+   181.8
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    13.0,
+    17.0
+   ],
+   [
+    7.0,
+    -20.5
+   ],
+   [
+    -13.0,
+    -17.5
+   ],
+   [
+    -7.5,
+    20.0
+   ]
+  ],
+  "areaM2": 777
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Tenderloin Recreation Center",
+  "addr:housenumber": "570",
+  "addr:street": "Ellis Street",
+  "building": "yes",
+  "height": "10",
+  "website": "https://sfrecpark.org/destination/tenderloin-rec-center-park/",
+  "amenity": "community_centre"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0,
+  "osm": 10.0
+ }
+}

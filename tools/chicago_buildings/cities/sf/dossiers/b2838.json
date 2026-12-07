@@ -1,0 +1,61 @@
+{
+ "building": "b2838",
+ "name": "Foundation",
+ "osmRef": "way/216220333",
+ "layout": {
+  "xz": [
+   106.7,
+   314.7
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    25.0,
+    -16.5
+   ],
+   [
+    3.5,
+    -38.0
+   ],
+   [
+    -29.0,
+    -5.5
+   ],
+   [
+    -28.0,
+    -4.5
+   ],
+   [
+    -37.5,
+    4.5
+   ],
+   [
+    -4.0,
+    38.0
+   ],
+   [
+    16.0,
+    18.5
+   ],
+   [
+    3.0,
+    5.5
+   ]
+  ],
+  "areaM2": 2288
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "629;633",
+  "addr:street": "Bryant Street",
+  "building": "yes",
+  "height": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.0,
+  "osm": 8.0
+ }
+}

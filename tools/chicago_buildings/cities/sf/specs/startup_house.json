@@ -1,0 +1,56 @@
+{
+ "id": "startup_house",
+ "building": "b2772",
+ "name": "StartUp House",
+ "address": "185 Clara Street",
+ "replaces": [
+  "b2772"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     10.0,
+     -43.0
+    ],
+    [
+     -43.5,
+     8.0
+    ],
+    [
+     -27.0,
+     26.0
+    ],
+    [
+     -22.5,
+     21.5
+    ],
+    [
+     -5.5,
+     39.0
+    ],
+    [
+     44.0,
+     -9.0
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/170706450"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

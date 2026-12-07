@@ -1,0 +1,71 @@
+{
+ "building": "b3120",
+ "name": "San Francisco Fire Station 36",
+ "osmRef": "way/256728885",
+ "layout": {
+  "xz": [
+   -293.8,
+   400.9
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -6.0,
+    9.5
+   ],
+   [
+    -5.5,
+    9.5
+   ],
+   [
+    -5.0,
+    13.0
+   ],
+   [
+    0.0,
+    12.0
+   ],
+   [
+    1.0,
+    18.5
+   ],
+   [
+    15.5,
+    16.5
+   ],
+   [
+    9.5,
+    -21.0
+   ],
+   [
+    -15.5,
+    -16.5
+   ],
+   [
+    -12.0,
+    8.0
+   ],
+   [
+    -6.0,
+    7.0
+   ]
+  ],
+  "areaM2": 854
+ },
+ "podiums": [],
+ "osm": {
+  "name": "San Francisco Fire Station 36",
+  "addr:housenumber": "109",
+  "addr:street": "Oak Street",
+  "building": "yes",
+  "height": "10",
+  "amenity": "fire_station"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0,
+  "osm": 10.0
+ }
+}

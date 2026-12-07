@@ -1,0 +1,73 @@
+{
+ "building": "b1311",
+ "name": "Alioto - Veronese Building",
+ "osmRef": "way/148668322",
+ "layout": {
+  "xz": [
+   24.6,
+   -67.2
+  ],
+  "heightM": 12.5,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x10 (area-weighted)",
+  "footprint": [
+   [
+    -26.0,
+    -38.0
+   ],
+   [
+    -13.0,
+    42.0
+   ],
+   [
+    -10.5,
+    44.0
+   ],
+   [
+    26.0,
+    38.0
+   ],
+   [
+    13.0,
+    -44.0
+   ]
+  ],
+  "areaM2": 3268
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [
+  {
+   "osm": "way/148666778",
+   "poly": [
+    [
+     -19.3,
+     2.94
+    ],
+    [
+     -17.7,
+     12.66
+    ],
+    [
+     3.27,
+     9.25
+    ],
+    [
+     1.68,
+     -0.46
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 209
+  }
+ ],
+ "partsCoverage": 0.06,
+ "partsTopM": 10.0,
+ "heights": {
+  "layout": 12.5,
+  "parts": 10.0
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "building": "b2452",
+ "name": "Red Coach Motor Lodge",
+ "osmRef": "way/260133492",
+ "layout": {
+  "xz": [
+   -265.9,
+   215.0
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    3.5,
+    -0.5
+   ],
+   [
+    21.0,
+    -3.5
+   ],
+   [
+    18.0,
+    -21.5
+   ],
+   [
+    -23.5,
+    -15.0
+   ],
+   [
+    -22.0,
+    -6.0
+   ],
+   [
+    -19.5,
+    -6.5
+   ],
+   [
+    -18.0,
+    -6.0
+   ],
+   [
+    -18.0,
+    -3.0
+   ],
+   [
+    -18.5,
+    -2.0
+   ],
+   [
+    -21.5,
+    -1.5
+   ],
+   [
+    -20.0,
+    7.5
+   ],
+   [
+    -17.0,
+    7.0
+   ],
+   [
+    -16.5,
+    11.0
+   ],
+   [
+    -19.5,
+    11.5
+   ],
+   [
+    -18.0,
+    21.5
+   ],
+   [
+    6.5,
+    17.5
+   ]
+  ],
+  "areaM2": 1200
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Red Coach Motor Lodge",
+  "addr:housenumber": "700",
+  "addr:street": "Eddy Street",
+  "building": "yes",
+  "height": "12",
+  "tourism": "motel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0,
+  "osm": 12.0
+ }
+}

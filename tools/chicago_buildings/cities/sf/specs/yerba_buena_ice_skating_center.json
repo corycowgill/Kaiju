@@ -1,0 +1,72 @@
+{
+ "id": "yerba_buena_ice_skating_center",
+ "building": "b2478",
+ "name": "Yerba Buena Ice Skating Center",
+ "address": "",
+ "replaces": [
+  "b2478"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -39.0,
+     3.0
+    ],
+    [
+     -9.5,
+     33.0
+    ],
+    [
+     -14.0,
+     37.0
+    ],
+    [
+     -12.5,
+     38.5
+    ],
+    [
+     -14.5,
+     40.5
+    ],
+    [
+     -10.0,
+     45.5
+    ],
+    [
+     -3.0,
+     39.0
+    ],
+    [
+     -7.5,
+     34.5
+    ],
+    [
+     41.0,
+     -14.0
+    ],
+    [
+     9.5,
+     -45.5
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/27572497"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

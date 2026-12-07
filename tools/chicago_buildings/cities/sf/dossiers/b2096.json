@@ -1,0 +1,70 @@
+{
+ "building": "b2096",
+ "name": "Galvanize",
+ "osmRef": "way/256972185",
+ "layout": {
+  "xz": [
+   137.1,
+   121.3
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    9.5,
+    -44.5
+   ],
+   [
+    -44.5,
+    9.0
+   ],
+   [
+    -9.5,
+    45.0
+   ],
+   [
+    7.0,
+    29.0
+   ],
+   [
+    -11.0,
+    10.5
+   ],
+   [
+    0.5,
+    0.0
+   ],
+   [
+    18.0,
+    18.0
+   ],
+   [
+    34.0,
+    2.5
+   ],
+   [
+    16.0,
+    -15.5
+   ],
+   [
+    27.5,
+    -26.5
+   ]
+  ],
+  "areaM2": 3055
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Galvanize",
+  "addr:housenumber": "543",
+  "addr:street": "Howard Street",
+  "building": "yes",
+  "height": "19"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0,
+  "osm": 19.0
+ }
+}

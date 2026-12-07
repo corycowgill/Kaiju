@@ -1,0 +1,187 @@
+{
+ "building": "b2010",
+ "name": "Bohemian Club",
+ "osmRef": "way/48995281",
+ "layout": {
+  "xz": [
+   -116.2,
+   101.4
+  ],
+  "heightM": 26.0,
+  "levels": 8,
+  "heightSource": "osm:height merged x8 (area-weighted)",
+  "footprint": [
+   [
+    -2.5,
+    -4.0
+   ],
+   [
+    13.0,
+    -6.5
+   ],
+   [
+    9.0,
+    -30.5
+   ],
+   [
+    14.0,
+    -31.0
+   ],
+   [
+    18.0,
+    -5.5
+   ],
+   [
+    29.5,
+    -7.5
+   ],
+   [
+    27.0,
+    -21.0
+   ],
+   [
+    49.5,
+    -24.5
+   ],
+   [
+    45.0,
+    -50.5
+   ],
+   [
+    -59.0,
+    -33.5
+   ],
+   [
+    -55.0,
+    -9.0
+   ],
+   [
+    -41.5,
+    -11.0
+   ],
+   [
+    -41.5,
+    -13.5
+   ],
+   [
+    -27.5,
+    -16.0
+   ],
+   [
+    -26.5,
+    -9.5
+   ],
+   [
+    -54.0,
+    -5.0
+   ],
+   [
+    -44.5,
+    50.0
+   ],
+   [
+    36.0,
+    36.5
+   ],
+   [
+    29.0,
+    -5.0
+   ],
+   [
+    -2.0,
+    0.0
+   ]
+  ],
+  "areaM2": 7175
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bohemian Club",
+  "addr:housenumber": "624",
+  "addr:street": "Taylor Street",
+  "building": "yes",
+  "height": "27",
+  "wikidata": "Q1091018"
+ },
+ "parts": [
+  {
+   "osm": "way/1261989563",
+   "poly": [
+    [
+     17.42,
+     -2.99
+    ],
+    [
+     -2.06,
+     0.15
+    ],
+    [
+     -18.92,
+     2.9
+    ],
+    [
+     -11.8,
+     44.62
+    ],
+    [
+     24.43,
+     38.52
+    ]
+   ],
+   "top": 27.0,
+   "min": 0.0,
+   "areaM2": 1553
+  },
+  {
+   "osm": "way/939468977",
+   "poly": [
+    [
+     17.42,
+     -2.99
+    ],
+    [
+     29.11,
+     -4.96
+    ],
+    [
+     29.53,
+     -3.88
+    ],
+    [
+     36.17,
+     36.51
+    ],
+    [
+     24.43,
+     38.52
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 505
+  }
+ ],
+ "partsCoverage": 0.29,
+ "partsTopM": 27.0,
+ "wikidata": {
+  "id": "Q1091018",
+  "label": "Bohemian Club",
+  "description": "private gentlemen's club in California",
+  "year": "1872",
+  "images": [
+   "Bohemian Club, San Francisco.jpg",
+   "BohemianClubOwl2.jpg"
+  ],
+  "enwiki": "Bohemian Club"
+ },
+ "wikipedia": {
+  "title": "Bohemian Club",
+  "infoboxImage": "BohemianClubOwl2.jpg",
+  "lead": "The Bohemian Club is a private club with two locations: a city clubhouse in the Nob Hill district of San Francisco, California, and the Bohemian Grove, a retreat north of the city in Sonoma County. Founded in 1872 from a regular meeting of journalists, artists, and musicians, it soon began to accept businessmen and entrepreneurs as permanent members, as well as offering temporary membership to university presidents (notably Berkeley and Stanford) and military commanders who were serving in the San Francisco Bay Area. Today, the club has a membership of many local and global leaders, including artists, musicians, businessmen, and politicians. Membership remains restricted to men only."
+ },
+ "heights": {
+  "layout": 26.0,
+  "osm": 27.0,
+  "parts": 27.0
+ }
+}

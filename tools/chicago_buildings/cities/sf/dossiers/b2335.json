@@ -1,0 +1,53 @@
+{
+ "building": "b2335",
+ "name": "Accurate Appliance",
+ "osmRef": "way/256054986",
+ "layout": {
+  "xz": [
+   -270.8,
+   184.9
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -23.5,
+    -14.5
+   ],
+   [
+    -18.0,
+    21.5
+   ],
+   [
+    -6.0,
+    19.5
+   ],
+   [
+    -7.0,
+    10.5
+   ],
+   [
+    22.0,
+    6.0
+   ],
+   [
+    17.5,
+    -21.5
+   ]
+  ],
+  "areaM2": 1262
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "843",
+  "addr:street": "Polk Street",
+  "building": "yes",
+  "height": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0,
+  "osm": 4.0
+ }
+}

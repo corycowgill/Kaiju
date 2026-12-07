@@ -1,0 +1,79 @@
+{
+ "building": "b2687",
+ "name": "The Rose",
+ "osmRef": "way/256029745",
+ "layout": {
+  "xz": [
+   -63.6,
+   269.9
+  ],
+  "heightM": 16.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -2.0,
+    19.5
+   ],
+   [
+    19.5,
+    -1.5
+   ],
+   [
+    12.5,
+    -9.0
+   ],
+   [
+    11.0,
+    -8.0
+   ],
+   [
+    4.5,
+    -14.5
+   ],
+   [
+    5.5,
+    -15.5
+   ],
+   [
+    2.0,
+    -19.5
+   ],
+   [
+    -3.0,
+    -14.0
+   ],
+   [
+    -2.0,
+    -13.0
+   ],
+   [
+    -12.0,
+    -3.5
+   ],
+   [
+    -13.0,
+    -4.5
+   ],
+   [
+    -19.5,
+    2.0
+   ]
+  ],
+  "areaM2": 715
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Rose",
+  "addr:housenumber": "125",
+  "addr:street": "6th Street",
+  "building": "yes",
+  "height": "16",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0,
+  "osm": 16.0
+ }
+}

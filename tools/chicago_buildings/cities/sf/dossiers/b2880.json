@@ -1,0 +1,47 @@
+{
+ "building": "b2880",
+ "name": "Heublein Building",
+ "osmRef": "way/148325261",
+ "layout": {
+  "xz": [
+   152.5,
+   328.5
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -44.5,
+    -15.0
+   ],
+   [
+    14.5,
+    44.5
+   ],
+   [
+    44.5,
+    15.5
+   ],
+   [
+    -15.0,
+    -43.5
+   ]
+  ],
+  "areaM2": 3466
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Heublein Building",
+  "addr:housenumber": "601",
+  "addr:street": "4th Street",
+  "building": "apartments",
+  "height": "15",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0,
+  "osm": 15.0
+ }
+}

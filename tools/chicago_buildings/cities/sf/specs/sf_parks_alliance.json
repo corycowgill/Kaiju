@@ -1,0 +1,172 @@
+{
+ "id": "sf_parks_alliance",
+ "building": "b2924",
+ "name": "SF Parks Alliance",
+ "address": "1062 Folsom Street",
+ "replaces": [
+  "b2924"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -31.5,
+     -10.0
+    ],
+    [
+     -23.5,
+     -3.5
+    ],
+    [
+     -24.0,
+     -2.5
+    ],
+    [
+     -22.5,
+     -1.0
+    ],
+    [
+     -21.5,
+     -1.0
+    ],
+    [
+     -19.5,
+     0.5
+    ],
+    [
+     -20.0,
+     1.5
+    ],
+    [
+     -18.5,
+     3.0
+    ],
+    [
+     -17.5,
+     3.0
+    ],
+    [
+     -10.5,
+     10.5
+    ],
+    [
+     -10.0,
+     10.0
+    ],
+    [
+     -4.0,
+     16.0
+    ],
+    [
+     -4.5,
+     16.5
+    ],
+    [
+     -2.0,
+     19.0
+    ],
+    [
+     -1.5,
+     18.5
+    ],
+    [
+     17.0,
+     38.5
+    ],
+    [
+     39.0,
+     17.0
+    ],
+    [
+     21.5,
+     -0.5
+    ],
+    [
+     16.0,
+     5.0
+    ],
+    [
+     1.0,
+     -11.0
+    ],
+    [
+     -5.0,
+     -5.5
+    ],
+    [
+     -7.5,
+     -8.0
+    ],
+    [
+     -8.5,
+     -6.5
+    ],
+    [
+     -14.0,
+     -12.0
+    ],
+    [
+     -13.0,
+     -13.5
+    ],
+    [
+     -15.5,
+     -15.5
+    ],
+    [
+     -14.5,
+     -16.5
+    ],
+    [
+     -17.5,
+     -20.0
+    ],
+    [
+     -16.0,
+     -21.5
+    ],
+    [
+     -18.5,
+     -24.5
+    ],
+    [
+     -17.0,
+     -26.0
+    ],
+    [
+     -22.5,
+     -31.5
+    ],
+    [
+     -31.0,
+     -23.0
+    ],
+    [
+     -33.0,
+     -22.5
+    ],
+    [
+     -38.0,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260351193"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

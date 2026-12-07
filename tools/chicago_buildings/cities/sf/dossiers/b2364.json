@@ -1,0 +1,54 @@
+{
+ "building": "b2364",
+ "name": "The Senator",
+ "osmRef": "way/259977213",
+ "layout": {
+  "xz": [
+   -182.5,
+   192.4
+  ],
+  "heightM": 23.0,
+  "levels": 7,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -12.0,
+    -18.0
+   ],
+   [
+    -10.0,
+    -6.0
+   ],
+   [
+    -7.5,
+    -6.0
+   ],
+   [
+    -3.0,
+    21.0
+   ],
+   [
+    11.5,
+    18.5
+   ],
+   [
+    5.0,
+    -21.0
+   ]
+  ],
+  "areaM2": 621
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Senator",
+  "addr:housenumber": "515",
+  "addr:street": "Ellis Street",
+  "building": "yes",
+  "height": "23"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.0,
+  "osm": 23.0
+ }
+}

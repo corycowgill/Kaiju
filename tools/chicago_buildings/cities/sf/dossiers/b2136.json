@@ -1,0 +1,43 @@
+{
+ "building": "b2136",
+ "name": "Hotel Stratford",
+ "osmRef": "way/35174693",
+ "layout": {
+  "xz": [
+   -60.3,
+   130.6
+  ],
+  "heightM": 27.0,
+  "levels": 8,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    7.5,
+    -22.5
+   ],
+   [
+    -14.5,
+    -19.0
+   ],
+   [
+    -8.0,
+    22.5
+   ],
+   [
+    14.0,
+    19.0
+   ]
+  ],
+  "areaM2": 936
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "27"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 27.0,
+  "osm": 27.0
+ }
+}

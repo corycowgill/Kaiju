@@ -1,0 +1,53 @@
+{
+ "building": "b2892",
+ "name": "The Kelsey Civic Center",
+ "osmRef": "way/1547771521",
+ "layout": {
+  "xz": [
+   -260.9,
+   333.9
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    28.0,
+    3.0
+   ],
+   [
+    26.5,
+    -8.0
+   ],
+   [
+    4.5,
+    -4.5
+   ],
+   [
+    3.5,
+    -8.5
+   ],
+   [
+    -27.5,
+    -3.5
+   ],
+   [
+    -25.5,
+    12.0
+   ]
+  ],
+  "areaM2": 744
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Kelsey Civic Center",
+  "addr:housenumber": "240",
+  "addr:street": "Van Ness Avenue",
+  "building": "yes",
+  "website": "https://thekelsey.org/projects/civic-center/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

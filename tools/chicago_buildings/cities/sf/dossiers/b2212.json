@@ -1,0 +1,70 @@
+{
+ "building": "b2212",
+ "name": "Gateway Inn",
+ "osmRef": "way/71504441",
+ "layout": {
+  "xz": [
+   -129.7,
+   150.2
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -32.0,
+    -16.5
+   ],
+   [
+    -25.5,
+    25.0
+   ],
+   [
+    0.0,
+    21.5
+   ],
+   [
+    -3.5,
+    -1.5
+   ],
+   [
+    -12.5,
+    0.0
+   ],
+   [
+    -13.0,
+    -4.5
+   ],
+   [
+    2.0,
+    -6.5
+   ],
+   [
+    3.5,
+    2.0
+   ],
+   [
+    29.0,
+    -1.5
+   ],
+   [
+    25.5,
+    -25.0
+   ]
+  ],
+  "areaM2": 1753
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "405;415",
+  "addr:street": "Taylor Street",
+  "building": "yes",
+  "height": "9",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5,
+  "osm": 9.0
+ }
+}

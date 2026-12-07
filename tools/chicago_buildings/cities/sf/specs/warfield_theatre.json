@@ -1,0 +1,96 @@
+{
+ "id": "warfield_theatre",
+ "building": "b2509",
+ "name": "Warfield Theatre",
+ "address": "982 Market Street",
+ "replaces": [
+  "b2509"
+ ],
+ "heightM": 22.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9c2b0",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.42,
+     15.88
+    ],
+    [
+     -18.35,
+     15.48
+    ],
+    [
+     -12.84,
+     18.86
+    ],
+    [
+     16.44,
+     -9.26
+    ],
+    [
+     23.79,
+     -2.18
+    ],
+    [
+     -9.88,
+     30.32
+    ],
+    [
+     -18.89,
+     31.71
+    ]
+   ],
+   "min": 0.0,
+   "top": 32.4
+  },
+  {
+   "poly": [
+    [
+     16.44,
+     -9.26
+    ],
+    [
+     0.28,
+     -24.8
+    ],
+    [
+     -0.14,
+     -28.82
+    ],
+    [
+     -27.84,
+     -24.28
+    ],
+    [
+     -21.42,
+     15.88
+    ],
+    [
+     -18.35,
+     15.48
+    ],
+    [
+     -12.84,
+     18.86
+    ]
+   ],
+   "min": 0.0,
+   "top": 10.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206723692",
+  "Wikidata Q7773549",
+  "Wikipedia: Warfield Theatre"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

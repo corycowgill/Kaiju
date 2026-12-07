@@ -1,0 +1,68 @@
+{
+ "building": "b2217",
+ "name": "The Elevated Shops Building",
+ "osmRef": "way/147689078",
+ "layout": {
+  "xz": [
+   -54.2,
+   150.7
+  ],
+  "heightM": 24.0,
+  "levels": 7,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    29.0,
+    16.0
+   ],
+   [
+    23.0,
+    -23.0
+   ],
+   [
+    5.0,
+    -20.5
+   ],
+   [
+    6.0,
+    -16.0
+   ],
+   [
+    -1.0,
+    -15.0
+   ],
+   [
+    -1.5,
+    -19.0
+   ],
+   [
+    -9.5,
+    -18.0
+   ],
+   [
+    -9.5,
+    -19.5
+   ],
+   [
+    -29.5,
+    -16.5
+   ],
+   [
+    -23.0,
+    24.0
+   ]
+  ],
+  "areaM2": 2084
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Elevated Shops Building",
+  "building": "yes",
+  "height": "24"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.0,
+  "osm": 24.0
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "building": "b2708",
+ "name": "Sunnyside Hotel",
+ "osmRef": "way/169305432",
+ "layout": {
+  "xz": [
+   -58.2,
+   274.6
+  ],
+  "heightM": 15.5,
+  "levels": 5,
+  "heightSource": "datasf:hgt_median_m merged x3 (area-weighted)",
+  "footprint": [
+   [
+    20.0,
+    -5.5
+   ],
+   [
+    4.5,
+    -21.5
+   ],
+   [
+    -21.0,
+    4.5
+   ],
+   [
+    -4.5,
+    21.0
+   ],
+   [
+    3.0,
+    14.0
+   ],
+   [
+    2.0,
+    12.5
+   ],
+   [
+    5.0,
+    9.5
+   ],
+   [
+    6.0,
+    10.5
+   ],
+   [
+    10.5,
+    6.5
+   ],
+   [
+    9.0,
+    5.0
+   ]
+  ],
+  "areaM2": 824
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Sunnyside Hotel",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.5
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "id": "the_biltmore_apartments",
+ "building": "b1939",
+ "name": "The Biltmore Apartments",
+ "address": "",
+ "replaces": [
+  "b1939"
+ ],
+ "heightM": 18.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.5,
+     -18.5
+    ],
+    [
+     -20.5,
+     -18.0
+    ],
+    [
+     -17.0,
+     2.5
+    ],
+    [
+     -7.5,
+     1.0
+    ],
+    [
+     -7.5,
+     -1.0
+    ],
+    [
+     -4.5,
+     -1.5
+    ],
+    [
+     -3.0,
+     6.0
+    ],
+    [
+     -20.5,
+     8.5
+    ],
+    [
+     -18.5,
+     19.0
+    ],
+    [
+     -16.0,
+     18.5
+    ],
+    [
+     -14.0,
+     32.0
+    ],
+    [
+     -16.5,
+     32.5
+    ],
+    [
+     -14.5,
+     45.0
+    ],
+    [
+     27.5,
+     38.0
+    ],
+    [
+     23.0,
+     10.0
+    ],
+    [
+     -2.0,
+     14.0
+    ],
+    [
+     -2.5,
+     11.5
+    ],
+    [
+     22.5,
+     7.5
+    ],
+    [
+     14.5,
+     -45.0
+    ],
+    [
+     -21.0,
+     -39.5
+    ]
+   ],
+   "min": 0,
+   "top": 18.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/71515231"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

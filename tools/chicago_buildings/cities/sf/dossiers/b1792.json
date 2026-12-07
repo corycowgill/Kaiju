@@ -1,0 +1,46 @@
+{
+ "building": "b1792",
+ "name": "Fremont Center",
+ "osmRef": "way/159280393",
+ "layout": {
+  "xz": [
+   119.8,
+   50.1
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -25.0,
+    8.0
+   ],
+   [
+    -8.0,
+    25.0
+   ],
+   [
+    25.0,
+    -8.0
+   ],
+   [
+    8.0,
+    -25.0
+   ]
+  ],
+  "areaM2": 1122
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Fremont Center",
+  "addr:housenumber": "50",
+  "addr:street": "Fremont Street",
+  "building": "yes",
+  "height": "12 m"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0,
+  "osm": 12.0
+ }
+}

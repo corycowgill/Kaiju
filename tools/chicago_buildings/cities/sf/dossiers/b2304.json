@@ -1,0 +1,102 @@
+{
+ "building": "b2304",
+ "name": "Arlington Residences",
+ "osmRef": "relation/2319081",
+ "layout": {
+  "xz": [
+   -166.4,
+   172.9
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "osm:height+osm:levels merged x9 (area-weighted)",
+  "footprint": [
+   [
+    -18.0,
+    -18.0
+   ],
+   [
+    -21.5,
+    -39.0
+   ],
+   [
+    -49.0,
+    -34.5
+   ],
+   [
+    -46.0,
+    -16.5
+   ],
+   [
+    -27.5,
+    -19.5
+   ],
+   [
+    -27.0,
+    -17.0
+   ],
+   [
+    -46.0,
+    -14.0
+   ],
+   [
+    -36.0,
+    48.5
+   ],
+   [
+    49.0,
+    35.0
+   ],
+   [
+    43.0,
+    -1.0
+   ],
+   [
+    35.5,
+    0.5
+   ],
+   [
+    36.0,
+    3.5
+   ],
+   [
+    25.0,
+    5.5
+   ],
+   [
+    24.5,
+    2.0
+   ],
+   [
+    0.5,
+    5.5
+   ],
+   [
+    -0.5,
+    -0.5
+   ],
+   [
+    -4.5,
+    0.5
+   ],
+   [
+    -7.5,
+    -20.0
+   ]
+  ],
+  "areaM2": 4693
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Arlington Residences",
+  "addr:housenumber": "480",
+  "addr:street": "Ellis Street",
+  "building": "yes",
+  "building:levels": "4",
+  "website": "https://www.mercyhousing.org/california/arlington-hotel/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0
+ }
+}

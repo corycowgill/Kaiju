@@ -1,0 +1,58 @@
+{
+ "id": "saybrook_university",
+ "building": "b1116",
+ "name": "Saybrook University",
+ "address": "733 Front Street",
+ "replaces": [
+  "b1116"
+ ],
+ "heightM": 18.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -0.5,
+     0.5
+    ],
+    [
+     -41.5,
+     7.0
+    ],
+    [
+     -34.5,
+     48.0
+    ],
+    [
+     48.0,
+     35.0
+    ],
+    [
+     34.5,
+     -48.5
+    ],
+    [
+     -7.5,
+     -41.5
+    ]
+   ],
+   "min": 0,
+   "top": 18.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32947670",
+  "Wikidata Q7429134",
+  "Wikipedia: Saybrook University"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

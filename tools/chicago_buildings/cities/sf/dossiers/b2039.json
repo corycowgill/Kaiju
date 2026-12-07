@@ -1,0 +1,43 @@
+{
+ "building": "b2039",
+ "name": "Hawthorn",
+ "osmRef": "way/147689076",
+ "layout": {
+  "xz": [
+   -2.1,
+   108.9
+  ],
+  "heightM": 24.0,
+  "levels": 7,
+  "heightSource": "datasf:hgt_median_m+heuristic:neighbour-median+osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -29.5,
+    23.5
+   ],
+   [
+    35.5,
+    13.0
+   ],
+   [
+    29.5,
+    -24.0
+   ],
+   [
+    -35.5,
+    -13.5
+   ]
+  ],
+  "areaM2": 2468
+ },
+ "podiums": [],
+ "osm": {
+  "building": "commercial",
+  "height": "30"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.0,
+  "osm": 30.0
+ }
+}

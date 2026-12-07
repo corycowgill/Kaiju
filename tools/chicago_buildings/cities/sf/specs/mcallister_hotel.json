@@ -1,0 +1,136 @@
+{
+ "id": "mcallister_hotel",
+ "building": "b2680",
+ "name": "McAllister Hotel",
+ "address": "",
+ "replaces": [
+  "b2680"
+ ],
+ "heightM": 17.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     -18.5
+    ],
+    [
+     -18.0,
+     -16.5
+    ],
+    [
+     -25.5,
+     -15.5
+    ],
+    [
+     -26.0,
+     -17.5
+    ],
+    [
+     -33.5,
+     -16.5
+    ],
+    [
+     -31.0,
+     -0.5
+    ],
+    [
+     -23.0,
+     -2.0
+    ],
+    [
+     -23.5,
+     -5.0
+    ],
+    [
+     -13.0,
+     -6.5
+    ],
+    [
+     -12.5,
+     -3.5
+    ],
+    [
+     -20.0,
+     -2.5
+    ],
+    [
+     -18.0,
+     12.0
+    ],
+    [
+     -0.5,
+     9.0
+    ],
+    [
+     0.5,
+     15.0
+    ],
+    [
+     -1.5,
+     15.0
+    ],
+    [
+     -0.5,
+     21.5
+    ],
+    [
+     17.0,
+     18.5
+    ],
+    [
+     17.0,
+     19.5
+    ],
+    [
+     28.0,
+     17.0
+    ],
+    [
+     28.5,
+     17.5
+    ],
+    [
+     33.0,
+     16.0
+    ],
+    [
+     27.0,
+     -22.0
+    ],
+    [
+     8.5,
+     -19.0
+    ],
+    [
+     10.5,
+     -9.5
+    ],
+    [
+     -7.5,
+     -6.5
+    ],
+    [
+     -9.5,
+     -20.0
+    ]
+   ],
+   "min": 0,
+   "top": 17.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/165846559"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

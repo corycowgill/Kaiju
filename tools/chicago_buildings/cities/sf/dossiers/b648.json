@@ -1,0 +1,42 @@
+{
+ "building": "b648",
+ "name": "North Beach Swimming Pool",
+ "osmRef": "way/70948785",
+ "layout": {
+  "xz": [
+   -139.8,
+   -215.4
+  ],
+  "heightM": 5.5,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -19.5,
+    -10.5
+   ],
+   [
+    -15.5,
+    15.5
+   ],
+   [
+    19.5,
+    10.0
+   ],
+   [
+    15.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 932
+ },
+ "podiums": [],
+ "osm": {
+  "name": "North Beach Swimming Pool",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.5
+ }
+}

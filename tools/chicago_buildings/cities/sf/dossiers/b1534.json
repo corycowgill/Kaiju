@@ -1,0 +1,61 @@
+{
+ "building": "b1534",
+ "name": "House of Prime Rib",
+ "osmRef": "way/257802449",
+ "layout": {
+  "xz": [
+   -318.0,
+   -12.3
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -24.5,
+    -35.0
+   ],
+   [
+    -12.0,
+    41.0
+   ],
+   [
+    20.5,
+    36.0
+   ],
+   [
+    16.0,
+    9.0
+   ],
+   [
+    20.5,
+    8.5
+   ],
+   [
+    16.5,
+    -14.5
+   ],
+   [
+    13.0,
+    -14.0
+   ],
+   [
+    9.0,
+    -41.0
+   ]
+  ],
+  "areaM2": 2672
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1920",
+  "addr:street": "Van Ness Avenue",
+  "building": "retail",
+  "height": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0,
+  "osm": 7.0
+ }
+}

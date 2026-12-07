@@ -1,0 +1,49 @@
+{
+ "id": "consulate_general_of_mexico_san_francisc",
+ "building": "b2162",
+ "name": "Consulate General of Mexico, San Francisco",
+ "address": "532 Folsom Street",
+ "replaces": [
+  "b2162"
+ ],
+ "heightM": 21.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     25.5,
+     7.5
+    ],
+    [
+     -8.5,
+     -25.0
+    ],
+    [
+     -25.5,
+     -7.5
+    ],
+    [
+     7.0,
+     25.0
+    ]
+   ],
+   "min": 0,
+   "top": 21.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/114709401",
+  "Wikidata Q5164568"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

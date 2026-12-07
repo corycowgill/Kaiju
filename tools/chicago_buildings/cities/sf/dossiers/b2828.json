@@ -1,0 +1,112 @@
+{
+ "building": "b2828",
+ "name": "San Francisco Federal Building Annex",
+ "osmRef": "way/783200256",
+ "layout": {
+  "xz": [
+   -134.8,
+   312.2
+  ],
+  "heightM": 20.0,
+  "levels": 6,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -38.5,
+    -14.5
+   ],
+   [
+    14.0,
+    38.5
+   ],
+   [
+    39.5,
+    15.0
+   ],
+   [
+    -14.0,
+    -39.5
+   ]
+  ],
+  "areaM2": 2629
+ },
+ "podiums": [],
+ "osm": {
+  "name": "San Francisco Federal Building Annex",
+  "building": "office",
+  "building:levels": "5",
+  "wikidata": "Q7414007",
+  "wikipedia": "en:San Francisco Federal Building"
+ },
+ "parts": [
+  {
+   "osm": "way/783200256",
+   "poly": [
+    [
+     -14.06,
+     -39.28
+    ],
+    [
+     8.97,
+     -16.0
+    ],
+    [
+     19.66,
+     -5.14
+    ],
+    [
+     39.27,
+     14.78
+    ],
+    [
+     14.12,
+     38.73
+    ],
+    [
+     -38.52,
+     -14.4
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 2625,
+   "name": "San Francisco Federal Building Annex"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 18.0,
+ "wikidata": {
+  "id": "Q7414007",
+  "label": "San Francisco Federal Building",
+  "description": "government offices in San Francisco, California",
+  "floors": [
+   18
+  ],
+  "year": "2007",
+  "architect": [
+   "Thom Mayne"
+  ],
+  "style": [
+   "deconstructivism"
+  ],
+  "images": [
+   "San Francisco Federal Building.jpg"
+  ],
+  "commonsCategory": "San Francisco Federal Building",
+  "enwiki": "San Francisco Federal Building"
+ },
+ "wikipedia": {
+  "title": "San Francisco Federal Building",
+  "infoboxImage": "San Francisco Federal Building (main structure, seen from Mission and 7th, 2020).jpg",
+  "infobox": {
+   "architect": "Thom Mayne of MorphosisSmithGroup",
+   "architectural_style": "Deconstructivism",
+   "floor_count": "18"
+  },
+  "lead": "The Speaker Nancy Pelosi Federal Building, formally the San Francisco Federal Building, is an 18-story, building at the corner of Mission and 7th streets in the South of Market neighborhood of San Francisco, California. The federal building was designed by the Morphosis architectural firm, as a supplement to the Phillip Burton Federal Building several blocks away. Thom Mayne of Morphosis designed the building using a juxtaposition of gray concrete walls, perforated metal panels, and custom, faceted wood ceilings.\n\nThe building was designed to be a 'green' building consuming less than half the power of a standard office tower. Utilizing natural light to illuminate 80 percent of the building helped it achieve worldwide recognition as the first Federal Building to be certified under the USGBC's Leadership in Energy and Environmental Design (LEED) criteria. Its southern wall is draped with translucent panels of perforated stainless steel ( in size), intended to accumulate solar heat and thereby create an upward air flow, which in turn causes cooler air to enter the building through sensor-controlled windows, achieving an air conditioning effect.\n\nThe building features some elevators which stop on every third floor to promote employee interaction and health. Users of the building exit the elevators and walk either up or down one floor via stairs. There are also elevators which stop on every floor for users unable or unwilling to negotiate stairs."
+ },
+ "heights": {
+  "layout": 20.0,
+  "parts": 18.0
+ }
+}

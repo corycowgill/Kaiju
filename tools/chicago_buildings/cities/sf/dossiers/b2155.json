@@ -1,0 +1,158 @@
+{
+ "building": "b2155",
+ "name": "Alcazar Theatre",
+ "osmRef": "way/33570646",
+ "layout": {
+  "xz": [
+   -172.5,
+   135.3
+  ],
+  "heightM": 19.0,
+  "levels": 6,
+  "heightSource": "datasf:hgt_median_m+osm:height+osm:levels merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -21.5,
+    -0.5
+   ],
+   [
+    -18.0,
+    -1.0
+   ],
+   [
+    -15.5,
+    15.0
+   ],
+   [
+    -19.0,
+    15.5
+   ],
+   [
+    -18.0,
+    19.5
+   ],
+   [
+    -20.5,
+    20.0
+   ],
+   [
+    -22.0,
+    11.5
+   ],
+   [
+    -20.0,
+    11.0
+   ],
+   [
+    -21.5,
+    1.5
+   ],
+   [
+    -42.0,
+    5.0
+   ],
+   [
+    -38.0,
+    29.5
+   ],
+   [
+    -8.0,
+    25.0
+   ],
+   [
+    -8.5,
+    19.5
+   ],
+   [
+    -6.0,
+    19.0
+   ],
+   [
+    -5.0,
+    24.5
+   ],
+   [
+    46.0,
+    16.5
+   ],
+   [
+    42.5,
+    -2.0
+   ],
+   [
+    36.5,
+    -1.0
+   ],
+   [
+    36.5,
+    0.0
+   ],
+   [
+    33.0,
+    0.5
+   ],
+   [
+    31.5,
+    -9.0
+   ],
+   [
+    41.0,
+    -10.5
+   ],
+   [
+    38.0,
+    -30.0
+   ],
+   [
+    18.5,
+    -27.0
+   ],
+   [
+    20.0,
+    -18.5
+   ],
+   [
+    -23.0,
+    -10.5
+   ]
+  ],
+  "areaM2": 2937
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Alcazar Theatre",
+  "old_name": "Islam Temple",
+  "addr:housenumber": "650",
+  "addr:street": "Geary Street",
+  "building": "yes",
+  "wikidata": "Q4712986",
+  "wikipedia": "en:Alcazar Theatre (1976)",
+  "amenity": "theatre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4712986",
+  "label": "Alcazar Theatre",
+  "description": "theater (since 1976) in Geary Street, San Francisco, California, originally a Shriners masonic Temple",
+  "year": "1917",
+  "architect": [
+   "T. Paterson Ross"
+  ],
+  "images": [
+   "2017 Alcazar Theatre central section.jpg"
+  ],
+  "commonsCategory": "Alcazar Theatre (1976)",
+  "enwiki": "Alcazar Theatre (1976)"
+ },
+ "wikipedia": {
+  "title": "Alcazar Theatre (1976)",
+  "infoboxImage": "2017 Alcazar Theatre 650 Geary Street.jpg",
+  "infobox": {
+   "architect": "| owner ="
+  },
+  "lead": ":See also Alcazar Theatre (1885) and Alcazar Theatre (1911) for two earlier SF theaters.\n\nThe Alcazar Theatre is a 511-seat theatre located at 650 Geary Street, San Francisco, California. The venue is host to many touring productions of Broadway and Off Broadway plays, as well as variety, cabaret, comedians, and other theatrical events."
+ },
+ "heights": {
+  "layout": 19.0
+ }
+}

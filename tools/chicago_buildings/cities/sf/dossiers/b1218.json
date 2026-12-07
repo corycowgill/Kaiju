@@ -1,0 +1,48 @@
+{
+ "building": "b1218",
+ "name": "Revel Systems",
+ "osmRef": "way/256088654",
+ "layout": {
+  "xz": [
+   -7.1,
+   -84.5
+  ],
+  "heightM": 21.0,
+  "levels": 6,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -26.0,
+    -28.0
+   ],
+   [
+    -24.5,
+    -18.0
+   ],
+   [
+    26.0,
+    27.5
+   ],
+   [
+    21.5,
+    -7.5
+   ],
+   [
+    17.5,
+    -33.5
+   ]
+  ],
+  "areaM2": 1580
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Revel Systems",
+  "building": "yes",
+  "height": "21"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 21.0,
+  "osm": 21.0
+ }
+}

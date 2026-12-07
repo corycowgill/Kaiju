@@ -1,0 +1,54 @@
+{
+ "building": "b2839",
+ "name": "Hyatt Place San Francisco/Downtown",
+ "osmRef": "way/573287814",
+ "layout": {
+  "xz": [
+   215.2,
+   314.6
+  ],
+  "heightM": 20.0,
+  "levels": 6,
+  "heightSource": "heuristic:neighbour-median",
+  "footprint": [
+   [
+    4.0,
+    25.0
+   ],
+   [
+    25.0,
+    4.5
+   ],
+   [
+    -2.5,
+    -23.0
+   ],
+   [
+    -5.0,
+    -20.0
+   ],
+   [
+    -7.0,
+    -22.0
+   ],
+   [
+    -25.5,
+    -4.0
+   ]
+  ],
+  "areaM2": 1210
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hyatt Place San Francisco/Downtown",
+  "addr:housenumber": "701",
+  "addr:street": "3rd Street",
+  "building": "yes",
+  "website": "https://www.hyatt.com/hyatt-place/en-US/sfozs-hyatt-place-san-francisco-downtown",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.0
+ }
+}

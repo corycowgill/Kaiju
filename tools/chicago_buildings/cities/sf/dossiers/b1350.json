@@ -1,0 +1,129 @@
+{
+ "building": "b1350",
+ "name": "Golden Gateway Garage",
+ "osmRef": "way/1177704958",
+ "layout": {
+  "xz": [
+   92.5,
+   -58.1
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -96.0,
+    -20.5
+   ],
+   [
+    -84.5,
+    49.5
+   ],
+   [
+    96.0,
+    20.0
+   ],
+   [
+    84.5,
+    -50.0
+   ]
+  ],
+  "areaM2": 12974
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Golden Gateway Garage",
+  "building": "yes",
+  "building:levels": "2",
+  "website": "http://www.goldengatewaygarage.net/home.html"
+ },
+ "parts": [
+  {
+   "osm": "way/1391009947",
+   "poly": [
+    [
+     -5.55,
+     15.32
+    ],
+    [
+     8.79,
+     13.22
+    ],
+    [
+     2.4,
+     -25.65
+    ],
+    [
+     -11.47,
+     -23.56
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 561
+  },
+  {
+   "osm": "way/104682197",
+   "poly": [
+    [
+     -56.76,
+     -21.94
+    ],
+    [
+     -53.34,
+     0.2
+    ],
+    [
+     -69.15,
+     2.62
+    ],
+    [
+     -66.67,
+     18.78
+    ],
+    [
+     -50.7,
+     16.35
+    ],
+    [
+     -47.32,
+     38.25
+    ],
+    [
+     -66.83,
+     41.22
+    ],
+    [
+     -69.11,
+     26.5
+    ],
+    [
+     -82.16,
+     28.5
+    ],
+    [
+     -86.81,
+     -1.64
+    ],
+    [
+     -73.89,
+     -3.62
+    ],
+    [
+     -76.26,
+     -18.96
+    ]
+   ],
+   "top": 6.0,
+   "min": 3.0,
+   "areaM2": 1340,
+   "name": "Punch Line Comedy Club"
+  }
+ ],
+ "partsCoverage": 0.04,
+ "partsTopM": 6.0,
+ "heights": {
+  "layout": 6.0,
+  "parts": 6.0
+ }
+}

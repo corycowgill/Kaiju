@@ -1,0 +1,104 @@
+{
+ "id": "dennis_gallagher_arts_pavilion",
+ "building": "b3167",
+ "name": "Dennis Gallagher Arts Pavilion",
+ "address": "66 Page Street",
+ "replaces": [
+  "b3167"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.0,
+     -9.0
+    ],
+    [
+     -13.0,
+     -9.0
+    ],
+    [
+     -12.5,
+     -6.5
+    ],
+    [
+     -13.5,
+     -5.0
+    ],
+    [
+     -11.5,
+     8.0
+    ],
+    [
+     -9.5,
+     9.0
+    ],
+    [
+     -9.0,
+     12.0
+    ],
+    [
+     -10.5,
+     13.0
+    ],
+    [
+     -9.5,
+     21.5
+    ],
+    [
+     -1.0,
+     20.0
+    ],
+    [
+     -1.0,
+     19.0
+    ],
+    [
+     15.5,
+     16.5
+    ],
+    [
+     10.0,
+     -20.0
+    ],
+    [
+     -6.5,
+     -17.5
+    ],
+    [
+     -7.5,
+     -18.5
+    ],
+    [
+     -9.5,
+     -18.5
+    ],
+    [
+     -10.0,
+     -17.5
+    ],
+    [
+     -15.0,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256728919"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

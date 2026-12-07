@@ -1,0 +1,45 @@
+{
+ "building": "b3050",
+ "name": "Rickshaw Stop",
+ "osmRef": "way/172111618",
+ "layout": {
+  "xz": [
+   -282.2,
+   377.7
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -14.0,
+    21.5
+   ],
+   [
+    19.5,
+    16.0
+   ],
+   [
+    13.5,
+    -21.0
+   ],
+   [
+    -20.0,
+    -16.0
+   ]
+  ],
+  "areaM2": 1279
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "149",
+  "addr:street": "Fell Street",
+  "building": "yes",
+  "height": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0,
+  "osm": 6.0
+ }
+}

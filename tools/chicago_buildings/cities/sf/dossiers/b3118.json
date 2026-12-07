@@ -1,0 +1,46 @@
+{
+ "building": "b3118",
+ "name": "SeeControl IoT",
+ "osmRef": "way/214818142",
+ "layout": {
+  "xz": [
+   105.3,
+   400.2
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -39.5,
+    -14.0
+   ],
+   [
+    14.0,
+    40.0
+   ],
+   [
+    39.5,
+    14.5
+   ],
+   [
+    -14.5,
+    -39.5
+   ]
+  ],
+  "areaM2": 2734
+ },
+ "podiums": [],
+ "osm": {
+  "name": "SeeControl IoT",
+  "addr:housenumber": "444",
+  "addr:street": "Townsend Street",
+  "building": "office",
+  "height": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0,
+  "osm": 10.0
+ }
+}

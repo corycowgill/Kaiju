@@ -1,0 +1,138 @@
+{
+ "id": "alcazar_theatre",
+ "building": "b2155",
+ "name": "Alcazar Theatre",
+ "address": "650 Geary Street",
+ "replaces": [
+  "b2155"
+ ],
+ "heightM": 19.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b5b0a4",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.5,
+     -0.5
+    ],
+    [
+     -18.0,
+     -1.0
+    ],
+    [
+     -15.5,
+     15.0
+    ],
+    [
+     -19.0,
+     15.5
+    ],
+    [
+     -18.0,
+     19.5
+    ],
+    [
+     -20.5,
+     20.0
+    ],
+    [
+     -22.0,
+     11.5
+    ],
+    [
+     -20.0,
+     11.0
+    ],
+    [
+     -21.5,
+     1.5
+    ],
+    [
+     -42.0,
+     5.0
+    ],
+    [
+     -38.0,
+     29.5
+    ],
+    [
+     -8.0,
+     25.0
+    ],
+    [
+     -8.5,
+     19.5
+    ],
+    [
+     -6.0,
+     19.0
+    ],
+    [
+     -5.0,
+     24.5
+    ],
+    [
+     46.0,
+     16.5
+    ],
+    [
+     42.5,
+     -2.0
+    ],
+    [
+     36.5,
+     -1.0
+    ],
+    [
+     36.5,
+     0.0
+    ],
+    [
+     33.0,
+     0.5
+    ],
+    [
+     31.5,
+     -9.0
+    ],
+    [
+     41.0,
+     -10.5
+    ],
+    [
+     38.0,
+     -30.0
+    ],
+    [
+     18.5,
+     -27.0
+    ],
+    [
+     20.0,
+     -18.5
+    ],
+    [
+     -23.0,
+     -10.5
+    ]
+   ],
+   "min": 0,
+   "top": 19.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/33570646",
+  "Wikidata Q4712986",
+  "Wikipedia: Alcazar Theatre (1976)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

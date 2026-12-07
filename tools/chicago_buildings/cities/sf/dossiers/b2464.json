@@ -1,0 +1,77 @@
+{
+ "building": "b2464",
+ "name": "The Salvation Army Railton Place",
+ "osmRef": "way/256047252",
+ "layout": {
+  "xz": [
+   -152.5,
+   215.4
+  ],
+  "heightM": 28.5,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    7.5,
+    -9.0
+   ],
+   [
+    7.0,
+    -12.5
+   ],
+   [
+    4.5,
+    -12.0
+   ],
+   [
+    1.5,
+    -32.5
+   ],
+   [
+    -12.0,
+    -30.0
+   ],
+   [
+    -8.5,
+    -10.0
+   ],
+   [
+    -22.5,
+    -7.5
+   ],
+   [
+    -15.5,
+    34.0
+   ],
+   [
+    25.0,
+    27.5
+   ],
+   [
+    22.0,
+    9.0
+   ],
+   [
+    -8.0,
+    14.0
+   ],
+   [
+    -11.0,
+    -6.0
+   ]
+  ],
+  "areaM2": 1365
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Salvation Army Railton Place",
+  "addr:housenumber": "230;240;242",
+  "addr:street": "Turk Street",
+  "building": "yes",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 28.5
+ }
+}

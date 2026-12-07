@@ -1,0 +1,73 @@
+{
+ "building": "b1098",
+ "name": "Europa Hotel",
+ "osmRef": "relation/12657661",
+ "layout": {
+  "xz": [
+   -38.9,
+   -116.6
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+heuristic:neighbour-median+osm:height merged x9 (area-weighted)",
+  "footprint": [
+   [
+    -30.5,
+    -1.5
+   ],
+   [
+    3.0,
+    28.0
+   ],
+   [
+    6.0,
+    29.0
+   ],
+   [
+    10.5,
+    28.5
+   ],
+   [
+    34.5,
+    24.5
+   ],
+   [
+    28.0,
+    -17.5
+   ],
+   [
+    12.5,
+    -15.5
+   ],
+   [
+    13.0,
+    -13.5
+   ],
+   [
+    10.0,
+    -13.0
+   ],
+   [
+    7.0,
+    -31.5
+   ],
+   [
+    -34.0,
+    -25.5
+   ]
+  ],
+  "areaM2": 2748
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Europa Hotel",
+  "addr:housenumber": "320",
+  "addr:street": "Columbus Avenue",
+  "building": "yes",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

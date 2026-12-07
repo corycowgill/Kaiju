@@ -1,0 +1,70 @@
+{
+ "building": "b1116",
+ "name": "Saybrook University",
+ "osmRef": "way/32947670",
+ "layout": {
+  "xz": [
+   72.6,
+   -115.0
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "heuristic:neighbour-median+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -0.5,
+    0.5
+   ],
+   [
+    -41.5,
+    7.0
+   ],
+   [
+    -34.5,
+    48.0
+   ],
+   [
+    48.0,
+    35.0
+   ],
+   [
+    34.5,
+    -48.5
+   ],
+   [
+    -7.5,
+    -41.5
+   ]
+  ],
+  "areaM2": 5300
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Saybrook University",
+  "addr:housenumber": "733",
+  "addr:street": "Front Street",
+  "building": "university",
+  "height": "26",
+  "wikidata": "Q7429134",
+  "website": "https://www.saybrook.edu/",
+  "amenity": "university"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7429134",
+  "label": "Saybrook University",
+  "description": "university in California",
+  "year": "1971",
+  "commonsCategory": "Saybrook University",
+  "enwiki": "Saybrook University"
+ },
+ "wikipedia": {
+  "title": "Saybrook University",
+  "infoboxImage": "Saybrook University Logo.png",
+  "lead": "Saybrook University is a private university in Pasadena, California, United States. It was founded in 1971 by Eleanor Camp Criswell and others. It offers postgraduate education with a focus on humanistic psychology. It features low residency, master's, and doctoral degrees and professional certification programs. The university is accredited by the WASC Senior Colleges and University Commission. The university is classified an exclusively graduate institution with programs that are \"Research Doctoral: Humanities/social sciences-dominant\". As of Fall of 2017 the university had 785 students enrolled. The university reported 222 full-time and part-time academic faculty in 2017."
+ },
+ "heights": {
+  "layout": 18.0,
+  "osm": 26.0
+ }
+}

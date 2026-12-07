@@ -1,0 +1,65 @@
+{
+ "building": "b3217",
+ "name": "188 Octavia",
+ "osmRef": "way/256730337",
+ "layout": {
+  "xz": [
+   -331.6,
+   428.1
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+heuristic:neighbour-median+osm:height+osm:levels merged x9 (area-weighted)",
+  "footprint": [
+   [
+    -13.0,
+    -16.5
+   ],
+   [
+    -35.0,
+    -13.0
+   ],
+   [
+    -29.0,
+    23.0
+   ],
+   [
+    -7.0,
+    19.5
+   ],
+   [
+    -10.0,
+    0.5
+   ],
+   [
+    -1.5,
+    -0.5
+   ],
+   [
+    1.5,
+    18.5
+   ],
+   [
+    34.5,
+    13.0
+   ],
+   [
+    29.0,
+    -22.0
+   ],
+   [
+    -12.5,
+    -15.5
+   ]
+  ],
+  "areaM2": 2150
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5
+ }
+}

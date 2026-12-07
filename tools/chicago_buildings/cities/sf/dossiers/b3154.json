@@ -1,0 +1,55 @@
+{
+ "building": "b3154",
+ "name": "Flexdrive",
+ "osmRef": "way/243464467",
+ "layout": {
+  "xz": [
+   -97.5,
+   409.5
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -4.5,
+    -31.0
+   ],
+   [
+    -20.5,
+    -15.0
+   ],
+   [
+    -1.0,
+    4.0
+   ],
+   [
+    -12.0,
+    15.0
+   ],
+   [
+    4.0,
+    31.0
+   ],
+   [
+    31.0,
+    4.0
+   ]
+  ],
+  "areaM2": 1476
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Flexdrive",
+  "addr:housenumber": "312",
+  "addr:street": "8th Street",
+  "building": "transportation",
+  "height": "14",
+  "amenity": "car_rental"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0,
+  "osm": 14.0
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "id": "san_francisco_fire_station_2",
+ "building": "b1195",
+ "name": "San Francisco Fire Station 2",
+ "address": "",
+ "replaces": [
+  "b1195"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.5,
+     -9.0
+    ],
+    [
+     -15.0,
+     -8.5
+    ],
+    [
+     -16.5,
+     -7.0
+    ],
+    [
+     -15.0,
+     -2.5
+    ],
+    [
+     -15.5,
+     -2.0
+    ],
+    [
+     -15.0,
+     1.0
+    ],
+    [
+     -13.5,
+     1.5
+    ],
+    [
+     -14.5,
+     3.0
+    ],
+    [
+     -14.5,
+     4.0
+    ],
+    [
+     -13.5,
+     9.0
+    ],
+    [
+     -13.0,
+     9.0
+    ],
+    [
+     -11.5,
+     14.0
+    ],
+    [
+     -10.0,
+     23.5
+    ],
+    [
+     18.5,
+     19.5
+    ],
+    [
+     16.5,
+     5.0
+    ],
+    [
+     7.0,
+     6.5
+    ],
+    [
+     6.5,
+     3.5
+    ],
+    [
+     5.0,
+     1.5
+    ],
+    [
+     11.0,
+     0.0
+    ],
+    [
+     10.5,
+     -2.0
+    ],
+    [
+     14.0,
+     -2.5
+    ],
+    [
+     11.5,
+     -22.5
+    ],
+    [
+     -0.5,
+     -20.5
+    ],
+    [
+     -3.5,
+     -21.0
+    ],
+    [
+     -4.0,
+     -21.5
+    ],
+    [
+     -8.5,
+     -20.0
+    ],
+    [
+     -9.0,
+     -21.0
+    ],
+    [
+     -12.0,
+     -20.5
+    ],
+    [
+     -12.0,
+     -19.5
+    ],
+    [
+     -16.5,
+     -19.5
+    ],
+    [
+     -18.0,
+     -18.0
+    ],
+    [
+     -16.5,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/288487236"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

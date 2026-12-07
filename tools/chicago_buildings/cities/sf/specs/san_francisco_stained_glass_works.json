@@ -1,0 +1,168 @@
+{
+ "id": "san_francisco_stained_glass_works",
+ "building": "b3152",
+ "name": "San Francisco Stained Glass Works",
+ "address": "235;237 9th Street",
+ "replaces": [
+  "b3152"
+ ],
+ "heightM": 8.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -32.5,
+     11.5
+    ],
+    [
+     -6.0,
+     38.0
+    ],
+    [
+     -5.0,
+     37.0
+    ],
+    [
+     -4.0,
+     38.0
+    ],
+    [
+     7.5,
+     26.5
+    ],
+    [
+     6.0,
+     25.5
+    ],
+    [
+     11.0,
+     21.0
+    ],
+    [
+     9.0,
+     19.0
+    ],
+    [
+     14.0,
+     14.0
+    ],
+    [
+     16.5,
+     16.5
+    ],
+    [
+     30.0,
+     3.5
+    ],
+    [
+     29.5,
+     1.0
+    ],
+    [
+     31.5,
+     2.0
+    ],
+    [
+     32.5,
+     0.0
+    ],
+    [
+     37.5,
+     -5.0
+    ],
+    [
+     21.5,
+     -21.5
+    ],
+    [
+     16.5,
+     -16.5
+    ],
+    [
+     19.0,
+     -13.5
+    ],
+    [
+     14.0,
+     -8.0
+    ],
+    [
+     14.5,
+     -7.5
+    ],
+    [
+     9.0,
+     -2.0
+    ],
+    [
+     6.0,
+     -5.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     7.0,
+     7.0
+    ],
+    [
+     2.0,
+     12.0
+    ],
+    [
+     0.5,
+     10.5
+    ],
+    [
+     0.0,
+     11.5
+    ],
+    [
+     -6.0,
+     6.0
+    ],
+    [
+     -3.0,
+     3.0
+    ],
+    [
+     -10.0,
+     -3.5
+    ],
+    [
+     -10.5,
+     -2.5
+    ],
+    [
+     -21.0,
+     -13.0
+    ],
+    [
+     -38.5,
+     4.0
+    ],
+    [
+     -32.0,
+     11.0
+    ]
+   ],
+   "min": 0,
+   "top": 8.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260493372"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

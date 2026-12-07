@@ -1,0 +1,44 @@
+{
+ "building": "b2764",
+ "name": "South Beach Harbor building",
+ "osmRef": "way/149167938",
+ "layout": {
+  "xz": [
+   292.4,
+   289.6
+  ],
+  "heightM": 8.5,
+  "levels": 2,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -5.0,
+    26.5
+   ],
+   [
+    8.5,
+    25.5
+   ],
+   [
+    4.0,
+    -27.0
+   ],
+   [
+    -8.5,
+    -26.0
+   ]
+  ],
+  "areaM2": 686
+ },
+ "podiums": [],
+ "osm": {
+  "name": "South Beach Harbor building",
+  "building": "yes",
+  "building:levels": "2",
+  "roof:shape": "skillion"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.5
+ }
+}

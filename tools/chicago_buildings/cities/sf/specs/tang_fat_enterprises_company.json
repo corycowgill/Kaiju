@@ -1,0 +1,128 @@
+{
+ "id": "tang_fat_enterprises_company",
+ "building": "b1109",
+ "name": "Tang Fat Enterprises Company",
+ "address": "1338 Stockton Street",
+ "replaces": [
+  "b1109"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     29.5,
+     37.5
+    ],
+    [
+     23.0,
+     -4.5
+    ],
+    [
+     50.5,
+     -8.5
+    ],
+    [
+     12.0,
+     -40.5
+    ],
+    [
+     17.5,
+     -3.5
+    ],
+    [
+     12.5,
+     -3.0
+    ],
+    [
+     9.0,
+     -25.0
+    ],
+    [
+     10.5,
+     -25.0
+    ],
+    [
+     7.5,
+     -44.0
+    ],
+    [
+     -57.0,
+     -33.5
+    ],
+    [
+     -51.0,
+     6.5
+    ],
+    [
+     -49.5,
+     6.0
+    ],
+    [
+     -46.5,
+     26.5
+    ],
+    [
+     -46.0,
+     28.5
+    ],
+    [
+     -47.5,
+     28.5
+    ],
+    [
+     -46.0,
+     37.0
+    ],
+    [
+     -45.0,
+     36.5
+    ],
+    [
+     -43.0,
+     48.5
+    ],
+    [
+     10.5,
+     40.5
+    ],
+    [
+     12.0,
+     41.0
+    ],
+    [
+     13.5,
+     40.0
+    ],
+    [
+     23.5,
+     38.5
+    ],
+    [
+     25.0,
+     39.0
+    ],
+    [
+     28.5,
+     38.5
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206629805"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

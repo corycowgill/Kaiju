@@ -1,0 +1,65 @@
+{
+ "building": "b556",
+ "name": "One Lombard Street",
+ "osmRef": "way/37300447",
+ "layout": {
+  "xz": [
+   31.9,
+   -236.2
+  ],
+  "heightM": 12.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -5.5,
+    -41.5
+   ],
+   [
+    -2.5,
+    -21.5
+   ],
+   [
+    -7.0,
+    -20.5
+   ],
+   [
+    -9.5,
+    -36.0
+   ],
+   [
+    -12.5,
+    -35.5
+   ],
+   [
+    -13.0,
+    -39.5
+   ],
+   [
+    -48.0,
+    -33.5
+   ],
+   [
+    -34.5,
+    48.5
+   ],
+   [
+    47.5,
+    35.0
+   ],
+   [
+    35.0,
+    -47.5
+   ]
+  ],
+  "areaM2": 6879
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "building": "b2493",
+ "name": "Crazy Horse Gentlemen's Club",
+ "osmRef": "way/256049055",
+ "layout": {
+  "xz": [
+   -98.9,
+   224.8
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    19.0,
+    8.5
+   ],
+   [
+    -1.5,
+    -13.5
+   ],
+   [
+    -16.0,
+    -11.0
+   ],
+   [
+    -15.0,
+    -4.0
+   ],
+   [
+    8.5,
+    19.0
+   ]
+  ],
+  "areaM2": 542
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Crazy Horse Gentlemen's Club",
+  "addr:housenumber": "980",
+  "addr:street": "Market Street",
+  "building": "commercial",
+  "height": "8",
+  "website": "https://crazyhorse-sf.com/",
+  "amenity": "stripclub"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0,
+  "osm": 8.0
+ }
+}

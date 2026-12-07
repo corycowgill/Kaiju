@@ -1,0 +1,70 @@
+{
+ "building": "b1831",
+ "name": "Academy of Art University (Auguste Rodin Residence Hall)",
+ "osmRef": "way/259925709",
+ "layout": {
+  "xz": [
+   -151.7,
+   59.7
+  ],
+  "heightM": 23.0,
+  "levels": 7,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    8.5,
+    17.5
+   ],
+   [
+    4.0,
+    -9.0
+   ],
+   [
+    10.5,
+    -10.0
+   ],
+   [
+    9.5,
+    -15.0
+   ],
+   [
+    7.5,
+    -14.5
+   ],
+   [
+    7.0,
+    -20.5
+   ],
+   [
+    -14.5,
+    -17.0
+   ],
+   [
+    -12.5,
+    -6.5
+   ],
+   [
+    -8.0,
+    -7.0
+   ],
+   [
+    -3.5,
+    19.5
+   ]
+  ],
+  "areaM2": 569
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Academy of Art University (Auguste Rodin Residence Hall)",
+  "addr:housenumber": "1055",
+  "addr:street": "Pine Street",
+  "building": "yes",
+  "height": "23"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.0,
+  "osm": 23.0
+ }
+}

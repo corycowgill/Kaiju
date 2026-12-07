@@ -1,0 +1,81 @@
+{
+ "building": "b1762",
+ "name": "Nob Hill Court",
+ "osmRef": "relation/12678899",
+ "layout": {
+  "xz": [
+   -126.5,
+   43.2
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height+osm:levels merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -16.0,
+    -13.5
+   ],
+   [
+    -14.0,
+    1.5
+   ],
+   [
+    -50.0,
+    7.0
+   ],
+   [
+    -46.5,
+    30.0
+   ],
+   [
+    53.5,
+    14.0
+   ],
+   [
+    47.0,
+    -25.0
+   ],
+   [
+    9.5,
+    -19.0
+   ],
+   [
+    8.5,
+    -23.5
+   ],
+   [
+    -10.0,
+    -21.0
+   ],
+   [
+    -9.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 3474
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Nob Hill Court",
+  "addr:housenumber": "930",
+  "addr:street": "Pine Street",
+  "building": "apartments",
+  "building:levels": "4",
+  "architect": "Beverly Willis",
+  "wikipedia": "en:Beverly Willis#Significant Buildings"
+ },
+ "parts": [],
+ "wikipedia": {
+  "title": "Beverly Willis#Significant Buildings",
+  "infoboxImage": "Beverly Willis, 2015.jpg",
+  "lead": "Beverly Willis (February 17, 1928 – October 1, 2023) was an American architect who played a major role in the development of many architectural concepts and practices that influenced the design of American cities and architecture. Willis' achievements in the development of new technologies in architecture, urban planning, public policy and her leadership activities on behalf of architects are well known. Her best-known built work is the Chris Hellman Center for Dance (formerly the San Francisco Ballet Building) in San Francisco, California. She was a co-founder of the National Building Museum, in Washington, D.C., and founder of the Beverly Willis Architecture Foundation, a non-profit organization working to change the culture for women in the building industry through research and education.",
+  "sections": {
+   "Beverly Willis Architects": "In 1958, Willis opened a design office in San Francisco, California. Her early career as a multi-media artist, in Honolulu, Hawaii, led to her work in retail store design, for which she was nationally recognized. In the late 1960s, when suburban expansion was booming, Willis combined her retail experience with large-scale housing, that later evolved into designs for institutions, urban planning and development. She is best known for her innovative approaches to new and varied building uses, including: the San Francisco Ballet Building, the first building in the US designed exclusively for the used of a Ballet company and school; the Union Street Stores, that some historians describe as an initial contribution to the advancement of the Modern adaptive re-use of historical buildings movement; and the Manhattan Village Academy, a New York City Department of Education high school that was a prototype for new teaching concepts embodied in small or charter schools.\nWillis's innovations were based on extensive research and the resulting architectural designs were developed from specific, often new, building functions, giving each building an individualized appearance. Among Willis's most notable achievements was the in-house development and coding of the computer program, Computerized Approach to Residential Land Analysis, called CARLA, in 1970. In 1995, Willis founded the Architecture Research Institute to study the future development of global cities. In 1997, the National Buildin",
+   "Willis and Associates Architects": "Willis and Associates Architects was created and dedicated with the task of providing insurance and risk management solutions to architects and engineers. It was developed over 39 years ago and has served over 500 design firms around North America.",
+   "Architecture": "Beverly Willis' architecture is rooted in a humanistic design approach that is reflected in the individualistic, functional plans of her buildings. Willis' work extends from the belief that design can influence human behavior and that the spatial concepts of form, function, proportion, texture, and color visually communicate with the senses. At the core of Willis' concept of a humanistic design is her belief that form follows function and a Vitruvian understanding of the relationship between design, nature, and proportion as expressed in De architectura.\nHer architecture portfolio spans diverse scales, from retail spaces to residences, commercial structures, and cultural facilities. One of her most notable design achievements, the San Francisco Ballet Building, was without precedent in the United States. At the time of its completion in 1984, the San Francisco Ballet Association Building was the first building in the United States to be designed and constructed exclusively for the use of a major ballet institution. The building, located within San Francisco's Civic Center District, went to serve as a model for the design of future American ballet companies and schools.\nIn 1974, Willis & Associates, Inc., was awarded an architectural and engineering contract for the design and plan of the Aliamanu Valley Community for Military Housing in Honolulu, Hawaii. The project was a $110 million family-housing complex of 11,500 inhabitants, residing in 525 buildings on a 524-acre site. "
+  }
+ },
+ "heights": {
+  "layout": 14.0
+ }
+}

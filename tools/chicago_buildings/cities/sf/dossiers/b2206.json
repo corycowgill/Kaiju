@@ -1,0 +1,62 @@
+{
+ "building": "b2206",
+ "name": "Nextdoor",
+ "osmRef": "way/71504443",
+ "layout": {
+  "xz": [
+   -115.4,
+   147.6
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -24.5,
+    -17.0
+   ],
+   [
+    -18.0,
+    24.0
+   ],
+   [
+    24.5,
+    17.5
+   ],
+   [
+    18.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 1785
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Nextdoor",
+  "addr:housenumber": "400;420",
+  "addr:street": "Taylor Street",
+  "building": "office",
+  "height": "18",
+  "wikidata": "Q7021239",
+  "wikipedia": "en:Nextdoor",
+  "website": "https://nextdoor.com"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7021239",
+  "label": "Nextdoor",
+  "description": "social networking service for neighborhoods",
+  "year": "2011",
+  "commonsCategory": "Nextdoor Holdings",
+  "enwiki": "Nextdoor"
+ },
+ "wikipedia": {
+  "title": "Nextdoor",
+  "infoboxImage": "Nextdoor offices, San Francisco (June 2022) -1.jpg",
+  "lead": "Nextdoor Holdings, Inc. is an American company that operates a hyperlocal social networking service for neighborhoods. The company was founded in 2008 and is based in San Francisco, California. Nextdoor launched in the United States in October 2011. It is available in eleven countries as of May 2023. In 2024, the company claimed to have 88 million \"neighbors\" as members. By June 30, 2026, the company reported 110 million \"neighbors\" as members.\n\nUsers of Nextdoor are required to submit their legal names and addresses to the website."
+ },
+ "heights": {
+  "layout": 18.0,
+  "osm": 18.0
+ }
+}

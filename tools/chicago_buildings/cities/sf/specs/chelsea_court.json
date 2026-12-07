@@ -1,0 +1,76 @@
+{
+ "id": "chelsea_court",
+ "building": "b2433",
+ "name": "Chelsea Court",
+ "address": "851 Van Ness Avenue",
+ "replaces": [
+  "b2433"
+ ],
+ "heightM": 18.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.0,
+     -16.0
+    ],
+    [
+     -15.5,
+     4.0
+    ],
+    [
+     -12.0,
+     3.5
+    ],
+    [
+     -11.5,
+     5.0
+    ],
+    [
+     -15.0,
+     6.0
+    ],
+    [
+     -12.5,
+     20.0
+    ],
+    [
+     9.5,
+     16.5
+    ],
+    [
+     13.0,
+     16.5
+    ],
+    [
+     13.0,
+     17.5
+    ],
+    [
+     19.0,
+     15.5
+    ],
+    [
+     12.5,
+     -21.0
+    ]
+   ],
+   "min": 0,
+   "top": 18.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/3463281"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

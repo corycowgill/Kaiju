@@ -1,0 +1,120 @@
+{
+ "id": "inn_on_grove",
+ "building": "b2935",
+ "name": "Inn on Grove",
+ "address": "465 Grove Street",
+ "replaces": [
+  "b2935"
+ ],
+ "heightM": 10.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.5,
+     5.5
+    ],
+    [
+     -26.5,
+     5.0
+    ],
+    [
+     -26.0,
+     8.0
+    ],
+    [
+     -24.5,
+     7.5
+    ],
+    [
+     -24.5,
+     6.5
+    ],
+    [
+     -15.5,
+     6.0
+    ],
+    [
+     -13.5,
+     18.0
+    ],
+    [
+     13.0,
+     13.5
+    ],
+    [
+     15.0,
+     11.5
+    ],
+    [
+     18.0,
+     10.5
+    ],
+    [
+     26.5,
+     -16.5
+    ],
+    [
+     25.0,
+     -18.5
+    ],
+    [
+     23.0,
+     -19.0
+    ],
+    [
+     20.5,
+     -17.5
+    ],
+    [
+     20.5,
+     -13.5
+    ],
+    [
+     18.0,
+     -14.0
+    ],
+    [
+     10.0,
+     6.0
+    ],
+    [
+     -7.5,
+     8.5
+    ],
+    [
+     -10.5,
+     -8.0
+    ],
+    [
+     -17.0,
+     -7.0
+    ],
+    [
+     -18.0,
+     -12.0
+    ],
+    [
+     -31.0,
+     -10.0
+    ]
+   ],
+   "min": 0,
+   "top": 10.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/60822220"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

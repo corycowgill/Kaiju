@@ -1,0 +1,62 @@
+{
+ "building": "b2362",
+ "name": "1 Bayside Village",
+ "osmRef": "way/37058253",
+ "layout": {
+  "xz": [
+   258.6,
+   190.8
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -10.0,
+    23.0
+   ],
+   [
+    1.0,
+    12.5
+   ],
+   [
+    2.0,
+    13.0
+   ],
+   [
+    11.5,
+    4.0
+   ],
+   [
+    10.0,
+    2.5
+   ],
+   [
+    23.0,
+    -9.5
+   ],
+   [
+    9.0,
+    -24.0
+   ],
+   [
+    -24.5,
+    7.5
+   ]
+  ],
+  "areaM2": 970
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1 Bayside Village",
+  "addr:housenumber": "1",
+  "addr:street": "Bayside Village Place",
+  "building": "apartments",
+  "height": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0,
+  "osm": 12.0
+ }
+}

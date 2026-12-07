@@ -1,0 +1,65 @@
+{
+ "building": "b1700",
+ "name": "San Francisco Pacific Exchange Building",
+ "osmRef": "way/256066230",
+ "layout": {
+  "xz": [
+   56.4,
+   26.0
+  ],
+  "heightM": 16.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    18.0,
+    -15.5
+   ],
+   [
+    -22.0,
+    -9.5
+   ],
+   [
+    -18.0,
+    15.5
+   ],
+   [
+    21.5,
+    9.5
+   ]
+  ],
+  "areaM2": 1016
+ },
+ "podiums": [],
+ "osm": {
+  "name": "San Francisco Pacific Exchange Building",
+  "old_name": "Pacific Coast Stock Exchange",
+  "addr:housenumber": "301",
+  "addr:street": "Pine Street",
+  "building": "yes",
+  "height": "16",
+  "wikidata": "Q4458741",
+  "wikipedia": "en:Pacific Exchange"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4458741",
+  "label": "Pacific Exchange",
+  "description": "regional stock exchange in California (1956–2006)",
+  "year": "1956",
+  "enwiki": "Pacific Exchange"
+ },
+ "wikipedia": {
+  "title": "Pacific Exchange",
+  "infoboxImage": "Image:Pacific Exchange 301 Pine.jpg",
+  "lead": "The Pacific Exchange was an American regional stock exchange in California, from 1956 to 2006. Its main exchange floor and building were in San Francisco, California, with a branch building in Los Angeles, California.\n\nIn 1882, the San Francisco Stock and Bond Exchange was founded; and in 1899 the Los Angeles Oil Exchange was founded. In 1956, these two exchanges merged to create the Pacific Coast Stock Exchange, with trading floors maintained in both cities.\n\nIn 1973, it was renamed the Pacific Stock Exchange. The Pacific Exchange was bought by Archipelago Holdings in 2005, which merged with the New York Stock Exchange in 2006. Pacific Exchange equities and options trading now take place exclusively through the NYSE Arca platform.",
+  "sections": {
+   "San Francisco Pacific Exchange building history": "The San Francisco Pacific Exchange building, which once housed the equities trading floor, is located on Pine Street at the corner of Sansome Street in the Financial District in San Francisco. The building was initially designed in a neoclassical style by architect Milton Dyer in 1915.\nIt was remodeled in 1930 by the firms Miller and Pflueger, architects James Rupert Miller and Timothy Pflueger; and the interior design was done by architect Michael Goodman. The exterior building sculptures were created in Yosemite granite by artist Ralph Stackpole. Sketches made by Pflueger for the remodel of this building can be found in the permanent collection at San Francisco Museum of Modern Art. After the 1930 remodeling, the building was in an Art Deco Moderne style, with its street facade was clad in Yule marble.\nThe building was sold to private developers and converted by Equinox Fitness into a fitness center.",
+   "Mills Building": "An options trading floor in the city of San Francisco still operates in the adjacent Mills Building on the second floor. It was originally connected to the main building and underwent an expansion in September 1984 and expanded again in the mid-1990s with major changes to the layout."
+  }
+ },
+ "heights": {
+  "layout": 16.0,
+  "osm": 16.0
+ }
+}

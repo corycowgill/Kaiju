@@ -1,0 +1,45 @@
+{
+ "building": "b2223",
+ "name": "Next Door Shelter",
+ "osmRef": "way/260023952",
+ "layout": {
+  "xz": [
+   -274.4,
+   152.5
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -15.5,
+    -16.0
+   ],
+   [
+    -10.0,
+    20.5
+   ],
+   [
+    16.0,
+    16.0
+   ],
+   [
+    10.0,
+    -20.0
+   ]
+  ],
+  "areaM2": 958
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Next Door Shelter",
+  "building": "yes",
+  "height": "18",
+  "amenity": "social_facility"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.0,
+  "osm": 18.0
+ }
+}

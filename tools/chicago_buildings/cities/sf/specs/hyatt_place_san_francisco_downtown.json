@@ -1,0 +1,56 @@
+{
+ "id": "hyatt_place_san_francisco_downtown",
+ "building": "b2839",
+ "name": "Hyatt Place San Francisco/Downtown",
+ "address": "701 3rd Street",
+ "replaces": [
+  "b2839"
+ ],
+ "heightM": 20.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e2d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     4.0,
+     25.0
+    ],
+    [
+     25.0,
+     4.5
+    ],
+    [
+     -2.5,
+     -23.0
+    ],
+    [
+     -5.0,
+     -20.0
+    ],
+    [
+     -7.0,
+     -22.0
+    ],
+    [
+     -25.5,
+     -4.0
+    ]
+   ],
+   "min": 0,
+   "top": 20.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/573287814"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

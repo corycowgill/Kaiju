@@ -1,0 +1,168 @@
+{
+ "id": "211_gough_street_professional_building",
+ "building": "b3103",
+ "name": "211 Gough Street Professional Building",
+ "address": "230 Oak Street",
+ "replaces": [
+  "b3103"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.0,
+     14.5
+    ],
+    [
+     -26.0,
+     14.0
+    ],
+    [
+     -25.5,
+     18.5
+    ],
+    [
+     -26.5,
+     18.5
+    ],
+    [
+     -25.0,
+     27.0
+    ],
+    [
+     33.0,
+     17.0
+    ],
+    [
+     29.5,
+     -4.5
+    ],
+    [
+     25.5,
+     -4.0
+    ],
+    [
+     23.5,
+     -15.5
+    ],
+    [
+     25.0,
+     -15.5
+    ],
+    [
+     25.5,
+     -17.0
+    ],
+    [
+     24.0,
+     -22.5
+    ],
+    [
+     24.5,
+     -25.0
+    ],
+    [
+     23.5,
+     -26.0
+    ],
+    [
+     16.0,
+     -25.0
+    ],
+    [
+     16.0,
+     -24.0
+    ],
+    [
+     4.5,
+     -23.0
+    ],
+    [
+     6.0,
+     -12.5
+    ],
+    [
+     -1.0,
+     -11.5
+    ],
+    [
+     -1.0,
+     -10.0
+    ],
+    [
+     -6.0,
+     -9.5
+    ],
+    [
+     -7.0,
+     -14.0
+    ],
+    [
+     -8.5,
+     -14.5
+    ],
+    [
+     -10.5,
+     -13.5
+    ],
+    [
+     -18.0,
+     -13.0
+    ],
+    [
+     -18.5,
+     -12.0
+    ],
+    [
+     -22.0,
+     -12.5
+    ],
+    [
+     -23.5,
+     -11.5
+    ],
+    [
+     -22.5,
+     -5.0
+    ],
+    [
+     -30.5,
+     -3.5
+    ],
+    [
+     -29.0,
+     5.0
+    ],
+    [
+     -27.0,
+     4.5
+    ],
+    [
+     -26.5,
+     9.5
+    ],
+    [
+     -28.0,
+     9.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/258647307"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

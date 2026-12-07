@@ -1,0 +1,61 @@
+{
+ "building": "b2994",
+ "name": "BMW Motorcycles of San Francisco",
+ "osmRef": "way/243353685",
+ "layout": {
+  "xz": [
+   31.4,
+   362.8
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height+osm:levels merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -49.0,
+    -15.0
+   ],
+   [
+    15.5,
+    49.0
+   ],
+   [
+    49.5,
+    15.0
+   ],
+   [
+    17.0,
+    -17.0
+   ],
+   [
+    9.5,
+    -9.5
+   ],
+   [
+    -7.0,
+    -26.0
+   ],
+   [
+    -7.5,
+    -25.0
+   ],
+   [
+    -18.0,
+    -35.0
+   ]
+  ],
+  "areaM2": 3712
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "475",
+  "addr:street": "6th Street",
+  "building": "yes",
+  "height": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0,
+  "osm": 5.0
+ }
+}

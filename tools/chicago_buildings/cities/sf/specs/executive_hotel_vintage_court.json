@@ -1,0 +1,160 @@
+{
+ "id": "executive_hotel_vintage_court",
+ "building": "b1805",
+ "name": "Executive Hotel Vintage Court",
+ "address": "650 Bush Street",
+ "replaces": [
+  "b1805"
+ ],
+ "heightM": 19.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.5,
+     -16.0
+    ],
+    [
+     -12.5,
+     -2.0
+    ],
+    [
+     -9.0,
+     -2.5
+    ],
+    [
+     -8.0,
+     2.5
+    ],
+    [
+     -9.0,
+     2.5
+    ],
+    [
+     -7.5,
+     14.0
+    ],
+    [
+     -8.0,
+     14.0
+    ],
+    [
+     -6.5,
+     25.0
+    ],
+    [
+     14.5,
+     21.5
+    ],
+    [
+     14.5,
+     21.0
+    ],
+    [
+     15.5,
+     20.5
+    ],
+    [
+     14.0,
+     10.5
+    ],
+    [
+     12.5,
+     10.5
+    ],
+    [
+     12.5,
+     10.0
+    ],
+    [
+     4.5,
+     11.0
+    ],
+    [
+     4.0,
+     7.5
+    ],
+    [
+     12.0,
+     6.0
+    ],
+    [
+     12.5,
+     4.0
+    ],
+    [
+     11.5,
+     1.5
+    ],
+    [
+     11.0,
+     1.5
+    ],
+    [
+     10.5,
+     -1.0
+    ],
+    [
+     11.5,
+     -2.0
+    ],
+    [
+     10.5,
+     -5.0
+    ],
+    [
+     8.0,
+     -19.5
+    ],
+    [
+     9.5,
+     -20.0
+    ],
+    [
+     9.0,
+     -24.0
+    ],
+    [
+     8.0,
+     -23.5
+    ],
+    [
+     7.5,
+     -25.5
+    ],
+    [
+     -12.5,
+     -22.0
+    ],
+    [
+     -12.0,
+     -19.5
+    ],
+    [
+     -10.5,
+     -19.5
+    ],
+    [
+     -10.0,
+     -17.0
+    ]
+   ],
+   "min": 0,
+   "top": 19.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260175869"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

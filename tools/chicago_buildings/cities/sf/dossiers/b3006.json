@@ -1,0 +1,55 @@
+{
+ "building": "b3006",
+ "name": "iHeartMedia San Francisco",
+ "osmRef": "way/218184948",
+ "layout": {
+  "xz": [
+   139.9,
+   366.3
+  ],
+  "heightM": 14.5,
+  "levels": 4,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    51.5,
+    0.0
+   ],
+   [
+    -0.5,
+    -51.0
+   ],
+   [
+    -22.0,
+    -29.5
+   ],
+   [
+    4.0,
+    -4.0
+   ],
+   [
+    -25.5,
+    25.5
+   ],
+   [
+    0.0,
+    51.0
+   ]
+  ],
+  "areaM2": 3727
+ },
+ "podiums": [],
+ "osm": {
+  "name": "iHeartMedia San Francisco",
+  "addr:housenumber": "340",
+  "addr:street": "Townsend Street",
+  "building": "office",
+  "height": "16",
+  "building:levels": "2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.5,
+  "osm": 16.0
+ }
+}

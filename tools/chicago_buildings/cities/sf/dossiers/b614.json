@@ -1,0 +1,169 @@
+{
+ "building": "b614",
+ "name": "Julius' Castle",
+ "osmRef": "way/262079667",
+ "layout": {
+  "xz": [
+   -12.1,
+   -223.0
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -10.5,
+    11.5
+   ],
+   [
+    -5.0,
+    10.5
+   ],
+   [
+    -5.0,
+    11.5
+   ],
+   [
+    -1.0,
+    11.0
+   ],
+   [
+    -1.0,
+    9.5
+   ],
+   [
+    12.0,
+    7.5
+   ],
+   [
+    12.0,
+    8.5
+   ],
+   [
+    14.5,
+    8.0
+   ],
+   [
+    14.5,
+    9.0
+   ],
+   [
+    23.5,
+    7.5
+   ],
+   [
+    23.0,
+    3.5
+   ],
+   [
+    22.0,
+    3.5
+   ],
+   [
+    21.0,
+    -3.0
+   ],
+   [
+    18.0,
+    -3.5
+   ],
+   [
+    17.5,
+    -2.5
+   ],
+   [
+    13.5,
+    -6.5
+   ],
+   [
+    12.5,
+    -12.0
+   ],
+   [
+    11.5,
+    -13.0
+   ],
+   [
+    10.0,
+    -12.5
+   ],
+   [
+    9.5,
+    -11.5
+   ],
+   [
+    -5.5,
+    -8.5
+   ],
+   [
+    -5.0,
+    -6.5
+   ],
+   [
+    -7.0,
+    -6.0
+   ],
+   [
+    -6.0,
+    1.0
+   ],
+   [
+    -14.0,
+    2.5
+   ],
+   [
+    -15.5,
+    -6.0
+   ],
+   [
+    -23.0,
+    -4.5
+   ],
+   [
+    -20.0,
+    14.0
+   ],
+   [
+    -10.5,
+    12.0
+   ]
+  ],
+  "areaM2": 702
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Julius' Castle",
+  "addr:housenumber": "1541",
+  "addr:street": "Montgomery Street",
+  "building": "yes",
+  "height": "6",
+  "wikidata": "Q35766684"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q35766684",
+  "label": "Julius' Castle",
+  "description": "castle-shaped building in San Francisco, California",
+  "style": [
+   "Gothic Revival",
+   "Arts and Crafts movement"
+  ],
+  "images": [
+   "Julius' Castle San Francisco.jpg"
+  ],
+  "commonsCategory": "Julius' Castle",
+  "enwiki": "Julius' Castle"
+ },
+ "wikipedia": {
+  "title": "Julius' Castle",
+  "infoboxImage": "Julius' Castle San Francisco.jpg",
+  "infobox": {
+   "architect": "Luigi \"Louis\" Mastropasqua"
+  },
+  "lead": "Julius' Castle is a castle-shaped building that sits at 302 Greenwich Street on Telegraph Hill in San Francisco. It served as a visual landmark and as a restaurant for many years, originally opening between 1924 and 1928. Since 1980, the building has been listed as San Francisco Landmark Number 121. The architecture is described by the San Francisco Planning Department as, \"primarily derived from the Gothic Revival and Arts & Crafts Styles\"."
+ },
+ "heights": {
+  "layout": 8.0,
+  "osm": 6.0
+ }
+}

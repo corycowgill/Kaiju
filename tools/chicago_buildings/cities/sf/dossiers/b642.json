@@ -1,0 +1,42 @@
+{
+ "building": "b642",
+ "name": "North Beach Clubhouse",
+ "osmRef": "way/70948786",
+ "layout": {
+  "xz": [
+   -134.7,
+   -215.7
+  ],
+  "heightM": 5.5,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -8.5,
+    -14.5
+   ],
+   [
+    -3.5,
+    16.0
+   ],
+   [
+    8.0,
+    14.0
+   ],
+   [
+    3.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 364
+ },
+ "podiums": [],
+ "osm": {
+  "name": "North Beach Clubhouse",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.5
+ }
+}

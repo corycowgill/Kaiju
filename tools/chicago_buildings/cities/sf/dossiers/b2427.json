@@ -1,0 +1,79 @@
+{
+ "building": "b2427",
+ "name": "Hamlin Hotel",
+ "osmRef": "way/259994056",
+ "layout": {
+  "xz": [
+   -165.0,
+   209.4
+  ],
+  "heightM": 19.5,
+  "levels": 6,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    23.0,
+    7.0
+   ],
+   [
+    21.5,
+    -2.5
+   ],
+   [
+    17.5,
+    -2.0
+   ],
+   [
+    17.0,
+    -6.0
+   ],
+   [
+    20.5,
+    -6.5
+   ],
+   [
+    19.0,
+    -17.0
+   ],
+   [
+    -23.0,
+    -10.0
+   ],
+   [
+    -18.5,
+    17.0
+   ],
+   [
+    -6.0,
+    15.0
+   ],
+   [
+    -6.5,
+    13.0
+   ],
+   [
+    8.0,
+    10.5
+   ],
+   [
+    8.0,
+    9.5
+   ]
+  ],
+  "areaM2": 1073
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hamlin Hotel",
+  "addr:housenumber": "385;387",
+  "addr:street": "Eddy Street",
+  "building": "yes",
+  "height": "22",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.5,
+  "osm": 22.0
+ }
+}

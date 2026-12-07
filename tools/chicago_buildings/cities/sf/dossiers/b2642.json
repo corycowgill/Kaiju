@@ -1,0 +1,42 @@
+{
+ "building": "b2642",
+ "name": "Dempster-Printing Building",
+ "osmRef": "way/256963179",
+ "layout": {
+  "xz": [
+   -42.9,
+   259.4
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    1.5,
+    14.5
+   ],
+   [
+    14.5,
+    1.5
+   ],
+   [
+    -1.5,
+    -14.0
+   ],
+   [
+    -14.0,
+    -1.5
+   ]
+  ],
+  "areaM2": 402
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Dempster-Printing Building",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0
+ }
+}

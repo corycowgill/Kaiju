@@ -1,0 +1,55 @@
+{
+ "building": "b1298",
+ "name": "Fugazi Bank Building",
+ "osmRef": "way/35537150",
+ "layout": {
+  "xz": [
+   13.3,
+   -68.1
+  ],
+  "heightM": 17.5,
+  "levels": 5,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -21.0,
+    -26.0
+   ],
+   [
+    -17.5,
+    -4.5
+   ],
+   [
+    16.5,
+    25.0
+   ],
+   [
+    19.5,
+    26.5
+   ],
+   [
+    20.5,
+    26.0
+   ],
+   [
+    21.0,
+    23.5
+   ],
+   [
+    11.5,
+    -31.5
+   ]
+  ],
+  "areaM2": 1383
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "19"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.5,
+  "osm": 19.0
+ }
+}

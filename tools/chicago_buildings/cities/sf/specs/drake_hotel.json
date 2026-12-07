@@ -1,0 +1,96 @@
+{
+ "id": "drake_hotel",
+ "building": "b2420",
+ "name": "Drake Hotel",
+ "address": "265 Eddy Street",
+ "replaces": [
+  "b2420"
+ ],
+ "heightM": 17.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e2d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -45.0,
+     -19.0
+    ],
+    [
+     -37.0,
+     32.0
+    ],
+    [
+     -5.0,
+     26.5
+    ],
+    [
+     -6.0,
+     16.0
+    ],
+    [
+     15.0,
+     13.0
+    ],
+    [
+     14.5,
+     10.5
+    ],
+    [
+     30.0,
+     8.5
+    ],
+    [
+     30.0,
+     9.0
+    ],
+    [
+     42.5,
+     7.0
+    ],
+    [
+     42.0,
+     2.5
+    ],
+    [
+     43.0,
+     2.5
+    ],
+    [
+     42.0,
+     -3.5
+    ],
+    [
+     41.0,
+     -3.5
+    ],
+    [
+     38.0,
+     -21.0
+    ],
+    [
+     39.5,
+     -21.5
+    ],
+    [
+     37.5,
+     -32.0
+    ]
+   ],
+   "min": 0,
+   "top": 17.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35176477"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

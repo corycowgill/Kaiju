@@ -1,0 +1,48 @@
+{
+ "id": "china_basin_wharfside_building",
+ "building": "b3032",
+ "name": "China Basin - Wharfside Building",
+ "address": "185 Berry Street",
+ "replaces": [
+  "b3032"
+ ],
+ "heightM": 23.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8ccc8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -77.5,
+     98.5
+    ],
+    [
+     100.0,
+     -77.0
+    ],
+    [
+     78.0,
+     -99.0
+    ],
+    [
+     -99.5,
+     77.0
+    ]
+   ],
+   "min": 0,
+   "top": 23.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/46264108"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

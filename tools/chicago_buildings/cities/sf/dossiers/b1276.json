@@ -1,0 +1,86 @@
+{
+ "building": "b1276",
+ "name": "West Ping Yuen",
+ "osmRef": "way/256764317",
+ "layout": {
+  "xz": [
+   -89.6,
+   -73.7
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    7.5,
+    -5.5
+   ],
+   [
+    10.0,
+    7.5
+   ],
+   [
+    20.0,
+    6.0
+   ],
+   [
+    18.0,
+    -7.0
+   ],
+   [
+    26.5,
+    -8.5
+   ],
+   [
+    25.0,
+    -18.0
+   ],
+   [
+    14.0,
+    -16.5
+   ],
+   [
+    14.0,
+    -15.5
+   ],
+   [
+    -19.5,
+    -10.0
+   ],
+   [
+    -20.5,
+    -16.5
+   ],
+   [
+    -30.0,
+    -15.0
+   ],
+   [
+    -24.0,
+    23.5
+   ],
+   [
+    -14.0,
+    22.0
+   ],
+   [
+    -18.0,
+    -1.5
+   ]
+  ],
+  "areaM2": 928
+ },
+ "podiums": [],
+ "osm": {
+  "name": "West Ping Yuen",
+  "addr:housenumber": "895",
+  "addr:street": "Pacific Avenue",
+  "building": "yes",
+  "height": "17"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0,
+  "osm": 17.0
+ }
+}

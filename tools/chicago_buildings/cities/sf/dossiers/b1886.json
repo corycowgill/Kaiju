@@ -1,0 +1,71 @@
+{
+ "building": "b1886",
+ "name": "The Grant Hotel",
+ "osmRef": "way/256733831",
+ "layout": {
+  "xz": [
+   -91.5,
+   71.5
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    28.0,
+    -24.5
+   ],
+   [
+    -34.5,
+    -15.0
+   ],
+   [
+    -31.0,
+    9.0
+   ],
+   [
+    -9.5,
+    6.0
+   ],
+   [
+    -8.5,
+    11.0
+   ],
+   [
+    4.5,
+    9.0
+   ],
+   [
+    6.0,
+    19.0
+   ],
+   [
+    20.0,
+    17.0
+   ],
+   [
+    19.0,
+    10.0
+   ],
+   [
+    33.5,
+    8.0
+   ]
+  ],
+  "areaM2": 1959
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Grant Hotel",
+  "addr:housenumber": "753",
+  "addr:street": "Bush Street",
+  "building": "yes",
+  "height": "20",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0,
+  "osm": 20.0
+ }
+}

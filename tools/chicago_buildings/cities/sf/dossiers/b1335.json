@@ -1,0 +1,77 @@
+{
+ "building": "b1335",
+ "name": "Allsteel",
+ "osmRef": "way/104682205",
+ "layout": {
+  "xz": [
+   106.1,
+   -60.8
+  ],
+  "heightM": 5.0,
+  "levels": 1,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -20.5,
+    -28.0
+   ],
+   [
+    -17.0,
+    -6.0
+   ],
+   [
+    -8.0,
+    -7.5
+   ],
+   [
+    -5.0,
+    13.0
+   ],
+   [
+    -14.0,
+    14.5
+   ],
+   [
+    -11.5,
+    33.0
+   ],
+   [
+    8.0,
+    30.0
+   ],
+   [
+    5.0,
+    11.5
+   ],
+   [
+    18.5,
+    9.5
+   ],
+   [
+    14.5,
+    -15.0
+   ],
+   [
+    2.0,
+    -13.0
+   ],
+   [
+    -1.0,
+    -31.0
+   ]
+  ],
+  "areaM2": 1345
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Allsteel",
+  "addr:housenumber": "250",
+  "addr:street": "Clay Street",
+  "building": "yes",
+  "building:levels": "1"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.0
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "building": "b3116",
+ "name": "TriMark West",
+ "osmRef": "way/256022709",
+ "layout": {
+  "xz": [
+   46.5,
+   398.9
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -41.5,
+    -7.0
+   ],
+   [
+    -3.5,
+    30.5
+   ],
+   [
+    12.5,
+    15.0
+   ],
+   [
+    23.0,
+    25.5
+   ],
+   [
+    41.5,
+    7.0
+   ],
+   [
+    -1.5,
+    -36.0
+   ],
+   [
+    -20.0,
+    -17.0
+   ],
+   [
+    -25.5,
+    -22.5
+   ]
+  ],
+  "areaM2": 2782
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "550",
+  "addr:street": "6th Street",
+  "building": "yes",
+  "height": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0,
+  "osm": 8.0
+ }
+}

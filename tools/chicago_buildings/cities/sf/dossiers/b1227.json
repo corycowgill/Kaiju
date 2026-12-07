@@ -1,0 +1,106 @@
+{
+ "building": "b1227",
+ "name": "East Ping Yuen",
+ "osmRef": "way/256733177",
+ "layout": {
+  "xz": [
+   -28.5,
+   -83.5
+  ],
+  "heightM": 16.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    9.5,
+    7.5
+   ],
+   [
+    19.5,
+    6.0
+   ],
+   [
+    17.0,
+    -9.0
+   ],
+   [
+    26.5,
+    -10.5
+   ],
+   [
+    25.5,
+    -17.5
+   ],
+   [
+    13.0,
+    -15.5
+   ],
+   [
+    13.5,
+    -14.5
+   ],
+   [
+    -20.5,
+    -9.0
+   ],
+   [
+    -21.5,
+    -16.0
+   ],
+   [
+    -30.0,
+    -15.0
+   ],
+   [
+    -24.0,
+    23.0
+   ],
+   [
+    -15.5,
+    21.5
+   ],
+   [
+    -19.0,
+    -1.0
+   ],
+   [
+    7.5,
+    -5.0
+   ]
+  ],
+  "areaM2": 835
+ },
+ "podiums": [],
+ "osm": {
+  "name": "East Ping Yuen",
+  "addr:housenumber": "655",
+  "addr:street": "Pacific Avenue",
+  "building": "apartments",
+  "height": "16",
+  "wikipedia": "en:Ping Yuen"
+ },
+ "parts": [],
+ "wikipedia": {
+  "title": "Ping Yuen",
+  "infoboxImage": "Ping Yuen (Tranquil Gardens) (cropped).jpg",
+  "infobox": {
+   "architect": "{{ubl|",
+   "architecture_firm": "Ward & Bolles",
+   "architectural_style": "| classification =",
+   "floor_count": "| floor_area =",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "| opened_date =",
+   "material": "| size ="
+  },
+  "lead": "Ping Yuen and North Ping Yuen (sometimes collectively called The Pings) form a four-building public housing complex in the north end of Chinatown, San Francisco along Pacific Avenue. In total, there are 434 apartments. The three Pings on the south side of Pacific (West, Central, and East Ping Yuen) were dedicated in 1951, and the North Ping Yuen building followed a decade later in 1961. Some of the largest murals in Chinatown are painted on Ping Yuen, which are prominent landmark buildings taller than the typical two- or three-story Chinatown buildings that date back to the early 1900s.\n\nThe formal effort to build Ping Yuen started in 1939 after Chinatown was called \"the worst [slum] in the world\"; it was the first public housing project completed in the neighborhood, and unlike the typical single room occupancy housing of Chinatown, featured private bathrooms and kitchens for each apartment when the first building opened in 1951. Like most buildings in Chinatown, it was designed by western architects with Chinese thematic elements.\n\nAlthough it was touted as potentially drawing more tourists to the area, it soon became known as a dangerous place, with the July 4 shooting over fireworks sales that occurred at Ping Yuen leading to the Golden Dragon massacre of 1977. The murder of Julia Wong in 1978 inspired residents to go on a rent strike, led by future mayor Ed Lee, for improvements to building maintenance and security. Ownership of Ping Yuen passed from the city to the Chinatown Community Development Center in 2016, which is continuing to work with residents' associations to improve conditions.",
+  "sections": {
+   "Design": "Architects Mark Daniels and Henry T. Howard (son of John Galen Howard) were selected for the initial design of Ping Yuen, and handed over responsibility to the firm of Ward & Bolles after World War II. Douglas Baylis was the landscape architect. Daniels published an initial set of sketches showing a multistory building topped with fanciful pagoda roof elements in the December 1939 issue of Architect and Engineer; the work was commissioned by the San Francisco Junior Chamber of Commerce and received favorable local press coverage. By late 1941, the architects' concept more closely resembled the final construction. At the time, Daniels described the style as originating from \"western and northern China\"; Gwendolyn Wright has called it \"Chinese regionalism superimposed over a functionalist design\". It matched the \"faux Chinese architectural style\" that had already been used elsewhere in Chinatown during its reconstruction after the 1906 earthquake in the hope of attracting tourists.\nThe \"Pailou Gate\" in front of Central Ping Yuen was modeled after the paifang to the Marble Pagoda of the West Yellow Temple in Beijing. It was the first paifang built in the United States, according to the SFHA. The inscription above the gate () is credited to Lao Tse. Similarly, a quote credited to Confucius is on the back of the entrance monolith to North Ping Yuen at 838 Pacific: \nThe original 1955 plans for the expansion annex (eventually constructed as North Ping Yuen) were modest, at approxima"
+  }
+ },
+ "heights": {
+  "layout": 16.0,
+  "osm": 16.0
+ }
+}

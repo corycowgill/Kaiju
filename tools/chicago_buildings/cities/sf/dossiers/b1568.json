@@ -1,0 +1,54 @@
+{
+ "building": "b1568",
+ "name": "Princess Apartments",
+ "osmRef": "way/260523202",
+ "layout": {
+  "xz": [
+   -83.1,
+   -5.7
+  ],
+  "heightM": 14.5,
+  "levels": 4,
+  "heightSource": "osm:height+osm:levels merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -10.0,
+    -6.5
+   ],
+   [
+    -9.5,
+    -6.5
+   ],
+   [
+    -5.0,
+    22.0
+   ],
+   [
+    12.5,
+    19.0
+   ],
+   [
+    5.5,
+    -22.0
+   ],
+   [
+    -12.0,
+    -19.5
+   ]
+  ],
+  "areaM2": 738
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Princess Apartments",
+  "addr:housenumber": "900",
+  "addr:street": "Powell Street",
+  "building": "yes",
+  "height": "14"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.5,
+  "osm": 14.0
+ }
+}

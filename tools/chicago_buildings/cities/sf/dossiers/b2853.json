@@ -1,0 +1,68 @@
+{
+ "building": "b2853",
+ "name": "Ed de la Cruz Building",
+ "osmRef": "way/256469981",
+ "layout": {
+  "xz": [
+   -88.1,
+   320.5
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    23.0,
+    -14.5
+   ],
+   [
+    11.0,
+    -27.0
+   ],
+   [
+    -27.0,
+    10.5
+   ],
+   [
+    -11.0,
+    27.0
+   ],
+   [
+    1.0,
+    15.0
+   ],
+   [
+    -0.5,
+    13.5
+   ],
+   [
+    4.0,
+    9.0
+   ],
+   [
+    -3.0,
+    2.0
+   ],
+   [
+    13.0,
+    -14.0
+   ],
+   [
+    18.0,
+    -9.5
+   ]
+  ],
+  "areaM2": 890
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Ed de la Cruz Building",
+  "building": "yes",
+  "height": "15"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.5,
+  "osm": 15.0
+ }
+}

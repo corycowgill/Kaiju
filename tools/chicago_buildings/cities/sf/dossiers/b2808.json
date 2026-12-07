@@ -1,0 +1,53 @@
+{
+ "building": "b2808",
+ "name": "Andreessen Horowitz",
+ "osmRef": "way/129176903",
+ "layout": {
+  "xz": [
+   207.2,
+   304.1
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:levels merged x2 (area-weighted)",
+  "footprint": [
+   [
+    31.0,
+    -3.0
+   ],
+   [
+    3.5,
+    -30.5
+   ],
+   [
+    -15.0,
+    -12.5
+   ],
+   [
+    -4.0,
+    -1.0
+   ],
+   [
+    -20.0,
+    14.5
+   ],
+   [
+    -4.0,
+    31.0
+   ]
+  ],
+  "areaM2": 1530
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Andreessen Horowitz",
+  "addr:housenumber": "180",
+  "addr:street": "Townsend Street",
+  "building": "office",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

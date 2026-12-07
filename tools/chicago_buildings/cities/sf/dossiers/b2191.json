@@ -1,0 +1,55 @@
+{
+ "building": "b2191",
+ "name": "CBS Interactive",
+ "osmRef": "way/80296730",
+ "layout": {
+  "xz": [
+   131.0,
+   144.1
+  ],
+  "heightM": 27.0,
+  "levels": 8,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -47.0,
+    13.0
+   ],
+   [
+    -23.5,
+    36.5
+   ],
+   [
+    -15.0,
+    28.5
+   ],
+   [
+    -5.5,
+    38.5
+   ],
+   [
+    46.5,
+    -12.5
+   ],
+   [
+    13.5,
+    -46.0
+   ]
+  ],
+  "areaM2": 3816
+ },
+ "podiums": [],
+ "osm": {
+  "name": "CBS Interactive",
+  "addr:housenumber": "235",
+  "addr:street": "2nd Street",
+  "building": "commercial",
+  "height": "27",
+  "building:levels": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 27.0,
+  "osm": 27.0
+ }
+}

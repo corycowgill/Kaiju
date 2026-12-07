@@ -1,0 +1,47 @@
+{
+ "building": "b2749",
+ "name": "Mosso",
+ "osmRef": "way/151980461",
+ "layout": {
+  "xz": [
+   5.5,
+   285.8
+  ],
+  "heightM": 26.0,
+  "levels": 8,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    50.5,
+    -16.0
+   ],
+   [
+    16.5,
+    -50.5
+   ],
+   [
+    -50.5,
+    15.5
+   ],
+   [
+    -16.5,
+    50.0
+   ]
+  ],
+  "areaM2": 4556
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mosso",
+  "addr:housenumber": "900",
+  "addr:street": "Folsom Street",
+  "building": "mixed_use",
+  "height": "26",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 26.0,
+  "osm": 26.0
+ }
+}

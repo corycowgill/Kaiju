@@ -1,0 +1,72 @@
+{
+ "id": "china_basin_berry_street_building",
+ "building": "b3009",
+ "name": "China Basin - Berry Street Building",
+ "address": "185 Berry Street",
+ "replaces": [
+  "b3009"
+ ],
+ "heightM": 25.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -99.5,
+     77.5
+    ],
+    [
+     -91.5,
+     85.0
+    ],
+    [
+     -89.5,
+     83.5
+    ],
+    [
+     -89.0,
+     84.0
+    ],
+    [
+     -65.5,
+     86.0
+    ],
+    [
+     87.0,
+     -64.5
+    ],
+    [
+     84.5,
+     -87.5
+    ],
+    [
+     84.0,
+     -88.5
+    ],
+    [
+     86.0,
+     -90.5
+    ],
+    [
+     78.0,
+     -98.5
+    ]
+   ],
+   "min": 0,
+   "top": 25.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/46264110"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

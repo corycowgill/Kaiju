@@ -1,0 +1,60 @@
+{
+ "building": "b2465",
+ "name": "Antonia Manor",
+ "osmRef": "way/221568041",
+ "layout": {
+  "xz": [
+   -135.2,
+   216.4
+  ],
+  "heightM": 29.5,
+  "levels": 9,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    18.0,
+    9.5
+   ],
+   [
+    14.5,
+    -11.0
+   ],
+   [
+    4.0,
+    -9.0
+   ],
+   [
+    5.0,
+    -3.5
+   ],
+   [
+    -2.0,
+    -2.5
+   ],
+   [
+    -3.5,
+    -11.5
+   ],
+   [
+    -18.0,
+    -9.5
+   ],
+   [
+    -14.5,
+    14.5
+   ]
+  ],
+  "areaM2": 684
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Antonia Manor",
+  "building": "yes",
+  "height": "35"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 29.5,
+  "osm": 35.0
+ }
+}

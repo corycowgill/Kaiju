@@ -1,0 +1,129 @@
+{
+ "building": "b1078",
+ "name": "Alhambra Theatre",
+ "osmRef": "way/206662303",
+ "layout": {
+  "xz": [
+   -307.1,
+   -121.5
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -25.5,
+    -26.0
+   ],
+   [
+    -16.5,
+    32.5
+   ],
+   [
+    9.5,
+    28.5
+   ],
+   [
+    9.0,
+    24.5
+   ],
+   [
+    18.5,
+    18.0
+   ],
+   [
+    19.0,
+    21.5
+   ],
+   [
+    24.5,
+    16.5
+   ],
+   [
+    21.5,
+    -1.0
+   ],
+   [
+    15.5,
+    -0.5
+   ],
+   [
+    16.0,
+    4.0
+   ],
+   [
+    5.0,
+    -0.5
+   ],
+   [
+    0.5,
+    0.0
+   ],
+   [
+    -0.5,
+    -6.0
+   ],
+   [
+    -6.0,
+    -5.5
+   ],
+   [
+    -7.5,
+    -14.0
+   ],
+   [
+    -3.0,
+    -15.0
+   ],
+   [
+    -5.0,
+    -29.5
+   ]
+  ],
+  "areaM2": 1687
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Alhambra Theatre",
+  "addr:housenumber": "2330",
+  "addr:street": "Polk Street",
+  "building": "yes",
+  "height": "14",
+  "wikidata": "Q4724449",
+  "wikipedia": "en:Alhambra Theatre (San Francisco)",
+  "tourism": "attraction"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4724449",
+  "label": "Alhambra Theatre",
+  "description": "movie theater in San Francisco, California, United States",
+  "year": "1926",
+  "architect": [
+   "Timothy L. Pflueger"
+  ],
+  "style": [
+   "Moorish Revival architecture"
+  ],
+  "images": [
+   "Alhambra Theatre from Southwest.JPG"
+  ],
+  "commonsCategory": "Alhambra Theatre, San Francisco",
+  "enwiki": "Alhambra Theatre (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "Alhambra Theatre (San Francisco)",
+  "infoboxImage": "Alhambra Theatre from Southwest.JPG",
+  "infobox": {
+   "architect": "Timothy L. Pflueger"
+  },
+  "lead": "The Alhambra Theatre was a Moorish Revival movie palace at 2330 Polk Street in San Francisco, California, that opened on November 5, 1926. The building was designated a San Francisco landmark in 1996 and currently hosts a Crunch Fitness gym, still showing films on the big screen.",
+  "sections": {
+   "Design": "The Alhambra Theater was built with reinforced concrete and unprotected steel trusses. The theater is in the Moorish Revival Style, with its ornamental detailing inspired by Mexican and Spanish sources. A restored original marquee still exists post-gym conversion.\nThe external has two twin turrets and was designed to resemble a Moorish castle. The interior features intricate art deco design including a kaleidoscope domed ceiling."
+  }
+ },
+ "heights": {
+  "layout": 13.0,
+  "osm": 14.0
+ }
+}

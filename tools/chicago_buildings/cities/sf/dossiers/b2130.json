@@ -1,0 +1,45 @@
+{
+ "building": "b2130",
+ "name": "Community Youth Center",
+ "osmRef": "way/256060035",
+ "layout": {
+  "xz": [
+   -264.0,
+   129.7
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    32.5,
+    -24.5
+   ],
+   [
+    -38.5,
+    -13.0
+   ],
+   [
+    -32.5,
+    24.5
+   ],
+   [
+    38.5,
+    13.0
+   ]
+  ],
+  "areaM2": 2732
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1050",
+  "addr:street": "Post Street",
+  "building": "yes",
+  "height": "16"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0,
+  "osm": 16.0
+ }
+}

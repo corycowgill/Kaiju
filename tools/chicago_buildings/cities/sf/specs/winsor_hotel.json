@@ -1,0 +1,56 @@
+{
+ "id": "winsor_hotel",
+ "building": "b2599",
+ "name": "Winsor Hotel",
+ "address": "1009;1011 Market Street",
+ "replaces": [
+  "b2599"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8ccc8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.0,
+     -31.0
+    ],
+    [
+     -31.0,
+     -3.5
+    ],
+    [
+     -12.0,
+     16.0
+    ],
+    [
+     -7.0,
+     11.0
+    ],
+    [
+     7.5,
+     25.5
+    ],
+    [
+     30.5,
+     3.0
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/136100939"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

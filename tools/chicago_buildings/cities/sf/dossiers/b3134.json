@@ -1,0 +1,76 @@
+{
+ "building": "b3134",
+ "name": "FAIS / IHS Gym",
+ "osmRef": "relation/4154217",
+ "layout": {
+  "xz": [
+   -309.1,
+   403.4
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -39.0,
+    -13.5
+   ],
+   [
+    -33.0,
+    24.5
+   ],
+   [
+    -15.5,
+    22.0
+   ],
+   [
+    -16.0,
+    20.5
+   ],
+   [
+    35.5,
+    12.5
+   ],
+   [
+    31.5,
+    -13.5
+   ],
+   [
+    34.5,
+    -14.0
+   ],
+   [
+    33.0,
+    -24.5
+   ],
+   [
+    -3.0,
+    -19.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    -18.5,
+    3.0
+   ],
+   [
+    -21.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 2273
+ },
+ "podiums": [],
+ "osm": {
+  "name": "FAIS / IHS Gym",
+  "addr:housenumber": "129;151",
+  "addr:street": "Oak Street",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5
+ }
+}

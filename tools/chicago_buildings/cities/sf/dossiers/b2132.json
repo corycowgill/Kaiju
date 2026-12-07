@@ -1,0 +1,57 @@
+{
+ "building": "b2132",
+ "name": "Warwick San Francisco",
+ "osmRef": "way/71504455",
+ "layout": {
+  "xz": [
+   -119.2,
+   129.5
+  ],
+  "heightM": 26.0,
+  "levels": 8,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    20.0,
+    6.0
+   ],
+   [
+    17.0,
+    -12.0
+   ],
+   [
+    -19.5,
+    -6.0
+   ],
+   [
+    -16.5,
+    12.0
+   ]
+  ],
+  "areaM2": 675
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Warwick San Francisco",
+  "addr:housenumber": "490;498",
+  "addr:street": "Geary Street",
+  "building": "hotel",
+  "height": "26",
+  "wikidata": "Q111393402",
+  "website": "https://warwickhotels.com/san-francisco/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393402",
+  "label": "Warwick San Francisco",
+  "description": "hotel in San Francisco, United States",
+  "images": [
+   "Warwick San Francisco, San Francisco, California, US.jpg"
+  ]
+ },
+ "heights": {
+  "layout": 26.0,
+  "osm": 26.0
+ }
+}

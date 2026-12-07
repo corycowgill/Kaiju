@@ -1,0 +1,45 @@
+{
+ "building": "b2877",
+ "name": "Performing Arts Garage",
+ "osmRef": "way/247561567",
+ "layout": {
+  "xz": [
+   -317.1,
+   328.6
+  ],
+  "heightM": 12.5,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    46.0,
+    13.5
+   ],
+   [
+    39.5,
+    -26.5
+   ],
+   [
+    -45.5,
+    -13.0
+   ],
+   [
+    -39.5,
+    27.0
+   ]
+  ],
+  "areaM2": 3494
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Performing Arts Garage",
+  "addr:housenumber": "360",
+  "addr:street": "Grove Street",
+  "building": "parking",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.5
+ }
+}

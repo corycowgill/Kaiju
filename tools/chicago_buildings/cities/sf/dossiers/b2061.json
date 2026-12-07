@@ -1,0 +1,47 @@
+{
+ "building": "b2061",
+ "name": "Krupa Hotel",
+ "osmRef": "way/71739083",
+ "layout": {
+  "xz": [
+   -152.5,
+   113.6
+  ],
+  "heightM": 16.0,
+  "levels": 5,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    13.5,
+    7.5
+   ],
+   [
+    11.0,
+    -10.5
+   ],
+   [
+    -13.5,
+    -7.0
+   ],
+   [
+    -10.5,
+    11.0
+   ]
+  ],
+  "areaM2": 446
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Krupa Hotel",
+  "addr:housenumber": "700",
+  "addr:street": "Jones Street",
+  "building": "yes",
+  "height": "12",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0,
+  "osm": 12.0
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "building": "b3233",
+ "name": "Tony's Collision Center",
+ "osmRef": "way/260500565",
+ "layout": {
+  "xz": [
+   -214.0,
+   431.1
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    0.0,
+    -24.0
+   ],
+   [
+    -23.0,
+    2.0
+   ],
+   [
+    -6.0,
+    19.5
+   ],
+   [
+    -0.5,
+    14.0
+   ],
+   [
+    4.5,
+    19.0
+   ],
+   [
+    23.0,
+    -1.5
+   ]
+  ],
+  "areaM2": 1066
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Tony's Collision Center",
+  "addr:housenumber": "140",
+  "addr:street": "11th Street",
+  "building": "yes",
+  "height": "6",
+  "website": "https://www.tonyscollisioncenter.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0,
+  "osm": 6.0
+ }
+}

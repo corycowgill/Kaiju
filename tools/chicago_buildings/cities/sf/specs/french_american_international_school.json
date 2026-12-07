@@ -1,0 +1,82 @@
+{
+ "id": "french_american_international_school",
+ "building": "b3083",
+ "name": "French American International School",
+ "address": "150 Oak Street",
+ "replaces": [
+  "b3083"
+ ],
+ "heightM": 23.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     33.5,
+     -23.0
+    ],
+    [
+     -61.0,
+     -8.5
+    ],
+    [
+     -55.5,
+     27.0
+    ],
+    [
+     -41.5,
+     24.5
+    ],
+    [
+     -45.0,
+     2.5
+    ],
+    [
+     -1.5,
+     -4.0
+    ],
+    [
+     2.0,
+     17.5
+    ],
+    [
+     17.0,
+     15.0
+    ],
+    [
+     15.5,
+     6.0
+    ],
+    [
+     60.0,
+     -1.0
+    ],
+    [
+     58.0,
+     -14.0
+    ],
+    [
+     35.5,
+     -10.5
+    ]
+   ],
+   "min": 0,
+   "top": 23.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256720468",
+  "Wikidata Q5501678",
+  "Wikipedia: The International School of San Francisco"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

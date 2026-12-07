@@ -1,0 +1,187 @@
+{
+ "id": "c_r_reichel_engineering_company",
+ "building": "b3010",
+ "name": "C. R. Reichel Engineering Company",
+ "address": "160 8th Street",
+ "replaces": [
+  "b3010"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.5,
+     9.5
+    ],
+    [
+     -25.0,
+     11.0
+    ],
+    [
+     -24.0,
+     12.5
+    ],
+    [
+     -27.5,
+     16.0
+    ],
+    [
+     -26.0,
+     17.5
+    ],
+    [
+     -31.5,
+     23.0
+    ],
+    [
+     -19.5,
+     35.0
+    ],
+    [
+     2.5,
+     13.0
+    ],
+    [
+     -7.0,
+     4.0
+    ],
+    [
+     -1.5,
+     -1.5
+    ],
+    [
+     8.0,
+     8.0
+    ],
+    [
+     19.0,
+     -2.0
+    ],
+    [
+     18.5,
+     -3.0
+    ],
+    [
+     22.5,
+     -6.0
+    ],
+    [
+     24.0,
+     -8.5
+    ],
+    [
+     25.0,
+     -8.0
+    ],
+    [
+     26.5,
+     -9.5
+    ],
+    [
+     26.0,
+     -10.5
+    ],
+    [
+     29.0,
+     -13.5
+    ],
+    [
+     29.5,
+     -13.0
+    ],
+    [
+     31.5,
+     -15.0
+    ],
+    [
+     31.0,
+     -15.5
+    ],
+    [
+     33.0,
+     -17.5
+    ],
+    [
+     34.0,
+     -17.5
+    ],
+    [
+     35.0,
+     -19.5
+    ],
+    [
+     32.0,
+     -22.0
+    ],
+    [
+     32.5,
+     -22.5
+    ],
+    [
+     24.5,
+     -30.5
+    ],
+    [
+     24.0,
+     -30.0
+    ],
+    [
+     18.5,
+     -35.5
+    ],
+    [
+     2.0,
+     -19.0
+    ],
+    [
+     4.5,
+     -17.0
+    ],
+    [
+     -1.0,
+     -11.5
+    ],
+    [
+     -2.0,
+     -12.5
+    ],
+    [
+     -7.5,
+     -7.5
+    ],
+    [
+     -8.5,
+     -8.5
+    ],
+    [
+     -19.5,
+     2.0
+    ],
+    [
+     -17.0,
+     4.5
+    ],
+    [
+     -22.5,
+     10.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260477608"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

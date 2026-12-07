@@ -1,0 +1,80 @@
+{
+ "building": "b2643",
+ "name": "American Bookbinders Museum",
+ "osmRef": "way/173886707",
+ "layout": {
+  "xz": [
+   32.3,
+   259.1
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x8 (area-weighted)",
+  "footprint": [
+   [
+    22.5,
+    -21.5
+   ],
+   [
+    18.5,
+    -17.5
+   ],
+   [
+    16.0,
+    -19.5
+   ],
+   [
+    20.5,
+    -23.5
+   ],
+   [
+    5.0,
+    -39.5
+   ],
+   [
+    -39.5,
+    5.0
+   ],
+   [
+    -5.0,
+    39.5
+   ],
+   [
+    39.5,
+    -4.5
+   ]
+  ],
+  "areaM2": 3051
+ },
+ "podiums": [],
+ "osm": {
+  "name": "American Bookbinders Museum",
+  "building": "yes",
+  "height": "9",
+  "wikidata": "Q65072545",
+  "website": "https://www.bookbindersmuseum.org/",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q65072545",
+  "label": "American Bookbinders Museum",
+  "description": "museum in San Francisco, CA",
+  "images": [
+   "American Bookbinders Museum, San Francisco, California, US.jpg"
+  ],
+  "enwiki": "American Bookbinders Museum"
+ },
+ "wikipedia": {
+  "title": "American Bookbinders Museum",
+  "infoboxImage": "American Bookbinders Museum, San Francisco, California, US.jpg",
+  "infobox": {
+   "architect": "| historian ="
+  },
+  "lead": "The American Bookbinders Museum is a small, not-for-profit museum in San Francisco, California, dedicated to showcasing the artistry, history, and craft of bookbinding.\n\nThe Museum opened as a private museum in 2009. In 2015 it relocated to a larger location in the South of Market neighborhood, where it opened to the public, offering docent-led and self-guided tours. The Museum focuses on the history of the book as object, examining the transition in the 1800s from hand-bookbinding to industrialized book manufacture, using 19th century equipment, much of it functioning. The Museum, a nonprofit corporation, was started by Tim James, a Bay Area bookbinder. In 2017 James stepped away from his involvement in the Museum, which continued in operation.\n\nIn addition to tours, the Museum hosts rotating exhibits, as well as special tours and workshops. The Museum has a Special Collection of books, equipment, and ephemera which is available to researchers. The New York Times described it as \"a small, obsessive collection of machinery and ephemera.\""
+ },
+ "heights": {
+  "layout": 9.0,
+  "osm": 9.0
+ }
+}

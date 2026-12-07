@@ -1,0 +1,43 @@
+{
+ "building": "b2614",
+ "name": "Ayoub & Kubein Building",
+ "osmRef": "way/256030636",
+ "layout": {
+  "xz": [
+   -70.6,
+   253.0
+  ],
+  "heightM": 21.0,
+  "levels": 6,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    2.0,
+    -35.5
+   ],
+   [
+    -36.0,
+    2.0
+   ],
+   [
+    -2.5,
+    35.5
+   ],
+   [
+    35.0,
+    -2.5
+   ]
+  ],
+  "areaM2": 2510
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "18"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 21.0,
+  "osm": 18.0
+ }
+}

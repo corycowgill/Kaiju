@@ -1,0 +1,70 @@
+{
+ "building": "b2928",
+ "name": "300 Ivy",
+ "osmRef": "way/246922346",
+ "layout": {
+  "xz": [
+   -335.9,
+   344.0
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    24.5,
+    -23.0
+   ],
+   [
+    -18.0,
+    -15.0
+   ],
+   [
+    -27.0,
+    7.0
+   ],
+   [
+    -23.0,
+    8.5
+   ],
+   [
+    -21.5,
+    6.0
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    0.0,
+    -1.0
+   ],
+   [
+    6.0,
+    -2.0
+   ],
+   [
+    9.5,
+    16.0
+   ],
+   [
+    31.0,
+    14.0
+   ]
+  ],
+  "areaM2": 1348
+ },
+ "podiums": [],
+ "osm": {
+  "name": "300 Ivy",
+  "addr:housenumber": "300",
+  "addr:street": "Ivy Street",
+  "building": "residential",
+  "height": "17"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0,
+  "osm": 17.0
+ }
+}

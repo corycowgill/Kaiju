@@ -1,0 +1,190 @@
+{
+ "building": "b1462",
+ "name": "Old Federal Reserve Bank",
+ "osmRef": "way/32947510",
+ "layout": {
+  "xz": [
+   65.6,
+   -29.2
+  ],
+  "heightM": 22.5,
+  "levels": 7,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -39.0,
+    -13.0
+   ],
+   [
+    -33.0,
+    24.0
+   ],
+   [
+    30.0,
+    14.5
+   ],
+   [
+    29.5,
+    11.0
+   ],
+   [
+    38.0,
+    9.5
+   ],
+   [
+    33.0,
+    -20.0
+   ],
+   [
+    25.0,
+    -19.0
+   ],
+   [
+    24.5,
+    -22.0
+   ]
+  ],
+  "areaM2": 2630
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Old Federal Reserve Bank",
+  "addr:housenumber": "301",
+  "addr:street": "Battery Street",
+  "building": "office",
+  "building:levels": "7",
+  "wikidata": "Q5440365"
+ },
+ "parts": [
+  {
+   "osm": "way/940071571",
+   "poly": [
+    [
+     -38.78,
+     -12.9
+    ],
+    [
+     -33.24,
+     23.84
+    ],
+    [
+     29.92,
+     14.39
+    ],
+    [
+     29.46,
+     10.99
+    ],
+    [
+     24.84,
+     -18.85
+    ],
+    [
+     24.4,
+     -22.09
+    ],
+    [
+     6.83,
+     -19.46
+    ],
+    [
+     10.17,
+     2.63
+    ],
+    [
+     -18.66,
+     6.96
+    ],
+    [
+     -22.04,
+     -15.41
+    ]
+   ],
+   "top": 25.2,
+   "min": 0.0,
+   "areaM2": 1709
+  },
+  {
+   "osm": "way/1285793212",
+   "poly": [
+    [
+     6.83,
+     -19.46
+    ],
+    [
+     10.17,
+     2.63
+    ],
+    [
+     -18.66,
+     6.96
+    ],
+    [
+     -22.04,
+     -15.41
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 655
+  },
+  {
+   "osm": "way/940071563",
+   "poly": [
+    [
+     24.84,
+     -18.85
+    ],
+    [
+     33.25,
+     -20.14
+    ],
+    [
+     37.87,
+     9.7
+    ],
+    [
+     29.46,
+     10.99
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 257
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 25.2,
+ "wikidata": {
+  "id": "Q5440365",
+  "label": "Federal Reserve Bank Building",
+  "description": "building in San Francisco",
+  "year": "1924",
+  "architect": [
+   "George W. Kelham"
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "NRIS 89000009 San Francisco Federal Reserve Bank - Sansome St Elevation.jpg"
+  ],
+  "commonsCategory": "Old Federal Reserve Bank Building (San Francisco)",
+  "enwiki": "Old Federal Reserve Bank Building (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "Old Federal Reserve Bank Building (San Francisco)",
+  "infoboxImage": "NRIS 89000009 San Francisco Federal Reserve Bank - Sansome St Elevation.jpg",
+  "infobox": {
+   "architect": "George W. Kelham"
+  },
+  "lead": "The Old Federal Reserve Bank of San Francisco Building, now known as the Bently Reserve, was the main headquarters building of the Federal Reserve Bank of San Francisco for nearly sixty years. The building is located at 400 Sansome Street, in the Financial District of San Francisco. Designed by George W. Kelham, the building has an Ionic colonnade that is pure Beaux-Arts, while the upper building is in the new Moderne fashion of 1924. The banking lobby at the Sansome Street entrance contains a mural by Jules Guerin, the artist who created the palette for the 1915 Panama–Pacific International Exposition. The Old Federal Reserve was added to the National Register of Historic Places in 1984.\n\nIn 1983, the Federal Reserve Bank of San Francisco relocated to larger facilities at 101 Market Street, and the 400 Sansome Street location was sold to private developers who rented out the space. Prominent law firm Orrick, Herrington & Sutcliffe was headquartered in the building until 2002, when the firm moved out of the space. The building is currently owned by private developers Bently Holdings, who currently rent the upper floors as office space. The Banking Hall and board rooms are booked for fundraisers, events, meetings, and conferences.",
+  "sections": {
+   "Architecture": "The Federal Reserve Bank Building is significant as the first structure built for the Federal Reserve System in San Francisco, and representative of the Federal Government's association with monumental architecture at the beginning of the 20th century. It currently stands as an intact contributor to San Francisco's important collection of classically designed banking halls, as well as an expression of the ideals of the Panama-Pacific International Exposition of 1915. The building, with its row of free-standing eagles perched above the large entablature particularly expresses the federal presence.\nThe building has an Ionic colonnade that is pure Beaux-Arts, while the upper levels are in the new Moderne fashion of 1924. Inside, the Banking Hall was designed in a Temple style, and featured murals by Jules Guerin, who created the palette for the 1915 Panama-Pacific International Exhibition.\nThe foundation of the original building was designed to support an additional fourteen stories of offices."
+  }
+ },
+ "heights": {
+  "layout": 22.5,
+  "parts": 25.2
+ }
+}

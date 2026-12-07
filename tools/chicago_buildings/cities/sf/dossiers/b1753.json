@@ -1,0 +1,95 @@
+{
+ "building": "b1753",
+ "name": "Notre Dame Des Victoires School",
+ "osmRef": "way/260183826",
+ "layout": {
+  "xz": [
+   -33.1,
+   42.1
+  ],
+  "heightM": 16.0,
+  "levels": 5,
+  "heightSource": "heuristic:neighbour-median+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -33.0,
+    -19.5
+   ],
+   [
+    -29.0,
+    3.0
+   ],
+   [
+    -25.0,
+    2.0
+   ],
+   [
+    -25.5,
+    -2.0
+   ],
+   [
+    -8.0,
+    -5.0
+   ],
+   [
+    -4.5,
+    15.5
+   ],
+   [
+    -3.5,
+    15.5
+   ],
+   [
+    -2.0,
+    24.5
+   ],
+   [
+    16.5,
+    22.0
+   ],
+   [
+    15.0,
+    15.0
+   ],
+   [
+    13.5,
+    15.0
+   ],
+   [
+    10.5,
+    -2.0
+   ],
+   [
+    16.0,
+    -2.5
+   ],
+   [
+    16.5,
+    0.5
+   ],
+   [
+    30.0,
+    -1.5
+   ],
+   [
+    25.5,
+    -29.0
+   ]
+  ],
+  "areaM2": 1808
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Notre Dame Des Victoires School",
+  "addr:housenumber": "649",
+  "addr:street": "Pine Street",
+  "building": "school",
+  "height": "18",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0,
+  "osm": 18.0
+ }
+}

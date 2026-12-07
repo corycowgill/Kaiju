@@ -1,0 +1,62 @@
+{
+ "building": "b2609",
+ "name": "Lutheran Social Services",
+ "osmRef": "way/256042688",
+ "layout": {
+  "xz": [
+   -158.7,
+   251.5
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    9.0,
+    16.0
+   ],
+   [
+    18.5,
+    14.5
+   ],
+   [
+    15.5,
+    -6.0
+   ],
+   [
+    18.0,
+    -8.5
+   ],
+   [
+    16.0,
+    -20.0
+   ],
+   [
+    -21.5,
+    -13.5
+   ],
+   [
+    -16.5,
+    16.5
+   ],
+   [
+    8.5,
+    12.5
+   ]
+  ],
+  "areaM2": 1148
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Lutheran Social Services",
+  "addr:housenumber": "191",
+  "addr:street": "Golden Gate Avenue",
+  "building": "yes",
+  "height": "9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0,
+  "osm": 9.0
+ }
+}

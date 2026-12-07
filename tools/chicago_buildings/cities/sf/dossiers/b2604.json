@@ -1,0 +1,87 @@
+{
+ "building": "b2604",
+ "name": "St Anthony's Vera Haile Senior Housing",
+ "osmRef": "way/35536670",
+ "layout": {
+  "xz": [
+   -143.0,
+   249.8
+  ],
+  "heightM": 26.5,
+  "levels": 8,
+  "heightSource": "osm:height+osm:levels merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -10.0,
+    23.0
+   ],
+   [
+    30.5,
+    16.5
+   ],
+   [
+    24.0,
+    -25.0
+   ],
+   [
+    -30.5,
+    -16.5
+   ],
+   [
+    -28.0,
+    -0.5
+   ],
+   [
+    -26.5,
+    0.0
+   ],
+   [
+    -25.5,
+    4.0
+   ],
+   [
+    -19.5,
+    2.5
+   ],
+   [
+    -15.0,
+    6.0
+   ],
+   [
+    -14.0,
+    11.5
+   ],
+   [
+    -17.5,
+    16.5
+   ],
+   [
+    -24.0,
+    17.0
+   ],
+   [
+    -22.5,
+    23.5
+   ],
+   [
+    -10.5,
+    21.5
+   ]
+  ],
+  "areaM2": 2140
+ },
+ "podiums": [],
+ "osm": {
+  "name": "St Anthony's Vera Haile Senior Housing",
+  "addr:housenumber": "121",
+  "addr:street": "Golden Gate Avenue",
+  "building": "apartments",
+  "height": "32",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 26.5,
+  "osm": 32.0
+ }
+}

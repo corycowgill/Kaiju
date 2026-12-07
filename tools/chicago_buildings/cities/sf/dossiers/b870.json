@@ -1,0 +1,47 @@
+{
+ "building": "b870",
+ "name": "Farnsworth Building",
+ "osmRef": "way/32947729",
+ "layout": {
+  "xz": [
+   27.2,
+   -166.3
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -17.0,
+    -11.0
+   ],
+   [
+    -12.5,
+    16.0
+   ],
+   [
+    16.5,
+    11.0
+   ],
+   [
+    12.0,
+    -16.0
+   ]
+  ],
+  "areaM2": 806
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Farnsworth Building",
+  "alt_name": "Farnsworth's Green Street Lab",
+  "building": "commercial",
+  "height": "8",
+  "building:levels": "2",
+  "website": "https://ohp.parks.ca.gov/ListedResources/Detail/941"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0,
+  "osm": 8.0
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "academy_of_art_university_school_of_arch",
+ "building": "b3049",
+ "name": "Academy of Art University - School of Architecture",
+ "address": "601 Brannan Street",
+ "replaces": [
+  "b3049"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -44.5,
+     -7.0
+    ],
+    [
+     6.5,
+     45.0
+    ],
+    [
+     44.0,
+     5.5
+    ],
+    [
+     -6.5,
+     -45.0
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/218185113"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

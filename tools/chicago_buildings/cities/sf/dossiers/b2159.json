@@ -1,0 +1,64 @@
+{
+ "building": "b2159",
+ "name": "The Barnes San Francisco, Tapestry Collection by Hilton",
+ "osmRef": "way/35024381",
+ "layout": {
+  "xz": [
+   -71.8,
+   136.5
+  ],
+  "heightM": 27.0,
+  "levels": 8,
+  "heightSource": "datasf:hgt_median_m+osm:height+osm:levels merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -21.5,
+    -38.5
+   ],
+   [
+    -15.0,
+    1.5
+   ],
+   [
+    -13.5,
+    1.5
+   ],
+   [
+    -13.0,
+    5.5
+   ],
+   [
+    -28.0,
+    8.0
+   ],
+   [
+    -22.0,
+    45.5
+   ],
+   [
+    35.5,
+    36.5
+   ],
+   [
+    22.5,
+    -45.5
+   ]
+  ],
+  "areaM2": 4207
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Barnes San Francisco, Tapestry Collection by Hilton",
+  "addr:housenumber": "225",
+  "addr:street": "Powell Street",
+  "building": "yes",
+  "height": "30",
+  "website": "https://www.hilton.com/en/hotels/sfoonup-the-barnes-san-francisco/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 27.0,
+  "osm": 30.0
+ }
+}

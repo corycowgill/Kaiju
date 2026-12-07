@@ -1,0 +1,71 @@
+{
+ "id": "four_at_the_top",
+ "building": "b1746",
+ "name": "Four at the Top",
+ "address": "843 Mason Street",
+ "replaces": [
+  "b1746"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -11.5,
+     -21.0
+    ],
+    [
+     -15.5,
+     -20.0
+    ],
+    [
+     -15.0,
+     -16.5
+    ],
+    [
+     -18.0,
+     -16.0
+    ],
+    [
+     -17.0,
+     -9.5
+    ],
+    [
+     -6.5,
+     -11.0
+    ],
+    [
+     -0.5,
+     31.5
+    ],
+    [
+     19.5,
+     28.0
+    ],
+    [
+     10.0,
+     -32.5
+    ],
+    [
+     -13.0,
+     -29.0
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256735700"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

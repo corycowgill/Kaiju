@@ -1,0 +1,47 @@
+{
+ "id": "old_first_garage",
+ "building": "b1748",
+ "name": "Old First Garage",
+ "address": "1545;1549;1553 Polk Street",
+ "replaces": [
+  "b1748"
+ ],
+ "heightM": 6.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "garage",
+  "wall": "#b5b1a7",
+  "glass": "#1f2123",
+  "floorM": 3.2,
+  "bayM": 2.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.0,
+     -23.0
+    ],
+    [
+     -26.0,
+     -15.5
+    ],
+    [
+     -20.5,
+     22.5
+    ],
+    [
+     26.5,
+     14.5
+    ]
+   ],
+   "min": 0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/197614089"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

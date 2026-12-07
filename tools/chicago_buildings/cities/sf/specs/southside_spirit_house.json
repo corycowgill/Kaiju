@@ -1,0 +1,48 @@
+{
+ "id": "southside_spirit_house",
+ "building": "b2152",
+ "name": "Southside Spirit House",
+ "address": "583;585 Howard Street",
+ "replaces": [
+  "b2152"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e2d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.0,
+     -34.0
+    ],
+    [
+     -34.5,
+     -1.5
+    ],
+    [
+     1.5,
+     34.5
+    ],
+    [
+     34.5,
+     1.5
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148288779"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -176,7 +176,9 @@ def make_textures(spec, H, name):
         streak = (streak - streak.min()) / max(float(np.ptp(streak)), 1e-6)
         img[:rows] *= (1 - wth * 0.35 * streak)[:, :, None]
     roof = rgb(spec['facade'].get('roof', '#4a4d52'))
-    accent = rgb(spec['facade'].get('accent', '#c9ccd0'))
+    # (a gabled building has no spire: its accent band holds the wall colour, for the gable ends)
+    gabled = any(p.get('roof') == 'gable' for p in spec['parts'])
+    accent = rgb(spec['facade'].get('accent', spec['facade'].get('wall', '#c9ccd0') if gabled else '#c9ccd0'))
     r0, a0 = rows, int(hpx * (V_ROOF + V_ACCENT) / 2)
     img[r0:a0] = roof * (1 + (rng.random((a0 - r0, WPX, 1), dtype=np.float32) - 0.5) * 0.08)
     img[a0:] = accent
@@ -326,9 +328,9 @@ def build(spec):
             for ta, tb in ((t0, tm), (tm, t1)):
                 pts = [P(s0, ta, hi if ta != tm else rh), P(s1, ta, hi if ta != tm else rh), P(s1, tb, hi if tb != tm else rh), P(s0, tb, hi if tb != tm else rh)]
                 quad(pts, [(0, V_ROOF), ((s1 - s0) / (bay * NB), V_ROOF), ((s1 - s0) / (bay * NB), V_ROOF + 0.004), (0, V_ROOF + 0.004)])
-            for se in (s0 + ov, s1 - ov):   # gable ends, in the wall's top-floor texture
+            for se in (s0 + ov, s1 - ov):   # gable ends, in the plain wall colour (the accent band)
                 g = [P(se, t0 + ov, hi), P(se, t1 - ov, hi), P(se, tm, rh)]
-                quad(g, [(0, vw(hi) - 0.01), (0.02, vw(hi) - 0.01), (0.01, vw(hi) - 0.005)])
+                quad(g, [(0, V_ACCENT + 0.003)] * 3)
             quad([P(s0, t0, hi), P(s0, t1, hi), P(s1, t1, hi), P(s1, t0, hi)], [(0, V_ROOF)] * 4)   # soffit
         else:
             for tri in tessellate_polygon([[Vector((q[0], q[1], 0)) for q in poly]]):

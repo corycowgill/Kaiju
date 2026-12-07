@@ -1,0 +1,79 @@
+{
+ "building": "b2389",
+ "name": "Herald Hotel Apartments",
+ "osmRef": "way/259978999",
+ "layout": {
+  "xz": [
+   -149.7,
+   197.4
+  ],
+  "heightM": 24.0,
+  "levels": 7,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -6.5,
+    -4.5
+   ],
+   [
+    -20.5,
+    -2.0
+   ],
+   [
+    -17.5,
+    16.5
+   ],
+   [
+    21.5,
+    10.0
+   ],
+   [
+    17.5,
+    -16.0
+   ],
+   [
+    13.0,
+    -15.5
+   ],
+   [
+    13.5,
+    -14.0
+   ],
+   [
+    -3.0,
+    -11.5
+   ],
+   [
+    -3.0,
+    -12.5
+   ],
+   [
+    -9.5,
+    -11.5
+   ],
+   [
+    -8.5,
+    -7.0
+   ],
+   [
+    -7.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 925
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Herald Hotel Apartments",
+  "old_name": "Hotel Herald",
+  "addr:housenumber": "302;308",
+  "addr:street": "Eddy Street",
+  "building": "apartments",
+  "height": "25"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.0,
+  "osm": 25.0
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "building": "b2162",
+ "name": "Consulate General of Mexico, San Francisco",
+ "osmRef": "way/114709401",
+ "layout": {
+  "xz": [
+   155.4,
+   136.9
+  ],
+  "heightM": 21.0,
+  "levels": 6,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    25.5,
+    7.5
+   ],
+   [
+    -8.5,
+    -25.0
+   ],
+   [
+    -25.5,
+    -7.5
+   ],
+   [
+    7.0,
+    25.0
+   ]
+  ],
+  "areaM2": 1159
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Consulate General of Mexico, San Francisco",
+  "addr:housenumber": "532",
+  "addr:street": "Folsom Street",
+  "building": "public",
+  "height": "21",
+  "wikidata": "Q5164568"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5164568",
+  "label": "Consulate General of Mexico, San Francisco",
+  "description": "diplomatic mission of Mexico",
+  "images": [
+   "Mex. consulate-general in SF.JPG"
+  ]
+ },
+ "heights": {
+  "layout": 21.0,
+  "osm": 21.0
+ }
+}

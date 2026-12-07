@@ -1,0 +1,112 @@
+{
+ "id": "yerba_buena_bowling_center",
+ "building": "b2497",
+ "name": "Yerba Buena Bowling Center",
+ "address": "",
+ "replaces": [
+  "b2497"
+ ],
+ "heightM": 7.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d4d0c6",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.5,
+     -11.0
+    ],
+    [
+     -25.0,
+     -10.0
+    ],
+    [
+     -26.0,
+     -9.5
+    ],
+    [
+     -25.0,
+     -8.0
+    ],
+    [
+     -30.0,
+     -3.0
+    ],
+    [
+     -22.0,
+     5.0
+    ],
+    [
+     -14.5,
+     -2.5
+    ],
+    [
+     12.0,
+     24.0
+    ],
+    [
+     15.0,
+     21.0
+    ],
+    [
+     16.0,
+     22.0
+    ],
+    [
+     18.5,
+     20.0
+    ],
+    [
+     17.0,
+     18.5
+    ],
+    [
+     28.0,
+     7.0
+    ],
+    [
+     8.0,
+     -13.0
+    ],
+    [
+     6.0,
+     -11.5
+    ],
+    [
+     3.0,
+     -15.0
+    ],
+    [
+     -2.5,
+     -12.0
+    ],
+    [
+     -9.0,
+     -10.0
+    ],
+    [
+     -17.0,
+     -11.0
+    ],
+    [
+     -23.0,
+     -13.5
+    ]
+   ],
+   "min": 0,
+   "top": 7.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/109141782"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

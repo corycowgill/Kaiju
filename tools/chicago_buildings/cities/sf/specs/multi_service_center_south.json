@@ -1,0 +1,56 @@
+{
+ "id": "multi_service_center_south",
+ "building": "b2902",
+ "name": "Multi-Service Center South",
+ "address": "",
+ "replaces": [
+  "b2902"
+ ],
+ "heightM": 8.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.5,
+     16.5
+    ],
+    [
+     -22.0,
+     15.5
+    ],
+    [
+     -1.5,
+     36.0
+    ],
+    [
+     36.5,
+     -2.0
+    ],
+    [
+     2.0,
+     -36.5
+    ],
+    [
+     -37.0,
+     2.0
+    ]
+   ],
+   "min": 0,
+   "top": 8.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/218185104"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,81 @@
+{
+ "building": "b1747",
+ "name": "Cafe Tiramisu",
+ "osmRef": "way/148741778",
+ "layout": {
+  "xz": [
+   15.1,
+   37.6
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "heuristic:neighbour-median+osm:height merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -7.5,
+    -1.5
+   ],
+   [
+    -7.0,
+    -1.5
+   ],
+   [
+    -5.5,
+    8.0
+   ],
+   [
+    -8.0,
+    8.5
+   ],
+   [
+    -2.5,
+    42.5
+   ],
+   [
+    16.0,
+    39.5
+   ],
+   [
+    5.0,
+    -24.5
+   ],
+   [
+    -7.0,
+    -22.5
+   ],
+   [
+    -10.0,
+    -40.0
+   ],
+   [
+    -14.5,
+    -39.5
+   ],
+   [
+    -15.5,
+    -38.0
+   ],
+   [
+    -11.0,
+    -10.0
+   ],
+   [
+    -9.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 1256
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "364",
+  "addr:street": "Bush Street",
+  "building": "yes",
+  "height": "9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.0,
+  "osm": 9.0
+ }
+}

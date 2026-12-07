@@ -1,0 +1,80 @@
+{
+ "id": "auto_glass_now",
+ "building": "b3147",
+ "name": "Auto Glass Now",
+ "address": "",
+ "replaces": [
+  "b3147"
+ ],
+ "heightM": 6.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -42.5,
+     -16.5
+    ],
+    [
+     16.0,
+     42.5
+    ],
+    [
+     26.0,
+     32.5
+    ],
+    [
+     21.5,
+     28.0
+    ],
+    [
+     38.0,
+     12.0
+    ],
+    [
+     32.5,
+     6.0
+    ],
+    [
+     21.5,
+     16.5
+    ],
+    [
+     15.5,
+     10.5
+    ],
+    [
+     9.5,
+     16.0
+    ],
+    [
+     -16.5,
+     -10.0
+    ],
+    [
+     0.0,
+     -26.5
+    ],
+    [
+     -16.0,
+     -42.5
+    ]
+   ],
+   "min": 0,
+   "top": 6.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256023473"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

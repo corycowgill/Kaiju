@@ -1,0 +1,45 @@
+{
+ "building": "b918",
+ "name": "Busvan for Bargains Furniture",
+ "osmRef": "way/256981077",
+ "layout": {
+  "xz": [
+   61.8,
+   -156.5
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -27.0,
+    -37.5
+   ],
+   [
+    -14.0,
+    44.0
+   ],
+   [
+    27.0,
+    37.5
+   ],
+   [
+    14.0,
+    -44.0
+   ]
+  ],
+  "areaM2": 3426
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "940",
+  "addr:street": "Battery Street",
+  "building": "yes",
+  "height": "16"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0,
+  "osm": 16.0
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "building": "b601",
+ "name": "Francisco Court",
+ "osmRef": "way/262729071",
+ "layout": {
+  "xz": [
+   -339.8,
+   -224.1
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -3.5,
+    20.5
+   ],
+   [
+    5.5,
+    19.5
+   ],
+   [
+    5.5,
+    19.0
+   ],
+   [
+    10.0,
+    18.0
+   ],
+   [
+    3.5,
+    -21.0
+   ],
+   [
+    -10.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 546
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Francisco Court",
+  "addr:housenumber": "1125",
+  "addr:street": "Francisco Street",
+  "building": "yes",
+  "height": "9",
+  "building:levels": "2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.0,
+  "osm": 9.0
+ }
+}
