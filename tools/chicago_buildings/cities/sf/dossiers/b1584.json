@@ -1,0 +1,58 @@
+{
+ "building": "b1584",
+ "name": "Brocklebank Apartments",
+ "osmRef": "way/32947055",
+ "layout": {
+  "xz": [
+   -108.6,
+   -1.2
+  ],
+  "heightM": 35.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -27.0,
+    -15.5
+   ],
+   [
+    -24.5,
+    -1.0
+   ],
+   [
+    6.0,
+    -6.0
+   ],
+   [
+    10.0,
+    19.0
+   ],
+   [
+    27.0,
+    16.0
+   ],
+   [
+    20.5,
+    -23.5
+   ]
+  ],
+  "areaM2": 1147
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Brocklebank Apartments",
+  "old_name": "Brocklebank Apartment Hotel",
+  "addr:housenumber": "1000",
+  "addr:street": "Mason Street",
+  "building": "yes",
+  "building:levels": "10",
+  "start_date": "1925",
+  "architect": "Weeks & Day",
+  "website": "https://fpgapartments.com/apartments/brocklebank/"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

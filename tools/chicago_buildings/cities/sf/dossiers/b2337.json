@@ -1,0 +1,59 @@
+{
+ "building": "b2337",
+ "name": "The Mosser",
+ "osmRef": "way/256029752",
+ "layout": {
+  "xz": [
+   -16.4,
+   182.4
+  ],
+  "heightM": 46.5,
+  "levels": 14,
+  "heightSource": "datasf:hgt_median_m+osm:levels merged x2 (area-weighted)",
+  "footprint": [
+   [
+    44.0,
+    -11.0
+   ],
+   [
+    26.0,
+    -28.5
+   ],
+   [
+    7.5,
+    -10.0
+   ],
+   [
+    3.0,
+    -14.0
+   ],
+   [
+    -22.5,
+    11.5
+   ],
+   [
+    -34.0,
+    0.5
+   ],
+   [
+    -33.5,
+    21.5
+   ],
+   [
+    -9.5,
+    44.0
+   ]
+  ],
+  "areaM2": 2403
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 46.5
+ }
+}

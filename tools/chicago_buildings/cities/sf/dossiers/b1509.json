@@ -1,0 +1,48 @@
+{
+ "building": "b1509",
+ "name": "350 Sansome",
+ "osmRef": "way/32947542",
+ "layout": {
+  "xz": [
+   61.8,
+   -17.5
+  ],
+  "heightM": 41.0,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -11.0,
+    21.0
+   ],
+   [
+    17.0,
+    16.5
+   ],
+   [
+    10.5,
+    -21.0
+   ],
+   [
+    -17.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 1074
+ },
+ "podiums": [],
+ "osm": {
+  "name": "350 Sansome",
+  "addr:housenumber": "350",
+  "addr:street": "Sansome Street",
+  "building": "commercial",
+  "height": "41",
+  "building:levels": "9"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 41.0,
+  "osm": 41.0
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "building": "b2940",
+ "name": "Mission Substation",
+ "osmRef": "way/35115839",
+ "layout": {
+  "xz": [
+   -164.8,
+   346.7
+  ],
+  "heightM": 36.0,
+  "levels": 11,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    7.5,
+    -39.5
+   ],
+   [
+    -40.0,
+    8.5
+   ],
+   [
+    -8.0,
+    40.0
+   ],
+   [
+    39.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 3032
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mission Substation",
+  "addr:housenumber": "66",
+  "addr:street": "8th Street",
+  "building": "yes",
+  "height": "36"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 36.0,
+  "osm": 36.0
+ }
+}

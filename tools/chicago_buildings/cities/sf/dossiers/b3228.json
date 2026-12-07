@@ -1,0 +1,89 @@
+{
+ "building": "b3228",
+ "name": "Saint Joseph's Arts Society",
+ "osmRef": "way/160163535",
+ "layout": {
+  "xz": [
+   -173.1,
+   430.1
+  ],
+  "heightM": 47.0,
+  "levels": 14,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -26.0,
+    -8.5
+   ],
+   [
+    -9.0,
+    8.0
+   ],
+   [
+    -13.0,
+    12.0
+   ],
+   [
+    -3.5,
+    22.0
+   ],
+   [
+    0.5,
+    18.0
+   ],
+   [
+    3.5,
+    21.0
+   ],
+   [
+    1.0,
+    23.5
+   ],
+   [
+    5.5,
+    28.5
+   ],
+   [
+    25.0,
+    9.5
+   ],
+   [
+    19.0,
+    3.0
+   ],
+   [
+    23.5,
+    -1.0
+   ],
+   [
+    11.0,
+    -13.5
+   ],
+   [
+    7.0,
+    -9.5
+   ],
+   [
+    -9.5,
+    -25.0
+   ]
+  ],
+  "areaM2": 1352
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Saint Joseph's Arts Society",
+  "old_name": "Saint Josephs Roman Catholic Church",
+  "addr:housenumber": "1401",
+  "addr:street": "Howard Street",
+  "building": "yes",
+  "height": "47 m",
+  "website": "https://saintjosephsartssociety.com/saint-josephs-arts-society"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 47.0,
+  "osm": 47.0
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "building": "b2444",
+ "name": "Mosser Towers",
+ "osmRef": "way/260142631",
+ "layout": {
+  "xz": [
+   -185.6,
+   213.1
+  ],
+  "heightM": 41.0,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -18.5,
+    14.5
+   ],
+   [
+    2.5,
+    11.5
+   ],
+   [
+    3.0,
+    14.5
+   ],
+   [
+    8.0,
+    14.0
+   ],
+   [
+    7.5,
+    10.5
+   ],
+   [
+    22.5,
+    8.0
+   ],
+   [
+    18.5,
+    -17.5
+   ],
+   [
+    -19.5,
+    -11.5
+   ],
+   [
+    -19.5,
+    -10.0
+   ],
+   [
+    -22.5,
+    -9.5
+   ]
+  ],
+  "areaM2": 1093
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mosser Towers",
+  "old_name": "Central Towers",
+  "addr:housenumber": "455",
+  "addr:street": "Eddy Street",
+  "building": "yes",
+  "height": "41"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 41.0,
+  "osm": 41.0
+ }
+}

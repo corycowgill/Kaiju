@@ -1,0 +1,46 @@
+{
+ "building": "b215",
+ "name": "",
+ "osmRef": "way/255960482",
+ "layout": {
+  "xz": [
+   -155.1,
+   300.1
+  ],
+  "heightM": 65.0,
+  "levels": 19,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    1.5,
+    -18.0
+   ],
+   [
+    -18.5,
+    1.5
+   ],
+   [
+    -1.5,
+    18.0
+   ],
+   [
+    18.0,
+    -1.5
+   ]
+  ],
+  "areaM2": 652
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1145",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "65"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 65.0,
+  "osm": 65.0
+ }
+}

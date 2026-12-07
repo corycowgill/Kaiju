@@ -1,0 +1,216 @@
+{
+ "building": "b1726",
+ "name": "Stanford Court San Francisco Hotel",
+ "osmRef": "relation/6480430",
+ "layout": {
+  "xz": [
+   -88.7,
+   33.3
+  ],
+  "heightM": 30.0,
+  "levels": 9,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    24.5,
+    -37.5
+   ],
+   [
+    23.5,
+    -45.5
+   ],
+   [
+    -33.5,
+    -36.0
+   ],
+   [
+    -23.0,
+    30.0
+   ],
+   [
+    -25.0,
+    30.5
+   ],
+   [
+    -23.0,
+    45.5
+   ],
+   [
+    30.5,
+    37.0
+   ],
+   [
+    28.5,
+    23.5
+   ],
+   [
+    31.0,
+    23.0
+   ],
+   [
+    28.5,
+    6.5
+   ],
+   [
+    30.5,
+    6.5
+   ],
+   [
+    25.0,
+    -27.5
+   ],
+   [
+    23.0,
+    -27.0
+   ],
+   [
+    22.5,
+    -27.5
+   ],
+   [
+    25.5,
+    -28.0
+   ],
+   [
+    24.0,
+    -37.5
+   ]
+  ],
+  "areaM2": 4602
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Stanford Court San Francisco Hotel",
+  "addr:housenumber": "901;905",
+  "addr:street": "California Street",
+  "building": "yes",
+  "height": "30",
+  "building:levels": "11",
+  "wikidata": "Q7598736",
+  "wikipedia": "en:Stanford Court Hotel",
+  "website": "https://www.stanfordcourt.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/1393699956",
+   "poly": [
+    [
+     0.62,
+     6.79
+    ],
+    [
+     -0.06,
+     7.53
+    ],
+    [
+     -0.94,
+     8.0
+    ],
+    [
+     -1.93,
+     8.19
+    ],
+    [
+     -2.93,
+     8.05
+    ],
+    [
+     -3.83,
+     7.6
+    ],
+    [
+     -4.53,
+     6.89
+    ],
+    [
+     -4.98,
+     5.99
+    ],
+    [
+     -5.13,
+     5.01
+    ],
+    [
+     -4.93,
+     3.96
+    ],
+    [
+     -4.38,
+     3.04
+    ],
+    [
+     -3.55,
+     2.35
+    ],
+    [
+     -2.55,
+     1.99
+    ],
+    [
+     -1.48,
+     1.98
+    ],
+    [
+     -0.47,
+     2.33
+    ],
+    [
+     0.37,
+     3.0
+    ],
+    [
+     0.93,
+     3.91
+    ],
+    [
+     1.14,
+     4.88
+    ],
+    [
+     1.04,
+     5.88
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 30
+  }
+ ],
+ "partsCoverage": 0.01,
+ "partsTopM": null,
+ "wikidata": {
+  "id": "Q7598736",
+  "label": "Stanford Court Hotel",
+  "description": "hotel in San Francisco",
+  "floors": [
+   8
+  ],
+  "year": "1972",
+  "images": [
+   "Stanford Court Hotel San Francisco (3207364357).jpg"
+  ],
+  "commonsCategory": "Stanford Court Hotel",
+  "enwiki": "Stanford Court Hotel"
+ },
+ "wikipedia": {
+  "title": "Stanford Court Hotel",
+  "infoboxImage": "Stanford Court San Francisco Exterior daytime.jpg",
+  "infobox": {
+   "architect": "| owner =",
+   "floor_count": "8"
+  },
+  "lead": "The Stanford Court Hotel is a historic 393-room hotel located at 905 California Street on Nob Hill in San Francisco, California. The hotel sits at the intersection of California & Powell St, where the city's cable car lines also intersect."
+ },
+ "photos": [
+  {
+   "file": "Stanford Court Hotel San Francisco (3207364357).jpg",
+   "cache": "photos/b1726_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Stanford_Court_Hotel_San_Francisco_%283207364357%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 30.0,
+  "osm": 30.0
+ }
+}

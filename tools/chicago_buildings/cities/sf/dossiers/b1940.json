@@ -1,0 +1,64 @@
+{
+ "building": "b1940",
+ "name": "Taj Campton Place Hotel",
+ "osmRef": "way/35536860",
+ "layout": {
+  "xz": [
+   -36.8,
+   83.6
+  ],
+  "heightM": 32.0,
+  "levels": 9,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -23.0,
+    -14.5
+   ],
+   [
+    -17.0,
+    21.5
+   ],
+   [
+    22.5,
+    15.0
+   ],
+   [
+    21.0,
+    4.0
+   ],
+   [
+    9.0,
+    6.0
+   ],
+   [
+    8.0,
+    1.5
+   ],
+   [
+    20.0,
+    -0.5
+   ],
+   [
+    16.5,
+    -21.0
+   ]
+  ],
+  "areaM2": 1409
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Taj Campton Place Hotel",
+  "addr:housenumber": "340",
+  "addr:street": "Stockton Street",
+  "building": "yes",
+  "height": "33",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 32.0,
+  "osm": 33.0
+ }
+}

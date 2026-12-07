@@ -1,0 +1,48 @@
+{
+ "building": "b193",
+ "name": "Bellaire Tower",
+ "osmRef": "way/259065179",
+ "layout": {
+  "xz": [
+   -227.1,
+   -116.4
+  ],
+  "heightM": 70.0,
+  "levels": 21,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -6.0,
+    14.5
+   ],
+   [
+    10.5,
+    12.0
+   ],
+   [
+    6.0,
+    -14.5
+   ],
+   [
+    -10.5,
+    -11.5
+   ]
+  ],
+  "areaM2": 446
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bellaire Tower",
+  "addr:housenumber": "1101",
+  "addr:street": "Green Street",
+  "building": "yes",
+  "height": "70",
+  "building:levels": "19"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 70.0,
+  "osm": 70.0
+ }
+}

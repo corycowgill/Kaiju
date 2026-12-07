@@ -1,0 +1,62 @@
+{
+ "building": "b190",
+ "name": "Green Hill Tower",
+ "osmRef": "way/262482835",
+ "layout": {
+  "xz": [
+   -216.8,
+   -129.2
+  ],
+  "heightM": 72.0,
+  "levels": 21,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -8.5,
+    17.0
+   ],
+   [
+    13.5,
+    14.0
+   ],
+   [
+    8.5,
+    -17.0
+   ],
+   [
+    -13.0,
+    -13.5
+   ],
+   [
+    -10.5,
+    2.0
+   ],
+   [
+    -11.5,
+    2.0
+   ]
+  ],
+  "areaM2": 688
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Green Hill Tower",
+  "addr:housenumber": "1070",
+  "addr:street": "Green Street",
+  "building": "yes",
+  "height": "72",
+  "building:levels": "22",
+  "wikidata": "Q21548924"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q21548924",
+  "label": "Green Hill Tower",
+  "description": "apartment building in San Francisco, San Francisco County, California, USA"
+ },
+ "photos": [],
+ "heights": {
+  "layout": 72.0,
+  "osm": 72.0
+ }
+}

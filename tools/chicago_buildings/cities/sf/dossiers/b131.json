@@ -1,0 +1,65 @@
+{
+ "building": "b131",
+ "name": "Mills Tower",
+ "osmRef": "way/256066232",
+ "layout": {
+  "xz": [
+   56.3,
+   35.0
+  ],
+  "heightM": 92.0,
+  "levels": 27,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -3.5,
+    22.5
+   ],
+   [
+    10.5,
+    20.5
+   ],
+   [
+    3.5,
+    -22.0
+   ],
+   [
+    -10.0,
+    -20.0
+   ]
+  ],
+  "areaM2": 598
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mills Tower",
+  "addr:housenumber": "220",
+  "addr:street": "Bush Street",
+  "building": "yes",
+  "height": "92",
+  "building:levels": "22",
+  "wikipedia": "en:Mills Building and Tower"
+ },
+ "parts": [],
+ "wikipedia": {
+  "title": "Mills Building and Tower",
+  "infoboxImage": "Mills Building wide.jpg",
+  "infobox": {
+   "architect": "Burnham & RootD.H. Burnham & CompanyWillis PolkGeorge W. KelhamLewis Parsons Hobart",
+   "floor_count": "10 / 22",
+   "completion_date": "1892, 1931"
+  },
+  "lead": "The Mills Building and Tower is a two-building complex following the Chicago school with Romanesque design elements in the Financial District of San Francisco, California. The structures were declared San Francisco Designated Landmark #76, and were listed on the National Register of Historic Places in 1974."
+ },
+ "photos": [
+  {
+   "file": "Mills Building wide.jpg",
+   "cache": "photos/b131_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mills_Building_wide.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 92.0,
+  "osm": 92.0
+ }
+}

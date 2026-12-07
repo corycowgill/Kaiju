@@ -1,0 +1,42 @@
+{
+ "building": "b672",
+ "name": "",
+ "osmRef": "relation/3529531",
+ "layout": {
+  "xz": [
+   -302.1,
+   -210.2
+  ],
+  "heightM": 30.0,
+  "levels": 9,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -13.5,
+    -10.5
+   ],
+   [
+    -9.0,
+    14.0
+   ],
+   [
+    13.0,
+    10.5
+   ],
+   [
+    9.0,
+    -14.0
+   ]
+  ],
+  "areaM2": 560
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

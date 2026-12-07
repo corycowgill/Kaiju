@@ -1,0 +1,46 @@
+{
+ "building": "b1760",
+ "name": "",
+ "osmRef": "way/192026934",
+ "layout": {
+  "xz": [
+   195.4,
+   43.4
+  ],
+  "heightM": 57.0,
+  "levels": 17,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -28.5,
+    0.5
+   ],
+   [
+    -0.5,
+    28.5
+   ],
+   [
+    28.5,
+    0.0
+   ],
+   [
+    0.0,
+    -28.5
+   ]
+  ],
+  "areaM2": 1624
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "180",
+  "addr:street": "Howard Street",
+  "building": "yes",
+  "height": "57"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 57.0,
+  "osm": 57.0
+ }
+}

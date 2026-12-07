@@ -1,0 +1,46 @@
+{
+ "building": "b194",
+ "name": "Clay-Jones Apartments",
+ "osmRef": "way/288499675",
+ "layout": {
+  "xz": [
+   -170.5,
+   -2.8
+  ],
+  "heightM": 70.0,
+  "levels": 21,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    11.5,
+    -9.5
+   ],
+   [
+    -14.5,
+    -5.5
+   ],
+   [
+    -11.5,
+    9.5
+   ],
+   [
+    14.0,
+    5.5
+   ]
+  ],
+  "areaM2": 397
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Clay-Jones Apartments",
+  "building": "yes",
+  "height": "70",
+  "building:levels": "20"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 70.0,
+  "osm": 70.0
+ }
+}

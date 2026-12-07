@@ -1,0 +1,101 @@
+{
+ "building": "b1936",
+ "name": "The White House Building",
+ "osmRef": "way/333827281",
+ "layout": {
+  "xz": [
+   -4.4,
+   83.3
+  ],
+  "heightM": 30.0,
+  "levels": 9,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -47.0,
+    -27.5
+   ],
+   [
+    -39.0,
+    22.5
+   ],
+   [
+    -5.0,
+    17.0
+   ],
+   [
+    -4.0,
+    21.0
+   ],
+   [
+    -38.0,
+    26.0
+   ],
+   [
+    -34.5,
+    48.5
+   ],
+   [
+    29.0,
+    38.5
+   ],
+   [
+    22.5,
+    -3.5
+   ],
+   [
+    41.5,
+    -6.5
+   ],
+   [
+    34.5,
+    -48.5
+   ],
+   [
+    -38.0,
+    -37.0
+   ],
+   [
+    -43.0,
+    -35.5
+   ],
+   [
+    -46.0,
+    -32.0
+   ]
+  ],
+  "areaM2": 6160
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The White House Building",
+  "building": "commercial",
+  "height": "32",
+  "wikidata": "Q108044442"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q108044442",
+  "label": "The White House",
+  "description": "former San Francisco department store",
+  "images": [
+   "Chinatown, San Francisco, CA, USA - panoramio (17).jpg"
+  ],
+  "enwiki": "The White House (department store)"
+ },
+ "wikipedia": {
+  "title": "The White House (department store)",
+  "lead": "Lane retired, and Raphael Weill (1837-1920) continued with his brother, Henry Weill, Eugene Gallvis and Albert Roullier as partners. All four were Jewish and French by birth. Raphael Weill, who came to San Francisco in 1855, was a prominent \"philanthropist, epicure, and patron of the arts\". Weill was a French Jew born in Phalsbourg, Lorraine, France. He arrived in San Francisco in 1853, joined the firm in 1855 at age 18, became a partner in 1858, and in 1885, became senior partner. He was a prominent member of the Bohemian Club, a founder of the French Library, and a patron of the French Hospital. He was an uncle of the founding brothers of Lazard Frères. Weill was appointed as a chevalier of the French Légion d'honneur in 1908. He died in 1920.\nIn the 19th century, the company was known for its progressive treatment of its employees, closing at 6pm and on holidays, offering annual paid vacations, paid sick time, and commissions on sales.\nThe Davidson & Lane Dry Goods Company originally opened in 1854 at the corner of Post and Grant. It moved to Kearny and Post on December 7, 1870, with the new name, The White House. After that store burned down in the 1906 San Francisco earthquake, the third location, designed by Albert Pissis and clad in white terra cotta, was at Sutter and Grant, with street address 256 Grant Avenue. In July 1960, an Oakland branch opened in Kaiser Center, at 20th and Webster. The White House, San Francisco department store, closed on January 1, 1965, at which time it was housed in four buildings.\nAfter remaining vacant for several years, the main building reopened as a parking garage on the upper floors, with restaurants and retail stores including Tiffany & Co. and Peck and Peck at street level. , the primary ground floor tenant is Banana Republic."
+ },
+ "photos": [
+  {
+   "file": "Chinatown, San Francisco, CA, USA - panoramio (17).jpg",
+   "cache": "photos/b1936_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chinatown%2C_San_Francisco%2C_CA%2C_USA_-_panoramio_%2817%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 30.0,
+  "osm": 32.0
+ }
+}

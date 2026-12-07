@@ -1,0 +1,46 @@
+{
+ "building": "b3026",
+ "name": "1TENth",
+ "osmRef": "way/35111958",
+ "layout": {
+  "xz": [
+   -208.0,
+   371.4
+  ],
+  "heightM": 35.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    17.5,
+    -44.5
+   ],
+   [
+    -44.5,
+    17.5
+   ],
+   [
+    -17.5,
+    44.0
+   ],
+   [
+    44.5,
+    -17.5
+   ]
+  ],
+  "areaM2": 3326
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1TENth",
+  "addr:housenumber": "875",
+  "addr:street": "Stevenson Street",
+  "building": "office",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

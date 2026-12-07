@@ -1,0 +1,64 @@
+{
+ "building": "b2316",
+ "name": "Coterie",
+ "osmRef": "way/194908392",
+ "layout": {
+  "xz": [
+   -306.9,
+   178.9
+  ],
+  "heightM": 45.5,
+  "levels": 13,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    42.0,
+    12.5
+   ],
+   [
+    36.0,
+    -24.5
+   ],
+   [
+    24.5,
+    -23.0
+   ],
+   [
+    25.5,
+    -15.5
+   ],
+   [
+    -1.0,
+    -11.5
+   ],
+   [
+    -2.0,
+    -18.0
+   ],
+   [
+    -42.0,
+    -12.0
+   ],
+   [
+    -36.0,
+    24.5
+   ]
+  ],
+  "areaM2": 2743
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Coterie",
+  "addr:housenumber": "1001",
+  "addr:street": "Van Ness Avenue",
+  "building": "yes",
+  "building:levels": "13",
+  "website": "https://www.coterieseniorliving.com/",
+  "amenity": "social_facility"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "building": "b200",
+ "name": "",
+ "osmRef": "way/32859862",
+ "layout": {
+  "xz": [
+   66.3,
+   15.4
+  ],
+  "heightM": 69.0,
+  "levels": 20,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -14.0,
+    -4.5
+   ],
+   [
+    -12.0,
+    9.0
+   ],
+   [
+    14.5,
+    5.0
+   ],
+   [
+    12.5,
+    -8.5
+   ]
+  ],
+  "areaM2": 366
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "200;204;206",
+  "addr:street": "Sansome Street",
+  "building": "yes",
+  "height": "69 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 69.0,
+  "osm": 69.0
+ }
+}

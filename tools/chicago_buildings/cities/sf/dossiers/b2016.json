@@ -1,0 +1,62 @@
+{
+ "building": "b2016",
+ "name": "",
+ "osmRef": "way/149757921",
+ "layout": {
+  "xz": [
+   -16.5,
+   101.7
+  ],
+  "heightM": 57.0,
+  "levels": 17,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -8.0,
+    20.0
+   ],
+   [
+    14.0,
+    17.0
+   ],
+   [
+    8.0,
+    -20.0
+   ],
+   [
+    -13.5,
+    -16.5
+   ],
+   [
+    -11.0,
+    0.0
+   ],
+   [
+    -2.5,
+    -1.5
+   ],
+   [
+    -0.5,
+    8.0
+   ],
+   [
+    -9.5,
+    9.5
+   ]
+  ],
+  "areaM2": 731
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "195;199",
+  "addr:street": "Grant Avenue",
+  "building": "yes",
+  "height": "57"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 57.0,
+  "osm": 57.0
+ }
+}

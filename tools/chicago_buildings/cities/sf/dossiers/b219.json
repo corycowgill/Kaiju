@@ -1,0 +1,54 @@
+{
+ "building": "b219",
+ "name": "Marines' Memorial Club & Hotel",
+ "osmRef": "way/48995278",
+ "layout": {
+  "xz": [
+   -106.0,
+   95.2
+  ],
+  "heightM": 64.0,
+  "levels": 19,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -6.0,
+    -19.5
+   ],
+   [
+    -1.5,
+    9.0
+   ],
+   [
+    -16.0,
+    11.0
+   ],
+   [
+    -14.0,
+    23.0
+   ],
+   [
+    20.0,
+    17.5
+   ],
+   [
+    14.0,
+    -22.5
+   ]
+  ],
+  "areaM2": 989
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Marines' Memorial Club & Hotel",
+  "building": "yes",
+  "height": "64",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 64.0,
+  "osm": 64.0
+ }
+}

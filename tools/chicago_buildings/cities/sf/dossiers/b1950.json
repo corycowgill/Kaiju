@@ -1,0 +1,79 @@
+{
+ "building": "b1950",
+ "name": "",
+ "osmRef": "way/421816058",
+ "layout": {
+  "xz": [
+   237.6,
+   85.6
+  ],
+  "heightM": 35.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    0.5,
+    25.0
+   ],
+   [
+    27.5,
+    -2.0
+   ],
+   [
+    10.0,
+    -19.0
+   ],
+   [
+    -3.0,
+    -5.5
+   ],
+   [
+    -9.0,
+    -11.5
+   ],
+   [
+    -12.5,
+    -8.0
+   ],
+   [
+    -13.5,
+    -9.5
+   ],
+   [
+    -17.0,
+    -6.0
+   ],
+   [
+    -18.0,
+    -7.5
+   ],
+   [
+    -27.5,
+    1.5
+   ],
+   [
+    -4.0,
+    25.0
+   ],
+   [
+    -2.0,
+    22.5
+   ]
+  ],
+  "areaM2": 1228
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "333",
+  "addr:street": "Main Street",
+  "building": "yes",
+  "height": "35",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 35.0,
+  "osm": 35.0
+ }
+}

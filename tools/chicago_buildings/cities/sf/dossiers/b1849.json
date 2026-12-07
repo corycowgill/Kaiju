@@ -1,0 +1,281 @@
+{
+ "building": "b1849",
+ "name": "Hallidie Building",
+ "osmRef": "way/151195286",
+ "layout": {
+  "xz": [
+   22.3,
+   62.4
+  ],
+  "heightM": 32.0,
+  "levels": 9,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -53.5,
+    -6.5
+   ],
+   [
+    -47.5,
+    31.0
+   ],
+   [
+    54.5,
+    14.5
+   ],
+   [
+    49.0,
+    -20.0
+   ],
+   [
+    29.5,
+    -16.5
+   ],
+   [
+    27.5,
+    -27.5
+   ],
+   [
+    -6.0,
+    -22.0
+   ],
+   [
+    -4.0,
+    -8.5
+   ],
+   [
+    -10.0,
+    -7.5
+   ],
+   [
+    -11.0,
+    -13.0
+   ]
+  ],
+  "areaM2": 4080
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hallidie Building",
+  "addr:housenumber": "130-150",
+  "addr:street": "Sutter Street",
+  "building": "office",
+  "height": "30",
+  "wikidata": "Q5642964",
+  "wikipedia": "en:Hallidie Building",
+  "tourism": "yes"
+ },
+ "parts": [
+  {
+   "osm": "way/1112133680",
+   "poly": [
+    [
+     20.81,
+     -26.55
+    ],
+    [
+     12.07,
+     -25.12
+    ],
+    [
+     11.35,
+     -30.03
+    ],
+    [
+     20.02,
+     -31.61
+    ]
+   ],
+   "top": 136.8,
+   "min": 0.0,
+   "areaM2": 45
+  },
+  {
+   "osm": "way/1112133667",
+   "poly": [
+    [
+     12.07,
+     -25.12
+    ],
+    [
+     7.65,
+     -24.41
+    ],
+    [
+     6.75,
+     -29.35
+    ],
+    [
+     11.35,
+     -30.03
+    ]
+   ],
+   "top": 126.0,
+   "min": 0.0,
+   "areaM2": 23
+  },
+  {
+   "osm": "way/1112133679",
+   "poly": [
+    [
+     20.02,
+     -31.61
+    ],
+    [
+     24.56,
+     -32.31
+    ],
+    [
+     25.34,
+     -27.28
+    ],
+    [
+     20.81,
+     -26.55
+    ]
+   ],
+   "top": 126.0,
+   "min": 0.0,
+   "areaM2": 23
+  },
+  {
+   "osm": "way/1091966788",
+   "poly": [
+    [
+     29.74,
+     -27.94
+    ],
+    [
+     27.74,
+     -27.68
+    ],
+    [
+     25.34,
+     -27.28
+    ],
+    [
+     24.56,
+     -32.31
+    ],
+    [
+     28.96,
+     -33.0
+    ]
+   ],
+   "top": 111.6,
+   "min": 0.0,
+   "areaM2": 23
+  },
+  {
+   "osm": "way/1091966794",
+   "poly": [
+    [
+     7.65,
+     -24.41
+    ],
+    [
+     2.69,
+     -23.6
+    ],
+    [
+     1.9,
+     -28.4
+    ],
+    [
+     6.75,
+     -29.35
+    ]
+   ],
+   "top": 111.6,
+   "min": 0.0,
+   "areaM2": 25
+  },
+  {
+   "osm": "way/1091966779",
+   "poly": [
+    [
+     27.74,
+     -27.68
+    ],
+    [
+     25.34,
+     -27.28
+    ],
+    [
+     20.81,
+     -26.55
+    ],
+    [
+     12.07,
+     -25.12
+    ],
+    [
+     7.65,
+     -24.41
+    ],
+    [
+     2.69,
+     -23.6
+    ],
+    [
+     -6.14,
+     -22.0
+    ],
+    [
+     -4.54,
+     -12.04
+    ],
+    [
+     -0.64,
+     -12.66
+    ],
+    [
+     -1.08,
+     -15.38
+    ],
+    [
+     28.98,
+     -20.17
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 270
+  }
+ ],
+ "partsCoverage": 0.1,
+ "partsTopM": 136.8,
+ "wikidata": {
+  "id": "Q5642964",
+  "label": "Hallidie Building",
+  "description": "Historic office building in San Francisco with early example of curtain glass wall",
+  "architect": [
+   "Willis Polk"
+  ],
+  "images": [
+   "Hallidie Building.jpg"
+  ],
+  "commonsCategory": "Hallidie Building",
+  "enwiki": "Hallidie Building"
+ },
+ "wikipedia": {
+  "title": "Hallidie Building",
+  "infoboxImage": "Hallidie Building in San Francisco dllu.jpg",
+  "infobox": {
+   "architect": "Willis Polk"
+  },
+  "lead": "The Hallidie Building is an office building in the Financial District of San Francisco, California, at 130 Sutter Street, between Montgomery Street and Kearny Street. Designed by architect Willis Polk and named in honor of San Francisco cable car pioneer Andrew Smith Hallidie, it opened in 1918. \n\nThe building is noted especially for its glass facade, symmetrical fire escapes and ornate iron work. The building is one of the country’s first glass curtain walls. While the seven-story building was predated by Louis Curtiss’s 1909 Boley Clothing Company building in Kansas City, Missouri, it is unclear which buildings, if any, served as inspiration for Polk other than The Crystal Palace.\n\nIn 1971, the San Francisco Board of Supervisors made the building a historic monument after a bank was considering replacing it with a much taller building.\n\nThe building underwent a two-year restoration, which was completed in April 2013, after its sheet metal friezes, cornices, balconies, and fire escapes were deemed unsafe by the City of San Francisco's Department of Building Inspection.\n\nThe San Francisco chapter of the American Institute of Architects opened the Center for Architecture + Design in the street-level retail space, which predates the rest of the building, adding a gallery, lecture hall, and cafe in 2023."
+ },
+ "photos": [
+  {
+   "file": "Hallidie Building in San Francisco dllu.jpg",
+   "cache": "photos/b1849_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hallidie_Building_in_San_Francisco_dllu.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 32.0,
+  "osm": 30.0,
+  "parts": 136.8
+ }
+}

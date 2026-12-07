@@ -1,0 +1,47 @@
+{
+ "building": "b224",
+ "name": "",
+ "osmRef": "way/262741037",
+ "layout": {
+  "xz": [
+   -291.7,
+   -223.5
+  ],
+  "heightM": 62.0,
+  "levels": 18,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    15.5,
+    17.5
+   ],
+   [
+    9.5,
+    -22.0
+   ],
+   [
+    -15.5,
+    -18.0
+   ],
+   [
+    -9.0,
+    21.5
+   ]
+  ],
+  "areaM2": 1003
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1080",
+  "addr:street": "Chestnut Street",
+  "building": "yes",
+  "height": "62",
+  "building:levels": "19"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 62.0,
+  "osm": 62.0
+ }
+}

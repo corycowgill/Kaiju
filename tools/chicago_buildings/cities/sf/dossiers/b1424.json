@@ -1,0 +1,46 @@
+{
+ "building": "b1424",
+ "name": "Mandarin Tower",
+ "osmRef": "way/256730074",
+ "layout": {
+  "xz": [
+   -58.5,
+   -38.3
+  ],
+  "heightM": 57.0,
+  "levels": 17,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -7.5,
+    22.0
+   ],
+   [
+    13.5,
+    19.0
+   ],
+   [
+    7.5,
+    -22.0
+   ],
+   [
+    -13.5,
+    -19.0
+   ]
+  ],
+  "areaM2": 879
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mandarin Tower",
+  "addr:street": "Stockton Street",
+  "building": "yes",
+  "height": "57"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 57.0,
+  "osm": 57.0
+ }
+}

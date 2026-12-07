@@ -1,0 +1,61 @@
+{
+ "building": "b1487",
+ "name": "",
+ "osmRef": "way/259234164",
+ "layout": {
+  "xz": [
+   -174.9,
+   -22.3
+  ],
+  "heightM": 35.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -8.5,
+    -8.0
+   ],
+   [
+    -8.0,
+    -0.5
+   ],
+   [
+    -11.5,
+    0.0
+   ],
+   [
+    -11.0,
+    4.0
+   ],
+   [
+    -7.5,
+    3.5
+   ],
+   [
+    -5.5,
+    10.0
+   ],
+   [
+    12.0,
+    7.5
+   ],
+   [
+    9.5,
+    -10.5
+   ]
+  ],
+  "areaM2": 350
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1360",
+  "addr:street": "Jones Street",
+  "building": "yes",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

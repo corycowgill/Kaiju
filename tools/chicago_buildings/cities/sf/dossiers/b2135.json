@@ -1,0 +1,80 @@
+{
+ "building": "b2135",
+ "name": "Hotel Adagio",
+ "osmRef": "way/35024321",
+ "layout": {
+  "xz": [
+   -141.9,
+   131.3
+  ],
+  "heightM": 47.0,
+  "levels": 14,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -6.0,
+    20.0
+   ],
+   [
+    12.0,
+    17.0
+   ],
+   [
+    6.0,
+    -20.0
+   ],
+   [
+    -9.0,
+    -17.5
+   ],
+   [
+    -7.5,
+    -7.5
+   ],
+   [
+    -6.0,
+    -8.0
+   ],
+   [
+    -4.5,
+    1.0
+   ],
+   [
+    -9.0,
+    1.5
+   ]
+  ],
+  "areaM2": 614
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Adagio",
+  "addr:housenumber": "550",
+  "addr:street": "Geary Street",
+  "building": "yes",
+  "height": "47",
+  "wikidata": "Q111393407",
+  "website": "https://www.marriott.com/en-us/hotels/sfoak-hotel-adagio-autograph-collection/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393407",
+  "label": "Hotel Adagio, Autograph Collection",
+  "description": "hotel in San Francisco, United States",
+  "images": [
+   "Hotel Adagio, San Francisco, California, US.jpg"
+  ]
+ },
+ "photos": [
+  {
+   "file": "Hotel Adagio, San Francisco, California, US.jpg",
+   "cache": "photos/b2135_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hotel_Adagio%2C_San_Francisco%2C_California%2C_US.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 47.0,
+  "osm": 47.0
+ }
+}

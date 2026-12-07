@@ -1,0 +1,74 @@
+{
+ "building": "b2377",
+ "name": "",
+ "osmRef": "way/112864753",
+ "layout": {
+  "xz": [
+   207.7,
+   194.9
+  ],
+  "heightM": 34.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -20.0,
+    -8.0
+   ],
+   [
+    -35.0,
+    -5.0
+   ],
+   [
+    -32.5,
+    2.5
+   ],
+   [
+    -29.0,
+    8.0
+   ],
+   [
+    -24.5,
+    12.0
+   ],
+   [
+    -19.5,
+    14.5
+   ],
+   [
+    -13.0,
+    16.5
+   ],
+   [
+    -6.0,
+    16.5
+   ],
+   [
+    14.5,
+    12.0
+   ],
+   [
+    31.5,
+    -5.5
+   ],
+   [
+    13.5,
+    -23.0
+   ]
+  ],
+  "areaM2": 1563
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "340",
+  "addr:street": "Bryant Street",
+  "building": "yes",
+  "height": "34 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 34.0,
+  "osm": 34.0
+ }
+}

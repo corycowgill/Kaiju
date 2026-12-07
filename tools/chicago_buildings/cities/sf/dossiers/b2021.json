@@ -1,0 +1,53 @@
+{
+ "building": "b2021",
+ "name": "",
+ "osmRef": "way/256917324",
+ "layout": {
+  "xz": [
+   -31.2,
+   104.0
+  ],
+  "heightM": 33.0,
+  "levels": 10,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    26.5,
+    15.0
+   ],
+   [
+    23.5,
+    -3.5
+   ],
+   [
+    30.5,
+    -4.5
+   ],
+   [
+    27.5,
+    -23.0
+   ],
+   [
+    -33.0,
+    -13.5
+   ],
+   [
+    -27.0,
+    23.5
+   ]
+  ],
+  "areaM2": 2160
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "35",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 33.0,
+  "osm": 35.0
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "building": "b212",
+ "name": "DeYoung Building",
+ "osmRef": "way/32946675",
+ "layout": {
+  "xz": [
+   23.0,
+   105.0
+  ],
+  "heightM": 66.0,
+  "levels": 19,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    1.0,
+    -20.0
+   ],
+   [
+    -7.5,
+    -18.5
+   ],
+   [
+    -7.0,
+    -15.5
+   ],
+   [
+    -22.0,
+    -12.5
+   ],
+   [
+    -16.0,
+    22.0
+   ],
+   [
+    -2.5,
+    20.5
+   ],
+   [
+    3.5,
+    17.0
+   ],
+   [
+    20.0,
+    0.5
+   ],
+   [
+    7.5,
+    -12.0
+   ]
+  ],
+  "areaM2": 1113
+ },
+ "podiums": [],
+ "osm": {
+  "name": "DeYoung Building",
+  "addr:housenumber": "690",
+  "addr:street": "Market Street",
+  "building": "commercial",
+  "height": "66",
+  "wikidata": "Q16899335"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q16899335",
+  "label": "Ritz-Carlton Club and Residences",
+  "description": "luxury residential skyscraper in San Francisco",
+  "heightM": [
+   95.0
+  ],
+  "floors": [
+   24
+  ],
+  "year": "1890",
+  "architect": [
+   "Burnham and Root"
+  ],
+  "style": [
+   "Richardsonian Romanesque"
+  ],
+  "images": [
+   "Ritz-Carlton Club and Residences, San Francisco.jpg"
+  ],
+  "commonsCategory": "Old Chronicle Building, 690 Market Street",
+  "enwiki": "Ritz-Carlton Club and Residences"
+ },
+ "wikipedia": {
+  "title": "Ritz-Carlton Club and Residences",
+  "infoboxImage": "Ritz-Carlton Club and Residences, San Francisco 2021.jpg",
+  "infobox": {
+   "architect": "Burnham and Root",
+   "architectural_style": "Richardsonian RomanesqueModernism",
+   "floor_count": "24",
+   "completion_date": "1890"
+  },
+  "lead": "The Ritz-Carlton Club and Residences is a luxury residential skyscraper in the Financial District of San Francisco, California. The residences are built atop the historic Old Chronicle Building, sometimes called the de Young Building, which was constructed in 1890. It is the first skyscraper built in California."
+ },
+ "photos": [
+  {
+   "file": "Ritz-Carlton Club and Residences, San Francisco 2021.jpg",
+   "cache": "photos/b212_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ritz-Carlton_Club_and_Residences%2C_San_Francisco_2021.jpg"
+  },
+  {
+   "file": "Ritz-Carlton Club and Residences, San Francisco.jpg",
+   "cache": "photos/b212_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ritz-Carlton_Club_and_Residences%2C_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 66.0,
+  "osm": 66.0,
+  "wikidata": 95.0
+ }
+}

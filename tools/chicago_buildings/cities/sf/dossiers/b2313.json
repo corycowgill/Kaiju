@@ -1,0 +1,46 @@
+{
+ "building": "b2313",
+ "name": "",
+ "osmRef": "way/113347426",
+ "layout": {
+  "xz": [
+   116.0,
+   176.4
+  ],
+  "heightM": 39.0,
+  "levels": 11,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -28.5,
+    -4.0
+   ],
+   [
+    4.0,
+    28.0
+   ],
+   [
+    28.0,
+    4.0
+   ],
+   [
+    -4.0,
+    -28.0
+   ]
+  ],
+  "areaM2": 1550
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "95",
+  "addr:street": "Hawthorne Street",
+  "building": "office",
+  "height": "39 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 39.0,
+  "osm": 39.0
+ }
+}

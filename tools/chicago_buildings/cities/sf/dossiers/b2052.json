@@ -1,0 +1,44 @@
+{
+ "building": "b2052",
+ "name": "Mabrie Facial Institute",
+ "osmRef": "way/256917327",
+ "layout": {
+  "xz": [
+   -21.7,
+   112.4
+  ],
+  "heightM": 30.5,
+  "levels": 9,
+  "heightSource": "datasf:hgt_median_m+osm:height+osm:levels merged x8 (area-weighted)",
+  "footprint": [
+   [
+    41.5,
+    -25.5
+   ],
+   [
+    -48.0,
+    -11.5
+   ],
+   [
+    -41.5,
+    25.0
+   ],
+   [
+    47.5,
+    11.5
+   ]
+  ],
+  "areaM2": 3366
+ },
+ "podiums": [],
+ "osm": {
+  "building": "commercial",
+  "height": "25"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 30.5,
+  "osm": 25.0
+ }
+}

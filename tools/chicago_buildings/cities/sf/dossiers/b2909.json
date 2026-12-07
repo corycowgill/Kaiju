@@ -1,0 +1,46 @@
+{
+ "building": "b2909",
+ "name": "The Civic",
+ "osmRef": "way/940206561",
+ "layout": {
+  "xz": [
+   -245.2,
+   339.0
+  ],
+  "heightM": 45.5,
+  "levels": 13,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -13.0,
+    20.0
+   ],
+   [
+    18.5,
+    15.5
+   ],
+   [
+    13.0,
+    -20.0
+   ],
+   [
+    -18.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 1133
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Civic",
+  "addr:housenumber": "101",
+  "addr:street": "Polk Street",
+  "building": "apartments",
+  "building:levels": "13"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

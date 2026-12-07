@@ -1,0 +1,47 @@
+{
+ "building": "b2110",
+ "name": "",
+ "osmRef": "way/208346633",
+ "layout": {
+  "xz": [
+   -294.3,
+   125.2
+  ],
+  "heightM": 35.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -23.5,
+    21.5
+   ],
+   [
+    29.0,
+    13.5
+   ],
+   [
+    23.5,
+    -21.5
+   ],
+   [
+    -28.5,
+    -13.5
+   ]
+  ],
+  "areaM2": 1871
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1285",
+  "addr:street": "Van Ness Avenue",
+  "building": "yes",
+  "height": "35",
+  "building:levels": "13"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 35.0,
+  "osm": 35.0
+ }
+}

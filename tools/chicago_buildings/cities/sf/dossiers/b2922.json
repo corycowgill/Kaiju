@@ -1,0 +1,44 @@
+{
+ "building": "b2922",
+ "name": "The Bowes Center",
+ "osmRef": "way/940206560",
+ "layout": {
+  "xz": [
+   -261.7,
+   341.6
+  ],
+  "heightM": 42.5,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    14.0,
+    -21.0
+   ],
+   [
+    -20.0,
+    -15.5
+   ],
+   [
+    -14.0,
+    20.5
+   ],
+   [
+    20.0,
+    15.0
+   ]
+  ],
+  "areaM2": 1257
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Bowes Center",
+  "building": "college",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 42.5
+ }
+}

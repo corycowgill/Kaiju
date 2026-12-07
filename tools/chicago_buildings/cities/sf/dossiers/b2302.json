@@ -1,0 +1,45 @@
+{
+ "building": "b2302",
+ "name": "",
+ "osmRef": "way/72027748",
+ "layout": {
+  "xz": [
+   -279.9,
+   174.8
+  ],
+  "heightM": 37.0,
+  "levels": 11,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -60.5,
+    -9.0
+   ],
+   [
+    -54.5,
+    26.5
+   ],
+   [
+    60.5,
+    8.5
+   ],
+   [
+    55.0,
+    -27.0
+   ]
+  ],
+  "areaM2": 4195
+ },
+ "podiums": [],
+ "osm": {
+  "old_name": "Don Lee Cadillac/Oldsmobile",
+  "addr:housenumber": "1000",
+  "addr:street": "Van Ness Avenue",
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 37.0
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "building": "b1550",
+ "name": "",
+ "osmRef": "way/151183782",
+ "layout": {
+  "xz": [
+   22.2,
+   -8.9
+  ],
+  "heightM": 41.0,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    18.0,
+    -13.0
+   ],
+   [
+    -21.0,
+    -7.0
+   ],
+   [
+    -20.5,
+    -3.5
+   ],
+   [
+    -17.5,
+    -4.0
+   ],
+   [
+    -14.5,
+    12.5
+   ],
+   [
+    21.5,
+    6.5
+   ]
+  ],
+  "areaM2": 742
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "417",
+  "addr:street": "Montgomery Street",
+  "building": "yes",
+  "height": "41"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 41.0,
+  "osm": 41.0
+ }
+}

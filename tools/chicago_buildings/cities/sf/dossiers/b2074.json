@@ -1,0 +1,53 @@
+{
+ "building": "b2074",
+ "name": "",
+ "osmRef": "way/149335987",
+ "layout": {
+  "xz": [
+   11.9,
+   118.0
+  ],
+  "heightM": 47.0,
+  "levels": 14,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    18.0,
+    -19.5
+   ],
+   [
+    -24.0,
+    -13.0
+   ],
+   [
+    -21.0,
+    6.0
+   ],
+   [
+    -9.0,
+    18.0
+   ],
+   [
+    20.5,
+    -11.5
+   ]
+  ],
+  "areaM2": 951
+ },
+ "podiums": [],
+ "osm": {
+  "old_name": "Mutual Building",
+  "addr:housenumber": "700",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "47",
+  "start_date": "1902",
+  "architect": "William Curlett"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 47.0,
+  "osm": 47.0
+ }
+}

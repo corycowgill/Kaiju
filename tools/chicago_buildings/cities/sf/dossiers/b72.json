@@ -1,0 +1,63 @@
+{
+ "building": "b72",
+ "name": "Bar Sprezzatura - San Francisco",
+ "osmRef": "way/1391009943",
+ "layout": {
+  "xz": [
+   91.7,
+   -62.9
+  ],
+  "heightM": 115.5,
+  "levels": 34,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -6.5,
+    8.0
+   ],
+   [
+    -8.0,
+    0.0
+   ],
+   [
+    6.5,
+    -2.5
+   ],
+   [
+    7.5,
+    5.0
+   ],
+   [
+    15.0,
+    3.5
+   ],
+   [
+    13.0,
+    -8.5
+   ],
+   [
+    -15.0,
+    -4.5
+   ],
+   [
+    -13.0,
+    9.0
+   ]
+  ],
+  "areaM2": 256
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bar Sprezzatura - San Francisco",
+  "addr:housenumber": "300",
+  "addr:street": "Clay St.",
+  "building": "yes",
+  "website": "https://www.barsprezzatura.com/locations/san-francisco",
+  "amenity": "restaurant"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 115.5
+ }
+}

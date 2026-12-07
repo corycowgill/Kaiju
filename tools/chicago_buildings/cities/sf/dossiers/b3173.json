@@ -1,0 +1,47 @@
+{
+ "building": "b3173",
+ "name": "SOMA Self Storage",
+ "osmRef": "way/35174716",
+ "layout": {
+  "xz": [
+   -212.7,
+   415.1
+  ],
+  "heightM": 46.0,
+  "levels": 14,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -31.5,
+    -2.5
+   ],
+   [
+    3.0,
+    31.5
+   ],
+   [
+    32.0,
+    2.5
+   ],
+   [
+    -3.0,
+    -31.5
+   ]
+  ],
+  "areaM2": 1985
+ },
+ "podiums": [],
+ "osm": {
+  "name": "SOMA Self Storage",
+  "addr:housenumber": "1475",
+  "addr:street": "Mission Street",
+  "building": "yes",
+  "height": "46 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 46.0,
+  "osm": 46.0
+ }
+}

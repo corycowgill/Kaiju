@@ -1,0 +1,60 @@
+{
+ "building": "b1949",
+ "name": "",
+ "osmRef": "way/1389915136",
+ "layout": {
+  "xz": [
+   206.9,
+   85.8
+  ],
+  "heightM": 32.0,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -2.0,
+    -26.5
+   ],
+   [
+    -27.0,
+    -2.5
+   ],
+   [
+    2.0,
+    27.0
+   ],
+   [
+    26.5,
+    3.0
+   ],
+   [
+    10.5,
+    -14.0
+   ],
+   [
+    3.0,
+    -7.0
+   ],
+   [
+    -5.0,
+    -15.5
+   ],
+   [
+    2.0,
+    -22.0
+   ]
+  ],
+  "areaM2": 1308
+ },
+ "podiums": [],
+ "osm": {
+  "addr:street": "Folsom Street",
+  "building": "construction",
+  "building:levels": "9"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

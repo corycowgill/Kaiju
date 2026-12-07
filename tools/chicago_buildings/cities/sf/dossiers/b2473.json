@@ -1,0 +1,63 @@
+{
+ "building": "b2473",
+ "name": "Barcelona Apartments",
+ "osmRef": "way/256047262",
+ "layout": {
+  "xz": [
+   -160.7,
+   219.3
+  ],
+  "heightM": 35.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -10.5,
+    -16.5
+   ],
+   [
+    -8.5,
+    -3.5
+   ],
+   [
+    -2.5,
+    -4.5
+   ],
+   [
+    -0.5,
+    7.0
+   ],
+   [
+    -6.5,
+    8.0
+   ],
+   [
+    -4.5,
+    19.5
+   ],
+   [
+    10.5,
+    17.0
+   ],
+   [
+    5.0,
+    -19.0
+   ]
+  ],
+  "areaM2": 495
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Barcelona Apartments",
+  "addr:housenumber": "270;272",
+  "addr:street": "Turk Street",
+  "building": "yes",
+  "height": "35"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 35.0,
+  "osm": 35.0
+ }
+}

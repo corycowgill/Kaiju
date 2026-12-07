@@ -1,0 +1,58 @@
+{
+ "building": "b238",
+ "name": "",
+ "osmRef": "way/941650784",
+ "layout": {
+  "xz": [
+   90.0,
+   61.5
+  ],
+  "heightM": 60.0,
+  "levels": 18,
+  "heightSource": "heuristic:neighbour-median",
+  "footprint": [
+   [
+    -8.0,
+    -6.5
+   ],
+   [
+    0.5,
+    2.5
+   ],
+   [
+    -3.5,
+    7.0
+   ],
+   [
+    -0.5,
+    10.0
+   ],
+   [
+    8.5,
+    1.0
+   ],
+   [
+    11.0,
+    3.0
+   ],
+   [
+    12.5,
+    1.5
+   ],
+   [
+    -2.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 184
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 60.0
+ }
+}

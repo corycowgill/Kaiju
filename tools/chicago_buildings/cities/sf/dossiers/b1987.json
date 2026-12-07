@@ -1,0 +1,85 @@
+{
+ "building": "b1987",
+ "name": "Chancellor Hotel",
+ "osmRef": "way/79375215",
+ "layout": {
+  "xz": [
+   -75.3,
+   96.3
+  ],
+  "heightM": 52.0,
+  "levels": 15,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -14.0,
+    -6.0
+   ],
+   [
+    -11.0,
+    10.5
+   ],
+   [
+    13.5,
+    6.5
+   ],
+   [
+    11.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 419
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Chancellor Hotel",
+  "addr:housenumber": "433",
+  "addr:street": "Powell Street",
+  "building": "yes",
+  "height": "52",
+  "website": "https://www.chancellorhotel.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/1261920373",
+   "poly": [
+    [
+     -18.67,
+     -11.55
+    ],
+    [
+     -17.94,
+     -7.2
+    ],
+    [
+     -17.64,
+     -5.41
+    ],
+    [
+     -14.0,
+     -6.02
+    ],
+    [
+     10.92,
+     -10.14
+    ],
+    [
+     9.93,
+     -16.33
+    ]
+   ],
+   "top": 21.6,
+   "min": 0.0,
+   "areaM2": 181
+  }
+ ],
+ "partsCoverage": 0.43,
+ "partsTopM": 21.6,
+ "photos": [],
+ "heights": {
+  "layout": 52.0,
+  "osm": 52.0,
+  "parts": 21.6
+ }
+}

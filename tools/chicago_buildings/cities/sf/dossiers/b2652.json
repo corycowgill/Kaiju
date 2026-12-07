@@ -1,0 +1,52 @@
+{
+ "building": "b2652",
+ "name": "UC Law San Francisco Parking Garage",
+ "osmRef": "way/387313434",
+ "layout": {
+  "xz": [
+   -214.6,
+   260.9
+  ],
+  "heightM": 46.0,
+  "levels": 14,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -25.0,
+    23.0
+   ],
+   [
+    31.0,
+    14.0
+   ],
+   [
+    25.0,
+    -23.0
+   ],
+   [
+    -26.5,
+    -14.5
+   ],
+   [
+    -30.5,
+    -9.5
+   ]
+  ],
+  "areaM2": 2114
+ },
+ "podiums": [],
+ "osm": {
+  "name": "UC Law San Francisco Parking Garage",
+  "addr:housenumber": "376",
+  "addr:street": "Larkin Street",
+  "building": "parking",
+  "height": "46",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 46.0,
+  "osm": 46.0
+ }
+}

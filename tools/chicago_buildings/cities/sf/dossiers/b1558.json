@@ -1,0 +1,42 @@
+{
+ "building": "b1558",
+ "name": "",
+ "osmRef": "way/690663635",
+ "layout": {
+  "xz": [
+   32.7,
+   -8.5
+  ],
+  "heightM": 59.0,
+  "levels": 17,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -9.0,
+    9.0
+   ],
+   [
+    11.5,
+    6.0
+   ],
+   [
+    9.0,
+    -8.5
+   ],
+   [
+    -11.5,
+    -5.5
+   ]
+  ],
+  "areaM2": 305
+ },
+ "podiums": [],
+ "osm": {
+  "building": "commercial"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 59.0
+ }
+}

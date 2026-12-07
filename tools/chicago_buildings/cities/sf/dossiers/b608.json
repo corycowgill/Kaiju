@@ -1,0 +1,63 @@
+{
+ "building": "b608",
+ "name": "",
+ "osmRef": "way/262741035",
+ "layout": {
+  "xz": [
+   -295.8,
+   -222.6
+  ],
+  "heightM": 49.0,
+  "levels": 14,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -6.0,
+    18.5
+   ],
+   [
+    11.0,
+    16.0
+   ],
+   [
+    10.0,
+    8.0
+   ],
+   [
+    6.5,
+    8.5
+   ],
+   [
+    4.0,
+    -6.0
+   ],
+   [
+    7.5,
+    -6.5
+   ],
+   [
+    5.5,
+    -18.5
+   ],
+   [
+    -11.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 552
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1090",
+  "addr:street": "Chestnut Street",
+  "building": "yes",
+  "height": "49",
+  "building:levels": "13"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 49.0,
+  "osm": 49.0
+ }
+}

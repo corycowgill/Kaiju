@@ -1,0 +1,56 @@
+{
+ "building": "b2332",
+ "name": "Axiom Hotel",
+ "osmRef": "way/256037015",
+ "layout": {
+  "xz": [
+   -64.3,
+   182.0
+  ],
+  "heightM": 32.0,
+  "levels": 9,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    23.0,
+    -24.5
+   ],
+   [
+    -29.5,
+    -17.0
+   ],
+   [
+    -23.0,
+    24.5
+   ],
+   [
+    26.0,
+    17.5
+   ],
+   [
+    29.0,
+    13.0
+   ]
+  ],
+  "areaM2": 2223
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Axiom Hotel",
+  "building": "yes",
+  "height": "24",
+  "wikidata": "Q111393403",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393403",
+  "label": "Axiom Hotel",
+  "description": "hotel in San Francisco, United States"
+ },
+ "photos": [],
+ "heights": {
+  "layout": 32.0,
+  "osm": 24.0
+ }
+}

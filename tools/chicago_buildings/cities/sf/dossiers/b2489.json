@@ -1,0 +1,104 @@
+{
+ "building": "b2489",
+ "name": "Mosser Towers",
+ "osmRef": "way/260142634",
+ "layout": {
+  "xz": [
+   -182.3,
+   223.6
+  ],
+  "heightM": 35.0,
+  "levels": 10,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    14.5,
+    9.0
+   ],
+   [
+    15.0,
+    13.0
+   ],
+   [
+    31.0,
+    10.5
+   ],
+   [
+    30.0,
+    3.0
+   ],
+   [
+    29.0,
+    3.0
+   ],
+   [
+    28.5,
+    -0.5
+   ],
+   [
+    25.0,
+    0.5
+   ],
+   [
+    23.5,
+    -8.5
+   ],
+   [
+    27.0,
+    -9.0
+   ],
+   [
+    25.5,
+    -19.0
+   ],
+   [
+    10.5,
+    -16.5
+   ],
+   [
+    11.5,
+    -11.5
+   ],
+   [
+    -30.0,
+    -5.0
+   ],
+   [
+    -27.0,
+    15.5
+   ],
+   [
+    -24.5,
+    15.5
+   ],
+   [
+    -24.5,
+    17.0
+   ],
+   [
+    11.5,
+    11.5
+   ],
+   [
+    11.0,
+    9.5
+   ]
+  ],
+  "areaM2": 1369
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mosser Towers",
+  "old_name": "Central Towers",
+  "addr:housenumber": "350",
+  "addr:street": "Turk Street",
+  "building": "apartments",
+  "height": "41"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 35.0,
+  "osm": 41.0
+ }
+}

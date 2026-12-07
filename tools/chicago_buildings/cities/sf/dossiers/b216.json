@@ -1,0 +1,47 @@
+{
+ "building": "b216",
+ "name": "LightHouse for the Blind and Visually Impaired",
+ "osmRef": "way/255960469",
+ "layout": {
+  "xz": [
+   -157.0,
+   305.7
+  ],
+  "heightM": 65.0,
+  "levels": 19,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    25.5,
+    7.5
+   ],
+   [
+    -7.0,
+    -25.0
+   ],
+   [
+    -25.0,
+    -7.5
+   ],
+   [
+    7.5,
+    25.0
+   ]
+  ],
+  "areaM2": 1154
+ },
+ "podiums": [],
+ "osm": {
+  "name": "LightHouse for the Blind and Visually Impaired",
+  "addr:housenumber": "1155",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "65"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 65.0,
+  "osm": 65.0
+ }
+}

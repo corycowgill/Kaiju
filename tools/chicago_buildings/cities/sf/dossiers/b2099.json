@@ -1,0 +1,45 @@
+{
+ "building": "b2099",
+ "name": "Embarcadero Substation",
+ "osmRef": "way/192883977",
+ "layout": {
+  "xz": [
+   194.4,
+   121.7
+  ],
+  "heightM": 51.0,
+  "levels": 15,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -35.0,
+    -13.0
+   ],
+   [
+    13.5,
+    35.0
+   ],
+   [
+    35.5,
+    13.0
+   ],
+   [
+    -13.5,
+    -35.0
+   ]
+  ],
+  "areaM2": 2116
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Embarcadero Substation",
+  "building": "industrial",
+  "height": "51 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 51.0,
+  "osm": 51.0
+ }
+}

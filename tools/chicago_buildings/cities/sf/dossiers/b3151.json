@@ -1,0 +1,66 @@
+{
+ "building": "b3151",
+ "name": "California Institute of Integral Studies",
+ "osmRef": "way/35115837",
+ "layout": {
+  "xz": [
+   -206.1,
+   409.0
+  ],
+  "heightM": 43.0,
+  "levels": 13,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    6.5,
+    28.5
+   ],
+   [
+    29.0,
+    6.0
+   ],
+   [
+    -6.0,
+    -29.0
+   ],
+   [
+    -29.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 1589
+ },
+ "podiums": [],
+ "osm": {
+  "name": "California Institute of Integral Studies",
+  "building": "university",
+  "height": "43 m",
+  "wikidata": "Q3444680",
+  "amenity": "university"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3444680",
+  "label": "California Institute of Integral Studies",
+  "description": "private, non-profit university based in San Francisco",
+  "year": "1968",
+  "commonsCategory": "California Institute of Integral Studies",
+  "enwiki": "California Institute of Integral Studies"
+ },
+ "wikipedia": {
+  "title": "California Institute of Integral Studies",
+  "infoboxImage": "California Institute of Integral Studies (main campus, SoMa) -2.jpg",
+  "lead": "The California Institute of Integral Studies (CIIS) is a private graduate school (with limited undergraduate offerings) in San Francisco. Founded in 1968 as the California Institute of Asian Studies, the school adopted its current name in 1980. CIIS has been regionally accredited by the Western Association of Schools and Colleges since 1981.\n\nWhile most programs fall into the general categories of psychology and spirituality, degrees offered range from \"Anthropology and Social Change\" to \"Transformative Leadership\" to \"Psychedelic Studies.\" The term \"Integral\" in the school's name refers to Aurobindo's Integral Yoga (purnayoga), here interpreted as the integration of mind, body, and spirit.\n\nSince 1999, the main location of CIIS has been in the SoMa area, on the border with the Civic Center and Mission districts."
+ },
+ "photos": [
+  {
+   "file": "California Institute of Integral Studies (main campus, SoMa) -2.jpg",
+   "cache": "photos/b3151_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:California_Institute_of_Integral_Studies_%28main_campus%2C_SoMa%29_-2.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 43.0,
+  "osm": 43.0
+ }
+}

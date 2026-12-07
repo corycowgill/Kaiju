@@ -1,0 +1,88 @@
+{
+ "building": "b1720",
+ "name": "Adam Grant Building",
+ "osmRef": "way/260282389",
+ "layout": {
+  "xz": [
+   71.1,
+   31.8
+  ],
+  "heightM": 51.5,
+  "levels": 15,
+  "heightSource": "osm:height+osm:levels merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -25.5,
+    -11.0
+   ],
+   [
+    -20.0,
+    26.0
+   ],
+   [
+    -19.0,
+    25.5
+   ],
+   [
+    -18.5,
+    30.0
+   ],
+   [
+    27.5,
+    23.0
+   ],
+   [
+    21.0,
+    -17.5
+   ],
+   [
+    18.0,
+    -17.0
+   ],
+   [
+    22.0,
+    10.5
+   ],
+   [
+    17.5,
+    11.5
+   ],
+   [
+    13.0,
+    -16.5
+   ],
+   [
+    4.5,
+    -15.5
+   ],
+   [
+    2.5,
+    -27.5
+   ],
+   [
+    -27.0,
+    -23.0
+   ],
+   [
+    -25.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 2178
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Adam Grant Building",
+  "addr:housenumber": "100",
+  "addr:street": "Sansome Street",
+  "building": "yes",
+  "height": "58",
+  "building:levels": "14"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 51.5,
+  "osm": 58.0
+ }
+}

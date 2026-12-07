@@ -1,0 +1,62 @@
+{
+ "building": "b2286",
+ "name": "",
+ "osmRef": "way/113347425",
+ "layout": {
+  "xz": [
+   124.6,
+   168.4
+  ],
+  "heightM": 30.5,
+  "levels": 9,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -42.0,
+    17.0
+   ],
+   [
+    -15.0,
+    44.0
+   ],
+   [
+    44.5,
+    -15.0
+   ],
+   [
+    26.5,
+    -33.5
+   ],
+   [
+    5.0,
+    -13.0
+   ],
+   [
+    -5.5,
+    -23.5
+   ],
+   [
+    -16.0,
+    -12.5
+   ],
+   [
+    -14.0,
+    -10.5
+   ]
+  ],
+  "areaM2": 2889
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "620",
+  "addr:street": "Folsom Street",
+  "building": "yes",
+  "height": "31 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 30.5,
+  "osm": 31.0
+ }
+}

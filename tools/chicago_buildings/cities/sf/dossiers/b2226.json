@@ -1,0 +1,44 @@
+{
+ "building": "b2226",
+ "name": "Modera Rincon Hill",
+ "osmRef": "way/939497446",
+ "layout": {
+  "xz": [
+   193.8,
+   153.2
+  ],
+  "heightM": 42.5,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -2.0,
+    -29.0
+   ],
+   [
+    -29.0,
+    -2.0
+   ],
+   [
+    2.5,
+    29.5
+   ],
+   [
+    29.5,
+    1.5
+   ]
+  ],
+  "areaM2": 1703
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Modera Rincon Hill",
+  "building": "apartments",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 42.5
+ }
+}

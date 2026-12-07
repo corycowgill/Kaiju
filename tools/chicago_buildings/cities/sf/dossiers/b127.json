@@ -1,0 +1,46 @@
+{
+ "building": "b127",
+ "name": "",
+ "osmRef": "way/260318174",
+ "layout": {
+  "xz": [
+   99.4,
+   156.6
+  ],
+  "heightM": 93.0,
+  "levels": 27,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -17.0,
+    -6.5
+   ],
+   [
+    6.5,
+    17.0
+   ],
+   [
+    17.5,
+    6.5
+   ],
+   [
+    -6.0,
+    -17.0
+   ]
+  ],
+  "areaM2": 505
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "633;639",
+  "addr:street": "Howard Street",
+  "building": "yes",
+  "height": "93 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 93.0,
+  "osm": 93.0
+ }
+}

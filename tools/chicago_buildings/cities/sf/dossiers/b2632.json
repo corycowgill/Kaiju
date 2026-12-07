@@ -1,0 +1,46 @@
+{
+ "building": "b2632",
+ "name": "",
+ "osmRef": "way/243358586",
+ "layout": {
+  "xz": [
+   -54.1,
+   257.1
+  ],
+  "heightM": 35.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    8.5,
+    23.5
+   ],
+   [
+    24.0,
+    9.5
+   ],
+   [
+    -10.0,
+    -24.0
+   ],
+   [
+    -24.0,
+    -9.5
+   ]
+  ],
+  "areaM2": 964
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "959;965",
+  "addr:street": "Mission Street",
+  "building": "yes",
+  "height": "35"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 35.0,
+  "osm": 35.0
+ }
+}

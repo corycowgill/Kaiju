@@ -1,0 +1,173 @@
+{
+ "building": "b2311",
+ "name": "Yerba Buena Center for the Arts",
+ "osmRef": "way/24563077",
+ "layout": {
+  "xz": [
+   55.3,
+   175.9
+  ],
+  "heightM": 36.0,
+  "levels": 11,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -18.5,
+    -19.5
+   ],
+   [
+    -11.0,
+    -12.5
+   ],
+   [
+    -17.0,
+    -6.5
+   ],
+   [
+    -15.0,
+    -4.5
+   ],
+   [
+    -22.5,
+    3.0
+   ],
+   [
+    -25.0,
+    0.0
+   ],
+   [
+    -33.5,
+    8.5
+   ],
+   [
+    -31.0,
+    11.0
+   ],
+   [
+    -31.5,
+    12.0
+   ],
+   [
+    -14.5,
+    29.5
+   ],
+   [
+    -13.5,
+    28.5
+   ],
+   [
+    -6.5,
+    35.0
+   ],
+   [
+    -9.0,
+    37.5
+   ],
+   [
+    -5.0,
+    41.5
+   ],
+   [
+    -0.5,
+    35.5
+   ],
+   [
+    1.0,
+    37.0
+   ],
+   [
+    9.0,
+    28.5
+   ],
+   [
+    0.5,
+    20.0
+   ],
+   [
+    0.0,
+    21.0
+   ],
+   [
+    -2.5,
+    18.5
+   ],
+   [
+    3.0,
+    13.5
+   ],
+   [
+    5.0,
+    16.0
+   ],
+   [
+    10.5,
+    10.5
+   ],
+   [
+    17.0,
+    17.0
+   ],
+   [
+    40.0,
+    -6.0
+   ],
+   [
+    34.0,
+    -12.0
+   ],
+   [
+    27.0,
+    -5.0
+   ],
+   [
+    21.5,
+    -10.0
+   ],
+   [
+    28.5,
+    -17.0
+   ],
+   [
+    4.0,
+    -42.0
+   ]
+  ],
+  "areaM2": 2687
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Yerba Buena Center for the Arts",
+  "building": "yes",
+  "height": "36",
+  "wikidata": "Q1884883",
+  "wikipedia": "en:Yerba Buena Center for the Arts",
+  "website": "https://www.ybca.org/",
+  "amenity": "arts_centre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1884883",
+  "label": "Yerba Buena Center for the Arts",
+  "description": "contemporary arts center in San Francisco, California",
+  "images": [
+   "YBCA Novellus Theater main entrance.JPG"
+  ],
+  "commonsCategory": "Yerba Buena Center for the Arts",
+  "enwiki": "Yerba Buena Center for the Arts"
+ },
+ "wikipedia": {
+  "title": "Yerba Buena Center for the Arts",
+  "lead": "Yerba Buena Center for the Arts (YBCA) is a multi-disciplinary contemporary arts center in San Francisco, California, United States. Located in Yerba Buena Gardens, YBCA features visual art, performance, and film/video that celebrates local, national, and international artists and the Bay Area's diverse communities. YBCA programs year-round in two landmark buildings—the Galleries and Forum by Japanese architect Fumihiko Maki and the adjacent Theater by American architect James Stewart Polshek and Todd Schliemann. Betti-Sue Hertz served as Curator from 2008 through 2015."
+ },
+ "photos": [
+  {
+   "file": "YBCA Novellus Theater main entrance.JPG",
+   "cache": "photos/b2311_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:YBCA_Novellus_Theater_main_entrance.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 36.0,
+  "osm": 36.0
+ }
+}

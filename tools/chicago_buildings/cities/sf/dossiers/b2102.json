@@ -1,0 +1,87 @@
+{
+ "building": "b2102",
+ "name": "Native Sons Building",
+ "osmRef": "way/332375283",
+ "layout": {
+  "xz": [
+   -89.9,
+   122.3
+  ],
+  "heightM": 42.0,
+  "levels": 12,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -20.0,
+    4.0
+   ],
+   [
+    -16.5,
+    25.5
+   ],
+   [
+    25.0,
+    18.5
+   ],
+   [
+    22.5,
+    2.0
+   ],
+   [
+    -5.0,
+    6.0
+   ],
+   [
+    -6.0,
+    -0.5
+   ],
+   [
+    5.5,
+    -2.5
+   ],
+   [
+    6.0,
+    0.0
+   ],
+   [
+    18.5,
+    -2.0
+   ],
+   [
+    15.0,
+    -22.5
+   ],
+   [
+    -19.5,
+    -17.0
+   ],
+   [
+    -20.0,
+    -19.5
+   ],
+   [
+    -25.5,
+    -18.5
+   ],
+   [
+    -21.5,
+    4.0
+   ]
+  ],
+  "areaM2": 1611
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Native Sons Building",
+  "addr:housenumber": "414",
+  "addr:street": "Mason Street",
+  "building": "commercial",
+  "height": "37"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 42.0,
+  "osm": 37.0
+ }
+}

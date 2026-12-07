@@ -1,0 +1,58 @@
+{
+ "building": "b1685",
+ "name": "",
+ "osmRef": "way/939433953",
+ "layout": {
+  "xz": [
+   -166.0,
+   23.0
+  ],
+  "heightM": 30.5,
+  "levels": 9,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -14.5,
+    7.0
+   ],
+   [
+    -8.5,
+    14.0
+   ],
+   [
+    -4.0,
+    11.0
+   ],
+   [
+    17.0,
+    8.0
+   ],
+   [
+    14.5,
+    -6.0
+   ],
+   [
+    -6.5,
+    -3.0
+   ],
+   [
+    -8.0,
+    -11.0
+   ],
+   [
+    -16.5,
+    -9.5
+   ]
+  ],
+  "areaM2": 506
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

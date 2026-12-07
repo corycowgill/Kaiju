@@ -1,0 +1,61 @@
+{
+ "building": "b1922",
+ "name": "",
+ "osmRef": "way/1389914425",
+ "layout": {
+  "xz": [
+   213.2,
+   79.6
+  ],
+  "heightM": 59.5,
+  "levels": 17,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -2.0,
+    -27.0
+   ],
+   [
+    -27.0,
+    -3.0
+   ],
+   [
+    -22.0,
+    2.0
+   ],
+   [
+    -13.0,
+    -6.5
+   ],
+   [
+    -4.5,
+    2.0
+   ],
+   [
+    -14.0,
+    11.0
+   ],
+   [
+    1.5,
+    27.0
+   ],
+   [
+    26.5,
+    3.0
+   ]
+  ],
+  "areaM2": 1283
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "230",
+  "addr:street": "Folsom Street",
+  "building": "construction",
+  "building:levels": "17"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 59.5
+ }
+}

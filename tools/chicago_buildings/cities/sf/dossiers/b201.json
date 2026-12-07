@@ -1,0 +1,47 @@
+{
+ "building": "b201",
+ "name": "250 Montgomery",
+ "osmRef": "way/256066242",
+ "layout": {
+  "xz": [
+   38.8,
+   28.8
+  ],
+  "heightM": 68.0,
+  "levels": 20,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -8.0,
+    19.5
+   ],
+   [
+    14.0,
+    16.0
+   ],
+   [
+    8.5,
+    -19.0
+   ],
+   [
+    -14.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 799
+ },
+ "podiums": [],
+ "osm": {
+  "name": "250 Montgomery",
+  "old_name": "Continental Center",
+  "building": "yes",
+  "height": "68",
+  "building:levels": "16"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 68.0,
+  "osm": 68.0
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "building": "b2543",
+ "name": "Canopy by Hilton San Francisco SoMa",
+ "osmRef": "way/243356609",
+ "layout": {
+  "xz": [
+   41.8,
+   236.0
+  ],
+  "heightM": 42.5,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -22.0,
+    6.0
+   ],
+   [
+    -5.5,
+    22.0
+   ],
+   [
+    22.5,
+    -5.5
+   ],
+   [
+    8.0,
+    -20.0
+   ],
+   [
+    7.0,
+    -19.0
+   ],
+   [
+    4.5,
+    -21.0
+   ]
+  ],
+  "areaM2": 915
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Canopy by Hilton San Francisco SoMa",
+  "addr:housenumber": "250",
+  "addr:street": "4th Street",
+  "building": "hotel",
+  "building:levels": "12",
+  "website": "https://www.hilton.com/en/hotels/sfopypy-canopy-san-francisco-soma/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 42.5
+ }
+}

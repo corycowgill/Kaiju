@@ -1,0 +1,94 @@
+{
+ "building": "b2069",
+ "name": "Hotel Zeppelin San Francisco",
+ "osmRef": "way/35024363",
+ "layout": {
+  "xz": [
+   -107.7,
+   116.8
+  ],
+  "heightM": 33.5,
+  "levels": 10,
+  "heightSource": "osm:height+osm:levels merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -15.5,
+    21.5
+   ],
+   [
+    -15.5,
+    22.5
+   ],
+   [
+    4.0,
+    19.5
+   ],
+   [
+    2.5,
+    8.0
+   ],
+   [
+    -1.5,
+    8.5
+   ],
+   [
+    -3.5,
+    -4.5
+   ],
+   [
+    0.5,
+    -5.0
+   ],
+   [
+    2.0,
+    4.5
+   ],
+   [
+    42.0,
+    -1.5
+   ],
+   [
+    38.0,
+    -25.5
+   ],
+   [
+    -44.5,
+    -12.5
+   ],
+   [
+    -42.5,
+    0.0
+   ],
+   [
+    -35.0,
+    -1.5
+   ],
+   [
+    -33.0,
+    12.0
+   ],
+   [
+    -40.5,
+    13.5
+   ],
+   [
+    -38.5,
+    25.0
+   ]
+  ],
+  "areaM2": 2484
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "555",
+  "addr:street": "Post Street",
+  "building": "yes",
+  "height": "24"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 33.5,
+  "osm": 24.0
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "building": "b2270",
+ "name": "Saint Patrick Catholic Church",
+ "osmRef": "way/32963425",
+ "layout": {
+  "xz": [
+   17.0,
+   165.1
+  ],
+  "heightM": 46.0,
+  "levels": 14,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -26.0,
+    -8.0
+   ],
+   [
+    4.5,
+    23.5
+   ],
+   [
+    9.5,
+    18.0
+   ],
+   [
+    11.5,
+    20.0
+   ],
+   [
+    14.5,
+    20.5
+   ],
+   [
+    20.0,
+    15.0
+   ],
+   [
+    20.0,
+    12.0
+   ],
+   [
+    17.5,
+    10.0
+   ],
+   [
+    23.0,
+    4.5
+   ],
+   [
+    -7.0,
+    -25.5
+   ],
+   [
+    -13.0,
+    -20.0
+   ],
+   [
+    -16.0,
+    -18.5
+   ],
+   [
+    -19.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 1182
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Saint Patrick Catholic Church",
+  "addr:housenumber": "756",
+  "addr:street": "Mission Street",
+  "building": "church",
+  "height": "46",
+  "wikidata": "Q7590915",
+  "website": "https://www.stpatricksf.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7590915",
+  "label": "St. Patrick's Catholic Church",
+  "description": "roman catholic church building in San Francisco, United States of America",
+  "style": [
+   "Gothic Revival"
+  ],
+  "images": [
+   "St Patrick's Catholic Church (San Francisco) (1).jpg"
+  ],
+  "commonsCategory": "St. Patrick's Catholic Church (San Francisco)",
+  "enwiki": "St. Patrick's Catholic Church, San Francisco"
+ },
+ "wikipedia": {
+  "title": "St. Patrick's Catholic Church, San Francisco",
+  "infoboxImage": "St Patrick's Catholic Church (San Francisco) (1).jpg",
+  "infobox": {
+   "architect": "| capacity ="
+  },
+  "lead": "St. Patrick's Catholic Church is a Catholic church in San Francisco, California, founded in 1851. It is located at 756 Mission Street, between 3rd and 4th streets, across the street from Yerba Buena Gardens in the heart of the South of Market district.",
+  "sections": {
+   "Architecture": "The church features Gothic Revival architecture, with ribbed vaults, pointed arches, a central nave and two side aisles of lower height. The nave follows the basic Gothic pattern with a triforium and clerestory-like top tier.\nInspired by the national colors of Ireland, it features green Connemara marble (Verd antique, serpentine marble) and white and gold Bontticino marble. Decorating the church are Tiffany-style stained glass windows depicting the patron saints of Ireland's 32 counties.\nFile:San Francisco -Saint Patrick church - 5.jpg|Interior dome in 2013\nFile:St. Patrick's Church - San Francisco (4998006828).jpg|Interior of church in 2010 \nFile:St. Patrick's Church, San Francisco (2013) - 2.JPG|Exterior in 2013\nFile:St. Patrick's Church, San Francisco (2013) - 1.JPG|Side angle of the exterior in 2013\nFile:St. Patrick's Catholic Church, San Francisco at night.jpg|The church at night in 2017"
+  }
+ },
+ "photos": [
+  {
+   "file": "St Patrick's Catholic Church (San Francisco) (1).jpg",
+   "cache": "photos/b2270_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:St_Patrick%27s_Catholic_Church_%28San_Francisco%29_%281%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 46.0,
+  "osm": 46.0
+ }
+}

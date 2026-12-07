@@ -1,0 +1,48 @@
+{
+ "building": "b175",
+ "name": "Two Transamerica Center",
+ "osmRef": "way/32859283",
+ "layout": {
+  "xz": [
+   47.0,
+   -46.1
+  ],
+  "heightM": 74.0,
+  "levels": 22,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -14.5,
+    -16.0
+   ],
+   [
+    -9.5,
+    20.0
+   ],
+   [
+    15.0,
+    16.0
+   ],
+   [
+    9.5,
+    -19.5
+   ]
+  ],
+  "areaM2": 887
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Two Transamerica Center",
+  "addr:housenumber": "505",
+  "addr:street": "Sansome Street",
+  "building": "yes",
+  "height": "74",
+  "building:levels": "19"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 74.0,
+  "osm": 74.0
+ }
+}

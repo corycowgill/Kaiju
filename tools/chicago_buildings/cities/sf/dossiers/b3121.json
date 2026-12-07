@@ -1,0 +1,46 @@
+{
+ "building": "b3121",
+ "name": "",
+ "osmRef": "way/397182870",
+ "layout": {
+  "xz": [
+   -201.6,
+   401.4
+  ],
+  "heightM": 40.0,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -23.5,
+    1.5
+   ],
+   [
+    -1.5,
+    23.5
+   ],
+   [
+    24.0,
+    -1.5
+   ],
+   [
+    1.5,
+    -23.0
+   ]
+  ],
+  "areaM2": 1100
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1401;1415",
+  "addr:street": "Mission Street",
+  "building": "yes",
+  "height": "40 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 40.0,
+  "osm": 40.0
+ }
+}

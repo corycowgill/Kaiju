@@ -1,0 +1,68 @@
+{
+ "building": "b2104",
+ "name": "The Montgomery",
+ "osmRef": "way/79377217",
+ "layout": {
+  "xz": [
+   55.9,
+   122.6
+  ],
+  "heightM": 33.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -21.5,
+    37.0
+   ],
+   [
+    36.5,
+    -21.5
+   ],
+   [
+    21.5,
+    -36.5
+   ],
+   [
+    -36.5,
+    22.0
+   ]
+  ],
+  "areaM2": 1748
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Montgomery",
+  "addr:housenumber": "74",
+  "addr:street": "New Montgomery Street",
+  "building": "commercial",
+  "height": "33",
+  "start_date": "1914",
+  "wikidata": "Q7752115"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7752115",
+  "label": "The Montgomery",
+  "description": "residential highrise in San Francisco, California",
+  "images": [
+   "The Montgomery, San Francisco.jpg"
+  ],
+  "enwiki": "The Montgomery (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "The Montgomery (San Francisco)",
+  "lead": "The Montgomery is a residential highrise located at 74 New Montgomery Street in San Francisco, California. The building was designed by the Reid Brothers architects in 1914 and served as headquarters and the offices of the newspaper The San Francisco Call after its building, The Call Building, was damaged in the great fire.\n\nThe site was selected for its central location, which quickly became a regional media hub during that time period. From 1914 to 1950 The Montgomery was home to The San Francisco Call and at times the offices of rival publications as well. From 1950 until 2005 the building continued to be utilized as premium commercial office space. In 2005, a team of developers took over the project, close to the Civic Center, the Financial District and Union Square, and converted it into a luxury residential building.\n\nToday there are 107 new residences at 74 New Montgomery. The new developers installed new electrical wiring (including CAT 5), new windows designed to preserve the classic aesthetics, and a seismic retrofit to the foundation."
+ },
+ "photos": [
+  {
+   "file": "The Montgomery, San Francisco.jpg",
+   "cache": "photos/b2104_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Montgomery%2C_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 33.0,
+  "osm": 33.0
+ }
+}

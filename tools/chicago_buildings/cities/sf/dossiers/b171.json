@@ -1,0 +1,70 @@
+{
+ "building": "b171",
+ "name": "",
+ "osmRef": "way/260282401",
+ "layout": {
+  "xz": [
+   68.4,
+   23.8
+  ],
+  "heightM": 75.0,
+  "levels": 22,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    6.0,
+    13.5
+   ],
+   [
+    18.0,
+    11.5
+   ],
+   [
+    13.5,
+    -17.0
+   ],
+   [
+    -17.5,
+    -12.0
+   ],
+   [
+    -14.5,
+    9.0
+   ],
+   [
+    -11.5,
+    8.5
+   ],
+   [
+    -10.5,
+    16.5
+   ],
+   [
+    5.0,
+    14.0
+   ],
+   [
+    4.0,
+    6.5
+   ],
+   [
+    5.0,
+    6.0
+   ]
+  ],
+  "areaM2": 888
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "160;180",
+  "addr:street": "Sansome Street",
+  "building": "yes",
+  "height": "75"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 75.0,
+  "osm": 75.0
+ }
+}

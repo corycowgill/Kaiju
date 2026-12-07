@@ -1,0 +1,121 @@
+{
+ "building": "b1749",
+ "name": "The Masonic",
+ "osmRef": "way/32947040",
+ "layout": {
+  "xz": [
+   -149.5,
+   41.0
+  ],
+  "heightM": 31.0,
+  "levels": 9,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -44.0,
+    -6.5
+   ],
+   [
+    -40.5,
+    16.0
+   ],
+   [
+    -5.5,
+    10.0
+   ],
+   [
+    -1.5,
+    33.5
+   ],
+   [
+    5.0,
+    32.5
+   ],
+   [
+    4.5,
+    28.5
+   ],
+   [
+    47.0,
+    21.5
+   ],
+   [
+    38.0,
+    -32.5
+   ],
+   [
+    36.5,
+    -32.0
+   ],
+   [
+    35.5,
+    -39.0
+   ],
+   [
+    -9.5,
+    -31.5
+   ],
+   [
+    -8.5,
+    -25.5
+   ],
+   [
+    -40.0,
+    -20.0
+   ],
+   [
+    -37.5,
+    -7.5
+   ]
+  ],
+  "areaM2": 4239
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Masonic",
+  "alt_name": "Masonic Memorial Temple",
+  "addr:housenumber": "1111",
+  "addr:street": "California Street",
+  "building": "yes",
+  "height": "31",
+  "wikidata": "Q7045580",
+  "wikipedia": "en:SF Masonic Auditorium",
+  "amenity": "theatre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7045580",
+  "label": "SF Masonic Auditorium",
+  "description": "building and auditorium located atop Nob Hill in San Francisco, California, USA",
+  "images": [
+   "Masonic Temple1.jpg",
+   "Auditorium at Nob Hill Masonic Center.jpg"
+  ],
+  "commonsCategory": "Nob Hill Masonic Center",
+  "enwiki": "SF Masonic Auditorium"
+ },
+ "wikipedia": {
+  "title": "SF Masonic Auditorium",
+  "infoboxImage": "Masonic Temple1.jpg",
+  "infobox": {
+   "architect": "Albert Roller"
+  },
+  "lead": "The SF Masonic Auditorium (originally the Grand Masonic Auditorium and formerly known as the Nob Hill Masonic Auditorium) is a building and auditorium located atop Nob Hill in San Francisco, California. The building was designed by Bay Area architect Albert Roller (1891-1981), and opened in 1958. It serves as the meeting venue for the Masons of California during their Annual Communication, as well as being used as a concert venue the rest of the year (operated by Live Nation). The administrative offices of the Grand Lodge of California are contained in the upper floors, and the Henry Wilson Coil Library and Museum of Freemasonry is located on the mezzanine. The basement contains a five-level public parking garage."
+ },
+ "photos": [
+  {
+   "file": "Masonic Temple1.jpg",
+   "cache": "photos/b1749_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Masonic_Temple1.jpg"
+  },
+  {
+   "file": "Auditorium at Nob Hill Masonic Center.jpg",
+   "cache": "photos/b1749_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Auditorium_at_Nob_Hill_Masonic_Center.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 31.0,
+  "osm": 31.0
+ }
+}

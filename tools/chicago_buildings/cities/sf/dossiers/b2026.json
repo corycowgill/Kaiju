@@ -1,0 +1,64 @@
+{
+ "building": "b2026",
+ "name": "Sharon Building",
+ "osmRef": "way/79377213",
+ "layout": {
+  "xz": [
+   61.3,
+   104.3
+  ],
+  "heightM": 33.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -34.0,
+    -1.0
+   ],
+   [
+    0.0,
+    34.0
+   ],
+   [
+    34.0,
+    1.0
+   ],
+   [
+    22.0,
+    -11.5
+   ],
+   [
+    1.5,
+    8.0
+   ],
+   [
+    -2.5,
+    3.5
+   ],
+   [
+    -10.5,
+    11.5
+   ],
+   [
+    -28.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 1151
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Sharon Building",
+  "addr:housenumber": "55",
+  "addr:street": "New Montgomery Street",
+  "building": "yes",
+  "height": "33",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 33.0,
+  "osm": 33.0
+ }
+}

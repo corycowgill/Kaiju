@@ -1,0 +1,82 @@
+{
+ "building": "b134",
+ "name": "Central Tower",
+ "osmRef": "way/132127810",
+ "layout": {
+  "xz": [
+   16.1,
+   129.0
+  ],
+  "heightM": 91.0,
+  "levels": 27,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -1.0,
+    16.5
+   ],
+   [
+    16.5,
+    -0.5
+   ],
+   [
+    1.0,
+    -16.5
+   ],
+   [
+    -16.5,
+    0.5
+   ]
+  ],
+  "areaM2": 544
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Central Tower",
+  "alt_name": "Spreckels Building",
+  "building": "yes",
+  "height": "91",
+  "building:levels": "21",
+  "wikidata": "Q5061922"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5061922",
+  "label": "Central Tower",
+  "description": "office building in San Francisco",
+  "floors": [
+   21
+  ],
+  "year": "1898",
+  "architect": [
+   "Reid & Reid"
+  ],
+  "images": [
+   "Central Tower San Francisco.jpg"
+  ],
+  "commonsCategory": "Central Tower (San Francisco)",
+  "enwiki": "Central Tower (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "Central Tower (San Francisco)",
+  "infoboxImage": "Central Tower San Francisco.jpg",
+  "infobox": {
+   "architect": "Reid & Reid Albert Roller (renovations)",
+   "floor_count": "21",
+   "top_floor": "| floor_count = 21",
+   "completion_date": "18981938 (art deco/art moderne renovations)"
+  },
+  "lead": "Central Tower is a 21-story office building at Market and Third Streets in San Francisco, California. It was originally built in the Beaux-Arts style as the Call Building, but has undergone numerous renovations since its completion in 1898 including a substantial remodel in 1937 in the Art Moderne style."
+ },
+ "photos": [
+  {
+   "file": "Central Tower San Francisco.jpg",
+   "cache": "photos/b134_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Central_Tower_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 91.0,
+  "osm": 91.0
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "building": "b2674",
+ "name": "San Francisco Proper Hotel",
+ "osmRef": "way/32864990",
+ "layout": {
+  "xz": [
+   -140.7,
+   266.5
+  ],
+  "heightM": 47.0,
+  "levels": 14,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -29.0,
+    3.5
+   ],
+   [
+    -3.0,
+    29.0
+   ],
+   [
+    28.5,
+    -3.0
+   ],
+   [
+    27.5,
+    -5.0
+   ]
+  ],
+  "areaM2": 878
+ },
+ "podiums": [],
+ "osm": {
+  "name": "San Francisco Proper Hotel",
+  "addr:housenumber": "1100",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "47 m",
+  "wikidata": "Q111393410",
+  "website": "https://www.properhotel.com/san-francisco/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393410",
+  "label": "San Francisco Proper Hotel",
+  "description": "hotel in San Francisco, United States",
+  "year": "2017",
+  "architect": [
+   "Albert Pissis"
+  ],
+  "style": [
+   "Beaux-Arts"
+  ]
+ },
+ "photos": [],
+ "heights": {
+  "layout": 47.0,
+  "osm": 47.0
+ }
+}

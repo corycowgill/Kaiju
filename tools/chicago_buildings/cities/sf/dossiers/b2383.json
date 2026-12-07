@@ -1,0 +1,46 @@
+{
+ "building": "b2383",
+ "name": "",
+ "osmRef": "way/114709400",
+ "layout": {
+  "xz": [
+   136.7,
+   197.4
+  ],
+  "heightM": 42.0,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -22.0,
+    2.0
+   ],
+   [
+    -2.5,
+    22.0
+   ],
+   [
+    21.5,
+    -2.0
+   ],
+   [
+    2.0,
+    -22.0
+   ]
+  ],
+  "areaM2": 948
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "77",
+  "addr:street": "Dow Place",
+  "building": "yes",
+  "height": "42"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 42.0,
+  "osm": 42.0
+ }
+}

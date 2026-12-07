@@ -1,0 +1,73 @@
+{
+ "building": "b1900",
+ "name": "Hills Brothers Building",
+ "osmRef": "way/944986473",
+ "layout": {
+  "xz": [
+   263.5,
+   76.0
+  ],
+  "heightM": 50.0,
+  "levels": 15,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    10.0,
+    -1.0
+   ],
+   [
+    1.0,
+    -10.0
+   ],
+   [
+    -10.0,
+    1.0
+   ],
+   [
+    -0.5,
+    10.0
+   ]
+  ],
+  "areaM2": 198
+ },
+ "podiums": [
+  "b1923"
+ ],
+ "osm": {
+  "height": "50"
+ },
+ "parts": [
+  {
+   "osm": "way/944986473",
+   "poly": [
+    [
+     -0.59,
+     10.03
+    ],
+    [
+     10.18,
+     -1.17
+    ],
+    [
+     0.79,
+     -10.13
+    ],
+    [
+     -9.98,
+     1.07
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 202
+  }
+ ],
+ "partsCoverage": 1.02,
+ "partsTopM": 50.0,
+ "photos": [],
+ "heights": {
+  "layout": 50.0,
+  "osm": 50.0,
+  "parts": 50.0
+ }
+}

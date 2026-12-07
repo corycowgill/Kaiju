@@ -1,0 +1,62 @@
+{
+ "building": "b2535",
+ "name": "361 TL Residences",
+ "osmRef": "way/1059931715",
+ "layout": {
+  "xz": [
+   -183.0,
+   235.0
+  ],
+  "heightM": 34.0,
+  "levels": 10,
+  "heightSource": "osm:height+osm:levels merged x3 (area-weighted)",
+  "footprint": [
+   [
+    15.5,
+    17.0
+   ],
+   [
+    28.0,
+    15.0
+   ],
+   [
+    22.5,
+    -24.5
+   ],
+   [
+    -28.0,
+    -16.0
+   ],
+   [
+    -24.0,
+    10.5
+   ],
+   [
+    -15.0,
+    9.5
+   ],
+   [
+    -12.5,
+    23.0
+   ],
+   [
+    15.5,
+    18.0
+   ]
+  ],
+  "areaM2": 1942
+ },
+ "podiums": [],
+ "osm": {
+  "name": "361 TL Residences",
+  "addr:housenumber": "361",
+  "addr:street": "Turk Street",
+  "building": "apartments",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 34.0
+ }
+}

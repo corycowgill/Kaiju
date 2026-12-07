@@ -1,0 +1,53 @@
+{
+ "building": "b1799",
+ "name": "Millennium Lofts",
+ "osmRef": "way/73348851",
+ "layout": {
+  "xz": [
+   153.0,
+   51.7
+  ],
+  "heightM": 44.0,
+  "levels": 13,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -37.0,
+    -2.0
+   ],
+   [
+    2.0,
+    37.5
+   ],
+   [
+    36.0,
+    4.0
+   ],
+   [
+    28.0,
+    -4.0
+   ],
+   [
+    29.5,
+    -5.5
+   ],
+   [
+    -1.5,
+    -37.0
+   ]
+  ],
+  "areaM2": 2742
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Millennium Lofts",
+  "building": "yes",
+  "height": "44"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 44.0,
+  "osm": 44.0
+ }
+}

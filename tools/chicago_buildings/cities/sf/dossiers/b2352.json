@@ -1,0 +1,47 @@
+{
+ "building": "b2352",
+ "name": "",
+ "osmRef": "way/93817371",
+ "layout": {
+  "xz": [
+   128.3,
+   187.9
+  ],
+  "heightM": 48.0,
+  "levels": 14,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    36.5,
+    10.5
+   ],
+   [
+    -9.5,
+    -37.0
+   ],
+   [
+    -37.0,
+    -11.0
+   ],
+   [
+    9.5,
+    37.0
+   ]
+  ],
+  "areaM2": 2515
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "633",
+  "addr:street": "Folsom Street",
+  "building": "apartments",
+  "height": "48 m",
+  "building:levels": "20"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 48.0,
+  "osm": 48.0
+ }
+}

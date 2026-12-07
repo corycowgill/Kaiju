@@ -1,0 +1,47 @@
+{
+ "building": "b2533",
+ "name": "",
+ "osmRef": "way/148551351",
+ "layout": {
+  "xz": [
+   240.0,
+   233.8
+  ],
+  "heightM": 54.0,
+  "levels": 16,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -1.5,
+    25.0
+   ],
+   [
+    24.5,
+    -1.0
+   ],
+   [
+    2.0,
+    -24.5
+   ],
+   [
+    -25.0,
+    2.0
+   ]
+  ],
+  "areaM2": 1220
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "239",
+  "addr:street": "Brannan Street",
+  "building": "residential",
+  "height": "54",
+  "building:levels": "18"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 54.0,
+  "osm": 54.0
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "building": "b213",
+ "name": "City College of San Francisco (CCSF) North Beach / Chinatown",
+ "osmRef": "way/256072706",
+ "layout": {
+  "xz": [
+   -3.3,
+   -57.5
+  ],
+  "heightM": 65.0,
+  "levels": 19,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -16.5,
+    15.5
+   ],
+   [
+    20.0,
+    10.5
+   ],
+   [
+    16.5,
+    -15.5
+   ],
+   [
+    -20.0,
+    -10.5
+   ]
+  ],
+  "areaM2": 966
+ },
+ "podiums": [],
+ "osm": {
+  "name": "City College of San Francisco (CCSF) North Beach / Chinatown",
+  "addr:housenumber": "808",
+  "addr:street": "Kearny Street",
+  "building": "university",
+  "height": "65",
+  "building:levels": "14",
+  "website": "https://www.ccsf.edu/NEW/en/our-campuses/chinatown-north-beach.html"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 65.0,
+  "osm": 65.0
+ }
+}

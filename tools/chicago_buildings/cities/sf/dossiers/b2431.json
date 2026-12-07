@@ -1,0 +1,73 @@
+{
+ "building": "b2431",
+ "name": "Found Study",
+ "osmRef": "way/260127277",
+ "layout": {
+  "xz": [
+   -86.7,
+   209.2
+  ],
+  "heightM": 34.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    8.0,
+    -12.5
+   ],
+   [
+    8.0,
+    -11.0
+   ],
+   [
+    -14.5,
+    -8.0
+   ],
+   [
+    -13.5,
+    -0.5
+   ],
+   [
+    -11.5,
+    -0.5
+   ],
+   [
+    -10.0,
+    9.5
+   ],
+   [
+    -11.0,
+    9.5
+   ],
+   [
+    -10.5,
+    13.0
+   ],
+   [
+    14.5,
+    9.0
+   ],
+   [
+    11.0,
+    -13.0
+   ]
+  ],
+  "areaM2": 532
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Found Study",
+  "old_name": "Hotel Metropolis",
+  "addr:housenumber": "10;12;14;16;2;4;6;8",
+  "addr:street": "Turk Street",
+  "building": "yes",
+  "height": "34",
+  "website": "https://www.foundstudy.com/sanfrancisco"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 34.0,
+  "osm": 34.0
+ }
+}

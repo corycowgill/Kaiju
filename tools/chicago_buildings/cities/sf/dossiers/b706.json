@@ -1,0 +1,54 @@
+{
+ "building": "b706",
+ "name": "Crystal Tower Apartments",
+ "osmRef": "way/262559457",
+ "layout": {
+  "xz": [
+   -171.4,
+   -202.4
+  ],
+  "heightM": 39.0,
+  "levels": 11,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -22.0,
+    -7.0
+   ],
+   [
+    -18.5,
+    13.0
+   ],
+   [
+    -8.0,
+    11.5
+   ],
+   [
+    -8.5,
+    7.5
+   ],
+   [
+    21.0,
+    2.5
+   ],
+   [
+    18.5,
+    -13.5
+   ]
+  ],
+  "areaM2": 711
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Crystal Tower Apartments",
+  "building": "yes",
+  "height": "39",
+  "building:levels": "13"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 39.0,
+  "osm": 39.0
+ }
+}

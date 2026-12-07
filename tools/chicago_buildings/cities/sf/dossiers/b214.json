@@ -1,0 +1,47 @@
+{
+ "building": "b214",
+ "name": "",
+ "osmRef": "way/79377197",
+ "layout": {
+  "xz": [
+   62.7,
+   123.7
+  ],
+  "heightM": 65.0,
+  "levels": 19,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -21.0,
+    4.5
+   ],
+   [
+    -5.0,
+    20.5
+   ],
+   [
+    20.5,
+    -4.5
+   ],
+   [
+    4.5,
+    -20.5
+   ]
+  ],
+  "areaM2": 808
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "90",
+  "addr:street": "New Montgomery Street",
+  "building": "commercial",
+  "height": "65",
+  "building:levels": "15"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 65.0,
+  "osm": 65.0
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "building": "b1642",
+ "name": "",
+ "osmRef": "way/288511103",
+ "layout": {
+  "xz": [
+   26.0,
+   10.3
+  ],
+  "heightM": 30.0,
+  "levels": 9,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    14.5,
+    -18.5
+   ],
+   [
+    12.5,
+    -19.5
+   ],
+   [
+    -18.5,
+    -15.0
+   ],
+   [
+    -19.5,
+    -13.0
+   ],
+   [
+    -14.0,
+    20.5
+   ],
+   [
+    19.5,
+    15.0
+   ]
+  ],
+  "areaM2": 1211
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "345",
+  "addr:street": "Montgomery Street",
+  "building": "yes",
+  "height": "30"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 30.0,
+  "osm": 30.0
+ }
+}

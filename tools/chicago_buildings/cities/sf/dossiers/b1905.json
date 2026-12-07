@@ -1,0 +1,54 @@
+{
+ "building": "b1905",
+ "name": "",
+ "osmRef": "way/256733829",
+ "layout": {
+  "xz": [
+   -98.0,
+   77.1
+  ],
+  "heightM": 32.0,
+  "levels": 9,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    15.5,
+    -1.5
+   ],
+   [
+    13.0,
+    -17.5
+   ],
+   [
+    -18.0,
+    -12.5
+   ],
+   [
+    -13.5,
+    17.5
+   ],
+   [
+    13.5,
+    13.0
+   ],
+   [
+    11.5,
+    -0.5
+   ]
+  ],
+  "areaM2": 895
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "640",
+  "addr:street": "Mason Street",
+  "building": "yes",
+  "height": "25"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 32.0,
+  "osm": 25.0
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "building": "b2552",
+ "name": "Konrad on the Park",
+ "osmRef": "way/247562063",
+ "layout": {
+  "xz": [
+   -338.6,
+   238.6
+  ],
+  "heightM": 35.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    17.5,
+    -24.0
+   ],
+   [
+    -24.0,
+    -17.0
+   ],
+   [
+    -17.0,
+    23.5
+   ],
+   [
+    24.0,
+    17.0
+   ]
+  ],
+  "areaM2": 1726
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Konrad on the Park",
+  "addr:housenumber": "999",
+  "addr:street": "Eddy Street",
+  "building": "apartments",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "building": "b2587",
+ "name": "",
+ "osmRef": "way/256045052",
+ "layout": {
+  "xz": [
+   -259.7,
+   246.8
+  ],
+  "heightM": 41.0,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    17.5,
+    15.5
+   ],
+   [
+    11.5,
+    -20.5
+   ],
+   [
+    -8.5,
+    -17.0
+   ],
+   [
+    -4.0,
+    9.5
+   ],
+   [
+    -13.5,
+    11.0
+   ],
+   [
+    -12.0,
+    20.0
+   ]
+  ],
+  "areaM2": 823
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "555;575",
+  "addr:street": "Polk Street",
+  "building": "yes",
+  "height": "41 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 41.0,
+  "osm": 41.0
+ }
+}

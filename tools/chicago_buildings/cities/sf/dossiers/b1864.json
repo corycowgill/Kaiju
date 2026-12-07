@@ -1,0 +1,60 @@
+{
+ "building": "b1864",
+ "name": "W&J Sloane Building",
+ "osmRef": "way/333812662",
+ "layout": {
+  "xz": [
+   -6.2,
+   66.3
+  ],
+  "heightM": 31.0,
+  "levels": 9,
+  "heightSource": "datasf:hgt_median_m+osm:height+osm:levels merged x6 (area-weighted)",
+  "footprint": [
+   [
+    16.0,
+    -21.5
+   ],
+   [
+    17.0,
+    -16.5
+   ],
+   [
+    -48.0,
+    -6.5
+   ],
+   [
+    -42.5,
+    30.0
+   ],
+   [
+    50.0,
+    15.5
+   ],
+   [
+    42.0,
+    -31.0
+   ],
+   [
+    23.0,
+    -28.0
+   ],
+   [
+    24.0,
+    -23.0
+   ]
+  ],
+  "areaM2": 3672
+ },
+ "podiums": [],
+ "osm": {
+  "building": "commercial",
+  "building:levels": "6",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 31.0
+ }
+}

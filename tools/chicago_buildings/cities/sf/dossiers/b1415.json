@@ -1,0 +1,47 @@
+{
+ "building": "b1415",
+ "name": "China Trade Center",
+ "osmRef": "way/256080536",
+ "layout": {
+  "xz": [
+   -28.4,
+   -40.7
+  ],
+  "heightM": 32.0,
+  "levels": 9,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    19.5,
+    -12.0
+   ],
+   [
+    -22.0,
+    -5.5
+   ],
+   [
+    -19.0,
+    13.0
+   ],
+   [
+    22.5,
+    6.0
+   ]
+  ],
+  "areaM2": 778
+ },
+ "podiums": [],
+ "osm": {
+  "name": "China Trade Center",
+  "addr:housenumber": "838",
+  "addr:street": "Grant Avenue",
+  "building": "yes",
+  "height": "32"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 32.0,
+  "osm": 32.0
+ }
+}

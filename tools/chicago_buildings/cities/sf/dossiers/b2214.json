@@ -1,0 +1,82 @@
+{
+ "building": "b2214",
+ "name": "Aronson Building",
+ "osmRef": "way/112878589",
+ "layout": {
+  "xz": [
+   35.5,
+   150.2
+  ],
+  "heightM": 55.0,
+  "levels": 16,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -21.5,
+    2.5
+   ],
+   [
+    -3.5,
+    21.0
+   ],
+   [
+    21.5,
+    -2.5
+   ],
+   [
+    3.5,
+    -21.5
+   ]
+  ],
+  "areaM2": 896
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Aronson Building",
+  "addr:housenumber": "706",
+  "addr:street": "Mission Street",
+  "building": "office",
+  "height": "55 m",
+  "building:levels": "10",
+  "start_date": "1903",
+  "wikidata": "Q23016604"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q23016604",
+  "label": "706 Mission Street",
+  "description": "skyscraper in San Francisco, California, U.S",
+  "images": [
+   "706 Mission Street.jpg"
+  ],
+  "commonsCategory": "706 Mission Street",
+  "enwiki": "Four Seasons Private Residences at 706 Mission Street"
+ },
+ "wikipedia": {
+  "title": "Four Seasons Private Residences at 706 Mission Street",
+  "infoboxImage": "706 Mission Street 2021 02.jpg",
+  "infobox": {
+   "architect": "Handel ArchitectsTEN Arquitectos",
+   "floor_count": "43",
+   "top_floor": "| floor_count = 43",
+   "completion_date": "2021"
+  },
+  "lead": "Four Seasons Private Residences at 706 Mission Street, San Francisco (formerly named 706 Mission Street) is a 43-story, residential skyscraper in the South of Market district of San Francisco, California.\n\nLocated across the street from Yerba Buena Gardens and Moscone Center, the tower site is bounded by Mission Street on the south and 3rd Street on the east, and incorporates the historic Aronson Building in its design. The tower contains 148 condominiums on the upper floors and a planned permanent home for the Mexican Museum on the bottom four floors."
+ },
+ "photos": [
+  {
+   "file": "706 Mission Street 2021 02.jpg",
+   "cache": "photos/b2214_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:706_Mission_Street_2021_02.jpg"
+  },
+  {
+   "file": "706 Mission Street.jpg",
+   "cache": "photos/b2214_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:706_Mission_Street.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 55.0,
+  "osm": 55.0
+ }
+}

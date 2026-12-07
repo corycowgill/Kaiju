@@ -1,0 +1,46 @@
+{
+ "building": "b2056",
+ "name": "",
+ "osmRef": "way/71739084",
+ "layout": {
+  "xz": [
+   -148.2,
+   113.0
+  ],
+  "heightM": 50.0,
+  "levels": 15,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    10.0,
+    7.5
+   ],
+   [
+    7.5,
+    -10.5
+   ],
+   [
+    -10.5,
+    -7.5
+   ],
+   [
+    -8.0,
+    10.5
+   ]
+  ],
+  "areaM2": 332
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "666",
+  "addr:street": "Post Street",
+  "building": "yes",
+  "height": "50"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 50.0,
+  "osm": 50.0
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "building": "b379",
+ "name": "Fontana East",
+ "osmRef": "way/32839432",
+ "layout": {
+  "xz": [
+   -346.2,
+   -277.1
+  ],
+  "heightM": 55.0,
+  "levels": 16,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -25.5,
+    -10.0
+   ],
+   [
+    -25.0,
+    -3.0
+   ],
+   [
+    -27.0,
+    -3.0
+   ],
+   [
+    -26.5,
+    1.5
+   ],
+   [
+    -24.5,
+    1.5
+   ],
+   [
+    -24.0,
+    5.5
+   ],
+   [
+    -12.0,
+    5.0
+   ],
+   [
+    3.0,
+    7.5
+   ],
+   [
+    21.0,
+    13.5
+   ],
+   [
+    22.5,
+    9.0
+   ],
+   [
+    25.0,
+    10.0
+   ],
+   [
+    26.5,
+    5.5
+   ],
+   [
+    24.5,
+    5.0
+   ],
+   [
+    27.5,
+    -1.5
+   ],
+   [
+    17.0,
+    -6.0
+   ],
+   [
+    2.5,
+    -9.5
+   ],
+   [
+    -12.0,
+    -10.5
+   ]
+  ],
+  "areaM2": 835
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Fontana East",
+  "addr:housenumber": "1000",
+  "addr:street": "North Point Street",
+  "building": "residential",
+  "height": "55",
+  "building:levels": "18"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 55.0,
+  "osm": 55.0
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "building": "b1944",
+ "name": "Foundry Square I",
+ "osmRef": "way/1410037751",
+ "layout": {
+  "xz": [
+   152.8,
+   84.9
+  ],
+  "heightM": 50.0,
+  "levels": 15,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -2.5,
+    34.5
+   ],
+   [
+    34.5,
+    -2.5
+   ],
+   [
+    2.5,
+    -34.5
+   ],
+   [
+    -33.5,
+    3.0
+   ]
+  ],
+  "areaM2": 2332
+ },
+ "podiums": [
+  "b1943"
+ ],
+ "osm": {
+  "height": "50"
+ },
+ "parts": [
+  {
+   "osm": "way/1410037751",
+   "poly": [
+    [
+     -33.71,
+     2.75
+    ],
+    [
+     -2.26,
+     34.71
+    ],
+    [
+     34.63,
+     -2.45
+    ],
+    [
+     2.65,
+     -34.48
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 2351
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 50.0,
+ "photos": [],
+ "heights": {
+  "layout": 50.0,
+  "osm": 50.0,
+  "parts": 50.0
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "building": "b2312",
+ "name": "201 Third Street",
+ "osmRef": "way/80296729",
+ "layout": {
+  "xz": [
+   81.5,
+   175.9
+  ],
+  "heightM": 46.0,
+  "levels": 14,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -36.0,
+    5.0
+   ],
+   [
+    -5.0,
+    36.0
+   ],
+   [
+    36.0,
+    -4.5
+   ],
+   [
+    5.0,
+    -35.5
+   ]
+  ],
+  "areaM2": 2526
+ },
+ "podiums": [],
+ "osm": {
+  "name": "201 Third Street",
+  "addr:housenumber": "201",
+  "addr:street": "3rd Street",
+  "building": "commercial",
+  "height": "46",
+  "building:levels": "12",
+  "website": "https://www.kilroyrealty.com/property/201-third-street"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 46.0,
+  "osm": 46.0
+ }
+}

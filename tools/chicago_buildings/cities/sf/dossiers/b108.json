@@ -1,0 +1,78 @@
+{
+ "building": "b108",
+ "name": "",
+ "osmRef": "way/80296724",
+ "layout": {
+  "xz": [
+   89.2,
+   112.1
+  ],
+  "heightM": 99.0,
+  "levels": 29,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -13.5,
+    -6.0
+   ],
+   [
+    5.5,
+    13.0
+   ],
+   [
+    13.5,
+    5.5
+   ],
+   [
+    -5.5,
+    -13.5
+   ]
+  ],
+  "areaM2": 294
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "101",
+  "addr:street": "2nd Street",
+  "building": "yes",
+  "height": "99",
+  "architect": "Skidmore, Owings & Merrill",
+  "wikidata": "Q2806733"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2806733",
+  "label": "101 Second Street",
+  "description": "office tower in San Francisco, California",
+  "floors": [
+   26
+  ],
+  "year": "2000",
+  "images": [
+   "101 Second Street.jpg"
+  ],
+  "commonsCategory": "101 Second Street",
+  "enwiki": "101 Second Street"
+ },
+ "wikipedia": {
+  "title": "101 Second Street",
+  "infoboxImage": "101 Second Street from Salesforce Park.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "26",
+   "completion_date": "2000"
+  },
+  "lead": "101 Second Street is an office tower located in the South of Market district in San Francisco, California on Mission Street. The building was completed in 2000 and has 26 floors with for offices. It is known for its glass-clad, four-story atrium which functions as public space. Its art pavilion has included commissions by painter Charles Arnoldi and sculptor Larry Bell. On warm days, the building at street level is opened."
+ },
+ "photos": [
+  {
+   "file": "101 Second Street from Salesforce Park.jpg",
+   "cache": "photos/b108_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:101_Second_Street_from_Salesforce_Park.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 99.0,
+  "osm": 99.0
+ }
+}

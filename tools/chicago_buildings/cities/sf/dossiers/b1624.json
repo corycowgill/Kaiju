@@ -1,0 +1,46 @@
+{
+ "building": "b1624",
+ "name": "",
+ "osmRef": "way/260519112",
+ "layout": {
+  "xz": [
+   -36.3,
+   7.4
+  ],
+  "heightM": 30.0,
+  "levels": 9,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -20.0,
+    -15.0
+   ],
+   [
+    -14.5,
+    20.0
+   ],
+   [
+    20.0,
+    14.5
+   ],
+   [
+    15.0,
+    -20.0
+   ]
+  ],
+  "areaM2": 1235
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "720;726",
+  "addr:street": "California Street",
+  "building": "yes",
+  "height": "30"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 30.0,
+  "osm": 30.0
+ }
+}

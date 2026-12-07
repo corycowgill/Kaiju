@@ -1,0 +1,51 @@
+{
+ "building": "b232",
+ "name": "1190 Mission at Trinity Place",
+ "osmRef": "way/226283225",
+ "layout": {
+  "xz": [
+   -150.7,
+   335.8
+  ],
+  "heightM": 62.0,
+  "levels": 18,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -10.0,
+    27.0
+   ],
+   [
+    27.0,
+    -10.0
+   ],
+   [
+    9.5,
+    -27.5
+   ],
+   [
+    -27.5,
+    10.0
+   ]
+  ],
+  "areaM2": 1290
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1190 Mission at Trinity Place",
+  "alt_name": "Trinity Place Phase 2",
+  "addr:housenumber": "1190",
+  "addr:street": "Mission Street",
+  "building": "apartments",
+  "height": "62",
+  "building:levels": "22",
+  "architect": "Arquitectonica",
+  "website": "https://1190missionapts.com/"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 62.0,
+  "osm": 62.0
+ }
+}

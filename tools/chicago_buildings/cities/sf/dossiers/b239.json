@@ -1,0 +1,82 @@
+{
+ "building": "b239",
+ "name": "",
+ "osmRef": "way/149837256",
+ "layout": {
+  "xz": [
+   89.9,
+   73.1
+  ],
+  "heightM": 60.0,
+  "levels": 18,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -23.5,
+    5.5
+   ],
+   [
+    -7.0,
+    21.5
+   ],
+   [
+    -3.5,
+    18.0
+   ],
+   [
+    -2.0,
+    20.0
+   ],
+   [
+    24.0,
+    -6.0
+   ],
+   [
+    9.5,
+    -20.0
+   ],
+   [
+    8.0,
+    -21.0
+   ],
+   [
+    6.5,
+    -20.0
+   ],
+   [
+    5.5,
+    -20.5
+   ],
+   [
+    5.0,
+    -20.0
+   ],
+   [
+    3.5,
+    -21.0
+   ],
+   [
+    2.5,
+    -19.5
+   ],
+   [
+    2.0,
+    -20.0
+   ]
+  ],
+  "areaM2": 1028
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "49",
+  "addr:street": "Stevenson Street",
+  "building": "commercial",
+  "height": "60"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 60.0,
+  "osm": 60.0
+ }
+}

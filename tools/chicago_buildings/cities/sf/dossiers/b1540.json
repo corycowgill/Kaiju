@@ -1,0 +1,53 @@
+{
+ "building": "b1540",
+ "name": "550 California Sacramento Tower",
+ "osmRef": "way/256067724",
+ "layout": {
+  "xz": [
+   14.0,
+   -11.3
+  ],
+  "heightM": 34.0,
+  "levels": 10,
+  "heightSource": "heuristic:neighbour-median+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    17.5,
+    5.5
+   ],
+   [
+    23.5,
+    4.5
+   ],
+   [
+    20.5,
+    -16.0
+   ],
+   [
+    -23.5,
+    -9.5
+   ],
+   [
+    -20.0,
+    15.5
+   ],
+   [
+    18.5,
+    10.0
+   ]
+  ],
+  "areaM2": 1102
+ },
+ "podiums": [],
+ "osm": {
+  "name": "550 California Sacramento Tower",
+  "building": "yes",
+  "height": "34"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 34.0,
+  "osm": 34.0
+ }
+}

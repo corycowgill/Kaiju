@@ -1,0 +1,80 @@
+{
+ "building": "b1874",
+ "name": "Saint Francis Memorial Hospital",
+ "osmRef": "way/436474725",
+ "layout": {
+  "xz": [
+   -214.6,
+   70.0
+  ],
+  "heightM": 45.0,
+  "levels": 13,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -27.5,
+    17.0
+   ],
+   [
+    31.5,
+    7.5
+   ],
+   [
+    27.5,
+    -17.0
+   ],
+   [
+    -31.0,
+    -8.0
+   ]
+  ],
+  "areaM2": 1489
+ },
+ "podiums": [
+  "b1904"
+ ],
+ "osm": {
+  "building:levels": "12"
+ },
+ "parts": [
+  {
+   "osm": "way/436474725",
+   "poly": [
+    [
+     -27.25,
+     16.99
+    ],
+    [
+     26.81,
+     8.47
+    ],
+    [
+     31.46,
+     7.74
+    ],
+    [
+     30.33,
+     0.6
+    ],
+    [
+     27.52,
+     -17.07
+    ],
+    [
+     -31.19,
+     -7.82
+    ]
+   ],
+   "top": 43.2,
+   "min": 0.0,
+   "areaM2": 1493
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 43.2,
+ "photos": [],
+ "heights": {
+  "layout": 45.0,
+  "parts": 43.2
+ }
+}

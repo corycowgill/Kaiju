@@ -1,0 +1,82 @@
+{
+ "building": "b2310",
+ "name": "James Bong Building",
+ "osmRef": "way/940192493",
+ "layout": {
+  "xz": [
+   -32.1,
+   176.5
+  ],
+  "heightM": 54.0,
+  "levels": 16,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -2.5,
+    14.5
+   ],
+   [
+    15.0,
+    -3.0
+   ],
+   [
+    2.0,
+    -15.0
+   ],
+   [
+    -15.0,
+    2.5
+   ]
+  ],
+  "areaM2": 430
+ },
+ "podiums": [
+  "b2326"
+ ],
+ "osm": {
+  "height": "54",
+  "building:levels": "12"
+ },
+ "parts": [
+  {
+   "osm": "way/940192493",
+   "poly": [
+    [
+     -0.36,
+     12.57
+    ],
+    [
+     -2.45,
+     14.69
+    ],
+    [
+     -14.91,
+     2.53
+    ],
+    [
+     2.1,
+     -15.25
+    ],
+    [
+     14.79,
+     -2.84
+    ],
+    [
+     11.37,
+     0.65
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 433
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 54.0,
+ "photos": [],
+ "heights": {
+  "layout": 54.0,
+  "osm": 54.0,
+  "parts": 54.0
+ }
+}

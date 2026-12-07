@@ -1,0 +1,46 @@
+{
+ "building": "b2615",
+ "name": "",
+ "osmRef": "way/151980105",
+ "layout": {
+  "xz": [
+   38.1,
+   253.3
+  ],
+  "heightM": 37.0,
+  "levels": 11,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -10.5,
+    -24.0
+   ],
+   [
+    -24.0,
+    -10.5
+   ],
+   [
+    10.5,
+    24.5
+   ],
+   [
+    24.5,
+    10.0
+   ]
+  ],
+  "areaM2": 961
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "832",
+  "addr:street": "Folsom Street",
+  "building": "yes",
+  "height": "37"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 37.0,
+  "osm": 37.0
+ }
+}

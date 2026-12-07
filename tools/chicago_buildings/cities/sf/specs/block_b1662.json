@@ -1,10 +1,11 @@
 {
  "id": "block_b1662",
  "building": "b1662",
- "name": "300 Montgomery Street",
+ "name": "300 Montgomery",
  "address": "300 Montgomery Street",
  "replaces": [
-  "b1662"
+  "b1662",
+  "b234"
  ],
  "heightM": 58.0,
  "massing": "osm building:part",

@@ -1,0 +1,80 @@
+{
+ "building": "b2565",
+ "name": "Hampton Inn San Francisco Downtown/Convention Center",
+ "osmRef": "way/929538709",
+ "layout": {
+  "xz": [
+   -58.2,
+   240.8
+  ],
+  "heightM": 45.0,
+  "levels": 13,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -17.0,
+    -9.5
+   ],
+   [
+    -17.5,
+    -9.0
+   ],
+   [
+    -6.5,
+    3.5
+   ],
+   [
+    -5.0,
+    2.5
+   ],
+   [
+    5.5,
+    12.5
+   ],
+   [
+    3.5,
+    14.0
+   ],
+   [
+    10.0,
+    21.0
+   ],
+   [
+    21.0,
+    10.5
+   ],
+   [
+    1.5,
+    -9.5
+   ],
+   [
+    0.0,
+    -8.0
+   ],
+   [
+    -11.5,
+    -19.5
+   ],
+   [
+    -19.5,
+    -11.5
+   ]
+  ],
+  "areaM2": 577
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hampton Inn San Francisco Downtown/Convention Center",
+  "alt_name": "Hampton Inn",
+  "addr:housenumber": "942",
+  "addr:street": "Mission Street",
+  "building": "yes",
+  "website": "https://www.hilton.com/en/hotels/sfocchx-hampton-san-francisco-downtown-convention-center/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 45.0
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "building": "b1549",
+ "name": "Court Royal",
+ "osmRef": "way/256755970",
+ "layout": {
+  "xz": [
+   -170.3,
+   -9.3
+  ],
+  "heightM": 50.0,
+  "levels": 15,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -17.5,
+    12.0
+   ],
+   [
+    20.5,
+    6.0
+   ],
+   [
+    17.5,
+    -8.0
+   ],
+   [
+    18.5,
+    -8.0
+   ],
+   [
+    18.0,
+    -12.0
+   ],
+   [
+    -20.5,
+    -6.0
+   ]
+  ],
+  "areaM2": 698
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Court Royal",
+  "addr:housenumber": "1310",
+  "addr:street": "Jones Street",
+  "building": "apartments",
+  "height": "50",
+  "building:levels": "13"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 50.0,
+  "osm": 50.0
+ }
+}

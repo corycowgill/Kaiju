@@ -1,0 +1,114 @@
+{
+ "building": "b1996",
+ "name": "First National Bank of Northern California",
+ "osmRef": "way/32946667",
+ "layout": {
+  "xz": [
+   26.0,
+   98.4
+  ],
+  "heightM": 30.0,
+  "levels": 9,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -11.0,
+    16.5
+   ],
+   [
+    -7.5,
+    21.0
+   ],
+   [
+    5.0,
+    33.5
+   ],
+   [
+    9.5,
+    28.0
+   ],
+   [
+    10.5,
+    29.0
+   ],
+   [
+    19.0,
+    20.5
+   ],
+   [
+    18.0,
+    19.5
+   ],
+   [
+    29.0,
+    8.5
+   ],
+   [
+    12.0,
+    -8.5
+   ],
+   [
+    8.5,
+    -37.0
+   ],
+   [
+    -14.5,
+    -33.5
+   ],
+   [
+    -9.5,
+    -1.5
+   ],
+   [
+    -16.0,
+    0.0
+   ],
+   [
+    -15.5,
+    4.5
+   ],
+   [
+    -39.0,
+    9.0
+   ],
+   [
+    -37.0,
+    20.5
+   ],
+   [
+    -22.0,
+    17.5
+   ],
+   [
+    -22.5,
+    14.5
+   ],
+   [
+    -14.0,
+    13.0
+   ],
+   [
+    -12.5,
+    14.5
+   ],
+   [
+    -8.0,
+    14.0
+   ]
+  ],
+  "areaM2": 2030
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "650",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "22"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 30.0,
+  "osm": 22.0
+ }
+}

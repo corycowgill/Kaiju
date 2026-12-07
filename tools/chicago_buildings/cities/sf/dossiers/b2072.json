@@ -1,0 +1,82 @@
+{
+ "building": "b2072",
+ "name": "Hotel Carlton",
+ "osmRef": "way/123646088",
+ "layout": {
+  "xz": [
+   -237.2,
+   116.5
+  ],
+  "heightM": 38.0,
+  "levels": 11,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -7.0,
+    22.0
+   ],
+   [
+    14.0,
+    19.0
+   ],
+   [
+    13.0,
+    13.5
+   ],
+   [
+    9.5,
+    14.0
+   ],
+   [
+    4.0,
+    -22.0
+   ],
+   [
+    -13.5,
+    -19.0
+   ]
+  ],
+  "areaM2": 757
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Carlton",
+  "addr:housenumber": "1075",
+  "addr:street": "Sutter Street",
+  "building": "yes",
+  "height": "38",
+  "building:levels": "9",
+  "wikidata": "Q96418576",
+  "website": "https://www.jdvhotels.com/hotels/california/san-francisco-hotels/hotel-carlton/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q96418576",
+  "label": "Hotel Carlton",
+  "description": "historic hotel in San Francisco, California",
+  "images": [
+   "Hotel Carlton, San Francisco.JPG"
+  ],
+  "enwiki": "Hotel Carlton"
+ },
+ "wikipedia": {
+  "title": "Hotel Carlton",
+  "infoboxImage": "Hotel Carlton, San Francisco.JPG",
+  "infobox": {
+   "architect": "Mel I. Schwartz"
+  },
+  "lead": "Hotel Carlton is a boutique hotel on Nob Hill in San Francisco which has been operating since 1927. It is operated by Joie de Vivre Hospitality.\n\nIt is a contributing property to the Lower Nob Hill Apartment Hotel District, which was listed on the National Register of Historic Places in 1991.\n\nIt is particularly known for the significant ownership interest which, as of 2015, California Senator Dianne Feinstein and husband Richard C. Blum hold in it.\n\nThe Hotel Carlton was the permanent place of residence of the character Paladin, the lead character in the TV Western \"Have Gun - Will Travel.\""
+ },
+ "photos": [
+  {
+   "file": "Hotel Carlton, San Francisco.JPG",
+   "cache": "photos/b2072_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hotel_Carlton%2C_San_Francisco.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 38.0,
+  "osm": 38.0
+ }
+}

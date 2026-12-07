@@ -1,0 +1,49 @@
+{
+ "building": "b3055",
+ "name": "The Margot",
+ "osmRef": "way/227005944",
+ "layout": {
+  "xz": [
+   -180.9,
+   380.0
+  ],
+  "heightM": 40.0,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -20.5,
+    3.0
+   ],
+   [
+    -3.0,
+    20.5
+   ],
+   [
+    21.0,
+    -3.5
+   ],
+   [
+    3.5,
+    -21.0
+   ]
+  ],
+  "areaM2": 840
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Margot",
+  "addr:housenumber": "1321",
+  "addr:street": "Mission Street",
+  "building": "residential",
+  "height": "40 m",
+  "building:levels": "11",
+  "website": "https://www.panoramic.com/cityspace/mission-san-francisco/"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 40.0,
+  "osm": 40.0
+ }
+}

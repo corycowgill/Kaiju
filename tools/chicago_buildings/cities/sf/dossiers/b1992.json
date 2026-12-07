@@ -1,0 +1,44 @@
+{
+ "building": "b1992",
+ "name": "Bank of America Building",
+ "osmRef": "way/941649434",
+ "layout": {
+  "xz": [
+   49.7,
+   96.7
+  ],
+  "heightM": 49.0,
+  "levels": 14,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -5.0,
+    -17.0
+   ],
+   [
+    -17.0,
+    -5.5
+   ],
+   [
+    4.5,
+    17.0
+   ],
+   [
+    16.5,
+    5.0
+   ]
+  ],
+  "areaM2": 520
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bank of America Building",
+  "building": "yes",
+  "building:levels": "14"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 49.0
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "building": "b2012",
+ "name": "",
+ "osmRef": "relation/15336268",
+ "layout": {
+  "xz": [
+   81.4,
+   101.2
+  ],
+  "heightM": 38.0,
+  "levels": 11,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -29.5,
+    -5.5
+   ],
+   [
+    6.0,
+    29.5
+   ],
+   [
+    30.0,
+    5.0
+   ],
+   [
+    -5.5,
+    -30.0
+   ]
+  ],
+  "areaM2": 1710
+ },
+ "podiums": [],
+ "osm": {
+  "old_name": "Wells Fargo Building;Pacific Telephone Building",
+  "addr:housenumber": "85",
+  "addr:street": "2nd Street",
+  "building": "commercial",
+  "height": "38",
+  "building:levels": "8",
+  "wikidata": "Q116256877"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q116256877",
+  "label": "Wells Fargo Building",
+  "description": "building in San Francisco, California, United States",
+  "floors": [
+   6,
+   8
+  ],
+  "year": "1901",
+  "style": [
+   "Renaissance architecture"
+  ],
+  "images": [
+   "Historic Wells Fargo Building (85 2nd St) in San Francisco.jpg"
+  ]
+ },
+ "photos": [],
+ "heights": {
+  "layout": 38.0,
+  "osm": 38.0
+ }
+}

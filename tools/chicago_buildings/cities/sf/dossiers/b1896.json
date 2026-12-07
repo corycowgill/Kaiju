@@ -1,0 +1,56 @@
+{
+ "building": "b1896",
+ "name": "Galleria Park Hotel",
+ "osmRef": "way/132125160",
+ "layout": {
+  "xz": [
+   17.4,
+   75.3
+  ],
+  "heightM": 32.0,
+  "levels": 9,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -12.5,
+    21.0
+   ],
+   [
+    18.0,
+    16.0
+   ],
+   [
+    12.0,
+    -20.5
+   ],
+   [
+    -18.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 1149
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Galleria Park Hotel",
+  "old_name": "Hotel Sutter",
+  "addr:housenumber": "191",
+  "addr:street": "Sutter Street",
+  "building": "yes",
+  "height": "32",
+  "start_date": "1911-12",
+  "wikidata": "Q111393381",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393381",
+  "label": "Galleria Park Hotel",
+  "description": "hotel in San Francisco, United States"
+ },
+ "photos": [],
+ "heights": {
+  "layout": 32.0,
+  "osm": 32.0
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "building": "b231",
+ "name": "Saint Boniface Catholic Church",
+ "osmRef": "way/127740039",
+ "layout": {
+  "xz": [
+   -150.7,
+   251.6
+  ],
+  "heightM": 62.0,
+  "levels": 18,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    15.5,
+    13.0
+   ],
+   [
+    14.5,
+    8.0
+   ],
+   [
+    21.0,
+    7.5
+   ],
+   [
+    24.5,
+    2.5
+   ],
+   [
+    23.5,
+    -3.0
+   ],
+   [
+    19.0,
+    -6.5
+   ],
+   [
+    13.0,
+    -5.0
+   ],
+   [
+    12.0,
+    -9.0
+   ],
+   [
+    10.5,
+    -9.5
+   ],
+   [
+    0.5,
+    -8.0
+   ],
+   [
+    0.5,
+    -10.0
+   ],
+   [
+    1.5,
+    -11.0
+   ],
+   [
+    1.0,
+    -15.0
+   ],
+   [
+    -15.0,
+    -12.5
+   ],
+   [
+    -14.5,
+    -8.5
+   ],
+   [
+    -13.0,
+    -8.0
+   ],
+   [
+    -12.5,
+    -6.0
+   ],
+   [
+    -24.0,
+    -4.0
+   ],
+   [
+    -21.0,
+    19.0
+   ]
+  ],
+  "areaM2": 1081
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Saint Boniface Catholic Church",
+  "addr:housenumber": "135",
+  "addr:street": "Golden Gate Avenue",
+  "building": "church",
+  "height": "62",
+  "building:levels": "6",
+  "website": "https://www.stbonifacesf.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 62.0,
+  "osm": 62.0
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "building": "b1721",
+ "name": "",
+ "osmRef": "way/148710884",
+ "layout": {
+  "xz": [
+   90.0,
+   31.4
+  ],
+  "heightM": 55.0,
+  "levels": 16,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -10.0,
+    16.5
+   ],
+   [
+    14.5,
+    12.5
+   ],
+   [
+    12.0,
+    -2.0
+   ],
+   [
+    3.0,
+    -0.5
+   ],
+   [
+    1.5,
+    -8.5
+   ],
+   [
+    11.0,
+    -10.0
+   ],
+   [
+    10.5,
+    -16.0
+   ],
+   [
+    -14.5,
+    -12.0
+   ]
+  ],
+  "areaM2": 639
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "10;18;2;22",
+  "addr:street": "Battery Street",
+  "building": "yes",
+  "height": "55"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 55.0,
+  "osm": 55.0
+ }
+}

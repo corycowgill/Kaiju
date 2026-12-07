@@ -1,0 +1,43 @@
+{
+ "building": "b3119",
+ "name": "",
+ "osmRef": "way/1204801750",
+ "layout": {
+  "xz": [
+   265.5,
+   399.5
+  ],
+  "heightM": 32.0,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -30.5,
+    -32.5
+   ],
+   [
+    -23.0,
+    37.5
+   ],
+   [
+    29.5,
+    32.5
+   ],
+   [
+    24.0,
+    -36.0
+   ]
+  ],
+  "areaM2": 3732
+ },
+ "podiums": [],
+ "osm": {
+  "building": "office",
+  "building:levels": "9"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

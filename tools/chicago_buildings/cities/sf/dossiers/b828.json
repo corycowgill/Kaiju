@@ -1,0 +1,46 @@
+{
+ "building": "b828",
+ "name": "",
+ "osmRef": "way/262716122",
+ "layout": {
+  "xz": [
+   -267.4,
+   -175.2
+  ],
+  "heightM": 39.0,
+  "levels": 11,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    11.5,
+    -8.5
+   ],
+   [
+    -14.0,
+    -4.5
+   ],
+   [
+    -12.0,
+    8.5
+   ],
+   [
+    13.5,
+    4.5
+   ]
+  ],
+  "areaM2": 340
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1201",
+  "addr:street": "Greenwich Street",
+  "building": "yes",
+  "height": "39"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 39.0,
+  "osm": 39.0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "building": "b1915",
+ "name": "",
+ "osmRef": "way/32946882",
+ "layout": {
+  "xz": [
+   -77.8,
+   79.2
+  ],
+  "heightM": 33.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -14.0,
+    -13.0
+   ],
+   [
+    -9.5,
+    17.0
+   ],
+   [
+    14.0,
+    13.5
+   ],
+   [
+    9.5,
+    -16.5
+   ]
+  ],
+  "areaM2": 721
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "33"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 33.0,
+  "osm": 33.0
+ }
+}

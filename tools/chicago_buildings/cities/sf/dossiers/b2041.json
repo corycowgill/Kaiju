@@ -1,0 +1,45 @@
+{
+ "building": "b2041",
+ "name": "",
+ "osmRef": "way/197463897",
+ "layout": {
+  "xz": [
+   -330.4,
+   109.7
+  ],
+  "heightM": 40.0,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    12.0,
+    -20.0
+   ],
+   [
+    -17.5,
+    -15.0
+   ],
+   [
+    -11.5,
+    20.5
+   ],
+   [
+    18.0,
+    15.5
+   ]
+  ],
+  "areaM2": 1077
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "40",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 40.0,
+  "osm": 40.0
+ }
+}

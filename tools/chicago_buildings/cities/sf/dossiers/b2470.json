@@ -1,0 +1,46 @@
+{
+ "building": "b2470",
+ "name": "",
+ "osmRef": "way/112758588",
+ "layout": {
+  "xz": [
+   203.1,
+   218.0
+  ],
+  "heightM": 33.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -40.5,
+    10.5
+   ],
+   [
+    -10.5,
+    40.5
+   ],
+   [
+    41.0,
+    -10.5
+   ],
+   [
+    11.0,
+    -40.5
+   ]
+  ],
+  "areaM2": 3075
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "501",
+  "addr:street": "2nd Street",
+  "building": "yes",
+  "height": "33"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 33.0,
+  "osm": 33.0
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "building": "b1365",
+ "name": "Three Transamerica Center",
+ "osmRef": "way/256072710",
+ "layout": {
+  "xz": [
+   45.7,
+   -54.9
+  ],
+  "heightM": 32.0,
+  "levels": 9,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    9.5,
+    -17.5
+   ],
+   [
+    -11.0,
+    -14.5
+   ],
+   [
+    -9.5,
+    -5.0
+   ],
+   [
+    -13.0,
+    -4.5
+   ],
+   [
+    -9.5,
+    18.0
+   ],
+   [
+    14.5,
+    14.5
+   ]
+  ],
+  "areaM2": 751
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Three Transamerica Center",
+  "building": "yes",
+  "height": "32",
+  "building:levels": "9"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 32.0,
+  "osm": 32.0
+ }
+}

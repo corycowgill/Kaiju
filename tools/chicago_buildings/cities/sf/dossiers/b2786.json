@@ -1,0 +1,50 @@
+{
+ "building": "b2786",
+ "name": "Budget Inn",
+ "osmRef": "way/255960478",
+ "layout": {
+  "xz": [
+   -149.1,
+   297.7
+  ],
+  "heightM": 31.0,
+  "levels": 9,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    28.0,
+    6.5
+   ],
+   [
+    -6.0,
+    -28.5
+   ],
+   [
+    -28.5,
+    -6.0
+   ],
+   [
+    5.5,
+    28.0
+   ]
+  ],
+  "areaM2": 1524
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Budget Inn",
+  "addr:housenumber": "1139",
+  "addr:street": "Market Street",
+  "building": "hotel",
+  "height": "31 m",
+  "building:levels": "3",
+  "building:material": "brick",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 31.0,
+  "osm": 31.0
+ }
+}

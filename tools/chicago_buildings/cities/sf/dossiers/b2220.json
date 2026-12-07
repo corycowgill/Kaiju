@@ -1,0 +1,55 @@
+{
+ "building": "b2220",
+ "name": "Hotel Spero",
+ "osmRef": "way/71504456",
+ "layout": {
+  "xz": [
+   -126.8,
+   152.2
+  ],
+  "heightM": 55.0,
+  "levels": 16,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    15.0,
+    -11.5
+   ],
+   [
+    -17.0,
+    -7.0
+   ],
+   [
+    -14.5,
+    11.5
+   ],
+   [
+    17.5,
+    7.0
+   ]
+  ],
+  "areaM2": 603
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Spero",
+  "addr:housenumber": "401;403",
+  "addr:street": "Taylor Street",
+  "building": "yes",
+  "height": "55",
+  "wikidata": "Q111393406",
+  "website": "https://www.hotelspero.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393406",
+  "label": "Hotel Spero",
+  "description": "hotel in San Francisco, United States"
+ },
+ "photos": [],
+ "heights": {
+  "layout": 55.0,
+  "osm": 55.0
+ }
+}

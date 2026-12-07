@@ -1,0 +1,63 @@
+{
+ "building": "b230",
+ "name": "Hotel Zetta San Francisco",
+ "osmRef": "way/332627661",
+ "layout": {
+  "xz": [
+   -41.8,
+   210.3
+  ],
+  "heightM": 62.0,
+  "levels": 18,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -26.5,
+    11.0
+   ],
+   [
+    -10.5,
+    26.5
+   ],
+   [
+    26.5,
+    -10.5
+   ],
+   [
+    15.0,
+    -22.0
+   ],
+   [
+    12.0,
+    -19.5
+   ],
+   [
+    8.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 1147
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Zetta San Francisco",
+  "addr:housenumber": "55",
+  "addr:street": "5th Street",
+  "building": "yes",
+  "height": "62",
+  "wikidata": "Q111393408",
+  "website": "https://www.zhotelssf.com/zetta",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393408",
+  "label": "Hotel Zetta San Francisco, a Viceroy Urban Retreat",
+  "description": "hotel in San Francisco, United States"
+ },
+ "photos": [],
+ "heights": {
+  "layout": 62.0,
+  "osm": 62.0
+ }
+}

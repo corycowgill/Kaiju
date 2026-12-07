@@ -1,0 +1,62 @@
+{
+ "building": "b1972",
+ "name": "",
+ "osmRef": "way/79377175",
+ "layout": {
+  "xz": [
+   56.2,
+   91.8
+  ],
+  "heightM": 45.0,
+  "levels": 13,
+  "heightSource": "osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -5.5,
+    -24.0
+   ],
+   [
+    -22.5,
+    -7.5
+   ],
+   [
+    -3.5,
+    11.5
+   ],
+   [
+    2.5,
+    5.0
+   ],
+   [
+    4.5,
+    7.0
+   ],
+   [
+    -4.0,
+    15.5
+   ],
+   [
+    5.0,
+    24.5
+   ],
+   [
+    24.5,
+    5.5
+   ]
+  ],
+  "areaM2": 1022
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "605",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "54"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 45.0,
+  "osm": 54.0
+ }
+}

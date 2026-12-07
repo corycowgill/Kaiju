@@ -1,0 +1,70 @@
+{
+ "building": "b2480",
+ "name": "Vance",
+ "osmRef": "way/1122568793",
+ "layout": {
+  "xz": [
+   -302.4,
+   220.9
+  ],
+  "heightM": 42.5,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -17.0,
+    5.5
+   ],
+   [
+    -14.5,
+    21.0
+   ],
+   [
+    17.5,
+    16.0
+   ],
+   [
+    15.5,
+    1.5
+   ],
+   [
+    18.0,
+    1.0
+   ],
+   [
+    14.5,
+    -21.0
+   ],
+   [
+    -20.0,
+    -15.5
+   ],
+   [
+    -17.5,
+    -0.5
+   ],
+   [
+    -12.5,
+    -1.0
+   ],
+   [
+    -11.5,
+    5.0
+   ]
+  ],
+  "areaM2": 1225
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Vance",
+  "addr:housenumber": "830",
+  "addr:street": "Eddy Street",
+  "building": "apartments",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 42.5
+ }
+}

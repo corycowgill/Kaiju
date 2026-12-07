@@ -1,0 +1,106 @@
+{
+ "building": "b2185",
+ "name": "Sailors' Union of the Pacific",
+ "osmRef": "way/260320985",
+ "layout": {
+  "xz": [
+   202.8,
+   142.8
+  ],
+  "heightM": 54.0,
+  "levels": 16,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    5.5,
+    22.0
+   ],
+   [
+    10.5,
+    18.0
+   ],
+   [
+    15.0,
+    11.0
+   ],
+   [
+    19.5,
+    6.5
+   ],
+   [
+    21.5,
+    8.5
+   ],
+   [
+    27.5,
+    2.5
+   ],
+   [
+    17.5,
+    -9.0
+   ],
+   [
+    21.5,
+    -12.5
+   ],
+   [
+    8.5,
+    -25.0
+   ],
+   [
+    4.5,
+    -21.0
+   ],
+   [
+    -2.0,
+    -27.5
+   ],
+   [
+    -32.0,
+    2.0
+   ],
+   [
+    -5.0,
+    29.0
+   ],
+   [
+    -1.5,
+    25.5
+   ],
+   [
+    -0.5,
+    26.5
+   ],
+   [
+    3.5,
+    22.0
+   ]
+  ],
+  "areaM2": 1799
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Sailors' Union of the Pacific",
+  "addr:housenumber": "450",
+  "addr:street": "Harrison Street",
+  "building": "yes",
+  "height": "54 m",
+  "wikidata": "Q6765808"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6765808",
+  "label": "Maritime Hall",
+  "description": "former concert hall in San Francisco",
+  "enwiki": "Maritime Hall"
+ },
+ "wikipedia": {
+  "title": "Maritime Hall",
+  "lead": "The Maritime Hall is a historic 3,000-capacity concert hall in San Francisco's South of Market neighborhood that operated from 1995 through 2001 as a popular music venue and nightclub. It was located at 450 Harrison Street (at First Street) at the Sailors Union of the Pacific building."
+ },
+ "photos": [],
+ "heights": {
+  "layout": 54.0,
+  "osm": 54.0
+ }
+}

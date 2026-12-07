@@ -1,0 +1,82 @@
+{
+ "building": "b2215",
+ "name": "Academy of Art University - Game Development",
+ "osmRef": "way/80296763",
+ "layout": {
+  "xz": [
+   87.0,
+   150.4
+  ],
+  "heightM": 30.5,
+  "levels": 9,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -5.5,
+    12.5
+   ],
+   [
+    8.5,
+    26.5
+   ],
+   [
+    36.0,
+    -1.5
+   ],
+   [
+    1.5,
+    -35.5
+   ],
+   [
+    -29.0,
+    -5.0
+   ],
+   [
+    -26.0,
+    -1.5
+   ],
+   [
+    -28.5,
+    1.0
+   ],
+   [
+    -32.0,
+    -2.5
+   ],
+   [
+    -35.5,
+    1.0
+   ],
+   [
+    -24.0,
+    13.5
+   ],
+   [
+    -17.0,
+    6.5
+   ],
+   [
+    -8.5,
+    15.5
+   ]
+  ],
+  "areaM2": 2158
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Academy of Art University - Game Development",
+  "addr:housenumber": "180",
+  "addr:street": "New Montgomery Street",
+  "building": "yes",
+  "height": "31",
+  "building:levels": "8",
+  "website": "https://www.academyart.edu/",
+  "amenity": "school"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 30.5,
+  "osm": 31.0
+ }
+}

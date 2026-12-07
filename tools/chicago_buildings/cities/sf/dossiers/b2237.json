@@ -1,0 +1,82 @@
+{
+ "building": "b2237",
+ "name": "The Clancy, Autograph Collection",
+ "osmRef": "way/112774492",
+ "layout": {
+  "xz": [
+   136.9,
+   155.0
+  ],
+  "heightM": 50.0,
+  "levels": 15,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -33.0,
+    1.5
+   ],
+   [
+    -25.0,
+    9.5
+   ],
+   [
+    -23.0,
+    7.5
+   ],
+   [
+    -8.5,
+    22.0
+   ],
+   [
+    -10.5,
+    23.5
+   ],
+   [
+    -2.0,
+    32.0
+   ],
+   [
+    31.5,
+    -0.5
+   ],
+   [
+    23.5,
+    -8.5
+   ],
+   [
+    6.0,
+    8.5
+   ],
+   [
+    -7.0,
+    -3.5
+   ],
+   [
+    12.5,
+    -22.5
+   ],
+   [
+    2.0,
+    -32.5
+   ]
+  ],
+  "areaM2": 1574
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Clancy, Autograph Collection",
+  "addr:housenumber": "299",
+  "addr:street": "2nd Street",
+  "building": "hotel",
+  "height": "50",
+  "building:levels": "17",
+  "website": "https://www.marriott.com/hotels/travel/sfoaw-the-clancy-autograph-collection/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 50.0,
+  "osm": 50.0
+ }
+}

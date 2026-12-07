@@ -1,0 +1,100 @@
+{
+ "building": "b1951",
+ "name": "The Terraces",
+ "osmRef": "way/261256050",
+ "layout": {
+  "xz": [
+   -259.5,
+   86.6
+  ],
+  "heightM": 37.0,
+  "levels": 11,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    10.5,
+    -20.5
+   ],
+   [
+    -16.5,
+    -16.0
+   ],
+   [
+    -10.5,
+    20.0
+   ],
+   [
+    16.5,
+    15.5
+   ]
+  ],
+  "areaM2": 999
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Terraces",
+  "addr:housenumber": "1330",
+  "addr:street": "Bush Street",
+  "building": "residential",
+  "height": "37",
+  "building:levels": "11"
+ },
+ "parts": [
+  {
+   "osm": "way/1302028017",
+   "poly": [
+    [
+     -9.98,
+     -17.03
+    ],
+    [
+     10.44,
+     -20.36
+    ],
+    [
+     16.34,
+     15.52
+    ],
+    [
+     -3.88,
+     18.82
+    ]
+   ],
+   "top": 37.0,
+   "min": 0.0,
+   "areaM2": 749
+  },
+  {
+   "osm": "way/1043338399",
+   "poly": [
+    [
+     -9.98,
+     -17.03
+    ],
+    [
+     -16.52,
+     -15.97
+    ],
+    [
+     -10.62,
+     19.92
+    ],
+    [
+     -3.88,
+     18.82
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 245
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 37.0,
+ "photos": [],
+ "heights": {
+  "layout": 37.0,
+  "osm": 37.0,
+  "parts": 37.0
+ }
+}

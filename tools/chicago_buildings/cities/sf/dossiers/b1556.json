@@ -1,0 +1,47 @@
+{
+ "building": "b1556",
+ "name": "",
+ "osmRef": "way/32947355",
+ "layout": {
+  "xz": [
+   4.7,
+   -7.9
+  ],
+  "heightM": 42.0,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -15.0,
+    25.0
+   ],
+   [
+    22.5,
+    19.0
+   ],
+   [
+    15.0,
+    -25.0
+   ],
+   [
+    -22.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 1675
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "530;540;546;550",
+  "addr:street": "Kearny Street",
+  "building": "yes",
+  "height": "42",
+  "building:levels": "9"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 42.0,
+  "osm": 42.0
+ }
+}

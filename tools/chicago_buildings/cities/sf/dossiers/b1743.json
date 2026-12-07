@@ -1,0 +1,48 @@
+{
+ "building": "b1743",
+ "name": "",
+ "osmRef": "way/192026937",
+ "layout": {
+  "xz": [
+   201.2,
+   36.6
+  ],
+  "heightM": 44.0,
+  "levels": 13,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -29.0,
+    -4.5
+   ],
+   [
+    4.0,
+    29.0
+   ],
+   [
+    29.0,
+    4.0
+   ],
+   [
+    -4.0,
+    -29.0
+   ]
+  ],
+  "areaM2": 1648
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "120",
+  "addr:street": "Howard Street",
+  "building": "office",
+  "height": "44",
+  "building:levels": "11",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 44.0,
+  "osm": 44.0
+ }
+}

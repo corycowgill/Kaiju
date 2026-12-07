@@ -1,0 +1,87 @@
+{
+ "building": "b2366",
+ "name": "Alexander Residence",
+ "osmRef": "way/259990934",
+ "layout": {
+  "xz": [
+   -125.0,
+   191.9
+  ],
+  "heightM": 33.5,
+  "levels": 10,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    19.5,
+    18.0
+   ],
+   [
+    18.0,
+    7.5
+   ],
+   [
+    15.0,
+    8.0
+   ],
+   [
+    12.5,
+    -9.0
+   ],
+   [
+    15.5,
+    -9.5
+   ],
+   [
+    14.0,
+    -20.0
+   ],
+   [
+    -4.0,
+    -17.5
+   ],
+   [
+    -4.5,
+    -20.5
+   ],
+   [
+    -9.0,
+    -20.0
+   ],
+   [
+    -8.0,
+    -15.5
+   ],
+   [
+    -14.5,
+    -14.5
+   ],
+   [
+    -15.0,
+    -19.0
+   ],
+   [
+    -19.5,
+    -18.5
+   ],
+   [
+    -13.5,
+    23.0
+   ]
+  ],
+  "areaM2": 1254
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Alexander Residence",
+  "addr:housenumber": "230;232",
+  "addr:street": "Eddy Street",
+  "building": "yes",
+  "height": "43"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 33.5,
+  "osm": 43.0
+ }
+}

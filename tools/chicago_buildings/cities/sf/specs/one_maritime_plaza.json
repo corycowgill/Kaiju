@@ -4,7 +4,8 @@
  "name": "One Maritime Plaza",
  "address": "300 Clay Street",
  "replaces": [
-  "b64"
+  "b64",
+  "b72"
  ],
  "heightM": 121.0,
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",

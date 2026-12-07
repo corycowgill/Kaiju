@@ -1,0 +1,50 @@
+{
+ "building": "b1963",
+ "name": "",
+ "osmRef": "way/32862740",
+ "layout": {
+  "xz": [
+   277.0,
+   90.0
+  ],
+  "heightM": 33.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -25.5,
+    27.0
+   ],
+   [
+    -7.5,
+    37.5
+   ],
+   [
+    29.0,
+    0.0
+   ],
+   [
+    12.0,
+    -41.5
+   ],
+   [
+    -41.5,
+    11.5
+   ]
+  ],
+  "areaM2": 2728
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1",
+  "addr:street": "Harrison Street",
+  "building": "yes",
+  "height": "33 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 33.0,
+  "osm": 33.0
+ }
+}

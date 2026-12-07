@@ -1,0 +1,54 @@
+{
+ "building": "b1724",
+ "name": "115 Sansome Street",
+ "osmRef": "way/256066233",
+ "layout": {
+  "xz": [
+   57.7,
+   33.7
+  ],
+  "heightM": 53.5,
+  "levels": 16,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    19.5,
+    -29.5
+   ],
+   [
+    -28.0,
+    -22.5
+   ],
+   [
+    -26.5,
+    -12.0
+   ],
+   [
+    0.5,
+    -16.5
+   ],
+   [
+    7.0,
+    26.0
+   ],
+   [
+    27.5,
+    22.5
+   ]
+  ],
+  "areaM2": 1380
+ },
+ "podiums": [],
+ "osm": {
+  "name": "115 Sansome Street",
+  "building": "yes",
+  "height": "53",
+  "building:levels": "14"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 53.5,
+  "osm": 53.0
+ }
+}
