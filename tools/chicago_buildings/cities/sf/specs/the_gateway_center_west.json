@@ -4,7 +4,16 @@
  "name": "The Gateway Center West",
  "address": "",
  "replaces": [
-  "b1263"
+  "b1263",
+  "b1219",
+  "b1237",
+  "b1243",
+  "b1262",
+  "b1264",
+  "b1268",
+  "b1284",
+  "b1291",
+  "b1292"
  ],
  "heightM": 13.0,
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
