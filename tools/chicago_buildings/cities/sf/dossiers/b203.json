@@ -1,0 +1,48 @@
+{
+ "building": "b203",
+ "name": "",
+ "osmRef": "way/148428437",
+ "layout": {
+  "xz": [
+   -291.0,
+   134.1
+  ],
+  "heightM": 68.0,
+  "levels": 20,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -33.0,
+    24.0
+   ],
+   [
+    39.0,
+    12.5
+   ],
+   [
+    33.0,
+    -23.5
+   ],
+   [
+    -39.0,
+    -12.0
+   ]
+  ],
+  "areaM2": 2661
+ },
+ "podiums": [],
+ "osm": {
+  "old_name": "H. O. Harrison (Hudson) Showroom, British Motors, Buick",
+  "addr:housenumber": "1200",
+  "addr:street": "Van Ness Avenue",
+  "building": "yes",
+  "height": "68 m",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 68.0,
+  "osm": 68.0
+ }
+}

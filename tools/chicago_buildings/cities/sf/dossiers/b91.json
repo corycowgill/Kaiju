@@ -1,0 +1,47 @@
+{
+ "building": "b91",
+ "name": "555 Market Street",
+ "osmRef": "way/32946577",
+ "layout": {
+  "xz": [
+   80.6,
+   66.5
+  ],
+  "heightM": 104.0,
+  "levels": 31,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -6.0,
+    24.5
+   ],
+   [
+    24.5,
+    -5.5
+   ],
+   [
+    5.5,
+    -24.5
+   ],
+   [
+    -24.5,
+    6.0
+   ]
+  ],
+  "areaM2": 1134
+ },
+ "podiums": [],
+ "osm": {
+  "name": "555 Market Street",
+  "addr:housenumber": "555",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "104 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 104.0,
+  "osm": 104.0
+ }
+}

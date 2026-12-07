@@ -1,0 +1,74 @@
+{
+ "building": "b140",
+ "name": "Twelve Hundred California",
+ "osmRef": "way/259917768",
+ "layout": {
+  "xz": [
+   -175.5,
+   29.7
+  ],
+  "heightM": 88.0,
+  "levels": 26,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -12.0,
+    20.5
+   ],
+   [
+    18.0,
+    15.5
+   ],
+   [
+    12.0,
+    -20.5
+   ],
+   [
+    -18.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 1110
+ },
+ "podiums": [
+  "b1703"
+ ],
+ "osm": {
+  "height": "88",
+  "building:levels": "26"
+ },
+ "parts": [
+  {
+   "osm": "way/259917768",
+   "poly": [
+    [
+     -12.05,
+     20.52
+    ],
+    [
+     -17.95,
+     -15.5
+    ],
+    [
+     11.77,
+     -20.48
+    ],
+    [
+     17.87,
+     15.62
+    ]
+   ],
+   "top": 88.0,
+   "min": 0.0,
+   "areaM2": 1105
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 88.0,
+ "photos": [],
+ "heights": {
+  "layout": 88.0,
+  "osm": 88.0,
+  "parts": 88.0
+ }
+}

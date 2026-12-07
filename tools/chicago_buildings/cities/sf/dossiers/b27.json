@@ -1,0 +1,47 @@
+{
+ "building": "b27",
+ "name": "",
+ "osmRef": "way/260291408",
+ "layout": {
+  "xz": [
+   151.5,
+   21.2
+  ],
+  "heightM": 151.0,
+  "levels": 44,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    2.0,
+    -14.5
+   ],
+   [
+    -14.0,
+    2.0
+   ],
+   [
+    -2.0,
+    14.0
+   ],
+   [
+    14.5,
+    -2.5
+   ]
+  ],
+  "areaM2": 397
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "58",
+  "addr:street": "Main Street",
+  "building": "yes",
+  "height": "151 m",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 151.0,
+  "osm": 151.0
+ }
+}

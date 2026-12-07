@@ -1,0 +1,72 @@
+{
+ "building": "b2001",
+ "name": "Foundry Square II",
+ "osmRef": "way/136104349",
+ "layout": {
+  "xz": [
+   164.4,
+   99.1
+  ],
+  "heightM": 54.0,
+  "levels": 16,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    59.0,
+    0.0
+   ],
+   [
+    0.5,
+    -59.0
+   ],
+   [
+    -42.5,
+    -16.5
+   ],
+   [
+    -26.0,
+    0.0
+   ],
+   [
+    -42.5,
+    16.5
+   ],
+   [
+    -17.0,
+    42.5
+   ],
+   [
+    -1.5,
+    27.0
+   ],
+   [
+    4.5,
+    33.0
+   ],
+   [
+    -10.5,
+    48.5
+   ],
+   [
+    0.0,
+    58.5
+   ]
+  ],
+  "areaM2": 6224
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Foundry Square II",
+  "alt_name": "Orrick Building",
+  "addr:housenumber": "405",
+  "addr:street": "Howard Street",
+  "building": "office",
+  "height": "55"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 54.0,
+  "osm": 55.0
+ }
+}

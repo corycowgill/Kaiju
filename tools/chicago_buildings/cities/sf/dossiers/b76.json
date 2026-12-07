@@ -1,0 +1,55 @@
+{
+ "building": "b76",
+ "name": "",
+ "osmRef": "way/151183779",
+ "layout": {
+  "xz": [
+   32.9,
+   -12.8
+  ],
+  "heightM": 114.0,
+  "levels": 34,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -12.5,
+    16.0
+   ],
+   [
+    8.0,
+    13.0
+   ],
+   [
+    9.5,
+    20.0
+   ],
+   [
+    17.5,
+    18.5
+   ],
+   [
+    11.0,
+    -23.0
+   ],
+   [
+    -17.5,
+    -18.5
+   ]
+  ],
+  "areaM2": 1076
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "456",
+  "addr:street": "Montgomery Street",
+  "building": "yes",
+  "height": "114",
+  "building:levels": "22"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 114.0,
+  "osm": 114.0
+ }
+}

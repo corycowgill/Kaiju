@@ -1,0 +1,71 @@
+{
+ "building": "b1741",
+ "name": "Mills Building",
+ "osmRef": "relation/3492808",
+ "layout": {
+  "xz": [
+   46.4,
+   36.1
+  ],
+  "heightM": 47.0,
+  "levels": 14,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    39.5,
+    -25.5
+   ],
+   [
+    -23.0,
+    -16.0
+   ],
+   [
+    -24.0,
+    -20.5
+   ],
+   [
+    -46.0,
+    -17.0
+   ],
+   [
+    -38.5,
+    30.5
+   ],
+   [
+    46.0,
+    17.0
+   ]
+  ],
+  "areaM2": 3813
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mills Building",
+  "building": "yes",
+  "height": "47",
+  "building:levels": "10",
+  "wikipedia": "en:Mills Building and Tower"
+ },
+ "parts": [],
+ "wikipedia": {
+  "title": "Mills Building and Tower",
+  "infoboxImage": "Mills Building wide.jpg",
+  "infobox": {
+   "architect": "Burnham & RootD.H. Burnham & CompanyWillis PolkGeorge W. KelhamLewis Parsons Hobart",
+   "floor_count": "10 / 22",
+   "completion_date": "1892, 1931"
+  },
+  "lead": "The Mills Building and Tower is a two-building complex following the Chicago school with Romanesque design elements in the Financial District of San Francisco, California. The structures were declared San Francisco Designated Landmark #76, and were listed on the National Register of Historic Places in 1974."
+ },
+ "photos": [
+  {
+   "file": "Mills Building wide.jpg",
+   "cache": "photos/b1741_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mills_Building_wide.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 47.0,
+  "osm": 47.0
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "building": "b89",
+ "name": "",
+ "osmRef": "way/192026935",
+ "layout": {
+  "xz": [
+   182.6,
+   31.8
+  ],
+  "heightM": 104.0,
+  "levels": 31,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    2.0,
+    25.5
+   ],
+   [
+    25.5,
+    1.5
+   ],
+   [
+    -1.5,
+    -25.0
+   ],
+   [
+    -25.0,
+    -1.5
+   ]
+  ],
+  "areaM2": 1270
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "135",
+  "addr:street": "Main Street",
+  "building": "yes",
+  "height": "104"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 104.0,
+  "osm": 104.0
+ }
+}

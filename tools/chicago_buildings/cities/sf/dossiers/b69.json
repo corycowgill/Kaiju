@@ -1,0 +1,428 @@
+{
+ "building": "b69",
+ "name": "388 Market Building",
+ "osmRef": "way/1279504526",
+ "layout": {
+  "xz": [
+   111.8,
+   16.3
+  ],
+  "heightM": 118.0,
+  "levels": 35,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -11.0,
+    -10.5
+   ],
+   [
+    -14.5,
+    -9.0
+   ],
+   [
+    -19.0,
+    -6.0
+   ],
+   [
+    -22.5,
+    0.5
+   ],
+   [
+    -23.5,
+    6.5
+   ],
+   [
+    -19.0,
+    38.5
+   ],
+   [
+    6.0,
+    17.0
+   ],
+   [
+    37.0,
+    -14.0
+   ],
+   [
+    37.0,
+    -17.0
+   ],
+   [
+    35.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 1606
+ },
+ "podiums": [],
+ "osm": {
+  "name": "388 Market Building",
+  "addr:housenumber": "388",
+  "addr:street": "Market Street",
+  "building": "yes",
+  "height": "118",
+  "building:levels": "24",
+  "wikidata": "Q14681514",
+  "wikipedia": "en:388 Market Street"
+ },
+ "parts": [
+  {
+   "osm": "way/288505730",
+   "poly": [
+    [
+     -3.84,
+     22.28
+    ],
+    [
+     -5.4,
+     22.41
+    ],
+    [
+     -6.74,
+     22.4
+    ],
+    [
+     -7.8,
+     22.06
+    ],
+    [
+     -10.08,
+     21.9
+    ],
+    [
+     -11.01,
+     21.79
+    ],
+    [
+     -11.68,
+     21.58
+    ],
+    [
+     -13.99,
+     20.69
+    ],
+    [
+     -16.29,
+     19.35
+    ],
+    [
+     -17.74,
+     18.1
+    ],
+    [
+     -19.56,
+     16.3
+    ],
+    [
+     -21.13,
+     14.09
+    ],
+    [
+     -22.19,
+     11.94
+    ],
+    [
+     -23.02,
+     9.2
+    ],
+    [
+     -23.4,
+     6.62
+    ],
+    [
+     -23.37,
+     4.25
+    ],
+    [
+     -23.09,
+     2.57
+    ],
+    [
+     -22.6,
+     0.49
+    ],
+    [
+     -21.59,
+     -1.9
+    ],
+    [
+     -20.03,
+     -4.38
+    ],
+    [
+     -18.81,
+     -5.86
+    ],
+    [
+     -18.02,
+     -6.59
+    ],
+    [
+     -16.44,
+     -7.92
+    ],
+    [
+     -14.38,
+     -9.17
+    ],
+    [
+     -12.45,
+     -10.03
+    ],
+    [
+     -10.82,
+     -10.49
+    ],
+    [
+     -9.1,
+     -10.85
+    ],
+    [
+     35.23,
+     -17.8
+    ],
+    [
+     35.8,
+     -17.68
+    ],
+    [
+     36.46,
+     -17.35
+    ],
+    [
+     36.99,
+     -16.84
+    ],
+    [
+     37.27,
+     -16.18
+    ],
+    [
+     37.36,
+     -15.46
+    ],
+    [
+     37.36,
+     -14.83
+    ],
+    [
+     37.11,
+     -14.18
+    ],
+    [
+     36.5,
+     -13.57
+    ],
+    [
+     34.98,
+     -12.11
+    ],
+    [
+     32.65,
+     -9.6
+    ],
+    [
+     29.93,
+     -7.01
+    ],
+    [
+     27.0,
+     -4.14
+    ],
+    [
+     24.51,
+     -1.63
+    ],
+    [
+     21.67,
+     1.12
+    ],
+    [
+     17.37,
+     5.48
+    ],
+    [
+     15.19,
+     7.64
+    ],
+    [
+     13.63,
+     9.24
+    ],
+    [
+     12.08,
+     10.77
+    ],
+    [
+     10.46,
+     12.31
+    ],
+    [
+     8.71,
+     14.06
+    ],
+    [
+     7.22,
+     15.61
+    ],
+    [
+     5.92,
+     16.95
+    ],
+    [
+     4.39,
+     18.37
+    ],
+    [
+     3.2,
+     19.33
+    ],
+    [
+     1.53,
+     20.3
+    ],
+    [
+     -0.29,
+     21.28
+    ],
+    [
+     -1.76,
+     21.81
+    ]
+   ],
+   "top": 118.0,
+   "min": 0.0,
+   "areaM2": 1382
+  },
+  {
+   "osm": "way/288505726",
+   "poly": [
+    [
+     -23.02,
+     9.2
+    ],
+    [
+     -23.29,
+     10.32
+    ],
+    [
+     -18.92,
+     38.57
+    ],
+    [
+     0.47,
+     21.06
+    ],
+    [
+     1.53,
+     20.3
+    ],
+    [
+     -0.29,
+     21.28
+    ],
+    [
+     -1.76,
+     21.81
+    ],
+    [
+     -3.84,
+     22.28
+    ],
+    [
+     -5.4,
+     22.41
+    ],
+    [
+     -6.74,
+     22.4
+    ],
+    [
+     -7.8,
+     22.06
+    ],
+    [
+     -10.08,
+     21.9
+    ],
+    [
+     -11.01,
+     21.79
+    ],
+    [
+     -11.68,
+     21.58
+    ],
+    [
+     -13.99,
+     20.69
+    ],
+    [
+     -16.29,
+     19.35
+    ],
+    [
+     -17.74,
+     18.1
+    ],
+    [
+     -19.56,
+     16.3
+    ],
+    [
+     -21.13,
+     14.09
+    ],
+    [
+     -22.19,
+     11.94
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 216
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 118.0,
+ "wikidata": {
+  "id": "Q14681514",
+  "label": "388 Market Street",
+  "description": "24-story, 94 m mixed-use flatiron skyscraper in San Francisco",
+  "floors": [
+   24
+  ],
+  "year": "1987",
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "388 Market Street, San Francisco 2021.jpg"
+  ],
+  "commonsCategory": "388 Market Street",
+  "enwiki": "388 Market Street"
+ },
+ "wikipedia": {
+  "title": "388 Market Street",
+  "infoboxImage": "388 Market Street, San Francisco 2021.jpg",
+  "infobox": {
+   "architect": "SOM",
+   "architectural_style": "Postmodernism",
+   "floor_count": "24",
+   "completion_date": "1987"
+  },
+  "lead": "388 Market Street is a 24-story, mixed-use flatiron skyscraper, completed in 1987 on Market Street in the financial district of San Francisco, California. The building is clad in red granite. The top seven floors house luxury apartments, while the lower floors contain office space. It was designed by Skidmore, Owings & Merrill."
+ },
+ "photos": [
+  {
+   "file": "388 Market Street, San Francisco 2021.jpg",
+   "cache": "photos/b69_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:388_Market_Street%2C_San_Francisco_2021.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 118.0,
+  "osm": 118.0,
+  "parts": 118.0
+ }
+}

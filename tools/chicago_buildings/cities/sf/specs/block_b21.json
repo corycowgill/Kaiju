@@ -1,0 +1,68 @@
+{
+ "id": "block_b21",
+ "building": "b21",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b21",
+  "b1773"
+ ],
+ "heightM": 160.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a8fa8",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.88,
+     -21.67
+    ],
+    [
+     12.02,
+     -7.69
+    ],
+    [
+     14.93,
+     -10.56
+    ],
+    [
+     27.7,
+     2.28
+    ],
+    [
+     25.34,
+     4.63
+    ],
+    [
+     2.17,
+     27.35
+    ],
+    [
+     -27.33,
+     -2.3
+    ],
+    [
+     -9.62,
+     -19.81
+    ],
+    [
+     -6.73,
+     -16.9
+    ]
+   ],
+   "min": 0.0,
+   "top": 160.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1410934053"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

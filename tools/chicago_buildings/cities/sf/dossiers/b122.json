@@ -1,0 +1,77 @@
+{
+ "building": "b122",
+ "name": "Grand Hyatt San Francisco",
+ "osmRef": "way/32863494",
+ "layout": {
+  "xz": [
+   -48.3,
+   86.0
+  ],
+  "heightM": 94.0,
+  "levels": 28,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -10.5,
+    22.5
+   ],
+   [
+    17.5,
+    18.0
+   ],
+   [
+    11.0,
+    -22.5
+   ],
+   [
+    -17.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 1163
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Grand Hyatt San Francisco",
+  "addr:housenumber": "345",
+  "addr:street": "Stockton Street",
+  "building": "hotel",
+  "height": "94",
+  "building:levels": "36",
+  "wikidata": "Q5594662",
+  "website": "https://sanfrancisco.grand.hyatt.com/en/hotel/home.html",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5594662",
+  "label": "Grand Hyatt San Francisco",
+  "description": "Hotel in San Francisco, California",
+  "year": "1972",
+  "images": [
+   "Grand Hyatt San Francisco.jpg"
+  ],
+  "commonsCategory": "Grand Hyatt San Francisco",
+  "enwiki": "Grand Hyatt San Francisco"
+ },
+ "wikipedia": {
+  "title": "Grand Hyatt San Francisco",
+  "infoboxImage": "Grand Hyatt San Francisco 2021.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "42(one as Mezzanine, 4 basements, loading dock)"
+  },
+  "lead": "The Grand Hyatt San Francisco is a skyscraper hotel located half a block north of Union Square in San Francisco, California. The 36-storey, 660 room tower was completed in 1972, as the Hyatt on Union Square and renamed the Grand Hyatt San Francisco in 1990.\n\nThe hotel had 402 employees before the COVID-19 pandemic, dropping to 28 as of April 2021, mainly due to cancelled conventions in the city. It was closed for around half of 2020, losing about $1 million per day during that time."
+ },
+ "photos": [
+  {
+   "file": "Grand Hyatt San Francisco 2021.jpg",
+   "cache": "photos/b122_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco_2021.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 94.0,
+  "osm": 94.0
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "building": "b235",
+ "name": "Southern Pacific Building",
+ "osmRef": "way/132238425",
+ "layout": {
+  "xz": [
+   170.6,
+   -18.2
+  ],
+  "heightM": 60.0,
+  "levels": 18,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    53.5,
+    -5.0
+   ],
+   [
+    5.5,
+    -53.0
+   ],
+   [
+    -53.0,
+    5.0
+   ],
+   [
+    -5.5,
+    53.0
+   ]
+  ],
+  "areaM2": 5590
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Southern Pacific Building",
+  "alt_name": "The Landmark @ One Market;The Landmark",
+  "addr:housenumber": "1",
+  "addr:street": "Market Street",
+  "building": "office",
+  "height": "60.05",
+  "building:levels": "12",
+  "roof:shape": "flat",
+  "wikidata": "Q7570276",
+  "wikipedia": "en:Southern Pacific Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7570276",
+  "label": "Southern Pacific Building",
+  "description": "commercial offices in California, United States",
+  "floors": [
+   12
+  ],
+  "year": "1917",
+  "architect": [
+   "Walter Danforth Bliss"
+  ],
+  "images": [
+   "San Francisco - Southern Pacific Building 01.jpg"
+  ],
+  "commonsCategory": "Southern Pacific Building (1917)",
+  "enwiki": "Southern Pacific Building"
+ },
+ "wikipedia": {
+  "title": "Southern Pacific Building",
+  "infoboxImage": "San Francisco - Southern Pacific Building 01.jpg",
+  "infobox": {
+   "architect": "Walter Danforth BlissWilliam Baker Faville",
+   "floor_count": "12",
+   "antenna_spire": "| roof =",
+   "completion_date": "1917"
+  },
+  "lead": "The Southern Pacific Building is one of three office buildings comprising One Market Plaza along the Embarcadero in San Francisco, California. The historic E-shaped 11-story, building, also known as \"The Landmark\", was started in 1916 and completed in 1917.",
+  "sections": {
+   "Design": "When completed, One Market Street was hailed as the tallest steel-framed structure west of the Mississippi. The building is planned in the form of the capital letter \"E\", with the longest side, long, along Market Street. The wings on Spear and Steuart Streets are each long, and the central arm is occupied by elevators. It is designed in the Italian Renaissance style with details executed in Roman brick and terra cotta. The lobby was fitted with Colorado yule marble walls and an ornamental plaster ceiling.\nDuring the 1998–99 refurbishment, two of the eight original passenger elevators were eliminated and custom-sized modern elevator cabs were installed in the other six shafts, running on the original guide rails. The elevators had received a major redesign in 1956, when elevator operators were eliminated by automatic operation."
+  }
+ },
+ "photos": [
+  {
+   "file": "San Francisco - Southern Pacific Building 01.jpg",
+   "cache": "photos/b235_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_-_Southern_Pacific_Building_01.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 60.0,
+  "osm": 60.05
+ }
+}

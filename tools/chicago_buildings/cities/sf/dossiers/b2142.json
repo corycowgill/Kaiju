@@ -1,0 +1,59 @@
+{
+ "building": "b2142",
+ "name": "Macy's",
+ "osmRef": "way/32863633",
+ "layout": {
+  "xz": [
+   -47.4,
+   132.7
+  ],
+  "heightM": 45.0,
+  "levels": 13,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    43.5,
+    -49.5
+   ],
+   [
+    -57.0,
+    -33.0
+   ],
+   [
+    -50.5,
+    8.5
+   ],
+   [
+    -48.5,
+    8.0
+   ],
+   [
+    -41.5,
+    49.0
+   ],
+   [
+    57.0,
+    33.0
+   ]
+  ],
+  "areaM2": 8432
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Macy's",
+  "alt_name": "Macy's West",
+  "addr:housenumber": "251-281",
+  "addr:street": "Geary Street",
+  "building": "retail",
+  "height": "45",
+  "building:levels": "8",
+  "start_date": "1910",
+  "website": "https://www.macys.com/stores/ca/sanfrancisco/union-square_428.html"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 45.0,
+  "osm": 45.0
+ }
+}

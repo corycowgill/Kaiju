@@ -1,0 +1,46 @@
+{
+ "building": "b116",
+ "name": "",
+ "osmRef": "way/260282396",
+ "layout": {
+  "xz": [
+   73.9,
+   24.2
+  ],
+  "heightM": 95.0,
+  "levels": 28,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -7.5,
+    22.0
+   ],
+   [
+    14.5,
+    18.5
+   ],
+   [
+    8.0,
+    -22.0
+   ],
+   [
+    -14.0,
+    -19.0
+   ]
+  ],
+  "areaM2": 918
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "235",
+  "addr:street": "Pine Street",
+  "building": "yes",
+  "height": "95"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 95.0,
+  "osm": 95.0
+ }
+}

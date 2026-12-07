@@ -1,0 +1,121 @@
+{
+ "building": "b162",
+ "name": "The Summit",
+ "osmRef": "way/262480462",
+ "layout": {
+  "xz": [
+   -188.9,
+   -121.2
+  ],
+  "heightM": 80.0,
+  "levels": 24,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    3.5,
+    -20.5
+   ],
+   [
+    3.0,
+    -23.0
+   ],
+   [
+    -10.0,
+    -21.0
+   ],
+   [
+    -9.5,
+    -18.5
+   ],
+   [
+    -16.0,
+    -17.0
+   ],
+   [
+    -15.5,
+    -13.5
+   ],
+   [
+    -18.0,
+    -13.0
+   ],
+   [
+    -12.5,
+    23.0
+   ],
+   [
+    3.0,
+    20.5
+   ],
+   [
+    2.5,
+    18.5
+   ],
+   [
+    6.5,
+    18.0
+   ],
+   [
+    7.0,
+    21.5
+   ],
+   [
+    19.0,
+    19.5
+   ],
+   [
+    13.0,
+    -22.0
+   ]
+  ],
+  "areaM2": 1321
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Summit",
+  "addr:housenumber": "999",
+  "addr:street": "Green Street",
+  "building": "yes",
+  "height": "80",
+  "building:levels": "29",
+  "wikidata": "Q7767281",
+  "wikipedia": "en:The Summit (San Francisco)"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7767281",
+  "label": "The Summit",
+  "description": "32-floor condominium building in San Francisco, California, USA",
+  "floors": [
+   32
+  ],
+  "year": "1965",
+  "architect": [
+   "Joseph Eichler"
+  ],
+  "images": [
+   "The Summit (San Francisco) 2014.jpg"
+  ],
+  "enwiki": "The Summit (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "The Summit (San Francisco)",
+  "infoboxImage": "The Summit (San Francisco) 2014.jpg",
+  "infobox": {
+   "architect": "Claude Oakland & Associates Neill Smith & Associates",
+   "floor_count": "32"
+  },
+  "lead": "The Summit is a highrise condominium tower developed by Joseph Eichler, located near the top of the upscale Russian Hill in San Francisco, California, at 999 Green Street. \n\nThe tower was designed by architect Tibor Fecskes of Neill Smith and Associates. Above ground, it has 4 floors of parking and 25 floors of residential condominiums. The tower was completed in 1965. This residential tower is featured in Sean Wilsey's book Oh the Glory of It All as well as Significant Others and Sure of You by Armistead Maupin.\n\nResidents have included former Secretary of State George Shultz and his wife, San Francisco's chief of protocol, Charlotte Smith Mailliard Swig Shultz."
+ },
+ "photos": [
+  {
+   "file": "The Summit (San Francisco) 2014.jpg",
+   "cache": "photos/b162_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Summit_%28San_Francisco%29_2014.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 80.0,
+  "osm": 80.0
+ }
+}

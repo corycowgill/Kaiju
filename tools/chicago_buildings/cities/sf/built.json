@@ -1,0 +1,482 @@
+{
+ "100_pine_center": {
+  "id": "100_pine_center",
+  "file": "100_pine_center.glb",
+  "bboxM": [
+   44.44,
+   145.0,
+   44.63
+  ],
+  "roofM": 145.0,
+  "originOffsetM": [
+   -0.1,
+   0.49
+  ],
+  "tris": 50,
+  "kb": 87
+ },
+ "1455_market_st": {
+  "id": "1455_market_st",
+  "file": "1455_market_st.glb",
+  "bboxM": [
+   56.76,
+   112.0,
+   56.74
+  ],
+  "roofM": 112.0,
+  "originOffsetM": [
+   -0.56,
+   0.83
+  ],
+  "tris": 22,
+  "kb": 73
+ },
+ "199_fremont": {
+  "id": "199_fremont",
+  "file": "199_fremont.glb",
+  "bboxM": [
+   66.0,
+   115.0,
+   61.5
+  ],
+  "roofM": 115.0,
+  "originOffsetM": [
+   -1.5,
+   -2.25
+  ],
+  "tris": 46,
+  "kb": 74
+ },
+ "225_bush_street": {
+  "id": "225_bush_street",
+  "file": "225_bush_street.glb",
+  "bboxM": [
+   95.82,
+   100.0,
+   55.77
+  ],
+  "roofM": 100.0,
+  "originOffsetM": [
+   -3.05,
+   0.06
+  ],
+  "tris": 50,
+  "kb": 83
+ },
+ "303_second_street": {
+  "id": "303_second_street",
+  "file": "303_second_street.glb",
+  "bboxM": [
+   142.48,
+   43.89,
+   167.03
+  ],
+  "roofM": 43.89,
+  "originOffsetM": [
+   -16.08,
+   4.33
+  ],
+  "tris": 411,
+  "kb": 65
+ },
+ "333_market": {
+  "id": "333_market",
+  "file": "333_market.glb",
+  "bboxM": [
+   61.0,
+   149.0,
+   60.5
+  ],
+  "roofM": 149.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 265,
+  "kb": 84
+ },
+ "425_market": {
+  "id": "425_market",
+  "file": "425_market.glb",
+  "bboxM": [
+   71.0,
+   156.0,
+   70.5
+  ],
+  "roofM": 156.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 73
+ },
+ "45_fremont_center": {
+  "id": "45_fremont_center",
+  "file": "45_fremont_center.glb",
+  "bboxM": [
+   60.0,
+   149.0,
+   59.5
+  ],
+  "roofM": 149.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 88
+ },
+ "50_beale_street": {
+  "id": "50_beale_street",
+  "file": "50_beale_street.glb",
+  "bboxM": [
+   78.5,
+   105.0,
+   78.0
+  ],
+  "roofM": 105.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 42
+ },
+ "50_california_street": {
+  "id": "50_california_street",
+  "file": "50_california_street.glb",
+  "bboxM": [
+   49.59,
+   159.0,
+   65.26
+  ],
+  "roofM": 159.0,
+  "originOffsetM": [
+   -0.81,
+   0.64
+  ],
+  "tris": 29,
+  "kb": 77
+ },
+ "650_california_street": {
+  "id": "650_california_street",
+  "file": "650_california_street.glb",
+  "bboxM": [
+   44.5,
+   142.0,
+   44.5
+  ],
+  "roofM": 142.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 99
+ },
+ "block_b21": {
+  "id": "block_b21",
+  "file": "block_b21.glb",
+  "bboxM": [
+   55.03,
+   160.0,
+   49.02
+  ],
+  "roofM": 160.0,
+  "originOffsetM": [
+   0.19,
+   2.84
+  ],
+  "tris": 22,
+  "kb": 85
+ },
+ "block_b58": {
+  "id": "block_b58",
+  "file": "block_b58.glb",
+  "bboxM": [
+   58.72,
+   125.0,
+   58.48
+  ],
+  "roofM": 125.0,
+  "originOffsetM": [
+   0.13,
+   0.04
+  ],
+  "tris": 30,
+  "kb": 84
+ },
+ "block_b6": {
+  "id": "block_b6",
+  "file": "block_b6.glb",
+  "bboxM": [
+   53.69,
+   188.0,
+   51.32
+  ],
+  "roofM": 188.0,
+  "originOffsetM": [
+   0.88,
+   0.05
+  ],
+  "tris": 30,
+  "kb": 149
+ },
+ "chevron_tower": {
+  "id": "chevron_tower",
+  "file": "chevron_tower.glb",
+  "bboxM": [
+   52.0,
+   175.0,
+   53.0
+  ],
+  "roofM": 175.0,
+  "originOffsetM": [
+   0.5,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 137
+ },
+ "clock_tower_building": {
+  "id": "clock_tower_building",
+  "file": "clock_tower_building.glb",
+  "bboxM": [
+   102.7,
+   75.0,
+   102.14
+  ],
+  "roofM": 75.0,
+  "originOffsetM": [
+   0.11,
+   -0.27
+  ],
+  "tris": 74,
+  "kb": 64
+ },
+ "dolby_laboratories": {
+  "id": "dolby_laboratories",
+  "file": "dolby_laboratories.glb",
+  "bboxM": [
+   66.5,
+   95.0,
+   85.5
+  ],
+  "roofM": 95.0,
+  "originOffsetM": [
+   -9.75,
+   0.25
+  ],
+  "tris": 28,
+  "kb": 68
+ },
+ "four_seasons_private_residences_at_706_m": {
+  "id": "four_seasons_private_residences_at_706_m",
+  "file": "four_seasons_private_residences_at_706_m.glb",
+  "bboxM": [
+   51.5,
+   160.0,
+   47.5
+  ],
+  "roofM": 160.0,
+  "originOffsetM": [
+   0.25,
+   1.75
+  ],
+  "tris": 16,
+  "kb": 82
+ },
+ "hilton_san_francisco_financial_district": {
+  "id": "hilton_san_francisco_financial_district",
+  "file": "hilton_san_francisco_financial_district.glb",
+  "bboxM": [
+   79.23,
+   111.0,
+   46.67
+  ],
+  "roofM": 111.0,
+  "originOffsetM": [
+   0.82,
+   -1.11
+  ],
+  "tris": 110,
+  "kb": 81
+ },
+ "jpmorgan_chase_building": {
+  "id": "jpmorgan_chase_building",
+  "file": "jpmorgan_chase_building.glb",
+  "bboxM": [
+   66.0,
+   128.0,
+   64.5
+  ],
+  "roofM": 128.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 62
+ },
+ "mira": {
+  "id": "mira",
+  "file": "mira.glb",
+  "bboxM": [
+   61.04,
+   129.0,
+   62.21
+  ],
+  "roofM": 129.0,
+  "originOffsetM": [
+   0.73,
+   -0.02
+  ],
+  "tris": 10,
+  "kb": 85
+ },
+ "moscone_convention_center_west": {
+  "id": "moscone_convention_center_west",
+  "file": "moscone_convention_center_west.glb",
+  "bboxM": [
+   186.5,
+   50.0,
+   180.5
+  ],
+  "roofM": 50.0,
+  "originOffsetM": [
+   -4.25,
+   3.25
+  ],
+  "tris": 82,
+  "kb": 54
+ },
+ "one_california_street_building": {
+  "id": "one_california_street_building",
+  "file": "one_california_street_building.glb",
+  "bboxM": [
+   48.5,
+   140.0,
+   49.0
+  ],
+  "roofM": 140.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 83
+ },
+ "one_front_street": {
+  "id": "one_front_street",
+  "file": "one_front_street.glb",
+  "bboxM": [
+   48.0,
+   171.0,
+   58.5
+  ],
+  "roofM": 171.0,
+  "originOffsetM": [
+   -1.5,
+   -1.25
+  ],
+  "tris": 46,
+  "kb": 137
+ },
+ "one_maritime_plaza": {
+  "id": "one_maritime_plaza",
+  "file": "one_maritime_plaza.glb",
+  "bboxM": [
+   42.5,
+   121.0,
+   69.0
+  ],
+  "roofM": 121.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 76
+ },
+ "one_montgomery_tower": {
+  "id": "one_montgomery_tower",
+  "file": "one_montgomery_tower.glb",
+  "bboxM": [
+   59.0,
+   152.0,
+   46.5
+  ],
+  "roofM": 152.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 98
+ },
+ "pacific_gas_and_electric_building": {
+  "id": "pacific_gas_and_electric_building",
+  "file": "pacific_gas_and_electric_building.glb",
+  "bboxM": [
+   68.0,
+   150.0,
+   68.5
+  ],
+  "roofM": 150.0,
+  "originOffsetM": [
+   -0.5,
+   -0.25
+  ],
+  "tris": 34,
+  "kb": 83
+ },
+ "parc_55_san_francisco_a_hilton_hotel": {
+  "id": "parc_55_san_francisco_a_hilton_hotel",
+  "file": "parc_55_san_francisco_a_hilton_hotel.glb",
+  "bboxM": [
+   67.0,
+   125.0,
+   92.0
+  ],
+  "roofM": 125.0,
+  "originOffsetM": [
+   0.0,
+   -0.5
+  ],
+  "tris": 262,
+  "kb": 112
+ },
+ "providian_financial_building": {
+  "id": "providian_financial_building",
+  "file": "providian_financial_building.glb",
+  "bboxM": [
+   107.35,
+   138.0,
+   79.8
+  ],
+  "roofM": 138.0,
+  "originOffsetM": [
+   11.89,
+   2.93
+  ],
+  "tris": 56,
+  "kb": 82
+ },
+ "spera": {
+  "id": "spera",
+  "file": "spera.glb",
+  "bboxM": [
+   72.5,
+   117.0,
+   73.0
+  ],
+  "roofM": 117.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 84
+ }
+}

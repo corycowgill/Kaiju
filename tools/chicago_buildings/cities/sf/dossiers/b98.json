@@ -1,0 +1,103 @@
+{
+ "building": "b98",
+ "name": "Commercial Union Assurance Building",
+ "osmRef": "way/32859357",
+ "layout": {
+  "xz": [
+   26.5,
+   19.3
+  ],
+  "heightM": 101.0,
+  "levels": 30,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -24.5,
+    -16.0
+   ],
+   [
+    -22.0,
+    -0.5
+   ],
+   [
+    1.5,
+    -4.0
+   ],
+   [
+    3.5,
+    6.5
+   ],
+   [
+    -20.5,
+    10.5
+   ],
+   [
+    -18.5,
+    23.0
+   ],
+   [
+    24.5,
+    16.0
+   ],
+   [
+    18.5,
+    -22.5
+   ]
+  ],
+  "areaM2": 1444
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Commercial Union Assurance Building",
+  "addr:housenumber": "315",
+  "addr:street": "Montgomery Street",
+  "building": "yes",
+  "height": "101 m",
+  "building:levels": "16",
+  "wikidata": "Q5152537",
+  "wikipedia": "en:Commercial Union Assurance Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5152537",
+  "label": "Commercial Union Assurance Building",
+  "description": "building in San Francisco",
+  "floors": [
+   16
+  ],
+  "year": "1921",
+  "architect": [
+   "George W. Kelham"
+  ],
+  "style": [
+   "Renaissance Revival architecture"
+  ],
+  "images": [
+   "Commercial Union Assurance Building.jpg"
+  ],
+  "enwiki": "Commercial Union Assurance Building"
+ },
+ "wikipedia": {
+  "title": "Commercial Union Assurance Building",
+  "infoboxImage": "Commercial Union Assurance Building.jpg",
+  "infobox": {
+   "architect": "George W. Kelham",
+   "architectural_style": "Renaissance Revival",
+   "floor_count": "16",
+   "top_floor": "| floor_count = 16",
+   "completion_date": "1921"
+  },
+  "lead": "The Commercial Union Assurance Building is a , 16-story office building located in the Financial District of San Francisco, California. The building was completed in 1921 and is the same height of the San Francisco City Hall. The much taller 555 California Street is to the west of this Renaissance Revival styled building. Floors 9 and 10 are now flexible coworking spaces"
+ },
+ "photos": [
+  {
+   "file": "Commercial Union Assurance Building.jpg",
+   "cache": "photos/b98_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Commercial_Union_Assurance_Building.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 101.0,
+  "osm": 101.0
+ }
+}

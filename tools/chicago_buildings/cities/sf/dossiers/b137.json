@@ -1,0 +1,161 @@
+{
+ "building": "b137",
+ "name": "Hotel Nikko San Francisco",
+ "osmRef": "way/50832129",
+ "layout": {
+  "xz": [
+   -83.1,
+   159.8
+  ],
+  "heightM": 90.0,
+  "levels": 26,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -15.0,
+    44.5
+   ],
+   [
+    8.0,
+    40.5
+   ],
+   [
+    0.5,
+    -3.5
+   ],
+   [
+    18.5,
+    -6.0
+   ],
+   [
+    17.0,
+    -15.5
+   ],
+   [
+    20.0,
+    -16.0
+   ],
+   [
+    15.5,
+    -44.5
+   ],
+   [
+    -29.0,
+    -37.0
+   ]
+  ],
+  "areaM2": 2724
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Nikko San Francisco",
+  "addr:housenumber": "222",
+  "addr:street": "Mason Street",
+  "building": "hotel",
+  "height": "90",
+  "wikidata": "Q24886057",
+  "website": "https://www.hotelnikkosf.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/1259214305",
+   "poly": [
+    [
+     -22.5,
+     0.68
+    ],
+    [
+     -28.77,
+     -36.94
+    ],
+    [
+     15.46,
+     -44.28
+    ],
+    [
+     20.16,
+     -16.16
+    ],
+    [
+     16.86,
+     -15.61
+    ],
+    [
+     18.46,
+     -6.11
+    ],
+    [
+     15.9,
+     -5.69
+    ],
+    [
+     0.74,
+     -3.26
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 1677
+  },
+  {
+   "osm": "way/256039545",
+   "poly": [
+    [
+     8.14,
+     40.45
+    ],
+    [
+     -15.22,
+     44.41
+    ],
+    [
+     -22.5,
+     0.68
+    ],
+    [
+     0.74,
+     -3.26
+    ],
+    [
+     6.3,
+     28.99
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 1050
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 90.0,
+ "wikidata": {
+  "id": "Q24886057",
+  "label": "Hotel Nikko San Francisco",
+  "description": "4 star hotel near union square, San Francisco",
+  "floors": [
+   28
+  ],
+  "year": "1987",
+  "images": [
+   "Hotel Nikko Exterior.jpg"
+  ],
+  "commonsCategory": "Hotel Nikko San Francisco",
+  "enwiki": "Hotel Nikko San Francisco"
+ },
+ "wikipedia": {
+  "title": "Hotel Nikko San Francisco",
+  "infoboxImage": "Hotel Nikko Exterior.jpg",
+  "infobox": {
+   "architect": "AMTAD, Inc.Whisler-Patri Architects",
+   "floor_count": "28"
+  },
+  "lead": "Hotel Nikko San Francisco is a high-rise hotel at 222 Mason Street near Union Square, San Francisco, California. The 28-story hotel has 532 hotel rooms, and is owned by DATAM, LLC. and operated by Nikko Hotels. The hotel is one block away from Union Square, San Francisco and five blocks from the Moscone Center. The hotel opened in October 1987."
+ },
+ "photos": [],
+ "heights": {
+  "layout": 90.0,
+  "osm": 90.0,
+  "parts": 90.0
+ }
+}

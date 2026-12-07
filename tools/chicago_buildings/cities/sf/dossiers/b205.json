@@ -1,0 +1,48 @@
+{
+ "building": "b205",
+ "name": "the Gateway East Tower",
+ "osmRef": "way/32947577",
+ "layout": {
+  "xz": [
+   120.1,
+   -82.8
+  ],
+  "heightM": 67.0,
+  "levels": 20,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -43.0,
+    -5.0
+   ],
+   [
+    -39.5,
+    18.5
+   ],
+   [
+    43.0,
+    5.5
+   ],
+   [
+    39.5,
+    -18.0
+   ]
+  ],
+  "areaM2": 1984
+ },
+ "podiums": [],
+ "osm": {
+  "name": "the Gateway East Tower",
+  "addr:housenumber": "440",
+  "addr:street": "Davis Court",
+  "building": "apartments",
+  "height": "67",
+  "building:levels": "20"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 67.0,
+  "osm": 67.0
+ }
+}

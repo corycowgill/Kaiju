@@ -1,0 +1,185 @@
+{
+ "building": "b2375",
+ "name": "Metreon",
+ "osmRef": "way/24307421",
+ "layout": {
+  "xz": [
+   25.0,
+   195.1
+  ],
+  "heightM": 50.0,
+  "levels": 15,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    10.0,
+    63.5
+   ],
+   [
+    24.5,
+    50.5
+   ],
+   [
+    42.0,
+    68.5
+   ],
+   [
+    45.0,
+    65.5
+   ],
+   [
+    46.5,
+    67.0
+   ],
+   [
+    65.5,
+    49.0
+   ],
+   [
+    66.5,
+    50.0
+   ],
+   [
+    73.0,
+    43.5
+   ],
+   [
+    43.0,
+    10.0
+   ],
+   [
+    29.0,
+    -4.0
+   ],
+   [
+    26.5,
+    -1.5
+   ],
+   [
+    -6.5,
+    -34.5
+   ],
+   [
+    -16.0,
+    -51.5
+   ],
+   [
+    -17.5,
+    -63.5
+   ],
+   [
+    -16.5,
+    -70.0
+   ],
+   [
+    -31.5,
+    -85.5
+   ],
+   [
+    -81.5,
+    -36.0
+   ],
+   [
+    -81.5,
+    -28.0
+   ]
+  ],
+  "areaM2": 9636
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Metreon",
+  "addr:housenumber": "135",
+  "addr:street": "4th Street",
+  "building": "retail",
+  "height": "50 m",
+  "wikidata": "Q8014471",
+  "wikipedia": "en:Metreon"
+ },
+ "parts": [
+  {
+   "osm": "way/1326136228",
+   "poly": [
+    [
+     31.12,
+     -7.39
+    ],
+    [
+     28.44,
+     -10.22
+    ],
+    [
+     28.18,
+     -9.94
+    ],
+    [
+     27.24,
+     -8.99
+    ],
+    [
+     27.65,
+     -8.61
+    ],
+    [
+     27.01,
+     -7.69
+    ],
+    [
+     22.53,
+     -10.59
+    ],
+    [
+     14.45,
+     -15.83
+    ],
+    [
+     8.03,
+     -19.98
+    ],
+    [
+     24.79,
+     -2.98
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 74
+  }
+ ],
+ "partsCoverage": 0.01,
+ "partsTopM": null,
+ "wikidata": {
+  "id": "Q8014471",
+  "label": "Metreon",
+  "description": "shopping mall in California, United States",
+  "images": [
+   "Metreon.JPG"
+  ],
+  "commonsCategory": "Metreon",
+  "enwiki": "Metreon"
+ },
+ "wikipedia": {
+  "title": "Metreon",
+  "infoboxImage": "Metreon Front Photo.jpg",
+  "infobox": {
+   "architect": "Handel Architects"
+  },
+  "lead": "The Metreon is a shopping center located in downtown San Francisco, California, United States at the corner of 4th&nbsp;Street and Mission Street. It is a four-story building built over the corner of the underground Moscone Center convention center. Metreon opened on June 16, 1999, as the first of a proposed chain of Sony \"urban entertainment centers\", aggregating dining, games, music, exhibitions, shopping, and movies. Sony intended the ambitious (equivalent to $ in ) project to be a theme park and gallery for Sony products, and to reinforce a sophisticated image for the Sony brand.\n\nIn 2006, Metreon was sold to Westfield Group, an Australian-based mall developer, and it was refashioned as a food-oriented mall. In 2011, most remaining businesses in the mall were closed. Westfield began a major renovation with an emphasis on dining, including Target, creating a large downtown department store that now takes up the second floor. In April 2012, Westfield sold the Metreon to Starwood Capital Group. Westfield (and its successor, Unibail-Rodamco-Westfield) continues to be responsible for management."
+ },
+ "photos": [
+  {
+   "file": "Metreon Front Photo.jpg",
+   "cache": "photos/b2375_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Metreon_Front_Photo.jpg"
+  },
+  {
+   "file": "Metreon.JPG",
+   "cache": "photos/b2375_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Metreon.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 50.0,
+  "osm": 50.0
+ }
+}

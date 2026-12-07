@@ -1,0 +1,86 @@
+{
+ "id": "pacific_gas_and_electric_building",
+ "building": "b25",
+ "name": "Pacific Gas & Electric Building",
+ "address": "77 Beale Street",
+ "replaces": [
+  "b25"
+ ],
+ "heightM": 150.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#d8d6cf",
+  "glass": "#4a5560",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     34.0
+    ],
+    [
+     -3.5,
+     30.0
+    ],
+    [
+     -1.5,
+     32.0
+    ],
+    [
+     31.5,
+     -1.5
+    ],
+    [
+     29.5,
+     -3.5
+    ],
+    [
+     33.5,
+     -7.5
+    ],
+    [
+     6.5,
+     -34.5
+    ],
+    [
+     2.5,
+     -30.5
+    ],
+    [
+     1.5,
+     -31.5
+    ],
+    [
+     -32.0,
+     2.0
+    ],
+    [
+     -31.0,
+     3.0
+    ],
+    [
+     -34.5,
+     7.0
+    ]
+   ],
+   "min": 0,
+   "top": 150.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260291405",
+  "Wikidata Q3486922",
+  "Wikipedia: Pacific Gas & Electric Building",
+  "Photo: https://commons.wikimedia.org/wiki/File:Pacific_Gas_%26_Electric_Building_02.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:77_Beale_Street%2C_San_Francisco.jpg"
+ ],
+ "review": "Photo: white concrete piers, dark glass."
+}

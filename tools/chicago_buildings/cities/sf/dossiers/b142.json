@@ -1,0 +1,51 @@
+{
+ "building": "b142",
+ "name": "1188 Mission at Trinity Place",
+ "osmRef": "way/225384420",
+ "layout": {
+  "xz": [
+   -146.8,
+   325.7
+  ],
+  "heightM": 87.0,
+  "levels": 26,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    31.0,
+    18.0
+   ],
+   [
+    -17.5,
+    -31.0
+   ],
+   [
+    -31.0,
+    -18.0
+   ],
+   [
+    17.5,
+    31.0
+   ]
+  ],
+  "areaM2": 1292
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1188 Mission at Trinity Place",
+  "alt_name": "Trinity Place Phase 1",
+  "addr:housenumber": "1188",
+  "addr:street": "Mission Street",
+  "building": "apartments",
+  "height": "87 m",
+  "building:levels": "24",
+  "architect": "Arquitectonica",
+  "website": "https://1188missionapts.com/"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 87.0,
+  "osm": 87.0
+ }
+}

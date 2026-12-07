@@ -1,0 +1,74 @@
+{
+ "building": "b99",
+ "name": "Holiday Inn San Francisco Golden Gateway",
+ "osmRef": "way/436473931",
+ "layout": {
+  "xz": [
+   -304.1,
+   70.8
+  ],
+  "heightM": 101.0,
+  "levels": 30,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    4.5,
+    -28.5
+   ],
+   [
+    -13.5,
+    -25.5
+   ],
+   [
+    -5.0,
+    28.0
+   ],
+   [
+    13.0,
+    25.5
+   ]
+  ],
+  "areaM2": 991
+ },
+ "podiums": [
+  "b1873"
+ ],
+ "osm": {
+  "height": "101",
+  "building:levels": "26"
+ },
+ "parts": [
+  {
+   "osm": "way/436473931",
+   "poly": [
+    [
+     -13.53,
+     -25.52
+    ],
+    [
+     4.51,
+     -28.4
+    ],
+    [
+     13.2,
+     25.25
+    ],
+    [
+     -4.94,
+     28.21
+    ]
+   ],
+   "top": 101.0,
+   "min": 0.0,
+   "areaM2": 996
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 101.0,
+ "photos": [],
+ "heights": {
+  "layout": 101.0,
+  "osm": 101.0,
+  "parts": 101.0
+ }
+}

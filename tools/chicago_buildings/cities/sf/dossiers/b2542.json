@@ -1,0 +1,60 @@
+{
+ "building": "b2542",
+ "name": "Arthur A Dugoni School of Dentistry",
+ "osmRef": "way/25759123",
+ "layout": {
+  "xz": [
+   -13.0,
+   235.6
+  ],
+  "heightM": 46.0,
+  "levels": 14,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -49.0,
+    2.5
+   ],
+   [
+    -8.0,
+    44.0
+   ],
+   [
+    2.0,
+    43.0
+   ],
+   [
+    44.0,
+    2.5
+   ],
+   [
+    45.5,
+    -6.5
+   ],
+   [
+    7.5,
+    -43.5
+   ],
+   [
+    -2.5,
+    -43.5
+   ]
+  ],
+  "areaM2": 4679
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Arthur A Dugoni School of Dentistry",
+  "addr:housenumber": "155",
+  "addr:street": "5th Street",
+  "building": "yes",
+  "height": "46 m",
+  "amenity": "university"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 46.0,
+  "osm": 46.0
+ }
+}

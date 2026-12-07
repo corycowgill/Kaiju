@@ -1,0 +1,49 @@
+{
+ "building": "b206",
+ "name": "the Gateway vistaWest",
+ "osmRef": "way/32859152",
+ "layout": {
+  "xz": [
+   75.5,
+   -75.4
+  ],
+  "heightM": 67.0,
+  "levels": 20,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -5.0,
+    43.0
+   ],
+   [
+    18.5,
+    39.0
+   ],
+   [
+    5.5,
+    -43.0
+   ],
+   [
+    -18.5,
+    -39.5
+   ]
+  ],
+  "areaM2": 2003
+ },
+ "podiums": [],
+ "osm": {
+  "name": "the Gateway vistaWest",
+  "addr:housenumber": "550",
+  "addr:street": "Battery Street",
+  "building": "apartments",
+  "height": "67",
+  "building:levels": "21",
+  "website": "https://www.thegateway.com"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 67.0,
+  "osm": 67.0
+ }
+}

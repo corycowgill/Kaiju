@@ -1,0 +1,56 @@
+{
+ "building": "b2449",
+ "name": "5th and Mission Garage",
+ "osmRef": "way/156123224",
+ "layout": {
+  "xz": [
+   -10.3,
+   213.6
+  ],
+  "heightM": 36.0,
+  "levels": 11,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -104.0,
+    70.5
+   ],
+   [
+    -71.0,
+    103.5
+   ],
+   [
+    103.5,
+    -70.0
+   ],
+   [
+    73.0,
+    -100.5
+   ],
+   [
+    71.0,
+    -101.5
+   ],
+   [
+    67.5,
+    -100.5
+   ]
+  ],
+  "areaM2": 11522
+ },
+ "podiums": [],
+ "osm": {
+  "name": "5th and Mission Garage",
+  "addr:housenumber": "833",
+  "addr:street": "Mission Street",
+  "building": "parking",
+  "height": "36 m",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 36.0,
+  "osm": 36.0
+ }
+}

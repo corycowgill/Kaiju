@@ -1,0 +1,54 @@
+{
+ "building": "b128",
+ "name": "One Hawthorne Street",
+ "osmRef": "way/260318176",
+ "layout": {
+  "xz": [
+   98.6,
+   159.7
+  ],
+  "heightM": 93.0,
+  "levels": 27,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -28.5,
+    -7.0
+   ],
+   [
+    7.0,
+    28.5
+   ],
+   [
+    28.5,
+    7.0
+   ],
+   [
+    19.0,
+    -2.5
+   ],
+   [
+    12.5,
+    4.0
+   ],
+   [
+    -13.0,
+    -22.0
+   ]
+  ],
+  "areaM2": 1191
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One Hawthorne Street",
+  "building": "yes",
+  "height": "93 m",
+  "building:levels": "23"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 93.0,
+  "osm": 93.0
+ }
+}

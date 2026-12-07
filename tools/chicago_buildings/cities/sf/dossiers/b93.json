@@ -1,0 +1,47 @@
+{
+ "building": "b93",
+ "name": "",
+ "osmRef": "way/256072715",
+ "layout": {
+  "xz": [
+   15.6,
+   -49.6
+  ],
+  "heightM": 103.0,
+  "levels": 30,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -16.5,
+    21.0
+   ],
+   [
+    22.0,
+    15.0
+   ],
+   [
+    16.5,
+    -21.0
+   ],
+   [
+    -22.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 1419
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "655",
+  "addr:street": "Montgomery Street",
+  "building": "office",
+  "height": "103",
+  "building:levels": "22"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 103.0,
+  "osm": 103.0
+ }
+}

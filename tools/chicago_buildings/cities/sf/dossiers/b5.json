@@ -1,0 +1,182 @@
+{
+ "building": "b5",
+ "name": "The Harrison",
+ "osmRef": "way/944990391",
+ "layout": {
+  "xz": [
+   219.5,
+   145.9
+  ],
+  "heightM": 195.0,
+  "levels": 57,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -18.5,
+    -4.5
+   ],
+   [
+    -12.5,
+    4.5
+   ],
+   [
+    -5.0,
+    11.5
+   ],
+   [
+    2.0,
+    14.0
+   ],
+   [
+    6.5,
+    14.0
+   ],
+   [
+    9.5,
+    13.0
+   ],
+   [
+    11.5,
+    10.0
+   ],
+   [
+    12.5,
+    7.5
+   ],
+   [
+    11.5,
+    0.0
+   ],
+   [
+    14.0,
+    -3.0
+   ],
+   [
+    7.5,
+    -9.0
+   ],
+   [
+    -6.5,
+    -16.5
+   ]
+  ],
+  "areaM2": 620
+ },
+ "podiums": [
+  "b2238"
+ ],
+ "osm": {
+  "name": "The Harrison",
+  "alt_name": "One Rincon Hill North Tower",
+  "height": "165",
+  "building:levels": "50",
+  "wikidata": "Q138639848",
+  "website": "http://onerinconhill.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/944990391",
+   "poly": [
+    [
+     -6.32,
+     -16.38
+    ],
+    [
+     -18.32,
+     -4.42
+    ],
+    [
+     -15.81,
+     0.15
+    ],
+    [
+     -12.55,
+     4.58
+    ],
+    [
+     -9.88,
+     7.39
+    ],
+    [
+     -4.99,
+     11.67
+    ],
+    [
+     -1.13,
+     13.15
+    ],
+    [
+     1.98,
+     14.04
+    ],
+    [
+     6.58,
+     14.04
+    ],
+    [
+     9.69,
+     12.85
+    ],
+    [
+     11.62,
+     10.04
+    ],
+    [
+     12.36,
+     7.39
+    ],
+    [
+     11.76,
+     2.22
+    ],
+    [
+     11.62,
+     0.15
+    ],
+    [
+     13.97,
+     -2.78
+    ],
+    [
+     11.5,
+     -5.2
+    ],
+    [
+     7.61,
+     -9.0
+    ],
+    [
+     -1.53,
+     -13.84
+    ]
+   ],
+   "top": 165.0,
+   "min": 0.0,
+   "areaM2": 623,
+   "name": "The Harrison"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 165.0,
+ "wikidata": {
+  "id": "Q138639848",
+  "label": "The Harrison",
+  "description": "skyscraper in San Francisco",
+  "images": [
+   "One Rincon Hill North Tower, San Francisco, East View, 2015.jpg"
+  ],
+  "commonsCategory": "The Harrison"
+ },
+ "photos": [
+  {
+   "file": "One Rincon Hill North Tower, San Francisco, East View, 2015.jpg",
+   "cache": "photos/b5_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:One_Rincon_Hill_North_Tower%2C_San_Francisco%2C_East_View%2C_2015.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 195.0,
+  "osm": 165.0,
+  "parts": 165.0
+ }
+}

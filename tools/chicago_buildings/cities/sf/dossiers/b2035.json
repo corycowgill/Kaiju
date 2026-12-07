@@ -1,0 +1,48 @@
+{
+ "building": "b2035",
+ "name": "The Bay Area Metro Center",
+ "osmRef": "way/192328858",
+ "layout": {
+  "xz": [
+   235.1,
+   108.4
+  ],
+  "heightM": 43.0,
+  "levels": 13,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    4.5,
+    -54.5
+   ],
+   [
+    -55.0,
+    4.5
+   ],
+   [
+    -4.5,
+    54.5
+   ],
+   [
+    55.0,
+    -4.0
+   ]
+  ],
+  "areaM2": 5957
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Bay Area Metro Center",
+  "addr:housenumber": "375",
+  "addr:street": "Beale Street",
+  "building": "yes",
+  "height": "43 m",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 43.0,
+  "osm": 43.0
+ }
+}

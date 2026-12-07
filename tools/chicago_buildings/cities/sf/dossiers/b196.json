@@ -1,0 +1,63 @@
+{
+ "building": "b196",
+ "name": "",
+ "osmRef": "way/80296718",
+ "layout": {
+  "xz": [
+   104.6,
+   186.4
+  ],
+  "heightM": 70.0,
+  "levels": 21,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    41.0,
+    -13.5
+   ],
+   [
+    13.5,
+    -41.0
+   ],
+   [
+    -40.0,
+    12.5
+   ],
+   [
+    -23.0,
+    29.5
+   ],
+   [
+    -24.5,
+    30.5
+   ],
+   [
+    -16.5,
+    38.0
+   ],
+   [
+    -15.5,
+    37.0
+   ],
+   [
+    -13.0,
+    40.0
+   ]
+  ],
+  "areaM2": 2947
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "680",
+  "addr:street": "Folsom Street",
+  "building": "office",
+  "height": "70",
+  "building:levels": "15"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 70.0,
+  "osm": 70.0
+ }
+}

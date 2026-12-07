@@ -1,0 +1,51 @@
+{
+ "id": "spera",
+ "building": "b70",
+ "name": "Spera",
+ "address": "33;39;41 Tehama Street",
+ "replaces": [
+  "b70"
+ ],
+ "heightM": 117.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f6a78",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -36.0,
+     19.0
+    ],
+    [
+     -18.5,
+     36.5
+    ],
+    [
+     36.5,
+     -19.0
+    ],
+    [
+     19.0,
+     -36.5
+    ]
+   ],
+   "min": 0,
+   "top": 117.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/441638842",
+  "Wikidata Q28222856",
+  "Wikipedia: Spera SF",
+  "Photo: https://commons.wikimedia.org/wiki/File:Spera_SF_from_Salesforce_Tower.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:33_Tehama_Construction_Incident.jpg"
+ ],
+ "review": "Photo: blue-green glass residential tower."
+}

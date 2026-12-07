@@ -1,0 +1,180 @@
+{
+ "building": "b41",
+ "name": "",
+ "osmRef": "way/260925344",
+ "layout": {
+  "xz": [
+   20.1,
+   -21.6
+  ],
+  "heightM": 134.0,
+  "levels": 39,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -16.5,
+    21.0
+   ],
+   [
+    22.0,
+    15.0
+   ],
+   [
+    16.5,
+    -21.0
+   ],
+   [
+    -22.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 1419
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "505",
+  "addr:street": "Montgomery Street",
+  "building": "yes",
+  "height": "134 m",
+  "building:levels": "24",
+  "wikipedia": "en:505 Montgomery Street"
+ },
+ "parts": [
+  {
+   "osm": "way/1279459283",
+   "poly": [
+    [
+     -0.94,
+     -1.03
+    ],
+    [
+     -1.08,
+     -0.68
+    ],
+    [
+     -1.09,
+     -0.32
+    ],
+    [
+     -1.0,
+     0.04
+    ],
+    [
+     -0.79,
+     0.35
+    ],
+    [
+     -0.5,
+     0.58
+    ],
+    [
+     -0.13,
+     0.73
+    ],
+    [
+     0.28,
+     0.73
+    ],
+    [
+     0.66,
+     0.59
+    ],
+    [
+     0.98,
+     0.34
+    ],
+    [
+     1.19,
+     -0.01
+    ],
+    [
+     1.27,
+     -0.4
+    ],
+    [
+     1.21,
+     -0.79
+    ],
+    [
+     1.03,
+     -1.15
+    ],
+    [
+     0.74,
+     -1.43
+    ],
+    [
+     0.37,
+     -1.58
+    ],
+    [
+     -0.04,
+     -1.62
+    ],
+    [
+     -0.4,
+     -1.52
+    ],
+    [
+     -0.71,
+     -1.32
+    ]
+   ],
+   "top": 134.0,
+   "min": 0.0,
+   "areaM2": 4
+  },
+  {
+   "osm": "way/1279459284",
+   "poly": [
+    [
+     16.35,
+     -21.23
+    ],
+    [
+     -22.23,
+     -15.1
+    ],
+    [
+     -16.46,
+     20.95
+    ],
+    [
+     22.11,
+     14.83
+    ]
+   ],
+   "top": 100.0,
+   "min": 0.0,
+   "areaM2": 1426
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 134.0,
+ "wikipedia": {
+  "title": "505 Montgomery Street",
+  "infoboxImage": "505 Montgomery Street.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "24",
+   "antenna_spire": "| roof =",
+   "completion_date": "1988"
+  },
+  "lead": "505 Montgomery Street is a 24-story, class-A office building in the Financial District of San Francisco, California. The spire perched atop the building is thought to be a replica of the Empire State Building, but that association is mainly due to the publicity stunt during the opening of the building, which involved an inflatable gorilla perched on the spire.",
+  "sections": {
+   "Design": "505 Montgomery was designed by Skidmore, Owings & Merrill in homage to the Art Deco skyscrapers of the 1930s. It features a stepped-back trapezoidal (mansard) roof and the exterior is clad in polished Barre Gray granite."
+  }
+ },
+ "photos": [
+  {
+   "file": "505 Montgomery Street.jpg",
+   "cache": "photos/b41_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:505_Montgomery_Street.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 134.0,
+  "osm": 134.0,
+  "parts": 134.0
+ }
+}

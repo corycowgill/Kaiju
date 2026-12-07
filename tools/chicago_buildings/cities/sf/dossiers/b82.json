@@ -1,0 +1,87 @@
+{
+ "building": "b82",
+ "name": "100 Montgomery",
+ "osmRef": "way/132125166",
+ "layout": {
+  "xz": [
+   46.3,
+   59.0
+  ],
+  "heightM": 108.0,
+  "levels": 32,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -28.0,
+    -13.0
+   ],
+   [
+    -23.0,
+    20.5
+   ],
+   [
+    28.5,
+    13.0
+   ],
+   [
+    23.5,
+    -20.5
+   ]
+  ],
+  "areaM2": 1763
+ },
+ "podiums": [],
+ "osm": {
+  "name": "100 Montgomery",
+  "building": "yes",
+  "height": "108",
+  "building:levels": "25",
+  "wikidata": "Q16149279"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q16149279",
+  "label": "100 Montgomery Street",
+  "description": "Office tower in San Francisco, California",
+  "floors": [
+   25
+  ],
+  "year": "1955",
+  "architect": [
+   "Robert A.M. Stern Architects"
+  ],
+  "images": [
+   "100 Montgomery St, San Francisco (entrance).jpg"
+  ],
+  "commonsCategory": "100 Montgomery Street",
+  "enwiki": "100 Montgomery Street"
+ },
+ "wikipedia": {
+  "title": "100 Montgomery Street",
+  "infoboxImage": "100 Montgomery Street.jpg",
+  "infobox": {
+   "architect": "Irwin ClavanWilliam PeughRobert A.M. Stern Architects",
+   "floor_count": "25",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 25",
+   "completion_date": "1955"
+  },
+  "lead": "100 Montgomery Street, also known as the Equitable Life Building, is an office tower located in the financial district of San Francisco, California. The , 25-floor tower was completed in 1955 and served as headquarters to the Equitable Life Insurance Company.\n\nDesigned by William Peugh, 100 Montgomery Street is one of the first post-World War II office buildings in San Francisco, distinguished by classical white marble facade against aluminum art-deco window framing. It was purchased by developer Hines and its partner Sterling American Property in January 2006 for from EQ Office. Hines and Sterling sold the building to EQ Office, an affiliate of The Blackstone Group LP, for US$165 million in October 2012, who in turn sold it for a reported $285 million to the Vanbarton Group and a pension fund partner in 2016."
+ },
+ "photos": [
+  {
+   "file": "100 Montgomery Street.jpg",
+   "cache": "photos/b82_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:100_Montgomery_Street.jpg"
+  },
+  {
+   "file": "100 Montgomery St, San Francisco (entrance).jpg",
+   "cache": "photos/b82_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:100_Montgomery_St%2C_San_Francisco_%28entrance%29.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 108.0,
+  "osm": 108.0
+ }
+}

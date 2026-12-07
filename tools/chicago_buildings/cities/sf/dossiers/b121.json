@@ -1,0 +1,126 @@
+{
+ "building": "b121",
+ "name": "Hunter-Dulin Building",
+ "osmRef": "way/942664247",
+ "layout": {
+  "xz": [
+   34.4,
+   72.7
+  ],
+  "heightM": 94.0,
+  "levels": 28,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    27.0,
+    12.5
+   ],
+   [
+    21.5,
+    -20.5
+   ],
+   [
+    -27.5,
+    -12.5
+   ],
+   [
+    -22.0,
+    20.5
+   ]
+  ],
+  "areaM2": 1661
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hunter-Dulin Building",
+  "building": "yes",
+  "height": "94",
+  "wikidata": "Q5944176"
+ },
+ "parts": [
+  {
+   "osm": "way/132125165",
+   "poly": [
+    [
+     -27.37,
+     -12.61
+    ],
+    [
+     21.61,
+     -20.47
+    ],
+    [
+     26.93,
+     12.43
+    ],
+    [
+     13.83,
+     14.54
+    ],
+    [
+     11.49,
+     0.21
+    ],
+    [
+     -5.11,
+     2.91
+    ],
+    [
+     -2.77,
+     17.19
+    ],
+    [
+     -22.05,
+     20.29
+    ]
+   ],
+   "top": 94.0,
+   "min": 0.0,
+   "areaM2": 1410
+  }
+ ],
+ "partsCoverage": 0.85,
+ "partsTopM": 94.0,
+ "wikidata": {
+  "id": "Q5944176",
+  "label": "Hunter-Dulin Building",
+  "description": "office building in San Francisco",
+  "floors": [
+   22
+  ],
+  "year": "1927",
+  "architect": [
+   "Schultze & Weaver"
+  ],
+  "images": [
+   "Hunter-Dulin Building.jpg"
+  ],
+  "commonsCategory": "Hunter-Dulin Building",
+  "enwiki": "Hunter–Dulin Building"
+ },
+ "wikipedia": {
+  "title": "Hunter–Dulin Building",
+  "infoboxImage": "Hunter-Dulin Building.jpg",
+  "infobox": {
+   "architect": "Schultze & WeaverGarcia/Wagner & Associates",
+   "floor_count": "22",
+   "completion_date": "1927"
+  },
+  "lead": "The Hunter–Dulin Building (also known as the California Commercial Wool Building or 111 Sutter Street) is a class A office building located at 111 Sutter Street in Downtown San Francisco, California.",
+  "sections": {
+   "Description and history": "The 25-story, tall building was completed in 1927. It was listed on the National Register of Historic Places on April 17, 1997. The building was totally restored and renovated between 1999 and 2001.\nThe building served as the West Coast headquarters for the National Broadcasting Company from 1927 to 1942; the executive offices were located on the 21st floor and the studio offices were located on the 22nd. The 22nd floor was later occupied by peer-to-peer lending firm Prosper Marketplace. \n111 Sutter Street was the fictional location of the \"Spade & Archer\" detective agency in Dashiell Hammett's 1930 book, \"The Maltese Falcon\". According to Hammett, Sam Spade's office was located on the 5th floor.\nAs of May 2023, during what the San Francisco Chronicle described as the neighborhood's \"worst office vacancy crisis on record\", 111 Sutter Street had a vacancy rate of 43.9%."
+  }
+ },
+ "photos": [
+  {
+   "file": "Hunter-Dulin Building.jpg",
+   "cache": "photos/b121_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hunter-Dulin_Building.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 94.0,
+  "osm": 94.0,
+  "parts": 94.0
+ }
+}

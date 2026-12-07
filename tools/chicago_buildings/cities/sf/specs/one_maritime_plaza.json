@@ -1,0 +1,52 @@
+{
+ "id": "one_maritime_plaza",
+ "building": "b64",
+ "name": "One Maritime Plaza",
+ "address": "300 Clay Street",
+ "replaces": [
+  "b64"
+ ],
+ "heightM": 121.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#3a332c",
+  "glass": "#8a7a5a",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.0,
+     -29.0
+    ],
+    [
+     -11.5,
+     34.5
+    ],
+    [
+     21.5,
+     29.0
+    ],
+    [
+     11.0,
+     -34.5
+    ]
+   ],
+   "min": 0,
+   "top": 121.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/28240176",
+  "Wikidata Q7092888",
+  "Wikipedia: One Maritime Plaza",
+  "Photo: https://commons.wikimedia.org/wiki/File:2025-11-09_-_One_Maritime_Plaza_%28FKA_Alcoa_Building%29_in_San_Francisco_US.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:One_Maritime_Plaza%2C_San_Francisco.jpg"
+ ],
+ "review": "Photo: dark bronze frame with gold glass; the diagonal bracing is not modelled."
+}

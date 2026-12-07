@@ -1,0 +1,140 @@
+{
+ "building": "b2832",
+ "name": "1177 Market at Trinity Place",
+ "osmRef": "way/208345686",
+ "layout": {
+  "xz": [
+   -166.4,
+   314.3
+  ],
+  "heightM": 59.5,
+  "levels": 17,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    51.5,
+    -16.5
+   ],
+   [
+    17.0,
+    -51.0
+   ],
+   [
+    -51.5,
+    16.5
+   ],
+   [
+    -16.5,
+    51.5
+   ],
+   [
+    0.0,
+    35.0
+   ],
+   [
+    -19.5,
+    15.5
+   ],
+   [
+    6.0,
+    -9.5
+   ],
+   [
+    25.0,
+    9.5
+   ]
+  ],
+  "areaM2": 3741
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1177 Market at Trinity Place",
+  "alt_name": "Trinity Place Phase 4",
+  "addr:housenumber": "1177",
+  "addr:street": "Market Street",
+  "building": "apartments",
+  "building:levels": "17",
+  "architect": "Arquitectonica",
+  "website": "https://1177marketapts.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/1186088495",
+   "poly": [
+    [
+     -19.54,
+     -14.8
+    ],
+    [
+     -17.66,
+     -12.84
+    ],
+    [
+     -14.65,
+     -9.72
+    ],
+    [
+     -29.52,
+     4.49
+    ],
+    [
+     -34.19,
+     -0.36
+    ],
+    [
+     -29.43,
+     -5.05
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 142
+  },
+  {
+   "osm": "way/1565333585",
+   "poly": [
+    [
+     -34.19,
+     -0.36
+    ],
+    [
+     -29.52,
+     4.49
+    ],
+    [
+     -22.36,
+     12.56
+    ],
+    [
+     -19.45,
+     15.37
+    ],
+    [
+     0.03,
+     34.97
+    ],
+    [
+     -16.73,
+     51.49
+    ],
+    [
+     -25.16,
+     43.0
+    ],
+    [
+     -51.39,
+     16.58
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 1163
+  }
+ ],
+ "partsCoverage": 0.35,
+ "partsTopM": null,
+ "photos": [],
+ "heights": {
+  "layout": 59.5
+ }
+}

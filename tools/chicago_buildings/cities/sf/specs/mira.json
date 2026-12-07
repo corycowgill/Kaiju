@@ -1,0 +1,49 @@
+{
+ "id": "mira",
+ "building": "b52",
+ "name": "MIRA",
+ "address": "120 Folsom Street",
+ "replaces": [
+  "b52",
+  "b51"
+ ],
+ "heightM": 129.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#eeeeec",
+  "glass": "#4a6a88",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     31.25,
+     2.51
+    ],
+    [
+     2.65,
+     31.09
+    ],
+    [
+     -29.79,
+     -3.98
+    ],
+    [
+     -2.65,
+     -31.12
+    ]
+   ],
+   "min": 0.0,
+   "top": 129.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/693630796"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

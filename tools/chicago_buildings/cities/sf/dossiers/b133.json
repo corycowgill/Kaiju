@@ -1,0 +1,82 @@
+{
+ "building": "b133",
+ "name": "Solaire",
+ "osmRef": "way/437695648",
+ "layout": {
+  "xz": [
+   190.6,
+   102.3
+  ],
+  "heightM": 91.0,
+  "levels": 27,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -3.0,
+    -22.5
+   ],
+   [
+    -23.0,
+    -3.0
+   ],
+   [
+    3.5,
+    23.0
+   ],
+   [
+    23.0,
+    3.0
+   ]
+  ],
+  "areaM2": 1027
+ },
+ "podiums": [
+  "b2002"
+ ],
+ "osm": {
+  "height": "91",
+  "building:levels": "32"
+ },
+ "parts": [
+  {
+   "osm": "way/437695648",
+   "poly": [
+    [
+     6.85,
+     -12.78
+    ],
+    [
+     -3.12,
+     -22.52
+    ],
+    [
+     -21.21,
+     -4.56
+    ],
+    [
+     -22.87,
+     -2.75
+    ],
+    [
+     3.36,
+     22.88
+    ],
+    [
+     22.97,
+     2.99
+    ]
+   ],
+   "top": 91.0,
+   "min": 0.0,
+   "areaM2": 1024
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 91.0,
+ "photos": [],
+ "heights": {
+  "layout": 91.0,
+  "osm": 91.0,
+  "parts": 91.0
+ }
+}

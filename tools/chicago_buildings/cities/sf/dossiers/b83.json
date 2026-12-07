@@ -1,0 +1,61 @@
+{
+ "building": "b83",
+ "name": "",
+ "osmRef": "way/80296740",
+ "layout": {
+  "xz": [
+   95.9,
+   107.9
+  ],
+  "heightM": 108.0,
+  "levels": 32,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -22.5,
+    -10.5
+   ],
+   [
+    -10.0,
+    4.5
+   ],
+   [
+    -1.0,
+    13.0
+   ],
+   [
+    11.0,
+    22.5
+   ],
+   [
+    21.5,
+    12.5
+   ],
+   [
+    13.0,
+    -2.0
+   ],
+   [
+    2.0,
+    -13.0
+   ],
+   [
+    -12.0,
+    -21.5
+   ]
+  ],
+  "areaM2": 885
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "108",
+  "building:levels": "26"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 108.0,
+  "osm": 108.0
+ }
+}

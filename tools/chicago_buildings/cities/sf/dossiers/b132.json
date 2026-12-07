@@ -1,0 +1,47 @@
+{
+ "building": "b132",
+ "name": "",
+ "osmRef": "way/32946353",
+ "layout": {
+  "xz": [
+   17.0,
+   -40.9
+  ],
+  "heightM": 91.0,
+  "levels": 27,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -17.0,
+    19.0
+   ],
+   [
+    22.0,
+    12.5
+   ],
+   [
+    17.0,
+    -19.0
+   ],
+   [
+    -22.0,
+    -13.0
+   ]
+  ],
+  "areaM2": 1270
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "601",
+  "addr:street": "Montgomery Street",
+  "building": "office",
+  "height": "91 m",
+  "building:levels": "20"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 91.0,
+  "osm": 91.0
+ }
+}

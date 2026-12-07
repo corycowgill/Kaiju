@@ -1,0 +1,51 @@
+{
+ "id": "45_fremont_center",
+ "building": "b32",
+ "name": "45 Fremont Center",
+ "address": "45 Fremont Street",
+ "replaces": [
+  "b32"
+ ],
+ "heightM": 149.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#e6ddc8",
+  "glass": "#3a3a3c",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.5,
+     29.5
+    ],
+    [
+     30.0,
+     3.0
+    ],
+    [
+     -3.5,
+     -30.0
+    ],
+    [
+     -30.0,
+     -3.0
+    ]
+   ],
+   "min": 0,
+   "top": 149.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32946535",
+  "Wikidata Q4638186",
+  "Wikipedia: 45 Fremont Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:45_Fremont_Center%2C_San_Francisco.jpg"
+ ],
+ "review": "Photo: cream bands and dark ribbon windows."
+}

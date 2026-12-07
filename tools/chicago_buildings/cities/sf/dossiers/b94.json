@@ -1,0 +1,95 @@
+{
+ "building": "b94",
+ "name": "Stevenson Place",
+ "osmRef": "way/149840694",
+ "layout": {
+  "xz": [
+   83.9,
+   81.6
+  ],
+  "heightM": 103.0,
+  "levels": 30,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -12.5,
+    16.5
+   ],
+   [
+    -9.0,
+    12.5
+   ],
+   [
+    -2.5,
+    19.0
+   ],
+   [
+    2.0,
+    14.5
+   ],
+   [
+    9.5,
+    21.5
+   ],
+   [
+    30.0,
+    0.5
+   ],
+   [
+    -1.0,
+    -30.0
+   ],
+   [
+    -30.0,
+    -0.5
+   ]
+  ],
+  "areaM2": 1628
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Stevenson Place",
+  "building": "yes",
+  "height": "103",
+  "wikidata": "Q7615529"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7615529",
+  "label": "Stevenson Place",
+  "description": "office building",
+  "floors": [
+   28
+  ],
+  "year": "1987",
+  "architect": [
+   "Kaplan McLaughlin Diaz"
+  ],
+  "images": [
+   "StevensonPlace.jpg"
+  ],
+  "commonsCategory": "Stevenson Place",
+  "enwiki": "Stevenson Place"
+ },
+ "wikipedia": {
+  "title": "Stevenson Place",
+  "infoboxImage": "Stevenson Place.jpg",
+  "infobox": {
+   "architect": "Kaplan McLaughlin Diaz",
+   "floor_count": "28",
+   "completion_date": "1987"
+  },
+  "lead": "Stevenson Place is a 24-story, Class-A office building located at 71 Stevenson Street in the Financial District of San Francisco, California. Construction of the building began in 1985 and was completed in 1987 and was designed by the architecture firm Kaplan McLaughlin Diaz. The building was the winner of the 1987 Prestressed Concrete Institute Competition."
+ },
+ "photos": [
+  {
+   "file": "Stevenson Place.jpg",
+   "cache": "photos/b94_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Stevenson_Place.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 103.0,
+  "osm": 103.0
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "id": "199_fremont",
+ "building": "b74",
+ "name": "199 Fremont",
+ "address": "",
+ "replaces": [
+  "b74"
+ ],
+ "heightM": 115.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#cfd2d4",
+  "glass": "#5a7da0",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     -33.0
+    ],
+    [
+     -34.5,
+     -5.5
+    ],
+    [
+     -17.0,
+     11.5
+    ],
+    [
+     -14.0,
+     8.5
+    ],
+    [
+     6.5,
+     28.0
+    ],
+    [
+     8.0,
+     27.0
+    ],
+    [
+     9.5,
+     28.5
+    ],
+    [
+     15.0,
+     23.0
+    ],
+    [
+     16.0,
+     24.0
+    ],
+    [
+     26.5,
+     14.0
+    ],
+    [
+     25.0,
+     12.5
+    ],
+    [
+     30.5,
+     7.0
+    ],
+    [
+     29.0,
+     5.0
+    ],
+    [
+     31.5,
+     2.5
+    ],
+    [
+     -1.0,
+     -28.5
+    ],
+    [
+     -2.0,
+     -27.5
+    ]
+   ],
+   "min": 0,
+   "top": 115.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/192883913",
+  "Wikidata Q4595673",
+  "Wikipedia: 199 Fremont Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:199_Fremont_Street.jpg"
+ ],
+ "review": "Photo: pale stone piers with blue glass."
+}

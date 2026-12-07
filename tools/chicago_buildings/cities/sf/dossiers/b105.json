@@ -1,0 +1,117 @@
+{
+ "building": "b105",
+ "name": "Crown-Zellerbach Building",
+ "osmRef": "way/93817367",
+ "layout": {
+  "xz": [
+   78.5,
+   45.8
+  ],
+  "heightM": 99.0,
+  "levels": 29,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -34.5,
+    -14.0
+   ],
+   [
+    -31.0,
+    7.5
+   ],
+   [
+    -12.0,
+    4.5
+   ],
+   [
+    -11.0,
+    12.0
+   ],
+   [
+    -14.0,
+    12.5
+   ],
+   [
+    -12.5,
+    21.5
+   ],
+   [
+    11.0,
+    17.5
+   ],
+   [
+    9.5,
+    8.0
+   ],
+   [
+    6.5,
+    8.5
+   ],
+   [
+    5.5,
+    1.5
+   ],
+   [
+    32.0,
+    -2.5
+   ],
+   [
+    28.0,
+    -24.5
+   ]
+  ],
+  "areaM2": 1753
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Crown-Zellerbach Building",
+  "addr:housenumber": "1",
+  "addr:street": "Bush Street",
+  "building": "yes",
+  "height": "99 m",
+  "architect": "Skidmore, Owings & Merrill",
+  "wikidata": "Q12064827"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q12064827",
+  "label": "One Bush Plaza",
+  "description": "office building in San Francisco",
+  "floors": [
+   20
+  ],
+  "year": "1959",
+  "images": [
+   "One Bush Plaza from Sansome St.JPG",
+   "One Bush Plaza side.JPG"
+  ],
+  "commonsCategory": "One Bush Plaza",
+  "enwiki": "One Bush Plaza"
+ },
+ "wikipedia": {
+  "title": "One Bush Plaza",
+  "infoboxImage": "One Bush Plaza.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & MerrillHertzka & Knowles",
+   "floor_count": "20",
+   "completion_date": "1959,"
+  },
+  "lead": "One Bush Plaza, also known as the Crown Zellerbach Building, is an office building in San Francisco, California, United States. Located on Bush Street and Battery Street at Market Street in the Financial District, the 20-story, building was completed in 1959."
+ },
+ "photos": [
+  {
+   "file": "One Bush Plaza.jpg",
+   "cache": "photos/b105_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:One_Bush_Plaza.jpg"
+  },
+  {
+   "file": "One Bush Plaza from Sansome St.JPG",
+   "cache": "photos/b105_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:One_Bush_Plaza_from_Sansome_St.JPG"
+  }
+ ],
+ "heights": {
+  "layout": 99.0,
+  "osm": 99.0
+ }
+}

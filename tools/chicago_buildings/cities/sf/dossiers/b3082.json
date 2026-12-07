@@ -1,0 +1,104 @@
+{
+ "building": "b3082",
+ "name": "Hall of Justice",
+ "osmRef": "way/103383865",
+ "layout": {
+  "xz": [
+   0.6,
+   390.7
+  ],
+  "heightM": 33.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    18.5,
+    -82.5
+   ],
+   [
+    17.0,
+    -84.5
+   ],
+   [
+    -17.5,
+    -49.5
+   ],
+   [
+    13.5,
+    -18.5
+   ],
+   [
+    17.5,
+    -22.5
+   ],
+   [
+    32.0,
+    -9.0
+   ],
+   [
+    -44.5,
+    66.5
+   ],
+   [
+    -22.0,
+    89.0
+   ],
+   [
+    89.5,
+    -22.0
+   ],
+   [
+    23.5,
+    -88.0
+   ]
+  ],
+  "areaM2": 8414
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hall of Justice",
+  "addr:housenumber": "850",
+  "addr:street": "Bryant Street",
+  "building": "public",
+  "height": "33",
+  "wikidata": "Q97149792"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q97149792",
+  "label": "San Francisco Hall of Justice",
+  "description": "Government building housing San Francisco Superior Courts and San Francisco law enforcement agencies",
+  "images": [
+   "San Francisco Hall of Justice 2017.jpg"
+  ],
+  "commonsCategory": "Hall of Justice (San Francisco, California)",
+  "enwiki": "Hall of Justice (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "Hall of Justice (San Francisco)",
+  "infoboxImage": "hallofjustice.jpg",
+  "infobox": {
+   "architect": "| architecture_firm = Weihe, Frick, & Kruse",
+   "architecture_firm": "Weihe, Frick, & Kruse",
+   "architectural_style": "| classification =",
+   "floor_count": "7",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "1960",
+   "material": "granite-clad reinforced concrete"
+  },
+  "lead": "The Thomas J. Cahill Hall of Justice in San Francisco is the third building to serve as the headquarters of the San Francisco Police Department and San Francisco County Superior Court. It was constructed between 1958 and 1960, in the block bounded by Sixth, Seventh, and Bryant."
+ },
+ "photos": [
+  {
+   "file": "San Francisco Hall of Justice 2017.jpg",
+   "cache": "photos/b3082_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Hall_of_Justice_2017.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 33.0,
+  "osm": 33.0
+ }
+}

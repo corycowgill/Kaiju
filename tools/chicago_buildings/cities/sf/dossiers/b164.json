@@ -1,0 +1,64 @@
+{
+ "building": "b164",
+ "name": "33 New Montgomery",
+ "osmRef": "way/79377223",
+ "layout": {
+  "xz": [
+   52.6,
+   96.6
+  ],
+  "heightM": 80.0,
+  "levels": 24,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -19.5,
+    -16.5
+   ],
+   [
+    2.0,
+    5.5
+   ],
+   [
+    -10.0,
+    17.5
+   ],
+   [
+    4.0,
+    32.0
+   ],
+   [
+    27.5,
+    9.0
+   ],
+   [
+    11.0,
+    -8.0
+   ],
+   [
+    15.0,
+    -12.0
+   ],
+   [
+    -4.5,
+    -31.5
+   ]
+  ],
+  "areaM2": 1308
+ },
+ "podiums": [],
+ "osm": {
+  "name": "33 New Montgomery",
+  "addr:housenumber": "33",
+  "addr:street": "New Montgomery Street",
+  "building": "yes",
+  "height": "80",
+  "building:levels": "20"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 80.0,
+  "osm": 80.0
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "50_beale_street",
+ "building": "b86",
+ "name": "50 Beale Street",
+ "address": "50 Beale Street",
+ "replaces": [
+  "b86"
+ ],
+ "heightM": 105.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#4a3f34",
+  "glass": "#4a4a44",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -39.5,
+     -11.5
+    ],
+    [
+     11.5,
+     39.0
+    ],
+    [
+     39.0,
+     11.5
+    ],
+    [
+     -11.5,
+     -39.0
+    ]
+   ],
+   "min": 0,
+   "top": 105.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/256065251",
+  "Wikidata Q4929835",
+  "Wikipedia: 50 Beale Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:Blue_Shield_of_California_Building.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:Blue_Shield_of_California_Building.jpg"
+ ],
+ "review": "Photo: dark bronze glass grid."
+}

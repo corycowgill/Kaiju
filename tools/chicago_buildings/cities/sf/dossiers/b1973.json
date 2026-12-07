@@ -1,0 +1,47 @@
+{
+ "building": "b1973",
+ "name": "365 Main Street Data Center",
+ "osmRef": "way/460085343",
+ "layout": {
+  "xz": [
+   249.9,
+   92.1
+  ],
+  "heightM": 34.0,
+  "levels": 10,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    58.5,
+    0.5
+   ],
+   [
+    0.0,
+    -58.5
+   ],
+   [
+    -58.5,
+    -1.0
+   ],
+   [
+    0.0,
+    58.5
+   ]
+  ],
+  "areaM2": 6844
+ },
+ "podiums": [],
+ "osm": {
+  "name": "365 Main Street Data Center",
+  "addr:housenumber": "365",
+  "addr:street": "Main Street",
+  "building": "data_center",
+  "height": "34 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 34.0,
+  "osm": 34.0
+ }
+}

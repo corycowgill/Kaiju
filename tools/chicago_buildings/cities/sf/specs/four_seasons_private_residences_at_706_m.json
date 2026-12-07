@@ -1,0 +1,58 @@
+{
+ "id": "four_seasons_private_residences_at_706_m",
+ "building": "b22",
+ "name": "Four Seasons Private Residences at 706 Mission Street",
+ "address": "",
+ "replaces": [
+  "b22"
+ ],
+ "heightM": 160.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b0a0",
+  "glass": "#4a5560",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.5,
+     -0.5
+    ],
+    [
+     0.0,
+     25.5
+    ],
+    [
+     26.0,
+     0.5
+    ],
+    [
+     4.0,
+     -22.0
+    ],
+    [
+     -4.0,
+     -14.5
+    ],
+    [
+     -7.5,
+     -18.0
+    ]
+   ],
+   "min": 0,
+   "top": 160.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/693632325"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

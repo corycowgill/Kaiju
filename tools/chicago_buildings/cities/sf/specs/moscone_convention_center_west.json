@@ -1,0 +1,143 @@
+{
+ "id": "moscone_convention_center_west",
+ "building": "b2476",
+ "name": "Moscone Convention Center West",
+ "address": "800 Howard Street",
+ "replaces": [
+  "b2476"
+ ],
+ "heightM": 50.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6f9ab0",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -97.5,
+     20.5
+    ],
+    [
+     -25.0,
+     93.5
+    ],
+    [
+     -8.5,
+     76.5
+    ],
+    [
+     -5.0,
+     80.5
+    ],
+    [
+     2.5,
+     67.5
+    ],
+    [
+     2.5,
+     66.5
+    ],
+    [
+     11.0,
+     57.5
+    ],
+    [
+     14.5,
+     61.0
+    ],
+    [
+     22.0,
+     48.5
+    ],
+    [
+     21.5,
+     47.0
+    ],
+    [
+     30.5,
+     38.0
+    ],
+    [
+     34.0,
+     41.5
+    ],
+    [
+     41.5,
+     29.0
+    ],
+    [
+     41.0,
+     27.5
+    ],
+    [
+     50.0,
+     18.5
+    ],
+    [
+     53.5,
+     22.0
+    ],
+    [
+     61.0,
+     9.5
+    ],
+    [
+     60.5,
+     8.5
+    ],
+    [
+     69.0,
+     -0.5
+    ],
+    [
+     73.0,
+     3.5
+    ],
+    [
+     88.5,
+     -24.5
+    ],
+    [
+     89.0,
+     -27.5
+    ],
+    [
+     86.5,
+     -31.5
+    ],
+    [
+     67.0,
+     -48.5
+    ],
+    [
+     53.0,
+     -59.0
+    ],
+    [
+     25.0,
+     -87.0
+    ],
+    [
+     19.5,
+     -81.5
+    ],
+    [
+     10.5,
+     -86.5
+    ]
+   ],
+   "min": 0,
+   "top": 50.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/24306412"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

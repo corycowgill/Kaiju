@@ -1,0 +1,81 @@
+{
+ "building": "b63",
+ "name": "",
+ "osmRef": "way/35174722",
+ "layout": {
+  "xz": [
+   -258.9,
+   361.3
+  ],
+  "heightM": 122.0,
+  "levels": 36,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    11.0,
+    -25.0
+   ],
+   [
+    -18.0,
+    -20.5
+   ],
+   [
+    -11.0,
+    25.0
+   ],
+   [
+    18.0,
+    20.5
+   ]
+  ],
+  "areaM2": 1351
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "100",
+  "addr:street": "Van Ness Avenue",
+  "building": "apartments",
+  "height": "122",
+  "building:levels": "29",
+  "wikidata": "Q5020250"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5020250",
+  "label": "California Automobile Association Building",
+  "description": "Skyscraper in San Francisco, United States",
+  "floors": [
+   29
+  ],
+  "year": "1974",
+  "architect": [
+   "Solomon Cordwell Buenz"
+  ],
+  "images": [
+   "100 Van Ness.jpg"
+  ],
+  "commonsCategory": "100 Van Ness",
+  "enwiki": "100 Van Ness Avenue"
+ },
+ "wikipedia": {
+  "title": "100 Van Ness Avenue",
+  "infoboxImage": "100 Van Ness.jpg",
+  "infobox": {
+   "architect": "Albert F. RollerOffice buildingSolomon Cordwell BuenzResidential conversion",
+   "floor_count": "29",
+   "antenna_spire": "| location = 100 Van Ness AvenueSan Francisco"
+  },
+  "lead": "100 Van Ness is a skyscraper in San Francisco. Formerly an office building, it was converted into residential use. It is located in the Civic Center neighborhood near the San Francisco City Hall on Van Ness Avenue. The building, completed in 1974, stands and has 29 floors of former office space that housed the California State Automobile Association (CSAA).\n\nThe building was sold by CSAA to VNO Patson, LLC in 2008 and was leased back to CSAA until 2010, at which time they relocated to a new corporate headquarters campus near Walnut Creek. VNO Patson's interest in the building was foreclosed on by its lender and is now owned by Civic Center Commons Associates, which took title to the property in 2011. The current owner, Emerald Fund, converted the building into 418 rental apartments. It was completed by 2015. The conversion was completed by the San Francisco office of Solomon Cordwell and Buenz and the interior design was completed by New York–based Irish Interior Designer Colum McCartan, founder and principal of McCARTAN."
+ },
+ "photos": [
+  {
+   "file": "100 Van Ness.jpg",
+   "cache": "photos/b63_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:100_Van_Ness.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 122.0,
+  "osm": 122.0
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "id": "225_bush_street",
+ "building": "b102",
+ "name": "225 Bush Street",
+ "address": "",
+ "replaces": [
+  "b102"
+ ],
+ "heightM": 100.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#e2ddd0",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -44.81,
+     -14.89
+    ],
+    [
+     38.13,
+     -27.82
+    ],
+    [
+     44.86,
+     15.02
+    ],
+    [
+     27.44,
+     17.72
+    ],
+    [
+     23.76,
+     -5.95
+    ],
+    [
+     16.86,
+     -4.9
+    ],
+    [
+     17.29,
+     -2.12
+    ],
+    [
+     15.42,
+     2.83
+    ],
+    [
+     9.95,
+     3.66
+    ],
+    [
+     6.3,
+     -0.44
+    ],
+    [
+     5.87,
+     -3.23
+    ],
+    [
+     -18.54,
+     0.49
+    ],
+    [
+     -14.87,
+     24.33
+    ],
+    [
+     -38.07,
+     27.95
+    ],
+    [
+     -38.55,
+     24.96
+    ],
+    [
+     -43.63,
+     -7.4
+    ]
+   ],
+   "min": 0.0,
+   "top": 100.0
+  },
+  {
+   "poly": [
+    [
+     -43.63,
+     -7.4
+    ],
+    [
+     -50.96,
+     -6.25
+    ],
+    [
+     -45.86,
+     26.1
+    ],
+    [
+     -38.55,
+     24.96
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/942665601",
+  "Wikidata Q4631257",
+  "Wikipedia: 225 Bush Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:225_Bush_Street.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:Eastern_side_of_225_Bush_Street.jpg"
+ ],
+ "review": "Photo: white terracotta classical office block."
+}

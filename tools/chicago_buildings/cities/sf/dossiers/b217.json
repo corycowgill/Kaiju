@@ -1,0 +1,48 @@
+{
+ "building": "b217",
+ "name": "Visa",
+ "osmRef": "way/1204801755",
+ "layout": {
+  "xz": [
+   278.7,
+   382.0
+  ],
+  "heightM": 64.0,
+  "levels": 19,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    31.0,
+    26.5
+   ],
+   [
+    26.5,
+    -21.5
+   ],
+   [
+    -30.5,
+    -26.5
+   ],
+   [
+    -25.0,
+    31.5
+   ]
+  ],
+  "areaM2": 2994
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Visa",
+  "addr:housenumber": "300",
+  "addr:street": "Toni Stone Crossing",
+  "building": "office",
+  "height": "64.008",
+  "building:levels": "13"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 64.0,
+  "osm": 64.008
+ }
+}

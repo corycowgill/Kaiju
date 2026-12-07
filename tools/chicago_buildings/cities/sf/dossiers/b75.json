@@ -1,0 +1,107 @@
+{
+ "building": "b75",
+ "name": "",
+ "osmRef": "way/127460048",
+ "layout": {
+  "xz": [
+   111.7,
+   91.5
+  ],
+  "heightM": 115.0,
+  "levels": 34,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -6.5,
+    -25.5
+   ],
+   [
+    -26.0,
+    -6.0
+   ],
+   [
+    6.0,
+    25.5
+   ],
+   [
+    25.5,
+    6.5
+   ],
+   [
+    24.5,
+    5.5
+   ],
+   [
+    25.0,
+    5.0
+   ],
+   [
+    19.0,
+    -1.5
+   ],
+   [
+    18.0,
+    -0.5
+   ]
+  ],
+  "areaM2": 1237
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "535",
+  "addr:street": "Mission Street",
+  "building": "yes",
+  "height": "115",
+  "building:levels": "27",
+  "wikidata": "Q14681523"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q14681523",
+  "label": "535 Mission Street",
+  "description": "office building in San Francisco",
+  "floors": [
+   27
+  ],
+  "year": "2014",
+  "architect": [
+   "HOK"
+  ],
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "535 Mission Street, San Francisco.jpg"
+  ],
+  "commonsCategory": "535 Mission Street",
+  "enwiki": "535 Mission Street"
+ },
+ "wikipedia": {
+  "title": "535 Mission Street",
+  "infoboxImage": "535 Mission Street from Salesforce Park 02.jpg",
+  "infobox": {
+   "architect": "HOK",
+   "architectural_style": "Modernism",
+   "floor_count": "27",
+   "top_floor": "|floor_count = 27",
+   "completion_date": "2014"
+  },
+  "lead": "535 Mission Street is an office skyscraper in the South of Market district of San Francisco, California, that opened in November 2014, with 27 stories rising above street level. It is adjacent to the Transbay Transit Center site and located on the same block as 100 First Plaza, 555 Mission Street, and 101 Second Street."
+ },
+ "photos": [
+  {
+   "file": "535 Mission Street from Salesforce Park 02.jpg",
+   "cache": "photos/b75_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:535_Mission_Street_from_Salesforce_Park_02.jpg"
+  },
+  {
+   "file": "535 Mission Street, San Francisco.jpg",
+   "cache": "photos/b75_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:535_Mission_Street%2C_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 115.0,
+  "osm": 115.0
+ }
+}

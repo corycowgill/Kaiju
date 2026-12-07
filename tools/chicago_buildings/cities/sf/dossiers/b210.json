@@ -1,0 +1,57 @@
+{
+ "building": "b210",
+ "name": "33 8th at Trinity Place",
+ "osmRef": "way/501076686",
+ "layout": {
+  "xz": [
+   -156.8,
+   325.2
+  ],
+  "heightM": 66.0,
+  "levels": 19,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    9.0,
+    40.0
+   ],
+   [
+    -26.0,
+    5.0
+   ],
+   [
+    20.0,
+    -41.0
+   ],
+   [
+    6.0,
+    -55.0
+   ],
+   [
+    -55.0,
+    5.5
+   ],
+   [
+    -6.0,
+    55.0
+   ]
+  ],
+  "areaM2": 2761
+ },
+ "podiums": [],
+ "osm": {
+  "name": "33 8th at Trinity Place",
+  "alt_name": "Trinity Place Phase 3",
+  "addr:housenumber": "33",
+  "addr:street": "8th Street",
+  "building": "apartments",
+  "building:levels": "19",
+  "architect": "Arquitectonica",
+  "website": "https://33-8thapts.com/"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 66.0
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "building": "b61",
+ "name": "101 Montgomery",
+ "osmRef": "way/132125159",
+ "layout": {
+  "xz": [
+   35.4,
+   58.5
+  ],
+  "heightM": 123.0,
+  "levels": 36,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -13.5,
+    -30.5
+   ],
+   [
+    -3.5,
+    33.0
+   ],
+   [
+    13.5,
+    30.5
+   ],
+   [
+    3.5,
+    -33.0
+   ]
+  ],
+  "areaM2": 1104
+ },
+ "podiums": [],
+ "osm": {
+  "name": "101 Montgomery",
+  "addr:housenumber": "101;145",
+  "addr:street": "Montgomery Street",
+  "building": "yes",
+  "height": "123",
+  "building:levels": "28",
+  "wikidata": "Q4546310"
+ },
+ "parts": [
+  {
+   "osm": "way/1091963656",
+   "poly": [
+    [
+     11.2,
+     16.47
+    ],
+    [
+     -5.54,
+     19.28
+    ],
+    [
+     -3.31,
+     33.22
+    ],
+    [
+     13.44,
+     30.58
+    ]
+   ],
+   "top": 32.4,
+   "min": 0.0,
+   "areaM2": 241,
+   "name": "California Pacific Building"
+  }
+ ],
+ "partsCoverage": 0.22,
+ "partsTopM": 32.4,
+ "wikidata": {
+  "id": "Q4546310",
+  "label": "101 Montgomery",
+  "description": "skyscraper in San Francisco",
+  "floors": [
+   28
+  ],
+  "year": "1984",
+  "images": [
+   "101 Montgomery Street.jpg"
+  ],
+  "commonsCategory": "101 Montgomery Street",
+  "enwiki": "101 Montgomery"
+ },
+ "wikipedia": {
+  "title": "101 Montgomery",
+  "infoboxImage": "101 Montgomery Street.jpg",
+  "infobox": {
+   "floor_count": "28"
+  },
+  "lead": "101 Montgomery (also known as The Schwab Building) is a high-rise office building located in San Francisco, California. The building rises in the northern region of San Francisco's Financial District. It contains 28 floors, and was completed in 1984. 101 Montgomery is currently tied with Embarcadero West as the 39th-tallest building in the city. The building's developer was Cahill Contractors. The building has earlier served as the headquarters of Charles Schwab & Company. Flexible office space is opening in 2025"
+ },
+ "photos": [
+  {
+   "file": "101 Montgomery Street.jpg",
+   "cache": "photos/b61_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:101_Montgomery_Street.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 123.0,
+  "osm": 123.0,
+  "parts": 32.4
+ }
+}

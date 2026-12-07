@@ -1,0 +1,127 @@
+{
+ "building": "b2984",
+ "name": "Market Square",
+ "osmRef": "way/35111960",
+ "layout": {
+  "xz": [
+   -208.9,
+   364.4
+  ],
+  "heightM": 45.0,
+  "levels": 13,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    10.5,
+    -78.5
+   ],
+   [
+    -79.0,
+    9.0
+   ],
+   [
+    -44.5,
+    44.0
+   ],
+   [
+    27.0,
+    -25.5
+   ],
+   [
+    61.0,
+    8.5
+   ],
+   [
+    79.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 7389
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Market Square",
+  "old_name": "Western Furniture Exchange and Merchandise Mart",
+  "addr:housenumber": "1355",
+  "addr:street": "Market Street",
+  "building": "office",
+  "height": "45",
+  "building:levels": "11",
+  "wikidata": "Q121087135"
+ },
+ "parts": [
+  {
+   "osm": "way/362678732",
+   "poly": [
+    [
+     -64.3,
+     5.27
+    ],
+    [
+     -49.89,
+     -9.07
+    ],
+    [
+     -28.16,
+     12.57
+    ],
+    [
+     -42.57,
+     26.91
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 623,
+   "name": "Twitter Rooftop Deck"
+  }
+ ],
+ "partsCoverage": 0.08,
+ "partsTopM": null,
+ "wikidata": {
+  "id": "Q121087135",
+  "label": "Market Square",
+  "description": "historic building in San Francisco, California, United States",
+  "floors": [
+   11
+  ],
+  "year": "1937",
+  "style": [
+   "Art Deco architecture"
+  ],
+  "images": [
+   "Twitter Headquarters.jpg",
+   "Twitter Headquarters in San Francisco-L1001299.jpg"
+  ],
+  "enwiki": "Market Square (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "Market Square (San Francisco)",
+  "infoboxImage": "Twitter Offices in San Francisco.jpg",
+  "infobox": {
+   "architecture_firm": "Capital Co. Architects",
+   "architectural_style": "Art Deco(Additional elements of Mayan Revival and International Style)",
+   "floor_count": "11"
+  },
+  "lead": "Market Square (formerly the Western Furniture Exchange and Merchandise Mart, the San Francisco Mart, and, colloquially, the Twitter Building) is an Art Deco building in the Mid-Market neighborhood of San Francisco, California, United States. Located at 1355 Market Street, it was constructed in 1937 and originally served as a showroom for retailers and wholesalers in the furniture industry. In the early 21st century, the building underwent an extensive conversion into office and retail space, and is most well known as the former headquarters of Twitter, Inc. and its successor X Corp. until 2024.",
+  "sections": {
+   "Architecture": "The building is primarily designed in the Art Deco style, with additional elements of Mayan Revival architecture. A penthouse was given a later renovation in the International Style. The building was designed by the architectural firm of Capital Co. Architects, though preservationists are not sure of any of the specific architects who were involved in the project. In its current configuration, after several extensive renovations and expansions, it has an L-shaped layout, with frontages along Market, Ninth, and Tenth Streets. Each façade has multiple sand-colored terracotta columns that are separated by friezes and accompanied by grate work over each entryway. Between all 11 stories, it has a floor area of approximately . It is connected to a nearby building on the same block by a skyway."
+  }
+ },
+ "photos": [
+  {
+   "file": "Twitter Offices in San Francisco.jpg",
+   "cache": "photos/b2984_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Twitter_Offices_in_San_Francisco.jpg"
+  },
+  {
+   "file": "Twitter Headquarters.jpg",
+   "cache": "photos/b2984_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Twitter_Headquarters.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 45.0,
+  "osm": 45.0
+ }
+}

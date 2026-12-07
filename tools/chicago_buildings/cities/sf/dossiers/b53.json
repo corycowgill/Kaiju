@@ -1,0 +1,91 @@
+{
+ "building": "b53",
+ "name": "Hyatt Regency San Francisco Downtown SOMA",
+ "osmRef": "way/436648856",
+ "layout": {
+  "xz": [
+   24.8,
+   140.9
+  ],
+  "heightM": 129.0,
+  "levels": 38,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -31.0,
+    0.0
+   ],
+   [
+    -21.5,
+    9.0
+   ],
+   [
+    22.0,
+    9.5
+   ],
+   [
+    31.0,
+    0.5
+   ],
+   [
+    21.5,
+    -9.0
+   ],
+   [
+    -21.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 984
+ },
+ "podiums": [
+  "b2166",
+  "b2196"
+ ],
+ "osm": {
+  "height": "129 m",
+  "building:levels": "36"
+ },
+ "parts": [
+  {
+   "osm": "way/436648856",
+   "poly": [
+    [
+     -30.84,
+     0.22
+    ],
+    [
+     -20.82,
+     -9.82
+    ],
+    [
+     21.43,
+     -9.03
+    ],
+    [
+     30.85,
+     0.28
+    ],
+    [
+     21.88,
+     9.39
+    ],
+    [
+     -21.57,
+     9.16
+    ]
+   ],
+   "top": 129.0,
+   "min": 0.0,
+   "areaM2": 977
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 129.0,
+ "photos": [],
+ "heights": {
+  "layout": 129.0,
+  "osm": 129.0,
+  "parts": 129.0
+ }
+}

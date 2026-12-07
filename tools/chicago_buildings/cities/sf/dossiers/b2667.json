@@ -1,0 +1,112 @@
+{
+ "building": "b2667",
+ "name": "Hiram W. Johnson State Office Building",
+ "osmRef": "way/35176304",
+ "layout": {
+  "xz": [
+   -236.3,
+   265.6
+  ],
+  "heightM": 54.0,
+  "levels": 16,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    59.5,
+    7.0
+   ],
+   [
+    65.0,
+    4.0
+   ],
+   [
+    63.5,
+    -5.0
+   ],
+   [
+    56.5,
+    -4.0
+   ],
+   [
+    54.5,
+    -15.0
+   ],
+   [
+    61.0,
+    -16.0
+   ],
+   [
+    59.5,
+    -26.0
+   ],
+   [
+    52.5,
+    -25.0
+   ],
+   [
+    51.5,
+    -32.0
+   ],
+   [
+    -59.0,
+    -15.0
+   ],
+   [
+    -57.5,
+    -8.0
+   ],
+   [
+    -64.5,
+    -7.0
+   ],
+   [
+    -63.0,
+    3.0
+   ],
+   [
+    -56.0,
+    2.0
+   ],
+   [
+    -54.5,
+    14.0
+   ],
+   [
+    -62.0,
+    15.5
+   ],
+   [
+    -61.0,
+    24.5
+   ],
+   [
+    -53.5,
+    25.0
+   ],
+   [
+    -52.5,
+    32.5
+   ],
+   [
+    60.5,
+    14.5
+   ]
+  ],
+  "areaM2": 5646
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hiram W. Johnson State Office Building",
+  "addr:housenumber": "455",
+  "addr:street": "Golden Gate Avenue",
+  "building": "office",
+  "height": "54",
+  "building:levels": "14"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 54.0,
+  "osm": 54.0
+ }
+}

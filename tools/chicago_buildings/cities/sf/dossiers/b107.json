@@ -1,0 +1,61 @@
+{
+ "building": "b107",
+ "name": "",
+ "osmRef": "way/80296716",
+ "layout": {
+  "xz": [
+   93.0,
+   110.8
+  ],
+  "heightM": 99.0,
+  "levels": 29,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -24.5,
+    -7.0
+   ],
+   [
+    -5.5,
+    12.0
+   ],
+   [
+    2.5,
+    3.5
+   ],
+   [
+    16.0,
+    16.5
+   ],
+   [
+    25.5,
+    8.0
+   ],
+   [
+    13.5,
+    -1.5
+   ],
+   [
+    4.5,
+    -10.0
+   ],
+   [
+    -8.0,
+    -25.0
+   ]
+  ],
+  "areaM2": 856
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "99",
+  "building:levels": "24"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 99.0,
+  "osm": 99.0
+ }
+}

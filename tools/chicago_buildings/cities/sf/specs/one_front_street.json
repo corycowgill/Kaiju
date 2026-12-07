@@ -1,0 +1,99 @@
+{
+ "id": "one_front_street",
+ "building": "b16",
+ "name": "One Front Street",
+ "address": "1 Front Street",
+ "replaces": [
+  "b16"
+ ],
+ "heightM": 171.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#e8e8e6",
+  "glass": "#3a4658",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.5,
+     -24.0
+    ],
+    [
+     -20.0,
+     13.0
+    ],
+    [
+     -4.0,
+     28.0
+    ],
+    [
+     0.5,
+     27.5
+    ],
+    [
+     2.0,
+     26.0
+    ],
+    [
+     1.5,
+     22.0
+    ],
+    [
+     6.5,
+     20.5
+    ],
+    [
+     6.0,
+     16.0
+    ],
+    [
+     11.0,
+     15.5
+    ],
+    [
+     12.0,
+     14.0
+    ],
+    [
+     11.5,
+     11.0
+    ],
+    [
+     17.0,
+     9.5
+    ],
+    [
+     16.5,
+     5.0
+    ],
+    [
+     21.5,
+     4.5
+    ],
+    [
+     22.5,
+     3.0
+    ],
+    [
+     17.0,
+     -30.5
+    ]
+   ],
+   "min": 0,
+   "top": 171.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148710877",
+  "Wikidata Q3498789",
+  "Wikipedia: One Front Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:Shaklee_Terraces.jpg"
+ ],
+ "review": "Photo: white rounded bays with ribbon windows (the bays are not modelled)."
+}

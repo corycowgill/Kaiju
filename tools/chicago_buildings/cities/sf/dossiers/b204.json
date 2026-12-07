@@ -1,0 +1,49 @@
+{
+ "building": "b204",
+ "name": "One Steuart Lane",
+ "osmRef": "way/667097308",
+ "layout": {
+  "xz": [
+   225.7,
+   31.9
+  ],
+  "heightM": 67.0,
+  "levels": 20,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -31.0,
+    2.0
+   ],
+   [
+    -2.0,
+    31.0
+   ],
+   [
+    31.0,
+    -2.5
+   ],
+   [
+    2.0,
+    -31.0
+   ]
+  ],
+  "areaM2": 1913
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One Steuart Lane",
+  "addr:housenumber": "1",
+  "addr:street": "Steuart Street",
+  "building": "apartments",
+  "height": "67.056",
+  "building:levels": "21",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 67.0,
+  "osm": 67.056
+ }
+}

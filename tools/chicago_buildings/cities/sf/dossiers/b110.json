@@ -1,0 +1,87 @@
+{
+ "building": "b110",
+ "name": "",
+ "osmRef": "way/148741786",
+ "layout": {
+  "xz": [
+   6.1,
+   0.3
+  ],
+  "heightM": 98.0,
+  "levels": 29,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -15.0,
+    22.5
+   ],
+   [
+    22.0,
+    16.5
+   ],
+   [
+    15.5,
+    -22.0
+   ],
+   [
+    -22.0,
+    -16.0
+   ]
+  ],
+  "areaM2": 1475
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "580",
+  "addr:street": "California Street",
+  "building": "yes",
+  "height": "98",
+  "building:levels": "15",
+  "wikidata": "Q2817725"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2817725",
+  "label": "580 California Street",
+  "description": "commercial offices in San Francisco, California",
+  "floors": [
+   23
+  ],
+  "year": "1987",
+  "architect": [
+   "John Burgee",
+   "Philip Johnson"
+  ],
+  "images": [
+   "580 California.jpg"
+  ],
+  "commonsCategory": "580 California Street",
+  "enwiki": "580 California Street"
+ },
+ "wikipedia": {
+  "title": "580 California Street",
+  "infoboxImage": "580_California_Street.jpg",
+  "infobox": {
+   "architect": "Johnson/Burgee Architects",
+   "floor_count": "23",
+   "completion_date": "1987"
+  },
+  "lead": "580 California Street is a Philip Johnson-designed high rise office building completed in 1987 in the Financial District of San Francisco, California. The postmodern, , 23 story tower is bordered by Kearny Street and California Street, and is topped with three faceless, -tall statues, on each side of the building on the twenty-third floor. The art installation is entitled \"The Corporate Goddesses\" by Muriel Castanis, the late designer and creator of the sculptures."
+ },
+ "photos": [
+  {
+   "file": "580_California_Street.jpg",
+   "cache": "photos/b110_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:580_California_Street.jpg"
+  },
+  {
+   "file": "580 California.jpg",
+   "cache": "photos/b110_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:580_California.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 98.0,
+  "osm": 98.0
+ }
+}

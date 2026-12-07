@@ -1,0 +1,64 @@
+{
+ "building": "b157",
+ "name": "475 Sansome Street",
+ "osmRef": "way/32859284",
+ "layout": {
+  "xz": [
+   45.1,
+   -35.0
+  ],
+  "heightM": 82.0,
+  "levels": 24,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -32.5,
+    -9.5
+   ],
+   [
+    -28.0,
+    21.0
+   ],
+   [
+    33.0,
+    12.0
+   ],
+   [
+    28.5,
+    -18.5
+   ],
+   [
+    23.5,
+    -18.0
+   ],
+   [
+    23.0,
+    -20.5
+   ],
+   [
+    -29.5,
+    -12.5
+   ],
+   [
+    -29.5,
+    -10.0
+   ]
+  ],
+  "areaM2": 2043
+ },
+ "podiums": [],
+ "osm": {
+  "name": "475 Sansome Street",
+  "addr:housenumber": "475",
+  "addr:street": "Sansome Street",
+  "building": "yes",
+  "height": "82",
+  "building:levels": "19"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 82.0,
+  "osm": 82.0
+ }
+}

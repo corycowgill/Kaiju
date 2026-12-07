@@ -1,0 +1,167 @@
+{
+ "building": "b2757",
+ "name": "US Court of Appeals 9 Circuit",
+ "osmRef": "relation/19306325",
+ "layout": {
+  "xz": [
+   -114.5,
+   288.6
+  ],
+  "heightM": 42.0,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    5.0,
+    63.5
+   ],
+   [
+    10.5,
+    58.0
+   ],
+   [
+    13.0,
+    60.5
+   ],
+   [
+    23.0,
+    50.5
+   ],
+   [
+    20.0,
+    47.5
+   ],
+   [
+    37.0,
+    30.5
+   ],
+   [
+    40.0,
+    33.0
+   ],
+   [
+    49.5,
+    23.0
+   ],
+   [
+    47.0,
+    20.5
+   ],
+   [
+    51.0,
+    16.0
+   ],
+   [
+    47.5,
+    12.0
+   ],
+   [
+    60.0,
+    -1.0
+   ],
+   [
+    1.5,
+    -57.5
+   ],
+   [
+    -9.5,
+    -46.5
+   ],
+   [
+    -16.0,
+    -52.5
+   ],
+   [
+    -21.0,
+    -47.5
+   ],
+   [
+    -23.5,
+    -50.0
+   ],
+   [
+    -34.0,
+    -39.0
+   ],
+   [
+    -31.5,
+    -37.0
+   ],
+   [
+    -47.5,
+    -20.5
+   ],
+   [
+    -50.0,
+    -23.0
+   ],
+   [
+    -60.0,
+    -12.5
+   ],
+   [
+    -57.5,
+    -10.5
+   ],
+   [
+    -64.0,
+    -3.5
+   ]
+  ],
+  "areaM2": 8080
+ },
+ "podiums": [],
+ "osm": {
+  "name": "US Court of Appeals 9 Circuit",
+  "addr:housenumber": "95",
+  "addr:street": "7th Street",
+  "building": "yes",
+  "height": "42 m",
+  "building:levels": "5",
+  "wikidata": "Q12053719",
+  "amenity": "courthouse"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q12053719",
+  "label": "James R. Browning United States Court of Appeals Building",
+  "description": "courthouse in San Francisco, California, United States",
+  "year": "1905",
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "CA-SanFrancisco 1905 1 Ref.jpg"
+  ],
+  "commonsCategory": "U.S. Post Office & Courthouse (San Francisco)",
+  "enwiki": "James R. Browning United States Court of Appeals Building"
+ },
+ "wikipedia": {
+  "title": "James R. Browning United States Court of Appeals Building",
+  "infoboxImage": "U.S. Post Office & Courthouse (San Francisco).jpg",
+  "infobox": {
+   "architect": "Taylor, James Knox"
+  },
+  "lead": "The James R. Browning U.S. Court of Appeals Building is a historic post office and courthouse building located at San Francisco, California. It is a courthouse for the United States Court of Appeals for the Ninth Circuit. Completed in 1905 as the U.S. Courthouse and Post Office, it was intended to represent the affluence and increasing importance of the United States as it became a world power. The building survived both the 1906 San Francisco earthquake and the 1989 Loma Prieta earthquake.",
+  "sections": {
+   "Architecture": "The building reflects the Beaux Arts classicism adopted by the U.S. Treasury Department for early twentieth-century federal buildings. The stylized building is a steel-framed structure clad in white Sierra granite. The magnificent building, with its opulent ornamentation and surface treatments, was exceptionally lavish even at the time of its construction.\nThe imposing building, echoing the Italian palazzos designed by Bramante and Raphael during the Renaissance, is ornamented with enclosed pediments, balustrades, and rows of arched windows. The bronze entry lanterns are replicas of the torch-holders designed in 1489 by Niccolo Grosso for the home of Filippo Strozzi, the richest banker in Florence. The building features six lunette mosaics on allegorical themes, designed by artist Earl Stetson Crawford: a group of three representing \"Columbia's progress in the arts and sciences during the present century\" and another group of three representing \"Law and her attributes\". Crawford won the commission through an open competition.\nOriginally, the building was a three-story structure with a fourth story, or attic level, set back from the facade and partially hidden behind the cornice and balustrade. This main block of the building was U-shaped with an interior courtyard. The courtyard was ornamented with geometric patterns of red, white, and blue glazed brick walls and one hundred pink-tongued lion heads along the cornice. In order to provide desperately needed office space to meet",
+   "Building facts": "*Architects: James Knox Taylor, Supervising Architect of the Treasury\n*East addition: George Kelham\n*Courtyard addition: Skidmore, Owings, & Merrill\n*Construction dates: 1897–1905; 1933–1934; 1993–96\n*Landmark status: Listed in the National Register of Historic Places\n*Location: 95 Seventh Street\n*Architectural style: Beaux Arts\n*Primary materials: White Sierra granite courtyards and addition clad in white ceramic-faced brick\n*Prominent features: Great hall; Courtrooms with marble and mosaic ornamentation"
+  }
+ },
+ "photos": [
+  {
+   "file": "U.S. Post Office & Courthouse (San Francisco).jpg",
+   "cache": "photos/b2757_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:U.S._Post_Office_%26_Courthouse_%28San_Francisco%29.jpg"
+  },
+  {
+   "file": "CA-SanFrancisco 1905 1 Ref.jpg",
+   "cache": "photos/b2757_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:CA-SanFrancisco_1905_1_Ref.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 42.0,
+  "osm": 42.0
+ }
+}

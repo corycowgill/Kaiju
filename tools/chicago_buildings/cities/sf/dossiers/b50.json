@@ -1,0 +1,93 @@
+{
+ "building": "b50",
+ "name": "350 Mission Street",
+ "osmRef": "way/226514310",
+ "layout": {
+  "xz": [
+   137.0,
+   47.2
+  ],
+  "heightM": 129.0,
+  "levels": 38,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    1.0,
+    27.0
+   ],
+   [
+    27.5,
+    1.0
+   ],
+   [
+    -0.5,
+    -27.0
+   ],
+   [
+    -27.0,
+    -0.5
+   ]
+  ],
+  "areaM2": 1470
+ },
+ "podiums": [],
+ "osm": {
+  "name": "350 Mission Street",
+  "addr:housenumber": "340;350",
+  "addr:street": "Mission Street",
+  "building": "commercial",
+  "height": "129",
+  "building:levels": "27",
+  "architect": "Skidmore, Owings & Merrill",
+  "wikidata": "Q4635473",
+  "website": "http://www.350mission.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4635473",
+  "label": "350 Mission Street",
+  "description": "skyscraper under construction in San Francisco",
+  "floors": [
+   30
+  ],
+  "year": "2015",
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "350 Mission Street, San Francisco.jpg"
+  ],
+  "commonsCategory": "350 Mission Street",
+  "enwiki": "350 Mission Street"
+ },
+ "wikipedia": {
+  "title": "350 Mission Street",
+  "infoboxImage": "Salesforce East 2021.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings and Merrill",
+   "architectural_style": "Modernism",
+   "floor_count": "30",
+   "completion_date": "2015"
+  },
+  "lead": "Salesforce East is a 30-story skyscraper in the South of Market district of San Francisco, California.",
+  "sections": {
+   "Location and architecture": "350 Mission Street is located at the northeast corner of Fremont Street and Mission Street in a part of the South of Market district typically considered an extension of the Financial District. It is located near several other downtown skyscrapers, including the adjacent Blue Shield of California Building and 45 Fremont Street. Across Fremont Street to the west is Salesforce West, and across Mission Street to the east is Millennium Tower. To the south, at the opposite corner of the intersection is the site of the Transbay Tower. It is located a block from Market Street and a half block from the new Transbay Transit Center.\nThe building has attained LEED Platinum status."
+  }
+ },
+ "photos": [
+  {
+   "file": "Salesforce East 2021.jpg",
+   "cache": "photos/b50_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Salesforce_East_2021.jpg"
+  },
+  {
+   "file": "350 Mission Street, San Francisco.jpg",
+   "cache": "photos/b50_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:350_Mission_Street%2C_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 129.0,
+  "osm": 129.0
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "building": "b211",
+ "name": "Federal Reserve Bank of San Francisco",
+ "osmRef": "way/944098106",
+ "layout": {
+  "xz": [
+   154.7,
+   -3.6
+  ],
+  "heightM": 66.0,
+  "levels": 19,
+  "heightSource": "osm:part height",
+  "footprint": [
+   [
+    -42.5,
+    15.0
+   ],
+   [
+    -15.5,
+    42.0
+   ],
+   [
+    42.5,
+    -15.0
+   ],
+   [
+    16.0,
+    -42.0
+   ]
+  ],
+  "areaM2": 3098
+ },
+ "podiums": [
+  "b1607"
+ ],
+ "osm": {
+  "height": "66"
+ },
+ "parts": [
+  {
+   "osm": "way/944098106",
+   "poly": [
+    [
+     -42.55,
+     14.76
+    ],
+    [
+     15.76,
+     -42.01
+    ],
+    [
+     42.51,
+     -14.79
+    ],
+    [
+     -15.6,
+     42.19
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 3118
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 66.0,
+ "photos": [],
+ "heights": {
+  "layout": 66.0,
+  "osm": 66.0,
+  "parts": 66.0
+ }
+}

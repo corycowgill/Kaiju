@@ -1,0 +1,88 @@
+{
+ "building": "b60",
+ "name": "Embarcadero Center West",
+ "osmRef": "way/32947500",
+ "layout": {
+  "xz": [
+   71.0,
+   -19.1
+  ],
+  "heightM": 123.0,
+  "levels": 36,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -23.0,
+    -14.5
+   ],
+   [
+    -17.0,
+    21.5
+   ],
+   [
+    23.5,
+    15.0
+   ],
+   [
+    17.5,
+    -21.5
+   ]
+  ],
+  "areaM2": 1509
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Embarcadero Center West",
+  "building": "yes",
+  "height": "123",
+  "building:levels": "34",
+  "wikidata": "Q10954333"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q10954333",
+  "label": "Embarcadero West",
+  "description": "commercial offices in San Francisco, California",
+  "floors": [
+   34
+  ],
+  "year": "1989",
+  "architect": [
+   "John C. Portman Jr."
+  ],
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "275 Battery Street, San Francisco.jpg"
+  ],
+  "enwiki": "275 Battery Street"
+ },
+ "wikipedia": {
+  "title": "275 Battery Street",
+  "infoboxImage": "Embarcadero West.jpg",
+  "infobox": {
+   "architect": "John Portman & Associates",
+   "architectural_style": "Modernism",
+   "floor_count": "303 below ground",
+   "completion_date": "1989"
+  },
+  "lead": "275 Battery Street, formerly known as Embarcadero West, is a 30-story, office skyscraper in the Financial District of San Francisco, California, United States."
+ },
+ "photos": [
+  {
+   "file": "Embarcadero West.jpg",
+   "cache": "photos/b60_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Embarcadero_West.jpg"
+  },
+  {
+   "file": "275 Battery Street, San Francisco.jpg",
+   "cache": "photos/b60_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:275_Battery_Street%2C_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 123.0,
+  "osm": 123.0
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "425_market",
+ "building": "b24",
+ "name": "425 Market",
+ "address": "425 Market Street",
+ "replaces": [
+  "b24"
+ ],
+ "heightM": 156.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#9aa4ab",
+  "glass": "#5a7890",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     8.0,
+     35.0
+    ],
+    [
+     35.5,
+     8.0
+    ],
+    [
+     -8.0,
+     -35.5
+    ],
+    [
+     -35.5,
+     -8.0
+    ]
+   ],
+   "min": 0,
+   "top": 156.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32946526",
+  "Wikidata Q2545137",
+  "Wikipedia: 425 Market Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:425_Market_Street_2021_corner.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:425_Market_Street%2C_San_Francisco.jpg"
+ ],
+ "review": "Photo: blue-grey glass in a pale aluminium grid."
+}

@@ -1,0 +1,52 @@
+{
+ "id": "650_california_street",
+ "building": "b36",
+ "name": "650 California Street",
+ "address": "650 California Street",
+ "replaces": [
+  "b36"
+ ],
+ "heightM": 142.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e8e6e0",
+  "glass": "#3a4048",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.0,
+     -16.5
+    ],
+    [
+     -16.0,
+     22.0
+    ],
+    [
+     22.5,
+     16.0
+    ],
+    [
+     16.0,
+     -22.5
+    ]
+   ],
+   "min": 0,
+   "top": 142.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260520160",
+  "Wikidata Q4642077",
+  "Wikipedia: 650 California Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:650_California_Street_02.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:650_California_Street_2021.jpg"
+ ],
+ "review": "Photo: white concrete grid of square windows."
+}

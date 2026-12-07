@@ -1,0 +1,56 @@
+{
+ "building": "b117",
+ "name": "San Francisco Marriott Union Square",
+ "osmRef": "way/32946774",
+ "layout": {
+  "xz": [
+   -67.2,
+   78.5
+  ],
+  "heightM": 95.0,
+  "levels": 28,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -22.5,
+    -7.0
+   ],
+   [
+    -19.0,
+    14.0
+   ],
+   [
+    22.5,
+    7.5
+   ],
+   [
+    19.0,
+    -13.5
+   ]
+  ],
+  "areaM2": 894
+ },
+ "podiums": [],
+ "osm": {
+  "name": "San Francisco Marriott Union Square",
+  "addr:housenumber": "480",
+  "addr:street": "Sutter Street",
+  "building": "yes",
+  "height": "95",
+  "building:levels": "28",
+  "wikidata": "Q111393393",
+  "website": "https://www.marriott.com/hotels/travel/sfous-san-francisco-marriott-union-square/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393393",
+  "label": "San Francisco Marriott Union Square",
+  "description": "hotel in San Francisco, United States"
+ },
+ "photos": [],
+ "heights": {
+  "layout": 95.0,
+  "osm": 95.0
+ }
+}

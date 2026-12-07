@@ -1,0 +1,46 @@
+{
+ "building": "b173",
+ "name": "",
+ "osmRef": "way/105027010",
+ "layout": {
+  "xz": [
+   271.4,
+   149.9
+  ],
+  "heightM": 75.0,
+  "levels": 22,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -2.0,
+    32.0
+   ],
+   [
+    32.5,
+    -2.0
+   ],
+   [
+    2.0,
+    -32.5
+   ],
+   [
+    -32.5,
+    2.0
+   ]
+  ],
+  "areaM2": 2088
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "501",
+  "addr:street": "Beale Street",
+  "building": "apartments",
+  "height": "75 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 75.0,
+  "osm": 75.0
+ }
+}

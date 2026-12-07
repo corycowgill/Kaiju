@@ -1,0 +1,82 @@
+{
+ "building": "b70",
+ "name": "Spera",
+ "osmRef": "way/441638842",
+ "layout": {
+  "xz": [
+   144.6,
+   127.2
+  ],
+  "heightM": 117.0,
+  "levels": 34,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -36.0,
+    19.0
+   ],
+   [
+    -18.5,
+    36.5
+   ],
+   [
+    36.5,
+    -19.0
+   ],
+   [
+    19.0,
+    -36.5
+   ]
+  ],
+  "areaM2": 1934
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Spera",
+  "addr:housenumber": "33;39;41",
+  "addr:street": "Tehama Street",
+  "building": "residential",
+  "building:levels": "34",
+  "wikidata": "Q28222856",
+  "website": "https://www.sperasf.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q28222856",
+  "label": "33 Tehama Street",
+  "description": "apartment complex located in San Francisco, California, United States",
+  "year": "2018",
+  "images": [
+   "33 Tehama Construction Incident.jpg"
+  ],
+  "commonsCategory": "33 Tehama",
+  "enwiki": "Spera SF"
+ },
+ "wikipedia": {
+  "title": "Spera SF",
+  "infoboxImage": "Spera SF from Salesforce Tower.jpg",
+  "infobox": {
+   "architect": "Arquitectonica",
+   "floor_count": "35",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 35",
+   "completion_date": "2017"
+  },
+  "lead": "Spera SF, formerly known as 33 Tehama, is a luxury residential apartment complex in the South of Market neighborhood of San Francisco. The building is part of the San Francisco Transbay development area around the Salesforce Transit Center. The 35-story complex is tall, consists of 403 residential units, and offers 700 square feet of ground floor retail space."
+ },
+ "photos": [
+  {
+   "file": "Spera SF from Salesforce Tower.jpg",
+   "cache": "photos/b70_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Spera_SF_from_Salesforce_Tower.jpg"
+  },
+  {
+   "file": "33 Tehama Construction Incident.jpg",
+   "cache": "photos/b70_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:33_Tehama_Construction_Incident.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 117.0
+ }
+}

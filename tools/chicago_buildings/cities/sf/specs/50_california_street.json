@@ -1,0 +1,96 @@
+{
+ "id": "50_california_street",
+ "building": "b23",
+ "name": "50 California Street",
+ "address": "50 California Street",
+ "replaces": [
+  "b23"
+ ],
+ "heightM": 159.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#6a5a4a",
+  "glass": "#3a3530",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     5.66,
+     -31.99
+    ],
+    [
+     -25.61,
+     -27.12
+    ],
+    [
+     -16.12,
+     33.27
+    ],
+    [
+     15.16,
+     28.4
+    ],
+    [
+     13.92,
+     20.38
+    ],
+    [
+     8.25,
+     -15.03
+    ]
+   ],
+   "min": 0.0,
+   "top": 159.0
+  },
+  {
+   "poly": [
+    [
+     18.3,
+     -16.63
+    ],
+    [
+     18.9,
+     -13.18
+    ],
+    [
+     21.14,
+     0.22
+    ],
+    [
+     21.51,
+     3.41
+    ],
+    [
+     23.98,
+     18.79
+    ],
+    [
+     13.92,
+     20.38
+    ],
+    [
+     8.25,
+     -15.03
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/32612484",
+  "Wikidata Q3493608",
+  "Wikipedia: 50 California Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:50_California_Street%2C_San_Francisco_%28cropped%29.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:50_California_Street%2C_San_Francisco.jpg"
+ ],
+ "review": "Photo: dark bronze anodised piers the full height, bronze glass."
+}

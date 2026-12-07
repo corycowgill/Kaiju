@@ -1,0 +1,105 @@
+{
+ "building": "b45",
+ "name": "",
+ "osmRef": "way/192026933",
+ "layout": {
+  "xz": [
+   177.1,
+   26.1
+  ],
+  "heightM": 133.0,
+  "levels": 39,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -27.0,
+    -2.5
+   ],
+   [
+    -2.5,
+    21.5
+   ],
+   [
+    1.5,
+    17.5
+   ],
+   [
+    6.5,
+    23.0
+   ],
+   [
+    22.5,
+    7.0
+   ],
+   [
+    17.0,
+    1.5
+   ],
+   [
+    21.5,
+    -2.5
+   ],
+   [
+    -2.5,
+    -26.5
+   ]
+  ],
+  "areaM2": 1330
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "123",
+  "addr:street": "Mission Street",
+  "building": "office",
+  "height": "133",
+  "building:levels": "29",
+  "roof:shape": "flat",
+  "wikidata": "Q4548311"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4548311",
+  "label": "123 Mission Street",
+  "description": "commercial offices in San Francisco, California",
+  "heightM": [
+   124.0
+  ],
+  "floors": [
+   29
+  ],
+  "year": "1986",
+  "images": [
+   "123 Mission Street, San Francisco.jpg"
+  ],
+  "commonsCategory": "123 Mission Street",
+  "enwiki": "123 Mission Street"
+ },
+ "wikipedia": {
+  "title": "123 Mission Street",
+  "infoboxImage": "123 Mission Street corner.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "29",
+   "top_floor": "| floor_count = 29",
+   "completion_date": "1986"
+  },
+  "lead": "123 Mission Street, sometimes referenced as the Pacific Gas & Electric Building, is a 29 floor skyscraper in the SOMA neighborhood of San Francisco, California, completed in 1986. The tower was developed by Shorenstein Properties and designed by Skidmore, Owings & Merrill.\n\nIn 2018, Northwood Investors of New York bought the building $290 million.\""
+ },
+ "photos": [
+  {
+   "file": "123 Mission Street corner.jpg",
+   "cache": "photos/b45_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:123_Mission_Street_corner.jpg"
+  },
+  {
+   "file": "123 Mission Street, San Francisco.jpg",
+   "cache": "photos/b45_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:123_Mission_Street%2C_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 133.0,
+  "osm": 133.0,
+  "wikidata": 124.0
+ }
+}

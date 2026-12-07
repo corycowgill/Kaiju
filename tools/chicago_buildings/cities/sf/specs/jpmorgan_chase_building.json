@@ -1,0 +1,51 @@
+{
+ "id": "jpmorgan_chase_building",
+ "building": "b54",
+ "name": "JPMorgan Chase Building",
+ "address": "560 Mission Street",
+ "replaces": [
+  "b54"
+ ],
+ "heightM": 128.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#2c3330",
+  "glass": "#3f5a52",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.0,
+     32.0
+    ],
+    [
+     33.0,
+     6.0
+    ],
+    [
+     -6.5,
+     -32.5
+    ],
+    [
+     -33.0,
+     -5.5
+    ]
+   ],
+   "min": 0,
+   "top": 128.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/79377216",
+  "Wikidata Q6108711",
+  "Wikipedia: JPMorgan Chase Building (San Francisco)",
+  "Photo: https://commons.wikimedia.org/wiki/File:560_Mission_Street%2C_San_Francisco.jpg"
+ ],
+ "review": "Photo: dark green glass in a black steel grid."
+}

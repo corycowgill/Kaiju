@@ -1,0 +1,78 @@
+{
+ "building": "b47",
+ "name": "Jasper",
+ "osmRef": "way/227689990",
+ "layout": {
+  "xz": [
+   189.0,
+   158.1
+  ],
+  "heightM": 131.0,
+  "levels": 39,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -26.0,
+    -5.0
+   ],
+   [
+    5.0,
+    26.0
+   ],
+   [
+    26.5,
+    5.0
+   ],
+   [
+    -5.0,
+    -26.5
+   ]
+  ],
+  "areaM2": 1328
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Jasper",
+  "addr:housenumber": "45",
+  "addr:street": "Lansing Street",
+  "building": "apartments",
+  "height": "131",
+  "building:levels": "39",
+  "wikidata": "Q14681519"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q14681519",
+  "label": "Jasper",
+  "description": "skyscraper in San Francisco",
+  "floors": [
+   39
+  ],
+  "year": "2015",
+  "images": [
+   "45 Lansing Street, San Francisco.jpg"
+  ],
+  "enwiki": "Jasper (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "Jasper (San Francisco)",
+  "infoboxImage": "45 Lansing Street, San Francisco.jpg",
+  "infobox": {
+   "architect": "Swedroe ArchitectsHKS Architects",
+   "floor_count": "39",
+   "completion_date": "2015"
+  },
+  "lead": "Jasper is a residential skyscraper located at 514 Harrison Street in the Rincon Hill neighborhood of San Francisco, California, United States. The tower contains 320 residential units on 39 floors."
+ },
+ "photos": [
+  {
+   "file": "45 Lansing Street, San Francisco.jpg",
+   "cache": "photos/b47_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:45_Lansing_Street%2C_San_Francisco.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 131.0,
+  "osm": 131.0
+ }
+}

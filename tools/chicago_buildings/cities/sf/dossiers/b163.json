@@ -1,0 +1,46 @@
+{
+ "building": "b163",
+ "name": "",
+ "osmRef": "way/192026939",
+ "layout": {
+  "xz": [
+   191.7,
+   27.4
+  ],
+  "heightM": 80.0,
+  "levels": 24,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -26.5,
+    -0.5
+   ],
+   [
+    0.0,
+    26.5
+   ],
+   [
+    26.5,
+    0.5
+   ],
+   [
+    0.0,
+    -26.5
+   ]
+  ],
+  "areaM2": 1404
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "150",
+  "addr:street": "Spear Street",
+  "building": "yes",
+  "height": "80 m"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 80.0,
+  "osm": 80.0
+ }
+}

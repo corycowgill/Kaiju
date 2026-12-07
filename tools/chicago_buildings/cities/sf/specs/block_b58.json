@@ -1,0 +1,95 @@
+{
+ "id": "block_b58",
+ "building": "b58",
+ "name": "595 Market Street",
+ "address": "595 Market Street",
+ "replaces": [
+  "b58"
+ ],
+ "heightM": 125.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#ece8e0",
+  "glass": "#2f3338",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     0.17,
+     -29.2
+    ],
+    [
+     -14.69,
+     -14.54
+    ],
+    [
+     -14.85,
+     14.26
+    ],
+    [
+     0.1,
+     29.28
+    ],
+    [
+     15.13,
+     14.44
+    ],
+    [
+     14.78,
+     -14.52
+    ]
+   ],
+   "min": 0.0,
+   "top": 125.0
+  },
+  {
+   "poly": [
+    [
+     15.13,
+     14.44
+    ],
+    [
+     29.49,
+     0.26
+    ],
+    [
+     14.78,
+     -14.52
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  },
+  {
+   "poly": [
+    [
+     -14.69,
+     -14.54
+    ],
+    [
+     -14.85,
+     14.26
+    ],
+    [
+     -29.23,
+     -0.19
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/941649701",
+  "Wikidata Q4640961",
+  "Wikipedia: 595 Market Street",
+  "Photo: https://commons.wikimedia.org/wiki/File:595_Market_Street.jpg"
+ ],
+ "review": "Photo: white bands and dark ribbon windows."
+}
