@@ -1,0 +1,80 @@
+{
+ "id": "miyabi_sushi",
+ "building": "b385",
+ "name": "Miyabi Sushi",
+ "address": "",
+ "replaces": [
+  "b385"
+ ],
+ "heightM": 8.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d2c6ae",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.0,
+     4.0
+    ],
+    [
+     -9.5,
+     6.0
+    ],
+    [
+     -10.0,
+     2.5
+    ],
+    [
+     20.5,
+     -3.0
+    ],
+    [
+     17.5,
+     -21.0
+    ],
+    [
+     -24.0,
+     -15.0
+    ],
+    [
+     -18.0,
+     22.0
+    ],
+    [
+     24.5,
+     15.0
+    ],
+    [
+     22.0,
+     0.0
+    ],
+    [
+     12.5,
+     1.5
+    ],
+    [
+     13.0,
+     3.5
+    ],
+    [
+     1.5,
+     5.0
+    ]
+   ],
+   "min": 0,
+   "top": 8.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262286620"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

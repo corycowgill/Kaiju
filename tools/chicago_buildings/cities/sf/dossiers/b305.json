@@ -1,0 +1,51 @@
+{
+ "building": "b305",
+ "name": "Nunzio Alioto",
+ "osmRef": "way/229326474",
+ "layout": {
+  "xz": [
+   -205.5,
+   -322.3
+  ],
+  "heightM": 5.5,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    35.0,
+    17.0
+   ],
+   [
+    28.5,
+    -26.0
+   ],
+   [
+    -0.5,
+    -21.5
+   ],
+   [
+    4.0,
+    7.5
+   ],
+   [
+    -30.0,
+    12.5
+   ],
+   [
+    -28.0,
+    26.5
+   ]
+  ],
+  "areaM2": 1756
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Nunzio Alioto",
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 5.5
+ }
+}

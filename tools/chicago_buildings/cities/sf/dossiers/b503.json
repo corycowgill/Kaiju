@@ -1,0 +1,54 @@
+{
+ "building": "b503",
+ "name": "",
+ "osmRef": "way/262743267",
+ "layout": {
+  "xz": [
+   -320.6,
+   -249.1
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    9.0,
+    -4.5
+   ],
+   [
+    8.0,
+    -5.0
+   ],
+   [
+    -9.0,
+    -2.5
+   ],
+   [
+    -10.0,
+    -1.5
+   ],
+   [
+    -8.0,
+    5.0
+   ],
+   [
+    9.5,
+    2.5
+   ]
+  ],
+  "areaM2": 140
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "15",
+  "addr:street": "North View Court",
+  "building": "yes",
+  "height": "6"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 6.0,
+  "osm": 6.0
+ }
+}

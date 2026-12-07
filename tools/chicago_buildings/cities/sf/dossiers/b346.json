@@ -1,0 +1,85 @@
+{
+ "building": "b346",
+ "name": "Hillstone",
+ "osmRef": "way/1414702214",
+ "layout": {
+  "xz": [
+   -11.4,
+   -288.4
+  ],
+  "heightM": 5.0,
+  "levels": 1,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -6.5,
+    -17.5
+   ],
+   [
+    -11.5,
+    -10.5
+   ],
+   [
+    -14.0,
+    -12.0
+   ],
+   [
+    -18.0,
+    -11.5
+   ],
+   [
+    -14.5,
+    13.0
+   ],
+   [
+    -3.5,
+    11.5
+   ],
+   [
+    -2.0,
+    9.0
+   ],
+   [
+    1.5,
+    11.0
+   ],
+   [
+    1.0,
+    13.5
+   ],
+   [
+    5.0,
+    16.5
+   ],
+   [
+    16.5,
+    14.5
+   ],
+   [
+    15.5,
+    8.0
+   ],
+   [
+    20.0,
+    1.0
+   ]
+  ],
+  "areaM2": 793
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hillstone",
+  "addr:housenumber": "1800",
+  "addr:street": "Montgomery Street",
+  "building": "yes",
+  "height": "5",
+  "website": "https://www.hillstonerestaurant.com/",
+  "amenity": "restaurant"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 5.0,
+  "osm": 5.0
+ }
+}

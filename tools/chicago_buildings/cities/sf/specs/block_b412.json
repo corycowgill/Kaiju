@@ -1,0 +1,80 @@
+{
+ "id": "block_b412",
+ "building": "b412",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b412"
+ ],
+ "heightM": 10.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     2.0,
+     -4.5
+    ],
+    [
+     -1.5,
+     -4.0
+    ],
+    [
+     -2.5,
+     -11.0
+    ],
+    [
+     -11.0,
+     -9.5
+    ],
+    [
+     -7.5,
+     14.5
+    ],
+    [
+     11.0,
+     11.5
+    ],
+    [
+     8.0,
+     -11.0
+    ],
+    [
+     6.0,
+     -10.5
+    ],
+    [
+     5.5,
+     -14.0
+    ],
+    [
+     4.0,
+     -13.5
+    ],
+    [
+     4.5,
+     -10.5
+    ],
+    [
+     1.5,
+     -10.0
+    ]
+   ],
+   "min": 0,
+   "top": 10.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262424293"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

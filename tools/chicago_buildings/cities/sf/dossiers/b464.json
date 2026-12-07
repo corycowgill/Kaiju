@@ -1,0 +1,78 @@
+{
+ "building": "b464",
+ "name": "",
+ "osmRef": "way/262430988",
+ "layout": {
+  "xz": [
+   -237.8,
+   -257.4
+  ],
+  "heightM": 7.5,
+  "levels": 2,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -3.5,
+    -8.0
+   ],
+   [
+    -3.5,
+    -7.0
+   ],
+   [
+    -9.5,
+    -6.0
+   ],
+   [
+    -8.0,
+    1.0
+   ],
+   [
+    -4.0,
+    0.5
+   ],
+   [
+    -3.0,
+    8.0
+   ],
+   [
+    9.0,
+    6.5
+   ],
+   [
+    8.0,
+    -1.5
+   ],
+   [
+    2.5,
+    -0.5
+   ],
+   [
+    2.0,
+    -3.5
+   ],
+   [
+    4.0,
+    -4.0
+   ],
+   [
+    3.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 188
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "2508",
+  "addr:street": "Leavenworth Street",
+  "building": "yes",
+  "height": "9"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 7.5,
+  "osm": 9.0
+ }
+}

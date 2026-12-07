@@ -1,0 +1,42 @@
+{
+ "building": "b468",
+ "name": "",
+ "osmRef": "way/1457040875",
+ "layout": {
+  "xz": [
+   -349.3,
+   -256.3
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    25.0,
+    1.5
+   ],
+   [
+    23.5,
+    -9.0
+   ],
+   [
+    -25.5,
+    -1.5
+   ],
+   [
+    -24.0,
+    9.0
+   ]
+  ],
+  "areaM2": 526
+ },
+ "podiums": [],
+ "osm": {
+  "building": "grandstand"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 9.0
+ }
+}

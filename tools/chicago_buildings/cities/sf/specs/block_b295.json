@@ -1,0 +1,96 @@
+{
+ "id": "block_b295",
+ "building": "b295",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b295"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     32.5,
+     -1.0
+    ],
+    [
+     31.5,
+     -8.5
+    ],
+    [
+     24.5,
+     -7.5
+    ],
+    [
+     22.5,
+     -21.5
+    ],
+    [
+     0.0,
+     -18.0
+    ],
+    [
+     -0.5,
+     -23.0
+    ],
+    [
+     -35.0,
+     -17.5
+    ],
+    [
+     -28.5,
+     27.0
+    ],
+    [
+     6.0,
+     22.0
+    ],
+    [
+     6.0,
+     20.0
+    ],
+    [
+     35.0,
+     15.5
+    ],
+    [
+     33.0,
+     3.5
+    ],
+    [
+     10.0,
+     7.0
+    ],
+    [
+     11.0,
+     13.5
+    ],
+    [
+     5.0,
+     14.5
+    ],
+    [
+     3.5,
+     3.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/229326457"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,73 @@
+{
+ "building": "b2338",
+ "name": "Moscone Center Garage",
+ "osmRef": "way/24335195",
+ "layout": {
+  "xz": [
+   90.3,
+   184.0
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -42.0,
+    5.0
+   ],
+   [
+    -5.5,
+    42.5
+   ],
+   [
+    -1.5,
+    38.0
+   ],
+   [
+    -2.0,
+    37.5
+   ],
+   [
+    38.0,
+    -2.0
+   ],
+   [
+    34.0,
+    -6.0
+   ],
+   [
+    38.0,
+    -10.0
+   ],
+   [
+    20.0,
+    -28.0
+   ],
+   [
+    16.5,
+    -24.5
+   ],
+   [
+    2.5,
+    -38.5
+   ]
+  ],
+  "areaM2": 3323
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Moscone Center Garage",
+  "addr:housenumber": "255",
+  "addr:street": "3rd Street",
+  "building": "yes",
+  "height": "17",
+  "website": "https://www.sfmta.com/garages-lots/moscone-center-garage",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 17.0,
+  "osm": 17.0
+ }
+}

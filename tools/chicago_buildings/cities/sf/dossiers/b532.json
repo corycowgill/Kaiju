@@ -1,0 +1,46 @@
+{
+ "building": "b532",
+ "name": "",
+ "osmRef": "way/262743287",
+ "layout": {
+  "xz": [
+   -329.3,
+   -241.2
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    5.0,
+    -6.5
+   ],
+   [
+    -6.5,
+    -5.0
+   ],
+   [
+    -5.0,
+    6.5
+   ],
+   [
+    6.5,
+    5.0
+   ]
+  ],
+  "areaM2": 134
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "2920",
+  "addr:street": "Polk Street",
+  "building": "yes",
+  "height": "9"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 9.0,
+  "osm": 9.0
+ }
+}

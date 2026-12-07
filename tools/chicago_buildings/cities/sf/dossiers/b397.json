@@ -1,0 +1,54 @@
+{
+ "building": "b397",
+ "name": "",
+ "osmRef": "way/93703700",
+ "layout": {
+  "xz": [
+   -110.8,
+   -273.4
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -13.5,
+    22.0
+   ],
+   [
+    19.5,
+    17.0
+   ],
+   [
+    14.0,
+    -17.5
+   ],
+   [
+    -4.0,
+    -15.0
+   ],
+   [
+    -4.5,
+    -19.0
+   ],
+   [
+    -19.5,
+    -16.5
+   ]
+  ],
+  "areaM2": 1229
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "320",
+  "addr:street": "Francisco Street",
+  "building": "yes",
+  "height": "15"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 15.0,
+  "osm": 15.0
+ }
+}

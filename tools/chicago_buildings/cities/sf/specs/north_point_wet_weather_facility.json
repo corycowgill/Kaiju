@@ -1,0 +1,88 @@
+{
+ "id": "north_point_wet_weather_facility",
+ "building": "b318",
+ "name": "North Point Wet Weather Facility",
+ "address": "",
+ "replaces": [
+  "b318"
+ ],
+ "heightM": 6.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b5b0a4",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     56.0,
+     -51.0
+    ],
+    [
+     -69.0,
+     -30.5
+    ],
+    [
+     -63.0,
+     5.5
+    ],
+    [
+     -57.5,
+     4.5
+    ],
+    [
+     -56.0,
+     14.0
+    ],
+    [
+     -61.5,
+     15.0
+    ],
+    [
+     -55.5,
+     51.0
+    ],
+    [
+     50.0,
+     34.0
+    ],
+    [
+     45.0,
+     4.5
+    ],
+    [
+     57.0,
+     2.5
+    ],
+    [
+     53.0,
+     -19.5
+    ],
+    [
+     41.5,
+     -18.0
+    ],
+    [
+     39.0,
+     -35.0
+    ],
+    [
+     58.5,
+     -38.0
+    ]
+   ],
+   "min": 0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/3827661"
+ ],
+ "review": "Known building: windowless treatment plant."
+}

@@ -1,0 +1,64 @@
+{
+ "id": "marriott_vacation_club",
+ "building": "b365",
+ "name": "Marriott Vacation Club",
+ "address": "2620 Jones Street",
+ "replaces": [
+  "b365"
+ ],
+ "heightM": 10.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8cdb5",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -34.5,
+     47.5
+    ],
+    [
+     48.5,
+     34.5
+    ],
+    [
+     42.0,
+     -6.5
+    ],
+    [
+     -18.0,
+     3.0
+    ],
+    [
+     -24.0,
+     -37.0
+    ],
+    [
+     -27.0,
+     -37.0
+    ],
+    [
+     -27.0,
+     -38.0
+    ],
+    [
+     -48.0,
+     -34.5
+    ]
+   ],
+   "min": 0,
+   "top": 10.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/2433918"
+ ],
+ "review": "Known building: cream hotel."
+}

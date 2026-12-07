@@ -1,0 +1,66 @@
+{
+ "building": "b330",
+ "name": "",
+ "osmRef": "way/262749428",
+ "layout": {
+  "xz": [
+   -297.3,
+   -294.8
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m merged x2 (area-weighted)",
+  "footprint": [
+   [
+    21.5,
+    19.0
+   ],
+   [
+    20.5,
+    12.0
+   ],
+   [
+    17.0,
+    12.5
+   ],
+   [
+    13.5,
+    -10.0
+   ],
+   [
+    15.0,
+    -10.0
+   ],
+   [
+    13.0,
+    -23.5
+   ],
+   [
+    -3.5,
+    -21.0
+   ],
+   [
+    -3.5,
+    -20.0
+   ],
+   [
+    -21.0,
+    -17.5
+   ],
+   [
+    -14.5,
+    24.0
+   ]
+  ],
+  "areaM2": 1446
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 9.5
+ }
+}

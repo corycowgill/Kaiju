@@ -14,7 +14,9 @@ CITIES = {
                 'heroes': 'src/levels/chicago_heroes.js', 'const': 'CHICAGO', 'data': HERE},
     'sf': {'layout': 'sf_layout.json', 'glb': 'assets/buildings/sf/heroes', 'prefix': 'heroes/',
            'heroes': 'src/levels/sf_heroes.js', 'const': 'SF', 'data': os.path.join(HERE, 'cities', 'sf'),
-           'kx': 88078.7, 'kz': 110992.5},
+           'kx': 88078.7, 'kz': 110992.5,
+           # Districts done in full whatever their height (queue.py): every block of 120 m2 and up
+           'also': {'zones': ['fishermans_wharf'], 'name': r'moscone', 'minAreaM2': 120}},
 }
 CFG = CITIES[CITY]
 DATA = CFG['data']

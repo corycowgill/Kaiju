@@ -1,0 +1,56 @@
+{
+ "id": "block_b483",
+ "building": "b483",
+ "name": "929 Bay Street",
+ "address": "929 Bay Street",
+ "replaces": [
+  "b483"
+ ],
+ "heightM": 5.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     8.0,
+     -6.0
+    ],
+    [
+     -2.0,
+     -4.5
+    ],
+    [
+     -2.0,
+     -3.0
+    ],
+    [
+     -9.5,
+     -2.0
+    ],
+    [
+     -7.0,
+     5.5
+    ],
+    [
+     9.5,
+     3.0
+    ]
+   ],
+   "min": 0,
+   "top": 5.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262743305"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,144 @@
+{
+ "building": "b297",
+ "name": "Dolphin Club",
+ "osmRef": "way/288391828",
+ "layout": {
+  "xz": [
+   -297.0,
+   -329.0
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "osm:height+osm:levels merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -7.5,
+    21.0
+   ],
+   [
+    -4.0,
+    20.5
+   ],
+   [
+    -3.5,
+    23.0
+   ],
+   [
+    19.5,
+    18.5
+   ],
+   [
+    13.5,
+    -14.5
+   ],
+   [
+    10.5,
+    -14.5
+   ],
+   [
+    9.5,
+    -23.5
+   ],
+   [
+    2.0,
+    -22.5
+   ],
+   [
+    3.5,
+    -13.0
+   ],
+   [
+    7.5,
+    -14.0
+   ],
+   [
+    8.5,
+    -9.5
+   ],
+   [
+    -3.5,
+    -7.5
+   ],
+   [
+    -2.0,
+    1.5
+   ],
+   [
+    -10.0,
+    3.0
+   ],
+   [
+    -11.5,
+    1.5
+   ],
+   [
+    -14.0,
+    2.0
+   ],
+   [
+    -15.0,
+    4.0
+   ],
+   [
+    -14.5,
+    6.0
+   ],
+   [
+    -13.5,
+    7.0
+   ],
+   [
+    -10.5,
+    22.5
+   ],
+   [
+    -7.0,
+    22.0
+   ]
+  ],
+  "areaM2": 880
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Dolphin Club",
+  "addr:housenumber": "502",
+  "addr:street": "Jefferson Street",
+  "building": "yes",
+  "building:levels": "2",
+  "wikidata": "Q12009948"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q12009948",
+  "label": "Dolphin Club",
+  "description": "athletic club in San Francisco, California",
+  "year": "1877",
+  "images": [
+   "Dolphin Club rowboat in early morning light with oars and flotation seats.jpg",
+   "Dolphin club boat room.jpg",
+   "Dolphin club front.jpg"
+  ],
+  "commonsCategory": "Dolphin Club (San Francisco)",
+  "enwiki": "Dolphin Club (San Francisco)"
+ },
+ "wikipedia": {
+  "title": "Dolphin Club (San Francisco)",
+  "infoboxImage": "Dolphin club front.jpg",
+  "lead": "The Dolphin Club, also known as the Dolphin Swimming and Boating Club, is an athletic club in San Francisco, California. It caters to open water swimming, rowing, kayaking, stand up paddleboarding, and 4-wall handball.\n\nThe clubhouse and boat house buildings are owned by the San Francisco Recreation & Parks Department and leased to the club. The club had 1,000 members in 2010, and claims 1,500 members today."
+ },
+ "photos": [
+  {
+   "file": "Dolphin Club rowboat in early morning light with oars and flotation seats.jpg",
+   "cache": "photos/b297_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dolphin_Club_rowboat_in_early_morning_light_with_oars_and_flotation_seats.jpg"
+  },
+  {
+   "file": "Dolphin club boat room.jpg",
+   "cache": "photos/b297_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dolphin_club_boat_room.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 8.0
+ }
+}

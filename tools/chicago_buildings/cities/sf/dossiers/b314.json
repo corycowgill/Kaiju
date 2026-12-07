@@ -1,0 +1,59 @@
+{
+ "building": "b314",
+ "name": "Alan O.Friedland North Shore Pump Station",
+ "osmRef": "way/588519103",
+ "layout": {
+  "xz": [
+   -52.9,
+   -310.2
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    13.0,
+    14.5
+   ],
+   [
+    12.0,
+    8.0
+   ],
+   [
+    11.5,
+    8.0
+   ],
+   [
+    11.0,
+    5.5
+   ],
+   [
+    12.0,
+    5.5
+   ],
+   [
+    8.0,
+    -17.5
+   ],
+   [
+    -13.5,
+    -14.0
+   ],
+   [
+    -8.0,
+    18.0
+   ]
+  ],
+  "areaM2": 702
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Alan O.Friedland North Shore Pump Station",
+  "building": "industrial"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 9.5
+ }
+}

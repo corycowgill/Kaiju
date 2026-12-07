@@ -1,0 +1,48 @@
+{
+ "id": "northpoint_center",
+ "building": "b333",
+ "name": "Northpoint Center",
+ "address": "",
+ "replaces": [
+  "b333"
+ ],
+ "heightM": 5.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b8a0",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     57.0,
+     -51.0
+    ],
+    [
+     -69.0,
+     -32.0
+    ],
+    [
+     -56.5,
+     51.0
+    ],
+    [
+     69.5,
+     32.0
+    ]
+   ],
+   "min": 0,
+   "top": 5.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/93420037"
+ ],
+ "review": "Known building: low shopping centre."
+}

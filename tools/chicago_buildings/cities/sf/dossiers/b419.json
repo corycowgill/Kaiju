@@ -1,0 +1,62 @@
+{
+ "building": "b419",
+ "name": "",
+ "osmRef": "way/939540673",
+ "layout": {
+  "xz": [
+   -299.5,
+   -267.5
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -6.0,
+    2.0
+   ],
+   [
+    -5.5,
+    7.5
+   ],
+   [
+    -4.5,
+    9.0
+   ],
+   [
+    8.0,
+    6.5
+   ],
+   [
+    5.0,
+    -8.5
+   ],
+   [
+    3.0,
+    -8.0
+   ],
+   [
+    3.5,
+    -7.5
+   ],
+   [
+    -6.0,
+    -5.5
+   ],
+   [
+    -4.5,
+    2.0
+   ]
+  ],
+  "areaM2": 179
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 9.0
+ }
+}

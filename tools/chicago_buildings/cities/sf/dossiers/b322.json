@@ -1,0 +1,50 @@
+{
+ "building": "b322",
+ "name": "",
+ "osmRef": "way/738027035",
+ "layout": {
+  "xz": [
+   64.2,
+   -301.8
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    5.5,
+    14.0
+   ],
+   [
+    9.0,
+    -13.0
+   ],
+   [
+    -6.0,
+    -14.5
+   ],
+   [
+    -9.0,
+    8.0
+   ],
+   [
+    -7.5,
+    8.0
+   ],
+   [
+    -8.0,
+    12.5
+   ]
+  ],
+  "areaM2": 404
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 6.0
+ }
+}

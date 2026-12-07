@@ -1,0 +1,84 @@
+{
+ "building": "b288",
+ "name": "Pier 39 Garage",
+ "osmRef": "way/27570851",
+ "layout": {
+  "xz": [
+   -125.7,
+   -336.6
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m merged x2 (area-weighted)",
+  "footprint": [
+   [
+    59.0,
+    -5.0
+   ],
+   [
+    57.5,
+    -14.5
+   ],
+   [
+    38.0,
+    -11.5
+   ],
+   [
+    37.0,
+    -15.5
+   ],
+   [
+    -2.5,
+    -9.5
+   ],
+   [
+    -5.0,
+    -25.0
+   ],
+   [
+    -19.5,
+    -22.5
+   ],
+   [
+    -20.5,
+    -27.5
+   ],
+   [
+    -58.0,
+    -21.5
+   ],
+   [
+    -57.0,
+    -16.0
+   ],
+   [
+    -62.0,
+    -15.0
+   ],
+   [
+    -53.0,
+    40.0
+   ],
+   [
+    58.5,
+    22.0
+   ],
+   [
+    54.5,
+    -4.5
+   ]
+  ],
+  "areaM2": 5678
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Pier 39 Garage",
+  "building": "yes",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

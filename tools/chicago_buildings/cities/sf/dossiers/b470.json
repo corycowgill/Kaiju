@@ -1,0 +1,62 @@
+{
+ "building": "b470",
+ "name": "",
+ "osmRef": "way/262426320",
+ "layout": {
+  "xz": [
+   -267.5,
+   -254.4
+  ],
+  "heightM": 7.5,
+  "levels": 2,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    13.5,
+    -10.0
+   ],
+   [
+    -28.5,
+    -3.0
+   ],
+   [
+    -26.5,
+    8.5
+   ],
+   [
+    15.0,
+    2.0
+   ],
+   [
+    15.5,
+    5.0
+   ],
+   [
+    28.5,
+    3.0
+   ],
+   [
+    27.5,
+    -4.5
+   ],
+   [
+    14.5,
+    -2.5
+   ]
+  ],
+  "areaM2": 603
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "2540;2542;2544;2546;2548;2550",
+  "addr:street": "Hyde Street",
+  "building": "yes",
+  "height": "8"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 7.5,
+  "osm": 8.0
+ }
+}

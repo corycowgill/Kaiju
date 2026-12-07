@@ -1,0 +1,51 @@
+{
+ "id": "castagnolas",
+ "building": "b286",
+ "name": "Castagnola's",
+ "address": "",
+ "replaces": [
+  "b286"
+ ],
+ "heightM": 8.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#efece2",
+  "glass": "#333a40",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     16.0,
+     10.0
+    ],
+    [
+     12.0,
+     -14.5
+    ],
+    [
+     -16.0,
+     -10.0
+    ],
+    [
+     -12.0,
+     14.5
+    ]
+   ],
+   "min": 0,
+   "top": 8.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/229326454",
+  "Wikidata Q16890102",
+  "Wikipedia: Castagnola's",
+  "Photo: https://commons.wikimedia.org/wiki/File:Castagnola%27s.jpg"
+ ],
+ "review": "Photo: white restaurant with a tiled roof and long windows."
+}

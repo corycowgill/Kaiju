@@ -1,0 +1,48 @@
+{
+ "id": "block_b417",
+ "building": "b417",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b417"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     0.0,
+     34.5
+    ],
+    [
+     11.0,
+     32.5
+    ],
+    [
+     0.5,
+     -34.0
+    ],
+    [
+     -10.5,
+     -32.5
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/93422640"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

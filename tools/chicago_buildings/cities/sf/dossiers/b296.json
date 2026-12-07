@@ -1,0 +1,55 @@
+{
+ "building": "b296",
+ "name": "Capurro's",
+ "osmRef": "way/288391839",
+ "layout": {
+  "xz": [
+   -276.1,
+   -329.2
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m merged x2 (area-weighted)",
+  "footprint": [
+   [
+    18.5,
+    6.5
+   ],
+   [
+    15.5,
+    -12.0
+   ],
+   [
+    6.0,
+    -10.5
+   ],
+   [
+    6.0,
+    -8.5
+   ],
+   [
+    -18.0,
+    -4.5
+   ],
+   [
+    -15.5,
+    12.0
+   ]
+  ],
+  "areaM2": 595
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Capurro's",
+  "addr:housenumber": "498",
+  "addr:street": "Jefferson Street",
+  "building": "retail",
+  "website": "https://capurros.com/",
+  "amenity": "restaurant"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 6.0
+ }
+}

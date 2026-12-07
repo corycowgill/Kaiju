@@ -1,0 +1,102 @@
+{
+ "building": "b2417",
+ "name": "Moscone Convention Center Ballroom",
+ "osmRef": "way/288716387",
+ "layout": {
+  "xz": [
+   79.7,
+   204.3
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -18.5,
+    -54.0
+   ],
+   [
+    -45.0,
+    -27.5
+   ],
+   [
+    -44.5,
+    -26.5
+   ],
+   [
+    -62.5,
+    -8.5
+   ],
+   [
+    -1.5,
+    50.5
+   ],
+   [
+    9.5,
+    63.0
+   ],
+   [
+    54.0,
+    18.0
+   ],
+   [
+    26.5,
+    -9.0
+   ],
+   [
+    28.5,
+    -11.0
+   ],
+   [
+    30.0,
+    -9.5
+   ],
+   [
+    29.5,
+    -16.5
+   ],
+   [
+    27.0,
+    -24.0
+   ],
+   [
+    23.0,
+    -30.0
+   ],
+   [
+    15.0,
+    -36.0
+   ],
+   [
+    7.5,
+    -38.5
+   ],
+   [
+    0.5,
+    -39.0
+   ],
+   [
+    2.0,
+    -37.5
+   ],
+   [
+    0.0,
+    -35.0
+   ]
+  ],
+  "areaM2": 6748
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Moscone Convention Center Ballroom",
+  "building": "yes",
+  "height": "12",
+  "amenity": "conference_centre"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 12.0,
+  "osm": 12.0
+ }
+}

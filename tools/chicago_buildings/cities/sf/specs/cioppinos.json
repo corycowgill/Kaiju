@@ -1,0 +1,80 @@
+{
+ "id": "cioppinos",
+ "building": "b290",
+ "name": "Cioppino's",
+ "address": "",
+ "replaces": [
+  "b290"
+ ],
+ "heightM": 7.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e8e2d0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.5,
+     -18.5
+    ],
+    [
+     -5.0,
+     -17.0
+    ],
+    [
+     -16.0,
+     -15.0
+    ],
+    [
+     -16.0,
+     -14.0
+    ],
+    [
+     -36.0,
+     -11.0
+    ],
+    [
+     -31.5,
+     19.5
+    ],
+    [
+     13.0,
+     13.5
+    ],
+    [
+     13.5,
+     17.5
+    ],
+    [
+     36.0,
+     14.0
+    ],
+    [
+     31.5,
+     -16.5
+    ],
+    [
+     8.5,
+     -13.0
+    ],
+    [
+     7.5,
+     -20.5
+    ]
+   ],
+   "min": 0,
+   "top": 7.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/229326468"
+ ],
+ "review": "Known building: cream restaurant."
+}

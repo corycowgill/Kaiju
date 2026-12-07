@@ -1,0 +1,74 @@
+{
+ "building": "b315",
+ "name": "",
+ "osmRef": "way/288393257",
+ "layout": {
+  "xz": [
+   -238.8,
+   -307.8
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -13.5,
+    -1.5
+   ],
+   [
+    -13.5,
+    -0.5
+   ],
+   [
+    -19.5,
+    -0.5
+   ],
+   [
+    -20.5,
+    1.5
+   ],
+   [
+    -19.0,
+    3.5
+   ],
+   [
+    15.5,
+    15.0
+   ],
+   [
+    19.0,
+    4.5
+   ],
+   [
+    14.5,
+    3.0
+   ],
+   [
+    13.5,
+    -5.0
+   ],
+   [
+    10.5,
+    -4.5
+   ],
+   [
+    10.5,
+    -5.5
+   ]
+  ],
+  "areaM2": 442
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "555;567",
+  "addr:street": "Beach Street",
+  "building": "yes",
+  "height": "13"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 13.0,
+  "osm": 13.0
+ }
+}

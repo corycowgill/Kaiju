@@ -1,0 +1,76 @@
+{
+ "building": "b412",
+ "name": "",
+ "osmRef": "way/262424293",
+ "layout": {
+  "xz": [
+   -262.2,
+   -268.9
+  ],
+  "heightM": 8.5,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+heuristic:neighbour-median+osm:height merged x3 (area-weighted)",
+  "footprint": [
+   [
+    2.0,
+    -4.5
+   ],
+   [
+    -1.5,
+    -4.0
+   ],
+   [
+    -2.5,
+    -11.0
+   ],
+   [
+    -11.0,
+    -9.5
+   ],
+   [
+    -7.5,
+    14.5
+   ],
+   [
+    11.0,
+    11.5
+   ],
+   [
+    8.0,
+    -11.0
+   ],
+   [
+    6.0,
+    -10.5
+   ],
+   [
+    5.5,
+    -14.0
+   ],
+   [
+    4.0,
+    -13.5
+   ],
+   [
+    4.5,
+    -10.5
+   ],
+   [
+    1.5,
+    -10.0
+   ]
+  ],
+  "areaM2": 427
+ },
+ "podiums": [],
+ "osm": {
+  "building": "apartments",
+  "height": "10"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 8.5,
+  "osm": 10.0
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "building": "b248",
+ "name": "",
+ "osmRef": "way/1237037627",
+ "layout": {
+  "xz": [
+   -244.3,
+   -392.5
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -10.5,
+    -1.5
+   ],
+   [
+    3.5,
+    10.0
+   ],
+   [
+    10.5,
+    2.0
+   ],
+   [
+    -3.5,
+    -10.0
+   ]
+  ],
+  "areaM2": 198
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

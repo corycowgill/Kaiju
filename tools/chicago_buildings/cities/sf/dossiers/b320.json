@@ -1,0 +1,68 @@
+{
+ "building": "b320",
+ "name": "International Longshoremen's & Warehousemen's Union Local 10",
+ "osmRef": "way/93703734",
+ "layout": {
+  "xz": [
+   -175.9,
+   -305.7
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -24.5,
+    -8.5
+   ],
+   [
+    -23.5,
+    1.5
+   ],
+   [
+    -25.5,
+    3.5
+   ],
+   [
+    14.5,
+    18.5
+   ],
+   [
+    23.0,
+    11.5
+   ],
+   [
+    21.0,
+    -4.5
+   ],
+   [
+    11.0,
+    2.0
+   ],
+   [
+    -12.0,
+    -7.0
+   ],
+   [
+    -13.0,
+    -16.5
+   ]
+  ],
+  "areaM2": 778
+ },
+ "podiums": [],
+ "osm": {
+  "name": "International Longshoremen's & Warehousemen's Union Local 10",
+  "addr:housenumber": "400",
+  "addr:street": "North Point Street",
+  "building": "yes",
+  "height": "7",
+  "amenity": "social_centre"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 7.0,
+  "osm": 7.0
+ }
+}

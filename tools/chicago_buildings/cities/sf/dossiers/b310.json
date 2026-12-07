@@ -1,0 +1,64 @@
+{
+ "building": "b310",
+ "name": "Argonaut Hotel",
+ "osmRef": "way/25372348",
+ "layout": {
+  "xz": [
+   -277.4,
+   -314.9
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    33.5,
+    36.5
+   ],
+   [
+    20.0,
+    -46.0
+   ],
+   [
+    -33.5,
+    -37.0
+   ],
+   [
+    -20.5,
+    45.5
+   ]
+  ],
+  "areaM2": 4554
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Argonaut Hotel",
+  "addr:housenumber": "495",
+  "addr:street": "Jefferson Street",
+  "building": "yes",
+  "height": "12",
+  "wikidata": "Q111393378",
+  "website": "https://www.argonauthotel.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393378",
+  "label": "Argonaut Hotel, a Noble House Hotel",
+  "description": "hotel in San Francisco, United States",
+  "images": [
+   "Argonaut Hotel, San Francisco, California, US.jpg"
+  ]
+ },
+ "photos": [
+  {
+   "file": "Argonaut Hotel, San Francisco, California, US.jpg",
+   "cache": "photos/b310_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Argonaut_Hotel%2C_San_Francisco%2C_California%2C_US.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 12.0,
+  "osm": 12.0
+ }
+}

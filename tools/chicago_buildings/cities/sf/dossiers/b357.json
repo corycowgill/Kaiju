@@ -1,0 +1,44 @@
+{
+ "building": "b357",
+ "name": "",
+ "osmRef": "way/93703765",
+ "layout": {
+  "xz": [
+   -184.5,
+   -283.7
+  ],
+  "heightM": 4.0,
+  "levels": 1,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -10.0,
+    -3.5
+   ],
+   [
+    -9.0,
+    6.0
+   ],
+   [
+    10.0,
+    3.0
+   ],
+   [
+    8.5,
+    -6.0
+   ]
+  ],
+  "areaM2": 177
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "4"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 4.0,
+  "osm": 4.0
+ }
+}

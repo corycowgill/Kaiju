@@ -1,0 +1,44 @@
+{
+ "building": "b317",
+ "name": "",
+ "osmRef": "way/288478656",
+ "layout": {
+  "xz": [
+   -87.6,
+   -306.1
+  ],
+  "heightM": 5.0,
+  "levels": 1,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    4.0,
+    -25.0
+   ],
+   [
+    -11.0,
+    -22.5
+   ],
+   [
+    -3.5,
+    24.5
+   ],
+   [
+    11.5,
+    22.0
+   ]
+  ],
+  "areaM2": 724
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "5"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 5.0,
+  "osm": 5.0
+ }
+}

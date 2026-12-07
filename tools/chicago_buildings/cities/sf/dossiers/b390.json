@@ -1,0 +1,81 @@
+{
+ "building": "b390",
+ "name": "",
+ "osmRef": "way/197397824",
+ "layout": {
+  "xz": [
+   -124.3,
+   -275.4
+  ],
+  "heightM": 8.5,
+  "levels": 2,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -26.0,
+    -39.0
+   ],
+   [
+    -11.0,
+    45.0
+   ],
+   [
+    17.0,
+    40.0
+   ],
+   [
+    18.0,
+    41.0
+   ],
+   [
+    20.0,
+    40.5
+   ],
+   [
+    20.5,
+    38.5
+   ],
+   [
+    22.0,
+    40.0
+   ],
+   [
+    25.0,
+    39.0
+   ],
+   [
+    21.5,
+    18.0
+   ],
+   [
+    13.0,
+    19.5
+   ],
+   [
+    3.0,
+    -44.0
+   ]
+  ],
+  "areaM2": 2621
+ },
+ "podiums": [],
+ "osm": {
+  "old_name": "North Point Theatre",
+  "addr:housenumber": "2929",
+  "addr:street": "Powell Street",
+  "building": "yes",
+  "height": "9",
+  "wikidata": "Q44634588"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q44634588",
+  "label": "Northpoint Theatre",
+  "description": "former movie theater in San Francisco, California, United States"
+ },
+ "photos": [],
+ "heights": {
+  "layout": 8.5,
+  "osm": 9.0
+ }
+}

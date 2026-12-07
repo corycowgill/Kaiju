@@ -1,0 +1,46 @@
+{
+ "building": "b529",
+ "name": "",
+ "osmRef": "way/262743284",
+ "layout": {
+  "xz": [
+   -305.9,
+   -242.4
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -3.5,
+    7.5
+   ],
+   [
+    5.5,
+    6.5
+   ],
+   [
+    3.5,
+    -7.5
+   ],
+   [
+    -5.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 128
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1000",
+  "addr:street": "Francisco Street",
+  "building": "yes",
+  "height": "10"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 10.0,
+  "osm": 10.0
+ }
+}

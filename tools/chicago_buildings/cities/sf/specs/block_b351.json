@@ -1,0 +1,112 @@
+{
+ "id": "block_b351",
+ "building": "b351",
+ "name": "870 North Point Street",
+ "address": "870 North Point Street",
+ "replaces": [
+  "b351"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8ccc8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.0,
+     -19.5
+    ],
+    [
+     -10.0,
+     22.0
+    ],
+    [
+     -5.5,
+     22.5
+    ],
+    [
+     -5.0,
+     21.5
+    ],
+    [
+     -3.0,
+     21.0
+    ],
+    [
+     -3.5,
+     19.0
+    ],
+    [
+     -0.5,
+     18.5
+    ],
+    [
+     0.0,
+     20.5
+    ],
+    [
+     1.5,
+     21.0
+    ],
+    [
+     3.0,
+     21.0
+    ],
+    [
+     3.5,
+     20.0
+    ],
+    [
+     6.5,
+     20.0
+    ],
+    [
+     16.5,
+     18.0
+    ],
+    [
+     12.0,
+     -8.0
+    ],
+    [
+     5.0,
+     -7.0
+    ],
+    [
+     6.0,
+     0.5
+    ],
+    [
+     2.5,
+     1.0
+    ],
+    [
+     2.0,
+     -1.0
+    ],
+    [
+     -3.5,
+     0.0
+    ],
+    [
+     -6.5,
+     -21.0
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262749422"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

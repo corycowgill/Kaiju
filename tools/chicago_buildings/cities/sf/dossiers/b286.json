@@ -1,0 +1,67 @@
+{
+ "building": "b286",
+ "name": "Castagnola's",
+ "osmRef": "way/229326454",
+ "layout": {
+  "xz": [
+   -230.1,
+   -337.5
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    16.0,
+    10.0
+   ],
+   [
+    12.0,
+    -14.5
+   ],
+   [
+    -16.0,
+    -10.0
+   ],
+   [
+    -12.0,
+    14.5
+   ]
+  ],
+  "areaM2": 704
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Castagnola's",
+  "building": "yes",
+  "height": "8",
+  "building:levels": "2",
+  "wikidata": "Q16890102",
+  "website": "http://www.castagnolassf.com/home.html"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q16890102",
+  "label": "Castagnola's",
+  "description": "Defunct restaurant in San Francisco, California, U.S.",
+  "images": [
+   "Castagnola's.jpg"
+  ],
+  "enwiki": "Castagnola's"
+ },
+ "wikipedia": {
+  "title": "Castagnola's",
+  "lead": "Castagnola's was a historical restaurant in San Francisco, California, in the city's Fisherman's Wharf at 286 Jefferson Street. The restaurant was famous for its crab cocktail. It was the oldest restaurant on the Wharf."
+ },
+ "photos": [
+  {
+   "file": "Castagnola's.jpg",
+   "cache": "photos/b286_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Castagnola%27s.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 8.0,
+  "osm": 8.0
+ }
+}

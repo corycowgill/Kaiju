@@ -1,0 +1,89 @@
+{
+ "building": "b326",
+ "name": "National Maritime Museum",
+ "osmRef": "way/32839686",
+ "layout": {
+  "xz": [
+   -341.7,
+   -297.6
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -36.0,
+    -1.5
+   ],
+   [
+    -38.0,
+    2.0
+   ],
+   [
+    -38.5,
+    6.0
+   ],
+   [
+    -37.0,
+    10.0
+   ],
+   [
+    -34.0,
+    12.5
+   ],
+   [
+    -30.0,
+    13.0
+   ],
+   [
+    33.0,
+    3.0
+   ],
+   [
+    36.0,
+    1.0
+   ],
+   [
+    38.0,
+    -2.0
+   ],
+   [
+    38.0,
+    -6.0
+   ],
+   [
+    36.5,
+    -10.0
+   ],
+   [
+    33.5,
+    -13.0
+   ],
+   [
+    30.0,
+    -13.5
+   ],
+   [
+    -33.0,
+    -3.0
+   ]
+  ],
+  "areaM2": 1223
+ },
+ "podiums": [],
+ "osm": {
+  "name": "National Maritime Museum",
+  "alt_name": "Sala Burton Building",
+  "building": "yes",
+  "height": "10",
+  "start_date": "1936",
+  "website": "https://www.nps.gov/safr/planyourvisit/maritime-museum.htm",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 10.0,
+  "osm": 10.0
+ }
+}

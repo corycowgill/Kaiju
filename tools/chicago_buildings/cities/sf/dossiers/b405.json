@@ -1,0 +1,70 @@
+{
+ "building": "b405",
+ "name": "",
+ "osmRef": "way/262746401",
+ "layout": {
+  "xz": [
+   -303.4,
+   -269.8
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -12.5,
+    -12.5
+   ],
+   [
+    -7.5,
+    15.5
+   ],
+   [
+    -2.5,
+    14.5
+   ],
+   [
+    -2.5,
+    13.5
+   ],
+   [
+    1.5,
+    13.0
+   ],
+   [
+    2.0,
+    14.0
+   ],
+   [
+    8.0,
+    13.0
+   ],
+   [
+    7.0,
+    7.0
+   ],
+   [
+    11.0,
+    6.5
+   ],
+   [
+    7.0,
+    -16.0
+   ]
+  ],
+  "areaM2": 537
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "2946;2948",
+  "addr:street": "Larkin Street",
+  "building": "yes",
+  "height": "11"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 11.0,
+  "osm": 11.0
+ }
+}

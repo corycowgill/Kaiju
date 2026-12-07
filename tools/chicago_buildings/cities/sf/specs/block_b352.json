@@ -1,0 +1,48 @@
+{
+ "id": "block_b352",
+ "building": "b352",
+ "name": "842;844 North Point Street",
+ "address": "842;844 North Point Street",
+ "replaces": [
+  "b352"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.5,
+     14.0
+    ],
+    [
+     9.0,
+     11.5
+    ],
+    [
+     4.5,
+     -14.5
+    ],
+    [
+     -8.5,
+     -12.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262749430"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

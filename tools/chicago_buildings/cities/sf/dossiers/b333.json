@@ -1,0 +1,45 @@
+{
+ "building": "b333",
+ "name": "Northpoint Center",
+ "osmRef": "way/93420037",
+ "layout": {
+  "xz": [
+   -147.6,
+   -293.1
+  ],
+  "heightM": 5.0,
+  "levels": 1,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    57.0,
+    -51.0
+   ],
+   [
+    -69.0,
+    -32.0
+   ],
+   [
+    -56.5,
+    51.0
+   ],
+   [
+    69.5,
+    32.0
+   ]
+  ],
+  "areaM2": 10696
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Northpoint Center",
+  "building": "yes",
+  "height": "5"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 5.0,
+  "osm": 5.0
+ }
+}

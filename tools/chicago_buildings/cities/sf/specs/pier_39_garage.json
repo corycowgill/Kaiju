@@ -1,0 +1,87 @@
+{
+ "id": "pier_39_garage",
+ "building": "b288",
+ "name": "Pier 39 Garage",
+ "address": "",
+ "replaces": [
+  "b288"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "garage",
+  "wall": "#b5b1a7",
+  "glass": "#1f2123",
+  "floorM": 3.2,
+  "bayM": 2.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     59.0,
+     -5.0
+    ],
+    [
+     57.5,
+     -14.5
+    ],
+    [
+     38.0,
+     -11.5
+    ],
+    [
+     37.0,
+     -15.5
+    ],
+    [
+     -2.5,
+     -9.5
+    ],
+    [
+     -5.0,
+     -25.0
+    ],
+    [
+     -19.5,
+     -22.5
+    ],
+    [
+     -20.5,
+     -27.5
+    ],
+    [
+     -58.0,
+     -21.5
+    ],
+    [
+     -57.0,
+     -16.0
+    ],
+    [
+     -62.0,
+     -15.0
+    ],
+    [
+     -53.0,
+     40.0
+    ],
+    [
+     58.5,
+     22.0
+    ],
+    [
+     54.5,
+     -4.5
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/27570851"
+ ],
+ "review": "Known building: parking garage."
+}

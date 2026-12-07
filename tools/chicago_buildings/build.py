@@ -416,6 +416,6 @@ for i in ids:
     info = build(spec)
     built[i] = info
     print(f"BUILT {i}: {info['bboxM'][0]:.0f} x {info['bboxM'][2]:.0f} x {info['bboxM'][1]:.0f} m, {info['tris']} tris, {info['kb']} KB")
-with open(BUILT, 'w') as f:
-    json.dump(dict(sorted(built.items())), f, indent=1)
-    f.write('\n')
+    with open(BUILT, 'w') as f:   # after every building, so a stopped run keeps its record
+        json.dump(dict(sorted(built.items())), f, indent=1)
+        f.write('\n')

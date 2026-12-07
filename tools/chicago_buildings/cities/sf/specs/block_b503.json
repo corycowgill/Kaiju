@@ -1,0 +1,56 @@
+{
+ "id": "block_b503",
+ "building": "b503",
+ "name": "15 North View Court",
+ "address": "15 North View Court",
+ "replaces": [
+  "b503"
+ ],
+ "heightM": 6.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e2d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     9.0,
+     -4.5
+    ],
+    [
+     8.0,
+     -5.0
+    ],
+    [
+     -9.0,
+     -2.5
+    ],
+    [
+     -10.0,
+     -1.5
+    ],
+    [
+     -8.0,
+     5.0
+    ],
+    [
+     9.5,
+     2.5
+    ]
+   ],
+   "min": 0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262743267"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

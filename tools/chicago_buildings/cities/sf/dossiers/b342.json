@@ -1,0 +1,42 @@
+{
+ "building": "b342",
+ "name": "",
+ "osmRef": "way/93703702",
+ "layout": {
+  "xz": [
+   -54.2,
+   -289.5
+  ],
+  "heightM": 8.5,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    21.5,
+    9.5
+   ],
+   [
+    17.0,
+    -16.0
+   ],
+   [
+    -21.0,
+    -9.5
+   ],
+   [
+    -17.0,
+    16.0
+   ]
+  ],
+  "areaM2": 1003
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 8.5
+ }
+}

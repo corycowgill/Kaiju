@@ -1,0 +1,72 @@
+{
+ "id": "block_b514",
+ "building": "b514",
+ "name": "888 Francisco Street",
+ "address": "888 Francisco Street",
+ "replaces": [
+  "b514"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.0,
+     -3.0
+    ],
+    [
+     -4.5,
+     9.5
+    ],
+    [
+     -0.5,
+     9.0
+    ],
+    [
+     -0.5,
+     11.0
+    ],
+    [
+     8.0,
+     9.5
+    ],
+    [
+     5.5,
+     -7.5
+    ],
+    [
+     4.5,
+     -7.5
+    ],
+    [
+     3.5,
+     -11.5
+    ],
+    [
+     -3.0,
+     -10.5
+    ],
+    [
+     -2.5,
+     -3.5
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262426324"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,48 @@
+{
+ "id": "block_b248",
+ "building": "b248",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b248"
+ ],
+ "heightM": 10.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.5,
+     -1.5
+    ],
+    [
+     3.5,
+     10.0
+    ],
+    [
+     10.5,
+     2.0
+    ],
+    [
+     -3.5,
+     -10.0
+    ]
+   ],
+   "min": 0,
+   "top": 10.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1237037627"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

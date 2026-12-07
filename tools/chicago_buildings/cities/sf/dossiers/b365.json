@@ -1,0 +1,63 @@
+{
+ "building": "b365",
+ "name": "Marriott Vacation Club",
+ "osmRef": "relation/2433918",
+ "layout": {
+  "xz": [
+   -210.2,
+   -283.6
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -34.5,
+    47.5
+   ],
+   [
+    48.5,
+    34.5
+   ],
+   [
+    42.0,
+    -6.5
+   ],
+   [
+    -18.0,
+    3.0
+   ],
+   [
+    -24.0,
+    -37.0
+   ],
+   [
+    -27.0,
+    -37.0
+   ],
+   [
+    -27.0,
+    -38.0
+   ],
+   [
+    -48.0,
+    -34.5
+   ]
+  ],
+  "areaM2": 4479
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Marriott Vacation Club",
+  "addr:housenumber": "2620",
+  "addr:street": "Jones Street",
+  "building": "yes",
+  "website": "https://www.marriott.com/en-us/hotels/sfovm-marriott-vacation-club-san-francisco/overview/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

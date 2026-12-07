@@ -1,0 +1,68 @@
+{
+ "id": "block_b262",
+ "building": "b262",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b262"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#eeeae0",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     2.0,
+     -12.0
+    ],
+    [
+     -7.5,
+     6.5
+    ],
+    [
+     -6.5,
+     6.5
+    ],
+    [
+     -8.0,
+     9.5
+    ],
+    [
+     -2.5,
+     12.0
+    ],
+    [
+     -1.0,
+     9.5
+    ],
+    [
+     0.0,
+     10.0
+    ],
+    [
+     9.0,
+     -8.5
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/288472570",
+  "Wikidata Q60775538",
+  "Wikipedia: Pier 43 Ferry Arch",
+  "Photo: https://commons.wikimedia.org/wiki/File:San_Francisco_19_%284256072233%29.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:Pier_43_Ferry_Arch_-_San_Francisco%2C_CA_-_DSC03079.jpg"
+ ],
+ "review": "Photo: white ferry arch headhouse."
+}

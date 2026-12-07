@@ -1,0 +1,71 @@
+{
+ "id": "moscone_center_garage",
+ "building": "b2338",
+ "name": "Moscone Center Garage",
+ "address": "255 3rd Street",
+ "replaces": [
+  "b2338"
+ ],
+ "heightM": 17.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "garage",
+  "wall": "#b5b1a7",
+  "glass": "#1f2123",
+  "floorM": 3.2,
+  "bayM": 2.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -42.0,
+     5.0
+    ],
+    [
+     -5.5,
+     42.5
+    ],
+    [
+     -1.5,
+     38.0
+    ],
+    [
+     -2.0,
+     37.5
+    ],
+    [
+     38.0,
+     -2.0
+    ],
+    [
+     34.0,
+     -6.0
+    ],
+    [
+     38.0,
+     -10.0
+    ],
+    [
+     20.0,
+     -28.0
+    ],
+    [
+     16.5,
+     -24.5
+    ],
+    [
+     2.5,
+     -38.5
+    ]
+   ],
+   "min": 0,
+   "top": 17.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/24335195"
+ ],
+ "review": "Known building: parking garage."
+}

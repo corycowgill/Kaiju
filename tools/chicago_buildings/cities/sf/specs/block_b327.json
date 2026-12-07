@@ -1,0 +1,72 @@
+{
+ "id": "block_b327",
+ "building": "b327",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b327"
+ ],
+ "heightM": 4.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.5,
+     6.5
+    ],
+    [
+     -1.5,
+     8.5
+    ],
+    [
+     2.0,
+     4.0
+    ],
+    [
+     5.0,
+     6.0
+    ],
+    [
+     10.5,
+     -1.5
+    ],
+    [
+     4.5,
+     -6.0
+    ],
+    [
+     6.5,
+     -8.5
+    ],
+    [
+     -0.5,
+     -13.0
+    ],
+    [
+     -12.5,
+     3.5
+    ],
+    [
+     -6.0,
+     8.5
+    ]
+   ],
+   "min": 0,
+   "top": 4.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/288477301"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

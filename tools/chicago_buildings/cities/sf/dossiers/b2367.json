@@ -1,0 +1,139 @@
+{
+ "building": "b2367",
+ "name": "Moscone Convention Center North",
+ "osmRef": "way/109141774",
+ "layout": {
+  "xz": [
+   47.8,
+   191.9
+  ],
+  "heightM": 23.5,
+  "levels": 7,
+  "heightSource": "heuristic:neighbour-median+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    27.5,
+    -13.5
+   ],
+   [
+    37.5,
+    -23.5
+   ],
+   [
+    32.5,
+    -28.5
+   ],
+   [
+    31.0,
+    -27.5
+   ],
+   [
+    26.5,
+    -32.5
+   ],
+   [
+    19.5,
+    -25.5
+   ],
+   [
+    15.5,
+    -29.5
+   ],
+   [
+    -37.5,
+    23.5
+   ],
+   [
+    -29.5,
+    32.0
+   ],
+   [
+    -15.0,
+    18.0
+   ],
+   [
+    -10.0,
+    23.5
+   ],
+   [
+    18.5,
+    -5.0
+   ],
+   [
+    14.0,
+    -9.5
+   ],
+   [
+    22.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 1378
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Moscone Convention Center North",
+  "building": "yes",
+  "height": "25 m",
+  "amenity": "conference_centre"
+ },
+ "parts": [
+  {
+   "osm": "way/1025650853",
+   "poly": [
+    [
+     1.77,
+     -15.01
+    ],
+    [
+     9.38,
+     -7.6
+    ],
+    [
+     22.87,
+     -21.3
+    ],
+    [
+     15.26,
+     -28.73
+    ]
+   ],
+   "top": 3.6,
+   "min": 3.6,
+   "areaM2": 204
+  },
+  {
+   "osm": "way/1025650854",
+   "poly": [
+    [
+     -37.15,
+     23.42
+    ],
+    [
+     -29.65,
+     30.92
+    ],
+    [
+     -16.14,
+     17.53
+    ],
+    [
+     -23.64,
+     10.02
+    ]
+   ],
+   "top": 3.6,
+   "min": 3.6,
+   "areaM2": 202,
+   "name": "Joyride Pizza"
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 3.6,
+ "photos": [],
+ "heights": {
+  "layout": 23.5,
+  "osm": 25.0,
+  "parts": 3.6
+ }
+}

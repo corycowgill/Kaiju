@@ -1,0 +1,96 @@
+{
+ "id": "block_b319",
+ "building": "b319",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b319"
+ ],
+ "heightM": 7.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -54.0,
+     51.0
+    ],
+    [
+     35.5,
+     37.5
+    ],
+    [
+     35.0,
+     34.5
+    ],
+    [
+     39.5,
+     34.0
+    ],
+    [
+     40.0,
+     37.0
+    ],
+    [
+     68.5,
+     32.5
+    ],
+    [
+     55.5,
+     -51.5
+    ],
+    [
+     -68.5,
+     -32.0
+    ],
+    [
+     -65.5,
+     -14.0
+    ],
+    [
+     -31.0,
+     -19.5
+    ],
+    [
+     -29.5,
+     -9.0
+    ],
+    [
+     -63.5,
+     -3.5
+    ],
+    [
+     -60.0,
+     18.0
+    ],
+    [
+     -26.0,
+     12.5
+    ],
+    [
+     -24.0,
+     24.0
+    ],
+    [
+     -57.5,
+     29.0
+    ]
+   ],
+   "min": 0,
+   "top": 7.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/6747683"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

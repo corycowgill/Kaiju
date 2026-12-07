@@ -1,0 +1,100 @@
+{
+ "building": "b264",
+ "name": "The Franciscan",
+ "osmRef": "way/288472567",
+ "layout": {
+  "xz": [
+   -179.2,
+   -356.9
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    23.5,
+    -8.5
+   ],
+   [
+    -2.0,
+    -12.0
+   ],
+   [
+    -24.0,
+    -10.5
+   ],
+   [
+    -26.0,
+    -3.5
+   ],
+   [
+    -24.0,
+    3.5
+   ],
+   [
+    -14.5,
+    6.0
+   ],
+   [
+    -9.5,
+    5.5
+   ],
+   [
+    -9.5,
+    11.5
+   ],
+   [
+    -6.5,
+    12.5
+   ],
+   [
+    -3.5,
+    11.5
+   ],
+   [
+    -3.5,
+    7.0
+   ],
+   [
+    20.5,
+    7.0
+   ],
+   [
+    20.5,
+    4.0
+   ],
+   [
+    24.5,
+    4.0
+   ],
+   [
+    25.5,
+    0.0
+   ],
+   [
+    25.0,
+    -6.0
+   ],
+   [
+    23.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 866
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Franciscan",
+  "addr:street": "Pier 43 1/2",
+  "building": "yes",
+  "height": "9",
+  "website": "https://www.franciscanrestaurant.com/",
+  "amenity": "restaurant"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 9.0,
+  "osm": 9.0
+ }
+}

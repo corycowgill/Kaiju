@@ -1,0 +1,60 @@
+{
+ "building": "b341",
+ "name": "Hotel Zoe",
+ "osmRef": "way/93703739",
+ "layout": {
+  "xz": [
+   -173.2,
+   -288.9
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    36.5,
+    -47.5
+   ],
+   [
+    -43.0,
+    -35.5
+   ],
+   [
+    -38.5,
+    -6.0
+   ],
+   [
+    -45.0,
+    -5.0
+   ],
+   [
+    -37.0,
+    47.5
+   ],
+   [
+    39.5,
+    35.5
+   ],
+   [
+    35.5,
+    9.0
+   ],
+   [
+    45.0,
+    8.0
+   ]
+  ],
+  "areaM2": 6746
+ },
+ "podiums": [],
+ "osm": {
+  "building": "retail",
+  "height": "11"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 11.5,
+  "osm": 11.0
+ }
+}

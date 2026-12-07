@@ -1,0 +1,94 @@
+{
+ "building": "b406",
+ "name": "",
+ "osmRef": "way/262746408",
+ "layout": {
+  "xz": [
+   -285.7,
+   -269.7
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m+osm:height merged x5 (area-weighted)",
+  "footprint": [
+   [
+    9.5,
+    -16.0
+   ],
+   [
+    -7.5,
+    -13.0
+   ],
+   [
+    -6.0,
+    -4.5
+   ],
+   [
+    -13.0,
+    -3.5
+   ],
+   [
+    -10.5,
+    9.0
+   ],
+   [
+    -3.0,
+    7.5
+   ],
+   [
+    -2.5,
+    9.5
+   ],
+   [
+    3.5,
+    8.5
+   ],
+   [
+    4.5,
+    13.5
+   ],
+   [
+    11.0,
+    12.5
+   ],
+   [
+    9.5,
+    3.5
+   ],
+   [
+    2.5,
+    4.5
+   ],
+   [
+    1.5,
+    -2.5
+   ],
+   [
+    -5.5,
+    -1.5
+   ],
+   [
+    -6.0,
+    -5.5
+   ],
+   [
+    10.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 359
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "22",
+  "addr:street": "Bergen Alley",
+  "building": "yes",
+  "height": "6"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 8.0,
+  "osm": 6.0
+ }
+}

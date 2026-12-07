@@ -1,0 +1,132 @@
+{
+ "id": "south_end_rowing_club",
+ "building": "b293",
+ "name": "South End Rowing Club",
+ "address": "500 Jefferson Street",
+ "replaces": [
+  "b293"
+ ],
+ "heightM": 8.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#eeeeea",
+  "glass": "#2f4a6a",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.0,
+     27.5
+    ],
+    [
+     11.0,
+     25.0
+    ],
+    [
+     11.5,
+     22.0
+    ],
+    [
+     17.5,
+     21.0
+    ],
+    [
+     17.5,
+     18.5
+    ],
+    [
+     16.0,
+     17.5
+    ],
+    [
+     14.5,
+     10.0
+    ],
+    [
+     17.0,
+     9.5
+    ],
+    [
+     15.5,
+     2.0
+    ],
+    [
+     10.0,
+     3.0
+    ],
+    [
+     10.5,
+     6.5
+    ],
+    [
+     9.0,
+     6.5
+    ],
+    [
+     6.5,
+     -4.5
+    ],
+    [
+     10.0,
+     -5.0
+    ],
+    [
+     9.5,
+     -10.0
+    ],
+    [
+     6.0,
+     -9.0
+    ],
+    [
+     4.5,
+     -15.5
+    ],
+    [
+     -5.5,
+     -14.0
+    ],
+    [
+     -6.5,
+     -19.5
+    ],
+    [
+     -9.0,
+     -19.0
+    ],
+    [
+     -12.5,
+     -23.5
+    ],
+    [
+     -15.0,
+     -23.5
+    ],
+    [
+     -15.0,
+     -24.5
+    ],
+    [
+     -18.0,
+     -24.0
+    ],
+    [
+     -16.0,
+     -5.5
+    ]
+   ],
+   "min": 0,
+   "top": 8.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/288391837"
+ ],
+ "review": "Known building: white clapboard clubhouse."
+}

@@ -1,0 +1,42 @@
+{
+ "building": "b278",
+ "name": "",
+ "osmRef": "way/229326462",
+ "layout": {
+  "xz": [
+   -237.4,
+   -343.7
+  ],
+  "heightM": 5.5,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -9.5,
+    -3.5
+   ],
+   [
+    -8.0,
+    6.0
+   ],
+   [
+    9.5,
+    3.5
+   ],
+   [
+    8.0,
+    -6.0
+   ]
+  ],
+  "areaM2": 170
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 5.5
+ }
+}

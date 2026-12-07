@@ -1,0 +1,98 @@
+{
+ "building": "b262",
+ "name": "",
+ "osmRef": "way/288472570",
+ "layout": {
+  "xz": [
+   -155.9,
+   -360.7
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    2.0,
+    -12.0
+   ],
+   [
+    -7.5,
+    6.5
+   ],
+   [
+    -6.5,
+    6.5
+   ],
+   [
+    -8.0,
+    9.5
+   ],
+   [
+    -2.5,
+    12.0
+   ],
+   [
+    -1.0,
+    9.5
+   ],
+   [
+    0.0,
+    10.0
+   ],
+   [
+    9.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 184
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "15",
+  "wikidata": "Q60775538"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q60775538",
+  "label": "Pier 43 Ferry Arch",
+  "description": "Ferry arch at Pier 43, San Francisco, California, U.S.",
+  "images": [
+   "Pier 43 Ferry Arch - San Francisco, CA - DSC03079.jpg"
+  ],
+  "commonsCategory": "Pier 43 Ferry Arch",
+  "enwiki": "Pier 43 Ferry Arch"
+ },
+ "wikipedia": {
+  "title": "Pier 43 Ferry Arch",
+  "infoboxImage": "San Francisco 19 (4256072233).jpg",
+  "infobox": {
+   "architect": "| architecture_firm =",
+   "architecture_firm": "| developer =",
+   "architectural_style": "| classification =",
+   "floor_count": "| floor_area =",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "| opened_date = 1914",
+   "material": "| size ="
+  },
+  "lead": "The Pier 43 Ferry Arch is a historic ferry arch at Pier 43 in San Francisco's Fisherman's Wharf, in the U.S. state of California. Its headhouse, a decorated hoisting tower for loading and unloading rail cars on and off ferries, was built in 1914 to serve the Belt Railroad. The wood pier was replaced in 1996. The headhouse was rehabilitated in 2002–2003 to the Secretary of the Interior's Standards after a fire in 1998."
+ },
+ "photos": [
+  {
+   "file": "San Francisco 19 (4256072233).jpg",
+   "cache": "photos/b262_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_19_%284256072233%29.jpg"
+  },
+  {
+   "file": "Pier 43 Ferry Arch - San Francisco, CA - DSC03079.jpg",
+   "cache": "photos/b262_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pier_43_Ferry_Arch_-_San_Francisco%2C_CA_-_DSC03079.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 15.0,
+  "osm": 15.0
+ }
+}

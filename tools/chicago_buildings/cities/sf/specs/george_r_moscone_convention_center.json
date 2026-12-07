@@ -1,0 +1,51 @@
+{
+ "id": "george_r_moscone_convention_center",
+ "building": "b2361",
+ "name": "George R Moscone Convention Center",
+ "address": "",
+ "replaces": [
+  "b2361"
+ ],
+ "heightM": 11.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f6c7e",
+  "wall": "#d4d6d6",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -46.0,
+     11.0
+    ],
+    [
+     -10.5,
+     46.0
+    ],
+    [
+     46.0,
+     -10.5
+    ],
+    [
+     10.0,
+     -46.0
+    ]
+   ],
+   "min": 0,
+   "top": 11.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/426708093",
+  "Wikidata Q1752484",
+  "Wikipedia: Moscone Center",
+  "Photo: https://commons.wikimedia.org/wiki/File:Moscone_South_entrance_and_Howard_St._footbridge_-_Dec._2025.jpg",
+  "Photo: https://commons.wikimedia.org/wiki/File:Moscone_Center.jpg"
+ ],
+ "review": "Photo: tall glass front with white steel canopies."
+}

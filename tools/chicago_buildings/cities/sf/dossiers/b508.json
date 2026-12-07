@@ -1,0 +1,54 @@
+{
+ "building": "b508",
+ "name": "",
+ "osmRef": "way/262426326",
+ "layout": {
+  "xz": [
+   -265.1,
+   -247.9
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -7.0,
+    -10.0
+   ],
+   [
+    -4.0,
+    12.0
+   ],
+   [
+    6.0,
+    10.0
+   ],
+   [
+    5.0,
+    3.0
+   ],
+   [
+    6.0,
+    3.0
+   ],
+   [
+    4.0,
+    -11.5
+   ]
+  ],
+  "areaM2": 236
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "876",
+  "addr:street": "Francisco Street",
+  "building": "yes",
+  "height": "10"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 10.0,
+  "osm": 10.0
+ }
+}

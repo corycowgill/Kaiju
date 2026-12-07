@@ -1,0 +1,100 @@
+{
+ "id": "the_franciscan",
+ "building": "b264",
+ "name": "The Franciscan",
+ "address": "Pier 43 1/2",
+ "replaces": [
+  "b264"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#f2f0ea",
+  "glass": "#2f4050",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     23.5,
+     -8.5
+    ],
+    [
+     -2.0,
+     -12.0
+    ],
+    [
+     -24.0,
+     -10.5
+    ],
+    [
+     -26.0,
+     -3.5
+    ],
+    [
+     -24.0,
+     3.5
+    ],
+    [
+     -14.5,
+     6.0
+    ],
+    [
+     -9.5,
+     5.5
+    ],
+    [
+     -9.5,
+     11.5
+    ],
+    [
+     -6.5,
+     12.5
+    ],
+    [
+     -3.5,
+     11.5
+    ],
+    [
+     -3.5,
+     7.0
+    ],
+    [
+     20.5,
+     7.0
+    ],
+    [
+     20.5,
+     4.0
+    ],
+    [
+     24.5,
+     4.0
+    ],
+    [
+     25.5,
+     0.0
+    ],
+    [
+     25.0,
+     -6.0
+    ],
+    [
+     23.5,
+     -6.5
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/288472567"
+ ],
+ "review": "Known building: white restaurant with long bay windows."
+}

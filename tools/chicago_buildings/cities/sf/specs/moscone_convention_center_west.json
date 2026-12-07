@@ -6,14 +6,14 @@
  "replaces": [
   "b2476"
  ],
- "heightM": 50.0,
+ "heightM": 34.0,
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
  "facade": {
   "style": "curtain",
   "glass": "#6f9ab0",
-  "wall": "#a3adb3",
-  "floorM": 3.9,
-  "bayM": 1.5
+  "wall": "#d4d8da",
+  "floorM": 5.6,
+  "bayM": 1.6
  },
  "parts": [
   {
@@ -132,12 +132,12 @@
     ]
    ],
    "min": 0,
-   "top": 50.0
+   "top": 34.0
   }
  ],
  "extras": [],
  "sources": [
   "OpenStreetMap way/24306412"
  ],
- "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+ "review": "Known building: three tall storeys of clear glass curtain wall with white steel, about 34 m (the OSM height tag of 50 m is too tall)."
 }

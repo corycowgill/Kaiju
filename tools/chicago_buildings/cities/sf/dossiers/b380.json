@@ -1,0 +1,88 @@
+{
+ "building": "b380",
+ "name": "Suites at Fisherman's Wharf",
+ "osmRef": "way/182919005",
+ "layout": {
+  "xz": [
+   -285.8,
+   -277.1
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "heuristic:neighbour-median+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -12.5,
+    -11.5
+   ],
+   [
+    -12.0,
+    -10.5
+   ],
+   [
+    -27.5,
+    -8.0
+   ],
+   [
+    -24.0,
+    12.0
+   ],
+   [
+    -16.0,
+    10.5
+   ],
+   [
+    -15.5,
+    16.5
+   ],
+   [
+    -8.0,
+    15.0
+   ],
+   [
+    -8.5,
+    13.0
+   ],
+   [
+    26.5,
+    7.5
+   ],
+   [
+    26.0,
+    5.5
+   ],
+   [
+    27.0,
+    5.5
+   ],
+   [
+    26.5,
+    0.5
+   ],
+   [
+    25.0,
+    0.5
+   ],
+   [
+    22.5,
+    -16.5
+   ]
+  ],
+  "areaM2": 1222
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Suites at Fisherman's Wharf",
+  "addr:housenumber": "2655",
+  "addr:street": "Hyde Street",
+  "building": "yes",
+  "height": "12",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 10.5,
+  "osm": 12.0
+ }
+}

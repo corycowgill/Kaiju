@@ -1,0 +1,75 @@
+{
+ "building": "b273",
+ "name": "Building A",
+ "osmRef": "way/466623895",
+ "layout": {
+  "xz": [
+   -103.5,
+   -350.1
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -5.0,
+    -9.5
+   ],
+   [
+    -4.0,
+    -9.5
+   ],
+   [
+    -5.0,
+    -3.5
+   ],
+   [
+    -6.5,
+    -4.0
+   ],
+   [
+    -8.5,
+    10.5
+   ],
+   [
+    5.5,
+    12.5
+   ],
+   [
+    7.5,
+    -2.0
+   ],
+   [
+    8.5,
+    -2.0
+   ],
+   [
+    8.5,
+    -6.5
+   ],
+   [
+    -2.5,
+    -8.5
+   ],
+   [
+    -2.0,
+    -12.0
+   ],
+   [
+    -6.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 281
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Building A",
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

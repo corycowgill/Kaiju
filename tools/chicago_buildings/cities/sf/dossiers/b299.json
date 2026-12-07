@@ -1,0 +1,47 @@
+{
+ "building": "b299",
+ "name": "",
+ "osmRef": "way/93420048",
+ "layout": {
+  "xz": [
+   -89.8,
+   -327.9
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    38.0,
+    -26.0
+   ],
+   [
+    -44.5,
+    -13.5
+   ],
+   [
+    -38.0,
+    27.5
+   ],
+   [
+    44.5,
+    14.0
+   ]
+  ],
+  "areaM2": 3426
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1",
+  "addr:street": "Beach Street",
+  "building": "yes",
+  "height": "13",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 13.0,
+  "osm": 13.0
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "building": "b318",
+ "name": "North Point Wet Weather Facility",
+ "osmRef": "relation/3827661",
+ "layout": {
+  "xz": [
+   -68.4,
+   -305.7
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    56.0,
+    -51.0
+   ],
+   [
+    -69.0,
+    -30.5
+   ],
+   [
+    -63.0,
+    5.5
+   ],
+   [
+    -57.5,
+    4.5
+   ],
+   [
+    -56.0,
+    14.0
+   ],
+   [
+    -61.5,
+    15.0
+   ],
+   [
+    -55.5,
+    51.0
+   ],
+   [
+    50.0,
+    34.0
+   ],
+   [
+    45.0,
+    4.5
+   ],
+   [
+    57.0,
+    2.5
+   ],
+   [
+    53.0,
+    -19.5
+   ],
+   [
+    41.5,
+    -18.0
+   ],
+   [
+    39.0,
+    -35.0
+   ],
+   [
+    58.5,
+    -38.0
+   ]
+  ],
+  "areaM2": 9323
+ },
+ "podiums": [],
+ "osm": {
+  "name": "North Point Wet Weather Facility",
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 6.0
+ }
+}

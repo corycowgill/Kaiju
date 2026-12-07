@@ -1,0 +1,52 @@
+{
+ "building": "b268",
+ "name": "",
+ "osmRef": "way/103339449",
+ "layout": {
+  "xz": [
+   -208.7,
+   -353.8
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -31.0,
+    -17.0
+   ],
+   [
+    -31.5,
+    -0.5
+   ],
+   [
+    17.5,
+    1.5
+   ],
+   [
+    17.0,
+    17.0
+   ],
+   [
+    30.5,
+    17.5
+   ],
+   [
+    31.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 1258
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "6522",
+  "addr:street": "The Embarcadero",
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 9.0
+ }
+}

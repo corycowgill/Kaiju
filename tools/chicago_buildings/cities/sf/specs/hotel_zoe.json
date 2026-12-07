@@ -1,0 +1,64 @@
+{
+ "id": "hotel_zoe",
+ "building": "b341",
+ "name": "Hotel Zoe",
+ "address": "",
+ "replaces": [
+  "b341"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a67c62",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     36.5,
+     -47.5
+    ],
+    [
+     -43.0,
+     -35.5
+    ],
+    [
+     -38.5,
+     -6.0
+    ],
+    [
+     -45.0,
+     -5.0
+    ],
+    [
+     -37.0,
+     47.5
+    ],
+    [
+     39.5,
+     35.5
+    ],
+    [
+     35.5,
+     9.0
+    ],
+    [
+     45.0,
+     8.0
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/93703739"
+ ],
+ "review": "Known building: brick-coloured hotel."
+}

@@ -1,0 +1,53 @@
+{
+ "building": "b313",
+ "name": "",
+ "osmRef": "way/288480342",
+ "layout": {
+  "xz": [
+   -111.7,
+   -312.7
+  ],
+  "heightM": 4.0,
+  "levels": 1,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -15.5,
+    -3.5
+   ],
+   [
+    -13.5,
+    8.0
+   ],
+   [
+    16.0,
+    3.5
+   ],
+   [
+    14.5,
+    -4.5
+   ],
+   [
+    13.0,
+    -4.5
+   ],
+   [
+    12.5,
+    -8.5
+   ]
+  ],
+  "areaM2": 353
+ },
+ "podiums": [],
+ "osm": {
+  "building": "industrial",
+  "height": "4",
+  "building:levels": "1"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 4.0,
+  "osm": 4.0
+ }
+}

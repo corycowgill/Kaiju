@@ -1,0 +1,64 @@
+{
+ "id": "anchorage_square",
+ "building": "b304",
+ "name": "Anchorage Square",
+ "address": "",
+ "replaces": [
+  "b304"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d5d5cf",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.0,
+     45.0
+    ],
+    [
+     7.5,
+     40.5
+    ],
+    [
+     33.5,
+     35.5
+    ],
+    [
+     35.0,
+     34.5
+    ],
+    [
+     35.5,
+     31.0
+    ],
+    [
+     23.5,
+     -41.5
+    ],
+    [
+     19.5,
+     -45.0
+    ],
+    [
+     -36.5,
+     -36.5
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/93422616"
+ ],
+ "review": "Known building: pale grey shopping courts."
+}

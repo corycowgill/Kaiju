@@ -1,0 +1,75 @@
+{
+ "building": "b2361",
+ "name": "George R Moscone Convention Center",
+ "osmRef": "way/426708093",
+ "layout": {
+  "xz": [
+   68.6,
+   191.3
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -46.0,
+    11.0
+   ],
+   [
+    -10.5,
+    46.0
+   ],
+   [
+    46.0,
+    -10.5
+   ],
+   [
+    10.0,
+    -46.0
+   ]
+  ],
+  "areaM2": 4012
+ },
+ "podiums": [],
+ "osm": {
+  "name": "George R Moscone Convention Center",
+  "building": "yes",
+  "wikidata": "Q1752484",
+  "amenity": "conference_centre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1752484",
+  "label": "Moscone Center",
+  "description": "convention and exhibition complex in San Francisco, California, USA",
+  "year": "1981",
+  "images": [
+   "Moscone Center.jpg"
+  ],
+  "commonsCategory": "Moscone Center",
+  "enwiki": "Moscone Center"
+ },
+ "wikipedia": {
+  "title": "Moscone Center",
+  "infoboxImage": "Moscone South entrance and Howard St. footbridge - Dec. 2025.jpg",
+  "infobox": {
+   "architect": "{{plainlist|"
+  },
+  "lead": "The George R. Moscone Convention Center (), popularly known as the Moscone Center, is the largest convention and exhibition complex in San Francisco, California, United States. The complex consists of three main halls spread out across three blocks and in the South of Market neighborhood. The convention center originally opened in 1981. It is named after former San Francisco mayor George Moscone, who was assassinated in November 1978."
+ },
+ "photos": [
+  {
+   "file": "Moscone South entrance and Howard St. footbridge - Dec. 2025.jpg",
+   "cache": "photos/b2361_0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Moscone_South_entrance_and_Howard_St._footbridge_-_Dec._2025.jpg"
+  },
+  {
+   "file": "Moscone Center.jpg",
+   "cache": "photos/b2361_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Moscone_Center.jpg"
+  }
+ ],
+ "heights": {
+  "layout": 11.5
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "building": "b309",
+ "name": "Courtyard San Francisco Fisherman's Wharf",
+ "osmRef": "way/103339440",
+ "layout": {
+  "xz": [
+   -247.6,
+   -319.3
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "datasf:hgt_median_m",
+  "footprint": [
+   [
+    -27.0,
+    27.5
+   ],
+   [
+    -24.5,
+    44.0
+   ],
+   [
+    28.0,
+    35.5
+   ],
+   [
+    32.5,
+    29.5
+   ],
+   [
+    23.5,
+    -29.5
+   ],
+   [
+    26.5,
+    -30.5
+   ],
+   [
+    26.0,
+    -36.5
+   ],
+   [
+    22.0,
+    -36.0
+   ],
+   [
+    22.0,
+    -42.5
+   ],
+   [
+    20.0,
+    -44.0
+   ],
+   [
+    19.0,
+    -43.5
+   ],
+   [
+    19.0,
+    -41.0
+   ],
+   [
+    17.0,
+    -38.0
+   ],
+   [
+    14.5,
+    -38.0
+   ],
+   [
+    5.0,
+    -25.0
+   ],
+   [
+    10.5,
+    10.5
+   ],
+   [
+    4.5,
+    7.5
+   ],
+   [
+    -12.5,
+    10.0
+   ],
+   [
+    -22.0,
+    23.5
+   ],
+   [
+    -24.5,
+    24.0
+   ]
+  ],
+  "areaM2": 2472
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Courtyard San Francisco Fisherman's Wharf",
+  "addr:housenumber": "580",
+  "addr:street": "Beach Street",
+  "building": "yes",
+  "website": "https://www.marriott.com/hotels/travel/sfocf-courtyard-san-francisco-fishermans-wharf/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

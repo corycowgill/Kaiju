@@ -1,0 +1,61 @@
+{
+ "building": "b304",
+ "name": "Anchorage Square",
+ "osmRef": "way/93422616",
+ "layout": {
+  "xz": [
+   -235.0,
+   -321.7
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -23.0,
+    45.0
+   ],
+   [
+    7.5,
+    40.5
+   ],
+   [
+    33.5,
+    35.5
+   ],
+   [
+    35.0,
+    34.5
+   ],
+   [
+    35.5,
+    31.0
+   ],
+   [
+    23.5,
+    -41.5
+   ],
+   [
+    19.5,
+    -45.0
+   ],
+   [
+    -36.5,
+    -36.5
+   ]
+  ],
+  "areaM2": 4936
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Anchorage Square",
+  "building": "yes",
+  "height": "12"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 12.0,
+  "osm": 12.0
+ }
+}

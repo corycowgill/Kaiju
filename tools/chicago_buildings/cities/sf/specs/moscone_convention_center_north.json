@@ -1,0 +1,87 @@
+{
+ "id": "moscone_convention_center_north",
+ "building": "b2367",
+ "name": "Moscone Convention Center North",
+ "address": "",
+ "replaces": [
+  "b2367"
+ ],
+ "heightM": 25.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a7f96",
+  "wall": "#d4d6d6",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     27.5,
+     -13.5
+    ],
+    [
+     37.5,
+     -23.5
+    ],
+    [
+     32.5,
+     -28.5
+    ],
+    [
+     31.0,
+     -27.5
+    ],
+    [
+     26.5,
+     -32.5
+    ],
+    [
+     19.5,
+     -25.5
+    ],
+    [
+     15.5,
+     -29.5
+    ],
+    [
+     -37.5,
+     23.5
+    ],
+    [
+     -29.5,
+     32.0
+    ],
+    [
+     -15.0,
+     18.0
+    ],
+    [
+     -10.0,
+     23.5
+    ],
+    [
+     18.5,
+     -5.0
+    ],
+    [
+     14.0,
+     -9.5
+    ],
+    [
+     22.0,
+     -18.5
+    ]
+   ],
+   "min": 0,
+   "top": 25.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/109141774"
+ ],
+ "review": "Known building: glass and white steel convention lobby."
+}

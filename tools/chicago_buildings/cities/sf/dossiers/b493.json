@@ -1,0 +1,68 @@
+{
+ "building": "b493",
+ "name": "",
+ "osmRef": "way/262743298",
+ "layout": {
+  "xz": [
+   -324.7,
+   -249.6
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "datasf:hgt_median_m merged x2 (area-weighted)",
+  "footprint": [
+   [
+    0.5,
+    -9.0
+   ],
+   [
+    -9.0,
+    -8.0
+   ],
+   [
+    -6.0,
+    10.5
+   ],
+   [
+    1.0,
+    9.5
+   ],
+   [
+    0.5,
+    5.5
+   ],
+   [
+    6.5,
+    5.0
+   ],
+   [
+    6.0,
+    0.0
+   ],
+   [
+    7.5,
+    -0.5
+   ],
+   [
+    6.0,
+    -10.5
+   ],
+   [
+    0.5,
+    -10.0
+   ]
+  ],
+  "areaM2": 245
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "967;969",
+  "addr:street": "Bay Street",
+  "building": "yes"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 8.0
+ }
+}

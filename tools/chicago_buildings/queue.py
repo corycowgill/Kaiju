@@ -6,7 +6,7 @@ Writes / refreshes queue.json, keeping each entry's status and notes.
 usage: python3 tools/chicago_buildings/queue.py [--min-height 30] [--top 40]
 """
 import argparse, math, os, re
-from common import DOSSIERS, HEROES_JS, QUEUE, load_json, load_layout, poly_area, save_json, slug
+from common import CFG, DOSSIERS, HEROES_JS, QUEUE, load_json, load_layout, poly_area, save_json, slug
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--min-height', type=float, default=30, help='metres; shorter blocks stay kit pieces')
@@ -22,9 +22,11 @@ for b in L['buildings']:
     if b.get('landmark') in lm_ids or b.get('podiumOf'):
         continue
     hm = b['height'] / S
-    if hm < a.min_height:
-        continue
     area = abs(poly_area(b['footprint'])) / S / S
+    also = CFG.get('also')   # districts the city does in full, low buildings included
+    district = also and area >= also['minAreaM2'] and (b.get('zone') in also['zones'] or re.search(also['name'], b.get('name') or '', re.I))
+    if hm < a.min_height and not district:
+        continue
     e = {
         'building': b['id'], 'name': b.get('name') or '', 'osm': b.get('osm') or '',
         'heightM': round(hm, 1), 'levels': b.get('levels'), 'heightSource': b.get('heightSource'),
@@ -33,6 +35,7 @@ for b in L['buildings']:
         # Skyline weight: height counts most, bulk a little
         'score': round(hm * math.sqrt(max(area, 1)) / 100, 1),
         'status': 'todo',
+        **({'district': True} if hm < a.min_height else {}),
     }
     prev = old.get(b['id'])
     if prev:

@@ -1,0 +1,88 @@
+{
+ "id": "suites_at_fishermans_wharf",
+ "building": "b380",
+ "name": "Suites at Fisherman's Wharf",
+ "address": "2655 Hyde Street",
+ "replaces": [
+  "b380"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9cfb8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.5,
+     -11.5
+    ],
+    [
+     -12.0,
+     -10.5
+    ],
+    [
+     -27.5,
+     -8.0
+    ],
+    [
+     -24.0,
+     12.0
+    ],
+    [
+     -16.0,
+     10.5
+    ],
+    [
+     -15.5,
+     16.5
+    ],
+    [
+     -8.0,
+     15.0
+    ],
+    [
+     -8.5,
+     13.0
+    ],
+    [
+     26.5,
+     7.5
+    ],
+    [
+     26.0,
+     5.5
+    ],
+    [
+     27.0,
+     5.5
+    ],
+    [
+     26.5,
+     0.5
+    ],
+    [
+     25.0,
+     0.5
+    ],
+    [
+     22.5,
+     -16.5
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/182919005"
+ ],
+ "review": "Known building: stucco suites."
+}

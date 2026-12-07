@@ -1,0 +1,160 @@
+{
+ "id": "block_b534",
+ "building": "b534",
+ "name": "1150 Francisco Street",
+ "address": "1150 Francisco Street",
+ "replaces": [
+  "b534"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -51.0,
+     49.0
+    ],
+    [
+     -33.5,
+     46.5
+    ],
+    [
+     -34.5,
+     41.0
+    ],
+    [
+     -31.0,
+     40.5
+    ],
+    [
+     -31.5,
+     38.5
+    ],
+    [
+     -6.5,
+     34.5
+    ],
+    [
+     -5.0,
+     41.5
+    ],
+    [
+     7.5,
+     39.5
+    ],
+    [
+     6.0,
+     31.5
+    ],
+    [
+     18.0,
+     29.5
+    ],
+    [
+     19.0,
+     37.5
+    ],
+    [
+     62.0,
+     30.5
+    ],
+    [
+     58.0,
+     4.5
+    ],
+    [
+     59.5,
+     4.0
+    ],
+    [
+     55.0,
+     -23.0
+    ],
+    [
+     53.5,
+     -23.0
+    ],
+    [
+     49.5,
+     -49.0
+    ],
+    [
+     6.0,
+     -42.0
+    ],
+    [
+     6.0,
+     -41.0
+    ],
+    [
+     3.0,
+     -40.5
+    ],
+    [
+     4.0,
+     -34.0
+    ],
+    [
+     -3.5,
+     -32.5
+    ],
+    [
+     -4.5,
+     -40.5
+    ],
+    [
+     -17.5,
+     -38.5
+    ],
+    [
+     -17.0,
+     -34.0
+    ],
+    [
+     -23.0,
+     -33.0
+    ],
+    [
+     -22.5,
+     -29.5
+    ],
+    [
+     -41.0,
+     -26.5
+    ],
+    [
+     -41.5,
+     -29.0
+    ],
+    [
+     -46.5,
+     -28.0
+    ],
+    [
+     -47.0,
+     -33.5
+    ],
+    [
+     -63.5,
+     -31.0
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/1361062"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

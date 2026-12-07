@@ -1,0 +1,61 @@
+{
+ "id": "hotel_zephyr_san_francisco",
+ "building": "b289",
+ "name": "Hotel Zephyr San Francisco",
+ "address": "250 Beach Street",
+ "replaces": [
+  "b289"
+ ],
+ "heightM": 14.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e4e6e4",
+  "glass": "#2f4a66",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -68.5,
+     -32.5
+    ],
+    [
+     -55.5,
+     50.0
+    ],
+    [
+     68.5,
+     32.0
+    ],
+    [
+     56.0,
+     -45.0
+    ],
+    [
+     54.5,
+     -48.0
+    ],
+    [
+     52.0,
+     -49.5
+    ],
+    [
+     49.0,
+     -49.5
+    ]
+   ],
+   "min": 0,
+   "top": 14.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/1358120",
+  "Wikidata Q111393372"
+ ],
+ "review": "Known building: white hotel with blue nautical trim."
+}

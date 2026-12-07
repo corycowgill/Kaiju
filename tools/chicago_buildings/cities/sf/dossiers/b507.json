@@ -1,0 +1,78 @@
+{
+ "building": "b507",
+ "name": "",
+ "osmRef": "way/262743280",
+ "layout": {
+  "xz": [
+   -307.7,
+   -247.5
+  ],
+  "heightM": 8.5,
+  "levels": 3,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -9.0,
+    5.0
+   ],
+   [
+    -8.0,
+    10.0
+   ],
+   [
+    -0.5,
+    8.5
+   ],
+   [
+    -1.0,
+    7.0
+   ],
+   [
+    10.0,
+    5.0
+   ],
+   [
+    8.5,
+    -9.0
+   ],
+   [
+    3.0,
+    -8.0
+   ],
+   [
+    2.5,
+    -9.0
+   ],
+   [
+    -9.5,
+    -7.0
+   ],
+   [
+    -7.0,
+    1.0
+   ],
+   [
+    -8.5,
+    1.5
+   ],
+   [
+    -7.5,
+    5.0
+   ]
+  ],
+  "areaM2": 275
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "2835",
+  "addr:street": "Larkin Street",
+  "building": "yes",
+  "height": "10"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 8.5,
+  "osm": 10.0
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "building": "b290",
+ "name": "Cioppino's",
+ "osmRef": "way/229326468",
+ "layout": {
+  "xz": [
+   -265.8,
+   -333.4
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "heuristic:neighbour-median+osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -5.5,
+    -18.5
+   ],
+   [
+    -5.0,
+    -17.0
+   ],
+   [
+    -16.0,
+    -15.0
+   ],
+   [
+    -16.0,
+    -14.0
+   ],
+   [
+    -36.0,
+    -11.0
+   ],
+   [
+    -31.5,
+    19.5
+   ],
+   [
+    13.0,
+    13.5
+   ],
+   [
+    13.5,
+    17.5
+   ],
+   [
+    36.0,
+    14.0
+   ],
+   [
+    31.5,
+    -16.5
+   ],
+   [
+    8.5,
+    -13.0
+   ],
+   [
+    7.5,
+    -20.5
+   ]
+  ],
+  "areaM2": 2148
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "7"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 6.0,
+  "osm": 7.0
+ }
+}

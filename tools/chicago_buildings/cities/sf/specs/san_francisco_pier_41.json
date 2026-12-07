@@ -1,0 +1,120 @@
+{
+ "id": "san_francisco_pier_41",
+ "building": "b265",
+ "name": "San Francisco Pier 41",
+ "address": "",
+ "replaces": [
+  "b265"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e4dc",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     12.0,
+     0.0
+    ],
+    [
+     14.0,
+     -1.5
+    ],
+    [
+     13.0,
+     -2.5
+    ],
+    [
+     20.5,
+     -8.0
+    ],
+    [
+     18.5,
+     -11.0
+    ],
+    [
+     25.0,
+     -15.5
+    ],
+    [
+     16.0,
+     -29.0
+    ],
+    [
+     -6.0,
+     -14.5
+    ],
+    [
+     -5.0,
+     -13.5
+    ],
+    [
+     -8.0,
+     -11.5
+    ],
+    [
+     -7.0,
+     -10.5
+    ],
+    [
+     -26.0,
+     2.5
+    ],
+    [
+     -30.0,
+     2.0
+    ],
+    [
+     -31.0,
+     7.0
+    ],
+    [
+     -24.5,
+     8.0
+    ],
+    [
+     -23.0,
+     10.5
+    ],
+    [
+     -22.0,
+     9.5
+    ],
+    [
+     -16.5,
+     17.5
+    ],
+    [
+     0.5,
+     6.0
+    ],
+    [
+     2.5,
+     9.0
+    ],
+    [
+     11.5,
+     10.5
+    ],
+    [
+     13.0,
+     1.5
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/288472568"
+ ],
+ "review": "Known building: white ferry pier building."
+}

@@ -1,0 +1,158 @@
+{
+ "building": "b349",
+ "name": "Hyatt Centric Fisherman's Wharf San Francisco",
+ "osmRef": "relation/2433963",
+ "layout": {
+  "xz": [
+   -203.7,
+   -284.7
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "datasf:hgt_median_m merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -53.5,
+    -32.0
+   ],
+   [
+    -53.5,
+    -30.5
+   ],
+   [
+    -56.0,
+    -30.5
+   ],
+   [
+    -54.5,
+    -20.5
+   ],
+   [
+    -52.5,
+    -20.5
+   ],
+   [
+    -51.0,
+    -14.0
+   ],
+   [
+    -24.0,
+    -18.0
+   ],
+   [
+    -22.5,
+    -6.0
+   ],
+   [
+    -49.0,
+    -2.0
+   ],
+   [
+    -48.5,
+    0.5
+   ],
+   [
+    -50.0,
+    0.5
+   ],
+   [
+    -49.5,
+    2.5
+   ],
+   [
+    -51.0,
+    2.5
+   ],
+   [
+    -50.5,
+    8.5
+   ],
+   [
+    9.5,
+    -1.0
+   ],
+   [
+    15.5,
+    38.0
+   ],
+   [
+    19.0,
+    37.5
+   ],
+   [
+    19.0,
+    39.0
+   ],
+   [
+    57.5,
+    33.0
+   ],
+   [
+    44.0,
+    -49.5
+   ],
+   [
+    2.0,
+    -42.5
+   ],
+   [
+    6.5,
+    -20.0
+   ],
+   [
+    3.0,
+    -19.5
+   ],
+   [
+    2.5,
+    -21.0
+   ],
+   [
+    -12.0,
+    -18.5
+   ],
+   [
+    -12.0,
+    -17.5
+   ],
+   [
+    -15.5,
+    -17.0
+   ],
+   [
+    -19.0,
+    -39.5
+   ],
+   [
+    -38.5,
+    -36.5
+   ],
+   [
+    -38.5,
+    -34.0
+   ]
+  ],
+  "areaM2": 5144
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hyatt Centric Fisherman's Wharf San Francisco",
+  "alt_name": "Hyatt Fisherman's Wharf",
+  "addr:housenumber": "555",
+  "addr:street": "North Point Street",
+  "building": "yes",
+  "wikidata": "Q111393376",
+  "website": "https://www.hyatt.com/en-US/hotel/california/hyatt-centric-fishermans-wharf-san-francisco/sfofw",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393376",
+  "label": "Hyatt Centric Fisherman's Wharf San Francisco",
+  "description": "hotel in San Francisco, United States"
+ },
+ "photos": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

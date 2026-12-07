@@ -1,0 +1,46 @@
+{
+ "building": "b352",
+ "name": "",
+ "osmRef": "way/262749430",
+ "layout": {
+  "xz": [
+   -294.0,
+   -285.0
+  ],
+  "heightM": 12.5,
+  "levels": 4,
+  "heightSource": "osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -4.5,
+    14.0
+   ],
+   [
+    9.0,
+    11.5
+   ],
+   [
+    4.5,
+    -14.5
+   ],
+   [
+    -8.5,
+    -12.5
+   ]
+  ],
+  "areaM2": 357
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "842;844",
+  "addr:street": "North Point Street",
+  "building": "yes",
+  "height": "11"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 12.5,
+  "osm": 11.0
+ }
+}

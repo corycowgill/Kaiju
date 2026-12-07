@@ -1,0 +1,103 @@
+{
+ "id": "moscone_convention_center_ballroom",
+ "building": "b2417",
+ "name": "Moscone Convention Center Ballroom",
+ "address": "",
+ "replaces": [
+  "b2417"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a8a9a",
+  "wall": "#d0d2d0",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     -54.0
+    ],
+    [
+     -45.0,
+     -27.5
+    ],
+    [
+     -44.5,
+     -26.5
+    ],
+    [
+     -62.5,
+     -8.5
+    ],
+    [
+     -1.5,
+     50.5
+    ],
+    [
+     9.5,
+     63.0
+    ],
+    [
+     54.0,
+     18.0
+    ],
+    [
+     26.5,
+     -9.0
+    ],
+    [
+     28.5,
+     -11.0
+    ],
+    [
+     30.0,
+     -9.5
+    ],
+    [
+     29.5,
+     -16.5
+    ],
+    [
+     27.0,
+     -24.0
+    ],
+    [
+     23.0,
+     -30.0
+    ],
+    [
+     15.0,
+     -36.0
+    ],
+    [
+     7.5,
+     -38.5
+    ],
+    [
+     0.5,
+     -39.0
+    ],
+    [
+     2.0,
+     -37.5
+    ],
+    [
+     0.0,
+     -35.0
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/288716387"
+ ],
+ "review": "Known building: glass and white steel convention lobby."
+}

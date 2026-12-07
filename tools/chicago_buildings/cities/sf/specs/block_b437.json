@@ -1,0 +1,152 @@
+{
+ "id": "block_b437",
+ "building": "b437",
+ "name": "611 Bay Street",
+ "address": "611 Bay Street",
+ "replaces": [
+  "b437"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -41.0,
+     -8.0
+    ],
+    [
+     -38.0,
+     8.5
+    ],
+    [
+     -37.0,
+     8.5
+    ],
+    [
+     -37.0,
+     10.0
+    ],
+    [
+     -31.0,
+     9.0
+    ],
+    [
+     -31.0,
+     10.0
+    ],
+    [
+     -15.5,
+     7.5
+    ],
+    [
+     -16.0,
+     5.5
+    ],
+    [
+     -4.0,
+     4.0
+    ],
+    [
+     -2.5,
+     12.5
+    ],
+    [
+     -1.0,
+     12.5
+    ],
+    [
+     0.0,
+     17.5
+    ],
+    [
+     7.0,
+     16.0
+    ],
+    [
+     6.0,
+     11.0
+    ],
+    [
+     3.0,
+     11.5
+    ],
+    [
+     2.0,
+     6.5
+    ],
+    [
+     40.5,
+     1.0
+    ],
+    [
+     36.5,
+     -23.0
+    ],
+    [
+     27.5,
+     -21.5
+    ],
+    [
+     28.0,
+     -17.5
+    ],
+    [
+     18.5,
+     -15.5
+    ],
+    [
+     18.0,
+     -19.0
+    ],
+    [
+     -7.0,
+     -15.0
+    ],
+    [
+     -7.0,
+     -16.0
+    ],
+    [
+     -19.0,
+     -14.0
+    ],
+    [
+     -19.0,
+     -13.0
+    ],
+    [
+     -34.0,
+     -10.5
+    ],
+    [
+     -34.0,
+     -11.5
+    ],
+    [
+     -40.5,
+     -10.5
+    ],
+    [
+     -40.0,
+     -8.5
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262430991"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,49 @@
+{
+ "building": "b306",
+ "name": "Academy of Art University",
+ "osmRef": "way/93420060",
+ "layout": {
+  "xz": [
+   -102.7,
+   -321.3
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -10.5,
+    33.0
+   ],
+   [
+    20.0,
+    28.5
+   ],
+   [
+    10.5,
+    -33.5
+   ],
+   [
+    -20.0,
+    -28.5
+   ]
+  ],
+  "areaM2": 1928
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Academy of Art University",
+  "addr:housenumber": "2300",
+  "addr:street": "Stockton Street",
+  "building": "yes",
+  "height": "12",
+  "building:levels": "3",
+  "amenity": "university"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 12.0,
+  "osm": 12.0
+ }
+}

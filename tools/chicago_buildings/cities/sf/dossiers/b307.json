@@ -1,0 +1,46 @@
+{
+ "building": "b307",
+ "name": "",
+ "osmRef": "way/93420053",
+ "layout": {
+  "xz": [
+   -86.4,
+   -318.9
+  ],
+  "heightM": 12.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -29.0,
+    21.0
+   ],
+   [
+    34.5,
+    11.0
+   ],
+   [
+    29.5,
+    -21.0
+   ],
+   [
+    -34.5,
+    -11.0
+   ]
+  ],
+  "areaM2": 2092
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "100",
+  "addr:street": "North Point Street",
+  "building": "yes",
+  "height": "12"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 12.0,
+  "osm": 12.0
+ }
+}

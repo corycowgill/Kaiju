@@ -1,0 +1,80 @@
+{
+ "id": "building_a",
+ "building": "b273",
+ "name": "Building A",
+ "address": "",
+ "replaces": [
+  "b273"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8d8980",
+  "glass": "#2c3238",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.0,
+     -9.5
+    ],
+    [
+     -4.0,
+     -9.5
+    ],
+    [
+     -5.0,
+     -3.5
+    ],
+    [
+     -6.5,
+     -4.0
+    ],
+    [
+     -8.5,
+     10.5
+    ],
+    [
+     5.5,
+     12.5
+    ],
+    [
+     7.5,
+     -2.0
+    ],
+    [
+     8.5,
+     -2.0
+    ],
+    [
+     8.5,
+     -6.5
+    ],
+    [
+     -2.5,
+     -8.5
+    ],
+    [
+     -2.0,
+     -12.0
+    ],
+    [
+     -6.0,
+     -12.5
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/466623895"
+ ],
+ "review": "Known building: grey weathered timber shed."
+}

@@ -1,0 +1,77 @@
+{
+ "id": "block_b390",
+ "building": "b390",
+ "name": "2929 Powell Street",
+ "address": "2929 Powell Street",
+ "replaces": [
+  "b390"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.0,
+     -39.0
+    ],
+    [
+     -11.0,
+     45.0
+    ],
+    [
+     17.0,
+     40.0
+    ],
+    [
+     18.0,
+     41.0
+    ],
+    [
+     20.0,
+     40.5
+    ],
+    [
+     20.5,
+     38.5
+    ],
+    [
+     22.0,
+     40.0
+    ],
+    [
+     25.0,
+     39.0
+    ],
+    [
+     21.5,
+     18.0
+    ],
+    [
+     13.0,
+     19.5
+    ],
+    [
+     3.0,
+     -44.0
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/197397824",
+  "Wikidata Q44634588"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

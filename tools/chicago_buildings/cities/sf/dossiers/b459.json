@@ -1,0 +1,78 @@
+{
+ "building": "b459",
+ "name": "",
+ "osmRef": "way/262431000",
+ "layout": {
+  "xz": [
+   -221.2,
+   -257.0
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "osm:height merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -2.0,
+    7.5
+   ],
+   [
+    0.5,
+    18.0
+   ],
+   [
+    -1.0,
+    18.5
+   ],
+   [
+    0.0,
+    26.5
+   ],
+   [
+    18.0,
+    23.5
+   ],
+   [
+    10.5,
+    -28.5
+   ],
+   [
+    -19.0,
+    -24.0
+   ],
+   [
+    -15.5,
+    -0.5
+   ],
+   [
+    -13.5,
+    -1.0
+   ],
+   [
+    -12.5,
+    4.5
+   ],
+   [
+    -1.5,
+    2.5
+   ],
+   [
+    -1.0,
+    7.0
+   ]
+  ],
+  "areaM2": 1261
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1175",
+  "addr:street": "Columbus Avenue",
+  "building": "yes",
+  "height": "4"
+ },
+ "parts": [],
+ "photos": [],
+ "heights": {
+  "layout": 6.0,
+  "osm": 4.0
+ }
+}
