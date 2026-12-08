@@ -127,6 +127,8 @@ export async function loadEnemyTemplates(onProgress) {
     { key: 'helicopter', url: './assets/military/attack_helicopter.glb', fallback: './assets/enemies/helicopter.glb' },
     { key: 'artillery',  url: './assets/military/artillery_spg.glb', fallback: './assets/enemies/tank.glb' },
     { key: 'jet',        url: './assets/enemies/jet.glb' },
+    // the Havoc finale's boss (rigid: front faces +Z, bottom-centre origin)
+    { key: 'dreadnought', url: './assets/military/dreadnought.glb' },
   ];
   const soldierAnimCount = Object.keys(SOLDIER_ANIMS).length;
   const mechAnimCount = Object.keys(MECH_ANIMS).length;
@@ -159,6 +161,8 @@ export async function loadEnemyTemplates(onProgress) {
         _templates.artillery = { scene: s, animations: gltf.animations, v2 };
       } else if (key === 'jet') {
         _templates.jet = { scene: s, animations: gltf.animations };
+      } else if (key === 'dreadnought') {
+        _templates.dreadnought = { scene: s, animations: gltf.animations };
       }
     } catch (e) {
       reportLoadError('EnemyGLB', url, e);
@@ -1079,6 +1083,165 @@ export class BossMech {
   }
 }
 
+// The Havoc finale's boss: a land fortress, not a bigger mech. It is slow and turns slowly;
+// its main battery only bears on what is in front of it (so flank it), its rocket racks
+// reach anywhere (each rocket marks where it will land), and its hull crushes what is
+// alongside. Below half health it fires faster and its rain grows.
+export const DREADNOUGHT_LENGTH = 36;
+const MUZ = [0.38, 0.6];
+export class Dreadnought {
+  constructor(x, z) {
+    this.type = 'boss';
+    this.kind = 'dreadnought';
+    this.hp = 2600;
+    this.maxHp = 2600;
+    this.dead = false;
+    this.armored = true;
+    this.speed = 3.4;
+    this.cooldown = 4.0;         // main battery
+    this.rainCooldown = 7.0;     // rocket rain
+    this.specialCooldown = 6.0;  // hull crush
+    this._volleyT = 0; this._slamT = 0; this._chargePulseT = 0;
+    this._ripple = 0; this._rippleT = 0;   // second pair of a broadside
+    this._rain = 0; this._rainT = 0;       // rockets still to launch
+    this._smokeT = 0; this.overdrive = false;
+
+    const root = new THREE.Group();
+    root.position.set(x, 0, z);
+    let len = DREADNOUGHT_LENGTH, wid = 18, tall = 13;
+    const tpl = _cloneTemplate(_templates.dreadnought);
+    if (tpl) {
+      const box = new THREE.Box3().setFromObject(tpl);
+      const size = box.getSize(new THREE.Vector3());
+      const s = DREADNOUGHT_LENGTH / Math.max(size.x, size.z);
+      tpl.scale.setScalar(s);
+      box.setFromObject(tpl);
+      tpl.position.y = -box.min.y;
+      root.add(tpl);
+      len = size.z * s; wid = size.x * s; tall = size.y * s;
+    } else {
+      const armor = new THREE.MeshStandardMaterial({ color: 0x4a5148, roughness: 0.6, metalness: 0.5 });
+      const hull = new THREE.Mesh(new THREE.BoxGeometry(wid, 5, len), armor);
+      hull.position.y = 3; hull.castShadow = true; root.add(hull);
+      const tower = new THREE.Mesh(new THREE.BoxGeometry(6, 8, 8), armor);
+      tower.position.set(0, 9, -4); tower.castShadow = true; root.add(tower);
+    }
+    this.radius = Math.max(wid, len) / 2;
+    this.height = tall;
+    const mk = (px, py, pz) => { const o = new THREE.Object3D(); o.position.set(px, py, pz); root.add(o); return o; };
+    // (the model's twin barrels and its two rocket racks, as fractions of its bounds)
+    this._muzzleL = mk(-wid * 0.055, tall * MUZ[0], len * 0.49);
+    this._muzzleR = mk(wid * 0.055, tall * MUZ[0], len * 0.49);
+    this._rackL = mk(-wid * 0.34, tall * MUZ[1], -len * 0.02);
+    this._rackR = mk(wid * 0.34, tall * MUZ[1], -len * 0.02);
+
+    this.root = root;
+    setupMilitary(this);
+  }
+
+  update(dt, world, kaijuPos) {
+    if (this.dead || !(dt > 0)) return;
+    observeTarget(this, kaijuPos, dt);
+    this._attackHold = Math.max(0, (this._attackHold || 0) - dt);
+    const myPos = this.root.position;
+    _aiVA.subVectors(kaijuPos, myPos); _aiVA.y = 0;
+    const dist = _aiVA.length();
+    if (dist > 0.001) _aiVA.divideScalar(dist);
+    if (!this.overdrive && this.hp < this.maxHp * 0.5) { this.overdrive = true; world.onBossPhase?.(this); }
+    const pace = this.overdrive ? 0.7 : 1;
+
+    // Grinds forward until it is in gun range; never stops turning onto its target
+    if (dist > 62 && this._slamT <= 0) moveMilitary(this, dt, world, Math.sin(this.root.rotation.y), Math.cos(this.root.rotation.y), this.speed, this.radius * 0.6);
+    else moveMilitary(this, dt, world, 0, 0, this.speed, this.radius * 0.6);
+    faceMilitary(this, _aiVA.x, _aiVA.z, dt, this.overdrive ? 0.55 : 0.42);
+    animateMilitary(this, dt);
+    // (how far off its bow the kaiju is: the battery only bears within ~40 degrees)
+    const bow = Math.sin(this.root.rotation.y) * _aiVA.x + Math.cos(this.root.rotation.y) * _aiVA.z;
+
+    if (this.overdrive && (this._smokeT -= dt) <= 0) {
+      this._smokeT = 0.35;
+      world.spawnSmoke?.(_aiVB.copy(myPos).setY(this.height * 0.8).clone(), 1.6);
+    }
+
+    // ---- main battery: a charged broadside of four shells, two and two ----
+    const fire = () => {
+      for (const muzzle of [this._muzzleL, this._muzzleR]) {
+        muzzle.getWorldPosition(_aiVB);
+        _aiVC.set(kaijuPos.x, kaijuPos.y * 0.5 + 8, kaijuPos.z).sub(_aiVB).normalize();
+        world.spawnShell(_aiVB, _aiVC, 'boss');
+        world.spawnMuzzleFlash(_aiVB, 0.9);
+      }
+      this._recoil = 1;
+    };
+    this.cooldown -= dt;
+    if (this._ripple > 0 && (this._rippleT -= dt) <= 0) { this._ripple--; this._rippleT = 0.28; fire(); }
+    if (this._volleyT > 0) {
+      this._volleyT -= dt;
+      if ((this._chargePulseT -= dt) <= 0) {
+        this._chargePulseT = 0.16;
+        for (const muzzle of [this._muzzleL, this._muzzleR]) { muzzle.getWorldPosition(_aiVB); world.spawnHitPulse(_aiVB.clone(), 0xff3322); }
+      }
+      if (this._volleyT <= 0) {
+        if (bow > 0.72) { fire(); this._ripple = 1; this._rippleT = 0.28; }
+      }
+    } else if (this.cooldown <= 0 && dist < 190 && bow > 0.76) {
+      this.cooldown = (3.4 + Math.random() * 0.8) * pace;
+      this._volleyT = 1.0; this._chargePulseT = 0;
+      world.onBossWindup?.('volley', this, 1.0);
+    }
+
+    // ---- rocket rain: lobbed rockets, each with its own landing mark ----
+    this.rainCooldown -= dt;
+    if (this._rain > 0 && (this._rainT -= dt) <= 0) {
+      this._rain--; this._rainT = 0.2;
+      (this._rain % 2 ? this._rackL : this._rackR).getWorldPosition(_aiVB);
+      const a = Math.random() * Math.PI * 2, r = this._rain === 0 ? 0 : 8 + Math.random() * 22;
+      // (the last one is aimed where the kaiju is heading: keep moving, and change direction)
+      const lead = this._rain === 0 ? 2.2 : 1.0;
+      _aiVC.set(kaijuPos.x + Math.cos(a) * r + (this._targetVX || 0) * lead, 0, kaijuPos.z + Math.sin(a) * r + (this._targetVZ || 0) * lead);
+      world.spawnArtilleryShell?.(_aiVB.clone(), _aiVC.clone());
+      world.spawnMuzzleFlash(_aiVB, 0.5);
+    } else if (this.rainCooldown <= 0 && dist < 260 && this._rain <= 0) {
+      this.rainCooldown = (10 + Math.random() * 3) * pace;
+      this._rain = this.overdrive ? 8 : 5; this._rainT = 0.5;
+      world.onBossWindup?.('rain', this, 0.5);
+    }
+
+    // ---- hull crush: what stands alongside it gets run down ----
+    const CRUSH_WINDUP = 1.3, CRUSH_RADIUS = this.radius + 14;
+    this.specialCooldown -= dt;
+    if (this._slamT > 0) {
+      this._slamT -= dt;
+      if (this._slamT <= 0) {
+        world.spawnShockwave(myPos.clone(), 0xff5522, CRUSH_RADIUS);
+        world.shake(1.1, 0.6);
+        const dx = kaijuPos.x - myPos.x, dz = kaijuPos.z - myPos.z;
+        if (dx * dx + dz * dz < CRUSH_RADIUS * CRUSH_RADIUS) world.onBossSlam?.();
+      }
+    } else if (this.specialCooldown <= 0 && dist < CRUSH_RADIUS - 4) {
+      this.specialCooldown = (7 + Math.random() * 3) * pace;
+      this._slamT = CRUSH_WINDUP;
+      world.spawnBossTelegraph?.(myPos.clone(), CRUSH_RADIUS, CRUSH_WINDUP);
+      world.onBossWindup?.('slam', this, CRUSH_WINDUP);
+    }
+  }
+
+  damage(amount, world) {
+    damageMilitary(this, amount, world);
+  }
+
+  die(world) {
+    if (this.dead) return;
+    this.dead = true;
+    const p = this.root.position, fx = Math.sin(this.root.rotation.y), fz = Math.cos(this.root.rotation.y);
+    for (const k of [-0.4, -0.15, 0.15, 0.4]) world.spawnExplosion(new THREE.Vector3(p.x + fx * k * DREADNOUGHT_LENGTH, 6 + Math.abs(k) * 8, p.z + fz * k * DREADNOUGHT_LENGTH), 2.6);
+    world.shake(2.0, 1.2);
+    this.root.parent && this.root.parent.remove(this.root);
+    disposeInstance(this.root);
+    world.onBossKilled?.();
+  }
+}
+
 
 /** Loaded enemy templates, for tools/smoke_test.mjs (read-only). */
 export function getTemplateStats() {
@@ -1088,6 +1251,7 @@ export function getTemplateStats() {
     helicopter: !!_templates.helicopter && _templates.helicopter.v2,
     artillery: !!_templates.artillery && _templates.artillery.v2,
     jet: !!_templates.jet,
+    dreadnought: !!_templates.dreadnought,
     soldier: { loaded: anims(_templates.soldier), expected: Object.keys(SOLDIER_ANIMS) },
     mech: { loaded: anims(_templates.mech), expected: Object.keys(MECH_ANIMS) },
   };

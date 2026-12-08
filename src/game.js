@@ -18,7 +18,7 @@ import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
 import { Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction } from './city.js';
-import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, loadEnemyTemplates } from './enemies.js';
+import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, loadEnemyTemplates } from './enemies.js';
 import * as legacyEffects from './effects.js';
 import {
   Effect, finishEffect, makeExplosion, makeSparks, makeShockwave,
@@ -3140,7 +3140,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   if (kaijuRoot) stage.add(kaijuRoot);
   if (rivalRoot) stage.add(rivalRoot); // a second kaiju staged like the first
   const stagedEnemies = [];
-  for (const C of [Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech]) {
+  for (const C of [Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought]) {
     try { const r = new C(0, 0).root; stagedEnemies.push(r); stage.add(r); } catch (e) {
       warnOnce('prewarm|' + C.name, `[prewarm] ${C.name} not prewarmed (template missing?):`, e.message);
     }
@@ -4412,13 +4412,14 @@ function startWave(n, reinforce = false) {
     toast('⚠\uFE0E REINFORCEMENTS INBOUND ⚠\uFE0E', 'bad');
     audio.waveStart();
   } else if (isBossWave) {
-    showWaveBanner(waveName, run && n === FINAL_WAVE ? 'THE LAST LINE · BREAK IT AND THE CITY IS YOURS' : 'BOSS APPROACHING');
+    showWaveBanner(waveName, run && n === FINAL_WAVE ? 'THE DREADNOUGHT · BREAK IT AND THE CITY IS YOURS' : 'BOSS APPROACHING');
+    if (run && n === FINAL_WAVE) setTimeout(() => { if (!state.gameOver) toastMini('ITS GUNS ONLY FACE FORWARD · GET BEHIND IT', 'good'); }, 5000);
     toast('⚠\uFE0E BOSS WAVE ⚠\uFE0E', 'bad');
     audio.bossSpawn();
   } else {
     showWaveBanner(waveName, run ? `${stage.tag} · ${theme.name}` : theme.name);
     if (run && stageStarts(n)) toast(`${stage.tag} · ${stage.name}${n === 5 ? ' · ELITE UNITS DEPLOYED' : n === 7 ? ' · THEY WILL REINFORCE' : ''}`, 'bad');
-    else if (run && n === 5) toast('ELITE UNITS DEPLOYED', 'bad');
+    else if (run && n === 5) toast('ELITES DEPLOYED · SIEGE TANKS · GUNSHIPS · WAR MECHS', 'bad');
     audio.waveStart();
   }
   if (!reinforce) state._waveTheme = theme;
@@ -4469,8 +4470,12 @@ function startWave(n, reinforce = false) {
   // Boss replaces big mech spawn on boss waves
   if (isBossWave && !reinforce) {
     const [bx, bz] = spawnPos(170);
-    const boss = new BossMech(bx, bz);
-    if (run && n === FINAL_WAVE) { boss.maxHp = Math.round(boss.maxHp * 1.5); boss.hp = boss.maxHp; }
+    // Havoc runs: the wave-8 boss is the Mk II mech (tougher, and it shells you from range);
+    // the finale (and every other boss of an endless run after it) is the Dreadnought
+    const fortress = run && n >= FINAL_WAVE && n % 8 === 4;
+    const boss = fortress ? new Dreadnought(bx, bz) : new BossMech(bx, bz);
+    if (run && !fortress && n >= 8) { boss.mk2 = true; boss.maxHp = Math.round(boss.maxHp * 1.3); boss.hp = boss.maxHp; }
+    bossName.textContent = fortress ? '⚠\uFE0E DREADNOUGHT · LAND FORTRESS ⚠\uFE0E' : boss.mk2 ? '⚠\uFE0E MEGA-MECH ZX · MK II ⚠\uFE0E' : militaryBossName;
     markShadowCaster(boss.root);
     scene.add(boss.root);
     enemies.push(boss);
@@ -4801,7 +4806,7 @@ world.onMilitaryHit = (enemy, damage, killed) => {
   const now = performance.now();
   if (killed && state.run) {
     if (state.upgrades.vampiric) state.hp = Math.min(state.maxHp, state.hp + state.upgrades.vampiric);
-    if (enemy.elite) { addScore(500); maybeDropPickup(enemy.root.position.clone(), 'building'); toastMini('ELITE DOWN · +500', 'good'); }
+    if (enemy.elite) { addScore(500); maybeDropPickup(enemy.root.position.clone(), 'building'); toastMini(`${ELITE_NAMES[enemy.type] || 'ELITE'} DOWN · +500`, 'good'); }
   }
   if (achievements.mode === 'havoc') {
     combatHitUntil = Math.max(combatHitUntil, now + (killed ? 190 : 120));
@@ -6402,8 +6407,16 @@ function updateWarnIndicator(dt) {
   w.el.style.transform = `translate(-50%, -50%) rotate(${ang}rad)`;
   w.el.style.opacity = '1';
 }
+world.onBossPhase = (boss) => {
+  havocCallout('OVERDRIVE', boss.kind === 'dreadnought' ? 'THE DREADNOUGHT IS BURNING' : '');
+  toast('⚠\uFE0E BOSS OVERDRIVE ⚠\uFE0E', 'bad');
+  world.spawnExplosion(boss.root.position.clone().setY(10), 2.0);
+  world.shake(0.9, 0.5);
+  audio.bossSpawn();
+};
 world.onBossWindup = (kind, boss, dur) => {
   addWarnIndicator(boss, dur);
+  if (kind === 'rain') toastMini('ROCKET RAIN · WATCH THE RINGS', 'bad');
   if (kind === 'volley') { if (typeof audio.bossWindup === 'function') audio.bossWindup(); }
   else if (typeof audio.bossSlamWarn === 'function') audio.bossSlamWarn();
 };
@@ -8155,6 +8168,7 @@ function _havocRunUpdate(dt) {
     run.auraT = near ? 5 : 0.5;
     if (near) { world.spawnShockwave(kp.clone(), 0x7fe0ff, 48); damageInRadius(kp.clone(), 48, 70, true, false, 'aoe'); }
   }
+  _eliteAttacks(dt);
   // -- no hunting for the last few: they come to you, and then they run --
   const boss = state.boss && !state.boss.dead;
   let live = 0;
@@ -8187,6 +8201,47 @@ function _havocRunUpdate(dt) {
       }
     }
   } else if (live > few) run.stragT = -1;
+}
+// Each elite kind has an attack of its own on top of its class's fire: the Siege Tank a
+// three-round burst, the Gunship a fan of rockets, the War Mech (and the Mk II boss) lobbed
+// shells that mark where they land. Stunned units and blocked lines of fire hold.
+const ELITE_NAMES = { tank: 'SIEGE TANK', heli: 'GUNSHIP', mech: 'WAR MECH' };
+const _elFrom = new THREE.Vector3(), _elTo = new THREE.Vector3(), _elDir = new THREE.Vector3();
+function _eliteAim(e, kp, spreadYaw = 0) {
+  if (e._muzzle) e._muzzle.getWorldPosition(_elFrom); else _elFrom.copy(e.root.position).setY(e.root.position.y + (e.type === 'mech' ? 9 : e.type === 'boss' ? 13 : 3));
+  _elDir.set(kp.x, kp.y * 0.5 + 8, kp.z).sub(_elFrom).normalize();
+  if (spreadYaw) _elDir.applyAxisAngle(THREE.Object3D.DEFAULT_UP, spreadYaw);
+}
+function _eliteAttacks(dt) {
+  const kp = state.kaiju.root.position;
+  for (const e of world.enemies) {
+    if (e.dead || !(e.elite || e.mk2) || e._stunT > 0) continue;
+    const d = Math.hypot(kp.x - e.root.position.x, kp.z - e.root.position.z);
+    // (a burst in progress)
+    if (e._burst > 0 && (e._burstT -= dt) <= 0) { e._burst--; e._burstT = 0.17; _eliteAim(e, kp); world.spawnShell(_elFrom, _elDir, 'tank'); world.spawnMuzzleFlash(_elFrom, 0.5); }
+    if (e._eliteT === undefined) e._eliteT = 3 + Math.random() * 4;
+    if ((e._eliteT -= dt) > 0) continue;
+    if (e.type === 'tank') {
+      _eliteAim(e, kp);
+      if (d > 115 || world.fireBlocked(_elFrom, _elTo.set(kp.x, 8, kp.z))) { e._eliteT = 0.6; continue; }
+      e._burst = 3; e._burstT = 0; e._eliteT = 5.5;
+    } else if (e.type === 'heli') {
+      if (d > 130) { e._eliteT = 0.6; continue; }
+      for (const yaw of [-0.21, -0.07, 0.07, 0.21]) { _eliteAim(e, kp, yaw); world.spawnShell(_elFrom, _elDir, 'rocket'); }
+      world.spawnMuzzleFlash(_elFrom, 0.7);
+      e._eliteT = 6.5;
+    } else if (e.type === 'mech' || e.mk2) {
+      if (d > 190 || d < 28) { e._eliteT = 0.6; continue; }
+      _eliteAim(e, kp);
+      const n = e.mk2 ? 3 : 1;
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, r = i ? 10 + Math.random() * 14 : 0;
+        world.spawnArtilleryShell(_elFrom.clone(), new THREE.Vector3(kp.x + Math.cos(a) * r, 0, kp.z + Math.sin(a) * r));
+      }
+      world.spawnMuzzleFlash(_elFrom, 0.8);
+      e._eliteT = e.mk2 ? 8 : 7;
+    } else e._eliteT = 1e9;
+  }
 }
 /** Marks a spawned unit as an elite: tougher, bigger, flagged, and worth a drop. */
 const ELITE_GEOM = new THREE.OctahedronGeometry(0.9);

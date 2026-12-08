@@ -355,6 +355,14 @@ then retreat instead of being hunted. Runs bank DNA for the Evolution Lab (menu)
 which sells starting perks, and each city keeps a checklist of landmarks razed.
 Saved under `kaiju_havoc_meta_v1` (per player profile, included in backups).
 
+Elites have an attack of their own (`_eliteAttacks`): the Siege Tank fires three-round
+bursts, the Gunship a fan of rockets, the War Mech lobbed shells. The wave-8 boss is the
+Mk II mech (tougher, shells from range). The finale's boss is the `Dreadnought`
+(`src/enemies.js`, model `assets/military/dreadnought.glb`: Meshy text-to-3D, 24k tris,
+rotated to face +Z, WebP + meshopt): its main battery only bears on what is off its bow,
+its rocket rain marks where each rocket lands, its hull crushes what is alongside, and it
+goes into overdrive below half health.
+
 ---
 
 ## How It Was Built

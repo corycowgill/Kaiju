@@ -300,9 +300,31 @@ await step('spawn cars/civilians', () => {
   spawned.Civilian = traffic.civs[0];
   for (const c of traffic.cars) c.update(0.5, world, new THREE.Vector3(1e4, 0, 1e4), 380, 40); // drive (and turn) a little
 });
-for (const C of [enemies.Tank, enemies.Helicopter, enemies.Mech, enemies.Jet, enemies.Artillery, enemies.Soldier, enemies.BossMech]) {
+for (const C of [enemies.Tank, enemies.Helicopter, enemies.Mech, enemies.Jet, enemies.Artillery, enemies.Soldier, enemies.BossMech, enemies.Dreadnought]) {
   await step(`spawn ${C.name}`, () => { const e = new C(10, 10); scene.add(e.root); e.update(1 / 60, world, new THREE.Vector3()); spawned[C.name] = e; });
 }
+await step('dreadnought attacks', () => {
+  // Its battery bears only on what is off its bow; its rockets reach anywhere and are lobbed
+  // (marked) shells; below half health it goes into overdrive once.
+  const count = { boss: 0, lobbed: 0, phase: 0, slam: 0 };
+  const w = { time: 0, enemies: [], buildings: [], spawnShell(o, d, type) { if (type === 'boss') count.boss++; }, spawnArtilleryShell() { count.lobbed++; },
+    spawnMuzzleFlash() {}, spawnHitPulse() {}, spawnExplosion() {}, spawnSparks() {}, spawnSmoke() {}, spawnShockwave() {}, spawnBossTelegraph() {}, shake() {},
+    onBossPhase() { count.phase++; }, onBossSlam() { count.slam++; } };
+  const run = (d, target, secs) => { for (let t = 0; t < secs; t += 1 / 30) d.update(1 / 30, w, target); };
+  const ahead = new enemies.Dreadnought(0, 0); // (spawns facing +Z)
+  run(ahead, new THREE.Vector3(0, 0, 120), 12);
+  if (count.boss < 4) fail(`Dreadnought: ${count.boss} battery shells at a target dead ahead in 12 s`);
+  if (count.lobbed < 5) fail(`Dreadnought: ${count.lobbed} rockets in 12 s`);
+  count.boss = 0;
+  const behind = new enemies.Dreadnought(0, 0);
+  run(behind, new THREE.Vector3(0, 0, -120), 2.5); // (it turns slowly: still astern after 2.5 s)
+  if (count.boss) fail('Dreadnought: its battery fired at a target astern');
+  const near = new enemies.Dreadnought(0, 0);
+  near.hp = near.maxHp * 0.4;
+  run(near, new THREE.Vector3(12, 0, 0), 9);
+  if (count.phase !== 1) fail(`Dreadnought: overdrive announced ${count.phase} times`);
+  if (!count.slam) fail('Dreadnought: no hull crush on a target alongside');
+});
 await step('military animation holds', () => {
   const quiet = { time: 0, enemies: [], buildings: [], spawnShell() {}, spawnMuzzleFlash() {}, spawnHitPulse() {}, spawnExplosion() {}, spawnSparks() {}, shake() {} };
   const mech = spawned.Mech, soldier = spawned.Soldier;
@@ -1139,9 +1161,14 @@ if (Q.GLB_CONTENT) {
   const exact = (name, { loaded, expected }) => { if (loaded.length !== expected.length) fail(`${name}: ${loaded.length} clips (${loaded.join(',')}), expected ${expected.length} (${expected.join(',')})`); };
   exact('pedestrian clips', s.pedestrian);
   const en = enemies.getTemplateStats();
-  for (const k of ['tank', 'helicopter', 'artillery', 'jet']) if (!en[k]) fail(`enemy ${k}: template missing (or v1 fallback in use)`);
+  for (const k of ['tank', 'helicopter', 'artillery', 'jet', 'dreadnought']) if (!en[k]) fail(`enemy ${k}: template missing (or v1 fallback in use)`);
   if (en.tankAnims !== 3) fail(`enemy tank anims: ${en.tankAnims}/3`);
   set('soldier clips', en.soldier); set('mech clips', en.mech); exact('soldier clips', en.soldier);
+  // The finale's boss: one rigid model at its class length, front on +Z, within its triangle budget
+  { const d = spawned.Dreadnought, t = trisOf(d && d.root);
+    if (!t) fail('Dreadnought: no mesh spawned'); else if (t > 30000) fail(`Dreadnought: ${t} tris, budget 30000`);
+    if (d) { const b = new THREE.Box3().setFromObject(d.root), sz = b.getSize(new THREE.Vector3());
+      if (Math.abs(sz.z - enemies.DREADNOUGHT_LENGTH) > 1 || sz.x > sz.z || b.min.y < -0.2 || b.min.y > 0.2) fail(`Dreadnought: bounds ${sz.x.toFixed(1)} x ${sz.y.toFixed(1)} x ${sz.z.toFixed(1)}, base ${b.min.y.toFixed(2)} (expected ${enemies.DREADNOUGHT_LENGTH} long on +Z, on the ground)`); } }
   // Decimated crowd models (desktop and the assets/m/ mobile variants): tiny on screen, many of them
   for (const [name, max] of [['Civilian', 4000], ['Soldier', 6000]]) {
     const t = trisOf(spawned[name] && spawned[name].root);
