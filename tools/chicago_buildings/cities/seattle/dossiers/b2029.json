@@ -1,0 +1,57 @@
+{
+ "building": "b2029",
+ "name": "Bank of America",
+ "osmRef": "way/235385550",
+ "layout": {
+  "xz": [
+   237.5,
+   211.7
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    16.0,
+    -8.5
+   ],
+   [
+    -15.5,
+    -8.5
+   ],
+   [
+    -15.5,
+    6.0
+   ],
+   [
+    -12.0,
+    6.0
+   ],
+   [
+    -12.0,
+    8.5
+   ],
+   [
+    16.0,
+    7.5
+   ]
+  ],
+  "areaM2": 513
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bank of America",
+  "addr:housenumber": "525",
+  "addr:street": "South Jackson Street",
+  "building": "retail",
+  "building:material": "brick",
+  "roof:shape": "flat",
+  "website": "https://locators.bankofamerica.com/wa/seattle/financial-centers-seattle-8099.html",
+  "amenity": "bank"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0
+ }
+}

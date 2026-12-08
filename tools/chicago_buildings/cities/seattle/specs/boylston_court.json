@@ -1,0 +1,54 @@
+{
+ "id": "boylston_court",
+ "building": "b1676",
+ "name": "Boylston Court",
+ "address": "",
+ "replaces": [
+  "b1676"
+ ],
+ "heightM": 9.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.5,
+     -13.5
+    ],
+    [
+     -10.0,
+     14.0
+    ],
+    [
+     -0.5,
+     14.0
+    ],
+    [
+     -0.5,
+     -3.5
+    ],
+    [
+     10.5,
+     -3.5
+    ],
+    [
+     10.5,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 9.5
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

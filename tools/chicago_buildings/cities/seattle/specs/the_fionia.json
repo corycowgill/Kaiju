@@ -1,0 +1,56 @@
+{
+ "id": "the_fionia",
+ "building": "b806",
+ "name": "The Fionia",
+ "address": "109 John Street",
+ "replaces": [
+  "b806"
+ ],
+ "heightM": 18.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8ccc8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.5,
+     -18.5
+    ],
+    [
+     -10.5,
+     -5.0
+    ],
+    [
+     -8.0,
+     -5.0
+    ],
+    [
+     -8.0,
+     18.5
+    ],
+    [
+     10.0,
+     18.5
+    ],
+    [
+     10.0,
+     -18.5
+    ]
+   ],
+   "min": 0,
+   "top": 18.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231761608"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

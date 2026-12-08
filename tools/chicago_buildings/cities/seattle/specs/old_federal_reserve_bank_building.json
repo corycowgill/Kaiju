@@ -1,0 +1,66 @@
+{
+ "id": "old_federal_reserve_bank_building",
+ "building": "b342",
+ "name": "Old Federal Reserve Bank Building",
+ "address": "",
+ "replaces": [
+  "b342"
+ ],
+ "heightM": 28.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.5,
+     -16.5
+    ],
+    [
+     2.5,
+     31.5
+    ],
+    [
+     10.0,
+     27.0
+    ],
+    [
+     12.0,
+     29.5
+    ],
+    [
+     28.5,
+     19.0
+    ],
+    [
+     -4.0,
+     -33.5
+    ],
+    [
+     -21.0,
+     -23.0
+    ],
+    [
+     -19.5,
+     -20.5
+    ]
+   ],
+   "min": 0,
+   "top": 28.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/232080838",
+  "Wikidata Q22908344",
+  "Wikipedia: Federal Reserve Bank Building (Seattle)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

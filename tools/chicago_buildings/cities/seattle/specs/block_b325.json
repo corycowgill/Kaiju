@@ -1,0 +1,84 @@
+{
+ "id": "block_b325",
+ "building": "b325",
+ "name": "1501 1st Avenue South",
+ "address": "1501 1st Avenue South",
+ "replaces": [
+  "b325"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e2d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.5,
+     -37.0
+    ],
+    [
+     -22.5,
+     43.0
+    ],
+    [
+     -12.5,
+     43.0
+    ],
+    [
+     -2.0,
+     28.0
+    ],
+    [
+     0.0,
+     29.5
+    ],
+    [
+     7.0,
+     19.5
+    ],
+    [
+     5.0,
+     18.0
+    ],
+    [
+     22.5,
+     -7.0
+    ],
+    [
+     22.5,
+     -36.5
+    ],
+    [
+     14.5,
+     -41.5
+    ],
+    [
+     5.5,
+     -42.5
+    ],
+    [
+     -11.0,
+     -41.5
+    ],
+    [
+     -18.0,
+     -37.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/357821824"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

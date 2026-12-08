@@ -1,0 +1,54 @@
+{
+ "id": "colman_building",
+ "building": "b287",
+ "name": "Colman Building",
+ "address": "",
+ "replaces": [
+  "b287"
+ ],
+ "heightM": 33.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     5.0,
+     43.0
+    ],
+    [
+     36.0,
+     23.5
+    ],
+    [
+     -4.5,
+     -43.0
+    ],
+    [
+     -36.5,
+     -23.5
+    ],
+    [
+     4.0,
+     39.5
+    ]
+   ],
+   "min": 0,
+   "top": 33.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/3115695",
+  "Wikidata Q5147719",
+  "Wikipedia: Colman Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

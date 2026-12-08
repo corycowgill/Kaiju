@@ -1,0 +1,76 @@
+{
+ "building": "b1845",
+ "name": "Harrison Apartments",
+ "osmRef": "way/231658846",
+ "layout": {
+  "xz": [
+   27.2,
+   -304.9
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.0,
+    -7.0
+   ],
+   [
+    -18.0,
+    7.0
+   ],
+   [
+    18.5,
+    7.0
+   ],
+   [
+    18.5,
+    -7.0
+   ],
+   [
+    8.5,
+    -7.0
+   ],
+   [
+    8.5,
+    0.0
+   ],
+   [
+    5.5,
+    0.0
+   ],
+   [
+    5.5,
+    -7.0
+   ],
+   [
+    -5.0,
+    -7.0
+   ],
+   [
+    -5.0,
+    0.0
+   ],
+   [
+    -7.5,
+    0.0
+   ],
+   [
+    -7.5,
+    -7.0
+   ]
+  ],
+  "areaM2": 472
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Harrison Apartments",
+  "building": "apartments",
+  "start_date": "1911"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0
+ }
+}

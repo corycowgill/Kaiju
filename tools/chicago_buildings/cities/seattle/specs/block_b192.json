@@ -1,0 +1,47 @@
+{
+ "id": "block_b192",
+ "building": "b192",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b192"
+ ],
+ "heightM": 49.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.5,
+     -3.5
+    ],
+    [
+     -6.5,
+     -3.5
+    ],
+    [
+     -6.5,
+     3.5
+    ],
+    [
+     6.5,
+     3.0
+    ]
+   ],
+   "min": 0,
+   "top": 49.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206082248"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

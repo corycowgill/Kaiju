@@ -1,0 +1,48 @@
+{
+ "id": "the_northwest_school_residence",
+ "building": "b2170",
+ "name": "The Northwest School Residence",
+ "address": "1411 Bellevue Avenue",
+ "replaces": [
+  "b2170"
+ ],
+ "heightM": 5.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9b3636",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.5,
+     -14.0
+    ],
+    [
+     7.0,
+     14.0
+    ],
+    [
+     9.5,
+     14.0
+    ],
+    [
+     9.5,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 5.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/295930174"
+ ],
+ "review": "OSM colour #9b3636, material brick."
+}

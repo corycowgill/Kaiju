@@ -1,0 +1,49 @@
+{
+ "id": "consulate_general_of_the_republic_of_kor",
+ "building": "b2067",
+ "name": "Consulate General of the Republic of Korea",
+ "address": "115 West Mercer Street",
+ "replaces": [
+  "b2067"
+ ],
+ "heightM": 6.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.0,
+     -15.0
+    ],
+    [
+     -17.0,
+     15.5
+    ],
+    [
+     17.5,
+     16.5
+    ],
+    [
+     18.0,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/440107703",
+  "Wikidata Q115617543"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

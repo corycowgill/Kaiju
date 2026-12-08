@@ -1,0 +1,64 @@
+{
+ "building": "b2232",
+ "name": "Uptown China",
+ "osmRef": "way/231761504",
+ "layout": {
+  "xz": [
+   -210.7,
+   -254.5
+  ],
+  "heightM": 3.5,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -10.5,
+    -3.0
+   ],
+   [
+    -10.5,
+    -1.0
+   ],
+   [
+    -7.0,
+    -1.0
+   ],
+   [
+    -7.0,
+    9.0
+   ],
+   [
+    10.0,
+    9.0
+   ],
+   [
+    10.5,
+    -9.0
+   ],
+   [
+    -7.0,
+    -9.5
+   ],
+   [
+    -7.0,
+    -3.0
+   ]
+  ],
+  "areaM2": 322
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Uptown China",
+  "addr:housenumber": "200",
+  "addr:street": "Queen Anne Avenue North",
+  "building": "yes",
+  "start_date": "1955",
+  "website": "https://www.uptown-china.com/",
+  "amenity": "restaurant"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 3.5
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "id": "huntington_arms",
+ "building": "b1252",
+ "name": "Huntington Arms",
+ "address": "616 East Thomas Street",
+ "replaces": [
+  "b1252"
+ ],
+ "heightM": 12.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -8.0,
+     26.5
+    ],
+    [
+     8.5,
+     26.5
+    ],
+    [
+     8.0,
+     -26.0
+    ],
+    [
+     -4.5,
+     -26.0
+    ],
+    [
+     -3.0,
+     -17.5
+    ],
+    [
+     -7.5,
+     -16.5
+    ],
+    [
+     -6.0,
+     2.0
+    ]
+   ],
+   "min": 0,
+   "top": 12.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206049447"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

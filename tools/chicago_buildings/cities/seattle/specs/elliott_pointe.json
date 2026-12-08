@@ -1,0 +1,112 @@
+{
+ "id": "elliott_pointe",
+ "building": "b808",
+ "name": "Elliott Pointe",
+ "address": "55 Bell Street",
+ "replaces": [
+  "b808"
+ ],
+ "heightM": 18.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a6850",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.5,
+     -35.0
+    ],
+    [
+     -37.0,
+     -18.5
+    ],
+    [
+     -23.0,
+     -6.0
+    ],
+    [
+     -28.5,
+     0.5
+    ],
+    [
+     -7.5,
+     7.5
+    ],
+    [
+     -2.0,
+     -12.5
+    ],
+    [
+     0.5,
+     -12.0
+    ],
+    [
+     1.5,
+     -15.5
+    ],
+    [
+     7.0,
+     -13.0
+    ],
+    [
+     6.5,
+     -8.5
+    ],
+    [
+     9.0,
+     -7.5
+    ],
+    [
+     10.0,
+     -2.5
+    ],
+    [
+     14.0,
+     1.0
+    ],
+    [
+     8.5,
+     13.5
+    ],
+    [
+     40.5,
+     24.0
+    ],
+    [
+     42.0,
+     22.0
+    ],
+    [
+     38.0,
+     18.5
+    ],
+    [
+     7.0,
+     -36.5
+    ],
+    [
+     4.0,
+     -37.0
+    ],
+    [
+     -8.5,
+     -22.5
+    ]
+   ],
+   "min": 0,
+   "top": 18.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/360771044"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,51 @@
+{
+ "id": "amazon_com_roxanne",
+ "building": "b766",
+ "name": "Amazon.com Roxanne",
+ "address": "202 Westlake Avenue North",
+ "replaces": [
+  "b766"
+ ],
+ "heightM": 19.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.0,
+     -47.0
+    ],
+    [
+     -17.0,
+     43.5
+    ],
+    [
+     -16.0,
+     45.5
+    ],
+    [
+     16.5,
+     47.5
+    ],
+    [
+     17.0,
+     -47.0
+    ]
+   ],
+   "min": 0,
+   "top": 19.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231664192"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

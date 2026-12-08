@@ -1,0 +1,81 @@
+{
+ "building": "b2145",
+ "name": "San Remo",
+ "osmRef": "way/206049345",
+ "layout": {
+  "xz": [
+   282.2,
+   -279.6
+  ],
+  "heightM": 5.0,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -13.0,
+    -1.5
+   ],
+   [
+    -13.0,
+    18.0
+   ],
+   [
+    -6.0,
+    18.0
+   ],
+   [
+    3.0,
+    15.5
+   ],
+   [
+    9.5,
+    10.5
+   ],
+   [
+    13.5,
+    4.5
+   ],
+   [
+    13.5,
+    -1.5
+   ],
+   [
+    -2.5,
+    0.5
+   ],
+   [
+    -5.0,
+    -4.5
+   ],
+   [
+    12.0,
+    -6.0
+   ],
+   [
+    12.0,
+    -17.0
+   ],
+   [
+    -11.0,
+    -17.5
+   ],
+   [
+    -10.5,
+    -3.0
+   ]
+  ],
+  "areaM2": 712
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "San Remo",
+  "addr:housenumber": "606",
+  "addr:street": "East Thomas Street",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.0
+ }
+}

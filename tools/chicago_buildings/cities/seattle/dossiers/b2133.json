@@ -1,0 +1,51 @@
+{
+ "building": "b2133",
+ "name": "Recovery Café",
+ "osmRef": "way/223928493",
+ "layout": {
+  "xz": [
+   116.9,
+   -217.5
+  ],
+  "heightM": 5.5,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -19.5,
+    -17.0
+   ],
+   [
+    -19.0,
+    -14.5
+   ],
+   [
+    16.5,
+    17.5
+   ],
+   [
+    19.5,
+    16.0
+   ],
+   [
+    20.0,
+    -16.5
+   ]
+  ],
+  "areaM2": 757
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Recovery Café",
+  "addr:housenumber": "2022",
+  "addr:street": "Boren Avenue",
+  "building": "yes",
+  "start_date": "1929",
+  "amenity": "social_facility"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.5
+ }
+}

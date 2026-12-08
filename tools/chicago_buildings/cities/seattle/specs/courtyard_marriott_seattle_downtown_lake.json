@@ -1,0 +1,88 @@
+{
+ "id": "courtyard_marriott_seattle_downtown_lake",
+ "building": "b487",
+ "name": "Courtyard Marriott Seattle Downtown/Lake Union",
+ "address": "925 Westlake Avenue North",
+ "replaces": [
+  "b487"
+ ],
+ "heightM": 24.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -33.5,
+     49.5
+    ],
+    [
+     33.5,
+     48.5
+    ],
+    [
+     33.5,
+     31.0
+    ],
+    [
+     23.5,
+     30.5
+    ],
+    [
+     7.5,
+     14.5
+    ],
+    [
+     14.0,
+     8.0
+    ],
+    [
+     8.5,
+     2.0
+    ],
+    [
+     1.0,
+     10.0
+    ],
+    [
+     -7.5,
+     3.5
+    ],
+    [
+     -13.0,
+     6.0
+    ],
+    [
+     -14.0,
+     -49.5
+    ],
+    [
+     -31.5,
+     -50.0
+    ],
+    [
+     -31.5,
+     -37.5
+    ],
+    [
+     -33.0,
+     -37.0
+    ]
+   ],
+   "min": 0,
+   "top": 24.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/202353907"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

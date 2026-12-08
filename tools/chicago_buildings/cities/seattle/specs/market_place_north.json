@@ -1,0 +1,84 @@
+{
+ "id": "market_place_north",
+ "building": "b183",
+ "name": "Market Place North",
+ "address": "2021 1st Avenue",
+ "replaces": [
+  "b183",
+  "b1138"
+ ],
+ "heightM": 51.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#557a70",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.5,
+     37.5
+    ],
+    [
+     -7.5,
+     43.5
+    ],
+    [
+     -4.5,
+     43.0
+    ],
+    [
+     15.5,
+     20.5
+    ],
+    [
+     11.5,
+     17.0
+    ],
+    [
+     15.5,
+     11.5
+    ],
+    [
+     22.0,
+     13.0
+    ],
+    [
+     43.5,
+     -12.0
+    ],
+    [
+     7.0,
+     -43.5
+    ],
+    [
+     5.0,
+     -44.0
+    ],
+    [
+     -6.0,
+     -31.5
+    ],
+    [
+     21.5,
+     -7.5
+    ],
+    [
+     11.5,
+     8.5
+    ]
+   ],
+   "min": 0,
+   "top": 51.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/397010574"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

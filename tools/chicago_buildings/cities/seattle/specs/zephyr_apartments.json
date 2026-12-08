@@ -1,0 +1,75 @@
+{
+ "id": "zephyr_apartments",
+ "building": "b456",
+ "name": "Zephyr Apartments",
+ "address": "200 Belmont Avenue East",
+ "replaces": [
+  "b456"
+ ],
+ "heightM": 25.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.0,
+     -24.0
+    ],
+    [
+     -14.0,
+     -7.5
+    ],
+    [
+     -7.5,
+     -8.0
+    ],
+    [
+     -7.5,
+     4.0
+    ],
+    [
+     -16.5,
+     4.5
+    ],
+    [
+     -16.0,
+     18.0
+    ],
+    [
+     -8.0,
+     24.0
+    ],
+    [
+     16.5,
+     14.0
+    ],
+    [
+     16.5,
+     -7.0
+    ],
+    [
+     13.0,
+     -7.0
+    ],
+    [
+     13.0,
+     -24.5
+    ]
+   ],
+   "min": 0,
+   "top": 25.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/171729607"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

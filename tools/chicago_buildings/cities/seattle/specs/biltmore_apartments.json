@@ -1,0 +1,84 @@
+{
+ "id": "biltmore_apartments",
+ "building": "b738",
+ "name": "Biltmore Apartments",
+ "address": "418 East Loretta Place",
+ "replaces": [
+  "b738"
+ ],
+ "heightM": 19.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.0,
+     -16.5
+    ],
+    [
+     -25.0,
+     -4.5
+    ],
+    [
+     -19.0,
+     -4.5
+    ],
+    [
+     -20.5,
+     16.5
+    ],
+    [
+     -2.5,
+     15.5
+    ],
+    [
+     -4.5,
+     -2.5
+    ],
+    [
+     2.5,
+     -1.0
+    ],
+    [
+     8.0,
+     -2.5
+    ],
+    [
+     6.5,
+     16.5
+    ],
+    [
+     25.0,
+     15.5
+    ],
+    [
+     24.5,
+     3.5
+    ],
+    [
+     23.0,
+     3.5
+    ],
+    [
+     24.5,
+     -17.0
+    ]
+   ],
+   "min": 0,
+   "top": 19.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/169508513"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

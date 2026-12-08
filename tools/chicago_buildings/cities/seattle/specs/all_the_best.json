@@ -1,0 +1,104 @@
+{
+ "id": "all_the_best",
+ "building": "b1888",
+ "name": "All The Best",
+ "address": "1600 East Olive Way",
+ "replaces": [
+  "b1888"
+ ],
+ "heightM": 8.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.0,
+     -16.0
+    ],
+    [
+     -3.5,
+     -9.0
+    ],
+    [
+     -9.5,
+     -9.0
+    ],
+    [
+     -9.5,
+     0.0
+    ],
+    [
+     -6.5,
+     0.0
+    ],
+    [
+     -8.5,
+     0.5
+    ],
+    [
+     -8.5,
+     15.5
+    ],
+    [
+     -6.5,
+     16.5
+    ],
+    [
+     -2.5,
+     16.5
+    ],
+    [
+     -2.0,
+     14.0
+    ],
+    [
+     1.5,
+     14.0
+    ],
+    [
+     1.5,
+     12.0
+    ],
+    [
+     10.0,
+     9.0
+    ],
+    [
+     10.0,
+     1.5
+    ],
+    [
+     5.5,
+     1.0
+    ],
+    [
+     5.0,
+     -13.0
+    ],
+    [
+     1.0,
+     -13.0
+    ],
+    [
+     1.0,
+     -16.0
+    ]
+   ],
+   "min": 0,
+   "top": 8.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206047749"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

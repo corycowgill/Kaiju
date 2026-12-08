@@ -1,0 +1,44 @@
+{
+ "building": "b2126",
+ "name": "Seattle Streetcar Maintenance",
+ "osmRef": "way/25790320",
+ "layout": {
+  "xz": [
+   131.0,
+   -285.1
+  ],
+  "heightM": 5.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -8.5,
+    -17.5
+   ],
+   [
+    -8.5,
+    18.0
+   ],
+   [
+    9.0,
+    17.5
+   ],
+   [
+    8.5,
+    -17.5
+   ]
+  ],
+  "areaM2": 608
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seattle Streetcar Maintenance",
+  "building": "yes",
+  "start_date": "2008"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.5
+ }
+}

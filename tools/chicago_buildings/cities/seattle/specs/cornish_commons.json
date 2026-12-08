@@ -1,0 +1,99 @@
+{
+ "id": "cornish_commons",
+ "building": "b145",
+ "name": "Cornish Commons",
+ "address": "2025 Terry Avenue",
+ "replaces": [
+  "b145",
+  "b1133"
+ ],
+ "heightM": 72.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#34566f",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -0.57,
+     -20.38
+    ],
+    [
+     -10.49,
+     -8.99
+    ],
+    [
+     6.63,
+     5.83
+    ],
+    [
+     7.61,
+     6.67
+    ],
+    [
+     17.53,
+     -4.71
+    ]
+   ],
+   "min": 0.0,
+   "top": 72.0
+  },
+  {
+   "poly": [
+    [
+     8.76,
+     7.68
+    ],
+    [
+     18.69,
+     -3.71
+    ],
+    [
+     17.53,
+     -4.71
+    ],
+    [
+     7.61,
+     6.67
+    ]
+   ],
+   "min": 0.0,
+   "top": 72.0
+  },
+  {
+   "poly": [
+    [
+     -10.49,
+     -8.99
+    ],
+    [
+     -21.87,
+     4.08
+    ],
+    [
+     -4.75,
+     18.9
+    ],
+    [
+     6.63,
+     5.83
+    ]
+   ],
+   "min": 0.0,
+   "top": 68.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/239939829"
+ ],
+ "review": "OSM colour #34566f."
+}

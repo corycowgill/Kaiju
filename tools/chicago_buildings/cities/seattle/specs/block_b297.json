@@ -1,0 +1,63 @@
+{
+ "id": "block_b297",
+ "building": "b297",
+ "name": "1915 Terry Avenue",
+ "address": "1915 Terry Avenue",
+ "replaces": [
+  "b297"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -38.0,
+     -38.5
+    ],
+    [
+     -53.5,
+     -20.5
+    ],
+    [
+     -46.5,
+     -14.0
+    ],
+    [
+     -45.5,
+     -15.5
+    ],
+    [
+     28.0,
+     49.0
+    ],
+    [
+     52.0,
+     21.5
+    ],
+    [
+     -16.0,
+     -38.0
+    ],
+    [
+     -25.0,
+     -27.5
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223929032"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

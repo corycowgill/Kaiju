@@ -1,0 +1,68 @@
+{
+ "id": "tower_801_apartments",
+ "building": "b143",
+ "name": "Tower 801 Apartments",
+ "address": "801 Pine Street",
+ "replaces": [
+  "b143"
+ ],
+ "heightM": 68.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#2f414f",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -6.5,
+     -12.5
+    ],
+    [
+     -11.0,
+     -9.0
+    ],
+    [
+     -13.5,
+     -3.0
+    ],
+    [
+     -12.5,
+     6.5
+    ],
+    [
+     -5.0,
+     13.0
+    ],
+    [
+     6.5,
+     12.5
+    ],
+    [
+     13.5,
+     3.0
+    ],
+    [
+     12.5,
+     -6.5
+    ],
+    [
+     4.0,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 68.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/169505841"
+ ],
+ "review": "OSM colour #2f414f, material glass."
+}

@@ -1,0 +1,64 @@
+{
+ "id": "the_thomas_apartments",
+ "building": "b1826",
+ "name": "The Thomas Apartments",
+ "address": "510 East Thomas Street",
+ "replaces": [
+  "b1826"
+ ],
+ "heightM": 8.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     -0.5
+    ],
+    [
+     -18.0,
+     12.0
+    ],
+    [
+     18.5,
+     11.5
+    ],
+    [
+     18.5,
+     -1.0
+    ],
+    [
+     15.5,
+     -2.0
+    ],
+    [
+     15.5,
+     -11.5
+    ],
+    [
+     -16.5,
+     -11.0
+    ],
+    [
+     -16.5,
+     -1.5
+    ]
+   ],
+   "min": 0,
+   "top": 8.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206049465"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

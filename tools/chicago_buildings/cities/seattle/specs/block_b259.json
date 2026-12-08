@@ -1,0 +1,47 @@
+{
+ "id": "block_b259",
+ "building": "b259",
+ "name": "359 Ward Street",
+ "address": "359 Ward Street",
+ "replaces": [
+  "b259"
+ ],
+ "heightM": 37.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.0,
+     7.5
+    ],
+    [
+     5.5,
+     7.5
+    ],
+    [
+     5.5,
+     -8.0
+    ],
+    [
+     -5.0,
+     -8.0
+    ]
+   ],
+   "min": 0,
+   "top": 37.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231753359"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

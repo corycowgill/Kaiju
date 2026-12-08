@@ -1,0 +1,116 @@
+{
+ "id": "addison_on_fourth",
+ "building": "b286",
+ "name": "Addison on Fourth",
+ "address": "308 4th Avenue South",
+ "replaces": [
+  "b286"
+ ],
+ "heightM": 33.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -40.5,
+     12.0
+    ],
+    [
+     -38.0,
+     26.0
+    ],
+    [
+     -34.0,
+     26.5
+    ],
+    [
+     -33.5,
+     32.0
+    ],
+    [
+     -27.0,
+     32.0
+    ],
+    [
+     -26.0,
+     34.5
+    ],
+    [
+     14.5,
+     34.0
+    ],
+    [
+     17.0,
+     36.5
+    ],
+    [
+     40.5,
+     36.5
+    ],
+    [
+     40.5,
+     -34.5
+    ],
+    [
+     16.0,
+     -34.5
+    ],
+    [
+     15.0,
+     9.5
+    ],
+    [
+     -20.0,
+     10.5
+    ],
+    [
+     -21.5,
+     9.5
+    ],
+    [
+     -21.0,
+     0.0
+    ],
+    [
+     1.0,
+     -0.5
+    ],
+    [
+     2.0,
+     -36.5
+    ],
+    [
+     -40.0,
+     -36.0
+    ],
+    [
+     -39.5,
+     3.5
+    ],
+    [
+     -37.5,
+     4.5
+    ],
+    [
+     -37.0,
+     9.5
+    ]
+   ],
+   "min": 0,
+   "top": 33.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/235384851"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

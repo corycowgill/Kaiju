@@ -1,0 +1,63 @@
+{
+ "id": "hacienda_b2085",
+ "building": "b2085",
+ "name": "Hacienda",
+ "address": "1029 Belmont Avenue East",
+ "replaces": [
+  "b2085"
+ ],
+ "heightM": 5.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#557a70",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.0,
+     -12.0
+    ],
+    [
+     5.0,
+     18.5
+    ],
+    [
+     16.0,
+     11.0
+    ],
+    [
+     7.0,
+     -2.5
+    ],
+    [
+     3.0,
+     0.0
+    ],
+    [
+     1.5,
+     -2.5
+    ],
+    [
+     5.5,
+     -5.0
+    ],
+    [
+     -4.0,
+     -19.0
+    ]
+   ],
+   "min": 0,
+   "top": 5.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/238141819"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

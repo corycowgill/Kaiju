@@ -1,0 +1,45 @@
+{
+ "building": "b1668",
+ "name": "Carriage House",
+ "osmRef": "way/206082273",
+ "layout": {
+  "xz": [
+   290.1,
+   -378.8
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    13.5,
+    -12.0
+   ],
+   [
+    -13.5,
+    -11.5
+   ],
+   [
+    -13.5,
+    11.5
+   ],
+   [
+    13.0,
+    12.5
+   ]
+  ],
+  "areaM2": 635
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Carriage House",
+  "addr:housenumber": "716",
+  "addr:street": "Boylston Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.5
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "id": "520_pike_tower",
+ "building": "b86",
+ "name": "520 Pike Tower",
+ "address": "520 Pike Street",
+ "replaces": [
+  "b86",
+  "b507"
+ ],
+ "heightM": 109.7,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.1,
+     -7.48
+    ],
+    [
+     -2.33,
+     10.83
+    ],
+    [
+     8.08,
+     4.48
+    ],
+    [
+     -2.82,
+     -13.71
+    ]
+   ],
+   "min": 0.0,
+   "top": 109.7
+  },
+  {
+   "poly": [
+    [
+     -29.31,
+     -9.47
+    ],
+    [
+     2.77,
+     -29.2
+    ],
+    [
+     27.1,
+     10.5
+    ],
+    [
+     -5.07,
+     30.18
+    ]
+   ],
+   "min": 0.0,
+   "top": 106.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/363046830",
+  "Wikidata Q15222602"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

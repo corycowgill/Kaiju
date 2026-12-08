@@ -1,0 +1,72 @@
+{
+ "id": "william_kenzo_nakamura_us_courthouse",
+ "building": "b236",
+ "name": "William Kenzo Nakamura US Courthouse",
+ "address": "1010 5th Avenue",
+ "replaces": [
+  "b236"
+ ],
+ "heightM": 39.6,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.87,
+     -16.82
+    ],
+    [
+     5.84,
+     19.28
+    ],
+    [
+     13.95,
+     14.43
+    ],
+    [
+     -7.76,
+     -21.67
+    ]
+   ],
+   "min": 0.0,
+   "top": 39.6
+  },
+  {
+   "poly": [
+    [
+     -26.06,
+     -19.72
+    ],
+    [
+     4.48,
+     29.55
+    ],
+    [
+     23.66,
+     17.74
+    ],
+    [
+     -6.88,
+     -31.54
+    ]
+   ],
+   "min": 0.0,
+   "top": 36.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/107124293",
+  "Wikidata Q12072933",
+  "Wikipedia: William Kenzo Nakamura United States Courthouse"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

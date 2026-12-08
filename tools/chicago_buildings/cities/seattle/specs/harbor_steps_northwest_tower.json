@@ -1,0 +1,54 @@
+{
+ "id": "harbor_steps_northwest_tower",
+ "building": "b177",
+ "name": "Harbor Steps Northwest Tower",
+ "address": "",
+ "replaces": [
+  "b177",
+  "b892",
+  "b893",
+  "b894"
+ ],
+ "heightM": 45.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.27,
+     19.85
+    ],
+    [
+     20.55,
+     0.4
+    ],
+    [
+     17.85,
+     -3.93
+    ],
+    [
+     7.84,
+     -20.0
+    ],
+    [
+     -23.17,
+     -0.85
+    ]
+   ],
+   "min": 0.0,
+   "top": 45.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/363197072"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

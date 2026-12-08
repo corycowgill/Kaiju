@@ -1,0 +1,128 @@
+{
+ "id": "gallery_condominiums",
+ "building": "b250",
+ "name": "Gallery Condominiums",
+ "address": "2911 2nd Avenue",
+ "replaces": [
+  "b250"
+ ],
+ "heightM": 39.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#85552e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -38.5,
+     -12.5
+    ],
+    [
+     -23.0,
+     3.5
+    ],
+    [
+     -22.0,
+     2.0
+    ],
+    [
+     -19.5,
+     4.0
+    ],
+    [
+     -20.5,
+     5.0
+    ],
+    [
+     -18.5,
+     6.5
+    ],
+    [
+     -15.0,
+     4.5
+    ],
+    [
+     2.0,
+     19.5
+    ],
+    [
+     1.0,
+     20.5
+    ],
+    [
+     3.0,
+     22.0
+    ],
+    [
+     4.0,
+     21.0
+    ],
+    [
+     8.0,
+     26.5
+    ],
+    [
+     9.0,
+     25.5
+    ],
+    [
+     15.0,
+     30.5
+    ],
+    [
+     14.0,
+     31.5
+    ],
+    [
+     16.0,
+     33.5
+    ],
+    [
+     19.5,
+     32.5
+    ],
+    [
+     21.0,
+     34.0
+    ],
+    [
+     24.0,
+     31.0
+    ],
+    [
+     22.0,
+     29.5
+    ],
+    [
+     38.5,
+     10.5
+    ],
+    [
+     21.0,
+     -5.0
+    ],
+    [
+     19.0,
+     -3.5
+    ],
+    [
+     -18.5,
+     -35.0
+    ]
+   ],
+   "min": 0,
+   "top": 39.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223883435"
+ ],
+ "review": "OSM colour #85552e, material brick."
+}

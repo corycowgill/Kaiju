@@ -1,0 +1,49 @@
+{
+ "id": "alto_apartments",
+ "building": "b173",
+ "name": "Alto Apartments",
+ "address": "311 Cedar Street",
+ "replaces": [
+  "b173",
+  "b1689"
+ ],
+ "heightM": 54.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.5,
+     3.5
+    ],
+    [
+     -0.5,
+     20.0
+    ],
+    [
+     19.5,
+     -3.0
+    ],
+    [
+     1.0,
+     -20.0
+    ]
+   ],
+   "min": 0,
+   "top": 54.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/239818111"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

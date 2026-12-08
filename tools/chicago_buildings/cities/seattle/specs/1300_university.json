@@ -1,0 +1,60 @@
+{
+ "id": "1300_university",
+ "building": "b249",
+ "name": "1300 University",
+ "address": "1300 University Street",
+ "replaces": [
+  "b249"
+ ],
+ "heightM": 39.6,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -2.0,
+     23.0
+    ],
+    [
+     23.0,
+     6.5
+    ],
+    [
+     14.5,
+     -8.0
+    ],
+    [
+     -20.5,
+     -8.5
+    ],
+    [
+     -22.5,
+     -4.5
+    ],
+    [
+     -8.5,
+     17.5
+    ],
+    [
+     -4.5,
+     18.5
+    ]
+   ],
+   "min": 0,
+   "top": 39.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223423538"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

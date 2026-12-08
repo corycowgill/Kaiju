@@ -1,0 +1,120 @@
+{
+ "id": "dunn_motors_building",
+ "building": "b1896",
+ "name": "Dunn Motors Building",
+ "address": "501 East Pike Street",
+ "replaces": [
+  "b1896"
+ ],
+ "heightM": 7.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#635e4d",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.0,
+     25.0
+    ],
+    [
+     -17.5,
+     24.5
+    ],
+    [
+     -17.5,
+     27.0
+    ],
+    [
+     -13.5,
+     27.0
+    ],
+    [
+     -13.5,
+     24.5
+    ],
+    [
+     -4.5,
+     24.5
+    ],
+    [
+     -5.5,
+     -2.5
+    ],
+    [
+     0.0,
+     -2.5
+    ],
+    [
+     0.0,
+     3.0
+    ],
+    [
+     3.5,
+     3.0
+    ],
+    [
+     3.5,
+     -4.0
+    ],
+    [
+     5.0,
+     -4.0
+    ],
+    [
+     5.0,
+     2.5
+    ],
+    [
+     18.5,
+     2.0
+    ],
+    [
+     18.5,
+     -4.0
+    ],
+    [
+     31.0,
+     -4.0
+    ],
+    [
+     30.5,
+     -27.5
+    ],
+    [
+     0.0,
+     -27.5
+    ],
+    [
+     0.0,
+     -23.5
+    ],
+    [
+     -25.5,
+     -23.5
+    ],
+    [
+     -25.5,
+     -0.5
+    ],
+    [
+     -30.5,
+     -0.5
+    ]
+   ],
+   "min": 0,
+   "top": 7.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206623610"
+ ],
+ "review": "OSM colour #635e4d."
+}

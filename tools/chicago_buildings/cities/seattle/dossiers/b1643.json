@@ -1,0 +1,61 @@
+{
+ "building": "b1643",
+ "name": "Dorothy Day House",
+ "osmRef": "way/223921998",
+ "layout": {
+  "xz": [
+   -59.3,
+   -115.5
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -11.0,
+    -1.5
+   ],
+   [
+    -18.0,
+    6.5
+   ],
+   [
+    -4.0,
+    19.0
+   ],
+   [
+    18.5,
+    -7.0
+   ],
+   [
+    4.0,
+    -19.0
+   ],
+   [
+    -1.5,
+    -13.0
+   ],
+   [
+    0.0,
+    -12.0
+   ],
+   [
+    -10.0,
+    -0.5
+   ]
+  ],
+  "areaM2": 617
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Dorothy Day House",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1904"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

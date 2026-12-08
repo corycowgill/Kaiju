@@ -1,0 +1,55 @@
+{
+ "building": "b1594",
+ "name": "Summit Terrace",
+ "osmRef": "",
+ "layout": {
+  "xz": [
+   263.9,
+   -307.3
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    17.0,
+    -8.0
+   ],
+   [
+    -18.0,
+    -8.0
+   ],
+   [
+    -18.0,
+    -2.0
+   ],
+   [
+    9.0,
+    -2.0
+   ],
+   [
+    9.0,
+    2.0
+   ],
+   [
+    -18.0,
+    2.5
+   ],
+   [
+    -18.0,
+    8.5
+   ],
+   [
+    17.5,
+    8.0
+   ]
+  ],
+  "areaM2": 458
+ },
+ "podiums": [],
+ "osm": {},
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

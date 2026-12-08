@@ -1,0 +1,71 @@
+{
+ "id": "highland_queen_anne",
+ "building": "b434",
+ "name": "Highland Queen Anne",
+ "address": "900 Warren Avenue North",
+ "replaces": [
+  "b434"
+ ],
+ "heightM": 25.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     18.0,
+     -4.0
+    ],
+    [
+     8.0,
+     -4.5
+    ],
+    [
+     8.0,
+     -11.5
+    ],
+    [
+     -3.5,
+     -11.5
+    ],
+    [
+     -3.5,
+     -8.5
+    ],
+    [
+     -6.0,
+     -9.0
+    ],
+    [
+     -6.0,
+     -4.5
+    ],
+    [
+     -17.0,
+     -5.0
+    ],
+    [
+     -17.0,
+     10.5
+    ],
+    [
+     17.5,
+     11.0
+    ]
+   ],
+   "min": 0,
+   "top": 25.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231753543"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,48 @@
+{
+ "id": "denny_building",
+ "building": "b197",
+ "name": "Denny Building",
+ "address": "2200 6th Avenue",
+ "replaces": [
+  "b197",
+  "b1430"
+ ],
+ "heightM": 49.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.0,
+     -31.0
+    ],
+    [
+     -33.5,
+     -16.5
+    ],
+    [
+     21.0,
+     31.0
+    ],
+    [
+     33.0,
+     16.5
+    ]
+   ],
+   "min": 0,
+   "top": 49.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/432313068"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

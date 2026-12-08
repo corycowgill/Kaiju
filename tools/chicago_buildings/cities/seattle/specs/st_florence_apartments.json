@@ -1,0 +1,72 @@
+{
+ "id": "st_florence_apartments",
+ "building": "b1474",
+ "name": "St. Florence Apartments",
+ "address": "504 East Denny Way",
+ "replaces": [
+  "b1474"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     19.0,
+     17.5
+    ],
+    [
+     19.0,
+     -5.5
+    ],
+    [
+     12.0,
+     -5.5
+    ],
+    [
+     12.0,
+     -18.0
+    ],
+    [
+     -15.5,
+     -18.0
+    ],
+    [
+     -15.5,
+     -6.0
+    ],
+    [
+     8.0,
+     -6.0
+    ],
+    [
+     8.0,
+     0.0
+    ],
+    [
+     -18.5,
+     -0.5
+    ],
+    [
+     -18.5,
+     18.0
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206048431"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

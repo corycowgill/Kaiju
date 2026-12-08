@@ -1,0 +1,80 @@
+{
+ "id": "averill",
+ "building": "b1563",
+ "name": "Averill",
+ "address": "325 Summit Avenue East",
+ "replaces": [
+  "b1563"
+ ],
+ "heightM": 10.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     10.0,
+     -18.5
+    ],
+    [
+     1.0,
+     -18.5
+    ],
+    [
+     1.0,
+     -16.0
+    ],
+    [
+     -10.5,
+     -15.5
+    ],
+    [
+     -10.0,
+     -3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     1.0,
+     2.5
+    ],
+    [
+     -10.5,
+     3.0
+    ],
+    [
+     -10.0,
+     15.5
+    ],
+    [
+     1.0,
+     15.5
+    ],
+    [
+     1.0,
+     18.0
+    ],
+    [
+     11.0,
+     18.0
+    ]
+   ],
+   "min": 0,
+   "top": 10.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206049366"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

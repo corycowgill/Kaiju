@@ -1,0 +1,48 @@
+{
+ "id": "san_marco",
+ "building": "b941",
+ "name": "San Marco",
+ "address": "",
+ "replaces": [
+  "b941"
+ ],
+ "heightM": 16.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     11.5,
+     -18.5
+    ],
+    [
+     -21.5,
+     2.0
+    ],
+    [
+     -11.5,
+     18.5
+    ],
+    [
+     22.0,
+     -2.0
+    ]
+   ],
+   "min": 0,
+   "top": 16.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/236757174"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

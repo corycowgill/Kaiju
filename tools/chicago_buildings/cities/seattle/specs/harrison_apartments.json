@@ -1,0 +1,80 @@
+{
+ "id": "harrison_apartments",
+ "building": "b1845",
+ "name": "Harrison Apartments",
+ "address": "",
+ "replaces": [
+  "b1845"
+ ],
+ "heightM": 8.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     -7.0
+    ],
+    [
+     -18.0,
+     7.0
+    ],
+    [
+     18.5,
+     7.0
+    ],
+    [
+     18.5,
+     -7.0
+    ],
+    [
+     8.5,
+     -7.0
+    ],
+    [
+     8.5,
+     0.0
+    ],
+    [
+     5.5,
+     0.0
+    ],
+    [
+     5.5,
+     -7.0
+    ],
+    [
+     -5.0,
+     -7.0
+    ],
+    [
+     -5.0,
+     0.0
+    ],
+    [
+     -7.5,
+     0.0
+    ],
+    [
+     -7.5,
+     -7.0
+    ]
+   ],
+   "min": 0,
+   "top": 8.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231658846"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

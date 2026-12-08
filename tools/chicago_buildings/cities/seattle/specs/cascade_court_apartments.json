@@ -1,0 +1,79 @@
+{
+ "id": "cascade_court_apartments",
+ "building": "b801",
+ "name": "Cascade Court Apartments",
+ "address": "1201 Summit Avenue",
+ "replaces": [
+  "b801"
+ ],
+ "heightM": 18.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     32.0,
+     21.5
+    ],
+    [
+     22.0,
+     4.5
+    ],
+    [
+     18.5,
+     2.5
+    ],
+    [
+     14.0,
+     -5.0
+    ],
+    [
+     14.0,
+     -8.5
+    ],
+    [
+     -4.0,
+     -36.0
+    ],
+    [
+     -13.0,
+     -30.5
+    ],
+    [
+     -11.0,
+     -27.5
+    ],
+    [
+     -20.0,
+     -21.5
+    ],
+    [
+     -23.5,
+     -27.5
+    ],
+    [
+     -31.5,
+     -22.5
+    ],
+    [
+     5.0,
+     38.0
+    ]
+   ],
+   "min": 0,
+   "top": 18.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/7900890"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

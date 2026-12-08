@@ -1,0 +1,56 @@
+{
+ "building": "b1796",
+ "name": "Foreign Auto Rebuild",
+ "osmRef": "way/231658834",
+ "layout": {
+  "xz": [
+   195.1,
+   -314.3
+  ],
+  "heightM": 8.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    -9.0
+   ],
+   [
+    -17.5,
+    9.0
+   ],
+   [
+    18.0,
+    9.0
+   ],
+   [
+    11.5,
+    4.0
+   ],
+   [
+    11.5,
+    -4.5
+   ],
+   [
+    17.5,
+    -9.5
+   ]
+  ],
+  "areaM2": 559
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Foreign Auto Rebuild",
+  "addr:housenumber": "421",
+  "addr:street": "Eastlake Avenue East",
+  "building": "yes",
+  "building:levels": "1",
+  "start_date": "1926",
+  "website": "http://www.foreignautorebuild.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.5
+ }
+}

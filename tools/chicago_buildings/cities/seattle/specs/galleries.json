@@ -1,0 +1,80 @@
+{
+ "id": "galleries",
+ "building": "b1802",
+ "name": "Galleries",
+ "address": "",
+ "replaces": [
+  "b1802"
+ ],
+ "heightM": 8.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.5,
+     37.5
+    ],
+    [
+     14.0,
+     -30.0
+    ],
+    [
+     17.5,
+     -30.0
+    ],
+    [
+     17.5,
+     -34.5
+    ],
+    [
+     14.0,
+     -34.5
+    ],
+    [
+     14.0,
+     -37.0
+    ],
+    [
+     -17.0,
+     -37.0
+    ],
+    [
+     -17.0,
+     -32.0
+    ],
+    [
+     -14.0,
+     -32.0
+    ],
+    [
+     -14.0,
+     29.5
+    ],
+    [
+     -5.5,
+     30.0
+    ],
+    [
+     -5.5,
+     37.5
+    ]
+   ],
+   "min": 0,
+   "top": 8.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/329416198"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,82 @@
+{
+ "id": "palihotel",
+ "building": "b2063",
+ "name": "Palihotel",
+ "address": "107 Pine Street",
+ "replaces": [
+  "b2063"
+ ],
+ "heightM": 6.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     5.0,
+     -24.0
+    ],
+    [
+     -6.0,
+     -17.0
+    ],
+    [
+     -5.5,
+     -15.5
+    ],
+    [
+     -7.0,
+     -17.5
+    ],
+    [
+     -11.0,
+     -15.0
+    ],
+    [
+     -9.5,
+     -13.0
+    ],
+    [
+     -12.5,
+     -11.5
+    ],
+    [
+     -13.5,
+     -12.5
+    ],
+    [
+     -23.0,
+     -7.0
+    ],
+    [
+     -21.0,
+     0.0
+    ],
+    [
+     -4.5,
+     25.0
+    ],
+    [
+     25.0,
+     6.5
+    ]
+   ],
+   "min": 0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231361935",
+  "Wikidata Q105972687",
+  "Wikipedia: Colonnade Hotel (Seattle)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

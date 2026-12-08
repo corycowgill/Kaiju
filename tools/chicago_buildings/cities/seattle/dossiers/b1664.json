@@ -1,0 +1,54 @@
+{
+ "building": "b1664",
+ "name": "Olympic Terrace Apartments",
+ "osmRef": "way/231753241",
+ "layout": {
+  "xz": [
+   -266.7,
+   -400.3
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    -15.5
+   ],
+   [
+    -17.5,
+    -4.5
+   ],
+   [
+    6.5,
+    -4.5
+   ],
+   [
+    5.5,
+    15.5
+   ],
+   [
+    17.0,
+    14.0
+   ],
+   [
+    17.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 582
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Olympic Terrace Apartments",
+  "addr:housenumber": "225",
+  "addr:street": "West Olympic Place",
+  "building": "apartments",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.5
+ }
+}

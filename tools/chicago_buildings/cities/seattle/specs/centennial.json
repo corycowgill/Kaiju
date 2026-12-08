@@ -1,0 +1,79 @@
+{
+ "id": "centennial",
+ "building": "b563",
+ "name": "Centennial",
+ "address": "",
+ "replaces": [
+  "b563"
+ ],
+ "heightM": 22.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     26.0,
+     0.5
+    ],
+    [
+     17.5,
+     9.5
+    ],
+    [
+     9.0,
+     2.0
+    ],
+    [
+     17.0,
+     -7.0
+    ],
+    [
+     4.5,
+     -18.5
+    ],
+    [
+     -3.5,
+     -8.5
+    ],
+    [
+     -12.0,
+     -16.0
+    ],
+    [
+     -4.0,
+     -25.5
+    ],
+    [
+     -17.0,
+     -37.0
+    ],
+    [
+     -39.0,
+     -12.0
+    ],
+    [
+     17.0,
+     37.0
+    ],
+    [
+     39.0,
+     12.0
+    ]
+   ],
+   "min": 0,
+   "top": 22.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223920826"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,64 @@
+{
+ "building": "b1994",
+ "name": "Seattle Fire Station #5",
+ "osmRef": "way/232088563",
+ "layout": {
+  "xz": [
+   56.2,
+   108.1
+  ],
+  "heightM": 6.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    1.0,
+    -12.0
+   ],
+   [
+    -12.0,
+    -12.0
+   ],
+   [
+    -12.0,
+    12.5
+   ],
+   [
+    12.0,
+    12.0
+   ],
+   [
+    12.0,
+    -1.0
+   ],
+   [
+    7.0,
+    -1.0
+   ],
+   [
+    7.0,
+    -2.0
+   ],
+   [
+    1.0,
+    -1.0
+   ]
+  ],
+  "areaM2": 464
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seattle Fire Station #5",
+  "addr:housenumber": "925",
+  "addr:street": "Alaskan Way",
+  "building": "yes",
+  "start_date": "1963",
+  "website": "https://www.seattle.gov/fire/about-us/fire-stations",
+  "amenity": "fire_station"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.5
+ }
+}

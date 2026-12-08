@@ -1,0 +1,96 @@
+{
+ "building": "b1716",
+ "name": "Centennial Apartments",
+ "osmRef": "way/206051255",
+ "layout": {
+  "xz": [
+   275.5,
+   -178.9
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -5.0,
+    -11.5
+   ],
+   [
+    -13.5,
+    -11.5
+   ],
+   [
+    -13.5,
+    13.0
+   ],
+   [
+    0.0,
+    13.0
+   ],
+   [
+    -0.5,
+    8.5
+   ],
+   [
+    2.0,
+    8.5
+   ],
+   [
+    2.0,
+    12.5
+   ],
+   [
+    14.0,
+    12.5
+   ],
+   [
+    13.5,
+    -5.0
+   ],
+   [
+    11.5,
+    -4.5
+   ],
+   [
+    11.0,
+    -12.0
+   ],
+   [
+    4.0,
+    -13.0
+   ],
+   [
+    4.0,
+    -9.5
+   ],
+   [
+    2.5,
+    -9.5
+   ],
+   [
+    2.5,
+    -11.5
+   ],
+   [
+    -4.5,
+    -9.5
+   ]
+  ],
+  "areaM2": 631
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Centennial Apartments",
+  "addr:housenumber": "600",
+  "addr:street": "East Olive Street",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1962",
+  "website": "https://communityrootshousing.org/building/centennial/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.0
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "olive_8",
+ "building": "b66",
+ "name": "Olive 8",
+ "address": "1635 8th Avenue",
+ "replaces": [
+  "b66",
+  "b1782",
+  "b1783"
+ ],
+ "heightM": 139.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.0,
+     -6.5
+    ],
+    [
+     -4.5,
+     23.5
+    ],
+    [
+     23.0,
+     6.5
+    ],
+    [
+     4.5,
+     -24.0
+    ]
+   ],
+   "min": 0,
+   "top": 139.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/331281878",
+  "Wikidata Q7087125"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

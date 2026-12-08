@@ -1,0 +1,80 @@
+{
+ "id": "the_highlander",
+ "building": "b348",
+ "name": "The Highlander",
+ "address": "525 Belmont Avenue East",
+ "replaces": [
+  "b348"
+ ],
+ "heightM": 28.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     12.0,
+     -6.5
+    ],
+    [
+     2.5,
+     -6.5
+    ],
+    [
+     4.5,
+     -20.5
+    ],
+    [
+     2.0,
+     -20.5
+    ],
+    [
+     2.0,
+     -23.5
+    ],
+    [
+     -12.0,
+     -23.5
+    ],
+    [
+     -11.5,
+     23.5
+    ],
+    [
+     2.5,
+     23.5
+    ],
+    [
+     2.5,
+     20.0
+    ],
+    [
+     5.0,
+     19.5
+    ],
+    [
+     2.5,
+     4.0
+    ],
+    [
+     12.5,
+     4.0
+    ]
+   ],
+   "min": 0,
+   "top": 28.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206049349"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

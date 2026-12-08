@@ -1,0 +1,67 @@
+{
+ "building": "b1524",
+ "name": "Sterling Court",
+ "osmRef": "way/206051236",
+ "layout": {
+  "xz": [
+   275.6,
+   -188.9
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -15.5,
+    -12.5
+   ],
+   [
+    -15.0,
+    1.0
+   ],
+   [
+    -11.0,
+    2.0
+   ],
+   [
+    -11.0,
+    13.5
+   ],
+   [
+    5.5,
+    13.0
+   ],
+   [
+    7.0,
+    8.5
+   ],
+   [
+    5.5,
+    1.5
+   ],
+   [
+    15.5,
+    1.5
+   ],
+   [
+    15.5,
+    -13.5
+   ]
+  ],
+  "areaM2": 648
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Sterling Court",
+  "addr:housenumber": "1722",
+  "addr:street": "Belmont Avenue",
+  "building": "apartments",
+  "start_date": "1926",
+  "architect": "Bertram Dudley Stuart;Arthur Wheatley"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

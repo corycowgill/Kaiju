@@ -1,0 +1,72 @@
+{
+ "id": "seattle_heights",
+ "building": "b587",
+ "name": "Seattle Heights",
+ "address": "2600 2nd Avenue",
+ "replaces": [
+  "b587"
+ ],
+ "heightM": 22.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     18.5,
+     35.0
+    ],
+    [
+     40.0,
+     11.0
+    ],
+    [
+     -15.0,
+     -37.5
+    ],
+    [
+     -36.5,
+     -13.0
+    ],
+    [
+     -5.0,
+     14.5
+    ],
+    [
+     -7.0,
+     13.0
+    ],
+    [
+     -8.5,
+     15.0
+    ],
+    [
+     -5.0,
+     19.5
+    ],
+    [
+     1.5,
+     24.0
+    ],
+    [
+     4.5,
+     22.5
+    ]
+   ],
+   "min": 0,
+   "top": 22.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223916478"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

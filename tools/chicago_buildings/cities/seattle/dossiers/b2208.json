@@ -1,0 +1,127 @@
+{
+ "building": "b2208",
+ "name": "Cabrini Senior Housing",
+ "osmRef": "way/663022258",
+ "layout": {
+  "xz": [
+   259.0,
+   -11.5
+  ],
+  "heightM": 4.5,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -23.5,
+    -1.5
+   ],
+   [
+    -14.0,
+    14.0
+   ],
+   [
+    -11.0,
+    12.0
+   ],
+   [
+    -12.0,
+    11.0
+   ],
+   [
+    5.0,
+    0.0
+   ],
+   [
+    12.0,
+    10.0
+   ],
+   [
+    22.0,
+    3.0
+   ],
+   [
+    8.0,
+    -23.0
+   ]
+  ],
+  "areaM2": 806
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Cabrini Senior Housing",
+  "addr:housenumber": "909",
+  "addr:street": "Boren Avenue",
+  "building": "yes",
+  "building:levels": "6",
+  "website": "https://www.mothercabrini.org/what-we-do/eldercare/cabrini-senior-housing-seattle-washington/",
+  "amenity": "social_facility"
+ },
+ "parts": [
+  {
+   "osm": "way/140676008",
+   "poly": [
+    [
+     6.09,
+     -21.3
+    ],
+    [
+     10.83,
+     -13.93
+    ],
+    [
+     9.37,
+     -12.99
+    ],
+    [
+     20.62,
+     4.73
+    ],
+    [
+     10.24,
+     11.31
+    ],
+    [
+     9.22,
+     11.29
+    ],
+    [
+     3.37,
+     1.14
+    ],
+    [
+     -13.89,
+     12.08
+    ],
+    [
+     -14.86,
+     10.74
+    ],
+    [
+     -17.16,
+     12.17
+    ],
+    [
+     -25.0,
+     -0.37
+    ],
+    [
+     -1.03,
+     -14.98
+    ],
+    [
+     -1.94,
+     -16.44
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 760
+  }
+ ],
+ "partsCoverage": 0.94,
+ "partsTopM": null,
+ "heights": {
+  "layout": 4.5
+ }
+}

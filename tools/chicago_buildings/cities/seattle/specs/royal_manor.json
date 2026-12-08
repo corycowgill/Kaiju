@@ -1,0 +1,89 @@
+{
+ "id": "royal_manor",
+ "building": "b165",
+ "name": "Royal Manor",
+ "address": "1120 8th Avenue",
+ "replaces": [
+  "b165",
+  "b1875",
+  "b1876"
+ ],
+ "heightM": 68.5,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     10.96,
+     1.05
+    ],
+    [
+     13.24,
+     4.73
+    ],
+    [
+     -3.93,
+     15.34
+    ],
+    [
+     -6.22,
+     11.66
+    ],
+    [
+     -7.58,
+     12.5
+    ],
+    [
+     -15.69,
+     -0.55
+    ],
+    [
+     -14.33,
+     -1.39
+    ],
+    [
+     -16.55,
+     -4.97
+    ],
+    [
+     -17.13,
+     -5.91
+    ],
+    [
+     0.04,
+     -16.51
+    ],
+    [
+     0.62,
+     -15.58
+    ],
+    [
+     2.85,
+     -12.0
+    ],
+    [
+     4.1,
+     -12.78
+    ],
+    [
+     12.21,
+     0.27
+    ]
+   ],
+   "min": 0.0,
+   "top": 68.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/236754256"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

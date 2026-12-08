@@ -1,0 +1,64 @@
+{
+ "id": "thunderbird_apartments",
+ "building": "b698",
+ "name": "Thunderbird Apartments",
+ "address": "315 Belmont Avenue East",
+ "replaces": [
+  "b698"
+ ],
+ "heightM": 20.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.0,
+     4.5
+    ],
+    [
+     -12.0,
+     6.5
+    ],
+    [
+     -3.0,
+     6.0
+    ],
+    [
+     -3.0,
+     4.5
+    ],
+    [
+     15.5,
+     6.0
+    ],
+    [
+     15.0,
+     -6.5
+    ],
+    [
+     -15.5,
+     -6.5
+    ],
+    [
+     -15.5,
+     4.5
+    ]
+   ],
+   "min": 0,
+   "top": 20.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206049341"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,120 @@
+{
+ "id": "the_shelby",
+ "building": "b585",
+ "name": "The Shelby",
+ "address": "2201 4th Avenue",
+ "replaces": [
+  "b585"
+ ],
+ "heightM": 22.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -44.5,
+     -33.0
+    ],
+    [
+     -42.5,
+     -31.5
+    ],
+    [
+     -44.0,
+     -30.0
+    ],
+    [
+     -28.0,
+     -16.0
+    ],
+    [
+     -26.5,
+     -18.0
+    ],
+    [
+     -17.0,
+     -9.5
+    ],
+    [
+     -25.5,
+     0.0
+    ],
+    [
+     30.5,
+     50.0
+    ],
+    [
+     53.0,
+     24.5
+    ],
+    [
+     35.0,
+     8.5
+    ],
+    [
+     25.0,
+     20.0
+    ],
+    [
+     20.0,
+     15.5
+    ],
+    [
+     30.0,
+     4.0
+    ],
+    [
+     -3.5,
+     -24.5
+    ],
+    [
+     -5.0,
+     -23.0
+    ],
+    [
+     -7.0,
+     -24.5
+    ],
+    [
+     -6.0,
+     -26.0
+    ],
+    [
+     -21.0,
+     -39.5
+    ],
+    [
+     -25.0,
+     -35.5
+    ],
+    [
+     -27.5,
+     -37.5
+    ],
+    [
+     -25.5,
+     -40.5
+    ],
+    [
+     -32.5,
+     -46.5
+    ]
+   ],
+   "min": 0,
+   "top": 22.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223926989"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

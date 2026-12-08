@@ -1,0 +1,64 @@
+{
+ "id": "bart_harvey",
+ "building": "b609",
+ "name": "Bart Harvey",
+ "address": "430 Minor Avenue North",
+ "replaces": [
+  "b609"
+ ],
+ "heightM": 21.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d0b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     9.5
+    ],
+    [
+     15.5,
+     9.0
+    ],
+    [
+     15.5,
+     -1.0
+    ],
+    [
+     19.0,
+     -1.5
+    ],
+    [
+     18.0,
+     -9.0
+    ],
+    [
+     -11.5,
+     -9.0
+    ],
+    [
+     -17.0,
+     -10.5
+    ],
+    [
+     -19.0,
+     -8.0
+    ]
+   ],
+   "min": 0,
+   "top": 21.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231658839"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

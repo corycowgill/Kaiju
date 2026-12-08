@@ -1,0 +1,50 @@
+{
+ "building": "b2170",
+ "name": "The Northwest School Residence",
+ "osmRef": "way/295930174",
+ "layout": {
+  "xz": [
+   231.9,
+   -107.7
+  ],
+  "heightM": 5.0,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -10.5,
+    -14.0
+   ],
+   [
+    7.0,
+    14.0
+   ],
+   [
+    9.5,
+    14.0
+   ],
+   [
+    9.5,
+    -14.0
+   ]
+  ],
+  "areaM2": 315
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Northwest School Residence",
+  "old_name": "Lansdale Apartment",
+  "addr:housenumber": "1411",
+  "addr:street": "Bellevue Avenue",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1909",
+  "building:colour": "#9b3636",
+  "building:material": "brick"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.0
+ }
+}

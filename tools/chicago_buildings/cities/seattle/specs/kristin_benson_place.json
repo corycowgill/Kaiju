@@ -1,0 +1,150 @@
+{
+ "id": "kristin_benson_place",
+ "building": "b395",
+ "name": "Kristin Benson Place",
+ "address": "610 2nd Avenue North",
+ "replaces": [
+  "b395"
+ ],
+ "heightM": 25.2,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.2,
+     -16.84
+    ],
+    [
+     1.26,
+     -16.81
+    ],
+    [
+     13.57,
+     -16.79
+    ],
+    [
+     13.55,
+     -1.48
+    ],
+    [
+     13.54,
+     6.17
+    ],
+    [
+     12.44,
+     6.17
+    ],
+    [
+     12.43,
+     8.07
+    ],
+    [
+     13.54,
+     8.08
+    ],
+    [
+     13.53,
+     15.92
+    ],
+    [
+     -16.25,
+     15.87
+    ],
+    [
+     -16.24,
+     8.03
+    ],
+    [
+     -15.11,
+     8.03
+    ],
+    [
+     -15.1,
+     6.12
+    ],
+    [
+     -16.23,
+     6.12
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.6
+  },
+  {
+   "poly": [
+    [
+     -16.2,
+     -16.84
+    ],
+    [
+     -16.23,
+     6.12
+    ],
+    [
+     -15.1,
+     6.12
+    ],
+    [
+     -15.11,
+     8.03
+    ],
+    [
+     -16.24,
+     8.03
+    ],
+    [
+     -16.25,
+     15.87
+    ],
+    [
+     13.53,
+     15.92
+    ],
+    [
+     13.54,
+     8.08
+    ],
+    [
+     12.43,
+     8.07
+    ],
+    [
+     12.44,
+     6.17
+    ],
+    [
+     13.54,
+     6.17
+    ],
+    [
+     13.55,
+     -1.48
+    ],
+    [
+     1.23,
+     -1.49
+    ],
+    [
+     1.26,
+     -16.81
+    ]
+   ],
+   "min": 3.6,
+   "top": 25.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1009185480"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

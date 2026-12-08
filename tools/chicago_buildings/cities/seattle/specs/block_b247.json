@@ -1,0 +1,92 @@
+{
+ "id": "block_b247",
+ "building": "b247",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b247"
+ ],
+ "heightM": 40.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.5,
+     7.5
+    ],
+    [
+     -8.5,
+     12.0
+    ],
+    [
+     -1.0,
+     24.5
+    ],
+    [
+     13.0,
+     18.0
+    ],
+    [
+     22.5,
+     10.5
+    ],
+    [
+     14.5,
+     -2.5
+    ],
+    [
+     6.5,
+     2.0
+    ],
+    [
+     1.5,
+     -5.0
+    ],
+    [
+     1.0,
+     -7.5
+    ],
+    [
+     9.0,
+     -12.0
+    ],
+    [
+     1.0,
+     -24.5
+    ],
+    [
+     -10.0,
+     -19.5
+    ],
+    [
+     -22.0,
+     -10.5
+    ],
+    [
+     -14.5,
+     2.5
+    ],
+    [
+     -6.5,
+     -2.5
+    ]
+   ],
+   "min": 0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/140676015"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

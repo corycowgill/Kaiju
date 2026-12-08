@@ -1,0 +1,57 @@
+{
+ "building": "b1501",
+ "name": "Chong Wa Benevolent Association",
+ "osmRef": "way/235385491",
+ "layout": {
+  "xz": [
+   287.1,
+   240.8
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    14.0,
+    -7.5
+   ],
+   [
+    -13.0,
+    -8.0
+   ],
+   [
+    -13.5,
+    8.0
+   ],
+   [
+    13.5,
+    8.5
+   ]
+  ],
+  "areaM2": 432
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Chong Wa Benevolent Association",
+  "addr:housenumber": "522",
+  "addr:street": "7th Avenue South",
+  "building": "yes",
+  "wikidata": "Q3101340",
+  "website": "http://www.chongwa.org/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3101340",
+  "label": "Seattle Chong Wa Benevolent Association",
+  "description": "Chinese-American benevolent association and school",
+  "year": "1929",
+  "images": [
+   "Seattle Chong Wa Benevolent Association.jpg"
+  ],
+  "commonsCategory": "Chong Wa Benevolent Association"
+ },
+ "heights": {
+  "layout": 11.0
+ }
+}

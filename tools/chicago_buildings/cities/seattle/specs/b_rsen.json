@@ -1,0 +1,56 @@
+{
+ "id": "b_rsen",
+ "building": "b1448",
+ "name": "Børsen",
+ "address": "515 Summit Avenue East",
+ "replaces": [
+  "b1448"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8ccc8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.5,
+     -8.0
+    ],
+    [
+     -17.5,
+     7.5
+    ],
+    [
+     15.0,
+     8.0
+    ],
+    [
+     15.0,
+     4.5
+    ],
+    [
+     17.0,
+     4.5
+    ],
+    [
+     15.0,
+     -7.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206049359"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

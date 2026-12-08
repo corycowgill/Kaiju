@@ -1,0 +1,70 @@
+{
+ "building": "b2093",
+ "name": "City Market",
+ "osmRef": "way/206051283",
+ "layout": {
+  "xz": [
+   241.4,
+   -188.8
+  ],
+  "heightM": 5.5,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -14.5,
+    -14.0
+   ],
+   [
+    -16.5,
+    -10.5
+   ],
+   [
+    -16.5,
+    2.0
+   ],
+   [
+    -15.0,
+    2.5
+   ],
+   [
+    -16.5,
+    2.5
+   ],
+   [
+    -16.5,
+    14.5
+   ],
+   [
+    -1.0,
+    14.5
+   ],
+   [
+    -1.0,
+    2.0
+   ],
+   [
+    16.5,
+    2.0
+   ],
+   [
+    16.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 702
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "City Market",
+  "addr:housenumber": "1722",
+  "addr:street": "Bellevue Avenue",
+  "building": "yes",
+  "building:levels": "1"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.5
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "id": "carrara",
+ "building": "b711",
+ "name": "Carrara",
+ "address": "123 Queen Anne Avenue North",
+ "replaces": [
+  "b711"
+ ],
+ "heightM": 20.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#85552e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     26.5
+    ],
+    [
+     1.0,
+     28.5
+    ],
+    [
+     15.5,
+     27.5
+    ],
+    [
+     16.0,
+     -7.0
+    ],
+    [
+     18.5,
+     -12.5
+    ],
+    [
+     18.0,
+     -27.5
+    ],
+    [
+     -8.0,
+     -27.5
+    ],
+    [
+     -8.0,
+     -8.0
+    ],
+    [
+     -17.5,
+     -7.0
+    ],
+    [
+     -18.5,
+     -3.0
+    ],
+    [
+     -15.5,
+     -1.5
+    ],
+    [
+     -15.0,
+     1.5
+    ],
+    [
+     -4.5,
+     2.5
+    ],
+    [
+     -6.5,
+     11.5
+    ],
+    [
+     -4.5,
+     18.0
+    ],
+    [
+     -15.5,
+     19.0
+    ]
+   ],
+   "min": 0,
+   "top": 20.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231761605"
+ ],
+ "review": "OSM colour #85552e, material brick."
+}

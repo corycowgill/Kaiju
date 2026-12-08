@@ -1,0 +1,118 @@
+{
+ "id": "decatur",
+ "building": "b267",
+ "name": "Decatur",
+ "address": "1105 Spring Street",
+ "replaces": [
+  "b267"
+ ],
+ "heightM": 36.5,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a6850",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.38,
+     -23.73
+    ],
+    [
+     19.57,
+     2.06
+    ],
+    [
+     37.87,
+     -9.36
+    ],
+    [
+     21.68,
+     -35.15
+    ]
+   ],
+   "min": 0.0,
+   "top": 50.4
+  },
+  {
+   "poly": [
+    [
+     -9.95,
+     26.14
+    ],
+    [
+     -15.09,
+     17.94
+    ],
+    [
+     -14.03,
+     17.29
+    ],
+    [
+     -19.23,
+     9.02
+    ],
+    [
+     -8.73,
+     2.47
+    ],
+    [
+     -10.02,
+     0.42
+    ],
+    [
+     -1.64,
+     -4.8
+    ],
+    [
+     -8.77,
+     -16.16
+    ],
+    [
+     -18.9,
+     -9.83
+    ],
+    [
+     -19.35,
+     -10.56
+    ],
+    [
+     -40.85,
+     2.86
+    ],
+    [
+     -35.51,
+     11.36
+    ],
+    [
+     -36.48,
+     11.96
+    ],
+    [
+     -29.14,
+     23.66
+    ],
+    [
+     -28.05,
+     22.97
+    ],
+    [
+     -21.52,
+     33.37
+    ]
+   ],
+   "min": 0.0,
+   "top": 46.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/236757188"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

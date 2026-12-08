@@ -1,0 +1,68 @@
+{
+ "building": "b1858",
+ "name": "City Hardware",
+ "osmRef": "way/1125781665",
+ "layout": {
+  "xz": [
+   46.9,
+   -295.5
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.5,
+    -18.5
+   ],
+   [
+    -18.5,
+    0.0
+   ],
+   [
+    -12.5,
+    0.0
+   ],
+   [
+    -12.5,
+    6.0
+   ],
+   [
+    -6.5,
+    6.0
+   ],
+   [
+    -8.0,
+    11.0
+   ],
+   [
+    -6.5,
+    11.0
+   ],
+   [
+    -6.5,
+    18.0
+   ],
+   [
+    18.0,
+    18.0
+   ],
+   [
+    18.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 1147
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "City Hardware",
+  "building": "yes",
+  "start_date": "1927"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0
+ }
+}

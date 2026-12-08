@@ -1,0 +1,79 @@
+{
+ "id": "fireside_lanai",
+ "building": "b1989",
+ "name": "Fireside Lanai",
+ "address": "901 5th Avenue North",
+ "replaces": [
+  "b1989"
+ ],
+ "heightM": 6.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     14.0,
+     -12.0
+    ],
+    [
+     14.0,
+     -26.5
+    ],
+    [
+     -13.5,
+     -26.5
+    ],
+    [
+     -13.0,
+     26.5
+    ],
+    [
+     12.5,
+     26.5
+    ],
+    [
+     13.0,
+     12.0
+    ],
+    [
+     -6.0,
+     11.0
+    ],
+    [
+     -6.0,
+     8.5
+    ],
+    [
+     2.0,
+     8.5
+    ],
+    [
+     1.0,
+     -19.5
+    ],
+    [
+     3.5,
+     -19.5
+    ],
+    [
+     3.5,
+     -12.0
+    ]
+   ],
+   "min": 0,
+   "top": 6.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231753559"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

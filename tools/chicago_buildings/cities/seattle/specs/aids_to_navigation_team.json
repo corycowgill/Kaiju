@@ -1,0 +1,72 @@
+{
+ "id": "aids_to_navigation_team",
+ "building": "b1910",
+ "name": "Aids to Navigation Team",
+ "address": "1519 Alaskan Way South",
+ "replaces": [
+  "b1910"
+ ],
+ "heightM": 7.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4bba8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -24.5,
+     -0.5
+    ],
+    [
+     16.0,
+     17.5
+    ],
+    [
+     17.5,
+     13.0
+    ],
+    [
+     19.0,
+     13.5
+    ],
+    [
+     23.5,
+     0.5
+    ],
+    [
+     15.0,
+     -5.5
+    ],
+    [
+     14.0,
+     -3.5
+    ],
+    [
+     7.0,
+     -8.5
+    ],
+    [
+     6.5,
+     -7.0
+    ],
+    [
+     -17.0,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 7.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/226197701"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,81 @@
+{
+ "id": "national_building",
+ "building": "b542",
+ "name": "National Building",
+ "address": "1018 Western Avenue",
+ "replaces": [
+  "b542"
+ ],
+ "heightM": 23.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.0,
+     -41.0
+    ],
+    [
+     -35.0,
+     -23.5
+    ],
+    [
+     5.0,
+     42.0
+    ],
+    [
+     33.5,
+     24.0
+    ],
+    [
+     19.5,
+     4.0
+    ],
+    [
+     22.0,
+     2.5
+    ],
+    [
+     18.5,
+     -2.5
+    ],
+    [
+     16.5,
+     -1.5
+    ],
+    [
+     6.5,
+     -16.5
+    ],
+    [
+     9.0,
+     -18.0
+    ],
+    [
+     6.0,
+     -23.5
+    ],
+    [
+     3.5,
+     -22.0
+    ]
+   ],
+   "min": 0,
+   "top": 23.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/232080848",
+  "Wikidata Q6971138",
+  "Wikipedia: National Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

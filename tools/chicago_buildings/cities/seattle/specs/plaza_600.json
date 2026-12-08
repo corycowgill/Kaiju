@@ -1,0 +1,71 @@
+{
+ "id": "plaza_600",
+ "building": "b115",
+ "name": "Plaza 600",
+ "address": "600 Stewart Street",
+ "replaces": [
+  "b115"
+ ],
+ "heightM": 83.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.5,
+     -7.5
+    ],
+    [
+     -13.5,
+     0.5
+    ],
+    [
+     -19.5,
+     7.5
+    ],
+    [
+     -4.0,
+     21.0
+    ],
+    [
+     2.5,
+     14.0
+    ],
+    [
+     11.0,
+     21.5
+    ],
+    [
+     25.0,
+     5.0
+    ],
+    [
+     -2.5,
+     -19.5
+    ],
+    [
+     1.0,
+     -23.5
+    ],
+    [
+     -3.5,
+     -27.5
+    ]
+   ],
+   "min": 0,
+   "top": 83.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223929018"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,63 @@
+{
+ "id": "624_yale",
+ "building": "b1341",
+ "name": "624 Yale",
+ "address": "624 Yale Avenue North",
+ "replaces": [
+  "b1341"
+ ],
+ "heightM": 12.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -6.0,
+     -13.0
+    ],
+    [
+     -20.0,
+     -7.0
+    ],
+    [
+     -15.0,
+     8.5
+    ],
+    [
+     -10.0,
+     16.5
+    ],
+    [
+     -1.0,
+     10.5
+    ],
+    [
+     -0.5,
+     12.0
+    ],
+    [
+     16.5,
+     11.5
+    ],
+    [
+     16.0,
+     -13.5
+    ]
+   ],
+   "min": 0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/217604439"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

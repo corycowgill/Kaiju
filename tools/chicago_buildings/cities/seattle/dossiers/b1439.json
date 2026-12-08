@@ -1,0 +1,55 @@
+{
+ "building": "b1439",
+ "name": "Dalmasso Apartments",
+ "osmRef": "way/137152321",
+ "layout": {
+  "xz": [
+   -199.8,
+   -306.6
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    -6.0
+   ],
+   [
+    -18.0,
+    8.5
+   ],
+   [
+    17.5,
+    8.5
+   ],
+   [
+    17.5,
+    -8.0
+   ],
+   [
+    9.5,
+    -8.0
+   ],
+   [
+    9.5,
+    -5.5
+   ]
+  ],
+  "areaM2": 520
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Dalmasso Apartments",
+  "addr:housenumber": "26",
+  "addr:street": "Harrison Street",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1931"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

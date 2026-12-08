@@ -1,0 +1,67 @@
+{
+ "id": "meridian_tower_condos",
+ "building": "b136",
+ "name": "Meridian Tower Condos",
+ "address": "1420 Terry Avenue",
+ "replaces": [
+  "b136"
+ ],
+ "heightM": 83.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     16.5,
+     6.5
+    ],
+    [
+     19.5,
+     0.5
+    ],
+    [
+     17.0,
+     -5.0
+    ],
+    [
+     12.0,
+     -13.0
+    ],
+    [
+     5.5,
+     -19.0
+    ],
+    [
+     -13.5,
+     -9.0
+    ],
+    [
+     -20.0,
+     0.0
+    ],
+    [
+     -8.0,
+     17.0
+    ],
+    [
+     2.5,
+     15.0
+    ]
+   ],
+   "min": 0,
+   "top": 83.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/236754263"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

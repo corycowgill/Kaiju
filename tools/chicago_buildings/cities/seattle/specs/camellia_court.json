@@ -1,0 +1,51 @@
+{
+ "id": "camellia_court",
+ "building": "b2102",
+ "name": "Camellia Court",
+ "address": "",
+ "replaces": [
+  "b2102"
+ ],
+ "heightM": 5.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.5,
+     -6.0
+    ],
+    [
+     -17.5,
+     5.5
+    ],
+    [
+     16.0,
+     6.0
+    ],
+    [
+     17.5,
+     2.0
+    ],
+    [
+     17.5,
+     -5.5
+    ]
+   ],
+   "min": 0,
+   "top": 5.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231753813"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

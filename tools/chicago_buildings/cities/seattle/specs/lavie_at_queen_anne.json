@@ -1,0 +1,84 @@
+{
+ "id": "lavie_at_queen_anne",
+ "building": "b752",
+ "name": "LaVie at Queen Anne",
+ "address": "229 Queen Anne Avenue North",
+ "replaces": [
+  "b752"
+ ],
+ "heightM": 19.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b08c",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.5,
+     8.5
+    ],
+    [
+     -13.5,
+     7.0
+    ],
+    [
+     -13.5,
+     19.5
+    ],
+    [
+     18.0,
+     20.0
+    ],
+    [
+     18.0,
+     16.5
+    ],
+    [
+     20.0,
+     16.5
+    ],
+    [
+     20.0,
+     12.0
+    ],
+    [
+     18.5,
+     12.0
+    ],
+    [
+     20.0,
+     -5.5
+    ],
+    [
+     7.5,
+     -4.5
+    ],
+    [
+     3.5,
+     -7.5
+    ],
+    [
+     5.0,
+     -19.0
+    ],
+    [
+     -19.5,
+     -19.5
+    ]
+   ],
+   "min": 0,
+   "top": 19.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231761591"
+ ],
+ "review": "OSM colour tan."
+}

@@ -1,0 +1,107 @@
+{
+ "id": "amazon_com_nessie",
+ "building": "b313",
+ "name": "Amazon.com Nessie",
+ "address": "500 9th Avenue North",
+ "replaces": [
+  "b313"
+ ],
+ "heightM": 30.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#557a70",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -39.5,
+     63.5
+    ],
+    [
+     -13.5,
+     62.5
+    ],
+    [
+     -3.0,
+     64.0
+    ],
+    [
+     -2.0,
+     20.0
+    ],
+    [
+     36.5,
+     20.5
+    ],
+    [
+     36.5,
+     17.5
+    ],
+    [
+     38.5,
+     17.5
+    ],
+    [
+     39.0,
+     -13.5
+    ],
+    [
+     36.5,
+     -13.5
+    ],
+    [
+     36.5,
+     -15.5
+    ],
+    [
+     23.0,
+     -15.5
+    ],
+    [
+     23.0,
+     -27.0
+    ],
+    [
+     39.0,
+     -27.0
+    ],
+    [
+     39.5,
+     -64.0
+    ],
+    [
+     -38.5,
+     -64.5
+    ],
+    [
+     -38.5,
+     -27.5
+    ],
+    [
+     -23.5,
+     -27.5
+    ],
+    [
+     -23.5,
+     -15.5
+    ],
+    [
+     -39.0,
+     -15.5
+    ]
+   ],
+   "min": 0,
+   "top": 30.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/328700549"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

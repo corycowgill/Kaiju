@@ -1,0 +1,80 @@
+{
+ "id": "the_starbird",
+ "building": "b1670",
+ "name": "The Starbird",
+ "address": "1512 Boylston Avenue",
+ "replaces": [
+  "b1670"
+ ],
+ "heightM": 9.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d0b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.0,
+     -8.5
+    ],
+    [
+     6.0,
+     -3.5
+    ],
+    [
+     4.0,
+     -3.5
+    ],
+    [
+     4.0,
+     -8.5
+    ],
+    [
+     -10.5,
+     -9.0
+    ],
+    [
+     -10.0,
+     9.0
+    ],
+    [
+     3.0,
+     8.5
+    ],
+    [
+     4.0,
+     3.0
+    ],
+    [
+     6.0,
+     2.5
+    ],
+    [
+     6.0,
+     8.0
+    ],
+    [
+     10.0,
+     8.0
+    ],
+    [
+     10.0,
+     -8.5
+    ]
+   ],
+   "min": 0,
+   "top": 9.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206623455"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

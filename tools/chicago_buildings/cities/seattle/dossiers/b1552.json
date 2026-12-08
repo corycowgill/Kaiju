@@ -1,0 +1,46 @@
+{
+ "building": "b1552",
+ "name": "Delmont Apartments",
+ "osmRef": "way/231753373",
+ "layout": {
+  "xz": [
+   -91.9,
+   -371.1
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    8.5,
+    17.5
+   ],
+   [
+    9.5,
+    -17.5
+   ],
+   [
+    -9.0,
+    -17.5
+   ],
+   [
+    -9.0,
+    17.5
+   ]
+  ],
+  "areaM2": 630
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Delmont Apartments",
+  "addr:housenumber": "403",
+  "addr:street": "Roy Street",
+  "building": "apartments",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

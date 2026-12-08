@@ -1,0 +1,81 @@
+{
+ "id": "kinects",
+ "building": "b73",
+ "name": "Kinects",
+ "address": "1823 Minor Avenue",
+ "replaces": [
+  "b73"
+ ],
+ "heightM": 134.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#688296",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     24.5,
+     -5.0
+    ],
+    [
+     1.5,
+     -25.5
+    ],
+    [
+     -5.0,
+     -18.0
+    ],
+    [
+     -9.0,
+     -21.0
+    ],
+    [
+     -20.0,
+     -8.5
+    ],
+    [
+     -16.5,
+     -5.5
+    ],
+    [
+     -25.0,
+     4.5
+    ],
+    [
+     -1.5,
+     25.0
+    ],
+    [
+     7.5,
+     15.0
+    ],
+    [
+     11.0,
+     18.5
+    ],
+    [
+     22.0,
+     5.5
+    ],
+    [
+     18.0,
+     2.0
+    ]
+   ],
+   "min": 0,
+   "top": 134.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/240457607",
+  "Wikidata Q24192498",
+  "Wikipedia: Kinects"
+ ],
+ "review": "OSM colour #688296, material glass."
+}

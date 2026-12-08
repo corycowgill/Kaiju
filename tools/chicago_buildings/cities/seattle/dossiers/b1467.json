@@ -1,0 +1,61 @@
+{
+ "building": "b1467",
+ "name": "Viking",
+ "osmRef": "way/231753505",
+ "layout": {
+  "xz": [
+   -258.4,
+   -392.7
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    17.0,
+    8.5
+   ],
+   [
+    17.0,
+    -7.0
+   ],
+   [
+    -14.5,
+    -8.0
+   ],
+   [
+    -14.5,
+    -5.0
+   ],
+   [
+    -18.0,
+    -5.0
+   ],
+   [
+    -18.0,
+    5.5
+   ],
+   [
+    8.5,
+    6.0
+   ],
+   [
+    8.5,
+    8.0
+   ]
+  ],
+  "areaM2": 476
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Viking",
+  "addr:housenumber": "715",
+  "addr:street": "2nd Avenue West",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "id": "818_stewart",
+ "building": "b164",
+ "name": "818 Stewart",
+ "address": "818 Stewart Street",
+ "replaces": [
+  "b164"
+ ],
+ "heightM": 50.4,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4bba8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.68,
+     -1.05
+    ],
+    [
+     -27.33,
+     -2.57
+    ],
+    [
+     -28.76,
+     -3.83
+    ],
+    [
+     -9.63,
+     -25.43
+    ],
+    [
+     -8.2,
+     -24.17
+    ],
+    [
+     -6.54,
+     -26.04
+    ],
+    [
+     -0.23,
+     -20.48
+    ],
+    [
+     0.65,
+     -21.47
+    ],
+    [
+     21.66,
+     -2.99
+    ],
+    [
+     20.77,
+     -1.99
+    ],
+    [
+     26.81,
+     3.31
+    ],
+    [
+     25.16,
+     5.18
+    ],
+    [
+     26.61,
+     6.47
+    ],
+    [
+     7.49,
+     28.07
+    ],
+    [
+     6.02,
+     26.78
+    ],
+    [
+     4.67,
+     28.31
+    ],
+    [
+     -1.36,
+     23.0
+    ],
+    [
+     -2.14,
+     23.88
+    ],
+    [
+     -23.15,
+     5.4
+    ],
+    [
+     -22.36,
+     4.51
+    ]
+   ],
+   "min": 0.0,
+   "top": 50.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/491680016"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

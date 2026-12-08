@@ -1,0 +1,92 @@
+{
+ "id": "broadacres_building",
+ "building": "b265",
+ "name": "Broadacres Building",
+ "address": "1601 2nd Avenue",
+ "replaces": [
+  "b265"
+ ],
+ "heightM": 37.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a6850",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.5,
+     -35.5
+    ],
+    [
+     -22.5,
+     -13.5
+    ],
+    [
+     -21.5,
+     -12.5
+    ],
+    [
+     -25.5,
+     -10.0
+    ],
+    [
+     -15.5,
+     6.0
+    ],
+    [
+     -17.5,
+     7.5
+    ],
+    [
+     1.5,
+     37.5
+    ],
+    [
+     27.0,
+     21.5
+    ],
+    [
+     28.0,
+     17.0
+    ],
+    [
+     13.0,
+     -7.5
+    ],
+    [
+     15.5,
+     -10.5
+    ],
+    [
+     6.0,
+     -26.0
+    ],
+    [
+     5.0,
+     -25.0
+    ],
+    [
+     2.0,
+     -29.0
+    ],
+    [
+     3.5,
+     -30.5
+    ]
+   ],
+   "min": 0,
+   "top": 37.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/360947360"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

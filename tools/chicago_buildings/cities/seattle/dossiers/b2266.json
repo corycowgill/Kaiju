@@ -1,0 +1,55 @@
+{
+ "building": "b2266",
+ "name": "Pike Motorworks",
+ "osmRef": "",
+ "layout": {
+  "xz": [
+   291.0,
+   -138.1
+  ],
+  "heightM": 2.5,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    6.5,
+    -6.5
+   ],
+   [
+    6.5,
+    -15.0
+   ],
+   [
+    -11.0,
+    -15.0
+   ],
+   [
+    -11.0,
+    15.0
+   ],
+   [
+    -0.5,
+    15.0
+   ],
+   [
+    -0.5,
+    11.0
+   ],
+   [
+    11.0,
+    11.0
+   ],
+   [
+    11.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 576
+ },
+ "podiums": [],
+ "osm": {},
+ "parts": [],
+ "heights": {
+  "layout": 2.5
+ }
+}

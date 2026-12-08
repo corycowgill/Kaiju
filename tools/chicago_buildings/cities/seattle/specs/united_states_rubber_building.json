@@ -1,0 +1,52 @@
+{
+ "id": "united_states_rubber_building",
+ "building": "b836",
+ "name": "United States Rubber Building",
+ "address": "",
+ "replaces": [
+  "b836"
+ ],
+ "heightM": 18.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     -37.5
+    ],
+    [
+     -18.5,
+     35.5
+    ],
+    [
+     17.0,
+     37.5
+    ],
+    [
+     18.5,
+     -17.5
+    ],
+    [
+     5.5,
+     -37.5
+    ]
+   ],
+   "min": 0,
+   "top": 18.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/439990221"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

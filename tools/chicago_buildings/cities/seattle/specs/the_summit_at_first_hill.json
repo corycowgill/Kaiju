@@ -1,0 +1,138 @@
+{
+ "id": "the_summit_at_first_hill",
+ "building": "b194",
+ "name": "The Summit at First Hill",
+ "address": "1200 University Street",
+ "replaces": [
+  "b194"
+ ],
+ "heightM": 46.8,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.21,
+     25.31
+    ],
+    [
+     8.11,
+     8.41
+    ],
+    [
+     6.21,
+     5.25
+    ],
+    [
+     6.55,
+     5.05
+    ],
+    [
+     -2.7,
+     -10.35
+    ],
+    [
+     -3.15,
+     -10.08
+    ],
+    [
+     -5.19,
+     -13.48
+    ],
+    [
+     -33.39,
+     3.37
+    ],
+    [
+     -31.36,
+     6.76
+    ],
+    [
+     -31.59,
+     6.9
+    ],
+    [
+     -22.34,
+     22.3
+    ],
+    [
+     -22.11,
+     22.16
+    ]
+   ],
+   "min": 0.0,
+   "top": 46.8
+  },
+  {
+   "poly": [
+    [
+     37.73,
+     -8.46
+    ],
+    [
+     37.07,
+     -5.81
+    ],
+    [
+     -24.7,
+     31.08
+    ],
+    [
+     -30.95,
+     20.62
+    ],
+    [
+     -25.53,
+     17.39
+    ],
+    [
+     -27.48,
+     14.15
+    ],
+    [
+     -32.19,
+     16.97
+    ],
+    [
+     -38.52,
+     6.43
+    ],
+    [
+     -33.39,
+     3.37
+    ],
+    [
+     -5.19,
+     -13.48
+    ],
+    [
+     -4.43,
+     -13.93
+    ],
+    [
+     -7.16,
+     -18.48
+    ],
+    [
+     21.47,
+     -35.58
+    ]
+   ],
+   "min": 0.0,
+   "top": 14.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/236755622"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

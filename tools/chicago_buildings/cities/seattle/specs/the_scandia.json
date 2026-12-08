@@ -1,0 +1,80 @@
+{
+ "id": "the_scandia",
+ "building": "b1466",
+ "name": "The Scandia",
+ "address": "205 Summit Avenue East",
+ "replaces": [
+  "b1466"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8ccc8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.5,
+     -14.5
+    ],
+    [
+     7.0,
+     -14.5
+    ],
+    [
+     7.0,
+     -11.0
+    ],
+    [
+     -1.0,
+     -11.0
+    ],
+    [
+     -1.0,
+     -15.0
+    ],
+    [
+     -12.5,
+     -15.0
+    ],
+    [
+     -12.0,
+     -10.5
+    ],
+    [
+     -7.5,
+     -10.5
+    ],
+    [
+     -7.5,
+     5.0
+    ],
+    [
+     -12.5,
+     5.0
+    ],
+    [
+     -14.0,
+     15.0
+    ],
+    [
+     13.5,
+     14.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206047745"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

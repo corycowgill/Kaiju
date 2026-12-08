@@ -1,0 +1,113 @@
+{
+ "id": "bayview_tower",
+ "building": "b244",
+ "name": "Bayview Tower",
+ "address": "",
+ "replaces": [
+  "b244",
+  "b2240",
+  "b2241"
+ ],
+ "heightM": 40.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.5,
+     -1.5
+    ],
+    [
+     -13.0,
+     -1.5
+    ],
+    [
+     -10.5,
+     3.0
+    ],
+    [
+     -6.0,
+     4.5
+    ],
+    [
+     -5.5,
+     7.5
+    ],
+    [
+     -1.0,
+     8.5
+    ],
+    [
+     -0.5,
+     12.0
+    ],
+    [
+     4.5,
+     13.5
+    ],
+    [
+     8.5,
+     9.5
+    ],
+    [
+     12.5,
+     12.5
+    ],
+    [
+     17.0,
+     7.0
+    ],
+    [
+     12.0,
+     2.5
+    ],
+    [
+     11.5,
+     -1.5
+    ],
+    [
+     9.0,
+     -2.0
+    ],
+    [
+     6.5,
+     -6.5
+    ],
+    [
+     4.0,
+     -6.5
+    ],
+    [
+     -3.5,
+     -15.0
+    ],
+    [
+     -8.5,
+     -17.0
+    ],
+    [
+     -15.5,
+     -9.0
+    ],
+    [
+     -13.5,
+     -7.5
+    ]
+   ],
+   "min": 0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223916470"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

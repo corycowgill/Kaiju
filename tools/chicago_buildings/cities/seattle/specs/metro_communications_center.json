@@ -1,0 +1,99 @@
+{
+ "id": "metro_communications_center",
+ "building": "b2016",
+ "name": "Metro Communications Center",
+ "address": "1263 6th Avenue South",
+ "replaces": [
+  "b2016"
+ ],
+ "heightM": 6.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.0,
+     4.5
+    ],
+    [
+     -27.0,
+     13.5
+    ],
+    [
+     -23.5,
+     13.5
+    ],
+    [
+     -22.5,
+     15.5
+    ],
+    [
+     -9.5,
+     18.5
+    ],
+    [
+     18.0,
+     18.5
+    ],
+    [
+     18.5,
+     16.0
+    ],
+    [
+     21.5,
+     15.5
+    ],
+    [
+     21.5,
+     9.5
+    ],
+    [
+     26.0,
+     5.0
+    ],
+    [
+     26.5,
+     -0.5
+    ],
+    [
+     24.0,
+     -1.5
+    ],
+    [
+     24.0,
+     -11.5
+    ],
+    [
+     -5.5,
+     -11.5
+    ],
+    [
+     -7.0,
+     -18.0
+    ],
+    [
+     -22.5,
+     -18.0
+    ],
+    [
+     -22.5,
+     3.0
+    ]
+   ],
+   "min": 0,
+   "top": 6.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/23780968"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

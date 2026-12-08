@@ -1,0 +1,84 @@
+{
+ "id": "balfour_place_apartments",
+ "building": "b574",
+ "name": "Balfour Place Apartments",
+ "address": "1820 Minor Avenue",
+ "replaces": [
+  "b574"
+ ],
+ "heightM": 22.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     52.5,
+     20.5
+    ],
+    [
+     26.0,
+     0.0
+    ],
+    [
+     1.5,
+     -23.0
+    ],
+    [
+     -3.5,
+     -18.0
+    ],
+    [
+     -16.0,
+     -29.0
+    ],
+    [
+     -12.0,
+     -34.5
+    ],
+    [
+     -29.0,
+     -49.0
+    ],
+    [
+     -54.0,
+     -21.5
+    ],
+    [
+     -39.5,
+     -8.5
+    ],
+    [
+     -37.0,
+     -11.5
+    ],
+    [
+     -18.0,
+     5.5
+    ],
+    [
+     -20.0,
+     8.0
+    ],
+    [
+     28.5,
+     51.0
+    ]
+   ],
+   "min": 0,
+   "top": 22.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/563610313"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,48 @@
+{
+ "id": "dakar",
+ "building": "b979",
+ "name": "Dakar",
+ "address": "520 Summit Avenue East",
+ "replaces": [
+  "b979"
+ ],
+ "heightM": 15.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.0,
+     -9.0
+    ],
+    [
+     -15.0,
+     9.5
+    ],
+    [
+     15.0,
+     8.5
+    ],
+    [
+     15.0,
+     -8.5
+    ]
+   ],
+   "min": 0,
+   "top": 15.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206049342"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

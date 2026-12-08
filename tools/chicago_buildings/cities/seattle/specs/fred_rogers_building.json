@@ -1,0 +1,64 @@
+{
+ "id": "fred_rogers_building",
+ "building": "b955",
+ "name": "Fred Rogers Building",
+ "address": "200 Terry Avenue North",
+ "replaces": [
+  "b955"
+ ],
+ "heightM": 16.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.5,
+     -55.0
+    ],
+    [
+     -13.0,
+     0.5
+    ],
+    [
+     -14.5,
+     0.0
+    ],
+    [
+     -15.5,
+     55.0
+    ],
+    [
+     15.5,
+     55.0
+    ],
+    [
+     15.5,
+     0.5
+    ],
+    [
+     12.5,
+     0.0
+    ],
+    [
+     12.5,
+     -55.0
+    ]
+   ],
+   "min": 0,
+   "top": 16.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231664154"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

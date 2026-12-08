@@ -1,0 +1,79 @@
+{
+ "id": "three20_apartments",
+ "building": "b433",
+ "name": "Three20 Apartments",
+ "address": "320 East Pine Street",
+ "replaces": [
+  "b433"
+ ],
+ "heightM": 25.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#557a70",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.5,
+     36.5
+    ],
+    [
+     -14.0,
+     39.0
+    ],
+    [
+     -5.0,
+     39.5
+    ],
+    [
+     14.5,
+     37.0
+    ],
+    [
+     16.0,
+     -37.0
+    ],
+    [
+     10.5,
+     -37.0
+    ],
+    [
+     9.0,
+     -39.0
+    ],
+    [
+     -13.0,
+     -37.5
+    ],
+    [
+     -13.0,
+     -25.0
+    ],
+    [
+     -10.0,
+     -24.0
+    ],
+    [
+     -10.0,
+     16.5
+    ],
+    [
+     -16.0,
+     18.0
+    ]
+   ],
+   "min": 0,
+   "top": 25.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/344582817"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

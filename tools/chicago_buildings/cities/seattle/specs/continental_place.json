@@ -1,0 +1,51 @@
+{
+ "id": "continental_place",
+ "building": "b105",
+ "name": "Continental Place",
+ "address": "",
+ "replaces": [
+  "b105",
+  "b1136"
+ ],
+ "heightM": 95.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#9f9c96",
+  "glass": "#3a444c",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     3.0
+    ],
+    [
+     0.0,
+     18.0
+    ],
+    [
+     18.0,
+     -3.0
+    ],
+    [
+     0.5,
+     -18.0
+    ]
+   ],
+   "min": 0,
+   "top": 95.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223927921"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

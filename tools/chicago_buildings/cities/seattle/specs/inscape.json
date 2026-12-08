@@ -1,0 +1,48 @@
+{
+ "id": "inscape",
+ "building": "b590",
+ "name": "Inscape",
+ "address": "815 Seattle Boulevard South",
+ "replaces": [
+  "b590"
+ ],
+ "heightM": 22.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.0,
+     -33.0
+    ],
+    [
+     -37.5,
+     -12.0
+    ],
+    [
+     22.0,
+     32.5
+    ],
+    [
+     38.0,
+     11.5
+    ]
+   ],
+   "min": 0,
+   "top": 22.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/226306327"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

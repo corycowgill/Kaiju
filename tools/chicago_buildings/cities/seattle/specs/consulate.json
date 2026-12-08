@@ -1,0 +1,63 @@
+{
+ "id": "consulate",
+ "building": "b629",
+ "name": "Consulate",
+ "address": "1619 Belmont Avenue",
+ "replaces": [
+  "b629"
+ ],
+ "heightM": 21.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     14.5,
+     -10.5
+    ],
+    [
+     8.5,
+     -10.5
+    ],
+    [
+     8.5,
+     -6.5
+    ],
+    [
+     -15.0,
+     -6.5
+    ],
+    [
+     -15.0,
+     7.5
+    ],
+    [
+     7.0,
+     7.5
+    ],
+    [
+     7.0,
+     11.0
+    ],
+    [
+     15.5,
+     11.0
+    ]
+   ],
+   "min": 0,
+   "top": 21.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206051221"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

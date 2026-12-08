@@ -1,0 +1,64 @@
+{
+ "id": "compass_on_dexter",
+ "building": "b416",
+ "name": "Compass on Dexter",
+ "address": "220 Dexter Avenue North",
+ "replaces": [
+  "b416"
+ ],
+ "heightM": 26.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4bba8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.5,
+     -26.5
+    ],
+    [
+     -16.0,
+     27.0
+    ],
+    [
+     11.5,
+     27.0
+    ],
+    [
+     12.5,
+     24.5
+    ],
+    [
+     15.0,
+     24.5
+    ],
+    [
+     15.0,
+     -24.0
+    ],
+    [
+     -2.0,
+     -24.0
+    ],
+    [
+     -2.0,
+     -27.0
+    ]
+   ],
+   "min": 0,
+   "top": 26.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231664158"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

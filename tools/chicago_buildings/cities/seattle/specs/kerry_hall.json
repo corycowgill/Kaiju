@@ -1,0 +1,56 @@
+{
+ "id": "kerry_hall",
+ "building": "b1149",
+ "name": "Kerry Hall",
+ "address": "710 East Roy Street",
+ "replaces": [
+  "b1149"
+ ],
+ "heightM": 13.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     12.5,
+     -10.0
+    ],
+    [
+     12.5,
+     -6.0
+    ],
+    [
+     -16.0,
+     -7.5
+    ],
+    [
+     -14.5,
+     9.0
+    ],
+    [
+     16.0,
+     9.5
+    ],
+    [
+     16.0,
+     -10.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206081845",
+  "Wikidata Q61862521"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

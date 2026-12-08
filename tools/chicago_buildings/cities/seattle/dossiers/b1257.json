@@ -1,0 +1,50 @@
+{
+ "building": "b1257",
+ "name": "Mercury Apartments",
+ "osmRef": "way/206051223",
+ "layout": {
+  "xz": [
+   249.3,
+   -189.8
+  ],
+  "heightM": 12.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    6.0
+   ],
+   [
+    17.5,
+    5.5
+   ],
+   [
+    18.0,
+    -4.5
+   ],
+   [
+    17.5,
+    -6.0
+   ],
+   [
+    -18.0,
+    -5.5
+   ]
+  ],
+  "areaM2": 408
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Mercury Apartments",
+  "addr:housenumber": "1723",
+  "addr:street": "Summit Avenue",
+  "building": "apartments",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.5
+ }
+}

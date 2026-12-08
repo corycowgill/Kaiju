@@ -1,0 +1,91 @@
+{
+ "id": "blanchard_plaza",
+ "building": "b161",
+ "name": "Blanchard Plaza",
+ "address": "2201 6th Avenue",
+ "replaces": [
+  "b161"
+ ],
+ "heightM": 57.6,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     0.0,
+     -22.0
+    ],
+    [
+     -28.0,
+     -20.0
+    ],
+    [
+     -36.5,
+     -10.5
+    ],
+    [
+     -27.0,
+     -1.5
+    ],
+    [
+     -17.5,
+     -2.5
+    ],
+    [
+     -17.0,
+     2.0
+    ],
+    [
+     -12.5,
+     6.5
+    ],
+    [
+     -14.5,
+     9.0
+    ],
+    [
+     0.0,
+     22.0
+    ],
+    [
+     28.0,
+     20.0
+    ],
+    [
+     36.5,
+     10.0
+    ],
+    [
+     27.0,
+     1.5
+    ],
+    [
+     10.5,
+     2.5
+    ],
+    [
+     10.0,
+     -4.0
+    ],
+    [
+     14.5,
+     -9.5
+    ]
+   ],
+   "min": 0,
+   "top": 57.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223926936"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

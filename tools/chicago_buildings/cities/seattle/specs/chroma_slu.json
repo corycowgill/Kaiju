@@ -1,0 +1,110 @@
+{
+ "id": "chroma_slu",
+ "building": "b380",
+ "name": "Chroma SLU",
+ "address": "",
+ "replaces": [
+  "b380"
+ ],
+ "heightM": 25.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     24.5
+    ],
+    [
+     2.0,
+     24.0
+    ],
+    [
+     5.5,
+     24.5
+    ],
+    [
+     5.5,
+     27.0
+    ],
+    [
+     18.5,
+     27.0
+    ],
+    [
+     18.0,
+     4.0
+    ],
+    [
+     2.0,
+     4.0
+    ],
+    [
+     2.0,
+     -3.5
+    ],
+    [
+     18.0,
+     -3.5
+    ],
+    [
+     18.0,
+     -24.0
+    ],
+    [
+     13.5,
+     -24.0
+    ],
+    [
+     13.5,
+     -27.0
+    ],
+    [
+     1.0,
+     -27.0
+    ],
+    [
+     1.0,
+     -24.0
+    ],
+    [
+     -3.5,
+     -24.0
+    ],
+    [
+     -3.5,
+     -26.5
+    ],
+    [
+     -17.5,
+     -26.5
+    ],
+    [
+     -18.5,
+     13.5
+    ],
+    [
+     -17.0,
+     15.0
+    ],
+    [
+     -18.5,
+     15.0
+    ]
+   ],
+   "min": 0,
+   "top": 25.2
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

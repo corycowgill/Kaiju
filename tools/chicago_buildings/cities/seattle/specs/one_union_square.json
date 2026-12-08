@@ -1,0 +1,69 @@
+{
+ "id": "one_union_square",
+ "building": "b67",
+ "name": "One Union Square",
+ "address": "600 University Street",
+ "replaces": [
+  "b67"
+ ],
+ "heightM": 139.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.49,
+     -4.8
+    ],
+    [
+     -27.42,
+     -8.45
+    ],
+    [
+     4.39,
+     -28.42
+    ],
+    [
+     7.99,
+     -27.67
+    ],
+    [
+     28.02,
+     4.52
+    ],
+    [
+     27.06,
+     8.01
+    ],
+    [
+     -5.1,
+     28.2
+    ],
+    [
+     -8.58,
+     27.27
+    ],
+    [
+     -8.9,
+     26.75
+    ]
+   ],
+   "min": 0.0,
+   "top": 139.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/331281879",
+  "Wikidata Q3049315",
+  "Wikipedia: Union Square (Seattle)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

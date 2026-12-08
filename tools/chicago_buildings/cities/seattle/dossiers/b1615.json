@@ -1,0 +1,61 @@
+{
+ "building": "b1615",
+ "name": "Plant Sciences",
+ "osmRef": "way/604024022",
+ "layout": {
+  "xz": [
+   290.9,
+   -166.9
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "heuristic:neighbour-median+sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -11.5,
+    -1.5
+   ],
+   [
+    -6.5,
+    -0.5
+   ],
+   [
+    -6.5,
+    8.5
+   ],
+   [
+    11.5,
+    8.5
+   ],
+   [
+    11.5,
+    -6.5
+   ],
+   [
+    -4.5,
+    -6.5
+   ],
+   [
+    -6.0,
+    -8.0
+   ],
+   [
+    -11.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 307
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Plant Sciences",
+  "addr:housenumber": "1632",
+  "addr:street": "Boylston Avenue",
+  "building": "greenhouse"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

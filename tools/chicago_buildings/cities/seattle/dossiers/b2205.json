@@ -1,0 +1,79 @@
+{
+ "building": "b2205",
+ "name": "Tellus",
+ "osmRef": "way/860241525",
+ "layout": {
+  "xz": [
+   -3.9,
+   -308.9
+  ],
+  "heightM": 4.5,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.0,
+    8.5
+   ],
+   [
+    -9.5,
+    8.5
+   ],
+   [
+    -9.5,
+    14.0
+   ],
+   [
+    -12.0,
+    14.0
+   ],
+   [
+    -12.0,
+    26.5
+   ],
+   [
+    14.0,
+    28.0
+   ],
+   [
+    15.0,
+    -2.5
+   ],
+   [
+    7.0,
+    -3.0
+   ],
+   [
+    7.0,
+    -16.0
+   ],
+   [
+    14.5,
+    -16.0
+   ],
+   [
+    15.0,
+    -27.5
+   ],
+   [
+    -14.0,
+    -27.0
+   ]
+  ],
+  "areaM2": 1424
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Tellus",
+  "addr:housenumber": "403",
+  "addr:street": "Dexter Avenue North",
+  "building": "apartments",
+  "start_date": "2019",
+  "website": "https://www.tellusondexter.com"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 4.5
+ }
+}

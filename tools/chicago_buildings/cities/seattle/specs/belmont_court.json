@@ -1,0 +1,88 @@
+{
+ "id": "belmont_court",
+ "building": "b761",
+ "name": "Belmont Court",
+ "address": "750 Belmont Avenue East",
+ "replaces": [
+  "b761"
+ ],
+ "heightM": 19.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d0b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.0,
+     -16.5
+    ],
+    [
+     -17.0,
+     -13.0
+    ],
+    [
+     -13.5,
+     -11.5
+    ],
+    [
+     -13.5,
+     -8.0
+    ],
+    [
+     -9.0,
+     -7.5
+    ],
+    [
+     -9.0,
+     -5.0
+    ],
+    [
+     2.5,
+     -5.0
+    ],
+    [
+     3.0,
+     16.0
+    ],
+    [
+     16.5,
+     16.0
+    ],
+    [
+     16.5,
+     9.0
+    ],
+    [
+     13.5,
+     9.0
+    ],
+    [
+     13.5,
+     1.5
+    ],
+    [
+     11.0,
+     1.5
+    ],
+    [
+     11.5,
+     -16.0
+    ]
+   ],
+   "min": 0,
+   "top": 19.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206081811"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

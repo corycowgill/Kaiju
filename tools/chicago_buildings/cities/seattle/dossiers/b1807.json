@@ -1,0 +1,61 @@
+{
+ "building": "b1807",
+ "name": "Kam Lo",
+ "osmRef": "way/206047774",
+ "layout": {
+  "xz": [
+   251.3,
+   -261.6
+  ],
+  "heightM": 8.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    23.0,
+    -6.5
+   ],
+   [
+    -22.5,
+    -6.5
+   ],
+   [
+    -22.5,
+    -2.0
+   ],
+   [
+    -19.0,
+    -2.0
+   ],
+   [
+    -19.0,
+    6.5
+   ],
+   [
+    -15.5,
+    6.5
+   ],
+   [
+    -15.5,
+    3.5
+   ],
+   [
+    23.0,
+    3.5
+   ]
+  ],
+  "areaM2": 446
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Kam Lo",
+  "addr:housenumber": "221",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.5
+ }
+}

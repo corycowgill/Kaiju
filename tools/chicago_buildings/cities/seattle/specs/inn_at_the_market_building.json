@@ -1,0 +1,120 @@
+{
+ "id": "inn_at_the_market_building",
+ "building": "b735",
+ "name": "Inn at the Market Building",
+ "address": "86 Pine Street",
+ "replaces": [
+  "b735"
+ ],
+ "heightM": 21.6,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -0.68,
+     -4.77
+    ],
+    [
+     -6.97,
+     -14.98
+    ],
+    [
+     3.09,
+     -26.52
+    ],
+    [
+     23.48,
+     6.54
+    ],
+    [
+     11.01,
+     14.18
+    ]
+   ],
+   "min": 0.0,
+   "top": 21.6
+  },
+  {
+   "poly": [
+    [
+     -11.58,
+     1.89
+    ],
+    [
+     -9.56,
+     0.66
+    ],
+    [
+     -0.68,
+     -4.77
+    ],
+    [
+     -6.97,
+     -14.98
+    ],
+    [
+     -8.83,
+     -12.8
+    ],
+    [
+     -15.7,
+     -4.78
+    ],
+    [
+     -14.12,
+     -2.23
+    ]
+   ],
+   "min": 0.0,
+   "top": 18.0
+  },
+  {
+   "poly": [
+    [
+     -11.58,
+     1.89
+    ],
+    [
+     -17.18,
+     5.33
+    ],
+    [
+     -5.36,
+     24.46
+    ],
+    [
+     7.17,
+     16.78
+    ],
+    [
+     0.82,
+     6.48
+    ],
+    [
+     -4.11,
+     9.5
+    ],
+    [
+     -9.56,
+     0.66
+    ]
+   ],
+   "min": 0.0,
+   "top": 14.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/409363106"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

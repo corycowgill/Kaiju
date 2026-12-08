@@ -1,0 +1,88 @@
+{
+ "id": "travelodge_seattle_by_the_space_needle",
+ "building": "b1083",
+ "name": "Travelodge Seattle by the Space Needle",
+ "address": "200 6th Avenue North",
+ "replaces": [
+  "b1083"
+ ],
+ "heightM": 14.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e2d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -11.0,
+     -36.5
+    ],
+    [
+     -11.0,
+     -33.5
+    ],
+    [
+     -13.5,
+     -34.0
+    ],
+    [
+     -13.5,
+     -24.0
+    ],
+    [
+     -11.0,
+     -24.0
+    ],
+    [
+     -11.0,
+     -21.0
+    ],
+    [
+     5.0,
+     -21.0
+    ],
+    [
+     5.0,
+     -5.5
+    ],
+    [
+     -2.0,
+     -5.5
+    ],
+    [
+     -2.0,
+     4.5
+    ],
+    [
+     5.0,
+     4.5
+    ],
+    [
+     5.0,
+     36.0
+    ],
+    [
+     13.0,
+     36.0
+    ],
+    [
+     13.5,
+     -36.5
+    ]
+   ],
+   "min": 0,
+   "top": 14.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/217604426"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

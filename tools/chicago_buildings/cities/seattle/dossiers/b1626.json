@@ -1,0 +1,69 @@
+{
+ "building": "b1626",
+ "name": "The Hamrick",
+ "osmRef": "way/231753494",
+ "layout": {
+  "xz": [
+   -247.3,
+   -387.7
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.5,
+    -11.0
+   ],
+   [
+    -15.5,
+    2.0
+   ],
+   [
+    -7.5,
+    2.0
+   ],
+   [
+    -6.5,
+    12.5
+   ],
+   [
+    3.5,
+    12.5
+   ],
+   [
+    4.5,
+    5.0
+   ],
+   [
+    15.5,
+    5.0
+   ],
+   [
+    15.5,
+    -7.5
+   ],
+   [
+    5.5,
+    -7.5
+   ],
+   [
+    6.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 535
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Hamrick",
+  "addr:housenumber": "702",
+  "addr:street": "2nd Avenue West",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

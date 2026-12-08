@@ -1,0 +1,54 @@
+{
+ "building": "b2067",
+ "name": "Consulate General of the Republic of Korea",
+ "osmRef": "way/440107703",
+ "layout": {
+  "xz": [
+   -247.3,
+   -352.4
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.0,
+    -15.0
+   ],
+   [
+    -17.0,
+    15.5
+   ],
+   [
+    17.5,
+    16.5
+   ],
+   [
+    18.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 1077
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Consulate General of the Republic of Korea",
+  "addr:housenumber": "115",
+  "addr:street": "West Mercer Street",
+  "building": "yes",
+  "wikidata": "Q115617543"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q115617543",
+  "label": "Consulate General of South Korea, Seattle",
+  "description": null,
+  "images": [
+   "Seattle - sign for South Korean consulate.jpg"
+  ]
+ },
+ "heights": {
+  "layout": 6.0
+ }
+}

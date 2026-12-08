@@ -1,0 +1,120 @@
+{
+ "id": "denny_terrace",
+ "building": "b518",
+ "name": "Denny Terrace",
+ "address": "100 Melrose Avenue East",
+ "replaces": [
+  "b518"
+ ],
+ "heightM": 23.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -6.5,
+     37.5
+    ],
+    [
+     -12.0,
+     37.5
+    ],
+    [
+     -12.0,
+     47.0
+    ],
+    [
+     13.0,
+     46.5
+    ],
+    [
+     12.5,
+     27.5
+    ],
+    [
+     3.5,
+     28.0
+    ],
+    [
+     3.0,
+     14.5
+    ],
+    [
+     7.0,
+     14.0
+    ],
+    [
+     6.5,
+     -9.5
+    ],
+    [
+     1.5,
+     -9.5
+    ],
+    [
+     1.5,
+     -24.0
+    ],
+    [
+     3.0,
+     -24.0
+    ],
+    [
+     3.0,
+     -31.0
+    ],
+    [
+     12.5,
+     -31.5
+    ],
+    [
+     12.5,
+     -46.5
+    ],
+    [
+     -12.5,
+     -46.5
+    ],
+    [
+     -12.5,
+     -37.0
+    ],
+    [
+     -7.0,
+     -37.0
+    ],
+    [
+     -8.0,
+     -2.0
+    ],
+    [
+     -2.5,
+     -2.0
+    ],
+    [
+     -2.5,
+     8.5
+    ],
+    [
+     -8.0,
+     8.5
+    ]
+   ],
+   "min": 0,
+   "top": 23.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206048383"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

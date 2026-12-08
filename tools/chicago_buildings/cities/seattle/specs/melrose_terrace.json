@@ -1,0 +1,104 @@
+{
+ "id": "melrose_terrace",
+ "building": "b515",
+ "name": "Melrose Terrace",
+ "address": "",
+ "replaces": [
+  "b515"
+ ],
+ "heightM": 23.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b08c",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     -24.0
+    ],
+    [
+     -18.0,
+     26.5
+    ],
+    [
+     18.5,
+     26.5
+    ],
+    [
+     18.5,
+     11.5
+    ],
+    [
+     13.0,
+     11.5
+    ],
+    [
+     13.0,
+     7.0
+    ],
+    [
+     15.0,
+     6.5
+    ],
+    [
+     15.0,
+     -0.5
+    ],
+    [
+     13.0,
+     -0.5
+    ],
+    [
+     15.0,
+     -14.0
+    ],
+    [
+     12.5,
+     -14.0
+    ],
+    [
+     12.5,
+     -19.5
+    ],
+    [
+     14.5,
+     -19.5
+    ],
+    [
+     14.5,
+     -23.0
+    ],
+    [
+     7.0,
+     -23.5
+    ],
+    [
+     7.0,
+     -26.5
+    ],
+    [
+     -16.5,
+     -26.5
+    ],
+    [
+     -16.5,
+     -24.0
+    ]
+   ],
+   "min": 0,
+   "top": 23.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206049364"
+ ],
+ "review": "OSM colour tan."
+}

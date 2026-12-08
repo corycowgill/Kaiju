@@ -1,0 +1,107 @@
+{
+ "id": "terravita",
+ "building": "b780",
+ "name": "Terravita",
+ "address": "1615 Belmont Avenue",
+ "replaces": [
+  "b780"
+ ],
+ "heightM": 18.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     28.5,
+     -20.5
+    ],
+    [
+     5.0,
+     -20.5
+    ],
+    [
+     5.0,
+     -7.5
+    ],
+    [
+     -28.5,
+     -7.0
+    ],
+    [
+     -28.5,
+     -3.5
+    ],
+    [
+     -31.5,
+     -3.5
+    ],
+    [
+     -31.5,
+     16.5
+    ],
+    [
+     -26.0,
+     16.5
+    ],
+    [
+     -26.0,
+     20.0
+    ],
+    [
+     -15.0,
+     20.0
+    ],
+    [
+     -14.0,
+     16.5
+    ],
+    [
+     -14.0,
+     18.5
+    ],
+    [
+     -9.5,
+     18.5
+    ],
+    [
+     -9.5,
+     20.0
+    ],
+    [
+     31.0,
+     20.0
+    ],
+    [
+     31.0,
+     4.5
+    ],
+    [
+     26.5,
+     4.5
+    ],
+    [
+     26.5,
+     -1.5
+    ],
+    [
+     29.0,
+     -1.5
+    ]
+   ],
+   "min": 0,
+   "top": 18.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264409336"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

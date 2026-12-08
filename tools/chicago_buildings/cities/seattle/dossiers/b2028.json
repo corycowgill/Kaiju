@@ -1,0 +1,47 @@
+{
+ "building": "b2028",
+ "name": "Summit Apartments",
+ "osmRef": "way/206051272",
+ "layout": {
+  "xz": [
+   259.5,
+   -178.1
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -11.0,
+    -7.0
+   ],
+   [
+    -10.5,
+    7.0
+   ],
+   [
+    11.5,
+    7.0
+   ],
+   [
+    11.0,
+    -7.0
+   ]
+  ],
+  "areaM2": 308
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Summit Apartments",
+  "addr:housenumber": "1700",
+  "addr:street": "Summit Avenue",
+  "building": "apartments",
+  "building:levels": "3",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0
+ }
+}

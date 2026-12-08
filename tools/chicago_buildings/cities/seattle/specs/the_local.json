@@ -1,0 +1,68 @@
+{
+ "id": "the_local",
+ "building": "b528",
+ "name": "The Local",
+ "address": "422 Summit Avenue East",
+ "replaces": [
+  "b528"
+ ],
+ "heightM": 23.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e2d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.5,
+     -7.5
+    ],
+    [
+     -16.5,
+     8.5
+    ],
+    [
+     -7.0,
+     6.5
+    ],
+    [
+     -7.0,
+     5.0
+    ],
+    [
+     -1.5,
+     7.5
+    ],
+    [
+     11.0,
+     6.5
+    ],
+    [
+     11.0,
+     8.5
+    ],
+    [
+     18.0,
+     8.5
+    ],
+    [
+     18.0,
+     -8.0
+    ]
+   ],
+   "min": 0,
+   "top": 23.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/667932174"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

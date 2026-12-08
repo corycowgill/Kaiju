@@ -1,0 +1,50 @@
+{
+ "id": "norton_building",
+ "building": "b107",
+ "name": "Norton Building",
+ "address": "801 2nd Avenue",
+ "replaces": [
+  "b107",
+  "b1008"
+ ],
+ "heightM": 91.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#557a70",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -33.0,
+     7.5
+    ],
+    [
+     -21.5,
+     26.0
+    ],
+    [
+     33.5,
+     -8.0
+    ],
+    [
+     22.0,
+     -26.0
+    ]
+   ],
+   "min": 0,
+   "top": 91.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/232088570",
+  "Wikidata Q15262594",
+  "Wikipedia: Norton Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

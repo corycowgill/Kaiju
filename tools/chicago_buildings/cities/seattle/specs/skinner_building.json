@@ -1,0 +1,145 @@
+{
+ "id": "skinner_building",
+ "building": "b367",
+ "name": "Skinner Building",
+ "address": "1301 5th Avenue",
+ "replaces": [
+  "b367"
+ ],
+ "heightM": 32.4,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#557a70",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.13,
+     -24.46
+    ],
+    [
+     -24.14,
+     -20.15
+    ],
+    [
+     -18.21,
+     -10.57
+    ],
+    [
+     -11.2,
+     -14.88
+    ],
+    [
+     -15.31,
+     -21.52
+    ]
+   ],
+   "min": 0.0,
+   "top": 32.4
+  },
+  {
+   "poly": [
+    [
+     -33.01,
+     -18.74
+    ],
+    [
+     -18.95,
+     -27.39
+    ],
+    [
+     -17.13,
+     -24.46
+    ],
+    [
+     -15.31,
+     -21.52
+    ],
+    [
+     -11.2,
+     -14.88
+    ],
+    [
+     -9.55,
+     -12.21
+    ],
+    [
+     8.07,
+     -23.05
+    ],
+    [
+     37.73,
+     24.85
+    ],
+    [
+     19.63,
+     35.99
+    ],
+    [
+     16.63,
+     31.16
+    ],
+    [
+     3.06,
+     39.51
+    ],
+    [
+     -6.15,
+     24.65
+    ],
+    [
+     -2.74,
+     22.54
+    ],
+    [
+     -20.12,
+     -5.52
+    ],
+    [
+     -23.52,
+     -3.42
+    ]
+   ],
+   "min": 0.0,
+   "top": 28.8
+  },
+  {
+   "poly": [
+    [
+     -9.55,
+     -12.21
+    ],
+    [
+     -11.2,
+     -14.88
+    ],
+    [
+     -15.31,
+     -21.52
+    ],
+    [
+     2.3,
+     -32.36
+    ],
+    [
+     8.07,
+     -23.05
+    ]
+   ],
+   "min": 0.0,
+   "top": 25.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/37585125",
+  "Wikidata Q115213678",
+  "Wikipedia: Skinner Building (Seattle)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

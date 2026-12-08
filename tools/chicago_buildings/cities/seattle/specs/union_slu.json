@@ -1,0 +1,147 @@
+{
+ "id": "union_slu",
+ "building": "b306",
+ "name": "Union SLU",
+ "address": "905 Dexter Avenue North",
+ "replaces": [
+  "b306"
+ ],
+ "heightM": 31.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.0,
+     66.0
+    ],
+    [
+     17.0,
+     67.0
+    ],
+    [
+     17.5,
+     43.0
+    ],
+    [
+     15.5,
+     43.0
+    ],
+    [
+     15.5,
+     39.5
+    ],
+    [
+     13.0,
+     39.5
+    ],
+    [
+     14.5,
+     33.0
+    ],
+    [
+     13.0,
+     32.0
+    ],
+    [
+     17.5,
+     32.0
+    ],
+    [
+     18.0,
+     29.0
+    ],
+    [
+     18.5,
+     10.0
+    ],
+    [
+     17.5,
+     8.0
+    ],
+    [
+     13.0,
+     8.0
+    ],
+    [
+     13.0,
+     1.0
+    ],
+    [
+     10.5,
+     1.0
+    ],
+    [
+     11.0,
+     -3.0
+    ],
+    [
+     17.5,
+     -3.0
+    ],
+    [
+     18.5,
+     -5.0
+    ],
+    [
+     18.5,
+     -25.0
+    ],
+    [
+     16.0,
+     -27.0
+    ],
+    [
+     16.0,
+     -29.5
+    ],
+    [
+     13.5,
+     -29.5
+    ],
+    [
+     15.0,
+     -36.0
+    ],
+    [
+     13.5,
+     -37.5
+    ],
+    [
+     18.0,
+     -37.5
+    ],
+    [
+     18.0,
+     -61.5
+    ],
+    [
+     11.0,
+     -61.5
+    ],
+    [
+     11.0,
+     -66.5
+    ],
+    [
+     -18.0,
+     -67.0
+    ]
+   ],
+   "min": 0,
+   "top": 31.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/229841212"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

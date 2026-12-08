@@ -1,0 +1,53 @@
+{
+ "building": "b1938",
+ "name": "Los Altos",
+ "osmRef": "way/231753252",
+ "layout": {
+  "xz": [
+   -275.6,
+   -400.8
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -7.0,
+    11.0
+   ],
+   [
+    -1.0,
+    11.0
+   ],
+   [
+    -1.0,
+    13.0
+   ],
+   [
+    6.5,
+    11.0
+   ],
+   [
+    6.5,
+    -13.0
+   ],
+   [
+    -5.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 314
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Los Altos",
+  "addr:housenumber": "303",
+  "addr:street": "West Olympic Place",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.0
+ }
+}

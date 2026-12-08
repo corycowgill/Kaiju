@@ -1,0 +1,96 @@
+{
+ "building": "b2258",
+ "name": "Millennium Tower",
+ "osmRef": "way/110175996",
+ "layout": {
+  "xz": [
+   128.7,
+   114.7
+  ],
+  "heightM": 3.0,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -26.5,
+    -11.0
+   ],
+   [
+    -7.5,
+    19.0
+   ],
+   [
+    -0.5,
+    26.0
+   ],
+   [
+    25.0,
+    10.5
+   ],
+   [
+    5.5,
+    -23.0
+   ],
+   [
+    3.0,
+    -21.5
+   ],
+   [
+    -0.5,
+    -27.0
+   ],
+   [
+    -3.0,
+    -23.0
+   ],
+   [
+    -3.5,
+    -24.5
+   ]
+  ],
+  "areaM2": 1444
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Millennium Tower",
+  "building": "yes",
+  "height": "83.3",
+  "building:levels": "20",
+  "start_date": "2001",
+  "building:material": "glass"
+ },
+ "parts": [
+  {
+   "osm": "way/457997473",
+   "poly": [
+    [
+     6.57,
+     20.03
+    ],
+    [
+     -9.65,
+     -7.06
+    ],
+    [
+     -0.6,
+     -12.85
+    ],
+    [
+     15.83,
+     14.35
+    ]
+   ],
+   "top": 86.3,
+   "min": 0.0,
+   "areaM2": 342
+  }
+ ],
+ "partsCoverage": 0.24,
+ "partsTopM": 86.3,
+ "heights": {
+  "layout": 3.0,
+  "osm": 83.3,
+  "parts": 86.3
+ }
+}

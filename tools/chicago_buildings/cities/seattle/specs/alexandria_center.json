@@ -1,0 +1,95 @@
+{
+ "id": "alexandria_center",
+ "building": "b2053",
+ "name": "Alexandria Center",
+ "address": "400 Dexter Avenue North",
+ "replaces": [
+  "b2053"
+ ],
+ "heightM": 6.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.0,
+     -50.0
+    ],
+    [
+     -15.5,
+     -16.5
+    ],
+    [
+     -17.0,
+     -16.5
+    ],
+    [
+     -17.5,
+     -9.0
+    ],
+    [
+     -15.5,
+     -9.0
+    ],
+    [
+     -17.0,
+     -7.0
+    ],
+    [
+     -17.0,
+     3.0
+    ],
+    [
+     -15.5,
+     2.0
+    ],
+    [
+     -15.5,
+     49.0
+    ],
+    [
+     10.5,
+     49.0
+    ],
+    [
+     10.5,
+     46.0
+    ],
+    [
+     16.0,
+     46.0
+    ],
+    [
+     17.0,
+     39.0
+    ],
+    [
+     17.0,
+     -47.5
+    ],
+    [
+     14.0,
+     -47.5
+    ],
+    [
+     14.0,
+     -49.5
+    ]
+   ],
+   "min": 0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231658854"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,61 @@
+{
+ "building": "b2181",
+ "name": "Clay",
+ "osmRef": "way/915158235",
+ "layout": {
+  "xz": [
+   271.2,
+   -210.4
+  ],
+  "heightM": 4.5,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    0.0,
+    14.0
+   ],
+   [
+    0.0,
+    11.5
+   ],
+   [
+    9.0,
+    11.5
+   ],
+   [
+    10.5,
+    -14.0
+   ],
+   [
+    -9.0,
+    -14.0
+   ],
+   [
+    -7.5,
+    -1.0
+   ],
+   [
+    -10.5,
+    -1.0
+   ],
+   [
+    -10.5,
+    14.0
+   ]
+  ],
+  "areaM2": 513
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Clay",
+  "addr:housenumber": "602",
+  "addr:street": "East Howell Street",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 4.5
+ }
+}

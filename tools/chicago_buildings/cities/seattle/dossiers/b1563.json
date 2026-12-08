@@ -1,0 +1,77 @@
+{
+ "building": "b1563",
+ "name": "Averill",
+ "osmRef": "way/206049366",
+ "layout": {
+  "xz": [
+   254.8,
+   -294.3
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    10.0,
+    -18.5
+   ],
+   [
+    1.0,
+    -18.5
+   ],
+   [
+    1.0,
+    -16.0
+   ],
+   [
+    -10.5,
+    -15.5
+   ],
+   [
+    -10.0,
+    -3.0
+   ],
+   [
+    1.0,
+    -3.0
+   ],
+   [
+    1.0,
+    2.5
+   ],
+   [
+    -10.5,
+    3.0
+   ],
+   [
+    -10.0,
+    15.5
+   ],
+   [
+    1.0,
+    15.5
+   ],
+   [
+    1.0,
+    18.0
+   ],
+   [
+    11.0,
+    18.0
+   ]
+  ],
+  "areaM2": 634
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Averill",
+  "addr:housenumber": "325",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

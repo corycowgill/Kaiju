@@ -1,0 +1,86 @@
+{
+ "building": "b2046",
+ "name": "Cora",
+ "osmRef": "way/231761500",
+ "layout": {
+  "xz": [
+   -228.0,
+   -296.9
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    -18.5
+   ],
+   [
+    -18.0,
+    -6.5
+   ],
+   [
+    -16.0,
+    -6.5
+   ],
+   [
+    -18.0,
+    18.0
+   ],
+   [
+    -6.5,
+    18.0
+   ],
+   [
+    -6.5,
+    15.0
+   ],
+   [
+    -2.5,
+    15.0
+   ],
+   [
+    -3.0,
+    18.0
+   ],
+   [
+    16.0,
+    18.0
+   ],
+   [
+    16.0,
+    11.0
+   ],
+   [
+    5.5,
+    11.0
+   ],
+   [
+    5.5,
+    -1.5
+   ],
+   [
+    18.0,
+    -1.5
+   ],
+   [
+    18.5,
+    -18.0
+   ]
+  ],
+  "areaM2": 1100
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Cora",
+  "addr:housenumber": "19",
+  "addr:street": "West Harrison Street",
+  "building": "yes",
+  "website": "https://coraqueenanne.com"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0
+ }
+}

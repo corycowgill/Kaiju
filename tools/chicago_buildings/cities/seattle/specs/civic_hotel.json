@@ -1,0 +1,68 @@
+{
+ "id": "civic_hotel",
+ "building": "b1785",
+ "name": "Civic Hotel",
+ "address": "325 7th Avenue North",
+ "replaces": [
+  "b1785"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.0,
+     -24.5
+    ],
+    [
+     -14.0,
+     -18.0
+    ],
+    [
+     -16.5,
+     -18.0
+    ],
+    [
+     -17.0,
+     24.0
+    ],
+    [
+     -1.0,
+     24.5
+    ],
+    [
+     -1.0,
+     -9.0
+    ],
+    [
+     16.0,
+     -9.0
+    ],
+    [
+     17.0,
+     -22.0
+    ],
+    [
+     16.0,
+     -24.5
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231663364"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

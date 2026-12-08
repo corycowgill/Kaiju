@@ -1,0 +1,48 @@
+{
+ "id": "brewster_apartments",
+ "building": "b1300",
+ "name": "Brewster Apartments",
+ "address": "133 Pontius Avenue North",
+ "replaces": [
+  "b1300"
+ ],
+ "heightM": 12.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#85552e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     -7.5
+    ],
+    [
+     -18.5,
+     7.5
+    ],
+    [
+     18.5,
+     7.5
+    ],
+    [
+     18.5,
+     -8.0
+    ]
+   ],
+   "min": 0,
+   "top": 12.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231664569"
+ ],
+ "review": "OSM colour #85552e, material brick."
+}

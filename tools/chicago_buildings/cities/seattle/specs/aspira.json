@@ -1,0 +1,89 @@
+{
+ "id": "aspira",
+ "building": "b82",
+ "name": "Aspira",
+ "address": "1823 Terry Avenue",
+ "replaces": [
+  "b82"
+ ],
+ "heightM": 122.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     0.42,
+     21.58
+    ],
+    [
+     20.64,
+     -1.18
+    ],
+    [
+     22.39,
+     -3.15
+    ],
+    [
+     15.05,
+     -9.63
+    ],
+    [
+     15.77,
+     -10.45
+    ],
+    [
+     7.86,
+     -17.43
+    ],
+    [
+     7.08,
+     -16.55
+    ],
+    [
+     1.02,
+     -21.9
+    ],
+    [
+     -22.46,
+     4.54
+    ],
+    [
+     -16.41,
+     9.87
+    ],
+    [
+     -17.24,
+     10.81
+    ],
+    [
+     -9.3,
+     17.82
+    ],
+    [
+     -8.42,
+     16.83
+    ],
+    [
+     -1.1,
+     23.29
+    ]
+   ],
+   "min": 0.0,
+   "top": 122.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223937029",
+  "Wikidata Q4808080",
+  "Wikipedia: Aspira (building)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

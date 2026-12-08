@@ -1,0 +1,63 @@
+{
+ "id": "9th_avenue_garage",
+ "building": "b1605",
+ "name": "9th Avenue Garage",
+ "address": "1101 9th Avenue",
+ "replaces": [
+  "b1605"
+ ],
+ "heightM": 10.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "garage",
+  "wall": "#b5b1a7",
+  "glass": "#1f2123",
+  "floorM": 3.2,
+  "bayM": 2.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -32.0,
+     -20.5
+    ],
+    [
+     4.0,
+     37.5
+    ],
+    [
+     14.0,
+     31.5
+    ],
+    [
+     13.0,
+     30.0
+    ],
+    [
+     31.0,
+     20.0
+    ],
+    [
+     -4.0,
+     -37.0
+    ],
+    [
+     -21.0,
+     -25.5
+    ],
+    [
+     -21.5,
+     -27.0
+    ]
+   ],
+   "min": 0,
+   "top": 10.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/140676001"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

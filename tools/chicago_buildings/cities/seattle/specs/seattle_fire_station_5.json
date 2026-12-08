@@ -1,0 +1,64 @@
+{
+ "id": "seattle_fire_station_5",
+ "building": "b1994",
+ "name": "Seattle Fire Station #5",
+ "address": "925 Alaskan Way",
+ "replaces": [
+  "b1994"
+ ],
+ "heightM": 6.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a6850",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.0,
+     -12.0
+    ],
+    [
+     -12.0,
+     -12.0
+    ],
+    [
+     -12.0,
+     12.5
+    ],
+    [
+     12.0,
+     12.0
+    ],
+    [
+     12.0,
+     -1.0
+    ],
+    [
+     7.0,
+     -1.0
+    ],
+    [
+     7.0,
+     -2.0
+    ],
+    [
+     1.0,
+     -1.0
+    ]
+   ],
+   "min": 0,
+   "top": 6.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/232088563"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

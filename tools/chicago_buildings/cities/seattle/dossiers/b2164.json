@@ -1,0 +1,72 @@
+{
+ "building": "b2164",
+ "name": "Shell",
+ "osmRef": "way/231761483",
+ "layout": {
+  "xz": [
+   -208.2,
+   -232.2
+  ],
+  "heightM": 5.0,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    16.0,
+    -16.5
+   ],
+   [
+    -4.5,
+    -17.0
+   ],
+   [
+    -5.0,
+    4.0
+   ],
+   [
+    -16.0,
+    4.0
+   ],
+   [
+    -16.0,
+    16.5
+   ],
+   [
+    8.0,
+    17.0
+   ],
+   [
+    8.0,
+    4.0
+   ],
+   [
+    5.5,
+    4.0
+   ],
+   [
+    5.5,
+    -3.5
+   ],
+   [
+    16.0,
+    -3.0
+   ]
+  ],
+  "areaM2": 660
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Shell",
+  "addr:housenumber": "10",
+  "addr:street": "Denny Way",
+  "building": "roof",
+  "start_date": "1998",
+  "website": "https://find.shell.com/us/fuel/10006298-10-denny-way",
+  "amenity": "fuel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.0
+ }
+}

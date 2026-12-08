@@ -1,0 +1,53 @@
+{
+ "building": "b2018",
+ "name": "Information Distribution Center",
+ "osmRef": "way/226306331",
+ "layout": {
+  "xz": [
+   236.2,
+   421.2
+  ],
+  "heightM": 6.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -12.0,
+    -14.0
+   ],
+   [
+    -12.0,
+    -2.0
+   ],
+   [
+    -14.0,
+    -2.0
+   ],
+   [
+    -12.5,
+    13.5
+   ],
+   [
+    14.0,
+    14.0
+   ],
+   [
+    14.0,
+    -14.0
+   ]
+  ],
+  "areaM2": 741
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Information Distribution Center",
+  "addr:housenumber": "1523",
+  "addr:street": "6th Avenue South",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.5
+ }
+}

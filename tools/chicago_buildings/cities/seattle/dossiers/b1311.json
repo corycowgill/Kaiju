@@ -1,0 +1,45 @@
+{
+ "building": "b1311",
+ "name": "Betty May",
+ "osmRef": "way/231761513",
+ "layout": {
+  "xz": [
+   -269.0,
+   -353.0
+  ],
+  "heightM": 12.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -8.0,
+    -12.5
+   ],
+   [
+    -8.0,
+    12.5
+   ],
+   [
+    8.5,
+    12.5
+   ],
+   [
+    8.5,
+    -12.5
+   ]
+  ],
+  "areaM2": 412
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Betty May",
+  "addr:housenumber": "221",
+  "addr:street": "West Mercer Street",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

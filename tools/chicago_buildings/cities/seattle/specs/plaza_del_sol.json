@@ -1,0 +1,113 @@
+{
+ "id": "plaza_del_sol",
+ "building": "b848",
+ "name": "Plaza del Sol",
+ "address": "",
+ "replaces": [
+  "b848"
+ ],
+ "heightM": 21.6,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.3,
+     13.29
+    ],
+    [
+     2.77,
+     13.36
+    ],
+    [
+     2.76,
+     12.02
+    ],
+    [
+     -4.69,
+     12.08
+    ],
+    [
+     -4.7,
+     10.68
+    ],
+    [
+     -13.95,
+     10.73
+    ],
+    [
+     -14.46,
+     10.74
+    ],
+    [
+     -14.57,
+     -5.21
+    ],
+    [
+     -15.02,
+     -5.21
+    ],
+    [
+     -15.06,
+     -9.91
+    ],
+    [
+     -11.43,
+     -9.94
+    ],
+    [
+     -11.44,
+     -11.22
+    ],
+    [
+     -5.87,
+     -11.26
+    ],
+    [
+     -5.88,
+     -12.47
+    ],
+    [
+     -0.39,
+     -12.5
+    ],
+    [
+     -0.4,
+     -13.67
+    ],
+    [
+     4.61,
+     -13.71
+    ],
+    [
+     4.6,
+     -15.18
+    ],
+    [
+     10.12,
+     -15.23
+    ],
+    [
+     10.13,
+     -14.32
+    ],
+    [
+     13.11,
+     -14.34
+    ]
+   ],
+   "min": 0.0,
+   "top": 21.6
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

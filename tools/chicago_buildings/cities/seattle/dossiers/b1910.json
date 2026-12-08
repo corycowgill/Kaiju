@@ -1,0 +1,70 @@
+{
+ "building": "b1910",
+ "name": "Aids to Navigation Team",
+ "osmRef": "way/226197701",
+ "layout": {
+  "xz": [
+   8.4,
+   430.0
+  ],
+  "heightM": 7.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -24.5,
+    -0.5
+   ],
+   [
+    16.0,
+    17.5
+   ],
+   [
+    17.5,
+    13.0
+   ],
+   [
+    19.0,
+    13.5
+   ],
+   [
+    23.5,
+    0.5
+   ],
+   [
+    15.0,
+    -5.5
+   ],
+   [
+    14.0,
+    -3.5
+   ],
+   [
+    7.0,
+    -8.5
+   ],
+   [
+    6.5,
+    -7.0
+   ],
+   [
+    -17.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 846
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Aids to Navigation Team",
+  "alt_name": "Building 10",
+  "addr:housenumber": "1519",
+  "addr:street": "Alaskan Way South",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.5
+ }
+}

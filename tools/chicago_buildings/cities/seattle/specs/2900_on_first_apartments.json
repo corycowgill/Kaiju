@@ -1,0 +1,150 @@
+{
+ "id": "2900_on_first_apartments",
+ "building": "b697",
+ "name": "2900 on First Apartments",
+ "address": "",
+ "replaces": [
+  "b697"
+ ],
+ "heightM": 20.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     53.5,
+     23.5
+    ],
+    [
+     -31.0,
+     -50.0
+    ],
+    [
+     -53.5,
+     -23.5
+    ],
+    [
+     -39.5,
+     -11.5
+    ],
+    [
+     -33.5,
+     -18.0
+    ],
+    [
+     -32.0,
+     -17.0
+    ],
+    [
+     -28.0,
+     -21.5
+    ],
+    [
+     -26.5,
+     -20.0
+    ],
+    [
+     -22.0,
+     -25.5
+    ],
+    [
+     -20.5,
+     -24.5
+    ],
+    [
+     -15.5,
+     -31.5
+    ],
+    [
+     -14.0,
+     -30.0
+    ],
+    [
+     -11.0,
+     -21.5
+    ],
+    [
+     -14.5,
+     -17.5
+    ],
+    [
+     -1.5,
+     -8.5
+    ],
+    [
+     -3.0,
+     -7.5
+    ],
+    [
+     7.5,
+     1.5
+    ],
+    [
+     8.5,
+     0.0
+    ],
+    [
+     18.5,
+     11.5
+    ],
+    [
+     22.5,
+     7.0
+    ],
+    [
+     27.0,
+     9.0
+    ],
+    [
+     28.5,
+     7.5
+    ],
+    [
+     30.5,
+     9.5
+    ],
+    [
+     31.5,
+     11.0
+    ],
+    [
+     23.5,
+     23.5
+    ],
+    [
+     24.5,
+     25.0
+    ],
+    [
+     21.0,
+     29.0
+    ],
+    [
+     22.5,
+     30.0
+    ],
+    [
+     16.0,
+     37.0
+    ],
+    [
+     30.5,
+     49.5
+    ]
+   ],
+   "min": 0,
+   "top": 20.0
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

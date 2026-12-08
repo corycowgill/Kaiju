@@ -1,0 +1,114 @@
+{
+ "id": "block_b128",
+ "building": "b128",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b128",
+  "b1646",
+  "b1647"
+ ],
+ "heightM": 97.2,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#c8c0b0",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.91,
+     -13.8
+    ],
+    [
+     -3.87,
+     -18.29
+    ],
+    [
+     0.81,
+     -14.11
+    ],
+    [
+     1.6,
+     -14.99
+    ],
+    [
+     13.24,
+     -4.62
+    ],
+    [
+     12.45,
+     -3.74
+    ],
+    [
+     17.07,
+     0.39
+    ],
+    [
+     13.04,
+     4.89
+    ],
+    [
+     13.94,
+     5.69
+    ],
+    [
+     6.63,
+     13.84
+    ],
+    [
+     5.72,
+     13.03
+    ],
+    [
+     1.51,
+     17.72
+    ],
+    [
+     -3.12,
+     13.59
+    ],
+    [
+     -4.0,
+     14.58
+    ],
+    [
+     -15.64,
+     4.2
+    ],
+    [
+     -14.75,
+     3.21
+    ],
+    [
+     -19.43,
+     -0.96
+    ],
+    [
+     -15.22,
+     -5.66
+    ],
+    [
+     -16.14,
+     -6.49
+    ],
+    [
+     -8.83,
+     -14.63
+    ]
+   ],
+   "min": 0.0,
+   "top": 97.2
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

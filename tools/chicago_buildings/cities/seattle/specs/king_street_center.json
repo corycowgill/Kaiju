@@ -1,0 +1,116 @@
+{
+ "id": "king_street_center",
+ "building": "b271",
+ "name": "King Street Center",
+ "address": "",
+ "replaces": [
+  "b271"
+ ],
+ "heightM": 36.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a6850",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -31.0,
+     -38.0
+    ],
+    [
+     -38.5,
+     -30.5
+    ],
+    [
+     -38.5,
+     6.5
+    ],
+    [
+     -36.5,
+     9.0
+    ],
+    [
+     -38.5,
+     9.5
+    ],
+    [
+     -38.5,
+     36.5
+    ],
+    [
+     -37.0,
+     38.5
+    ],
+    [
+     0.0,
+     38.5
+    ],
+    [
+     2.0,
+     36.5
+    ],
+    [
+     2.0,
+     10.0
+    ],
+    [
+     0.5,
+     7.5
+    ],
+    [
+     5.0,
+     6.0
+    ],
+    [
+     7.0,
+     1.0
+    ],
+    [
+     9.0,
+     2.5
+    ],
+    [
+     37.0,
+     2.5
+    ],
+    [
+     38.5,
+     1.0
+    ],
+    [
+     38.5,
+     -36.0
+    ],
+    [
+     37.0,
+     -38.0
+    ],
+    [
+     9.0,
+     -38.0
+    ],
+    [
+     7.0,
+     -36.5
+    ],
+    [
+     6.0,
+     -38.0
+    ]
+   ],
+   "min": 0,
+   "top": 36.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/226324181"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,73 @@
+{
+ "building": "b2123",
+ "name": "Amazon.com Rufus",
+ "osmRef": "way/148412678",
+ "layout": {
+  "xz": [
+   86.3,
+   -335.8
+  ],
+  "heightM": 5.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.0,
+    36.0
+   ],
+   [
+    12.5,
+    36.0
+   ],
+   [
+    17.5,
+    34.0
+   ],
+   [
+    18.0,
+    -29.0
+   ],
+   [
+    9.0,
+    -29.0
+   ],
+   [
+    9.0,
+    -36.0
+   ],
+   [
+    -12.5,
+    -36.0
+   ],
+   [
+    -12.5,
+    -29.5
+   ],
+   [
+    -16.0,
+    -29.5
+   ],
+   [
+    -17.0,
+    -27.0
+   ]
+  ],
+  "areaM2": 2436
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Amazon.com Rufus",
+  "alt_name": "SEA26",
+  "addr:housenumber": "550",
+  "addr:street": "Terry Avenue North",
+  "building": "yes",
+  "building:levels": "5",
+  "start_date": "2011",
+  "building:material": "glass"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.5
+ }
+}

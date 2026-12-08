@@ -1,0 +1,47 @@
+{
+ "id": "block_b168",
+ "building": "b168",
+ "name": "620 Bellevue Avenue East",
+ "address": "620 Bellevue Avenue East",
+ "replaces": [
+  "b168"
+ ],
+ "heightM": 55.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -8.0,
+     -4.0
+    ],
+    [
+     -8.0,
+     4.0
+    ],
+    [
+     8.0,
+     4.0
+    ],
+    [
+     8.0,
+     -4.0
+    ]
+   ],
+   "min": 0,
+   "top": 55.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206081598"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

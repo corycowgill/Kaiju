@@ -1,0 +1,53 @@
+{
+ "building": "b1909",
+ "name": "Envoy",
+ "osmRef": "way/338073576",
+ "layout": {
+  "xz": [
+   234.7,
+   24.0
+  ],
+  "heightM": 7.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -20.5,
+    1.5
+   ],
+   [
+    -13.0,
+    13.5
+   ],
+   [
+    6.5,
+    2.0
+   ],
+   [
+    8.5,
+    5.5
+   ],
+   [
+    20.5,
+    -1.5
+   ],
+   [
+    11.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 581
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Envoy",
+  "addr:housenumber": "821",
+  "addr:street": "9th Avenue",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.5
+ }
+}

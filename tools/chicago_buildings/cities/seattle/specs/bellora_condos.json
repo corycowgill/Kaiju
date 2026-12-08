@@ -1,0 +1,100 @@
+{
+ "id": "bellora_condos",
+ "building": "b2071",
+ "name": "Bellora Condos",
+ "address": "2716 Elliott Avenue",
+ "replaces": [
+  "b2071"
+ ],
+ "heightM": 6.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     11.0
+    ],
+    [
+     -13.0,
+     15.5
+    ],
+    [
+     -11.0,
+     13.5
+    ],
+    [
+     -12.0,
+     16.0
+    ],
+    [
+     -7.0,
+     20.5
+    ],
+    [
+     -5.5,
+     18.5
+    ],
+    [
+     -6.5,
+     21.0
+    ],
+    [
+     -1.5,
+     25.5
+    ],
+    [
+     0.5,
+     23.5
+    ],
+    [
+     2.5,
+     24.5
+    ],
+    [
+     26.0,
+     -2.5
+    ],
+    [
+     -0.5,
+     -26.5
+    ],
+    [
+     -4.0,
+     -23.0
+    ],
+    [
+     -2.5,
+     -21.5
+    ],
+    [
+     -24.5,
+     0.5
+    ],
+    [
+     -17.5,
+     7.0
+    ],
+    [
+     -15.0,
+     6.0
+    ]
+   ],
+   "min": 0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223917715"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

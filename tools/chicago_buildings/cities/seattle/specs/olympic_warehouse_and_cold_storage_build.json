@@ -1,0 +1,50 @@
+{
+ "id": "olympic_warehouse_and_cold_storage_build",
+ "building": "b296",
+ "name": "Olympic Warehouse and Cold Storage Building",
+ "address": "1201 Western Avenue",
+ "replaces": [
+  "b296"
+ ],
+ "heightM": 25.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9c2b0",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -38.0,
+     -21.0
+    ],
+    [
+     2.0,
+     43.5
+    ],
+    [
+     38.5,
+     21.0
+    ],
+    [
+     -1.5,
+     -43.5
+    ]
+   ],
+   "min": 0,
+   "top": 25.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/363197080",
+  "Wikidata Q28035251",
+  "Wikipedia: Agen Warehouse"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

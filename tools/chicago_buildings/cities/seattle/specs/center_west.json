@@ -1,0 +1,74 @@
+{
+ "id": "center_west",
+ "building": "b390",
+ "name": "Center West",
+ "address": "",
+ "replaces": [
+  "b390"
+ ],
+ "heightM": 27.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#9f9c96",
+  "glass": "#3a444c",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.5,
+     -18.5
+    ],
+    [
+     -5.5,
+     -7.0
+    ],
+    [
+     -11.0,
+     -7.0
+    ],
+    [
+     -11.0,
+     -5.0
+    ],
+    [
+     -6.0,
+     -5.0
+    ],
+    [
+     -5.5,
+     18.5
+    ],
+    [
+     -3.5,
+     18.5
+    ],
+    [
+     -3.5,
+     20.5
+    ],
+    [
+     10.5,
+     21.5
+    ],
+    [
+     10.5,
+     -21.0
+    ]
+   ],
+   "min": 0,
+   "top": 27.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231761552"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

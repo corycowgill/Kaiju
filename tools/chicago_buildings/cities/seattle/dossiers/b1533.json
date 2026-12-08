@@ -1,0 +1,63 @@
+{
+ "building": "b1533",
+ "name": "Summit Apartments",
+ "osmRef": "way/206082404",
+ "layout": {
+  "xz": [
+   252.9,
+   -362.2
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.5,
+    -5.5
+   ],
+   [
+    -15.5,
+    6.0
+   ],
+   [
+    15.5,
+    6.0
+   ],
+   [
+    15.5,
+    -5.5
+   ],
+   [
+    2.0,
+    -5.5
+   ],
+   [
+    2.0,
+    -1.5
+   ],
+   [
+    -2.5,
+    -1.5
+   ],
+   [
+    -2.5,
+    -6.0
+   ]
+  ],
+  "areaM2": 342
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Summit Apartments",
+  "addr:housenumber": "615",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments",
+  "building:levels": "2",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

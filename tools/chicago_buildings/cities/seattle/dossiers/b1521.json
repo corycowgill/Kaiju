@@ -1,0 +1,57 @@
+{
+ "building": "b1521",
+ "name": "Corona Apartments",
+ "osmRef": "way/206049444",
+ "layout": {
+  "xz": [
+   272.4,
+   -320.1
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    14.0,
+    15.5
+   ],
+   [
+    13.5,
+    -16.0
+   ],
+   [
+    -14.0,
+    -15.5
+   ],
+   [
+    -14.0,
+    -1.0
+   ],
+   [
+    -0.5,
+    -1.5
+   ],
+   [
+    -2.0,
+    0.0
+   ],
+   [
+    -0.5,
+    16.0
+   ]
+  ],
+  "areaM2": 658
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Corona Apartments",
+  "addr:housenumber": "433",
+  "addr:street": "Belmont Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

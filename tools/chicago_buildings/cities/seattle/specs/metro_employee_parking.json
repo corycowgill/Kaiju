@@ -1,0 +1,67 @@
+{
+ "id": "metro_employee_parking",
+ "building": "b2073",
+ "name": "Metro Employee Parking",
+ "address": "1233 6th Avenue South",
+ "replaces": [
+  "b2073"
+ ],
+ "heightM": 6.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "garage",
+  "wall": "#b5b1a7",
+  "glass": "#1f2123",
+  "floorM": 3.2,
+  "bayM": 2.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.5,
+     -52.5
+    ],
+    [
+     -29.0,
+     53.0
+    ],
+    [
+     25.0,
+     53.5
+    ],
+    [
+     25.0,
+     50.0
+    ],
+    [
+     28.5,
+     50.0
+    ],
+    [
+     28.0,
+     -48.5
+    ],
+    [
+     26.5,
+     -48.5
+    ],
+    [
+     26.5,
+     -52.0
+    ],
+    [
+     20.0,
+     -53.0
+    ]
+   ],
+   "min": 0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/23780967"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,51 @@
+{
+ "building": "b1755",
+ "name": "Viewmont",
+ "osmRef": "way/206048435",
+ "layout": {
+  "xz": [
+   233.0,
+   -257.4
+  ],
+  "heightM": 9.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -24.0,
+    -17.0
+   ],
+   [
+    -24.0,
+    -5.5
+   ],
+   [
+    12.0,
+    -5.5
+   ],
+   [
+    12.0,
+    16.5
+   ],
+   [
+    23.5,
+    16.5
+   ],
+   [
+    23.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 799
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Viewmont",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.0
+ }
+}

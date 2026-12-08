@@ -1,0 +1,61 @@
+{
+ "building": "b1396",
+ "name": "Taylor Avenue Apartments",
+ "osmRef": "way/226128969",
+ "layout": {
+  "xz": [
+   -60.7,
+   -439.5
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -11.0,
+    -13.5
+   ],
+   [
+    -11.0,
+    -3.0
+   ],
+   [
+    -6.5,
+    -3.0
+   ],
+   [
+    -7.5,
+    13.5
+   ],
+   [
+    10.5,
+    13.5
+   ],
+   [
+    11.0,
+    3.5
+   ],
+   [
+    9.5,
+    3.5
+   ],
+   [
+    11.0,
+    -13.5
+   ]
+  ],
+  "areaM2": 513
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Taylor Avenue Apartments",
+  "addr:housenumber": "1001",
+  "addr:street": "Taylor Avenue North",
+  "building": "residential"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5
+ }
+}

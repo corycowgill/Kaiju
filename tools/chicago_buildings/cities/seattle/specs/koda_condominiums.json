@@ -1,0 +1,48 @@
+{
+ "id": "koda_condominiums",
+ "building": "b152",
+ "name": "KODA Condominiums",
+ "address": "450 South Main Street",
+ "replaces": [
+  "b152"
+ ],
+ "heightM": 63.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     -20.0
+    ],
+    [
+     -18.5,
+     19.0
+    ],
+    [
+     18.5,
+     20.0
+    ],
+    [
+     17.0,
+     -20.0
+    ]
+   ],
+   "min": 0,
+   "top": 63.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/27183159"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

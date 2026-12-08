@@ -1,0 +1,46 @@
+{
+ "building": "b1915",
+ "name": "Jet on Boylston",
+ "osmRef": "way/825971703",
+ "layout": {
+  "xz": [
+   290.7,
+   -216.5
+  ],
+  "heightM": 7.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -12.5,
+    -7.0
+   ],
+   [
+    -12.5,
+    8.0
+   ],
+   [
+    12.5,
+    6.5
+   ],
+   [
+    12.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 369
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Jet on Boylston",
+  "addr:housenumber": "1820",
+  "addr:street": "Boylston Avenue",
+  "building": "apartments",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.5
+ }
+}

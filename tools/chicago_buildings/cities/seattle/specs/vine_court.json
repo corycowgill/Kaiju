@@ -1,0 +1,76 @@
+{
+ "id": "vine_court",
+ "building": "b1495",
+ "name": "Vine Court",
+ "address": "103 Vine Street",
+ "replaces": [
+  "b1495"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.5,
+     -1.5
+    ],
+    [
+     5.0,
+     27.0
+    ],
+    [
+     26.5,
+     3.0
+    ],
+    [
+     19.0,
+     -3.0
+    ],
+    [
+     6.0,
+     12.0
+    ],
+    [
+     -0.5,
+     7.5
+    ],
+    [
+     -2.5,
+     2.0
+    ],
+    [
+     6.5,
+     -8.0
+    ],
+    [
+     10.0,
+     -7.0
+    ],
+    [
+     13.5,
+     -10.5
+    ],
+    [
+     -5.0,
+     -27.0
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223918394"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,68 @@
+{
+ "building": "b1698",
+ "name": "Citizen Cafe",
+ "osmRef": "way/331767017",
+ "layout": {
+  "xz": [
+   -52.0,
+   -382.8
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "heuristic:neighbour-median+osm:height merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -12.0,
+    -16.0
+   ],
+   [
+    -12.0,
+    13.5
+   ],
+   [
+    -7.0,
+    13.5
+   ],
+   [
+    -6.0,
+    16.0
+   ],
+   [
+    6.0,
+    15.5
+   ],
+   [
+    8.5,
+    13.0
+   ],
+   [
+    9.0,
+    8.5
+   ],
+   [
+    12.0,
+    8.0
+   ],
+   [
+    12.0,
+    -16.0
+   ]
+  ],
+  "areaM2": 721
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Citizen Cafe",
+  "addr:housenumber": "706",
+  "addr:street": "Taylor Avenue North",
+  "building": "yes",
+  "building:levels": "2",
+  "website": "https://www.citizencoffee.com/",
+  "amenity": "cafe"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.5
+ }
+}

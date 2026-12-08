@@ -1,0 +1,77 @@
+{
+ "id": "st_paul_apartments",
+ "building": "b1419",
+ "name": "St. Paul Apartments",
+ "address": "",
+ "replaces": [
+  "b1419"
+ ],
+ "heightM": 11.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     24.5,
+     5.5
+    ],
+    [
+     15.5,
+     -9.5
+    ],
+    [
+     6.5,
+     -4.0
+    ],
+    [
+     8.0,
+     -1.5
+    ],
+    [
+     -5.0,
+     6.5
+    ],
+    [
+     -7.0,
+     3.5
+    ],
+    [
+     -3.0,
+     1.0
+    ],
+    [
+     -6.5,
+     -5.0
+    ],
+    [
+     -4.5,
+     -6.0
+    ],
+    [
+     -10.0,
+     -15.0
+    ],
+    [
+     -25.0,
+     -5.5
+    ],
+    [
+     -6.5,
+     25.0
+    ]
+   ],
+   "min": 0,
+   "top": 11.5
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

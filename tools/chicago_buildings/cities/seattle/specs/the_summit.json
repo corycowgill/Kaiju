@@ -1,0 +1,80 @@
+{
+ "id": "the_summit",
+ "building": "b1653",
+ "name": "The Summit",
+ "address": "733 Summit Avenue East",
+ "replaces": [
+  "b1653"
+ ],
+ "heightM": 9.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     15.0,
+     -25.0
+    ],
+    [
+     -10.5,
+     -25.0
+    ],
+    [
+     -11.0,
+     -7.5
+    ],
+    [
+     -15.0,
+     -7.5
+    ],
+    [
+     -15.0,
+     8.0
+    ],
+    [
+     -11.0,
+     8.0
+    ],
+    [
+     -11.0,
+     25.0
+    ],
+    [
+     15.0,
+     25.5
+    ],
+    [
+     15.0,
+     11.0
+    ],
+    [
+     3.5,
+     11.0
+    ],
+    [
+     3.5,
+     -11.0
+    ],
+    [
+     15.0,
+     -11.0
+    ]
+   ],
+   "min": 0,
+   "top": 9.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206081611"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

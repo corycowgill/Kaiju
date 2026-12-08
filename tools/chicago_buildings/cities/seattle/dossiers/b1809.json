@@ -1,0 +1,69 @@
+{
+ "building": "b1809",
+ "name": "Boylston Manor",
+ "osmRef": "way/206082358",
+ "layout": {
+  "xz": [
+   288.4,
+   -403.4
+  ],
+  "heightM": 8.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -5.0,
+    -13.0
+   ],
+   [
+    -5.0,
+    -2.5
+   ],
+   [
+    -7.0,
+    -2.5
+   ],
+   [
+    -7.0,
+    0.0
+   ],
+   [
+    -5.0,
+    0.0
+   ],
+   [
+    -5.5,
+    12.5
+   ],
+   [
+    2.5,
+    12.5
+   ],
+   [
+    2.5,
+    10.0
+   ],
+   [
+    7.0,
+    10.0
+   ],
+   [
+    7.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 309
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Boylston Manor",
+  "addr:housenumber": "752",
+  "addr:street": "Boylston Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.5
+ }
+}

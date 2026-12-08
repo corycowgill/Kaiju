@@ -1,0 +1,45 @@
+{
+ "building": "b1869",
+ "name": "Malabar",
+ "osmRef": "relation/2768199",
+ "layout": {
+  "xz": [
+   225.0,
+   -265.5
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -14.5,
+    -16.0
+   ],
+   [
+    -14.5,
+    15.0
+   ],
+   [
+    14.5,
+    16.0
+   ],
+   [
+    15.0,
+    -16.0
+   ]
+  ],
+  "areaM2": 922
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Malabar",
+  "building": "apartments",
+  "building:levels": "5",
+  "start_date": "1961"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0
+ }
+}

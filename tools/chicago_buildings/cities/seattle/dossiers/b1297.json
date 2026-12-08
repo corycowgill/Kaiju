@@ -1,0 +1,74 @@
+{
+ "building": "b1297",
+ "name": "1404 Boylston",
+ "osmRef": "way/236754225",
+ "layout": {
+  "xz": [
+   291.3,
+   -105.2
+  ],
+  "heightM": 12.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -9.5,
+    -16.5
+   ],
+   [
+    -10.0,
+    -5.0
+   ],
+   [
+    -7.5,
+    -5.0
+   ],
+   [
+    -7.5,
+    -2.5
+   ],
+   [
+    -9.5,
+    -2.5
+   ],
+   [
+    -9.5,
+    0.5
+   ],
+   [
+    -9.5,
+    16.5
+   ],
+   [
+    1.5,
+    16.5
+   ],
+   [
+    0.5,
+    -5.5
+   ],
+   [
+    9.5,
+    -5.5
+   ],
+   [
+    9.5,
+    -16.5
+   ]
+  ],
+  "areaM2": 438
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "1404 Boylston",
+  "addr:housenumber": "1404",
+  "addr:street": "Boylston Avenue",
+  "building": "apartments",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.5
+ }
+}

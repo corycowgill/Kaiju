@@ -1,0 +1,119 @@
+{
+ "id": "amazon_com_arizona",
+ "building": "b199",
+ "name": "Amazon.com Arizona",
+ "address": "207 Boren Avenue North",
+ "replaces": [
+  "b199"
+ ],
+ "heightM": 43.2,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.39,
+     -11.55
+    ],
+    [
+     -13.64,
+     39.4
+    ],
+    [
+     10.06,
+     39.52
+    ],
+    [
+     10.31,
+     -11.43
+    ]
+   ],
+   "min": 0.0,
+   "top": 43.2
+  },
+  {
+   "poly": [
+    [
+     16.34,
+     -19.95
+    ],
+    [
+     16.16,
+     15.86
+    ],
+    [
+     17.17,
+     45.85
+    ],
+    [
+     2.81,
+     45.75
+    ],
+    [
+     -19.67,
+     45.59
+    ],
+    [
+     -20.36,
+     45.55
+    ],
+    [
+     -20.03,
+     -20.13
+    ],
+    [
+     -19.38,
+     -20.13
+    ],
+    [
+     12.58,
+     -19.97
+    ]
+   ],
+   "min": 0.0,
+   "top": 39.6
+  },
+  {
+   "poly": [
+    [
+     12.58,
+     -19.97
+    ],
+    [
+     12.7,
+     -45.8
+    ],
+    [
+     -15.12,
+     -45.93
+    ],
+    [
+     -15.13,
+     -43.95
+    ],
+    [
+     -19.27,
+     -43.96
+    ],
+    [
+     -19.38,
+     -20.13
+    ]
+   ],
+   "min": 0.0,
+   "top": 32.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/200695156"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

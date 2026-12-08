@@ -1,0 +1,71 @@
+{
+ "id": "sorreano_parking_garage",
+ "building": "b84",
+ "name": "Sorreano Parking Garage",
+ "address": "",
+ "replaces": [
+  "b84"
+ ],
+ "heightM": 134.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "garage",
+  "wall": "#b5b1a7",
+  "glass": "#1f2123",
+  "floorM": 3.2,
+  "bayM": 2.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.5,
+     -58.5
+    ],
+    [
+     -44.5,
+     -40.0
+    ],
+    [
+     -44.5,
+     -37.5
+    ],
+    [
+     -15.5,
+     10.0
+    ],
+    [
+     -13.0,
+     8.5
+    ],
+    [
+     15.0,
+     55.0
+    ],
+    [
+     28.5,
+     47.0
+    ],
+    [
+     29.5,
+     49.0
+    ],
+    [
+     31.0,
+     45.5
+    ],
+    [
+     43.5,
+     37.5
+    ]
+   ],
+   "min": 0,
+   "top": 134.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/173341060"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

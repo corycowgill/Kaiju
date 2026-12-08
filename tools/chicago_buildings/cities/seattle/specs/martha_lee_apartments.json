@@ -1,0 +1,63 @@
+{
+ "id": "martha_lee_apartments",
+ "building": "b722",
+ "name": "Martha Lee Apartments",
+ "address": "427 Bellevue Avenue East",
+ "replaces": [
+  "b722"
+ ],
+ "heightM": 19.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.5,
+     -14.0
+    ],
+    [
+     -13.5,
+     14.5
+    ],
+    [
+     8.0,
+     14.5
+    ],
+    [
+     8.0,
+     8.0
+    ],
+    [
+     13.5,
+     8.0
+    ],
+    [
+     13.0,
+     -8.0
+    ],
+    [
+     8.0,
+     -8.0
+    ],
+    [
+     7.5,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 19.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/174864403"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

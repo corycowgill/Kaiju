@@ -1,0 +1,76 @@
+{
+ "id": "nikkei_manor",
+ "building": "b1038",
+ "name": "Nikkei Manor",
+ "address": "",
+ "replaces": [
+  "b1038"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.0,
+     -28.5
+    ],
+    [
+     -23.5,
+     21.0
+    ],
+    [
+     -15.5,
+     21.0
+    ],
+    [
+     -15.5,
+     28.5
+    ],
+    [
+     22.5,
+     29.0
+    ],
+    [
+     23.5,
+     17.0
+    ],
+    [
+     23.0,
+     15.5
+    ],
+    [
+     16.5,
+     15.5
+    ],
+    [
+     16.5,
+     8.0
+    ],
+    [
+     -2.5,
+     7.5
+    ],
+    [
+     -2.0,
+     -28.5
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/235386601"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

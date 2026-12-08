@@ -1,0 +1,72 @@
+{
+ "id": "arbor_place_tower",
+ "building": "b132",
+ "name": "Arbor Place Tower",
+ "address": "121 Vine Street",
+ "replaces": [
+  "b132",
+  "b332",
+  "b333"
+ ],
+ "heightM": 75.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c8c0b0",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.0,
+     22.5
+    ],
+    [
+     15.5,
+     5.5
+    ],
+    [
+     8.5,
+     -1.0
+    ],
+    [
+     13.5,
+     -7.0
+    ],
+    [
+     7.5,
+     -12.0
+    ],
+    [
+     7.0,
+     -16.0
+    ],
+    [
+     -0.5,
+     -22.5
+    ],
+    [
+     -21.5,
+     1.0
+    ],
+    [
+     -20.5,
+     4.0
+    ]
+   ],
+   "min": 0,
+   "top": 75.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223918390"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

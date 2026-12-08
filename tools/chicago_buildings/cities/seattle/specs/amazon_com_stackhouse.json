@@ -1,0 +1,68 @@
+{
+ "id": "amazon_com_stackhouse",
+ "building": "b1304",
+ "name": "Amazon.com Stackhouse",
+ "address": "447 Yale Avenue North",
+ "replaces": [
+  "b1304"
+ ],
+ "heightM": 12.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c8c0b0",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.0,
+     -24.5
+    ],
+    [
+     -18.5,
+     -12.0
+    ],
+    [
+     -6.5,
+     -12.0
+    ],
+    [
+     -6.5,
+     11.0
+    ],
+    [
+     -4.0,
+     11.0
+    ],
+    [
+     -4.0,
+     24.5
+    ],
+    [
+     18.0,
+     25.0
+    ],
+    [
+     17.5,
+     -24.5
+    ]
+   ],
+   "min": 0,
+   "top": 12.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/332219434",
+  "Wikidata Q26708573",
+  "Wikipedia: Supply Laundry Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

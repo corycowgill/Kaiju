@@ -1,0 +1,62 @@
+{
+ "building": "b1477",
+ "name": "Connolly House",
+ "osmRef": "way/365611008",
+ "layout": {
+  "xz": [
+   252.7,
+   -41.9
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    5.0,
+    -10.5
+   ],
+   [
+    -1.5,
+    -7.0
+   ],
+   [
+    -3.5,
+    -10.5
+   ],
+   [
+    -14.0,
+    -4.0
+   ],
+   [
+    -2.5,
+    12.0
+   ],
+   [
+    9.0,
+    7.0
+   ],
+   [
+    8.0,
+    5.5
+   ],
+   [
+    13.0,
+    2.5
+   ]
+  ],
+  "areaM2": 352
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Connolly House",
+  "addr:housenumber": "1104",
+  "addr:street": "Spring Street",
+  "building": "yes",
+  "start_date": "1902"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

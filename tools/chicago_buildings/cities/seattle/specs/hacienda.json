@@ -1,0 +1,75 @@
+{
+ "id": "hacienda",
+ "building": "b870",
+ "name": "Hacienda",
+ "address": "1029 Summit Avenue East",
+ "replaces": [
+  "b870"
+ ],
+ "heightM": 17.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     2.0,
+     -14.0
+    ],
+    [
+     0.5,
+     -15.0
+    ],
+    [
+     -15.5,
+     9.0
+    ],
+    [
+     -4.0,
+     19.0
+    ],
+    [
+     5.5,
+     6.0
+    ],
+    [
+     1.0,
+     3.0
+    ],
+    [
+     3.0,
+     0.0
+    ],
+    [
+     7.5,
+     3.5
+    ],
+    [
+     16.5,
+     -8.5
+    ],
+    [
+     6.5,
+     -16.0
+    ],
+    [
+     3.5,
+     -16.0
+    ]
+   ],
+   "min": 0,
+   "top": 17.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/238141818"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

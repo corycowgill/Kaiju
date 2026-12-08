@@ -1,0 +1,71 @@
+{
+ "id": "minor",
+ "building": "b2163",
+ "name": "Minor",
+ "address": "820 Minor Avenue North",
+ "replaces": [
+  "b2163"
+ ],
+ "heightM": 5.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#557a70",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     -18.5
+    ],
+    [
+     -18.5,
+     18.5
+    ],
+    [
+     8.5,
+     18.0
+    ],
+    [
+     9.0,
+     12.0
+    ],
+    [
+     11.5,
+     11.0
+    ],
+    [
+     13.5,
+     19.0
+    ],
+    [
+     18.5,
+     19.0
+    ],
+    [
+     18.0,
+     -5.5
+    ],
+    [
+     9.0,
+     -4.5
+    ],
+    [
+     8.5,
+     -18.5
+    ]
+   ],
+   "min": 0,
+   "top": 5.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262234583"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

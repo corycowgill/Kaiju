@@ -1,0 +1,79 @@
+{
+ "building": "b1963",
+ "name": "Seattle Parks and Recreation Central Office",
+ "osmRef": "way/231664564",
+ "layout": {
+  "xz": [
+   8.6,
+   -236.4
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -12.5,
+    -17.0
+   ],
+   [
+    -13.0,
+    -7.5
+   ],
+   [
+    -5.5,
+    -7.5
+   ],
+   [
+    -6.0,
+    -1.0
+   ],
+   [
+    -4.0,
+    -1.0
+   ],
+   [
+    -4.0,
+    17.0
+   ],
+   [
+    -0.5,
+    17.0
+   ],
+   [
+    -1.0,
+    22.0
+   ],
+   [
+    13.0,
+    22.0
+   ],
+   [
+    13.0,
+    -22.0
+   ],
+   [
+    -2.5,
+    -22.0
+   ],
+   [
+    -2.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 819
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seattle Parks and Recreation Central Office",
+  "addr:housenumber": "100",
+  "addr:street": "Dexter Avenue North",
+  "building": "yes",
+  "start_date": "1948",
+  "website": "http://www.seattle.gov/parks/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.0
+ }
+}

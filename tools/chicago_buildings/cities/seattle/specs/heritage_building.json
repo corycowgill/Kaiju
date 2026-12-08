@@ -1,0 +1,48 @@
+{
+ "id": "heritage_building",
+ "building": "b617",
+ "name": "Heritage Building",
+ "address": "",
+ "replaces": [
+  "b617"
+ ],
+ "heightM": 21.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.5,
+     -18.5
+    ],
+    [
+     -17.0,
+     18.5
+    ],
+    [
+     17.5,
+     18.5
+    ],
+    [
+     17.5,
+     -19.0
+    ]
+   ],
+   "min": 0,
+   "top": 21.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/226324185"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

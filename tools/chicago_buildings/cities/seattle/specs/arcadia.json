@@ -1,0 +1,78 @@
+{
+ "id": "arcadia",
+ "building": "b1176",
+ "name": "Arcadia",
+ "address": "",
+ "replaces": [
+  "b1176"
+ ],
+ "heightM": 13.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4bba8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     25.5,
+     5.5
+    ],
+    [
+     6.5,
+     -25.0
+    ],
+    [
+     -25.0,
+     -5.5
+    ],
+    [
+     -17.5,
+     6.5
+    ],
+    [
+     -3.5,
+     -1.5
+    ],
+    [
+     -5.0,
+     -3.0
+    ],
+    [
+     -0.5,
+     -5.5
+    ],
+    [
+     4.0,
+     -4.0
+    ],
+    [
+     1.5,
+     -2.5
+    ],
+    [
+     5.0,
+     3.0
+    ],
+    [
+     -13.5,
+     13.0
+    ],
+    [
+     -6.0,
+     25.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.5
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

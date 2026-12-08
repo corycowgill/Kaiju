@@ -1,0 +1,47 @@
+{
+ "id": "west_harrison_north_tower",
+ "building": "b554",
+ "name": "West Harrison North Tower",
+ "address": "100 West Harrison Street",
+ "replaces": [
+  "b554"
+ ],
+ "heightM": 22.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     18.0,
+     18.0
+    ],
+    [
+     18.5,
+     -17.5
+    ],
+    [
+     -18.0,
+     -18.5
+    ],
+    [
+     -18.5,
+     18.0
+    ]
+   ],
+   "min": 0,
+   "top": 22.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231761597"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

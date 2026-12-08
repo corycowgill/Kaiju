@@ -1,0 +1,114 @@
+{
+ "id": "hotel_sorrento",
+ "building": "b317",
+ "name": "Hotel Sorrento",
+ "address": "900 Madison Street",
+ "replaces": [
+  "b317"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.0,
+     19.5
+    ],
+    [
+     4.5,
+     16.5
+    ],
+    [
+     7.5,
+     14.5
+    ],
+    [
+     5.0,
+     10.5
+    ],
+    [
+     3.5,
+     11.5
+    ],
+    [
+     -1.0,
+     1.0
+    ],
+    [
+     -3.5,
+     2.0
+    ],
+    [
+     -2.5,
+     -4.0
+    ],
+    [
+     0.0,
+     -2.0
+    ],
+    [
+     8.5,
+     -9.5
+    ],
+    [
+     9.0,
+     -8.0
+    ],
+    [
+     13.5,
+     -10.5
+    ],
+    [
+     12.0,
+     -13.0
+    ],
+    [
+     14.0,
+     -14.0
+    ],
+    [
+     7.5,
+     -25.0
+    ],
+    [
+     -14.0,
+     -11.5
+    ],
+    [
+     -17.0,
+     -12.5
+    ],
+    [
+     -23.0,
+     -9.0
+    ],
+    [
+     -24.5,
+     -3.5
+    ],
+    [
+     -6.5,
+     26.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/165086034",
+  "Wikidata Q7563684",
+  "Wikipedia: Sorrento Hotel"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

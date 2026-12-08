@@ -1,0 +1,42 @@
+{
+ "building": "b309",
+ "name": "",
+ "osmRef": "way/231753798",
+ "layout": {
+  "xz": [
+   -122.4,
+   -423.5
+  ],
+  "heightM": 30.5,
+  "levels": 9,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    3.0,
+    -2.5
+   ],
+   [
+    -3.0,
+    -3.0
+   ],
+   [
+    -3.0,
+    2.5
+   ],
+   [
+    2.5,
+    2.5
+   ]
+  ],
+  "areaM2": 30
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

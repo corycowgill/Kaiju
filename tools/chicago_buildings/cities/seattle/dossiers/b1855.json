@@ -1,0 +1,58 @@
+{
+ "building": "b1855",
+ "name": "Graybar Building",
+ "osmRef": "way/226324183",
+ "layout": {
+  "xz": [
+   150.6,
+   221.2
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    17.0,
+    -16.5
+   ],
+   [
+    -16.5,
+    -16.5
+   ],
+   [
+    -17.0,
+    16.5
+   ],
+   [
+    17.0,
+    16.5
+   ]
+  ],
+  "areaM2": 1114
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Graybar Building",
+  "building": "yes",
+  "building:levels": "2",
+  "start_date": "1930",
+  "building:architecture": "art_deco",
+  "wikidata": "Q136433785"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q136433785",
+  "label": "Graybar Building",
+  "description": "building in Seattle, Washington",
+  "architect": [
+   "Harold Ginnold"
+  ],
+  "images": [
+   "Graybar Building.jpg"
+  ]
+ },
+ "heights": {
+  "layout": 8.0
+ }
+}

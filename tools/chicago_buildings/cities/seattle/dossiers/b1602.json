@@ -1,0 +1,62 @@
+{
+ "building": "b1602",
+ "name": "Catalina Apartments",
+ "osmRef": "way/206049343",
+ "layout": {
+  "xz": [
+   234.1,
+   -332.7
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.0,
+    -7.5
+   ],
+   [
+    -17.0,
+    7.0
+   ],
+   [
+    6.5,
+    6.5
+   ],
+   [
+    11.0,
+    7.0
+   ],
+   [
+    11.0,
+    9.5
+   ],
+   [
+    16.0,
+    9.0
+   ],
+   [
+    16.0,
+    -9.5
+   ],
+   [
+    6.5,
+    -7.5
+   ]
+  ],
+  "areaM2": 492
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Catalina Apartments",
+  "addr:housenumber": "509",
+  "addr:street": "Bellevue Avenue East",
+  "building": "apartments",
+  "architect": "William Whiteley"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

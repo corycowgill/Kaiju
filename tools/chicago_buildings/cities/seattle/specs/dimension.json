@@ -1,0 +1,57 @@
+{
+ "id": "dimension",
+ "building": "b114",
+ "name": "Dimension",
+ "address": "225 Cedar Street",
+ "replaces": [
+  "b114",
+  "b1695",
+  "b1696"
+ ],
+ "heightM": 84.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -2.5,
+     20.0
+    ],
+    [
+     0.5,
+     17.5
+    ],
+    [
+     5.0,
+     21.5
+    ],
+    [
+     24.0,
+     -1.5
+    ],
+    [
+     -4.0,
+     -23.5
+    ],
+    [
+     -24.5,
+     0.0
+    ]
+   ],
+   "min": 0,
+   "top": 84.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/326292530"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

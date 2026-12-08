@@ -1,0 +1,101 @@
+{
+ "id": "fourth_and_blanchard_building",
+ "building": "b95",
+ "name": "Fourth and Blanchard Building",
+ "address": "2121 4th Avenue",
+ "replaces": [
+  "b95"
+ ],
+ "heightM": 105.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#557a70",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -42.53,
+     -14.94
+    ],
+    [
+     -7.35,
+     -27.97
+    ],
+    [
+     9.5,
+     -13.31
+    ],
+    [
+     4.39,
+     -7.48
+    ],
+    [
+     -12.2,
+     11.46
+    ]
+   ],
+   "min": 0.0,
+   "top": 105.0
+  },
+  {
+   "poly": [
+    [
+     -9.23,
+     14.04
+    ],
+    [
+     17.74,
+     4.13
+    ],
+    [
+     21.98,
+     2.57
+    ],
+    [
+     38.55,
+     17.11
+    ],
+    [
+     7.77,
+     28.83
+    ]
+   ],
+   "min": 0.0,
+   "top": 72.0
+  },
+  {
+   "poly": [
+    [
+     -9.23,
+     14.04
+    ],
+    [
+     17.74,
+     4.13
+    ],
+    [
+     4.39,
+     -7.48
+    ],
+    [
+     -12.2,
+     11.46
+    ]
+   ],
+   "min": 0.0,
+   "top": 68.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223927905",
+  "Wikidata Q5476220",
+  "Wikipedia: Fourth and Blanchard Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

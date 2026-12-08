@@ -1,0 +1,136 @@
+{
+ "id": "ben_lomond_apartments",
+ "building": "b637",
+ "name": "Ben Lomond Apartments",
+ "address": "1027 Bellevue Court East",
+ "replaces": [
+  "b637"
+ ],
+ "heightM": 21.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e2d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     11.5,
+     -23.0
+    ],
+    [
+     4.5,
+     -25.0
+    ],
+    [
+     -3.0,
+     -23.0
+    ],
+    [
+     -5.0,
+     -15.5
+    ],
+    [
+     -0.5,
+     -13.0
+    ],
+    [
+     -1.5,
+     -10.0
+    ],
+    [
+     -8.0,
+     -11.5
+    ],
+    [
+     -9.5,
+     -10.0
+    ],
+    [
+     -12.5,
+     1.0
+    ],
+    [
+     -12.0,
+     3.0
+    ],
+    [
+     -6.5,
+     4.5
+    ],
+    [
+     -7.0,
+     7.0
+    ],
+    [
+     -12.5,
+     5.5
+    ],
+    [
+     -14.5,
+     7.0
+    ],
+    [
+     -17.5,
+     18.5
+    ],
+    [
+     -15.0,
+     22.5
+    ],
+    [
+     2.5,
+     25.5
+    ],
+    [
+     4.0,
+     20.0
+    ],
+    [
+     5.5,
+     20.0
+    ],
+    [
+     7.5,
+     7.0
+    ],
+    [
+     9.0,
+     7.5
+    ],
+    [
+     10.5,
+     -4.5
+    ],
+    [
+     13.0,
+     -3.5
+    ],
+    [
+     14.5,
+     -8.5
+    ],
+    [
+     16.0,
+     -18.0
+    ],
+    [
+     11.0,
+     -20.5
+    ]
+   ],
+   "min": 0,
+   "top": 21.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/238141817"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

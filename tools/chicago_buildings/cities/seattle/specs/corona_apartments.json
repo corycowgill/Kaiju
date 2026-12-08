@@ -1,0 +1,60 @@
+{
+ "id": "corona_apartments",
+ "building": "b1521",
+ "name": "Corona Apartments",
+ "address": "433 Belmont Avenue East",
+ "replaces": [
+  "b1521"
+ ],
+ "heightM": 10.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     14.0,
+     15.5
+    ],
+    [
+     13.5,
+     -16.0
+    ],
+    [
+     -14.0,
+     -15.5
+    ],
+    [
+     -14.0,
+     -1.0
+    ],
+    [
+     -0.5,
+     -1.5
+    ],
+    [
+     -2.0,
+     0.0
+    ],
+    [
+     -0.5,
+     16.0
+    ]
+   ],
+   "min": 0,
+   "top": 10.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206049444"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

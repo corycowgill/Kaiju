@@ -1,0 +1,48 @@
+{
+ "id": "strathmore_cooperative",
+ "building": "b1303",
+ "name": "Strathmore Cooperative",
+ "address": "7 Harrison Street",
+ "replaces": [
+  "b1303"
+ ],
+ "heightM": 12.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b08c",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     8.5
+    ],
+    [
+     18.5,
+     8.0
+    ],
+    [
+     18.0,
+     -8.5
+    ],
+    [
+     -19.0,
+     -8.0
+    ]
+   ],
+   "min": 0,
+   "top": 12.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/514008279"
+ ],
+ "review": "OSM colour tan, material brick."
+}

@@ -1,0 +1,53 @@
+{
+ "building": "b1333",
+ "name": "Saxonia",
+ "osmRef": "way/231753258",
+ "layout": {
+  "xz": [
+   -278.6,
+   -400.8
+  ],
+  "heightM": 12.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    6.0,
+    -13.0
+   ],
+   [
+    -7.0,
+    -13.0
+   ],
+   [
+    -7.0,
+    11.0
+   ],
+   [
+    -3.0,
+    11.0
+   ],
+   [
+    -3.0,
+    13.0
+   ],
+   [
+    6.5,
+    11.0
+   ]
+  ],
+  "areaM2": 328
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Saxonia",
+  "addr:housenumber": "307",
+  "addr:street": "West Olympic Place",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

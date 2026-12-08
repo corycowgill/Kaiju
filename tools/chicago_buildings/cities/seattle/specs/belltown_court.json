@@ -1,0 +1,144 @@
+{
+ "id": "belltown_court",
+ "building": "b448",
+ "name": "Belltown Court",
+ "address": "",
+ "replaces": [
+  "b448"
+ ],
+ "heightM": 25.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.5,
+     -37.5
+    ],
+    [
+     -27.5,
+     -23.0
+    ],
+    [
+     -29.5,
+     -23.5
+    ],
+    [
+     -37.0,
+     -15.5
+    ],
+    [
+     -39.0,
+     -11.5
+    ],
+    [
+     12.5,
+     34.5
+    ],
+    [
+     18.5,
+     36.5
+    ],
+    [
+     40.0,
+     12.0
+    ],
+    [
+     23.5,
+     -2.5
+    ],
+    [
+     18.0,
+     2.0
+    ],
+    [
+     20.0,
+     3.5
+    ],
+    [
+     18.5,
+     7.0
+    ],
+    [
+     14.0,
+     10.5
+    ],
+    [
+     13.5,
+     13.0
+    ],
+    [
+     8.0,
+     8.0
+    ],
+    [
+     11.5,
+     4.0
+    ],
+    [
+     10.0,
+     0.5
+    ],
+    [
+     0.5,
+     -7.0
+    ],
+    [
+     0.0,
+     -6.0
+    ],
+    [
+     -2.5,
+     -8.0
+    ],
+    [
+     -4.5,
+     -7.0
+    ],
+    [
+     -7.0,
+     -9.0
+    ],
+    [
+     -9.0,
+     -7.0
+    ],
+    [
+     -12.5,
+     -9.5
+    ],
+    [
+     -12.5,
+     -12.0
+    ],
+    [
+     -6.5,
+     -19.0
+    ],
+    [
+     -4.5,
+     -17.5
+    ],
+    [
+     0.5,
+     -23.0
+    ]
+   ],
+   "min": 0,
+   "top": 25.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223920817"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

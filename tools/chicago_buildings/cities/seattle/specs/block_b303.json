@@ -1,0 +1,95 @@
+{
+ "id": "block_b303",
+ "building": "b303",
+ "name": "1805 Bellevue Avenue",
+ "address": "1805 Bellevue Avenue",
+ "replaces": [
+  "b303"
+ ],
+ "heightM": 31.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     10.5,
+     -12.5
+    ],
+    [
+     -1.0,
+     -12.5
+    ],
+    [
+     -1.0,
+     -10.0
+    ],
+    [
+     -13.5,
+     -10.5
+    ],
+    [
+     -13.5,
+     3.0
+    ],
+    [
+     -11.0,
+     3.0
+    ],
+    [
+     -11.0,
+     7.0
+    ],
+    [
+     2.0,
+     8.0
+    ],
+    [
+     2.0,
+     13.0
+    ],
+    [
+     13.0,
+     13.0
+    ],
+    [
+     13.5,
+     2.0
+    ],
+    [
+     10.5,
+     1.0
+    ],
+    [
+     10.5,
+     -2.0
+    ],
+    [
+     13.5,
+     -3.5
+    ],
+    [
+     13.0,
+     -10.0
+    ],
+    [
+     10.5,
+     -10.0
+    ]
+   ],
+   "min": 0,
+   "top": 31.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206048370"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

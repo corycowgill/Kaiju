@@ -1,0 +1,75 @@
+{
+ "id": "benaroya_research_institute",
+ "building": "b417",
+ "name": "Benaroya Research Institute",
+ "address": "802 Seneca Street",
+ "replaces": [
+  "b417"
+ ],
+ "heightM": 26.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#345179",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -35.5,
+     9.5
+    ],
+    [
+     -17.0,
+     43.5
+    ],
+    [
+     43.0,
+     9.0
+    ],
+    [
+     41.5,
+     5.5
+    ],
+    [
+     43.5,
+     3.5
+    ],
+    [
+     38.0,
+     -7.5
+    ],
+    [
+     14.0,
+     -44.0
+    ],
+    [
+     -17.5,
+     -24.5
+    ],
+    [
+     -15.0,
+     -17.5
+    ],
+    [
+     -35.5,
+     -7.0
+    ],
+    [
+     -31.5,
+     0.5
+    ]
+   ],
+   "min": 0,
+   "top": 26.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/543601932"
+ ],
+ "review": "OSM colour #345179, material glass."
+}

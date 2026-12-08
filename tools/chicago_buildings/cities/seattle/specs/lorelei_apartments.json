@@ -1,0 +1,92 @@
+{
+ "id": "lorelei_apartments",
+ "building": "b1049",
+ "name": "Lorelei Apartments",
+ "address": "501 Summit Avenue East",
+ "replaces": [
+  "b1049"
+ ],
+ "heightM": 14.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.0,
+     -17.5
+    ],
+    [
+     -15.0,
+     14.0
+    ],
+    [
+     0.5,
+     14.0
+    ],
+    [
+     0.5,
+     17.0
+    ],
+    [
+     8.0,
+     17.5
+    ],
+    [
+     8.0,
+     14.0
+    ],
+    [
+     15.0,
+     14.0
+    ],
+    [
+     15.0,
+     -1.5
+    ],
+    [
+     3.5,
+     -3.5
+    ],
+    [
+     1.5,
+     -1.0
+    ],
+    [
+     3.0,
+     -9.0
+    ],
+    [
+     -1.0,
+     -9.0
+    ],
+    [
+     -0.5,
+     -11.5
+    ],
+    [
+     2.0,
+     -11.5
+    ],
+    [
+     2.0,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 14.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206049369"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

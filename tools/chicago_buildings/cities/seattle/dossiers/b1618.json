@@ -1,0 +1,48 @@
+{
+ "building": "b1618",
+ "name": "Coast Guard Exchange",
+ "osmRef": "relation/11982104",
+ "layout": {
+  "xz": [
+   63.9,
+   414.2
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -12.5,
+    -8.0
+   ],
+   [
+    -12.5,
+    7.5
+   ],
+   [
+    12.0,
+    8.0
+   ],
+   [
+    12.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 380
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Coast Guard Exchange",
+  "alt_name": "Building 2",
+  "addr:housenumber": "1519",
+  "addr:street": "Alaskan Way South",
+  "building": "yes",
+  "start_date": "1925",
+  "website": "https://shopcgx.com/store-locations.html"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

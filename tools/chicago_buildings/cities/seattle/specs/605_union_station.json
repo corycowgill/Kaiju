@@ -1,0 +1,80 @@
+{
+ "id": "605_union_station",
+ "building": "b238",
+ "name": "605 Union Station",
+ "address": "605 5th Avenue South",
+ "replaces": [
+  "b238"
+ ],
+ "heightM": 41.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     18.5,
+     38.0
+    ],
+    [
+     19.5,
+     2.5
+    ],
+    [
+     22.5,
+     2.5
+    ],
+    [
+     22.5,
+     -3.0
+    ],
+    [
+     19.5,
+     -3.0
+    ],
+    [
+     19.5,
+     -38.0
+    ],
+    [
+     -22.5,
+     -38.0
+    ],
+    [
+     -22.5,
+     -18.5
+    ],
+    [
+     -18.5,
+     -18.5
+    ],
+    [
+     -18.5,
+     17.5
+    ],
+    [
+     -22.5,
+     17.5
+    ],
+    [
+     -22.5,
+     38.0
+    ]
+   ],
+   "min": 0,
+   "top": 41.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/235386588"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

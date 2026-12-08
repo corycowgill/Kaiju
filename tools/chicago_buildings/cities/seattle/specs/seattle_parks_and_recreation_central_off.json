@@ -1,0 +1,80 @@
+{
+ "id": "seattle_parks_and_recreation_central_off",
+ "building": "b1963",
+ "name": "Seattle Parks and Recreation Central Office",
+ "address": "100 Dexter Avenue North",
+ "replaces": [
+  "b1963"
+ ],
+ "heightM": 7.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.5,
+     -17.0
+    ],
+    [
+     -13.0,
+     -7.5
+    ],
+    [
+     -5.5,
+     -7.5
+    ],
+    [
+     -6.0,
+     -1.0
+    ],
+    [
+     -4.0,
+     -1.0
+    ],
+    [
+     -4.0,
+     17.0
+    ],
+    [
+     -0.5,
+     17.0
+    ],
+    [
+     -1.0,
+     22.0
+    ],
+    [
+     13.0,
+     22.0
+    ],
+    [
+     13.0,
+     -22.0
+    ],
+    [
+     -2.5,
+     -22.0
+    ],
+    [
+     -2.5,
+     -17.0
+    ]
+   ],
+   "min": 0,
+   "top": 7.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231664564"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

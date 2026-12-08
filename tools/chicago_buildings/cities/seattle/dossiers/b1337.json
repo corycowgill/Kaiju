@@ -1,0 +1,61 @@
+{
+ "building": "b1337",
+ "name": "The Don Todd",
+ "osmRef": "way/206049360",
+ "layout": {
+  "xz": [
+   263.2,
+   -332.7
+  ],
+  "heightM": 12.0,
+  "levels": 3,
+  "heightSource": "heuristic:neighbour-median",
+  "footprint": [
+   [
+    -14.5,
+    -9.0
+   ],
+   [
+    -14.0,
+    7.5
+   ],
+   [
+    10.0,
+    8.5
+   ],
+   [
+    10.0,
+    2.0
+   ],
+   [
+    15.0,
+    2.0
+   ],
+   [
+    15.0,
+    -1.5
+   ],
+   [
+    10.0,
+    -1.5
+   ],
+   [
+    9.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 416
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Don Todd",
+  "addr:housenumber": "508",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

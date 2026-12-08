@@ -1,0 +1,63 @@
+{
+ "id": "borealis",
+ "building": "b541",
+ "name": "Borealis",
+ "address": "109 Dexter Avenue",
+ "replaces": [
+  "b541"
+ ],
+ "heightM": 23.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.0,
+     -7.0
+    ],
+    [
+     -19.0,
+     13.5
+    ],
+    [
+     19.5,
+     15.0
+    ],
+    [
+     19.5,
+     -11.0
+    ],
+    [
+     16.0,
+     -11.0
+    ],
+    [
+     16.0,
+     -15.0
+    ],
+    [
+     5.5,
+     -14.5
+    ],
+    [
+     5.5,
+     -7.0
+    ]
+   ],
+   "min": 0,
+   "top": 23.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/217604461"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

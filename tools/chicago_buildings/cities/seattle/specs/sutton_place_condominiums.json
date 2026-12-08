@@ -1,0 +1,127 @@
+{
+ "id": "sutton_place_condominiums",
+ "building": "b252",
+ "name": "Sutton Place Condominiums",
+ "address": "1221 Minor Avenue",
+ "replaces": [
+  "b252"
+ ],
+ "heightM": 38.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     52.5,
+     12.0
+    ],
+    [
+     31.5,
+     -23.0
+    ],
+    [
+     29.0,
+     -22.0
+    ],
+    [
+     11.0,
+     -51.5
+    ],
+    [
+     -1.0,
+     -44.0
+    ],
+    [
+     0.5,
+     -41.5
+    ],
+    [
+     -24.5,
+     -26.0
+    ],
+    [
+     -16.5,
+     -13.5
+    ],
+    [
+     -22.0,
+     -9.5
+    ],
+    [
+     -29.5,
+     -25.5
+    ],
+    [
+     -46.0,
+     -15.5
+    ],
+    [
+     -36.5,
+     0.0
+    ],
+    [
+     -43.0,
+     4.5
+    ],
+    [
+     -41.5,
+     7.0
+    ],
+    [
+     -35.0,
+     2.5
+    ],
+    [
+     -27.0,
+     15.0
+    ],
+    [
+     -12.0,
+     5.5
+    ],
+    [
+     -20.5,
+     -8.0
+    ],
+    [
+     -15.0,
+     -11.5
+    ],
+    [
+     -4.5,
+     5.5
+    ],
+    [
+     18.0,
+     -9.0
+    ],
+    [
+     20.5,
+     -5.0
+    ],
+    [
+     24.0,
+     -7.0
+    ],
+    [
+     40.5,
+     19.5
+    ]
+   ],
+   "min": 0,
+   "top": 38.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/3185544"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

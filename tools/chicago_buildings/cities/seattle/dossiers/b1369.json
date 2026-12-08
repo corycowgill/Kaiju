@@ -1,0 +1,45 @@
+{
+ "building": "b1369",
+ "name": "The Snowden",
+ "osmRef": "way/206047738",
+ "layout": {
+  "xz": [
+   241.6,
+   -228.7
+  ],
+  "heightM": 12.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -13.0,
+    -7.5
+   ],
+   [
+    -13.0,
+    7.5
+   ],
+   [
+    13.5,
+    7.5
+   ],
+   [
+    13.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 394
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Snowden",
+  "addr:housenumber": "106",
+  "addr:street": "Bellevue Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "building": "b1898",
+ "name": "The Verra",
+ "osmRef": "way/1124348092",
+ "layout": {
+  "xz": [
+   -219.6,
+   -263.5
+  ],
+  "heightM": 7.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    17.5,
+    2.0
+   ],
+   [
+    -3.5,
+    1.5
+   ],
+   [
+    -3.5,
+    -6.5
+   ],
+   [
+    15.0,
+    -6.5
+   ],
+   [
+    15.0,
+    -17.0
+   ],
+   [
+    -14.0,
+    -17.5
+   ],
+   [
+    -14.0,
+    1.5
+   ],
+   [
+    -19.0,
+    1.5
+   ],
+   [
+    -19.0,
+    16.0
+   ],
+   [
+    -2.5,
+    16.5
+   ],
+   [
+    -2.5,
+    10.0
+   ],
+   [
+    1.0,
+    10.0
+   ],
+   [
+    1.0,
+    17.5
+   ],
+   [
+    18.5,
+    17.5
+   ]
+  ],
+  "areaM2": 935
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Verra",
+  "addr:housenumber": "215",
+  "addr:street": "Queen Anne Avenue North",
+  "building": "apartments",
+  "start_date": "2024",
+  "website": "https://www.the-verra.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.5
+ }
+}

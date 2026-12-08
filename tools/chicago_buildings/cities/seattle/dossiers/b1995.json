@@ -1,0 +1,44 @@
+{
+ "building": "b1995",
+ "name": "Seattle Station Boathouse",
+ "osmRef": "way/164221498",
+ "layout": {
+  "xz": [
+   55.5,
+   408.2
+  ],
+  "heightM": 6.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    11.0,
+    -8.5
+   ],
+   [
+    -11.5,
+    -8.5
+   ],
+   [
+    -11.5,
+    9.0
+   ],
+   [
+    11.0,
+    9.0
+   ]
+  ],
+  "areaM2": 394
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seattle Station Boathouse",
+  "building": "boathouse",
+  "website": "https://www.facebook.com/USCoastGuardSTASeattle/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.5
+ }
+}

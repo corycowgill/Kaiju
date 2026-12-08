@@ -1,0 +1,80 @@
+{
+ "id": "the_bonneville",
+ "building": "b1706",
+ "name": "The Bonneville",
+ "address": "101 Boylston Avenue East",
+ "replaces": [
+  "b1706"
+ ],
+ "heightM": 9.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e2d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.0,
+     -19.0
+    ],
+    [
+     -14.0,
+     19.0
+    ],
+    [
+     -4.5,
+     19.0
+    ],
+    [
+     -4.5,
+     9.5
+    ],
+    [
+     5.0,
+     9.5
+    ],
+    [
+     5.0,
+     14.5
+    ],
+    [
+     14.5,
+     15.5
+    ],
+    [
+     14.5,
+     -16.5
+    ],
+    [
+     5.0,
+     -16.5
+    ],
+    [
+     5.0,
+     -10.0
+    ],
+    [
+     -4.5,
+     -10.0
+    ],
+    [
+     -4.5,
+     -19.0
+    ]
+   ],
+   "min": 0,
+   "top": 9.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206048358"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

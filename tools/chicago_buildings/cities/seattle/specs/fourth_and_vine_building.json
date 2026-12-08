@@ -1,0 +1,91 @@
+{
+ "id": "fourth_and_vine_building",
+ "building": "b300",
+ "name": "Fourth and Vine Building",
+ "address": "2601 4th Avenue",
+ "replaces": [
+  "b300"
+ ],
+ "heightM": 31.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -11.0,
+     -31.0
+    ],
+    [
+     -14.5,
+     -30.5
+    ],
+    [
+     -30.0,
+     -12.5
+    ],
+    [
+     -30.0,
+     -10.0
+    ],
+    [
+     -4.5,
+     12.5
+    ],
+    [
+     -5.5,
+     17.0
+    ],
+    [
+     11.0,
+     31.5
+    ],
+    [
+     14.0,
+     31.5
+    ],
+    [
+     31.0,
+     12.0
+    ],
+    [
+     30.5,
+     9.0
+    ],
+    [
+     14.5,
+     -5.0
+    ],
+    [
+     10.5,
+     -4.5
+    ],
+    [
+     5.0,
+     -9.5
+    ],
+    [
+     7.5,
+     -12.0
+    ],
+    [
+     7.0,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 31.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223916473"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

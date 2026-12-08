@@ -1,0 +1,55 @@
+{
+ "id": "willamette_dental_group",
+ "building": "b2100",
+ "name": "Willamette Dental Group",
+ "address": "133 Dexter Avenue North",
+ "replaces": [
+  "b2100"
+ ],
+ "heightM": 5.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.0,
+     -11.0
+    ],
+    [
+     -15.0,
+     10.5
+    ],
+    [
+     -11.0,
+     10.5
+    ],
+    [
+     -11.0,
+     7.5
+    ],
+    [
+     15.5,
+     8.0
+    ],
+    [
+     15.5,
+     -10.5
+    ]
+   ],
+   "min": 0,
+   "top": 5.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231664568"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

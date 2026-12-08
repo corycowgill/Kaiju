@@ -772,7 +772,10 @@ export class Artillery {
       this._windup -= dt;
       if (this._windup <= 0 && dist < 320) {
         this._muzzle.getWorldPosition(_aiVB);
-        _aiVC.set(kaijuPos.x + this._targetVX * .55, 0, kaijuPos.z + this._targetVZ * .55);
+        // (the shell flies 2.4 s: a veteran battery aims well ahead of a walking kaiju, and the
+        // ground ring still shows where, so changing direction beats it)
+        const lead = .55 + 1.05 * (world.militarySkill ? world.militarySkill() : 0);
+        _aiVC.set(kaijuPos.x + this._targetVX * lead, 0, kaijuPos.z + this._targetVZ * lead);
         world.spawnArtilleryShell?.(_aiVB, _aiVC); world.spawnMuzzleFlash(_aiVB, .8); this._recoil = 1;
       }
     } else if (this.cooldown <= 0 && dist < 300) {

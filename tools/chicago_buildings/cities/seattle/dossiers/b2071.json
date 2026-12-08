@@ -1,0 +1,100 @@
+{
+ "building": "b2071",
+ "name": "Bellora Condos",
+ "osmRef": "way/223917715",
+ "layout": {
+  "xz": [
+   -154.1,
+   -145.4
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.0,
+    11.0
+   ],
+   [
+    -13.0,
+    15.5
+   ],
+   [
+    -11.0,
+    13.5
+   ],
+   [
+    -12.0,
+    16.0
+   ],
+   [
+    -7.0,
+    20.5
+   ],
+   [
+    -5.5,
+    18.5
+   ],
+   [
+    -6.5,
+    21.0
+   ],
+   [
+    -1.5,
+    25.5
+   ],
+   [
+    0.5,
+    23.5
+   ],
+   [
+    2.5,
+    24.5
+   ],
+   [
+    26.0,
+    -2.5
+   ],
+   [
+    -0.5,
+    -26.5
+   ],
+   [
+    -4.0,
+    -23.0
+   ],
+   [
+    -2.5,
+    -21.5
+   ],
+   [
+    -24.5,
+    0.5
+   ],
+   [
+    -17.5,
+    7.0
+   ],
+   [
+    -15.0,
+    6.0
+   ]
+  ],
+  "areaM2": 1338
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bellora Condos",
+  "addr:housenumber": "2716",
+  "addr:street": "Elliott Avenue",
+  "building": "apartments",
+  "building:levels": "13",
+  "start_date": "2003",
+  "website": "https://belloracondos.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0
+ }
+}

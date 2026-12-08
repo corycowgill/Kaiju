@@ -1,0 +1,146 @@
+{
+ "id": "midtown21",
+ "building": "b100",
+ "name": "Midtown21",
+ "address": "1007 Stewart Street",
+ "replaces": [
+  "b100"
+ ],
+ "heightM": 98.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "grid",
+  "wall": "#2a2c2f",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     28.51,
+     4.55
+    ],
+    [
+     11.07,
+     24.3
+    ],
+    [
+     7.93,
+     27.86
+    ],
+    [
+     3.15,
+     23.67
+    ],
+    [
+     -24.62,
+     -0.7
+    ],
+    [
+     -29.46,
+     -4.94
+    ],
+    [
+     -27.62,
+     -7.02
+    ],
+    [
+     -8.89,
+     -28.25
+    ],
+    [
+     -4.05,
+     -24.0
+    ],
+    [
+     18.81,
+     -3.99
+    ]
+   ],
+   "min": 0.0,
+   "top": 98.0
+  },
+  {
+   "poly": [
+    [
+     13.11,
+     26.09
+    ],
+    [
+     11.07,
+     24.3
+    ],
+    [
+     28.51,
+     4.55
+    ],
+    [
+     30.54,
+     6.34
+    ]
+   ],
+   "min": 0.0,
+   "top": 10.8
+  },
+  {
+   "poly": [
+    [
+     13.11,
+     26.09
+    ],
+    [
+     11.07,
+     24.3
+    ],
+    [
+     7.93,
+     27.86
+    ],
+    [
+     3.15,
+     23.67
+    ],
+    [
+     0.45,
+     26.74
+    ],
+    [
+     7.27,
+     32.71
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  },
+  {
+   "poly": [
+    [
+     3.15,
+     23.67
+    ],
+    [
+     0.45,
+     26.74
+    ],
+    [
+     -27.33,
+     2.37
+    ],
+    [
+     -24.62,
+     -0.7
+    ]
+   ],
+   "min": 3.6,
+   "top": 94.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/351004141"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

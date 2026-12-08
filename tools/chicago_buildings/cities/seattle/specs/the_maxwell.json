@@ -1,0 +1,76 @@
+{
+ "id": "the_maxwell",
+ "building": "b1091",
+ "name": "The Maxwell",
+ "address": "700 East Denny Way",
+ "replaces": [
+  "b1091"
+ ],
+ "heightM": 14.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.5,
+     2.0
+    ],
+    [
+     4.5,
+     -1.0
+    ],
+    [
+     5.5,
+     -21.5
+    ],
+    [
+     -7.5,
+     -23.0
+    ],
+    [
+     -7.5,
+     -21.0
+    ],
+    [
+     -15.0,
+     -21.0
+    ],
+    [
+     -14.0,
+     19.0
+    ],
+    [
+     -7.0,
+     23.5
+    ],
+    [
+     -4.0,
+     22.5
+    ],
+    [
+     14.5,
+     11.0
+    ],
+    [
+     14.5,
+     -2.5
+    ]
+   ],
+   "min": 0,
+   "top": 14.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206048384"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

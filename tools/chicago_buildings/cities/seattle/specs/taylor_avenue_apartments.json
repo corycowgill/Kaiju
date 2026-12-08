@@ -1,0 +1,64 @@
+{
+ "id": "taylor_avenue_apartments",
+ "building": "b1396",
+ "name": "Taylor Avenue Apartments",
+ "address": "1001 Taylor Avenue North",
+ "replaces": [
+  "b1396"
+ ],
+ "heightM": 11.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -11.0,
+     -13.5
+    ],
+    [
+     -11.0,
+     -3.0
+    ],
+    [
+     -6.5,
+     -3.0
+    ],
+    [
+     -7.5,
+     13.5
+    ],
+    [
+     10.5,
+     13.5
+    ],
+    [
+     11.0,
+     3.5
+    ],
+    [
+     9.5,
+     3.5
+    ],
+    [
+     11.0,
+     -13.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/226128969"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,55 @@
+{
+ "building": "b2098",
+ "name": "Pine Food Store",
+ "osmRef": "way/206625015",
+ "layout": {
+  "xz": [
+   291.0,
+   -145.5
+  ],
+  "heightM": 5.5,
+  "levels": 2,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -11.0,
+    -9.5
+   ],
+   [
+    -10.5,
+    10.0
+   ],
+   [
+    5.0,
+    10.0
+   ],
+   [
+    5.0,
+    4.5
+   ],
+   [
+    11.0,
+    4.5
+   ],
+   [
+    11.0,
+    -9.5
+   ]
+  ],
+  "areaM2": 391
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Pine Food Store",
+  "addr:housenumber": "701",
+  "addr:street": "East Pine Street",
+  "building": "retail",
+  "building:levels": "1",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.5
+ }
+}

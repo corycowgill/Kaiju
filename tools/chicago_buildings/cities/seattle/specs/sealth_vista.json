@@ -1,0 +1,72 @@
+{
+ "id": "sealth_vista",
+ "building": "b1469",
+ "name": "Sealth Vista",
+ "address": "203 Belmont Avenue East",
+ "replaces": [
+  "b1469"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d0b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.5,
+     -6.5
+    ],
+    [
+     -20.5,
+     9.5
+    ],
+    [
+     16.5,
+     9.0
+    ],
+    [
+     16.5,
+     1.5
+    ],
+    [
+     20.5,
+     1.5
+    ],
+    [
+     20.5,
+     -1.0
+    ],
+    [
+     16.5,
+     -1.0
+    ],
+    [
+     16.5,
+     -9.0
+    ],
+    [
+     10.5,
+     -9.0
+    ],
+    [
+     10.5,
+     -6.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206047730"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

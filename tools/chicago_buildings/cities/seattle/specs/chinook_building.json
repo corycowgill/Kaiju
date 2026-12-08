@@ -1,0 +1,103 @@
+{
+ "id": "chinook_building",
+ "building": "b439",
+ "name": "Chinook Building",
+ "address": "401 5th Avenue",
+ "replaces": [
+  "b439"
+ ],
+ "heightM": 25.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -33.0,
+     -18.0
+    ],
+    [
+     -2.5,
+     31.5
+    ],
+    [
+     0.0,
+     30.0
+    ],
+    [
+     5.5,
+     39.0
+    ],
+    [
+     28.0,
+     25.0
+    ],
+    [
+     22.5,
+     16.0
+    ],
+    [
+     27.5,
+     13.0
+    ],
+    [
+     26.5,
+     11.0
+    ],
+    [
+     28.0,
+     10.0
+    ],
+    [
+     13.0,
+     -14.5
+    ],
+    [
+     10.5,
+     -13.0
+    ],
+    [
+     7.5,
+     -18.0
+    ],
+    [
+     9.0,
+     -21.5
+    ],
+    [
+     -0.5,
+     -37.0
+    ],
+    [
+     -8.5,
+     -33.5
+    ],
+    [
+     -10.0,
+     -36.0
+    ],
+    [
+     -25.5,
+     -26.5
+    ],
+    [
+     -23.5,
+     -23.5
+    ]
+   ],
+   "min": 0,
+   "top": 25.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/226323021"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

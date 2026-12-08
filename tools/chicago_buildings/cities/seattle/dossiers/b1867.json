@@ -1,0 +1,120 @@
+{
+ "building": "b1867",
+ "name": "Kerner-Scott House",
+ "osmRef": "way/231658304",
+ "layout": {
+  "xz": [
+   148.1,
+   -334.2
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    6.0,
+    -15.5
+   ],
+   [
+    -3.0,
+    -15.0
+   ],
+   [
+    -3.0,
+    -17.5
+   ],
+   [
+    -16.5,
+    -15.0
+   ],
+   [
+    -16.0,
+    -6.5
+   ],
+   [
+    -14.0,
+    -6.5
+   ],
+   [
+    -14.0,
+    -4.0
+   ],
+   [
+    -16.0,
+    -4.0
+   ],
+   [
+    -16.0,
+    4.0
+   ],
+   [
+    -14.0,
+    4.0
+   ],
+   [
+    -14.0,
+    6.0
+   ],
+   [
+    -16.0,
+    6.0
+   ],
+   [
+    -16.0,
+    15.5
+   ],
+   [
+    -10.0,
+    15.0
+   ],
+   [
+    -10.0,
+    17.5
+   ],
+   [
+    -3.5,
+    17.5
+   ],
+   [
+    -3.5,
+    15.0
+   ],
+   [
+    6.5,
+    15.0
+   ],
+   [
+    5.0,
+    1.0
+   ],
+   [
+    16.5,
+    0.5
+   ],
+   [
+    16.5,
+    -1.0
+   ],
+   [
+    5.0,
+    -1.0
+   ]
+  ],
+  "areaM2": 697
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Kerner-Scott House",
+  "addr:housenumber": "510",
+  "addr:street": "Minor Avenue North",
+  "building": "apartments",
+  "building:levels": "4",
+  "website": "https://www.desc.org/what-we-do/housing/kerner-scott-house/",
+  "amenity": "social_facility"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0
+ }
+}

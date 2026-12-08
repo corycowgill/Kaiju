@@ -1,0 +1,120 @@
+{
+ "id": "kiro_tv",
+ "building": "b999",
+ "name": "KIRO TV",
+ "address": "2801 3rd Avenue",
+ "replaces": [
+  "b999"
+ ],
+ "heightM": 15.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.5,
+     19.0
+    ],
+    [
+     -23.5,
+     27.5
+    ],
+    [
+     -4.5,
+     42.5
+    ],
+    [
+     0.5,
+     36.5
+    ],
+    [
+     -0.5,
+     32.5
+    ],
+    [
+     3.0,
+     35.5
+    ],
+    [
+     40.0,
+     -10.0
+    ],
+    [
+     15.0,
+     -31.5
+    ],
+    [
+     16.5,
+     -33.5
+    ],
+    [
+     10.0,
+     -39.5
+    ],
+    [
+     8.5,
+     -37.5
+    ],
+    [
+     4.0,
+     -38.5
+    ],
+    [
+     -2.0,
+     -30.0
+    ],
+    [
+     -5.0,
+     -32.5
+    ],
+    [
+     -9.5,
+     -27.0
+    ],
+    [
+     -6.5,
+     -24.5
+    ],
+    [
+     -14.0,
+     -16.5
+    ],
+    [
+     -5.5,
+     -6.5
+    ],
+    [
+     -8.5,
+     -3.5
+    ],
+    [
+     -11.0,
+     -5.0
+    ],
+    [
+     -24.5,
+     10.5
+    ],
+    [
+     -23.5,
+     13.0
+    ]
+   ],
+   "min": 0,
+   "top": 15.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223915542"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

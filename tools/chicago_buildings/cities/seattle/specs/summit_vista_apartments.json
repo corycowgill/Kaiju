@@ -1,0 +1,48 @@
+{
+ "id": "summit_vista_apartments",
+ "building": "b869",
+ "name": "Summit Vista Apartments",
+ "address": "1736 Summit Avenue",
+ "replaces": [
+  "b869"
+ ],
+ "heightM": 17.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d0b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.0,
+     -13.5
+    ],
+    [
+     -12.5,
+     14.5
+    ],
+    [
+     12.5,
+     14.5
+    ],
+    [
+     14.0,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 17.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206051218"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,104 @@
+{
+ "building": "b2063",
+ "name": "Palihotel",
+ "osmRef": "way/231361935",
+ "layout": {
+  "xz": [
+   31.8,
+   -27.4
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    5.0,
+    -24.0
+   ],
+   [
+    -6.0,
+    -17.0
+   ],
+   [
+    -5.5,
+    -15.5
+   ],
+   [
+    -7.0,
+    -17.5
+   ],
+   [
+    -11.0,
+    -15.0
+   ],
+   [
+    -9.5,
+    -13.0
+   ],
+   [
+    -12.5,
+    -11.5
+   ],
+   [
+    -13.5,
+    -12.5
+   ],
+   [
+    -23.0,
+    -7.0
+   ],
+   [
+    -21.0,
+    0.0
+   ],
+   [
+    -4.5,
+    25.0
+   ],
+   [
+    25.0,
+    6.5
+   ]
+  ],
+  "areaM2": 1266
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Palihotel",
+  "addr:housenumber": "107",
+  "addr:street": "Pine Street",
+  "building": "hotel",
+  "building:levels": "4",
+  "start_date": "1898",
+  "wikidata": "Q105972687",
+  "website": "https://www.palisociety.com/hotels/seattle/",
+  "heritage": "2"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q105972687",
+  "label": "Colonnade Hotel",
+  "description": "historic hotel building in Seattle, Washington",
+  "year": "1900",
+  "style": [
+   "vernacular architecture"
+  ],
+  "images": [
+   "2013 Colonnade or Gatewood Hotel Seattle.jpg"
+  ],
+  "commonsCategory": "Gatewood Hotel",
+  "enwiki": "Colonnade Hotel (Seattle)"
+ },
+ "wikipedia": {
+  "title": "Colonnade Hotel (Seattle)",
+  "infoboxImage": "2013 Colonnade or Gatewood Hotel Seattle.jpg",
+  "infobox": {
+   "architect": "Charles Bebb"
+  },
+  "lead": "The Colonnade Hotel first known as the Stimson Block then later the Standard Hotel, Gateway Hotel and Gatewood Hotel is a historic hotel building in Seattle, Washington located at the Southeast corner of 1st Avenue and Pine Streets in the city's central business district. One of the earliest extant solo projects of architect Charles Bebb, it was built in 1900 by Charles and Fred Stimson, owners of the Stimson lumber mill at Ballard, for use as a hotel. It served that purpose under its various names until the early 1980s and after a brief vacancy was restored into low-income housing by the Plymouth Housing Group. Once owned by the Samis Foundation, it was sold to various LLC owners who would convert it back into a hotel in 2017, currently operating under the name Palihotel. It was added to the National Register of Historic Places on August 7, 2007 and became a City of Seattle Landmark in 2017."
+ },
+ "heights": {
+  "layout": 6.0
+ }
+}

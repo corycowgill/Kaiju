@@ -1,0 +1,108 @@
+{
+ "id": "michaelson_manor",
+ "building": "b1536",
+ "name": "Michaelson Manor",
+ "address": "",
+ "replaces": [
+  "b1536"
+ ],
+ "heightM": 10.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     8.5,
+     -9.5
+    ],
+    [
+     4.5,
+     -9.5
+    ],
+    [
+     3.5,
+     -14.5
+    ],
+    [
+     -15.5,
+     -13.5
+    ],
+    [
+     -15.5,
+     -15.5
+    ],
+    [
+     -22.5,
+     -15.5
+    ],
+    [
+     -22.5,
+     -5.0
+    ],
+    [
+     -20.0,
+     -5.0
+    ],
+    [
+     -22.0,
+     -3.5
+    ],
+    [
+     -21.5,
+     6.0
+    ],
+    [
+     -2.0,
+     6.5
+    ],
+    [
+     -2.0,
+     9.5
+    ],
+    [
+     5.0,
+     9.5
+    ],
+    [
+     5.0,
+     11.5
+    ],
+    [
+     12.0,
+     11.5
+    ],
+    [
+     12.0,
+     13.5
+    ],
+    [
+     20.0,
+     15.5
+    ],
+    [
+     22.0,
+     -13.0
+    ],
+    [
+     8.5,
+     -15.5
+    ]
+   ],
+   "min": 0,
+   "top": 10.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231753725"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

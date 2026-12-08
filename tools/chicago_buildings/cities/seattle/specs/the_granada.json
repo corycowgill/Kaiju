@@ -1,0 +1,55 @@
+{
+ "id": "the_granada",
+ "building": "b681",
+ "name": "The Granada",
+ "address": "1736 Belmont Avenue",
+ "replaces": [
+  "b681"
+ ],
+ "heightM": 20.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     15.0,
+     -23.5
+    ],
+    [
+     -15.0,
+     -23.5
+    ],
+    [
+     -14.5,
+     23.0
+    ],
+    [
+     2.0,
+     23.0
+    ],
+    [
+     2.0,
+     -7.0
+    ],
+    [
+     15.0,
+     -7.0
+    ]
+   ],
+   "min": 0,
+   "top": 20.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206051291"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

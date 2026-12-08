@@ -1,0 +1,45 @@
+{
+ "building": "b1265",
+ "name": "The Consul",
+ "osmRef": "way/206049433",
+ "layout": {
+  "xz": [
+   262.7,
+   -337.2
+  ],
+  "heightM": 12.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    9.0,
+    -11.5
+   ],
+   [
+    -9.5,
+    -10.0
+   ],
+   [
+    -9.0,
+    11.5
+   ],
+   [
+    9.5,
+    11.0
+   ]
+  ],
+  "areaM2": 408
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Consul",
+  "addr:housenumber": "516",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.5
+ }
+}

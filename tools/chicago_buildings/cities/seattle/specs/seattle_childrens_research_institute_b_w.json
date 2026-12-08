@@ -1,0 +1,129 @@
+{
+ "id": "seattle_childrens_research_institute_b_w",
+ "building": "b154",
+ "name": "Seattle Children's Research Institute B. Wayne Hughes Building",
+ "address": "1920 Terry Avenue",
+ "replaces": [
+  "b154"
+ ],
+ "heightM": 62.3,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     59.93,
+     25.3
+    ],
+    [
+     45.24,
+     42.59
+    ],
+    [
+     27.86,
+     27.69
+    ],
+    [
+     20.49,
+     34.06
+    ],
+    [
+     3.85,
+     21.17
+    ],
+    [
+     -38.39,
+     -15.58
+    ],
+    [
+     -40.63,
+     -17.5
+    ],
+    [
+     -27.6,
+     -32.57
+    ],
+    [
+     -22.18,
+     -38.86
+    ],
+    [
+     -11.13,
+     -35.39
+    ],
+    [
+     -9.87,
+     -36.66
+    ],
+    [
+     24.1,
+     -7.21
+    ],
+    [
+     23.05,
+     -6.19
+    ],
+    [
+     42.66,
+     10.55
+    ]
+   ],
+   "min": 0.0,
+   "top": 5.5
+  },
+  {
+   "poly": [
+    [
+     27.86,
+     27.69
+    ],
+    [
+     20.49,
+     34.06
+    ],
+    [
+     3.85,
+     21.17
+    ],
+    [
+     -38.39,
+     -15.58
+    ],
+    [
+     -27.6,
+     -32.57
+    ],
+    [
+     -22.18,
+     -38.86
+    ],
+    [
+     -11.13,
+     -35.39
+    ],
+    [
+     23.05,
+     -6.19
+    ],
+    [
+     42.66,
+     10.55
+    ]
+   ],
+   "min": 5.5,
+   "top": 62.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/520649943"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

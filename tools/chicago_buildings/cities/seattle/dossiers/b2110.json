@@ -1,0 +1,73 @@
+{
+ "building": "b2110",
+ "name": "Windsor Arms",
+ "osmRef": "way/206049353",
+ "layout": {
+  "xz": [
+   285.3,
+   -347.5
+  ],
+  "heightM": 5.5,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -28.0,
+    -8.5
+   ],
+   [
+    -28.0,
+    8.0
+   ],
+   [
+    -13.5,
+    8.0
+   ],
+   [
+    -13.5,
+    6.5
+   ],
+   [
+    28.0,
+    8.5
+   ],
+   [
+    28.5,
+    -6.5
+   ],
+   [
+    22.0,
+    -6.5
+   ],
+   [
+    22.0,
+    -4.0
+   ],
+   [
+    6.0,
+    -4.0
+   ],
+   [
+    6.0,
+    -7.0
+   ],
+   [
+    1.0,
+    -8.0
+   ]
+  ],
+  "areaM2": 811
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Windsor Arms",
+  "addr:housenumber": "532",
+  "addr:street": "Belmont Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.5
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "u_s_immigration_building",
+ "building": "b388",
+ "name": "U.S. Immigration Building",
+ "address": "",
+ "replaces": [
+  "b388"
+ ],
+ "heightM": 27.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     -10.5
+    ],
+    [
+     -25.5,
+     -5.5
+    ],
+    [
+     -6.0,
+     26.0
+    ],
+    [
+     26.0,
+     6.0
+    ],
+    [
+     4.5,
+     -24.5
+    ],
+    [
+     -2.0,
+     -20.0
+    ],
+    [
+     -1.0,
+     -18.5
+    ],
+    [
+     -17.0,
+     -9.0
+    ]
+   ],
+   "min": 0,
+   "top": 27.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/397007185"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

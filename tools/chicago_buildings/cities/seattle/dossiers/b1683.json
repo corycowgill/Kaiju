@@ -1,0 +1,55 @@
+{
+ "building": "b1683",
+ "name": "Windermere Apartments",
+ "osmRef": "way/223883434",
+ "layout": {
+  "xz": [
+   -158.5,
+   -212.3
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    6.5
+   ],
+   [
+    -5.5,
+    17.0
+   ],
+   [
+    10.5,
+    -1.5
+   ],
+   [
+    12.5,
+    0.0
+   ],
+   [
+    18.0,
+    -6.5
+   ],
+   [
+    4.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 550
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Windermere Apartments",
+  "addr:housenumber": "2933",
+  "addr:street": "2nd Avenue",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1924"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.5
+ }
+}

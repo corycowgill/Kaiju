@@ -1,0 +1,143 @@
+{
+ "id": "press_condos_1",
+ "building": "b762",
+ "name": "Press Condos 1",
+ "address": "1610 Belmont Avenue",
+ "replaces": [
+  "b762"
+ ],
+ "heightM": 19.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#557a70",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.0,
+     27.0
+    ],
+    [
+     14.5,
+     -2.5
+    ],
+    [
+     13.0,
+     -2.5
+    ],
+    [
+     13.0,
+     -4.5
+    ],
+    [
+     14.5,
+     -4.5
+    ],
+    [
+     13.0,
+     -23.0
+    ],
+    [
+     14.5,
+     -23.0
+    ],
+    [
+     14.5,
+     -30.0
+    ],
+    [
+     7.5,
+     -30.0
+    ],
+    [
+     7.5,
+     -28.0
+    ],
+    [
+     6.0,
+     -29.5
+    ],
+    [
+     0.0,
+     -29.5
+    ],
+    [
+     0.0,
+     -28.0
+    ],
+    [
+     -10.0,
+     -28.0
+    ],
+    [
+     -10.0,
+     -23.0
+    ],
+    [
+     -13.0,
+     -23.0
+    ],
+    [
+     -14.0,
+     -10.0
+    ],
+    [
+     -0.5,
+     -9.0
+    ],
+    [
+     -0.5,
+     -7.0
+    ],
+    [
+     -2.0,
+     -7.0
+    ],
+    [
+     -2.0,
+     4.0
+    ],
+    [
+     -0.5,
+     4.0
+    ],
+    [
+     -0.5,
+     6.0
+    ],
+    [
+     -2.5,
+     7.5
+    ],
+    [
+     -13.5,
+     7.5
+    ],
+    [
+     -14.5,
+     29.5
+    ],
+    [
+     -9.5,
+     29.5
+    ],
+    [
+     -9.5,
+     27.5
+    ]
+   ],
+   "min": 0,
+   "top": 19.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206051260"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

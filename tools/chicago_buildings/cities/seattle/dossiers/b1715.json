@@ -1,0 +1,46 @@
+{
+ "building": "b1715",
+ "name": "seventeen07",
+ "osmRef": "way/206051225",
+ "layout": {
+  "xz": [
+   282.1,
+   -180.6
+  ],
+  "heightM": 9.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    11.0,
+    -19.0
+   ],
+   [
+    -11.0,
+    -18.5
+   ],
+   [
+    -10.5,
+    19.0
+   ],
+   [
+    11.5,
+    18.5
+   ]
+  ],
+  "areaM2": 825
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "seventeen07",
+  "addr:housenumber": "1707",
+  "addr:street": "Boylston Avenue",
+  "building": "apartments",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.0
+ }
+}

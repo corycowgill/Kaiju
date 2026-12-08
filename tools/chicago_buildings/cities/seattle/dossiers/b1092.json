@@ -1,0 +1,61 @@
+{
+ "building": "b1092",
+ "name": "The Greyson",
+ "osmRef": "way/231753218",
+ "layout": {
+  "xz": [
+   -261.0,
+   -400.9
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -7.5,
+    -12.0
+   ],
+   [
+    -7.5,
+    -2.5
+   ],
+   [
+    -5.0,
+    -2.5
+   ],
+   [
+    -5.0,
+    2.5
+   ],
+   [
+    -7.5,
+    2.5
+   ],
+   [
+    -7.5,
+    11.5
+   ],
+   [
+    7.0,
+    11.5
+   ],
+   [
+    7.0,
+    -12.0
+   ]
+  ],
+  "areaM2": 328
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Greyson",
+  "addr:housenumber": "209",
+  "addr:street": "West Olympic Place",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

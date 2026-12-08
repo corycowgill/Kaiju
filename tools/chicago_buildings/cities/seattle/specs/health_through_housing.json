@@ -1,0 +1,86 @@
+{
+ "id": "health_through_housing",
+ "building": "b1386",
+ "name": "Health Through Housing",
+ "address": "",
+ "replaces": [
+  "b1386"
+ ],
+ "heightM": 11.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8ccc8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     16.5,
+     -15.5
+    ],
+    [
+     -17.5,
+     -15.5
+    ],
+    [
+     -17.5,
+     -4.0
+    ],
+    [
+     1.0,
+     -4.0
+    ],
+    [
+     1.0,
+     3.5
+    ],
+    [
+     -17.5,
+     3.5
+    ],
+    [
+     -17.5,
+     15.0
+    ],
+    [
+     16.5,
+     15.0
+    ],
+    [
+     16.5,
+     3.5
+    ],
+    [
+     3.5,
+     3.5
+    ],
+    [
+     5.0,
+     -2.0
+    ],
+    [
+     3.5,
+     -2.0
+    ],
+    [
+     3.5,
+     -4.0
+    ],
+    [
+     16.5,
+     -4.0
+    ]
+   ],
+   "min": 0,
+   "top": 11.5
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

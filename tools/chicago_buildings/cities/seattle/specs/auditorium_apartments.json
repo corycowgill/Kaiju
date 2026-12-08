@@ -1,0 +1,62 @@
+{
+ "id": "auditorium_apartments",
+ "building": "b1404",
+ "name": "Auditorium Apartments",
+ "address": "",
+ "replaces": [
+  "b1404"
+ ],
+ "heightM": 11.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b5b0a4",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.5,
+     -17.0
+    ],
+    [
+     -17.5,
+     -1.5
+    ],
+    [
+     7.5,
+     -1.5
+    ],
+    [
+     7.5,
+     2.0
+    ],
+    [
+     -17.0,
+     2.0
+    ],
+    [
+     -17.5,
+     17.5
+    ],
+    [
+     17.5,
+     17.5
+    ],
+    [
+     17.5,
+     -17.0
+    ]
+   ],
+   "min": 0,
+   "top": 11.5
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

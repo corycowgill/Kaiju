@@ -1,0 +1,56 @@
+{
+ "id": "marianne",
+ "building": "b1148",
+ "name": "Marianne",
+ "address": "414 Belmont Avenue East",
+ "replaces": [
+  "b1148"
+ ],
+ "heightM": 13.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.5,
+     -7.0
+    ],
+    [
+     -15.5,
+     7.5
+    ],
+    [
+     12.5,
+     7.0
+    ],
+    [
+     13.5,
+     -2.0
+    ],
+    [
+     15.5,
+     -2.0
+    ],
+    [
+     15.5,
+     -7.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206049461"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

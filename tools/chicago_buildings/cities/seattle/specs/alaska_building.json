@@ -1,0 +1,91 @@
+{
+ "id": "alaska_building",
+ "building": "b179",
+ "name": "Alaska Building",
+ "address": "",
+ "replaces": [
+  "b179",
+  "b1035"
+ ],
+ "heightM": 54.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     9.88,
+     15.36
+    ],
+    [
+     5.53,
+     8.26
+    ],
+    [
+     7.06,
+     7.32
+    ],
+    [
+     8.12,
+     9.06
+    ],
+    [
+     16.56,
+     3.92
+    ],
+    [
+     9.8,
+     -7.13
+    ],
+    [
+     1.98,
+     -2.38
+    ],
+    [
+     5.04,
+     2.62
+    ],
+    [
+     3.18,
+     3.77
+    ],
+    [
+     -2.17,
+     -4.98
+    ],
+    [
+     11.4,
+     -13.24
+    ],
+    [
+     4.66,
+     -24.17
+    ],
+    [
+     -23.54,
+     -6.88
+    ],
+    [
+     -4.4,
+     24.12
+    ]
+   ],
+   "min": 0.0,
+   "top": 54.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/240874271",
+  "Wikidata Q4708507",
+  "Wikipedia: Alaska Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

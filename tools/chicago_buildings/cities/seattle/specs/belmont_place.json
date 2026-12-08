@@ -1,0 +1,76 @@
+{
+ "id": "belmont_place",
+ "building": "b1518",
+ "name": "Belmont Place",
+ "address": "721 Boylston Avenue East",
+ "replaces": [
+  "b1518"
+ ],
+ "heightM": 10.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.5,
+     19.5
+    ],
+    [
+     12.5,
+     9.5
+    ],
+    [
+     8.5,
+     9.5
+    ],
+    [
+     9.0,
+     -20.5
+    ],
+    [
+     -14.0,
+     -19.5
+    ],
+    [
+     -14.0,
+     -13.5
+    ],
+    [
+     -10.0,
+     -13.5
+    ],
+    [
+     -9.0,
+     -9.5
+    ],
+    [
+     -9.0,
+     15.5
+    ],
+    [
+     -14.5,
+     15.5
+    ],
+    [
+     -14.5,
+     21.0
+    ]
+   ],
+   "min": 0,
+   "top": 10.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206081694"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

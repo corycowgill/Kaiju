@@ -1,0 +1,82 @@
+{
+ "id": "the_chasselton",
+ "building": "b817",
+ "name": "The Chasselton",
+ "address": "1017 Boren Avenue",
+ "replaces": [
+  "b817"
+ ],
+ "heightM": 21.6,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     9.07,
+     9.85
+    ],
+    [
+     3.38,
+     0.36
+    ],
+    [
+     -15.46,
+     11.59
+    ],
+    [
+     -23.84,
+     -2.39
+    ],
+    [
+     7.78,
+     -21.22
+    ],
+    [
+     14.28,
+     -10.36
+    ],
+    [
+     21.84,
+     2.25
+    ]
+   ],
+   "min": 0.0,
+   "top": 21.6
+  },
+  {
+   "poly": [
+    [
+     9.07,
+     9.85
+    ],
+    [
+     3.38,
+     0.36
+    ],
+    [
+     -15.46,
+     11.59
+    ],
+    [
+     -9.78,
+     21.08
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/140676009"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

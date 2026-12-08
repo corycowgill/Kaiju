@@ -1,0 +1,62 @@
+{
+ "building": "b2242",
+ "name": "Ellie Passivhaus Apartments",
+ "osmRef": "way/231761613",
+ "layout": {
+  "xz": [
+   -208.2,
+   -291.2
+  ],
+  "heightM": 3.5,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    18.5,
+    -8.5
+   ],
+   [
+    2.0,
+    -8.0
+   ],
+   [
+    2.0,
+    -5.0
+   ],
+   [
+    -2.5,
+    -5.0
+   ],
+   [
+    -2.5,
+    -8.0
+   ],
+   [
+    -18.0,
+    -9.0
+   ],
+   [
+    -19.0,
+    7.5
+   ],
+   [
+    18.5,
+    8.5
+   ]
+  ],
+  "areaM2": 591
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Ellie Passivhaus Apartments",
+  "addr:housenumber": "320",
+  "addr:street": "Queen Anne Avenue North",
+  "building": "apartments",
+  "building:levels": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 3.5
+ }
+}

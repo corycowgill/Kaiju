@@ -1,0 +1,48 @@
+{
+ "building": "b2057",
+ "name": "Tom's Watch Bar",
+ "osmRef": "way/231761561",
+ "layout": {
+  "xz": [
+   -188.8,
+   -270.9
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    18.5,
+    -18.5
+   ],
+   [
+    -18.5,
+    -18.5
+   ],
+   [
+    -18.5,
+    18.0
+   ],
+   [
+    18.5,
+    18.5
+   ]
+  ],
+  "areaM2": 1360
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Tom's Watch Bar",
+  "addr:housenumber": "105",
+  "addr:street": "Lenny Wilkens Way",
+  "building": "yes",
+  "start_date": "1923",
+  "website": "https://tomswatchbar.com/seattle-climate-pledge/",
+  "amenity": "bar"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0
+ }
+}

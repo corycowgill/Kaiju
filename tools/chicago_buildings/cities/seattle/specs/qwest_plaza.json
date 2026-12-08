@@ -1,0 +1,65 @@
+{
+ "id": "qwest_plaza",
+ "building": "b64",
+ "name": "Qwest Plaza",
+ "address": "1600 7th Avenue",
+ "replaces": [
+  "b64"
+ ],
+ "heightM": 152.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -31.5,
+     -21.5
+    ],
+    [
+     -33.0,
+     -17.0
+    ],
+    [
+     0.0,
+     36.5
+    ],
+    [
+     5.0,
+     37.5
+    ],
+    [
+     31.5,
+     21.0
+    ],
+    [
+     33.0,
+     16.5
+    ],
+    [
+     0.0,
+     -37.0
+    ],
+    [
+     -5.0,
+     -38.0
+    ]
+   ],
+   "min": 0,
+   "top": 152.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/331281876",
+  "Wikidata Q7273149",
+  "Wikipedia: 1600 Seventh Avenue"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

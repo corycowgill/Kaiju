@@ -1,0 +1,55 @@
+{
+ "id": "hadley_house_cooperative",
+ "building": "b1027",
+ "name": "Hadley House Cooperative",
+ "address": "919 2nd Avenue West",
+ "replaces": [
+  "b1027"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -9.5,
+     -17.0
+    ],
+    [
+     -9.5,
+     -8.0
+    ],
+    [
+     -7.5,
+     -8.0
+    ],
+    [
+     -7.5,
+     17.5
+    ],
+    [
+     9.5,
+     17.5
+    ],
+    [
+     9.5,
+     -17.0
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231753846"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

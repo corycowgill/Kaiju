@@ -1,0 +1,74 @@
+{
+ "id": "1200_fifth",
+ "building": "b127",
+ "name": "1200 Fifth",
+ "address": "1200 5th Avenue",
+ "replaces": [
+  "b127"
+ ],
+ "heightM": 84.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -9.7,
+     -2.5
+    ],
+    [
+     1.53,
+     -9.45
+    ],
+    [
+     8.85,
+     2.31
+    ],
+    [
+     -2.38,
+     9.27
+    ]
+   ],
+   "min": 0.0,
+   "top": 84.0
+  },
+  {
+   "poly": [
+    [
+     -23.78,
+     -4.64
+    ],
+    [
+     6.27,
+     -23.23
+    ],
+    [
+     24.53,
+     6.11
+    ],
+    [
+     -5.52,
+     24.7
+    ]
+   ],
+   "min": 0.0,
+   "top": 81.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/107124282",
+  "Wikidata Q5968781",
+  "Wikipedia: 1200 Fifth"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

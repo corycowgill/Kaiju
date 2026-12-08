@@ -1,0 +1,64 @@
+{
+ "id": "a_l_humphrey_house",
+ "building": "b435",
+ "name": "A.L. Humphrey House",
+ "address": "111 Cedar Street",
+ "replaces": [
+  "b435"
+ ],
+ "heightM": 25.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9d0b8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     19.5,
+     -7.0
+    ],
+    [
+     4.5,
+     -20.0
+    ],
+    [
+     -13.0,
+     1.5
+    ],
+    [
+     -14.0,
+     0.5
+    ],
+    [
+     -19.5,
+     7.0
+    ],
+    [
+     -7.0,
+     18.0
+    ],
+    [
+     -5.5,
+     16.0
+    ],
+    [
+     -2.5,
+     18.0
+    ]
+   ],
+   "min": 0,
+   "top": 25.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223918397"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

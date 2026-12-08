@@ -1,0 +1,100 @@
+{
+ "id": "residence_inn_seattle_downtown_conventio",
+ "building": "b166",
+ "name": "Residence Inn Seattle Downtown/Convention Center",
+ "address": "1815 Terry Avenue",
+ "replaces": [
+  "b166"
+ ],
+ "heightM": 56.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#9f9c96",
+  "glass": "#3a444c",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -9.79,
+     -29.59
+    ],
+    [
+     -12.9,
+     -26.14
+    ],
+    [
+     10.43,
+     -5.93
+    ],
+    [
+     13.45,
+     -9.42
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  },
+  {
+   "poly": [
+    [
+     27.32,
+     9.85
+    ],
+    [
+     6.92,
+     32.44
+    ],
+    [
+     -6.82,
+     20.14
+    ],
+    [
+     -33.14,
+     -3.41
+    ],
+    [
+     -17.93,
+     -20.51
+    ],
+    [
+     -12.9,
+     -26.14
+    ],
+    [
+     -9.79,
+     -29.59
+    ],
+    [
+     13.45,
+     -9.42
+    ],
+    [
+     10.43,
+     -5.93
+    ],
+    [
+     13.67,
+     -3.08
+    ],
+    [
+     16.45,
+     -4.7
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/827069612"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

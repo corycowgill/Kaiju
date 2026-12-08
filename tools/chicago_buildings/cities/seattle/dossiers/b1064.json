@@ -1,0 +1,45 @@
+{
+ "building": "b1064",
+ "name": "Hollywood Court",
+ "osmRef": "way/206051308",
+ "layout": {
+  "xz": [
+   291.0,
+   -188.7
+  ],
+  "heightM": 14.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -11.5,
+    -6.5
+   ],
+   [
+    -11.0,
+    7.0
+   ],
+   [
+    11.0,
+    7.0
+   ],
+   [
+    11.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 300
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hollywood Court",
+  "addr:housenumber": "1716",
+  "addr:street": "Boylston Avenue",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.5
+ }
+}

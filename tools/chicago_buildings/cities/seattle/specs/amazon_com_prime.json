@@ -1,0 +1,59 @@
+{
+ "id": "amazon_com_prime",
+ "building": "b878",
+ "name": "Amazon.com Prime",
+ "address": "1260 Mercer Street",
+ "replaces": [
+  "b878"
+ ],
+ "heightM": 17.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     22.5,
+     -38.0
+    ],
+    [
+     -27.0,
+     -16.5
+    ],
+    [
+     -27.0,
+     27.5
+    ],
+    [
+     0.5,
+     27.5
+    ],
+    [
+     0.5,
+     7.0
+    ],
+    [
+     5.0,
+     -2.0
+    ],
+    [
+     33.0,
+     -13.5
+    ]
+   ],
+   "min": 0,
+   "top": 17.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/2696633"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

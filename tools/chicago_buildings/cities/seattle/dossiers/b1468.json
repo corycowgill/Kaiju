@@ -1,0 +1,73 @@
+{
+ "building": "b1468",
+ "name": "The Margaret",
+ "osmRef": "way/206049361",
+ "layout": {
+  "xz": [
+   282.4,
+   -307.2
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    4.0,
+    -10.0
+   ],
+   [
+    4.0,
+    -6.5
+   ],
+   [
+    -14.0,
+    -7.5
+   ],
+   [
+    -13.5,
+    9.5
+   ],
+   [
+    5.0,
+    9.5
+   ],
+   [
+    8.5,
+    7.0
+   ],
+   [
+    12.5,
+    7.0
+   ],
+   [
+    12.5,
+    1.5
+   ],
+   [
+    14.0,
+    1.5
+   ],
+   [
+    12.5,
+    0.0
+   ],
+   [
+    12.5,
+    -10.0
+   ]
+  ],
+  "areaM2": 445
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Margaret",
+  "addr:housenumber": "408",
+  "addr:street": "Belmont Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

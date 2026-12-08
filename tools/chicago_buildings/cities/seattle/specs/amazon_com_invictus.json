@@ -1,0 +1,127 @@
+{
+ "id": "amazon_com_invictus",
+ "building": "b1872",
+ "name": "Amazon.com Invictus",
+ "address": "410 Terry Avenue North",
+ "replaces": [
+  "b1872"
+ ],
+ "heightM": 8.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -24.0,
+     -20.5
+    ],
+    [
+     -39.5,
+     -20.5
+    ],
+    [
+     -39.5,
+     -5.5
+    ],
+    [
+     -36.0,
+     -5.5
+    ],
+    [
+     -36.0,
+     -3.0
+    ],
+    [
+     -38.5,
+     -3.0
+    ],
+    [
+     -38.5,
+     4.5
+    ],
+    [
+     -36.0,
+     4.5
+    ],
+    [
+     -36.0,
+     7.0
+    ],
+    [
+     -39.0,
+     7.0
+    ],
+    [
+     -39.0,
+     17.5
+    ],
+    [
+     -36.0,
+     17.5
+    ],
+    [
+     -36.0,
+     19.0
+    ],
+    [
+     -22.0,
+     19.0
+    ],
+    [
+     -22.0,
+     20.5
+    ],
+    [
+     -3.0,
+     19.0
+    ],
+    [
+     -3.0,
+     18.0
+    ],
+    [
+     39.5,
+     19.0
+    ],
+    [
+     39.5,
+     5.5
+    ],
+    [
+     36.0,
+     5.5
+    ],
+    [
+     36.0,
+     -11.0
+    ],
+    [
+     6.5,
+     -11.5
+    ],
+    [
+     6.5,
+     -18.0
+    ],
+    [
+     -24.0,
+     -18.0
+    ]
+   ],
+   "min": 0,
+   "top": 8.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148413633"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

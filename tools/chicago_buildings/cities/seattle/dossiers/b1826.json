@@ -1,0 +1,61 @@
+{
+ "building": "b1826",
+ "name": "The Thomas Apartments",
+ "osmRef": "way/206049465",
+ "layout": {
+  "xz": [
+   264.1,
+   -278.3
+  ],
+  "heightM": 8.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -18.0,
+    -0.5
+   ],
+   [
+    -18.0,
+    12.0
+   ],
+   [
+    18.5,
+    11.5
+   ],
+   [
+    18.5,
+    -1.0
+   ],
+   [
+    15.5,
+    -2.0
+   ],
+   [
+    15.5,
+    -11.5
+   ],
+   [
+    -16.5,
+    -11.0
+   ],
+   [
+    -16.5,
+    -1.5
+   ]
+  ],
+  "areaM2": 795
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Thomas Apartments",
+  "addr:housenumber": "510",
+  "addr:street": "East Thomas Street",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.5
+ }
+}

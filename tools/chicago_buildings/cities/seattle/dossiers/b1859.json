@@ -1,0 +1,78 @@
+{
+ "building": "b1859",
+ "name": "The Strand",
+ "osmRef": "way/206047768",
+ "layout": {
+  "xz": [
+   272.6,
+   -262.9
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -18.0,
+    -12.0
+   ],
+   [
+    -18.0,
+    -2.5
+   ],
+   [
+    10.5,
+    -2.5
+   ],
+   [
+    12.0,
+    -1.5
+   ],
+   [
+    10.5,
+    1.0
+   ],
+   [
+    -15.5,
+    1.5
+   ],
+   [
+    -15.5,
+    11.5
+   ],
+   [
+    15.5,
+    12.0
+   ],
+   [
+    17.0,
+    8.0
+   ],
+   [
+    16.0,
+    2.0
+   ],
+   [
+    18.0,
+    0.5
+   ],
+   [
+    18.0,
+    -12.0
+   ]
+  ],
+  "areaM2": 702
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Strand",
+  "addr:housenumber": "221",
+  "addr:street": "Belmont Avenue East",
+  "building": "apartments",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0
+ }
+}

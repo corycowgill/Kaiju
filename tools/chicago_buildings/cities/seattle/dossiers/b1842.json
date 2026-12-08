@@ -1,0 +1,45 @@
+{
+ "building": "b1842",
+ "name": "John Wallace Apartments",
+ "osmRef": "way/332956737",
+ "layout": {
+  "xz": [
+   251.2,
+   -94.2
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.0,
+    -12.0
+   ],
+   [
+    4.0,
+    20.5
+   ],
+   [
+    16.5,
+    12.5
+   ],
+   [
+    -3.5,
+    -19.5
+   ]
+  ],
+  "areaM2": 558
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "John Wallace Apartments",
+  "addr:housenumber": "417",
+  "addr:street": "East Union Street",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0
+ }
+}

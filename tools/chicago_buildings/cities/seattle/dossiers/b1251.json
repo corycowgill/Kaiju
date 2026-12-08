@@ -1,0 +1,46 @@
+{
+ "building": "b1251",
+ "name": "Summit Inn",
+ "osmRef": "way/206051301",
+ "layout": {
+  "xz": [
+   260.0,
+   -189.8
+  ],
+  "heightM": 12.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -14.0,
+    -7.0
+   ],
+   [
+    -14.0,
+    7.0
+   ],
+   [
+    13.5,
+    6.0
+   ],
+   [
+    13.5,
+    -7.0
+   ]
+  ],
+  "areaM2": 371
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Summit Inn",
+  "addr:housenumber": "1722",
+  "addr:street": "Summit Avenue",
+  "building": "yes",
+  "building:levels": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.5
+ }
+}

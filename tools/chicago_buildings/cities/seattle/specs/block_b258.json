@@ -1,0 +1,119 @@
+{
+ "id": "block_b258",
+ "building": "b258",
+ "name": "750 Republican Street",
+ "address": "750 Republican Street",
+ "replaces": [
+  "b258"
+ ],
+ "heightM": 39.7,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     36.5,
+     -32.5
+    ],
+    [
+     22.0,
+     -32.0
+    ],
+    [
+     22.0,
+     -34.5
+    ],
+    [
+     12.0,
+     -34.5
+    ],
+    [
+     12.0,
+     -31.0
+    ],
+    [
+     5.5,
+     -31.0
+    ],
+    [
+     7.0,
+     -22.5
+    ],
+    [
+     -5.5,
+     -22.5
+    ],
+    [
+     -5.5,
+     -33.0
+    ],
+    [
+     -15.5,
+     -31.0
+    ],
+    [
+     -15.5,
+     -35.0
+    ],
+    [
+     -26.0,
+     -35.0
+    ],
+    [
+     -26.5,
+     -33.0
+    ],
+    [
+     -29.5,
+     -33.0
+    ],
+    [
+     -29.5,
+     -36.0
+    ],
+    [
+     -36.5,
+     -36.0
+    ],
+    [
+     -37.0,
+     35.5
+    ],
+    [
+     -5.0,
+     33.0
+    ],
+    [
+     -4.0,
+     -19.5
+    ],
+    [
+     6.0,
+     -19.5
+    ],
+    [
+     6.0,
+     33.5
+    ],
+    [
+     37.0,
+     35.0
+    ]
+   ],
+   "min": 0,
+   "top": 39.7
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/512691014"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

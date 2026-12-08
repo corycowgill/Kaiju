@@ -1,0 +1,143 @@
+{
+ "id": "amazon_com_cricket",
+ "building": "b1761",
+ "name": "Amazon.com Cricket",
+ "address": "440 Terry Avenue North",
+ "replaces": [
+  "b1761"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.0,
+     17.0
+    ],
+    [
+     6.0,
+     12.0
+    ],
+    [
+     36.0,
+     9.0
+    ],
+    [
+     36.0,
+     -6.5
+    ],
+    [
+     39.5,
+     -6.5
+    ],
+    [
+     39.5,
+     -20.0
+    ],
+    [
+     5.5,
+     -20.5
+    ],
+    [
+     5.5,
+     -19.0
+    ],
+    [
+     -3.5,
+     -19.0
+    ],
+    [
+     -4.5,
+     -21.5
+    ],
+    [
+     -36.5,
+     -20.5
+    ],
+    [
+     -37.5,
+     -7.5
+    ],
+    [
+     -36.5,
+     -7.5
+    ],
+    [
+     -36.5,
+     3.5
+    ],
+    [
+     -38.0,
+     3.5
+    ],
+    [
+     -38.0,
+     10.0
+    ],
+    [
+     -39.5,
+     10.0
+    ],
+    [
+     -39.5,
+     19.5
+    ],
+    [
+     -34.0,
+     19.0
+    ],
+    [
+     -34.0,
+     17.0
+    ],
+    [
+     -32.0,
+     17.0
+    ],
+    [
+     -32.0,
+     19.0
+    ],
+    [
+     -24.5,
+     19.0
+    ],
+    [
+     -24.5,
+     17.0
+    ],
+    [
+     -22.0,
+     17.0
+    ],
+    [
+     -22.0,
+     21.5
+    ],
+    [
+     -15.5,
+     21.5
+    ],
+    [
+     -15.5,
+     17.0
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148412970"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

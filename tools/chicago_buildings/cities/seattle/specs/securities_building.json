@@ -1,0 +1,93 @@
+{
+ "id": "securities_building",
+ "building": "b212",
+ "name": "Securities Building",
+ "address": "",
+ "replaces": [
+  "b212",
+  "b575"
+ ],
+ "heightM": 36.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8ccc8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.62,
+     25.71
+    ],
+    [
+     -9.06,
+     7.85
+    ],
+    [
+     -21.33,
+     -2.86
+    ],
+    [
+     -14.71,
+     -10.4
+    ],
+    [
+     -3.09,
+     -0.25
+    ],
+    [
+     21.64,
+     -28.39
+    ],
+    [
+     34.16,
+     -17.13
+    ],
+    [
+     -12.96,
+     36.83
+    ]
+   ],
+   "min": 0.0,
+   "top": 36.0
+  },
+  {
+   "poly": [
+    [
+     -25.62,
+     25.71
+    ],
+    [
+     -37.12,
+     15.26
+    ],
+    [
+     9.83,
+     -38.54
+    ],
+    [
+     21.64,
+     -28.39
+    ],
+    [
+     34.16,
+     -17.13
+    ],
+    [
+     -12.96,
+     36.83
+    ]
+   ],
+   "min": 0.0,
+   "top": 10.8
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

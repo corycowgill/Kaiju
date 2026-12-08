@@ -1,0 +1,121 @@
+{
+ "id": "grandview_condominiums",
+ "building": "b139",
+ "name": "Grandview Condominiums",
+ "address": "2201 3rd Avenue",
+ "replaces": [
+  "b139"
+ ],
+ "heightM": 71.5,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.02,
+     -22.65
+    ],
+    [
+     23.6,
+     1.27
+    ],
+    [
+     2.18,
+     25.86
+    ],
+    [
+     -25.44,
+     1.96
+    ],
+    [
+     -21.88,
+     -2.13
+    ]
+   ],
+   "min": 0.0,
+   "top": 21.6
+  },
+  {
+   "poly": [
+    [
+     1.44,
+     -13.65
+    ],
+    [
+     -1.56,
+     -10.22
+    ],
+    [
+     -4.19,
+     -10.07
+    ],
+    [
+     -8.49,
+     -13.79
+    ],
+    [
+     -17.47,
+     -3.47
+    ],
+    [
+     -13.18,
+     0.25
+    ],
+    [
+     -12.95,
+     2.87
+    ],
+    [
+     -15.94,
+     6.31
+    ],
+    [
+     -4.9,
+     15.87
+    ],
+    [
+     -1.9,
+     12.43
+    ],
+    [
+     0.73,
+     12.29
+    ],
+    [
+     5.02,
+     16.0
+    ],
+    [
+     14.01,
+     5.68
+    ],
+    [
+     9.72,
+     1.97
+    ],
+    [
+     9.5,
+     -0.65
+    ],
+    [
+     12.49,
+     -4.09
+    ]
+   ],
+   "min": 21.6,
+   "top": 97.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223926966"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

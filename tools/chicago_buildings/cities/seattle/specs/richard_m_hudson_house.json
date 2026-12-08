@@ -1,0 +1,64 @@
+{
+ "id": "richard_m_hudson_house",
+ "building": "b1191",
+ "name": "Richard M. Hudson House",
+ "address": "1712 Summit Avenue",
+ "replaces": [
+  "b1191"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.5,
+     -12.5
+    ],
+    [
+     -15.0,
+     12.5
+    ],
+    [
+     15.0,
+     12.0
+    ],
+    [
+     14.5,
+     0.0
+    ],
+    [
+     -2.5,
+     1.5
+    ],
+    [
+     -2.5,
+     -1.5
+    ],
+    [
+     15.0,
+     -0.5
+    ],
+    [
+     15.0,
+     -12.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206051227"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

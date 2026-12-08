@@ -1,0 +1,84 @@
+{
+ "id": "bush_hotel",
+ "building": "b536",
+ "name": "Bush Hotel",
+ "address": "409 Maynard Avenue South",
+ "replaces": [
+  "b536"
+ ],
+ "heightM": 25.2,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -6.89,
+     14.24
+    ],
+    [
+     -17.96,
+     14.19
+    ],
+    [
+     -17.8,
+     -19.04
+    ],
+    [
+     19.45,
+     -18.87
+    ],
+    [
+     19.36,
+     0.23
+    ],
+    [
+     19.29,
+     14.36
+    ],
+    [
+     7.47,
+     14.31
+    ],
+    [
+     7.57,
+     -7.32
+    ],
+    [
+     5.78,
+     -7.33
+    ],
+    [
+     5.68,
+     14.3
+    ],
+    [
+     -5.06,
+     14.25
+    ],
+    [
+     -4.95,
+     -7.37
+    ],
+    [
+     -6.78,
+     -7.38
+    ]
+   ],
+   "min": 0.0,
+   "top": 25.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/235385494"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

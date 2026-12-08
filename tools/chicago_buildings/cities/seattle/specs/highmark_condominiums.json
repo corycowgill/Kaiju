@@ -1,0 +1,95 @@
+{
+ "id": "highmark_condominiums",
+ "building": "b292",
+ "name": "Highmark Condominiums",
+ "address": "311 East Republican Street",
+ "replaces": [
+  "b292"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.5,
+     -5.5
+    ],
+    [
+     -16.5,
+     5.0
+    ],
+    [
+     -14.5,
+     5.0
+    ],
+    [
+     -14.5,
+     7.5
+    ],
+    [
+     4.0,
+     7.5
+    ],
+    [
+     4.0,
+     4.0
+    ],
+    [
+     7.5,
+     4.0
+    ],
+    [
+     7.5,
+     7.5
+    ],
+    [
+     16.5,
+     7.5
+    ],
+    [
+     15.0,
+     -7.0
+    ],
+    [
+     5.5,
+     -5.5
+    ],
+    [
+     5.5,
+     0.0
+    ],
+    [
+     2.0,
+     -2.0
+    ],
+    [
+     0.5,
+     -7.5
+    ],
+    [
+     -14.0,
+     -7.5
+    ],
+    [
+     -14.0,
+     -5.5
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/209692610"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

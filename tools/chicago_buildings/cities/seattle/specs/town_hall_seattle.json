@@ -1,0 +1,65 @@
+{
+ "id": "town_hall_seattle",
+ "building": "b512",
+ "name": "Town Hall Seattle",
+ "address": "1119 8th Avenue",
+ "replaces": [
+  "b512"
+ ],
+ "heightM": 23.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     4.0,
+     -22.0
+    ],
+    [
+     -2.5,
+     -17.5
+    ],
+    [
+     -3.5,
+     -19.0
+    ],
+    [
+     -24.0,
+     -4.5
+    ],
+    [
+     -6.0,
+     24.5
+    ],
+    [
+     21.0,
+     4.0
+    ],
+    [
+     10.5,
+     -17.5
+    ],
+    [
+     8.0,
+     -15.5
+    ]
+   ],
+   "min": 0,
+   "top": 23.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/140675988",
+  "Wikidata Q7829968",
+  "Wikipedia: Town Hall Seattle"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

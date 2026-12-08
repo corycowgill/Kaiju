@@ -1,0 +1,66 @@
+{
+ "id": "seattle_and_king_county_public_health_do",
+ "building": "b1021",
+ "name": "Seattle & King County Public Health - Downtown Public Health Center",
+ "address": "2124 4th Avenue",
+ "replaces": [
+  "b1021"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.0,
+     -4.5
+    ],
+    [
+     6.5,
+     20.5
+    ],
+    [
+     18.0,
+     7.0
+    ],
+    [
+     -3.0,
+     -10.5
+    ],
+    [
+     0.5,
+     -14.5
+    ],
+    [
+     -1.5,
+     -16.5
+    ],
+    [
+     -5.0,
+     -12.5
+    ],
+    [
+     -9.5,
+     -17.0
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223927918"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

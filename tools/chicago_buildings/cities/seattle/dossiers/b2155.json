@@ -1,0 +1,53 @@
+{
+ "building": "b2155",
+ "name": "James W. Orion Center",
+ "osmRef": "way/1125139811",
+ "layout": {
+  "xz": [
+   181.1,
+   -217.8
+  ],
+  "heightM": 5.0,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -25.0,
+    2.5
+   ],
+   [
+    1.5,
+    25.0
+   ],
+   [
+    25.0,
+    -2.0
+   ],
+   [
+    21.5,
+    -5.0
+   ],
+   [
+    -14.5,
+    -9.5
+   ]
+  ],
+  "areaM2": 945
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "James W. Orion Center",
+  "addr:housenumber": "1828",
+  "addr:street": "Yale Avenue",
+  "building": "yes",
+  "building:levels": "1",
+  "start_date": "1922",
+  "website": "https://youthcare.org/",
+  "amenity": "social_facility"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.0
+ }
+}

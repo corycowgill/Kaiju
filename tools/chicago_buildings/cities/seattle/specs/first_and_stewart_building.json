@@ -1,0 +1,69 @@
+{
+ "id": "first_and_stewart_building",
+ "building": "b208",
+ "name": "First & Stewart Building",
+ "address": "101 Stewart Street",
+ "replaces": [
+  "b208",
+  "b679"
+ ],
+ "heightM": 46.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.5,
+     8.0
+    ],
+    [
+     -8.0,
+     18.5
+    ],
+    [
+     -5.5,
+     20.0
+    ],
+    [
+     15.0,
+     9.0
+    ],
+    [
+     15.0,
+     7.0
+    ],
+    [
+     22.0,
+     3.0
+    ],
+    [
+     8.0,
+     -19.0
+    ],
+    [
+     3.0,
+     -19.5
+    ],
+    [
+     -4.0,
+     -11.5
+    ]
+   ],
+   "min": 0,
+   "top": 46.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231360589"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

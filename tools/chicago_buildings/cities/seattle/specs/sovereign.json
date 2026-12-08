@@ -1,0 +1,56 @@
+{
+ "id": "sovereign",
+ "building": "b885",
+ "name": "Sovereign",
+ "address": "",
+ "replaces": [
+  "b885"
+ ],
+ "heightM": 17.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     2.5,
+     -23.5
+    ],
+    [
+     -22.0,
+     -7.0
+    ],
+    [
+     -3.5,
+     21.5
+    ],
+    [
+     3.5,
+     17.0
+    ],
+    [
+     5.0,
+     19.0
+    ],
+    [
+     22.5,
+     8.0
+    ]
+   ],
+   "min": 0,
+   "top": 17.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/236754238"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,73 @@
+{
+ "building": "b1985",
+ "name": "705 Halmark",
+ "osmRef": "way/231753496",
+ "layout": {
+  "xz": [
+   -258.2,
+   -387.8
+  ],
+  "heightM": 6.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    16.0,
+    2.0
+   ],
+   [
+    16.0,
+    -10.5
+   ],
+   [
+    -6.0,
+    -12.5
+   ],
+   [
+    -6.0,
+    -7.5
+   ],
+   [
+    -15.5,
+    -7.5
+   ],
+   [
+    -15.5,
+    5.5
+   ],
+   [
+    -4.5,
+    5.5
+   ],
+   [
+    -3.5,
+    13.0
+   ],
+   [
+    6.5,
+    13.0
+   ],
+   [
+    7.5,
+    4.5
+   ],
+   [
+    9.5,
+    2.0
+   ]
+  ],
+  "areaM2": 552
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "705 Halmark",
+  "addr:housenumber": "705",
+  "addr:street": "2nd Avenue West",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.5
+ }
+}

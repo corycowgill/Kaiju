@@ -1,0 +1,62 @@
+{
+ "building": "b2065",
+ "name": "Therapeutic Health Services",
+ "osmRef": "way/236755617",
+ "layout": {
+  "xz": [
+   282.0,
+   -70.2
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -22.0,
+    0.0
+   ],
+   [
+    -11.5,
+    17.0
+   ],
+   [
+    1.0,
+    9.0
+   ],
+   [
+    3.0,
+    11.0
+   ],
+   [
+    8.5,
+    8.0
+   ],
+   [
+    7.5,
+    5.0
+   ],
+   [
+    20.0,
+    -3.0
+   ],
+   [
+    10.0,
+    -19.5
+   ]
+  ],
+  "areaM2": 754
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Therapeutic Health Services",
+  "addr:housenumber": "1305",
+  "addr:street": "Seneca Street",
+  "building": "office",
+  "website": "https://ths-wa.org/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0
+ }
+}

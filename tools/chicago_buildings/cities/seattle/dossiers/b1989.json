@@ -1,0 +1,78 @@
+{
+ "building": "b1989",
+ "name": "Fireside Lanai",
+ "osmRef": "way/231753559",
+ "layout": {
+  "xz": [
+   -81.5,
+   -422.5
+  ],
+  "heightM": 6.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    14.0,
+    -12.0
+   ],
+   [
+    14.0,
+    -26.5
+   ],
+   [
+    -13.5,
+    -26.5
+   ],
+   [
+    -13.0,
+    26.5
+   ],
+   [
+    12.5,
+    26.5
+   ],
+   [
+    13.0,
+    12.0
+   ],
+   [
+    -6.0,
+    11.0
+   ],
+   [
+    -6.0,
+    8.5
+   ],
+   [
+    2.0,
+    8.5
+   ],
+   [
+    1.0,
+    -19.5
+   ],
+   [
+    3.5,
+    -19.5
+   ],
+   [
+    3.5,
+    -12.0
+   ]
+  ],
+  "areaM2": 1094
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Fireside Lanai",
+  "addr:housenumber": "901",
+  "addr:street": "5th Avenue North",
+  "building": "yes",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.5
+ }
+}

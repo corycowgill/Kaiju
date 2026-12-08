@@ -1,0 +1,121 @@
+{
+ "id": "onni_south_lake_union",
+ "building": "b80",
+ "name": "Onni South Lake Union",
+ "address": "",
+ "replaces": [
+  "b80"
+ ],
+ "heightM": 129.54,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -44.0,
+     -19.0
+    ],
+    [
+     -44.0,
+     20.5
+    ],
+    [
+     -46.5,
+     34.5
+    ],
+    [
+     -29.0,
+     35.0
+    ],
+    [
+     -28.5,
+     32.5
+    ],
+    [
+     47.5,
+     33.0
+    ],
+    [
+     46.5,
+     -20.0
+    ],
+    [
+     43.5,
+     -35.5
+    ],
+    [
+     29.5,
+     -31.5
+    ],
+    [
+     21.0,
+     -31.0
+    ],
+    [
+     21.5,
+     -11.5
+    ],
+    [
+     16.0,
+     -12.0
+    ],
+    [
+     18.5,
+     -29.0
+    ],
+    [
+     -11.0,
+     -31.0
+    ],
+    [
+     -16.0,
+     -1.0
+    ],
+    [
+     -10.0,
+     0.0
+    ],
+    [
+     -8.0,
+     -13.5
+    ],
+    [
+     9.5,
+     -11.0
+    ],
+    [
+     10.0,
+     9.5
+    ],
+    [
+     -22.0,
+     10.0
+    ],
+    [
+     -18.0,
+     -15.5
+    ],
+    [
+     -21.5,
+     -16.0
+    ],
+    [
+     -21.5,
+     -19.0
+    ]
+   ],
+   "min": 0,
+   "top": 129.54
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

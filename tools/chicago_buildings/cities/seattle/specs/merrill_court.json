@@ -1,0 +1,141 @@
+{
+ "id": "merrill_court",
+ "building": "b897",
+ "name": "Merrill Court",
+ "address": "",
+ "replaces": [
+  "b897"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     12.0,
+     9.5
+    ],
+    [
+     9.0,
+     8.0
+    ],
+    [
+     7.0,
+     8.5
+    ],
+    [
+     7.0,
+     16.5
+    ],
+    [
+     1.5,
+     16.5
+    ],
+    [
+     1.5,
+     10.0
+    ],
+    [
+     3.0,
+     10.0
+    ],
+    [
+     3.0,
+     6.0
+    ],
+    [
+     5.5,
+     4.5
+    ],
+    [
+     4.0,
+     -5.5
+    ],
+    [
+     6.5,
+     -5.5
+    ],
+    [
+     7.5,
+     -7.5
+    ],
+    [
+     5.5,
+     -10.5
+    ],
+    [
+     5.5,
+     -13.0
+    ],
+    [
+     7.0,
+     -13.0
+    ],
+    [
+     7.0,
+     -24.0
+    ],
+    [
+     5.0,
+     -25.5
+    ],
+    [
+     -10.5,
+     -25.5
+    ],
+    [
+     -10.5,
+     11.0
+    ],
+    [
+     -14.0,
+     11.0
+    ],
+    [
+     -12.5,
+     24.0
+    ],
+    [
+     -3.5,
+     25.5
+    ],
+    [
+     -1.5,
+     24.0
+    ],
+    [
+     7.0,
+     23.5
+    ],
+    [
+     10.0,
+     25.5
+    ],
+    [
+     12.0,
+     23.5
+    ],
+    [
+     14.0,
+     23.5
+    ],
+    [
+     14.0,
+     9.0
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

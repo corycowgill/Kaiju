@@ -1,0 +1,48 @@
+{
+ "id": "chardonnay_apartments",
+ "building": "b1166",
+ "name": "Chardonnay Apartments",
+ "address": "203 Bellevue Avenue East",
+ "replaces": [
+  "b1166"
+ ],
+ "heightM": 13.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     19.0,
+     -10.0
+    ],
+    [
+     -18.5,
+     -9.5
+    ],
+    [
+     -18.5,
+     9.5
+    ],
+    [
+     19.0,
+     9.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206048448"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

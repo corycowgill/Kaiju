@@ -1,0 +1,48 @@
+{
+ "id": "ywca_opportunity_place",
+ "building": "b2243",
+ "name": "YWCA Opportunity Place",
+ "address": "",
+ "replaces": [
+  "b2243"
+ ],
+ "heightM": 3.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.5,
+     -30.0
+    ],
+    [
+     -31.5,
+     -5.5
+    ],
+    [
+     10.0,
+     30.5
+    ],
+    [
+     31.0,
+     6.0
+    ]
+   ],
+   "min": 0,
+   "top": 3.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223928482"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,97 @@
+{
+ "building": "b2016",
+ "name": "Metro Communications Center",
+ "osmRef": "way/23780968",
+ "layout": {
+  "xz": [
+   240.3,
+   394.3
+  ],
+  "heightM": 6.5,
+  "levels": 2,
+  "heightSource": "heuristic:neighbour-median+sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -27.0,
+    4.5
+   ],
+   [
+    -27.0,
+    13.5
+   ],
+   [
+    -23.5,
+    13.5
+   ],
+   [
+    -22.5,
+    15.5
+   ],
+   [
+    -9.5,
+    18.5
+   ],
+   [
+    18.0,
+    18.5
+   ],
+   [
+    18.5,
+    16.0
+   ],
+   [
+    21.5,
+    15.5
+   ],
+   [
+    21.5,
+    9.5
+   ],
+   [
+    26.0,
+    5.0
+   ],
+   [
+    26.5,
+    -0.5
+   ],
+   [
+    24.0,
+    -1.5
+   ],
+   [
+    24.0,
+    -11.5
+   ],
+   [
+    -5.5,
+    -11.5
+   ],
+   [
+    -7.0,
+    -18.0
+   ],
+   [
+    -22.5,
+    -18.0
+   ],
+   [
+    -22.5,
+    3.0
+   ]
+  ],
+  "areaM2": 1507
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Metro Communications Center",
+  "addr:housenumber": "1263",
+  "addr:street": "6th Avenue South",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.5
+ }
+}

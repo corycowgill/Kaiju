@@ -1,0 +1,87 @@
+{
+ "id": "the_tower_building",
+ "building": "b149",
+ "name": "The Tower Building",
+ "address": "",
+ "replaces": [
+  "b149"
+ ],
+ "heightM": 66.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.0,
+     -2.0
+    ],
+    [
+     -17.0,
+     11.0
+    ],
+    [
+     -9.0,
+     17.0
+    ],
+    [
+     -11.0,
+     19.0
+    ],
+    [
+     -2.0,
+     27.5
+    ],
+    [
+     26.5,
+     10.0
+    ],
+    [
+     27.0,
+     4.5
+    ],
+    [
+     19.5,
+     -3.5
+    ],
+    [
+     20.5,
+     -4.5
+    ],
+    [
+     16.5,
+     -8.5
+    ],
+    [
+     17.5,
+     -10.0
+    ],
+    [
+     4.5,
+     -24.0
+    ],
+    [
+     -1.0,
+     -23.0
+    ],
+    [
+     -5.5,
+     -26.5
+    ]
+   ],
+   "min": 0,
+   "top": 66.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223937046"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

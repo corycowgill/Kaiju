@@ -1,0 +1,88 @@
+{
+ "id": "cora",
+ "building": "b2046",
+ "name": "Cora",
+ "address": "19 West Harrison Street",
+ "replaces": [
+  "b2046"
+ ],
+ "heightM": 6.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.5,
+     -18.5
+    ],
+    [
+     -18.0,
+     -6.5
+    ],
+    [
+     -16.0,
+     -6.5
+    ],
+    [
+     -18.0,
+     18.0
+    ],
+    [
+     -6.5,
+     18.0
+    ],
+    [
+     -6.5,
+     15.0
+    ],
+    [
+     -2.5,
+     15.0
+    ],
+    [
+     -3.0,
+     18.0
+    ],
+    [
+     16.0,
+     18.0
+    ],
+    [
+     16.0,
+     11.0
+    ],
+    [
+     5.5,
+     11.0
+    ],
+    [
+     5.5,
+     -1.5
+    ],
+    [
+     18.0,
+     -1.5
+    ],
+    [
+     18.5,
+     -18.0
+    ]
+   ],
+   "min": 0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231761500"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

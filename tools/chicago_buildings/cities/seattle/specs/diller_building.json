@@ -1,0 +1,50 @@
+{
+ "id": "diller_building",
+ "building": "b1003",
+ "name": "Diller Building",
+ "address": "",
+ "replaces": [
+  "b1003"
+ ],
+ "heightM": 15.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     8.0,
+     -20.0
+    ],
+    [
+     -20.5,
+     -2.5
+    ],
+    [
+     -7.5,
+     19.0
+    ],
+    [
+     21.0,
+     2.0
+    ]
+   ],
+   "min": 0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/232079820",
+  "Wikidata Q7730193",
+  "Wikipedia: The Diller Hotel"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,55 @@
+{
+ "id": "the_omeros_building",
+ "building": "b662",
+ "name": "The Omeros Building",
+ "address": "",
+ "replaces": [
+  "b662"
+ ],
+ "heightM": 20.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#557a70",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     29.0,
+     60.5
+    ],
+    [
+     56.5,
+     37.5
+    ],
+    [
+     -25.0,
+     -62.5
+    ],
+    [
+     -50.0,
+     -42.5
+    ],
+    [
+     -45.5,
+     -37.5
+    ],
+    [
+     -52.0,
+     -32.0
+    ]
+   ],
+   "min": 0,
+   "top": 20.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/144481645"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

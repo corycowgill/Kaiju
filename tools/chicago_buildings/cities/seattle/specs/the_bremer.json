@@ -1,0 +1,72 @@
+{
+ "id": "the_bremer",
+ "building": "b1127",
+ "name": "The Bremer",
+ "address": "2905 1st Avenue",
+ "replaces": [
+  "b1127"
+ ],
+ "heightM": 14.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.0,
+     1.5
+    ],
+    [
+     -12.5,
+     11.5
+    ],
+    [
+     -5.5,
+     1.5
+    ],
+    [
+     -10.0,
+     -2.5
+    ],
+    [
+     -2.5,
+     -11.0
+    ],
+    [
+     4.5,
+     -5.0
+    ],
+    [
+     -11.0,
+     13.5
+    ],
+    [
+     2.5,
+     25.5
+    ],
+    [
+     25.0,
+     -0.5
+    ],
+    [
+     -3.0,
+     -24.5
+    ]
+   ],
+   "min": 0,
+   "top": 14.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223789671"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

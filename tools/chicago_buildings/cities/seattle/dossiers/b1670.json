@@ -1,0 +1,79 @@
+{
+ "building": "b1670",
+ "name": "The Starbird",
+ "osmRef": "way/206623455",
+ "layout": {
+  "xz": [
+   291.2,
+   -132.9
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    6.0,
+    -8.5
+   ],
+   [
+    6.0,
+    -3.5
+   ],
+   [
+    4.0,
+    -3.5
+   ],
+   [
+    4.0,
+    -8.5
+   ],
+   [
+    -10.5,
+    -9.0
+   ],
+   [
+    -10.0,
+    9.0
+   ],
+   [
+    3.0,
+    8.5
+   ],
+   [
+    4.0,
+    3.0
+   ],
+   [
+    6.0,
+    2.5
+   ],
+   [
+    6.0,
+    8.0
+   ],
+   [
+    10.0,
+    8.0
+   ],
+   [
+    10.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 325
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Starbird",
+  "addr:housenumber": "1512",
+  "addr:street": "Boylston Avenue",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1910"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.5
+ }
+}

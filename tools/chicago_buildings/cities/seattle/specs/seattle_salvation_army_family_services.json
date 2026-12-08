@@ -1,0 +1,95 @@
+{
+ "id": "seattle_salvation_army_family_services",
+ "building": "b1509",
+ "name": "Seattle Salvation Army Family Services",
+ "address": "1101 Pike Street",
+ "replaces": [
+  "b1509"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     27.5,
+     12.0
+    ],
+    [
+     16.5,
+     -6.5
+    ],
+    [
+     13.5,
+     -5.0
+    ],
+    [
+     11.5,
+     -8.5
+    ],
+    [
+     3.0,
+     -3.0
+    ],
+    [
+     5.0,
+     0.0
+    ],
+    [
+     2.0,
+     2.0
+    ],
+    [
+     -4.0,
+     -8.0
+    ],
+    [
+     -2.0,
+     -9.5
+    ],
+    [
+     -4.5,
+     -13.5
+    ],
+    [
+     -7.0,
+     -12.0
+    ],
+    [
+     -13.0,
+     -22.0
+    ],
+    [
+     -28.5,
+     -12.5
+    ],
+    [
+     -0.5,
+     31.5
+    ],
+    [
+     5.5,
+     28.0
+    ],
+    [
+     4.5,
+     26.0
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/236754243"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

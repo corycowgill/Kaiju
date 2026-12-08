@@ -1,0 +1,68 @@
+{
+ "id": "seattle_unity",
+ "building": "b1458",
+ "name": "Seattle Unity",
+ "address": "200 8th Avenue North",
+ "replaces": [
+  "b1458"
+ ],
+ "heightM": 11.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     -9.5
+    ],
+    [
+     -18.5,
+     6.5
+    ],
+    [
+     -16.0,
+     8.5
+    ],
+    [
+     12.0,
+     9.0
+    ],
+    [
+     12.0,
+     7.5
+    ],
+    [
+     18.0,
+     7.5
+    ],
+    [
+     18.0,
+     -5.0
+    ],
+    [
+     -3.0,
+     -5.0
+    ],
+    [
+     -3.0,
+     -9.5
+    ]
+   ],
+   "min": 0,
+   "top": 11.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1033712460"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

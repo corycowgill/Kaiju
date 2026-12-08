@@ -1,0 +1,48 @@
+{
+ "id": "coach_house",
+ "building": "b978",
+ "name": "Coach House",
+ "address": "726 Boylston Avenue East",
+ "replaces": [
+  "b978"
+ ],
+ "heightM": 15.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.5,
+     -12.0
+    ],
+    [
+     -13.0,
+     -11.5
+    ],
+    [
+     -13.5,
+     11.0
+    ],
+    [
+     13.5,
+     12.0
+    ]
+   ],
+   "min": 0,
+   "top": 15.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206081708"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,61 @@
+{
+ "building": "b1115",
+ "name": "Lani Kai",
+ "osmRef": "way/231753242",
+ "layout": {
+  "xz": [
+   -197.1,
+   -410.5
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -5.5,
+    15.0
+   ],
+   [
+    6.5,
+    15.0
+   ],
+   [
+    6.5,
+    -15.5
+   ],
+   [
+    -5.5,
+    -15.5
+   ],
+   [
+    -5.5,
+    -8.0
+   ],
+   [
+    -3.5,
+    -8.0
+   ],
+   [
+    -3.0,
+    -1.5
+   ],
+   [
+    -5.5,
+    -1.5
+   ]
+  ],
+  "areaM2": 351
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lani Kai",
+  "addr:housenumber": "23",
+  "addr:street": "Aloha Street",
+  "building": "residential"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

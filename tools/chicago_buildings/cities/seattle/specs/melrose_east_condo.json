@@ -1,0 +1,104 @@
+{
+ "id": "melrose_east_condo",
+ "building": "b1681",
+ "name": "Melrose East Condo",
+ "address": "",
+ "replaces": [
+  "b1681"
+ ],
+ "heightM": 9.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     16.5,
+     13.5
+    ],
+    [
+     11.0,
+     13.5
+    ],
+    [
+     11.0,
+     16.0
+    ],
+    [
+     7.0,
+     16.0
+    ],
+    [
+     7.0,
+     18.5
+    ],
+    [
+     1.0,
+     18.5
+    ],
+    [
+     0.0,
+     -16.0
+    ],
+    [
+     3.5,
+     -16.0
+    ],
+    [
+     3.5,
+     -18.5
+    ],
+    [
+     -0.5,
+     -18.5
+    ],
+    [
+     -3.0,
+     -31.5
+    ],
+    [
+     -16.5,
+     -31.5
+    ],
+    [
+     -16.0,
+     31.5
+    ],
+    [
+     7.5,
+     31.0
+    ],
+    [
+     7.5,
+     23.0
+    ],
+    [
+     11.5,
+     23.0
+    ],
+    [
+     11.5,
+     17.5
+    ],
+    [
+     16.5,
+     17.5
+    ]
+   ],
+   "min": 0,
+   "top": 9.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206048388"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

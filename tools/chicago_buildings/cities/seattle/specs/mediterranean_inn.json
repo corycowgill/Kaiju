@@ -1,0 +1,80 @@
+{
+ "id": "mediterranean_inn",
+ "building": "b881",
+ "name": "Mediterranean Inn",
+ "address": "425 Queen Anne Avenue North",
+ "replaces": [
+  "b881"
+ ],
+ "heightM": 17.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.5,
+     2.0
+    ],
+    [
+     -18.5,
+     10.0
+    ],
+    [
+     -19.5,
+     26.5
+    ],
+    [
+     16.5,
+     26.5
+    ],
+    [
+     17.5,
+     13.5
+    ],
+    [
+     13.0,
+     9.5
+    ],
+    [
+     17.5,
+     8.5
+    ],
+    [
+     17.5,
+     -13.0
+    ],
+    [
+     20.5,
+     -16.5
+    ],
+    [
+     20.5,
+     -23.5
+    ],
+    [
+     16.0,
+     -27.0
+    ],
+    [
+     -19.0,
+     -26.5
+    ]
+   ],
+   "min": 0,
+   "top": 17.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/3126617"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

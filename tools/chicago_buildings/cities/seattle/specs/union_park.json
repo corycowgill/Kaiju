@@ -1,0 +1,123 @@
+{
+ "id": "union_park",
+ "building": "b510",
+ "name": "Union Park",
+ "address": "",
+ "replaces": [
+  "b510"
+ ],
+ "heightM": 23.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.0,
+     -19.0
+    ],
+    [
+     -17.5,
+     -16.5
+    ],
+    [
+     -20.0,
+     -15.0
+    ],
+    [
+     -18.0,
+     -11.5
+    ],
+    [
+     -21.5,
+     -9.5
+    ],
+    [
+     -19.5,
+     -6.5
+    ],
+    [
+     -16.0,
+     -8.5
+    ],
+    [
+     -14.5,
+     -5.5
+    ],
+    [
+     -12.5,
+     -7.0
+    ],
+    [
+     11.0,
+     30.5
+    ],
+    [
+     13.0,
+     29.5
+    ],
+    [
+     14.0,
+     31.0
+    ],
+    [
+     28.0,
+     22.0
+    ],
+    [
+     5.0,
+     -15.5
+    ],
+    [
+     6.5,
+     -16.5
+    ],
+    [
+     0.5,
+     -26.5
+    ],
+    [
+     -9.0,
+     -26.5
+    ],
+    [
+     -9.0,
+     -23.5
+    ],
+    [
+     -11.5,
+     -23.5
+    ],
+    [
+     -12.5,
+     -26.5
+    ],
+    [
+     -22.0,
+     -26.5
+    ],
+    [
+     -24.5,
+     -22.0
+    ],
+    [
+     -21.5,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 23.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/236755627"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,60 @@
+{
+ "id": "belmont",
+ "building": "b923",
+ "name": "Belmont",
+ "address": "516 East Union Street",
+ "replaces": [
+  "b923"
+ ],
+ "heightM": 16.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -0.5
+    ],
+    [
+     -13.0,
+     15.5
+    ],
+    [
+     13.5,
+     15.0
+    ],
+    [
+     13.0,
+     -15.5
+    ],
+    [
+     -3.5,
+     -15.5
+    ],
+    [
+     -3.5,
+     -2.0
+    ],
+    [
+     -1.5,
+     -0.5
+    ]
+   ],
+   "min": 0,
+   "top": 16.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/236754229"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

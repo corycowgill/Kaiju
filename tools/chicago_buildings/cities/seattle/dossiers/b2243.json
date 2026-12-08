@@ -1,0 +1,46 @@
+{
+ "building": "b2243",
+ "name": "YWCA Opportunity Place",
+ "osmRef": "way/223928482",
+ "layout": {
+  "xz": [
+   14.2,
+   -103.5
+  ],
+  "heightM": 3.5,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -10.5,
+    -30.0
+   ],
+   [
+    -31.5,
+    -5.5
+   ],
+   [
+    10.0,
+    30.5
+   ],
+   [
+    31.0,
+    6.0
+   ]
+  ],
+  "areaM2": 1773
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "YWCA Opportunity Place",
+  "building": "yes",
+  "building:levels": "7",
+  "start_date": "2003",
+  "website": "https://www.ywcaworks.org/locations/opportunity-place"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 3.5
+ }
+}

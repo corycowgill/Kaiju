@@ -1,0 +1,56 @@
+{
+ "id": "bradbury_apartments",
+ "building": "b1236",
+ "name": "Bradbury Apartments",
+ "address": "718 Cherry Street",
+ "replaces": [
+  "b1236"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.0,
+     -19.5
+    ],
+    [
+     -17.0,
+     -11.0
+    ],
+    [
+     2.0,
+     20.0
+    ],
+    [
+     17.5,
+     10.5
+    ],
+    [
+     15.0,
+     6.5
+    ],
+    [
+     13.5,
+     7.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/338073572"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,55 @@
+{
+ "id": "ellington_condominiums_i",
+ "building": "b245",
+ "name": "Ellington Condominiums I",
+ "address": "2701 1st Avenue",
+ "replaces": [
+  "b245"
+ ],
+ "heightM": 40.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.5,
+     -20.0
+    ],
+    [
+     -15.5,
+     -3.0
+    ],
+    [
+     -21.0,
+     5.0
+    ],
+    [
+     -1.5,
+     21.0
+    ],
+    [
+     21.0,
+     -3.0
+    ],
+    [
+     15.5,
+     -10.0
+    ]
+   ],
+   "min": 0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223916459"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

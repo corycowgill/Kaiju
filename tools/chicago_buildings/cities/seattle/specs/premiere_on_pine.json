@@ -1,0 +1,94 @@
+{
+ "id": "premiere_on_pine",
+ "building": "b72",
+ "name": "Premiere on Pine",
+ "address": "815 Pine Street",
+ "replaces": [
+  "b72"
+ ],
+ "heightM": 130.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#2f414f",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.0,
+     -2.5
+    ],
+    [
+     -9.0,
+     23.0
+    ],
+    [
+     -7.0,
+     22.0
+    ],
+    [
+     -5.0,
+     25.5
+    ],
+    [
+     22.0,
+     8.5
+    ],
+    [
+     20.5,
+     6.0
+    ],
+    [
+     18.0,
+     7.5
+    ],
+    [
+     17.0,
+     5.5
+    ],
+    [
+     22.0,
+     2.5
+    ],
+    [
+     17.5,
+     -5.5
+    ],
+    [
+     19.5,
+     -7.0
+    ],
+    [
+     17.0,
+     -10.5
+    ],
+    [
+     15.0,
+     -9.0
+    ],
+    [
+     5.5,
+     -26.0
+    ],
+    [
+     -23.0,
+     -7.0
+    ]
+   ],
+   "min": 0,
+   "top": 130.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/44598313",
+  "Wikidata Q4827372",
+  "Wikipedia: Premiere on Pine"
+ ],
+ "review": "OSM colour #2f414f, material glass."
+}

@@ -1,0 +1,56 @@
+{
+ "id": "viewpoint",
+ "building": "b337",
+ "name": "Viewpoint",
+ "address": "2401 Elliott Avenue",
+ "replaces": [
+  "b337"
+ ],
+ "heightM": 29.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#dcd0c0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -44.5,
+     -14.5
+    ],
+    [
+     19.5,
+     41.5
+    ],
+    [
+     40.0,
+     19.5
+    ],
+    [
+     32.5,
+     8.0
+    ],
+    [
+     34.5,
+     5.5
+    ],
+    [
+     -20.0,
+     -42.0
+    ]
+   ],
+   "min": 0,
+   "top": 29.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223920789"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

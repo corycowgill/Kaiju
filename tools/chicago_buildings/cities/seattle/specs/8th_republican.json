@@ -1,0 +1,142 @@
+{
+ "id": "8th_republican",
+ "building": "b753",
+ "name": "8th + Republican",
+ "address": "430 8th Avenue North",
+ "replaces": [
+  "b753"
+ ],
+ "heightM": 19.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.46,
+     -22.18
+    ],
+    [
+     -18.37,
+     -46.61
+    ],
+    [
+     8.74,
+     -46.54
+    ],
+    [
+     8.74,
+     -45.65
+    ],
+    [
+     12.22,
+     -45.64
+    ],
+    [
+     12.22,
+     -46.53
+    ],
+    [
+     18.11,
+     -46.5
+    ],
+    [
+     18.02,
+     -15.29
+    ],
+    [
+     10.38,
+     24.88
+    ],
+    [
+     6.55,
+     45.0
+    ],
+    [
+     -3.8,
+     43.05
+    ],
+    [
+     -3.39,
+     40.93
+    ],
+    [
+     -5.89,
+     40.45
+    ],
+    [
+     -6.3,
+     42.58
+    ],
+    [
+     -14.65,
+     41.0
+    ],
+    [
+     -16.53,
+     40.64
+    ],
+    [
+     -5.06,
+     -19.65
+    ]
+   ],
+   "min": 0.0,
+   "top": 28.8
+  },
+  {
+   "poly": [
+    [
+     -14.65,
+     41.0
+    ],
+    [
+     -14.65,
+     45.27
+    ],
+    [
+     10.31,
+     45.35
+    ],
+    [
+     10.38,
+     24.88
+    ],
+    [
+     6.55,
+     45.0
+    ],
+    [
+     -3.8,
+     43.05
+    ],
+    [
+     -3.39,
+     40.93
+    ],
+    [
+     -5.89,
+     40.45
+    ],
+    [
+     -6.3,
+     42.58
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/362807971"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

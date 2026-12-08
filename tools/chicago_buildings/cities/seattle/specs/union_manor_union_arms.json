@@ -1,0 +1,80 @@
+{
+ "id": "union_manor_union_arms",
+ "building": "b1228",
+ "name": "Union Manor;Union Arms",
+ "address": "604 East Union Street",
+ "replaces": [
+  "b1228"
+ ],
+ "heightM": 14.4,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.94,
+     -8.87
+    ],
+    [
+     -13.85,
+     3.19
+    ],
+    [
+     -15.57,
+     3.2
+    ],
+    [
+     -15.56,
+     5.34
+    ],
+    [
+     16.23,
+     5.12
+    ],
+    [
+     16.21,
+     2.98
+    ],
+    [
+     14.47,
+     2.99
+    ],
+    [
+     14.38,
+     -9.07
+    ],
+    [
+     30.58,
+     -9.19
+    ],
+    [
+     30.81,
+     22.25
+    ],
+    [
+     -30.01,
+     22.7
+    ],
+    [
+     -30.24,
+     -8.75
+    ]
+   ],
+   "min": 0.0,
+   "top": 14.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/236754239"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

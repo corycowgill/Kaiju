@@ -1,0 +1,46 @@
+{
+ "building": "b2124",
+ "name": "Hirabayashi Place",
+ "osmRef": "way/340368689",
+ "layout": {
+  "xz": [
+   209.1,
+   182.6
+  ],
+  "heightM": 5.5,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    -18.5
+   ],
+   [
+    -18.0,
+    18.0
+   ],
+   [
+    18.5,
+    18.0
+   ],
+   [
+    18.5,
+    -18.5
+   ]
+  ],
+  "areaM2": 1323
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hirabayashi Place",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "2016",
+  "website": "https://www.hirabayashiplaceapts.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.5
+ }
+}

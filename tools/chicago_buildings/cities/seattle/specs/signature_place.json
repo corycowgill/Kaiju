@@ -1,0 +1,80 @@
+{
+ "id": "signature_place",
+ "building": "b1982",
+ "name": "Signature Place",
+ "address": "",
+ "replaces": [
+  "b1982"
+ ],
+ "heightM": 6.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -13.5
+    ],
+    [
+     -12.5,
+     10.0
+    ],
+    [
+     -2.5,
+     10.0
+    ],
+    [
+     -2.5,
+     12.0
+    ],
+    [
+     0.5,
+     12.0
+    ],
+    [
+     0.5,
+     10.0
+    ],
+    [
+     7.5,
+     10.0
+    ],
+    [
+     6.5,
+     12.5
+    ],
+    [
+     9.5,
+     13.0
+    ],
+    [
+     10.0,
+     10.5
+    ],
+    [
+     13.0,
+     10.5
+    ],
+    [
+     13.0,
+     -12.5
+    ]
+   ],
+   "min": 0,
+   "top": 6.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231753830"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

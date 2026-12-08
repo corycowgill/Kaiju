@@ -1,0 +1,79 @@
+{
+ "id": "puget_sound_plaza",
+ "building": "b110",
+ "name": "Puget Sound Plaza",
+ "address": "1325 4th Avenue",
+ "replaces": [
+  "b110",
+  "b764",
+  "b765"
+ ],
+ "heightM": 88.5,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.56,
+     -34.05
+    ],
+    [
+     -19.83,
+     -29.5
+    ],
+    [
+     -27.22,
+     -24.88
+    ],
+    [
+     10.49,
+     35.13
+    ],
+    [
+     25.87,
+     25.53
+    ],
+    [
+     10.75,
+     1.48
+    ],
+    [
+     13.52,
+     -0.26
+    ],
+    [
+     11.26,
+     -3.85
+    ],
+    [
+     5.35,
+     -13.25
+    ],
+    [
+     3.24,
+     -16.62
+    ],
+    [
+     -0.25,
+     -14.44
+    ]
+   ],
+   "min": 0.0,
+   "top": 43.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/223171640",
+  "Wikidata Q7258933",
+  "Wikipedia: Puget Sound Plaza"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

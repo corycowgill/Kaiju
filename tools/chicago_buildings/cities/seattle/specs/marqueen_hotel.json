@@ -1,0 +1,48 @@
+{
+ "id": "marqueen_hotel",
+ "building": "b1237",
+ "name": "MarQueen Hotel",
+ "address": "600 Queen Anne Avenue North",
+ "replaces": [
+  "b1237"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     -37.5
+    ],
+    [
+     -19.0,
+     37.5
+    ],
+    [
+     18.0,
+     37.5
+    ],
+    [
+     18.5,
+     -37.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/333906054"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

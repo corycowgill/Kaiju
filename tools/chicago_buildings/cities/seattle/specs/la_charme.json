@@ -1,0 +1,68 @@
+{
+ "id": "la_charme",
+ "building": "b1514",
+ "name": "La Charme",
+ "address": "637 3rd Avenue West",
+ "replaces": [
+  "b1514"
+ ],
+ "heightM": 10.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     -17.5
+    ],
+    [
+     -18.0,
+     0.0
+    ],
+    [
+     -15.5,
+     0.0
+    ],
+    [
+     -15.5,
+     12.5
+    ],
+    [
+     -12.0,
+     12.5
+    ],
+    [
+     -12.0,
+     17.0
+    ],
+    [
+     17.5,
+     17.0
+    ],
+    [
+     18.0,
+     -11.5
+    ],
+    [
+     12.5,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 10.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/231753492"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

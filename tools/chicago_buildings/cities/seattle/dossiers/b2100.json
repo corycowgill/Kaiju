@@ -1,0 +1,54 @@
+{
+ "building": "b2100",
+ "name": "Willamette Dental Group",
+ "osmRef": "way/231664568",
+ "layout": {
+  "xz": [
+   -4.7,
+   -245.4
+  ],
+  "heightM": 5.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.0,
+    -11.0
+   ],
+   [
+    -15.0,
+    10.5
+   ],
+   [
+    -11.0,
+    10.5
+   ],
+   [
+    -11.0,
+    7.5
+   ],
+   [
+    15.5,
+    8.0
+   ],
+   [
+    15.5,
+    -10.5
+   ]
+  ],
+  "areaM2": 575
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Willamette Dental Group",
+  "addr:housenumber": "133",
+  "addr:street": "Dexter Avenue North",
+  "building": "yes",
+  "start_date": "1931"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.5
+ }
+}

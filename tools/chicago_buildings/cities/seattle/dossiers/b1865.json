@@ -1,0 +1,109 @@
+{
+ "building": "b1865",
+ "name": "Century Apartments",
+ "osmRef": "way/231753506",
+ "layout": {
+  "xz": [
+   -101.2,
+   -387.6
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.5,
+    -9.0
+   ],
+   [
+    -16.5,
+    7.5
+   ],
+   [
+    -8.5,
+    7.5
+   ],
+   [
+    -8.5,
+    3.0
+   ],
+   [
+    -4.0,
+    3.0
+   ],
+   [
+    -4.0,
+    8.0
+   ],
+   [
+    4.0,
+    8.0
+   ],
+   [
+    4.0,
+    3.5
+   ],
+   [
+    8.0,
+    3.5
+   ],
+   [
+    8.0,
+    8.5
+   ],
+   [
+    16.5,
+    8.5
+   ],
+   [
+    16.0,
+    -8.0
+   ],
+   [
+    8.0,
+    -8.0
+   ],
+   [
+    8.0,
+    -3.5
+   ],
+   [
+    4.5,
+    -3.0
+   ],
+   [
+    4.0,
+    -8.5
+   ],
+   [
+    -4.0,
+    -8.0
+   ],
+   [
+    -4.0,
+    -4.0
+   ],
+   [
+    -8.0,
+    -4.0
+   ],
+   [
+    -8.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 460
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Century Apartments",
+  "addr:housenumber": "715",
+  "addr:street": "4th Avenue North",
+  "building": "residential"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0
+ }
+}

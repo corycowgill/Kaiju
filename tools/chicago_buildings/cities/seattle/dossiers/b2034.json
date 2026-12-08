@@ -1,0 +1,86 @@
+{
+ "building": "b2034",
+ "name": "Oslo",
+ "osmRef": "way/900142658",
+ "layout": {
+  "xz": [
+   234.1,
+   -288.6
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.0,
+    7.5
+   ],
+   [
+    8.0,
+    7.5
+   ],
+   [
+    8.5,
+    4.5
+   ],
+   [
+    8.5,
+    7.5
+   ],
+   [
+    15.5,
+    7.5
+   ],
+   [
+    15.5,
+    -8.0
+   ],
+   [
+    8.5,
+    -8.0
+   ],
+   [
+    8.5,
+    -5.0
+   ],
+   [
+    6.5,
+    -6.5
+   ],
+   [
+    -7.0,
+    -6.5
+   ],
+   [
+    -7.0,
+    -4.5
+   ],
+   [
+    -8.5,
+    -4.5
+   ],
+   [
+    -8.5,
+    -8.0
+   ],
+   [
+    -16.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 456
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Oslo",
+  "addr:housenumber": "323",
+  "addr:street": "Melrose Avenue East",
+  "building": "apartments",
+  "building:levels": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0
+ }
+}

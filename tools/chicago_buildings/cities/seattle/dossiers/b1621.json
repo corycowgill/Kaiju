@@ -1,0 +1,65 @@
+{
+ "building": "b1621",
+ "name": "Frances Court",
+ "osmRef": "way/231753209",
+ "layout": {
+  "xz": [
+   -199.7,
+   -409.8
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -5.5,
+    4.5
+   ],
+   [
+    -2.0,
+    6.0
+   ],
+   [
+    -2.0,
+    18.5
+   ],
+   [
+    4.0,
+    18.5
+   ],
+   [
+    5.5,
+    -18.5
+   ],
+   [
+    -5.5,
+    -18.5
+   ],
+   [
+    -5.5,
+    -9.0
+   ],
+   [
+    -3.0,
+    -7.5
+   ],
+   [
+    -5.5,
+    -5.0
+   ]
+  ],
+  "areaM2": 328
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Frances Court",
+  "addr:housenumber": "19",
+  "addr:street": "Aloha Street",
+  "building": "residential"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

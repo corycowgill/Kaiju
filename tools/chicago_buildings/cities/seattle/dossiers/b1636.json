@@ -1,0 +1,70 @@
+{
+ "building": "b1636",
+ "name": "Pastoral Outreach Center",
+ "osmRef": "way/338073578",
+ "layout": {
+  "xz": [
+   254.9,
+   35.0
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -1.5,
+    17.0
+   ],
+   [
+    8.5,
+    11.0
+   ],
+   [
+    5.0,
+    5.0
+   ],
+   [
+    12.0,
+    3.5
+   ],
+   [
+    7.0,
+    -8.0
+   ],
+   [
+    5.5,
+    -7.0
+   ],
+   [
+    3.0,
+    -11.0
+   ],
+   [
+    -3.0,
+    -7.5
+   ],
+   [
+    -6.0,
+    -12.5
+   ],
+   [
+    -16.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 443
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Pastoral Outreach Center",
+  "addr:housenumber": "907",
+  "addr:street": "Columbia Street",
+  "building": "cathedral",
+  "building:use": "religious"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

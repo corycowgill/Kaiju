@@ -1,0 +1,64 @@
+{
+ "id": "the_hillsborough",
+ "building": "b1086",
+ "name": "The Hillsborough",
+ "address": "740 Bellevue Avenue East",
+ "replaces": [
+  "b1086"
+ ],
+ "heightM": 14.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e2d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     12.0,
+     -15.0
+    ],
+    [
+     -2.5,
+     -13.5
+    ],
+    [
+     -2.5,
+     -9.0
+    ],
+    [
+     -12.0,
+     -9.5
+    ],
+    [
+     -12.5,
+     9.0
+    ],
+    [
+     -3.0,
+     9.0
+    ],
+    [
+     -2.5,
+     13.0
+    ],
+    [
+     12.0,
+     15.5
+    ]
+   ],
+   "min": 0,
+   "top": 14.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/206081831"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

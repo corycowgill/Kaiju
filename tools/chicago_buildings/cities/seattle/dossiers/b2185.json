@@ -1,0 +1,46 @@
+{
+ "building": "b2185",
+ "name": "Niwa",
+ "osmRef": "way/1355840494",
+ "layout": {
+  "xz": [
+   -199.7,
+   -341.0
+  ],
+  "heightM": 4.5,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.5,
+    -15.5
+   ],
+   [
+    -19.0,
+    15.5
+   ],
+   [
+    18.5,
+    15.5
+   ],
+   [
+    19.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 1153
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Niwa",
+  "addr:housenumber": "513",
+  "addr:street": "1st Avenue North",
+  "building": "apartments",
+  "start_date": "2024"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 4.5
+ }
+}

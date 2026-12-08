@@ -1,0 +1,68 @@
+{
+ "building": "b2253",
+ "name": "76",
+ "osmRef": "way/231714827",
+ "layout": {
+  "xz": [
+   -109.0,
+   -229.8
+  ],
+  "heightM": 3.0,
+  "levels": 1,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -2.5,
+    -4.5
+   ],
+   [
+    -11.0,
+    5.0
+   ],
+   [
+    -10.5,
+    19.0
+   ],
+   [
+    3.0,
+    19.0
+   ],
+   [
+    6.5,
+    12.0
+   ],
+   [
+    9.5,
+    12.0
+   ],
+   [
+    11.0,
+    -18.5
+   ],
+   [
+    4.0,
+    -11.0
+   ],
+   [
+    7.5,
+    -4.5
+   ]
+  ],
+  "areaM2": 467
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "76",
+  "addr:housenumber": "351",
+  "addr:street": "Broad Street",
+  "building": "yes",
+  "start_date": "1948",
+  "website": "https://www.76.com/station/U76-DEALIN-INC-0000803136/",
+  "amenity": "fuel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 3.0
+ }
+}

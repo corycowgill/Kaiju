@@ -1,0 +1,47 @@
+{
+ "building": "b1578",
+ "name": "The Stonecliff",
+ "osmRef": "way/223916458",
+ "layout": {
+  "xz": [
+   -67.7,
+   -201.5
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    4.0,
+    -17.0
+   ],
+   [
+    -16.0,
+    6.0
+   ],
+   [
+    -4.0,
+    16.5
+   ],
+   [
+    16.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 486
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Stonecliff",
+  "addr:housenumber": "2602",
+  "addr:street": "4th Avenue",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1923"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "id": "seattle_center_exhibition_hall",
+ "building": "b514",
+ "name": "Seattle Center Exhibition Hall",
+ "address": "301 Mercer Street",
+ "replaces": [
+  "b514"
+ ],
+ "heightM": 18.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -54.5,
+     -56.5
+    ],
+    [
+     -55.0,
+     -7.5
+    ],
+    [
+     -56.5,
+     -7.5
+    ],
+    [
+     -57.5,
+     5.5
+    ],
+    [
+     -55.0,
+     5.5
+    ],
+    [
+     -55.0,
+     11.0
+    ],
+    [
+     -57.5,
+     24.0
+    ],
+    [
+     -55.0,
+     24.0
+    ],
+    [
+     -55.0,
+     36.0
+    ],
+    [
+     -49.0,
+     36.0
+    ],
+    [
+     -49.0,
+     56.0
+    ],
+    [
+     -33.5,
+     56.0
+    ],
+    [
+     -33.5,
+     36.5
+    ],
+    [
+     -42.5,
+     36.0
+    ],
+    [
+     56.0,
+     36.5
+    ],
+    [
+     56.5,
+     -44.0
+    ],
+    [
+     36.0,
+     -44.5
+    ],
+    [
+     36.0,
+     -56.0
+    ],
+    [
+     32.5,
+     -56.0
+    ],
+    [
+     32.5,
+     -44.0
+    ],
+    [
+     -18.5,
+     -44.5
+    ],
+    [
+     -18.0,
+     -56.0
+    ]
+   ],
+   "min": 0,
+   "top": 18.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/56629742"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

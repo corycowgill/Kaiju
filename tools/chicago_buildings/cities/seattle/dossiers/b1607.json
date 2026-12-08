@@ -1,0 +1,53 @@
+{
+ "building": "b1607",
+ "name": "Lombardy Court",
+ "osmRef": "way/206049437",
+ "layout": {
+  "xz": [
+   253.1,
+   -314.6
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    18.5,
+    -9.0
+   ],
+   [
+    -18.5,
+    -9.0
+   ],
+   [
+    -18.5,
+    9.5
+   ],
+   [
+    -8.0,
+    9.5
+   ],
+   [
+    -8.0,
+    1.0
+   ],
+   [
+    18.5,
+    1.0
+   ]
+  ],
+  "areaM2": 459
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lombardy Court",
+  "addr:housenumber": "421",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}
