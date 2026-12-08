@@ -1,0 +1,134 @@
+{
+ "id": "terence_cardinal_cooke_cathedral_library",
+ "building": "b507",
+ "name": "Terence Cardinal Cooke - Cathedral Library",
+ "address": "560 Lexington Avenue",
+ "replaces": [
+  "b507"
+ ],
+ "heightM": 89.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#d0cbc0",
+  "glass": "#4a5660",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.93,
+     1.34
+    ],
+    [
+     -11.22,
+     -14.11
+    ],
+    [
+     23.91,
+     5.57
+    ],
+    [
+     15.18,
+     21.0
+    ]
+   ],
+   "min": 0.0,
+   "top": 89.0
+  },
+  {
+   "poly": [
+    [
+     -26.07,
+     3.05
+    ],
+    [
+     -24.46,
+     0.18
+    ],
+    [
+     -12.93,
+     -20.23
+    ],
+    [
+     3.27,
+     -11.15
+    ],
+    [
+     8.36,
+     -8.29
+    ],
+    [
+     20.82,
+     -1.32
+    ],
+    [
+     23.89,
+     0.4
+    ],
+    [
+     25.62,
+     1.37
+    ],
+    [
+     27.96,
+     2.68
+    ],
+    [
+     30.04,
+     3.84
+    ],
+    [
+     16.91,
+     27.12
+    ]
+   ],
+   "min": 0.0,
+   "top": 80.0
+  },
+  {
+   "poly": [
+    [
+     -24.46,
+     0.18
+    ],
+    [
+     -12.93,
+     -20.23
+    ],
+    [
+     3.27,
+     -11.15
+    ],
+    [
+     4.43,
+     -13.23
+    ],
+    [
+     -15.64,
+     -24.44
+    ],
+    [
+     -16.76,
+     -25.07
+    ],
+    [
+     -29.27,
+     -2.65
+    ]
+   ],
+   "min": 0.0,
+   "top": 18.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265947377"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

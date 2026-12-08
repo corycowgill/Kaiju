@@ -1,0 +1,96 @@
+{
+ "building": "b280",
+ "name": "The Carlyle",
+ "osmRef": "way/266898264",
+ "layout": {
+  "xz": [
+   338.0,
+   -286.4
+  ],
+  "heightM": 130.5,
+  "levels": 36,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    14.5,
+    -9.5
+   ],
+   [
+    -17.0,
+    -27.5
+   ],
+   [
+    -32.5,
+    0.0
+   ],
+   [
+    17.0,
+    27.5
+   ],
+   [
+    31.5,
+    1.5
+   ],
+   [
+    20.5,
+    -4.5
+   ],
+   [
+    19.5,
+    -2.5
+   ],
+   [
+    12.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 1722
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Carlyle",
+  "addr:housenumber": "35",
+  "addr:street": "East 76th Street",
+  "building": "hotel",
+  "height": "130.4",
+  "wikidata": "Q3378613",
+  "wikipedia": "en:Carlyle Hotel",
+  "website": "https://www.rosewoodhotels.com/en/the-carlyle-new-york",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3378613",
+  "label": "Carlyle Hotel",
+  "description": "hotel in Manhattan, New York",
+  "floors": [
+   35
+  ],
+  "architect": [
+   "Sylvan Bien"
+  ],
+  "images": [
+   "Carlyle Hotel Madison 76 jeh.JPG"
+  ],
+  "commonsCategory": "The Carlyle (Manhattan)",
+  "enwiki": "Carlyle Hotel"
+ },
+ "wikipedia": {
+  "title": "Carlyle Hotel",
+  "infoboxImage": "Carlyle Hotel Madison 76 jeh.JPG",
+  "infobox": {
+   "architect": "Sylvan Bien and Harry M. Prince; Dorothy Draper (interiors)",
+   "floor_count": "40"
+  },
+  "lead": "med after the Scottish author Thomas Carlyle. The Carlyle has approximately 190 hotel rooms and suites, in addition to 60 cooperative residences.\nThe Carlyle was built by Moses Ginsberg, the maternal grandfather of the novelist Rona Jaffe, starting in 1928. Within two years of the hotel's opening, Ginsberg had lost the hotel to foreclosure, and the Lyleson Corporation took over operation. Robert W. Dowling took over the hotel in 1944 and added entertainment venues, including Bemelmans Bar in 1947 and the Cafe Carlyle in 1955. The partnership of Jerome L. Greene, Norman L. Peck, and Peter Jay Sharp bought the Carlyle in 1967 and converted it into a housing cooperative two years later. Rosewood Hotels & Resorts has owned the hotel since 2001. It is branded as \"The Carlyle, a Rosewood Hotel\".\nThe Carlyle is tall and consists of a 40-story tower to the south and a 14-story apartment building to the north. Draper designed the original main lobby, which connects with an elevator lobby. The lower stories also include a spa and stores, as well as dining areas like the Cafe Carlyle, Bemelmans Bar, and a restaurant named Dowling's. The hotel rooms and suites on the Carlyle Hotel's upper stories are designed in a variety of styles, with multiple layouts. Some of the apartments on the upper stories are leased to residents on a long-term basis, while others are owned by residents. The hotel's Cafe Carlyle has featured jazz performers including George Feyer and Bobby Short, while the Bemelmans Bar's performers have included Barbara Carroll. Over the years, the Carlyle Hotel has been frequented by celebrities, politicians, and royalty. The Carlyle has received much commentary on its culture, architecture, and hotel rooms, and it has frequently ranked among New York City's best hotels.",
+  "sections": {
+   "Architecture": "The Carlyle was designed in the Art Deco style by architects Sylvan Bien and Harry M. Prince. The hotel \"was to be a masterpiece in the modern idiom, in which shops and restaurants on the lower floors would give residents the convenience and comforts of a community skyscraper\". The design of the hotel inspired that of the Chatham condominium building on 65th Street and Third Avenue, which was designed by Robert A. M. Stern. The hotel has a floor area of about .\nThe building is tall, and there are setbacks on the upper stories. As built, the Carlyle consists of a 40-story tower along 76th Street to the south and a 14-story apartment building along 77th Street to the north, the latter of which is known as the Carlyle House. There were separate entrances for each section, and a public arcade connected the two structures. By the 21st century, permanent residents and short-term guests shared the entrances. The first three stories of both sections were clad with limestone and granite, while the stories above were clad in terracotta and gray brick. All of the ground-floor storefronts share a facade design. The architectural details of the Carlyle's tower stories were influenced by those of the Westminster Cathedral's tower. The tower also functions as a chimney for the fireplaces in the hotel rooms and apartments.",
+   "Architectural and hotel commentary": "The architectural critic Christopher Gray wrote that, when the Carlyle was built, it had pierced the neighborhood's skyline like a \"movie cowboy thrown through a stage-glass saloon window\". During the mid-1930s, one writer described the Carlyle as one of several \"smart apartments\" in Lenox Hill that had opened in the 1920s and 1930s. Another reporter wrote for Vogue magazine in 1940 that Dorothy Draper's interior decorations were \"as suave as a shrewdly-painted face\". A writer for Women's Wear Daily characterized the rooms in 1972 elaborately decorated and slightly dated. The architectural critic Paul Goldberger wrote that the hotel's pinnacle \"brings a sense of life\" to the neighborhood's skyline, where white-brick towers predominated, and he also described the Carlyle as one of several structures whose shapes \"exemplify the peculiar blend of romance and energy that is Manhattan\". A writer for Vogue described the hotel building's turrets as \"defining the skyline of Manhattan's Upper East Side\".\nA writer for the Los Angeles Times praised the residential ambiance of the rooms, and another writer for The Independent wrote that the rooms \"are designed for normal-sized people\". Writing about one of the hotel's suites in 1995, Susan Spano of The New York Times characterized the suite as well-decorated, with subtle details such as miniature closet lights and discreet envelopes, but that the room was \"not the stuff of fantasy\". Writing for Town & Country in 1994, Ila Stanger regarde"
+  }
+ },
+ "heights": {
+  "layout": 130.5,
+  "osm": 130.4
+ }
+}

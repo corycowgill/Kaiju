@@ -1,0 +1,359 @@
+{
+ "building": "b324",
+ "name": "75 Rockefeller Plaza",
+ "osmRef": "way/259740373",
+ "layout": {
+  "xz": [
+   88.7,
+   33.3
+  ],
+  "heightM": 123.0,
+  "levels": 34,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -29.0,
+    16.5
+   ],
+   [
+    -28.5,
+    18.5
+   ],
+   [
+    -4.0,
+    32.5
+   ],
+   [
+    10.5,
+    6.0
+   ],
+   [
+    36.5,
+    20.5
+   ],
+   [
+    51.5,
+    -6.0
+   ],
+   [
+    -21.5,
+    -46.5
+   ],
+   [
+    -50.0,
+    7.0
+   ],
+   [
+    -31.0,
+    17.5
+   ]
+  ],
+  "areaM2": 4112
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "75 Rockefeller Plaza",
+  "building": "yes",
+  "wikidata": "Q3528910",
+  "wikipedia": "en:75 Rockefeller Plaza"
+ },
+ "parts": [
+  {
+   "osm": "way/218348086",
+   "poly": [
+    [
+     -5.42,
+     -21.66
+    ],
+    [
+     -12.87,
+     -8.12
+    ],
+    [
+     -25.41,
+     14.71
+    ],
+    [
+     -0.83,
+     28.13
+    ],
+    [
+     10.78,
+     6.99
+    ],
+    [
+     11.8,
+     5.14
+    ],
+    [
+     19.16,
+     -8.24
+    ]
+   ],
+   "top": 129.0,
+   "min": 0.0,
+   "areaM2": 1162,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "material": "concrete",
+   "roof_material": "concrete",
+   "name": "Club Quarters"
+  },
+  {
+   "osm": "way/259740368",
+   "poly": [
+    [
+     -24.45,
+     -40.27
+    ],
+    [
+     1.78,
+     -26.36
+    ],
+    [
+     19.24,
+     -16.82
+    ],
+    [
+     48.96,
+     -0.7
+    ],
+    [
+     37.85,
+     19.25
+    ],
+    [
+     26.81,
+     13.33
+    ],
+    [
+     11.8,
+     5.14
+    ],
+    [
+     19.16,
+     -8.24
+    ],
+    [
+     -5.42,
+     -21.66
+    ],
+    [
+     -12.87,
+     -8.12
+    ],
+    [
+     -35.52,
+     -20.48
+    ],
+    [
+     -28.51,
+     -33.02
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 1478,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259740369",
+   "poly": [
+    [
+     19.24,
+     -16.82
+    ],
+    [
+     19.58,
+     -17.43
+    ],
+    [
+     21.72,
+     -21.15
+    ],
+    [
+     51.5,
+     -5.27
+    ],
+    [
+     48.96,
+     -0.7
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 173,
+   "roof_shape": "flat",
+   "colour": "darkgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259740370",
+   "poly": [
+    [
+     1.78,
+     -26.36
+    ],
+    [
+     2.04,
+     -26.79
+    ],
+    [
+     4.22,
+     -30.59
+    ],
+    [
+     -21.63,
+     -45.23
+    ],
+    [
+     -24.45,
+     -40.27
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 157,
+   "roof_shape": "flat",
+   "colour": "darkgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259741812",
+   "poly": [
+    [
+     -3.57,
+     33.09
+    ],
+    [
+     -28.15,
+     19.67
+    ],
+    [
+     -27.11,
+     17.8
+    ],
+    [
+     -25.41,
+     14.71
+    ],
+    [
+     -0.83,
+     28.13
+    ]
+   ],
+   "top": 6.0,
+   "min": 0.0,
+   "areaM2": 159,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259740371",
+   "poly": [
+    [
+     1.78,
+     -26.36
+    ],
+    [
+     2.04,
+     -26.79
+    ],
+    [
+     10.61,
+     -22.21
+    ],
+    [
+     19.58,
+     -17.43
+    ],
+    [
+     19.24,
+     -16.82
+    ]
+   ],
+   "top": 5.5,
+   "min": 0.0,
+   "areaM2": 12,
+   "material": "glass"
+  },
+  {
+   "osm": "way/259740372",
+   "poly": [
+    [
+     1.78,
+     -26.36
+    ],
+    [
+     2.04,
+     -26.79
+    ],
+    [
+     4.22,
+     -30.59
+    ],
+    [
+     21.72,
+     -21.15
+    ],
+    [
+     19.58,
+     -17.43
+    ],
+    [
+     19.24,
+     -16.82
+    ]
+   ],
+   "top": 6.0,
+   "min": 5.5,
+   "areaM2": 98,
+   "roof_shape": "flat",
+   "colour": "black",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.76,
+ "partsTopM": 129.0,
+ "wikidata": {
+  "id": "Q3528910",
+  "label": "75 Rockefeller Plaza",
+  "description": "skyscraper in New York City",
+  "floors": [
+   33
+  ],
+  "year": "1947",
+  "architect": [
+   "Carson & Lundin"
+  ],
+  "images": [
+   "75 Rockefeller Plaza by David Shankbone.jpg"
+  ],
+  "enwiki": "75 Rockefeller Plaza"
+ },
+ "wikipedia": {
+  "title": "75 Rockefeller Plaza",
+  "infoboxImage": "75 Rockefeller Plaza.jpg",
+  "infobox": {
+   "architect": "Carson & Lundin; Wallace K. Harrison",
+   "architecture_firm": "| developer = The Rockefeller Group",
+   "architectural_style": "| classification =",
+   "floor_count": "33",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "September 1947",
+   "material": "Steel"
+  },
+  "lead": "75 Rockefeller Plaza is a skyscraper on the north side of 51st Street in New York City, originally built as a northern extension of Rockefeller Center."
+ },
+ "heights": {
+  "layout": 123.0,
+  "parts": 129.0
+ }
+}

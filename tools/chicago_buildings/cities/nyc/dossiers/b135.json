@@ -1,0 +1,351 @@
+{
+ "building": "b135",
+ "name": "Socony-Mobil Building",
+ "osmRef": "way/159899676",
+ "layout": {
+  "xz": [
+   126.2,
+   238.5
+  ],
+  "heightM": 173.0,
+  "levels": 48,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    70.0,
+    5.0
+   ],
+   [
+    -41.5,
+    -57.0
+   ],
+   [
+    -70.0,
+    -5.0
+   ],
+   [
+    41.5,
+    57.0
+   ]
+  ],
+  "areaM2": 7565
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Socony-Mobil Building",
+  "building": "yes",
+  "height": "22",
+  "start_date": "1956",
+  "building:colour": "#818880",
+  "roof:shape": "flat",
+  "wikidata": "Q23907605",
+  "wikipedia": "en:Socony–Mobil Building"
+ },
+ "parts": [
+  {
+   "osm": "way/160970838",
+   "poly": [
+    [
+     -21.58,
+     -27.33
+    ],
+    [
+     -29.85,
+     -12.51
+    ],
+    [
+     -37.14,
+     0.57
+    ],
+    [
+     19.2,
+     31.76
+    ],
+    [
+     34.77,
+     3.86
+    ]
+   ],
+   "top": 174.3,
+   "min": 0.0,
+   "areaM2": 2058,
+   "roof_shape": "flat",
+   "colour": "#818880",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286296154",
+   "poly": [
+    [
+     -21.58,
+     -27.33
+    ],
+    [
+     -26.83,
+     -30.24
+    ],
+    [
+     -38.2,
+     -36.53
+    ],
+    [
+     -53.77,
+     -8.64
+    ],
+    [
+     -42.39,
+     -2.33
+    ],
+    [
+     -37.14,
+     0.57
+    ],
+    [
+     -29.85,
+     -12.51
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 607,
+   "roof_shape": "flat",
+   "colour": "#818880",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286296157",
+   "poly": [
+    [
+     19.2,
+     31.76
+    ],
+    [
+     22.7,
+     33.7
+    ],
+    [
+     34.08,
+     40.0
+    ],
+    [
+     49.64,
+     12.1
+    ],
+    [
+     38.26,
+     5.8
+    ],
+    [
+     34.77,
+     3.86
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 543,
+   "roof_shape": "flat",
+   "colour": "#818880",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286296158",
+   "poly": [
+    [
+     -26.83,
+     -30.24
+    ],
+    [
+     -21.47,
+     -39.85
+    ],
+    [
+     -38.97,
+     -49.54
+    ],
+    [
+     -63.54,
+     -5.48
+    ],
+    [
+     -46.04,
+     4.21
+    ],
+    [
+     -42.39,
+     -2.33
+    ],
+    [
+     -53.77,
+     -8.64
+    ],
+    [
+     -38.2,
+     -36.53
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 594,
+   "roof_shape": "flat",
+   "colour": "#818880",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286296159",
+   "poly": [
+    [
+     38.26,
+     5.8
+    ],
+    [
+     49.64,
+     12.1
+    ],
+    [
+     34.08,
+     40.0
+    ],
+    [
+     22.7,
+     33.7
+    ],
+    [
+     19.05,
+     40.24
+    ],
+    [
+     36.56,
+     49.93
+    ],
+    [
+     61.13,
+     5.88
+    ],
+    [
+     43.62,
+     -3.82
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 594,
+   "roof_shape": "flat",
+   "colour": "#818880",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286296155",
+   "poly": [
+    [
+     19.05,
+     40.24
+    ],
+    [
+     22.7,
+     33.7
+    ],
+    [
+     19.2,
+     31.76
+    ],
+    [
+     -37.14,
+     0.57
+    ],
+    [
+     -42.39,
+     -2.33
+    ],
+    [
+     -46.04,
+     4.21
+    ]
+   ],
+   "top": 32.0,
+   "min": 0.0,
+   "areaM2": 557,
+   "roof_shape": "flat",
+   "colour": "#818880",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/159899676",
+   "poly": [
+    [
+     -41.21,
+     -56.09
+    ],
+    [
+     -70.1,
+     -4.11
+    ],
+    [
+     41.4,
+     57.86
+    ],
+    [
+     70.27,
+     5.88
+    ],
+    [
+     33.97,
+     -14.36
+    ]
+   ],
+   "top": 22.0,
+   "min": 0.0,
+   "areaM2": 7588,
+   "roof_shape": "flat",
+   "colour": "#818880",
+   "roof_material": "concrete",
+   "name": "Socony-Mobil Building"
+  }
+ ],
+ "partsCoverage": 1.66,
+ "partsTopM": 174.3,
+ "wikidata": {
+  "id": "Q23907605",
+  "label": "Socony-Mobil Building",
+  "description": "high-rise in New York City",
+  "heightM": [
+   174.3
+  ],
+  "floors": [
+   42
+  ],
+  "year": "1956",
+  "architect": [
+   "Harrison & Abramovitz"
+  ],
+  "style": [
+   "International Style"
+  ],
+  "images": [
+   "The Socony-Mobil Building.jpg"
+  ],
+  "commonsCategory": "Socony–Mobil Building",
+  "enwiki": "Socony-Mobil Building"
+ },
+ "wikipedia": {
+  "title": "Socony-Mobil Building",
+  "infoboxImage": "Socony-Mobil Building (54821638640).jpg",
+  "infobox": {
+   "architect": "Harrison & Abramovitz, John B. Peterkin",
+   "architectural_style": "International and Moderne Style",
+   "floor_count": "45",
+   "completion_date": "1956"
+  },
+  "lead": "The Socony-Mobil Building, also known as 150 East 42nd Street, is a 45-story, skyscraper in the Murray Hill and East Midtown neighborhoods of Manhattan in New York City. It occupies the block bounded by 41st Street, 42nd Street, Lexington Avenue, and Third Avenue.\n\nThe Socony-Mobil Building contains a three-story base with a primary entrance on 42nd Street, a secondary entrance on Lexington Avenue, and a basement that is visible along Third Avenue. Above the base is a 42-story tower that brings the structure to its maximum height; this is flanked to the west and east by wings that rise to the 13th story. The stories above the base are completely clad with stainless steel, comprising 7,000 panels. The structure was designed in two sections. The consultant John B. Peterkin designed the original plans to comply with the 1916 Zoning Resolution, while architects Harrison & Abramovitz became involved in 1952 and redesigned the structure in the International and Moderne styles.\n\nThe Socony-Mobil Building was constructed between 1954 and 1956 as a speculative development by Peter B. Ruffin, who acquired a long-term lease from the site's owners, the Goelet family. Ruffin persuaded several tenants to move into 150 East 42nd Street, including the Socony-Mobil oil company, which occupied half the building upon its completion. The Socony-Mobil Building was renamed the Mobil Building in 1966 and was sold to Hiro Real Estate Company in 1987. After a series of renovations in the 1990s, it was sold to real estate investor David Werner in 2014. The building was designated a New York City landmark in 2003.",
+  "sections": {
+   "Architecture": "The Socony-Mobil Building was designed by architects Harrison & Abramovitz in the International and Moderne Styles. The structure comprises 45 stories in total, with a roof height of . The base is composed of three stories and occupies the whole block. Because the topography descends from Lexington Avenue to Third Avenue, the basement story is visible along Third Avenue, making that side four stories tall. The 42-story upper section is centrally located within the block and is flanked by thirteen-story wings to the east and west, giving the upper stories an H-shaped layout. The building has capacity for over 8,000 office workers.",
+   "Facade": "The facade is made of two sections: a base with a tinted-glass facade and an upper section with a metal facade. Both materials are used in Harrison & Abramovitz's other works, as well as other structures in New York City. In addition, the Socony-Mobil Building includes 3,200 vertically pivoting single-pane windows. These windows could withstand wind gusts of up to ."
+  }
+ },
+ "heights": {
+  "layout": 173.0,
+  "osm": 22.0,
+  "parts": 174.3,
+  "wikidata": 174.3
+ }
+}

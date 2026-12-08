@@ -1,0 +1,600 @@
+{
+ "building": "b173",
+ "name": "The Pierre",
+ "osmRef": "way/265345851",
+ "layout": {
+  "xz": [
+   191.4,
+   -79.7
+  ],
+  "heightM": 157.0,
+  "levels": 44,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    43.5,
+    7.0
+   ],
+   [
+    -28.5,
+    -33.0
+   ],
+   [
+    -43.5,
+    -6.5
+   ],
+   [
+    28.5,
+    33.5
+   ]
+  ],
+  "areaM2": 2508
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Pierre",
+  "building": "yes",
+  "start_date": "1929",
+  "wikidata": "Q7757079",
+  "wikipedia": "en:The Pierre",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/293164602",
+   "poly": [
+    [
+     17.42,
+     5.97
+    ],
+    [
+     11.26,
+     17.09
+    ],
+    [
+     8.16,
+     22.68
+    ],
+    [
+     -23.19,
+     5.41
+    ],
+    [
+     -20.26,
+     0.11
+    ],
+    [
+     -13.93,
+     -11.29
+    ],
+    [
+     -6.28,
+     -7.09
+    ],
+    [
+     9.9,
+     1.89
+    ]
+   ],
+   "top": 145.0,
+   "min": 0.0,
+   "areaM2": 683,
+   "roof_shape": "flat",
+   "colour": "#968768",
+   "roof_colour": "#747570"
+  },
+  {
+   "osm": "way/293164595",
+   "poly": [
+    [
+     17.42,
+     5.97
+    ],
+    [
+     25.12,
+     10.22
+    ],
+    [
+     18.95,
+     21.33
+    ],
+    [
+     11.26,
+     17.09
+    ]
+   ],
+   "top": 61.0,
+   "min": 0.0,
+   "areaM2": 112,
+   "roof_shape": "flat",
+   "colour": "#968768",
+   "roof_colour": "#747570"
+  },
+  {
+   "osm": "way/293164598",
+   "poly": [
+    [
+     -6.28,
+     -7.09
+    ],
+    [
+     -3.49,
+     -12.09
+    ],
+    [
+     -18.81,
+     -20.48
+    ],
+    [
+     -27.91,
+     -4.1
+    ],
+    [
+     -20.26,
+     0.11
+    ],
+    [
+     -13.93,
+     -11.29
+    ]
+   ],
+   "top": 61.0,
+   "min": 0.0,
+   "areaM2": 214,
+   "roof_shape": "flat",
+   "colour": "#968768",
+   "roof_colour": "#747570"
+  },
+  {
+   "osm": "way/293164590",
+   "poly": [
+    [
+     12.84,
+     -3.4
+    ],
+    [
+     9.9,
+     1.89
+    ],
+    [
+     17.42,
+     5.97
+    ],
+    [
+     25.12,
+     10.22
+    ],
+    [
+     18.95,
+     21.33
+    ],
+    [
+     31.99,
+     28.52
+    ],
+    [
+     32.87,
+     26.93
+    ],
+    [
+     34.2,
+     24.53
+    ],
+    [
+     36.03,
+     21.23
+    ],
+    [
+     38.83,
+     16.21
+    ],
+    [
+     40.48,
+     13.26
+    ],
+    [
+     41.09,
+     12.15
+    ],
+    [
+     28.03,
+     4.96
+    ],
+    [
+     26.56,
+     4.14
+    ],
+    [
+     14.58,
+     -2.45
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 383,
+   "roof_shape": "flat",
+   "colour": "#968768",
+   "roof_colour": "#747570"
+  },
+  {
+   "osm": "way/293164591",
+   "poly": [
+    [
+     -18.81,
+     -20.48
+    ],
+    [
+     -31.18,
+     -27.3
+    ],
+    [
+     -40.28,
+     -10.92
+    ],
+    [
+     -27.91,
+     -4.1
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 265,
+   "roof_shape": "flat",
+   "colour": "#968768",
+   "roof_colour": "#747570"
+  },
+  {
+   "osm": "way/293164592",
+   "poly": [
+    [
+     -3.49,
+     -12.09
+    ],
+    [
+     -0.82,
+     -16.87
+    ],
+    [
+     -16.08,
+     -25.36
+    ],
+    [
+     -18.81,
+     -20.48
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 97,
+   "roof_shape": "flat",
+   "colour": "#968768",
+   "roof_colour": "#747570"
+  },
+  {
+   "osm": "way/293164600",
+   "poly": [
+    [
+     28.03,
+     4.96
+    ],
+    [
+     30.44,
+     0.49
+    ],
+    [
+     15.36,
+     -7.9
+    ],
+    [
+     12.84,
+     -3.4
+    ],
+    [
+     14.58,
+     -2.45
+    ],
+    [
+     26.56,
+     4.14
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 88,
+   "roof_shape": "flat",
+   "colour": "#968768",
+   "roof_colour": "#747570"
+  },
+  {
+   "osm": "way/293164593",
+   "poly": [
+    [
+     28.03,
+     4.96
+    ],
+    [
+     41.09,
+     12.15
+    ],
+    [
+     42.24,
+     10.06
+    ],
+    [
+     43.54,
+     7.73
+    ],
+    [
+     30.44,
+     0.49
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 76,
+   "roof_shape": "flat",
+   "colour": "#968768",
+   "roof_colour": "#747570"
+  },
+  {
+   "osm": "way/293164594",
+   "poly": [
+    [
+     -18.81,
+     -20.48
+    ],
+    [
+     -16.08,
+     -25.36
+    ],
+    [
+     -25.87,
+     -30.79
+    ],
+    [
+     -28.45,
+     -32.23
+    ],
+    [
+     -31.18,
+     -27.3
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 79,
+   "roof_shape": "flat",
+   "colour": "#968768",
+   "roof_colour": "#747570"
+  },
+  {
+   "osm": "way/293164596",
+   "poly": [
+    [
+     -40.28,
+     -10.92
+    ],
+    [
+     -43.19,
+     -5.66
+    ],
+    [
+     -23.19,
+     5.41
+    ],
+    [
+     -20.26,
+     0.11
+    ],
+    [
+     -27.91,
+     -4.1
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 138,
+   "roof_shape": "flat",
+   "colour": "#968768",
+   "roof_colour": "#747570"
+  },
+  {
+   "osm": "way/293164597",
+   "poly": [
+    [
+     8.16,
+     22.68
+    ],
+    [
+     16.68,
+     27.56
+    ],
+    [
+     28.79,
+     34.28
+    ],
+    [
+     31.17,
+     30.01
+    ],
+    [
+     31.99,
+     28.52
+    ],
+    [
+     18.95,
+     21.33
+    ],
+    [
+     11.26,
+     17.09
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 155,
+   "roof_shape": "flat",
+   "colour": "#968768",
+   "roof_colour": "#747570"
+  },
+  {
+   "osm": "way/293164599",
+   "poly": [
+    [
+     -0.82,
+     -16.87
+    ],
+    [
+     15.36,
+     -7.9
+    ],
+    [
+     12.84,
+     -3.4
+    ],
+    [
+     9.9,
+     1.89
+    ],
+    [
+     -6.28,
+     -7.09
+    ],
+    [
+     -3.49,
+     -12.09
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 207,
+   "roof_shape": "flat",
+   "colour": "#968768",
+   "roof_colour": "#747570"
+  },
+  {
+   "osm": "way/293164603",
+   "poly": [
+    [
+     25.12,
+     10.22
+    ],
+    [
+     28.03,
+     4.96
+    ],
+    [
+     26.56,
+     4.14
+    ],
+    [
+     25.26,
+     6.47
+    ],
+    [
+     13.28,
+     -0.12
+    ],
+    [
+     14.58,
+     -2.45
+    ],
+    [
+     12.84,
+     -3.4
+    ],
+    [
+     9.9,
+     1.89
+    ],
+    [
+     17.42,
+     5.97
+    ]
+   ],
+   "top": 48.0,
+   "min": 38.0,
+   "areaM2": 68,
+   "roof_shape": "flat",
+   "colour": "#968768",
+   "roof_colour": "#747570"
+  },
+  {
+   "osm": "way/293164601",
+   "poly": [
+    [
+     -7.38,
+     -7.01
+    ],
+    [
+     10.4,
+     2.79
+    ],
+    [
+     14.09,
+     10.59
+    ],
+    [
+     10.23,
+     17.37
+    ],
+    [
+     1.5,
+     18.46
+    ],
+    [
+     -16.27,
+     8.67
+    ],
+    [
+     -19.92,
+     1.15
+    ],
+    [
+     -15.75,
+     -6.34
+    ]
+   ],
+   "top": 160.0,
+   "min": 143.0,
+   "areaM2": 549,
+   "roof_shape": "hipped",
+   "roof_height": "10",
+   "colour": "#968768",
+   "roof_colour": "#849491"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 160.0,
+ "wikidata": {
+  "id": "Q7757079",
+  "label": "The Pierre",
+  "description": "luxury hotel in Manhattan",
+  "floors": [
+   41
+  ],
+  "year": "1930",
+  "architect": [
+   "Schultze & Weaver"
+  ],
+  "images": [
+   "Pierre Hotel from Looking towards Fifth Avenue from Central Park during Autumn, NYC.jpg"
+  ],
+  "commonsCategory": "The Pierre",
+  "enwiki": "The Pierre"
+ },
+ "wikipedia": {
+  "title": "The Pierre",
+  "infoboxImage": "Central Park New York May 2015 007.jpg",
+  "infobox": {
+   "architect": "Schultze & Weaver",
+   "floor_count": "41"
+  },
+  "lead": "The Pierre is a luxury hotel located at 2 East 61st Street, at the intersection of that street with Fifth Avenue, in Manhattan, New York City, facing Central Park. Designed by Schultze & Weaver, the hotel opened in 1930 with 100+ employees, now with over a thousand. In 2005, the hotel was acquired by Taj Hotels Resorts and Palaces of India. Standing tall, it is located within the Upper East Side Historic District as designated in 1981 by the New York City Landmarks Preservation Commission."
+ },
+ "heights": {
+  "layout": 157.0,
+  "parts": 160.0
+ }
+}

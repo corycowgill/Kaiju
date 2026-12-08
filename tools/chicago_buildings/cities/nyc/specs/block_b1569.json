@@ -1,0 +1,88 @@
+{
+ "id": "block_b1569",
+ "building": "b1569",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1569"
+ ],
+ "heightM": 33.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     35.0,
+     -15.5
+    ],
+    [
+     18.5,
+     -25.0
+    ],
+    [
+     10.5,
+     -11.0
+    ],
+    [
+     7.0,
+     -13.0
+    ],
+    [
+     2.5,
+     -5.0
+    ],
+    [
+     -4.5,
+     -8.5
+    ],
+    [
+     -7.5,
+     -3.5
+    ],
+    [
+     -20.5,
+     -10.5
+    ],
+    [
+     -35.0,
+     15.5
+    ],
+    [
+     5.0,
+     36.5
+    ],
+    [
+     25.0,
+     1.0
+    ],
+    [
+     23.5,
+     0.0
+    ],
+    [
+     25.0,
+     -3.0
+    ],
+    [
+     27.5,
+     -2.0
+    ]
+   ],
+   "min": 0,
+   "top": 33.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269201956"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

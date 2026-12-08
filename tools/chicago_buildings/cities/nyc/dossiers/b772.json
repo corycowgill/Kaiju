@@ -1,0 +1,525 @@
+{
+ "building": "b772",
+ "name": "15 Central Park West",
+ "osmRef": "way/265343861",
+ "layout": {
+  "xz": [
+   32.6,
+   -182.3
+  ],
+  "heightM": 66.0,
+  "levels": 18,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    25.0,
+    -21.0
+   ],
+   [
+    4.0,
+    -33.0
+   ],
+   [
+    -26.0,
+    21.0
+   ],
+   [
+    -4.0,
+    33.0
+   ]
+  ],
+  "areaM2": 1515
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "15 Central Park West",
+  "addr:housenumber": "15",
+  "addr:street": "Central Park West",
+  "building": "apartments",
+  "height": "44",
+  "start_date": "2007",
+  "building:colour": "#CFCFD1",
+  "roof:shape": "flat",
+  "wikidata": "Q4550860"
+ },
+ "parts": [
+  {
+   "osm": "way/265343861",
+   "poly": [
+    [
+     -25.76,
+     21.71
+    ],
+    [
+     -28.41,
+     20.26
+    ],
+    [
+     -22.22,
+     9.07
+    ],
+    [
+     -19.57,
+     10.51
+    ],
+    [
+     -18.48,
+     8.57
+    ],
+    [
+     -14.09,
+     0.67
+    ],
+    [
+     -16.79,
+     -0.81
+    ],
+    [
+     -13.76,
+     -6.27
+    ],
+    [
+     -12.03,
+     -9.4
+    ],
+    [
+     -10.41,
+     -12.3
+    ],
+    [
+     -7.71,
+     -10.81
+    ],
+    [
+     -3.32,
+     -18.7
+    ],
+    [
+     -2.2,
+     -20.67
+    ],
+    [
+     -4.84,
+     -22.12
+    ],
+    [
+     1.35,
+     -33.32
+    ],
+    [
+     4.0,
+     -31.86
+    ],
+    [
+     25.12,
+     -20.23
+    ],
+    [
+     15.32,
+     -2.59
+    ],
+    [
+     -4.65,
+     33.34
+    ]
+   ],
+   "top": 44.0,
+   "min": 0.0,
+   "areaM2": 1596,
+   "roof_shape": "flat",
+   "colour": "#CFCFD1",
+   "roof_material": "concrete",
+   "name": "15 Central Park West"
+  },
+  {
+   "osm": "way/315862109",
+   "poly": [
+    [
+     -14.09,
+     0.67
+    ],
+    [
+     -16.79,
+     -0.81
+    ],
+    [
+     -13.76,
+     -6.27
+    ],
+    [
+     -12.03,
+     -9.4
+    ],
+    [
+     -10.41,
+     -12.3
+    ],
+    [
+     -7.71,
+     -10.81
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 41,
+   "roof_shape": "flat",
+   "colour": "#CFCFD1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315862114",
+   "poly": [
+    [
+     -25.76,
+     21.71
+    ],
+    [
+     -28.41,
+     20.26
+    ],
+    [
+     -22.22,
+     9.07
+    ],
+    [
+     -19.57,
+     10.51
+    ],
+    [
+     -21.42,
+     13.89
+    ],
+    [
+     -22.83,
+     16.41
+    ],
+    [
+     -24.09,
+     18.67
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 39,
+   "roof_shape": "flat",
+   "colour": "#CFCFD1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315862115",
+   "poly": [
+    [
+     -2.2,
+     -20.67
+    ],
+    [
+     -4.84,
+     -22.12
+    ],
+    [
+     1.35,
+     -33.32
+    ],
+    [
+     4.0,
+     -31.86
+    ],
+    [
+     2.32,
+     -28.85
+    ],
+    [
+     1.12,
+     -26.7
+    ],
+    [
+     -0.33,
+     -24.08
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 38,
+   "roof_shape": "flat",
+   "colour": "#CFCFD1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315862100",
+   "poly": [
+    [
+     2.32,
+     -28.85
+    ],
+    [
+     1.12,
+     -26.7
+    ],
+    [
+     -0.33,
+     -24.08
+    ],
+    [
+     -2.2,
+     -20.67
+    ],
+    [
+     -3.32,
+     -18.7
+    ],
+    [
+     -7.71,
+     -10.81
+    ],
+    [
+     -14.09,
+     0.67
+    ],
+    [
+     -18.48,
+     8.57
+    ],
+    [
+     -19.57,
+     10.51
+    ],
+    [
+     -21.42,
+     13.89
+    ],
+    [
+     -22.83,
+     16.41
+    ],
+    [
+     -24.09,
+     18.67
+    ],
+    [
+     -5.15,
+     29.11
+    ],
+    [
+     21.25,
+     -18.42
+    ]
+   ],
+   "top": 52.0,
+   "min": 44.0,
+   "areaM2": 1175,
+   "roof_shape": "flat",
+   "colour": "#CFCFD1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315862098",
+   "poly": [
+    [
+     1.12,
+     -26.7
+    ],
+    [
+     -0.33,
+     -24.08
+    ],
+    [
+     -2.2,
+     -20.67
+    ],
+    [
+     -3.32,
+     -18.7
+    ],
+    [
+     -7.71,
+     -10.81
+    ],
+    [
+     -14.09,
+     0.67
+    ],
+    [
+     -18.48,
+     8.57
+    ],
+    [
+     -19.57,
+     10.51
+    ],
+    [
+     -21.42,
+     13.89
+    ],
+    [
+     -22.83,
+     16.41
+    ],
+    [
+     -6.09,
+     25.64
+    ],
+    [
+     17.87,
+     -17.47
+    ]
+   ],
+   "top": 60.0,
+   "min": 52.0,
+   "areaM2": 943,
+   "roof_shape": "flat",
+   "colour": "#CFCFD1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315862094",
+   "poly": [
+    [
+     -0.33,
+     -24.08
+    ],
+    [
+     -2.2,
+     -20.67
+    ],
+    [
+     -3.32,
+     -18.7
+    ],
+    [
+     -7.71,
+     -10.81
+    ],
+    [
+     -14.09,
+     0.67
+    ],
+    [
+     -18.48,
+     8.57
+    ],
+    [
+     -19.57,
+     10.51
+    ],
+    [
+     -21.42,
+     13.89
+    ],
+    [
+     -6.87,
+     21.91
+    ],
+    [
+     14.22,
+     -16.05
+    ]
+   ],
+   "top": 65.0,
+   "min": 60.0,
+   "areaM2": 722,
+   "roof_shape": "flat",
+   "colour": "#CFCFD1",
+   "roof_colour": "#7C6B63",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315862106",
+   "poly": [
+    [
+     -4.29,
+     6.07
+    ],
+    [
+     -8.68,
+     13.97
+    ],
+    [
+     -18.48,
+     8.57
+    ],
+    [
+     -14.09,
+     0.67
+    ]
+   ],
+   "top": 70.4,
+   "min": 65.0,
+   "areaM2": 101,
+   "roof_shape": "flat",
+   "colour": "#CFCFD1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315862110",
+   "poly": [
+    [
+     6.52,
+     -13.29
+    ],
+    [
+     2.13,
+     -5.39
+    ],
+    [
+     -7.71,
+     -10.81
+    ],
+    [
+     -3.32,
+     -18.7
+    ]
+   ],
+   "top": 70.4,
+   "min": 65.0,
+   "areaM2": 101,
+   "roof_shape": "flat",
+   "colour": "#CFCFD1",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.13,
+ "partsTopM": 70.4,
+ "wikidata": {
+  "id": "Q4550860",
+  "label": "15 Central Park West",
+  "description": "residential building in New York City",
+  "year": "2008",
+  "architect": [
+   "Robert A. M. Stern"
+  ],
+  "style": [
+   "New Classical architecture"
+  ],
+  "images": [
+   "15 CPW from the southeast.JPG"
+  ],
+  "commonsCategory": "15 Central Park West",
+  "enwiki": "15 Central Park West"
+ },
+ "wikipedia": {
+  "title": "15 Central Park West",
+  "infoboxImage": "15 CPW from the southeast.JPG",
+  "infobox": {
+   "architect": "Robert A.M. Stern Architects and SLCE Architects",
+   "architecture_firm": "| structural_engineer =",
+   "architectural_style": "New Classical",
+   "floor_count": "35 (The Tower)19 (The House)",
+   "roof": "(The Tower) (The House)",
+   "antenna_spire": "| roof = (The Tower) (The House)",
+   "top_floor": "| other_dimensions =",
+   "completion_date": "2008"
+  },
+  "lead": "e. The building consists of two sections: \"the House\", a 19-story structure occupying the eastern part of the city block, and \"the Tower\", a 35-story structure occupying the western part of the block. It has approximately 200 apartments, of which two-thirds are in the Tower and one-third are in the House.\nBoth the House and the Tower contain several setbacks, complementing the design of older apartment buildings on Central Park West. The Tower rises above a retail podium, which faces west toward Broadway. The two sections are connected by an elliptical entrance pavilion, which abuts a cobblestone courtyard and a private garden. The facade of 15 Central Park West is made of Indiana limestone, with large window openings and metal balconies. The building's main entrance on Central Park West connects with two lobbies, one for each section of the building. Each unit has one to eight bedrooms, and there are also studio apartments for servants. The building also contains amenities such as a fitness center, wine cellar, and movie-screening room.\n15 Central Park West was built on the sites of the Mayflower Hotel, which dated from 1926, and a vacant lot. In May 2004, a joint venture composed of Arthur and William Lie Zeckendorf, Whitehall Street International, and Global Holdings Inc. purchased the Mayflower and the vacant lot for $401 million. Robert A.M. Stern Architects was selected to design the building in August 2005, and construction began the next month, when the building's sales office opened. All apartments had been sold by early 2007, and the first tenants moved into the building in early 2008. Following 15 Central Park West's opening, many condominiums were sold at high prices. Its residents have included actors, athletes, CEOs, hedge fund managers, and entrepreneurs.",
+  "sections": {
+   "Architecture": "15 Central Park West (also known as 15 CPW) was designed in a New Classical style by Robert A.M. Stern Architects. It was developed by a joint venture of Arthur and William Lie Zeckendorf, grandsons of real estate developer William Zeckendorf; Whitehall Street International, a subsidiary of Goldman Sachs; and Global Holdings, a company headed by Eyal Ofer. 15 Central Park West is divided into two sections: the 19-story House on Central Park West and the 35-story Tower on Broadway. Because some floor numbers are skipped, the House's highest story is numbered 20, while the Tower's highest story is numbered 43.",
+   "Facade": "The facade of 15 CPW is made of Indiana limestone, sourced from the same quarry as the Empire State Building. The developers and the architect had selected limestone because of its durability and because there were other limestone structures along Central Park West. There are 85,000 pieces of buff and gray limestone, collectively weighing over . The facade is primarily clad with 2,832 limestone panels. There are also 80,000 pieces of ornamentation, of which 50,000 were designed specially for the building.\nThere are large windows, many of which contain small balconies. The windows were intended to appeal to buyers while also retaining the character of the limestone facades. Some of the windows are narrower than the others, indicating the internal arrangement of each apartment. The southern elevation of the Tower is visible from Columbus Circle two blocks away. The center of the Tower's southern elevation contains a vertical strip of bay windows, emphasizing the building's vertical dimension. On the Tower's western elevation, there is a deep indentation at the center of the facade, just above the retail podium on Broadway.\nThe building's main entrance is through a curved limestone doorway on Central Park West, which contains a set of double doors topped by a transom. There are lighting sconces on either side of the entrance, above which are grilles. On the Broadway elevation of the Tower, the lowest two stories contain double-height storefronts. These large storefronts were req",
+   "Influence on Stern's designs": "Robert A.M. Stern Architects replicated 15 CPW's design at five other buildings in Manhattan. These buildings have included Four Seasons Hotel New York Downtown, in lower Manhattan, and 220 Central Park South, about three blocks away from 15 Central Park West. According to one real-estate commentator: \"Developers keep hiring Stern in the hopes that he'll design something as successful as 15 Central Park West.\" The firm has also recreated 15 CPW's design in West Palm Beach, Florida. Stern's firm designed similar buildings as far away as the Chinese city of Xiamen, where Stern said he was hired specifically because of the success of 15 Central Park West."
+  }
+ },
+ "heights": {
+  "layout": 66.0,
+  "osm": 44.0,
+  "parts": 70.4
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "block_b1486",
+ "building": "b1486",
+ "name": "333 East 66th Street",
+ "address": "333 East 66th Street",
+ "replaces": [
+  "b1486"
+ ],
+ "heightM": 36.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc4a8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.0,
+     -4.5
+    ],
+    [
+     18.5,
+     21.5
+    ],
+    [
+     28.0,
+     4.5
+    ],
+    [
+     -18.5,
+     -21.5
+    ]
+   ],
+   "min": 0,
+   "top": 36.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266871301"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

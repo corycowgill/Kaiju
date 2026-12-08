@@ -1,0 +1,50 @@
+{
+ "building": "b658",
+ "name": "",
+ "osmRef": "way/269238992",
+ "layout": {
+  "xz": [
+   -59.9,
+   -360.4
+  ],
+  "heightM": 77.0,
+  "levels": 21,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -9.0,
+    37.0
+   ],
+   [
+    26.5,
+    -27.5
+   ],
+   [
+    9.5,
+    -37.0
+   ],
+   [
+    -26.0,
+    28.0
+   ]
+  ],
+  "areaM2": 1429
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "185",
+  "addr:street": "West End Avenue",
+  "building": "apartments",
+  "height": "90",
+  "building:levels": "29",
+  "building:colour": "#C1B994",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 77.0,
+  "osm": 90.0
+ }
+}

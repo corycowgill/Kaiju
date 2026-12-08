@@ -1,0 +1,203 @@
+{
+ "building": "b69",
+ "name": "Exxon Building",
+ "osmRef": "way/146031971",
+ "layout": {
+  "xz": [
+   20.4,
+   31.8
+  ],
+  "heightM": 228.5,
+  "levels": 63,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -3.5,
+    -35.0
+   ],
+   [
+    -22.5,
+    -45.5
+   ],
+   [
+    -36.5,
+    -19.5
+   ],
+   [
+    -52.5,
+    -28.5
+   ],
+   [
+    -66.0,
+    -4.0
+   ],
+   [
+    -26.5,
+    18.0
+   ],
+   [
+    -20.5,
+    8.0
+   ],
+   [
+    44.5,
+    44.0
+   ],
+   [
+    61.0,
+    14.0
+   ],
+   [
+    -9.0,
+    -24.5
+   ]
+  ],
+  "areaM2": 4550
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Exxon Building",
+  "alt_name": "1251 Avenue of the Americas",
+  "addr:housenumber": "1251",
+  "addr:street": "6th Avenue",
+  "building": "commercial",
+  "start_date": "1971",
+  "wikidata": "Q173498",
+  "wikipedia": "en:1251 Avenue of the Americas"
+ },
+ "parts": [
+  {
+   "osm": "way/146031975",
+   "poly": [
+    [
+     -9.14,
+     -23.68
+    ],
+    [
+     -19.77,
+     -29.54
+    ],
+    [
+     -36.21,
+     0.04
+    ],
+    [
+     -20.47,
+     8.73
+    ],
+    [
+     44.52,
+     44.56
+    ],
+    [
+     60.96,
+     14.98
+    ]
+   ],
+   "top": 229.0,
+   "min": 0.0,
+   "areaM2": 3120,
+   "roof_shape": "flat",
+   "colour": "#C7C2AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279722312",
+   "poly": [
+    [
+     -9.14,
+     -23.68
+    ],
+    [
+     -3.43,
+     -33.95
+    ],
+    [
+     -7.25,
+     -36.04
+    ],
+    [
+     -22.5,
+     -44.36
+    ],
+    [
+     -36.51,
+     -19.16
+    ],
+    [
+     -52.24,
+     -27.84
+    ],
+    [
+     -66.21,
+     -2.71
+    ],
+    [
+     -26.35,
+     19.31
+    ],
+    [
+     -20.47,
+     8.73
+    ],
+    [
+     -36.21,
+     0.04
+    ],
+    [
+     -19.77,
+     -29.54
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 1429,
+   "roof_shape": "flat",
+   "colour": "#C7C2AF",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 229.0,
+ "wikidata": {
+  "id": "Q173498",
+  "label": "Exxon Building",
+  "description": "skyscraper in New York City",
+  "heightM": [
+   229.0
+  ],
+  "floors": [
+   54
+  ],
+  "year": "1972",
+  "architect": [
+   "Wallace Harrison"
+  ],
+  "style": [
+   "International Style"
+  ],
+  "images": [
+   "1251 Avenue of the Americas.JPG"
+  ],
+  "commonsCategory": "1251 Avenue of the Americas",
+  "enwiki": "1251 Avenue of the Americas"
+ },
+ "wikipedia": {
+  "title": "1251 Avenue of the Americas",
+  "infoboxImage": "50th St 6th Av td 30 - 1251 Avenue of the Americas.jpg",
+  "infobox": {
+   "architect": "Wallace Harrison",
+   "architectural_style": "New Formalism",
+   "floor_count": "54",
+   "antenna_spire": "| roof =",
+   "completion_date": "1968"
+  },
+  "lead": "1251 Avenue of the Americas (formerly known as the Exxon Building) is a skyscraper on Sixth Avenue (also known as Avenue of the Americas), between 49th and 50th Streets, in the Midtown Manhattan neighborhood of New York City. It is owned by Mitsui Fudosan. The structure is built in the international style and looks like a simple cuboid devoid of any ornamentation. The facade consists of alternating narrow, vertical stripes of glass and limestone. The glass stripes are created by windows and opaque spandrels, forming continuous areas that are washed by machines sliding down the facade. A seven-floor base wraps around the western portion of the building, and there is a sunken plaza with a large two-tier pool and fountains facing Sixth Avenue. In the plaza stands the bronze statue named Out to Lunch by John Seward Johnson II—of the same series as the one that once stood outside 270 Park Avenue."
+ },
+ "heights": {
+  "layout": 228.5,
+  "parts": 229.0,
+  "wikidata": 229.0
+ }
+}

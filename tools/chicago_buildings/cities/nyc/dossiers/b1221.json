@@ -1,0 +1,92 @@
+{
+ "building": "b1221",
+ "name": "Bullion Exchanges",
+ "osmRef": "way/266170840",
+ "layout": {
+  "xz": [
+   44.1,
+   81.3
+  ],
+  "heightM": 46.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x10 (area-weighted)",
+  "footprint": [
+   [
+    -37.0,
+    -20.5
+   ],
+   [
+    -28.5,
+    -15.5
+   ],
+   [
+    -27.0,
+    -18.0
+   ],
+   [
+    -23.0,
+    -16.0
+   ],
+   [
+    -24.5,
+    -13.5
+   ],
+   [
+    25.5,
+    14.0
+   ],
+   [
+    0.0,
+    1.5
+   ],
+   [
+    -14.0,
+    27.0
+   ],
+   [
+    23.0,
+    47.5
+   ],
+   [
+    37.5,
+    21.0
+   ],
+   [
+    32.0,
+    17.5
+   ],
+   [
+    47.0,
+    -7.0
+   ],
+   [
+    40.5,
+    -10.5
+   ],
+   [
+    41.5,
+    -12.0
+   ],
+   [
+    -22.5,
+    -47.5
+   ]
+  ],
+  "areaM2": 3682
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bullion Exchanges",
+  "addr:housenumber": "30",
+  "addr:street": "West 47th Street",
+  "building": "yes",
+  "height": "63.2",
+  "building:levels": "Store1"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 46.5,
+  "osm": 63.2
+ }
+}

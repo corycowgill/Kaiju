@@ -1,0 +1,162 @@
+{
+ "id": "one_rockefeller_plaza",
+ "building": "b292",
+ "name": "One Rockefeller Plaza",
+ "address": "1 Rockefeller Plaza",
+ "replaces": [
+  "b292"
+ ],
+ "heightM": 149.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#b89070",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     4.56,
+     -28.16
+    ],
+    [
+     -18.89,
+     14.19
+    ],
+    [
+     -7.98,
+     20.19
+    ],
+    [
+     15.55,
+     -22.09
+    ]
+   ],
+   "min": 0.0,
+   "top": 149.0
+  },
+  {
+   "poly": [
+    [
+     -1.56,
+     -31.61
+    ],
+    [
+     4.56,
+     -28.16
+    ],
+    [
+     -18.89,
+     14.19
+    ],
+    [
+     -24.99,
+     10.82
+    ]
+   ],
+   "min": 0.0,
+   "top": 138.0
+  },
+  {
+   "poly": [
+    [
+     15.55,
+     -22.09
+    ],
+    [
+     -7.98,
+     20.19
+    ],
+    [
+     -1.99,
+     23.49
+    ],
+    [
+     5.64,
+     10.17
+    ],
+    [
+     11.89,
+     -1.14
+    ],
+    [
+     21.63,
+     -18.8
+    ]
+   ],
+   "min": 0.0,
+   "top": 138.0
+  },
+  {
+   "poly": [
+    [
+     -5.21,
+     29.22
+    ],
+    [
+     -1.99,
+     23.49
+    ],
+    [
+     -7.98,
+     20.19
+    ],
+    [
+     -18.89,
+     14.19
+    ],
+    [
+     -24.99,
+     10.82
+    ],
+    [
+     -28.15,
+     16.54
+    ]
+   ],
+   "min": 0.0,
+   "top": 29.0
+  },
+  {
+   "poly": [
+    [
+     5.64,
+     10.17
+    ],
+    [
+     -1.99,
+     23.49
+    ],
+    [
+     -5.21,
+     29.22
+    ],
+    [
+     2.34,
+     33.18
+    ],
+    [
+     4.42,
+     29.43
+    ],
+    [
+     12.89,
+     14.19
+    ]
+   ],
+   "min": 0.0,
+   "top": 25.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/42500728",
+  "Wikidata Q46996804",
+  "Wikipedia: 1 Rockefeller Plaza"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

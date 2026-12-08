@@ -1,0 +1,76 @@
+{
+ "id": "325_lexington_avenue",
+ "building": "b373",
+ "name": "325 Lexington Avenue",
+ "address": "325 Lexington Avenue",
+ "replaces": [
+  "b373"
+ ],
+ "heightM": 120.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#d0cbc0",
+  "glass": "#4a5660",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.88,
+     -9.15
+    ],
+    [
+     -12.28,
+     3.87
+    ],
+    [
+     2.51,
+     12.23
+    ],
+    [
+     6.06,
+     14.24
+    ],
+    [
+     13.47,
+     1.22
+    ]
+   ],
+   "min": 0.0,
+   "top": 120.0
+  },
+  {
+   "poly": [
+    [
+     -4.88,
+     -9.15
+    ],
+    [
+     -6.97,
+     -10.33
+    ],
+    [
+     -14.38,
+     2.69
+    ],
+    [
+     -12.28,
+     3.87
+    ]
+   ],
+   "min": 0.0,
+   "top": 16.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/281548508"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,60 @@
+{
+ "building": "b486",
+ "name": "",
+ "osmRef": "way/265273067",
+ "layout": {
+  "xz": [
+   -170.9,
+   181.5
+  ],
+  "heightM": 99.0,
+  "levels": 27,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    32.0,
+    -17.0
+   ],
+   [
+    0.0,
+    -34.5
+   ],
+   [
+    -14.5,
+    -8.0
+   ],
+   [
+    -4.0,
+    -2.0
+   ],
+   [
+    -7.0,
+    3.5
+   ],
+   [
+    -20.0,
+    -4.0
+   ],
+   [
+    -31.5,
+    16.5
+   ],
+   [
+    3.0,
+    35.5
+   ]
+  ],
+  "areaM2": 2174
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "99.5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 99.0,
+  "osm": 99.5
+ }
+}

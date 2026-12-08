@@ -1,0 +1,70 @@
+{
+ "building": "b1580",
+ "name": "",
+ "osmRef": "way/266909302",
+ "layout": {
+  "xz": [
+   459.5,
+   -284.6
+  ],
+  "heightM": 33.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -17.5,
+    -22.0
+   ],
+   [
+    -27.5,
+    -4.0
+   ],
+   [
+    4.5,
+    13.5
+   ],
+   [
+    2.5,
+    16.5
+   ],
+   [
+    16.5,
+    24.0
+   ],
+   [
+    22.0,
+    11.5
+   ],
+   [
+    24.5,
+    7.5
+   ],
+   [
+    24.5,
+    -2.0
+   ],
+   [
+    15.5,
+    -7.0
+   ],
+   [
+    14.0,
+    -4.5
+   ]
+  ],
+  "areaM2": 1123
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "222",
+  "addr:street": "East 80th Street",
+  "building": "yes",
+  "height": "38.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 33.5,
+  "osm": 38.0
+ }
+}

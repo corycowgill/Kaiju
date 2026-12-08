@@ -1,0 +1,375 @@
+{
+ "building": "b141",
+ "name": "Turkish House",
+ "osmRef": "way/528241121",
+ "layout": {
+  "xz": [
+   244.3,
+   225.1
+  ],
+  "heightM": 168.5,
+  "levels": 47,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -13.5,
+    -25.0
+   ],
+   [
+    -29.0,
+    1.0
+   ],
+   [
+    -12.5,
+    10.0
+   ],
+   [
+    -7.0,
+    0.0
+   ],
+   [
+    20.0,
+    14.5
+   ],
+   [
+    29.0,
+    -1.5
+   ]
+  ],
+  "areaM2": 1122
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Turkish House",
+  "building": "yes",
+  "height": "171",
+  "building:levels": "36",
+  "wikidata": "Q6063129",
+  "wikipedia": "tr:Türkevi"
+ },
+ "parts": [
+  {
+   "osm": "way/1473764321",
+   "poly": [
+    [
+     15.99,
+     13.18
+    ],
+    [
+     17.83,
+     9.75
+    ],
+    [
+     19.88,
+     5.94
+    ],
+    [
+     20.08,
+     5.03
+    ],
+    [
+     19.96,
+     4.03
+    ],
+    [
+     19.51,
+     3.13
+    ],
+    [
+     18.93,
+     2.48
+    ],
+    [
+     18.2,
+     1.95
+    ],
+    [
+     0.81,
+     -7.29
+    ],
+    [
+     -0.06,
+     -7.61
+    ],
+    [
+     -0.96,
+     -7.69
+    ],
+    [
+     -1.81,
+     -7.57
+    ],
+    [
+     -2.51,
+     -7.26
+    ],
+    [
+     -7.62,
+     -3.35
+    ],
+    [
+     -7.99,
+     -2.92
+    ],
+    [
+     -8.26,
+     -2.38
+    ],
+    [
+     -8.31,
+     -1.77
+    ],
+    [
+     -8.22,
+     -1.13
+    ],
+    [
+     -7.9,
+     -0.38
+    ],
+    [
+     -7.38,
+     0.21
+    ],
+    [
+     -6.84,
+     0.54
+    ],
+    [
+     -6.2,
+     0.9
+    ],
+    [
+     -0.72,
+     3.93
+    ]
+   ],
+   "top": 171.0,
+   "min": 0.0,
+   "areaM2": 290,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1473764322",
+   "poly": [
+    [
+     -25.24,
+     -2.6
+    ],
+    [
+     -24.26,
+     -4.39
+    ],
+    [
+     -20.94,
+     -10.49
+    ],
+    [
+     -7.62,
+     -3.35
+    ],
+    [
+     -7.99,
+     -2.92
+    ],
+    [
+     -8.26,
+     -2.38
+    ],
+    [
+     -8.31,
+     -1.77
+    ],
+    [
+     -8.22,
+     -1.13
+    ],
+    [
+     -7.9,
+     -0.38
+    ],
+    [
+     -7.38,
+     0.21
+    ],
+    [
+     -6.84,
+     0.54
+    ],
+    [
+     -9.84,
+     5.87
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 153,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1473764323",
+   "poly": [
+    [
+     -20.94,
+     -10.49
+    ],
+    [
+     -17.2,
+     -17.33
+    ],
+    [
+     0.81,
+     -7.29
+    ],
+    [
+     -0.06,
+     -7.61
+    ],
+    [
+     -0.96,
+     -7.69
+    ],
+    [
+     -1.81,
+     -7.57
+    ],
+    [
+     -2.51,
+     -7.26
+    ],
+    [
+     -7.62,
+     -3.35
+    ]
+   ],
+   "top": 48.0,
+   "min": 0.0,
+   "areaM2": 129,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1473764324",
+   "poly": [
+    [
+     -17.2,
+     -17.33
+    ],
+    [
+     -14.74,
+     -21.81
+    ],
+    [
+     -13.71,
+     -23.7
+    ],
+    [
+     26.62,
+     -1.61
+    ],
+    [
+     27.39,
+     -0.87
+    ],
+    [
+     27.81,
+     0.08
+    ],
+    [
+     27.81,
+     1.34
+    ],
+    [
+     27.42,
+     2.45
+    ],
+    [
+     22.17,
+     12.14
+    ],
+    [
+     17.83,
+     9.75
+    ],
+    [
+     19.88,
+     5.94
+    ],
+    [
+     20.08,
+     5.03
+    ],
+    [
+     19.96,
+     4.03
+    ],
+    [
+     19.51,
+     3.13
+    ],
+    [
+     18.93,
+     2.48
+    ],
+    [
+     18.2,
+     1.95
+    ],
+    [
+     0.81,
+     -7.29
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 390,
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.86,
+ "partsTopM": 171.0,
+ "wikidata": {
+  "id": "Q6063129",
+  "label": "Turkish House",
+  "description": "skyscraper in Midtown Manhattan, New York City",
+  "heightM": [
+   171.0
+  ],
+  "floors": [
+   35
+  ],
+  "year": "2021",
+  "architect": [
+   "Perkins Eastman"
+  ],
+  "images": [
+   "Turkish House, NYC, United States (cropped).jpg"
+  ],
+  "commonsCategory": "Turkish House",
+  "enwiki": "Turkish House"
+ },
+ "wikipedia": {
+  "title": "Turkish House",
+  "infoboxImage": "Turkish House, NYC, United States (cropped).jpg",
+  "infobox": {
+   "architect": "| landlord =",
+   "architecture_firm": "Perkins Eastman",
+   "architectural_style": "| structural_system =",
+   "floor_count": "36",
+   "roof": "| observatory =",
+   "top_floor": "| floor_count = 36",
+   "completion_date": "| opened_date =",
+   "material": "| size ="
+  },
+  "lead": "The Turkish House (also called Turkevi Center) is a , 36-floor skyscraper located at 821 United Nations Plaza (First Avenue) in Turtle Bay, Manhattan, New York City, United States, across from the headquarters of the United Nations. Turkish House serves as the headquarters of multiple Turkish diplomatic missions in New York City, as well as a center of Turkish cultural activity.",
+  "sections": {
+   "Description": "Turkish House, designed by Perkins Eastman, is 35 stories tall and measures from the ground to the roof. The building contains about of usable space, of which is used by the Permanent Mission of Turkey to the United Nations and the Consulate General of Turkey in New York City; the rest is residential space. The curved facade is an allusion to the crescent on the flag of Turkey, while the top of the skyscraper is shaped like a tulip, the national flower of Turkey. \nThe first 36 floors contain of commercial space. The tower has an auditorium and office floors for the UN mission as well as the consulate. Outdoor terraces are located on the 5th, 11th, and 16th floors. The building also has a prayer room, meeting rooms, and exhibition space. Beginning on the 20th floor are apartments, some of which are used by Turkish diplomatic missions. The total residential space is , with each unit averaging about . Two duplex apartments were planned. A fitness center, shared terrace space, and a parking garage are available for residents."
+  }
+ },
+ "heights": {
+  "layout": 168.5,
+  "osm": 171.0,
+  "parts": 171.0,
+  "wikidata": 171.0
+ }
+}

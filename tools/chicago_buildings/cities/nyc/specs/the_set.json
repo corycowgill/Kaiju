@@ -1,0 +1,55 @@
+{
+ "id": "the_set",
+ "building": "b263",
+ "name": "The Set",
+ "address": "455 10th Avenue",
+ "replaces": [
+  "b263"
+ ],
+ "heightM": 133.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -34.5,
+     15.5
+    ],
+    [
+     5.5,
+     37.5
+    ],
+    [
+     34.5,
+     -15.5
+    ],
+    [
+     8.0,
+     -30.0
+    ],
+    [
+     -6.5,
+     -4.5
+    ],
+    [
+     -20.0,
+     -11.0
+    ]
+   ],
+   "min": 0,
+   "top": 133.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1021760896"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

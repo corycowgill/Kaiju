@@ -1,0 +1,239 @@
+{
+ "building": "b993",
+ "name": "Permanent Mission of South Korea to the United Nations",
+ "osmRef": "way/265511362",
+ "layout": {
+  "xz": [
+   238.3,
+   227.3
+  ],
+  "heightM": 55.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -47.5,
+    -8.5
+   ],
+   [
+    4.5,
+    20.5
+   ],
+   [
+    3.0,
+    26.0
+   ],
+   [
+    28.0,
+    40.5
+   ],
+   [
+    30.0,
+    39.5
+   ],
+   [
+    50.0,
+    3.5
+   ],
+   [
+    24.0,
+    -11.0
+   ],
+   [
+    16.5,
+    -0.5
+   ],
+   [
+    -35.5,
+    -29.5
+   ]
+  ],
+  "areaM2": 2767
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Permanent Mission of South Korea to the United Nations",
+  "alt_name": "UN Mission South Korea",
+  "addr:housenumber": "335",
+  "addr:street": "East 45th Street",
+  "building": "yes",
+  "height": "50.8",
+  "website": "https://overseas.mofa.go.kr/un-en/index.do"
+ },
+ "parts": [
+  {
+   "osm": "way/301785997",
+   "poly": [
+    [
+     45.99,
+     2.18
+    ],
+    [
+     44.48,
+     2.63
+    ],
+    [
+     30.69,
+     27.57
+    ],
+    [
+     31.23,
+     28.9
+    ]
+   ],
+   "top": 48.8,
+   "min": 0.0,
+   "areaM2": 33,
+   "roof_shape": "flat",
+   "colour": "#67726A",
+   "material": "glass",
+   "roof_colour": "#D8D3B5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/301786002",
+   "poly": [
+    [
+     29.28,
+     -7.07
+    ],
+    [
+     45.99,
+     2.18
+    ],
+    [
+     44.48,
+     2.63
+    ],
+    [
+     30.69,
+     27.57
+    ],
+    [
+     31.23,
+     28.9
+    ],
+    [
+     14.63,
+     19.68
+    ],
+    [
+     21.53,
+     7.25
+    ]
+   ],
+   "top": 48.8,
+   "min": 0.0,
+   "areaM2": 547,
+   "roof_shape": "flat",
+   "colour": "#545E55",
+   "roof_colour": "#D8D3B5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/301785998",
+   "poly": [
+    [
+     50.14,
+     4.5
+    ],
+    [
+     48.76,
+     4.83
+    ],
+    [
+     35.19,
+     29.51
+    ],
+    [
+     35.34,
+     31.18
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 29,
+   "roof_shape": "flat",
+   "colour": "#67726A",
+   "material": "glass",
+   "roof_colour": "#D8D3B5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/301786001",
+   "poly": [
+    [
+     45.99,
+     2.18
+    ],
+    [
+     50.14,
+     4.5
+    ],
+    [
+     48.76,
+     4.83
+    ],
+    [
+     35.19,
+     29.51
+    ],
+    [
+     35.34,
+     31.18
+    ],
+    [
+     31.23,
+     28.9
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 115,
+   "roof_shape": "flat",
+   "colour": "#545E55",
+   "roof_colour": "#D8D3B5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/301786000",
+   "poly": [
+    [
+     23.8,
+     -10.1
+    ],
+    [
+     17.75,
+     0.99
+    ],
+    [
+     15.99,
+     4.18
+    ],
+    [
+     21.53,
+     7.25
+    ],
+    [
+     29.28,
+     -7.07
+    ]
+   ],
+   "top": 6.0,
+   "min": 0.0,
+   "areaM2": 102,
+   "roof_shape": "flat",
+   "colour": "#545E55",
+   "roof_colour": "#D8D3B5",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.3,
+ "partsTopM": 48.8,
+ "heights": {
+  "layout": 55.0,
+  "osm": 50.8,
+  "parts": 48.8
+ }
+}

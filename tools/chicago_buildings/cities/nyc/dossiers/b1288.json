@@ -1,0 +1,131 @@
+{
+ "building": "b1288",
+ "name": "",
+ "osmRef": "way/266864078",
+ "layout": {
+  "xz": [
+   279.9,
+   -117.9
+  ],
+  "heightM": 44.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    10.0,
+    -13.0
+   ],
+   [
+    17.0,
+    -25.5
+   ],
+   [
+    -1.0,
+    -36.0
+   ],
+   [
+    -31.0,
+    18.0
+   ],
+   [
+    1.0,
+    35.5
+   ],
+   [
+    8.0,
+    23.0
+   ],
+   [
+    5.0,
+    21.5
+   ],
+   [
+    10.5,
+    12.5
+   ],
+   [
+    2.5,
+    8.0
+   ],
+   [
+    -2.0,
+    16.0
+   ],
+   [
+    -8.0,
+    13.0
+   ],
+   [
+    -6.5,
+    10.5
+   ],
+   [
+    -9.0,
+    9.0
+   ],
+   [
+    -7.5,
+    6.5
+   ],
+   [
+    0.5,
+    11.0
+   ],
+   [
+    9.0,
+    -4.5
+   ],
+   [
+    3.5,
+    -7.5
+   ],
+   [
+    7.5,
+    -14.0
+   ]
+  ],
+  "areaM2": 1612
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "56.8",
+  "wikidata": "Q22329556",
+  "wikipedia": "en:625 Park Avenue"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q22329556",
+  "label": "625 Park Avenue",
+  "description": "apartment building in Manhattan",
+  "floors": [
+   13
+  ],
+  "year": "1929",
+  "architect": [
+   "J.E.R. Carpenter"
+  ],
+  "images": [
+   "625 Park Avenue.png"
+  ],
+  "commonsCategory": "625 Park Avenue",
+  "enwiki": "625 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "625 Park Avenue",
+  "infoboxImage": "625_Park_Avenue_(55517750457).jpg",
+  "infobox": {
+   "architect": "James Edwin Ruthven Carpenter, Jr.",
+   "architectural_style": "| height =",
+   "floor_count": "13",
+   "roof": "| elevator_count =",
+   "completion_date": "1931"
+  },
+  "lead": "625 Park Avenue is a co-op residential building on the Upper East Side of Manhattan in New York City, at the intersection of East 65th Street and Park Avenue. It is noted for its spacious residences, triplex penthouse, and well-known residents.\n\nThe building was designed by architect James Edwin Ruthven Carpenter Jr., often known as \"J.E.R. Carpenter\". Carpenter has many designs on the avenue, (including 620 Park Avenue across Park Avenue,) and together with Rosario Candela is considered among its primary influencers. 625 Park Avenue was developed in 1929 by banker Louis Graveraet Kaufman, who would later occupy an apartment in the building. The building is 13 stories tall and houses a total of 32 units."
+ },
+ "heights": {
+  "layout": 44.5,
+  "osm": 56.8
+ }
+}

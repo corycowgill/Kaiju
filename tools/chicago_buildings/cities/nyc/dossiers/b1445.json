@@ -1,0 +1,46 @@
+{
+ "building": "b1445",
+ "name": "",
+ "osmRef": "way/266244483",
+ "layout": {
+  "xz": [
+   329.7,
+   -49.7
+  ],
+  "heightM": 38.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -21.5,
+    -0.5
+   ],
+   [
+    11.5,
+    17.5
+   ],
+   [
+    21.0,
+    0.5
+   ],
+   [
+    -12.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 743
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "225",
+  "addr:street": "East 63rd Street",
+  "building": "yes",
+  "height": "38.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 38.0,
+  "osm": 38.0
+ }
+}

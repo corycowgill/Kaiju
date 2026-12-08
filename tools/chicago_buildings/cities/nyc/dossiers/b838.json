@@ -1,0 +1,113 @@
+{
+ "building": "b838",
+ "name": "Engineering Societies' Building",
+ "osmRef": "way/265301857",
+ "layout": {
+  "xz": [
+   -11.4,
+   201.7
+  ],
+  "heightM": 62.0,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -6.5,
+    -17.0
+   ],
+   [
+    -9.0,
+    -12.5
+   ],
+   [
+    -20.5,
+    -18.5
+   ],
+   [
+    -18.0,
+    -24.0
+   ],
+   [
+    -24.5,
+    -27.5
+   ],
+   [
+    -37.0,
+    -4.0
+   ],
+   [
+    23.5,
+    29.0
+   ],
+   [
+    36.5,
+    5.0
+   ],
+   [
+    13.5,
+    -7.5
+   ],
+   [
+    9.0,
+    1.0
+   ],
+   [
+    6.5,
+    0.0
+   ],
+   [
+    12.0,
+    -10.0
+   ],
+   [
+    7.5,
+    -12.5
+   ],
+   [
+    6.0,
+    -10.5
+   ]
+  ],
+  "areaM2": 1758
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Engineering Societies' Building",
+  "addr:housenumber": "25",
+  "addr:street": "West 39th Street",
+  "building": "yes",
+  "height": "76.0",
+  "wikidata": "Q5377858",
+  "wikipedia": "en:Engineering Societies' Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5377858",
+  "label": "Engineering Societies' Building",
+  "description": "commercial building in Manhattan, New York",
+  "images": [
+   "25w39.jpg"
+  ],
+  "commonsCategory": "Engineering Societies' Building",
+  "enwiki": "Engineering Societies' Building"
+ },
+ "wikipedia": {
+  "title": "Engineering Societies' Building",
+  "infoboxImage": "25w39.jpg",
+  "infobox": {
+   "architect": "Hale & Morse",
+   "architectural_style": "Neoclassical",
+   "floor_count": "16"
+  },
+  "lead": " American Society of Mechanical Engineers (ASME), the American Institute of Mining Engineers (AIME), and the American Institute of Electrical Engineers (AIEE). The American Society of Civil Engineers (ASCE) joined the partnership in 1917.\nThe Engineering Societies Building's facade is divided horizontally into three sections. The building was originally thirteen stories tall, excluding the second story, which was not visible from the facade. The lowest three stories comprise a rusticated base of limestone, including a colonnade with Doric columns. Above that is a seven-story stone midsection, followed by another loggia similar to that on the base. Inside, the building's first story contains the lobby. The second story is hidden beneath what was originally a double-tiered auditorium with 1,000 seats. The fifth and sixth stories contained several lecture rooms, and the seventh through eleventh stories contained engineering offices; the twelfth and thirteenth stories were devoted to an engineering library. Two stories were added later.\nThe Engineering Societies' Building was funded by Andrew Carnegie, who in 1904 offered money for a new clubhouse for New York City's various engineering societies. The Engineers' Club did not want to share a building with the other societies, so an architectural design competition was held for two clubhouse buildings. By the 1950s, the Engineering Societies' Building was becoming too small for the engineering societies' needs, and the societies sold the clubhouse in 1960. In the late 20th century, the building was used by fashion firms such as women's clothing retailer Lane Bryant and fashion designer Tommy Hilfiger. The building has been owned by Thor Equities since 2005, and it was added to the National Register of Historic Places in 2007.",
+  "sections": {
+   "Facade": "The facade had decorations on all four sides because it was designed to be set back from adjoining structures. The facade is built of limestone up to the third story auditorium, above which it is gray mottled brick and terracotta. The facade was meant to indicate the interior uses: the lower section contained auditoriums, the middle section contained offices, and the upper part contained the library. The facade's principal elevation faces south on 39th Street. It is five bays wide and is organized into three horizontal sections: a base, shaft, and capital. The eastern elevation is designed in a similar arrangement, while the western elevation is made of plain brick. The adjacent structure at 23 West 39th Street, designed for the Engineers' Club, has a storefront and a five-story, two-bay-wide brick facade.",
+   "Design and construction": "After Carnegie's gift, the ASME, AIME, AIEE, and Engineers' Club formed a Conference Committee to plan the new buildings. Because of Carnegie's international fame and his large gift, the design process was to be \"a semi-public matter of more than ordinary importance\", as a 1907 article described it. The Conference Committee launched an architectural design competition in April 1904, giving $1,000 each (about $ in ) to six longstanding architecture firms who submitted plans. Other architects were allowed to submit plans anonymously and without compensation. Any architect was eligible if they had actually practiced architecture under their real name for at least two years. The four best plans from non-invited architects would receive a monetary prize. William Robert Ware was hired to judge the competition.\nThat July, the committee examined over 500 drawings submitted for the two sites. Hale & Rogers and Henry G. Morse, who had not been formally invited, were hired to design the Engineering Societies' Building. Herbert D. Hale of Hale & Rogers was the grandson of the preacher Edward Everett Hale. Henry D. Whitfield and Beverly King, a relatively obscure firm that had nonetheless been formally invited, won the commission for the Engineers' Club Building. Nepotism may have been a factor in the Engineers' Club commission, as Carnegie was married to Whitfield's sister Louise. Hale and Morse received one of the four prizes for non-invited architects; the others were Trowbridge & Livi"
+  }
+ },
+ "heights": {
+  "layout": 62.0,
+  "osm": 76.0
+ }
+}

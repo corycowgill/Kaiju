@@ -1,0 +1,434 @@
+{
+ "building": "b158",
+ "name": "50 United Nations Plaza",
+ "osmRef": "way/272554339",
+ "layout": {
+  "xz": [
+   250.4,
+   217.6
+  ],
+  "heightM": 162.5,
+  "levels": 45,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -5.0,
+    -17.5
+   ],
+   [
+    -16.5,
+    -0.5
+   ],
+   [
+    -16.0,
+    2.0
+   ],
+   [
+    1.0,
+    11.5
+   ],
+   [
+    -1.5,
+    15.5
+   ],
+   [
+    2.5,
+    17.5
+   ],
+   [
+    4.5,
+    14.0
+   ],
+   [
+    8.5,
+    13.0
+   ],
+   [
+    9.5,
+    8.0
+   ],
+   [
+    16.5,
+    1.0
+   ],
+   [
+    17.5,
+    -5.5
+   ]
+  ],
+  "areaM2": 635
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "50 United Nations Plaza",
+  "building": "yes",
+  "height": "162.5",
+  "building:levels": "44",
+  "building:material": "glass",
+  "wikidata": "Q21198107"
+ },
+ "parts": [
+  {
+   "osm": "way/1573268868",
+   "poly": [
+    [
+     -12.44,
+     -3.63
+    ],
+    [
+     9.59,
+     8.67
+    ],
+    [
+     9.86,
+     8.47
+    ],
+    [
+     11.64,
+     7.15
+    ],
+    [
+     13.25,
+     4.05
+    ],
+    [
+     13.39,
+     2.39
+    ],
+    [
+     13.44,
+     1.73
+    ],
+    [
+     -8.8,
+     -10.42
+    ],
+    [
+     -9.16,
+     -10.18
+    ],
+    [
+     -10.46,
+     -9.31
+    ],
+    [
+     -12.36,
+     -5.96
+    ],
+    [
+     -12.43,
+     -4.2
+    ]
+   ],
+   "top": 162.5,
+   "min": 0.0,
+   "areaM2": 209
+  },
+  {
+   "osm": "way/1573268875",
+   "poly": [
+    [
+     -8.8,
+     -10.42
+    ],
+    [
+     -8.1,
+     -11.69
+    ],
+    [
+     -8.25,
+     -13.5
+    ],
+    [
+     -6.83,
+     -16.09
+    ],
+    [
+     -5.33,
+     -16.95
+    ],
+    [
+     0.47,
+     -13.78
+    ],
+    [
+     0.76,
+     -11.95
+    ],
+    [
+     -0.68,
+     -9.44
+    ],
+    [
+     -2.34,
+     -8.55
+    ],
+    [
+     -0.65,
+     -7.58
+    ],
+    [
+     1.48,
+     -8.55
+    ],
+    [
+     6.04,
+     -6.06
+    ],
+    [
+     6.34,
+     -3.59
+    ],
+    [
+     8.79,
+     -2.15
+    ],
+    [
+     7.96,
+     -3.88
+    ],
+    [
+     9.8,
+     -7.36
+    ],
+    [
+     11.47,
+     -7.73
+    ],
+    [
+     17.04,
+     -4.68
+    ],
+    [
+     17.08,
+     -2.87
+    ],
+    [
+     15.56,
+     -0.13
+    ],
+    [
+     14.14,
+     0.45
+    ],
+    [
+     13.44,
+     1.73
+    ]
+   ],
+   "top": 154.0,
+   "min": 0.0,
+   "areaM2": 144
+  },
+  {
+   "osm": "way/1573268876",
+   "poly": [
+    [
+     -12.44,
+     -3.63
+    ],
+    [
+     9.59,
+     8.67
+    ],
+    [
+     9.06,
+     9.72
+    ],
+    [
+     9.19,
+     11.17
+    ],
+    [
+     7.52,
+     14.32
+    ],
+    [
+     6.0,
+     14.85
+    ],
+    [
+     0.64,
+     11.91
+    ],
+    [
+     0.36,
+     10.23
+    ],
+    [
+     1.83,
+     7.6
+    ],
+    [
+     4.03,
+     6.74
+    ],
+    [
+     -8.0,
+     0.07
+    ],
+    [
+     -7.11,
+     2.16
+    ],
+    [
+     -8.54,
+     4.91
+    ],
+    [
+     -10.33,
+     5.89
+    ],
+    [
+     -16.04,
+     2.75
+    ],
+    [
+     -16.2,
+     0.85
+    ],
+    [
+     -14.59,
+     -1.95
+    ],
+    [
+     -13.09,
+     -2.58
+    ]
+   ],
+   "top": 154.0,
+   "min": 0.0,
+   "areaM2": 123
+  },
+  {
+   "osm": "way/1573268877",
+   "poly": [
+    [
+     -10.33,
+     5.89
+    ],
+    [
+     0.64,
+     11.91
+    ],
+    [
+     0.36,
+     10.23
+    ],
+    [
+     1.83,
+     7.6
+    ],
+    [
+     4.03,
+     6.74
+    ],
+    [
+     -8.0,
+     0.07
+    ],
+    [
+     -7.11,
+     2.16
+    ],
+    [
+     -8.54,
+     4.91
+    ]
+   ],
+   "top": 148.0,
+   "min": 0.0,
+   "areaM2": 69
+  },
+  {
+   "osm": "way/1573268878",
+   "poly": [
+    [
+     -2.34,
+     -8.55
+    ],
+    [
+     -0.68,
+     -9.44
+    ],
+    [
+     0.76,
+     -11.95
+    ],
+    [
+     0.47,
+     -13.78
+    ],
+    [
+     11.47,
+     -7.73
+    ],
+    [
+     9.8,
+     -7.36
+    ],
+    [
+     7.96,
+     -3.88
+    ],
+    [
+     8.79,
+     -2.15
+    ],
+    [
+     6.34,
+     -3.59
+    ],
+    [
+     6.04,
+     -6.06
+    ],
+    [
+     1.48,
+     -8.55
+    ],
+    [
+     -0.65,
+     -7.58
+    ]
+   ],
+   "top": 148.0,
+   "min": 0.0,
+   "areaM2": 52
+  }
+ ],
+ "partsCoverage": 0.94,
+ "partsTopM": 162.5,
+ "wikidata": {
+  "id": "Q21198107",
+  "label": "50 United Nations Plaza",
+  "description": "residential skyscraper in Manhattan, New York",
+  "floors": [
+   44
+  ],
+  "year": "2015",
+  "architect": [
+   "Foster and Partners"
+  ],
+  "commonsCategory": "50 United Nations Plaza",
+  "enwiki": "50 United Nations Plaza"
+ },
+ "wikipedia": {
+  "title": "50 United Nations Plaza",
+  "infoboxImage": "50 United Nations Plaza.jpg",
+  "infobox": {
+   "architect": "Foster and Partners",
+   "architectural_style": "|roof =",
+   "floor_count": "44",
+   "roof": "|elevator_count =",
+   "completion_date": "2015"
+  },
+  "lead": "50 United Nations Plaza is a residential condominium building in Manhattan, New York City. The 44-story tower, designed by Norman Foster's architectural firm Foster and Partners, is the first residential high-rise building in the United States designed by Foster. It is variously described as having 87 or 88 apartments."
+ },
+ "heights": {
+  "layout": 162.5,
+  "osm": 162.5,
+  "parts": 162.5
+ }
+}

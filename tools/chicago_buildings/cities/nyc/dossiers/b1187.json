@@ -1,0 +1,57 @@
+{
+ "building": "b1187",
+ "name": "The Surrey",
+ "osmRef": "way/266899058",
+ "layout": {
+  "xz": [
+   320.8,
+   -284.6
+  ],
+  "heightM": 48.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    23.0,
+    -5.0
+   ],
+   [
+    -8.0,
+    -22.0
+   ],
+   [
+    -21.5,
+    2.0
+   ],
+   [
+    -18.0,
+    4.0
+   ],
+   [
+    -19.5,
+    7.0
+   ],
+   [
+    8.0,
+    22.0
+   ]
+  ],
+  "areaM2": 1082
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Surrey",
+  "addr:housenumber": "20",
+  "addr:street": "East 76th Street",
+  "building": "yes",
+  "height": "55.2",
+  "website": "https://www.thesurrey.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 48.0,
+  "osm": 55.2
+ }
+}

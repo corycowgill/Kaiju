@@ -1,0 +1,106 @@
+{
+ "id": "yorkville_library",
+ "building": "b1465",
+ "name": "Yorkville Library",
+ "address": "222 East 79th Street",
+ "replaces": [
+  "b1465"
+ ],
+ "heightM": 37.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.0,
+     -14.0
+    ],
+    [
+     -28.0,
+     -8.5
+    ],
+    [
+     -23.0,
+     -5.5
+    ],
+    [
+     -26.5,
+     1.0
+    ],
+    [
+     -16.0,
+     6.5
+    ],
+    [
+     -9.5,
+     -5.0
+    ],
+    [
+     -5.0,
+     -2.5
+    ],
+    [
+     -7.5,
+     2.5
+    ],
+    [
+     12.0,
+     13.0
+    ],
+    [
+     17.0,
+     4.0
+    ],
+    [
+     19.5,
+     5.5
+    ],
+    [
+     12.0,
+     19.0
+    ],
+    [
+     23.0,
+     25.0
+    ],
+    [
+     30.5,
+     11.5
+    ],
+    [
+     33.0,
+     13.0
+    ],
+    [
+     37.5,
+     4.5
+    ],
+    [
+     -24.0,
+     -29.0
+    ],
+    [
+     -30.5,
+     -17.0
+    ]
+   ],
+   "min": 0,
+   "top": 37.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266899958",
+  "Wikidata Q14707084",
+  "Wikipedia: Yorkville Library"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,153 @@
+{
+ "building": "b132",
+ "name": "250 West 55th Street",
+ "osmRef": "way/259888103",
+ "layout": {
+  "xz": [
+   -7.6,
+   -74.6
+  ],
+  "heightM": 173.0,
+  "levels": 48,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -19.5,
+    -45.0
+   ],
+   [
+    -49.0,
+    7.5
+   ],
+   [
+    4.0,
+    37.0
+   ],
+   [
+    19.0,
+    10.0
+   ],
+   [
+    35.0,
+    17.5
+   ],
+   [
+    49.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 4173
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "250 West 55th Street",
+  "building": "yes",
+  "height": "18",
+  "start_date": "2013",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q65128090",
+  "website": "http://250w55.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/259888100",
+   "poly": [
+    [
+     -5.6,
+     -28.24
+    ],
+    [
+     -26.32,
+     10.09
+    ],
+    [
+     8.4,
+     28.72
+    ],
+    [
+     17.91,
+     11.15
+    ],
+    [
+     29.13,
+     -9.61
+    ]
+   ],
+   "top": 183.0,
+   "min": 0.0,
+   "areaM2": 1717,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259888103",
+   "poly": [
+    [
+     43.71,
+     -10.71
+    ],
+    [
+     43.15,
+     -9.27
+    ],
+    [
+     29.0,
+     17.1
+    ],
+    [
+     17.91,
+     11.15
+    ],
+    [
+     8.4,
+     28.72
+    ],
+    [
+     4.49,
+     35.95
+    ],
+    [
+     4.04,
+     36.6
+    ],
+    [
+     -49.77,
+     6.94
+    ],
+    [
+     -20.95,
+     -45.79
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 4097,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete",
+   "name": "250 West 55th Street"
+  }
+ ],
+ "partsCoverage": 1.39,
+ "partsTopM": 183.0,
+ "wikidata": {
+  "id": "Q65128090",
+  "label": "250 West 55th Street",
+  "description": null,
+  "style": [
+   "Neues Bauen"
+  ],
+  "images": [
+   "250 W 55th.jpg"
+  ],
+  "commonsCategory": "250 West 55th Street"
+ },
+ "heights": {
+  "layout": 173.0,
+  "osm": 18.0,
+  "parts": 183.0
+ }
+}

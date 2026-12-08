@@ -1,0 +1,336 @@
+{
+ "building": "b356",
+ "name": "Newsweek Building",
+ "osmRef": "way/164644678",
+ "layout": {
+  "xz": [
+   115.8,
+   84.7
+  ],
+  "heightM": 117.5,
+  "levels": 33,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -1.0,
+    -35.5
+   ],
+   [
+    -30.5,
+    17.5
+   ],
+   [
+    1.5,
+    35.0
+   ],
+   [
+    31.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 2212
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Newsweek Building",
+  "building": "yes",
+  "start_date": "1931"
+ },
+ "parts": [
+  {
+   "osm": "way/261741808",
+   "poly": [
+    [
+     5.74,
+     -13.27
+    ],
+    [
+     -1.26,
+     -0.67
+    ],
+    [
+     -6.12,
+     8.14
+    ],
+    [
+     6.54,
+     15.1
+    ],
+    [
+     18.41,
+     -6.31
+    ]
+   ],
+   "top": 158.0,
+   "min": 0.0,
+   "areaM2": 354,
+   "roof_shape": "flat",
+   "colour": "#A2A087",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261741806",
+   "poly": [
+    [
+     5.74,
+     -13.27
+    ],
+    [
+     18.41,
+     -6.31
+    ],
+    [
+     20.76,
+     -10.56
+    ],
+    [
+     8.1,
+     -17.53
+    ]
+   ],
+   "top": 148.0,
+   "min": 0.0,
+   "areaM2": 70,
+   "roof_shape": "flat",
+   "colour": "#A2A087",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261741807",
+   "poly": [
+    [
+     -8.5,
+     12.37
+    ],
+    [
+     4.19,
+     19.34
+    ],
+    [
+     6.54,
+     15.1
+    ],
+    [
+     -6.12,
+     8.14
+    ]
+   ],
+   "top": 148.0,
+   "min": 0.0,
+   "areaM2": 70,
+   "roof_shape": "flat",
+   "colour": "#A2A087",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261741805",
+   "poly": [
+    [
+     20.76,
+     -10.56
+    ],
+    [
+     23.47,
+     -15.44
+    ],
+    [
+     10.81,
+     -22.41
+    ],
+    [
+     8.1,
+     -17.53
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 81,
+   "roof_shape": "flat",
+   "colour": "#A2A087",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261741809",
+   "poly": [
+    [
+     -7.79,
+     -4.28
+    ],
+    [
+     -18.92,
+     15.83
+    ],
+    [
+     0.25,
+     26.39
+    ],
+    [
+     4.19,
+     19.34
+    ],
+    [
+     -8.5,
+     12.37
+    ],
+    [
+     -6.12,
+     8.14
+    ],
+    [
+     -1.26,
+     -0.67
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 288,
+   "roof_shape": "flat",
+   "colour": "#A2A087",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261741804",
+   "poly": [
+    [
+     -20.97,
+     19.54
+    ],
+    [
+     1.38,
+     31.86
+    ],
+    [
+     28.04,
+     -16.17
+    ],
+    [
+     12.19,
+     -24.9
+    ],
+    [
+     10.81,
+     -22.41
+    ],
+    [
+     23.47,
+     -15.44
+    ],
+    [
+     20.76,
+     -10.56
+    ],
+    [
+     18.41,
+     -6.31
+    ],
+    [
+     6.54,
+     15.1
+    ],
+    [
+     4.19,
+     19.34
+    ],
+    [
+     0.25,
+     26.39
+    ],
+    [
+     -18.92,
+     15.83
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 333,
+   "roof_shape": "flat",
+   "colour": "#A2A087",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261741810",
+   "poly": [
+    [
+     -20.97,
+     19.54
+    ],
+    [
+     -23.04,
+     23.22
+    ],
+    [
+     2.3,
+     37.18
+    ],
+    [
+     32.31,
+     -16.9
+    ],
+    [
+     13.5,
+     -27.25
+    ],
+    [
+     12.19,
+     -24.9
+    ],
+    [
+     28.04,
+     -16.17
+    ],
+    [
+     1.38,
+     31.86
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 366,
+   "roof_shape": "flat",
+   "colour": "#A2A087",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259718694",
+   "poly": [
+    [
+     -31.65,
+     12.06
+    ],
+    [
+     -34.42,
+     17.0
+    ],
+    [
+     -31.26,
+     18.7
+    ],
+    [
+     -27.09,
+     11.18
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 25,
+   "roof_shape": "flat",
+   "colour": "lightgray",
+   "material": "10",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.72,
+ "partsTopM": 158.0,
+ "heights": {
+  "layout": 117.5,
+  "parts": 158.0
+ }
+}

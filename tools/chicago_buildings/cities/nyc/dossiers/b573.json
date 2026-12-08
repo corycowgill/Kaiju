@@ -1,0 +1,258 @@
+{
+ "building": "b573",
+ "name": "",
+ "osmRef": "way/265274862",
+ "layout": {
+  "xz": [
+   17.7,
+   324.7
+  ],
+  "heightM": 86.0,
+  "levels": 24,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -25.0,
+    20.0
+   ],
+   [
+    -3.5,
+    32.0
+   ],
+   [
+    25.5,
+    -20.0
+   ],
+   [
+    4.0,
+    -32.0
+   ]
+  ],
+  "areaM2": 1466
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "15",
+  "building:levels": "2",
+  "start_date": "1913",
+  "building:colour": "#444138",
+  "building:material": "glass",
+  "wikidata": "Q111788971",
+  "wikipedia": "en:4 Park Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/287240934",
+   "poly": [
+    [
+     -5.69,
+     -7.62
+    ],
+    [
+     -10.52,
+     0.98
+    ],
+    [
+     -2.29,
+     5.57
+    ],
+    [
+     -1.18,
+     3.61
+    ],
+    [
+     1.09,
+     4.87
+    ],
+    [
+     3.77,
+     0.07
+    ],
+    [
+     1.45,
+     -1.23
+    ],
+    [
+     2.49,
+     -3.07
+    ]
+   ],
+   "top": 93.0,
+   "min": 0.0,
+   "areaM2": 107,
+   "roof_shape": "flat",
+   "colour": "#5C6256",
+   "material": "brick",
+   "roof_colour": "#4F5958",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265274862",
+   "poly": [
+    [
+     4.17,
+     -31.14
+    ],
+    [
+     25.76,
+     -19.13
+    ],
+    [
+     18.15,
+     -5.57
+    ],
+    [
+     14.88,
+     0.27
+    ],
+    [
+     7.28,
+     13.82
+    ],
+    [
+     4.01,
+     19.65
+    ],
+    [
+     -3.55,
+     33.13
+    ],
+    [
+     -25.14,
+     21.12
+    ],
+    [
+     -10.82,
+     -4.42
+    ],
+    [
+     -5.36,
+     -14.15
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 1480,
+   "colour": "#444138",
+   "material": "glass",
+   "roof_colour": "#4F5958",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287240933",
+   "poly": [
+    [
+     4.17,
+     -31.14
+    ],
+    [
+     25.76,
+     -19.13
+    ],
+    [
+     18.15,
+     -5.57
+    ],
+    [
+     6.36,
+     -12.13
+    ],
+    [
+     3.08,
+     -6.29
+    ],
+    [
+     14.88,
+     0.27
+    ],
+    [
+     7.28,
+     13.82
+    ],
+    [
+     -4.52,
+     7.26
+    ],
+    [
+     -7.79,
+     13.09
+    ],
+    [
+     4.01,
+     19.65
+    ],
+    [
+     -3.55,
+     33.13
+    ],
+    [
+     -25.14,
+     21.12
+    ],
+    [
+     -10.82,
+     -4.42
+    ],
+    [
+     -5.36,
+     -14.15
+    ]
+   ],
+   "top": 86.0,
+   "min": 15.0,
+   "areaM2": 1300,
+   "roof_shape": "flat",
+   "colour": "#A79F88",
+   "material": "brick",
+   "roof_colour": "#4F5958",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.08,
+ "partsTopM": 93.0,
+ "wikidata": {
+  "id": "Q111788971",
+  "label": "4 Park Avenue",
+  "description": "building in Manhattan, New York",
+  "heightM": [
+   225.0
+  ],
+  "floors": [
+   20
+  ],
+  "year": "1912",
+  "architect": [
+   "Warren and Wetmore"
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "4 Park Avenue Vanderbilt Hotel.jpg"
+  ],
+  "commonsCategory": "4 Park Avenue Vanderbilt Hotel",
+  "enwiki": "4 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "4 Park Avenue",
+  "infoboxImage": "4 Park Avenue (55314034539).jpg",
+  "infobox": {
+   "architect": "Warren and Wetmore",
+   "architectural_style": "neoclassical",
+   "floor_count": "22",
+   "completion_date": "March 1913"
+  },
+  "lead": " between 1965 and 1967, the top 18 stories have been used as residential apartments. The lowest three stories above ground, as well as three basement levels, are used as commercial space and carry an alternate address of 6 Park Avenue. , the building is owned by The Feil Organization.\n4 Park Avenue's facade was originally made of gray brick and white architectural terracotta. The facade of the lowest four stories dates from the 1960s renovation and is made of glass and steel. Above that, the building retains its original facade and has two light courts facing Park Avenue. The building has a steel superstructure and had mechanical equipment in its basements. The hotel's lobby was designed in the Adam style and is partially preserved as the modern residential lobby. The first basement had a grill room known as the Della Robbia Room, decorated ornately with Guastavino tile; part of the room survives and is designated as a New York City interior landmark. The upper stories had close to 600 rooms, and the top two stories originally contained a private penthouse apartment for A. G. Vanderbilt and his family.\nAfter several years of planning and construction, the Vanderbilt Hotel opened on January 10, 1912, as one of the first large commercial developments in Murray Hill. The Vanderbilt soon became a popular meeting place for companies in the textile and women's apparel industries. A syndicate bought the hotel in 1925, and the New York Life Insurance Company foreclosed on the hotel in 1935. Manger Hotels acquired the hotel in 1941 and continued to operate it until the hotel closed in 1965. A group led by John Marqusee bought the building in 1966 and spent the next year converting the hotel into residences and offices. The building has undergone minor renovations over the years.",
+  "sections": {
+   "Architecture": "4 Park Avenue was designed by Warren and Wetmore in the neoclassical style and developed by Alfred Gwynne Vanderbilt in 1912. Numerous other contractors were involved in the construction process. As built, it was 22 stories high and contained three full basements, as well as a partial fourth basement level. Emporis cites the building as being 20 stories and high. The building's modern appearance dates to a renovation by Schuman, Lichtenstein & Claman between 1965 and 1967."
+  }
+ },
+ "heights": {
+  "layout": 86.0,
+  "osm": 15.0,
+  "parts": 93.0,
+  "wikidata": 225.0
+ }
+}

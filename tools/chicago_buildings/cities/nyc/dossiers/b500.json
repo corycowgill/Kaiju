@@ -1,0 +1,270 @@
+{
+ "building": "b500",
+ "name": "The Marmara Park Avenue",
+ "osmRef": "way/265261748",
+ "layout": {
+  "xz": [
+   19.3,
+   360.2
+  ],
+  "heightM": 97.0,
+  "levels": 27,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    14.0,
+    -14.5
+   ],
+   [
+    -20.0,
+    -33.5
+   ],
+   [
+    -22.5,
+    -33.0
+   ],
+   [
+    -43.0,
+    4.0
+   ],
+   [
+    -29.5,
+    12.0
+   ],
+   [
+    -24.0,
+    2.5
+   ],
+   [
+    -18.5,
+    5.5
+   ],
+   [
+    -14.5,
+    -1.5
+   ],
+   [
+    28.0,
+    22.0
+   ],
+   [
+    43.0,
+    -4.0
+   ],
+   [
+    16.5,
+    -19.0
+   ]
+  ],
+  "areaM2": 2292
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Marmara Park Avenue",
+  "addr:housenumber": "112",
+  "addr:street": "East 32nd Street",
+  "building": "hotel",
+  "height": "77.8",
+  "building:levels": "21",
+  "website": "https://park.marmaranyc.com",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/287561597",
+   "poly": [
+    [
+     -23.69,
+     3.27
+    ],
+    [
+     -15.04,
+     -12.08
+    ],
+    [
+     -7.62,
+     -7.93
+    ],
+    [
+     -8.96,
+     -5.54
+    ],
+    [
+     -11.01,
+     -6.69
+    ],
+    [
+     -14.31,
+     -0.82
+    ],
+    [
+     -18.31,
+     6.28
+    ]
+   ],
+   "top": 140.0,
+   "min": 0.0,
+   "areaM2": 115,
+   "roof_shape": "flat",
+   "colour": "#93957F",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287561599",
+   "poly": [
+    [
+     -7.62,
+     -7.93
+    ],
+    [
+     -2.79,
+     -16.5
+    ],
+    [
+     -24.28,
+     -28.52
+    ],
+    [
+     -43.12,
+     4.93
+    ],
+    [
+     -29.05,
+     12.79
+    ],
+    [
+     -23.69,
+     3.27
+    ],
+    [
+     -15.04,
+     -12.08
+    ]
+   ],
+   "top": 140.0,
+   "min": 0.0,
+   "areaM2": 702,
+   "roof_shape": "flat",
+   "colour": "#7A968A",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287561587",
+   "poly": [
+    [
+     -8.96,
+     -5.54
+    ],
+    [
+     5.14,
+     2.34
+    ],
+    [
+     11.31,
+     -8.62
+    ],
+    [
+     -2.79,
+     -16.5
+    ],
+    [
+     -7.62,
+     -7.93
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 203,
+   "roof_shape": "flat",
+   "colour": "#7A968A",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287561594",
+   "poly": [
+    [
+     -24.28,
+     -28.52
+    ],
+    [
+     -22.36,
+     -31.92
+    ],
+    [
+     -19.7,
+     -32.62
+    ],
+    [
+     14.17,
+     -13.68
+    ],
+    [
+     11.31,
+     -8.62
+    ],
+    [
+     -2.79,
+     -16.5
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 235,
+   "roof_shape": "flat",
+   "colour": "#7A968A",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287561603",
+   "poly": [
+    [
+     -14.31,
+     -0.82
+    ],
+    [
+     -11.01,
+     -6.69
+    ],
+    [
+     -8.96,
+     -5.54
+    ],
+    [
+     5.14,
+     2.34
+    ],
+    [
+     1.84,
+     8.2
+    ],
+    [
+     -2.78,
+     5.62
+    ],
+    [
+     -8.29,
+     2.54
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 124,
+   "roof_shape": "flat",
+   "colour": "#7A968A",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.6,
+ "partsTopM": 140.0,
+ "heights": {
+  "layout": 97.0,
+  "osm": 77.8,
+  "parts": 140.0
+ }
+}

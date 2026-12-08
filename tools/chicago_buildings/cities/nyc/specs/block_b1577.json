@@ -1,0 +1,92 @@
+{
+ "id": "block_b1577",
+ "building": "b1577",
+ "name": "44 East 30th Street",
+ "address": "44 East 30th Street",
+ "replaces": [
+  "b1577"
+ ],
+ "heightM": 33.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.5,
+     -21.0
+    ],
+    [
+     -14.0,
+     -22.0
+    ],
+    [
+     -21.5,
+     -8.0
+    ],
+    [
+     -19.5,
+     -7.0
+    ],
+    [
+     -25.0,
+     2.0
+    ],
+    [
+     -6.0,
+     14.0
+    ],
+    [
+     -4.5,
+     11.0
+    ],
+    [
+     12.0,
+     20.0
+    ],
+    [
+     14.0,
+     20.0
+    ],
+    [
+     19.5,
+     10.5
+    ],
+    [
+     17.0,
+     9.5
+    ],
+    [
+     18.5,
+     7.0
+    ],
+    [
+     22.0,
+     9.0
+    ],
+    [
+     27.5,
+     -1.5
+    ],
+    [
+     -11.5,
+     -23.0
+    ]
+   ],
+   "min": 0,
+   "top": 33.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265040096"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

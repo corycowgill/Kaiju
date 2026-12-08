@@ -1,0 +1,141 @@
+{
+ "building": "b1369",
+ "name": "The Blair House",
+ "osmRef": "way/265430693",
+ "layout": {
+  "xz": [
+   272.3,
+   23.2
+  ],
+  "heightM": 40.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -34.5,
+    15.5
+   ],
+   [
+    -11.0,
+    29.0
+   ],
+   [
+    -3.0,
+    15.0
+   ],
+   [
+    -3.0,
+    8.5
+   ],
+   [
+    0.0,
+    9.0
+   ],
+   [
+    4.5,
+    3.0
+   ],
+   [
+    20.0,
+    11.5
+   ],
+   [
+    34.0,
+    -13.5
+   ],
+   [
+    19.0,
+    -21.5
+   ],
+   [
+    18.5,
+    -24.5
+   ],
+   [
+    -5.5,
+    -37.5
+   ]
+  ],
+  "areaM2": 2188
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Blair House",
+  "building": "yes",
+  "height": "64.5"
+ },
+ "parts": [
+  {
+   "osm": "way/290696651",
+   "poly": [
+    [
+     -27.02,
+     2.98
+    ],
+    [
+     -3.27,
+     16.34
+    ],
+    [
+     -9.18,
+     26.96
+    ],
+    [
+     -10.88,
+     30.31
+    ],
+    [
+     -34.8,
+     16.97
+    ]
+   ],
+   "top": 24.0,
+   "min": 0.0,
+   "areaM2": 435,
+   "roof_shape": "flat",
+   "colour": "#C4D0CE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/290696652",
+   "poly": [
+    [
+     -27.02,
+     2.98
+    ],
+    [
+     -23.63,
+     -3.12
+    ],
+    [
+     -4.05,
+     6.86
+    ],
+    [
+     -2.72,
+     15.35
+    ],
+    [
+     -3.27,
+     16.34
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 187,
+   "roof_shape": "flat",
+   "colour": "#C4D0CE",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.28,
+ "partsTopM": 24.0,
+ "heights": {
+  "layout": 40.5,
+  "osm": 64.5,
+  "parts": 24.0
+ }
+}

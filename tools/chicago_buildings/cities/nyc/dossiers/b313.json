@@ -1,0 +1,48 @@
+{
+ "building": "b313",
+ "name": "",
+ "osmRef": "way/265302097",
+ "layout": {
+  "xz": [
+   -64.4,
+   183.4
+  ],
+  "heightM": 125.0,
+  "levels": 35,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    26.5,
+    -3.0
+   ],
+   [
+    -11.5,
+    -24.0
+   ],
+   [
+    -19.0,
+    7.5
+   ],
+   [
+    -4.5,
+    10.5
+   ],
+   [
+    13.5,
+    20.5
+   ]
+  ],
+  "areaM2": 1098
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "125.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 125.0,
+  "osm": 125.0
+ }
+}

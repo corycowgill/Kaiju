@@ -1,0 +1,1033 @@
+{
+ "building": "b91",
+ "name": "Morgan Stanley Building",
+ "osmRef": "way/42496284",
+ "layout": {
+  "xz": [
+   -41.8,
+   33.6
+  ],
+  "heightM": 201.0,
+  "levels": 56,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -50.5,
+    6.5
+   ],
+   [
+    14.5,
+    42.5
+   ],
+   [
+    17.0,
+    40.0
+   ],
+   [
+    21.5,
+    43.0
+   ],
+   [
+    25.5,
+    38.5
+   ],
+   [
+    37.0,
+    -3.5
+   ],
+   [
+    35.5,
+    -4.5
+   ],
+   [
+    38.0,
+    -8.5
+   ],
+   [
+    33.0,
+    -13.0
+   ],
+   [
+    34.5,
+    -15.5
+   ],
+   [
+    -21.5,
+    -46.0
+   ]
+  ],
+  "areaM2": 4564
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Morgan Stanley Building",
+  "alt_name": "1585 Broadway",
+  "addr:housenumber": "1585",
+  "addr:street": "Broadway",
+  "building": "commercial",
+  "building:levels": "42",
+  "start_date": "1990",
+  "wikidata": "Q1608810",
+  "wikipedia": "en:1585 Broadway"
+ },
+ "parts": [
+  {
+   "osm": "way/259899659",
+   "poly": [
+    [
+     -15.1,
+     -20.37
+    ],
+    [
+     -23.58,
+     -5.24
+    ],
+    [
+     -10.53,
+     2.03
+    ],
+    [
+     -2.04,
+     -13.12
+    ]
+   ],
+   "top": 219.0,
+   "min": 0.0,
+   "areaM2": 259,
+   "roof_shape": "pyramidal",
+   "roof_height": "10",
+   "roof_material": "metal"
+  },
+  {
+   "osm": "way/259899657",
+   "poly": [
+    [
+     -9.58,
+     5.38
+    ],
+    [
+     -15.02,
+     15.11
+    ],
+    [
+     -32.4,
+     5.44
+    ],
+    [
+     -26.95,
+     -4.29
+    ]
+   ],
+   "top": 209.0,
+   "min": 0.0,
+   "areaM2": 222,
+   "roof_shape": "skillion",
+   "roof_height": "20",
+   "material": "glass",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/259899658",
+   "poly": [
+    [
+     1.33,
+     -14.06
+    ],
+    [
+     -16.05,
+     -23.74
+    ],
+    [
+     -10.59,
+     -33.47
+    ],
+    [
+     6.79,
+     -23.81
+    ]
+   ],
+   "top": 209.0,
+   "min": 0.0,
+   "areaM2": 222,
+   "roof_shape": "skillion",
+   "roof_height": "20",
+   "material": "glass",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/259899661",
+   "poly": [
+    [
+     -16.05,
+     -23.74
+    ],
+    [
+     -26.95,
+     -4.29
+    ],
+    [
+     -9.58,
+     5.38
+    ],
+    [
+     1.33,
+     -14.06
+    ]
+   ],
+   "top": 209.0,
+   "min": 0.0,
+   "areaM2": 443,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259899662",
+   "poly": [
+    [
+     -26.95,
+     -4.29
+    ],
+    [
+     -16.05,
+     -23.74
+    ],
+    [
+     -24.82,
+     -28.61
+    ],
+    [
+     -35.72,
+     -9.17
+    ]
+   ],
+   "top": 209.0,
+   "min": 0.0,
+   "areaM2": 224,
+   "roof_shape": "skillion",
+   "roof_height": "20",
+   "material": "glass",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/259899665",
+   "poly": [
+    [
+     1.33,
+     -14.06
+    ],
+    [
+     -9.58,
+     5.38
+    ],
+    [
+     -0.9,
+     10.21
+    ],
+    [
+     10.01,
+     -9.24
+    ]
+   ],
+   "top": 209.0,
+   "min": 0.0,
+   "areaM2": 221,
+   "roof_shape": "skillion",
+   "roof_height": "20",
+   "material": "glass",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/259899654",
+   "poly": [
+    [
+     -6.34,
+     19.93
+    ],
+    [
+     -0.9,
+     10.21
+    ],
+    [
+     3.58,
+     12.7
+    ],
+    [
+     14.48,
+     -6.75
+    ],
+    [
+     10.01,
+     -9.24
+    ],
+    [
+     15.47,
+     -18.98
+    ],
+    [
+     6.79,
+     -23.81
+    ],
+    [
+     9.31,
+     -28.32
+    ],
+    [
+     -8.06,
+     -37.98
+    ],
+    [
+     -10.59,
+     -33.47
+    ],
+    [
+     -19.36,
+     -38.35
+    ],
+    [
+     -24.82,
+     -28.61
+    ],
+    [
+     -29.27,
+     -31.09
+    ],
+    [
+     -35.63,
+     -19.4
+    ],
+    [
+     -36.49,
+     -18.34
+    ],
+    [
+     -40.18,
+     -11.64
+    ],
+    [
+     -35.72,
+     -9.17
+    ],
+    [
+     -41.17,
+     0.56
+    ],
+    [
+     -32.4,
+     5.44
+    ],
+    [
+     -34.91,
+     9.91
+    ],
+    [
+     -17.53,
+     19.57
+    ],
+    [
+     -15.02,
+     15.11
+    ]
+   ],
+   "top": 189.0,
+   "min": 0.0,
+   "areaM2": 2209,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259899655",
+   "poly": [
+    [
+     19.94,
+     -16.5
+    ],
+    [
+     15.47,
+     -18.98
+    ],
+    [
+     17.99,
+     -23.49
+    ],
+    [
+     9.31,
+     -28.32
+    ],
+    [
+     6.79,
+     -23.81
+    ],
+    [
+     -10.59,
+     -33.47
+    ],
+    [
+     -8.06,
+     -37.98
+    ],
+    [
+     -16.83,
+     -42.86
+    ],
+    [
+     -19.36,
+     -38.35
+    ],
+    [
+     -23.81,
+     -40.83
+    ],
+    [
+     -29.27,
+     -31.09
+    ],
+    [
+     -24.82,
+     -28.61
+    ],
+    [
+     -35.72,
+     -9.17
+    ],
+    [
+     -40.18,
+     -11.64
+    ],
+    [
+     -45.55,
+     -1.87
+    ],
+    [
+     -41.17,
+     0.56
+    ],
+    [
+     -43.67,
+     5.04
+    ],
+    [
+     -34.91,
+     9.91
+    ],
+    [
+     -32.4,
+     5.44
+    ],
+    [
+     -15.02,
+     15.11
+    ],
+    [
+     -17.53,
+     19.57
+    ],
+    [
+     -8.85,
+     24.4
+    ],
+    [
+     -6.34,
+     19.93
+    ],
+    [
+     -1.87,
+     22.43
+    ],
+    [
+     3.58,
+     12.7
+    ],
+    [
+     -0.9,
+     10.21
+    ],
+    [
+     10.01,
+     -9.24
+    ],
+    [
+     14.48,
+     -6.75
+    ],
+    [
+     19.18,
+     -15.12
+    ]
+   ],
+   "top": 175.0,
+   "min": 0.0,
+   "areaM2": 2211,
+   "roof_shape": "flat",
+   "colour": "lightblue",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259899656",
+   "poly": [
+    [
+     -41.17,
+     0.56
+    ],
+    [
+     -45.55,
+     -1.87
+    ],
+    [
+     -48.01,
+     2.62
+    ],
+    [
+     -43.67,
+     5.04
+    ]
+   ],
+   "top": 122.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259899660",
+   "poly": [
+    [
+     15.47,
+     -18.98
+    ],
+    [
+     17.99,
+     -23.49
+    ],
+    [
+     22.47,
+     -21.0
+    ],
+    [
+     20.81,
+     -18.03
+    ],
+    [
+     19.94,
+     -16.5
+    ]
+   ],
+   "top": 122.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259899663",
+   "poly": [
+    [
+     -16.83,
+     -42.86
+    ],
+    [
+     -21.28,
+     -45.33
+    ],
+    [
+     -23.81,
+     -40.83
+    ],
+    [
+     -19.36,
+     -38.35
+    ]
+   ],
+   "top": 122.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259899664",
+   "poly": [
+    [
+     -6.34,
+     19.93
+    ],
+    [
+     -8.85,
+     24.4
+    ],
+    [
+     -4.37,
+     26.89
+    ],
+    [
+     -1.87,
+     22.43
+    ]
+   ],
+   "top": 122.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259903123",
+   "poly": [
+    [
+     -1.87,
+     22.43
+    ],
+    [
+     5.71,
+     26.71
+    ],
+    [
+     8.96,
+     24.46
+    ],
+    [
+     11.76,
+     22.17
+    ],
+    [
+     14.33,
+     19.5
+    ],
+    [
+     16.96,
+     16.13
+    ],
+    [
+     20.53,
+     10.58
+    ],
+    [
+     22.97,
+     5.18
+    ],
+    [
+     24.29,
+     1.01
+    ],
+    [
+     25.16,
+     -3.52
+    ],
+    [
+     25.63,
+     -8.08
+    ],
+    [
+     25.88,
+     -11.35
+    ],
+    [
+     19.18,
+     -15.12
+    ],
+    [
+     14.48,
+     -6.75
+    ],
+    [
+     3.58,
+     12.7
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 512,
+   "roof_shape": "flat",
+   "colour": "gray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259903124",
+   "poly": [
+    [
+     -4.37,
+     26.89
+    ],
+    [
+     19.18,
+     40.75
+    ],
+    [
+     21.61,
+     36.72
+    ],
+    [
+     23.26,
+     37.61
+    ],
+    [
+     35.12,
+     -5.31
+    ],
+    [
+     33.41,
+     -6.42
+    ],
+    [
+     35.12,
+     -9.94
+    ],
+    [
+     20.81,
+     -18.03
+    ],
+    [
+     19.94,
+     -16.5
+    ],
+    [
+     19.18,
+     -15.12
+    ],
+    [
+     25.88,
+     -11.35
+    ],
+    [
+     25.63,
+     -8.08
+    ],
+    [
+     25.16,
+     -3.52
+    ],
+    [
+     24.29,
+     1.01
+    ],
+    [
+     22.97,
+     5.18
+    ],
+    [
+     20.53,
+     10.58
+    ],
+    [
+     16.96,
+     16.13
+    ],
+    [
+     14.33,
+     19.5
+    ],
+    [
+     11.76,
+     22.17
+    ],
+    [
+     8.96,
+     24.46
+    ],
+    [
+     5.71,
+     26.71
+    ],
+    [
+     -1.87,
+     22.43
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 717,
+   "roof_shape": "flat",
+   "colour": "gray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259903122",
+   "poly": [
+    [
+     19.18,
+     40.75
+    ],
+    [
+     21.61,
+     36.72
+    ],
+    [
+     23.26,
+     37.61
+    ],
+    [
+     35.12,
+     -5.31
+    ],
+    [
+     33.41,
+     -6.42
+    ],
+    [
+     35.12,
+     -9.94
+    ],
+    [
+     40.75,
+     -6.77
+    ],
+    [
+     38.31,
+     -2.54
+    ],
+    [
+     39.36,
+     -2.21
+    ],
+    [
+     26.73,
+     40.02
+    ],
+    [
+     25.85,
+     39.4
+    ],
+    [
+     23.38,
+     43.26
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 247,
+   "roof_shape": "flat",
+   "colour": "gray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259903125",
+   "poly": [
+    [
+     35.12,
+     -9.94
+    ],
+    [
+     36.85,
+     -13.1
+    ],
+    [
+     22.47,
+     -21.0
+    ],
+    [
+     20.81,
+     -18.03
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 58,
+   "roof_shape": "flat",
+   "colour": "gray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259903126",
+   "poly": [
+    [
+     19.18,
+     40.75
+    ],
+    [
+     -4.37,
+     26.89
+    ],
+    [
+     -8.85,
+     24.4
+    ],
+    [
+     -17.53,
+     19.57
+    ],
+    [
+     -34.91,
+     9.91
+    ],
+    [
+     -43.67,
+     5.04
+    ],
+    [
+     -48.01,
+     2.62
+    ],
+    [
+     -50.59,
+     7.62
+    ],
+    [
+     17.01,
+     44.53
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 402,
+   "roof_shape": "flat",
+   "colour": "gray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259899653",
+   "poly": [
+    [
+     -21.28,
+     -45.33
+    ],
+    [
+     -23.81,
+     -40.83
+    ],
+    [
+     -29.27,
+     -31.09
+    ],
+    [
+     -35.63,
+     -19.4
+    ],
+    [
+     -36.49,
+     -18.34
+    ],
+    [
+     -40.18,
+     -11.64
+    ],
+    [
+     -45.55,
+     -1.87
+    ],
+    [
+     -48.01,
+     2.62
+    ],
+    [
+     -43.67,
+     5.04
+    ],
+    [
+     -34.91,
+     9.91
+    ],
+    [
+     -17.53,
+     19.57
+    ],
+    [
+     -8.85,
+     24.4
+    ],
+    [
+     -4.37,
+     26.89
+    ],
+    [
+     -1.87,
+     22.43
+    ],
+    [
+     3.58,
+     12.7
+    ],
+    [
+     14.48,
+     -6.75
+    ],
+    [
+     19.18,
+     -15.12
+    ],
+    [
+     19.94,
+     -16.5
+    ],
+    [
+     20.81,
+     -18.03
+    ],
+    [
+     22.47,
+     -21.0
+    ],
+    [
+     17.99,
+     -23.49
+    ],
+    [
+     9.31,
+     -28.32
+    ],
+    [
+     -8.06,
+     -37.98
+    ],
+    [
+     -16.83,
+     -42.86
+    ]
+   ],
+   "top": 132.0,
+   "min": 122.0,
+   "areaM2": 2747,
+   "roof_shape": "flat",
+   "colour": "white",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.76,
+ "partsTopM": 219.0,
+ "wikidata": {
+  "id": "Q1608810",
+  "label": "Morgan Stanley Building",
+  "description": "Office skyscraper in Manhattan, New York",
+  "heightM": [
+   209.0
+  ],
+  "floors": [
+   42
+  ],
+  "year": "1990",
+  "architect": [
+   "Emery Roth & Sons"
+  ],
+  "images": [
+   "Morgan Stanley Times Square.jpg"
+  ],
+  "commonsCategory": "Morgan Stanley Building",
+  "enwiki": "1585 Broadway"
+ },
+ "wikipedia": {
+  "title": "1585 Broadway",
+  "infoboxImage": "Morgan Stanley Times Square.jpg",
+  "infobox": {
+   "architect": "Emery Roth & Sons, Gwathmey Siegel & Associates Architects",
+   "floor_count": "42",
+   "antenna_spire": "|floor_count = 42",
+   "completion_date": "1990"
+  },
+  "lead": "mey Siegel & Associates Architects and Emery Roth & Sons and was developed by David and Jean Solomon. 1585 Broadway occupies a site on the west side of Broadway between 47th and 48th Streets. The building has served as the headquarters of financial-services company Morgan Stanley since 1995.\n1585 Broadway consists of a low base, with setbacks that recede into a tower section measuring tall. The facade is designed with large signs at the base. The upper stories contain a facade of glass with aluminum spandrels, as well as a glass gable roof. At the ground level, the entire Broadway side contains stores, and the main entrances are placed on 47th and 48th Streets. The office entrances are connected by a wide lobby, which also connects to a basement cafeteria. Morgan Stanley's offices occupy the upper floors, with an executive suite at the 40th and 41st stories. The interior was designed by Gwathmey Siegel and Gensler.\nSolomon Equities had developed 1585 Broadway as a speculative development in 1989, on the site of the Strand Theatre and another building. Morgan Stanley had expressed interest in the space during construction but ultimately decided against it. When 1585 Broadway was completed in 1990, law firm Proskauer Rose was the only tenant, occupying eleven floors. The Solomons unsuccessfully attempted to attract more tenants and fell into debt, forcing the building into foreclosure in December 1991. The building was taken over by a consortium of banks who sold it to Morgan Stanley in 1993. Morgan Stanley moved into the building after several renovations. Proskauer Rose renovated its own space in 2000 and continued to occupy part of the building until 2010. Afterward, Morgan Stanley expanded into the former Proskauer Rose space and renovated each floor in the mid-2010s.",
+  "sections": {
+   "Architecture": "1585 Broadway was designed by Emery Roth & Sons and Gwathmey Siegel & Associates Architects and was Gwathmey Siegel's first high-rise design. It is 42 stories tall and measures to its roof. Irwin G. Cantor of WSP Cantor Seinuk was the structural engineer, while the Tishman Construction Company was the general contractor. 1585 Broadway has a Leadership in Energy and Environmental Design (LEED) Gold green building certification. The building is also known as the Morgan Stanley Building for its anchor tenant, financial services company Morgan Stanley, which uses 1585 Broadway as a headquarters.",
+   "Form and facade": "The building was proposed with a facade and a gable roof made of glass, as well as a square tower set back from the base. As built, the base occupies the entire site; it is aligned with Broadway, which runs diagonally to the Manhattan street grid. The base is designed with several setbacks that, according to Gwathmey Siegel, \"responds to the pedestrian scale of the street in the theater district\". Above ground level, there are two rectangular setbacks. There is a double-height mechanical space on the fourth and fifth floors, with an outward curve toward Broadway; this delineates the transition between the base and tower. The mechanical space's facade contains ventilation and heating grilles rather than windows. The tower section is aligned with 47th and 48th Streets, which run parallel to the street grid.\nThe base is covered in glass and metal, with dark-glass panels hiding the signage behind them. Artkraft Strauss Sign Corporation manufactured the signs on the base, which were included to comply with city regulations. Ten dark-glass \"fins\" protrude over the sidewalk on Broadway, each containing one of the characters \"1585 B'way\". Each storefront has signs identifying the retailer there. Three horizontal boards are placed above the fourth-story setback, displaying financial quotations and news. Each board is wide and high; the boards constitute a large ticker tape. Two additional signs at the corners, measuring , display market information. At Broadway's corners with 47th and"
+  }
+ },
+ "heights": {
+  "layout": 201.0,
+  "parts": 219.0,
+  "wikidata": 209.0
+ }
+}

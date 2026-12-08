@@ -1,0 +1,75 @@
+{
+ "building": "b1380",
+ "name": "Coliseum Park Apartments North",
+ "osmRef": "way/262349419",
+ "layout": {
+  "xz": [
+   -16.2,
+   -173.3
+  ],
+  "heightM": 40.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -23.5,
+    -33.0
+   ],
+   [
+    -38.5,
+    -9.0
+   ],
+   [
+    -6.5,
+    6.0
+   ],
+   [
+    14.0,
+    18.0
+   ],
+   [
+    10.0,
+    25.0
+   ],
+   [
+    23.5,
+    33.0
+   ],
+   [
+    38.5,
+    9.0
+   ],
+   [
+    6.5,
+    -6.0
+   ],
+   [
+    -13.5,
+    -18.5
+   ],
+   [
+    -10.0,
+    -25.5
+   ]
+  ],
+  "areaM2": 1648
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Coliseum Park Apartments North",
+  "addr:housenumber": "30",
+  "addr:street": "West 60th Street",
+  "building": "apartments",
+  "height": "40.4",
+  "building:levels": "14",
+  "start_date": "1957",
+  "building:colour": "#ba6d6d",
+  "building:material": "brick"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.5,
+  "osm": 40.4
+ }
+}

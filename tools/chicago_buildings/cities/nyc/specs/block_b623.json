@@ -1,0 +1,72 @@
+{
+ "id": "block_b623",
+ "building": "b623",
+ "name": "205 West 39th Street",
+ "address": "205 West 39th Street",
+ "replaces": [
+  "b623"
+ ],
+ "heightM": 69.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.0,
+     -6.5
+    ],
+    [
+     4.0,
+     -15.0
+    ],
+    [
+     -19.0,
+     -27.5
+    ],
+    [
+     -20.5,
+     -25.0
+    ],
+    [
+     -25.0,
+     -27.5
+    ],
+    [
+     -38.5,
+     -4.0
+    ],
+    [
+     23.5,
+     30.5
+    ],
+    [
+     38.5,
+     4.0
+    ],
+    [
+     11.5,
+     -10.5
+    ],
+    [
+     7.0,
+     -2.5
+    ]
+   ],
+   "min": 0,
+   "top": 69.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266143303"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

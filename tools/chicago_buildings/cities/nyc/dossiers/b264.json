@@ -1,0 +1,527 @@
+{
+ "building": "b264",
+ "name": "Nelson Tower",
+ "osmRef": "way/265277008",
+ "layout": {
+  "xz": [
+   -130.5,
+   221.8
+  ],
+  "heightM": 132.5,
+  "levels": 37,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    2.5,
+    35.5
+   ],
+   [
+    31.5,
+    -16.5
+   ],
+   [
+    12.0,
+    -27.0
+   ],
+   [
+    -2.5,
+    -1.0
+   ],
+   [
+    -16.5,
+    -9.0
+   ],
+   [
+    -31.0,
+    17.0
+   ]
+  ],
+  "areaM2": 1794
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Nelson Tower",
+  "addr:housenumber": "450",
+  "addr:street": "7th Avenue",
+  "building": "yes",
+  "start_date": "1931",
+  "wikidata": "Q4080267",
+  "wikipedia": "en:Nelson Tower"
+ },
+ "parts": [
+  {
+   "osm": "way/286591394",
+   "poly": [
+    [
+     -0.72,
+     0.33
+    ],
+    [
+     8.04,
+     5.14
+    ],
+    [
+     -0.14,
+     19.9
+    ],
+    [
+     -19.24,
+     9.41
+    ],
+    [
+     -11.93,
+     -3.79
+    ],
+    [
+     -1.59,
+     1.89
+    ]
+   ],
+   "top": 171.0,
+   "min": 0.0,
+   "areaM2": 347,
+   "roof_shape": "flat",
+   "colour": "#F4EAD1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286591395",
+   "poly": [
+    [
+     -1.18,
+     -1.29
+    ],
+    [
+     9.66,
+     4.67
+    ],
+    [
+     0.33,
+     21.52
+    ],
+    [
+     -20.86,
+     9.88
+    ],
+    [
+     -12.41,
+     -5.4
+    ],
+    [
+     -2.05,
+     0.28
+    ]
+   ],
+   "top": 160.0,
+   "min": 0.0,
+   "areaM2": 445,
+   "roof_shape": "flat",
+   "colour": "#F4EAD1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286591397",
+   "poly": [
+    [
+     -1.31,
+     -1.72
+    ],
+    [
+     10.08,
+     4.55
+    ],
+    [
+     0.45,
+     21.94
+    ],
+    [
+     -7.36,
+     17.63
+    ],
+    [
+     -21.28,
+     10.0
+    ],
+    [
+     -12.52,
+     -5.83
+    ],
+    [
+     -7.75,
+     -3.19
+    ],
+    [
+     -2.2,
+     -0.12
+    ]
+   ],
+   "top": 155.0,
+   "min": 0.0,
+   "areaM2": 472,
+   "roof_shape": "flat",
+   "colour": "#C4B293",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286591386",
+   "poly": [
+    [
+     -21.28,
+     10.0
+    ],
+    [
+     -25.11,
+     7.86
+    ],
+    [
+     -16.37,
+     -7.95
+    ],
+    [
+     -12.52,
+     -5.83
+    ]
+   ],
+   "top": 105.0,
+   "min": 0.0,
+   "areaM2": 79,
+   "roof_shape": "flat",
+   "colour": "#C4B293",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286591396",
+   "poly": [
+    [
+     11.21,
+     -9.68
+    ],
+    [
+     16.33,
+     -6.85
+    ],
+    [
+     10.08,
+     4.55
+    ],
+    [
+     -1.31,
+     -1.72
+    ],
+    [
+     7.47,
+     -17.6
+    ],
+    [
+     13.71,
+     -14.19
+    ]
+   ],
+   "top": 105.0,
+   "min": 0.0,
+   "areaM2": 205,
+   "roof_shape": "flat",
+   "colour": "#C4B293",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286591387",
+   "poly": [
+    [
+     7.47,
+     -17.6
+    ],
+    [
+     9.38,
+     -21.05
+    ],
+    [
+     15.59,
+     -17.64
+    ],
+    [
+     13.71,
+     -14.19
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#C4B293",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286591388",
+   "poly": [
+    [
+     16.33,
+     -6.85
+    ],
+    [
+     18.93,
+     -5.41
+    ],
+    [
+     3.03,
+     23.34
+    ],
+    [
+     0.45,
+     21.94
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 97,
+   "roof_shape": "flat",
+   "colour": "#C4B293",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286591393",
+   "poly": [
+    [
+     -26.98,
+     11.24
+    ],
+    [
+     -25.11,
+     7.86
+    ],
+    [
+     -21.28,
+     10.0
+    ],
+    [
+     -7.36,
+     17.63
+    ],
+    [
+     -9.23,
+     21.03
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 78,
+   "roof_shape": "flat",
+   "colour": "#C4B293",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286591389",
+   "poly": [
+    [
+     18.93,
+     -5.41
+    ],
+    [
+     21.52,
+     -3.97
+    ],
+    [
+     5.61,
+     24.72
+    ],
+    [
+     3.03,
+     23.34
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 97,
+   "roof_shape": "flat",
+   "colour": "#C4B293",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286591390",
+   "poly": [
+    [
+     9.38,
+     -21.05
+    ],
+    [
+     11.26,
+     -24.5
+    ],
+    [
+     17.49,
+     -21.09
+    ],
+    [
+     15.59,
+     -17.64
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#C4B293",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286591392",
+   "poly": [
+    [
+     -28.85,
+     14.63
+    ],
+    [
+     -26.98,
+     11.24
+    ],
+    [
+     -9.23,
+     21.03
+    ],
+    [
+     -11.11,
+     24.42
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 79,
+   "roof_shape": "flat",
+   "colour": "#C4B293",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286591384",
+   "poly": [
+    [
+     -28.85,
+     14.63
+    ],
+    [
+     -30.72,
+     18.01
+    ],
+    [
+     -12.98,
+     27.82
+    ],
+    [
+     -11.11,
+     24.42
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 78,
+   "roof_shape": "flat",
+   "colour": "#C4B293",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286591385",
+   "poly": [
+    [
+     21.52,
+     -3.97
+    ],
+    [
+     24.11,
+     -2.54
+    ],
+    [
+     18.4,
+     7.76
+    ],
+    [
+     16.16,
+     11.78
+    ],
+    [
+     8.2,
+     26.12
+    ],
+    [
+     5.61,
+     24.72
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 97,
+   "roof_shape": "flat",
+   "colour": "#C4B293",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286591391",
+   "poly": [
+    [
+     11.26,
+     -24.5
+    ],
+    [
+     12.28,
+     -26.27
+    ],
+    [
+     18.49,
+     -22.83
+    ],
+    [
+     17.49,
+     -21.09
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 14,
+   "roof_shape": "flat",
+   "colour": "#C4B293",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.2,
+ "partsTopM": 171.0,
+ "wikidata": {
+  "id": "Q4080267",
+  "label": "Nelson Tower",
+  "description": "office skyscraper in Manhattan, New York",
+  "floors": [
+   46
+  ],
+  "year": "1931",
+  "architect": [
+   "H. Craig Severance"
+  ],
+  "style": [
+   "Art Deco"
+  ],
+  "images": [
+   "Nelson Tower.jpg"
+  ],
+  "commonsCategory": "Nelson Tower",
+  "enwiki": "Nelson Tower"
+ },
+ "wikipedia": {
+  "title": "Nelson Tower",
+  "infoboxImage": "Nelson Tower March 2017.jpg",
+  "infobox": {
+   "architect": "H. Craig Severance",
+   "architectural_style": "Art Deco",
+   "floor_count": "46",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 46",
+   "completion_date": "1931"
+  },
+  "lead": "Nelson Tower is a 46-story, skyscraper located at 450 Seventh Avenue between 34th Street and 35th Street in Midtown Manhattan, New York City.",
+  "sections": {
+   "Architecture": "The building has a rectangular base and recedes at different places. Each section is of brown stone with the top of them lined with white stone. The crown is completely white stone and has a slight slope."
+  }
+ },
+ "heights": {
+  "layout": 132.5,
+  "parts": 171.0
+ }
+}

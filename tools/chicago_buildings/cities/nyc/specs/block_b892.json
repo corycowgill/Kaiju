@@ -1,0 +1,100 @@
+{
+ "id": "block_b892",
+ "building": "b892",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b892"
+ ],
+ "heightM": 59.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a8e80",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     9.5,
+     -14.5
+    ],
+    [
+     6.0,
+     -18.0
+    ],
+    [
+     -1.0,
+     -8.5
+    ],
+    [
+     -13.5,
+     -15.5
+    ],
+    [
+     -20.5,
+     -3.5
+    ],
+    [
+     -10.5,
+     2.0
+    ],
+    [
+     -16.5,
+     15.0
+    ],
+    [
+     -13.0,
+     17.0
+    ],
+    [
+     -12.0,
+     15.5
+    ],
+    [
+     -6.5,
+     20.5
+    ],
+    [
+     -1.5,
+     11.0
+    ],
+    [
+     4.5,
+     15.5
+    ],
+    [
+     7.0,
+     11.5
+    ],
+    [
+     13.5,
+     15.5
+    ],
+    [
+     20.5,
+     3.5
+    ],
+    [
+     10.5,
+     -2.0
+    ],
+    [
+     15.0,
+     -13.0
+    ]
+   ],
+   "min": 0,
+   "top": 59.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264662221"
+ ],
+ "review": "OSM colour #9A8E80, material brick."
+}

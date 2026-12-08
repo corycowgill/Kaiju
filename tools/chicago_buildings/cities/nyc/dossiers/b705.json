@@ -1,0 +1,184 @@
+{
+ "building": "b705",
+ "name": "Libya House",
+ "osmRef": "way/265490455",
+ "layout": {
+  "xz": [
+   241.2,
+   174.6
+  ],
+  "heightM": 71.5,
+  "levels": 20,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -2.0,
+    -11.5
+   ],
+   [
+    6.0,
+    -25.5
+   ],
+   [
+    -21.0,
+    -40.0
+   ],
+   [
+    -42.5,
+    -1.0
+   ],
+   [
+    -9.5,
+    18.5
+   ],
+   [
+    -5.0,
+    10.5
+   ],
+   [
+    -3.0,
+    12.0
+   ],
+   [
+    -7.5,
+    20.0
+   ],
+   [
+    -15.5,
+    15.5
+   ],
+   [
+    -17.5,
+    19.0
+   ],
+   [
+    21.0,
+    40.0
+   ],
+   [
+    23.0,
+    37.0
+   ],
+   [
+    14.5,
+    32.0
+   ],
+   [
+    19.0,
+    24.0
+   ],
+   [
+    21.5,
+    25.5
+   ],
+   [
+    32.0,
+    7.0
+   ]
+  ],
+  "areaM2": 2660
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Libya House",
+  "addr:housenumber": "309",
+  "addr:street": "East 48th Street",
+  "building": "apartments",
+  "start_date": "1982"
+ },
+ "parts": [
+  {
+   "osm": "way/279767502",
+   "poly": [
+    [
+     -2.82,
+     12.88
+    ],
+    [
+     7.5,
+     -5.61
+    ],
+    [
+     5.3,
+     -6.83
+    ],
+    [
+     -5.02,
+     11.66
+    ]
+   ],
+   "top": 88.1,
+   "min": 0.0,
+   "areaM2": 53,
+   "roof_shape": "flat",
+   "colour": "#AFABA2",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279767504",
+   "poly": [
+    [
+     21.62,
+     26.42
+    ],
+    [
+     19.0,
+     24.97
+    ],
+    [
+     29.32,
+     6.48
+    ],
+    [
+     31.94,
+     7.93
+    ],
+    [
+     27.21,
+     16.42
+    ]
+   ],
+   "top": 88.1,
+   "min": 0.0,
+   "areaM2": 63,
+   "roof_shape": "flat",
+   "colour": "#AFABA2",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279767503",
+   "poly": [
+    [
+     7.5,
+     -5.61
+    ],
+    [
+     29.32,
+     6.48
+    ],
+    [
+     19.0,
+     24.97
+    ],
+    [
+     -2.82,
+     12.88
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 528,
+   "roof_shape": "flat",
+   "colour": "#979795",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.24,
+ "partsTopM": 88.1,
+ "heights": {
+  "layout": 71.5,
+  "parts": 88.1
+ }
+}

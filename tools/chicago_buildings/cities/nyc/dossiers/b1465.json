@@ -1,0 +1,133 @@
+{
+ "building": "b1465",
+ "name": "Yorkville Library",
+ "osmRef": "way/266899958",
+ "layout": {
+  "xz": [
+   452.0,
+   -267.4
+  ],
+  "heightM": 37.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -25.0,
+    -14.0
+   ],
+   [
+    -28.0,
+    -8.5
+   ],
+   [
+    -23.0,
+    -5.5
+   ],
+   [
+    -26.5,
+    1.0
+   ],
+   [
+    -16.0,
+    6.5
+   ],
+   [
+    -9.5,
+    -5.0
+   ],
+   [
+    -5.0,
+    -2.5
+   ],
+   [
+    -7.5,
+    2.5
+   ],
+   [
+    12.0,
+    13.0
+   ],
+   [
+    17.0,
+    4.0
+   ],
+   [
+    19.5,
+    5.5
+   ],
+   [
+    12.0,
+    19.0
+   ],
+   [
+    23.0,
+    25.0
+   ],
+   [
+    30.5,
+    11.5
+   ],
+   [
+    33.0,
+    13.0
+   ],
+   [
+    37.5,
+    4.5
+   ],
+   [
+    -24.0,
+    -29.0
+   ],
+   [
+    -30.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 1414
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Yorkville Library",
+  "addr:housenumber": "222",
+  "addr:street": "East 79th Street",
+  "building": "public",
+  "height": "18.0",
+  "start_date": "1902",
+  "wikidata": "Q14707084",
+  "wikipedia": "en:List of New York Public Library Branches",
+  "website": "https://www.nypl.org/locations/yorkville",
+  "amenity": "library"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q14707084",
+  "label": "Yorkville Library",
+  "description": "public library in Manhattan, New York, USA",
+  "year": "1902",
+  "architect": [
+   "James Brown Lord"
+  ],
+  "images": [
+   "NYPL E79 jeh.JPG"
+  ],
+  "commonsCategory": "NYPL Yorkville Branch",
+  "enwiki": "Yorkville Library"
+ },
+ "wikipedia": {
+  "title": "Yorkville Library",
+  "infoboxImage": "NYPL E79 jeh.JPG",
+  "infobox": {
+   "architect": "James Brown Lord"
+  },
+  "lead": "The Yorkville Library is a branch of the New York Public Library located at 222 East 79th Street in the Yorkville neighborhood of Manhattan in New York City, New York, US. Designed by James Brown Lord in the Italian Renaissance style, the building has a three-story-high limestone facade. Built with funds from Andrew Carnegie, it opened in December 1902 as the first Carnegie library in Manhattan. The building has remained a library since then and was renovated in 1960 and the late 1980s. It is a New York City designated landmark and is listed on the National Register of Historic Places.",
+  "sections": {
+   "Description": "The New York Public Library's Yorkville Library branch is located at 222 East 79th Street in the Yorkville neighborhood of Manhattan in New York City, New York, US. It is an Italian Renaissance-style Carnegie library designed by James Brown Lord, and, like many of Manhattan's Carnegie libraries, is located in the middle of a block. The building measures across. The New York City Landmarks Preservation Commission (LPC) has described the building as \"one of New York's most elegant adaptions of the Palladian style to a modern public building\". The AIA Guide to New York City wrote that the branch was \"here for the masses, not for the classes\".\nThe building has a three-story-high limestone facade, along with an attic and basement concealed from the street. The limestone facade is divided into three bays with relatively restrained decorations. The first floor is rusticated and has round arches topped by keystones in the shape of lions' heads. Above the first floor, a belt course with Greek fret designs runs horizontally across the facade. The upper-story bays are separated by Ionic columns, with pilasters at either end of the facade. There are owls above the columns. The second-story windows have triangular pediments above them, while the third-story windows are small and are surrounded by swags. A large entablature, as well as a balustrade with small blocks placed every half-bay, run above the third story.\nWhen the library branch was completed, there were a reference room and adul"
+  }
+ },
+ "heights": {
+  "layout": 37.0,
+  "osm": 18.0
+ }
+}

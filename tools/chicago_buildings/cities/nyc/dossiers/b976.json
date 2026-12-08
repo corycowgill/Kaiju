@@ -1,0 +1,54 @@
+{
+ "building": "b976",
+ "name": "",
+ "osmRef": "way/265301723",
+ "layout": {
+  "xz": [
+   -56.0,
+   191.3
+  ],
+  "heightM": 56.0,
+  "levels": 16,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -3.5,
+    30.5
+   ],
+   [
+    24.0,
+    -20.0
+   ],
+   [
+    4.0,
+    -31.5
+   ],
+   [
+    -10.0,
+    -5.5
+   ],
+   [
+    0.0,
+    -0.5
+   ],
+   [
+    -14.5,
+    26.0
+   ]
+  ],
+  "areaM2": 1014
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "108",
+  "addr:street": "West 39th Street",
+  "building": "yes",
+  "height": "62.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 56.0,
+  "osm": 62.0
+ }
+}

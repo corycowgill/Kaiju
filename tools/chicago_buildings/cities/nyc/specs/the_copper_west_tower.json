@@ -1,0 +1,131 @@
+{
+ "id": "the_copper_west_tower",
+ "building": "b151",
+ "name": "The Copper, West Tower",
+ "address": "",
+ "replaces": [
+  "b151"
+ ],
+ "heightM": 164.7,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.47,
+     -6.6
+    ],
+    [
+     13.96,
+     3.11
+    ],
+    [
+     7.76,
+     14.16
+    ],
+    [
+     -9.68,
+     4.45
+    ]
+   ],
+   "min": 0.0,
+   "top": 164.7
+  },
+  {
+   "poly": [
+    [
+     -9.68,
+     4.45
+    ],
+    [
+     7.76,
+     14.16
+    ],
+    [
+     7.18,
+     15.2
+    ],
+    [
+     -10.26,
+     5.48
+    ]
+   ],
+   "min": 0.0,
+   "top": 154.0
+  },
+  {
+   "poly": [
+    [
+     -19.17,
+     -20.46
+    ],
+    [
+     13.91,
+     -2.02
+    ],
+    [
+     28.32,
+     6.01
+    ],
+    [
+     28.0,
+     6.58
+    ],
+    [
+     20.14,
+     20.57
+    ],
+    [
+     19.34,
+     21.98
+    ],
+    [
+     9.74,
+     16.63
+    ],
+    [
+     7.18,
+     15.2
+    ],
+    [
+     7.76,
+     14.16
+    ],
+    [
+     13.96,
+     3.11
+    ],
+    [
+     -3.47,
+     -6.6
+    ],
+    [
+     -9.68,
+     4.45
+    ],
+    [
+     -10.26,
+     5.48
+    ],
+    [
+     -28.14,
+     -4.49
+    ]
+   ],
+   "min": 0.0,
+   "top": 154.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/672158447"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

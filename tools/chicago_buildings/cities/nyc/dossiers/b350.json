@@ -1,0 +1,46 @@
+{
+ "building": "b350",
+ "name": "",
+ "osmRef": "way/265461389",
+ "layout": {
+  "xz": [
+   258.3,
+   87.4
+  ],
+  "heightM": 118.0,
+  "levels": 33,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    0.5,
+    -17.0
+   ],
+   [
+    -14.0,
+    10.0
+   ],
+   [
+    -0.5,
+    17.5
+   ],
+   [
+    14.0,
+    -9.5
+   ]
+  ],
+  "areaM2": 473
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "232",
+  "addr:street": "East 54th Street",
+  "building": "yes",
+  "height": "18.1"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 118.0,
+  "osm": 18.1
+ }
+}

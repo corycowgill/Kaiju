@@ -1,0 +1,48 @@
+{
+ "id": "the_encore",
+ "building": "b157",
+ "name": "The Encore",
+ "address": "175 West 60th Street",
+ "replaces": [
+  "b157"
+ ],
+ "heightM": 162.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6c8a8",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     18.0,
+     -2.5
+    ],
+    [
+     -7.5,
+     -16.0
+    ],
+    [
+     -18.0,
+     3.0
+    ],
+    [
+     7.5,
+     16.5
+    ]
+   ],
+   "min": 0,
+   "top": 162.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/320664269"
+ ],
+ "review": "OSM colour beige, material brick."
+}

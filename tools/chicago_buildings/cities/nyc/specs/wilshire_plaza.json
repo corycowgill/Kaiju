@@ -1,0 +1,120 @@
+{
+ "id": "wilshire_plaza",
+ "building": "b1531",
+ "name": "Wilshire Plaza",
+ "address": "134 West 58th Street",
+ "replaces": [
+  "b1531"
+ ],
+ "heightM": 35.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -35.5,
+     -24.0
+    ],
+    [
+     -42.5,
+     -12.0
+    ],
+    [
+     -35.5,
+     -8.0
+    ],
+    [
+     -27.5,
+     -22.5
+    ],
+    [
+     -21.5,
+     -19.0
+    ],
+    [
+     -26.0,
+     -11.0
+    ],
+    [
+     -30.0,
+     -13.0
+    ],
+    [
+     -33.0,
+     -7.0
+    ],
+    [
+     -20.0,
+     0.5
+    ],
+    [
+     -12.5,
+     -13.0
+    ],
+    [
+     -9.5,
+     -11.5
+    ],
+    [
+     -17.0,
+     1.5
+    ],
+    [
+     12.0,
+     18.0
+    ],
+    [
+     9.0,
+     22.5
+    ],
+    [
+     20.0,
+     29.0
+    ],
+    [
+     24.0,
+     22.0
+    ],
+    [
+     27.0,
+     23.5
+    ],
+    [
+     23.5,
+     29.5
+    ],
+    [
+     33.0,
+     34.5
+    ],
+    [
+     47.5,
+     8.5
+    ],
+    [
+     -32.0,
+     -35.5
+    ],
+    [
+     -38.0,
+     -25.5
+    ]
+   ],
+   "min": 0,
+   "top": 35.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265147947"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,105 @@
+{
+ "building": "b534",
+ "name": "Dorchester Towers",
+ "osmRef": "way/269232581",
+ "layout": {
+  "xz": [
+   5.0,
+   -324.8
+  ],
+  "heightM": 92.0,
+  "levels": 26,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -7.0,
+    -14.0
+   ],
+   [
+    3.5,
+    -33.0
+   ],
+   [
+    -20.0,
+    -46.5
+   ],
+   [
+    -50.0,
+    7.0
+   ],
+   [
+    -26.0,
+    20.5
+   ],
+   [
+    -15.0,
+    0.5
+   ],
+   [
+    -9.5,
+    3.5
+   ],
+   [
+    -10.5,
+    6.0
+   ],
+   [
+    1.5,
+    12.5
+   ],
+   [
+    1.0,
+    35.0
+   ],
+   [
+    11.5,
+    35.0
+   ],
+   [
+    13.0,
+    41.5
+   ],
+   [
+    23.0,
+    42.0
+   ],
+   [
+    24.5,
+    -16.5
+   ],
+   [
+    14.5,
+    -22.5
+   ],
+   [
+    6.5,
+    -9.0
+   ],
+   [
+    0.0,
+    -13.0
+   ],
+   [
+    -2.5,
+    -11.5
+   ]
+  ],
+  "areaM2": 3173
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Dorchester Towers",
+  "addr:housenumber": "155",
+  "addr:street": "West 68th Street",
+  "building": "apartments",
+  "height": "91.9",
+  "building:colour": "white",
+  "building:material": "brick"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 92.0,
+  "osm": 91.9
+ }
+}

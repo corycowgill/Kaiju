@@ -1,0 +1,66 @@
+{
+ "id": "the_bryant",
+ "building": "b571",
+ "name": "The Bryant",
+ "address": "16 West 40th Street",
+ "replaces": [
+  "b571"
+ ],
+ "heightM": 87.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -40.0,
+     -4.5
+    ],
+    [
+     -27.5,
+     2.5
+    ],
+    [
+     -24.0,
+     -1.0
+    ],
+    [
+     2.5,
+     14.0
+    ],
+    [
+     2.5,
+     17.0
+    ],
+    [
+     27.0,
+     28.5
+    ],
+    [
+     39.5,
+     5.0
+    ],
+    [
+     -25.5,
+     -30.5
+    ]
+   ],
+   "min": 0,
+   "top": 87.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/372083672",
+  "Wikidata Q60748757",
+  "Wikipedia: The Bryant"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

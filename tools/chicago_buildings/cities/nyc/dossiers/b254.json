@@ -1,0 +1,1064 @@
+{
+ "building": "b254",
+ "name": "JW Marriott Essex House",
+ "osmRef": "way/265147735",
+ "layout": {
+  "xz": [
+   75.8,
+   -104.0
+  ],
+  "heightM": 134.5,
+  "levels": 37,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    42.5,
+    -10.5
+   ],
+   [
+    -13.5,
+    -42.0
+   ],
+   [
+    -43.0,
+    11.0
+   ],
+   [
+    13.0,
+    42.5
+   ]
+  ],
+  "areaM2": 3897
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "JW Marriott Essex House",
+  "addr:housenumber": "160",
+  "addr:street": "Central Park South",
+  "building": "hotel",
+  "start_date": "1931",
+  "wikidata": "Q6109252",
+  "wikipedia": "en:JW Marriott Essex House",
+  "website": "https://www.marriott.com/hotels/travel/nycex-jw-marriott-essex-house-new-york/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/292292163",
+   "poly": [
+    [
+     -2.88,
+     -3.69
+    ],
+    [
+     5.42,
+     0.92
+    ],
+    [
+     2.73,
+     5.73
+    ],
+    [
+     -5.57,
+     1.11
+    ]
+   ],
+   "top": 140.5,
+   "min": 0.0,
+   "areaM2": 52,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292178",
+   "poly": [
+    [
+     -2.74,
+     -9.12
+    ],
+    [
+     -2.13,
+     -8.77
+    ],
+    [
+     9.79,
+     -2.14
+    ],
+    [
+     10.38,
+     -1.81
+    ],
+    [
+     3.14,
+     11.11
+    ],
+    [
+     -9.98,
+     3.81
+    ]
+   ],
+   "top": 135.0,
+   "min": 0.0,
+   "areaM2": 222,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292159",
+   "poly": [
+    [
+     0.56,
+     -13.57
+    ],
+    [
+     3.82,
+     -19.4
+    ],
+    [
+     15.74,
+     -12.77
+    ],
+    [
+     12.48,
+     -6.95
+    ],
+    [
+     14.96,
+     -5.57
+    ],
+    [
+     12.28,
+     -0.79
+    ],
+    [
+     13.84,
+     0.07
+    ],
+    [
+     4.2,
+     17.27
+    ],
+    [
+     3.43,
+     16.85
+    ],
+    [
+     -3.45,
+     13.03
+    ],
+    [
+     -8.23,
+     10.36
+    ],
+    [
+     -15.11,
+     6.54
+    ],
+    [
+     -15.79,
+     6.16
+    ],
+    [
+     -6.14,
+     -11.06
+    ],
+    [
+     -4.69,
+     -10.25
+    ],
+    [
+     -2.02,
+     -15.01
+    ]
+   ],
+   "top": 127.0,
+   "min": 0.0,
+   "areaM2": 648,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292171",
+   "poly": [
+    [
+     0.56,
+     -13.57
+    ],
+    [
+     -2.02,
+     -15.01
+    ],
+    [
+     1.25,
+     -20.83
+    ],
+    [
+     3.82,
+     -19.4
+    ]
+   ],
+   "top": 123.0,
+   "min": 0.0,
+   "areaM2": 20,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292174",
+   "poly": [
+    [
+     14.96,
+     -5.57
+    ],
+    [
+     18.22,
+     -11.39
+    ],
+    [
+     15.74,
+     -12.77
+    ],
+    [
+     12.48,
+     -6.95
+    ]
+   ],
+   "top": 123.0,
+   "min": 0.0,
+   "areaM2": 19,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292172",
+   "poly": [
+    [
+     13.84,
+     0.07
+    ],
+    [
+     14.95,
+     0.68
+    ],
+    [
+     5.32,
+     17.87
+    ],
+    [
+     4.2,
+     17.27
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 25,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292173",
+   "poly": [
+    [
+     -6.14,
+     -11.06
+    ],
+    [
+     -7.25,
+     -11.67
+    ],
+    [
+     -16.89,
+     5.52
+    ],
+    [
+     -15.79,
+     6.16
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 25,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292168",
+   "poly": [
+    [
+     -16.89,
+     5.52
+    ],
+    [
+     -19.29,
+     4.19
+    ],
+    [
+     -9.65,
+     -13.01
+    ],
+    [
+     -7.25,
+     -11.67
+    ]
+   ],
+   "top": 95.0,
+   "min": 0.0,
+   "areaM2": 54,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292169",
+   "poly": [
+    [
+     5.32,
+     17.87
+    ],
+    [
+     7.73,
+     19.21
+    ],
+    [
+     17.36,
+     2.01
+    ],
+    [
+     14.95,
+     0.68
+    ]
+   ],
+   "top": 95.0,
+   "min": 0.0,
+   "areaM2": 54,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292170",
+   "poly": [
+    [
+     -5.33,
+     16.42
+    ],
+    [
+     -10.13,
+     13.77
+    ],
+    [
+     -8.23,
+     10.36
+    ],
+    [
+     -3.45,
+     13.03
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 21,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292180",
+   "poly": [
+    [
+     1.25,
+     -20.83
+    ],
+    [
+     3.16,
+     -24.24
+    ],
+    [
+     20.14,
+     -14.79
+    ],
+    [
+     18.22,
+     -11.39
+    ],
+    [
+     15.74,
+     -12.77
+    ],
+    [
+     3.82,
+     -19.4
+    ]
+   ],
+   "top": 67.0,
+   "min": 0.0,
+   "areaM2": 76,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292165",
+   "poly": [
+    [
+     -17.05,
+     9.96
+    ],
+    [
+     -10.13,
+     13.77
+    ],
+    [
+     -8.23,
+     10.36
+    ],
+    [
+     -15.11,
+     6.54
+    ]
+   ],
+   "top": 63.0,
+   "min": 0.0,
+   "areaM2": 31,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292167",
+   "poly": [
+    [
+     -5.33,
+     16.42
+    ],
+    [
+     1.55,
+     20.22
+    ],
+    [
+     3.43,
+     16.85
+    ],
+    [
+     -3.45,
+     13.03
+    ]
+   ],
+   "top": 63.0,
+   "min": 0.0,
+   "areaM2": 30,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292162",
+   "poly": [
+    [
+     3.16,
+     -24.24
+    ],
+    [
+     1.25,
+     -20.83
+    ],
+    [
+     -2.02,
+     -15.01
+    ],
+    [
+     -8.37,
+     -18.52
+    ],
+    [
+     -5.39,
+     -23.83
+    ],
+    [
+     -3.84,
+     -22.98
+    ],
+    [
+     0.29,
+     -30.34
+    ],
+    [
+     3.88,
+     -28.35
+    ],
+    [
+     5.23,
+     -30.72
+    ],
+    [
+     24.45,
+     -19.98
+    ],
+    [
+     23.17,
+     -17.69
+    ],
+    [
+     26.77,
+     -15.64
+    ],
+    [
+     22.67,
+     -8.32
+    ],
+    [
+     24.26,
+     -7.44
+    ],
+    [
+     21.27,
+     -2.11
+    ],
+    [
+     14.96,
+     -5.57
+    ],
+    [
+     18.22,
+     -11.39
+    ],
+    [
+     20.14,
+     -14.79
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 316,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292179",
+   "poly": [
+    [
+     1.55,
+     20.22
+    ],
+    [
+     -4.95,
+     31.92
+    ],
+    [
+     -23.52,
+     21.67
+    ],
+    [
+     -17.05,
+     9.96
+    ],
+    [
+     -10.13,
+     13.77
+    ],
+    [
+     -5.33,
+     16.42
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 284,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292158",
+   "poly": [
+    [
+     36.01,
+     -13.54
+    ],
+    [
+     34.7,
+     -11.2
+    ],
+    [
+     26.77,
+     -15.64
+    ],
+    [
+     22.67,
+     -8.32
+    ],
+    [
+     24.26,
+     -7.44
+    ],
+    [
+     21.27,
+     -2.11
+    ],
+    [
+     34.46,
+     5.43
+    ],
+    [
+     36.85,
+     1.17
+    ],
+    [
+     37.12,
+     0.69
+    ],
+    [
+     38.35,
+     -1.52
+    ],
+    [
+     39.69,
+     -3.91
+    ],
+    [
+     41.3,
+     -6.77
+    ],
+    [
+     42.86,
+     -9.72
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 258,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292182",
+   "poly": [
+    [
+     -6.47,
+     -37.16
+    ],
+    [
+     -13.38,
+     -40.95
+    ],
+    [
+     -19.59,
+     -29.73
+    ],
+    [
+     -21.71,
+     -25.89
+    ],
+    [
+     -8.37,
+     -18.52
+    ],
+    [
+     -5.39,
+     -23.83
+    ],
+    [
+     -3.84,
+     -22.98
+    ],
+    [
+     0.29,
+     -30.34
+    ],
+    [
+     -7.83,
+     -34.86
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 258,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292181",
+   "poly": [
+    [
+     1.55,
+     20.22
+    ],
+    [
+     -4.95,
+     31.92
+    ],
+    [
+     -23.52,
+     21.67
+    ],
+    [
+     -17.05,
+     9.96
+    ],
+    [
+     -20.97,
+     7.81
+    ],
+    [
+     -27.91,
+     20.32
+    ],
+    [
+     -1.59,
+     34.97
+    ],
+    [
+     5.47,
+     22.38
+    ]
+   ],
+   "top": 44.0,
+   "min": 0.0,
+   "areaM2": 149,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292175",
+   "poly": [
+    [
+     36.01,
+     -13.54
+    ],
+    [
+     34.7,
+     -11.2
+    ],
+    [
+     26.77,
+     -15.64
+    ],
+    [
+     23.17,
+     -17.69
+    ],
+    [
+     24.45,
+     -19.98
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 35,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292177",
+   "poly": [
+    [
+     3.88,
+     -28.35
+    ],
+    [
+     5.23,
+     -30.72
+    ],
+    [
+     -6.47,
+     -37.16
+    ],
+    [
+     -7.83,
+     -34.86
+    ],
+    [
+     0.29,
+     -30.34
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 36,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292164",
+   "poly": [
+    [
+     5.47,
+     22.38
+    ],
+    [
+     20.42,
+     30.57
+    ],
+    [
+     13.37,
+     43.28
+    ],
+    [
+     -1.59,
+     34.97
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 247,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292176",
+   "poly": [
+    [
+     -20.97,
+     7.81
+    ],
+    [
+     -36.0,
+     -0.24
+    ],
+    [
+     -36.56,
+     0.78
+    ],
+    [
+     -42.84,
+     12.05
+    ],
+    [
+     -27.91,
+     20.32
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 242,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292160",
+   "poly": [
+    [
+     -2.02,
+     -15.01
+    ],
+    [
+     -8.37,
+     -18.52
+    ],
+    [
+     -21.71,
+     -25.89
+    ],
+    [
+     -23.04,
+     -23.49
+    ],
+    [
+     -33.05,
+     -5.54
+    ],
+    [
+     -36.0,
+     -0.24
+    ],
+    [
+     -20.97,
+     7.81
+    ],
+    [
+     -17.05,
+     9.96
+    ],
+    [
+     -15.11,
+     6.54
+    ],
+    [
+     -15.79,
+     6.16
+    ],
+    [
+     -16.89,
+     5.52
+    ],
+    [
+     -19.29,
+     4.19
+    ],
+    [
+     -9.65,
+     -13.01
+    ],
+    [
+     -7.25,
+     -11.67
+    ],
+    [
+     -6.14,
+     -11.06
+    ],
+    [
+     -4.69,
+     -10.25
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 541,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292161",
+   "poly": [
+    [
+     17.36,
+     2.01
+    ],
+    [
+     7.73,
+     19.21
+    ],
+    [
+     5.32,
+     17.87
+    ],
+    [
+     4.2,
+     17.27
+    ],
+    [
+     3.43,
+     16.85
+    ],
+    [
+     1.55,
+     20.22
+    ],
+    [
+     5.47,
+     22.38
+    ],
+    [
+     20.42,
+     30.57
+    ],
+    [
+     22.9,
+     26.13
+    ],
+    [
+     24.55,
+     23.21
+    ],
+    [
+     29.26,
+     14.73
+    ],
+    [
+     34.46,
+     5.43
+    ],
+    [
+     21.27,
+     -2.11
+    ],
+    [
+     14.96,
+     -5.57
+    ],
+    [
+     12.28,
+     -0.79
+    ],
+    [
+     13.84,
+     0.07
+    ],
+    [
+     14.95,
+     0.68
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 532,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292292166",
+   "poly": [
+    [
+     -2.13,
+     -8.77
+    ],
+    [
+     0.56,
+     -13.57
+    ],
+    [
+     12.48,
+     -6.95
+    ],
+    [
+     9.79,
+     -2.14
+    ]
+   ],
+   "top": 129.5,
+   "min": 127.0,
+   "areaM2": 75,
+   "roof_shape": "flat",
+   "colour": "#D6CCB1",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.07,
+ "partsTopM": 140.5,
+ "wikidata": {
+  "id": "Q6109252",
+  "label": "JW Marriott Essex House",
+  "description": "skyscraper in New York City",
+  "floors": [
+   43
+  ],
+  "year": "1931",
+  "images": [
+   "Jumeirah Essex House May 2008.JPG"
+  ],
+  "commonsCategory": "JW Marriott Essex House",
+  "enwiki": "JW Marriott Essex House"
+ },
+ "wikipedia": {
+  "title": "JW Marriott Essex House",
+  "infoboxImage": "JW Marriott Essex House in New York City 2015.JPG",
+  "infobox": {
+   "architect": "Frank Grad & Sons",
+   "floor_count": "43"
+  },
+  "lead": "The JW Marriott Essex House (commonly known as the Essex House) is a luxury hotel at 160 Central Park South in Midtown Manhattan, New York City, at the southern border of Central Park. Opened in 1931, the hotel is 44 stories tall and contains 426 Art Deco–style rooms and 101 suites, as well as 147 condominium residences. It features a distinctive red neon rooftop sign.\n\nJW Marriott Essex House New York is a member of Historic Hotels of America, the official program of the National Trust for Historic Preservation."
+ },
+ "heights": {
+  "layout": 134.5,
+  "parts": 140.5
+ }
+}

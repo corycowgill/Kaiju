@@ -1,0 +1,100 @@
+{
+ "id": "tower_49",
+ "building": "b107",
+ "name": "Tower 49",
+ "address": "12",
+ "replaces": [
+  "b107"
+ ],
+ "heightM": 187.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#5b7b71",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     2.5,
+     -21.5
+    ],
+    [
+     -6.0,
+     -19.0
+    ],
+    [
+     -9.0,
+     -13.5
+    ],
+    [
+     -5.5,
+     -11.0
+    ],
+    [
+     -12.0,
+     1.5
+    ],
+    [
+     -22.5,
+     -4.5
+    ],
+    [
+     -26.0,
+     1.0
+    ],
+    [
+     -23.0,
+     9.5
+    ],
+    [
+     -2.5,
+     21.0
+    ],
+    [
+     6.0,
+     18.5
+    ],
+    [
+     9.0,
+     13.5
+    ],
+    [
+     5.0,
+     11.5
+    ],
+    [
+     12.0,
+     -1.5
+    ],
+    [
+     22.5,
+     4.5
+    ],
+    [
+     25.5,
+     -0.5
+    ],
+    [
+     23.5,
+     -9.5
+    ]
+   ],
+   "min": 0,
+   "top": 187.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266010399",
+  "Wikidata Q1551686",
+  "Wikipedia: Tower 49"
+ ],
+ "review": "OSM colour #5B7B71, material glass."
+}

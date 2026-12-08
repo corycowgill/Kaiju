@@ -1,0 +1,96 @@
+{
+ "id": "the_delegate",
+ "building": "b958",
+ "name": "The Delegate",
+ "address": "301 East 45th Street",
+ "replaces": [
+  "b958"
+ ],
+ "heightM": 66.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#e4e0d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     2.63,
+     -8.81
+    ],
+    [
+     7.48,
+     -6.14
+    ],
+    [
+     3.54,
+     1.0
+    ],
+    [
+     -1.31,
+     -1.67
+    ]
+   ],
+   "min": 0.0,
+   "top": 66.0
+  },
+  {
+   "poly": [
+    [
+     7.12,
+     10.36
+    ],
+    [
+     14.4,
+     -2.74
+    ],
+    [
+     -4.13,
+     -12.89
+    ],
+    [
+     -13.73,
+     4.49
+    ],
+    [
+     4.77,
+     14.63
+    ]
+   ],
+   "min": 0.0,
+   "top": 56.7
+  },
+  {
+   "poly": [
+    [
+     7.12,
+     10.36
+    ],
+    [
+     12.04,
+     13.05
+    ],
+    [
+     19.28,
+     -0.07
+    ],
+    [
+     14.4,
+     -2.74
+    ]
+   ],
+   "min": 0.0,
+   "top": 4.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265511370"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

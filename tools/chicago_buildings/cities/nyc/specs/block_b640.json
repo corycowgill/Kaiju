@@ -1,0 +1,48 @@
+{
+ "id": "block_b640",
+ "building": "b640",
+ "name": "165 West End Avenue",
+ "address": "165 West End Avenue",
+ "replaces": [
+  "b640"
+ ],
+ "heightM": 90.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c1b994",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     26.5,
+     -28.0
+    ],
+    [
+     9.5,
+     -37.0
+    ],
+    [
+     -26.5,
+     28.0
+    ],
+    [
+     -9.5,
+     37.0
+    ]
+   ],
+   "min": 0,
+   "top": 90.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269238987"
+ ],
+ "review": "OSM colour #C1B994, material brick."
+}

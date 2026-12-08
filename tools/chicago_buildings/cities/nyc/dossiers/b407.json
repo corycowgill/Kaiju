@@ -1,0 +1,74 @@
+{
+ "building": "b407",
+ "name": "The Halcyon",
+ "osmRef": "way/265459554",
+ "layout": {
+  "xz": [
+   260.9,
+   131.4
+  ],
+  "heightM": 109.5,
+  "levels": 30,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -26.0,
+    8.0
+   ],
+   [
+    -9.5,
+    17.0
+   ],
+   [
+    -7.0,
+    12.5
+   ],
+   [
+    1.0,
+    17.0
+   ],
+   [
+    -0.5,
+    20.0
+   ],
+   [
+    8.5,
+    25.0
+   ],
+   [
+    22.0,
+    0.0
+   ],
+   [
+    15.5,
+    -4.0
+   ],
+   [
+    19.5,
+    -11.5
+   ],
+   [
+    -7.0,
+    -26.0
+   ]
+  ],
+  "areaM2": 1354
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Halcyon",
+  "addr:housenumber": "305",
+  "addr:street": "East 51st Street",
+  "building": "yes",
+  "height": "109.7",
+  "building:levels": "32",
+  "start_date": "2015",
+  "website": "http://www.halcyonny.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 109.5,
+  "osm": 109.7
+ }
+}

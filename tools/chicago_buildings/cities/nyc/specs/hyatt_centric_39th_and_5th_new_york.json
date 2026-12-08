@@ -1,0 +1,48 @@
+{
+ "id": "hyatt_centric_39th_and_5th_new_york",
+ "building": "b1103",
+ "name": "Hyatt Centric 39th & 5th New York",
+ "address": "16 East 39th Street",
+ "replaces": [
+  "b1103"
+ ],
+ "heightM": 51.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b89a78",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -2.0,
+     -35.0
+    ],
+    [
+     -30.5,
+     17.0
+    ],
+    [
+     1.5,
+     35.0
+    ],
+    [
+     30.0,
+     -17.0
+    ]
+   ],
+   "min": 0,
+   "top": 51.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265424380"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

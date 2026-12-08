@@ -1,0 +1,142 @@
+{
+ "building": "b211",
+ "name": "Cassa Hotel",
+ "osmRef": "way/293183674",
+ "layout": {
+  "xz": [
+   13.3,
+   114.8
+  ],
+  "heightM": 146.5,
+  "levels": 41,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -11.5,
+    3.0
+   ],
+   [
+    3.5,
+    11.5
+   ],
+   [
+    11.5,
+    -3.0
+   ],
+   [
+    -3.5,
+    -11.5
+   ]
+  ],
+  "areaM2": 286
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Cassa Hotel",
+  "addr:housenumber": "70",
+  "addr:street": "West 45th Street",
+  "building": "hotel",
+  "start_date": "2010",
+  "wikidata": "Q5049203",
+  "wikipedia": "en:Cassa Hotel & Residences",
+  "website": "http://www.cassahotelny.com",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/266170739",
+   "poly": [
+    [
+     -3.37,
+     -10.46
+    ],
+    [
+     12.98,
+     -1.49
+    ],
+    [
+     5.02,
+     12.91
+    ],
+    [
+     -11.33,
+     3.92
+    ],
+    [
+     -9.95,
+     1.45
+    ]
+   ],
+   "top": 157.0,
+   "min": 0.0,
+   "areaM2": 307,
+   "roof_shape": "flat",
+   "colour": "white",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293183675",
+   "poly": [
+    [
+     -1.09,
+     -14.59
+    ],
+    [
+     15.24,
+     -5.51
+    ],
+    [
+     12.98,
+     -1.49
+    ],
+    [
+     -3.37,
+     -10.46
+    ]
+   ],
+   "top": 28.0,
+   "min": 0.0,
+   "areaM2": 87,
+   "roof_shape": "flat",
+   "colour": "white",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.38,
+ "partsTopM": 157.0,
+ "wikidata": {
+  "id": "Q5049203",
+  "label": "Cassa Hotel & Residences",
+  "description": "building in New York City",
+  "floors": [
+   48
+  ],
+  "year": "2010",
+  "architect": [
+   "Enrique Norten"
+  ],
+  "images": [
+   "Cassa Hotel & Residences 70 W45 2023 jeh.jpg"
+  ],
+  "enwiki": "Cassa Hotel & Residences"
+ },
+ "wikipedia": {
+  "title": "Cassa Hotel & Residences",
+  "infoboxImage": "Cassa_Hotel_&_Residences_70_W45_2023_jeh.jpg",
+  "infobox": {
+   "architect": "Enrique Norten",
+   "architecture_firm": "Ten Arquitectos, Cetra Ruddy",
+   "architectural_style": "| structural_system =",
+   "floor_count": "48",
+   "completion_date": "2010"
+  },
+  "lead": "Cassa Hotel & Residences is a 48-story building at 70 West 45th Street in Midtown Manhattan in New York City. The property was designed by TEN Arquitectos, a firm led by Mexican architect Enrique Norten, in collaboration with the American design firm CetraRuddy and developed by Solly Assa's Assa Properties.\n\nThe building opened on August 1, 2010. The Cassa Hotel houses Butter Restaurant with executive chef Alex Guarnascheli."
+ },
+ "heights": {
+  "layout": 146.5,
+  "parts": 157.0
+ }
+}

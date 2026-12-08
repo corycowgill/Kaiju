@@ -1,0 +1,82 @@
+{
+ "id": "block_b1441",
+ "building": "b1441",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1441"
+ ],
+ "heightM": 40.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a0705a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -6.5,
+     -38.5
+    ],
+    [
+     -10.5,
+     -31.5
+    ],
+    [
+     -5.5,
+     -29.0
+    ],
+    [
+     -11.0,
+     -18.5
+    ],
+    [
+     -16.0,
+     -21.5
+    ],
+    [
+     -21.0,
+     -12.5
+    ],
+    [
+     -29.0,
+     -17.0
+    ],
+    [
+     -44.0,
+     10.0
+    ],
+    [
+     9.5,
+     39.5
+    ],
+    [
+     18.0,
+     24.5
+    ],
+    [
+     23.5,
+     27.5
+    ],
+    [
+     44.5,
+     -10.0
+    ]
+   ],
+   "min": 0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266170777",
+  "Wikidata Q5676326",
+  "Wikipedia: Harvard Club of New York City"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

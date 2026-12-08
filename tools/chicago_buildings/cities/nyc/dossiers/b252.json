@@ -1,0 +1,70 @@
+{
+ "building": "b252",
+ "name": "",
+ "osmRef": "way/265512018",
+ "layout": {
+  "xz": [
+   212.8,
+   190.6
+  ],
+  "heightM": 134.5,
+  "levels": 37,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -4.0,
+    -20.0
+   ],
+   [
+    -8.5,
+    -17.5
+   ],
+   [
+    -12.0,
+    -5.0
+   ],
+   [
+    -5.0,
+    0.0
+   ],
+   [
+    -11.0,
+    10.5
+   ],
+   [
+    1.5,
+    21.0
+   ],
+   [
+    8.0,
+    19.0
+   ],
+   [
+    18.5,
+    0.0
+   ],
+   [
+    15.5,
+    -11.0
+   ]
+  ],
+  "areaM2": 820
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "240",
+  "addr:street": "East 47th Street",
+  "building": "apartments",
+  "building:use": "residential",
+  "height": "134.6",
+  "building:levels": "43",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 134.5,
+  "osm": 134.6
+ }
+}

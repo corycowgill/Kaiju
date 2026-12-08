@@ -1,0 +1,70 @@
+{
+ "building": "b1570",
+ "name": "",
+ "osmRef": "way/265317840",
+ "layout": {
+  "xz": [
+   -221.6,
+   -25.4
+  ],
+  "heightM": 33.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -49.5,
+    -13.0
+   ],
+   [
+    38.0,
+    34.5
+   ],
+   [
+    50.0,
+    13.0
+   ],
+   [
+    16.5,
+    -5.5
+   ],
+   [
+    13.5,
+    -3.0
+   ],
+   [
+    -11.0,
+    -16.0
+   ],
+   [
+    -11.0,
+    -18.5
+   ],
+   [
+    -17.0,
+    -22.0
+   ],
+   [
+    -21.0,
+    -17.5
+   ],
+   [
+    -41.0,
+    -29.0
+   ]
+  ],
+  "areaM2": 2190
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "545",
+  "addr:street": "West 45th Street",
+  "building": "yes",
+  "height": "46.6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 33.5,
+  "osm": 46.6
+ }
+}

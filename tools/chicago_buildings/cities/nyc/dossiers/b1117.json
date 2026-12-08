@@ -1,0 +1,120 @@
+{
+ "building": "b1117",
+ "name": "on",
+ "osmRef": "way/265042463",
+ "layout": {
+  "xz": [
+   -38.6,
+   365.2
+  ],
+  "heightM": 50.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -27.5,
+    19.5
+   ],
+   [
+    -2.0,
+    33.5
+   ],
+   [
+    27.5,
+    -19.5
+   ],
+   [
+    2.0,
+    -33.5
+   ],
+   [
+    -9.0,
+    -13.5
+   ],
+   [
+    -2.5,
+    -9.0
+   ],
+   [
+    -5.0,
+    -3.5
+   ],
+   [
+    -13.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 1705
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "on",
+  "addr:housenumber": "110",
+  "addr:street": "Madison Avenue",
+  "building": "yes",
+  "height": "46",
+  "building:levels": "17",
+  "building:colour": "#E1E7EB",
+  "building:material": "brick",
+  "roof:shape": "flat",
+  "website": "https://www.onnewyork.net/",
+  "amenity": "restaurant"
+ },
+ "parts": [
+  {
+   "osm": "way/286268942",
+   "poly": [
+    [
+     -15.66,
+     -10.26
+    ],
+    [
+     -15.87,
+     -9.89
+    ],
+    [
+     -11.99,
+     -7.76
+    ],
+    [
+     -20.32,
+     7.3
+    ],
+    [
+     -24.36,
+     5.08
+    ],
+    [
+     -24.6,
+     5.51
+    ],
+    [
+     -20.21,
+     7.92
+    ],
+    [
+     -12.76,
+     -5.56
+    ],
+    [
+     -11.44,
+     -7.95
+    ]
+   ],
+   "top": 179.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#BCAF8D",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.01,
+ "partsTopM": 179.0,
+ "heights": {
+  "layout": 50.5,
+  "osm": 46.0,
+  "parts": 179.0
+ }
+}

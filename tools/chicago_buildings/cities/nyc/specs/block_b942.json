@@ -1,0 +1,76 @@
+{
+ "id": "block_b942",
+ "building": "b942",
+ "name": "609 2nd Avenue",
+ "address": "609 2nd Avenue",
+ "replaces": [
+  "b942"
+ ],
+ "heightM": 68.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.0,
+     -24.0
+    ],
+    [
+     -4.5,
+     -14.0
+    ],
+    [
+     3.5,
+     -9.5
+    ],
+    [
+     0.0,
+     -3.0
+    ],
+    [
+     -2.0,
+     -4.0
+    ],
+    [
+     -8.0,
+     6.0
+    ],
+    [
+     -15.0,
+     2.5
+    ],
+    [
+     -20.5,
+     13.0
+    ],
+    [
+     -20.0,
+     13.0
+    ],
+    [
+     5.5,
+     13.0
+    ],
+    [
+     20.5,
+     -13.0
+    ]
+   ],
+   "min": 0,
+   "top": 68.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/588490919"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

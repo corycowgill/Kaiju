@@ -1,0 +1,92 @@
+{
+ "id": "block_b721",
+ "building": "b721",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b721"
+ ],
+ "heightM": 58.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b9a0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     31.0,
+     -17.5
+    ],
+    [
+     -2.0,
+     -36.0
+    ],
+    [
+     -17.0,
+     -9.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -5.5,
+     10.0
+    ],
+    [
+     -14.5,
+     5.5
+    ],
+    [
+     -18.0,
+     8.0
+    ],
+    [
+     -19.5,
+     7.5
+    ],
+    [
+     -26.0,
+     19.0
+    ],
+    [
+     0.0,
+     36.0
+    ],
+    [
+     2.0,
+     35.5
+    ],
+    [
+     11.0,
+     16.0
+    ],
+    [
+     13.0,
+     16.0
+    ],
+    [
+     15.5,
+     8.5
+    ],
+    [
+     16.5,
+     9.0
+    ]
+   ],
+   "min": 0,
+   "top": 58.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266879938"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

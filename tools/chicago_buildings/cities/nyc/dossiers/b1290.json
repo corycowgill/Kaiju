@@ -1,0 +1,94 @@
+{
+ "building": "b1290",
+ "name": "Building at 45 East 66th Street",
+ "osmRef": "relation/3582905",
+ "layout": {
+  "xz": [
+   256.4,
+   -145.5
+  ],
+  "heightM": 44.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    9.5,
+    -12.5
+   ],
+   [
+    -4.0,
+    -20.5
+   ],
+   [
+    -18.5,
+    4.0
+   ],
+   [
+    -18.0,
+    7.5
+   ],
+   [
+    5.5,
+    19.5
+   ],
+   [
+    13.0,
+    6.5
+   ],
+   [
+    11.0,
+    5.0
+   ],
+   [
+    17.0,
+    -6.0
+   ],
+   [
+    8.5,
+    -11.0
+   ]
+  ],
+  "areaM2": 806
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Building at 45 East 66th Street",
+  "addr:housenumber": "45",
+  "addr:street": "East 66th Street",
+  "building": "yes",
+  "height": "44.6",
+  "wikidata": "Q16559140",
+  "heritage": "yes"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q16559140",
+  "label": "45 East 66th Street",
+  "description": "building in Manhattan, New York",
+  "architect": [
+   "Harde & Short"
+  ],
+  "images": [
+   "45 East 66th Street.jpg"
+  ],
+  "commonsCategory": "45 East 66th Street",
+  "enwiki": "45 East 66th Street"
+ },
+ "wikipedia": {
+  "title": "45 East 66th Street",
+  "infoboxImage": "45 East 66th Street.jpg",
+  "infobox": {
+   "architect": "Harde & Short"
+  },
+  "lead": " in the surrounding area prior to World War I. It is a New York City designated landmark and is listed on the National Register of Historic Places.\nThe building, located at the northeast corner of Madison Avenue and 66th Street, is ten stories high. The facade is made of red brick with light-colored French Gothic–style terracotta details. The Madison Avenue and 66th Street facades are both divided vertically into three bays and are ornamented with details such as band courses, ogee arches, finials, crockets, and tracery. Over the years, architectural critics such as Paul Goldberger and Christopher Gray have praised the detailing on the facade. Initially, the building had 20 apartments, surrounding a light court at the center; the typical apartment included three to four bedrooms and several family rooms. The ground-story apartments were replaced with retail in 1929, and most of the apartments were subdivided in the late 1940s and early 1950s.\nThe building was developed by Parkview Real Estate Company, which was led by Charles F. Rogers. The structure was sold in 1912 after going into foreclosure, and it was resold twice more in the next decade. Bing & Bing owned the building from 1929 to 1973, when the racehorse owner Sigmund Sommer bought it. Sommer fired several employees and made other changes to the building, triggering rent strikes and lawsuits. Bing & Bing ultimately repurchased 45 East 66th Street in 1977 and resold it to Martin J. Raynes in 1985. Raynes converted the building into a housing cooperative, and the facade was renovated in the late 1980s. After Raynes ended his involvement with the building in 1990, Classic Properties took over the remaining unsold co-ops, and it sold the retail space. A penthouse structure atop the building was erected in the 2010s.",
+  "sections": {
+   "Architecture": "The building was designed by Harde & Short and rises 10 stories. It contains decorative details inspired by the French Gothic style; the decorations are spread across the entire facade, unlike in other buildings built in New York City before World War I, where the decorations were typically confined to the bottom and top stories. The historian Christopher Gray described the decorations as similar to those of the Leuven Town Hall in Leuven, Belgium.\nThe decorations at 45 East 66th Street resemble those of several other buildings designed by Harde & Short. Before designing 45 East 66th Street, Harde & Short had designed the Red House at 350 West 85th Street, which also included large amounts of Gothic decoration. The turret at the building's corner was adapted from another Harde & Short building at West End Avenue and 80th Street; the firm later used a similar rounded corner in the Alwyn Court. The building's decorations also influenced the design of 44 West 77th Street, which was built shortly afterward.",
+   "Facade": "45 East 66th Street is mostly clad in red brick, with light-colored terracotta details, in addition to pieces of blackened mortar. The facade's two primary elevations—the western elevation on Madison Avenue and the southern elevation on 66th Street—are connected by a rounded turret at the corner. The turret rises the entire height of the building and curves 180 degrees counterclockwise from the northwest to the southeast. Each elevation is divided vertically into three bays. The northernmost bay on Madison Avenue and the easternmost bay on 66th Street protrude slightly from the facade, with twisting engaged columns on either side, and consist of five windows on each story. The other bays on both facades are narrower; the two western bays on 66th Street have three windows per story, while the two southern bays on Madison Avenue have four windows per story.\nThe building's main entrance is on 66th Street. The original entrance was through a stone doorway at the corner of Madison Avenue and 66th Street, surrounded by leaf motifs and flanked by canopied windows. Above both the first and second stories are horizontal band courses. At the second and third stories, the windows in each bay are surrounded by a round arch with a drip molding, and there are corbels on either side of each bay. All stories above the first floor contain sash windows in a twelve-over-twelve configuration, except for the third floor, which has eight-over-eight windows. On both elevations of the facade, there "
+  }
+ },
+ "heights": {
+  "layout": 44.5,
+  "osm": 44.6
+ }
+}

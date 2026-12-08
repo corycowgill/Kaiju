@@ -1,0 +1,221 @@
+{
+ "building": "b93",
+ "name": "One Dag Hammarskjold Plaza",
+ "osmRef": "way/150389899",
+ "layout": {
+  "xz": [
+   218.9,
+   178.2
+  ],
+  "heightM": 198.0,
+  "levels": 55,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    3.0,
+    31.0
+   ],
+   [
+    28.0,
+    -14.0
+   ],
+   [
+    -0.5,
+    -30.0
+   ],
+   [
+    -8.5,
+    -15.5
+   ],
+   [
+    -10.5,
+    -16.5
+   ],
+   [
+    -27.5,
+    14.0
+   ]
+  ],
+  "areaM2": 1761
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "One Dag Hammarskjold Plaza",
+  "addr:housenumber": "885",
+  "addr:street": "2nd Avenue",
+  "building": "yes",
+  "height": "40",
+  "start_date": "1972",
+  "building:colour": "#5E5045",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q429236",
+  "wikipedia": "en:One Dag Hammarskjöld Plaza"
+ },
+ "parts": [
+  {
+   "osm": "way/150389905",
+   "poly": [
+    [
+     -17.89,
+     1.0
+    ],
+    [
+     -24.12,
+     12.6
+    ],
+    [
+     1.03,
+     26.02
+    ],
+    [
+     21.8,
+     -12.63
+    ],
+    [
+     -3.36,
+     -26.05
+    ],
+    [
+     -9.05,
+     -15.45
+    ]
+   ],
+   "top": 191.0,
+   "min": 0.0,
+   "areaM2": 1251,
+   "roof_shape": "flat",
+   "colour": "#5E5045",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/302395704",
+   "poly": [
+    [
+     -9.05,
+     -15.45
+    ],
+    [
+     -17.89,
+     1.0
+    ],
+    [
+     -20.0,
+     -0.13
+    ],
+    [
+     -14.97,
+     -9.4
+    ],
+    [
+     -11.1,
+     -16.55
+    ]
+   ],
+   "top": 191.0,
+   "min": 0.0,
+   "areaM2": 44,
+   "roof_shape": "flat",
+   "colour": "#5E5045",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/150389899",
+   "poly": [
+    [
+     -0.76,
+     -30.88
+    ],
+    [
+     -3.36,
+     -26.05
+    ],
+    [
+     -9.05,
+     -15.45
+    ],
+    [
+     -11.1,
+     -16.55
+    ],
+    [
+     -14.97,
+     -9.4
+    ],
+    [
+     -20.0,
+     -0.13
+    ],
+    [
+     -17.89,
+     1.0
+    ],
+    [
+     -24.12,
+     12.6
+    ],
+    [
+     -26.72,
+     17.43
+    ],
+    [
+     2.51,
+     33.02
+    ],
+    [
+     28.46,
+     -15.29
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 1860,
+   "roof_shape": "flat",
+   "colour": "#5E5045",
+   "material": "glass",
+   "roof_material": "concrete",
+   "name": "One Dag Hammarskjold Plaza"
+  }
+ ],
+ "partsCoverage": 1.79,
+ "partsTopM": 191.0,
+ "wikidata": {
+  "id": "Q429236",
+  "label": "One Dag Hammarskjöld Plaza",
+  "description": "skyscraper in New York City",
+  "floors": [
+   49
+  ],
+  "year": "1972",
+  "style": [
+   "International Style"
+  ],
+  "images": [
+   "1-dag.jpg"
+  ],
+  "commonsCategory": "1 Dag Hammarskjold Plaza",
+  "enwiki": "One Dag Hammarskjöld Plaza"
+ },
+ "wikipedia": {
+  "title": "One Dag Hammarskjöld Plaza",
+  "infoboxImage": "One_Dag_Hammarskjöld_Plaza_(55273541026).jpg",
+  "infobox": {
+   "architect": "| architecture_firm = Emery Roth & Sons",
+   "architecture_firm": "Emery Roth & Sons",
+   "architectural_style": "International",
+   "floor_count": "49",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 49",
+   "completion_date": "1972"
+  },
+  "lead": "One Dag Hammarskjöld Plaza is a skyscraper located at 885 Second Avenue in Midtown Manhattan, New York City. It is a tall skyscraper. It was designed by Emery Roth and developed by Lawrence Ruben. Named for Dag Hammarskjöld, it was completed in 1972 and has 49 floors. It has of floor area and is the 102nd tallest building in New York.\n\nIts main usage is office space. Denmark, Turkey, the Czech Republic, Canada, France, Italy, the United Kingdom, Spain, Chile, Belgium, Ireland, Austria and Sweden all have their permanent missions to the United Nations located in this building, while Norway and Belgium have consulates there. Communications company Dell Publishing is also a tenant. Rockpoint Group bought the building from the Ruben Companies in 2018 for $600 million. In 2026, David Werner acquired the building for $270 million. Andy Warhol's Factory stood on the site (on 47th Street) from 1963 to 1967."
+ },
+ "heights": {
+  "layout": 198.0,
+  "osm": 40.0,
+  "parts": 191.0
+ }
+}

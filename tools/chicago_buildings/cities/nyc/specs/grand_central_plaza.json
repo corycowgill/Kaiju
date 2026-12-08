@@ -1,0 +1,146 @@
+{
+ "id": "grand_central_plaza",
+ "building": "b177",
+ "name": "Grand Central Plaza",
+ "address": "622 3rd Avenue",
+ "replaces": [
+  "b177"
+ ],
+ "heightM": 165.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#a89c88",
+  "glass": "#3a3f44",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -31.42,
+     9.74
+    ],
+    [
+     -30.12,
+     16.95
+    ],
+    [
+     -15.88,
+     24.91
+    ],
+    [
+     -9.38,
+     23.11
+    ],
+    [
+     13.66,
+     -17.77
+    ],
+    [
+     12.45,
+     -24.48
+    ],
+    [
+     -2.12,
+     -32.63
+    ],
+    [
+     -8.56,
+     -30.86
+    ]
+   ],
+   "min": 0.0,
+   "top": 165.0
+  },
+  {
+   "poly": [
+    [
+     -37.53,
+     14.34
+    ],
+    [
+     -36.54,
+     12.6
+    ],
+    [
+     -35.19,
+     10.22
+    ],
+    [
+     -33.63,
+     7.48
+    ],
+    [
+     -31.56,
+     3.81
+    ],
+    [
+     -30.05,
+     1.17
+    ],
+    [
+     -28.14,
+     -2.2
+    ],
+    [
+     -26.37,
+     -5.33
+    ],
+    [
+     -20.61,
+     -15.52
+    ],
+    [
+     -12.38,
+     -30.79
+    ],
+    [
+     -8.3,
+     -38.13
+    ],
+    [
+     20.49,
+     -22.12
+    ],
+    [
+     -8.69,
+     30.39
+    ]
+   ],
+   "min": 0.0,
+   "top": 156.0
+  },
+  {
+   "poly": [
+    [
+     -32.91,
+     -42.2
+    ],
+    [
+     -41.47,
+     -26.79
+    ],
+    [
+     -20.61,
+     -15.52
+    ],
+    [
+     -12.38,
+     -30.79
+    ]
+   ],
+   "min": 0.0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/161049888"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

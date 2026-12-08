@@ -1,0 +1,102 @@
+{
+ "id": "block_b83",
+ "building": "b83",
+ "name": "1221 6th Avenue",
+ "address": "1221 6th Avenue",
+ "replaces": [
+  "b83"
+ ],
+ "heightM": 205.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#d0cbc0",
+  "glass": "#4a5660",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.33,
+     -34.95
+    ],
+    [
+     -47.08,
+     -4.54
+    ],
+    [
+     20.32,
+     32.3
+    ],
+    [
+     44.93,
+     45.76
+    ],
+    [
+     61.68,
+     15.34
+    ],
+    [
+     -4.06,
+     -20.59
+    ]
+   ],
+   "min": 0.0,
+   "top": 205.0
+  },
+  {
+   "poly": [
+    [
+     -4.06,
+     -20.59
+    ],
+    [
+     2.11,
+     -31.83
+    ],
+    [
+     -38.93,
+     -54.2
+    ],
+    [
+     -58.89,
+     -18.48
+    ],
+    [
+     -68.1,
+     -2.14
+    ],
+    [
+     14.32,
+     42.6
+    ],
+    [
+     20.32,
+     32.3
+    ],
+    [
+     -47.08,
+     -4.54
+    ],
+    [
+     -30.33,
+     -34.95
+    ]
+   ],
+   "min": 0.0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/42496314",
+  "Wikidata Q172811",
+  "Wikipedia: 1221 Avenue of the Americas"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

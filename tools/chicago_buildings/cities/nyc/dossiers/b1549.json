@@ -1,0 +1,62 @@
+{
+ "building": "b1549",
+ "name": "",
+ "osmRef": "way/264628426",
+ "layout": {
+  "xz": [
+   -371.3,
+   375.5
+  ],
+  "heightM": 34.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -13.0,
+    -23.5
+   ],
+   [
+    -26.5,
+    1.0
+   ],
+   [
+    -10.0,
+    10.5
+   ],
+   [
+    3.0,
+    10.5
+   ],
+   [
+    5.5,
+    5.5
+   ],
+   [
+    14.0,
+    10.5
+   ],
+   [
+    20.5,
+    10.5
+   ],
+   [
+    26.5,
+    0.0
+   ]
+  ],
+  "areaM2": 1035
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "444",
+  "addr:street": "West 19th Street",
+  "building": "yes",
+  "height": "36.3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 34.5,
+  "osm": 36.3
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "building": "b369",
+ "name": "Warwick Hotel",
+ "osmRef": "way/265149284",
+ "layout": {
+  "xz": [
+   82.8,
+   -21.4
+  ],
+  "heightM": 116.5,
+  "levels": 32,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -9.5,
+    -21.5
+   ],
+   [
+    -24.0,
+    5.5
+   ],
+   [
+    8.0,
+    23.5
+   ],
+   [
+    24.0,
+    -5.5
+   ],
+   [
+    18.5,
+    -9.0
+   ],
+   [
+    17.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 1146
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Warwick Hotel",
+  "alt_name": "The Warwick",
+  "addr:housenumber": "65",
+  "addr:street": "West 54th Street",
+  "building": "yes",
+  "height": "116.7",
+  "building:levels": "38",
+  "start_date": "1926",
+  "wikidata": "Q7971165",
+  "wikipedia": "en:Warwick New York Hotel",
+  "website": "http://warwickhotelny.com",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/260257171",
+   "poly": [
+    [
+     6.64,
+     -30.02
+    ],
+    [
+     12.01,
+     -26.95
+    ],
+    [
+     43.08,
+     -9.58
+    ],
+    [
+     38.71,
+     -1.84
+    ],
+    [
+     35.33,
+     3.94
+    ],
+    [
+     25.8,
+     20.91
+    ],
+    [
+     13.19,
+     13.89
+    ],
+    [
+     24.68,
+     -6.58
+    ],
+    [
+     19.07,
+     -9.7
+    ],
+    [
+     17.42,
+     -6.75
+    ],
+    [
+     -5.88,
+     -19.73
+    ],
+    [
+     1.5,
+     -32.89
+    ]
+   ],
+   "top": 127.0,
+   "min": 0.0,
+   "areaM2": 983,
+   "roof_shape": "flat",
+   "colour": "#6D7A82",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.86,
+ "partsTopM": 127.0,
+ "wikidata": {
+  "id": "Q7971165",
+  "label": "Warwick New York Hotel",
+  "description": "luxury hotel in Manhattan, New York",
+  "floors": [
+   36
+  ],
+  "year": "1926",
+  "architect": [
+   "Emery Roth"
+  ],
+  "images": [
+   "Warwick Hotel.JPG"
+  ],
+  "commonsCategory": "Warwick New York Hotel",
+  "enwiki": "Warwick New York Hotel"
+ },
+ "wikipedia": {
+  "title": "Warwick New York Hotel",
+  "infoboxImage": "Warwick New York (55284018970).jpg",
+  "infobox": {
+   "architect": "Emery Roth, George B. Post & Sons",
+   "architectural_style": "Renaissance revival",
+   "floor_count": "36",
+   "completion_date": "1927"
+  },
+  "lead": "The Warwick New York is a luxury hotel at 65 West 54th Street, on the northeastern corner with Sixth Avenue, in Midtown Manhattan, New York City. Constructed between 1925 and 1927, it is owned by Warwick Hotels and Resorts.",
+  "sections": {
+   "Architecture": "The 36-floor Renaissance Revival building was designed by Emery Roth in association with the architectural firm of George B. Post & Sons. The hotel's three-story base is covered with limestone and granite. The brown brick superstructure has two wings projecting to the street from the property line. The wings set back several times, receding into the main slab—itself thinning into a top tower after further setbacks. The overall shape of the structure has a strong vertical thrust."
+  }
+ },
+ "heights": {
+  "layout": 116.5,
+  "osm": 116.7,
+  "parts": 127.0
+ }
+}

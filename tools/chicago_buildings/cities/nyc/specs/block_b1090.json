@@ -1,0 +1,84 @@
+{
+ "id": "block_b1090",
+ "building": "b1090",
+ "name": "1160 3rd Avenue",
+ "address": "1160 3rd Avenue",
+ "replaces": [
+  "b1090"
+ ],
+ "heightM": 50.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     26.5,
+     -18.0
+    ],
+    [
+     26.0,
+     -20.5
+    ],
+    [
+     1.5,
+     -34.0
+    ],
+    [
+     -17.0,
+     -0.5
+    ],
+    [
+     -5.5,
+     6.0
+    ],
+    [
+     -7.5,
+     9.0
+    ],
+    [
+     -9.0,
+     8.0
+    ],
+    [
+     -12.5,
+     14.0
+    ],
+    [
+     -18.0,
+     11.0
+    ],
+    [
+     -19.0,
+     13.0
+    ],
+    [
+     -23.5,
+     11.0
+    ],
+    [
+     -28.0,
+     19.5
+    ],
+    [
+     -1.5,
+     34.0
+    ]
+   ],
+   "min": 0,
+   "top": 50.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266879258"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

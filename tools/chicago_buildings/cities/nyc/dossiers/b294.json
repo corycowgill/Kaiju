@@ -1,0 +1,99 @@
+{
+ "building": "b294",
+ "name": "Bush Tower",
+ "osmRef": "way/265302059",
+ "layout": {
+  "xz": [
+   -44.4,
+   143.9
+  ],
+  "heightM": 129.0,
+  "levels": 36,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -16.5,
+    5.0
+   ],
+   [
+    -19.0,
+    3.5
+   ],
+   [
+    -27.5,
+    18.5
+   ],
+   [
+    -1.0,
+    33.5
+   ],
+   [
+    27.5,
+    -18.5
+   ],
+   [
+    14.5,
+    -26.0
+   ],
+   [
+    -1.0,
+    2.5
+   ],
+   [
+    -12.0,
+    -4.0
+   ]
+  ],
+  "areaM2": 1276
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bush Tower",
+  "addr:housenumber": "130",
+  "addr:street": "West 42nd Street",
+  "building": "yes",
+  "height": "132",
+  "start_date": "1917",
+  "wikidata": "Q3647546",
+  "wikipedia": "en:Bush Tower"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3647546",
+  "label": "Bush Tower",
+  "description": "Office building in Manhattan, New York",
+  "floors": [
+   30
+  ],
+  "year": "1918",
+  "architect": [
+   "Harvey Wiley Corbett"
+  ],
+  "images": [
+   "Bush Tower-04.jpg"
+  ],
+  "commonsCategory": "Bush Tower",
+  "enwiki": "Bush Tower"
+ },
+ "wikipedia": {
+  "title": "Bush Tower",
+  "infoboxImage": "Bush Tower (55633964942).jpg",
+  "infobox": {
+   "architect": "Frank J. Helmle and Harvey Wiley Corbett",
+   "floor_count": "30",
+   "completion_date": "December 1918",
+   "material": "Brick, terracotta"
+  },
+  "lead": "The Bush Tower (also the Bush Terminal Building, the Bush Terminal International Exhibit Building and formerly the Bush Terminal Sales Building) is a building in the Midtown Manhattan neighborhood of New York City, just east of Times Square. Designed by Frank J. Helmle and Harvey Wiley Corbett of the firm Helmle & Corbett, the building occupies a plot at 130–132 West 42nd Street between Broadway and Sixth Avenue.\n\nThe Bush Tower was built for Irving T. Bush's Bush Terminal Company, which operated Bush Terminal in Sunset Park, Brooklyn, New York City. The 30-story section of the tower facing 42nd Street was developed between 1916 and 1918. A 10-story wing, completed in 1921, extends south to 41st Street. The Bush Tower's design combined narrowness, height, and Neo-Gothic architecture, and the massing contains several setbacks to comply with the 1916 Zoning Resolution. The facade contains trompe-l'œil brickwork, which creates vertical \"ribs\" with a false \"shade\" pattern to enhance the building's verticality. It originally contained a buyer's club on its three lowest stories and exhibits on its upper stories.\n\nThe Metropolitan Life Insurance Company foreclosed upon the tower in 1938 and the upper floors were subsequently converted for regular office usage. By the early 1980s, the Bush Tower had deteriorated significantly and the owners considered demolishing the building. It was instead renovated and was designated as a city landmark in 1988 by the New York City Landmarks Preservation Commission. , China Vanke held a controlling ownership stake in the Bush Tower, while Tribeca Associates and Meadow Partners held a lease on the land. In 2026, United Overseas Bank took over ownership.",
+  "sections": {
+   "Architecture": "The Bush Tower was developed between 1916 and 1918 by Irving T. Bush's Bush Terminal Company, which sought to bring buyers, manufacturers, and designers to a common marketplace. The architects, Frank J. Helmle and Harvey Wiley Corbett of the firm Helmle & Corbett, gave the Bush Tower a neo-Gothic appearance that was somewhat similar to the nearly contemporary Woolworth Building. The main contractor was the Thompson-Starrett Company, while the terracotta contractor was the South Amboy Terra Cotta Company. Various firms were involved in furnishing the interior.\nThe building measures approximately from ground to roof. The tower is described as being 30 stories tall, or 29 stories if its double-height top story is counted as one floor.",
+   "Facade": "The architects stated that they wanted to make the Bush Tower \"a model for the tall, narrow building in the center of a city block\". During the design process, the lot's small frontage presented an issue of whether the building would be seen as an \"infill\" structure in the center of the block or as a distinct tower. The neo-Gothic design of the facade was a cheap solution to the design dilemma, being intended to emphasize the vertical lines of the facade. The Bush Tower's frontage and function as an office building precluded the need for conventional skyscraper fenestration, or window arrangement.",
+   "North and south facades": "The primary elevations face north along 42nd Street and south along 41st Street. Entrances to the Buyer's Club on the lower floors, as well as the upper office floors, were placed on both streets. The base of the 42nd Street side originally contained three double-story, high-pointed-arched Gothic windows and a Gothic-style entrance. The current windows, removed in 1938 and reinstalled in 2015, are replicas of those in the original design. Following the 1938 modifications, the first and second stories at 42nd Street had rectangular window and door openings flanked by vertical limestone piers. A cornice runs above the third floor on 42nd Street; it is supported by corbels with nautical designs, which were manufactured by John Donnelly & Co., Inc. The spandrels above the fourth floor windows contain similar nautical designs.\nThe base at 41st Street is twice as wide and lacks corbels. It is divided into two 50-foot-wide sections; the western section was constructed as part of an annex in 1921, but the eastern section is part of the original tower. The western section resembles the original design, while the eastern section resembles the 1938 modification.\nThe remaining spandrels above each window are simple in design. Several primary and secondary vertical \"ribs\" are used to articulate both facades of the shaft between the first and 20th floors. The ribs divide the shaft into three vertical bays; the center bay on either side has three windows per story, while the side bays each "
+  }
+ },
+ "heights": {
+  "layout": 129.0,
+  "osm": 132.0
+ }
+}

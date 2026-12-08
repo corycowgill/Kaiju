@@ -1,0 +1,140 @@
+{
+ "building": "b137",
+ "name": "600 Third Avenue",
+ "osmRef": "way/159895893",
+ "layout": {
+  "xz": [
+   119.7,
+   270.8
+  ],
+  "heightM": 172.0,
+  "levels": 48,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -26.0,
+    19.5
+   ],
+   [
+    -2.5,
+    32.5
+   ],
+   [
+    26.5,
+    -19.0
+   ],
+   [
+    2.5,
+    -32.5
+   ]
+  ],
+  "areaM2": 1610
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "600 Third Avenue",
+  "addr:housenumber": "600",
+  "addr:street": "3rd Avenue",
+  "building": "yes",
+  "height": "25",
+  "start_date": "1971",
+  "building:colour": "#58595E",
+  "building:material": "glass",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/159895887",
+   "poly": [
+    [
+     0.07,
+     -26.73
+    ],
+    [
+     15.89,
+     -18.02
+    ],
+    [
+     -7.22,
+     23.71
+    ],
+    [
+     -23.12,
+     14.96
+    ],
+    [
+     -16.11,
+     2.37
+    ]
+   ],
+   "top": 174.0,
+   "min": 0.0,
+   "areaM2": 863,
+   "roof_shape": "flat",
+   "colour": "#58595E",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/159895893",
+   "poly": [
+    [
+     2.84,
+     -31.5
+    ],
+    [
+     26.56,
+     -18.24
+    ],
+    [
+     -2.33,
+     33.47
+    ],
+    [
+     -21.01,
+     23.1
+    ],
+    [
+     -26.1,
+     20.28
+    ],
+    [
+     -25.34,
+     18.91
+    ],
+    [
+     -23.12,
+     14.96
+    ],
+    [
+     -16.11,
+     2.37
+    ],
+    [
+     -11.38,
+     -5.93
+    ],
+    [
+     0.07,
+     -26.73
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 1611,
+   "roof_shape": "flat",
+   "colour": "#58595E",
+   "material": "glass",
+   "roof_material": "concrete",
+   "name": "600 Third Avenue"
+  }
+ ],
+ "partsCoverage": 1.54,
+ "partsTopM": 174.0,
+ "heights": {
+  "layout": 172.0,
+  "osm": 25.0,
+  "parts": 174.0
+ }
+}

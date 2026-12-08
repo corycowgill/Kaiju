@@ -1,0 +1,237 @@
+{
+ "building": "b398",
+ "name": "River Tower",
+ "osmRef": "way/265441627",
+ "layout": {
+  "xz": [
+   327.8,
+   129.5
+  ],
+  "heightM": 111.0,
+  "levels": 31,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    19.0,
+    4.0
+   ],
+   [
+    29.0,
+    -13.5
+   ],
+   [
+    16.0,
+    -20.5
+   ],
+   [
+    -19.0,
+    -4.0
+   ],
+   [
+    -29.0,
+    13.5
+   ],
+   [
+    -16.0,
+    20.5
+   ]
+  ],
+  "areaM2": 1204
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "River Tower",
+  "building": "apartments"
+ },
+ "parts": [
+  {
+   "osm": "way/293829460",
+   "poly": [
+    [
+     29.17,
+     -12.62
+    ],
+    [
+     23.16,
+     -15.95
+    ],
+    [
+     17.57,
+     -19.06
+    ],
+    [
+     15.49,
+     -18.35
+    ],
+    [
+     -17.8,
+     -2.66
+    ],
+    [
+     -19.71,
+     -1.78
+    ],
+    [
+     -24.81,
+     7.41
+    ],
+    [
+     -28.75,
+     14.52
+    ],
+    [
+     -17.01,
+     21.03
+    ],
+    [
+     -15.05,
+     20.07
+    ],
+    [
+     8.93,
+     8.89
+    ],
+    [
+     18.31,
+     4.5
+    ],
+    [
+     20.21,
+     3.56
+    ]
+   ],
+   "top": 110.8,
+   "min": 0.0,
+   "areaM2": 1145,
+   "roof_shape": "flat",
+   "colour": "#BBB4A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293829461",
+   "poly": [
+    [
+     -15.91,
+     21.64
+    ],
+    [
+     -15.05,
+     20.07
+    ],
+    [
+     -17.01,
+     21.03
+    ]
+   ],
+   "top": 110.8,
+   "min": 85.0,
+   "areaM2": 1,
+   "roof_shape": "flat",
+   "colour": "#BBB4A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293829462",
+   "poly": [
+    [
+     18.31,
+     4.5
+    ],
+    [
+     20.21,
+     3.56
+    ],
+    [
+     19.36,
+     5.09
+    ]
+   ],
+   "top": 110.8,
+   "min": 85.0,
+   "areaM2": 1,
+   "roof_shape": "flat",
+   "colour": "#BBB4A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293829463",
+   "poly": [
+    [
+     -17.8,
+     -2.66
+    ],
+    [
+     -19.71,
+     -1.78
+    ],
+    [
+     -18.89,
+     -3.26
+    ]
+   ],
+   "top": 110.8,
+   "min": 85.0,
+   "areaM2": 1,
+   "roof_shape": "flat",
+   "colour": "#BBB4A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293829464",
+   "poly": [
+    [
+     15.49,
+     -18.35
+    ],
+    [
+     17.57,
+     -19.06
+    ],
+    [
+     16.28,
+     -19.77
+    ]
+   ],
+   "top": 110.8,
+   "min": 85.0,
+   "areaM2": 1,
+   "roof_shape": "flat",
+   "colour": "#BBB4A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293829465",
+   "poly": [
+    [
+     -7.13,
+     0.21
+    ],
+    [
+     7.66,
+     -6.57
+    ],
+    [
+     10.8,
+     0.23
+    ],
+    [
+     -4.0,
+     7.0
+    ]
+   ],
+   "top": 118.0,
+   "min": 110.8,
+   "areaM2": 122,
+   "roof_shape": "flat",
+   "colour": "#BBB4A5",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.95,
+ "partsTopM": 118.0,
+ "heights": {
+  "layout": 111.0,
+  "parts": 118.0
+ }
+}

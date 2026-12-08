@@ -1,0 +1,227 @@
+{
+ "building": "b1360",
+ "name": "Saint Thomas Episcopal Church",
+ "osmRef": "way/278346592",
+ "layout": {
+  "xz": [
+   115.2,
+   11.6
+  ],
+  "heightM": 41.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    17.0,
+    -25.0
+   ],
+   [
+    -16.5,
+    -43.5
+   ],
+   [
+    -28.5,
+    -21.0
+   ],
+   [
+    -32.0,
+    -23.0
+   ],
+   [
+    -34.0,
+    -19.0
+   ],
+   [
+    -19.0,
+    -11.0
+   ],
+   [
+    -27.0,
+    -15.0
+   ],
+   [
+    -30.5,
+    -9.5
+   ],
+   [
+    -33.0,
+    -11.0
+   ],
+   [
+    -35.5,
+    -6.5
+   ],
+   [
+    -40.0,
+    -9.0
+   ],
+   [
+    -49.0,
+    7.5
+   ],
+   [
+    16.5,
+    43.0
+   ],
+   [
+    22.0,
+    32.5
+   ],
+   [
+    25.5,
+    34.0
+   ],
+   [
+    31.0,
+    24.0
+   ],
+   [
+    28.0,
+    22.5
+   ],
+   [
+    31.0,
+    17.0
+   ],
+   [
+    2.5,
+    1.5
+   ]
+  ],
+  "areaM2": 3357
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Saint Thomas Episcopal Church",
+  "addr:housenumber": "1",
+  "addr:street": "West 53rd Street",
+  "building": "church",
+  "height": "44.6",
+  "start_date": "1914",
+  "wikidata": "Q4356655",
+  "wikipedia": "en:Saint Thomas Church (Manhattan)",
+  "website": "https://www.saintthomaschurch.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [
+  {
+   "osm": "way/282907449",
+   "poly": [
+    [
+     -5.79,
+     -31.83
+    ],
+    [
+     -15.47,
+     -14.27
+    ],
+    [
+     5.57,
+     -2.78
+    ],
+    [
+     11.64,
+     -13.81
+    ],
+    [
+     15.23,
+     -20.33
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 480,
+   "roof_shape": "flat",
+   "colour": "#BBC1B5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/278346550",
+   "poly": [
+    [
+     -27.15,
+     -14.07
+    ],
+    [
+     -34.11,
+     -18.22
+    ],
+    [
+     -31.97,
+     -22.14
+    ],
+    [
+     -28.33,
+     -20.15
+    ],
+    [
+     -16.16,
+     -42.42
+    ],
+    [
+     17.27,
+     -24.15
+    ],
+    [
+     15.23,
+     -20.33
+    ],
+    [
+     11.64,
+     -13.81
+    ],
+    [
+     5.57,
+     -2.78
+    ],
+    [
+     2.8,
+     2.33
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 1168,
+   "roof_shape": "flat",
+   "colour": "#5A5F65",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.49,
+ "partsTopM": 35.0,
+ "wikidata": {
+  "id": "Q4356655",
+  "label": "Saint Thomas Church",
+  "description": "church in New York City",
+  "year": "1913",
+  "architect": [
+   "Ralph Adams Cram"
+  ],
+  "style": [
+   "Gothic Revival"
+  ],
+  "images": [
+   "2013 Saint Thomas Church (New York City)1.jpg"
+  ],
+  "commonsCategory": "Saint Thomas Church (Manhattan)",
+  "enwiki": "Saint Thomas Church (Manhattan)"
+ },
+ "wikipedia": {
+  "title": "Saint Thomas Church (Manhattan)",
+  "infoboxImage": "Saint Thomas Church - Manhattan (55284018690).jpg",
+  "infobox": {
+   "architect": "Ralph Adams Cram"
+  },
+  "lead": ", shows the first Saint Thomas Church on the corner of Broadway and Houston Street]]\n\nSaint Thomas Church is an Episcopal parish church of the Episcopal Diocese of New York at 53rd Street and Fifth Avenue in Midtown Manhattan, New York City. Also known as Saint Thomas Church Fifth Avenue or Saint Thomas Church in the City of New York, the parish was incorporated on January 9, 1824. The current structure, the congregation's fourth church, was designed by the architects Ralph Adams Cram and Bertram Grosvenor Goodhue in the French High Gothic Revival style and completed in 1914. The church reported 2,753 members in 2015 and 2,875 members in 2023. Plate and pledge income reported for the congregation in 2024 was $2,435,735 with average Sunday attendance (ASA) of 478 persons.\n\nIn 2020, following a gift from the family trust of the late John and Mary Alyce Merrow, a camera system with a dozen 360-degree-rotating cameras was installed. Online attendance has remained significant; during Advent and Christmas, 2022, on-line participation was 38,000 with an average attendance of 25 minutes.\n\nThe church is home to the Saint Thomas Choir of Men and Boys, a choral ensemble comprising men and boys which performs music of the Anglican tradition at worship services and offers a full concert series during the course of the year. The men of the Saint Thomas Choir are professional singers and the boys are students enrolled at the Saint Thomas Choir School, the only church-affiliated residential choir school in the United States, where the choristers make up the whole student body. Only three such schools remain in the world currently; the two Anglican Choir Schools are Saint Thomas Choir School and Westminster Abbey Choir School in the United Kingdom.",
+  "sections": {
+   "Architecture": "The present church, a New York City designated landmark, was designed by a partnership of Ralph Adams Cram and Bertram Grosvenor Goodhue. Lee Lawrie designed the sculptures and decorations. It measures long and wide. The church building rises .",
+   "Facade": "Saint Thomas Church has plain ashlar limestone exterior surfaces in the French High Gothic style. The church's asymmetrical main elevation on Fifth Avenue is divided into three sections, reflecting the interior divisions. The nave is slightly off-center, with a wide chantry to the south and a narrow aisle to the north."
+  }
+ },
+ "heights": {
+  "layout": 41.0,
+  "osm": 44.6,
+  "parts": 35.0
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "building": "b1039",
+ "name": "West 59th Street Generating Station",
+ "osmRef": "way/269210910",
+ "layout": {
+  "xz": [
+   -153.7,
+   -231.2
+  ],
+  "heightM": 53.5,
+  "levels": 15,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -92.0,
+    -85.0
+   ],
+   [
+    -121.5,
+    -32.0
+   ],
+   [
+    91.5,
+    86.5
+   ],
+   [
+    121.5,
+    32.5
+   ]
+  ],
+  "areaM2": 14919
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "West 59th Street Generating Station",
+  "building": "yes",
+  "height": "53.3",
+  "start_date": "1904",
+  "architect": "McKim, Mead & White",
+  "wikidata": "Q5973624",
+  "wikipedia": "en:IRT Powerhouse"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5973624",
+  "label": "IRT Powerhouse",
+  "description": "steam power plant in Manhattan, New York",
+  "year": "1904",
+  "architect": [
+   "Stanford White"
+  ],
+  "images": [
+   "IRT 58 St power sunny jeh.jpg"
+  ],
+  "commonsCategory": "IRT Main Powerhouse",
+  "enwiki": "IRT Powerhouse"
+ },
+ "wikipedia": {
+  "title": "IRT Powerhouse",
+  "infoboxImage": "W58th St IRT power jeh.JPG",
+  "infobox": {
+   "architect": "Stanford White",
+   "architectural_style": "Renaissance Revival",
+   "floor_count": "5",
+   "completion_date": "1905",
+   "material": "| size ="
+  },
+  "lead": "The IRT Powerhouse, also known as the Interborough Rapid Transit Company Powerhouse, is a former power station of the Interborough Rapid Transit Company (IRT), which operated the New York City Subway's first line. The building fills a block bounded by 58th Street, 59th Street, Eleventh Avenue, and Twelfth Avenue in the Hell's Kitchen and Riverside South neighborhoods of Manhattan, New York City, United States.\n\nThe IRT Powerhouse was designed in the Renaissance Revival style by Stanford White, an architect working with the firm McKim, Mead & White, and was intended to serve as an aboveground focal point for the IRT. The facade is made of granite, brick, and terracotta, incorporating extensive ornamentation. The interiors were designed by engineers John van Vleck, Lewis B. Stillwell, and S. L. F. Deyo. At its peak, the powerhouse could generate more than .\n\nThe land was acquired in late 1901, and the structure was constructed from 1902 to 1905. Several changes were made to the facility throughout the early and mid-20th century, and an annex to the west was completed in 1950. The New York City Board of Transportation took over operation of the powerhouse when it acquired the IRT in 1940. The building continued to supply power to the subway system until 1959, when Consolidated Edison repurposed the building as part of the New York City steam system. The New York City Landmarks Preservation Commission designated the powerhouse as a city landmark in 2017, after several decades of attempts to grant landmark status to the building.",
+  "sections": {
+   "Facade": "The facade of the powerhouse is self-supporting and independent of the interior. The base of the powerhouse is clad with Milford granite along its northern, southern, and eastern elevations. The upper stories are clad with brick and terracotta and are divided vertically into bays. On the second and third stories of each bay (except for the outermost bays on each side), there are double-height round-arched window openings topped by decorative archivolts and scrolled keystones. These arched window openings largely contain latticed window frames. In the outermost bays, there are two rectangular windows on either of the second and third stories. There are ornamented horizontal friezes running above the first and third stories and a course above the fourth story. The facade was capped by a cornice, which was later removed. The overall design of the facade is based on the Boston Public Library, but with over-scaled design elements.\nThe most elaborately designed section of the building's facade is the eastern elevation facing Eleventh Avenue, which consists of eight bays. The six center bays project slightly and are flanked by brick and terracotta pilasters. Within these six bays, the tops of the arched openings contain transom panels made of glass. There are palmettes placed at regular intervals along the pilasters. The pilasters correspond exactly to the original chimneys. The northernmost bay, the furthest right along the Eleventh Avenue facade, contains the original main entranc"
+  }
+ },
+ "heights": {
+  "layout": 53.5,
+  "osm": 53.3
+ }
+}

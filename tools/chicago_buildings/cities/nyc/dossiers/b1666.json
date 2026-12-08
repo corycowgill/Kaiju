@@ -1,0 +1,124 @@
+{
+ "building": "b1666",
+ "name": "Sushi Seki",
+ "osmRef": "way/266206761",
+ "layout": {
+  "xz": [
+   376.1,
+   -10.1
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "nyc:height_roof merged x9 (area-weighted)",
+  "footprint": [
+   [
+    31.5,
+    -17.5
+   ],
+   [
+    -2.0,
+    -36.0
+   ],
+   [
+    -16.5,
+    -9.5
+   ],
+   [
+    -5.0,
+    -3.0
+   ],
+   [
+    2.5,
+    -16.5
+   ],
+   [
+    6.5,
+    -14.0
+   ],
+   [
+    -1.0,
+    -1.0
+   ],
+   [
+    11.0,
+    6.0
+   ],
+   [
+    1.5,
+    2.0
+   ],
+   [
+    -5.0,
+    17.0
+   ],
+   [
+    -9.0,
+    14.5
+   ],
+   [
+    -4.5,
+    6.0
+   ],
+   [
+    -17.0,
+    -1.0
+   ],
+   [
+    -28.0,
+    19.0
+   ],
+   [
+    -11.5,
+    28.5
+   ],
+   [
+    -10.5,
+    27.0
+   ],
+   [
+    -2.0,
+    31.5
+   ],
+   [
+    -3.0,
+    33.5
+   ],
+   [
+    1.5,
+    36.0
+   ]
+  ],
+  "areaM2": 1929
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Sushi Seki",
+  "addr:housenumber": "1143",
+  "addr:street": "1st Avenue",
+  "building": "yes",
+  "height": "15.7",
+  "wikidata": "Q7648923",
+  "amenity": "restaurant"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7648923",
+  "label": "Sushi Seki",
+  "description": "restaurant in New York, United States",
+  "year": "2002",
+  "images": [
+   "Sushi Seki.jpg"
+  ],
+  "enwiki": "Sushi Seki"
+ },
+ "wikipedia": {
+  "title": "Sushi Seki",
+  "infoboxImage": "Sushi Seki.jpg",
+  "lead": "Sushi Seki (formerly, Sushihatsu) is a Japanese sushi restaurant located at 1143 First Avenue (between East 62nd Street and East 63rd Street), on the Upper East Side in Manhattan, New York City. It was established in 2002. Seki, who uses only one name and who spent five years at Sushi of Gari, is the chef and owner.\n\nChefs such as Jean-Georges Vongerichten from Jean Georges, Eric Ripert of Le Bernadin, Daniel Boulud, and Gordon Ramsay dine at the restaurant."
+ },
+ "heights": {
+  "layout": 30.5,
+  "osm": 15.7
+ }
+}

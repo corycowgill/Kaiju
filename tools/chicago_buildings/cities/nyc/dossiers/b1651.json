@@ -1,0 +1,86 @@
+{
+ "building": "b1651",
+ "name": "",
+ "osmRef": "way/264651607",
+ "layout": {
+  "xz": [
+   -295.0,
+   347.7
+  ],
+  "heightM": 31.0,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -13.5,
+    -23.0
+   ],
+   [
+    -24.0,
+    -3.5
+   ],
+   [
+    -17.0,
+    0.5
+   ],
+   [
+    -18.5,
+    4.0
+   ],
+   [
+    -14.5,
+    6.0
+   ],
+   [
+    -12.0,
+    2.0
+   ],
+   [
+    -10.0,
+    3.0
+   ],
+   [
+    -13.0,
+    8.5
+   ],
+   [
+    -7.0,
+    12.0
+   ],
+   [
+    -1.0,
+    -0.5
+   ],
+   [
+    0.5,
+    0.5
+   ],
+   [
+    -3.5,
+    8.0
+   ],
+   [
+    16.0,
+    19.0
+   ],
+   [
+    26.0,
+    0.5
+   ]
+  ],
+  "areaM2": 1027
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "344",
+  "addr:street": "West 23rd Street",
+  "building": "yes",
+  "height": "35.4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 31.0,
+  "osm": 35.4
+ }
+}

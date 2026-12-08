@@ -1,0 +1,124 @@
+{
+ "id": "cosmopolitan_club",
+ "building": "b1558",
+ "name": "Cosmopolitan Club",
+ "address": "122 East 66th Street",
+ "replaces": [
+  "b1558"
+ ],
+ "heightM": 34.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.5,
+     -29.5
+    ],
+    [
+     -28.0,
+     -21.0
+    ],
+    [
+     -25.0,
+     -19.0
+    ],
+    [
+     -28.5,
+     -13.0
+    ],
+    [
+     -31.5,
+     -14.5
+    ],
+    [
+     -35.5,
+     -8.0
+    ],
+    [
+     -29.0,
+     -4.5
+    ],
+    [
+     -30.0,
+     -2.0
+    ],
+    [
+     -17.5,
+     7.5
+    ],
+    [
+     -12.5,
+     -2.0
+    ],
+    [
+     -9.5,
+     -0.5
+    ],
+    [
+     -11.0,
+     1.5
+    ],
+    [
+     10.0,
+     13.5
+    ],
+    [
+     11.5,
+     10.5
+    ],
+    [
+     14.5,
+     12.5
+    ],
+    [
+     10.5,
+     19.5
+    ],
+    [
+     24.5,
+     27.0
+    ],
+    [
+     38.0,
+     3.0
+    ],
+    [
+     24.0,
+     -4.5
+    ],
+    [
+     22.0,
+     -1.5
+    ],
+    [
+     15.5,
+     -7.5
+    ],
+    [
+     -4.0,
+     -16.5
+    ],
+    [
+     -2.5,
+     -19.5
+    ]
+   ],
+   "min": 0,
+   "top": 34.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266863935"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,62 @@
+{
+ "building": "b763",
+ "name": "Berkeley Building",
+ "osmRef": "way/266170543",
+ "layout": {
+  "xz": [
+   36.9,
+   131.8
+  ],
+  "heightM": 66.5,
+  "levels": 18,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    23.0,
+    -22.0
+   ],
+   [
+    7.0,
+    -30.5
+   ],
+   [
+    -14.0,
+    7.0
+   ],
+   [
+    -19.5,
+    4.0
+   ],
+   [
+    -28.0,
+    19.0
+   ],
+   [
+    -1.5,
+    34.0
+   ],
+   [
+    7.5,
+    17.5
+   ],
+   [
+    1.0,
+    14.0
+   ]
+  ],
+  "areaM2": 1282
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Berkeley Building",
+  "building": "yes",
+  "height": "66.4",
+  "start_date": "1917"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 66.5,
+  "osm": 66.4
+ }
+}

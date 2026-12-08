@@ -1,0 +1,82 @@
+{
+ "id": "block_b784",
+ "building": "b784",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b784"
+ ],
+ "heightM": 64.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#a89c88",
+  "glass": "#3a3f44",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     16.5,
+     9.0
+    ],
+    [
+     31.0,
+     -17.5
+    ],
+    [
+     2.5,
+     -33.5
+    ],
+    [
+     -6.5,
+     -14.0
+    ],
+    [
+     7.5,
+     -6.0
+    ],
+    [
+     3.0,
+     1.5
+    ],
+    [
+     -16.5,
+     -9.5
+    ],
+    [
+     -22.5,
+     1.5
+    ],
+    [
+     -20.0,
+     3.0
+    ],
+    [
+     -28.5,
+     19.0
+    ],
+    [
+     0.5,
+     34.0
+    ],
+    [
+     15.0,
+     8.0
+    ]
+   ],
+   "min": 0,
+   "top": 64.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266887462"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

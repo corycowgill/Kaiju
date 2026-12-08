@@ -1,0 +1,62 @@
+{
+ "building": "b1299",
+ "name": "",
+ "osmRef": "way/266898212",
+ "layout": {
+  "xz": [
+   371.2,
+   -284.5
+  ],
+  "heightM": 43.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -0.5,
+    -4.0
+   ],
+   [
+    0.5,
+    -8.5
+   ],
+   [
+    -8.0,
+    -13.0
+   ],
+   [
+    -15.0,
+    0.0
+   ],
+   [
+    8.0,
+    13.0
+   ],
+   [
+    15.5,
+    0.0
+   ],
+   [
+    8.5,
+    -4.0
+   ],
+   [
+    6.5,
+    0.0
+   ]
+  ],
+  "areaM2": 361
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "101",
+  "addr:street": "East 77th Street",
+  "building": "yes",
+  "height": "43.5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5,
+  "osm": 43.5
+ }
+}

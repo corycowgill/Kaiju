@@ -1,0 +1,212 @@
+{
+ "building": "b90",
+ "name": "",
+ "osmRef": "way/265042508",
+ "layout": {
+  "xz": [
+   -54.2,
+   352.6
+  ],
+  "heightM": 202.0,
+  "levels": 56,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    8.0,
+    16.0
+   ],
+   [
+    14.0,
+    5.0
+   ],
+   [
+    11.0,
+    3.5
+   ],
+   [
+    14.0,
+    -2.0
+   ],
+   [
+    6.5,
+    -6.0
+   ],
+   [
+    8.5,
+    -9.5
+   ],
+   [
+    -7.0,
+    -18.0
+   ],
+   [
+    -18.0,
+    1.5
+   ],
+   [
+    -15.0,
+    3.0
+   ],
+   [
+    -16.0,
+    5.5
+   ],
+   [
+    4.0,
+    16.0
+   ],
+   [
+    5.0,
+    14.0
+   ]
+  ],
+  "areaM2": 648
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "apartments",
+  "height": "201",
+  "building:levels": "51",
+  "wikidata": "Q30752990"
+ },
+ "parts": [
+  {
+   "osm": "way/1196013444",
+   "poly": [
+    [
+     -16.0,
+     6.03
+    ],
+    [
+     -14.85,
+     3.96
+    ],
+    [
+     -6.24,
+     -11.55
+    ],
+    [
+     6.28,
+     -4.66
+    ],
+    [
+     13.8,
+     -0.5
+    ],
+    [
+     11.23,
+     4.13
+    ],
+    [
+     5.19,
+     15.01
+    ],
+    [
+     4.05,
+     17.06
+    ]
+   ],
+   "top": 201.0,
+   "min": 0.0,
+   "areaM2": 460,
+   "colour": "#2E3B58",
+   "material": "glass"
+  },
+  {
+   "osm": "way/1196013442",
+   "poly": [
+    [
+     -17.84,
+     2.32
+    ],
+    [
+     -7.26,
+     -16.76
+    ],
+    [
+     8.25,
+     -8.22
+    ],
+    [
+     6.28,
+     -4.66
+    ],
+    [
+     -6.24,
+     -11.55
+    ],
+    [
+     -14.85,
+     3.96
+    ]
+   ],
+   "top": 16.0,
+   "min": 0.0,
+   "areaM2": 133,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1196013445",
+   "poly": [
+    [
+     5.19,
+     15.01
+    ],
+    [
+     11.23,
+     4.13
+    ],
+    [
+     14.98,
+     6.19
+    ],
+    [
+     8.94,
+     17.08
+    ]
+   ],
+   "top": 16.0,
+   "min": 0.0,
+   "areaM2": 53,
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 201.0,
+ "wikidata": {
+  "id": "Q30752990",
+  "label": "277 Fifth Avenue",
+  "description": "skyscraper in New York City",
+  "floors": [
+   52
+  ],
+  "year": "2018",
+  "architect": [
+   "Rafael Viñoly"
+  ],
+  "images": [
+   "277 Fifth Avenue.jpg"
+  ],
+  "commonsCategory": "277 Fifth Avenue",
+  "enwiki": "277 Fifth Avenue"
+ },
+ "wikipedia": {
+  "title": "277 Fifth Avenue",
+  "infoboxImage": "277 Fifth Avenue.jpg",
+  "infobox": {
+   "architect": "Rafael Viñoly",
+   "architectural_style": "Modern",
+   "floor_count": "55",
+   "antenna_spire": "| material =",
+   "completion_date": "2019",
+   "material": "| size ="
+  },
+  "lead": "277 Fifth (also called 281 Fifth Avenue) is a condominium tower in Manhattan, New York City designed by architect Rafael Viñoly. The building rises 55 stories and contains 130 residential condominiums. It is tied with two other buildings, One Grand Central Place and the Barclay Tower as the 94th tallest building in New York at 209 meters. It has been compared to another building of Viñoly's, 432 Park Avenue."
+ },
+ "heights": {
+  "layout": 202.0,
+  "osm": 201.0,
+  "parts": 201.0
+ }
+}

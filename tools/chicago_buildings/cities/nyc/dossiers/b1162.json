@@ -1,0 +1,82 @@
+{
+ "building": "b1162",
+ "name": "",
+ "osmRef": "way/265424293",
+ "layout": {
+  "xz": [
+   40.8,
+   212.4
+  ],
+  "heightM": 49.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -27.0,
+    -29.5
+   ],
+   [
+    -40.5,
+    -4.5
+   ],
+   [
+    25.5,
+    32.0
+   ],
+   [
+    40.5,
+    4.5
+   ],
+   [
+    15.0,
+    -9.5
+   ],
+   [
+    7.0,
+    4.5
+   ],
+   [
+    12.0,
+    -7.0
+   ],
+   [
+    8.0,
+    -9.5
+   ],
+   [
+    8.5,
+    -11.0
+   ],
+   [
+    3.0,
+    -14.5
+   ],
+   [
+    -5.0,
+    0.0
+   ],
+   [
+    -7.5,
+    -1.0
+   ],
+   [
+    0.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 2186
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "290",
+  "addr:street": "Madison Avenue",
+  "building": "yes",
+  "height": "22.7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 49.0,
+  "osm": 22.7
+ }
+}

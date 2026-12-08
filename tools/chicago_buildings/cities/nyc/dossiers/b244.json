@@ -1,0 +1,108 @@
+{
+ "building": "b244",
+ "name": "Nomad Tower",
+ "osmRef": "way/159866208",
+ "layout": {
+  "xz": [
+   -82.1,
+   305.3
+  ],
+  "heightM": 137.0,
+  "levels": 38,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    30.5,
+    -11.5
+   ],
+   [
+    14.0,
+    -21.0
+   ],
+   [
+    -11.5,
+    -24.0
+   ],
+   [
+    -12.5,
+    -16.5
+   ],
+   [
+    -17.5,
+    -17.5
+   ],
+   [
+    -22.5,
+    16.0
+   ],
+   [
+    8.5,
+    33.5
+   ],
+   [
+    26.5,
+    1.5
+   ],
+   [
+    24.0,
+    0.5
+   ]
+  ],
+  "areaM2": 1995
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Nomad Tower",
+  "addr:housenumber": "1250",
+  "addr:street": "Broadway",
+  "building": "commercial",
+  "height": "50",
+  "start_date": "1968",
+  "building:colour": "black",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "website": "https://nomadtower.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/159866206",
+   "poly": [
+    [
+     -18.17,
+     19.28
+    ],
+    [
+     -12.89,
+     -17.11
+    ],
+    [
+     -11.87,
+     -24.36
+    ],
+    [
+     13.95,
+     -20.38
+    ],
+    [
+     7.75,
+     22.77
+    ]
+   ],
+   "top": 137.0,
+   "min": 0.0,
+   "areaM2": 1145,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.57,
+ "partsTopM": 137.0,
+ "heights": {
+  "layout": 137.0,
+  "osm": 50.0,
+  "parts": 137.0
+ }
+}

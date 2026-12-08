@@ -1,0 +1,370 @@
+{
+ "building": "b849",
+ "name": "The Olcott",
+ "osmRef": "way/269279009",
+ "layout": {
+  "xz": [
+   95.6,
+   -350.7
+  ],
+  "heightM": 61.5,
+  "levels": 17,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    5.5,
+    21.0
+   ],
+   [
+    -1.0,
+    17.5
+   ],
+   [
+    8.5,
+    0.0
+   ],
+   [
+    3.5,
+    -2.5
+   ],
+   [
+    8.5,
+    -12.0
+   ],
+   [
+    13.5,
+    -9.0
+   ],
+   [
+    21.5,
+    -23.5
+   ],
+   [
+    1.5,
+    -34.0
+   ],
+   [
+    -6.0,
+    -20.0
+   ],
+   [
+    -1.5,
+    -17.5
+   ],
+   [
+    -6.5,
+    -8.0
+   ],
+   [
+    -11.5,
+    -10.5
+   ],
+   [
+    -15.5,
+    -3.5
+   ],
+   [
+    -10.5,
+    -0.5
+   ],
+   [
+    -16.0,
+    9.0
+   ],
+   [
+    -20.5,
+    6.0
+   ],
+   [
+    -28.5,
+    20.0
+   ],
+   [
+    -2.0,
+    34.5
+   ]
+  ],
+  "areaM2": 1336
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Olcott",
+  "addr:housenumber": "27",
+  "addr:street": "West 72nd Street",
+  "building": "apartments",
+  "start_date": "1924",
+  "wikidata": "Q7083328"
+ },
+ "parts": [
+  {
+   "osm": "way/332074497",
+   "poly": [
+    [
+     -18.91,
+     21.46
+    ],
+    [
+     -15.64,
+     15.59
+    ],
+    [
+     -18.18,
+     14.18
+    ],
+    [
+     -15.76,
+     9.85
+    ],
+    [
+     -10.47,
+     0.21
+    ],
+    [
+     -15.39,
+     -2.48
+    ],
+    [
+     -11.46,
+     -9.63
+    ],
+    [
+     -6.36,
+     -6.95
+    ],
+    [
+     3.54,
+     -1.53
+    ],
+    [
+     8.45,
+     1.12
+    ],
+    [
+     -0.93,
+     18.25
+    ],
+    [
+     -3.17,
+     22.26
+    ],
+    [
+     -4.6,
+     21.46
+    ],
+    [
+     -7.99,
+     27.52
+    ]
+   ],
+   "top": 61.2,
+   "min": 0.0,
+   "areaM2": 543,
+   "roof_shape": "flat"
+  },
+  {
+   "osm": "way/332074523",
+   "poly": [
+    [
+     -15.76,
+     9.85
+    ],
+    [
+     -20.39,
+     7.26
+    ],
+    [
+     -24.62,
+     14.77
+    ],
+    [
+     -28.14,
+     21.09
+    ],
+    [
+     -1.82,
+     35.61
+    ],
+    [
+     1.45,
+     29.73
+    ],
+    [
+     5.8,
+     22.02
+    ],
+    [
+     -0.93,
+     18.25
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 472,
+   "roof_shape": "flat"
+  },
+  {
+   "osm": "way/332074485",
+   "poly": [
+    [
+     4.5,
+     31.41
+    ],
+    [
+     1.45,
+     29.73
+    ],
+    [
+     5.8,
+     22.02
+    ],
+    [
+     11.06,
+     12.16
+    ],
+    [
+     14.25,
+     13.9
+    ]
+   ],
+   "top": 49.875,
+   "min": 0.0,
+   "areaM2": 70,
+   "roof_shape": "flat",
+   "colour": "white"
+  },
+  {
+   "osm": "way/332074524",
+   "poly": [
+    [
+     -6.36,
+     -6.95
+    ],
+    [
+     -4.9,
+     -9.62
+    ],
+    [
+     -1.13,
+     -16.46
+    ],
+    [
+     -5.94,
+     -19.09
+    ],
+    [
+     0.96,
+     -31.6
+    ],
+    [
+     6.75,
+     -28.43
+    ],
+    [
+     7.66,
+     -30.07
+    ],
+    [
+     14.74,
+     -26.21
+    ],
+    [
+     13.5,
+     -23.98
+    ],
+    [
+     20.33,
+     -20.25
+    ],
+    [
+     13.74,
+     -8.3
+    ],
+    [
+     8.77,
+     -11.02
+    ],
+    [
+     3.54,
+     -1.53
+    ]
+   ],
+   "top": 45.72,
+   "min": 0.0,
+   "areaM2": 453,
+   "roof_shape": "flat"
+  },
+  {
+   "osm": "way/332074525",
+   "poly": [
+    [
+     0.96,
+     -31.6
+    ],
+    [
+     1.76,
+     -33.27
+    ],
+    [
+     7.66,
+     -30.07
+    ],
+    [
+     6.75,
+     -28.43
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 12,
+   "roof_shape": "flat"
+  },
+  {
+   "osm": "way/332074526",
+   "poly": [
+    [
+     13.5,
+     -23.98
+    ],
+    [
+     20.33,
+     -20.25
+    ],
+    [
+     21.49,
+     -22.41
+    ],
+    [
+     14.74,
+     -26.21
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 19,
+   "roof_shape": "flat"
+  }
+ ],
+ "partsCoverage": 1.17,
+ "partsTopM": 61.2,
+ "wikidata": {
+  "id": "Q7083328",
+  "label": "Olcott Hotel",
+  "description": "hotel in Manhattan, New York",
+  "year": "1925",
+  "images": [
+   "WSTM Team Boerum 0065.jpg",
+   "WSTM Team Boerum 0067.jpg"
+  ],
+  "commonsCategory": "Olcott Hotel",
+  "enwiki": "Olcott Hotel"
+ },
+ "wikipedia": {
+  "title": "Olcott Hotel",
+  "lead": "The Olcott Hotel is on West 72nd Street in New York City's Upper West Side. It was built by the Lapidus Engineering Company beginning in late 1925. The edifice was one of a number of structures constructed at the time from Central Park West to Columbus Avenue on 72nd Street, in Manhattan. The Fairfield Hotel was another building going up concurrently. Its builder was Louis Israelson and Associates. The Olcott Hotel was sixteen stories when it was completed. It opened in 1930."
+ },
+ "heights": {
+  "layout": 61.5,
+  "parts": 61.2
+ }
+}

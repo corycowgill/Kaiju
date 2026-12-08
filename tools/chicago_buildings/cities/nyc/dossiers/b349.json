@@ -1,0 +1,165 @@
+{
+ "building": "b349",
+ "name": "100 United Nations Plaza Tower",
+ "osmRef": "way/265490484",
+ "layout": {
+  "xz": [
+   253.7,
+   182.9
+  ],
+  "heightM": 118.5,
+  "levels": 33,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -12.5,
+    -16.5
+   ],
+   [
+    -28.5,
+    -25.5
+   ],
+   [
+    -30.0,
+    -23.0
+   ],
+   [
+    -33.5,
+    -25.0
+   ],
+   [
+    -42.0,
+    -10.0
+   ],
+   [
+    -37.5,
+    -7.5
+   ],
+   [
+    -38.5,
+    -5.5
+   ],
+   [
+    -24.5,
+    2.0
+   ],
+   [
+    -23.5,
+    0.0
+   ],
+   [
+    -17.0,
+    3.5
+   ],
+   [
+    -19.0,
+    6.5
+   ],
+   [
+    -11.5,
+    10.5
+   ],
+   [
+    -10.0,
+    7.5
+   ],
+   [
+    31.0,
+    30.5
+   ],
+   [
+    40.5,
+    14.0
+   ],
+   [
+    42.5,
+    6.0
+   ],
+   [
+    3.0,
+    -16.0
+   ],
+   [
+    -2.0,
+    -7.5
+   ],
+   [
+    -14.0,
+    -14.0
+   ]
+  ],
+  "areaM2": 2000
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "100 United Nations Plaza Tower",
+  "addr:housenumber": "100",
+  "addr:street": "United Nations Plaza",
+  "building": "apartments",
+  "height": "170",
+  "building:levels": "52",
+  "start_date": "1986",
+  "building:colour": "#948A84",
+  "building:material": "brick",
+  "roof:shape": "gabled",
+  "wikidata": "Q165184",
+  "wikipedia": "de:100 United Nations Plaza Tower"
+ },
+ "parts": [
+  {
+   "osm": "way/279767504",
+   "poly": [
+    [
+     -40.88,
+     -15.08
+    ],
+    [
+     -43.5,
+     -16.53
+    ],
+    [
+     -33.18,
+     -35.02
+    ],
+    [
+     -30.56,
+     -33.57
+    ],
+    [
+     -35.29,
+     -25.08
+    ]
+   ],
+   "top": 88.1,
+   "min": 0.0,
+   "areaM2": 63,
+   "roof_shape": "flat",
+   "colour": "#AFABA2",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.03,
+ "partsTopM": 88.1,
+ "wikidata": {
+  "id": "Q165184",
+  "label": "100 United Nations Plaza Tower",
+  "description": "New York skyscraper",
+  "heightM": [
+   170.0
+  ],
+  "architect": [
+   "Der Scutt"
+  ],
+  "images": [
+   "100 United Nations Plaza Tower.jpg"
+  ],
+  "commonsCategory": "100 United Nations Plaza Tower"
+ },
+ "heights": {
+  "layout": 118.5,
+  "osm": 170.0,
+  "parts": 88.1,
+  "wikidata": 170.0
+ }
+}

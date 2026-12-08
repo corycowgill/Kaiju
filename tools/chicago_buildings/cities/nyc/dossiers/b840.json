@@ -1,0 +1,76 @@
+{
+ "building": "b840",
+ "name": "",
+ "osmRef": "way/265302100",
+ "layout": {
+  "xz": [
+   -93.8,
+   191.8
+  ],
+  "heightM": 62.0,
+  "levels": 17,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -25.0,
+    -31.0
+   ],
+   [
+    -39.5,
+    -5.0
+   ],
+   [
+    25.5,
+    31.0
+   ],
+   [
+    39.5,
+    5.0
+   ]
+  ],
+  "areaM2": 2196
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "61.9"
+ },
+ "parts": [
+  {
+   "osm": "way/315271691",
+   "poly": [
+    [
+     26.26,
+     30.26
+    ],
+    [
+     25.41,
+     31.79
+    ],
+    [
+     30.79,
+     34.79
+    ],
+    [
+     31.63,
+     33.28
+    ]
+   ],
+   "top": 59.5,
+   "min": 56.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#C9BB94",
+   "roof_colour": "#9E9880",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 59.5,
+ "heights": {
+  "layout": 62.0,
+  "osm": 61.9,
+  "parts": 59.5
+ }
+}

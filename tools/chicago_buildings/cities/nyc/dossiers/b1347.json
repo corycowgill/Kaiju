@@ -1,0 +1,82 @@
+{
+ "building": "b1347",
+ "name": "",
+ "osmRef": "way/266927235",
+ "layout": {
+  "xz": [
+   416.6,
+   -300.5
+  ],
+  "heightM": 41.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -30.5,
+    -1.0
+   ],
+   [
+    17.0,
+    25.5
+   ],
+   [
+    24.5,
+    12.0
+   ],
+   [
+    16.5,
+    7.5
+   ],
+   [
+    13.5,
+    12.5
+   ],
+   [
+    10.5,
+    11.5
+   ],
+   [
+    13.5,
+    4.0
+   ],
+   [
+    18.0,
+    5.0
+   ],
+   [
+    21.5,
+    -1.0
+   ],
+   [
+    4.5,
+    -10.5
+   ],
+   [
+    -7.0,
+    -14.5
+   ],
+   [
+    -6.0,
+    -19.0
+   ],
+   [
+    -17.0,
+    -25.5
+   ]
+  ],
+  "areaM2": 1277
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "161",
+  "addr:street": "East 79th Street",
+  "building": "yes",
+  "height": "42.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 41.5,
+  "osm": 42.0
+ }
+}

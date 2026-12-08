@@ -1,0 +1,91 @@
+{
+ "building": "b1020",
+ "name": "Crowne Plaza HY36 Midtown Manhattan",
+ "osmRef": "way/265272951",
+ "layout": {
+  "xz": [
+   -188.7,
+   171.6
+  ],
+  "heightM": 54.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x10 (area-weighted)",
+  "footprint": [
+   [
+    -50.0,
+    6.5
+   ],
+   [
+    11.0,
+    40.5
+   ],
+   [
+    23.5,
+    18.0
+   ],
+   [
+    6.5,
+    7.5
+   ],
+   [
+    7.5,
+    3.0
+   ],
+   [
+    41.0,
+    20.0
+   ],
+   [
+    54.5,
+    -4.0
+   ],
+   [
+    -25.5,
+    -48.0
+   ],
+   [
+    -37.5,
+    -26.5
+   ],
+   [
+    -37.0,
+    -23.5
+   ],
+   [
+    -26.5,
+    -18.0
+   ],
+   [
+    -26.0,
+    -16.0
+   ],
+   [
+    -28.0,
+    -15.0
+   ],
+   [
+    -35.5,
+    -19.0
+   ]
+  ],
+  "areaM2": 4618
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Crowne Plaza HY36 Midtown Manhattan",
+  "addr:housenumber": "320",
+  "addr:street": "West 36th Street",
+  "building": "hotel",
+  "height": "75",
+  "building:levels": "26",
+  "start_date": "2017",
+  "website": "https://www.crowneplazahy36.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 54.0,
+  "osm": 75.0
+ }
+}

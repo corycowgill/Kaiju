@@ -1,0 +1,86 @@
+{
+ "id": "courtyard_b657",
+ "building": "b657",
+ "name": "Courtyard",
+ "address": "461 West 34th Street",
+ "replaces": [
+  "b657"
+ ],
+ "heightM": 95.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#a89c88",
+  "glass": "#3a3f44",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -9.0,
+     -7.0
+    ],
+    [
+     -1.0,
+     -17.5
+    ],
+    [
+     -18.0,
+     -26.5
+    ],
+    [
+     -32.0,
+     -1.0
+    ],
+    [
+     17.5,
+     26.5
+    ],
+    [
+     21.5,
+     20.5
+    ],
+    [
+     17.0,
+     18.0
+    ],
+    [
+     19.0,
+     14.0
+    ],
+    [
+     21.5,
+     9.5
+    ],
+    [
+     26.0,
+     12.0
+    ],
+    [
+     29.0,
+     6.0
+    ],
+    [
+     7.0,
+     -6.5
+    ],
+    [
+     3.5,
+     0.0
+    ]
+   ],
+   "min": 0,
+   "top": 95.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264867495"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

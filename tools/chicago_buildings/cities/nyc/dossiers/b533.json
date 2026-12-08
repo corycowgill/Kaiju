@@ -1,0 +1,1228 @@
+{
+ "building": "b533",
+ "name": "ROW NYC",
+ "osmRef": "way/266149365",
+ "layout": {
+  "xz": [
+   -89.5,
+   61.7
+  ],
+  "heightM": 92.0,
+  "levels": 26,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    28.0,
+    -19.0
+   ],
+   [
+    1.5,
+    -34.0
+   ],
+   [
+    -28.0,
+    19.5
+   ],
+   [
+    -2.0,
+    34.0
+   ]
+  ],
+  "areaM2": 1837
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "ROW NYC",
+  "addr:housenumber": "700",
+  "addr:street": "8th Avenue",
+  "building": "yes",
+  "start_date": "1928",
+  "wikidata": "Q6851749",
+  "website": "https://rownyc.com/",
+  "amenity": "social_facility"
+ },
+ "parts": [
+  {
+   "osm": "way/287695696",
+   "poly": [
+    [
+     2.93,
+     -6.83
+    ],
+    [
+     -4.39,
+     6.25
+    ],
+    [
+     -15.65,
+     -0.01
+    ],
+    [
+     -8.34,
+     -13.09
+    ]
+   ],
+   "top": 94.0,
+   "min": 0.0,
+   "areaM2": 193,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695681",
+   "poly": [
+    [
+     9.5,
+     -5.12
+    ],
+    [
+     0.12,
+     11.68
+    ],
+    [
+     -7.14,
+     7.68
+    ],
+    [
+     -14.13,
+     3.74
+    ],
+    [
+     -15.0,
+     3.25
+    ],
+    [
+     -15.85,
+     2.76
+    ],
+    [
+     -14.92,
+     1.09
+    ],
+    [
+     -16.71,
+     0.11
+    ],
+    [
+     -13.03,
+     -6.5
+    ],
+    [
+     -9.25,
+     -13.2
+    ],
+    [
+     -7.47,
+     -12.21
+    ],
+    [
+     -6.54,
+     -13.88
+    ],
+    [
+     -5.73,
+     -13.44
+    ],
+    [
+     -4.84,
+     -12.96
+    ],
+    [
+     2.16,
+     -9.18
+    ]
+   ],
+   "top": 89.0,
+   "min": 0.0,
+   "areaM2": 382,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695699",
+   "poly": [
+    [
+     -16.71,
+     0.11
+    ],
+    [
+     -14.92,
+     1.09
+    ],
+    [
+     -15.85,
+     2.76
+    ],
+    [
+     -16.82,
+     2.23
+    ],
+    [
+     -17.63,
+     1.78
+    ]
+   ],
+   "top": 89.0,
+   "min": 0.0,
+   "areaM2": 4,
+   "roof_shape": "flat",
+   "colour": "#EAF0F0",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695713",
+   "poly": [
+    [
+     -8.32,
+     -14.86
+    ],
+    [
+     -7.55,
+     -14.43
+    ],
+    [
+     -6.61,
+     -13.92
+    ],
+    [
+     -6.54,
+     -13.88
+    ],
+    [
+     -7.01,
+     -13.03
+    ],
+    [
+     -7.47,
+     -12.21
+    ],
+    [
+     -8.43,
+     -12.74
+    ],
+    [
+     -9.25,
+     -13.2
+    ]
+   ],
+   "top": 89.0,
+   "min": 0.0,
+   "areaM2": 4,
+   "roof_shape": "flat",
+   "colour": "#EAF0F0",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695684",
+   "poly": [
+    [
+     25.99,
+     -14.77
+    ],
+    [
+     22.17,
+     -7.88
+    ],
+    [
+     6.3,
+     -16.64
+    ],
+    [
+     2.16,
+     -9.18
+    ],
+    [
+     9.5,
+     -5.12
+    ],
+    [
+     18.14,
+     -0.35
+    ],
+    [
+     11.34,
+     12.32
+    ],
+    [
+     8.99,
+     16.57
+    ],
+    [
+     0.12,
+     11.68
+    ],
+    [
+     -7.14,
+     7.68
+    ],
+    [
+     -11.38,
+     15.31
+    ],
+    [
+     4.75,
+     24.21
+    ],
+    [
+     0.73,
+     31.49
+    ],
+    [
+     -8.17,
+     26.5
+    ],
+    [
+     -8.71,
+     27.46
+    ],
+    [
+     -8.97,
+     27.92
+    ],
+    [
+     -20.31,
+     21.67
+    ],
+    [
+     -20.1,
+     21.26
+    ],
+    [
+     -19.63,
+     20.42
+    ],
+    [
+     -22.49,
+     18.77
+    ],
+    [
+     -14.13,
+     3.74
+    ],
+    [
+     -4.84,
+     -12.96
+    ],
+    [
+     3.31,
+     -27.63
+    ],
+    [
+     6.1,
+     -26.04
+    ],
+    [
+     6.57,
+     -26.88
+    ],
+    [
+     6.79,
+     -27.23
+    ],
+    [
+     17.9,
+     -21.1
+    ],
+    [
+     17.64,
+     -20.64
+    ],
+    [
+     17.13,
+     -19.74
+    ]
+   ],
+   "top": 84.0,
+   "min": 0.0,
+   "areaM2": 1113,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695687",
+   "poly": [
+    [
+     -8.71,
+     27.46
+    ],
+    [
+     -8.17,
+     26.5
+    ],
+    [
+     0.73,
+     31.49
+    ],
+    [
+     0.2,
+     32.43
+    ]
+   ],
+   "top": 81.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695690",
+   "poly": [
+    [
+     17.64,
+     -20.64
+    ],
+    [
+     17.13,
+     -19.74
+    ],
+    [
+     25.99,
+     -14.77
+    ],
+    [
+     26.49,
+     -15.69
+    ]
+   ],
+   "top": 81.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695703",
+   "poly": [
+    [
+     -4.84,
+     -12.96
+    ],
+    [
+     -5.73,
+     -13.44
+    ],
+    [
+     2.9,
+     -28.97
+    ],
+    [
+     6.57,
+     -26.88
+    ],
+    [
+     6.1,
+     -26.04
+    ],
+    [
+     3.31,
+     -27.63
+    ]
+   ],
+   "top": 81.0,
+   "min": 0.0,
+   "areaM2": 21,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695705",
+   "poly": [
+    [
+     -14.13,
+     3.74
+    ],
+    [
+     -22.49,
+     18.77
+    ],
+    [
+     -19.63,
+     20.42
+    ],
+    [
+     -20.1,
+     21.26
+    ],
+    [
+     -23.84,
+     19.14
+    ],
+    [
+     -15.0,
+     3.25
+    ]
+   ],
+   "top": 81.0,
+   "min": 0.0,
+   "areaM2": 21,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695708",
+   "poly": [
+    [
+     18.3,
+     -21.83
+    ],
+    [
+     7.19,
+     -27.96
+    ],
+    [
+     7.05,
+     -27.72
+    ],
+    [
+     6.79,
+     -27.23
+    ],
+    [
+     17.9,
+     -21.1
+    ],
+    [
+     18.13,
+     -21.52
+    ]
+   ],
+   "top": 81.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695709",
+   "poly": [
+    [
+     -20.72,
+     22.42
+    ],
+    [
+     -9.38,
+     28.67
+    ],
+    [
+     -9.18,
+     28.3
+    ],
+    [
+     -8.97,
+     27.92
+    ],
+    [
+     -20.31,
+     21.67
+    ],
+    [
+     -20.56,
+     22.1
+    ]
+   ],
+   "top": 81.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695689",
+   "poly": [
+    [
+     18.13,
+     -21.52
+    ],
+    [
+     17.64,
+     -20.64
+    ],
+    [
+     26.49,
+     -15.69
+    ],
+    [
+     26.99,
+     -16.55
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695698",
+   "poly": [
+    [
+     -9.18,
+     28.3
+    ],
+    [
+     -8.97,
+     27.92
+    ],
+    [
+     -8.71,
+     27.46
+    ],
+    [
+     0.2,
+     32.43
+    ],
+    [
+     -0.28,
+     33.28
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695704",
+   "poly": [
+    [
+     18.71,
+     -22.56
+    ],
+    [
+     7.6,
+     -28.69
+    ],
+    [
+     7.52,
+     -28.58
+    ],
+    [
+     7.19,
+     -27.96
+    ],
+    [
+     18.3,
+     -21.83
+    ],
+    [
+     18.62,
+     -22.43
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695706",
+   "poly": [
+    [
+     -21.14,
+     23.16
+    ],
+    [
+     -9.8,
+     29.41
+    ],
+    [
+     -9.71,
+     29.28
+    ],
+    [
+     -9.38,
+     28.67
+    ],
+    [
+     -20.72,
+     22.42
+    ],
+    [
+     -21.05,
+     22.97
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695711",
+   "poly": [
+    [
+     -15.0,
+     3.25
+    ],
+    [
+     -23.84,
+     19.14
+    ],
+    [
+     -20.1,
+     21.26
+    ],
+    [
+     -20.31,
+     21.67
+    ],
+    [
+     -20.56,
+     22.1
+    ],
+    [
+     -25.19,
+     19.5
+    ],
+    [
+     -15.85,
+     2.76
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695712",
+   "poly": [
+    [
+     -5.73,
+     -13.44
+    ],
+    [
+     -6.54,
+     -13.88
+    ],
+    [
+     -6.61,
+     -13.92
+    ],
+    [
+     2.5,
+     -30.29
+    ],
+    [
+     7.05,
+     -27.72
+    ],
+    [
+     6.79,
+     -27.23
+    ],
+    [
+     6.57,
+     -26.88
+    ],
+    [
+     2.9,
+     -28.97
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695688",
+   "poly": [
+    [
+     -21.14,
+     23.16
+    ],
+    [
+     -9.8,
+     29.41
+    ],
+    [
+     -10.21,
+     30.16
+    ],
+    [
+     -21.55,
+     23.9
+    ]
+   ],
+   "top": 69.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695691",
+   "poly": [
+    [
+     18.62,
+     -22.43
+    ],
+    [
+     18.13,
+     -21.52
+    ],
+    [
+     26.99,
+     -16.55
+    ],
+    [
+     27.46,
+     -17.47
+    ]
+   ],
+   "top": 69.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695694",
+   "poly": [
+    [
+     18.71,
+     -22.56
+    ],
+    [
+     19.11,
+     -23.29
+    ],
+    [
+     8.0,
+     -29.42
+    ],
+    [
+     7.6,
+     -28.69
+    ]
+   ],
+   "top": 69.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695700",
+   "poly": [
+    [
+     -9.18,
+     28.3
+    ],
+    [
+     -9.38,
+     28.67
+    ],
+    [
+     -9.71,
+     29.28
+    ],
+    [
+     -0.81,
+     34.26
+    ],
+    [
+     -0.28,
+     33.28
+    ]
+   ],
+   "top": 69.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695714",
+   "poly": [
+    [
+     -6.61,
+     -13.92
+    ],
+    [
+     2.5,
+     -30.29
+    ],
+    [
+     7.05,
+     -27.72
+    ],
+    [
+     7.19,
+     -27.96
+    ],
+    [
+     7.52,
+     -28.58
+    ],
+    [
+     2.99,
+     -31.13
+    ],
+    [
+     2.03,
+     -31.67
+    ],
+    [
+     1.58,
+     -30.84
+    ],
+    [
+     -7.55,
+     -14.43
+    ]
+   ],
+   "top": 69.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695715",
+   "poly": [
+    [
+     -15.85,
+     2.76
+    ],
+    [
+     -16.82,
+     2.23
+    ],
+    [
+     -26.11,
+     18.95
+    ],
+    [
+     -26.61,
+     19.84
+    ],
+    [
+     -25.69,
+     20.36
+    ],
+    [
+     -21.05,
+     22.97
+    ],
+    [
+     -20.72,
+     22.42
+    ],
+    [
+     -20.56,
+     22.1
+    ],
+    [
+     -25.19,
+     19.5
+    ]
+   ],
+   "top": 69.0,
+   "min": 0.0,
+   "areaM2": 27,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695707",
+   "poly": [
+    [
+     -27.95,
+     20.32
+    ],
+    [
+     -26.92,
+     18.47
+    ],
+    [
+     -26.11,
+     18.95
+    ],
+    [
+     -25.19,
+     19.5
+    ],
+    [
+     -25.69,
+     20.36
+    ],
+    [
+     -26.24,
+     21.28
+    ]
+   ],
+   "top": 67.0,
+   "min": 0.0,
+   "areaM2": 4,
+   "roof_shape": "flat",
+   "colour": "#EAF0F0",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695710",
+   "poly": [
+    [
+     1.68,
+     -32.98
+    ],
+    [
+     3.48,
+     -31.97
+    ],
+    [
+     2.99,
+     -31.13
+    ],
+    [
+     2.5,
+     -30.29
+    ],
+    [
+     1.58,
+     -30.84
+    ],
+    [
+     0.77,
+     -31.32
+    ]
+   ],
+   "top": 67.0,
+   "min": 0.0,
+   "areaM2": 4,
+   "roof_shape": "flat",
+   "colour": "#EAF0F0",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695692",
+   "poly": [
+    [
+     -7.55,
+     -14.43
+    ],
+    [
+     -8.32,
+     -14.86
+    ],
+    [
+     0.77,
+     -31.32
+    ],
+    [
+     1.58,
+     -30.84
+    ]
+   ],
+   "top": 63.0,
+   "min": 0.0,
+   "areaM2": 17,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695693",
+   "poly": [
+    [
+     18.62,
+     -22.43
+    ],
+    [
+     19.11,
+     -23.29
+    ],
+    [
+     27.95,
+     -18.34
+    ],
+    [
+     27.46,
+     -17.47
+    ]
+   ],
+   "top": 63.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695695",
+   "poly": [
+    [
+     -16.82,
+     2.23
+    ],
+    [
+     -26.11,
+     18.95
+    ],
+    [
+     -26.92,
+     18.47
+    ],
+    [
+     -17.63,
+     1.78
+    ]
+   ],
+   "top": 63.0,
+   "min": 0.0,
+   "areaM2": 18,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695697",
+   "poly": [
+    [
+     2.99,
+     -31.13
+    ],
+    [
+     3.48,
+     -31.97
+    ],
+    [
+     8.0,
+     -29.42
+    ],
+    [
+     7.6,
+     -28.69
+    ],
+    [
+     7.52,
+     -28.58
+    ]
+   ],
+   "top": 63.0,
+   "min": 0.0,
+   "areaM2": 5,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695701",
+   "poly": [
+    [
+     -25.69,
+     20.36
+    ],
+    [
+     -26.24,
+     21.28
+    ],
+    [
+     -21.55,
+     23.9
+    ],
+    [
+     -21.14,
+     23.16
+    ],
+    [
+     -21.05,
+     22.97
+    ]
+   ],
+   "top": 63.0,
+   "min": 0.0,
+   "areaM2": 6,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287695702",
+   "poly": [
+    [
+     -0.81,
+     34.26
+    ],
+    [
+     -1.3,
+     35.14
+    ],
+    [
+     -10.21,
+     30.16
+    ],
+    [
+     -9.8,
+     29.41
+    ],
+    [
+     -9.71,
+     29.28
+    ]
+   ],
+   "top": 63.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#DECFB8",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.11,
+ "partsTopM": 94.0,
+ "wikidata": {
+  "id": "Q6851749",
+  "label": "Row NYC Hotel",
+  "description": "hotel in Manhattan, New York",
+  "year": "1928",
+  "images": [
+   "Milford Plaza Hotel.jpg"
+  ],
+  "commonsCategory": "Row NYC Hotel",
+  "enwiki": "Row NYC Hotel"
+ },
+ "wikipedia": {
+  "title": "Row NYC Hotel",
+  "infoboxImage": "Milford Plaza Hotel.jpg",
+  "infobox": {
+   "floor_count": "27"
+  },
+  "lead": "Row NYC Hotel is a hotel at 700 Eighth Avenue, between 44th and 45th Streets, in the Midtown Manhattan neighborhood of New York City. The hotel is 27 stories tall with 1,331 rooms. Designed by Schwartz & Gross, with Herbert J. Krapp as consulting architect, it was developed by brothers Henry and Irwin Chanin and opened on February 1, 1928, as the Hotel Lincoln. The hotel largely retains its original brick-and-terracotta facade. The interior spaces, which originally included a lobby and various restaurants on the first three stories, have been redesigned substantially over the years.\n\nThe Chanin brothers had acquired the site in May 1925 and developed it along with the neighboring John Golden, Bernard B. Jacobs, and Majestic theaters. The Chanins resold the hotel in 1927 to Irving I. Lewine and the United Cigar Stores Company, but the brothers continued to lease the hotel until 1931, when United Cigars acquired their lease. Maria Kramer bought the hotel in 1938 before reselling it in 1956 to Webb and Knapp, operated by real estate developer William Zeckendorf, which extensively renovated the hotel and renamed it the Hotel Manhattan. British firm Grand Metropolitan Inc. bought the hotel in 1969, and it operated as the Royal Manhattan until it was closed in 1974. The Milstein family purchased the hotel in 1978, and it reopened in 1980 as the Milford Plaza Hotel. Rockpoint Group and hotel operator Highgate Holdings bought the hotel in 2011 and renamed it the Row NYC in 2014. Following an influx of asylum seekers to New York City, the hotel began housing asylum seekers in 2023. The hotel reopened to guests in May 2026.",
+  "sections": {
+   "Architecture": "The Lincoln Hotel was designed by Schwartz & Gross, with Herbert J. Krapp as consulting architect. It was constructed by the Chanin Construction Company, headed by Irwin Chanin. The hotel is 27 stories high, although it was originally described as being 30 stories high. Its facade was variously described as being designed in the Byzantine or Italianate style. The ground floor is clad in rusticated blocks of terracotta, and the upper stories contain gold-colored, bonded Roman brick. The brick facade was designed to relate to the adjacent theaters. In contrast to the neighboring theaters, the Row NYC's facade is sparsely detailed."
+  }
+ },
+ "heights": {
+  "layout": 92.0,
+  "parts": 94.0
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "building": "b1157",
+ "name": "The Kenilworth",
+ "osmRef": "way/269294949",
+ "layout": {
+  "xz": [
+   139.4,
+   -377.2
+  ],
+  "heightM": 49.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -21.0,
+    1.5
+   ],
+   [
+    -13.0,
+    6.0
+   ],
+   [
+    -8.5,
+    -1.5
+   ],
+   [
+    -3.5,
+    1.0
+   ],
+   [
+    -7.5,
+    9.0
+   ],
+   [
+    9.5,
+    18.5
+   ],
+   [
+    21.0,
+    -2.0
+   ],
+   [
+    -19.0,
+    -2.0
+   ]
+  ],
+  "areaM2": 428
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Kenilworth",
+  "addr:housenumber": "151",
+  "addr:street": "Central Park West",
+  "building": "apartments",
+  "height": "37",
+  "building:levels": "12",
+  "start_date": "1908",
+  "wikidata": "Q56282544"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q56282544",
+  "label": "The Kenilworth",
+  "description": "Residential skyscraper in Manhattan, New York",
+  "architect": [
+   "Townsend, Steinle & Haskell"
+  ],
+  "images": [
+   "The Kenilworth (48269669772).jpg"
+  ],
+  "commonsCategory": "The Kenilworth",
+  "enwiki": "The Kenilworth"
+ },
+ "wikipedia": {
+  "title": "The Kenilworth",
+  "lead": "The Kenilworth is a luxury 12-floor co-operative apartment building at 151 Central Park West, at 75th Street, on the Upper West Side of Manhattan in New York City, New York, US. Named for the 12-century Kenilworth Castle, construction on the residential building was completed in 1908, and was designed in the French Second Empire-style by architects Townsend, Steinle and Haskell, with three units per floor.\n\nThe Kenilworth is located within the Upper West Side-Central Park West Historic District and the Central Park West–76th Street Historic District designated by the New York City Landmarks Preservation Commission, and is a contributing property to the federally designated Central Park West Historic District. Other Beaux-Arts apartment properties in this area of the same period include The Prasada, The Langham, and The Saint Urban.",
+  "sections": {
+   "Architecture": "The exterior facade of carved limestone and red brick walls is unchanged from the original construction with the exception of wood frame window replacement. Similar to The Prasada and The Lucerne, the entrance features banded columns. Featuring a mansard roof, the rooftop terrace is a common area to the residents."
+  }
+ },
+ "heights": {
+  "layout": 49.5,
+  "osm": 37.0
+ }
+}

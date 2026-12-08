@@ -1,0 +1,200 @@
+{
+ "building": "b1113",
+ "name": "Collegiate School",
+ "osmRef": "way/474304537",
+ "layout": {
+  "xz": [
+   -129.9,
+   -272.5
+  ],
+  "heightM": 50.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    23.0,
+    -21.0
+   ],
+   [
+    -6.0,
+    -38.5
+   ],
+   [
+    -36.0,
+    15.5
+   ],
+   [
+    6.5,
+    39.0
+   ],
+   [
+    16.0,
+    20.0
+   ]
+  ],
+  "areaM2": 2643
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Collegiate School",
+  "addr:housenumber": "301",
+  "addr:street": "Freedom Place South",
+  "building": "school",
+  "height": "43.59",
+  "building:levels": "9",
+  "start_date": "2018-01-12",
+  "architect": "Kohn Pedersen Fox",
+  "wikidata": "Q5146978",
+  "wikipedia": "en:Collegiate School (New York City)",
+  "website": "https://www.collegiateschool.org/"
+ },
+ "parts": [
+  {
+   "osm": "way/785493162",
+   "poly": [
+    [
+     3.54,
+     -19.18
+    ],
+    [
+     10.09,
+     -15.64
+    ],
+    [
+     15.63,
+     -25.51
+    ],
+    [
+     8.96,
+     -29.2
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 86
+  },
+  {
+   "osm": "way/785493164",
+   "poly": [
+    [
+     -4.5,
+     -11.02
+    ],
+    [
+     -1.69,
+     -9.48
+    ],
+    [
+     -5.4,
+     -2.61
+    ],
+    [
+     -8.39,
+     -4.32
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 26
+  },
+  {
+   "osm": "way/785493165",
+   "poly": [
+    [
+     -6.13,
+     -1.25
+    ],
+    [
+     -8.44,
+     3.0
+    ],
+    [
+     -13.89,
+     13.07
+    ],
+    [
+     -14.86,
+     14.86
+    ],
+    [
+     -17.04,
+     18.93
+    ],
+    [
+     -19.42,
+     23.47
+    ],
+    [
+     -2.88,
+     32.96
+    ],
+    [
+     -1.43,
+     29.89
+    ],
+    [
+     0.68,
+     32.41
+    ],
+    [
+     6.08,
+     37.42
+    ],
+    [
+     7.5,
+     36.03
+    ],
+    [
+     15.73,
+     21.7
+    ],
+    [
+     17.07,
+     12.61
+    ],
+    [
+     14.01,
+     12.14
+    ],
+    [
+     15.03,
+     10.33
+    ],
+    [
+     9.82,
+     7.29
+    ],
+    [
+     0.78,
+     2.45
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 812
+  }
+ ],
+ "partsCoverage": 0.35,
+ "partsTopM": null,
+ "wikidata": {
+  "id": "Q5146978",
+  "label": "Collegiate School",
+  "description": "independent school for boys in New York City, New York, USA",
+  "year": "1628",
+  "images": [
+   "Collegiate School former site jeh.jpg"
+  ],
+  "commonsCategory": "Collegiate School",
+  "enwiki": "Collegiate School (New York City)"
+ },
+ "wikipedia": {
+  "title": "Collegiate School (New York City)",
+  "infoboxImage": "Collegiate School (New York City) (48269672272).jpg",
+  "lead": "Collegiate School is an all-boys private school on the Upper West Side of Manhattan, New York City. Founded by Dutch colonists in either 1628 or 1638, it is the nation's oldest private secondary school, and claims to be the nation's oldest school without qualification. It educates around 670 boys in grades K–12, with approximately 50–55 students per grade.\n\nIt is a member of both the New York Interschool Association and the Ivy Preparatory School League, two groups of New York City secondary schools."
+ },
+ "heights": {
+  "layout": 50.5,
+  "osm": 43.59
+ }
+}

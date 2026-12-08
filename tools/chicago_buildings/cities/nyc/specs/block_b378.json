@@ -1,0 +1,58 @@
+{
+ "id": "block_b378",
+ "building": "b378",
+ "name": "14 East 48th Street",
+ "address": "14 East 48th Street",
+ "replaces": [
+  "b378"
+ ],
+ "heightM": 115.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#565b55",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.0,
+     -29.0
+    ],
+    [
+     -6.5,
+     -4.5
+    ],
+    [
+     -0.5,
+     -1.0
+    ],
+    [
+     -14.5,
+     24.5
+    ],
+    [
+     -7.0,
+     28.5
+    ],
+    [
+     20.5,
+     -21.5
+    ]
+   ],
+   "min": 0,
+   "top": 115.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266170576"
+ ],
+ "review": "OSM colour #565B55."
+}

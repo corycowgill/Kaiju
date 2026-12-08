@@ -1,0 +1,94 @@
+{
+ "building": "b1280",
+ "name": "The Kitano New York",
+ "osmRef": "way/265875634",
+ "layout": {
+  "xz": [
+   47.6,
+   266.7
+  ],
+  "heightM": 44.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    33.5,
+    -15.5
+   ],
+   [
+    5.5,
+    -30.0
+   ],
+   [
+    -8.5,
+    -4.5
+   ],
+   [
+    -2.0,
+    -1.0
+   ],
+   [
+    -4.5,
+    4.0
+   ],
+   [
+    -14.5,
+    -1.5
+   ],
+   [
+    -17.5,
+    4.0
+   ],
+   [
+    -22.5,
+    1.0
+   ],
+   [
+    -25.5,
+    6.0
+   ],
+   [
+    -27.5,
+    5.0
+   ],
+   [
+    -32.5,
+    14.0
+   ],
+   [
+    5.0,
+    37.0
+   ],
+   [
+    23.0,
+    3.5
+   ],
+   [
+    6.0,
+    -5.5
+   ],
+   [
+    23.0,
+    3.5
+   ]
+  ],
+  "areaM2": 2017
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Kitano New York",
+  "alt_name": "The Prince Kitano New York",
+  "addr:housenumber": "66",
+  "addr:street": "Park Avenue",
+  "building": "yes",
+  "height": "46.5",
+  "website": "https://kitano.princehotels.com",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 44.5,
+  "osm": 46.5
+ }
+}

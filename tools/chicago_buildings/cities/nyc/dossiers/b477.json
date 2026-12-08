@@ -1,0 +1,228 @@
+{
+ "building": "b477",
+ "name": "Emigrant Savings Bank Building",
+ "osmRef": "way/260085136",
+ "layout": {
+  "xz": [
+   53.1,
+   177.2
+  ],
+  "heightM": 100.5,
+  "levels": 28,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    2.5,
+    -28.0
+   ],
+   [
+    5.0,
+    -32.0
+   ],
+   [
+    -1.5,
+    -35.5
+   ],
+   [
+    -31.0,
+    17.0
+   ],
+   [
+    1.5,
+    35.0
+   ],
+   [
+    29.0,
+    -13.5
+   ]
+  ],
+  "areaM2": 2108
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Emigrant Savings Bank Building",
+  "building": "commercial",
+  "start_date": "1969"
+ },
+ "parts": [
+  {
+   "osm": "way/260087406",
+   "poly": [
+    [
+     0.11,
+     -21.3
+    ],
+    [
+     25.8,
+     -7.23
+    ],
+    [
+     24.63,
+     -5.11
+    ],
+    [
+     14.6,
+     13.08
+    ],
+    [
+     13.32,
+     15.39
+    ],
+    [
+     -8.23,
+     3.58
+    ],
+    [
+     -1.99,
+     -7.74
+    ],
+    [
+     -6.12,
+     -10.01
+    ],
+    [
+     -4.22,
+     -13.46
+    ]
+   ],
+   "top": 117.4,
+   "min": 0.0,
+   "areaM2": 696,
+   "roof_shape": "flat",
+   "colour": "#6B6D6C",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260085146",
+   "poly": [
+    [
+     -25.53,
+     0.25
+    ],
+    [
+     -22.05,
+     2.14
+    ],
+    [
+     -19.69,
+     -2.19
+    ],
+    [
+     -23.11,
+     -4.06
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 19,
+   "roof_shape": "flat",
+   "colour": "#647D71",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/396690654",
+   "poly": [
+    [
+     -8.23,
+     3.58
+    ],
+    [
+     -16.68,
+     18.53
+    ],
+    [
+     5.11,
+     30.47
+    ],
+    [
+     5.22,
+     30.22
+    ],
+    [
+     13.32,
+     15.39
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 424,
+   "roof_shape": "flat",
+   "colour": "#6B6D6C",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/396690655",
+   "poly": [
+    [
+     0.11,
+     -21.3
+    ],
+    [
+     3.24,
+     -26.93
+    ],
+    [
+     28.86,
+     -12.91
+    ],
+    [
+     27.58,
+     -10.57
+    ],
+    [
+     25.8,
+     -7.23
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 188,
+   "roof_shape": "flat",
+   "colour": "#6B6D6C",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/396690656",
+   "poly": [
+    [
+     5.11,
+     30.47
+    ],
+    [
+     -16.68,
+     18.53
+    ],
+    [
+     -19.79,
+     24.17
+    ],
+    [
+     -19.97,
+     24.49
+    ],
+    [
+     1.82,
+     36.43
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 169,
+   "roof_shape": "flat",
+   "colour": "#6B6D6C",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.71,
+ "partsTopM": 117.4,
+ "heights": {
+  "layout": 100.5,
+  "parts": 117.4
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "id": "allantico_vinaio",
+ "building": "b1566",
+ "name": "All'Antico Vinaio",
+ "address": "36 East 60th Street",
+ "replaces": [
+  "b1566"
+ ],
+ "heightM": 34.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.5,
+     8.5
+    ],
+    [
+     -14.0,
+     4.5
+    ],
+    [
+     13.0,
+     20.5
+    ],
+    [
+     17.5,
+     11.5
+    ],
+    [
+     11.5,
+     7.5
+    ],
+    [
+     14.5,
+     2.5
+    ],
+    [
+     29.0,
+     10.5
+    ],
+    [
+     34.0,
+     1.5
+    ],
+    [
+     -19.5,
+     -27.5
+    ],
+    [
+     -34.0,
+     -1.0
+    ]
+   ],
+   "min": 0,
+   "top": 34.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265345354"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

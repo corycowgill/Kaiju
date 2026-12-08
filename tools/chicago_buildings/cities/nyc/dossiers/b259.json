@@ -1,0 +1,905 @@
+{
+ "building": "b259",
+ "name": "745 Fifth Avenue",
+ "osmRef": "way/265345378",
+ "layout": {
+  "xz": [
+   166.1,
+   -38.5
+  ],
+  "heightM": 133.5,
+  "levels": 37,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    35.5,
+    -1.0
+   ],
+   [
+    -18.0,
+    -30.5
+   ],
+   [
+    -35.0,
+    0.5
+   ],
+   [
+    -9.0,
+    15.5
+   ],
+   [
+    -6.0,
+    10.5
+   ],
+   [
+    7.5,
+    18.0
+   ],
+   [
+    9.0,
+    15.0
+   ],
+   [
+    16.5,
+    19.0
+   ],
+   [
+    14.5,
+    22.0
+   ],
+   [
+    21.0,
+    25.5
+   ]
+  ],
+  "areaM2": 1980
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "745 Fifth Avenue",
+  "addr:housenumber": "745",
+  "addr:street": "5th Avenue",
+  "building": "commercial",
+  "start_date": "1931",
+  "wikidata": "Q136352197"
+ },
+ "parts": [
+  {
+   "osm": "way/289553115",
+   "poly": [
+    [
+     -8.84,
+     -6.2
+    ],
+    [
+     8.25,
+     3.31
+    ],
+    [
+     2.39,
+     13.73
+    ],
+    [
+     1.13,
+     13.02
+    ],
+    [
+     -0.48,
+     15.82
+    ],
+    [
+     -4.79,
+     13.47
+    ],
+    [
+     -6.62,
+     12.48
+    ],
+    [
+     -7.65,
+     11.92
+    ],
+    [
+     -14.27,
+     8.18
+    ],
+    [
+     -12.85,
+     5.65
+    ],
+    [
+     -12.05,
+     4.23
+    ],
+    [
+     -14.05,
+     3.11
+    ]
+   ],
+   "top": 133.6,
+   "min": 0.0,
+   "areaM2": 282,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553113",
+   "poly": [
+    [
+     -12.85,
+     5.65
+    ],
+    [
+     -16.52,
+     3.61
+    ],
+    [
+     -9.33,
+     -9.22
+    ],
+    [
+     11.71,
+     2.48
+    ],
+    [
+     4.68,
+     15.0
+    ],
+    [
+     2.39,
+     13.73
+    ],
+    [
+     8.25,
+     3.31
+    ],
+    [
+     -8.84,
+     -6.2
+    ],
+    [
+     -14.05,
+     3.11
+    ],
+    [
+     -12.05,
+     4.23
+    ]
+   ],
+   "top": 130.0,
+   "min": 0.0,
+   "areaM2": 116,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553131",
+   "poly": [
+    [
+     -0.48,
+     15.82
+    ],
+    [
+     5.05,
+     18.91
+    ],
+    [
+     13.66,
+     3.57
+    ],
+    [
+     11.71,
+     2.48
+    ],
+    [
+     4.68,
+     15.0
+    ],
+    [
+     2.39,
+     13.73
+    ],
+    [
+     1.13,
+     13.02
+    ]
+   ],
+   "top": 127.0,
+   "min": 0.0,
+   "areaM2": 52,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553114",
+   "poly": [
+    [
+     13.66,
+     3.57
+    ],
+    [
+     14.83,
+     1.48
+    ],
+    [
+     -9.73,
+     -12.19
+    ],
+    [
+     -19.52,
+     5.25
+    ],
+    [
+     -18.77,
+     5.72
+    ],
+    [
+     -15.98,
+     7.27
+    ],
+    [
+     -14.27,
+     8.18
+    ],
+    [
+     -12.85,
+     5.65
+    ],
+    [
+     -16.52,
+     3.61
+    ],
+    [
+     -9.33,
+     -9.22
+    ],
+    [
+     11.71,
+     2.48
+    ]
+   ],
+   "top": 125.0,
+   "min": 0.0,
+   "areaM2": 112,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553117",
+   "poly": [
+    [
+     5.05,
+     18.91
+    ],
+    [
+     7.27,
+     20.14
+    ],
+    [
+     9.5,
+     16.21
+    ],
+    [
+     15.85,
+     4.89
+    ],
+    [
+     17.39,
+     2.11
+    ],
+    [
+     18.38,
+     0.35
+    ],
+    [
+     -14.37,
+     -17.87
+    ],
+    [
+     -25.44,
+     1.86
+    ],
+    [
+     -23.6,
+     3.02
+    ],
+    [
+     -21.36,
+     4.27
+    ],
+    [
+     -19.52,
+     5.25
+    ],
+    [
+     -9.73,
+     -12.19
+    ],
+    [
+     14.83,
+     1.48
+    ],
+    [
+     13.66,
+     3.57
+    ]
+   ],
+   "top": 91.0,
+   "min": 0.0,
+   "areaM2": 289,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553129",
+   "poly": [
+    [
+     -17.63,
+     10.2
+    ],
+    [
+     -9.3,
+     14.85
+    ],
+    [
+     -7.65,
+     11.92
+    ],
+    [
+     -14.27,
+     8.18
+    ],
+    [
+     -15.98,
+     7.27
+    ]
+   ],
+   "top": 89.0,
+   "min": 0.0,
+   "areaM2": 32,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553118",
+   "poly": [
+    [
+     -17.63,
+     10.2
+    ],
+    [
+     -20.42,
+     8.65
+    ],
+    [
+     -18.77,
+     5.72
+    ],
+    [
+     -15.98,
+     7.27
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553132",
+   "poly": [
+    [
+     18.38,
+     0.35
+    ],
+    [
+     19.48,
+     -1.61
+    ],
+    [
+     18.24,
+     -2.21
+    ],
+    [
+     5.94,
+     -9.07
+    ],
+    [
+     -9.41,
+     -17.62
+    ],
+    [
+     -15.57,
+     -21.04
+    ],
+    [
+     -27.72,
+     0.61
+    ],
+    [
+     -25.44,
+     1.86
+    ],
+    [
+     -14.37,
+     -17.87
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 146,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553124",
+   "poly": [
+    [
+     -20.42,
+     8.65
+    ],
+    [
+     -23.01,
+     7.2
+    ],
+    [
+     -21.36,
+     4.27
+    ],
+    [
+     -19.52,
+     5.25
+    ],
+    [
+     -18.77,
+     5.72
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553123",
+   "poly": [
+    [
+     -21.36,
+     4.27
+    ],
+    [
+     -23.6,
+     3.02
+    ],
+    [
+     -25.25,
+     5.95
+    ],
+    [
+     -23.01,
+     7.2
+    ]
+   ],
+   "top": 62.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553127",
+   "poly": [
+    [
+     5.94,
+     -9.07
+    ],
+    [
+     9.07,
+     -14.63
+    ],
+    [
+     21.38,
+     -7.74
+    ],
+    [
+     19.74,
+     -4.83
+    ],
+    [
+     18.24,
+     -2.21
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 90,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553128",
+   "poly": [
+    [
+     15.85,
+     4.89
+    ],
+    [
+     28.88,
+     12.14
+    ],
+    [
+     22.52,
+     23.47
+    ],
+    [
+     16.45,
+     20.1
+    ],
+    [
+     9.5,
+     16.21
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 194,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553130",
+   "poly": [
+    [
+     -9.41,
+     -17.62
+    ],
+    [
+     -6.3,
+     -23.15
+    ],
+    [
+     -17.66,
+     -29.45
+    ],
+    [
+     -32.86,
+     -2.19
+    ],
+    [
+     -27.72,
+     0.61
+    ],
+    [
+     -15.57,
+     -21.04
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 229,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553120",
+   "poly": [
+    [
+     17.39,
+     2.11
+    ],
+    [
+     15.85,
+     4.89
+    ],
+    [
+     28.88,
+     12.14
+    ],
+    [
+     30.39,
+     9.36
+    ]
+   ],
+   "top": 53.0,
+   "min": 0.0,
+   "areaM2": 47,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553125",
+   "poly": [
+    [
+     19.48,
+     -1.61
+    ],
+    [
+     18.38,
+     0.35
+    ],
+    [
+     17.39,
+     2.11
+    ],
+    [
+     30.39,
+     9.36
+    ],
+    [
+     32.48,
+     5.64
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 64,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553126",
+   "poly": [
+    [
+     19.74,
+     -4.83
+    ],
+    [
+     18.24,
+     -2.21
+    ],
+    [
+     19.48,
+     -1.61
+    ],
+    [
+     32.48,
+     5.64
+    ],
+    [
+     33.9,
+     3.05
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 48,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553116",
+   "poly": [
+    [
+     -34.97,
+     1.65
+    ],
+    [
+     -33.91,
+     -0.27
+    ],
+    [
+     -33.36,
+     -1.27
+    ],
+    [
+     -32.86,
+     -2.19
+    ],
+    [
+     -27.72,
+     0.61
+    ],
+    [
+     -25.44,
+     1.86
+    ],
+    [
+     -23.6,
+     3.02
+    ],
+    [
+     -25.25,
+     5.95
+    ],
+    [
+     -23.01,
+     7.2
+    ],
+    [
+     -20.42,
+     8.65
+    ],
+    [
+     -17.63,
+     10.2
+    ],
+    [
+     -9.3,
+     14.85
+    ],
+    [
+     -7.65,
+     11.92
+    ],
+    [
+     -6.62,
+     12.48
+    ],
+    [
+     -8.68,
+     16.28
+    ]
+   ],
+   "top": 27.0,
+   "min": 0.0,
+   "areaM2": 69,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553119",
+   "poly": [
+    [
+     14.79,
+     23.07
+    ],
+    [
+     16.45,
+     20.1
+    ],
+    [
+     22.52,
+     23.47
+    ],
+    [
+     20.89,
+     26.46
+    ]
+   ],
+   "top": 27.0,
+   "min": 0.0,
+   "areaM2": 24,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553121",
+   "poly": [
+    [
+     5.94,
+     -9.07
+    ],
+    [
+     9.07,
+     -14.63
+    ],
+    [
+     -6.3,
+     -23.15
+    ],
+    [
+     -9.41,
+     -17.62
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 112,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553122",
+   "poly": [
+    [
+     19.74,
+     -4.83
+    ],
+    [
+     33.9,
+     3.05
+    ],
+    [
+     35.53,
+     0.15
+    ],
+    [
+     21.38,
+     -7.74
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 54,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 133.6,
+ "wikidata": {
+  "id": "Q136352197",
+  "label": "745 Fifth Avenue",
+  "description": "skyscraper in Manhattan, New York",
+  "heightM": [
+   133.0
+  ],
+  "floors": [
+   32
+  ],
+  "year": "1930",
+  "architect": [
+   "Ely Jacques Kahn"
+  ],
+  "style": [
+   "Art Deco"
+  ],
+  "images": [
+   "745 Fifth Avenue (53872607483).jpg"
+  ],
+  "enwiki": "745 Fifth Avenue"
+ },
+ "wikipedia": {
+  "title": "745 Fifth Avenue",
+  "infoboxImage": "745 Fifth Avenue (53872607483).jpg",
+  "infobox": {
+   "architect": "{{plain list|",
+   "architecture_firm": "Buchman and Kahn",
+   "architectural_style": "Art Deco",
+   "floor_count": "32"
+  },
+  "lead": "745 Fifth Avenue (also known as the Squibb Building) is a mixed-use skyscraper in Midtown Manhattan, New York City, United States. Measuring high with 32 stories, it was designed by Albert Buchman and Ely Jacques Kahn, and opened in 1930. The building has a granite-and-marble facade on its lower stories and a white-brick facade on its upper stories. Inside, there is of retail space on the lower stories and up to of rentable office space above. The lobby is a two-story space with a ceiling mural painted by Arthur Covey.\n\nThe building was developed by Abe Adelson on the site of several townhouses and apartment buildings. Plans for the building were filed in May 1929, and the building opened on May 1, 1930. It was originally named for the primary tenant, E. R. Squibb & Sons, who occupied 12 floors. Another major tenant, the toy store FAO Schwarz, was housed there from 1931 until 1986. The building was renovated in the late 1980s after FAO Schwarz moved out. The men's store of luxury department store Bergdorf Goodman opened in the building in 1990, across the street from the women's store (located in the Bergdorf Goodman Building).",
+  "sections": {
+   "Architecture": "745 Fifth Avenue is high. Though the building is frequently cited as 32 stories, the Council on Tall Buildings and Urban Habitat cites it as having 34 stories, and other sources give a different value of 35 stories. Albert Buchman and Ely Jacques Kahn designed the building.",
+   "Facade": "The facade was designed in a simple style, with the majority of the decorations on the upper stories. Originally, the lowest six stories were supposed to have a marble facade with scallop ornamentation and fluting. At the time, it was uncommon for commercial buildings in New York City to have marble facades. The main entrance is through an arch made of bronze and marble, and there were originally supposed to be vertically oriented black panels on the lowest stories. The entrance has a cast-nickel canopy and a geometric grille with vertical details, designed in the Art Deco style. The entrance vestibule has rose marble, while the doorways were surrounded by decorative metalwork borders. In the 1980s, the lower-story facade was rebuilt with green marble and black granite panels, accented with metalwork.\nThere are setbacks above the base. The upper stories have a white brick facade with Art Deco details. The color was intended to complement the other buildings that existed at the neighborhood at the time, which also had white facades. According to the historian Christopher Gray, there was speculation that a white facade was used to save money, as Kahn's other designs had multicolored decorations; the original architectural drawings indicate that the building was supposed to have white decorations from the outset. The windows on different stories are separated by spandrel panels with geometric patterns, including plaques of various designs. There are terracotta decorations, which"
+  }
+ },
+ "heights": {
+  "layout": 133.5,
+  "parts": 133.6,
+  "wikidata": 133.0
+ }
+}

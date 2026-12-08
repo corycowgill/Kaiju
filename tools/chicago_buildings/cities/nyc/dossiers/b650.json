@@ -1,0 +1,137 @@
+{
+ "building": "b650",
+ "name": "The Dylan",
+ "osmRef": "way/292834287",
+ "layout": {
+  "xz": [
+   -37.9,
+   326.4
+  ],
+  "heightM": 78.0,
+  "levels": 22,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -28.0,
+    3.0
+   ],
+   [
+    14.5,
+    27.0
+   ],
+   [
+    20.0,
+    17.0
+   ],
+   [
+    18.5,
+    14.5
+   ],
+   [
+    28.0,
+    -3.0
+   ],
+   [
+    -14.5,
+    -26.5
+   ],
+   [
+    -19.0,
+    -18.5
+   ],
+   [
+    -17.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 1560
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Dylan",
+  "addr:housenumber": "309",
+  "addr:street": "5th Avenue",
+  "building": "apartments",
+  "start_date": "2013",
+  "website": "https://www.dylannyc.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/292834289",
+   "poly": [
+    [
+     -15.4,
+     -5.74
+    ],
+    [
+     -18.98,
+     0.41
+    ],
+    [
+     -23.92,
+     7.31
+    ],
+    [
+     1.94,
+     21.72
+    ],
+    [
+     5.69,
+     13.48
+    ],
+    [
+     5.05,
+     13.14
+    ],
+    [
+     8.32,
+     7.48
+    ]
+   ],
+   "top": 137.5,
+   "min": 0.0,
+   "areaM2": 436,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292834292",
+   "poly": [
+    [
+     -20.93,
+     -8.83
+    ],
+    [
+     -28.54,
+     4.74
+    ],
+    [
+     -23.92,
+     7.31
+    ],
+    [
+     -18.98,
+     0.41
+    ],
+    [
+     -15.4,
+     -5.74
+    ]
+   ],
+   "top": 6.0,
+   "min": 0.0,
+   "areaM2": 93,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.34,
+ "partsTopM": 137.5,
+ "heights": {
+  "layout": 78.0,
+  "parts": 137.5
+ }
+}

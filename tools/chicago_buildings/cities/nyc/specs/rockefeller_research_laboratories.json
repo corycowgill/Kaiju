@@ -1,0 +1,71 @@
+{
+ "id": "rockefeller_research_laboratories",
+ "building": "b765",
+ "name": "Rockefeller Research Laboratories",
+ "address": "430 East 67th Street",
+ "replaces": [
+  "b765"
+ ],
+ "heightM": 78.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.0,
+     -19.5
+    ],
+    [
+     -10.0,
+     -9.0
+    ],
+    [
+     -25.0,
+     18.5
+    ],
+    [
+     14.5,
+     40.0
+    ],
+    [
+     30.0,
+     8.5
+    ],
+    [
+     34.0,
+     7.0
+    ],
+    [
+     40.5,
+     -5.0
+    ],
+    [
+     0.5,
+     -26.5
+    ],
+    [
+     2.0,
+     -31.0
+    ],
+    [
+     -15.5,
+     -40.5
+    ]
+   ],
+   "min": 0,
+   "top": 78.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266866302"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

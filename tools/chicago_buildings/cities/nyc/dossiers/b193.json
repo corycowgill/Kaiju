@@ -1,0 +1,179 @@
+{
+ "building": "b193",
+ "name": "International Gem Tower",
+ "osmRef": "way/218333949",
+ "layout": {
+  "xz": [
+   36.5,
+   95.3
+  ],
+  "heightM": 150.5,
+  "levels": 42,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    32.0,
+    -17.5
+   ],
+   [
+    2.0,
+    -32.5
+   ],
+   [
+    -12.0,
+    -6.5
+   ],
+   [
+    -17.5,
+    -9.5
+   ],
+   [
+    -32.0,
+    17.0
+   ],
+   [
+    2.5,
+    36.5
+   ]
+  ],
+  "areaM2": 2216
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "International Gem Tower",
+  "building": "commercial",
+  "height": "140",
+  "start_date": "2013",
+  "building:colour": "silver",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q55525088"
+ },
+ "parts": [
+  {
+   "osm": "way/260071365",
+   "poly": [
+    [
+     -5.9,
+     -28.9
+    ],
+    [
+     -10.42,
+     -20.78
+    ],
+    [
+     -16.38,
+     -10.07
+    ],
+    [
+     -28.11,
+     11.03
+    ],
+    [
+     6.52,
+     30.15
+    ],
+    [
+     11.96,
+     20.37
+    ],
+    [
+     19.13,
+     7.49
+    ],
+    [
+     28.74,
+     -9.79
+    ]
+   ],
+   "top": 140.0,
+   "min": 0.0,
+   "areaM2": 1808,
+   "roof_shape": "flat",
+   "colour": "silver",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/1162840389",
+   "poly": [
+    [
+     -28.11,
+     11.03
+    ],
+    [
+     6.52,
+     30.15
+    ],
+    [
+     3.47,
+     35.64
+    ],
+    [
+     -31.17,
+     16.51
+    ]
+   ],
+   "top": 22.0,
+   "min": 0.0,
+   "areaM2": 248
+  },
+  {
+   "osm": "way/1162840390",
+   "poly": [
+    [
+     -2.27,
+     -35.45
+    ],
+    [
+     19.58,
+     -23.37
+    ],
+    [
+     32.37,
+     -16.32
+    ],
+    [
+     28.74,
+     -9.79
+    ],
+    [
+     -5.9,
+     -28.9
+    ],
+    [
+     -2.94,
+     -34.21
+    ]
+   ],
+   "top": 22.0,
+   "min": 0.0,
+   "areaM2": 296
+  }
+ ],
+ "partsCoverage": 1.06,
+ "partsTopM": 140.0,
+ "wikidata": {
+  "id": "Q55525088",
+  "label": "International Gem Tower",
+  "description": "building in Manhattan",
+  "heightM": [
+   152.7
+  ],
+  "floors": [
+   34
+  ],
+  "year": "2013",
+  "images": [
+   "International Gem Tower in NYC.jpg"
+  ],
+  "commonsCategory": "International Gem Tower"
+ },
+ "heights": {
+  "layout": 150.5,
+  "osm": 140.0,
+  "parts": 140.0,
+  "wikidata": 152.7
+ }
+}

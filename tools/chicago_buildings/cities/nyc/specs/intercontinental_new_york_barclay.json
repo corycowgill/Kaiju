@@ -1,0 +1,120 @@
+{
+ "id": "intercontinental_new_york_barclay",
+ "building": "b1133",
+ "name": "InterContinental New York Barclay",
+ "address": "111 East 48th Street",
+ "replaces": [
+  "b1133"
+ ],
+ "heightM": 45.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4c4b5",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     41.57,
+     -11.5
+    ],
+    [
+     12.21,
+     41.9
+    ],
+    [
+     -4.81,
+     32.62
+    ],
+    [
+     -27.21,
+     20.39
+    ],
+    [
+     -44.33,
+     11.05
+    ],
+    [
+     -14.97,
+     -42.35
+    ],
+    [
+     2.15,
+     -33.0
+    ],
+    [
+     24.54,
+     -20.79
+    ]
+   ],
+   "min": 0.0,
+   "top": 8.0
+  },
+  {
+   "poly": [
+    [
+     -14.97,
+     -42.35
+    ],
+    [
+     -44.33,
+     11.05
+    ],
+    [
+     -27.21,
+     20.39
+    ],
+    [
+     -14.69,
+     -2.39
+    ],
+    [
+     7.71,
+     9.84
+    ],
+    [
+     -4.81,
+     32.62
+    ],
+    [
+     12.21,
+     41.9
+    ],
+    [
+     41.57,
+     -11.5
+    ],
+    [
+     24.54,
+     -20.79
+    ],
+    [
+     16.61,
+     -6.35
+    ],
+    [
+     -5.79,
+     -18.57
+    ],
+    [
+     2.15,
+     -33.0
+    ]
+   ],
+   "min": 8.0,
+   "top": 45.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/144919873",
+  "Wikidata Q6044880",
+  "Wikipedia: InterContinental New York Barclay Hotel"
+ ],
+ "review": "OSM colour #C4C4B5."
+}

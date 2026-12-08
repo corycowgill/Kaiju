@@ -1,0 +1,74 @@
+{
+ "id": "block_b285",
+ "building": "b285",
+ "name": "46-15 Center Boulevard",
+ "address": "46-15 Center Boulevard",
+ "replaces": [
+  "b285"
+ ],
+ "heightM": 129.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c8c0b0",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.0,
+     -20.0
+    ],
+    [
+     -18.0,
+     -24.5
+    ],
+    [
+     -17.5,
+     -22.5
+    ],
+    [
+     -20.5,
+     -22.0
+    ],
+    [
+     -14.5,
+     17.0
+    ],
+    [
+     -10.0,
+     16.5
+    ],
+    [
+     -8.5,
+     18.5
+    ],
+    [
+     16.0,
+     25.0
+    ],
+    [
+     19.0,
+     12.0
+    ],
+    [
+     3.0,
+     8.0
+    ]
+   ],
+   "min": 0,
+   "top": 129.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/281336843"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

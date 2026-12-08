@@ -1,0 +1,62 @@
+{
+ "building": "b1359",
+ "name": "",
+ "osmRef": "relation/3563188",
+ "layout": {
+  "xz": [
+   18.6,
+   -56.4
+  ],
+  "heightM": 41.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -16.0,
+    6.5
+   ],
+   [
+    3.5,
+    17.5
+   ],
+   [
+    7.5,
+    10.5
+   ],
+   [
+    5.5,
+    9.5
+   ],
+   [
+    14.5,
+    -7.5
+   ],
+   [
+    -1.5,
+    -16.5
+   ],
+   [
+    -11.0,
+    2.0
+   ],
+   [
+    -13.0,
+    1.0
+   ]
+  ],
+  "areaM2": 526
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "205",
+  "addr:street": "West 54th Street",
+  "building": "yes",
+  "height": "41.2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 41.0,
+  "osm": 41.2
+ }
+}

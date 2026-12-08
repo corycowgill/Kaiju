@@ -1,0 +1,58 @@
+{
+ "id": "buckley_school",
+ "building": "b1632",
+ "name": "Buckley School",
+ "address": "",
+ "replaces": [
+  "b1632"
+ ],
+ "heightM": 31.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     22.0,
+     -23.0
+    ],
+    [
+     15.0,
+     -26.5
+    ],
+    [
+     0.5,
+     -0.5
+    ],
+    [
+     -6.5,
+     -4.5
+    ],
+    [
+     -21.5,
+     22.5
+    ],
+    [
+     -7.0,
+     29.5
+    ]
+   ],
+   "min": 0,
+   "top": 31.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266877325",
+  "Wikidata Q4983369",
+  "Wikipedia: Buckley School (New York City)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

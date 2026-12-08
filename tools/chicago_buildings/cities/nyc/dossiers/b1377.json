@@ -1,0 +1,160 @@
+{
+ "building": "b1377",
+ "name": "",
+ "osmRef": "way/265345827",
+ "layout": {
+  "xz": [
+   232.2,
+   -75.3
+  ],
+  "heightM": 40.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -42.5,
+    -16.5
+   ],
+   [
+    -37.5,
+    -13.5
+   ],
+   [
+    -30.5,
+    -26.0
+   ],
+   [
+    -41.5,
+    -5.5
+   ],
+   [
+    -30.5,
+    0.0
+   ],
+   [
+    -21.0,
+    -17.5
+   ],
+   [
+    -17.5,
+    -16.0
+   ],
+   [
+    -26.5,
+    -1.5
+   ],
+   [
+    -13.5,
+    5.0
+   ],
+   [
+    -6.5,
+    -9.5
+   ],
+   [
+    -3.5,
+    -8.0
+   ],
+   [
+    -13.0,
+    9.0
+   ],
+   [
+    -8.5,
+    11.5
+   ],
+   [
+    -4.5,
+    5.0
+   ],
+   [
+    4.5,
+    10.0
+   ],
+   [
+    9.5,
+    1.0
+   ],
+   [
+    13.0,
+    2.5
+   ],
+   [
+    7.5,
+    13.0
+   ],
+   [
+    17.5,
+    18.5
+   ],
+   [
+    20.5,
+    12.5
+   ],
+   [
+    27.0,
+    16.0
+   ],
+   [
+    21.5,
+    26.5
+   ],
+   [
+    33.5,
+    33.0
+   ],
+   [
+    46.5,
+    8.5
+   ],
+   [
+    -27.5,
+    -30.5
+   ],
+   [
+    -32.0,
+    -34.5
+   ]
+  ],
+  "areaM2": 2015
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "67.8",
+  "wikidata": "Q22329555",
+  "wikipedia": "en:550 Park Avenue"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q22329555",
+  "label": "550 Park Avenue",
+  "description": "residential coop building in Manhattan, New York",
+  "year": "1917",
+  "architect": [
+   "J.E.R. Carpenter"
+  ],
+  "images": [
+   "550 Park Avenue @ E 62nd Street, Lenox Hill, Upper East Side, Manhattan.jpg"
+  ],
+  "commonsCategory": "550 Park Avenue",
+  "enwiki": "550 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "550 Park Avenue",
+  "infoboxImage": "550 Park Avenue @ E 62nd Street, Lenox Hill, Upper East Side, Manhattan.jpg",
+  "infobox": {
+   "architect": "J.E.R. Carpenter",
+   "architectural_style": "Neo-classicism",
+   "floor_count": "17",
+   "top_floor": "|floor_count = 17",
+   "completion_date": "December 11, 1917"
+  },
+  "lead": "550 Park Avenue is a luxury apartment building on Park Avenue on the Upper East Side of Manhattan, New York City, United States.\n\n550 Park Avenue was designed by J.E.R. Carpenter. The 17-floor building was completed on December 11, 1917 and converted to a cooperative in 1952 with only 32 apartments. It sits next to the Browning School."
+ },
+ "heights": {
+  "layout": 40.5,
+  "osm": 67.8
+ }
+}

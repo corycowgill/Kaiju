@@ -1,0 +1,57 @@
+{
+ "building": "b302",
+ "name": "EVEN Hotel Midtown East",
+ "osmRef": "way/265883452",
+ "layout": {
+  "xz": [
+   179.7,
+   214.4
+  ],
+  "heightM": 127.5,
+  "levels": 35,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -17.5,
+    8.0
+   ],
+   [
+    2.5,
+    19.0
+   ],
+   [
+    14.5,
+    -2.5
+   ],
+   [
+    2.5,
+    -9.0
+   ],
+   [
+    5.5,
+    -14.0
+   ],
+   [
+    -2.5,
+    -18.5
+   ]
+  ],
+  "areaM2": 612
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "EVEN Hotel Midtown East",
+  "addr:housenumber": "219",
+  "addr:street": "East 44th Street",
+  "building": "hotel",
+  "height": "126.2",
+  "website": "https://ozmoving.com/new-york/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 127.5,
+  "osm": 126.2
+ }
+}

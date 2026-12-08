@@ -1,0 +1,354 @@
+{
+ "building": "b351",
+ "name": "Trump Plaza Apartments",
+ "osmRef": "way/266237537",
+ "layout": {
+  "xz": [
+   291.0,
+   -39.1
+  ],
+  "heightM": 118.0,
+  "levels": 33,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    26.0,
+    -17.5
+   ],
+   [
+    12.0,
+    -28.0
+   ],
+   [
+    2.5,
+    -11.0
+   ],
+   [
+    -7.5,
+    -16.5
+   ],
+   [
+    -15.5,
+    -1.5
+   ],
+   [
+    -5.5,
+    4.0
+   ],
+   [
+    -7.0,
+    15.5
+   ],
+   [
+    -13.5,
+    27.0
+   ],
+   [
+    -8.0,
+    30.0
+   ],
+   [
+    -7.5,
+    28.5
+   ],
+   [
+    -0.5,
+    30.5
+   ]
+  ],
+  "areaM2": 1123
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Trump Plaza Apartments",
+  "addr:housenumber": "167",
+  "addr:street": "East 61st Street",
+  "building": "apartments",
+  "height": "9",
+  "building:levels": "2",
+  "start_date": "1984",
+  "building:colour": "#BFB697",
+  "roof:shape": "flat",
+  "wikidata": "Q38252100",
+  "wikipedia": "en:Trump Plaza (New York City)"
+ },
+ "parts": [
+  {
+   "osm": "way/266237537",
+   "poly": [
+    [
+     -0.46,
+     31.65
+    ],
+    [
+     -1.23,
+     32.74
+    ],
+    [
+     -1.77,
+     33.21
+    ],
+    [
+     -2.56,
+     33.46
+    ],
+    [
+     -3.31,
+     33.36
+    ],
+    [
+     -4.01,
+     33.08
+    ],
+    [
+     -13.47,
+     27.94
+    ],
+    [
+     -7.68,
+     15.97
+    ],
+    [
+     -6.81,
+     3.91
+    ],
+    [
+     -15.41,
+     -0.66
+    ],
+    [
+     -7.02,
+     -16.13
+    ],
+    [
+     2.95,
+     -10.36
+    ],
+    [
+     12.25,
+     -27.19
+    ],
+    [
+     25.96,
+     -19.67
+    ],
+    [
+     26.42,
+     -19.14
+    ],
+    [
+     26.6,
+     -18.57
+    ],
+    [
+     26.62,
+     -17.95
+    ],
+    [
+     26.44,
+     -17.19
+    ],
+    [
+     25.92,
+     -16.05
+    ]
+   ],
+   "top": 9.0,
+   "min": 0.0,
+   "areaM2": 1189,
+   "roof_shape": "flat",
+   "colour": "#BFB697",
+   "roof_material": "concrete",
+   "name": "Trump Plaza Apartments"
+  },
+  {
+   "osm": "way/157892236",
+   "poly": [
+    [
+     6.42,
+     10.36
+    ],
+    [
+     7.94,
+     7.54
+    ],
+    [
+     8.97,
+     8.09
+    ],
+    [
+     13.31,
+     -0.02
+    ],
+    [
+     12.46,
+     -0.48
+    ],
+    [
+     13.89,
+     -3.03
+    ],
+    [
+     16.57,
+     -5.11
+    ],
+    [
+     17.49,
+     -3.94
+    ],
+    [
+     20.53,
+     -6.44
+    ],
+    [
+     11.39,
+     -18.18
+    ],
+    [
+     7.93,
+     -15.49
+    ],
+    [
+     8.76,
+     -14.43
+    ],
+    [
+     2.72,
+     -9.73
+    ],
+    [
+     -6.49,
+     -15.02
+    ],
+    [
+     -12.78,
+     -4.18
+    ],
+    [
+     -11.78,
+     -3.61
+    ],
+    [
+     -13.23,
+     -1.11
+    ],
+    [
+     -10.67,
+     0.36
+    ],
+    [
+     -11.11,
+     1.11
+    ],
+    [
+     -5.19,
+     4.53
+    ],
+    [
+     -5.65,
+     11.76
+    ],
+    [
+     -7.22,
+     11.66
+    ],
+    [
+     -7.48,
+     15.54
+    ],
+    [
+     7.67,
+     16.51
+    ],
+    [
+     7.88,
+     13.23
+    ],
+    [
+     6.19,
+     13.13
+    ]
+   ],
+   "top": 110.0,
+   "min": 9.0,
+   "areaM2": 627,
+   "roof_shape": "flat",
+   "colour": "#BFB697",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/159017106",
+   "poly": [
+    [
+     -6.23,
+     -10.29
+    ],
+    [
+     7.41,
+     -2.58
+    ],
+    [
+     3.48,
+     4.32
+    ],
+    [
+     -10.17,
+     -3.38
+    ]
+   ],
+   "top": 120.0,
+   "min": 110.0,
+   "areaM2": 125,
+   "roof_shape": "flat",
+   "colour": "#BFB697",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.06,
+ "partsTopM": 120.0,
+ "wikidata": {
+  "id": "Q38252100",
+  "label": "Trump Plaza",
+  "description": "residential skyscraper in Manhattan, New York",
+  "heightM": [
+   336.0
+  ],
+  "floors": [
+   36
+  ],
+  "year": "1982",
+  "architect": [
+   "Philip Birnbaum"
+  ],
+  "images": [
+   "Trump Plaza NYC.jpg"
+  ],
+  "enwiki": "Trump Plaza (New York City)"
+ },
+ "wikipedia": {
+  "title": "Trump Plaza (New York City)",
+  "infoboxImage": "Trump Plaza NYC.jpg",
+  "infobox": {
+   "architect": "Philip Birnbaum",
+   "architecture_firm": "| developer =",
+   "architectural_style": "| classification =",
+   "floor_count": "36",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "| opened_date = March 1984",
+   "material": "| size ="
+  },
+  "lead": "Trump Plaza is a 36-story cooperative apartment and retail building at 167 East 61st Street on the Upper East Side of Manhattan, New York City. The property, designed by \nPhilip Birnbaum and named after Donald Trump, opened in 1984 at a cost of $125 million.",
+  "sections": {
+   "Architecture": "Trump Plaza was designed by Philip Birnbaum and was built out in a Y-shape. The structure is made of limestone, glass, and metal, and includes five apartments on each floor, while the building includes a total of . Trump, who sometimes exaggerated the number of floors in his buildings, stated that Trump Plaza was 39 stories high while it is actually 36 stories. \nBirnbaum was subsequently hired to design a nearby high-rise condominium known as the Savoy, diagonally opposite Trump Plaza. Birnbaum gave the Savoy a similar design to Trump Plaza, as he envisioned the buildings as the gateway to upper Third Avenue. In April 1984, Trump sued Birnbaum and Morton Olshan, the owner of the Savoy, for $60 million for allegedly copying Trump Plaza's design. A settlement was reached in October 1984, after Olshan agreed to have his building redesigned mid-construction."
+  }
+ },
+ "heights": {
+  "layout": 118.0,
+  "osm": 9.0,
+  "parts": 120.0,
+  "wikidata": 336.0
+ }
+}

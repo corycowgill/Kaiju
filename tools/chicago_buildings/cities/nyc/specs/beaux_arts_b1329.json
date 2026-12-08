@@ -1,0 +1,78 @@
+{
+ "id": "beaux_arts_b1329",
+ "building": "b1329",
+ "name": "Beaux Arts",
+ "address": "310 East 44th Street",
+ "replaces": [
+  "b1329"
+ ],
+ "heightM": 50.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -2.0,
+     -18.5
+    ],
+    [
+     -25.0,
+     -31.0
+    ],
+    [
+     -32.5,
+     -17.5
+    ],
+    [
+     -28.0,
+     -15.0
+    ],
+    [
+     -35.0,
+     -2.0
+    ],
+    [
+     -21.5,
+     5.5
+    ],
+    [
+     -19.0,
+     0.5
+    ],
+    [
+     27.5,
+     26.5
+    ],
+    [
+     39.5,
+     5.0
+    ],
+    [
+     29.0,
+     1.5
+    ],
+    [
+     -3.5,
+     -16.5
+    ]
+   ],
+   "min": 0,
+   "top": 50.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265516392",
+  "Wikidata Q107015084",
+  "Wikipedia: Beaux-Arts Apartments"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

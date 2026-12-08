@@ -1,0 +1,99 @@
+{
+ "building": "b1218",
+ "name": "Universal Building",
+ "osmRef": "way/265260805",
+ "layout": {
+  "xz": [
+   -63.7,
+   312.0
+  ],
+  "heightM": 47.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x8 (area-weighted)",
+  "footprint": [
+   [
+    -48.0,
+    -10.5
+   ],
+   [
+    -37.5,
+    -6.5
+   ],
+   [
+    -32.5,
+    -15.5
+   ],
+   [
+    -31.5,
+    -15.0
+   ],
+   [
+    -36.0,
+    -6.5
+   ],
+   [
+    17.5,
+    22.0
+   ],
+   [
+    15.5,
+    26.0
+   ],
+   [
+    20.0,
+    28.5
+   ],
+   [
+    21.5,
+    26.0
+   ],
+   [
+    23.5,
+    27.0
+   ],
+   [
+    22.0,
+    29.5
+   ],
+   [
+    32.5,
+    35.5
+   ],
+   [
+    34.0,
+    32.5
+   ],
+   [
+    36.5,
+    34.0
+   ],
+   [
+    50.0,
+    10.5
+   ],
+   [
+    -35.5,
+    -37.0
+   ],
+   [
+    -49.0,
+    -13.0
+   ]
+  ],
+  "areaM2": 2664
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Universal Building",
+  "addr:housenumber": "16",
+  "addr:street": "West 32nd Street",
+  "building": "yes",
+  "height": "51.2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0,
+  "osm": 51.2
+ }
+}

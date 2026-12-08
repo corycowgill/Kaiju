@@ -1,0 +1,141 @@
+{
+ "building": "b726",
+ "name": "Hilton Garden Inn",
+ "osmRef": "way/265301998",
+ "layout": {
+  "xz": [
+   -55.9,
+   244.5
+  ],
+  "heightM": 69.0,
+  "levels": 19,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -35.5,
+    11.5
+   ],
+   [
+    -2.0,
+    29.0
+   ],
+   [
+    8.5,
+    9.5
+   ],
+   [
+    20.5,
+    15.0
+   ],
+   [
+    32.0,
+    -5.5
+   ],
+   [
+    21.0,
+    -12.0
+   ],
+   [
+    23.5,
+    -18.0
+   ],
+   [
+    -3.0,
+    -32.5
+   ],
+   [
+    -17.5,
+    -6.0
+   ],
+   [
+    -24.5,
+    -8.5
+   ]
+  ],
+  "areaM2": 2123
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hilton Garden Inn",
+  "addr:housenumber": "63",
+  "addr:street": "West 35th Street",
+  "building": "yes",
+  "height": "87.3",
+  "building:levels": "31",
+  "website": "https://www.hilton.com/en/hotels/nyctfgi-hilton-garden-inn-new-york-west-35th-street/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/292840084",
+   "poly": [
+    [
+     32.6,
+     -5.56
+    ],
+    [
+     20.52,
+     -11.97
+    ],
+    [
+     18.95,
+     -9.11
+    ],
+    [
+     11.96,
+     3.66
+    ],
+    [
+     23.95,
+     10.22
+    ],
+    [
+     30.92,
+     -2.49
+    ]
+   ],
+   "top": 51.0,
+   "min": 0.0,
+   "areaM2": 245,
+   "roof_shape": "flat",
+   "colour": "#A07F5C",
+   "roof_material": "concrete",
+   "name": "Holiday Inn Express"
+  },
+  {
+   "osm": "way/292840087",
+   "poly": [
+    [
+     18.95,
+     -9.11
+    ],
+    [
+     30.92,
+     -2.49
+    ],
+    [
+     23.95,
+     10.22
+    ],
+    [
+     11.96,
+     3.66
+    ]
+   ],
+   "top": 55.0,
+   "min": 51.0,
+   "areaM2": 199,
+   "roof_shape": "flat",
+   "colour": "#A07F5C",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.12,
+ "partsTopM": 55.0,
+ "heights": {
+  "layout": 69.0,
+  "osm": 87.3,
+  "parts": 55.0
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "building": "b1054",
+ "name": "",
+ "osmRef": "way/269232132",
+ "layout": {
+  "xz": [
+   33.7,
+   -341.5
+  ],
+  "heightM": 52.5,
+  "levels": 15,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    21.5,
+    -3.5
+   ],
+   [
+    -8.0,
+    -20.5
+   ],
+   [
+    -21.5,
+    3.5
+   ],
+   [
+    8.5,
+    20.0
+   ]
+  ],
+  "areaM2": 928
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "135",
+  "addr:street": "West 70th Street",
+  "building": "yes",
+  "height": "52.5",
+  "wikidata": "Q7263865"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7263865",
+  "label": "Pythian Temple",
+  "description": "building in Manhattan, United States of America",
+  "style": [
+   "Egyptian Revival architecture"
+  ],
+  "images": [
+   "The Pythian.jpg"
+  ],
+  "commonsCategory": "Pythian Temple (New York City)",
+  "enwiki": "Pythian Temple (New York City)"
+ },
+ "wikipedia": {
+  "title": "Pythian Temple (New York City)",
+  "infoboxImage": "Pythian Temple New York.jpg",
+  "infobox": {
+   "architect": "Thomas W. Lamb",
+   "architectural_style": "Egyptian Revival and Art Deco"
+  },
+  "lead": "The Pythian Temple is a historic Knights of Pythias building at 135 West 70th Street between Columbus Avenue and Broadway in the Lincoln Square neighborhood of Manhattan, New York City. It was built in 1927 to serve as a meeting place for the 120 Pythian lodges of New York City, and later for many years housed a recording studio. Today it is an 88-unit luxury condominium building known as The Pythian.",
+  "sections": {
+   "Architecture": "The building is a flamboyant Egyptian Revival Temple in Art Deco style. It was designed by Thomas W. Lamb, an architect noted for designing theaters. He created \"a midblock facade of movie-set Egyptian forms, seated Pharaonic figures, polychrome columns and a setback arrangement...Inside, there were 13 lodge rooms and an auditorium decorated in a striking Egyptian manner.\" The theater had Broadway-quality staging facilities for the fraternal association's professionally produced pageants. The building also had a gym and a bowling alley.\nIn 2009, the architectural historian Christopher Gray wrote in The New York Times:\nThe Pythian Temple's ground-floor colonnade, with Assyrian-type heads, is centered on a brilliantly glazed blue terra-cotta entry pavilion. The windowless middle section steps back at about 100 feet up, with four seated Pharaonic figures similar to those of Ramses II at Abu Simbel. Two more setbacks rise to a highly colored Egyptian-style colonnade, and to giant urns carried by teams of yellow, red and green oxen. In a rendering, the urns are lighted with fires. Published photographs of the lobby show a double-height space in what appears to be polished black marble, with Egyptian decor, like a winged orb, or perhaps Isis, over the doorway."
+  }
+ },
+ "heights": {
+  "layout": 52.5,
+  "osm": 52.5
+ }
+}

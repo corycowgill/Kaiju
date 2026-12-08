@@ -1,0 +1,413 @@
+{
+ "building": "b448",
+ "name": "Candler Building",
+ "osmRef": "way/266143308",
+ "layout": {
+  "xz": [
+   -87.6,
+   119.8
+  ],
+  "heightM": 104.0,
+  "levels": 29,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    25.0,
+    -20.5
+   ],
+   [
+    4.0,
+    -32.0
+   ],
+   [
+    -25.0,
+    20.5
+   ],
+   [
+    -18.5,
+    24.5
+   ],
+   [
+    -4.0,
+    -1.5
+   ],
+   [
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -2.0
+   ],
+   [
+    11.5,
+    4.5
+   ]
+  ],
+  "areaM2": 934
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Candler Building",
+  "addr:housenumber": "220",
+  "addr:street": "West 42nd Street",
+  "building": "yes",
+  "start_date": "1914",
+  "architect": "Willauer, Shape & Bready",
+  "wikidata": "Q5031982",
+  "wikipedia": "en:Candler Building (New York City)",
+  "heritage": "2"
+ },
+ "parts": [
+  {
+   "osm": "way/293001888",
+   "poly": [
+    [
+     7.65,
+     -14.03
+    ],
+    [
+     7.49,
+     -13.95
+    ],
+    [
+     7.4,
+     -13.81
+    ],
+    [
+     7.38,
+     -13.64
+    ],
+    [
+     7.46,
+     -13.48
+    ],
+    [
+     7.6,
+     -13.38
+    ],
+    [
+     7.78,
+     -13.37
+    ],
+    [
+     7.93,
+     -13.45
+    ],
+    [
+     8.02,
+     -13.57
+    ],
+    [
+     8.03,
+     -13.78
+    ],
+    [
+     7.97,
+     -13.93
+    ],
+    [
+     7.82,
+     -14.01
+    ]
+   ],
+   "top": 122.0,
+   "min": 0.0,
+   "areaM2": 0,
+   "roof_shape": "flat",
+   "material": "metal",
+   "roof_material": "metal"
+  },
+  {
+   "osm": "way/293001891",
+   "poly": [
+    [
+     3.63,
+     -32.2
+    ],
+    [
+     5.72,
+     -31.06
+    ],
+    [
+     8.02,
+     -29.82
+    ],
+    [
+     9.06,
+     -29.25
+    ],
+    [
+     14.62,
+     -26.22
+    ],
+    [
+     20.32,
+     -23.12
+    ],
+    [
+     21.3,
+     -22.59
+    ],
+    [
+     23.27,
+     -21.52
+    ],
+    [
+     25.37,
+     -20.38
+    ],
+    [
+     22.23,
+     -14.65
+    ],
+    [
+     14.65,
+     -0.84
+    ],
+    [
+     12.68,
+     2.8
+    ],
+    [
+     11.86,
+     4.29
+    ],
+    [
+     7.6,
+     1.97
+    ],
+    [
+     -2.29,
+     -3.44
+    ],
+    [
+     -5.64,
+     -5.39
+    ],
+    [
+     -9.77,
+     -7.77
+    ],
+    [
+     -6.95,
+     -12.9
+    ],
+    [
+     0.6,
+     -26.67
+    ],
+    [
+     1.46,
+     -28.24
+    ]
+   ],
+   "top": 82.0,
+   "min": 0.0,
+   "areaM2": 694,
+   "roof_shape": "flat",
+   "colour": "#EEE8CE",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293002941",
+   "poly": [
+    [
+     -25.55,
+     21.01
+    ],
+    [
+     -18.08,
+     25.21
+    ],
+    [
+     -2.29,
+     -3.44
+    ],
+    [
+     -5.64,
+     -5.39
+    ],
+    [
+     -9.77,
+     -7.77
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 282,
+   "roof_shape": "flat",
+   "colour": "#EEE8CE",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293001895",
+   "poly": [
+    [
+     0.6,
+     -26.67
+    ],
+    [
+     -6.95,
+     -12.9
+    ],
+    [
+     -2.74,
+     -10.55
+    ],
+    [
+     -5.64,
+     -5.39
+    ],
+    [
+     -2.29,
+     -3.44
+    ],
+    [
+     7.6,
+     1.97
+    ],
+    [
+     10.48,
+     -3.16
+    ],
+    [
+     14.65,
+     -0.84
+    ],
+    [
+     22.23,
+     -14.65
+    ],
+    [
+     18.18,
+     -16.88
+    ],
+    [
+     21.3,
+     -22.59
+    ],
+    [
+     20.32,
+     -23.12
+    ],
+    [
+     14.62,
+     -26.22
+    ],
+    [
+     9.06,
+     -29.25
+    ],
+    [
+     8.02,
+     -29.82
+    ],
+    [
+     4.95,
+     -24.24
+    ]
+   ],
+   "top": 92.0,
+   "min": 82.0,
+   "areaM2": 576,
+   "roof_shape": "flat",
+   "colour": "#EEE8CE",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293001885",
+   "poly": [
+    [
+     1.06,
+     -25.27
+    ],
+    [
+     -5.65,
+     -13.31
+    ],
+    [
+     -1.38,
+     -10.93
+    ],
+    [
+     -4.28,
+     -5.77
+    ],
+    [
+     7.21,
+     0.62
+    ],
+    [
+     10.09,
+     -4.52
+    ],
+    [
+     14.22,
+     -2.22
+    ],
+    [
+     20.95,
+     -14.2
+    ],
+    [
+     16.82,
+     -16.5
+    ],
+    [
+     19.64,
+     -21.52
+    ],
+    [
+     8.16,
+     -27.92
+    ],
+    [
+     5.34,
+     -22.89
+    ]
+   ],
+   "top": 103.9,
+   "min": 92.0,
+   "areaM2": 466,
+   "roof_shape": "hipped",
+   "roof_height": "10",
+   "colour": "#EEE8CE",
+   "roof_colour": "#497AC6"
+  }
+ ],
+ "partsCoverage": 1.04,
+ "partsTopM": 122.0,
+ "wikidata": {
+  "id": "Q5031982",
+  "label": "Candler Building",
+  "description": "historic skyscraper located in Times Square, Manhattan, New York, New York",
+  "floors": [
+   24
+  ],
+  "architect": [
+   "Willauer, Shape & Bready"
+  ],
+  "images": [
+   "Candler-building.jpg"
+  ],
+  "commonsCategory": "Candler Building (New York City)",
+  "enwiki": "Candler Building (New York City)"
+ },
+ "wikipedia": {
+  "title": "Candler Building (New York City)",
+  "infoboxImage": "42nd St 7th 8th Avs Mid td (2018-05-18) 13 - Candler Building.jpg",
+  "infobox": {
+   "architect": "Willauer, Shape and Bready"
+  },
+  "lead": "uilding consists of two sections: a 24-story rectangular tower to the north, facing 42nd Street, and a shorter 17-story rear wing to the south, facing 41st Street. The tower section was originally flanked by five-story wings and was designed with a marble and terracotta facade; the terracotta has since been replaced with cast stone. The rear wing contains a brick facade. On 42nd Street, the facade is divided vertically into five bays; a loggia spans the three central bays. The building contains an emergency-exit staircase to the south, which is structurally separate from the rest of the building. The rear wing originally contained the Candler Theatre (later Sam H. Harris Theatre). The remainder of the building contained showrooms and offices.\nThe site of the Candler Building was cleared beginning in February 1912 and the building opened the next year. For several decades, the Candler Building largely housed entertainment firms. The Candler family owned the building until 1947, when it began to go through a series of sales. Charles F. Noyes acquired the building in 1965 and renovated it, then marketed the rear wing to garment firms. The building's upper floors were sealed in the 1970s due to a lack of tenants. Former New York City government official Michael J. Lazar acquired the Candler Building at a foreclosure proceeding in 1980 and leased the space to city agencies, prompting a corruption investigation. The building was renovated again in the late 1990s following a second foreclosure, and its space was leased to SFX Entertainment and McDonald's until 2020. During the 2020s, the building's commercial space was briefly used as a shelter for asylum seekers before becoming a store; the structure's owner proposed converting the upper stories into a hotel, then apartments.",
+  "sections": {
+   "Architecture": "The Candler Building was developed for Coca-Cola Company owner Asa Griggs Candler. It was designed by the firm of Willauer, Shape and Bready, which was composed of Arthur E. Willauer, George Lee Bready, and Robert Shape. The building is designed in the Spanish Renaissance style. According to architectural historian Christopher Gray, the Candler Building may have been the first high-rise building in New York City with a fireproof emergency staircase. The Candler Building was one of the last high-rises in New York City to be built before the passage of the 1916 Zoning Resolution, which influenced the development of \"stepped-tower\" skyscrapers with setbacks."
+  }
+ },
+ "heights": {
+  "layout": 104.0,
+  "parts": 122.0
+ }
+}

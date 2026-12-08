@@ -1,0 +1,54 @@
+{
+ "building": "b1250",
+ "name": "",
+ "osmRef": "way/265353527",
+ "layout": {
+  "xz": [
+   -83.2,
+   -132.0
+  ],
+  "heightM": 46.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -20.5,
+    -25.0
+   ],
+   [
+    -35.5,
+    1.5
+   ],
+   [
+    17.5,
+    31.0
+   ],
+   [
+    35.5,
+    -1.5
+   ],
+   [
+    16.0,
+    -12.5
+   ],
+   [
+    12.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 1992
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "423",
+  "addr:street": "West 55th Street",
+  "building": "yes",
+  "height": "45.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 46.0,
+  "osm": 45.8
+ }
+}

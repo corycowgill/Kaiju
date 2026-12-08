@@ -1,0 +1,84 @@
+{
+ "building": "b312",
+ "name": "Franklin National Bank Building",
+ "osmRef": "way/265345339",
+ "layout": {
+  "xz": [
+   196.8,
+   0.5
+  ],
+  "heightM": 125.0,
+  "levels": 35,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    22.5,
+    -9.0
+   ],
+   [
+    4.5,
+    -18.5
+   ],
+   [
+    -9.5,
+    7.0
+   ],
+   [
+    -18.5,
+    2.0
+   ],
+   [
+    -22.5,
+    8.5
+   ],
+   [
+    5.0,
+    22.5
+   ]
+  ],
+  "areaM2": 811
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Franklin National Bank Building",
+  "addr:housenumber": "450",
+  "addr:street": "Park Avenue",
+  "building": "office",
+  "height": "124.3",
+  "building:levels": "33",
+  "start_date": "1972",
+  "building:colour": "#343235",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q17423040"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q17423040",
+  "label": "450 Park Avenue",
+  "description": "skyscraper in New York City",
+  "floors": [
+   33
+  ],
+  "year": "1972",
+  "images": [
+   "450 Park Avenue.jpg"
+  ],
+  "enwiki": "450 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "450 Park Avenue",
+  "infoboxImage": "450 Park Avenue.jpg",
+  "infobox": {
+   "architect": "Emery Roth & Sons",
+   "floor_count": "33",
+   "completion_date": "1972"
+  },
+  "lead": "450 Park Avenue (also known as Franklin National Bank Building) is an office building on Park Avenue in Midtown Manhattan in New York City. The building has 33 floors and is tall.\n\n450 Park Avenue has a steel skeleton with concrete floors. The exterior is dominated by black granite and glass. The building was designed by Emery Roth & Sons and developed by Peter Sharp. Adjacent to the building is a public plaza, a privately owned public space, with benches."
+ },
+ "heights": {
+  "layout": 125.0,
+  "osm": 124.3
+ }
+}

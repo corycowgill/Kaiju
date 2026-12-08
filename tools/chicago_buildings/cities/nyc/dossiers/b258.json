@@ -1,0 +1,166 @@
+{
+ "building": "b258",
+ "name": "Capitol-EMI Building",
+ "osmRef": "way/159839144",
+ "layout": {
+  "xz": [
+   92.2,
+   -37.0
+  ],
+  "heightM": 133.5,
+  "levels": 37,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    2.5,
+    -30.5
+   ],
+   [
+    -0.5,
+    -25.0
+   ],
+   [
+    -6.0,
+    -28.5
+   ],
+   [
+    -15.5,
+    -11.0
+   ],
+   [
+    1.5,
+    -1.5
+   ],
+   [
+    -1.0,
+    2.0
+   ],
+   [
+    11.0,
+    9.0
+   ],
+   [
+    -1.0,
+    32.0
+   ],
+   [
+    3.0,
+    34.0
+   ],
+   [
+    18.0,
+    7.5
+   ],
+   [
+    14.0,
+    5.5
+   ],
+   [
+    26.5,
+    -17.5
+   ]
+  ],
+  "areaM2": 1049
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Capitol-EMI Building",
+  "addr:housenumber": "1370",
+  "addr:street": "6th Avenue",
+  "building": "commercial",
+  "start_date": "1971"
+ },
+ "parts": [
+  {
+   "osm": "way/159839147",
+   "poly": [
+    [
+     -0.19,
+     -32.68
+    ],
+    [
+     -3.66,
+     -26.6
+    ],
+    [
+     -10.01,
+     -30.21
+    ],
+    [
+     -19.91,
+     -12.88
+    ],
+    [
+     -16.77,
+     -11.1
+    ],
+    [
+     13.21,
+     5.91
+    ],
+    [
+     13.83,
+     6.26
+    ],
+    [
+     19.91,
+     -4.38
+    ],
+    [
+     23.79,
+     -11.17
+    ],
+    [
+     16.96,
+     -15.04
+    ],
+    [
+     20.37,
+     -21.02
+    ]
+   ],
+   "top": 143.0,
+   "min": 0.0,
+   "areaM2": 940,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263317333",
+   "poly": [
+    [
+     20.37,
+     -21.02
+    ],
+    [
+     16.96,
+     -15.04
+    ],
+    [
+     23.79,
+     -11.17
+    ],
+    [
+     27.16,
+     -17.17
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 54,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.95,
+ "partsTopM": 143.0,
+ "heights": {
+  "layout": 133.5,
+  "parts": 143.0
+ }
+}

@@ -1,0 +1,268 @@
+{
+ "building": "b68",
+ "name": "Carnegie Hall Tower",
+ "osmRef": "way/265148505",
+ "layout": {
+  "xz": [
+   57.6,
+   -74.8
+  ],
+  "heightM": 229.5,
+  "levels": 64,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    22.0,
+    -22.5
+   ],
+   [
+    7.5,
+    -30.5
+   ],
+   [
+    -22.5,
+    23.0
+   ],
+   [
+    -7.5,
+    30.5
+   ]
+  ],
+  "areaM2": 1016
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Carnegie Hall Tower",
+  "addr:housenumber": "152",
+  "addr:street": "West 57th Street",
+  "building": "yes",
+  "start_date": "1991",
+  "wikidata": "Q1043966",
+  "wikipedia": "en:Carnegie Hall Tower"
+ },
+ "parts": [
+  {
+   "osm": "way/292288738",
+   "poly": [
+    [
+     -17.75,
+     15.89
+    ],
+    [
+     -6.63,
+     -4.05
+    ],
+    [
+     4.42,
+     -23.83
+    ],
+    [
+     19.03,
+     -15.74
+    ],
+    [
+     7.81,
+     4.36
+    ],
+    [
+     -3.14,
+     23.97
+    ]
+   ],
+   "top": 231.0,
+   "min": 0.0,
+   "areaM2": 760,
+   "roof_shape": "flat",
+   "colour": "#9D8E7B",
+   "roof_colour": "#9C9784",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292288734",
+   "poly": [
+    [
+     -17.75,
+     15.89
+    ],
+    [
+     -22.65,
+     13.17
+    ],
+    [
+     -11.53,
+     -6.75
+    ],
+    [
+     -6.63,
+     -4.05
+    ]
+   ],
+   "top": 170.0,
+   "min": 0.0,
+   "areaM2": 128,
+   "roof_shape": "flat",
+   "colour": "#9D8E7B",
+   "roof_colour": "#9C9784",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292288735",
+   "poly": [
+    [
+     -17.75,
+     15.89
+    ],
+    [
+     -19.97,
+     19.86
+    ],
+    [
+     -5.36,
+     27.96
+    ],
+    [
+     -3.14,
+     23.97
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 76,
+   "roof_shape": "flat",
+   "colour": "#9D8E7B",
+   "roof_colour": "#9C9784",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292288736",
+   "poly": [
+    [
+     4.42,
+     -23.83
+    ],
+    [
+     7.74,
+     -29.78
+    ],
+    [
+     22.31,
+     -21.65
+    ],
+    [
+     19.03,
+     -15.74
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 113,
+   "roof_shape": "flat",
+   "colour": "#9D8E7B",
+   "roof_colour": "#9C9784",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292288737",
+   "poly": [
+    [
+     -19.97,
+     19.86
+    ],
+    [
+     -21.08,
+     21.86
+    ],
+    [
+     -6.48,
+     29.96
+    ],
+    [
+     -5.36,
+     27.96
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 38,
+   "roof_shape": "flat",
+   "colour": "#9D8E7B",
+   "roof_colour": "#9C9784",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292288733",
+   "poly": [
+    [
+     -7.26,
+     31.32
+    ],
+    [
+     -6.48,
+     29.96
+    ],
+    [
+     -21.08,
+     21.86
+    ],
+    [
+     -21.9,
+     23.33
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 27,
+   "roof_shape": "flat",
+   "colour": "#9D8E7B",
+   "roof_colour": "#9C9784",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.12,
+ "partsTopM": 231.0,
+ "wikidata": {
+  "id": "Q1043966",
+  "label": "Carnegie Hall Tower",
+  "description": "skyscraper located on 57th Street in New York City",
+  "heightM": [
+   231.0
+  ],
+  "floors": [
+   60
+  ],
+  "year": "1991",
+  "architect": [
+   "César Pelli"
+  ],
+  "style": [
+   "postmodern architecture"
+  ],
+  "images": [
+   "Carnegie Hall Tower.JPG"
+  ],
+  "commonsCategory": "Carnegie Hall Tower",
+  "enwiki": "Carnegie Hall Tower"
+ },
+ "wikipedia": {
+  "title": "Carnegie Hall Tower",
+  "infoboxImage": "Carnegie Hall Tower.JPG",
+  "infobox": {
+   "architect": "César Pelli",
+   "floor_count": "60",
+   "antenna_spire": "| floor_count = 60",
+   "top_floor": "| antenna_spire =",
+   "completion_date": "1991"
+  },
+  "lead": "Carnegie Hall Tower is a skyscraper at 152 West 57th Street in the Midtown Manhattan neighborhood of New York City. Completed in 1990 and designed by César Pelli, the building measures tall with 60 stories. Due to the presence of Carnegie Hall and the Russian Tea Room on adjacent sites, the tower is only wide on 57th Street, making it among the world's most slender skyscrapers at its completion.\n\nCarnegie Hall Tower is designed with a red-and-orange brick facade and cast-concrete decorations, both inspired by the older structure. The tower rises above a six-story base, which contains a setback from 57th Street. The structure has an L-shaped plan through the 42nd floor and a rectangular plan above that story. The superstructure is made of concrete, with a core made of two connected concrete tubes. The building was designed with for offices and for Carnegie Hall's offstage facilities. Each of the upper floors contains between . The design was largely praised by architectural critics upon its completion.\n\nThe site of Carnegie Hall Tower was occupied by the Rembrandt Apartments until 1963, after which it served as a parking lot. In late 1980, the corporation and the New York City government signed a memorandum of understanding, which allowed the potential development of a skyscraper on the lot. Following a failed proposal to combine the lot with another site to the east, Rockrose Development Corporation was selected as the developer in May 1985. Construction began in late 1987 after approvals from various city agencies. After the building opened, the upper floors were marketed to small tenants, and the tower had some of New York City's most expensive office space by the 21st century.",
+  "sections": {
+   "Architecture": "Carnegie Hall Tower was designed by César Pelli and developed by the Rockrose Development Corporation. Brennan Beer Gorman was the architect of record. The tower was built by construction manager HRH Construction. In addition, Robert Rosenwasser Associates was the structural engineer, Cosentini Associates was the mechanical, electrical, and plumbing, and Mesh & Juul Inc. was the lighting engineer. Carnegie Hall Tower is 757&nbsp;feet (231 m) tall and 60 stories high. As planned, it was tall with 59 stories.",
+   "Form and facade": ", at 150 West 57th Street, separates Carnegie Hall Tower and Metropolitan Tower]]\nCarnegie Hall Tower contains a six-story base, above which rises the main tower. On 57th Street, the base of the building is only as tall as the original Carnegie Hall, which is seven stories high. The structure has an L-shaped plan through the 42nd floor, with a frontage of on the north and on the south. There is a single setback on the 43rd floor. Above that, the tower rises as a rectangular slab measuring wide and long. At the time of its completion, Carnegie Hall Tower was one of the world's most slender skyscrapers. As viewed from the west, Carnegie Hall Tower almost completely blocks the view of Metropolitan Tower to the east.\nCarnegie Hall Tower has a red-and-orange brick facade and cast-concrete decorations, both inspired by the older structure. This was a contrast to contemporary buildings that were being built with steel or glass facades. Douglas Davis wrote for Newsweek: \"Unlike the postmoderns, Pelli pushed the new technology of glass, plastic and wafer-thin stone to its limit—part of what he called 'extreme modernism'\". The brick was used to complement the reddish brown Roman brick used in Carnegie Hall. The tower's developers contemplated using oven-fired brick, similar to that used in Carnegie Hall, but ultimately determined that to be too expensive.\nThe facade of the base on 57th Street is made of conventional brick, with three courses of brick corresponding to of height. Accordi"
+  }
+ },
+ "heights": {
+  "layout": 229.5,
+  "parts": 231.0,
+  "wikidata": 231.0
+ }
+}

@@ -1,0 +1,509 @@
+{
+ "building": "b482",
+ "name": "One Riverside Park",
+ "osmRef": "relation/20170382",
+ "layout": {
+  "xz": [
+   -140.7,
+   -278.5
+  ],
+  "heightM": 100.0,
+  "levels": 28,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    18.0,
+    45.5
+   ],
+   [
+    48.0,
+    -8.5
+   ],
+   [
+    -5.5,
+    -38.5
+   ],
+   [
+    -45.5,
+    4.0
+   ],
+   [
+    -46.0,
+    9.0
+   ]
+  ],
+  "areaM2": 4243
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "One Riverside Park",
+  "addr:housenumber": "50",
+  "addr:street": "Riverside Boulevard",
+  "building": "apartments",
+  "height": "99.97",
+  "building:levels": "33",
+  "wikidata": "Q16896186",
+  "website": "https://oneriversidepark.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/1474312597",
+   "poly": [
+    [
+     -13.55,
+     -23.09
+    ],
+    [
+     1.91,
+     -8.55
+    ],
+    [
+     -16.7,
+     11.1
+    ],
+    [
+     -19.18,
+     13.7
+    ],
+    [
+     -34.65,
+     -0.85
+    ],
+    [
+     -31.89,
+     -3.76
+    ],
+    [
+     -16.28,
+     -20.22
+    ]
+   ],
+   "top": 99.97,
+   "min": 0.0,
+   "areaM2": 651,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1474312598",
+   "poly": [
+    [
+     1.91,
+     -8.55
+    ],
+    [
+     7.73,
+     -14.79
+    ],
+    [
+     11.74,
+     -12.56
+    ],
+    [
+     17.78,
+     -18.7
+    ],
+    [
+     -5.59,
+     -31.59
+    ],
+    [
+     -9.37,
+     -27.67
+    ],
+    [
+     -11.54,
+     -29.79
+    ],
+    [
+     -18.54,
+     -22.3
+    ],
+    [
+     -16.28,
+     -20.22
+    ],
+    [
+     -13.55,
+     -23.09
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 375,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1474312599",
+   "poly": [
+    [
+     -40.95,
+     1.67
+    ],
+    [
+     -38.78,
+     3.74
+    ],
+    [
+     -41.85,
+     6.84
+    ],
+    [
+     -8.21,
+     25.11
+    ],
+    [
+     -4.32,
+     17.98
+    ],
+    [
+     -14.78,
+     12.17
+    ],
+    [
+     -16.7,
+     11.1
+    ],
+    [
+     -19.18,
+     13.7
+    ],
+    [
+     -34.65,
+     -0.85
+    ],
+    [
+     -31.89,
+     -3.76
+    ],
+    [
+     -34.04,
+     -5.71
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 318,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1474312601",
+   "poly": [
+    [
+     -16.7,
+     11.1
+    ],
+    [
+     1.91,
+     -8.55
+    ],
+    [
+     7.73,
+     -14.79
+    ],
+    [
+     11.74,
+     -12.56
+    ],
+    [
+     17.78,
+     -18.7
+    ],
+    [
+     -5.59,
+     -31.59
+    ],
+    [
+     -9.37,
+     -27.67
+    ],
+    [
+     -11.54,
+     -29.79
+    ],
+    [
+     -5.11,
+     -36.67
+    ],
+    [
+     24.13,
+     -20.4
+    ],
+    [
+     14.18,
+     -10.21
+    ],
+    [
+     9.13,
+     -13.01
+    ],
+    [
+     1.11,
+     -4.27
+    ],
+    [
+     1.82,
+     -3.61
+    ],
+    [
+     -8.95,
+     7.52
+    ],
+    [
+     -9.66,
+     6.78
+    ],
+    [
+     -14.78,
+     12.17
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 299,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1474312602",
+   "poly": [
+    [
+     -18.54,
+     -22.3
+    ],
+    [
+     -16.28,
+     -20.22
+    ],
+    [
+     -31.89,
+     -3.76
+    ],
+    [
+     -34.04,
+     -5.71
+    ],
+    [
+     -26.2,
+     -14.09
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 68,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1474312603",
+   "poly": [
+    [
+     4.79,
+     23.07
+    ],
+    [
+     -1.45,
+     34.47
+    ],
+    [
+     -40.18,
+     13.12
+    ],
+    [
+     -43.77,
+     11.14
+    ],
+    [
+     -45.13,
+     10.08
+    ],
+    [
+     -45.75,
+     8.88
+    ],
+    [
+     -45.81,
+     7.5
+    ],
+    [
+     -45.06,
+     6.08
+    ],
+    [
+     -40.95,
+     1.67
+    ],
+    [
+     -38.78,
+     3.74
+    ],
+    [
+     -41.85,
+     6.84
+    ],
+    [
+     -8.21,
+     25.11
+    ],
+    [
+     -4.32,
+     17.98
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 347,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1474312604",
+   "poly": [
+    [
+     24.13,
+     -20.4
+    ],
+    [
+     37.97,
+     -12.71
+    ],
+    [
+     44.14,
+     -9.28
+    ],
+    [
+     47.28,
+     -7.53
+    ],
+    [
+     28.55,
+     26.2
+    ],
+    [
+     22.11,
+     37.82
+    ],
+    [
+     21.12,
+     39.62
+    ],
+    [
+     19.33,
+     42.83
+    ],
+    [
+     18.02,
+     45.19
+    ],
+    [
+     14.13,
+     43.06
+    ],
+    [
+     -1.45,
+     34.47
+    ],
+    [
+     4.79,
+     23.07
+    ],
+    [
+     6.66,
+     24.13
+    ],
+    [
+     10.1,
+     18.01
+    ],
+    [
+     20.8,
+     -1.08
+    ],
+    [
+     21.77,
+     -0.56
+    ],
+    [
+     24.04,
+     -4.74
+    ],
+    [
+     14.18,
+     -10.21
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 1348,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1474312600",
+   "poly": [
+    [
+     -8.95,
+     7.52
+    ],
+    [
+     -9.66,
+     6.78
+    ],
+    [
+     -14.78,
+     12.17
+    ],
+    [
+     -4.32,
+     17.98
+    ],
+    [
+     4.79,
+     23.07
+    ],
+    [
+     6.66,
+     24.13
+    ],
+    [
+     10.1,
+     18.01
+    ]
+   ],
+   "top": 3.5,
+   "min": 0.0,
+   "areaM2": 165,
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.84,
+ "partsTopM": 99.97,
+ "wikidata": {
+  "id": "Q16896186",
+  "label": "One Riverside Park",
+  "description": "residential skyscraper in Manhattan, New York",
+  "floors": [
+   33
+  ],
+  "year": "2015",
+  "architect": [
+   "Hill West Architects"
+  ],
+  "images": [
+   "One Riverside Park.jpg"
+  ],
+  "enwiki": "One Riverside Park"
+ },
+ "wikipedia": {
+  "title": "One Riverside Park",
+  "infoboxImage": "One Riverside Park.jpg",
+  "infobox": {
+   "architect": "Goldstein, Hill & West Architects",
+   "floor_count": "33",
+   "roof": "|top_floor =",
+   "top_floor": "|floor_count = 33"
+  },
+  "lead": "One Riverside Park is a skyscraper at 40 Riverside Boulevard in Riverside South, on the Upper West Side neighborhood of Manhattan, New York City. Its name was later changed to 50 Riverside Boulevard following media reports related to the development's \"poor door\". The building consists of 33 floors containing 219 residential units.\n\nThe building was designed by the architectural firm Goldstein, Hill & West Architects, who also designed the Aldyn and the Ashley, also on Riverside Boulevard, plus the Silver Towers Manhattan development. The building has a tunnel linking residents to the La Palestra Athletic Club & Spa next door in the Aldyn."
+ },
+ "heights": {
+  "layout": 100.0,
+  "osm": 99.97,
+  "parts": 99.97
+ }
+}

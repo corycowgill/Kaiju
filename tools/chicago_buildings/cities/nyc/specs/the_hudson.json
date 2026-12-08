@@ -1,0 +1,47 @@
+{
+ "id": "the_hudson",
+ "building": "b747",
+ "name": "The Hudson",
+ "address": "227 West 60th Street",
+ "replaces": [
+  "b747"
+ ],
+ "heightM": 67.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     24.0,
+     -4.0
+    ],
+    [
+     -9.5,
+     -22.5
+    ],
+    [
+     -24.0,
+     4.5
+    ],
+    [
+     9.5,
+     22.5
+    ]
+   ],
+   "min": 0,
+   "top": 67.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269204510"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

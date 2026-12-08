@@ -1,0 +1,91 @@
+{
+ "building": "b1402",
+ "name": "",
+ "osmRef": "way/265260954",
+ "layout": {
+  "xz": [
+   -62.9,
+   298.0
+  ],
+  "heightM": 39.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -14.5,
+    -42.5
+   ],
+   [
+    -43.5,
+    10.0
+   ],
+   [
+    1.5,
+    35.0
+   ],
+   [
+    16.0,
+    9.0
+   ],
+   [
+    29.5,
+    16.0
+   ],
+   [
+    44.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 3551
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "45.8"
+ },
+ "parts": [
+  {
+   "osm": "way/1575579244",
+   "poly": [
+    [
+     -16.72,
+     -37.43
+    ],
+    [
+     -24.26,
+     -41.61
+    ],
+    [
+     -26.34,
+     -37.87
+    ],
+    [
+     -29.87,
+     -31.56
+    ],
+    [
+     -32.49,
+     -26.86
+    ],
+    [
+     -24.91,
+     -22.67
+    ]
+   ],
+   "top": 141.7,
+   "min": 137.0,
+   "areaM2": 146,
+   "roof_shape": "flat",
+   "colour": "#72686A",
+   "roof_colour": "#978F97"
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 141.7,
+ "heights": {
+  "layout": 39.5,
+  "osm": 45.8,
+  "parts": 141.7
+ }
+}

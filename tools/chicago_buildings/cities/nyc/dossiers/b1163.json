@@ -1,0 +1,115 @@
+{
+ "building": "b1163",
+ "name": "",
+ "osmRef": "way/266236253",
+ "layout": {
+  "xz": [
+   257.6,
+   -75.8
+  ],
+  "heightM": 49.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    3.5,
+    -13.5
+   ],
+   [
+    13.0,
+    -8.0
+   ],
+   [
+    4.5,
+    7.5
+   ],
+   [
+    17.5,
+    15.0
+   ],
+   [
+    23.5,
+    4.5
+   ],
+   [
+    18.0,
+    1.0
+   ],
+   [
+    23.0,
+    -8.5
+   ],
+   [
+    28.5,
+    -5.0
+   ],
+   [
+    34.5,
+    -16.0
+   ],
+   [
+    -5.0,
+    -38.0
+   ],
+   [
+    -35.0,
+    16.0
+   ],
+   [
+    -12.5,
+    28.5
+   ],
+   [
+    -5.0,
+    14.5
+   ],
+   [
+    -7.5,
+    13.5
+   ],
+   [
+    -5.0,
+    9.0
+   ],
+   [
+    -3.5,
+    10.0
+   ],
+   [
+    5.5,
+    -6.5
+   ],
+   [
+    1.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 2059
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "563",
+  "addr:street": "Park Avenue",
+  "building": "yes",
+  "height": "47.8",
+  "wikidata": "Q45624697"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q45624697",
+  "label": "563 Park Avenue",
+  "description": "apartment building in Manhattan, New York City, New York, United States",
+  "architect": [
+   "Walter B. Chambers"
+  ],
+  "images": [
+   "563 Park Avenue (8946669115).jpg"
+  ],
+  "commonsCategory": "563 Park Avenue"
+ },
+ "heights": {
+  "layout": 49.0,
+  "osm": 47.8
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "building": "b107",
+ "name": "Tower 49",
+ "osmRef": "way/266010399",
+ "layout": {
+  "xz": [
+   101.2,
+   94.4
+  ],
+  "heightM": 188.0,
+  "levels": 52,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    2.5,
+    -21.5
+   ],
+   [
+    -6.0,
+    -19.0
+   ],
+   [
+    -9.0,
+    -13.5
+   ],
+   [
+    -5.5,
+    -11.0
+   ],
+   [
+    -12.0,
+    1.5
+   ],
+   [
+    -22.5,
+    -4.5
+   ],
+   [
+    -26.0,
+    1.0
+   ],
+   [
+    -23.0,
+    9.5
+   ],
+   [
+    -2.5,
+    21.0
+   ],
+   [
+    6.0,
+    18.5
+   ],
+   [
+    9.0,
+    13.5
+   ],
+   [
+    5.0,
+    11.5
+   ],
+   [
+    12.0,
+    -1.5
+   ],
+   [
+    22.5,
+    4.5
+   ],
+   [
+    25.5,
+    -0.5
+   ],
+   [
+    23.5,
+    -9.5
+   ]
+  ],
+  "areaM2": 1117
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Tower 49",
+  "addr:housenumber": "12",
+  "building": "commercial",
+  "height": "187",
+  "building:levels": "45",
+  "start_date": "1985",
+  "building:colour": "#5B7B71",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q1551686",
+  "wikipedia": "en:Tower 49"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1551686",
+  "label": "Tower 49",
+  "description": "skyscraper in New York City",
+  "heightM": [
+   187.0
+  ],
+  "floors": [
+   45
+  ],
+  "year": "1985",
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "Tower 49-01.jpg"
+  ],
+  "commonsCategory": "Tower 49",
+  "enwiki": "Tower 49"
+ },
+ "wikipedia": {
+  "title": "Tower 49",
+  "infoboxImage": "Tower 49-01.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "architectural_style": "Modern",
+   "floor_count": "45",
+   "completion_date": "1985"
+  },
+  "lead": "Tower 49 is an office skyscraper in the Midtown Manhattan neighborhood of New York City. The lot has frontage on both 48th and 49th Streets between Fifth Avenue and Madison Avenue. The street frontages were offset by about the width of an NYC brownstone lot on both sides.\n\nThe firm of Skidmore, Owings and Merrill devised a \"simple crystalline form\" of two chamfer-cornered masses joined by the central service core and wrapped in blue-tinted mirror glass.\n\nTenants include the Major League Baseball Players Association and Axis Communications. Tower 49 is one of the few buildings to have a registered trademark symbol as part of its official name."
+ },
+ "heights": {
+  "layout": 188.0,
+  "osm": 187.0,
+  "wikidata": 187.0
+ }
+}

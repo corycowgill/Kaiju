@@ -1,0 +1,110 @@
+{
+ "id": "600_madison_avenue",
+ "building": "b639",
+ "name": "600 Madison Avenue",
+ "address": "600 Madison Avenue",
+ "replaces": [
+  "b639"
+ ],
+ "heightM": 98.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#a89c88",
+  "glass": "#3a3f44",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.5,
+     -44.0
+    ],
+    [
+     -29.0,
+     -17.5
+    ],
+    [
+     -7.5,
+     -5.5
+    ],
+    [
+     -6.5,
+     -7.0
+    ],
+    [
+     -1.0,
+     -4.0
+    ],
+    [
+     -2.0,
+     -2.0
+    ],
+    [
+     16.0,
+     8.0
+    ],
+    [
+     13.0,
+     13.0
+    ],
+    [
+     7.0,
+     10.0
+    ],
+    [
+     9.5,
+     6.0
+    ],
+    [
+     4.0,
+     3.0
+    ],
+    [
+     -3.5,
+     4.5
+    ],
+    [
+     -14.0,
+     -2.0
+    ],
+    [
+     -26.0,
+     19.0
+    ],
+    [
+     -10.0,
+     26.5
+    ],
+    [
+     -8.0,
+     24.5
+    ],
+    [
+     0.5,
+     35.5
+    ],
+    [
+     15.0,
+     43.5
+    ],
+    [
+     43.5,
+     -11.5
+    ]
+   ],
+   "min": 0,
+   "top": 98.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265345392"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

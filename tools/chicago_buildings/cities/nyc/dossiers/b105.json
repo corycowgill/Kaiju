@@ -1,0 +1,310 @@
+{
+ "building": "b105",
+ "name": "Olympic Tower",
+ "osmRef": "way/266010393",
+ "layout": {
+  "xz": [
+   117.3,
+   49.1
+  ],
+  "heightM": 189.5,
+  "levels": 53,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    37.0,
+    -14.5
+   ],
+   [
+    24.0,
+    -21.5
+   ],
+   [
+    11.0,
+    2.0
+   ],
+   [
+    -24.0,
+    -17.5
+   ],
+   [
+    -40.5,
+    12.5
+   ],
+   [
+    6.5,
+    38.5
+   ],
+   [
+    7.5,
+    37.0
+   ],
+   [
+    11.5,
+    39.0
+   ],
+   [
+    23.0,
+    18.5
+   ],
+   [
+    20.0,
+    16.5
+   ]
+  ],
+  "areaM2": 2357
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Olympic Tower",
+  "addr:housenumber": "641",
+  "addr:street": "5th Avenue",
+  "building": "commercial",
+  "height": "190",
+  "start_date": "1974",
+  "architect": "Skidmore, Owings & Merrill",
+  "wikidata": "Q510272",
+  "wikipedia": "en:Olympic Tower"
+ },
+ "parts": [
+  {
+   "osm": "way/42496479",
+   "poly": [
+    [
+     6.45,
+     39.42
+    ],
+    [
+     -40.34,
+     13.44
+    ],
+    [
+     -28.01,
+     -8.61
+    ],
+    [
+     -21.54,
+     -4.9
+    ],
+    [
+     11.02,
+     13.17
+    ],
+    [
+     18.73,
+     17.44
+    ],
+    [
+     7.38,
+     37.74
+    ]
+   ],
+   "top": 185.0,
+   "min": 0.0,
+   "areaM2": 1347,
+   "roof_shape": "flat",
+   "colour": "#564F3F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259737953",
+   "poly": [
+    [
+     15.47,
+     5.24
+    ],
+    [
+     11.35,
+     2.96
+    ],
+    [
+     5.92,
+     -0.06
+    ],
+    [
+     0.07,
+     -3.3
+    ],
+    [
+     -17.1,
+     -12.83
+    ],
+    [
+     -21.54,
+     -4.9
+    ],
+    [
+     11.02,
+     13.17
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 338,
+   "roof_shape": "flat",
+   "colour": "#564F3F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279796499",
+   "poly": [
+    [
+     24.37,
+     -20.49
+    ],
+    [
+     11.35,
+     2.96
+    ],
+    [
+     15.47,
+     5.24
+    ],
+    [
+     11.02,
+     13.17
+    ],
+    [
+     18.73,
+     17.44
+    ],
+    [
+     7.38,
+     37.74
+    ],
+    [
+     11.61,
+     40.09
+    ],
+    [
+     23.08,
+     19.4
+    ],
+    [
+     19.89,
+     17.63
+    ],
+    [
+     22.22,
+     13.44
+    ],
+    [
+     37.12,
+     -13.42
+    ]
+   ],
+   "top": 13.0,
+   "min": 0.0,
+   "areaM2": 594,
+   "roof_shape": "flat",
+   "colour": "#564F3F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259737951",
+   "poly": [
+    [
+     -28.01,
+     -8.61
+    ],
+    [
+     -21.54,
+     -4.9
+    ],
+    [
+     -17.1,
+     -12.83
+    ],
+    [
+     -23.62,
+     -16.45
+    ],
+    [
+     -23.74,
+     -16.52
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 68,
+   "roof_shape": "flat",
+   "colour": "#564F3F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/145341292",
+   "poly": [
+    [
+     3.67,
+     31.43
+    ],
+    [
+     -33.1,
+     11.25
+    ],
+    [
+     -25.77,
+     -2.01
+    ],
+    [
+     11.01,
+     18.18
+    ]
+   ],
+   "top": 190.0,
+   "min": 185.0,
+   "areaM2": 636,
+   "roof_shape": "flat",
+   "colour": "#564F3F",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 190.0,
+ "wikidata": {
+  "id": "Q510272",
+  "label": "Olympic Tower",
+  "description": "Skyscraper in Manhattan, New York",
+  "heightM": [
+   221.0
+  ],
+  "floors": [
+   51
+  ],
+  "year": "1974",
+  "images": [
+   "Olympic Tower NY by David Shankbone.JPG"
+  ],
+  "commonsCategory": "Olympic Tower",
+  "enwiki": "Olympic Tower"
+ },
+ "wikipedia": {
+  "title": "Olympic Tower",
+  "infoboxImage": "Olympic Tower NY by David Shankbone.JPG",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "51",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 51",
+   "completion_date": "1974"
+  },
+  "lead": "Olympic Tower is a 51-story, building at 641 and 645 Fifth Avenue, between 51st and 52nd Streets, in the Midtown Manhattan neighborhood of New York City. Designed by Skidmore, Owings & Merrill (SOM), the mixed-use development contains condominium apartments, office space, and retail shops. The tower is named after Olympic Airways, whose president Aristotle Onassis jointly developed the tower with the Arlen Realty and Development Corporation between 1971 and 1974. It was the first skyscraper to be constructed within a special zoning district to encourage retail and mixed-use development along Fifth Avenue.\n\nThe building's glass facade is designed to reflect St. Patrick's Cathedral immediately to the south. The superstructure is made of steel on the lower stories and cast concrete on the upper stories. The first two stories contain a public atrium, Olympic Place, which connects the 51st and 52nd Street facades. The next 19 stories contain office space while the top 30 stories contain 230 condominium apartments. Upon Olympic Tower's completion, architectural writers such as Ada Louise Huxtable and Christopher Gray criticized its design.\n\nConstruction of Olympic Tower dates to the late 1960s, when Best & Co. sought to build an office tower above their store at Fifth Avenue and 51st Street. Morris Lapidus was initially hired for the project, but the plans were changed after the zoning district was created. When the building was completed, wealthy non-American buyers purchased most of its residential units. Crown Acquisitions bought Olympic Tower from its original owners in the 2010s.",
+  "sections": {
+   "Architecture": "Olympic Tower was designed in the International Style by the architectural firm of Skidmore, Owings and Merrill (SOM). It is tall, with 51 stories. Whitson Overcash of SOM was the partner in charge and Paul Baren was the project manager. Other firms involved in Olympic Tower's construction included general contractor Tishman Realty & Construction, mechanical engineer W. A. DiGiacomo & Associates, structural engineer James Ruderman, and zoning and code engineer Max Siegel.",
+   "Form and facade": "The building was the first to take advantage of a special Fifth Avenue zoning district, with retail on the first two floors, followed by offices on the center stories and condominiums on the highest stories. The presence of the zoning district enabled the Fifth Avenue facade of the tower to rise straight up without any setbacks, but setbacks were still required on the 51st and 52nd Street facades. The tower's developers, Arlen Realty and Olympic Airways president Aristotle Onassis, received a zoning variance that exempted them from having to construct a setback on 51st Street. The only setbacks on the tower are on the northern side, facing 52nd Street, where there is a 22-story \"bustle\". At the time of Olympic Tower's completion, it was the tallest building that faced Fifth Avenue without a setback there.\nOlympic Tower has a floor area ratio of 21.6, the maximum permitted in the city when it was completed. The tower received development bonuses in exchange for including a public atrium and for including more than the minimum of retail space that was required for new buildings in the zoning district. In addition to its land lot, the building uses approximately of air development rights above neighboring buildings, giving it a total lot area of approximately . When Olympic Tower was developed, buildings in the densest commercial districts could have a FAR of up to 18, but the tower's development bonuses collectively enabled a 20 percent increase in the maximum FAR.\nThe facade i",
+   "Superstructure": "The superstructure is unconventional in that the lower stories are made of steel while the upper stories are made of cast concrete. Though the superstructure uses conventional methods of steel and concrete construction, the combination of both types of construction is less common. The superstructure for the first 21 stories is composed of structural steel columns and girders, and the floor slabs are covered with reinforced concrete. On the upper 30 stories, the columns and floor slabs are made of reinforced concrete. Concrete had better acoustics, the apartments did not require as deep a floor slab compared to the steel frame, and the apartments did not require flexible partitions like the office stories did. The developer, Tishman Speyer, decided not to use a mixture of steel and concrete superstructures for later projects because it was time-consuming and expensive. Steel frames topped by concrete frames have since been used in structures such as the Bloomberg Tower.\nThe steel structure for the office and retail stories divides the floor area into bays of . A steel vertical truss rises through the first 21 stories of the building. The 22nd floor is designed as a transitional floor where vertical and lateral loads from the upper stories are transferred onto the steel truss. The concrete columns of the upper stories and the steel columns of the lower stories are not perfectly aligned, so the 22nd floor acts as a truss with transfer girders connecting the columns on the upper "
+  }
+ },
+ "heights": {
+  "layout": 189.5,
+  "osm": 190.0,
+  "parts": 190.0,
+  "wikidata": 221.0
+ }
+}

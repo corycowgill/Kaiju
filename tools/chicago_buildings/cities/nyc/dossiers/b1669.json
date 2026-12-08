@@ -1,0 +1,112 @@
+{
+ "building": "b1669",
+ "name": "Lyceum Theatre",
+ "osmRef": "way/266170755",
+ "layout": {
+  "xz": [
+   -24.3,
+   79.6
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    16.0,
+    -24.5
+   ],
+   [
+    12.5,
+    -27.5
+   ],
+   [
+    -2.0,
+    -0.5
+   ],
+   [
+    -12.0,
+    -5.5
+   ],
+   [
+    -19.0,
+    8.0
+   ],
+   [
+    -17.0,
+    9.0
+   ],
+   [
+    -19.5,
+    13.5
+   ],
+   [
+    -21.5,
+    12.5
+   ],
+   [
+    -26.0,
+    20.5
+   ],
+   [
+    -2.5,
+    33.0
+   ],
+   [
+    11.5,
+    7.0
+   ],
+   [
+    2.0,
+    1.5
+   ]
+  ],
+  "areaM2": 911
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lyceum Theatre",
+  "addr:housenumber": "149",
+  "addr:street": "West 45th Street",
+  "building": "theatre",
+  "height": "30.3",
+  "start_date": "1903",
+  "wikidata": "Q1756846",
+  "wikipedia": "en:Lyceum Theatre (Broadway)",
+  "amenity": "theatre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1756846",
+  "label": "Lyceum Theatre",
+  "description": "Broadway theater in Manhattan, New York",
+  "year": "1903",
+  "architect": [
+   "Henry Beaumont Herts"
+  ],
+  "style": [
+   "Beaux-Arts"
+  ],
+  "images": [
+   "Lyceum Theatre (48295950156).jpg"
+  ],
+  "commonsCategory": "Lyceum Theatre (Broadway)",
+  "enwiki": "Lyceum Theatre (Broadway)"
+ },
+ "wikipedia": {
+  "title": "Lyceum Theatre (Broadway)",
+  "infoboxImage": "Lyceum Theatre (48295950156).jpg",
+  "infobox": {
+   "architect": "Herts & Tallant"
+  },
+  "lead": "d by Herts & Tallant in the Beaux-Arts style and was built for impresario Daniel Frohman. It has 922 seats across three levels and is operated by The Shubert Organization. The facade became a New York City designated landmark in 1974, and the lobby and auditorium interiors were similarly designated in 1987.\nThe theater maintains most of its original Beaux-Arts design. Its 45th Street facade has an undulating glass-and-metal marquee shielding the entrances, as well as a colonnade with three arched windows. The lobby has a groin-vaulted ceiling, murals above the entrances, and staircases to the auditorium's balcony levels. The auditorium has an ornately decorated proscenium and boxes, but the ceiling and walls are relatively plain. An apartment above the lobby, originally used by Frohman, was converted to the headquarters of the Shubert Archives in 1986. The stage door entrance is through 152 West 46th Street, a 10-story wing designed by Herts & Tallant, which also houses the dressing rooms and some backstage facilities.\nThe current Lyceum replaced Frohman's earlier Lyceum on Fourth Avenue, which closed in 1902. The current theater opened on November 2, 1903, with the play The Proud Prince. Frohman's brother Charles served as the theater's manager until dying in 1915, and Daniel Frohman subsequently partnered with David Belasco to show productions at the theater until 1930. Afterward, Frohman lost the theater to foreclosure in the Great Depression, and a syndicate composed of George S. Kaufman, Max Gordon, and Moss Hart bought the theater in 1940. The Shubert Organization has operated the theater since 1950. The Lyceum was leased to the Association of Producing Artists (APA) and Phoenix Theatre in the late 1960s and to the National Actors Theatre during much of the 1990s.",
+  "sections": {
+   "Design": "The Lyceum Theatre was designed by Herts & Tallant in the Beaux-Arts style and constructed from 1902 to 1903 for impresario Daniel Frohman. Operated by the Shubert Organization, it is the oldest continuously operating legitimate theater in New York City.",
+   "Other design features": "The proscenium arch measures high and wide. The proscenium arch consists of a wide, molded band with foliate and egg-and-dart decorations. Above the center of the arch is a console bracket with swags, above which is a broken pediment, as well as a pair of swag-filled console brackets on either side of the pediment. The broken pediment has a figure of Pallas Athene, which is flanked by female representations of drama and music. These figures were also carved by J. W. Finn.\nThe stage measures deep and wide. The depth of the stage could be increased by up to . The stage contains a lift that could descend to below the auditorium. The lift, no longer operational, divided the stage into several sections. It could be used not only to raise and lower scenery, but also to create sets with terrain elements, such as cliffs, terraces, and rivers. The depth of the auditorium to the proscenium is , while the depth to the front of the stage is .\nThe coved ceiling is distinguished by console brackets with swags, and there are decorations of bellflowers within the cove. The ceiling is divided into ribs, containing bands with fruits and flowers. The center of the ceiling contains a rectangular panel with modillions around it, as well as floral cartouches and latticework inside. Around this panel are circular \"L\" motifs. Guilloche moldings hang over the second balcony. The ceiling lacked a chandelier, as the designers thought it would be distracting to the performers and audience. Instead, ther"
+  }
+ },
+ "heights": {
+  "layout": 30.5,
+  "osm": 30.3
+ }
+}

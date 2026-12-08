@@ -1,0 +1,80 @@
+{
+ "id": "ymca",
+ "building": "b931",
+ "name": "YMCA",
+ "address": "224 East 47th Street",
+ "replaces": [
+  "b931"
+ ],
+ "heightM": 44.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e4e0d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.0,
+     -27.0
+    ],
+    [
+     -31.5,
+     -0.5
+    ],
+    [
+     -13.0,
+     10.0
+    ],
+    [
+     -7.0,
+     -1.0
+    ],
+    [
+     1.0,
+     3.5
+    ],
+    [
+     -5.0,
+     14.5
+    ],
+    [
+     16.5,
+     26.5
+    ],
+    [
+     21.0,
+     18.5
+    ],
+    [
+     16.5,
+     16.0
+    ],
+    [
+     25.5,
+     -1.0
+    ],
+    [
+     30.5,
+     1.5
+    ],
+    [
+     31.5,
+     0.0
+    ]
+   ],
+   "min": 0,
+   "top": 44.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265512002"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

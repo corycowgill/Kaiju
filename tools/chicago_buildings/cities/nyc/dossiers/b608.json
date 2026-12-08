@@ -1,0 +1,221 @@
+{
+ "building": "b608",
+ "name": "200 Eleventh Avenue",
+ "osmRef": "way/293950322",
+ "layout": {
+  "xz": [
+   -395.4,
+   272.3
+  ],
+  "heightM": 82.0,
+  "levels": 23,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -0.5,
+    14.0
+   ],
+   [
+    10.0,
+    -2.0
+   ],
+   [
+    8.5,
+    -3.0
+   ],
+   [
+    12.0,
+    -9.0
+   ],
+   [
+    -0.5,
+    -15.5
+   ],
+   [
+    -13.5,
+    7.5
+   ]
+  ],
+  "areaM2": 391
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "200 Eleventh Avenue",
+  "addr:housenumber": "200",
+  "addr:street": "11th Avenue",
+  "building": "apartments",
+  "start_date": "2009"
+ },
+ "parts": [
+  {
+   "osm": "way/293950319",
+   "poly": [
+    [
+     3.85,
+     10.87
+    ],
+    [
+     2.18,
+     9.98
+    ],
+    [
+     -3.9,
+     6.73
+    ],
+    [
+     2.49,
+     -5.13
+    ],
+    [
+     8.65,
+     -1.83
+    ],
+    [
+     10.24,
+     -0.99
+    ]
+   ],
+   "top": 82.0,
+   "min": 0.0,
+   "areaM2": 118,
+   "roof_shape": "flat",
+   "colour": "#D5D1CF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293950320",
+   "poly": [
+    [
+     -3.9,
+     6.73
+    ],
+    [
+     -6.72,
+     11.96
+    ],
+    [
+     -13.17,
+     8.5
+    ],
+    [
+     -0.62,
+     -14.77
+    ],
+    [
+     5.83,
+     -11.32
+    ],
+    [
+     2.49,
+     -5.13
+    ]
+   ],
+   "top": 78.0,
+   "min": 0.0,
+   "areaM2": 193,
+   "roof_shape": "flat",
+   "colour": "#D5D1CF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293950317",
+   "poly": [
+    [
+     2.49,
+     -5.13
+    ],
+    [
+     8.65,
+     -1.83
+    ],
+    [
+     11.99,
+     -8.03
+    ],
+    [
+     5.83,
+     -11.32
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 49,
+   "roof_shape": "flat",
+   "colour": "#D5D1CF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293950318",
+   "poly": [
+    [
+     -3.9,
+     6.73
+    ],
+    [
+     2.18,
+     9.98
+    ],
+    [
+     -0.66,
+     15.24
+    ],
+    [
+     -6.72,
+     11.96
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 41,
+   "roof_shape": "flat",
+   "colour": "#D5D1CF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293950321",
+   "poly": [
+    [
+     -15.39,
+     7.32
+    ],
+    [
+     -0.98,
+     -19.41
+    ],
+    [
+     13.85,
+     -11.47
+    ],
+    [
+     11.99,
+     -8.03
+    ],
+    [
+     5.83,
+     -11.32
+    ],
+    [
+     -0.62,
+     -14.77
+    ],
+    [
+     -13.17,
+     8.5
+    ]
+   ],
+   "top": 16.0,
+   "min": 0.0,
+   "areaM2": 132,
+   "roof_shape": "flat",
+   "colour": "#978172",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.36,
+ "partsTopM": 82.0,
+ "heights": {
+  "layout": 82.0,
+  "parts": 82.0
+ }
+}

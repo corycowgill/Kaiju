@@ -1,0 +1,108 @@
+{
+ "id": "590_madison_avenue",
+ "building": "b125",
+ "name": "590 Madison Avenue",
+ "address": "590 Madison Avenue",
+ "replaces": [
+  "b125"
+ ],
+ "heightM": 184.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "grid",
+  "wall": "#46433a",
+  "glass": "#2c3a36",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -9.79,
+     -22.78
+    ],
+    [
+     3.83,
+     24.85
+    ],
+    [
+     16.02,
+     31.59
+    ],
+    [
+     40.11,
+     -12.04
+    ],
+    [
+     -2.71,
+     -35.7
+    ],
+    [
+     -6.27,
+     -29.26
+    ]
+   ],
+   "min": 0.0,
+   "top": 184.0
+  },
+  {
+   "poly": [
+    [
+     40.11,
+     -12.04
+    ],
+    [
+     16.02,
+     31.59
+    ],
+    [
+     3.83,
+     24.85
+    ],
+    [
+     -1.62,
+     34.72
+    ],
+    [
+     -33.27,
+     17.24
+    ],
+    [
+     -27.81,
+     7.37
+    ],
+    [
+     -33.93,
+     3.98
+    ],
+    [
+     -25.1,
+     -12.0
+    ],
+    [
+     -13.4,
+     -33.19
+    ],
+    [
+     -6.27,
+     -29.26
+    ],
+    [
+     -2.71,
+     -35.7
+    ]
+   ],
+   "min": 0.0,
+   "top": 20.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265345393",
+  "Wikidata Q1642787",
+  "Wikipedia: 590 Madison Avenue"
+ ],
+ "review": "Known building: grey-green granite and glass prism."
+}

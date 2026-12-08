@@ -1,0 +1,241 @@
+{
+ "building": "b574",
+ "name": "530 5th Avenue",
+ "osmRef": "way/266170820",
+ "layout": {
+  "xz": [
+   48.2,
+   138.1
+  ],
+  "heightM": 86.0,
+  "levels": 24,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -8.5,
+    -39.5
+   ],
+   [
+    -38.0,
+    13.5
+   ],
+   [
+    8.5,
+    39.5
+   ],
+   [
+    38.0,
+    -14.0
+   ]
+  ],
+  "areaM2": 3236
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "530 5th Avenue",
+  "addr:housenumber": "530",
+  "addr:street": "5th Avenue",
+  "building": "commercial",
+  "start_date": "1959"
+ },
+ "parts": [
+  {
+   "osm": "way/281987874",
+   "poly": [
+    [
+     5.01,
+     -16.16
+    ],
+    [
+     26.19,
+     -4.5
+    ],
+    [
+     13.08,
+     19.09
+    ],
+    [
+     6.26,
+     15.26
+    ],
+    [
+     -8.1,
+     7.43
+    ],
+    [
+     -3.52,
+     -0.81
+    ]
+   ],
+   "top": 100.0,
+   "min": 0.0,
+   "areaM2": 652,
+   "roof_shape": "flat",
+   "colour": "#ECE8DF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281987875",
+   "poly": [
+    [
+     -23.34,
+     -11.8
+    ],
+    [
+     -31.36,
+     2.64
+    ],
+    [
+     2.91,
+     21.41
+    ],
+    [
+     6.26,
+     15.26
+    ],
+    [
+     -8.1,
+     7.43
+    ],
+    [
+     -3.52,
+     -0.81
+    ]
+   ],
+   "top": 72.0,
+   "min": 0.0,
+   "areaM2": 487,
+   "roof_shape": "flat",
+   "colour": "#ECE8DF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281987873",
+   "poly": [
+    [
+     26.19,
+     -4.5
+    ],
+    [
+     30.25,
+     -11.84
+    ],
+    [
+     9.08,
+     -23.58
+    ],
+    [
+     5.01,
+     -16.16
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 204,
+   "roof_shape": "flat",
+   "colour": "#ECE8DF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281987876",
+   "poly": [
+    [
+     13.08,
+     19.09
+    ],
+    [
+     6.46,
+     31.19
+    ],
+    [
+     -34.57,
+     8.42
+    ],
+    [
+     -31.36,
+     2.64
+    ],
+    [
+     2.91,
+     21.41
+    ],
+    [
+     6.26,
+     15.26
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 371,
+   "roof_shape": "flat",
+   "colour": "#ECE8DF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281987872",
+   "poly": [
+    [
+     9.08,
+     -23.58
+    ],
+    [
+     11.4,
+     -27.6
+    ],
+    [
+     37.92,
+     -12.89
+    ],
+    [
+     17.59,
+     23.8
+    ],
+    [
+     17.12,
+     24.65
+    ],
+    [
+     8.51,
+     40.17
+    ],
+    [
+     -37.91,
+     14.42
+    ],
+    [
+     -34.57,
+     8.42
+    ],
+    [
+     6.46,
+     31.19
+    ],
+    [
+     13.08,
+     19.09
+    ],
+    [
+     26.19,
+     -4.5
+    ],
+    [
+     30.25,
+     -11.84
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 810,
+   "roof_shape": "flat",
+   "colour": "#ECE8DF",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.78,
+ "partsTopM": 100.0,
+ "heights": {
+  "layout": 86.0,
+  "parts": 100.0
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "block_b1204",
+ "building": "b1204",
+ "name": "33 East 65th Street",
+ "address": "33 East 65th Street",
+ "replaces": [
+  "b1204"
+ ],
+ "heightM": 52.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.5,
+     4.5
+    ],
+    [
+     6.5,
+     20.5
+    ],
+    [
+     12.0,
+     10.0
+    ],
+    [
+     15.5,
+     12.0
+    ],
+    [
+     23.0,
+     -0.5
+    ],
+    [
+     10.5,
+     -7.0
+    ],
+    [
+     12.5,
+     -10.5
+    ],
+    [
+     -10.0,
+     -22.5
+    ]
+   ],
+   "min": 0,
+   "top": 52.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266864080"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

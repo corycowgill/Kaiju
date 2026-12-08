@@ -1,0 +1,110 @@
+{
+ "building": "b984",
+ "name": "",
+ "osmRef": "way/266899050",
+ "layout": {
+  "xz": [
+   303.9,
+   -290.3
+  ],
+  "heightM": 55.5,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    20.5,
+    11.0
+   ],
+   [
+    35.5,
+    -16.0
+   ],
+   [
+    -4.5,
+    -38.5
+   ],
+   [
+    -35.5,
+    16.5
+   ],
+   [
+    -6.5,
+    32.5
+   ],
+   [
+    -1.0,
+    22.5
+   ],
+   [
+    -20.5,
+    11.5
+   ],
+   [
+    -19.0,
+    9.0
+   ],
+   [
+    3.0,
+    21.0
+   ],
+   [
+    10.0,
+    8.5
+   ],
+   [
+    -9.5,
+    -2.0
+   ],
+   [
+    -8.0,
+    -5.0
+   ]
+  ],
+  "areaM2": 2389
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "28.2",
+  "wikidata": "Q5345168",
+  "wikipedia": "en:Edward S. Harkness House"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5345168",
+  "label": "Edward S. Harkness House",
+  "description": "mansion in Manhattan, New York City",
+  "year": "1907",
+  "architect": [
+   "James Gamble Rogers"
+  ],
+  "style": [
+   "Renaissance Revival architecture"
+  ],
+  "images": [
+   "Harkness House, 1908.jpg"
+  ],
+  "commonsCategory": "Edward S. Harkness House",
+  "enwiki": "Edward S. Harkness House"
+ },
+ "wikipedia": {
+  "title": "Edward S. Harkness House",
+  "infoboxImage": "E_75_St_Jun_2024_12.jpg",
+  "infobox": {
+   "architect": "James Gamble Rogers",
+   "architectural_style": "Modern Renaissance",
+   "floor_count": "5",
+   "completion_date": "1909"
+  },
+  "lead": "er East Side of Manhattan in New York City, New York, United States. Built between 1907 and 1909, it was designed by James Gamble Rogers for the philanthropist and oil heir Edward Harkness and his wife Mary Harkness. The mansion, which has been the Commonwealth Fund's headquarters since 1952, is a New York City designated landmark.\nThe Harkness House is five stories tall and has a facade made of Tennessee marble, with few exterior decorations. Because the mansion has a longer frontage along 75th Street than on Fifth Avenue, the main entrance is through a portico on 75th Street. The rest of the facade has windows with carved sills and lintels. The house retains most of its original interiors, which were designed in a much more elaborate manner than the facade, though these spaces have been converted to offices. The ground floor contained a reception room and dining room, and the second floor had a salon, music room, and library. There were also servants' rooms in the basement and attic, as well as bedrooms for the Harkness family on the third and fourth floors.\nEdward Harkness acquired the site at the northeast corner of 75th Street and Fifth Avenue in January 1907. When the house was completed, it was one of seven residences that the Harkness family owned. Edward lived there until his death in 1940. When Mary died ten years later, she bequeathed the house to the Commonwealth Fund, an organization founded by Edward's mother. After the Commonwealth Fund converted the house into offices, the organization used the building as its headquarters. By the late 20th century, the Harkness House was one of a relatively small number of pre–World War I mansions remaining in the area. Commentary of the house's design has been largely positive, focusing on the simplicity of the facade.",
+  "sections": {
+   "Architecture": "The building was designed by the firm of Hale and Rogers for the philanthropist and oil heir Edward Harkness and his wife Mary Harkness. James Gamble Rogers was the house's primary architect. After he designed the Harkness House, Rogers was hired to design several other structures for the Harkness family, such as Yale University's Memorial Quadrangle, Columbia University's Butler Library, and the Columbia-Presbyterian Medical Center.\nThe architectural writer Robert A. M. Stern describes the structure as an early Modern Renaissance–style building in New York City. The building has Italian Renaissance–style architectural elements as well. The house has a frontage of on 75th Street, while the Fifth Avenue frontage measures wide. The structure is five stories high, but the attic (which originally contained servants' quarters) is concealed from street level.",
+   "Facade": "The Harkness House is five stories high and has relatively little architectural ornamentation compared with other mansions nearby. Harkness had wanted a \"dignified house that would not in an ostentatious way indicate its costliness\". Early plans called for the first story to be made of granite, while the upper stories would have been made of marble with terracotta trim. As built, the entire facade is clad in Tennessee marble, with trim made of granite and terracotta. The wider 75th Street elevation of the facade (which faces south) is divided vertically into seven bays, while the narrower Fifth Avenue elevation (which faces west) is divided into two bays. The design of the facade on 75th Street is continued along Fifth Avenue. Two leaded windows are installed on the eastern elevation, and an alleyway measuring wide was built to the east of the house as well.\nAn areaway separates the house from the sidewalk, and there is an iron fence in front of the areaway, inspired by a similar fence in the Italian city of Verona. Due to the narrow frontage on Fifth Avenue, the main entrance is through an archway at the center of the 75th Street elevation. There is a portico, supported by a pair of Tuscan columns, in front of the archway. The rest of the first story contains windows, which have raised window sills to prevent pedestrians from looking in. The first story is clad with rusticated marble blocks, with deep grooves running horizontally and vertically across the facade. The vertica"
+  }
+ },
+ "heights": {
+  "layout": 55.5,
+  "osm": 28.2
+ }
+}

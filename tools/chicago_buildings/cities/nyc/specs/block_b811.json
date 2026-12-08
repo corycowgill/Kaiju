@@ -1,0 +1,95 @@
+{
+ "id": "block_b811",
+ "building": "b811",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b811"
+ ],
+ "heightM": 57.7,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.0,
+     -13.5
+    ],
+    [
+     -5.5,
+     -14.5
+    ],
+    [
+     -4.0,
+     -16.5
+    ],
+    [
+     6.0,
+     -11.0
+    ],
+    [
+     -0.5,
+     0.0
+    ],
+    [
+     11.0,
+     6.5
+    ],
+    [
+     17.0,
+     -4.5
+    ],
+    [
+     19.5,
+     -3.0
+    ],
+    [
+     28.0,
+     -18.0
+    ],
+    [
+     -8.5,
+     -39.5
+    ],
+    [
+     -38.0,
+     14.0
+    ],
+    [
+     8.5,
+     39.5
+    ],
+    [
+     14.5,
+     28.5
+    ],
+    [
+     11.0,
+     27.0
+    ],
+    [
+     13.0,
+     23.5
+    ],
+    [
+     -13.5,
+     7.0
+    ]
+   ],
+   "min": 0,
+   "top": 57.7
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266887469"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

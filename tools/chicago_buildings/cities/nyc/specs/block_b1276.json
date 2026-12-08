@@ -1,0 +1,152 @@
+{
+ "id": "block_b1276",
+ "building": "b1276",
+ "name": "117 East 72nd Street",
+ "address": "117 East 72nd Street",
+ "replaces": [
+  "b1276"
+ ],
+ "heightM": 50.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.0,
+     -7.5
+    ],
+    [
+     -29.0,
+     -12.5
+    ],
+    [
+     -21.5,
+     -26.0
+    ],
+    [
+     -29.5,
+     -30.5
+    ],
+    [
+     -37.0,
+     -17.0
+    ],
+    [
+     -39.0,
+     -18.0
+    ],
+    [
+     -44.0,
+     -8.5
+    ],
+    [
+     30.5,
+     33.0
+    ],
+    [
+     44.5,
+     8.5
+    ],
+    [
+     31.0,
+     1.0
+    ],
+    [
+     29.5,
+     4.0
+    ],
+    [
+     25.0,
+     1.0
+    ],
+    [
+     20.5,
+     9.5
+    ],
+    [
+     24.0,
+     11.5
+    ],
+    [
+     21.5,
+     16.0
+    ],
+    [
+     12.5,
+     10.5
+    ],
+    [
+     19.5,
+     -1.5
+    ],
+    [
+     4.0,
+     -10.0
+    ],
+    [
+     -0.5,
+     -2.5
+    ],
+    [
+     1.0,
+     -1.5
+    ],
+    [
+     -0.5,
+     1.5
+    ],
+    [
+     -5.0,
+     -1.0
+    ],
+    [
+     -6.5,
+     1.5
+    ],
+    [
+     -10.5,
+     -1.0
+    ],
+    [
+     -5.5,
+     -9.5
+    ],
+    [
+     -1.5,
+     -7.0
+    ],
+    [
+     1.0,
+     -11.5
+    ],
+    [
+     -20.0,
+     -23.5
+    ],
+    [
+     -22.5,
+     -19.0
+    ],
+    [
+     -17.5,
+     -16.0
+    ]
+   ],
+   "min": 0,
+   "top": 50.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266887751"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

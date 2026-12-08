@@ -1,0 +1,76 @@
+{
+ "id": "lana",
+ "building": "b1278",
+ "name": "LANA",
+ "address": "515 9th Avenue",
+ "replaces": [
+  "b1278"
+ ],
+ "heightM": 35.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.5,
+     22.5
+    ],
+    [
+     -2.0,
+     33.5
+    ],
+    [
+     27.5,
+     -19.0
+    ],
+    [
+     16.0,
+     -25.5
+    ],
+    [
+     14.0,
+     -22.5
+    ],
+    [
+     10.5,
+     -21.5
+    ],
+    [
+     -1.5,
+     -28.0
+    ],
+    [
+     -11.0,
+     -11.5
+    ],
+    [
+     -2.5,
+     -5.0
+    ],
+    [
+     -14.0,
+     17.5
+    ],
+    [
+     -18.0,
+     16.5
+    ]
+   ],
+   "min": 0,
+   "top": 35.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/288458603"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

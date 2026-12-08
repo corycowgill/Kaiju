@@ -1,0 +1,47 @@
+{
+ "id": "charlie_west",
+ "building": "b1358",
+ "name": "Charlie West",
+ "address": "505 West 43rd Street",
+ "replaces": [
+  "b1358"
+ ],
+ "heightM": 41.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6f8a98",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     0.0,
+     32.0
+    ],
+    [
+     27.0,
+     -17.5
+    ],
+    [
+     0.5,
+     -32.0
+    ],
+    [
+     -26.5,
+     17.5
+    ]
+   ],
+   "min": 0,
+   "top": 41.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/623656517"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

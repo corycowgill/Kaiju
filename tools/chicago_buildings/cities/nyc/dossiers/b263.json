@@ -1,0 +1,56 @@
+{
+ "building": "b263",
+ "name": "The Set",
+ "osmRef": "way/1021760896",
+ "layout": {
+  "xz": [
+   -267.3,
+   128.1
+  ],
+  "heightM": 133.0,
+  "levels": 37,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -34.5,
+    15.5
+   ],
+   [
+    5.5,
+    37.5
+   ],
+   [
+    34.5,
+    -15.5
+   ],
+   [
+    8.0,
+    -30.0
+   ],
+   [
+    -6.5,
+    -4.5
+   ],
+   [
+    -20.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 2304
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Set",
+  "addr:housenumber": "455",
+  "addr:street": "10th Avenue",
+  "building": "yes",
+  "height": "178.9",
+  "building:levels": "45"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 133.0,
+  "osm": 178.9
+ }
+}

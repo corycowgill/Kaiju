@@ -1,0 +1,49 @@
+{
+ "id": "520_park_avenue",
+ "building": "b66",
+ "name": "520 Park Avenue",
+ "address": "45 East 60th Street",
+ "replaces": [
+  "b66"
+ ],
+ "heightM": 238.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     4.5
+    ],
+    [
+     3.0,
+     13.5
+    ],
+    [
+     13.0,
+     -5.0
+    ],
+    [
+     -3.0,
+     -13.0
+    ]
+   ],
+   "min": 0,
+   "top": 238.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265345788",
+  "Wikidata Q2631831",
+  "Wikipedia: 520 Park Avenue"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

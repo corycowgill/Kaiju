@@ -1,0 +1,83 @@
+{
+ "building": "b1310",
+ "name": "Permanent Mission of El Salvador to the United Nations",
+ "osmRef": "way/265419269",
+ "layout": {
+  "xz": [
+   38.6,
+   277.2
+  ],
+  "heightM": 43.0,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -24.0,
+    -31.5
+   ],
+   [
+    -32.5,
+    -15.0
+   ],
+   [
+    -4.0,
+    0.5
+   ],
+   [
+    -6.5,
+    5.0
+   ],
+   [
+    -1.5,
+    8.0
+   ],
+   [
+    -2.5,
+    10.0
+   ],
+   [
+    7.5,
+    15.5
+   ],
+   [
+    7.0,
+    16.5
+   ],
+   [
+    -2.0,
+    13.5
+   ],
+   [
+    -4.5,
+    17.5
+   ],
+   [
+    23.5,
+    32.5
+   ],
+   [
+    39.5,
+    2.5
+   ]
+  ],
+  "areaM2": 1854
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Permanent Mission of El Salvador to the United Nations",
+  "alt_name": "UN Mission El Salvador",
+  "addr:housenumber": "46",
+  "addr:street": "Park Avenue",
+  "building": "yes",
+  "height": "16.1",
+  "building:levels": "4",
+  "building:colour": "#C7C9C1",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.0,
+  "osm": 16.1
+ }
+}

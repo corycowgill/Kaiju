@@ -1,0 +1,75 @@
+{
+ "id": "cassa_hotel",
+ "building": "b211",
+ "name": "Cassa Hotel",
+ "address": "70 West 45th Street",
+ "replaces": [
+  "b211"
+ ],
+ "heightM": 157.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8fb0",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.37,
+     -10.46
+    ],
+    [
+     12.98,
+     -1.49
+    ],
+    [
+     5.02,
+     12.91
+    ],
+    [
+     -11.33,
+     3.92
+    ],
+    [
+     -9.95,
+     1.45
+    ]
+   ],
+   "min": 0.0,
+   "top": 157.0
+  },
+  {
+   "poly": [
+    [
+     -1.09,
+     -14.59
+    ],
+    [
+     15.24,
+     -5.51
+    ],
+    [
+     12.98,
+     -1.49
+    ],
+    [
+     -3.37,
+     -10.46
+    ]
+   ],
+   "min": 0.0,
+   "top": 28.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/293183674",
+  "Wikidata Q5049203",
+  "Wikipedia: Cassa Hotel & Residences"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

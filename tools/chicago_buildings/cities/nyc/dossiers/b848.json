@@ -1,0 +1,123 @@
+{
+ "building": "b848",
+ "name": "Bank of America",
+ "osmRef": "way/162004802",
+ "layout": {
+  "xz": [
+   -7.6,
+   147.0
+  ],
+  "heightM": 61.5,
+  "levels": 17,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    35.5,
+    2.0
+   ],
+   [
+    -20.5,
+    -28.5
+   ],
+   [
+    -35.0,
+    -2.0
+   ],
+   [
+    20.5,
+    28.5
+   ]
+  ],
+  "areaM2": 1927
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bank of America",
+  "addr:housenumber": "1100",
+  "addr:street": "6th Avenue",
+  "building": "commercial"
+ },
+ "parts": [
+  {
+   "osm": "way/162004803",
+   "poly": [
+    [
+     -16.71,
+     -5.74
+    ],
+    [
+     -8.31,
+     -21.26
+    ],
+    [
+     35.51,
+     2.86
+    ],
+    [
+     31.73,
+     9.63
+    ],
+    [
+     26.66,
+     18.72
+    ]
+   ],
+   "top": 68.0,
+   "min": 0.0,
+   "areaM2": 893,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/1362047183",
+   "poly": [
+    [
+     -34.79,
+     -1.16
+    ],
+    [
+     -27.43,
+     -14.45
+    ],
+    [
+     -20.06,
+     -27.74
+    ],
+    [
+     -8.31,
+     -21.26
+    ],
+    [
+     35.51,
+     2.86
+    ],
+    [
+     31.73,
+     9.63
+    ],
+    [
+     26.66,
+     18.72
+    ],
+    [
+     20.68,
+     29.56
+    ]
+   ],
+   "top": 61.3,
+   "min": 0.0,
+   "areaM2": 1931,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.47,
+ "partsTopM": 68.0,
+ "heights": {
+  "layout": 61.5,
+  "parts": 68.0
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "id": "1166_avenue_of_the_americas",
+ "building": "b130",
+ "name": "1166 Avenue of the Americas",
+ "address": "1166 6th Avenue",
+ "replaces": [
+  "b130"
+ ],
+ "heightM": 180.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#606d75",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.62,
+     -36.17
+    ],
+    [
+     -36.82,
+     11.53
+    ],
+    [
+     10.88,
+     37.74
+    ],
+    [
+     37.08,
+     -9.96
+    ]
+   ],
+   "min": 0.0,
+   "top": 175.0
+  },
+  {
+   "poly": [
+    [
+     -5.08,
+     -14.4
+    ],
+    [
+     10.8,
+     -5.67
+    ],
+    [
+     0.61,
+     12.74
+    ],
+    [
+     -15.28,
+     4.01
+    ]
+   ],
+   "min": 175.0,
+   "top": 180.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266170852",
+  "Wikidata Q2119193",
+  "Wikipedia: 1166 Avenue of the Americas"
+ ],
+ "review": "OSM colour #606D75, material glass."
+}

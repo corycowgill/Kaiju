@@ -1,0 +1,78 @@
+{
+ "building": "b924",
+ "name": "",
+ "osmRef": "way/265433122",
+ "layout": {
+  "xz": [
+   368.4,
+   95.1
+  ],
+  "heightM": 58.5,
+  "levels": 16,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    3.0,
+    24.5
+   ],
+   [
+    22.5,
+    -10.5
+   ],
+   [
+    -3.0,
+    -24.5
+   ],
+   [
+    -9.0,
+    -14.0
+   ],
+   [
+    -6.0,
+    -12.5
+   ],
+   [
+    -8.5,
+    -8.0
+   ],
+   [
+    2.0,
+    -2.5
+   ],
+   [
+    -1.5,
+    3.5
+   ],
+   [
+    -8.0,
+    0.0
+   ],
+   [
+    -13.5,
+    9.5
+   ],
+   [
+    -8.0,
+    14.5
+   ],
+   [
+    -10.0,
+    17.5
+   ]
+  ],
+  "areaM2": 897
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "2",
+  "addr:street": "Sutton Place South",
+  "building": "apartments",
+  "height": "58.5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 58.5,
+  "osm": 58.5
+ }
+}

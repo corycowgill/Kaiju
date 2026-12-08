@@ -1,0 +1,66 @@
+{
+ "id": "block_b308",
+ "building": "b308",
+ "name": "1500 Broadway",
+ "address": "1500 Broadway",
+ "replaces": [
+  "b308"
+ ],
+ "heightM": 125.6,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#30363a",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     26.5,
+     -20.0
+    ],
+    [
+     -8.5,
+     -39.0
+    ],
+    [
+     -23.0,
+     2.0
+    ],
+    [
+     -17.0,
+     5.5
+    ],
+    [
+     -25.5,
+     21.5
+    ],
+    [
+     4.5,
+     38.0
+    ],
+    [
+     16.0,
+     16.5
+    ],
+    [
+     9.0,
+     12.5
+    ]
+   ],
+   "min": 0,
+   "top": 125.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/163629929",
+  "Wikidata Q4550139",
+  "Wikipedia: 1500 Broadway"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

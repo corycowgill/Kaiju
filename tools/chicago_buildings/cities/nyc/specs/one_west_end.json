@@ -1,0 +1,147 @@
+{
+ "id": "one_west_end",
+ "building": "b217",
+ "name": "One West End",
+ "address": "1 West End Avenue",
+ "replaces": [
+  "b217"
+ ],
+ "heightM": 145.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     35.53,
+     9.26
+    ],
+    [
+     46.5,
+     -3.78
+    ],
+    [
+     48.3,
+     -5.39
+    ],
+    [
+     19.09,
+     -22.43
+    ],
+    [
+     16.99,
+     -19.73
+    ],
+    [
+     -11.44,
+     -35.76
+    ],
+    [
+     -45.55,
+     -8.27
+    ],
+    [
+     -55.98,
+     2.16
+    ],
+    [
+     -31.89,
+     15.6
+    ],
+    [
+     7.82,
+     37.75
+    ],
+    [
+     15.35,
+     41.96
+    ],
+    [
+     28.1,
+     20.4
+    ]
+   ],
+   "min": 0.0,
+   "top": 20.0
+  },
+  {
+   "poly": [
+    [
+     7.82,
+     37.75
+    ],
+    [
+     -31.89,
+     15.6
+    ],
+    [
+     -18.17,
+     -3.45
+    ],
+    [
+     0.8,
+     6.94
+    ],
+    [
+     23.56,
+     19.38
+    ],
+    [
+     25.39,
+     20.38
+    ]
+   ],
+   "min": 20.0,
+   "top": 145.0
+  },
+  {
+   "poly": [
+    [
+     24.37,
+     18.17
+    ],
+    [
+     23.56,
+     19.38
+    ],
+    [
+     0.8,
+     6.94
+    ],
+    [
+     10.0,
+     -5.05
+    ],
+    [
+     35.53,
+     9.26
+    ],
+    [
+     43.98,
+     13.99
+    ],
+    [
+     38.75,
+     26.07
+    ],
+    [
+     28.1,
+     20.4
+    ]
+   ],
+   "min": 20.0,
+   "top": 95.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/474304538"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

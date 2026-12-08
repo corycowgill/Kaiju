@@ -1,0 +1,70 @@
+{
+ "building": "b1618",
+ "name": "",
+ "osmRef": "way/269212811",
+ "layout": {
+  "xz": [
+   41.5,
+   -228.0
+  ],
+  "heightM": 32.0,
+  "levels": 9,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    4.0,
+    8.5
+   ],
+   [
+    2.0,
+    7.5
+   ],
+   [
+    11.0,
+    -9.0
+   ],
+   [
+    -0.5,
+    -15.0
+   ],
+   [
+    -5.0,
+    -7.0
+   ],
+   [
+    -1.5,
+    -5.0
+   ],
+   [
+    -5.5,
+    2.5
+   ],
+   [
+    -9.0,
+    0.5
+   ],
+   [
+    -13.0,
+    7.5
+   ],
+   [
+    0.5,
+    15.0
+   ]
+  ],
+  "areaM2": 320
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "17",
+  "addr:street": "West 64th Street",
+  "building": "apartments",
+  "height": "31.9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0,
+  "osm": 31.9
+ }
+}

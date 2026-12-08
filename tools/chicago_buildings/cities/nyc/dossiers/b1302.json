@@ -1,0 +1,172 @@
+{
+ "building": "b1302",
+ "name": "",
+ "osmRef": "way/266879675",
+ "layout": {
+  "xz": [
+   364.5,
+   -197.5
+  ],
+  "heightM": 43.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -27.0,
+    -31.0
+   ],
+   [
+    -35.5,
+    -36.0
+   ],
+   [
+    -49.0,
+    -11.5
+   ],
+   [
+    18.5,
+    25.5
+   ],
+   [
+    23.5,
+    18.0
+   ],
+   [
+    28.0,
+    20.5
+   ],
+   [
+    24.0,
+    29.0
+   ],
+   [
+    35.5,
+    35.5
+   ],
+   [
+    40.5,
+    26.5
+   ],
+   [
+    38.0,
+    25.5
+   ],
+   [
+    45.5,
+    12.0
+   ],
+   [
+    21.5,
+    -1.0
+   ],
+   [
+    14.0,
+    12.0
+   ],
+   [
+    10.5,
+    11.5
+   ],
+   [
+    6.5,
+    9.0
+   ],
+   [
+    11.0,
+    0.5
+   ],
+   [
+    15.5,
+    2.5
+   ],
+   [
+    18.5,
+    -2.5
+   ],
+   [
+    -5.5,
+    -15.5
+   ],
+   [
+    -8.5,
+    -10.5
+   ],
+   [
+    -4.0,
+    -8.0
+   ],
+   [
+    -9.0,
+    0.5
+   ],
+   [
+    -13.0,
+    -1.5
+   ],
+   [
+    -8.5,
+    -9.5
+   ],
+   [
+    -13.5,
+    -12.5
+   ],
+   [
+    -9.0,
+    -20.5
+   ],
+   [
+    -14.0,
+    -23.0
+   ],
+   [
+    -18.5,
+    -15.0
+   ],
+   [
+    -24.0,
+    -18.0
+   ],
+   [
+    -21.0,
+    -23.5
+   ],
+   [
+    -26.0,
+    -26.5
+   ],
+   [
+    -30.0,
+    -19.0
+   ],
+   [
+    -33.0,
+    -20.5
+   ]
+  ],
+  "areaM2": 2082
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "157",
+  "addr:street": "East 72nd Street",
+  "building": "apartments",
+  "height": "46.5",
+  "wikidata": "Q46421036"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q46421036",
+  "label": "La Bourgogne",
+  "description": "condominium residential building in Manhattan",
+  "images": [
+   "La Bourgogne 157 East 72nd Street, Upper East Side, Manhattan, New York.jpg"
+  ],
+  "commonsCategory": "La Bourgogne 157 East 72nd Street"
+ },
+ "heights": {
+  "layout": 43.5,
+  "osm": 46.5
+ }
+}

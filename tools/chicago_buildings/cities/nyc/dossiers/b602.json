@@ -1,0 +1,437 @@
+{
+ "building": "b602",
+ "name": "Pershing Square Building",
+ "osmRef": "way/265947370",
+ "layout": {
+  "xz": [
+   96.9,
+   222.3
+  ],
+  "heightM": 83.0,
+  "levels": 23,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    52.0,
+    -5.5
+   ],
+   [
+    -23.0,
+    -47.0
+   ],
+   [
+    -52.0,
+    5.0
+   ],
+   [
+    9.5,
+    39.0
+   ],
+   [
+    19.5,
+    20.5
+   ],
+   [
+    4.0,
+    12.0
+   ],
+   [
+    12.0,
+    -3.0
+   ],
+   [
+    28.0,
+    5.5
+   ],
+   [
+    25.0,
+    11.0
+   ],
+   [
+    29.0,
+    13.0
+   ],
+   [
+    30.5,
+    10.5
+   ],
+   [
+    40.0,
+    16.0
+   ]
+  ],
+  "areaM2": 4262
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Pershing Square Building",
+  "building": "commercial",
+  "start_date": "1923",
+  "wikidata": "Q7170180",
+  "wikipedia": "en:Pershing Square Building"
+ },
+ "parts": [
+  {
+   "osm": "way/290805849",
+   "poly": [
+    [
+     -5.64,
+     -17.54
+    ],
+    [
+     -6.67,
+     -15.7
+    ],
+    [
+     -9.14,
+     -17.06
+    ],
+    [
+     -19.65,
+     1.87
+    ],
+    [
+     -17.15,
+     3.26
+    ],
+    [
+     -18.23,
+     5.2
+    ],
+    [
+     -10.64,
+     9.39
+    ],
+    [
+     1.99,
+     -13.33
+    ]
+   ],
+   "top": 105.0,
+   "min": 0.0,
+   "areaM2": 288,
+   "roof_shape": "flat",
+   "colour": "#99907F",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/290805851",
+   "poly": [
+    [
+     -25.11,
+     -0.27
+    ],
+    [
+     -41.5,
+     -9.3
+    ],
+    [
+     -49.72,
+     5.44
+    ],
+    [
+     -18.67,
+     22.7
+    ],
+    [
+     8.89,
+     -26.88
+    ],
+    [
+     -22.18,
+     -44.14
+    ],
+    [
+     -30.39,
+     -29.37
+    ],
+    [
+     -14.0,
+     -20.34
+    ]
+   ],
+   "top": 95.3,
+   "min": 0.0,
+   "areaM2": 1586,
+   "roof_shape": "hipped",
+   "roof_height": "4",
+   "colour": "#99907F",
+   "material": "brick",
+   "roof_colour": "#7F8581"
+  },
+  {
+   "osm": "way/290805855",
+   "poly": [
+    [
+     -25.7,
+     -2.31
+    ],
+    [
+     -42.01,
+     -11.29
+    ],
+    [
+     -51.66,
+     6.08
+    ],
+    [
+     -18.08,
+     24.75
+    ],
+    [
+     -13.09,
+     15.76
+    ],
+    [
+     10.92,
+     -27.46
+    ],
+    [
+     -22.67,
+     -46.13
+    ],
+    [
+     -32.33,
+     -28.72
+    ],
+    [
+     -16.04,
+     -19.75
+    ]
+   ],
+   "top": 89.0,
+   "min": 0.0,
+   "areaM2": 1924,
+   "roof_shape": "flat",
+   "colour": "#99907F",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289989987",
+   "poly": [
+    [
+     20.06,
+     35.17
+    ],
+    [
+     13.95,
+     31.77
+    ],
+    [
+     14.89,
+     30.09
+    ],
+    [
+     20.97,
+     33.53
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 13,
+   "colour": "#C9985E",
+   "material": "brick",
+   "roof_colour": "#846258",
+   "roof_material": "brick"
+  },
+  {
+   "osm": "way/290805848",
+   "poly": [
+    [
+     -13.09,
+     15.76
+    ],
+    [
+     -1.23,
+     22.29
+    ],
+    [
+     4.07,
+     12.75
+    ],
+    [
+     12.32,
+     -2.11
+    ],
+    [
+     27.94,
+     6.58
+    ],
+    [
+     38.38,
+     -12.2
+    ],
+    [
+     13.33,
+     -26.12
+    ],
+    [
+     10.92,
+     -27.46
+    ]
+   ],
+   "top": 78.9,
+   "min": 0.0,
+   "areaM2": 1053,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289989991",
+   "poly": [
+    [
+     19.17,
+     36.77
+    ],
+    [
+     13.08,
+     33.34
+    ],
+    [
+     13.95,
+     31.77
+    ],
+    [
+     20.06,
+     35.17
+    ]
+   ],
+   "top": 78.0,
+   "min": 0.0,
+   "areaM2": 13,
+   "colour": "#C9985E",
+   "material": "brick",
+   "roof_colour": "#846258",
+   "roof_material": "brick"
+  },
+  {
+   "osm": "way/290805854",
+   "poly": [
+    [
+     -1.23,
+     22.29
+    ],
+    [
+     4.07,
+     12.75
+    ],
+    [
+     19.69,
+     21.44
+    ],
+    [
+     14.89,
+     30.09
+    ],
+    [
+     13.95,
+     31.77
+    ],
+    [
+     13.08,
+     33.34
+    ],
+    [
+     9.38,
+     40.0
+    ],
+    [
+     -18.08,
+     24.75
+    ],
+    [
+     -13.09,
+     15.76
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 519,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/290805843",
+   "poly": [
+    [
+     -32.33,
+     -28.72
+    ],
+    [
+     -16.04,
+     -19.75
+    ],
+    [
+     -25.7,
+     -2.31
+    ],
+    [
+     -42.01,
+     -11.29
+    ],
+    [
+     -38.79,
+     -17.11
+    ],
+    [
+     -35.56,
+     -22.92
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 371,
+   "roof_shape": "flat",
+   "colour": "#99907F",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.35,
+ "partsTopM": 105.0,
+ "wikidata": {
+  "id": "Q7170180",
+  "label": "Pershing Square Building",
+  "description": "building in Manhattan, New York, United States",
+  "floors": [
+   30
+  ],
+  "year": "1923",
+  "architect": [
+   "York and Sawyer"
+  ],
+  "style": [
+   "Romanesque Revival architecture"
+  ],
+  "images": [
+   "Pershing Square Building 1936.jpg"
+  ],
+  "commonsCategory": "Pershing Square Building",
+  "enwiki": "Pershing Square Building"
+ },
+ "wikipedia": {
+  "title": "Pershing Square Building",
+  "infoboxImage": "Pershing Square Building 1936.jpg",
+  "infobox": {
+   "architect": "John Sloan",
+   "architecture_firm": "Sloan & RobertsonYork and Sawyer",
+   "architectural_style": "Romanesque Revival",
+   "floor_count": "24",
+   "antenna_spire": "| roof =",
+   "completion_date": "1923",
+   "material": "| size ="
+  },
+  "lead": "The Pershing Square Building, also known as 125 Park Avenue or 100 East 42nd Street, is a 25-story office building in Midtown Manhattan in New York City, United States. It is located on the eastern side of Park Avenue between 41st and 42nd streets, across from Grand Central Terminal to the north and adjacent to 110 East 42nd Street to the east.\n\nThe Pershing Square Building was designed in the Romanesque Revival style by John Sloan and T. Markoe Robertson of the firm Sloan & Robertson, working with York and Sawyer. It was erected within \"Terminal City\", a collection of buildings located above the underground tracks surrounding Grand Central, and makes use of real-estate air rights above the tracks. The building is located directly above the New York City Subway's Grand Central–42nd Street station.\n\nThe Pershing Square Building, as well as 110 East 42nd Street, were built on the site of the Grand Union Hotel. Construction started in 1921 and was completed in 1923. Ownership of the Pershing Square Building passed to several companies; the latest such change occurred in 2010, when SL Green Realty bought the building. It was made a New York City designated landmark in 2016.",
+  "sections": {
+   "Architecture": "The building was designed in the Romanesque Revival style by the firms of Sloan & Robertson and York & Sawyer. The design shares many elements with 110 East 42nd Street directly to the east, which was also designed by York & Sawyer.",
+   "Facade": "The building facade is clad in beige brick, with elaborate decoration designed by Sloan and produced by the Atlantic Terra Cotta Company. The facade contains a similar color to that of 110 East 42nd Street, with tan-gray Ohio sandstone cladding, as well as similar arcades, vertical strips, and cornice design. Sloan's mixture of Romanesque and Renaissance Lombard detailing on the Pershing Square Building contrasted with the near-exclusive use of Italian Romanesque details on 110 East 42nd's facade. Architectural critic Francisco Mujica described the Pershing Square Building as being among the \"first skyscrapers in which brick cladding was used for decorative purposes\", and the unprecedented material usage led the New York City Department of Buildings to publish a special report on the facade.\nThe decorated terracotta tiles were manufactured by Atlantic Terra Cotta, which used small pieces to provide a similarity with the brick cladding. Atlantic Terra Cotta roughened the terracotta pieces before burning them so that they would appear to be a rough surface. The tiles' colors were characterized by Atlantic Terra Cotta's journal as \"a soft gray fire-flashed with golden brown\". The color spotting was meant to \"tone the marked variations down into a softly harmonious play of color\".\nMuch of the ornamentation is located at the base, particularly around the banking facility on the second floor. These decorations include columns whose capitals depict dolphins, shields, and eagles. One"
+  }
+ },
+ "heights": {
+  "layout": 83.0,
+  "parts": 105.0
+ }
+}

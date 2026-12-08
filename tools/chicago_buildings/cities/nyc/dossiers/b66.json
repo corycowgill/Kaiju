@@ -1,0 +1,90 @@
+{
+ "building": "b66",
+ "name": "520 Park Avenue",
+ "osmRef": "way/265345788",
+ "layout": {
+  "xz": [
+   219.1,
+   -56.2
+  ],
+  "heightM": 238.0,
+  "levels": 66,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -13.0,
+    4.5
+   ],
+   [
+    3.0,
+    13.5
+   ],
+   [
+    13.0,
+    -5.0
+   ],
+   [
+    -3.0,
+    -13.0
+   ]
+  ],
+  "areaM2": 373
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "520 Park Avenue",
+  "addr:housenumber": "45",
+  "addr:street": "East 60th Street",
+  "building": "apartments",
+  "height": "237.7",
+  "building:levels": "54",
+  "start_date": "2017",
+  "wikidata": "Q2631831"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2631831",
+  "label": "520 Park Avenue",
+  "description": "apartment building in Manhattan",
+  "heightM": [
+   238.0
+  ],
+  "floors": [
+   51
+  ],
+  "year": "2018",
+  "architect": [
+   "Robert A. M. Stern",
+   "SLCE Architects"
+  ],
+  "style": [
+   "New Classical architecture"
+  ],
+  "images": [
+   "520 Park Avenue April 2018.jpg"
+  ],
+  "commonsCategory": "520 Park Avenue",
+  "enwiki": "520 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "520 Park Avenue",
+  "infoboxImage": "520 Park Avenue April 2018.jpg",
+  "infobox": {
+   "architect": "Robert A.M. Stern Architects",
+   "architectural_style": "New classical",
+   "floor_count": "54",
+   "roof": "| structural_engineer =",
+   "completion_date": "2018"
+  },
+  "lead": "520 Park Avenue is a skyscraper on East 60th Street near Park Avenue on the Upper East Side of Manhattan, New York City. It was designed by Robert A.M. Stern Architects and completed in 2018. The building was funded through a US$450 million construction loan from The Children's Investment Fund. At tall, it is the 36th tallest building in New York City and the tallest on the Upper East Side. Arthur and William Lie Zeckendorf of Zeckendorf Development developed the building.",
+  "sections": {
+   "Architecture": "Like much of Stern's work, the building is New Classical in style. The exterior of the building is clad in limestone, similar to Stern's other New York City skyscrapers including 15 Central Park West, 30 Park Place and 220 Central Park South. The developer, Arthur Zeckendorf has described the building as the East Side sister of 15 Central Park West.\nThe building has 35 apartments in its 64 stories including a $130 million triplex penthouse. Prices begin at over $20 million for a apartment, and residences close to the top have balconies."
+  }
+ },
+ "heights": {
+  "layout": 238.0,
+  "osm": 237.7,
+  "wikidata": 238.0
+ }
+}

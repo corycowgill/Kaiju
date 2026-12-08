@@ -1,0 +1,70 @@
+{
+ "building": "b1151",
+ "name": "",
+ "osmRef": "way/265258267",
+ "layout": {
+  "xz": [
+   -251.0,
+   172.2
+  ],
+  "heightM": 49.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    35.5,
+    3.5
+   ],
+   [
+    -22.5,
+    -28.5
+   ],
+   [
+    -36.5,
+    -4.0
+   ],
+   [
+    -31.0,
+    -0.5
+   ],
+   [
+    -21.5,
+    -18.0
+   ],
+   [
+    -17.5,
+    -16.0
+   ],
+   [
+    -26.0,
+    -3.5
+   ],
+   [
+    -2.5,
+    10.0
+   ],
+   [
+    0.0,
+    5.5
+   ],
+   [
+    26.5,
+    20.0
+   ]
+  ],
+  "areaM2": 1406
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "440",
+  "addr:street": "West 34th Street",
+  "building": "yes",
+  "height": "61.7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 49.5,
+  "osm": 61.7
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "block_b433",
+ "building": "b433",
+ "name": "371 7th Avenue",
+ "address": "371 7th Avenue",
+ "replaces": [
+  "b433"
+ ],
+ "heightM": 105.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a0705a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.0,
+     7.5
+    ],
+    [
+     -11.5,
+     10.5
+    ],
+    [
+     19.5,
+     27.5
+    ],
+    [
+     34.0,
+     1.5
+    ],
+    [
+     -18.0,
+     -27.5
+    ],
+    [
+     -31.5,
+     -4.0
+    ]
+   ],
+   "min": 0,
+   "top": 105.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264685232",
+  "Wikidata Q57313318"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

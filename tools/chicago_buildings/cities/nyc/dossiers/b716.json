@@ -1,0 +1,68 @@
+{
+ "building": "b716",
+ "name": "",
+ "osmRef": "way/266244446",
+ "layout": {
+  "xz": [
+   309.7,
+   -46.9
+  ],
+  "heightM": 70.0,
+  "levels": 19,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -28.5,
+    19.0
+   ],
+   [
+    -2.0,
+    33.0
+   ],
+   [
+    12.0,
+    7.0
+   ],
+   [
+    9.0,
+    3.5
+   ],
+   [
+    11.0,
+    2.0
+   ],
+   [
+    15.5,
+    4.5
+   ],
+   [
+    20.5,
+    -5.0
+   ],
+   [
+    18.5,
+    -7.5
+   ],
+   [
+    25.5,
+    -20.5
+   ],
+   [
+    0.5,
+    -34.5
+   ]
+  ],
+  "areaM2": 1799
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "57.7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 70.0,
+  "osm": 57.7
+ }
+}

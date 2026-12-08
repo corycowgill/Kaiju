@@ -1,0 +1,80 @@
+{
+ "id": "block_b1265",
+ "building": "b1265",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1265"
+ ],
+ "heightM": 48.6,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.0,
+     -24.0
+    ],
+    [
+     -23.5,
+     -12.0
+    ],
+    [
+     -25.0,
+     -13.0
+    ],
+    [
+     -28.5,
+     -7.0
+    ],
+    [
+     -27.0,
+     -6.0
+    ],
+    [
+     -29.0,
+     -2.5
+    ],
+    [
+     -3.5,
+     9.5
+    ],
+    [
+     -2.5,
+     8.0
+    ],
+    [
+     20.0,
+     22.5
+    ],
+    [
+     27.0,
+     8.5
+    ],
+    [
+     24.5,
+     7.0
+    ],
+    [
+     27.5,
+     2.5
+    ]
+   ],
+   "min": 0,
+   "top": 48.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266864186"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

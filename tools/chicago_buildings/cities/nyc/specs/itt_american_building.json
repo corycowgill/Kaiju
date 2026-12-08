@@ -1,0 +1,84 @@
+{
+ "id": "itt_american_building",
+ "building": "b182",
+ "name": "ITT-American Building",
+ "address": "437 Madison Avenue",
+ "replaces": [
+  "b182"
+ ],
+ "heightM": 156.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#a69e79",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -9.43,
+     -25.09
+    ],
+    [
+     31.15,
+     -3.59
+    ],
+    [
+     14.83,
+     26.96
+    ],
+    [
+     -25.74,
+     5.46
+    ]
+   ],
+   "min": 0.0,
+   "top": 156.0
+  },
+  {
+   "poly": [
+    [
+     -12.17,
+     -31.9
+    ],
+    [
+     -34.36,
+     8.38
+    ],
+    [
+     12.5,
+     34.19
+    ],
+    [
+     23.59,
+     14.18
+    ],
+    [
+     34.67,
+     -6.1
+    ],
+    [
+     30.84,
+     -8.21
+    ],
+    [
+     25.58,
+     -11.1
+    ]
+   ],
+   "min": 0.0,
+   "top": 45.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/118476491"
+ ],
+ "review": "OSM colour #A69E79."
+}

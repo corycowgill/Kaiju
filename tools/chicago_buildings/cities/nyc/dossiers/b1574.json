@@ -1,0 +1,125 @@
+{
+ "building": "b1574",
+ "name": "Times Square–42nd Street/Port Authority Bus Terminal",
+ "osmRef": "relation/11171765",
+ "layout": {
+  "xz": [
+   -84.4,
+   121.6
+  ],
+  "heightM": 33.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    9.0,
+    -29.5
+   ],
+   [
+    -4.5,
+    -4.5
+   ],
+   [
+    8.0,
+    2.5
+   ],
+   [
+    6.5,
+    5.0
+   ],
+   [
+    -20.5,
+    -10.0
+   ],
+   [
+    -34.5,
+    15.5
+   ],
+   [
+    5.5,
+    38.0
+   ],
+   [
+    20.0,
+    12.0
+   ],
+   [
+    12.0,
+    8.0
+   ],
+   [
+    27.5,
+    -19.5
+   ]
+  ],
+  "areaM2": 1957
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Times Square–42nd Street/Port Authority Bus Terminal",
+  "building": "train_station",
+  "wikidata": "Q11265",
+  "wikipedia": "en:Times Square–42nd Street station"
+ },
+ "parts": [
+  {
+   "osm": "way/293002941",
+   "poly": [
+    [
+     -41.55,
+     12.01
+    ],
+    [
+     -34.08,
+     16.21
+    ],
+    [
+     -18.29,
+     -12.44
+    ],
+    [
+     -21.64,
+     -14.39
+    ],
+    [
+     -25.77,
+     -16.77
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 282,
+   "roof_shape": "flat",
+   "colour": "#EEE8CE",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.14,
+ "partsTopM": 60.0,
+ "wikidata": {
+  "id": "Q11265",
+  "label": "Times Square–42nd Street/Port Authority Bus Terminal",
+  "description": "New York City Subway station",
+  "year": "1904",
+  "images": [
+   "Times Square-42nd Street Entrance.JPG",
+   "Times Square - 42nd Street - Shuttle Track 1.jpg",
+   "Times Square-42nd Street (Broadway-Seventh Avenue Line).jpg"
+  ],
+  "commonsCategory": "Times Square – 42nd Street / Port Authority Bus Terminal (New York City Subway)",
+  "enwiki": "Times Square–42nd Street station"
+ },
+ "wikipedia": {
+  "title": "Times Square–42nd Street station",
+  "infoboxImage": "Times Square-42nd Street Entrance.JPG",
+  "lead": "7, N and Q trains at all times, the W train during weekdays; the R and 42nd Street Shuttle (S) trains at all times except late nights; and &lt;7&gt; trains during rush hours in the peak direction. A free passageway from the shuttle platform to the station, served by the , is open during the day from 6 a.m. to 12 a.m.\nThe present shuttle platforms were built for the Interborough Rapid Transit Company (IRT) as a local station on the city's first subway line, which was approved in 1900. The station opened on October 27, 1904, as one of the original 28 stations of the New York City Subway. As part of the Dual Contracts between the IRT and the Brooklyn–Manhattan Transit Corporation (BMT), the Broadway–Seventh Avenue Line platforms opened in 1917, followed by the Broadway Line platforms in 1918 and the Flushing Line platforms in 1928. The original platforms were also reconfigured to serve the shuttle. The complex has been reconstructed numerous times over the years. The free transfer between the IRT and BMT opened in 1948, while the transfer to the IND station was placed within fare control in 1988. The complex was placed on the National Register of Historic Places in 2004. In the early 21st century, the shuttle station was reconfigured.\nExcluding closed platforms, the Flushing Line and shuttle stations have one island platform and two tracks, while the Broadway Line and Broadway–Seventh Avenue Line have two island platforms and four tracks. All platforms and most of the station complex is compliant with the Americans with Disabilities Act of 1990, except for the IND passageway, which has steep ramps at both ends. The Times Square–42nd Street complex, including the Eighth Avenue Line, is the busiest station complex in the system, serving 65,020,294 passengers in 2019.\n__TOC__",
+  "sections": {
+   "Design": "As with other stations built as part of the original IRT, the station was constructed using a cut-and-cover method. The tunnel is covered by a U-shaped trough that contains utility pipes and wires. This trough contains a foundation of concrete no less than thick. Each platform consists of concrete slabs, beneath which are drainage basins. The platform next to track 1 contain circular Doric columns spaced every . Prior to the 2019–2022 reconstruction, there were additional columns between the tracks and on track 3's platform, spaced every , which supported the jack-arched concrete station roofs. The renovation removed or relocated many of these columns so they are spaced at wider intervals, and an island platform was built atop tracks 2 and 3. There is a gap between the trough wall and the platform walls, which are made of -thick brick covered over by a tiled finish.\nThe original decorative scheme for the side platforms consisted of blue tile station-name tablets, blue and pink tile bands, multicolored tile pilasters, a buff faience cornice, and buff faience plaques. The mosaic tiles at all original IRT stations were manufactured by the American Encaustic Tile Company, which subcontracted the installations at each station. The decorative work was performed by faience contractor Grueby Faience Company. The former southbound local platform (serving track 1) still has a vestiges of a doorway to the Knickerbocker Hotel, while the former northbound local platform (which once served"
+  }
+ },
+ "heights": {
+  "layout": 33.5,
+  "parts": 60.0
+ }
+}

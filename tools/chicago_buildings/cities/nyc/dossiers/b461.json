@@ -1,0 +1,324 @@
+{
+ "building": "b461",
+ "name": "General Telephone Building",
+ "osmRef": "way/287880752",
+ "layout": {
+  "xz": [
+   165.6,
+   185.0
+  ],
+  "heightM": 102.5,
+  "levels": 28,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -33.0,
+    15.5
+   ],
+   [
+    4.0,
+    37.0
+   ],
+   [
+    33.5,
+    -16.5
+   ],
+   [
+    -4.0,
+    -37.5
+   ]
+  ],
+  "areaM2": 2605
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "General Telephone Building",
+  "building": "office",
+  "start_date": "1959"
+ },
+ "parts": [
+  {
+   "osm": "way/287880753",
+   "poly": [
+    [
+     -13.13,
+     -19.55
+    ],
+    [
+     -18.47,
+     -9.8
+    ],
+    [
+     -19.32,
+     -8.23
+    ],
+    [
+     -8.32,
+     -2.26
+    ],
+    [
+     -2.13,
+     -13.57
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 161,
+   "roof_shape": "flat",
+   "colour": "#838480",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287880754",
+   "poly": [
+    [
+     -0.21,
+     -17.07
+    ],
+    [
+     20.5,
+     -5.82
+    ],
+    [
+     10.21,
+     12.79
+    ],
+    [
+     -10.3,
+     1.48
+    ],
+    [
+     -8.32,
+     -2.26
+    ],
+    [
+     -2.13,
+     -13.57
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 498,
+   "roof_shape": "flat",
+   "colour": "#838480",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287882875",
+   "poly": [
+    [
+     -14.37,
+     -0.78
+    ],
+    [
+     -23.49,
+     15.51
+    ],
+    [
+     -19.4,
+     17.78
+    ],
+    [
+     -10.3,
+     1.48
+    ]
+   ],
+   "top": 67.0,
+   "min": 0.0,
+   "areaM2": 87,
+   "roof_shape": "flat",
+   "colour": "#838480",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287882877",
+   "poly": [
+    [
+     10.21,
+     12.79
+    ],
+    [
+     0.37,
+     30.49
+    ],
+    [
+     -20.15,
+     19.17
+    ],
+    [
+     -19.4,
+     17.78
+    ],
+    [
+     -10.3,
+     1.48
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 475,
+   "roof_shape": "flat",
+   "colour": "#838480",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287882879",
+   "poly": [
+    [
+     -0.21,
+     -17.07
+    ],
+    [
+     2.6,
+     -22.21
+    ],
+    [
+     4.55,
+     -25.78
+    ],
+    [
+     25.27,
+     -14.54
+    ],
+    [
+     20.5,
+     -5.82
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 234,
+   "roof_shape": "flat",
+   "colour": "#838480",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287882876",
+   "poly": [
+    [
+     -13.13,
+     -19.55
+    ],
+    [
+     -2.13,
+     -13.57
+    ],
+    [
+     -0.21,
+     -17.07
+    ],
+    [
+     2.6,
+     -22.21
+    ],
+    [
+     -8.4,
+     -28.19
+    ]
+   ],
+   "top": 48.0,
+   "min": 0.0,
+   "areaM2": 123,
+   "roof_shape": "flat",
+   "colour": "#838480",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287882872",
+   "poly": [
+    [
+     4.55,
+     -25.78
+    ],
+    [
+     6.74,
+     -29.79
+    ],
+    [
+     32.57,
+     -15.65
+    ],
+    [
+     3.86,
+     36.88
+    ],
+    [
+     -21.97,
+     22.46
+    ],
+    [
+     -20.15,
+     19.17
+    ],
+    [
+     0.37,
+     30.49
+    ],
+    [
+     10.21,
+     12.79
+    ],
+    [
+     20.5,
+     -5.82
+    ],
+    [
+     25.27,
+     -14.54
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 553,
+   "roof_shape": "flat",
+   "colour": "#838480",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287882878",
+   "poly": [
+    [
+     -8.4,
+     -28.19
+    ],
+    [
+     2.6,
+     -22.21
+    ],
+    [
+     4.55,
+     -25.78
+    ],
+    [
+     6.74,
+     -29.79
+    ],
+    [
+     -4.27,
+     -35.76
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 108,
+   "roof_shape": "flat",
+   "colour": "#838480",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.86,
+ "partsTopM": 110.0,
+ "heights": {
+  "layout": 102.5,
+  "parts": 110.0
+ }
+}

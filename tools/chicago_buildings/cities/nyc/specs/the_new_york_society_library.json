@@ -1,0 +1,114 @@
+{
+ "id": "the_new_york_society_library",
+ "building": "b1421",
+ "name": "The New York Society Library",
+ "address": "53 East 79th Street",
+ "replaces": [
+  "b1421"
+ ],
+ "heightM": 38.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.5,
+     -6.0
+    ],
+    [
+     -29.0,
+     -12.5
+    ],
+    [
+     -27.5,
+     -15.0
+    ],
+    [
+     -40.0,
+     -22.0
+    ],
+    [
+     -47.5,
+     -8.5
+    ],
+    [
+     32.5,
+     36.0
+    ],
+    [
+     37.0,
+     27.0
+    ],
+    [
+     34.0,
+     25.5
+    ],
+    [
+     41.5,
+     12.5
+    ],
+    [
+     30.0,
+     6.0
+    ],
+    [
+     23.0,
+     19.0
+    ],
+    [
+     20.0,
+     17.5
+    ],
+    [
+     30.0,
+     -0.5
+    ],
+    [
+     26.0,
+     -3.0
+    ],
+    [
+     22.0,
+     4.0
+    ],
+    [
+     17.5,
+     1.5
+    ],
+    [
+     14.5,
+     6.5
+    ],
+    [
+     11.0,
+     4.5
+    ],
+    [
+     15.0,
+     -6.0
+    ],
+    [
+     -8.0,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 38.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266928744",
+  "Wikidata Q7013996",
+  "Wikipedia: New York Society Library"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

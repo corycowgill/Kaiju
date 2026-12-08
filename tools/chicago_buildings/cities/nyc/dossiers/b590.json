@@ -1,0 +1,175 @@
+{
+ "building": "b590",
+ "name": "Fairfield Inn & Suites New York Midtown Manhattan/Penn Station",
+ "osmRef": "way/279786562",
+ "layout": {
+  "xz": [
+   -208.0,
+   199.6
+  ],
+  "heightM": 84.5,
+  "levels": 24,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    4.5,
+    26.5
+   ],
+   [
+    29.0,
+    -18.0
+   ],
+   [
+    -17.5,
+    -44.0
+   ],
+   [
+    -32.0,
+    -18.5
+   ],
+   [
+    -34.5,
+    -19.5
+   ],
+   [
+    -36.0,
+    -16.5
+   ],
+   [
+    -38.0,
+    -13.0
+   ],
+   [
+    -35.5,
+    -11.5
+   ],
+   [
+    -46.5,
+    8.5
+   ],
+   [
+    0.5,
+    34.0
+   ],
+   [
+    2.0,
+    31.5
+   ],
+   [
+    8.0,
+    35.0
+   ],
+   [
+    6.5,
+    37.5
+   ],
+   [
+    14.0,
+    41.5
+   ],
+   [
+    15.5,
+    39.0
+   ],
+   [
+    21.5,
+    42.0
+   ],
+   [
+    31.0,
+    24.5
+   ],
+   [
+    11.5,
+    14.0
+   ]
+  ],
+  "areaM2": 3680
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Fairfield Inn & Suites New York Midtown Manhattan/Penn Station",
+  "alt_name": "Fairfield by Marriott",
+  "addr:housenumber": "325",
+  "addr:street": "West 33rd Street",
+  "building": "yes",
+  "start_date": "2013",
+  "website": "https://www.marriott.com/nycps",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/279786570",
+   "poly": [
+    [
+     2.52,
+     31.2
+    ],
+    [
+     7.16,
+     33.75
+    ],
+    [
+     14.11,
+     37.55
+    ],
+    [
+     22.03,
+     41.89
+    ],
+    [
+     31.35,
+     25.0
+    ],
+    [
+     32.68,
+     22.58
+    ],
+    [
+     13.17,
+     11.89
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 491,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279786564",
+   "poly": [
+    [
+     7.16,
+     33.75
+    ],
+    [
+     5.32,
+     37.07
+    ],
+    [
+     12.27,
+     40.87
+    ],
+    [
+     14.11,
+     37.55
+    ]
+   ],
+   "top": 7.0,
+   "min": 0.0,
+   "areaM2": 30,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.14,
+ "partsTopM": 70.0,
+ "heights": {
+  "layout": 84.5,
+  "parts": 70.0
+ }
+}

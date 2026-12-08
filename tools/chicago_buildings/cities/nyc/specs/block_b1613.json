@@ -1,0 +1,56 @@
+{
+ "id": "block_b1613",
+ "building": "b1613",
+ "name": "145 East 57th Street",
+ "address": "145 East 57th Street",
+ "replaces": [
+  "b1613"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.5,
+     -18.5
+    ],
+    [
+     -4.5,
+     -15.5
+    ],
+    [
+     -7.5,
+     -17.5
+    ],
+    [
+     -20.5,
+     6.0
+    ],
+    [
+     6.0,
+     21.0
+    ],
+    [
+     21.0,
+     -6.0
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266211992"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

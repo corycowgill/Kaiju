@@ -1,0 +1,661 @@
+{
+ "building": "b160",
+ "name": "Sherry Netherlands",
+ "osmRef": "way/265345371",
+ "layout": {
+  "xz": [
+   176.8,
+   -62.6
+  ],
+  "heightM": 162.0,
+  "levels": 45,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    23.5,
+    -4.0
+   ],
+   [
+    -9.0,
+    -22.0
+   ],
+   [
+    -23.5,
+    4.0
+   ],
+   [
+    9.0,
+    22.0
+   ]
+  ],
+  "areaM2": 1106
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Sherry Netherlands",
+  "building": "yes",
+  "start_date": "1927",
+  "wikidata": "Q2414200",
+  "wikipedia": "en:The Sherry-Netherland",
+  "website": "https://www.sherrynetherland.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/292994219",
+   "poly": [
+    [
+     4.44,
+     2.2
+    ],
+    [
+     6.22,
+     3.17
+    ],
+    [
+     7.25,
+     3.74
+    ],
+    [
+     5.42,
+     7.06
+    ],
+    [
+     4.39,
+     6.49
+    ],
+    [
+     2.6,
+     5.52
+    ]
+   ],
+   "top": 148.0,
+   "min": 0.0,
+   "areaM2": 12,
+   "roof_shape": "flat",
+   "colour": "#898377",
+   "roof_colour": "#898377"
+  },
+  {
+   "osm": "way/292889675",
+   "poly": [
+    [
+     -8.22,
+     -13.15
+    ],
+    [
+     -3.08,
+     -10.33
+    ],
+    [
+     0.27,
+     -8.5
+    ],
+    [
+     5.95,
+     -5.38
+    ],
+    [
+     4.61,
+     -2.97
+    ],
+    [
+     8.44,
+     -0.83
+    ],
+    [
+     6.22,
+     3.17
+    ],
+    [
+     4.39,
+     6.49
+    ],
+    [
+     1.9,
+     10.98
+    ],
+    [
+     -1.91,
+     8.89
+    ],
+    [
+     -2.98,
+     10.8
+    ],
+    [
+     -8.72,
+     7.65
+    ],
+    [
+     -12.07,
+     5.82
+    ],
+    [
+     -17.16,
+     3.02
+    ],
+    [
+     -13.7,
+     -3.24
+    ],
+    [
+     -11.61,
+     -7.02
+    ]
+   ],
+   "top": 135.0,
+   "min": 0.0,
+   "areaM2": 358,
+   "colour": "#898377",
+   "roof_colour": "#898377"
+  },
+  {
+   "osm": "way/292994221",
+   "poly": [
+    [
+     -8.22,
+     -13.15
+    ],
+    [
+     -4.93,
+     -18.64
+    ],
+    [
+     9.04,
+     -10.93
+    ],
+    [
+     5.95,
+     -5.38
+    ],
+    [
+     0.27,
+     -8.5
+    ],
+    [
+     -3.08,
+     -10.33
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 102,
+   "roof_shape": "flat",
+   "colour": "#898377",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292994223",
+   "poly": [
+    [
+     8.44,
+     -0.83
+    ],
+    [
+     19.0,
+     4.9
+    ],
+    [
+     12.48,
+     16.71
+    ],
+    [
+     1.9,
+     10.98
+    ],
+    [
+     4.39,
+     6.49
+    ],
+    [
+     5.42,
+     7.06
+    ],
+    [
+     7.25,
+     3.74
+    ],
+    [
+     6.22,
+     3.17
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 158,
+   "roof_shape": "flat",
+   "colour": "#898377",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292994218",
+   "poly": [
+    [
+     12.48,
+     16.71
+    ],
+    [
+     1.9,
+     10.98
+    ],
+    [
+     -1.91,
+     8.89
+    ],
+    [
+     -2.98,
+     10.8
+    ],
+    [
+     -8.72,
+     7.65
+    ],
+    [
+     -12.07,
+     5.82
+    ],
+    [
+     -17.16,
+     3.02
+    ],
+    [
+     -13.7,
+     -3.24
+    ],
+    [
+     -11.61,
+     -7.02
+    ],
+    [
+     -8.22,
+     -13.15
+    ],
+    [
+     -4.93,
+     -18.64
+    ],
+    [
+     -6.82,
+     -19.74
+    ],
+    [
+     -19.75,
+     3.56
+    ],
+    [
+     10.65,
+     20.13
+    ]
+   ],
+   "top": 79.0,
+   "min": 0.0,
+   "areaM2": 144,
+   "roof_shape": "flat",
+   "colour": "#898377",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292994220",
+   "poly": [
+    [
+     -6.82,
+     -19.74
+    ],
+    [
+     -9.05,
+     -20.93
+    ],
+    [
+     -23.31,
+     4.8
+    ],
+    [
+     9.17,
+     22.81
+    ],
+    [
+     10.65,
+     20.13
+    ],
+    [
+     -19.75,
+     3.56
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 176,
+   "roof_shape": "flat",
+   "colour": "#898377",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292994222",
+   "poly": [
+    [
+     9.04,
+     -10.93
+    ],
+    [
+     5.95,
+     -5.38
+    ],
+    [
+     4.61,
+     -2.97
+    ],
+    [
+     8.44,
+     -0.83
+    ],
+    [
+     19.0,
+     4.9
+    ],
+    [
+     20.66,
+     2.08
+    ],
+    [
+     23.44,
+     -2.94
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 149,
+   "roof_shape": "flat",
+   "colour": "#898377",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292889681",
+   "poly": [
+    [
+     3.63,
+     -4.92
+    ],
+    [
+     -3.85,
+     8.59
+    ],
+    [
+     -15.42,
+     2.24
+    ],
+    [
+     -7.94,
+     -11.28
+    ]
+   ],
+   "top": 160.0,
+   "min": 135.0,
+   "areaM2": 204,
+   "roof_shape": "pyramidal",
+   "roof_height": "25",
+   "roof_colour": "#C3CDB4",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/292889684",
+   "poly": [
+    [
+     5.87,
+     -0.4
+    ],
+    [
+     4.44,
+     2.2
+    ],
+    [
+     2.6,
+     5.52
+    ],
+    [
+     1.17,
+     8.1
+    ],
+    [
+     -11.39,
+     1.21
+    ],
+    [
+     -6.69,
+     -7.3
+    ]
+   ],
+   "top": 155.0,
+   "min": 135.0,
+   "areaM2": 139,
+   "roof_shape": "hipped",
+   "roof_height": "20",
+   "roof_colour": "#C3CDB4",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/292889677",
+   "poly": [
+    [
+     -11.61,
+     -7.02
+    ],
+    [
+     -6.71,
+     -4.32
+    ],
+    [
+     -8.81,
+     -0.55
+    ],
+    [
+     -13.7,
+     -3.24
+    ]
+   ],
+   "top": 145.0,
+   "min": 135.0,
+   "areaM2": 24,
+   "roof_shape": "gabled",
+   "roof_height": "5",
+   "colour": "#898377",
+   "roof_colour": "#C3CDB4",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/292889679",
+   "poly": [
+    [
+     -3.08,
+     -10.33
+    ],
+    [
+     0.27,
+     -8.5
+    ],
+    [
+     -8.72,
+     7.65
+    ],
+    [
+     -12.07,
+     5.82
+    ]
+   ],
+   "top": 145.0,
+   "min": 135.0,
+   "areaM2": 71,
+   "roof_shape": "gabled",
+   "roof_height": "5",
+   "colour": "#898377",
+   "roof_colour": "#C3CDB4",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/292889673",
+   "poly": [
+    [
+     -6.32,
+     -2.3
+    ],
+    [
+     -5.83,
+     -2.38
+    ],
+    [
+     -5.36,
+     -2.21
+    ],
+    [
+     -5.01,
+     -1.85
+    ],
+    [
+     -4.88,
+     -1.39
+    ],
+    [
+     -4.99,
+     -0.88
+    ],
+    [
+     -5.31,
+     -0.5
+    ],
+    [
+     -5.77,
+     -0.33
+    ],
+    [
+     -6.25,
+     -0.37
+    ],
+    [
+     -6.68,
+     -0.65
+    ],
+    [
+     -6.93,
+     -1.08
+    ],
+    [
+     -6.94,
+     -1.57
+    ],
+    [
+     -6.72,
+     -2.01
+    ]
+   ],
+   "top": 170.0,
+   "min": 150.0,
+   "areaM2": 3,
+   "roof_shape": "pyramidal",
+   "roof_height": "10"
+  },
+  {
+   "osm": "way/292889671",
+   "poly": [
+    [
+     -6.51,
+     -2.78
+    ],
+    [
+     -5.77,
+     -2.89
+    ],
+    [
+     -5.07,
+     -2.65
+    ],
+    [
+     -4.56,
+     -2.1
+    ],
+    [
+     -4.37,
+     -1.38
+    ],
+    [
+     -4.53,
+     -0.66
+    ],
+    [
+     -5.01,
+     -0.09
+    ],
+    [
+     -5.69,
+     0.19
+    ],
+    [
+     -6.44,
+     0.12
+    ],
+    [
+     -7.06,
+     -0.29
+    ],
+    [
+     -7.43,
+     -0.94
+    ],
+    [
+     -7.44,
+     -1.68
+    ],
+    [
+     -7.11,
+     -2.35
+    ]
+   ],
+   "top": 160.0,
+   "min": 158.0,
+   "areaM2": 7,
+   "roof_shape": "flat"
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 170.0,
+ "wikidata": {
+  "id": "Q2414200",
+  "label": "The Sherry-Netherland",
+  "description": "hotel in Manhattan, New York City, United States",
+  "heightM": [
+   170.69
+  ],
+  "floors": [
+   38
+  ],
+  "year": "1927",
+  "architect": [
+   "Schultze & Weaver"
+  ],
+  "style": [
+   "Romanesque Revival architecture"
+  ],
+  "images": [
+   "The Sherry Netherlands Hotel in New York City crop.jpg"
+  ],
+  "commonsCategory": "The Sherry-Netherland",
+  "enwiki": "The Sherry-Netherland"
+ },
+ "wikipedia": {
+  "title": "The Sherry-Netherland",
+  "infoboxImage": "The Sherry Netherlands Hotel in New York City crop.jpg",
+  "infobox": {
+   "architect": "Schultze & WeaverBuchman & Kahn",
+   "architectural_style": "Romanesque RevivalGothic Revival",
+   "floor_count": "38",
+   "top_floor": "| floor_count = 38",
+   "completion_date": "1927"
+  },
+  "lead": "The Sherry-Netherland is a 38-story apartment hotel located at 781 Fifth Avenue on the corner of East 59th Street on the Upper East Side of Manhattan in New York City. It was designed by Schultze & Weaver with Buchman & Kahn. At , it was the tallest apartment hotel in New York City when it opened. The building is located in the Upper East Side Historic District, which was created in 1981."
+ },
+ "heights": {
+  "layout": 162.0,
+  "parts": 170.0,
+  "wikidata": 170.69
+ }
+}

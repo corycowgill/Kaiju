@@ -1,0 +1,58 @@
+{
+ "id": "franklin_national_bank_building",
+ "building": "b312",
+ "name": "Franklin National Bank Building",
+ "address": "450 Park Avenue",
+ "replaces": [
+  "b312"
+ ],
+ "heightM": 124.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#343235",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     22.5,
+     -9.0
+    ],
+    [
+     4.5,
+     -18.5
+    ],
+    [
+     -9.5,
+     7.0
+    ],
+    [
+     -18.5,
+     2.0
+    ],
+    [
+     -22.5,
+     8.5
+    ],
+    [
+     5.0,
+     22.5
+    ]
+   ],
+   "min": 0,
+   "top": 124.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265345339",
+  "Wikidata Q17423040",
+  "Wikipedia: 450 Park Avenue"
+ ],
+ "review": "OSM colour #343235, material glass."
+}

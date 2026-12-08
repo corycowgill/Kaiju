@@ -1,0 +1,95 @@
+{
+ "building": "b1509",
+ "name": "",
+ "osmRef": "way/265301790",
+ "layout": {
+  "xz": [
+   -71.7,
+   149.8
+  ],
+  "heightM": 36.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -24.5,
+    -22.0
+   ],
+   [
+    -36.0,
+    -1.0
+   ],
+   [
+    20.5,
+    29.5
+   ],
+   [
+    28.0,
+    -3.0
+   ],
+   [
+    4.5,
+    -9.0
+   ],
+   [
+    2.5,
+    -5.0
+   ],
+   [
+    -4.5,
+    -8.5
+   ],
+   [
+    -3.5,
+    -10.5
+   ]
+  ],
+  "areaM2": 1571
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "143",
+  "addr:street": "West 40th Street",
+  "building": "yes",
+  "height": "22.9"
+ },
+ "parts": [
+  {
+   "osm": "way/315279370",
+   "poly": [
+    [
+     16.91,
+     -13.63
+    ],
+    [
+     18.38,
+     -13.22
+    ],
+    [
+     16.58,
+     -5.09
+    ],
+    [
+     14.99,
+     -5.48
+    ]
+   ],
+   "top": 113.0,
+   "min": 107.0,
+   "areaM2": 13,
+   "roof_shape": "flat",
+   "colour": "#BAAD9C",
+   "material": "brick",
+   "roof_colour": "#BDBBAF",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 113.0,
+ "heights": {
+  "layout": 36.0,
+  "osm": 22.9,
+  "parts": 113.0
+ }
+}

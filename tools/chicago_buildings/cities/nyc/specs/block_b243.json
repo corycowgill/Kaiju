@@ -1,0 +1,50 @@
+{
+ "id": "block_b243",
+ "building": "b243",
+ "name": "140 West 28th Street",
+ "address": "140 West 28th Street",
+ "replaces": [
+  "b243"
+ ],
+ "heightM": 137.1,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.0,
+     -19.0
+    ],
+    [
+     -17.5,
+     7.0
+    ],
+    [
+     3.0,
+     18.5
+    ],
+    [
+     17.5,
+     -7.5
+    ]
+   ],
+   "min": 0,
+   "top": 137.1
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264851939"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

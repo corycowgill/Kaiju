@@ -1,0 +1,134 @@
+{
+ "building": "b1327",
+ "name": "Jacqueline Kennedy Onassis High School",
+ "osmRef": "way/266170758",
+ "layout": {
+  "xz": [
+   -9.6,
+   85.0
+  ],
+  "heightM": 42.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -14.5,
+    6.5
+   ],
+   [
+    0.0,
+    -21.0
+   ],
+   [
+    -21.0,
+    -32.0
+   ],
+   [
+    -35.5,
+    -5.0
+   ],
+   [
+    -19.0,
+    4.0
+   ],
+   [
+    -22.0,
+    9.5
+   ],
+   [
+    9.0,
+    26.0
+   ],
+   [
+    13.0,
+    19.0
+   ],
+   [
+    7.5,
+    16.0
+   ],
+   [
+    13.0,
+    5.0
+   ],
+   [
+    21.5,
+    9.5
+   ],
+   [
+    15.5,
+    21.0
+   ],
+   [
+    24.5,
+    26.0
+   ],
+   [
+    39.0,
+    0.0
+   ],
+   [
+    1.5,
+    -20.0
+   ],
+   [
+    -4.0,
+    -9.0
+   ],
+   [
+    -0.5,
+    -7.0
+   ],
+   [
+    -4.5,
+    -0.5
+   ],
+   [
+    -7.0,
+    -2.0
+   ],
+   [
+    -11.5,
+    6.5
+   ],
+   [
+    -8.5,
+    7.5
+   ],
+   [
+    -9.5,
+    9.0
+   ]
+  ],
+  "areaM2": 2072
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Jacqueline Kennedy Onassis High School",
+  "addr:housenumber": "120",
+  "addr:street": "West 46th Street",
+  "building": "school",
+  "height": "29.9",
+  "wikidata": "Q6120129",
+  "wikipedia": "en:Jacqueline Kennedy Onassis High School for International Careers",
+  "website": "https://jkohighschool.org/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6120129",
+  "label": "Jacqueline Kennedy Onassis High School",
+  "description": "high school in Manhattan, New York City",
+  "commonsCategory": "Jacqueline Kennedy Onassis High School for International Careers",
+  "enwiki": "Jacqueline Kennedy Onassis High School for International Careers"
+ },
+ "wikipedia": {
+  "title": "Jacqueline Kennedy Onassis High School for International Careers",
+  "infoboxImage": "Jacqueline Kennedy Onassis High School for International Careers.jpg",
+  "lead": "The Jacqueline Kennedy Onassis High School for International Careers is a public high school located at 120 West 46th Street in the Times Square neighborhood of Manhattan, New York City. It was established in the 1970s in Lower Manhattan as an all-girls annex to Murry Bergtraum High School. Its original goal was to offer young women a business education, then not readily available to female students; however, it is now co-ed. The school was renamed in honor of former First Lady Jacqueline Kennedy Onassis in 1995, a year after her death. It is a part of the New York City Department of Education (NYCDOE).\n\nThe building now occupied by the school was formerly the location of Performing Arts High School, the school on which the 1980 film Fame was based. In winter 1988, the vacant building caught fire during renovation. Its facade and several exterior walls survived; the interior needed complete reconstruction. Performing Arts High School moved to LaGuardia High School, and the 46th Street building reopened in 1995 as the Jacqueline Kennedy Onassis High School.\n\nThe primary programs offered by the school include international business studies, virtual enterprise, hospitality and tourism, accounting, drama, and dance."
+ },
+ "heights": {
+  "layout": 42.5,
+  "osm": 29.9
+ }
+}

@@ -1,0 +1,609 @@
+{
+ "building": "b1479",
+ "name": "Springs Building",
+ "osmRef": "way/265302165",
+ "layout": {
+  "xz": [
+   -49.1,
+   177.3
+  ],
+  "heightM": 37.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -27.5,
+    18.5
+   ],
+   [
+    -1.0,
+    33.5
+   ],
+   [
+    19.5,
+    -3.5
+   ],
+   [
+    18.5,
+    -5.5
+   ],
+   [
+    23.0,
+    -16.5
+   ],
+   [
+    15.5,
+    -20.5
+   ],
+   [
+    16.5,
+    -25.0
+   ],
+   [
+    8.0,
+    -30.0
+   ],
+   [
+    -5.0,
+    -7.5
+   ],
+   [
+    4.0,
+    -2.0
+   ],
+   [
+    0.0,
+    5.5
+   ],
+   [
+    -16.0,
+    -2.5
+   ]
+  ],
+  "areaM2": 1379
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Springs Building",
+  "building": "yes",
+  "start_date": "1963",
+  "wikidata": "Q7581168",
+  "wikipedia": "en:Springs Mills Building"
+ },
+ "parts": [
+  {
+   "osm": "way/283353764",
+   "poly": [
+    [
+     15.68,
+     -19.53
+    ],
+    [
+     2.88,
+     2.28
+    ],
+    [
+     0.5,
+     7.72
+    ],
+    [
+     -6.58,
+     23.95
+    ],
+    [
+     0.15,
+     27.49
+    ],
+    [
+     7.25,
+     16.39
+    ],
+    [
+     12.93,
+     7.49
+    ],
+    [
+     17.97,
+     -3.82
+    ],
+    [
+     23.19,
+     -15.38
+    ]
+   ],
+   "top": 87.5,
+   "min": 0.0,
+   "areaM2": 473,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/283380422",
+   "poly": [
+    [
+     1.14,
+     -30.7
+    ],
+    [
+     5.32,
+     -28.32
+    ],
+    [
+     3.24,
+     -24.7
+    ],
+    [
+     -0.94,
+     -27.08
+    ]
+   ],
+   "top": 82.5,
+   "min": 0.0,
+   "areaM2": 20,
+   "roof_shape": "pyramidal",
+   "roof_height": "1.5",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/283380429",
+   "poly": [
+    [
+     -7.52,
+     -15.21
+    ],
+    [
+     -3.34,
+     -12.83
+    ],
+    [
+     -5.41,
+     -9.21
+    ],
+    [
+     -9.59,
+     -11.59
+    ]
+   ],
+   "top": 82.5,
+   "min": 0.0,
+   "areaM2": 20,
+   "roof_shape": "pyramidal",
+   "roof_height": "1.5",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/283380411",
+   "poly": [
+    [
+     6.61,
+     -28.78
+    ],
+    [
+     5.15,
+     -26.12
+    ],
+    [
+     2.07,
+     -20.72
+    ],
+    [
+     -0.72,
+     -15.8
+    ],
+    [
+     -3.79,
+     -10.39
+    ],
+    [
+     -5.34,
+     -7.72
+    ],
+    [
+     -5.85,
+     -6.83
+    ],
+    [
+     -4.95,
+     -6.32
+    ],
+    [
+     -4.44,
+     -7.22
+    ],
+    [
+     -2.92,
+     -9.89
+    ],
+    [
+     0.16,
+     -15.3
+    ],
+    [
+     2.95,
+     -20.22
+    ],
+    [
+     6.03,
+     -25.62
+    ],
+    [
+     7.51,
+     -28.27
+    ]
+   ],
+   "top": 82.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "colour": "#FEFDE9",
+   "roof_colour": "#FEFDE9"
+  },
+  {
+   "osm": "way/283381038",
+   "poly": [
+    [
+     8.92,
+     17.27
+    ],
+    [
+     9.22,
+     17.62
+    ],
+    [
+     20.45,
+     -2.3
+    ],
+    [
+     20.18,
+     -2.47
+    ],
+    [
+     17.97,
+     -3.82
+    ],
+    [
+     12.93,
+     7.49
+    ],
+    [
+     7.25,
+     16.39
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 50,
+   "roof_shape": "flat",
+   "colour": "darkgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/283353760",
+   "poly": [
+    [
+     20.18,
+     -2.47
+    ],
+    [
+     17.97,
+     -3.82
+    ],
+    [
+     12.93,
+     7.49
+    ],
+    [
+     7.25,
+     16.39
+    ],
+    [
+     0.15,
+     27.49
+    ],
+    [
+     -6.58,
+     23.95
+    ],
+    [
+     0.5,
+     7.72
+    ],
+    [
+     -16.0,
+     -1.36
+    ],
+    [
+     -27.57,
+     19.64
+    ],
+    [
+     -0.92,
+     34.53
+    ],
+    [
+     8.92,
+     17.27
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 615,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/283353762",
+   "poly": [
+    [
+     -0.49,
+     34.78
+    ],
+    [
+     -0.92,
+     34.53
+    ],
+    [
+     8.92,
+     17.27
+    ],
+    [
+     20.18,
+     -2.47
+    ],
+    [
+     20.45,
+     -2.3
+    ],
+    [
+     9.22,
+     17.62
+    ],
+    [
+     3.45,
+     27.86
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 18,
+   "roof_shape": "flat",
+   "colour": "darkgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/283380412",
+   "poly": [
+    [
+     -4.44,
+     -7.22
+    ],
+    [
+     -5.34,
+     -7.72
+    ],
+    [
+     -5.85,
+     -6.83
+    ],
+    [
+     -4.95,
+     -6.32
+    ]
+   ],
+   "top": 85.0,
+   "min": 81.0,
+   "areaM2": 1,
+   "roof_shape": "pyramidal",
+   "roof_height": "2.5",
+   "colour": "#FEFDE9",
+   "roof_colour": "#FEFDE9"
+  },
+  {
+   "osm": "way/283380424",
+   "poly": [
+    [
+     8.03,
+     -29.2
+    ],
+    [
+     7.12,
+     -29.67
+    ],
+    [
+     6.61,
+     -28.78
+    ],
+    [
+     7.51,
+     -28.27
+    ]
+   ],
+   "top": 85.0,
+   "min": 81.0,
+   "areaM2": 1,
+   "roof_shape": "pyramidal",
+   "roof_height": "2.5",
+   "colour": "#FEFDE9",
+   "roof_colour": "#FEFDE9"
+  },
+  {
+   "osm": "way/283380421",
+   "poly": [
+    [
+     6.03,
+     -25.62
+    ],
+    [
+     5.15,
+     -26.12
+    ],
+    [
+     2.07,
+     -20.72
+    ],
+    [
+     2.95,
+     -20.22
+    ]
+   ],
+   "top": 83.0,
+   "min": 82.0,
+   "areaM2": 6,
+   "roof_shape": "gabled",
+   "roof_height": "1",
+   "colour": "#FEFDE9",
+   "roof_colour": "#FEFDE9"
+  },
+  {
+   "osm": "way/283380436",
+   "poly": [
+    [
+     0.16,
+     -15.3
+    ],
+    [
+     -0.72,
+     -15.8
+    ],
+    [
+     -3.79,
+     -10.39
+    ],
+    [
+     -2.92,
+     -9.89
+    ]
+   ],
+   "top": 83.0,
+   "min": 82.0,
+   "areaM2": 6,
+   "roof_shape": "gabled",
+   "roof_height": "1",
+   "colour": "#FEFDE9",
+   "roof_colour": "#FEFDE9"
+  },
+  {
+   "osm": "way/283380416",
+   "poly": [
+    [
+     -4.12,
+     -16.78
+    ],
+    [
+     -4.63,
+     -15.88
+    ],
+    [
+     -3.75,
+     -15.4
+    ],
+    [
+     -3.25,
+     -16.3
+    ]
+   ],
+   "top": 102.0,
+   "min": 98.0,
+   "areaM2": 1,
+   "roof_shape": "pyramidal",
+   "roof_height": "2.5",
+   "colour": "#FEFDE9",
+   "roof_colour": "#FEFDE9"
+  },
+  {
+   "osm": "way/283380428",
+   "poly": [
+    [
+     -0.55,
+     -23.14
+    ],
+    [
+     0.33,
+     -22.65
+    ],
+    [
+     0.82,
+     -23.52
+    ],
+    [
+     -0.05,
+     -24.01
+    ]
+   ],
+   "top": 102.0,
+   "min": 98.0,
+   "areaM2": 1,
+   "roof_shape": "pyramidal",
+   "roof_height": "2.5",
+   "colour": "#FEFDE9",
+   "roof_colour": "#FEFDE9"
+  },
+  {
+   "osm": "way/283380415",
+   "poly": [
+    [
+     -0.55,
+     -23.14
+    ],
+    [
+     -4.12,
+     -16.78
+    ],
+    [
+     -3.25,
+     -16.3
+    ],
+    [
+     0.33,
+     -22.65
+    ]
+   ],
+   "top": 100.0,
+   "min": 98.0,
+   "areaM2": 7,
+   "roof_shape": "gabled",
+   "roof_height": "1",
+   "colour": "#FEFDE9",
+   "roof_colour": "#FEFDE9"
+  }
+ ],
+ "partsCoverage": 0.89,
+ "partsTopM": 102.0,
+ "wikidata": {
+  "id": "Q7581168",
+  "label": "Springs Mills Building",
+  "description": "office skyscraper in Manhattan, New York City, USA",
+  "floors": [
+   21
+  ],
+  "year": "1963",
+  "architect": [
+   "Harrison & Abramovitz"
+  ],
+  "images": [
+   "2019 Springs Mills Building.jpg"
+  ],
+  "commonsCategory": "Springs Mills Building",
+  "enwiki": "Springs Mills Building"
+ },
+ "wikipedia": {
+  "title": "Springs Mills Building",
+  "infoboxImage": "2019 Springs Mills Building.jpg",
+  "infobox": {
+   "architect": "Charles H. Abby of Harrison & Abramovitz",
+   "floor_count": "21"
+  },
+  "lead": "The Springs Mills Building is a 21-story office building at 104 West 40th Street in Manhattan, New York City, just west of Sixth Avenue and Bryant Park. The Modernist building sits on an L-shaped lot that extends back to 39th Street and rises to a thin glass hexagonal tower. An early example of the International Style in New York, the building was designed by the architectural firm Harrison & Abramovitz and built in 1961–1963. Its northern facade on 40th Street is designed to comply with the 1961 Zoning Resolution, enacted soon after the building's construction started, while its southern facade on 39th Street conforms to the older 1916 Zoning Resolution.\n\nThe tower was built for Springs Mills, Inc., of Lancaster County, South Carolina. The Springs Mills Company only occupied one-fourth of its namesake building; the remaining space was taken up by other textile manufacturers. The building was purchased by RFR Holding in 1999 and subsequently passed to several owners, ultimately being sold to Princeton International Properties in 2012. The building was designated an official city landmark by the New York City Landmarks Preservation Commission (LPC) in 2010.",
+  "sections": {
+   "Architecture": "The planning process was primarily supervised by Max Abramovitz. However, much of the design work was performed by Charles Howson Abbe (1909–1993). Abbe worked with William Lescaze, one of the first architects to design American buildings in the European modernist style, in the 1930s. Abbe's other works included the Corning Glass Building; LaGuardia Airport's main terminal in Queens; the U.S. Steel Tower in Pittsburgh; and the United Nations International School at Kips Bay, Manhattan.\nThe building's design was impacted by contemporary architectural tastes, a change to zoning ordinances during its construction, and its location within the middle of a block (though the site is much closer to Sixth Avenue than to the other end of the block at Broadway). The lot is roughly L-shaped, with the longer side along 39th Street and the shorter side along 40th Street. The 39th Street side is designed according to the 1916 Zoning Resolution while the 40th Street side conforms to the 1961 Zoning Resolution.\nAt the time of the tower's construction, the surrounding buildings were relatively short. The Springs Mills Building was abutted on the west by the six-story 108 West 40th Street, which in turn was next to a 25-story building called the World's Tower. Its eastern facade was adjacent to 1057 Sixth Avenue and the Deering Milliken Company Building, which were respectively six and seven stories, giving the building's upper floors a view of Bryant Park. These buildings are now the site of 7",
+   "Facade": "The building's facade is an early example of a glass curtain wall, a non-structural facade in front of the steel structural frame. Its design incorporated elements from similar nearby projects such as the United Nations Secretariat Building at First Avenue (1947), Lever House at Park Avenue (1950–1952), and the Corning Glass Building at Fifth Avenue (1959). The Secretariat Building had used double-glazed green-tinted glass, while the Lever House used both glazed fixed-panel windows as well as interspersed sections of tinted-green and dark-green glass. The Corning Glass Building, another Harris and Abramovitz project, used sheets of \"translucent glass in front of painted metal panels\" as well as interlocking mullions made of aluminum.\nThe Springs Mills Building's elements were most similar to the Corning Glass Building's, using mullions in two shades of gray to subdivide the facade into a grid with vertical bays. There are two windows per bay on each floor except for the first, and below each window in the space between each floor, there are two spandrels that align with the windows. Vertical silver mullions, which separate each of the bays, protrude slightly from the facade. As with the Corning Glass Building, these projecting mullions have the impression of an \"elegant vertical direction\" and also serve as anchors for window washers' carts. The remaining mullions are dark-gray and are flush with the facade. Vertical dark-gray mullions separate the windows as well as the span"
+  }
+ },
+ "heights": {
+  "layout": 37.0,
+  "parts": 102.0
+ }
+}

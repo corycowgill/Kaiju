@@ -1,0 +1,48 @@
+{
+ "id": "block_b1353",
+ "building": "b1353",
+ "name": "313 West 37th Street",
+ "address": "313 West 37th Street",
+ "replaces": [
+  "b1353"
+ ],
+ "heightM": 36.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     27.0,
+     -2.0
+    ],
+    [
+     -13.0,
+     -24.0
+    ],
+    [
+     -27.5,
+     2.0
+    ],
+    [
+     12.5,
+     24.0
+    ]
+   ],
+   "min": 0,
+   "top": 36.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265282475"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

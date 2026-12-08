@@ -1,0 +1,71 @@
+{
+ "id": "opus_dei_headquarters",
+ "building": "b965",
+ "name": "Opus Dei Headquarters",
+ "address": "243 Lexington Avenue",
+ "replaces": [
+  "b965"
+ ],
+ "heightM": 66.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6f8a98",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     4.5,
+     -5.5
+    ],
+    [
+     7.0,
+     -4.0
+    ],
+    [
+     13.5,
+     -14.0
+    ],
+    [
+     -13.5,
+     -29.0
+    ],
+    [
+     -30.0,
+     1.5
+    ],
+    [
+     5.0,
+     21.0
+    ],
+    [
+     3.5,
+     23.5
+    ],
+    [
+     13.5,
+     29.0
+    ],
+    [
+     23.5,
+     11.0
+    ],
+    [
+     2.0,
+     -1.0
+    ]
+   ],
+   "min": 0,
+   "top": 66.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265417094"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,66 @@
+{
+ "id": "saint_james_church",
+ "building": "b1683",
+ "name": "Saint James Church",
+ "address": "865 Madison Avenue",
+ "replaces": [
+  "b1683"
+ ],
+ "heightM": 30.1,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.0,
+     -27.0
+    ],
+    [
+     -20.0,
+     -19.5
+    ],
+    [
+     -18.0,
+     -18.0
+    ],
+    [
+     -29.0,
+     2.0
+    ],
+    [
+     15.0,
+     26.5
+    ],
+    [
+     29.0,
+     0.5
+    ],
+    [
+     9.0,
+     -10.5
+    ],
+    [
+     8.0,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.1
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266894275",
+  "Wikidata Q3866967",
+  "Wikipedia: St. James' Episcopal Church (Manhattan)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

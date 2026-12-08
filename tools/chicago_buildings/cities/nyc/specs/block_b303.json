@@ -1,0 +1,64 @@
+{
+ "id": "block_b303",
+ "building": "b303",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b303"
+ ],
+ "heightM": 127.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#d8d4c8",
+  "glass": "#2f353b",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.5,
+     -30.5
+    ],
+    [
+     -7.5,
+     -5.5
+    ],
+    [
+     -2.5,
+     -2.5
+    ],
+    [
+     -17.5,
+     24.5
+    ],
+    [
+     -11.5,
+     28.0
+    ],
+    [
+     3.5,
+     0.5
+    ],
+    [
+     9.0,
+     3.5
+    ],
+    [
+     23.5,
+     -21.5
+    ]
+   ],
+   "min": 0,
+   "top": 127.0
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

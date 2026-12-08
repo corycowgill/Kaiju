@@ -1,0 +1,108 @@
+{
+ "id": "block_b967",
+ "building": "b967",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b967"
+ ],
+ "heightM": 56.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8cdb8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -42.0
+    ],
+    [
+     -24.5,
+     -21.5
+    ],
+    [
+     -15.0,
+     -16.0
+    ],
+    [
+     -22.0,
+     -4.0
+    ],
+    [
+     -31.0,
+     -9.5
+    ],
+    [
+     -42.5,
+     11.0
+    ],
+    [
+     -23.0,
+     21.5
+    ],
+    [
+     -21.5,
+     18.5
+    ],
+    [
+     -18.5,
+     20.5
+    ],
+    [
+     -20.0,
+     23.5
+    ],
+    [
+     -10.5,
+     29.0
+    ],
+    [
+     -5.5,
+     22.5
+    ],
+    [
+     -2.0,
+     20.5
+    ],
+    [
+     2.0,
+     13.0
+    ],
+    [
+     -11.0,
+     6.0
+    ],
+    [
+     -3.0,
+     -4.5
+    ],
+    [
+     -1.0,
+     -12.5
+    ],
+    [
+     32.5,
+     6.0
+    ],
+    [
+     42.0,
+     -11.5
+    ]
+   ],
+   "min": 0,
+   "top": 56.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/284884881"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

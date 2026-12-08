@@ -1,0 +1,181 @@
+{
+ "building": "b1391",
+ "name": "Church of Saint Paul the Apostle",
+ "osmRef": "way/265355138",
+ "layout": {
+  "xz": [
+   -37.2,
+   -184.7
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -19.0,
+    3.0
+   ],
+   [
+    -7.0,
+    8.5
+   ],
+   [
+    -7.0,
+    11.0
+   ],
+   [
+    -13.0,
+    27.5
+   ],
+   [
+    1.0,
+    35.5
+   ],
+   [
+    12.5,
+    13.5
+   ],
+   [
+    27.0,
+    21.5
+   ],
+   [
+    25.0,
+    25.0
+   ],
+   [
+    35.0,
+    30.5
+   ],
+   [
+    54.5,
+    -4.5
+   ],
+   [
+    -13.0,
+    -39.0
+   ],
+   [
+    -11.5,
+    -41.0
+   ],
+   [
+    -25.0,
+    -48.5
+   ],
+   [
+    -31.5,
+    -37.0
+   ],
+   [
+    -25.0,
+    -33.0
+   ],
+   [
+    -28.5,
+    -31.5
+   ],
+   [
+    -32.0,
+    -26.0
+   ],
+   [
+    -31.0,
+    -20.0
+   ],
+   [
+    -38.5,
+    -24.5
+   ],
+   [
+    -54.5,
+    4.5
+   ],
+   [
+    -46.5,
+    9.0
+   ],
+   [
+    -41.5,
+    0.0
+   ],
+   [
+    -39.0,
+    1.0
+   ],
+   [
+    -40.5,
+    5.5
+   ],
+   [
+    -36.0,
+    8.0
+   ],
+   [
+    -33.0,
+    4.5
+   ],
+   [
+    -31.0,
+    5.5
+   ],
+   [
+    -36.5,
+    15.0
+   ],
+   [
+    -28.0,
+    19.5
+   ]
+  ],
+  "areaM2": 4318
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Church of Saint Paul the Apostle",
+  "alt_name": "Saint Paul the Apostle Catholic Church",
+  "addr:housenumber": "405",
+  "addr:street": "West 59th Street",
+  "building": "church",
+  "height": "41.7",
+  "start_date": "1884",
+  "wikidata": "Q7591285",
+  "wikipedia": "en:St. Paul the Apostle Church (Manhattan)",
+  "website": "https://stpaultheapostle.org/",
+  "heritage": "yes",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7591285",
+  "label": "St. Paul the Apostle Church",
+  "description": "church in Manhattan, New York, United States",
+  "architect": [
+   "Jeremiah O'Rourke"
+  ],
+  "style": [
+   "Gothic Revival"
+  ],
+  "images": [
+   "2014 St. Paul the Apostle Church 8-10 Columbus Avenue.jpg"
+  ],
+  "commonsCategory": "St. Paul the Apostle Church (Manhattan)",
+  "enwiki": "St. Paul the Apostle Church (Manhattan)"
+ },
+ "wikipedia": {
+  "title": "St. Paul the Apostle Church (Manhattan)",
+  "infoboxImage": "St. Paul the Apostle Church (55283977010).jpg",
+  "infobox": {
+   "architect": "| architectural_type ="
+  },
+  "lead": "The Church of St. Paul the Apostle is a Catholic church on the Upper West Side of Manhattan in New York City. It is the mother church of the Paulist Fathers, the first religious community of Catholic priests founded in the United States.",
+  "sections": {
+   "History and architecture": "The parish was founded in 1858, and their original church was a simple brick structure built on part of the current lot, but the congregation soon outgrew it.\nA new Late Victorian Gothic Revival-style church was built between 1876 and 1884 designed by Jeremiah O'Rourke and Paulist priest George Deshon, a military engineer trained at West Point, who took over the project six years into construction when O'Rourke died, and probably simplified the design. Isaac Hecker, who founded the Paulist Fathers, may have had a hand in its design as well, using the thirteenth-century Santa Croce in Florence as a model. The building utilized Tarrytown gray granite stones salvaged from the Croton Aqueduct along with stones from other structures in Manhattan. The granite for the stone entrance steps was salvaged from the French Second Empire-style Booth's Theatre on Sixth Avenue at 23rd Street.\nThe new building was dedicated on January 25, 1885, but was still not complete at that time: the towers had yet to reach their final height, and much of the interior declarations were still to be installed.\nThe church is known for its ecclesiastical art, and contains interior elements designed between 1887 and 1890 by Stanford White and many large decorated side chapels. Later stained glass windows were added by John LaFarge. Other artists who worked within include Augustus Saint-Gaudens, Frederick MacMonnies, and Bertram Goodhue, who is responsible for the floor mosaics. White and Goodhue also offered "
+  }
+ },
+ "heights": {
+  "layout": 40.0,
+  "osm": 41.7
+ }
+}

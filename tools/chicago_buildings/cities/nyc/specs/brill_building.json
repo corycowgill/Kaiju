@@ -1,0 +1,58 @@
+{
+ "id": "brill_building",
+ "building": "b1321",
+ "name": "Brill Building",
+ "address": "1619 Broadway",
+ "replaces": [
+  "b1321"
+ ],
+ "heightM": 42.7,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.0,
+     -21.0
+    ],
+    [
+     -3.0,
+     -14.5
+    ],
+    [
+     -9.5,
+     -18.5
+    ],
+    [
+     -24.5,
+     8.5
+    ],
+    [
+     5.5,
+     25.0
+    ],
+    [
+     22.5,
+     -9.0
+    ]
+   ],
+   "min": 0,
+   "top": 42.7
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266151940",
+  "Wikidata Q917034",
+  "Wikipedia: Brill Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

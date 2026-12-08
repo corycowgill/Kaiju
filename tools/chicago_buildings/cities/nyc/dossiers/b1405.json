@@ -1,0 +1,273 @@
+{
+ "building": "b1405",
+ "name": "La Maison Française",
+ "osmRef": "way/91200920",
+ "layout": {
+  "xz": [
+   84.1,
+   71.6
+  ],
+  "heightM": 39.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    31.0,
+    5.0
+   ],
+   [
+    -21.5,
+    -24.0
+   ],
+   [
+    -31.5,
+    -5.5
+   ],
+   [
+    21.0,
+    23.5
+   ]
+  ],
+  "areaM2": 1261
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "La Maison Française",
+  "addr:housenumber": "610",
+  "addr:street": "Fifth Avenue",
+  "building": "commercial",
+  "height": "35",
+  "wikidata": "Q3210428",
+  "wikipedia": "en:La Maison Francaise (Rockefeller Center)"
+ },
+ "parts": [
+  {
+   "osm": "way/263315479",
+   "poly": [
+    [
+     0.8,
+     -4.1
+    ],
+    [
+     -24.12,
+     -17.58
+    ],
+    [
+     -28.64,
+     -9.42
+    ],
+    [
+     -3.66,
+     4.1
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 265,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263315476",
+   "poly": [
+    [
+     -30.01,
+     -6.91
+    ],
+    [
+     -28.64,
+     -9.42
+    ],
+    [
+     -3.66,
+     4.1
+    ],
+    [
+     -5.03,
+     6.61
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 81,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263315478",
+   "poly": [
+    [
+     -24.12,
+     -17.58
+    ],
+    [
+     -22.75,
+     -20.1
+    ],
+    [
+     2.17,
+     -6.61
+    ],
+    [
+     0.8,
+     -4.1
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 81,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263315484",
+   "poly": [
+    [
+     22.22,
+     21.36
+    ],
+    [
+     29.43,
+     8.14
+    ],
+    [
+     2.17,
+     -6.61
+    ],
+    [
+     0.8,
+     -4.1
+    ],
+    [
+     -3.66,
+     4.1
+    ],
+    [
+     -5.03,
+     6.61
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 467,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "green",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263315481",
+   "poly": [
+    [
+     -32.02,
+     -3.22
+    ],
+    [
+     -30.01,
+     -6.91
+    ],
+    [
+     -5.03,
+     6.61
+    ],
+    [
+     22.22,
+     21.36
+    ],
+    [
+     20.57,
+     24.38
+    ],
+    [
+     -6.96,
+     9.47
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 215,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263315482",
+   "poly": [
+    [
+     -22.75,
+     -20.1
+    ],
+    [
+     -21.1,
+     -23.12
+    ],
+    [
+     3.73,
+     -9.68
+    ],
+    [
+     31.07,
+     5.11
+    ],
+    [
+     29.43,
+     8.14
+    ],
+    [
+     2.17,
+     -6.61
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 204,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.04,
+ "partsTopM": 35.0,
+ "wikidata": {
+  "id": "Q3210428",
+  "label": "La Maison Française",
+  "description": "building in Rockefeller Center, New York City",
+  "floors": [
+   6
+  ],
+  "year": "1933",
+  "images": [
+   "Rockefeller Center Mar 2022 82.jpg"
+  ],
+  "commonsCategory": "La Maison Française (Rockefeller Center)",
+  "enwiki": "La Maison Francaise (Rockefeller Center)"
+ },
+ "wikipedia": {
+  "title": "La Maison Francaise (Rockefeller Center)",
+  "infoboxImage": "Rockefeller Center Mar 2022 82.jpg",
+  "infobox": {
+   "architect": "Associated Architects, including Raymond Hood",
+   "floor_count": "6 (+-story penthouse)",
+   "roof": "(excluding penthouse)",
+   "completion_date": "1933"
+  },
+  "lead": "La Maison Francaise (, literally French House), also known by its address 610 Fifth Avenue, is a commercial building at Rockefeller Center in the Midtown Manhattan neighborhood of New York City. Completed in 1933, the six-story structure was designed in the Art Deco style by Raymond Hood, Rockefeller Center's lead architect. La Maison Francaise, along with the nearly identical British Empire Building and the high-rise International Building to the north, comprise a group of retail-and-office structures known as the International Complex. La Maison Francaise and the British Empire Building are separated by Channel Gardens, a planted pedestrian esplanade running west to the complex's Lower Plaza.\n\nThe facade is made of limestone, with a main entrance along Fifth Avenue and secondary entrances on 49th Street and Channel Gardens. The top of La Maison Francaise contains setbacks, a rooftop garden, and a partial seventh-story penthouse. The building's entrances contain ornate decorations by Lee Lawrie, Alfred Janniot, and Rene Paul Chambellan. The entire Rockefeller Center complex is a New York City designated landmark and a National Historic Landmark.\n\nLa Maison Francaise and the British Empire Building were developed as part of the construction of Rockefeller Center after a proposal for a single building on the site was scrapped. Work began in February 1932 and French companies agreed to occupy the building the next month. The building was completed in 1933 and initially mainly hosted French companies. Over the years, the building has contained a variety of tenants, including stores and travel companies.",
+  "sections": {
+   "Facade": "The entire facade is made of limestone. The ground floor of La Maison Francaise includes storefronts and display windows on all four elevations. The building's storefronts were originally assigned address numbers 610A to 610G on Fifth Avenue. La Maison Francaise contains a cornerstone at its northeast corner, with inscriptions. Above the ground floor is a cornice with a bead and reel molding. The second through seventh floors have steel sash windows with slightly recessed limestone spandrels between the windows on each story. The windows are separated by flat vertical piers with ribbon moldings at their capitals. Three flagpoles hang from the piers on Fifth Avenue. The setbacks are also topped by ribbon moldings. There are also cornices above the setbacks, which were intended to draw viewers' attention toward 30 Rockefeller Plaza.\nHartley Burr Alexander, a mythology and symbology professor who oversaw Rockefeller Center's art program, led the installation of artwork throughout the complex. Rockefeller Center's international complex was decorated to an international theme, with motifs representing the arts, peace, and commerce. La Maison Francaise's artwork was themed to French art, industry, and trade. The decorations were mostly designed by French artists."
+  }
+ },
+ "heights": {
+  "layout": 39.5,
+  "osm": 35.0,
+  "parts": 35.0
+ }
+}

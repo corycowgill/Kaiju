@@ -1,0 +1,75 @@
+{
+ "id": "mortimer_b_zuckerman_research_center_of",
+ "building": "b293",
+ "name": "Mortimer B. Zuckerman Research Center of Memorial Sloan Kettering",
+ "address": "417 East 68th Street",
+ "replaces": [
+  "b293"
+ ],
+ "heightM": 129.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8fb0",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.0,
+     -35.0
+    ],
+    [
+     -25.0,
+     -45.0
+    ],
+    [
+     -53.0,
+     5.5
+    ],
+    [
+     -32.5,
+     17.0
+    ],
+    [
+     -30.0,
+     12.0
+    ],
+    [
+     -27.5,
+     13.5
+    ],
+    [
+     -30.0,
+     18.0
+    ],
+    [
+     23.5,
+     47.5
+    ],
+    [
+     38.5,
+     20.0
+    ],
+    [
+     5.5,
+     1.0
+    ],
+    [
+     19.5,
+     -24.5
+    ]
+   ],
+   "min": 0,
+   "top": 129.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266866294"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

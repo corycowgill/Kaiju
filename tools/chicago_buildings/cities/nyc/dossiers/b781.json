@@ -1,0 +1,372 @@
+{
+ "building": "b781",
+ "name": "",
+ "osmRef": "way/265149286",
+ "layout": {
+  "xz": [
+   121.3,
+   -3.2
+  ],
+  "heightM": 65.5,
+  "levels": 18,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -48.5,
+    -14.5
+   ],
+   [
+    -35.0,
+    -7.0
+   ],
+   [
+    -34.0,
+    -12.5
+   ],
+   [
+    -30.5,
+    -17.0
+   ],
+   [
+    -4.5,
+    -2.5
+   ],
+   [
+    -18.0,
+    24.5
+   ],
+   [
+    28.5,
+    50.5
+   ],
+   [
+    58.0,
+    -3.0
+   ],
+   [
+    -28.5,
+    -50.5
+   ]
+  ],
+  "areaM2": 4800
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "45.9",
+  "wikidata": "Q7894605",
+  "wikipedia": "en:University Club of New York"
+ },
+ "parts": [
+  {
+   "osm": "way/464085862",
+   "poly": [
+    [
+     -33.11,
+     -41.28
+    ],
+    [
+     -21.17,
+     -34.67
+    ],
+    [
+     -23.53,
+     -30.4
+    ],
+    [
+     -24.42,
+     -28.84
+    ],
+    [
+     -25.98,
+     -25.97
+    ],
+    [
+     -29.71,
+     -19.31
+    ],
+    [
+     -32.91,
+     -13.46
+    ],
+    [
+     -44.85,
+     -20.07
+    ],
+    [
+     -43.37,
+     -22.75
+    ],
+    [
+     -42.5,
+     -24.32
+    ],
+    [
+     -41.6,
+     -25.94
+    ],
+    [
+     -36.34,
+     -35.44
+    ],
+    [
+     -35.47,
+     -37.0
+    ]
+   ],
+   "top": 44.6,
+   "min": 0.0,
+   "areaM2": 331,
+   "roof_shape": "flat",
+   "colour": "#C5A98B",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/464085865",
+   "poly": [
+    [
+     -44.85,
+     -20.07
+    ],
+    [
+     -32.91,
+     -13.46
+    ],
+    [
+     -34.54,
+     -10.5
+    ],
+    [
+     -35.29,
+     -9.25
+    ],
+    [
+     -47.2,
+     -15.83
+    ]
+   ],
+   "top": 41.1,
+   "min": 0.0,
+   "areaM2": 66,
+   "roof_shape": "flat",
+   "colour": "#C5A98B",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/464085863",
+   "poly": [
+    [
+     -30.76,
+     -45.53
+    ],
+    [
+     -18.81,
+     -38.91
+    ],
+    [
+     -21.17,
+     -34.67
+    ],
+    [
+     -33.11,
+     -41.28
+    ]
+   ],
+   "top": 34.3,
+   "min": 0.0,
+   "areaM2": 66,
+   "roof_shape": "flat",
+   "colour": "#C5A98B",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/464085866",
+   "poly": [
+    [
+     -28.41,
+     -49.77
+    ],
+    [
+     -16.46,
+     -43.14
+    ],
+    [
+     -18.81,
+     -38.91
+    ],
+    [
+     -30.76,
+     -45.53
+    ],
+    [
+     -29.68,
+     -47.48
+    ]
+   ],
+   "top": 20.6,
+   "min": 0.0,
+   "areaM2": 66,
+   "roof_shape": "flat",
+   "colour": "#C5A98B",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/464085867",
+   "poly": [
+    [
+     -47.2,
+     -15.83
+    ],
+    [
+     -48.41,
+     -13.64
+    ],
+    [
+     -41.85,
+     -10.01
+    ],
+    [
+     -35.08,
+     -6.27
+    ],
+    [
+     -33.17,
+     -9.73
+    ],
+    [
+     -34.54,
+     -10.5
+    ],
+    [
+     -35.29,
+     -9.25
+    ]
+   ],
+   "top": 20.6,
+   "min": 0.0,
+   "areaM2": 40,
+   "roof_shape": "flat",
+   "colour": "#C5A98B",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/464085868",
+   "poly": [
+    [
+     -35.47,
+     -37.0
+    ],
+    [
+     -36.34,
+     -35.44
+    ],
+    [
+     -41.6,
+     -25.94
+    ],
+    [
+     -42.5,
+     -24.32
+    ],
+    [
+     -30.55,
+     -17.71
+    ],
+    [
+     -29.71,
+     -19.31
+    ],
+    [
+     -25.98,
+     -25.97
+    ],
+    [
+     -24.42,
+     -28.84
+    ],
+    [
+     -23.53,
+     -30.4
+    ]
+   ],
+   "top": 48.0,
+   "min": 44.6,
+   "areaM2": 198,
+   "roof_shape": "flat",
+   "colour": "#C5A98B",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/464085864",
+   "poly": [
+    [
+     -36.34,
+     -35.44
+    ],
+    [
+     -24.42,
+     -28.84
+    ],
+    [
+     -25.98,
+     -25.97
+    ],
+    [
+     -29.71,
+     -19.31
+    ],
+    [
+     -41.6,
+     -25.94
+    ]
+   ],
+   "top": 54.3,
+   "min": 48.0,
+   "areaM2": 148,
+   "roof_shape": "round",
+   "roof_height": "6.3",
+   "colour": "#C5A98B",
+   "roof_colour": "#A6BDA6",
+   "roof_material": "copper"
+  }
+ ],
+ "partsCoverage": 0.12,
+ "partsTopM": 54.3,
+ "wikidata": {
+  "id": "Q7894605",
+  "label": "University Club of New York",
+  "description": "private social club in Manhattan, New York",
+  "architect": [
+   "McKim, Mead & White"
+  ],
+  "style": [
+   "Renaissance Revival architecture",
+   "Mediterranean Revival architecture"
+  ],
+  "images": [
+   "University Club of New York jeh.jpg"
+  ],
+  "commonsCategory": "University Club (Manhattan)",
+  "enwiki": "University Club of New York"
+ },
+ "wikipedia": {
+  "title": "University Club of New York",
+  "infoboxImage": "University Club of New York (53872605588).jpg",
+  "infobox": {
+   "architect": "Charles Follen McKim",
+   "architecture_firm": "McKim, Mead & White",
+   "architectural_style": "Italian Renaissance Revival"
+  },
+  "lead": "The University Club of New York (also known as University Club) is a private social club at 1 West 54th Street and Fifth Avenue in the Midtown Manhattan neighborhood of New York City. Founded to celebrate the union of social duty and intellectual life, the club was chartered in 1865 for the \"promotion of literature and art\". The club is not affiliated with any other University Club or college alumni clubs. The club is considered one of the most prestigious in New York City.\n\nThe University Club's predecessor, the Red Room Club, was founded in 1861 when a group of Yale College alumni founded the club to extend their collegial ties. Once the University Club received its charter, it struggled with financing, and from 1868 to 1879 the club had no permanent clubhouse and relatively few members. The club was reorganized in 1879 and became a popular social club, being housed at John Caswell's residence until 1883 and then at the Jerome Mansion until the current clubhouse was completed in 1899. Women were not permitted to become members until 1986, and are today highly represented within the membership.\n\nThe current clubhouse, a nine-story granite-faced Renaissance Revival structure, was designed by Charles Follen McKim, a member of the club. It contains three main floors with a reception area at the first story, a set of library rooms on the fourth story, and a dining area on the seventh story. There are various mezzanines with bedrooms and club rooms as well, in addition to a bath and swimming pool in the basement. The tenth story contains five singles squash courts and one hardball squash doubles court. The clubhouse is listed on the National Register of Historic Places and is a New York City designated landmark.",
+  "sections": {
+   "Permanent clubhouse building": "By the mid-1890s, the University Club had no vacancies in its membership and hundreds of people on a waiting list to join. However, the Jerome Mansion was becoming too small to meet the club's needs. As early as 1893, the club had considered buying the northwest corner of Fifth Avenue and 54th Street was part of the old campus of St. Luke's Hospital, which had moved to Morningside Heights, Manhattan, in 1893. A real-estate speculator had offered to buy all 32 land lots on the old St. Luke's campus for $2.4 million, or $75,000 per lot. The hospital's trustees had rejected an offer from the University Club to buy only eight of these lots at $93,750 each, and the University Club rejected the trustees' counter-offer of $125,000 for each of the eight lots.",
+   "Facade": "The original nine-story facade is clad with pink Milford granite. The granite is divided into rusticated blocks, though the grooves of the rustication are less deep on upper stories. The facade is divided into three tiers, with horizontal band courses separating the bottom, middle, and top sections of the building. Each of these sections, measuring three stories high, have double-height arched windows at the bottom. There are also carved marble shields on the third and sixth stories, which depict the eighteen universities or colleges that most of the members attended. One of the institutions, the United States Naval Academy, had no seal, so the architects invented one for the facade. Beneath the shields are inscriptions with the universities' names in Latin, sculpted by Daniel Chester French. These seals were commissioned at a cost of $1,000 each () and were funded by members who were alumni of the respective colleges. The corners of the building have slightly projecting rusticated piers reaching its full height.\nOn the first story, there are six arched windows on 54th Street, three on each side of the decorative main entrance; there are also five similar windows on Fifth Avenue. There are keystones above each of the window, which depict mythological characters such as satyrs, nymphs, and the gods Pan and Bacchus. The 54th Street entrance consists of a massive arch flanked by a pair of rusticated columns, above which is a lintel, as well as a carved head in the archway's keys"
+  }
+ },
+ "heights": {
+  "layout": 65.5,
+  "osm": 45.9,
+  "parts": 54.3
+ }
+}

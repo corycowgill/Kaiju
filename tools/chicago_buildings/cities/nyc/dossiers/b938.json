@@ -1,0 +1,303 @@
+{
+ "building": "b938",
+ "name": "Film Center Building",
+ "osmRef": "way/265320243",
+ "layout": {
+  "xz": [
+   -137.7,
+   35.0
+  ],
+  "heightM": 57.5,
+  "levels": 16,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    26.5,
+    -20.0
+   ],
+   [
+    2.5,
+    -33.5
+   ],
+   [
+    -27.0,
+    20.0
+   ],
+   [
+    -3.0,
+    33.5
+   ],
+   [
+    16.0,
+    -1.0
+   ],
+   [
+    11.5,
+    -3.5
+   ],
+   [
+    12.0,
+    -5.0
+   ],
+   [
+    16.5,
+    -2.5
+   ]
+  ],
+  "areaM2": 1670
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Film Center Building",
+  "addr:housenumber": "630",
+  "addr:street": "9th Avenue",
+  "building": "office",
+  "height": "57.6",
+  "building:levels": "13",
+  "start_date": "1929",
+  "building:colour": "#978B7B",
+  "building:material": "brick",
+  "roof:shape": "flat",
+  "wikidata": "Q5448921",
+  "wikipedia": "en:Film Center Building"
+ },
+ "parts": [
+  {
+   "osm": "way/265320243",
+   "poly": [
+    [
+     16.85,
+     -1.49
+    ],
+    [
+     12.22,
+     -4.05
+    ],
+    [
+     11.44,
+     -2.63
+    ],
+    [
+     16.28,
+     0.05
+    ],
+    [
+     14.68,
+     2.98
+    ],
+    [
+     13.75,
+     4.62
+    ],
+    [
+     10.57,
+     10.37
+    ],
+    [
+     9.38,
+     12.31
+    ],
+    [
+     7.46,
+     15.99
+    ],
+    [
+     0.26,
+     28.99
+    ],
+    [
+     -2.73,
+     34.41
+    ],
+    [
+     -8.17,
+     31.4
+    ],
+    [
+     -7.89,
+     30.89
+    ],
+    [
+     -21.28,
+     23.48
+    ],
+    [
+     -21.56,
+     23.99
+    ],
+    [
+     -27.01,
+     20.97
+    ],
+    [
+     -23.99,
+     15.53
+    ],
+    [
+     -23.69,
+     15.69
+    ],
+    [
+     -0.17,
+     -26.77
+    ],
+    [
+     -0.39,
+     -26.89
+    ],
+    [
+     2.71,
+     -32.5
+    ],
+    [
+     8.07,
+     -29.54
+    ],
+    [
+     7.97,
+     -29.35
+    ],
+    [
+     21.13,
+     -22.06
+    ],
+    [
+     21.23,
+     -22.25
+    ],
+    [
+     26.68,
+     -19.23
+    ],
+    [
+     23.8,
+     -14.03
+    ]
+   ],
+   "top": 57.6,
+   "min": 0.0,
+   "areaM2": 1653,
+   "roof_shape": "flat",
+   "colour": "#978B7B",
+   "material": "brick",
+   "roof_material": "concrete",
+   "name": "Film Center Building"
+  },
+  {
+   "osm": "way/293729046",
+   "poly": [
+    [
+     3.56,
+     -12.19
+    ],
+    [
+     8.64,
+     -9.33
+    ],
+    [
+     3.84,
+     -0.85
+    ],
+    [
+     -0.48,
+     6.74
+    ],
+    [
+     -2.35,
+     10.04
+    ],
+    [
+     -7.44,
+     7.18
+    ]
+   ],
+   "top": 64.0,
+   "min": 57.6,
+   "areaM2": 130,
+   "roof_shape": "flat",
+   "colour": "#978B7B",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293729047",
+   "poly": [
+    [
+     -0.48,
+     6.74
+    ],
+    [
+     9.38,
+     12.31
+    ],
+    [
+     10.57,
+     10.37
+    ],
+    [
+     13.75,
+     4.62
+    ],
+    [
+     14.68,
+     2.98
+    ],
+    [
+     9.45,
+     0.04
+    ],
+    [
+     8.47,
+     1.76
+    ],
+    [
+     3.84,
+     -0.85
+    ]
+   ],
+   "top": 60.0,
+   "min": 57.6,
+   "areaM2": 111,
+   "roof_shape": "flat",
+   "colour": "#978B7B",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 64.0,
+ "wikidata": {
+  "id": "Q5448921",
+  "label": "Film Center Building",
+  "description": "office building in Manhattan, New York",
+  "architect": [
+   "Ely Jacques Kahn"
+  ],
+  "style": [
+   "Art Deco architecture"
+  ],
+  "images": [
+   "Film Center Building.jpg"
+  ],
+  "commonsCategory": "Film Center Building",
+  "enwiki": "Film Center Building"
+ },
+ "wikipedia": {
+  "title": "Film Center Building",
+  "infoboxImage": "Film Center Building.jpg",
+  "infobox": {
+   "architect": "Ely Jacques Kahn"
+  },
+  "lead": "sic and audio production. The building was designed in the Art Deco style, with Ely Jacques Kahn as the architect of record. The lobby's interior is a New York City landmark, and the building is on the National Register of Historic Places.\nThe Film Center Building occupies a rectangular site. Its facade is largely made of brown brick, with windows on all sides, although the ground story has a marble facade and the second story has a white-stone facade. The main entrance on Ninth Avenue leads to a rectangular vestibule, which in turn leads to the main lobby, an elevator lobby, and a passageway leading to a secondary entrance. The lobby's walls and ceilings resemble tapestries, while details such as stair risers, ventilation grilles, directory signs, and elevator doors were designed in a multicolored scheme. The upper stories contain offices, which were initially used largely by major film companies such as Metro-Goldwyn-Mayer. There were also nearly 100 film vaults, some of which have been converted to office space over the years.\nIn the 1910s and 1920s, New York City's film industry was centered around Times Square, prompting developer Abe N. Adelson to acquire a site for a film-distribution building in April 1928. Tenants began moving to the building in January 1929, coinciding with the construction of other film-exchange buildings in the immediate vicinity. The Film Center Building was sold at a foreclosure auction in 1936 and was subsequently sold again in 1950. By the mid-20th century, television and independent film producers began taking space there. The First Republic Bank bought the Film Center Building in 1968, and Newmark & Company acquired it in 1971. GFP Real Estate, which split from Newmark & Company, further renovated the Film Center Building in the 2010s.",
+  "sections": {
+   "Architecture": "The Film Center Building was built in 1928–29 and was designed in the Art Deco style. Ely Jacques Kahn of the firm Buchman & Kahn was the architect of record. Edward Raymond McMahon of Buchman & Kahn was largely responsible for the overall design, though little is known about him. The Film Center's first-floor interior, highlighted by Kahn's \"highly individualistic version of the Art Deco style\", includes pre-Columbian influences. The building contains of rentable space. with on each story.",
+   "Facade": "The structure was designed as a rectangular mass with minimal ornamentation. What sparse decoration the building had was concentrated on the lowest two stories. The north, west, and south elevations of the facade respectively face 45th Street, Ninth Avenue, and 44th Street. The Film Center Building's facade is divided vertically into eleven bays on Ninth Avenue and five bays each on 44th and 45th Streets.\nThe facade includes marble piers on the ground story, white stone on the second story, and brown brick on the other stories. The main entrance is on Ninth Avenue, although there are additional entrances on the side streets. On Ninth Avenue is a stepped frame with geometric designs and bands, which flanks the first-story entryway and second-story windows. On the first story of the entryway are three doors; a sign with the words \"Film Center\" in capital letters is mounted above the entrance. On each story of all three elevations, there is a pair of sash windows in the outer bays and groups of four sash windows in each of the inner bays. The windows on each story are separated by grooved spandrel panels. In addition, a belt course runs horizontally across the facade above the 10th and 12th floors; the belt courses were an example of the simple geometric designs that Kahn used in his designs."
+  }
+ },
+ "heights": {
+  "layout": 57.5,
+  "osm": 57.6,
+  "parts": 64.0
+ }
+}

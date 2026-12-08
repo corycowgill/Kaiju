@@ -1,0 +1,196 @@
+{
+ "building": "b1036",
+ "name": "",
+ "osmRef": "way/266233439",
+ "layout": {
+  "xz": [
+   223.1,
+   -17.6
+  ],
+  "heightM": 53.5,
+  "levels": 15,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    14.0,
+    4.0
+   ],
+   [
+    11.0,
+    2.5
+   ],
+   [
+    12.5,
+    -0.5
+   ],
+   [
+    3.5,
+    -5.5
+   ],
+   [
+    5.0,
+    -8.0
+   ],
+   [
+    -7.5,
+    -16.0
+   ],
+   [
+    -18.0,
+    2.5
+   ],
+   [
+    7.0,
+    16.5
+   ]
+  ],
+  "areaM2": 539
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "485",
+  "addr:street": "Park Avenue",
+  "building": "yes",
+  "height": "50",
+  "building:levels": "14",
+  "start_date": "1922",
+  "building:colour": "#C0A482",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/266233439",
+   "poly": [
+    [
+     6.88,
+     17.28
+    ],
+    [
+     -16.53,
+     4.24
+    ],
+    [
+     -5.95,
+     -14.62
+    ],
+    [
+     -3.96,
+     -13.52
+    ],
+    [
+     -4.58,
+     -12.43
+    ],
+    [
+     7.44,
+     -5.74
+    ],
+    [
+     6.02,
+     -3.22
+    ],
+    [
+     15.44,
+     2.04
+    ],
+    [
+     14.84,
+     3.17
+    ],
+    [
+     11.63,
+     8.83
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 518,
+   "roof_shape": "flat",
+   "colour": "#C0A482",
+   "material": "brick",
+   "roof_colour": "#A38A76",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293971213",
+   "poly": [
+    [
+     -3.57,
+     -7.4
+    ],
+    [
+     -10.39,
+     4.75
+    ],
+    [
+     5.16,
+     13.41
+    ],
+    [
+     8.75,
+     7.09
+    ],
+    [
+     10.39,
+     4.17
+    ],
+    [
+     4.51,
+     0.89
+    ],
+    [
+     0.98,
+     -0.97
+    ],
+    [
+     2.65,
+     -3.95
+    ]
+   ],
+   "top": 53.5,
+   "min": 50.0,
+   "areaM2": 213,
+   "roof_shape": "flat",
+   "colour": "#C0A482",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293971211",
+   "poly": [
+    [
+     4.51,
+     0.89
+    ],
+    [
+     10.39,
+     4.17
+    ],
+    [
+     8.75,
+     7.09
+    ],
+    [
+     2.87,
+     3.82
+    ]
+   ],
+   "top": 56.0,
+   "min": 54.0,
+   "areaM2": 23,
+   "roof_shape": "flat",
+   "colour": "#C0A482",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.96,
+ "partsTopM": 56.0,
+ "heights": {
+  "layout": 53.5,
+  "osm": 50.0,
+  "parts": 56.0
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "id": "block_b627",
+ "building": "b627",
+ "name": "46-10 Center Boulevard",
+ "address": "46-10 Center Boulevard",
+ "replaces": [
+  "b627"
+ ],
+ "heightM": 84.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8fb0",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.4,
+     4.21
+    ],
+    [
+     11.72,
+     2.05
+    ],
+    [
+     -44.22,
+     -12.74
+    ],
+    [
+     -34.37,
+     -38.0
+    ],
+    [
+     -25.2,
+     -38.45
+    ],
+    [
+     28.82,
+     -26.05
+    ],
+    [
+     31.77,
+     -19.28
+    ]
+   ],
+   "min": 0.0,
+   "top": 84.0
+  },
+  {
+   "poly": [
+    [
+     31.77,
+     -19.28
+    ],
+    [
+     20.4,
+     4.21
+    ],
+    [
+     11.72,
+     2.05
+    ],
+    [
+     14.67,
+     30.03
+    ],
+    [
+     15.69,
+     31.61
+    ],
+    [
+     35.5,
+     36.69
+    ],
+    [
+     38.11,
+     35.22
+    ]
+   ],
+   "min": 0.0,
+   "top": 25.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/351686906"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

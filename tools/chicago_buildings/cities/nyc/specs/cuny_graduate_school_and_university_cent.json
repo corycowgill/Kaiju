@@ -1,0 +1,140 @@
+{
+ "id": "cuny_graduate_school_and_university_cent",
+ "building": "b1062",
+ "name": "CUNY Graduate School and University Center",
+ "address": "365 5th Avenue",
+ "replaces": [
+  "b1062"
+ ],
+ "heightM": 49.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d5ccab",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     14.31,
+     -3.24
+    ],
+    [
+     3.73,
+     15.77
+    ],
+    [
+     -16.37,
+     4.66
+    ],
+    [
+     -13.57,
+     -0.14
+    ],
+    [
+     -8.27,
+     -9.83
+    ],
+    [
+     -5.8,
+     -14.34
+    ]
+   ],
+   "min": 0.0,
+   "top": 49.0
+  },
+  {
+   "poly": [
+    [
+     -38.83,
+     -14.08
+    ],
+    [
+     -13.57,
+     -0.14
+    ],
+    [
+     -16.37,
+     4.66
+    ],
+    [
+     -19.99,
+     11.41
+    ],
+    [
+     -45.26,
+     -2.53
+    ]
+   ],
+   "min": 0.0,
+   "top": 48.0
+  },
+  {
+   "poly": [
+    [
+     -27.12,
+     -35.33
+    ],
+    [
+     -1.86,
+     -21.38
+    ],
+    [
+     -5.8,
+     -14.34
+    ],
+    [
+     -8.27,
+     -9.83
+    ],
+    [
+     -33.55,
+     -23.79
+    ]
+   ],
+   "min": 0.0,
+   "top": 48.0
+  },
+  {
+   "poly": [
+    [
+     27.84,
+     50.59
+    ],
+    [
+     -56.77,
+     3.46
+    ],
+    [
+     -27.89,
+     -48.47
+    ],
+    [
+     56.82,
+     -1.37
+    ],
+    [
+     48.66,
+     13.27
+    ],
+    [
+     42.36,
+     24.52
+    ]
+   ],
+   "min": 0.0,
+   "top": 44.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265301695",
+  "Wikidata Q1024543",
+  "Wikipedia: CUNY Graduate Center"
+ ],
+ "review": "OSM colour #D5CCAB."
+}

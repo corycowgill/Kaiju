@@ -1,0 +1,271 @@
+{
+ "building": "b185",
+ "name": "One United Nations Plaza",
+ "osmRef": "way/261243297",
+ "layout": {
+  "xz": [
+   233.6,
+   243.5
+  ],
+  "heightM": 154.0,
+  "levels": 43,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -1.0,
+    -22.0
+   ],
+   [
+    -3.0,
+    -19.0
+   ],
+   [
+    -15.5,
+    -26.0
+   ],
+   [
+    -32.0,
+    4.0
+   ],
+   [
+    14.0,
+    29.5
+   ],
+   [
+    29.0,
+    3.0
+   ],
+   [
+    2.5,
+    -12.0
+   ],
+   [
+    6.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 1725
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "One United Nations Plaza",
+  "alt_name": "DC1",
+  "addr:housenumber": "1",
+  "addr:street": "United Nations Plaza",
+  "building": "yes",
+  "start_date": "1975"
+ },
+ "parts": [
+  {
+   "osm": "way/261243324",
+   "poly": [
+    [
+     9.05,
+     28.9
+    ],
+    [
+     16.0,
+     26.52
+    ],
+    [
+     19.24,
+     20.5
+    ],
+    [
+     22.49,
+     14.46
+    ],
+    [
+     0.04,
+     2.13
+    ],
+    [
+     -1.34,
+     -3.42
+    ],
+    [
+     -2.61,
+     -8.51
+    ],
+    [
+     -3.92,
+     -14.05
+    ],
+    [
+     -4.66,
+     -14.44
+    ],
+    [
+     -19.26,
+     -22.17
+    ],
+    [
+     -33.32,
+     2.43
+    ],
+    [
+     -34.73,
+     4.9
+    ]
+   ],
+   "top": 153.9,
+   "min": 0.0,
+   "areaM2": 1314,
+   "roof_shape": "flat",
+   "colour": "#7A8780",
+   "material": "glass",
+   "roof_colour": "#7A8780",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261243315",
+   "poly": [
+    [
+     22.49,
+     14.46
+    ],
+    [
+     24.62,
+     10.49
+    ],
+    [
+     -1.34,
+     -3.42
+    ],
+    [
+     0.04,
+     2.13
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 120,
+   "roof_shape": "skillion",
+   "roof_height": "15",
+   "colour": "#7A8780",
+   "material": "glass",
+   "roof_colour": "#7A8780",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/261243307",
+   "poly": [
+    [
+     24.62,
+     10.49
+    ],
+    [
+     26.5,
+     7.01
+    ],
+    [
+     -2.61,
+     -8.51
+    ],
+    [
+     -1.34,
+     -3.42
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 122,
+   "roof_shape": "skillion",
+   "roof_height": "15",
+   "colour": "#7A8780",
+   "material": "glass",
+   "roof_colour": "#7A8780",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/261252655",
+   "poly": [
+    [
+     -13.68,
+     -32.6
+    ],
+    [
+     -19.26,
+     -22.17
+    ],
+    [
+     -4.66,
+     -14.44
+    ],
+    [
+     -0.58,
+     -22.09
+    ],
+    [
+     0.91,
+     -24.87
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 195,
+   "colour": "lightgray",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/301467019",
+   "poly": [
+    [
+     -3.92,
+     -14.05
+    ],
+    [
+     -2.61,
+     -8.51
+    ],
+    [
+     26.5,
+     7.01
+    ],
+    [
+     28.18,
+     3.31
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 144,
+   "roof_shape": "flat",
+   "colour": "#595550",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261243304",
+   "poly": [
+    [
+     16.0,
+     26.52
+    ],
+    [
+     9.05,
+     28.9
+    ],
+    [
+     13.43,
+     31.3
+    ]
+   ],
+   "top": 153.9,
+   "min": 45.0,
+   "areaM2": 14,
+   "roof_shape": "flat",
+   "colour": "#7A8780",
+   "material": "glass",
+   "roof_colour": "#7A8780",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.1,
+ "partsTopM": 153.9,
+ "heights": {
+  "layout": 154.0,
+  "parts": 153.9
+ }
+}

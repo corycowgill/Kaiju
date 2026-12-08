@@ -1,0 +1,108 @@
+{
+ "id": "the_oliver_cromwell",
+ "building": "b592",
+ "name": "The Oliver Cromwell",
+ "address": "12 West 72nd Street",
+ "replaces": [
+  "b592"
+ ],
+ "heightM": 97.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     34.0,
+     1.5
+    ],
+    [
+     -18.5,
+     -28.5
+    ],
+    [
+     -23.5,
+     -20.5
+    ],
+    [
+     -19.5,
+     -18.0
+    ],
+    [
+     -23.0,
+     -11.5
+    ],
+    [
+     -27.0,
+     -13.5
+    ],
+    [
+     -34.0,
+     -1.0
+    ],
+    [
+     -26.0,
+     3.5
+    ],
+    [
+     -24.0,
+     -1.0
+    ],
+    [
+     -11.0,
+     6.5
+    ],
+    [
+     -13.0,
+     10.5
+    ],
+    [
+     -7.5,
+     13.0
+    ],
+    [
+     -0.5,
+     1.0
+    ],
+    [
+     -5.5,
+     9.5
+    ],
+    [
+     1.5,
+     13.5
+    ],
+    [
+     0.0,
+     16.0
+    ],
+    [
+     13.5,
+     23.5
+    ],
+    [
+     14.5,
+     21.0
+    ],
+    [
+     21.0,
+     24.5
+    ]
+   ],
+   "min": 0,
+   "top": 97.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269247818"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,237 @@
+{
+ "building": "b292",
+ "name": "One Rockefeller Plaza",
+ "osmRef": "way/42500728",
+ "layout": {
+  "xz": [
+   69.7,
+   77.9
+  ],
+  "heightM": 129.0,
+  "levels": 36,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    21.5,
+    -19.5
+   ],
+   [
+    -1.5,
+    -32.5
+   ],
+   [
+    -28.5,
+    15.5
+   ],
+   [
+    2.0,
+    32.5
+   ],
+   [
+    12.5,
+    13.0
+   ],
+   [
+    5.5,
+    9.5
+   ]
+  ],
+  "areaM2": 1640
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "One Rockefeller Plaza",
+  "addr:housenumber": "1",
+  "addr:street": "Rockefeller Plaza",
+  "building": "commercial",
+  "height": "149",
+  "start_date": "1937",
+  "wikidata": "Q46996804"
+ },
+ "parts": [
+  {
+   "osm": "way/159026198",
+   "poly": [
+    [
+     4.56,
+     -28.16
+    ],
+    [
+     -18.89,
+     14.19
+    ],
+    [
+     -7.98,
+     20.19
+    ],
+    [
+     15.55,
+     -22.09
+    ]
+   ],
+   "top": 149.0,
+   "min": 0.0,
+   "areaM2": 605,
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66"
+  },
+  {
+   "osm": "way/267018742",
+   "poly": [
+    [
+     -1.56,
+     -31.61
+    ],
+    [
+     4.56,
+     -28.16
+    ],
+    [
+     -18.89,
+     14.19
+    ],
+    [
+     -24.99,
+     10.82
+    ]
+   ],
+   "top": 138.0,
+   "min": 0.0,
+   "areaM2": 339,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/267018744",
+   "poly": [
+    [
+     15.55,
+     -22.09
+    ],
+    [
+     -7.98,
+     20.19
+    ],
+    [
+     -1.99,
+     23.49
+    ],
+    [
+     5.64,
+     10.17
+    ],
+    [
+     11.89,
+     -1.14
+    ],
+    [
+     21.63,
+     -18.8
+    ]
+   ],
+   "top": 138.0,
+   "min": 0.0,
+   "areaM2": 337,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/267018746",
+   "poly": [
+    [
+     -5.21,
+     29.22
+    ],
+    [
+     -1.99,
+     23.49
+    ],
+    [
+     -7.98,
+     20.19
+    ],
+    [
+     -18.89,
+     14.19
+    ],
+    [
+     -24.99,
+     10.82
+    ],
+    [
+     -28.15,
+     16.54
+    ]
+   ],
+   "top": 29.0,
+   "min": 0.0,
+   "areaM2": 172,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/267018743",
+   "poly": [
+    [
+     5.64,
+     10.17
+    ],
+    [
+     -1.99,
+     23.49
+    ],
+    [
+     -5.21,
+     29.22
+    ],
+    [
+     2.34,
+     33.18
+    ],
+    [
+     4.42,
+     29.43
+    ],
+    [
+     12.89,
+     14.19
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 184,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 149.0,
+ "wikidata": {
+  "id": "Q46996804",
+  "label": "1 Rockefeller Plaza",
+  "description": "building in Manhattan, New York",
+  "images": [
+   "Rockefeller Center Mar 2022 92.jpg"
+  ],
+  "commonsCategory": "1 Rockefeller Plaza",
+  "enwiki": "1 Rockefeller Plaza"
+ },
+ "wikipedia": {
+  "title": "1 Rockefeller Plaza",
+  "lead": "1 Rockefeller Plaza (formerly the Time & Life Building and the General Dynamics Building) is a 36-story building located on the east side of Rockefeller Plaza between 48th and 49th Streets in Midtown Manhattan, New York City. Completed in 1937, the tower is part of Rockefeller Center and, like the rest of the complex, was built in the Art Deco style.\n\n==Design ==\n\nThe 36-story tower at 1 Rockefeller Plaza, on the east side of the plaza between 48th and 49th Streets, is the original Time & Life Building. The tower contains a 10th-floor setback on the 48th Street side, while its 49th Street side is actually set back from the street, rising as a slab. The Rockefeller Plaza side is almost a slab except for the 10th-story setback, and the eastern side connects to 600 Fifth Avenue via a seven-story annex. Its north-south axis aligns with the since-modified alignment of the International Building. One Rockefeller's artwork was designed for a generic tenant, with a general life theme."
+ },
+ "heights": {
+  "layout": 129.0,
+  "osm": 149.0,
+  "parts": 149.0
+ }
+}

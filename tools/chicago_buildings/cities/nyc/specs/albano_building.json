@@ -1,0 +1,104 @@
+{
+ "id": "albano_building",
+ "building": "b1188",
+ "name": "Albano Building",
+ "address": "",
+ "replaces": [
+  "b1188"
+ ],
+ "heightM": 48.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8cdb8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -67.0,
+     -20.0
+    ],
+    [
+     5.5,
+     21.0
+    ],
+    [
+     12.0,
+     10.0
+    ],
+    [
+     13.5,
+     9.5
+    ],
+    [
+     15.0,
+     11.0
+    ],
+    [
+     14.0,
+     14.0
+    ],
+    [
+     41.0,
+     29.0
+    ],
+    [
+     42.5,
+     26.5
+    ],
+    [
+     44.5,
+     27.0
+    ],
+    [
+     41.0,
+     35.5
+    ],
+    [
+     54.5,
+     43.0
+    ],
+    [
+     67.0,
+     20.5
+    ],
+    [
+     -26.0,
+     -31.5
+    ],
+    [
+     -32.5,
+     -20.0
+    ],
+    [
+     -38.5,
+     -22.0
+    ],
+    [
+     -39.0,
+     -24.0
+    ],
+    [
+     -33.0,
+     -35.0
+    ],
+    [
+     -52.5,
+     -46.0
+    ]
+   ],
+   "min": 0,
+   "top": 48.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265512025"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

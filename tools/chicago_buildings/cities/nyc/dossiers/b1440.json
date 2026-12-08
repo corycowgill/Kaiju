@@ -1,0 +1,70 @@
+{
+ "building": "b1440",
+ "name": "",
+ "osmRef": "way/265458963",
+ "layout": {
+  "xz": [
+   301.1,
+   166.0
+  ],
+  "heightM": 38.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    21.0,
+    18.5
+   ],
+   [
+    29.5,
+    2.0
+   ],
+   [
+    21.0,
+    -2.5
+   ],
+   [
+    22.0,
+    -4.5
+   ],
+   [
+    -8.5,
+    -21.0
+   ],
+   [
+    -9.0,
+    -19.5
+   ],
+   [
+    -18.0,
+    -24.0
+   ],
+   [
+    -31.0,
+    -1.0
+   ],
+   [
+    -24.0,
+    3.0
+   ],
+   [
+    -20.0,
+    -4.5
+   ]
+  ],
+  "areaM2": 1134
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "420",
+  "addr:street": "East 51st Street",
+  "building": "yes",
+  "height": "38.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 38.0,
+  "osm": 38.0
+ }
+}

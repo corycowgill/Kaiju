@@ -1,0 +1,391 @@
+{
+ "building": "b165",
+ "name": "399 Park Avenue",
+ "osmRef": "way/118116810",
+ "layout": {
+  "xz": [
+   193.9,
+   55.3
+  ],
+  "heightM": 161.0,
+  "levels": 45,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -31.5,
+    -52.0
+   ],
+   [
+    -36.0,
+    -44.0
+   ],
+   [
+    -42.5,
+    -47.5
+   ],
+   [
+    -56.0,
+    -23.0
+   ],
+   [
+    -50.0,
+    -19.5
+   ],
+   [
+    -60.5,
+    0.0
+   ],
+   [
+    38.5,
+    55.0
+   ],
+   [
+    67.5,
+    3.0
+   ]
+  ],
+  "areaM2": 6953
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "399 Park Avenue",
+  "addr:housenumber": "399",
+  "addr:street": "Park Avenue",
+  "building": "commercial",
+  "height": "30",
+  "building:levels": "6",
+  "start_date": "1961",
+  "building:colour": "#919489",
+  "roof:shape": "flat",
+  "wikidata": "Q4636099",
+  "wikipedia": "en:399 Park Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/148241074",
+   "poly": [
+    [
+     1.73,
+     10.25
+    ],
+    [
+     16.57,
+     -16.34
+    ],
+    [
+     -24.13,
+     -38.89
+    ],
+    [
+     -35.06,
+     -44.96
+    ],
+    [
+     -40.76,
+     -48.12
+    ],
+    [
+     -55.58,
+     -21.5
+    ],
+    [
+     -49.87,
+     -18.35
+    ],
+    [
+     -44.22,
+     -15.19
+    ]
+   ],
+   "top": 160.0,
+   "min": 0.0,
+   "areaM2": 1996,
+   "roof_shape": "flat",
+   "colour": "#919489",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/148241067",
+   "poly": [
+    [
+     33.33,
+     35.75
+    ],
+    [
+     49.15,
+     7.41
+    ],
+    [
+     14.14,
+     -11.98
+    ],
+    [
+     16.57,
+     -16.34
+    ],
+    [
+     -24.13,
+     -38.89
+    ],
+    [
+     -35.06,
+     -44.96
+    ],
+    [
+     -40.76,
+     -48.12
+    ],
+    [
+     -55.58,
+     -21.5
+    ],
+    [
+     -49.87,
+     -18.35
+    ],
+    [
+     -44.22,
+     -15.19
+    ],
+    [
+     1.73,
+     10.25
+    ],
+    [
+     6.98,
+     13.16
+    ],
+    [
+     3.58,
+     19.27
+    ]
+   ],
+   "top": 57.0,
+   "min": 0.0,
+   "areaM2": 3253,
+   "roof_shape": "flat",
+   "colour": "#919489",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/148241068",
+   "poly": [
+    [
+     -44.22,
+     -15.19
+    ],
+    [
+     -50.06,
+     -4.73
+    ],
+    [
+     -44.8,
+     -1.82
+    ],
+    [
+     33.09,
+     41.32
+    ],
+    [
+     38.34,
+     44.22
+    ],
+    [
+     59.02,
+     7.18
+    ],
+    [
+     53.77,
+     4.27
+    ],
+    [
+     16.57,
+     -16.34
+    ],
+    [
+     -24.13,
+     -38.89
+    ],
+    [
+     -35.06,
+     -44.96
+    ],
+    [
+     -40.76,
+     -48.12
+    ],
+    [
+     -55.58,
+     -21.5
+    ],
+    [
+     -49.87,
+     -18.35
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 4685,
+   "roof_shape": "flat",
+   "colour": "#919489",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/148241071",
+   "poly": [
+    [
+     53.77,
+     4.27
+    ],
+    [
+     55.95,
+     0.33
+    ],
+    [
+     -21.94,
+     -42.81
+    ],
+    [
+     -24.13,
+     -38.89
+    ],
+    [
+     -35.06,
+     -44.96
+    ],
+    [
+     -40.76,
+     -48.12
+    ],
+    [
+     -55.58,
+     -21.5
+    ],
+    [
+     -49.87,
+     -18.35
+    ],
+    [
+     -44.22,
+     -15.19
+    ],
+    [
+     -50.06,
+     -4.73
+    ],
+    [
+     -44.8,
+     -1.82
+    ],
+    [
+     -47.73,
+     3.41
+    ],
+    [
+     30.17,
+     46.55
+    ],
+    [
+     33.09,
+     41.32
+    ],
+    [
+     38.34,
+     44.22
+    ],
+    [
+     59.02,
+     7.18
+    ]
+   ],
+   "top": 34.0,
+   "min": 0.0,
+   "areaM2": 5619,
+   "roof_shape": "flat",
+   "colour": "#919489",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/118116810",
+   "poly": [
+    [
+     67.66,
+     4.27
+    ],
+    [
+     38.49,
+     56.65
+    ],
+    [
+     -61.03,
+     1.68
+    ],
+    [
+     -49.87,
+     -18.35
+    ],
+    [
+     -55.58,
+     -21.5
+    ],
+    [
+     -40.76,
+     -48.12
+    ],
+    [
+     -35.06,
+     -44.96
+    ],
+    [
+     -31.85,
+     -50.71
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 7016,
+   "roof_shape": "flat",
+   "colour": "#919489",
+   "roof_material": "concrete",
+   "name": "399 Park Avenue"
+  }
+ ],
+ "partsCoverage": 3.25,
+ "partsTopM": 160.0,
+ "wikidata": {
+  "id": "Q4636099",
+  "label": "399 Park Avenue",
+  "description": "Manhattan headquarters of Citigroup",
+  "floors": [
+   41
+  ],
+  "year": "1961",
+  "architect": [
+   "Carson & Lundin"
+  ],
+  "images": [
+   "399park.jpg"
+  ],
+  "commonsCategory": "399 Park Avenue",
+  "enwiki": "399 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "399 Park Avenue",
+  "infoboxImage": "399 Park Avenue (55282695042).jpg",
+  "infobox": {
+   "architect": "Carson & Lundin; Kahn & Jacobs",
+   "floor_count": "41",
+   "roof": "524 ft (159.7 m)",
+   "antenna_spire": "| roof = 524 ft (159.7 m)",
+   "top_floor": "470 ft (143 m)",
+   "completion_date": "1961"
+  },
+  "lead": "399 Park Avenue is a 41-story office building that occupies the entire block between Park Avenue and Lexington Avenue and 53rd Street and 54th Street in Midtown Manhattan, New York City. The building was the world headquarters of Citigroup from 1961, when it moved from 55 Wall Street, until 2015, when the company moved to 388 Greenwich Street."
+ },
+ "heights": {
+  "layout": 161.0,
+  "osm": 30.0,
+  "parts": 160.0
+ }
+}

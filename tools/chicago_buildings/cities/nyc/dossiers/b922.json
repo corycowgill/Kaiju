@@ -1,0 +1,154 @@
+{
+ "building": "b922",
+ "name": "The Belmont",
+ "osmRef": "way/265511372",
+ "layout": {
+  "xz": [
+   232.5,
+   218.3
+  ],
+  "heightM": 58.5,
+  "levels": 16,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -1.0,
+    -11.5
+   ],
+   [
+    -34.0,
+    -30.0
+   ],
+   [
+    -42.0,
+    -15.0
+   ],
+   [
+    -35.5,
+    -11.0
+   ],
+   [
+    -37.0,
+    -8.0
+   ],
+   [
+    -24.0,
+    -1.0
+   ],
+   [
+    -22.5,
+    -4.0
+   ],
+   [
+    34.0,
+    29.0
+   ],
+   [
+    44.0,
+    11.5
+   ],
+   [
+    0.0,
+    -13.0
+   ]
+  ],
+  "areaM2": 1686
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Belmont",
+  "addr:housenumber": "320",
+  "addr:street": "East 46th Street",
+  "building": "apartments",
+  "height": "92.3",
+  "building:levels": "33",
+  "start_date": "1981",
+  "building:colour": "#A29A8F",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/301793619",
+   "poly": [
+    [
+     -23.37,
+     -7.75
+    ],
+    [
+     -33.15,
+     -13.18
+    ],
+    [
+     -29.69,
+     -19.37
+    ],
+    [
+     -19.9,
+     -13.94
+    ]
+   ],
+   "top": 104.0,
+   "min": 0.0,
+   "areaM2": 79,
+   "roof_shape": "flat",
+   "colour": "#A29A8F",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265511372",
+   "poly": [
+    [
+     -8.93,
+     4.23
+    ],
+    [
+     -22.31,
+     -3.18
+    ],
+    [
+     -24.04,
+     -0.07
+    ],
+    [
+     -36.91,
+     -7.21
+    ],
+    [
+     -35.2,
+     -10.3
+    ],
+    [
+     -42.04,
+     -14.09
+    ],
+    [
+     -33.85,
+     -28.84
+    ],
+    [
+     -17.85,
+     -19.95
+    ],
+    [
+     -0.76,
+     -10.47
+    ]
+   ],
+   "top": 92.3,
+   "min": 0.0,
+   "areaM2": 689,
+   "roof_shape": "flat",
+   "colour": "#A29A8F",
+   "roof_material": "concrete",
+   "name": "The Belmont"
+  }
+ ],
+ "partsCoverage": 0.46,
+ "partsTopM": 104.0,
+ "heights": {
+  "layout": 58.5,
+  "osm": 92.3,
+  "parts": 104.0
+ }
+}

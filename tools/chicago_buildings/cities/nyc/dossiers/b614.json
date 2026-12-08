@@ -1,0 +1,225 @@
+{
+ "building": "b614",
+ "name": "Postum Building",
+ "osmRef": "way/146220936",
+ "layout": {
+  "xz": [
+   118.3,
+   140.5
+  ],
+  "heightM": 81.5,
+  "levels": 23,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    2.0,
+    36.0
+   ],
+   [
+    31.5,
+    -17.5
+   ],
+   [
+    -2.0,
+    -36.0
+   ],
+   [
+    -31.5,
+    18.0
+   ]
+  ],
+  "areaM2": 2339
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Postum Building",
+  "addr:housenumber": "250",
+  "addr:street": "Park Avenue",
+  "building": "commercial",
+  "height": "12",
+  "start_date": "1924",
+  "building:colour": "#635D4E",
+  "building:material": "brick",
+  "roof:shape": "flat",
+  "website": "https://250parkave.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/146220938",
+   "poly": [
+    [
+     -0.73,
+     -24.77
+    ],
+    [
+     -20.32,
+     10.6
+    ],
+    [
+     -0.61,
+     21.44
+    ],
+    [
+     4.48,
+     12.26
+    ],
+    [
+     0.67,
+     10.17
+    ],
+    [
+     11.31,
+     -9.04
+    ],
+    [
+     2.97,
+     -13.63
+    ],
+    [
+     6.83,
+     -20.6
+    ]
+   ],
+   "top": 81.7,
+   "min": 0.0,
+   "areaM2": 704,
+   "roof_shape": "flat",
+   "colour": "#635D4E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/146220939",
+   "poly": [
+    [
+     1.44,
+     -28.73
+    ],
+    [
+     24.83,
+     -15.9
+    ],
+    [
+     17.94,
+     -3.43
+    ],
+    [
+     8.15,
+     14.28
+    ],
+    [
+     1.26,
+     26.74
+    ],
+    [
+     -22.12,
+     13.92
+    ],
+    [
+     -20.32,
+     10.6
+    ],
+    [
+     -0.73,
+     -24.77
+    ]
+   ],
+   "top": 72.0,
+   "min": 0.0,
+   "areaM2": 1300,
+   "roof_shape": "flat",
+   "colour": "#635D4E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/146220937",
+   "poly": [
+    [
+     -30.28,
+     16.28
+    ],
+    [
+     3.63,
+     34.87
+    ],
+    [
+     13.41,
+     17.15
+    ],
+    [
+     8.15,
+     14.28
+    ],
+    [
+     17.94,
+     -3.43
+    ],
+    [
+     23.2,
+     -0.56
+    ],
+    [
+     32.99,
+     -18.27
+    ],
+    [
+     -0.93,
+     -36.86
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 2226,
+   "roof_shape": "flat",
+   "colour": "#635D4E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/146220936",
+   "poly": [
+    [
+     -0.93,
+     -36.86
+    ],
+    [
+     32.99,
+     -18.27
+    ],
+    [
+     23.2,
+     -0.56
+    ],
+    [
+     13.41,
+     17.15
+    ],
+    [
+     3.63,
+     34.87
+    ],
+    [
+     -30.28,
+     16.28
+    ]
+   ],
+   "top": 12.0,
+   "min": 0.0,
+   "areaM2": 2348,
+   "roof_shape": "flat",
+   "colour": "#635D4E",
+   "material": "brick",
+   "roof_material": "concrete",
+   "name": "Postum Building"
+  }
+ ],
+ "partsCoverage": 2.81,
+ "partsTopM": 81.7,
+ "heights": {
+  "layout": 81.5,
+  "osm": 12.0,
+  "parts": 81.7
+ }
+}

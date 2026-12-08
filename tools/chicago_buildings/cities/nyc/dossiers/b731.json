@@ -1,0 +1,90 @@
+{
+ "building": "b731",
+ "name": "Holiday Inn",
+ "osmRef": "way/265296309",
+ "layout": {
+  "xz": [
+   -147.9,
+   140.4
+  ],
+  "heightM": 68.5,
+  "levels": 19,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    24.0,
+    -4.0
+   ],
+   [
+    31.0,
+    -17.0
+   ],
+   [
+    -2.0,
+    -35.5
+   ],
+   [
+    -18.5,
+    -6.5
+   ],
+   [
+    -8.5,
+    -1.0
+   ],
+   [
+    -11.5,
+    4.0
+   ],
+   [
+    -14.0,
+    2.5
+   ],
+   [
+    -24.5,
+    21.0
+   ],
+   [
+    2.0,
+    35.5
+   ],
+   [
+    16.5,
+    9.5
+   ],
+   [
+    -7.0,
+    -3.5
+   ],
+   [
+    5.0,
+    3.0
+   ],
+   [
+    12.5,
+    -10.5
+   ],
+   [
+    -2.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 1857
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Holiday Inn",
+  "addr:housenumber": "585",
+  "addr:street": "8th Avenue",
+  "building": "yes",
+  "height": "118.2",
+  "building:levels": "35",
+  "start_date": "2015",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 68.5,
+  "osm": 118.2
+ }
+}

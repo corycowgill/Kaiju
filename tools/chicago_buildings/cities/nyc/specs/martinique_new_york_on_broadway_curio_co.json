@@ -1,0 +1,64 @@
+{
+ "id": "martinique_new_york_on_broadway_curio_co",
+ "building": "b1111",
+ "name": "Martinique New York on Broadway, Curio Collection by Hilton",
+ "address": "49 West 32nd Street",
+ "replaces": [
+  "b1111"
+ ],
+ "heightM": 50.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b4a49b",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     35.0,
+     -15.0
+    ],
+    [
+     -25.0,
+     -47.5
+    ],
+    [
+     -27.0,
+     -46.0
+    ],
+    [
+     -32.0,
+     -13.0
+    ],
+    [
+     -33.0,
+     16.0
+    ],
+    [
+     25.0,
+     48.0
+    ],
+    [
+     40.0,
+     21.5
+    ],
+    [
+     20.5,
+     11.0
+    ]
+   ],
+   "min": 0,
+   "top": 50.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265260930"
+ ],
+ "review": "OSM colour #B4A49B, material brick."
+}

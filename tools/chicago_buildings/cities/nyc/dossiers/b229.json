@@ -1,0 +1,418 @@
+{
+ "building": "b229",
+ "name": "712 Fifth Avenue",
+ "osmRef": "way/137883073",
+ "layout": {
+  "xz": [
+   131.1,
+   -19.4
+  ],
+  "heightM": 140.0,
+  "levels": 39,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -33.0,
+    -35.5
+   ],
+   [
+    -47.0,
+    -10.5
+   ],
+   [
+    -40.0,
+    -6.5
+   ],
+   [
+    -37.5,
+    -10.5
+   ],
+   [
+    -24.5,
+    -3.0
+   ],
+   [
+    -26.5,
+    0.5
+   ],
+   [
+    -23.5,
+    2.5
+   ],
+   [
+    -20.5,
+    -3.0
+   ],
+   [
+    -16.5,
+    -1.0
+   ],
+   [
+    -20.5,
+    6.0
+   ],
+   [
+    33.0,
+    35.5
+   ],
+   [
+    43.5,
+    15.5
+   ],
+   [
+    16.0,
+    0.0
+   ],
+   [
+    19.5,
+    -7.0
+   ],
+   [
+    -12.5,
+    -24.5
+   ],
+   [
+    -19.5,
+    -12.0
+   ],
+   [
+    -22.5,
+    -14.0
+   ],
+   [
+    -15.5,
+    -26.0
+   ]
+  ],
+  "areaM2": 2363
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "712 Fifth Avenue",
+  "addr:housenumber": "712",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "start_date": "1991",
+  "wikidata": "Q2606176",
+  "wikipedia": "en:712 Fifth Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/260257910",
+   "poly": [
+    [
+     36.8,
+     10.43
+    ],
+    [
+     34.0,
+     8.87
+    ],
+    [
+     7.88,
+     -5.57
+    ],
+    [
+     4.9,
+     -7.21
+    ],
+    [
+     3.44,
+     -4.6
+    ],
+    [
+     1.35,
+     -0.85
+    ],
+    [
+     -2.95,
+     6.87
+    ],
+    [
+     -5.24,
+     10.98
+    ],
+    [
+     -7.0,
+     14.14
+    ],
+    [
+     -4.24,
+     15.67
+    ],
+    [
+     22.01,
+     30.18
+    ],
+    [
+     24.9,
+     31.77
+    ],
+    [
+     26.43,
+     29.03
+    ],
+    [
+     35.12,
+     13.44
+    ]
+   ],
+   "top": 168.0,
+   "min": 0.0,
+   "areaM2": 891,
+   "roof_shape": "flat",
+   "colour": "#E4DFC2",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260257911",
+   "poly": [
+    [
+     1.35,
+     -0.85
+    ],
+    [
+     -11.86,
+     -8.15
+    ],
+    [
+     -16.16,
+     -0.43
+    ],
+    [
+     -2.95,
+     6.87
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 133,
+   "roof_shape": "flat",
+   "colour": "#E4DFC2",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260257912",
+   "poly": [
+    [
+     3.44,
+     -4.6
+    ],
+    [
+     -9.77,
+     -11.91
+    ],
+    [
+     -11.86,
+     -8.15
+    ],
+    [
+     -16.16,
+     -0.43
+    ],
+    [
+     -18.45,
+     3.69
+    ],
+    [
+     -5.24,
+     10.98
+    ],
+    [
+     -2.95,
+     6.87
+    ],
+    [
+     1.35,
+     -0.85
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 269,
+   "roof_shape": "flat",
+   "colour": "#E4DFC2",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286226781",
+   "poly": [
+    [
+     -9.77,
+     -11.91
+    ],
+    [
+     -5.32,
+     -19.49
+    ],
+    [
+     47.31,
+     10.89
+    ],
+    [
+     32.91,
+     36.21
+    ],
+    [
+     27.0,
+     32.97
+    ],
+    [
+     24.9,
+     31.77
+    ],
+    [
+     26.43,
+     29.03
+    ],
+    [
+     35.12,
+     13.44
+    ],
+    [
+     36.8,
+     10.43
+    ],
+    [
+     34.0,
+     8.87
+    ],
+    [
+     7.88,
+     -5.57
+    ],
+    [
+     4.9,
+     -7.21
+    ],
+    [
+     3.44,
+     -4.6
+    ]
+   ],
+   "top": 23.0,
+   "min": 0.0,
+   "areaM2": 590,
+   "roof_shape": "flat",
+   "colour": "#E4DFC2",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260257909",
+   "poly": [
+    [
+     6.42,
+     -2.96
+    ],
+    [
+     7.88,
+     -5.57
+    ],
+    [
+     34.0,
+     8.87
+    ],
+    [
+     32.32,
+     11.89
+    ],
+    [
+     35.12,
+     13.44
+    ],
+    [
+     26.43,
+     29.03
+    ],
+    [
+     23.55,
+     27.43
+    ],
+    [
+     22.01,
+     30.18
+    ],
+    [
+     -4.24,
+     15.67
+    ],
+    [
+     -2.48,
+     12.51
+    ],
+    [
+     -5.24,
+     10.98
+    ],
+    [
+     -2.95,
+     6.87
+    ],
+    [
+     1.35,
+     -0.85
+    ],
+    [
+     3.44,
+     -4.6
+    ]
+   ],
+   "top": 198.0,
+   "min": 168.0,
+   "areaM2": 848,
+   "roof_shape": "flat",
+   "colour": "#E4DFC2",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.8,
+ "partsTopM": 198.0,
+ "wikidata": {
+  "id": "Q2606176",
+  "label": "712 Fifth Avenue",
+  "description": "office skyscraper in Manhattan, New York, USA",
+  "heightM": [
+   198.1
+  ],
+  "floors": [
+   52
+  ],
+  "year": "1991",
+  "architect": [
+   "SLCE Architects",
+   "Kohn Pedersen Fox"
+  ],
+  "images": [
+   "712FifthNYC.jpg"
+  ],
+  "commonsCategory": "712 Fifth Avenue",
+  "enwiki": "712 Fifth Avenue"
+ },
+ "wikipedia": {
+  "title": "712 Fifth Avenue",
+  "infoboxImage": "712FifthNYC.jpg",
+  "infobox": {
+   "architect": "SLCE Architects, Kohn Pedersen Fox Associates",
+   "architectural_style": "Postmodern",
+   "floor_count": "52",
+   "completion_date": "1989"
+  },
+  "lead": "712 Fifth Avenue is a skyscraper at 56th Street and Fifth Avenue in the Midtown Manhattan neighborhood of New York City. Constructed from 1987 to 1990, it was designed by SLCE Architects and Kohn Pedersen Fox Associates. The skyscraper's base includes the Coty Building at 714 Fifth Avenue (built 1871) and the Rizzoli Bookstore building at 712 Fifth Avenue (built 1908), both of which are New York City designated landmarks.\n\nThe facades of the Coty and Rizzoli buildings are preserved at the base; an imitation facade was also built at 716 Fifth Avenue to complement the grouping. The lower floors contain a storefront and an atrium behind the landmark facades of the Coty and Rizzoli buildings. The tower stories contain a facade of white marble, gray limestone, and green and black granite. Inside the tower, each floor has of office space on average. The newer tower's juxtaposition with the Coty and Rizzoli buildings was both praised and criticized by architectural writers such as Paul Goldberger and Christopher Gray.\n\nBefore the construction of the present skyscraper, 712 Fifth Avenue was the address of the Rizzoli Bookstore building. Planning for 712 Fifth Avenue dates to 1983, but the project was delayed for several years because of opposition to the demolition of historic structures at the skyscraper's base. The Coty and Rizzoli buildings were incorporated into the base, where a Henri Bendel store operated from 1990 until 2018. Upon completion, the skyscraper was mostly vacant because of a weak real-estate market. The building was sold in 1999 to the Paramount Group for a then-record $285&nbsp;million.",
+  "sections": {
+   "Architecture": "712 Fifth Avenue includes a 52-story tower with 11 elevators and rises to a total height of . The tower, constructed in 1989, was designed by Kohn Pedersen Fox (KPF) along with SLCE Architects. A. Eugene Kohn of KPF was the partner-in-charge, while William Pedersen was the design partner and Chao-Ming Wu was the senior designer. The building is a Leadership in Energy and Environmental Design basic silver certified structure. The skyscraper's base includes two preexisting structures: the Rizzoli Building (1907) and the Coty Building (1908). The rest of the base was built with the skyscraper itself.",
+   "Facade": "==== Rizzoli Building ====\nThe five-story Rizzoli Building, designed by Albert S. Gottlieb, carried the address of 712 Fifth Avenue before the present skyscraper was built. Designed in the French classical style, the structure is about deep and is five stories tall with a limestone-and-brick facade. The facade is three bays wide, and at ground level, had a door in the rightmost bay. On the upper stories, the Rizzoli Building had a piano nobile with three full-height, arched windows, as well as balusters underneath each opening. There were also Rizzoli inscriptions above the second floor. The third and fourth floors' articulation was designed as a single unit, with each bay separated by pilasters containing Corinthian-style capitals; the windows on these floors are casement windows. The fifth floor is within a black slate mansard roof, recessed behind a stone balustrade.",
+   "Coty Building": "The six-story Coty Building at 714 Fifth Avenue was redesigned by Woodruff Leeming and is designed as a frame around a glass wall. The first two stories have limestone-faced piers and a cornice. The third through the fifth stories are also treated as one unit, as a wall of glass. The glass windows were designed by René Lalique and comprise the only documented work by that architect in the United States. There are five vertical window bays, separated by thin vertical steel mullions. The top floor is set off by a modillioned cornice with console brackets supporting a balustrade. The sloping metal-covered roof with its arched dormers allowed the building to harmonize with its neighbors."
+  }
+ },
+ "heights": {
+  "layout": 140.0,
+  "parts": 198.0,
+  "wikidata": 198.1
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "building": "b826",
+ "name": "",
+ "osmRef": "way/265355142",
+ "layout": {
+  "xz": [
+   -64.2,
+   -181.5
+  ],
+  "heightM": 63.0,
+  "levels": 18,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    74.5,
+    6.0
+   ],
+   [
+    -43.0,
+    -59.0
+   ],
+   [
+    -44.5,
+    -56.0
+   ],
+   [
+    -46.5,
+    -57.0
+   ],
+   [
+    -73.0,
+    -9.0
+   ],
+   [
+    -71.0,
+    -8.0
+   ],
+   [
+    -72.5,
+    -5.5
+   ],
+   [
+    45.0,
+    59.5
+   ]
+  ],
+  "areaM2": 8319
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "1000",
+  "addr:street": "10th Avenue",
+  "building": "hospital",
+  "height": "63.1",
+  "building:levels": "13",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/287513152",
+   "poly": [
+    [
+     67.46,
+     23.09
+    ],
+    [
+     66.02,
+     22.25
+    ],
+    [
+     62.27,
+     28.86
+    ],
+    [
+     63.68,
+     29.67
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 13,
+   "roof_shape": "flat",
+   "colour": "#A88373",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287513156",
+   "poly": [
+    [
+     73.8,
+     19.08
+    ],
+    [
+     70.8,
+     17.4
+    ],
+    [
+     67.46,
+     23.09
+    ],
+    [
+     70.49,
+     24.82
+    ]
+   ],
+   "top": 118.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "roof_shape": "flat",
+   "colour": "#C0AE8A",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287513157",
+   "poly": [
+    [
+     66.02,
+     22.25
+    ],
+    [
+     69.37,
+     16.56
+    ],
+    [
+     70.8,
+     17.4
+    ],
+    [
+     67.46,
+     23.09
+    ]
+   ],
+   "top": 100.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#C0AE8A",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287513168",
+   "poly": [
+    [
+     62.27,
+     28.86
+    ],
+    [
+     58.94,
+     34.64
+    ],
+    [
+     62.25,
+     36.53
+    ],
+    [
+     65.58,
+     30.74
+    ],
+    [
+     63.68,
+     29.67
+    ]
+   ],
+   "top": 100.0,
+   "min": 0.0,
+   "areaM2": 25,
+   "roof_shape": "flat",
+   "colour": "#C0AE8A",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.01,
+ "partsTopM": 120.0,
+ "heights": {
+  "layout": 63.0,
+  "osm": 63.1,
+  "parts": 120.0
+ }
+}

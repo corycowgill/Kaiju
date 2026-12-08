@@ -1,0 +1,46 @@
+{
+ "building": "b871",
+ "name": "",
+ "osmRef": "way/265276936",
+ "layout": {
+  "xz": [
+   -140.1,
+   195.1
+  ],
+  "heightM": 60.5,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    47.5,
+    9.0
+   ],
+   [
+    -33.0,
+    -35.0
+   ],
+   [
+    -47.5,
+    -9.0
+   ],
+   [
+    33.0,
+    35.0
+   ]
+  ],
+  "areaM2": 2731
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "230",
+  "addr:street": "West 36th Street",
+  "building": "yes",
+  "height": "67.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 60.5,
+  "osm": 67.8
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "building": "b1577",
+ "name": "",
+ "osmRef": "way/265040096",
+ "layout": {
+  "xz": [
+   -17.4,
+   373.6
+  ],
+  "heightM": 33.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -12.5,
+    -21.0
+   ],
+   [
+    -14.0,
+    -22.0
+   ],
+   [
+    -21.5,
+    -8.0
+   ],
+   [
+    -19.5,
+    -7.0
+   ],
+   [
+    -25.0,
+    2.0
+   ],
+   [
+    -6.0,
+    14.0
+   ],
+   [
+    -4.5,
+    11.0
+   ],
+   [
+    12.0,
+    20.0
+   ],
+   [
+    14.0,
+    20.0
+   ],
+   [
+    19.5,
+    10.5
+   ],
+   [
+    17.0,
+    9.5
+   ],
+   [
+    18.5,
+    7.0
+   ],
+   [
+    22.0,
+    9.0
+   ],
+   [
+    27.5,
+    -1.5
+   ],
+   [
+    -11.5,
+    -23.0
+   ]
+  ],
+  "areaM2": 1230
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "44",
+  "addr:street": "East 30th Street",
+  "building": "apartments",
+  "height": "46.4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 33.5,
+  "osm": 46.4
+ }
+}

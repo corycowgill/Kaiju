@@ -1,0 +1,185 @@
+{
+ "building": "b1121",
+ "name": "",
+ "osmRef": "way/292148411",
+ "layout": {
+  "xz": [
+   -212.7,
+   -42.8
+  ],
+  "heightM": 50.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    54.5,
+    -4.5
+   ],
+   [
+    -25.5,
+    -48.5
+   ],
+   [
+    -55.0,
+    4.5
+   ],
+   [
+    11.0,
+    41.0
+   ],
+   [
+    30.5,
+    6.0
+   ],
+   [
+    44.0,
+    13.5
+   ]
+  ],
+  "areaM2": 4908
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [
+  {
+   "osm": "way/265317880",
+   "poly": [
+    [
+     17.55,
+     -0.03
+    ],
+    [
+     -9.08,
+     -14.67
+    ],
+    [
+     -17.66,
+     0.92
+    ],
+    [
+     9.31,
+     15.34
+    ],
+    [
+     -1.21,
+     35.06
+    ],
+    [
+     -54.72,
+     5.43
+    ],
+    [
+     -25.44,
+     -47.8
+    ],
+    [
+     27.74,
+     -18.54
+    ]
+   ],
+   "top": 51.1,
+   "min": 0.0,
+   "areaM2": 3164,
+   "roof_shape": "flat",
+   "colour": "#85837A",
+   "material": "brick",
+   "roof_colour": "#4A595C",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292148414",
+   "poly": [
+    [
+     -1.21,
+     35.06
+    ],
+    [
+     9.31,
+     15.34
+    ],
+    [
+     21.72,
+     22.41
+    ],
+    [
+     11.23,
+     41.71
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 314,
+   "roof_shape": "flat",
+   "colour": "#85837A",
+   "material": "brick",
+   "roof_colour": "#4A595C",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265317856",
+   "poly": [
+    [
+     21.72,
+     22.41
+    ],
+    [
+     9.31,
+     15.34
+    ],
+    [
+     -17.66,
+     0.92
+    ],
+    [
+     -9.08,
+     -14.67
+    ],
+    [
+     17.55,
+     -0.03
+    ],
+    [
+     27.74,
+     -18.54
+    ],
+    [
+     54.68,
+     -3.72
+    ],
+    [
+     51.98,
+     1.19
+    ],
+    [
+     51.68,
+     1.02
+    ],
+    [
+     44.31,
+     14.42
+    ],
+    [
+     30.43,
+     6.79
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 1431,
+   "roof_shape": "flat",
+   "colour": "#85837A",
+   "material": "brick",
+   "roof_colour": "#4A595C",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 51.1,
+ "heights": {
+  "layout": 50.0,
+  "parts": 51.1
+ }
+}

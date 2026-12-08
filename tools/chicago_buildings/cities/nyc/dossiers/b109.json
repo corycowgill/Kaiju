@@ -1,0 +1,211 @@
+{
+ "building": "b109",
+ "name": "245 Park Avenue",
+ "osmRef": "way/144932295",
+ "layout": {
+  "xz": [
+   140.4,
+   152.8
+  ],
+  "heightM": 186.5,
+  "levels": 52,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    61.0,
+    4.0
+   ],
+   [
+    -36.0,
+    -49.0
+   ],
+   [
+    -61.0,
+    -4.0
+   ],
+   [
+    36.0,
+    49.5
+   ]
+  ],
+  "areaM2": 5720
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "245 Park Avenue",
+  "addr:housenumber": "245",
+  "addr:street": "Park Avenue",
+  "building": "commercial",
+  "height": "30",
+  "start_date": "1967",
+  "building:colour": "#9D9F91",
+  "roof:shape": "flat",
+  "wikidata": "Q2289692",
+  "wikipedia": "en:245 Park Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/144932294",
+   "poly": [
+    [
+     -5.31,
+     -20.1
+    ],
+    [
+     -20.22,
+     5.97
+    ],
+    [
+     -23.63,
+     11.93
+    ],
+    [
+     1.77,
+     26.35
+    ],
+    [
+     5.18,
+     20.39
+    ],
+    [
+     20.09,
+     -5.69
+    ],
+    [
+     23.81,
+     -12.19
+    ],
+    [
+     -1.6,
+     -26.61
+    ]
+   ],
+   "top": 198.0,
+   "min": 0.0,
+   "areaM2": 1297,
+   "roof_shape": "flat",
+   "colour": "#828074",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/144932292",
+   "poly": [
+    [
+     -20.22,
+     5.97
+    ],
+    [
+     5.18,
+     20.39
+    ],
+    [
+     32.49,
+     35.89
+    ],
+    [
+     47.39,
+     9.81
+    ],
+    [
+     20.09,
+     -5.69
+    ],
+    [
+     -5.31,
+     -20.1
+    ],
+    [
+     -30.07,
+     -34.15
+    ],
+    [
+     -44.98,
+     -8.08
+    ]
+   ],
+   "top": 185.0,
+   "min": 0.0,
+   "areaM2": 2675,
+   "roof_shape": "flat",
+   "colour": "#9D9F91",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/144932295",
+   "poly": [
+    [
+     -60.0,
+     -3.98
+    ],
+    [
+     -34.19,
+     -49.12
+    ],
+    [
+     8.48,
+     -24.91
+    ],
+    [
+     62.42,
+     5.7
+    ],
+    [
+     36.61,
+     50.85
+    ],
+    [
+     19.66,
+     41.23
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 5777,
+   "roof_shape": "flat",
+   "colour": "#9D9F91",
+   "roof_material": "concrete",
+   "name": "245 Park Avenue"
+  }
+ ],
+ "partsCoverage": 1.7,
+ "partsTopM": 198.0,
+ "wikidata": {
+  "id": "Q2289692",
+  "label": "245 Park Avenue",
+  "description": "office skyscraper in Manhattan, New York",
+  "heightM": [
+   198.0
+  ],
+  "floors": [
+   48
+  ],
+  "year": "1967",
+  "architect": [
+   "Shreve, Lamb & Harmon"
+  ],
+  "images": [
+   "245parkNYC.jpg"
+  ],
+  "commonsCategory": "245 Park Avenue",
+  "enwiki": "245 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "245 Park Avenue",
+  "infoboxImage": "245parkNYC.jpg",
+  "infobox": {
+   "architect": "Shreve, Lamb and Harmon",
+   "floor_count": "48",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 48",
+   "completion_date": "1967"
+  },
+  "lead": "245 Park Avenue is a skyscraper in Midtown Manhattan, New York City. Designed by Shreve, Lamb and Harmon, it was completed in 1967 and contains on 48 floors. The Building Owners and Managers Association awarded the 2000/2001 Pinnacle Award to 245 Park Avenue. The building is assigned its own ZIP Code, 10167; it was one of 41 buildings in Manhattan that had their own ZIP Codes ."
+ },
+ "heights": {
+  "layout": 186.5,
+  "osm": 30.0,
+  "parts": 198.0,
+  "wikidata": 198.0
+ }
+}

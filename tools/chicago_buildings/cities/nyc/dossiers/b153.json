@@ -1,0 +1,775 @@
+{
+ "building": "b153",
+ "name": "Lefcourt Colonial Building",
+ "osmRef": "way/265875679",
+ "layout": {
+  "xz": [
+   59.2,
+   215.6
+  ],
+  "heightM": 164.0,
+  "levels": 46,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    31.0,
+    1.5
+   ],
+   [
+    -17.5,
+    -25.5
+   ],
+   [
+    -24.5,
+    -13.0
+   ],
+   [
+    -2.0,
+    -0.5
+   ],
+   [
+    -7.5,
+    9.0
+   ],
+   [
+    17.5,
+    22.5
+   ],
+   [
+    16.0,
+    24.5
+   ],
+   [
+    18.0,
+    25.5
+   ]
+  ],
+  "areaM2": 1126
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lefcourt Colonial Building",
+  "addr:housenumber": "295",
+  "addr:street": "Madison Avenue",
+  "building": "yes",
+  "height": "50",
+  "start_date": "1930",
+  "building:colour": "#A38865",
+  "building:material": "brick",
+  "roof:shape": "flat",
+  "wikidata": "Q6516628",
+  "wikipedia": "en:Lefcourt Colonial Building"
+ },
+ "parts": [
+  {
+   "osm": "way/291093100",
+   "poly": [
+    [
+     11.09,
+     -1.51
+    ],
+    [
+     10.07,
+     -2.09
+    ],
+    [
+     8.21,
+     -1.85
+    ],
+    [
+     3.58,
+     6.43
+    ],
+    [
+     4.07,
+     8.1
+    ],
+    [
+     5.31,
+     8.82
+    ],
+    [
+     6.39,
+     6.87
+    ],
+    [
+     18.45,
+     13.58
+    ],
+    [
+     17.37,
+     15.51
+    ],
+    [
+     18.67,
+     16.2
+    ],
+    [
+     20.36,
+     15.74
+    ],
+    [
+     24.99,
+     7.47
+    ],
+    [
+     24.23,
+     5.76
+    ],
+    [
+     23.15,
+     5.19
+    ],
+    [
+     22.26,
+     6.76
+    ],
+    [
+     10.21,
+     0.07
+    ]
+   ],
+   "top": 158.0,
+   "min": 0.0,
+   "areaM2": 168,
+   "roof_shape": "flat",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#7D7C7A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291093098",
+   "poly": [
+    [
+     11.77,
+     -1.7
+    ],
+    [
+     10.17,
+     -2.61
+    ],
+    [
+     7.9,
+     -2.31
+    ],
+    [
+     3.04,
+     6.36
+    ],
+    [
+     3.64,
+     8.43
+    ],
+    [
+     5.49,
+     9.52
+    ],
+    [
+     6.58,
+     7.56
+    ],
+    [
+     17.76,
+     13.77
+    ],
+    [
+     16.67,
+     15.71
+    ],
+    [
+     18.62,
+     16.75
+    ],
+    [
+     20.69,
+     16.17
+    ],
+    [
+     25.56,
+     7.5
+    ],
+    [
+     24.61,
+     5.41
+    ],
+    [
+     22.96,
+     4.51
+    ],
+    [
+     22.07,
+     6.09
+    ],
+    [
+     10.89,
+     -0.12
+    ]
+   ],
+   "top": 153.0,
+   "min": 0.0,
+   "areaM2": 203,
+   "roof_shape": "flat",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#7D7C7A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291093101",
+   "poly": [
+    [
+     22.07,
+     6.09
+    ],
+    [
+     22.96,
+     4.51
+    ],
+    [
+     23.77,
+     3.04
+    ],
+    [
+     29.17,
+     6.03
+    ],
+    [
+     21.55,
+     19.83
+    ],
+    [
+     16.07,
+     16.8
+    ],
+    [
+     16.67,
+     15.71
+    ],
+    [
+     17.76,
+     13.77
+    ],
+    [
+     6.58,
+     7.56
+    ],
+    [
+     5.49,
+     9.52
+    ],
+    [
+     4.89,
+     10.58
+    ],
+    [
+     -0.45,
+     7.6
+    ],
+    [
+     7.26,
+     -6.16
+    ],
+    [
+     8.09,
+     -5.7
+    ],
+    [
+     12.59,
+     -3.18
+    ],
+    [
+     11.77,
+     -1.7
+    ],
+    [
+     10.89,
+     -0.12
+    ]
+   ],
+   "top": 140.0,
+   "min": 0.0,
+   "areaM2": 307,
+   "roof_shape": "flat",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#7D7C7A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291093097",
+   "poly": [
+    [
+     8.09,
+     -5.7
+    ],
+    [
+     9.91,
+     -8.94
+    ],
+    [
+     10.19,
+     -9.42
+    ],
+    [
+     3.73,
+     -12.99
+    ],
+    [
+     2.23,
+     -10.34
+    ],
+    [
+     3.34,
+     -9.73
+    ],
+    [
+     -2.05,
+     0.18
+    ],
+    [
+     -4.78,
+     5.17
+    ],
+    [
+     -0.45,
+     7.6
+    ],
+    [
+     7.26,
+     -6.16
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 110,
+   "roof_shape": "flat",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#7D7C7A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291093111",
+   "poly": [
+    [
+     23.77,
+     3.04
+    ],
+    [
+     25.51,
+     -0.06
+    ],
+    [
+     25.85,
+     -0.68
+    ],
+    [
+     31.22,
+     2.33
+    ],
+    [
+     29.17,
+     6.03
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#7D7C7A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291093114",
+   "poly": [
+    [
+     12.59,
+     -3.18
+    ],
+    [
+     23.77,
+     3.04
+    ],
+    [
+     22.96,
+     4.51
+    ],
+    [
+     22.07,
+     6.09
+    ],
+    [
+     10.89,
+     -0.12
+    ],
+    [
+     11.77,
+     -1.7
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 45,
+   "roof_shape": "flat",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#7D7C7A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291093115",
+   "poly": [
+    [
+     4.89,
+     10.58
+    ],
+    [
+     16.07,
+     16.8
+    ],
+    [
+     16.67,
+     15.71
+    ],
+    [
+     17.76,
+     13.77
+    ],
+    [
+     6.58,
+     7.56
+    ],
+    [
+     5.49,
+     9.52
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 44,
+   "roof_shape": "flat",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#7D7C7A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291093113",
+   "poly": [
+    [
+     9.91,
+     -8.94
+    ],
+    [
+     25.51,
+     -0.06
+    ],
+    [
+     23.77,
+     3.04
+    ],
+    [
+     12.59,
+     -3.18
+    ],
+    [
+     8.09,
+     -5.7
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 65,
+   "roof_shape": "flat",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#7D7C7A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265875679",
+   "poly": [
+    [
+     17.94,
+     26.24
+    ],
+    [
+     16.37,
+     25.37
+    ],
+    [
+     17.37,
+     23.56
+    ],
+    [
+     -7.39,
+     9.79
+    ],
+    [
+     -6.13,
+     7.53
+    ],
+    [
+     -4.78,
+     5.17
+    ],
+    [
+     -2.05,
+     0.18
+    ],
+    [
+     -24.3,
+     -12.19
+    ],
+    [
+     -17.36,
+     -24.68
+    ],
+    [
+     3.73,
+     -12.99
+    ],
+    [
+     10.19,
+     -9.42
+    ],
+    [
+     31.22,
+     2.33
+    ],
+    [
+     29.17,
+     6.03
+    ],
+    [
+     21.55,
+     19.83
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 1131,
+   "roof_shape": "flat",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#7D7C7A",
+   "roof_material": "concrete",
+   "name": "Lefcourt Colonial Building"
+  },
+  {
+   "osm": "way/291093104",
+   "poly": [
+    [
+     19.2,
+     13.04
+    ],
+    [
+     20.87,
+     14.01
+    ],
+    [
+     19.92,
+     15.64
+    ],
+    [
+     18.24,
+     14.66
+    ]
+   ],
+   "top": 164.1,
+   "min": 158.0,
+   "areaM2": 4,
+   "roof_shape": "pyramidal",
+   "roof_height": "4",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#A38865",
+   "roof_material": "brick"
+  },
+  {
+   "osm": "way/291093105",
+   "poly": [
+    [
+     22.97,
+     6.05
+    ],
+    [
+     24.64,
+     7.02
+    ],
+    [
+     23.68,
+     8.64
+    ],
+    [
+     22.02,
+     7.67
+    ]
+   ],
+   "top": 164.1,
+   "min": 158.0,
+   "areaM2": 4,
+   "roof_shape": "pyramidal",
+   "roof_height": "4",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#A38865",
+   "roof_material": "brick"
+  },
+  {
+   "osm": "way/291093107",
+   "poly": [
+    [
+     15.32,
+     3.18
+    ],
+    [
+     16.99,
+     4.15
+    ],
+    [
+     16.03,
+     5.77
+    ],
+    [
+     14.37,
+     4.8
+    ]
+   ],
+   "top": 164.1,
+   "min": 158.0,
+   "areaM2": 4,
+   "roof_shape": "pyramidal",
+   "roof_height": "4",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#A38865",
+   "roof_material": "brick"
+  },
+  {
+   "osm": "way/291093108",
+   "poly": [
+    [
+     12.66,
+     7.71
+    ],
+    [
+     14.33,
+     8.68
+    ],
+    [
+     13.37,
+     10.31
+    ],
+    [
+     11.71,
+     9.33
+    ]
+   ],
+   "top": 164.1,
+   "min": 158.0,
+   "areaM2": 4,
+   "roof_shape": "pyramidal",
+   "roof_height": "4",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#A38865",
+   "roof_material": "brick"
+  },
+  {
+   "osm": "way/291093109",
+   "poly": [
+    [
+     8.63,
+     -1.59
+    ],
+    [
+     10.29,
+     -0.61
+    ],
+    [
+     9.34,
+     1.01
+    ],
+    [
+     7.67,
+     0.03
+    ]
+   ],
+   "top": 164.1,
+   "min": 158.0,
+   "areaM2": 4,
+   "roof_shape": "pyramidal",
+   "roof_height": "4",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#A38865",
+   "roof_material": "brick"
+  },
+  {
+   "osm": "way/291093110",
+   "poly": [
+    [
+     4.9,
+     5.13
+    ],
+    [
+     6.57,
+     6.11
+    ],
+    [
+     5.61,
+     7.73
+    ],
+    [
+     3.95,
+     6.75
+    ]
+   ],
+   "top": 164.1,
+   "min": 158.0,
+   "areaM2": 4,
+   "roof_shape": "pyramidal",
+   "roof_height": "4",
+   "colour": "#A38865",
+   "material": "brick",
+   "roof_colour": "#A38865",
+   "roof_material": "brick"
+  }
+ ],
+ "partsCoverage": 1.86,
+ "partsTopM": 164.1,
+ "wikidata": {
+  "id": "Q6516628",
+  "label": "Lefcourt Colonial Building",
+  "description": "skyscraper in New York City",
+  "floors": [
+   45
+  ],
+  "year": "1930",
+  "images": [
+   "DDC-I New York office 1993.jpg"
+  ],
+  "commonsCategory": "Lefcourt Colonial Building",
+  "enwiki": "Lefcourt Colonial Building"
+ },
+ "wikipedia": {
+  "title": "Lefcourt Colonial Building",
+  "infoboxImage": "DDC-I New York office 1993.jpg",
+  "infobox": {
+   "architect": "Charles F. Moyer Company and Bark & Djorup",
+   "floor_count": "45",
+   "completion_date": "1930"
+  },
+  "lead": "The Lefcourt Colonial Building is a 45-story office building located in Midtown Manhattan, in New York City, built by Abraham E. Lefcourt. The neo-Gothic building, located at 295 Madison Avenue at East 41st Street, was completed in 1930."
+ },
+ "heights": {
+  "layout": 164.0,
+  "osm": 50.0,
+  "parts": 164.1
+ }
+}

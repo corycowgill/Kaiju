@@ -1,0 +1,183 @@
+{
+ "building": "b1060",
+ "name": "The Plaza",
+ "osmRef": "relation/9771573",
+ "layout": {
+  "xz": [
+   135.4,
+   -74.3
+  ],
+  "heightM": 52.5,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -13.0,
+    -24.5
+   ],
+   [
+    -24.0,
+    -4.5
+   ],
+   [
+    -10.5,
+    3.0
+   ],
+   [
+    -14.0,
+    10.0
+   ],
+   [
+    3.0,
+    19.0
+   ],
+   [
+    8.0,
+    9.5
+   ],
+   [
+    11.5,
+    11.5
+   ],
+   [
+    8.0,
+    18.0
+   ],
+   [
+    14.5,
+    21.5
+   ],
+   [
+    27.5,
+    -3.0
+   ]
+  ],
+  "areaM2": 1235
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Plaza",
+  "addr:housenumber": "768",
+  "addr:street": "5th Avenue",
+  "building": "hotel",
+  "height": "85.0",
+  "start_date": "1907",
+  "wikidata": "Q1066676",
+  "wikipedia": "en:Plaza Hotel",
+  "website": "https://www.theplazany.com",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/289539933",
+   "poly": [
+    [
+     -15.46,
+     -25.53
+    ],
+    [
+     -12.31,
+     -23.84
+    ],
+    [
+     -11.83,
+     -24.74
+    ],
+    [
+     -14.97,
+     -26.42
+    ]
+   ],
+   "top": 125.0,
+   "min": 0.0,
+   "areaM2": 4,
+   "colour": "#424B54",
+   "material": "concrete"
+  },
+  {
+   "osm": "way/703143197",
+   "poly": [
+    [
+     7.64,
+     21.31
+    ],
+    [
+     15.41,
+     25.51
+    ],
+    [
+     18.26,
+     20.3
+    ],
+    [
+     23.01,
+     11.61
+    ],
+    [
+     24.17,
+     9.48
+    ],
+    [
+     21.81,
+     8.2
+    ],
+    [
+     27.98,
+     -3.11
+    ]
+   ],
+   "top": 60.0,
+   "min": 59.0,
+   "areaM2": 145
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 125.0,
+ "wikidata": {
+  "id": "Q1066676",
+  "label": "Plaza Hotel",
+  "description": "hotel in Midtown Manhattan, New York City",
+  "heightM": [
+   76.0
+  ],
+  "floors": [
+   18
+  ],
+  "year": "1907",
+  "architect": [
+   "Henry Janeway Hardenbergh"
+  ],
+  "style": [
+   "Renaissance Revival architecture"
+  ],
+  "images": [
+   "New York - Manhattan - Plaza Hotel.jpg",
+   "Sherman & Plaza Hotel uncut jeh.jpg"
+  ],
+  "commonsCategory": "Plaza Hotel (New York City)",
+  "enwiki": "Plaza Hotel"
+ },
+ "wikipedia": {
+  "title": "Plaza Hotel",
+  "infoboxImage": "New York - Manhattan - Plaza Hotel.jpg",
+  "infobox": {
+   "architect": "Henry Janeway Hardenbergh (original)Warren and Wetmore (annex)",
+   "architecture_firm": "| developer = U.S. Realty Company",
+   "architectural_style": "French Renaissance-inspired château style",
+   "floor_count": "18"
+  },
+  "lead": " The upper stories contain the ballroom and a variety of residential condominiums, condo-hotel suites, and short-term hotel suites. At its peak, the Plaza Hotel had over 800 rooms. Following a renovation in 2008, the building has had 282 hotel rooms and 181 condos.\nA hotel of the same name was built from 1883 to 1890. The original hotel was replaced by the current structure from 1905 to 1907; Warren and Wetmore designed an expansion to the Plaza Hotel that was added from 1919 to 1921, and several major renovations were conducted through the rest of the 20th century. The Plaza Operating Company, which erected the current building, operated the hotel until 1943. Subsequently, it was sold to several owners during the remainder of the 20th century, including Conrad Hilton, A.M. Sonnabend, Westin Hotels & Resorts, Donald Trump, and a partnership of City Developments Limited and Al-Waleed bin Talal. The Plaza Hotel was renovated again after El Ad Properties purchased it in 2005, and the hotel was subsequently sold to Sahara India Pariwar in 2012 and then to Katara Hospitality in 2018. The hotel has been managed by Fairmont Hotels and Resorts since 2005.\nSince its inception, the Plaza Hotel has become an icon of New York City, with numerous wealthy and famous guests. The restaurant spaces and ballrooms have hosted events such as balls, benefits, weddings, and press conferences. The hotel's design, as well as its location near Central Park, has generally received acclaim. In addition, the Plaza Hotel has appeared in numerous books and films. The New York City Landmarks Preservation Commission designated the hotel's exterior and some of its interior spaces as city landmarks, and the building is also a National Historic Landmark and part of the Historic Hotels of America program.",
+  "sections": {
+   "Architecture": "The Plaza Hotel, a French Renaissance-inspired château-style building, is tall, with 18 stories. The hotel's floors are numbered according to European usage, where floor 1, corresponding to the second story, is directly above the ground floor. The building was designed by Henry Janeway Hardenbergh in 1907, with a later addition, by Warren and Wetmore, being built from 1919 to 1922. The interiors of the main public spaces were primarily designed by Hardenbergh, Warren and Wetmore, and Schultze & Weaver. The other interior spaces were by Annabelle Selldorf and date largely to a renovation in 2008. Numerous contractors were involved in the construction of the hotel, including the Atlantic Terra Cotta Company and brick contractor Pfotenhauer & Nesbit.",
+   "Facade": "The detail of the facade is concentrated on its two primary elevations, which face north toward Central Park and east toward Fifth Avenue. The facade's articulation consists of three horizontal sections similar to the components of a column, namely a base, shaft, and crown. The northern and eastern elevations are also split vertically into three portions, with the center portion being recessed. The northeastern and southeastern corners of the hotel contain rounded corners, which resemble turrets. There are numerous loggias, balustrades, columns, pilasters, balconies, and arches repeated across various parts of the facade. The 1921 annex contains a design that is largely similar to Hardenbergh's 1907 design.",
+   "Landmark designations": "The demolition of the nearby Savoy-Plaza in 1964, and its replacement with the General Motors Building, resulted in a preservation movement to save the Plaza Hotel and nearby structures. This prompted the New York City Planning Commission to rezone a three-block area around Grand Army Plaza, including the Plaza Hotel, in 1968. The Plaza Hotel's exterior was designated a city landmark by the New York City Landmarks Preservation Commission in 1969. The hotel was added to the National Register of Historic Places in 1978, and it was made a National Historic Landmark in 1986.\nA large part of the main public space in the interior—including the lobbies, ballroom, and restaurant spaces—was made a New York City designated landmark in 2005. The interior-landmark designation was partially motivated by opposition to El Ad's original plans to renovate the hotel during 2004. The restaurant spaces, preserved under the interior-landmark designation, would have been converted into retail space. The Edwardian Room was not originally part of the landmark designation, but it was ultimately protected along with the other rooms."
+  }
+ },
+ "heights": {
+  "layout": 52.5,
+  "osm": 85.0,
+  "parts": 125.0,
+  "wikidata": 76.0
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "block_b1359",
+ "building": "b1359",
+ "name": "205 West 54th Street",
+ "address": "205 West 54th Street",
+ "replaces": [
+  "b1359"
+ ],
+ "heightM": 41.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.0,
+     6.5
+    ],
+    [
+     3.5,
+     17.5
+    ],
+    [
+     7.5,
+     10.5
+    ],
+    [
+     5.5,
+     9.5
+    ],
+    [
+     14.5,
+     -7.5
+    ],
+    [
+     -1.5,
+     -16.5
+    ],
+    [
+     -11.0,
+     2.0
+    ],
+    [
+     -13.0,
+     1.0
+    ]
+   ],
+   "min": 0,
+   "top": 41.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/3563188"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

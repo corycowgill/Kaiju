@@ -1,0 +1,80 @@
+{
+ "building": "b1504",
+ "name": "",
+ "osmRef": "way/264656471",
+ "layout": {
+  "xz": [
+   -350.8,
+   281.9
+  ],
+  "heightM": 36.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -27.5,
+    19.5
+   ],
+   [
+    -1.5,
+    34.0
+   ],
+   [
+    28.0,
+    -19.0
+   ],
+   [
+    1.0,
+    -33.5
+   ],
+   [
+    -10.5,
+    -12.5
+   ],
+   [
+    -4.5,
+    -7.0
+   ],
+   [
+    -8.5,
+    -1.0
+   ],
+   [
+    -14.5,
+    -4.0
+   ]
+  ],
+  "areaM2": 1762
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "255",
+  "addr:street": "10th Avenue",
+  "building": "yes",
+  "height": "4.2",
+  "wikidata": "Q101279717",
+  "wikipedia": "en:500 West 25th Street"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q101279717",
+  "label": "500 West 25th Street",
+  "description": "residential buildings in Manhattan, New York",
+  "enwiki": "500 West 25th Street"
+ },
+ "wikipedia": {
+  "title": "500 West 25th Street",
+  "infoboxImage": "500 West 25th Street (55380816441).jpg",
+  "infobox": {
+   "architect": "GDSNY, GF55 Partners",
+   "floor_count": "10",
+   "roof": "| floor_count = 10"
+  },
+  "lead": "500 West 25th Street, also known as The Emerson, is a mixed-use development consisting of a ten-story building located in the Chelsea neighborhood of Manhattan, at the corner of 25th Street and Tenth Avenue. The ground floor contains retail spaces, while residential units occupy the remaining floors. It is adjacent to the High Line elevated park and provides a view of the park and the Hudson River from each residence.\n\nThe building was named after American poet and philosopher Ralph Waldo Emerson. It was designed and developed by Michael David Kirchmann of GDSNY with GF55 Partners as the architect of record; construction started in 2016 and was completed in 2020. The building is situated on two lots that were formerly occupied by a single story car stereo store and a four-story apartment building, both of which were demolished to make way for the new development. The design of the building uses a grid of windows, columns, and beams and is clad in Alabama limestone. A distinctive feature of the structure is a cantilever on the upper three levels, which makes it one of only two structures with a cantilever along the High Line. The building is also one of only 24 properties in Manhattan to receive the New York City Green Property Certification (as 239 Tenth Avenue), which recognizes properties listed as among the safest in the city to live and work."
+ },
+ "heights": {
+  "layout": 36.0,
+  "osm": 4.2
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "park_55",
+ "building": "b1453",
+ "name": "Park 55",
+ "address": "110 East 55th Street",
+ "replaces": [
+  "b1453"
+ ],
+ "heightM": 37.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b89a78",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     28.0,
+     -1.5
+    ],
+    [
+     -14.0,
+     -25.0
+    ],
+    [
+     -28.5,
+     2.0
+    ],
+    [
+     6.5,
+     21.0
+    ],
+    [
+     8.5,
+     17.0
+    ],
+    [
+     16.0,
+     20.5
+    ]
+   ],
+   "min": 0,
+   "top": 37.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266233364"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

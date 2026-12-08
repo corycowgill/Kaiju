@@ -1,0 +1,146 @@
+{
+ "building": "b1128",
+ "name": "The Hotel @ 5th Avenue",
+ "osmRef": "way/265260814",
+ "layout": {
+  "xz": [
+   -50.4,
+   305.0
+  ],
+  "heightM": 50.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -46.5,
+    -26.0
+   ],
+   [
+    -61.5,
+    1.0
+   ],
+   [
+    -21.5,
+    22.0
+   ],
+   [
+    -20.5,
+    20.5
+   ],
+   [
+    -1.0,
+    34.0
+   ],
+   [
+    30.5,
+    51.5
+   ],
+   [
+    33.0,
+    50.5
+   ],
+   [
+    61.0,
+    -0.5
+   ],
+   [
+    -18.5,
+    -45.0
+   ],
+   [
+    -31.0,
+    -23.0
+   ],
+   [
+    -26.0,
+    -20.5
+   ],
+   [
+    -28.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 5923
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Hotel @ 5th Avenue",
+  "alt_name": "The Hotel at Fifth Avenue",
+  "old_name": "The Aberdeen Hotel",
+  "addr:housenumber": "17",
+  "addr:street": "West 32nd Street",
+  "building": "hotel",
+  "height": "46.0",
+  "building:levels": "14",
+  "start_date": "1904",
+  "architect": "Harry B. Mulliken",
+  "building:architecture": "beaux-arts",
+  "heritage": "5",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/665434470",
+   "poly": [
+    [
+     -41.42,
+     12.7
+    ],
+    [
+     -36.53,
+     3.89
+    ],
+    [
+     -43.86,
+     -0.23
+    ],
+    [
+     -39.23,
+     -8.17
+    ],
+    [
+     -34.5,
+     -5.62
+    ],
+    [
+     -30.12,
+     -13.87
+    ],
+    [
+     -47.36,
+     -23.21
+    ],
+    [
+     -52.08,
+     -14.69
+    ],
+    [
+     -48.86,
+     -13.02
+    ],
+    [
+     -53.72,
+     -4.5
+    ],
+    [
+     -56.75,
+     -6.27
+    ],
+    [
+     -61.19,
+     1.73
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 508
+  }
+ ],
+ "partsCoverage": 0.09,
+ "partsTopM": null,
+ "heights": {
+  "layout": 50.0,
+  "osm": 46.0
+ }
+}

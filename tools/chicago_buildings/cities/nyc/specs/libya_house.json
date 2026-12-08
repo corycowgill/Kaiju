@@ -1,0 +1,98 @@
+{
+ "id": "libya_house",
+ "building": "b705",
+ "name": "Libya House",
+ "address": "309 East 48th Street",
+ "replaces": [
+  "b705"
+ ],
+ "heightM": 88.1,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#d8d4c8",
+  "glass": "#2f353b",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -2.0,
+     -11.5
+    ],
+    [
+     6.0,
+     -25.5
+    ],
+    [
+     -21.0,
+     -40.0
+    ],
+    [
+     -42.5,
+     -1.0
+    ],
+    [
+     -9.5,
+     18.5
+    ],
+    [
+     -5.0,
+     10.5
+    ],
+    [
+     -3.0,
+     12.0
+    ],
+    [
+     -7.5,
+     20.0
+    ],
+    [
+     -15.5,
+     15.5
+    ],
+    [
+     -17.5,
+     19.0
+    ],
+    [
+     21.0,
+     40.0
+    ],
+    [
+     23.0,
+     37.0
+    ],
+    [
+     14.5,
+     32.0
+    ],
+    [
+     19.0,
+     24.0
+    ],
+    [
+     21.5,
+     25.5
+    ],
+    [
+     32.0,
+     7.0
+    ]
+   ],
+   "min": 0,
+   "top": 88.1
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265490455"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

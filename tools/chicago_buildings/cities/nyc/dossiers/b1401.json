@@ -1,0 +1,146 @@
+{
+ "building": "b1401",
+ "name": "",
+ "osmRef": "way/266236286",
+ "layout": {
+  "xz": [
+   249.6,
+   -58.9
+  ],
+  "heightM": 39.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -16.5,
+    -2.5
+   ],
+   [
+    -5.5,
+    -22.0
+   ],
+   [
+    -17.5,
+    -29.0
+   ],
+   [
+    -33.5,
+    0.5
+   ],
+   [
+    -7.0,
+    13.5
+   ],
+   [
+    -8.0,
+    14.5
+   ],
+   [
+    -3.0,
+    17.5
+   ],
+   [
+    -2.0,
+    15.5
+   ],
+   [
+    3.5,
+    18.5
+   ],
+   [
+    2.5,
+    20.5
+   ],
+   [
+    17.5,
+    29.0
+   ],
+   [
+    31.0,
+    4.5
+   ],
+   [
+    16.0,
+    -3.5
+   ],
+   [
+    11.0,
+    5.5
+   ],
+   [
+    17.0,
+    9.0
+   ],
+   [
+    14.0,
+    15.0
+   ],
+   [
+    7.5,
+    11.5
+   ],
+   [
+    11.0,
+    5.5
+   ],
+   [
+    5.5,
+    2.5
+   ],
+   [
+    12.0,
+    -9.0
+   ],
+   [
+    -3.5,
+    -18.0
+   ],
+   [
+    -13.0,
+    -0.5
+   ]
+  ],
+  "areaM2": 1536
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "58.2",
+  "wikidata": "Q45777205",
+  "wikipedia": "en:535 Park Avenue"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q45777205",
+  "label": "535 Park Avenue",
+  "description": "apartment building in Manhattan, New York City, New York, United States",
+  "architect": [
+   "Herbert Lucas"
+  ],
+  "images": [
+   "535 Park Avenue (8947249894).jpg"
+  ],
+  "commonsCategory": "535 Park Avenue",
+  "enwiki": "535 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "535 Park Avenue",
+  "infoboxImage": "535 Park Avenue (55518759541).jpg",
+  "infobox": {
+   "architect": "Herbert Lucas",
+   "architecture_firm": "| parking =",
+   "architectural_style": "| address =",
+   "floor_count": "15",
+   "material": "| size ="
+  },
+  "lead": "535 Park Avenue is a pre-war cooperative apartment building at the northeast corner of 61st Street and Park Avenue, in the Lenox Hill section of the Upper East Side of Manhattan in New York City. It was constructed in 1910 and was designed by architect Herbert Lucas.",
+  "sections": {
+   "Architecture": "Its architectural design and decoration was described as both Georgian and Colonial style at the time of its completion. Herbert Lucas used similar architectural features from 24 Gramercy Park South, a building he designed, including the splayed lintels, simple brick and half-oval balconies.\nA characteristic feature of this particular building is the white glazed terra-cotta of the two lower floors that contrasts with the red brick from the upper floors. Some critics were offended by this contrast, denouncing the terra-cotta as “cheap finery” and qualifying the building as “Palazzo Spotti.”"
+  }
+ },
+ "heights": {
+  "layout": 39.5,
+  "osm": 58.2
+ }
+}

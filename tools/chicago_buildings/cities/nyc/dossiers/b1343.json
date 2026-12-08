@@ -1,0 +1,62 @@
+{
+ "building": "b1343",
+ "name": "",
+ "osmRef": "way/248144106",
+ "layout": {
+  "xz": [
+   -171.4,
+   341.8
+  ],
+  "heightM": 42.0,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -20.0,
+    -27.0
+   ],
+   [
+    -33.0,
+    -3.0
+   ],
+   [
+    -24.0,
+    2.0
+   ],
+   [
+    -22.5,
+    0.0
+   ],
+   [
+    -9.0,
+    7.5
+   ],
+   [
+    -10.0,
+    10.0
+   ],
+   [
+    20.0,
+    26.0
+   ],
+   [
+    33.0,
+    2.5
+   ]
+  ],
+  "areaM2": 1608
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "158",
+  "addr:street": "West 27th Street",
+  "building": "yes",
+  "height": "47.5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 42.0,
+  "osm": 47.5
+ }
+}

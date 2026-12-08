@@ -1,0 +1,106 @@
+{
+ "building": "b1439",
+ "name": "",
+ "osmRef": "way/269219584",
+ "layout": {
+  "xz": [
+   37.0,
+   -256.1
+  ],
+  "heightM": 38.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -30.5,
+    0.0
+   ],
+   [
+    16.0,
+    26.0
+   ],
+   [
+    23.0,
+    9.5
+   ],
+   [
+    30.5,
+    0.0
+   ],
+   [
+    -16.0,
+    -26.0
+   ]
+  ],
+  "areaM2": 1557
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "56",
+  "addr:street": "West 66th Street",
+  "building": "government",
+  "height": "18.1",
+  "wikidata": "Q117599321",
+  "wikipedia": "en:First Battery Armory"
+ },
+ "parts": [
+  {
+   "osm": "way/1473749190",
+   "poly": [
+    [
+     32.96,
+     7.88
+    ],
+    [
+     28.48,
+     5.4
+    ],
+    [
+     27.25,
+     7.59
+    ],
+    [
+     25.89,
+     10.03
+    ]
+   ],
+   "top": 58.0,
+   "min": 0.0,
+   "areaM2": 14,
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.01,
+ "partsTopM": 58.0,
+ "wikidata": {
+  "id": "Q117599321",
+  "label": "First Battery Armory",
+  "description": "building in Manhattan, New York",
+  "architect": [
+   "Horgan & Slattery"
+  ],
+  "images": [
+   "First Battery Armory from west.jpg"
+  ],
+  "commonsCategory": "First Battery Armory",
+  "enwiki": "First Battery Armory"
+ },
+ "wikipedia": {
+  "title": "First Battery Armory",
+  "infoboxImage": "First Battery Armory from west.jpg",
+  "infobox": {
+   "architect": "Horgan & Slattery"
+  },
+  "lead": "ern ends. The facade of the headhouse, which remains largely intact, is made of granite at the first story and brick with granite trim on the upper stories. The drill hall is a three-story, gable-roofed space measuring approximately ; it also has a brick facade. The First Battery Armory was initially arranged in a similar manner to other armories, with offices, horse stables, storage rooms, training rooms, and areas where soldiers could socialize. The headhouse housed most of the mechanical rooms and administrative offices, while the drill room was used for training and horse stabling. The interior layout was changed significantly over the years, and almost none of the original interior decorations remain extant.\nThe New York City government built the armory for the First Battery of the New York National Guard, which had occupied rented space since its founding in 1867. The armory's site was selected in 1896, but construction did not start until May 1901 due to various disagreements. The building was completed in May 1903 and formally opened on February 3, 1904. The First Battery was reorganized multiple times during the late 1900s and early 1910s, and it moved out of the armory by 1917. The First Sanitary Train of the New York National Guard, which became the 102nd Medical Regiment, occupied the armory until 1976 and sometimes rented it out for events. The building was sold at auction to the American Broadcasting Company, which converted the armory to a television studio from 1977 to 1978. After the armory was converted into an office building in 2012, sports television network ESPN, a subsidiary of ABC parent The Walt Disney Company, moved into the armory. Hebrew Union College – Jewish Institute of Religion bought the armory in 2025 and announced plans to renovate it.",
+  "sections": {
+   "Architecture": "The First Battery Armory was designed by Arthur J. Horgan and Vincent J. Slattery, who designed numerous buildings for the New York City government, including the Surrogate's Courthouse in Lower Manhattan. The building is three stories tall and is composed of two sections: a symmetrical headhouse to the north, measuring , and a drill hall to the south, a large space spanned by steel trusses. This layout was based on the design of the Seventh Regiment Armory (which in turn had derived its layout from 19th-century train stations) and other early armories designed by the New York Armory Board. The armory is designed in multiple revival architectural styles; according to civic group Landmark West, the armory contains elements of the \"Beaux-Arts, Georgian Revival, Medieval Revival, and Romanesque Revival\" styles.\nThe headhouse is composed of a central tower flanked by pavilions on its western and eastern ends. The central tower served as the armory's main entrance and signal tower, while the outer pavilions contained sally ports. The New York City Landmarks Preservation Commission (LPC) described the building's character as reminiscent of 14th- and 15th-century British castles; the \"sharpness and character\" of the details as being derived from a 15th-century French castle; and the walls and windows as being similar to Georgian revival and 18th-century English design. The drill hall and the facade of the headhouse remain largely intact, but the building's interiors have been signif",
+   "Facade": "The facade contains many castellated architectural elements, including deep openings, turrets, cornices with machicolations, and parapets with crenellations. The facade is clad in granite at ground level, while the upper stories are clad in brick with granite trim. The upper stories contain many elements of late-19th and early-20th-century architectural revival styles, including red and gray brick in Flemish bond, as well as granite window surrounds with classical details. According to the LPC, the design includes many details inspired by \"medieval castles and Parisian boulevards\". The facade was originally planned with red-brick stretchers and blue-brick headers, which would have formed a checkerboard pattern. Although the building was patterned after old fortifications, only some design elements, such as the granite base, central tower, and recessed areaways on 66th Street, served a defensive purpose. Other elements, including the windows, crenellations, and cornice, were included for aesthetic reasons.\nThe headhouse and its penthouse contain a narrow flat roof, while the drill hall is topped by a wider gable roof. The penthouse's roof originally contained an iron-and-glass skylight, while the drill hall originally contained 12 skylights. Half of the drill hall's skylights were removed in 1936, when the headhouse and penthouse roofs were resurfaced in asphalt and the drill hall roof was resurfaced with a mineral mixture. The penthouse's skylight was removed in 1960 when the"
+  }
+ },
+ "heights": {
+  "layout": 38.0,
+  "osm": 18.1,
+  "parts": 58.0
+ }
+}

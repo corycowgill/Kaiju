@@ -1,0 +1,75 @@
+{
+ "building": "b1393",
+ "name": "Coliseum Park Apartments South",
+ "osmRef": "way/262349420",
+ "layout": {
+  "xz": [
+   -24.1,
+   -159.1
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    1.5,
+    -8.5
+   ],
+   [
+    -28.0,
+    -27.5
+   ],
+   [
+    -40.5,
+    -2.5
+   ],
+   [
+    -26.5,
+    5.5
+   ],
+   [
+    -23.0,
+    -2.0
+   ],
+   [
+    -2.0,
+    8.5
+   ],
+   [
+    28.0,
+    28.0
+   ],
+   [
+    40.5,
+    3.0
+   ],
+   [
+    26.5,
+    -5.0
+   ],
+   [
+    22.5,
+    2.5
+   ]
+  ],
+  "areaM2": 1637
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Coliseum Park Apartments South",
+  "addr:housenumber": "345",
+  "addr:street": "West 58th Street",
+  "building": "apartments",
+  "height": "40.4",
+  "building:levels": "14",
+  "start_date": "1957",
+  "building:colour": "#ba6d6d",
+  "building:material": "brick"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0,
+  "osm": 40.4
+ }
+}

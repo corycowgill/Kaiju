@@ -1,0 +1,73 @@
+{
+ "building": "b1073",
+ "name": "Black Door",
+ "osmRef": "way/248144059",
+ "layout": {
+  "xz": [
+   -160.1,
+   355.6
+  ],
+  "heightM": 52.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -33.0,
+    -3.0
+   ],
+   [
+    4.0,
+    17.5
+   ],
+   [
+    9.0,
+    10.5
+   ],
+   [
+    24.0,
+    18.5
+   ],
+   [
+    31.0,
+    5.0
+   ],
+   [
+    15.5,
+    -3.0
+   ],
+   [
+    11.0,
+    5.0
+   ],
+   [
+    8.0,
+    4.5
+   ],
+   [
+    13.0,
+    -7.0
+   ],
+   [
+    -20.0,
+    -26.5
+   ]
+  ],
+  "areaM2": 1342
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Black Door",
+  "addr:housenumber": "127",
+  "addr:street": "West 26th Street",
+  "building": "yes",
+  "height": "46.4",
+  "website": "https://blackdoornyc.com/",
+  "amenity": "restaurant"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 52.0,
+  "osm": 46.4
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "building": "b360",
+ "name": "",
+ "osmRef": "way/266151941",
+ "layout": {
+  "xz": [
+   -14.8,
+   12.3
+  ],
+  "heightM": 117.0,
+  "levels": 33,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -4.5,
+    -37.5
+   ],
+   [
+    -32.5,
+    17.0
+   ],
+   [
+    4.5,
+    37.0
+   ],
+   [
+    33.5,
+    -16.5
+   ]
+  ],
+  "areaM2": 2609
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "750",
+  "addr:street": "7th Avenue",
+  "building": "commercial",
+  "height": "147.1",
+  "start_date": "1989",
+  "wikidata": "Q2451328",
+  "wikipedia": "en:750 Seventh Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/261526459",
+   "poly": [
+    [
+     -8.93,
+     7.18
+    ],
+    [
+     -12.3,
+     13.27
+    ],
+    [
+     -4.47,
+     17.56
+    ],
+    [
+     -1.11,
+     11.46
+    ]
+   ],
+   "top": 187.4,
+   "min": 0.0,
+   "areaM2": 62
+  },
+  {
+   "osm": "way/261526458",
+   "poly": [
+    [
+     -5.47,
+     -17.25
+    ],
+    [
+     -22.08,
+     14.6
+    ],
+    [
+     8.32,
+     30.34
+    ],
+    [
+     24.93,
+     -1.51
+    ]
+   ],
+   "top": 160.0,
+   "min": 0.0,
+   "areaM2": 1230
+  }
+ ],
+ "partsCoverage": 0.5,
+ "partsTopM": 187.4,
+ "wikidata": {
+  "id": "Q2451328",
+  "label": "750 Seventh Avenue",
+  "description": "Office skyscraper in , United States",
+  "floors": [
+   36
+  ],
+  "year": "1989",
+  "architect": [
+   "Roche-Dinkeloo"
+  ],
+  "style": [
+   "postmodern architecture"
+  ],
+  "images": [
+   "750seventh.jpg"
+  ],
+  "commonsCategory": "750 Seventh Avenue",
+  "enwiki": "750 Seventh Avenue"
+ },
+ "wikipedia": {
+  "title": "750 Seventh Avenue",
+  "infoboxImage": "750 Seventh Avenue (55282696572).jpg",
+  "infobox": {
+   "architect": "Kevin Roche",
+   "floor_count": "36",
+   "antenna_spire": "| roof =",
+   "completion_date": "1989"
+  },
+  "lead": "750 Seventh Avenue is a 36-story office building in the Midtown Manhattan neighborhood of New York City. The building was designed by Kevin Roche of Roche-Dinkeloo and developed by David and Jean Solomon. 750 Seventh Avenue occupies a site on the north side of 49th Street between Broadway and Seventh Avenue. Since 1994, the building has mostly been occupied by the offices of financial services company Morgan Stanley. The building contains a black glass facade with large signs as well as etched-glass panels. On the upper stories, the exterior has setbacks in a spiral pattern, which terminate in an offset glass pinnacle. When the building opened, several critics compared its design to a smokestack and to a glass pyramid.\n\nSolomon Equities had developed 750 Seventh Avenue as a speculative development in 1989 on the site of the Rivoli Theatre, a movie theater. When the building was completed, it had no tenants until the law firm Olwine, Connelly, Chase, O'Donnell & Wehyer leased space in April 1990. Olwine Connelly disbanded in 1991 without ever paying rent, and the Solomons placed the building into bankruptcy shortly afterward. The building was taken over by a consortium of banks, who leased some space to law firm Mendes & Mount and accounting firm Ernst & Young. Morgan Stanley bought the building in 1994 to supplement its space at nearby 1585 Broadway. Real-estate firm Hines and the General Motors Pension Fund bought 750 Seventh Avenue in 2000 and resold it in 2011 to Fosterlane Management.",
+  "sections": {
+   "Architecture": "750 Seventh Avenue was designed by Kevin Roche of Roche-Dinkeloo. The building measures to its roof and to its pinnacle. It was completed in 1989 in the postmodern style and has 36 floors. The facade of 750 Seventh Avenue is made of black glass. The facade contains 860 etched-glass rectangles designed by Thomas Emerson. To comply with city regulations that required large signs along buildings in Times Square, the building has electronic signage on its glass facade. The signs were not initially installed when the building was completed in 1990, but four billboards were erected after financial-services firm Morgan Stanley bought the building in 1994.\nIn designing the building's massing, Roche was not constrained by a small site or the need to acquire air rights from neighboring buildings, unlike the nearly contemporary Carnegie Hall Tower. There are setbacks along 750 Seventh Avenue's exterior, which ascend in a counterclockwise direction, giving the appearance of a spiral. The setbacks are placed on all sides of the building and span a small section of every floor. As a result, all the floors are different in size. Each setback has a gradual, near-vertical slope, creating what architecture writer Robert A. M. Stern described as a \"prismatic\" appearance. The building rises to an asymmetrical pinnacle, which is made of glass and was designed to illuminate at night.\n750 Seventh Avenue has a Leadership in Energy and Environmental Design (LEED) Silver green building certification. "
+  }
+ },
+ "heights": {
+  "layout": 117.0,
+  "osm": 147.1,
+  "parts": 187.4
+ }
+}

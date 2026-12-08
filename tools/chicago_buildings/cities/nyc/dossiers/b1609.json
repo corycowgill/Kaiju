@@ -1,0 +1,146 @@
+{
+ "building": "b1609",
+ "name": "Church of Saint Mary the Virgin",
+ "osmRef": "way/266170537",
+ "layout": {
+  "xz": [
+   -10.3,
+   69.2
+  ],
+  "heightM": 32.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x8 (area-weighted)",
+  "footprint": [
+   [
+    -1.0,
+    -35.5
+   ],
+   [
+    -2.0,
+    -34.0
+   ],
+   [
+    -20.5,
+    -44.5
+   ],
+   [
+    -33.0,
+    -22.5
+   ],
+   [
+    -28.0,
+    -19.5
+   ],
+   [
+    -29.5,
+    -16.5
+   ],
+   [
+    -26.0,
+    -14.5
+   ],
+   [
+    -41.0,
+    12.5
+   ],
+   [
+    13.0,
+    42.0
+   ],
+   [
+    26.0,
+    18.5
+   ],
+   [
+    12.5,
+    11.5
+   ],
+   [
+    16.0,
+    5.5
+   ],
+   [
+    36.0,
+    16.0
+   ],
+   [
+    41.0,
+    7.5
+   ],
+   [
+    37.5,
+    6.0
+   ],
+   [
+    41.5,
+    -1.0
+   ],
+   [
+    44.5,
+    0.5
+   ],
+   [
+    49.0,
+    -7.5
+   ],
+   [
+    29.5,
+    -18.5
+   ],
+   [
+    20.5,
+    -21.5
+   ],
+   [
+    20.0,
+    -24.0
+   ]
+  ],
+  "areaM2": 4068
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Church of Saint Mary the Virgin",
+  "addr:housenumber": "145",
+  "addr:street": "West 46th Street",
+  "building": "church",
+  "height": "34.3",
+  "start_date": "1894",
+  "architect": "Napoleon LeBrun",
+  "wikidata": "Q3936290",
+  "wikipedia": "en:Church of St. Mary the Virgin (Manhattan)",
+  "website": "https://www.stmvirgin.org/",
+  "heritage": "2",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3936290",
+  "label": "Church of Saint Mary the Virgin",
+  "description": "church building in Manhattan, United States of America",
+  "architect": [
+   "Napoleon LeBrun"
+  ],
+  "style": [
+   "Gothic Revival"
+  ],
+  "images": [
+   "Church of St. Mary the Virgin 139 West 46th Street.jpg"
+  ],
+  "commonsCategory": "Church of St. Mary the Virgin (Manhattan)",
+  "enwiki": "Church of St. Mary the Virgin (Manhattan)"
+ },
+ "wikipedia": {
+  "title": "Church of St. Mary the Virgin (Manhattan)",
+  "infoboxImage": "Church of St. Mary the Virgin 139 West 46th Street.jpg",
+  "infobox": {
+   "architect": "Napoleon LeBrun & Sons, Pierre Le Brun, architect-in-charge"
+  },
+  "lead": "The Church of Saint Mary the Virgin is an Episcopal church of the Anglo-Catholic tradition in Midtown Manhattan, New York City, which is part of the Episcopal Diocese of New York of the Episcopal Church in the United States of America. The church complex is located in the heart of Times Square at 133–145 West 46th Street, with other buildings of the complex at 136–144 West 47th Street, between Sixth and Seventh Avenues. It is colloquially known as \"Smoky Mary's\" because of the amount of incense used in the services.\n\nCompleted in 1895, the church has been called \"one of the finest Gothic-inspired designs of New York's late 19th century\". It is a New York City landmark and listed on the National Register of Historic Places.\n\nIn 2022, it reported 300 members, average attendance of 112, and $600,375 in plate and pledge income. In 2023, it reported 333 members; the 2024 average Sunday attendance (ASA) was 97, with plate and pledge financial support of $646,269."
+ },
+ "heights": {
+  "layout": 32.5,
+  "osm": 34.3
+ }
+}

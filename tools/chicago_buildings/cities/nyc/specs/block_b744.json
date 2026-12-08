@@ -1,0 +1,95 @@
+{
+ "id": "block_b744",
+ "building": "b744",
+ "name": "208 East 79th Street",
+ "address": "208 East 79th Street",
+ "replaces": [
+  "b744"
+ ],
+ "heightM": 65.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -45.5,
+     10.5
+    ],
+    [
+     -6.0,
+     32.5
+    ],
+    [
+     2.5,
+     16.5
+    ],
+    [
+     0.0,
+     14.0
+    ],
+    [
+     3.5,
+     8.0
+    ],
+    [
+     -9.5,
+     1.0
+    ],
+    [
+     -16.0,
+     12.0
+    ],
+    [
+     -25.0,
+     7.5
+    ],
+    [
+     -10.0,
+     -18.5
+    ],
+    [
+     -1.5,
+     -14.5
+    ],
+    [
+     -7.0,
+     -4.0
+    ],
+    [
+     6.0,
+     3.5
+    ],
+    [
+     8.5,
+     1.5
+    ],
+    [
+     32.0,
+     14.0
+    ],
+    [
+     45.5,
+     -10.5
+    ],
+    [
+     -15.0,
+     -43.5
+    ]
+   ],
+   "min": 0,
+   "top": 65.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266899941"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

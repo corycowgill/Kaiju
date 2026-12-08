@@ -1,0 +1,74 @@
+{
+ "id": "the_plaza",
+ "building": "b1060",
+ "name": "The Plaza",
+ "address": "768 5th Avenue",
+ "replaces": [
+  "b1060"
+ ],
+ "heightM": 76.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc4a8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -24.5
+    ],
+    [
+     -24.0,
+     -4.5
+    ],
+    [
+     -10.5,
+     3.0
+    ],
+    [
+     -14.0,
+     10.0
+    ],
+    [
+     3.0,
+     19.0
+    ],
+    [
+     8.0,
+     9.5
+    ],
+    [
+     11.5,
+     11.5
+    ],
+    [
+     8.0,
+     18.0
+    ],
+    [
+     14.5,
+     21.5
+    ],
+    [
+     27.5,
+     -3.0
+    ]
+   ],
+   "min": 0,
+   "top": 76.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/9771573",
+  "Wikidata Q1066676",
+  "Wikipedia: Plaza Hotel"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

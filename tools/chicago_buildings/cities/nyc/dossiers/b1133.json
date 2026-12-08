@@ -1,0 +1,194 @@
+{
+ "building": "b1133",
+ "name": "InterContinental New York Barclay",
+ "osmRef": "way/144919873",
+ "layout": {
+  "xz": [
+   160.5,
+   127.7
+  ],
+  "heightM": 50.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    43.5,
+    -12.0
+   ],
+   [
+    -12.5,
+    -43.0
+   ],
+   [
+    -43.0,
+    12.0
+   ],
+   [
+    12.5,
+    43.0
+   ]
+  ],
+  "areaM2": 4020
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "InterContinental New York Barclay",
+  "addr:housenumber": "111",
+  "addr:street": "East 48th Street",
+  "building": "yes",
+  "height": "8",
+  "start_date": "1926",
+  "building:colour": "#C4C4B5",
+  "roof:shape": "flat",
+  "wikidata": "Q6044880",
+  "wikipedia": "en:InterContinental New York Barclay Hotel",
+  "website": "https://www.intercontinentalnybarclay.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/144919873",
+   "poly": [
+    [
+     41.57,
+     -11.5
+    ],
+    [
+     12.21,
+     41.9
+    ],
+    [
+     -4.81,
+     32.62
+    ],
+    [
+     -27.21,
+     20.39
+    ],
+    [
+     -44.33,
+     11.05
+    ],
+    [
+     -14.97,
+     -42.35
+    ],
+    [
+     2.15,
+     -33.0
+    ],
+    [
+     24.54,
+     -20.79
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 3925,
+   "roof_shape": "flat",
+   "colour": "#C4C4B5",
+   "roof_colour": "#A1957D",
+   "roof_material": "concrete",
+   "name": "InterContinental New York Barclay"
+  },
+  {
+   "osm": "way/144919856",
+   "poly": [
+    [
+     -14.97,
+     -42.35
+    ],
+    [
+     -44.33,
+     11.05
+    ],
+    [
+     -27.21,
+     20.39
+    ],
+    [
+     -14.69,
+     -2.39
+    ],
+    [
+     7.71,
+     9.84
+    ],
+    [
+     -4.81,
+     32.62
+    ],
+    [
+     12.21,
+     41.9
+    ],
+    [
+     41.57,
+     -11.5
+    ],
+    [
+     24.54,
+     -20.79
+    ],
+    [
+     16.61,
+     -6.35
+    ],
+    [
+     -5.79,
+     -18.57
+    ],
+    [
+     2.15,
+     -33.0
+    ]
+   ],
+   "top": 45.0,
+   "min": 8.0,
+   "areaM2": 2841,
+   "roof_shape": "flat",
+   "colour": "#817158",
+   "material": "brick",
+   "roof_colour": "#A1957D",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.98,
+ "partsTopM": 45.0,
+ "wikidata": {
+  "id": "Q6044880",
+  "label": "InterContinental New York Barclay Hotel",
+  "description": "historic luxury hotel in New York City, United States",
+  "floors": [
+   14
+  ],
+  "year": "1926",
+  "architect": [
+   "Cross & Cross"
+  ],
+  "images": [
+   "Inter-Continental The Barclay E43 NYC jeh.jpg"
+  ],
+  "commonsCategory": "InterContinental New York Barclay Hotel",
+  "enwiki": "InterContinental New York Barclay Hotel"
+ },
+ "wikipedia": {
+  "title": "InterContinental New York Barclay Hotel",
+  "infoboxImage": "InterContinental New York Barclay Hotel (55283613836).jpg",
+  "infobox": {
+   "architect": "Cross and Cross",
+   "floor_count": "14"
+  },
+  "lead": "eighborhood of New York City. The 14-story hotel, operated by IHG Hotels & Resorts, was designed by Cross and Cross in the Colonial style and contains 702 rooms. The Barclay was one of several large hotels developed around Grand Central Terminal as part of Terminal City.\nThe hotel building contains a facade of brick and limestone, with entrances from all three of the surrounding streets. It is arranged in the shape of the letter \"H\", with light courts facing north and south. The ground level contains a lobby, storefronts, and restaurant spaces, while the second story contains two ballrooms and other event spaces. Unlike traditional hotels of its time, the Barclay was designed as an apartment hotel and originally lacked large convention spaces or ballrooms. When the hotel opened, it had 842 guestrooms, in addition to bedrooms for maids and servants, but this has been reduced over the years. The top story initially contained a 17-room suite for New York Central Railroad director Harold Stirling Vanderbilt.\nThe Barclay Hotel opened on November 4, 1926, and was operated by Realty Hotels, a subsidiary of the New York Central Railroad, for more than six decades. The New York Central was superseded in 1968 by Penn Central, which tried to sell the hotel multiple times after going bankrupt in the 1970s. Loews Hotels purchased the hotel in June 1978 and resold it to InterContinental Hotels, which renamed the Barclay as the Inter-Continental New York in 1982 after an extensive renovation. The hotel was renovated again in 1995; it was rebranded the InterContinental, The Barclay New York in 2001 and as the InterContinental New York Barclay in 2009. Constellation Hotel Holdings bought a majority stake in the hotel in 2013, and the hotel underwent another renovation from 2014 to 2016.",
+  "sections": {
+   "Architecture": "The Barclay Hotel was designed by Cross & Cross. The hotel is high with 14 stories. To distinguish the hotel from others in the area, Cross and Cross designed the Barclay in the Colonial style. The designer R. T. Haines Halsey oversaw the interior design along with Mrs. Charles Sabin, who headed the hotel's interior advisory committee. Halsey and Sabin both contributed some of their own artwork to the hotel's design collection.",
+   "Form and facade": "The hotel building is arranged in the shape of the letter \"H\", with light courts facing north and south, allowing the ground-story spaces to be illuminated by skylights. The lower stories of the facade are clad in limestone, with carvings of sea creatures and shells at the base. The main entrance on 48th Street was composed of a loggia with three arches, a set of bronze doors, and a marble frame. There were secondary entrances on Lexington Avenue and 49th Street, which led to the guestroom elevators. The rest of the hotel's facade was designed in the Italian Renaissance style and was made of light-colored brick, interspersed with architectural terracotta trim. The facade is topped by a cornice with heavy denticulation."
+  }
+ },
+ "heights": {
+  "layout": 50.0,
+  "osm": 8.0,
+  "parts": 45.0
+ }
+}

@@ -1,0 +1,778 @@
+{
+ "building": "b222",
+ "name": "",
+ "osmRef": "way/1105659665",
+ "layout": {
+  "xz": [
+   239.0,
+   80.0
+  ],
+  "heightM": 141.5,
+  "levels": 39,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    19.0,
+    -10.5
+   ],
+   [
+    18.5,
+    -20.5
+   ],
+   [
+    13.5,
+    -25.5
+   ],
+   [
+    5.0,
+    -25.5
+   ],
+   [
+    -5.0,
+    -18.0
+   ],
+   [
+    -13.0,
+    -7.5
+   ],
+   [
+    -17.5,
+    5.0
+   ],
+   [
+    -18.5,
+    17.5
+   ],
+   [
+    -15.5,
+    24.5
+   ],
+   [
+    -7.5,
+    26.5
+   ],
+   [
+    5.0,
+    19.0
+   ],
+   [
+    15.0,
+    4.5
+   ]
+  ],
+  "areaM2": 1310
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "office",
+  "height": "65",
+  "building:levels": "17",
+  "building:colour": "#AD9180",
+  "roof:shape": "flat",
+  "wikidata": "Q1827608",
+  "wikipedia": "en:Lipstick Building"
+ },
+ "parts": [
+  {
+   "osm": "way/145043141",
+   "poly": [
+    [
+     13.77,
+     -26.15
+    ],
+    [
+     15.54,
+     -24.75
+    ],
+    [
+     17.13,
+     -22.74
+    ],
+    [
+     18.32,
+     -20.49
+    ],
+    [
+     19.15,
+     -17.61
+    ],
+    [
+     19.22,
+     -13.33
+    ],
+    [
+     18.88,
+     -8.87
+    ],
+    [
+     17.38,
+     -2.02
+    ],
+    [
+     15.69,
+     2.64
+    ],
+    [
+     13.79,
+     6.45
+    ],
+    [
+     11.55,
+     10.52
+    ],
+    [
+     8.56,
+     15.21
+    ],
+    [
+     5.55,
+     19.1
+    ],
+    [
+     2.27,
+     22.3
+    ],
+    [
+     -1.18,
+     24.96
+    ],
+    [
+     -3.3,
+     26.04
+    ],
+    [
+     -5.95,
+     27.36
+    ],
+    [
+     -8.02,
+     28.07
+    ],
+    [
+     -11.08,
+     28.53
+    ],
+    [
+     -13.46,
+     28.45
+    ],
+    [
+     -15.36,
+     27.91
+    ],
+    [
+     -16.92,
+     27.0
+    ],
+    [
+     -18.66,
+     25.57
+    ],
+    [
+     -20.22,
+     23.53
+    ],
+    [
+     -21.37,
+     21.25
+    ],
+    [
+     -22.16,
+     18.37
+    ],
+    [
+     -22.4,
+     14.88
+    ],
+    [
+     -21.96,
+     10.18
+    ],
+    [
+     -20.3,
+     3.13
+    ],
+    [
+     -18.49,
+     -1.62
+    ],
+    [
+     -16.43,
+     -5.6
+    ],
+    [
+     -14.1,
+     -9.64
+    ],
+    [
+     -10.99,
+     -14.37
+    ],
+    [
+     -7.75,
+     -18.42
+    ],
+    [
+     -4.44,
+     -21.48
+    ],
+    [
+     -0.96,
+     -24.11
+    ],
+    [
+     2.69,
+     -25.86
+    ],
+    [
+     5.74,
+     -26.87
+    ],
+    [
+     8.81,
+     -27.27
+    ],
+    [
+     11.21,
+     -27.03
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 1575,
+   "roof_shape": "flat",
+   "colour": "#AD9180",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/145043149",
+   "poly": [
+    [
+     14.31,
+     -24.03
+    ],
+    [
+     15.74,
+     -22.91
+    ],
+    [
+     17.14,
+     -21.13
+    ],
+    [
+     18.19,
+     -19.13
+    ],
+    [
+     18.94,
+     -16.56
+    ],
+    [
+     19.22,
+     -13.33
+    ],
+    [
+     18.88,
+     -8.87
+    ],
+    [
+     17.38,
+     -2.02
+    ],
+    [
+     15.69,
+     2.64
+    ],
+    [
+     13.79,
+     6.45
+    ],
+    [
+     11.55,
+     10.52
+    ],
+    [
+     8.56,
+     15.21
+    ],
+    [
+     5.55,
+     19.1
+    ],
+    [
+     2.27,
+     22.3
+    ],
+    [
+     -1.18,
+     24.96
+    ],
+    [
+     -3.3,
+     26.04
+    ],
+    [
+     -7.1,
+     27.4
+    ],
+    [
+     -9.91,
+     27.82
+    ],
+    [
+     -11.96,
+     27.74
+    ],
+    [
+     -13.5,
+     27.31
+    ],
+    [
+     -14.78,
+     26.56
+    ],
+    [
+     -16.31,
+     25.31
+    ],
+    [
+     -17.68,
+     23.52
+    ],
+    [
+     -18.7,
+     21.5
+    ],
+    [
+     -19.4,
+     18.91
+    ],
+    [
+     -19.63,
+     15.68
+    ],
+    [
+     -19.21,
+     11.2
+    ],
+    [
+     -17.6,
+     4.35
+    ],
+    [
+     -15.85,
+     -0.22
+    ],
+    [
+     -13.84,
+     -4.08
+    ],
+    [
+     -11.55,
+     -8.07
+    ],
+    [
+     -8.51,
+     -12.7
+    ],
+    [
+     -5.39,
+     -16.61
+    ],
+    [
+     -2.21,
+     -19.55
+    ],
+    [
+     1.1,
+     -22.04
+    ],
+    [
+     4.52,
+     -23.69
+    ],
+    [
+     7.34,
+     -24.62
+    ],
+    [
+     10.1,
+     -24.99
+    ],
+    [
+     12.15,
+     -24.78
+    ]
+   ],
+   "top": 95.0,
+   "min": 65.0,
+   "areaM2": 1359,
+   "roof_shape": "flat",
+   "colour": "#AD9180",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/145043155",
+   "poly": [
+    [
+     15.15,
+     -21.41
+    ],
+    [
+     16.14,
+     -20.63
+    ],
+    [
+     17.27,
+     -19.2
+    ],
+    [
+     18.14,
+     -17.56
+    ],
+    [
+     18.83,
+     -15.36
+    ],
+    [
+     19.22,
+     -13.33
+    ],
+    [
+     18.88,
+     -8.87
+    ],
+    [
+     17.38,
+     -2.02
+    ],
+    [
+     15.69,
+     2.64
+    ],
+    [
+     13.79,
+     6.45
+    ],
+    [
+     11.55,
+     10.52
+    ],
+    [
+     8.56,
+     15.21
+    ],
+    [
+     5.55,
+     19.1
+    ],
+    [
+     2.27,
+     22.3
+    ],
+    [
+     -1.18,
+     24.96
+    ],
+    [
+     -3.3,
+     26.04
+    ],
+    [
+     -5.64,
+     26.44
+    ],
+    [
+     -8.19,
+     26.65
+    ],
+    [
+     -9.81,
+     26.61
+    ],
+    [
+     -10.89,
+     26.3
+    ],
+    [
+     -11.82,
+     25.75
+    ],
+    [
+     -13.03,
+     24.76
+    ],
+    [
+     -14.15,
+     23.3
+    ],
+    [
+     -15.0,
+     21.63
+    ],
+    [
+     -15.59,
+     19.43
+    ],
+    [
+     -15.79,
+     16.55
+    ],
+    [
+     -15.4,
+     12.37
+    ],
+    [
+     -13.86,
+     5.79
+    ],
+    [
+     -12.2,
+     1.43
+    ],
+    [
+     -10.26,
+     -2.28
+    ],
+    [
+     -8.02,
+     -6.19
+    ],
+    [
+     -5.06,
+     -10.68
+    ],
+    [
+     -2.09,
+     -14.4
+    ],
+    [
+     0.9,
+     -17.17
+    ],
+    [
+     3.97,
+     -19.49
+    ],
+    [
+     7.09,
+     -20.99
+    ],
+    [
+     9.61,
+     -21.82
+    ],
+    [
+     11.96,
+     -22.13
+    ],
+    [
+     13.53,
+     -21.97
+    ]
+   ],
+   "top": 130.0,
+   "min": 95.0,
+   "areaM2": 1092,
+   "roof_shape": "flat",
+   "colour": "#AD9180",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/145043146",
+   "poly": [
+    [
+     13.3,
+     -17.21
+    ],
+    [
+     13.76,
+     -16.2
+    ],
+    [
+     14.14,
+     -15.09
+    ],
+    [
+     14.34,
+     -12.93
+    ],
+    [
+     14.05,
+     -9.34
+    ],
+    [
+     12.73,
+     -3.28
+    ],
+    [
+     11.3,
+     0.65
+    ],
+    [
+     9.59,
+     4.09
+    ],
+    [
+     7.5,
+     7.86
+    ],
+    [
+     4.77,
+     12.16
+    ],
+    [
+     2.15,
+     15.55
+    ],
+    [
+     -0.42,
+     18.01
+    ],
+    [
+     -2.99,
+     20.01
+    ],
+    [
+     -5.49,
+     21.25
+    ],
+    [
+     -7.4,
+     21.92
+    ],
+    [
+     -8.67,
+     22.01
+    ],
+    [
+     -9.84,
+     21.74
+    ],
+    [
+     -10.6,
+     21.11
+    ],
+    [
+     -11.38,
+     20.31
+    ],
+    [
+     -11.87,
+     19.47
+    ],
+    [
+     -12.25,
+     17.95
+    ],
+    [
+     -12.45,
+     16.1
+    ],
+    [
+     -12.12,
+     12.55
+    ],
+    [
+     -10.69,
+     6.47
+    ],
+    [
+     -9.21,
+     2.59
+    ],
+    [
+     -7.42,
+     -0.84
+    ],
+    [
+     -5.28,
+     -4.58
+    ],
+    [
+     -2.48,
+     -8.83
+    ],
+    [
+     0.18,
+     -12.17
+    ],
+    [
+     2.79,
+     -14.58
+    ],
+    [
+     5.4,
+     -16.55
+    ],
+    [
+     7.93,
+     -17.76
+    ],
+    [
+     9.84,
+     -18.39
+    ],
+    [
+     11.28,
+     -18.41
+    ],
+    [
+     12.33,
+     -18.01
+    ]
+   ],
+   "top": 138.0,
+   "min": 130.0,
+   "areaM2": 616,
+   "roof_shape": "flat",
+   "colour": "#AD9180",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.2,
+ "partsTopM": 138.0,
+ "wikidata": {
+  "id": "Q1827608",
+  "label": "Lipstick Building",
+  "description": "office skyscraper in Manhattan, New York",
+  "heightM": [
+   133.0
+  ],
+  "floors": [
+   34
+  ],
+  "year": "1986",
+  "architect": [
+   "Philip Johnson"
+  ],
+  "images": [
+   "Lipstick Building (cropped).JPG"
+  ],
+  "commonsCategory": "Lipstick Building",
+  "enwiki": "Lipstick Building"
+ },
+ "wikipedia": {
+  "title": "Lipstick Building",
+  "infoboxImage": "Lipstick building, viewed from 10th floor.jpg",
+  "infobox": {
+   "architect": "John Burgee and Philip Johnson",
+   "floor_count": "34",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 34",
+   "completion_date": "1986"
+  },
+  "lead": "gee and Philip Johnson for Hines Interests and was developer Gerald D. Hines's first project in New York City. The building's nickname is derived from its shape and color, which resemble those of a lipstick tube.\nThe building has a nearly elliptical massing, with setbacks above the 19th and 27th stories, as well as a two-story granite penthouse. The structure is actually polygonal; both the base and the setback sections have over a hundred sides. The building stands on double-height columns at the base, and the facade is made of red Imperial granite and stainless steel. On the northeast side of the building is a nine-story-tall rectangular annex. The building has of rentable space, some of which was built in exchange for improvements to the Lexington Avenue/51st Street station. To brace the building against winds from the north, structural engineer Irwin Cantor designed a tube support system and a central core for the building's superstructure.\nHines Interests bought the site from Citigroup in 1981 and hired Burgee and Johnson to design an elliptical office building for the site. Construction started in May 1984 and the building was completed two years later. In the first several years of the building's history, the office space was generally profitable. Hines sold the building in 2004 to Tishman Speyer, which resold a partial stake to Prudential Real Estate Investors. Metropolitan 885 Third Avenue LLC then acquired the building in 2007 under a complex financing agreement in which the underlying land was sold separately to SL Green. After Metropolitan went bankrupt in 2010, Inversiones y Representaciones Sociedad Anónima and Marciano Investment Group assumed ownership. Ceruzzi Properties and SMI USA acquired the land in 2015, and SL Green took over the building in 2021.",
+  "sections": {
+   "Architecture": "The Lipstick Building at 885 Third Avenue was designed by Philip Johnson and John Burgee for developer Gerald D. Hines. Structural engineer Irwin Cantor, mechanical engineer Cosentini Associates, landscape architects Zion and Breen Associates, and lighting consultant Claude Engle were also involved in the building's development. It is 34 stories tall and measures to its roof. Though the building was officially known as Fifty-third at Third, its unusual massing and the facade's color led to its popular name, the Lipstick Building. It is one of several buildings in New York City that were nicknamed based on their appearance.\nAs of 2020, due to a legal technicality, the building and the underlying land have separate owners, and the land itself is divided into two ownership sections. A plot on Third Avenue, covering about 21 percent of the site, is owned by a limited liability corporation and leased to SL Green, the owner of the rest of the site.",
+   "Form and facade": "885 Third Avenue has a nearly elliptical massing because, at the time of the building's development, the New York City Department of City Planning was considering rezoning Midtown Manhattan. The massing contrasted with those of older buildings, which were typically designed with rectangular forms. The elliptical shape allows pedestrians on 53rd and 54th Street to cut across the corners, and it permits additional light and air into the building. Burgee said the design created \"a memorable landmark along the blandness of Third Avenue\", while noting that the shape was appropriate for Third Avenue but not Park Avenue, which had a more serious character. Critics compared the building's massing to a tube of lipstick and to a luxury liner.\nThe building is divided vertically into three sections. To comply with zoning laws, the Lipstick Building contains setbacks above the 19th and 27th stories, above which the elliptical massing continues. Although the building appears to be elliptical, the base and both setback sections are actually polygonal, as the outer walls are composed of facets measuring wide. The lowest section contains 180 sides; the midsection above the 19th story has 164 sides; and the top section above the 27th story has 156 sides. There is also a two-story mechanical space atop the roof, which is clad in granite and shaped like an ellipse. The northeastern part of the site contains a rectangular nine-story annex, the base of which contains a restaurant space.\nAt the bas"
+  }
+ },
+ "heights": {
+  "layout": 141.5,
+  "osm": 65.0,
+  "parts": 138.0,
+  "wikidata": 133.0
+ }
+}

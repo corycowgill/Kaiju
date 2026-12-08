@@ -1,0 +1,66 @@
+{
+ "id": "block_b256",
+ "building": "b256",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b256"
+ ],
+ "heightM": 133.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#a89c88",
+  "glass": "#3a3f44",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     0.5,
+     29.0
+    ],
+    [
+     25.0,
+     -13.5
+    ],
+    [
+     13.0,
+     -20.5
+    ],
+    [
+     4.5,
+     -5.5
+    ],
+    [
+     -1.5,
+     -9.0
+    ],
+    [
+     -4.0,
+     -7.0
+    ],
+    [
+     -11.0,
+     -11.0
+    ],
+    [
+     -25.0,
+     14.0
+    ]
+   ],
+   "min": 0,
+   "top": 133.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266237536"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

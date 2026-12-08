@@ -1,0 +1,76 @@
+{
+ "building": "b293",
+ "name": "Mortimer B. Zuckerman Research Center of Memorial Sloan Kettering",
+ "osmRef": "way/266866294",
+ "layout": {
+  "xz": [
+   448.0,
+   -79.2
+  ],
+  "heightM": 129.0,
+  "levels": 36,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -7.0,
+    -35.0
+   ],
+   [
+    -25.0,
+    -45.0
+   ],
+   [
+    -53.0,
+    5.5
+   ],
+   [
+    -32.5,
+    17.0
+   ],
+   [
+    -30.0,
+    12.0
+   ],
+   [
+    -27.5,
+    13.5
+   ],
+   [
+    -30.0,
+    18.0
+   ],
+   [
+    23.5,
+    47.5
+   ],
+   [
+    38.5,
+    20.0
+   ],
+   [
+    5.5,
+    1.0
+   ],
+   [
+    19.5,
+    -24.5
+   ]
+  ],
+  "areaM2": 4068
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Mortimer B. Zuckerman Research Center of Memorial Sloan Kettering",
+  "addr:housenumber": "417",
+  "addr:street": "East 68th Street",
+  "building": "yes",
+  "height": "40.7",
+  "amenity": "research_institute"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 129.0,
+  "osm": 40.7
+ }
+}

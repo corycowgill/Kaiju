@@ -1,0 +1,50 @@
+{
+ "id": "frank_57_west",
+ "building": "b1552",
+ "name": "Frank 57 West",
+ "address": "600 West 58th Street",
+ "replaces": [
+  "b1552"
+ ],
+ "heightM": 33.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#55563e",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -40.5,
+     -5.0
+    ],
+    [
+     26.0,
+     31.5
+    ],
+    [
+     40.5,
+     5.5
+    ],
+    [
+     -26.0,
+     -31.5
+    ]
+   ],
+   "min": 0,
+   "top": 33.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269210913"
+ ],
+ "review": "OSM colour #55563E."
+}

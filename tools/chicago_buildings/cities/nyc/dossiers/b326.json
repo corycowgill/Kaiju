@@ -1,0 +1,198 @@
+{
+ "building": "b326",
+ "name": "The Centria",
+ "osmRef": "way/165439153",
+ "layout": {
+  "xz": [
+   62.0,
+   88.0
+  ],
+  "heightM": 122.5,
+  "levels": 34,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    17.0,
+    -7.0
+   ],
+   [
+    -3.0,
+    -18.0
+   ],
+   [
+    -16.5,
+    7.0
+   ],
+   [
+    3.0,
+    17.5
+   ]
+  ],
+  "areaM2": 637
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Centria",
+  "addr:housenumber": "18",
+  "addr:street": "West 48th Street",
+  "building": "apartments",
+  "height": "25",
+  "start_date": "2007",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/165446365",
+   "poly": [
+    [
+     16.98,
+     -5.91
+    ],
+    [
+     5.85,
+     -12.05
+    ],
+    [
+     4.52,
+     -9.66
+    ],
+    [
+     -0.48,
+     -12.43
+    ],
+    [
+     -2.3,
+     -13.44
+    ],
+    [
+     -4.21,
+     -14.48
+    ],
+    [
+     -9.25,
+     -5.41
+    ],
+    [
+     -12.0,
+     -0.47
+    ],
+    [
+     7.86,
+     10.49
+    ]
+   ],
+   "top": 109.0,
+   "min": 0.0,
+   "areaM2": 398,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/165439153",
+   "poly": [
+    [
+     -4.21,
+     -14.48
+    ],
+    [
+     -2.3,
+     -13.44
+    ],
+    [
+     -0.48,
+     -12.43
+    ],
+    [
+     2.19,
+     -17.4
+    ],
+    [
+     18.4,
+     -8.51
+    ],
+    [
+     18.18,
+     -8.11
+    ],
+    [
+     16.98,
+     -5.91
+    ],
+    [
+     7.86,
+     10.49
+    ],
+    [
+     3.24,
+     18.49
+    ],
+    [
+     -16.38,
+     7.58
+    ],
+    [
+     -12.0,
+     -0.47
+    ],
+    [
+     -9.25,
+     -5.41
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 676,
+   "roof_shape": "flat",
+   "roof_material": "concrete",
+   "name": "The Centria"
+  },
+  {
+   "osm": "way/165446364",
+   "poly": [
+    [
+     11.22,
+     -5.97
+    ],
+    [
+     4.52,
+     -9.66
+    ],
+    [
+     -0.48,
+     -12.43
+    ],
+    [
+     -2.3,
+     -13.44
+    ],
+    [
+     -4.21,
+     -14.48
+    ],
+    [
+     -9.25,
+     -5.41
+    ],
+    [
+     6.18,
+     3.1
+    ]
+   ],
+   "top": 117.0,
+   "min": 109.0,
+   "areaM2": 183,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.69,
+ "partsTopM": 117.0,
+ "heights": {
+  "layout": 122.5,
+  "osm": 25.0,
+  "parts": 117.0
+ }
+}

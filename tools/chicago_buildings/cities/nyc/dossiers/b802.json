@@ -1,0 +1,44 @@
+{
+ "building": "b802",
+ "name": "",
+ "osmRef": "way/265149289",
+ "layout": {
+  "xz": [
+   145.8,
+   -5.1
+  ],
+  "heightM": 64.0,
+  "levels": 18,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    11.0,
+    27.5
+   ],
+   [
+    29.0,
+    -5.0
+   ],
+   [
+    -10.5,
+    -27.5
+   ],
+   [
+    -29.0,
+    5.0
+   ]
+  ],
+  "areaM2": 1702
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "63.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 64.0,
+  "osm": 63.8
+ }
+}

@@ -1,0 +1,1034 @@
+{
+ "building": "b622",
+ "name": "Trump Park Avenue",
+ "osmRef": "way/265345376",
+ "layout": {
+  "xz": [
+   219.3,
+   -42.5
+  ],
+  "heightM": 81.0,
+  "levels": 22,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    3.5,
+    37.0
+   ],
+   [
+    33.5,
+    -16.5
+   ],
+   [
+    4.0,
+    -33.0
+   ],
+   [
+    -3.0,
+    -20.0
+   ],
+   [
+    -0.5,
+    -18.5
+   ],
+   [
+    -6.0,
+    -8.0
+   ],
+   [
+    0.0,
+    -4.5
+   ],
+   [
+    2.0,
+    -8.5
+   ],
+   [
+    4.5,
+    -7.5
+   ],
+   [
+    8.0,
+    -14.5
+   ],
+   [
+    15.5,
+    -10.5
+   ],
+   [
+    7.0,
+    4.5
+   ],
+   [
+    2.5,
+    1.5
+   ],
+   [
+    -3.5,
+    10.0
+   ],
+   [
+    -21.5,
+    0.0
+   ],
+   [
+    -24.0,
+    5.0
+   ],
+   [
+    -26.5,
+    3.5
+   ],
+   [
+    -33.5,
+    16.5
+   ]
+  ],
+  "areaM2": 1836
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Trump Park Avenue",
+  "addr:housenumber": "502",
+  "addr:street": "Park Avenue",
+  "building": "apartments",
+  "start_date": "1929",
+  "wikidata": "Q7847777",
+  "wikipedia": "en:Trump Park Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/316816901",
+   "poly": [
+    [
+     -1.86,
+     8.04
+    ],
+    [
+     -3.48,
+     10.93
+    ],
+    [
+     -7.89,
+     18.86
+    ],
+    [
+     -9.17,
+     21.16
+    ],
+    [
+     -4.35,
+     23.83
+    ],
+    [
+     1.47,
+     27.05
+    ],
+    [
+     4.05,
+     28.48
+    ],
+    [
+     5.92,
+     29.51
+    ],
+    [
+     7.67,
+     30.48
+    ],
+    [
+     14.98,
+     17.34
+    ],
+    [
+     13.2,
+     16.36
+    ],
+    [
+     11.31,
+     15.32
+    ],
+    [
+     9.42,
+     14.28
+    ],
+    [
+     7.53,
+     13.22
+    ],
+    [
+     7.28,
+     13.09
+    ],
+    [
+     -0.52,
+     8.78
+    ],
+    [
+     -0.77,
+     8.64
+    ]
+   ],
+   "top": 107.0,
+   "min": 0.0,
+   "areaM2": 289,
+   "roof_shape": "hipped",
+   "roof_height": "5",
+   "colour": "#C2BCA6",
+   "roof_colour": "#B29170"
+  },
+  {
+   "osm": "way/316816900",
+   "poly": [
+    [
+     -7.89,
+     18.86
+    ],
+    [
+     -3.48,
+     10.93
+    ],
+    [
+     -11.9,
+     6.28
+    ],
+    [
+     -19.54,
+     2.04
+    ],
+    [
+     -22.24,
+     6.93
+    ],
+    [
+     -23.16,
+     6.41
+    ],
+    [
+     -24.11,
+     5.89
+    ],
+    [
+     -26.56,
+     4.53
+    ],
+    [
+     -29.34,
+     9.51
+    ],
+    [
+     -17.45,
+     16.25
+    ],
+    [
+     -18.55,
+     18.21
+    ],
+    [
+     -16.12,
+     21.28
+    ],
+    [
+     -8.74,
+     25.42
+    ],
+    [
+     -5.18,
+     25.3
+    ],
+    [
+     -4.35,
+     23.83
+    ],
+    [
+     -9.17,
+     21.16
+    ]
+   ],
+   "top": 78.0,
+   "min": 0.0,
+   "areaM2": 287,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816920",
+   "poly": [
+    [
+     10.81,
+     7.28
+    ],
+    [
+     7.53,
+     13.22
+    ],
+    [
+     7.28,
+     13.09
+    ],
+    [
+     -0.52,
+     8.78
+    ],
+    [
+     -0.77,
+     8.64
+    ],
+    [
+     2.55,
+     2.65
+    ],
+    [
+     7.36,
+     5.32
+    ]
+   ],
+   "top": 78.0,
+   "min": 0.0,
+   "areaM2": 65,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816909",
+   "poly": [
+    [
+     -30.43,
+     11.47
+    ],
+    [
+     -29.34,
+     9.51
+    ],
+    [
+     -17.45,
+     16.25
+    ],
+    [
+     -18.55,
+     18.21
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 31,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816915",
+   "poly": [
+    [
+     1.47,
+     27.05
+    ],
+    [
+     -4.35,
+     23.83
+    ],
+    [
+     -5.18,
+     25.3
+    ],
+    [
+     0.65,
+     28.56
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816916",
+   "poly": [
+    [
+     12.71,
+     8.31
+    ],
+    [
+     9.42,
+     14.28
+    ],
+    [
+     7.53,
+     13.22
+    ],
+    [
+     10.81,
+     7.28
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 15,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816921",
+   "poly": [
+    [
+     -19.93,
+     20.62
+    ],
+    [
+     -17.8,
+     23.25
+    ],
+    [
+     -9.71,
+     27.46
+    ],
+    [
+     -6.32,
+     27.44
+    ],
+    [
+     -5.18,
+     25.3
+    ],
+    [
+     -8.74,
+     25.42
+    ],
+    [
+     -16.12,
+     21.28
+    ],
+    [
+     -18.55,
+     18.21
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 38,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816899",
+   "poly": [
+    [
+     -20.93,
+     22.42
+    ],
+    [
+     -20.13,
+     23.61
+    ],
+    [
+     -18.52,
+     24.57
+    ],
+    [
+     -18.97,
+     25.39
+    ],
+    [
+     -11.49,
+     29.54
+    ],
+    [
+     -10.95,
+     28.71
+    ],
+    [
+     -9.03,
+     29.64
+    ],
+    [
+     -7.56,
+     29.76
+    ],
+    [
+     -6.32,
+     27.44
+    ],
+    [
+     -9.71,
+     27.46
+    ],
+    [
+     -17.8,
+     23.25
+    ],
+    [
+     -19.93,
+     20.62
+    ]
+   ],
+   "top": 61.0,
+   "min": 0.0,
+   "areaM2": 36,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816904",
+   "poly": [
+    [
+     -20.46,
+     1.53
+    ],
+    [
+     -23.16,
+     6.41
+    ],
+    [
+     -22.24,
+     6.93
+    ],
+    [
+     -19.54,
+     2.04
+    ]
+   ],
+   "top": 61.0,
+   "min": 0.0,
+   "areaM2": 6,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816908",
+   "poly": [
+    [
+     -31.78,
+     13.89
+    ],
+    [
+     -30.43,
+     11.47
+    ],
+    [
+     -18.55,
+     18.21
+    ],
+    [
+     -19.93,
+     20.62
+    ]
+   ],
+   "top": 61.0,
+   "min": 0.0,
+   "areaM2": 38,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816911",
+   "poly": [
+    [
+     14.6,
+     9.36
+    ],
+    [
+     11.31,
+     15.32
+    ],
+    [
+     9.42,
+     14.28
+    ],
+    [
+     12.71,
+     8.31
+    ]
+   ],
+   "top": 61.0,
+   "min": 0.0,
+   "areaM2": 15,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816918",
+   "poly": [
+    [
+     4.05,
+     28.48
+    ],
+    [
+     2.2,
+     32.01
+    ],
+    [
+     -6.32,
+     27.44
+    ],
+    [
+     -5.18,
+     25.3
+    ],
+    [
+     0.65,
+     28.56
+    ],
+    [
+     1.47,
+     27.05
+    ]
+   ],
+   "top": 61.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816905",
+   "poly": [
+    [
+     -9.03,
+     29.64
+    ],
+    [
+     -10.95,
+     28.71
+    ],
+    [
+     -11.49,
+     29.54
+    ],
+    [
+     -9.52,
+     30.62
+    ]
+   ],
+   "top": 58.0,
+   "min": 0.0,
+   "areaM2": 2,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816907",
+   "poly": [
+    [
+     -20.13,
+     23.61
+    ],
+    [
+     -20.65,
+     24.47
+    ],
+    [
+     -18.97,
+     25.39
+    ],
+    [
+     -18.52,
+     24.57
+    ]
+   ],
+   "top": 58.0,
+   "min": 0.0,
+   "areaM2": 2,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816898",
+   "poly": [
+    [
+     -9.52,
+     30.62
+    ],
+    [
+     -6.97,
+     32.01
+    ],
+    [
+     -4.91,
+     31.86
+    ],
+    [
+     -4.48,
+     31.25
+    ],
+    [
+     2.81,
+     35.22
+    ],
+    [
+     5.92,
+     29.51
+    ],
+    [
+     4.05,
+     28.48
+    ],
+    [
+     2.2,
+     32.01
+    ],
+    [
+     -6.32,
+     27.44
+    ],
+    [
+     -7.56,
+     29.76
+    ],
+    [
+     -9.03,
+     29.64
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 45,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816910",
+   "poly": [
+    [
+     16.49,
+     10.39
+    ],
+    [
+     13.2,
+     16.36
+    ],
+    [
+     11.31,
+     15.32
+    ],
+    [
+     14.6,
+     9.36
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 15,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816912",
+   "poly": [
+    [
+     -21.41,
+     1.01
+    ],
+    [
+     -24.11,
+     5.89
+    ],
+    [
+     -23.16,
+     6.41
+    ],
+    [
+     -20.46,
+     1.53
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 6,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816922",
+   "poly": [
+    [
+     -20.13,
+     23.61
+    ],
+    [
+     -20.65,
+     24.47
+    ],
+    [
+     -22.86,
+     23.24
+    ],
+    [
+     -23.69,
+     21.56
+    ],
+    [
+     -23.39,
+     21.03
+    ],
+    [
+     -32.79,
+     15.69
+    ],
+    [
+     -31.78,
+     13.89
+    ],
+    [
+     -19.93,
+     20.62
+    ],
+    [
+     -20.93,
+     22.42
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 34,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816902",
+   "poly": [
+    [
+     -24.23,
+     22.48
+    ],
+    [
+     -22.86,
+     23.24
+    ],
+    [
+     -23.69,
+     21.56
+    ]
+   ],
+   "top": 51.0,
+   "min": 0.0,
+   "areaM2": 1,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816903",
+   "poly": [
+    [
+     -6.97,
+     32.01
+    ],
+    [
+     -5.52,
+     32.81
+    ],
+    [
+     -4.91,
+     31.86
+    ]
+   ],
+   "top": 51.0,
+   "min": 0.0,
+   "areaM2": 1,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816906",
+   "poly": [
+    [
+     18.41,
+     11.43
+    ],
+    [
+     14.98,
+     17.34
+    ],
+    [
+     13.2,
+     16.36
+    ],
+    [
+     16.49,
+     10.39
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 14,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816917",
+   "poly": [
+    [
+     -33.66,
+     17.24
+    ],
+    [
+     -32.79,
+     15.69
+    ],
+    [
+     -23.39,
+     21.03
+    ],
+    [
+     -23.69,
+     21.56
+    ],
+    [
+     -24.23,
+     22.48
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 19,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816919",
+   "poly": [
+    [
+     -5.52,
+     32.81
+    ],
+    [
+     -4.91,
+     31.86
+    ],
+    [
+     -4.48,
+     31.25
+    ],
+    [
+     2.81,
+     35.22
+    ],
+    [
+     5.92,
+     29.51
+    ],
+    [
+     7.67,
+     30.48
+    ],
+    [
+     3.73,
+     37.95
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 33,
+   "roof_shape": "flat",
+   "colour": "#C2BCA6",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816913",
+   "poly": [
+    [
+     -0.52,
+     8.78
+    ],
+    [
+     2.67,
+     2.95
+    ],
+    [
+     10.51,
+     7.37
+    ],
+    [
+     7.28,
+     13.09
+    ]
+   ],
+   "top": 99.0,
+   "min": 78.0,
+   "areaM2": 59,
+   "roof_shape": "flat",
+   "colour": "#4A5455",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316816914",
+   "poly": [
+    [
+     -3.48,
+     10.93
+    ],
+    [
+     -11.9,
+     6.28
+    ],
+    [
+     -16.32,
+     14.21
+    ],
+    [
+     -7.89,
+     18.86
+    ]
+   ],
+   "top": 99.0,
+   "min": 78.0,
+   "areaM2": 87,
+   "roof_shape": "flat",
+   "colour": "#4A5455",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.56,
+ "partsTopM": 107.0,
+ "wikidata": {
+  "id": "Q7847777",
+  "label": "Trump Park Avenue",
+  "description": "Residential skyscraper in Manhattan, New York",
+  "floors": [
+   32
+  ],
+  "images": [
+   "Trump Park Av 502 jeh.jpg"
+  ],
+  "commonsCategory": "Trump Park Avenue",
+  "enwiki": "Trump Park Avenue"
+ },
+ "wikipedia": {
+  "title": "Trump Park Avenue",
+  "infoboxImage": "Trump Park Av 502 jeh.jpg",
+  "infobox": {
+   "architect": "Emery Roth (attributed)",
+   "floor_count": "35",
+   "completion_date": "1928"
+  },
+  "lead": "Trump Park Avenue is a residential condominium building at 502 Park Avenue in the Lenox Hill neighborhood of Manhattan, New York City. The 35-story building was completed in 1927–28 as the Hotel Delmonico and is attributed to architect Emery Roth, who designed numerous luxury hotels and apartment buildings in New York City during the early 20th century.\n\nThe building operated as a hotel for much of the 20th century under the Delmonico name. Hotel operations ceased by the early 2000s.\n\nIn 2001, the property was acquired by The Trump Organization and subsequently converted into luxury residential condominiums. The redevelopment was completed in the early 2000s, and the building reopened as Trump Park Avenue. The renovation preserved the original limestone façade while fully redesigning the interior for residential use.",
+  "sections": {
+   "Architecture": "The building is a 34–35-story high-rise located on Park Avenue in Manhattan's Upper East Side. It was originally constructed in 1927–28 as a luxury hotel during a period of intensive high-rise hotel development in New York City.\nThe design is commonly attributed to architect Emery Roth, who was responsible for a number of prominent residential hotels and apartment buildings in Manhattan during the early 20th century. However, detailed original commissioning records for the project are limited, and attribution is generally based on stylistic analysis and secondary historical sources.\nThe exterior is characteristic of late-1920s luxury hotel architecture in New York, employing a limestone façade with restrained classical detailing consistent with contemporary Park Avenue developments. The building's massing reflects the zoning influences of the 1916 Zoning Resolution, with setbacks incorporated to allow light and air to reach the street.\nIn the early 2000s, the building underwent an extensive interior reconstruction led by architect Costas Kondylis following its acquisition by the Trump Organization. The renovation converted the former hotel into a mixed residential and hotel condominium development, while retaining the original exterior façade.\nThe redevelopment significantly reconfigured the interior floor plan to accommodate modern luxury residential units, while preserving selected historic architectural elements where feasible."
+  }
+ },
+ "heights": {
+  "layout": 81.0,
+  "parts": 107.0
+ }
+}

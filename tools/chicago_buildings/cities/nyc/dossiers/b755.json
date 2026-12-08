@@ -1,0 +1,46 @@
+{
+ "building": "b755",
+ "name": "",
+ "osmRef": "way/265516387",
+ "layout": {
+  "xz": [
+   217.4,
+   228.1
+  ],
+  "heightM": 67.0,
+  "levels": 19,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    38.0,
+    5.0
+   ],
+   [
+    -24.5,
+    -29.5
+   ],
+   [
+    -37.5,
+    -5.5
+   ],
+   [
+    24.5,
+    29.0
+   ]
+  ],
+  "areaM2": 1951
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "304",
+  "addr:street": "East 45th Street",
+  "building": "yes",
+  "height": "66.9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 67.0,
+  "osm": 66.9
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "id": "holiday_inn",
+ "building": "b731",
+ "name": "Holiday Inn",
+ "address": "585 8th Avenue",
+ "replaces": [
+  "b731"
+ ],
+ "heightM": 68.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     24.0,
+     -4.0
+    ],
+    [
+     31.0,
+     -17.0
+    ],
+    [
+     -2.0,
+     -35.5
+    ],
+    [
+     -18.5,
+     -6.5
+    ],
+    [
+     -8.5,
+     -1.0
+    ],
+    [
+     -11.5,
+     4.0
+    ],
+    [
+     -14.0,
+     2.5
+    ],
+    [
+     -24.5,
+     21.0
+    ],
+    [
+     2.0,
+     35.5
+    ],
+    [
+     16.5,
+     9.5
+    ],
+    [
+     -7.0,
+     -3.5
+    ],
+    [
+     5.0,
+     3.0
+    ],
+    [
+     12.5,
+     -10.5
+    ],
+    [
+     -2.0,
+     -18.5
+    ]
+   ],
+   "min": 0,
+   "top": 68.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265296309"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

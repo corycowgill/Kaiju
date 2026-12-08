@@ -1,0 +1,62 @@
+{
+ "building": "b1207",
+ "name": "",
+ "osmRef": "way/266143311",
+ "layout": {
+  "xz": [
+   -108.0,
+   144.6
+  ],
+  "heightM": 47.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    8.5,
+    -29.0
+   ],
+   [
+    -7.5,
+    -1.0
+   ],
+   [
+    -39.5,
+    -18.5
+   ],
+   [
+    -52.5,
+    5.0
+   ],
+   [
+    18.5,
+    44.5
+   ],
+   [
+    32.0,
+    21.0
+   ],
+   [
+    36.5,
+    23.5
+   ],
+   [
+    52.0,
+    -5.0
+   ]
+  ],
+  "areaM2": 3822
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "231",
+  "addr:street": "West 39th Street",
+  "building": "yes",
+  "height": "50.4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0,
+  "osm": 50.4
+ }
+}

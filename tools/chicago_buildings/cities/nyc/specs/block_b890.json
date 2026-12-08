@@ -1,0 +1,72 @@
+{
+ "id": "block_b890",
+ "building": "b890",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b890"
+ ],
+ "heightM": 44.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5b47",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.5,
+     23.5
+    ],
+    [
+     -1.5,
+     33.5
+    ],
+    [
+     27.5,
+     -19.0
+    ],
+    [
+     1.0,
+     -33.5
+    ],
+    [
+     -6.0,
+     -20.0
+    ],
+    [
+     -1.5,
+     -18.5
+    ],
+    [
+     -4.5,
+     -11.5
+    ],
+    [
+     2.5,
+     -6.5
+    ],
+    [
+     -1.0,
+     -0.5
+    ],
+    [
+     -5.0,
+     -2.5
+    ]
+   ],
+   "min": 0,
+   "top": 44.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265417793"
+ ],
+ "review": "OSM colour #7E5B47, material brick."
+}

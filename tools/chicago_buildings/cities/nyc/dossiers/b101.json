@@ -1,0 +1,272 @@
+{
+ "building": "b101",
+ "name": "W. R. Grace Building",
+ "osmRef": "way/266170792",
+ "layout": {
+  "xz": [
+   5.6,
+   151.2
+  ],
+  "heightM": 191.0,
+  "levels": 53,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -15.5,
+    -41.5
+   ],
+   [
+    -32.0,
+    -11.0
+   ],
+   [
+    -34.5,
+    -12.5
+   ],
+   [
+    -39.5,
+    -3.0
+   ],
+   [
+    -37.0,
+    -2.0
+   ],
+   [
+    -43.0,
+    9.0
+   ],
+   [
+    13.5,
+    40.0
+   ],
+   [
+    15.0,
+    37.0
+   ],
+   [
+    19.0,
+    39.5
+   ],
+   [
+    39.0,
+    3.5
+   ],
+   [
+    35.0,
+    1.5
+   ],
+   [
+    41.5,
+    -10.0
+   ]
+  ],
+  "areaM2": 3929
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "W. R. Grace Building",
+  "addr:housenumber": "1114",
+  "addr:street": "6th Avenue",
+  "building": "commercial",
+  "start_date": "1974",
+  "wikidata": "Q685377",
+  "wikipedia": "en:W. R. Grace Building"
+ },
+ "parts": [
+  {
+   "osm": "way/263548254",
+   "poly": [
+    [
+     18.85,
+     31.85
+    ],
+    [
+     36.78,
+     -0.37
+    ],
+    [
+     -19.91,
+     -31.69
+    ],
+    [
+     -28.14,
+     -16.86
+    ],
+    [
+     -31.93,
+     -10.08
+    ],
+    [
+     -36.99,
+     -0.98
+    ],
+    [
+     -37.84,
+     0.53
+    ]
+   ],
+   "top": 192.0,
+   "min": 0.0,
+   "areaM2": 2388,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263548252",
+   "poly": [
+    [
+     -43.03,
+     9.85
+    ],
+    [
+     -37.84,
+     0.53
+    ],
+    [
+     18.85,
+     31.85
+    ],
+    [
+     15.26,
+     37.98
+    ],
+    [
+     13.52,
+     41.1
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 690,
+   "roof_shape": "skillion",
+   "roof_height": "62"
+  },
+  {
+   "osm": "way/263548253",
+   "poly": [
+    [
+     -19.91,
+     -31.69
+    ],
+    [
+     -15.06,
+     -40.42
+    ],
+    [
+     41.66,
+     -9.19
+    ],
+    [
+     36.78,
+     -0.37
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 650,
+   "roof_shape": "skillion",
+   "roof_height": "62"
+  },
+  {
+   "osm": "way/52488998",
+   "poly": [
+    [
+     13.52,
+     41.1
+    ],
+    [
+     15.26,
+     37.98
+    ],
+    [
+     18.85,
+     31.85
+    ],
+    [
+     36.78,
+     -0.37
+    ],
+    [
+     41.66,
+     -9.19
+    ],
+    [
+     -15.06,
+     -40.42
+    ],
+    [
+     -19.91,
+     -31.69
+    ],
+    [
+     -28.14,
+     -16.86
+    ],
+    [
+     -31.93,
+     -10.08
+    ],
+    [
+     -36.99,
+     -0.98
+    ],
+    [
+     -37.84,
+     0.53
+    ],
+    [
+     -43.03,
+     9.85
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 3728
+  }
+ ],
+ "partsCoverage": 1.9,
+ "partsTopM": 192.0,
+ "wikidata": {
+  "id": "Q685377",
+  "label": "W. R. Grace Building",
+  "description": "skyscraper in New York City",
+  "heightM": [
+   192.0
+  ],
+  "floors": [
+   50
+  ],
+  "year": "1974",
+  "architect": [
+   "Gordon Bunshaft"
+  ],
+  "style": [
+   "postmodern architecture"
+  ],
+  "images": [
+   "W. R. Grace Building, New York, NY 10018, USA - Jan 2013.jpg"
+  ],
+  "commonsCategory": "W. R. Grace Building",
+  "enwiki": "W. R. Grace Building"
+ },
+ "wikipedia": {
+  "title": "W. R. Grace Building",
+  "infoboxImage": "W.R Grace Building viewed from Empire State Building, around 1 pm.jpg",
+  "infobox": {
+   "architect": "Gordon BunshaftSkidmore, Owings & Merrill",
+   "floor_count": "50",
+   "antenna_spire": "| roof =",
+   "completion_date": "1972"
+  },
+  "lead": "The W. R. Grace Building is a skyscraper in Manhattan, New York City. The building was designed principally by Gordon Bunshaft, and completed in 1972. The building was commissioned by the W.R. Grace Company, and was also used by the Deloitte & Touche, LLP.\n\nThe building's address is 1114 Sixth Avenue, but the main entrance is on 42nd Street, between Fifth and Sixth Avenues. It overlooks Bryant Park and the New York Public Library's main branch. The building size has approximately that are rentable, and sits on a site approximately .\n\nThe Grace Building is located on the former site of Stern's flagship department store and headquarters. The building is currently owned by Brookfield Financial Properties, LP. Tenants include Bain & Company. The Michelin-starred restaurant Gabriel Kreuther is located in its lobby.",
+  "sections": {
+   "Architecture": "(houses the State University of New York College of Optometry), Salmon Tower Building and 500 Fifth Avenue (annotated image on Wikimedia Commons)]]\nThe building was designed by Gordon Bunshaft. It has 50 floors, is tall, and features a parking garage beneath the building for 185 vehicles. One of the aesthetic attributes of the building is the concave vertical slope of its north and south facades, on 42nd and 43rd Street, though only the 42nd Street side has an entrance. A reception area on the 47th and 48th floors was designed by Duffy Inc.\nThe Grace Building uses the original, rejected design for the facade of the Solow Building, another Bunshaft creation. The sloping facade is also similar to the Chase Tower in Chicago. The exterior of the building is covered in white travertine, which forms a contrast against the black windows and makes the building appear brighter than those surrounding it. The Grace building has faced backlash regarding its design since its opening in 1974, with many criticizing its addition to the skyline and its unusual shape; some question the space taken up by the surrounding plaza. In fact, the company searched for a student design following the opening of the building to improve the design of the plaza.\nFile:At New York City 2023 122.jpg|W. R. Grace Building, looking up in front of the entrance on 42nd Street\nFile:Grace Building New York.jpg|Tower against the sky\nFile:Manhattan New York City 2008 PD 55.JPG|View from intersection of 43rd Street and "
+  }
+ },
+ "heights": {
+  "layout": 191.0,
+  "parts": 192.0,
+  "wikidata": 192.0
+ }
+}

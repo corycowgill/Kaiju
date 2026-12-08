@@ -1,0 +1,105 @@
+{
+ "id": "block_b1127",
+ "building": "b1127",
+ "name": "955 Park Avenue",
+ "address": "955 Park Avenue",
+ "replaces": [
+  "b1127"
+ ],
+ "heightM": 47.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -35.0,
+     16.5
+    ],
+    [
+     4.5,
+     38.5
+    ],
+    [
+     12.0,
+     25.0
+    ],
+    [
+     10.0,
+     22.5
+    ],
+    [
+     17.0,
+     10.0
+    ],
+    [
+     5.5,
+     3.5
+    ],
+    [
+     -1.5,
+     15.5
+    ],
+    [
+     -10.0,
+     11.5
+    ],
+    [
+     -12.5,
+     14.5
+    ],
+    [
+     -15.0,
+     12.5
+    ],
+    [
+     -9.5,
+     2.5
+    ],
+    [
+     -2.0,
+     -0.5
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     12.5,
+     -18.5
+    ],
+    [
+     17.0,
+     -17.0
+    ],
+    [
+     21.0,
+     -23.5
+    ],
+    [
+     -3.0,
+     -37.0
+    ],
+    [
+     -5.0,
+     -36.0
+    ]
+   ],
+   "min": 0,
+   "top": 47.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266930995",
+  "Wikidata Q47004203"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

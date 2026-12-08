@@ -1,0 +1,84 @@
+{
+ "id": "block_b1347",
+ "building": "b1347",
+ "name": "161 East 79th Street",
+ "address": "161 East 79th Street",
+ "replaces": [
+  "b1347"
+ ],
+ "heightM": 42.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.5,
+     -1.0
+    ],
+    [
+     17.0,
+     25.5
+    ],
+    [
+     24.5,
+     12.0
+    ],
+    [
+     16.5,
+     7.5
+    ],
+    [
+     13.5,
+     12.5
+    ],
+    [
+     10.5,
+     11.5
+    ],
+    [
+     13.5,
+     4.0
+    ],
+    [
+     18.0,
+     5.0
+    ],
+    [
+     21.5,
+     -1.0
+    ],
+    [
+     4.5,
+     -10.5
+    ],
+    [
+     -7.0,
+     -14.5
+    ],
+    [
+     -6.0,
+     -19.0
+    ],
+    [
+     -17.0,
+     -25.5
+    ]
+   ],
+   "min": 0,
+   "top": 42.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266927235"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

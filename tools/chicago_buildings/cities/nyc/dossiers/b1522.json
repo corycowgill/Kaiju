@@ -1,0 +1,64 @@
+{
+ "building": "b1522",
+ "name": "",
+ "osmRef": "way/264656593",
+ "layout": {
+  "xz": [
+   -373.6,
+   269.3
+  ],
+  "heightM": 35.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    13.5,
+    7.5
+   ],
+   [
+    28.0,
+    -18.5
+   ],
+   [
+    1.0,
+    -33.5
+   ],
+   [
+    -13.0,
+    -7.0
+   ],
+   [
+    -7.5,
+    -4.0
+   ],
+   [
+    -22.5,
+    22.0
+   ],
+   [
+    -7.5,
+    30.5
+   ],
+   [
+    7.0,
+    4.0
+   ]
+  ],
+  "areaM2": 1422
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "534;540",
+  "addr:street": "West 25th Street",
+  "building": "yes",
+  "height": "41",
+  "building:levels": "8",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5,
+  "osm": 41.0
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "block_b800",
+ "building": "b800",
+ "name": "221 East 34th Street",
+ "address": "221 East 34th Street",
+ "replaces": [
+  "b800"
+ ],
+ "heightM": 64.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.0,
+     -23.0
+    ],
+    [
+     -19.5,
+     -6.0
+    ],
+    [
+     -23.0,
+     -8.0
+    ],
+    [
+     -26.5,
+     -2.5
+    ],
+    [
+     -25.0,
+     3.5
+    ],
+    [
+     14.0,
+     25.0
+    ],
+    [
+     28.5,
+     -1.5
+    ]
+   ],
+   "min": 0,
+   "top": 64.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265417084"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

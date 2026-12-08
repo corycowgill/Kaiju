@@ -1,0 +1,290 @@
+{
+ "building": "b1417",
+ "name": "British Empire Building",
+ "osmRef": "way/91200880",
+ "layout": {
+  "xz": [
+   87.9,
+   64.7
+  ],
+  "heightM": 39.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    31.5,
+    5.5
+   ],
+   [
+    -21.5,
+    -23.5
+   ],
+   [
+    -31.5,
+    -5.5
+   ],
+   [
+    21.0,
+    24.0
+   ]
+  ],
+  "areaM2": 1262
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "British Empire Building",
+  "addr:housenumber": "620",
+  "addr:street": "Fifth Avenue",
+  "building": "commercial",
+  "height": "35",
+  "start_date": "1932",
+  "wikidata": "Q2925720",
+  "wikipedia": "en:British Empire Building"
+ },
+ "parts": [
+  {
+   "osm": "way/263315477",
+   "poly": [
+    [
+     0.65,
+     -4.04
+    ],
+    [
+     -24.28,
+     -17.53
+    ],
+    [
+     -28.79,
+     -9.36
+    ],
+    [
+     -3.82,
+     4.15
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 265,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263315474",
+   "poly": [
+    [
+     -30.16,
+     -6.87
+    ],
+    [
+     -28.79,
+     -9.36
+    ],
+    [
+     -3.82,
+     4.15
+    ],
+    [
+     -5.19,
+     6.65
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 81,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263315475",
+   "poly": [
+    [
+     -24.28,
+     -17.53
+    ],
+    [
+     -22.91,
+     -20.05
+    ],
+    [
+     -14.84,
+     -15.68
+    ],
+    [
+     2.02,
+     -6.57
+    ],
+    [
+     0.65,
+     -4.04
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 81,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263315485",
+   "poly": [
+    [
+     22.06,
+     21.4
+    ],
+    [
+     29.27,
+     8.18
+    ],
+    [
+     2.02,
+     -6.57
+    ],
+    [
+     0.65,
+     -4.04
+    ],
+    [
+     -3.82,
+     4.15
+    ],
+    [
+     -5.19,
+     6.65
+    ],
+    [
+     12.11,
+     16.01
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 466,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "green",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263315480",
+   "poly": [
+    [
+     -22.91,
+     -20.05
+    ],
+    [
+     -21.25,
+     -23.08
+    ],
+    [
+     3.62,
+     -9.62
+    ],
+    [
+     30.92,
+     5.16
+    ],
+    [
+     29.27,
+     8.18
+    ],
+    [
+     2.02,
+     -6.57
+    ],
+    [
+     -14.84,
+     -15.68
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 205,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263315483",
+   "poly": [
+    [
+     -31.81,
+     -3.84
+    ],
+    [
+     -30.16,
+     -6.87
+    ],
+    [
+     -5.19,
+     6.65
+    ],
+    [
+     12.11,
+     16.01
+    ],
+    [
+     22.06,
+     21.4
+    ],
+    [
+     20.42,
+     24.42
+    ],
+    [
+     -6.82,
+     9.68
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 204,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.03,
+ "partsTopM": 35.0,
+ "wikidata": {
+  "id": "Q2925720",
+  "label": "British Empire Building",
+  "description": "building in Rockefeller Center, New York City",
+  "floors": [
+   6
+  ],
+  "year": "1933",
+  "images": [
+   "NY065.jpg"
+  ],
+  "commonsCategory": "British Empire Building",
+  "enwiki": "British Empire Building"
+ },
+ "wikipedia": {
+  "title": "British Empire Building",
+  "infoboxImage": "British Empire Building - Rockefeller Center (55284018535).jpg",
+  "infobox": {
+   "architect": "Associated Architects, including Raymond Hood",
+   "floor_count": "6 (+-story penthouse)",
+   "roof": "(excluding penthouse)",
+   "completion_date": "1933"
+  },
+  "lead": "The British Empire Building, also known by its address 620 Fifth Avenue, is a commercial building at Rockefeller Center in the Midtown Manhattan neighborhood of New York City. Completed in 1933, the six-story structure was designed in the Art Deco style by Raymond Hood, Rockefeller Center's lead architect. The British Empire Building, along with the nearly identical La Maison Francaise to the south and the high-rise International Building to the north, comprise a group of retail-and-office structures known as the International Complex. La Maison Francaise and the British Empire Building are separated by Channel Gardens, a planted pedestrian esplanade running west to the complex's Lower Plaza.\n\nThe facade is made of limestone, with a main entrance along Fifth Avenue and secondary entrances on 50th Street and Channel Gardens. The top of the British Empire Building contains setbacks, a rooftop garden, and a partial seventh-story penthouse. The building's entrances contain ornate decorations by Lee Lawrie and Carl Paul Jennewein, while the windows include decorations by Rene Paul Chambellan. The entire Rockefeller Center complex is a New York City designated landmark and a National Historic Landmark.\n\nLa Maison Francaise and the British Empire Building were developed as part of the construction of Rockefeller Center after a proposal for a single building on the site was scrapped. After the British government signed a lease for the building in January 1932, work began the next month with a groundbreaking ceremony in July 1932. The building was completed in 1933 and initially mainly hosted British companies. Over the years, the building has contained a variety of tenants, including stores and travel companies.",
+  "sections": {
+   "Facade": "The entire facade is made of limestone. The ground floor of the British Empire Building includes storefronts and display windows on all four elevations. The building's storefronts were originally assigned address numbers 620A to 620G on Fifth Avenue. The British Empire Building contains a cornerstone at its southeast corner, with inscriptions. Above the ground floor is a cornice with a bead and reel molding. The second through seventh floors have steel sash windows with slightly recessed limestone spandrels between the windows on each story. The windows are separated by flat vertical piers with ribbon moldings at their capitals. Three flagpoles hang from the piers on Fifth Avenue. The setbacks are also topped by ribbon moldings. There are also cornices above the setbacks, which were intended to draw viewers' attention toward 30 Rockefeller Plaza.\nHartley Burr Alexander, a mythology and symbology professor who oversaw Rockefeller Center's art program, led the installation of artwork throughout the complex. Rockefeller Center's international complex was decorated to an international theme, with motifs representing the arts, peace, and commerce. The British Empire Building's artwork was themed to \"symbols of a new day\". The building's art was designed by American artists. This contrasted with La Maison Francaise and the International Building's Palazzo d'Italia wing, which were decorated by artists from the buildings' respective home countries of France and Italy. As Britain did"
+  }
+ },
+ "heights": {
+  "layout": 39.0,
+  "osm": 35.0,
+  "parts": 35.0
+ }
+}

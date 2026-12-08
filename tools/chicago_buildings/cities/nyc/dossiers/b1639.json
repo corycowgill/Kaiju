@@ -1,0 +1,132 @@
+{
+ "building": "b1639",
+ "name": "",
+ "osmRef": "way/265345753",
+ "layout": {
+  "xz": [
+   235.8,
+   -91.5
+  ],
+  "heightM": 31.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -2.5,
+    -18.5
+   ],
+   [
+    -18.0,
+    -27.0
+   ],
+   [
+    -33.0,
+    0.0
+   ],
+   [
+    -24.0,
+    4.5
+   ],
+   [
+    -22.5,
+    2.0
+   ],
+   [
+    -4.5,
+    11.0
+   ],
+   [
+    -1.0,
+    4.0
+   ],
+   [
+    1.0,
+    5.5
+   ],
+   [
+    -4.5,
+    12.5
+   ],
+   [
+    -0.5,
+    15.0
+   ],
+   [
+    1.5,
+    10.5
+   ],
+   [
+    10.0,
+    15.0
+   ],
+   [
+    9.0,
+    16.5
+   ],
+   [
+    11.5,
+    18.0
+   ],
+   [
+    13.5,
+    14.0
+   ],
+   [
+    18.5,
+    16.5
+   ],
+   [
+    19.0,
+    15.0
+   ],
+   [
+    20.5,
+    15.5
+   ],
+   [
+    17.5,
+    21.0
+   ],
+   [
+    20.5,
+    22.5
+   ],
+   [
+    32.0,
+    1.0
+   ],
+   [
+    -3.0,
+    -17.0
+   ]
+  ],
+  "areaM2": 1456
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "28",
+  "addr:street": "East 63rd Street",
+  "building": "yes",
+  "height": "52.6",
+  "wikidata": "Q30673288"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q30673288",
+  "label": "Lowell Hotel",
+  "description": "five-star hotel in New York, New York, United States",
+  "images": [
+   "Lowell Hotel jeh.jpg"
+  ],
+  "enwiki": "Lowell Hotel"
+ },
+ "wikipedia": {
+  "title": "Lowell Hotel",
+  "lead": "The Lowell Hotel is a luxury five-star hotel at 28 East 63rd Street, between Madison and Park Avenues, in New York City. The 17-story hotel was built in 1927 and is owned by Fouad Chartouni.\n\nThe Lowell is located 1,050 feet from Central Park, 150 feet from Madison Avenue, and 550 feet from Fifth Avenue. It provides on-site dining at the Pembroke Room, Majorelle, Jacques Bar, and the Club Room.\n\nThe Lowell has 74 rooms. Guests also have the option of renting out a 2,900-square-foot three-bedroom penthouse for $300,000 a month.\n\nThe Lowell underwent a $25 million three-year renovation and re-opened to the public in 2017. Los Angeles based interior designer Michael S. Smith and London Architect Mark Pinney overlooked the renovations.\n\nThe Lowell has been featured on Forbes, Observer, Town and Country (UK), and have received Best Hotel in New York awards from Travel + Leisure's World's Best Awards, Condé Nast Reader's Choice Awards, and mentioned on the U.S. News & World Report for Best Hotel.\n\nThe Lowell is a member of The Leading Hotels of the World."
+ },
+ "heights": {
+  "layout": 31.5,
+  "osm": 52.6
+ }
+}

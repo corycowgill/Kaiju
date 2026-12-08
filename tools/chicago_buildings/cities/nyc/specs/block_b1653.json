@@ -1,0 +1,47 @@
+{
+ "id": "block_b1653",
+ "building": "b1653",
+ "name": "401 9th Avenue",
+ "address": "401 9th Avenue",
+ "replaces": [
+  "b1653"
+ ],
+ "heightM": 31.1,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6f8a98",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     14.5,
+     4.5
+    ],
+    [
+     -12.0,
+     -10.0
+    ],
+    [
+     -15.0,
+     -4.5
+    ],
+    [
+     11.5,
+     10.0
+    ]
+   ],
+   "min": 0,
+   "top": 31.1
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/465123660"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

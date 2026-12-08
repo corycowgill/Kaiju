@@ -1,0 +1,188 @@
+{
+ "building": "b959",
+ "name": "",
+ "osmRef": "way/265149214",
+ "layout": {
+  "xz": [
+   119.7,
+   -22.2
+  ],
+  "heightM": 56.5,
+  "levels": 16,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    9.5,
+    5.0
+   ],
+   [
+    24.0,
+    -21.5
+   ],
+   [
+    5.0,
+    -32.0
+   ],
+   [
+    -23.0,
+    22.0
+   ],
+   [
+    -11.5,
+    28.0
+   ],
+   [
+    3.0,
+    1.5
+   ]
+  ],
+  "areaM2": 1051
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "18",
+  "addr:street": "West 56th Street",
+  "building": "yes",
+  "height": "59.7",
+  "building:levels": "16",
+  "start_date": "2015"
+ },
+ "parts": [
+  {
+   "osm": "way/464098402",
+   "poly": [
+    [
+     -19.89,
+     17.59
+    ],
+    [
+     -11.19,
+     1.85
+    ],
+    [
+     -6.74,
+     4.31
+    ],
+    [
+     0.0,
+     8.06
+    ],
+    [
+     -3.81,
+     14.92
+    ],
+    [
+     -6.92,
+     20.51
+    ],
+    [
+     -8.74,
+     23.76
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 230,
+   "roof_shape": "flat",
+   "colour": "#DCCEB4",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/464098397",
+   "poly": [
+    [
+     -22.73,
+     22.73
+    ],
+    [
+     -19.89,
+     17.59
+    ],
+    [
+     -8.74,
+     23.76
+    ],
+    [
+     -11.59,
+     28.89
+    ]
+   ],
+   "top": 28.2,
+   "min": 0.0,
+   "areaM2": 75,
+   "roof_shape": "flat",
+   "colour": "#DCCEB4",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/464098399",
+   "poly": [
+    [
+     -11.19,
+     1.85
+    ],
+    [
+     -10.24,
+     0.13
+    ],
+    [
+     -8.11,
+     -3.73
+    ],
+    [
+     3.1,
+     2.47
+    ],
+    [
+     0.0,
+     8.06
+    ],
+    [
+     -6.74,
+     4.31
+    ]
+   ],
+   "top": 14.0,
+   "min": 0.0,
+   "areaM2": 82,
+   "roof_shape": "flat",
+   "colour": "#DCCEB4",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/464098394",
+   "poly": [
+    [
+     -6.74,
+     4.31
+    ],
+    [
+     0.0,
+     8.06
+    ],
+    [
+     -3.81,
+     14.92
+    ],
+    [
+     -10.57,
+     11.18
+    ]
+   ],
+   "top": 50.7,
+   "min": 45.0,
+   "areaM2": 61,
+   "roof_shape": "flat",
+   "colour": "#DCCEB4",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.37,
+ "partsTopM": 50.7,
+ "heights": {
+  "layout": 56.5,
+  "osm": 59.7,
+  "parts": 50.7
+ }
+}

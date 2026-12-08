@@ -1,0 +1,100 @@
+{
+ "building": "b1132",
+ "name": "",
+ "osmRef": "relation/3583282",
+ "layout": {
+  "xz": [
+   349.9,
+   -374.6
+  ],
+  "heightM": 50.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -24.5,
+    4.0
+   ],
+   [
+    6.5,
+    21.5
+   ],
+   [
+    11.0,
+    13.5
+   ],
+   [
+    14.0,
+    15.5
+   ],
+   [
+    17.0,
+    9.5
+   ],
+   [
+    11.5,
+    6.0
+   ],
+   [
+    19.0,
+    -8.0
+   ],
+   [
+    6.0,
+    -15.0
+   ],
+   [
+    -14.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 1012
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "50.0",
+  "wikidata": "Q14706154",
+  "wikipedia": "en:998 Fifth Avenue"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q14706154",
+  "label": "998 Fifth Avenue",
+  "description": "residential in New York City, U.S",
+  "floors": [
+   12
+  ],
+  "year": "1912",
+  "architect": [
+   "McKim, Mead & White"
+  ],
+  "style": [
+   "Renaissance architecture"
+  ],
+  "images": [
+   "998 5th Ave.jpg"
+  ],
+  "commonsCategory": "998 Fifth Avenue",
+  "enwiki": "998 Fifth Avenue"
+ },
+ "wikipedia": {
+  "title": "998 Fifth Avenue",
+  "infoboxImage": "998 5th Ave.jpg",
+  "infobox": {
+   "architecture_firm": "McKim, Mead & White",
+   "architectural_style": "Italian Renaissance",
+   "floor_count": "12",
+   "completion_date": "1912"
+  },
+  "lead": "998 Fifth Avenue is a luxury housing cooperative located on Fifth Avenue at the northeast corner of East 81st Street on the Upper East Side in Manhattan, New York City.",
+  "sections": {
+   "Design": "998 Fifth Avenue is a , 12-story building designed by the architectural firm McKim, Mead & White and built by James T. Lee between 1910 and 1912. It has a frontage of on Fifth Avenue and on the side street. The Italian Renaissance Palazzo-style structure is sheathed entirely in limestone except for a large matching terra cotta cornice and an inner court that is square and faced with off-white brick. Unlike at nearby buildings, there are no penthouses.\nBalustrade stringcourses define the division of the base from the body and the body from the top. Each window above the stringcourse is capped with a pediment or cornice. Panels of escutcheons and light-yellow marble decorate the structure horizontally at four-floor intervals.\nThe lobby walls, ceiling, and hallway walls, are made of tan Bottocino marble. The elevators have bronze grilles. Originally, the apartment interiors were decorated with neoclassical and Tudor-Jacobean Revival motifs."
+  }
+ },
+ "heights": {
+  "layout": 50.0,
+  "osm": 50.0
+ }
+}

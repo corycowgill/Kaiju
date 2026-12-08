@@ -1,0 +1,140 @@
+{
+ "id": "one_high_line",
+ "building": "b539",
+ "name": "One High Line",
+ "address": "",
+ "replaces": [
+  "b539"
+ ],
+ "heightM": 90.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#c8c0b0",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     19.78,
+     -0.94
+    ],
+    [
+     -13.41,
+     -3.4
+    ],
+    [
+     -16.92,
+     -3.66
+    ],
+    [
+     -20.68,
+     21.85
+    ],
+    [
+     13.97,
+     39.87
+    ]
+   ],
+   "min": 0.0,
+   "top": 90.0
+  },
+  {
+   "poly": [
+    [
+     27.81,
+     -2.01
+    ],
+    [
+     28.82,
+     -1.43
+    ],
+    [
+     28.24,
+     -0.46
+    ],
+    [
+     27.24,
+     -1.05
+    ]
+   ],
+   "min": 0.0,
+   "top": 5.5
+  },
+  {
+   "poly": [
+    [
+     21.95,
+     16.03
+    ],
+    [
+     22.95,
+     16.62
+    ],
+    [
+     22.37,
+     17.59
+    ],
+    [
+     21.37,
+     17.0
+    ]
+   ],
+   "min": 0.0,
+   "top": 5.5
+  },
+  {
+   "poly": [
+    [
+     24.34,
+     6.58
+    ],
+    [
+     25.35,
+     7.17
+    ],
+    [
+     24.77,
+     8.14
+    ],
+    [
+     23.77,
+     7.55
+    ]
+   ],
+   "min": 0.0,
+   "top": 5.5
+  },
+  {
+   "poly": [
+    [
+     30.87,
+     -10.04
+    ],
+    [
+     31.88,
+     -9.45
+    ],
+    [
+     31.29,
+     -8.49
+    ],
+    [
+     30.3,
+     -9.08
+    ]
+   ],
+   "min": 0.0,
+   "top": 5.5
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

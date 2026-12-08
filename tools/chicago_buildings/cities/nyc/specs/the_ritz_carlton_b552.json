@@ -1,0 +1,98 @@
+{
+ "id": "the_ritz_carlton_b552",
+ "building": "b552",
+ "name": "The Ritz-Carlton",
+ "address": "50 Central Park South",
+ "replaces": [
+  "b552"
+ ],
+ "heightM": 89.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.5,
+     35.5
+    ],
+    [
+     30.0,
+     -18.5
+    ],
+    [
+     -1.5,
+     -35.5
+    ],
+    [
+     -16.0,
+     -9.0
+    ],
+    [
+     10.0,
+     5.0
+    ],
+    [
+     -0.5,
+     24.0
+    ],
+    [
+     -2.0,
+     23.0
+    ],
+    [
+     6.5,
+     7.0
+    ],
+    [
+     -2.5,
+     2.0
+    ],
+    [
+     -11.5,
+     18.0
+    ],
+    [
+     -17.5,
+     15.0
+    ],
+    [
+     -13.0,
+     6.5
+    ],
+    [
+     -8.5,
+     9.0
+    ],
+    [
+     -4.0,
+     0.0
+    ],
+    [
+     -17.0,
+     -7.0
+    ],
+    [
+     -30.5,
+     18.5
+    ]
+   ],
+   "min": 0,
+   "top": 89.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265147729",
+  "Wikidata Q5911999",
+  "Wikipedia: Hotel St. Moritz"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,56 @@
+{
+ "id": "block_b986",
+ "building": "b986",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b986"
+ ],
+ "heightM": 55.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e4e0d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -4.0
+    ],
+    [
+     -17.0,
+     -6.5
+    ],
+    [
+     -23.5,
+     4.5
+    ],
+    [
+     8.0,
+     22.0
+    ],
+    [
+     23.0,
+     -5.0
+    ],
+    [
+     -4.5,
+     -18.5
+    ]
+   ],
+   "min": 0,
+   "top": 55.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266894461"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

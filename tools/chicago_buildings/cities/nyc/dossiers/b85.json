@@ -1,0 +1,1290 @@
+{
+ "building": "b85",
+ "name": "Silver Towers",
+ "osmRef": "relation/2438875",
+ "layout": {
+  "xz": [
+   -272.7,
+   16.8
+  ],
+  "heightM": 205.0,
+  "levels": 57,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    37.5,
+    -6.0
+   ],
+   [
+    18.5,
+    -16.0
+   ],
+   [
+    21.0,
+    -19.5
+   ],
+   [
+    -5.0,
+    -34.5
+   ],
+   [
+    -19.0,
+    -11.0
+   ],
+   [
+    -33.0,
+    -19.0
+   ],
+   [
+    -41.0,
+    -5.0
+   ],
+   [
+    -38.0,
+    -3.0
+   ],
+   [
+    -43.5,
+    7.0
+   ],
+   [
+    -20.0,
+    20.5
+   ],
+   [
+    -17.0,
+    15.5
+   ],
+   [
+    2.5,
+    26.5
+   ],
+   [
+    10.5,
+    12.5
+   ],
+   [
+    31.5,
+    22.0
+   ],
+   [
+    43.0,
+    1.5
+   ],
+   [
+    38.5,
+    -0.5
+   ],
+   [
+    40.0,
+    -3.0
+   ],
+   [
+    36.5,
+    -5.0
+   ]
+  ],
+  "areaM2": 2912
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Silver Towers",
+  "building": "apartments",
+  "height": "205",
+  "building:levels": "57",
+  "start_date": "2009",
+  "building:colour": "#AEB6AB",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q1558449",
+  "wikipedia": "en:Silver Towers",
+  "website": "https://www.silvertowers.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/177633727",
+   "poly": [
+    [
+     46.89,
+     -4.18
+    ],
+    [
+     31.56,
+     23.47
+    ],
+    [
+     30.22,
+     22.75
+    ],
+    [
+     28.37,
+     26.13
+    ],
+    [
+     29.69,
+     26.85
+    ],
+    [
+     17.89,
+     48.16
+    ],
+    [
+     -16.46,
+     29.08
+    ],
+    [
+     -50.11,
+     10.84
+    ],
+    [
+     -46.47,
+     4.26
+    ],
+    [
+     -36.41,
+     -14.26
+    ],
+    [
+     -34.92,
+     -13.45
+    ],
+    [
+     -32.97,
+     -17.03
+    ],
+    [
+     -27.44,
+     -14.04
+    ],
+    [
+     -26.43,
+     -15.89
+    ],
+    [
+     -19.41,
+     -12.12
+    ],
+    [
+     -7.35,
+     -34.26
+    ],
+    [
+     12.5,
+     -23.22
+    ]
+   ],
+   "top": 205.0,
+   "min": 0.0,
+   "areaM2": 4224,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete",
+   "name": "Silver Towers"
+  },
+  {
+   "osm": "way/183201645",
+   "poly": [
+    [
+     22.5,
+     -10.41
+    ],
+    [
+     18.41,
+     -3.0
+    ],
+    [
+     13.34,
+     6.15
+    ],
+    [
+     27.53,
+     13.95
+    ],
+    [
+     30.77,
+     8.08
+    ],
+    [
+     36.69,
+     -2.61
+    ]
+   ],
+   "top": 205.0,
+   "min": 0.0,
+   "areaM2": 306,
+   "roof_shape": "flat",
+   "colour": "#E3E8D1",
+   "material": "glass",
+   "roof_colour": "#E3E8D1"
+  },
+  {
+   "osm": "way/286224735",
+   "poly": [
+    [
+     -33.6,
+     -8.09
+    ],
+    [
+     -36.68,
+     -2.41
+    ],
+    [
+     -42.63,
+     8.54
+    ],
+    [
+     -28.41,
+     16.2
+    ],
+    [
+     -24.49,
+     8.97
+    ],
+    [
+     -19.39,
+     -0.42
+    ]
+   ],
+   "top": 199.0,
+   "min": 0.0,
+   "areaM2": 305,
+   "roof_shape": "flat",
+   "colour": "#E3E8D1",
+   "material": "glass",
+   "roof_colour": "#E3E8D1"
+  },
+  {
+   "osm": "way/286224710",
+   "poly": [
+    [
+     -24.49,
+     8.97
+    ],
+    [
+     -22.99,
+     9.77
+    ],
+    [
+     -16.08,
+     -2.98
+    ],
+    [
+     -14.58,
+     -5.73
+    ],
+    [
+     -32.22,
+     -15.24
+    ],
+    [
+     -38.62,
+     -3.46
+    ],
+    [
+     -38.25,
+     -3.26
+    ],
+    [
+     -36.68,
+     -2.41
+    ],
+    [
+     -33.6,
+     -8.09
+    ],
+    [
+     -19.39,
+     -0.42
+    ]
+   ],
+   "top": 189.0,
+   "min": 0.0,
+   "areaM2": 172,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224712",
+   "poly": [
+    [
+     18.41,
+     -3.0
+    ],
+    [
+     17.15,
+     -3.7
+    ],
+    [
+     10.09,
+     9.06
+    ],
+    [
+     8.72,
+     11.54
+    ],
+    [
+     26.29,
+     21.17
+    ],
+    [
+     32.9,
+     9.25
+    ],
+    [
+     32.23,
+     8.88
+    ],
+    [
+     30.77,
+     8.08
+    ],
+    [
+     27.53,
+     13.95
+    ],
+    [
+     13.34,
+     6.15
+    ]
+   ],
+   "top": 189.0,
+   "min": 0.0,
+   "areaM2": 170,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224720",
+   "poly": [
+    [
+     32.23,
+     8.88
+    ],
+    [
+     33.06,
+     7.39
+    ],
+    [
+     37.35,
+     -0.37
+    ],
+    [
+     38.62,
+     -2.67
+    ],
+    [
+     36.02,
+     -4.1
+    ],
+    [
+     28.37,
+     -8.31
+    ],
+    [
+     22.0,
+     -11.8
+    ],
+    [
+     21.1,
+     -10.16
+    ],
+    [
+     15.36,
+     -13.32
+    ],
+    [
+     6.74,
+     2.26
+    ],
+    [
+     8.12,
+     3.01
+    ],
+    [
+     6.03,
+     6.82
+    ],
+    [
+     9.25,
+     8.57
+    ],
+    [
+     10.09,
+     9.06
+    ],
+    [
+     17.15,
+     -3.7
+    ],
+    [
+     18.41,
+     -3.0
+    ],
+    [
+     22.5,
+     -10.41
+    ],
+    [
+     36.69,
+     -2.61
+    ],
+    [
+     30.77,
+     8.08
+    ]
+   ],
+   "top": 186.0,
+   "min": 0.0,
+   "areaM2": 182,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224722",
+   "poly": [
+    [
+     -38.25,
+     -3.26
+    ],
+    [
+     -39.05,
+     -1.8
+    ],
+    [
+     -43.27,
+     5.98
+    ],
+    [
+     -44.65,
+     8.53
+    ],
+    [
+     -42.23,
+     9.83
+    ],
+    [
+     -34.53,
+     13.98
+    ],
+    [
+     -28.1,
+     17.44
+    ],
+    [
+     -27.38,
+     16.11
+    ],
+    [
+     -21.4,
+     19.33
+    ],
+    [
+     -12.95,
+     3.77
+    ],
+    [
+     -14.09,
+     3.15
+    ],
+    [
+     -11.94,
+     -0.74
+    ],
+    [
+     -15.17,
+     -2.5
+    ],
+    [
+     -16.08,
+     -2.98
+    ],
+    [
+     -22.99,
+     9.77
+    ],
+    [
+     -24.49,
+     8.97
+    ],
+    [
+     -28.41,
+     16.2
+    ],
+    [
+     -42.63,
+     8.54
+    ],
+    [
+     -36.68,
+     -2.41
+    ]
+   ],
+   "top": 186.0,
+   "min": 0.0,
+   "areaM2": 180,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224713",
+   "poly": [
+    [
+     -34.53,
+     13.98
+    ],
+    [
+     -35.36,
+     15.52
+    ],
+    [
+     -28.63,
+     19.14
+    ],
+    [
+     -21.59,
+     22.94
+    ],
+    [
+     -19.8,
+     19.64
+    ],
+    [
+     -13.59,
+     8.18
+    ],
+    [
+     -11.58,
+     4.53
+    ],
+    [
+     -12.95,
+     3.77
+    ],
+    [
+     -21.4,
+     19.33
+    ],
+    [
+     -27.38,
+     16.11
+    ],
+    [
+     -28.1,
+     17.44
+    ]
+   ],
+   "top": 170.0,
+   "min": 0.0,
+   "areaM2": 67,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224714",
+   "poly": [
+    [
+     28.37,
+     -8.31
+    ],
+    [
+     29.08,
+     -9.6
+    ],
+    [
+     22.35,
+     -13.29
+    ],
+    [
+     15.59,
+     -17.0
+    ],
+    [
+     13.66,
+     -13.53
+    ],
+    [
+     7.34,
+     -2.12
+    ],
+    [
+     5.35,
+     1.5
+    ],
+    [
+     6.74,
+     2.26
+    ],
+    [
+     15.36,
+     -13.32
+    ],
+    [
+     21.1,
+     -10.16
+    ],
+    [
+     22.0,
+     -11.8
+    ]
+   ],
+   "top": 170.0,
+   "min": 0.0,
+   "areaM2": 66,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224715",
+   "poly": [
+    [
+     -15.17,
+     -2.5
+    ],
+    [
+     -13.07,
+     -6.31
+    ],
+    [
+     -18.26,
+     -9.1
+    ],
+    [
+     -27.44,
+     -14.04
+    ],
+    [
+     -32.97,
+     -17.03
+    ],
+    [
+     -34.92,
+     -13.45
+    ],
+    [
+     -40.74,
+     -2.71
+    ],
+    [
+     -39.05,
+     -1.8
+    ],
+    [
+     -38.25,
+     -3.26
+    ],
+    [
+     -38.62,
+     -3.46
+    ],
+    [
+     -32.22,
+     -15.24
+    ],
+    [
+     -14.58,
+     -5.73
+    ],
+    [
+     -16.08,
+     -2.98
+    ]
+   ],
+   "top": 170.0,
+   "min": 0.0,
+   "areaM2": 54,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224717",
+   "poly": [
+    [
+     9.25,
+     8.57
+    ],
+    [
+     7.29,
+     12.14
+    ],
+    [
+     12.57,
+     15.03
+    ],
+    [
+     21.72,
+     20.05
+    ],
+    [
+     27.05,
+     22.98
+    ],
+    [
+     29.17,
+     19.15
+    ],
+    [
+     35.07,
+     8.5
+    ],
+    [
+     33.06,
+     7.39
+    ],
+    [
+     32.23,
+     8.88
+    ],
+    [
+     32.9,
+     9.25
+    ],
+    [
+     26.29,
+     21.17
+    ],
+    [
+     8.72,
+     11.54
+    ],
+    [
+     10.09,
+     9.06
+    ]
+   ],
+   "top": 170.0,
+   "min": 0.0,
+   "areaM2": 55,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224724",
+   "poly": [
+    [
+     -18.26,
+     -9.1
+    ],
+    [
+     -17.25,
+     -10.95
+    ],
+    [
+     -19.41,
+     -12.12
+    ],
+    [
+     -26.43,
+     -15.89
+    ],
+    [
+     -27.44,
+     -14.04
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 22,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224725",
+   "poly": [
+    [
+     12.57,
+     15.03
+    ],
+    [
+     11.56,
+     16.88
+    ],
+    [
+     13.69,
+     18.05
+    ],
+    [
+     20.69,
+     21.9
+    ],
+    [
+     21.72,
+     20.05
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 22,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224730",
+   "poly": [
+    [
+     -28.63,
+     19.14
+    ],
+    [
+     -29.28,
+     20.34
+    ],
+    [
+     -43.72,
+     12.56
+    ],
+    [
+     -42.23,
+     9.83
+    ],
+    [
+     -34.53,
+     13.98
+    ],
+    [
+     -35.36,
+     15.52
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 38,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224731",
+   "poly": [
+    [
+     22.35,
+     -13.29
+    ],
+    [
+     23.1,
+     -14.66
+    ],
+    [
+     37.5,
+     -6.75
+    ],
+    [
+     36.02,
+     -4.1
+    ],
+    [
+     28.37,
+     -8.31
+    ],
+    [
+     29.08,
+     -9.6
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 38,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224733",
+   "poly": [
+    [
+     37.35,
+     -0.37
+    ],
+    [
+     40.68,
+     1.45
+    ],
+    [
+     30.49,
+     19.88
+    ],
+    [
+     29.17,
+     19.15
+    ],
+    [
+     35.07,
+     8.5
+    ],
+    [
+     33.06,
+     7.39
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 52,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224738",
+   "poly": [
+    [
+     -43.27,
+     5.98
+    ],
+    [
+     -46.47,
+     4.26
+    ],
+    [
+     -36.41,
+     -14.26
+    ],
+    [
+     -34.92,
+     -13.45
+    ],
+    [
+     -40.74,
+     -2.71
+    ],
+    [
+     -39.05,
+     -1.8
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 53,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224727",
+   "poly": [
+    [
+     13.66,
+     -13.53
+    ],
+    [
+     12.28,
+     -14.28
+    ],
+    [
+     9.65,
+     -9.54
+    ],
+    [
+     5.99,
+     -2.87
+    ],
+    [
+     7.34,
+     -2.12
+    ]
+   ],
+   "top": 140.0,
+   "min": 0.0,
+   "areaM2": 20,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286224728",
+   "poly": [
+    [
+     -19.8,
+     19.64
+    ],
+    [
+     -18.42,
+     20.39
+    ],
+    [
+     -16.51,
+     16.83
+    ],
+    [
+     -12.18,
+     8.96
+    ],
+    [
+     -13.59,
+     8.18
+    ]
+   ],
+   "top": 140.0,
+   "min": 0.0,
+   "areaM2": 21,
+   "roof_shape": "flat",
+   "colour": "#AEB6AB",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/1473278538",
+   "poly": [
+    [
+     -46.47,
+     4.26
+    ],
+    [
+     -43.27,
+     5.98
+    ],
+    [
+     -44.65,
+     8.53
+    ],
+    [
+     -42.23,
+     9.83
+    ],
+    [
+     -43.72,
+     12.56
+    ],
+    [
+     -29.28,
+     20.34
+    ],
+    [
+     -28.63,
+     19.14
+    ],
+    [
+     -21.59,
+     22.94
+    ],
+    [
+     -19.8,
+     19.64
+    ],
+    [
+     -18.42,
+     20.39
+    ],
+    [
+     -16.51,
+     16.83
+    ],
+    [
+     -11.27,
+     19.7
+    ],
+    [
+     -0.18,
+     25.73
+    ],
+    [
+     7.29,
+     12.14
+    ],
+    [
+     12.57,
+     15.03
+    ],
+    [
+     11.56,
+     16.88
+    ],
+    [
+     13.69,
+     18.05
+    ],
+    [
+     3.81,
+     35.9
+    ],
+    [
+     16.16,
+     42.67
+    ],
+    [
+     27.05,
+     22.98
+    ],
+    [
+     29.17,
+     19.15
+    ],
+    [
+     30.49,
+     19.88
+    ],
+    [
+     40.68,
+     1.45
+    ],
+    [
+     37.35,
+     -0.37
+    ],
+    [
+     38.62,
+     -2.67
+    ],
+    [
+     36.02,
+     -4.1
+    ],
+    [
+     37.5,
+     -6.75
+    ],
+    [
+     23.1,
+     -14.66
+    ],
+    [
+     22.35,
+     -13.29
+    ],
+    [
+     15.59,
+     -17.0
+    ],
+    [
+     13.66,
+     -13.53
+    ],
+    [
+     12.28,
+     -14.28
+    ],
+    [
+     9.65,
+     -9.54
+    ],
+    [
+     6.04,
+     -11.51
+    ],
+    [
+     -6.47,
+     -18.33
+    ],
+    [
+     -13.07,
+     -6.31
+    ],
+    [
+     -18.26,
+     -9.1
+    ],
+    [
+     -17.25,
+     -10.95
+    ],
+    [
+     -19.41,
+     -12.12
+    ],
+    [
+     -7.35,
+     -34.26
+    ],
+    [
+     46.89,
+     -4.18
+    ],
+    [
+     31.56,
+     23.47
+    ],
+    [
+     30.22,
+     22.75
+    ],
+    [
+     28.37,
+     26.13
+    ],
+    [
+     29.69,
+     26.85
+    ],
+    [
+     17.89,
+     48.16
+    ],
+    [
+     -16.46,
+     29.08
+    ],
+    [
+     -50.11,
+     10.84
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 1371
+  }
+ ],
+ "partsCoverage": 2.55,
+ "partsTopM": 205.0,
+ "wikidata": {
+  "id": "Q1558449",
+  "label": "Silver Towers",
+  "description": "residential buildings in New York City",
+  "heightM": [
+   200.0
+  ],
+  "floors": [
+   57
+  ],
+  "year": "2009",
+  "architect": [
+   "Costas Kondylis"
+  ],
+  "images": [
+   "Silver Towers 44 11 jeh.JPG"
+  ],
+  "commonsCategory": "Silver Towers (Manhattan)",
+  "enwiki": "Silver Towers"
+ },
+ "wikipedia": {
+  "title": "Silver Towers",
+  "infoboxImage": "Silver Towers 44 11 jeh.JPG",
+  "infobox": {
+   "architect": "Costas Kondylis",
+   "floor_count": "57",
+   "antenna_spire": "| roof =",
+   "completion_date": "2009"
+  },
+  "lead": "The Silver Towers are twin residential buildings in the Hell's Kitchen (formerly also known as Clinton) neighborhood of Manhattan, New York City. The 60-story buildings stand on the west side of Eleventh Avenue between 41st Street and 42nd Street near the Hudson River and contain 1,359 units. The project includes a pool, the largest in a New York City residential building, as well as a quarter-acre public park on the west side of the towers. The Silver Towers were completed in June 2009.\n\nLarry Silverstein, who developed the buildings, bought the block between 42nd and 41st Streets between 11th and 12th Avenues in 1984 for $20 million. At the time, the site was vacant and zoned for single story industrial use. The block was rezoned in 1989, and One River Place, a 41-story residential high-rise, opened on the west end in 2000. In 2000, Silverstein contemplated developing an office building on the east end of the block. A few years later, the site was considered as the location for a 1,500-room hotel as part of the plans to expand the Jacob K. Javits Convention Center.\n\nCostas Kondylis designed the Silver Towers and One River Place. The original design called for a single large residential building (Two River Place), like its neighbor on the west end of the block, but this was changed to two buildings to make the halls feel more intimate."
+ },
+ "heights": {
+  "layout": 205.0,
+  "osm": 205.0,
+  "parts": 205.0,
+  "wikidata": 200.0
+ }
+}

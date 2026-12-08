@@ -1,0 +1,59 @@
+{
+ "building": "b1093",
+ "name": "Raymond R. Orbett building",
+ "osmRef": "way/265261822",
+ "layout": {
+  "xz": [
+   6.1,
+   374.8
+  ],
+  "heightM": 51.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    16.0,
+    -13.5
+   ],
+   [
+    -9.5,
+    -27.5
+   ],
+   [
+    -30.0,
+    6.0
+   ],
+   [
+    -15.5,
+    14.0
+   ],
+   [
+    19.5,
+    14.0
+   ],
+   [
+    22.0,
+    9.5
+   ],
+   [
+    9.5,
+    2.5
+   ]
+  ],
+  "areaM2": 1297
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Raymond R. Orbett building",
+  "addr:housenumber": "451",
+  "addr:street": "Park Avenue South",
+  "building": "yes",
+  "height": "43.4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 51.0,
+  "osm": 43.4
+ }
+}

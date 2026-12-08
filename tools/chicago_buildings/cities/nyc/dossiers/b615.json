@@ -1,0 +1,237 @@
+{
+ "building": "b615",
+ "name": "Roman Catholic Archdiocese of New York",
+ "osmRef": "way/293815463",
+ "layout": {
+  "xz": [
+   320.4,
+   89.1
+  ],
+  "heightM": 81.0,
+  "levels": 22,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -26.0,
+    9.0
+   ],
+   [
+    -17.0,
+    14.0
+   ],
+   [
+    -19.5,
+    18.0
+   ],
+   [
+    4.0,
+    31.0
+   ],
+   [
+    28.5,
+    -13.5
+   ],
+   [
+    5.0,
+    -26.5
+   ],
+   [
+    3.0,
+    -22.5
+   ],
+   [
+    -6.0,
+    -27.0
+   ]
+  ],
+  "areaM2": 1775
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Roman Catholic Archdiocese of New York",
+  "addr:housenumber": "1011",
+  "addr:street": "1st Avenue",
+  "building": "office",
+  "start_date": "1972",
+  "wikidata": "Q1365153",
+  "website": "https://www.archny.org/"
+ },
+ "parts": [
+  {
+   "osm": "way/293815464",
+   "poly": [
+    [
+     -4.74,
+     -16.12
+    ],
+    [
+     10.61,
+     -7.7
+    ],
+    [
+     6.69,
+     -0.6
+    ],
+    [
+     -8.67,
+     -9.02
+    ]
+   ],
+   "top": 92.0,
+   "min": 0.0,
+   "areaM2": 142,
+   "roof_shape": "flat",
+   "colour": "#7F776A",
+   "material": "glass",
+   "roof_colour": "#7F776A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293815466",
+   "poly": [
+    [
+     -5.96,
+     -26.26
+    ],
+    [
+     2.9,
+     -21.39
+    ],
+    [
+     20.61,
+     -11.7
+    ],
+    [
+     0.71,
+     24.35
+    ],
+    [
+     -17.0,
+     14.64
+    ],
+    [
+     -25.86,
+     9.79
+    ],
+    [
+     -15.85,
+     -8.32
+    ]
+   ],
+   "top": 86.0,
+   "min": 0.0,
+   "areaM2": 1247,
+   "roof_shape": "flat",
+   "colour": "#495356",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293815467",
+   "poly": [
+    [
+     5.32,
+     -25.77
+    ],
+    [
+     2.9,
+     -21.39
+    ],
+    [
+     20.61,
+     -11.7
+    ],
+    [
+     0.71,
+     24.35
+    ],
+    [
+     -17.0,
+     14.64
+    ],
+    [
+     -19.48,
+     19.13
+    ],
+    [
+     3.91,
+     32.05
+    ],
+    [
+     28.64,
+     -12.75
+    ]
+   ],
+   "top": 33.0,
+   "min": 0.0,
+   "areaM2": 537,
+   "roof_shape": "flat",
+   "colour": "#495356",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293815465",
+   "poly": [
+    [
+     -9.11,
+     -27.99
+    ],
+    [
+     -4.36,
+     -36.58
+    ],
+    [
+     -1.48,
+     -35.01
+    ],
+    [
+     -3.82,
+     -30.79
+    ],
+    [
+     5.32,
+     -25.77
+    ],
+    [
+     2.9,
+     -21.39
+    ],
+    [
+     -5.96,
+     -26.26
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 84,
+   "roof_shape": "flat",
+   "colour": "#495356",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.13,
+ "partsTopM": 92.0,
+ "wikidata": {
+  "id": "Q1365153",
+  "label": "Archdiocese of New York",
+  "description": "archdiocese of the Catholic Church in the United States",
+  "year": "1808",
+  "images": [
+   "NewYorkStPatrick03.jpg"
+  ],
+  "commonsCategory": "Roman Catholic Archdiocese of New York",
+  "enwiki": "Archdiocese of New York"
+ },
+ "wikipedia": {
+  "title": "Archdiocese of New York",
+  "infoboxImage": "NYC - St Patrick Cathedral - Facade and Atlas.jpg",
+  "lead": "The Archdiocese of New York () is an archdiocese of the Latin Church of the Catholic Church located in the State of New York. It encompasses the boroughs of Manhattan, the Bronx and Staten Island in New York City and the counties of Dutchess, Orange, Putnam, Rockland, Sullivan, Ulster, and Westchester to the north of the city. It does not include the New York City boroughs of Brooklyn or Queens, which form the Diocese of Brooklyn nor north of the Hudson Valley; however, the Diocese of Brooklyn is a suffragan diocese in the ecclesiastical province of which the Archdiocese of New York is the metropolitan see.\n\nThe Archdiocese of New York is the second-largest diocese in the United States by population, encompassing 296 parishes that serve around 2.8&nbsp;million Catholics, in addition to hundreds of Catholic schools, hospitals and charities. The archdiocese also operates St. Joseph's Seminary in Yonkers, New York. The archbishop is also the metropolitan of the larger Ecclesiastical Province of New York.\n\nThe Good Newsroom is the digital news outlet of the archdiocese and includes a website, social media channels, an app, and a weekly e-newsletter.\n\nR. Luke Concanen was appointed the first bishop of what was then the Diocese of New York in 1808. On December 18, 2025, Pope Leo XIV named Bishop Ronald Hicks of Joliet, Illinois, to succeed the retiring archbishop, Cardinal Timothy Dolan. Since 1911 every archbishop of the archdiocese has been elevated to the College of Cardinals, although such elevation is often deferred for a number of years."
+ },
+ "heights": {
+  "layout": 81.0,
+  "parts": 92.0
+ }
+}

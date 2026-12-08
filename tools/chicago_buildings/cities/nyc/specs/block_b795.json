@@ -1,0 +1,92 @@
+{
+ "id": "block_b795",
+ "building": "b795",
+ "name": "323 8th Avenue",
+ "address": "323 8th Avenue",
+ "replaces": [
+  "b795"
+ ],
+ "heightM": 59.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a8e80",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     19.0,
+     -13.0
+    ],
+    [
+     4.5,
+     -21.0
+    ],
+    [
+     -2.0,
+     -7.0
+    ],
+    [
+     -14.5,
+     -14.0
+    ],
+    [
+     -21.5,
+     -1.5
+    ],
+    [
+     -11.5,
+     3.5
+    ],
+    [
+     -16.0,
+     14.0
+    ],
+    [
+     -6.5,
+     19.5
+    ],
+    [
+     0.0,
+     10.0
+    ],
+    [
+     12.5,
+     17.0
+    ],
+    [
+     19.5,
+     5.0
+    ],
+    [
+     9.5,
+     -0.5
+    ],
+    [
+     9.5,
+     -3.0
+    ],
+    [
+     14.5,
+     -12.0
+    ],
+    [
+     17.5,
+     -10.5
+    ]
+   ],
+   "min": 0,
+   "top": 59.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264668298"
+ ],
+ "review": "OSM colour #9A8E80, material brick."
+}

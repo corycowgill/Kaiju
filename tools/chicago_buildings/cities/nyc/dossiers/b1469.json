@@ -1,0 +1,70 @@
+{
+ "building": "b1469",
+ "name": "",
+ "osmRef": "way/266864309",
+ "layout": {
+  "xz": [
+   376.4,
+   -61.2
+  ],
+  "heightM": 37.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -21.0,
+    -16.0
+   ],
+   [
+    -29.0,
+    -1.5
+   ],
+   [
+    17.0,
+    24.5
+   ],
+   [
+    24.5,
+    10.5
+   ],
+   [
+    20.5,
+    8.5
+   ],
+   [
+    27.0,
+    0.0
+   ],
+   [
+    23.0,
+    -2.0
+   ],
+   [
+    19.5,
+    4.0
+   ],
+   [
+    -16.5,
+    -16.0
+   ],
+   [
+    -17.5,
+    -14.0
+   ]
+  ],
+  "areaM2": 1004
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "315",
+  "addr:street": "East 65th Street",
+  "building": "yes",
+  "height": "36.9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 37.0,
+  "osm": 36.9
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "building": "b1535",
+ "name": "",
+ "osmRef": "way/315298215",
+ "layout": {
+  "xz": [
+   -339.3,
+   234.4
+  ],
+  "heightM": 35.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -56.5,
+    3.5
+   ],
+   [
+    -18.5,
+    24.5
+   ],
+   [
+    -4.0,
+    -0.5
+   ],
+   [
+    -2.0,
+    -0.5
+   ],
+   [
+    30.0,
+    18.0
+   ],
+   [
+    16.5,
+    43.5
+   ],
+   [
+    28.5,
+    50.0
+   ],
+   [
+    57.0,
+    -1.5
+   ],
+   [
+    -1.5,
+    -36.5
+   ],
+   [
+    -29.0,
+    -50.0
+   ]
+  ],
+  "areaM2": 4762
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "520",
+  "addr:street": "West 28th Street",
+  "building": "apartments",
+  "height": "41",
+  "building:levels": "11",
+  "start_date": "2017",
+  "architect": "Zaha Hadid",
+  "wikidata": "Q29469309",
+  "wikipedia": "en:520 West 28th Street",
+  "website": "https://www.520w28.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/325986908",
+   "poly": [
+    [
+     34.04,
+     46.3
+    ],
+    [
+     31.66,
+     45.01
+    ],
+    [
+     27.93,
+     42.98
+    ],
+    [
+     24.38,
+     49.51
+    ],
+    [
+     30.69,
+     52.94
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 53,
+   "roof_shape": "flat",
+   "colour": "#BDA082",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.01,
+ "partsTopM": 3.6,
+ "wikidata": {
+  "id": "Q29469309",
+  "label": "520 West 28th Street",
+  "description": "building in NY , United States",
+  "floors": [
+   11
+  ],
+  "year": "2017",
+  "architect": [
+   "Zaha Hadid"
+  ],
+  "images": [
+   "526 West 28th October 2017.jpg"
+  ],
+  "commonsCategory": "520 West 28th Street",
+  "enwiki": "520 West 28th Street"
+ },
+ "wikipedia": {
+  "title": "520 West 28th Street",
+  "infoboxImage": "526 West 28th October 2017.jpg",
+  "infobox": {
+   "architect": "Zaha Hadid",
+   "floor_count": "11",
+   "completion_date": "June, 2017"
+  },
+  "lead": "520 West 28th Street, also known as the Zaha Hadid Building, is located in New York City. Designed by the architect Zaha Hadid, the building was her only residential building in New York and one of her last projects before her death. The building is located along the High Line and has four art galleries located at street level. The building also has a sculpture platform with art curated by Friends of the High Line.",
+  "sections": {
+   "Exterior": "The building features laser-cut stainless-steel trim that was fabricated and finished in Broomall, PA by M Cohen And Sons. Some of the apartments feature balconies. The building features curvilinear geometric motifs, a signature of Zaha Hadid Architects.\nThe building is L-shaped and has a duplex penthouse that is recessed from the rest of the building. It is 11 stories tall, but these are divided into 21 split levels.",
+   "Building amenities": "*Doorman\n*Pool\n*Sculpture garden\n*29-car automated garage\n*Private 3D IMAX screening room\n*Air filtration system"
+  }
+ },
+ "heights": {
+  "layout": 35.0,
+  "osm": 41.0,
+  "parts": 3.6
+ }
+}

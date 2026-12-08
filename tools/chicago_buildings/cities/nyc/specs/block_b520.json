@@ -1,0 +1,60 @@
+{
+ "id": "block_b520",
+ "building": "b520",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b520"
+ ],
+ "heightM": 93.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#715b53",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.0,
+     21.0
+    ],
+    [
+     22.0,
+     -6.0
+    ],
+    [
+     -7.0,
+     -22.0
+    ],
+    [
+     -22.0,
+     6.0
+    ],
+    [
+     -13.0,
+     11.0
+    ],
+    [
+     -9.0,
+     3.5
+    ],
+    [
+     -12.5,
+     10.5
+    ]
+   ],
+   "min": 0,
+   "top": 93.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266244454"
+ ],
+ "review": "OSM colour #715B53, material brick."
+}

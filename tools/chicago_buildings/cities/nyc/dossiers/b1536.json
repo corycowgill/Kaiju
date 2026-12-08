@@ -1,0 +1,71 @@
+{
+ "building": "b1536",
+ "name": "The Morris and Ida Newman Educational Center",
+ "osmRef": "way/266898254",
+ "layout": {
+  "xz": [
+   354.5,
+   -302.7
+  ],
+  "heightM": 35.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    34.0,
+    1.0
+   ],
+   [
+    -19.0,
+    -28.0
+   ],
+   [
+    -26.0,
+    -16.0
+   ],
+   [
+    -23.0,
+    -14.5
+   ],
+   [
+    -28.0,
+    -5.5
+   ],
+   [
+    -16.5,
+    1.0
+   ],
+   [
+    -18.5,
+    5.0
+   ],
+   [
+    -16.0,
+    6.5
+   ],
+   [
+    -17.0,
+    8.0
+   ],
+   [
+    19.0,
+    28.0
+   ]
+  ],
+  "areaM2": 1714
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Morris and Ida Newman Educational Center",
+  "addr:housenumber": "60",
+  "addr:street": "East 78th Street",
+  "building": "yes",
+  "height": "28.4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.0,
+  "osm": 28.4
+ }
+}

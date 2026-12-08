@@ -1,0 +1,58 @@
+{
+ "id": "block_b1636",
+ "building": "b1636",
+ "name": "525 West 42nd Street",
+ "address": "525 West 42nd Street",
+ "replaces": [
+  "b1636"
+ ],
+ "heightM": 31.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#ad9082",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.5,
+     -13.5
+    ],
+    [
+     -12.5,
+     -24.5
+    ],
+    [
+     -27.5,
+     2.0
+    ],
+    [
+     12.5,
+     24.5
+    ],
+    [
+     23.0,
+     6.0
+    ],
+    [
+     3.0,
+     -5.0
+    ]
+   ],
+   "min": 0,
+   "top": 31.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265312768"
+ ],
+ "review": "OSM colour #AD9082."
+}

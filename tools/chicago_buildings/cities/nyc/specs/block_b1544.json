@@ -1,0 +1,104 @@
+{
+ "id": "block_b1544",
+ "building": "b1544",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1544"
+ ],
+ "heightM": 34.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -40.0,
+     1.5
+    ],
+    [
+     -36.0,
+     15.0
+    ],
+    [
+     17.0,
+     44.5
+    ],
+    [
+     24.5,
+     31.0
+    ],
+    [
+     18.5,
+     27.5
+    ],
+    [
+     19.0,
+     24.5
+    ],
+    [
+     6.0,
+     16.5
+    ],
+    [
+     15.0,
+     0.0
+    ],
+    [
+     17.0,
+     -0.5
+    ],
+    [
+     38.5,
+     11.5
+    ],
+    [
+     49.0,
+     -7.5
+    ],
+    [
+     -19.0,
+     -46.0
+    ],
+    [
+     -31.5,
+     -23.5
+    ],
+    [
+     -7.0,
+     -9.5
+    ],
+    [
+     -6.0,
+     -7.5
+    ],
+    [
+     -9.0,
+     -5.0
+    ],
+    [
+     -33.0,
+     -18.0
+    ],
+    [
+     -39.0,
+     -7.0
+    ]
+   ],
+   "min": 0,
+   "top": 34.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266195289"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

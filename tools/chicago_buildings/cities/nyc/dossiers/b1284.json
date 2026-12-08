@@ -1,0 +1,152 @@
+{
+ "building": "b1284",
+ "name": "",
+ "osmRef": "way/265147969",
+ "layout": {
+  "xz": [
+   59.6,
+   -91.3
+  ],
+  "heightM": 44.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -26.5,
+    3.0
+   ],
+   [
+    11.5,
+    24.0
+   ],
+   [
+    25.0,
+    -0.5
+   ],
+   [
+    15.5,
+    -8.5
+   ],
+   [
+    14.0,
+    -5.5
+   ],
+   [
+    15.0,
+    -3.5
+   ],
+   [
+    8.5,
+    6.0
+   ],
+   [
+    5.5,
+    3.0
+   ],
+   [
+    9.5,
+    -4.5
+   ],
+   [
+    2.5,
+    -8.5
+   ],
+   [
+    -2.5,
+    0.5
+   ],
+   [
+    -4.5,
+    1.0
+   ],
+   [
+    -8.5,
+    -2.5
+   ],
+   [
+    -2.0,
+    -14.5
+   ],
+   [
+    -13.5,
+    -21.0
+   ]
+  ],
+  "areaM2": 1029
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "52.5",
+  "wikidata": "Q110130817",
+  "wikipedia": "en:The Briarcliffe"
+ },
+ "parts": [
+  {
+   "osm": "way/292145967",
+   "poly": [
+    [
+     9.83,
+     20.27
+    ],
+    [
+     8.06,
+     23.44
+    ],
+    [
+     19.18,
+     29.58
+    ],
+    [
+     20.94,
+     26.43
+    ],
+    [
+     22.72,
+     23.23
+    ],
+    [
+     11.6,
+     17.09
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 92,
+   "roof_shape": "round",
+   "roof_height": "4",
+   "colour": "#5E7580",
+   "material": "glass",
+   "roof_colour": "#5E7580",
+   "roof_material": "glass"
+  }
+ ],
+ "partsCoverage": 0.09,
+ "partsTopM": 45.0,
+ "wikidata": {
+  "id": "Q110130817",
+  "label": "The Briarcliffe",
+  "description": "residential building in Manhattan, New York",
+  "images": [
+   "The Briarcliffe 2024.jpg"
+  ],
+  "commonsCategory": "The Briarcliffe",
+  "enwiki": "The Briarcliffe"
+ },
+ "wikipedia": {
+  "title": "The Briarcliffe",
+  "infoboxImage": "The Briarcliffe 2024.jpg",
+  "infobox": {
+   "architect": "Warren and Wetmore",
+   "architectural_style": "| location =",
+   "floor_count": "13"
+  },
+  "lead": "The Briarcliffe is a 13-story, 35-unit residence at 171 West 57th Street, at the northeastern corner with Seventh Avenue, in Midtown Manhattan, New York City. Located just north of Carnegie Hall, the property was built as a hotel in 1922, designed by architects Warren and Wetmore, and converted to its current purpose as condominiums in 1999. The Briarcliffe is part of Billionaires' Row and shares a city block with the Alwyn Court to the north and 165 West 57th Street, One57, the Nippon Club Tower, the Calvary Baptist Church, and 111 West 57th Street to the east.\n\nIn 1998, the owner of the building hired architect Richard Rice to ready the deteriorating property to be placed on the market. The building's murals had been damaged by water, and Rice was prepared to restore them; however, the following year, the building was converted to a condominium, and the murals were destroyed in the reconstruction work."
+ },
+ "heights": {
+  "layout": 44.5,
+  "osm": 52.5,
+  "parts": 45.0
+ }
+}

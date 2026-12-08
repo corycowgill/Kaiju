@@ -1,0 +1,111 @@
+{
+ "building": "b1333",
+ "name": "Carlton Regency",
+ "osmRef": "way/265417705",
+ "layout": {
+  "xz": [
+   81.9,
+   307.1
+  ],
+  "heightM": 42.0,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x7 (area-weighted)",
+  "footprint": [
+   [
+    1.5,
+    -16.0
+   ],
+   [
+    -19.5,
+    -27.5
+   ],
+   [
+    -30.5,
+    -7.5
+   ],
+   [
+    -9.5,
+    4.5
+   ],
+   [
+    -12.5,
+    10.0
+   ],
+   [
+    20.0,
+    26.5
+   ],
+   [
+    27.5,
+    13.0
+   ],
+   [
+    21.5,
+    9.5
+   ],
+   [
+    24.0,
+    5.5
+   ],
+   [
+    19.0,
+    3.0
+   ],
+   [
+    20.5,
+    0.5
+   ],
+   [
+    17.5,
+    -1.0
+   ],
+   [
+    14.0,
+    5.5
+   ],
+   [
+    11.5,
+    4.0
+   ],
+   [
+    12.5,
+    2.5
+   ],
+   [
+    8.0,
+    -0.5
+   ],
+   [
+    6.5,
+    2.0
+   ],
+   [
+    -0.5,
+    -1.0
+   ],
+   [
+    5.0,
+    -11.0
+   ],
+   [
+    0.5,
+    -13.5
+   ]
+  ],
+  "areaM2": 1252
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Carlton Regency",
+  "addr:housenumber": "137",
+  "addr:street": "East 36th Street",
+  "building": "yes",
+  "height": "71.6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 42.0,
+  "osm": 71.6
+ }
+}

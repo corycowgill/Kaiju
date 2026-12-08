@@ -1,0 +1,98 @@
+{
+ "building": "b1657",
+ "name": "Stavros Niarchos Foundation Library",
+ "osmRef": "way/265424467",
+ "layout": {
+  "xz": [
+   23.5,
+   217.4
+  ],
+  "heightM": 31.0,
+  "levels": 9,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    38.5,
+    -13.5
+   ],
+   [
+    -9.0,
+    -40.0
+   ],
+   [
+    -26.0,
+    -9.0
+   ],
+   [
+    0.5,
+    5.5
+   ],
+   [
+    2.5,
+    2.0
+   ],
+   [
+    16.5,
+    9.5
+   ],
+   [
+    2.0,
+    36.0
+   ],
+   [
+    9.0,
+    39.5
+   ]
+  ],
+  "areaM2": 2047
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Stavros Niarchos Foundation Library",
+  "old_name": "Mid-Manhattan Library",
+  "addr:housenumber": "455",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "height": "31.0",
+  "wikidata": "Q69968634",
+  "wikipedia": "en:Stavros Niarchos Foundation Library",
+  "website": "https://www.nypl.org/locations/snfl",
+  "amenity": "library"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q69968634",
+  "label": "Stavros Niarchos Foundation Library",
+  "description": "public library in Manhattan, New York, USA",
+  "year": "1970",
+  "architect": [
+   "T. Joseph Bartley",
+   "Mecanoo"
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "NYPL - Stavros Niarchos Foundation Library (51395492421).jpg"
+  ],
+  "commonsCategory": "NYPL Stavros Niarchos Foundation Library",
+  "enwiki": "Stavros Niarchos Foundation Library"
+ },
+ "wikipedia": {
+  "title": "Stavros Niarchos Foundation Library",
+  "infoboxImage": "NYPL - Stavros Niarchos Foundation Library (51395492421).jpg",
+  "infobox": {
+   "architect": "T. Joseph BartleyMecanoo"
+  },
+  "lead": "The Stavros Niarchos Foundation Library (SNFL), formerly known as the Mid-Manhattan Library, is a branch of the New York Public Library (NYPL) at the southeast corner of 40th Street and Fifth Avenue in the Midtown Manhattan neighborhood of New York City. It is diagonally across from the NYPL's Main Branch and Bryant Park to the northwest. The Stavros Niarchos Foundation Library has space for 400,000 volumes across a basement and seven above-ground stories. Its design includes of event space and 1,500 seats for library users.\n\nThe Mid-Manhattan Library opened in 1970 to house the circulating collection formerly located in the NYPL's Main Branch. The branch moved to its current building, a former Arnold Constable & Company department store, in 1981. After a failed attempt to close the Mid-Manhattan Library in the 2010s, the NYPL announced a major renovation of the branch in 2014. Between 2017 and 2020, the branch was closed for renovations funded by the Stavros Niarchos Foundation, and the library was renamed after the foundation.",
+  "sections": {
+   "Description": "The Stavros Niarchos Foundation Library (SNFL) is a circulating library of the New York Public Library (NYPL) system. It is housed in the former Arnold Constable & Company department store building at 455 Fifth Avenue, on the southeast corner of Fifth Avenue and 40th Street, in Midtown Manhattan, New York City. Arnold Constable acquired the site in 1914 and hired T. Joseph Bartley to design a department store there, which opened in November 1915.\nDiagonally across from the building to the northwest are the New York Public Library Main Branch and Bryant Park. 452 Fifth Avenue is across Fifth Avenue to the west while 461 Fifth Avenue is across 40th Street to the north. 10 East 40th Street, where part of the Mid-Manhattan Library was housed in the 1970s, is immediately adjacent to the east.",
+   "Facade": "As designed, the building was originally six stories tall with a frontage of on Fifth Avenue and on 40th Street. The Constable store had a one-story annex extending one block south to 39th Street. The facade is made of plain white limestone on a granite base. Four entrances originally led into the building: a main entrance from Fifth Avenue, carriage entrances from 40th and 39th Streets, and a smaller entrance from the 39th Street annex. There are cornices above the second, fifth, and sixth floors. A 1980 renovation replaced the original display windows on the first floor with full-height windows.\nWhen the Arnold Constable store had been in operation, the rooftop had contained a brick penthouse with a recreation room and an employee cafeteria. A high parapet surrounded the roof terrace. On the SNFL's rooftop is a terrace with an event space under a \"wizard hat\" enclosure painted copper green. The \"wizard hat\" penthouse, which includes the seventh story, was designed to conceal the mechanical equipment there. There is also a \"secret garden\" overlooking Bryant Park."
+  }
+ },
+ "heights": {
+  "layout": 31.0,
+  "osm": 31.0
+ }
+}

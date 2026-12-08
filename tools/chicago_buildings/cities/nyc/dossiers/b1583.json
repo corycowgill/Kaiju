@@ -1,0 +1,117 @@
+{
+ "building": "b1583",
+ "name": "Cartier",
+ "osmRef": "way/266010395",
+ "layout": {
+  "xz": [
+   117.4,
+   45.2
+  ],
+  "heightM": 33.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -2.5,
+    -1.5
+   ],
+   [
+    -5.0,
+    -4.5
+   ],
+   [
+    9.0,
+    5.5
+   ],
+   [
+    6.0,
+    10.5
+   ],
+   [
+    9.0,
+    12.0
+   ],
+   [
+    5.5,
+    18.5
+   ],
+   [
+    10.5,
+    21.5
+   ],
+   [
+    23.5,
+    -2.0
+   ],
+   [
+    -11.0,
+    -21.5
+   ],
+   [
+    -24.0,
+    2.0
+   ],
+   [
+    -0.5,
+    15.5
+   ],
+   [
+    5.0,
+    5.5
+   ],
+   [
+    -4.0,
+    0.5
+   ]
+  ],
+  "areaM2": 965
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Cartier",
+  "addr:housenumber": "651",
+  "addr:street": "5th Avenue",
+  "building": "commercial",
+  "height": "32.7",
+  "start_date": "1905",
+  "architect": "Robert W. Gibson",
+  "building:architecture": "renaissance",
+  "wikidata": "Q6914847",
+  "wikipedia": "en:Cartier Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6914847",
+  "label": "Cartier Building",
+  "description": "commercial building in Manhattan, New York City",
+  "architect": [
+   "Robert W. Gibson"
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "Cartier Building - NYC (51395758693).jpg"
+  ],
+  "commonsCategory": "Cartier Building",
+  "enwiki": "Cartier Building"
+ },
+ "wikipedia": {
+  "title": "Cartier Building",
+  "infoboxImage": "Cartier Building - NYC (51395758693).jpg",
+  "infobox": {
+   "architect": "Robert W. Gibson (651 Fifth Avenue)Charles P. H. Gilbert (4 East 52nd Street)",
+   "architectural_style": "Neoclassical",
+   "floor_count": "5"
+  },
+  "lead": "The Cartier Building, also 653 Fifth Avenue, is a commercial building on the southeast corner of 52nd Street and Fifth Avenue in the Midtown Manhattan neighborhood of New York City. The building serves as the flagship store of Cartier in New York City. It consists of two conjoined residences completed in 1905: the Morton F. Plant residence at 651–653 Fifth Avenue, designed by Robert W. Gibson, and the Edward Holbrook residence at 4 East 52nd Street, designed by C. P. H. Gilbert.\n\nThe Plant House was designed in the Neo-Renaissance style and has facades on both 52nd Street and Fifth Avenue. The 52nd Street facade of the house contains an ornate pavilion, and both facades have an attic hidden inside a frieze. The Edward Holbrook House was also designed in a neoclassical style but has a mansard roof. Both houses are five stories tall and are connected internally. The Cartier store takes up all of the stories inside the building.\n\nThe southeast corner of Fifth Avenue and 52nd Street was planned as a hotel in the early 1900s after the Roman Catholic Asylum vacated the site. After the Vanderbilts blocked the development of the hotel, the northern portion became the Morton F. Plant House, while the southern portion of the site was developed as the Marble Twins at 645 and 647 Fifth Avenue. In the late 1910s, Plant sold his house to Cartier. The Holbrook House was occupied by a variety of tenants until 1927, after which it was purchased by 653 Fifth Avenue's owners and used by various organizations and firms. The New York City Landmarks Preservation Commission designated the Cartier Building as a city landmark in 1970, and it was added to the National Register of Historic Places in 1983 along with 647 Fifth Avenue.",
+  "sections": {
+   "Architecture": "The Cartier Building, the main New York City store of jeweler Cartier, consists of the Morton F. Plant House at 651–653 Fifth Avenue and the Edward Holbrook House at 4 East 52nd Street. The Plant House was designed by architect Robert W. Gibson in the Neo-Renaissance style for Morton Freeman Plant, a financier who was the son of railroad tycoon Henry B. Plant. The Holbrook House was designed by C. P. H. Gilbert for Edward Holbrook, who was president of the Gorham Manufacturing Company in the 1900s. The two houses comprise the Cartier Building and have been joined internally since the 1920s."
+  }
+ },
+ "heights": {
+  "layout": 33.5,
+  "osm": 32.7
+ }
+}

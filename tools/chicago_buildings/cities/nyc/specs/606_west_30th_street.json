@@ -1,0 +1,111 @@
+{
+ "id": "606_west_30th_street",
+ "building": "b953",
+ "name": "606 West 30th Street",
+ "address": "",
+ "replaces": [
+  "b953"
+ ],
+ "heightM": 166.116,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     17.5,
+     8.65
+    ],
+    [
+     13.99,
+     14.99
+    ],
+    [
+     -18.22,
+     -2.7
+    ],
+    [
+     -14.71,
+     -9.05
+    ],
+    [
+     -13.78,
+     -8.54
+    ],
+    [
+     14.47,
+     6.98
+    ]
+   ],
+   "min": 0.0,
+   "top": 166.116
+  },
+  {
+   "poly": [
+    [
+     18.83,
+     -0.91
+    ],
+    [
+     14.47,
+     6.98
+    ],
+    [
+     -13.78,
+     -8.54
+    ],
+    [
+     -12.94,
+     -10.07
+    ],
+    [
+     -16.98,
+     -12.29
+    ],
+    [
+     -13.49,
+     -18.61
+    ]
+   ],
+   "min": 0.0,
+   "top": 154.0
+  },
+  {
+   "poly": [
+    [
+     30.25,
+     0.59
+    ],
+    [
+     16.09,
+     26.33
+    ],
+    [
+     -38.76,
+     -3.62
+    ],
+    [
+     -37.72,
+     -5.53
+    ],
+    [
+     -24.2,
+     -30.03
+    ]
+   ],
+   "min": 0.0,
+   "top": 14.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1021760867"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

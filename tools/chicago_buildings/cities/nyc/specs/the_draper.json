@@ -1,0 +1,71 @@
+{
+ "id": "the_draper",
+ "building": "b1052",
+ "name": "The Draper",
+ "address": "4 West 37th Street",
+ "replaces": [
+  "b1052"
+ ],
+ "heightM": 52.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.0,
+     -22.0
+    ],
+    [
+     -29.0,
+     -5.0
+    ],
+    [
+     -17.5,
+     1.0
+    ],
+    [
+     -20.5,
+     6.5
+    ],
+    [
+     -15.0,
+     9.5
+    ],
+    [
+     -10.0,
+     0.0
+    ],
+    [
+     22.5,
+     17.5
+    ],
+    [
+     31.5,
+     0.5
+    ],
+    [
+     -6.0,
+     -20.5
+    ],
+    [
+     -8.0,
+     -16.0
+    ]
+   ],
+   "min": 0,
+   "top": 52.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265301922"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

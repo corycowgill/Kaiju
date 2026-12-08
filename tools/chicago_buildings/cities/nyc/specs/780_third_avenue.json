@@ -1,0 +1,67 @@
+{
+ "id": "780_third_avenue",
+ "building": "b133",
+ "name": "780 Third Avenue",
+ "address": "780 3rd Avenue",
+ "replaces": [
+  "b133"
+ ],
+ "heightM": 174.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#88504e",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.5,
+     15.0
+    ],
+    [
+     -18.0,
+     18.5
+    ],
+    [
+     -13.0,
+     8.0
+    ],
+    [
+     5.5,
+     18.0
+    ],
+    [
+     24.0,
+     -14.5
+    ],
+    [
+     6.0,
+     -24.5
+    ],
+    [
+     -3.0,
+     -8.5
+    ],
+    [
+     -9.0,
+     -11.5
+    ]
+   ],
+   "min": 0,
+   "top": 174.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265884399",
+  "Wikidata Q59402746"
+ ],
+ "review": "OSM colour #88504E."
+}

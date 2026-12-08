@@ -1,0 +1,1661 @@
+{
+ "building": "b660",
+ "name": "Look Building",
+ "osmRef": "way/266010398",
+ "layout": {
+  "xz": [
+   130.6,
+   56.5
+  ],
+  "heightM": 76.5,
+  "levels": 21,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -32.5,
+    17.0
+   ],
+   [
+    5.0,
+    37.0
+   ],
+   [
+    34.0,
+    -16.0
+   ],
+   [
+    -5.5,
+    -38.0
+   ],
+   [
+    -16.5,
+    -18.5
+   ],
+   [
+    4.5,
+    -7.0
+   ],
+   [
+    5.0,
+    -5.0
+   ],
+   [
+    2.5,
+    -5.0
+   ],
+   [
+    -1.0,
+    -1.0
+   ],
+   [
+    -17.5,
+    -10.0
+   ]
+  ],
+  "areaM2": 2485
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Look Building",
+  "addr:housenumber": "488",
+  "addr:street": "Madison Avenue",
+  "building": "yes",
+  "start_date": "1950",
+  "wikidata": "Q106422421",
+  "wikipedia": "en:488 Madison Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/291324484",
+   "poly": [
+    [
+     6.64,
+     14.38
+    ],
+    [
+     5.5,
+     13.85
+    ],
+    [
+     -1.96,
+     9.54
+    ],
+    [
+     -2.35,
+     9.15
+    ],
+    [
+     -2.52,
+     8.64
+    ],
+    [
+     -2.44,
+     8.09
+    ],
+    [
+     0.26,
+     3.25
+    ],
+    [
+     3.8,
+     -3.11
+    ],
+    [
+     4.81,
+     -4.92
+    ],
+    [
+     5.17,
+     -5.25
+    ],
+    [
+     5.61,
+     -5.4
+    ],
+    [
+     6.03,
+     -5.31
+    ],
+    [
+     13.63,
+     -1.02
+    ],
+    [
+     14.58,
+     -0.49
+    ],
+    [
+     14.97,
+     -0.1
+    ],
+    [
+     15.14,
+     0.41
+    ],
+    [
+     15.06,
+     0.95
+    ],
+    [
+     8.0,
+     13.86
+    ],
+    [
+     7.51,
+     14.32
+    ],
+    [
+     7.07,
+     14.47
+    ]
+   ],
+   "top": 92.0,
+   "min": 0.0,
+   "areaM2": 199,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324483",
+   "poly": [
+    [
+     3.79,
+     16.96
+    ],
+    [
+     3.44,
+     17.29
+    ],
+    [
+     3.0,
+     17.43
+    ],
+    [
+     2.58,
+     17.34
+    ],
+    [
+     -6.04,
+     12.49
+    ],
+    [
+     -6.42,
+     12.1
+    ],
+    [
+     -6.59,
+     11.59
+    ],
+    [
+     -6.51,
+     11.05
+    ],
+    [
+     -1.88,
+     2.71
+    ],
+    [
+     -1.66,
+     2.54
+    ],
+    [
+     -1.39,
+     2.46
+    ],
+    [
+     -1.09,
+     2.5
+    ],
+    [
+     -0.89,
+     2.56
+    ],
+    [
+     0.26,
+     3.25
+    ],
+    [
+     -2.44,
+     8.09
+    ],
+    [
+     -2.52,
+     8.64
+    ],
+    [
+     -2.35,
+     9.15
+    ],
+    [
+     -1.96,
+     9.54
+    ],
+    [
+     5.5,
+     13.85
+    ]
+   ],
+   "top": 86.0,
+   "min": 0.0,
+   "areaM2": 68,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324482",
+   "poly": [
+    [
+     13.63,
+     -1.02
+    ],
+    [
+     18.81,
+     -10.5
+    ],
+    [
+     18.89,
+     -11.04
+    ],
+    [
+     18.72,
+     -11.55
+    ],
+    [
+     18.33,
+     -11.94
+    ],
+    [
+     9.62,
+     -16.97
+    ],
+    [
+     5.27,
+     -9.13
+    ],
+    [
+     6.7,
+     -8.31
+    ],
+    [
+     4.81,
+     -4.92
+    ],
+    [
+     5.17,
+     -5.25
+    ],
+    [
+     5.61,
+     -5.4
+    ],
+    [
+     6.03,
+     -5.31
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 128,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324485",
+   "poly": [
+    [
+     3.79,
+     16.96
+    ],
+    [
+     0.24,
+     23.54
+    ],
+    [
+     -0.11,
+     23.87
+    ],
+    [
+     -0.55,
+     24.02
+    ],
+    [
+     -0.97,
+     23.93
+    ],
+    [
+     -16.74,
+     15.25
+    ],
+    [
+     -17.12,
+     14.86
+    ],
+    [
+     -17.29,
+     14.35
+    ],
+    [
+     -17.21,
+     13.8
+    ],
+    [
+     -16.2,
+     11.95
+    ],
+    [
+     -14.98,
+     9.76
+    ],
+    [
+     -13.78,
+     7.61
+    ],
+    [
+     -23.66,
+     2.16
+    ],
+    [
+     -17.53,
+     -8.87
+    ],
+    [
+     -0.21,
+     0.74
+    ],
+    [
+     2.37,
+     -3.91
+    ],
+    [
+     3.8,
+     -3.11
+    ],
+    [
+     0.26,
+     3.25
+    ],
+    [
+     -0.89,
+     2.56
+    ],
+    [
+     -1.09,
+     2.5
+    ],
+    [
+     -1.39,
+     2.46
+    ],
+    [
+     -1.66,
+     2.54
+    ],
+    [
+     -1.88,
+     2.71
+    ],
+    [
+     -6.51,
+     11.05
+    ],
+    [
+     -6.59,
+     11.59
+    ],
+    [
+     -6.42,
+     12.1
+    ],
+    [
+     -6.04,
+     12.49
+    ],
+    [
+     2.58,
+     17.34
+    ],
+    [
+     3.0,
+     17.43
+    ],
+    [
+     3.44,
+     17.29
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 411,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324478",
+   "poly": [
+    [
+     15.06,
+     0.95
+    ],
+    [
+     15.96,
+     -0.7
+    ],
+    [
+     16.98,
+     -0.07
+    ],
+    [
+     17.37,
+     0.32
+    ],
+    [
+     17.54,
+     0.83
+    ],
+    [
+     17.46,
+     1.38
+    ],
+    [
+     9.45,
+     15.92
+    ],
+    [
+     9.09,
+     16.26
+    ],
+    [
+     8.65,
+     16.4
+    ],
+    [
+     8.23,
+     16.31
+    ],
+    [
+     7.03,
+     15.61
+    ],
+    [
+     8.0,
+     13.86
+    ]
+   ],
+   "top": 74.0,
+   "min": 0.0,
+   "areaM2": 42,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324489",
+   "poly": [
+    [
+     -17.21,
+     13.8
+    ],
+    [
+     -17.29,
+     14.35
+    ],
+    [
+     -17.12,
+     14.86
+    ],
+    [
+     -16.74,
+     15.25
+    ],
+    [
+     -0.97,
+     23.93
+    ],
+    [
+     -0.55,
+     24.02
+    ],
+    [
+     -0.11,
+     23.87
+    ],
+    [
+     0.24,
+     23.54
+    ],
+    [
+     3.79,
+     16.96
+    ],
+    [
+     5.5,
+     13.85
+    ],
+    [
+     13.63,
+     -1.02
+    ],
+    [
+     18.81,
+     -10.5
+    ],
+    [
+     18.89,
+     -11.04
+    ],
+    [
+     18.72,
+     -11.55
+    ],
+    [
+     18.33,
+     -11.94
+    ],
+    [
+     9.62,
+     -16.97
+    ],
+    [
+     10.61,
+     -18.76
+    ],
+    [
+     21.23,
+     -12.79
+    ],
+    [
+     21.62,
+     -12.41
+    ],
+    [
+     21.78,
+     -11.9
+    ],
+    [
+     21.71,
+     -11.35
+    ],
+    [
+     15.96,
+     -0.7
+    ],
+    [
+     15.06,
+     0.95
+    ],
+    [
+     8.0,
+     13.86
+    ],
+    [
+     7.03,
+     15.61
+    ],
+    [
+     1.16,
+     26.34
+    ],
+    [
+     0.81,
+     26.67
+    ],
+    [
+     0.37,
+     26.82
+    ],
+    [
+     -0.05,
+     26.73
+    ],
+    [
+     -17.67,
+     16.9
+    ],
+    [
+     -18.06,
+     16.5
+    ],
+    [
+     -18.23,
+     15.99
+    ],
+    [
+     -18.15,
+     15.45
+    ],
+    [
+     -17.4,
+     14.12
+    ]
+   ],
+   "top": 74.0,
+   "min": 0.0,
+   "areaM2": 160,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324493",
+   "poly": [
+    [
+     -23.66,
+     2.16
+    ],
+    [
+     -13.78,
+     7.61
+    ],
+    [
+     -14.98,
+     9.76
+    ],
+    [
+     -24.85,
+     4.32
+    ]
+   ],
+   "top": 72.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324481",
+   "poly": [
+    [
+     17.46,
+     1.38
+    ],
+    [
+     18.26,
+     -0.05
+    ],
+    [
+     19.21,
+     0.44
+    ],
+    [
+     19.6,
+     0.83
+    ],
+    [
+     19.77,
+     1.34
+    ],
+    [
+     19.69,
+     1.89
+    ],
+    [
+     11.12,
+     17.46
+    ],
+    [
+     10.77,
+     17.79
+    ],
+    [
+     10.33,
+     17.93
+    ],
+    [
+     9.9,
+     17.84
+    ],
+    [
+     8.76,
+     17.17
+    ],
+    [
+     9.45,
+     15.92
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 43,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324490",
+   "poly": [
+    [
+     -18.15,
+     15.45
+    ],
+    [
+     -18.23,
+     15.99
+    ],
+    [
+     -18.06,
+     16.5
+    ],
+    [
+     -17.67,
+     16.9
+    ],
+    [
+     -0.05,
+     26.73
+    ],
+    [
+     0.37,
+     26.82
+    ],
+    [
+     0.81,
+     26.67
+    ],
+    [
+     1.16,
+     26.34
+    ],
+    [
+     7.03,
+     15.61
+    ],
+    [
+     8.0,
+     13.86
+    ],
+    [
+     15.06,
+     0.95
+    ],
+    [
+     15.96,
+     -0.7
+    ],
+    [
+     21.71,
+     -11.35
+    ],
+    [
+     21.78,
+     -11.9
+    ],
+    [
+     21.62,
+     -12.41
+    ],
+    [
+     21.23,
+     -12.79
+    ],
+    [
+     10.61,
+     -18.76
+    ],
+    [
+     11.72,
+     -20.77
+    ],
+    [
+     24.35,
+     -13.44
+    ],
+    [
+     24.74,
+     -13.05
+    ],
+    [
+     24.91,
+     -12.54
+    ],
+    [
+     24.83,
+     -12.0
+    ],
+    [
+     18.26,
+     -0.05
+    ],
+    [
+     17.46,
+     1.38
+    ],
+    [
+     9.45,
+     15.92
+    ],
+    [
+     8.76,
+     17.17
+    ],
+    [
+     2.08,
+     29.3
+    ],
+    [
+     1.72,
+     29.64
+    ],
+    [
+     1.28,
+     29.78
+    ],
+    [
+     0.86,
+     29.69
+    ],
+    [
+     -18.69,
+     18.74
+    ],
+    [
+     -19.08,
+     18.35
+    ],
+    [
+     -19.25,
+     17.84
+    ],
+    [
+     -19.18,
+     17.3
+    ],
+    [
+     -18.63,
+     16.3
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 190,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324492",
+   "poly": [
+    [
+     -24.85,
+     4.32
+    ],
+    [
+     -14.98,
+     9.76
+    ],
+    [
+     -16.2,
+     11.95
+    ],
+    [
+     -26.07,
+     6.52
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324480",
+   "poly": [
+    [
+     11.12,
+     17.46
+    ],
+    [
+     19.69,
+     1.89
+    ],
+    [
+     20.65,
+     0.14
+    ],
+    [
+     21.53,
+     0.64
+    ],
+    [
+     21.92,
+     1.03
+    ],
+    [
+     22.09,
+     1.54
+    ],
+    [
+     22.01,
+     2.09
+    ],
+    [
+     12.66,
+     19.09
+    ],
+    [
+     12.3,
+     19.42
+    ],
+    [
+     11.86,
+     19.57
+    ],
+    [
+     11.44,
+     19.48
+    ],
+    [
+     10.35,
+     18.85
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 45,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324488",
+   "poly": [
+    [
+     -19.18,
+     17.3
+    ],
+    [
+     -19.83,
+     18.48
+    ],
+    [
+     -20.12,
+     19.0
+    ],
+    [
+     -20.2,
+     19.54
+    ],
+    [
+     -20.04,
+     20.05
+    ],
+    [
+     -19.65,
+     20.44
+    ],
+    [
+     1.78,
+     32.59
+    ],
+    [
+     2.2,
+     32.68
+    ],
+    [
+     2.64,
+     32.54
+    ],
+    [
+     3.0,
+     32.2
+    ],
+    [
+     10.35,
+     18.85
+    ],
+    [
+     19.69,
+     1.89
+    ],
+    [
+     20.65,
+     0.14
+    ],
+    [
+     27.83,
+     -12.86
+    ],
+    [
+     27.91,
+     -13.41
+    ],
+    [
+     27.74,
+     -13.92
+    ],
+    [
+     27.35,
+     -14.3
+    ],
+    [
+     12.67,
+     -22.49
+    ],
+    [
+     11.72,
+     -20.77
+    ],
+    [
+     24.35,
+     -13.44
+    ],
+    [
+     24.74,
+     -13.05
+    ],
+    [
+     24.91,
+     -12.54
+    ],
+    [
+     24.83,
+     -12.0
+    ],
+    [
+     18.26,
+     -0.05
+    ],
+    [
+     17.46,
+     1.38
+    ],
+    [
+     9.45,
+     15.92
+    ],
+    [
+     8.76,
+     17.17
+    ],
+    [
+     2.08,
+     29.3
+    ],
+    [
+     1.72,
+     29.64
+    ],
+    [
+     1.28,
+     29.78
+    ],
+    [
+     0.86,
+     29.69
+    ],
+    [
+     -18.69,
+     18.74
+    ],
+    [
+     -19.08,
+     18.35
+    ],
+    [
+     -19.25,
+     17.84
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 200,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324494",
+   "poly": [
+    [
+     -26.07,
+     6.52
+    ],
+    [
+     -16.2,
+     11.95
+    ],
+    [
+     -17.21,
+     13.8
+    ],
+    [
+     -17.4,
+     14.12
+    ],
+    [
+     -27.29,
+     8.69
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324479",
+   "poly": [
+    [
+     22.01,
+     2.09
+    ],
+    [
+     22.92,
+     0.46
+    ],
+    [
+     24.31,
+     1.24
+    ],
+    [
+     24.7,
+     1.63
+    ],
+    [
+     24.87,
+     2.14
+    ],
+    [
+     24.79,
+     2.69
+    ],
+    [
+     14.77,
+     20.82
+    ],
+    [
+     14.41,
+     21.15
+    ],
+    [
+     13.97,
+     21.3
+    ],
+    [
+     13.55,
+     21.21
+    ],
+    [
+     11.96,
+     20.36
+    ],
+    [
+     12.66,
+     19.09
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 61,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324487",
+   "poly": [
+    [
+     13.76,
+     -24.45
+    ],
+    [
+     12.67,
+     -22.49
+    ],
+    [
+     27.35,
+     -14.3
+    ],
+    [
+     27.74,
+     -13.92
+    ],
+    [
+     27.91,
+     -13.41
+    ],
+    [
+     27.83,
+     -12.86
+    ],
+    [
+     20.65,
+     0.14
+    ],
+    [
+     19.69,
+     1.89
+    ],
+    [
+     10.35,
+     18.85
+    ],
+    [
+     3.0,
+     32.2
+    ],
+    [
+     2.64,
+     32.54
+    ],
+    [
+     2.2,
+     32.68
+    ],
+    [
+     1.78,
+     32.59
+    ],
+    [
+     -19.65,
+     20.44
+    ],
+    [
+     -20.04,
+     20.05
+    ],
+    [
+     -20.2,
+     19.54
+    ],
+    [
+     -20.12,
+     19.0
+    ],
+    [
+     -21.05,
+     20.66
+    ],
+    [
+     -21.12,
+     21.19
+    ],
+    [
+     -20.95,
+     21.7
+    ],
+    [
+     -20.56,
+     22.09
+    ],
+    [
+     2.69,
+     35.33
+    ],
+    [
+     3.12,
+     35.42
+    ],
+    [
+     3.55,
+     35.28
+    ],
+    [
+     3.91,
+     34.95
+    ],
+    [
+     11.96,
+     20.36
+    ],
+    [
+     12.66,
+     19.09
+    ],
+    [
+     22.01,
+     2.09
+    ],
+    [
+     22.92,
+     0.46
+    ],
+    [
+     30.79,
+     -13.77
+    ],
+    [
+     30.87,
+     -14.32
+    ],
+    [
+     30.7,
+     -14.83
+    ],
+    [
+     30.31,
+     -15.22
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 214,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324496",
+   "poly": [
+    [
+     -27.29,
+     8.69
+    ],
+    [
+     -17.4,
+     14.12
+    ],
+    [
+     -18.15,
+     15.45
+    ],
+    [
+     -18.63,
+     16.3
+    ],
+    [
+     -28.5,
+     10.87
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324486",
+   "poly": [
+    [
+     13.76,
+     -24.45
+    ],
+    [
+     14.62,
+     -26.0
+    ],
+    [
+     33.57,
+     -15.49
+    ],
+    [
+     33.96,
+     -15.1
+    ],
+    [
+     34.13,
+     -14.59
+    ],
+    [
+     34.05,
+     -14.05
+    ],
+    [
+     24.79,
+     2.69
+    ],
+    [
+     14.77,
+     20.82
+    ],
+    [
+     5.18,
+     37.51
+    ],
+    [
+     4.92,
+     37.9
+    ],
+    [
+     4.62,
+     38.04
+    ],
+    [
+     4.2,
+     37.95
+    ],
+    [
+     -21.49,
+     23.7
+    ],
+    [
+     -21.88,
+     23.31
+    ],
+    [
+     -22.04,
+     22.8
+    ],
+    [
+     -21.96,
+     22.25
+    ],
+    [
+     -21.05,
+     20.66
+    ],
+    [
+     -21.12,
+     21.19
+    ],
+    [
+     -20.95,
+     21.7
+    ],
+    [
+     -20.56,
+     22.09
+    ],
+    [
+     2.69,
+     35.33
+    ],
+    [
+     3.12,
+     35.42
+    ],
+    [
+     3.55,
+     35.28
+    ],
+    [
+     3.91,
+     34.95
+    ],
+    [
+     11.96,
+     20.36
+    ],
+    [
+     12.66,
+     19.09
+    ],
+    [
+     22.01,
+     2.09
+    ],
+    [
+     22.92,
+     0.46
+    ],
+    [
+     30.79,
+     -13.77
+    ],
+    [
+     30.87,
+     -14.32
+    ],
+    [
+     30.7,
+     -14.83
+    ],
+    [
+     30.31,
+     -15.22
+    ]
+   ],
+   "top": 48.0,
+   "min": 0.0,
+   "areaM2": 247,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324495",
+   "poly": [
+    [
+     -28.5,
+     10.87
+    ],
+    [
+     -18.63,
+     16.3
+    ],
+    [
+     -19.18,
+     17.3
+    ],
+    [
+     -19.83,
+     18.48
+    ],
+    [
+     -29.71,
+     13.05
+    ]
+   ],
+   "top": 48.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324497",
+   "poly": [
+    [
+     -29.71,
+     13.05
+    ],
+    [
+     -19.83,
+     18.48
+    ],
+    [
+     -20.12,
+     19.0
+    ],
+    [
+     -21.05,
+     20.66
+    ],
+    [
+     -30.93,
+     15.22
+    ]
+   ],
+   "top": 42.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291324498",
+   "poly": [
+    [
+     -30.93,
+     15.22
+    ],
+    [
+     -21.05,
+     20.66
+    ],
+    [
+     -21.96,
+     22.25
+    ],
+    [
+     -22.04,
+     22.8
+    ],
+    [
+     -21.88,
+     23.31
+    ],
+    [
+     -21.49,
+     23.7
+    ],
+    [
+     -32.28,
+     17.71
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 32,
+   "roof_shape": "flat",
+   "colour": "#E9E0D7",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.89,
+ "partsTopM": 92.0,
+ "wikidata": {
+  "id": "Q106422421",
+  "label": "488 Madison Avenue",
+  "description": "office building in Manhattan, New York",
+  "floors": [
+   23
+  ],
+  "year": "1950",
+  "architect": [
+   "Emery Roth & Sons"
+  ],
+  "style": [
+   "International Style"
+  ],
+  "images": [
+   "Look Building Mar 2021 01.jpg"
+  ],
+  "commonsCategory": "488 Madison Avenue",
+  "enwiki": "488 Madison Avenue"
+ },
+ "wikipedia": {
+  "title": "488 Madison Avenue",
+  "infoboxImage": "Look Building Mar 2021 01.jpg",
+  "infobox": {
+   "architect": "Emery Roth & Sons",
+   "architecture_firm": "Emery Roth & Sons",
+   "architectural_style": "International Style",
+   "floor_count": "25",
+   "completion_date": "| opened_date = Early 1950",
+   "material": "| size ="
+  },
+  "lead": "488 Madison Avenue, also known as the Look Building, is a 25-story office building in the Midtown Manhattan neighborhood of New York City. It is along Madison Avenue's western sidewalk between 51st and 52nd Streets, near St. Patrick's Cathedral. 488 Madison Avenue was designed by Emery Roth & Sons in the International Style, and it was constructed and developed by Uris Brothers. The building was originally named for its primary tenant, the American magazine Look.\n\nThe building largely contains a facade of white brick, interspersed with horizontal strips of aluminum windows. The lowest two stories contain a main entrance on Madison Avenue as well as several glass-and-metal storefronts. The three sides are connected by curved walls. The exterior includes several setbacks to comply with the 1916 Zoning Resolution. Each of the building's stories contain an average floor area of , a feature intended to maximize usable office space.\n\n488 Madison Avenue was constructed from 1948 to 1950 as a speculative real estate development, without a main tenant. By late 1949, the building was completely leased, and it was named after Look magazine, which had signed a lease for several floors. 488 Madison Avenue remained the headquarters of Look until the magazine stopped publishing in 1971, although it continued to be known as the Look Building for several years. The building has been owned by John D. and Catherine T. MacArthur Foundation and The Feil Organization since the 1970s. The Look Building was added to the National Register of Historic Places in 2005, and the New York City Landmarks Preservation Commission designated it as an official landmark in 2010.",
+  "sections": {
+   "Architecture": "488 Madison Avenue, originally the Look Building, was designed by Emery Roth & Sons in the International Style and constructed by Uris Brothers between 1948 and 1950. The two firms were extremely closely associated and collaborated on many projects in the mid-20th century, and Emery Roth & Sons were particularly responsible for designing many of the modernist structures on Madison Avenue after World War II. The contractors included steel supplier Harris Structural Steel Corporation and electrical engineer Henry Oehrig. Some elements of the design date from 1997, when Hardy Holzman Pfeiffer Associates renovated the exterior.\nArchitectural writer Robert A. M. Stern called the building among Emery Roth & Sons' \"best postwar work\". Stern wrote that the building was influential in International Style Modernism because of its horizontal strip windows. According to Stern, the Look Building was the first major design to be constructed by Emery Roth & Sons after its namesake, founder Emery Roth, had died.",
+   "Facade": "488 Madison Avenue contains 23 stories, with two additional mechanical stories at the top. The building's facade contains setbacks to comply with the 1916 Zoning Resolution. On the southern facade, there are setbacks at the eighth and 11th floors. There are additional setbacks on all three sides at the 13th, 15th, 17th, 19th, 21st, and 23rd stories. 488 Madison Avenue measures tall from ground level to roof.\nThe design of the base dates to a renovation in the late 1980s. The base is two stories tall and consists of a wall of glass panels, some of which are tinted black. The main entrance is on Madison Avenue, at the center of that side, which slopes down toward 52nd Street. The main entrance contains a revolving door between two swinging glass doors. These doors are recessed inside a passage paved with granite in light and dark gray shades. Above the entrance is a marquee sign with the number \"488\". A row of cast stone panels runs above the base on all sides. On either side of the main entrance, and on 51st and 52nd Streets, are aluminum storefronts.\nThe remainder of the facade is mostly made of white brick with aluminum windows wrapping in a continuous ribbon around each floor. The windows are arranged into three horizontal rows of panes and do not contain any columns behind them. The design was intended to place an emphasis on the horizontal axis, as well as give a \"light and cheerful\" effect to the occupants by having continuous windows. According to Percy Uris of Uris Bro"
+  }
+ },
+ "heights": {
+  "layout": 76.5,
+  "parts": 92.0
+ }
+}

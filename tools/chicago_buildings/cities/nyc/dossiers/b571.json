@@ -1,0 +1,162 @@
+{
+ "building": "b571",
+ "name": "The Bryant",
+ "osmRef": "way/372083672",
+ "layout": {
+  "xz": [
+   0.6,
+   201.2
+  ],
+  "heightM": 87.0,
+  "levels": 24,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -40.0,
+    -4.5
+   ],
+   [
+    -27.5,
+    2.5
+   ],
+   [
+    -24.0,
+    -1.0
+   ],
+   [
+    2.5,
+    14.0
+   ],
+   [
+    2.5,
+    17.0
+   ],
+   [
+    27.0,
+    28.5
+   ],
+   [
+    39.5,
+    5.0
+   ],
+   [
+    -25.5,
+    -30.5
+   ]
+  ],
+  "areaM2": 2012
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Bryant",
+  "addr:housenumber": "16",
+  "addr:street": "West 40th Street",
+  "building": "yes",
+  "wikidata": "Q60748757"
+ },
+ "parts": [
+  {
+   "osm": "way/451854723",
+   "poly": [
+    [
+     -3.08,
+     -17.56
+    ],
+    [
+     16.27,
+     -6.97
+    ],
+    [
+     2.58,
+     17.84
+    ],
+    [
+     -16.76,
+     7.25
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 625,
+   "roof_shape": "flat",
+   "colour": "#F8F7F5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/451854724",
+   "poly": [
+    [
+     -3.08,
+     -17.56
+    ],
+    [
+     -11.31,
+     -22.07
+    ],
+    [
+     -21.12,
+     -4.27
+    ],
+    [
+     -26.09,
+     4.73
+    ],
+    [
+     -16.47,
+     9.99
+    ],
+    [
+     1.49,
+     19.82
+    ],
+    [
+     2.58,
+     17.84
+    ],
+    [
+     -16.76,
+     7.25
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 337,
+   "roof_shape": "flat",
+   "colour": "#F8F7F5",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.48,
+ "partsTopM": 110.0,
+ "wikidata": {
+  "id": "Q60748757",
+  "label": "The Bryant",
+  "description": "residential building in Manhattan",
+  "year": "2018",
+  "images": [
+   "W 40 St Sep 2021 76.jpg"
+  ],
+  "commonsCategory": "The Bryant",
+  "enwiki": "The Bryant"
+ },
+ "wikipedia": {
+  "title": "The Bryant",
+  "infoboxImage": "The Bryant (55311018516).jpg",
+  "infobox": {
+   "architect": "David Chipperfield",
+   "architectural_style": "| classification =",
+   "antenna_spire": "| material =",
+   "completion_date": "2018",
+   "material": "| size ="
+  },
+  "lead": "The Bryant is a residential building at 16 West 40th Street, south of Bryant Park, in Midtown Manhattan, New York City, developed by HFZ Capital Group and designed by the firm of architect David Chipperfield. The building topped out in 2016, and construction ended in 2018.",
+  "sections": {
+   "Architecture": "HFZ solicited plans from architectural firms including Morris Adjmi and Spivak Architects before settling on Chipperfield. The facade is made of precast, polished concrete, a choice Chipperfield made so that the structure would be aesthetically distinguished from new construction that employs glass as its facade. The New York Times referred to the facade as \"[...] a touch that promises to make the building stand out\". The precast material features marble and sandstone chips in various colors. The colors of the inserted materials reference nearby buildings. Chipperfield's firm also designed the interior, which features herringbone floors. The facade extends into the building's residences.\nThough The Bryant is Chipperfield's first ground-up commission in New York, he previously designed the interior of the Bryant Park Hotel, inside the American Radiator Building, which neighbors The Bryant."
+  }
+ },
+ "heights": {
+  "layout": 87.0,
+  "parts": 110.0
+ }
+}

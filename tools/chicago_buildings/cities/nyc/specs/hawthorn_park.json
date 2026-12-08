@@ -1,0 +1,64 @@
+{
+ "id": "hawthorn_park",
+ "building": "b129",
+ "name": "Hawthorn Park",
+ "address": "160 West 62nd Street",
+ "replaces": [
+  "b129"
+ ],
+ "heightM": 182.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6c8a8",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.0,
+     8.0
+    ],
+    [
+     -19.0,
+     10.0
+    ],
+    [
+     -14.0,
+     3.0
+    ],
+    [
+     9.0,
+     15.5
+    ],
+    [
+     15.5,
+     3.0
+    ],
+    [
+     16.0,
+     -2.5
+    ],
+    [
+     20.0,
+     -10.0
+    ],
+    [
+     -4.5,
+     -23.5
+    ]
+   ],
+   "min": 0,
+   "top": 182.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/293868197"
+ ],
+ "review": "OSM colour beige, material brick."
+}

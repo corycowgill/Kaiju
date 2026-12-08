@@ -1,0 +1,47 @@
+{
+ "building": "b674",
+ "name": "",
+ "osmRef": "way/265258281",
+ "layout": {
+  "xz": [
+   -210.9,
+   173.8
+  ],
+  "heightM": 75.0,
+  "levels": 21,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    33.5,
+    1.5
+   ],
+   [
+    -19.0,
+    -27.5
+   ],
+   [
+    -33.5,
+    -1.5
+   ],
+   [
+    19.0,
+    28.0
+   ]
+  ],
+  "areaM2": 1802
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "440",
+  "addr:street": "9th Avenue",
+  "building": "commercial",
+  "height": "75.1",
+  "building:levels": "18"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 75.0,
+  "osm": 75.1
+ }
+}

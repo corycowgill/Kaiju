@@ -1,0 +1,402 @@
+{
+ "building": "b92",
+ "name": "599 Lexington Avenue",
+ "osmRef": "way/137880206",
+ "layout": {
+  "xz": [
+   207.2,
+   80.8
+  ],
+  "heightM": 199.5,
+  "levels": 55,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    40.5,
+    -6.0
+   ],
+   [
+    5.0,
+    -26.0
+   ],
+   [
+    -29.0,
+    -15.0
+   ],
+   [
+    -41.0,
+    6.0
+   ],
+   [
+    16.5,
+    37.5
+   ],
+   [
+    18.0,
+    35.0
+   ],
+   [
+    12.0,
+    32.0
+   ],
+   [
+    17.0,
+    23.5
+   ],
+   [
+    22.5,
+    26.5
+   ]
+  ],
+  "areaM2": 2884
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "599 Lexington Avenue",
+  "addr:housenumber": "599",
+  "addr:street": "Lexington Avenue",
+  "building": "office",
+  "building:levels": "50",
+  "start_date": "1986",
+  "wikidata": "Q245308",
+  "wikipedia": "en:599 Lexington Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/137881577",
+   "poly": [
+    [
+     18.41,
+     10.85
+    ],
+    [
+     -16.93,
+     20.52
+    ],
+    [
+     -4.46,
+     -1.9
+    ],
+    [
+     0.49,
+     -10.76
+    ],
+    [
+     8.09,
+     -24.38
+    ]
+   ],
+   "top": 199.0,
+   "min": 0.0,
+   "areaM2": 673,
+   "roof_shape": "flat",
+   "colour": "#7FFFD4",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/137881575",
+   "poly": [
+    [
+     8.09,
+     -24.38
+    ],
+    [
+     30.99,
+     -11.7
+    ],
+    [
+     18.41,
+     10.85
+    ],
+    [
+     5.94,
+     33.19
+    ],
+    [
+     -16.93,
+     20.52
+    ],
+    [
+     -4.46,
+     -1.9
+    ],
+    [
+     0.49,
+     -10.76
+    ]
+   ],
+   "top": 175.0,
+   "min": 0.0,
+   "areaM2": 1345,
+   "roof_shape": "flat",
+   "colour": "#7FFFD4",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258749422",
+   "poly": [
+    [
+     -27.35,
+     -14.59
+    ],
+    [
+     -39.86,
+     7.82
+    ],
+    [
+     -35.04,
+     10.48
+    ],
+    [
+     -16.93,
+     20.52
+    ],
+    [
+     -4.46,
+     -1.9
+    ]
+   ],
+   "top": 34.0,
+   "min": 0.0,
+   "areaM2": 672,
+   "roof_shape": "flat",
+   "colour": "#7FFFD4",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258749425",
+   "poly": [
+    [
+     30.99,
+     -11.7
+    ],
+    [
+     18.41,
+     10.85
+    ],
+    [
+     5.94,
+     33.19
+    ],
+    [
+     16.14,
+     38.84
+    ],
+    [
+     17.91,
+     35.98
+    ],
+    [
+     12.28,
+     32.86
+    ],
+    [
+     16.93,
+     24.54
+    ],
+    [
+     22.5,
+     27.62
+    ],
+    [
+     26.41,
+     20.59
+    ],
+    [
+     29.53,
+     15.01
+    ],
+    [
+     41.14,
+     -6.08
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 541,
+   "roof_shape": "flat",
+   "colour": "#7FFFD4",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258749421",
+   "poly": [
+    [
+     -9.62,
+     -19.01
+    ],
+    [
+     -9.92,
+     -18.77
+    ],
+    [
+     -10.12,
+     -18.45
+    ],
+    [
+     -10.2,
+     -17.99
+    ],
+    [
+     -10.09,
+     -17.57
+    ],
+    [
+     -9.72,
+     -17.14
+    ],
+    [
+     -9.25,
+     -16.96
+    ],
+    [
+     -8.74,
+     -17.02
+    ],
+    [
+     -8.39,
+     -17.22
+    ],
+    [
+     -8.1,
+     -17.62
+    ],
+    [
+     -8.01,
+     -17.96
+    ],
+    [
+     -8.05,
+     -18.33
+    ],
+    [
+     -8.2,
+     -18.66
+    ],
+    [
+     -8.52,
+     -18.97
+    ],
+    [
+     -8.78,
+     -19.09
+    ],
+    [
+     -9.22,
+     -19.14
+    ]
+   ],
+   "top": 28.0,
+   "min": 0.0,
+   "areaM2": 4,
+   "roof_shape": "flat",
+   "colour": "#7FFFD4",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258749423",
+   "poly": [
+    [
+     -27.35,
+     -14.59
+    ],
+    [
+     -4.46,
+     -1.9
+    ],
+    [
+     0.49,
+     -10.76
+    ],
+    [
+     8.09,
+     -24.38
+    ]
+   ],
+   "top": 30.0,
+   "min": 25.0,
+   "areaM2": 337,
+   "roof_shape": "flat",
+   "colour": "#7FFFD4",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258749424",
+   "poly": [
+    [
+     8.09,
+     -24.38
+    ],
+    [
+     0.49,
+     -10.76
+    ],
+    [
+     -4.46,
+     -1.9
+    ],
+    [
+     -16.93,
+     20.52
+    ],
+    [
+     -27.35,
+     -14.59
+    ]
+   ],
+   "top": 140.0,
+   "min": 28.0,
+   "areaM2": 673,
+   "roof_shape": "flat",
+   "colour": "#7FFFD4",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.12,
+ "partsTopM": 199.0,
+ "wikidata": {
+  "id": "Q245308",
+  "label": "599 Lexington Avenue",
+  "description": "skyscraper in New York City",
+  "heightM": [
+   199.0
+  ],
+  "floors": [
+   50
+  ],
+  "year": "1986",
+  "architect": [
+   "Edward Larrabee Barnes"
+  ],
+  "images": [
+   "Citigroup center.jpg"
+  ],
+  "commonsCategory": "599 Lexington Avenue",
+  "enwiki": "599 Lexington Avenue"
+ },
+ "wikipedia": {
+  "title": "599 Lexington Avenue",
+  "infoboxImage": "599_Lexington_Avenue_(55273671773).jpg",
+  "infobox": {
+   "architect": "Edward Larrabee Barnes and John MY Lee Architects",
+   "floor_count": "50",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 50",
+   "completion_date": "1986"
+  },
+  "lead": "599 Lexington Avenue is a tall, 50-story skyscraper in Midtown Manhattan, New York City, designed by Edward Larrabee Barnes/John MY Lee Architects. It was the first building constructed by Mortimer Zuckerman and his company Boston Properties in New York City. The site was acquired for $84 million in 1984, and completed in 1986. The building is adjacent to the Citigroup Center and is considered a well-designed contextual partner to the area.\n\n\nIt is tied with both of the Silver Towers as the 104th tallest building in New York City. The lobby contains Frank Stella's Salto nel Mio Sacco. The property also contains an entry to the Lexington Avenue/51st Street station of the New York City Subway, served by the . The entryway to the station features a sloped glass canopy. The building was completed without an anchor tenant.\n\nIn 2016, FXFowle Architects completed a remodel of the interior lobby, hallways, and elevators to better light the Stella artwork and brighten the lobby space. The project's lead architect Bruce Fowle was a protegé of Edward Larrabee Barnes, the building's original designer. Advertising firm Pentagram assisted with the graphic design of the way-finding information."
+ },
+ "heights": {
+  "layout": 199.5,
+  "parts": 199.0,
+  "wikidata": 199.0
+ }
+}

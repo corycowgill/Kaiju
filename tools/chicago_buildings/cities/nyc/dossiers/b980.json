@@ -1,0 +1,124 @@
+{
+ "building": "b980",
+ "name": "",
+ "osmRef": "way/265302071",
+ "layout": {
+  "xz": [
+   -3.4,
+   220.7
+  ],
+  "heightM": 55.5,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -58.0,
+    1.0
+   ],
+   [
+    -39.0,
+    11.5
+   ],
+   [
+    -39.0,
+    14.0
+   ],
+   [
+    28.5,
+    51.5
+   ],
+   [
+    34.0,
+    50.0
+   ],
+   [
+    56.0,
+    10.0
+   ],
+   [
+    55.5,
+    8.0
+   ],
+   [
+    61.0,
+    -2.0
+   ],
+   [
+    -32.5,
+    -53.0
+   ],
+   [
+    -47.0,
+    -27.0
+   ],
+   [
+    -35.0,
+    -20.5
+   ],
+   [
+    -32.0,
+    -23.5
+   ],
+   [
+    -22.0,
+    -19.0
+   ],
+   [
+    -21.5,
+    -17.5
+   ],
+   [
+    -25.5,
+    -12.0
+   ],
+   [
+    -45.0,
+    -22.5
+   ]
+  ],
+  "areaM2": 6394
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "61.4",
+  "wikidata": "Q42548377",
+  "wikipedia": "en:Lord & Taylor Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q42548377",
+  "label": "Lord & Taylor Building",
+  "description": "historic building in Manhattan, New York",
+  "year": "1914",
+  "images": [
+   "Lord and Taylor jeh.JPG"
+  ],
+  "commonsCategory": "424 Fifth Avenue",
+  "enwiki": "Lord & Taylor Building"
+ },
+ "wikipedia": {
+  "title": "Lord & Taylor Building",
+  "infoboxImage": "Lord & Taylor Building (54743049620).jpg",
+  "infobox": {
+   "architect": "Starrett and Van Vleck, Architects",
+   "architecture_firm": "| structural_engineer =",
+   "architectural_style": "Italian Renaissance Revival",
+   "floor_count": "11",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| other_dimensions =",
+   "completion_date": "1914"
+  },
+  "lead": "uilding in Midtown Manhattan, New York City, that formerly served as Lord & Taylor's flagship department store in the city. Designed by Starrett & van Vleck in the Italian Renaissance Revival style, it is at 424–434 Fifth Avenue between 38th and 39th Streets. Since 2023, it has been an office building for Amazon.\nThe building's facade is made of limestone on the lower stories and gray brick on the upper stories, capped by a copper cornice. The structure contains a chamfered corner at the intersection of Fifth Avenue and 38th Street, and it wraps around another building at Fifth Avenue and 39th Street. The store had multiple entrances, including a barrel-vaulted arch on Fifth Avenue The building was designed with several features that enabled the store to function efficiently, such as delivery ramps and movable window displays on elevators. The above-ground floors were connected via various elevators and stairs; there were no retail areas on the tenth floor.\nThe building was constructed from 1913 to 1914 and served as Lord & Taylor's flagship store for over a hundred years. It was described as the first \"frankly commercial\" structure on Fifth Avenue north of 34th Street, and it replaced several of the company's previous headquarters. During the building's operation as Lord & Taylor's flagship store, it was renovated several times, and by the late 20th century, the store had expanded into an adjacent building. The Lord & Taylor Building was designated a city landmark by the New York City Landmarks Preservation Commission on October 30, 2007. The building was mostly sold in a joint venture to workspace company WeWork in 2019. Amazon acquired the building in 2020, and opened an office there in mid-2023, so Lord & Taylor is officially gone after almost 200 years of business.",
+  "sections": {
+   "Architecture": "The 11-story Lord & Taylor Building was designed by Starrett & van Vleck in the Italian Renaissance Revival style. The total square footage of the building exceeds and includes two basement levels and ten above-ground levels.",
+   "Facade": "The 10-story facade of the building is split into three layers: the two-story limestone base, the brick-bonded facade of the third through eighth floors, and the terracotta-faced ninth and tenth floors. The ninth- and tenth-floor facade is designed to look like a colonnade with the windows located in recessed bays between the \"columns\" of the colonnade. These \"columns\" are spaced at intervals of . The chamfered corner at Fifth Avenue and 38th Street, which intersects at a 45-degree angle with each facade, is a visual element that unites the Fifth Avenue and 38th Street elevations. The chamfer is clad with terracotta below the eighth floor and blends with the colonnade wrapping around the ninth- and tenth-floor facades. The section of the facade that wraps around the holdout lot is windowless and undecorated.\nDecorative elements were used sparingly on the facade. These included the two-story coffer-vaulted main entrance on Fifth Avenue, the balustrade and balconies on the facade, the ninth- and tenth-floor colonnade, and the copper cornice on the facade above the tenth floor. The main entrance was spanned by an arch topped by an elaborately decorated keystone, while cartouches and other decorations were present in other parts of the entrance vestibule. \"Multi-light windows\" were added on the third through tenth floors, deviating from the plate glass windows typically used in retail buildings, which one critic said \"added much to the appearance of the openings\". In addition to "
+  }
+ },
+ "heights": {
+  "layout": 55.5,
+  "osm": 61.4
+ }
+}

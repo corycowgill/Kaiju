@@ -1,0 +1,148 @@
+{
+ "building": "b1667",
+ "name": "Lyceum Kennedy International School",
+ "osmRef": "way/265516382",
+ "layout": {
+  "xz": [
+   180.2,
+   232.9
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    12.0,
+    -10.5
+   ],
+   [
+    -10.5,
+    -23.0
+   ],
+   [
+    -25.0,
+    4.0
+   ],
+   [
+    -2.5,
+    16.0
+   ],
+   [
+    6.5,
+    0.0
+   ],
+   [
+    2.0,
+    8.0
+   ],
+   [
+    15.0,
+    15.5
+   ],
+   [
+    21.5,
+    3.0
+   ],
+   [
+    18.5,
+    1.0
+   ],
+   [
+    19.0,
+    0.0
+   ],
+   [
+    8.5,
+    -4.5
+   ]
+  ],
+  "areaM2": 998
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lyceum Kennedy International School",
+  "addr:housenumber": "225",
+  "addr:street": "East 43rd Street",
+  "building": "yes",
+  "height": "19.7",
+  "building:levels": "4",
+  "building:colour": "#2E332F",
+  "roof:shape": "flat",
+  "website": "https://lyceumkennedy.org/",
+  "amenity": "school"
+ },
+ "parts": [
+  {
+   "osm": "way/301471952",
+   "poly": [
+    [
+     1.35,
+     10.09
+    ],
+    [
+     10.04,
+     -5.58
+    ],
+    [
+     23.65,
+     2.04
+    ],
+    [
+     22.45,
+     4.17
+    ],
+    [
+     14.87,
+     17.64
+    ]
+   ],
+   "top": 69.0,
+   "min": 0.0,
+   "areaM2": 278
+  },
+  {
+   "osm": "way/1040250045",
+   "poly": [
+    [
+     -30.66,
+     -3.83
+    ],
+    [
+     -22.8,
+     0.74
+    ],
+    [
+     -11.72,
+     -19.24
+    ],
+    [
+     -13.28,
+     -20.15
+    ],
+    [
+     -15.97,
+     -21.61
+    ],
+    [
+     -18.48,
+     -22.97
+    ],
+    [
+     -19.68,
+     -23.62
+    ]
+   ],
+   "top": 12.0,
+   "min": 0.0,
+   "areaM2": 207
+  }
+ ],
+ "partsCoverage": 0.49,
+ "partsTopM": 69.0,
+ "heights": {
+  "layout": 30.5,
+  "osm": 19.7,
+  "parts": 69.0
+ }
+}

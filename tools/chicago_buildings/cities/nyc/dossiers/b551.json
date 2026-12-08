@@ -1,0 +1,68 @@
+{
+ "building": "b551",
+ "name": "The Yale Club of New York City",
+ "osmRef": "way/266010430",
+ "layout": {
+  "xz": [
+   93.9,
+   163.5
+  ],
+  "heightM": 90.0,
+  "levels": 25,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    27.5,
+    -20.5
+   ],
+   [
+    3.0,
+    -34.0
+   ],
+   [
+    -27.5,
+    20.0
+   ],
+   [
+    -3.0,
+    34.0
+   ]
+  ],
+  "areaM2": 1748
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Yale Club of New York City",
+  "addr:housenumber": "50",
+  "addr:street": "Vanderbilt Avenue",
+  "building": "yes",
+  "height": "95.2",
+  "building:levels": "22",
+  "start_date": "1915",
+  "wikidata": "Q8047364",
+  "wikipedia": "en:The Yale Club of New York City",
+  "amenity": "community_centre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q8047364",
+  "label": "Yale Club of New York City",
+  "description": "Private club in midtown Manhattan",
+  "year": "1897",
+  "images": [
+   "Yale Club Exterior.tif"
+  ],
+  "commonsCategory": "Yale Club (New York City)",
+  "enwiki": "The Yale Club of New York City"
+ },
+ "wikipedia": {
+  "title": "The Yale Club of New York City",
+  "infoboxImage": "Yale Club high jeh.JPG",
+  "lead": "The Yale Club of New York City, commonly called The Yale Club, is a private club in Midtown Manhattan, New York City. Its membership is restricted almost entirely to alumni and faculty of Yale University. The Yale Club has a worldwide membership of more than 11,000. The 22-story clubhouse at 50 Vanderbilt Avenue, opened in 1915, was the world's largest clubhouse upon its completion and is still the largest college clubhouse ever built."
+ },
+ "heights": {
+  "layout": 90.0,
+  "osm": 95.2
+ }
+}

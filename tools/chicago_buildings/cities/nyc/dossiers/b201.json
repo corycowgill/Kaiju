@@ -1,0 +1,217 @@
+{
+ "building": "b201",
+ "name": "Financial Times Building",
+ "osmRef": "way/278346582",
+ "layout": {
+  "xz": [
+   76.6,
+   -9.8
+  ],
+  "heightM": 149.0,
+  "levels": 41,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    3.0,
+    -26.0
+   ],
+   [
+    -3.0,
+    -15.5
+   ],
+   [
+    -8.5,
+    -18.5
+   ],
+   [
+    -26.0,
+    13.0
+   ],
+   [
+    -3.0,
+    25.5
+   ],
+   [
+    12.0,
+    -1.0
+   ],
+   [
+    17.5,
+    2.0
+   ],
+   [
+    25.5,
+    -12.5
+   ]
+  ],
+  "areaM2": 1286
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Financial Times Building",
+  "old_name": "Pearson Building",
+  "addr:housenumber": "1330",
+  "addr:street": "6th Avenue",
+  "building": "commercial",
+  "start_date": "1965"
+ },
+ "parts": [
+  {
+   "osm": "way/282214973",
+   "poly": [
+    [
+     14.89,
+     -8.43
+    ],
+    [
+     10.2,
+     0.04
+    ],
+    [
+     12.01,
+     1.03
+    ],
+    [
+     16.98,
+     3.76
+    ],
+    [
+     21.66,
+     -4.71
+    ]
+   ],
+   "top": 151.0,
+   "min": 0.0,
+   "areaM2": 75,
+   "roof_shape": "flat",
+   "colour": "white",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282214975",
+   "poly": [
+    [
+     12.01,
+     1.03
+    ],
+    [
+     10.2,
+     0.04
+    ],
+    [
+     14.89,
+     -8.43
+    ],
+    [
+     18.86,
+     -15.44
+    ],
+    [
+     19.19,
+     -16.23
+    ],
+    [
+     14.98,
+     -18.54
+    ],
+    [
+     2.96,
+     -25.14
+    ],
+    [
+     -3.18,
+     -14.04
+    ],
+    [
+     -14.63,
+     6.63
+    ],
+    [
+     3.41,
+     16.53
+    ]
+   ],
+   "top": 151.0,
+   "min": 0.0,
+   "areaM2": 710,
+   "roof_shape": "flat",
+   "colour": "#885021",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/148252288",
+   "poly": [
+    [
+     3.41,
+     16.53
+    ],
+    [
+     -14.63,
+     6.63
+    ],
+    [
+     -3.18,
+     -14.04
+    ],
+    [
+     -8.19,
+     -16.91
+    ],
+    [
+     -24.65,
+     13.48
+    ],
+    [
+     -5.44,
+     23.76
+    ],
+    [
+     -1.66,
+     25.79
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 413,
+   "roof_shape": "flat",
+   "colour": "#885021",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282214971",
+   "poly": [
+    [
+     18.86,
+     -15.44
+    ],
+    [
+     14.89,
+     -8.43
+    ],
+    [
+     21.66,
+     -4.71
+    ],
+    [
+     25.71,
+     -11.68
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 63,
+   "roof_shape": "flat",
+   "colour": "white",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.98,
+ "partsTopM": 151.0,
+ "heights": {
+  "layout": 149.0,
+  "parts": 151.0
+ }
+}

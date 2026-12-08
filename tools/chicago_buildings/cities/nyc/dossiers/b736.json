@@ -1,0 +1,170 @@
+{
+ "building": "b736",
+ "name": "Longacre House",
+ "osmRef": "way/265331324",
+ "layout": {
+  "xz": [
+   -55.5,
+   -28.5
+  ],
+  "heightM": 68.5,
+  "levels": 19,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -20.5,
+    -11.0
+   ],
+   [
+    -35.5,
+    15.5
+   ],
+   [
+    6.0,
+    38.5
+   ],
+   [
+    35.5,
+    -15.0
+   ],
+   [
+    15.0,
+    -26.5
+   ],
+   [
+    13.0,
+    -22.5
+   ],
+   [
+    11.5,
+    -23.5
+   ],
+   [
+    2.5,
+    -7.0
+   ],
+   [
+    4.0,
+    -6.5
+   ],
+   [
+    0.0,
+    0.5
+   ]
+  ],
+  "areaM2": 2189
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Longacre House",
+  "building": "apartments",
+  "height": "7",
+  "start_date": "2000",
+  "building:colour": "#D6A88A",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/288442185",
+   "poly": [
+    [
+     -2.66,
+     9.93
+    ],
+    [
+     7.54,
+     15.52
+    ],
+    [
+     3.37,
+     23.04
+    ],
+    [
+     -6.84,
+     17.45
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 100,
+   "roof_shape": "flat",
+   "colour": "#D6A88A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281317487",
+   "poly": [
+    [
+     6.12,
+     -5.8
+    ],
+    [
+     24.13,
+     4.18
+    ],
+    [
+     21.87,
+     8.22
+    ],
+    [
+     20.56,
+     7.49
+    ],
+    [
+     16.76,
+     14.29
+    ],
+    [
+     18.07,
+     15.02
+    ],
+    [
+     7.35,
+     34.23
+    ],
+    [
+     -9.88,
+     24.69
+    ],
+    [
+     -9.28,
+     23.61
+    ],
+    [
+     -14.79,
+     20.56
+    ],
+    [
+     -15.4,
+     21.65
+    ],
+    [
+     -26.46,
+     15.52
+    ],
+    [
+     -18.45,
+     1.18
+    ],
+    [
+     -2.66,
+     9.93
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 986,
+   "roof_shape": "flat",
+   "colour": "#D6A88A",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.5,
+ "partsTopM": 85.0,
+ "heights": {
+  "layout": 68.5,
+  "osm": 7.0,
+  "parts": 85.0
+ }
+}

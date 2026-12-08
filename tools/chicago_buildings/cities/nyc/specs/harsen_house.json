@@ -1,0 +1,144 @@
+{
+ "id": "harsen_house",
+ "building": "b1164",
+ "name": "Harsen House",
+ "address": "120 West 72nd Street",
+ "replaces": [
+  "b1164"
+ ],
+ "heightM": 54.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     37.5,
+     2.5
+    ],
+    [
+     -22.5,
+     -29.5
+    ],
+    [
+     -26.0,
+     -23.5
+    ],
+    [
+     -24.5,
+     -20.5
+    ],
+    [
+     -31.5,
+     -7.0
+    ],
+    [
+     -24.0,
+     -3.0
+    ],
+    [
+     -17.0,
+     -16.5
+    ],
+    [
+     -13.5,
+     -16.0
+    ],
+    [
+     -24.5,
+     4.0
+    ],
+    [
+     -4.0,
+     15.0
+    ],
+    [
+     -1.0,
+     9.5
+    ],
+    [
+     2.0,
+     11.0
+    ],
+    [
+     -0.5,
+     16.5
+    ],
+    [
+     6.5,
+     20.5
+    ],
+    [
+     14.0,
+     6.0
+    ],
+    [
+     18.0,
+     6.0
+    ],
+    [
+     20.0,
+     3.0
+    ],
+    [
+     24.5,
+     5.0
+    ],
+    [
+     20.0,
+     13.5
+    ],
+    [
+     15.5,
+     11.0
+    ],
+    [
+     11.5,
+     18.5
+    ],
+    [
+     23.5,
+     25.0
+    ],
+    [
+     22.0,
+     27.5
+    ],
+    [
+     23.5,
+     28.0
+    ],
+    [
+     28.5,
+     18.5
+    ],
+    [
+     26.5,
+     17.5
+    ],
+    [
+     31.0,
+     9.5
+    ],
+    [
+     33.0,
+     10.5
+    ]
+   ],
+   "min": 0,
+   "top": 54.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269247252"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,234 @@
+{
+ "building": "b899",
+ "name": "Westerly",
+ "osmRef": "way/265151973",
+ "layout": {
+  "xz": [
+   -23.4,
+   -83.4
+  ],
+  "heightM": 59.5,
+  "levels": 16,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    29.5,
+    -18.5
+   ],
+   [
+    11.0,
+    -28.5
+   ],
+   [
+    -11.0,
+    11.0
+   ],
+   [
+    -22.0,
+    5.0
+   ],
+   [
+    -29.5,
+    18.5
+   ],
+   [
+    0.0,
+    35.0
+   ]
+  ],
+  "areaM2": 1484
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Westerly",
+  "addr:housenumber": "921",
+  "addr:street": "West 55th Street",
+  "building": "apartments",
+  "start_date": "1964",
+  "website": "http://westerlyaptsnyc.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/293714096",
+   "poly": [
+    [
+     13.83,
+     -23.38
+    ],
+    [
+     0.73,
+     0.2
+    ],
+    [
+     -3.05,
+     -1.9
+    ],
+    [
+     -10.77,
+     11.96
+    ],
+    [
+     -18.29,
+     7.81
+    ],
+    [
+     -24.63,
+     19.21
+    ],
+    [
+     -0.98,
+     32.23
+    ],
+    [
+     26.12,
+     -16.61
+    ]
+   ],
+   "top": 59.3,
+   "min": 0.0,
+   "areaM2": 1022,
+   "roof_shape": "flat",
+   "colour": "#B2AF9C",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293714097",
+   "poly": [
+    [
+     -24.63,
+     19.21
+    ],
+    [
+     -0.98,
+     32.23
+    ],
+    [
+     26.12,
+     -16.61
+    ],
+    [
+     13.83,
+     -23.38
+    ],
+    [
+     15.02,
+     -25.51
+    ],
+    [
+     29.57,
+     -17.49
+    ],
+    [
+     0.0,
+     35.8
+    ],
+    [
+     -25.92,
+     21.53
+    ]
+   ],
+   "top": 52.0,
+   "min": 0.0,
+   "areaM2": 264,
+   "roof_shape": "flat",
+   "colour": "#B2AF9C",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293714094",
+   "poly": [
+    [
+     -3.05,
+     -1.9
+    ],
+    [
+     11.2,
+     -27.61
+    ],
+    [
+     15.02,
+     -25.51
+    ],
+    [
+     13.83,
+     -23.38
+    ],
+    [
+     0.73,
+     0.2
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 128,
+   "roof_shape": "flat",
+   "colour": "#B2AF9C",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293714095",
+   "poly": [
+    [
+     -29.63,
+     19.49
+    ],
+    [
+     -22.02,
+     5.76
+    ],
+    [
+     -18.29,
+     7.81
+    ],
+    [
+     -24.63,
+     19.21
+    ],
+    [
+     -25.92,
+     21.53
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 67,
+   "roof_shape": "flat",
+   "colour": "#B2AF9C",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293714093",
+   "poly": [
+    [
+     1.02,
+     0.78
+    ],
+    [
+     10.84,
+     6.3
+    ],
+    [
+     2.82,
+     20.44
+    ],
+    [
+     -6.99,
+     14.92
+    ]
+   ],
+   "top": 69.0,
+   "min": 59.3,
+   "areaM2": 183,
+   "roof_shape": "flat",
+   "colour": "#B2AF9C",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 69.0,
+ "heights": {
+  "layout": 59.5,
+  "parts": 69.0
+ }
+}

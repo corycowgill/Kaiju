@@ -1,0 +1,191 @@
+{
+ "building": "b1102",
+ "name": "",
+ "osmRef": "way/265884684",
+ "layout": {
+  "xz": [
+   203.8,
+   115.3
+  ],
+  "heightM": 51.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    34.5,
+    -15.5
+   ],
+   [
+    8.5,
+    -30.0
+   ],
+   [
+    -6.0,
+    -4.0
+   ],
+   [
+    -20.0,
+    -12.0
+   ],
+   [
+    -35.0,
+    15.0
+   ],
+   [
+    -23.0,
+    22.0
+   ],
+   [
+    -22.0,
+    20.0
+   ],
+   [
+    -16.5,
+    23.0
+   ],
+   [
+    -17.5,
+    25.0
+   ],
+   [
+    5.5,
+    37.5
+   ]
+  ],
+  "areaM2": 2302
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "hotel",
+  "height": "57.6"
+ },
+ "parts": [
+  {
+   "osm": "way/287673392",
+   "poly": [
+    [
+     3.81,
+     -20.27
+    ],
+    [
+     9.26,
+     -17.27
+    ],
+    [
+     3.36,
+     -6.66
+    ],
+    [
+     16.31,
+     0.48
+    ],
+    [
+     12.57,
+     7.21
+    ],
+    [
+     -5.81,
+     -2.93
+    ]
+   ],
+   "top": 52.8,
+   "min": 0.0,
+   "areaM2": 237,
+   "roof_shape": "flat",
+   "colour": "#A7A193",
+   "material": "concrete",
+   "roof_colour": "#D0D3C2",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287673394",
+   "poly": [
+    [
+     12.57,
+     7.21
+    ],
+    [
+     16.27,
+     9.24
+    ],
+    [
+     28.74,
+     -13.21
+    ],
+    [
+     6.66,
+     -25.38
+    ],
+    [
+     3.81,
+     -20.27
+    ],
+    [
+     9.26,
+     -17.27
+    ],
+    [
+     3.36,
+     -6.66
+    ],
+    [
+     16.31,
+     0.48
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 411,
+   "roof_shape": "flat",
+   "colour": "#8DAE9D",
+   "material": "glass",
+   "roof_colour": "#D0D3C2",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287673393",
+   "poly": [
+    [
+     16.27,
+     9.24
+    ],
+    [
+     28.74,
+     -13.21
+    ],
+    [
+     6.66,
+     -25.38
+    ],
+    [
+     8.67,
+     -29.0
+    ],
+    [
+     34.91,
+     -14.54
+    ],
+    [
+     20.43,
+     11.54
+    ]
+   ],
+   "top": 37.0,
+   "min": 0.0,
+   "areaM2": 246,
+   "roof_shape": "flat",
+   "colour": "#8DAE9D",
+   "material": "glass",
+   "roof_colour": "#A7A193",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.39,
+ "partsTopM": 52.8,
+ "heights": {
+  "layout": 51.0,
+  "osm": 57.6,
+  "parts": 52.8
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "building": "b391",
+ "name": "Three Waterline Square",
+ "osmRef": "way/783703834",
+ "layout": {
+  "xz": [
+   -147.5,
+   -245.2
+  ],
+  "heightM": 111.5,
+  "levels": 31,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    17.0,
+    5.0
+   ],
+   [
+    16.5,
+    -7.0
+   ],
+   [
+    28.5,
+    -13.5
+   ],
+   [
+    2.5,
+    -28.0
+   ],
+   [
+    -1.5,
+    -19.0
+   ],
+   [
+    -13.5,
+    -11.5
+   ],
+   [
+    -13.5,
+    3.0
+   ],
+   [
+    -22.0,
+    6.0
+   ],
+   [
+    -22.5,
+    17.5
+   ],
+   [
+    -2.5,
+    28.5
+   ],
+   [
+    1.5,
+    16.0
+   ]
+  ],
+  "areaM2": 1362
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Three Waterline Square",
+  "addr:housenumber": "639",
+  "addr:street": "West 59th Street",
+  "building": "apartments",
+  "height": "119",
+  "building:levels": "34",
+  "start_date": "2019",
+  "architect": "Rafael Viñoly Architects",
+  "building:material": "glass",
+  "wikidata": "Q127692476"
+ },
+ "parts": [
+  {
+   "osm": "way/1549527690",
+   "poly": [
+    [
+     -13.99,
+     4.31
+    ],
+    [
+     4.19,
+     13.9
+    ],
+    [
+     15.5,
+     3.59
+    ],
+    [
+     -12.72,
+     -11.57
+    ]
+   ],
+   "top": 119.0,
+   "min": 0.0,
+   "areaM2": 382,
+   "roof_shape": "skillion",
+   "roof_height": "15",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/1549738072",
+   "poly": [
+    [
+     -12.72,
+     -11.57
+    ],
+    [
+     15.5,
+     3.59
+    ],
+    [
+     15.89,
+     -0.54
+    ],
+    [
+     16.44,
+     -6.27
+    ],
+    [
+     16.69,
+     -8.8
+    ],
+    [
+     -2.78,
+     -19.4
+    ]
+   ],
+   "top": 119.0,
+   "min": 0.0,
+   "areaM2": 313,
+   "roof_shape": "skillion",
+   "roof_height": "15",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/1549527691",
+   "poly": [
+    [
+     -16.69,
+     7.9
+    ],
+    [
+     0.75,
+     17.03
+    ],
+    [
+     4.19,
+     13.9
+    ],
+    [
+     -13.99,
+     4.31
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 89,
+   "roof_shape": "flat"
+  },
+  {
+   "osm": "way/1549527693",
+   "poly": [
+    [
+     0.75,
+     17.03
+    ],
+    [
+     -2.45,
+     27.01
+    ],
+    [
+     -22.89,
+     16.16
+    ],
+    [
+     -16.69,
+     7.9
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 220,
+   "roof_shape": "skillion",
+   "roof_height": "70",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/1549527692",
+   "poly": [
+    [
+     -2.78,
+     -19.4
+    ],
+    [
+     0.38,
+     -24.6
+    ],
+    [
+     23.55,
+     -12.06
+    ],
+    [
+     16.78,
+     -9.77
+    ],
+    [
+     16.69,
+     -8.8
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 145,
+   "roof_shape": "flat"
+  },
+  {
+   "osm": "way/1549527694",
+   "poly": [
+    [
+     27.88,
+     -13.52
+    ],
+    [
+     23.55,
+     -12.06
+    ],
+    [
+     0.38,
+     -24.6
+    ],
+    [
+     2.27,
+     -27.7
+    ],
+    [
+     8.72,
+     -24.13
+    ],
+    [
+     17.48,
+     -19.28
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 97,
+   "roof_shape": "skillion",
+   "roof_height": "50",
+   "roof_material": "glass"
+  }
+ ],
+ "partsCoverage": 0.91,
+ "partsTopM": 119.0,
+ "wikidata": {
+  "id": "Q127692476",
+  "label": null,
+  "description": null,
+  "images": [
+   "Three Waterline Square 2024 jeh.jpg"
+  ]
+ },
+ "heights": {
+  "layout": 111.5,
+  "osm": 119.0,
+  "parts": 119.0
+ }
+}

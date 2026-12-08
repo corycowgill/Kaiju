@@ -1,0 +1,110 @@
+{
+ "id": "exxon_building",
+ "building": "b69",
+ "name": "Exxon Building",
+ "address": "1251 6th Avenue",
+ "replaces": [
+  "b69"
+ ],
+ "heightM": 229.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#cfc8b8",
+  "glass": "#2f353b",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -9.14,
+     -23.68
+    ],
+    [
+     -19.77,
+     -29.54
+    ],
+    [
+     -36.21,
+     0.04
+    ],
+    [
+     -20.47,
+     8.73
+    ],
+    [
+     44.52,
+     44.56
+    ],
+    [
+     60.96,
+     14.98
+    ]
+   ],
+   "min": 0.0,
+   "top": 229.0
+  },
+  {
+   "poly": [
+    [
+     -9.14,
+     -23.68
+    ],
+    [
+     -3.43,
+     -33.95
+    ],
+    [
+     -7.25,
+     -36.04
+    ],
+    [
+     -22.5,
+     -44.36
+    ],
+    [
+     -36.51,
+     -19.16
+    ],
+    [
+     -52.24,
+     -27.84
+    ],
+    [
+     -66.21,
+     -2.71
+    ],
+    [
+     -26.35,
+     19.31
+    ],
+    [
+     -20.47,
+     8.73
+    ],
+    [
+     -36.21,
+     0.04
+    ],
+    [
+     -19.77,
+     -29.54
+    ]
+   ],
+   "min": 0.0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/146031971",
+  "Wikidata Q173498",
+  "Wikipedia: 1251 Avenue of the Americas"
+ ],
+ "review": "Known building: limestone piers, dark glass strips."
+}

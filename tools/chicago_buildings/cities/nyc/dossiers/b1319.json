@@ -1,0 +1,77 @@
+{
+ "building": "b1319",
+ "name": "Radio Wave Building",
+ "osmRef": "way/248143757",
+ "layout": {
+  "xz": [
+   -115.6,
+   362.1
+  ],
+  "heightM": 42.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -31.0,
+    -23.5
+   ],
+   [
+    -27.0,
+    -30.0
+   ],
+   [
+    -37.0,
+    -35.5
+   ],
+   [
+    -42.5,
+    -25.5
+   ],
+   [
+    -40.5,
+    -24.0
+   ],
+   [
+    -42.5,
+    -20.5
+   ],
+   [
+    -44.5,
+    -21.5
+   ],
+   [
+    -50.0,
+    -11.5
+   ],
+   [
+    36.5,
+    36.0
+   ],
+   [
+    49.5,
+    12.5
+   ],
+   [
+    -20.0,
+    -26.0
+   ],
+   [
+    -24.0,
+    -19.5
+   ]
+  ],
+  "areaM2": 2602
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Radio Wave Building",
+  "building": "yes",
+  "height": "46.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 42.5,
+  "osm": 46.8
+ }
+}

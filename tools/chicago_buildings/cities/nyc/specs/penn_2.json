@@ -1,0 +1,106 @@
+{
+ "id": "penn_2",
+ "building": "b271",
+ "name": "PENN 2",
+ "address": "2 Penn Plaza",
+ "replaces": [
+  "b271"
+ ],
+ "heightM": 125.5,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "grid",
+  "wall": "#3a3028",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -47.29,
+     38.8
+    ],
+    [
+     -24.88,
+     51.15
+    ],
+    [
+     -21.08,
+     53.28
+    ],
+    [
+     -8.8,
+     60.08
+    ],
+    [
+     45.11,
+     -36.78
+    ],
+    [
+     33.37,
+     -43.27
+    ],
+    [
+     28.92,
+     -45.73
+    ],
+    [
+     6.64,
+     -58.04
+    ],
+    [
+     5.7,
+     -56.35
+    ],
+    [
+     -7.89,
+     -31.95
+    ],
+    [
+     -31.49,
+     10.44
+    ]
+   ],
+   "min": 0.0,
+   "top": 125.5
+  },
+  {
+   "poly": [
+    [
+     -60.8,
+     41.69
+    ],
+    [
+     -29.23,
+     59.1
+    ],
+    [
+     -24.88,
+     51.15
+    ],
+    [
+     -47.29,
+     38.8
+    ],
+    [
+     -31.49,
+     10.44
+    ],
+    [
+     -40.34,
+     5.49
+    ]
+   ],
+   "min": 4.0,
+   "top": 16.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/35938543"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

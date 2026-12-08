@@ -1,0 +1,77 @@
+{
+ "building": "b1538",
+ "name": "Assisium School",
+ "osmRef": "way/265345831",
+ "layout": {
+  "xz": [
+   226.9,
+   -92.9
+  ],
+  "heightM": 35.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -1.5,
+    -2.5
+   ],
+   [
+    11.0,
+    4.0
+   ],
+   [
+    15.5,
+    -4.5
+   ],
+   [
+    4.5,
+    -9.5
+   ],
+   [
+    9.0,
+    -17.5
+   ],
+   [
+    19.5,
+    -10.5
+   ],
+   [
+    25.0,
+    -21.0
+   ],
+   [
+    4.0,
+    -32.5
+   ],
+   [
+    -25.0,
+    21.0
+   ],
+   [
+    -7.0,
+    31.0
+   ],
+   [
+    7.5,
+    4.5
+   ],
+   [
+    -2.5,
+    -1.0
+   ]
+  ],
+  "areaM2": 1226
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Assisium School",
+  "building": "school",
+  "height": "53.2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.0,
+  "osm": 53.2
+ }
+}

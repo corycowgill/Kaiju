@@ -1,0 +1,97 @@
+{
+ "building": "b886",
+ "name": "The Knickerbocker Hotel",
+ "osmRef": "way/265302168",
+ "layout": {
+  "xz": [
+   -52.7,
+   139.3
+  ],
+  "heightM": 60.0,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -27.0,
+    19.0
+   ],
+   [
+    14.0,
+    41.5
+   ],
+   [
+    16.5,
+    37.5
+   ],
+   [
+    27.5,
+    17.0
+   ],
+   [
+    20.5,
+    13.0
+   ],
+   [
+    35.5,
+    -14.0
+   ],
+   [
+    -13.5,
+    -41.5
+   ]
+  ],
+  "areaM2": 3038
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Knickerbocker Hotel",
+  "old_name": "The Knickerbocker",
+  "addr:housenumber": "6",
+  "addr:street": "Times Square",
+  "building": "hotel",
+  "height": "67.0",
+  "building:levels": "16",
+  "start_date": "1906",
+  "wikidata": "Q4642538",
+  "wikipedia": "en:The Knickerbocker Hotel",
+  "website": "https://theknickerbocker.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4642538",
+  "label": "The Knickerbocker Hotel",
+  "description": "hotel in Manhattan, New York",
+  "architect": [
+   "Bruce Price"
+  ],
+  "style": [
+   "Beaux-Arts"
+  ],
+  "images": [
+   "6 Times Square 42 morning red brick jeh.jpg"
+  ],
+  "commonsCategory": "The Knickerbocker Hotel",
+  "enwiki": "The Knickerbocker Hotel"
+ },
+ "wikipedia": {
+  "title": "The Knickerbocker Hotel",
+  "infoboxImage": "The Knickerbocker Hotel (51494328051).jpg",
+  "infobox": {
+   "architect": "Marvin & Davis (exterior)Bruce Price (consultant)",
+   "architecture_firm": "Trowbridge & Livingston (original interior)",
+   "architectural_style": "Beaux Arts",
+   "floor_count": "15",
+   "material": "Brick, limestone, terracotta"
+  },
+  "lead": "Broadway and 42nd Street, in the Midtown Manhattan neighborhood of New York City, New York, U.S. Built by John Jacob Astor IV, the hostelry was designed in 1901 and opened in 1906. Its location near the Theater District around Times Square was intended to attract not only residential guests but also theater visitors.\nThe hotel is designed largely in the Beaux-Arts style by Marvin & Davis, with Bruce Price as consultant. Its primary frontages are on Broadway and 42nd Street. These facades are constructed of red brick with terracotta details and a prominent mansard roof. The Knickerbocker Hotel also incorporates an annex on 41st Street, built in 1894 as part of the St. Cloud Hotel, which formerly occupied the site. The 41st Street facade contains a Romanesque Revival designed by Philip C. Brown. The hotel contains 300 rooms, a restaurant, a coffee shop, and a roof bar. The original interior design was devised in 1905 by Trowbridge & Livingston, scattered remnants of which include an entrance that formerly led from the New York City Subway's Times Square station to the hotel's basement.\nThe original hotel housed Enrico Caruso and George M. Cohan until it was shuttered in 1920 due to a decrease in business. The building was then converted to offices, becoming the Knickerbocker Building; it was the home of Newsweek magazine from 1940 to 1959 during which it was called the Newsweek Building. After major renovations in 1980, it became known as 1466 Broadway and was used as garment showrooms and offices. Following another renovation in 2001, it was known as 6 Times Square. The Knickerbocker was added to the National Register of Historic Places in 1980 and was designated a New York City Landmark in 1988. It was converted back to a hotel from 2013 to 2015 under its original name.",
+  "sections": {
+   "Architecture": "The Knickerbocker Hotel, completed in 1906, was designed by Marvin & Davis with consulting architect Bruce Price. The structure was largely designed in the Beaux-Arts style. The annex on 143 West 41st Street, which was built in 1894 as an addition to the Hotel St. Cloud, contains a Romanesque Revival facade designed by Philip C. Brown. The 41st Street annex was intentionally incorporated into the current hotel building. The interiors were designed by Trowbridge & Livingston. The hotel measures tall."
+  }
+ },
+ "heights": {
+  "layout": 60.0,
+  "osm": 67.0
+ }
+}

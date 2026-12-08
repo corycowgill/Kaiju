@@ -1,0 +1,103 @@
+{
+ "building": "b1361",
+ "name": "Adagio",
+ "osmRef": "way/269204533",
+ "layout": {
+  "xz": [
+   -104.5,
+   -240.2
+  ],
+  "heightM": 41.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -50.5,
+    7.0
+   ],
+   [
+    13.0,
+    42.0
+   ],
+   [
+    16.0,
+    39.5
+   ],
+   [
+    23.0,
+    43.0
+   ],
+   [
+    28.5,
+    33.5
+   ],
+   [
+    21.5,
+    29.0
+   ],
+   [
+    22.5,
+    25.0
+   ],
+   [
+    13.0,
+    19.5
+   ],
+   [
+    13.0,
+    16.5
+   ],
+   [
+    1.5,
+    8.5
+   ],
+   [
+    5.5,
+    2.5
+   ],
+   [
+    11.0,
+    5.5
+   ],
+   [
+    13.5,
+    3.5
+   ],
+   [
+    25.5,
+    10.5
+   ],
+   [
+    29.0,
+    0.0
+   ],
+   [
+    32.0,
+    -2.0
+   ],
+   [
+    38.5,
+    -13.5
+   ],
+   [
+    -21.0,
+    -46.5
+   ]
+  ],
+  "areaM2": 4102
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Adagio",
+  "addr:housenumber": "243",
+  "addr:street": "West 60th Street",
+  "building": "apartments",
+  "height": "45.5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 41.0,
+  "osm": 45.5
+ }
+}

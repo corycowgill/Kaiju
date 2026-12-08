@@ -1,0 +1,65 @@
+{
+ "building": "b467",
+ "name": "U.S. Trust Building",
+ "osmRef": "way/266170767",
+ "layout": {
+  "xz": [
+   -0.6,
+   74.6
+  ],
+  "heightM": 102.0,
+  "levels": 28,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    35.5,
+    -15.5
+   ],
+   [
+    0.5,
+    -34.5
+   ],
+   [
+    -12.5,
+    -11.0
+   ],
+   [
+    -16.5,
+    -13.5
+   ],
+   [
+    -25.5,
+    2.5
+   ],
+   [
+    -28.0,
+    1.0
+   ],
+   [
+    -35.5,
+    15.0
+   ],
+   [
+    6.0,
+    38.0
+   ]
+  ],
+  "areaM2": 2636
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "U.S. Trust Building",
+  "addr:housenumber": "114",
+  "addr:street": "West 47th Street",
+  "building": "yes",
+  "height": "113.0",
+  "building:levels": "27",
+  "start_date": "1989"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 102.0,
+  "osm": 113.0
+ }
+}

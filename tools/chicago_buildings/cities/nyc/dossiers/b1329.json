@@ -1,0 +1,108 @@
+{
+ "building": "b1329",
+ "name": "Beaux Arts",
+ "osmRef": "way/265516392",
+ "layout": {
+  "xz": [
+   209.4,
+   242.1
+  ],
+  "heightM": 42.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -2.0,
+    -18.5
+   ],
+   [
+    -25.0,
+    -31.0
+   ],
+   [
+    -32.5,
+    -17.5
+   ],
+   [
+    -28.0,
+    -15.0
+   ],
+   [
+    -35.0,
+    -2.0
+   ],
+   [
+    -21.5,
+    5.5
+   ],
+   [
+    -19.0,
+    0.5
+   ],
+   [
+    27.5,
+    26.5
+   ],
+   [
+    39.5,
+    5.0
+   ],
+   [
+    29.0,
+    1.5
+   ],
+   [
+    -3.5,
+    -16.5
+   ]
+  ],
+  "areaM2": 1769
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Beaux Arts",
+  "addr:housenumber": "310",
+  "addr:street": "East 44th Street",
+  "building": "apartments",
+  "height": "50.4",
+  "wikidata": "Q107015084",
+  "wikipedia": "en:Beaux-Arts Apartments"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q107015084",
+  "label": "Beaux-Arts Apartments",
+  "description": "Residential buildings in Manhattan, New York City, USA",
+  "architect": [
+   "Raymond Hood",
+   "Kenneth MacKenzie Murchison"
+  ],
+  "images": [
+   "Beaux-Arts Apartments May 2021 09.jpg"
+  ],
+  "commonsCategory": "Beaux-Arts Apartments",
+  "enwiki": "Beaux-Arts Apartments"
+ },
+ "wikipedia": {
+  "title": "Beaux-Arts Apartments",
+  "infoboxImage": "Beaux-Arts Apartments May 2021 09.jpg",
+  "infobox": {
+   "architect": "Raymond Hood, Kenneth Murchison",
+   "architectural_style": "| address = 307 East 44th Street 310 East 44th Street",
+   "floor_count": "17",
+   "roof": "| floor_count = 17",
+   "completion_date": "January 1930",
+   "material": "Brick, limestone, glass (facade)"
+  },
+  "lead": "The Beaux-Arts Apartments are a pair of apartment towers on 307 and 310 East 44th Street in the East Midtown and Turtle Bay neighborhoods of Manhattan in New York City. Designed by Raymond Hood and Kenneth Murchison, the Beaux-Arts Apartments were constructed between 1929 and 1930. The complex was originally designed with 640 apartments.\n\nThe Beaux-Arts Apartments consist of two towers on East 44th Street; number 307 is on the north sidewalk while number 310 is on the south sidewalk. The two towers are 16 stories and are faced with limestone at the base, dark brick between windows on the upper stories, and light brick between each story. The top four stories of both buildings contain numerous setbacks, which form terraces for the upper-story units. The interiors largely consist of studio apartments measuring on average; they are lit by large windows on the outside. The ground floor of the south building, number 310, contains a cafe.\n\nThe apartment complex was built just east of the Beaux-Arts Institute of Design, which had moved to the area in 1928. Plans for the apartment complex were announced in February 1929, with the buildings being financed by stock issues rather than mortgage loans. The buildings opened to residents in January 1930 during the Great Depression. The Beaux-Arts Apartments avoided foreclosure due to their financing arrangement and were initially popular among businesswomen. The buildings were sold to the Brodsky Organization in 1973 and the New York City Landmarks Preservation Commission designated the complex as a city landmark in 1988.",
+  "sections": {
+   "Architecture": "Both apartment blocks were designed by Raymond Hood and Kenneth Murchison as 17-story towers, though only 16 stories are visible from the street. The George A. Fuller Company was the general contractor for both structures. Both buildings contain steel-framed superstructures. The interiors of the apartment units were designed by multiple architects. The arrangement of the towers across each other was intended to make 44th Street appear as a courtyard.",
+   "Facade": "The facades of the buildings are nearly identical. The north building at 307 East 44th Street is eleven bays wide, while the south building at 310 East 44th Street is twelve bays wide. The massings of both buildings are designed similarly, and the apartment towers themselves are arranged symmetrically in a similar manner to Beaux-Arts structures. The main sections are recessed behind their respective sidewalks, with plantings in front. On either end of both buildings are pavilions, which protrude to the sidewalk at their first thirteen stories. To comply with the 1916 Zoning Resolution, both buildings contain setbacks on the 13th through 16th stories, similar to the Art Deco skyscrapers of New York City. The design of the neighboring 3 United Nations Plaza's facade was inspired by the Beaux-Arts Apartments."
+  }
+ },
+ "heights": {
+  "layout": 42.5,
+  "osm": 50.4
+ }
+}

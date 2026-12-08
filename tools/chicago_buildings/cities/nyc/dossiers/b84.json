@@ -1,0 +1,577 @@
+{
+ "building": "b84",
+ "name": "Solow Building",
+ "osmRef": "way/86216906",
+ "layout": {
+  "xz": [
+   136.2,
+   -51.9
+  ],
+  "heightM": 205.0,
+  "levels": 57,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -46.0,
+    3.5
+   ],
+   [
+    21.5,
+    41.0
+   ],
+   [
+    46.0,
+    -3.0
+   ],
+   [
+    -21.5,
+    -41.0
+   ]
+  ],
+  "areaM2": 3912
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Solow Building",
+  "addr:housenumber": "9",
+  "addr:street": "West 57th street",
+  "building": "commercial",
+  "start_date": "1974",
+  "wikidata": "Q632019",
+  "wikipedia": "en:Solow Building"
+ },
+ "parts": [
+  {
+   "osm": "way/261735307",
+   "poly": [
+    [
+     -32.75,
+     -25.09
+    ],
+    [
+     -31.19,
+     -24.22
+    ],
+    [
+     -27.2,
+     -31.26
+    ],
+    [
+     -26.69,
+     -32.15
+    ],
+    [
+     39.23,
+     4.88
+    ],
+    [
+     38.76,
+     5.69
+    ],
+    [
+     34.69,
+     12.77
+    ],
+    [
+     36.24,
+     13.65
+    ],
+    [
+     34.95,
+     16.01
+    ],
+    [
+     29.64,
+     25.33
+    ],
+    [
+     28.09,
+     24.45
+    ],
+    [
+     24.28,
+     31.17
+    ],
+    [
+     23.57,
+     32.43
+    ],
+    [
+     -42.31,
+     -4.55
+    ],
+    [
+     -41.68,
+     -5.69
+    ],
+    [
+     -37.8,
+     -12.53
+    ],
+    [
+     -39.34,
+     -13.4
+    ]
+   ],
+   "top": 200.0,
+   "min": 0.0,
+   "areaM2": 2444,
+   "colour": "black",
+   "material": "glass"
+  },
+  {
+   "osm": "way/261735317",
+   "poly": [
+    [
+     -43.86,
+     -5.43
+    ],
+    [
+     -39.34,
+     -13.4
+    ],
+    [
+     -37.8,
+     -12.53
+    ],
+    [
+     -41.68,
+     -5.69
+    ],
+    [
+     -42.31,
+     -4.55
+    ]
+   ],
+   "top": 200.0,
+   "min": 0.0,
+   "areaM2": 16,
+   "roof_shape": "flat",
+   "colour": "white",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261735319",
+   "poly": [
+    [
+     34.69,
+     12.77
+    ],
+    [
+     38.76,
+     5.69
+    ],
+    [
+     39.23,
+     4.88
+    ],
+    [
+     40.74,
+     5.71
+    ],
+    [
+     36.24,
+     13.65
+    ]
+   ],
+   "top": 200.0,
+   "min": 0.0,
+   "areaM2": 16,
+   "roof_shape": "flat",
+   "colour": "white",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261735320",
+   "poly": [
+    [
+     -32.75,
+     -25.09
+    ],
+    [
+     -28.2,
+     -33.05
+    ],
+    [
+     -26.69,
+     -32.15
+    ],
+    [
+     -27.2,
+     -31.26
+    ],
+    [
+     -31.19,
+     -24.22
+    ]
+   ],
+   "top": 200.0,
+   "min": 0.0,
+   "areaM2": 16,
+   "roof_shape": "flat",
+   "colour": "white",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261735321",
+   "poly": [
+    [
+     23.57,
+     32.43
+    ],
+    [
+     24.28,
+     31.17
+    ],
+    [
+     28.09,
+     24.45
+    ],
+    [
+     29.64,
+     25.33
+    ],
+    [
+     25.12,
+     33.3
+    ]
+   ],
+   "top": 200.0,
+   "min": 0.0,
+   "areaM2": 16,
+   "roof_shape": "flat",
+   "colour": "white",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261735308",
+   "poly": [
+    [
+     39.23,
+     4.88
+    ],
+    [
+     40.74,
+     5.71
+    ],
+    [
+     45.66,
+     -2.88
+    ],
+    [
+     44.12,
+     -3.74
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 17,
+   "roof_shape": "skillion",
+   "roof_height": "73",
+   "colour": "white",
+   "roof_colour": "white"
+  },
+  {
+   "osm": "way/261735309",
+   "poly": [
+    [
+     44.12,
+     -3.74
+    ],
+    [
+     -21.8,
+     -40.78
+    ],
+    [
+     -26.69,
+     -32.15
+    ],
+    [
+     39.23,
+     4.88
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 750,
+   "roof_shape": "skillion",
+   "roof_height": "73",
+   "colour": "white",
+   "roof_colour": "black",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/261735310",
+   "poly": [
+    [
+     18.72,
+     41.13
+    ],
+    [
+     20.26,
+     41.99
+    ],
+    [
+     25.12,
+     33.3
+    ],
+    [
+     23.57,
+     32.43
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 18,
+   "roof_shape": "skillion",
+   "roof_height": "73",
+   "colour": "white",
+   "roof_colour": "white"
+  },
+  {
+   "osm": "way/261735311",
+   "poly": [
+    [
+     -28.2,
+     -33.05
+    ],
+    [
+     -26.69,
+     -32.15
+    ],
+    [
+     -21.8,
+     -40.78
+    ],
+    [
+     -23.36,
+     -41.64
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 17,
+   "roof_shape": "skillion",
+   "roof_height": "73",
+   "colour": "white",
+   "roof_colour": "white"
+  },
+  {
+   "osm": "way/261735312",
+   "poly": [
+    [
+     -48.75,
+     3.2
+    ],
+    [
+     -47.2,
+     4.06
+    ],
+    [
+     -42.31,
+     -4.55
+    ],
+    [
+     -43.86,
+     -5.43
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 18,
+   "roof_shape": "skillion",
+   "roof_height": "73",
+   "colour": "white",
+   "roof_colour": "white"
+  },
+  {
+   "osm": "way/261735315",
+   "poly": [
+    [
+     23.57,
+     32.43
+    ],
+    [
+     -42.31,
+     -4.55
+    ],
+    [
+     -47.2,
+     4.06
+    ],
+    [
+     18.72,
+     41.13
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 751,
+   "roof_shape": "skillion",
+   "roof_height": "73",
+   "colour": "white",
+   "roof_colour": "black",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/217115961",
+   "poly": [
+    [
+     -28.2,
+     -33.05
+    ],
+    [
+     -32.75,
+     -25.09
+    ],
+    [
+     -39.34,
+     -13.4
+    ],
+    [
+     -43.86,
+     -5.43
+    ],
+    [
+     -42.31,
+     -4.55
+    ],
+    [
+     23.57,
+     32.43
+    ],
+    [
+     25.12,
+     33.3
+    ],
+    [
+     29.64,
+     25.33
+    ],
+    [
+     36.24,
+     13.65
+    ],
+    [
+     40.74,
+     5.71
+    ],
+    [
+     39.23,
+     4.88
+    ],
+    [
+     -26.69,
+     -32.15
+    ]
+   ],
+   "top": 210.0,
+   "min": 200.0,
+   "areaM2": 2508,
+   "roof_shape": "flat",
+   "colour": "white",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261735313",
+   "poly": [
+    [
+     -42.31,
+     -4.55
+    ],
+    [
+     23.57,
+     32.43
+    ],
+    [
+     24.28,
+     31.17
+    ],
+    [
+     -41.68,
+     -5.69
+    ]
+   ],
+   "top": 210.0,
+   "min": 200.0,
+   "areaM2": 104,
+   "roof_shape": "flat",
+   "colour": "white",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261735314",
+   "poly": [
+    [
+     -26.69,
+     -32.15
+    ],
+    [
+     -27.2,
+     -31.26
+    ],
+    [
+     38.76,
+     5.69
+    ],
+    [
+     39.23,
+     4.88
+    ]
+   ],
+   "top": 210.0,
+   "min": 200.0,
+   "areaM2": 74,
+   "roof_shape": "flat",
+   "colour": "white",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.04,
+ "partsTopM": 210.0,
+ "wikidata": {
+  "id": "Q632019",
+  "label": "Solow Building",
+  "description": "Manhattan skyscraper",
+  "heightM": [
+   210.0
+  ],
+  "floors": [
+   50
+  ],
+  "year": "1974",
+  "architect": [
+   "Gordon Bunshaft"
+  ],
+  "style": [
+   "International Style"
+  ],
+  "images": [
+   "SolowBuilding.jpg",
+   "Solow Building green 9 2025 jeh.jpg"
+  ],
+  "commonsCategory": "Solow Building",
+  "enwiki": "Solow Building"
+ },
+ "wikipedia": {
+  "title": "Solow Building",
+  "infoboxImage": "Solow Building New York August 2012.jpg",
+  "infobox": {
+   "architect": "Gordon BunshaftSkidmore, Owings & Merrill",
+   "floor_count": "50",
+   "antenna_spire": "| roof =",
+   "completion_date": "1972"
+  },
+  "lead": "ngs & Merrill, it is west of Fifth Avenue between 57th and 58th Streets, overlooking the Plaza Hotel and Central Park. The building measures tall with 50 stories. 9 West 57th Street was developed by Sheldon Solow, who named the building after himself and continued to manage and own the building until his death in 2020. Since then, it has been owned by his son Stefan Soloviev.\nThe Solow Building's north and south facades curve inward from ground level to the 18th floor, where the tower rises upward to the 50th story. The north and south walls are made of gray-tinted glass, while the west and east facades are clad in travertine. The design was largely criticized upon the building's completion, with many architectural critics regarding the building as a disruptive presence on the skyline. There is a travertine plaza at ground level, with a red sculpture of the digit \"9\" on the 57th Street side. The first floor contains a private art collection and the basement includes the Brasserie 8 1/2 restaurant. The building contains about of rentable space.\nSolow acquired the building's site in the 1960s from numerous owners, including the Church of Jesus Christ of Latter-day Saints, which had originally planned its own skyscraper at the site. Construction of the Solow Building commenced in 1969, and Avon Products took up a third of the space, becoming the major tenant. Since opening, the Solow Building's office stories have been occupied for some of the highest rates in the city, being rented largely to law and financial firms. The lower stories were less successful; the basement was unused until 2000, when Brasserie 8 1/2 opened there. During his lifetime, Solow was obstinate about several aspects of the building's operation, and he was involved in several lawsuits against tenants.",
+  "sections": {
+   "Architecture": "9 West 57th Street was designed by Gordon Bunshaft of Skidmore, Owings and Merrill (SOM) and developed by Sheldon Solow. It was built by the Diesel Construction Company. When constructed, the building was also referred to as \"9 West\" and \"Tower 9\". The building is tall, with 50 stories. Weidlinger Associates was the structural engineer and Code Consultants Inc. was the code consultant.\nAccording to Solow, the building was designed to have \"magnificent views\" and areas for workers to relax because \"such surroundings attract and keep good workers to such a degree that corporate tenants are willing to pay premium rents to get them\". The building is distinguished by curved facades on its northern and southern elevations, which taper at higher stories. 9 West 57th Street was the first major structure in New York City to be developed with a sloped facade.",
+   "Form and facade": "The north and south facades curve inward from ground level to the 18th floor, where it rises upward to the 50th story. The building is narrower at the 18th floor than at ground level. The massing is similar to the W.R. Grace Building, completed around the same time; the initial, rejected design of the Solow Building was used for the Grace Building. The sloped design came from an early concept in which the elevators were placed outside the main structural core, though this idea was not feasible. Bunshaft instead decided to use curved facades on the north and south elevations, avoiding the need for rectangular setbacks. One author compared the curves to the face of a ski slope.\nThe north and south walls are made of gray-tinted glass. Immediately above the ground level, the north and south elevations end in a large gutter, which collects rainwater. Custom rails were installed on the facade for the window-washing scaffolds. The glass panels consist of windows as well as spandrels in between stories. The panels are attached to the superstructure by black gaskets made of neoprene.\nThe western and eastern facades are clad in tan bands of travertine limestone. On either side is a narrow window opening spanning several stories. The building's structural steel bracing crosses diagonally in front of these windows. The sections of the steel bracing in front of the windows are coated with black aluminum."
+  }
+ },
+ "heights": {
+  "layout": 205.0,
+  "parts": 210.0,
+  "wikidata": 210.0
+ }
+}

@@ -1,0 +1,367 @@
+{
+ "building": "b387",
+ "name": "Abington House",
+ "osmRef": "way/287697500",
+ "layout": {
+  "xz": [
+   -314.9,
+   211.3
+  ],
+  "heightM": 113.0,
+  "levels": 31,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    13.0,
+    37.5
+   ],
+   [
+    38.0,
+    -9.0
+   ],
+   [
+    -13.0,
+    -37.0
+   ],
+   [
+    -19.5,
+    -25.0
+   ],
+   [
+    -18.0,
+    -12.5
+   ],
+   [
+    8.0,
+    1.5
+   ],
+   [
+    -6.0,
+    27.0
+   ]
+  ],
+  "areaM2": 1973
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Abington House",
+  "addr:housenumber": "500",
+  "addr:street": "West 30th Street",
+  "building": "apartments",
+  "start_date": "2014",
+  "wikidata": "Q16001122"
+ },
+ "parts": [
+  {
+   "osm": "way/315281454",
+   "poly": [
+    [
+     2.63,
+     -23.93
+    ],
+    [
+     26.48,
+     -10.47
+    ],
+    [
+     29.38,
+     -8.83
+    ],
+    [
+     27.9,
+     -6.37
+    ],
+    [
+     19.91,
+     7.83
+    ],
+    [
+     8.88,
+     1.6
+    ],
+    [
+     -6.84,
+     -7.28
+    ]
+   ],
+   "top": 99.0,
+   "min": 0.0,
+   "areaM2": 588,
+   "roof_shape": "flat",
+   "colour": "#76513F",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315281457",
+   "poly": [
+    [
+     27.9,
+     -6.37
+    ],
+    [
+     32.24,
+     -3.93
+    ],
+    [
+     28.31,
+     2.98
+    ],
+    [
+     20.83,
+     16.11
+    ],
+    [
+     17.45,
+     22.06
+    ],
+    [
+     2.19,
+     13.35
+    ],
+    [
+     8.88,
+     1.6
+    ],
+    [
+     19.88,
+     7.81
+    ]
+   ],
+   "top": 81.0,
+   "min": 0.0,
+   "areaM2": 319,
+   "roof_shape": "flat",
+   "colour": "#76513F",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315281452",
+   "poly": [
+    [
+     2.63,
+     -23.93
+    ],
+    [
+     -6.84,
+     -7.28
+    ],
+    [
+     -8.69,
+     -8.33
+    ],
+    [
+     -10.74,
+     -9.47
+    ],
+    [
+     -12.04,
+     -10.2
+    ],
+    [
+     -2.56,
+     -26.86
+    ]
+   ],
+   "top": 63.0,
+   "min": 0.0,
+   "areaM2": 114,
+   "roof_shape": "flat",
+   "colour": "#76513F",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315281453",
+   "poly": [
+    [
+     2.19,
+     13.35
+    ],
+    [
+     -5.96,
+     27.86
+    ],
+    [
+     12.42,
+     37.99
+    ],
+    [
+     23.34,
+     17.5
+    ],
+    [
+     20.83,
+     16.11
+    ],
+    [
+     17.45,
+     22.06
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 363,
+   "roof_shape": "flat",
+   "colour": "#76513F",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315281455",
+   "poly": [
+    [
+     28.31,
+     2.98
+    ],
+    [
+     30.48,
+     4.11
+    ],
+    [
+     37.72,
+     -9.48
+    ],
+    [
+     28.67,
+     -14.48
+    ],
+    [
+     26.48,
+     -10.47
+    ],
+    [
+     29.38,
+     -8.83
+    ],
+    [
+     27.9,
+     -6.37
+    ],
+    [
+     32.24,
+     -3.93
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 87,
+   "roof_shape": "flat",
+   "colour": "#76513F",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315281451",
+   "poly": [
+    [
+     30.48,
+     4.11
+    ],
+    [
+     28.31,
+     2.98
+    ],
+    [
+     20.83,
+     16.11
+    ],
+    [
+     23.34,
+     17.5
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 40,
+   "roof_shape": "flat",
+   "colour": "#76513F",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315281456",
+   "poly": [
+    [
+     28.67,
+     -14.48
+    ],
+    [
+     -8.97,
+     -35.26
+    ],
+    [
+     -13.07,
+     -37.49
+    ],
+    [
+     -18.88,
+     -26.73
+    ],
+    [
+     -17.46,
+     -13.3
+    ],
+    [
+     -12.04,
+     -10.2
+    ],
+    [
+     -2.56,
+     -26.86
+    ],
+    [
+     2.63,
+     -23.93
+    ],
+    [
+     26.48,
+     -10.47
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 435,
+   "roof_shape": "flat",
+   "colour": "#76513F",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 99.0,
+ "wikidata": {
+  "id": "Q16001122",
+  "label": "Abington House",
+  "description": "building in New York City, New York, United States",
+  "floors": [
+   33
+  ],
+  "year": "2014",
+  "architect": [
+   "Robert A.M. Stern Architects"
+  ],
+  "images": [
+   "500 W 30th Street from south Sept 2014.jpg"
+  ],
+  "commonsCategory": "Abington House",
+  "enwiki": "Abington House"
+ },
+ "wikipedia": {
+  "title": "Abington House",
+  "infoboxImage": "500 W 30th Street from south Sept 2014.jpg",
+  "infobox": {
+   "architect": "Robert A.M. Stern Architects",
+   "floor_count": "33",
+   "top_floor": "|floor_count = 33",
+   "completion_date": "2014"
+  },
+  "lead": "Abington House (located at, and originally known as, 500 West 30th Street) is a residential building in Chelsea, in Manhattan, New York City just outside the Hudson Yards Redevelopment Project. There are 386 rental apartments at the building, located at the southwest corner of 30th Street and Tenth Avenue. Robert A.M. Stern Architects designed the building, and The Related Companies developed the building. There is about of rental space on the ground floor of the 33-story, -tall building; the building also has a pre-fabricated red brick facade. The building, the first to open in the area under the zoning of the Hudson Yards Redevelopment Project, has 78 permanent units. It started leasing in April 2014, two years after beginning construction in 2012."
+ },
+ "heights": {
+  "layout": 113.0,
+  "parts": 99.0
+ }
+}

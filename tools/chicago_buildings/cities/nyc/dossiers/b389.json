@@ -1,0 +1,106 @@
+{
+ "building": "b389",
+ "name": "The Alfred",
+ "osmRef": "way/265354530",
+ "layout": {
+  "xz": [
+   -48.5,
+   -223.0
+  ],
+  "heightM": 112.5,
+  "levels": 31,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    23.0,
+    1.0
+   ],
+   [
+    -13.5,
+    -19.0
+   ],
+   [
+    -23.5,
+    -1.0
+   ],
+   [
+    13.0,
+    19.0
+   ]
+  ],
+  "areaM2": 857
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Alfred",
+  "addr:housenumber": "161",
+  "addr:street": "West 61st Street",
+  "building": "apartments",
+  "height": "112.7",
+  "building:levels": "37",
+  "start_date": "1987",
+  "building:colour": "brown",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/688709915",
+   "poly": [
+    [
+     -9.54,
+     -14.27
+    ],
+    [
+     -17.32,
+     -0.33
+    ],
+    [
+     9.92,
+     14.76
+    ],
+    [
+     17.7,
+     0.82
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 497,
+   "roof_shape": "hipped",
+   "roof_colour": "black"
+  },
+  {
+   "osm": "way/688709916",
+   "poly": [
+    [
+     -7.42,
+     -8.0
+    ],
+    [
+     -10.64,
+     -2.12
+    ],
+    [
+     8.49,
+     8.22
+    ],
+    [
+     11.63,
+     2.64
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 143,
+   "roof_shape": "flat"
+  }
+ ],
+ "partsCoverage": 0.75,
+ "partsTopM": null,
+ "heights": {
+  "layout": 112.5,
+  "osm": 112.7
+ }
+}

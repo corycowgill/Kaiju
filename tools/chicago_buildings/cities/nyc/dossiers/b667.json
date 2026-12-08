@@ -1,0 +1,674 @@
+{
+ "building": "b667",
+ "name": "The Roosevelt Hotel",
+ "osmRef": "way/164645790",
+ "layout": {
+  "xz": [
+   98.3,
+   147.7
+  ],
+  "heightM": 75.5,
+  "levels": 21,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    44.0,
+    -11.0
+   ],
+   [
+    -14.0,
+    -43.5
+   ],
+   [
+    -44.0,
+    11.0
+   ],
+   [
+    14.0,
+    43.0
+   ]
+  ],
+  "areaM2": 4114
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Roosevelt Hotel",
+  "addr:housenumber": "45",
+  "addr:street": "East 45th Street",
+  "building": "hotel",
+  "start_date": "1924",
+  "wikidata": "Q7761492",
+  "wikipedia": "en:Roosevelt Hotel (Manhattan)",
+  "website": "https://www.theroosevelthotel.com/",
+  "amenity": "social_facility"
+ },
+ "parts": [
+  {
+   "osm": "way/291178999",
+   "poly": [
+    [
+     8.9,
+     -10.83
+    ],
+    [
+     8.25,
+     -9.65
+    ],
+    [
+     5.48,
+     -4.68
+    ],
+    [
+     -0.76,
+     6.57
+    ],
+    [
+     -5.65,
+     3.88
+    ],
+    [
+     -10.83,
+     1.02
+    ],
+    [
+     -1.16,
+     -16.38
+    ]
+   ],
+   "top": 72.0,
+   "min": 0.0,
+   "areaM2": 229,
+   "roof_shape": "flat",
+   "colour": "#997F71",
+   "material": "brick",
+   "roof_colour": "#676F72",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291179001",
+   "poly": [
+    [
+     -1.49,
+     -22.52
+    ],
+    [
+     6.55,
+     -18.09
+    ],
+    [
+     3.36,
+     -12.34
+    ],
+    [
+     -5.65,
+     3.88
+    ],
+    [
+     -7.06,
+     6.42
+    ],
+    [
+     -9.81,
+     11.36
+    ],
+    [
+     -12.97,
+     17.05
+    ],
+    [
+     -21.0,
+     12.62
+    ]
+   ],
+   "top": 71.5,
+   "min": 0.0,
+   "areaM2": 369,
+   "roof_shape": "hipped",
+   "roof_height": "3",
+   "colour": "#997F71",
+   "material": "brick",
+   "roof_colour": "#91796F",
+   "roof_material": "roof_tiles"
+  },
+  {
+   "osm": "way/291178982",
+   "poly": [
+    [
+     -2.92,
+     -28.22
+    ],
+    [
+     -26.64,
+     14.5
+    ],
+    [
+     -0.16,
+     29.09
+    ],
+    [
+     5.12,
+     19.59
+    ],
+    [
+     -9.81,
+     11.36
+    ],
+    [
+     -7.06,
+     6.42
+    ],
+    [
+     -5.65,
+     3.88
+    ],
+    [
+     3.36,
+     -12.34
+    ],
+    [
+     8.25,
+     -9.65
+    ],
+    [
+     18.19,
+     -4.16
+    ],
+    [
+     23.48,
+     -13.66
+    ]
+   ],
+   "top": 68.0,
+   "min": 0.0,
+   "areaM2": 1014,
+   "roof_shape": "hipped",
+   "roof_height": "3",
+   "colour": "#997F71",
+   "material": "brick",
+   "roof_colour": "#91796F",
+   "roof_material": "roof_tiles"
+  },
+  {
+   "osm": "way/291178986",
+   "poly": [
+    [
+     5.12,
+     19.59
+    ],
+    [
+     6.19,
+     20.18
+    ],
+    [
+     4.77,
+     22.7
+    ],
+    [
+     -1.03,
+     33.15
+    ],
+    [
+     -33.21,
+     15.41
+    ],
+    [
+     -26.99,
+     4.22
+    ],
+    [
+     -23.25,
+     -2.51
+    ],
+    [
+     -15.6,
+     -16.3
+    ],
+    [
+     -11.87,
+     -23.01
+    ],
+    [
+     -5.64,
+     -34.24
+    ],
+    [
+     26.66,
+     -16.44
+    ],
+    [
+     20.87,
+     -5.99
+    ],
+    [
+     19.46,
+     -3.46
+    ],
+    [
+     18.19,
+     -4.16
+    ],
+    [
+     23.48,
+     -13.66
+    ],
+    [
+     -2.92,
+     -28.22
+    ],
+    [
+     -26.64,
+     14.5
+    ],
+    [
+     -0.16,
+     29.09
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 580,
+   "roof_shape": "flat",
+   "colour": "#997F71",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291178994",
+   "poly": [
+    [
+     -1.03,
+     33.15
+    ],
+    [
+     -2.4,
+     35.78
+    ],
+    [
+     -44.6,
+     12.53
+    ],
+    [
+     -36.94,
+     -1.27
+    ],
+    [
+     -26.99,
+     4.22
+    ],
+    [
+     -33.21,
+     15.41
+    ]
+   ],
+   "top": 53.0,
+   "min": 0.0,
+   "areaM2": 288,
+   "roof_shape": "flat",
+   "colour": "#997F71",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291179000",
+   "poly": [
+    [
+     28.01,
+     -19.03
+    ],
+    [
+     26.66,
+     -16.44
+    ],
+    [
+     -5.64,
+     -34.24
+    ],
+    [
+     -11.87,
+     -23.01
+    ],
+    [
+     -21.84,
+     -28.51
+    ],
+    [
+     -14.19,
+     -42.29
+    ],
+    [
+     -3.59,
+     -36.55
+    ]
+   ],
+   "top": 53.0,
+   "min": 0.0,
+   "areaM2": 289,
+   "roof_shape": "flat",
+   "colour": "#997F71",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291179002",
+   "poly": [
+    [
+     -0.76,
+     6.57
+    ],
+    [
+     -5.65,
+     3.88
+    ],
+    [
+     -7.06,
+     6.42
+    ],
+    [
+     -23.25,
+     -2.51
+    ],
+    [
+     -33.2,
+     -8.0
+    ],
+    [
+     -25.54,
+     -21.78
+    ],
+    [
+     -15.6,
+     -16.3
+    ],
+    [
+     5.48,
+     -4.68
+    ]
+   ],
+   "top": 53.0,
+   "min": 0.0,
+   "areaM2": 543,
+   "roof_shape": "flat",
+   "colour": "#997F71",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291178991",
+   "poly": [
+    [
+     20.87,
+     -5.99
+    ],
+    [
+     33.5,
+     0.98
+    ],
+    [
+     39.3,
+     -9.47
+    ],
+    [
+     26.66,
+     -16.44
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 172,
+   "roof_shape": "flat",
+   "colour": "#997F71",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291178993",
+   "poly": [
+    [
+     -1.03,
+     33.15
+    ],
+    [
+     11.61,
+     40.11
+    ],
+    [
+     17.41,
+     29.66
+    ],
+    [
+     4.77,
+     22.7
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 172,
+   "roof_shape": "flat",
+   "colour": "#997F71",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291178996",
+   "poly": [
+    [
+     19.46,
+     -3.46
+    ],
+    [
+     34.41,
+     4.99
+    ],
+    [
+     43.16,
+     -10.77
+    ],
+    [
+     28.01,
+     -19.03
+    ],
+    [
+     26.66,
+     -16.44
+    ],
+    [
+     20.87,
+     -5.99
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 307,
+   "roof_shape": "flat",
+   "colour": "#997F71",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291178998",
+   "poly": [
+    [
+     -2.4,
+     35.78
+    ],
+    [
+     -1.03,
+     33.15
+    ],
+    [
+     4.77,
+     22.7
+    ],
+    [
+     6.19,
+     20.18
+    ],
+    [
+     21.38,
+     28.44
+    ],
+    [
+     12.69,
+     44.1
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 309,
+   "roof_shape": "flat",
+   "colour": "#997F71",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291178984",
+   "poly": [
+    [
+     -0.76,
+     6.57
+    ],
+    [
+     -5.65,
+     3.88
+    ],
+    [
+     -7.06,
+     6.42
+    ],
+    [
+     -9.81,
+     11.36
+    ],
+    [
+     5.12,
+     19.59
+    ],
+    [
+     6.19,
+     20.18
+    ],
+    [
+     21.38,
+     28.44
+    ],
+    [
+     34.41,
+     4.99
+    ],
+    [
+     19.46,
+     -3.46
+    ],
+    [
+     18.19,
+     -4.16
+    ],
+    [
+     8.25,
+     -9.65
+    ],
+    [
+     5.48,
+     -4.68
+    ]
+   ],
+   "top": 16.0,
+   "min": 0.0,
+   "areaM2": 858,
+   "roof_shape": "flat",
+   "colour": "#997F71",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291178988",
+   "poly": [
+    [
+     -36.94,
+     -1.27
+    ],
+    [
+     -33.2,
+     -8.0
+    ],
+    [
+     -23.25,
+     -2.51
+    ],
+    [
+     -26.99,
+     4.22
+    ]
+   ],
+   "top": 16.0,
+   "min": 0.0,
+   "areaM2": 87,
+   "roof_shape": "flat",
+   "colour": "#997F71",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291178989",
+   "poly": [
+    [
+     -25.54,
+     -21.78
+    ],
+    [
+     -15.6,
+     -16.3
+    ],
+    [
+     -11.87,
+     -23.01
+    ],
+    [
+     -21.84,
+     -28.51
+    ]
+   ],
+   "top": 16.0,
+   "min": 0.0,
+   "areaM2": 87,
+   "roof_shape": "flat",
+   "colour": "#997F71",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.29,
+ "partsTopM": 72.0,
+ "wikidata": {
+  "id": "Q7761492",
+  "label": "The Roosevelt Hotel",
+  "description": "hotel in Manhattan, New York City",
+  "year": "1924",
+  "architect": [
+   "George B. Post"
+  ],
+  "images": [
+   "Roosevelt Hotel.jpg"
+  ],
+  "commonsCategory": "The Roosevelt Hotel (Manhattan)",
+  "enwiki": "Roosevelt Hotel (Manhattan)"
+ },
+ "wikipedia": {
+  "title": "Roosevelt Hotel (Manhattan)",
+  "infoboxImage": "Roosevelt Hotel.jpg",
+  "infobox": {
+   "architect": "William Stone Post; George B. Post & Sons",
+   "floor_count": "| height ="
+  },
+  "lead": "torical American buildings. The Roosevelt Hotel is one of several large hotels developed around Grand Central Terminal as part of Terminal City. Since 2000, Pakistan International Airlines (PIA) has owned the structure.\nThe building contains setbacks to comply with the 1916 Zoning Resolution, as well as light courts above the third story on Madison Avenue. The hotel was mostly constructed above Grand Central Terminal's railroad tracks, and different structural frameworks were used in the lower and upper stories. The ground level largely contained stores, and the lobby, dining rooms, and other public rooms were one floor above ground. The third through 18th floors contained 1,025 rooms. When the Roosevelt opened, it contained several novel features, including a kennel for guests' pets, a child-care service, and an in-house doctor.\nThe Roosevelt Hotel opened on September 22, 1924, and was originally operated by New York United Hotels Inc., a subsidiary of the United Hotels Company. After New York United Hotels went bankrupt in 1934, Roosevelt Hotels Inc. took over the hotel. Hilton Hotels took over management of the Roosevelt in 1943, eventually acquiring full ownership of the hotel, and sold it to the Hotel Corporation of America in 1956 following an antitrust lawsuit. Realty Hotels, a holding company run by the New York Central, took over the hotel in 1964. Paul Milstein acquired the hotel in 1978 and leased the hotel to PIA the following year. PIA and Prince Faisal bin Khalid bin Abdulaziz Al Saud bought the hotel in 2000, and PIA then acquired Prince Faisal's ownership stake. The hotel closed in 2020 due to continued financial losses associated with the COVID-19 pandemic. It reopened in 2023 as a shelter for asylum seekers, in which capacity it operated for two years.",
+  "sections": {
+   "Architecture": "The Roosevelt Hotel was designed by William Stone Post of the architectural firm of George B. Post & Son for its original operator, the United Hotels Company. The hotel building is 19 stories high, and there are also three basement levels. Some contemporary sources describe the hotel as being 22 stories high, although this figure includes mezzanines and the ground story. According to plans published by Architecture and Building magazine, the hotel building is tall.",
+   "Form and facade": "The hotel building contains setbacks to comply with the 1916 Zoning Resolution; it was one of the first major hotels in New York City to be developed after the resolution was enacted. The first three stories of the hotel occupy nearly the entire site. To the west, on the Madison Avenue elevation of the facade, there are two light courts above the third story, and there is a setback above the 18th story. To the east, on the Vanderbilt Avenue elevation, there is a light court at the center, as well as setbacks above the 11th, 15th, and 18th stories. On the 12th story, the rooms on the eastern wing contained French doors, which opened out onto roof gardens. Many of the rooms on the 16th through 18th stories also opened onto roof gardens.\nWhen the Roosevelt opened, it was characterized as having an Italian Renaissance Revival-style exterior. The hotel has a facade of Indiana limestone with terracotta trim, while the main exterior walls are made of light colored brick. The main entrance to the hotel was placed on 45th Street, though there were additional guest entrances on 46th Street and on Vanderbilt Avenue. Near the northern end of the Vanderbilt Avenue elevation was a service entrance. The ground level contained storefronts on three sides. The lowest horizontal course of the facade is made of black Belgian marble. The walls of the first story are made of grand antique marble from southern France, framing the storefronts. One contemporary writer described the ground-level store"
+  }
+ },
+ "heights": {
+  "layout": 75.5,
+  "parts": 72.0
+ }
+}

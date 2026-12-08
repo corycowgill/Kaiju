@@ -1,0 +1,66 @@
+{
+ "id": "stavros_niarchos_foundation_library",
+ "building": "b1657",
+ "name": "Stavros Niarchos Foundation Library",
+ "address": "455 5th Avenue",
+ "replaces": [
+  "b1657"
+ ],
+ "heightM": 31.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b89a78",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     38.5,
+     -13.5
+    ],
+    [
+     -9.0,
+     -40.0
+    ],
+    [
+     -26.0,
+     -9.0
+    ],
+    [
+     0.5,
+     5.5
+    ],
+    [
+     2.5,
+     2.0
+    ],
+    [
+     16.5,
+     9.5
+    ],
+    [
+     2.0,
+     36.0
+    ],
+    [
+     9.0,
+     39.5
+    ]
+   ],
+   "min": 0,
+   "top": 31.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265424467",
+  "Wikidata Q69968634",
+  "Wikipedia: Stavros Niarchos Foundation Library"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

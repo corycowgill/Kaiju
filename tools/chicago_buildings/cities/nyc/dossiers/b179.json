@@ -1,0 +1,240 @@
+{
+ "building": "b179",
+ "name": "Biltmore Tower",
+ "osmRef": "way/163480139",
+ "layout": {
+  "xz": [
+   -67.3,
+   21.6
+  ],
+  "heightM": 155.5,
+  "levels": 43,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    23.0,
+    -11.5
+   ],
+   [
+    -3.0,
+    -25.5
+   ],
+   [
+    -23.5,
+    11.5
+   ],
+   [
+    3.0,
+    26.0
+   ]
+  ],
+  "areaM2": 1266
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Biltmore Tower",
+  "addr:street": "47th West Street",
+  "building": "apartments",
+  "height": "15",
+  "start_date": "2003",
+  "building:colour": "#CCC1A5",
+  "roof:shape": "flat",
+  "wikidata": "Q4913634",
+  "website": "https://www.thebiltmoreny.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/283473323",
+   "poly": [
+    [
+     6.17,
+     -8.99
+    ],
+    [
+     13.04,
+     -5.35
+    ],
+    [
+     3.27,
+     12.94
+    ],
+    [
+     -3.6,
+     9.3
+    ]
+   ],
+   "top": 168.0,
+   "min": 0.0,
+   "areaM2": 161,
+   "roof_shape": "flat",
+   "colour": "#CCC1A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/283473321",
+   "poly": [
+    [
+     6.28,
+     -19.5
+    ],
+    [
+     2.33,
+     -12.38
+    ],
+    [
+     0.77,
+     -13.24
+    ],
+    [
+     -11.97,
+     9.75
+    ],
+    [
+     -10.41,
+     11.22
+    ],
+    [
+     -9.05,
+     12.51
+    ],
+    [
+     5.44,
+     20.48
+    ],
+    [
+     5.93,
+     20.75
+    ],
+    [
+     19.51,
+     -3.74
+    ],
+    [
+     21.14,
+     -6.68
+    ],
+    [
+     20.69,
+     -6.93
+    ],
+    [
+     20.94,
+     -7.4
+    ],
+    [
+     22.66,
+     -10.5
+    ]
+   ],
+   "top": 164.0,
+   "min": 0.0,
+   "areaM2": 725,
+   "roof_shape": "flat",
+   "colour": "#CCC1A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/283473324",
+   "poly": [
+    [
+     5.44,
+     20.48
+    ],
+    [
+     -9.05,
+     12.51
+    ],
+    [
+     -10.41,
+     11.22
+    ],
+    [
+     -12.74,
+     15.56
+    ],
+    [
+     3.38,
+     24.48
+    ]
+   ],
+   "top": 122.0,
+   "min": 0.0,
+   "areaM2": 83,
+   "roof_shape": "flat",
+   "colour": "#CCC1A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/163480139",
+   "poly": [
+    [
+     -2.71,
+     -24.68
+    ],
+    [
+     -23.37,
+     12.33
+    ],
+    [
+     -1.89,
+     24.06
+    ],
+    [
+     3.01,
+     26.74
+    ],
+    [
+     5.93,
+     20.75
+    ],
+    [
+     19.51,
+     -3.74
+    ],
+    [
+     21.14,
+     -6.68
+    ],
+    [
+     20.69,
+     -6.93
+    ],
+    [
+     20.94,
+     -7.4
+    ],
+    [
+     22.66,
+     -10.5
+    ],
+    [
+     6.28,
+     -19.5
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 1249,
+   "roof_shape": "flat",
+   "colour": "#CCC1A5",
+   "roof_material": "concrete",
+   "name": "Biltmore Tower"
+  }
+ ],
+ "partsCoverage": 1.75,
+ "partsTopM": 168.0,
+ "wikidata": {
+  "id": "Q4913634",
+  "label": "Biltmore Tower",
+  "description": "Apartment building in Manhattan",
+  "images": [
+   "Biltmore Tower 2024 jeh.jpg"
+  ]
+ },
+ "heights": {
+  "layout": 155.5,
+  "osm": 15.0,
+  "parts": 168.0
+ }
+}

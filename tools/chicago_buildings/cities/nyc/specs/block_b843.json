@@ -1,0 +1,72 @@
+{
+ "id": "block_b843",
+ "building": "b843",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b843"
+ ],
+ "heightM": 71.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -38.5,
+     -5.5
+    ],
+    [
+     -10.5,
+     9.5
+    ],
+    [
+     -8.5,
+     8.0
+    ],
+    [
+     -4.0,
+     12.0
+    ],
+    [
+     -2.0,
+     11.0
+    ],
+    [
+     0.5,
+     12.5
+    ],
+    [
+     0.0,
+     15.0
+    ],
+    [
+     26.0,
+     28.0
+    ],
+    [
+     38.5,
+     5.5
+    ],
+    [
+     -26.0,
+     -28.5
+    ]
+   ],
+   "min": 0,
+   "top": 71.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265302141"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

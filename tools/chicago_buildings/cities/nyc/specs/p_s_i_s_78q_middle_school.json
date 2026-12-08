@@ -1,0 +1,71 @@
+{
+ "id": "p_s_i_s_78q_middle_school",
+ "building": "b286",
+ "name": "P.S.  / I.S. 78Q - Middle School",
+ "address": "46-08 5th Street",
+ "replaces": [
+  "b286"
+ ],
+ "heightM": 130.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -24.0
+    ],
+    [
+     -14.0,
+     -21.5
+    ],
+    [
+     -19.0,
+     -25.0
+    ],
+    [
+     -15.0,
+     3.0
+    ],
+    [
+     1.0,
+     7.0
+    ],
+    [
+     -2.0,
+     20.0
+    ],
+    [
+     9.5,
+     23.0
+    ],
+    [
+     13.5,
+     8.5
+    ],
+    [
+     22.5,
+     11.0
+    ],
+    [
+     22.5,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 130.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/281336899"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

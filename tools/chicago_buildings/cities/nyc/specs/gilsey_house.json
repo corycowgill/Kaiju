@@ -1,0 +1,102 @@
+{
+ "id": "gilsey_house",
+ "building": "b1662",
+ "name": "Gilsey House",
+ "address": "",
+ "replaces": [
+  "b1662"
+ ],
+ "heightM": 37.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -8.5,
+     -21.0
+    ],
+    [
+     -26.5,
+     -18.5
+    ],
+    [
+     -34.5,
+     -23.0
+    ],
+    [
+     -37.0,
+     -7.0
+    ],
+    [
+     -35.5,
+     -2.5
+    ],
+    [
+     -23.0,
+     4.5
+    ],
+    [
+     -17.0,
+     5.0
+    ],
+    [
+     30.0,
+     31.0
+    ],
+    [
+     42.5,
+     7.5
+    ],
+    [
+     38.0,
+     5.0
+    ],
+    [
+     33.0,
+     14.0
+    ],
+    [
+     30.0,
+     12.5
+    ],
+    [
+     33.5,
+     6.0
+    ],
+    [
+     30.5,
+     4.0
+    ],
+    [
+     29.0,
+     7.0
+    ],
+    [
+     24.5,
+     6.5
+    ],
+    [
+     28.5,
+     -0.5
+    ]
+   ],
+   "min": 0,
+   "top": 37.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265042587",
+  "Wikidata Q5562592",
+  "Wikipedia: Gilsey House"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

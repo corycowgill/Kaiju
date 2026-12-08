@@ -1,0 +1,69 @@
+{
+ "building": "b1176",
+ "name": "Evolution Muay Thai",
+ "osmRef": "way/248143725",
+ "layout": {
+  "xz": [
+   -115.5,
+   373.0
+  ],
+  "heightM": 48.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x8 (area-weighted)",
+  "footprint": [
+   [
+    -7.5,
+    13.0
+   ],
+   [
+    -5.0,
+    8.5
+   ],
+   [
+    2.0,
+    12.0
+   ],
+   [
+    0.0,
+    16.0
+   ],
+   [
+    14.0,
+    23.0
+   ],
+   [
+    47.5,
+    23.0
+   ],
+   [
+    53.0,
+    12.5
+   ],
+   [
+    -39.0,
+    -38.5
+   ],
+   [
+    -52.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 2711
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Evolution Muay Thai",
+  "addr:housenumber": "12",
+  "addr:street": "West 27th Street",
+  "building": "yes",
+  "height": "80.1",
+  "website": "https://evolutionmuaythai.com/",
+  "amenity": "dojo"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 48.5,
+  "osm": 80.1
+ }
+}

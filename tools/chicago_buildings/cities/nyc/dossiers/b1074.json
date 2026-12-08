@@ -1,0 +1,127 @@
+{
+ "building": "b1074",
+ "name": "Courtyard Marriot",
+ "osmRef": "way/264685147",
+ "layout": {
+  "xz": [
+   -145.2,
+   291.3
+  ],
+  "heightM": 52.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -38.0,
+    -40.0
+   ],
+   [
+    -54.5,
+    -11.5
+   ],
+   [
+    39.0,
+    40.5
+   ],
+   [
+    53.5,
+    14.5
+   ],
+   [
+    26.5,
+    -0.5
+   ],
+   [
+    23.5,
+    4.5
+   ],
+   [
+    16.5,
+    0.5
+   ],
+   [
+    18.0,
+    -2.0
+   ],
+   [
+    -22.5,
+    -23.0
+   ],
+   [
+    -19.0,
+    -29.5
+   ]
+  ],
+  "areaM2": 3040
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Courtyard Marriot",
+  "addr:housenumber": "135",
+  "addr:street": "West 30th Street",
+  "building": "commercial",
+  "website": "https://www.marriott.com/nycce",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/380550707",
+   "poly": [
+    [
+     23.51,
+     5.45
+    ],
+    [
+     50.67,
+     20.57
+    ],
+    [
+     42.32,
+     35.48
+    ],
+    [
+     15.15,
+     20.37
+    ]
+   ],
+   "top": 77.0,
+   "min": 0.0,
+   "areaM2": 531
+  },
+  {
+   "osm": "way/380550708",
+   "poly": [
+    [
+     23.51,
+     5.45
+    ],
+    [
+     26.39,
+     0.18
+    ],
+    [
+     39.74,
+     7.59
+    ],
+    [
+     53.57,
+     15.25
+    ],
+    [
+     50.67,
+     20.57
+    ]
+   ],
+   "top": 7.0,
+   "min": 0.0,
+   "areaM2": 187
+  }
+ ],
+ "partsCoverage": 0.24,
+ "partsTopM": 77.0,
+ "heights": {
+  "layout": 52.0,
+  "parts": 77.0
+ }
+}

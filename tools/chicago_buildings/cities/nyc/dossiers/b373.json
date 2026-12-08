@@ -1,0 +1,115 @@
+{
+ "building": "b373",
+ "name": "325 Lexington Avenue",
+ "osmRef": "way/281548508",
+ "layout": {
+  "xz": [
+   95.2,
+   273.0
+  ],
+  "heightM": 115.5,
+  "levels": 32,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    15.0,
+    -2.0
+   ],
+   [
+    -3.5,
+    -12.0
+   ],
+   [
+    -4.5,
+    -9.5
+   ],
+   [
+    -7.5,
+    -11.0
+   ],
+   [
+    -14.5,
+    1.5
+   ],
+   [
+    6.5,
+    13.5
+   ]
+  ],
+  "areaM2": 411
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "325 Lexington Avenue",
+  "addr:housenumber": "325",
+  "addr:street": "Lexington Avenue",
+  "building": "apartments"
+ },
+ "parts": [
+  {
+   "osm": "way/281548507",
+   "poly": [
+    [
+     -4.88,
+     -9.15
+    ],
+    [
+     -12.28,
+     3.87
+    ],
+    [
+     2.51,
+     12.23
+    ],
+    [
+     6.06,
+     14.24
+    ],
+    [
+     13.47,
+     1.22
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 316,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281548506",
+   "poly": [
+    [
+     -4.88,
+     -9.15
+    ],
+    [
+     -6.97,
+     -10.33
+    ],
+    [
+     -14.38,
+     2.69
+    ],
+    [
+     -12.28,
+     3.87
+    ]
+   ],
+   "top": 16.0,
+   "min": 0.0,
+   "areaM2": 36,
+   "roof_shape": "flat",
+   "colour": "darkgray",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.86,
+ "partsTopM": 120.0,
+ "heights": {
+  "layout": 115.5,
+  "parts": 120.0
+ }
+}

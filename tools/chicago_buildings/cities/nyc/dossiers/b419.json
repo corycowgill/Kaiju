@@ -1,0 +1,453 @@
+{
+ "building": "b419",
+ "name": "",
+ "osmRef": "way/265884391",
+ "layout": {
+  "xz": [
+   173.9,
+   135.0
+  ],
+  "heightM": 108.0,
+  "levels": 30,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -4.5,
+    32.0
+   ],
+   [
+    6.0,
+    13.0
+   ],
+   [
+    15.0,
+    18.0
+   ],
+   [
+    34.0,
+    -15.5
+   ],
+   [
+    -4.0,
+    -36.5
+   ],
+   [
+    -33.5,
+    16.0
+   ]
+  ],
+  "areaM2": 2386
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "525",
+  "addr:street": "Lexington Avenue",
+  "building": "yes",
+  "wikidata": "Q47321203",
+  "wikipedia": "en:525 Lexington Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/301905555",
+   "poly": [
+    [
+     -1.93,
+     -25.27
+    ],
+    [
+     7.17,
+     -20.26
+    ],
+    [
+     4.47,
+     -15.4
+    ],
+    [
+     -0.31,
+     -6.81
+    ],
+    [
+     -1.45,
+     -4.76
+    ],
+    [
+     -10.54,
+     -9.78
+    ]
+   ],
+   "top": 118.4,
+   "min": 0.0,
+   "areaM2": 184
+  },
+  {
+   "osm": "way/301905558",
+   "poly": [
+    [
+     -3.24,
+     -31.45
+    ],
+    [
+     -16.91,
+     -6.82
+    ],
+    [
+     2.7,
+     4.0
+    ],
+    [
+     6.58,
+     -3.01
+    ],
+    [
+     -0.31,
+     -6.81
+    ],
+    [
+     4.47,
+     -15.4
+    ],
+    [
+     11.36,
+     -11.59
+    ],
+    [
+     16.38,
+     -20.63
+    ]
+   ],
+   "top": 105.0,
+   "min": 0.0,
+   "areaM2": 554
+  },
+  {
+   "osm": "way/301905553",
+   "poly": [
+    [
+     -15.09,
+     6.31
+    ],
+    [
+     -9.66,
+     9.32
+    ],
+    [
+     -12.08,
+     13.66
+    ],
+    [
+     -17.51,
+     10.66
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 31,
+   "roof_shape": "flat",
+   "colour": "#6F7F7C",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/301905550",
+   "poly": [
+    [
+     -20.01,
+     -1.85
+    ],
+    [
+     -6.66,
+     5.45
+    ],
+    [
+     -9.56,
+     10.72
+    ],
+    [
+     -9.19,
+     12.99
+    ],
+    [
+     -7.45,
+     13.95
+    ],
+    [
+     -11.97,
+     22.07
+    ],
+    [
+     -17.94,
+     18.78
+    ],
+    [
+     -21.18,
+     16.99
+    ],
+    [
+     -17.89,
+     11.07
+    ],
+    [
+     -25.0,
+     7.19
+    ]
+   ],
+   "top": 81.0,
+   "min": 0.0,
+   "areaM2": 238,
+   "roof_shape": "flat",
+   "colour": "#6F7F7C",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/301905556",
+   "poly": [
+    [
+     -25.0,
+     7.19
+    ],
+    [
+     -28.97,
+     14.39
+    ],
+    [
+     -28.44,
+     16.79
+    ],
+    [
+     -19.51,
+     21.62
+    ],
+    [
+     -17.94,
+     18.78
+    ],
+    [
+     -21.18,
+     16.99
+    ],
+    [
+     -17.89,
+     11.07
+    ]
+   ],
+   "top": 73.0,
+   "min": 0.0,
+   "areaM2": 92,
+   "roof_shape": "flat",
+   "colour": "#6F7F7C",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/301905551",
+   "poly": [
+    [
+     -22.17,
+     -3.1
+    ],
+    [
+     -20.01,
+     -1.85
+    ],
+    [
+     -6.66,
+     5.45
+    ],
+    [
+     -3.62,
+     7.14
+    ],
+    [
+     6.59,
+     12.74
+    ],
+    [
+     5.92,
+     13.98
+    ],
+    [
+     15.13,
+     19.1
+    ],
+    [
+     21.56,
+     7.53
+    ],
+    [
+     33.9,
+     -14.67
+    ],
+    [
+     -4.02,
+     -35.76
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 1633
+  },
+  {
+   "osm": "way/301905557",
+   "poly": [
+    [
+     -14.7,
+     27.08
+    ],
+    [
+     -4.54,
+     32.79
+    ],
+    [
+     5.92,
+     13.98
+    ],
+    [
+     6.59,
+     12.74
+    ],
+    [
+     -3.62,
+     7.14
+    ],
+    [
+     -7.45,
+     13.95
+    ],
+    [
+     -11.97,
+     22.07
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 267
+  },
+  {
+   "osm": "way/301905552",
+   "poly": [
+    [
+     -22.17,
+     -3.1
+    ],
+    [
+     -32.49,
+     15.47
+    ],
+    [
+     -31.95,
+     17.56
+    ],
+    [
+     -14.7,
+     27.08
+    ],
+    [
+     -11.97,
+     22.07
+    ],
+    [
+     -17.94,
+     18.78
+    ],
+    [
+     -19.51,
+     21.62
+    ],
+    [
+     -28.44,
+     16.79
+    ],
+    [
+     -28.97,
+     14.39
+    ],
+    [
+     -25.0,
+     7.19
+    ],
+    [
+     -20.01,
+     -1.85
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 125,
+   "roof_shape": "flat",
+   "colour": "#6F7F7C",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/301905554",
+   "poly": [
+    [
+     -6.66,
+     5.45
+    ],
+    [
+     -9.56,
+     10.72
+    ],
+    [
+     -9.19,
+     12.99
+    ],
+    [
+     -7.45,
+     13.95
+    ],
+    [
+     -3.62,
+     7.14
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "colour": "#6F7F7C",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.32,
+ "partsTopM": 118.4,
+ "wikidata": {
+  "id": "Q47321203",
+  "label": "New York Marriott East Side",
+  "description": "hotel in New York City",
+  "floors": [
+   35
+  ],
+  "year": "1923",
+  "architect": [
+   "Arthur Loomis Harmon"
+  ],
+  "commonsCategory": "New York Marriott East Side",
+  "enwiki": "525 Lexington Avenue"
+ },
+ "wikipedia": {
+  "title": "525 Lexington Avenue",
+  "infoboxImage": "FOUND_Study_Turtle_Bay_at_525_Lex.jpg",
+  "infobox": {
+   "architect": "Arthur Loomis Harmon",
+   "architecture_firm": "| developer = James T. Lee",
+   "architectural_style": "Romanesque Revival, other",
+   "floor_count": "35",
+   "completion_date": "1923",
+   "material": "| size ="
+  },
+  "lead": "pened, the hotel featured numerous amenities similar to those in a clubhouse, such as a gymnasium, a bowling alley, Victorian-style Turkish baths, a swimming pool, a barber, squash courts, and billiard tables. The upper stories originally contained 1,200 rooms, which was decreased to about 650 rooms in the late 1970s, as well as outdoor terraces on the 15th and 31st floors. The Shelton Hotel was widely praised by architectural critics upon its completion. Its design has been cited as an influence for that of other structures, such as the Empire State Building.\nLee acquired the site in 1922 from the International Sporting Club, which had unsuccessfully attempted to build a clubhouse there. The hotel was completed in January 1924 as a men-only hostelry and opened to women later that year; it attracted tenants such as Alfred Stieglitz and Georgia O'Keeffe. The New York Life Insurance Company acquired the hotel in 1935, and the Knott Management Corporation took over the hotel's operation, buying it in 1946. The hotel was sold multiple times in the 1950s. Sol Goldman and Alex DiLorenzo Jr. bought the hotel in the 1960s and leased it to Stanley Stahl, who closed the hotel in May 1971. Tishman Realty & Construction planned to build a skyscraper on the site in the 1970s but canceled its plans after several holdout tenants refused to relocate. The contractor Edward Halloran acquired the hotel in 1976 and renovated it into the Halloran House, a Howard Johnson's hotel. Marriott Hotels & Resorts took over the hotel in 1990 and operated it until 2020, when the hotel closed as a result of the COVID-19 pandemic. Hawkins Way Capital and Värde Partners bought the building in early 2023 and renovated it into a student housing facility, FOUND Study Turtle Bay, which opened that September.",
+  "sections": {
+   "Architecture": "525 Lexington Avenue was designed by Arthur Loomis Harmon, who went on to design the Empire State Building and 500 Fifth Avenue. The hotel was originally known as the Shelton, an apartment hotel, and was developed by James T. Lee, grandfather of Jacqueline Kennedy Onassis. The hotel contains elements of the Lombard Revival style, although Harmon wanted to avoid clear allusion to any specific architectural style, saying that \"the masses of such modern buildings have no architectural precedence\". Christopher Gray of The New York Times wrote that Harmon \"covered the mass with irregular yellowy-tan brick, roughened as if centuries old, and for details, drew from Romanesque, Byzantine, early Christian, Lombard and other styles.\" The hotel's developer described the building as being designed in a \"North Italian Romanesque or Early Christian\" style.",
+   "Facade": "All four elevations of the hotel's facade are visible from the street and are accordingly decorated. The first two stories of the facade are clad with limestone. The upper stories are faced with grayish-brown brick, interspersed with terracotta and limestone trim. The third through 14th stories, and the 16th to 30th stories, have windows that illuminate guestrooms inside. The 15th and 31st stories are designed in a different manner because these stories originally contained amenity areas.\nThe facade is divided vertically into multiple bays, which alternately project from the facade or are recessed from it. On the upper stories, projecting bricks were arranged both in vertical lines and in random patterns. Harmon, seeking to emphasize the hotel's height, avoided including horizontal lines in the hotel's design where possible. The facade's design followed the principle of entasis, bulging slightly outward so as to not give the impression that the hotel was sagging, The lower stories were sloped slightly inward, further emphasizing the building's height. The original design was modified significantly in 1935. The modern-day facade, which dates to a 1977–1978 renovation, is similar to the original design but has additional doorways and windows.",
+   "Architectural commentary": "Christopher Gray wrote that the completed hotel \"attracted near-rave reviews from serious critics, who praised its intelligent treatment of the 1916 setback requirements of the zoning law.\" When the hotel was being constructed, Fiske Kimball wrote for The New York Times, \"We may admire the masterly way in which [Harmon] has built up his receding masses into the vast central tower.\" Hugh Ferriss, comparing the Shelton to a mountain, observed that Harmon \"accepted the [1916 Zoning Resolution] not as a limitation, but as a basis\" in designing the Shelton. According to Ferriss, the building's design \"evokes that undefinable sense of satisfaction which man ever finds on the slope of the pyramid or the mountainside\". George Harold Edgall said the design of the Shelton's facade was like \"some titanic result of the force of nature rather than a building by the hand of man\". Leon Solon wrote in 1926: \"We doubt that any design has exerted so prompt and beneficial an influence, both as regards silhouette in structural mass and textural quality.\"\nCritics also praised the ideals represented in the hotel building. A correspondent for the Manchester Guardian stated that \"this audacious and impressive structure is to be a bachelor hotel for more than a thousand men [...] One feels here implicit a new theory of form\", although the correspondent also believed that \"the Shelton is uninteresting in \". Bragdon praised the hotel for its \"success of , the power to imagine and dramatize a building t"
+  }
+ },
+ "heights": {
+  "layout": 108.0,
+  "parts": 118.4
+ }
+}

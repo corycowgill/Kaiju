@@ -1,0 +1,117 @@
+{
+ "building": "b1307",
+ "name": "",
+ "osmRef": "way/265302042",
+ "layout": {
+  "xz": [
+   -13.6,
+   232.8
+  ],
+  "heightM": 43.0,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -5.5,
+    -37.5
+   ],
+   [
+    -18.5,
+    -14.0
+   ],
+   [
+    -5.0,
+    -6.0
+   ],
+   [
+    -8.5,
+    0.0
+   ],
+   [
+    -15.0,
+    -3.5
+   ],
+   [
+    -24.0,
+    12.5
+   ],
+   [
+    -13.0,
+    -7.5
+   ],
+   [
+    -19.5,
+    -11.0
+   ],
+   [
+    -31.0,
+    9.5
+   ],
+   [
+    -24.5,
+    13.5
+   ],
+   [
+    -27.5,
+    19.0
+   ],
+   [
+    5.5,
+    37.5
+   ],
+   [
+    34.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 2612
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "8",
+  "addr:street": "West 38th Street",
+  "building": "yes",
+  "height": "47.0"
+ },
+ "parts": [
+  {
+   "osm": "way/290531571",
+   "poly": [
+    [
+     34.74,
+     -14.32
+    ],
+    [
+     37.14,
+     -12.93
+    ],
+    [
+     39.92,
+     -11.33
+    ],
+    [
+     37.58,
+     -7.32
+    ],
+    [
+     32.4,
+     -10.31
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#C6B5AE",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.01,
+ "partsTopM": 35.0,
+ "heights": {
+  "layout": 43.0,
+  "osm": 47.0,
+  "parts": 35.0
+ }
+}

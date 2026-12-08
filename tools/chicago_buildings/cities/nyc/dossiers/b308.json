@@ -1,0 +1,169 @@
+{
+ "building": "b308",
+ "name": "",
+ "osmRef": "way/163629929",
+ "layout": {
+  "xz": [
+   -44.3,
+   104.9
+  ],
+  "heightM": 125.5,
+  "levels": 35,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    26.5,
+    -20.0
+   ],
+   [
+    -8.5,
+    -39.0
+   ],
+   [
+    -23.0,
+    2.0
+   ],
+   [
+    -17.0,
+    5.5
+   ],
+   [
+    -25.5,
+    21.5
+   ],
+   [
+    4.5,
+    38.0
+   ],
+   [
+    16.0,
+    16.5
+   ],
+   [
+    9.0,
+    12.5
+   ]
+  ],
+  "areaM2": 2247
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "1500",
+  "addr:street": "Broadway",
+  "building": "office",
+  "height": "25",
+  "start_date": "1972",
+  "wikidata": "Q4550139",
+  "wikipedia": "en:1500 Broadway"
+ },
+ "parts": [
+  {
+   "osm": "way/260183841",
+   "poly": [
+    [
+     -23.12,
+     13.47
+    ],
+    [
+     -5.11,
+     23.36
+    ],
+    [
+     -1.8,
+     17.4
+    ],
+    [
+     2.43,
+     19.72
+    ],
+    [
+     10.8,
+     4.61
+    ],
+    [
+     5.99,
+     1.96
+    ],
+    [
+     13.49,
+     -11.57
+    ],
+    [
+     -3.95,
+     -21.15
+    ]
+   ],
+   "top": 125.6,
+   "min": 0.0,
+   "areaM2": 887,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260183839",
+   "poly": [
+    [
+     13.49,
+     -11.57
+    ],
+    [
+     18.3,
+     -8.93
+    ],
+    [
+     10.8,
+     4.61
+    ],
+    [
+     5.99,
+     1.96
+    ]
+   ],
+   "top": 48.0,
+   "min": 0.0,
+   "areaM2": 85,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.43,
+ "partsTopM": 125.6,
+ "wikidata": {
+  "id": "Q4550139",
+  "label": "1500 Broadway",
+  "description": "Office building in Manhattan, New York",
+  "year": "1972",
+  "images": [
+   "Times Sq Nov 2021 33.jpg"
+  ],
+  "commonsCategory": "1500 Broadway",
+  "enwiki": "1500 Broadway"
+ },
+ "wikipedia": {
+  "title": "1500 Broadway",
+  "infoboxImage": "Times_Sq_Nov_2021_33.jpg",
+  "infobox": {
+   "architect": "Leo Kornblath",
+   "architectural_style": "Modernism",
+   "floor_count": "| floor_area =",
+   "antenna_spire": "| roof =",
+   "top_floor": "33",
+   "completion_date": "1972"
+  },
+  "lead": "1500 Broadway (also known as Times Square Plaza) is an office building on Times Square in Midtown Manhattan, New York City, New York. Completed in 1972 by Arlen Realty & Development Corporation, the 33-story building is tall. The building replaced the Hotel Claridge and occupies an entire block front on the east side of Broadway between 43rd Street and 44th Street.\n\nThe facade is made of bronze aluminum and contains tinted-glass windows. The lowest four stories of the facade were renovated in the late 1980s, and there is also a pair of curving news tickers and a billboard at the lower part of the building's facade. The building contains about of space. At ground level, there was originally an arcade, lobby, two foyers, and a movie theater; in addition, Times Square Studios and ABC Studios occupy space on the lower stories.\n\nThe New York City Board of Estimate approved a zoning regulation encouraging the construction of theaters in new office buildings near Times Square. Subsequently, National General Pictures announced plans in January 1970 for a skyscraper with movie theaters, and Arlen Realty was hired as the building's developer. The building's cinema opened December 12, 1972, and the first office leases were signed in March 1974. The structure was almost completely vacant when it opened, and it did not approach full occupancy until the mid-1980s. The structure was sold in 1988 to the 1500 Realty Company, and it was resold in 1995 to a partnership that included Tamares Group.",
+  "sections": {
+   "Architecture": "The structure was built as a joint venture between Arlen Realty and Development Corporation and National General Corporation. It was designed by the firm of Leo Kornblath & Associates and is 33 stories high. The building contains of space, of which was rentable space.",
+   "Facade": "The facade is made of bronze aluminum and contains tinted-glass windows. At ground level, there was originally an arcade with shops and a marquee on the Broadway side. The lobby, and two foyers for a movie theater on the second and third stories, were visible behind the marquee. The marquee measured long and high. The Artkraft-Strauss Corporation designed a series of vertical light tubes on the facade, which stretched from a third-floor chandelier outside the building, spanning the length of the marquee, to another third-floor chandelier. According to the movie theater's architect Drew Eberson, this was intended to give the impression that the theater was \"opening its arms to Broadway\".\nThe lowest four stories of the facade were renovated in the late 1980s, when Clark Tribble Harris & Li designed a new entrance on 43rd Street with a portico made of stainless steel and black granite. When the Walt Disney Company built the Times Square Studios within the lowest part of the building in the late 1990s, a curving, screen was placed on the northwest corner of the building. The facade also features a pair of curving news tickers, as well as a screen overlooking Broadway and Seventh Avenue. Unlike other buildings on Times Square, the building did not contain any digital advertisements until 1997, when the owners installed a advertising screen above the seventh-story setback. Another screen, measuring , was installed in 2001 and originally advertised the Wrigley Company."
+  }
+ },
+ "heights": {
+  "layout": 125.5,
+  "osm": 25.0,
+  "parts": 125.6
+ }
+}

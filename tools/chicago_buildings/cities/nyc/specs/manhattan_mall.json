@@ -1,0 +1,50 @@
+{
+ "id": "manhattan_mall",
+ "building": "b955",
+ "name": "Manhattan Mall",
+ "address": "100 West 33rd Street",
+ "replaces": [
+  "b955"
+ ],
+ "heightM": 58.2,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -38.76,
+     -55.41
+    ],
+    [
+     -67.64,
+     -2.78
+    ],
+    [
+     38.69,
+     56.42
+    ],
+    [
+     68.34,
+     3.74
+    ]
+   ],
+   "min": 0.0,
+   "top": 36.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264685191",
+  "Wikidata Q3285824",
+  "Wikipedia: 100 West 33rd Street"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,70 @@
+{
+ "building": "b623",
+ "name": "",
+ "osmRef": "way/266143303",
+ "layout": {
+  "xz": [
+   -96.6,
+   154.3
+  ],
+  "heightM": 80.5,
+  "levels": 22,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -1.0,
+    -6.5
+   ],
+   [
+    4.0,
+    -15.0
+   ],
+   [
+    -19.0,
+    -27.5
+   ],
+   [
+    -20.5,
+    -25.0
+   ],
+   [
+    -25.0,
+    -27.5
+   ],
+   [
+    -38.5,
+    -4.0
+   ],
+   [
+    23.5,
+    30.5
+   ],
+   [
+    38.5,
+    4.0
+   ],
+   [
+    11.5,
+    -10.5
+   ],
+   [
+    7.0,
+    -2.5
+   ]
+  ],
+  "areaM2": 2038
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "205",
+  "addr:street": "West 39th Street",
+  "building": "yes",
+  "height": "69.4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 80.5,
+  "osm": 69.4
+ }
+}

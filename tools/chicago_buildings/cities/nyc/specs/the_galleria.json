@@ -1,0 +1,94 @@
+{
+ "id": "the_galleria",
+ "building": "b142",
+ "name": "The Galleria",
+ "address": "",
+ "replaces": [
+  "b142"
+ ],
+ "heightM": 168.1,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "grid",
+  "wall": "#2a2c2f",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -0.19,
+     -34.05
+    ],
+    [
+     -10.49,
+     -15.44
+    ],
+    [
+     -0.83,
+     -10.09
+    ],
+    [
+     -4.26,
+     -3.66
+    ],
+    [
+     11.65,
+     5.39
+    ],
+    [
+     15.28,
+     -1.18
+    ],
+    [
+     19.18,
+     0.98
+    ],
+    [
+     29.47,
+     -17.62
+    ]
+   ],
+   "min": 0.0,
+   "top": 168.1
+  },
+  {
+   "poly": [
+    [
+     -19.95,
+     24.44
+    ],
+    [
+     -8.04,
+     2.92
+    ],
+    [
+     -4.26,
+     -3.66
+    ],
+    [
+     11.65,
+     5.39
+    ],
+    [
+     7.78,
+     12.38
+    ],
+    [
+     -3.66,
+     33.23
+    ]
+   ],
+   "min": 0.0,
+   "top": 35.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266233438"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,112 @@
+{
+ "id": "block_b1561",
+ "building": "b1561",
+ "name": "137 East 66th Street",
+ "address": "137 East 66th Street",
+ "replaces": [
+  "b1561"
+ ],
+ "heightM": 31.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b08c",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -29.0,
+     -18.0
+    ],
+    [
+     -23.0,
+     -28.5
+    ],
+    [
+     -36.0,
+     -36.0
+    ],
+    [
+     -49.5,
+     -11.5
+    ],
+    [
+     36.0,
+     35.5
+    ],
+    [
+     41.0,
+     26.0
+    ],
+    [
+     36.5,
+     24.0
+    ],
+    [
+     40.5,
+     16.5
+    ],
+    [
+     45.0,
+     19.0
+    ],
+    [
+     48.5,
+     12.5
+    ],
+    [
+     8.5,
+     -9.5
+    ],
+    [
+     5.0,
+     -4.0
+    ],
+    [
+     11.5,
+     -1.0
+    ],
+    [
+     6.5,
+     7.5
+    ],
+    [
+     1.0,
+     4.0
+    ],
+    [
+     3.0,
+     0.0
+    ],
+    [
+     -1.5,
+     -3.0
+    ],
+    [
+     3.0,
+     -11.5
+    ],
+    [
+     -10.0,
+     -18.5
+    ],
+    [
+     -15.0,
+     -10.0
+    ]
+   ],
+   "min": 0,
+   "top": 31.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266879108"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

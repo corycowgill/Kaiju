@@ -1,0 +1,94 @@
+{
+ "id": "250_west_55th_street",
+ "building": "b132",
+ "name": "250 West 55th Street",
+ "address": "",
+ "replaces": [
+  "b132"
+ ],
+ "heightM": 183.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8fb0",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.6,
+     -28.24
+    ],
+    [
+     -26.32,
+     10.09
+    ],
+    [
+     8.4,
+     28.72
+    ],
+    [
+     17.91,
+     11.15
+    ],
+    [
+     29.13,
+     -9.61
+    ]
+   ],
+   "min": 0.0,
+   "top": 183.0
+  },
+  {
+   "poly": [
+    [
+     43.71,
+     -10.71
+    ],
+    [
+     43.15,
+     -9.27
+    ],
+    [
+     29.0,
+     17.1
+    ],
+    [
+     17.91,
+     11.15
+    ],
+    [
+     8.4,
+     28.72
+    ],
+    [
+     4.49,
+     35.95
+    ],
+    [
+     4.04,
+     36.6
+    ],
+    [
+     -49.77,
+     6.94
+    ],
+    [
+     -20.95,
+     -45.79
+    ]
+   ],
+   "min": 0.0,
+   "top": 18.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/259888103",
+  "Wikidata Q65128090"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

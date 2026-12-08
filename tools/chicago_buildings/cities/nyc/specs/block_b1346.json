@@ -1,0 +1,56 @@
+{
+ "id": "block_b1346",
+ "building": "b1346",
+ "name": "14 East 33rd Street",
+ "address": "14 East 33rd Street",
+ "replaces": [
+  "b1346"
+ ],
+ "heightM": 47.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.0,
+     -21.0
+    ],
+    [
+     -23.0,
+     2.5
+    ],
+    [
+     3.5,
+     17.0
+    ],
+    [
+     5.0,
+     14.5
+    ],
+    [
+     11.5,
+     18.0
+    ],
+    [
+     23.0,
+     -2.5
+    ]
+   ],
+   "min": 0,
+   "top": 47.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265260802"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,58 @@
+{
+ "building": "b1273",
+ "name": "170 Amsterdam Apartments",
+ "osmRef": "way/269233880",
+ "layout": {
+  "xz": [
+   -16.2,
+   -320.8
+  ],
+  "heightM": 45.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    26.0,
+    -30.0
+   ],
+   [
+    8.5,
+    -39.5
+   ],
+   [
+    -29.0,
+    27.5
+   ],
+   [
+    -8.0,
+    39.5
+   ],
+   [
+    -0.5,
+    25.5
+   ],
+   [
+    -4.0,
+    23.5
+   ]
+  ],
+  "areaM2": 1597
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "170 Amsterdam Apartments",
+  "addr:housenumber": "170",
+  "addr:street": "Amsterdam Avenue",
+  "building": "apartments",
+  "height": "56.388",
+  "building:levels": "21",
+  "building:material": "concrete",
+  "website": "https://www.equityapartments.com/new-york-city/upper-west-side/170-amsterdam-apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 45.0,
+  "osm": 56.388
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "id": "trump_park_avenue",
+ "building": "b622",
+ "name": "Trump Park Avenue",
+ "address": "502 Park Avenue",
+ "replaces": [
+  "b622"
+ ],
+ "heightM": 81.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.5,
+     37.0
+    ],
+    [
+     33.5,
+     -16.5
+    ],
+    [
+     4.0,
+     -33.0
+    ],
+    [
+     -3.0,
+     -20.0
+    ],
+    [
+     -0.5,
+     -18.5
+    ],
+    [
+     -6.0,
+     -8.0
+    ],
+    [
+     0.0,
+     -4.5
+    ],
+    [
+     2.0,
+     -8.5
+    ],
+    [
+     4.5,
+     -7.5
+    ],
+    [
+     8.0,
+     -14.5
+    ],
+    [
+     15.5,
+     -10.5
+    ],
+    [
+     7.0,
+     4.5
+    ],
+    [
+     2.5,
+     1.5
+    ],
+    [
+     -3.5,
+     10.0
+    ],
+    [
+     -21.5,
+     0.0
+    ],
+    [
+     -24.0,
+     5.0
+    ],
+    [
+     -26.5,
+     3.5
+    ],
+    [
+     -33.5,
+     16.5
+    ]
+   ],
+   "min": 0,
+   "top": 81.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265345376",
+  "Wikidata Q7847777",
+  "Wikipedia: Trump Park Avenue"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

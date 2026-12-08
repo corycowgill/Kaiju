@@ -1,0 +1,64 @@
+{
+ "id": "on",
+ "building": "b1117",
+ "name": "on",
+ "address": "110 Madison Avenue",
+ "replaces": [
+  "b1117"
+ ],
+ "heightM": 46.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e1e7eb",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.5,
+     19.5
+    ],
+    [
+     -2.0,
+     33.5
+    ],
+    [
+     27.5,
+     -19.5
+    ],
+    [
+     2.0,
+     -33.5
+    ],
+    [
+     -9.0,
+     -13.5
+    ],
+    [
+     -2.5,
+     -9.0
+    ],
+    [
+     -5.0,
+     -3.5
+    ],
+    [
+     -13.0,
+     -6.5
+    ]
+   ],
+   "min": 0,
+   "top": 46.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265042463"
+ ],
+ "review": "OSM colour #E1E7EB, material brick."
+}

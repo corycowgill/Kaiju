@@ -1,0 +1,79 @@
+{
+ "building": "b1679",
+ "name": "",
+ "osmRef": "way/266871304",
+ "layout": {
+  "xz": [
+   404.8,
+   -71.0
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    2.5,
+    -14.0
+   ],
+   [
+    -8.5,
+    -20.5
+   ],
+   [
+    -12.5,
+    -14.0
+   ],
+   [
+    -10.5,
+    -12.5
+   ],
+   [
+    -20.0,
+    4.5
+   ],
+   [
+    -12.5,
+    9.0
+   ],
+   [
+    -3.0,
+    -8.5
+   ],
+   [
+    -1.0,
+    -7.5
+   ],
+   [
+    -8.0,
+    5.0
+   ],
+   [
+    11.5,
+    16.0
+   ],
+   [
+    21.0,
+    -1.0
+   ],
+   [
+    1.0,
+    -12.0
+   ]
+  ],
+  "areaM2": 702
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "342",
+  "addr:street": "East 67th Street",
+  "building": "apartments",
+  "height": "34.7",
+  "building:levels": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0,
+  "osm": 34.7
+ }
+}

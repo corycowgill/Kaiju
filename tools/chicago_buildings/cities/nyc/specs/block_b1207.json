@@ -1,0 +1,64 @@
+{
+ "id": "block_b1207",
+ "building": "b1207",
+ "name": "231 West 39th Street",
+ "address": "231 West 39th Street",
+ "replaces": [
+  "b1207"
+ ],
+ "heightM": 50.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a0705a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     8.5,
+     -29.0
+    ],
+    [
+     -7.5,
+     -1.0
+    ],
+    [
+     -39.5,
+     -18.5
+    ],
+    [
+     -52.5,
+     5.0
+    ],
+    [
+     18.5,
+     44.5
+    ],
+    [
+     32.0,
+     21.0
+    ],
+    [
+     36.5,
+     23.5
+    ],
+    [
+     52.0,
+     -5.0
+    ]
+   ],
+   "min": 0,
+   "top": 50.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266143311"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

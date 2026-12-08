@@ -1,0 +1,73 @@
+{
+ "building": "b1566",
+ "name": "All'Antico Vinaio",
+ "osmRef": "way/265345354",
+ "layout": {
+  "xz": [
+   213.3,
+   -49.4
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -16.5,
+    8.5
+   ],
+   [
+    -14.0,
+    4.5
+   ],
+   [
+    13.0,
+    20.5
+   ],
+   [
+    17.5,
+    11.5
+   ],
+   [
+    11.5,
+    7.5
+   ],
+   [
+    14.5,
+    2.5
+   ],
+   [
+    29.0,
+    10.5
+   ],
+   [
+    34.0,
+    1.5
+   ],
+   [
+    -19.5,
+    -27.5
+   ],
+   [
+    -34.0,
+    -1.0
+   ]
+  ],
+  "areaM2": 1476
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "All'Antico Vinaio",
+  "addr:housenumber": "36",
+  "addr:street": "East 60th Street",
+  "building": "yes",
+  "height": "16.3",
+  "website": "https://www.allanticovinaiousa.com/",
+  "amenity": "fast_food"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 34.0,
+  "osm": 16.3
+ }
+}

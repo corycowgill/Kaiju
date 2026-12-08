@@ -1,0 +1,164 @@
+{
+ "building": "b1182",
+ "name": "Museum of Arts and Design",
+ "osmRef": "way/109269297",
+ "layout": {
+  "xz": [
+   16.7,
+   -130.9
+  ],
+  "heightM": 48.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -7.5,
+    -12.0
+   ],
+   [
+    -13.5,
+    -1.5
+   ],
+   [
+    12.0,
+    13.0
+   ],
+   [
+    15.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 439
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Museum of Arts and Design",
+  "addr:housenumber": "2",
+  "addr:street": "Columbus Circle",
+  "building": "yes",
+  "height": "45",
+  "building:material": "concrete",
+  "roof:shape": "flat",
+  "wikidata": "Q6940773",
+  "wikipedia": "en:Museum of Arts and Design",
+  "website": "https://www.madmuseum.org/",
+  "tourism": "museum"
+ },
+ "parts": [
+  {
+   "osm": "way/109269297",
+   "poly": [
+    [
+     -7.98,
+     -12.04
+    ],
+    [
+     -3.93,
+     -10.79
+    ],
+    [
+     -0.66,
+     -10.06
+    ],
+    [
+     4.43,
+     -9.59
+    ],
+    [
+     6.49,
+     -9.47
+    ],
+    [
+     10.4,
+     -9.26
+    ],
+    [
+     15.36,
+     -9.43
+    ],
+    [
+     12.66,
+     14.56
+    ],
+    [
+     -14.37,
+     -0.8
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 467,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete",
+   "name": "Museum of Arts and Design"
+  },
+  {
+   "osm": "way/259889020",
+   "poly": [
+    [
+     -7.01,
+     -9.85
+    ],
+    [
+     -4.2,
+     -8.99
+    ],
+    [
+     -0.74,
+     -8.23
+    ],
+    [
+     4.48,
+     -7.74
+    ],
+    [
+     10.55,
+     -7.4
+    ],
+    [
+     13.64,
+     -7.51
+    ],
+    [
+     11.43,
+     12.01
+    ],
+    [
+     -11.91,
+     -1.26
+    ]
+   ],
+   "top": 49.0,
+   "min": 45.0,
+   "areaM2": 325,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.06,
+ "partsTopM": 49.0,
+ "wikidata": {
+  "id": "Q6940773",
+  "label": "Museum of Arts and Design",
+  "description": "art museum in New York City",
+  "year": "1956",
+  "images": [
+   "Museum of Arts and Design (MAD) - NYC (51395616531).jpg"
+  ],
+  "commonsCategory": "Museum of Arts & Design",
+  "enwiki": "Museum of Arts and Design"
+ },
+ "wikipedia": {
+  "title": "Museum of Arts and Design",
+  "infoboxImage": "Museum of Arts & Design (logo).png",
+  "lead": "The Museum of Arts and Design (MAD), based in Manhattan, New York City, collects, displays, and interprets objects that document contemporary and historic innovation in craft, art, and design. In its exhibitions and educational programs, the museum celebrates the creative process through which materials are crafted into works that enhance contemporary life."
+ },
+ "heights": {
+  "layout": 48.0,
+  "osm": 45.0,
+  "parts": 49.0
+ }
+}

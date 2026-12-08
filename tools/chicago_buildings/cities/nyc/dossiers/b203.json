@@ -1,0 +1,820 @@
+{
+ "building": "b203",
+ "name": "3 Times Square",
+ "osmRef": "way/266034080",
+ "layout": {
+  "xz": [
+   -69.3,
+   109.3
+  ],
+  "heightM": 149.0,
+  "levels": 41,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    35.0,
+    -11.5
+   ],
+   [
+    34.0,
+    -16.0
+   ],
+   [
+    -3.0,
+    -36.5
+   ],
+   [
+    -4.0,
+    -34.5
+   ],
+   [
+    -8.0,
+    -37.0
+   ],
+   [
+    -22.0,
+    -12.0
+   ],
+   [
+    -13.0,
+    -7.0
+   ],
+   [
+    -26.0,
+    16.0
+   ],
+   [
+    -10.0,
+    25.0
+   ],
+   [
+    -4.0,
+    33.0
+   ],
+   [
+    1.0,
+    34.0
+   ],
+   [
+    7.0,
+    33.0
+   ],
+   [
+    13.0,
+    27.5
+   ],
+   [
+    14.0,
+    19.5
+   ],
+   [
+    25.5,
+    -0.5
+   ],
+   [
+    28.0,
+    1.0
+   ]
+  ],
+  "areaM2": 2511
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "3 Times Square",
+  "alt_name": "Thompson Reuters Building",
+  "addr:housenumber": "3",
+  "addr:street": "Times Square",
+  "building": "commercial",
+  "height": "169.2",
+  "building:levels": "32",
+  "start_date": "2001",
+  "wikidata": "Q4636552",
+  "wikipedia": "en:3 Times Square"
+ },
+ "parts": [
+  {
+   "osm": "way/1549214954",
+   "poly": [
+    [
+     2.14,
+     14.72
+    ],
+    [
+     0.49,
+     17.72
+    ],
+    [
+     4.25,
+     17.69
+    ]
+   ],
+   "top": 200.9,
+   "min": 0.0,
+   "areaM2": 6,
+   "roof_shape": "pyramidal",
+   "roof_height": "31.7",
+   "colour": "#C2C4CA",
+   "material": "metal",
+   "roof_colour": "#C2C4CA",
+   "roof_material": "metal"
+  },
+  {
+   "osm": "way/1549214957",
+   "poly": [
+    [
+     26.09,
+     -9.69
+    ],
+    [
+     13.26,
+     13.03
+    ],
+    [
+     11.97,
+     15.22
+    ],
+    [
+     10.48,
+     17.29
+    ],
+    [
+     7.91,
+     20.28
+    ],
+    [
+     5.62,
+     22.79
+    ],
+    [
+     2.01,
+     25.95
+    ],
+    [
+     -0.77,
+     28.18
+    ],
+    [
+     -3.49,
+     30.05
+    ],
+    [
+     -17.27,
+     6.86
+    ],
+    [
+     -14.71,
+     5.32
+    ],
+    [
+     -12.43,
+     3.52
+    ],
+    [
+     -10.07,
+     1.05
+    ],
+    [
+     -8.02,
+     -1.84
+    ],
+    [
+     -5.99,
+     -5.6
+    ],
+    [
+     3.07,
+     -22.25
+    ]
+   ],
+   "top": 142.3,
+   "min": 0.0,
+   "areaM2": 1129,
+   "roof_shape": "flat",
+   "colour": "#9297A8",
+   "material": "metal",
+   "roof_colour": "#C7BBA4"
+  },
+  {
+   "osm": "way/1549214958",
+   "poly": [
+    [
+     31.83,
+     -7.26
+    ],
+    [
+     26.39,
+     -10.23
+    ],
+    [
+     26.09,
+     -9.69
+    ],
+    [
+     25.45,
+     -10.03
+    ],
+    [
+     28.7,
+     -15.93
+    ],
+    [
+     6.87,
+     -27.86
+    ],
+    [
+     0.96,
+     -31.04
+    ],
+    [
+     -12.84,
+     -6.08
+    ],
+    [
+     -16.28,
+     0.11
+    ],
+    [
+     -17.5,
+     3.13
+    ],
+    [
+     -19.12,
+     7.44
+    ],
+    [
+     -20.75,
+     12.09
+    ],
+    [
+     -21.74,
+     15.33
+    ],
+    [
+     -22.07,
+     16.64
+    ],
+    [
+     -22.21,
+     17.73
+    ],
+    [
+     -22.24,
+     18.89
+    ],
+    [
+     -21.72,
+     18.92
+    ],
+    [
+     -22.05,
+     19.52
+    ],
+    [
+     -13.9,
+     24.15
+    ],
+    [
+     -10.87,
+     25.87
+    ],
+    [
+     -3.71,
+     29.68
+    ],
+    [
+     -3.49,
+     30.05
+    ],
+    [
+     -0.28,
+     35.45
+    ],
+    [
+     3.29,
+     32.87
+    ],
+    [
+     6.83,
+     29.79
+    ],
+    [
+     10.24,
+     26.43
+    ],
+    [
+     12.41,
+     24.06
+    ],
+    [
+     14.41,
+     21.62
+    ],
+    [
+     15.92,
+     19.8
+    ],
+    [
+     17.25,
+     17.99
+    ],
+    [
+     19.42,
+     14.65
+    ],
+    [
+     27.11,
+     1.35
+    ]
+   ],
+   "top": 134.0,
+   "min": 0.0,
+   "areaM2": 2021,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#C7BBA4"
+  },
+  {
+   "osm": "way/1549214959",
+   "poly": [
+    [
+     -16.28,
+     0.11
+    ],
+    [
+     -25.85,
+     17.35
+    ],
+    [
+     -22.05,
+     19.52
+    ],
+    [
+     -21.72,
+     18.92
+    ],
+    [
+     -22.24,
+     18.89
+    ],
+    [
+     -22.21,
+     17.73
+    ],
+    [
+     -22.07,
+     16.64
+    ],
+    [
+     -21.74,
+     15.33
+    ],
+    [
+     -20.75,
+     12.09
+    ],
+    [
+     -19.12,
+     7.44
+    ],
+    [
+     -17.5,
+     3.13
+    ]
+   ],
+   "top": 121.5,
+   "min": 0.0,
+   "areaM2": 31,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#C7BBA4"
+  },
+  {
+   "osm": "way/1549214951",
+   "poly": [
+    [
+     7.76,
+     -29.49
+    ],
+    [
+     6.87,
+     -27.86
+    ],
+    [
+     28.7,
+     -15.93
+    ],
+    [
+     25.45,
+     -10.03
+    ],
+    [
+     26.09,
+     -9.69
+    ],
+    [
+     26.39,
+     -10.23
+    ],
+    [
+     31.83,
+     -7.26
+    ],
+    [
+     27.11,
+     1.35
+    ],
+    [
+     27.99,
+     1.83
+    ],
+    [
+     35.04,
+     -10.99
+    ],
+    [
+     33.94,
+     -15.2
+    ]
+   ],
+   "top": 95.3,
+   "min": 0.0,
+   "areaM2": 115,
+   "roof_shape": "flat",
+   "colour": "#A69885",
+   "material": "granite",
+   "roof_colour": "#C7BBA4"
+  },
+  {
+   "osm": "way/1549214950",
+   "poly": [
+    [
+     -21.9,
+     -11.05
+    ],
+    [
+     -8.1,
+     -36.0
+    ],
+    [
+     -3.71,
+     -33.59
+    ],
+    [
+     0.96,
+     -31.04
+    ],
+    [
+     -12.84,
+     -6.08
+    ]
+   ],
+   "top": 88.0,
+   "min": 0.0,
+   "areaM2": 295,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#C7BBA4"
+  },
+  {
+   "osm": "way/1549214955",
+   "poly": [
+    [
+     -10.87,
+     25.87
+    ],
+    [
+     -3.71,
+     29.68
+    ],
+    [
+     -3.49,
+     30.05
+    ],
+    [
+     -0.28,
+     35.45
+    ],
+    [
+     3.29,
+     32.87
+    ],
+    [
+     6.83,
+     29.79
+    ],
+    [
+     10.24,
+     26.43
+    ],
+    [
+     12.41,
+     24.06
+    ],
+    [
+     14.41,
+     21.62
+    ],
+    [
+     14.75,
+     22.74
+    ],
+    [
+     14.87,
+     23.79
+    ],
+    [
+     14.92,
+     25.09
+    ],
+    [
+     14.82,
+     26.29
+    ],
+    [
+     14.63,
+     27.4
+    ],
+    [
+     14.25,
+     28.62
+    ],
+    [
+     13.49,
+     30.2
+    ],
+    [
+     12.62,
+     31.38
+    ],
+    [
+     11.64,
+     32.41
+    ],
+    [
+     10.51,
+     33.26
+    ],
+    [
+     9.15,
+     34.1
+    ],
+    [
+     7.6,
+     34.78
+    ],
+    [
+     5.89,
+     35.39
+    ],
+    [
+     4.32,
+     35.82
+    ],
+    [
+     2.03,
+     36.15
+    ],
+    [
+     -0.1,
+     36.09
+    ],
+    [
+     -1.81,
+     35.78
+    ],
+    [
+     -3.17,
+     35.35
+    ],
+    [
+     -4.6,
+     34.59
+    ],
+    [
+     -6.07,
+     33.58
+    ],
+    [
+     -7.4,
+     32.34
+    ],
+    [
+     -8.53,
+     30.99
+    ],
+    [
+     -9.57,
+     29.48
+    ],
+    [
+     -10.34,
+     27.71
+    ]
+   ],
+   "top": 37.5,
+   "min": 0.0,
+   "areaM2": 116,
+   "roof_shape": "flat",
+   "colour": "#A69885",
+   "roof_colour": "#C7BBA4"
+  },
+  {
+   "osm": "way/1549214952",
+   "poly": [
+    [
+     6.87,
+     -27.86
+    ],
+    [
+     0.96,
+     -31.04
+    ],
+    [
+     -3.71,
+     -33.59
+    ],
+    [
+     -2.8,
+     -35.25
+    ],
+    [
+     7.76,
+     -29.49
+    ]
+   ],
+   "top": 25.8,
+   "min": 0.0,
+   "areaM2": 23,
+   "roof_shape": "flat",
+   "colour": "#A69885",
+   "material": "granite",
+   "roof_colour": "#C7BBA4"
+  },
+  {
+   "osm": "way/1549214953",
+   "poly": [
+    [
+     -1.43,
+     18.13
+    ],
+    [
+     1.86,
+     12.31
+    ],
+    [
+     14.87,
+     23.79
+    ],
+    [
+     18.29,
+     26.67
+    ],
+    [
+     17.07,
+     28.88
+    ],
+    [
+     14.63,
+     27.4
+    ]
+   ],
+   "top": 169.2,
+   "min": 132.0,
+   "areaM2": 97,
+   "roof_shape": "flat",
+   "colour": "#534B46",
+   "roof_colour": "#AFA6A0"
+  },
+  {
+   "osm": "way/1549214956",
+   "poly": [
+    [
+     26.39,
+     -10.23
+    ],
+    [
+     31.83,
+     -7.26
+    ],
+    [
+     27.11,
+     1.35
+    ],
+    [
+     19.42,
+     14.65
+    ],
+    [
+     17.25,
+     17.99
+    ],
+    [
+     15.92,
+     19.8
+    ],
+    [
+     14.41,
+     21.62
+    ],
+    [
+     12.41,
+     24.06
+    ],
+    [
+     10.24,
+     26.43
+    ],
+    [
+     6.83,
+     29.79
+    ],
+    [
+     3.29,
+     32.87
+    ],
+    [
+     -0.28,
+     35.45
+    ],
+    [
+     -3.49,
+     30.05
+    ],
+    [
+     -0.77,
+     28.18
+    ],
+    [
+     2.01,
+     25.95
+    ],
+    [
+     5.62,
+     22.79
+    ],
+    [
+     7.91,
+     20.28
+    ],
+    [
+     10.48,
+     17.29
+    ],
+    [
+     11.97,
+     15.22
+    ],
+    [
+     26.09,
+     -9.69
+    ]
+   ],
+   "top": 153.0,
+   "min": 134.0,
+   "areaM2": 321,
+   "roof_shape": "skillion",
+   "roof_height": "9",
+   "colour": "#9297A8",
+   "roof_colour": "#9297A8"
+  }
+ ],
+ "partsCoverage": 1.49,
+ "partsTopM": 200.9,
+ "wikidata": {
+  "id": "Q4636552",
+  "label": "3 Times Square",
+  "description": "office skyscraper at Times Square in Midtown Manhattan, developed and owned by Rudin",
+  "floors": [
+   32
+  ],
+  "year": "2001",
+  "architect": [
+   "FXCollaborative"
+  ],
+  "images": [
+   "3xsq reuters fti bain.jpg"
+  ],
+  "commonsCategory": "3 Times Square",
+  "enwiki": "3 Times Square"
+ },
+ "wikipedia": {
+  "title": "3 Times Square",
+  "infoboxImage": "Times_Sq_Sep_2021_65.jpg",
+  "infobox": {
+   "architect": "Fox & Fowle",
+   "floor_count": "30",
+   "completion_date": "| opening_date = 2001"
+  },
+  "lead": "3 Times Square, also known as the Thomson Reuters Building, is a 30-story skyscraper at Times Square in the Midtown Manhattan neighborhood of New York City, New York, U.S. Located on Seventh Avenue between 42nd and 43rd Street, the building measures to its roof and to its spire. The building was designed by Fox & Fowle and developed by Rudin Management for news-media company Reuters. The site is owned by the New York City Economic Development Corporation, though Rudin and Reuters have a long-term leasehold on the building.\n\nFox & Fowle planned a portion of the facade as a glass curtain wall, though the northeast corner and the south facade are made of masonry. The eastern facade has a curving curtain wall with a wedge atop the southeast corner, as well as a triple-height lobby facing Seventh Avenue. The building contains of floor space, much of which was originally taken by Reuters. The lowest three stories contain retail space and an entrance to the Times Square subway station.\n\nDuring the 1980s and early 1990s, Park Tower Realty and the Prudential Insurance Company of America had planned to develop a tower for the site as part of a wide-ranging redevelopment of West 42nd Street. After the successful development of the nearby 4&nbsp;Times Square, Reuters proposed consolidating its headquarters at Times Square in 1997, enlisting Rudin Management as a development partner. Work started in 1998 and the building was completed in 2001, with Reuters occupying the vast majority of the space. The building was jointly owned by Reuters and Rudin for two decades, and a renovation of the interior was announced in 2021.",
+  "sections": {
+   "Architecture": "3&nbsp;Times Square was designed by Fox & Fowle and developed by the Rudin family under Rudin Management. Swanke Hayden Connell Architects designed the interiors. Severud Associates was the structural engineer, while Tishman Construction was the main contractor. Other companies involved with the project included geotechnical consultant Langan Engineering, elevator contractor Otis Worldwide, and mechanical, electrical, and plumbing engineer Jaros, Baum & Bolles. The building serves as the New York City offices of Thomson Reuters. Officially, the New York City Economic Development Corporation owns the structure.\n3&nbsp;Times Square has 30 usable floors above ground. The building measures to its architectural tip and to the top of the spire. The main roof is only high. 3&nbsp;Times Square has of space. The building is part of the 42nd Street Development Project and, thus, could bypass many city zoning rules such as those relating to floor area ratio (FAR). Bruce Fowle of Fox & Fowle estimated that the building had a FAR of 31, while The New York Times stated that the FAR was only 25.",
+   "Form and facade": "The building's form was intended in part as a homage to the former Rialto Theatre. The Seventh Avenue portion of the facade is a curtain wall with a curve pointing southwest toward the nearby theaters on 42nd Street. The curved wall was intended to represent Reuters's corporate identity. At the top of the facade's southeastern corner is an illuminated blue wedge. Originally, this wedge had the Reuters logo. The wedge's presence allowed views of the nearby 5&nbsp;Times Square from Times Square itself. The roof of the building had several satellite dishes, representing the building's satellite broadcasts.\nFox & Fowle designed a masonry facade on the corner of Seventh Avenue and 43rd Street, as well as along 42nd Street. The architects wanted the masonry facade to relate to surrounding masonry buildings such as 1501 Broadway and the New Victory Theatre. In addition, the masonry facade contrasts with the curtain wall on Seventh Avenue. The corner of Seventh Avenue and 42nd Street has a seven-story cylindrical \"rotunda\", which was intended to attract pedestrians to the retail base. The rotunda is made of cast stone and architectural terracotta. The main entrance to the building is through the lobby, accessed from the middle of the Seventh Avenue facade. The lobby wall originally contained view of the fourth-floor newsroom. The lobby on Seventh Avenue was redesigned with a triple-height glass wall. The glass wall contains a screen that is intended to refract light from other parts "
+  }
+ },
+ "heights": {
+  "layout": 149.0,
+  "osm": 169.2,
+  "parts": 200.9
+ }
+}

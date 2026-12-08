@@ -1,0 +1,108 @@
+{
+ "building": "b513",
+ "name": "Renaissance",
+ "osmRef": "way/277956177",
+ "layout": {
+  "xz": [
+   -133.6,
+   216.7
+  ],
+  "heightM": 95.0,
+  "levels": 26,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    4.0,
+    -6.5
+   ],
+   [
+    -16.0,
+    -17.5
+   ],
+   [
+    -26.0,
+    0.5
+   ],
+   [
+    13.0,
+    24.5
+   ],
+   [
+    27.5,
+    -1.5
+   ],
+   [
+    7.5,
+    -13.0
+   ],
+   [
+    -6.0,
+    11.0
+   ]
+  ],
+  "areaM2": 1160
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Renaissance",
+  "addr:housenumber": "218",
+  "addr:street": "West 35th Street",
+  "building": "hotel",
+  "building:levels": "29",
+  "website": "https://www.marriott.com/hotels/travel/nycsg-renaissance-new-york-midtown-hotel/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/315176944",
+   "poly": [
+    [
+     -15.98,
+     -17.05
+    ],
+    [
+     -11.29,
+     -14.47
+    ],
+    [
+     -3.9,
+     -10.41
+    ],
+    [
+     -1.04,
+     -8.84
+    ],
+    [
+     1.8,
+     -7.27
+    ],
+    [
+     4.15,
+     -5.98
+    ],
+    [
+     -5.97,
+     12.31
+    ],
+    [
+     -10.26,
+     9.95
+    ],
+    [
+     -26.08,
+     1.22
+    ]
+   ],
+   "top": 131.7,
+   "min": 0.0,
+   "areaM2": 480
+  }
+ ],
+ "partsCoverage": 0.41,
+ "partsTopM": 131.7,
+ "heights": {
+  "layout": 95.0,
+  "parts": 131.7
+ }
+}

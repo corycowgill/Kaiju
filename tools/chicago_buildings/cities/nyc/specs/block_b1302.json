@@ -1,0 +1,165 @@
+{
+ "id": "block_b1302",
+ "building": "b1302",
+ "name": "157 East 72nd Street",
+ "address": "157 East 72nd Street",
+ "replaces": [
+  "b1302"
+ ],
+ "heightM": 46.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.0,
+     -31.0
+    ],
+    [
+     -35.5,
+     -36.0
+    ],
+    [
+     -49.0,
+     -11.5
+    ],
+    [
+     18.5,
+     25.5
+    ],
+    [
+     23.5,
+     18.0
+    ],
+    [
+     28.0,
+     20.5
+    ],
+    [
+     24.0,
+     29.0
+    ],
+    [
+     35.5,
+     35.5
+    ],
+    [
+     40.5,
+     26.5
+    ],
+    [
+     38.0,
+     25.5
+    ],
+    [
+     45.5,
+     12.0
+    ],
+    [
+     21.5,
+     -1.0
+    ],
+    [
+     14.0,
+     12.0
+    ],
+    [
+     10.5,
+     11.5
+    ],
+    [
+     6.5,
+     9.0
+    ],
+    [
+     11.0,
+     0.5
+    ],
+    [
+     15.5,
+     2.5
+    ],
+    [
+     18.5,
+     -2.5
+    ],
+    [
+     -5.5,
+     -15.5
+    ],
+    [
+     -8.5,
+     -10.5
+    ],
+    [
+     -4.0,
+     -8.0
+    ],
+    [
+     -9.0,
+     0.5
+    ],
+    [
+     -13.0,
+     -1.5
+    ],
+    [
+     -8.5,
+     -9.5
+    ],
+    [
+     -13.5,
+     -12.5
+    ],
+    [
+     -9.0,
+     -20.5
+    ],
+    [
+     -14.0,
+     -23.0
+    ],
+    [
+     -18.5,
+     -15.0
+    ],
+    [
+     -24.0,
+     -18.0
+    ],
+    [
+     -21.0,
+     -23.5
+    ],
+    [
+     -26.0,
+     -26.5
+    ],
+    [
+     -30.0,
+     -19.0
+    ],
+    [
+     -33.0,
+     -20.5
+    ]
+   ],
+   "min": 0,
+   "top": 46.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266879675",
+  "Wikidata Q46421036"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

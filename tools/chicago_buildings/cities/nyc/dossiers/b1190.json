@@ -1,0 +1,70 @@
+{
+ "building": "b1190",
+ "name": "",
+ "osmRef": "way/265296092",
+ "layout": {
+  "xz": [
+   -107.3,
+   159.5
+  ],
+  "heightM": 48.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -15.0,
+    -25.5
+   ],
+   [
+    -29.5,
+    0.5
+   ],
+   [
+    -23.5,
+    4.0
+   ],
+   [
+    -22.0,
+    0.5
+   ],
+   [
+    8.5,
+    17.5
+   ],
+   [
+    6.5,
+    20.5
+   ],
+   [
+    9.0,
+    22.0
+   ],
+   [
+    11.0,
+    19.0
+   ],
+   [
+    16.5,
+    22.0
+   ],
+   [
+    29.5,
+    -1.0
+   ]
+  ],
+  "areaM2": 1368
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "216",
+  "addr:street": "West 39th Street",
+  "building": "yes",
+  "height": "55.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 48.0,
+  "osm": 55.8
+ }
+}

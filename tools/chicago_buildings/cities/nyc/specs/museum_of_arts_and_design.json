@@ -1,0 +1,108 @@
+{
+ "id": "museum_of_arts_and_design",
+ "building": "b1182",
+ "name": "Museum of Arts and Design",
+ "address": "2 Columbus Circle",
+ "replaces": [
+  "b1182"
+ ],
+ "heightM": 49.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b9a0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.98,
+     -12.04
+    ],
+    [
+     -3.93,
+     -10.79
+    ],
+    [
+     -0.66,
+     -10.06
+    ],
+    [
+     4.43,
+     -9.59
+    ],
+    [
+     6.49,
+     -9.47
+    ],
+    [
+     10.4,
+     -9.26
+    ],
+    [
+     15.36,
+     -9.43
+    ],
+    [
+     12.66,
+     14.56
+    ],
+    [
+     -14.37,
+     -0.8
+    ]
+   ],
+   "min": 0.0,
+   "top": 45.0
+  },
+  {
+   "poly": [
+    [
+     -7.01,
+     -9.85
+    ],
+    [
+     -4.2,
+     -8.99
+    ],
+    [
+     -0.74,
+     -8.23
+    ],
+    [
+     4.48,
+     -7.74
+    ],
+    [
+     10.55,
+     -7.4
+    ],
+    [
+     13.64,
+     -7.51
+    ],
+    [
+     11.43,
+     12.01
+    ],
+    [
+     -11.91,
+     -1.26
+    ]
+   ],
+   "min": 45.0,
+   "top": 49.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/109269297",
+  "Wikidata Q6940773",
+  "Wikipedia: Museum of Arts and Design"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

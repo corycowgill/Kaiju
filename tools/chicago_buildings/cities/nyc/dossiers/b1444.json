@@ -1,0 +1,74 @@
+{
+ "building": "b1444",
+ "name": "Beacon High School",
+ "osmRef": "way/265317857",
+ "layout": {
+  "xz": [
+   -225.9,
+   4.4
+  ],
+  "heightM": 38.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -29.0,
+    -50.5
+   ],
+   [
+    -43.0,
+    -24.5
+   ],
+   [
+    -30.0,
+    -17.0
+   ],
+   [
+    -44.5,
+    9.5
+   ],
+   [
+    -11.5,
+    28.5
+   ],
+   [
+    28.5,
+    50.5
+   ],
+   [
+    40.5,
+    29.0
+   ],
+   [
+    33.5,
+    25.5
+   ],
+   [
+    51.5,
+    -6.5
+   ],
+   [
+    12.0,
+    -28.5
+   ]
+  ],
+  "areaM2": 5285
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Beacon High School",
+  "alt_name": "The Beacon School",
+  "addr:housenumber": "522",
+  "addr:street": "West 44th Street",
+  "building": "school",
+  "height": "37.5",
+  "website": "https://www.beaconschool.org/",
+  "amenity": "school"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 38.0,
+  "osm": 37.5
+ }
+}

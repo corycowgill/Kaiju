@@ -1,0 +1,324 @@
+{
+ "building": "b98",
+ "name": "The Orion",
+ "osmRef": "way/158854338",
+ "layout": {
+  "xz": [
+   -156.9,
+   81.7
+  ],
+  "heightM": 192.0,
+  "levels": 53,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    30.5,
+    -18.0
+   ],
+   [
+    -1.0,
+    -35.0
+   ],
+   [
+    -15.5,
+    -9.0
+   ],
+   [
+    -11.0,
+    -6.5
+   ],
+   [
+    -25.5,
+    20.0
+   ],
+   [
+    -12.0,
+    27.5
+   ],
+   [
+    6.0,
+    -5.5
+   ],
+   [
+    19.5,
+    2.0
+   ]
+  ],
+  "areaM2": 1428
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Orion",
+  "addr:housenumber": "350",
+  "addr:street": "West 42nd Street",
+  "building": "apartments",
+  "start_date": "2006",
+  "wikidata": "Q2285176",
+  "wikipedia": "en:The Orion"
+ },
+ "parts": [
+  {
+   "osm": "way/158854337",
+   "poly": [
+    [
+     3.31,
+     0.88
+    ],
+    [
+     6.26,
+     -4.44
+    ],
+    [
+     19.56,
+     2.89
+    ],
+    [
+     29.07,
+     -14.37
+    ],
+    [
+     -2.25,
+     -31.87
+    ],
+    [
+     -12.37,
+     -13.41
+    ],
+    [
+     -7.88,
+     -10.9
+    ],
+    [
+     -10.98,
+     -5.66
+    ],
+    [
+     -13.95,
+     -0.05
+    ],
+    [
+     -0.18,
+     7.7
+    ]
+   ],
+   "top": 192.1,
+   "min": 0.0,
+   "areaM2": 930,
+   "roof_shape": "flat",
+   "colour": "#9AB2A4",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/158854341",
+   "poly": [
+    [
+     29.07,
+     -14.37
+    ],
+    [
+     19.56,
+     2.89
+    ],
+    [
+     6.26,
+     -4.44
+    ],
+    [
+     3.31,
+     0.88
+    ],
+    [
+     -0.18,
+     7.7
+    ],
+    [
+     -5.04,
+     16.37
+    ],
+    [
+     -18.85,
+     8.77
+    ],
+    [
+     -13.95,
+     -0.05
+    ],
+    [
+     -10.98,
+     -5.66
+    ],
+    [
+     -7.88,
+     -10.9
+    ],
+    [
+     -12.37,
+     -13.41
+    ],
+    [
+     -2.25,
+     -31.87
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 1088,
+   "roof_shape": "flat",
+   "colour": "#9AB2A4",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263194423",
+   "poly": [
+    [
+     6.26,
+     -4.44
+    ],
+    [
+     3.31,
+     0.88
+    ],
+    [
+     16.32,
+     8.58
+    ],
+    [
+     19.56,
+     2.89
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 96,
+   "roof_shape": "flat",
+   "colour": "#9AB2A4",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263194424",
+   "poly": [
+    [
+     -2.25,
+     -31.87
+    ],
+    [
+     -0.98,
+     -34.24
+    ],
+    [
+     30.46,
+     -16.95
+    ],
+    [
+     29.07,
+     -14.37
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 101,
+   "roof_shape": "flat",
+   "colour": "#9AB2A4",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263194425",
+   "poly": [
+    [
+     -25.63,
+     20.94
+    ],
+    [
+     -18.85,
+     8.77
+    ],
+    [
+     -5.04,
+     16.37
+    ],
+    [
+     -11.83,
+     28.58
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 220,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263194426",
+   "poly": [
+    [
+     -12.37,
+     -13.41
+    ],
+    [
+     -13.74,
+     -11.03
+    ],
+    [
+     -15.37,
+     -8.07
+    ],
+    [
+     -10.98,
+     -5.66
+    ],
+    [
+     -7.88,
+     -10.9
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 31,
+   "roof_shape": "flat",
+   "colour": "#9AB2A4",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.73,
+ "partsTopM": 192.1,
+ "wikidata": {
+  "id": "Q2285176",
+  "label": "The Orion",
+  "description": "Building",
+  "floors": [
+   58
+  ],
+  "year": "2006",
+  "architect": [
+   "Cetra/Ruddy"
+  ],
+  "images": [
+   "Team Alaska 0048.jpg"
+  ],
+  "commonsCategory": "The Orion",
+  "enwiki": "The Orion (skyscraper)"
+ },
+ "wikipedia": {
+  "title": "The Orion (skyscraper)",
+  "infoboxImage": "350w42.jpg",
+  "infobox": {
+   "architect": "CetraRuddy",
+   "floor_count": "58",
+   "roof": "|top_floor =",
+   "top_floor": "|floor_count = 58",
+   "completion_date": "|opening_date = 2006"
+  },
+  "lead": "The Orion is a skyscraper located at 350 West 42nd Street between Eighth and Ninth Avenues in the Hell's Kitchen neighborhood of Manhattan in New York City, New York, U.S. The building rises 604 feet (184 m) above street level, containing 551 residential units across 58 floors, and is the 128th tallest building in New York. Despite its relatively modest height for a skyscraper, the residential building has dominated the 42nd Street landscape west of Times Square since its topout in September 2005, and the building has views of the city in every direction.\n\nThe building was designed by the architectural firm CetraRuddy, who also designed One Madison Park."
+ },
+ "heights": {
+  "layout": 192.0,
+  "parts": 192.1
+ }
+}

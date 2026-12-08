@@ -1,0 +1,63 @@
+{
+ "id": "candlewood_suites",
+ "building": "b703",
+ "name": "Candlewood Suites",
+ "address": "339 West 39th Street",
+ "replaces": [
+  "b703"
+ ],
+ "heightM": 71.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -39.5,
+     -5.0
+    ],
+    [
+     24.5,
+     31.0
+    ],
+    [
+     36.5,
+     10.0
+    ],
+    [
+     1.0,
+     -9.0
+    ],
+    [
+     4.0,
+     -14.5
+    ],
+    [
+     -14.5,
+     -24.5
+    ],
+    [
+     -21.5,
+     -12.0
+    ],
+    [
+     -32.0,
+     -18.0
+    ]
+   ],
+   "min": 0,
+   "top": 71.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265296275"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

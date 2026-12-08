@@ -1,0 +1,539 @@
+{
+ "building": "b195",
+ "name": "Sheraton New York Times Square Hotel",
+ "osmRef": "way/266170799",
+ "layout": {
+  "xz": [
+   25.8,
+   -19.9
+  ],
+  "heightM": 150.5,
+  "levels": 42,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    54.0,
+    -4.0
+   ],
+   [
+    4.5,
+    -32.0
+   ],
+   [
+    3.0,
+    -29.5
+   ],
+   [
+    -2.5,
+    -31.0
+   ],
+   [
+    -2.0,
+    -35.0
+   ],
+   [
+    -25.0,
+    -47.5
+   ],
+   [
+    -35.0,
+    -12.0
+   ],
+   [
+    -38.5,
+    -13.0
+   ],
+   [
+    -39.0,
+    -11.0
+   ],
+   [
+    -44.0,
+    -14.0
+   ],
+   [
+    -49.0,
+    -5.0
+   ],
+   [
+    -46.5,
+    2.5
+   ],
+   [
+    -40.5,
+    7.0
+   ],
+   [
+    -43.0,
+    11.0
+   ],
+   [
+    24.0,
+    48.5
+   ]
+  ],
+  "areaM2": 5157
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Sheraton New York Times Square Hotel",
+  "building": "yes",
+  "height": "10",
+  "start_date": "1962",
+  "building:material": "concrete",
+  "roof:shape": "flat",
+  "wikidata": "Q7494693",
+  "wikipedia": "en:Sheraton New York Times Square Hotel",
+  "website": "http://www.sheratonnewyork.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/260910567",
+   "poly": [
+    [
+     -26.9,
+     -6.79
+    ],
+    [
+     -30.88,
+     6.64
+    ],
+    [
+     -12.85,
+     11.68
+    ],
+    [
+     20.18,
+     30.32
+    ],
+    [
+     25.86,
+     20.02
+    ],
+    [
+     -8.05,
+     1.31
+    ],
+    [
+     -12.78,
+     -0.17
+    ],
+    [
+     -12.12,
+     -2.51
+    ]
+   ],
+   "top": 152.7,
+   "min": 0.0,
+   "areaM2": 706,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260910568",
+   "poly": [
+    [
+     36.68,
+     26.91
+    ],
+    [
+     32.37,
+     24.48
+    ],
+    [
+     31.01,
+     23.71
+    ],
+    [
+     27.96,
+     29.05
+    ],
+    [
+     29.38,
+     29.85
+    ],
+    [
+     33.63,
+     32.25
+    ],
+    [
+     35.97,
+     28.13
+    ]
+   ],
+   "top": 146.0,
+   "min": 0.0,
+   "areaM2": 40,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260910561",
+   "poly": [
+    [
+     29.38,
+     29.85
+    ],
+    [
+     27.96,
+     29.05
+    ],
+    [
+     31.01,
+     23.71
+    ],
+    [
+     32.37,
+     24.48
+    ],
+    [
+     34.08,
+     21.3
+    ],
+    [
+     -6.9,
+     -0.83
+    ],
+    [
+     -12.12,
+     -2.51
+    ],
+    [
+     -12.78,
+     -0.17
+    ],
+    [
+     -8.05,
+     1.31
+    ],
+    [
+     25.86,
+     20.02
+    ],
+    [
+     20.18,
+     30.32
+    ],
+    [
+     -12.85,
+     11.68
+    ],
+    [
+     -30.88,
+     6.64
+    ],
+    [
+     -26.9,
+     -6.79
+    ],
+    [
+     -30.87,
+     -7.94
+    ],
+    [
+     -33.24,
+     -8.63
+    ],
+    [
+     -40.32,
+     -10.45
+    ],
+    [
+     -42.41,
+     -2.65
+    ],
+    [
+     -45.81,
+     3.65
+    ],
+    [
+     -13.83,
+     12.99
+    ],
+    [
+     26.26,
+     35.64
+    ]
+   ],
+   "top": 144.0,
+   "min": 0.0,
+   "areaM2": 534,
+   "roof_shape": "flat",
+   "colour": "#756541",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260910563",
+   "poly": [
+    [
+     -22.02,
+     -39.02
+    ],
+    [
+     -21.87,
+     -39.53
+    ],
+    [
+     -3.23,
+     -34.06
+    ],
+    [
+     -3.38,
+     -33.56
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260910565",
+   "poly": [
+    [
+     -26.9,
+     -6.79
+    ],
+    [
+     -12.12,
+     -2.51
+    ],
+    [
+     -3.38,
+     -33.56
+    ],
+    [
+     -22.02,
+     -39.02
+    ],
+    [
+     -29.54,
+     -12.68
+    ],
+    [
+     -30.87,
+     -7.94
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 629,
+   "roof_shape": "flat",
+   "colour": "#756541",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/266170799",
+   "poly": [
+    [
+     24.03,
+     49.22
+    ],
+    [
+     18.43,
+     46.09
+    ],
+    [
+     10.07,
+     41.44
+    ],
+    [
+     -42.7,
+     12.07
+    ],
+    [
+     -40.35,
+     7.86
+    ],
+    [
+     -43.07,
+     6.72
+    ],
+    [
+     -46.14,
+     3.66
+    ],
+    [
+     -48.47,
+     0.18
+    ],
+    [
+     -48.67,
+     -4.24
+    ],
+    [
+     -46.59,
+     -9.16
+    ],
+    [
+     -43.83,
+     -12.96
+    ],
+    [
+     -38.67,
+     -10.11
+    ],
+    [
+     -38.25,
+     -12.0
+    ],
+    [
+     -35.08,
+     -11.14
+    ],
+    [
+     -30.07,
+     -28.73
+    ],
+    [
+     -24.98,
+     -46.62
+    ],
+    [
+     -1.77,
+     -33.99
+    ],
+    [
+     -2.47,
+     -30.19
+    ],
+    [
+     3.04,
+     -28.4
+    ],
+    [
+     4.53,
+     -31.07
+    ],
+    [
+     27.45,
+     -18.3
+    ],
+    [
+     36.75,
+     -13.12
+    ],
+    [
+     48.13,
+     -6.77
+    ],
+    [
+     50.44,
+     -5.49
+    ],
+    [
+     50.26,
+     -5.16
+    ],
+    [
+     53.78,
+     -3.21
+    ],
+    [
+     36.68,
+     26.91
+    ],
+    [
+     35.97,
+     28.13
+    ],
+    [
+     33.63,
+     32.25
+    ],
+    [
+     33.26,
+     33.07
+    ],
+    [
+     29.13,
+     40.31
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 5154,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete",
+   "name": "Sheraton New York Times Square Hotel"
+  },
+  {
+   "osm": "way/260910566",
+   "poly": [
+    [
+     -25.52,
+     -11.52
+    ],
+    [
+     -29.54,
+     -12.68
+    ],
+    [
+     -31.86,
+     -13.35
+    ],
+    [
+     -33.24,
+     -8.63
+    ],
+    [
+     -30.87,
+     -7.94
+    ],
+    [
+     -26.9,
+     -6.79
+    ]
+   ],
+   "top": 90.0,
+   "min": 70.0,
+   "areaM2": 32,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.37,
+ "partsTopM": 152.7,
+ "wikidata": {
+  "id": "Q7494693",
+  "label": "Sheraton New York Times Square Hotel",
+  "description": "hotel in Manhattan, New York",
+  "floors": [
+   51
+  ],
+  "year": "1962",
+  "images": [
+   "Sheraton NY H&T west jeh.jpg"
+  ],
+  "commonsCategory": "Sheraton New York Times Square Hotel",
+  "enwiki": "Sheraton New York Times Square Hotel"
+ },
+ "wikipedia": {
+  "title": "Sheraton New York Times Square Hotel",
+  "infoboxImage": "Sheraton_New_York_Times_Square_Hotel_-_2026_(55283846704).jpg",
+  "infobox": {
+   "architect": "Morris Lapidus & AssociatesKornblath, Harle & Liebman",
+   "floor_count": "51"
+  },
+  "lead": "The Sheraton New York Times Square Hotel is a , 51-story hotel located near Times Square in Midtown Manhattan, New York City. It faces 7th Avenue, 52nd Street, and 53rd Street. It is one of the world's 100 tallest hotels, and one of the tallest hotels in New York City.\n\nThe hotel was opened in 1962 as the Americana of New York. It was sold to Sheraton in 1979 and renamed Sheraton Centre Hotel & Towers and later Sheraton New York Hotel and Towers. In 2005, it was sold to Host Marriott, with a name change to Sheraton New York Hotel in 2012 and then Sheraton New York Times Square Hotel in 2013. It was again sold in 2022 to current owners MCR Hotels and Island Capital Group.",
+  "sections": {
+   "Architecture": "The Americana was one of at least eight hotels that Loews Hotels developed in Manhattan during the early 1960s, as well as one of four developed by Morris Lapidus. The Diesel Construction Company was the hotel's general contractor, and Farkas & Barron was the structural engineer.",
+   "Form and facade": "At 51 floors, with a height of , the hotel was acclaimed for many years in its advertising and by the media as the tallest hotel in the world, based on the number and height of its inhabited floors.\nThe base is three stories high and contains the hotel's public rooms. The main entrance, on Seventh Avenue, occupies the northern part of the hotel's Seventh Avenue elevation, near 53rd Street. It originally contained a full-height glass wall and was slightly angled from the street grid. The main entrance was also covered with a canopy that contained infrared lamps, which heated the entrance during winter. A two-story semicircular rotunda projects from the southern part of the Seventh Avenue elevation, near 52nd Street. This rotunda contained the hotel's restaurants. The sidewalk on all sides of the rotunda originally had striped paving. Under the sidewalks were electric cables that could melt snow and ice.\nThe main part of the Sheraton is a 47-story slab, which is bent in the center. The western part of the massing is angled toward the corner of Seventh Avenue and 52nd Street, while the eastern part runs parallel to the Manhattan street grid. The hotel was designed in this way because zoning regulations prohibited the upper stories from being built any closer to 52nd Street. On the north side, a 25-story wing is perpendicular to the western part of the slab (and slightly angled from the street grid). Lapidus said the bent massing strengthened the upper stories against wind forces"
+  }
+ },
+ "heights": {
+  "layout": 150.5,
+  "osm": 10.0,
+  "parts": 152.7
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "building": "b888",
+ "name": "",
+ "osmRef": "way/269227108",
+ "layout": {
+  "xz": [
+   77.1,
+   -263.3
+  ],
+  "heightM": 60.0,
+  "levels": 17,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -3.0,
+    -15.5
+   ],
+   [
+    -6.5,
+    -10.0
+   ],
+   [
+    2.0,
+    -4.0
+   ],
+   [
+    -0.5,
+    0.5
+   ],
+   [
+    -12.0,
+    -6.0
+   ],
+   [
+    -19.0,
+    7.0
+   ],
+   [
+    4.5,
+    20.0
+   ],
+   [
+    19.5,
+    -6.5
+   ],
+   [
+    9.5,
+    -12.0
+   ],
+   [
+    8.0,
+    -10.0
+   ],
+   [
+    6.0,
+    -10.5
+   ]
+  ],
+  "areaM2": 683
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "75",
+  "addr:street": "Central Park West",
+  "building": "apartments",
+  "height": "60.2",
+  "building:levels": "15",
+  "start_date": "1929"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 60.0,
+  "osm": 60.2
+ }
+}

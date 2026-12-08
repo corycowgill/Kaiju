@@ -1,0 +1,89 @@
+{
+ "id": "block_b876",
+ "building": "b876",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b876"
+ ],
+ "heightM": 71.7,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     31.5,
+     -17.0
+    ],
+    [
+     5.0,
+     -32.0
+    ],
+    [
+     3.5,
+     -29.0
+    ],
+    [
+     -3.5,
+     -33.0
+    ],
+    [
+     -10.5,
+     -20.0
+    ],
+    [
+     7.5,
+     -9.5
+    ],
+    [
+     6.5,
+     -8.5
+    ],
+    [
+     9.0,
+     -7.0
+    ],
+    [
+     7.0,
+     -4.0
+    ],
+    [
+     -6.0,
+     -11.5
+    ],
+    [
+     -14.0,
+     3.0
+    ],
+    [
+     -20.5,
+     -0.5
+    ],
+    [
+     -30.5,
+     17.5
+    ],
+    [
+     2.0,
+     35.5
+    ]
+   ],
+   "min": 0,
+   "top": 71.7
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265459548",
+  "Wikidata Q964759",
+  "Wikipedia: P.S. 135"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

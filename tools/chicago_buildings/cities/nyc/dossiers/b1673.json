@@ -1,0 +1,90 @@
+{
+ "building": "b1673",
+ "name": "",
+ "osmRef": "way/264685124",
+ "layout": {
+  "xz": [
+   -112.3,
+   288.6
+  ],
+  "heightM": 30.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -6.0,
+    31.0
+   ],
+   [
+    23.0,
+    -22.0
+   ],
+   [
+    6.5,
+    -31.0
+   ],
+   [
+    -22.5,
+    22.0
+   ]
+  ],
+  "areaM2": 1136
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "110",
+  "addr:street": "West 32nd Street",
+  "building": "yes",
+  "height": "33.6"
+ },
+ "parts": [
+  {
+   "osm": "way/380548087",
+   "poly": [
+    [
+     -9.69,
+     -16.25
+    ],
+    [
+     -11.64,
+     -12.73
+    ],
+    [
+     -16.71,
+     -3.56
+    ],
+    [
+     -18.84,
+     0.27
+    ],
+    [
+     -12.2,
+     3.93
+    ],
+    [
+     -10.03,
+     0.04
+    ],
+    [
+     -3.04,
+     -12.6
+    ]
+   ],
+   "top": 7.0,
+   "min": 0.0,
+   "areaM2": 143,
+   "roof_shape": "flat",
+   "colour": "#BFA98B",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.13,
+ "partsTopM": 7.0,
+ "heights": {
+  "layout": 30.5,
+  "osm": 33.6,
+  "parts": 7.0
+ }
+}

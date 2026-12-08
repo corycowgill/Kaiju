@@ -1,0 +1,528 @@
+{
+ "building": "b172",
+ "name": "520 Madison Avenue",
+ "osmRef": "way/266010397",
+ "layout": {
+  "xz": [
+   143.0,
+   27.0
+  ],
+  "heightM": 158.5,
+  "levels": 44,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -33.0,
+    -18.0
+   ],
+   [
+    -47.5,
+    8.5
+   ],
+   [
+    -36.0,
+    14.5
+   ],
+   [
+    -23.0,
+    -10.0
+   ],
+   [
+    -15.0,
+    -5.5
+   ],
+   [
+    -27.5,
+    16.5
+   ],
+   [
+    19.5,
+    42.0
+   ],
+   [
+    45.0,
+    -5.5
+   ],
+   [
+    25.5,
+    -16.0
+   ],
+   [
+    27.5,
+    -19.5
+   ],
+   [
+    21.5,
+    -22.5
+   ],
+   [
+    20.0,
+    -20.5
+   ],
+   [
+    -18.0,
+    -39.0
+   ],
+   [
+    -30.0,
+    -16.5
+   ]
+  ],
+  "areaM2": 3787
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "520 Madison Avenue",
+  "old_name": "Continental Illinois Center",
+  "addr:housenumber": "520",
+  "addr:street": "Madison Avenue",
+  "building": "commercial",
+  "start_date": "1982"
+ },
+ "parts": [
+  {
+   "osm": "way/260091266",
+   "poly": [
+    [
+     7.25,
+     -11.84
+    ],
+    [
+     0.91,
+     -0.43
+    ],
+    [
+     3.27,
+     0.87
+    ],
+    [
+     7.86,
+     3.41
+    ],
+    [
+     2.15,
+     13.66
+    ],
+    [
+     -2.45,
+     11.12
+    ],
+    [
+     -4.84,
+     9.8
+    ],
+    [
+     -10.64,
+     20.19
+    ],
+    [
+     -24.21,
+     12.68
+    ],
+    [
+     -14.57,
+     -4.58
+    ],
+    [
+     -6.33,
+     -19.34
+    ]
+   ],
+   "top": 176.0,
+   "min": 0.0,
+   "areaM2": 663,
+   "roof_shape": "flat",
+   "colour": "#8B7355",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260091268",
+   "poly": [
+    [
+     2.15,
+     13.66
+    ],
+    [
+     5.08,
+     15.28
+    ],
+    [
+     10.79,
+     5.02
+    ],
+    [
+     7.86,
+     3.41
+    ]
+   ],
+   "top": 176.0,
+   "min": 0.0,
+   "areaM2": 39,
+   "roof_shape": "skillion",
+   "roof_height": "6",
+   "colour": "#8B7355",
+   "material": "glass",
+   "roof_colour": "#8B7355",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260091271",
+   "poly": [
+    [
+     3.27,
+     0.87
+    ],
+    [
+     9.61,
+     -10.52
+    ],
+    [
+     7.25,
+     -11.84
+    ],
+    [
+     0.91,
+     -0.43
+    ]
+   ],
+   "top": 176.0,
+   "min": 0.0,
+   "areaM2": 35,
+   "roof_shape": "skillion",
+   "roof_height": "6",
+   "colour": "#8B7355",
+   "material": "glass",
+   "roof_colour": "#8B7355",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260091273",
+   "poly": [
+    [
+     -2.45,
+     11.12
+    ],
+    [
+     -4.84,
+     9.8
+    ],
+    [
+     -10.64,
+     20.19
+    ],
+    [
+     -8.24,
+     21.52
+    ]
+   ],
+   "top": 176.0,
+   "min": 0.0,
+   "areaM2": 33,
+   "roof_shape": "skillion",
+   "roof_height": "6",
+   "colour": "#8B7355",
+   "material": "glass",
+   "roof_colour": "#8B7355",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260091269",
+   "poly": [
+    [
+     21.47,
+     -3.95
+    ],
+    [
+     3.62,
+     28.08
+    ],
+    [
+     5.92,
+     29.35
+    ],
+    [
+     23.77,
+     -2.7
+    ]
+   ],
+   "top": 170.0,
+   "min": 0.0,
+   "areaM2": 96,
+   "roof_shape": "skillion",
+   "roof_height": "6",
+   "colour": "#8B7355",
+   "material": "glass",
+   "roof_colour": "#8B7355",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260091274",
+   "poly": [
+    [
+     9.61,
+     -10.52
+    ],
+    [
+     3.27,
+     0.87
+    ],
+    [
+     -2.45,
+     11.12
+    ],
+    [
+     -8.24,
+     21.52
+    ],
+    [
+     3.62,
+     28.08
+    ],
+    [
+     21.47,
+     -3.95
+    ]
+   ],
+   "top": 170.0,
+   "min": 0.0,
+   "areaM2": 497,
+   "roof_shape": "flat",
+   "colour": "#8B7355",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260091267",
+   "poly": [
+    [
+     -6.33,
+     -19.34
+    ],
+    [
+     -14.57,
+     -4.58
+    ],
+    [
+     -24.21,
+     12.68
+    ],
+    [
+     -10.64,
+     20.19
+    ],
+    [
+     -8.24,
+     21.52
+    ],
+    [
+     3.62,
+     28.08
+    ],
+    [
+     5.92,
+     29.35
+    ],
+    [
+     17.09,
+     35.53
+    ],
+    [
+     34.96,
+     3.5
+    ],
+    [
+     23.77,
+     -2.7
+    ],
+    [
+     21.47,
+     -3.95
+    ],
+    [
+     9.61,
+     -10.52
+    ],
+    [
+     7.25,
+     -11.84
+    ]
+   ],
+   "top": 164.0,
+   "min": 0.0,
+   "areaM2": 1731,
+   "roof_shape": "flat",
+   "colour": "#8B7355",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260091270",
+   "poly": [
+    [
+     34.96,
+     3.5
+    ],
+    [
+     42.28,
+     1.3
+    ],
+    [
+     19.19,
+     42.66
+    ],
+    [
+     17.09,
+     35.53
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 223,
+   "roof_shape": "skillion",
+   "roof_height": "52",
+   "colour": "#8B7355",
+   "material": "glass",
+   "roof_colour": "#8B7355",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/260091275",
+   "poly": [
+    [
+     17.09,
+     35.53
+    ],
+    [
+     5.92,
+     29.35
+    ],
+    [
+     3.62,
+     28.08
+    ],
+    [
+     -8.24,
+     21.52
+    ],
+    [
+     -10.64,
+     20.19
+    ],
+    [
+     -24.21,
+     12.68
+    ],
+    [
+     -26.74,
+     17.19
+    ],
+    [
+     19.19,
+     42.66
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 259,
+   "roof_shape": "skillion",
+   "roof_height": "52",
+   "colour": "#8B7355",
+   "material": "glass",
+   "roof_colour": "#8B7355",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/260091276",
+   "poly": [
+    [
+     -6.33,
+     -19.34
+    ],
+    [
+     -3.64,
+     -24.15
+    ],
+    [
+     42.28,
+     1.3
+    ],
+    [
+     34.96,
+     3.5
+    ],
+    [
+     23.77,
+     -2.7
+    ],
+    [
+     21.47,
+     -3.95
+    ],
+    [
+     9.61,
+     -10.52
+    ],
+    [
+     7.25,
+     -11.84
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 274,
+   "roof_shape": "skillion",
+   "roof_height": "52",
+   "colour": "#8B7355",
+   "material": "glass",
+   "roof_colour": "#8B7355",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/266779927",
+   "poly": [
+    [
+     -20.57,
+     -33.28
+    ],
+    [
+     -30.1,
+     -15.74
+    ],
+    [
+     -26.92,
+     -14.02
+    ],
+    [
+     -21.52,
+     -11.08
+    ],
+    [
+     -22.69,
+     -8.94
+    ],
+    [
+     -14.57,
+     -4.58
+    ],
+    [
+     -3.64,
+     -24.15
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 404,
+   "roof_shape": "flat",
+   "colour": "#8B7355",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.12,
+ "partsTopM": 176.0,
+ "heights": {
+  "layout": 158.5,
+  "parts": 176.0
+ }
+}

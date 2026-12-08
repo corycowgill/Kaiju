@@ -1,0 +1,156 @@
+{
+ "id": "roman_catholic_archdiocese_of_new_york",
+ "building": "b615",
+ "name": "Roman Catholic Archdiocese of New York",
+ "address": "1011 1st Avenue",
+ "replaces": [
+  "b615"
+ ],
+ "heightM": 92.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.74,
+     -16.12
+    ],
+    [
+     10.61,
+     -7.7
+    ],
+    [
+     6.69,
+     -0.6
+    ],
+    [
+     -8.67,
+     -9.02
+    ]
+   ],
+   "min": 0.0,
+   "top": 92.0
+  },
+  {
+   "poly": [
+    [
+     -5.96,
+     -26.26
+    ],
+    [
+     2.9,
+     -21.39
+    ],
+    [
+     20.61,
+     -11.7
+    ],
+    [
+     0.71,
+     24.35
+    ],
+    [
+     -17.0,
+     14.64
+    ],
+    [
+     -25.86,
+     9.79
+    ],
+    [
+     -15.85,
+     -8.32
+    ]
+   ],
+   "min": 0.0,
+   "top": 86.0
+  },
+  {
+   "poly": [
+    [
+     5.32,
+     -25.77
+    ],
+    [
+     2.9,
+     -21.39
+    ],
+    [
+     20.61,
+     -11.7
+    ],
+    [
+     0.71,
+     24.35
+    ],
+    [
+     -17.0,
+     14.64
+    ],
+    [
+     -19.48,
+     19.13
+    ],
+    [
+     3.91,
+     32.05
+    ],
+    [
+     28.64,
+     -12.75
+    ]
+   ],
+   "min": 0.0,
+   "top": 33.0
+  },
+  {
+   "poly": [
+    [
+     -9.11,
+     -27.99
+    ],
+    [
+     -4.36,
+     -36.58
+    ],
+    [
+     -1.48,
+     -35.01
+    ],
+    [
+     -3.82,
+     -30.79
+    ],
+    [
+     5.32,
+     -25.77
+    ],
+    [
+     2.9,
+     -21.39
+    ],
+    [
+     -5.96,
+     -26.26
+    ]
+   ],
+   "min": 0.0,
+   "top": 8.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/293815463",
+  "Wikidata Q1365153",
+  "Wikipedia: Archdiocese of New York"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

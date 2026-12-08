@@ -1,0 +1,643 @@
+{
+ "building": "b874",
+ "name": "Bryant Park Place",
+ "osmRef": "way/265301888",
+ "layout": {
+  "xz": [
+   -10.5,
+   195.1
+  ],
+  "heightM": 60.5,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -30.5,
+    1.0
+   ],
+   [
+    -14.0,
+    10.0
+   ],
+   [
+    -12.0,
+    9.0
+   ],
+   [
+    10.5,
+    23.0
+   ],
+   [
+    13.5,
+    18.5
+   ],
+   [
+    18.5,
+    21.0
+   ],
+   [
+    30.0,
+    0.0
+   ],
+   [
+    1.5,
+    -16.0
+   ],
+   [
+    -0.5,
+    -15.5
+   ],
+   [
+    -14.0,
+    -25.0
+   ],
+   [
+    -17.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 1509
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bryant Park Place",
+  "old_name": "Engineers' Club Building",
+  "addr:housenumber": "32",
+  "addr:street": "West 40th Street",
+  "building": "yes",
+  "height": "59.5",
+  "architect": "Whitfield & King",
+  "wikidata": "Q108871245",
+  "wikipedia": "en:Engineers' Club Building"
+ },
+ "parts": [
+  {
+   "osm": "way/283346494",
+   "poly": [
+    [
+     -15.02,
+     -20.1
+    ],
+    [
+     -15.81,
+     -20.56
+    ],
+    [
+     -17.76,
+     -20.7
+    ],
+    [
+     -17.88,
+     -20.49
+    ],
+    [
+     -23.66,
+     -9.97
+    ],
+    [
+     -22.03,
+     -9.06
+    ],
+    [
+     -21.21,
+     -8.6
+    ],
+    [
+     -10.08,
+     -2.44
+    ],
+    [
+     -7.62,
+     -1.11
+    ],
+    [
+     -1.78,
+     -11.56
+    ],
+    [
+     -3.03,
+     -13.5
+    ],
+    [
+     -3.9,
+     -13.94
+    ]
+   ],
+   "top": 103.0,
+   "min": 0.0,
+   "areaM2": 238,
+   "colour": "#4D4B49"
+  },
+  {
+   "osm": "way/283346499",
+   "poly": [
+    [
+     -3.42,
+     -14.8
+    ],
+    [
+     -3.9,
+     -13.94
+    ],
+    [
+     -15.02,
+     -20.1
+    ],
+    [
+     -14.54,
+     -20.95
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 12,
+   "colour": "#4D4B49"
+  },
+  {
+   "osm": "way/283346503",
+   "poly": [
+    [
+     -10.08,
+     -2.44
+    ],
+    [
+     -10.56,
+     -1.59
+    ],
+    [
+     -21.69,
+     -7.75
+    ],
+    [
+     -21.21,
+     -8.6
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 12,
+   "colour": "#4D4B49"
+  },
+  {
+   "osm": "way/283346500",
+   "poly": [
+    [
+     -7.62,
+     -1.11
+    ],
+    [
+     -8.1,
+     -0.23
+    ],
+    [
+     -10.56,
+     -1.59
+    ],
+    [
+     -10.08,
+     -2.44
+    ]
+   ],
+   "top": 78.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "colour": "#4D4B49"
+  },
+  {
+   "osm": "way/283346504",
+   "poly": [
+    [
+     -2.51,
+     -14.3
+    ],
+    [
+     -1.78,
+     -11.56
+    ],
+    [
+     -3.03,
+     -13.5
+    ],
+    [
+     -3.9,
+     -13.94
+    ],
+    [
+     -3.42,
+     -14.8
+    ]
+   ],
+   "top": 78.0,
+   "min": 0.0,
+   "areaM2": 2,
+   "colour": "#4D4B49"
+  },
+  {
+   "osm": "way/283346505",
+   "poly": [
+    [
+     -24.16,
+     -9.09
+    ],
+    [
+     -21.69,
+     -7.75
+    ],
+    [
+     -21.21,
+     -8.6
+    ],
+    [
+     -22.03,
+     -9.06
+    ],
+    [
+     -23.66,
+     -9.97
+    ]
+   ],
+   "top": 78.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "colour": "#4D4B49"
+  },
+  {
+   "osm": "way/283346506",
+   "poly": [
+    [
+     -15.4,
+     -21.43
+    ],
+    [
+     -17.76,
+     -20.7
+    ],
+    [
+     -15.81,
+     -20.56
+    ],
+    [
+     -15.02,
+     -20.1
+    ],
+    [
+     -14.54,
+     -20.95
+    ]
+   ],
+   "top": 78.0,
+   "min": 0.0,
+   "areaM2": 2,
+   "colour": "#4D4B49"
+  },
+  {
+   "osm": "way/283346511",
+   "poly": [
+    [
+     -8.1,
+     -0.23
+    ],
+    [
+     -9.57,
+     2.57
+    ],
+    [
+     -25.68,
+     -6.33
+    ],
+    [
+     -24.16,
+     -9.09
+    ],
+    [
+     -21.69,
+     -7.75
+    ],
+    [
+     -10.56,
+     -1.59
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 58,
+   "colour": "#4D4B49"
+  },
+  {
+   "osm": "way/283346501",
+   "poly": [
+    [
+     -9.57,
+     2.57
+    ],
+    [
+     -11.05,
+     5.35
+    ],
+    [
+     -27.19,
+     -3.67
+    ],
+    [
+     -25.68,
+     -6.33
+    ]
+   ],
+   "top": 68.0,
+   "min": 0.0,
+   "areaM2": 57,
+   "colour": "#4D4B49"
+  },
+  {
+   "osm": "way/283346510",
+   "poly": [
+    [
+     -1.57,
+     -15.99
+    ],
+    [
+     -2.51,
+     -14.3
+    ],
+    [
+     -3.42,
+     -14.8
+    ],
+    [
+     -14.54,
+     -20.95
+    ],
+    [
+     -15.4,
+     -21.43
+    ],
+    [
+     -14.45,
+     -23.12
+    ]
+   ],
+   "top": 68.0,
+   "min": 0.0,
+   "areaM2": 29,
+   "colour": "#4D4B49"
+  },
+  {
+   "osm": "way/283346497",
+   "poly": [
+    [
+     -14.45,
+     -23.12
+    ],
+    [
+     -16.92,
+     -22.18
+    ],
+    [
+     -17.76,
+     -20.7
+    ],
+    [
+     -15.4,
+     -21.43
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "colour": "#4D4B49"
+  },
+  {
+   "osm": "way/283346498",
+   "poly": [
+    [
+     -2.51,
+     -14.3
+    ],
+    [
+     -1.78,
+     -11.56
+    ],
+    [
+     -0.8,
+     -13.32
+    ],
+    [
+     -1.57,
+     -15.99
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 4,
+   "colour": "#4D4B49"
+  },
+  {
+   "osm": "way/283346507",
+   "poly": [
+    [
+     -11.05,
+     5.35
+    ],
+    [
+     -13.1,
+     9.1
+    ],
+    [
+     -14.05,
+     10.72
+    ],
+    [
+     -30.21,
+     1.8
+    ],
+    [
+     -27.19,
+     -3.67
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 115,
+   "colour": "#4D4B49"
+  },
+  {
+   "osm": "way/265301692",
+   "poly": [
+    [
+     -11.05,
+     5.35
+    ],
+    [
+     -27.19,
+     -3.67
+    ],
+    [
+     -25.68,
+     -6.33
+    ],
+    [
+     -24.16,
+     -9.09
+    ],
+    [
+     -23.66,
+     -9.97
+    ],
+    [
+     -17.88,
+     -20.49
+    ],
+    [
+     -17.76,
+     -20.7
+    ],
+    [
+     -16.92,
+     -22.18
+    ],
+    [
+     -14.45,
+     -23.12
+    ],
+    [
+     -1.57,
+     -15.99
+    ],
+    [
+     -0.8,
+     -13.32
+    ],
+    [
+     -1.78,
+     -11.56
+    ],
+    [
+     -7.62,
+     -1.11
+    ],
+    [
+     -8.1,
+     -0.23
+    ],
+    [
+     -9.57,
+     2.57
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 423
+  },
+  {
+   "osm": "way/283346508",
+   "poly": [
+    [
+     -37.56,
+     -36.88
+    ],
+    [
+     -37.76,
+     -36.53
+    ],
+    [
+     0.29,
+     -15.4
+    ],
+    [
+     0.49,
+     -15.78
+    ],
+    [
+     -7.09,
+     -19.98
+    ],
+    [
+     -15.59,
+     -24.7
+    ]
+   ],
+   "top": 14.0,
+   "min": 13.0,
+   "areaM2": 18,
+   "colour": "gold",
+   "roof_colour": "gold"
+  },
+  {
+   "osm": "way/283346509",
+   "poly": [
+    [
+     -37.76,
+     -36.53
+    ],
+    [
+     -37.95,
+     -36.16
+    ],
+    [
+     -14.45,
+     -23.12
+    ],
+    [
+     -1.57,
+     -15.99
+    ],
+    [
+     0.1,
+     -15.06
+    ],
+    [
+     0.29,
+     -15.4
+    ]
+   ],
+   "top": 18.0,
+   "min": 17.0,
+   "areaM2": 18,
+   "colour": "gold",
+   "roof_colour": "gold"
+  }
+ ],
+ "partsCoverage": 0.64,
+ "partsTopM": 103.0,
+ "wikidata": {
+  "id": "Q108871245",
+  "label": "Engineers' Club Building",
+  "description": "residential building in Manhattan, New York City, USA",
+  "floors": [
+   13
+  ],
+  "year": "1907",
+  "architect": [
+   "Whitfield & King"
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "W 40 St Sep 2021 65.jpg"
+  ],
+  "commonsCategory": "Engineers' Club Building",
+  "enwiki": "Engineers' Club Building"
+ },
+ "wikipedia": {
+  "title": "Engineers' Club Building",
+  "infoboxImage": "Engineers' Club Building (55311251499).jpg",
+  "infobox": {
+   "architect": "Whitfield & King",
+   "architectural_style": "Neoclassical",
+   "floor_count": "13"
+  },
+  "lead": "The Engineers' Club Building, also known as Bryant Park Place, is a residential building at 32 West 40th Street in the Midtown Manhattan neighborhood of New York City, New York. Located on the southern edge of Bryant Park, it was constructed in 1907 along with the adjoining Engineering Societies' Building. It served as the clubhouse of the Engineers' Club, a social organization formed in 1888. The building was designed by Henry D. Whitfield and Beverly S. King, of the firm Whitfield & King, in the neo-Renaissance style.\n\nThe building's facade is divided into three horizontal sections. The lowest three stories comprise a base of light-colored stone, including a colonnade with Corinthian-style capitals. Above that is a seven-story shaft with a brick facade and stone quoins. The top of the building has a double-height loggia and a cornice with modillions. Inside, the building contained accommodations for the Engineers’ Club, including 66 bedrooms and club meeting rooms. In the early 20th century, the Engineers' Club Building was connected to the Engineering Societies' Building.\n\nThe Engineers' Club Building was partially funded by Andrew Carnegie, who in 1904 offered money for a new clubhouse for New York City's various engineering societies. The Engineers' Club did not want to share a building with the other societies, so an architectural design competition was held for two clubhouse buildings. The Engineers' Club Building served as a clubhouse until 1979, after which it became a residential structure. The building became a cooperative apartment called Bryant Park Place in 1983. The building was added to the National Register of Historic Places in 2007, and the New York City Landmarks Preservation Commission designated the building as a landmark in 2011.",
+  "sections": {
+   "Architecture": "The Engineers' Club Building was designed by Henry D. Whitfield and Beverly S. King, of the firm Whitfield & King, in the neo-Renaissance style. It is 13 stories tall, also cited as 12 stories. There is also a basement and subbasement under the above-ground stories. The building occupies its whole land lot at the base. Above the third story, the building is shaped like a dumbbell, with light courts to the west and east.",
+   "Facade": "The primary facade is on the north, facing 40th Street. It is three bays wide and is organized into three horizontal sections: a base, shaft, and capital. It uses a combination of white marble and red brick.. The New York Times wrote the building design \"strikes even the layman as sumptuous in the extreme. It is doubtful if anywhere in this country so luxurious a club dwelling exists.\"\nThe lowest three stories on 40th Street are clad in stone and are each tall. The ground story is designed with rusticated blocks and contains a central entrance flanked by round-arched windows. Above the entrance are large console brackets carrying an entablature. The entrance was designed as a doorway wide, while the windows to either side are wide and twice as high. There is a plaque commemorating Nikola Tesla, who received an IEEE Edison Medal at the building in 1917. There is a Corinthian-style colonnade of fluted pilasters on the second and third stories, with capitals at the top of each pilaster. According to the AIA Guide to New York City, the pilasters \"give this a scale appropriate to the New York Public Library opposite\". The second-floor windows have eared surrounds, above which are entablatures with swags. The third story has round-arched windows with carved frames. Above is a decorative frieze, as well as a cornice with dentils.\nOn 40th Street, the fourth through tenth stories are clad in brick, and the outer edges of the facade have stone quoins. The windows are square and have ma",
+   "Design and construction": "After Carnegie's gift, the ASME, AIME, AIEE, and Engineers' Club formed a Conference Committee to plan the new buildings. Because of Carnegie's international fame and his large gift, the design process was to be \"a semi-public matter of more than ordinary importance\". The Conference Committee launched an architectural design competition in April 1904, giving $1,000 each (about $ in ) to six longstanding architecture firms who submitted plans. Other architects were allowed to submit plans anonymously and without compensation. Any architect was eligible if they had actually practiced architecture under their real name for at least two years. The four best plans from non-invited architects would receive a monetary prize. William Robert Ware was hired to judge the competition.\nThat July, the committee examined over 500 drawings submitted for the two sites. Whitfield & King, a relatively obscure firm that had nonetheless been formally invited, won the commission for the Engineers' Club Building. Nepotism may have been a factor in the Engineers' Club commission, as Carnegie was married to Whitfield's sister Louise. Hale & Rogers and Henry G. Morse, who had not been formally invited, were hired to design the Engineering Societies' Building.\nBy September 1904, the Engineers' Club site was being demolished by the F. M. Hausling Company, and Whitfield & King were preparing the plans. Plans for the Engineers' Club Building were filed with the New York City Department of Buildings in Jan"
+  }
+ },
+ "heights": {
+  "layout": 60.5,
+  "osm": 59.5,
+  "parts": 103.0
+ }
+}

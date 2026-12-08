@@ -1,0 +1,299 @@
+{
+ "building": "b1530",
+ "name": "",
+ "osmRef": "way/265149230",
+ "layout": {
+  "xz": [
+   122.0,
+   -39.1
+  ],
+  "heightM": 35.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -15.0,
+    -12.0
+   ],
+   [
+    -6.5,
+    -7.0
+   ],
+   [
+    -8.0,
+    -4.5
+   ],
+   [
+    -10.0,
+    -5.5
+   ],
+   [
+    -24.5,
+    21.0
+   ],
+   [
+    2.0,
+    36.0
+   ],
+   [
+    16.5,
+    10.0
+   ],
+   [
+    9.5,
+    6.0
+   ],
+   [
+    25.0,
+    -21.5
+   ],
+   [
+    -1.5,
+    -36.0
+   ]
+  ],
+  "areaM2": 1824
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "30",
+  "addr:street": "West 57th Street",
+  "building": "yes",
+  "height": "25.8",
+  "building:levels": "7",
+  "building:colour": "#8F867D",
+  "roof:shape": "flat",
+  "wikidata": "Q705846"
+ },
+ "parts": [
+  {
+   "osm": "way/316915697",
+   "poly": [
+    [
+     -14.81,
+     20.05
+    ],
+    [
+     -1.68,
+     27.37
+    ],
+    [
+     9.64,
+     7.08
+    ],
+    [
+     10.21,
+     6.06
+    ],
+    [
+     8.42,
+     5.06
+    ],
+    [
+     9.76,
+     2.67
+    ],
+    [
+     4.34,
+     -0.35
+    ],
+    [
+     2.9,
+     2.24
+    ],
+    [
+     0.48,
+     0.9
+    ],
+    [
+     -1.8,
+     4.97
+    ],
+    [
+     -5.33,
+     3.01
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 364,
+   "roof_shape": "flat",
+   "colour": "#C2B99A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316915700",
+   "poly": [
+    [
+     -16.46,
+     22.97
+    ],
+    [
+     -14.81,
+     20.05
+    ],
+    [
+     -1.68,
+     27.37
+    ],
+    [
+     -3.31,
+     30.28
+    ]
+   ],
+   "top": 37.0,
+   "min": 0.0,
+   "areaM2": 50,
+   "roof_shape": "flat",
+   "colour": "#C2B99A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316915699",
+   "poly": [
+    [
+     -17.9,
+     25.49
+    ],
+    [
+     -16.46,
+     22.97
+    ],
+    [
+     -3.31,
+     30.28
+    ],
+    [
+     -3.5,
+     30.63
+    ],
+    [
+     -4.76,
+     32.86
+    ]
+   ],
+   "top": 27.0,
+   "min": 0.0,
+   "areaM2": 44,
+   "roof_shape": "flat",
+   "colour": "#C2B99A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316931962",
+   "poly": [
+    [
+     3.43,
+     34.49
+    ],
+    [
+     14.03,
+     15.51
+    ],
+    [
+     16.57,
+     10.95
+    ],
+    [
+     9.64,
+     7.08
+    ],
+    [
+     -1.68,
+     27.37
+    ],
+    [
+     -3.31,
+     30.28
+    ],
+    [
+     -3.5,
+     30.63
+    ]
+   ],
+   "top": 17.5,
+   "min": 0.0,
+   "areaM2": 214,
+   "roof_shape": "flat",
+   "colour": "#C2B99A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316931961",
+   "poly": [
+    [
+     -4.76,
+     32.86
+    ],
+    [
+     -3.5,
+     30.63
+    ],
+    [
+     3.43,
+     34.49
+    ],
+    [
+     2.65,
+     35.88
+    ],
+    [
+     2.17,
+     36.72
+    ]
+   ],
+   "top": 6.0,
+   "min": 0.0,
+   "areaM2": 20,
+   "roof_shape": "flat",
+   "colour": "#8F9EA2",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316915698",
+   "poly": [
+    [
+     0.82,
+     14.2
+    ],
+    [
+     -5.06,
+     10.88
+    ],
+    [
+     -2.01,
+     5.52
+    ],
+    [
+     3.87,
+     8.85
+    ]
+   ],
+   "top": 53.0,
+   "min": 47.0,
+   "areaM2": 42,
+   "roof_shape": "flat",
+   "colour": "#4E5F66",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.38,
+ "partsTopM": 53.0,
+ "wikidata": {
+  "id": "Q705846",
+  "label": "The Art of This Century Gallery",
+  "description": "American art gallery",
+  "year": "1942",
+  "enwiki": "Art of This Century gallery"
+ },
+ "wikipedia": {
+  "title": "Art of This Century gallery",
+  "lead": "The Art of This Century gallery was opened by Peggy Guggenheim at 30 West 57th Street in Manhattan, New York City on October 20, 1942. The gallery occupied two commercial spaces on the seventh floor of a building that was part of the midtown arts district including the Museum of Modern Art, the Museum of Non-Objective Painting, Helena Rubinstein's New Art Center, and numerous commercial galleries. The gallery exhibited important modern art until it closed in 1947, when Guggenheim returned to Europe. The gallery was designed by architect, artist, and visionary Frederick Kiesler."
+ },
+ "heights": {
+  "layout": 35.5,
+  "osm": 25.8,
+  "parts": 53.0
+ }
+}

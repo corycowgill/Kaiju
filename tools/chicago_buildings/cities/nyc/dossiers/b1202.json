@@ -1,0 +1,93 @@
+{
+ "building": "b1202",
+ "name": "West Side Jewish Center",
+ "osmRef": "way/265258258",
+ "layout": {
+  "xz": [
+   -201.8,
+   182.3
+  ],
+  "heightM": 47.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -32.0,
+    16.5
+   ],
+   [
+    11.5,
+    40.5
+   ],
+   [
+    41.0,
+    -11.5
+   ],
+   [
+    -12.0,
+    -41.0
+   ],
+   [
+    -26.5,
+    -14.5
+   ],
+   [
+    -7.0,
+    -4.0
+   ],
+   [
+    -8.5,
+    -1.5
+   ],
+   [
+    -19.0,
+    -7.0
+   ]
+  ],
+  "areaM2": 3268
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "West Side Jewish Center",
+  "addr:housenumber": "347",
+  "addr:street": "West 34th Street",
+  "building": "yes",
+  "height": "20.5",
+  "start_date": "1925",
+  "wikidata": "Q5160632",
+  "wikipedia": "en:Congregation Beth Israel West Side Jewish Center",
+  "website": "http://www.westsidejewishcenter.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5160632",
+  "label": "Congregation Beth Israel West Side Jewish Center",
+  "description": "Manhattan, New York",
+  "year": "1885",
+  "architect": [
+   "Gronenberg & Leuchtag"
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "West Side Jewish Center jeh.JPG"
+  ],
+  "commonsCategory": "West Side Jewish Center",
+  "enwiki": "Congregation Beth Israel / West Side Jewish Center"
+ },
+ "wikipedia": {
+  "title": "Congregation Beth Israel / West Side Jewish Center",
+  "infoboxImage": "West Side Jewish Center jeh.JPG",
+  "infobox": {
+   "architect": "Gronenberg & Leuchtag"
+  },
+  "lead": "Congregation Beth Israel, commonly referred to as the West Side Jewish Center or, in more recent years, the Hudson Yards Synagogue, is an Orthodox Jewish congregation and synagogue located at 347 West 34th Street, in the Garment District of Manhattan, in New York City, New York, in the United States. Established in 1890, the congregation completed its current building near Penn Station in 1925.\n\nRabbi Jason Herman has served as rabbi since 2005. Previous rabbis have included Joseph Schick, Norman Lamm, and Solomon Kahane."
+ },
+ "heights": {
+  "layout": 47.5,
+  "osm": 20.5
+ }
+}

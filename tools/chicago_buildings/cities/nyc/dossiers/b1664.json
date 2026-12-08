@@ -1,0 +1,56 @@
+{
+ "building": "b1664",
+ "name": "Louis Vuitton",
+ "osmRef": "way/265345367",
+ "layout": {
+  "xz": [
+   160.0,
+   -18.1
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    1.0,
+    -34.0
+   ],
+   [
+    -14.0,
+    -6.5
+   ],
+   [
+    -1.0,
+    0.5
+   ],
+   [
+    -15.5,
+    26.5
+   ],
+   [
+    -1.0,
+    34.5
+   ],
+   [
+    28.5,
+    -19.0
+   ]
+  ],
+  "areaM2": 1469
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Louis Vuitton",
+  "addr:housenumber": "6",
+  "addr:street": "East 57th Street",
+  "building": "yes",
+  "height": "34.4",
+  "website": "https://us.louisvuitton.com/eng-us/point-of-sale/usa/louis-vuitton-new-york-5th-avenue"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.5,
+  "osm": 34.4
+ }
+}

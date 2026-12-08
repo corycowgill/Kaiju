@@ -1,0 +1,45 @@
+{
+ "id": "block_b269",
+ "building": "b269",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b269"
+ ],
+ "heightM": 131.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.0,
+     15.0
+    ],
+    [
+     10.5,
+     -11.5
+    ],
+    [
+     4.0,
+     -15.0
+    ],
+    [
+     -10.5,
+     11.5
+    ]
+   ],
+   "min": 0,
+   "top": 131.5
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

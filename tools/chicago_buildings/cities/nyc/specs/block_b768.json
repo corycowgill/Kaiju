@@ -1,0 +1,72 @@
+{
+ "id": "block_b768",
+ "building": "b768",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b768"
+ ],
+ "heightM": 64.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.0,
+     33.5
+    ],
+    [
+     26.0,
+     -21.0
+    ],
+    [
+     4.0,
+     -33.5
+    ],
+    [
+     -1.5,
+     -23.0
+    ],
+    [
+     0.0,
+     -22.0
+    ],
+    [
+     -3.0,
+     -16.5
+    ],
+    [
+     2.0,
+     -13.5
+    ],
+    [
+     -10.5,
+     9.0
+    ],
+    [
+     -16.5,
+     6.0
+    ],
+    [
+     -26.0,
+     21.0
+    ]
+   ],
+   "min": 0,
+   "top": 64.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266879731"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,67 @@
+{
+ "building": "b335",
+ "name": "Embassy Suites by Hilton",
+ "osmRef": "way/265301995",
+ "layout": {
+  "xz": [
+   -48.9,
+   227.9
+  ],
+  "heightM": 120.0,
+  "levels": 33,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -7.5,
+    14.0
+   ],
+   [
+    1.0,
+    18.5
+   ],
+   [
+    13.5,
+    -4.0
+   ],
+   [
+    3.5,
+    -9.0
+   ],
+   [
+    6.5,
+    -14.5
+   ],
+   [
+    -1.0,
+    -18.5
+   ],
+   [
+    -15.5,
+    7.5
+   ],
+   [
+    -6.5,
+    12.5
+   ]
+  ],
+  "areaM2": 539
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Embassy Suites by Hilton",
+  "addr:housenumber": "60",
+  "addr:street": "West 37th Street",
+  "building": "hotel",
+  "height": "124",
+  "building:levels": "42",
+  "start_date": "2018-01",
+  "website": "https://www.hilton.com/en/hotels/nycmies-embassy-suites-new-york-manhattan-times-square/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 120.0,
+  "osm": 124.0
+ }
+}

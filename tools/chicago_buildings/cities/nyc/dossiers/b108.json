@@ -1,0 +1,630 @@
+{
+ "building": "b108",
+ "name": "Central Park Place",
+ "osmRef": "way/265152144",
+ "layout": {
+  "xz": [
+   -0.2,
+   -124.5
+  ],
+  "heightM": 187.0,
+  "levels": 52,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    20.5,
+    -5.5
+   ],
+   [
+    -6.5,
+    -20.5
+   ],
+   [
+    -20.5,
+    5.5
+   ],
+   [
+    6.0,
+    20.0
+   ]
+  ],
+  "areaM2": 899
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Central Park Place",
+  "building": "yes",
+  "height": "25",
+  "start_date": "1988",
+  "roof:shape": "flat",
+  "wikidata": "Q2944433",
+  "wikipedia": "en:Central Park Place"
+ },
+ "parts": [
+  {
+   "osm": "way/262375162",
+   "poly": [
+    [
+     -7.64,
+     -14.3
+    ],
+    [
+     -10.19,
+     -9.83
+    ],
+    [
+     -14.25,
+     -2.53
+    ],
+    [
+     -16.66,
+     1.85
+    ],
+    [
+     -0.77,
+     10.4
+    ],
+    [
+     1.08,
+     6.98
+    ],
+    [
+     3.64,
+     8.36
+    ],
+    [
+     8.69,
+     -0.93
+    ],
+    [
+     6.1,
+     -2.33
+    ],
+    [
+     7.92,
+     -5.69
+    ]
+   ],
+   "top": 178.0,
+   "min": 0.0,
+   "areaM2": 361,
+   "roof_shape": "flat",
+   "colour": "#A8AAA5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/262375167",
+   "poly": [
+    [
+     8.69,
+     -0.93
+    ],
+    [
+     10.42,
+     -4.16
+    ],
+    [
+     7.92,
+     -5.69
+    ],
+    [
+     6.1,
+     -2.33
+    ]
+   ],
+   "top": 173.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#A8AAA5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/262375169",
+   "poly": [
+    [
+     1.88,
+     11.66
+    ],
+    [
+     3.64,
+     8.36
+    ],
+    [
+     1.08,
+     6.98
+    ],
+    [
+     -0.77,
+     10.4
+    ]
+   ],
+   "top": 173.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#A8AAA5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/262375171",
+   "poly": [
+    [
+     9.82,
+     2.98
+    ],
+    [
+     7.43,
+     7.21
+    ],
+    [
+     6.38,
+     9.07
+    ],
+    [
+     6.06,
+     9.64
+    ],
+    [
+     3.64,
+     8.36
+    ],
+    [
+     8.69,
+     -0.93
+    ],
+    [
+     11.17,
+     0.45
+    ],
+    [
+     10.91,
+     1.06
+    ]
+   ],
+   "top": 168.0,
+   "min": 0.0,
+   "areaM2": 30,
+   "roof_shape": "flat",
+   "colour": "#A8AAA5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/262375165",
+   "poly": [
+    [
+     -18.61,
+     5.34
+    ],
+    [
+     -16.66,
+     1.85
+    ],
+    [
+     -0.77,
+     10.4
+    ],
+    [
+     1.88,
+     11.66
+    ],
+    [
+     0.43,
+     14.26
+    ],
+    [
+     -1.62,
+     13.16
+    ],
+    [
+     -3.24,
+     12.3
+    ],
+    [
+     -3.75,
+     13.22
+    ],
+    [
+     -5.48,
+     13.65
+    ],
+    [
+     -7.87,
+     12.32
+    ],
+    [
+     -8.17,
+     10.77
+    ],
+    [
+     -7.69,
+     9.92
+    ],
+    [
+     -13.58,
+     6.78
+    ],
+    [
+     -14.16,
+     7.81
+    ],
+    [
+     -15.88,
+     8.23
+    ],
+    [
+     -18.27,
+     6.91
+    ]
+   ],
+   "top": 163.0,
+   "min": 0.0,
+   "areaM2": 81,
+   "roof_shape": "flat",
+   "colour": "#A8AAA5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/262375166",
+   "poly": [
+    [
+     -7.64,
+     -14.3
+    ],
+    [
+     -6.23,
+     -17.31
+    ],
+    [
+     -4.77,
+     -17.94
+    ],
+    [
+     -2.32,
+     -16.73
+    ],
+    [
+     -1.69,
+     -15.07
+    ],
+    [
+     -2.19,
+     -14.09
+    ],
+    [
+     3.7,
+     -10.95
+    ],
+    [
+     4.14,
+     -11.82
+    ],
+    [
+     5.59,
+     -12.46
+    ],
+    [
+     8.04,
+     -11.25
+    ],
+    [
+     8.67,
+     -9.58
+    ],
+    [
+     8.16,
+     -8.57
+    ],
+    [
+     9.98,
+     -7.59
+    ],
+    [
+     11.7,
+     -6.68
+    ],
+    [
+     10.42,
+     -4.16
+    ],
+    [
+     7.92,
+     -5.69
+    ]
+   ],
+   "top": 163.0,
+   "min": 0.0,
+   "areaM2": 73,
+   "roof_shape": "flat",
+   "colour": "#A8AAA5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/262375163",
+   "poly": [
+    [
+     8.69,
+     -0.93
+    ],
+    [
+     11.17,
+     0.45
+    ],
+    [
+     10.91,
+     1.06
+    ],
+    [
+     11.83,
+     1.57
+    ],
+    [
+     13.4,
+     1.27
+    ],
+    [
+     14.73,
+     -1.1
+    ],
+    [
+     14.31,
+     -2.82
+    ],
+    [
+     13.38,
+     -3.34
+    ],
+    [
+     14.8,
+     -5.92
+    ],
+    [
+     10.29,
+     -8.36
+    ],
+    [
+     9.98,
+     -7.59
+    ],
+    [
+     11.7,
+     -6.68
+    ],
+    [
+     10.42,
+     -4.16
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 34,
+   "roof_shape": "flat",
+   "colour": "#A8AAA5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/262375164",
+   "poly": [
+    [
+     3.64,
+     8.36
+    ],
+    [
+     1.88,
+     11.66
+    ],
+    [
+     0.43,
+     14.26
+    ],
+    [
+     -1.62,
+     13.16
+    ],
+    [
+     -1.99,
+     14.03
+    ],
+    [
+     -0.87,
+     14.64
+    ],
+    [
+     2.28,
+     16.37
+    ],
+    [
+     3.9,
+     13.47
+    ],
+    [
+     4.83,
+     13.98
+    ],
+    [
+     6.4,
+     13.68
+    ],
+    [
+     7.73,
+     11.31
+    ],
+    [
+     7.31,
+     9.59
+    ],
+    [
+     6.38,
+     9.07
+    ],
+    [
+     6.06,
+     9.64
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 33,
+   "roof_shape": "flat",
+   "colour": "#A8AAA5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265152144",
+   "poly": [
+    [
+     6.17,
+     21.06
+    ],
+    [
+     2.28,
+     18.9
+    ],
+    [
+     0.74,
+     18.05
+    ],
+    [
+     -20.39,
+     6.34
+    ],
+    [
+     -17.47,
+     1.07
+    ],
+    [
+     -12.58,
+     -7.76
+    ],
+    [
+     -6.13,
+     -19.39
+    ],
+    [
+     20.42,
+     -4.67
+    ],
+    [
+     7.13,
+     19.35
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 893,
+   "roof_shape": "flat",
+   "roof_material": "concrete",
+   "name": "Central Park Place"
+  },
+  {
+   "osm": "way/262375168",
+   "poly": [
+    [
+     9.82,
+     2.98
+    ],
+    [
+     7.43,
+     7.21
+    ],
+    [
+     9.48,
+     6.65
+    ],
+    [
+     10.32,
+     5.19
+    ]
+   ],
+   "top": 168.0,
+   "min": 90.0,
+   "areaM2": 5,
+   "roof_shape": "flat",
+   "colour": "#A8AAA5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/262375170",
+   "poly": [
+    [
+     -14.25,
+     -2.53
+    ],
+    [
+     -12.54,
+     2.99
+    ],
+    [
+     -5.15,
+     6.93
+    ],
+    [
+     0.43,
+     5.24
+    ],
+    [
+     4.36,
+     -2.12
+    ],
+    [
+     2.69,
+     -7.64
+    ],
+    [
+     -4.7,
+     -11.58
+    ],
+    [
+     -10.19,
+     -9.83
+    ]
+   ],
+   "top": 191.0,
+   "min": 178.0,
+   "areaM2": 240,
+   "roof_shape": "flat",
+   "colour": "#A8AAA5",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.7,
+ "partsTopM": 191.0,
+ "wikidata": {
+  "id": "Q2944433",
+  "label": "Central Park Place",
+  "description": "residential skyscraper in Manhattan, New York",
+  "floors": [
+   56
+  ],
+  "year": "1988",
+  "architect": [
+   "Davis Brody Bond"
+  ],
+  "images": [
+   "Central-park-place-Manhattan.jpg"
+  ],
+  "commonsCategory": "Central Park Place",
+  "enwiki": "Central Park Place"
+ },
+ "wikipedia": {
+  "title": "Central Park Place",
+  "infoboxImage": "Central Park Place August 2024.jpg",
+  "infobox": {
+   "architect": "Davis Brody Bond",
+   "floor_count": "56",
+   "antenna_spire": "|roof =",
+   "completion_date": "1988"
+  },
+  "lead": "Central Park Place is a residential condominium building in the Hell's Kitchen and Midtown Manhattan neighborhoods of New York City. The building is at 301 West 57th Street, at the northwest corner with Eighth Avenue. Davis Brody Bond designed Central Park Place, which is tall with 56 stories. Central Park Place's facade is made of gray-green glass and aluminum panels, a color scheme intended to associate the building with the nearby Central Park.\n\nCentral Park Place was developed by William Zeckendorf Jr., who started acquiring land for the building in 1982. Initially, the tower was planned as a mixed-use development with office space and 310 apartments. After construction costs increased, Zeckendorf changed the plans to modify the number of apartments in the development, and split off the office component into another project. There were several controversies during the tower's construction, including an incident in which a pedestrian was killed by debris. Central Park Place was completed in 1988, and within two years, was almost fully occupied.",
+  "sections": {
+   "Architecture": "Central Park Place is tall with 56 stories. It was designed by Davis, Brody & Associates, with Rosenwasser/Grossman Consulting Engineers as structural engineer. The tower was built by HRH Construction. The lowest six stories occupy the whole lot, while the upper stories are smaller.",
+   "Facade": "Central Park Place's facade is made of gray-green glass and aluminum panels. The color of the facade is intended to associate the building with the nearby Central Park. Most apartments have bay windows that extend nearly the full height of the floor. The windows measure and project from the facade, creating three-sided windows. There are several cantilevers from the facade, giving views of Central Park to some of the side apartments. Architecture critic Carter Horsley said of the facade, \"The pale green probably looked great in pastel renderings, but in reality, it is a bit weak-looking.\""
+  }
+ },
+ "heights": {
+  "layout": 187.0,
+  "osm": 25.0,
+  "parts": 191.0
+ }
+}

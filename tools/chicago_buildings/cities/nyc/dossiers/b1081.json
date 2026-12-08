@@ -1,0 +1,83 @@
+{
+ "building": "b1081",
+ "name": "",
+ "osmRef": "way/266170624",
+ "layout": {
+  "xz": [
+   -23.8,
+   65.2
+  ],
+  "heightM": 51.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -38.5,
+    -10.5
+   ],
+   [
+    -38.5,
+    -4.0
+   ],
+   [
+    26.5,
+    32.5
+   ],
+   [
+    41.5,
+    5.5
+   ],
+   [
+    -25.0,
+    -31.5
+   ],
+   [
+    -34.5,
+    -14.0
+   ]
+  ],
+  "areaM2": 2341
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "167",
+  "addr:street": "West 46th Street",
+  "building": "yes",
+  "height": "16.9",
+  "wikidata": "Q109974674",
+  "wikipedia": "en:1552 Broadway"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q109974674",
+  "label": "1552 Broadway",
+  "description": "building in Manhattan, New York",
+  "year": "1926",
+  "images": [
+   "W 46th St Duffy Square 15 - I. Miller Building.jpg"
+  ],
+  "commonsCategory": "I. Miller Building",
+  "enwiki": "1552 Broadway"
+ },
+ "wikipedia": {
+  "title": "1552 Broadway",
+  "infoboxImage": "Times Sq Nov 2021 125.jpg",
+  "infobox": {
+   "architect": "Louis H. Friedland",
+   "architectural_style": "Modern classical",
+   "floor_count": "3",
+   "roof": "| floor_count = 3",
+   "completion_date": "December 1926"
+  },
+  "lead": "r I. Miller, dates to 1926 and was combined from two 19th-century brownstone residences on the site. It contains decorative elements from several styles.\nThe building was designed with four stories, though the top story has been removed internally. The facade was designed in a different manner on Broadway and 46th Street. The Broadway elevation is designed with a storefront at the first two stories and billboards on the top two stories. The 46th Street elevation is divided into five vertical bays, with limestone on the two lowest stories and stucco above. Between the third-story windows on 46th Street are niches with statues of actresses Ethel Barrymore, Marilyn Miller, Mary Pickford, and Rosa Ponselle. There are billboards above the roof. Inside, the storefronts were subdivided into space for I. Miller and a retail tenant, while the upper stories contained I. Miller's offices.\nShoe designer Israel Miller had leased space at the previous brownstone at 1554 Broadway in the 1910s. He signed a long-term lease on the buildings in 1920 and, upon taking possession of the lease, remodeled the brownstones in 1926 with new facades by Louis H. Friedland. Miller also commissioned the actresses' sculptures from Calder, which were installed in 1929 shortly after Miller's death. The building remained an I. Miller store until the 1970s, after which the building was sold to investors. The New York City Landmarks Preservation Commission designated 1552 Broadway as a city landmark in 1999, and a TGI Fridays restaurant operated at 1552 Broadway in the early 21st century. The building was sold to SL Green and Wharton Acquisitions in 2011, and the new owners made extensive renovations from 2012 to 2014, converting the building to part of an Express, Inc. store and removing the fourth floor.",
+  "sections": {
+   "Architecture": "The I. Miller Building at 1552 Broadway was designed by Louis H. Friedland as a shoe store for Israel Miller. It was adapted in 1926 from the two existing brownstone residences on the site. The building contains four statues sculpted by Alexander Stirling Calder. The facade consists of a base with two stories and an upper section that was originally two stories. Both the western elevation on Times Square and the southern elevation on 46th Street are designed with modern classical features. Friedland designed the two elevations in different styles, since they would be seen from different viewpoints. The modern building has three stories inside and is connected internally to 1560 Broadway.",
+   "Facade": "==== Broadway ====\nThe Broadway elevation was designed with a storefront containing curved corners at the first two stories. There were originally two storefronts; the southern storefront was taken by the I. Miller store, while the northern storefront was rented out. At the time, it was becoming common practice in New York City to build arcaded storefronts, with the store entrances recessed behind display windows. By the late 1990s, the northern storefront's arcaded entrance remained, but the southern storefront had been modified with orange marble. The second story had been covered with a curved sign that wrapped around to 46th Street. The original storefront was restored in a 2014 renovation.\nInitially, the Broadway elevation contained a group of signs totaling . A slightly angled sign, which was in place by the 1920s, covered what was originally the top two stories. The original brownstone on 1552 Broadway was refaced in granite, but 1554 Broadway's brownstone facade was not modified. Friedland had originally planned for the top floors to be clad in stucco, with rectangular window openings on the third story. The fourth-floor windows would have been blocked up so an oval sign with I. Miller's name would be placed there. This did not happen because there was a billboard on the existing third and fourth stories, and Miller either could not or would not break the billboard's lease. , the top stories contain of electronic signs, including a LED sign on the store's roof."
+  }
+ },
+ "heights": {
+  "layout": 51.5,
+  "osm": 16.9
+ }
+}

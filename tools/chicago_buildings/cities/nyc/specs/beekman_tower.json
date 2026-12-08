@@ -1,0 +1,158 @@
+{
+ "id": "beekman_tower",
+ "building": "b778",
+ "name": "Beekman Tower",
+ "address": "",
+ "replaces": [
+  "b778"
+ ],
+ "heightM": 66.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.0,
+     -5.0
+    ],
+    [
+     -9.0,
+     -15.0
+    ],
+    [
+     -15.0,
+     -18.5
+    ],
+    [
+     -16.5,
+     -16.0
+    ],
+    [
+     -24.5,
+     -20.5
+    ],
+    [
+     -21.5,
+     -25.5
+    ],
+    [
+     -30.0,
+     -30.5
+    ],
+    [
+     -31.0,
+     -29.0
+    ],
+    [
+     -42.5,
+     -33.5
+    ],
+    [
+     -52.0,
+     -14.5
+    ],
+    [
+     -36.0,
+     -7.0
+    ],
+    [
+     -5.5,
+     11.5
+    ],
+    [
+     -2.0,
+     5.0
+    ],
+    [
+     3.5,
+     8.0
+    ],
+    [
+     0.0,
+     14.5
+    ],
+    [
+     40.0,
+     36.5
+    ],
+    [
+     52.5,
+     14.0
+    ],
+    [
+     42.0,
+     8.0
+    ],
+    [
+     41.5,
+     9.5
+    ],
+    [
+     38.0,
+     8.0
+    ],
+    [
+     37.0,
+     9.5
+    ],
+    [
+     27.5,
+     4.0
+    ],
+    [
+     24.0,
+     10.0
+    ],
+    [
+     26.0,
+     11.0
+    ],
+    [
+     24.5,
+     13.5
+    ],
+    [
+     20.5,
+     11.5
+    ],
+    [
+     19.0,
+     14.0
+    ],
+    [
+     15.5,
+     12.5
+    ],
+    [
+     20.0,
+     4.0
+    ],
+    [
+     -7.5,
+     -11.0
+    ],
+    [
+     -12.0,
+     -3.5
+    ]
+   ],
+   "min": 0,
+   "top": 66.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265451685",
+  "Wikidata Q4879827",
+  "Wikipedia: Beekman Tower"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,50 @@
+{
+ "building": "b583",
+ "name": "",
+ "osmRef": "way/265147563",
+ "layout": {
+  "xz": [
+   25.4,
+   -108.4
+  ],
+  "heightM": 85.5,
+  "levels": 24,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    18.0,
+    1.5
+   ],
+   [
+    -11.5,
+    -15.0
+   ],
+   [
+    -13.0,
+    1.0
+   ],
+   [
+    -11.5,
+    2.0
+   ],
+   [
+    11.0,
+    14.5
+   ]
+  ],
+  "areaM2": 454
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "1776",
+  "addr:street": "Broadway",
+  "building": "office",
+  "height": "85.3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 85.5,
+  "osm": 85.3
+ }
+}

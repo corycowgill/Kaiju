@@ -1,0 +1,72 @@
+{
+ "id": "innside_new_york_nomad",
+ "building": "b1165",
+ "name": "Innside New York Nomad",
+ "address": "132 West 27th Street",
+ "replaces": [
+  "b1165"
+ ],
+ "heightM": 49.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -60.5,
+     -16.0
+    ],
+    [
+     -50.0,
+     -10.5
+    ],
+    [
+     -45.5,
+     -15.0
+    ],
+    [
+     -26.5,
+     -4.5
+    ],
+    [
+     -27.0,
+     -1.0
+    ],
+    [
+     47.5,
+     40.5
+    ],
+    [
+     60.5,
+     16.5
+    ],
+    [
+     -14.0,
+     -25.0
+    ],
+    [
+     -18.5,
+     -19.0
+    ],
+    [
+     -49.5,
+     -36.0
+    ]
+   ],
+   "min": 0,
+   "top": 49.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/221674461"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

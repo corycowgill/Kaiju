@@ -1,0 +1,74 @@
+{
+ "id": "the_hotel_edison_nyc",
+ "building": "b1023",
+ "name": "The Hotel Edison NYC",
+ "address": "228 West 47th Street",
+ "replaces": [
+  "b1023"
+ ],
+ "heightM": 54.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.5,
+     -45.0
+    ],
+    [
+     -48.0,
+     8.0
+    ],
+    [
+     -21.0,
+     23.0
+    ],
+    [
+     -6.0,
+     -4.0
+    ],
+    [
+     7.5,
+     4.0
+    ],
+    [
+     -7.5,
+     30.5
+    ],
+    [
+     6.0,
+     38.0
+    ],
+    [
+     21.0,
+     11.0
+    ],
+    [
+     33.5,
+     18.5
+    ],
+    [
+     48.5,
+     -8.0
+    ]
+   ],
+   "min": 0,
+   "top": 54.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/143858914",
+  "Wikidata Q14706412",
+  "Wikipedia: Hotel Edison"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

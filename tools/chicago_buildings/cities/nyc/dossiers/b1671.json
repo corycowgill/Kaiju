@@ -1,0 +1,106 @@
+{
+ "building": "b1671",
+ "name": "Haier Building",
+ "osmRef": "way/265301696",
+ "layout": {
+  "xz": [
+   -70.3,
+   222.6
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -13.0,
+    -23.5
+   ],
+   [
+    -14.5,
+    -21.0
+   ],
+   [
+    -20.5,
+    -22.5
+   ],
+   [
+    -23.5,
+    1.0
+   ],
+   [
+    -22.0,
+    1.5
+   ],
+   [
+    -22.0,
+    5.0
+   ],
+   [
+    16.5,
+    26.0
+   ],
+   [
+    17.5,
+    23.5
+   ],
+   [
+    19.0,
+    24.5
+   ],
+   [
+    30.5,
+    3.5
+   ],
+   [
+    29.0,
+    2.5
+   ],
+   [
+    30.5,
+    0.5
+   ]
+  ],
+  "areaM2": 1514
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Haier Building",
+  "building": "yes",
+  "height": "30.6",
+  "start_date": "1922",
+  "wikidata": "Q104649998",
+  "wikipedia": "en:Greenwich Savings Bank"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q104649998",
+  "label": "Greenwich Savings Bank Building",
+  "description": "historic bank building in New York City, USA",
+  "year": "1924",
+  "architect": [
+   "York and Sawyer"
+  ],
+  "images": [
+   "Greenwich Savings Bank Building Haier Building.jpg"
+  ],
+  "commonsCategory": "Greenwich Savings Bank Building",
+  "enwiki": "Greenwich Savings Bank Building"
+ },
+ "wikipedia": {
+  "title": "Greenwich Savings Bank Building",
+  "infoboxImage": "Haier Building (54821899470).jpg",
+  "infobox": {
+   "architect": "York & Sawyer"
+  },
+  "lead": "The Greenwich Savings Bank Building, also known as the Haier Building and 1356 Broadway, is an office building at 1352–1362 Broadway in the Midtown Manhattan neighborhood of New York City. Constructed as the headquarters of the Greenwich Savings Bank from 1922 to 1924, it occupies a trapezoidal parcel bounded by 36th Street to the south, Sixth Avenue to the east, and Broadway to the west. The Greenwich Savings Bank Building was designed in the Classical Revival style by York and Sawyer.\n\nThe exterior, wrapping around the three sides of the building, consists of a base of rusticated stone blocks, atop which are Corinthian-style colonnades. Structurally, the building consists of a steel frame. Inside is an elliptical banking room with limestone Corinthian columns, granite walls, a marble floor, and a coffered, domed ceiling with a large skylight. The bronze tellers' screens contain sculptures of Minerva (symbolizing wisdom) and Mercury (representing commerce).\n\nThe Greenwich Savings Bank Building opened in May 1924 and operated as the headquarters of that bank until 1981. Afterward, the building was occupied by other banks for two decades. The building was purchased by Chinese appliance company Haier in 2001 and soon afterward was renamed for Haier. The banking space was turned into an event space called Gotham Hall, while Haier occupied the basement through 2014. The building's facade and lobby were made New York City designated landmarks in 1992, and the building was added to the National Register of Historic Places in 2005.",
+  "sections": {
+   "Architecture": "The Greenwich Savings Bank Building was designed by bank architects York and Sawyer in a Classical Revival style, with a limestone and sandstone exterior. It was built by Marc Eidlitz & Son. The building consists of six stories above a basement, with a steel-framed internal superstructure. When the building was erected in the 1920s, freestanding bank buildings in New York City were becoming more prevalent, and many such structures were being constructed with classical design details. According to the New York City Department of City Planning, the building has a gross floor area of .\nAt the building's opening, The Wall Street Journal dubbed it \"a wonderful piece of architectural work\". Architect magazine wrote, \"it seems worth while to express appreciation of all those concerned in the construction of the bank and in the furnishing of all its varied details\".",
+   "Facade": "Wrapping around three sides of the building, the facade consists of a base of rusticated pink granite walls, above which are Corinthian-style columns. The main facade of the Greenwich Savings Bank Building is on Broadway, where there is a projecting rusticated podium, a portico, and an attic. The Sixth Avenue facade, at the rear, is similar to the Broadway facade but is slightly narrower because the Sixth Avenue frontage is the shortest of the three street frontages. The building is tall, equal to a six- or seven-story building, but when completed it was smaller than many neighboring buildings."
+  }
+ },
+ "heights": {
+  "layout": 30.5,
+  "osm": 30.6
+ }
+}

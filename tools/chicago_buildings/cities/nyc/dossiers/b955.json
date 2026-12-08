@@ -1,0 +1,134 @@
+{
+ "building": "b955",
+ "name": "Manhattan Mall",
+ "osmRef": "way/264685191",
+ "layout": {
+  "xz": [
+   -106.1,
+   274.1
+  ],
+  "heightM": 57.0,
+  "levels": 16,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    39.0,
+    56.0
+   ],
+   [
+    68.0,
+    3.0
+   ],
+   [
+    -38.5,
+    -56.0
+   ],
+   [
+    -68.0,
+    -3.0
+   ]
+  ],
+  "areaM2": 7384
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Manhattan Mall",
+  "addr:housenumber": "100",
+  "addr:street": "West 33rd Street",
+  "building": "commercial",
+  "height": "58.2",
+  "building:levels": "12",
+  "wikidata": "Q3285824",
+  "wikipedia": "en:Manhattan Mall",
+  "website": "http://www.manhattanmallny.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/265486522",
+   "poly": [
+    [
+     -38.76,
+     -55.41
+    ],
+    [
+     -67.64,
+     -2.78
+    ],
+    [
+     38.69,
+     56.42
+    ],
+    [
+     68.34,
+     3.74
+    ]
+   ],
+   "top": 36.0,
+   "min": 0.0,
+   "areaM2": 7351
+  },
+  {
+   "osm": "way/265486528",
+   "poly": [
+    [
+     -38.98,
+     -55.7
+    ],
+    [
+     -68.17,
+     -2.64
+    ],
+    [
+     -21.74,
+     23.02
+    ],
+    [
+     -16.96,
+     25.67
+    ],
+    [
+     39.0,
+     56.61
+    ],
+    [
+     68.55,
+     3.91
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 7422
+  }
+ ],
+ "partsCoverage": 2.0,
+ "partsTopM": 36.0,
+ "wikidata": {
+  "id": "Q3285824",
+  "label": "Manhattan Mall",
+  "description": "shopping mall in New York, United States",
+  "floors": [
+   2
+  ],
+  "year": "1989",
+  "images": [
+   "Manhattan Mall (48128098987).jpg"
+  ],
+  "enwiki": "100 West 33rd Street"
+ },
+ "wikipedia": {
+  "title": "100 West 33rd Street",
+  "infoboxImage": "Manhattan Mall - from 86th floor of the Empire State Building (3810422070).jpg",
+  "infobox": {
+   "architect": "Daniel Burnham",
+   "architectural_style": "| location = 100 West 33rd Street, New York City, New York, United States",
+   "floor_count": "4 (former mall concourse)"
+  },
+  "lead": "100 West 33rd Street is a building in the Midtown Manhattan neighborhood of New York City, New York, United States. It was designed by Daniel Burnham, and opened in 1929. It was the flagship store of the Gimbels department store chain until 1986. Abraham & Straus replaced Gimbels in 1989, was converted to Stern's in 1995, and closed in 2001. JCPenney filled the vacancy in 2009 and closed in 2020. The interior mall concourse was known as the A&S Plaza from 1989 until 1995, and the Manhattan Mall from 1995 until 2021, during which period the upper levels were converted to office space and the remaining retail tenants relocated.\n\n the former mall concourse functions as a large lobby for the office space above. The building allows direct access to Sixth Avenue, and has entrances to the New York City Subway's station and the PATH's station on the second basement level."
+ },
+ "heights": {
+  "layout": 57.0,
+  "osm": 58.2,
+  "parts": 36.0
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "id": "block_b1132",
+ "building": "b1132",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1132"
+ ],
+ "heightM": 50.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a6850",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -24.5,
+     4.0
+    ],
+    [
+     6.5,
+     21.5
+    ],
+    [
+     11.0,
+     13.5
+    ],
+    [
+     14.0,
+     15.5
+    ],
+    [
+     17.0,
+     9.5
+    ],
+    [
+     11.5,
+     6.0
+    ],
+    [
+     19.0,
+     -8.0
+    ],
+    [
+     6.0,
+     -15.0
+    ],
+    [
+     -14.0,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 50.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/3583282",
+  "Wikidata Q14706154",
+  "Wikipedia: 998 Fifth Avenue"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

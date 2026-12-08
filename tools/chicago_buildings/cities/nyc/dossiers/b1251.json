@@ -1,0 +1,252 @@
+{
+ "building": "b1251",
+ "name": "Perlmutter Cancer Center",
+ "osmRef": "way/265261994",
+ "layout": {
+  "xz": [
+   69.8,
+   352.7
+  ],
+  "heightM": 46.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -32.0,
+    4.5
+   ],
+   [
+    -26.5,
+    7.5
+   ],
+   [
+    -18.5,
+    -5.5
+   ],
+   [
+    8.5,
+    9.0
+   ],
+   [
+    11.5,
+    3.5
+   ],
+   [
+    14.0,
+    4.0
+   ],
+   [
+    12.5,
+    12.0
+   ],
+   [
+    8.5,
+    17.0
+   ],
+   [
+    3.0,
+    17.5
+   ],
+   [
+    -2.5,
+    14.5
+   ],
+   [
+    -9.0,
+    26.5
+   ],
+   [
+    13.5,
+    38.5
+   ],
+   [
+    36.0,
+    -2.5
+   ],
+   [
+    24.0,
+    -9.5
+   ],
+   [
+    26.0,
+    -15.0
+   ],
+   [
+    -13.5,
+    -38.5
+   ],
+   [
+    -28.5,
+    -11.5
+   ],
+   [
+    -25.0,
+    -8.0
+   ]
+  ],
+  "areaM2": 2324
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Perlmutter Cancer Center",
+  "alt_name": "Laura and Isaac Perlmutter Cancer Center",
+  "addr:housenumber": "160",
+  "addr:street": "East 34th Street",
+  "building": "yes",
+  "height": "50.2",
+  "website": "https://nyulangone.org/locations/perlmutter-cancer-center",
+  "amenity": "clinic"
+ },
+ "parts": [
+  {
+   "osm": "way/265262009",
+   "poly": [
+    [
+     13.82,
+     39.26
+    ],
+    [
+     10.83,
+     37.61
+    ],
+    [
+     10.65,
+     37.93
+    ],
+    [
+     6.8,
+     35.81
+    ],
+    [
+     6.99,
+     35.47
+    ],
+    [
+     -4.7,
+     29.04
+    ],
+    [
+     -4.89,
+     29.37
+    ],
+    [
+     -8.68,
+     27.28
+    ],
+    [
+     -2.23,
+     15.64
+    ],
+    [
+     3.93,
+     19.04
+    ],
+    [
+     4.84,
+     17.42
+    ],
+    [
+     7.93,
+     19.12
+    ],
+    [
+     10.43,
+     14.6
+    ],
+    [
+     11.68,
+     15.29
+    ],
+    [
+     13.52,
+     11.98
+    ],
+    [
+     12.27,
+     11.29
+    ],
+    [
+     15.52,
+     5.43
+    ],
+    [
+     18.95,
+     -0.75
+    ],
+    [
+     23.38,
+     -8.73
+    ],
+    [
+     33.6,
+     -3.1
+    ],
+    [
+     33.49,
+     -2.89
+    ],
+    [
+     36.34,
+     -1.33
+    ],
+    [
+     23.37,
+     22.05
+    ]
+   ],
+   "top": 60.5,
+   "min": 0.0,
+   "areaM2": 836,
+   "roof_shape": "flat",
+   "colour": "#75583F",
+   "material": "brick",
+   "roof_colour": "#767875",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/320993099",
+   "poly": [
+    [
+     18.95,
+     -0.75
+    ],
+    [
+     23.08,
+     1.53
+    ],
+    [
+     16.4,
+     13.56
+    ],
+    [
+     13.52,
+     11.98
+    ],
+    [
+     12.27,
+     11.29
+    ],
+    [
+     15.52,
+     5.43
+    ]
+   ],
+   "top": 65.0,
+   "min": 60.5,
+   "areaM2": 65,
+   "roof_shape": "flat",
+   "colour": "#75583F",
+   "material": "brick",
+   "roof_colour": "#767875",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.36,
+ "partsTopM": 65.0,
+ "heights": {
+  "layout": 46.0,
+  "osm": 50.2,
+  "parts": 65.0
+ }
+}

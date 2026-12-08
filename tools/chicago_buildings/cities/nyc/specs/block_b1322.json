@@ -1,0 +1,154 @@
+{
+ "id": "block_b1322",
+ "building": "b1322",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1322"
+ ],
+ "heightM": 51.6,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -41.5
+    ],
+    [
+     -27.0,
+     -16.5
+    ],
+    [
+     -14.0,
+     -9.5
+    ],
+    [
+     -7.5,
+     -19.5
+    ],
+    [
+     -14.0,
+     -8.0
+    ],
+    [
+     -7.5,
+     -4.0
+    ],
+    [
+     2.0,
+     -21.0
+    ],
+    [
+     4.5,
+     -20.0
+    ],
+    [
+     -4.0,
+     -4.5
+    ],
+    [
+     5.5,
+     0.5
+    ],
+    [
+     14.0,
+     -14.5
+    ],
+    [
+     20.5,
+     -11.0
+    ],
+    [
+     16.0,
+     0.5
+    ],
+    [
+     9.5,
+     -3.0
+    ],
+    [
+     6.0,
+     3.5
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     0.0,
+     3.5
+    ],
+    [
+     -19.0,
+     -7.0
+    ],
+    [
+     -18.0,
+     -9.0
+    ],
+    [
+     -28.0,
+     -15.0
+    ],
+    [
+     -42.5,
+     11.5
+    ],
+    [
+     7.5,
+     39.5
+    ],
+    [
+     9.0,
+     43.0
+    ],
+    [
+     11.5,
+     43.0
+    ],
+    [
+     13.0,
+     40.5
+    ],
+    [
+     11.5,
+     38.0
+    ],
+    [
+     34.0,
+     -16.5
+    ],
+    [
+     7.5,
+     -30.5
+    ],
+    [
+     5.5,
+     -35.0
+    ],
+    [
+     0.5,
+     -34.5
+    ]
+   ],
+   "min": 0,
+   "top": 51.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266155272",
+  "Wikidata Q3268242",
+  "Wikipedia: Ed Sullivan Theater"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

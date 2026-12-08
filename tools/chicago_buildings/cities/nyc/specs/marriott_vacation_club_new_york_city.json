@@ -1,0 +1,107 @@
+{
+ "id": "marriott_vacation_club_new_york_city",
+ "building": "b870",
+ "name": "Marriott Vacation Club, New York City",
+ "address": "33 West 37th Street",
+ "replaces": [
+  "b870"
+ ],
+ "heightM": 66.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -55.0,
+     -14.0
+    ],
+    [
+     -26.0,
+     2.5
+    ],
+    [
+     -23.0,
+     -1.0
+    ],
+    [
+     9.5,
+     15.0
+    ],
+    [
+     17.5,
+     21.0
+    ],
+    [
+     16.0,
+     26.0
+    ],
+    [
+     40.5,
+     40.0
+    ],
+    [
+     54.0,
+     16.0
+    ],
+    [
+     30.0,
+     3.0
+    ],
+    [
+     30.0,
+     0.5
+    ],
+    [
+     21.5,
+     -4.5
+    ],
+    [
+     18.0,
+     -0.5
+    ],
+    [
+     3.0,
+     -8.5
+    ],
+    [
+     0.5,
+     -6.5
+    ],
+    [
+     -15.0,
+     -15.5
+    ],
+    [
+     -13.5,
+     -24.5
+    ],
+    [
+     -25.0,
+     -30.5
+    ],
+    [
+     -27.5,
+     -28.5
+    ],
+    [
+     -42.5,
+     -36.5
+    ]
+   ],
+   "min": 0,
+   "top": 66.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265301889"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

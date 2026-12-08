@@ -1,0 +1,238 @@
+{
+ "building": "b1399",
+ "name": "Royalton New York",
+ "osmRef": "way/266170761",
+ "layout": {
+  "xz": [
+   15.0,
+   137.8
+  ],
+  "heightM": 39.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -45.5,
+    10.0
+   ],
+   [
+    13.0,
+    42.0
+   ],
+   [
+    24.5,
+    21.5
+   ],
+   [
+    17.5,
+    17.5
+   ],
+   [
+    20.0,
+    12.5
+   ],
+   [
+    14.0,
+    9.5
+   ],
+   [
+    16.5,
+    5.0
+   ],
+   [
+    19.0,
+    6.5
+   ],
+   [
+    20.0,
+    5.0
+   ],
+   [
+    33.5,
+    12.5
+   ],
+   [
+    45.5,
+    -9.5
+   ],
+   [
+    -16.0,
+    -43.5
+   ]
+  ],
+  "areaM2": 4019
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Royalton New York",
+  "addr:housenumber": "44",
+  "addr:street": "West 44th Street",
+  "building": "yes",
+  "height": "41.4",
+  "wikidata": "Q3446105",
+  "website": "https://www.royaltonhotel.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/389490511",
+   "poly": [
+    [
+     39.69,
+     4.76
+    ],
+    [
+     38.63,
+     4.2
+    ],
+    [
+     40.27,
+     1.23
+    ],
+    [
+     42.76,
+     2.59
+    ],
+    [
+     41.1,
+     5.57
+    ]
+   ],
+   "top": 53.6,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#AC9880",
+   "material": "brick",
+   "roof_colour": "#E3DECB",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/389490510",
+   "poly": [
+    [
+     20.42,
+     29.61
+    ],
+    [
+     21.63,
+     30.28
+    ],
+    [
+     23.59,
+     31.35
+    ],
+    [
+     25.64,
+     27.76
+    ],
+    [
+     22.43,
+     25.98
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 15,
+   "roof_shape": "flat",
+   "colour": "#AC9880",
+   "material": "brick",
+   "roof_colour": "#E3DECB",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/389490514",
+   "poly": [
+    [
+     36.11,
+     9.49
+    ],
+    [
+     39.73,
+     11.49
+    ],
+    [
+     40.07,
+     11.68
+    ],
+    [
+     33.63,
+     23.26
+    ],
+    [
+     29.42,
+     20.93
+    ],
+    [
+     33.55,
+     13.43
+    ],
+    [
+     38.63,
+     4.2
+    ],
+    [
+     39.69,
+     4.76
+    ],
+    [
+     39.44,
+     5.19
+    ],
+    [
+     37.94,
+     7.9
+    ],
+    [
+     37.22,
+     7.5
+    ]
+   ],
+   "top": 78.6,
+   "min": 75.0,
+   "areaM2": 69,
+   "roof_shape": "flat",
+   "colour": "#AC9880",
+   "material": "brick",
+   "roof_colour": "#E3DECB",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.01,
+ "partsTopM": 78.6,
+ "wikidata": {
+  "id": "Q3446105",
+  "label": "Royalton Hotel",
+  "description": "hotel in New York City",
+  "floors": [
+   16
+  ],
+  "year": "1898",
+  "architect": [
+   "Ehrick K. Rossiter"
+  ],
+  "images": [
+   "Royalton-hotel.jpg"
+  ],
+  "commonsCategory": "Royalton Hotel",
+  "enwiki": "Royalton Hotel"
+ },
+ "wikipedia": {
+  "title": "Royalton Hotel",
+  "infoboxImage": "Royalton-hotel.jpg",
+  "infobox": {
+   "architect": "Rossiter & Wright",
+   "floor_count": "13"
+  },
+  "lead": "The Royalton Hotel is a hotel at 44 West 44th Street in Midtown Manhattan, New York City, United States. The hotel, opened in 1898, was designed by architecture firm Rossiter & Wright and developed by civil engineer Edward G. Bailey. The 13-story building is made of brick, stone, terracotta, and iron. The hotel's lobby, which connects 43rd and 44th Streets, contains a bar and restaurant. The upper stories originally featured 90 apartments, but these were replaced with 205 guestrooms when Philippe Starck and Gruzen Samton Steinglass Architects converted the Royalton to a boutique hotel in the 1980s.\n\nThe hotel was originally a residential apartment hotel and was developed between 1897 and 1898. For most of the 20th century, the Royalton operated as an apartment hotel; due to its proximity to Times Square, the hotel housed many figures in the entertainment industry. A group including Philip Pilevsky, Arthur G. Cohen, Ian Schrager, and Steve Rubell bought the Royalton in 1985 and renovated it into a boutique hotel. The Royalton reopened in October 1988 and quickly became popular, with critics largely praising the new design. The Morgans Hotel Group (MHG) operated the Royalton for over two decades and renovated it again in 2007. FelCor Lodging Trust bought the hotel from MHG in 2011 and resold it to Highgate Holding and the Rockpoint Group in 2017. MCR Hotels bought the hotel in 2020.",
+  "sections": {
+   "Architecture": "The Royalton Hotel is 13 stories high. Rossiter & Wright designed the hotel, while E. F. Dodson & Company was the general contractor. It was made of brick, stone, terracotta, and iron. During the mid-1980s, Philippe Starck and Gruzen Samton Steinglass Architects renovated the hotel, and Brian McNally designed two ground-level restaurants. The hotel was redecorated with gray-green slate, dark green marble, carved aluminum, and mahogany. The modern lobby dates to a 2007 renovation by Robin Standefer and Stephen Alesch of Roman and Williams.\nWhen the hotel operated as an apartment hotel, the ground story was dedicated to public rooms such as restaurants and dining rooms; private meeting rooms; and club rooms such as reception rooms, reading rooms, and parlors. The remainder of the hotel was rented out as bachelor apartments. In the 1980s, the interior was rearranged in a manner similar to a mansion, with public rooms on the lower stories and guestrooms on the upper stories."
+  }
+ },
+ "heights": {
+  "layout": 39.5,
+  "osm": 41.4,
+  "parts": 78.6
+ }
+}

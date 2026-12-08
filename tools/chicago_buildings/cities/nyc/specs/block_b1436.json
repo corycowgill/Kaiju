@@ -1,0 +1,48 @@
+{
+ "id": "block_b1436",
+ "building": "b1436",
+ "name": "211 West 61st Street",
+ "address": "211 West 61st Street",
+ "replaces": [
+  "b1436"
+ ],
+ "heightM": 37.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -34.0,
+     -1.5
+    ],
+    [
+     19.0,
+     28.0
+    ],
+    [
+     34.0,
+     1.5
+    ],
+    [
+     -19.0,
+     -27.5
+    ]
+   ],
+   "min": 0,
+   "top": 37.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269211281"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

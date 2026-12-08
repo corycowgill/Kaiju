@@ -1,0 +1,72 @@
+{
+ "id": "coliseum_park_apartments_south",
+ "building": "b1393",
+ "name": "Coliseum Park Apartments South",
+ "address": "345 West 58th Street",
+ "replaces": [
+  "b1393"
+ ],
+ "heightM": 40.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#ba6d6d",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.5,
+     -8.5
+    ],
+    [
+     -28.0,
+     -27.5
+    ],
+    [
+     -40.5,
+     -2.5
+    ],
+    [
+     -26.5,
+     5.5
+    ],
+    [
+     -23.0,
+     -2.0
+    ],
+    [
+     -2.0,
+     8.5
+    ],
+    [
+     28.0,
+     28.0
+    ],
+    [
+     40.5,
+     3.0
+    ],
+    [
+     26.5,
+     -5.0
+    ],
+    [
+     22.5,
+     2.5
+    ]
+   ],
+   "min": 0,
+   "top": 40.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262349420"
+ ],
+ "review": "OSM colour #ba6d6d, material brick."
+}

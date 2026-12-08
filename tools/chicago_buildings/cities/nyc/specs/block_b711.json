@@ -1,0 +1,72 @@
+{
+ "id": "block_b711",
+ "building": "b711",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b711"
+ ],
+ "heightM": 64.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#d8d2c4",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.0,
+     10.5
+    ],
+    [
+     -19.0,
+     2.5
+    ],
+    [
+     6.5,
+     16.0
+    ],
+    [
+     11.0,
+     8.0
+    ],
+    [
+     7.5,
+     6.0
+    ],
+    [
+     10.5,
+     1.0
+    ],
+    [
+     19.0,
+     6.0
+    ],
+    [
+     26.5,
+     -8.0
+    ],
+    [
+     -8.0,
+     -26.5
+    ],
+    [
+     -26.5,
+     8.5
+    ]
+   ],
+   "min": 0,
+   "top": 64.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265147736"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

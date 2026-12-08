@@ -1,0 +1,71 @@
+{
+ "id": "beacon_high_school",
+ "building": "b1444",
+ "name": "Beacon High School",
+ "address": "522 West 44th Street",
+ "replaces": [
+  "b1444"
+ ],
+ "heightM": 37.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -29.0,
+     -50.5
+    ],
+    [
+     -43.0,
+     -24.5
+    ],
+    [
+     -30.0,
+     -17.0
+    ],
+    [
+     -44.5,
+     9.5
+    ],
+    [
+     -11.5,
+     28.5
+    ],
+    [
+     28.5,
+     50.5
+    ],
+    [
+     40.5,
+     29.0
+    ],
+    [
+     33.5,
+     25.5
+    ],
+    [
+     51.5,
+     -6.5
+    ],
+    [
+     12.0,
+     -28.5
+    ]
+   ],
+   "min": 0,
+   "top": 37.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265317857"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

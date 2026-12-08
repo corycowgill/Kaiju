@@ -1,0 +1,309 @@
+{
+ "building": "b97",
+ "name": "601 West 29th Street",
+ "osmRef": "way/1021760866",
+ "layout": {
+  "xz": [
+   -368.6,
+   182.6
+  ],
+  "heightM": 194.0,
+  "levels": 54,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    39.5,
+    -13.0
+   ],
+   [
+    25.5,
+    13.5
+   ],
+   [
+    -53.0,
+    -30.0
+   ],
+   [
+    -68.0,
+    -2.5
+   ],
+   [
+    37.5,
+    55.0
+   ],
+   [
+    67.5,
+    2.5
+   ]
+  ],
+  "areaM2": 4667
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "601 West 29th Street",
+  "alt_name": "3ELEVEN",
+  "addr:housenumber": "601",
+  "addr:street": "West 29th Street",
+  "building": "apartments",
+  "height": "194",
+  "building:levels": "60",
+  "building:material": "glass",
+  "wikidata": "Q56274331",
+  "wikipedia": "en:601 West 29th Street"
+ },
+ "parts": [
+  {
+   "osm": "way/1473224350",
+   "poly": [
+    [
+     44.67,
+     -0.67
+    ],
+    [
+     60.39,
+     7.92
+    ],
+    [
+     45.55,
+     34.85
+    ],
+    [
+     38.96,
+     46.8
+    ],
+    [
+     23.24,
+     38.2
+    ],
+    [
+     29.6,
+     26.68
+    ]
+   ],
+   "top": 194.0,
+   "min": 0.0,
+   "areaM2": 795
+  },
+  {
+   "osm": "way/1473224351",
+   "poly": [
+    [
+     29.6,
+     26.68
+    ],
+    [
+     -1.1,
+     9.83
+    ],
+    [
+     -9.95,
+     25.86
+    ],
+    [
+     20.83,
+     42.75
+    ],
+    [
+     36.47,
+     51.33
+    ],
+    [
+     38.96,
+     46.8
+    ],
+    [
+     23.24,
+     38.2
+    ]
+   ],
+   "top": 123.0,
+   "min": 0.0,
+   "areaM2": 734
+  },
+  {
+   "osm": "way/1473224352",
+   "poly": [
+    [
+     -1.1,
+     9.83
+    ],
+    [
+     -28.31,
+     -5.09
+    ],
+    [
+     -38.28,
+     12.84
+    ],
+    [
+     19.86,
+     44.6
+    ],
+    [
+     20.83,
+     42.75
+    ],
+    [
+     -9.95,
+     25.86
+    ]
+   ],
+   "top": 17.0,
+   "min": 0.0,
+   "areaM2": 711
+  },
+  {
+   "osm": "way/1473224353",
+   "poly": [
+    [
+     44.67,
+     -0.67
+    ],
+    [
+     48.58,
+     -7.59
+    ],
+    [
+     66.76,
+     2.33
+    ],
+    [
+     48.1,
+     36.23
+    ],
+    [
+     45.55,
+     34.85
+    ],
+    [
+     60.39,
+     7.92
+    ]
+   ],
+   "top": 17.0,
+   "min": 0.0,
+   "areaM2": 254
+  },
+  {
+   "osm": "way/1473224354",
+   "poly": [
+    [
+     -38.28,
+     12.84
+    ],
+    [
+     -68.41,
+     -3.63
+    ],
+    [
+     -53.86,
+     -30.06
+    ],
+    [
+     -29.26,
+     -16.62
+    ],
+    [
+     25.59,
+     13.33
+    ],
+    [
+     39.75,
+     -12.41
+    ],
+    [
+     48.58,
+     -7.59
+    ],
+    [
+     44.67,
+     -0.67
+    ],
+    [
+     29.6,
+     26.68
+    ],
+    [
+     -1.1,
+     9.83
+    ],
+    [
+     -28.31,
+     -5.09
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 1973
+  },
+  {
+   "osm": "way/1473224355",
+   "poly": [
+    [
+     48.1,
+     36.23
+    ],
+    [
+     38.02,
+     54.53
+    ],
+    [
+     19.86,
+     44.6
+    ],
+    [
+     20.83,
+     42.75
+    ],
+    [
+     36.47,
+     51.33
+    ],
+    [
+     38.96,
+     46.8
+    ],
+    [
+     45.55,
+     34.85
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 98
+  }
+ ],
+ "partsCoverage": 0.98,
+ "partsTopM": 194.0,
+ "wikidata": {
+  "id": "Q56274331",
+  "label": "601 West 29th Street",
+  "description": "Proposed skyscraper in Manhattan, New York",
+  "images": [
+   "601 W 29th St New York Sep 2021.jpg"
+  ],
+  "commonsCategory": "3Eleven",
+  "enwiki": "601 West 29th Street"
+ },
+ "wikipedia": {
+  "title": "601 West 29th Street",
+  "infoboxImage": "601 W 29th St New York Sep 2021.jpg",
+  "infobox": {
+   "architect": "FXCollaborative",
+   "floor_count": "59",
+   "antenna_spire": "| material =",
+   "completion_date": "| closing_date =",
+   "material": "| size ="
+  },
+  "lead": "601 West 29th Street is a building in Chelsea, Manhattan, New York City developed by Douglaston and designed by the architectural firm FXCollaborative. The building is built on infill and will be adjacent to the High Line and the Hudson Yards development. Douglaston purchased of air rights from the nearby Chelsea Piers to construct the building, and is coordinating with Lalezarian as 601 West 29th neighbors their construction site at 606 West 30th Street.",
+  "sections": {
+   "Design": "The building is roughly tall, and has 931 units, including 234 affordable apartments. Amenities include a fitness center, outdoor terraces, a pool, private cabanas, a pet daycare, and 198 subterranean parking spaces. Additionally, the ground floor contains of retail space."
+  }
+ },
+ "heights": {
+  "layout": 194.0,
+  "osm": 194.0,
+  "parts": 194.0
+ }
+}

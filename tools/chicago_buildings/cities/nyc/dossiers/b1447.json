@@ -1,0 +1,46 @@
+{
+ "building": "b1447",
+ "name": "",
+ "osmRef": "way/266898213",
+ "layout": {
+  "xz": [
+   376.8,
+   -283.0
+  ],
+  "heightM": 38.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    15.5,
+    -6.5
+   ],
+   [
+    -3.0,
+    -17.0
+   ],
+   [
+    -16.0,
+    6.5
+   ],
+   [
+    3.0,
+    17.0
+   ]
+  ],
+  "areaM2": 574
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "103",
+  "addr:street": "East 77th Street",
+  "building": "church",
+  "height": "10.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 38.0,
+  "osm": 10.8
+ }
+}

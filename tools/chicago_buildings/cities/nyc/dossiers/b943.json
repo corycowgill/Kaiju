@@ -1,0 +1,67 @@
+{
+ "building": "b943",
+ "name": "The Coronado",
+ "osmRef": "way/269232134",
+ "layout": {
+  "xz": [
+   24.9,
+   -350.3
+  ],
+  "heightM": 57.5,
+  "levels": 16,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    34.0,
+    -15.5
+   ],
+   [
+    -21.5,
+    -47.0
+   ],
+   [
+    -24.0,
+    -45.5
+   ],
+   [
+    -25.0,
+    20.5
+   ],
+   [
+    22.5,
+    48.0
+   ],
+   [
+    33.0,
+    29.5
+   ],
+   [
+    30.0,
+    28.0
+   ],
+   [
+    49.5,
+    -4.5
+   ],
+   [
+    33.0,
+    -13.5
+   ]
+  ],
+  "areaM2": 4173
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Coronado",
+  "addr:housenumber": "155",
+  "addr:street": "West 70th Street",
+  "building": "apartments",
+  "height": "71.7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 57.5,
+  "osm": 71.7
+ }
+}

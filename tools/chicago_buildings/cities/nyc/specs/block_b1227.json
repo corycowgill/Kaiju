@@ -1,0 +1,88 @@
+{
+ "id": "block_b1227",
+ "building": "b1227",
+ "name": "211 West 71st Street",
+ "address": "211 West 71st Street",
+ "replaces": [
+  "b1227"
+ ],
+ "heightM": 57.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     17.5,
+     -1.0
+    ],
+    [
+     15.0,
+     -3.0
+    ],
+    [
+     14.5,
+     1.5
+    ],
+    [
+     1.5,
+     -8.0
+    ],
+    [
+     3.5,
+     -11.0
+    ],
+    [
+     0.5,
+     -13.0
+    ],
+    [
+     -5.0,
+     -13.0
+    ],
+    [
+     -5.5,
+     -12.0
+    ],
+    [
+     -7.5,
+     -13.0
+    ],
+    [
+     -12.5,
+     -13.0
+    ],
+    [
+     -22.0,
+     1.0
+    ],
+    [
+     5.5,
+     15.0
+    ],
+    [
+     10.5,
+     5.5
+    ],
+    [
+     16.5,
+     9.0
+    ]
+   ],
+   "min": 0,
+   "top": 57.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269243434"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,47 @@
+{
+ "building": "b1593",
+ "name": "Essex House",
+ "osmRef": "way/265520357",
+ "layout": {
+  "xz": [
+   191.2,
+   278.2
+  ],
+  "heightM": 33.0,
+  "levels": 9,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    24.5,
+    1.0
+   ],
+   [
+    -13.5,
+    -20.0
+   ],
+   [
+    -24.5,
+    -1.0
+   ],
+   [
+    14.0,
+    20.5
+   ]
+  ],
+  "areaM2": 965
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Essex House",
+  "addr:housenumber": "325",
+  "addr:street": "East 41st Street",
+  "building": "yes",
+  "height": "32.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 33.0,
+  "osm": 32.8
+ }
+}

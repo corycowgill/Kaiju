@@ -1,0 +1,628 @@
+{
+ "building": "b575",
+ "name": "Grand Hyatt New York",
+ "osmRef": "way/265947371",
+ "layout": {
+  "xz": [
+   113.3,
+   208.7
+  ],
+  "heightM": 86.0,
+  "levels": 24,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    55.0,
+    -14.0
+   ],
+   [
+    2.5,
+    -43.0
+   ],
+   [
+    -4.5,
+    -30.5
+   ],
+   [
+    -24.0,
+    -41.5
+   ],
+   [
+    -54.5,
+    13.5
+   ],
+   [
+    17.5,
+    53.5
+   ]
+  ],
+  "areaM2": 6035
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Grand Hyatt New York",
+  "addr:housenumber": "109",
+  "addr:street": "East 42nd Street",
+  "building": "yes",
+  "start_date": "1919",
+  "wikidata": "Q5594659",
+  "wikipedia": "en:Hyatt Grand Central New York",
+  "website": "https://www.hyatt.com/hyatt-hotels/en-US/nycgh-hyatt-grand-central-new-york",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/1120685709",
+   "poly": [
+    [
+     16.64,
+     -40.97
+    ],
+    [
+     13.79,
+     -35.78
+    ],
+    [
+     19.14,
+     -32.84
+    ],
+    [
+     22.04,
+     -37.97
+    ]
+   ],
+   "top": 109.0,
+   "min": 0.0,
+   "areaM2": 36,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685718",
+   "poly": [
+    [
+     32.18,
+     -25.63
+    ],
+    [
+     37.69,
+     -22.6
+    ],
+    [
+     39.5,
+     -25.96
+    ],
+    [
+     46.95,
+     -21.82
+    ],
+    [
+     48.11,
+     -23.95
+    ],
+    [
+     44.19,
+     -26.09
+    ],
+    [
+     37.05,
+     -30.04
+    ],
+    [
+     34.28,
+     -29.23
+    ]
+   ],
+   "top": 109.0,
+   "min": 0.0,
+   "areaM2": 57,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685719",
+   "poly": [
+    [
+     37.69,
+     -22.6
+    ],
+    [
+     39.5,
+     -25.96
+    ],
+    [
+     46.95,
+     -21.82
+    ],
+    [
+     45.13,
+     -18.49
+    ]
+   ],
+   "top": 106.0,
+   "min": 0.0,
+   "areaM2": 32,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/281770120",
+   "poly": [
+    [
+     11.49,
+     20.13
+    ],
+    [
+     -21.48,
+     1.7
+    ],
+    [
+     -20.49,
+     -0.08
+    ],
+    [
+     -17.91,
+     -4.73
+    ],
+    [
+     -12.86,
+     -13.81
+    ],
+    [
+     20.2,
+     4.46
+    ],
+    [
+     15.07,
+     13.69
+    ],
+    [
+     12.48,
+     18.33
+    ]
+   ],
+   "top": 98.7,
+   "min": 0.0,
+   "areaM2": 674,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281770116",
+   "poly": [
+    [
+     -10.53,
+     -18.0
+    ],
+    [
+     -12.86,
+     -13.81
+    ],
+    [
+     -17.91,
+     -4.73
+    ],
+    [
+     -20.49,
+     -0.08
+    ],
+    [
+     -21.48,
+     1.7
+    ],
+    [
+     -24.38,
+     6.93
+    ],
+    [
+     8.68,
+     25.17
+    ],
+    [
+     11.49,
+     20.13
+    ],
+    [
+     12.48,
+     18.33
+    ],
+    [
+     15.07,
+     13.69
+    ],
+    [
+     20.2,
+     4.46
+    ],
+    [
+     22.54,
+     0.24
+    ]
+   ],
+   "top": 96.7,
+   "min": 0.0,
+   "areaM2": 1077,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281770118",
+   "poly": [
+    [
+     -41.72,
+     19.15
+    ],
+    [
+     -28.56,
+     -4.53
+    ],
+    [
+     -20.49,
+     -0.08
+    ],
+    [
+     -21.48,
+     1.7
+    ],
+    [
+     -24.38,
+     6.93
+    ],
+    [
+     8.68,
+     25.17
+    ],
+    [
+     11.49,
+     20.13
+    ],
+    [
+     12.48,
+     18.33
+    ],
+    [
+     20.18,
+     22.57
+    ],
+    [
+     7.11,
+     46.09
+    ],
+    [
+     17.07,
+     51.59
+    ],
+    [
+     45.6,
+     0.26
+    ],
+    [
+     35.5,
+     -5.3
+    ],
+    [
+     22.63,
+     17.85
+    ],
+    [
+     15.07,
+     13.69
+    ],
+    [
+     20.2,
+     4.46
+    ],
+    [
+     22.54,
+     0.24
+    ],
+    [
+     -10.53,
+     -18.0
+    ],
+    [
+     -12.86,
+     -13.81
+    ],
+    [
+     -17.91,
+     -4.73
+    ],
+    [
+     -26.05,
+     -9.22
+    ],
+    [
+     -13.27,
+     -32.22
+    ],
+    [
+     -23.06,
+     -37.62
+    ],
+    [
+     -51.59,
+     13.71
+    ]
+   ],
+   "top": 94.0,
+   "min": 0.0,
+   "areaM2": 2505,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281770117",
+   "poly": [
+    [
+     -40.93,
+     21.86
+    ],
+    [
+     -27.77,
+     -1.82
+    ],
+    [
+     -23.21,
+     0.7
+    ],
+    [
+     -27.11,
+     7.7
+    ],
+    [
+     9.47,
+     27.88
+    ],
+    [
+     13.27,
+     21.04
+    ],
+    [
+     17.45,
+     23.35
+    ],
+    [
+     4.38,
+     46.87
+    ],
+    [
+     17.85,
+     54.3
+    ],
+    [
+     24.46,
+     42.41
+    ],
+    [
+     27.38,
+     37.19
+    ],
+    [
+     43.52,
+     8.11
+    ],
+    [
+     45.12,
+     5.25
+    ],
+    [
+     46.8,
+     2.22
+    ],
+    [
+     48.32,
+     -0.51
+    ],
+    [
+     34.71,
+     -8.02
+    ],
+    [
+     21.85,
+     15.14
+    ],
+    [
+     17.79,
+     12.9
+    ],
+    [
+     25.27,
+     -0.54
+    ],
+    [
+     -11.31,
+     -20.71
+    ],
+    [
+     -18.68,
+     -7.44
+    ],
+    [
+     -23.33,
+     -10.0
+    ],
+    [
+     -10.54,
+     -33.0
+    ],
+    [
+     -25.54,
+     -41.36
+    ],
+    [
+     -55.95,
+     13.58
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 3497,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/1120685724",
+   "poly": [
+    [
+     51.27,
+     -19.39
+    ],
+    [
+     56.87,
+     -16.43
+    ],
+    [
+     55.0,
+     -13.04
+    ],
+    [
+     49.5,
+     -16.08
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 24,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/281770119",
+   "poly": [
+    [
+     -40.93,
+     21.86
+    ],
+    [
+     -27.77,
+     -1.82
+    ],
+    [
+     -23.21,
+     0.7
+    ],
+    [
+     -27.11,
+     7.7
+    ],
+    [
+     9.47,
+     27.88
+    ],
+    [
+     13.27,
+     21.04
+    ],
+    [
+     17.45,
+     23.35
+    ],
+    [
+     4.38,
+     46.87
+    ],
+    [
+     2.1,
+     45.6
+    ]
+   ],
+   "top": 28.0,
+   "min": 0.0,
+   "areaM2": 1066,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281770121",
+   "poly": [
+    [
+     -23.33,
+     -10.0
+    ],
+    [
+     -10.54,
+     -33.0
+    ],
+    [
+     -4.37,
+     -29.59
+    ],
+    [
+     34.71,
+     -8.02
+    ],
+    [
+     21.85,
+     15.14
+    ],
+    [
+     17.79,
+     12.9
+    ],
+    [
+     25.27,
+     -0.54
+    ],
+    [
+     -11.31,
+     -20.71
+    ],
+    [
+     -18.68,
+     -7.44
+    ]
+   ],
+   "top": 28.0,
+   "min": 0.0,
+   "areaM2": 727,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.61,
+ "partsTopM": 109.0,
+ "wikidata": {
+  "id": "Q5594659",
+  "label": "Grand Hyatt New York",
+  "description": "hotel in New York City",
+  "floors": [
+   26
+  ],
+  "year": "1980",
+  "architect": [
+   "Warren and Wetmore"
+  ],
+  "images": [
+   "New York Chrysler 2005.jpg"
+  ],
+  "commonsCategory": "Grand Hyatt New York",
+  "enwiki": "Hyatt Grand Central New York"
+ },
+ "wikipedia": {
+  "title": "Hyatt Grand Central New York",
+  "infoboxImage": "Hyatt Grand Central New York (54824182198).jpg",
+  "infobox": {
+   "architect": "Warren & Wetmore",
+   "floor_count": "26"
+  },
+  "lead": "k between 1978 and 1980. , the hotel is planned to be replaced with a skyscraper named 175 Park Avenue.\nThe New York Central Railroad acquired the site in 1910 and started constructing the hotel in October 1916. The Commodore was designed by Warren & Wetmore, with the Fuller Company as the hotel's general contractor. The hotel was , with up to 28 stories, and had an H-shaped floor plan and a brick-and-terracotta facade. It contained a large lobby designed in a manner resembling an Italian courtyard, as well as various dining rooms and ballrooms. The Commodore opened on January 28, 1919, and was originally operated by Bowman-Biltmore Hotels. Zeckendorf Hotels took over the Commodore's operation in 1958 before handing it to New York Central subsidiary Realty Hotels in 1966. Due to declining profits, the Commodore closed on May 18, 1976.\nTrump and Hyatt offered in 1975 to take over the Commodore and renovate it into the Grand Hyatt. After the city government granted a tax abatement for the renovation, Trump and Hyatt completely remodeled the hotel from June 1978 to September 1980, spending $100 million and removing almost all of the Commodore's original decorations. The renovated hotel includes a glass facade, a three-story atrium, a restaurant cantilevered over a sidewalk, and the Commodore's original ballroom. With the deteriorating partnership between Trump and Hyatt, the Pritzker family, which operated the Grand Hyatt, acquired Trump's stake in the hotel in 1996. The Project Commodore skyscraper (later 175 Park Avenue) was announced for the site in 2019, and the Grand Hyatt temporarily closed in 2020 during the COVID-19 pandemic in New York City. The hotel reopened in 2021 as the Hyatt Grand Central. In 2026, developers applied for permits to construct 175 Park Avenue.",
+  "sections": {
+   "Architecture": "The Hyatt Grand Central New York was originally known as the Commodore and was designed by Warren & Wetmore. The Fuller Company was the hotel's general contractor, although the project also involved numerous other contractors and engineers. Donald Trump and Hyatt renovated the hotel in the 1970s to designs by Gruzen & Partners and Der Scutt."
+  }
+ },
+ "heights": {
+  "layout": 86.0,
+  "parts": 109.0
+ }
+}

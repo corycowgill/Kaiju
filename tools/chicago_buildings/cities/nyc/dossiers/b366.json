@@ -1,0 +1,54 @@
+{
+ "building": "b366",
+ "name": "",
+ "osmRef": "way/265483494",
+ "layout": {
+  "xz": [
+   211.5,
+   140.5
+  ],
+  "heightM": 116.5,
+  "levels": 32,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -7.0,
+    -0.5
+   ],
+   [
+    -14.0,
+    12.0
+   ],
+   [
+    -2.5,
+    18.0
+   ],
+   [
+    0.5,
+    13.0
+   ],
+   [
+    7.5,
+    -16.0
+   ],
+   [
+    -3.0,
+    1.5
+   ]
+  ],
+  "areaM2": 242
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "207",
+  "addr:street": "East 49th Street",
+  "building": "yes",
+  "height": "14"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 116.5,
+  "osm": 14.0
+ }
+}

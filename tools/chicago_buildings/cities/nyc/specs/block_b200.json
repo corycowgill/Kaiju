@@ -1,0 +1,48 @@
+{
+ "id": "block_b200",
+ "building": "b200",
+ "name": "200 East 59th Street",
+ "address": "200 East 59th Street",
+ "replaces": [
+  "b200"
+ ],
+ "heightM": 149.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.5,
+     1.5
+    ],
+    [
+     7.5,
+     15.0
+    ],
+    [
+     16.5,
+     -1.5
+    ],
+    [
+     -8.0,
+     -14.5
+    ]
+   ],
+   "min": 0,
+   "top": 149.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266212085",
+  "Wikidata Q49067089"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,2038 @@
+{
+ "building": "b199",
+ "name": "CBS Building",
+ "osmRef": "way/259748031",
+ "layout": {
+  "xz": [
+   71.2,
+   5.4
+  ],
+  "heightM": 150.0,
+  "levels": 42,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -10.0,
+    -28.5
+   ],
+   [
+    -12.5,
+    -28.0
+   ],
+   [
+    -30.5,
+    4.0
+   ],
+   [
+    -30.0,
+    6.5
+   ],
+   [
+    10.5,
+    29.0
+   ],
+   [
+    13.0,
+    28.0
+   ],
+   [
+    30.5,
+    -4.0
+   ],
+   [
+    30.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 1992
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "CBS Building",
+  "addr:housenumber": "51",
+  "addr:street": "West 52nd Street",
+  "building": "commercial",
+  "height": "150",
+  "building:levels": "38",
+  "start_date": "1965",
+  "wikidata": "Q2640560",
+  "wikipedia": "en:CBS Building"
+ },
+ "parts": [
+  {
+   "osm": "way/118472381",
+   "poly": [
+    [
+     31.06,
+     -3.51
+    ],
+    [
+     30.57,
+     -2.61
+    ],
+    [
+     29.39,
+     -0.46
+    ],
+    [
+     28.88,
+     0.46
+    ],
+    [
+     27.71,
+     2.62
+    ],
+    [
+     27.2,
+     3.57
+    ],
+    [
+     26.01,
+     5.72
+    ],
+    [
+     25.52,
+     6.63
+    ],
+    [
+     24.34,
+     8.78
+    ],
+    [
+     23.83,
+     9.71
+    ],
+    [
+     22.66,
+     11.87
+    ],
+    [
+     22.12,
+     12.84
+    ],
+    [
+     20.95,
+     15.0
+    ],
+    [
+     20.43,
+     15.94
+    ],
+    [
+     19.25,
+     18.1
+    ],
+    [
+     18.76,
+     18.99
+    ],
+    [
+     17.59,
+     21.14
+    ],
+    [
+     17.07,
+     22.08
+    ],
+    [
+     15.9,
+     24.24
+    ],
+    [
+     15.37,
+     25.18
+    ],
+    [
+     14.2,
+     27.34
+    ],
+    [
+     13.58,
+     28.5
+    ],
+    [
+     11.88,
+     29.04
+    ],
+    [
+     11.28,
+     28.71
+    ],
+    [
+     9.12,
+     27.54
+    ],
+    [
+     8.51,
+     27.2
+    ],
+    [
+     6.35,
+     26.04
+    ],
+    [
+     5.72,
+     25.69
+    ],
+    [
+     3.56,
+     24.53
+    ],
+    [
+     2.93,
+     24.18
+    ],
+    [
+     0.77,
+     23.01
+    ],
+    [
+     0.21,
+     22.71
+    ],
+    [
+     -1.95,
+     21.53
+    ],
+    [
+     -2.59,
+     21.18
+    ],
+    [
+     -4.76,
+     20.01
+    ],
+    [
+     -5.37,
+     19.69
+    ],
+    [
+     -7.53,
+     18.51
+    ],
+    [
+     -8.14,
+     18.17
+    ],
+    [
+     -10.3,
+     17.0
+    ],
+    [
+     -10.91,
+     16.68
+    ],
+    [
+     -13.07,
+     15.5
+    ],
+    [
+     -13.66,
+     15.19
+    ],
+    [
+     -15.83,
+     14.01
+    ],
+    [
+     -16.48,
+     13.66
+    ],
+    [
+     -18.64,
+     12.49
+    ],
+    [
+     -19.24,
+     12.16
+    ],
+    [
+     -21.4,
+     10.99
+    ],
+    [
+     -22.0,
+     10.67
+    ],
+    [
+     -24.16,
+     9.49
+    ],
+    [
+     -24.79,
+     9.15
+    ],
+    [
+     -26.95,
+     7.97
+    ],
+    [
+     -27.55,
+     7.65
+    ],
+    [
+     -29.71,
+     6.48
+    ],
+    [
+     -30.31,
+     6.16
+    ],
+    [
+     -30.8,
+     4.52
+    ],
+    [
+     -30.12,
+     3.25
+    ],
+    [
+     -28.95,
+     1.1
+    ],
+    [
+     -28.43,
+     0.16
+    ],
+    [
+     -27.26,
+     -1.99
+    ],
+    [
+     -26.75,
+     -2.91
+    ],
+    [
+     -25.58,
+     -5.07
+    ],
+    [
+     -25.08,
+     -5.97
+    ],
+    [
+     -23.91,
+     -8.12
+    ],
+    [
+     -23.4,
+     -9.05
+    ],
+    [
+     -22.23,
+     -11.2
+    ],
+    [
+     -21.72,
+     -12.12
+    ],
+    [
+     -20.54,
+     -14.28
+    ],
+    [
+     -20.01,
+     -15.24
+    ],
+    [
+     -18.84,
+     -17.39
+    ],
+    [
+     -18.34,
+     -18.3
+    ],
+    [
+     -17.16,
+     -20.46
+    ],
+    [
+     -16.64,
+     -21.4
+    ],
+    [
+     -15.47,
+     -23.56
+    ],
+    [
+     -14.96,
+     -24.48
+    ],
+    [
+     -13.79,
+     -26.63
+    ],
+    [
+     -13.26,
+     -27.6
+    ],
+    [
+     -11.6,
+     -28.08
+    ],
+    [
+     -10.83,
+     -27.67
+    ],
+    [
+     -8.67,
+     -26.49
+    ],
+    [
+     -7.82,
+     -26.03
+    ],
+    [
+     -5.66,
+     -24.86
+    ],
+    [
+     -4.91,
+     -24.45
+    ],
+    [
+     -2.74,
+     -23.28
+    ],
+    [
+     -1.96,
+     -22.86
+    ],
+    [
+     0.2,
+     -21.68
+    ],
+    [
+     0.61,
+     -21.46
+    ],
+    [
+     1.02,
+     -21.24
+    ],
+    [
+     3.18,
+     -20.06
+    ],
+    [
+     3.58,
+     -19.85
+    ],
+    [
+     3.98,
+     -19.63
+    ],
+    [
+     6.15,
+     -18.46
+    ],
+    [
+     6.95,
+     -18.02
+    ],
+    [
+     9.12,
+     -16.85
+    ],
+    [
+     9.88,
+     -16.43
+    ],
+    [
+     12.04,
+     -15.26
+    ],
+    [
+     12.86,
+     -14.82
+    ],
+    [
+     15.02,
+     -13.64
+    ],
+    [
+     15.81,
+     -13.21
+    ],
+    [
+     17.98,
+     -12.04
+    ],
+    [
+     18.75,
+     -11.62
+    ],
+    [
+     20.91,
+     -10.44
+    ],
+    [
+     21.72,
+     -10.01
+    ],
+    [
+     23.88,
+     -8.84
+    ],
+    [
+     24.65,
+     -8.42
+    ],
+    [
+     26.82,
+     -7.24
+    ],
+    [
+     27.6,
+     -6.82
+    ],
+    [
+     29.76,
+     -5.65
+    ],
+    [
+     30.61,
+     -5.19
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 1965,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748032",
+   "poly": [
+    [
+     5.67,
+     -20.09
+    ],
+    [
+     6.15,
+     -18.46
+    ],
+    [
+     4.44,
+     -17.97
+    ],
+    [
+     3.98,
+     -19.63
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748033",
+   "poly": [
+    [
+     26.34,
+     -8.89
+    ],
+    [
+     26.82,
+     -7.24
+    ],
+    [
+     25.12,
+     -6.77
+    ],
+    [
+     24.65,
+     -8.42
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748034",
+   "poly": [
+    [
+     -25.58,
+     -5.07
+    ],
+    [
+     -25.07,
+     -3.39
+    ],
+    [
+     -26.75,
+     -2.91
+    ],
+    [
+     -27.22,
+     -4.57
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748035",
+   "poly": [
+    [
+     17.07,
+     22.08
+    ],
+    [
+     17.56,
+     23.75
+    ],
+    [
+     15.9,
+     24.24
+    ],
+    [
+     15.4,
+     22.57
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748036",
+   "poly": [
+    [
+     10.79,
+     27.1
+    ],
+    [
+     11.28,
+     28.71
+    ],
+    [
+     9.56,
+     29.24
+    ],
+    [
+     9.12,
+     27.54
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748037",
+   "poly": [
+    [
+     -20.54,
+     -14.28
+    ],
+    [
+     -20.06,
+     -12.62
+    ],
+    [
+     -21.72,
+     -12.12
+    ],
+    [
+     -22.22,
+     -13.81
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748038",
+   "poly": [
+    [
+     -11.38,
+     15.01
+    ],
+    [
+     -10.91,
+     16.68
+    ],
+    [
+     -12.6,
+     17.14
+    ],
+    [
+     -13.07,
+     15.5
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748039",
+   "poly": [
+    [
+     2.46,
+     22.54
+    ],
+    [
+     2.93,
+     24.18
+    ],
+    [
+     1.23,
+     24.66
+    ],
+    [
+     0.77,
+     23.01
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748040",
+   "poly": [
+    [
+     -16.93,
+     12.0
+    ],
+    [
+     -16.48,
+     13.66
+    ],
+    [
+     -18.16,
+     14.13
+    ],
+    [
+     -18.64,
+     12.49
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748041",
+   "poly": [
+    [
+     20.43,
+     15.94
+    ],
+    [
+     20.89,
+     17.6
+    ],
+    [
+     19.25,
+     18.1
+    ],
+    [
+     18.73,
+     16.41
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748042",
+   "poly": [
+    [
+     -3.2,
+     -24.93
+    ],
+    [
+     -2.74,
+     -23.28
+    ],
+    [
+     -4.43,
+     -22.81
+    ],
+    [
+     -4.91,
+     -24.45
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748043",
+   "poly": [
+    [
+     8.64,
+     -18.48
+    ],
+    [
+     9.12,
+     -16.85
+    ],
+    [
+     7.41,
+     -16.36
+    ],
+    [
+     6.95,
+     -18.02
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748044",
+   "poly": [
+    [
+     -25.26,
+     7.49
+    ],
+    [
+     -24.79,
+     9.15
+    ],
+    [
+     -26.48,
+     9.62
+    ],
+    [
+     -26.95,
+     7.97
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748045",
+   "poly": [
+    [
+     8.03,
+     25.59
+    ],
+    [
+     8.51,
+     27.2
+    ],
+    [
+     6.8,
+     27.71
+    ],
+    [
+     6.35,
+     26.04
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748046",
+   "poly": [
+    [
+     -18.84,
+     -17.39
+    ],
+    [
+     -18.34,
+     -15.72
+    ],
+    [
+     -20.01,
+     -15.24
+    ],
+    [
+     -20.49,
+     -16.91
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748047",
+   "poly": [
+    [
+     2.72,
+     -21.7
+    ],
+    [
+     3.18,
+     -20.06
+    ],
+    [
+     1.48,
+     -19.58
+    ],
+    [
+     1.02,
+     -21.24
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748048",
+   "poly": [
+    [
+     -14.13,
+     13.54
+    ],
+    [
+     -13.66,
+     15.19
+    ],
+    [
+     -15.36,
+     15.67
+    ],
+    [
+     -15.83,
+     14.01
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748049",
+   "poly": [
+    [
+     -19.69,
+     10.49
+    ],
+    [
+     -19.24,
+     12.16
+    ],
+    [
+     -20.93,
+     12.61
+    ],
+    [
+     -21.4,
+     10.99
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748051",
+   "poly": [
+    [
+     -6.14,
+     -26.5
+    ],
+    [
+     -5.66,
+     -24.86
+    ],
+    [
+     -7.36,
+     -24.37
+    ],
+    [
+     -7.82,
+     -26.03
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748052",
+   "poly": [
+    [
+     11.58,
+     -16.93
+    ],
+    [
+     12.04,
+     -15.26
+    ],
+    [
+     10.35,
+     -14.8
+    ],
+    [
+     9.88,
+     -16.43
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748053",
+   "poly": [
+    [
+     -17.16,
+     -20.46
+    ],
+    [
+     -16.69,
+     -18.8
+    ],
+    [
+     -18.34,
+     -18.3
+    ],
+    [
+     -18.84,
+     -19.98
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748054",
+   "poly": [
+    [
+     -0.26,
+     -23.32
+    ],
+    [
+     0.2,
+     -21.68
+    ],
+    [
+     -1.5,
+     -21.2
+    ],
+    [
+     -1.96,
+     -22.86
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748055",
+   "poly": [
+    [
+     -13.79,
+     -26.63
+    ],
+    [
+     -13.28,
+     -24.96
+    ],
+    [
+     -14.96,
+     -24.48
+    ],
+    [
+     -15.45,
+     -26.13
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748056",
+   "poly": [
+    [
+     -22.47,
+     9.04
+    ],
+    [
+     -22.0,
+     10.67
+    ],
+    [
+     -23.7,
+     11.16
+    ],
+    [
+     -24.16,
+     9.49
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748057",
+   "poly": [
+    [
+     13.58,
+     28.5
+    ],
+    [
+     14.07,
+     30.17
+    ],
+    [
+     12.37,
+     30.65
+    ],
+    [
+     11.88,
+     29.04
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748058",
+   "poly": [
+    [
+     -12.05,
+     -29.74
+    ],
+    [
+     -11.6,
+     -28.08
+    ],
+    [
+     -13.26,
+     -27.6
+    ],
+    [
+     -13.75,
+     -29.27
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748059",
+   "poly": [
+    [
+     27.2,
+     3.57
+    ],
+    [
+     27.69,
+     5.24
+    ],
+    [
+     26.01,
+     5.72
+    ],
+    [
+     25.53,
+     4.06
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748060",
+   "poly": [
+    [
+     14.55,
+     -15.27
+    ],
+    [
+     15.02,
+     -13.64
+    ],
+    [
+     13.31,
+     -13.15
+    ],
+    [
+     12.86,
+     -14.82
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748061",
+   "poly": [
+    [
+     15.37,
+     25.18
+    ],
+    [
+     15.86,
+     26.85
+    ],
+    [
+     14.2,
+     27.34
+    ],
+    [
+     13.7,
+     25.67
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748062",
+   "poly": [
+    [
+     20.43,
+     -12.05
+    ],
+    [
+     20.91,
+     -10.44
+    ],
+    [
+     19.2,
+     -9.93
+    ],
+    [
+     18.75,
+     -11.62
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748063",
+   "poly": [
+    [
+     -15.47,
+     -23.56
+    ],
+    [
+     -15.01,
+     -21.9
+    ],
+    [
+     -16.64,
+     -21.4
+    ],
+    [
+     -17.16,
+     -23.08
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748064",
+   "poly": [
+    [
+     30.57,
+     -2.61
+    ],
+    [
+     31.06,
+     -0.94
+    ],
+    [
+     29.39,
+     -0.46
+    ],
+    [
+     28.91,
+     -2.12
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748065",
+   "poly": [
+    [
+     -9.14,
+     -28.12
+    ],
+    [
+     -8.67,
+     -26.49
+    ],
+    [
+     -10.37,
+     -26.0
+    ],
+    [
+     -10.83,
+     -27.67
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748066",
+   "poly": [
+    [
+     32.29,
+     -5.65
+    ],
+    [
+     32.75,
+     -3.99
+    ],
+    [
+     31.06,
+     -3.51
+    ],
+    [
+     30.61,
+     -5.19
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748067",
+   "poly": [
+    [
+     17.49,
+     -13.66
+    ],
+    [
+     17.98,
+     -12.04
+    ],
+    [
+     16.27,
+     -11.53
+    ],
+    [
+     15.81,
+     -13.21
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748068",
+   "poly": [
+    [
+     -28.01,
+     6.0
+    ],
+    [
+     -27.55,
+     7.65
+    ],
+    [
+     -29.24,
+     8.12
+    ],
+    [
+     -29.71,
+     6.48
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748069",
+   "poly": [
+    [
+     23.83,
+     9.71
+    ],
+    [
+     24.32,
+     11.37
+    ],
+    [
+     22.66,
+     11.87
+    ],
+    [
+     22.15,
+     10.19
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748070",
+   "poly": [
+    [
+     -28.95,
+     1.1
+    ],
+    [
+     -28.49,
+     2.75
+    ],
+    [
+     -30.12,
+     3.25
+    ],
+    [
+     -30.64,
+     1.56
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748071",
+   "poly": [
+    [
+     -30.8,
+     4.52
+    ],
+    [
+     -30.31,
+     6.16
+    ],
+    [
+     -32.01,
+     6.65
+    ],
+    [
+     -32.48,
+     4.99
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748072",
+   "poly": [
+    [
+     -23.91,
+     -8.12
+    ],
+    [
+     -23.43,
+     -6.47
+    ],
+    [
+     -25.08,
+     -5.97
+    ],
+    [
+     -25.59,
+     -7.64
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748073",
+   "poly": [
+    [
+     28.88,
+     0.46
+    ],
+    [
+     29.35,
+     2.12
+    ],
+    [
+     27.71,
+     2.62
+    ],
+    [
+     27.19,
+     0.93
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748074",
+   "poly": [
+    [
+     -5.84,
+     18.03
+    ],
+    [
+     -5.37,
+     19.69
+    ],
+    [
+     -7.06,
+     20.15
+    ],
+    [
+     -7.53,
+     18.51
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748075",
+   "poly": [
+    [
+     -0.27,
+     21.08
+    ],
+    [
+     0.21,
+     22.71
+    ],
+    [
+     -1.5,
+     23.21
+    ],
+    [
+     -1.95,
+     21.53
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748078",
+   "poly": [
+    [
+     22.12,
+     12.84
+    ],
+    [
+     22.61,
+     14.51
+    ],
+    [
+     20.95,
+     15.0
+    ],
+    [
+     20.46,
+     13.33
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748079",
+   "poly": [
+    [
+     23.41,
+     -10.49
+    ],
+    [
+     23.88,
+     -8.84
+    ],
+    [
+     22.18,
+     -8.37
+    ],
+    [
+     21.72,
+     -10.01
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748080",
+   "poly": [
+    [
+     -27.26,
+     -1.99
+    ],
+    [
+     -26.79,
+     -0.34
+    ],
+    [
+     -28.43,
+     0.16
+    ],
+    [
+     -28.95,
+     -1.51
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748081",
+   "poly": [
+    [
+     -3.05,
+     19.52
+    ],
+    [
+     -2.59,
+     21.18
+    ],
+    [
+     -4.28,
+     21.65
+    ],
+    [
+     -4.76,
+     20.01
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748082",
+   "poly": [
+    [
+     18.76,
+     18.99
+    ],
+    [
+     19.23,
+     20.65
+    ],
+    [
+     17.59,
+     21.14
+    ],
+    [
+     17.08,
+     19.46
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748083",
+   "poly": [
+    [
+     29.3,
+     -7.29
+    ],
+    [
+     29.76,
+     -5.65
+    ],
+    [
+     28.07,
+     -5.16
+    ],
+    [
+     27.6,
+     -6.82
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748084",
+   "poly": [
+    [
+     -22.23,
+     -11.2
+    ],
+    [
+     -21.71,
+     -9.52
+    ],
+    [
+     -23.4,
+     -9.05
+    ],
+    [
+     -23.87,
+     -10.7
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748085",
+   "poly": [
+    [
+     -8.61,
+     16.53
+    ],
+    [
+     -8.14,
+     18.17
+    ],
+    [
+     -9.85,
+     18.65
+    ],
+    [
+     -10.3,
+     17.0
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748087",
+   "poly": [
+    [
+     5.25,
+     24.07
+    ],
+    [
+     5.72,
+     25.69
+    ],
+    [
+     4.02,
+     26.19
+    ],
+    [
+     3.56,
+     24.53
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259748090",
+   "poly": [
+    [
+     25.52,
+     6.63
+    ],
+    [
+     25.97,
+     8.27
+    ],
+    [
+     24.34,
+     8.78
+    ],
+    [
+     23.81,
+     7.09
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.07,
+ "partsTopM": 150.0,
+ "wikidata": {
+  "id": "Q2640560",
+  "label": "CBS Building",
+  "description": "Office skyscraper in Manhattan, New York",
+  "heightM": [
+   491.0
+  ],
+  "floors": [
+   38
+  ],
+  "year": "1964",
+  "architect": [
+   "Eero Saarinen"
+  ],
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "CBS Building Mar 2021 35.jpg"
+  ],
+  "commonsCategory": "CBS Building",
+  "enwiki": "CBS Building"
+ },
+ "wikipedia": {
+  "title": "CBS Building",
+  "infoboxImage": "CBS Building Jul 2021 28.jpg",
+  "infobox": {
+   "architectural_style": "Modernist",
+   "floor_count": "38",
+   "completion_date": "1965"
+  },
+  "lead": "ew York City, New York, U.S. The building was constructed from 1961 to 1964 and was the only skyscraper designed by Eero Saarinen, who referred to the building as the \"simplest skyscraper statement in New York\". The interior spaces and furnishings were designed by Saarinen and, after his death, Florence Knoll Bassett. Built as the headquarters of the CBS broadcasting network, the building was also the headquarters of CBS Records (later Sony Music Entertainment) before the early 1990s.\nThe building is located on the eastern side of Sixth Avenue (Avenue of the Americas) between 52nd and 53rd streets, with its main entrances on the side streets. The \"Black Rock\" nickname is derived from the design of its facade, which consists of angled dark-gray granite piers alternating with dark-tinted glass. The facade was designed to make the building appear as a continuous slab. The building has a gross floor area of approximately . The building's superstructure is made of reinforced concrete, and steel beams are only used below ground; the concrete frame uses polyurethane insulation.\nThe design was finalized in 1961, and, despite Saarinen's death shortly afterward, construction started in 1962. The first employees moved into the building in late 1964 and it was completed the following year. The building initially served as the headquarters of CBS, which occupied all the above-ground space until the early 1990s, when it started leasing some stories to other tenants. The New York City Landmarks Preservation Commission designated the CBS Building as a city landmark in 1997. CBS attempted to sell the building twice between 1998 and 2001, and ViacomCBS again attempted to sell it in early 2020. Harbor Group International agreed to buy the structure in August 2021 and renovated it in 2023.",
+  "sections": {
+   "Architecture": "The CBS Building was designed by Eero Saarinen, whose other designs ranged from the Gateway Arch, the General Motors Technical Center, and the Dulles International Airport Main Terminal to chairs for the Knoll company. The George A. Fuller Company was the general contractor for the project. Cosentini Associates was the mechanical engineer, while Paul Weidlinger was the structural engineer. Carson, Lundin & Shaw planned the interior layout of the building, designing the mechanical systems and interior partitions. Acoustical engineer Paul Veneklasen advised the firm on how to design different spaces in the building, based on varying acoustical requirements for different divisions. The furnishings were manufactured by Florence Knoll Bassett, whom Saarinen had invited to the project shortly before his death in 1961. CBS's design director Lou Dorfsman and president Frank Stanton worked with Knoll to arrange the art in the building.\nThe building measures and is tall, with 38 stories. It does not contain any setbacks on intermediate levels. The building is recessed from the lot line on the north, west, and south and is recessed the same distance from an auxiliary building to the east. A separate structure with a loading area was provided east of the building, allowing the main structure to be a standalone slab. The building's massing evoked those of earlier standalone buildings, such as the unbuilt Tribune Tower design by Eero Saarinen's father Eliel, as well as Louis Sullivan's Gua",
+   "Facade": "The facade consists of vertical concrete piers clad with Canadian black granite, alternating with 5-foot-wide vertical bays of dark-tinted glass. The design was intended to \"keep glass areas to a desirable minimum\", according to the contractors, while also permitting natural light from multiple angles. John Dinkeloo, one of Saarinen's associates, also believed that dark stone was better than glass at showing strength. At the time of the building's construction, granite was generally associated with strength, while concrete was largely considered comparatively weak. The combination of black-granite piers and dark glass make the CBS Building appear as a granite slab from some angles. The facade led to its nickname \"Black Rock\", though CBS cites the building's proximity to Rockefeller Center as another influence for the nickname. The piers are triangular, which Architectural Record said made the piers appear as a \"continuous accordion pleated granite faced wall\" when perceived from a certain angle. Architectural writer Ada Louise Huxtable characterized this effect as \"trompe-l'oeil\", and Dinkeloo called it an example of \"op architecture\".\nThe sides of the piers extend outward 45 degrees from the building line, thereby creating a 90-degree angle at the tip of a \"V\". Each of the CBS Building's corners consists of two V-shaped piers, which appear as a massive load-bearing chamfer, though this effect is purely aesthetic. The northwest-corner pier bears no load; a section of that pie",
+   "Awards and architectural influence": "The CBS Building has won several architectural awards. In 1964, the Architectural League of New York gave Frank Stanton its Michael Friedman Medal for his \"significant contributions and effective encouragement of the role of the arts in business and industry\", in conjunction with the construction of eight CBS facilities nationwide, including the CBS Building. The Municipal Art Society gave the building a bronze plaque in 1965, recognizing its \"outstanding architecture\", and the New York Board of Trade gave one of its first-ever architectural achievement awards to the CBS Building the same year. Saarinen's firm received an honor award from the American Institute of Architects in 1966 for the CBS Building's design.\nThe New York City Landmarks Preservation Commission granted city-landmark status to the CBS Building on October 21, 1997, as landmark number 1971. LPC chairwoman Jennifer J. Raab said the designation was part of \"our ongoing effort to designate worthy modern buildings as they become eligible\" for city-landmark status; the CBS Building had just become eligible for such a designation, as city landmarks had to be at least 30 years old."
+  }
+ },
+ "heights": {
+  "layout": 150.0,
+  "osm": 150.0,
+  "parts": 150.0,
+  "wikidata": 491.0
+ }
+}

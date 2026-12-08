@@ -1,0 +1,63 @@
+{
+ "id": "chelsea_arts_tower",
+ "building": "b1138",
+ "name": "Chelsea Arts Tower",
+ "address": "545 West 25th Street",
+ "replaces": [
+  "b1138"
+ ],
+ "heightM": 50.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.5,
+     -15.0
+    ],
+    [
+     8.5,
+     4.5
+    ],
+    [
+     -5.5,
+     31.0
+    ],
+    [
+     7.0,
+     38.0
+    ],
+    [
+     10.0,
+     33.0
+    ],
+    [
+     15.0,
+     35.0
+    ],
+    [
+     41.0,
+     -11.5
+    ],
+    [
+     -12.5,
+     -41.0
+    ]
+   ],
+   "min": 0,
+   "top": 50.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264656590"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

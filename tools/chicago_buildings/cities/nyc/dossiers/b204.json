@@ -1,0 +1,478 @@
+{
+ "building": "b204",
+ "name": "The Sovereign",
+ "osmRef": "way/266194645",
+ "layout": {
+  "xz": [
+   374.9,
+   61.8
+  ],
+  "heightM": 148.0,
+  "levels": 41,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    40.5,
+    -1.0
+   ],
+   [
+    -15.5,
+    -32.5
+   ],
+   [
+    -14.5,
+    -34.5
+   ],
+   [
+    -23.0,
+    -36.5
+   ],
+   [
+    -38.5,
+    -9.0
+   ],
+   [
+    -35.5,
+    2.0
+   ],
+   [
+    -31.0,
+    4.5
+   ],
+   [
+    -29.0,
+    0.5
+   ],
+   [
+    -20.5,
+    -2.0
+   ],
+   [
+    -12.5,
+    2.5
+   ],
+   [
+    -13.5,
+    4.0
+   ],
+   [
+    -10.5,
+    6.0
+   ],
+   [
+    -9.5,
+    4.0
+   ],
+   [
+    -6.0,
+    6.0
+   ],
+   [
+    -8.5,
+    11.0
+   ],
+   [
+    2.5,
+    17.0
+   ],
+   [
+    -2.0,
+    24.0
+   ],
+   [
+    22.5,
+    37.5
+   ],
+   [
+    28.5,
+    27.0
+   ],
+   [
+    25.5,
+    25.5
+   ]
+  ],
+  "areaM2": 2690
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Sovereign",
+  "building": "apartments",
+  "start_date": "1973",
+  "wikidata": "Q20715099"
+ },
+ "parts": [
+  {
+   "osm": "way/293731911",
+   "poly": [
+    [
+     -2.47,
+     -24.49
+    ],
+    [
+     -7.01,
+     -16.42
+    ],
+    [
+     4.38,
+     -10.06
+    ],
+    [
+     1.71,
+     -5.31
+    ],
+    [
+     24.08,
+     7.18
+    ],
+    [
+     19.61,
+     15.11
+    ],
+    [
+     29.07,
+     20.31
+    ],
+    [
+     30.7,
+     21.31
+    ],
+    [
+     26.39,
+     28.98
+    ],
+    [
+     29.92,
+     30.94
+    ],
+    [
+     24.72,
+     40.21
+    ],
+    [
+     19.3,
+     37.17
+    ],
+    [
+     15.74,
+     35.19
+    ],
+    [
+     0.84,
+     26.87
+    ],
+    [
+     5.3,
+     18.94
+    ],
+    [
+     -5.76,
+     12.77
+    ],
+    [
+     -3.08,
+     8.01
+    ],
+    [
+     -8.63,
+     4.87
+    ],
+    [
+     -12.18,
+     2.88
+    ],
+    [
+     -19.79,
+     -1.36
+    ],
+    [
+     -25.44,
+     -4.48
+    ],
+    [
+     -20.9,
+     -12.54
+    ],
+    [
+     -32.29,
+     -18.89
+    ],
+    [
+     -28.88,
+     -24.87
+    ],
+    [
+     -22.92,
+     -35.51
+    ],
+    [
+     -22.76,
+     -35.8
+    ],
+    [
+     -20.06,
+     -34.29
+    ],
+    [
+     -18.84,
+     -33.6
+    ],
+    [
+     -15.26,
+     -31.64
+    ]
+   ],
+   "top": 145.0,
+   "min": 0.0,
+   "areaM2": 1669,
+   "roof_shape": "flat",
+   "colour": "#898375",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293814189",
+   "poly": [
+    [
+     -18.84,
+     -33.6
+    ],
+    [
+     -17.92,
+     -35.27
+    ],
+    [
+     -14.34,
+     -33.32
+    ],
+    [
+     -15.26,
+     -31.64
+    ]
+   ],
+   "top": 140.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "flat",
+   "colour": "#898375",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293814190",
+   "poly": [
+    [
+     -13.12,
+     4.55
+    ],
+    [
+     -12.18,
+     2.88
+    ],
+    [
+     -8.63,
+     4.87
+    ],
+    [
+     -9.56,
+     6.54
+    ]
+   ],
+   "top": 140.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "flat",
+   "colour": "#898375",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293814192",
+   "poly": [
+    [
+     15.74,
+     35.19
+    ],
+    [
+     14.8,
+     36.86
+    ],
+    [
+     18.36,
+     38.84
+    ],
+    [
+     19.3,
+     37.17
+    ]
+   ],
+   "top": 140.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "flat",
+   "colour": "#898375",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293814187",
+   "poly": [
+    [
+     -25.44,
+     -4.48
+    ],
+    [
+     -36.96,
+     -10.44
+    ],
+    [
+     -32.29,
+     -18.89
+    ],
+    [
+     -20.9,
+     -12.54
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 123,
+   "roof_shape": "flat",
+   "colour": "#898375",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293814197",
+   "poly": [
+    [
+     -19.79,
+     -1.36
+    ],
+    [
+     -25.44,
+     -4.48
+    ],
+    [
+     -36.96,
+     -10.44
+    ],
+    [
+     -38.21,
+     -8.18
+    ],
+    [
+     -36.96,
+     -3.38
+    ],
+    [
+     -35.29,
+     2.97
+    ],
+    [
+     -31.04,
+     5.17
+    ],
+    [
+     -29.04,
+     1.65
+    ]
+   ],
+   "top": 5.0,
+   "min": 0.0,
+   "areaM2": 132,
+   "roof_shape": "flat",
+   "colour": "#898375",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293814185",
+   "poly": [
+    [
+     -10.34,
+     -7.68
+    ],
+    [
+     -24.68,
+     -15.71
+    ],
+    [
+     -21.17,
+     -21.92
+    ],
+    [
+     -3.89,
+     -12.23
+    ],
+    [
+     -7.19,
+     -6.37
+    ],
+    [
+     11.25,
+     3.97
+    ],
+    [
+     7.82,
+     10.04
+    ],
+    [
+     22.13,
+     18.06
+    ],
+    [
+     18.53,
+     24.45
+    ],
+    [
+     0.5,
+     14.35
+    ],
+    [
+     3.82,
+     8.48
+    ],
+    [
+     -13.86,
+     -1.43
+    ]
+   ],
+   "top": 149.7,
+   "min": 145.0,
+   "areaM2": 475,
+   "roof_shape": "flat",
+   "colour": "#898375",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.72,
+ "partsTopM": 149.7,
+ "wikidata": {
+  "id": "Q20715099",
+  "label": "The Sovereign",
+  "description": "residential skyscraper in Manhattan, New York",
+  "floors": [
+   48
+  ],
+  "year": "1973",
+  "images": [
+   "425 E58 The Sovereign jeh.jpg"
+  ],
+  "enwiki": "The Sovereign"
+ },
+ "wikipedia": {
+  "title": "The Sovereign",
+  "infoboxImage": "425 E58 The Sovereign jeh.jpg",
+  "infobox": {
+   "architect": "| architecture_firm = Emery Roth & Sons",
+   "architecture_firm": "Emery Roth & Sons",
+   "architectural_style": "| structural_system = Skyscraper",
+   "floor_count": "48",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| other_dimensions =",
+   "completion_date": "1973"
+  },
+  "lead": "The Sovereign (or Sovereign Apartments) is a residential skyscraper in the East Midtown neighborhood of Manhattan in New York City, near the border with the Upper East Side. It is located at 425 East 58th Street east of First Avenue. The skyscraper was designed by Emery Roth & Sons in the International Style architectural style. It was built in 1973, and is tall, with 48 flights of stairs."
+ },
+ "heights": {
+  "layout": 148.0,
+  "parts": 149.7
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "building": "b990",
+ "name": "",
+ "osmRef": "way/266931529",
+ "layout": {
+  "xz": [
+   422.4,
+   -371.4
+  ],
+  "heightM": 55.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -4.5,
+    -10.5
+   ],
+   [
+    -0.5,
+    -17.5
+   ],
+   [
+    -16.0,
+    -26.0
+   ],
+   [
+    -30.5,
+    0.0
+   ],
+   [
+    15.5,
+    26.5
+   ],
+   [
+    22.5,
+    13.5
+   ],
+   [
+    20.0,
+    12.0
+   ],
+   [
+    26.5,
+    1.0
+   ],
+   [
+    24.0,
+    -0.5
+   ],
+   [
+    25.5,
+    -3.0
+   ],
+   [
+    13.0,
+    -10.0
+   ],
+   [
+    9.5,
+    -4.0
+   ],
+   [
+    13.0,
+    -2.0
+   ],
+   [
+    11.0,
+    1.5
+   ],
+   [
+    7.5,
+    0.0
+   ],
+   [
+    5.5,
+    5.5
+   ],
+   [
+    0.5,
+    2.5
+   ],
+   [
+    2.5,
+    -1.5
+   ],
+   [
+    -5.0,
+    -6.0
+   ],
+   [
+    -7.0,
+    -2.0
+   ],
+   [
+    -11.0,
+    -4.5
+   ],
+   [
+    -6.5,
+    -12.0
+   ]
+  ],
+  "areaM2": 1284
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "985",
+  "addr:street": "Park Avenue",
+  "building": "yes",
+  "height": "51.3",
+  "wikidata": "Q47004209"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q47004209",
+  "label": "985 Park Avenue",
+  "description": "apartment building in Manhattan, New York City, New York, United States",
+  "images": [
+   "985 Park Avenue (983 Park on the left), Upper East Side, Manhattan, New York.jpg"
+  ]
+ },
+ "heights": {
+  "layout": 55.0,
+  "osm": 51.3
+ }
+}

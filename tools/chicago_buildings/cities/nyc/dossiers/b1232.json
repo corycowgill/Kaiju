@@ -1,0 +1,48 @@
+{
+ "building": "b1232",
+ "name": "The Ormonde",
+ "osmRef": "way/269231812",
+ "layout": {
+  "xz": [
+   22.1,
+   -337.1
+  ],
+  "heightM": 46.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    11.0,
+    24.0
+   ],
+   [
+    25.0,
+    -3.5
+   ],
+   [
+    -11.0,
+    -23.5
+   ],
+   [
+    -14.0,
+    10.0
+   ]
+  ],
+  "areaM2": 1075
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Ormonde",
+  "addr:housenumber": "154",
+  "addr:street": "West 70th Street",
+  "building": "apartments",
+  "height": "46.3",
+  "website": "http://theormonde.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 46.5,
+  "osm": 46.3
+ }
+}

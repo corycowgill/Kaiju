@@ -1,0 +1,2533 @@
+{
+ "building": "b547",
+ "name": "Starrett-Lehigh Building",
+ "osmRef": "way/264656625",
+ "layout": {
+  "xz": [
+   -398.4,
+   219.7
+  ],
+  "heightM": 90.5,
+  "levels": 25,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    72.5,
+    73.0
+   ],
+   [
+    100.0,
+    22.5
+   ],
+   [
+    -70.5,
+    -72.5
+   ],
+   [
+    -72.5,
+    -72.0
+   ],
+   [
+    -88.5,
+    -17.0
+   ],
+   [
+    -88.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 11119
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Starrett-Lehigh Building",
+  "addr:housenumber": "601",
+  "addr:street": "West 26th Street",
+  "building": "commercial",
+  "start_date": "1931",
+  "wikidata": "Q7602249",
+  "wikipedia": "en:Starrett–Lehigh Building",
+  "website": "https://starrett-lehigh.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/315756407",
+   "poly": [
+    [
+     11.31,
+     32.73
+    ],
+    [
+     13.42,
+     28.94
+    ],
+    [
+     18.31,
+     20.17
+    ],
+    [
+     -9.44,
+     4.77
+    ],
+    [
+     -11.76,
+     8.94
+    ],
+    [
+     -16.01,
+     6.6
+    ],
+    [
+     -18.16,
+     10.46
+    ],
+    [
+     -14.07,
+     12.71
+    ],
+    [
+     -14.66,
+     13.77
+    ],
+    [
+     -16.6,
+     17.25
+    ]
+   ],
+   "top": 90.7,
+   "min": 0.0,
+   "areaM2": 479,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "brick",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756430",
+   "poly": [
+    [
+     -9.44,
+     4.77
+    ],
+    [
+     3.19,
+     -17.81
+    ],
+    [
+     5.04,
+     -21.12
+    ],
+    [
+     32.78,
+     -5.73
+    ],
+    [
+     30.92,
+     -2.41
+    ],
+    [
+     23.57,
+     10.74
+    ],
+    [
+     19.7,
+     17.67
+    ],
+    [
+     18.31,
+     20.17
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 941,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "brick",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756426",
+   "poly": [
+    [
+     -17.07,
+     18.11
+    ],
+    [
+     -16.6,
+     17.25
+    ],
+    [
+     11.31,
+     32.73
+    ],
+    [
+     10.83,
+     33.59
+    ]
+   ],
+   "top": 78.0,
+   "min": 0.0,
+   "areaM2": 31,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "brick",
+   "roof_colour": "#D4BFA0",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756418",
+   "poly": [
+    [
+     0.44,
+     -19.35
+    ],
+    [
+     3.19,
+     -17.81
+    ],
+    [
+     30.92,
+     -2.41
+    ],
+    [
+     33.39,
+     -1.1
+    ],
+    [
+     32.98,
+     -1.42
+    ],
+    [
+     32.67,
+     -1.83
+    ],
+    [
+     32.47,
+     -2.31
+    ],
+    [
+     32.39,
+     -2.82
+    ],
+    [
+     32.45,
+     -3.33
+    ],
+    [
+     32.63,
+     -3.82
+    ],
+    [
+     33.17,
+     -4.35
+    ],
+    [
+     33.41,
+     -4.81
+    ],
+    [
+     33.53,
+     -5.32
+    ],
+    [
+     33.52,
+     -5.83
+    ],
+    [
+     33.48,
+     -6.29
+    ],
+    [
+     33.42,
+     -6.63
+    ],
+    [
+     5.66,
+     -22.23
+    ],
+    [
+     5.04,
+     -22.22
+    ],
+    [
+     4.53,
+     -22.12
+    ],
+    [
+     4.06,
+     -21.89
+    ],
+    [
+     3.68,
+     -21.55
+    ],
+    [
+     3.38,
+     -21.12
+    ],
+    [
+     2.8,
+     -20.17
+    ],
+    [
+     2.45,
+     -19.78
+    ],
+    [
+     2.01,
+     -19.5
+    ],
+    [
+     1.52,
+     -19.32
+    ],
+    [
+     1.01,
+     -19.29
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 170,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "glass",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756416",
+   "poly": [
+    [
+     -16.6,
+     17.25
+    ],
+    [
+     -17.07,
+     18.11
+    ],
+    [
+     -33.6,
+     8.66
+    ],
+    [
+     -34.01,
+     8.35
+    ],
+    [
+     -34.32,
+     7.93
+    ],
+    [
+     -34.52,
+     7.46
+    ],
+    [
+     -34.6,
+     6.95
+    ],
+    [
+     -34.54,
+     6.43
+    ],
+    [
+     -34.36,
+     5.95
+    ],
+    [
+     -31.97,
+     1.54
+    ],
+    [
+     -16.51,
+     -26.31
+    ],
+    [
+     -14.11,
+     -30.71
+    ],
+    [
+     -13.81,
+     -31.14
+    ],
+    [
+     -13.41,
+     -31.47
+    ],
+    [
+     -12.95,
+     -31.7
+    ],
+    [
+     -12.44,
+     -31.8
+    ],
+    [
+     -11.93,
+     -31.78
+    ],
+    [
+     -11.43,
+     -31.64
+    ],
+    [
+     3.14,
+     -23.62
+    ],
+    [
+     5.66,
+     -22.23
+    ],
+    [
+     5.04,
+     -21.12
+    ],
+    [
+     3.19,
+     -17.81
+    ],
+    [
+     -9.44,
+     4.77
+    ],
+    [
+     -11.76,
+     8.94
+    ],
+    [
+     -14.07,
+     12.71
+    ],
+    [
+     -14.66,
+     13.77
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 979,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "glass",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756428",
+   "poly": [
+    [
+     33.42,
+     -6.63
+    ],
+    [
+     36.07,
+     -5.33
+    ],
+    [
+     58.26,
+     7.05
+    ],
+    [
+     58.74,
+     7.26
+    ],
+    [
+     59.24,
+     7.35
+    ],
+    [
+     59.76,
+     7.31
+    ],
+    [
+     60.25,
+     7.14
+    ],
+    [
+     60.69,
+     6.85
+    ],
+    [
+     61.03,
+     6.46
+    ],
+    [
+     62.33,
+     4.43
+    ],
+    [
+     62.62,
+     4.01
+    ],
+    [
+     63.02,
+     3.66
+    ],
+    [
+     63.48,
+     3.44
+    ],
+    [
+     63.99,
+     3.33
+    ],
+    [
+     64.5,
+     3.35
+    ],
+    [
+     64.92,
+     3.45
+    ],
+    [
+     98.74,
+     22.32
+    ],
+    [
+     99.18,
+     22.59
+    ],
+    [
+     99.55,
+     22.95
+    ],
+    [
+     99.8,
+     23.4
+    ],
+    [
+     99.94,
+     23.9
+    ],
+    [
+     99.95,
+     24.42
+    ],
+    [
+     99.83,
+     24.92
+    ],
+    [
+     99.59,
+     25.37
+    ],
+    [
+     81.23,
+     58.64
+    ],
+    [
+     73.39,
+     72.85
+    ],
+    [
+     73.14,
+     73.3
+    ],
+    [
+     72.8,
+     73.68
+    ],
+    [
+     72.37,
+     73.97
+    ],
+    [
+     71.88,
+     74.14
+    ],
+    [
+     71.36,
+     74.18
+    ],
+    [
+     70.85,
+     74.09
+    ],
+    [
+     70.37,
+     73.88
+    ],
+    [
+     35.74,
+     54.77
+    ],
+    [
+     35.33,
+     54.45
+    ],
+    [
+     35.02,
+     54.04
+    ],
+    [
+     34.82,
+     53.56
+    ],
+    [
+     34.75,
+     53.05
+    ],
+    [
+     34.8,
+     52.54
+    ],
+    [
+     34.99,
+     52.05
+    ],
+    [
+     36.07,
+     50.34
+    ],
+    [
+     36.32,
+     49.87
+    ],
+    [
+     36.44,
+     49.37
+    ],
+    [
+     36.43,
+     48.86
+    ],
+    [
+     36.29,
+     48.36
+    ],
+    [
+     36.03,
+     47.91
+    ],
+    [
+     35.67,
+     47.54
+    ],
+    [
+     10.83,
+     33.59
+    ],
+    [
+     11.31,
+     32.73
+    ],
+    [
+     13.42,
+     28.94
+    ],
+    [
+     18.31,
+     20.17
+    ],
+    [
+     19.7,
+     17.67
+    ],
+    [
+     23.57,
+     10.74
+    ],
+    [
+     30.92,
+     -2.41
+    ],
+    [
+     32.78,
+     -5.73
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 3954,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "glass",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756421",
+   "poly": [
+    [
+     -17.07,
+     18.11
+    ],
+    [
+     10.83,
+     33.59
+    ],
+    [
+     9.17,
+     36.41
+    ],
+    [
+     -18.67,
+     20.97
+    ]
+   ],
+   "top": 64.0,
+   "min": 0.0,
+   "areaM2": 104,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "brick",
+   "roof_colour": "#D4BFA0",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756423",
+   "poly": [
+    [
+     -18.67,
+     20.97
+    ],
+    [
+     9.17,
+     36.41
+    ],
+    [
+     7.59,
+     39.27
+    ],
+    [
+     -6.44,
+     31.48
+    ],
+    [
+     -20.25,
+     23.82
+    ]
+   ],
+   "top": 52.0,
+   "min": 0.0,
+   "areaM2": 104,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "brick",
+   "roof_colour": "#D4BFA0",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756420",
+   "poly": [
+    [
+     3.14,
+     -23.62
+    ],
+    [
+     5.66,
+     -22.23
+    ],
+    [
+     33.42,
+     -6.63
+    ],
+    [
+     36.07,
+     -5.33
+    ],
+    [
+     35.69,
+     -5.69
+    ],
+    [
+     35.38,
+     -6.1
+    ],
+    [
+     35.18,
+     -6.57
+    ],
+    [
+     35.1,
+     -7.09
+    ],
+    [
+     35.15,
+     -7.61
+    ],
+    [
+     35.34,
+     -8.08
+    ],
+    [
+     36.5,
+     -9.75
+    ],
+    [
+     36.75,
+     -10.22
+    ],
+    [
+     36.87,
+     -10.72
+    ],
+    [
+     36.86,
+     -11.23
+    ],
+    [
+     36.72,
+     -11.73
+    ],
+    [
+     36.46,
+     -12.17
+    ],
+    [
+     36.29,
+     -12.46
+    ],
+    [
+     9.38,
+     -27.45
+    ],
+    [
+     8.89,
+     -27.6
+    ],
+    [
+     8.37,
+     -27.62
+    ],
+    [
+     7.86,
+     -27.52
+    ],
+    [
+     7.4,
+     -27.29
+    ],
+    [
+     7.01,
+     -26.95
+    ],
+    [
+     6.71,
+     -26.53
+    ],
+    [
+     5.5,
+     -24.43
+    ],
+    [
+     5.15,
+     -24.04
+    ],
+    [
+     4.72,
+     -23.76
+    ],
+    [
+     4.23,
+     -23.59
+    ],
+    [
+     3.72,
+     -23.55
+    ]
+   ],
+   "top": 49.0,
+   "min": 0.0,
+   "areaM2": 219,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "glass",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756429",
+   "poly": [
+    [
+     -11.43,
+     -31.64
+    ],
+    [
+     -34.9,
+     -44.5
+    ],
+    [
+     -35.31,
+     -44.82
+    ],
+    [
+     -35.62,
+     -45.23
+    ],
+    [
+     -35.82,
+     -45.71
+    ],
+    [
+     -35.9,
+     -46.22
+    ],
+    [
+     -35.84,
+     -46.73
+    ],
+    [
+     -35.66,
+     -47.21
+    ],
+    [
+     -34.2,
+     -49.74
+    ],
+    [
+     -34.09,
+     -50.24
+    ],
+    [
+     -34.1,
+     -50.76
+    ],
+    [
+     -34.24,
+     -51.25
+    ],
+    [
+     -34.5,
+     -51.7
+    ],
+    [
+     -34.85,
+     -52.07
+    ],
+    [
+     -70.06,
+     -71.7
+    ],
+    [
+     -70.56,
+     -71.86
+    ],
+    [
+     -71.08,
+     -71.88
+    ],
+    [
+     -71.58,
+     -71.77
+    ],
+    [
+     -72.05,
+     -71.55
+    ],
+    [
+     -72.45,
+     -71.21
+    ],
+    [
+     -72.74,
+     -70.78
+    ],
+    [
+     -72.92,
+     -70.31
+    ],
+    [
+     -88.64,
+     -15.7
+    ],
+    [
+     -88.7,
+     -15.19
+    ],
+    [
+     -88.62,
+     -14.68
+    ],
+    [
+     -88.42,
+     -14.2
+    ],
+    [
+     -88.11,
+     -13.79
+    ],
+    [
+     -87.7,
+     -13.47
+    ],
+    [
+     -46.48,
+     9.37
+    ],
+    [
+     -45.91,
+     9.42
+    ],
+    [
+     -45.39,
+     9.38
+    ],
+    [
+     -44.9,
+     9.21
+    ],
+    [
+     -44.46,
+     8.93
+    ],
+    [
+     -44.12,
+     8.54
+    ],
+    [
+     -42.65,
+     5.97
+    ],
+    [
+     -42.35,
+     5.55
+    ],
+    [
+     -41.96,
+     5.22
+    ],
+    [
+     -41.5,
+     4.99
+    ],
+    [
+     -40.99,
+     4.87
+    ],
+    [
+     -40.47,
+     4.9
+    ],
+    [
+     -39.97,
+     5.05
+    ],
+    [
+     -33.6,
+     8.66
+    ],
+    [
+     -34.01,
+     8.35
+    ],
+    [
+     -34.32,
+     7.93
+    ],
+    [
+     -34.52,
+     7.46
+    ],
+    [
+     -34.6,
+     6.95
+    ],
+    [
+     -34.54,
+     6.43
+    ],
+    [
+     -34.36,
+     5.95
+    ],
+    [
+     -31.97,
+     1.54
+    ],
+    [
+     -16.51,
+     -26.31
+    ],
+    [
+     -14.11,
+     -30.71
+    ],
+    [
+     -13.81,
+     -31.14
+    ],
+    [
+     -13.41,
+     -31.47
+    ],
+    [
+     -12.95,
+     -31.7
+    ],
+    [
+     -12.44,
+     -31.8
+    ],
+    [
+     -11.93,
+     -31.78
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 3600,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "glass",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756408",
+   "poly": [
+    [
+     -46.48,
+     9.37
+    ],
+    [
+     -45.91,
+     9.42
+    ],
+    [
+     -45.39,
+     9.38
+    ],
+    [
+     -44.9,
+     9.21
+    ],
+    [
+     -44.46,
+     8.93
+    ],
+    [
+     -44.12,
+     8.54
+    ],
+    [
+     -42.65,
+     5.97
+    ],
+    [
+     -42.35,
+     5.55
+    ],
+    [
+     -41.96,
+     5.22
+    ],
+    [
+     -41.5,
+     4.99
+    ],
+    [
+     -40.99,
+     4.87
+    ],
+    [
+     -40.47,
+     4.9
+    ],
+    [
+     -39.97,
+     5.05
+    ],
+    [
+     -33.6,
+     8.66
+    ],
+    [
+     -17.07,
+     18.11
+    ],
+    [
+     -18.67,
+     20.97
+    ],
+    [
+     -20.25,
+     23.82
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 191,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "glass",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756409",
+   "poly": [
+    [
+     35.74,
+     54.77
+    ],
+    [
+     35.33,
+     54.45
+    ],
+    [
+     35.02,
+     54.04
+    ],
+    [
+     34.82,
+     53.56
+    ],
+    [
+     34.75,
+     53.05
+    ],
+    [
+     34.8,
+     52.54
+    ],
+    [
+     34.99,
+     52.05
+    ],
+    [
+     36.07,
+     50.34
+    ],
+    [
+     36.32,
+     49.87
+    ],
+    [
+     36.44,
+     49.37
+    ],
+    [
+     36.43,
+     48.86
+    ],
+    [
+     36.29,
+     48.36
+    ],
+    [
+     36.03,
+     47.91
+    ],
+    [
+     35.67,
+     47.54
+    ],
+    [
+     10.83,
+     33.59
+    ],
+    [
+     9.17,
+     36.41
+    ],
+    [
+     7.59,
+     39.27
+    ],
+    [
+     28.46,
+     50.76
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 194,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "glass",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756417",
+   "poly": [
+    [
+     -34.85,
+     -52.07
+    ],
+    [
+     -34.5,
+     -51.7
+    ],
+    [
+     -34.24,
+     -51.25
+    ],
+    [
+     -34.1,
+     -50.76
+    ],
+    [
+     -34.09,
+     -50.24
+    ],
+    [
+     -34.2,
+     -49.74
+    ],
+    [
+     -35.66,
+     -47.21
+    ],
+    [
+     -35.84,
+     -46.73
+    ],
+    [
+     -35.9,
+     -46.22
+    ],
+    [
+     -35.82,
+     -45.71
+    ],
+    [
+     -35.62,
+     -45.23
+    ],
+    [
+     -35.31,
+     -44.82
+    ],
+    [
+     -34.9,
+     -44.5
+    ],
+    [
+     -11.43,
+     -31.64
+    ],
+    [
+     3.14,
+     -23.62
+    ],
+    [
+     3.72,
+     -23.55
+    ],
+    [
+     4.23,
+     -23.59
+    ],
+    [
+     4.72,
+     -23.76
+    ],
+    [
+     5.15,
+     -24.04
+    ],
+    [
+     5.5,
+     -24.43
+    ],
+    [
+     6.71,
+     -26.53
+    ],
+    [
+     7.01,
+     -26.95
+    ],
+    [
+     7.4,
+     -27.29
+    ],
+    [
+     7.86,
+     -27.52
+    ],
+    [
+     8.37,
+     -27.62
+    ],
+    [
+     8.89,
+     -27.6
+    ],
+    [
+     9.38,
+     -27.45
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 306,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "glass",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756419",
+   "poly": [
+    [
+     64.92,
+     3.45
+    ],
+    [
+     64.5,
+     3.35
+    ],
+    [
+     63.99,
+     3.33
+    ],
+    [
+     63.48,
+     3.44
+    ],
+    [
+     63.02,
+     3.66
+    ],
+    [
+     62.62,
+     4.01
+    ],
+    [
+     62.33,
+     4.43
+    ],
+    [
+     61.03,
+     6.46
+    ],
+    [
+     60.69,
+     6.85
+    ],
+    [
+     60.25,
+     7.14
+    ],
+    [
+     59.76,
+     7.31
+    ],
+    [
+     59.24,
+     7.35
+    ],
+    [
+     58.74,
+     7.26
+    ],
+    [
+     58.26,
+     7.05
+    ],
+    [
+     36.07,
+     -5.33
+    ],
+    [
+     35.69,
+     -5.69
+    ],
+    [
+     35.38,
+     -6.1
+    ],
+    [
+     35.18,
+     -6.57
+    ],
+    [
+     35.1,
+     -7.09
+    ],
+    [
+     35.15,
+     -7.61
+    ],
+    [
+     35.34,
+     -8.08
+    ],
+    [
+     36.5,
+     -9.75
+    ],
+    [
+     36.75,
+     -10.22
+    ],
+    [
+     36.87,
+     -10.72
+    ],
+    [
+     36.86,
+     -11.23
+    ],
+    [
+     36.72,
+     -11.73
+    ],
+    [
+     36.46,
+     -12.17
+    ],
+    [
+     36.29,
+     -12.46
+    ],
+    [
+     56.85,
+     -1.03
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 187,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "glass",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756422",
+   "poly": [
+    [
+     -66.15,
+     -37.81
+    ],
+    [
+     -68.59,
+     -33.45
+    ],
+    [
+     -74.61,
+     -36.77
+    ],
+    [
+     -72.17,
+     -41.13
+    ]
+   ],
+   "top": 51.0,
+   "min": 45.0,
+   "areaM2": 34,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756431",
+   "poly": [
+    [
+     -26.63,
+     -22.85
+    ],
+    [
+     -29.45,
+     -17.78
+    ],
+    [
+     -26.36,
+     -16.08
+    ],
+    [
+     -32.74,
+     -4.6
+    ],
+    [
+     -72.45,
+     -26.52
+    ],
+    [
+     -68.59,
+     -33.45
+    ],
+    [
+     -66.15,
+     -37.81
+    ],
+    [
+     -63.24,
+     -43.07
+    ]
+   ],
+   "top": 48.0,
+   "min": 45.0,
+   "areaM2": 838,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756410",
+   "poly": [
+    [
+     -16.51,
+     -26.31
+    ],
+    [
+     -31.97,
+     1.54
+    ],
+    [
+     -32.14,
+     2.03
+    ],
+    [
+     -32.2,
+     2.54
+    ],
+    [
+     -32.13,
+     3.05
+    ],
+    [
+     -31.92,
+     3.53
+    ],
+    [
+     -31.61,
+     3.94
+    ],
+    [
+     -31.21,
+     4.26
+    ],
+    [
+     -14.66,
+     13.77
+    ],
+    [
+     -14.07,
+     12.71
+    ],
+    [
+     -11.76,
+     8.94
+    ],
+    [
+     -9.44,
+     4.77
+    ],
+    [
+     3.19,
+     -17.81
+    ],
+    [
+     0.44,
+     -19.35
+    ],
+    [
+     -13.83,
+     -27.24
+    ],
+    [
+     -14.33,
+     -27.39
+    ],
+    [
+     -14.84,
+     -27.41
+    ],
+    [
+     -15.36,
+     -27.31
+    ],
+    [
+     -15.82,
+     -27.07
+    ],
+    [
+     -16.21,
+     -26.74
+    ]
+   ],
+   "top": 81.0,
+   "min": 66.0,
+   "areaM2": 767,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "glass",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756427",
+   "poly": [
+    [
+     30.92,
+     -2.41
+    ],
+    [
+     23.57,
+     10.74
+    ],
+    [
+     19.7,
+     17.67
+    ],
+    [
+     18.31,
+     20.17
+    ],
+    [
+     13.42,
+     28.94
+    ],
+    [
+     44.42,
+     46.23
+    ],
+    [
+     44.78,
+     46.6
+    ],
+    [
+     45.03,
+     47.05
+    ],
+    [
+     45.18,
+     47.54
+    ],
+    [
+     45.19,
+     48.06
+    ],
+    [
+     45.07,
+     48.56
+    ],
+    [
+     43.79,
+     50.58
+    ],
+    [
+     43.61,
+     51.07
+    ],
+    [
+     43.56,
+     51.58
+    ],
+    [
+     43.63,
+     52.09
+    ],
+    [
+     43.83,
+     52.57
+    ],
+    [
+     44.15,
+     52.98
+    ],
+    [
+     44.55,
+     53.3
+    ],
+    [
+     67.37,
+     65.74
+    ],
+    [
+     67.84,
+     65.95
+    ],
+    [
+     68.35,
+     66.03
+    ],
+    [
+     68.87,
+     66.0
+    ],
+    [
+     69.36,
+     65.82
+    ],
+    [
+     69.79,
+     65.54
+    ],
+    [
+     70.14,
+     65.15
+    ],
+    [
+     91.54,
+     27.07
+    ],
+    [
+     91.79,
+     26.62
+    ],
+    [
+     91.9,
+     26.12
+    ],
+    [
+     91.9,
+     25.6
+    ],
+    [
+     91.75,
+     25.1
+    ],
+    [
+     91.5,
+     24.65
+    ],
+    [
+     91.14,
+     24.29
+    ],
+    [
+     68.12,
+     11.58
+    ],
+    [
+     67.67,
+     11.32
+    ],
+    [
+     67.17,
+     11.16
+    ],
+    [
+     66.66,
+     11.14
+    ],
+    [
+     66.15,
+     11.25
+    ],
+    [
+     65.69,
+     11.48
+    ],
+    [
+     65.3,
+     11.82
+    ],
+    [
+     64.99,
+     12.24
+    ],
+    [
+     64.48,
+     13.34
+    ],
+    [
+     64.13,
+     13.71
+    ],
+    [
+     63.7,
+     14.0
+    ],
+    [
+     63.21,
+     14.17
+    ],
+    [
+     62.7,
+     14.21
+    ],
+    [
+     62.18,
+     14.13
+    ],
+    [
+     61.71,
+     13.91
+    ],
+    [
+     61.3,
+     13.59
+    ],
+    [
+     33.39,
+     -1.1
+    ]
+   ],
+   "top": 81.0,
+   "min": 66.0,
+   "areaM2": 2789,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "material": "glass",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756424",
+   "poly": [
+    [
+     74.76,
+     38.86
+    ],
+    [
+     70.91,
+     45.8
+    ],
+    [
+     19.7,
+     17.67
+    ],
+    [
+     23.57,
+     10.74
+    ]
+   ],
+   "top": 83.0,
+   "min": 81.0,
+   "areaM2": 464,
+   "roof_shape": "flat",
+   "colour": "#BCA384",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756411",
+   "poly": [
+    [
+     3.97,
+     -14.99
+    ],
+    [
+     4.37,
+     -14.47
+    ],
+    [
+     4.86,
+     -14.08
+    ],
+    [
+     5.46,
+     -13.81
+    ],
+    [
+     6.12,
+     -13.7
+    ],
+    [
+     6.71,
+     -13.75
+    ],
+    [
+     7.35,
+     -13.97
+    ],
+    [
+     7.9,
+     -14.34
+    ],
+    [
+     8.29,
+     -14.76
+    ],
+    [
+     8.62,
+     -15.39
+    ],
+    [
+     8.76,
+     -16.0
+    ],
+    [
+     8.75,
+     -16.64
+    ],
+    [
+     8.57,
+     -17.26
+    ],
+    [
+     8.27,
+     -17.79
+    ],
+    [
+     7.8,
+     -18.27
+    ],
+    [
+     7.25,
+     -18.6
+    ],
+    [
+     6.61,
+     -18.79
+    ],
+    [
+     6.01,
+     -18.82
+    ],
+    [
+     5.35,
+     -18.68
+    ],
+    [
+     4.79,
+     -18.41
+    ],
+    [
+     4.28,
+     -17.98
+    ],
+    [
+     3.92,
+     -17.46
+    ],
+    [
+     3.69,
+     -16.85
+    ],
+    [
+     3.62,
+     -16.22
+    ],
+    [
+     3.73,
+     -15.58
+    ]
+   ],
+   "top": 90.7,
+   "min": 85.0,
+   "areaM2": 21,
+   "roof_shape": "pyramidal",
+   "roof_height": "1.5",
+   "colour": "#BCA384",
+   "material": "wood",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756412",
+   "poly": [
+    [
+     14.8,
+     -9.01
+    ],
+    [
+     15.2,
+     -8.48
+    ],
+    [
+     15.69,
+     -8.1
+    ],
+    [
+     16.29,
+     -7.83
+    ],
+    [
+     16.95,
+     -7.72
+    ],
+    [
+     17.55,
+     -7.77
+    ],
+    [
+     18.19,
+     -8.0
+    ],
+    [
+     18.74,
+     -8.35
+    ],
+    [
+     19.12,
+     -8.77
+    ],
+    [
+     19.46,
+     -9.42
+    ],
+    [
+     19.6,
+     -10.02
+    ],
+    [
+     19.58,
+     -10.65
+    ],
+    [
+     19.41,
+     -11.28
+    ],
+    [
+     19.11,
+     -11.8
+    ],
+    [
+     18.63,
+     -12.29
+    ],
+    [
+     18.09,
+     -12.63
+    ],
+    [
+     17.45,
+     -12.82
+    ],
+    [
+     16.85,
+     -12.84
+    ],
+    [
+     16.18,
+     -12.7
+    ],
+    [
+     15.63,
+     -12.43
+    ],
+    [
+     15.13,
+     -11.99
+    ],
+    [
+     14.76,
+     -11.47
+    ],
+    [
+     14.53,
+     -10.86
+    ],
+    [
+     14.47,
+     -10.25
+    ],
+    [
+     14.56,
+     -9.59
+    ]
+   ],
+   "top": 90.7,
+   "min": 85.0,
+   "areaM2": 21,
+   "roof_shape": "pyramidal",
+   "roof_height": "1.5",
+   "colour": "#BCA384",
+   "material": "wood",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756413",
+   "poly": [
+    [
+     25.68,
+     -2.87
+    ],
+    [
+     26.07,
+     -2.35
+    ],
+    [
+     26.56,
+     -1.97
+    ],
+    [
+     27.16,
+     -1.7
+    ],
+    [
+     27.82,
+     -1.58
+    ],
+    [
+     28.42,
+     -1.63
+    ],
+    [
+     29.06,
+     -1.85
+    ],
+    [
+     29.61,
+     -2.21
+    ],
+    [
+     29.99,
+     -2.63
+    ],
+    [
+     30.32,
+     -3.28
+    ],
+    [
+     30.47,
+     -3.89
+    ],
+    [
+     30.46,
+     -4.52
+    ],
+    [
+     30.28,
+     -5.14
+    ],
+    [
+     29.98,
+     -5.66
+    ],
+    [
+     29.51,
+     -6.15
+    ],
+    [
+     28.96,
+     -6.49
+    ],
+    [
+     28.32,
+     -6.67
+    ],
+    [
+     27.72,
+     -6.71
+    ],
+    [
+     27.05,
+     -6.56
+    ],
+    [
+     26.5,
+     -6.29
+    ],
+    [
+     25.99,
+     -5.86
+    ],
+    [
+     25.63,
+     -5.34
+    ],
+    [
+     25.4,
+     -4.73
+    ],
+    [
+     25.33,
+     -4.11
+    ],
+    [
+     25.43,
+     -3.45
+    ]
+   ],
+   "top": 90.7,
+   "min": 85.0,
+   "areaM2": 21,
+   "roof_shape": "pyramidal",
+   "roof_height": "1.5",
+   "colour": "#BCA384",
+   "material": "wood",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756414",
+   "poly": [
+    [
+     -7.21,
+     4.91
+    ],
+    [
+     -6.81,
+     5.43
+    ],
+    [
+     -6.32,
+     5.82
+    ],
+    [
+     -5.72,
+     6.09
+    ],
+    [
+     -5.06,
+     6.2
+    ],
+    [
+     -4.46,
+     6.15
+    ],
+    [
+     -3.82,
+     5.93
+    ],
+    [
+     -3.27,
+     5.56
+    ],
+    [
+     -2.89,
+     5.14
+    ],
+    [
+     -2.56,
+     4.51
+    ],
+    [
+     -2.41,
+     3.9
+    ],
+    [
+     -2.43,
+     3.26
+    ],
+    [
+     -2.6,
+     2.63
+    ],
+    [
+     -2.9,
+     2.11
+    ],
+    [
+     -3.38,
+     1.62
+    ],
+    [
+     -3.92,
+     1.3
+    ],
+    [
+     -4.57,
+     1.1
+    ],
+    [
+     -5.17,
+     1.08
+    ],
+    [
+     -5.83,
+     1.21
+    ],
+    [
+     -6.38,
+     1.49
+    ],
+    [
+     -6.89,
+     1.92
+    ],
+    [
+     -7.25,
+     2.44
+    ],
+    [
+     -7.48,
+     3.05
+    ],
+    [
+     -7.55,
+     3.66
+    ],
+    [
+     -7.45,
+     4.32
+    ]
+   ],
+   "top": 90.7,
+   "min": 85.0,
+   "areaM2": 21,
+   "roof_shape": "pyramidal",
+   "roof_height": "1.5",
+   "colour": "#BCA384",
+   "material": "wood",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756415",
+   "poly": [
+    [
+     -1.09,
+     -5.42
+    ],
+    [
+     -0.69,
+     -4.9
+    ],
+    [
+     -0.2,
+     -4.51
+    ],
+    [
+     0.4,
+     -4.24
+    ],
+    [
+     1.06,
+     -4.13
+    ],
+    [
+     1.65,
+     -4.18
+    ],
+    [
+     2.3,
+     -4.4
+    ],
+    [
+     2.85,
+     -4.76
+    ],
+    [
+     3.23,
+     -5.19
+    ],
+    [
+     3.57,
+     -5.82
+    ],
+    [
+     3.71,
+     -6.43
+    ],
+    [
+     3.69,
+     -7.06
+    ],
+    [
+     3.52,
+     -7.7
+    ],
+    [
+     3.22,
+     -8.22
+    ],
+    [
+     2.74,
+     -8.71
+    ],
+    [
+     2.2,
+     -9.03
+    ],
+    [
+     1.56,
+     -9.23
+    ],
+    [
+     0.96,
+     -9.25
+    ],
+    [
+     0.29,
+     -9.12
+    ],
+    [
+     -0.27,
+     -8.84
+    ],
+    [
+     -0.77,
+     -8.41
+    ],
+    [
+     -1.13,
+     -7.88
+    ],
+    [
+     -1.36,
+     -7.27
+    ],
+    [
+     -1.42,
+     -6.66
+    ],
+    [
+     -1.33,
+     -6.01
+    ]
+   ],
+   "top": 90.7,
+   "min": 85.0,
+   "areaM2": 21,
+   "roof_shape": "pyramidal",
+   "roof_height": "1.5",
+   "colour": "#BCA384",
+   "material": "wood",
+   "roof_colour": "#535957",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315756425",
+   "poly": [
+    [
+     3.98,
+     -0.77
+    ],
+    [
+     19.61,
+     7.91
+    ],
+    [
+     16.1,
+     14.18
+    ],
+    [
+     0.47,
+     5.5
+    ]
+   ],
+   "top": 89.0,
+   "min": 85.0,
+   "areaM2": 128,
+   "roof_shape": "flat",
+   "colour": "gray",
+   "material": "metal",
+   "roof_colour": "gray",
+   "roof_material": "metal"
+  }
+ ],
+ "partsCoverage": 1.03,
+ "partsTopM": 90.7,
+ "wikidata": {
+  "id": "Q7602249",
+  "label": "Starrett-Lehigh Building",
+  "description": "Commercial building in Manhattan, New York",
+  "floors": [
+   19
+  ],
+  "year": "1931",
+  "images": [
+   "Starrett-Lehigh 601 W26 jeh.jpg"
+  ],
+  "commonsCategory": "Starrett-Lehigh Building",
+  "enwiki": "Starrett–Lehigh Building"
+ },
+ "wikipedia": {
+  "title": "Starrett–Lehigh Building",
+  "infoboxImage": "Starrett–Lehigh Building (55380998389).jpg",
+  "infobox": {
+   "architect": "Cory and Cory",
+   "architectural_style": "International Style/Art Deco",
+   "floor_count": "19",
+   "completion_date": "1931"
+  },
+  "lead": "es tall due to the site's geology. The building's facade has alternating bands of steel strip windows, brickwork, polygonal corners, and large setbacks. The interior has large concrete floor plates, with a total volume of and a rentable floor area of . There was a rail yard and driveways at ground level, as well as three freight elevators that carried trucks to delivery bays on the upper levels. Widely acclaimed on its completion, the Starrett–Lehigh Building was displayed at the Museum of Modern Art's 1932 \"Modern Architecture: International Exhibition\", and its design was imitated by other structures. Although the exterior remains intact, the railroad tracks have been removed, and many of the old freight-delivery areas have been converted into amenity areas such as a billiard room, indoor golf machines, and a shuffleboard court.\nA freight terminal on the site was announced in 1928, and the LV acquired the lots in early 1930; the Starrett Corporation leased the site's air rights later that year. The building was completed in December 1931 and sold to the LV the next year following the death of William A. Starrett, head of the Starrett Corporation. The LV sold the building to Jacob Friedus in 1944, and the rail lines were removed in the mid-20th century. Occupancy peaked in the 1940s and early 1950s, when 5,000 people worked at the Starrett–Lehigh Building, but the structure was 40 percent vacant by the early 1970s. Harry Helmsley acquired the building at an auction in 1974 and owned it until his death in 1997. A syndicate of investors bought the Starrett–Lehigh Building in 1998 and renovated it, attracting dot-com companies and later fashion firms. The structure was sold again in 2011 to RXR Realty, which conducted further renovations in the late 2010s and early 2020s.",
+  "sections": {
+   "Architecture": "The Starrett–Lehigh Building was designed by brothers Walter and Russell Cory. Yasuo Matsui was the associate architect, and the firm of Purdy & Henderson were the consulting structural engineers. The building features large setbacks, polygonal corners, and alternating bands of steel strip windows, brickwork, and concrete floor plates. The design mixes elements of European modern architecture, which used horizontal lines for emphasis, and American industrial architecture, which was largely utilitarian. The design, unconventional for industrial buildings of its time, has also been characterized as expressionist.",
+   "Facade": "The western and eastern elevations of the facade are each divided vertically into nine bays. On the southern elevation, the facade is divided into 12 bays to the west of the central section and 11 bays to the east of that section. The central utilities section itself is six bays wide. On the northern elevation, the facade is divided into 12 bays on either side of the central utilities section, which is also six bays wide.\nThe interior of the western part of the ground story is partially visible from the street. There is a mezzanine above part of the ground level on the southern elevation, as well as above the entirety of the northern elevation. Generally, the bays of the first story, mezzanine, and second story are divided by vertical brick piers with stone bases. At ground level, each bay has either a loading dock, a roll-down gate, cinderblock or brick walls, storefronts, louvers, or vehicular openings. On the mezzanine and second story, the piers separate windows in each bay. The main entrance is on 26th Street, at the center of the central utilities section. At ground level, there are vehicular ramps on the western and eastern elevations; some of the ground-level openings on the western elevation have been walled up, and the eastern elevation also contains storefronts. On both the western and eastern elevations, there are sash windows on the mezzanine and second story.\nOn all elevations above the second floor, the facade is generally oriented horizontally, with windows st"
+  }
+ },
+ "heights": {
+  "layout": 90.5,
+  "parts": 90.7
+ }
+}

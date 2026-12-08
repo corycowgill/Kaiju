@@ -1,0 +1,56 @@
+{
+ "id": "block_b629",
+ "building": "b629",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b629"
+ ],
+ "heightM": 80.1,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e4e0d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.5,
+     -5.0
+    ],
+    [
+     -7.0,
+     -20.0
+    ],
+    [
+     -13.5,
+     -8.5
+    ],
+    [
+     -10.5,
+     -6.5
+    ],
+    [
+     -16.5,
+     7.0
+    ],
+    [
+     6.5,
+     20.0
+    ]
+   ],
+   "min": 0,
+   "top": 80.1
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266877782"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

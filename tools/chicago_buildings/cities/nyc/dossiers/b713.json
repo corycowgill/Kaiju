@@ -1,0 +1,74 @@
+{
+ "building": "b713",
+ "name": "",
+ "osmRef": "way/265434508",
+ "layout": {
+  "xz": [
+   360.9,
+   107.9
+  ],
+  "heightM": 70.5,
+  "levels": 20,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -5.0,
+    -20.0
+   ],
+   [
+    -5.5,
+    -18.5
+   ],
+   [
+    -8.0,
+    -20.0
+   ],
+   [
+    -13.0,
+    -10.5
+   ],
+   [
+    -10.5,
+    -9.0
+   ],
+   [
+    -13.5,
+    -4.0
+   ],
+   [
+    -8.0,
+    0.5
+   ],
+   [
+    -10.5,
+    11.0
+   ],
+   [
+    5.0,
+    20.5
+   ],
+   [
+    21.5,
+    -5.0
+   ],
+   [
+    4.0,
+    -11.5
+   ]
+  ],
+  "areaM2": 763
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "20",
+  "addr:street": "Sutton Place South",
+  "building": "yes",
+  "height": "70.4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 70.5,
+  "osm": 70.4
+ }
+}

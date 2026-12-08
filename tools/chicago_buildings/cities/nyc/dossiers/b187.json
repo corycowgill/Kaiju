@@ -1,0 +1,177 @@
+{
+ "building": "b187",
+ "name": "Harper & Row Building",
+ "osmRef": "way/266010260",
+ "layout": {
+  "xz": [
+   129.2,
+   37.5
+  ],
+  "heightM": 153.5,
+  "levels": 43,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    25.5,
+    -14.5
+   ],
+   [
+    -1.0,
+    -29.0
+   ],
+   [
+    -10.5,
+    -12.5
+   ],
+   [
+    -2.5,
+    -8.0
+   ],
+   [
+    -17.5,
+    18.5
+   ],
+   [
+    1.5,
+    29.0
+   ]
+  ],
+  "areaM2": 1238
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Harper & Row Building",
+  "addr:housenumber": "10",
+  "addr:street": "East 53rd Street",
+  "building": "commercial",
+  "height": "40",
+  "start_date": "1972",
+  "building:colour": "black",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/266010260",
+   "poly": [
+    [
+     1.55,
+     29.91
+    ],
+    [
+     -17.17,
+     19.61
+    ],
+    [
+     -12.23,
+     10.69
+    ],
+    [
+     -5.27,
+     -1.85
+    ],
+    [
+     -2.26,
+     -7.26
+    ],
+    [
+     -10.34,
+     -11.71
+    ],
+    [
+     -7.22,
+     -17.29
+    ],
+    [
+     -1.6,
+     -27.34
+    ],
+    [
+     -1.1,
+     -28.24
+    ],
+    [
+     25.65,
+     -13.51
+    ],
+    [
+     22.14,
+     -7.19
+    ],
+    [
+     14.2,
+     7.11
+    ],
+    [
+     8.17,
+     17.97
+    ],
+    [
+     7.65,
+     18.91
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 1235,
+   "roof_shape": "flat",
+   "colour": "black",
+   "roof_material": "concrete",
+   "name": "Harper & Row Building"
+  },
+  {
+   "osm": "way/260251509",
+   "poly": [
+    [
+     3.42,
+     -17.49
+    ],
+    [
+     -2.26,
+     -7.26
+    ],
+    [
+     -5.27,
+     -1.85
+    ],
+    [
+     -12.23,
+     10.69
+    ],
+    [
+     0.08,
+     17.47
+    ],
+    [
+     1.76,
+     14.45
+    ],
+    [
+     8.17,
+     17.97
+    ],
+    [
+     14.2,
+     7.11
+    ],
+    [
+     22.14,
+     -7.19
+    ]
+   ],
+   "top": 153.6,
+   "min": 40.0,
+   "areaM2": 664,
+   "roof_shape": "flat",
+   "colour": "black",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 153.6,
+ "heights": {
+  "layout": 153.5,
+  "osm": 40.0,
+  "parts": 153.6
+ }
+}

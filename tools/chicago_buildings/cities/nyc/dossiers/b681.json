@@ -1,0 +1,52 @@
+{
+ "building": "b681",
+ "name": "The Michelangelo New York",
+ "osmRef": "way/266170798",
+ "layout": {
+  "xz": [
+   12.5,
+   9.2
+  ],
+  "heightM": 74.5,
+  "levels": 21,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    66.5,
+    2.5
+   ],
+   [
+    -37.5,
+    -55.5
+   ],
+   [
+    -67.0,
+    -2.0
+   ],
+   [
+    37.0,
+    55.5
+   ]
+  ],
+  "areaM2": 7242
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Michelangelo New York",
+  "addr:housenumber": "152",
+  "addr:street": "West 51st Street",
+  "building": "yes",
+  "height": "72.3",
+  "building:levels": "22",
+  "wikipedia": "en:The Michelangelo New York",
+  "website": "https://www.michelangelohotel.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikipedia": null,
+ "heights": {
+  "layout": 74.5,
+  "osm": 72.3
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "building": "b1617",
+ "name": "",
+ "osmRef": "way/266877762",
+ "layout": {
+  "xz": [
+   399.4,
+   -178.5
+  ],
+  "heightM": 32.0,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x9 (area-weighted)",
+  "footprint": [
+   [
+    27.0,
+    -3.0
+   ],
+   [
+    -27.5,
+    -33.5
+   ],
+   [
+    -36.5,
+    -16.5
+   ],
+   [
+    -40.5,
+    -16.0
+   ],
+   [
+    -45.0,
+    -8.0
+   ],
+   [
+    -12.5,
+    10.5
+   ],
+   [
+    -10.5,
+    7.0
+   ],
+   [
+    14.0,
+    20.5
+   ],
+   [
+    12.0,
+    24.0
+   ],
+   [
+    30.5,
+    34.5
+   ],
+   [
+    45.5,
+    7.5
+   ],
+   [
+    40.5,
+    4.5
+   ],
+   [
+    35.0,
+    14.5
+   ],
+   [
+    30.5,
+    12.0
+   ],
+   [
+    32.5,
+    8.5
+   ],
+   [
+    28.0,
+    6.0
+   ],
+   [
+    24.0,
+    13.5
+   ],
+   [
+    19.0,
+    11.0
+   ]
+  ],
+  "areaM2": 2323
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "215",
+  "addr:street": "East 72nd Street",
+  "building": "yes",
+  "height": "50.7",
+  "wikidata": "Q46423895"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q46423895",
+  "label": "215 East 72nd Street",
+  "description": "apartment building in Manhattan, New York City, New York, United States",
+  "commonsCategory": "215 East 72nd Street"
+ },
+ "heights": {
+  "layout": 32.0,
+  "osm": 50.7
+ }
+}

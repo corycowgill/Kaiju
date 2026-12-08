@@ -1,0 +1,47 @@
+{
+ "building": "b747",
+ "name": "The Hudson",
+ "osmRef": "way/269204510",
+ "layout": {
+  "xz": [
+   -88.5,
+   -227.8
+  ],
+  "heightM": 67.5,
+  "levels": 19,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    24.0,
+    -4.0
+   ],
+   [
+    -9.5,
+    -22.5
+   ],
+   [
+    -24.0,
+    4.5
+   ],
+   [
+    9.5,
+    22.5
+   ]
+  ],
+  "areaM2": 1161
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Hudson",
+  "addr:housenumber": "227",
+  "addr:street": "West 60th Street",
+  "building": "yes",
+  "height": "67.3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 67.5,
+  "osm": 67.3
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "building": "b1386",
+ "name": "",
+ "osmRef": "way/265424447",
+ "layout": {
+  "xz": [
+   4.4,
+   260.6
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -1.0,
+    -3.0
+   ],
+   [
+    13.0,
+    -28.5
+   ],
+   [
+    -28.5,
+    -51.5
+   ],
+   [
+    -57.5,
+    3.0
+   ],
+   [
+    29.0,
+    51.5
+   ],
+   [
+    35.5,
+    39.5
+   ],
+   [
+    33.5,
+    38.5
+   ],
+   [
+    39.0,
+    28.5
+   ],
+   [
+    24.0,
+    20.0
+   ],
+   [
+    18.5,
+    30.0
+   ],
+   [
+    16.0,
+    28.5
+   ],
+   [
+    23.0,
+    15.0
+   ],
+   [
+    17.0,
+    12.0
+   ],
+   [
+    17.5,
+    10.5
+   ],
+   [
+    31.5,
+    18.0
+   ],
+   [
+    46.0,
+    -8.0
+   ],
+   [
+    26.0,
+    -19.5
+   ],
+   [
+    8.5,
+    10.5
+   ],
+   [
+    0.0,
+    6.0
+   ],
+   [
+    2.0,
+    2.0
+   ],
+   [
+    -3.5,
+    -1.0
+   ],
+   [
+    -4.5,
+    1.0
+   ],
+   [
+    -13.0,
+    -3.5
+   ],
+   [
+    -21.0,
+    10.0
+   ],
+   [
+    -25.0,
+    8.0
+   ],
+   [
+    -18.5,
+    -3.5
+   ],
+   [
+    -22.5,
+    -6.0
+   ],
+   [
+    -19.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 4776
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "42.7",
+  "wikidata": "Q7801275",
+  "wikipedia": "en:Tiffany and Company Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7801275",
+  "label": "Tiffany and Company Building",
+  "description": "historic building in Manhattan, New York",
+  "architect": [
+   "Stanford White"
+  ],
+  "style": [
+   "Renaissance"
+  ],
+  "images": [
+   "Tiffany-lower.jpg"
+  ],
+  "commonsCategory": "Tiffany and Company Building",
+  "enwiki": "Tiffany and Company Building"
+ },
+ "wikipedia": {
+  "title": "Tiffany and Company Building",
+  "infoboxImage": "Tiffany and Company Building (51878871095).jpg",
+  "infobox": {
+   "architect": "Stanford White of McKim, Mead, and White"
+  },
+  "lead": "mpany Tiffany & Co. The building is a New York City designated landmark and a National Historic Landmark.\nThe Tiffany Building has a marble facade inspired by that of the Palazzo Grimani di San Luca in Venice. The facade is divided by large entablatures and cornices into three horizontal tiers; the lowest tier has square piers and rectangular openings, while the second and third tiers have round columns and arched openings. The Tiffany Building has a steel superstructure and a sloped metal roof that resembles a tiled roof. The interior originally comprised seven above-ground stories and two basement levels; a mezzanine was added above the first story in 1952. The basement contained a vault, the first six stories contained various departments of the store, and the seventh story was an exhibition space. The interiors were decorated with various woods, marbles, and Guastavino tiles, much of which has since been removed.\nTiffany & Co.'s president Charles T. Cook developed the building, which cost $600,000 and opened on September 5, 1905. The Tiffany store prospered through the 1920s, but it suffered through the Great Depression. After the company moved to a new flagship store on 57th Street in 1940, the building was occupied by American Red Cross and Textron in the 1940s. Henry Goelet of the Goelet family acquired the building in 1951 and renovated the lower stories, while the upper stories were occupied by Allied Stores from 1950 to 1973. Sun Myung Moon of the Unification Church bought the Tiffany Building in 1977 and used it as a newspaper office. Following a failed plan in the late 1980s to build a tower above the Tiffany Building, the upper stories were used as television studios. The Stahl Real Estate Company bought the building in 2000 and renovated the lower stories.",
+  "sections": {
+   "Architecture": "The Tiffany and Company Building was designed by Stanford White of McKim, Mead & White for luxury retail store Tiffany & Co. It is the company's fifth flagship store in New York City. The facade is an adaptation of the Palazzo Grimani di San Luca in Venice. The building was originally seven stories tall, though its facade is divided into three horizontal tiers. The top of the roof is above ground; the high ceilings made the building about as tall as a typical 11-story structure. The facade remains intact, but the interior layout has been changed significantly. The addition of one story in the lowest tier makes the building now eight stories tall.",
+   "Facade": "The facade is made largely of marble with finishes of iron and terracotta. It is divided vertically into five bays on its western elevation, facing Fifth Avenue, and seven bays on its northern elevation, facing 37th Street. Originally, the facade used clear wire glass for fireproofing, which was imperceptible from both the inside and the outside."
+  }
+ },
+ "heights": {
+  "layout": 40.0,
+  "osm": 42.7
+ }
+}

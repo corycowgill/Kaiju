@@ -1,0 +1,975 @@
+{
+ "building": "b1352",
+ "name": "Art Students League of New York",
+ "osmRef": "way/265147566",
+ "layout": {
+  "xz": [
+   45.3,
+   -102.4
+  ],
+  "heightM": 41.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    6.0,
+    2.0
+   ],
+   [
+    20.5,
+    -24.5
+   ],
+   [
+    -19.0,
+    -46.5
+   ],
+   [
+    -48.5,
+    6.5
+   ],
+   [
+    -28.5,
+    17.5
+   ],
+   [
+    -29.5,
+    20.0
+   ],
+   [
+    17.0,
+    46.0
+   ],
+   [
+    20.0,
+    46.0
+   ],
+   [
+    34.0,
+    20.5
+   ],
+   [
+    14.0,
+    9.0
+   ],
+   [
+    5.5,
+    24.0
+   ],
+   [
+    1.5,
+    22.0
+   ],
+   [
+    9.5,
+    7.5
+   ],
+   [
+    -6.5,
+    -1.5
+   ],
+   [
+    -13.5,
+    11.0
+   ],
+   [
+    -18.0,
+    8.5
+   ],
+   [
+    -13.5,
+    -1.5
+   ],
+   [
+    -17.0,
+    -3.5
+   ],
+   [
+    -13.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 3588
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Art Students League of New York",
+  "addr:housenumber": "215",
+  "addr:street": "West 57th Street",
+  "building": "school",
+  "height": "27.2",
+  "wikidata": "Q4743784",
+  "wikipedia": "en:American Fine Arts Society",
+  "website": "https://theartstudentsleague.org/",
+  "amenity": "training"
+ },
+ "parts": [
+  {
+   "osm": "way/306661291",
+   "poly": [
+    [
+     11.36,
+     -6.71
+    ],
+    [
+     6.29,
+     -9.53
+    ],
+    [
+     4.94,
+     -10.28
+    ],
+    [
+     8.33,
+     -16.34
+    ],
+    [
+     9.55,
+     -15.66
+    ],
+    [
+     14.73,
+     -12.8
+    ]
+   ],
+   "top": 57.0,
+   "min": 0.0,
+   "areaM2": 51,
+   "roof_shape": "flat",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306661293",
+   "poly": [
+    [
+     1.83,
+     -23.38
+    ],
+    [
+     1.27,
+     -22.39
+    ],
+    [
+     3.16,
+     -21.34
+    ],
+    [
+     8.64,
+     -18.29
+    ],
+    [
+     10.46,
+     -17.28
+    ],
+    [
+     11.02,
+     -18.27
+    ]
+   ],
+   "top": 53.0,
+   "min": 0.0,
+   "areaM2": 12,
+   "roof_shape": "gabled",
+   "roof_height": "3",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306642087",
+   "poly": [
+    [
+     17.77,
+     18.3
+    ],
+    [
+     21.61,
+     20.44
+    ],
+    [
+     17.48,
+     27.77
+    ],
+    [
+     13.64,
+     25.63
+    ]
+   ],
+   "top": 52.5,
+   "min": 0.0,
+   "areaM2": 37,
+   "roof_shape": "flat",
+   "colour": "#757269",
+   "material": "brick",
+   "roof_colour": "#4A5E69",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306642088",
+   "poly": [
+    [
+     20.7,
+     32.73
+    ],
+    [
+     16.67,
+     39.9
+    ],
+    [
+     11.78,
+     37.16
+    ],
+    [
+     15.81,
+     30.0
+    ]
+   ],
+   "top": 52.5,
+   "min": 0.0,
+   "areaM2": 46,
+   "roof_shape": "flat",
+   "colour": "#757269",
+   "material": "brick",
+   "roof_colour": "#4A5E69",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306642089",
+   "poly": [
+    [
+     -2.91,
+     6.97
+    ],
+    [
+     0.32,
+     8.75
+    ],
+    [
+     -6.7,
+     21.41
+    ],
+    [
+     -9.93,
+     19.64
+    ]
+   ],
+   "top": 52.5,
+   "min": 0.0,
+   "areaM2": 53,
+   "roof_shape": "flat",
+   "colour": "#757269",
+   "material": "brick",
+   "roof_colour": "#4A5E69",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306661287",
+   "poly": [
+    [
+     1.28,
+     -17.96
+    ],
+    [
+     3.16,
+     -21.34
+    ],
+    [
+     8.64,
+     -18.29
+    ],
+    [
+     6.75,
+     -14.93
+    ]
+   ],
+   "top": 52.0,
+   "min": 0.0,
+   "areaM2": 24,
+   "roof_shape": "gabled",
+   "roof_height": "2",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306661297",
+   "poly": [
+    [
+     -2.8,
+     -14.41
+    ],
+    [
+     -3.09,
+     -14.56
+    ],
+    [
+     -8.35,
+     -17.48
+    ],
+    [
+     -5.37,
+     -22.85
+    ],
+    [
+     -2.92,
+     -21.49
+    ],
+    [
+     -0.11,
+     -19.93
+    ],
+    [
+     0.2,
+     -19.76
+    ]
+   ],
+   "top": 51.7,
+   "min": 0.0,
+   "areaM2": 39,
+   "roof_shape": "flat",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265147559",
+   "poly": [
+    [
+     -13.36,
+     12.03
+    ],
+    [
+     -6.49,
+     -0.36
+    ],
+    [
+     9.38,
+     8.44
+    ],
+    [
+     4.11,
+     17.93
+    ],
+    [
+     4.18,
+     19.07
+    ],
+    [
+     3.06,
+     21.07
+    ],
+    [
+     1.9,
+     21.92
+    ],
+    [
+     1.42,
+     22.77
+    ],
+    [
+     5.59,
+     25.08
+    ],
+    [
+     6.08,
+     24.23
+    ],
+    [
+     6.28,
+     22.86
+    ],
+    [
+     7.39,
+     20.85
+    ],
+    [
+     8.33,
+     20.16
+    ],
+    [
+     13.93,
+     10.06
+    ],
+    [
+     31.8,
+     19.96
+    ],
+    [
+     18.07,
+     43.97
+    ],
+    [
+     -28.36,
+     18.61
+    ],
+    [
+     -16.69,
+     -2.44
+    ],
+    [
+     -13.59,
+     -0.71
+    ],
+    [
+     -16.71,
+     4.89
+    ],
+    [
+     -15.83,
+     5.38
+    ],
+    [
+     -18.07,
+     9.42
+    ]
+   ],
+   "top": 50.4,
+   "min": 0.0,
+   "areaM2": 1279,
+   "roof_shape": "flat",
+   "colour": "#757269",
+   "material": "brick",
+   "roof_colour": "#4A5E69",
+   "roof_material": "concrete",
+   "name": "The Osborne"
+  },
+  {
+   "osm": "way/306661283",
+   "poly": [
+    [
+     1.27,
+     -22.39
+    ],
+    [
+     -0.11,
+     -19.93
+    ],
+    [
+     0.2,
+     -19.76
+    ],
+    [
+     -2.8,
+     -14.41
+    ],
+    [
+     -3.09,
+     -14.56
+    ],
+    [
+     -4.46,
+     -12.13
+    ],
+    [
+     4.83,
+     -6.94
+    ],
+    [
+     6.29,
+     -9.53
+    ],
+    [
+     4.94,
+     -10.28
+    ],
+    [
+     8.33,
+     -16.34
+    ],
+    [
+     9.55,
+     -15.66
+    ],
+    [
+     10.46,
+     -17.28
+    ],
+    [
+     8.64,
+     -18.29
+    ],
+    [
+     3.16,
+     -21.34
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 112,
+   "roof_shape": "flat",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306661285",
+   "poly": [
+    [
+     6.29,
+     -9.53
+    ],
+    [
+     4.83,
+     -6.94
+    ],
+    [
+     9.92,
+     -4.1
+    ],
+    [
+     11.36,
+     -6.71
+    ]
+   ],
+   "top": 48.0,
+   "min": 0.0,
+   "areaM2": 17,
+   "roof_shape": "flat",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306661288",
+   "poly": [
+    [
+     -3.09,
+     -14.56
+    ],
+    [
+     -8.35,
+     -17.48
+    ],
+    [
+     -9.7,
+     -15.05
+    ],
+    [
+     -4.46,
+     -12.13
+    ]
+   ],
+   "top": 48.0,
+   "min": 0.0,
+   "areaM2": 17,
+   "roof_shape": "flat",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306661289",
+   "poly": [
+    [
+     1.83,
+     -23.38
+    ],
+    [
+     1.27,
+     -22.39
+    ],
+    [
+     -0.11,
+     -19.93
+    ],
+    [
+     -2.92,
+     -21.49
+    ],
+    [
+     -0.99,
+     -24.93
+    ]
+   ],
+   "top": 48.0,
+   "min": 0.0,
+   "areaM2": 13,
+   "roof_shape": "flat",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306661296",
+   "poly": [
+    [
+     15.53,
+     -14.23
+    ],
+    [
+     13.17,
+     -15.54
+    ],
+    [
+     13.83,
+     -16.72
+    ],
+    [
+     11.02,
+     -18.27
+    ],
+    [
+     10.46,
+     -17.28
+    ],
+    [
+     9.55,
+     -15.66
+    ],
+    [
+     14.73,
+     -12.8
+    ]
+   ],
+   "top": 48.0,
+   "min": 0.0,
+   "areaM2": 14,
+   "roof_shape": "flat",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306661284",
+   "poly": [
+    [
+     11.96,
+     -19.96
+    ],
+    [
+     2.77,
+     -25.06
+    ],
+    [
+     1.83,
+     -23.38
+    ],
+    [
+     11.02,
+     -18.27
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 20,
+   "roof_shape": "flat",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306661290",
+   "poly": [
+    [
+     -2.51,
+     -27.99
+    ],
+    [
+     2.77,
+     -25.06
+    ],
+    [
+     1.83,
+     -23.38
+    ],
+    [
+     -0.99,
+     -24.93
+    ],
+    [
+     -2.92,
+     -21.49
+    ],
+    [
+     -5.37,
+     -22.85
+    ]
+   ],
+   "top": 39.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "roof_shape": "flat",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306661292",
+   "poly": [
+    [
+     11.96,
+     -19.96
+    ],
+    [
+     11.02,
+     -18.27
+    ],
+    [
+     13.83,
+     -16.72
+    ],
+    [
+     13.17,
+     -15.54
+    ],
+    [
+     15.53,
+     -14.23
+    ],
+    [
+     17.12,
+     -17.09
+    ]
+   ],
+   "top": 39.0,
+   "min": 0.0,
+   "areaM2": 15,
+   "roof_shape": "flat",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306661295",
+   "poly": [
+    [
+     -2.51,
+     -27.99
+    ],
+    [
+     1.14,
+     -34.6
+    ],
+    [
+     20.78,
+     -23.7
+    ],
+    [
+     17.12,
+     -17.09
+    ],
+    [
+     11.96,
+     -19.96
+    ],
+    [
+     2.77,
+     -25.06
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 170,
+   "roof_shape": "flat",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306661294",
+   "poly": [
+    [
+     -11.01,
+     -12.69
+    ],
+    [
+     8.61,
+     -1.74
+    ],
+    [
+     9.92,
+     -4.1
+    ],
+    [
+     4.83,
+     -6.94
+    ],
+    [
+     -4.46,
+     -12.13
+    ],
+    [
+     -9.7,
+     -15.05
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 61,
+   "roof_shape": "flat",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306661286",
+   "poly": [
+    [
+     -11.01,
+     -12.69
+    ],
+    [
+     -13.51,
+     -8.17
+    ],
+    [
+     6.13,
+     2.73
+    ],
+    [
+     8.61,
+     -1.74
+    ]
+   ],
+   "top": 5.0,
+   "min": 0.0,
+   "areaM2": 115,
+   "roof_shape": "flat",
+   "colour": "#62473E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/1107961661",
+   "poly": [
+    [
+     -36.68,
+     -13.87
+    ],
+    [
+     -33.47,
+     -12.1
+    ],
+    [
+     -30.27,
+     -18.03
+    ],
+    [
+     -25.93,
+     -15.71
+    ],
+    [
+     -17.69,
+     -30.84
+    ],
+    [
+     -25.09,
+     -34.78
+    ]
+   ],
+   "top": 433.0,
+   "min": 89.0,
+   "areaM2": 170,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1107961660",
+   "poly": [
+    [
+     -25.93,
+     -15.71
+    ],
+    [
+     -29.19,
+     -9.72
+    ],
+    [
+     -33.47,
+     -12.1
+    ],
+    [
+     -30.27,
+     -18.03
+    ]
+   ],
+   "top": 342.0,
+   "min": 89.0,
+   "areaM2": 33,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1107961659",
+   "poly": [
+    [
+     -17.69,
+     -30.84
+    ],
+    [
+     -16.66,
+     -32.76
+    ],
+    [
+     -24.03,
+     -36.71
+    ],
+    [
+     -25.09,
+     -34.78
+    ]
+   ],
+   "top": 332.0,
+   "min": 89.0,
+   "areaM2": 18,
+   "material": "glass"
+  },
+  {
+   "osm": "way/1107961658",
+   "poly": [
+    [
+     -16.66,
+     -32.76
+    ],
+    [
+     -24.03,
+     -36.71
+    ],
+    [
+     -22.73,
+     -39.05
+    ],
+    [
+     -15.42,
+     -34.98
+    ]
+   ],
+   "top": 237.0,
+   "min": 89.0,
+   "areaM2": 22,
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.59,
+ "partsTopM": 433.0,
+ "wikidata": {
+  "id": "Q4743784",
+  "label": "American Fine Arts Society",
+  "description": "United States historic place",
+  "architect": [
+   "Henry Janeway Hardenbergh"
+  ],
+  "images": [
+   "American-fine-arts.jpg"
+  ],
+  "commonsCategory": "American Fine Arts Society",
+  "enwiki": "American Fine Arts Society"
+ },
+ "wikipedia": {
+  "title": "American Fine Arts Society",
+  "infoboxImage": "American-fine-arts.jpg",
+  "infobox": {
+   "architect": "Henry J. Hardenbergh"
+  },
+  "lead": "The Art Students League of New York Building (also the American Fine Arts Society and 215 West 57th Street) is a building on 57th Street in Midtown Manhattan in New York City. The structure, designed by Henry Janeway Hardenbergh in the French Renaissance style, was completed in December 1892 and serves as the headquarters of the Art Students League of New York. The building was developed by the American Fine Arts Society (AFAS), formed in 1889 by five organizations including the Art Students League, the Society of American Artists, and the Architectural League of New York.\n\nThe Art Students League Building is five stories tall. Its primary facade along 57th Street is clad with limestone and contains ornate decoration. The rear is clad with brick faces 58th Street and is more simple in design. The building's interior contains meeting, classroom, and gallery space for the Art Students League; the space was previously divided among the AFAS's constituent organizations.\n\nThe Art Students League Building has been modified several times throughout its history, and it was repaired following major fires in 1901 and 1920. The building was used exclusively by the Art Students League by 1941, with the other organizations having moved out during the early 20th century. The Art Students League Building was designated as a New York City landmark in 1968 and added to the National Register of Historic Places in 1980. The building was renovated in 2003, and part of the adjacent Central Park Tower was constructed above it in the late 2010s.",
+  "sections": {
+   "Architecture": "The Art Students League Building at 215 West 57th Street was designed by Henry Janeway Hardenbergh in the French Renaissance style. The structure was built for the American Fine Arts Society (AFAS), which was composed of the Society of American Artists, the Architectural League of New York, and the Art Students League of New York. Contemporary sources describe the design as being \"of the epoch of Francis I\". The building is five stories tall, although the 57th Street facade rises four stories and the 58th Street facade is three stories. A light court divides the wings on 57th and 58th Street. The building is topped by a mansard roof made of clay tiles.",
+   "Facade": "The facade on 57th Street is made of limestone. A small cornice runs above the ground story, while horizontal band courses run above the second and third stories. The main entrance is an ornate archway at the center of the ground story, which is flanked with stone balusters resembling candelabras. Three rectangular windows run along a sill on either side of the main entrance. At the second story, the three center windows are ornately decorated arches flanked by sculpted colonettes, while the two outer windows are small rectangular openings with ornate gables. At the third story, the three center windows contain stone mullion and transom bars, while the two outer windows are small rectangular windows with gables. There are three plaques in the band course directly above the center window openings, with the words \"Painting\", \"Architecture\", and \"Sculpture\". A large cornice and a balustrade run above the third-story band course. The top stories on 57th Street are hidden under the building's roof.\nThe annex on 58th Street measures across. The Art Students League Building is set back from the 58th Street sidewalk. At ground level, there are slanted skylights between the 58th Street facade and the sidewalk, with a wrought-iron fence running along the sidewalk. The ground story of the 58th Street facade is made of buff-colored brick. There are entrance arches with ornate square porches on the extreme ends of this facade. The second and third stories are constructed in dark brick and"
+  }
+ },
+ "heights": {
+  "layout": 41.5,
+  "osm": 27.2,
+  "parts": 433.0
+ }
+}

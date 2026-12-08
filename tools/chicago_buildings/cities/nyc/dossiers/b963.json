@@ -1,0 +1,108 @@
+{
+ "building": "b963",
+ "name": "New Technology Building",
+ "osmRef": "way/265344256",
+ "layout": {
+  "xz": [
+   -2.2,
+   -183.6
+  ],
+  "heightM": 56.5,
+  "levels": 16,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -35.5,
+    16.0
+   ],
+   [
+    18.0,
+    45.5
+   ],
+   [
+    27.0,
+    29.5
+   ],
+   [
+    26.5,
+    27.0
+   ],
+   [
+    30.5,
+    23.0
+   ],
+   [
+    12.0,
+    13.0
+   ],
+   [
+    11.5,
+    11.5
+   ],
+   [
+    16.0,
+    5.0
+   ],
+   [
+    28.0,
+    11.5
+   ],
+   [
+    41.5,
+    -13.0
+   ],
+   [
+    15.0,
+    -27.5
+   ],
+   [
+    12.0,
+    -25.5
+   ],
+   [
+    11.0,
+    -28.5
+   ],
+   [
+    -17.5,
+    -44.0
+   ],
+   [
+    -25.0,
+    -33.0
+   ],
+   [
+    -26.0,
+    -27.5
+   ],
+   [
+    -11.0,
+    -18.0
+   ],
+   [
+    -16.0,
+    -9.5
+   ],
+   [
+    -20.5,
+    -11.0
+   ]
+  ],
+  "areaM2": 3587
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "New Technology Building",
+  "addr:housenumber": "16",
+  "addr:street": "West 61st Street",
+  "building": "university",
+  "height": "46.8",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 56.5,
+  "osm": 46.8
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "id": "calvary_baptist_church",
+ "building": "b345",
+ "name": "Calvary Baptist Church",
+ "address": "123 West 57th Street",
+ "replaces": [
+  "b345"
+ ],
+ "heightM": 118.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -34.5,
+     -2.0
+    ],
+    [
+     20.0,
+     28.5
+    ],
+    [
+     35.0,
+     2.0
+    ],
+    [
+     -20.0,
+     -28.5
+    ]
+   ],
+   "min": 0,
+   "top": 118.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265147944",
+  "Wikidata Q5024141",
+  "Wikipedia: Calvary Baptist Church (Manhattan)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

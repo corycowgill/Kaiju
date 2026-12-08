@@ -1,0 +1,545 @@
+{
+ "building": "b616",
+ "name": "Avenue of the Americas Plaza",
+ "osmRef": "way/265150611",
+ "layout": {
+  "xz": [
+   71.3,
+   -49.0
+  ],
+  "heightM": 81.0,
+  "levels": 23,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    20.0,
+    10.5
+   ],
+   [
+    34.0,
+    -14.5
+   ],
+   [
+    13.5,
+    -26.0
+   ],
+   [
+    9.5,
+    -18.5
+   ],
+   [
+    -18.5,
+    -45.0
+   ],
+   [
+    -43.5,
+    -0.5
+   ],
+   [
+    -4.0,
+    32.5
+   ],
+   [
+    18.5,
+    44.5
+   ],
+   [
+    23.0,
+    36.5
+   ],
+   [
+    16.5,
+    33.0
+   ],
+   [
+    20.5,
+    25.5
+   ],
+   [
+    27.0,
+    29.0
+   ],
+   [
+    31.0,
+    22.0
+   ],
+   [
+    8.5,
+    9.5
+   ],
+   [
+    11.0,
+    5.5
+   ]
+  ],
+  "areaM2": 3521
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Avenue of the Americas Plaza",
+  "alt_name": "125 West 55th Street",
+  "building": "yes",
+  "height": "30",
+  "start_date": "1990",
+  "building:colour": "#33565A",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q4548429",
+  "wikipedia": "en:125 West 55th Street"
+ },
+ "parts": [
+  {
+   "osm": "way/289560024",
+   "poly": [
+    [
+     10.58,
+     -19.72
+    ],
+    [
+     16.14,
+     -16.65
+    ],
+    [
+     12.27,
+     -9.7
+    ],
+    [
+     6.72,
+     -12.77
+    ],
+    [
+     9.53,
+     -17.81
+    ]
+   ],
+   "top": 101.0,
+   "min": 0.0,
+   "areaM2": 50,
+   "roof_shape": "flat",
+   "colour": "#786D57",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/267035002",
+   "poly": [
+    [
+     -16.49,
+     -22.96
+    ],
+    [
+     -5.73,
+     -17.14
+    ],
+    [
+     -15.82,
+     1.37
+    ],
+    [
+     -26.58,
+     -4.45
+    ]
+   ],
+   "top": 100.6,
+   "min": 0.0,
+   "areaM2": 258,
+   "roof_shape": "flat",
+   "colour": "lightgray",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289560027",
+   "poly": [
+    [
+     16.14,
+     -16.65
+    ],
+    [
+     16.37,
+     -17.09
+    ],
+    [
+     23.46,
+     -13.17
+    ],
+    [
+     31.25,
+     -8.87
+    ],
+    [
+     24.47,
+     3.3
+    ],
+    [
+     4.06,
+     -7.97
+    ],
+    [
+     6.72,
+     -12.77
+    ],
+    [
+     12.27,
+     -9.7
+    ]
+   ],
+   "top": 91.4,
+   "min": 0.0,
+   "areaM2": 271,
+   "roof_shape": "flat",
+   "colour": "#786D57",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/267035001",
+   "poly": [
+    [
+     -23.24,
+     -35.48
+    ],
+    [
+     -25.56,
+     -31.44
+    ],
+    [
+     -30.33,
+     -22.91
+    ],
+    [
+     -28.7,
+     -22.0
+    ],
+    [
+     -31.12,
+     -21.46
+    ],
+    [
+     -43.22,
+     0.29
+    ],
+    [
+     -19.56,
+     13.52
+    ],
+    [
+     -20.84,
+     15.56
+    ],
+    [
+     -17.74,
+     14.54
+    ],
+    [
+     0.74,
+     24.87
+    ],
+    [
+     8.31,
+     11.43
+    ],
+    [
+     -3.2,
+     5.13
+    ],
+    [
+     -0.48,
+     0.17
+    ],
+    [
+     4.06,
+     -7.97
+    ],
+    [
+     6.72,
+     -12.77
+    ],
+    [
+     9.53,
+     -17.81
+    ],
+    [
+     -4.16,
+     -25.13
+    ],
+    [
+     -3.33,
+     -26.78
+    ],
+    [
+     -5.8,
+     -26.02
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 1742,
+   "roof_shape": "flat",
+   "colour": "#33565A",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265150611",
+   "poly": [
+    [
+     -0.48,
+     0.17
+    ],
+    [
+     10.96,
+     6.49
+    ],
+    [
+     8.69,
+     10.59
+    ],
+    [
+     8.31,
+     11.43
+    ],
+    [
+     4.81,
+     17.55
+    ],
+    [
+     0.74,
+     24.87
+    ],
+    [
+     -3.9,
+     33.18
+    ],
+    [
+     -38.03,
+     4.66
+    ],
+    [
+     -43.22,
+     0.29
+    ],
+    [
+     -33.43,
+     -17.3
+    ],
+    [
+     -31.12,
+     -21.46
+    ],
+    [
+     -30.33,
+     -22.91
+    ],
+    [
+     -25.56,
+     -31.44
+    ],
+    [
+     -23.24,
+     -35.48
+    ],
+    [
+     -18.52,
+     -44.09
+    ],
+    [
+     -17.36,
+     -43.01
+    ],
+    [
+     -13.65,
+     -39.51
+    ],
+    [
+     9.53,
+     -17.81
+    ],
+    [
+     6.72,
+     -12.77
+    ],
+    [
+     4.06,
+     -7.97
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 2236,
+   "roof_shape": "flat",
+   "colour": "#33565A",
+   "material": "glass",
+   "roof_material": "concrete",
+   "name": "Avenue of the Americas Plaza"
+  },
+  {
+   "osm": "way/289560025",
+   "poly": [
+    [
+     4.06,
+     -7.97
+    ],
+    [
+     -0.48,
+     0.17
+    ],
+    [
+     10.96,
+     6.49
+    ],
+    [
+     19.95,
+     11.44
+    ],
+    [
+     21.45,
+     8.74
+    ],
+    [
+     24.47,
+     3.3
+    ]
+   ],
+   "top": 12.0,
+   "min": 0.0,
+   "areaM2": 217,
+   "roof_shape": "flat",
+   "colour": "#464140",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289560026",
+   "poly": [
+    [
+     32.55,
+     -11.21
+    ],
+    [
+     12.13,
+     -22.48
+    ],
+    [
+     10.58,
+     -19.72
+    ],
+    [
+     16.14,
+     -16.65
+    ],
+    [
+     16.37,
+     -17.09
+    ],
+    [
+     23.46,
+     -13.17
+    ],
+    [
+     31.25,
+     -8.87
+    ]
+   ],
+   "top": 12.0,
+   "min": 0.0,
+   "areaM2": 66,
+   "roof_shape": "flat",
+   "colour": "#464140",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289560022",
+   "poly": [
+    [
+     12.13,
+     -22.48
+    ],
+    [
+     14.48,
+     -26.7
+    ],
+    [
+     34.89,
+     -15.42
+    ],
+    [
+     32.55,
+     -11.21
+    ]
+   ],
+   "top": 4.0,
+   "min": 0.0,
+   "areaM2": 112,
+   "roof_shape": "flat",
+   "colour": "#464140",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289560023",
+   "poly": [
+    [
+     16.37,
+     -17.09
+    ],
+    [
+     17.32,
+     -18.8
+    ],
+    [
+     24.41,
+     -14.88
+    ],
+    [
+     23.46,
+     -13.17
+    ]
+   ],
+   "top": 89.0,
+   "min": 25.0,
+   "areaM2": 16,
+   "roof_shape": "flat",
+   "colour": "#786D57",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.41,
+ "partsTopM": 101.0,
+ "wikidata": {
+  "id": "Q4548429",
+  "label": "125 West 55th Street",
+  "description": "office building in New York City",
+  "floors": [
+   22
+  ],
+  "year": "1990",
+  "architect": [
+   "Edward Larrabee Barnes"
+  ],
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "125 West 55th Street street facade.jpg"
+  ],
+  "commonsCategory": "125 West 55th Street",
+  "enwiki": "125 West 55th Street"
+ },
+ "wikipedia": {
+  "title": "125 West 55th Street",
+  "infoboxImage": "125 West 55th Street street facade.jpg",
+  "infobox": {
+   "architect": "Edward Larrabee Barnes and John MY Lee Architects",
+   "architectural_style": "Modernist",
+   "floor_count": "22",
+   "completion_date": "1990"
+  },
+  "lead": "125 West 55th Street, also known as Avenue of the Americas Plaza, is a 23-story, office building located on 55th Street between the Avenue of the Americas (Sixth Avenue) and Seventh Avenue in Midtown Manhattan, New York City. The building also has an entrance at 120 West 56th Street, across the street from the Thompson Central Park New York Hotel.\n\nThe facility, with of rentable office space, was developed by The Macklowe Organization. The building, designed by Edward Larrabee Barnes and John MY Lee Architects, has floorplates. The second floor of the building houses Air France's United States executive offices. Until 2024 Macquarie Bank housed its New York representative office in the building. Boston Properties currently owns and manages the building. The building also houses iHeartMedia corporate offices, Premiere Radio Networks and the company's New York radio stations. The iHeart subsidiaries Katz Media Group and Triton Media are also located in the building.",
+  "sections": {
+   "Design": "Thomas L. Waite of The New York Times said in 1988, before the completion of the building, that the blue glass sheathing around it \"may give it a pastoral sheen.\" Waite said that the design of 125 West 55th Street is similar to that of the Metropolitan Tower."
+  }
+ },
+ "heights": {
+  "layout": 81.0,
+  "osm": 30.0,
+  "parts": 101.0
+ }
+}

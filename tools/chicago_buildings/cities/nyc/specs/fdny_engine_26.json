@@ -1,0 +1,72 @@
+{
+ "id": "fdny_engine_26",
+ "building": "b1323",
+ "name": "FDNY Engine 26",
+ "address": "220 West 37th Street",
+ "replaces": [
+  "b1323"
+ ],
+ "heightM": 42.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#ac907a",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     0.0,
+     -34.5
+    ],
+    [
+     -13.5,
+     -10.5
+    ],
+    [
+     -42.0,
+     -26.5
+    ],
+    [
+     -58.0,
+     2.0
+    ],
+    [
+     12.5,
+     41.5
+    ],
+    [
+     24.5,
+     20.5
+    ],
+    [
+     41.0,
+     29.5
+    ],
+    [
+     46.5,
+     19.5
+    ],
+    [
+     36.5,
+     14.0
+    ],
+    [
+     48.5,
+     -7.5
+    ]
+   ],
+   "min": 0,
+   "top": 42.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265281584"
+ ],
+ "review": "OSM colour #AC907A, material brick."
+}

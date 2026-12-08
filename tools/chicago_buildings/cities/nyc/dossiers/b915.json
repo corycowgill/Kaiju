@@ -1,0 +1,73 @@
+{
+ "building": "b915",
+ "name": "The Park Clinton",
+ "osmRef": "way/473776282",
+ "layout": {
+  "xz": [
+   -156.5,
+   -120.9
+  ],
+  "heightM": 59.0,
+  "levels": 16,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -34.5,
+    -54.0
+   ],
+   [
+    -49.5,
+    -27.5
+   ],
+   [
+    9.5,
+    7.0
+   ],
+   [
+    5.0,
+    15.5
+   ],
+   [
+    -18.5,
+    0.5
+   ],
+   [
+    -19.5,
+    2.0
+   ],
+   [
+    -28.5,
+    -3.0
+   ],
+   [
+    -38.0,
+    14.5
+   ],
+   [
+    34.5,
+    54.0
+   ],
+   [
+    64.0,
+    0.5
+   ]
+  ],
+  "areaM2": 5638
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Park Clinton",
+  "addr:housenumber": "535",
+  "addr:street": "West 52nd Street",
+  "building": "apartments",
+  "height": "35.4",
+  "building:levels": "12",
+  "start_date": "2014"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 59.0,
+  "osm": 35.4
+ }
+}

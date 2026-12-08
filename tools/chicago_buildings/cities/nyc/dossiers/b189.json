@@ -1,0 +1,148 @@
+{
+ "building": "b189",
+ "name": "650 Fifth Avenue",
+ "osmRef": "way/218348081",
+ "layout": {
+  "xz": [
+   104.3,
+   38.4
+  ],
+  "heightM": 151.5,
+  "levels": 42,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    12.5,
+    24.0
+   ],
+   [
+    27.0,
+    -2.0
+   ],
+   [
+    -13.0,
+    -24.0
+   ],
+   [
+    -25.0,
+    -2.0
+   ],
+   [
+    -10.0,
+    6.5
+   ],
+   [
+    -12.0,
+    10.0
+   ]
+  ],
+  "areaM2": 1269
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "650 Fifth Avenue",
+  "old_name": "Piaget Building",
+  "addr:housenumber": "650",
+  "addr:street": "5th Avenue",
+  "building": "commercial",
+  "start_date": "1978",
+  "wikidata": "Q4642078",
+  "wikipedia": "en:650 Fifth Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/259737950",
+   "poly": [
+    [
+     -12.8,
+     -23.19
+    ],
+    [
+     15.69,
+     -7.2
+    ],
+    [
+     3.74,
+     14.71
+    ],
+    [
+     -9.76,
+     7.21
+    ],
+    [
+     -25.03,
+     -1.23
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 821,
+   "roof_shape": "flat",
+   "colour": "#CCC1AD",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259737952",
+   "poly": [
+    [
+     15.69,
+     -7.2
+    ],
+    [
+     3.74,
+     14.71
+    ],
+    [
+     -9.76,
+     7.21
+    ],
+    [
+     -11.98,
+     11.18
+    ],
+    [
+     12.7,
+     24.8
+    ],
+    [
+     27.01,
+     -1.15
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 447,
+   "roof_shape": "flat",
+   "colour": "#CCC1AD",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 150.0,
+ "wikidata": {
+  "id": "Q4642078",
+  "label": "650 Fifth Avenue",
+  "description": "office skyscraper in Manhattan, New York",
+  "floors": [
+   36
+  ],
+  "images": [
+   "650-fifth-avenue.jpg"
+  ],
+  "commonsCategory": "650 Fifth Avenue",
+  "enwiki": "650 Fifth Avenue"
+ },
+ "wikipedia": {
+  "title": "650 Fifth Avenue",
+  "infoboxImage": "Fifth Avenue November 2021 004 (cropped).jpg",
+  "infobox": {
+   "floor_count": "36"
+  },
+  "lead": "650 Fifth Avenue (formerly known as the Piaget Building and the Pahlavi Foundation Building) is a 36-story building at Fifth Avenue and 52nd Street in Midtown Manhattan, New York City.\n\nThe building was designed by John Carl Warnecke & Associates for the Pahlavi Foundation, an organization run by the then-Shah of Iran, Mohammad Reza Pahlavi, \"to pursue Iran's charitable interests in the U.S.\". After the Iranian revolution in 1979, the Islamic Republic of Iran sought to take control of the Shah's property, including the assets of the Pahlavi Foundation, which was renamed the Alavi Foundation.\n\nTenants who leased space at 650 Fifth Avenue included Ivan F. Boesky, the infamous \"greed-is-good\" Wall Street speculator who was convicted of insider trading in 1987, and Marc Rich, a billionaire oil trader whose invention of the spot oil market made his fortune and changed the world economy.\n\nThe Alavi Foundation itself has its headquarters in Suite 2406."
+ },
+ "heights": {
+  "layout": 151.5,
+  "parts": 150.0
+ }
+}

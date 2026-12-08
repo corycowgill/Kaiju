@@ -1,0 +1,80 @@
+{
+ "id": "tiffany_and_company",
+ "building": "b1034",
+ "name": "Tiffany & Company",
+ "address": "",
+ "replaces": [
+  "b1034"
+ ],
+ "heightM": 53.5,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#b7ac91",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.74,
+     4.5
+    ],
+    [
+     -9.31,
+     -16.27
+    ],
+    [
+     21.63,
+     0.63
+    ],
+    [
+     10.21,
+     21.4
+    ]
+   ],
+   "min": 0.0,
+   "top": 53.5
+  },
+  {
+   "poly": [
+    [
+     10.21,
+     21.4
+    ],
+    [
+     -20.74,
+     4.5
+    ],
+    [
+     -22.6,
+     3.49
+    ],
+    [
+     -10.06,
+     -19.3
+    ],
+    [
+     22.75,
+     -1.39
+    ],
+    [
+     21.63,
+     0.63
+    ]
+   ],
+   "min": 0.0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265345382",
+  "Wikidata Q17191385",
+  "Wikipedia: Tiffany & Co. flagship store"
+ ],
+ "review": "OSM colour #B7AC91."
+}

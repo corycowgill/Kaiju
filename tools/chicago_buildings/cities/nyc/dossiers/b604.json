@@ -1,0 +1,225 @@
+{
+ "building": "b604",
+ "name": "Greenwich Savings Bank Building",
+ "osmRef": "way/146257145",
+ "layout": {
+  "xz": [
+   249.7,
+   28.9
+  ],
+  "heightM": 82.5,
+  "levels": 23,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -2.0,
+    -22.0
+   ],
+   [
+    -15.5,
+    -29.5
+   ],
+   [
+    -33.0,
+    2.5
+   ],
+   [
+    -19.5,
+    10.0
+   ],
+   [
+    -14.0,
+    -0.5
+   ],
+   [
+    -7.0,
+    3.0
+   ],
+   [
+    -10.0,
+    8.5
+   ],
+   [
+    -3.5,
+    12.0
+   ],
+   [
+    0.5,
+    5.0
+   ],
+   [
+    22.5,
+    17.0
+   ],
+   [
+    31.5,
+    0.5
+   ],
+   [
+    -3.5,
+    -19.0
+   ]
+  ],
+  "areaM2": 1400
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Greenwich Savings Bank Building",
+  "addr:housenumber": "950",
+  "addr:street": "3rd Avenue",
+  "building": "office",
+  "start_date": "1971",
+  "website": "https://www.950thirdnyc.com"
+ },
+ "parts": [
+  {
+   "osm": "way/146257159",
+   "poly": [
+    [
+     -0.66,
+     -8.01
+    ],
+    [
+     -7.21,
+     -11.47
+    ],
+    [
+     -13.7,
+     0.19
+    ],
+    [
+     -6.88,
+     3.98
+    ],
+    [
+     -9.8,
+     9.25
+    ],
+    [
+     -3.48,
+     12.76
+    ],
+    [
+     -3.39,
+     12.58
+    ],
+    [
+     0.42,
+     5.74
+    ],
+    [
+     1.59,
+     3.53
+    ],
+    [
+     5.85,
+     -4.58
+    ]
+   ],
+   "top": 116.0,
+   "min": 0.0,
+   "areaM2": 245,
+   "roof_shape": "flat",
+   "colour": "#C4BEA4",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/146257152",
+   "poly": [
+    [
+     1.59,
+     3.53
+    ],
+    [
+     21.51,
+     14.06
+    ],
+    [
+     27.69,
+     2.45
+    ],
+    [
+     1.21,
+     -11.54
+    ],
+    [
+     -0.66,
+     -8.01
+    ],
+    [
+     5.85,
+     -4.58
+    ]
+   ],
+   "top": 113.0,
+   "min": 0.0,
+   "areaM2": 326,
+   "roof_shape": "flat",
+   "colour": "#C4BEA4",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289899086",
+   "poly": [
+    [
+     -7.21,
+     -11.47
+    ],
+    [
+     -3.54,
+     -18.07
+    ],
+    [
+     31.83,
+     1.61
+    ],
+    [
+     27.04,
+     10.21
+    ],
+    [
+     22.65,
+     18.11
+    ],
+    [
+     0.42,
+     5.74
+    ],
+    [
+     1.59,
+     3.53
+    ],
+    [
+     21.51,
+     14.06
+    ],
+    [
+     27.69,
+     2.45
+    ],
+    [
+     1.21,
+     -11.54
+    ],
+    [
+     -0.66,
+     -8.01
+    ]
+   ],
+   "top": 108.0,
+   "min": 0.0,
+   "areaM2": 267,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.6,
+ "partsTopM": 116.0,
+ "heights": {
+  "layout": 82.5,
+  "parts": 116.0
+ }
+}

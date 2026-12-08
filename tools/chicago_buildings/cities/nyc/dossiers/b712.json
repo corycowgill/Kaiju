@@ -1,0 +1,558 @@
+{
+ "building": "b712",
+ "name": "Austrian Cultural Forum",
+ "osmRef": "way/266010270",
+ "layout": {
+  "xz": [
+   135.6,
+   44.6
+  ],
+  "heightM": 70.5,
+  "levels": 20,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -24.5,
+    -17.5
+   ],
+   [
+    -33.5,
+    -1.5
+   ],
+   [
+    18.5,
+    27.5
+   ],
+   [
+    33.0,
+    1.0
+   ],
+   [
+    17.5,
+    -7.5
+   ],
+   [
+    11.5,
+    3.5
+   ],
+   [
+    2.0,
+    -1.5
+   ],
+   [
+    4.0,
+    -5.0
+   ],
+   [
+    -16.0,
+    -16.5
+   ],
+   [
+    -17.5,
+    -14.0
+   ]
+  ],
+  "areaM2": 1363
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Austrian Cultural Forum",
+  "old_name": "Austrian Cultural Institute",
+  "addr:housenumber": "11",
+  "addr:street": "East 52nd Street",
+  "building": "yes",
+  "height": "81.5",
+  "start_date": "2002",
+  "wikidata": "Q293298",
+  "wikipedia": "en:Austrian Cultural Forum New York"
+ },
+ "parts": [
+  {
+   "osm": "way/293696821",
+   "poly": [
+    [
+     8.39,
+     12.47
+    ],
+    [
+     7.09,
+     14.8
+    ],
+    [
+     12.81,
+     17.95
+    ],
+    [
+     12.02,
+     19.38
+    ],
+    [
+     16.81,
+     22.03
+    ],
+    [
+     21.97,
+     12.77
+    ],
+    [
+     22.82,
+     12.29
+    ],
+    [
+     23.75,
+     11.48
+    ],
+    [
+     24.45,
+     10.46
+    ],
+    [
+     25.15,
+     9.07
+    ],
+    [
+     25.52,
+     7.82
+    ],
+    [
+     25.57,
+     6.32
+    ],
+    [
+     29.26,
+     -0.32
+    ],
+    [
+     22.44,
+     -4.14
+    ],
+    [
+     17.86,
+     -6.71
+    ],
+    [
+     12.8,
+     2.62
+    ],
+    [
+     12.17,
+     3.76
+    ],
+    [
+     2.56,
+     -1.58
+    ],
+    [
+     -2.02,
+     6.73
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 427,
+   "roof_shape": "flat",
+   "colour": "#B89B73",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293696822",
+   "poly": [
+    [
+     -2.02,
+     6.73
+    ],
+    [
+     -4.63,
+     11.37
+    ],
+    [
+     10.68,
+     19.91
+    ],
+    [
+     9.6,
+     21.86
+    ],
+    [
+     17.9,
+     26.36
+    ],
+    [
+     23.47,
+     16.4
+    ],
+    [
+     22.2,
+     15.7
+    ],
+    [
+     30.68,
+     0.44
+    ],
+    [
+     29.26,
+     -0.32
+    ],
+    [
+     25.57,
+     6.32
+    ],
+    [
+     25.52,
+     7.82
+    ],
+    [
+     25.15,
+     9.07
+    ],
+    [
+     24.45,
+     10.46
+    ],
+    [
+     23.75,
+     11.48
+    ],
+    [
+     22.82,
+     12.29
+    ],
+    [
+     21.97,
+     12.77
+    ],
+    [
+     16.81,
+     22.03
+    ],
+    [
+     12.02,
+     19.38
+    ],
+    [
+     12.81,
+     17.95
+    ],
+    [
+     7.09,
+     14.8
+    ],
+    [
+     8.39,
+     12.47
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 160,
+   "roof_shape": "flat",
+   "colour": "#B89B73",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293696826",
+   "poly": [
+    [
+     22.2,
+     15.7
+    ],
+    [
+     30.68,
+     0.44
+    ],
+    [
+     32.0,
+     1.19
+    ],
+    [
+     23.47,
+     16.4
+    ]
+   ],
+   "top": 62.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "colour": "#B89B73",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293696828",
+   "poly": [
+    [
+     -4.63,
+     11.37
+    ],
+    [
+     -5.73,
+     13.39
+    ],
+    [
+     9.6,
+     21.86
+    ],
+    [
+     10.68,
+     19.91
+    ]
+   ],
+   "top": 62.0,
+   "min": 0.0,
+   "areaM2": 40,
+   "roof_shape": "flat",
+   "colour": "#B89B73",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293696830",
+   "poly": [
+    [
+     8.88,
+     23.07
+    ],
+    [
+     18.4,
+     28.38
+    ],
+    [
+     24.66,
+     17.09
+    ],
+    [
+     23.47,
+     16.4
+    ],
+    [
+     17.9,
+     26.36
+    ],
+    [
+     9.6,
+     21.86
+    ]
+   ],
+   "top": 62.0,
+   "min": 0.0,
+   "areaM2": 32,
+   "roof_shape": "flat",
+   "colour": "#B89B73",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293696824",
+   "poly": [
+    [
+     23.47,
+     16.4
+    ],
+    [
+     32.0,
+     1.19
+    ],
+    [
+     33.14,
+     1.81
+    ],
+    [
+     24.66,
+     17.09
+    ]
+   ],
+   "top": 56.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "roof_shape": "flat",
+   "colour": "#B89B73",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293696825",
+   "poly": [
+    [
+     -5.73,
+     13.39
+    ],
+    [
+     -6.4,
+     14.55
+    ],
+    [
+     8.88,
+     23.07
+    ],
+    [
+     9.6,
+     21.86
+    ]
+   ],
+   "top": 56.0,
+   "min": 0.0,
+   "areaM2": 24,
+   "roof_shape": "flat",
+   "colour": "#B89B73",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293696831",
+   "poly": [
+    [
+     33.28,
+     1.89
+    ],
+    [
+     33.14,
+     1.81
+    ],
+    [
+     24.66,
+     17.09
+    ],
+    [
+     18.4,
+     28.38
+    ],
+    [
+     8.88,
+     23.07
+    ],
+    [
+     -6.4,
+     14.55
+    ],
+    [
+     -6.44,
+     14.62
+    ],
+    [
+     18.44,
+     28.5
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 6,
+   "roof_shape": "flat",
+   "colour": "#E2D8B5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293696827",
+   "poly": [
+    [
+     18.98,
+     7.18
+    ],
+    [
+     15.46,
+     13.5
+    ],
+    [
+     9.62,
+     10.27
+    ],
+    [
+     13.13,
+     3.95
+    ]
+   ],
+   "top": 81.0,
+   "min": 70.0,
+   "areaM2": 48,
+   "colour": "#B89B73",
+   "material": "brick"
+  },
+  {
+   "osm": "way/293696823",
+   "poly": [
+    [
+     9.62,
+     10.27
+    ],
+    [
+     8.39,
+     12.47
+    ],
+    [
+     14.24,
+     15.7
+    ],
+    [
+     15.46,
+     13.5
+    ]
+   ],
+   "top": 76.0,
+   "min": 70.0,
+   "areaM2": 17,
+   "roof_shape": "flat",
+   "colour": "#B89B73",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293696829",
+   "poly": [
+    [
+     20.35,
+     6.79
+    ],
+    [
+     15.85,
+     14.87
+    ],
+    [
+     8.31,
+     10.69
+    ],
+    [
+     12.17,
+     3.76
+    ],
+    [
+     12.8,
+     2.62
+    ]
+   ],
+   "top": 84.0,
+   "min": 81.0,
+   "areaM2": 80,
+   "roof_shape": "pyramidal",
+   "roof_height": "3",
+   "roof_colour": "#AC947A"
+  }
+ ],
+ "partsCoverage": 0.54,
+ "partsTopM": 84.0,
+ "wikidata": {
+  "id": "Q293298",
+  "label": "Austrian Cultural Forum New York",
+  "description": "cultural center in New York City",
+  "year": "1942",
+  "images": [
+   "Fassade exterieure ACF.JPG"
+  ],
+  "commonsCategory": "Austrian Cultural Forum New York",
+  "enwiki": "Austrian Cultural Forum New York"
+ },
+ "wikipedia": {
+  "title": "Austrian Cultural Forum New York",
+  "infoboxImage": "ACFNYFassade.jpg",
+  "lead": "The Austrian Cultural Forum New York (ACFNY) is one of Austria's two cultural representation offices in the United States; the other is in Washington, D.C. It is part of the worldwide network of Austrian Cultural Forums overseen by the Austrian Federal Ministry for European and International Affairs.",
+  "sections": {
+   "Building": "A competition was held in 1992 to choose a design for ACFNY's new building. Raimund Abraham was the winning architect among 226 submissions. Completed in 2002, the building is situated on a plot in Manhattan that is only wide and deep. It is considered as an architectural anomaly because, despite its small footprint, it is 24 stories and tall. The building's facade is clad in glass and aluminum and gradually tapers to a narrow point as it slants upwards in accordance with zoning laws. It houses exhibition spaces, a theater, a library for books and audio recordings, offices, seminar and reception rooms, and apartments for the officers of the institution. The library is named in honor of Frederic Morton and has a collection of more than 10,000 books specific to Austrian art and culture."
+  }
+ },
+ "heights": {
+  "layout": 70.5,
+  "osm": 81.5,
+  "parts": 84.0
+ }
+}

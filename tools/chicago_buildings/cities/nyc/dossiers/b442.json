@@ -1,0 +1,343 @@
+{
+ "building": "b442",
+ "name": "2 Park Avenue",
+ "osmRef": "way/265261850",
+ "layout": {
+  "xz": [
+   6.8,
+   336.7
+  ],
+  "heightM": 105.0,
+  "levels": 29,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    42.0,
+    -11.5
+   ],
+   [
+    -12.5,
+    -41.5
+   ],
+   [
+    -41.5,
+    11.0
+   ],
+   [
+    13.0,
+    41.0
+   ]
+  ],
+  "areaM2": 3731
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "2 Park Avenue",
+  "addr:housenumber": "2",
+  "addr:street": "Park Avenue",
+  "building": "yes",
+  "start_date": "1928",
+  "wikidata": "Q47034848"
+ },
+ "parts": [
+  {
+   "osm": "way/286607177",
+   "poly": [
+    [
+     -5.16,
+     -12.11
+    ],
+    [
+     3.36,
+     -7.38
+    ],
+    [
+     -5.63,
+     8.69
+    ],
+    [
+     -14.15,
+     3.96
+    ]
+   ],
+   "top": 106.0,
+   "min": 0.0,
+   "areaM2": 179,
+   "roof_shape": "flat",
+   "colour": "gray",
+   "material": "metal",
+   "roof_colour": "gray",
+   "roof_material": "metal"
+  },
+  {
+   "osm": "way/286607180",
+   "poly": [
+    [
+     27.98,
+     -5.82
+    ],
+    [
+     10.44,
+     25.92
+    ],
+    [
+     -9.18,
+     15.17
+    ],
+    [
+     -5.63,
+     8.69
+    ],
+    [
+     3.36,
+     -7.38
+    ],
+    [
+     8.35,
+     -16.58
+    ]
+   ],
+   "top": 106.0,
+   "min": 0.0,
+   "areaM2": 811,
+   "roof_shape": "flat",
+   "colour": "#D6D1B4",
+   "roof_colour": "#AE9A77",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286607182",
+   "poly": [
+    [
+     -1.31,
+     -28.05
+    ],
+    [
+     -4.25,
+     -22.7
+    ],
+    [
+     -8.85,
+     -25.21
+    ],
+    [
+     -26.13,
+     6.23
+    ],
+    [
+     -21.47,
+     8.77
+    ],
+    [
+     -24.64,
+     14.54
+    ],
+    [
+     10.54,
+     33.74
+    ],
+    [
+     33.94,
+     -8.82
+    ]
+   ],
+   "top": 92.0,
+   "min": 0.0,
+   "areaM2": 2137,
+   "roof_shape": "flat",
+   "colour": "#D6D1B4",
+   "roof_colour": "#AE9A77",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286607176",
+   "poly": [
+    [
+     -24.64,
+     14.54
+    ],
+    [
+     -38.51,
+     6.84
+    ],
+    [
+     -28.38,
+     -11.59
+    ],
+    [
+     -25.34,
+     -17.13
+    ],
+    [
+     -15.12,
+     -35.73
+    ],
+    [
+     -1.31,
+     -28.05
+    ],
+    [
+     -4.25,
+     -22.7
+    ],
+    [
+     -8.85,
+     -25.21
+    ],
+    [
+     -26.13,
+     6.23
+    ],
+    [
+     -21.47,
+     8.77
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 580,
+   "roof_shape": "flat",
+   "colour": "#D6D1B4",
+   "roof_colour": "#AE9A77",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286607181",
+   "poly": [
+    [
+     -24.64,
+     14.54
+    ],
+    [
+     -27.45,
+     19.61
+    ],
+    [
+     13.12,
+     41.92
+    ],
+    [
+     42.04,
+     -10.45
+    ],
+    [
+     1.35,
+     -32.84
+    ],
+    [
+     -1.31,
+     -28.05
+    ],
+    [
+     33.94,
+     -8.82
+    ],
+    [
+     10.54,
+     33.74
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 826,
+   "roof_shape": "flat",
+   "colour": "#D6D1B4",
+   "roof_colour": "#AE9A77",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286607178",
+   "poly": [
+    [
+     -15.12,
+     -35.73
+    ],
+    [
+     -12.45,
+     -40.5
+    ],
+    [
+     1.35,
+     -32.84
+    ],
+    [
+     -1.31,
+     -28.05
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 86,
+   "roof_shape": "flat",
+   "colour": "#D6D1B4",
+   "roof_colour": "#AE9A77",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286607179",
+   "poly": [
+    [
+     -38.51,
+     6.84
+    ],
+    [
+     -41.06,
+     11.4
+    ],
+    [
+     -41.33,
+     11.89
+    ],
+    [
+     -27.45,
+     19.61
+    ],
+    [
+     -24.64,
+     14.54
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 92,
+   "roof_shape": "flat",
+   "colour": "#D6D1B4",
+   "roof_colour": "#AE9A77",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.26,
+ "partsTopM": 106.0,
+ "wikidata": {
+  "id": "Q47034848",
+  "label": "2 Park Avenue",
+  "description": "building in Manhattan, New York",
+  "images": [
+   "2 Park Avenue from south.jpg"
+  ],
+  "commonsCategory": "2 Park Avenue",
+  "enwiki": "2 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "2 Park Avenue",
+  "infoboxImage": "2 Park Avenue (55313964493).jpg",
+  "infobox": {
+   "architect": "Ely Jacques Kahn",
+   "architecture_firm": "| developer = Abe N. Adelson",
+   "architectural_style": "Art Deco",
+   "floor_count": "28",
+   "completion_date": "1928",
+   "material": "Brick and terracotta facade"
+  },
+  "lead": "was designed by Ely Jacques Kahn and was developed by Abe N. Adelson from 1926 to 1928. The building, known for its facade of brick and colored architectural terracotta, is a New York City designated landmark.\nThe facade of the first three stories is made of stone and largely contains storefronts, except for a central entrance on Park Avenue. The lower section of the building occupies nearly its entire lot, and the building contains setbacks at the 11th, 18th, and 25th stories. The facade contains a polychrome color scheme above the 16th floor, including colored terracotta tiles manufactured by Léon-Victor Solon. The design of the vaulted main lobby dates to the 1970s, when decorations such as a mural by Winold Reiss were added. Office tenants over the years have included the Boy Scouts of America, as well as various textiles, clothing, media, and financial firms.\nThe site had been occupied by the Park Avenue Hotel since the 1870s. Developer Henry Mandel bought the hotel in 1925 in conjunction with a nearby development; he sold the site to Adelson, who erected the building and issued bonds to fund the project. The Continental Bank and Trust Company took over the building in foreclosure in 1935, and real-estate firm Webb and Knapp acquired it in 1953. After several sales in the 1960s, Sheldon Lewis Breitbart bought 2 Park Avenue's leasehold in 1962. Breitbart renovated the lobby after buying the building outright in 1976. Bernard H. Mendik acquired the building in 1986 after several of the building's limited partners accused Breitbart of impropriety. Mendik merged his company in 1997 with Vornado Realty Trust, which sold the building in 2003 to a German firm. Morgan Stanley Real Estate bought a majority stake in 2 Park Avenue in 2007 and sold it to Haddad Brands in 2024.",
+  "sections": {
+   "Architecture": "2 Park Avenue was designed by Ely Jacques Kahn in the Art Deco style. It rises 28 or 29 stories and measures about to its roof. \nThe lower section of the building occupies nearly its entire lot, but there is a light court facing west toward the adjacent building. On the western side of the building, there is a setback along 32nd and 33rd Street on the 11th story. There is a setback on all sides at the 18th story, above the tops of the western wings. The building has another setback at the 26th story; the top three stories are treated as a penthouse. The building's height was intended to maximize profit; since elevators and other service areas took up a significant part of the rentable area on upper stories, it would have been unprofitable to build a taller structure.",
+   "Facade": "The western elevation of the facade, on Park Avenue, is divided into nine bays along each of the 1st through 17th stories and seven bays on each of the 18th through 25th stories. Generally, the two outermost bays are designed similarly to each other, and the central bays share a common design that contrasts with the outer bays. The northern and southern elevations are each divided into ten bays along each of the 1st through 17th stories. The easternmost seven bays are divided into two outer bays and five central bays (similar in design to the facade on Park Avenue), while the westernmost three bays are again different in design. These taper to six bays on the 18th through 25th stories.\nThe facade contains a polychrome color scheme above the 16th floor, which Kahn said was inspired by the texture of fabric. Kahn's friend Léon-Victor Solon designed the polychrome terracotta panels. These consisted of red, yellow, green, and blue panels with glazing, and black panels with a luster finish. According to Kahn's biographer Jewel Stern, Solon had been selected because he was \"the nation's leading authority on architectural polychromy\". At the time of the building's completion, few buildings used colored terracotta panels on facades, though such panels were characteristic of Kahn's work during the 1920s. Kahn had wanted to include decorative forms in the building's design, but typical sculpted ornamentation was difficult to see from the street. Unlike traditional decorations (which we"
+  }
+ },
+ "heights": {
+  "layout": 105.0,
+  "parts": 106.0
+ }
+}

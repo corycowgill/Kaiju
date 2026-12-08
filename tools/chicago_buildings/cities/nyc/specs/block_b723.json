@@ -1,0 +1,114 @@
+{
+ "id": "block_b723",
+ "building": "b723",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b723"
+ ],
+ "heightM": 69.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -2.0,
+     18.5
+    ],
+    [
+     6.0,
+     23.0
+    ],
+    [
+     -1.5,
+     34.0
+    ],
+    [
+     5.0,
+     38.0
+    ],
+    [
+     11.0,
+     27.5
+    ],
+    [
+     9.0,
+     26.5
+    ],
+    [
+     18.5,
+     8.0
+    ],
+    [
+     20.5,
+     9.0
+    ],
+    [
+     25.5,
+     0.5
+    ],
+    [
+     23.5,
+     -0.5
+    ],
+    [
+     32.5,
+     -16.5
+    ],
+    [
+     6.0,
+     -29.5
+    ],
+    [
+     6.0,
+     -31.5
+    ],
+    [
+     -5.0,
+     -37.5
+    ],
+    [
+     -11.5,
+     -26.0
+    ],
+    [
+     -6.0,
+     -23.0
+    ],
+    [
+     -16.0,
+     -5.0
+    ],
+    [
+     -21.5,
+     -8.0
+    ],
+    [
+     -34.5,
+     16.0
+    ],
+    [
+     -8.5,
+     30.5
+    ]
+   ],
+   "min": 0,
+   "top": 69.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266886546"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

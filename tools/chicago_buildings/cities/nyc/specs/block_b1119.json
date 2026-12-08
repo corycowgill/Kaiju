@@ -1,0 +1,64 @@
+{
+ "id": "block_b1119",
+ "building": "b1119",
+ "name": "230 West 38th Street",
+ "address": "230 West 38th Street",
+ "replaces": [
+  "b1119"
+ ],
+ "heightM": 50.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     18.0,
+     -10.5
+    ],
+    [
+     -12.5,
+     -27.0
+    ],
+    [
+     -27.0,
+     -1.0
+    ],
+    [
+     -7.5,
+     10.0
+    ],
+    [
+     -10.5,
+     15.0
+    ],
+    [
+     12.0,
+     27.0
+    ],
+    [
+     17.5,
+     17.0
+    ],
+    [
+     6.5,
+     11.0
+    ]
+   ],
+   "min": 0,
+   "top": 50.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265296101"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

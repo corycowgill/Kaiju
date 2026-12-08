@@ -1,0 +1,50 @@
+{
+ "id": "equator_llc_the_timber_group",
+ "building": "b841",
+ "name": "Equator LLC / The Timber Group",
+ "address": "",
+ "replaces": [
+  "b841"
+ ],
+ "heightM": 62.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b08c",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.0,
+     -35.5
+    ],
+    [
+     -32.5,
+     14.5
+    ],
+    [
+     5.5,
+     35.5
+    ],
+    [
+     33.0,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 62.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266170815",
+  "Wikidata Q106251296",
+  "Wikipedia: 400 Madison Avenue"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

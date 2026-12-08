@@ -1,0 +1,264 @@
+{
+ "building": "b1043",
+ "name": "Alwyn Court",
+ "osmRef": "way/265147967",
+ "layout": {
+  "xz": [
+   61.8,
+   -97.1
+  ],
+  "heightM": 53.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    22.5,
+    -5.0
+   ],
+   [
+    -7.5,
+    -21.0
+   ],
+   [
+    -23.0,
+    5.0
+   ],
+   [
+    -7.5,
+    13.5
+   ],
+   [
+    -5.5,
+    10.5
+   ],
+   [
+    6.5,
+    17.5
+   ],
+   [
+    12.5,
+    6.5
+   ],
+   [
+    15.0,
+    8.0
+   ]
+  ],
+  "areaM2": 951
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Alwyn Court",
+  "addr:housenumber": "180-182",
+  "addr:street": "West 58th Street",
+  "building": "apartments",
+  "height": "50",
+  "start_date": "1909",
+  "building:colour": "#868580",
+  "roof:shape": "flat",
+  "wikidata": "Q4738516",
+  "wikipedia": "en:Alwyn Court"
+ },
+ "parts": [
+  {
+   "osm": "way/306646792",
+   "poly": [
+    [
+     -3.21,
+     -8.39
+    ],
+    [
+     4.81,
+     -3.98
+    ],
+    [
+     5.42,
+     -1.91
+    ],
+    [
+     0.92,
+     6.22
+    ],
+    [
+     -0.9,
+     6.76
+    ],
+    [
+     -9.22,
+     2.18
+    ],
+    [
+     -9.77,
+     0.29
+    ],
+    [
+     -5.29,
+     -7.78
+    ]
+   ],
+   "top": 56.5,
+   "min": 0.0,
+   "areaM2": 144,
+   "roof_shape": "pyramidal",
+   "roof_height": "2.5",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/306646791",
+   "poly": [
+    [
+     -18.86,
+     5.97
+    ],
+    [
+     -16.85,
+     2.35
+    ],
+    [
+     -18.09,
+     1.66
+    ],
+    [
+     -9.68,
+     -13.42
+    ],
+    [
+     -1.81,
+     -15.59
+    ],
+    [
+     21.3,
+     -2.81
+    ],
+    [
+     14.86,
+     8.18
+    ],
+    [
+     12.83,
+     7.04
+    ],
+    [
+     12.59,
+     7.48
+    ],
+    [
+     6.5,
+     18.39
+    ],
+    [
+     -5.62,
+     11.63
+    ],
+    [
+     -11.62,
+     8.18
+    ],
+    [
+     -12.43,
+     9.52
+    ]
+   ],
+   "top": 53.2,
+   "min": 0.0,
+   "areaM2": 782,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_colour": "#42505B",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265147967",
+   "poly": [
+    [
+     15.33,
+     9.0
+    ],
+    [
+     12.59,
+     7.48
+    ],
+    [
+     6.5,
+     18.39
+    ],
+    [
+     -5.62,
+     11.63
+    ],
+    [
+     -7.26,
+     14.57
+    ],
+    [
+     -22.65,
+     6.0
+    ],
+    [
+     -8.53,
+     -19.34
+    ],
+    [
+     -7.74,
+     -19.75
+    ],
+    [
+     -7.3,
+     -19.85
+    ],
+    [
+     -6.86,
+     -19.89
+    ],
+    [
+     -5.98,
+     -19.73
+    ],
+    [
+     22.5,
+     -3.87
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 962,
+   "roof_shape": "flat",
+   "colour": "#868580",
+   "roof_material": "concrete",
+   "name": "Alwyn Court"
+  }
+ ],
+ "partsCoverage": 1.99,
+ "partsTopM": 56.5,
+ "wikidata": {
+  "id": "Q4738516",
+  "label": "Alwyn Court",
+  "description": "United States historic place in Manhattan, New York",
+  "architect": [
+   "Harde & Short"
+  ],
+  "images": [
+   "Alwyn Court NYC 2007.jpg"
+  ],
+  "commonsCategory": "Alwyn Court",
+  "enwiki": "Alwyn Court"
+ },
+ "wikipedia": {
+  "title": "Alwyn Court",
+  "infoboxImage": "Alwyn Court NYC 2007.jpg",
+  "infobox": {
+   "architect": "Harde & Short"
+  },
+  "lead": "The Alwyn Court, also known as the Alwyn, is an apartment building at 180 West 58th Street, at the southeast corner with Seventh Avenue, in the Midtown Manhattan neighborhood of New York City, United States. The Alwyn Court was built between 1907 and 1909 and was designed by Harde & Short in the French Renaissance style. It is one of several luxury developments constructed along Seventh Avenue during the late 19th and early 20th century.\n\nThe building is thirteen stories tall. Its facade is clad with elaborate terracotta ornamentation in the Francis I style, with a main entrance on Seventh Avenue and 58th Street. Inside is an octagonal courtyard with a painted facade by artist Richard Haas, as well as a location of the Petrossian caviar bar. The Alwyn Court was originally built with twenty-two elaborately decorated apartments, two on every floor, which typically had fourteen rooms and five bathrooms. The interior was subdivided into 75 apartments in 1938.\n\nThe Alwyn Court was named after Alwyn Ball Jr., one of the building's developers. Despite a fire shortly after its opening, the Alwyn Court quickly became one of New York City's most expensive apartment buildings. During the early 20th century, ownership changed several times. By the 1930s, the last luxury tenant had moved out, and the building's interior was completely rebuilt. The Alwyn Court was made a New York City designated landmark in 1966, and added to the National Register of Historic Places in 1979. The building was renovated and converted to cooperative apartments in 1980, and the facade was restored in the late 1990s and early 2000s.",
+  "sections": {
+   "Architecture": "The thirteen-story Alwyn Court is tall, with twelve full stories and a smaller penthouse. It was designed by Herbert Spencer Harde and R. Thomas Short of the firm Harde & Short in the French Renaissance style, with Francis I detailing on the facade. The Alwyn Court was erected by the Hedden Construction Company. The building is similar in plan to the Dakota, completed in 1884, and the Apthorp, completed in 1908; all three buildings originally contained large apartments arranged around either a light court or courtyard. Although the interior and main entrance have been altered, almost all of the facade remains intact.",
+   "Facade": "In contrast to many luxury apartment buildings erected at the beginning of the 20th century, which contained ornate detailing mostly on the bottom and top stories, the Alwyn Court's decoration is spread throughout all parts of the facade. The decorative terracotta details on the facade include quattrocento-style pilasters, baldachin-like canopies, and crowned salamanders representing Francis I, in addition to fleurs-de-lis, cameos, and escutcheons. The Alwyn Court uses terracotta because, at the time of its construction, it cost one-third as much as other material such as stone. Since it was possible to reuse the molds that were used to bake the terracotta, the amount of decoration was limited only by the number of unique designs.\nThe Alwyn Court's twelve-story facade is divided into three horizontal sections: a four-story base, a five-story shaft, and a three-story crown. These sections are separated by large decorative bands. The northern facade, on 58th Street, is divided vertically into five bays while the western facade on Seventh Avenue is subdivided into four bays. Each bay has three sash windows per floor, which are separated from each other by vertical mullions and spandrels. There are decorative spandrel panels between the windows on each floor. Additionally, the bays are separated horizontally by decorative pilasters topped with Corinthian-style capitals. Above the twelfth story, a cornice projects from the roof.\nThe northern and western facades are joined by a rou"
+  }
+ },
+ "heights": {
+  "layout": 53.0,
+  "osm": 50.0,
+  "parts": 56.5
+ }
+}

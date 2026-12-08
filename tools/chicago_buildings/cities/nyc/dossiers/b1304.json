@@ -1,0 +1,216 @@
+{
+ "building": "b1304",
+ "name": "Neil Simon Theater",
+ "osmRef": "way/266155266",
+ "layout": {
+  "xz": [
+   -29.7,
+   -35.8
+  ],
+  "heightM": 43.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    43.0,
+    6.5
+   ],
+   [
+    -27.5,
+    -33.0
+   ],
+   [
+    -39.5,
+    -11.5
+   ],
+   [
+    -20.5,
+    -1.0
+   ],
+   [
+    -16.0,
+    -9.0
+   ],
+   [
+    -3.5,
+    -2.0
+   ],
+   [
+    -10.5,
+    11.0
+   ],
+   [
+    -4.5,
+    14.5
+   ],
+   [
+    -1.5,
+    11.0
+   ],
+   [
+    -3.5,
+    15.0
+   ],
+   [
+    28.0,
+    32.5
+   ]
+  ],
+  "areaM2": 2089
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Neil Simon Theater",
+  "old_name": "Alvin Theatre",
+  "addr:housenumber": "250",
+  "addr:street": "West 52nd Street",
+  "building": "theatre",
+  "height": "26.3",
+  "start_date": "1927",
+  "wikidata": "Q1974872",
+  "wikipedia": "en:Neil Simon Theatre",
+  "website": "http://www.neilsimontheatre.com/",
+  "amenity": "theatre"
+ },
+ "parts": [
+  {
+   "osm": "way/281338340",
+   "poly": [
+    [
+     -25.99,
+     -22.93
+    ],
+    [
+     -30.49,
+     -14.88
+    ],
+    [
+     -21.52,
+     -9.91
+    ],
+    [
+     -17.01,
+     -17.96
+    ]
+   ],
+   "top": 88.0,
+   "min": 0.0,
+   "areaM2": 95,
+   "roof_shape": "flat",
+   "colour": "#A47C65",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281338342",
+   "poly": [
+    [
+     2.66,
+     -11.73
+    ],
+    [
+     -26.55,
+     -27.95
+    ],
+    [
+     -37.0,
+     -9.25
+    ],
+    [
+     -20.39,
+     -0.03
+    ],
+    [
+     -16.0,
+     -7.88
+    ],
+    [
+     -3.4,
+     -0.89
+    ]
+   ],
+   "top": 78.0,
+   "min": 0.0,
+   "areaM2": 586,
+   "roof_shape": "flat",
+   "colour": "#A47C65",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281338346",
+   "poly": [
+    [
+     -37.0,
+     -9.25
+    ],
+    [
+     -26.55,
+     -27.95
+    ],
+    [
+     2.66,
+     -11.73
+    ],
+    [
+     3.64,
+     -13.47
+    ],
+    [
+     4.12,
+     -14.34
+    ],
+    [
+     -27.61,
+     -31.95
+    ],
+    [
+     -39.53,
+     -10.65
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 170,
+   "roof_shape": "flat",
+   "colour": "#A47C65",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.41,
+ "partsTopM": 88.0,
+ "wikidata": {
+  "id": "Q1974872",
+  "label": "Neil Simon Theatre",
+  "description": "Broadway theater in Manhattan, New York",
+  "year": "1927",
+  "architect": [
+   "Herbert J. Krapp"
+  ],
+  "images": [
+   "Neil Simon Theatre (48269598196).jpg"
+  ],
+  "commonsCategory": "Neil Simon Theatre",
+  "enwiki": "Neil Simon Theatre"
+ },
+ "wikipedia": {
+  "title": "Neil Simon Theatre",
+  "infoboxImage": "Neil Simon Theatre (48269598196).jpg",
+  "infobox": {
+   "architect": "Herbert J. Krapp"
+  },
+  "lead": " 1983. The Neil Simon has 1,467 seats across two levels and is operated by the Nederlander Organization. Both the facade and the auditorium interior are New York City landmarks.\nThe facade is divided into two sections: the six-story stage house to the west and the five-story auditorium to the east. The ground floor is clad with terracotta blocks and contains an entrance with a marquee. The upper stories of both sections are made of brick and terracotta; the auditorium facade has arched windows, niches, and a central pediment, while the stage house has a more plain design. The interior is designed in the Adam style and includes two lobbies and a mezzanine-level lounge. The auditorium consists of a ground-level orchestra and one balcony with boxes. The theater interiors are decorated with paneling and plasterwork, and the auditorium has a domed ceiling. Above the auditorium were three stories of offices.\nAlexander Pincus and M. L. Goldstone developed the Alvin Theatre, which opened on November 22, 1927, with Funny Face. Aarons and Freedley initially operated the theater and owned it from 1930 to 1932. In the theater's early years, it hosted musicals such as Anything Goes, Lady in the Dark, and Something for the Boys, as well as plays. CBS took over in 1946 and continued to operate the theater until 1959, when Max and Stanley Stahl bought it. The Alvin was further sold in 1967 to Rock-Time Inc. and in 1975 to the Nederlanders. Through the 1960s and 1970s, the Alvin hosted long runs of shows such as A Funny Thing Happened on the Way to the Forum, High Spirits, The Great White Hope, Company, Shenandoah, and Annie. After the theater was renamed for Neil Simon, it hosted several of his plays during the 1980s and 1990s, as well as the musical Hairspray during much of the 2000s.",
+  "sections": {
+   "Design": "The Neil Simon Theatre, originally the Alvin Theatre, was designed by Herbert J. Krapp and was constructed in 1927. The exterior is designed in the neo-Georgian style, while the interior is designed in the Adam style typical of most of Krapp's designs.",
+   "Facade": "The facade consists of two sections, which are connected to each other. The five-story-tall eastern section is wider and is symmetrical, containing the auditorium entrance. The western section, which contains the stage house, is six stories high. On the upper stories, the facade is made of red brick in English bond, with terracotta trim. The Neil Simon is one of a few Broadway theaters with a neo-Georgian facade, along with the Belasco Theatre, Hayes Theater, and Stephen Sondheim Theatre. This was done to create the impression that theater-goers were \"entering the producer's home\". When the Alvin was built, one critic said the exterior design had \"an appearance in keeping with the dignity of its neighbor\" across the street, the Guild (now August Wilson) Theatre.",
+   "Other design features": "Next to the boxes is a flat proscenium arch, which consists of fluted Ionic pilasters on either side of the opening, as well as an entablature above. The entablature contains an Adam-style frieze. Above the arch is a lunette panel with a mural, which shows a pastoral scene with mythological characters. When the theater was built, the proscenium opening was described as measuring wide. Behind the opening, the stage was wide and deep, with a gridiron tall. The orchestra pit in front of the stage could fit 48 people. Backstage were 20 dressing rooms capable of accommodating 150 performers, as well as a pair of chorus \"rest rooms\" and a rehearsal room.\nThe ceiling contains groin vaults on the side walls, separated by ribs with plasterwork decorations. At the front of the auditorium is a recessed circular dome encircled by ornamental bands, with a crystal chandelier hanging from a central medallion. Behind the dome, the ceiling is divided into panels with Adam-style plasterwork decorations. Above the rear balcony is a half-dome with ornamental bands and technical-booth openings. Air-conditioning vents are placed in the ceiling."
+  }
+ },
+ "heights": {
+  "layout": 43.5,
+  "osm": 26.3,
+  "parts": 88.0
+ }
+}

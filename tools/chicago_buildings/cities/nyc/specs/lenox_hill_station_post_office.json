@@ -1,0 +1,138 @@
+{
+ "id": "lenox_hill_station_post_office",
+ "building": "b1612",
+ "name": "Lenox Hill Station Post Office",
+ "address": "217 East 70th Street",
+ "replaces": [
+  "b1612"
+ ],
+ "heightM": 32.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e4e0d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -45.0,
+     -13.0
+    ],
+    [
+     -40.5,
+     -10.0
+    ],
+    [
+     -42.0,
+     -6.0
+    ],
+    [
+     -31.0,
+     0.0
+    ],
+    [
+     -29.0,
+     -2.5
+    ],
+    [
+     -23.0,
+     -1.0
+    ],
+    [
+     -11.5,
+     6.5
+    ],
+    [
+     -11.5,
+     9.0
+    ],
+    [
+     8.5,
+     20.0
+    ],
+    [
+     10.5,
+     19.0
+    ],
+    [
+     14.0,
+     21.0
+    ],
+    [
+     13.5,
+     25.0
+    ],
+    [
+     32.5,
+     35.0
+    ],
+    [
+     41.5,
+     18.5
+    ],
+    [
+     40.5,
+     16.0
+    ],
+    [
+     43.5,
+     10.0
+    ],
+    [
+     35.0,
+     5.5
+    ],
+    [
+     31.0,
+     5.5
+    ],
+    [
+     29.0,
+     8.5
+    ],
+    [
+     23.5,
+     8.0
+    ],
+    [
+     28.0,
+     -2.0
+    ],
+    [
+     5.0,
+     -15.0
+    ],
+    [
+     -0.5,
+     -8.0
+    ],
+    [
+     -7.0,
+     -11.5
+    ],
+    [
+     -5.0,
+     -17.0
+    ],
+    [
+     -34.0,
+     -33.0
+    ]
+   ],
+   "min": 0,
+   "top": 32.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266877954",
+  "Wikidata Q7891150",
+  "Wikipedia: United States Post Office–Lenox Hill Station"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

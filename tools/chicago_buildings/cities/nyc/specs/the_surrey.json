@@ -1,0 +1,56 @@
+{
+ "id": "the_surrey",
+ "building": "b1187",
+ "name": "The Surrey",
+ "address": "20 East 76th Street",
+ "replaces": [
+  "b1187"
+ ],
+ "heightM": 55.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b89a78",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     23.0,
+     -5.0
+    ],
+    [
+     -8.0,
+     -22.0
+    ],
+    [
+     -21.5,
+     2.0
+    ],
+    [
+     -18.0,
+     4.0
+    ],
+    [
+     -19.5,
+     7.0
+    ],
+    [
+     8.0,
+     22.0
+    ]
+   ],
+   "min": 0,
+   "top": 55.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266899058"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

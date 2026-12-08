@@ -1,0 +1,72 @@
+{
+ "id": "block_b1206",
+ "building": "b1206",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1206"
+ ],
+ "heightM": 46.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6c8a8",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     0.0,
+     3.0
+    ],
+    [
+     16.0,
+     -26.0
+    ],
+    [
+     3.5,
+     -33.0
+    ],
+    [
+     -8.0,
+     -12.0
+    ],
+    [
+     -4.5,
+     -10.0
+    ],
+    [
+     -9.0,
+     -2.0
+    ],
+    [
+     -16.5,
+     -6.5
+    ],
+    [
+     -29.5,
+     17.0
+    ],
+    [
+     0.5,
+     35.0
+    ],
+    [
+     14.0,
+     11.0
+    ]
+   ],
+   "min": 0,
+   "top": 46.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265302072"
+ ],
+ "review": "OSM colour beige."
+}

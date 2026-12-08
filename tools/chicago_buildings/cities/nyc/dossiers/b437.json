@@ -1,0 +1,1449 @@
+{
+ "building": "b437",
+ "name": "425 Park Avenue",
+ "osmRef": "way/266233433",
+ "layout": {
+  "xz": [
+   203.6,
+   24.3
+  ],
+  "heightM": 105.0,
+  "levels": 29,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    40.5,
+    -12.5
+   ],
+   [
+    -11.0,
+    -41.0
+   ],
+   [
+    -40.5,
+    12.0
+   ],
+   [
+    -2.0,
+    33.5
+   ],
+   [
+    9.0,
+    14.0
+   ],
+   [
+    7.0,
+    13.0
+   ],
+   [
+    11.0,
+    6.0
+   ],
+   [
+    26.0,
+    14.5
+   ]
+  ],
+  "areaM2": 3122
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "425 Park Avenue",
+  "addr:housenumber": "425",
+  "addr:street": "Park Avenue",
+  "building": "yes",
+  "height": "262.2",
+  "building:levels": "41",
+  "wikidata": "Q2631826",
+  "website": "https://www.425parkave.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/1470399932",
+   "poly": [
+    [
+     0.29,
+     -0.62
+    ],
+    [
+     9.65,
+     4.4
+    ],
+    [
+     8.86,
+     5.82
+    ],
+    [
+     8.43,
+     6.6
+    ],
+    [
+     -0.93,
+     1.6
+    ]
+   ],
+   "top": 262.2,
+   "min": 0.0,
+   "areaM2": 27,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399933",
+   "poly": [
+    [
+     13.99,
+     -3.45
+    ],
+    [
+     12.72,
+     -1.17
+    ],
+    [
+     3.33,
+     -6.19
+    ],
+    [
+     4.58,
+     -8.45
+    ]
+   ],
+   "top": 262.2,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399934",
+   "poly": [
+    [
+     -3.94,
+     7.1
+    ],
+    [
+     5.39,
+     12.14
+    ],
+    [
+     4.55,
+     13.66
+    ],
+    [
+     4.16,
+     14.35
+    ],
+    [
+     -5.19,
+     9.35
+    ]
+   ],
+   "top": 262.2,
+   "min": 0.0,
+   "areaM2": 27,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399935",
+   "poly": [
+    [
+     -5.19,
+     9.35
+    ],
+    [
+     -6.22,
+     11.23
+    ],
+    [
+     3.12,
+     16.23
+    ],
+    [
+     4.16,
+     14.35
+    ]
+   ],
+   "top": 242.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399936",
+   "poly": [
+    [
+     -2.95,
+     5.27
+    ],
+    [
+     -3.94,
+     7.1
+    ],
+    [
+     5.39,
+     12.14
+    ],
+    [
+     6.37,
+     10.34
+    ]
+   ],
+   "top": 242.0,
+   "min": 0.0,
+   "areaM2": 22,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399937",
+   "poly": [
+    [
+     -0.93,
+     1.6
+    ],
+    [
+     -1.93,
+     3.43
+    ],
+    [
+     7.4,
+     8.49
+    ],
+    [
+     8.43,
+     6.6
+    ]
+   ],
+   "top": 242.0,
+   "min": 0.0,
+   "areaM2": 22,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399938",
+   "poly": [
+    [
+     1.3,
+     -2.48
+    ],
+    [
+     0.29,
+     -0.62
+    ],
+    [
+     9.65,
+     4.4
+    ],
+    [
+     10.66,
+     2.56
+    ]
+   ],
+   "top": 242.0,
+   "min": 0.0,
+   "areaM2": 22,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399939",
+   "poly": [
+    [
+     3.33,
+     -6.19
+    ],
+    [
+     2.33,
+     -4.35
+    ],
+    [
+     11.7,
+     0.69
+    ],
+    [
+     12.72,
+     -1.17
+    ]
+   ],
+   "top": 242.0,
+   "min": 0.0,
+   "areaM2": 22,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399940",
+   "poly": [
+    [
+     5.76,
+     -10.6
+    ],
+    [
+     4.58,
+     -8.45
+    ],
+    [
+     13.99,
+     -3.45
+    ],
+    [
+     15.16,
+     -5.59
+    ]
+   ],
+   "top": 242.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399941",
+   "poly": [
+    [
+     -1.93,
+     3.43
+    ],
+    [
+     -2.95,
+     5.27
+    ],
+    [
+     6.37,
+     10.34
+    ],
+    [
+     7.4,
+     8.49
+    ]
+   ],
+   "top": 219.0,
+   "min": 0.0,
+   "areaM2": 22,
+   "roof_shape": "flat",
+   "colour": "#485F69",
+   "material": "glass",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399942",
+   "poly": [
+    [
+     2.33,
+     -4.35
+    ],
+    [
+     11.7,
+     0.69
+    ],
+    [
+     10.66,
+     2.56
+    ],
+    [
+     1.3,
+     -2.48
+    ]
+   ],
+   "top": 219.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "roof_shape": "flat",
+   "colour": "#485F69",
+   "material": "glass",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399943",
+   "poly": [
+    [
+     5.76,
+     -10.6
+    ],
+    [
+     7.67,
+     -14.08
+    ],
+    [
+     17.1,
+     -9.1
+    ],
+    [
+     15.16,
+     -5.59
+    ]
+   ],
+   "top": 219.0,
+   "min": 0.0,
+   "areaM2": 43,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399944",
+   "poly": [
+    [
+     3.12,
+     16.23
+    ],
+    [
+     0.92,
+     20.23
+    ],
+    [
+     -8.39,
+     15.2
+    ],
+    [
+     -6.79,
+     12.28
+    ],
+    [
+     -6.22,
+     11.23
+    ]
+   ],
+   "top": 219.0,
+   "min": 0.0,
+   "areaM2": 48,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1472513332",
+   "poly": [
+    [
+     -9.95,
+     -19.92
+    ],
+    [
+     4.79,
+     -12.27
+    ],
+    [
+     4.29,
+     -11.32
+    ],
+    [
+     5.76,
+     -10.6
+    ],
+    [
+     4.58,
+     -8.45
+    ],
+    [
+     3.33,
+     -6.19
+    ],
+    [
+     2.33,
+     -4.35
+    ],
+    [
+     1.3,
+     -2.48
+    ],
+    [
+     0.29,
+     -0.62
+    ],
+    [
+     -0.93,
+     1.6
+    ],
+    [
+     -1.93,
+     3.43
+    ],
+    [
+     -2.95,
+     5.27
+    ],
+    [
+     -3.94,
+     7.1
+    ],
+    [
+     -5.19,
+     9.35
+    ],
+    [
+     -6.22,
+     11.23
+    ],
+    [
+     -6.79,
+     12.28
+    ],
+    [
+     -8.32,
+     11.48
+    ],
+    [
+     -22.76,
+     4.0
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 490,
+   "roof_shape": "flat",
+   "colour": "#485F69",
+   "material": "glass"
+  },
+  {
+   "osm": "way/1470399945",
+   "poly": [
+    [
+     -8.39,
+     15.2
+    ],
+    [
+     -9.49,
+     17.2
+    ],
+    [
+     -10.42,
+     18.9
+    ],
+    [
+     -1.12,
+     23.93
+    ],
+    [
+     0.92,
+     20.23
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 45,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399947",
+   "poly": [
+    [
+     7.67,
+     -14.08
+    ],
+    [
+     8.98,
+     -16.51
+    ],
+    [
+     9.12,
+     -16.76
+    ],
+    [
+     18.63,
+     -11.89
+    ],
+    [
+     17.1,
+     -9.1
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 33,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399956",
+   "poly": [
+    [
+     -10.21,
+     14.97
+    ],
+    [
+     -28.43,
+     5.33
+    ],
+    [
+     -11.53,
+     -25.95
+    ],
+    [
+     6.98,
+     -16.23
+    ],
+    [
+     7.55,
+     -17.29
+    ],
+    [
+     8.98,
+     -16.51
+    ],
+    [
+     7.67,
+     -14.08
+    ],
+    [
+     5.76,
+     -10.6
+    ],
+    [
+     4.58,
+     -8.45
+    ],
+    [
+     3.33,
+     -6.19
+    ],
+    [
+     2.33,
+     -4.35
+    ],
+    [
+     1.3,
+     -2.48
+    ],
+    [
+     0.29,
+     -0.62
+    ],
+    [
+     -0.93,
+     1.6
+    ],
+    [
+     -1.93,
+     3.43
+    ],
+    [
+     -2.95,
+     5.27
+    ],
+    [
+     -3.94,
+     7.1
+    ],
+    [
+     -5.19,
+     9.35
+    ],
+    [
+     -6.22,
+     11.23
+    ],
+    [
+     -6.79,
+     12.28
+    ],
+    [
+     -9.49,
+     17.2
+    ],
+    [
+     -10.98,
+     16.38
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 803,
+   "roof_shape": "flat",
+   "colour": "#485F69",
+   "material": "glass"
+  },
+  {
+   "osm": "way/1470399929",
+   "poly": [
+    [
+     -36.93,
+     12.11
+    ],
+    [
+     -34.02,
+     6.76
+    ],
+    [
+     -13.05,
+     -31.93
+    ],
+    [
+     -10.42,
+     -36.77
+    ],
+    [
+     11.79,
+     -24.94
+    ],
+    [
+     9.66,
+     -21.08
+    ],
+    [
+     11.09,
+     -20.33
+    ],
+    [
+     9.12,
+     -16.76
+    ],
+    [
+     8.98,
+     -16.51
+    ],
+    [
+     7.67,
+     -14.08
+    ],
+    [
+     5.76,
+     -10.6
+    ],
+    [
+     4.58,
+     -8.45
+    ],
+    [
+     3.33,
+     -6.19
+    ],
+    [
+     2.33,
+     -4.35
+    ],
+    [
+     1.3,
+     -2.48
+    ],
+    [
+     0.29,
+     -0.62
+    ],
+    [
+     -0.93,
+     1.6
+    ],
+    [
+     -1.93,
+     3.43
+    ],
+    [
+     -2.95,
+     5.27
+    ],
+    [
+     -3.94,
+     7.1
+    ],
+    [
+     -5.19,
+     9.35
+    ],
+    [
+     -6.22,
+     11.23
+    ],
+    [
+     -6.79,
+     12.28
+    ],
+    [
+     -8.39,
+     15.2
+    ],
+    [
+     -9.49,
+     17.2
+    ],
+    [
+     -10.42,
+     18.9
+    ],
+    [
+     -11.64,
+     21.11
+    ],
+    [
+     -13.13,
+     20.29
+    ],
+    [
+     -15.06,
+     23.89
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 1469,
+   "roof_shape": "flat",
+   "colour": "#485F69",
+   "material": "glass",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399946",
+   "poly": [
+    [
+     -10.42,
+     18.9
+    ],
+    [
+     -11.64,
+     21.11
+    ],
+    [
+     -12.76,
+     23.16
+    ],
+    [
+     -3.44,
+     28.13
+    ],
+    [
+     -2.77,
+     26.93
+    ],
+    [
+     -1.12,
+     23.93
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 51,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399948",
+   "poly": [
+    [
+     9.12,
+     -16.76
+    ],
+    [
+     18.63,
+     -11.89
+    ],
+    [
+     21.49,
+     -17.06
+    ],
+    [
+     12.06,
+     -22.09
+    ],
+    [
+     11.09,
+     -20.33
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 64,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399930",
+   "poly": [
+    [
+     8.65,
+     15.91
+    ],
+    [
+     4.55,
+     13.66
+    ],
+    [
+     4.16,
+     14.35
+    ],
+    [
+     3.12,
+     16.23
+    ],
+    [
+     0.92,
+     20.23
+    ],
+    [
+     -1.12,
+     23.93
+    ],
+    [
+     -2.77,
+     26.93
+    ],
+    [
+     1.3,
+     29.16
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 71,
+   "roof_shape": "flat",
+   "colour": "#2D4150",
+   "material": "metal",
+   "roof_colour": "#2D4150"
+  },
+  {
+   "osm": "way/1470399931",
+   "poly": [
+    [
+     -11.64,
+     21.11
+    ],
+    [
+     -12.76,
+     23.16
+    ],
+    [
+     -14.9,
+     27.05
+    ],
+    [
+     -40.21,
+     13.24
+    ],
+    [
+     -11.2,
+     -40.13
+    ],
+    [
+     12.95,
+     -27.05
+    ],
+    [
+     11.79,
+     -24.94
+    ],
+    [
+     -10.42,
+     -36.77
+    ],
+    [
+     -13.05,
+     -31.93
+    ],
+    [
+     -34.02,
+     6.76
+    ],
+    [
+     -36.93,
+     12.11
+    ],
+    [
+     -15.06,
+     23.89
+    ],
+    [
+     -13.13,
+     20.29
+    ]
+   ],
+   "top": 10.1,
+   "min": 10.0,
+   "areaM2": 280,
+   "roof_shape": "flat",
+   "colour": "#E6E6E6",
+   "material": "metal",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399953",
+   "poly": [
+    [
+     -11.53,
+     -25.95
+    ],
+    [
+     -13.05,
+     -31.93
+    ],
+    [
+     -34.02,
+     6.76
+    ],
+    [
+     -28.43,
+     5.33
+    ]
+   ],
+   "top": 10.0,
+   "min": 45.0,
+   "areaM2": 167,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "colour": "#485F69",
+   "material": "glass",
+   "roof_colour": "#485F69",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/1470399954",
+   "poly": [
+    [
+     -28.43,
+     5.33
+    ],
+    [
+     -10.21,
+     14.97
+    ],
+    [
+     -10.98,
+     16.38
+    ],
+    [
+     -12.03,
+     18.33
+    ],
+    [
+     -34.02,
+     6.76
+    ]
+   ],
+   "top": 10.0,
+   "min": 45.0,
+   "areaM2": 87,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "colour": "#485F69",
+   "material": "glass",
+   "roof_colour": "#485F69",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/1470399955",
+   "poly": [
+    [
+     -11.53,
+     -25.95
+    ],
+    [
+     6.98,
+     -16.23
+    ],
+    [
+     7.55,
+     -17.29
+    ],
+    [
+     9.05,
+     -20.1
+    ],
+    [
+     -13.05,
+     -31.93
+    ]
+   ],
+   "top": 10.0,
+   "min": 45.0,
+   "areaM2": 103,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "colour": "#485F69",
+   "material": "glass",
+   "roof_colour": "#485F69",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/1470399928",
+   "poly": [
+    [
+     -8.82,
+     -30.94
+    ],
+    [
+     9.66,
+     -21.08
+    ],
+    [
+     9.05,
+     -20.1
+    ],
+    [
+     7.55,
+     -17.29
+    ],
+    [
+     8.98,
+     -16.51
+    ],
+    [
+     7.67,
+     -14.08
+    ],
+    [
+     5.76,
+     -10.6
+    ],
+    [
+     4.58,
+     -8.45
+    ],
+    [
+     3.33,
+     -6.19
+    ],
+    [
+     2.33,
+     -4.35
+    ],
+    [
+     1.3,
+     -2.48
+    ],
+    [
+     0.29,
+     -0.62
+    ],
+    [
+     -0.93,
+     1.6
+    ],
+    [
+     -1.93,
+     3.43
+    ],
+    [
+     -2.95,
+     5.27
+    ],
+    [
+     -3.94,
+     7.1
+    ],
+    [
+     -5.19,
+     9.35
+    ],
+    [
+     -6.22,
+     11.23
+    ],
+    [
+     -6.79,
+     12.28
+    ],
+    [
+     -8.39,
+     15.2
+    ],
+    [
+     -9.49,
+     17.2
+    ],
+    [
+     -10.98,
+     16.38
+    ],
+    [
+     -12.03,
+     18.33
+    ],
+    [
+     -13.13,
+     20.29
+    ],
+    [
+     -31.17,
+     10.38
+    ],
+    [
+     -28.43,
+     5.33
+    ],
+    [
+     -11.53,
+     -25.95
+    ]
+   ],
+   "top": 110.0,
+   "min": 55.0,
+   "areaM2": 1042,
+   "roof_shape": "flat",
+   "colour": "#485F69",
+   "material": "glass",
+   "roof_colour": "#CDC9D3"
+  },
+  {
+   "osm": "way/1470399949",
+   "poly": [
+    [
+     -11.53,
+     -25.95
+    ],
+    [
+     -9.95,
+     -19.92
+    ],
+    [
+     -22.76,
+     4.0
+    ],
+    [
+     -28.43,
+     5.33
+    ]
+   ],
+   "top": 10.0,
+   "min": 110.0,
+   "areaM2": 135,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "colour": "#485F69",
+   "material": "glass",
+   "roof_colour": "#485F69",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/1470399950",
+   "poly": [
+    [
+     -11.53,
+     -25.95
+    ],
+    [
+     6.98,
+     -16.23
+    ],
+    [
+     4.79,
+     -12.27
+    ],
+    [
+     -9.95,
+     -19.92
+    ]
+   ],
+   "top": 10.0,
+   "min": 110.0,
+   "areaM2": 86,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "colour": "#485F69",
+   "material": "glass",
+   "roof_colour": "#485F69",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/1470399951",
+   "poly": [
+    [
+     -22.76,
+     4.0
+    ],
+    [
+     -8.32,
+     11.48
+    ],
+    [
+     -10.21,
+     14.97
+    ],
+    [
+     -28.43,
+     5.33
+    ]
+   ],
+   "top": 10.0,
+   "min": 110.0,
+   "areaM2": 72,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "colour": "#485F69",
+   "material": "glass",
+   "roof_colour": "#485F69",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/1470399927",
+   "poly": [
+    [
+     -7.14,
+     -25.15
+    ],
+    [
+     7.55,
+     -17.29
+    ],
+    [
+     6.98,
+     -16.23
+    ],
+    [
+     4.79,
+     -12.27
+    ],
+    [
+     4.29,
+     -11.32
+    ],
+    [
+     5.76,
+     -10.6
+    ],
+    [
+     4.58,
+     -8.45
+    ],
+    [
+     3.33,
+     -6.19
+    ],
+    [
+     2.33,
+     -4.35
+    ],
+    [
+     1.3,
+     -2.48
+    ],
+    [
+     0.29,
+     -0.62
+    ],
+    [
+     -0.93,
+     1.6
+    ],
+    [
+     -1.93,
+     3.43
+    ],
+    [
+     -2.95,
+     5.27
+    ],
+    [
+     -3.94,
+     7.1
+    ],
+    [
+     -5.19,
+     9.35
+    ],
+    [
+     -6.22,
+     11.23
+    ],
+    [
+     -6.79,
+     12.28
+    ],
+    [
+     -8.32,
+     11.48
+    ],
+    [
+     -10.21,
+     14.97
+    ],
+    [
+     -10.98,
+     16.38
+    ],
+    [
+     -25.25,
+     8.65
+    ],
+    [
+     -22.76,
+     4.0
+    ],
+    [
+     -9.95,
+     -19.92
+    ]
+   ],
+   "top": 219.0,
+   "min": 120.0,
+   "areaM2": 675,
+   "roof_shape": "flat",
+   "colour": "#485F69",
+   "material": "glass",
+   "roof_colour": "#CDC9D3"
+  }
+ ],
+ "partsCoverage": 1.08,
+ "partsTopM": 262.2,
+ "wikidata": {
+  "id": "Q2631826",
+  "label": "425 Park Avenue",
+  "description": "building in New York City, New York, United States",
+  "heightM": [
+   262.0
+  ],
+  "floors": [
+   42
+  ],
+  "year": "2019",
+  "architect": [
+   "Norman Foster"
+  ],
+  "images": [
+   "425 Park Avenue NYC 15 April 2021.jpg"
+  ],
+  "commonsCategory": "425 Park Avenue",
+  "enwiki": "425 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "425 Park Avenue",
+  "infoboxImage": "425_Park_Avenue_(55272623292).jpg",
+  "infobox": {
+   "architect": "Foster + Partners, AAI Architects, P.C. (as architect of record)",
+   "architectural_style": "| classification =",
+   "antenna_spire": "| material =",
+   "completion_date": "October 2022",
+   "material": "| size ="
+  },
+  "lead": "425 Park Avenue is an office building in New York City redeveloped by L&L Holding and GreenOak Real Estate, with a design by architectural firm Foster + Partners. Work on the new structure began in 2016, and the building was completed in October 2022.",
+  "sections": {
+   "Original building": "The original building was designed by Kahn & Jacobs. Modernist in style, it replaced a row of sixteen four-story townhouses built by Robert Goelet in 1871. The construction of the building began in 1954, on land leased from the Robert Walton Goelet estate, who died in 1941. At the time of the construction, it was one of the tallest buildings that utilized bolted connections. The 32-story building was open in 1957 with National Biscuit Company, Kaye Scholer, Chemical Corn Exchange Bank as major tenants.\nSince 2004, L&L Holding, which was founded in 2000, had been trying to redevelop 425 Park Avenue when the Goelet family intended to sell a 33% stake of the property. After an extended negotiation, L&L, in partnership with Lehman Brothers, entered into an 84-year ground lease deal with the Goelet family in 2006 that was valued at $320 million with a large upfront payment. The lease allowed L&L to redevelop the easterly block of Park Avenue between 55th and 56th streets after the existing leases with the building tenants expired in 2015. During the predevelopment phase, Lehman Brothers went into bankruptcy in 2008. L&L attempted to buy Lehman Brothers out at a steep discount, but Lehman Brothers opted to continue funding the project through its bankruptcy with the original financial obligations. However, in 2013, L&L, GreenOak Real Estate, and other investors bought 90% of Lehman Brothers’ stake in the project, allowing L&L to have full control of the redevelopment.",
+   "Redesigned building": "L&L designed the new building under the assumption that it would keep 25% of its former structure in order to keep the total floor area of . L&L chose Foster + Partners to design the building after a competition to choose an architect. L&L solicited bids from 11 architectural firms. These entries were narrowed to four final proposals, from Zaha Hadid Architects, Rogers Stirk Harbour + Partners, OMA, and Foster + Partners. Each incorporated a portion of the original structure. Real estate news site YIMBY noted that, due to its three roughly concrete fins, the Foster plan would have \"[...] the most pronounced skyline effect\" compared to the other proposals. Another key element of Foster + Partners design was the three tiers of very high ceiling and virtually column-free floor space."
+  }
+ },
+ "heights": {
+  "layout": 105.0,
+  "osm": 262.2,
+  "parts": 262.2,
+  "wikidata": 262.0
+ }
+}

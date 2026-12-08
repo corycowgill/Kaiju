@@ -1,0 +1,56 @@
+{
+ "id": "block_b1432",
+ "building": "b1432",
+ "name": "20 West 37th Street",
+ "address": "20 West 37th Street",
+ "replaces": [
+  "b1432"
+ ],
+ "heightM": 45.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     -27.0
+    ],
+    [
+     -31.0,
+     -3.0
+    ],
+    [
+     -14.0,
+     6.5
+    ],
+    [
+     -15.0,
+     8.5
+    ],
+    [
+     18.0,
+     27.0
+    ],
+    [
+     32.5,
+     0.5
+    ]
+   ],
+   "min": 0,
+   "top": 45.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265301835"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

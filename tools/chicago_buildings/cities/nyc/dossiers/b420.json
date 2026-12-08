@@ -1,0 +1,157 @@
+{
+ "building": "b420",
+ "name": "The Landmark",
+ "osmRef": "way/266194651",
+ "layout": {
+  "xz": [
+   316.1,
+   30.0
+  ],
+  "heightM": 107.5,
+  "levels": 30,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    25.5,
+    -17.0
+   ],
+   [
+    5.0,
+    -28.0
+   ],
+   [
+    -11.0,
+    1.5
+   ],
+   [
+    -15.5,
+    -1.0
+   ],
+   [
+    -25.5,
+    17.0
+   ],
+   [
+    -6.0,
+    28.0
+   ],
+   [
+    4.0,
+    9.5
+   ],
+   [
+    9.5,
+    12.5
+   ]
+  ],
+  "areaM2": 1243
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Landmark",
+  "addr:housenumber": "300",
+  "addr:street": "East 59th Street",
+  "building": "apartments",
+  "start_date": "1971"
+ },
+ "parts": [
+  {
+   "osm": "way/293817003",
+   "poly": [
+    [
+     25.56,
+     -16.01
+    ],
+    [
+     5.34,
+     -27.16
+    ],
+    [
+     -10.89,
+     2.29
+    ],
+    [
+     4.17,
+     10.46
+    ],
+    [
+     9.38,
+     13.33
+    ]
+   ],
+   "top": 121.0,
+   "min": 0.0,
+   "areaM2": 775,
+   "roof_shape": "flat",
+   "colour": "#B7BCA5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293817002",
+   "poly": [
+    [
+     -15.45,
+     -0.23
+    ],
+    [
+     -25.49,
+     17.98
+    ],
+    [
+     -5.93,
+     28.78
+    ],
+    [
+     4.17,
+     10.46
+    ],
+    [
+     -10.89,
+     2.29
+    ]
+   ],
+   "top": 5.0,
+   "min": 0.0,
+   "areaM2": 466,
+   "roof_shape": "flat",
+   "colour": "#69544E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293817001",
+   "poly": [
+    [
+     15.63,
+     -13.08
+    ],
+    [
+     6.35,
+     3.91
+    ],
+    [
+     -1.48,
+     -0.33
+    ],
+    [
+     7.81,
+     -17.32
+    ]
+   ],
+   "top": 127.0,
+   "min": 121.0,
+   "areaM2": 172,
+   "roof_shape": "flat",
+   "colour": "#807C71",
+   "roof_colour": "#50595E",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 127.0,
+ "heights": {
+  "layout": 107.5,
+  "parts": 127.0
+ }
+}

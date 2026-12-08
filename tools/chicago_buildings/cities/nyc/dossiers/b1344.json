@@ -1,0 +1,88 @@
+{
+ "building": "b1344",
+ "name": "",
+ "osmRef": "way/265857393",
+ "layout": {
+  "xz": [
+   129.0,
+   311.9
+  ],
+  "heightM": 42.0,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    7.0,
+    13.0
+   ],
+   [
+    25.5,
+    -20.0
+   ],
+   [
+    -2.5,
+    -35.5
+   ],
+   [
+    -30.0,
+    18.0
+   ],
+   [
+    3.0,
+    35.5
+   ],
+   [
+    13.5,
+    16.5
+   ]
+  ],
+  "areaM2": 2013
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "48.1"
+ },
+ "parts": [
+  {
+   "osm": "way/259046988",
+   "poly": [
+    [
+     14.97,
+     26.56
+    ],
+    [
+     18.34,
+     20.48
+    ],
+    [
+     13.24,
+     17.68
+    ],
+    [
+     9.87,
+     23.76
+    ],
+    [
+     14.87,
+     26.51
+    ]
+   ],
+   "top": 107.0,
+   "min": 0.0,
+   "areaM2": 40,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.02,
+ "partsTopM": 107.0,
+ "heights": {
+  "layout": 42.0,
+  "osm": 48.1,
+  "parts": 107.0
+ }
+}

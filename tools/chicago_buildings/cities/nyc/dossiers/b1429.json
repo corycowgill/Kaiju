@@ -1,0 +1,54 @@
+{
+ "building": "b1429",
+ "name": "",
+ "osmRef": "way/266901297",
+ "layout": {
+  "xz": [
+   462.7,
+   -235.7
+  ],
+  "heightM": 38.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -18.0,
+    9.0
+   ],
+   [
+    3.0,
+    20.0
+   ],
+   [
+    8.5,
+    10.0
+   ],
+   [
+    8.5,
+    0.5
+   ],
+   [
+    8.5,
+    -14.0
+   ],
+   [
+    -1.5,
+    -19.5
+   ]
+  ],
+  "areaM2": 641
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "1482",
+  "addr:street": "2nd Avenue",
+  "building": "yes",
+  "height": "66.4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 38.5,
+  "osm": 66.4
+ }
+}

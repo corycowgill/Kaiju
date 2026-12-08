@@ -1,0 +1,52 @@
+{
+ "id": "the_harmony",
+ "building": "b864",
+ "name": "The Harmony",
+ "address": "61 West 62nd Street",
+ "replaces": [
+  "b864"
+ ],
+ "heightM": 61.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     17.0,
+     -25.5
+    ],
+    [
+     -17.0,
+     -44.5
+    ],
+    [
+     -47.0,
+     8.5
+    ],
+    [
+     16.0,
+     44.0
+    ],
+    [
+     18.5,
+     42.5
+    ]
+   ],
+   "min": 0,
+   "top": 61.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265343856"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,46 @@
+{
+ "building": "b512",
+ "name": "",
+ "osmRef": "way/266873712",
+ "layout": {
+  "xz": [
+   448.1,
+   -151.4
+  ],
+  "heightM": 95.5,
+  "levels": 27,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    12.0,
+    -1.5
+   ],
+   [
+    -5.0,
+    -11.0
+   ],
+   [
+    -12.0,
+    2.0
+   ],
+   [
+    5.0,
+    11.5
+   ]
+  ],
+  "areaM2": 288
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "353",
+  "addr:street": "East 72nd Street",
+  "building": "yes",
+  "height": "95.4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 95.5,
+  "osm": 95.4
+ }
+}

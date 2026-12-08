@@ -1,0 +1,83 @@
+{
+ "building": "b569",
+ "name": "Element",
+ "osmRef": "way/265296137",
+ "layout": {
+  "xz": [
+   -146.7,
+   125.6
+  ],
+  "heightM": 87.0,
+  "levels": 24,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -26.0,
+    8.0
+   ],
+   [
+    6.5,
+    25.0
+   ],
+   [
+    18.5,
+    5.0
+   ],
+   [
+    12.5,
+    2.0
+   ],
+   [
+    10.5,
+    3.0
+   ],
+   [
+    5.0,
+    -1.5
+   ],
+   [
+    9.0,
+    -7.5
+   ],
+   [
+    15.5,
+    -4.5
+   ],
+   [
+    19.5,
+    -11.5
+   ],
+   [
+    12.5,
+    -15.0
+   ],
+   [
+    8.0,
+    -8.5
+   ],
+   [
+    -11.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 1078
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Element",
+  "addr:housenumber": "311",
+  "addr:street": "West 39th Street",
+  "building": "yes",
+  "height": "135",
+  "building:levels": "39",
+  "start_date": "2010",
+  "website": "https://www.marriott.com/en-us/hotels/nycel-element-new-york-times-square-west/overview",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 87.0,
+  "osm": 135.0
+ }
+}

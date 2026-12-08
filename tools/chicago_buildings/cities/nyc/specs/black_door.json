@@ -1,0 +1,72 @@
+{
+ "id": "black_door",
+ "building": "b1073",
+ "name": "Black Door",
+ "address": "127 West 26th Street",
+ "replaces": [
+  "b1073"
+ ],
+ "heightM": 46.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -33.0,
+     -3.0
+    ],
+    [
+     4.0,
+     17.5
+    ],
+    [
+     9.0,
+     10.5
+    ],
+    [
+     24.0,
+     18.5
+    ],
+    [
+     31.0,
+     5.0
+    ],
+    [
+     15.5,
+     -3.0
+    ],
+    [
+     11.0,
+     5.0
+    ],
+    [
+     8.0,
+     4.5
+    ],
+    [
+     13.0,
+     -7.0
+    ],
+    [
+     -20.0,
+     -26.5
+    ]
+   ],
+   "min": 0,
+   "top": 46.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/248144059"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,85 @@
+{
+ "building": "b1591",
+ "name": "Oncheon NYC",
+ "osmRef": "way/265260862",
+ "layout": {
+  "xz": [
+   -52.6,
+   321.7
+  ],
+  "heightM": 33.0,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x8 (area-weighted)",
+  "footprint": [
+   [
+    -35.0,
+    15.0
+   ],
+   [
+    5.5,
+    38.0
+   ],
+   [
+    27.0,
+    -2.5
+   ],
+   [
+    1.5,
+    -16.5
+   ],
+   [
+    8.0,
+    -30.5
+   ],
+   [
+    -5.5,
+    -38.0
+   ],
+   [
+    -19.0,
+    -14.5
+   ],
+   [
+    -6.5,
+    -7.5
+   ],
+   [
+    -6.0,
+    -5.5
+   ],
+   [
+    -10.0,
+    -1.0
+   ],
+   [
+    -14.5,
+    -4.0
+   ],
+   [
+    -14.0,
+    -6.0
+   ],
+   [
+    -21.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 2263
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Oncheon NYC",
+  "addr:housenumber": "312",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "height": "24.3",
+  "building:levels": "1",
+  "amenity": "restaurant"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 33.0,
+  "osm": 24.3
+ }
+}

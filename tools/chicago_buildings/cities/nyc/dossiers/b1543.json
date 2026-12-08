@@ -1,0 +1,125 @@
+{
+ "building": "b1543",
+ "name": "AKA Sutton Place",
+ "osmRef": "way/265438048",
+ "layout": {
+  "xz": [
+   313.9,
+   82.0
+  ],
+  "heightM": 34.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    28.0,
+    -2.0
+   ],
+   [
+    -16.5,
+    -26.5
+   ],
+   [
+    -31.5,
+    0.0
+   ],
+   [
+    -10.5,
+    11.5
+   ],
+   [
+    -3.5,
+    -1.0
+   ],
+   [
+    1.5,
+    1.5
+   ],
+   [
+    -5.5,
+    14.0
+   ],
+   [
+    16.5,
+    26.5
+   ],
+   [
+    26.0,
+    8.5
+   ],
+   [
+    23.0,
+    7.0
+   ]
+  ],
+  "areaM2": 1538
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "AKA Sutton Place",
+  "addr:housenumber": "330",
+  "addr:street": "East 56th Street",
+  "building": "yes",
+  "height": "46.3",
+  "website": "https://www.stayaka.com/locations/sutton_place/default.aspx",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/265438090",
+   "poly": [
+    [
+     16.65,
+     27.18
+    ],
+    [
+     14.11,
+     25.79
+    ],
+    [
+     8.98,
+     22.95
+    ],
+    [
+     -5.2,
+     15.12
+    ],
+    [
+     1.76,
+     2.53
+    ],
+    [
+     9.44,
+     -11.39
+    ],
+    [
+     28.14,
+     -1.08
+    ],
+    [
+     23.39,
+     7.51
+    ],
+    [
+     26.54,
+     9.24
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 720,
+   "roof_shape": "flat",
+   "colour": "#495356",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.47,
+ "partsTopM": 25.0,
+ "heights": {
+  "layout": 34.5,
+  "osm": 46.3,
+  "parts": 25.0
+ }
+}

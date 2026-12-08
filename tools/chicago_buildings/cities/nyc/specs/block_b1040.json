@@ -1,0 +1,72 @@
+{
+ "id": "block_b1040",
+ "building": "b1040",
+ "name": "111 East 76th Street",
+ "address": "111 East 76th Street",
+ "replaces": [
+  "b1040"
+ ],
+ "heightM": 60.7,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b89070",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.5,
+     -46.5
+    ],
+    [
+     -55.5,
+     4.5
+    ],
+    [
+     19.0,
+     46.0
+    ],
+    [
+     34.0,
+     19.0
+    ],
+    [
+     38.5,
+     21.5
+    ],
+    [
+     42.0,
+     14.5
+    ],
+    [
+     44.5,
+     15.5
+    ],
+    [
+     55.5,
+     -4.5
+    ],
+    [
+     10.0,
+     -29.5
+    ],
+    [
+     8.5,
+     -26.5
+    ]
+   ],
+   "min": 0,
+   "top": 60.7
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266894419"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

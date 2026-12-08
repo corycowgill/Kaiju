@@ -1,0 +1,746 @@
+{
+ "building": "b371",
+ "name": "The Crown Building",
+ "osmRef": "way/265149292",
+ "layout": {
+  "xz": [
+   139.3,
+   -29.5
+  ],
+  "heightM": 116.5,
+  "levels": 32,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    45.0,
+    -10.0
+   ],
+   [
+    2.0,
+    -34.0
+   ],
+   [
+    -13.0,
+    -7.5
+   ],
+   [
+    -30.0,
+    -17.0
+   ],
+   [
+    -44.5,
+    10.0
+   ],
+   [
+    -18.0,
+    25.0
+   ],
+   [
+    -3.0,
+    -2.0
+   ],
+   [
+    30.0,
+    16.5
+   ]
+  ],
+  "areaM2": 2440
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Crown Building",
+  "building": "yes",
+  "height": "32",
+  "start_date": "1921",
+  "building:colour": "#F3EED8",
+  "roof:shape": "flat",
+  "wikidata": "Q21680456"
+ },
+ "parts": [
+  {
+   "osm": "way/291136129",
+   "poly": [
+    [
+     11.49,
+     -3.64
+    ],
+    [
+     11.3,
+     -3.54
+    ],
+    [
+     11.16,
+     -3.37
+    ],
+    [
+     11.11,
+     -3.17
+    ],
+    [
+     11.12,
+     -2.96
+    ],
+    [
+     11.22,
+     -2.78
+    ],
+    [
+     11.38,
+     -2.65
+    ],
+    [
+     11.59,
+     -2.58
+    ],
+    [
+     11.8,
+     -2.61
+    ],
+    [
+     11.98,
+     -2.71
+    ],
+    [
+     12.12,
+     -2.86
+    ],
+    [
+     12.18,
+     -3.06
+    ],
+    [
+     12.16,
+     -3.27
+    ],
+    [
+     12.06,
+     -3.46
+    ],
+    [
+     11.9,
+     -3.59
+    ],
+    [
+     11.7,
+     -3.66
+    ]
+   ],
+   "top": 126.0,
+   "min": 0.0,
+   "areaM2": 1,
+   "roof_shape": "pyramidal",
+   "roof_height": "0.5",
+   "colour": "#9BAB91",
+   "roof_colour": "#9BAB91",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/291136126",
+   "poly": [
+    [
+     1.32,
+     -1.29
+    ],
+    [
+     0.94,
+     -1.07
+    ],
+    [
+     0.67,
+     -0.71
+    ],
+    [
+     0.55,
+     -0.25
+    ],
+    [
+     0.61,
+     0.17
+    ],
+    [
+     0.85,
+     0.57
+    ],
+    [
+     1.21,
+     0.84
+    ],
+    [
+     1.66,
+     0.95
+    ],
+    [
+     2.1,
+     0.88
+    ],
+    [
+     2.5,
+     0.65
+    ],
+    [
+     2.75,
+     0.3
+    ],
+    [
+     2.87,
+     -0.15
+    ],
+    [
+     2.81,
+     -0.58
+    ],
+    [
+     2.58,
+     -0.98
+    ],
+    [
+     2.23,
+     -1.24
+    ],
+    [
+     1.78,
+     -1.36
+    ]
+   ],
+   "top": 117.0,
+   "min": 0.0,
+   "areaM2": 4,
+   "roof_shape": "flat",
+   "roof_height": "0.5",
+   "colour": "#F3EED8",
+   "roof_colour": "#9BAB91",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291136135",
+   "poly": [
+    [
+     -0.39,
+     0.35
+    ],
+    [
+     1.08,
+     -2.25
+    ],
+    [
+     3.78,
+     -0.74
+    ],
+    [
+     2.32,
+     1.86
+    ]
+   ],
+   "top": 112.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#F3EED8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291136119",
+   "poly": [
+    [
+     6.74,
+     -12.31
+    ],
+    [
+     10.94,
+     -13.52
+    ],
+    [
+     20.96,
+     -7.95
+    ],
+    [
+     22.12,
+     -3.76
+    ],
+    [
+     17.19,
+     4.95
+    ],
+    [
+     16.49,
+     6.2
+    ],
+    [
+     12.34,
+     7.43
+    ],
+    [
+     2.32,
+     1.86
+    ],
+    [
+     1.08,
+     -2.25
+    ],
+    [
+     1.84,
+     -3.58
+    ]
+   ],
+   "top": 105.0,
+   "min": 0.0,
+   "areaM2": 291,
+   "roof_shape": "flat",
+   "colour": "#F3EED8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291136121",
+   "poly": [
+    [
+     -3.35,
+     -6.5
+    ],
+    [
+     0.02,
+     -12.5
+    ],
+    [
+     5.54,
+     -22.36
+    ],
+    [
+     31.06,
+     -8.17
+    ],
+    [
+     22.17,
+     7.69
+    ],
+    [
+     17.19,
+     4.95
+    ],
+    [
+     22.12,
+     -3.76
+    ],
+    [
+     20.96,
+     -7.95
+    ],
+    [
+     10.94,
+     -13.52
+    ],
+    [
+     6.74,
+     -12.31
+    ],
+    [
+     1.84,
+     -3.58
+    ]
+   ],
+   "top": 89.0,
+   "min": 0.0,
+   "areaM2": 311,
+   "roof_shape": "flat",
+   "colour": "#F3EED8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291136140",
+   "poly": [
+    [
+     -3.35,
+     -6.5
+    ],
+    [
+     -5.6,
+     -2.47
+    ],
+    [
+     -2.8,
+     -1.0
+    ],
+    [
+     -0.39,
+     0.35
+    ],
+    [
+     1.08,
+     -2.25
+    ],
+    [
+     1.84,
+     -3.58
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 27,
+   "roof_shape": "flat",
+   "colour": "#F3EED8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291136138",
+   "poly": [
+    [
+     0.02,
+     -12.5
+    ],
+    [
+     -3.35,
+     -6.5
+    ],
+    [
+     -5.6,
+     -2.47
+    ],
+    [
+     -12.81,
+     -6.48
+    ],
+    [
+     -7.16,
+     -16.5
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 95,
+   "roof_shape": "flat",
+   "colour": "#F3EED8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291136144",
+   "poly": [
+    [
+     17.19,
+     4.95
+    ],
+    [
+     22.17,
+     7.69
+    ],
+    [
+     24.33,
+     8.89
+    ],
+    [
+     22.11,
+     12.89
+    ],
+    [
+     12.34,
+     7.43
+    ],
+    [
+     16.49,
+     6.2
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 42,
+   "roof_shape": "flat",
+   "colour": "#F3EED8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291136131",
+   "poly": [
+    [
+     5.54,
+     -22.36
+    ],
+    [
+     -1.64,
+     -26.36
+    ],
+    [
+     -7.16,
+     -16.5
+    ],
+    [
+     0.02,
+     -12.5
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 93,
+   "roof_shape": "flat",
+   "colour": "#F3EED8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291136142",
+   "poly": [
+    [
+     31.06,
+     -8.17
+    ],
+    [
+     35.38,
+     -5.77
+    ],
+    [
+     26.49,
+     10.1
+    ],
+    [
+     24.33,
+     8.89
+    ],
+    [
+     22.17,
+     7.69
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 90,
+   "roof_shape": "flat",
+   "colour": "#F3EED8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265149292",
+   "poly": [
+    [
+     30.34,
+     17.47
+    ],
+    [
+     22.11,
+     12.89
+    ],
+    [
+     12.34,
+     7.43
+    ],
+    [
+     2.32,
+     1.86
+    ],
+    [
+     -0.39,
+     0.35
+    ],
+    [
+     -2.8,
+     -1.0
+    ],
+    [
+     -10.28,
+     12.33
+    ],
+    [
+     -17.77,
+     25.77
+    ],
+    [
+     -44.58,
+     10.8
+    ],
+    [
+     -29.66,
+     -15.9
+    ],
+    [
+     -12.81,
+     -6.48
+    ],
+    [
+     1.95,
+     -32.9
+    ],
+    [
+     45.01,
+     -8.85
+    ]
+   ],
+   "top": 32.0,
+   "min": 0.0,
+   "areaM2": 2428,
+   "roof_shape": "flat",
+   "colour": "#F3EED8",
+   "roof_material": "concrete",
+   "name": "The Crown Building"
+  },
+  {
+   "osm": "way/291136123",
+   "poly": [
+    [
+     7.42,
+     -11.47
+    ],
+    [
+     10.81,
+     -12.44
+    ],
+    [
+     14.05,
+     -10.65
+    ],
+    [
+     16.89,
+     -9.07
+    ],
+    [
+     20.11,
+     -7.27
+    ],
+    [
+     21.04,
+     -3.89
+    ],
+    [
+     19.25,
+     -0.7
+    ],
+    [
+     17.66,
+     2.14
+    ],
+    [
+     15.85,
+     5.37
+    ],
+    [
+     12.5,
+     6.3
+    ],
+    [
+     9.27,
+     4.51
+    ],
+    [
+     6.44,
+     2.94
+    ],
+    [
+     3.2,
+     1.13
+    ],
+    [
+     2.22,
+     -2.21
+    ],
+    [
+     4.06,
+     -5.48
+    ],
+    [
+     5.64,
+     -8.3
+    ]
+   ],
+   "top": 123.0,
+   "min": 104.0,
+   "areaM2": 230,
+   "roof_shape": "pyramidal",
+   "roof_height": "15",
+   "colour": "#F3EED8",
+   "roof_colour": "#9BAB91",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/291136133",
+   "poly": [
+    [
+     5.64,
+     -8.3
+    ],
+    [
+     19.25,
+     -0.7
+    ],
+    [
+     17.66,
+     2.14
+    ],
+    [
+     4.06,
+     -5.48
+    ]
+   ],
+   "top": 114.0,
+   "min": 104.0,
+   "areaM2": 51,
+   "roof_shape": "gabled",
+   "roof_height": "2",
+   "colour": "#F3EED8",
+   "roof_colour": "#9BAB91",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/291136136",
+   "poly": [
+    [
+     16.89,
+     -9.07
+    ],
+    [
+     9.27,
+     4.51
+    ],
+    [
+     6.44,
+     2.94
+    ],
+    [
+     14.05,
+     -10.65
+    ]
+   ],
+   "top": 114.0,
+   "min": 104.0,
+   "areaM2": 51,
+   "roof_shape": "gabled",
+   "roof_height": "2",
+   "colour": "#F3EED8",
+   "roof_colour": "#9BAB91",
+   "roof_material": "copper"
+  }
+ ],
+ "partsCoverage": 1.39,
+ "partsTopM": 126.0,
+ "wikidata": {
+  "id": "Q21680456",
+  "label": "Crown Building",
+  "description": "building in New York City",
+  "year": "1921",
+  "images": [
+   "USA-NYC-The Crown Building.JPG"
+  ],
+  "commonsCategory": "Crown Building (Manhattan)",
+  "enwiki": "Crown Building (Manhattan)"
+ },
+ "wikipedia": {
+  "title": "Crown Building (Manhattan)",
+  "infoboxImage": "Crown Building New York.jpg",
+  "infobox": {
+   "architect": "Charles D. Wetmore",
+   "architecture_firm": "Warren and Wetmore",
+   "architectural_style": "French Renaissance",
+   "floor_count": "25",
+   "roof": "| observatory =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 25",
+   "completion_date": "1921",
+   "material": "| size ="
+  },
+  "lead": "nated landmark since 2024.\nThe building's stepped setback design was regulated by the 1916 Zoning Resolution. Its exterior includes French Renaissance details and is divided into a nine-story base, a twelve-story shaft, and a four-story octagonal pyramidal roof. The facade is largely made of limestone, with brick and terracotta detailing, along with of gold leaf. The lower stories include retail stores, while the upper stories originally contained offices before they were redesigned by Jean-Michel Gathy in the 2020s. The upper stories are split up into 22 condominium residences, 83 hotel rooms, and amenity spaces such as a spa and three restaurants. Over the years, the building has received commentary for its general shape and for the design of its roof.\nAugust Heckscher acquired land for the building from 1913 to 1918. After the Heckscher Building was completed, it housed several businesses and art galleries, and it was also the first home of the Museum of Modern Art. Heckscher lost the building to foreclosure in 1938. Charles F. Noyes and Joseph Durst bought the building in 1946 before reselling it four years later. It was renamed the Genesco Building in 1964 and sold again in 1966. The structure was purchased in 1981 by Philippine dictator Ferdinand E. Marcos, and the name was changed to the Crown Building in 1983, after its crown-like look when illuminated at night. The Crown Building was the focus of various lawsuits after the fall of the Marcos regime, and in 1991, Bernard Spitzer and partners Marvin Winter and Jerome L. Greene acquired the building. In 2015, Michael Shvo and Russian billionaire Vladislav Doronin purchased the office portion of the building. OKO Group took over the upper stories, which were converted to hotel and residential use from 2019 to 2022.",
+  "sections": {
+   "Previous buildings": "Before the Crown Building's construction, the site at 728 Fifth Avenue was occupied by a marble townhouse belonging to the businessman Charles W. Morse. The Morse family owned the house until it was sold at a foreclosure auction in 1910, then acquired by the businessman Harry Payne Whitney in May 1911.\nNext door at 2 West 57th Street was a mansion built from 1875 to 1876 for the lawyer and banker Frederic W. Stevens. The Stevens house, designed by George E. Harney, was smaller in scale compared to similar mansions along the avenue. The Stevens house's interior was undistinguished, except for a ballroom imported from Belgium; it also was acquired by the Whitney family by the 1910s.",
+   "Architecture": "The Crown Building was designed by Charles D. Wetmore of Warren and Wetmore and completed in 1921 as the Heckscher Building. Wetmore had invested in the tower's construction along with the mining magnate August Heckscher. The structure includes details in the French Renaissance style, which had been selected because it was similar to the style used by the Cornelius Vanderbilt II Mansion nearby. Châteauesque decorations like salamanders were incorporated into the design. The Crown Building was one of the city's last skyscrapers to be completed before Art Deco architecture in New York City gained popularity. George Backer Inc. was the building's main contractor. Several other firms, including terracotta contractor New York Architectural Terra-Cotta and marble contractor A. R. Zicha Marble Co., provided construction materials and mechanical systems.",
+   "Form and facade": "The structure is 25 stories high, with a nine-story base, a twelve-story shaft, and four-story octagonal pyramidal roof. The building was divided into stores and showrooms on the lower levels and offices on the upper floors. In addition to the main structure on 57th Street and Fifth Avenue, there was a six-story annex facing 56th Street, which originally had its own entrance. The annex measured across, stood six stories high, and contained accommodations for employees who worked in the main structure. In 2021, the annex on 56th Street was replaced with a glass structure.\nThe Crown Building's massing, or shape, was regulated by the 1916 Zoning Resolution. There are three primary setbacks, at the 10th, 13th, and 21st stories. The building is set back a different distance from each of the surrounding streets, and different setbacks were required for each elevation, since 56th Street is narrower than either 57th Street or Fifth Avenue. The shaft is located toward the southern end of the site, near the center of the block, and the setbacks on each side are complex and asymmetrical. In addition, when the Heckscher Building was completed, it could be seen from several miles north, across the nearby Central Park. After the building was converted into a hotel and residential building in the 2020s, outdoor terraces and swimming pools were added to the setbacks. Some of the setbacks also have glass railings.\nThe facade is made of limestone, buff-colored brick, and cream-colored architec"
+  }
+ },
+ "heights": {
+  "layout": 116.5,
+  "osm": 32.0,
+  "parts": 126.0
+ }
+}

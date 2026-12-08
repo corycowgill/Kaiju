@@ -1,0 +1,46 @@
+{
+ "building": "b1462",
+ "name": "",
+ "osmRef": "way/264651209",
+ "layout": {
+  "xz": [
+   -209.0,
+   339.2
+  ],
+  "heightM": 37.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -28.5,
+    -33.5
+   ],
+   [
+    -43.0,
+    -7.0
+   ],
+   [
+    29.0,
+    33.0
+   ],
+   [
+    43.5,
+    7.0
+   ]
+  ],
+  "areaM2": 2474
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "206",
+  "addr:street": "West 26th Street",
+  "building": "yes",
+  "height": "35.1"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 37.5,
+  "osm": 35.1
+ }
+}

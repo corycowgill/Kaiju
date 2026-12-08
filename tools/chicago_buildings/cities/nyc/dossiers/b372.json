@@ -1,0 +1,483 @@
+{
+ "building": "b372",
+ "name": "420 West 42nd Street",
+ "osmRef": "way/263194427",
+ "layout": {
+  "xz": [
+   -183.1,
+   65.5
+  ],
+  "heightM": 116.0,
+  "levels": 32,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    15.0,
+    -18.5
+   ],
+   [
+    -5.5,
+    -29.0
+   ],
+   [
+    -28.0,
+    11.5
+   ],
+   [
+    5.5,
+    30.0
+   ],
+   [
+    13.5,
+    15.5
+   ],
+   [
+    0.5,
+    8.5
+   ]
+  ],
+  "areaM2": 1332
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "420 West 42nd Street",
+  "addr:housenumber": "422",
+  "addr:street": "West 42nd Street",
+  "building": "yes",
+  "height": "121.4",
+  "start_date": "2001",
+  "wikidata": "Q14706813"
+ },
+ "parts": [
+  {
+   "osm": "way/288451494",
+   "poly": [
+    [
+     -8.39,
+     8.71
+    ],
+    [
+     -10.27,
+     9.27
+    ],
+    [
+     -11.06,
+     10.81
+    ],
+    [
+     -12.89,
+     14.41
+    ],
+    [
+     -11.83,
+     16.26
+    ],
+    [
+     -5.82,
+     19.61
+    ],
+    [
+     -3.63,
+     19.28
+    ],
+    [
+     -1.63,
+     15.82
+    ],
+    [
+     -0.9,
+     14.38
+    ],
+    [
+     -1.45,
+     12.51
+    ]
+   ],
+   "top": 145.0,
+   "min": 0.0,
+   "areaM2": 84,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288451495",
+   "poly": [
+    [
+     -5.82,
+     19.61
+    ],
+    [
+     -1.96,
+     21.46
+    ],
+    [
+     -0.55,
+     20.99
+    ],
+    [
+     0.87,
+     18.5
+    ],
+    [
+     0.27,
+     16.99
+    ],
+    [
+     -1.63,
+     15.82
+    ],
+    [
+     -3.63,
+     19.28
+    ]
+   ],
+   "top": 139.0,
+   "min": 0.0,
+   "areaM2": 18,
+   "roof_shape": "flat",
+   "colour": "brown",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288451496",
+   "poly": [
+    [
+     -11.83,
+     16.26
+    ],
+    [
+     -15.63,
+     14.15
+    ],
+    [
+     -16.01,
+     12.72
+    ],
+    [
+     -14.68,
+     10.18
+    ],
+    [
+     -13.08,
+     9.87
+    ],
+    [
+     -11.06,
+     10.81
+    ],
+    [
+     -12.89,
+     14.41
+    ]
+   ],
+   "top": 139.0,
+   "min": 0.0,
+   "areaM2": 18,
+   "roof_shape": "flat",
+   "colour": "brown",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263194427",
+   "poly": [
+    [
+     15.32,
+     -17.44
+    ],
+    [
+     -4.08,
+     -28.16
+    ],
+    [
+     -5.54,
+     -27.88
+    ],
+    [
+     -27.85,
+     12.56
+    ],
+    [
+     5.5,
+     30.93
+    ],
+    [
+     13.57,
+     16.31
+    ],
+    [
+     4.2,
+     2.16
+    ]
+   ],
+   "top": 13.9,
+   "min": 10.6,
+   "areaM2": 1398,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/263194421",
+   "poly": [
+    [
+     -8.91,
+     6.64
+    ],
+    [
+     -15.92,
+     2.81
+    ],
+    [
+     -17.8,
+     3.35
+    ],
+    [
+     -19.78,
+     2.28
+    ],
+    [
+     -21.65,
+     2.83
+    ],
+    [
+     -25.55,
+     9.53
+    ],
+    [
+     -25.0,
+     11.39
+    ],
+    [
+     -23.03,
+     12.49
+    ],
+    [
+     -22.49,
+     14.35
+    ],
+    [
+     0.96,
+     27.14
+    ],
+    [
+     2.82,
+     26.58
+    ],
+    [
+     4.74,
+     27.61
+    ],
+    [
+     6.6,
+     27.08
+    ],
+    [
+     10.52,
+     20.35
+    ],
+    [
+     9.96,
+     18.5
+    ],
+    [
+     8.06,
+     17.45
+    ],
+    [
+     7.52,
+     15.58
+    ],
+    [
+     0.46,
+     11.74
+    ]
+   ],
+   "top": 70.0,
+   "min": 53.5,
+   "areaM2": 459,
+   "colour": "beige"
+  },
+  {
+   "osm": "way/263194422",
+   "poly": [
+    [
+     -7.03,
+     6.08
+    ],
+    [
+     -8.91,
+     6.64
+    ],
+    [
+     -15.92,
+     2.81
+    ],
+    [
+     -17.8,
+     3.35
+    ],
+    [
+     -19.78,
+     2.28
+    ],
+    [
+     -21.65,
+     2.83
+    ],
+    [
+     -25.55,
+     9.53
+    ],
+    [
+     -25.0,
+     11.39
+    ],
+    [
+     -23.03,
+     12.49
+    ],
+    [
+     -22.49,
+     14.35
+    ],
+    [
+     0.96,
+     27.14
+    ],
+    [
+     2.82,
+     26.58
+    ],
+    [
+     4.74,
+     27.61
+    ],
+    [
+     6.6,
+     27.08
+    ],
+    [
+     10.52,
+     20.35
+    ],
+    [
+     9.96,
+     18.5
+    ],
+    [
+     8.06,
+     17.45
+    ],
+    [
+     7.52,
+     15.58
+    ],
+    [
+     0.46,
+     11.74
+    ],
+    [
+     -0.09,
+     9.88
+    ]
+   ],
+   "top": 116.2,
+   "min": 106.3,
+   "areaM2": 472,
+   "colour": "beige"
+  },
+  {
+   "osm": "way/263194420",
+   "poly": [
+    [
+     -7.03,
+     6.08
+    ],
+    [
+     -8.91,
+     6.64
+    ],
+    [
+     -15.92,
+     2.81
+    ],
+    [
+     -17.8,
+     3.35
+    ],
+    [
+     -23.03,
+     12.49
+    ],
+    [
+     -22.49,
+     14.35
+    ],
+    [
+     0.96,
+     27.14
+    ],
+    [
+     2.82,
+     26.58
+    ],
+    [
+     8.06,
+     17.45
+    ],
+    [
+     7.52,
+     15.58
+    ],
+    [
+     0.46,
+     11.74
+    ],
+    [
+     -0.09,
+     9.88
+    ]
+   ],
+   "top": 136.0,
+   "min": 132.7,
+   "areaM2": 400,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.09,
+ "partsTopM": 145.0,
+ "wikidata": {
+  "id": "Q14706813",
+  "label": "Stage 42",
+  "description": "theatre in Manhattan, New York, USA",
+  "year": "2002",
+  "architect": [
+   "Hugh Hardy"
+  ],
+  "images": [
+   "440 W42 St-b jeh.JPG"
+  ],
+  "enwiki": "Stage 42"
+ },
+ "wikipedia": {
+  "title": "Stage 42",
+  "infoboxImage": "Stage 42 June 2026 4.jpg",
+  "infobox": {
+   "architect": "Hugh Hardy"
+  },
+  "lead": "Stage 42 (known as the Little Shubert Theatre until July 2015) is a theatre in New York City on Theatre Row, about half a mile west of Broadway. Its address is 422 West 42nd Street, between 9th Avenue and Dyer Avenue. It was built in 2002 and has a seating capacity of 499, counting as an Off-Broadway theatre as it has fewer than 500 seats.",
+  "sections": {
+   "Building history": "The Little Shubert was the first Off-Broadway theatre in New York built from the ground up, and the first to be owned by the Shubert Organization. Built as part of a residential tower and opened in 2002, the Little Shubert was the first new theatre built by the Shubert Organization in New York City since the Ethel Barrymore Theatre, which opened on West 47th Street in 1928. It was designed by architect Hugh Hardy.\nIn July 2015, the Little Shubert Theatre was renamed to Stage 42. The name was changed to align with the naming conventions of the Shubert Organization's other Off-Broadway theatre complex, New World Stages, which has five venues named Stage 1 through Stage 5.\nStage 42 is one of the largest Off Broadway theatres, one seat short of the 500-seat minimum that would classify a theater as \"on Broadway.\" However, it is an expensive venue to mount shows, partly due to contracts with theatrical unions. In 2011, theater producers speculated that Stage 42 might become a Tony-eligible Broadway house by the addition of one seat to bring it to the 500 seat minimum required for Tony eligibility; this has not happened, as going to 500 seats would require negotiating new contracts with the unions, raising costs further.",
+   "Design": "Stage 42 features an auditorium with stadium seating providing proximity to the stage. The stage itself and the orchestra pit are comparable in size to the dimensions of many Broadway theatres. There are eight wheelchair seats. There is an escalator and an elevator that can take guests from the ground floor to the level of the theater. \nThe interior features reproductions of artwork from the Shubert Archive, with warm colors throughout. The outside of the building has a marquee with \"an ornamental canopy in architectural metal and glass.\""
+  }
+ },
+ "heights": {
+  "layout": 116.0,
+  "osm": 121.4,
+  "parts": 145.0
+ }
+}

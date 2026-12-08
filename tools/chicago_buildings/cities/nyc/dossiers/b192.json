@@ -1,0 +1,181 @@
+{
+ "building": "b192",
+ "name": "",
+ "osmRef": "way/148457887",
+ "layout": {
+  "xz": [
+   49.3,
+   195.7
+  ],
+  "heightM": 150.5,
+  "levels": 42,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -18.5,
+    -43.5
+   ],
+   [
+    -32.0,
+    -19.5
+   ],
+   [
+    -19.5,
+    -12.5
+   ],
+   [
+    -22.0,
+    -8.5
+   ],
+   [
+    -34.0,
+    -15.0
+   ],
+   [
+    -46.5,
+    7.5
+   ],
+   [
+    18.5,
+    43.5
+   ],
+   [
+    46.5,
+    -7.0
+   ]
+  ],
+  "areaM2": 4249
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "300",
+  "addr:street": "Madison Avenue",
+  "building": "commercial",
+  "height": "42",
+  "building:levels": "36",
+  "start_date": "2003",
+  "architect": "Skidmore, Owings & Merrill, LLP",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q43864717",
+  "website": "https://www.brookfieldproperties.com/en/our-properties/300-madison-avenue-58.html"
+ },
+ "parts": [
+  {
+   "osm": "way/161171967",
+   "poly": [
+    [
+     -28.97,
+     5.0
+    ],
+    [
+     -22.01,
+     -7.51
+    ],
+    [
+     -19.64,
+     -11.77
+    ],
+    [
+     -9.46,
+     -30.07
+    ],
+    [
+     38.4,
+     -3.64
+    ],
+    [
+     18.88,
+     31.43
+    ]
+   ],
+   "top": 175.0,
+   "min": 0.0,
+   "areaM2": 2194,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/148457887",
+   "poly": [
+    [
+     -6.26,
+     -35.6
+    ],
+    [
+     -9.46,
+     -30.07
+    ],
+    [
+     -19.64,
+     -11.77
+    ],
+    [
+     -22.01,
+     -7.51
+    ],
+    [
+     -34.14,
+     -14.19
+    ],
+    [
+     -38.73,
+     -5.92
+    ],
+    [
+     -46.0,
+     7.15
+    ],
+    [
+     -46.75,
+     8.48
+    ],
+    [
+     18.65,
+     44.59
+    ],
+    [
+     46.85,
+     -6.12
+    ],
+    [
+     15.49,
+     -23.59
+    ]
+   ],
+   "top": 42.0,
+   "min": 0.0,
+   "areaM2": 3896,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.43,
+ "partsTopM": 175.0,
+ "wikidata": {
+  "id": "Q43864717",
+  "label": "300 Madison Avenue",
+  "description": null,
+  "heightM": [
+   575.0,
+   175.3
+  ],
+  "floors": [
+   38
+  ],
+  "year": "2003",
+  "images": [
+   "300 Madison Avenue (8156031978).jpg"
+  ],
+  "commonsCategory": "300 Madison Avenue"
+ },
+ "heights": {
+  "layout": 150.5,
+  "osm": 42.0,
+  "parts": 175.0,
+  "wikidata": 575.0
+ }
+}

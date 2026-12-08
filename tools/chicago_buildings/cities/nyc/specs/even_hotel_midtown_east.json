@@ -1,0 +1,55 @@
+{
+ "id": "even_hotel_midtown_east",
+ "building": "b302",
+ "name": "EVEN Hotel Midtown East",
+ "address": "219 East 44th Street",
+ "replaces": [
+  "b302"
+ ],
+ "heightM": 126.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.5,
+     8.0
+    ],
+    [
+     2.5,
+     19.0
+    ],
+    [
+     14.5,
+     -2.5
+    ],
+    [
+     2.5,
+     -9.0
+    ],
+    [
+     5.5,
+     -14.0
+    ],
+    [
+     -2.5,
+     -18.5
+    ]
+   ],
+   "min": 0,
+   "top": 126.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265883452"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

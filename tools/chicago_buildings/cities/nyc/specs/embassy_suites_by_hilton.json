@@ -1,0 +1,66 @@
+{
+ "id": "embassy_suites_by_hilton",
+ "building": "b335",
+ "name": "Embassy Suites by Hilton",
+ "address": "60 West 37th Street",
+ "replaces": [
+  "b335"
+ ],
+ "heightM": 124.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     14.0
+    ],
+    [
+     1.0,
+     18.5
+    ],
+    [
+     13.5,
+     -4.0
+    ],
+    [
+     3.5,
+     -9.0
+    ],
+    [
+     6.5,
+     -14.5
+    ],
+    [
+     -1.0,
+     -18.5
+    ],
+    [
+     -15.5,
+     7.5
+    ],
+    [
+     -6.5,
+     12.5
+    ]
+   ],
+   "min": 0,
+   "top": 124.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265301995"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

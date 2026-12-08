@@ -1,0 +1,655 @@
+{
+ "building": "b99",
+ "name": "",
+ "osmRef": "way/161849936",
+ "layout": {
+  "xz": [
+   89.1,
+   236.3
+  ],
+  "heightM": 192.0,
+  "levels": 53,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    44.5,
+    -8.5
+   ],
+   [
+    -5.5,
+    -36.0
+   ],
+   [
+    -33.0,
+    -28.5
+   ],
+   [
+    -34.5,
+    -25.5
+   ],
+   [
+    -23.0,
+    -19.5
+   ],
+   [
+    -25.0,
+    -15.5
+   ],
+   [
+    -17.0,
+    12.0
+   ],
+   [
+    19.5,
+    32.5
+   ],
+   [
+    24.0,
+    45.5
+   ],
+   [
+    43.0,
+    10.0
+   ],
+   [
+    36.5,
+    6.5
+   ]
+  ],
+  "areaM2": 3255
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "101",
+  "addr:street": "Park Avenue",
+  "building": "office",
+  "height": "192.2",
+  "start_date": "1982",
+  "building:colour": "black",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q2782432",
+  "wikipedia": "en:101 Park Avenue",
+  "website": "https://www.101park.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/114069430",
+   "poly": [
+    [
+     -16.8,
+     13.2
+    ],
+    [
+     -20.8,
+     -0.62
+    ],
+    [
+     -24.81,
+     -14.45
+    ],
+    [
+     -22.6,
+     -18.46
+    ],
+    [
+     -34.2,
+     -24.79
+    ],
+    [
+     -32.83,
+     -27.26
+    ],
+    [
+     -5.17,
+     -35.23
+    ],
+    [
+     -8.05,
+     -29.96
+    ],
+    [
+     6.39,
+     -22.08
+    ],
+    [
+     9.28,
+     -27.33
+    ],
+    [
+     17.21,
+     0.06
+    ],
+    [
+     15.06,
+     3.97
+    ],
+    [
+     26.85,
+     10.41
+    ],
+    [
+     25.43,
+     12.99
+    ],
+    [
+     -2.52,
+     21.01
+    ]
+   ],
+   "top": 184.0,
+   "min": 0.0,
+   "areaM2": 1797,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/290637164",
+   "poly": [
+    [
+     35.42,
+     35.51
+    ],
+    [
+     36.83,
+     32.95
+    ],
+    [
+     32.5,
+     30.59
+    ],
+    [
+     31.09,
+     33.16
+    ]
+   ],
+   "top": 81.0,
+   "min": 0.0,
+   "areaM2": 14,
+   "roof_shape": "flat",
+   "colour": "#F9F2DF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/290637151",
+   "poly": [
+    [
+     35.42,
+     35.51
+    ],
+    [
+     31.09,
+     33.16
+    ],
+    [
+     30.06,
+     35.02
+    ],
+    [
+     34.39,
+     37.39
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#F9F2DF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/290637153",
+   "poly": [
+    [
+     33.33,
+     39.3
+    ],
+    [
+     29.01,
+     36.94
+    ],
+    [
+     30.06,
+     35.02
+    ],
+    [
+     34.39,
+     37.39
+    ]
+   ],
+   "top": 69.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#F9F2DF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/290637146",
+   "poly": [
+    [
+     32.3,
+     41.16
+    ],
+    [
+     27.98,
+     38.81
+    ],
+    [
+     29.01,
+     36.94
+    ],
+    [
+     33.33,
+     39.3
+    ]
+   ],
+   "top": 63.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#F9F2DF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/290637163",
+   "poly": [
+    [
+     27.98,
+     38.81
+    ],
+    [
+     32.3,
+     41.16
+    ],
+    [
+     31.28,
+     43.03
+    ],
+    [
+     26.95,
+     40.68
+    ]
+   ],
+   "top": 57.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#F9F2DF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/290637156",
+   "poly": [
+    [
+     26.95,
+     40.68
+    ],
+    [
+     25.92,
+     42.54
+    ],
+    [
+     30.25,
+     44.9
+    ],
+    [
+     31.28,
+     43.03
+    ]
+   ],
+   "top": 51.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#F9F2DF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/290637143",
+   "poly": [
+    [
+     29.22,
+     46.76
+    ],
+    [
+     24.9,
+     44.41
+    ],
+    [
+     25.92,
+     42.54
+    ],
+    [
+     30.25,
+     44.9
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#F9F2DF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/290637154",
+   "poly": [
+    [
+     28.2,
+     48.64
+    ],
+    [
+     23.87,
+     46.27
+    ],
+    [
+     24.9,
+     44.41
+    ],
+    [
+     29.22,
+     46.76
+    ]
+   ],
+   "top": 39.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#F9F2DF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/1351406290",
+   "poly": [
+    [
+     9.28,
+     -27.33
+    ],
+    [
+     17.21,
+     0.06
+    ],
+    [
+     15.06,
+     3.97
+    ],
+    [
+     26.85,
+     10.41
+    ],
+    [
+     25.43,
+     12.99
+    ],
+    [
+     -2.52,
+     21.01
+    ],
+    [
+     20.06,
+     33.33
+    ],
+    [
+     23.87,
+     46.27
+    ],
+    [
+     24.9,
+     44.41
+    ],
+    [
+     25.92,
+     42.54
+    ],
+    [
+     26.95,
+     40.68
+    ],
+    [
+     27.98,
+     38.81
+    ],
+    [
+     29.01,
+     36.94
+    ],
+    [
+     30.06,
+     35.02
+    ],
+    [
+     31.09,
+     33.16
+    ],
+    [
+     32.5,
+     30.59
+    ],
+    [
+     35.47,
+     25.18
+    ],
+    [
+     28.62,
+     21.44
+    ],
+    [
+     36.43,
+     7.24
+    ],
+    [
+     41.37,
+     -1.73
+    ],
+    [
+     42.11,
+     -3.08
+    ],
+    [
+     42.78,
+     -4.29
+    ],
+    [
+     43.45,
+     -5.53
+    ],
+    [
+     44.14,
+     -6.76
+    ],
+    [
+     44.84,
+     -8.03
+    ],
+    [
+     45.51,
+     -9.27
+    ],
+    [
+     45.79,
+     -9.77
+    ],
+    [
+     42.94,
+     -8.95
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 1238
+  },
+  {
+   "osm": "way/1351406291",
+   "poly": [
+    [
+     -32.83,
+     -27.26
+    ],
+    [
+     -5.17,
+     -35.23
+    ],
+    [
+     -23.07,
+     -45.0
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 206
+  },
+  {
+   "osm": "way/1351406292",
+   "poly": [
+    [
+     20.06,
+     33.33
+    ],
+    [
+     18.88,
+     35.47
+    ],
+    [
+     19.6,
+     35.87
+    ],
+    [
+     16.19,
+     42.07
+    ],
+    [
+     20.03,
+     44.17
+    ],
+    [
+     23.87,
+     46.27
+    ]
+   ],
+   "top": 6.0,
+   "min": 0.0,
+   "areaM2": 40
+  },
+  {
+   "osm": "way/161849935",
+   "poly": [
+    [
+     -8.05,
+     -29.96
+    ],
+    [
+     6.39,
+     -22.08
+    ],
+    [
+     9.28,
+     -27.33
+    ],
+    [
+     17.21,
+     0.06
+    ],
+    [
+     4.65,
+     -6.8
+    ],
+    [
+     7.58,
+     3.23
+    ],
+    [
+     25.43,
+     12.99
+    ],
+    [
+     -2.52,
+     21.01
+    ],
+    [
+     0.44,
+     15.62
+    ],
+    [
+     -13.84,
+     7.83
+    ],
+    [
+     -16.8,
+     13.2
+    ],
+    [
+     -20.8,
+     -0.62
+    ],
+    [
+     -24.81,
+     -14.45
+    ],
+    [
+     -12.21,
+     -7.56
+    ],
+    [
+     -15.1,
+     -17.59
+    ],
+    [
+     -32.83,
+     -27.26
+    ],
+    [
+     -5.17,
+     -35.23
+    ]
+   ],
+   "top": 192.2,
+   "min": 184.0,
+   "areaM2": 1463,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.04,
+ "partsTopM": 192.2,
+ "wikidata": {
+  "id": "Q2782432",
+  "label": "101 Park Avenue",
+  "description": "office skyscraper in Manhattan, New York",
+  "floors": [
+   49
+  ],
+  "year": "1982",
+  "style": [
+   "Neues Bauen"
+  ],
+  "images": [
+   "101park, Manhattan.jpg"
+  ],
+  "commonsCategory": "101 Park Avenue",
+  "enwiki": "101 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "101 Park Avenue",
+  "infoboxImage": "101park, Manhattan.jpg",
+  "infobox": {
+   "architect": "Eli Attia Architects",
+   "architectural_style": "Modernism",
+   "floor_count": "49",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 49",
+   "completion_date": "1982"
+  },
+  "lead": "101 Park Avenue is a tall skyscraper at 41st Street and Park Avenue in the Murray Hill neighborhood of Manhattan, New York. The building opened in 1982 and was designed by Eli Attia Architects. It contains various tenants, as well as several attractions and amenities such as Convene, Five Iron Golf, and Museum of the Dog.\nThe building is assigned its own ZIP Code, 10178; it was one of 41 buildings in Manhattan that had their own ZIP Codes ."
+ },
+ "heights": {
+  "layout": 192.0,
+  "osm": 192.2,
+  "parts": 192.2
+ }
+}

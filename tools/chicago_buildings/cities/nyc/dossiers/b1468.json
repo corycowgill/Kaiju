@@ -1,0 +1,78 @@
+{
+ "building": "b1468",
+ "name": "",
+ "osmRef": "way/265943079",
+ "layout": {
+  "xz": [
+   238.0,
+   39.9
+  ],
+  "heightM": 37.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    31.5,
+    0.0
+   ],
+   [
+    -17.0,
+    -27.0
+   ],
+   [
+    -31.0,
+    -1.5
+   ],
+   [
+    -20.5,
+    6.0
+   ],
+   [
+    -12.0,
+    -9.5
+   ],
+   [
+    -8.0,
+    -7.5
+   ],
+   [
+    -13.0,
+    0.5
+   ],
+   [
+    3.5,
+    10.0
+   ],
+   [
+    9.0,
+    2.0
+   ],
+   [
+    12.0,
+    4.0
+   ],
+   [
+    5.5,
+    15.0
+   ],
+   [
+    19.0,
+    22.5
+   ]
+  ],
+  "areaM2": 1307
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "150",
+  "addr:street": "East 56th Street",
+  "building": "yes",
+  "height": "36.7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 37.0,
+  "osm": 36.7
+ }
+}

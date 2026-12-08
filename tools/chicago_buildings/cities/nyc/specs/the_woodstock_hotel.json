@@ -1,0 +1,96 @@
+{
+ "id": "the_woodstock_hotel",
+ "building": "b1560",
+ "name": "The Woodstock Hotel",
+ "address": "127 West 43rd Street",
+ "replaces": [
+  "b1560"
+ ],
+ "heightM": 34.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -4.0
+    ],
+    [
+     3.5,
+     -33.5
+    ],
+    [
+     -22.5,
+     -47.5
+    ],
+    [
+     -52.0,
+     6.0
+    ],
+    [
+     2.5,
+     36.0
+    ],
+    [
+     10.5,
+     21.5
+    ],
+    [
+     16.0,
+     25.0
+    ],
+    [
+     22.0,
+     14.5
+    ],
+    [
+     36.5,
+     22.5
+    ],
+    [
+     38.0,
+     20.0
+    ],
+    [
+     18.5,
+     9.5
+    ],
+    [
+     33.0,
+     -17.0
+    ],
+    [
+     12.5,
+     -28.5
+    ],
+    [
+     -4.0,
+     1.0
+    ],
+    [
+     -1.0,
+     3.0
+    ],
+    [
+     -17.0,
+     -6.0
+    ]
+   ],
+   "min": 0,
+   "top": 34.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/3576199"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

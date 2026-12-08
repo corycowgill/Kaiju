@@ -1,0 +1,51 @@
+{
+ "building": "b255",
+ "name": "Hard Rock Hotel New York",
+ "osmRef": "way/266170604",
+ "layout": {
+  "xz": [
+   -4.5,
+   39.5
+  ],
+  "heightM": 134.5,
+  "levels": 37,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -10.0,
+    -24.0
+   ],
+   [
+    -25.5,
+    4.0
+   ],
+   [
+    10.5,
+    23.5
+   ],
+   [
+    22.5,
+    1.0
+   ]
+  ],
+  "areaM2": 1171
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hard Rock Hotel New York",
+  "addr:housenumber": "159",
+  "addr:street": "West 48th Street",
+  "building": "yes",
+  "height": "134.7",
+  "building:levels": "36",
+  "start_date": "2022",
+  "website": "https://www.hardrockhotels.com/new-york/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 134.5,
+  "osm": 134.7
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "id": "block_b1462",
+ "building": "b1462",
+ "name": "206 West 26th Street",
+ "address": "206 West 26th Street",
+ "replaces": [
+  "b1462"
+ ],
+ "heightM": 35.1,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.5,
+     -33.5
+    ],
+    [
+     -43.0,
+     -7.0
+    ],
+    [
+     29.0,
+     33.0
+    ],
+    [
+     43.5,
+     7.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.1
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264651209"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

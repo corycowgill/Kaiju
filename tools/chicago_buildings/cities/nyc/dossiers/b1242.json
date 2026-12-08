@@ -1,0 +1,262 @@
+{
+ "building": "b1242",
+ "name": "Four Points by Sheraton",
+ "osmRef": "way/266084217",
+ "layout": {
+  "xz": [
+   -155.5,
+   114.8
+  ],
+  "heightM": 46.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -37.5,
+    -10.5
+   ],
+   [
+    -12.0,
+    3.5
+   ],
+   [
+    -13.5,
+    9.5
+   ],
+   [
+    26.0,
+    31.5
+   ],
+   [
+    40.0,
+    5.5
+   ],
+   [
+    0.5,
+    -16.5
+   ],
+   [
+    -3.5,
+    -11.0
+   ],
+   [
+    -29.5,
+    -25.5
+   ]
+  ],
+  "areaM2": 1860
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Four Points by Sheraton",
+  "addr:housenumber": "326",
+  "addr:street": "West 40th Street",
+  "building": "hotel",
+  "building:levels": "32",
+  "website": "https://www.marriott.com/hotels/travel/nyctf-four-points-midtown-times-square/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/265296265",
+   "poly": [
+    [
+     -24.56,
+     -2.55
+    ],
+    [
+     -37.62,
+     -9.79
+    ],
+    [
+     -28.54,
+     -26.08
+    ],
+    [
+     -15.51,
+     -18.86
+    ]
+   ],
+   "top": 90.5,
+   "min": 0.0,
+   "areaM2": 278,
+   "colour": "red"
+  },
+  {
+   "osm": "way/265296271",
+   "poly": [
+    [
+     -15.51,
+     -18.86
+    ],
+    [
+     -5.85,
+     -13.55
+    ],
+    [
+     -1.63,
+     -11.22
+    ],
+    [
+     -4.78,
+     -5.54
+    ],
+    [
+     -10.68,
+     5.09
+    ],
+    [
+     -24.56,
+     -2.55
+    ]
+   ],
+   "top": 90.5,
+   "min": 0.0,
+   "areaM2": 296,
+   "colour": "darkgray"
+  },
+  {
+   "osm": "way/266084220",
+   "poly": [
+    [
+     -28.54,
+     -26.08
+    ],
+    [
+     -15.51,
+     -18.86
+    ],
+    [
+     -12.96,
+     -23.41
+    ],
+    [
+     -19.69,
+     -27.13
+    ],
+    [
+     -26.02,
+     -30.61
+    ]
+   ],
+   "top": 6.5,
+   "min": 0.0,
+   "areaM2": 78,
+   "roof_shape": "flat",
+   "colour": "red",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/266084223",
+   "poly": [
+    [
+     -3.33,
+     -18.08
+    ],
+    [
+     -8.12,
+     -20.73
+    ],
+    [
+     -12.96,
+     -23.41
+    ],
+    [
+     -15.51,
+     -18.86
+    ],
+    [
+     -5.85,
+     -13.55
+    ],
+    [
+     -5.2,
+     -14.71
+    ]
+   ],
+   "top": 6.5,
+   "min": 0.0,
+   "areaM2": 57,
+   "roof_shape": "flat",
+   "colour": "black",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/266084224",
+   "poly": [
+    [
+     -3.33,
+     -18.08
+    ],
+    [
+     -5.2,
+     -14.71
+    ],
+    [
+     -5.85,
+     -13.55
+    ],
+    [
+     -1.63,
+     -11.22
+    ],
+    [
+     -0.98,
+     -12.39
+    ],
+    [
+     0.88,
+     -15.76
+    ]
+   ],
+   "top": 5.5,
+   "min": 0.0,
+   "areaM2": 25,
+   "roof_shape": "flat",
+   "colour": "yellow",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/266084225",
+   "poly": [
+    [
+     -0.98,
+     -12.39
+    ],
+    [
+     -5.2,
+     -14.71
+    ],
+    [
+     -5.85,
+     -13.55
+    ],
+    [
+     -9.0,
+     -7.86
+    ],
+    [
+     -4.78,
+     -5.54
+    ],
+    [
+     -1.63,
+     -11.22
+    ]
+   ],
+   "top": 90.5,
+   "min": 85.5,
+   "areaM2": 38,
+   "roof_shape": "flat",
+   "colour": "yellow",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.39,
+ "partsTopM": 90.5,
+ "heights": {
+  "layout": 46.0,
+  "parts": 90.5
+ }
+}

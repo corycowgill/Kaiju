@@ -1,0 +1,104 @@
+{
+ "id": "block_b1623",
+ "building": "b1623",
+ "name": "3 East 69th Street",
+ "address": "3 East 69th Street",
+ "replaces": [
+  "b1623"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -3.5
+    ],
+    [
+     -11.0,
+     -6.5
+    ],
+    [
+     -8.5,
+     -5.0
+    ],
+    [
+     -4.0,
+     -13.0
+    ],
+    [
+     -19.5,
+     -22.0
+    ],
+    [
+     -31.5,
+     -0.5
+    ],
+    [
+     17.5,
+     26.0
+    ],
+    [
+     26.5,
+     10.0
+    ],
+    [
+     23.5,
+     8.5
+    ],
+    [
+     26.5,
+     3.0
+    ],
+    [
+     20.5,
+     0.0
+    ],
+    [
+     19.5,
+     1.5
+    ],
+    [
+     6.5,
+     -6.0
+    ],
+    [
+     10.0,
+     -12.0
+    ],
+    [
+     7.0,
+     -14.0
+    ],
+    [
+     2.0,
+     -4.5
+    ],
+    [
+     -3.0,
+     -7.5
+    ],
+    [
+     -7.5,
+     -0.5
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266887414"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

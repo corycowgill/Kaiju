@@ -1,0 +1,68 @@
+{
+ "id": "hyatt_house",
+ "building": "b1661",
+ "name": "Hyatt House",
+ "address": "815 6th Avenue",
+ "replaces": [
+  "b1661"
+ ],
+ "heightM": 30.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.5,
+     18.5
+    ],
+    [
+     -1.0,
+     33.5
+    ],
+    [
+     28.0,
+     -19.5
+    ],
+    [
+     5.0,
+     -32.0
+    ],
+    [
+     -7.0,
+     -10.0
+    ],
+    [
+     -2.0,
+     -7.0
+    ],
+    [
+     -4.0,
+     -2.0
+    ],
+    [
+     -6.0,
+     -1.5
+    ],
+    [
+     -13.5,
+     -6.5
+    ]
+   ],
+   "min": 0,
+   "top": 30.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/292851217"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

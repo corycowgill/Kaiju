@@ -1,0 +1,66 @@
+{
+ "id": "st_vartan_cathedral",
+ "building": "b1484",
+ "name": "St. Vartan Cathedral",
+ "address": "630 2nd Avenue",
+ "replaces": [
+  "b1484"
+ ],
+ "heightM": 37.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     32.0,
+     -16.0
+    ],
+    [
+     -3.0,
+     -36.0
+    ],
+    [
+     -15.5,
+     -13.5
+    ],
+    [
+     -10.5,
+     -11.0
+    ],
+    [
+     -12.0,
+     -7.5
+    ],
+    [
+     2.5,
+     -0.5
+    ],
+    [
+     -12.5,
+     27.0
+    ],
+    [
+     3.5,
+     36.0
+    ]
+   ],
+   "min": 0,
+   "top": 37.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/278326923",
+  "Wikidata Q3249861",
+  "Wikipedia: St. Vartan Armenian Cathedral"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

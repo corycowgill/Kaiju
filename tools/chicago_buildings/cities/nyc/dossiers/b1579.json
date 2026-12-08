@@ -1,0 +1,61 @@
+{
+ "building": "b1579",
+ "name": "Vent Building Queens-Midtown Tunnel",
+ "osmRef": "way/265517923",
+ "layout": {
+  "xz": [
+   233.4,
+   299.7
+  ],
+  "heightM": 33.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    16.0,
+    12.0
+   ],
+   [
+    17.0,
+    -10.5
+   ],
+   [
+    7.5,
+    -21.5
+   ],
+   [
+    -5.5,
+    -22.0
+   ],
+   [
+    -16.0,
+    -12.5
+   ],
+   [
+    -17.5,
+    10.0
+   ],
+   [
+    -8.0,
+    21.0
+   ],
+   [
+    5.0,
+    21.5
+   ]
+  ],
+  "areaM2": 1226
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Vent Building Queens-Midtown Tunnel",
+  "building": "service",
+  "height": "33.3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 33.5,
+  "osm": 33.3
+ }
+}

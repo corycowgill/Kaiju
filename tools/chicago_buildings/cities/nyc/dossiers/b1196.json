@@ -1,0 +1,231 @@
+{
+ "building": "b1196",
+ "name": "",
+ "osmRef": "way/265147977",
+ "layout": {
+  "xz": [
+   148.7,
+   -45.3
+  ],
+  "heightM": 47.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -43.0,
+    11.0
+   ],
+   [
+    13.0,
+    42.0
+   ],
+   [
+    43.0,
+    -11.0
+   ],
+   [
+    -11.0,
+    -41.0
+   ],
+   [
+    -16.0,
+    -31.5
+   ],
+   [
+    -19.0,
+    -32.0
+   ],
+   [
+    -28.0,
+    -15.5
+   ],
+   [
+    -25.0,
+    -13.0
+   ],
+   [
+    -29.0,
+    -5.0
+   ],
+   [
+    -33.5,
+    -6.0
+   ]
+  ],
+  "areaM2": 3838
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "48.0",
+  "wikidata": "Q128601545",
+  "wikipedia": "en:Bergdorf Goodman Building"
+ },
+ "parts": [
+  {
+   "osm": "way/261735319",
+   "poly": [
+    [
+     -27.81,
+     -20.23
+    ],
+    [
+     -23.74,
+     -27.31
+    ],
+    [
+     -23.27,
+     -28.12
+    ],
+    [
+     -21.76,
+     -27.29
+    ],
+    [
+     -26.26,
+     -19.35
+    ]
+   ],
+   "top": 200.0,
+   "min": 0.0,
+   "areaM2": 16,
+   "roof_shape": "flat",
+   "colour": "white",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261735321",
+   "poly": [
+    [
+     -38.93,
+     -0.57
+    ],
+    [
+     -38.22,
+     -1.83
+    ],
+    [
+     -34.41,
+     -8.55
+    ],
+    [
+     -32.86,
+     -7.67
+    ],
+    [
+     -37.38,
+     0.3
+    ]
+   ],
+   "top": 200.0,
+   "min": 0.0,
+   "areaM2": 16,
+   "roof_shape": "flat",
+   "colour": "white",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261735308",
+   "poly": [
+    [
+     -23.27,
+     -28.12
+    ],
+    [
+     -21.76,
+     -27.29
+    ],
+    [
+     -16.84,
+     -35.88
+    ],
+    [
+     -18.38,
+     -36.74
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 17,
+   "roof_shape": "skillion",
+   "roof_height": "73",
+   "colour": "white",
+   "roof_colour": "white"
+  },
+  {
+   "osm": "way/261735310",
+   "poly": [
+    [
+     -43.78,
+     8.13
+    ],
+    [
+     -42.24,
+     8.99
+    ],
+    [
+     -37.38,
+     0.3
+    ],
+    [
+     -38.93,
+     -0.57
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 18,
+   "roof_shape": "skillion",
+   "roof_height": "73",
+   "colour": "white",
+   "roof_colour": "white"
+  }
+ ],
+ "partsCoverage": 0.02,
+ "partsTopM": 200.0,
+ "wikidata": {
+  "id": "Q128601545",
+  "label": "Bergdorf Goodman Building",
+  "description": "Commercial building in Manhattan, New York",
+  "floors": [
+   9
+  ],
+  "year": "1928",
+  "architect": [
+   "Ely Jacques Kahn"
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "material": [
+   "marble"
+  ],
+  "images": [
+   "Original Store -Bergdorf Goodman (48064048193).jpg"
+  ],
+  "commonsCategory": "Bergdorf Goodman Building",
+  "enwiki": "Bergdorf Goodman Building"
+ },
+ "wikipedia": {
+  "title": "Bergdorf Goodman Building",
+  "infoboxImage": "Original Store -Bergdorf Goodman (48064048193).jpg",
+  "infobox": {
+   "architect": "{{plain list|",
+   "architecture_firm": "Buchman and Kahn",
+   "architectural_style": "French classical",
+   "floor_count": "| floor_area ="
+  },
+  "lead": "as contained numerous smaller shops and boutiques as well. The Bergdorf Goodman Building is a New York City designated landmark.\nThe site was occupied by the Cornelius Vanderbilt II House from 1882 to 1927. The real-estate developer Frederick Brown bought the site in 1926 and hired Buchman & Kahn to design several store structures on the site. Originally, Bergdorf Goodman leased out only the northernmost storefront, while the other stores were leased to a variety of tenants, such as Dobbs & Co., Parke-Bernet, and the Tailored Woman. The Mutual Life Insurance Company took over the storefronts at a foreclosure auction in 1934. Bergdorf Goodman bought the northern half of the site the next year, followed by the southern half in 1947, and eventually expanded its store into the entire building. Major renovations took place in the late 1950s, late 1960s, and early 1980s. The building was converted into Bergdorf Goodman's women's store in 1990, after a new men's store opened across Fifth Avenue. Further renovations were carried out during the 2000s and 2010s.\nThe design was intended to evoke the architecture of the old Vanderbilt mansion. The building is clad in white South Dover marble, with multicolored veins, and is topped by a green mansard roof. The northernmost and southernmost sections of the building were built as nine-story structures, while the center of the building was originally seven stories high. Initially, the structures functioned as separate stores, which have since been connected to each other via ramps. Bergdorf Goodman's original French-style interiors have been modified extensively over the years. The building's former tenants also designed their respective spaces in various styles, and there are multiple smaller shops and salons throughout the structure.",
+  "sections": {
+   "Planning and design": "After Brown acquired the Vanderbilt site, he hired Albert Buchman and Ely Jacques Kahn to design several store structures on the site, each ranging from six to eight stories. Cross & Brown were hired as the real estate brokers. Kahn later recalled that, although neither Brown nor the site's real estate brokers had asked his opinion for the site, the final plans called for the construction of several stores, connected via an alley. According to Kahn, the developers met weekly to discuss the construction of the buildings, but \"there was still the question as to whether the development was entirely what the circumstances warranted\". G. Richard Davis & Co. was hired to erect the structures.\nIn March 1927, Bergdorf Goodman leased the structure at the southwest corner of 58th Street and Fifth Avenue from Frederick Brown. Bergdorf Goodman was to pay Brown $187,500 a year until 1949. Bergdorf Goodman offered to buy the rest of the Vanderbilt site outright, but Brown rejected the offer. Brown submitted plans for the first building to the New York City Department of Buildings later that March, and the plans for the other stores were filed that April. The plans called for an arcade extending between 57th and 58th streets, as well as seven storefronts measuring between wide. The central five storefronts were to be shorter than the outer two storefronts. In December 1927, the New York Building Congress gave awards to sixteen people who had worked on the buildings.",
+   "Architecture": "The Bergdorf Goodman Building was designed by the partnership of Buchman and Kahn. It was constructed as seven separate stores with similar facades. The design of the building was intended to evoke the architecture of the old Vanderbilt mansion. Though Bergdorf Goodman initially leased only the northernmost structure, the store gradually obtained the rest of the storefronts through the 1940s.",
+   "Facade": "The design largely consists of French classical architectural elements, though there are also Art Deco–style motifs such as low relief ornamentation and decorative panels. The building is clad in white South Dover marble with bronze window frames, while the top of the building is within a green mansard roof. The building's white facade blended in with other structures along Grand Army Plaza, such as the Savoy-Plaza Hotel and the Plaza Hotel. The marble blocks contain orange, yellow, green, and black veins. Each of the storefront structures also has horizontally-aligned windows, protruding dormers, and a mansard roof; this was part of Kahn's efforts to create a building resembling \"an elegant Parisian avenue\". The roof is clad with slate, and it contains stone partitions that delineate the former boundaries of each storefront. There is a brick penthouse structure above the four southernmost pavilions, as well as a metal structure connecting the brick penthouse to the northern pavilion.\nOriginally, almost all of the structures had simple entrances and large display windows, except for the northernmost storefront. At Edwin Goodman's request, the northernmost structure contained rusticated marble blocks, French-style ornament, and a round archway. Over the years, the lowest two stories have been modified several times. The modern store has 35 ground-floor storefront display windows, which were installed during a 1984 renovation, replacing smaller windows. The storefront windows w"
+  }
+ },
+ "heights": {
+  "layout": 47.5,
+  "osm": 48.0,
+  "parts": 200.0
+ }
+}

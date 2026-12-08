@@ -1,0 +1,270 @@
+{
+ "building": "b1636",
+ "name": "",
+ "osmRef": "way/265312768",
+ "layout": {
+  "xz": [
+   -227.7,
+   25.0
+  ],
+  "heightM": 31.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    7.5,
+    -13.5
+   ],
+   [
+    -12.5,
+    -24.5
+   ],
+   [
+    -27.5,
+    2.0
+   ],
+   [
+    12.5,
+    24.5
+   ],
+   [
+    23.0,
+    6.0
+   ],
+   [
+    3.0,
+    -5.0
+   ]
+  ],
+  "areaM2": 1187
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "525",
+  "addr:street": "West 42nd Street",
+  "building": "yes",
+  "height": "13.1",
+  "building:colour": "#AD9082",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/311930130",
+   "poly": [
+    [
+     12.89,
+     13.98
+    ],
+    [
+     11.67,
+     16.17
+    ],
+    [
+     5.39,
+     12.7
+    ],
+    [
+     7.63,
+     8.66
+    ],
+    [
+     8.93,
+     9.38
+    ],
+    [
+     12.37,
+     3.18
+    ],
+    [
+     18.48,
+     6.55
+    ],
+    [
+     21.98,
+     8.47
+    ],
+    [
+     17.51,
+     16.52
+    ],
+    [
+     14.02,
+     14.6
+    ]
+   ],
+   "top": 60.6,
+   "min": 0.0,
+   "areaM2": 122,
+   "roof_shape": "flat",
+   "colour": "#AC7B6A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/311930133",
+   "poly": [
+    [
+     18.48,
+     6.55
+    ],
+    [
+     12.37,
+     3.18
+    ],
+    [
+     1.98,
+     -2.53
+    ],
+    [
+     -5.69,
+     11.3
+    ],
+    [
+     10.8,
+     20.39
+    ],
+    [
+     14.02,
+     14.6
+    ]
+   ],
+   "top": 56.0,
+   "min": 0.0,
+   "areaM2": 298,
+   "roof_shape": "flat",
+   "colour": "#AC7B6A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/311930135",
+   "poly": [
+    [
+     10.8,
+     20.39
+    ],
+    [
+     14.3,
+     22.32
+    ],
+    [
+     17.51,
+     16.52
+    ],
+    [
+     21.98,
+     8.47
+    ],
+    [
+     18.48,
+     6.55
+    ],
+    [
+     14.02,
+     14.6
+    ]
+   ],
+   "top": 56.0,
+   "min": 0.0,
+   "areaM2": 63,
+   "roof_shape": "flat",
+   "colour": "#D7D2C8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/311930131",
+   "poly": [
+    [
+     10.8,
+     20.39
+    ],
+    [
+     9.21,
+     23.25
+    ],
+    [
+     12.71,
+     25.17
+    ],
+    [
+     14.3,
+     22.32
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 13,
+   "roof_shape": "flat",
+   "colour": "#D7D2C8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/311930132",
+   "poly": [
+    [
+     10.8,
+     20.39
+    ],
+    [
+     -5.69,
+     11.3
+    ],
+    [
+     -7.28,
+     14.17
+    ],
+    [
+     9.21,
+     23.25
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 62,
+   "roof_shape": "flat",
+   "colour": "#AC7B6A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/311930134",
+   "poly": [
+    [
+     2.94,
+     -4.26
+    ],
+    [
+     1.98,
+     -2.53
+    ],
+    [
+     12.37,
+     3.18
+    ],
+    [
+     18.48,
+     6.55
+    ],
+    [
+     21.98,
+     8.47
+    ],
+    [
+     22.93,
+     6.75
+    ]
+   ],
+   "top": 12.0,
+   "min": 0.0,
+   "areaM2": 45,
+   "roof_shape": "flat",
+   "colour": "#AC7B6A",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.51,
+ "partsTopM": 60.6,
+ "heights": {
+  "layout": 31.5,
+  "osm": 13.1,
+  "parts": 60.6
+ }
+}

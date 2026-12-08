@@ -1,0 +1,71 @@
+{
+ "id": "sky_house",
+ "building": "b257",
+ "name": "Sky House",
+ "address": "11 East 29th Street",
+ "replaces": [
+  "b257"
+ ],
+ "heightM": 134.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6f8a98",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     23.5,
+     -18.5
+    ],
+    [
+     3.0,
+     -29.5
+    ],
+    [
+     -11.5,
+     -3.5
+    ],
+    [
+     -1.0,
+     2.5
+    ],
+    [
+     4.5,
+     -8.0
+    ],
+    [
+     6.5,
+     -6.5
+    ],
+    [
+     -6.5,
+     17.0
+    ],
+    [
+     -12.0,
+     14.0
+    ],
+    [
+     -16.5,
+     22.5
+    ],
+    [
+     -3.0,
+     30.0
+    ]
+   ],
+   "min": 0,
+   "top": 134.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/158858760"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

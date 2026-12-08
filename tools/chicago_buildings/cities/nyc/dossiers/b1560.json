@@ -1,0 +1,97 @@
+{
+ "building": "b1560",
+ "name": "The Woodstock Hotel",
+ "osmRef": "relation/3576199",
+ "layout": {
+  "xz": [
+   -29.8,
+   113.0
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -13.0,
+    -4.0
+   ],
+   [
+    3.5,
+    -33.5
+   ],
+   [
+    -22.5,
+    -47.5
+   ],
+   [
+    -52.0,
+    6.0
+   ],
+   [
+    2.5,
+    36.0
+   ],
+   [
+    10.5,
+    21.5
+   ],
+   [
+    16.0,
+    25.0
+   ],
+   [
+    22.0,
+    14.5
+   ],
+   [
+    36.5,
+    22.5
+   ],
+   [
+    38.0,
+    20.0
+   ],
+   [
+    18.5,
+    9.5
+   ],
+   [
+    33.0,
+    -17.0
+   ],
+   [
+    12.5,
+    -28.5
+   ],
+   [
+    -4.0,
+    1.0
+   ],
+   [
+    -1.0,
+    3.0
+   ],
+   [
+    -17.0,
+    -6.0
+   ]
+  ],
+  "areaM2": 3638
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Woodstock Hotel",
+  "addr:housenumber": "127",
+  "addr:street": "West 43rd Street",
+  "building": "yes",
+  "height": "46.1",
+  "website": "https://www.projectfind.org/woodstock",
+  "amenity": "social_facility"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 34.0,
+  "osm": 46.1
+ }
+}

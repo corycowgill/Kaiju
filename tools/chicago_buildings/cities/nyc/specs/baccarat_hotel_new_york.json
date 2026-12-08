@@ -1,0 +1,47 @@
+{
+ "id": "baccarat_hotel_new_york",
+ "building": "b114",
+ "name": "Baccarat Hotel New York",
+ "address": "28 West 53rd Street",
+ "replaces": [
+  "b114"
+ ],
+ "heightM": 185.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.26,
+     -17.2
+    ],
+    [
+     20.88,
+     2.01
+    ],
+    [
+     9.56,
+     21.97
+    ],
+    [
+     -24.57,
+     2.76
+    ]
+   ],
+   "min": 0.0,
+   "top": 185.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/162755457"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,57 @@
+{
+ "building": "b669",
+ "name": "Grayson",
+ "osmRef": "way/265301882",
+ "layout": {
+  "xz": [
+   -14.9,
+   210.2
+  ],
+  "heightM": 75.0,
+  "levels": 21,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -25.0,
+    1.0
+   ],
+   [
+    13.0,
+    20.5
+   ],
+   [
+    20.5,
+    4.5
+   ],
+   [
+    -1.0,
+    -6.5
+   ],
+   [
+    2.0,
+    -13.5
+   ],
+   [
+    -12.5,
+    -21.5
+   ]
+  ],
+  "areaM2": 876
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Grayson",
+  "addr:housenumber": "30",
+  "addr:street": "West 39th Street",
+  "building": "yes",
+  "height": "17.2",
+  "website": "https://www.hyatt.com/unbound-collection/en-US/nycub-grayson-hotel",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 75.0,
+  "osm": 17.2
+ }
+}

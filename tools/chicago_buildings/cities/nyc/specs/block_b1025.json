@@ -1,0 +1,98 @@
+{
+ "id": "block_b1025",
+ "building": "b1025",
+ "name": "930 5th Avenue",
+ "address": "930 5th Avenue",
+ "replaces": [
+  "b1025"
+ ],
+ "heightM": 64.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a0705a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.0,
+     -12.5
+    ],
+    [
+     9.5,
+     -16.5
+    ],
+    [
+     17.5,
+     -12.0
+    ],
+    [
+     23.0,
+     -22.5
+    ],
+    [
+     -3.5,
+     -37.5
+    ],
+    [
+     -33.5,
+     17.0
+    ],
+    [
+     3.5,
+     37.5
+    ],
+    [
+     12.5,
+     21.5
+    ],
+    [
+     10.0,
+     20.5
+    ],
+    [
+     16.0,
+     9.0
+    ],
+    [
+     3.5,
+     2.0
+    ],
+    [
+     -3.5,
+     14.5
+    ],
+    [
+     -10.5,
+     10.5
+    ],
+    [
+     -2.0,
+     -3.5
+    ],
+    [
+     11.0,
+     3.5
+    ],
+    [
+     16.5,
+     -6.5
+    ]
+   ],
+   "min": 0,
+   "top": 64.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266894771",
+  "Wikidata Q4645866",
+  "Wikipedia: 930 Fifth Avenue"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

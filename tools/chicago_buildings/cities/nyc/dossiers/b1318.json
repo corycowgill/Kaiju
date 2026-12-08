@@ -1,0 +1,123 @@
+{
+ "building": "b1318",
+ "name": "Ford Foundation Center for Social Justice",
+ "osmRef": "way/265517922",
+ "layout": {
+  "xz": [
+   203.0,
+   259.9
+  ],
+  "heightM": 43.0,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    19.0,
+    -16.0
+   ],
+   [
+    -28.0,
+    -42.5
+   ],
+   [
+    -53.5,
+    3.5
+   ],
+   [
+    -6.0,
+    29.5
+   ],
+   [
+    9.5,
+    1.5
+   ],
+   [
+    27.5,
+    11.0
+   ],
+   [
+    31.0,
+    4.5
+   ],
+   [
+    26.5,
+    1.5
+   ],
+   [
+    32.0,
+    -6.5
+   ],
+   [
+    36.0,
+    -4.5
+   ],
+   [
+    31.5,
+    3.5
+   ],
+   [
+    45.0,
+    11.0
+   ],
+   [
+    52.5,
+    -3.0
+   ],
+   [
+    21.5,
+    -21.0
+   ]
+  ],
+  "areaM2": 3535
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Ford Foundation Center for Social Justice",
+  "old_name": "Ford Foundation Building",
+  "addr:housenumber": "320",
+  "addr:street": "East 43rd Street",
+  "building": "commercial",
+  "height": "47.4",
+  "building:levels": "12",
+  "wikidata": "Q5467785"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5467785",
+  "label": "Ford Foundation Center for Social Justice",
+  "description": "office building in Manhattan, New York",
+  "year": "1968",
+  "architect": [
+   "Kevin Roche"
+  ],
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "Ford foundation building 1.JPG"
+  ],
+  "commonsCategory": "Ford Foundation Building",
+  "enwiki": "Ford Foundation Center for Social Justice"
+ },
+ "wikipedia": {
+  "title": "Ford Foundation Center for Social Justice",
+  "infoboxImage": "Ford Foundation Building (51921997207).jpg",
+  "infobox": {
+   "architect": "Kevin Roche (building architect), Dan Kiley (landscape architect)",
+   "architecture_firm": "Roche-Dinkeloo",
+   "architectural_style": "Late Modernism",
+   "floor_count": "12",
+   "completion_date": "1967"
+  },
+  "lead": "The Ford Foundation Center for Social Justice (also known as 320 East 43rd Street, 321 East 42nd Street, or the Ford Foundation Building) is a 12-story office building in East Midtown Manhattan, New York City, United States. Completed in 1967, it was designed in the late modernist style by architect Kevin Roche and engineering partner John Dinkeloo of Roche-Dinkeloo. The building was commissioned as the headquarters of the Ford Foundation, the largest private foundation in the United States when the edifice was constructed.\n\nThe building is a glass-and-steel cube held up by piers made of concrete, clad with Dakota granite. The main entrance is along 43rd Street, and there is a secondary entrance on 42nd Street. Dan Kiley was the landscape architect for the large public atrium inside, the first such space in an office building in Manhattan; it includes trees, shrubs, vines, and other plants. Most of the building's offices are north and west of the atrium and are visible from other offices.\n\nCommissioned after Henry Heald became the Ford Foundation's president, the structure was developed on the former site of the Hospital for the Ruptured and Crippled. Final plans for the Ford Foundation Building were announced in September 1964, and the building was formally dedicated on December 8, 1967. The building underwent a major renovation and restoration between 2015 and 2018, and it was renamed the \"Ford Foundation Center for Social Justice\". The structure received critical acclaim for its design following both completion and renovation, and the New York City Landmarks Preservation Commission has designated the building and its atrium as city landmarks.",
+  "sections": {
+   "Architecture": "The Ford Foundation Center for Social Justice is 12 stories high and reaches . It was designed by Eero Saarinen Associates (renamed Roche-Dinkeloo in 1966), composed of Kevin Roche and John Dinkeloo, who took over the firm after its namesake, their former boss Eero Saarinen, died in 1961. Roche was involved primarily in design, while Dinkeloo oversaw the construction. Turner Construction was the contractor for the building. Cosentini Associates were the mechanical engineers, Severud Associates were the structural engineers, Michael J. Kodaras was the acoustic consultant, and Warren Platner was the interior-design adviser; Eugene Festa and Philip Kinsella were also hired to advise on the design. In a 1988 book, the historians Richard Berenholtz and Donald Reynolds wrote that the building was, stylistically, \"a thematic descendant of the eighteenth- and nineteenth-century Anglo-Chinois garden and of the Victorian conservatory\".\nThe building is set back about behind the lot line. Its 12-story height was chosen because that was the same height as the second-lowest setback on the adjacent office tower on 42nd Street. The design was intended to highlight the Ford Foundation Building as the eastern terminus of the succession of commercial structures along 42nd Street's northern sidewalk. The building could have been built up to times its ultimate size, thus providing more office space that could be rented. Zoning regulations allowed the building to rise as much as before a setback w",
+   "Facade": "The facade includes concrete piers and walls, which are used primarily in support structures. The concrete is covered with gray-pink or mahogany South Dakota granite, supplied by the John Swenson Granite Company of New Hampshire. There are three granite piers, oriented northwest–southeast at a 45-degree angle to the street, which were intended to give visitors the impression that they were \"partially in the building\" even before entering. The facade also uses Cor-Ten steel, particularly in sections of the building that overhang other spaces. The steel was allowed to weather to a deep tan color. Although the designers had originally intended to use reinforced concrete, the high cost of that material prompted them to use Cor-Ten steel; at the time, the city's fire-safety codes did not allow the use of exposed structural steel. Interspersed between the steel beams are 60,000 glass panes, which cover . These materials were said to \"harmonize\" with Tudor City's red-brick facades; although Roche criticized Tudor City as \"a phony piece of stage-set architecture\", he still perceived the setting as \"a fairly nice character\".\nThe southern elevation is on 42nd Street. The western part of this elevation is a windowless granite slab. The eastern portion consists of two large granite piers: one at the center of the facade and one at the southeastern corner. On the eastern section of the facade, the first through tenth stories have a recessed glass wall; the eleventh and twelfth stories are"
+  }
+ },
+ "heights": {
+  "layout": 43.0,
+  "osm": 47.4
+ }
+}

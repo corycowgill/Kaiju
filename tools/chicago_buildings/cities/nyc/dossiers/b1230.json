@@ -1,0 +1,301 @@
+{
+ "building": "b1230",
+ "name": "IAC Building",
+ "osmRef": "way/264627658",
+ "layout": {
+  "xz": [
+   -416.9,
+   353.7
+  ],
+  "heightM": 46.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    0.5,
+    -27.0
+   ],
+   [
+    -7.0,
+    -33.0
+   ],
+   [
+    -16.0,
+    -36.0
+   ],
+   [
+    -13.5,
+    -28.0
+   ],
+   [
+    -18.0,
+    -25.0
+   ],
+   [
+    -16.0,
+    -15.5
+   ],
+   [
+    -19.5,
+    -14.0
+   ],
+   [
+    -17.5,
+    -4.0
+   ],
+   [
+    -21.0,
+    -2.5
+   ],
+   [
+    -19.5,
+    7.5
+   ],
+   [
+    -22.5,
+    9.5
+   ],
+   [
+    -22.5,
+    15.0
+   ],
+   [
+    -22.0,
+    17.0
+   ],
+   [
+    -17.5,
+    19.0
+   ],
+   [
+    -5.0,
+    22.0
+   ],
+   [
+    -3.5,
+    27.0
+   ],
+   [
+    10.0,
+    35.0
+   ],
+   [
+    19.0,
+    19.0
+   ],
+   [
+    4.5,
+    11.0
+   ],
+   [
+    6.0,
+    9.5
+   ],
+   [
+    7.5,
+    1.5
+   ],
+   [
+    12.5,
+    -2.5
+   ],
+   [
+    11.5,
+    -5.0
+   ],
+   [
+    21.0,
+    -20.5
+   ],
+   [
+    7.5,
+    -28.0
+   ]
+  ],
+  "areaM2": 1807
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "IAC Building",
+  "building": "yes",
+  "height": "25",
+  "start_date": "2007",
+  "building:colour": "#D2D3CF",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q3146488"
+ },
+ "parts": [
+  {
+   "osm": "way/288798483",
+   "poly": [
+    [
+     -9.02,
+     -28.47
+    ],
+    [
+     -14.87,
+     -20.89
+    ],
+    [
+     -13.69,
+     -17.65
+    ],
+    [
+     -16.29,
+     -9.07
+    ],
+    [
+     -14.87,
+     -7.57
+    ],
+    [
+     -18.13,
+     1.84
+    ],
+    [
+     -16.71,
+     5.33
+    ],
+    [
+     -13.45,
+     8.59
+    ],
+    [
+     -9.6,
+     6.67
+    ],
+    [
+     -6.18,
+     12.41
+    ],
+    [
+     -3.08,
+     17.49
+    ],
+    [
+     -1.41,
+     14.83
+    ],
+    [
+     4.27,
+     23.66
+    ],
+    [
+     8.87,
+     20.16
+    ],
+    [
+     10.04,
+     18.41
+    ],
+    [
+     10.54,
+     16.24
+    ],
+    [
+     2.15,
+     10.43
+    ],
+    [
+     5.35,
+     4.46
+    ],
+    [
+     6.62,
+     -4.06
+    ],
+    [
+     11.84,
+     -8.27
+    ],
+    [
+     11.13,
+     -10.1
+    ],
+    [
+     10.04,
+     -13.1
+    ],
+    [
+     9.16,
+     -15.68
+    ],
+    [
+     8.75,
+     -17.72
+    ],
+    [
+     8.2,
+     -21.17
+    ],
+    [
+     4.24,
+     -22.27
+    ],
+    [
+     0.94,
+     -23.09
+    ],
+    [
+     -2.02,
+     -24.34
+    ],
+    [
+     -5.5,
+     -25.98
+    ]
+   ],
+   "top": 46.0,
+   "min": 0.0,
+   "areaM2": 902,
+   "roof_shape": "flat",
+   "colour": "#D2D3CF",
+   "material": "glass",
+   "roof_colour": "#D0CFBB"
+  }
+ ],
+ "partsCoverage": 0.5,
+ "partsTopM": 46.0,
+ "wikidata": {
+  "id": "Q3146488",
+  "label": "IAC Building",
+  "description": "office building in Manhattan, New York City",
+  "heightM": [
+   44.0
+  ],
+  "floors": [
+   10
+  ],
+  "year": "2007",
+  "architect": [
+   "Frank Gehry",
+   "Adamson Associates"
+  ],
+  "style": [
+   "deconstructivism"
+  ],
+  "images": [
+   "Edificio IAC InterActiveCorp.JPG"
+  ],
+  "commonsCategory": "IAC Building",
+  "enwiki": "IAC Building"
+ },
+ "wikipedia": {
+  "title": "IAC Building",
+  "infoboxImage": "People Incorporated - IAC Building (55379880647).jpg",
+  "infobox": {
+   "architect": "Frank Gehry, Adamson Associates (as architect of record)",
+   "floor_count": "10",
+   "completion_date": "2007"
+  },
+  "lead": "__NOTOC__\nThe IAC Building is the headquarters of the media company IAC at 555 West 18th Street on the northeast corner of Eleventh Avenue in the Chelsea neighborhood of Manhattan, New York City. Designed by Frank Gehry and completed in 2007, it was Gehry's first full-building design in New York City and featured the world's largest high definition screen at the time in its lobby.\n\nReminiscent of several other Gehry designs, the building appears to consist of two major levels: a large base of twisted tower-sections packed together like the cells of a bee hive, with a second bundle of lesser diameter sitting on top of the first. The cell units have the appearance of sails skinned over the skeleton of the building. The full-height windows fade from clear to white on the top and bottom edges of each story. The overall impression is of two very tall stories, which belies its actual 10-story structure. Vanity Fair commented that the building is perhaps one of the world's most attractive office buildings. Barry Diller, the head of IAC who was intimately involved with the project, mandated that the facade be covered in smooth glass rather than wrinkling titanium, as Gehry had originally planned. Diller said he chose Gehry to design the building because he wanted a space where workers \"could collaborate and be in an open atmosphere\" which he did not think could be done as easily in a typical boxy building.\n\nIAC purchased the land under the building in 2023 for $80 million."
+ },
+ "heights": {
+  "layout": 46.5,
+  "osm": 25.0,
+  "parts": 46.0,
+  "wikidata": 44.0
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "id": "block_b1508",
+ "building": "b1508",
+ "name": "420 East 64th Street",
+ "address": "420 East 64th Street",
+ "replaces": [
+  "b1508"
+ ],
+ "heightM": 36.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b9a0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -39.5,
+     -14.0
+    ],
+    [
+     -36.5,
+     -12.5
+    ],
+    [
+     -38.0,
+     -9.5
+    ],
+    [
+     -8.0,
+     7.5
+    ],
+    [
+     -6.0,
+     4.5
+    ],
+    [
+     -0.5,
+     8.0
+    ],
+    [
+     -2.0,
+     10.5
+    ],
+    [
+     28.5,
+     27.5
+    ],
+    [
+     30.0,
+     24.5
+    ],
+    [
+     33.0,
+     26.0
+    ],
+    [
+     40.5,
+     12.5
+    ],
+    [
+     27.0,
+     5.0
+    ],
+    [
+     27.5,
+     3.0
+    ],
+    [
+     14.0,
+     -4.5
+    ],
+    [
+     13.0,
+     -3.0
+    ],
+    [
+     -4.0,
+     -12.0
+    ],
+    [
+     -3.0,
+     -14.0
+    ],
+    [
+     -32.0,
+     -27.5
+    ]
+   ],
+   "min": 0,
+   "top": 36.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266234910"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

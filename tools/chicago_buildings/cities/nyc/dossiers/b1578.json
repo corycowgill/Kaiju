@@ -1,0 +1,45 @@
+{
+ "building": "b1578",
+ "name": "",
+ "osmRef": "way/1278212313",
+ "layout": {
+  "xz": [
+   -216.0,
+   -117.3
+  ],
+  "heightM": 33.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -26.5,
+    21.0
+   ],
+   [
+    -3.5,
+    33.5
+   ],
+   [
+    26.5,
+    -21.0
+   ],
+   [
+    4.0,
+    -33.5
+   ]
+  ],
+  "areaM2": 1618
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "622",
+  "addr:street": "West 51st Street",
+  "building": "yes",
+  "building:levels": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 33.5
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "building": "b412",
+ "name": "",
+ "osmRef": "way/265458948",
+ "layout": {
+  "xz": [
+   295.3,
+   162.6
+  ],
+  "heightM": 109.0,
+  "levels": 30,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -3.0,
+    15.0
+   ],
+   [
+    12.5,
+    -10.5
+   ],
+   [
+    2.5,
+    -16.0
+   ],
+   [
+    -12.0,
+    10.5
+   ]
+  ],
+  "areaM2": 322
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "404",
+  "addr:street": "East 51st Street",
+  "building": "yes",
+  "height": "108.7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 109.0,
+  "osm": 108.7
+ }
+}

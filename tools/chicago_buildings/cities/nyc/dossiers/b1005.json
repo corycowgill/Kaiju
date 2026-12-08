@@ -1,0 +1,113 @@
+{
+ "building": "b1005",
+ "name": "",
+ "osmRef": "way/269227117",
+ "layout": {
+  "xz": [
+   70.0,
+   -266.8
+  ],
+  "heightM": 55.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -26.5,
+    0.5
+   ],
+   [
+    13.5,
+    22.5
+   ],
+   [
+    18.5,
+    13.5
+   ],
+   [
+    4.5,
+    5.5
+   ],
+   [
+    6.5,
+    2.0
+   ],
+   [
+    18.0,
+    8.5
+   ],
+   [
+    24.0,
+    -2.5
+   ],
+   [
+    8.0,
+    -11.5
+   ],
+   [
+    4.5,
+    -4.5
+   ],
+   [
+    1.5,
+    -6.0
+   ],
+   [
+    5.5,
+    -13.0
+   ],
+   [
+    -10.5,
+    -22.0
+   ],
+   [
+    -16.5,
+    -11.0
+   ],
+   [
+    -5.0,
+    -4.5
+   ],
+   [
+    -7.0,
+    -1.0
+   ],
+   [
+    -21.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 1004
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "1",
+  "addr:street": "West 67th Street",
+  "building": "apartments",
+  "height": "55.2",
+  "building:levels": "17",
+  "wikidata": "Q45193626"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q45193626",
+  "label": "Hotel des Artistes",
+  "description": "apartment building in Manhattan, New York City, New York, United States",
+  "images": [
+   "Hotel des Artistes jeh.JPG"
+  ],
+  "enwiki": "Hotel des Artistes"
+ },
+ "wikipedia": {
+  "title": "Hotel des Artistes",
+  "infoboxImage": "Hotel des Artistes jeh.JPG",
+  "infobox": {
+   "architect": "George Mort Pollard"
+  },
+  "lead": "Hotel des Artistes is a historic residential building located at 1 West 67th Street, near Central Park West, on the Upper West Side of Manhattan in New York City, United States. Completed in 1917, the ornate 17-story, 119-unit Gothic-style building has been home to a long list of writers, artists, and politicians over the years. It is a contributing property to the West 67th Street Artists' Colony Historic District, listed on the National Register of Historic Places."
+ },
+ "heights": {
+  "layout": 55.0,
+  "osm": 55.2
+ }
+}

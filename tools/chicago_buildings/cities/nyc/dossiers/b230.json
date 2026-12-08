@@ -1,0 +1,122 @@
+{
+ "building": "b230",
+ "name": "Dillon, Read & Company Building",
+ "osmRef": "way/146109229",
+ "layout": {
+  "xz": [
+   163.4,
+   22.6
+  ],
+  "heightM": 140.0,
+  "levels": 39,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    21.0,
+    -9.0
+   ],
+   [
+    -3.0,
+    -23.0
+   ],
+   [
+    -21.5,
+    9.5
+   ],
+   [
+    3.0,
+    23.0
+   ]
+  ],
+  "areaM2": 1033
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Dillon, Read & Company Building",
+  "addr:housenumber": "535",
+  "addr:street": "Madison Avenue",
+  "building": "yes",
+  "height": "110",
+  "start_date": "1982",
+  "building:colour": "#828E8C",
+  "roof:shape": "flat",
+  "website": "https://www.535mad.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/146109245",
+   "poly": [
+    [
+     -14.44,
+     -1.6
+    ],
+    [
+     -2.99,
+     -21.94
+    ],
+    [
+     21.18,
+     -8.29
+    ],
+    [
+     2.82,
+     23.98
+    ],
+    [
+     -7.71,
+     18.14
+    ]
+   ],
+   "top": 141.0,
+   "min": 0.0,
+   "areaM2": 922,
+   "roof_shape": "flat",
+   "colour": "#828E8C",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/146109229",
+   "poly": [
+    [
+     2.82,
+     23.98
+    ],
+    [
+     -7.71,
+     18.14
+    ],
+    [
+     -21.33,
+     10.36
+    ],
+    [
+     -14.44,
+     -1.6
+    ],
+    [
+     -2.99,
+     -21.94
+    ],
+    [
+     21.18,
+     -8.29
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 1030,
+   "roof_shape": "flat",
+   "colour": "#828E8C",
+   "roof_material": "concrete",
+   "name": "Dillon, Read & Company Building"
+  }
+ ],
+ "partsCoverage": 1.89,
+ "partsTopM": 141.0,
+ "heights": {
+  "layout": 140.0,
+  "osm": 110.0,
+  "parts": 141.0
+ }
+}

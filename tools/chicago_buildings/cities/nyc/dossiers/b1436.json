@@ -1,0 +1,46 @@
+{
+ "building": "b1436",
+ "name": "",
+ "osmRef": "way/269211281",
+ "layout": {
+  "xz": [
+   -78.8,
+   -240.7
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -34.0,
+    -1.5
+   ],
+   [
+    19.0,
+    28.0
+   ],
+   [
+    34.0,
+    1.5
+   ],
+   [
+    -19.0,
+    -27.5
+   ]
+  ],
+  "areaM2": 1830
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "211",
+  "addr:street": "West 61st Street",
+  "building": "school",
+  "height": "37.9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 38.0,
+  "osm": 37.9
+ }
+}

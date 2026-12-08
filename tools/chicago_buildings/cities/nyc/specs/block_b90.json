@@ -1,0 +1,117 @@
+{
+ "id": "block_b90",
+ "building": "b90",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b90"
+ ],
+ "heightM": 201.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.0,
+     6.03
+    ],
+    [
+     -14.85,
+     3.96
+    ],
+    [
+     -6.24,
+     -11.55
+    ],
+    [
+     6.28,
+     -4.66
+    ],
+    [
+     13.8,
+     -0.5
+    ],
+    [
+     11.23,
+     4.13
+    ],
+    [
+     5.19,
+     15.01
+    ],
+    [
+     4.05,
+     17.06
+    ]
+   ],
+   "min": 0.0,
+   "top": 201.0
+  },
+  {
+   "poly": [
+    [
+     -17.84,
+     2.32
+    ],
+    [
+     -7.26,
+     -16.76
+    ],
+    [
+     8.25,
+     -8.22
+    ],
+    [
+     6.28,
+     -4.66
+    ],
+    [
+     -6.24,
+     -11.55
+    ],
+    [
+     -14.85,
+     3.96
+    ]
+   ],
+   "min": 0.0,
+   "top": 16.0
+  },
+  {
+   "poly": [
+    [
+     5.19,
+     15.01
+    ],
+    [
+     11.23,
+     4.13
+    ],
+    [
+     14.98,
+     6.19
+    ],
+    [
+     8.94,
+     17.08
+    ]
+   ],
+   "min": 0.0,
+   "top": 16.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265042508",
+  "Wikidata Q30752990",
+  "Wikipedia: 277 Fifth Avenue"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

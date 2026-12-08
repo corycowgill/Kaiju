@@ -1,0 +1,144 @@
+{
+ "id": "block_b144",
+ "building": "b144",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b144"
+ ],
+ "heightM": 166.9,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#d8d4c8",
+  "glass": "#2f353b",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -0.89,
+     26.93
+    ],
+    [
+     4.94,
+     16.46
+    ],
+    [
+     15.67,
+     -2.75
+    ],
+    [
+     21.9,
+     -13.92
+    ],
+    [
+     -5.63,
+     -29.13
+    ],
+    [
+     -6.64,
+     -27.3
+    ],
+    [
+     -13.17,
+     -15.26
+    ],
+    [
+     -17.27,
+     -7.87
+    ],
+    [
+     -24.81,
+     5.61
+    ],
+    [
+     -26.57,
+     8.76
+    ],
+    [
+     -28.27,
+     11.79
+    ]
+   ],
+   "min": 0.0,
+   "top": 166.9
+  },
+  {
+   "poly": [
+    [
+     -6.64,
+     -27.3
+    ],
+    [
+     -14.95,
+     -31.89
+    ],
+    [
+     -21.61,
+     -19.99
+    ],
+    [
+     -13.17,
+     -15.26
+    ]
+   ],
+   "min": 0.0,
+   "top": 60.0
+  },
+  {
+   "poly": [
+    [
+     15.67,
+     -2.75
+    ],
+    [
+     31.07,
+     5.76
+    ],
+    [
+     20.37,
+     24.97
+    ],
+    [
+     4.94,
+     16.46
+    ]
+   ],
+   "min": 0.0,
+   "top": 60.0
+  },
+  {
+   "poly": [
+    [
+     -18.98,
+     -37.76
+    ],
+    [
+     -13.41,
+     -34.65
+    ],
+    [
+     -14.18,
+     -33.25
+    ],
+    [
+     -19.77,
+     -36.36
+    ]
+   ],
+   "min": 12.0,
+   "top": 69.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266010394"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

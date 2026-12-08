@@ -1,0 +1,439 @@
+{
+ "building": "b152",
+ "name": "DuMont Building",
+ "osmRef": "way/266010257",
+ "layout": {
+  "xz": [
+   156.8,
+   38.1
+  ],
+  "heightM": 164.5,
+  "levels": 46,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    4.0,
+    -0.5
+   ],
+   [
+    -18.5,
+    -13.5
+   ],
+   [
+    -27.5,
+    2.5
+   ],
+   [
+    13.0,
+    24.5
+   ],
+   [
+    28.0,
+    -2.0
+   ],
+   [
+    10.0,
+    -11.5
+   ]
+  ],
+  "areaM2": 1080
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "DuMont Building",
+  "addr:housenumber": "515",
+  "addr:street": "Madison Avenue",
+  "building": "yes",
+  "start_date": "1931",
+  "wikidata": "Q5309993"
+ },
+ "parts": [
+  {
+   "osm": "way/261731792",
+   "poly": [
+    [
+     10.37,
+     -10.81
+    ],
+    [
+     7.49,
+     -5.66
+    ],
+    [
+     6.4,
+     -3.7
+    ],
+    [
+     4.19,
+     0.23
+    ],
+    [
+     2.93,
+     2.48
+    ],
+    [
+     20.41,
+     12.24
+    ],
+    [
+     23.91,
+     6.01
+    ],
+    [
+     26.82,
+     0.79
+    ],
+    [
+     27.88,
+     -1.09
+    ],
+    [
+     13.91,
+     -8.85
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 305,
+   "roof_shape": "flat",
+   "colour": "#D1CBB7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291737183",
+   "poly": [
+    [
+     4.19,
+     0.23
+    ],
+    [
+     -5.51,
+     -5.2
+    ],
+    [
+     -9.87,
+     2.63
+    ],
+    [
+     -0.13,
+     8.0
+    ],
+    [
+     2.93,
+     2.48
+    ]
+   ],
+   "top": 86.0,
+   "min": 0.0,
+   "areaM2": 99,
+   "roof_shape": "flat",
+   "colour": "#D1CBB7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291737182",
+   "poly": [
+    [
+     2.93,
+     2.48
+    ],
+    [
+     -0.13,
+     8.0
+    ],
+    [
+     17.35,
+     17.78
+    ],
+    [
+     20.41,
+     12.24
+    ]
+   ],
+   "top": 83.0,
+   "min": 0.0,
+   "areaM2": 127,
+   "roof_shape": "flat",
+   "colour": "#D1CBB7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291737181",
+   "poly": [
+    [
+     17.35,
+     17.78
+    ],
+    [
+     16.12,
+     20.1
+    ],
+    [
+     -1.41,
+     10.31
+    ],
+    [
+     -0.13,
+     8.0
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 53,
+   "roof_shape": "flat",
+   "colour": "#D1CBB7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291737184",
+   "poly": [
+    [
+     -8.21,
+     6.56
+    ],
+    [
+     -9.35,
+     8.6
+    ],
+    [
+     -18.86,
+     3.35
+    ],
+    [
+     -12.09,
+     -8.83
+    ],
+    [
+     -9.87,
+     -7.61
+    ],
+    [
+     -15.51,
+     2.53
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 55,
+   "roof_shape": "flat",
+   "colour": "#D1CBB7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291737179",
+   "poly": [
+    [
+     -14.51,
+     -10.19
+    ],
+    [
+     -22.25,
+     3.71
+    ],
+    [
+     -8.0,
+     11.6
+    ],
+    [
+     -7.1,
+     9.98
+    ],
+    [
+     14.96,
+     22.18
+    ],
+    [
+     16.12,
+     20.1
+    ],
+    [
+     -1.41,
+     10.31
+    ],
+    [
+     -8.21,
+     6.56
+    ],
+    [
+     -9.35,
+     8.6
+    ],
+    [
+     -18.86,
+     3.35
+    ],
+    [
+     -12.09,
+     -8.83
+    ]
+   ],
+   "top": 59.0,
+   "min": 0.0,
+   "areaM2": 138,
+   "roof_shape": "flat",
+   "colour": "#D1CBB7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291737187",
+   "poly": [
+    [
+     13.07,
+     25.59
+    ],
+    [
+     14.96,
+     22.18
+    ],
+    [
+     -7.1,
+     9.98
+    ],
+    [
+     -8.0,
+     11.6
+    ],
+    [
+     -22.25,
+     3.71
+    ],
+    [
+     -14.51,
+     -10.19
+    ],
+    [
+     -18.55,
+     -12.4
+    ],
+    [
+     -27.23,
+     3.23
+    ],
+    [
+     -1.08,
+     17.76
+    ],
+    [
+     4.18,
+     20.67
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 213,
+   "roof_shape": "flat",
+   "colour": "#D1CBB7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291737186",
+   "poly": [
+    [
+     10.37,
+     -10.81
+    ],
+    [
+     7.49,
+     -5.66
+    ],
+    [
+     6.4,
+     -3.7
+    ],
+    [
+     23.91,
+     6.01
+    ],
+    [
+     26.82,
+     0.79
+    ],
+    [
+     27.88,
+     -1.09
+    ],
+    [
+     13.91,
+     -8.85
+    ]
+   ],
+   "top": 157.0,
+   "min": 150.0,
+   "areaM2": 163,
+   "roof_shape": "flat",
+   "colour": "#D1CBB7",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291737180",
+   "poly": [
+    [
+     10.88,
+     -9.65
+    ],
+    [
+     26.27,
+     -1.09
+    ],
+    [
+     22.91,
+     4.91
+    ],
+    [
+     7.52,
+     -3.63
+    ]
+   ],
+   "top": 162.0,
+   "min": 157.0,
+   "areaM2": 121,
+   "roof_shape": "hipped",
+   "roof_height": "5",
+   "roof_colour": "#9CAE8C",
+   "roof_material": "copper"
+  }
+ ],
+ "partsCoverage": 0.92,
+ "partsTopM": 162.0,
+ "wikidata": {
+  "id": "Q5309993",
+  "label": "DuMont Building",
+  "description": "office skyscraper in Manhattan, New York",
+  "heightM": [
+   162.0
+  ],
+  "floors": [
+   42
+  ],
+  "year": "1931",
+  "architect": [
+   "J.E.R. Carpenter"
+  ],
+  "style": [
+   "Art Deco"
+  ],
+  "images": [
+   "Dumont-building.jpg"
+  ],
+  "enwiki": "DuMont Building"
+ },
+ "wikipedia": {
+  "title": "DuMont Building",
+  "infoboxImage": "Dumont-building.jpg",
+  "infobox": {
+   "architect": "J.E.R. Carpenter",
+   "architectural_style": "Art Deco, Gothic Revival",
+   "floor_count": "42",
+   "roof": "|top_floor =",
+   "antenna_spire": "|roof =",
+   "completion_date": "1931"
+  },
+  "lead": "The DuMont Building (also known as 515 Madison Avenue) is a 532-foot (162 m) high, 42-story building located at 53rd Street and Madison Avenue in Midtown Manhattan, New York City, United States.\n\nThe building was built in art deco and neo-Gothic style by John H. Carpenter and designed by his brother, architect J.E.R. Carpenter who also designed Lincoln Tower as well as nearly 125 buildings along Fifth Avenue and Park Avenue."
+ },
+ "heights": {
+  "layout": 164.5,
+  "parts": 162.0,
+  "wikidata": 162.0
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "block_b1507",
+ "building": "b1507",
+ "name": "210 East 64th Street",
+ "address": "210 East 64th Street",
+ "replaces": [
+  "b1507"
+ ],
+ "heightM": 38.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc4a8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     34.0,
+     1.5
+    ],
+    [
+     -19.5,
+     -28.0
+    ],
+    [
+     -34.0,
+     -1.5
+    ],
+    [
+     12.5,
+     24.5
+    ],
+    [
+     14.5,
+     21.0
+    ],
+    [
+     21.0,
+     24.5
+    ]
+   ],
+   "min": 0,
+   "top": 38.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266244480"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

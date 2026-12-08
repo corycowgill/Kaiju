@@ -1,0 +1,46 @@
+{
+ "building": "b1045",
+ "name": "",
+ "osmRef": "way/1084899917",
+ "layout": {
+  "xz": [
+   -178.8,
+   126.8
+  ],
+  "heightM": 53.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    31.0,
+    -0.5
+   ],
+   [
+    -15.5,
+    -26.0
+   ],
+   [
+    -31.0,
+    0.0
+   ],
+   [
+    16.5,
+    26.0
+   ]
+  ],
+  "areaM2": 1620
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "345",
+  "addr:street": "West 38th Street",
+  "building": "yes",
+  "height": "55.2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 53.0,
+  "osm": 55.2
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "building": "b1581",
+ "name": "First Church of Christ, Scientist",
+ "osmRef": "way/269227110",
+ "layout": {
+  "xz": [
+   79.4,
+   -269.3
+  ],
+  "heightM": 33.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    22.5,
+    -3.5
+   ],
+   [
+    -9.0,
+    -21.0
+   ],
+   [
+    -22.5,
+    3.5
+   ],
+   [
+    9.0,
+    20.5
+   ]
+  ],
+  "areaM2": 997
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "First Church of Christ, Scientist",
+  "old_name": "Second Church of Christ, Scientist",
+  "building": "yes",
+  "height": "33.6",
+  "wikidata": "Q7443200",
+  "wikipedia": "en:Second Church of Christ, Scientist (Manhattan)",
+  "website": "https://firstchristiansciencechurchnyc.com",
+  "amenity": "place_of_worship"
+ },
+ "parts": [
+  {
+   "osm": "way/332080760",
+   "poly": [
+    [
+     7.37,
+     2.55
+    ],
+    [
+     7.53,
+     0.12
+    ],
+    [
+     6.9,
+     -2.25
+    ],
+    [
+     5.52,
+     -4.27
+    ],
+    [
+     3.56,
+     -5.74
+    ],
+    [
+     1.23,
+     -6.49
+    ],
+    [
+     -1.23,
+     -6.45
+    ],
+    [
+     -3.54,
+     -5.61
+    ],
+    [
+     -5.45,
+     -4.07
+    ],
+    [
+     -6.74,
+     -2.0
+    ],
+    [
+     -7.29,
+     0.36
+    ],
+    [
+     -7.05,
+     2.78
+    ],
+    [
+     -6.03,
+     5.0
+    ],
+    [
+     -4.35,
+     6.76
+    ],
+    [
+     -2.18,
+     7.89
+    ],
+    [
+     0.24,
+     8.26
+    ],
+    [
+     2.64,
+     7.81
+    ],
+    [
+     4.78,
+     6.62
+    ],
+    [
+     6.42,
+     4.8
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 170,
+   "roof_shape": "dome"
+  }
+ ],
+ "partsCoverage": 0.17,
+ "partsTopM": null,
+ "wikidata": {
+  "id": "Q7443200",
+  "label": "Second Church of Christ, Scientist",
+  "description": "church building in Manhattan, United States of America",
+  "style": [
+   "Beaux-Arts",
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "Christian Science CPW 68 jeh crop.jpg"
+  ],
+  "commonsCategory": "Second Church of Christ, Scientist (Manhattan)",
+  "enwiki": "Second Church of Christ, Scientist (Manhattan)"
+ },
+ "wikipedia": {
+  "title": "Second Church of Christ, Scientist (Manhattan)",
+  "infoboxImage": "Second Church of Christ, Scientist CPW 2020 jeh.jpg",
+  "infobox": {
+   "architect": "Frederick R. Comstock"
+  },
+  "lead": "The former Second Church of Christ, Scientist is a historic Christian Science church building located at Central Park West and West 68th Street on the Upper West Side of Manhattan, New York City, within the Central Park West Historic District. The Beaux-Arts building was designed by architect Frederick R. Comstock and constructed in 1899–1901.\n\nIn 2003, Second Church of Christ, Scientist merged with First Church of Christ, Scientist, whose building at 96th Street was later sold to the Crenshaw Christian Center. The merged congregation uses the name First Church of Christ, Scientist and worships at the former Second Church on 68th Street.\n\nThe building was restored beginning in 2005 by Sydness Architects, which planned to clean the facade, reinforce the stained-glass windows, and waterproof the copper dome and illuminate the skylight."
+ },
+ "heights": {
+  "layout": 33.5,
+  "osm": 33.6
+ }
+}

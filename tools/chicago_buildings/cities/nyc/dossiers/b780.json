@@ -1,0 +1,502 @@
+{
+ "building": "b780",
+ "name": "Saks Fifth Avenue",
+ "osmRef": "way/118116797",
+ "layout": {
+  "xz": [
+   102.2,
+   77.1
+  ],
+  "heightM": 66.0,
+  "levels": 18,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    43.0,
+    -11.0
+   ],
+   [
+    -10.0,
+    -41.0
+   ],
+   [
+    -13.5,
+    -39.5
+   ],
+   [
+    -41.0,
+    9.5
+   ],
+   [
+    -40.0,
+    13.0
+   ],
+   [
+    10.5,
+    41.5
+   ],
+   [
+    14.5,
+    34.5
+   ],
+   [
+    16.5,
+    35.5
+   ]
+  ],
+  "areaM2": 3865
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Saks Fifth Avenue",
+  "addr:housenumber": "611",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "height": "55",
+  "start_date": "1924",
+  "building:colour": "#A09279",
+  "roof:shape": "flat",
+  "wikidata": "Q105593077",
+  "wikipedia": "en:Saks Fifth Avenue flagship store",
+  "website": "https://www.saksfifthavenue.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/259718692",
+   "poly": [
+    [
+     23.83,
+     21.24
+    ],
+    [
+     21.52,
+     25.4
+    ],
+    [
+     26.18,
+     27.95
+    ],
+    [
+     28.47,
+     23.78
+    ]
+   ],
+   "top": 95.0,
+   "min": 0.0,
+   "areaM2": 25,
+   "roof_shape": "flat",
+   "colour": "lightgray",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259718693",
+   "poly": [
+    [
+     32.21,
+     6.47
+    ],
+    [
+     29.87,
+     10.6
+    ],
+    [
+     34.49,
+     13.19
+    ],
+    [
+     36.82,
+     9.06
+    ]
+   ],
+   "top": 95.0,
+   "min": 0.0,
+   "areaM2": 25,
+   "colour": "lightgray",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/146261037",
+   "poly": [
+    [
+     40.41,
+     -7.85
+    ],
+    [
+     37.89,
+     -3.25
+    ],
+    [
+     32.21,
+     6.47
+    ],
+    [
+     29.87,
+     10.6
+    ],
+    [
+     23.83,
+     21.24
+    ],
+    [
+     21.52,
+     25.4
+    ],
+    [
+     16.2,
+     35.05
+    ],
+    [
+     13.81,
+     39.13
+    ],
+    [
+     -37.28,
+     11.51
+    ],
+    [
+     -11.49,
+     -35.85
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 3156,
+   "roof_shape": "flat",
+   "colour": "#A09279",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/146261039",
+   "poly": [
+    [
+     41.08,
+     -9.22
+    ],
+    [
+     40.41,
+     -7.85
+    ],
+    [
+     37.89,
+     -3.25
+    ],
+    [
+     32.21,
+     6.47
+    ],
+    [
+     29.87,
+     10.6
+    ],
+    [
+     23.83,
+     21.24
+    ],
+    [
+     21.52,
+     25.4
+    ],
+    [
+     16.2,
+     35.05
+    ],
+    [
+     13.81,
+     39.13
+    ],
+    [
+     13.05,
+     40.55
+    ],
+    [
+     -39.31,
+     12.12
+    ],
+    [
+     -12.1,
+     -37.88
+    ]
+   ],
+   "top": 62.0,
+   "min": 0.0,
+   "areaM2": 3421,
+   "roof_shape": "flat",
+   "colour": "#A09279",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/118116797",
+   "poly": [
+    [
+     -14.29,
+     -39.09
+    ],
+    [
+     -15.67,
+     -36.55
+    ],
+    [
+     -16.24,
+     -35.51
+    ],
+    [
+     -17.56,
+     -33.09
+    ],
+    [
+     -18.15,
+     -32.0
+    ],
+    [
+     -19.44,
+     -29.63
+    ],
+    [
+     -20.04,
+     -28.53
+    ],
+    [
+     -21.29,
+     -26.22
+    ],
+    [
+     -21.9,
+     -25.1
+    ],
+    [
+     -23.21,
+     -22.7
+    ],
+    [
+     -23.83,
+     -21.57
+    ],
+    [
+     -25.16,
+     -19.12
+    ],
+    [
+     -25.67,
+     -18.19
+    ],
+    [
+     -27.01,
+     -15.72
+    ],
+    [
+     -27.62,
+     -14.6
+    ],
+    [
+     -28.89,
+     -12.26
+    ],
+    [
+     -29.48,
+     -11.19
+    ],
+    [
+     -30.84,
+     -8.69
+    ],
+    [
+     -31.45,
+     -7.55
+    ],
+    [
+     -32.64,
+     -5.37
+    ],
+    [
+     -33.3,
+     -4.16
+    ],
+    [
+     -34.63,
+     -1.72
+    ],
+    [
+     -35.27,
+     -0.55
+    ],
+    [
+     -36.57,
+     1.83
+    ],
+    [
+     -37.14,
+     2.89
+    ],
+    [
+     -38.31,
+     5.03
+    ],
+    [
+     -38.93,
+     6.18
+    ],
+    [
+     -40.2,
+     8.51
+    ],
+    [
+     -40.83,
+     9.67
+    ],
+    [
+     -41.47,
+     10.83
+    ],
+    [
+     -40.62,
+     14.26
+    ],
+    [
+     11.73,
+     42.84
+    ],
+    [
+     13.05,
+     40.55
+    ],
+    [
+     13.81,
+     39.13
+    ],
+    [
+     16.2,
+     35.05
+    ],
+    [
+     21.52,
+     25.4
+    ],
+    [
+     23.83,
+     21.24
+    ],
+    [
+     29.87,
+     10.6
+    ],
+    [
+     32.21,
+     6.47
+    ],
+    [
+     37.89,
+     -3.25
+    ],
+    [
+     40.41,
+     -7.85
+    ],
+    [
+     41.08,
+     -9.22
+    ],
+    [
+     42.06,
+     -10.99
+    ],
+    [
+     -10.87,
+     -40.06
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 3860,
+   "roof_shape": "flat",
+   "colour": "#A09279",
+   "roof_material": "concrete",
+   "name": "Saks Fifth Avenue"
+  },
+  {
+   "osm": "way/259718697",
+   "poly": [
+    [
+     29.87,
+     10.6
+    ],
+    [
+     23.83,
+     21.24
+    ],
+    [
+     28.47,
+     23.78
+    ],
+    [
+     29.01,
+     22.7
+    ],
+    [
+     31.87,
+     22.24
+    ],
+    [
+     34.65,
+     17.0
+    ],
+    [
+     33.89,
+     14.22
+    ],
+    [
+     34.49,
+     13.19
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 81,
+   "roof_shape": "flat",
+   "colour": "lightgray",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 2.73,
+ "partsTopM": 95.0,
+ "wikidata": {
+  "id": "Q105593077",
+  "label": "Saks Fifth Avenue flagship store",
+  "description": "department store flagship in Manhattan, New York",
+  "year": "1924",
+  "architect": [
+   "Starrett & van Vleck",
+   "Lee Harris Pomeroy"
+  ],
+  "material": [
+   "Indiana limestone",
+   "brick",
+   "cast stone"
+  ],
+  "images": [
+   "Saks Fifth Avenue (48155562261).jpg"
+  ],
+  "commonsCategory": "Saks Fifth Avenue flagship store",
+  "enwiki": "Saks Fifth Avenue flagship store"
+ },
+ "wikipedia": {
+  "title": "Saks Fifth Avenue flagship store",
+  "infoboxImage": "Saks Fifth Avenue (48155562261).jpg",
+  "infobox": {
+   "architect": "{{ubl|Starrett & van Vleck|"
+  },
+  "lead": "The Saks Fifth Avenue flagship store is a department store on Fifth Avenue between 49th and 50th Streets in Midtown Manhattan, New York City. The original 10-story structure at 611 Fifth Avenue has served as the flagship store of Saks Fifth Avenue since its completion in 1924. The store also occupies part of 623Fifth Avenue, a 36-story tower completed in 1990.\n\nThe original Saks Fifth Avenue Building was designed by Starrett & van Vleck in the classical style. It contains a facade made of Indiana limestone, brick, and cast-stone, with chamfered corners on Fifth Avenue at 49th and 50th Streets. Saks Fifth Avenue was the first department store on Fifth Avenue to comply with the 1916 Zoning Resolution, with setbacks on its upper floors. The tower addition at 623 Fifth Avenue was designed by Lee Harris Pomeroy Associates and Abramovitz Kingsland Schiff. The tower is partially designed in the style of the original structure.\n\nThe Saks Fifth Avenue Building was planned in the early 20th century by Horace Saks, head of Saks & Company, which had a flagship store at Herald Square. The building was constructed from 1922 to 1924 as \"Saks-Fifth Avenue\", a joint venture between Saks and his cousin Bernard Gimbel. Saks Fifth Avenue later became a department store chain in its own right, and the Fifth Avenue store became a flagship location. The original building became a New York City designated landmark in 1984. The 623 Fifth Avenue tower annex was built shortly thereafter, providing additional space for the flagship store. Over the years, the store has undergone numerous modifications.",
+  "sections": {
+   "Architecture": "Saks Fifth Avenue spans two structures: The original store is at 611 Fifth Avenue, built in 1924, and there is an extension at 623 Fifth Avenue, a 36-story tower built in 1990. Saks co-developed the tower and operates ten of its floors. The building is abutted by 18 East 50th Street to the east. It is across 50th Street from St. Patrick's Cathedral and across Fifth Avenue from the Rockefeller Center complex, both National Historic Landmarks. Within Rockefeller Center, the British Empire Building and La Maison Francaise are to the west and the International Building is to the northwest; in addition, 608 Fifth Avenue is immediately to the southwest. The building makes up a part of Fifth Avenue's \"streetwalls\", rows of mid-rise buildings built in the early- to mid-1900s clad in limestone or beige brick. The New York City Landmarks Preservation Commission designated the original structure as a city landmark because it contributed to this design aspect of Fifth Avenue.\nThe original structure was designed by Starrett & van Vleck and constructed by the Cauldwell-Wingate Company, with numerous other engineers and contractors. Starrett & van Vleck created a classical exterior matching with the character of Fifth Avenue at the time, as prompted by the Fifth Avenue Association. The association granted the store its 1924 gold medal for \"best new building of the year\". The architects created a modern interior for the department store and followed a new city zoning law requiring setbacks f",
+   "Exterior": "====Original building====\nThe 1924 building has ten stories, as well as three facades on 49th Street, Fifth Avenue, and 50th Street. The primary Fifth Avenue elevation is connected to the 49th and 50th Street elevations by chamfered corners, each with about of street frontage. The exterior utilizes Indiana limestone, brick, and cast stone. The design is a modest version of neoclassical buildings popular in the 1920s, reported at the time as inspired by the architecture of the late English Renaissance and by lesser-known 18th c. London buildings. The three facades are nearly identical except for minor details at ground level.\nAt ground level, the facade is clad with rusticated granite blocks and contains tall display windows. This first level is high-ceilinged; its exterior reads as 1.5 stories tall. The display windows are large plate glass sheets in bronze frames, with narrow sections of marble wall between each window. Annually from October to December, these display windows contain holiday decorations. On Fifth Avenue, the display windows span the block and are only interrupted by two entrances. The presence of twin entrances, while relatively rare for department stores, emphasizes the building's size and full-block Fifth Avenue frontage. The entranceways are rectangular, with carved spiral moldings and topped with a plain cornice. Sets of doors span the lower halves of the entrances, while the upper halves have windows set behind ornate metal grilles.\nThe 49th and 50th St"
+  }
+ },
+ "heights": {
+  "layout": 66.0,
+  "osm": 55.0,
+  "parts": 95.0
+ }
+}

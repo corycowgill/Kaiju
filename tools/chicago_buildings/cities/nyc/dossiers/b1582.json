@@ -1,0 +1,81 @@
+{
+ "building": "b1582",
+ "name": "",
+ "osmRef": "way/266010366",
+ "layout": {
+  "xz": [
+   129.4,
+   23.0
+  ],
+  "heightM": 33.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    9.0,
+    5.0
+   ],
+   [
+    12.0,
+    0.0
+   ],
+   [
+    9.0,
+    -2.0
+   ],
+   [
+    13.5,
+    -10.5
+   ],
+   [
+    -9.0,
+    -22.5
+   ],
+   [
+    -24.0,
+    4.5
+   ],
+   [
+    9.5,
+    22.5
+   ],
+   [
+    22.0,
+    -1.0
+   ],
+   [
+    16.0,
+    -4.5
+   ],
+   [
+    5.5,
+    14.0
+   ],
+   [
+    2.5,
+    12.5
+   ],
+   [
+    7.0,
+    4.0
+   ]
+  ],
+  "areaM2": 1048
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "677",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "height": "29.4",
+  "building:levels": "7",
+  "building:colour": "#443B32",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 33.5,
+  "osm": 29.4
+ }
+}

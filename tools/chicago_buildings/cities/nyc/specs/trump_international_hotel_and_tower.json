@@ -1,0 +1,78 @@
+{
+ "id": "trump_international_hotel_and_tower",
+ "building": "b138",
+ "name": "Trump International Hotel and Tower",
+ "address": "1 Central Park West",
+ "replaces": [
+  "b138"
+ ],
+ "heightM": 177.62,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#3a2f24",
+  "glass": "#2a241e",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     0.0,
+     -27.0
+    ],
+    [
+     -4.5,
+     -20.5
+    ],
+    [
+     -19.0,
+     8.0
+    ],
+    [
+     -14.0,
+     10.5
+    ],
+    [
+     -18.0,
+     17.5
+    ],
+    [
+     -5.0,
+     24.0
+    ],
+    [
+     -1.5,
+     17.5
+    ],
+    [
+     3.5,
+     20.0
+    ],
+    [
+     7.5,
+     12.5
+    ],
+    [
+     8.5,
+     13.5
+    ],
+    [
+     22.5,
+     -14.5
+    ]
+   ],
+   "min": 0,
+   "top": 177.62
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/150520452",
+  "Wikidata Q1783427",
+  "Wikipedia: Trump International Hotel and Tower (New York City)"
+ ],
+ "review": "Known building: bronze-dark glass tower."
+}

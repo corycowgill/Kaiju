@@ -1,0 +1,56 @@
+{
+ "building": "b1368",
+ "name": "",
+ "osmRef": "way/266010409",
+ "layout": {
+  "xz": [
+   108.9,
+   99.0
+  ],
+  "heightM": 40.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    5.5,
+    -31.5
+   ],
+   [
+    -13.0,
+    1.5
+   ],
+   [
+    -16.5,
+    -0.5
+   ],
+   [
+    -27.5,
+    20.0
+   ],
+   [
+    -2.5,
+    34.0
+   ],
+   [
+    27.0,
+    -19.5
+   ]
+  ],
+  "areaM2": 1606
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "410",
+  "addr:street": "Madison Avenue",
+  "building": "yes",
+  "height": "35.6",
+  "website": "https://www.bocusa.com/",
+  "amenity": "bank"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.5,
+  "osm": 35.6
+ }
+}

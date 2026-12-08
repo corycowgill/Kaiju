@@ -1,0 +1,70 @@
+{
+ "building": "b1076",
+ "name": "",
+ "osmRef": "way/265261978",
+ "layout": {
+  "xz": [
+   54.6,
+   365.7
+  ],
+  "heightM": 51.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -12.5,
+    -8.0
+   ],
+   [
+    -8.0,
+    -16.5
+   ],
+   [
+    -21.5,
+    -24.0
+   ],
+   [
+    -35.5,
+    1.5
+   ],
+   [
+    4.5,
+    23.5
+   ],
+   [
+    11.5,
+    11.5
+   ],
+   [
+    24.5,
+    18.0
+   ],
+   [
+    35.5,
+    -1.5
+   ],
+   [
+    9.0,
+    -16.0
+   ],
+   [
+    0.5,
+    -1.0
+   ]
+  ],
+  "areaM2": 1643
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "145",
+  "addr:street": "East 32nd Street",
+  "building": "yes",
+  "height": "49.3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 51.5,
+  "osm": 49.3
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "id": "block_b537",
+ "building": "b537",
+ "name": "47-20 Center Boulevard",
+ "address": "47-20 Center Boulevard",
+ "replaces": [
+  "b537"
+ ],
+ "heightM": 91.6,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.89,
+     13.66
+    ],
+    [
+     12.37,
+     15.05
+    ],
+    [
+     8.05,
+     21.29
+    ],
+    [
+     9.46,
+     22.27
+    ],
+    [
+     7.25,
+     25.43
+    ],
+    [
+     3.37,
+     22.74
+    ],
+    [
+     -40.57,
+     11.55
+    ],
+    [
+     -40.16,
+     8.42
+    ],
+    [
+     -46.42,
+     8.64
+    ],
+    [
+     -47.57,
+     -10.35
+    ],
+    [
+     -28.17,
+     -11.05
+    ],
+    [
+     -28.05,
+     -7.91
+    ],
+    [
+     3.96,
+     -0.61
+    ],
+    [
+     9.99,
+     0.71
+    ]
+   ],
+   "min": 0.0,
+   "top": 91.6
+  },
+  {
+   "poly": [
+    [
+     29.54,
+     -28.16
+    ],
+    [
+     31.13,
+     -30.46
+    ],
+    [
+     41.44,
+     -23.32
+    ],
+    [
+     35.03,
+     -14.07
+    ],
+    [
+     33.34,
+     -15.23
+    ],
+    [
+     12.37,
+     15.05
+    ],
+    [
+     6.89,
+     13.66
+    ],
+    [
+     9.99,
+     0.71
+    ],
+    [
+     3.96,
+     -0.61
+    ],
+    [
+     8.16,
+     -6.4
+    ],
+    [
+     5.45,
+     -8.27
+    ],
+    [
+     22.57,
+     -32.99
+    ]
+   ],
+   "min": 0.0,
+   "top": 39.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/281337216"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,102 @@
+{
+ "building": "b1387",
+ "name": "",
+ "osmRef": "way/265273006",
+ "layout": {
+  "xz": [
+   -241.5,
+   122.1
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -27.5,
+    -21.0
+   ],
+   [
+    -35.0,
+    -5.0
+   ],
+   [
+    -33.0,
+    -3.5
+   ],
+   [
+    -36.5,
+    3.0
+   ],
+   [
+    -30.5,
+    6.5
+   ],
+   [
+    -23.0,
+    -7.0
+   ],
+   [
+    -15.0,
+    -3.5
+   ],
+   [
+    -17.5,
+    1.5
+   ],
+   [
+    7.0,
+    15.5
+   ],
+   [
+    8.5,
+    12.5
+   ],
+   [
+    37.0,
+    28.5
+   ],
+   [
+    50.0,
+    4.5
+   ],
+   [
+    -30.5,
+    -40.0
+   ],
+   [
+    -38.0,
+    -26.5
+   ]
+  ],
+  "areaM2": 2534
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "450",
+  "addr:street": "West 37th Street",
+  "building": "yes",
+  "height": "44.9",
+  "wikidata": "Q4866042"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4866042",
+  "label": "Baryshnikov Arts Center",
+  "description": "performing arts complex in New York City",
+  "images": [
+   "Baryshnikov Arts Center and Dimenna Center.jpg"
+  ],
+  "commonsCategory": "Baryshnikov Arts Center",
+  "enwiki": "Baryshnikov Arts Center"
+ },
+ "wikipedia": {
+  "title": "Baryshnikov Arts Center",
+  "infoboxImage": "[[Baryshnikov Arts Center and Dimenna Center.jpg",
+  "lead": "The Baryshnikov Arts Center (BAC) is a foundation and arts complex opened by Mikhail Baryshnikov in 2005 at 450 West 37th Street between Ninth and Tenth Avenues in the Hell's Kitchen neighborhood of Manhattan, New York City. The top three floors of the complex are occupied by the Baryshnikov Arts Center, which provides space and production facilities for dance, music, theater, film, and visual arts. The building also houses the Orchestra of St. Luke's DiMenna Center for Classical Music."
+ },
+ "heights": {
+  "layout": 40.0,
+  "osm": 44.9
+ }
+}

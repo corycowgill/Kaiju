@@ -1,0 +1,170 @@
+{
+ "building": "b769",
+ "name": "",
+ "osmRef": "way/265302084",
+ "layout": {
+  "xz": [
+   0.3,
+   294.3
+  ],
+  "heightM": 66.5,
+  "levels": 18,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -1.0,
+    33.5
+   ],
+   [
+    28.0,
+    -18.5
+   ],
+   [
+    1.0,
+    -33.5
+   ],
+   [
+    -27.5,
+    18.5
+   ]
+  ],
+  "areaM2": 1822
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "198",
+  "addr:street": "Madison Avenue",
+  "building": "yes",
+  "height": "64.6",
+  "start_date": "1911",
+  "building:colour": "#D5CCAB",
+  "roof:shape": "flat",
+  "wikidata": "Q99295970",
+  "wikipedia": "en:B. Altman and Company Building"
+ },
+ "parts": [
+  {
+   "osm": "way/265301831",
+   "poly": [
+    [
+     -6.84,
+     -17.73
+    ],
+    [
+     1.32,
+     -32.37
+    ],
+    [
+     7.44,
+     -28.98
+    ],
+    [
+     4.1,
+     -22.77
+    ],
+    [
+     7.95,
+     -20.86
+    ],
+    [
+     3.52,
+     -12.05
+    ]
+   ],
+   "top": 68.4,
+   "min": 0.0,
+   "areaM2": 163,
+   "roof_shape": "flat",
+   "colour": "#D5CCAB",
+   "roof_colour": "#96917B",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265302084",
+   "poly": [
+    [
+     -0.66,
+     34.54
+    ],
+    [
+     -27.66,
+     19.59
+    ],
+    [
+     -13.12,
+     -6.47
+    ],
+    [
+     -6.84,
+     -17.73
+    ],
+    [
+     1.32,
+     -32.37
+    ],
+    [
+     7.44,
+     -28.98
+    ],
+    [
+     28.32,
+     -17.42
+    ]
+   ],
+   "top": 64.6,
+   "min": 0.0,
+   "areaM2": 1836,
+   "roof_shape": "flat",
+   "colour": "#D5CCAB",
+   "roof_colour": "#96917B",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.1,
+ "partsTopM": 68.4,
+ "wikidata": {
+  "id": "Q99295970",
+  "label": "B. Altman and Company Building",
+  "description": "historic building in Manhattan, New York, USA",
+  "floors": [
+   13
+  ],
+  "year": "1906",
+  "architect": [
+   "Trowbridge & Livingston"
+  ],
+  "style": [
+   "Renaissance Revival architecture"
+  ],
+  "material": [
+   "limestone",
+   "brick"
+  ],
+  "images": [
+   "CUNY Graduate Center by David Shankbone.jpg"
+  ],
+  "commonsCategory": "B. Altman Fifth Avenue building",
+  "enwiki": "B. Altman and Company Building"
+ },
+ "wikipedia": {
+  "title": "B. Altman and Company Building",
+  "infoboxImage": "The Graduate Center Wiki photo credit Alex Irklievski.jpg",
+  "infobox": {
+   "architect": "Trowbridge & Livingston",
+   "architectural_style": "Italian Renaissance Revival",
+   "floor_count": "13",
+   "completion_date": "1914"
+  },
+  "lead": "The B. Altman and Company Building is a commercial building in Midtown Manhattan in New York City, that formerly served as B. Altman and Company's flagship department store. It occupies an entire city block between Fifth Avenue, Madison Avenue, 34th Street, and 35th Street, directly opposite the Empire State Building, with a primary address of 355–371 Fifth Avenue.\n\nThe B. Altman and Company Building was designed by Trowbridge & Livingston in the Italian Renaissance Revival style. Most of the building is eight stories tall, though the Madison Avenue end rises to thirteen stories. It contains a facade made largely of French limestone, except at the Madison Avenue end, where the ninth through thirteenth stories and most of the Madison Avenue side are faced with white brick. The facade contains a large arcade with a colonnade at its two-story base.\n\nAltman's was the first big department store to make the move from the Ladies' Mile shopping district to Fifth Avenue, which at the time was still primarily residential. The building was opened in stages between 1906 and 1914, due to the difficulty in acquiring real estate. The store closed in 1989 and was vacant until 1996, when it was renovated. The building was reconfigured to house the City University of New York's Graduate Center, the New York Public Library's Science, Industry and Business Library, and the Oxford University Press. The B. Altman and Company Building was made a New York City designated landmark in 1985.",
+  "sections": {
+   "Architecture": "The B. Altman and Company Building was designed by Trowbridge & Livingston in the Italian Renaissance Revival style and opened in three phases in 1906, 1911, and 1914. The main section on Fifth Avenue, opened in 1906 and expanded in 1911, has its facade designed as an arcade. The Madison Avenue annex, completed in 1914, has more design motifs than the original Fifth Avenue structure and its addition. Marc Eidlitz & Son was the general contractor for the building, and Hecla Iron Works manufactured the metalwork.\nThe majority of the building is eight stories tall, but the Madison Avenue side rises to 13 stories. The original section of the building contained entrances on Fifth Avenue, 34th Street, and 35th Street, while the annex contained two additional entrances on Madison Avenue and 35th Street.",
+   "Facade": "The structure's facade was generally intended to harmonize with the designs of mansions on Fifth Avenue, which at the time of the building's completion was largely residential. The design, across the street from the grand residence of department-store rival A. T. Stewart and diagonally across the avenue from the residence of Caroline Schermerhorn Astor, was planned to complement the surrounding palatial mansions. The design used imported French limestone. The B. Altman Building was the first commercial structure in New York City to use the material, which had previously been used only on residential buildings.\nThe four elevations or sides are largely similar to each other. On all sides, the first two floors comprise an arcaded base, the third through sixth floors contain square windows, and the seventh and eighth floors comprise an arched arcade. The Fifth and Madison Avenue facades both contain nine bays, but the Fifth Avenue side is eight stories tall, while the Madison Avenue side is 13 stories. The 34th and 35th Street sides are both seventeen bays wide and are mostly eight stories tall, although the easternmost four bays rise to the thirteenth story. The facade is mostly unchanged from the building's completion, although some spalling in the facade was patched with cast stone, and some design elements were removed or simplified."
+  }
+ },
+ "heights": {
+  "layout": 66.5,
+  "osm": 64.6,
+  "parts": 68.4
+ }
+}

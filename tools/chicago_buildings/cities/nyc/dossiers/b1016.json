@@ -1,0 +1,63 @@
+{
+ "building": "b1016",
+ "name": "",
+ "osmRef": "way/266876504",
+ "layout": {
+  "xz": [
+   439.0,
+   -215.5
+  ],
+  "heightM": 54.5,
+  "levels": 15,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    26.5,
+    -20.0
+   ],
+   [
+    3.0,
+    -34.0
+   ],
+   [
+    -4.5,
+    -20.0
+   ],
+   [
+    2.0,
+    -15.0
+   ],
+   [
+    -12.0,
+    10.0
+   ],
+   [
+    -19.5,
+    7.0
+   ],
+   [
+    -27.0,
+    21.0
+   ],
+   [
+    -3.5,
+    34.0
+   ]
+  ],
+  "areaM2": 1446
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:street": "2nd Avenue",
+  "building": "apartments",
+  "height": "54.3",
+  "building:levels": "17",
+  "start_date": "1960"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 54.5,
+  "osm": 54.3
+ }
+}

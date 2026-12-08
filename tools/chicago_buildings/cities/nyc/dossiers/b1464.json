@@ -1,0 +1,254 @@
+{
+ "building": "b1464",
+ "name": "Romer Hell's Kitchen",
+ "osmRef": "way/281324351",
+ "layout": {
+  "xz": [
+   -47.6,
+   -42.3
+  ],
+  "heightM": 37.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -19.5,
+    -11.0
+   ],
+   [
+    -34.0,
+    16.0
+   ],
+   [
+    4.5,
+    37.5
+   ],
+   [
+    34.0,
+    -16.0
+   ],
+   [
+    18.5,
+    -24.5
+   ],
+   [
+    15.5,
+    -19.0
+   ],
+   [
+    5.0,
+    -25.0
+   ],
+   [
+    -6.5,
+    -4.0
+   ]
+  ],
+  "areaM2": 2185
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Romer Hell's Kitchen",
+  "old_name": "Hampton",
+  "addr:housenumber": "851",
+  "addr:street": "8th Avenue",
+  "building": "yes",
+  "height": "5",
+  "start_date": "1963",
+  "building:colour": "#BBAC95",
+  "roof:shape": "flat",
+  "website": "https://www.romerhotels.com/hells-kitchen",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/281324357",
+   "poly": [
+    [
+     -2.09,
+     4.53
+    ],
+    [
+     2.56,
+     -3.74
+    ],
+    [
+     -2.24,
+     -6.41
+    ],
+    [
+     -4.13,
+     -7.47
+    ],
+    [
+     -8.77,
+     0.8
+    ]
+   ],
+   "top": 133.5,
+   "min": 0.0,
+   "areaM2": 73,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281317489",
+   "poly": [
+    [
+     17.85,
+     4.69
+    ],
+    [
+     13.23,
+     13.0
+    ],
+    [
+     2.06,
+     6.83
+    ],
+    [
+     -2.09,
+     4.53
+    ],
+    [
+     2.56,
+     -3.74
+    ],
+    [
+     6.67,
+     -1.46
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 166,
+   "roof_shape": "flat",
+   "colour": "#BBAC95",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281317488",
+   "poly": [
+    [
+     18.87,
+     -23.37
+    ],
+    [
+     6.67,
+     -1.46
+    ],
+    [
+     2.06,
+     6.83
+    ],
+    [
+     -10.76,
+     29.87
+    ],
+    [
+     4.3,
+     38.27
+    ],
+    [
+     10.23,
+     27.72
+    ],
+    [
+     34.15,
+     -14.85
+    ]
+   ],
+   "top": 32.0,
+   "min": 0.0,
+   "areaM2": 1059,
+   "roof_shape": "flat",
+   "colour": "#BBAC95",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281324351",
+   "poly": [
+    [
+     5.02,
+     -23.95
+    ],
+    [
+     8.08,
+     -29.39
+    ],
+    [
+     18.87,
+     -23.37
+    ],
+    [
+     34.15,
+     -14.85
+    ],
+    [
+     4.3,
+     38.27
+    ],
+    [
+     -10.76,
+     29.87
+    ],
+    [
+     -33.97,
+     16.93
+    ],
+    [
+     -21.98,
+     -4.4
+    ],
+    [
+     -17.54,
+     -1.93
+    ],
+    [
+     -18.64,
+     0.03
+    ],
+    [
+     -10.8,
+     4.4
+    ],
+    [
+     -8.77,
+     0.8
+    ],
+    [
+     -2.09,
+     4.53
+    ],
+    [
+     2.56,
+     -3.74
+    ],
+    [
+     -2.24,
+     -6.41
+    ],
+    [
+     7.0,
+     -22.84
+    ]
+   ],
+   "top": 5.0,
+   "min": 0.0,
+   "areaM2": 2024,
+   "roof_shape": "flat",
+   "colour": "#BBAC95",
+   "roof_material": "concrete",
+   "name": "Romer Hell's Kitchen"
+  }
+ ],
+ "partsCoverage": 1.52,
+ "partsTopM": 133.5,
+ "heights": {
+  "layout": 37.5,
+  "osm": 5.0,
+  "parts": 133.5
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "building": "b1686",
+ "name": "",
+ "osmRef": "way/265151174",
+ "layout": {
+  "xz": [
+   25.9,
+   -95.1
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    37.5,
+    -1.0
+   ],
+   [
+    -17.0,
+    -31.0
+   ],
+   [
+    -20.5,
+    -30.0
+   ],
+   [
+    -25.5,
+    8.0
+   ],
+   [
+    -12.0,
+    14.5
+   ],
+   [
+    -11.0,
+    12.5
+   ],
+   [
+    7.5,
+    22.0
+   ],
+   [
+    9.5,
+    19.0
+   ],
+   [
+    13.0,
+    21.0
+   ],
+   [
+    12.0,
+    23.0
+   ],
+   [
+    22.5,
+    26.5
+   ]
+  ],
+  "areaM2": 2058
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "36.5",
+  "wikidata": "Q59356336",
+  "wikipedia": "en:224 West 57th Street"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q59356336",
+  "label": "224 West 57th Street",
+  "description": "commercial building in Manhattan, New York",
+  "floors": [
+   11
+  ],
+  "year": "1909",
+  "architect": [
+   "Francis H. Kimball"
+  ],
+  "style": [
+   "Gothic Revival",
+   "Romanesque Revival architecture"
+  ],
+  "images": [
+   "57th St Bway td (2018-08-16) 04 - Demarest Peerless Building.jpg"
+  ],
+  "commonsCategory": "224 West 57th Street",
+  "enwiki": "224 West 57th Street"
+ },
+ "wikipedia": {
+  "title": "224 West 57th Street",
+  "infoboxImage": "224 West 57th Street, Demarest & Peerless Buildings, corner of Broadway, Midtown Manhattan, New York.jpg",
+  "infobox": {
+   "architect": "Francis H. Kimball",
+   "architecture_firm": "| developer =",
+   "architectural_style": "Gothic Revival, Romanesque Revival",
+   "floor_count": "12",
+   "roof": "| top_floor =",
+   "top_floor": "| structural_system = Steel frame",
+   "material": "| size ="
+  },
+  "lead": "ding on the southeast corner of Broadway and 57th Street in Midtown Manhattan, New York City, just south of Columbus Circle. The building consists of two formerly separate structures, the A. T. Demarest & Company Building and the Peerless Motor Car Company Building, both used by automobile companies. Both structures were designed by Francis H. Kimball and erected by the George A. Fuller Company with similar Gothic Revival and Romanesque Revival architectural details.\nThe portion of the building at the corner of 57th Street and Broadway was built for car manufacturer Aaron T. Demarest and his company. The section belonging to the former Peerless Motor Company is an L-shaped structure wrapping around the A. T. Demarest Building. 224 West 57th Street is 11 stories tall; the former Demarest section rises nine stories, while the Peerless section contains a partial tenth floor and an additional two-story tower. 224 West 57th Street contains a steel-frame curtain wall, concrete piers, and a facade of glazed architectural terracotta. Inside, both of the former structures had automotive storerooms at ground level and warehouses and repair facilities on the upper floors.\nThe Demarest and Peerless buildings were constructed simultaneously in 1909. General Motors (GM) bought both buildings in 1918 and combined them internally. After GM constructed other buildings in Manhattan, 224 West 57th Street was renamed the Argonaut Building to avoid confusion. The Hearst Corporation bought 224 West 57th Street in 1977 and housed its Hearst Magazine department there until 2006. The New York City Landmarks Preservation Commission designated the building as a city landmark in 2000. The building was renovated from 2008 to 2011 and subsequently became the headquarters of Open Society Foundations.",
+  "sections": {
+   "Architecture": "Both of the formerly separate buildings comprising 224 West 57th Street, the Demarest and Peerless Buildings, were designed by Francis H. Kimball. The Demarest Company section takes up the corner lot, measuring , while the Peerless Company section occupies an L-shaped lot around the Demarest Building and measures wide on Broadway by wide on 57th Street. The structure was erected by the George A. Fuller Company with Purdy and Henderson as the consulting engineer.\nThe design of 224 West 57th Street's constituent structures incorporates many Gothic Revival and Romanesque Revival architectural details, to complement each other and the now-demolished Broadway Tabernacle church building to the south. Most of 224 West 57th Street is nine stories tall, although there is a tenth story atop part of the building. 224 West 57th Street's eastern section, belonging to the former Peerless Building, contains a penthouse rising two additional stories above the main roof. In total, 224 West 57th Street is 12 stories tall and has a roof height of .",
+   "Facade": "The facade, made almost entirely of terracotta, contains many decorative elements created by the New York Architectural Terra-Cotta Company. The northern and western elevations or sides of 224 West 57th Street are both subdivided into five groupings, each with three bays, and are connected by a canted corner. The northern two groupings on Broadway and the western four groupings on 57th Street belonged to the Demarest Building, while the southern three groupings on Broadway and the easternmost grouping on 57th Street was part of the Peerless Building. The southern facade, was originally visible behind the nave of the Broadway Tabernacle.\nAt the first and second stories, each of the five triple-width groupings are subdivided by double-height pilasters with cartouches at their tops. As built, these wide groupings originally contained automotive storefronts or entrances for pedestrians or vehicles. The easternmost grouping on 57th Street has a glass-and-metal doorway under a transom, and is flanked by inscribed bronze plaques with the building's name and address. The corner entrance at Broadway and 57th Street has glass-and-metal door under a transom. The facade has various ornamentation on the third through ninth stories, including colonettes, arched windows, cornices, and brackets. The second-southernmost grouping of the Broadway elevation has an oriel window spanning the fifth through seventh floors. Above the ninth floor, there are pediments over the six groupings comprising "
+  }
+ },
+ "heights": {
+  "layout": 30.0,
+  "osm": 36.5
+ }
+}

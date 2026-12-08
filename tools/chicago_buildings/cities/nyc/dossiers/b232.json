@@ -1,0 +1,198 @@
+{
+ "building": "b232",
+ "name": "685 First Avenue",
+ "osmRef": "way/144257168",
+ "layout": {
+  "xz": [
+   196.8,
+   313.6
+  ],
+  "heightM": 140.0,
+  "levels": 39,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -28.0,
+    18.0
+   ],
+   [
+    -1.0,
+    33.0
+   ],
+   [
+    28.5,
+    -17.5
+   ],
+   [
+    3.0,
+    -32.5
+   ],
+   [
+    1.0,
+    -29.0
+   ],
+   [
+    -1.0,
+    -30.0
+   ]
+  ],
+  "areaM2": 1837
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "685 First Avenue",
+  "addr:housenumber": "685",
+  "addr:street": "1st Avenue",
+  "building": "yes",
+  "height": "140",
+  "building:levels": "43",
+  "wikidata": "Q136385751",
+  "wikipedia": "en:685 First Avenue",
+  "website": "https://685first3d.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/1472508165",
+   "poly": [
+    [
+     -27.84,
+     15.92
+    ],
+    [
+     -29.06,
+     18.14
+    ],
+    [
+     -4.54,
+     31.5
+    ],
+    [
+     2.86,
+     18.04
+    ],
+    [
+     22.45,
+     -17.1
+    ],
+    [
+     0.23,
+     -29.36
+    ],
+    [
+     -1.85,
+     -30.49
+    ],
+    [
+     -7.13,
+     -20.88
+    ],
+    [
+     -8.63,
+     -21.69
+    ],
+    [
+     -28.97,
+     15.31
+    ]
+   ],
+   "top": 140.0,
+   "min": 0.0,
+   "areaM2": 1609,
+   "roof_shape": "flat",
+   "colour": "#1B304B",
+   "material": "glass",
+   "roof_colour": "#AAA7A9"
+  },
+  {
+   "osm": "way/1472508166",
+   "poly": [
+    [
+     0.23,
+     -29.36
+    ],
+    [
+     1.94,
+     -32.45
+    ],
+    [
+     -0.15,
+     -33.59
+    ],
+    [
+     0.22,
+     -34.26
+    ],
+    [
+     24.36,
+     -21.08
+    ],
+    [
+     23.11,
+     -18.8
+    ],
+    [
+     26.78,
+     -16.79
+    ],
+    [
+     27.99,
+     -19.0
+    ],
+    [
+     28.63,
+     -18.65
+    ],
+    [
+     7.19,
+     20.39
+    ],
+    [
+     2.86,
+     18.04
+    ],
+    [
+     22.45,
+     -17.1
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 315,
+   "roof_shape": "flat",
+   "colour": "#1B304B",
+   "material": "glass",
+   "roof_colour": "#AAA7A9"
+  }
+ ],
+ "partsCoverage": 1.05,
+ "partsTopM": 140.0,
+ "wikidata": {
+  "id": "Q136385751",
+  "label": "685 First Avenue",
+  "description": "residential skyscraper in Manhattan, New York",
+  "images": [
+   "685 First Avenue.jpg"
+  ],
+  "commonsCategory": "685 First Avenue",
+  "enwiki": "685 First Avenue"
+ },
+ "wikipedia": {
+  "title": "685 First Avenue",
+  "infoboxImage": "685_First_Avenue_(Solow).jpg",
+  "infobox": {
+   "architecture_firm": "Richard Meier & Partners",
+   "architectural_style": "Neomodern",
+   "floor_count": "42"
+  },
+  "lead": "685 First Avenue is a residential skyscraper located on the west side of First Avenue between 39th and 40th streets in the Murray Hill neighborhood of Manhattan in New York City, New York, United States. Completed in 2019, the high-rise was architect Richard Meier's first all-black building and tallest project in New York City. It was also the first building constructed by developer Sheldon Solow on a group of four properties that he had purchased from Con Edison in 2005 following the decommissioning of the Waterside Generating Station. The condominium portion of the residential tower is named One United Nations Park.",
+  "sections": {
+   "Exterior": "685 First Avenue was Meier's first all-black glass building. The facade consists of a black glass curtain wall and black metal panels. The use of a black curtain wall was specifically requested by Solow, as all of his buildings were black. Meier agreed to deviate from his traditional white palette given his close personal relationship with Solow; the men had been partnering on the master plan since 2005, and both had houses near each other in East Hampton. The building's black glass windows were fabricated in Germany and provide uniformity in the facade, blocking views of interior curtains and drapes as well as offering privacy to residents, while appearing transparent from inside the building.\n in 2019, showing the niche on the 28th and 29th floors of the all-black building|alt=Looking across at Tudor City between 40th and 42nd Streets from Queens. The black building to the left is 685 First Avenue, which has a black facade and a niche.]]\nOn the east and south facades of the building, the dividing point of the rental units on the lower levels and the condominiums on the upper levels is visually defined by a niche with clear glass windows on the 28th and 29th floors, which provides terraces for duplex units and is also visible from across the East River at night from the interior lighting within the apartments. The west facade contains 69 balconies overlooking Midtown Manhattan, which were advocated by Solow's son Stefan Soloviev; a second black glass curtain wall is provided"
+  }
+ },
+ "heights": {
+  "layout": 140.0,
+  "osm": 140.0,
+  "parts": 140.0
+ }
+}

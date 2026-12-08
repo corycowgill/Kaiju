@@ -1,0 +1,927 @@
+{
+ "building": "b89",
+ "name": "Americas Tower",
+ "osmRef": "way/266170534",
+ "layout": {
+  "xz": [
+   0.9,
+   93.7
+  ],
+  "heightM": 202.5,
+  "levels": 56,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -18.0,
+    21.0
+   ],
+   [
+    13.5,
+    38.0
+   ],
+   [
+    39.0,
+    -10.5
+   ],
+   [
+    -13.0,
+    -38.5
+   ],
+   [
+    -23.0,
+    -20.0
+   ],
+   [
+    -2.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 2447
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Americas Tower",
+  "alt_name": "1177 Avenue of the Americas",
+  "addr:housenumber": "1177",
+  "addr:street": "Avenue of the Americas",
+  "building": "commercial",
+  "building:levels": "50",
+  "start_date": "1992",
+  "wikidata": "Q467467",
+  "wikipedia": "en:Americas Tower"
+ },
+ "parts": [
+  {
+   "osm": "way/288283804",
+   "poly": [
+    [
+     20.74,
+     4.41
+    ],
+    [
+     0.3,
+     -6.47
+    ],
+    [
+     -5.91,
+     5.11
+    ],
+    [
+     14.52,
+     16.0
+    ],
+    [
+     18.91,
+     14.62
+    ],
+    [
+     22.04,
+     8.79
+    ]
+   ],
+   "top": 211.0,
+   "min": 0.0,
+   "areaM2": 336,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283793",
+   "poly": [
+    [
+     -0.36,
+     -10.61
+    ],
+    [
+     23.63,
+     2.17
+    ],
+    [
+     24.34,
+     4.49
+    ],
+    [
+     22.04,
+     8.79
+    ],
+    [
+     18.91,
+     14.62
+    ],
+    [
+     16.6,
+     18.93
+    ],
+    [
+     14.26,
+     19.64
+    ],
+    [
+     -9.74,
+     6.85
+    ],
+    [
+     -6.58,
+     0.82
+    ],
+    [
+     -1.98,
+     -7.73
+    ]
+   ],
+   "top": 202.0,
+   "min": 0.0,
+   "areaM2": 571,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283794",
+   "poly": [
+    [
+     -0.36,
+     -10.61
+    ],
+    [
+     0.38,
+     -11.89
+    ],
+    [
+     1.36,
+     -11.37
+    ],
+    [
+     2.9,
+     -14.23
+    ],
+    [
+     5.97,
+     -12.59
+    ],
+    [
+     6.85,
+     -14.23
+    ],
+    [
+     24.88,
+     -4.62
+    ],
+    [
+     23.92,
+     -2.86
+    ],
+    [
+     25.8,
+     -1.86
+    ],
+    [
+     23.63,
+     2.17
+    ]
+   ],
+   "top": 194.0,
+   "min": 0.0,
+   "areaM2": 162,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283795",
+   "poly": [
+    [
+     -9.74,
+     6.85
+    ],
+    [
+     -10.49,
+     8.27
+    ],
+    [
+     -9.51,
+     8.79
+    ],
+    [
+     -11.04,
+     11.65
+    ],
+    [
+     -7.96,
+     13.29
+    ],
+    [
+     -8.84,
+     14.93
+    ],
+    [
+     9.2,
+     24.49
+    ],
+    [
+     10.14,
+     22.72
+    ],
+    [
+     12.03,
+     23.73
+    ],
+    [
+     14.26,
+     19.64
+    ]
+   ],
+   "top": 194.0,
+   "min": 0.0,
+   "areaM2": 165,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283801",
+   "poly": [
+    [
+     6.85,
+     -14.23
+    ],
+    [
+     7.91,
+     -16.22
+    ],
+    [
+     25.94,
+     -6.61
+    ],
+    [
+     24.88,
+     -4.62
+    ]
+   ],
+   "top": 182.0,
+   "min": 0.0,
+   "areaM2": 46,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283802",
+   "poly": [
+    [
+     -8.84,
+     14.93
+    ],
+    [
+     -9.9,
+     16.91
+    ],
+    [
+     8.17,
+     26.4
+    ],
+    [
+     9.2,
+     24.49
+    ]
+   ],
+   "top": 182.0,
+   "min": 0.0,
+   "areaM2": 45,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283800",
+   "poly": [
+    [
+     22.04,
+     8.79
+    ],
+    [
+     22.9,
+     9.23
+    ],
+    [
+     19.77,
+     15.06
+    ],
+    [
+     18.91,
+     14.62
+    ]
+   ],
+   "top": 180.0,
+   "min": 0.0,
+   "areaM2": 6,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283797",
+   "poly": [
+    [
+     0.38,
+     -11.89
+    ],
+    [
+     2.8,
+     -16.41
+    ],
+    [
+     4.26,
+     -15.63
+    ],
+    [
+     6.71,
+     -20.19
+    ],
+    [
+     9.24,
+     -18.85
+    ],
+    [
+     9.91,
+     -20.08
+    ],
+    [
+     28.0,
+     -10.44
+    ],
+    [
+     27.22,
+     -9.01
+    ],
+    [
+     25.94,
+     -6.61
+    ],
+    [
+     7.91,
+     -16.22
+    ],
+    [
+     6.85,
+     -14.23
+    ],
+    [
+     5.97,
+     -12.59
+    ],
+    [
+     2.9,
+     -14.23
+    ],
+    [
+     1.36,
+     -11.37
+    ]
+   ],
+   "top": 170.0,
+   "min": 0.0,
+   "areaM2": 116,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283798",
+   "poly": [
+    [
+     -10.49,
+     8.27
+    ],
+    [
+     -11.34,
+     9.69
+    ],
+    [
+     -12.87,
+     12.72
+    ],
+    [
+     -11.42,
+     13.5
+    ],
+    [
+     -13.88,
+     18.13
+    ],
+    [
+     -11.32,
+     19.41
+    ],
+    [
+     -11.99,
+     20.65
+    ],
+    [
+     6.13,
+     30.24
+    ],
+    [
+     6.89,
+     28.81
+    ],
+    [
+     8.17,
+     26.4
+    ],
+    [
+     -9.9,
+     16.91
+    ],
+    [
+     -8.84,
+     14.93
+    ],
+    [
+     -7.96,
+     13.29
+    ],
+    [
+     -11.04,
+     11.65
+    ],
+    [
+     -9.51,
+     8.79
+    ]
+   ],
+   "top": 170.0,
+   "min": 0.0,
+   "areaM2": 116,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283805",
+   "poly": [
+    [
+     14.52,
+     25.1
+    ],
+    [
+     12.31,
+     29.27
+    ],
+    [
+     9.04,
+     29.96
+    ],
+    [
+     6.89,
+     28.81
+    ],
+    [
+     8.17,
+     26.4
+    ],
+    [
+     9.2,
+     24.49
+    ],
+    [
+     10.14,
+     22.72
+    ],
+    [
+     12.03,
+     23.73
+    ]
+   ],
+   "top": 170.0,
+   "min": 0.0,
+   "areaM2": 32,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283806",
+   "poly": [
+    [
+     28.22,
+     -0.48
+    ],
+    [
+     30.58,
+     -4.71
+    ],
+    [
+     29.34,
+     -7.8
+    ],
+    [
+     27.22,
+     -9.01
+    ],
+    [
+     25.94,
+     -6.61
+    ],
+    [
+     24.88,
+     -4.62
+    ],
+    [
+     23.92,
+     -2.86
+    ],
+    [
+     25.8,
+     -1.86
+    ]
+   ],
+   "top": 170.0,
+   "min": 0.0,
+   "areaM2": 32,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283807",
+   "poly": [
+    [
+     23.76,
+     9.7
+    ],
+    [
+     29.11,
+     0.02
+    ],
+    [
+     28.22,
+     -0.48
+    ],
+    [
+     25.8,
+     -1.86
+    ],
+    [
+     23.63,
+     2.17
+    ],
+    [
+     24.34,
+     4.49
+    ],
+    [
+     22.04,
+     8.79
+    ],
+    [
+     22.9,
+     9.23
+    ]
+   ],
+   "top": 170.0,
+   "min": 0.0,
+   "areaM2": 32,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283809",
+   "poly": [
+    [
+     20.64,
+     15.53
+    ],
+    [
+     15.29,
+     25.58
+    ],
+    [
+     14.52,
+     25.1
+    ],
+    [
+     12.03,
+     23.73
+    ],
+    [
+     14.26,
+     19.64
+    ],
+    [
+     16.6,
+     18.93
+    ],
+    [
+     18.91,
+     14.62
+    ],
+    [
+     19.77,
+     15.06
+    ]
+   ],
+   "top": 170.0,
+   "min": 0.0,
+   "areaM2": 32,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283803",
+   "poly": [
+    [
+     22.9,
+     9.23
+    ],
+    [
+     23.76,
+     9.7
+    ],
+    [
+     20.64,
+     15.53
+    ],
+    [
+     19.77,
+     15.06
+    ]
+   ],
+   "top": 159.0,
+   "min": 0.0,
+   "areaM2": 7,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283799",
+   "poly": [
+    [
+     -13.71,
+     -35.66
+    ],
+    [
+     33.04,
+     -10.32
+    ],
+    [
+     30.94,
+     -6.59
+    ],
+    [
+     34.17,
+     -4.67
+    ],
+    [
+     14.03,
+     31.67
+    ],
+    [
+     11.23,
+     30.16
+    ],
+    [
+     9.06,
+     34.38
+    ],
+    [
+     -16.97,
+     20.18
+    ],
+    [
+     -16.42,
+     19.16
+    ],
+    [
+     -12.87,
+     12.72
+    ],
+    [
+     -11.42,
+     13.5
+    ],
+    [
+     -13.88,
+     18.13
+    ],
+    [
+     -11.32,
+     19.41
+    ],
+    [
+     -11.99,
+     20.65
+    ],
+    [
+     6.13,
+     30.24
+    ],
+    [
+     6.89,
+     28.81
+    ],
+    [
+     9.04,
+     29.96
+    ],
+    [
+     12.31,
+     29.27
+    ],
+    [
+     14.52,
+     25.1
+    ],
+    [
+     15.29,
+     25.58
+    ],
+    [
+     20.64,
+     15.53
+    ],
+    [
+     23.76,
+     9.7
+    ],
+    [
+     29.11,
+     0.02
+    ],
+    [
+     28.22,
+     -0.48
+    ],
+    [
+     30.58,
+     -4.71
+    ],
+    [
+     29.34,
+     -7.8
+    ],
+    [
+     27.22,
+     -9.01
+    ],
+    [
+     28.0,
+     -10.44
+    ],
+    [
+     9.91,
+     -20.08
+    ],
+    [
+     9.24,
+     -18.85
+    ],
+    [
+     6.71,
+     -20.19
+    ],
+    [
+     4.26,
+     -15.63
+    ],
+    [
+     2.8,
+     -16.41
+    ],
+    [
+     0.38,
+     -11.89
+    ],
+    [
+     -0.36,
+     -10.61
+    ],
+    [
+     -1.98,
+     -7.73
+    ],
+    [
+     -22.71,
+     -18.87
+    ]
+   ],
+   "top": 130.0,
+   "min": 0.0,
+   "areaM2": 728,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288283796",
+   "poly": [
+    [
+     -17.96,
+     22.02
+    ],
+    [
+     13.38,
+     38.85
+    ],
+    [
+     39.31,
+     -9.43
+    ],
+    [
+     14.78,
+     -22.61
+    ],
+    [
+     -12.76,
+     -37.41
+    ],
+    [
+     -13.71,
+     -35.66
+    ],
+    [
+     33.04,
+     -10.32
+    ],
+    [
+     30.94,
+     -6.59
+    ],
+    [
+     34.17,
+     -4.67
+    ],
+    [
+     14.03,
+     31.67
+    ],
+    [
+     11.23,
+     30.16
+    ],
+    [
+     9.06,
+     34.38
+    ],
+    [
+     -16.97,
+     20.18
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 355,
+   "roof_shape": "flat",
+   "colour": "#968C73",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.14,
+ "partsTopM": 211.0,
+ "wikidata": {
+  "id": "Q467467",
+  "label": "Americas Tower",
+  "description": "skyscraper in New York City",
+  "heightM": [
+   211.0
+  ],
+  "floors": [
+   50
+  ],
+  "year": "1992",
+  "architect": [
+   "Swanke Hayden Connell Architects"
+  ],
+  "style": [
+   "Art Deco architecture",
+   "postmodern architecture"
+  ],
+  "images": [
+   "Americas-tower.jpg"
+  ],
+  "commonsCategory": "Americas Tower 1177 Avenue of the Americas",
+  "enwiki": "Americas Tower"
+ },
+ "wikipedia": {
+  "title": "Americas Tower",
+  "infoboxImage": "Americas-tower.jpg",
+  "infobox": {
+   "architect": "Swanke Hayden Connell Architects",
+   "floor_count": "50",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 50",
+   "completion_date": "1992"
+  },
+  "lead": "Americas Tower, also known as 1177 Avenue of the Americas, is a 50-story, 692-foot (211 m) skyscraper in Midtown Manhattan, New York City, at Sixth Avenue and 45th Street. Construction began in 1989 and was expected to be completed in 1991. This schedule was altered when construction was halted in December 1989 due to lawsuits. In February 1991, construction resumed. Swanke Hayden Connell Architects designed the tower in a mixture of the art deco and postmodern styles. The facade is made of polished reddish-pink granite. The tower was sold in 2002 for US$500 million to a group of German-American investors. Silverstein Properties and CalSTRS resold the building to Norges Bank Investment Management in 2025 for US$542.6 million."
+ },
+ "heights": {
+  "layout": 202.5,
+  "parts": 211.0,
+  "wikidata": 211.0
+ }
+}

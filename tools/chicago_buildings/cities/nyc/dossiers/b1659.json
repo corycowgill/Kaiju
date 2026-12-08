@@ -1,0 +1,49 @@
+{
+ "building": "b1659",
+ "name": "Terminal Warehouse Building",
+ "osmRef": "way/264656677",
+ "layout": {
+  "xz": [
+   -392.4,
+   205.1
+  ],
+  "heightM": 31.0,
+  "levels": 9,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    109.5,
+    26.5
+   ],
+   [
+    -80.0,
+    -79.0
+   ],
+   [
+    -97.5,
+    -19.5
+   ],
+   [
+    80.0,
+    79.5
+   ]
+  ],
+  "areaM2": 12725
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Terminal Warehouse Building",
+  "addr:housenumber": "261",
+  "addr:street": "11th Avenue",
+  "building": "commercial",
+  "height": "31.2",
+  "start_date": "1891",
+  "website": "https://terminalwarehouse.nyc/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 31.0,
+  "osm": 31.2
+ }
+}

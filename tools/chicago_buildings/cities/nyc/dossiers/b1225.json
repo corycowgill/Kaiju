@@ -1,0 +1,99 @@
+{
+ "building": "b1225",
+ "name": "",
+ "osmRef": "way/266877375",
+ "layout": {
+  "xz": [
+   413.9,
+   -188.3
+  ],
+  "heightM": 46.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -7.5,
+    -1.5
+   ],
+   [
+    0.0,
+    -14.0
+   ],
+   [
+    -21.5,
+    -25.5
+   ],
+   [
+    -28.5,
+    -13.0
+   ],
+   [
+    -31.5,
+    -15.0
+   ],
+   [
+    -36.0,
+    -6.0
+   ],
+   [
+    24.0,
+    27.5
+   ],
+   [
+    30.0,
+    16.5
+   ],
+   [
+    23.0,
+    12.5
+   ],
+   [
+    22.0,
+    15.0
+   ],
+   [
+    19.5,
+    13.5
+   ],
+   [
+    26.5,
+    0.5
+   ],
+   [
+    5.5,
+    -11.0
+   ],
+   [
+    -1.5,
+    2.0
+   ]
+  ],
+  "areaM2": 1406
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "235",
+  "addr:street": "East 73rd Street",
+  "building": "apartments",
+  "height": "49.2",
+  "wikidata": "Q61440712"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q61440712",
+  "label": "235 East 73rd Street",
+  "description": null,
+  "architect": [
+   "Emery Roth"
+  ],
+  "images": [
+   "235 East 73rd Street (by night, Christmas lights, entrance, awning), Lenox Hill, Upper East Side, Manhattan.jpg"
+  ],
+  "commonsCategory": "235 East 73rd Street (Manhattan)"
+ },
+ "heights": {
+  "layout": 46.5,
+  "osm": 49.2
+ }
+}

@@ -1,0 +1,559 @@
+{
+ "building": "b436",
+ "name": "200 Madison Avenue",
+ "osmRef": "way/114193930",
+ "layout": {
+  "xz": [
+   2.1,
+   277.4
+  ],
+  "heightM": 105.0,
+  "levels": 29,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -47.0,
+    -15.0
+   ],
+   [
+    -57.0,
+    2.5
+   ],
+   [
+    28.0,
+    49.5
+   ],
+   [
+    57.0,
+    -2.5
+   ],
+   [
+    -1.0,
+    -34.5
+   ],
+   [
+    -10.5,
+    -18.0
+   ],
+   [
+    -0.5,
+    -12.5
+   ],
+   [
+    -10.5,
+    5.0
+   ]
+  ],
+  "areaM2": 4344
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "200 Madison Avenue",
+  "addr:housenumber": "200",
+  "addr:street": "Madison Avenue",
+  "building": "office",
+  "height": "113.9",
+  "start_date": "1926",
+  "wikipedia": "en:200 Madison Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/157893672",
+   "poly": [
+    [
+     7.94,
+     -3.04
+    ],
+    [
+     0.58,
+     10.16
+    ],
+    [
+     13.51,
+     17.32
+    ],
+    [
+     20.87,
+     4.13
+    ]
+   ],
+   "top": 117.0,
+   "min": 0.0,
+   "areaM2": 223,
+   "roof_shape": "flat",
+   "colour": "#827B6B",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/162011159",
+   "poly": [
+    [
+     34.04,
+     1.03
+    ],
+    [
+     19.64,
+     26.85
+    ],
+    [
+     -12.17,
+     9.23
+    ],
+    [
+     -10.32,
+     5.92
+    ],
+    [
+     -0.46,
+     -11.77
+    ],
+    [
+     2.23,
+     -16.59
+    ]
+   ],
+   "top": 113.9,
+   "min": 0.0,
+   "areaM2": 1075,
+   "roof_shape": "flat",
+   "colour": "#7E7868",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286406243",
+   "poly": [
+    [
+     -47.66,
+     -3.31
+    ],
+    [
+     -48.11,
+     -2.6
+    ],
+    [
+     -48.29,
+     -1.77
+    ],
+    [
+     -48.18,
+     -0.94
+    ],
+    [
+     -47.78,
+     -0.19
+    ],
+    [
+     -47.15,
+     0.37
+    ],
+    [
+     -46.37,
+     0.69
+    ],
+    [
+     -45.52,
+     0.73
+    ],
+    [
+     -44.71,
+     0.47
+    ],
+    [
+     -44.05,
+     -0.04
+    ],
+    [
+     -43.59,
+     -0.76
+    ],
+    [
+     -43.41,
+     -1.58
+    ],
+    [
+     -43.52,
+     -2.42
+    ],
+    [
+     -43.92,
+     -3.17
+    ],
+    [
+     -44.55,
+     -3.74
+    ],
+    [
+     -45.33,
+     -4.06
+    ],
+    [
+     -46.18,
+     -4.09
+    ],
+    [
+     -46.99,
+     -3.84
+    ]
+   ],
+   "top": 100.0,
+   "min": 0.0,
+   "areaM2": 18,
+   "roof_shape": "pyramidal",
+   "roof_height": "1",
+   "colour": "#6B706A",
+   "roof_colour": "#D4BE95"
+  },
+  {
+   "osm": "way/286406245",
+   "poly": [
+    [
+     -41.29,
+     -2.52
+    ],
+    [
+     -43.22,
+     0.94
+    ],
+    [
+     -44.64,
+     3.48
+    ],
+    [
+     -51.39,
+     -0.26
+    ],
+    [
+     -49.97,
+     -2.8
+    ],
+    [
+     -48.05,
+     -6.26
+    ]
+   ],
+   "top": 95.6,
+   "min": 0.0,
+   "areaM2": 53,
+   "roof_shape": "flat",
+   "colour": "#B5917B",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/157893703",
+   "poly": [
+    [
+     -14.47,
+     13.35
+    ],
+    [
+     20.16,
+     32.53
+    ],
+    [
+     38.41,
+     -0.18
+    ],
+    [
+     3.79,
+     -19.37
+    ],
+    [
+     2.23,
+     -16.59
+    ],
+    [
+     -0.46,
+     -11.77
+    ],
+    [
+     -10.32,
+     5.92
+    ],
+    [
+     -12.17,
+     9.23
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 1483,
+   "roof_shape": "flat",
+   "colour": "#827B6B",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286406247",
+   "poly": [
+    [
+     -34.07,
+     -7.23
+    ],
+    [
+     -39.72,
+     2.88
+    ],
+    [
+     -43.22,
+     0.94
+    ],
+    [
+     -49.97,
+     -2.8
+    ],
+    [
+     -53.35,
+     -4.68
+    ],
+    [
+     -47.71,
+     -14.79
+    ]
+   ],
+   "top": 87.0,
+   "min": 0.0,
+   "areaM2": 181,
+   "roof_shape": "flat",
+   "colour": "#B5917B",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286406248",
+   "poly": [
+    [
+     -54.77,
+     -2.14
+    ],
+    [
+     -51.39,
+     -0.26
+    ],
+    [
+     -44.64,
+     3.48
+    ],
+    [
+     -41.13,
+     5.42
+    ],
+    [
+     -39.72,
+     2.88
+    ],
+    [
+     -43.22,
+     0.94
+    ],
+    [
+     -49.97,
+     -2.8
+    ],
+    [
+     -53.35,
+     -4.68
+    ],
+    [
+     -54.15,
+     -3.26
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 45,
+   "roof_shape": "flat",
+   "colour": "#B5917B",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286406246",
+   "poly": [
+    [
+     -54.77,
+     -2.14
+    ],
+    [
+     -56.23,
+     0.47
+    ],
+    [
+     -42.59,
+     8.02
+    ],
+    [
+     -41.13,
+     5.42
+    ],
+    [
+     -44.64,
+     3.48
+    ],
+    [
+     -51.39,
+     -0.26
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 47,
+   "roof_shape": "flat",
+   "colour": "#B5917B",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286406242",
+   "poly": [
+    [
+     -10.15,
+     -17.13
+    ],
+    [
+     -1.46,
+     -32.72
+    ],
+    [
+     -0.72,
+     -34.03
+    ],
+    [
+     56.9,
+     -2.12
+    ],
+    [
+     27.66,
+     50.29
+    ],
+    [
+     -23.37,
+     22.03
+    ],
+    [
+     -13.43,
+     4.2
+    ],
+    [
+     -10.32,
+     5.92
+    ],
+    [
+     -12.17,
+     9.23
+    ],
+    [
+     -14.47,
+     13.35
+    ],
+    [
+     20.16,
+     32.53
+    ],
+    [
+     38.41,
+     -0.18
+    ],
+    [
+     3.79,
+     -19.37
+    ],
+    [
+     2.23,
+     -16.59
+    ],
+    [
+     -0.46,
+     -11.77
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 2092,
+   "roof_shape": "flat",
+   "colour": "#7E7868",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286406244",
+   "poly": [
+    [
+     -56.23,
+     0.47
+    ],
+    [
+     -57.66,
+     3.04
+    ],
+    [
+     -44.01,
+     10.59
+    ],
+    [
+     -42.59,
+     8.02
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 46,
+   "roof_shape": "flat",
+   "colour": "#B5917B",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/1182949228",
+   "poly": [
+    [
+     -56.53,
+     -4.58
+    ],
+    [
+     -54.15,
+     -3.26
+    ],
+    [
+     -54.77,
+     -2.14
+    ],
+    [
+     -56.23,
+     0.47
+    ],
+    [
+     -57.66,
+     3.04
+    ],
+    [
+     -60.04,
+     1.72
+    ]
+   ],
+   "top": 5.0,
+   "min": 0.0,
+   "areaM2": 20
+  }
+ ],
+ "partsCoverage": 1.22,
+ "partsTopM": 117.0,
+ "wikipedia": {
+  "title": "200 Madison Avenue",
+  "infoboxImage": "Madison Av Apr 2022 30.jpg",
+  "infobox": {
+   "architect": "Warren and Wetmore",
+   "floor_count": "25",
+   "completion_date": "1926"
+  },
+  "lead": "6th Streets. Designed by Warren and Wetmore, it was built from 1925 to 1926.\n200 Madison Avenue's facade is largely made of red brick with limestone trim, as well as window spandrels made of terracotta and cast iron. The ground story is made of limestone and contains entrances from Madison Avenue, 35th Street, and 36th Street. The building contains a setback above its ninth story. The T-shaped lobby is designed in a neo-Renaissance style, with a north–south arcade connecting 35th and 36th Streets, as well as an elevator lobby extending toward Madison Avenue. The lobby's ornate interior contains gilded decorations and various animal motifs. Due to zoning restrictions on the eastern part of the site, the lower stories originally served as an apartment hotel, while the smaller upper stories contained offices.\nSince the 1910s, the Astor family had wanted to develop a commercial building on the site, but the plans were delayed for a decade due to opposition from J. P. Morgan Jr. and other local residents. 200 Madison Avenue was developed by a syndicate that included Texas entrepreneur Jesse H. Jones. The building was originally known for its largest tenants, Marshall Field and Company and International Combustion. The apartment hotel initially occupied the second through ninth floors, but it was unprofitable, closed in 1939, and was turned into office space, with tenants such as Amtorg Trading Corporation. The building was sold several times in the 20th century, including to a group representing Philippine president Ferdinand Marcos during the 1980s. George V. Comfort and the Loeb Realty and Development Corporation acquired 200 Madison Avenue in the 1990s, and the New York City Landmarks Preservation Commission designated the building's lobby as an official landmark in 2021.",
+  "sections": {
+   "Architecture": "The building was designed by Warren and Wetmore. It is 25 stories tall, measuring to its roof and to its pinnacle.",
+   "Form and facade": "The exterior of the building contains a granite water table. Above that, the first story is clad with limestone. On both 35th and 36th Streets, the entrances are within recessed openings and contain five brass doors each. The 35th Street entrance is also topped by a transom window. The lowest nine stories occupy the entire site.\nThe upper stories contain a facade of red brick with limestone trim. The Madison Avenue elevation of the facade is made almost entirely of brick, except at several places where there is limestone trim. On the 35th and 36th Street elevations, only the outermost bays of windows are made of brick. The remaining bays are separated horizontally by brick piers; within each bay, the windows on different floors are separated horizontally by black spandrels. The spandrels on the second and third stories are made of ornamental ironwork, splitting each bay into multi-part windows. The spandrels on higher stories are made of dull black terracotta and divide each bay into three windows. Robert A. M. Stern and the co-authors of his book New York 1930 wrote that the facades \"hardly resulted in the 'Masterpiece of Modern Architecture' claimed by the Real Estate Record and Guide, but they responded sensitively to the residential scale and character of the Murray Hill district\".\nThere is a setback on the eastern elevation above the ninth story, measuring deep. Behind this setback, the building tapers into a narrower tower. This is because the eastern portion of the sit"
+  }
+ },
+ "heights": {
+  "layout": 105.0,
+  "osm": 113.9,
+  "parts": 117.0
+ }
+}

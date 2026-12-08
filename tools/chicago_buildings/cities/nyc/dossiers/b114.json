@@ -1,0 +1,192 @@
+{
+ "building": "b114",
+ "name": "Baccarat Hotel New York",
+ "osmRef": "way/162755457",
+ "layout": {
+  "xz": [
+   95.4,
+   15.1
+  ],
+  "heightM": 183.5,
+  "levels": 51,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -16.0,
+    -25.0
+   ],
+   [
+    -27.5,
+    -4.0
+   ],
+   [
+    -15.0,
+    3.0
+   ],
+   [
+    -17.5,
+    7.5
+   ],
+   [
+    1.5,
+    18.5
+   ],
+   [
+    4.0,
+    13.5
+   ],
+   [
+    18.5,
+    21.5
+   ],
+   [
+    30.0,
+    0.5
+   ],
+   [
+    16.0,
+    -7.0
+   ],
+   [
+    15.0,
+    -5.0
+   ],
+   [
+    12.0,
+    -6.5
+   ],
+   [
+    14.0,
+    -9.5
+   ],
+   [
+    10.5,
+    -11.5
+   ],
+   [
+    9.0,
+    -8.0
+   ],
+   [
+    4.0,
+    -11.0
+   ],
+   [
+    5.5,
+    -14.0
+   ],
+   [
+    -5.5,
+    -20.0
+   ],
+   [
+    -7.0,
+    -17.0
+   ],
+   [
+    -9.0,
+    -18.0
+   ],
+   [
+    -8.0,
+    -20.5
+   ]
+  ],
+  "areaM2": 1360
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Baccarat Hotel New York",
+  "addr:housenumber": "28",
+  "addr:street": "West 53rd Street",
+  "building": "hotel",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "website": "https://www.baccarathotels.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/263349149",
+   "poly": [
+    [
+     -13.26,
+     -17.2
+    ],
+    [
+     20.88,
+     2.01
+    ],
+    [
+     9.56,
+     21.97
+    ],
+    [
+     -24.57,
+     2.76
+    ]
+   ],
+   "top": 185.0,
+   "min": 0.0,
+   "areaM2": 899,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/162755457",
+   "poly": [
+    [
+     -32.48,
+     1.58
+    ],
+    [
+     -20.28,
+     8.44
+    ],
+    [
+     -4.83,
+     17.13
+    ],
+    [
+     15.03,
+     28.31
+    ],
+    [
+     24.44,
+     11.64
+    ],
+    [
+     30.31,
+     1.19
+    ],
+    [
+     -17.11,
+     -25.49
+    ],
+    [
+     -20.89,
+     -18.85
+    ],
+    [
+     -32.29,
+     1.25
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 1695,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete",
+   "name": "Baccarat Hotel New York"
+  }
+ ],
+ "partsCoverage": 1.91,
+ "partsTopM": 185.0,
+ "heights": {
+  "layout": 183.5,
+  "parts": 185.0
+ }
+}

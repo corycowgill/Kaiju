@@ -1,0 +1,85 @@
+{
+ "building": "b657",
+ "name": "Courtyard",
+ "osmRef": "way/264867495",
+ "layout": {
+  "xz": [
+   -262.1,
+   152.4
+  ],
+  "heightM": 77.0,
+  "levels": 21,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -9.0,
+    -7.0
+   ],
+   [
+    -1.0,
+    -17.5
+   ],
+   [
+    -18.0,
+    -26.5
+   ],
+   [
+    -32.0,
+    -1.0
+   ],
+   [
+    17.5,
+    26.5
+   ],
+   [
+    21.5,
+    20.5
+   ],
+   [
+    17.0,
+    18.0
+   ],
+   [
+    19.0,
+    14.0
+   ],
+   [
+    21.5,
+    9.5
+   ],
+   [
+    26.0,
+    12.0
+   ],
+   [
+    29.0,
+    6.0
+   ],
+   [
+    7.0,
+    -6.5
+   ],
+   [
+    3.5,
+    0.0
+   ]
+  ],
+  "areaM2": 1304
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Courtyard",
+  "addr:housenumber": "461",
+  "addr:street": "West 34th Street",
+  "building": "yes",
+  "height": "95",
+  "website": "https://www.marriott.com/nycjj",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 77.0,
+  "osm": 95.0
+ }
+}

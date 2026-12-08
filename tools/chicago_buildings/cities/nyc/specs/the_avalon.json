@@ -1,0 +1,119 @@
+{
+ "id": "the_avalon",
+ "building": "b424",
+ "name": "The Avalon",
+ "address": "4-75 48th Avenue",
+ "replaces": [
+  "b424"
+ ],
+ "heightM": 113.7,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     66.5,
+     -13.0
+    ],
+    [
+     12.5,
+     -26.5
+    ],
+    [
+     3.5,
+     9.0
+    ],
+    [
+     -1.0,
+     8.0
+    ],
+    [
+     -35.5,
+     -2.0
+    ],
+    [
+     -14.5,
+     -31.5
+    ],
+    [
+     -19.0,
+     -35.0
+    ],
+    [
+     -20.5,
+     -33.0
+    ],
+    [
+     -26.5,
+     -37.0
+    ],
+    [
+     -28.0,
+     -34.5
+    ],
+    [
+     -33.0,
+     -38.0
+    ],
+    [
+     -56.5,
+     -6.5
+    ],
+    [
+     -58.0,
+     -1.0
+    ],
+    [
+     -60.5,
+     -1.5
+    ],
+    [
+     -66.5,
+     13.0
+    ],
+    [
+     -49.5,
+     17.5
+    ],
+    [
+     -49.0,
+     15.5
+    ],
+    [
+     -5.0,
+     27.0
+    ],
+    [
+     -4.5,
+     25.0
+    ],
+    [
+     -1.5,
+     25.5
+    ],
+    [
+     -2.0,
+     28.5
+    ],
+    [
+     52.0,
+     42.5
+    ]
+   ],
+   "min": 0,
+   "top": 113.7
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/281337241"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

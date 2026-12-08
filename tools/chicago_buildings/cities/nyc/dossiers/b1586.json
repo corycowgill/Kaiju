@@ -1,0 +1,100 @@
+{
+ "building": "b1586",
+ "name": "Metropolitan Club",
+ "osmRef": "way/265345825",
+ "layout": {
+  "xz": [
+   187.2,
+   -74.9
+  ],
+  "heightM": 33.0,
+  "levels": 9,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    36.0,
+    5.5
+   ],
+   [
+    -23.0,
+    -29.0
+   ],
+   [
+    -37.0,
+    -4.0
+   ],
+   [
+    2.0,
+    17.5
+   ],
+   [
+    9.5,
+    5.5
+   ],
+   [
+    17.0,
+    5.0
+   ],
+   [
+    20.5,
+    9.0
+   ],
+   [
+    18.5,
+    15.5
+   ],
+   [
+    20.5,
+    17.0
+   ],
+   [
+    16.0,
+    25.5
+   ],
+   [
+    23.0,
+    29.0
+   ]
+  ],
+  "areaM2": 1665
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Metropolitan Club",
+  "addr:housenumber": "1",
+  "addr:street": "East 60th Street",
+  "building": "yes",
+  "height": "33.0",
+  "wikidata": "Q6825044",
+  "website": "https://www.metropolitanclubnyc.org/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6825044",
+  "label": "The Metropolitan Club of New York",
+  "description": "Social club in New York City",
+  "year": "1891",
+  "images": [
+   "Metro Club 5 Av jeh.jpg"
+  ],
+  "commonsCategory": "The Metropolitan Club",
+  "enwiki": "Metropolitan Club (New York City)"
+ },
+ "wikipedia": {
+  "title": "Metropolitan Club (New York City)",
+  "infoboxImage": "Metropolitan_Club_(New_York_City)_(53872361626).jpg",
+  "infobox": {
+   "architect": "McKim, Mead & White (original building), Ogden Codman Jr. (expansion)"
+  },
+  "lead": "an Club functioned largely as a meeting place for the wealthy, hosting events such as luncheons, dinners, debutante balls, and business meetings. Over the years, the club's membership has included bankers, industrialists, doctors, lawyers, and CEOs, including several members each from the Goelet, Roosevelt, Vanderbilt, and Whitney families.\nMorgan and 24 other wealthy men founded the club after two prominent men were denied membership at the Union Club of the City of New York. Work on the clubhouse began that May, and the club had attracted 1,000 members when the building was completed in February 1894. In its first few decades, the club hosted a variety of high-society events but also experienced financial shortfalls. The club acquired a neighboring house in 1912, and its membership increased to a high of 1,436 by the late 1920s. With the onset of the Great Depression and World War II, half the members had left by 1945, when the club narrowly avoided bankruptcy. The Metropolitan modernized its clubhouse over the next decades. To raise money, the club contemplated erecting a tower in the 1970s and again in the 1980s, but both proposals were unsuccessful. A penthouse with a dining room was completed in 2007.\nThe clubhouse consists of three structures surrounding a courtyard. Stanford White of McKim, Mead & White designed the main clubhouse and a northern annex in the Italian Renaissance Revival style, while the easternmost structure was designed by Ogden Codman Jr. The original structures have a marble facade with relatively little ornamentation. By contrast, the clubhouse's interiors were designed as ornate spaces with various murals and carvings. The first story includes the Great Hall and lounges, while club rooms, dining rooms, and bedrooms were on the upper stories.",
+  "sections": {
+   "Facade": "The building was supposed to have been built out of white brick with marble trim, but these plans were subsequently changed so the clubhouse would be made entirely out of marble. At the time, some of the private houses on the same block were designed in the same style and made of the same material. The facade is mostly made of Vermont marble, while the ground story, trim, cornice, and balconies are made of Tuckahoe marble. The two types of marble weathered at different rates, and so the entire facade was repainted in a uniform color in 1965. The primary elevation of the Metropolitan clubhouse's facade faces south toward 60th Street and is divided vertically into seven bays, while the Fifth Avenue elevation is narrower, with five bays. Unlike contemporary clubhouses, the facade does not use any circular or arched motifs. Instead, horizontal courses and balconies are used to emphasize the horizontal lines on the facade. The exterior details are similar to those used in the now-demolished Marble Row three blocks south.\nThe facade's ground, or first, story is rusticated. The windows on the first story are larger than those above. A string course runs horizontally above the first floor, at the same level as the top of the courtyard's colonnade. The upper stories are composed of stone blocks with tight joints. At each corner of the facade above the first story are vertical bands of quoins.\nThe second and third stories have more ornate frames than the first-story windows and have eg",
+   "Architectural commentary": "When the clubhouse opened, one writer for Stone magazine said the Metropolitan Club's building \"afforded an agreeable contrast\" to the variety of commercial and residential buildings nearby. Vogue magazine wrote that \"no more beautiful example of architecture is to be seen in New York\". By contrast, The Art Amateur magazine disdained the clubhouse, saying that the design was bland but not vulgar and that the entrance hall and stairway were unwelcoming. A critic for Architectural Record magazine thought the attic windows detracted from the design and that the cornice was too thick. The New York Times wrote that the layout of the clubhouse's interior was \"simple and intelligible\" and likened the building to a grand palace. Scientific American Building Edition regarded the interior as successful though it described the Great Hall as cold and severe compared with the other rooms.\nWhen Stanford White died in 1906, The New York Times called the clubhouse \"the handsomest and most complete clubhouse in the world\". The Times wrote in 1945 that \"the exterior and interior design are outstanding examples of Mr. White's genius\". Town and Country wrote in 1973 that \"other clubs envy its classic courtyard, ubiquitous marble, and dazzling double staircase\". Two years later, Brendan Gill wrote that the clubhouse had been developed when White was \"at his grandest and most self-confident\". A critic for Newsday wrote in 1990 that the clubhouse was \"a splendid palace, fit for kings of industry\". "
+  }
+ },
+ "heights": {
+  "layout": 33.0,
+  "osm": 33.0
+ }
+}

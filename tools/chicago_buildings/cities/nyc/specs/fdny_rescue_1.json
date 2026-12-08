@@ -1,0 +1,85 @@
+{
+ "id": "fdny_rescue_1",
+ "building": "b1374",
+ "name": "FDNY Rescue 1",
+ "address": "530 West 43rd Street",
+ "replaces": [
+  "b1374"
+ ],
+ "heightM": 40.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc4a8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.5,
+     -40.5
+    ],
+    [
+     -18.5,
+     -45.5
+    ],
+    [
+     -33.5,
+     -18.5
+    ],
+    [
+     -27.0,
+     -14.5
+    ],
+    [
+     -22.0,
+     -23.5
+    ],
+    [
+     10.5,
+     -4.0
+    ],
+    [
+     6.5,
+     3.5
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -1.5,
+     3.0
+    ],
+    [
+     -14.5,
+     -4.5
+    ],
+    [
+     -28.0,
+     19.5
+    ],
+    [
+     18.5,
+     45.0
+    ],
+    [
+     48.0,
+     -8.5
+    ]
+   ],
+   "min": 0,
+   "top": 40.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265312769",
+  "Wikipedia: New York City Fire Department Rescue Company 1"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

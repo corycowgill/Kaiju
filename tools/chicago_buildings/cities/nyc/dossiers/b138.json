@@ -1,0 +1,122 @@
+{
+ "building": "b138",
+ "name": "Trump International Hotel and Tower",
+ "osmRef": "way/150520452",
+ "layout": {
+  "xz": [
+   24.3,
+   -169.2
+  ],
+  "heightM": 171.0,
+  "levels": 47,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    0.0,
+    -27.0
+   ],
+   [
+    -4.5,
+    -20.5
+   ],
+   [
+    -19.0,
+    8.0
+   ],
+   [
+    -14.0,
+    10.5
+   ],
+   [
+    -18.0,
+    17.5
+   ],
+   [
+    -5.0,
+    24.0
+   ],
+   [
+    -1.5,
+    17.5
+   ],
+   [
+    3.5,
+    20.0
+   ],
+   [
+    7.5,
+    12.5
+   ],
+   [
+    8.5,
+    13.5
+   ],
+   [
+    22.5,
+    -14.5
+   ]
+  ],
+  "areaM2": 1162
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Trump International Hotel and Tower",
+  "addr:housenumber": "1",
+  "addr:street": "Central Park West",
+  "building": "yes",
+  "height": "171.0",
+  "building:levels": "44",
+  "start_date": "1970",
+  "building:colour": "black",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q1783427",
+  "wikipedia": "en:Trump International Hotel and Tower (New York City)",
+  "website": "https://www.trumphotelcollection.com/central-park/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1783427",
+  "label": "Trump International Hotel and Tower",
+  "description": "skyscraper in New York City",
+  "heightM": [
+   177.62
+  ],
+  "floors": [
+   44
+  ],
+  "year": "1970",
+  "architect": [
+   "Thomas E. Stanley"
+  ],
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "4118-NYC-Columbus Circle.JPG"
+  ],
+  "commonsCategory": "Trump International Hotel and Tower (New York City)",
+  "enwiki": "Trump International Hotel and Tower (New York City)"
+ },
+ "wikipedia": {
+  "title": "Trump International Hotel and Tower (New York City)",
+  "infoboxImage": "4118-NYC-Columbus Circle.JPG",
+  "infobox": {
+   "architect": "Thomas E. Stanley",
+   "floor_count": "44",
+   "completion_date": "1970"
+  },
+  "lead": "ternational Hotel and Tower, originally the Gulf and Western Building, is a high-rise building at 15 Columbus Circle and 1 Central Park West on the Upper West Side of Manhattan, New York City, United States. It was originally designed by Thomas E. Stanley as an office building and completed in 1970 as the headquarters of Gulf and Western Industries. In the mid-1990s, a joint venture composed of the General Electric Pension Fund, Galbreath Company, and developer Donald Trump renovated the building into a hotel and residential tower. The renovation was designed by Philip Johnson and Costas Kondylis.\nThe Trump International Hotel and Tower is tall and has contained 44 physical stories since it was built. The building originally had an aluminum-and-marble facade and was surrounded by a public plaza on Broadway and Central Park West. There was a movie theater and shops in the basement as well as a restaurant on the top floor. After the building was renovated, a glass facade was installed. The lower portion of the tower is used as a hotel, while the upper floors house residential condominiums.\nPlanning for an office skyscraper on the site dates to 1965, when developers Hyman R. and Irving J. Shapiro planned to replace an existing two- or three-story building there. After the Shapiros' firm made two failed proposals for the site, Realty Equities Corporation took over development in 1967. Upon its completion, the building served for more than two decades. By the early 1990s, the tower was bankrupt and the GE/Galbreath/Trump joint venture had taken over the structure. Gulf and Western successor Paramount Communications occupied the building until 1995, after which it was renovated; the residences opened in 1996 and the hotel rooms opened in 1997. The hotel was renovated in 2010.",
+  "sections": {
+   "Architecture": "The Trump International Hotel and Tower was originally the Gulf and Western Building, designed by Thomas E. Stanley and constructed in the late 1960s. It was built by HRH Construction. From 1995 to 1997, Philip Johnson and Costas Kondylis renovated the building into the current Trump International Hotel and Tower. Cantor Seinuk served as the structural engineers for the renovation. The 44-story building is tall and is designed with . This gives the building a floor area ratio (FAR) of 18. As apartment buildings were limited to a FAR of 12, Trump divided the tower into two separate structures for zoning purposes: a 17-story hotel at the base and a 28-story residential tower above.\nThe tower is managed by The Trump Organization, a company run by developer and later U.S. president Donald Trump. The hotel units are owned by the General Electric (GE) Pension Trust and Galbreath & Company, who partnered with Trump in the 1990s residential conversion. The Trump Organization owns one of the condominiums, the parking garage, the restaurant space, the room-service kitchens, and the bathrooms in the lobby. The building and hotel are managed by the Trump Organization. The building's board of directors is composed of six residential owners, two hotel owners, and the president of the Trump Organization (who is Donald Trump Jr.).",
+   "Facade": "Thomas Stanley had intended the Gulf and Western Building to \"provide a nice transition from Central Park\", though the design was widely criticized upon the building's completion. The Gulf and Western Building's facade originally had steel columns, which were clad in marble from the plaza to the fourth story. Black granite was used in the spandrels above the second-story and third-story windows, while a marble belt course ran above the fourth floor. The marble was meant to complement the New York Coliseum (later demolished for the Deutsche Bank Center) and 2 Columbus Circle. On the fifth story and above, the facade was composed of prefabricated gray-glass windows with aluminum frames, as well as extruded vertical aluminum mullions that were painted white. A red sign reading \"G&W\" was originally mounted atop the building. The facade panels had become misaligned by the early 1990s, which necessitated the caulking of loose facade panels, as well as the installation of mullions and large pins to secure the panels.\nWhen the building was renovated in the mid-1990s, the facade was re-clad in dark glass and steel. Trump had requested that glass be used, despite the fact that some of Johnson's more contemporary projects like 550 Madison Avenue used stone. Johnson had initially intended to model the new design on the Seagram Building, which he had helped design in the 1950s. As such, the windows between the columns were originally designed as flat windows, before Johnson considered des"
+  }
+ },
+ "heights": {
+  "layout": 171.0,
+  "osm": 171.0,
+  "wikidata": 177.62
+ }
+}

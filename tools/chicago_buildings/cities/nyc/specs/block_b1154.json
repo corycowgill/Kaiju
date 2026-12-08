@@ -1,0 +1,104 @@
+{
+ "id": "block_b1154",
+ "building": "b1154",
+ "name": "229 East 79th Street",
+ "address": "229 East 79th Street",
+ "replaces": [
+  "b1154"
+ ],
+ "heightM": 50.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc4a8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -29.5,
+     -25.5
+    ],
+    [
+     -31.0,
+     -23.0
+    ],
+    [
+     -34.0,
+     -24.5
+    ],
+    [
+     -42.0,
+     -10.5
+    ],
+    [
+     -20.5,
+     3.0
+    ],
+    [
+     -18.5,
+     1.5
+    ],
+    [
+     -15.0,
+     3.5
+    ],
+    [
+     -16.0,
+     5.5
+    ],
+    [
+     30.5,
+     31.5
+    ],
+    [
+     35.0,
+     23.0
+    ],
+    [
+     35.0,
+     9.0
+    ],
+    [
+     33.0,
+     12.5
+    ],
+    [
+     35.0,
+     8.5
+    ],
+    [
+     35.0,
+     5.0
+    ],
+    [
+     -3.5,
+     -16.5
+    ],
+    [
+     -7.5,
+     -10.0
+    ],
+    [
+     -10.5,
+     -11.5
+    ],
+    [
+     -9.0,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 50.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266909305"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,171 @@
+{
+ "building": "b515",
+ "name": "The Regent",
+ "osmRef": "way/265344258",
+ "layout": {
+  "xz": [
+   -13.1,
+   -187.1
+  ],
+  "heightM": 94.5,
+  "levels": 26,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    20.5,
+    -0.5
+   ],
+   [
+    10.5,
+    -6.0
+   ],
+   [
+    13.5,
+    -11.0
+   ],
+   [
+    -7.5,
+    -22.5
+   ],
+   [
+    -23.5,
+    6.0
+   ],
+   [
+    7.5,
+    23.0
+   ]
+  ],
+  "areaM2": 1086
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Regent",
+  "addr:housenumber": "45",
+  "addr:street": "West 60th Street",
+  "building": "apartments",
+  "building:levels": "35",
+  "start_date": "1981"
+ },
+ "parts": [
+  {
+   "osm": "way/287515942",
+   "poly": [
+    [
+     -9.88,
+     -6.74
+    ],
+    [
+     -0.88,
+     -2.02
+    ],
+    [
+     -5.39,
+     6.53
+    ],
+    [
+     -14.4,
+     1.82
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 98,
+   "roof_shape": "flat",
+   "colour": "#CAC0B4",
+   "material": "brick",
+   "roof_material": "tile"
+  },
+  {
+   "osm": "way/287515944",
+   "poly": [
+    [
+     -8.23,
+     -21.78
+    ],
+    [
+     8.18,
+     -12.74
+    ],
+    [
+     1.35,
+     0.22
+    ],
+    [
+     15.28,
+     7.95
+    ],
+    [
+     6.48,
+     23.92
+    ],
+    [
+     -24.12,
+     7.06
+    ],
+    [
+     -14.34,
+     -10.7
+    ],
+    [
+     -11.17,
+     -16.44
+    ]
+   ],
+   "top": 94.3,
+   "min": 0.0,
+   "areaM2": 915,
+   "roof_shape": "flat",
+   "colour": "#CAC0B4",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287515943",
+   "poly": [
+    [
+     8.18,
+     -12.74
+    ],
+    [
+     10.37,
+     -11.53
+    ],
+    [
+     12.57,
+     -10.32
+    ],
+    [
+     9.76,
+     -5.24
+    ],
+    [
+     19.57,
+     0.17
+    ],
+    [
+     15.28,
+     7.95
+    ],
+    [
+     1.35,
+     0.22
+    ]
+   ],
+   "top": 6.0,
+   "min": 0.0,
+   "areaM2": 171,
+   "roof_shape": "flat",
+   "colour": "#CAC0B4",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.09,
+ "partsTopM": 110.0,
+ "heights": {
+  "layout": 94.5,
+  "parts": 110.0
+ }
+}

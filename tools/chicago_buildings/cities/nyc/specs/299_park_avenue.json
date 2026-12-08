@@ -1,0 +1,50 @@
+{
+ "id": "299_park_avenue",
+ "building": "b128",
+ "name": "299 Park Avenue",
+ "address": "299 Park Avenue",
+ "replaces": [
+  "b128"
+ ],
+ "heightM": 175.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#443325",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     31.0,
+     -10.5
+    ],
+    [
+     -8.0,
+     -31.5
+    ],
+    [
+     -31.0,
+     10.0
+    ],
+    [
+     8.0,
+     31.5
+    ]
+   ],
+   "min": 0,
+   "top": 175.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/144919878",
+  "Wikidata Q4632875",
+  "Wikipedia: 299 Park Avenue"
+ ],
+ "review": "OSM colour #443325, material glass."
+}

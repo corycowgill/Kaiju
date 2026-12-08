@@ -1,0 +1,95 @@
+{
+ "building": "b1030",
+ "name": "Archer Hotel",
+ "osmRef": "way/265302164",
+ "layout": {
+  "xz": [
+   -27.4,
+   207.2
+  ],
+  "heightM": 53.5,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x10 (area-weighted)",
+  "footprint": [
+   [
+    -40.0,
+    11.0
+   ],
+   [
+    -21.5,
+    22.0
+   ],
+   [
+    -17.5,
+    16.0
+   ],
+   [
+    -3.0,
+    23.5
+   ],
+   [
+    -5.5,
+    31.0
+   ],
+   [
+    5.0,
+    37.0
+   ],
+   [
+    18.0,
+    13.5
+   ],
+   [
+    8.5,
+    8.5
+   ],
+   [
+    8.5,
+    5.5
+   ],
+   [
+    19.0,
+    8.5
+   ],
+   [
+    29.5,
+    16.0
+   ],
+   [
+    44.0,
+    -10.0
+   ],
+   [
+    -15.0,
+    -42.5
+   ],
+   [
+    -30.0,
+    -15.5
+   ],
+   [
+    -27.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 3377
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Archer Hotel",
+  "addr:housenumber": "45",
+  "addr:street": "West 38th Street",
+  "building": "yes",
+  "height": "70.9",
+  "building:levels": "21",
+  "start_date": "2014",
+  "website": "https://archerhotel.com/new-york",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 53.5,
+  "osm": 70.9
+ }
+}

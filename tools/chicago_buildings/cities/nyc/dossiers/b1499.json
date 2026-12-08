@@ -1,0 +1,84 @@
+{
+ "building": "b1499",
+ "name": "Sutton Terrace",
+ "osmRef": "way/266199256",
+ "layout": {
+  "xz": [
+   406.8,
+   3.4
+  ],
+  "heightM": 36.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    33.0,
+    3.0
+   ],
+   [
+    13.0,
+    -8.0
+   ],
+   [
+    9.0,
+    -8.0
+   ],
+   [
+    9.0,
+    -10.0
+   ],
+   [
+    -20.5,
+    -26.0
+   ],
+   [
+    -33.0,
+    -3.5
+   ],
+   [
+    -16.5,
+    2.0
+   ],
+   [
+    -8.0,
+    8.0
+   ],
+   [
+    -5.5,
+    3.5
+   ],
+   [
+    -0.5,
+    6.5
+   ],
+   [
+    -3.0,
+    11.0
+   ],
+   [
+    7.0,
+    15.0
+   ],
+   [
+    20.5,
+    26.0
+   ]
+  ],
+  "areaM2": 1433
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Sutton Terrace",
+  "addr:housenumber": "450",
+  "addr:street": "East 63rd Street",
+  "building": "apartments",
+  "height": "35.8",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 36.0,
+  "osm": 35.8
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "building": "b555",
+ "name": "SUNY State College of Optometry",
+ "osmRef": "way/266170762",
+ "layout": {
+  "xz": [
+   14.0,
+   155.6
+  ],
+  "heightM": 89.0,
+  "levels": 25,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    25.0,
+    -21.0
+   ],
+   [
+    4.5,
+    -32.0
+   ],
+   [
+    -24.5,
+    20.5
+   ],
+   [
+    -4.0,
+    31.5
+   ]
+  ],
+  "areaM2": 1395
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "SUNY State College of Optometry",
+  "building": "college",
+  "height": "89.0",
+  "start_date": "1912",
+  "wikidata": "Q14707354",
+  "wikipedia": "en:State University of New York College of Optometry",
+  "website": "https://www.sunyopt.edu/",
+  "amenity": "college"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q14707354",
+  "label": "State University of New York College of Optometry",
+  "description": "School of optometry in New York, United States",
+  "year": "1971",
+  "images": [
+   "Suny-optometry.jpg"
+  ],
+  "commonsCategory": "State University of New York College of Optometry",
+  "enwiki": "State University of New York College of Optometry"
+ },
+ "wikipedia": {
+  "title": "State University of New York College of Optometry",
+  "infoboxImage": "SUNY_State_College_of_Optometry_(48105885523).jpg",
+  "lead": "The State University of New York College of Optometry (SUNY Optometry) is a public school of optometry in New York City. SUNY Optometry is home to one of the largest optometric facilities in the nation, and is recognized as a global leader of excellence in optometric education and vision research.\n\nThe college was established in 1971 by Governor Nelson Rockefeller and is part of the State University of New York System, the largest comprehensive university system in the United States. SUNY Optometry is the only school of optometry in the New York tri-state area, and the only optometry school within 100 miles of America's most populous city, New York."
+ },
+ "heights": {
+  "layout": 89.0,
+  "osm": 89.0
+ }
+}

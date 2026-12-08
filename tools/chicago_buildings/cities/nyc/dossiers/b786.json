@@ -1,0 +1,81 @@
+{
+ "building": "b786",
+ "name": "Penn South Building 9",
+ "osmRef": "way/264671928",
+ "layout": {
+  "xz": [
+   -225.4,
+   278.8
+  ],
+  "heightM": 65.0,
+  "levels": 18,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    15.5,
+    -13.5
+   ],
+   [
+    3.0,
+    -20.5
+   ],
+   [
+    -2.5,
+    -10.5
+   ],
+   [
+    -15.0,
+    -16.0
+   ],
+   [
+    -20.5,
+    -6.5
+   ],
+   [
+    -9.0,
+    1.5
+   ],
+   [
+    -15.5,
+    13.5
+   ],
+   [
+    -3.0,
+    20.5
+   ],
+   [
+    2.0,
+    11.0
+   ],
+   [
+    13.0,
+    15.5
+   ],
+   [
+    18.5,
+    6.0
+   ],
+   [
+    8.5,
+    -1.0
+   ]
+  ],
+  "areaM2": 868
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Penn South Building 9",
+  "building": "apartments",
+  "height": "65.0",
+  "building:levels": "22",
+  "building:colour": "#9A8E80",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 65.0,
+  "osm": 65.0
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "id": "block_b1307",
+ "building": "b1307",
+ "name": "8 West 38th Street",
+ "address": "8 West 38th Street",
+ "replaces": [
+  "b1307"
+ ],
+ "heightM": 35.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.5,
+     -37.5
+    ],
+    [
+     -18.5,
+     -14.0
+    ],
+    [
+     -5.0,
+     -6.0
+    ],
+    [
+     -8.5,
+     0.0
+    ],
+    [
+     -15.0,
+     -3.5
+    ],
+    [
+     -24.0,
+     12.5
+    ],
+    [
+     -13.0,
+     -7.5
+    ],
+    [
+     -19.5,
+     -11.0
+    ],
+    [
+     -31.0,
+     9.5
+    ],
+    [
+     -24.5,
+     13.5
+    ],
+    [
+     -27.5,
+     19.0
+    ],
+    [
+     5.5,
+     37.5
+    ],
+    [
+     34.5,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265302042"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

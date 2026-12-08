@@ -1,0 +1,134 @@
+{
+ "id": "marlborough_house",
+ "building": "b609",
+ "name": "Marlborough House",
+ "address": "",
+ "replaces": [
+  "b609"
+ ],
+ "heightM": 82.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#9f9c96",
+  "glass": "#3a444c",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -0.45,
+     3.46
+    ],
+    [
+     6.71,
+     7.34
+    ],
+    [
+     -0.94,
+     21.37
+    ],
+    [
+     -8.1,
+     17.49
+    ]
+   ],
+   "min": 0.0,
+   "top": 117.0
+  },
+  {
+   "poly": [
+    [
+     20.24,
+     -2.48
+    ],
+    [
+     5.02,
+     -10.72
+    ],
+    [
+     -5.5,
+     8.57
+    ],
+    [
+     -14.22,
+     3.84
+    ],
+    [
+     -15.21,
+     3.31
+    ],
+    [
+     -23.24,
+     18.03
+    ],
+    [
+     -20.92,
+     19.29
+    ],
+    [
+     1.69,
+     31.52
+    ],
+    [
+     9.41,
+     17.38
+    ]
+   ],
+   "min": 0.0,
+   "top": 108.6
+  },
+  {
+   "poly": [
+    [
+     9.41,
+     17.38
+    ],
+    [
+     12.57,
+     19.11
+    ],
+    [
+     24.4,
+     -2.56
+    ],
+    [
+     -2.66,
+     -17.34
+    ],
+    [
+     -7.52,
+     -8.43
+    ],
+    [
+     -14.22,
+     3.84
+    ],
+    [
+     -5.5,
+     8.57
+    ],
+    [
+     5.02,
+     -10.72
+    ],
+    [
+     20.24,
+     -2.48
+    ]
+   ],
+   "min": 0.0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265865050"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

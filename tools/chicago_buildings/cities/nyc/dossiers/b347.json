@@ -1,0 +1,1505 @@
+{
+ "building": "b347",
+ "name": "Graybar Building",
+ "osmRef": "way/265947361",
+ "layout": {
+  "xz": [
+   120.7,
+   195.3
+  ],
+  "heightM": 118.5,
+  "levels": 33,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    54.5,
+    -13.0
+   ],
+   [
+    -18.0,
+    -53.0
+   ],
+   [
+    -54.5,
+    13.0
+   ],
+   [
+    18.0,
+    53.0
+   ]
+  ],
+  "areaM2": 6245
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Graybar Building",
+  "addr:housenumber": "420",
+  "addr:street": "Lexington Avenue",
+  "building": "commercial",
+  "height": "118.6",
+  "start_date": "1927",
+  "wikidata": "Q71429431",
+  "wikipedia": "en:Graybar Building"
+ },
+ "parts": [
+  {
+   "osm": "way/1120685729",
+   "poly": [
+    [
+     -9.83,
+     17.12
+    ],
+    [
+     -7.99,
+     13.8
+    ],
+    [
+     -6.86,
+     11.76
+    ],
+    [
+     -6.55,
+     11.19
+    ],
+    [
+     -5.82,
+     11.59
+    ],
+    [
+     3.09,
+     -4.53
+    ],
+    [
+     2.21,
+     -5.01
+    ],
+    [
+     3.3,
+     -6.97
+    ],
+    [
+     5.25,
+     -10.52
+    ],
+    [
+     13.41,
+     -6.04
+    ],
+    [
+     10.25,
+     -0.32
+    ],
+    [
+     7.3,
+     5.02
+    ],
+    [
+     9.35,
+     6.14
+    ],
+    [
+     6.36,
+     11.56
+    ],
+    [
+     4.15,
+     10.35
+    ],
+    [
+     0.97,
+     16.09
+    ],
+    [
+     -1.97,
+     21.43
+    ]
+   ],
+   "top": 121.0,
+   "min": 0.0,
+   "areaM2": 286,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685730",
+   "poly": [
+    [
+     3.09,
+     -4.53
+    ],
+    [
+     2.21,
+     -5.01
+    ],
+    [
+     -1.91,
+     -7.36
+    ],
+    [
+     -5.04,
+     -9.08
+    ],
+    [
+     -14.31,
+     7.66
+    ],
+    [
+     -11.1,
+     9.43
+    ],
+    [
+     -6.86,
+     11.76
+    ],
+    [
+     -6.55,
+     11.19
+    ],
+    [
+     -5.82,
+     11.59
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 178,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685731",
+   "poly": [
+    [
+     7.99,
+     19.95
+    ],
+    [
+     9.78,
+     16.71
+    ],
+    [
+     15.81,
+     5.82
+    ],
+    [
+     17.12,
+     3.45
+    ],
+    [
+     10.25,
+     -0.32
+    ],
+    [
+     7.3,
+     5.02
+    ],
+    [
+     9.35,
+     6.14
+    ],
+    [
+     6.36,
+     11.56
+    ],
+    [
+     4.15,
+     10.35
+    ],
+    [
+     0.97,
+     16.09
+    ]
+   ],
+   "top": 119.0,
+   "min": 0.0,
+   "areaM2": 134,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685712",
+   "poly": [
+    [
+     -9.87,
+     34.81
+    ],
+    [
+     -8.41,
+     32.21
+    ],
+    [
+     -2.84,
+     35.29
+    ],
+    [
+     0.73,
+     28.88
+    ],
+    [
+     10.79,
+     34.46
+    ],
+    [
+     7.19,
+     40.91
+    ],
+    [
+     0.05,
+     36.96
+    ],
+    [
+     -2.72,
+     37.77
+    ],
+    [
+     -3.92,
+     38.11
+    ]
+   ],
+   "top": 117.5,
+   "min": 0.0,
+   "areaM2": 110,
+   "roof_colour": "gray"
+  },
+  {
+   "osm": "way/1120685705",
+   "poly": [
+    [
+     -1.91,
+     -7.36
+    ],
+    [
+     -0.83,
+     -9.33
+    ],
+    [
+     3.3,
+     -6.97
+    ],
+    [
+     2.21,
+     -5.01
+    ]
+   ],
+   "top": 116.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685706",
+   "poly": [
+    [
+     -11.1,
+     9.43
+    ],
+    [
+     -12.22,
+     11.47
+    ],
+    [
+     -7.99,
+     13.8
+    ],
+    [
+     -6.86,
+     11.76
+    ]
+   ],
+   "top": 116.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685728",
+   "poly": [
+    [
+     17.35,
+     -7.99
+    ],
+    [
+     18.08,
+     -9.34
+    ],
+    [
+     20.39,
+     -8.09
+    ],
+    [
+     23.69,
+     -14.19
+    ],
+    [
+     13.82,
+     -19.49
+    ],
+    [
+     9.8,
+     -12.06
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 91,
+   "colour": "#CEB59D"
+  },
+  {
+   "osm": "way/1120685707",
+   "poly": [
+    [
+     -0.83,
+     -9.33
+    ],
+    [
+     7.07,
+     -23.62
+    ],
+    [
+     11.9,
+     -20.91
+    ],
+    [
+     14.99,
+     -26.21
+    ],
+    [
+     28.92,
+     -18.4
+    ],
+    [
+     25.95,
+     -13.0
+    ],
+    [
+     38.4,
+     -6.16
+    ],
+    [
+     34.93,
+     0.19
+    ],
+    [
+     18.27,
+     -8.67
+    ],
+    [
+     15.5,
+     -3.37
+    ],
+    [
+     19.62,
+     -1.1
+    ],
+    [
+     17.12,
+     3.45
+    ],
+    [
+     10.25,
+     -0.32
+    ],
+    [
+     13.41,
+     -6.04
+    ],
+    [
+     5.25,
+     -10.52
+    ],
+    [
+     3.3,
+     -6.97
+    ]
+   ],
+   "top": 112.0,
+   "min": 0.0,
+   "areaM2": 511,
+   "colour": "#CEB59D",
+   "roof_colour": "gray"
+  },
+  {
+   "osm": "way/1120685708",
+   "poly": [
+    [
+     -12.22,
+     11.47
+    ],
+    [
+     -20.36,
+     26.03
+    ],
+    [
+     -14.96,
+     29.03
+    ],
+    [
+     -17.86,
+     34.16
+    ],
+    [
+     -4.82,
+     41.37
+    ],
+    [
+     -2.72,
+     37.77
+    ],
+    [
+     -3.92,
+     38.11
+    ],
+    [
+     -9.87,
+     34.81
+    ],
+    [
+     -8.41,
+     32.21
+    ],
+    [
+     -2.84,
+     35.29
+    ],
+    [
+     0.73,
+     28.88
+    ],
+    [
+     -1.75,
+     27.54
+    ],
+    [
+     1.06,
+     22.4
+    ],
+    [
+     5.35,
+     24.75
+    ],
+    [
+     7.99,
+     19.95
+    ],
+    [
+     0.97,
+     16.09
+    ],
+    [
+     -1.97,
+     21.43
+    ],
+    [
+     -9.83,
+     17.12
+    ],
+    [
+     -7.99,
+     13.8
+    ]
+   ],
+   "top": 112.0,
+   "min": 0.0,
+   "areaM2": 371,
+   "colour": "#CEB59D",
+   "roof_colour": "gray"
+  },
+  {
+   "osm": "way/1120685711",
+   "poly": [
+    [
+     7.19,
+     40.91
+    ],
+    [
+     10.79,
+     34.46
+    ],
+    [
+     14.64,
+     36.61
+    ],
+    [
+     11.11,
+     43.05
+    ]
+   ],
+   "top": 112.0,
+   "min": 0.0,
+   "areaM2": 33,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685738",
+   "poly": [
+    [
+     -36.11,
+     16.57
+    ],
+    [
+     -30.53,
+     6.43
+    ],
+    [
+     -36.29,
+     3.29
+    ],
+    [
+     -41.87,
+     13.42
+    ]
+   ],
+   "top": 112.0,
+   "min": 0.0,
+   "areaM2": 76,
+   "colour": "#CEB59D"
+  },
+  {
+   "osm": "way/1120685709",
+   "poly": [
+    [
+     -20.36,
+     26.03
+    ],
+    [
+     -23.21,
+     31.22
+    ],
+    [
+     -17.86,
+     34.16
+    ],
+    [
+     -14.96,
+     29.03
+    ]
+   ],
+   "top": 109.0,
+   "min": 0.0,
+   "areaM2": 36,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685710",
+   "poly": [
+    [
+     7.07,
+     -23.62
+    ],
+    [
+     10.02,
+     -28.99
+    ],
+    [
+     14.99,
+     -26.21
+    ],
+    [
+     11.9,
+     -20.91
+    ]
+   ],
+   "top": 109.0,
+   "min": 0.0,
+   "areaM2": 34,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685713",
+   "poly": [
+    [
+     18.27,
+     -8.67
+    ],
+    [
+     15.5,
+     -3.37
+    ],
+    [
+     19.62,
+     -1.1
+    ],
+    [
+     24.52,
+     1.43
+    ],
+    [
+     26.26,
+     -1.72
+    ],
+    [
+     33.71,
+     2.41
+    ],
+    [
+     34.93,
+     0.19
+    ]
+   ],
+   "top": 109.0,
+   "min": 0.0,
+   "areaM2": 83,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685714",
+   "poly": [
+    [
+     28.92,
+     -18.4
+    ],
+    [
+     34.01,
+     -15.55
+    ],
+    [
+     32.21,
+     -12.18
+    ],
+    [
+     39.53,
+     -8.21
+    ],
+    [
+     38.4,
+     -6.16
+    ],
+    [
+     25.95,
+     -13.0
+    ]
+   ],
+   "top": 109.0,
+   "min": 0.0,
+   "areaM2": 55,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685717",
+   "poly": [
+    [
+     1.06,
+     22.4
+    ],
+    [
+     5.35,
+     24.75
+    ],
+    [
+     10.04,
+     27.44
+    ],
+    [
+     8.32,
+     30.5
+    ],
+    [
+     15.73,
+     34.61
+    ],
+    [
+     14.64,
+     36.61
+    ],
+    [
+     10.79,
+     34.46
+    ],
+    [
+     0.73,
+     28.88
+    ],
+    [
+     -1.75,
+     27.54
+    ]
+   ],
+   "top": 109.0,
+   "min": 0.0,
+   "areaM2": 79,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685718",
+   "poly": [
+    [
+     -4.82,
+     41.37
+    ],
+    [
+     0.69,
+     44.4
+    ],
+    [
+     2.5,
+     41.04
+    ],
+    [
+     9.95,
+     45.18
+    ],
+    [
+     11.11,
+     43.05
+    ],
+    [
+     7.19,
+     40.91
+    ],
+    [
+     0.05,
+     36.96
+    ],
+    [
+     -2.72,
+     37.77
+    ]
+   ],
+   "top": 109.0,
+   "min": 0.0,
+   "areaM2": 57,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685739",
+   "poly": [
+    [
+     -16.83,
+     -14.95
+    ],
+    [
+     -20.85,
+     -7.79
+    ],
+    [
+     -29.69,
+     -12.71
+    ],
+    [
+     -25.66,
+     -19.88
+    ]
+   ],
+   "top": 109.0,
+   "min": 0.0,
+   "areaM2": 83,
+   "colour": "#CEB59D",
+   "roof_colour": "gray"
+  },
+  {
+   "osm": "way/1120685704",
+   "poly": [
+    [
+     -37.59,
+     23.28
+    ],
+    [
+     -25.62,
+     1.37
+    ],
+    [
+     -14.31,
+     7.66
+    ],
+    [
+     -5.04,
+     -9.08
+    ],
+    [
+     -16.43,
+     -15.38
+    ],
+    [
+     -4.32,
+     -37.02
+    ],
+    [
+     -20.75,
+     -46.24
+    ],
+    [
+     -54.38,
+     14.46
+    ]
+   ],
+   "top": 106.0,
+   "min": 0.0,
+   "areaM2": 1549,
+   "colour": "#CEB59D",
+   "roof_colour": "gray"
+  },
+  {
+   "osm": "way/1120685715",
+   "poly": [
+    [
+     24.52,
+     1.43
+    ],
+    [
+     26.26,
+     -1.72
+    ],
+    [
+     33.71,
+     2.41
+    ],
+    [
+     31.97,
+     5.59
+    ]
+   ],
+   "top": 106.0,
+   "min": 0.0,
+   "areaM2": 31,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685719",
+   "poly": [
+    [
+     0.69,
+     44.4
+    ],
+    [
+     2.5,
+     41.04
+    ],
+    [
+     9.95,
+     45.18
+    ],
+    [
+     8.13,
+     48.51
+    ]
+   ],
+   "top": 106.0,
+   "min": 0.0,
+   "areaM2": 32,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685720",
+   "poly": [
+    [
+     8.32,
+     30.5
+    ],
+    [
+     10.04,
+     27.44
+    ],
+    [
+     17.46,
+     31.46
+    ],
+    [
+     15.73,
+     34.61
+    ]
+   ],
+   "top": 106.0,
+   "min": 0.0,
+   "areaM2": 30,
+   "colour": "#CEB59D"
+  },
+  {
+   "osm": "way/1120685737",
+   "poly": [
+    [
+     34.01,
+     -15.55
+    ],
+    [
+     41.31,
+     -11.46
+    ],
+    [
+     39.53,
+     -8.21
+    ],
+    [
+     32.21,
+     -12.18
+    ]
+   ],
+   "top": 106.0,
+   "min": 0.0,
+   "areaM2": 31,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685716",
+   "poly": [
+    [
+     31.97,
+     5.59
+    ],
+    [
+     36.22,
+     7.9
+    ],
+    [
+     37.92,
+     4.78
+    ],
+    [
+     43.76,
+     -5.88
+    ],
+    [
+     45.52,
+     -9.09
+    ],
+    [
+     41.31,
+     -11.46
+    ],
+    [
+     39.53,
+     -8.21
+    ],
+    [
+     38.4,
+     -6.16
+    ],
+    [
+     34.93,
+     0.19
+    ],
+    [
+     33.71,
+     2.41
+    ]
+   ],
+   "top": 84.0,
+   "min": 0.0,
+   "areaM2": 94,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685721",
+   "poly": [
+    [
+     17.46,
+     31.46
+    ],
+    [
+     21.69,
+     33.74
+    ],
+    [
+     20.01,
+     36.86
+    ],
+    [
+     14.27,
+     47.61
+    ],
+    [
+     12.5,
+     50.92
+    ],
+    [
+     8.13,
+     48.51
+    ],
+    [
+     9.95,
+     45.18
+    ],
+    [
+     11.11,
+     43.05
+    ],
+    [
+     14.64,
+     36.61
+    ],
+    [
+     15.73,
+     34.61
+    ]
+   ],
+   "top": 84.0,
+   "min": 0.0,
+   "areaM2": 95,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685732",
+   "poly": [
+    [
+     24.52,
+     1.43
+    ],
+    [
+     20.57,
+     8.53
+    ],
+    [
+     14.52,
+     19.4
+    ],
+    [
+     10.04,
+     27.44
+    ],
+    [
+     5.35,
+     24.75
+    ],
+    [
+     7.99,
+     19.95
+    ],
+    [
+     9.78,
+     16.71
+    ],
+    [
+     15.81,
+     5.82
+    ],
+    [
+     17.12,
+     3.45
+    ],
+    [
+     19.62,
+     -1.1
+    ]
+   ],
+   "top": 69.0,
+   "min": 0.0,
+   "areaM2": 162,
+   "colour": "#CEB59D",
+   "roof_colour": "green"
+  },
+  {
+   "osm": "way/1120685722",
+   "poly": [
+    [
+     14.27,
+     47.61
+    ],
+    [
+     19.87,
+     50.57
+    ],
+    [
+     22.83,
+     45.05
+    ],
+    [
+     25.56,
+     39.91
+    ],
+    [
+     20.01,
+     36.86
+    ]
+   ],
+   "top": 63.0,
+   "min": 0.0,
+   "areaM2": 77,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685725",
+   "poly": [
+    [
+     37.92,
+     4.78
+    ],
+    [
+     43.43,
+     7.69
+    ],
+    [
+     49.31,
+     -2.91
+    ],
+    [
+     43.76,
+     -5.88
+    ]
+   ],
+   "top": 63.0,
+   "min": 0.0,
+   "areaM2": 76,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685723",
+   "poly": [
+    [
+     21.69,
+     33.74
+    ],
+    [
+     27.32,
+     36.74
+    ],
+    [
+     25.56,
+     39.91
+    ],
+    [
+     20.01,
+     36.86
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685724",
+   "poly": [
+    [
+     14.27,
+     47.61
+    ],
+    [
+     19.87,
+     50.57
+    ],
+    [
+     18.0,
+     53.96
+    ],
+    [
+     12.5,
+     50.92
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 24,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685726",
+   "poly": [
+    [
+     36.22,
+     7.9
+    ],
+    [
+     41.62,
+     10.95
+    ],
+    [
+     43.43,
+     7.69
+    ],
+    [
+     37.92,
+     4.78
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685727",
+   "poly": [
+    [
+     45.52,
+     -9.09
+    ],
+    [
+     51.03,
+     -6.01
+    ],
+    [
+     49.31,
+     -2.91
+    ],
+    [
+     43.76,
+     -5.88
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "colour": "#CEB59D",
+   "roof_colour": "silver"
+  },
+  {
+   "osm": "way/1120685703",
+   "poly": [
+    [
+     -17.58,
+     -51.97
+    ],
+    [
+     -20.75,
+     -46.24
+    ],
+    [
+     -4.32,
+     -37.02
+    ],
+    [
+     10.02,
+     -28.99
+    ],
+    [
+     14.99,
+     -26.21
+    ],
+    [
+     28.92,
+     -18.4
+    ],
+    [
+     34.01,
+     -15.55
+    ],
+    [
+     41.31,
+     -11.46
+    ],
+    [
+     45.52,
+     -9.09
+    ],
+    [
+     51.03,
+     -6.01
+    ],
+    [
+     54.42,
+     -12.14
+    ]
+   ],
+   "top": 14.0,
+   "min": 0.0,
+   "areaM2": 558
+  },
+  {
+   "osm": "way/1120685734",
+   "poly": [
+    [
+     10.04,
+     27.44
+    ],
+    [
+     14.52,
+     19.4
+    ],
+    [
+     20.57,
+     8.53
+    ],
+    [
+     24.52,
+     1.43
+    ],
+    [
+     31.97,
+     5.59
+    ],
+    [
+     36.22,
+     7.9
+    ],
+    [
+     41.62,
+     10.95
+    ],
+    [
+     27.32,
+     36.74
+    ],
+    [
+     21.69,
+     33.74
+    ],
+    [
+     17.46,
+     31.46
+    ]
+   ],
+   "top": 14.0,
+   "min": 0.0,
+   "areaM2": 581
+  },
+  {
+   "osm": "way/1120685735",
+   "poly": [
+    [
+     -4.32,
+     -37.02
+    ],
+    [
+     10.02,
+     -28.99
+    ],
+    [
+     7.07,
+     -23.62
+    ],
+    [
+     -0.83,
+     -9.33
+    ],
+    [
+     -1.91,
+     -7.36
+    ],
+    [
+     -5.04,
+     -9.08
+    ],
+    [
+     -16.43,
+     -15.38
+    ]
+   ],
+   "top": 14.0,
+   "min": 0.0,
+   "areaM2": 409,
+   "colour": "#CEB59D",
+   "roof_colour": "gray"
+  },
+  {
+   "osm": "way/1120685736",
+   "poly": [
+    [
+     -25.62,
+     1.37
+    ],
+    [
+     -14.31,
+     7.66
+    ],
+    [
+     -11.1,
+     9.43
+    ],
+    [
+     -12.22,
+     11.47
+    ],
+    [
+     -20.36,
+     26.03
+    ],
+    [
+     -23.21,
+     31.22
+    ],
+    [
+     -34.51,
+     24.98
+    ],
+    [
+     -37.59,
+     23.28
+    ]
+   ],
+   "top": 14.0,
+   "min": 0.0,
+   "areaM2": 412,
+   "colour": "#CEB59D",
+   "roof_colour": "gray"
+  },
+  {
+   "osm": "way/1120685733",
+   "poly": [
+    [
+     20.57,
+     8.53
+    ],
+    [
+     15.81,
+     5.82
+    ],
+    [
+     9.78,
+     16.71
+    ],
+    [
+     14.52,
+     19.4
+    ]
+   ],
+   "top": 74.0,
+   "min": 69.0,
+   "areaM2": 68,
+   "material": "glass",
+   "roof_colour": "silver"
+  }
+ ],
+ "partsCoverage": 1.04,
+ "partsTopM": 121.0,
+ "wikidata": {
+  "id": "Q71429431",
+  "label": "Graybar Building",
+  "description": "building in Midtown Manhattan, New York City",
+  "year": "1927",
+  "architect": [
+   "Sloan & Robertson"
+  ],
+  "style": [
+   "Art Deco",
+   "Byzantine Revival architecture"
+  ],
+  "images": [
+   "Graybar building nyc 1.jpg"
+  ],
+  "commonsCategory": "Graybar Building",
+  "enwiki": "Graybar Building"
+ },
+ "wikipedia": {
+  "title": "Graybar Building",
+  "infoboxImage": "Graybar building nyc 1.jpg",
+  "infobox": {
+   "architect": "John Sloan",
+   "architecture_firm": "Sloan & Robertson",
+   "architectural_style": "Art Deco",
+   "floor_count": "30",
+   "roof": "| material =",
+   "antenna_spire": "| roof =",
+   "completion_date": "1927",
+   "material": "| size ="
+  },
+  "lead": "The Graybar Building, also known as 420 Lexington Avenue, is a 30-story office building in Midtown Manhattan, New York City. Designed by Sloan & Robertson in the Art Deco style, the Graybar Building is at 420–430 Lexington Avenue between 43rd and 44th Streets, adjacent to Grand Central Terminal.\n\nThe building was erected within \"Terminal City\", a collection of buildings above Grand Central's underground tracks. As such, it occupies the real-estate air rights above these tracks. The building's superstructure is constructed entirely above the tracks of the terminal. The ground floor includes the \"Graybar Passage\", a publicly accessible passageway that leads from Lexington Avenue to Grand Central Terminal. On upper stories, the Graybar Building contains office space with setbacks and \"light courts\" to conform with the 1916 Zoning Resolution.\n\nWhen the building's construction started in 1925, it was known as the Eastern Terminal Office Building. The structure was renamed after Graybar, one of its original lessees, the next year. The Graybar Building opened in April 1927 and was fully leased within less than a year. Ownership of the building passed several times before the current owners, SL Green Realty, bought it in 1998. The New York City Landmarks Preservation Commission designated the Graybar Building as an official landmark in 2016.",
+  "sections": {
+   "Previous buildings": "In 1871, the New York Central Railroad built the Grand Central Depot, a ground-level depot at the intersection of Park Avenue and 42nd Street, which would be succeeded in 1900 by Grand Central Station, also located at ground level. The Graybar Building's site, located just east of the depot and station, was partly occupied by the original Grand Central Palace, which was built and later used as a hotel. The site also contained a small ground-floor post office. On January 8, 1902, a crash between two steam trains in the Park Avenue Tunnel killed 15 people, leading New York Central president William H. Newman to announce the construction of a new underground terminal station.\nThe land under the original Grand Central Palace was originally owned by the estate of the entrepreneur Robert Goelet, who died in 1899. In 1902, several months after the fatal Park Avenue Tunnel crash, the trustees of the Goelet estate offered the land to New York Central for use as a post office. The site was acquired by New York Central in 1904, and a temporary 14-track terminal was built under the Palace while the old Grand Central Station was being demolished in sections. The original Palace was demolished by 1913 to make way for the construction of Grand Central Terminal. The terminal's post office, Commodore Hotel New York, and the Graybar Building would later take up the Palace's site.\nThe completion of Grand Central Terminal resulted in the rapid development of the areas around Grand Central, and a",
+   "Architecture": "The Graybar Building was designed by Sloan & Robertson in the Art Deco style, with Clyde R. Place as consulting engineer. It is officially located at 420 Lexington Avenue, though it also occupies the lots at 420–430 Lexington Avenue. The Graybar Building is tall, with 30 stories. It has a floor area of approximately .\nThe Graybar Building was one of several buildings in Grand Central Terminal's immediate vicinity that were erected after the terminal was completed in 1913. Grand Central Terminal's tracks and platforms were located underground, unlike Grand Central Depot and Grand Central Station, which it replaced. The terminal's construction was partly funded by the sale of above-ground air rights for real-estate development, which were collectively called Terminal City. In the 1990s, as part of the creation of a special zoning area near Grand Central, planners considered the site of the Graybar Building for the possible development of another building, in order to make use of excess air rights over the Grand Central site. These planners cited \"outdated systems; not first-class office space; prime location; [and] large lot\". Another proposal to make use of the Graybar Building site's air rights was presented in 2012 as part of a rezoning of East Midtown. The 2012 proposal led to the designation of the Graybar Building as a city landmark in 2016, in order to prevent it from being torn down for air rights development.",
+   "Facade": "Except at the base, the Graybar Building's facade was mostly undecorated. The facade was made of brick and Indiana Limestone, and the base was made of limestone. Some of the spandrels within each window contain black brick; these give the appearance of \"subtle vertical bands\" that contrast with the facade's more prominent portions to \"accentuate the structure's height\". Toward the top of the facade adjoining Lexington Avenue are four projecting gargoyle-shaped water spouts."
+  }
+ },
+ "heights": {
+  "layout": 118.5,
+  "osm": 118.6,
+  "parts": 121.0
+ }
+}

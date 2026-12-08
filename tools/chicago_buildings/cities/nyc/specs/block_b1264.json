@@ -1,0 +1,64 @@
+{
+ "id": "block_b1264",
+ "building": "b1264",
+ "name": "114 West 26th Street",
+ "address": "114 West 26th Street",
+ "replaces": [
+  "b1264"
+ ],
+ "heightM": 44.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     30.5,
+     1.5
+    ],
+    [
+     -17.5,
+     -25.0
+    ],
+    [
+     -28.5,
+     -2.0
+    ],
+    [
+     -23.5,
+     0.5
+    ],
+    [
+     -15.0,
+     -15.0
+    ],
+    [
+     -13.5,
+     -15.5
+    ],
+    [
+     -23.5,
+     2.5
+    ],
+    [
+     18.0,
+     24.0
+    ]
+   ],
+   "min": 0,
+   "top": 44.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/248144029"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,155 @@
+{
+ "building": "b643",
+ "name": "",
+ "osmRef": "way/266894273",
+ "layout": {
+  "xz": [
+   304.0,
+   -195.5
+  ],
+  "heightM": 79.0,
+  "levels": 22,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    4.0,
+    37.5
+   ],
+   [
+    33.5,
+    -16.5
+   ],
+   [
+    -3.5,
+    -37.0
+   ],
+   [
+    -11.0,
+    -24.0
+   ],
+   [
+    -6.5,
+    -21.5
+   ],
+   [
+    -12.0,
+    -12.0
+   ],
+   [
+    -2.0,
+    -6.5
+   ],
+   [
+    5.5,
+    -18.0
+   ],
+   [
+    7.0,
+    -18.0
+   ],
+   [
+    13.5,
+    -14.5
+   ],
+   [
+    9.5,
+    -8.0
+   ],
+   [
+    11.5,
+    -7.0
+   ],
+   [
+    6.0,
+    3.5
+   ],
+   [
+    3.5,
+    2.0
+   ],
+   [
+    -6.5,
+    17.0
+   ],
+   [
+    -13.5,
+    13.0
+   ],
+   [
+    -9.0,
+    5.0
+   ],
+   [
+    -10.5,
+    4.0
+   ],
+   [
+    -9.0,
+    0.5
+   ],
+   [
+    -16.5,
+    -4.0
+   ],
+   [
+    -21.5,
+    5.5
+   ],
+   [
+    -25.5,
+    3.0
+   ],
+   [
+    -33.5,
+    17.0
+   ]
+  ],
+  "areaM2": 2005
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "apartments",
+  "height": "81.7",
+  "wikidata": "Q22060924",
+  "wikipedia": "en:720 Park Avenue"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q22060924",
+  "label": "720 Park Avenue",
+  "description": "historic residential building in Lenox Hill on the Upper East Side of Manhattan",
+  "floors": [
+   17
+  ],
+  "year": "1928",
+  "architect": [
+   "Cross & Cross",
+   "Rosario Candela"
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "720 Park Avenue, 70th Street, Lenox Hill, Upper East Side, Manhattan, Apr 21 2024.jpg"
+  ],
+  "commonsCategory": "720 Park Avenue",
+  "enwiki": "720 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "720 Park Avenue",
+  "infoboxImage": "720 Park Avenue, 70th Street, Lenox Hill, Upper East Side, Manhattan, Apr 21 2024.jpg",
+  "infobox": {
+   "architect": "Cross & CrossRosario Candela",
+   "architectural_style": "Neoclassical architecture",
+   "floor_count": "17",
+   "roof": "|elevator_count =",
+   "completion_date": "1928"
+  },
+  "lead": "720 Park Avenue is a historic residential building in Lenox Hill on the Upper East Side of Manhattan in New York City, New York, U.S. A cooperative, the building has 34 apartments, a gymnasium and storage spaces. It is secured by a full-time doorman."
+ },
+ "heights": {
+  "layout": 79.0,
+  "osm": 81.7
+ }
+}

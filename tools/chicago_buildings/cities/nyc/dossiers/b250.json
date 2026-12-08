@@ -1,0 +1,606 @@
+{
+ "building": "b250",
+ "name": "Two United Nations Plaza",
+ "osmRef": "way/261243299",
+ "layout": {
+  "xz": [
+   227.3,
+   237.4
+  ],
+  "heightM": 135.0,
+  "levels": 38,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    28.5,
+    11.5
+   ],
+   [
+    41.5,
+    -12.0
+   ],
+   [
+    29.0,
+    -19.0
+   ],
+   [
+    28.0,
+    -17.0
+   ],
+   [
+    -12.5,
+    -39.5
+   ],
+   [
+    -41.0,
+    12.0
+   ],
+   [
+    -0.5,
+    34.5
+   ],
+   [
+    16.0,
+    4.5
+   ]
+  ],
+  "areaM2": 3108
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Two United Nations Plaza",
+  "alt_name": "DC2",
+  "addr:housenumber": "2",
+  "addr:street": "United Nations Plaza",
+  "building": "yes",
+  "start_date": "1981"
+ },
+ "parts": [
+  {
+   "osm": "way/261243309",
+   "poly": [
+    [
+     14.68,
+     -15.15
+    ],
+    [
+     -0.24,
+     -23.47
+    ],
+    [
+     -24.91,
+     20.61
+    ],
+    [
+     -16.64,
+     17.72
+    ],
+    [
+     -1.22,
+     13.31
+    ]
+   ],
+   "top": 153.9,
+   "min": 0.0,
+   "areaM2": 706,
+   "roof_shape": "flat",
+   "colour": "#7A8780",
+   "material": "glass",
+   "roof_colour": "#7A8780",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261243312",
+   "poly": [
+    [
+     -0.24,
+     -23.47
+    ],
+    [
+     -8.68,
+     -28.3
+    ],
+    [
+     -30.69,
+     12.57
+    ],
+    [
+     -32.77,
+     16.42
+    ],
+    [
+     -24.91,
+     20.61
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 472,
+   "roof_shape": "skillion",
+   "roof_height": "15",
+   "colour": "#7A8780",
+   "material": "glass",
+   "roof_colour": "#7A8780",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/261252653",
+   "poly": [
+    [
+     29.02,
+     -7.77
+    ],
+    [
+     28.3,
+     -7.08
+    ],
+    [
+     28.04,
+     -6.45
+    ],
+    [
+     28.05,
+     -5.5
+    ],
+    [
+     28.33,
+     -4.86
+    ],
+    [
+     28.82,
+     -4.34
+    ],
+    [
+     29.37,
+     -4.05
+    ],
+    [
+     30.09,
+     -3.94
+    ],
+    [
+     30.74,
+     -4.05
+    ],
+    [
+     31.36,
+     -4.4
+    ],
+    [
+     31.78,
+     -4.87
+    ],
+    [
+     32.07,
+     -5.58
+    ],
+    [
+     32.1,
+     -6.19
+    ],
+    [
+     31.99,
+     -6.67
+    ],
+    [
+     31.65,
+     -7.28
+    ],
+    [
+     31.16,
+     -7.72
+    ],
+    [
+     30.45,
+     -8.0
+    ],
+    [
+     29.65,
+     -8.0
+    ]
+   ],
+   "top": 64.0,
+   "min": 0.0,
+   "areaM2": 13,
+   "roof_shape": "flat",
+   "colour": "lightgray",
+   "material": "concrete",
+   "roof_colour": "lightgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261252652",
+   "poly": [
+    [
+     24.47,
+     -14.59
+    ],
+    [
+     20.96,
+     -8.0
+    ],
+    [
+     35.56,
+     -0.28
+    ],
+    [
+     39.06,
+     -6.86
+    ],
+    [
+     38.12,
+     -7.35
+    ],
+    [
+     33.86,
+     -9.61
+    ],
+    [
+     33.35,
+     -9.88
+    ],
+    [
+     32.0,
+     -7.36
+    ],
+    [
+     23.9,
+     -11.64
+    ],
+    [
+     25.32,
+     -14.13
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 97,
+   "roof_shape": "flat",
+   "colour": "lightgray",
+   "material": "concrete",
+   "roof_colour": "lightgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261252656",
+   "poly": [
+    [
+     35.42,
+     -13.71
+    ],
+    [
+     36.03,
+     -13.39
+    ],
+    [
+     33.86,
+     -9.61
+    ],
+    [
+     33.35,
+     -9.88
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "colour": "lightgray",
+   "material": "concrete",
+   "roof_colour": "lightgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261252657",
+   "poly": [
+    [
+     24.47,
+     -14.59
+    ],
+    [
+     26.51,
+     -18.42
+    ],
+    [
+     27.48,
+     -17.92
+    ],
+    [
+     25.32,
+     -14.13
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 4,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "colour": "lightgray",
+   "material": "concrete",
+   "roof_colour": "lightgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261252658",
+   "poly": [
+    [
+     41.11,
+     -10.7
+    ],
+    [
+     40.19,
+     -11.18
+    ],
+    [
+     38.12,
+     -7.35
+    ],
+    [
+     39.06,
+     -6.86
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 5,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "colour": "lightgray",
+   "material": "concrete",
+   "roof_colour": "lightgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261252662",
+   "poly": [
+    [
+     36.03,
+     -13.39
+    ],
+    [
+     33.86,
+     -9.61
+    ],
+    [
+     38.12,
+     -7.35
+    ],
+    [
+     40.19,
+     -11.18
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 21,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "material": "glass",
+   "roof_colour": "lightgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261252660",
+   "poly": [
+    [
+     20.96,
+     -8.0
+    ],
+    [
+     17.82,
+     -2.1
+    ],
+    [
+     32.41,
+     5.63
+    ],
+    [
+     35.56,
+     -0.28
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 110,
+   "roof_shape": "flat",
+   "colour": "lightgray",
+   "material": "concrete",
+   "roof_colour": "lightgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261252663",
+   "poly": [
+    [
+     25.32,
+     -14.13
+    ],
+    [
+     29.07,
+     -12.14
+    ],
+    [
+     29.59,
+     -11.87
+    ],
+    [
+     33.35,
+     -9.88
+    ],
+    [
+     32.0,
+     -7.36
+    ],
+    [
+     23.9,
+     -11.64
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "darkgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261243322",
+   "poly": [
+    [
+     -8.68,
+     -28.3
+    ],
+    [
+     -6.64,
+     -31.69
+    ],
+    [
+     16.73,
+     -18.78
+    ],
+    [
+     14.68,
+     -15.15
+    ],
+    [
+     -0.24,
+     -23.47
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 110,
+   "roof_shape": "skillion",
+   "roof_height": "15",
+   "colour": "#7A8780",
+   "material": "glass",
+   "roof_colour": "#7A8780",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/261252654",
+   "poly": [
+    [
+     31.14,
+     -15.96
+    ],
+    [
+     27.48,
+     -17.92
+    ],
+    [
+     25.32,
+     -14.13
+    ],
+    [
+     29.07,
+     -12.14
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 18,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "darkgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261252659",
+   "poly": [
+    [
+     31.14,
+     -15.96
+    ],
+    [
+     31.75,
+     -15.64
+    ],
+    [
+     29.59,
+     -11.87
+    ],
+    [
+     29.07,
+     -12.14
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "lightgray",
+   "material": "concrete",
+   "roof_colour": "darkgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261252661",
+   "poly": [
+    [
+     31.75,
+     -15.64
+    ],
+    [
+     29.59,
+     -11.87
+    ],
+    [
+     33.35,
+     -9.88
+    ],
+    [
+     35.42,
+     -13.71
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 18,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "darkgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261252655",
+   "poly": [
+    [
+     17.82,
+     -2.1
+    ],
+    [
+     12.24,
+     8.33
+    ],
+    [
+     26.84,
+     16.06
+    ],
+    [
+     30.92,
+     8.41
+    ],
+    [
+     32.41,
+     5.63
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 195,
+   "colour": "lightgray",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.58,
+ "partsTopM": 153.9,
+ "heights": {
+  "layout": 135.0,
+  "parts": 153.9
+ }
+}

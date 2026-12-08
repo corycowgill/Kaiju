@@ -1,0 +1,212 @@
+{
+ "building": "b120",
+ "name": "400 Fifth Avenue",
+ "osmRef": "way/86337142",
+ "layout": {
+  "xz": [
+   -13.8,
+   252.9
+  ],
+  "heightM": 180.5,
+  "levels": 50,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -5.5,
+    -26.5
+   ],
+   [
+    -10.5,
+    -17.0
+   ],
+   [
+    -12.0,
+    -18.0
+   ],
+   [
+    -26.5,
+    9.0
+   ],
+   [
+    2.0,
+    24.5
+   ],
+   [
+    8.0,
+    24.5
+   ],
+   [
+    27.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 1549
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "400 Fifth Avenue",
+  "alt_name": "Langham Place",
+  "old_name": "The Setai",
+  "addr:housenumber": "400",
+  "addr:street": "5th Avenue",
+  "building": "hotel",
+  "height": "40",
+  "start_date": "2010",
+  "building:colour": "#F8F7E3",
+  "roof:shape": "flat",
+  "wikidata": "Q1415203",
+  "wikipedia": "en:The Langham, New York",
+  "website": "http://www.400fifthavenue.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/162979253",
+   "poly": [
+    [
+     -1.83,
+     -21.79
+    ],
+    [
+     -18.6,
+     8.46
+    ],
+    [
+     4.23,
+     20.98
+    ],
+    [
+     20.88,
+     -9.17
+    ]
+   ],
+   "top": 193.0,
+   "min": 0.0,
+   "areaM2": 898,
+   "roof_shape": "flat",
+   "colour": "#F8F7E3",
+   "roof_colour": "gray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/86337142",
+   "poly": [
+    [
+     26.98,
+     -7.93
+    ],
+    [
+     10.26,
+     22.84
+    ],
+    [
+     9.21,
+     24.36
+    ],
+    [
+     8.78,
+     24.82
+    ],
+    [
+     7.93,
+     25.43
+    ],
+    [
+     6.58,
+     25.78
+    ],
+    [
+     5.02,
+     25.94
+    ],
+    [
+     4.03,
+     25.83
+    ],
+    [
+     2.25,
+     25.27
+    ],
+    [
+     -26.3,
+     9.71
+    ],
+    [
+     -15.35,
+     -10.41
+    ],
+    [
+     -11.77,
+     -17.02
+    ],
+    [
+     -10.2,
+     -16.26
+    ],
+    [
+     -5.22,
+     -25.43
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 1547,
+   "roof_shape": "flat",
+   "colour": "#F8F7E3",
+   "roof_colour": "gray",
+   "roof_material": "concrete",
+   "name": "400 Fifth Avenue"
+  }
+ ],
+ "partsCoverage": 1.58,
+ "partsTopM": 193.0,
+ "wikidata": {
+  "id": "Q1415203",
+  "label": "The Langham",
+  "description": "skyscraper in Manhattan, New York",
+  "heightM": [
+   193.0
+  ],
+  "floors": [
+   57
+  ],
+  "year": "2010",
+  "architect": [
+   "Gwathmey Siegel & Associates Architects"
+  ],
+  "style": [
+   "Art Deco"
+  ],
+  "material": [
+   "steel",
+   "glass",
+   "granite"
+  ],
+  "images": [
+   "400 Fifth Ave May 2017.png"
+  ],
+  "commonsCategory": "The Langham, New York",
+  "enwiki": "The Langham, New York"
+ },
+ "wikipedia": {
+  "title": "The Langham, New York",
+  "infoboxImage": "400 Fifth Ave May 2017.png",
+  "infobox": {
+   "architect": "Gwathmey Siegel & Associates Architects",
+   "floor_count": "57 (2 below ground)",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 57 (2 below ground)",
+   "completion_date": "2010"
+  },
+  "lead": "The Langham, New York, Fifth Avenue is a luxury suite hotel located in a mixed-use skyscraper at 400 Fifth Avenue, between 36th and 37th Streets, in Midtown Manhattan, New York City. It is operated by the Langham Hospitality Group.",
+  "sections": {
+   "Building": "400 Fifth Avenue was constructed using limestone in the 11-floor base in a somewhat Art Deco style. Floors four through 16 contain 214 hotel rooms. The restaurant Ai Fiori is located in the building."
+  }
+ },
+ "heights": {
+  "layout": 180.5,
+  "osm": 40.0,
+  "parts": 193.0,
+  "wikidata": 193.0
+ }
+}

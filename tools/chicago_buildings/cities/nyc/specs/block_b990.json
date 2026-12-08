@@ -1,0 +1,120 @@
+{
+ "id": "block_b990",
+ "building": "b990",
+ "name": "985 Park Avenue",
+ "address": "985 Park Avenue",
+ "replaces": [
+  "b990"
+ ],
+ "heightM": 51.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.5,
+     -10.5
+    ],
+    [
+     -0.5,
+     -17.5
+    ],
+    [
+     -16.0,
+     -26.0
+    ],
+    [
+     -30.5,
+     0.0
+    ],
+    [
+     15.5,
+     26.5
+    ],
+    [
+     22.5,
+     13.5
+    ],
+    [
+     20.0,
+     12.0
+    ],
+    [
+     26.5,
+     1.0
+    ],
+    [
+     24.0,
+     -0.5
+    ],
+    [
+     25.5,
+     -3.0
+    ],
+    [
+     13.0,
+     -10.0
+    ],
+    [
+     9.5,
+     -4.0
+    ],
+    [
+     13.0,
+     -2.0
+    ],
+    [
+     11.0,
+     1.5
+    ],
+    [
+     7.5,
+     0.0
+    ],
+    [
+     5.5,
+     5.5
+    ],
+    [
+     0.5,
+     2.5
+    ],
+    [
+     2.5,
+     -1.5
+    ],
+    [
+     -5.0,
+     -6.0
+    ],
+    [
+     -7.0,
+     -2.0
+    ],
+    [
+     -11.0,
+     -4.5
+    ],
+    [
+     -6.5,
+     -12.0
+    ]
+   ],
+   "min": 0,
+   "top": 51.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266931529",
+  "Wikidata Q47004209"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

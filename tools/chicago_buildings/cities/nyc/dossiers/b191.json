@@ -1,0 +1,89 @@
+{
+ "building": "b191",
+ "name": "Fuller Building",
+ "osmRef": "way/265345340",
+ "layout": {
+  "xz": [
+   188.6,
+   -19.2
+  ],
+  "heightM": 150.5,
+  "levels": 42,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    12.5,
+    -8.0
+   ],
+   [
+    11.0,
+    -4.5
+   ],
+   [
+    -15.5,
+    -19.5
+   ],
+   [
+    -26.5,
+    0.0
+   ],
+   [
+    13.5,
+    22.0
+   ],
+   [
+    26.5,
+    -0.5
+   ]
+  ],
+  "areaM2": 1074
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Fuller Building",
+  "building": "commercial",
+  "height": "150.5",
+  "wikidata": "Q153116",
+  "wikipedia": "en:Fuller Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q153116",
+  "label": "Fuller Building",
+  "description": "skyscraper in New York City",
+  "floors": [
+   21
+  ],
+  "year": "2021",
+  "architect": [
+   "Walker & Gillette"
+  ],
+  "style": [
+   "Art Deco"
+  ],
+  "images": [
+   "57th St Madison Av td 17 - Fuller Building.jpg"
+  ],
+  "commonsCategory": "Fuller Building",
+  "enwiki": "Fuller Building"
+ },
+ "wikipedia": {
+  "title": "Fuller Building",
+  "infoboxImage": "Fuller bldg sunny jeh.JPG",
+  "infobox": {
+   "architect": "Walker & Gillette",
+   "architectural_style": "Art Deco",
+   "floor_count": "40",
+   "completion_date": "1929"
+  },
+  "lead": "The Fuller Building is a skyscraper at 57th Street and Madison Avenue in the Midtown Manhattan neighborhood of New York City. Designed by Walker & Gillette, it was erected between 1928 and 1929. The building is named for its original main occupant, the Fuller Construction Company, which moved from the Flatiron Building.\n\nThe 40-story building is designed in the Art Deco style and contains numerous setbacks as mandated by the 1916 Zoning Resolution. The facade of the lowest six stories are clad with black granite and contain large display windows for stores, as well as large windows for art galleries. The triple-height main entrance is decorated with architectural sculpture by Elie Nadelman. The remaining stories are largely designed with light cast stone and smaller windows. The interior has richly decorated vestibules and lobby featuring marble walls, bronze detailing, and mosaic floors.\n\nThe Fuller Building was constructed as part of the artistic hub that occupied East 57th Street during the early 20th century. At the time of its completion, the Fuller Building housed several art galleries with the address 41 East 57th Street, as well as offices at the address 595 Madison Avenue. It was purchased several times over the years before being acquired in 1999 by Vornado Realty Trust, its owner . The Fuller Building and its interior became New York City designated landmarks in 1986.",
+  "sections": {
+   "Architecture": "The Fuller Building was designed by Walker & Gillette in the Art Deco style, although in a very conservative fashion. The building is tall and contains 40 stories. The building's design contains relatively little ornament, as much of the design emphasis is on its shape, as well as the contrast of granite and stone on the facade. The Fuller Building contains numerous setbacks to comply with the 1916 Zoning Resolution, and the exterior contains various textures of stone to provide vertical and horizontal emphases on different parts of the facade. The exterior uses Rockwood stone and black Swedish granite. The interior uses gray Tennessee marble, black Belgian marble, golden veined Formosa marble, and Bottocino marble.\nChristopher Gray wrote in The New York Times in 1995 that the building was \"a jazz-age testament to the emerging commercial chic of 57th Street\". The AIA Guide to New York City called it \"the Brooks Brothers of Art Deco: black, gray and white.\""
+  }
+ },
+ "heights": {
+  "layout": 150.5,
+  "osm": 150.5
+ }
+}

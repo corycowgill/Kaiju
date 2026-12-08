@@ -1,0 +1,94 @@
+{
+ "building": "b795",
+ "name": "",
+ "osmRef": "way/264668298",
+ "layout": {
+  "xz": [
+   -250.8,
+   284.5
+  ],
+  "heightM": 64.5,
+  "levels": 18,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    19.0,
+    -13.0
+   ],
+   [
+    4.5,
+    -21.0
+   ],
+   [
+    -2.0,
+    -7.0
+   ],
+   [
+    -14.5,
+    -14.0
+   ],
+   [
+    -21.5,
+    -1.5
+   ],
+   [
+    -11.5,
+    3.5
+   ],
+   [
+    -16.0,
+    14.0
+   ],
+   [
+    -6.5,
+    19.5
+   ],
+   [
+    0.0,
+    10.0
+   ],
+   [
+    12.5,
+    17.0
+   ],
+   [
+    19.5,
+    5.0
+   ],
+   [
+    9.5,
+    -0.5
+   ],
+   [
+    9.5,
+    -3.0
+   ],
+   [
+    14.5,
+    -12.0
+   ],
+   [
+    17.5,
+    -10.5
+   ]
+  ],
+  "areaM2": 883
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "323",
+  "addr:street": "8th Avenue",
+  "building": "yes",
+  "height": "59.3",
+  "building:levels": "22",
+  "building:colour": "#9A8E80",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 64.5,
+  "osm": 59.3
+ }
+}

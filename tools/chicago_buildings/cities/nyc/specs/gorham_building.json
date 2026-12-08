@@ -1,0 +1,98 @@
+{
+ "id": "gorham_building",
+ "building": "b1247",
+ "name": "Gorham Building",
+ "address": "",
+ "replaces": [
+  "b1247"
+ ],
+ "heightM": 43.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.0,
+     -40.5
+    ],
+    [
+     -25.0,
+     -17.0
+    ],
+    [
+     -11.5,
+     -9.5
+    ],
+    [
+     -13.0,
+     -7.0
+    ],
+    [
+     -6.5,
+     -3.5
+    ],
+    [
+     -2.0,
+     -11.5
+    ],
+    [
+     4.0,
+     -8.5
+    ],
+    [
+     -3.5,
+     8.0
+    ],
+    [
+     -14.0,
+     4.0
+    ],
+    [
+     -10.5,
+     -2.0
+    ],
+    [
+     -25.5,
+     -10.0
+    ],
+    [
+     -29.5,
+     -3.0
+    ],
+    [
+     -32.0,
+     -4.5
+    ],
+    [
+     -41.0,
+     12.0
+    ],
+    [
+     12.0,
+     41.0
+    ],
+    [
+     41.0,
+     -11.5
+    ]
+   ],
+   "min": 0,
+   "top": 43.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265302179",
+  "Wikidata Q5586408",
+  "Wikipedia: 390 Fifth Avenue"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

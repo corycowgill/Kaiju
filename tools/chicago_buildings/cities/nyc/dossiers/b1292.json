@@ -1,0 +1,432 @@
+{
+ "building": "b1292",
+ "name": "New York City Center",
+ "osmRef": "way/265150597",
+ "layout": {
+  "xz": [
+   60.7,
+   -55.0
+  ],
+  "heightM": 44.0,
+  "levels": 12,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    34.5,
+    -15.0
+   ],
+   [
+    8.0,
+    -31.0
+   ],
+   [
+    -7.0,
+    -4.0
+   ],
+   [
+    -20.0,
+    -11.0
+   ],
+   [
+    -35.0,
+    15.5
+   ],
+   [
+    5.0,
+    38.0
+   ],
+   [
+    19.5,
+    12.0
+   ],
+   [
+    15.5,
+    9.5
+   ],
+   [
+    23.5,
+    -4.5
+   ],
+   [
+    27.5,
+    -2.5
+   ]
+  ],
+  "areaM2": 2270
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "New York City Center",
+  "alt_name": "City Center 55 Street Theater",
+  "addr:housenumber": "131",
+  "addr:street": "West 55th Street",
+  "building": "theatre",
+  "height": "21",
+  "start_date": "1922",
+  "wikidata": "Q535631",
+  "wikipedia": "en:New York City Center",
+  "website": "https://www.nycitycenter.org/",
+  "heritage": "yes",
+  "amenity": "theatre"
+ },
+ "parts": [
+  {
+   "osm": "way/260942892",
+   "poly": [
+    [
+     -13.0,
+     -14.02
+    ],
+    [
+     -14.28,
+     -14.71
+    ],
+    [
+     -23.81,
+     -12.12
+    ],
+    [
+     -22.54,
+     -11.42
+    ]
+   ],
+   "top": 200.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942895",
+   "poly": [
+    [
+     -11.73,
+     -13.33
+    ],
+    [
+     -13.0,
+     -14.02
+    ],
+    [
+     -22.54,
+     -11.42
+    ],
+    [
+     -21.29,
+     -10.72
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942906",
+   "poly": [
+    [
+     -20.13,
+     -10.07
+    ],
+    [
+     -14.46,
+     -11.55
+    ],
+    [
+     -10.69,
+     -12.57
+    ],
+    [
+     -10.6,
+     -12.73
+    ],
+    [
+     -11.73,
+     -13.33
+    ],
+    [
+     -21.29,
+     -10.72
+    ],
+    [
+     -20.9,
+     -10.51
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/264585941",
+   "poly": [
+    [
+     -20.05,
+     12.67
+    ],
+    [
+     -19.25,
+     9.96
+    ],
+    [
+     -17.91,
+     7.47
+    ],
+    [
+     -16.11,
+     5.29
+    ],
+    [
+     -13.9,
+     3.53
+    ],
+    [
+     -11.38,
+     2.24
+    ],
+    [
+     -8.65,
+     1.49
+    ],
+    [
+     -5.82,
+     1.29
+    ],
+    [
+     -3.01,
+     1.66
+    ],
+    [
+     -0.34,
+     2.61
+    ],
+    [
+     2.09,
+     4.05
+    ],
+    [
+     4.18,
+     5.96
+    ],
+    [
+     5.84,
+     8.25
+    ],
+    [
+     7.0,
+     10.82
+    ],
+    [
+     7.62,
+     13.58
+    ],
+    [
+     7.67,
+     16.4
+    ],
+    [
+     7.15,
+     19.18
+    ],
+    [
+     6.07,
+     21.79
+    ],
+    [
+     4.5,
+     24.13
+    ],
+    [
+     2.48,
+     26.11
+    ],
+    [
+     0.1,
+     27.65
+    ],
+    [
+     -2.54,
+     28.67
+    ],
+    [
+     -5.32,
+     29.15
+    ],
+    [
+     -8.16,
+     29.06
+    ],
+    [
+     -10.91,
+     28.39
+    ],
+    [
+     -13.48,
+     27.19
+    ],
+    [
+     -15.75,
+     25.51
+    ],
+    [
+     -17.64,
+     23.41
+    ],
+    [
+     -19.05,
+     20.95
+    ],
+    [
+     -19.95,
+     18.28
+    ],
+    [
+     -20.29,
+     15.48
+    ]
+   ],
+   "top": 37.0,
+   "min": 0.0,
+   "areaM2": 609,
+   "roof_shape": "dome",
+   "roof_height": "16",
+   "roof_colour": "#753E28"
+  },
+  {
+   "osm": "way/260942904",
+   "poly": [
+    [
+     -20.13,
+     -10.07
+    ],
+    [
+     -14.46,
+     -11.55
+    ],
+    [
+     -7.69,
+     -7.94
+    ],
+    [
+     -3.68,
+     -9.2
+    ],
+    [
+     -7.12,
+     -2.83
+    ]
+   ],
+   "top": 22.0,
+   "min": 0.0,
+   "areaM2": 57,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/266804737",
+   "poly": [
+    [
+     -26.96,
+     -13.87
+    ],
+    [
+     -29.96,
+     -8.48
+    ],
+    [
+     -34.2,
+     -0.85
+    ],
+    [
+     -37.38,
+     4.85
+    ],
+    [
+     -41.74,
+     12.7
+    ],
+    [
+     -38.4,
+     14.54
+    ],
+    [
+     -34.91,
+     16.51
+    ],
+    [
+     -20.13,
+     -10.07
+    ],
+    [
+     -20.9,
+     -10.51
+    ],
+    [
+     -21.29,
+     -10.72
+    ],
+    [
+     -22.54,
+     -11.42
+    ],
+    [
+     -23.81,
+     -12.12
+    ]
+   ],
+   "top": 22.0,
+   "min": 0.0,
+   "areaM2": 238,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.41,
+ "partsTopM": 200.0,
+ "wikidata": {
+  "id": "Q535631",
+  "label": "New York City Center",
+  "description": "theater in New York City",
+  "year": "1922",
+  "style": [
+   "Moorish Revival architecture"
+  ],
+  "images": [
+   "NYC Center 4671782648 35bbe45b86.jpg"
+  ],
+  "commonsCategory": "New York City Center",
+  "enwiki": "New York City Center"
+ },
+ "wikipedia": {
+  "title": "New York City Center",
+  "infoboxImage": "New York City Center-Manhattan.jpg",
+  "infobox": {
+   "architect": "Harry P. Knowles and Clinton & Russell"
+  },
+  "lead": "ish Revival style and is divided into two parts. The southern section houses a main auditorium, with 2,257 seats across three levels; this auditorium could originally fit over four thousand people, but it has been downsized over the years. Immediately beneath the main auditorium are two smaller theaters, one of which is used by MTC; these occupy what was originally a banquet hall. This section contains an ornate sandstone facade with an alfiz–like entryway made of terracotta, as well as a dome measuring about across. The northern section is much simpler in design, with a largely windowless brick facade, and contains four rehearsal studios and a 12-story office tower.\nThe Shriners decided in 1921 to construct the 55th Street building after having outgrown their previous headquarters, and the new building was dedicated on December 29, 1924. The Great Depression prompted the Shriners to downsize their activities in the 1930s and relocate out of the building entirely by 1940. New York City mayor Fiorello La Guardia and New York City Council president Newbold Morris established the City Center of Music and Drama Inc. (CCMD) to operate the building as a municipal performing-arts venue, which reopened on December 11, 1943. In its early years, City Center housed the City Opera and City Ballet, as well as symphony, dance theater, drama, and art companies. After the City Opera and Ballet relocated to Lincoln Center in the 1960s, the CCMD continued to operate the building until 1976, when the City Center 55th Street Theater Foundation took over operation. City Center largely hosted dance performances during the late 20th century, although it also began hosting off-Broadway shows when the MTC moved to City Center in 1984. The venue was renovated in the 1980s and again in the 2010s.",
+  "sections": {
+   "Architecture": "New York City Center was built by the Shriners between 1922 and 1924 as the Mecca Temple, a Masonic house of worship. The building was designed by architects Harry P. Knowles, a Master Mason who died before its completion, in conjunction with the firm of Clinton and Russell. The building's design is Neo-Moorish, although sources have described the 55th Street wing as \"Moresco-Baroque\" and \"delightfully absurd\". An article for the Architectural Forum characterized the Shriners' clubhouses in general as \"Saracenic\".\nThe building contains a steel superstructure. The roof is carried by a large girder measuring long and wide. The New York City Landmarks Preservation Commission (LPC) wrote that, at the time, it was the largest piece of steel ever installed in a building in New York City.",
+   "Form and facade": "In keeping with the Shriners' heritage, the City Center's facade incorporates several motifs inspired by Islamic architecture. Knowles had to work around the irregularly shaped site, and he needed to accommodate meeting rooms, an auditorium, and a banquet hall. As such, he placed the clubrooms and lodge rooms on the northern half of the site, which was narrower and faced 56th Street. The northern portion of the building, at 12 stories high, is also taller than the rest of the building. The auditorium and banquet hall were placed on the wider southern half, facing 55th Street, since these spaces were to be used much more frequently. The southern part of the building has a tiled rooftop dome.",
+   "55th Street facade": "The southern part of the building, which contains the theater, is largely clad with ashlar sandstone and contains a large pointed arch spanning nearly the entirety of the facade. Early plans called for the facade to be laid in contrasting shades of sandstone; ultimately, the building was clad with golden Ohio sandstone. The word \"Mecca\" was originally inscribed at the top of the large arch. The 55th Street elevation also contains multicolored glazed terracotta tiles originally manufactured by the New York Architectural Terra-Cotta Company. In the early 2010s, a glass-and-steel marquee was installed above the entrance.\nThe entrance consists of an alfiz with an arcade of nine horseshoe arches. The arches are surrounded by a terracotta frieze with ocher, green, and blue foliate motifs. Each of the horseshoe arches in the arcade is supported by pink-veined and gray-veined granite columns and contain voussoirs made of glazed ocher tiles. The tympanum of each arch has multicolored tiles, some of which depict a scimitar and a crescent. There are also metal lamps within the arches. The entryway's design reflects the arrangement of the staircases and lobby inside. The five central arches are grouped together and lead to the theater's lobby. The two horseshoe arches on either side lead to staircases that ascend to the theater's mezzanine and first balcony. On either side of the arcade are double-height sandstone arches, which connect to staircases that lead down to the basement and up "
+  }
+ },
+ "heights": {
+  "layout": 44.0,
+  "osm": 21.0,
+  "parts": 200.0
+ }
+}

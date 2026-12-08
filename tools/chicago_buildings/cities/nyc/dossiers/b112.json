@@ -1,0 +1,626 @@
+{
+ "building": "b112",
+ "name": "General Electric Building",
+ "osmRef": "way/137885993",
+ "layout": {
+  "xz": [
+   178.0,
+   97.9
+  ],
+  "heightM": 184.5,
+  "levels": 51,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    30.0,
+    1.5
+   ],
+   [
+    28.5,
+    -3.5
+   ],
+   [
+    -15.0,
+    -27.5
+   ],
+   [
+    -30.5,
+    -0.5
+   ],
+   [
+    -10.0,
+    11.0
+   ],
+   [
+    -11.5,
+    13.0
+   ],
+   [
+    15.0,
+    28.0
+   ]
+  ],
+  "areaM2": 1747
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "General Electric Building",
+  "alt_name": "570 Lexington Avenue",
+  "addr:housenumber": "570",
+  "addr:street": "Lexington Avenue",
+  "building": "commercial",
+  "height": "40",
+  "start_date": "1931",
+  "architect": "John W. Cross",
+  "building:architecture": "art_deco",
+  "building:colour": "#BEA17F",
+  "roof:shape": "flat",
+  "wikidata": "Q244391",
+  "wikipedia": "en:General Electric Building",
+  "heritage": "2"
+ },
+ "parts": [
+  {
+   "osm": "way/137889011",
+   "poly": [
+    [
+     0.59,
+     -7.76
+    ],
+    [
+     -1.46,
+     -7.61
+    ],
+    [
+     -3.37,
+     -6.89
+    ],
+    [
+     -5.26,
+     -5.36
+    ],
+    [
+     -6.22,
+     -3.95
+    ],
+    [
+     -6.85,
+     -2.2
+    ],
+    [
+     -6.99,
+     -0.21
+    ],
+    [
+     -6.43,
+     2.05
+    ],
+    [
+     -5.3,
+     3.86
+    ],
+    [
+     -4.09,
+     4.98
+    ],
+    [
+     -2.42,
+     5.87
+    ],
+    [
+     -0.57,
+     6.29
+    ],
+    [
+     1.97,
+     6.06
+    ],
+    [
+     3.54,
+     5.41
+    ],
+    [
+     4.96,
+     4.35
+    ],
+    [
+     6.3,
+     2.59
+    ],
+    [
+     7.01,
+     0.6
+    ],
+    [
+     7.1,
+     -1.43
+    ],
+    [
+     6.73,
+     -3.08
+    ],
+    [
+     5.83,
+     -4.8
+    ],
+    [
+     5.0,
+     -5.77
+    ],
+    [
+     3.07,
+     -7.1
+    ]
+   ],
+   "top": 195.0,
+   "min": 0.0,
+   "areaM2": 154,
+   "colour": "#BEA17F"
+  },
+  {
+   "osm": "way/137887870",
+   "poly": [
+    [
+     4.26,
+     15.33
+    ],
+    [
+     13.02,
+     -0.93
+    ],
+    [
+     14.73,
+     -4.0
+    ],
+    [
+     -4.48,
+     -14.38
+    ],
+    [
+     -6.4,
+     -10.83
+    ],
+    [
+     -14.95,
+     5.06
+    ],
+    [
+     -10.98,
+     7.19
+    ],
+    [
+     -3.24,
+     11.34
+    ]
+   ],
+   "top": 180.0,
+   "min": 0.0,
+   "areaM2": 480,
+   "roof_shape": "flat",
+   "colour": "#BEA17F",
+   "roof_colour": "#696E68",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/137887871",
+   "poly": [
+    [
+     6.32,
+     23.68
+    ],
+    [
+     18.17,
+     1.84
+    ],
+    [
+     13.02,
+     -0.93
+    ],
+    [
+     14.73,
+     -4.0
+    ],
+    [
+     -4.48,
+     -14.38
+    ],
+    [
+     -6.4,
+     -10.83
+    ],
+    [
+     -15.5,
+     -15.73
+    ],
+    [
+     -24.1,
+     0.14
+    ],
+    [
+     -14.95,
+     5.06
+    ],
+    [
+     -10.98,
+     7.19
+    ],
+    [
+     -3.24,
+     11.34
+    ],
+    [
+     -6.14,
+     16.71
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 864,
+   "roof_shape": "flat",
+   "colour": "#BEA17F",
+   "roof_colour": "#696E68",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/137887333",
+   "poly": [
+    [
+     9.39,
+     25.4
+    ],
+    [
+     22.94,
+     0.42
+    ],
+    [
+     14.73,
+     -4.0
+    ],
+    [
+     -4.48,
+     -14.38
+    ],
+    [
+     -13.56,
+     -19.23
+    ],
+    [
+     -15.5,
+     -15.73
+    ],
+    [
+     -24.1,
+     0.14
+    ],
+    [
+     -14.95,
+     5.06
+    ],
+    [
+     -10.98,
+     7.19
+    ],
+    [
+     -3.24,
+     11.34
+    ],
+    [
+     -6.14,
+     16.71
+    ],
+    [
+     6.32,
+     23.68
+    ]
+   ],
+   "top": 73.0,
+   "min": 0.0,
+   "areaM2": 1026,
+   "roof_shape": "flat",
+   "colour": "#BEA17F",
+   "roof_colour": "#696E68",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/137887345",
+   "poly": [
+    [
+     11.12,
+     26.37
+    ],
+    [
+     25.7,
+     -0.35
+    ],
+    [
+     -12.56,
+     -21.06
+    ],
+    [
+     -13.56,
+     -19.23
+    ],
+    [
+     -15.5,
+     -15.73
+    ],
+    [
+     -24.1,
+     0.14
+    ],
+    [
+     -14.95,
+     5.06
+    ],
+    [
+     -10.98,
+     7.19
+    ],
+    [
+     -8.35,
+     8.62
+    ],
+    [
+     -11.23,
+     13.85
+    ],
+    [
+     -6.14,
+     16.71
+    ],
+    [
+     6.32,
+     23.68
+    ],
+    [
+     9.39,
+     25.4
+    ]
+   ],
+   "top": 62.0,
+   "min": 0.0,
+   "areaM2": 1206,
+   "roof_shape": "flat",
+   "colour": "#BEA17F",
+   "roof_colour": "#696E68",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/137887335",
+   "poly": [
+    [
+     29.33,
+     -1.39
+    ],
+    [
+     -11.28,
+     -23.39
+    ],
+    [
+     -12.56,
+     -21.06
+    ],
+    [
+     -13.56,
+     -19.23
+    ],
+    [
+     -15.5,
+     -15.73
+    ],
+    [
+     -24.1,
+     0.14
+    ],
+    [
+     -14.95,
+     5.06
+    ],
+    [
+     -10.98,
+     7.19
+    ],
+    [
+     -8.35,
+     8.62
+    ],
+    [
+     -11.23,
+     13.85
+    ],
+    [
+     -6.14,
+     16.71
+    ],
+    [
+     6.32,
+     23.68
+    ],
+    [
+     9.39,
+     25.4
+    ],
+    [
+     11.12,
+     26.37
+    ],
+    [
+     13.46,
+     27.68
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 1411,
+   "roof_shape": "flat",
+   "colour": "#BEA17F",
+   "roof_colour": "#696E68",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/137885993",
+   "poly": [
+    [
+     -14.88,
+     -26.77
+    ],
+    [
+     -15.77,
+     -25.17
+    ],
+    [
+     -30.14,
+     0.56
+    ],
+    [
+     -10.07,
+     11.77
+    ],
+    [
+     -11.23,
+     13.85
+    ],
+    [
+     -6.14,
+     16.71
+    ],
+    [
+     6.32,
+     23.68
+    ],
+    [
+     9.39,
+     25.4
+    ],
+    [
+     11.12,
+     26.37
+    ],
+    [
+     13.46,
+     27.68
+    ],
+    [
+     15.54,
+     28.84
+    ],
+    [
+     30.04,
+     2.63
+    ],
+    [
+     30.24,
+     2.18
+    ],
+    [
+     30.46,
+     1.22
+    ],
+    [
+     30.45,
+     0.54
+    ],
+    [
+     30.3,
+     -0.26
+    ],
+    [
+     29.9,
+     -1.18
+    ],
+    [
+     29.61,
+     -1.59
+    ],
+    [
+     29.27,
+     -1.96
+    ],
+    [
+     28.47,
+     -2.57
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 1748,
+   "roof_shape": "flat",
+   "colour": "#BEA17F",
+   "roof_colour": "#696E68",
+   "roof_material": "concrete",
+   "name": "General Electric Building"
+  },
+  {
+   "osm": "way/668481028",
+   "poly": [
+    [
+     22.6,
+     13.95
+    ],
+    [
+     -2.7,
+     0.55
+    ],
+    [
+     5.91,
+     -16.34
+    ],
+    [
+     31.29,
+     -2.58
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 541,
+   "name": "Urbanspace at 570 Lex"
+  }
+ ],
+ "partsCoverage": 4.25,
+ "partsTopM": 195.0,
+ "wikidata": {
+  "id": "Q244391",
+  "label": "General Electric Building",
+  "description": "Office skyscraper in Manhattan, New York",
+  "heightM": [
+   195.0
+  ],
+  "floors": [
+   50
+  ],
+  "year": "1931",
+  "architect": [
+   "Cross & Cross",
+   "John Walter Cross"
+  ],
+  "style": [
+   "Art Deco architecture",
+   "Gothic Revival"
+  ],
+  "images": [
+   "General Electric Building 570 Lexington.jpg"
+  ],
+  "commonsCategory": "General Electric Building (570 Lexington Avenue)",
+  "enwiki": "General Electric Building"
+ },
+ "wikipedia": {
+  "title": "General Electric Building",
+  "infoboxImage": "General Electric Building 570 Lexington.jpg",
+  "infobox": {
+   "architect": "John W. Cross of Cross & Cross"
+  },
+  "lead": "nd 51st Street in Midtown Manhattan, New York City. The building, designed by Cross & Cross and completed in 1931, was known as the RCA Victor Building during its construction. The General Electric Building is sometimes known by its address to avoid confusion with 30 Rockefeller Plaza, which was once known as the GE Building.\n570 Lexington Avenue contains a 50-floor, stylized Gothic octagonal brick tower, with elaborate Art Deco decorations of lightning bolts showing the power of electricity. The tower is set back from the round-cornered base with elaborate masonry and architectural figural sculpture. The building was designed to blend with the low Byzantine dome of the adjacent St. Bartholomew's Episcopal Church on Park Avenue, with the same brick coloring and architectural terracotta decoration. The crown of the building, an example of Gothic tracery, is intended to represent electricity and radio waves. On the corner above the building's main entrance is a clock with the cursive GE logo and a pair of disembodied silver arms holding bolts of electricity.\nPlans for the building were announced in 1929, and it was completed two years later. The project was originally commissioned for RCA, then a subsidiary of General Electric (GE). RCA moved to 30 Rockefeller Plaza midway through construction, and 570 Lexington Avenue was conveyed to GE as part of an agreement in which RCA and GE split their properties. GE had its headquarters at 570 Lexington Avenue between 1933 and 1974, and retained ownership until 1993, when the building was donated to Columbia University. The building was extensively renovated by Ernest de Castro of the WCA Design Group in the 1990s. It was designated a New York City landmark in 1985 and was added to the National Register of Historic Places in 2004.",
+  "sections": {
+   "Architecture": "]]\nThe General Electric Building was designed by John Walter Cross of Cross & Cross in the Art Deco style with Gothic Revival ornamentation. This contrasted with the firm's earlier designs, which tended to be in the Gothic Revival, Georgian Revival, or Renaissance Revival styles. The Bartholomew Building Corporation originally developed 570 Lexington Avenue for RCA, though the building was renamed for General Electric (GE) midway through construction when RCA decided to instead occupy 30 Rockefeller Plaza. The steel was erected by McClintic-Marshall Construction Company, and the concrete floor arches were contracted to Brennan & Sloan.\nThe building was designed to harmonize with neighboring structures, particularly St. Bartholomew's Episcopal Church, as well as the since-demolished building of Cathedral High School to the south. There are 50 stories (consisting of 46 office floors and four mechanical floors); the 48th and 49th floors also once contained executive dining rooms. Sources disagree slightly on the building's precise height. Emporis gives a height of , while the Council on Tall Buildings and Urban Habitat's Skyscraper Center cites the building as being .",
+   "Facade": "The facade was designed to blend with the low Byzantine dome of St. Bartholomew's Church and shares the same brick color, with terracotta decorations chosen to coordinate. Brick in orange, tawny, and buff colors was used throughout the facade. The bricks, laid out randomly in American bond, create from a distance the impression of a rich bronze color.\nThe window sills, corbels, spandrels, and other elements on the facade are made of terracotta in similar shades. The terracotta details include reliefs that depict lightning. The lowest section of the ground-story facade is made of reddish granite, and some of the upper-story trimmings are made of reddish marble. The terracotta on the upper stories was sprayed with fourteen-carat gold. The detail of the facade wraps around to its rear elevations as well.\nThe facade contains few flat surfaces. The design is emphasized by rounded vertical piers, which separate the facade into bays, and recessed spandrels, which separate the windows between each floor. The piers rise above and between the openings of the first floor. The spandrels are mostly similar in design. On the building's primary elevations, the upper section of a typical spandrel contains a large chevron made of fluted bars, while the lower section contains two half-size chevrons with smaller fluting. Running vertically along the center of each spandrel is a lozenge-shaped bolt with aluminized finishing. The bolt probably represents the radio industry, though architectural h",
+   "Landmark designations": "The building's exterior was designated a New York City landmark by the LPC in 1985. Although separate \"interior landmark\" designations existed, the lobby was not designated as a landmark because of opposition from General Electric. 570 Lexington Avenue was added to the National Register of Historic Places on January 28, 2004. Speaking about the landmark designations of the General Electric Building and the neighboring Waldorf Astoria and St. Bartholomew's Church, Frank Mahan of Skidmore, Owings & Merrill said the designations \"preserved a unique urban composition with a spiraling upward thrust\"."
+  }
+ },
+ "heights": {
+  "layout": 184.5,
+  "osm": 40.0,
+  "parts": 195.0,
+  "wikidata": 195.0
+ }
+}

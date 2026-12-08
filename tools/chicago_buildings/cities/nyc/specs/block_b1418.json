@@ -1,0 +1,112 @@
+{
+ "id": "block_b1418",
+ "building": "b1418",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1418"
+ ],
+ "heightM": 39.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.5,
+     -0.5
+    ],
+    [
+     -5.0,
+     -16.0
+    ],
+    [
+     -10.0,
+     -19.0
+    ],
+    [
+     -8.0,
+     -21.5
+    ],
+    [
+     -13.5,
+     -25.0
+    ],
+    [
+     -28.0,
+     0.5
+    ],
+    [
+     -5.5,
+     14.5
+    ],
+    [
+     2.0,
+     1.5
+    ],
+    [
+     9.0,
+     5.0
+    ],
+    [
+     1.5,
+     18.0
+    ],
+    [
+     14.0,
+     25.0
+    ],
+    [
+     28.0,
+     0.0
+    ],
+    [
+     20.5,
+     -4.5
+    ],
+    [
+     19.5,
+     -3.0
+    ],
+    [
+     14.0,
+     -6.0
+    ],
+    [
+     13.0,
+     -4.0
+    ],
+    [
+     -3.0,
+     -13.5
+    ],
+    [
+     -9.5,
+     0.5
+    ],
+    [
+     -13.0,
+     -1.5
+    ],
+    [
+     -14.0,
+     0.5
+    ]
+   ],
+   "min": 0,
+   "top": 39.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266887465"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

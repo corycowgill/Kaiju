@@ -1,0 +1,96 @@
+{
+ "id": "block_b525",
+ "building": "b525",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b525"
+ ],
+ "heightM": 93.1,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     19.5,
+     13.0
+    ],
+    [
+     24.5,
+     16.0
+    ],
+    [
+     30.0,
+     6.5
+    ],
+    [
+     7.5,
+     -3.5
+    ],
+    [
+     9.5,
+     -6.5
+    ],
+    [
+     11.0,
+     -5.5
+    ],
+    [
+     17.5,
+     -18.0
+    ],
+    [
+     2.0,
+     -26.5
+    ],
+    [
+     -5.5,
+     -10.5
+    ],
+    [
+     -20.5,
+     -21.0
+    ],
+    [
+     -34.5,
+     4.5
+    ],
+    [
+     -15.5,
+     14.5
+    ],
+    [
+     -13.0,
+     9.5
+    ],
+    [
+     9.0,
+     21.5
+    ],
+    [
+     2.5,
+     33.5
+    ],
+    [
+     6.5,
+     36.0
+    ]
+   ],
+   "min": 0,
+   "top": 93.1
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266874649"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

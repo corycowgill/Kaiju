@@ -1,0 +1,257 @@
+{
+ "building": "b1470",
+ "name": "785 Eighth Avenue",
+ "osmRef": "way/258619256",
+ "layout": {
+  "xz": [
+   -77.9,
+   13.6
+  ],
+  "heightM": 37.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x8 (area-weighted)",
+  "footprint": [
+   [
+    -30.5,
+    18.0
+   ],
+   [
+    2.5,
+    36.5
+   ],
+   [
+    32.5,
+    -16.5
+   ],
+   [
+    -3.5,
+    -36.0
+   ],
+   [
+    -10.5,
+    -23.0
+   ],
+   [
+    -7.0,
+    -20.5
+   ],
+   [
+    -7.0,
+    -18.0
+   ],
+   [
+    -3.5,
+    -14.5
+   ],
+   [
+    -9.0,
+    -5.5
+   ],
+   [
+    -16.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 2253
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "785 Eighth Avenue",
+  "addr:housenumber": "785",
+  "addr:street": "8th Avenue",
+  "building": "yes"
+ },
+ "parts": [
+  {
+   "osm": "way/258619252",
+   "poly": [
+    [
+     -1.88,
+     -15.71
+    ],
+    [
+     1.17,
+     -21.51
+    ],
+    [
+     23.04,
+     -5.4
+    ],
+    [
+     23.76,
+     -4.88
+    ],
+    [
+     22.41,
+     -2.06
+    ],
+    [
+     15.21,
+     -6.1
+    ],
+    [
+     3.43,
+     -12.72
+    ]
+   ],
+   "top": 172.5,
+   "min": 0.0,
+   "areaM2": 134,
+   "roof_shape": "skillion",
+   "roof_height": "20",
+   "colour": "#819A9E",
+   "material": "glass",
+   "roof_colour": "#819A9E",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/252149341",
+   "poly": [
+    [
+     1.17,
+     -21.51
+    ],
+    [
+     23.04,
+     -5.4
+    ],
+    [
+     25.35,
+     -9.48
+    ],
+    [
+     4.81,
+     -28.52
+    ],
+    [
+     3.75,
+     -29.27
+    ],
+    [
+     0.27,
+     -22.05
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 179,
+   "roof_shape": "flat",
+   "colour": "#819A9E",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258619250",
+   "poly": [
+    [
+     25.35,
+     -9.48
+    ],
+    [
+     23.04,
+     -5.4
+    ],
+    [
+     23.76,
+     -4.88
+    ],
+    [
+     22.41,
+     -2.06
+    ],
+    [
+     24.21,
+     -1.06
+    ],
+    [
+     27.73,
+     -7.28
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 21,
+   "roof_shape": "flat",
+   "colour": "#819A9E",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258646157",
+   "poly": [
+    [
+     5.98,
+     -30.61
+    ],
+    [
+     3.21,
+     -32.35
+    ],
+    [
+     -4.79,
+     -17.08
+    ],
+    [
+     -1.88,
+     -15.71
+    ],
+    [
+     1.17,
+     -21.51
+    ],
+    [
+     0.27,
+     -22.05
+    ],
+    [
+     3.75,
+     -29.27
+    ],
+    [
+     4.81,
+     -28.52
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 46,
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/283472143",
+   "poly": [
+    [
+     14.33,
+     -4.49
+    ],
+    [
+     2.56,
+     -11.03
+    ],
+    [
+     3.43,
+     -12.72
+    ],
+    [
+     15.21,
+     -6.1
+    ]
+   ],
+   "top": 147.0,
+   "min": 20.0,
+   "areaM2": 25,
+   "roof_shape": "flat",
+   "colour": "#819A9E",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.17,
+ "partsTopM": 172.5,
+ "heights": {
+  "layout": 37.0,
+  "parts": 172.5
+ }
+}

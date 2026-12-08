@@ -1,0 +1,171 @@
+{
+ "building": "b700",
+ "name": "Hudson Hotel",
+ "osmRef": "way/265152156",
+ "layout": {
+  "xz": [
+   -33.6,
+   -146.2
+  ],
+  "heightM": 72.0,
+  "levels": 20,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -24.5,
+    -18.0
+   ],
+   [
+    -15.5,
+    -13.0
+   ],
+   [
+    -7.5,
+    -28.0
+   ],
+   [
+    -5.5,
+    -27.0
+   ],
+   [
+    -15.5,
+    -9.0
+   ],
+   [
+    -26.5,
+    -14.0
+   ],
+   [
+    -41.0,
+    12.0
+   ],
+   [
+    -37.0,
+    14.5
+   ],
+   [
+    -36.5,
+    12.5
+   ],
+   [
+    12.5,
+    39.5
+   ],
+   [
+    27.0,
+    14.0
+   ],
+   [
+    21.0,
+    10.0
+   ],
+   [
+    35.5,
+    -16.0
+   ],
+   [
+    -11.0,
+    -42.0
+   ]
+  ],
+  "areaM2": 3322
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hudson Hotel",
+  "addr:housenumber": "358",
+  "addr:street": "West 58th Street",
+  "building": "construction",
+  "height": "85.8",
+  "start_date": "1929",
+  "wikidata": "Q5928735",
+  "wikipedia": "en:Hudson Hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/293274155",
+   "poly": [
+    [
+     28.45,
+     -1.8
+    ],
+    [
+     25.53,
+     3.56
+    ],
+    [
+     30.89,
+     6.45
+    ],
+    [
+     33.8,
+     1.08
+    ]
+   ],
+   "top": 135.0,
+   "min": 0.0,
+   "areaM2": 37,
+   "roof_shape": "flat",
+   "colour": "#A49484",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293274160",
+   "poly": [
+    [
+     27.22,
+     11.16
+    ],
+    [
+     28.07,
+     11.63
+    ],
+    [
+     26.49,
+     14.53
+    ],
+    [
+     25.6,
+     14.03
+    ],
+    [
+     25.77,
+     13.73
+    ]
+   ],
+   "top": 135.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "#A49484",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.01,
+ "partsTopM": 135.0,
+ "wikidata": {
+  "id": "Q5928735",
+  "label": "Hudson Hotel",
+  "description": "boutique hotel located in New York City",
+  "year": "1928",
+  "images": [
+   "Henry-hudson-hotel.jpg"
+  ],
+  "enwiki": "Hudson Hotel"
+ },
+ "wikipedia": {
+  "title": "Hudson Hotel",
+  "infoboxImage": "Henry-hudson-hotel.jpg",
+  "infobox": {
+   "architect": "| operator =",
+   "floor_count": "| parking ="
+  },
+  "lead": "The Hudson New York was a boutique hotel located along West 58th Street (at Ninth Avenue), in Hell's Kitchen, Manhattan, New York City. The hotel closed in November 2020 due to the COVID-19 pandemic. As of 2023 it was slated to be converted into 438 below-market apartments by a co-living firm.\n\nIn October 2025, the hotel filed for Chapter 11 bankruptcy protection."
+ },
+ "heights": {
+  "layout": 72.0,
+  "osm": 85.8,
+  "parts": 135.0
+ }
+}

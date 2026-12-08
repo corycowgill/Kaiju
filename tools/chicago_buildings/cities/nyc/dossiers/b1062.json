@@ -1,0 +1,206 @@
+{
+ "building": "b1062",
+ "name": "CUNY Graduate School and University Center",
+ "osmRef": "way/265301695",
+ "layout": {
+  "xz": [
+   -10.8,
+   288.1
+  ],
+  "heightM": 52.5,
+  "levels": 15,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    56.5,
+    -2.5
+   ],
+   [
+    -28.0,
+    -49.5
+   ],
+   [
+    -57.0,
+    2.5
+   ],
+   [
+    28.0,
+    49.5
+   ]
+  ],
+  "areaM2": 5758
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "CUNY Graduate School and University Center",
+  "addr:housenumber": "365",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "height": "44.3",
+  "building:colour": "#D5CCAB",
+  "roof:shape": "flat",
+  "wikidata": "Q1024543",
+  "wikipedia": "en:CUNY Graduate Center",
+  "website": "https://www.gc.cuny.edu/",
+  "amenity": "university"
+ },
+ "parts": [
+  {
+   "osm": "way/287254685",
+   "poly": [
+    [
+     14.31,
+     -3.24
+    ],
+    [
+     3.73,
+     15.77
+    ],
+    [
+     -16.37,
+     4.66
+    ],
+    [
+     -13.57,
+     -0.14
+    ],
+    [
+     -8.27,
+     -9.83
+    ],
+    [
+     -5.8,
+     -14.34
+    ]
+   ],
+   "top": 49.0,
+   "min": 0.0,
+   "areaM2": 498,
+   "roof_shape": "gabled",
+   "roof_height": "2",
+   "colour": "#DFDDCE",
+   "roof_colour": "#5F6973",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/287254683",
+   "poly": [
+    [
+     -38.83,
+     -14.08
+    ],
+    [
+     -13.57,
+     -0.14
+    ],
+    [
+     -16.37,
+     4.66
+    ],
+    [
+     -19.99,
+     11.41
+    ],
+    [
+     -45.26,
+     -2.53
+    ]
+   ],
+   "top": 48.0,
+   "min": 0.0,
+   "areaM2": 381,
+   "colour": "#DFDDCE",
+   "roof_colour": "#DFDDCE"
+  },
+  {
+   "osm": "way/287254684",
+   "poly": [
+    [
+     -27.12,
+     -35.33
+    ],
+    [
+     -1.86,
+     -21.38
+    ],
+    [
+     -5.8,
+     -14.34
+    ],
+    [
+     -8.27,
+     -9.83
+    ],
+    [
+     -33.55,
+     -23.79
+    ]
+   ],
+   "top": 48.0,
+   "min": 0.0,
+   "areaM2": 381,
+   "colour": "#DFDDCE",
+   "roof_colour": "#DFDDCE"
+  },
+  {
+   "osm": "way/265301695",
+   "poly": [
+    [
+     27.84,
+     50.59
+    ],
+    [
+     -56.77,
+     3.46
+    ],
+    [
+     -27.89,
+     -48.47
+    ],
+    [
+     56.82,
+     -1.37
+    ],
+    [
+     48.66,
+     13.27
+    ],
+    [
+     42.36,
+     24.52
+    ]
+   ],
+   "top": 44.3,
+   "min": 0.0,
+   "areaM2": 5760,
+   "roof_shape": "flat",
+   "colour": "#D5CCAB",
+   "roof_colour": "#989380",
+   "roof_material": "concrete",
+   "name": "CUNY Graduate School and University Center"
+  }
+ ],
+ "partsCoverage": 1.22,
+ "partsTopM": 49.0,
+ "wikidata": {
+  "id": "Q1024543",
+  "label": "CUNY Graduate School and University Center",
+  "description": "doctoral-granting institution of the City University of New York in New York City, US",
+  "year": "1961",
+  "images": [
+   "CUNY Graduate Center by David Shankbone.jpg"
+  ],
+  "commonsCategory": "Graduate Center, CUNY",
+  "enwiki": "CUNY Graduate Center"
+ },
+ "wikipedia": {
+  "title": "CUNY Graduate Center",
+  "lead": "perates over 30 research centers and institutes. The Graduate Center employs a core faculty of approximately 130 professors, in addition to over 1,700 faculty members appointed from other CUNY colleges throughout New York City. As of fall 2025, the Graduate Center enrolls over 3,100 students, of which 2,600 are doctoral students. For the fall 2025 semester, the average acceptance rate across all doctoral programs at the CUNY Graduate Center was 13.5%.\nThe Graduate Center's primary library, named after the American mathematician Mina Rees, is part of the CUNY library network of 31 colleges that collectively holds over 6.2 million volumes. Since 1968, the CUNY Graduate Center has maintained an agreement with the New York Public Library, which gives faculty and students increased borrowing privileges at NYPL's research collections at the Stephen A. Schwarzman Building. The Graduate Center building also houses the James Gallery, which is an independent exhibition space open to the public, and television studios for NYC Media and CUNY TV.\nThe faculty of the CUNY Graduate Center include recipients of the Nobel Prize, the Abel Prize, Pulitzer Prize, the National Humanities Medal, the National Medal of Science, the National Endowment for the Humanities, the Rockefeller Fellowship, the Schock Prize, the Bancroft Prize, the Wolf Prize, Grammy Awards, the George Jean Nathan Award for Dramatic Criticism, Guggenheim Fellowships, the New York City Mayor's Award for Excellence in Science and Technology, the Presidential Early Career Awards for Scientists and Engineers, Presidential Award for Excellence in Science, Mathematics and Engineering Mentoring, and memberships in the American Academy of Arts and Sciences, the National Academy of Sciences, and the National Academy of Education."
+ },
+ "heights": {
+  "layout": 52.5,
+  "osm": 44.3,
+  "parts": 49.0
+ }
+}

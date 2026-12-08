@@ -1,0 +1,335 @@
+{
+ "building": "b1573",
+ "name": "Church of the Incarnation",
+ "osmRef": "way/265419755",
+ "layout": {
+  "xz": [
+   18.9,
+   286.5
+  ],
+  "heightM": 33.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -33.5,
+    15.0
+   ],
+   [
+    5.5,
+    36.5
+   ],
+   [
+    18.5,
+    13.0
+   ],
+   [
+    7.5,
+    6.5
+   ],
+   [
+    12.5,
+    -3.0
+   ],
+   [
+    6.0,
+    -8.0
+   ],
+   [
+    9.0,
+    -11.0
+   ],
+   [
+    15.0,
+    -8.0
+   ],
+   [
+    21.5,
+    -19.5
+   ],
+   [
+    20.0,
+    -22.5
+   ],
+   [
+    -5.0,
+    -36.5
+   ]
+  ],
+  "areaM2": 2164
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Church of the Incarnation",
+  "addr:housenumber": "205",
+  "addr:street": "Madison Avenue",
+  "building": "church",
+  "height": "18.3",
+  "start_date": "1865",
+  "wikidata": "Q5117970",
+  "wikipedia": "en:Church of the Incarnation, Episcopal (Manhattan)",
+  "amenity": "place_of_worship"
+ },
+ "parts": [
+  {
+   "osm": "way/287258678",
+   "poly": [
+    [
+     -6.15,
+     -11.72
+    ],
+    [
+     -5.78,
+     -11.85
+    ],
+    [
+     -5.15,
+     -11.91
+    ],
+    [
+     -4.45,
+     -11.71
+    ],
+    [
+     1.03,
+     -8.57
+    ],
+    [
+     1.55,
+     -8.02
+    ],
+    [
+     1.66,
+     -7.64
+    ],
+    [
+     1.7,
+     -7.0
+    ],
+    [
+     1.48,
+     -6.32
+    ],
+    [
+     -2.73,
+     0.97
+    ],
+    [
+     -11.08,
+     -3.72
+    ],
+    [
+     -6.68,
+     -11.19
+    ]
+   ],
+   "top": 102.0,
+   "min": 0.0,
+   "areaM2": 96,
+   "roof_shape": "flat",
+   "colour": "#9D846A",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287258681",
+   "poly": [
+    [
+     10.22,
+     -3.41
+    ],
+    [
+     1.03,
+     -8.57
+    ],
+    [
+     -4.45,
+     -11.71
+    ],
+    [
+     -6.41,
+     -12.78
+    ],
+    [
+     -12.71,
+     -16.23
+    ],
+    [
+     -16.81,
+     -8.94
+    ],
+    [
+     -17.03,
+     -8.24
+    ],
+    [
+     -16.98,
+     -7.62
+    ],
+    [
+     -16.86,
+     -7.24
+    ],
+    [
+     -16.34,
+     -6.69
+    ],
+    [
+     -11.08,
+     -3.72
+    ],
+    [
+     -2.73,
+     0.97
+    ],
+    [
+     -0.08,
+     2.46
+    ],
+    [
+     3.85,
+     4.69
+    ],
+    [
+     4.55,
+     4.87
+    ],
+    [
+     5.18,
+     4.79
+    ],
+    [
+     5.55,
+     4.66
+    ]
+   ],
+   "top": 95.2,
+   "min": 0.0,
+   "areaM2": 265,
+   "roof_shape": "flat",
+   "colour": "#9D846A",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287258687",
+   "poly": [
+    [
+     -12.71,
+     -16.23
+    ],
+    [
+     -15.08,
+     -17.6
+    ],
+    [
+     -19.79,
+     -8.63
+    ],
+    [
+     -16.34,
+     -6.69
+    ],
+    [
+     -16.86,
+     -7.24
+    ],
+    [
+     -16.98,
+     -7.62
+    ],
+    [
+     -17.03,
+     -8.24
+    ],
+    [
+     -16.81,
+     -8.94
+    ]
+   ],
+   "top": 16.0,
+   "min": 0.0,
+   "areaM2": 27,
+   "roof_shape": "flat",
+   "colour": "#9D846A",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287258684",
+   "poly": [
+    [
+     10.22,
+     -3.41
+    ],
+    [
+     12.54,
+     -2.09
+    ],
+    [
+     7.53,
+     6.75
+    ],
+    [
+     3.85,
+     4.69
+    ],
+    [
+     4.55,
+     4.87
+    ],
+    [
+     5.18,
+     4.79
+    ],
+    [
+     5.55,
+     4.66
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#9D846A",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.19,
+ "partsTopM": 102.0,
+ "wikidata": {
+  "id": "Q5117970",
+  "label": "Church of the Incarnation, Episcopal",
+  "description": "church building in Manhattan, New York",
+  "year": "1865",
+  "architect": [
+   "D. & J. Jardine"
+  ],
+  "style": [
+   "Gothic Revival"
+  ],
+  "images": [
+   "Church of the Incarnation.jpg"
+  ],
+  "commonsCategory": "Church of the Incarnation, Episcopal (Manhattan)",
+  "enwiki": "Church of the Incarnation, Episcopal (Manhattan)"
+ },
+ "wikipedia": {
+  "title": "Church of the Incarnation, Episcopal (Manhattan)",
+  "infoboxImage": "Church of the Incarnation.jpg",
+  "infobox": {
+   "architect": "church (1865):Emlen T. Littell rectory (1868):Robert Mookre-building (1882):David Jardinespire (1896):Heins & LaFarge (consulting architects)rectory (1905–1906)"
+  },
+  "lead": "The Church of the Incarnation is a historic Episcopal church at 205–209 Madison Avenue at the northeast corner of 35th Street in the Murray Hill neighborhood of Manhattan, New York City. The church was founded in 1850 as a chapel of Grace Church located at 28th Street and Madison. In 1852, it became an independent parish, and in 1864–1865 the parish built its own sanctuary at its current location.\n\nIn 2020, it reported 505 members, average attendance of 109, and $241,642 in plate and pledge income. In 2024, the church reported average Sunday attendance (ASA) of 68 with plate and pledge financial support of $314,276. The most recent membership statistics showed 231 members.",
+  "sections": {
+   "Buildings": "The sanctuary was built in 1864–1865, and was designed by Emlen T. Littell. It was \"distinguished for both its architecture and refined interior decoration and artwork.\" The cornerstone was laid on March 8, 1864, by Bishop Horatio Potter of the Episcopal Diocese of New York, the first services were held on December 11, and the church was consecrated on April 20, 1865. The church rectory was constructed in 1868–1869, designed by Robert Mook.\nExcept for its tower and walls, the building was destroyed by a fire which began on March 24, 1882. It was rebuilt and enlarged by David Jardine, with a spire added in 1896 by Heins & LaFarge following Jardine's designs. In 1905–1906, the church rectory was rebuilt and received a new facade in Neo-Jacobean style designed by Edward P. Casey. It is now the H. Percy Silver Parish House.\nThe building was designated a New York City landmark in 1979, and was added to the National Register of Historic Places in 1982. In 1991, a renovation of the building was supervised by Jan Hird Pokorny."
+  }
+ },
+ "heights": {
+  "layout": 33.5,
+  "osm": 18.3,
+  "parts": 102.0
+ }
+}

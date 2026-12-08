@@ -1,0 +1,121 @@
+{
+ "building": "b182",
+ "name": "ITT-American Building",
+ "osmRef": "way/118476491",
+ "layout": {
+  "xz": [
+   128.7,
+   91.8
+  ],
+  "heightM": 154.5,
+  "levels": 43,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    34.5,
+    -7.0
+   ],
+   [
+    -12.5,
+    -33.0
+   ],
+   [
+    -34.5,
+    7.5
+   ],
+   [
+    12.5,
+    33.5
+   ]
+  ],
+  "areaM2": 2476
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "ITT-American Building",
+  "addr:housenumber": "437",
+  "addr:street": "Madison Avenue",
+  "building": "commercial",
+  "height": "45",
+  "start_date": "1967",
+  "building:colour": "#A69E79",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/144932293",
+   "poly": [
+    [
+     -9.43,
+     -25.09
+    ],
+    [
+     31.15,
+     -3.59
+    ],
+    [
+     14.83,
+     26.96
+    ],
+    [
+     -25.74,
+     5.46
+    ]
+   ],
+   "top": 156.0,
+   "min": 0.0,
+   "areaM2": 1590,
+   "roof_shape": "flat",
+   "colour": "#A69E79",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/118476491",
+   "poly": [
+    [
+     -12.17,
+     -31.9
+    ],
+    [
+     -34.36,
+     8.38
+    ],
+    [
+     12.5,
+     34.19
+    ],
+    [
+     23.59,
+     14.18
+    ],
+    [
+     34.67,
+     -6.1
+    ],
+    [
+     30.84,
+     -8.21
+    ],
+    [
+     25.58,
+     -11.1
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 2461,
+   "roof_shape": "flat",
+   "colour": "#A69E79",
+   "roof_material": "concrete",
+   "name": "ITT-American Building"
+  }
+ ],
+ "partsCoverage": 1.64,
+ "partsTopM": 156.0,
+ "heights": {
+  "layout": 154.5,
+  "osm": 45.0,
+  "parts": 156.0
+ }
+}

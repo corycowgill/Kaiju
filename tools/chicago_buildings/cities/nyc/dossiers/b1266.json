@@ -1,0 +1,54 @@
+{
+ "building": "b1266",
+ "name": "",
+ "osmRef": "way/265320175",
+ "layout": {
+  "xz": [
+   -111.9,
+   53.4
+  ],
+  "heightM": 45.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -16.0,
+    5.5
+   ],
+   [
+    4.0,
+    16.5
+   ],
+   [
+    12.5,
+    1.0
+   ],
+   [
+    9.5,
+    -0.5
+   ],
+   [
+    13.0,
+    -7.5
+   ],
+   [
+    -4.0,
+    -16.5
+   ]
+  ],
+  "areaM2": 550
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "315",
+  "addr:street": "West 44th Street",
+  "building": "yes",
+  "height": "45.2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 45.0,
+  "osm": 45.2
+ }
+}

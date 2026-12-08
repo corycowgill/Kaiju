@@ -1,0 +1,72 @@
+{
+ "id": "block_b1014",
+ "building": "b1014",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1014"
+ ],
+ "heightM": 78.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     51.5,
+     -5.0
+    ],
+    [
+     -22.5,
+     -47.5
+    ],
+    [
+     -52.0,
+     6.0
+    ],
+    [
+     18.0,
+     43.0
+    ],
+    [
+     22.5,
+     35.0
+    ],
+    [
+     16.0,
+     31.0
+    ],
+    [
+     19.0,
+     25.5
+    ],
+    [
+     25.5,
+     29.0
+    ],
+    [
+     32.0,
+     18.0
+    ],
+    [
+     37.0,
+     21.0
+    ]
+   ],
+   "min": 0,
+   "top": 78.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266170783"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

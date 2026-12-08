@@ -1,0 +1,101 @@
+{
+ "building": "b441",
+ "name": "Lefcourt Manhattan Building",
+ "osmRef": "way/265302159",
+ "layout": {
+  "xz": [
+   -59.2,
+   174.7
+  ],
+  "heightM": 105.0,
+  "levels": 29,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    24.5,
+    -1.5
+   ],
+   [
+    4.5,
+    -13.0
+   ],
+   [
+    1.0,
+    -6.0
+   ],
+   [
+    -27.5,
+    -22.0
+   ],
+   [
+    -33.5,
+    0.5
+   ],
+   [
+    23.0,
+    31.5
+   ],
+   [
+    34.5,
+    10.5
+   ],
+   [
+    28.0,
+    7.0
+   ],
+   [
+    32.5,
+    -1.0
+   ],
+   [
+    26.5,
+    -4.5
+   ]
+  ],
+  "areaM2": 1766
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lefcourt Manhattan Building",
+  "building": "yes",
+  "height": "109.7"
+ },
+ "parts": [
+  {
+   "osm": "way/283380414",
+   "poly": [
+    [
+     34.2,
+     -0.67
+    ],
+    [
+     33.32,
+     -1.17
+    ],
+    [
+     32.81,
+     -0.29
+    ],
+    [
+     33.72,
+     0.22
+    ]
+   ],
+   "top": 85.0,
+   "min": 81.0,
+   "areaM2": 1,
+   "roof_shape": "pyramidal",
+   "roof_height": "2.5",
+   "colour": "#FEFDE9",
+   "roof_colour": "#FEFDE9"
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 85.0,
+ "heights": {
+  "layout": 105.0,
+  "osm": 109.7,
+  "parts": 85.0
+ }
+}

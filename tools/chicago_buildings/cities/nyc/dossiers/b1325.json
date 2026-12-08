@@ -1,0 +1,147 @@
+{
+ "building": "b1325",
+ "name": "The Kixby",
+ "osmRef": "way/265301939",
+ "layout": {
+  "xz": [
+   -50.0,
+   248.6
+  ],
+  "heightM": 42.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -35.0,
+    15.0
+   ],
+   [
+    5.0,
+    37.0
+   ],
+   [
+    9.5,
+    28.0
+   ],
+   [
+    2.5,
+    24.0
+   ],
+   [
+    5.0,
+    18.5
+   ],
+   [
+    13.5,
+    21.5
+   ],
+   [
+    32.0,
+    -10.0
+   ],
+   [
+    9.5,
+    -22.5
+   ],
+   [
+    11.0,
+    -28.0
+   ],
+   [
+    5.0,
+    -31.0
+   ],
+   [
+    -9.0,
+    -5.5
+   ],
+   [
+    -21.0,
+    -11.5
+   ]
+  ],
+  "areaM2": 2172
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Kixby",
+  "addr:housenumber": "45",
+  "addr:street": "West 35th Street",
+  "building": "yes",
+  "height": "45.3",
+  "website": "https://www.kixby.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/292840086",
+   "poly": [
+    [
+     7.87,
+     -21.19
+    ],
+    [
+     0.36,
+     -7.6
+    ],
+    [
+     16.28,
+     1.13
+    ],
+    [
+     23.78,
+     -12.46
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 282,
+   "roof_shape": "flat",
+   "colour": "#977B63",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292840088",
+   "poly": [
+    [
+     23.78,
+     -12.46
+    ],
+    [
+     24.28,
+     -13.37
+    ],
+    [
+     24.85,
+     -14.39
+    ],
+    [
+     11.52,
+     -21.7
+    ],
+    [
+     8.93,
+     -23.12
+    ],
+    [
+     7.87,
+     -21.19
+    ]
+   ],
+   "top": 5.0,
+   "min": 0.0,
+   "areaM2": 40,
+   "roof_shape": "flat",
+   "colour": "#977B63",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.15,
+ "partsTopM": 80.0,
+ "heights": {
+  "layout": 42.5,
+  "osm": 45.3,
+  "parts": 80.0
+ }
+}

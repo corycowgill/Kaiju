@@ -1,0 +1,90 @@
+{
+ "building": "b1480",
+ "name": "",
+ "osmRef": "way/266879657",
+ "layout": {
+  "xz": [
+   362.4,
+   -206.2
+  ],
+  "heightM": 37.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -10.5,
+    6.0
+   ],
+   [
+    -3.5,
+    -6.5
+   ],
+   [
+    -2.0,
+    -4.0
+   ],
+   [
+    3.0,
+    -3.0
+   ],
+   [
+    -5.0,
+    14.5
+   ],
+   [
+    0.0,
+    17.5
+   ],
+   [
+    1.5,
+    15.0
+   ],
+   [
+    7.5,
+    18.5
+   ],
+   [
+    13.5,
+    7.0
+   ],
+   [
+    16.0,
+    8.0
+   ],
+   [
+    23.0,
+    -5.0
+   ],
+   [
+    -8.5,
+    -22.5
+   ],
+   [
+    -23.0,
+    4.0
+   ],
+   [
+    -10.0,
+    11.5
+   ],
+   [
+    -7.5,
+    7.5
+   ]
+  ],
+  "areaM2": 909
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "1007",
+  "addr:street": "Lexington Avenue",
+  "building": "yes",
+  "height": "16.1"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 37.0,
+  "osm": 16.1
+ }
+}

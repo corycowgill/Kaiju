@@ -1,0 +1,83 @@
+{
+ "building": "b883",
+ "name": "Kaufman Hall - Fashion Institute of Technology",
+ "osmRef": "way/264674604",
+ "layout": {
+  "xz": [
+   -264.7,
+   218.2
+  ],
+  "heightM": 60.0,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -59.5,
+    -17.5
+   ],
+   [
+    8.0,
+    14.0
+   ],
+   [
+    16.5,
+    29.5
+   ],
+   [
+    22.0,
+    22.5
+   ],
+   [
+    54.5,
+    40.5
+   ],
+   [
+    65.0,
+    20.5
+   ],
+   [
+    -9.5,
+    -20.0
+   ],
+   [
+    -9.0,
+    -24.0
+   ],
+   [
+    -14.0,
+    -26.5
+   ],
+   [
+    -16.5,
+    -24.5
+   ],
+   [
+    -52.0,
+    -44.0
+   ],
+   [
+    -58.0,
+    -33.5
+   ],
+   [
+    -53.0,
+    -29.5
+   ]
+  ],
+  "areaM2": 3158
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Kaufman Hall - Fashion Institute of Technology",
+  "addr:housenumber": "406",
+  "addr:street": "West 31st Street",
+  "building": "dormitory",
+  "height": "75.2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 60.0,
+  "osm": 75.2
+ }
+}

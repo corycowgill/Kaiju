@@ -1,0 +1,169 @@
+{
+ "building": "b422",
+ "name": "Monogram New York",
+ "osmRef": "way/265884365",
+ "layout": {
+  "xz": [
+   171.4,
+   155.3
+  ],
+  "heightM": 107.0,
+  "levels": 30,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -27.0,
+    0.5
+   ],
+   [
+    -6.5,
+    12.0
+   ],
+   [
+    -4.5,
+    9.5
+   ],
+   [
+    -1.0,
+    11.5
+   ],
+   [
+    6.0,
+    -1.0
+   ],
+   [
+    8.5,
+    -1.0
+   ],
+   [
+    9.0,
+    1.0
+   ],
+   [
+    0.5,
+    17.0
+   ],
+   [
+    13.0,
+    24.0
+   ],
+   [
+    23.5,
+    6.0
+   ],
+   [
+    16.0,
+    1.5
+   ],
+   [
+    19.0,
+    -7.0
+   ],
+   [
+    -14.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 1174
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Monogram New York",
+  "addr:housenumber": "131",
+  "addr:street": "East 47th Street",
+  "building": "yes",
+  "height": "183.2"
+ },
+ "parts": [
+  {
+   "osm": "way/399178066",
+   "poly": [
+    [
+     7.8,
+     14.55
+    ],
+    [
+     16.65,
+     -1.43
+    ],
+    [
+     25.57,
+     3.54
+    ],
+    [
+     16.72,
+     19.5
+    ]
+   ],
+   "top": 69.0,
+   "min": 0.0,
+   "areaM2": 186,
+   "roof_shape": "flat",
+   "colour": "#EAEDF4",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/399178062",
+   "poly": [
+    [
+     6.12,
+     17.55
+    ],
+    [
+     7.8,
+     14.55
+    ],
+    [
+     16.72,
+     19.5
+    ],
+    [
+     15.04,
+     22.5
+    ]
+   ],
+   "top": 62.7,
+   "min": 0.0,
+   "areaM2": 35,
+   "roof_shape": "skillion",
+   "roof_height": "18.5",
+   "colour": "#EAEDF4",
+   "roof_colour": "#EAEDF4"
+  },
+  {
+   "osm": "way/399178059",
+   "poly": [
+    [
+     4.65,
+     20.18
+    ],
+    [
+     6.12,
+     17.55
+    ],
+    [
+     15.04,
+     22.5
+    ],
+    [
+     13.57,
+     25.13
+    ]
+   ],
+   "top": 28.2,
+   "min": 0.0,
+   "areaM2": 31,
+   "roof_shape": "flat",
+   "colour": "#EAEDF4",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.21,
+ "partsTopM": 69.0,
+ "heights": {
+  "layout": 107.0,
+  "osm": 183.2,
+  "parts": 69.0
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "building": "b168",
+ "name": "Hotel Meta",
+ "osmRef": "way/1021569486",
+ "layout": {
+  "xz": [
+   -294.2,
+   92.0
+  ],
+  "heightM": 159.0,
+  "levels": 44,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    19.5,
+    -5.5
+   ],
+   [
+    -6.0,
+    -19.5
+   ],
+   [
+    -19.5,
+    5.0
+   ],
+   [
+    5.5,
+    19.0
+   ]
+  ],
+  "areaM2": 811
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hotel Meta",
+  "addr:housenumber": "450",
+  "addr:street": "11th Avenue",
+  "building": "hotel",
+  "height": "195.7",
+  "building:levels": "51"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 159.0,
+  "osm": 195.7
+ }
+}

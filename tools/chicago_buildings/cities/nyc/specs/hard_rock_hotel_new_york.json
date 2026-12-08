@@ -1,0 +1,47 @@
+{
+ "id": "hard_rock_hotel_new_york",
+ "building": "b255",
+ "name": "Hard Rock Hotel New York",
+ "address": "159 West 48th Street",
+ "replaces": [
+  "b255"
+ ],
+ "heightM": 134.7,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6f8a98",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.0,
+     -24.0
+    ],
+    [
+     -25.5,
+     4.0
+    ],
+    [
+     10.5,
+     23.5
+    ],
+    [
+     22.5,
+     1.0
+    ]
+   ],
+   "min": 0,
+   "top": 134.7
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266170604"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

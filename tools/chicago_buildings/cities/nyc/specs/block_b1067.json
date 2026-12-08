@@ -1,0 +1,56 @@
+{
+ "id": "block_b1067",
+ "building": "b1067",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1067"
+ ],
+ "heightM": 51.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc4a8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.5,
+     10.5
+    ],
+    [
+     -2.0,
+     7.5
+    ],
+    [
+     10.5,
+     13.0
+    ],
+    [
+     19.0,
+     -2.0
+    ],
+    [
+     -7.5,
+     -17.0
+    ],
+    [
+     -18.5,
+     2.5
+    ]
+   ],
+   "min": 0,
+   "top": 51.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265416902"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

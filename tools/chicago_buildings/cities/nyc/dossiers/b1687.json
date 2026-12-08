@@ -1,0 +1,69 @@
+{
+ "building": "b1687",
+ "name": "Shirley Goodman Resource Center",
+ "osmRef": "way/264651243",
+ "layout": {
+  "xz": [
+   -193.6,
+   332.2
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -16.0,
+    -30.5
+   ],
+   [
+    -34.0,
+    2.5
+   ],
+   [
+    -19.5,
+    10.5
+   ],
+   [
+    -27.0,
+    24.0
+   ],
+   [
+    8.5,
+    44.0
+   ],
+   [
+    42.0,
+    -16.5
+   ],
+   [
+    18.0,
+    -30.0
+   ],
+   [
+    9.5,
+    -15.0
+   ],
+   [
+    7.0,
+    -16.5
+   ],
+   [
+    8.5,
+    -19.5
+   ]
+  ],
+  "areaM2": 3259
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Shirley Goodman Resource Center",
+  "building": "college",
+  "height": "23.6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0,
+  "osm": 23.6
+ }
+}

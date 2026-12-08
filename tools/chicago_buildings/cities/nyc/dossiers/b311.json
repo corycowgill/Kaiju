@@ -1,0 +1,52 @@
+{
+ "building": "b311",
+ "name": "Moxy NYC Chelsea",
+ "osmRef": "way/264685121",
+ "layout": {
+  "xz": [
+   -134.5,
+   334.1
+  ],
+  "heightM": 125.0,
+  "levels": 35,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -14.5,
+    5.5
+   ],
+   [
+    2.5,
+    15.0
+   ],
+   [
+    14.5,
+    -5.5
+   ],
+   [
+    -3.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 465
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Moxy NYC Chelsea",
+  "alt_name": "Moxy NYC Chelsea",
+  "addr:housenumber": "105",
+  "addr:street": "West 28th Street",
+  "building": "hotel",
+  "height": "125",
+  "building:levels": "35",
+  "start_date": "2018",
+  "website": "https://moxychelsea.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 125.0,
+  "osm": 125.0
+ }
+}

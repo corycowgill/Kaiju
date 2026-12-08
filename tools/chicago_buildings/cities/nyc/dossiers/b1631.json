@@ -1,0 +1,133 @@
+{
+ "building": "b1631",
+ "name": "Seton Hotel",
+ "osmRef": "way/265864902",
+ "layout": {
+  "xz": [
+   108.2,
+   261.0
+  ],
+  "heightM": 31.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -27.5,
+    -32.5
+   ],
+   [
+    -35.5,
+    -18.0
+   ],
+   [
+    -23.0,
+    -11.0
+   ],
+   [
+    -20.5,
+    -15.5
+   ],
+   [
+    -14.5,
+    -12.5
+   ],
+   [
+    -17.0,
+    -8.0
+   ],
+   [
+    -21.0,
+    -10.0
+   ],
+   [
+    -23.5,
+    -5.0
+   ],
+   [
+    -6.0,
+    6.0
+   ],
+   [
+    -0.5,
+    -4.0
+   ],
+   [
+    2.5,
+    -2.5
+   ],
+   [
+    -3.5,
+    8.0
+   ],
+   [
+    10.5,
+    15.5
+   ],
+   [
+    16.0,
+    5.5
+   ],
+   [
+    18.5,
+    7.0
+   ],
+   [
+    20.0,
+    4.5
+   ],
+   [
+    22.5,
+    5.5
+   ],
+   [
+    14.5,
+    20.0
+   ],
+   [
+    23.0,
+    24.5
+   ],
+   [
+    31.0,
+    10.5
+   ],
+   [
+    33.0,
+    11.5
+   ],
+   [
+    23.0,
+    29.5
+   ],
+   [
+    27.5,
+    32.5
+   ],
+   [
+    42.0,
+    6.5
+   ]
+  ],
+  "areaM2": 1601
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seton Hotel",
+  "addr:housenumber": "144",
+  "addr:street": "East 40th Street",
+  "building": "yes",
+  "height": "23.2",
+  "building:levels": "6",
+  "building:colour": "#898375",
+  "building:material": "brick",
+  "roof:shape": "flat",
+  "website": "https://setonhotelny.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 31.5,
+  "osm": 23.2
+ }
+}

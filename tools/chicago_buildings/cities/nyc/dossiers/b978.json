@@ -1,0 +1,71 @@
+{
+ "building": "b978",
+ "name": "",
+ "osmRef": "way/264662217",
+ "layout": {
+  "xz": [
+   -302.5,
+   290.9
+  ],
+  "heightM": 56.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    13.0,
+    -18.5
+   ],
+   [
+    -0.5,
+    -26.5
+   ],
+   [
+    -10.5,
+    -8.5
+   ],
+   [
+    -8.5,
+    -7.5
+   ],
+   [
+    -15.0,
+    4.5
+   ],
+   [
+    -17.0,
+    3.5
+   ],
+   [
+    -22.5,
+    13.0
+   ],
+   [
+    1.0,
+    26.0
+   ],
+   [
+    8.0,
+    13.5
+   ],
+   [
+    -3.5,
+    7.5
+   ]
+  ],
+  "areaM2": 804
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "apartments",
+  "height": "55.8",
+  "building:colour": "#AB9F87",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 56.0,
+  "osm": 55.8
+ }
+}

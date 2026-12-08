@@ -1,0 +1,71 @@
+{
+ "building": "b1111",
+ "name": "Martinique New York on Broadway, Curio Collection by Hilton",
+ "osmRef": "way/265260930",
+ "layout": {
+  "xz": [
+   -78.1,
+   289.6
+  ],
+  "heightM": 50.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    35.0,
+    -15.0
+   ],
+   [
+    -25.0,
+    -47.5
+   ],
+   [
+    -27.0,
+    -46.0
+   ],
+   [
+    -32.0,
+    -13.0
+   ],
+   [
+    -33.0,
+    16.0
+   ],
+   [
+    25.0,
+    48.0
+   ],
+   [
+    40.0,
+    21.5
+   ],
+   [
+    20.5,
+    11.0
+   ]
+  ],
+  "areaM2": 4146
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Martinique New York on Broadway, Curio Collection by Hilton",
+  "addr:housenumber": "49",
+  "addr:street": "West 32nd Street",
+  "building": "hotel",
+  "height": "64.2",
+  "architect": "Henry Janeway Hardenbergh",
+  "building:architecture": "french_renaissance",
+  "building:colour": "#B4A49B",
+  "building:material": "brick",
+  "roof:shape": "mansard",
+  "website": "https://www.hilton.com/en/hotels/nyccuqq-martinique-new-york-on-broadway/",
+  "heritage": "5",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 50.5,
+  "osm": 64.2
+ }
+}

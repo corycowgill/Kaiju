@@ -1,0 +1,409 @@
+{
+ "building": "b397",
+ "name": "810 Seventh Avenue",
+ "osmRef": "way/259752482",
+ "layout": {
+  "xz": [
+   6.8,
+   -29.3
+  ],
+  "heightM": 111.0,
+  "levels": 31,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    20.0,
+    14.5
+   ],
+   [
+    34.5,
+    -12.0
+   ],
+   [
+    -10.5,
+    -36.5
+   ],
+   [
+    -22.5,
+    -8.5
+   ],
+   [
+    -26.0,
+    -10.5
+   ],
+   [
+    -35.5,
+    11.0
+   ],
+   [
+    -18.0,
+    20.5
+   ],
+   [
+    -15.5,
+    16.0
+   ],
+   [
+    -6.0,
+    21.0
+   ],
+   [
+    -8.0,
+    25.5
+   ],
+   [
+    12.0,
+    36.0
+   ],
+   [
+    23.0,
+    16.5
+   ]
+  ],
+  "areaM2": 2718
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "810 Seventh Avenue",
+  "building": "commercial",
+  "wikidata": "Q4644474",
+  "wikipedia": "en:810 Seventh Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/259752478",
+   "poly": [
+    [
+     7.11,
+     -17.91
+    ],
+    [
+     15.03,
+     -13.64
+    ],
+    [
+     5.94,
+     3.06
+    ],
+    [
+     -1.99,
+     -1.21
+    ]
+   ],
+   "top": 161.2,
+   "min": 0.0,
+   "areaM2": 171,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259752480",
+   "poly": [
+    [
+     -7.22,
+     0.69
+    ],
+    [
+     -13.38,
+     12.49
+    ],
+    [
+     -3.42,
+     17.69
+    ],
+    [
+     2.58,
+     6.14
+    ],
+    [
+     3.58,
+     4.22
+    ],
+    [
+     -6.36,
+     -0.96
+    ]
+   ],
+   "top": 159.4,
+   "min": 0.0,
+   "areaM2": 170,
+   "roof_shape": "flat",
+   "colour": "#8B7355",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259752481",
+   "poly": [
+    [
+     -9.76,
+     -10.76
+    ],
+    [
+     -14.06,
+     -2.85
+    ],
+    [
+     -7.22,
+     0.69
+    ],
+    [
+     2.58,
+     6.14
+    ],
+    [
+     12.41,
+     11.41
+    ],
+    [
+     16.7,
+     3.5
+    ]
+   ],
+   "top": 156.0,
+   "min": 0.0,
+   "areaM2": 270,
+   "roof_shape": "flat",
+   "colour": "#8B7355",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259752473",
+   "poly": [
+    [
+     -18.79,
+     -15.52
+    ],
+    [
+     -9.76,
+     -10.76
+    ],
+    [
+     16.7,
+     3.5
+    ],
+    [
+     24.19,
+     7.7
+    ],
+    [
+     30.66,
+     -4.06
+    ],
+    [
+     18.43,
+     -11.06
+    ],
+    [
+     22.01,
+     -18.33
+    ],
+    [
+     6.99,
+     -26.5
+    ],
+    [
+     3.17,
+     -19.09
+    ],
+    [
+     -13.68,
+     -27.68
+    ]
+   ],
+   "top": 152.0,
+   "min": 0.0,
+   "areaM2": 807,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259752474",
+   "poly": [
+    [
+     16.7,
+     3.5
+    ],
+    [
+     12.41,
+     11.41
+    ],
+    [
+     19.94,
+     15.58
+    ],
+    [
+     24.19,
+     7.7
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 77,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259752475",
+   "poly": [
+    [
+     18.43,
+     -11.06
+    ],
+    [
+     22.01,
+     -18.33
+    ],
+    [
+     34.53,
+     -11.17
+    ],
+    [
+     30.66,
+     -4.06
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 115,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259752477",
+   "poly": [
+    [
+     3.17,
+     -19.09
+    ],
+    [
+     6.99,
+     -26.5
+    ],
+    [
+     -10.28,
+     -35.65
+    ],
+    [
+     -13.68,
+     -27.68
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 163,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259752479",
+   "poly": [
+    [
+     -9.76,
+     -10.76
+    ],
+    [
+     -18.79,
+     -15.52
+    ],
+    [
+     -22.24,
+     -7.43
+    ],
+    [
+     -14.06,
+     -2.85
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 87,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259752476",
+   "poly": [
+    [
+     -13.38,
+     12.49
+    ],
+    [
+     -14.92,
+     15.41
+    ],
+    [
+     -15.66,
+     16.81
+    ],
+    [
+     -5.7,
+     22.01
+    ],
+    [
+     -3.42,
+     17.69
+    ]
+   ],
+   "top": 12.0,
+   "min": 0.0,
+   "areaM2": 55,
+   "roof_shape": "flat",
+   "colour": "#8B7355",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.7,
+ "partsTopM": 161.2,
+ "wikidata": {
+  "id": "Q4644474",
+  "label": "810 Seventh Avenue",
+  "description": "office skyscraper in Manhattan, New York",
+  "floors": [
+   41
+  ],
+  "year": "1969",
+  "architect": [
+   "Ely Jacques Kahn"
+  ],
+  "images": [
+   "810-seventh.jpg"
+  ],
+  "commonsCategory": "810 Seventh Avenue",
+  "enwiki": "810 Seventh Avenue"
+ },
+ "wikipedia": {
+  "title": "810 Seventh Avenue",
+  "infoboxImage": "810 Seventh Avenue (55283758258).jpg",
+  "infobox": {
+   "architect": "Kahn & Jacobs",
+   "architecture_firm": "| structural_engineer =",
+   "architectural_style": "| structural_system =",
+   "floor_count": "41",
+   "roof": "| observatory =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 41",
+   "completion_date": "| opened_date = 1969",
+   "material": "| relocated_date ="
+  },
+  "lead": "810 Seventh Avenue is an office skyscraper a few blocks north of Times Square on Seventh Avenue between 52nd and 53rd streets within Midtown Manhattan in New York City, New York, U.S. It is owned by SL Green Realty Corp. after its acquisition of Reckson Associates Realty Corp., completed in January 2007. The back of the building is situated on Broadway, diagonally across Broadway and 53rd from CBS's Ed Sullivan Theater, the former home of The Late Show with Stephen Colbert prior to the show's cancelation in 2026.\n\nThe building has a large number of tenants, including: AT&T Wireless, Aegis Capital Corp., CompassRock Real Estate (40th Floor), Constellation Energy, EMI Entertainment, Scripps Networks - Ion Media Networks, Hearst Communications, IAC/InterActiveCorp, Insight Communications, The Raine Group, Metromedia Company, Murex, Oppenheimer & Co., Pixafy"
+ },
+ "heights": {
+  "layout": 111.0,
+  "parts": 161.2
+ }
+}

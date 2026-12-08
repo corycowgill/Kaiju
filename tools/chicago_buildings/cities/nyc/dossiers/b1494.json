@@ -1,0 +1,116 @@
+{
+ "building": "b1494",
+ "name": "20 Times Square",
+ "osmRef": "way/266170795",
+ "layout": {
+  "xz": [
+   -16.3,
+   51.4
+  ],
+  "heightM": 36.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    40.0,
+    4.0
+   ],
+   [
+    -23.0,
+    -31.0
+   ],
+   [
+    -24.0,
+    -28.5
+   ],
+   [
+    -26.0,
+    -30.0
+   ],
+   [
+    -40.5,
+    -4.0
+   ],
+   [
+    -4.0,
+    16.0
+   ],
+   [
+    -2.5,
+    10.0
+   ],
+   [
+    0.0,
+    11.5
+   ],
+   [
+    1.0,
+    10.0
+   ],
+   [
+    -1.5,
+    16.0
+   ],
+   [
+    25.5,
+    30.5
+   ],
+   [
+    33.5,
+    12.0
+   ],
+   [
+    35.0,
+    13.0
+   ]
+  ],
+  "areaM2": 2288
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "20 Times Square",
+  "addr:housenumber": "701",
+  "addr:street": "7th Avenue",
+  "building": "yes",
+  "height": "157",
+  "building:levels": "42",
+  "start_date": "2018",
+  "wikidata": "Q2631694",
+  "wikipedia": "en:20 Times Square"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2631694",
+  "label": "20 Times Square",
+  "description": "building in New York City, New York, United States",
+  "heightM": [
+   261.0
+  ],
+  "floors": [
+   42
+  ],
+  "architect": [
+   "Richard Rogers"
+  ],
+  "images": [
+   "20 Times Square Feb 2017.jpg"
+  ],
+  "enwiki": "20 Times Square"
+ },
+ "wikipedia": {
+  "title": "20 Times Square",
+  "infoboxImage": "Times Square, New York 2019 13.jpg",
+  "infobox": {
+   "architect": "Platt Byard Dovell White Architects",
+   "floor_count": "42",
+   "completion_date": "February 2019"
+  },
+  "lead": "20 Times Square is a 42-story mixed-use development at 701 Seventh Avenue, on the northeast corner with West 47th Street at the northern end of Times Square, Manhattan, New York City. The development includes one of Ian Schrager's EDITION Hotels, operated by Marriott, above a 6-floor retail component. It opened in February 2019.\n\nThe building replaces the 1910 structure originally known as the Columbia Amusement Company Building, which had been home to a movie theater known variously as the Mayfair Theatre, the DeMille Theatre, and the Embassy 2-3-4 Theatre. On the upper floors, the Columbia Amusement Company Building had housed the famous Unique Recording Studios, which closed in 2004."
+ },
+ "heights": {
+  "layout": 36.5,
+  "osm": 157.0,
+  "wikidata": 261.0
+ }
+}

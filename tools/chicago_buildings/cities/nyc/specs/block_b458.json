@@ -1,0 +1,61 @@
+{
+ "id": "block_b458",
+ "building": "b458",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b458"
+ ],
+ "heightM": 98.8,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     9.07,
+     -6.05
+    ],
+    [
+     10.29,
+     -8.25
+    ],
+    [
+     -0.24,
+     -14.05
+    ],
+    [
+     -9.34,
+     2.3
+    ],
+    [
+     -10.03,
+     3.56
+    ],
+    [
+     -10.71,
+     4.78
+    ],
+    [
+     -1.12,
+     10.07
+    ],
+    [
+     -0.18,
+     10.59
+    ]
+   ],
+   "min": 0.0,
+   "top": 98.8
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

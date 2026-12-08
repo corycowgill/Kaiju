@@ -1,0 +1,68 @@
+{
+ "id": "evolution_muay_thai",
+ "building": "b1176",
+ "name": "Evolution Muay Thai",
+ "address": "12 West 27th Street",
+ "replaces": [
+  "b1176"
+ ],
+ "heightM": 48.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     13.0
+    ],
+    [
+     -5.0,
+     8.5
+    ],
+    [
+     2.0,
+     12.0
+    ],
+    [
+     0.0,
+     16.0
+    ],
+    [
+     14.0,
+     23.0
+    ],
+    [
+     47.5,
+     23.0
+    ],
+    [
+     53.0,
+     12.5
+    ],
+    [
+     -39.0,
+     -38.5
+    ],
+    [
+     -52.0,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 48.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/248143725"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

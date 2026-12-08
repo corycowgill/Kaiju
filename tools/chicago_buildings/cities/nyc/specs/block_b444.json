@@ -1,0 +1,48 @@
+{
+ "id": "block_b444",
+ "building": "b444",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b444"
+ ],
+ "heightM": 104.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b89070",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.5,
+     17.5
+    ],
+    [
+     1.0,
+     35.0
+    ],
+    [
+     30.0,
+     -17.0
+    ],
+    [
+     -1.5,
+     -34.5
+    ]
+   ],
+   "min": 0,
+   "top": 104.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265258282"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

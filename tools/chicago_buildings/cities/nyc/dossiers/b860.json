@@ -1,0 +1,162 @@
+{
+ "building": "b860",
+ "name": "",
+ "osmRef": "way/266237329",
+ "layout": {
+  "xz": [
+   286.9,
+   -62.8
+  ],
+  "heightM": 61.0,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x9 (area-weighted)",
+  "footprint": [
+   [
+    9.5,
+    -16.0
+   ],
+   [
+    -22.5,
+    -34.0
+   ],
+   [
+    -27.0,
+    -33.5
+   ],
+   [
+    -43.5,
+    -3.5
+   ],
+   [
+    -12.0,
+    14.5
+   ],
+   [
+    -8.5,
+    9.0
+   ],
+   [
+    -5.5,
+    10.5
+   ],
+   [
+    -0.5,
+    2.0
+   ],
+   [
+    7.5,
+    6.5
+   ],
+   [
+    2.5,
+    17.0
+   ],
+   [
+    6.5,
+    19.0
+   ],
+   [
+    5.5,
+    21.0
+   ],
+   [
+    14.5,
+    25.5
+   ],
+   [
+    18.0,
+    19.0
+   ],
+   [
+    11.5,
+    15.5
+   ],
+   [
+    13.5,
+    11.5
+   ],
+   [
+    11.0,
+    10.0
+   ],
+   [
+    13.0,
+    7.5
+   ],
+   [
+    21.0,
+    14.0
+   ],
+   [
+    22.0,
+    12.5
+   ],
+   [
+    26.0,
+    15.0
+   ],
+   [
+    24.5,
+    18.0
+   ],
+   [
+    33.0,
+    22.5
+   ],
+   [
+    42.0,
+    6.5
+   ],
+   [
+    7.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 2267
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "old_name": "Barbizon Hotel for Women",
+  "addr:housenumber": "140",
+  "addr:street": "East 63rd Street",
+  "building": "yes",
+  "height": "86.8",
+  "start_date": "1927",
+  "wikidata": "Q4859697",
+  "wikipedia": "en:Barbizon 63",
+  "website": "http://www.barbizon63.com/",
+  "heritage": "yes"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4859697",
+  "label": "Barbizon 63",
+  "description": "former historic hotel in Manhattan, New York City",
+  "year": "1927",
+  "images": [
+   "Barbizon-hotel.jpg"
+  ],
+  "commonsCategory": "Barbizon 63",
+  "enwiki": "Barbizon 63"
+ },
+ "wikipedia": {
+  "title": "Barbizon 63",
+  "infoboxImage": "Barbizon-hotel.jpg",
+  "infobox": {
+   "architect": "Palmer H. Ogden, Everett F. Murgatroyd",
+   "architecture_firm": "| developer =",
+   "architectural_style": "Italian Renaissance, Late Gothic Revival, and Romanesque",
+   "floor_count": "23",
+   "completion_date": "February 1928"
+  },
+  "lead": "s. The hotel opened on October 31, 1927, and initially catered to women who worked in the arts. The building was sold twice in the 1930s and was profitable by the end of that decade. Between the 1930s and the 1960s, the hotel hosted numerous clubs, and entities such as Mademoiselle magazine, the Katharine Gibbs Secretarial School, and the Ford Modeling Agency rented rooms there. After the Barbizon's occupancy rate began to decline in the 1970s, the hotel was refurbished. The Barbizon was sold three times between 1979 and 1981, and it started accepting male guests on February 14, 1981. The hotel underwent further renovations in the 1980s, during which it was sold twice more. Metromedia acquired the Barbizon in 1995 from Ian Schrager, partially renovated it, then sold it back to Schrager in 1998. The Berwind Property Group bought the hotel in 2001 and renovated it further before converting the building to condos between 2005 and 2006.\n== Description ==\nBarbizon 63, originally the Barbizon Hotel for Women, is at the southeast corner of Lexington Avenue and 63rd Street on the Upper East Side of Manhattan in New York City. It occupies a trapezoidal site with a frontage of on 63rd Street and on Lexington Avenue. The site has a total area of . The Barbara Rutherford Hatch House is immediately to the east. The building was designated a New York City landmark on April 17, 2012.\nThe Barbizon was designed by the firm of Everett F. Murgatroyd and Palmer H. Ogden, who designed the Allerton Hotel for Women and Barbizon-Plaza Hotel in New York City and the Hotel Allerton in Chicago. The structure is faced in salmon-colored brick with limestone and terra cotta decorations. The hotel's architecture combines elements of the Italian Renaissance, Late Gothic Revival, and Romanesque styles.",
+  "sections": {
+   "Form and facade": "The Barbizon is 23 stories high. Its facade is divided into three horizontal sections: a three-story base, a 15-story shaft, and a five-story tower that is set back significantly from the shaft. The base occupies nearly the whole site and is rectangular. Above the third story, the south elevation of the facade is visible; there is a light court at the center of the south elevation. The east elevation is also visible above the fifth story; there are various setbacks and smaller light courts on the north, west, and east elevations. The facade mostly retains its original design, but openings for air conditioners have been cut into various parts of the facade."
+  }
+ },
+ "heights": {
+  "layout": 61.0,
+  "osm": 86.8
+ }
+}

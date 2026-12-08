@@ -1,0 +1,529 @@
+{
+ "building": "b148",
+ "name": "Bertelsmann Building",
+ "osmRef": "way/137716320",
+ "layout": {
+  "xz": [
+   -30.6,
+   76.1
+  ],
+  "heightM": 165.5,
+  "levels": 46,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    44.0,
+    -10.0
+   ],
+   [
+    -15.0,
+    -43.5
+   ],
+   [
+    -44.0,
+    11.5
+   ],
+   [
+    5.5,
+    38.0
+   ],
+   [
+    19.5,
+    12.0
+   ],
+   [
+    29.5,
+    17.0
+   ]
+  ],
+  "areaM2": 3813
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bertelsmann Building",
+  "alt_name": "1540 Broadway",
+  "addr:housenumber": "1540",
+  "addr:street": "Broadway",
+  "building": "yes",
+  "start_date": "1990",
+  "wikidata": "Q827638",
+  "wikipedia": "en:1540 Broadway"
+ },
+ "parts": [
+  {
+   "osm": "way/259064343",
+   "poly": [
+    [
+     -17.71,
+     -7.04
+    ],
+    [
+     -15.91,
+     -10.33
+    ],
+    [
+     -11.6,
+     -7.99
+    ],
+    [
+     -3.95,
+     -3.84
+    ],
+    [
+     -3.56,
+     -3.63
+    ],
+    [
+     -11.24,
+     10.43
+    ],
+    [
+     -11.95,
+     10.04
+    ],
+    [
+     -19.2,
+     6.12
+    ],
+    [
+     -23.58,
+     3.74
+    ],
+    [
+     -21.6,
+     0.1
+    ]
+   ],
+   "top": 188.0,
+   "min": 0.0,
+   "areaM2": 225,
+   "roof_shape": "flat",
+   "colour": "#535B70",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259064346",
+   "poly": [
+    [
+     -17.71,
+     -7.04
+    ],
+    [
+     -23.61,
+     -5.92
+    ],
+    [
+     -21.6,
+     0.1
+    ]
+   ],
+   "top": 168.0,
+   "min": 0.0,
+   "areaM2": 19,
+   "colour": "#CEE1CD",
+   "material": "glass"
+  },
+  {
+   "osm": "way/259064344",
+   "poly": [
+    [
+     0.12,
+     -11.29
+    ],
+    [
+     -3.36,
+     -13.17
+    ],
+    [
+     -7.53,
+     -15.44
+    ],
+    [
+     -11.6,
+     -7.99
+    ],
+    [
+     -3.95,
+     -3.84
+    ],
+    [
+     -3.56,
+     -3.63
+    ],
+    [
+     -11.24,
+     10.43
+    ],
+    [
+     -11.95,
+     10.04
+    ],
+    [
+     -19.2,
+     6.12
+    ],
+    [
+     -23.43,
+     13.87
+    ],
+    [
+     -16.18,
+     17.8
+    ],
+    [
+     9.46,
+     31.68
+    ],
+    [
+     9.95,
+     30.76
+    ],
+    [
+     12.34,
+     26.38
+    ],
+    [
+     19.77,
+     12.77
+    ],
+    [
+     25.42,
+     2.42
+    ]
+   ],
+   "top": 155.0,
+   "min": 0.0,
+   "areaM2": 1102,
+   "roof_shape": "flat",
+   "colour": "#535B70",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259064350",
+   "poly": [
+    [
+     -3.36,
+     -13.17
+    ],
+    [
+     2.89,
+     -24.23
+    ],
+    [
+     40.8,
+     -3.04
+    ],
+    [
+     29.45,
+     17.97
+    ],
+    [
+     19.77,
+     12.77
+    ],
+    [
+     25.42,
+     2.42
+    ],
+    [
+     0.12,
+     -11.29
+    ]
+   ],
+   "top": 132.0,
+   "min": 0.0,
+   "areaM2": 670,
+   "roof_shape": "flat",
+   "colour": "#CEE1CD",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259064345",
+   "poly": [
+    [
+     -18.3,
+     -35.77
+    ],
+    [
+     -44.16,
+     12.29
+    ],
+    [
+     5.72,
+     39.01
+    ],
+    [
+     9.46,
+     31.68
+    ],
+    [
+     -16.18,
+     17.8
+    ],
+    [
+     -23.43,
+     13.87
+    ],
+    [
+     -19.2,
+     6.12
+    ],
+    [
+     -23.58,
+     3.74
+    ],
+    [
+     -21.6,
+     0.1
+    ],
+    [
+     -23.61,
+     -5.92
+    ],
+    [
+     -17.71,
+     -7.04
+    ],
+    [
+     -15.91,
+     -10.33
+    ],
+    [
+     -11.6,
+     -7.99
+    ],
+    [
+     -7.53,
+     -15.44
+    ],
+    [
+     -3.36,
+     -13.17
+    ],
+    [
+     2.89,
+     -24.23
+    ],
+    [
+     40.8,
+     -3.04
+    ],
+    [
+     43.98,
+     -9.11
+    ],
+    [
+     40.17,
+     -11.15
+    ],
+    [
+     12.39,
+     -26.08
+    ],
+    [
+     9.56,
+     -20.83
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 1553,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259064351",
+   "poly": [
+    [
+     -3.95,
+     -3.84
+    ],
+    [
+     0.12,
+     -11.29
+    ],
+    [
+     25.42,
+     2.42
+    ],
+    [
+     19.77,
+     12.77
+    ],
+    [
+     12.34,
+     26.38
+    ],
+    [
+     9.95,
+     30.76
+    ],
+    [
+     9.46,
+     31.68
+    ],
+    [
+     -16.18,
+     17.8
+    ],
+    [
+     -11.95,
+     10.04
+    ],
+    [
+     -11.24,
+     10.43
+    ],
+    [
+     -3.56,
+     -3.63
+    ]
+   ],
+   "top": 178.0,
+   "min": 155.0,
+   "areaM2": 956,
+   "roof_shape": "flat",
+   "colour": "#535B70",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259064347",
+   "poly": [
+    [
+     -11.95,
+     10.04
+    ],
+    [
+     -19.2,
+     6.12
+    ],
+    [
+     -23.43,
+     13.87
+    ],
+    [
+     -16.18,
+     17.8
+    ]
+   ],
+   "top": 168.0,
+   "min": 155.0,
+   "areaM2": 73,
+   "roof_shape": "flat",
+   "colour": "#CEE1CD",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259064348",
+   "poly": [
+    [
+     -3.36,
+     -13.17
+    ],
+    [
+     -7.53,
+     -15.44
+    ],
+    [
+     -11.6,
+     -7.99
+    ],
+    [
+     -3.95,
+     -3.84
+    ],
+    [
+     0.12,
+     -11.29
+    ]
+   ],
+   "top": 168.0,
+   "min": 155.0,
+   "areaM2": 74,
+   "roof_shape": "flat",
+   "colour": "#CEE1CD",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259064349",
+   "poly": [
+    [
+     -23.61,
+     -5.92
+    ],
+    [
+     -17.71,
+     -7.04
+    ],
+    [
+     -10.95,
+     -3.39
+    ],
+    [
+     -14.85,
+     3.76
+    ],
+    [
+     -21.6,
+     0.1
+    ]
+   ],
+   "top": 223.0,
+   "min": 168.0,
+   "areaM2": 81,
+   "roof_shape": "skillion",
+   "roof_height": "50",
+   "colour": "lightgray",
+   "material": "metal",
+   "roof_colour": "lightgray",
+   "roof_material": "metal"
+  }
+ ],
+ "partsCoverage": 0.94,
+ "partsTopM": 223.0,
+ "wikidata": {
+  "id": "Q827638",
+  "label": "Bertelsmann Building",
+  "description": "office tower in Times Square in Manhattan, New York City",
+  "heightM": [
+   223.0,
+   188.0
+  ],
+  "floors": [
+   44
+  ],
+  "year": "1990",
+  "images": [
+   "Bertlesman-tower.jpg"
+  ],
+  "commonsCategory": "Bertelsmann Building",
+  "enwiki": "1540 Broadway"
+ },
+ "wikipedia": {
+  "title": "1540 Broadway",
+  "infoboxImage": "1540_Broadway_(55284019625).jpg",
+  "infobox": {
+   "architect": "David Childs of Skidmore, Owings and Merrill",
+   "floor_count": "44",
+   "completion_date": "1990"
+  },
+  "lead": "and 46th Street to the north. It was originally named for its anchor tenant, German media company Bertelsmann. The building is divided into two ownership units: HSBC and Edge Funds Advisors own the office stories, while Vornado Realty Trust owns retail space at the base.\n1540&nbsp;Broadway consists of a low base, as well as a tower section measuring to its spire. An outwardly projecting \"prow\" extends from the western side of the building. The facade is designed with large signs at the base, with a main office entrance on 45th Street. The upper stories contain a facade of blue and green glass with vertical aluminum mullions. There is a public passageway and about of retail space at the base; the retail space was originally supposed to be part of a five-story shopping mall that was never opened. The basement formerly contained a four-screen movie theater, while the upper stories contain of offices.\nBroadway State Partners had developed 1540&nbsp;Broadway on the site of Loew's State Theatre and several other buildings. Helmut Jahn initially proposed a mixed-use office, hotel, and commercial building on the site, though Childs subsequently drew up plans for an office building with retail at its base. Work started in 1988 and the building was completed in 1990, but it was completely empty for the next three years. Bertelsmann bought the building out of bankruptcy in 1992 and moved its headquarters there, opening several retail stores in the late 1990s. The Paramount Group bought the building in 2004, reselling the offices two years later to Equity Office Properties and the stores to Vornado. The offices were subsequently resold to Harry B. Macklowe in 2007, Deutsche Bank in 2008, and CBRE Group in 2009; HSBC and Edge acquired the offices in a two-part sale in 2010 and 2011.",
+  "sections": {
+   "Architecture": "1540&nbsp;Broadway was designed by Skidmore, Owings & Merrill (SOM), with David Childs of SOM as the project's partner-in-charge. It was developed by Bruce Eichner of Eichner Properties in collaboration with Chicago-based firm VMS Development. The building has 42 stories and four basements. It measures to its spire. The top floor is high, while the roof is high. German entertainment conglomerate Bertelsmann originally occupied most of the space.",
+   "Form and facade": "1540&nbsp;Broadway's base measures either or tall. above which are multiple setbacks. The building's massing contains a prow-shaped projection on its western end, facing Broadway. Though this prow was initially planned as a sign across a small section of the building, it ultimately was installed along the building's full height. The concept for a prow-shaped sign was then changed to a skeletal metal framework, then to usable office space. At the top of the prow is a metal spire with a frame, which extends or high. The spire was influenced by deconstructivist motifs, which led Childs to remark, \"We've pinned the bow tie!\", a reference to the building's location near the center of the bowtie-shaped Times Square. The skeletal frame's design also evoked the framework of the large billboards on Times Square.\nThe building's facade was originally planned to contain of electronic signs, consisting of of three-dimensional signs and of flat signs. As built, the base of the building contained of signage, as well as a electronic sign at the middle of the atrium. When the building opened, it had a Qlinn display on one of its setbacks; the display included 84,000 rotating cubes with red, green, white, and blue faces. Early plans for the building had called for a large clock to be mounted on the base. In 2013, a LED sign measuring was mounted on the building.\nThe main entrance to the upper-story offices and the building's ground-floor pedestrian arcade is on 45th Street, where a silver cano"
+  }
+ },
+ "heights": {
+  "layout": 165.5,
+  "parts": 223.0,
+  "wikidata": 223.0
+ }
+}

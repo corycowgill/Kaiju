@@ -1,0 +1,130 @@
+{
+ "id": "685_first_avenue",
+ "building": "b232",
+ "name": "685 First Avenue",
+ "address": "685 1st Avenue",
+ "replaces": [
+  "b232"
+ ],
+ "heightM": 140.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#c8c0b0",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.84,
+     15.92
+    ],
+    [
+     -29.06,
+     18.14
+    ],
+    [
+     -4.54,
+     31.5
+    ],
+    [
+     2.86,
+     18.04
+    ],
+    [
+     22.45,
+     -17.1
+    ],
+    [
+     0.23,
+     -29.36
+    ],
+    [
+     -1.85,
+     -30.49
+    ],
+    [
+     -7.13,
+     -20.88
+    ],
+    [
+     -8.63,
+     -21.69
+    ],
+    [
+     -28.97,
+     15.31
+    ]
+   ],
+   "min": 0.0,
+   "top": 140.0
+  },
+  {
+   "poly": [
+    [
+     0.23,
+     -29.36
+    ],
+    [
+     1.94,
+     -32.45
+    ],
+    [
+     -0.15,
+     -33.59
+    ],
+    [
+     0.22,
+     -34.26
+    ],
+    [
+     24.36,
+     -21.08
+    ],
+    [
+     23.11,
+     -18.8
+    ],
+    [
+     26.78,
+     -16.79
+    ],
+    [
+     27.99,
+     -19.0
+    ],
+    [
+     28.63,
+     -18.65
+    ],
+    [
+     7.19,
+     20.39
+    ],
+    [
+     2.86,
+     18.04
+    ],
+    [
+     22.45,
+     -17.1
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/144257168",
+  "Wikidata Q136385751",
+  "Wikipedia: 685 First Avenue"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,72 @@
+{
+ "id": "block_b1082",
+ "building": "b1082",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1082"
+ ],
+ "heightM": 51.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b89070",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     22.0,
+     -4.5
+    ],
+    [
+     -7.5,
+     -21.0
+    ],
+    [
+     -19.5,
+     1.0
+    ],
+    [
+     -9.5,
+     6.5
+    ],
+    [
+     -6.5,
+     1.0
+    ],
+    [
+     3.5,
+     4.0
+    ],
+    [
+     -3.0,
+     15.5
+    ],
+    [
+     5.0,
+     20.5
+    ],
+    [
+     12.5,
+     7.0
+    ],
+    [
+     15.0,
+     8.5
+    ]
+   ],
+   "min": 0,
+   "top": 51.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265433035"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

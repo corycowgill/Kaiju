@@ -1,0 +1,62 @@
+{
+ "building": "b1264",
+ "name": "",
+ "osmRef": "way/248144029",
+ "layout": {
+  "xz": [
+   -161.0,
+   365.4
+  ],
+  "heightM": 45.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    30.5,
+    1.5
+   ],
+   [
+    -17.5,
+    -25.0
+   ],
+   [
+    -28.5,
+    -2.0
+   ],
+   [
+    -23.5,
+    0.5
+   ],
+   [
+    -15.0,
+    -15.0
+   ],
+   [
+    -13.5,
+    -15.5
+   ],
+   [
+    -23.5,
+    2.5
+   ],
+   [
+    18.0,
+    24.0
+   ]
+  ],
+  "areaM2": 1398
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "114",
+  "addr:street": "West 26th Street",
+  "building": "yes",
+  "height": "44.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 45.0,
+  "osm": 44.0
+ }
+}

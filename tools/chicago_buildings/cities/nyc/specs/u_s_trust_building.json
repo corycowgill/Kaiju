@@ -1,0 +1,66 @@
+{
+ "id": "u_s_trust_building",
+ "building": "b467",
+ "name": "U.S. Trust Building",
+ "address": "114 West 47th Street",
+ "replaces": [
+  "b467"
+ ],
+ "heightM": 113.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#a89c88",
+  "glass": "#3a3f44",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     35.5,
+     -15.5
+    ],
+    [
+     0.5,
+     -34.5
+    ],
+    [
+     -12.5,
+     -11.0
+    ],
+    [
+     -16.5,
+     -13.5
+    ],
+    [
+     -25.5,
+     2.5
+    ],
+    [
+     -28.0,
+     1.0
+    ],
+    [
+     -35.5,
+     15.0
+    ],
+    [
+     6.0,
+     38.0
+    ]
+   ],
+   "min": 0,
+   "top": 113.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266170767"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

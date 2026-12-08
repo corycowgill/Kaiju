@@ -1,0 +1,49 @@
+{
+ "building": "b839",
+ "name": "Park Royal",
+ "osmRef": "way/269283338",
+ "layout": {
+  "xz": [
+   105.8,
+   -359.4
+  ],
+  "heightM": 62.0,
+  "levels": 17,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    35.5,
+    3.5
+   ],
+   [
+    -22.0,
+    -28.0
+   ],
+   [
+    -35.5,
+    -4.0
+   ],
+   [
+    22.0,
+    28.0
+   ]
+  ],
+  "areaM2": 1823
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Park Royal",
+  "addr:housenumber": "23",
+  "addr:street": "West 73rd Street",
+  "building": "apartments",
+  "height": "61.9",
+  "building:levels": "15",
+  "start_date": "1926"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 62.0,
+  "osm": 61.9
+ }
+}

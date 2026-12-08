@@ -1,0 +1,137 @@
+{
+ "building": "b1247",
+ "name": "Gorham Building",
+ "osmRef": "way/265302179",
+ "layout": {
+  "xz": [
+   -22.4,
+   263.7
+  ],
+  "heightM": 46.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -12.0,
+    -40.5
+   ],
+   [
+    -25.0,
+    -17.0
+   ],
+   [
+    -11.5,
+    -9.5
+   ],
+   [
+    -13.0,
+    -7.0
+   ],
+   [
+    -6.5,
+    -3.5
+   ],
+   [
+    -2.0,
+    -11.5
+   ],
+   [
+    4.0,
+    -8.5
+   ],
+   [
+    -3.5,
+    8.0
+   ],
+   [
+    -14.0,
+    4.0
+   ],
+   [
+    -10.5,
+    -2.0
+   ],
+   [
+    -25.5,
+    -10.0
+   ],
+   [
+    -29.5,
+    -3.0
+   ],
+   [
+    -32.0,
+    -4.5
+   ],
+   [
+    -41.0,
+    12.0
+   ],
+   [
+    12.0,
+    41.0
+   ],
+   [
+    41.0,
+    -11.5
+   ]
+  ],
+  "areaM2": 3324
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Gorham Building",
+  "building": "yes",
+  "height": "43.4",
+  "wikidata": "Q5586408"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5586408",
+  "label": "Gorham Building",
+  "description": "historic landmark building on Fifth Avenue in Manhattan, New York City",
+  "floors": [
+   8
+  ],
+  "year": "1903",
+  "architect": [
+   "Stanford White",
+   "McKim, Mead & White"
+  ],
+  "style": [
+   "Renaissance Revival architecture",
+   "Mediterranean Revival architecture",
+   "Italian Renaissance"
+  ],
+  "material": [
+   "limestone",
+   "granite",
+   "bronze"
+  ],
+  "images": [
+   "Gorham 390 5th jeh.JPG"
+  ],
+  "commonsCategory": "Gorham Building 390 Fifth Avenue",
+  "enwiki": "390 Fifth Avenue"
+ },
+ "wikipedia": {
+  "title": "390 Fifth Avenue",
+  "infoboxImage": "390 Fifth Avenue - Gorham Building (51878542779).jpg",
+  "infobox": {
+   "architect": "Stanford White",
+   "architecture_firm": "McKim, Mead & White",
+   "architectural_style": "Italian Renaissance Revival",
+   "floor_count": "8"
+  },
+  "lead": "390 Fifth Avenue, also known as the Gorham Building, is an Italian Renaissance Revival palazzo-style building at Fifth Avenue and West 36th Street in the Midtown Manhattan neighborhood of New York City, New York, United States. It was designed by McKim, Mead & White, with Stanford White as the partner in charge, and built in 1904&ndash;1906. The building was named for the Gorham Manufacturing Company, a major manufacturer of sterling and silverplate, and was a successor to the former Gorham Manufacturing Company Building at 889 Broadway. The building features bronze ornamentation and a copper cornice.\n\n390 Fifth Avenue was occupied by the Gorham Manufacturing Company between 1905 and 1923. It was then home to Russeks department store from 1924 to 1959, and then Spear Securities from 1960, who changed the street level facade. It was designated a New York City landmark in 1998, after the lower floors were significantly altered from their original design.",
+  "sections": {
+   "Architecture": "390 Fifth Avenue is an eight-story building designed by McKim, Mead & White in an early Italian Renaissance Revival style. In his notes, Stanford White of McKim, Mead & White said he wanted both the facade and the store's interior to exhibit \"a feeling of elegance and simplicity\". A variety of Renaissance inspirations were used in the design. The bronze ornamentation for the facade and interior was designed by White and manufactured by Gorham.",
+   "Facade": "Along the eastern elevation on Fifth Avenue and the northern elevation on 36th Street, the facade is clad with yellowish-white Bedford limestone. These elevations are divided into three tiers, which are separated by horizontal string courses. The base comprises the first and second stories; the midsection comprises the third through sixth stories; and the loggia-like attic section comprises the seventh and eighth stories. The northeast corner is slightly rounded, similar to that of the Judge Building. The elevations to the south and west, which face other buildings, are made of brick. As built, the Gorham Building was much taller than surrounding structures.\nThere is an annex on 36th Street, which is the same height as the original building. The base is composed of a storefront, topped by three sets of sash windows, corresponding to the height of the base in the original building. The remaining stories are composed of six pairs of windows, one on each level. The ground-level arcade and attic loggia do not stretch around to the annex. The top of the facade contains a parapet below the original cornice."
+  }
+ },
+ "heights": {
+  "layout": 46.0,
+  "osm": 43.4
+ }
+}

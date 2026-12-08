@@ -1,0 +1,103 @@
+{
+ "id": "fairfield_inn_and_suites_new_york_midtow",
+ "building": "b590",
+ "name": "Fairfield Inn & Suites New York Midtown Manhattan/Penn Station",
+ "address": "325 West 33rd Street",
+ "replaces": [
+  "b590"
+ ],
+ "heightM": 70.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6f8a98",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     4.5,
+     26.5
+    ],
+    [
+     29.0,
+     -18.0
+    ],
+    [
+     -17.5,
+     -44.0
+    ],
+    [
+     -32.0,
+     -18.5
+    ],
+    [
+     -34.5,
+     -19.5
+    ],
+    [
+     -36.0,
+     -16.5
+    ],
+    [
+     -38.0,
+     -13.0
+    ],
+    [
+     -35.5,
+     -11.5
+    ],
+    [
+     -46.5,
+     8.5
+    ],
+    [
+     0.5,
+     34.0
+    ],
+    [
+     2.0,
+     31.5
+    ],
+    [
+     8.0,
+     35.0
+    ],
+    [
+     6.5,
+     37.5
+    ],
+    [
+     14.0,
+     41.5
+    ],
+    [
+     15.5,
+     39.0
+    ],
+    [
+     21.5,
+     42.0
+    ],
+    [
+     31.0,
+     24.5
+    ],
+    [
+     11.5,
+     14.0
+    ]
+   ],
+   "min": 0,
+   "top": 70.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/279786562"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

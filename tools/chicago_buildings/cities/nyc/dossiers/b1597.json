@@ -1,0 +1,162 @@
+{
+ "building": "b1597",
+ "name": "",
+ "osmRef": "way/266025012",
+ "layout": {
+  "xz": [
+   -92.7,
+   41.8
+  ],
+  "heightM": 32.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -27.0,
+    20.0
+   ],
+   [
+    0.0,
+    34.5
+   ],
+   [
+    29.5,
+    -18.0
+   ],
+   [
+    0.0,
+    -34.0
+   ],
+   [
+    -7.5,
+    -20.0
+   ],
+   [
+    3.0,
+    -15.0
+   ],
+   [
+    3.5,
+    -13.0
+   ],
+   [
+    -4.5,
+    -3.0
+   ],
+   [
+    -12.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 1756
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [
+  {
+   "osm": "way/302414139",
+   "poly": [
+    [
+     -8.75,
+     14.72
+    ],
+    [
+     -3.0,
+     17.87
+    ],
+    [
+     -6.16,
+     23.59
+    ],
+    [
+     -11.91,
+     20.44
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 43,
+   "roof_shape": "flat",
+   "colour": "#ACA696",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/302414142",
+   "poly": [
+    [
+     -26.72,
+     20.88
+    ],
+    [
+     -19.92,
+     8.58
+    ],
+    [
+     -10.32,
+     13.84
+    ],
+    [
+     -2.5,
+     -0.32
+    ],
+    [
+     14.5,
+     9.0
+    ],
+    [
+     -0.12,
+     35.46
+    ]
+   ],
+   "top": 45.7,
+   "min": 0.0,
+   "areaM2": 740,
+   "roof_shape": "flat",
+   "colour": "#ACA696",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/302414140",
+   "poly": [
+    [
+     -2.5,
+     -0.32
+    ],
+    [
+     -4.56,
+     -1.45
+    ],
+    [
+     -12.1,
+     -5.58
+    ],
+    [
+     -19.92,
+     8.58
+    ],
+    [
+     -10.32,
+     13.84
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 177,
+   "roof_shape": "flat",
+   "colour": "#ACA696",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.55,
+ "partsTopM": 55.0,
+ "heights": {
+  "layout": 32.5,
+  "parts": 55.0
+ }
+}

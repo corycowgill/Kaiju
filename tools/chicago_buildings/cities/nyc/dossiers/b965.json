@@ -1,0 +1,71 @@
+{
+ "building": "b965",
+ "name": "Opus Dei Headquarters",
+ "osmRef": "way/265417094",
+ "layout": {
+  "xz": [
+   65.2,
+   332.8
+  ],
+  "heightM": 56.5,
+  "levels": 16,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    4.5,
+    -5.5
+   ],
+   [
+    7.0,
+    -4.0
+   ],
+   [
+    13.5,
+    -14.0
+   ],
+   [
+    -13.5,
+    -29.0
+   ],
+   [
+    -30.0,
+    1.5
+   ],
+   [
+    5.0,
+    21.0
+   ],
+   [
+    3.5,
+    23.5
+   ],
+   [
+    13.5,
+    29.0
+   ],
+   [
+    23.5,
+    11.0
+   ],
+   [
+    2.0,
+    -1.0
+   ]
+  ],
+  "areaM2": 1444
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Opus Dei Headquarters",
+  "addr:housenumber": "243",
+  "addr:street": "Lexington Avenue",
+  "building": "yes",
+  "height": "66.3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 56.5,
+  "osm": 66.3
+ }
+}

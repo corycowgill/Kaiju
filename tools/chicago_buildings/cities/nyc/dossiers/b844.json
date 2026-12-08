@@ -1,0 +1,141 @@
+{
+ "building": "b844",
+ "name": "AC Hotel",
+ "osmRef": "way/1585675096",
+ "layout": {
+  "xz": [
+   -120.4,
+   137.7
+  ],
+  "heightM": 61.5,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x8 (area-weighted)",
+  "footprint": [
+   [
+    -63.5,
+    -18.0
+   ],
+   [
+    -70.5,
+    -5.0
+   ],
+   [
+    9.5,
+    39.5
+   ],
+   [
+    22.5,
+    16.0
+   ],
+   [
+    54.5,
+    33.5
+   ],
+   [
+    70.5,
+    5.5
+   ],
+   [
+    28.0,
+    -18.0
+   ],
+   [
+    25.5,
+    -13.5
+   ],
+   [
+    -7.5,
+    -32.0
+   ],
+   [
+    -5.0,
+    -36.5
+   ],
+   [
+    -22.0,
+    -46.0
+   ],
+   [
+    -36.0,
+    -20.0
+   ],
+   [
+    -29.5,
+    -16.5
+   ],
+   [
+    -28.0,
+    -19.5
+   ],
+   [
+    -18.0,
+    -13.5
+   ],
+   [
+    -19.5,
+    -11.0
+   ],
+   [
+    14.0,
+    7.5
+   ],
+   [
+    12.5,
+    10.0
+   ],
+   [
+    -31.0,
+    -14.0
+   ],
+   [
+    -37.0,
+    -3.0
+   ]
+  ],
+  "areaM2": 5111
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "AC Hotel",
+  "addr:housenumber": "260",
+  "addr:street": "West 40th Street",
+  "building": "hotel",
+  "height": "70.1",
+  "website": "https://www.marriott.com/en-us/hotels/nycma-ac-hotel-new-york-times-square/overview/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/1586344949",
+   "poly": [
+    [
+     -22.63,
+     -45.88
+    ],
+    [
+     -26.31,
+     -39.28
+    ],
+    [
+     -25.16,
+     -38.65
+    ],
+    [
+     -21.49,
+     -45.25
+    ]
+   ],
+   "top": 4.0,
+   "min": 0.0,
+   "areaM2": 10
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 4.0,
+ "heights": {
+  "layout": 61.5,
+  "osm": 70.1,
+  "parts": 4.0
+ }
+}

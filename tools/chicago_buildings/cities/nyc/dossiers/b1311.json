@@ -1,0 +1,103 @@
+{
+ "building": "b1311",
+ "name": "citizenM",
+ "osmRef": "way/266151938",
+ "layout": {
+  "xz": [
+   -35.3,
+   -2.6
+  ],
+  "heightM": 43.0,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    9.5,
+    -12.0
+   ],
+   [
+    1.5,
+    -16.5
+   ],
+   [
+    -1.5,
+    -14.0
+   ],
+   [
+    -3.0,
+    -9.0
+   ],
+   [
+    -6.5,
+    -11.0
+   ],
+   [
+    -2.0,
+    -18.5
+   ],
+   [
+    -10.5,
+    -23.0
+   ],
+   [
+    -14.0,
+    -17.0
+   ],
+   [
+    -12.5,
+    -16.0
+   ],
+   [
+    -25.0,
+    3.5
+   ],
+   [
+    -19.0,
+    6.5
+   ],
+   [
+    -18.0,
+    4.0
+   ],
+   [
+    -3.5,
+    12.0
+   ],
+   [
+    -2.0,
+    9.5
+   ],
+   [
+    13.5,
+    18.0
+   ],
+   [
+    23.0,
+    1.5
+   ],
+   [
+    7.0,
+    -7.0
+   ],
+   [
+    5.5,
+    -4.0
+   ]
+  ],
+  "areaM2": 939
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "citizenM",
+  "addr:housenumber": "218",
+  "addr:street": "West 50th Street",
+  "building": "yes",
+  "website": "https://www.marriott.com/en-us/hotels/nyczt-citizenm-new-york-times-square/overview/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.0
+ }
+}

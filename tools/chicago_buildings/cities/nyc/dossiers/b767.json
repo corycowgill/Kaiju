@@ -1,0 +1,193 @@
+{
+ "building": "b767",
+ "name": "Murray Hill Marquis",
+ "osmRef": "way/265261981",
+ "layout": {
+  "xz": [
+   60.7,
+   346.1
+  ],
+  "heightM": 66.5,
+  "levels": 18,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -4.0,
+    -24.0
+   ],
+   [
+    -18.0,
+    0.0
+   ],
+   [
+    -4.5,
+    10.0
+   ],
+   [
+    -9.0,
+    18.0
+   ],
+   [
+    -4.5,
+    20.5
+   ],
+   [
+    5.0,
+    4.0
+   ],
+   [
+    13.0,
+    9.0
+   ],
+   [
+    21.5,
+    -6.0
+   ],
+   [
+    5.0,
+    -15.5
+   ],
+   [
+    7.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 817
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Murray Hill Marquis",
+  "addr:housenumber": "150",
+  "addr:street": "East 34th Street",
+  "building": "hotel",
+  "building:use": "apartments",
+  "height": "103.0",
+  "website": "https://www.murrayhillmarquis.com"
+ },
+ "parts": [
+  {
+   "osm": "way/287298233",
+   "poly": [
+    [
+     8.9,
+     -2.0
+    ],
+    [
+     5.01,
+     5.01
+    ],
+    [
+     -1.45,
+     1.45
+    ],
+    [
+     2.44,
+     -5.56
+    ]
+   ],
+   "top": 113.0,
+   "min": 0.0,
+   "areaM2": 59,
+   "roof_shape": "flat",
+   "colour": "#6F533E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287298235",
+   "poly": [
+    [
+     -8.01,
+     8.85
+    ],
+    [
+     -4.34,
+     10.88
+    ],
+    [
+     0.44,
+     13.51
+    ],
+    [
+     5.04,
+     5.23
+    ],
+    [
+     6.55,
+     6.07
+    ],
+    [
+     13.21,
+     9.74
+    ],
+    [
+     19.34,
+     -1.31
+    ],
+    [
+     21.13,
+     -4.54
+    ],
+    [
+     21.6,
+     -5.38
+    ],
+    [
+     13.29,
+     -9.97
+    ],
+    [
+     4.98,
+     -14.54
+    ]
+   ],
+   "top": 103.0,
+   "min": 0.0,
+   "areaM2": 420,
+   "roof_shape": "flat",
+   "colour": "#6F533E",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287298234",
+   "poly": [
+    [
+     -4.34,
+     10.88
+    ],
+    [
+     -8.83,
+     18.96
+    ],
+    [
+     -4.05,
+     21.59
+    ],
+    [
+     -2.66,
+     19.09
+    ],
+    [
+     0.44,
+     13.51
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 50,
+   "roof_shape": "flat",
+   "colour": "#6F533E",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.65,
+ "partsTopM": 113.0,
+ "heights": {
+  "layout": 66.5,
+  "osm": 103.0,
+  "parts": 113.0
+ }
+}

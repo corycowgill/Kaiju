@@ -1,0 +1,144 @@
+{
+ "id": "block_b1459",
+ "building": "b1459",
+ "name": "219 East 69th Street",
+ "address": "219 East 69th Street",
+ "replaces": [
+  "b1459"
+ ],
+ "heightM": 37.1,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.5,
+     -7.0
+    ],
+    [
+     -15.5,
+     -14.5
+    ],
+    [
+     -11.5,
+     -12.0
+    ],
+    [
+     -8.0,
+     -18.0
+    ],
+    [
+     -19.0,
+     -24.0
+    ],
+    [
+     -20.5,
+     -21.5
+    ],
+    [
+     -27.5,
+     -25.0
+    ],
+    [
+     -27.0,
+     -28.5
+    ],
+    [
+     -38.0,
+     -34.5
+    ],
+    [
+     -41.5,
+     -28.5
+    ],
+    [
+     -37.0,
+     -26.0
+    ],
+    [
+     -39.0,
+     -21.5
+    ],
+    [
+     -41.0,
+     -18.0
+    ],
+    [
+     -45.5,
+     -21.0
+    ],
+    [
+     -50.0,
+     -13.0
+    ],
+    [
+     -20.0,
+     3.5
+    ],
+    [
+     -19.5,
+     2.0
+    ],
+    [
+     -10.5,
+     6.0
+    ],
+    [
+     38.5,
+     34.0
+    ],
+    [
+     50.0,
+     13.0
+    ],
+    [
+     43.0,
+     9.0
+    ],
+    [
+     37.0,
+     20.0
+    ],
+    [
+     34.0,
+     17.0
+    ],
+    [
+     38.0,
+     10.0
+    ],
+    [
+     -5.5,
+     -14.0
+    ],
+    [
+     -9.5,
+     -7.0
+    ],
+    [
+     -13.5,
+     -8.0
+    ],
+    [
+     -15.5,
+     -4.0
+    ]
+   ],
+   "min": 0,
+   "top": 37.1
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266878033"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

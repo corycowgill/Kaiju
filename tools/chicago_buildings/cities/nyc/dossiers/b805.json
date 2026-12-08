@@ -1,0 +1,62 @@
+{
+ "building": "b805",
+ "name": "",
+ "osmRef": "way/265276941",
+ "layout": {
+  "xz": [
+   -149.2,
+   196.9
+  ],
+  "heightM": 63.5,
+  "levels": 18,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -34.0,
+    -29.0
+   ],
+   [
+    -33.0,
+    -31.5
+   ],
+   [
+    -40.5,
+    -36.0
+   ],
+   [
+    -53.5,
+    -12.5
+   ],
+   [
+    39.0,
+    39.0
+   ],
+   [
+    53.5,
+    12.5
+   ],
+   [
+    -19.0,
+    -27.5
+   ],
+   [
+    -22.0,
+    -22.5
+   ]
+  ],
+  "areaM2": 3065
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "237",
+  "addr:street": "West 35th Street",
+  "building": "yes",
+  "height": "66.1"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 63.5,
+  "osm": 66.1
+ }
+}

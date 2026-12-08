@@ -1,0 +1,142 @@
+{
+ "id": "block_b1262",
+ "building": "b1262",
+ "name": "155 East 76th Street",
+ "address": "155 East 76th Street",
+ "replaces": [
+  "b1262"
+ ],
+ "heightM": 39.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#d8d4c8",
+  "glass": "#2f353b",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.5,
+     -11.5
+    ],
+    [
+     -24.5,
+     -16.0
+    ],
+    [
+     -18.0,
+     -28.0
+    ],
+    [
+     -28.5,
+     -33.5
+    ],
+    [
+     -32.0,
+     -27.0
+    ],
+    [
+     -30.5,
+     -26.0
+    ],
+    [
+     -43.5,
+     -6.5
+    ],
+    [
+     -25.0,
+     4.0
+    ],
+    [
+     -24.0,
+     2.0
+    ],
+    [
+     -18.0,
+     5.5
+    ],
+    [
+     -18.0,
+     7.5
+    ],
+    [
+     -14.5,
+     7.5
+    ],
+    [
+     -9.5,
+     12.0
+    ],
+    [
+     -8.0,
+     11.0
+    ],
+    [
+     14.5,
+     23.0
+    ],
+    [
+     15.5,
+     26.0
+    ],
+    [
+     17.5,
+     25.0
+    ],
+    [
+     20.5,
+     26.5
+    ],
+    [
+     22.5,
+     29.5
+    ],
+    [
+     24.0,
+     28.5
+    ],
+    [
+     29.5,
+     31.5
+    ],
+    [
+     36.5,
+     19.0
+    ],
+    [
+     30.0,
+     15.5
+    ],
+    [
+     33.0,
+     10.0
+    ],
+    [
+     -7.0,
+     -12.0
+    ],
+    [
+     -10.5,
+     -6.5
+    ],
+    [
+     -17.0,
+     -10.0
+    ]
+   ],
+   "min": 0,
+   "top": 39.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266899748"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

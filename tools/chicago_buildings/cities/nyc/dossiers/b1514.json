@@ -1,0 +1,86 @@
+{
+ "building": "b1514",
+ "name": "",
+ "osmRef": "way/264685120",
+ "layout": {
+  "xz": [
+   -134.7,
+   326.5
+  ],
+  "heightM": 35.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -14.5,
+    -25.0
+   ],
+   [
+    -21.0,
+    -28.5
+   ],
+   [
+    -33.5,
+    -5.5
+   ],
+   [
+    -28.0,
+    -2.0
+   ],
+   [
+    -25.5,
+    -5.0
+   ],
+   [
+    -29.0,
+    1.0
+   ],
+   [
+    21.5,
+    29.0
+   ],
+   [
+    35.0,
+    4.5
+   ],
+   [
+    26.0,
+    -0.5
+   ],
+   [
+    27.0,
+    -2.0
+   ],
+   [
+    17.0,
+    -7.5
+   ],
+   [
+    16.5,
+    -6.0
+   ],
+   [
+    -14.5,
+    -25.0
+   ],
+   [
+    -15.5,
+    -23.5
+   ]
+  ],
+  "areaM2": 1860
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "104",
+  "addr:street": "West 29th Street",
+  "building": "yes",
+  "height": "45.3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5,
+  "osm": 45.3
+ }
+}

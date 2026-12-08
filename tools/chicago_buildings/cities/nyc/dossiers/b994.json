@@ -1,0 +1,85 @@
+{
+ "building": "b994",
+ "name": "Ace Hotel New York",
+ "osmRef": "way/265042555",
+ "layout": {
+  "xz": [
+   -90.0,
+   352.9
+  ],
+  "heightM": 55.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -4.0,
+    -10.0
+   ],
+   [
+    12.0,
+    -1.0
+   ],
+   [
+    6.0,
+    9.5
+   ],
+   [
+    19.0,
+    19.0
+   ],
+   [
+    32.0,
+    -4.5
+   ],
+   [
+    12.5,
+    -15.5
+   ],
+   [
+    14.0,
+    -17.5
+   ],
+   [
+    -9.5,
+    -31.0
+   ],
+   [
+    -13.5,
+    -29.5
+   ],
+   [
+    -20.5,
+    15.0
+   ],
+   [
+    2.5,
+    27.5
+   ],
+   [
+    9.5,
+    14.5
+   ],
+   [
+    -6.0,
+    6.0
+   ]
+  ],
+  "areaM2": 1551
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Ace Hotel New York",
+  "addr:housenumber": "20",
+  "addr:street": "West 29th Street",
+  "building": "hotel",
+  "height": "49.1",
+  "website": "https://acehotel.com/new-york/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 55.0,
+  "osm": 49.1
+ }
+}

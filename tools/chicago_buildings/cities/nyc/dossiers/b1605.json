@@ -1,0 +1,46 @@
+{
+ "building": "b1605",
+ "name": "",
+ "osmRef": "way/278346573",
+ "layout": {
+  "xz": [
+   102.4,
+   7.5
+  ],
+  "heightM": 32.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -15.5,
+    -28.5
+   ],
+   [
+    -32.0,
+    2.5
+   ],
+   [
+    15.0,
+    28.0
+   ],
+   [
+    32.0,
+    -2.5
+   ]
+  ],
+  "areaM2": 1884
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "9",
+  "addr:street": "West 53rd Street",
+  "building": "yes",
+  "height": "33.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.5,
+  "osm": 33.0
+ }
+}

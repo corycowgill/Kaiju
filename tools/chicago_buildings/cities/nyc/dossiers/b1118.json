@@ -1,0 +1,70 @@
+{
+ "building": "b1118",
+ "name": "",
+ "osmRef": "way/266199267",
+ "layout": {
+  "xz": [
+   419.2,
+   31.7
+  ],
+  "heightM": 50.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    11.5,
+    -19.0
+   ],
+   [
+    -3.5,
+    -28.5
+   ],
+   [
+    -17.0,
+    -5.0
+   ],
+   [
+    -11.0,
+    -1.5
+   ],
+   [
+    -23.0,
+    16.0
+   ],
+   [
+    -16.5,
+    19.5
+   ],
+   [
+    -20.0,
+    25.0
+   ],
+   [
+    -1.0,
+    35.5
+   ],
+   [
+    34.5,
+    -14.5
+   ],
+   [
+    15.5,
+    -25.0
+   ]
+  ],
+  "areaM2": 1924
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "510",
+  "addr:street": "East 62nd Street",
+  "building": "hospital",
+  "height": "38.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 50.5,
+  "osm": 38.8
+ }
+}

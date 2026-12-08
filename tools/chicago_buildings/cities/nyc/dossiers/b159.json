@@ -1,0 +1,159 @@
+{
+ "building": "b159",
+ "name": "The Westin",
+ "osmRef": "way/266034056",
+ "layout": {
+  "xz": [
+   -101.4,
+   88.0
+  ],
+  "heightM": 162.0,
+  "levels": 45,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    30.5,
+    -1.0
+   ],
+   [
+    -15.5,
+    -26.5
+   ],
+   [
+    -30.5,
+    0.5
+   ],
+   [
+    15.5,
+    26.5
+   ]
+  ],
+  "areaM2": 1640
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Westin",
+  "addr:housenumber": "270",
+  "addr:street": "West 43nd Street",
+  "building": "hotel",
+  "start_date": "2002",
+  "wikidata": "Q123516111",
+  "website": "https://www.marriott.com/hotels/travel/nycsw-the-westin-new-york-at-times-square/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/292998639",
+   "poly": [
+    [
+     -13.03,
+     -24.38
+    ],
+    [
+     6.87,
+     -13.34
+    ],
+    [
+     -8.26,
+     13.7
+    ],
+    [
+     -28.14,
+     2.66
+    ],
+    [
+     -22.44,
+     -7.54
+    ]
+   ],
+   "top": 161.7,
+   "min": 0.0,
+   "areaM2": 705,
+   "roof_shape": "skillion",
+   "roof_height": "11",
+   "colour": "#5B7293",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292998640",
+   "poly": [
+    [
+     6.87,
+     -13.34
+    ],
+    [
+     19.5,
+     -6.32
+    ],
+    [
+     9.48,
+     11.6
+    ],
+    [
+     4.38,
+     20.72
+    ],
+    [
+     -8.26,
+     13.7
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 448,
+   "roof_shape": "skillion",
+   "roof_height": "8",
+   "colour": "#846866",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292998638",
+   "poly": [
+    [
+     -15.24,
+     -25.7
+    ],
+    [
+     -24.65,
+     -8.76
+    ],
+    [
+     -22.44,
+     -7.54
+    ],
+    [
+     -13.03,
+     -24.38
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 49,
+   "roof_shape": "flat",
+   "colour": "#5B7293",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.73,
+ "partsTopM": 161.7,
+ "wikidata": {
+  "id": "Q123516111",
+  "label": "Westin New York at Times Square",
+  "description": "hotel in Manhattan, United States of America",
+  "architect": [
+   "Arquitectonica"
+  ],
+  "images": [
+   "WestinTimesSquare.jpg"
+  ],
+  "commonsCategory": "Westin New York at Times Square"
+ },
+ "heights": {
+  "layout": 162.0,
+  "parts": 161.7
+ }
+}

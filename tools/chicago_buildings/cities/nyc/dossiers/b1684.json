@@ -1,0 +1,151 @@
+{
+ "building": "b1684",
+ "name": "The Phillips Club",
+ "osmRef": "way/269223975",
+ "layout": {
+  "xz": [
+   -2.5,
+   -289.3
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -17.5,
+    -27.0
+   ],
+   [
+    -31.0,
+    -2.5
+   ],
+   [
+    -12.5,
+    7.5
+   ],
+   [
+    -14.0,
+    10.0
+   ],
+   [
+    5.5,
+    20.5
+   ],
+   [
+    6.5,
+    19.0
+   ],
+   [
+    11.5,
+    22.0
+   ],
+   [
+    10.5,
+    23.5
+   ],
+   [
+    17.5,
+    27.5
+   ],
+   [
+    32.5,
+    0.5
+   ]
+  ],
+  "areaM2": 1680
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Phillips Club",
+  "addr:housenumber": "155",
+  "addr:street": "West 66th Street",
+  "building": "hotel",
+  "height": "29.9",
+  "website": "https://phillipsclub.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/316405192",
+   "poly": [
+    [
+     31.58,
+     2.96
+    ],
+    [
+     32.38,
+     1.49
+    ],
+    [
+     33.48,
+     -0.53
+    ],
+    [
+     36.25,
+     0.97
+    ],
+    [
+     34.34,
+     4.48
+    ],
+    [
+     35.47,
+     5.11
+    ],
+    [
+     30.27,
+     14.41
+    ],
+    [
+     26.39,
+     12.25
+    ]
+   ],
+   "top": 94.5,
+   "min": 0.0,
+   "areaM2": 60,
+   "roof_shape": "flat",
+   "colour": "#D9CAAD",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/316405188",
+   "poly": [
+    [
+     33.48,
+     -0.53
+    ],
+    [
+     32.38,
+     1.49
+    ],
+    [
+     31.58,
+     2.96
+    ],
+    [
+     34.34,
+     4.48
+    ],
+    [
+     36.25,
+     0.97
+    ]
+   ],
+   "top": 98.5,
+   "min": 94.5,
+   "areaM2": 13,
+   "roof_shape": "flat",
+   "colour": "#D9CAAD",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.04,
+ "partsTopM": 98.5,
+ "heights": {
+  "layout": 30.0,
+  "osm": 29.9,
+  "parts": 98.5
+ }
+}

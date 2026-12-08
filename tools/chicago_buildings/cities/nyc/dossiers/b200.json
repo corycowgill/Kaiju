@@ -1,0 +1,59 @@
+{
+ "building": "b200",
+ "name": "",
+ "osmRef": "way/266212085",
+ "layout": {
+  "xz": [
+   281.1,
+   5.3
+  ],
+  "heightM": 149.5,
+  "levels": 41,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -16.5,
+    1.5
+   ],
+   [
+    7.5,
+    15.0
+   ],
+   [
+    16.5,
+    -1.5
+   ],
+   [
+    -8.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 510
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "200",
+  "addr:street": "East 59th Street",
+  "building": "apartments",
+  "height": "149",
+  "building:levels": "35",
+  "start_date": "2018",
+  "wikidata": "Q49067089",
+  "website": "https://200east59.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q49067089",
+  "label": "200 East 59th Street",
+  "description": null,
+  "images": [
+   "200 East 59th Street (construction), Upper East Side, Manhattan, New York.jpg"
+  ],
+  "commonsCategory": "200 East 59th Street"
+ },
+ "heights": {
+  "layout": 149.5,
+  "osm": 149.0
+ }
+}

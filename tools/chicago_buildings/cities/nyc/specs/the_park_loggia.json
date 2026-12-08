@@ -1,0 +1,47 @@
+{
+ "id": "the_park_loggia",
+ "building": "b309",
+ "name": "The Park Loggia",
+ "address": "15 West 61st Street",
+ "replaces": [
+  "b309"
+ ],
+ "heightM": 125.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     -17.5
+    ],
+    [
+     -24.5,
+     -5.0
+    ],
+    [
+     18.0,
+     18.0
+    ],
+    [
+     18.0,
+     2.5
+    ]
+   ],
+   "min": 0,
+   "top": 125.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265354537"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

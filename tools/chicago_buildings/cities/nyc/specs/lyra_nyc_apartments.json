@@ -1,0 +1,150 @@
+{
+ "id": "lyra_nyc_apartments",
+ "building": "b131",
+ "name": "Lyra NYC Apartments",
+ "address": "555 West 38th Street",
+ "replaces": [
+  "b131"
+ ],
+ "heightM": 173.7,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#d0cbc0",
+  "glass": "#4a5660",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     9.42,
+     6.27
+    ],
+    [
+     4.67,
+     3.67
+    ],
+    [
+     -7.56,
+     -3.04
+    ],
+    [
+     -9.38,
+     0.18
+    ],
+    [
+     -10.99,
+     -0.71
+    ],
+    [
+     -20.89,
+     17.2
+    ],
+    [
+     -4.19,
+     26.35
+    ],
+    [
+     -2.54,
+     23.36
+    ],
+    [
+     -0.6,
+     24.41
+    ]
+   ],
+   "min": 0.0,
+   "top": 173.7
+  },
+  {
+   "poly": [
+    [
+     4.67,
+     3.67
+    ],
+    [
+     17.76,
+     -19.9
+    ],
+    [
+     2.72,
+     -28.19
+    ],
+    [
+     -8.84,
+     -7.38
+    ],
+    [
+     -5.97,
+     -5.84
+    ],
+    [
+     -7.56,
+     -3.04
+    ]
+   ],
+   "min": 0.0,
+   "top": 112.0
+  },
+  {
+   "poly": [
+    [
+     -8.84,
+     -7.38
+    ],
+    [
+     -5.97,
+     -5.84
+    ],
+    [
+     -7.56,
+     -3.04
+    ],
+    [
+     -9.38,
+     0.18
+    ],
+    [
+     -10.99,
+     -0.71
+    ],
+    [
+     -20.89,
+     17.2
+    ],
+    [
+     -4.19,
+     26.35
+    ],
+    [
+     -2.54,
+     23.36
+    ],
+    [
+     -0.6,
+     24.41
+    ],
+    [
+     -3.33,
+     29.35
+    ],
+    [
+     -23.17,
+     18.41
+    ]
+   ],
+   "min": 0.0,
+   "top": 18.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/996320048"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

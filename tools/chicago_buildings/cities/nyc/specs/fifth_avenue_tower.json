@@ -1,0 +1,126 @@
+{
+ "id": "fifth_avenue_tower",
+ "building": "b481",
+ "name": "Fifth Avenue Tower",
+ "address": "445 5th Avenue",
+ "replaces": [
+  "b481"
+ ],
+ "heightM": 123.5,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#d0cbc0",
+  "glass": "#4a5660",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.23,
+     -5.19
+    ],
+    [
+     1.04,
+     -12.86
+    ],
+    [
+     9.03,
+     -8.46
+    ],
+    [
+     4.76,
+     -0.78
+    ]
+   ],
+   "min": 0.0,
+   "top": 123.5
+  },
+  {
+   "poly": [
+    [
+     9.03,
+     -8.46
+    ],
+    [
+     17.76,
+     -3.61
+    ],
+    [
+     15.21,
+     0.99
+    ],
+    [
+     18.3,
+     2.7
+    ],
+    [
+     10.75,
+     16.27
+    ],
+    [
+     -13.67,
+     2.79
+    ],
+    [
+     -3.56,
+     -15.4
+    ],
+    [
+     1.04,
+     -12.86
+    ],
+    [
+     -3.23,
+     -5.19
+    ],
+    [
+     4.76,
+     -0.78
+    ]
+   ],
+   "min": 0.0,
+   "top": 110.0
+  },
+  {
+   "poly": [
+    [
+     -3.56,
+     -15.4
+    ],
+    [
+     -8.6,
+     -18.19
+    ],
+    [
+     -20.99,
+     4.1
+    ],
+    [
+     8.48,
+     20.36
+    ],
+    [
+     10.75,
+     16.27
+    ],
+    [
+     -13.67,
+     2.79
+    ]
+   ],
+   "min": 0.0,
+   "top": 33.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265424331"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

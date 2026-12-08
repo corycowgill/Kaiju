@@ -1,0 +1,81 @@
+{
+ "building": "b434",
+ "name": "The Horizon",
+ "osmRef": "way/278328260",
+ "layout": {
+  "xz": [
+   200.4,
+   351.3
+  ],
+  "heightM": 105.5,
+  "levels": 29,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    27.5,
+    -18.5
+   ],
+   [
+    -4.0,
+    -35.5
+   ],
+   [
+    -31.0,
+    13.5
+   ],
+   [
+    -25.5,
+    16.5
+   ],
+   [
+    -26.5,
+    18.5
+   ],
+   [
+    -17.0,
+    24.0
+   ],
+   [
+    -10.0,
+    23.5
+   ],
+   [
+    1.5,
+    2.5
+   ],
+   [
+    4.0,
+    4.0
+   ],
+   [
+    6.0,
+    0.5
+   ],
+   [
+    21.5,
+    7.5
+   ],
+   [
+    28.5,
+    -5.5
+   ],
+   [
+    23.5,
+    -11.0
+   ]
+  ],
+  "areaM2": 1794
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Horizon",
+  "building": "apartments",
+  "height": "122.3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 105.5,
+  "osm": 122.3
+ }
+}

@@ -1,0 +1,386 @@
+{
+ "building": "b320",
+ "name": "1270 Avenue of the Americas",
+ "osmRef": "way/266170801",
+ "layout": {
+  "xz": [
+   53.4,
+   31.9
+  ],
+  "heightM": 123.5,
+  "levels": 34,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    31.5,
+    -17.5
+   ],
+   [
+    -2.0,
+    -35.5
+   ],
+   [
+    -31.5,
+    17.5
+   ],
+   [
+    2.0,
+    36.0
+   ]
+  ],
+  "areaM2": 2322
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "1270 Avenue of the Americas",
+  "old_name": "RKO Building",
+  "addr:housenumber": "1270",
+  "addr:street": "6th Avenue",
+  "building": "commercial",
+  "height": "124.67",
+  "building:levels": "31",
+  "start_date": "1932-10",
+  "roof:shape": "flat",
+  "wikidata": "Q101084958",
+  "website": "https://www.rockefellercenter.com/leasing/1270-avenue-of-the-americas/"
+ },
+ "parts": [
+  {
+   "osm": "way/282206643",
+   "poly": [
+    [
+     -2.44,
+     -16.16
+    ],
+    [
+     13.74,
+     -7.21
+    ],
+    [
+     -0.11,
+     17.63
+    ],
+    [
+     -16.29,
+     8.68
+    ]
+   ],
+   "top": 124.7,
+   "min": 0.0,
+   "areaM2": 526,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282206647",
+   "poly": [
+    [
+     -4.26,
+     -24.38
+    ],
+    [
+     0.85,
+     -21.54
+    ],
+    [
+     22.28,
+     -9.69
+    ],
+    [
+     2.66,
+     25.52
+    ],
+    [
+     -18.86,
+     13.63
+    ],
+    [
+     -23.89,
+     10.84
+    ]
+   ],
+   "top": 116.7,
+   "min": 0.0,
+   "areaM2": 1223,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282206645",
+   "poly": [
+    [
+     0.85,
+     -21.54
+    ],
+    [
+     3.5,
+     -26.29
+    ],
+    [
+     13.64,
+     -20.68
+    ],
+    [
+     24.92,
+     -14.44
+    ],
+    [
+     22.28,
+     -9.69
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 133,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282206646",
+   "poly": [
+    [
+     -21.49,
+     18.35
+    ],
+    [
+     -18.86,
+     13.63
+    ],
+    [
+     2.66,
+     25.52
+    ],
+    [
+     0.03,
+     30.24
+    ],
+    [
+     -11.14,
+     24.06
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 133,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282206640",
+   "poly": [
+    [
+     16.03,
+     -24.97
+    ],
+    [
+     13.64,
+     -20.68
+    ],
+    [
+     24.92,
+     -14.44
+    ],
+    [
+     22.28,
+     -9.69
+    ],
+    [
+     2.66,
+     25.52
+    ],
+    [
+     0.03,
+     30.24
+    ],
+    [
+     -11.14,
+     24.06
+    ],
+    [
+     -13.52,
+     28.34
+    ],
+    [
+     1.94,
+     36.89
+    ],
+    [
+     4.19,
+     32.86
+    ],
+    [
+     28.73,
+     -11.19
+    ],
+    [
+     31.61,
+     -16.36
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 425,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282206644",
+   "poly": [
+    [
+     -4.26,
+     -24.38
+    ],
+    [
+     -6.59,
+     -25.66
+    ],
+    [
+     -22.88,
+     3.56
+    ],
+    [
+     -26.22,
+     9.55
+    ],
+    [
+     -23.89,
+     10.84
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 107,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282206652",
+   "poly": [
+    [
+     -26.22,
+     9.55
+    ],
+    [
+     -31.22,
+     18.55
+    ],
+    [
+     -13.52,
+     28.34
+    ],
+    [
+     -11.14,
+     24.06
+    ],
+    [
+     -21.49,
+     18.35
+    ],
+    [
+     -18.86,
+     13.63
+    ],
+    [
+     -23.89,
+     10.84
+    ]
+   ],
+   "top": 26.0,
+   "min": 0.0,
+   "areaM2": 144,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282206653",
+   "poly": [
+    [
+     13.64,
+     -20.68
+    ],
+    [
+     16.03,
+     -24.97
+    ],
+    [
+     -1.56,
+     -34.69
+    ],
+    [
+     -6.59,
+     -25.66
+    ],
+    [
+     -4.26,
+     -24.38
+    ],
+    [
+     0.85,
+     -21.54
+    ],
+    [
+     3.5,
+     -26.29
+    ]
+   ],
+   "top": 26.0,
+   "min": 0.0,
+   "areaM2": 145,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.22,
+ "partsTopM": 124.7,
+ "wikidata": {
+  "id": "Q101084958",
+  "label": "1270 Avenue of the Americas",
+  "description": "skyscraper in New York City, part of Rockefeller Center, above Radio City Music Hall",
+  "heightM": [
+   409.0,
+   124.67
+  ],
+  "floors": [
+   31
+  ],
+  "year": "1932",
+  "architect": [
+   "Wallace Harrison"
+  ],
+  "style": [
+   "Art Deco architecture"
+  ],
+  "material": [
+   "glass",
+   "Indiana limestone",
+   "granite"
+  ],
+  "images": [
+   "At New York, USA 2017 108.jpg"
+  ],
+  "commonsCategory": "1270 Avenue of the Americas"
+ },
+ "heights": {
+  "layout": 123.5,
+  "osm": 124.67,
+  "parts": 124.7,
+  "wikidata": 409.0
+ }
+}

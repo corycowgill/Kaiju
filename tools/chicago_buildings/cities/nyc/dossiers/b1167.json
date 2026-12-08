@@ -1,0 +1,85 @@
+{
+ "building": "b1167",
+ "name": "The Brentmore",
+ "osmRef": "way/269228500",
+ "layout": {
+  "xz": [
+   87.3,
+   -282.1
+  ],
+  "heightM": 49.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    4.5,
+    25.0
+   ],
+   [
+    23.5,
+    -9.5
+   ],
+   [
+    -4.5,
+    -25.0
+   ],
+   [
+    -19.5,
+    3.0
+   ],
+   [
+    -13.5,
+    6.5
+   ],
+   [
+    -15.0,
+    9.5
+   ],
+   [
+    -6.5,
+    14.5
+   ],
+   [
+    -8.5,
+    18.0
+   ]
+  ],
+  "areaM2": 1161
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Brentmore",
+  "addr:housenumber": "88",
+  "addr:street": "Central Park West",
+  "building": "apartments",
+  "height": "49.0",
+  "wikidata": "Q15032061"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q15032061",
+  "label": "The Brentmore",
+  "description": "apartment building in Manhattan, New York",
+  "architect": [
+   "Schwartz & Gross"
+  ],
+  "images": [
+   "2013 The Brentmore.jpg"
+  ],
+  "commonsCategory": "The Brentmore, 88 Central Park West",
+  "enwiki": "The Brentmore"
+ },
+ "wikipedia": {
+  "title": "The Brentmore",
+  "infoboxImage": "The Brentmore (55461377136).jpg",
+  "infobox": {
+   "floor_count": "12"
+  },
+  "lead": "The Brentmore is an apartment building at 88 Central Park West, along the southwest corner with 69th Street, on the Upper West Side of Manhattan in New York City, United States. The Brentmore is in the city-designated Upper West Side-Central Park West Historic District, and it is a contributing property to the federally designated Central Park West Historic District. The beige brick Brentmore was built in 1910."
+ },
+ "heights": {
+  "layout": 49.0,
+  "osm": 49.0
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "building": "b1197",
+ "name": "Our Saviour Catholic Church",
+ "osmRef": "way/265419172",
+ "layout": {
+  "xz": [
+   68.5,
+   275.1
+  ],
+  "heightM": 47.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x8 (area-weighted)",
+  "footprint": [
+   [
+    -4.0,
+    -20.0
+   ],
+   [
+    -23.5,
+    -30.5
+   ],
+   [
+    -26.5,
+    -24.5
+   ],
+   [
+    -29.0,
+    -26.0
+   ],
+   [
+    -27.0,
+    -30.0
+   ],
+   [
+    -33.5,
+    -33.5
+   ],
+   [
+    -45.0,
+    -14.0
+   ],
+   [
+    -35.0,
+    -8.5
+   ],
+   [
+    -36.5,
+    -6.0
+   ],
+   [
+    -7.5,
+    8.5
+   ],
+   [
+    -9.0,
+    11.0
+   ],
+   [
+    1.0,
+    16.5
+   ],
+   [
+    0.0,
+    18.5
+   ],
+   [
+    3.5,
+    20.5
+   ],
+   [
+    4.5,
+    18.5
+   ],
+   [
+    8.0,
+    20.5
+   ],
+   [
+    13.5,
+    10.5
+   ],
+   [
+    22.0,
+    13.5
+   ],
+   [
+    20.5,
+    15.5
+   ],
+   [
+    25.0,
+    17.0
+   ],
+   [
+    20.5,
+    24.5
+   ],
+   [
+    22.5,
+    25.5
+   ],
+   [
+    21.0,
+    29.0
+   ],
+   [
+    33.0,
+    35.5
+   ],
+   [
+    47.5,
+    9.5
+   ],
+   [
+    41.0,
+    6.0
+   ],
+   [
+    41.5,
+    4.0
+   ],
+   [
+    34.0,
+    0.0
+   ],
+   [
+    33.5,
+    1.5
+   ],
+   [
+    -1.5,
+    -19.0
+   ],
+   [
+    -5.0,
+    -12.5
+   ],
+   [
+    -7.5,
+    -13.5
+   ]
+  ],
+  "areaM2": 2397
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Our Saviour Catholic Church",
+  "addr:housenumber": "59",
+  "addr:street": "Park Avenue",
+  "building": "church",
+  "height": "38.3",
+  "start_date": "1955",
+  "wikidata": "Q7111164",
+  "wikipedia": "en:Our Saviour Roman Catholic Church (Manhattan)",
+  "website": "https://www.oursaviournyc.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7111164",
+  "label": "Our Saviour Church",
+  "description": "church building in Manhattan, United States of America",
+  "year": "1959",
+  "architect": [
+   "Paul C. Reilly"
+  ],
+  "style": [
+   "Romanesque architecture"
+  ],
+  "images": [
+   "Church of Our Saviour 59 Park Avenue.jpg"
+  ],
+  "commonsCategory": "Church of Our Saviour (Manhattan)",
+  "enwiki": "Our Saviour Roman Catholic Church (Manhattan)"
+ },
+ "wikipedia": {
+  "title": "Our Saviour Roman Catholic Church (Manhattan)",
+  "infoboxImage": "Our Saviour Roman Catholic Church (Manhattan) (51878870640).jpg",
+  "infobox": {
+   "architect": "Paul C. Reilly",
+   "architectural_style": "Romanesque",
+   "completion_date": "September 27, 1959"
+  },
+  "lead": "Church of Our Saviour is a Roman Catholic parish church in the Roman Catholic Archdiocese of New York, located at 59 Park Avenue and 38th Street in Manhattan, New York City. The parish was established in 1955. In 2015, the parish was renamed Our Saviour and St. Stephen/Our Lady of the Scapular after it merged with the parish of St. Stephen/Our Lady of the Scapular. The parish includes a mission church, the Chapel of the Sacred Hearts of Jesus and Mary at 325 East 33rd Street, which had previously merged with St. Stephen/Our Lady of the Scapular.",
+  "sections": {
+   "Building": "The church was designed by Paul C. Reilly, who was also known for his design of Manhattan theaters. It was the first church built in New York City that was designed to accommodate air conditioning; the cooling equipment is hidden in the tower. The main floor of the church has a seating capacity of 562 while the lower level functions as a sanctuary or social hall with a capacity of 600. A two-story rectory is located above the church and parish offices are located on the ground floor on the north side of the building along 38th Street.\nOne challenge faced during the construction was obtaining stone carvers to perform $755,000 worth of stonework on the church's limestone exterior, as at that time half of New York's stone carvers were working on the Cathedral of Mary Our Queen in Baltimore and the Basilica of the National Shrine of the Immaculate Conception in Washington, D.C. A 71-year-old stone carver was convinced to come out of retirement to work on pointing and carving for Our Saviour and the stone carvers' union made a concession to allow the use of air hammers instead of hand tools, which enabled the work to be completed four to five times faster. Pillars fabricated from Languedoc marble are located on each side of the sanctuary. Each column is high and in diameter; after the marble was quarried in southern France it was sent to Italy to be turned because the New York area didn't have a lathe large enough to accommodate the finishing work.\nThe church of St. Stephen the Ma"
+  }
+ },
+ "heights": {
+  "layout": 47.5,
+  "osm": 38.3
+ }
+}

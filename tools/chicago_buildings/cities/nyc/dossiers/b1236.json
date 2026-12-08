@@ -1,0 +1,50 @@
+{
+ "building": "b1236",
+ "name": "",
+ "osmRef": "way/265302092",
+ "layout": {
+  "xz": [
+   -35.3,
+   163.5
+  ],
+  "heightM": 46.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    9.0,
+    22.5
+   ],
+   [
+    24.0,
+    -4.0
+   ],
+   [
+    -9.0,
+    -22.5
+   ],
+   [
+    -24.0,
+    4.0
+   ]
+  ],
+  "areaM2": 1152
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "1071",
+  "addr:street": "6th Avenue",
+  "building": "yes",
+  "height": "46.6",
+  "building:levels": "12",
+  "start_date": "1920",
+  "building:colour": "#86816E",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 46.5,
+  "osm": 46.6
+ }
+}

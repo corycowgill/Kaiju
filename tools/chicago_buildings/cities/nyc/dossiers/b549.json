@@ -1,0 +1,1386 @@
+{
+ "building": "b549",
+ "name": "",
+ "osmRef": "way/265147564",
+ "layout": {
+  "xz": [
+   30.0,
+   -129.3
+  ],
+  "heightM": 90.0,
+  "levels": 25,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    16.0,
+    -11.0
+   ],
+   [
+    16.5,
+    -12.5
+   ],
+   [
+    3.5,
+    -20.0
+   ],
+   [
+    9.0,
+    -29.5
+   ],
+   [
+    -8.0,
+    -39.5
+   ],
+   [
+    -21.0,
+    -18.0
+   ],
+   [
+    -19.0,
+    -17.0
+   ],
+   [
+    -21.0,
+    -13.0
+   ],
+   [
+    -19.5,
+    -11.0
+   ],
+   [
+    -21.5,
+    -7.5
+   ],
+   [
+    -20.0,
+    -5.0
+   ],
+   [
+    -22.0,
+    -0.5
+   ],
+   [
+    -20.5,
+    0.5
+   ],
+   [
+    -22.5,
+    5.5
+   ],
+   [
+    -19.0,
+    8.0
+   ],
+   [
+    -21.5,
+    8.0
+   ],
+   [
+    -24.5,
+    13.5
+   ],
+   [
+    -25.0,
+    16.0
+   ],
+   [
+    -23.5,
+    17.0
+   ],
+   [
+    -25.5,
+    21.0
+   ],
+   [
+    1.0,
+    35.5
+   ],
+   [
+    3.0,
+    32.0
+   ],
+   [
+    5.0,
+    33.0
+   ],
+   [
+    9.0,
+    26.0
+   ],
+   [
+    5.5,
+    24.0
+   ],
+   [
+    6.5,
+    22.0
+   ],
+   [
+    -2.5,
+    17.0
+   ],
+   [
+    2.0,
+    8.5
+   ],
+   [
+    7.5,
+    0.5
+   ],
+   [
+    23.5,
+    9.5
+   ],
+   [
+    38.5,
+    -13.5
+   ],
+   [
+    26.0,
+    -20.5
+   ],
+   [
+    19.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 2200
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "240",
+  "addr:street": "Central Park South",
+  "building": "apartments",
+  "wikidata": "Q5651700",
+  "wikipedia": "en:240 Central Park South"
+ },
+ "parts": [
+  {
+   "osm": "way/306530441",
+   "poly": [
+    [
+     -18.88,
+     -16.1
+    ],
+    [
+     -17.09,
+     -19.32
+    ],
+    [
+     -18.95,
+     -20.35
+    ],
+    [
+     -17.37,
+     -23.27
+    ],
+    [
+     -12.19,
+     -32.66
+    ],
+    [
+     -10.66,
+     -35.42
+    ],
+    [
+     -8.73,
+     -34.28
+    ],
+    [
+     -7.67,
+     -35.96
+    ],
+    [
+     -4.59,
+     -34.28
+    ],
+    [
+     -3.66,
+     -33.77
+    ],
+    [
+     2.08,
+     -30.63
+    ],
+    [
+     -3.47,
+     -20.66
+    ],
+    [
+     -1.63,
+     -19.65
+    ],
+    [
+     2.83,
+     -17.19
+    ],
+    [
+     3.8,
+     -18.93
+    ],
+    [
+     7.0,
+     -17.13
+    ],
+    [
+     13.61,
+     -13.5
+    ],
+    [
+     16.82,
+     -11.74
+    ],
+    [
+     15.89,
+     -10.06
+    ],
+    [
+     17.82,
+     -8.99
+    ],
+    [
+     19.77,
+     -7.91
+    ],
+    [
+     25.11,
+     -17.59
+    ],
+    [
+     30.76,
+     -14.47
+    ],
+    [
+     31.69,
+     -13.95
+    ],
+    [
+     37.35,
+     -10.83
+    ],
+    [
+     32.65,
+     -2.28
+    ],
+    [
+     31.19,
+     -3.09
+    ],
+    [
+     28.13,
+     2.45
+    ],
+    [
+     25.2,
+     0.77
+    ],
+    [
+     24.47,
+     0.37
+    ],
+    [
+     23.65,
+     -0.07
+    ],
+    [
+     21.7,
+     1.13
+    ],
+    [
+     18.23,
+     7.32
+    ],
+    [
+     10.97,
+     3.32
+    ],
+    [
+     7.65,
+     1.49
+    ],
+    [
+     4.68,
+     6.82
+    ],
+    [
+     2.93,
+     10.03
+    ],
+    [
+     1.93,
+     9.52
+    ],
+    [
+     -7.99,
+     4.05
+    ],
+    [
+     -6.19,
+     0.81
+    ],
+    [
+     -3.1,
+     -4.76
+    ],
+    [
+     -8.3,
+     -7.64
+    ],
+    [
+     -10.32,
+     -8.75
+    ],
+    [
+     -9.18,
+     -10.8
+    ]
+   ],
+   "top": 57.0,
+   "min": 0.0,
+   "areaM2": 1086,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_colour": "#B0867A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530425",
+   "poly": [
+    [
+     -7.67,
+     -35.96
+    ],
+    [
+     -8.73,
+     -34.28
+    ],
+    [
+     -10.66,
+     -35.42
+    ],
+    [
+     -7.99,
+     -38.36
+    ],
+    [
+     -3.65,
+     -35.96
+    ],
+    [
+     -2.72,
+     -35.45
+    ],
+    [
+     3.0,
+     -32.29
+    ],
+    [
+     2.08,
+     -30.63
+    ],
+    [
+     -3.66,
+     -33.77
+    ],
+    [
+     -4.59,
+     -34.28
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 29,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_colour": "#B0867A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530434",
+   "poly": [
+    [
+     23.65,
+     -0.07
+    ],
+    [
+     19.25,
+     7.9
+    ],
+    [
+     18.23,
+     7.32
+    ],
+    [
+     21.7,
+     1.13
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530438",
+   "poly": [
+    [
+     -13.07,
+     -33.17
+    ],
+    [
+     -18.27,
+     -23.73
+    ],
+    [
+     -17.37,
+     -23.27
+    ],
+    [
+     -12.19,
+     -32.66
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530446",
+   "poly": [
+    [
+     26.17,
+     -19.5
+    ],
+    [
+     25.11,
+     -17.59
+    ],
+    [
+     30.76,
+     -14.47
+    ],
+    [
+     31.69,
+     -13.95
+    ],
+    [
+     37.35,
+     -10.83
+    ],
+    [
+     38.41,
+     -12.74
+    ],
+    [
+     32.76,
+     -15.86
+    ],
+    [
+     31.83,
+     -16.38
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 31,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_colour": "#B0867A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530433",
+   "poly": [
+    [
+     -20.75,
+     -17.13
+    ],
+    [
+     -18.95,
+     -20.35
+    ],
+    [
+     -17.09,
+     -19.32
+    ],
+    [
+     -18.88,
+     -16.1
+    ]
+   ],
+   "top": 53.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_colour": "#B0867A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530428",
+   "poly": [
+    [
+     1.3,
+     36.45
+    ],
+    [
+     3.29,
+     32.85
+    ],
+    [
+     5.21,
+     33.91
+    ],
+    [
+     9.0,
+     27.06
+    ],
+    [
+     5.43,
+     25.08
+    ],
+    [
+     6.65,
+     22.88
+    ],
+    [
+     -2.62,
+     17.76
+    ],
+    [
+     -18.88,
+     8.78
+    ],
+    [
+     -19.54,
+     9.98
+    ],
+    [
+     -21.42,
+     8.94
+    ],
+    [
+     -24.41,
+     14.36
+    ],
+    [
+     -23.84,
+     14.67
+    ],
+    [
+     -25.1,
+     16.95
+    ],
+    [
+     -23.29,
+     17.95
+    ],
+    [
+     -25.38,
+     21.73
+    ]
+   ],
+   "top": 51.0,
+   "min": 0.0,
+   "areaM2": 476,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530440",
+   "poly": [
+    [
+     23.65,
+     -0.07
+    ],
+    [
+     24.47,
+     0.37
+    ],
+    [
+     20.07,
+     8.34
+    ],
+    [
+     19.25,
+     7.9
+    ]
+   ],
+   "top": 49.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530432",
+   "poly": [
+    [
+     24.47,
+     0.37
+    ],
+    [
+     25.2,
+     0.77
+    ],
+    [
+     20.8,
+     8.74
+    ],
+    [
+     20.07,
+     8.34
+    ]
+   ],
+   "top": 46.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530436",
+   "poly": [
+    [
+     20.8,
+     8.74
+    ],
+    [
+     23.75,
+     10.38
+    ],
+    [
+     28.13,
+     2.45
+    ],
+    [
+     25.2,
+     0.77
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 31,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530430",
+   "poly": [
+    [
+     1.93,
+     9.52
+    ],
+    [
+     -7.99,
+     4.05
+    ],
+    [
+     -6.19,
+     0.81
+    ],
+    [
+     -3.1,
+     -4.76
+    ],
+    [
+     -8.3,
+     -7.64
+    ],
+    [
+     -10.32,
+     -8.75
+    ],
+    [
+     -9.18,
+     -10.8
+    ],
+    [
+     -18.88,
+     -16.1
+    ],
+    [
+     -20.99,
+     -12.3
+    ],
+    [
+     -20.92,
+     -11.3
+    ],
+    [
+     -20.4,
+     -10.83
+    ],
+    [
+     -19.26,
+     -10.2
+    ],
+    [
+     -21.38,
+     -6.37
+    ],
+    [
+     -21.45,
+     -5.43
+    ],
+    [
+     -20.89,
+     -4.92
+    ],
+    [
+     -19.79,
+     -4.32
+    ],
+    [
+     -21.88,
+     -0.52
+    ],
+    [
+     -22.0,
+     0.2
+    ],
+    [
+     -21.44,
+     0.87
+    ],
+    [
+     -20.13,
+     1.59
+    ],
+    [
+     -22.04,
+     5.05
+    ],
+    [
+     -22.36,
+     5.92
+    ],
+    [
+     -22.32,
+     6.61
+    ],
+    [
+     -21.78,
+     7.19
+    ],
+    [
+     -18.88,
+     8.78
+    ],
+    [
+     -2.62,
+     17.76
+    ],
+    [
+     -1.47,
+     16.98
+    ],
+    [
+     -0.95,
+     16.53
+    ],
+    [
+     -0.06,
+     15.47
+    ],
+    [
+     0.3,
+     14.88
+    ],
+    [
+     0.6,
+     14.26
+    ],
+    [
+     1.03,
+     12.94
+    ],
+    [
+     1.14,
+     12.25
+    ],
+    [
+     1.18,
+     10.88
+    ]
+   ],
+   "top": 5.0,
+   "min": 0.0,
+   "areaM2": 430,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530444",
+   "poly": [
+    [
+     9.3,
+     -28.81
+    ],
+    [
+     3.0,
+     -32.29
+    ],
+    [
+     2.08,
+     -30.63
+    ],
+    [
+     -3.47,
+     -20.66
+    ],
+    [
+     -1.63,
+     -19.65
+    ],
+    [
+     2.83,
+     -17.19
+    ],
+    [
+     3.8,
+     -18.93
+    ]
+   ],
+   "top": 5.0,
+   "min": 0.0,
+   "areaM2": 96,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "grass"
+  },
+  {
+   "osm": "way/306530443",
+   "poly": [
+    [
+     -13.2,
+     17.21
+    ],
+    [
+     -8.85,
+     19.48
+    ],
+    [
+     -6.37,
+     20.86
+    ],
+    [
+     -5.65,
+     21.31
+    ],
+    [
+     -6.62,
+     23.07
+    ],
+    [
+     -8.16,
+     25.88
+    ],
+    [
+     -15.7,
+     21.77
+    ]
+   ],
+   "top": 56.0,
+   "min": 51.0,
+   "areaM2": 45,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530435",
+   "poly": [
+    [
+     -8.85,
+     19.48
+    ],
+    [
+     -7.0,
+     16.16
+    ],
+    [
+     -4.51,
+     17.54
+    ],
+    [
+     -6.37,
+     20.86
+    ]
+   ],
+   "top": 54.0,
+   "min": 51.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530437",
+   "poly": [
+    [
+     -8.16,
+     25.88
+    ],
+    [
+     -6.62,
+     23.07
+    ],
+    [
+     -1.06,
+     26.1
+    ],
+    [
+     -2.61,
+     28.9
+    ]
+   ],
+   "top": 54.0,
+   "min": 51.0,
+   "areaM2": 20,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530442",
+   "poly": [
+    [
+     28.59,
+     -10.55
+    ],
+    [
+     30.76,
+     -14.47
+    ],
+    [
+     31.83,
+     -16.38
+    ],
+    [
+     32.76,
+     -15.86
+    ],
+    [
+     31.69,
+     -13.95
+    ],
+    [
+     29.51,
+     -10.03
+    ]
+   ],
+   "top": 61.0,
+   "min": 54.0,
+   "areaM2": 7,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_colour": "#B0867A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530445",
+   "poly": [
+    [
+     -7.08,
+     -29.8
+    ],
+    [
+     -6.83,
+     -30.26
+    ],
+    [
+     -4.59,
+     -34.28
+    ],
+    [
+     -3.65,
+     -35.96
+    ],
+    [
+     -2.72,
+     -35.45
+    ],
+    [
+     -3.66,
+     -33.77
+    ],
+    [
+     -5.54,
+     -30.39
+    ],
+    [
+     -6.15,
+     -29.29
+    ]
+   ],
+   "top": 61.0,
+   "min": 54.0,
+   "areaM2": 7,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_colour": "#B0867A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530429",
+   "poly": [
+    [
+     3.8,
+     -18.93
+    ],
+    [
+     7.0,
+     -17.13
+    ],
+    [
+     13.61,
+     -13.5
+    ],
+    [
+     16.82,
+     -11.74
+    ],
+    [
+     15.89,
+     -10.06
+    ],
+    [
+     17.82,
+     -8.99
+    ],
+    [
+     14.83,
+     -3.62
+    ],
+    [
+     15.77,
+     -3.11
+    ],
+    [
+     14.87,
+     -1.49
+    ],
+    [
+     13.94,
+     -2.02
+    ],
+    [
+     11.42,
+     2.53
+    ],
+    [
+     10.97,
+     3.32
+    ],
+    [
+     7.65,
+     1.49
+    ],
+    [
+     4.68,
+     6.82
+    ],
+    [
+     -6.19,
+     0.81
+    ],
+    [
+     -3.1,
+     -4.76
+    ],
+    [
+     -8.3,
+     -7.64
+    ],
+    [
+     -6.49,
+     -10.9
+    ],
+    [
+     -1.63,
+     -19.65
+    ],
+    [
+     2.83,
+     -17.19
+    ]
+   ],
+   "top": 81.0,
+   "min": 57.0,
+   "areaM2": 417,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530426",
+   "poly": [
+    [
+     17.82,
+     -8.99
+    ],
+    [
+     19.77,
+     -7.91
+    ],
+    [
+     25.36,
+     -4.83
+    ],
+    [
+     23.61,
+     -1.67
+    ],
+    [
+     20.77,
+     -3.24
+    ],
+    [
+     16.11,
+     5.12
+    ],
+    [
+     11.42,
+     2.53
+    ],
+    [
+     13.94,
+     -2.02
+    ],
+    [
+     14.87,
+     -1.49
+    ],
+    [
+     15.77,
+     -3.11
+    ],
+    [
+     14.83,
+     -3.62
+    ]
+   ],
+   "top": 60.0,
+   "min": 57.0,
+   "areaM2": 80,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_colour": "#B0867A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530427",
+   "poly": [
+    [
+     -3.47,
+     -20.66
+    ],
+    [
+     -1.63,
+     -19.65
+    ],
+    [
+     -6.49,
+     -10.9
+    ],
+    [
+     -17.22,
+     -16.82
+    ],
+    [
+     -15.66,
+     -19.62
+    ],
+    [
+     -17.82,
+     -20.81
+    ],
+    [
+     -11.23,
+     -32.68
+    ],
+    [
+     -6.83,
+     -30.26
+    ],
+    [
+     -7.08,
+     -29.8
+    ],
+    [
+     -6.15,
+     -29.29
+    ],
+    [
+     -5.54,
+     -30.39
+    ],
+    [
+     -0.82,
+     -27.79
+    ],
+    [
+     -4.48,
+     -21.22
+    ]
+   ],
+   "top": 60.0,
+   "min": 57.0,
+   "areaM2": 221,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_colour": "#B0867A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530431",
+   "poly": [
+    [
+     3.06,
+     -10.03
+    ],
+    [
+     9.65,
+     -6.39
+    ],
+    [
+     13.61,
+     -13.5
+    ],
+    [
+     7.0,
+     -17.13
+    ]
+   ],
+   "top": 90.2,
+   "min": 81.0,
+   "areaM2": 61,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530439",
+   "poly": [
+    [
+     -0.79,
+     -8.55
+    ],
+    [
+     -1.69,
+     -6.93
+    ],
+    [
+     -0.2,
+     -6.1
+    ],
+    [
+     0.7,
+     -7.72
+    ]
+   ],
+   "top": 90.2,
+   "min": 81.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/306530447",
+   "poly": [
+    [
+     9.65,
+     -6.39
+    ],
+    [
+     3.06,
+     -10.03
+    ],
+    [
+     0.21,
+     -11.6
+    ],
+    [
+     -1.32,
+     -8.84
+    ],
+    [
+     -0.79,
+     -8.55
+    ],
+    [
+     0.7,
+     -7.72
+    ],
+    [
+     2.95,
+     -6.48
+    ],
+    [
+     -0.12,
+     -0.96
+    ],
+    [
+     5.04,
+     1.89
+    ]
+   ],
+   "top": 86.0,
+   "min": 81.0,
+   "areaM2": 71,
+   "roof_shape": "flat",
+   "colour": "#D7B790",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 90.2,
+ "wikidata": {
+  "id": "Q5651700",
+  "label": "240 Central Park South",
+  "description": "building in New York City",
+  "year": "1940",
+  "architect": [
+   "Albert Mayer",
+   "Julian Whittlesey"
+  ],
+  "images": [
+   "240-cpw.jpg"
+  ],
+  "commonsCategory": "240 Central Park South",
+  "enwiki": "240 Central Park South"
+ },
+ "wikipedia": {
+  "title": "240 Central Park South",
+  "infoboxImage": "240-cpw.jpg",
+  "infobox": {
+   "architect": "Albert Mayer and Julian Whittlesey",
+   "architectural_style": "Art Deco, Moderne",
+   "floor_count": "28",
+   "completion_date": "September 1940",
+   "material": "| size ="
+  },
+  "lead": "240 Central Park South is a residential building in Midtown Manhattan in New York City. Designed by Albert Mayer and Julian Whittlesey, it was built between 1939 and 1940 by the J.H. Taylor Construction Company, an enterprise of the Mayer family. 240 Central Park South is designed in a combination of the Art Deco, Moderne, and Modern Classical styles, with over 300 apartments.\n\n240 Central Park South faces Central Park to the north, Columbus Circle and Broadway to the west, and 58th Street to the south. The building occupies half of its land lot, and is largely C-shaped in form. It consists of a 20-story section along Central Park South topped by an 8-story tower, as well as a 15-story section along 58th Street; the two sections are connected by the ground-level lobby. The facade is made of orange brick with jagged storefronts on Broadway, while some of the apartments contain cantilevered balconies. The building contains Marea, a Michelin-starred restaurant, as well as open spaces such as an interior courtyard and rooftop terraces. A mosaic by Amédée Ozenfant hangs over the main entrance on Central Park South.\n\nWhen completed, 240 Central Park South was one of Manhattan's largest apartment buildings. The apartment complex was marketed as an alternative to the fast-growing suburbs being developed in the New York City area at the time. The design received critical acclaim from reviewers such as Lewis Mumford and the Architectural Forum. The building was designated a city landmark by the New York City Landmarks Preservation Commission in 2002 and was added to the National Register of Historic Places in 2009.",
+  "sections": {
+   "Architecture": "240 Central Park South was designed by Mayer & Whittlesey, a partnership between Albert Mayer and Julian Whittlesey, in a mixture of the Art Deco, Moderne, and Modern Classical architectural styles. Cynthia Wiley and Eleanor Robertson Paepcke were the landscape architects. The building was constructed by the J. H. Taylor Construction Company and managed by the J. H. Taylor Management Corporation; both companies were operated by the Mayer family. Sarah Tobias, renting manager of J. H. Taylor Management Corporation, was involved in the inclusion of interior design elements. Various contractors were hired for the windows, materials, elevators, floor and wall coverings, furnishings, hardware, electrical installation, plumbing, and heating and air conditioning.",
+   "Facade": "The facade of the building is made of orange brick with varying hues, set within a six-course American bond. The facade typically contain slate window sills. The apartments have wide steel-framed casement windows facing the street. Some of the corners contain windows that are cantilevered at the corner, with between one and three panes in each window. Smaller windows are used where the views contained obstructions, such as adjacent office structures, at the time of the building's development. Another window type used in the building was a wide opening with a high sill, used at locations that required cross ventilation."
+  }
+ },
+ "heights": {
+  "layout": 90.0,
+  "parts": 90.2
+ }
+}

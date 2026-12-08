@@ -1,0 +1,404 @@
+{
+ "building": "b206",
+ "name": "McGraw-Hill Building",
+ "osmRef": "way/266143357",
+ "layout": {
+  "xz": [
+   -144.5,
+   88.5
+  ],
+  "heightM": 147.5,
+  "levels": 41,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    29.0,
+    -18.5
+   ],
+   [
+    -6.0,
+    -37.5
+   ],
+   [
+    -35.0,
+    15.0
+   ],
+   [
+    6.5,
+    37.5
+   ],
+   [
+    18.5,
+    15.0
+   ],
+   [
+    12.5,
+    11.5
+   ]
+  ],
+  "areaM2": 2573
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "McGraw-Hill Building",
+  "alt_name": "330 West 42nd Street",
+  "addr:housenumber": "330",
+  "addr:street": "West 42nd Street",
+  "building": "commercial",
+  "start_date": "1931",
+  "wikidata": "Q3303658",
+  "wikipedia": "en:330 West 42nd Street"
+ },
+ "parts": [
+  {
+   "osm": "way/280454641",
+   "poly": [
+    [
+     17.26,
+     3.91
+    ],
+    [
+     -17.57,
+     -15.27
+    ],
+    [
+     -19.73,
+     -11.37
+    ],
+    [
+     15.1,
+     7.83
+    ]
+   ],
+   "top": 148.0,
+   "min": 0.0,
+   "areaM2": 178,
+   "roof_shape": "flat",
+   "colour": "#8F9E9D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/280454648",
+   "poly": [
+    [
+     -15.42,
+     -19.17
+    ],
+    [
+     -17.57,
+     -15.27
+    ],
+    [
+     -19.73,
+     -11.37
+    ],
+    [
+     -21.88,
+     -7.48
+    ],
+    [
+     12.94,
+     11.74
+    ],
+    [
+     15.1,
+     7.83
+    ],
+    [
+     17.26,
+     3.91
+    ],
+    [
+     19.42,
+     -0.01
+    ]
+   ],
+   "top": 138.0,
+   "min": 0.0,
+   "areaM2": 532,
+   "roof_shape": "flat",
+   "colour": "#8F9E9D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/280454643",
+   "poly": [
+    [
+     -9.1,
+     -19.57
+    ],
+    [
+     17.7,
+     -4.84
+    ],
+    [
+     7.93,
+     12.8
+    ],
+    [
+     -18.87,
+     -1.92
+    ]
+   ],
+   "top": 130.0,
+   "min": 0.0,
+   "areaM2": 617,
+   "roof_shape": "flat",
+   "colour": "#8F9E9D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/280454642",
+   "poly": [
+    [
+     -25.11,
+     -1.63
+    ],
+    [
+     -21.88,
+     -7.48
+    ],
+    [
+     12.94,
+     11.74
+    ],
+    [
+     9.74,
+     17.54
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 265,
+   "roof_shape": "flat",
+   "colour": "#8F9E9D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/280454646",
+   "poly": [
+    [
+     -12.18,
+     -25.02
+    ],
+    [
+     -15.42,
+     -19.17
+    ],
+    [
+     19.42,
+     -0.01
+    ],
+    [
+     22.65,
+     -5.85
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 266,
+   "roof_shape": "flat",
+   "colour": "#8F9E9D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/280454640",
+   "poly": [
+    [
+     -28.37,
+     4.25
+    ],
+    [
+     -25.11,
+     -1.63
+    ],
+    [
+     9.74,
+     17.54
+    ],
+    [
+     6.54,
+     23.35
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 266,
+   "roof_shape": "flat",
+   "colour": "#8F9E9D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/280454645",
+   "poly": [
+    [
+     -8.95,
+     -30.86
+    ],
+    [
+     -12.18,
+     -25.02
+    ],
+    [
+     22.65,
+     -5.85
+    ],
+    [
+     25.89,
+     -11.71
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 266,
+   "roof_shape": "flat",
+   "colour": "#8F9E9D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/280454644",
+   "poly": [
+    [
+     -8.95,
+     -30.86
+    ],
+    [
+     25.89,
+     -11.71
+    ],
+    [
+     29.13,
+     -17.57
+    ],
+    [
+     -5.73,
+     -36.69
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 266,
+   "roof_shape": "flat",
+   "colour": "#8F9E9D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/280454649",
+   "poly": [
+    [
+     -31.58,
+     10.06
+    ],
+    [
+     -28.37,
+     4.25
+    ],
+    [
+     6.54,
+     23.35
+    ],
+    [
+     9.74,
+     17.54
+    ],
+    [
+     12.94,
+     11.74
+    ],
+    [
+     19.24,
+     15.19
+    ],
+    [
+     9.63,
+     32.61
+    ],
+    [
+     3.33,
+     29.17
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 407,
+   "roof_shape": "flat",
+   "colour": "#8F9E9D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/280454647",
+   "poly": [
+    [
+     -31.58,
+     10.06
+    ],
+    [
+     3.33,
+     29.17
+    ],
+    [
+     9.63,
+     32.61
+    ],
+    [
+     6.39,
+     38.5
+    ],
+    [
+     0.09,
+     35.05
+    ],
+    [
+     -34.82,
+     15.94
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 315,
+   "roof_shape": "flat",
+   "colour": "#8F9E9D",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.31,
+ "partsTopM": 148.0,
+ "wikidata": {
+  "id": "Q3303658",
+  "label": "330 West 42nd Street",
+  "description": "skyscraper in Manhattan, New York",
+  "heightM": [
+   148.0
+  ],
+  "year": "1931",
+  "architect": [
+   "Raymond Hood"
+  ],
+  "style": [
+   "International Style"
+  ],
+  "images": [
+   "Mcgraw-hill-42nd-st.jpg"
+  ],
+  "commonsCategory": "330 West 42nd Street",
+  "enwiki": "330 West 42nd Street"
+ },
+ "wikipedia": {
+  "title": "330 West 42nd Street",
+  "infoboxImage": "Mcgraw-hill-42nd-st 1.jpg",
+  "infobox": {
+   "architect": "Raymond Hood, Frederick Godley, and J. André Fouilhoux"
+  },
+  "lead": "es.\nThe building's massing, or shape, consists of numerous setbacks facing 41st and 42nd streets; these were included to comply with the 1916 Zoning Resolution. The facade is made of blue-green terracotta ceramic tile panels alternating with green metal-framed windows, with a strongly horizontal orientation. The facade was intended to blend in with the sky regardless of the atmospheric conditions. The entrance and the original lobby were decorated with light blue and dark green panels. Most of the upper stories had similar floor plans, except for their widths, which varied due to the setbacks on the facade. At the time of its completion, 330 West 42nd Street was controversial for the use of horizontal emphasis on its facade, which its contemporaries lacked. Retrospectively, the building became known as an early example of the International Style.\nMcGraw-Hill Companies bought the land in early 1930 to replace smaller headquarters; the company originally took three-quarters of the space, renting out the other stories. As the surrounding neighborhood became more decrepit, McGraw-Hill moved in 1972 to 1221 Avenue of the Americas. The building subsequently became the headquarters of Group Health Insurance (GHI). Since then, ownership of 330 West 42nd Street has changed several times. Deco Towers, which has owned the building since 1994, began considering converting it into condominiums in 2018. Moed de Armas and Shannon completely renovated the building (including the lobby) in 2021, and the upper stories were converted into apartments starting in 2023. The New York City Landmarks Preservation Commission (LPC) has designated 330 West 42nd Street as a city landmark, and the structure is listed on the National Register of Historic Places (NRHP) as a National Historic Landmark.",
+  "sections": {
+   "Architecture": "The McGraw-Hill Building at 330 West 42nd Street was designed by Raymond Hood, Frederick Godley, and J. André Fouilhoux of the firm Hood, Godley, and Fouilhoux. The building has a mixture of International Style, Art Deco, and Art Moderne decorative elements. It was completed in 1931 as the headquarters of publisher McGraw-Hill Companies. The skyscraper measures tall, with 33 stories. The design of 330 West 42nd Street was evocative of those of New York City's earlier factory buildings. As Architectural Forum magazine said: \"The requirements peculiar to a publishing business have formed the basis for the entire structure—in plan, section, and elevation.\" In an issue of the McGraw-Hill News in 1931, Hood wrote that \"Economy and good working conditions were the three factors uppermost in mind\" during the building's planning.",
+   "Facade": "The building was largely designed with a plain facade; the original ground level and the topmost stories are more elaborately decorated than the middle stories. Unlike Art Deco structures of the past, 330 West 42nd Street relied on color as a primary means of ornament. At the time of the building's construction, Hood had predicted that the future skyline of New York City would \"consist of gaily colored buildings\", though this did not come true until postmodern architecture became popular later in the 20th century."
+  }
+ },
+ "heights": {
+  "layout": 147.5,
+  "parts": 148.0,
+  "wikidata": 148.0
+ }
+}

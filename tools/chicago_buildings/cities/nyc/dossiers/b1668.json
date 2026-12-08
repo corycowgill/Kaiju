@@ -1,0 +1,111 @@
+{
+ "building": "b1668",
+ "name": "The Dorilton",
+ "osmRef": "way/269247286",
+ "layout": {
+  "xz": [
+   24.8,
+   -368.5
+  ],
+  "heightM": 30.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -23.0,
+    22.5
+   ],
+   [
+    -13.0,
+    28.0
+   ],
+   [
+    -8.0,
+    22.0
+   ],
+   [
+    -2.5,
+    25.5
+   ],
+   [
+    -5.5,
+    32.0
+   ],
+   [
+    4.0,
+    37.5
+   ],
+   [
+    17.5,
+    12.5
+   ],
+   [
+    7.0,
+    7.0
+   ],
+   [
+    6.5,
+    4.5
+   ],
+   [
+    9.0,
+    4.0
+   ],
+   [
+    23.5,
+    -22.5
+   ],
+   [
+    -3.5,
+    -36.5
+   ],
+   [
+    -18.0,
+    -10.5
+   ]
+  ],
+  "areaM2": 1968
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Dorilton",
+  "addr:housenumber": "171",
+  "addr:street": "West 71st Street",
+  "building": "apartments",
+  "height": "49.1",
+  "wikidata": "Q7730710"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7730710",
+  "label": "The Dorilton",
+  "description": "luxury residential housing cooperative in Manhattan, New York City",
+  "year": "1902",
+  "architect": [
+   "Janes & Leo"
+  ],
+  "images": [
+   "The Dorilton 001.JPG",
+   "Dorilton corner yellow jeh.JPG"
+  ],
+  "commonsCategory": "The Dorilton",
+  "enwiki": "The Dorilton"
+ },
+ "wikipedia": {
+  "title": "The Dorilton",
+  "infoboxImage": "The Dorilton 001.JPG",
+  "infobox": {
+   "architect": "Janes & Leo"
+  },
+  "lead": "he 12-story building, designed by local firm Janes & Leo in the Beaux-Arts style, was built between 1900 and 1902 for real estate developer Hamilton M. Weed. The Dorilton is a New York City designated landmark and is listed on the National Register of Historic Places.\nThe Dorilton is roughly H-shaped in plan, with recessed light courts facing south and north. The southern light court, along 71st Street, functions as an entrance courtyard with a gateway. The limestone-and-brick facade is divided into three horizontal sections: a three-story base, six-story shaft, and three-story upper section with mansard roof. The decoration on the facade includes bronze oriel windows curving outward, as well as sculptures, decorative terracotta, and balconies. Inside, the building had its own mechanical plant and three elevators. The lobby had several classical details, while the upper stories had 48 apartments, which by the 21st century had been divided into 60 apartments. The units contained decorations such as paneling, Queen Anne style fireplaces, French doors, and round window bays. Since its completion, the building has been both praised and sharply criticized for its unusual design. \nWeed bought the site in February 1900 and hired the firm of Janes & Leo to design a twelve-story apartment hotel on the site. The building cost $750,000 and was intended to attract middle-class residents who otherwise would not have lived in apartments. Storefronts on the ground floor were added after 1919, and many decorative elements were removed or had deteriorated by the 1950s. The Dorilton was sold several times over the years before becoming a housing cooperative in 1984. The exterior was restored in the late 1980s and again in the 1990s, and the interior spaces were restored in the mid-2010s.",
+  "sections": {
+   "Architecture": "The building was designed by Janes & Leo for real estate developer Hamilton M. Weed. The building has a Beaux-Arts style limestone and brick exterior, featuring monumental sculptures, richly balustraded balconies, and a copper and slate mansard roof. The Dorilton is twelve stories high; the facade rises ten stories before the mansard roof.",
+   "Form and facade": "The Dorilton is roughly H-shaped in plan, with recessed light courts facing south and north. The southern light court, along 71st Street, functions as an entrance courtyard with a gateway divided into three sections. The outer two sections of the gateway contain large wrought-iron gates, behind which was a small, U-shaped driveway, while the center section contains a pedestrian entrance. The gateway also contains four limestone columns, which flank each section; the tops of the columns contain crestings and limestone spheres. In addition, between the two center columns is a frame that surrounds the pedestrian gate, which is decorated with a shield and two cherubs.\nThe facade is divided into three horizontal sections, similar to the base, shaft, and capital of a column. The base consists of the first through third stories; the shaft comprises the fourth through ninth stories; and the capital includes the top three stories. At ground level, the building was originally surrounded by a recessed areaway, which was infilled in the 20th century. The ground and second stories of the facade are clad with rusticated blocks of limestone, while the third story is clad with alternating limestone-and-brick bands. Historical photographs indicate that the ground level facade on Broadway originally contained windows. By the late 20th century, the ground level contained storefronts facing Broadway. There is a large balcony above the third story, which is supported by heavy brackets, some of wh"
+  }
+ },
+ "heights": {
+  "layout": 30.5,
+  "osm": 49.1
+ }
+}

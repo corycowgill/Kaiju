@@ -1,0 +1,465 @@
+{
+ "building": "b150",
+ "name": "5 Times Square",
+ "osmRef": "way/266143361",
+ "layout": {
+  "xz": [
+   -78.0,
+   125.3
+  ],
+  "heightM": 165.0,
+  "levels": 46,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -8.0,
+    -32.0
+   ],
+   [
+    -20.0,
+    -10.5
+   ],
+   [
+    -12.0,
+    -6.5
+   ],
+   [
+    -26.5,
+    19.5
+   ],
+   [
+    5.0,
+    37.0
+   ],
+   [
+    33.5,
+    -14.5
+   ],
+   [
+    15.0,
+    -21.5
+   ],
+   [
+    17.0,
+    -24.5
+   ],
+   [
+    2.5,
+    -32.0
+   ],
+   [
+    0.0,
+    -27.5
+   ]
+  ],
+  "areaM2": 2312
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "5 Times Square",
+  "building": "yes",
+  "start_date": "2002",
+  "wikidata": "Q43866590",
+  "wikipedia": "en:5 Times Square"
+ },
+ "parts": [
+  {
+   "osm": "way/293012853",
+   "poly": [
+    [
+     9.28,
+     -23.57
+    ],
+    [
+     -17.09,
+     24.06
+    ],
+    [
+     4.17,
+     32.38
+    ],
+    [
+     28.71,
+     -10.65
+    ],
+    [
+     31.01,
+     -14.68
+    ],
+    [
+     16.21,
+     -20.86
+    ]
+   ],
+   "top": 175.5,
+   "min": 0.0,
+   "areaM2": 1248,
+   "roof_shape": "skillion",
+   "roof_height": "9",
+   "colour": "#426370",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293012854",
+   "poly": [
+    [
+     9.28,
+     -23.57
+    ],
+    [
+     16.21,
+     -20.86
+    ],
+    [
+     17.57,
+     -23.77
+    ],
+    [
+     6.66,
+     -29.32
+    ],
+    [
+     2.75,
+     -31.32
+    ],
+    [
+     0.26,
+     -26.82
+    ],
+    [
+     -12.08,
+     -5.42
+    ],
+    [
+     -26.33,
+     20.45
+    ],
+    [
+     -17.09,
+     24.06
+    ]
+   ],
+   "top": 166.5,
+   "min": 0.0,
+   "areaM2": 600,
+   "roof_shape": "skillion",
+   "roof_height": "3",
+   "colour": "#426370",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293012850",
+   "poly": [
+    [
+     17.57,
+     -23.77
+    ],
+    [
+     29.06,
+     -17.44
+    ],
+    [
+     31.71,
+     -15.97
+    ],
+    [
+     31.01,
+     -14.68
+    ],
+    [
+     16.21,
+     -20.86
+    ]
+   ],
+   "top": 163.0,
+   "min": 0.0,
+   "areaM2": 38,
+   "roof_shape": "skillion",
+   "roof_height": "140",
+   "colour": "#426370",
+   "material": "glass",
+   "roof_colour": "#426370",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/293012908",
+   "poly": [
+    [
+     0.26,
+     -26.82
+    ],
+    [
+     -6.06,
+     -30.31
+    ],
+    [
+     -15.93,
+     -7.53
+    ],
+    [
+     -12.08,
+     -5.42
+    ]
+   ],
+   "top": 145.0,
+   "min": 0.0,
+   "areaM2": 143,
+   "roof_shape": "flat",
+   "colour": "#426370",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293012849",
+   "poly": [
+    [
+     18.35,
+     7.51
+    ],
+    [
+     28.71,
+     -10.65
+    ],
+    [
+     31.36,
+     -9.24
+    ],
+    [
+     21.17,
+     9.19
+    ]
+   ],
+   "top": 100.0,
+   "min": 0.0,
+   "areaM2": 66,
+   "roof_shape": "skillion",
+   "roof_height": "80",
+   "colour": "#426370",
+   "material": "glass",
+   "roof_colour": "#426370",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/293012852",
+   "poly": [
+    [
+     4.17,
+     32.38
+    ],
+    [
+     -17.09,
+     24.06
+    ],
+    [
+     -17.86,
+     25.45
+    ],
+    [
+     -3.34,
+     33.3
+    ],
+    [
+     5.28,
+     37.95
+    ],
+    [
+     19.51,
+     12.19
+    ],
+    [
+     21.17,
+     9.19
+    ],
+    [
+     18.35,
+     7.51
+    ]
+   ],
+   "top": 100.0,
+   "min": 0.0,
+   "areaM2": 183,
+   "roof_shape": "flat",
+   "colour": "#426370",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293012851",
+   "poly": [
+    [
+     28.71,
+     -10.65
+    ],
+    [
+     31.01,
+     -14.68
+    ],
+    [
+     33.77,
+     -13.62
+    ],
+    [
+     31.93,
+     -10.29
+    ],
+    [
+     31.36,
+     -9.24
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 14,
+   "roof_shape": "flat",
+   "colour": "#426370",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293012848",
+   "poly": [
+    [
+     29.9,
+     -17.71
+    ],
+    [
+     29.06,
+     -17.44
+    ],
+    [
+     28.88,
+     -17.38
+    ],
+    [
+     27.99,
+     -16.78
+    ],
+    [
+     27.31,
+     -16.0
+    ],
+    [
+     26.87,
+     -15.05
+    ],
+    [
+     26.69,
+     -14.0
+    ],
+    [
+     26.8,
+     -12.97
+    ],
+    [
+     27.21,
+     -11.95
+    ],
+    [
+     27.84,
+     -11.14
+    ],
+    [
+     28.67,
+     -10.52
+    ],
+    [
+     29.67,
+     -10.13
+    ],
+    [
+     30.78,
+     -10.02
+    ],
+    [
+     31.74,
+     -10.2
+    ],
+    [
+     31.93,
+     -10.29
+    ],
+    [
+     32.75,
+     -10.69
+    ],
+    [
+     33.51,
+     -11.35
+    ],
+    [
+     34.09,
+     -12.23
+    ],
+    [
+     34.41,
+     -13.26
+    ],
+    [
+     34.44,
+     -14.31
+    ],
+    [
+     34.17,
+     -15.36
+    ],
+    [
+     33.67,
+     -16.23
+    ],
+    [
+     32.88,
+     -17.01
+    ],
+    [
+     32.01,
+     -17.49
+    ],
+    [
+     30.95,
+     -17.75
+    ]
+   ],
+   "top": 30.0,
+   "min": 6.0,
+   "areaM2": 47,
+   "roof_shape": "flat",
+   "material": "metal",
+   "roof_material": "metal"
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 175.5,
+ "wikidata": {
+  "id": "Q43866590",
+  "label": "5 Times Square",
+  "description": "office skyscraper in Manhattan, New York",
+  "architect": [
+   "Kohn Pedersen Fox"
+  ],
+  "commonsCategory": "5 Times Square",
+  "enwiki": "5 Times Square"
+ },
+ "wikipedia": {
+  "title": "5 Times Square",
+  "infoboxImage": "5 Times Square I (8156007823).jpg",
+  "infobox": {
+   "architect": "Kohn Pedersen Fox",
+   "floor_count": "38",
+   "antenna_spire": "|roof =",
+   "completion_date": "2002"
+  },
+  "lead": "idewalk of Seventh Avenue between 41st and 42nd Street, the building measures tall. The building was designed by Kohn Pedersen Fox Associates (KPF) and developed by Boston Properties for Ernst & Young (EY). The site is owned by the New York City Economic Development Corporation, though David Werner and RXR Realty have a long-term leasehold on the building.\nKPF planned the facade as a glass curtain wall, with large billboards on lower stories as part of the 42nd Street Development Project. The foundation consists of shallow footings under most of the site, though parts of the plot abut New York City Subway tunnels and are supported by caissons. The steel superstructure includes a wind-resisting lattice steel beams, as well as a mechanical core. The building contains of floor space, much of which is devoted to offices. The lowest three stories contain retail space and an entrance to the Times Square subway station.\nDuring the 1980s and early 1990s, Park Tower Realty and the Prudential Insurance Company of America had planned to develop a tower for the site as part of a wide-ranging redevelopment of West 42nd Street. After the successful development of the nearby 3 and 4&nbsp;Times Square, Boston Properties developed both 5&nbsp;Times Square and Times Square Tower. Work started in 1999 after EY was signed as the anchor tenant, leasing the entire building for 20 years. The building opened in 2002. Boston Properties sold the long-term leasehold for 5&nbsp;Times Square in 2006 to AVR Realty, which resold it in 2014 to a group led by David Werner. RXR Realty purchased a 50 percent ownership stake in the leasehold in 2016 and began to renovate it in 2020. The owners considered converting the building to residential use starting in 2024, and work on the conversion began in 2026.",
+  "sections": {
+   "Architecture": "5&nbsp;Times Square was designed by Kohn Pedersen Fox Associates (KPF). It was developed by Boston Properties as the New York City offices of Ernst & Young (EY). Quartararo & Associates was the construction manager. AMEC was the main contractor, Thornton Tomasetti was the structural engineer, and Jaros, Baum & Bolles was the mechanical, electrical, and plumbing engineer. Additionally, Mueser Rutledge Consulting Engineers was the geotechnical engineer and Vollmer Associates was the site civil engineer. Officially, the New York City Economic Development Corporation owns the structure. 5&nbsp;Times Square has 38 stories above ground and two basements. It measures to its architectural tip. There are also two basement stories measuring up to deep.",
+   "Form and facade": "The building is part of the 42nd Street Development Project and, thus, could bypass many city zoning rules such as those relating to floor area ratio (FAR). The tower follows the 42nd Street Development's zoning rules, which do not require setbacks or sky exposure planes at higher stories, which allow a much higher FAR for usable space. Consequently, Times Square Tower occupies its entire site, with a FAR of 36. According to Karrie Jacobs of New York magazine, the building has a varied massing and facades that were appropriate for Times Square's \"glitzy character\". 5&nbsp;Times Square rises largely as a slab, with setback sections to the north and east, angling away from the building's northeast corner. Douglas Hocking said that KPF had taken inspiration from Fox & Fowle's designs for 3 and 4&nbsp;Times Square, as well as Philip Johnson's unbuilt proposals for 3, 4, 5, and 7 Times Square during the 1980s and 1990s. The 42nd Street Development Project also mandated a minimum floor area and a minimum number of stories. Since mechanical, electrical, and plumbing systems did not count toward these minimums, they were placed on the roof.\n5&nbsp;Times Square contains several electronic billboards on its facade, which obscure much of the second through fourth floors. These billboards are included as part of the 42nd Street Development Project and were intended to evoke Times Square's historical signage. Specifically, the building was required to contain at least of advertising signa",
+   "Substructure": "Underneath the site is durable Hartland bedrock, which is covered in some places by soil or weathered rock. Before the tower was constructed, the contractors made four borings. They found that the Hartland bedrock had been covered by of manmade fill and that there was groundwater about below street level. The southern lot line is adjacent to the IRT Flushing Line subway tunnel (used by the ) under 41st Street, which runs about beneath the lowest basement level and below the street level. The eastern lot line abuts the IRT Broadway–Seventh Avenue Line (), which is about under Seventh Avenue. The basement of the New Amsterdam Theatre protrudes under the southern half of the lot and is deep.\nThe groundwater was drained using sump pumps and most of the building was constructed on shallow foundations. Because the Flushing Line subway tunnel was within of 5&nbsp;Times Square's lot line, engineering consultant recommended that rock-socketed caissons be built to a point below the tunnel invert, using sensors to detect ground movement. Various methods of reinforcement were used for the lot perimeter. Near the Flushing Line tunnel, the south wall is supported by mini-caissons that are about in diameter. The caissons each contain three metal cores and descend to about below the tunnel invert. The New York City Department of Buildings granted the builders a waiver to use higher-strength material for the caissons. The southern lot line also has thirty rock anchors to resist wind uplift; e"
+  }
+ },
+ "heights": {
+  "layout": 165.0,
+  "parts": 175.5
+ }
+}

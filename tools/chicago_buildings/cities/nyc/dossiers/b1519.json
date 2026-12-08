@@ -1,0 +1,152 @@
+{
+ "building": "b1519",
+ "name": "",
+ "osmRef": "way/265857339",
+ "layout": {
+  "xz": [
+   98.7,
+   280.5
+  ],
+  "heightM": 35.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -47.0,
+    -9.0
+   ],
+   [
+    32.5,
+    35.0
+   ],
+   [
+    43.5,
+    15.5
+   ],
+   [
+    37.5,
+    12.0
+   ],
+   [
+    39.0,
+    8.0
+   ],
+   [
+    33.0,
+    4.5
+   ],
+   [
+    26.5,
+    15.5
+   ],
+   [
+    24.5,
+    15.5
+   ],
+   [
+    23.5,
+    13.5
+   ],
+   [
+    29.0,
+    4.0
+   ],
+   [
+    25.0,
+    2.0
+   ],
+   [
+    22.5,
+    4.0
+   ],
+   [
+    4.0,
+    -7.5
+   ],
+   [
+    -1.5,
+    1.5
+   ],
+   [
+    -4.0,
+    1.5
+   ],
+   [
+    -5.0,
+    -1.5
+   ],
+   [
+    1.5,
+    -12.5
+   ],
+   [
+    -2.5,
+    -15.0
+   ],
+   [
+    -9.0,
+    -4.0
+   ],
+   [
+    -13.0,
+    -5.0
+   ],
+   [
+    -12.5,
+    -9.5
+   ],
+   [
+    -18.0,
+    -12.5
+   ],
+   [
+    -20.5,
+    -16.5
+   ],
+   [
+    -15.0,
+    -26.5
+   ],
+   [
+    -32.0,
+    -36.0
+   ]
+  ],
+  "areaM2": 2102
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "149",
+  "addr:street": "East 38th Street",
+  "building": "yes",
+  "height": "14.2",
+  "wikidata": "Q122210257",
+  "wikipedia": "en:George S. Bowdoin Stable"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q122210257",
+  "label": "George S. Bowdoin Stable",
+  "description": "former stable in Manhattan, New York",
+  "commonsCategory": "George S. Bowdoin Stable",
+  "enwiki": "George S. Bowdoin Stable"
+ },
+ "wikipedia": {
+  "title": "George S. Bowdoin Stable",
+  "infoboxImage": "George S. Bowdoin Stable 149 East 38th Street.jpg",
+  "infobox": {
+   "architect": "Ralph S. Townsend",
+   "architectural_style": "Dutch Revival",
+   "completion_date": "1902"
+  },
+  "lead": "The George S. Bowdoin Stable is a historic building located at 149 East 38th Street between Lexington and Third avenues in the Murray Hill neighborhood of Manhattan in New York City. Designed by Ralph S. Townsend, the structure was originally constructed in 1902 as a private horse stable for William R. H. Martin. Over the years, it has accommodated a variety of other uses, including a garage, private residence, art gallery, cultural center, and office.\n\nThe structure's two-and-a-half-story-tall façade is made of red brick and stone. The façade is decorated with stone quoins, horses' heads, and bulldog motifs. The interior was originally divided into stables on the first floor and coachmen's quarters on the second floor. Over the years, the interior has been modified into a two-and-a-half bedroom house with design features such as high ceilings and skylights.",
+  "sections": {
+   "Architecture": "The stable was designed by architect Ralph S. Townsend in the Dutch Revival style. Townsend and his firm—Townsend, Steinle & Haskell—later had several other commissions for Martin, including the Marbridge Building. The stable's design includes motifs of bulldogs and horse heads, indicating the building's original use.\n===Exterior===\nThe façade is made of brick and is two and a half stories high. At ground level, the façade is divided into three bays of doorways. The center bay features double doors and was originally the carriage entrance, while the outer bays are narrower doorways. The westernmost opening was originally a window but was converted into a doorway at some point in the 20th century; both of the outer doorways contain a wooden door below a rectangular transom window. All three openings are arched and are topped by stone-and-brick voussoirs and stone quoins. There is a horizontal band course of stone above the first story, as well as a stone window sill just below the second story. A pair of high-relief horse heads are mounted above the first floor band course on either end of the façade. Between the horse heads, just above the main doorway, is a stone escutcheon with the building's house number, 149.\nThere are two rectangular sash windows on the second story, connected by the stone windowsill. Each window is flanked by stone quoins, and there are additional quoins on the outermost parts of the façade. Another stone escutcheon between the two windows contains the "
+  }
+ },
+ "heights": {
+  "layout": 35.5,
+  "osm": 14.2
+ }
+}

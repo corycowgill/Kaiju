@@ -1,0 +1,465 @@
+{
+ "building": "b770",
+ "name": "",
+ "osmRef": "way/265302174",
+ "layout": {
+  "xz": [
+   -112.8,
+   256.2
+  ],
+  "heightM": 66.0,
+  "levels": 18,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -10.0,
+    -21.0
+   ],
+   [
+    -23.0,
+    2.5
+   ],
+   [
+    10.0,
+    20.5
+   ],
+   [
+    23.0,
+    -3.0
+   ]
+  ],
+  "areaM2": 1010
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "start_date": "1960"
+ },
+ "parts": [
+  {
+   "osm": "way/380543229",
+   "poly": [
+    [
+     19.39,
+     4.96
+    ],
+    [
+     16.82,
+     3.58
+    ],
+    [
+     -0.85,
+     -5.87
+    ],
+    [
+     -4.85,
+     1.55
+    ],
+    [
+     2.06,
+     5.25
+    ],
+    [
+     0.96,
+     7.28
+    ],
+    [
+     14.3,
+     14.41
+    ],
+    [
+     14.82,
+     13.45
+    ],
+    [
+     17.92,
+     7.68
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 228,
+   "roof_shape": "flat",
+   "colour": "#AFAA96",
+   "roof_colour": "#535C59",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/380543220",
+   "poly": [
+    [
+     -0.85,
+     -5.87
+    ],
+    [
+     -13.76,
+     -12.96
+    ],
+    [
+     -14.41,
+     -11.78
+    ],
+    [
+     -19.95,
+     -1.77
+    ],
+    [
+     0.05,
+     9.32
+    ],
+    [
+     -0.88,
+     11.03
+    ],
+    [
+     12.19,
+     18.23
+    ],
+    [
+     12.55,
+     17.57
+    ],
+    [
+     13.69,
+     15.51
+    ],
+    [
+     14.3,
+     14.41
+    ],
+    [
+     0.96,
+     7.28
+    ],
+    [
+     2.06,
+     5.25
+    ],
+    [
+     -4.85,
+     1.55
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 289,
+   "roof_shape": "flat",
+   "colour": "#E2DED4",
+   "material": "glass",
+   "roof_colour": "#535C59",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/380543222",
+   "poly": [
+    [
+     -0.88,
+     11.03
+    ],
+    [
+     0.05,
+     9.32
+    ],
+    [
+     -19.95,
+     -1.77
+    ],
+    [
+     -20.89,
+     -0.06
+    ]
+   ],
+   "top": 43.8,
+   "min": 0.0,
+   "areaM2": 45,
+   "roof_shape": "flat",
+   "colour": "#E2DED4",
+   "material": "glass",
+   "roof_colour": "#535C59",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/380543227",
+   "poly": [
+    [
+     -1.81,
+     12.74
+    ],
+    [
+     -0.88,
+     11.03
+    ],
+    [
+     12.19,
+     18.23
+    ],
+    [
+     11.42,
+     19.62
+    ],
+    [
+     11.26,
+     19.94
+    ]
+   ],
+   "top": 43.8,
+   "min": 0.0,
+   "areaM2": 29,
+   "roof_shape": "flat",
+   "colour": "#E2DED4",
+   "material": "glass",
+   "roof_colour": "#535C59",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/380543228",
+   "poly": [
+    [
+     17.78,
+     1.87
+    ],
+    [
+     -12.79,
+     -14.68
+    ],
+    [
+     -13.76,
+     -12.96
+    ],
+    [
+     -0.85,
+     -5.87
+    ],
+    [
+     16.82,
+     3.58
+    ]
+   ],
+   "top": 43.8,
+   "min": 0.0,
+   "areaM2": 70,
+   "roof_shape": "flat",
+   "colour": "#E2DED4",
+   "material": "glass",
+   "roof_colour": "#535C59",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/380543221",
+   "poly": [
+    [
+     -2.76,
+     14.43
+    ],
+    [
+     10.3,
+     21.66
+    ],
+    [
+     11.26,
+     19.94
+    ],
+    [
+     -1.81,
+     12.74
+    ]
+   ],
+   "top": 37.5,
+   "min": 0.0,
+   "areaM2": 29,
+   "roof_shape": "flat",
+   "colour": "#E2DED4",
+   "material": "glass",
+   "roof_colour": "#535C59",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/380543224",
+   "poly": [
+    [
+     -1.81,
+     12.74
+    ],
+    [
+     -0.88,
+     11.03
+    ],
+    [
+     -20.89,
+     -0.06
+    ],
+    [
+     -21.83,
+     1.64
+    ]
+   ],
+   "top": 37.5,
+   "min": 0.0,
+   "areaM2": 44,
+   "roof_shape": "flat",
+   "colour": "#E2DED4",
+   "material": "glass",
+   "roof_colour": "#535C59",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/380543225",
+   "poly": [
+    [
+     17.78,
+     1.87
+    ],
+    [
+     18.71,
+     0.16
+    ],
+    [
+     -11.87,
+     -16.39
+    ],
+    [
+     -12.79,
+     -14.68
+    ]
+   ],
+   "top": 34.4,
+   "min": 0.0,
+   "areaM2": 68,
+   "roof_shape": "flat",
+   "colour": "#E2DED4",
+   "material": "glass",
+   "roof_colour": "#535C59",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/380543226",
+   "poly": [
+    [
+     -22.78,
+     3.36
+    ],
+    [
+     -22.72,
+     3.25
+    ],
+    [
+     -21.83,
+     1.64
+    ],
+    [
+     -1.81,
+     12.74
+    ],
+    [
+     -2.76,
+     14.43
+    ]
+   ],
+   "top": 31.3,
+   "min": 0.0,
+   "areaM2": 45,
+   "roof_shape": "flat",
+   "colour": "#E2DED4",
+   "material": "glass",
+   "roof_colour": "#535C59",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/380543223",
+   "poly": [
+    [
+     18.71,
+     0.16
+    ],
+    [
+     19.64,
+     -1.55
+    ],
+    [
+     -10.94,
+     -18.1
+    ],
+    [
+     -11.87,
+     -16.39
+    ]
+   ],
+   "top": 28.1,
+   "min": 0.0,
+   "areaM2": 68,
+   "roof_shape": "flat",
+   "colour": "#E2DED4",
+   "material": "glass",
+   "roof_colour": "#535C59",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/380543219",
+   "poly": [
+    [
+     -10.94,
+     -18.1
+    ],
+    [
+     19.64,
+     -1.55
+    ],
+    [
+     18.71,
+     0.16
+    ],
+    [
+     17.78,
+     1.87
+    ],
+    [
+     16.82,
+     3.58
+    ],
+    [
+     19.39,
+     4.96
+    ],
+    [
+     21.19,
+     1.61
+    ],
+    [
+     23.11,
+     -1.96
+    ],
+    [
+     10.25,
+     -9.06
+    ],
+    [
+     3.67,
+     -12.71
+    ],
+    [
+     -2.89,
+     -16.34
+    ],
+    [
+     -9.78,
+     -20.15
+    ]
+   ],
+   "top": 21.9,
+   "min": 0.0,
+   "areaM2": 99,
+   "roof_shape": "flat",
+   "colour": "#E2DED4",
+   "material": "glass",
+   "roof_colour": "#535C59",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 66.0,
+ "heights": {
+  "layout": 66.0,
+  "parts": 66.0
+ }
+}

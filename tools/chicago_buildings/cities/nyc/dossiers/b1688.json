@@ -1,0 +1,39 @@
+{
+ "building": "b1688",
+ "name": "",
+ "osmRef": "",
+ "layout": {
+  "xz": [
+   119.6,
+   74.4
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:neighbour-median",
+  "footprint": [
+   [
+    -5.5,
+    2.5
+   ],
+   [
+    0.5,
+    6.0
+   ],
+   [
+    5.5,
+    -3.0
+   ],
+   [
+    0.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 70
+ },
+ "podiums": [],
+ "osm": {},
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

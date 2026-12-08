@@ -1,0 +1,66 @@
+{
+ "id": "unicef_house",
+ "building": "b1047",
+ "name": "UNICEF House",
+ "address": "",
+ "replaces": [
+  "b1047"
+ ],
+ "heightM": 54.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     50.5,
+     11.0
+    ],
+    [
+     -36.0,
+     -37.0
+    ],
+    [
+     -39.0,
+     -31.5
+    ],
+    [
+     -25.5,
+     -24.5
+    ],
+    [
+     -37.5,
+     -3.0
+    ],
+    [
+     9.5,
+     22.5
+    ],
+    [
+     16.5,
+     9.0
+    ],
+    [
+     43.5,
+     24.0
+    ]
+   ],
+   "min": 0,
+   "top": 54.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265516430",
+  "Wikidata Q740308",
+  "Wikipedia: UNICEF"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,146 @@
+{
+ "id": "irene_diamond_building",
+ "building": "b1506",
+ "name": "Irene Diamond Building",
+ "address": "",
+ "replaces": [
+  "b1506"
+ ],
+ "heightM": 36.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#e4e0d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -38.17,
+     0.44
+    ],
+    [
+     -19.6,
+     -33.21
+    ],
+    [
+     13.31,
+     -15.18
+    ],
+    [
+     -5.27,
+     18.46
+    ]
+   ],
+   "min": 0.0,
+   "top": 36.0
+  },
+  {
+   "poly": [
+    [
+     14.2,
+     -13.57
+    ],
+    [
+     44.64,
+     3.39
+    ],
+    [
+     45.66,
+     47.98
+    ],
+    [
+     -4.53,
+     20.32
+    ]
+   ],
+   "min": 0.0,
+   "top": 34.0
+  },
+  {
+   "poly": [
+    [
+     -63.25,
+     -26.86
+    ],
+    [
+     -45.02,
+     -59.39
+    ],
+    [
+     49.67,
+     -6.71
+    ],
+    [
+     49.84,
+     13.09
+    ],
+    [
+     49.85,
+     15.84
+    ],
+    [
+     50.09,
+     45.68
+    ],
+    [
+     50.23,
+     63.45
+    ],
+    [
+     -74.29,
+     -5.41
+    ],
+    [
+     -75.01,
+     -5.85
+    ]
+   ],
+   "min": 0.0,
+   "top": 30.0
+  },
+  {
+   "poly": [
+    [
+     -80.17,
+     -8.86
+    ],
+    [
+     -68.46,
+     -29.75
+    ],
+    [
+     -66.02,
+     -28.4
+    ],
+    [
+     -63.25,
+     -26.86
+    ],
+    [
+     -75.01,
+     -5.85
+    ],
+    [
+     -76.03,
+     -6.46
+    ],
+    [
+     -77.54,
+     -7.37
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269223983"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

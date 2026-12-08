@@ -1,0 +1,81 @@
+{
+ "building": "b1400",
+ "name": "Muhlenberg Library",
+ "osmRef": "way/264650639",
+ "layout": {
+  "xz": [
+   -217.0,
+   374.0
+  ],
+  "heightM": 39.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    40.0,
+    -11.5
+   ],
+   [
+    -11.5,
+    -40.0
+   ],
+   [
+    -16.0,
+    -32.0
+   ],
+   [
+    -13.0,
+    -30.5
+   ],
+   [
+    -29.0,
+    -2.0
+   ],
+   [
+    -31.5,
+    -3.5
+   ],
+   [
+    -40.0,
+    12.0
+   ],
+   [
+    -29.5,
+    18.0
+   ],
+   [
+    -4.0,
+    18.0
+   ],
+   [
+    0.0,
+    11.0
+   ],
+   [
+    13.0,
+    18.0
+   ],
+   [
+    24.0,
+    18.0
+   ]
+  ],
+  "areaM2": 2738
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Muhlenberg Library",
+  "addr:housenumber": "209",
+  "addr:street": "West 23rd Street",
+  "building": "yes",
+  "height": "18.6",
+  "website": "https://www.nypl.org/locations/muhlenberg",
+  "amenity": "library"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5,
+  "osm": 18.6
+ }
+}

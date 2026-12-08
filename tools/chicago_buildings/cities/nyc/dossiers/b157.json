@@ -1,0 +1,53 @@
+{
+ "building": "b157",
+ "name": "The Encore",
+ "osmRef": "way/320664269",
+ "layout": {
+  "xz": [
+   -62.4,
+   -213.8
+  ],
+  "heightM": 162.5,
+  "levels": 45,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    18.0,
+    -2.5
+   ],
+   [
+    -7.5,
+    -16.0
+   ],
+   [
+    -18.0,
+    3.0
+   ],
+   [
+    7.5,
+    16.5
+   ]
+  ],
+  "areaM2": 626
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Encore",
+  "addr:housenumber": "175",
+  "addr:street": "West 60th Street",
+  "building": "apartments",
+  "height": "162.5",
+  "building:levels": "48",
+  "start_date": "2016",
+  "architect": "Stephen B Jacobs Group",
+  "building:colour": "beige",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 162.5,
+  "osm": 162.5
+ }
+}

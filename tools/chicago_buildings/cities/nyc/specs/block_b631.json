@@ -1,0 +1,48 @@
+{
+ "id": "block_b631",
+ "building": "b631",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b631"
+ ],
+ "heightM": 90.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c1b994",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     49.5,
+     16.5
+    ],
+    [
+     -40.5,
+     -33.5
+    ],
+    [
+     -49.5,
+     -17.0
+    ],
+    [
+     40.5,
+     33.0
+    ]
+   ],
+   "min": 0,
+   "top": 90.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269233314"
+ ],
+ "review": "OSM colour #C1B994, material brick."
+}

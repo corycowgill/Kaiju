@@ -1,0 +1,102 @@
+{
+ "building": "b475",
+ "name": "",
+ "osmRef": "way/265042585",
+ "layout": {
+  "xz": [
+   -60.4,
+   367.8
+  ],
+  "heightM": 101.0,
+  "levels": 28,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    28.5,
+    -1.0
+   ],
+   [
+    -14.0,
+    -25.0
+   ],
+   [
+    -29.0,
+    1.0
+   ],
+   [
+    9.0,
+    22.5
+   ],
+   [
+    12.0,
+    16.5
+   ],
+   [
+    17.0,
+    19.5
+   ]
+  ],
+  "areaM2": 1434
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "98.5",
+  "wikidata": "Q118383842"
+ },
+ "parts": [
+  {
+   "osm": "way/287557540",
+   "poly": [
+    [
+     28.82,
+     7.35
+    ],
+    [
+     30.06,
+     5.16
+    ],
+    [
+     26.84,
+     3.36
+    ],
+    [
+     25.62,
+     5.54
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#C6A78B",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.01,
+ "partsTopM": 115.0,
+ "wikidata": {
+  "id": "Q118383842",
+  "label": "261 Fifth Avenue",
+  "description": "building in New York City, NY, USA",
+  "floors": [
+   26
+  ],
+  "architect": [
+   "Ely Jacques Kahn"
+  ],
+  "style": [
+   "Art Deco architecture"
+  ],
+  "images": [
+   "261 Fifth Avenue entrance.jpg"
+  ]
+ },
+ "heights": {
+  "layout": 101.0,
+  "osm": 98.5,
+  "parts": 115.0
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "id": "the_grand_hotel",
+ "building": "b1286",
+ "name": "The Grand Hotel",
+ "address": "1234 Broadway",
+ "replaces": [
+  "b1286"
+ ],
+ "heightM": 45.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -25.0,
+     21.0
+    ],
+    [
+     14.5,
+     40.0
+    ],
+    [
+     18.0,
+     30.5
+    ],
+    [
+     26.0,
+     18.5
+    ],
+    [
+     7.0,
+     8.5
+    ],
+    [
+     1.0,
+     20.0
+    ],
+    [
+     -2.0,
+     20.0
+    ],
+    [
+     5.5,
+     3.5
+    ],
+    [
+     3.0,
+     0.5
+    ],
+    [
+     5.0,
+     -0.5
+    ],
+    [
+     16.0,
+     5.5
+    ],
+    [
+     15.5,
+     9.0
+    ],
+    [
+     29.0,
+     16.5
+    ],
+    [
+     43.0,
+     -9.5
+    ],
+    [
+     -14.5,
+     -41.0
+    ]
+   ],
+   "min": 0,
+   "top": 45.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/3564791",
+  "Wikidata Q955590",
+  "Wikipedia: Grand Hotel (New York City)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,61 @@
+{
+ "building": "b471",
+ "name": "Saint James Tower",
+ "osmRef": "way/265435099",
+ "layout": {
+  "xz": [
+   338.8,
+   119.1
+  ],
+  "heightM": 102.0,
+  "levels": 28,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    8.5,
+    7.0
+   ],
+   [
+    2.0,
+    3.5
+   ],
+   [
+    2.0,
+    1.0
+   ],
+   [
+    12.0,
+    -14.5
+   ],
+   [
+    -1.0,
+    -21.5
+   ],
+   [
+    -18.5,
+    10.5
+   ],
+   [
+    0.5,
+    21.5
+   ]
+  ],
+  "areaM2": 647
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Saint James Tower",
+  "addr:housenumber": "415",
+  "addr:street": "East 54th Street",
+  "building": "apartments",
+  "height": "102.2",
+  "building:levels": "33",
+  "start_date": "1982"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 102.0,
+  "osm": 102.2
+ }
+}

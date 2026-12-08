@@ -1,0 +1,181 @@
+{
+ "building": "b1677",
+ "name": "McDonald's",
+ "osmRef": "way/265262005",
+ "layout": {
+  "xz": [
+   64.3,
+   368.5
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -2.0,
+    -35.5
+   ],
+   [
+    -31.0,
+    17.0
+   ],
+   [
+    -24.0,
+    20.5
+   ],
+   [
+    -15.5,
+    5.0
+   ],
+   [
+    -9.5,
+    8.5
+   ],
+   [
+    -12.5,
+    13.5
+   ],
+   [
+    -14.5,
+    12.5
+   ],
+   [
+    -20.5,
+    23.0
+   ],
+   [
+    2.5,
+    35.5
+   ],
+   [
+    31.5,
+    -16.5
+   ],
+   [
+    8.0,
+    -30.0
+   ],
+   [
+    0.5,
+    -17.0
+   ],
+   [
+    -2.5,
+    -18.5
+   ],
+   [
+    5.0,
+    -31.5
+   ]
+  ],
+  "areaM2": 2154
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "McDonald's",
+  "addr:housenumber": "480",
+  "addr:street": "3rd Avenue",
+  "building": "yes",
+  "height": "5.1",
+  "website": "https://www.mcdonalds.com/us/en-us/location/2813.html",
+  "amenity": "fast_food"
+ },
+ "parts": [
+  {
+   "osm": "way/265262006",
+   "poly": [
+    [
+     14.64,
+     -8.13
+    ],
+    [
+     16.51,
+     -11.53
+    ],
+    [
+     15.6,
+     -12.04
+    ],
+    [
+     12.93,
+     -13.53
+    ],
+    [
+     11.38,
+     -14.38
+    ],
+    [
+     11.77,
+     -15.08
+    ],
+    [
+     9.76,
+     -16.21
+    ],
+    [
+     7.49,
+     -12.1
+    ],
+    [
+     0.71,
+     -15.86
+    ],
+    [
+     7.93,
+     -28.9
+    ],
+    [
+     31.61,
+     -15.77
+    ],
+    [
+     24.38,
+     -2.74
+    ]
+   ],
+   "top": 19.9,
+   "min": 0.0,
+   "areaM2": 370,
+   "roof_shape": "flat",
+   "colour": "#7D766A",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/320993097",
+   "poly": [
+    [
+     16.36,
+     -19.64
+    ],
+    [
+     19.03,
+     -18.15
+    ],
+    [
+     15.6,
+     -12.04
+    ],
+    [
+     12.93,
+     -13.53
+    ]
+   ],
+   "top": 22.5,
+   "min": 19.9,
+   "areaM2": 21,
+   "roof_shape": "flat",
+   "colour": "#7D766A",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.17,
+ "partsTopM": 22.5,
+ "heights": {
+  "layout": 30.0,
+  "osm": 5.1,
+  "parts": 22.5
+ }
+}

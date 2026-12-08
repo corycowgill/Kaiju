@@ -1,0 +1,478 @@
+{
+ "building": "b117",
+ "name": "11 Times Square",
+ "osmRef": "way/266143341",
+ "layout": {
+  "xz": [
+   -109.7,
+   107.7
+  ],
+  "heightM": 182.5,
+  "levels": 51,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    12.0,
+    -20.0
+   ],
+   [
+    3.0,
+    -25.0
+   ],
+   [
+    6.0,
+    -30.0
+   ],
+   [
+    -12.5,
+    -40.5
+   ],
+   [
+    -20.0,
+    -39.5
+   ],
+   [
+    -33.0,
+    -8.5
+   ],
+   [
+    -30.5,
+    -7.5
+   ],
+   [
+    -40.5,
+    8.0
+   ],
+   [
+    -28.5,
+    15.0
+   ],
+   [
+    -30.0,
+    17.5
+   ],
+   [
+    18.0,
+    43.5
+   ],
+   [
+    31.5,
+    18.5
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  "areaM2": 2932
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "11 Times Square",
+  "alt_name": "Times Square Plaza",
+  "addr:housenumber": "11",
+  "addr:street": "8th Avenue",
+  "building": "commercial",
+  "start_date": "2011",
+  "wikidata": "Q4547779",
+  "wikipedia": "en:Eleven Times Square"
+ },
+ "parts": [
+  {
+   "osm": "way/292997072",
+   "poly": [
+    [
+     21.28,
+     10.77
+    ],
+    [
+     8.96,
+     32.56
+    ],
+    [
+     -4.66,
+     25.38
+    ],
+    [
+     -25.79,
+     14.03
+    ],
+    [
+     -23.85,
+     10.45
+    ],
+    [
+     -17.78,
+     -0.77
+    ],
+    [
+     -13.83,
+     -8.06
+    ],
+    [
+     1.39,
+     -0.02
+    ],
+    [
+     3.12,
+     0.88
+    ]
+   ],
+   "top": 183.0,
+   "min": 0.0,
+   "areaM2": 997,
+   "roof_shape": "flat",
+   "colour": "#616F70",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292997064",
+   "poly": [
+    [
+     -30.91,
+     -5.41
+    ],
+    [
+     -32.47,
+     -2.19
+    ],
+    [
+     -34.11,
+     -2.81
+    ],
+    [
+     -35.28,
+     -0.47
+    ],
+    [
+     -40.66,
+     9.61
+    ],
+    [
+     -28.57,
+     16.29
+    ],
+    [
+     -6.41,
+     28.43
+    ],
+    [
+     -4.66,
+     25.38
+    ],
+    [
+     -25.79,
+     14.03
+    ],
+    [
+     -23.85,
+     10.45
+    ],
+    [
+     -32.36,
+     5.97
+    ],
+    [
+     -26.81,
+     -4.06
+    ]
+   ],
+   "top": 145.0,
+   "min": 0.0,
+   "areaM2": 249,
+   "roof_shape": "flat",
+   "colour": "#616F70",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292997067",
+   "poly": [
+    [
+     3.12,
+     0.88
+    ],
+    [
+     14.57,
+     -20.31
+    ],
+    [
+     4.3,
+     -25.62
+    ],
+    [
+     0.57,
+     -27.6
+    ],
+    [
+     -2.86,
+     -21.23
+    ],
+    [
+     8.76,
+     -17.39
+    ],
+    [
+     1.39,
+     -0.02
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 148,
+   "roof_shape": "flat",
+   "colour": "#616F70",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292997068",
+   "poly": [
+    [
+     -29.77,
+     18.42
+    ],
+    [
+     18.94,
+     45.44
+    ],
+    [
+     34.13,
+     17.82
+    ],
+    [
+     24.72,
+     12.66
+    ],
+    [
+     21.28,
+     10.77
+    ],
+    [
+     8.96,
+     32.56
+    ],
+    [
+     -4.66,
+     25.38
+    ],
+    [
+     -6.41,
+     28.43
+    ],
+    [
+     -28.57,
+     16.29
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 627,
+   "roof_shape": "flat",
+   "colour": "#616F70",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292997065",
+   "poly": [
+    [
+     -2.86,
+     -21.23
+    ],
+    [
+     0.57,
+     -27.6
+    ],
+    [
+     4.3,
+     -25.62
+    ],
+    [
+     6.22,
+     -29.22
+    ],
+    [
+     2.81,
+     -31.14
+    ],
+    [
+     -10.29,
+     -38.43
+    ],
+    [
+     -12.21,
+     -39.19
+    ],
+    [
+     -13.81,
+     -39.41
+    ],
+    [
+     -15.42,
+     -39.28
+    ],
+    [
+     -16.95,
+     -38.97
+    ],
+    [
+     -17.85,
+     -38.57
+    ],
+    [
+     -19.16,
+     -37.55
+    ],
+    [
+     -20.05,
+     -36.56
+    ],
+    [
+     -26.82,
+     -25.01
+    ],
+    [
+     -39.25,
+     -2.3
+    ],
+    [
+     -35.28,
+     -0.47
+    ],
+    [
+     -34.11,
+     -2.81
+    ],
+    [
+     -32.47,
+     -2.19
+    ],
+    [
+     -30.91,
+     -5.41
+    ],
+    [
+     -21.89,
+     -27.46
+    ]
+   ],
+   "top": 32.0,
+   "min": 0.0,
+   "areaM2": 450,
+   "roof_shape": "flat",
+   "colour": "#616F70",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292997070",
+   "poly": [
+    [
+     -30.91,
+     -5.41
+    ],
+    [
+     -21.89,
+     -27.46
+    ],
+    [
+     -2.86,
+     -21.23
+    ],
+    [
+     8.76,
+     -17.39
+    ],
+    [
+     1.39,
+     -0.02
+    ],
+    [
+     -13.83,
+     -8.06
+    ],
+    [
+     -17.78,
+     -0.77
+    ],
+    [
+     -26.81,
+     -4.06
+    ]
+   ],
+   "top": 168.0,
+   "min": 32.0,
+   "areaM2": 652,
+   "roof_shape": "flat",
+   "colour": "#616F70",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292997066",
+   "poly": [
+    [
+     -23.85,
+     10.45
+    ],
+    [
+     -32.36,
+     5.97
+    ],
+    [
+     -26.81,
+     -4.06
+    ],
+    [
+     -17.78,
+     -0.77
+    ]
+   ],
+   "top": 157.0,
+   "min": 145.0,
+   "areaM2": 116,
+   "roof_shape": "flat",
+   "colour": "#616F70",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.84,
+ "partsTopM": 183.0,
+ "wikidata": {
+  "id": "Q4547779",
+  "label": "11 Times Square",
+  "description": "commercial skyscraper in Manhattan, New York",
+  "floors": [
+   40
+  ],
+  "year": "2010",
+  "images": [
+   "11 Times Square New York NY 2014 09 02 01.jpg"
+  ],
+  "commonsCategory": "11 Times Square",
+  "enwiki": "Eleven Times Square"
+ },
+ "wikipedia": {
+  "title": "Eleven Times Square",
+  "infoboxImage": "11 Times Square New York NY 2014 09 02 01.jpg",
+  "infobox": {
+   "architect": "Dan Kaplan (FXFOWLE)",
+   "floor_count": "40",
+   "roof": "| top_floor =",
+   "antenna_spire": "(architectural)",
+   "completion_date": "2010"
+  },
+  "lead": "Eleven Times Square is an office and retail tower located at 640 Eighth Avenue, at the intersection with West 42nd Street, in the Times Square and West Midtown neighborhoods of Manhattan, New York City. The 40-story, tower rises , making it the 131st tallest building in New York City. The structure is directly east of the Port Authority Bus Terminal and immediately north of The New York Times Building.\n\nCompleted in 2011, Eleven Times Square was developed by New York City-based SJP Properties in partnership with Prudential Real Estate Investors, and was designed by architect Dan Kaplan of FXFOWLE.",
+  "sections": {
+   "Architecture": "11 Times Square has been certified by the Leadership in Energy and Environmental Design as an environmentally friendly building. It features a high-tech elevator dispatch system; a visitor check-in system; a loading dock; and a messenger/mail center and delivery area specifically designed to maximize ease of use by tenants. The building also provides LEED Platinum-level indoor air quality and office space with floor-to-ceiling windows and column-free corner offices, as well as multiple private terraces. 11 Times Square's lobby features a kinetic mobile installation designed by artist Tim Prentice.\nThe Port Authority Bus Terminal is directly across Eighth Avenue to the west. In addition, it has direct access to the New York City Subway, with an entrance to the Times Square–42nd Street and 42nd Street–Port Authority Bus Terminal stations () inside the lot line."
+  }
+ },
+ "heights": {
+  "layout": 182.5,
+  "parts": 183.0
+ }
+}

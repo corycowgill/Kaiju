@@ -1,0 +1,174 @@
+{
+ "building": "b1215",
+ "name": "Murray Hill House",
+ "osmRef": "way/265417426",
+ "layout": {
+  "xz": [
+   54.8,
+   325.3
+  ],
+  "heightM": 47.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -16.0,
+    18.0
+   ],
+   [
+    -1.5,
+    26.0
+   ],
+   [
+    23.5,
+    -17.5
+   ],
+   [
+    5.0,
+    -28.0
+   ],
+   [
+    -4.0,
+    -11.5
+   ],
+   [
+    -0.5,
+    -9.5
+   ],
+   [
+    -6.0,
+    3.5
+   ],
+   [
+    -10.5,
+    8.5
+   ],
+   [
+    -16.5,
+    5.0
+   ],
+   [
+    -24.0,
+    18.0
+   ],
+   [
+    -17.5,
+    21.5
+   ]
+  ],
+  "areaM2": 1008
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Murray Hill House",
+  "addr:housenumber": "132",
+  "addr:street": "East 35th Street",
+  "building": "apartments",
+  "height": "50.5",
+  "building:levels": "18",
+  "building:colour": "#BE9577",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/265417426",
+   "poly": [
+    [
+     -7.23,
+     3.76
+    ],
+    [
+     -6.12,
+     4.39
+    ],
+    [
+     -1.06,
+     -4.61
+    ],
+    [
+     -2.17,
+     -5.24
+    ],
+    [
+     -0.26,
+     -8.64
+    ],
+    [
+     -4.12,
+     -10.81
+    ],
+    [
+     5.08,
+     -27.19
+    ],
+    [
+     7.9,
+     -25.61
+    ],
+    [
+     23.52,
+     -16.83
+    ],
+    [
+     -1.16,
+     27.09
+    ],
+    [
+     -15.73,
+     18.91
+    ],
+    [
+     -10.45,
+     9.5
+    ]
+   ],
+   "top": 50.5,
+   "min": 0.0,
+   "areaM2": 912,
+   "roof_shape": "flat",
+   "colour": "#BE9577",
+   "material": "brick",
+   "roof_colour": "#C3BBA8",
+   "roof_material": "concrete",
+   "name": "Murray Hill House"
+  },
+  {
+   "osm": "way/320993095",
+   "poly": [
+    [
+     -0.26,
+     -8.64
+    ],
+    [
+     4.62,
+     -17.12
+    ],
+    [
+     11.8,
+     -13.02
+    ],
+    [
+     6.91,
+     -4.55
+    ]
+   ],
+   "top": 57.0,
+   "min": 50.5,
+   "areaM2": 81,
+   "roof_shape": "flat",
+   "colour": "#BE9577",
+   "material": "brick",
+   "roof_colour": "#C3BBA8",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.9,
+ "partsTopM": 57.0,
+ "heights": {
+  "layout": 47.0,
+  "osm": 50.5,
+  "parts": 57.0
+ }
+}

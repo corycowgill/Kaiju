@@ -1,0 +1,98 @@
+{
+ "id": "capitol_emi_building",
+ "building": "b258",
+ "name": "Capitol-EMI Building",
+ "address": "1370 6th Avenue",
+ "replaces": [
+  "b258"
+ ],
+ "heightM": 143.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "grid",
+  "wall": "#2a2c2f",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -0.19,
+     -32.68
+    ],
+    [
+     -3.66,
+     -26.6
+    ],
+    [
+     -10.01,
+     -30.21
+    ],
+    [
+     -19.91,
+     -12.88
+    ],
+    [
+     -16.77,
+     -11.1
+    ],
+    [
+     13.21,
+     5.91
+    ],
+    [
+     13.83,
+     6.26
+    ],
+    [
+     19.91,
+     -4.38
+    ],
+    [
+     23.79,
+     -11.17
+    ],
+    [
+     16.96,
+     -15.04
+    ],
+    [
+     20.37,
+     -21.02
+    ]
+   ],
+   "min": 0.0,
+   "top": 143.0
+  },
+  {
+   "poly": [
+    [
+     20.37,
+     -21.02
+    ],
+    [
+     16.96,
+     -15.04
+    ],
+    [
+     23.79,
+     -11.17
+    ],
+    [
+     27.16,
+     -17.17
+    ]
+   ],
+   "min": 0.0,
+   "top": 60.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/159839144"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

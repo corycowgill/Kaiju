@@ -1,0 +1,87 @@
+{
+ "building": "b1112",
+ "name": "The Prasada",
+ "osmRef": "relation/3606150",
+ "layout": {
+  "xz": [
+   56.3,
+   -227.3
+  ],
+  "heightM": 50.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    8.0,
+    21.5
+   ],
+   [
+    22.5,
+    -5.0
+   ],
+   [
+    -8.5,
+    -21.5
+   ],
+   [
+    -13.5,
+    -12.5
+   ],
+   [
+    -10.5,
+    -11.0
+   ],
+   [
+    -18.5,
+    3.5
+   ],
+   [
+    -2.5,
+    12.5
+   ],
+   [
+    -2.5,
+    16.0
+   ]
+  ],
+  "areaM2": 935
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Prasada",
+  "addr:housenumber": "50",
+  "addr:street": "Central Park West",
+  "building": "apartments",
+  "height": "50.7",
+  "wikidata": "Q7758011"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7758011",
+  "label": "The Prasada",
+  "description": "apartment building in Manhattan, New York",
+  "images": [
+   "The Prasada 50 Central Park West.jpg"
+  ],
+  "commonsCategory": "The Prasada",
+  "enwiki": "The Prasada"
+ },
+ "wikipedia": {
+  "title": "The Prasada",
+  "infoboxImage": "The Prasada tall bright jeh.jpg",
+  "infobox": {
+   "architecture_firm": "Charles W. Romeyn",
+   "floor_count": "12",
+   "completion_date": "1907"
+  },
+  "lead": "The Prasada is a luxury apartment house at 50 Central Park West on the Upper West Side of Manhattan in New York City.",
+  "sections": {
+   "Description": "The building surrounds an open court, with stained-glass skylights illuminating the lobby.\nThe structure is a bold essay in the French Second Empire style and was one of three that established Central Park West as an avenue of tall apartment blocks, in this case of twelve storeys.\nExtensive alterations in 1919 removed the mansard roof that was a prominent feature when viewed from the park and provided more modern facilities.\nResidents and guests enter through a recessed portico supported by four two-story banded pillars styled as Roman Doric columns. A dry moat separates the ground floor from pedestrian passers-by."
+  }
+ },
+ "heights": {
+  "layout": 50.5,
+  "osm": 50.7
+ }
+}

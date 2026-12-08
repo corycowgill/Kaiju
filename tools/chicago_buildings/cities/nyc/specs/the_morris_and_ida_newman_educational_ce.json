@@ -1,0 +1,72 @@
+{
+ "id": "the_morris_and_ida_newman_educational_ce",
+ "building": "b1536",
+ "name": "The Morris and Ida Newman Educational Center",
+ "address": "60 East 78th Street",
+ "replaces": [
+  "b1536"
+ ],
+ "heightM": 28.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     34.0,
+     1.0
+    ],
+    [
+     -19.0,
+     -28.0
+    ],
+    [
+     -26.0,
+     -16.0
+    ],
+    [
+     -23.0,
+     -14.5
+    ],
+    [
+     -28.0,
+     -5.5
+    ],
+    [
+     -16.5,
+     1.0
+    ],
+    [
+     -18.5,
+     5.0
+    ],
+    [
+     -16.0,
+     6.5
+    ],
+    [
+     -17.0,
+     8.0
+    ],
+    [
+     19.0,
+     28.0
+    ]
+   ],
+   "min": 0,
+   "top": 28.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266898254"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

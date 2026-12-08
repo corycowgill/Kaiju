@@ -1,0 +1,153 @@
+{
+ "building": "b1023",
+ "name": "The Hotel Edison NYC",
+ "osmRef": "way/143858914",
+ "layout": {
+  "xz": [
+   -55.5,
+   44.3
+  ],
+  "heightM": 54.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -18.5,
+    -45.0
+   ],
+   [
+    -48.0,
+    8.0
+   ],
+   [
+    -21.0,
+    23.0
+   ],
+   [
+    -6.0,
+    -4.0
+   ],
+   [
+    7.5,
+    4.0
+   ],
+   [
+    -7.5,
+    30.5
+   ],
+   [
+    6.0,
+    38.0
+   ],
+   [
+    21.0,
+    11.0
+   ],
+   [
+    33.5,
+    18.5
+   ],
+   [
+    48.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 3716
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Hotel Edison NYC",
+  "addr:housenumber": "228",
+  "addr:street": "West 47th Street",
+  "building": "yes",
+  "start_date": "1931",
+  "wikidata": "Q14706412",
+  "wikipedia": "en:Hotel Edison",
+  "website": "https://www.edisonhotelnyc.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/258619255",
+   "poly": [
+    [
+     -32.88,
+     -17.8
+    ],
+    [
+     -26.11,
+     -14.15
+    ],
+    [
+     -6.01,
+     -2.94
+    ],
+    [
+     7.59,
+     4.52
+    ],
+    [
+     20.88,
+     12.06
+    ],
+    [
+     24.65,
+     14.16
+    ],
+    [
+     39.27,
+     -12.05
+    ],
+    [
+     22.16,
+     -21.62
+    ],
+    [
+     -18.22,
+     -44.1
+    ],
+    [
+     -28.78,
+     -25.15
+    ]
+   ],
+   "top": 87.5,
+   "min": 0.0,
+   "areaM2": 1974
+  }
+ ],
+ "partsCoverage": 0.53,
+ "partsTopM": 87.5,
+ "wikidata": {
+  "id": "Q14706412",
+  "label": "Hotel Edison",
+  "description": "Near Times Square hotels -The Hotel Edison",
+  "year": "1931",
+  "images": [
+   "1933HotelEdison2046.jpg"
+  ],
+  "commonsCategory": "Hotel Edison",
+  "enwiki": "Hotel Edison"
+ },
+ "wikipedia": {
+  "title": "Hotel Edison",
+  "infoboxImage": "1933HotelEdison2046.jpg",
+  "infobox": {
+   "architect": "Herbert J. Krapp",
+   "architecture_firm": "| developer =",
+   "architectural_style": "| classification =",
+   "floor_count": "26",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "| opened_date = 1931",
+   "material": "| size ="
+  },
+  "lead": "t 47th Street in Midtown Manhattan, New York City. Opened in 1931, it is part of the Triumph Hotels brand, owned by Shimmie Horn and Gerald Barad. Thomas Edison turned on the lights when it opened. It accommodated 1,000 guests on 26 floors and offered three restaurants. It attempted to mimic the telephone number PEnnsylvania 6-5000 of the Hotel Pennsylvania by using the telephone exchange name CIrcle 6-5000. Herbert J. Krapp was the architect, and Milton J. Kramer was the original owner. The hotel's ballroom was used as the Broadway theatres Arena Theatre in 1950 and as the Edison Theatre from 1972 until 1991, when it was converted back into a ballroom. Another former ballroom was home to Frances Edelstein's Cafe Edison from 1980 to 2014.\nIn the early 1950s, \"Glorious\" Gloria Parker and her orchestra hosted an evening broadcast on WOR from the Hotel Edison. Parker would open the show with the glass harp (or musical glasses) and feature the popular Latin sound on her marimba with her orchestra.\nHenry Jerome was a band leader at the hotel when he heard from Bill Randle about a trio. This led the signing of Dorsey Burnette, Johnny Burnette and Paul Burlison to a management contract. Jerome got Johnny a daytime job as an elevator operator at the hotel and moved The Rock and Roll Trio in the hotel from the YMCA. He secured a contract for the trio with GAC (General Artists Corporation) and with the Coral division of Decca Records.\nThe hallway walking scene preceding Luca Brasi's murder in the 1972 film The Godfather was filmed in the hotel. It was the penthouse in Woody Allen's 1994 film Bullets over Broadway. Neil Simon's 2001 play 45 Seconds from Broadway is set in the hotel's cafe. Michael Keaton is seen drinking at the hotel's bar, the Rum House, in the 2014 film Birdman."
+ },
+ "heights": {
+  "layout": 54.0,
+  "parts": 87.5
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "the_ormonde",
+ "building": "b1232",
+ "name": "The Ormonde",
+ "address": "154 West 70th Street",
+ "replaces": [
+  "b1232"
+ ],
+ "heightM": 46.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a0705a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     11.0,
+     24.0
+    ],
+    [
+     25.0,
+     -3.5
+    ],
+    [
+     -11.0,
+     -23.5
+    ],
+    [
+     -14.0,
+     10.0
+    ]
+   ],
+   "min": 0,
+   "top": 46.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269231812"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

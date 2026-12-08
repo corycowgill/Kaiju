@@ -1,0 +1,384 @@
+{
+ "building": "b689",
+ "name": "",
+ "osmRef": "way/266170837",
+ "layout": {
+  "xz": [
+   74.1,
+   43.4
+  ],
+  "heightM": 73.5,
+  "levels": 20,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -40.0,
+    12.5
+   ],
+   [
+    10.0,
+    40.0
+   ],
+   [
+    18.5,
+    25.0
+   ],
+   [
+    14.0,
+    22.5
+   ],
+   [
+    26.5,
+    -0.5
+   ],
+   [
+    31.0,
+    2.0
+   ],
+   [
+    39.5,
+    -13.0
+   ],
+   [
+    -10.5,
+    -40.5
+   ]
+  ],
+  "areaM2": 3326
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "50",
+  "addr:street": "Rockefeller Plaza",
+  "building": "yes",
+  "start_date": "1938",
+  "wikidata": "Q2867222"
+ },
+ "parts": [
+  {
+   "osm": "way/267024908",
+   "poly": [
+    [
+     21.71,
+     -5.16
+    ],
+    [
+     26.81,
+     -2.36
+    ],
+    [
+     11.29,
+     25.7
+    ],
+    [
+     6.2,
+     22.9
+    ]
+   ],
+   "top": 73.7,
+   "min": 0.0,
+   "areaM2": 186,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#CAC3A9"
+  },
+  {
+   "osm": "way/267024904",
+   "poly": [
+    [
+     4.88,
+     -18.61
+    ],
+    [
+     5.44,
+     -18.31
+    ],
+    [
+     28.91,
+     -5.44
+    ],
+    [
+     29.73,
+     -4.98
+    ],
+    [
+     26.73,
+     0.49
+    ],
+    [
+     13.93,
+     23.63
+    ],
+    [
+     10.8,
+     29.27
+    ],
+    [
+     9.99,
+     28.82
+    ],
+    [
+     -13.49,
+     15.95
+    ],
+    [
+     -14.05,
+     15.65
+    ],
+    [
+     -9.87,
+     8.09
+    ],
+    [
+     0.67,
+     -11.0
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 1110,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/267024917",
+   "poly": [
+    [
+     -13.49,
+     15.95
+    ],
+    [
+     -16.2,
+     20.86
+    ],
+    [
+     7.27,
+     33.73
+    ],
+    [
+     9.99,
+     28.82
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 150,
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66"
+  },
+  {
+   "osm": "way/267024919",
+   "poly": [
+    [
+     8.58,
+     -24.0
+    ],
+    [
+     5.44,
+     -18.31
+    ],
+    [
+     28.91,
+     -5.44
+    ],
+    [
+     32.06,
+     -11.13
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 174,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/267024913",
+   "poly": [
+    [
+     -20.05,
+     -22.23
+    ],
+    [
+     0.67,
+     -11.0
+    ],
+    [
+     -9.87,
+     8.09
+    ],
+    [
+     -30.6,
+     -3.13
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 514,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/267024897",
+   "poly": [
+    [
+     -20.05,
+     -22.23
+    ],
+    [
+     -13.33,
+     -34.37
+    ],
+    [
+     -10.32,
+     -39.81
+    ],
+    [
+     39.61,
+     -12.19
+    ],
+    [
+     31.22,
+     2.98
+    ],
+    [
+     26.73,
+     0.49
+    ],
+    [
+     29.73,
+     -4.98
+    ],
+    [
+     28.91,
+     -5.44
+    ],
+    [
+     32.06,
+     -11.13
+    ],
+    [
+     8.58,
+     -24.0
+    ],
+    [
+     5.44,
+     -18.31
+    ],
+    [
+     4.88,
+     -18.61
+    ],
+    [
+     0.67,
+     -11.0
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 702,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/267024900",
+   "poly": [
+    [
+     -30.6,
+     -3.13
+    ],
+    [
+     -37.52,
+     9.36
+    ],
+    [
+     -39.82,
+     13.53
+    ],
+    [
+     5.93,
+     38.84
+    ],
+    [
+     10.14,
+     41.16
+    ],
+    [
+     18.45,
+     26.12
+    ],
+    [
+     13.93,
+     23.63
+    ],
+    [
+     10.8,
+     29.27
+    ],
+    [
+     9.99,
+     28.82
+    ],
+    [
+     7.27,
+     33.73
+    ],
+    [
+     -16.2,
+     20.86
+    ],
+    [
+     -13.49,
+     15.95
+    ],
+    [
+     -14.05,
+     15.65
+    ],
+    [
+     -9.87,
+     8.09
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 693,
+   "roof_shape": "flat",
+   "colour": "#CAC3A9",
+   "roof_colour": "#956C66",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.06,
+ "partsTopM": 73.7,
+ "wikidata": {
+  "id": "Q2867222",
+  "label": "50 Rockefeller Plaza",
+  "description": "building in New York City",
+  "images": [
+   "50 Rockefeller Plaza 02.jpg"
+  ],
+  "commonsCategory": "50 Rockefeller Plaza",
+  "enwiki": "50 Rockefeller Plaza"
+ },
+ "wikipedia": {
+  "title": "50 Rockefeller Plaza",
+  "lead": "50 Rockefeller Plaza (formerly the Associated Press Building from 1938 to 2004) is a 15-story building located at Rockefeller Plaza between 50th and 51st Streets in Midtown Manhattan, New York City. Completed in 1938, the building is part of Rockefeller Center and, like the rest of the complex, was built in the Art Deco style.",
+  "sections": {
+   "Description": "]]\n50 Rockefeller Plaza is located on the west side of Rockefeller Plaza between 50th and 51st Streets. The only building in the Center built to the outer limits of its lot line, the 15-story building took its shape from the Associated Press's need for a single, undivided, loft-like newsroom as large as the lot could accommodate—namely, a blocky structure with no setbacks. At one point, of transmission wire were embedded in conduits on the building's fourth floor. The complex's truck ramp descends under the building from 50th Street, while the rear of the building is located next to the Radio City Music Hall. The building also contained the Guild Theater, a 450-seat newsreel theater, from 1938 to 1999.\nIsamu Noguchi's stainless steel panel, News, is located above the building's entrance. His work, which depicts the various forms of communications used by journalists in the 1930s, honors the different occupations in the news industry. It is one of Noguchi's last abstract works as well as the only stainless steel work he ever commissioned."
+  }
+ },
+ "heights": {
+  "layout": 73.5,
+  "parts": 73.7
+ }
+}

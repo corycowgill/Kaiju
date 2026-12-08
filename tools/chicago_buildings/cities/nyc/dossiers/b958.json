@@ -1,0 +1,138 @@
+{
+ "building": "b958",
+ "name": "The Delegate",
+ "osmRef": "way/265511370",
+ "layout": {
+  "xz": [
+   213.1,
+   215.4
+  ],
+  "heightM": 56.5,
+  "levels": 16,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    14.5,
+    -3.5
+   ],
+   [
+    -4.0,
+    -14.0
+   ],
+   [
+    -14.0,
+    3.5
+   ],
+   [
+    4.5,
+    14.0
+   ]
+  ],
+  "areaM2": 429
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Delegate",
+  "addr:housenumber": "301",
+  "addr:street": "East 45th Street",
+  "building": "apartments",
+  "start_date": "1979"
+ },
+ "parts": [
+  {
+   "osm": "way/301500628",
+   "poly": [
+    [
+     2.63,
+     -8.81
+    ],
+    [
+     7.48,
+     -6.14
+    ],
+    [
+     3.54,
+     1.0
+    ],
+    [
+     -1.31,
+     -1.67
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 45,
+   "roof_shape": "flat",
+   "colour": "#847167",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/301500633",
+   "poly": [
+    [
+     7.12,
+     10.36
+    ],
+    [
+     14.4,
+     -2.74
+    ],
+    [
+     -4.13,
+     -12.89
+    ],
+    [
+     -13.73,
+     4.49
+    ],
+    [
+     4.77,
+     14.63
+    ]
+   ],
+   "top": 56.7,
+   "min": 0.0,
+   "areaM2": 419,
+   "roof_shape": "flat",
+   "colour": "#847167",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/301500630",
+   "poly": [
+    [
+     7.12,
+     10.36
+    ],
+    [
+     12.04,
+     13.05
+    ],
+    [
+     19.28,
+     -0.07
+    ],
+    [
+     14.4,
+     -2.74
+    ]
+   ],
+   "top": 4.0,
+   "min": 0.0,
+   "areaM2": 84,
+   "roof_shape": "flat",
+   "colour": "#847167",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.28,
+ "partsTopM": 66.0,
+ "heights": {
+  "layout": 56.5,
+  "parts": 66.0
+ }
+}

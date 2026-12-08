@@ -1,0 +1,66 @@
+{
+ "building": "b345",
+ "name": "Calvary Baptist Church",
+ "osmRef": "way/265147944",
+ "layout": {
+  "xz": [
+   77.3,
+   -81.3
+  ],
+  "heightM": 118.5,
+  "levels": 33,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -34.5,
+    -2.0
+   ],
+   [
+    20.0,
+    28.5
+   ],
+   [
+    35.0,
+    2.0
+   ],
+   [
+    -20.0,
+    -28.5
+   ]
+  ],
+  "areaM2": 1901
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Calvary Baptist Church",
+  "addr:housenumber": "123",
+  "addr:street": "West 57th Street",
+  "building": "yes",
+  "height": "46.7",
+  "start_date": "1931",
+  "wikidata": "Q5024141",
+  "wikipedia": "en:Calvary Baptist Church (Manhattan)",
+  "website": "https://www.cbcnyc.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5024141",
+  "label": "Calvary Baptist Church",
+  "description": "church in Manhattan, New York",
+  "images": [
+   "Calvary-baptist-church.jpg"
+  ],
+  "commonsCategory": "Calvary Baptist Church (Manhattan, New York)",
+  "enwiki": "Calvary Baptist Church (Manhattan)"
+ },
+ "wikipedia": {
+  "title": "Calvary Baptist Church (Manhattan)",
+  "lead": "Calvary Baptist Church is a Baptist church at 123 West 57th Street, near Carnegie Hall in Midtown Manhattan, New York City. Founded in 1847, the congregation has been based on West 57th Street since 1883 and was an early religious broadcaster, starting its own radio station in 1923. Its current home, which it owns, occupies the lower six floors and two basement levels of a 30-story tower built on the site of its former building, with a 700-seat sanctuary."
+ },
+ "heights": {
+  "layout": 118.5,
+  "osm": 46.7
+ }
+}

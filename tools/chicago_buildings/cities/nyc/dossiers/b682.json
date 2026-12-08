@@ -1,0 +1,62 @@
+{
+ "building": "b682",
+ "name": "",
+ "osmRef": "way/265042573",
+ "layout": {
+  "xz": [
+   -41.0,
+   332.2
+  ],
+  "heightM": 74.0,
+  "levels": 21,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -29.0,
+    0.0
+   ],
+   [
+    12.5,
+    23.0
+   ],
+   [
+    23.0,
+    4.5
+   ],
+   [
+    26.5,
+    4.5
+   ],
+   [
+    28.5,
+    0.0
+   ],
+   [
+    -13.5,
+    -23.5
+   ],
+   [
+    -17.5,
+    -16.0
+   ],
+   [
+    -20.0,
+    -16.5
+   ]
+  ],
+  "areaM2": 1329
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "303",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "height": "80.1"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 74.0,
+  "osm": 80.1
+ }
+}

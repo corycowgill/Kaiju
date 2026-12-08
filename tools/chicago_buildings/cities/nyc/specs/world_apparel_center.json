@@ -1,0 +1,118 @@
+{
+ "id": "world_apparel_center",
+ "building": "b188",
+ "name": "World Apparel Center",
+ "address": "1411 Broadway",
+ "replaces": [
+  "b188"
+ ],
+ "heightM": 153.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "grid",
+  "wall": "#1f2023",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.72,
+     -25.44
+    ],
+    [
+     -16.95,
+     -27.78
+    ],
+    [
+     -33.11,
+     1.17
+    ],
+    [
+     -29.12,
+     3.38
+    ],
+    [
+     14.0,
+     27.25
+    ],
+    [
+     18.12,
+     29.52
+    ],
+    [
+     26.29,
+     14.91
+    ],
+    [
+     34.26,
+     0.66
+    ],
+    [
+     30.37,
+     -1.5
+    ]
+   ],
+   "min": 0.0,
+   "top": 153.0
+  },
+  {
+   "poly": [
+    [
+     -29.12,
+     3.38
+    ],
+    [
+     -35.62,
+     14.8
+    ],
+    [
+     7.3,
+     39.02
+    ],
+    [
+     14.0,
+     27.25
+    ]
+   ],
+   "min": 0.0,
+   "top": 55.0
+  },
+  {
+   "poly": [
+    [
+     -12.72,
+     -25.44
+    ],
+    [
+     -6.06,
+     -37.15
+    ],
+    [
+     2.36,
+     -32.41
+    ],
+    [
+     36.88,
+     -12.95
+    ],
+    [
+     30.37,
+     -1.5
+    ]
+   ],
+   "min": 0.0,
+   "top": 55.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/159837290",
+  "Wikidata Q6825160",
+  "Wikipedia: Metropolitan Opera House (39th Street)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

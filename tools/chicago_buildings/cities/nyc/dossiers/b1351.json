@@ -1,0 +1,76 @@
+{
+ "building": "b1351",
+ "name": "The Clare",
+ "osmRef": "way/266206873",
+ "layout": {
+  "xz": [
+   341.7,
+   -8.4
+  ],
+  "heightM": 41.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -38.0,
+    0.5
+   ],
+   [
+    -18.5,
+    11.5
+   ],
+   [
+    -11.5,
+    -1.0
+   ],
+   [
+    -5.5,
+    1.0
+   ],
+   [
+    -5.0,
+    3.0
+   ],
+   [
+    -11.5,
+    15.5
+   ],
+   [
+    21.5,
+    33.5
+   ],
+   [
+    32.0,
+    14.5
+   ],
+   [
+    13.0,
+    3.0
+   ],
+   [
+    19.0,
+    -9.5
+   ],
+   [
+    -21.5,
+    -33.5
+   ]
+  ],
+  "areaM2": 2112
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Clare",
+  "addr:housenumber": "301",
+  "addr:street": "East 61st Street",
+  "building": "apartments",
+  "height": "64",
+  "building:levels": "19"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 41.5,
+  "osm": 64.0
+ }
+}

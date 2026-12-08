@@ -1,0 +1,49 @@
+{
+ "building": "b1364",
+ "name": "Five Five Zero",
+ "osmRef": "way/1239241195",
+ "layout": {
+  "xz": [
+   -351.7,
+   206.3
+  ],
+  "heightM": 41.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    17.0,
+    -7.5
+   ],
+   [
+    -3.0,
+    -18.5
+   ],
+   [
+    -17.0,
+    8.0
+   ],
+   [
+    3.0,
+    18.5
+   ]
+  ],
+  "areaM2": 676
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Five Five Zero",
+  "addr:housenumber": "550",
+  "addr:street": "West 29th Street",
+  "building": "residential",
+  "height": "41.1",
+  "building:levels": "12",
+  "building:colour": "#bfc1a4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 41.0,
+  "osm": 41.1
+ }
+}

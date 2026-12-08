@@ -1,0 +1,99 @@
+{
+ "building": "b1456",
+ "name": "",
+ "osmRef": "way/265943084",
+ "layout": {
+  "xz": [
+   230.5,
+   42.8
+  ],
+  "heightM": 37.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -19.0,
+    -10.5
+   ],
+   [
+    -17.5,
+    -13.5
+   ],
+   [
+    -39.0,
+    -25.5
+   ],
+   [
+    -48.5,
+    -9.0
+   ],
+   [
+    -26.5,
+    3.0
+   ],
+   [
+    -26.0,
+    1.5
+   ],
+   [
+    34.0,
+    35.5
+   ],
+   [
+    48.5,
+    9.0
+   ],
+   [
+    14.0,
+    -10.5
+   ],
+   [
+    6.0,
+    4.5
+   ],
+   [
+    1.5,
+    2.5
+   ],
+   [
+    6.5,
+    -6.5
+   ],
+   [
+    -10.5,
+    -16.0
+   ],
+   [
+    -15.5,
+    -7.5
+   ]
+  ],
+  "areaM2": 2238
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "155",
+  "addr:street": "East 55th Street",
+  "building": "yes",
+  "height": "38.0",
+  "wikidata": "Q7505014"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7505014",
+  "label": "Shun Lee Palace",
+  "description": "restaurant in New York City, New York",
+  "year": "1971",
+  "enwiki": "Shun Lee Palace"
+ },
+ "wikipedia": {
+  "title": "Shun Lee Palace",
+  "infoboxImage": "Shun Lee Palace NYC.jpg",
+  "lead": "Shun Lee Palace is a Chinese restaurant located at 155 East 55th Street, between Lexington Avenue and Third Avenue in Midtown Manhattan in New York City. It claims to be the birthplace of orange beef. It opened in 1971. One year later, Shun Lee Palace's master chef T.T. Wang and partner Michael Tong opened Hunan Restaurant at 845 Second Avenue, the first Hunan restaurant in the country, paving the road for others.\n\nGeneral Tso's chicken, crisp sea bass Hunan style and crisp orange flavored beef are all attributed to chef Wang at Hunan Restaurant.\n\nIn a 2003 interview, proprietor Michael Tong estimated that 70% of his clientele is Jewish and that he goes out of his way to accommodate them – including being open on Christmas and catering to kosher customers."
+ },
+ "heights": {
+  "layout": 37.5,
+  "osm": 38.0
+ }
+}

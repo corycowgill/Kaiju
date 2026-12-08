@@ -1,0 +1,86 @@
+{
+ "building": "b1594",
+ "name": "",
+ "osmRef": "way/278328263",
+ "layout": {
+  "xz": [
+   156.7,
+   324.2
+  ],
+  "heightM": 33.0,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x7 (area-weighted)",
+  "footprint": [
+   [
+    0.0,
+    -15.0
+   ],
+   [
+    -6.0,
+    -2.0
+   ],
+   [
+    11.5,
+    6.5
+   ],
+   [
+    1.5,
+    19.5
+   ],
+   [
+    16.0,
+    29.0
+   ],
+   [
+    18.0,
+    25.0
+   ],
+   [
+    20.0,
+    26.0
+   ],
+   [
+    34.0,
+    -0.5
+   ],
+   [
+    3.0,
+    -18.0
+   ],
+   [
+    0.5,
+    -16.0
+   ],
+   [
+    2.0,
+    -18.5
+   ],
+   [
+    -18.5,
+    -29.5
+   ],
+   [
+    -29.0,
+    -10.0
+   ],
+   [
+    -8.0,
+    1.5
+   ]
+  ],
+  "areaM2": 1455
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "308",
+  "addr:street": "East 38th Street",
+  "building": "yes",
+  "height": "57.4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 33.0,
+  "osm": 57.4
+ }
+}

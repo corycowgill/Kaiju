@@ -1,0 +1,152 @@
+{
+ "id": "greenwich_savings_bank_building",
+ "building": "b604",
+ "name": "Greenwich Savings Bank Building",
+ "address": "950 3rd Avenue",
+ "replaces": [
+  "b604"
+ ],
+ "heightM": 82.5,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8cdb8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -0.66,
+     -8.01
+    ],
+    [
+     -7.21,
+     -11.47
+    ],
+    [
+     -13.7,
+     0.19
+    ],
+    [
+     -6.88,
+     3.98
+    ],
+    [
+     -9.8,
+     9.25
+    ],
+    [
+     -3.48,
+     12.76
+    ],
+    [
+     -3.39,
+     12.58
+    ],
+    [
+     0.42,
+     5.74
+    ],
+    [
+     1.59,
+     3.53
+    ],
+    [
+     5.85,
+     -4.58
+    ]
+   ],
+   "min": 0.0,
+   "top": 116.0
+  },
+  {
+   "poly": [
+    [
+     1.59,
+     3.53
+    ],
+    [
+     21.51,
+     14.06
+    ],
+    [
+     27.69,
+     2.45
+    ],
+    [
+     1.21,
+     -11.54
+    ],
+    [
+     -0.66,
+     -8.01
+    ],
+    [
+     5.85,
+     -4.58
+    ]
+   ],
+   "min": 0.0,
+   "top": 113.0
+  },
+  {
+   "poly": [
+    [
+     -7.21,
+     -11.47
+    ],
+    [
+     -3.54,
+     -18.07
+    ],
+    [
+     31.83,
+     1.61
+    ],
+    [
+     27.04,
+     10.21
+    ],
+    [
+     22.65,
+     18.11
+    ],
+    [
+     0.42,
+     5.74
+    ],
+    [
+     1.59,
+     3.53
+    ],
+    [
+     21.51,
+     14.06
+    ],
+    [
+     27.69,
+     2.45
+    ],
+    [
+     1.21,
+     -11.54
+    ],
+    [
+     -0.66,
+     -8.01
+    ]
+   ],
+   "min": 0.0,
+   "top": 108.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/146257145"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

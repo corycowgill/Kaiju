@@ -1,0 +1,112 @@
+{
+ "building": "b1314",
+ "name": "",
+ "osmRef": "way/248144101",
+ "layout": {
+  "xz": [
+   -181.9,
+   372.0
+  ],
+  "heightM": 43.0,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x8 (area-weighted)",
+  "footprint": [
+   [
+    -52.5,
+    -15.5
+   ],
+   [
+    -53.5,
+    -12.0
+   ],
+   [
+    -45.0,
+    -7.5
+   ],
+   [
+    -42.0,
+    -12.0
+   ],
+   [
+    -37.0,
+    -10.0
+   ],
+   [
+    -39.0,
+    -4.0
+   ],
+   [
+    -9.0,
+    12.5
+   ],
+   [
+    -4.5,
+    7.0
+   ],
+   [
+    33.5,
+    28.0
+   ],
+   [
+    57.5,
+    28.0
+   ],
+   [
+    63.5,
+    17.5
+   ],
+   [
+    -24.0,
+    -30.5
+   ],
+   [
+    -29.5,
+    -24.0
+   ],
+   [
+    -42.0,
+    -31.0
+   ],
+   [
+    -39.0,
+    -38.0
+   ],
+   [
+    -49.5,
+    -44.0
+   ],
+   [
+    -62.0,
+    -20.5
+   ]
+  ],
+  "areaM2": 3127
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "152",
+  "addr:street": "West 25th Street",
+  "building": "yes",
+  "height": "46.2",
+  "wikidata": "Q6831260"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6831260",
+  "label": "Michael Howard Studios",
+  "description": "acting studio in Manhattan, New York",
+  "images": [
+   "Michael Howard Studios.jpg"
+  ],
+  "enwiki": "Michael Howard Studios"
+ },
+ "wikipedia": {
+  "title": "Michael Howard Studios",
+  "lead": "The Michael Howard Studios is an acting studio for the performing arts located in at 152 West 25th Street in Chelsea, Manhattan, New York City; the studio was founded in 1953 by actor/director Michael Howard."
+ },
+ "heights": {
+  "layout": 43.0,
+  "osm": 46.2
+ }
+}

@@ -1,0 +1,331 @@
+{
+ "building": "b528",
+ "name": "1600 Broadway on the Square",
+ "osmRef": "way/266151930",
+ "layout": {
+  "xz": [
+   -23.2,
+   28.7
+  ],
+  "heightM": 92.5,
+  "levels": 26,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    24.0,
+    -5.0
+   ],
+   [
+    -8.0,
+    -23.0
+   ],
+   [
+    -19.5,
+    7.5
+   ],
+   [
+    8.5,
+    23.0
+   ]
+  ],
+  "areaM2": 1104
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "1600 Broadway on the Square",
+  "addr:housenumber": "1600",
+  "addr:street": "Broadway",
+  "building": "apartments",
+  "height": "15",
+  "start_date": "2006",
+  "building:colour": "#879B92",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "website": "https://sherwoodresidential.com/Building/Broadway"
+ },
+ "parts": [
+  {
+   "osm": "way/289976680",
+   "poly": [
+    [
+     2.79,
+     -8.6
+    ],
+    [
+     1.93,
+     -7.08
+    ],
+    [
+     -1.83,
+     -0.29
+    ],
+    [
+     4.91,
+     3.42
+    ],
+    [
+     8.65,
+     -3.31
+    ],
+    [
+     9.52,
+     -4.88
+    ]
+   ],
+   "top": 92.6,
+   "min": 0.0,
+   "areaM2": 73,
+   "roof_shape": "flat",
+   "colour": "#AEAEA2",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289976677",
+   "poly": [
+    [
+     -1.78,
+     -16.87
+    ],
+    [
+     20.22,
+     -4.47
+    ],
+    [
+     17.08,
+     1.42
+    ],
+    [
+     10.92,
+     12.99
+    ],
+    [
+     5.02,
+     9.68
+    ],
+    [
+     3.51,
+     12.36
+    ],
+    [
+     -2.69,
+     9.59
+    ],
+    [
+     -6.6,
+     6.78
+    ],
+    [
+     -9.67,
+     3.9
+    ],
+    [
+     -11.39,
+     1.66
+    ],
+    [
+     -13.0,
+     -0.41
+    ],
+    [
+     -12.46,
+     -1.09
+    ],
+    [
+     -4.77,
+     -10.83
+    ]
+   ],
+   "top": 84.0,
+   "min": 0.0,
+   "areaM2": 568,
+   "roof_shape": "flat",
+   "colour": "#879B92",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289976678",
+   "poly": [
+    [
+     -12.46,
+     -1.09
+    ],
+    [
+     -4.12,
+     -18.14
+    ],
+    [
+     -1.78,
+     -16.87
+    ],
+    [
+     -4.77,
+     -10.83
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 34,
+   "roof_shape": "flat",
+   "colour": "#879B92",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289976679",
+   "poly": [
+    [
+     3.51,
+     12.36
+    ],
+    [
+     9.41,
+     15.67
+    ],
+    [
+     10.92,
+     12.99
+    ],
+    [
+     5.02,
+     9.68
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 21,
+   "roof_shape": "flat",
+   "colour": "#879B92",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289976682",
+   "poly": [
+    [
+     3.51,
+     12.36
+    ],
+    [
+     0.53,
+     17.55
+    ],
+    [
+     -11.59,
+     10.6
+    ],
+    [
+     -9.02,
+     6.14
+    ],
+    [
+     -12.75,
+     3.74
+    ],
+    [
+     -11.39,
+     1.66
+    ],
+    [
+     -9.67,
+     3.9
+    ],
+    [
+     -6.6,
+     6.78
+    ],
+    [
+     -2.69,
+     9.59
+    ]
+   ],
+   "top": 66.0,
+   "min": 0.0,
+   "areaM2": 87,
+   "roof_shape": "flat",
+   "colour": "#879B92",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/266151930",
+   "poly": [
+    [
+     8.42,
+     23.92
+    ],
+    [
+     -19.34,
+     8.53
+    ],
+    [
+     -7.92,
+     -22.02
+    ],
+    [
+     24.06,
+     -4.31
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 1102,
+   "roof_shape": "flat",
+   "colour": "#879B92",
+   "material": "glass",
+   "roof_material": "concrete",
+   "name": "1600 Broadway on the Square"
+  },
+  {
+   "osm": "way/289976681",
+   "poly": [
+    [
+     -4.77,
+     -10.83
+    ],
+    [
+     1.93,
+     -7.08
+    ],
+    [
+     2.79,
+     -8.6
+    ],
+    [
+     9.52,
+     -4.88
+    ],
+    [
+     8.65,
+     -3.31
+    ],
+    [
+     17.08,
+     1.42
+    ],
+    [
+     20.22,
+     -4.47
+    ],
+    [
+     -1.78,
+     -16.87
+    ]
+   ],
+   "top": 88.0,
+   "min": 84.0,
+   "areaM2": 155,
+   "roof_shape": "flat",
+   "colour": "#AEAEA2",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.71,
+ "partsTopM": 92.6,
+ "heights": {
+  "layout": 92.5,
+  "osm": 15.0,
+  "parts": 92.6
+ }
+}

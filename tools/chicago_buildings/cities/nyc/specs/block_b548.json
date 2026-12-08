@@ -1,0 +1,47 @@
+{
+ "id": "block_b548",
+ "building": "b548",
+ "name": "1210 2nd Avenue",
+ "address": "1210 2nd Avenue",
+ "replaces": [
+  "b548"
+ ],
+ "heightM": 89.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8fb0",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     24.5,
+     -3.5
+    ],
+    [
+     -9.0,
+     -22.5
+    ],
+    [
+     -24.0,
+     4.0
+    ],
+    [
+     9.5,
+     23.0
+    ]
+   ],
+   "min": 0,
+   "top": 89.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266234988"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

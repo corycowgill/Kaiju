@@ -1,0 +1,215 @@
+{
+ "building": "b188",
+ "name": "World Apparel Center",
+ "osmRef": "way/159837290",
+ "layout": {
+  "xz": [
+   -77.2,
+   161.7
+  ],
+  "heightM": 152.0,
+  "levels": 42,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -6.5,
+    -38.0
+   ],
+   [
+    -14.0,
+    -26.0
+   ],
+   [
+    -17.5,
+    -28.0
+   ],
+   [
+    -33.0,
+    -0.5
+   ],
+   [
+    -29.5,
+    1.5
+   ],
+   [
+    -36.5,
+    14.0
+   ],
+   [
+    8.0,
+    38.5
+   ],
+   [
+    14.5,
+    26.0
+   ],
+   [
+    18.0,
+    28.0
+   ],
+   [
+    33.5,
+    0.0
+   ],
+   [
+    30.0,
+    -2.0
+   ],
+   [
+    37.0,
+    -14.0
+   ]
+  ],
+  "areaM2": 3271
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "World Apparel Center",
+  "addr:housenumber": "1411",
+  "addr:street": "Broadway",
+  "building": "office",
+  "building:levels": "39",
+  "start_date": "1969",
+  "wikidata": "Q6825160"
+ },
+ "parts": [
+  {
+   "osm": "way/159837289",
+   "poly": [
+    [
+     -12.72,
+     -25.44
+    ],
+    [
+     -16.95,
+     -27.78
+    ],
+    [
+     -33.11,
+     1.17
+    ],
+    [
+     -29.12,
+     3.38
+    ],
+    [
+     14.0,
+     27.25
+    ],
+    [
+     18.12,
+     29.52
+    ],
+    [
+     26.29,
+     14.91
+    ],
+    [
+     34.26,
+     0.66
+    ],
+    [
+     30.37,
+     -1.5
+    ]
+   ],
+   "top": 153.0,
+   "min": 0.0,
+   "areaM2": 1940,
+   "roof_shape": "flat",
+   "colour": "#B29A80",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265945825",
+   "poly": [
+    [
+     -29.12,
+     3.38
+    ],
+    [
+     -35.62,
+     14.8
+    ],
+    [
+     7.3,
+     39.02
+    ],
+    [
+     14.0,
+     27.25
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 658,
+   "roof_shape": "flat",
+   "colour": "#B29A80",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265945826",
+   "poly": [
+    [
+     -12.72,
+     -25.44
+    ],
+    [
+     -6.06,
+     -37.15
+    ],
+    [
+     2.36,
+     -32.41
+    ],
+    [
+     36.88,
+     -12.95
+    ],
+    [
+     30.37,
+     -1.5
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 657,
+   "roof_shape": "flat",
+   "colour": "#B29A80",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 153.0,
+ "wikidata": {
+  "id": "Q6825160",
+  "label": "Metropolitan Opera House",
+  "description": "former opera house, the former home of the Metropolitan Opera Company in New York City, United States",
+  "images": [
+   "Metropolitan opera 1905 crop.jpg"
+  ],
+  "commonsCategory": "Metropolitan Opera House (39th Street)",
+  "enwiki": "Metropolitan Opera House (39th Street)"
+ },
+ "wikipedia": {
+  "title": "Metropolitan Opera House (39th Street)",
+  "infoboxImage": "Metropolitan opera 1905 crop.jpg",
+  "infobox": {
+   "architect": "J. Cleaveland Cady",
+   "architecture_firm": "| developer =",
+   "architectural_style": "Renaissance Revival architecture",
+   "floor_count": "| floor_area =",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "| opened_date = 1883",
+   "material": "| size ="
+  },
+  "lead": ", November 28, 1937]]\nThe Metropolitan Opera House, also known as the Old Metropolitan Opera House and Old Met, was an opera house located at 1411 Broadway in Manhattan, New York City. Opened in 1883 and demolished in 1967, it was the first home of the Metropolitan Opera."
+ },
+ "heights": {
+  "layout": 152.0,
+  "parts": 153.0
+ }
+}

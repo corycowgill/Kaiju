@@ -1,0 +1,261 @@
+{
+ "building": "b121",
+ "name": "",
+ "osmRef": "way/259882502",
+ "layout": {
+  "xz": [
+   37.4,
+   -86.3
+  ],
+  "heightM": 180.5,
+  "levels": 50,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    9.0,
+    -22.5
+   ],
+   [
+    -9.0,
+    -32.5
+   ],
+   [
+    -21.5,
+    -10.5
+   ],
+   [
+    -25.0,
+    -12.5
+   ],
+   [
+    -36.0,
+    7.5
+   ],
+   [
+    13.0,
+    34.5
+   ],
+   [
+    23.5,
+    15.0
+   ],
+   [
+    -3.5,
+    0.0
+   ]
+  ],
+  "areaM2": 1777
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "888",
+  "addr:street": "7th Avenue",
+  "building": "commercial",
+  "start_date": "1971",
+  "wikidata": "Q942504",
+  "wikipedia": "en:888 Seventh Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/158546218",
+   "poly": [
+    [
+     -3.75,
+     4.59
+    ],
+    [
+     1.14,
+     7.28
+    ],
+    [
+     2.76,
+     4.37
+    ],
+    [
+     15.35,
+     11.28
+    ],
+    [
+     23.38,
+     15.69
+    ],
+    [
+     13.65,
+     33.28
+    ],
+    [
+     -36.11,
+     5.97
+    ],
+    [
+     -26.53,
+     -11.33
+    ],
+    [
+     -22.44,
+     -9.08
+    ],
+    [
+     -21.07,
+     -11.55
+    ],
+    [
+     -20.07,
+     -13.35
+    ],
+    [
+     -9.25,
+     -32.92
+    ],
+    [
+     -3.75,
+     -29.91
+    ],
+    [
+     10.89,
+     -21.87
+    ],
+    [
+     10.56,
+     -21.28
+    ],
+    [
+     -0.63,
+     -1.06
+    ]
+   ],
+   "top": 191.5,
+   "min": 0.0,
+   "areaM2": 1739,
+   "roof_shape": "flat",
+   "colour": "#535E62",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259882501",
+   "poly": [
+    [
+     23.38,
+     15.69
+    ],
+    [
+     27.09,
+     17.73
+    ],
+    [
+     15.88,
+     38.0
+    ],
+    [
+     -23.82,
+     16.13
+    ],
+    [
+     -33.19,
+     11.06
+    ],
+    [
+     -37.59,
+     8.65
+    ],
+    [
+     -36.11,
+     5.97
+    ],
+    [
+     13.65,
+     33.28
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 270,
+   "roof_shape": "flat",
+   "colour": "#535E62",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259882500",
+   "poly": [
+    [
+     16.85,
+     8.57
+    ],
+    [
+     15.35,
+     11.28
+    ],
+    [
+     23.38,
+     15.69
+    ],
+    [
+     27.09,
+     17.73
+    ],
+    [
+     28.02,
+     18.24
+    ],
+    [
+     29.46,
+     15.62
+    ],
+    [
+     27.1,
+     14.3
+    ],
+    [
+     25.33,
+     13.31
+    ]
+   ],
+   "top": 4.5,
+   "min": 0.0,
+   "areaM2": 44,
+   "roof_shape": "flat",
+   "colour": "#B6B8A3",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.16,
+ "partsTopM": 191.5,
+ "wikidata": {
+  "id": "Q942504",
+  "label": "888 7th Avenue",
+  "description": "skyscraper in Manhattan, New York City, United States",
+  "floors": [
+   46
+  ],
+  "year": "1969",
+  "architect": [
+   "Emery Roth & Sons"
+  ],
+  "style": [
+   "Neues Bauen"
+  ],
+  "images": [
+   "888seventhManhattan.jpg"
+  ],
+  "commonsCategory": "888 Seventh Avenue",
+  "enwiki": "888 Seventh Avenue"
+ },
+ "wikipedia": {
+  "title": "888 Seventh Avenue",
+  "infoboxImage": "888 Seventh Avenue (55283846949).jpg",
+  "infobox": {
+   "architect": "Emery Roth & Sons",
+   "floor_count": "46",
+   "antenna_spire": "| roof =",
+   "completion_date": "1969"
+  },
+  "lead": "888 Seventh Avenue is a 628&nbsp;ft (191m) tall modern-style office skyscraper in Midtown Manhattan which was completed in 1969 and has 46 floors. Emery Roth & Sons designed the building. 888 Seventh Avenue is L-shaped in plan, with wings extending north to 57th Street and east to Seventh Avenue, around the adjacent Rodin Studios. It currently carries the Vornado Realty Trust corporate headquarters. Previously known as the Arlen Building, it had been named for the company responsible for its construction, Arlen Realty & Development Corporation. The Red Eye Grill is located in the building at street level.\n\nMoed de Armas renovated the Lobby, Elevators & Plaza in 2006, cladding them with white marble. The HVAC was also extensively renovated and the building was later given gold certification by the Leadership in Energy and Environmental Design.\n\nThe building is assigned its own ZIP Code, 10106; it was one of 41 buildings in Manhattan that had their own ZIP Codes ."
+ },
+ "heights": {
+  "layout": 180.5,
+  "parts": 191.5
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "building": "b1277",
+ "name": "",
+ "osmRef": "way/265147722",
+ "layout": {
+  "xz": [
+   132.9,
+   -68.4
+  ],
+  "heightM": 45.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    14.0,
+    -7.5
+   ],
+   [
+    -1.5,
+    -15.5
+   ],
+   [
+    -14.0,
+    7.5
+   ],
+   [
+    1.5,
+    16.0
+   ]
+  ],
+  "areaM2": 464
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "21",
+  "addr:street": "West 58th Street",
+  "building": "yes",
+  "height": "45.2"
+ },
+ "parts": [
+  {
+   "osm": "way/703143173",
+   "poly": [
+    [
+     5.33,
+     19.2
+    ],
+    [
+     1.27,
+     17.03
+    ],
+    [
+     14.09,
+     -6.47
+    ],
+    [
+     16.2,
+     -10.33
+    ],
+    [
+     20.14,
+     -8.19
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 142
+  }
+ ],
+ "partsCoverage": 0.31,
+ "partsTopM": 35.0,
+ "heights": {
+  "layout": 45.0,
+  "osm": 45.2,
+  "parts": 35.0
+ }
+}

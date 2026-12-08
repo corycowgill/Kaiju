@@ -1,0 +1,86 @@
+{
+ "building": "b782",
+ "name": "",
+ "osmRef": "way/266927197",
+ "layout": {
+  "xz": [
+   447.8,
+   -321.4
+  ],
+  "heightM": 65.0,
+  "levels": 18,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    7.5,
+    9.0
+   ],
+   [
+    18.5,
+    -11.0
+   ],
+   [
+    15.5,
+    -13.0
+   ],
+   [
+    16.5,
+    -15.0
+   ],
+   [
+    7.5,
+    -20.0
+   ],
+   [
+    6.5,
+    -18.0
+   ],
+   [
+    -5.0,
+    -24.5
+   ],
+   [
+    -16.0,
+    -4.0
+   ],
+   [
+    -0.5,
+    4.5
+   ],
+   [
+    -1.5,
+    6.0
+   ],
+   [
+    -13.0,
+    -0.5
+   ],
+   [
+    -20.0,
+    12.5
+   ],
+   [
+    4.0,
+    26.0
+   ],
+   [
+    12.0,
+    11.5
+   ]
+  ],
+  "areaM2": 1080
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "1434",
+  "addr:street": "3rd Avenue",
+  "building": "yes",
+  "height": "92.2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 65.0,
+  "osm": 92.2
+ }
+}

@@ -1,0 +1,683 @@
+{
+ "building": "b634",
+ "name": "",
+ "osmRef": "way/265147562",
+ "layout": {
+  "xz": [
+   52.9,
+   -116.7
+  ],
+  "heightM": 79.5,
+  "levels": 22,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -48.0,
+    8.5
+   ],
+   [
+    18.5,
+    45.5
+   ],
+   [
+    29.0,
+    25.5
+   ],
+   [
+    38.5,
+    -4.0
+   ],
+   [
+    34.0,
+    -11.5
+   ],
+   [
+    11.5,
+    -28.5
+   ],
+   [
+    5.5,
+    -17.5
+   ],
+   [
+    7.5,
+    -15.5
+   ],
+   [
+    5.0,
+    -11.0
+   ],
+   [
+    10.5,
+    -7.5
+   ],
+   [
+    8.5,
+    -3.0
+   ],
+   [
+    15.0,
+    2.0
+   ],
+   [
+    13.5,
+    7.0
+   ],
+   [
+    -20.0,
+    -10.5
+   ],
+   [
+    -22.5,
+    -9.5
+   ],
+   [
+    -33.5,
+    -17.5
+   ]
+  ],
+  "areaM2": 3140
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "200",
+  "addr:street": "Central Park South",
+  "building": "residential",
+  "start_date": "1964",
+  "wikidata": "Q29468766"
+ },
+ "parts": [
+  {
+   "osm": "way/292041604",
+   "poly": [
+    [
+     8.93,
+     29.79
+    ],
+    [
+     11.93,
+     24.16
+    ],
+    [
+     9.75,
+     22.81
+    ],
+    [
+     13.38,
+     16.09
+    ],
+    [
+     13.91,
+     15.63
+    ],
+    [
+     14.69,
+     15.43
+    ],
+    [
+     15.36,
+     15.37
+    ],
+    [
+     16.09,
+     15.53
+    ],
+    [
+     23.96,
+     20.08
+    ],
+    [
+     24.28,
+     20.37
+    ],
+    [
+     24.43,
+     20.74
+    ],
+    [
+     24.5,
+     21.07
+    ],
+    [
+     24.51,
+     21.35
+    ],
+    [
+     24.45,
+     21.69
+    ],
+    [
+     20.59,
+     28.76
+    ],
+    [
+     19.21,
+     27.91
+    ],
+    [
+     15.78,
+     33.77
+    ]
+   ],
+   "top": 96.7,
+   "min": 0.0,
+   "areaM2": 167,
+   "roof_shape": "flat",
+   "colour": "#E8DBB9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292041608",
+   "poly": [
+    [
+     13.94,
+     9.76
+    ],
+    [
+     28.67,
+     17.97
+    ],
+    [
+     29.86,
+     18.86
+    ],
+    [
+     30.64,
+     19.84
+    ],
+    [
+     30.69,
+     20.66
+    ],
+    [
+     30.69,
+     21.65
+    ],
+    [
+     30.17,
+     22.93
+    ],
+    [
+     27.88,
+     27.17
+    ],
+    [
+     21.14,
+     39.36
+    ],
+    [
+     -4.16,
+     24.94
+    ],
+    [
+     -4.47,
+     22.7
+    ],
+    [
+     -2.34,
+     18.84
+    ],
+    [
+     0.56,
+     18.55
+    ],
+    [
+     1.65,
+     17.4
+    ],
+    [
+     2.53,
+     16.74
+    ],
+    [
+     3.62,
+     16.48
+    ],
+    [
+     4.76,
+     16.48
+    ],
+    [
+     5.69,
+     16.74
+    ],
+    [
+     8.76,
+     18.44
+    ],
+    [
+     11.14,
+     14.46
+    ],
+    [
+     9.81,
+     13.58
+    ],
+    [
+     11.55,
+     10.54
+    ],
+    [
+     12.18,
+     9.92
+    ],
+    [
+     13.22,
+     9.63
+    ]
+   ],
+   "top": 87.0,
+   "min": 0.0,
+   "areaM2": 567,
+   "roof_shape": "flat",
+   "colour": "#E8DBB9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292041611",
+   "poly": [
+    [
+     11.53,
+     -27.37
+    ],
+    [
+     17.53,
+     -24.05
+    ],
+    [
+     33.68,
+     -11.24
+    ],
+    [
+     34.35,
+     -10.65
+    ],
+    [
+     35.58,
+     -9.35
+    ],
+    [
+     36.62,
+     -7.88
+    ],
+    [
+     37.44,
+     -6.29
+    ],
+    [
+     38.04,
+     -4.61
+    ],
+    [
+     38.25,
+     -3.73
+    ],
+    [
+     38.48,
+     -1.96
+    ],
+    [
+     38.46,
+     -0.16
+    ],
+    [
+     38.36,
+     0.72
+    ],
+    [
+     37.97,
+     2.47
+    ],
+    [
+     37.69,
+     3.32
+    ],
+    [
+     34.74,
+     12.17
+    ],
+    [
+     29.01,
+     26.47
+    ],
+    [
+     18.57,
+     46.21
+    ],
+    [
+     4.36,
+     38.36
+    ],
+    [
+     3.9,
+     35.29
+    ],
+    [
+     -7.81,
+     28.74
+    ],
+    [
+     -4.47,
+     22.7
+    ],
+    [
+     -4.16,
+     24.94
+    ],
+    [
+     21.14,
+     39.36
+    ],
+    [
+     27.88,
+     27.17
+    ],
+    [
+     30.17,
+     22.93
+    ],
+    [
+     30.69,
+     21.65
+    ],
+    [
+     30.69,
+     20.66
+    ],
+    [
+     30.64,
+     19.84
+    ],
+    [
+     29.86,
+     18.86
+    ],
+    [
+     28.67,
+     17.97
+    ],
+    [
+     13.94,
+     9.76
+    ],
+    [
+     13.22,
+     9.63
+    ],
+    [
+     13.41,
+     8.86
+    ],
+    [
+     15.45,
+     3.25
+    ],
+    [
+     8.73,
+     -1.96
+    ],
+    [
+     11.42,
+     -6.82
+    ],
+    [
+     5.31,
+     -10.18
+    ],
+    [
+     8.08,
+     -15.2
+    ],
+    [
+     5.57,
+     -16.59
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 1111,
+   "roof_shape": "flat",
+   "colour": "#E8DBB9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292041617",
+   "poly": [
+    [
+     -2.34,
+     18.84
+    ],
+    [
+     0.43,
+     13.82
+    ],
+    [
+     5.69,
+     16.74
+    ],
+    [
+     4.76,
+     16.48
+    ],
+    [
+     3.62,
+     16.48
+    ],
+    [
+     2.53,
+     16.74
+    ],
+    [
+     1.65,
+     17.4
+    ],
+    [
+     0.56,
+     18.55
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 16,
+   "roof_shape": "flat",
+   "colour": "#E8DBB9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292041615",
+   "poly": [
+    [
+     -7.81,
+     28.74
+    ],
+    [
+     -9.04,
+     30.96
+    ],
+    [
+     4.36,
+     38.36
+    ],
+    [
+     3.9,
+     35.29
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 36,
+   "roof_shape": "flat",
+   "colour": "#E8DBB9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292041598",
+   "poly": [
+    [
+     -9.04,
+     30.96
+    ],
+    [
+     -25.79,
+     21.78
+    ],
+    [
+     -27.8,
+     20.68
+    ],
+    [
+     -22.81,
+     11.66
+    ],
+    [
+     -19.88,
+     13.27
+    ],
+    [
+     -16.63,
+     7.39
+    ],
+    [
+     -10.48,
+     10.76
+    ],
+    [
+     -9.24,
+     8.52
+    ],
+    [
+     0.43,
+     13.82
+    ],
+    [
+     -2.34,
+     18.84
+    ],
+    [
+     -4.47,
+     22.7
+    ],
+    [
+     -7.81,
+     28.74
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 370,
+   "roof_shape": "flat",
+   "colour": "#E8DBB9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292041599",
+   "poly": [
+    [
+     -22.81,
+     11.66
+    ],
+    [
+     -13.16,
+     -5.82
+    ],
+    [
+     -4.51,
+     -1.04
+    ],
+    [
+     13.41,
+     8.86
+    ],
+    [
+     13.22,
+     9.63
+    ],
+    [
+     12.18,
+     9.92
+    ],
+    [
+     11.55,
+     10.54
+    ],
+    [
+     9.81,
+     13.58
+    ],
+    [
+     11.14,
+     14.46
+    ],
+    [
+     8.76,
+     18.44
+    ],
+    [
+     5.69,
+     16.74
+    ],
+    [
+     0.43,
+     13.82
+    ],
+    [
+     -9.24,
+     8.52
+    ],
+    [
+     -10.48,
+     10.76
+    ],
+    [
+     -16.63,
+     7.39
+    ],
+    [
+     -19.88,
+     13.27
+    ]
+   ],
+   "top": 5.0,
+   "min": 0.0,
+   "areaM2": 372,
+   "roof_shape": "flat",
+   "colour": "#E8DBB9",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.84,
+ "partsTopM": 96.7,
+ "wikidata": {
+  "id": "Q29468766",
+  "label": "200 Central Park South",
+  "description": "building in Manhattan, New York",
+  "floors": [
+   35
+  ],
+  "year": "1963",
+  "images": [
+   "200 Central Park South (51395616076).jpg"
+  ],
+  "commonsCategory": "200 Central Park South",
+  "enwiki": "200 Central Park South"
+ },
+ "wikipedia": {
+  "title": "200 Central Park South",
+  "infoboxImage": "200_Central_Park_South_(51395616076).jpg",
+  "infobox": {
+   "architect": "Wechsler & Schimenti",
+   "architectural_style": "Modern",
+   "floor_count": "34",
+   "completion_date": "1963"
+  },
+  "lead": "200 Central Park South is a Modern-style building on the south side of Central Park in Midtown Manhattan, New York City, at\nthe corner of 7th Avenue and Central Park South (59th Street). It is most notable for its curving facade, banded by balconies. Its exterior is beige brick and glass. It is across from a major pedestrian and vehicle entrance into Central Park, known as the \"Merchant's Gate\". This full service building was completed in 1963 by Bernard Spitzer and Melvin Lipman. It was designed by Wechsler & Schimenti.",
+  "sections": {
+   "Architecture": "The building contains a curved facade and is lined with terraces that taper in, then curve, and taper out as they wrap around the two faces of the building. The curved base gives views of Central Park to more apartments. Spitzer reportedly got the idea for the curve from the curve drawn by a pencil thrown in frustration. Its tapered balconies have been said to give it a Barcelona feel. The base rises 21 stories, while its tower is set back, and brings it up 14 more floors.\nAs of 2016 it is a full-service residential co-op apartment building. This Midtown West building currently has 309 apartments spanning 34 floors. Amenities for its residents include a roof deck, elevator operators, maid service, valet, garage, and concierge. In 2016, it is rated as the #2 co-op building in Midtown, and #13 in Manhattan, according to CityRealty.\nThe building’s design was explained by Robert A. M. Stern, Thomas Mellins and David Fishman in their book, New York 1960 as \"a kind of aggressive, self-referential Modernism that had hitherto been largely absent from Manhattan.\" Horsley asserts it resembles the Fontainebleau Hotel (1954), in Miami, designed by Morris Lapidus.\nThe building sits across Seventh Avenue from the New York Athletic Club, to the east. It is also near Alwyn Court to the southeast, the Saint Thomas Choir School to the south, and 220 Central Park South to the west."
+  }
+ },
+ "heights": {
+  "layout": 79.5,
+  "parts": 96.7
+ }
+}

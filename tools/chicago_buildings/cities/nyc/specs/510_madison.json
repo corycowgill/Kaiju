@@ -1,0 +1,117 @@
+{
+ "id": "510_madison",
+ "building": "b413",
+ "name": "510 Madison",
+ "address": "14 East 53rd Street",
+ "replaces": [
+  "b413"
+ ],
+ "heightM": 131.4,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -11.27,
+     -16.03
+    ],
+    [
+     -19.91,
+     -0.51
+    ],
+    [
+     -4.07,
+     8.32
+    ],
+    [
+     -7.19,
+     13.91
+    ],
+    [
+     7.94,
+     22.36
+    ],
+    [
+     11.32,
+     16.54
+    ],
+    [
+     13.37,
+     17.64
+    ],
+    [
+     21.93,
+     2.08
+    ]
+   ],
+   "min": 0.0,
+   "top": 131.4
+  },
+  {
+   "poly": [
+    [
+     7.94,
+     22.36
+    ],
+    [
+     14.76,
+     26.18
+    ],
+    [
+     16.18,
+     26.94
+    ],
+    [
+     17.5,
+     27.69
+    ],
+    [
+     18.64,
+     28.31
+    ],
+    [
+     18.78,
+     28.39
+    ],
+    [
+     32.53,
+     3.4
+    ],
+    [
+     -9.42,
+     -19.35
+    ],
+    [
+     -11.27,
+     -16.03
+    ],
+    [
+     21.93,
+     2.08
+    ],
+    [
+     13.37,
+     17.64
+    ],
+    [
+     11.32,
+     16.54
+    ]
+   ],
+   "min": 0.0,
+   "top": 20.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/260248033"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

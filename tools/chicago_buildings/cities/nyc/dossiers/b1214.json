@@ -1,0 +1,74 @@
+{
+ "building": "b1214",
+ "name": "",
+ "osmRef": "way/265417098",
+ "layout": {
+  "xz": [
+   76.3,
+   340.0
+  ],
+  "heightM": 47.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -38.0,
+    -6.5
+   ],
+   [
+    -37.5,
+    -4.0
+   ],
+   [
+    24.0,
+    30.0
+   ],
+   [
+    38.5,
+    4.0
+   ],
+   [
+    24.5,
+    -4.0
+   ],
+   [
+    20.5,
+    2.5
+   ],
+   [
+    15.5,
+    2.0
+   ],
+   [
+    -18.0,
+    -17.0
+   ],
+   [
+    -28.0,
+    -20.0
+   ],
+   [
+    -30.5,
+    -15.0
+   ],
+   [
+    -33.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 1608
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "155",
+  "addr:street": "East 34th Street",
+  "building": "yes",
+  "height": "49.5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0,
+  "osm": 49.5
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "soldiers_sailors_marines_coast_guard_and",
+ "building": "b1283",
+ "name": "Soldiers’, Sailors’, Marines’, Coast Guard and Airmen’s Club",
+ "address": "283 Lexington Avenue",
+ "replaces": [
+  "b1283"
+ ],
+ "heightM": 44.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.5,
+     21.0
+    ],
+    [
+     21.0,
+     -5.5
+    ],
+    [
+     -5.0,
+     -20.0
+    ],
+    [
+     -16.0,
+     -3.5
+    ],
+    [
+     -14.5,
+     -2.5
+    ],
+    [
+     -19.5,
+     6.5
+    ]
+   ],
+   "min": 0,
+   "top": 44.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265417741",
+  "Wikidata Q7557354",
+  "Wikipedia: Soldiers', Sailors', Marines', Coast Guard and Airmen's Club"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

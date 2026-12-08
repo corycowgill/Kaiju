@@ -1,0 +1,206 @@
+{
+ "building": "b1640",
+ "name": "David H. Koch Theater",
+ "osmRef": "way/265354528",
+ "layout": {
+  "xz": [
+   -13.0,
+   -228.8
+  ],
+  "heightM": 31.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    45.0,
+    -20.5
+   ],
+   [
+    -6.5,
+    -49.0
+   ],
+   [
+    -45.0,
+    20.5
+   ],
+   [
+    6.5,
+    49.0
+   ]
+  ],
+  "areaM2": 4676
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "David H. Koch Theater",
+  "addr:housenumber": "20",
+  "addr:street": "Lincoln Center Plaza",
+  "building": "civic",
+  "height": "31.7",
+  "start_date": "1964",
+  "building:colour": "white",
+  "building:material": "marble",
+  "wikidata": "Q3018029",
+  "wikipedia": "en:David H. Koch Theater",
+  "amenity": "theatre"
+ },
+ "parts": [
+  {
+   "osm": "way/330177537",
+   "poly": [
+    [
+     -29.11,
+     27.09
+    ],
+    [
+     -20.81,
+     11.93
+    ],
+    [
+     1.32,
+     23.96
+    ],
+    [
+     -6.98,
+     39.11
+    ]
+   ],
+   "top": 31.7,
+   "min": 0.0,
+   "areaM2": 435
+  },
+  {
+   "osm": "way/330177536",
+   "poly": [
+    [
+     -34.85,
+     19.59
+    ],
+    [
+     -6.7,
+     -31.73
+    ],
+    [
+     30.55,
+     -11.53
+    ],
+    [
+     1.99,
+     39.79
+    ]
+   ],
+   "top": 27.0,
+   "min": 0.0,
+   "areaM2": 2474
+  },
+  {
+   "osm": "way/1475173705",
+   "poly": [
+    [
+     -6.49,
+     -47.93
+    ],
+    [
+     19.12,
+     -33.83
+    ],
+    [
+     45.31,
+     -19.33
+    ],
+    [
+     43.91,
+     -16.58
+    ],
+    [
+     43.12,
+     -15.14
+    ],
+    [
+     25.35,
+     16.74
+    ],
+    [
+     22.11,
+     22.51
+    ],
+    [
+     18.64,
+     28.72
+    ],
+    [
+     14.77,
+     35.73
+    ],
+    [
+     12.51,
+     39.77
+    ],
+    [
+     11.78,
+     41.09
+    ],
+    [
+     8.61,
+     46.78
+    ],
+    [
+     6.77,
+     50.09
+    ],
+    [
+     -42.68,
+     22.76
+    ],
+    [
+     -45.0,
+     21.45
+    ],
+    [
+     -43.07,
+     17.98
+    ],
+    [
+     -8.11,
+     -44.98
+    ]
+   ],
+   "top": 24.0,
+   "min": 0.0,
+   "areaM2": 4702
+  }
+ ],
+ "partsCoverage": 1.63,
+ "partsTopM": 31.7,
+ "wikidata": {
+  "id": "Q3018029",
+  "label": "David H. Koch Theater",
+  "description": "venue at New York City's Lincoln Center",
+  "year": "1964",
+  "architect": [
+   "Philip Johnson"
+  ],
+  "style": [
+   "postmodern architecture"
+  ],
+  "images": [
+   "David H Koch Theater (48269670522).jpg"
+  ],
+  "commonsCategory": "David H. Koch Theater",
+  "enwiki": "David H. Koch Theater"
+ },
+ "wikipedia": {
+  "title": "David H. Koch Theater",
+  "infoboxImage": "David_H_Koch_Theater_(48269670522).jpg",
+  "lead": "The David H. Koch Theater is a theater used mostly for ballet and dance at Lincoln Center in the Lincoln Square neighborhood of Manhattan in New York City. Originally named the New York State Theater, the venue has been home to the New York City Ballet since its opening in 1964, and served as home to the New York City Opera from 1964 to 2011. Renamed to honor philanthropist David Koch, the theater occupies the south side of the main plaza of Lincoln Center, opposite David Geffen Hall near 63rd Street and Columbus Avenue.",
+  "sections": {
+   "Building features and renovation": "The theater seats 2,586 and features broad seating on the orchestra level, four main \"Rings\" (balconies) and a small Fifth Ring, faced with jewel-like lights and a large spherical chandelier in the center of the gold latticed ceiling.\nJCJ Architecture of New York City designed renovations with Schuler Shook as theater consultants. In patron areas, the plan replaced and reconfigured all seats and carpeting. The reconfiguration created two aisles in the orchestra level, which previously featured continental-style seating, with no center aisles. It also upgraded restrooms to make them ADA compliant. Work backstage included a new stage lighting system, expansion of the orchestra pit, and a mechanical lift in the pit floor allowing it to be raised to stage level when needed.\nThe lobby areas of the theater feature many works of modern art, including pieces by Jasper Johns, Lee Bontecou and Reuben Nakian."
+  }
+ },
+ "heights": {
+  "layout": 31.5,
+  "osm": 31.7,
+  "parts": 31.7
+ }
+}

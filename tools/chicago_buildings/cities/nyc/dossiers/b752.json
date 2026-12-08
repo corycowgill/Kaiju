@@ -1,0 +1,56 @@
+{
+ "building": "b752",
+ "name": "540 Madison Avenue",
+ "osmRef": "way/266010385",
+ "layout": {
+  "xz": [
+   166.8,
+   18.5
+  ],
+  "heightM": 67.0,
+  "levels": 19,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    3.5,
+    17.0
+   ],
+   [
+    9.0,
+    22.5
+   ],
+   [
+    24.0,
+    -4.5
+   ],
+   [
+    -8.5,
+    -22.5
+   ],
+   [
+    -20.0,
+    -2.5
+   ],
+   [
+    6.0,
+    12.5
+   ]
+  ],
+  "areaM2": 919
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "540 Madison Avenue",
+  "addr:housenumber": "545",
+  "addr:street": "Madison Avenue",
+  "building": "commercial",
+  "height": "69",
+  "start_date": "1956"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 67.0,
+  "osm": 69.0
+ }
+}

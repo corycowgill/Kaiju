@@ -1,0 +1,156 @@
+{
+ "id": "financial_times_building",
+ "building": "b201",
+ "name": "Financial Times Building",
+ "address": "1330 6th Avenue",
+ "replaces": [
+  "b201"
+ ],
+ "heightM": 151.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     14.89,
+     -8.43
+    ],
+    [
+     10.2,
+     0.04
+    ],
+    [
+     12.01,
+     1.03
+    ],
+    [
+     16.98,
+     3.76
+    ],
+    [
+     21.66,
+     -4.71
+    ]
+   ],
+   "min": 0.0,
+   "top": 151.0
+  },
+  {
+   "poly": [
+    [
+     12.01,
+     1.03
+    ],
+    [
+     10.2,
+     0.04
+    ],
+    [
+     14.89,
+     -8.43
+    ],
+    [
+     18.86,
+     -15.44
+    ],
+    [
+     19.19,
+     -16.23
+    ],
+    [
+     14.98,
+     -18.54
+    ],
+    [
+     2.96,
+     -25.14
+    ],
+    [
+     -3.18,
+     -14.04
+    ],
+    [
+     -14.63,
+     6.63
+    ],
+    [
+     3.41,
+     16.53
+    ]
+   ],
+   "min": 0.0,
+   "top": 151.0
+  },
+  {
+   "poly": [
+    [
+     3.41,
+     16.53
+    ],
+    [
+     -14.63,
+     6.63
+    ],
+    [
+     -3.18,
+     -14.04
+    ],
+    [
+     -8.19,
+     -16.91
+    ],
+    [
+     -24.65,
+     13.48
+    ],
+    [
+     -5.44,
+     23.76
+    ],
+    [
+     -1.66,
+     25.79
+    ]
+   ],
+   "min": 0.0,
+   "top": 50.0
+  },
+  {
+   "poly": [
+    [
+     18.86,
+     -15.44
+    ],
+    [
+     14.89,
+     -8.43
+    ],
+    [
+     21.66,
+     -4.71
+    ],
+    [
+     25.71,
+     -11.68
+    ]
+   ],
+   "min": 0.0,
+   "top": 8.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/278346582"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,846 @@
+{
+ "building": "b395",
+ "name": "Ritz Tower",
+ "osmRef": "way/266233361",
+ "layout": {
+  "xz": [
+   218.5,
+   -6.6
+  ],
+  "heightM": 111.0,
+  "levels": 31,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -10.5,
+    -6.0
+   ],
+   [
+    -3.0,
+    -2.0
+   ],
+   [
+    3.0,
+    -12.5
+   ],
+   [
+    8.0,
+    -10.0
+   ],
+   [
+    12.5,
+    -18.5
+   ],
+   [
+    15.5,
+    -17.0
+   ],
+   [
+    19.5,
+    -24.5
+   ],
+   [
+    -2.5,
+    -36.5
+   ],
+   [
+    -32.0,
+    17.0
+   ],
+   [
+    2.5,
+    36.0
+   ],
+   [
+    14.5,
+    14.5
+   ],
+   [
+    -13.5,
+    -1.0
+   ]
+  ],
+  "areaM2": 1646
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Ritz Tower",
+  "addr:housenumber": "465",
+  "addr:street": "Park Avenue",
+  "building": "apartments",
+  "start_date": "1925",
+  "wikidata": "Q30172759",
+  "wikipedia": "en:Ritz Tower",
+  "website": "http://www.theritztower.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/293047722",
+   "poly": [
+    [
+     4.56,
+     14.31
+    ],
+    [
+     4.06,
+     15.21
+    ],
+    [
+     -2.97,
+     27.89
+    ],
+    [
+     -3.49,
+     28.81
+    ],
+    [
+     -6.17,
+     27.34
+    ],
+    [
+     -14.99,
+     22.48
+    ],
+    [
+     -17.68,
+     21.01
+    ],
+    [
+     -17.18,
+     20.08
+    ],
+    [
+     -10.15,
+     7.41
+    ],
+    [
+     -9.63,
+     6.49
+    ],
+    [
+     -6.94,
+     7.97
+    ],
+    [
+     1.86,
+     12.83
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 269,
+   "roof_shape": "pyramidal",
+   "roof_height": "5",
+   "colour": "#AE9D8D",
+   "roof_colour": "#A1B599",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/293047727",
+   "poly": [
+    [
+     -17.18,
+     20.08
+    ],
+    [
+     -18.76,
+     19.23
+    ],
+    [
+     -11.72,
+     6.55
+    ],
+    [
+     -10.15,
+     7.41
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "colour": "#B2AA93",
+   "roof_colour": "#897D6D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293047728",
+   "poly": [
+    [
+     4.06,
+     15.21
+    ],
+    [
+     5.63,
+     16.08
+    ],
+    [
+     -1.4,
+     28.76
+    ],
+    [
+     -2.97,
+     27.89
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "colour": "#B2AA93",
+   "roof_colour": "#897D6D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293047741",
+   "poly": [
+    [
+     -18.76,
+     19.23
+    ],
+    [
+     -19.84,
+     21.24
+    ],
+    [
+     -15.57,
+     23.56
+    ],
+    [
+     -15.44,
+     23.31
+    ],
+    [
+     -14.99,
+     22.48
+    ],
+    [
+     -17.68,
+     21.01
+    ],
+    [
+     -17.18,
+     20.08
+    ]
+   ],
+   "top": 95.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "flat",
+   "colour": "#B2AA93",
+   "roof_colour": "#897D6D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293047742",
+   "poly": [
+    [
+     5.63,
+     16.08
+    ],
+    [
+     6.73,
+     14.09
+    ],
+    [
+     2.46,
+     11.77
+    ],
+    [
+     2.32,
+     12.01
+    ],
+    [
+     1.86,
+     12.83
+    ],
+    [
+     4.56,
+     14.31
+    ],
+    [
+     4.06,
+     15.21
+    ]
+   ],
+   "top": 95.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "flat",
+   "colour": "#B2AA93",
+   "roof_colour": "#897D6D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293047744",
+   "poly": [
+    [
+     -1.4,
+     28.76
+    ],
+    [
+     -2.51,
+     30.75
+    ],
+    [
+     -6.76,
+     28.4
+    ],
+    [
+     -6.61,
+     28.12
+    ],
+    [
+     -6.17,
+     27.34
+    ],
+    [
+     -3.49,
+     28.81
+    ],
+    [
+     -2.97,
+     27.89
+    ]
+   ],
+   "top": 95.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "flat",
+   "colour": "#B2AA93",
+   "roof_colour": "#897D6D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293047746",
+   "poly": [
+    [
+     -11.72,
+     6.55
+    ],
+    [
+     -10.6,
+     4.55
+    ],
+    [
+     -6.34,
+     6.9
+    ],
+    [
+     -6.5,
+     7.18
+    ],
+    [
+     -6.94,
+     7.97
+    ],
+    [
+     -9.63,
+     6.49
+    ],
+    [
+     -10.15,
+     7.41
+    ]
+   ],
+   "top": 95.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "flat",
+   "colour": "#B2AA93",
+   "roof_colour": "#897D6D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293047724",
+   "poly": [
+    [
+     -14.99,
+     22.48
+    ],
+    [
+     -15.44,
+     23.31
+    ],
+    [
+     -6.61,
+     28.12
+    ],
+    [
+     -6.17,
+     27.34
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#B2AA93",
+   "roof_colour": "#897D6D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293047731",
+   "poly": [
+    [
+     1.86,
+     12.83
+    ],
+    [
+     2.32,
+     12.01
+    ],
+    [
+     -6.5,
+     7.18
+    ],
+    [
+     -6.94,
+     7.97
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#B2AA93",
+   "roof_colour": "#897D6D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293047736",
+   "poly": [
+    [
+     7.42,
+     17.06
+    ],
+    [
+     0.4,
+     29.75
+    ],
+    [
+     -1.4,
+     28.76
+    ],
+    [
+     5.63,
+     16.08
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 30,
+   "roof_shape": "flat",
+   "colour": "#B2AA93",
+   "roof_colour": "#897D6D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293047737",
+   "poly": [
+    [
+     -20.55,
+     18.24
+    ],
+    [
+     -13.51,
+     5.56
+    ],
+    [
+     -11.72,
+     6.55
+    ],
+    [
+     -18.76,
+     19.23
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 30,
+   "roof_shape": "flat",
+   "colour": "#B2AA93",
+   "roof_colour": "#897D6D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293047725",
+   "poly": [
+    [
+     -24.16,
+     19.99
+    ],
+    [
+     -13.93,
+     1.56
+    ],
+    [
+     11.16,
+     15.38
+    ],
+    [
+     0.94,
+     33.8
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 604,
+   "roof_shape": "flat",
+   "colour": "#B2AA93",
+   "roof_colour": "#897D6D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293047739",
+   "poly": [
+    [
+     -27.05,
+     20.56
+    ],
+    [
+     -15.13,
+     -0.96
+    ],
+    [
+     -13.21,
+     0.11
+    ],
+    [
+     14.46,
+     15.42
+    ],
+    [
+     2.55,
+     36.94
+    ]
+   ],
+   "top": 68.0,
+   "min": 0.0,
+   "areaM2": 832,
+   "roof_shape": "flat",
+   "colour": "#B2AA93",
+   "roof_colour": "#897D6D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/266233437",
+   "poly": [
+    [
+     -19.99,
+     -3.65
+    ],
+    [
+     -2.45,
+     -35.38
+    ],
+    [
+     19.3,
+     -23.28
+    ],
+    [
+     18.87,
+     -22.39
+    ],
+    [
+     15.44,
+     -16.17
+    ],
+    [
+     12.72,
+     -17.66
+    ],
+    [
+     7.96,
+     -9.03
+    ],
+    [
+     3.22,
+     -11.64
+    ],
+    [
+     0.58,
+     -6.88
+    ],
+    [
+     -2.75,
+     -0.86
+    ],
+    [
+     -10.35,
+     -5.07
+    ],
+    [
+     -13.21,
+     0.11
+    ],
+    [
+     -15.13,
+     -0.96
+    ]
+   ],
+   "top": 50.5,
+   "min": 0.0,
+   "areaM2": 667,
+   "roof_shape": "flat",
+   "colour": "white",
+   "material": "brick",
+   "roof_material": "concrete",
+   "name": "471 Park Avenue"
+  },
+  {
+   "osm": "way/293047730",
+   "poly": [
+    [
+     -19.99,
+     -3.65
+    ],
+    [
+     -15.13,
+     -0.96
+    ],
+    [
+     -27.05,
+     20.56
+    ],
+    [
+     -31.9,
+     17.88
+    ]
+   ],
+   "top": 12.0,
+   "min": 0.0,
+   "areaM2": 136,
+   "roof_shape": "flat",
+   "colour": "#B2AA93",
+   "roof_colour": "#897D6D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293971209",
+   "poly": [
+    [
+     18.87,
+     -22.39
+    ],
+    [
+     0.13,
+     -32.66
+    ],
+    [
+     -1.51,
+     -29.67
+    ],
+    [
+     -3.72,
+     -30.88
+    ],
+    [
+     -15.2,
+     -10.09
+    ],
+    [
+     -8.72,
+     -6.53
+    ],
+    [
+     -6.42,
+     -10.71
+    ],
+    [
+     0.58,
+     -6.88
+    ],
+    [
+     3.22,
+     -11.64
+    ],
+    [
+     7.96,
+     -9.03
+    ],
+    [
+     12.72,
+     -17.66
+    ],
+    [
+     15.44,
+     -16.17
+    ]
+   ],
+   "top": 53.0,
+   "min": 50.5,
+   "areaM2": 485,
+   "roof_shape": "flat",
+   "colour": "#75786D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293971212",
+   "poly": [
+    [
+     -0.32,
+     -22.98
+    ],
+    [
+     -6.06,
+     -12.61
+    ],
+    [
+     -0.14,
+     -9.37
+    ],
+    [
+     2.8,
+     -14.68
+    ],
+    [
+     3.88,
+     -14.08
+    ],
+    [
+     6.67,
+     -19.14
+    ]
+   ],
+   "top": 59.6,
+   "min": 53.0,
+   "areaM2": 87,
+   "roof_shape": "flat",
+   "colour": "white",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293047734",
+   "poly": [
+    [
+     1.16,
+     15.28
+    ],
+    [
+     -4.46,
+     25.43
+    ],
+    [
+     -14.28,
+     20.03
+    ],
+    [
+     -8.66,
+     9.88
+    ]
+   ],
+   "top": 158.0,
+   "min": 145.0,
+   "areaM2": 130,
+   "roof_shape": "pyramidal",
+   "roof_height": "4",
+   "colour": "#B2AA93",
+   "roof_colour": "#A1B599",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/293047733",
+   "poly": [
+    [
+     -5.73,
+     17.83
+    ],
+    [
+     -6.23,
+     18.76
+    ],
+    [
+     -7.69,
+     17.96
+    ],
+    [
+     -7.18,
+     17.03
+    ]
+   ],
+   "top": 165.0,
+   "min": 155.0,
+   "areaM2": 2,
+   "roof_shape": "pyramidal",
+   "roof_height": "4",
+   "colour": "#B2AA93",
+   "roof_colour": "#A1B599",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/293047738",
+   "poly": [
+    [
+     -5.04,
+     17.63
+    ],
+    [
+     -6.04,
+     19.44
+    ],
+    [
+     -8.37,
+     18.15
+    ],
+    [
+     -7.37,
+     16.35
+    ]
+   ],
+   "top": 160.0,
+   "min": 155.0,
+   "areaM2": 5,
+   "roof_shape": "flat",
+   "roof_height": "4",
+   "colour": "#B2AA93",
+   "roof_colour": "#A1B599",
+   "roof_material": "copper"
+  }
+ ],
+ "partsCoverage": 1.62,
+ "partsTopM": 165.0,
+ "wikidata": {
+  "id": "Q30172759",
+  "label": "Ritz Tower",
+  "description": "building in Manhattan, New York, United States",
+  "floors": [
+   42,
+   41
+  ],
+  "year": "1926",
+  "architect": [
+   "Emery Roth"
+  ],
+  "style": [
+   "Beaux-Arts"
+  ],
+  "images": [
+   "I Ritz Tower, New York City, NY, USA (3).jpg",
+   "Ritz Hotel Tower 2019.jpg"
+  ],
+  "commonsCategory": "Ritz Tower",
+  "enwiki": "Ritz Tower"
+ },
+ "wikipedia": {
+  "title": "Ritz Tower",
+  "infoboxImage": "I Ritz Tower, New York City, NY, USA (3).jpg",
+  "infobox": {
+   "architect": "Emery RothThomas Hastings",
+   "architectural_style": "Beaux-Arts / Historism",
+   "floor_count": "40",
+   "completion_date": "1927"
+  },
+  "lead": "nt hotel and was designed by Emery Roth and Thomas Hastings for journalist Arthur Brisbane, who was the developer. The Ritz Tower is about with 41 stories, making it the tallest residential building in New York City upon its completion. Because it was initially classified as an apartment hotel, the building was constructed to a greater height than was usually permitted.\nIts classically-inspired design contains numerous setbacks with balustrades, as well as windows with pilasters and pediments. The lower floors are highly ornamented, featuring sculpted putti and urns, as well as rusticated limestone blocks. The top of the tower has a pyramidal roof with a tall obelisk. The interior of the building uses rich materials, such as parquet floors and wood-paneled walls, all part of Brisbane's desire to make the Ritz Tower the most sought-after apartment hotel in the city. The tower had no individual kitchens in any of the 400 units. Residents over the years have included many personalities associated with the media. When the Ritz Tower was constructed, it received critical acclaim from architectural writers.\nAfter the Ritz Tower opened on October 15, 1926, Brisbane contracted with the Ritz-Carlton Company to manage the building and the restaurants in it. Brisbane was soon unable to pay off the debt load and sold it to William Randolph Hearst, his longtime colleague and friend, in 1929. Hearst gave up the building to his bondholders in 1938 and the Ritz Tower became a housing cooperative in 1956. The retail space at the base has contained several restaurants and stores over the years, including Le Pavillon, one of the first authentic French restaurants in the U.S. In 2002, the New York City Landmarks Preservation Commission designated the Ritz Tower as a New York City landmark.",
+  "sections": {
+   "Architecture": "The building was designed by Emery Roth and Thomas Hastings and opened in 1926. Roth was the original architect; Hastings, a partner in the firm Carrère and Hastings, became involved in the project later on. Alexander S. Deserty was the consulting engineer. The Ritz Tower is variously characterized as 40, 41, or 42 stories tall, depending on whether the building's pinnacle is counted. The building has a height of to the roof above the highest story and to its pinnacle. According to architecture writer Robert A. M. Stern, the building \"pinpointed the nexus of fashionable apartment house living\".\nThe Ritz Tower contains numerous setbacks to conform to the 1916 Zoning Resolution. There are setbacks on the fourth, 19th, 21st, 25th, and 33rd stories, as well as a pyramidal hip roof topped by an obelisk above the 40th floor. The fourth-story setback overlooks the three-story-tall corner lot on Park Avenue, which was leased from the Roome family. If the Roomes had ever taken back ownership of that lot, they could detach the setback section from the rest of the building, then install a staircase and elevator for their own use. The corner lot was never reverted to the Roome family, which sold the lot in the late 20th century. The other setbacks are mostly placed on all four sides of the building. The setbacks doubled as balconies for residents of the stories at which each setback was positioned.",
+   "Facade": "The exterior of the Ritz Tower was designed during a transitional era of architecture in New York City, where architects were moving away from classical designs favoring Art Deco or modern classical designs. The building's lowest three stories are clad in rusticated blocks of limestone. The other stories are clad in tan brick, with Italian Renaissance-style terracotta ornament and articulation on all four sides. The design of the base was influenced mostly by Hastings's involvement, while Roth was more responsible for the upper stories. Steven Ruttenbaum described the upper stories' decoration as a \"bolder and more aggressive type of ornament\" than was used on the base, since the fine detail on the base would not have been noticed on higher stories.\nThe ornament is largely clustered around the base, setbacks, and top of the building, while the middle stories are comparatively bare. The setbacks contain finials and obelisks, which soften the perceived sharpness of the setbacks."
+  }
+ },
+ "heights": {
+  "layout": 111.0,
+  "parts": 165.0
+ }
+}

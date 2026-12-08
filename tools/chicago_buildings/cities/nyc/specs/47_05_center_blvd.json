@@ -1,0 +1,51 @@
+{
+ "id": "47_05_center_blvd",
+ "building": "b497",
+ "name": "47-05 Center Blvd",
+ "address": "47-05 Center Boulevard",
+ "replaces": [
+  "b497"
+ ],
+ "heightM": 97.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.0,
+     -34.5
+    ],
+    [
+     -22.5,
+     -28.0
+    ],
+    [
+     -55.5,
+     17.5
+    ],
+    [
+     39.5,
+     40.0
+    ],
+    [
+     55.0,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 97.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/281337207"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,778 @@
+{
+ "building": "b63",
+ "name": "520 5th Avenue",
+ "osmRef": "way/1240350113",
+ "layout": {
+  "xz": [
+   40.1,
+   155.7
+  ],
+  "heightM": 281.0,
+  "levels": 78,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -23.0,
+    2.0
+   ],
+   [
+    10.5,
+    20.5
+   ],
+   [
+    23.0,
+    -2.5
+   ],
+   [
+    -10.5,
+    -20.5
+   ]
+  ],
+  "areaM2": 990
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "520 5th Avenue",
+  "addr:housenumber": "520",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "height": "305.1",
+  "building:levels": "76",
+  "building:colour": "#E0D2B7",
+  "roof:shape": "flat",
+  "wikidata": "Q113298165",
+  "wikipedia": "en:520 Fifth Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/1575591052",
+   "poly": [
+    [
+     12.98,
+     -6.83
+    ],
+    [
+     9.29,
+     -0.17
+    ],
+    [
+     2.2,
+     -4.05
+    ],
+    [
+     -3.7,
+     -7.3
+    ],
+    [
+     -0.02,
+     -13.96
+    ],
+    [
+     6.48,
+     -10.39
+    ],
+    [
+     11.46,
+     -7.66
+    ]
+   ],
+   "top": 305.1,
+   "min": 0.0,
+   "areaM2": 113
+  },
+  {
+   "osm": "way/1575591055",
+   "poly": [
+    [
+     2.2,
+     -4.05
+    ],
+    [
+     -0.59,
+     1.01
+    ],
+    [
+     0.41,
+     1.54
+    ],
+    [
+     6.49,
+     4.89
+    ],
+    [
+     9.29,
+     -0.17
+    ]
+   ],
+   "top": 290.9,
+   "min": 0.0,
+   "areaM2": 47
+  },
+  {
+   "osm": "way/1575591054",
+   "poly": [
+    [
+     -3.7,
+     -7.3
+    ],
+    [
+     -6.51,
+     -8.84
+    ],
+    [
+     -7.42,
+     -9.34
+    ],
+    [
+     -6.92,
+     -10.27
+    ],
+    [
+     -3.74,
+     -16.0
+    ],
+    [
+     -1.26,
+     -14.64
+    ],
+    [
+     -0.02,
+     -13.96
+    ]
+   ],
+   "top": 281.1,
+   "min": 0.0,
+   "areaM2": 32
+  },
+  {
+   "osm": "way/1575591057",
+   "poly": [
+    [
+     -0.59,
+     1.01
+    ],
+    [
+     2.2,
+     -4.05
+    ],
+    [
+     -3.7,
+     -7.3
+    ],
+    [
+     -6.51,
+     -8.84
+    ],
+    [
+     -7.37,
+     -7.28
+    ],
+    [
+     -9.32,
+     -3.75
+    ],
+    [
+     -8.0,
+     -3.04
+    ]
+   ],
+   "top": 273.1,
+   "min": 0.0,
+   "areaM2": 58
+  },
+  {
+   "osm": "way/1575591058",
+   "poly": [
+    [
+     -7.37,
+     -7.28
+    ],
+    [
+     -9.32,
+     -3.75
+    ],
+    [
+     -16.67,
+     -7.78
+    ],
+    [
+     -14.71,
+     -11.32
+    ]
+   ],
+   "top": 268.2,
+   "min": 0.0,
+   "areaM2": 34
+  },
+  {
+   "osm": "way/1575591059",
+   "poly": [
+    [
+     12.98,
+     -6.83
+    ],
+    [
+     14.8,
+     -5.84
+    ],
+    [
+     7.33,
+     7.65
+    ],
+    [
+     -0.56,
+     3.32
+    ],
+    [
+     0.41,
+     1.54
+    ],
+    [
+     6.49,
+     4.89
+    ],
+    [
+     9.29,
+     -0.17
+    ]
+   ],
+   "top": 247.5,
+   "min": 0.0,
+   "areaM2": 46
+  },
+  {
+   "osm": "way/1575591064",
+   "poly": [
+    [
+     -8.0,
+     -3.04
+    ],
+    [
+     -8.95,
+     -1.31
+    ],
+    [
+     -0.56,
+     3.32
+    ],
+    [
+     0.41,
+     1.54
+    ],
+    [
+     -0.59,
+     1.01
+    ]
+   ],
+   "top": 242.6,
+   "min": 0.0,
+   "areaM2": 19
+  },
+  {
+   "osm": "way/1575591074",
+   "poly": [
+    [
+     -17.66,
+     -6.04
+    ],
+    [
+     -16.67,
+     -7.78
+    ],
+    [
+     -9.32,
+     -3.75
+    ],
+    [
+     -8.0,
+     -3.04
+    ],
+    [
+     -8.95,
+     -1.31
+    ]
+   ],
+   "top": 237.7,
+   "min": 0.0,
+   "areaM2": 20
+  },
+  {
+   "osm": "way/1575591060",
+   "poly": [
+    [
+     -0.56,
+     3.32
+    ],
+    [
+     -1.49,
+     5.0
+    ],
+    [
+     8.02,
+     10.22
+    ],
+    [
+     16.41,
+     -4.95
+    ],
+    [
+     14.8,
+     -5.84
+    ],
+    [
+     7.33,
+     7.65
+    ]
+   ],
+   "top": 206.0,
+   "min": 0.0,
+   "areaM2": 49
+  },
+  {
+   "osm": "way/1575591065",
+   "poly": [
+    [
+     -8.95,
+     -1.31
+    ],
+    [
+     -9.87,
+     0.4
+    ],
+    [
+     -1.49,
+     5.0
+    ],
+    [
+     -0.56,
+     3.32
+    ]
+   ],
+   "top": 201.2,
+   "min": 0.0,
+   "areaM2": 18
+  },
+  {
+   "osm": "way/1575591073",
+   "poly": [
+    [
+     -18.55,
+     -4.38
+    ],
+    [
+     -17.66,
+     -6.04
+    ],
+    [
+     -8.95,
+     -1.31
+    ],
+    [
+     -9.87,
+     0.4
+    ],
+    [
+     -10.84,
+     -0.13
+    ]
+   ],
+   "top": 197.5,
+   "min": 0.0,
+   "areaM2": 19
+  },
+  {
+   "osm": "way/1575591061",
+   "poly": [
+    [
+     16.41,
+     -4.95
+    ],
+    [
+     17.18,
+     -4.53
+    ],
+    [
+     18.15,
+     -4.0
+    ],
+    [
+     8.93,
+     12.69
+    ],
+    [
+     4.76,
+     10.41
+    ],
+    [
+     -2.32,
+     6.52
+    ],
+    [
+     -1.49,
+     5.0
+    ],
+    [
+     8.02,
+     10.22
+    ]
+   ],
+   "top": 136.2,
+   "min": 0.0,
+   "areaM2": 57
+  },
+  {
+   "osm": "way/1575591066",
+   "poly": [
+    [
+     -9.87,
+     0.4
+    ],
+    [
+     -10.71,
+     1.91
+    ],
+    [
+     -3.19,
+     6.04
+    ],
+    [
+     -2.32,
+     6.52
+    ],
+    [
+     -1.49,
+     5.0
+    ]
+   ],
+   "top": 131.5,
+   "min": 0.0,
+   "areaM2": 17
+  },
+  {
+   "osm": "way/1575591072",
+   "poly": [
+    [
+     -19.39,
+     -2.87
+    ],
+    [
+     -18.55,
+     -4.38
+    ],
+    [
+     -10.84,
+     -0.13
+    ],
+    [
+     -9.87,
+     0.4
+    ],
+    [
+     -10.71,
+     1.91
+    ],
+    [
+     -11.95,
+     1.23
+    ]
+   ],
+   "top": 127.9,
+   "min": 0.0,
+   "areaM2": 17
+  },
+  {
+   "osm": "way/1575591056",
+   "poly": [
+    [
+     -13.34,
+     -13.79
+    ],
+    [
+     -14.71,
+     -11.32
+    ],
+    [
+     -7.37,
+     -7.28
+    ],
+    [
+     -6.51,
+     -8.84
+    ],
+    [
+     -7.42,
+     -9.34
+    ],
+    [
+     -6.92,
+     -10.27
+    ]
+   ],
+   "top": 123.1,
+   "min": 0.0,
+   "areaM2": 23
+  },
+  {
+   "osm": "way/1575591062",
+   "poly": [
+    [
+     4.76,
+     10.41
+    ],
+    [
+     3.7,
+     12.33
+    ],
+    [
+     10.17,
+     15.87
+    ],
+    [
+     20.45,
+     -2.73
+    ],
+    [
+     18.15,
+     -4.0
+    ],
+    [
+     8.93,
+     12.69
+    ]
+   ],
+   "top": 82.3,
+   "min": 0.0,
+   "areaM2": 66
+  },
+  {
+   "osm": "way/1575591067",
+   "poly": [
+    [
+     -3.19,
+     6.04
+    ],
+    [
+     -4.26,
+     7.96
+    ],
+    [
+     3.7,
+     12.33
+    ],
+    [
+     4.76,
+     10.41
+    ],
+    [
+     -2.32,
+     6.52
+    ]
+   ],
+   "top": 78.3,
+   "min": 0.0,
+   "areaM2": 20
+  },
+  {
+   "osm": "way/1575591068",
+   "poly": [
+    [
+     -11.95,
+     1.23
+    ],
+    [
+     -13.01,
+     3.14
+    ],
+    [
+     -4.26,
+     7.96
+    ],
+    [
+     -3.19,
+     6.04
+    ],
+    [
+     -10.71,
+     1.91
+    ]
+   ],
+   "top": 74.4,
+   "min": 0.0,
+   "areaM2": 22
+  },
+  {
+   "osm": "way/1575591071",
+   "poly": [
+    [
+     -11.95,
+     1.23
+    ],
+    [
+     -13.01,
+     3.14
+    ],
+    [
+     -20.45,
+     -0.93
+    ],
+    [
+     -20.27,
+     -1.27
+    ],
+    [
+     -19.39,
+     -2.87
+    ]
+   ],
+   "top": 70.1,
+   "min": 0.0,
+   "areaM2": 19
+  },
+  {
+   "osm": "way/1575591063",
+   "poly": [
+    [
+     20.45,
+     -2.73
+    ],
+    [
+     23.03,
+     -1.32
+    ],
+    [
+     10.55,
+     21.27
+    ],
+    [
+     1.51,
+     16.3
+    ],
+    [
+     3.7,
+     12.33
+    ],
+    [
+     10.17,
+     15.87
+    ]
+   ],
+   "top": 30.8,
+   "min": 0.0,
+   "areaM2": 109
+  },
+  {
+   "osm": "way/1575591069",
+   "poly": [
+    [
+     -13.01,
+     3.14
+    ],
+    [
+     -15.22,
+     7.13
+    ],
+    [
+     1.51,
+     16.3
+    ],
+    [
+     3.7,
+     12.33
+    ],
+    [
+     -4.26,
+     7.96
+    ]
+   ],
+   "top": 26.8,
+   "min": 0.0,
+   "areaM2": 87
+  },
+  {
+   "osm": "way/1575591070",
+   "poly": [
+    [
+     -13.01,
+     3.14
+    ],
+    [
+     -20.45,
+     -0.93
+    ],
+    [
+     -22.66,
+     3.05
+    ],
+    [
+     -15.22,
+     7.13
+    ]
+   ],
+   "top": 22.9,
+   "min": 0.0,
+   "areaM2": 39
+  },
+  {
+   "osm": "way/1575591053",
+   "poly": [
+    [
+     -10.18,
+     -19.52
+    ],
+    [
+     -3.74,
+     -16.0
+    ],
+    [
+     -6.92,
+     -10.27
+    ],
+    [
+     -13.34,
+     -13.79
+    ],
+    [
+     -11.27,
+     -17.56
+    ]
+   ],
+   "top": 6.1,
+   "min": 0.0,
+   "areaM2": 48
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 305.1,
+ "wikidata": {
+  "id": "Q113298165",
+  "label": "520 Fifth Avenue",
+  "description": "building under construction in New York City",
+  "images": [
+   "520 Fifth Avenue Photomontage.jpg"
+  ],
+  "commonsCategory": "520 Fifth Avenue",
+  "enwiki": "520 Fifth Avenue"
+ },
+ "wikipedia": {
+  "title": "520 Fifth Avenue",
+  "infoboxImage": "520 Fifth Avenue Jan 6 2026.jpg",
+  "infobox": {
+   "architect": "Kohn Pedersen Fox",
+   "floor_count": "76",
+   "antenna_spire": "| material =",
+   "completion_date": "| closing_date =",
+   "material": "| size ="
+  },
+  "lead": "520 Fifth Avenue is a mixed-use supertall building at Fifth Avenue and 43rd Street in the Midtown Manhattan neighborhood of New York City. The building occupies the former site of three structures. Mickey Rabina is developing the building, and architectural firm Kohn Pedersen Fox designed the structure and serves as architect of record. The interior design is by Charles & Co.\n\nThe site of the skyscraper was formerly occupied by three buildings: 516 and 518 Fifth Avenue, and an office building at the 520 Fifth Avenue address. Aby Rosen of RFR Realty, who owned 516 and 518 Fifth Avenue, unsuccessfully attempted to redevelop that site before the Great Recession of the 2000s. RFR and Tahl-Propp Equities tried to redevelop the site again in the late 2000s, and Thor Equities tried to build a 71-story building there before selling the site to joint venture between Ceruzzi Properties and SMI USA in 2015. Rabina bought the sites in 2019 and filed plans for a skyscraper there in 2021. Construction was officially completed in late 2026.",
+  "sections": {
+   "Architecture": "]]\nThe building was designed by Kohn Pedersen Fox on a site measuring about . Von Klemperer said the firm drew inspiration from the works of Hugh Ferriss and from buildings near the site when designing the building. In particular, von Klemperer cited the Fred F. French Building, Century Association Building, the New York Public Library Main Branch, and Grand Central Terminal as inspiring the building's design. The lower portion of the building, from floors 9 to 34, will be used as office space, spanning 25 stories. The upper levels, between floors 42 and 80, are used as residences and span 37 stories. The developers acquired air rights from the General Society of Mechanics and Tradesmen of the City of New York, Century Association, and Princeton Club buildings, allowing them to build about more than the maximum typically allowed for the site.",
+   "Exterior": "The top of the building is approximately tall, making it a pencil tower with a height–width radio of 15:1. There are several setbacks, which are placed asymmetrically on the exterior massing; these setbacks create outdoor terraces, which are arranged in a spiraling pattern. The facade contains arched windows, each measuring wide and 10 feet high, which are interspersed with fluted piers. The lowest floors, beneath the first setback, have both rectangular and arched windows. The lower stories are clad in terracotta panels, while the upper stories are clad in painted aluminum. There is a portico measuring tall, which shelters an entrance to the building's three lobbies. On upper stories, the dimensions of the building's arches vary. \nApproximately 5,500 curtain wall panels are used on the facade. Each of the office stories has outdoor terraces and operable windows. The movable windows on 520 Fifth Avenue's office stories are unusual for a modern office building in New York City; according to Ian Michael Klein of Rabina, the windows were intended to give the feeling that \"you’re not trapped in a glass box\". By contrast, most of the city's office buildings completed after the 1961 Zoning Resolution tended not to have operable windows, since it would decrease the efficiency of their central heating, ventilation, and air conditioning (HVAC) systems. The upper-story condominiums are legally required to have operable windows, which are spaced farther apart. The windows on the upper s"
+  }
+ },
+ "heights": {
+  "layout": 281.0,
+  "osm": 305.1,
+  "parts": 305.1
+ }
+}

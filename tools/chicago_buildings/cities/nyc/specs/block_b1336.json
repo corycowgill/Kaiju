@@ -1,0 +1,63 @@
+{
+ "id": "block_b1336",
+ "building": "b1336",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1336"
+ ],
+ "heightM": 37.1,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.5,
+     -5.5
+    ],
+    [
+     -16.5,
+     0.5
+    ],
+    [
+     -18.5,
+     6.5
+    ],
+    [
+     16.0,
+     25.5
+    ],
+    [
+     20.5,
+     -6.0
+    ],
+    [
+     -4.5,
+     -19.5
+    ],
+    [
+     -8.5,
+     -13.5
+    ],
+    [
+     -19.5,
+     -19.5
+    ]
+   ],
+   "min": 0,
+   "top": 37.1
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265042563"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

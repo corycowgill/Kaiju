@@ -1,0 +1,685 @@
+{
+ "building": "b327",
+ "name": "AMC Empire 25",
+ "osmRef": "way/266143298",
+ "layout": {
+  "xz": [
+   -99.5,
+   113.3
+  ],
+  "heightM": 122.5,
+  "levels": 34,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -15.0,
+    -37.5
+   ],
+   [
+    -36.5,
+    -49.0
+   ],
+   [
+    -49.0,
+    -26.5
+   ],
+   [
+    -17.5,
+    -9.5
+   ],
+   [
+    -32.0,
+    16.5
+   ],
+   [
+    34.5,
+    53.0
+   ],
+   [
+    48.5,
+    27.5
+   ],
+   [
+    42.0,
+    24.0
+   ],
+   [
+    56.5,
+    -2.5
+   ],
+   [
+    -13.0,
+    -41.0
+   ]
+  ],
+  "areaM2": 5237
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "AMC Empire 25",
+  "addr:housenumber": "234",
+  "addr:street": "West 42nd Street",
+  "building": "yes",
+  "height": "35",
+  "wikidata": "Q15032136",
+  "wikipedia": "en:Empire Theatre (42nd Street)",
+  "website": "https://www.amctheatres.com/movie-theatres/new-york-city/amc-empire-25",
+  "amenity": "cinema"
+ },
+ "parts": [
+  {
+   "osm": "way/293007957",
+   "poly": [
+    [
+     33.14,
+     20.3
+    ],
+    [
+     36.27,
+     22.02
+    ],
+    [
+     31.66,
+     30.3
+    ],
+    [
+     28.52,
+     28.58
+    ]
+   ],
+   "top": 131.0,
+   "min": 0.0,
+   "areaM2": 34,
+   "roof_shape": "flat",
+   "colour": "#9FAC98",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293007948",
+   "poly": [
+    [
+     -6.65,
+     -7.93
+    ],
+    [
+     -6.16,
+     -8.82
+    ],
+    [
+     6.45,
+     -1.85
+    ],
+    [
+     5.96,
+     -0.96
+    ],
+    [
+     35.79,
+     15.54
+    ],
+    [
+     33.14,
+     20.3
+    ],
+    [
+     28.52,
+     28.58
+    ],
+    [
+     25.86,
+     33.36
+    ],
+    [
+     4.31,
+     21.44
+    ],
+    [
+     -4.06,
+     16.81
+    ],
+    [
+     -4.57,
+     17.72
+    ],
+    [
+     -17.18,
+     10.73
+    ],
+    [
+     -16.68,
+     9.82
+    ],
+    [
+     -19.92,
+     8.04
+    ],
+    [
+     -16.96,
+     2.72
+    ],
+    [
+     -12.83,
+     -4.68
+    ],
+    [
+     -9.99,
+     -9.78
+    ]
+   ],
+   "top": 128.0,
+   "min": 0.0,
+   "areaM2": 1097,
+   "roof_shape": "flat",
+   "colour": "#C4BEA8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293007964",
+   "poly": [
+    [
+     -25.04,
+     17.23
+    ],
+    [
+     -19.92,
+     8.04
+    ],
+    [
+     -16.68,
+     9.82
+    ],
+    [
+     -17.18,
+     10.73
+    ],
+    [
+     -4.57,
+     17.72
+    ],
+    [
+     -4.06,
+     16.81
+    ],
+    [
+     4.31,
+     21.44
+    ],
+    [
+     25.86,
+     33.36
+    ],
+    [
+     20.74,
+     42.56
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 536,
+   "roof_shape": "flat",
+   "colour": "#C4BEA8",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/591988938",
+   "poly": [
+    [
+     60.96,
+     4.26
+    ],
+    [
+     54.43,
+     0.75
+    ],
+    [
+     56.63,
+     -3.32
+    ],
+    [
+     60.72,
+     -1.13
+    ],
+    [
+     63.13,
+     0.3
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 34
+  },
+  {
+   "osm": "way/266143358",
+   "poly": [
+    [
+     33.95,
+     53.51
+    ],
+    [
+     -32.06,
+     17.44
+    ],
+    [
+     -16.87,
+     -10.18
+    ],
+    [
+     -26.28,
+     -15.34
+    ],
+    [
+     -15.53,
+     -36.51
+    ],
+    [
+     -13.05,
+     -41.45
+    ],
+    [
+     4.9,
+     -31.61
+    ],
+    [
+     5.35,
+     -31.34
+    ],
+    [
+     6.17,
+     -30.89
+    ],
+    [
+     7.51,
+     -30.13
+    ],
+    [
+     8.58,
+     -29.58
+    ],
+    [
+     10.94,
+     -28.29
+    ],
+    [
+     18.17,
+     -24.35
+    ],
+    [
+     24.57,
+     -20.85
+    ],
+    [
+     31.57,
+     -17.03
+    ],
+    [
+     35.94,
+     -14.64
+    ],
+    [
+     40.79,
+     -12.0
+    ],
+    [
+     50.06,
+     -6.93
+    ],
+    [
+     56.63,
+     -3.32
+    ],
+    [
+     60.72,
+     -1.13
+    ],
+    [
+     63.13,
+     0.3
+    ],
+    [
+     60.96,
+     4.26
+    ],
+    [
+     60.1,
+     5.83
+    ],
+    [
+     52.55,
+     19.6
+    ],
+    [
+     49.73,
+     24.73
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 4896
+  },
+  {
+   "osm": "way/293007956",
+   "poly": [
+    [
+     2.76,
+     4.72
+    ],
+    [
+     -0.79,
+     11.06
+    ],
+    [
+     -12.93,
+     4.29
+    ],
+    [
+     -9.38,
+     -2.05
+    ]
+   ],
+   "top": 145.0,
+   "min": 128.0,
+   "areaM2": 101,
+   "roof_shape": "skillion",
+   "roof_height": "2",
+   "colour": "#9FAC98",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293007951",
+   "poly": [
+    [
+     4.13,
+     4.34
+    ],
+    [
+     -0.4,
+     12.41
+    ],
+    [
+     -14.29,
+     4.68
+    ],
+    [
+     -9.76,
+     -3.4
+    ]
+   ],
+   "top": 140.0,
+   "min": 128.0,
+   "areaM2": 147,
+   "roof_shape": "flat",
+   "colour": "#9FAC98",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293007953",
+   "poly": [
+    [
+     -10.97,
+     -3.59
+    ],
+    [
+     -12.83,
+     -4.68
+    ],
+    [
+     -16.96,
+     2.72
+    ],
+    [
+     -15.06,
+     3.72
+    ]
+   ],
+   "top": 136.0,
+   "min": 128.0,
+   "areaM2": 18,
+   "roof_shape": "flat",
+   "colour": "#9FAC98",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293007958",
+   "poly": [
+    [
+     11.07,
+     7.08
+    ],
+    [
+     13.54,
+     8.45
+    ],
+    [
+     8.15,
+     18.11
+    ],
+    [
+     5.68,
+     16.74
+    ]
+   ],
+   "top": 136.0,
+   "min": 128.0,
+   "areaM2": 31,
+   "roof_shape": "skillion",
+   "roof_height": "3",
+   "colour": "#9FAC98",
+   "roof_colour": "#9FAC98",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293007962",
+   "poly": [
+    [
+     -10.28,
+     -4.81
+    ],
+    [
+     11.07,
+     7.08
+    ],
+    [
+     5.68,
+     16.74
+    ],
+    [
+     -15.7,
+     4.85
+    ],
+    [
+     -15.06,
+     3.72
+    ],
+    [
+     -10.97,
+     -3.59
+    ]
+   ],
+   "top": 136.0,
+   "min": 128.0,
+   "areaM2": 271,
+   "roof_shape": "flat",
+   "colour": "#9FAC98",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293007959",
+   "poly": [
+    [
+     17.42,
+     9.21
+    ],
+    [
+     23.29,
+     12.47
+    ],
+    [
+     16.73,
+     24.25
+    ],
+    [
+     10.85,
+     21.0
+    ]
+   ],
+   "top": 133.0,
+   "min": 128.0,
+   "areaM2": 91,
+   "roof_shape": "skillion",
+   "roof_height": "2",
+   "colour": "#9FAC98",
+   "roof_colour": "#9FAC98",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293007963",
+   "poly": [
+    [
+     17.42,
+     9.21
+    ],
+    [
+     10.85,
+     21.0
+    ],
+    [
+     -16.3,
+     5.97
+    ],
+    [
+     -15.7,
+     4.85
+    ],
+    [
+     -15.06,
+     3.72
+    ],
+    [
+     -10.97,
+     -3.59
+    ],
+    [
+     -10.28,
+     -4.81
+    ],
+    [
+     -9.69,
+     -5.88
+    ]
+   ],
+   "top": 133.0,
+   "min": 128.0,
+   "areaM2": 420,
+   "roof_shape": "flat",
+   "colour": "#9FAC98",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293007945",
+   "poly": [
+    [
+     -8.99,
+     -7.06
+    ],
+    [
+     23.94,
+     11.17
+    ],
+    [
+     23.29,
+     12.47
+    ],
+    [
+     16.73,
+     24.25
+    ],
+    [
+     16.03,
+     25.35
+    ],
+    [
+     5.42,
+     19.48
+    ],
+    [
+     4.31,
+     21.44
+    ],
+    [
+     -4.06,
+     16.81
+    ],
+    [
+     -3.01,
+     14.95
+    ],
+    [
+     -16.9,
+     7.14
+    ],
+    [
+     -16.3,
+     5.97
+    ],
+    [
+     -15.7,
+     4.85
+    ],
+    [
+     -15.06,
+     3.72
+    ],
+    [
+     -10.97,
+     -3.59
+    ],
+    [
+     -10.28,
+     -4.81
+    ],
+    [
+     -9.69,
+     -5.88
+    ]
+   ],
+   "top": 130.0,
+   "min": 128.0,
+   "areaM2": 636,
+   "roof_shape": "flat",
+   "colour": "#9FAC98",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.26,
+ "partsTopM": 145.0,
+ "wikidata": {
+  "id": "Q15032136",
+  "label": "AMC Empire 25",
+  "description": "Movie theater in Manhattan, New York",
+  "year": "1912",
+  "images": [
+   "AMC Empire 25 NYC.jpg"
+  ],
+  "commonsCategory": "Empire Theatre (42nd Street)",
+  "enwiki": "Empire Theatre (42nd Street)"
+ },
+ "wikipedia": {
+  "title": "Empire Theatre (42nd Street)",
+  "infoboxImage": "AMC Times Square (51495036834).jpg",
+  "infobox": {
+   "architect": "Thomas W. Lamb"
+  },
+  "lead": "ater has the most screens ever in the United States of America.\nThe facade of the Empire Theatre is made of terracotta and is square in shape, with relatively little ornamentation compared to other theaters of the time. The center of the facade contains a three-story arch, which was intended to resemble a Roman triumphal arch; a fourth story was used for offices. The theater had about 900 seats in its auditorium, spread across three levels. It was decorated with ancient Egyptian and Greek details, as well as a sounding board depicting three dancing women. Most of the original detail was restored when the theater building was repurposed in 1998. The former auditorium serves as a lobby and lounge for the AMC Empire 25.\nWoods leased the site in August 1911, and the Eltinge Theatre opened on September 11, 1912, with the play Within the Law. In its early years, the Eltinge was known as a \"lucky house\", with many long-running plays. The theater was less successful during the 1920s and was leased to various theatrical personalities. During the Depression, when legitimate productions were scarce, the Eltinge was leased for burlesque by Max Rudnick from 1931 until 1942. Bud Abbott and Lou Costello, then burlesque comedians, first performed together at the Eltinge early in 1935. After its tenure as a burlesque house, the Eltinge became the Laff-Movie movie theater operated by the Brandt family and leased to J.J. Mage. The Brandts renamed the theater the Empire in 1954 and continued to present movies there until the late 20th century. The city and state governments of New York acquired the theater as part of the 42nd Street Redevelopment Project in 1990. Forest City Ratner developed an entertainment and retail complex on the site in the 1990s, relocating and renovating the Empire.",
+  "sections": {
+   "Design": "The Empire Theatre, originally the Eltinge 42nd Street Theatre, was designed by Thomas W. Lamb for the Hungarian-born impresario A. H. Woods. In the late 1990s, the former auditorium was converted into a lobby and lounge for a 25-screen multiplex operated by AMC Theatres. Known as the AMC Empire 25, it was AMC's first theater in New York City. The AMC Empire 25 complex was designed by a joint venture between Benjamin Thompson, Beyer Blinder Belle, Gould Evans Goodman, and the Rockwell Group. The Empire 25 is part of a larger retail and entertainment complex on the south side of 42nd Street, which covers . The theater itself covers and was New York City's largest multiplex movie theater at the time of its construction.",
+   "Facade": "The square facade of the Empire Theatre is made of terracotta and has little ornamentation compared with other theaters built around the same time. The center of the facade contains a three-story arch, which originally illuminated the rear of the auditorium. The arch was intended to resemble a Roman triumphal arch. It is surrounded by an ornately carved frame. The outermost sections of the facade are slightly projecting piers, which flank the arch. According to Christopher Gray of The New York Times, the facade was typical of Lamb's 1910s theater designs, which \"emphasized broad swaths of cream- or white-colored glazed terra cotta with a bit of polychromy and deep dramatic piers, window recesses and other large elements\".\nIn the original design, there were four pairs of doors at ground level, underneath a steel-and-glass marquee that protruded onto the sidewalk. Both the entrance and the stage door were on 42nd Street, in contrast to other theaters along the same block (including the New Amsterdam and Harris), which had their stage doors on 41st Street. On either side of the main entrance, the lowest section of the ground-level facade contained a granite water table, above which were doorways set within a rusticated stone facade. The original water table was removed when the theater was relocated in 1998. The second and third floors are mostly devoid of ornamentation. The center of the arch is topped by a cartouche, and the outer piers also contain cartouches at the third sto",
+   "Original design": "The theater had 750 seats on three levels. These were proportioned in \"slender\", \"medium\", and \"stout\" widths for patrons of different sizes. The side walls were steeply angled to give the impression that the auditorium was larger than it actually was. The auditorium was decorated with ancient Egyptian and Greek details. These included a proscenium arch decorated with sphinxes and winged disks. The proscenium was flanked by smaller arches, each of which contained two levels with two boxes each. The boxes stepped down toward the stage, and the fronts of each box were decorated with sculpted medallions, flanked by sculpted figures. The boxes were removed in the 1930s when the theater was converted into a burlesque venue.\nThe sounding board above the proscenium arch contained a mural, which depicted three robed women dancing to music and was painted by French artist Arthur Brounet. According to The New York Times, the women depicted in the mural may have been based on different outfits Eltinge wore. The auditorium contains a domed ceiling. There was originally a chandelier hanging from the center of the ceiling, but it was removed in the 1930s."
+  }
+ },
+ "heights": {
+  "layout": 122.5,
+  "osm": 35.0,
+  "parts": 145.0
+ }
+}

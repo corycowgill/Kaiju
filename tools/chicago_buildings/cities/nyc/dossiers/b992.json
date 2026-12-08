@@ -1,0 +1,143 @@
+{
+ "building": "b992",
+ "name": "The Stanhope",
+ "osmRef": "way/266928802",
+ "layout": {
+  "xz": [
+   343.5,
+   -363.4
+  ],
+  "heightM": 55.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    12.5,
+    -7.0
+   ],
+   [
+    11.5,
+    -5.5
+   ],
+   [
+    15.5,
+    -3.5
+   ],
+   [
+    14.5,
+    -1.0
+   ],
+   [
+    20.0,
+    2.0
+   ],
+   [
+    31.5,
+    -18.5
+   ],
+   [
+    -0.5,
+    -36.5
+   ],
+   [
+    -31.5,
+    18.5
+   ],
+   [
+    -5.0,
+    33.0
+   ],
+   [
+    3.0,
+    19.5
+   ],
+   [
+    -12.0,
+    11.0
+   ],
+   [
+    -10.5,
+    7.5
+   ],
+   [
+    2.0,
+    14.5
+   ],
+   [
+    3.5,
+    12.5
+   ],
+   [
+    6.0,
+    14.0
+   ],
+   [
+    10.5,
+    6.5
+   ],
+   [
+    5.0,
+    3.0
+   ],
+   [
+    7.5,
+    -1.5
+   ],
+   [
+    -1.0,
+    -6.0
+   ],
+   [
+    2.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 1846
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Stanhope",
+  "old_name": "The Stanhope Park Hyatt New York",
+  "addr:housenumber": "995",
+  "addr:street": "5th Avenue",
+  "building": "apartments",
+  "height": "53.0",
+  "building:levels": "16",
+  "start_date": "1927",
+  "building:colour": "beige",
+  "wikidata": "Q290724",
+  "wikipedia": "en:995 Fifth Avenue"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q290724",
+  "label": "995 Fifth Avenue",
+  "description": "skyscraper",
+  "floors": [
+   16
+  ],
+  "year": "1927",
+  "architect": [
+   "Rosario Candela"
+  ],
+  "images": [
+   "WTM3 Chenumuri 0019.jpg"
+  ],
+  "commonsCategory": "995 Fifth Avenue",
+  "enwiki": "995 Fifth Avenue"
+ },
+ "wikipedia": {
+  "title": "995 Fifth Avenue",
+  "infoboxImage": "995 Fifth Avenue (55488274016).jpg",
+  "infobox": {
+   "architect": "Rosario Candela",
+   "floor_count": "16"
+  },
+  "lead": "995 Fifth Avenue is a 16-story co-op apartment building at the southeast corner of Fifth Avenue and East 81st Street on the Upper East Side of Manhattan, New York City, across Fifth Avenue from Central Park and the Metropolitan Museum of Art's Fifth Avenue building. It was constructed in 1926 as The Stanhope Apartment Hotel and designed by Rosario Candela. The building was converted to a residential co-op with 26 units in 2005 and renamed The Stanhope. It has since been renamed to its address."
+ },
+ "heights": {
+  "layout": 55.0,
+  "osm": 53.0
+ }
+}

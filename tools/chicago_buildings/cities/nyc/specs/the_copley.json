@@ -1,0 +1,104 @@
+{
+ "id": "the_copley",
+ "building": "b655",
+ "name": "The Copley",
+ "address": "2000 Broadway",
+ "replaces": [
+  "b655"
+ ],
+ "heightM": 92.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a6850",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     29.0,
+     2.0
+    ],
+    [
+     -13.0,
+     -20.5
+    ],
+    [
+     -10.0,
+     -26.5
+    ],
+    [
+     -23.5,
+     -34.0
+    ],
+    [
+     -25.0,
+     -30.5
+    ],
+    [
+     -37.5,
+     -37.0
+    ],
+    [
+     -38.0,
+     -0.5
+    ],
+    [
+     36.0,
+     40.0
+    ],
+    [
+     44.5,
+     24.5
+    ],
+    [
+     42.5,
+     23.5
+    ],
+    [
+     45.0,
+     19.0
+    ],
+    [
+     38.0,
+     17.0
+    ],
+    [
+     39.5,
+     13.5
+    ],
+    [
+     35.0,
+     11.0
+    ],
+    [
+     33.0,
+     14.5
+    ],
+    [
+     27.0,
+     11.0
+    ],
+    [
+     29.0,
+     8.0
+    ],
+    [
+     26.5,
+     6.5
+    ]
+   ],
+   "min": 0,
+   "top": 92.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269224892"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

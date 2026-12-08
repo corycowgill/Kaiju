@@ -1,0 +1,48 @@
+{
+ "id": "block_b1136",
+ "building": "b1136",
+ "name": "267 5th Avenue",
+ "address": "267 5th Avenue",
+ "replaces": [
+  "b1136"
+ ],
+ "heightM": 49.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b89070",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     17.0,
+     1.0
+    ],
+    [
+     -10.0,
+     -14.0
+    ],
+    [
+     -17.0,
+     -1.0
+    ],
+    [
+     10.0,
+     14.0
+    ]
+   ],
+   "min": 0,
+   "top": 49.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265042503"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

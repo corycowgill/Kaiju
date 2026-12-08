@@ -1,0 +1,82 @@
+{
+ "building": "b1683",
+ "name": "Saint James Church",
+ "osmRef": "way/266894275",
+ "layout": {
+  "xz": [
+   297.5,
+   -213.9
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -16.0,
+    -27.0
+   ],
+   [
+    -20.0,
+    -19.5
+   ],
+   [
+    -18.0,
+    -18.0
+   ],
+   [
+    -29.0,
+    2.0
+   ],
+   [
+    15.0,
+    26.5
+   ],
+   [
+    29.0,
+    0.5
+   ],
+   [
+    9.0,
+    -10.5
+   ],
+   [
+    8.0,
+    -14.0
+   ]
+  ],
+  "areaM2": 1564
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Saint James Church",
+  "addr:housenumber": "865",
+  "addr:street": "Madison Avenue",
+  "building": "church",
+  "height": "30.1",
+  "wikidata": "Q3866967",
+  "wikipedia": "en:St. James' Episcopal Church (Manhattan)",
+  "website": "https://www.stjames.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3866967",
+  "label": "St. James' Episcopal Church",
+  "description": "church in New York City, U.S.",
+  "images": [
+   "St. James' Episcopal Church (Manhattan) (51659535522).jpg"
+  ],
+  "commonsCategory": "St. James' Episcopal Church (Manhattan)",
+  "enwiki": "St. James' Episcopal Church (Manhattan)"
+ },
+ "wikipedia": {
+  "title": "St. James' Episcopal Church (Manhattan)",
+  "infoboxImage": "Madison Avenue entrance.jpg",
+  "lead": "St. James' Church is an Episcopal parish church located at the intersection of Madison Avenue and 71st Street on the Upper East Side of Manhattan, New York City.\n\nSponsored by Trinity Church and completed in May 1810 as a summer chapel for New Yorkers with country homes north of the then city, it has grown into one of the largest Episcopal churches in New York City. In addition to worship, it has programs for children and young families, youth and young adults, as well as a music program and a devotion to mission and service in the community.\n\nThe church reported 1,508 members in 2015 and 1,655 members in 2023. Plate and pledge income reported for the congregation in 2024 was $2,973,713 with average Sunday attendance (ASA) of 373 persons. This was a relative decrease on reported ASA of 776 in 2020."
+ },
+ "heights": {
+  "layout": 30.0,
+  "osm": 30.1
+ }
+}

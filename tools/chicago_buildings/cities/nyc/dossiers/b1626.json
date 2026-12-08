@@ -1,0 +1,81 @@
+{
+ "building": "b1626",
+ "name": "6 Columbus",
+ "osmRef": "way/265152155",
+ "layout": {
+  "xz": [
+   -2.1,
+   -128.9
+  ],
+  "heightM": 31.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    44.5,
+    -10.0
+   ],
+   [
+    -16.0,
+    -42.5
+   ],
+   [
+    -30.0,
+    -16.5
+   ],
+   [
+    -23.0,
+    -13.0
+   ],
+   [
+    -38.0,
+    14.0
+   ],
+   [
+    -11.5,
+    28.5
+   ],
+   [
+    -8.0,
+    22.0
+   ],
+   [
+    -12.5,
+    20.5
+   ],
+   [
+    -7.0,
+    10.5
+   ],
+   [
+    -3.0,
+    13.5
+   ],
+   [
+    3.0,
+    1.5
+   ],
+   [
+    30.0,
+    16.5
+   ]
+  ],
+  "areaM2": 2915
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "6 Columbus",
+  "addr:housenumber": "308",
+  "addr:street": "West 58th Street",
+  "building": "hotel",
+  "height": "36.7",
+  "website": "https://www.6columbushotel.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 31.5,
+  "osm": 36.7
+ }
+}

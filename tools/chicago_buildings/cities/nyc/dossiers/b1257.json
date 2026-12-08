@@ -1,0 +1,300 @@
+{
+ "building": "b1257",
+ "name": "",
+ "osmRef": "way/265345349",
+ "layout": {
+  "xz": [
+   165.1,
+   -32.5
+  ],
+  "heightM": 45.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -42.0,
+    -7.5
+   ],
+   [
+    -17.0,
+    6.5
+   ],
+   [
+    -17.0,
+    9.0
+   ],
+   [
+    -5.5,
+    15.5
+   ],
+   [
+    -3.0,
+    14.0
+   ],
+   [
+    29.0,
+    32.0
+   ],
+   [
+    41.5,
+    9.0
+   ],
+   [
+    9.0,
+    -9.0
+   ],
+   [
+    10.0,
+    -13.0
+   ],
+   [
+    0.5,
+    -18.5
+   ],
+   [
+    -3.0,
+    -14.0
+   ],
+   [
+    -30.0,
+    -29.5
+   ]
+  ],
+  "areaM2": 2162
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "3",
+  "addr:street": "East 57th Street",
+  "building": "yes",
+  "height": "39.9",
+  "wikidata": "Q6456307"
+ },
+ "parts": [
+  {
+   "osm": "way/289553129",
+   "poly": [
+    [
+     -12.63,
+     -19.8
+    ],
+    [
+     -4.3,
+     -15.15
+    ],
+    [
+     -2.65,
+     -18.08
+    ],
+    [
+     -9.27,
+     -21.82
+    ],
+    [
+     -10.98,
+     -22.73
+    ]
+   ],
+   "top": 89.0,
+   "min": 0.0,
+   "areaM2": 32,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553118",
+   "poly": [
+    [
+     -12.63,
+     -19.8
+    ],
+    [
+     -15.42,
+     -21.35
+    ],
+    [
+     -13.77,
+     -24.28
+    ],
+    [
+     -10.98,
+     -22.73
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553124",
+   "poly": [
+    [
+     -15.42,
+     -21.35
+    ],
+    [
+     -18.01,
+     -22.8
+    ],
+    [
+     -16.36,
+     -25.73
+    ],
+    [
+     -14.52,
+     -24.75
+    ],
+    [
+     -13.77,
+     -24.28
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553123",
+   "poly": [
+    [
+     -16.36,
+     -25.73
+    ],
+    [
+     -18.6,
+     -26.98
+    ],
+    [
+     -20.25,
+     -24.05
+    ],
+    [
+     -18.01,
+     -22.8
+    ]
+   ],
+   "top": 62.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289553116",
+   "poly": [
+    [
+     -29.97,
+     -28.35
+    ],
+    [
+     -28.91,
+     -30.27
+    ],
+    [
+     -28.36,
+     -31.27
+    ],
+    [
+     -27.86,
+     -32.19
+    ],
+    [
+     -22.72,
+     -29.39
+    ],
+    [
+     -20.44,
+     -28.14
+    ],
+    [
+     -18.6,
+     -26.98
+    ],
+    [
+     -20.25,
+     -24.05
+    ],
+    [
+     -18.01,
+     -22.8
+    ],
+    [
+     -15.42,
+     -21.35
+    ],
+    [
+     -12.63,
+     -19.8
+    ],
+    [
+     -4.3,
+     -15.15
+    ],
+    [
+     -2.65,
+     -18.08
+    ],
+    [
+     -1.62,
+     -17.52
+    ],
+    [
+     -3.68,
+     -13.72
+    ]
+   ],
+   "top": 27.0,
+   "min": 0.0,
+   "areaM2": 69,
+   "roof_shape": "flat",
+   "colour": "#DAD4C2",
+   "roof_colour": "#7A7474",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.06,
+ "partsTopM": 89.0,
+ "wikidata": {
+  "id": "Q6456307",
+  "label": "L.P. Hollander Company Building",
+  "description": "commercial building in Manhattan, New York",
+  "year": "1930",
+  "images": [
+   "3-5 E57 jeh.jpg"
+  ],
+  "commonsCategory": "L. P. Hollander Company Building",
+  "enwiki": "3 East 57th Street"
+ },
+ "wikipedia": {
+  "title": "3 East 57th Street",
+  "infoboxImage": "E 57 St Apr 2021 22.jpg",
+  "infobox": {
+   "architect": "William F. Lamb of Shreve, Lamb & Harmon",
+   "floor_count": "9",
+   "completion_date": "September 25, 1930"
+  },
+  "lead": "3 East 57th Street, originally the L. P. Hollander Company Building, is a nine-story commercial building in the Midtown Manhattan neighborhood of New York City, New York. It is along the northern side of 57th Street, just east of Fifth Avenue. 3 East 57th Street, constructed from 1929 to 1930, was designed by Shreve, Lamb & Harmon in an early Art Deco style.\n\n3 East 57th Street's facade was originally divided vertically into three sections: a two-story base, a six-story shaft, and an attic. While the base has been heavily modified, the remainder of the facade retains its original design, with silver metal spandrels, gray limestone mullions, and a black granite frame. The interior of the building was designed by Jock D. Peters and Elaine Lemaire as a store for the L. P. Hollander Company, a clothing retailer. When completed, the building received an award of architectural merit from the Fifth Avenue Association.\n\nIn late 1929, the L. P. Hollander Company decided to build a store on the site, which then was owned by the Stuyvesant family. The store opened in September 1930 but was occupied by the Hollander Company for less than two years. Afterward, the store was occupied by a succession of other tenants, including a Stouffer's restaurant in the 1940s and 1950s, while the upper stories were used as offices. The interior has been remodeled several times over the years by its subsequent tenants. The New York City Landmarks Preservation Commission designated 3 East 57th Street as an official landmark in 2003, the same year a Yves Saint Laurent store started operating in the building.",
+  "sections": {
+   "Architecture": "3 East 57th Street was designed by William F. Lamb of Shreve, Lamb & Harmon as a nine-story shop building for the L. P. Hollander Company clothing store. The building is about tall. Architecture writer Robert A. M. Stern wrote that, with the building's construction, \"the pendulum of taste had swung definitively toward a Modernist palette\".",
+   "Facade": "The 57th Street facade is the only portion of the building's exterior that is visible from the street. As designed, it was divided vertically into three sections: a two-story base, a six-story shaft, and an attic. It used silver-colored aluminum, gray limestone, and black granite. The windows are brought forward to the facade's surface, rather than being set back. The overall design was intended to give the sense of a \"weightless plane backed only by insulation\", as Stern described the design.\nThe base, comprising the first and second stories, has been heavily altered from its original design. The base was originally clad with silver. There were two small side doors, one for service and another which acted as a fire exit. At the center was a bronze-framed show window that was intended for displaying fashionable outfits. The show window was topped by a stepped frame evocative of a proscenium, and the mezzanine windows above the ground-story windows had small panes. The doors were designed as \"grilles in reverse\", with openings to allow light into the ground story. The first and second stories were modified with white-marble cladding following a 1939 renovation. By the early 2000s, the base had black cladding, serving as an entrance to a store for fashion house Saint Laurent. , Saint Laurent had changed the base's facade to veined white marble.\nThe third through eighth stories remain largely as they were originally designed. Most of the casement windows retain the steel frames "
+  }
+ },
+ "heights": {
+  "layout": 45.5,
+  "osm": 39.9,
+  "parts": 89.0
+ }
+}

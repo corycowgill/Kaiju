@@ -1,0 +1,90 @@
+{
+ "id": "paramount_plaza",
+ "building": "b88",
+ "name": "Paramount Plaza",
+ "address": "1633 Broadway",
+ "replaces": [
+  "b88"
+ ],
+ "heightM": 204.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "grid",
+  "wall": "#1f2023",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -73.0,
+     -5.5
+    ],
+    [
+     -44.0,
+     11.0
+    ],
+    [
+     -41.0,
+     5.5
+    ],
+    [
+     -39.5,
+     8.0
+    ],
+    [
+     44.0,
+     54.0
+    ],
+    [
+     50.0,
+     43.0
+    ],
+    [
+     31.5,
+     32.5
+    ],
+    [
+     43.0,
+     12.0
+    ],
+    [
+     63.0,
+     23.0
+    ],
+    [
+     70.0,
+     9.5
+    ],
+    [
+     -14.5,
+     -37.0
+    ],
+    [
+     -17.5,
+     -37.0
+    ],
+    [
+     -14.5,
+     -42.5
+    ],
+    [
+     -43.5,
+     -58.5
+    ]
+   ],
+   "min": 0,
+   "top": 204.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/137874157",
+  "Wikidata Q2051730",
+  "Wikipedia: Paramount Plaza"
+ ],
+ "review": "Known building: black glass and steel slab."
+}

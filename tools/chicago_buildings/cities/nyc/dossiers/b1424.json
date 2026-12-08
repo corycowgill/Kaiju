@@ -1,0 +1,111 @@
+{
+ "building": "b1424",
+ "name": "Building at 133 East 80th Street",
+ "osmRef": "way/266930863",
+ "layout": {
+  "xz": [
+   411.7,
+   -321.6
+  ],
+  "heightM": 38.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -26.5,
+    1.0
+   ],
+   [
+    -15.0,
+    5.0
+   ],
+   [
+    -16.0,
+    7.0
+   ],
+   [
+    13.5,
+    23.0
+   ],
+   [
+    26.5,
+    -1.0
+   ],
+   [
+    11.0,
+    -9.5
+   ],
+   [
+    3.5,
+    4.0
+   ],
+   [
+    0.5,
+    2.0
+   ],
+   [
+    4.0,
+    -4.0
+   ],
+   [
+    -1.5,
+    -7.0
+   ],
+   [
+    -1.0,
+    -8.5
+   ],
+   [
+    -12.5,
+    -13.0
+   ],
+   [
+    -10.5,
+    -16.5
+   ],
+   [
+    -15.5,
+    -19.5
+   ]
+  ],
+  "areaM2": 1016
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Building at 133 East 80th Street",
+  "addr:housenumber": "133",
+  "addr:street": "East 80th Street",
+  "building": "yes",
+  "height": "57.8",
+  "wikidata": "Q16559137",
+  "heritage": "yes"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q16559137",
+  "label": "133 East 80th Street",
+  "description": "apartment building in Manhattan",
+  "architect": [
+   "Rosario Candela"
+  ],
+  "images": [
+   "133 East 80th St NYC.jpg"
+  ],
+  "commonsCategory": "133 East 80th Street",
+  "enwiki": "133 East 80th Street"
+ },
+ "wikipedia": {
+  "title": "133 East 80th Street",
+  "infoboxImage": "133 East 80th St NYC.jpg",
+  "lead": "133 East 80th Street is a cooperative apartment building on the Upper East Side of Manhattan, New York City, United States. Designed by Rosario Candela, the 15-story building contains elements of the Tudor Revival and Gothic Revival styles. The exterior is made of limestone and brick, and the interior consists of three ground-level stores, a doctor's office, and 20 residential units. The site was acquired in 1929 and the building opened in October 1930. It was added to the National Register of Historic Places in 2010.",
+  "sections": {
+   "Description": "133 East 80th Street is located on the Upper East Side of Manhattan. The site is at 80th Street's northwestern corner with Lexington Avenue, measuring wide on 80th Street to the south and wide on Lexington Avenue to the east. The adjacent buildings on Lexington Avenue are mixed-use 12- to 17-story buildings, along with a church immediately to the southeast. Along 80th Street are 5-story residences, including the East 80th Street Houses immediately across the street, along with 49 East 80th Street and other townhouses one block west.\nThe building was designed by Rosario Candela, a prolific luxury apartment designer in New York City during the mid-1920s, who continued to design buildings after the Wall Street crash of 1929. When 133 East 80th Street was completed, Marcia Davenport of The New Yorker magazine wrote in November 1930 that the building \"has a peculiarly simple sort of charm, and therefore has appealed to some delightful people\". Davenport conversely wrote that the structure was not architecturally outstanding. Over the years, the building has been overlooked because its address did not readily indicate its location in the Manhattan street grid. This contrasted with other addresses such as 200 West 57th Street or 1 East 72nd Street, whose locations could be easily calculated by the Manhattan address algorithm. The architectural historian Christopher Gray retrospectively wrote that the building was among Candela's \"most successful works\".",
+   "Exterior": "The exterior rises 15 stories and has elements of the Tudor Revival and Gothic Revival styles. It generally has sash windows, and the upper stories contain setbacks. The two-story base is clad in limestone and brick, and is divided into five bays on the 80th Street elevation and six bays on the Lexington Avenue elevation. On 80th Street, there is a Tudor entrance arch made of terracotta, with wood-and-glass doors and metal sconces. The Lexington Avenue facade has three storefronts, each containing windows with anthemion cresting, topped by metal marquees. There are rolldown gates in front of the storefronts, and the northernmost bay has a service entrance with a decorative wrought iron door. A cornice runs above the base.\nThe rest of the facade has Gothic Revival decorations including gargoyles, masks, crests, a balcony, and an embrasure. The 3rd to 13th stories form the midsection, which have weathered brick laid in common bond. The corners have limestone quoins which reach down to the 2nd floor, and the windows have moldings similar to those above the 80th Street entrance. On the 3rd and 4th stories, the facade is designed like a piano nobile and has brickwork laid in a diaper pattern. The 4th floor has motifs of jester heads, and there is another terracotta cornice running above the 9th floor.\nThe 12th to 15th stories contain terraces, as well as Gothic arches made of corbel bricks (the arches are absent from the 13th floor). The roof has a water tower enclosure surrounded"
+  }
+ },
+ "heights": {
+  "layout": 38.5,
+  "osm": 57.8
+ }
+}

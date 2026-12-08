@@ -1,0 +1,48 @@
+{
+ "id": "block_b755",
+ "building": "b755",
+ "name": "304 East 45th Street",
+ "address": "304 East 45th Street",
+ "replaces": [
+  "b755"
+ ],
+ "heightM": 66.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     38.0,
+     5.0
+    ],
+    [
+     -24.5,
+     -29.5
+    ],
+    [
+     -37.5,
+     -5.5
+    ],
+    [
+     24.5,
+     29.0
+    ]
+   ],
+   "min": 0,
+   "top": 66.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265516387"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,46 @@
+{
+ "building": "b322",
+ "name": "",
+ "osmRef": "way/265150600",
+ "layout": {
+  "xz": [
+   78.4,
+   -49.3
+  ],
+  "heightM": 123.0,
+  "levels": 34,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -12.5,
+    6.5
+   ],
+   [
+    1.0,
+    14.0
+   ],
+   [
+    12.5,
+    -7.0
+   ],
+   [
+    -1.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 370
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "106",
+  "addr:street": "West 56th Street",
+  "building": "yes",
+  "height": "29.9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 123.0,
+  "osm": 29.9
+ }
+}

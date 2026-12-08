@@ -1,0 +1,697 @@
+{
+ "building": "b695",
+ "name": "",
+ "osmRef": "way/266010389",
+ "layout": {
+  "xz": [
+   143.2,
+   8.9
+  ],
+  "heightM": 72.5,
+  "levels": 20,
+  "heightSource": "nyc:height_roof merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -24.5,
+    -48.0
+   ],
+   [
+    -54.0,
+    5.0
+   ],
+   [
+    11.0,
+    41.0
+   ],
+   [
+    25.5,
+    15.0
+   ],
+   [
+    0.0,
+    0.5
+   ],
+   [
+    5.5,
+    -9.5
+   ],
+   [
+    32.0,
+    5.0
+   ],
+   [
+    27.0,
+    14.5
+   ],
+   [
+    31.0,
+    16.5
+   ],
+   [
+    35.0,
+    9.5
+   ],
+   [
+    39.5,
+    12.0
+   ],
+   [
+    35.5,
+    20.0
+   ],
+   [
+    38.5,
+    21.5
+   ],
+   [
+    53.5,
+    -5.0
+   ]
+  ],
+  "areaM2": 4556
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "95.0",
+  "wikidata": "Q2322983",
+  "wikipedia": "en:St. Regis New York"
+ },
+ "parts": [
+  {
+   "osm": "way/293707619",
+   "poly": [
+    [
+     -13.31,
+     -6.33
+    ],
+    [
+     -14.84,
+     -3.5
+    ],
+    [
+     -17.11,
+     0.51
+    ],
+    [
+     -18.99,
+     3.97
+    ],
+    [
+     -20.59,
+     6.77
+    ],
+    [
+     -39.86,
+     -3.84
+    ],
+    [
+     -38.29,
+     -6.67
+    ],
+    [
+     -34.14,
+     -14.14
+    ],
+    [
+     -32.58,
+     -16.95
+    ]
+   ],
+   "top": 88.0,
+   "min": 0.0,
+   "areaM2": 330,
+   "roof_shape": "gabled",
+   "roof_height": "3",
+   "colour": "#E5D6C3",
+   "roof_colour": "#B5C3B4",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/293707617",
+   "poly": [
+    [
+     -32.58,
+     -16.95
+    ],
+    [
+     -34.14,
+     -14.14
+    ],
+    [
+     -38.29,
+     -6.67
+    ],
+    [
+     -39.86,
+     -3.84
+    ],
+    [
+     -43.02,
+     -5.59
+    ],
+    [
+     -41.44,
+     -8.4
+    ],
+    [
+     -37.29,
+     -15.88
+    ],
+    [
+     -35.74,
+     -18.69
+    ]
+   ],
+   "top": 80.0,
+   "min": 0.0,
+   "areaM2": 54,
+   "roof_shape": "flat",
+   "colour": "#E5D6C3",
+   "roof_colour": "#B5C3B4",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293711530",
+   "poly": [
+    [
+     -13.99,
+     10.42
+    ],
+    [
+     -7.1,
+     14.23
+    ],
+    [
+     0.02,
+     1.46
+    ],
+    [
+     -5.26,
+     -1.47
+    ],
+    [
+     -5.57,
+     -1.63
+    ],
+    [
+     -7.65,
+     2.11
+    ],
+    [
+     -8.95,
+     1.39
+    ],
+    [
+     -10.51,
+     4.17
+    ]
+   ],
+   "top": 68.0,
+   "min": 0.0,
+   "areaM2": 109,
+   "roof_shape": "flat",
+   "colour": "#C3AF96",
+   "roof_colour": "#7B8079",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293711523",
+   "poly": [
+    [
+     0.02,
+     1.46
+    ],
+    [
+     25.65,
+     15.64
+    ],
+    [
+     22.75,
+     20.84
+    ],
+    [
+     18.8,
+     27.93
+    ],
+    [
+     0.32,
+     17.47
+    ],
+    [
+     -4.3,
+     18.08
+    ],
+    [
+     -14.91,
+     12.07
+    ],
+    [
+     -13.99,
+     10.42
+    ],
+    [
+     -10.51,
+     4.17
+    ],
+    [
+     -8.95,
+     1.39
+    ],
+    [
+     -7.65,
+     2.11
+    ],
+    [
+     -5.57,
+     -1.63
+    ],
+    [
+     -5.26,
+     -1.47
+    ]
+   ],
+   "top": 63.6,
+   "min": 0.0,
+   "areaM2": 549,
+   "roof_shape": "flat",
+   "colour": "#C3AF96",
+   "roof_colour": "#7B8079",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293711532",
+   "poly": [
+    [
+     -16.46,
+     14.83
+    ],
+    [
+     -14.91,
+     12.07
+    ],
+    [
+     -4.3,
+     18.08
+    ],
+    [
+     0.32,
+     17.47
+    ],
+    [
+     18.8,
+     27.93
+    ],
+    [
+     17.28,
+     30.65
+    ],
+    [
+     -1.21,
+     20.24
+    ],
+    [
+     -5.82,
+     20.85
+    ]
+   ],
+   "top": 58.0,
+   "min": 0.0,
+   "areaM2": 117,
+   "roof_shape": "flat",
+   "colour": "#C3AF96",
+   "roof_colour": "#7B8079",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293711531",
+   "poly": [
+    [
+     -18.0,
+     17.6
+    ],
+    [
+     -16.46,
+     14.83
+    ],
+    [
+     -5.82,
+     20.85
+    ],
+    [
+     -1.21,
+     20.24
+    ],
+    [
+     17.28,
+     30.65
+    ],
+    [
+     15.74,
+     33.41
+    ],
+    [
+     -2.33,
+     23.31
+    ],
+    [
+     -7.05,
+     23.93
+    ]
+   ],
+   "top": 50.5,
+   "min": 0.0,
+   "areaM2": 121,
+   "roof_shape": "flat",
+   "colour": "#C3AF96",
+   "roof_colour": "#7B8079",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293711528",
+   "poly": [
+    [
+     -19.54,
+     20.36
+    ],
+    [
+     -18.0,
+     17.6
+    ],
+    [
+     -7.05,
+     23.93
+    ],
+    [
+     -2.33,
+     23.31
+    ],
+    [
+     15.74,
+     33.41
+    ],
+    [
+     14.34,
+     35.91
+    ],
+    [
+     -3.8,
+     26.12
+    ],
+    [
+     -8.51,
+     26.73
+    ]
+   ],
+   "top": 45.5,
+   "min": 0.0,
+   "areaM2": 115,
+   "roof_shape": "flat",
+   "colour": "#C3AF96",
+   "roof_colour": "#7B8079",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293711529",
+   "poly": [
+    [
+     -21.4,
+     23.7
+    ],
+    [
+     -9.26,
+     30.42
+    ],
+    [
+     -4.82,
+     29.99
+    ],
+    [
+     12.44,
+     39.31
+    ],
+    [
+     14.34,
+     35.91
+    ],
+    [
+     -3.8,
+     26.12
+    ],
+    [
+     -8.51,
+     26.73
+    ],
+    [
+     -19.54,
+     20.36
+    ]
+   ],
+   "top": 37.0,
+   "min": 0.0,
+   "areaM2": 144,
+   "roof_shape": "flat",
+   "colour": "#C3AF96",
+   "roof_colour": "#7B8079",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293707618",
+   "poly": [
+    [
+     -35.74,
+     -18.69
+    ],
+    [
+     -39.06,
+     -20.52
+    ],
+    [
+     -46.34,
+     -7.42
+    ],
+    [
+     -43.02,
+     -5.59
+    ],
+    [
+     -41.44,
+     -8.4
+    ],
+    [
+     -37.29,
+     -15.88
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 57,
+   "roof_shape": "flat",
+   "colour": "#E5D6C3",
+   "roof_colour": "#B5C3B4",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293711525",
+   "poly": [
+    [
+     -9.26,
+     30.42
+    ],
+    [
+     11.11,
+     41.71
+    ],
+    [
+     12.44,
+     39.31
+    ],
+    [
+     -4.82,
+     29.99
+    ]
+   ],
+   "top": 32.0,
+   "min": 0.0,
+   "areaM2": 56,
+   "roof_shape": "flat",
+   "colour": "#C3AF96",
+   "roof_colour": "#7B8079",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260246222",
+   "poly": [
+    [
+     42.78,
+     15.48
+    ],
+    [
+     41.82,
+     17.2
+    ],
+    [
+     41.76,
+     17.17
+    ],
+    [
+     39.19,
+     21.8
+    ],
+    [
+     43.64,
+     24.27
+    ],
+    [
+     47.19,
+     17.94
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 37,
+   "roof_shape": "flat",
+   "colour": "#445861",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293711527",
+   "poly": [
+    [
+     -22.88,
+     26.36
+    ],
+    [
+     9.62,
+     44.36
+    ],
+    [
+     11.11,
+     41.71
+    ],
+    [
+     -9.26,
+     30.42
+    ],
+    [
+     -21.4,
+     23.7
+    ],
+    [
+     -22.57,
+     25.79
+    ]
+   ],
+   "top": 8.0,
+   "min": 6.0,
+   "areaM2": 113,
+   "roof_shape": "skillion",
+   "roof_height": "2",
+   "material": "glass",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/293711526",
+   "poly": [
+    [
+     -38.29,
+     -6.67
+    ],
+    [
+     -34.14,
+     -14.14
+    ],
+    [
+     -14.84,
+     -3.5
+    ],
+    [
+     -17.11,
+     0.51
+    ],
+    [
+     -18.99,
+     3.97
+    ]
+   ],
+   "top": 90.0,
+   "min": 85.0,
+   "areaM2": 188,
+   "roof_shape": "gabled",
+   "roof_height": "2",
+   "colour": "#E5D6C3",
+   "roof_colour": "#B5C3B4",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/293711524",
+   "poly": [
+    [
+     -37.29,
+     -15.88
+    ],
+    [
+     -41.44,
+     -8.4
+    ],
+    [
+     -38.29,
+     -6.67
+    ],
+    [
+     -34.14,
+     -14.14
+    ]
+   ],
+   "top": 90.0,
+   "min": 87.0,
+   "areaM2": 31,
+   "roof_shape": "gabled",
+   "roof_height": "2",
+   "colour": "#E5D6C3",
+   "roof_colour": "#B5C3B4",
+   "roof_material": "copper"
+  }
+ ],
+ "partsCoverage": 0.37,
+ "partsTopM": 90.0,
+ "wikidata": {
+  "id": "Q2322983",
+  "label": "The St. Regis Hotel",
+  "description": "hotel in Manhattan, New York",
+  "floors": [
+   20
+  ],
+  "year": "1904",
+  "architect": [
+   "Trowbridge & Livingston"
+  ],
+  "images": [
+   "The St. Regis Hotel New York.JPG"
+  ],
+  "commonsCategory": "St. Regis New York",
+  "enwiki": "St. Regis New York"
+ },
+ "wikipedia": {
+  "title": "St. Regis New York",
+  "infoboxImage": "St. Regis New York (55284018005).jpg",
+  "infobox": {
+   "architect": "{{plainlist|",
+   "architectural_style": "Beaux-Arts",
+   "floor_count": "20"
+  },
+  "lead": "y. The hotel was originally developed by John Jacob Astor IV and was completed in 1904 to designs by Trowbridge & Livingston. An annex to the east was designed by Sloan & Robertson and completed in 1927. The hotel is operated by Marriott International and holds Forbes five-star and AAA five-diamond ratings. In addition, it is a New York City designated landmark.\nThe 18-story hotel was designed in the Beaux-Arts style. The facade of the original hotel is made of limestone and is divided into three horizontal sections similar to the components of a column, namely a base, shaft, and capital. The St. Regis required a large amount of mechanical equipment, which was placed on three basement levels. When the St. Regis opened, the interior was extensively decorated in marble and bronze. The first floor contained a restaurant, café, palm court, and hotel office, while the second floor contained a banquet hall, ballroom, and private dining room.\nAstor began constructing the hotel in 1901 and named it after Upper St. Regis Lake in the Adirondack Mountains. The hotel opened on September 4, 1904, and quickly became known as an upscale hostelry. Rudolph Haan operated the hotel from its opening until 1926. Astor's son Vincent Astor sold the St. Regis in 1927 to Benjamin Newton Duke, who developed the annex. After an acrimonious dispute in 1934, Vincent Astor re-acquired the hotel the next year and continued to own it until his death in 1959. The hotel was sold several times in the early 1960s, and Cesar Balsa operated the hotel briefly before the St. Regis joined the Sheraton Hotels and Resorts chain in 1966. The St. Regis has been renovated several times over the years, and it became part of the Marriott chain in 2016. The Qatar Investment Authority bought the hotel building in 2019.",
+  "sections": {
+   "Architecture": "The 18-story French Beaux-Arts style hotel, the tallest in the city when completed, was designed by Trowbridge & Livingston, with interiors by Arnold Constable & Company. Trowbridge & Livingston's original structure occupies the corner of Fifth Avenue and 55th Street. Sloan & Robertson designed the hotel's eastern annex on 55th Street, which was completed in 1927. The Thompson–Starrett Company was the general contractor, and John H. Shipway & Bros. was responsible for the marble work.",
+   "Facade": "The facade of the original hotel is made of limestone and is divided vertically into five bays on Fifth Avenue and ten bays on 55th Street. Similar to other Beaux-Arts buildings, the facade is divided into three horizontal sections similar to the components of a column, namely a base, shaft, and capital. When the hotel was built in the early 1900s, New York City construction codes forbade developers from placing any decorative elements outside their property's lot line. Additionally, the hotel's developers wished to maximize the amount of interior space by placing the facade as close to the lot line as possible. The corner of Fifth Avenue and 55th Street is curved, similar to at 689 Fifth Avenue just to the south. Sloan and Robertson's annex on 55th Street is similarly divided into three horizontal sections.\nAccording to Architecture magazine, Trowbridge & Livingston had \"a great deal of freedom in designing the ornament\". The hotel's decorations were heavily inspired by natural forms, although the St. Regis's facade contains custom balusters, consoles, keystones, and other ornaments. The ornamentation is concentrated at selected locations throughout the facade; at the time of construction, the facade could only be seen from a distance or from immediately outside the hotel. The largest windows are placed on the lower stories, which contained the largest suites in the hotel. Most of the hotel's windows are of the same design, with two movable casements topped by a transom. The",
+   "Landmark designations": "The New York City Landmarks Preservation Commission (LPC) had considered designating the St. Regis Hotel as an official city landmark in 1966. The LPC again considered designating the St. Regis as a landmark in 1985. Although Sheraton did not express an opinion on whether the hotel should be landmarked, the LPC designated the St. Regis as a New York City landmark on November 1, 1988. During that decade, preservationists had proposed designating the St. Regis as a contributing property to a planned historic district along the midtown section of Fifth Avenue. The historic district was never created."
+  }
+ },
+ "heights": {
+  "layout": 72.5,
+  "osm": 95.0,
+  "parts": 90.0
+ }
+}

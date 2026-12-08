@@ -1,0 +1,191 @@
+{
+ "building": "b1110",
+ "name": "The Red Flame",
+ "osmRef": "way/266170809",
+ "layout": {
+  "xz": [
+   7.2,
+   115.2
+  ],
+  "heightM": 50.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    1.5,
+    36.0
+   ],
+   [
+    29.5,
+    -18.0
+   ],
+   [
+    -2.0,
+    -36.0
+   ],
+   [
+    -31.5,
+    18.0
+   ]
+  ],
+  "areaM2": 2259
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Red Flame",
+  "addr:housenumber": "67",
+  "addr:street": "West 44th Street",
+  "building": "yes",
+  "start_date": "1926",
+  "website": "https://www.theredflamediner.com/",
+  "amenity": "fast_food"
+ },
+ "parts": [
+  {
+   "osm": "way/303732295",
+   "poly": [
+    [
+     -15.68,
+     2.17
+    ],
+    [
+     12.63,
+     17.69
+    ],
+    [
+     3.19,
+     34.76
+    ],
+    [
+     -11.61,
+     26.69
+    ],
+    [
+     -18.35,
+     22.91
+    ],
+    [
+     -16.34,
+     19.35
+    ],
+    [
+     -23.21,
+     15.5
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 599,
+   "roof_shape": "flat",
+   "colour": "#A3B1B2",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/303732286",
+   "poly": [
+    [
+     1.86,
+     37.11
+    ],
+    [
+     -12.94,
+     29.05
+    ],
+    [
+     -11.61,
+     26.69
+    ],
+    [
+     3.19,
+     34.76
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 46,
+   "roof_shape": "flat",
+   "colour": "#A3B1B2",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/303732289",
+   "poly": [
+    [
+     -15.68,
+     2.17
+    ],
+    [
+     -20.66,
+     -0.62
+    ],
+    [
+     -31.53,
+     18.62
+    ],
+    [
+     -12.94,
+     29.05
+    ],
+    [
+     -11.61,
+     26.69
+    ],
+    [
+     -18.35,
+     22.91
+    ],
+    [
+     -16.34,
+     19.35
+    ],
+    [
+     -23.21,
+     15.5
+    ]
+   ],
+   "top": 67.0,
+   "min": 0.0,
+   "areaM2": 201,
+   "roof_shape": "flat",
+   "colour": "#A3B1B2",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/303732284",
+   "poly": [
+    [
+     -4.99,
+     8.69
+    ],
+    [
+     11.67,
+     17.84
+    ],
+    [
+     6.96,
+     26.34
+    ],
+    [
+     -9.7,
+     17.2
+    ]
+   ],
+   "top": 79.2,
+   "min": 75.0,
+   "areaM2": 185,
+   "roof_shape": "flat",
+   "colour": "#A3B1B2",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.37,
+ "partsTopM": 79.2,
+ "heights": {
+  "layout": 50.5,
+  "parts": 79.2
+ }
+}

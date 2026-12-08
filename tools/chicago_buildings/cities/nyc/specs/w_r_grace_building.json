@@ -1,0 +1,112 @@
+{
+ "id": "w_r_grace_building",
+ "building": "b101",
+ "name": "W. R. Grace Building",
+ "address": "1114 6th Avenue",
+ "replaces": [
+  "b101"
+ ],
+ "heightM": 192.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#e6e2d8",
+  "glass": "#30363c",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     18.85,
+     31.85
+    ],
+    [
+     36.78,
+     -0.37
+    ],
+    [
+     -19.91,
+     -31.69
+    ],
+    [
+     -28.14,
+     -16.86
+    ],
+    [
+     -31.93,
+     -10.08
+    ],
+    [
+     -36.99,
+     -0.98
+    ],
+    [
+     -37.84,
+     0.53
+    ]
+   ],
+   "min": 0.0,
+   "top": 192.0
+  },
+  {
+   "poly": [
+    [
+     -43.03,
+     9.85
+    ],
+    [
+     -37.84,
+     0.53
+    ],
+    [
+     18.85,
+     31.85
+    ],
+    [
+     15.26,
+     37.98
+    ],
+    [
+     13.52,
+     41.1
+    ]
+   ],
+   "min": 0.0,
+   "top": 70.0
+  },
+  {
+   "poly": [
+    [
+     -19.91,
+     -31.69
+    ],
+    [
+     -15.06,
+     -40.42
+    ],
+    [
+     41.66,
+     -9.19
+    ],
+    [
+     36.78,
+     -0.37
+    ]
+   ],
+   "min": 0.0,
+   "top": 70.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266170792",
+  "Wikidata Q685377",
+  "Wikipedia: W. R. Grace Building"
+ ],
+ "review": "Known building: white travertine piers, dark glass."
+}

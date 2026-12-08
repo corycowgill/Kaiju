@@ -1,0 +1,95 @@
+{
+ "building": "b1467",
+ "name": "The Hawthorne",
+ "osmRef": "way/265461381",
+ "layout": {
+  "xz": [
+   248.3,
+   85.3
+  ],
+  "heightM": 37.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -3.0,
+    -35.5
+   ],
+   [
+    -20.5,
+    -45.5
+   ],
+   [
+    -25.5,
+    -36.5
+   ],
+   [
+    -27.5,
+    -37.0
+   ],
+   [
+    -33.5,
+    -18.0
+   ],
+   [
+    -17.5,
+    -8.5
+   ],
+   [
+    -33.5,
+    -17.5
+   ],
+   [
+    -47.5,
+    5.0
+   ],
+   [
+    -32.0,
+    16.5
+   ],
+   [
+    -4.0,
+    29.5
+   ],
+   [
+    9.0,
+    5.5
+   ],
+   [
+    37.0,
+    18.5
+   ],
+   [
+    50.5,
+    -6.5
+   ],
+   [
+    37.5,
+    -13.5
+   ],
+   [
+    35.5,
+    -10.0
+   ],
+   [
+    -5.0,
+    -32.0
+   ]
+  ],
+  "areaM2": 3627
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Hawthorne",
+  "addr:housenumber": "211",
+  "addr:street": "East 53rd Street",
+  "building": "apartments",
+  "height": "36.9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 37.0,
+  "osm": 36.9
+ }
+}

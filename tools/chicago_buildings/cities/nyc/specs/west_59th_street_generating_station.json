@@ -1,0 +1,50 @@
+{
+ "id": "west_59th_street_generating_station",
+ "building": "b1039",
+ "name": "West 59th Street Generating Station",
+ "address": "",
+ "replaces": [
+  "b1039"
+ ],
+ "heightM": 53.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8a5a46",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -92.0,
+     -85.0
+    ],
+    [
+     -121.5,
+     -32.0
+    ],
+    [
+     91.5,
+     86.5
+    ],
+    [
+     121.5,
+     32.5
+    ]
+   ],
+   "min": 0,
+   "top": 53.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269210910",
+  "Wikidata Q5973624",
+  "Wikipedia: IRT Powerhouse"
+ ],
+ "review": "Known building: brick power station."
+}

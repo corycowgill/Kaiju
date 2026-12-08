@@ -1,0 +1,137 @@
+{
+ "id": "block_b1520",
+ "building": "b1520",
+ "name": "11 West 69th Street",
+ "address": "11 West 69th Street",
+ "replaces": [
+  "b1520"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -9.0,
+     -0.5
+    ],
+    [
+     -8.5,
+     -2.5
+    ],
+    [
+     -10.0,
+     -3.5
+    ],
+    [
+     -8.0,
+     -7.0
+    ],
+    [
+     -4.0,
+     -5.5
+    ],
+    [
+     1.0,
+     -15.0
+    ],
+    [
+     -10.0,
+     -20.5
+    ],
+    [
+     -15.0,
+     -11.5
+    ],
+    [
+     -11.0,
+     -9.5
+    ],
+    [
+     -14.5,
+     -3.5
+    ],
+    [
+     -18.0,
+     -5.5
+    ],
+    [
+     -22.5,
+     3.0
+    ],
+    [
+     4.5,
+     17.5
+    ],
+    [
+     5.0,
+     15.5
+    ],
+    [
+     10.5,
+     18.5
+    ],
+    [
+     19.5,
+     2.0
+    ],
+    [
+     17.0,
+     1.0
+    ],
+    [
+     19.5,
+     -3.5
+    ],
+    [
+     16.5,
+     -5.0
+    ],
+    [
+     9.0,
+     8.5
+    ],
+    [
+     5.5,
+     6.0
+    ],
+    [
+     7.5,
+     2.5
+    ],
+    [
+     9.0,
+     3.5
+    ],
+    [
+     14.5,
+     -6.5
+    ],
+    [
+     3.0,
+     -13.0
+    ],
+    [
+     -4.0,
+     1.0
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269229980",
+  "Wikidata Q57452502"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

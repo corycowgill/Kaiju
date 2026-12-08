@@ -1,0 +1,77 @@
+{
+ "building": "b133",
+ "name": "780 Third Avenue",
+ "osmRef": "way/265884399",
+ "layout": {
+  "xz": [
+   187.9,
+   144.1
+  ],
+  "heightM": 173.0,
+  "levels": 48,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -23.5,
+    15.0
+   ],
+   [
+    -18.0,
+    18.5
+   ],
+   [
+    -13.0,
+    8.0
+   ],
+   [
+    5.5,
+    18.0
+   ],
+   [
+    24.0,
+    -14.5
+   ],
+   [
+    6.0,
+    -24.5
+   ],
+   [
+    -3.0,
+    -8.5
+   ],
+   [
+    -9.0,
+    -11.5
+   ]
+  ],
+  "areaM2": 965
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "780 Third Avenue",
+  "addr:housenumber": "780",
+  "addr:street": "3rd Avenue",
+  "building": "office",
+  "height": "174",
+  "building:levels": "50",
+  "start_date": "1984",
+  "building:colour": "#88504E",
+  "roof:shape": "flat",
+  "wikidata": "Q59402746"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q59402746",
+  "label": "780 Third Avenue",
+  "description": null,
+  "images": [
+   "49th St 3rd Av td 01 - 780 Third Avenue.jpg"
+  ],
+  "commonsCategory": "780 Third Avenue"
+ },
+ "heights": {
+  "layout": 173.0,
+  "osm": 174.0
+ }
+}

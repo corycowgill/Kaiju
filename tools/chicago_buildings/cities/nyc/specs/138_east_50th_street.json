@@ -1,0 +1,67 @@
+{
+ "id": "138_east_50th_street",
+ "building": "b65",
+ "name": "138 East 50th Street",
+ "address": "138 East 50th Street",
+ "replaces": [
+  "b65"
+ ],
+ "heightM": 245.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     19.0,
+     -2.0
+    ],
+    [
+     9.5,
+     -7.0
+    ],
+    [
+     4.5,
+     -11.5
+    ],
+    [
+     5.5,
+     -13.5
+    ],
+    [
+     -6.0,
+     -21.0
+    ],
+    [
+     -21.0,
+     6.0
+    ],
+    [
+     1.0,
+     18.0
+    ],
+    [
+     5.0,
+     11.0
+    ],
+    [
+     10.0,
+     14.0
+    ]
+   ],
+   "min": 0,
+   "top": 245.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265884366"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

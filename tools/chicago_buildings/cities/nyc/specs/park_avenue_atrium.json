@@ -1,0 +1,156 @@
+{
+ "id": "park_avenue_atrium",
+ "building": "b595",
+ "name": "Park Avenue Atrium",
+ "address": "",
+ "replaces": [
+  "b595"
+ ],
+ "heightM": 93.3,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#d0cbc0",
+  "glass": "#4a5660",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -6.27,
+     -38.0
+    ],
+    [
+     -35.64,
+     15.18
+    ],
+    [
+     30.03,
+     51.19
+    ],
+    [
+     59.55,
+     -2.03
+    ]
+   ],
+   "min": 0.0,
+   "top": 79.0
+  },
+  {
+   "poly": [
+    [
+     -6.27,
+     -38.0
+    ],
+    [
+     -13.74,
+     -42.09
+    ],
+    [
+     -43.1,
+     11.09
+    ],
+    [
+     -35.64,
+     15.18
+    ]
+   ],
+   "min": 0.0,
+   "top": 25.0
+  },
+  {
+   "poly": [
+    [
+     -27.59,
+     2.13
+    ],
+    [
+     -18.14,
+     7.32
+    ],
+    [
+     -21.02,
+     12.55
+    ],
+    [
+     0.41,
+     24.3
+    ],
+    [
+     3.19,
+     19.26
+    ],
+    [
+     4.87,
+     16.22
+    ],
+    [
+     25.01,
+     27.26
+    ],
+    [
+     38.3,
+     3.19
+    ],
+    [
+     41.32,
+     -2.28
+    ],
+    [
+     20.83,
+     -13.5
+    ],
+    [
+     17.93,
+     -8.25
+    ],
+    [
+     -12.61,
+     -24.99
+    ]
+   ],
+   "min": 79.0,
+   "top": 93.3
+  },
+  {
+   "poly": [
+    [
+     38.3,
+     3.19
+    ],
+    [
+     25.01,
+     27.26
+    ],
+    [
+     4.87,
+     16.22
+    ],
+    [
+     3.19,
+     19.26
+    ],
+    [
+     29.59,
+     33.73
+    ],
+    [
+     44.56,
+     6.62
+    ]
+   ],
+   "min": 79.0,
+   "top": 83.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/42500768"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

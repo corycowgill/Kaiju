@@ -1,0 +1,52 @@
+{
+ "building": "b1006",
+ "name": "",
+ "osmRef": "way/266149367",
+ "layout": {
+  "xz": [
+   -96.0,
+   79.8
+  ],
+  "heightM": 55.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    11.5,
+    -11.0
+   ],
+   [
+    8.0,
+    -4.0
+   ],
+   [
+    -23.0,
+    -21.5
+   ],
+   [
+    -34.0,
+    -1.5
+   ],
+   [
+    19.0,
+    28.0
+   ],
+   [
+    34.0,
+    1.5
+   ]
+  ],
+  "areaM2": 1578
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "55.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 55.0,
+  "osm": 55.0
+ }
+}

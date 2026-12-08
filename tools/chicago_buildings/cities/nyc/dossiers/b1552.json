@@ -1,0 +1,52 @@
+{
+ "building": "b1552",
+ "name": "Frank 57 West",
+ "osmRef": "way/269210913",
+ "layout": {
+  "xz": [
+   -145.3,
+   -211.7
+  ],
+  "heightM": 34.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -40.5,
+    -5.0
+   ],
+   [
+    26.0,
+    31.5
+   ],
+   [
+    40.5,
+    5.5
+   ],
+   [
+    -26.0,
+    -31.5
+   ]
+  ],
+  "areaM2": 2278
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Frank 57 West",
+  "addr:housenumber": "600",
+  "addr:street": "West 58th Street",
+  "building": "apartments",
+  "height": "33.8",
+  "building:levels": "10",
+  "start_date": "2016",
+  "building:colour": "#55563E",
+  "roof:shape": "flat",
+  "website": "https://www.frank57west.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 34.5,
+  "osm": 33.8
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "block_b352",
+ "building": "b352",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b352"
+ ],
+ "heightM": 118.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#9f9c96",
+  "glass": "#3a444c",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.5,
+     -24.5
+    ],
+    [
+     -26.5,
+     3.5
+    ],
+    [
+     5.0,
+     20.0
+    ],
+    [
+     25.5,
+     1.0
+    ],
+    [
+     -11.5,
+     -21.5
+    ],
+    [
+     -10.5,
+     -23.0
+    ]
+   ],
+   "min": 0,
+   "top": 118.0
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,112 @@
+{
+ "id": "lincoln_guild",
+ "building": "b977",
+ "name": "Lincoln Guild",
+ "address": "303 West 66th Street",
+ "replaces": [
+  "b977"
+ ],
+ "heightM": 56.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c1b994",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.5,
+     -12.0
+    ],
+    [
+     -10.0,
+     -30.5
+    ],
+    [
+     -22.5,
+     -37.5
+    ],
+    [
+     -43.0,
+     -1.0
+    ],
+    [
+     -30.5,
+     6.0
+    ],
+    [
+     -23.0,
+     -7.0
+    ],
+    [
+     -18.0,
+     -4.5
+    ],
+    [
+     -20.5,
+     0.0
+    ],
+    [
+     10.5,
+     17.0
+    ],
+    [
+     13.0,
+     12.5
+    ],
+    [
+     18.0,
+     15.5
+    ],
+    [
+     10.0,
+     30.0
+    ],
+    [
+     23.0,
+     37.0
+    ],
+    [
+     43.5,
+     -0.5
+    ],
+    [
+     31.0,
+     -8.0
+    ],
+    [
+     20.5,
+     11.0
+    ],
+    [
+     15.5,
+     8.0
+    ],
+    [
+     17.5,
+     4.5
+    ],
+    [
+     -13.5,
+     -13.0
+    ],
+    [
+     -15.0,
+     -9.0
+    ]
+   ],
+   "min": 0,
+   "top": 56.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269233525"
+ ],
+ "review": "OSM colour #C1B994, material brick."
+}

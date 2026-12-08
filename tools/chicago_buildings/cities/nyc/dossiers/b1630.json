@@ -1,0 +1,63 @@
+{
+ "building": "b1630",
+ "name": "Park South",
+ "osmRef": "way/265147943",
+ "layout": {
+  "xz": [
+   89.3,
+   -81.7
+  ],
+  "heightM": 31.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    14.5,
+    -9.5
+   ],
+   [
+    0.5,
+    -17.5
+   ],
+   [
+    -3.5,
+    -10.0
+   ],
+   [
+    0.0,
+    -8.5
+   ],
+   [
+    -12.0,
+    11.0
+   ],
+   [
+    -6.5,
+    14.0
+   ],
+   [
+    -5.0,
+    11.0
+   ],
+   [
+    1.0,
+    14.5
+   ]
+  ],
+  "areaM2": 394
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Park South",
+  "addr:housenumber": "120",
+  "addr:street": "West 58th Street",
+  "building": "yes",
+  "height": "31.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 31.5,
+  "osm": 31.8
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "building": "b1095",
+ "name": "",
+ "osmRef": "way/266010341",
+ "layout": {
+  "xz": [
+   66.2,
+   144.6
+  ],
+  "heightM": 51.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -24.0,
+    -30.0
+   ],
+   [
+    -26.5,
+    -29.0
+   ],
+   [
+    -36.0,
+    -11.5
+   ],
+   [
+    -10.0,
+    2.5
+   ],
+   [
+    -14.0,
+    9.0
+   ],
+   [
+    25.5,
+    31.0
+   ],
+   [
+    40.0,
+    5.0
+   ]
+  ],
+  "areaM2": 1977
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "545",
+  "addr:street": "5th Avenue",
+  "building": "commercial",
+  "height": "53.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 51.0,
+  "osm": 53.0
+ }
+}

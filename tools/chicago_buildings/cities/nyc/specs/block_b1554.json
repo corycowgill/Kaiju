@@ -1,0 +1,194 @@
+{
+ "id": "block_b1554",
+ "building": "b1554",
+ "name": "32 East 74th Street",
+ "address": "32 East 74th Street",
+ "replaces": [
+  "b1554"
+ ],
+ "heightM": 34.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -44.5,
+     -42.0
+    ],
+    [
+     -58.5,
+     -20.5
+    ],
+    [
+     -41.0,
+     -11.0
+    ],
+    [
+     -38.0,
+     -16.5
+    ],
+    [
+     -34.0,
+     -14.0
+    ],
+    [
+     -37.0,
+     -8.5
+    ],
+    [
+     -31.5,
+     -5.5
+    ],
+    [
+     -29.5,
+     -9.5
+    ],
+    [
+     -18.5,
+     -5.0
+    ],
+    [
+     -17.5,
+     -6.5
+    ],
+    [
+     -7.0,
+     -0.5
+    ],
+    [
+     -5.5,
+     1.0
+    ],
+    [
+     -11.0,
+     10.5
+    ],
+    [
+     -2.5,
+     17.0
+    ],
+    [
+     -0.5,
+     13.0
+    ],
+    [
+     3.0,
+     15.0
+    ],
+    [
+     6.5,
+     9.0
+    ],
+    [
+     10.0,
+     11.0
+    ],
+    [
+     6.0,
+     18.0
+    ],
+    [
+     9.5,
+     20.5
+    ],
+    [
+     13.0,
+     15.0
+    ],
+    [
+     18.5,
+     18.0
+    ],
+    [
+     23.5,
+     9.0
+    ],
+    [
+     26.0,
+     10.5
+    ],
+    [
+     20.0,
+     21.5
+    ],
+    [
+     30.5,
+     27.0
+    ],
+    [
+     35.5,
+     18.0
+    ],
+    [
+     42.5,
+     22.0
+    ],
+    [
+     35.5,
+     34.5
+    ],
+    [
+     47.0,
+     41.0
+    ],
+    [
+     60.5,
+     17.0
+    ],
+    [
+     7.5,
+     -13.0
+    ],
+    [
+     1.5,
+     -15.5
+    ],
+    [
+     1.0,
+     -14.0
+    ],
+    [
+     -15.5,
+     -23.0
+    ],
+    [
+     -14.5,
+     -25.0
+    ],
+    [
+     -19.0,
+     -28.0
+    ],
+    [
+     -20.0,
+     -26.5
+    ],
+    [
+     -25.5,
+     -29.0
+    ],
+    [
+     -24.5,
+     -31.0
+    ]
+   ],
+   "min": 0,
+   "top": 34.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266894718",
+  "Wikidata Q60761270",
+  "Wikipedia: Raymond C. and Mildred Kramer House"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

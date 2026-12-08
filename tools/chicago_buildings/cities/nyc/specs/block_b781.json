@@ -1,0 +1,72 @@
+{
+ "id": "block_b781",
+ "building": "b781",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b781"
+ ],
+ "heightM": 54.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -48.5,
+     -14.5
+    ],
+    [
+     -35.0,
+     -7.0
+    ],
+    [
+     -34.0,
+     -12.5
+    ],
+    [
+     -30.5,
+     -17.0
+    ],
+    [
+     -4.5,
+     -2.5
+    ],
+    [
+     -18.0,
+     24.5
+    ],
+    [
+     28.5,
+     50.5
+    ],
+    [
+     58.0,
+     -3.0
+    ],
+    [
+     -28.5,
+     -50.5
+    ]
+   ],
+   "min": 0,
+   "top": 54.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265149286",
+  "Wikidata Q7894605",
+  "Wikipedia: University Club of New York"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

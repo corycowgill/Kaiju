@@ -1,0 +1,90 @@
+{
+ "id": "building_at_133_east_80th_street",
+ "building": "b1424",
+ "name": "Building at 133 East 80th Street",
+ "address": "133 East 80th Street",
+ "replaces": [
+  "b1424"
+ ],
+ "heightM": 38.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.5,
+     1.0
+    ],
+    [
+     -15.0,
+     5.0
+    ],
+    [
+     -16.0,
+     7.0
+    ],
+    [
+     13.5,
+     23.0
+    ],
+    [
+     26.5,
+     -1.0
+    ],
+    [
+     11.0,
+     -9.5
+    ],
+    [
+     3.5,
+     4.0
+    ],
+    [
+     0.5,
+     2.0
+    ],
+    [
+     4.0,
+     -4.0
+    ],
+    [
+     -1.5,
+     -7.0
+    ],
+    [
+     -1.0,
+     -8.5
+    ],
+    [
+     -12.5,
+     -13.0
+    ],
+    [
+     -10.5,
+     -16.5
+    ],
+    [
+     -15.5,
+     -19.5
+    ]
+   ],
+   "min": 0,
+   "top": 38.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266930863",
+  "Wikidata Q16559137",
+  "Wikipedia: 133 East 80th Street"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

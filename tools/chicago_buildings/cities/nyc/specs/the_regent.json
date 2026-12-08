@@ -1,0 +1,120 @@
+{
+ "id": "the_regent",
+ "building": "b515",
+ "name": "The Regent",
+ "address": "45 West 60th Street",
+ "replaces": [
+  "b515"
+ ],
+ "heightM": 110.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc4a8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -9.88,
+     -6.74
+    ],
+    [
+     -0.88,
+     -2.02
+    ],
+    [
+     -5.39,
+     6.53
+    ],
+    [
+     -14.4,
+     1.82
+    ]
+   ],
+   "min": 0.0,
+   "top": 110.0
+  },
+  {
+   "poly": [
+    [
+     -8.23,
+     -21.78
+    ],
+    [
+     8.18,
+     -12.74
+    ],
+    [
+     1.35,
+     0.22
+    ],
+    [
+     15.28,
+     7.95
+    ],
+    [
+     6.48,
+     23.92
+    ],
+    [
+     -24.12,
+     7.06
+    ],
+    [
+     -14.34,
+     -10.7
+    ],
+    [
+     -11.17,
+     -16.44
+    ]
+   ],
+   "min": 0.0,
+   "top": 94.3
+  },
+  {
+   "poly": [
+    [
+     8.18,
+     -12.74
+    ],
+    [
+     10.37,
+     -11.53
+    ],
+    [
+     12.57,
+     -10.32
+    ],
+    [
+     9.76,
+     -5.24
+    ],
+    [
+     19.57,
+     0.17
+    ],
+    [
+     15.28,
+     7.95
+    ],
+    [
+     1.35,
+     0.22
+    ]
+   ],
+   "min": 0.0,
+   "top": 6.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265344258"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

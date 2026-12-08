@@ -1,0 +1,62 @@
+{
+ "id": "the_knickerbocker_hotel",
+ "building": "b886",
+ "name": "The Knickerbocker Hotel",
+ "address": "6 Times Square",
+ "replaces": [
+  "b886"
+ ],
+ "heightM": 67.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.0,
+     19.0
+    ],
+    [
+     14.0,
+     41.5
+    ],
+    [
+     16.5,
+     37.5
+    ],
+    [
+     27.5,
+     17.0
+    ],
+    [
+     20.5,
+     13.0
+    ],
+    [
+     35.5,
+     -14.0
+    ],
+    [
+     -13.5,
+     -41.5
+    ]
+   ],
+   "min": 0,
+   "top": 67.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265302168",
+  "Wikidata Q4642538",
+  "Wikipedia: The Knickerbocker Hotel"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

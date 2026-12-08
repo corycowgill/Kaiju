@@ -1,0 +1,55 @@
+{
+ "building": "b170",
+ "name": "Hotel Riu Plaza Manhattan Times Square",
+ "osmRef": "way/266170769",
+ "layout": {
+  "xz": [
+   -6.6,
+   56.7
+  ],
+  "heightM": 158.5,
+  "levels": 44,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -8.5,
+    -22.5
+   ],
+   [
+    -23.5,
+    5.0
+   ],
+   [
+    8.5,
+    22.5
+   ],
+   [
+    23.5,
+    -4.5
+   ]
+  ],
+  "areaM2": 1138
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hotel Riu Plaza Manhattan Times Square",
+  "addr:housenumber": "145",
+  "addr:street": "West 47th Street",
+  "building": "yes",
+  "height": "158.5",
+  "wikidata": "Q136498781",
+  "website": "https://www.riu.com/en/hotel/united-states/new-york/hotel-riu-plaza-manhattan-times-square",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q136498781",
+  "label": "Hotel Riu Plaza Manhattan Times Square",
+  "description": "hotel in Manhattan, New York, United States"
+ },
+ "heights": {
+  "layout": 158.5,
+  "osm": 158.5
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "id": "block_b782",
+ "building": "b782",
+ "name": "1434 3rd Avenue",
+ "address": "1434 3rd Avenue",
+ "replaces": [
+  "b782"
+ ],
+ "heightM": 65.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.5,
+     9.0
+    ],
+    [
+     18.5,
+     -11.0
+    ],
+    [
+     15.5,
+     -13.0
+    ],
+    [
+     16.5,
+     -15.0
+    ],
+    [
+     7.5,
+     -20.0
+    ],
+    [
+     6.5,
+     -18.0
+    ],
+    [
+     -5.0,
+     -24.5
+    ],
+    [
+     -16.0,
+     -4.0
+    ],
+    [
+     -0.5,
+     4.5
+    ],
+    [
+     -1.5,
+     6.0
+    ],
+    [
+     -13.0,
+     -0.5
+    ],
+    [
+     -20.0,
+     12.5
+    ],
+    [
+     4.0,
+     26.0
+    ],
+    [
+     12.0,
+     11.5
+    ]
+   ],
+   "min": 0,
+   "top": 65.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266927197"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

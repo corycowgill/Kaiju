@@ -1,0 +1,44 @@
+{
+ "building": "b423",
+ "name": "",
+ "osmRef": "way/266877962",
+ "layout": {
+  "xz": [
+   379.8,
+   -153.5
+  ],
+  "heightM": 107.0,
+  "levels": 30,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    22.0,
+    -15.0
+   ],
+   [
+    1.0,
+    -26.5
+   ],
+   [
+    -22.0,
+    15.5
+   ],
+   [
+    -1.5,
+    27.0
+   ]
+  ],
+  "areaM2": 1139
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "apartments",
+  "height": "107.2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 107.0,
+  "osm": 107.2
+ }
+}

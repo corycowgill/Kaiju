@@ -1,0 +1,79 @@
+{
+ "building": "b814",
+ "name": "",
+ "osmRef": "way/264671929",
+ "layout": {
+  "xz": [
+   -260.1,
+   259.5
+  ],
+  "heightM": 63.5,
+  "levels": 18,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    6.0,
+    -19.0
+   ],
+   [
+    -1.0,
+    -8.5
+   ],
+   [
+    -14.0,
+    -15.5
+   ],
+   [
+    -20.5,
+    -3.5
+   ],
+   [
+    -10.5,
+    2.0
+   ],
+   [
+    -16.0,
+    15.0
+   ],
+   [
+    -6.5,
+    20.5
+   ],
+   [
+    1.5,
+    9.0
+   ],
+   [
+    14.0,
+    15.5
+   ],
+   [
+    20.5,
+    3.0
+   ],
+   [
+    11.0,
+    -2.0
+   ],
+   [
+    15.5,
+    -13.5
+   ]
+  ],
+  "areaM2": 874
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "apartments",
+  "height": "63.6",
+  "building:colour": "#9A8E80",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 63.5,
+  "osm": 63.6
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "building": "b831",
+ "name": "The Revere",
+ "osmRef": "way/265441632",
+ "layout": {
+  "xz": [
+   319.0,
+   125.4
+  ],
+  "heightM": 62.5,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -2.0,
+    -5.0
+   ],
+   [
+    3.0,
+    -11.0
+   ],
+   [
+    15.5,
+    -6.0
+   ],
+   [
+    22.5,
+    -18.5
+   ],
+   [
+    -8.5,
+    -36.0
+   ],
+   [
+    -20.5,
+    -15.0
+   ],
+   [
+    -24.0,
+    -17.0
+   ],
+   [
+    -39.0,
+    9.5
+   ],
+   [
+    -12.5,
+    24.0
+   ],
+   [
+    -11.5,
+    22.0
+   ],
+   [
+    13.5,
+    37.5
+   ],
+   [
+    27.5,
+    12.0
+   ],
+   [
+    22.0,
+    9.0
+   ],
+   [
+    18.0,
+    15.5
+   ],
+   [
+    -10.0,
+    0.0
+   ],
+   [
+    -13.0,
+    -4.5
+   ],
+   [
+    -10.5,
+    -9.5
+   ]
+  ],
+  "areaM2": 2192
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Revere",
+  "building": "apartments",
+  "height": "87.5",
+  "building:levels": "31",
+  "building:colour": "#7D6957",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/265441632",
+   "poly": [
+    [
+     15.44,
+     -4.94
+    ],
+    [
+     6.49,
+     -9.9
+    ],
+    [
+     5.81,
+     -8.68
+    ],
+    [
+     2.89,
+     -10.3
+    ],
+    [
+     -0.87,
+     -3.5
+    ],
+    [
+     -10.33,
+     -8.74
+    ],
+    [
+     -20.14,
+     -14.19
+    ],
+    [
+     -8.58,
+     -35.03
+    ],
+    [
+     22.56,
+     -17.76
+    ]
+   ],
+   "top": 87.5,
+   "min": 0.0,
+   "areaM2": 729,
+   "roof_shape": "flat",
+   "colour": "#7D6957",
+   "material": "brick",
+   "roof_material": "concrete",
+   "name": "The Revere"
+  },
+  {
+   "osm": "way/293829463",
+   "poly": [
+    [
+     26.2,
+     17.84
+    ],
+    [
+     24.29,
+     18.72
+    ],
+    [
+     25.11,
+     17.24
+    ]
+   ],
+   "top": 110.8,
+   "min": 85.0,
+   "areaM2": 1,
+   "roof_shape": "flat",
+   "colour": "#BBB4A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293829894",
+   "poly": [
+    [
+     -4.39,
+     -17.27
+    ],
+    [
+     -1.73,
+     -22.04
+    ],
+    [
+     6.48,
+     -17.48
+    ],
+    [
+     3.82,
+     -12.72
+    ]
+   ],
+   "top": 97.0,
+   "min": 87.5,
+   "areaM2": 51,
+   "roof_shape": "flat",
+   "colour": "#7D6957",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.33,
+ "partsTopM": 110.8,
+ "heights": {
+  "layout": 62.5,
+  "osm": 87.5,
+  "parts": 110.8
+ }
+}

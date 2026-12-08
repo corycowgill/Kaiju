@@ -1,0 +1,129 @@
+{
+ "building": "b948",
+ "name": "",
+ "osmRef": "way/266010314",
+ "layout": {
+  "xz": [
+   133.3,
+   18.1
+  ],
+  "heightM": 57.5,
+  "levels": 16,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    13.0,
+    5.5
+   ],
+   [
+    7.5,
+    18.5
+   ],
+   [
+    8.5,
+    20.5
+   ],
+   [
+    15.5,
+    23.0
+   ],
+   [
+    29.0,
+    -1.5
+   ],
+   [
+    19.5,
+    -6.5
+   ],
+   [
+    15.5,
+    0.5
+   ],
+   [
+    13.5,
+    -0.5
+   ],
+   [
+    17.5,
+    -7.5
+   ],
+   [
+    -14.0,
+    -25.0
+   ],
+   [
+    -28.5,
+    2.0
+   ],
+   [
+    4.5,
+    20.0
+   ],
+   [
+    6.0,
+    17.5
+   ],
+   [
+    2.0,
+    15.5
+   ],
+   [
+    6.5,
+    7.0
+   ],
+   [
+    4.0,
+    5.5
+   ],
+   [
+    6.0,
+    1.5
+   ]
+  ],
+  "areaM2": 1355
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "4",
+  "addr:street": "East 54th Street",
+  "building": "yes",
+  "height": "23.2",
+  "wikidata": "Q8010519",
+  "wikipedia": "en:William H. Moore House"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q8010519",
+  "label": "William H. Moore House",
+  "description": "commercial building in Manhattan, New York",
+  "year": "1900",
+  "architect": [
+   "McKim, Mead & White"
+  ],
+  "style": [
+   "Renaissance Revival architecture"
+  ],
+  "images": [
+   "William-moore-house.jpg"
+  ],
+  "commonsCategory": "William H. Moore House",
+  "enwiki": "William H. Moore House"
+ },
+ "wikipedia": {
+  "title": "William H. Moore House",
+  "infoboxImage": "William H. Moore House (55283614686).jpg",
+  "infobox": {
+   "architect": "McKim, Mead & White"
+  },
+  "lead": "The William H. Moore House, also known as the Stokes-Moore Mansion and 4 East 54th Street, is a commercial building in the Midtown Manhattan neighborhood of New York City. It is along 54th Street's southern sidewalk between Madison Avenue and Fifth Avenue. The building was designed by McKim, Mead & White and constructed between 1898 and 1900 as a private residence.\n\nThe house is a six-story, rectangular stone building in the Renaissance Revival style. It has an English basement on the first floor, which is clad with rusticated blocks of the stone. There is a balustrade and overhanging cornice above the fifth floor. A sixth floor, recessed from the street, was added in the 1990s.\n\nThe house was commissioned by developer William Earle Dodge Stokes and purchased by financier William Henry Moore before its completion. Although William H. Moore died in the mansion in 1923, his wife Ada resided in the house until her death in 1955. Afterward, the house contained offices for organizations and companies such as the America-Israel Cultural Foundation and the Banco di Napoli, as well as a store for fashion company Kiton. The New York City Landmarks Preservation Commission designated 4 East 54th Street as an official landmark in 1967, and it was added to the National Register of Historic Places on March 16, 1972.",
+  "sections": {
+   "Architecture": "4 East 54th Street is designed in the Italian Renaissance Revival style by McKim, Mead & White. The building is clad with stone and is structurally supported by masonry-bearing walls. It is five stories tall, with the ground story treated as an English basement. The original facade is divided horizontally into three sections: the ground-floor English basement, the three center stories, and the fifth-story attic. Russell Sturgis, writing for Architectural Record in 1900, described 4 East 54th Street as \"tranquil, simple, and not ineffective\", but he thought that the balcony outside the second floor should have been placed at a greater height.",
+   "Facade": "The facade is made of white limestone. The main facade on 54th Street is five stories tall with three bays of vertical openings. The first story is faced with rusticated stone blocks, and it contains flat-arched display windows on the left and right bays, topped by keystones with volutes. The main entrance is through the center bay and has a carved cartouche above it. A balcony runs across the bottom of the second story. The keystones on the left and right windows, as well as four additional console brackets, support the balcony.\nThe second through fifth stories facing 54th Street each contain three rectangular windows, which are surrounded by increasingly simple moldings on higher floors. These stories are mostly clad with flat stone, but the extreme ends of the facade contain rusticated quoins. Above the second story are individual cornices supported by brackets. The center window on the third story has a rectangular balcony, with a railing made of carved ironwork, and it is topped by a rounded pediment. The fourth and fifth floors are separated by a horizontal band course with dentils. Above the fifth floor, there is an entablature with dentils and scallop details. There is also a large cornice supported by console brackets. Above the cornice is a balustrade, behind which is the flat roof.\nThe sixth floor, added in the 1990s, was built atop that roof and is not visible from street level. When the house was completed, there had been windows on three sides. The western wall "
+  }
+ },
+ "heights": {
+  "layout": 57.5,
+  "osm": 23.2
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "building": "b1542",
+ "name": "The Morad Diplomat",
+ "osmRef": "way/266874001",
+ "layout": {
+  "xz": [
+   455.2,
+   -165.4
+  ],
+  "heightM": 34.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    25.0,
+    10.5
+   ],
+   [
+    18.0,
+    6.5
+   ],
+   [
+    21.5,
+    0.0
+   ],
+   [
+    -15.0,
+    -20.0
+   ],
+   [
+    -16.0,
+    -19.0
+   ],
+   [
+    -19.0,
+    -20.5
+   ],
+   [
+    -28.0,
+    -4.5
+   ],
+   [
+    -3.5,
+    7.0
+   ],
+   [
+    2.5,
+    11.0
+   ],
+   [
+    1.5,
+    13.0
+   ],
+   [
+    18.5,
+    22.5
+   ]
+  ],
+  "areaM2": 990
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Morad Diplomat",
+  "addr:housenumber": "345",
+  "addr:street": "East 73rd Street",
+  "building": "apartments",
+  "height": "34.5",
+  "building:levels": "13"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 34.5,
+  "osm": 34.5
+ }
+}

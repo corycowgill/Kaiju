@@ -1,0 +1,161 @@
+{
+ "building": "b1441",
+ "name": "",
+ "osmRef": "way/266170777",
+ "layout": {
+  "xz": [
+   29.4,
+   127.7
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -6.5,
+    -38.5
+   ],
+   [
+    -10.5,
+    -31.5
+   ],
+   [
+    -5.5,
+    -29.0
+   ],
+   [
+    -11.0,
+    -18.5
+   ],
+   [
+    -16.0,
+    -21.5
+   ],
+   [
+    -21.0,
+    -12.5
+   ],
+   [
+    -29.0,
+    -17.0
+   ],
+   [
+    -44.0,
+    10.0
+   ],
+   [
+    9.5,
+    39.5
+   ],
+   [
+    18.0,
+    24.5
+   ],
+   [
+    23.5,
+    27.5
+   ],
+   [
+    44.5,
+    -10.0
+   ]
+  ],
+  "areaM2": 3634
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "40.0",
+  "wikidata": "Q5676326",
+  "wikipedia": "en:Harvard Club of New York City"
+ },
+ "parts": [
+  {
+   "osm": "way/290514854",
+   "poly": [
+    [
+     -16.25,
+     -34.72
+    ],
+    [
+     -10.03,
+     -31.33
+    ],
+    [
+     -10.38,
+     -30.73
+    ],
+    [
+     -15.97,
+     -20.63
+    ],
+    [
+     -18.86,
+     -15.39
+    ],
+    [
+     -23.05,
+     -17.77
+    ],
+    [
+     -20.53,
+     -22.29
+    ],
+    [
+     -19.86,
+     -21.91
+    ],
+    [
+     -15.98,
+     -28.85
+    ],
+    [
+     -18.69,
+     -30.35
+    ],
+    [
+     -17.4,
+     -32.65
+    ]
+   ],
+   "top": 73.0,
+   "min": 0.0,
+   "areaM2": 92,
+   "roof_shape": "flat",
+   "colour": "#FFF3DE",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.03,
+ "partsTopM": 73.0,
+ "wikidata": {
+  "id": "Q5676326",
+  "label": "Harvard Club of New York",
+  "description": "private social club in Manhattan",
+  "architect": [
+   "McKim, Mead & White"
+  ],
+  "style": [
+   "Colonial Revival architecture"
+  ],
+  "images": [
+   "Harvardcny.JPG"
+  ],
+  "commonsCategory": "Harvard Club of New York",
+  "enwiki": "Harvard Club of New York City"
+ },
+ "wikipedia": {
+  "title": "Harvard Club of New York City",
+  "infoboxImage": "Harvard Club of New York City (54816109281).jpg",
+  "infobox": {
+   "architect": "Charles Follen McKim of McKim, Mead & White"
+  },
+  "lead": "The Harvard Club of New York City, commonly called The Harvard Club, is a private social club located in Midtown Manhattan, New York City. Its membership is limited to alumni, faculty and board members of Harvard University. The club's IRS filing lists the following mission: “The Harvard Club of New York city (\"the club\") promotes social interaction among members who have been with Harvard University as students or instructors, or who have received honorary degrees. The members can access the club's 70 overnight guest rooms, fitness center, dining facilities, banquet facilities, and library.”\n\nIncorporated in 1887, the club is located on adjoining lots at 27 and 35 West 44th Street. The original wing, built in 1894, was designed in red brick neo-Georgian style by architect Charles Follen McKim of McKim, Mead & White.\n\nThe Harvard Club of New York City has EIN 13-0827620 under 501(c)(7) Social and Recreation Clubs; in 2024 it claimed total revenue of $43,725,943 and total assets of $53,990,140. The Harvard Club of New York Foundation has EIN 13-6117421 as a 501(c)(3) Public Charity; in 2024 it had total revenue of $924,622 and claimed total assets of $8,779,641. The separate Harvard Club of NY Historical Foundation has EIN 27-1328897 as a 501(c)(3) Private Nonoperating Foundation; in 2024 it claimed total revenue of $411,994 and total assets of $579,648."
+ },
+ "heights": {
+  "layout": 38.0,
+  "osm": 40.0,
+  "parts": 73.0
+ }
+}

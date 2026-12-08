@@ -1,0 +1,66 @@
+{
+ "id": "the_maybury",
+ "building": "b171",
+ "name": "The Maybury",
+ "address": "550 10th Avenue",
+ "replaces": [
+  "b171"
+ ],
+ "heightM": 185.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#a25b49",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     9.5,
+     -5.56
+    ],
+    [
+     -8.95,
+     -15.9
+    ],
+    [
+     -26.01,
+     14.34
+    ],
+    [
+     1.52,
+     29.76
+    ],
+    [
+     6.87,
+     20.26
+    ],
+    [
+     10.23,
+     14.32
+    ],
+    [
+     1.14,
+     9.23
+    ],
+    [
+     7.95,
+     -2.8
+    ]
+   ],
+   "min": 0.0,
+   "top": 185.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1393560942"
+ ],
+ "review": "OSM colour #a25b49."
+}

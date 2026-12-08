@@ -1,0 +1,124 @@
+{
+ "id": "doubletree",
+ "building": "b750",
+ "name": "DoubleTree",
+ "address": "525 8th Avenue",
+ "replaces": [
+  "b750"
+ ],
+ "heightM": 67.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     38.5,
+     -13.0
+    ],
+    [
+     -8.0,
+     -39.0
+    ],
+    [
+     -20.0,
+     -16.5
+    ],
+    [
+     -12.0,
+     -12.0
+    ],
+    [
+     -14.0,
+     -8.0
+    ],
+    [
+     -24.0,
+     -13.5
+    ],
+    [
+     -38.5,
+     12.5
+    ],
+    [
+     9.5,
+     39.5
+    ],
+    [
+     12.5,
+     34.0
+    ],
+    [
+     -9.5,
+     22.0
+    ],
+    [
+     -4.0,
+     12.0
+    ],
+    [
+     -6.5,
+     10.5
+    ],
+    [
+     -8.0,
+     13.0
+    ],
+    [
+     -11.5,
+     11.0
+    ],
+    [
+     -4.5,
+     -2.5
+    ],
+    [
+     -10.5,
+     8.5
+    ],
+    [
+     -4.0,
+     12.0
+    ],
+    [
+     -9.5,
+     22.0
+    ],
+    [
+     1.5,
+     28.0
+    ],
+    [
+     9.5,
+     13.5
+    ],
+    [
+     11.5,
+     14.5
+    ],
+    [
+     13.0,
+     12.5
+    ],
+    [
+     21.5,
+     17.0
+    ]
+   ],
+   "min": 0,
+   "top": 67.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/785585477"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

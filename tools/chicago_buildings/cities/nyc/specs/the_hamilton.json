@@ -1,0 +1,124 @@
+{
+ "id": "the_hamilton",
+ "building": "b956",
+ "name": "The Hamilton",
+ "address": "",
+ "replaces": [
+  "b956"
+ ],
+ "heightM": 57.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -43.0,
+     10.5
+    ],
+    [
+     -30.0,
+     18.0
+    ],
+    [
+     -27.5,
+     15.5
+    ],
+    [
+     2.0,
+     30.5
+    ],
+    [
+     1.0,
+     35.0
+    ],
+    [
+     14.0,
+     42.0
+    ],
+    [
+     19.0,
+     32.5
+    ],
+    [
+     20.0,
+     28.5
+    ],
+    [
+     18.5,
+     26.0
+    ],
+    [
+     21.5,
+     20.5
+    ],
+    [
+     13.5,
+     16.0
+    ],
+    [
+     14.5,
+     12.5
+    ],
+    [
+     -2.0,
+     3.0
+    ],
+    [
+     -4.5,
+     6.0
+    ],
+    [
+     -12.0,
+     1.0
+    ],
+    [
+     -5.0,
+     -11.5
+    ],
+    [
+     -6.0,
+     -13.5
+    ],
+    [
+     -3.5,
+     -18.0
+    ],
+    [
+     -1.0,
+     -17.5
+    ],
+    [
+     2.5,
+     -12.0
+    ],
+    [
+     10.5,
+     -7.5
+    ],
+    [
+     19.5,
+     -24.0
+    ],
+    [
+     -13.5,
+     -42.0
+    ]
+   ],
+   "min": 0,
+   "top": 57.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/500793150"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

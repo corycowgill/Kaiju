@@ -1,0 +1,936 @@
+{
+ "building": "b116",
+ "name": "425 Fifth Avenue",
+ "osmRef": "way/265424423",
+ "layout": {
+  "xz": [
+   12.3,
+   233.3
+  ],
+  "heightM": 183.0,
+  "levels": 51,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -9.0,
+    -18.0
+   ],
+   [
+    -20.5,
+    2.5
+   ],
+   [
+    9.0,
+    18.5
+   ],
+   [
+    20.0,
+    -2.0
+   ]
+  ],
+  "areaM2": 780
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "425 Fifth Avenue",
+  "addr:housenumber": "425",
+  "addr:street": "Fifth Avenue",
+  "building": "yes",
+  "height": "41",
+  "start_date": "2003",
+  "building:colour": "#D7D2AA",
+  "roof:shape": "flat",
+  "wikidata": "Q2781067"
+ },
+ "parts": [
+  {
+   "osm": "way/286260799",
+   "poly": [
+    [
+     9.52,
+     -4.49
+    ],
+    [
+     7.65,
+     -1.09
+    ],
+    [
+     2.75,
+     7.77
+    ],
+    [
+     0.88,
+     11.14
+    ],
+    [
+     -11.17,
+     4.53
+    ],
+    [
+     -9.28,
+     1.16
+    ],
+    [
+     -4.39,
+     -7.72
+    ],
+    [
+     -2.53,
+     -11.11
+    ],
+    [
+     1.52,
+     -8.89
+    ],
+    [
+     5.51,
+     -6.69
+    ]
+   ],
+   "top": 188.0,
+   "min": 0.0,
+   "areaM2": 245,
+   "roof_shape": "flat",
+   "colour": "#FBFAF5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260822",
+   "poly": [
+    [
+     -7.29,
+     -9.3
+    ],
+    [
+     -4.39,
+     -7.72
+    ],
+    [
+     7.65,
+     -1.09
+    ],
+    [
+     10.55,
+     0.49
+    ],
+    [
+     5.65,
+     9.36
+    ],
+    [
+     2.75,
+     7.77
+    ],
+    [
+     -9.28,
+     1.16
+    ],
+    [
+     -12.17,
+     -0.45
+    ]
+   ],
+   "top": 186.0,
+   "min": 0.0,
+   "areaM2": 206,
+   "roof_shape": "flat",
+   "colour": "#FBFAF5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260814",
+   "poly": [
+    [
+     -2.53,
+     -11.11
+    ],
+    [
+     -4.04,
+     -11.98
+    ],
+    [
+     -6.31,
+     -11.03
+    ],
+    [
+     -7.29,
+     -9.3
+    ],
+    [
+     -4.39,
+     -7.72
+    ]
+   ],
+   "top": 180.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260815",
+   "poly": [
+    [
+     -11.17,
+     4.53
+    ],
+    [
+     -12.71,
+     3.72
+    ],
+    [
+     -13.11,
+     1.29
+    ],
+    [
+     -12.17,
+     -0.45
+    ],
+    [
+     -9.28,
+     1.16
+    ]
+   ],
+   "top": 180.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260816",
+   "poly": [
+    [
+     9.52,
+     -4.49
+    ],
+    [
+     11.07,
+     -3.68
+    ],
+    [
+     11.49,
+     -1.25
+    ],
+    [
+     10.55,
+     0.49
+    ],
+    [
+     7.65,
+     -1.09
+    ]
+   ],
+   "top": 180.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260817",
+   "poly": [
+    [
+     0.88,
+     11.14
+    ],
+    [
+     2.39,
+     12.02
+    ],
+    [
+     4.67,
+     11.08
+    ],
+    [
+     5.65,
+     9.36
+    ],
+    [
+     2.75,
+     7.77
+    ]
+   ],
+   "top": 180.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260804",
+   "poly": [
+    [
+     9.52,
+     -4.49
+    ],
+    [
+     10.42,
+     -6.15
+    ],
+    [
+     6.4,
+     -8.34
+    ],
+    [
+     5.51,
+     -6.69
+    ]
+   ],
+   "top": 160.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260807",
+   "poly": [
+    [
+     2.39,
+     -10.55
+    ],
+    [
+     1.52,
+     -8.89
+    ],
+    [
+     -2.53,
+     -11.11
+    ],
+    [
+     -1.63,
+     -12.75
+    ]
+   ],
+   "top": 160.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260800",
+   "poly": [
+    [
+     9.52,
+     -4.49
+    ],
+    [
+     10.42,
+     -6.15
+    ],
+    [
+     13.55,
+     -4.51
+    ],
+    [
+     14.16,
+     -4.14
+    ],
+    [
+     12.82,
+     -1.74
+    ],
+    [
+     13.77,
+     -1.17
+    ],
+    [
+     12.3,
+     1.48
+    ],
+    [
+     10.55,
+     0.49
+    ],
+    [
+     11.49,
+     -1.25
+    ],
+    [
+     11.07,
+     -3.68
+    ]
+   ],
+   "top": 133.0,
+   "min": 0.0,
+   "areaM2": 16,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260802",
+   "poly": [
+    [
+     -12.17,
+     -0.45
+    ],
+    [
+     -14.05,
+     -1.52
+    ],
+    [
+     -9.15,
+     -10.38
+    ],
+    [
+     -7.29,
+     -9.3
+    ]
+   ],
+   "top": 133.0,
+   "min": 0.0,
+   "areaM2": 22,
+   "roof_shape": "flat",
+   "colour": "#FBFAF5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260813",
+   "poly": [
+    [
+     10.55,
+     0.49
+    ],
+    [
+     12.3,
+     1.48
+    ],
+    [
+     7.42,
+     10.33
+    ],
+    [
+     5.65,
+     9.36
+    ]
+   ],
+   "top": 133.0,
+   "min": 0.0,
+   "areaM2": 20,
+   "roof_shape": "flat",
+   "colour": "#FBFAF5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260820",
+   "poly": [
+    [
+     -11.17,
+     4.53
+    ],
+    [
+     -12.71,
+     3.72
+    ],
+    [
+     -13.11,
+     1.29
+    ],
+    [
+     -12.17,
+     -0.45
+    ],
+    [
+     -14.05,
+     -1.52
+    ],
+    [
+     -16.72,
+     3.33
+    ],
+    [
+     -11.94,
+     5.94
+    ]
+   ],
+   "top": 133.0,
+   "min": 0.0,
+   "areaM2": 19,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260821",
+   "poly": [
+    [
+     5.65,
+     9.36
+    ],
+    [
+     4.67,
+     11.08
+    ],
+    [
+     2.39,
+     12.02
+    ],
+    [
+     0.88,
+     11.14
+    ],
+    [
+     0.07,
+     12.57
+    ],
+    [
+     4.77,
+     15.13
+    ],
+    [
+     7.42,
+     10.33
+    ]
+   ],
+   "top": 133.0,
+   "min": 0.0,
+   "areaM2": 18,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260823",
+   "poly": [
+    [
+     -2.53,
+     -11.11
+    ],
+    [
+     -1.63,
+     -12.75
+    ],
+    [
+     -5.42,
+     -14.83
+    ],
+    [
+     -6.74,
+     -12.44
+    ],
+    [
+     -7.7,
+     -12.98
+    ],
+    [
+     -9.15,
+     -10.38
+    ],
+    [
+     -7.29,
+     -9.3
+    ],
+    [
+     -6.31,
+     -11.03
+    ],
+    [
+     -4.04,
+     -11.98
+    ]
+   ],
+   "top": 133.0,
+   "min": 0.0,
+   "areaM2": 17,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260812",
+   "poly": [
+    [
+     -11.94,
+     5.94
+    ],
+    [
+     -11.17,
+     4.53
+    ],
+    [
+     0.88,
+     11.14
+    ],
+    [
+     0.07,
+     12.57
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 22,
+   "roof_shape": "flat",
+   "colour": "#FBFAF5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260803",
+   "poly": [
+    [
+     12.3,
+     1.48
+    ],
+    [
+     13.19,
+     1.96
+    ],
+    [
+     8.28,
+     10.83
+    ],
+    [
+     7.42,
+     10.33
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#FBFAF5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260805",
+   "poly": [
+    [
+     -6.74,
+     -12.44
+    ],
+    [
+     -5.42,
+     -14.83
+    ],
+    [
+     -6.39,
+     -15.36
+    ],
+    [
+     -7.7,
+     -12.98
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260806",
+   "poly": [
+    [
+     13.19,
+     1.96
+    ],
+    [
+     14.65,
+     -0.68
+    ],
+    [
+     13.77,
+     -1.17
+    ],
+    [
+     12.3,
+     1.48
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260808",
+   "poly": [
+    [
+     -9.15,
+     -10.38
+    ],
+    [
+     -10.02,
+     -10.88
+    ],
+    [
+     -14.93,
+     -1.99
+    ],
+    [
+     -14.05,
+     -1.52
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#FBFAF5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260809",
+   "poly": [
+    [
+     -9.15,
+     -10.38
+    ],
+    [
+     -7.7,
+     -12.98
+    ],
+    [
+     -8.58,
+     -13.46
+    ],
+    [
+     -10.02,
+     -10.88
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260810",
+   "poly": [
+    [
+     13.77,
+     -1.17
+    ],
+    [
+     15.11,
+     -3.61
+    ],
+    [
+     14.16,
+     -4.14
+    ],
+    [
+     12.82,
+     -1.74
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260818",
+   "poly": [
+    [
+     -11.94,
+     5.94
+    ],
+    [
+     -16.72,
+     3.33
+    ],
+    [
+     -14.05,
+     -1.52
+    ],
+    [
+     -14.93,
+     -1.99
+    ],
+    [
+     -18.08,
+     3.73
+    ],
+    [
+     -12.42,
+     6.81
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 12,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260819",
+   "poly": [
+    [
+     0.07,
+     12.57
+    ],
+    [
+     -0.42,
+     13.43
+    ],
+    [
+     5.16,
+     16.49
+    ],
+    [
+     8.28,
+     10.83
+    ],
+    [
+     7.42,
+     10.33
+    ],
+    [
+     4.77,
+     15.13
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 12,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286260811",
+   "poly": [
+    [
+     -12.42,
+     6.81
+    ],
+    [
+     -11.94,
+     5.94
+    ],
+    [
+     0.07,
+     12.57
+    ],
+    [
+     -0.42,
+     13.43
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 14,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265424423",
+   "poly": [
+    [
+     20.07,
+     -0.82
+    ],
+    [
+     8.9,
+     19.32
+    ],
+    [
+     -20.2,
+     3.22
+    ],
+    [
+     -9.08,
+     -16.88
+    ],
+    [
+     -6.39,
+     -15.36
+    ],
+    [
+     -5.42,
+     -14.83
+    ],
+    [
+     -1.63,
+     -12.75
+    ],
+    [
+     2.39,
+     -10.55
+    ],
+    [
+     6.4,
+     -8.34
+    ],
+    [
+     10.42,
+     -6.15
+    ],
+    [
+     13.55,
+     -4.51
+    ],
+    [
+     14.16,
+     -4.14
+    ],
+    [
+     15.11,
+     -3.61
+    ]
+   ],
+   "top": 41.0,
+   "min": 0.0,
+   "areaM2": 765,
+   "roof_shape": "flat",
+   "colour": "#D7D2AA",
+   "roof_material": "concrete",
+   "name": "425 Fifth Avenue"
+  }
+ ],
+ "partsCoverage": 1.9,
+ "partsTopM": 188.0,
+ "wikidata": {
+  "id": "Q2781067",
+  "label": "425 Fifth Avenue",
+  "description": "residential skyscraper in Manhattan, New York",
+  "floors": [
+   55
+  ],
+  "year": "2003",
+  "architect": [
+   "Michael Graves"
+  ],
+  "images": [
+   "425th 5th Ave from ESB (cropped).jpg"
+  ],
+  "commonsCategory": "425 Fifth Avenue",
+  "enwiki": "425 Fifth Avenue"
+ },
+ "wikipedia": {
+  "title": "425 Fifth Avenue",
+  "infoboxImage": "5 Av Oct 2021 01.jpg",
+  "infobox": {
+   "architect": "Michael Graves",
+   "floor_count": "55",
+   "top_floor": "|floor_count = 55",
+   "completion_date": "2003",
+   "material": "Concrete"
+  },
+  "lead": "425 Fifth Avenue is a residential skyscraper at 38th Street and Fifth Avenue in Midtown Manhattan, New York City. It was developed by RFR Davis and designed by Michael Graves. It has 55 floors and 197 units. The building uses air rights from two small adjoining buildings and a zoning bonus for providing a public plaza to maximize its floor area. , it is the 96th-tallest building in New York City.\n\nThe building's site was originally home to a 5-story structure known as the Siebrecht Building which was home to Pierre Abraham Lorillard. Construction started in late 1999. The original architect of the project was Robert A. M. Stern, who was replaced by Michael Graves in 2001. The building topped-out in April 2002, and was opened that September."
+ },
+ "heights": {
+  "layout": 183.0,
+  "osm": 41.0,
+  "parts": 188.0
+ }
+}

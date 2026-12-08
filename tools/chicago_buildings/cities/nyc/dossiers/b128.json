@@ -1,0 +1,82 @@
+{
+ "building": "b128",
+ "name": "299 Park Avenue",
+ "osmRef": "way/144919878",
+ "layout": {
+  "xz": [
+   149.0,
+   121.3
+  ],
+  "heightM": 174.5,
+  "levels": 48,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    31.0,
+    -10.5
+   ],
+   [
+    -8.0,
+    -31.5
+   ],
+   [
+    -31.0,
+    10.0
+   ],
+   [
+    8.0,
+    31.5
+   ]
+  ],
+  "areaM2": 2117
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "299 Park Avenue",
+  "addr:housenumber": "299",
+  "addr:street": "Park Avenue",
+  "building": "commercial",
+  "height": "175",
+  "building:levels": "42",
+  "start_date": "1967",
+  "building:colour": "#443325",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q4632875",
+  "wikipedia": "en:299 Park Avenue"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4632875",
+  "label": "299 Park Avenue",
+  "description": "skyscraper in Manhattan, New York",
+  "floors": [
+   42
+  ],
+  "year": "1967",
+  "architect": [
+   "Emery Roth"
+  ],
+  "images": [
+   "UBS Offices (299 Park Avenue) 08 from Park Avenue.png"
+  ],
+  "commonsCategory": "299 Park Avenue",
+  "enwiki": "299 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "299 Park Avenue",
+  "infoboxImage": "299 Park Avenue (55284017955).jpg",
+  "infobox": {
+   "architect": "Emery Roth & Sons",
+   "floor_count": "42",
+   "antenna_spire": "| roof =",
+   "completion_date": "| est_completion ="
+  },
+  "lead": "299 Park Avenue is an office building on Park Avenue between 48th and 49th streets in the Midtown neighborhood of Manhattan in New York City."
+ },
+ "heights": {
+  "layout": 174.5,
+  "osm": 175.0
+ }
+}

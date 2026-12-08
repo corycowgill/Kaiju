@@ -1,0 +1,50 @@
+{
+ "id": "block_b1045",
+ "building": "b1045",
+ "name": "345 West 38th Street",
+ "address": "345 West 38th Street",
+ "replaces": [
+  "b1045"
+ ],
+ "heightM": 55.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c8c0b0",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     31.0,
+     -0.5
+    ],
+    [
+     -15.5,
+     -26.0
+    ],
+    [
+     -31.0,
+     0.0
+    ],
+    [
+     16.5,
+     26.0
+    ]
+   ],
+   "min": 0,
+   "top": 55.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1084899917"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,150 @@
+{
+ "building": "b80",
+ "name": "252 East 57th Street",
+ "osmRef": "way/265430645",
+ "layout": {
+  "xz": [
+   289.2,
+   53.5
+  ],
+  "heightM": 210.5,
+  "levels": 59,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -0.5,
+    -35.0
+   ],
+   [
+    -30.0,
+    18.5
+   ],
+   [
+    0.0,
+    35.5
+   ],
+   [
+    29.5,
+    -18.5
+   ]
+  ],
+  "areaM2": 2107
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "252 East 57th Street",
+  "addr:housenumber": "252",
+  "addr:street": "East 57th Street",
+  "building": "yes",
+  "height": "20",
+  "building:levels": "6",
+  "building:colour": "#8EAABA",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q217827",
+  "wikipedia": "en:252 East 57th Street",
+  "website": "https://www.252e57.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/265430645",
+   "poly": [
+    [
+     -1.03,
+     35.34
+    ],
+    [
+     -30.16,
+     19.34
+    ],
+    [
+     -0.75,
+     -33.82
+    ],
+    [
+     28.39,
+     -17.82
+    ],
+    [
+     -1.01,
+     35.3
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 2019,
+   "roof_shape": "flat",
+   "colour": "#8EAABA",
+   "material": "glass",
+   "roof_material": "concrete",
+   "name": "252 East 57th Street"
+  },
+  {
+   "osm": "way/370530884",
+   "poly": [
+    [
+     -22.94,
+     11.36
+    ],
+    [
+     0.96,
+     24.48
+    ],
+    [
+     24.23,
+     -17.56
+    ],
+    [
+     0.33,
+     -30.69
+    ]
+   ],
+   "top": 218.0,
+   "min": 20.0,
+   "areaM2": 1310,
+   "roof_shape": "flat",
+   "colour": "#8EAABA",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.96,
+ "partsTopM": 218.0,
+ "wikidata": {
+  "id": "Q217827",
+  "label": "250 East 57th Street",
+  "description": "skyscraper in New York City",
+  "heightM": [
+   218.0
+  ],
+  "floors": [
+   65
+  ],
+  "year": "2016",
+  "images": [
+   "252-East-57th-Street.jpg"
+  ],
+  "commonsCategory": "252 East 57th Street",
+  "enwiki": "252 East 57th Street"
+ },
+ "wikipedia": {
+  "title": "252 East 57th Street",
+  "infoboxImage": "252_East_57th_Street_(55272622987).jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill Roger Duffy Scott Duncan",
+   "floor_count": "65",
+   "antenna_spire": "| roof ="
+  },
+  "lead": "252 East 57th Street is a mixed use modernist style residential skyscraper in Midtown Manhattan, New York City, developed by the World Wide Group and Rose Associates, Inc. Construction started in 2013. The building is part of a luxury residential corridor along 57th Street called Billionaires' Row. The residential tower rises to with condominiums starting on the 36th floor, and is the 83rd tallest building in New York. The complex also houses two new schools and of retail space, in addition to a Whole Foods Market. The residential tower and additional retail portions were anticipated to open in late 2016, and the project was largely complete by 2017.",
+  "sections": {
+   "Architecture": "The building was designed by Roger Duffy of Skidmore, Owings & Merrill. The building’s curved glass design is based on Alvar Aalto’s Aalto Vase of Finnish design created in 1936. The interiors are designed by AD100 designer Daniel Romauldez. It is Romauldez’s first new development commission, having previously designed private homes for celebrities Aerin Lauder, Tory Burch, Daphne Guinness, and Mick Jagger.\n==Amenities== \nThe building includes a private gated porte-cochère, automated parking, swimming pool, sauna, steam, and ice rooms. The 34th amenity floor will comprise a library, screening room, dining room, terrace, and fitness center with pilates, yoga, and private training studios. The building will also house two furnished guest suites."
+  }
+ },
+ "heights": {
+  "layout": 210.5,
+  "osm": 20.0,
+  "parts": 218.0,
+  "wikidata": 218.0
+ }
+}

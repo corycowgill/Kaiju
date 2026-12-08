@@ -1,0 +1,62 @@
+{
+ "building": "b1205",
+ "name": "",
+ "osmRef": "way/265301876",
+ "layout": {
+  "xz": [
+   -35.5,
+   242.4
+  ],
+  "heightM": 47.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -16.5,
+    -24.5
+   ],
+   [
+    -29.5,
+    -1.0
+   ],
+   [
+    17.0,
+    25.0
+   ],
+   [
+    30.0,
+    0.5
+   ],
+   [
+    25.0,
+    -2.5
+   ],
+   [
+    24.0,
+    -0.5
+   ],
+   [
+    14.0,
+    -6.0
+   ],
+   [
+    15.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 1426
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "29",
+  "addr:street": "West 36th Street",
+  "building": "yes",
+  "height": "58.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0,
+  "osm": 58.0
+ }
+}

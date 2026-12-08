@@ -1,0 +1,361 @@
+{
+ "building": "b794",
+ "name": "Doubletree by Hilton Hotel Metropolitan",
+ "osmRef": "way/265884678",
+ "layout": {
+  "xz": [
+   195.3,
+   107.5
+  ],
+  "heightM": 64.5,
+  "levels": 18,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -40.5,
+    -19.0
+   ],
+   [
+    -45.0,
+    -20.5
+   ],
+   [
+    -49.5,
+    -12.0
+   ],
+   [
+    -30.5,
+    -1.5
+   ],
+   [
+    -32.0,
+    2.0
+   ],
+   [
+    -13.0,
+    7.5
+   ],
+   [
+    36.5,
+    35.0
+   ],
+   [
+    51.0,
+    9.0
+   ],
+   [
+    -31.0,
+    -36.5
+   ],
+   [
+    -32.0,
+    -34.5
+   ],
+   [
+    -34.0,
+    -35.5
+   ]
+  ],
+  "areaM2": 2905
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Doubletree by Hilton Hotel Metropolitan",
+  "addr:housenumber": "569",
+  "addr:street": "Lexington Avenue",
+  "building": "yes",
+  "height": "10",
+  "start_date": "1961",
+  "building:colour": "#757D78",
+  "roof:shape": "flat",
+  "wikidata": "Q112623493",
+  "wikipedia": "en:569 Lexington Avenue",
+  "website": "https://www.hilton.com/en/doubletree/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/287674222",
+   "poly": [
+    [
+     -18.37,
+     -3.02
+    ],
+    [
+     -17.63,
+     -5.41
+    ],
+    [
+     -13.67,
+     -18.28
+    ],
+    [
+     -6.15,
+     -16.06
+    ],
+    [
+     0.49,
+     -10.94
+    ],
+    [
+     -8.28,
+     -0.42
+    ],
+    [
+     -9.82,
+     1.44
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 213,
+   "roof_shape": "flat",
+   "colour": "#C2C8BC",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287674220",
+   "poly": [
+    [
+     -34.48,
+     -25.72
+    ],
+    [
+     -38.42,
+     -12.5
+    ],
+    [
+     -17.63,
+     -5.41
+    ],
+    [
+     -12.4,
+     -3.62
+    ],
+    [
+     -8.28,
+     -0.42
+    ],
+    [
+     8.84,
+     12.86
+    ],
+    [
+     36.91,
+     28.04
+    ],
+    [
+     43.37,
+     17.05
+    ],
+    [
+     24.71,
+     6.41
+    ],
+    [
+     -5.82,
+     -16.83
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 1233,
+   "roof_shape": "flat",
+   "colour": "#757D78",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287674221",
+   "poly": [
+    [
+     40.1,
+     29.9
+    ],
+    [
+     47.51,
+     16.59
+    ],
+    [
+     26.06,
+     4.66
+    ],
+    [
+     -4.85,
+     -18.8
+    ],
+    [
+     -35.66,
+     -28.52
+    ],
+    [
+     -36.86,
+     -28.87
+    ],
+    [
+     -40.25,
+     -17.92
+    ],
+    [
+     -41.65,
+     -13.6
+    ],
+    [
+     -38.42,
+     -12.5
+    ],
+    [
+     -34.48,
+     -25.72
+    ],
+    [
+     -5.82,
+     -16.83
+    ],
+    [
+     24.71,
+     6.41
+    ],
+    [
+     43.37,
+     17.05
+    ],
+    [
+     36.91,
+     28.04
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 307,
+   "roof_shape": "flat",
+   "colour": "#757D78",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265884678",
+   "poly": [
+    [
+     -36.86,
+     -28.87
+    ],
+    [
+     -35.66,
+     -28.52
+    ],
+    [
+     -33.7,
+     -34.67
+    ],
+    [
+     -31.67,
+     -33.82
+    ],
+    [
+     -30.68,
+     -35.61
+    ],
+    [
+     51.17,
+     10.0
+    ],
+    [
+     49.16,
+     13.62
+    ],
+    [
+     46.31,
+     18.73
+    ],
+    [
+     36.69,
+     36.07
+    ],
+    [
+     34.76,
+     34.88
+    ],
+    [
+     22.62,
+     28.14
+    ],
+    [
+     0.66,
+     15.94
+    ],
+    [
+     -10.31,
+     9.83
+    ],
+    [
+     -13.08,
+     8.3
+    ],
+    [
+     -15.22,
+     7.67
+    ],
+    [
+     -32.0,
+     2.83
+    ],
+    [
+     -30.13,
+     -0.53
+    ],
+    [
+     -48.8,
+     -10.9
+    ],
+    [
+     -49.43,
+     -11.25
+    ],
+    [
+     -44.91,
+     -19.4
+    ],
+    [
+     -40.25,
+     -17.92
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 2908,
+   "roof_shape": "flat",
+   "colour": "#757D78",
+   "roof_material": "concrete",
+   "name": "Doubletree by Hilton Hotel Metropolitan"
+  }
+ ],
+ "partsCoverage": 1.6,
+ "partsTopM": 65.0,
+ "wikidata": {
+  "id": "Q112623493",
+  "label": "DoubleTree by Hilton Hotel Metropolitan New York City",
+  "description": "hotel in Manhattan, New York",
+  "commonsCategory": "569 Lexington Avenue",
+  "enwiki": "569 Lexington Avenue"
+ },
+ "wikipedia": {
+  "title": "569 Lexington Avenue",
+  "infoboxImage": "569_Lexington_Avenue_(55273671788).jpg",
+  "infobox": {
+   "architect": "Morris Lapidus",
+   "architecture_firm": "Harle & Liebman",
+   "architectural_style": "Miami Modern",
+   "floor_count": "20"
+  },
+  "lead": "wkins Way Capital which opened Found Study, a dormitory, on the site in 2022. The hotel building is a New York City designated landmark.\nThe building is 20 stories tall and stretches from west to east, with an S-shaped massing bent at two places. The hotel has a facade made of marble, turquoise glazed brick, and dark-green tile. There are storefronts along both 51st Street and Lexington Avenue. Above 569 Lexington Avenue's main entrance on Lexington Avenue is a vertical sign, consisting of ovals that originally spelled out the hotel's name. The lowest stories contained the lobby, three Latin American-themed dining areas, various shops, and meeting rooms. When the Summit Hotel opened, it contained 800 guest rooms, including 200 rooms with balconies on the upper stories.\nThe site was previously occupied by the Loew's Lexington Theatre, which was built in the 1910s. Loew's Theatres announced plans to replace the theater in early 1960, and a groundbreaking ceremony for the hotel took place on June 21, 1960. The Summit Hotel opened on August 1, 1961, and was Manhattan's first new hotel for short-term tenants in thirty years. When the Summit opened, its facade and interior were almost universally criticized, though the building's shape had a mixed reception. Over the years, the hotel has been renovated several times. The Summit was renamed the Loews New York Hotel in 1991 and became the Metropolitan Hotel in 2000. Loews sold the hotel in 2003 to a joint venture, which rebranded it in 2005 as part of the DoubleTree chain. RLJ Lodging Trust acquired the DoubleTree Metropolitan in 2011. The hotel was closed indefinitely in 2020 due to the COVID-19 pandemic in New York City and was sold in 2022 to Hawkins Way Capital. A dormitory, Found Study, opened at the building in late 2022.",
+  "sections": {
+   "Architecture": "569 Lexington Avenue was designed by Morris Lapidus and the firm of Harle & Liebman as the Summit Hotel. The latter firm was composed of interior designers Abby Harle and Harold Liebman, whom Lapidus worked with until the mid-1960s. Lapidus and the Harle & Liebman firm both had separate offices in New York City and in Miami Beach, Florida. When the Summit opened in 1961, it was Lapidus's first New York City hotel, as well as Manhattan's first new hotel in three decades. It was designed in a Miami Modern style, similar to his earlier Fontainebleau Miami Beach and Eden Roc Miami Beach Hotel.",
+   "Form and facade": "The base occupies the whole lot and is one story tall at its eastern end. Since the site slopes downward to the east, the eastern part of the base is taller than the western portion. The main section of the hotel rises 15 stories and stretches from west to east, with an S-shaped massing. Lapidus wanted to maximize space in the hotel; he reasoned that a straight line was the minimum distance between two points, so he increased the hotel's length by bending its massing. Whereas a conventional hotel on the site would have been restricted to 500 rooms, Lapidus was able to fit 800 rooms in the Summit. At the time of the Summit Hotel's construction, other \"unconventional\" buildings like the Solomon R. Guggenheim Museum, TWA Flight Center, and Begrisch Hall were being built in New York City. The upper stories are freestanding on three elevations, abutting only the Girl Scouts Building to the east.\n569 Lexington Avenue has a facade made of marble, glazed brick, and tile. To distinguish the hotel from other nearby buildings, Lapidus used a color palette of dark-green mosaic tile and turquoise brick. Lapidus said he was inspired by the green-blue color of the McGraw Hill Building at 330 West 42nd Street, designed by Raymond Hood. The west and east elevations were entirely windowless."
+  }
+ },
+ "heights": {
+  "layout": 64.5,
+  "osm": 10.0,
+  "parts": 65.0
+ }
+}

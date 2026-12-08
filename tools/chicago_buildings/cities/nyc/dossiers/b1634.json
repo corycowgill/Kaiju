@@ -1,0 +1,46 @@
+{
+ "building": "b1634",
+ "name": "",
+ "osmRef": "way/265042469",
+ "layout": {
+  "xz": [
+   -32.5,
+   354.1
+  ],
+  "heightM": 31.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    19.5,
+    -6.0
+   ],
+   [
+    -6.5,
+    -18.0
+   ],
+   [
+    -19.5,
+    6.0
+   ],
+   [
+    5.5,
+    20.0
+   ]
+  ],
+  "areaM2": 813
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "120",
+  "addr:street": "Madison Avenue",
+  "building": "yes",
+  "height": "25.6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 31.5,
+  "osm": 25.6
+ }
+}

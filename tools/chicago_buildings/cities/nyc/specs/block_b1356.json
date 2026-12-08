@@ -1,0 +1,68 @@
+{
+ "id": "block_b1356",
+ "building": "b1356",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1356"
+ ],
+ "heightM": 41.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a09885",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -42.5,
+     -7.0
+    ],
+    [
+     28.0,
+     32.5
+    ],
+    [
+     29.0,
+     32.5
+    ],
+    [
+     33.0,
+     1.0
+    ],
+    [
+     5.0,
+     -8.0
+    ],
+    [
+     3.0,
+     -5.5
+    ],
+    [
+     -17.5,
+     -11.5
+    ],
+    [
+     -18.0,
+     -15.0
+    ],
+    [
+     -35.5,
+     -20.0
+    ]
+   ],
+   "min": 0,
+   "top": 41.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264685195"
+ ],
+ "review": "OSM colour #A09885, material brick."
+}

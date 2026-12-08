@@ -1,0 +1,124 @@
+{
+ "building": "b1025",
+ "name": "",
+ "osmRef": "way/266894771",
+ "layout": {
+  "xz": [
+   295.9,
+   -276.4
+  ],
+  "heightM": 54.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    6.0,
+    -12.5
+   ],
+   [
+    9.5,
+    -16.5
+   ],
+   [
+    17.5,
+    -12.0
+   ],
+   [
+    23.0,
+    -22.5
+   ],
+   [
+    -3.5,
+    -37.5
+   ],
+   [
+    -33.5,
+    17.0
+   ],
+   [
+    3.5,
+    37.5
+   ],
+   [
+    12.5,
+    21.5
+   ],
+   [
+    10.0,
+    20.5
+   ],
+   [
+    16.0,
+    9.0
+   ],
+   [
+    3.5,
+    2.0
+   ],
+   [
+    -3.5,
+    14.5
+   ],
+   [
+    -10.5,
+    10.5
+   ],
+   [
+    -2.0,
+    -3.5
+   ],
+   [
+    11.0,
+    3.5
+   ],
+   [
+    16.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 2060
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "930",
+  "addr:street": "5th Avenue",
+  "building": "apartments",
+  "height": "64.2",
+  "building:levels": "15",
+  "wikidata": "Q4645866",
+  "wikipedia": "en:930 Fifth Avenue"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4645866",
+  "label": "930 Fifth Avenue",
+  "description": "residential skyscraper in Manhattan, New York",
+  "floors": [
+   19
+  ],
+  "year": "1940",
+  "architect": [
+   "Emery Roth"
+  ],
+  "images": [
+   "930 Fifth Avenue via WSM jeh.jpg"
+  ],
+  "enwiki": "930 Fifth Avenue"
+ },
+ "wikipedia": {
+  "title": "930 Fifth Avenue",
+  "infoboxImage": "930_Fifth_Avenue_(55512885925).jpg",
+  "infobox": {
+   "architect": "Emery Roth",
+   "architectural_style": "Classicizing Modern",
+   "floor_count": "19",
+   "completion_date": "1940"
+  },
+  "lead": "930 Fifth Avenue is a luxury apartment building on Fifth Avenue on the northeast corner of East 74th Street on the Upper East Side of Manhattan, New York City. The eighteen-story structure and penthouse was designed by noted architect Emery Roth and built in 1940. According to architecture critic Paul Goldberger, 930 and 875 Fifth Avenue show Roth in transition from historicist to modern Art Deco style.\n\nThe Fifth Avenue location previously held three private residences which were the estates of Gordon S. Rentschler, Jacob Schiff and Simeon B. Chapin, and were bought by Percy and Harold D. Uris and razed for the new building, which has been described as featuring \"a restrained Italian Renaissance style.\" The building is located within the Upper East Side Historic District."
+ },
+ "heights": {
+  "layout": 54.0,
+  "osm": 64.2
+ }
+}

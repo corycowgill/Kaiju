@@ -1,0 +1,774 @@
+{
+ "building": "b1259",
+ "name": "Manhattan Center",
+ "osmRef": "way/287686136",
+ "layout": {
+  "xz": [
+   -187.6,
+   190.2
+  ],
+  "heightM": 45.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    31.5,
+    -17.0
+   ],
+   [
+    -2.0,
+    -35.5
+   ],
+   [
+    -13.0,
+    -16.5
+   ],
+   [
+    -10.5,
+    -15.0
+   ],
+   [
+    -20.0,
+    3.0
+   ],
+   [
+    -22.5,
+    7.0
+   ],
+   [
+    -25.0,
+    5.5
+   ],
+   [
+    -31.5,
+    16.5
+   ],
+   [
+    2.5,
+    35.5
+   ]
+  ],
+  "areaM2": 2236
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Manhattan Center",
+  "alt_name": "Hammerstein Ballroom",
+  "addr:housenumber": "311",
+  "addr:street": "West 34th Street",
+  "building": "yes",
+  "height": "45.7",
+  "wikidata": "Q3844593",
+  "website": "https://mc34.com",
+  "amenity": "theatre"
+ },
+ "parts": [
+  {
+   "osm": "way/287686139",
+   "poly": [
+    [
+     16.34,
+     29.47
+    ],
+    [
+     15.1,
+     31.51
+    ],
+    [
+     13.54,
+     31.84
+    ],
+    [
+     7.33,
+     28.41
+    ],
+    [
+     7.03,
+     27.09
+    ],
+    [
+     9.74,
+     21.97
+    ],
+    [
+     11.07,
+     21.67
+    ],
+    [
+     12.08,
+     22.24
+    ],
+    [
+     10.43,
+     25.17
+    ],
+    [
+     13.96,
+     27.14
+    ],
+    [
+     13.57,
+     27.84
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 43,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287686142",
+   "poly": [
+    [
+     33.17,
+     -0.67
+    ],
+    [
+     34.3,
+     -2.82
+    ],
+    [
+     33.76,
+     -4.32
+    ],
+    [
+     27.54,
+     -7.75
+    ],
+    [
+     26.27,
+     -7.3
+    ],
+    [
+     23.34,
+     -2.29
+    ],
+    [
+     23.79,
+     -1.02
+    ],
+    [
+     24.81,
+     -0.46
+    ],
+    [
+     26.43,
+     -3.42
+    ],
+    [
+     29.99,
+     -1.47
+    ],
+    [
+     30.38,
+     -2.17
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 43,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287686155",
+   "poly": [
+    [
+     11.07,
+     21.67
+    ],
+    [
+     15.32,
+     14.12
+    ],
+    [
+     16.34,
+     14.68
+    ],
+    [
+     12.08,
+     22.24
+    ]
+   ],
+   "top": 108.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287686156",
+   "poly": [
+    [
+     23.79,
+     -1.02
+    ],
+    [
+     19.61,
+     6.58
+    ],
+    [
+     20.63,
+     7.13
+    ],
+    [
+     24.81,
+     -0.46
+    ]
+   ],
+   "top": 108.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287686146",
+   "poly": [
+    [
+     23.34,
+     -2.29
+    ],
+    [
+     22.47,
+     -2.77
+    ],
+    [
+     24.18,
+     -5.85
+    ],
+    [
+     19.64,
+     -8.29
+    ],
+    [
+     22.96,
+     -14.18
+    ],
+    [
+     25.73,
+     -12.64
+    ],
+    [
+     26.16,
+     -13.41
+    ],
+    [
+     29.04,
+     -11.83
+    ],
+    [
+     30.03,
+     -13.63
+    ],
+    [
+     35.1,
+     -10.83
+    ],
+    [
+     33.96,
+     -8.77
+    ],
+    [
+     36.79,
+     -7.21
+    ],
+    [
+     34.3,
+     -2.82
+    ],
+    [
+     33.76,
+     -4.32
+    ],
+    [
+     27.54,
+     -7.75
+    ],
+    [
+     26.27,
+     -7.3
+    ]
+   ],
+   "top": 97.0,
+   "min": 0.0,
+   "areaM2": 100,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287686148",
+   "poly": [
+    [
+     9.74,
+     21.97
+    ],
+    [
+     8.88,
+     21.49
+    ],
+    [
+     7.17,
+     24.56
+    ],
+    [
+     2.68,
+     22.01
+    ],
+    [
+     -0.57,
+     27.94
+    ],
+    [
+     2.2,
+     29.48
+    ],
+    [
+     1.77,
+     30.24
+    ],
+    [
+     4.64,
+     31.83
+    ],
+    [
+     3.64,
+     33.63
+    ],
+    [
+     8.7,
+     36.43
+    ],
+    [
+     9.85,
+     34.37
+    ],
+    [
+     12.68,
+     35.94
+    ],
+    [
+     15.1,
+     31.51
+    ],
+    [
+     13.54,
+     31.84
+    ],
+    [
+     7.33,
+     28.41
+    ],
+    [
+     7.03,
+     27.09
+    ]
+   ],
+   "top": 97.0,
+   "min": 0.0,
+   "areaM2": 100,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287686150",
+   "poly": [
+    [
+     23.79,
+     -1.02
+    ],
+    [
+     19.61,
+     6.58
+    ],
+    [
+     18.71,
+     6.12
+    ],
+    [
+     23.34,
+     -2.29
+    ]
+   ],
+   "top": 97.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287686153",
+   "poly": [
+    [
+     11.07,
+     21.67
+    ],
+    [
+     15.32,
+     14.12
+    ],
+    [
+     14.45,
+     13.6
+    ],
+    [
+     9.74,
+     21.97
+    ]
+   ],
+   "top": 97.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287686158",
+   "poly": [
+    [
+     8.88,
+     21.49
+    ],
+    [
+     13.6,
+     13.12
+    ],
+    [
+     14.45,
+     13.6
+    ],
+    [
+     9.74,
+     21.97
+    ]
+   ],
+   "top": 83.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287686160",
+   "poly": [
+    [
+     22.47,
+     -2.77
+    ],
+    [
+     17.85,
+     5.66
+    ],
+    [
+     18.71,
+     6.12
+    ],
+    [
+     23.34,
+     -2.29
+    ]
+   ],
+   "top": 83.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287686170",
+   "poly": [
+    [
+     3.64,
+     33.63
+    ],
+    [
+     1.22,
+     32.3
+    ],
+    [
+     1.74,
+     31.38
+    ],
+    [
+     -1.55,
+     29.57
+    ],
+    [
+     -0.57,
+     27.94
+    ],
+    [
+     2.2,
+     29.48
+    ],
+    [
+     1.77,
+     30.24
+    ],
+    [
+     4.64,
+     31.83
+    ]
+   ],
+   "top": 83.0,
+   "min": 0.0,
+   "areaM2": 12,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287686171",
+   "poly": [
+    [
+     30.03,
+     -13.63
+    ],
+    [
+     27.62,
+     -14.97
+    ],
+    [
+     27.11,
+     -14.04
+    ],
+    [
+     23.83,
+     -15.85
+    ],
+    [
+     22.96,
+     -14.18
+    ],
+    [
+     25.73,
+     -12.64
+    ],
+    [
+     26.16,
+     -13.41
+    ],
+    [
+     29.04,
+     -11.83
+    ]
+   ],
+   "top": 83.0,
+   "min": 0.0,
+   "areaM2": 12,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287686166",
+   "poly": [
+    [
+     -1.55,
+     29.57
+    ],
+    [
+     -3.44,
+     32.96
+    ],
+    [
+     3.35,
+     36.72
+    ],
+    [
+     10.15,
+     40.48
+    ],
+    [
+     11.53,
+     38.01
+    ],
+    [
+     8.7,
+     36.43
+    ],
+    [
+     3.64,
+     33.63
+    ],
+    [
+     1.22,
+     32.3
+    ],
+    [
+     1.74,
+     31.38
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 48,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287686167",
+   "poly": [
+    [
+     23.83,
+     -15.85
+    ],
+    [
+     25.82,
+     -19.4
+    ],
+    [
+     39.32,
+     -11.91
+    ],
+    [
+     37.94,
+     -9.28
+    ],
+    [
+     35.1,
+     -10.83
+    ],
+    [
+     30.03,
+     -13.63
+    ],
+    [
+     27.62,
+     -14.97
+    ],
+    [
+     27.11,
+     -14.04
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 50,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287686147",
+   "poly": [
+    [
+     19.64,
+     -8.29
+    ],
+    [
+     2.68,
+     22.01
+    ],
+    [
+     7.17,
+     24.56
+    ],
+    [
+     8.88,
+     21.49
+    ],
+    [
+     13.6,
+     13.12
+    ],
+    [
+     14.45,
+     13.6
+    ],
+    [
+     15.32,
+     14.12
+    ],
+    [
+     16.34,
+     14.68
+    ],
+    [
+     22.65,
+     18.18
+    ],
+    [
+     26.89,
+     10.59
+    ],
+    [
+     20.63,
+     7.13
+    ],
+    [
+     19.61,
+     6.58
+    ],
+    [
+     18.71,
+     6.12
+    ],
+    [
+     17.85,
+     5.66
+    ],
+    [
+     22.47,
+     -2.77
+    ],
+    [
+     24.18,
+     -5.85
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 270,
+   "roof_shape": "flat",
+   "colour": "#D2C8AF",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.33,
+ "partsTopM": 110.0,
+ "wikidata": {
+  "id": "Q3844593",
+  "label": "Manhattan Center",
+  "description": "building in Manhattan, NYC, USA",
+  "images": [
+   "Manhattan Center on a winter afternoon jeh.jpg"
+  ],
+  "commonsCategory": "Manhattan Center",
+  "enwiki": "Manhattan Center"
+ },
+ "wikipedia": {
+  "title": "Manhattan Center",
+  "infoboxImage": "MC-0273 (003).jpg",
+  "infobox": {
+   "architect": "| architecture_firm =",
+   "architecture_firm": "| developer =",
+   "architectural_style": "| classification =",
+   "floor_count": "| floor_area =",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "| opened_date = 1906",
+   "material": "| size ="
+  },
+  "lead": "The Manhattan Center is a building in Midtown Manhattan, New York City. Built in 1906 and located at 311 West 34th Street, it houses Manhattan Center Studios, the location of two recording studios; its Grand Ballroom; and the Hammerstein Ballroom, a performance venue. In 1976, the building was purchased by its current owner, the Unification Church, for $3 million. Tenants include: Telemundo, Macy's, CFDA, WeWork, Facebook, iHeart Media, Samsung, American Heart Association, Robin Hood, FX Network, Endeavor, MAC Cosmetics, Viacom, SiriusXM, NBA, NBC Universal, Masterbeat, Formerly Al Jazeera America HQ, Broadway Cares Equity Fights AIDS."
+ },
+ "heights": {
+  "layout": 45.5,
+  "osm": 45.7,
+  "parts": 110.0
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "building": "b728",
+ "name": "",
+ "osmRef": "way/266010445",
+ "layout": {
+  "xz": [
+   95.2,
+   87.9
+  ],
+  "heightM": 68.5,
+  "levels": 19,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    31.5,
+    0.0
+   ],
+   [
+    -16.5,
+    -26.5
+   ],
+   [
+    -24.5,
+    -12.5
+   ],
+   [
+    2.5,
+    2.5
+   ],
+   [
+    -4.0,
+    14.5
+   ],
+   [
+    17.0,
+    26.5
+   ]
+  ],
+  "areaM2": 1224
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "68.2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 68.5,
+  "osm": 68.2
+ }
+}

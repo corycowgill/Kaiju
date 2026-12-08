@@ -1,0 +1,70 @@
+{
+ "building": "b246",
+ "name": "",
+ "osmRef": "way/269212558",
+ "layout": {
+  "xz": [
+   36.3,
+   -213.8
+  ],
+  "heightM": 136.5,
+  "levels": 38,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    6.5,
+    -17.0
+   ],
+   [
+    3.5,
+    -12.0
+   ],
+   [
+    0.0,
+    -14.0
+   ],
+   [
+    -3.0,
+    -9.0
+   ],
+   [
+    -7.0,
+    -11.0
+   ],
+   [
+    -18.5,
+    10.0
+   ],
+   [
+    -3.5,
+    18.5
+   ],
+   [
+    2.0,
+    9.0
+   ],
+   [
+    6.5,
+    11.5
+   ],
+   [
+    18.5,
+    -10.5
+   ]
+  ],
+  "areaM2": 676
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "15",
+  "addr:street": "West 63rd Street",
+  "building": "yes",
+  "height": "136.4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 136.5,
+  "osm": 136.4
+ }
+}

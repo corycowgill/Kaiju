@@ -1,0 +1,71 @@
+{
+ "building": "b1632",
+ "name": "Buckley School",
+ "osmRef": "way/266877325",
+ "layout": {
+  "xz": [
+   400.2,
+   -199.9
+  ],
+  "heightM": 31.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    22.0,
+    -23.0
+   ],
+   [
+    15.0,
+    -26.5
+   ],
+   [
+    0.5,
+    -0.5
+   ],
+   [
+    -6.5,
+    -4.5
+   ],
+   [
+    -21.5,
+    22.5
+   ],
+   [
+    -7.0,
+    29.5
+   ]
+  ],
+  "areaM2": 723
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Buckley School",
+  "building": "yes",
+  "height": "31.5",
+  "wikidata": "Q4983369",
+  "amenity": "school"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4983369",
+  "label": "Buckley School (New York City)",
+  "description": "day school for boys in Manhattan",
+  "year": "1913",
+  "images": [
+   "Buckley School NYC.jpg"
+  ],
+  "commonsCategory": "Buckley School (New York City)",
+  "enwiki": "Buckley School (New York City)"
+ },
+ "wikipedia": {
+  "title": "Buckley School (New York City)",
+  "infoboxImage": "The Buckley School (New York City) Crest.png",
+  "lead": "Buckley School is a private, K–9 day school for boys located on the Upper East Side of Manhattan in New York City, United States.\n\nThe school has three divisions: Lower School (K–3), Middle School (4–6) and Upper School (7–9), with a student body of approximately 370 pupils and 90 faculty and staff members. The head of school is Gregory J. O'Melia, the sixth head to be appointed since the school's founding in 1913.\n\nBuckley is a member of the National Association of Independent Schools, the New York State Association of Independent Schools and the International Boys' Schools Coalition (IBSC). Additionally, it is a charter member of the Manhattan Private Middle School League and the Metropolitan Private Middle School Track and Field Association. The school's motto is \"Honor et Veritas\" (Honor and Truth). Its official seal is a shield."
+ },
+ "heights": {
+  "layout": 31.5,
+  "osm": 31.5
+ }
+}

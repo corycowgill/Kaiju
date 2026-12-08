@@ -1,0 +1,127 @@
+{
+ "building": "b1367",
+ "name": "Madison Avenue Church",
+ "osmRef": "way/295242013",
+ "layout": {
+  "xz": [
+   315.6,
+   -244.1
+  ],
+  "heightM": 40.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -36.5,
+    0.5
+   ],
+   [
+    -4.5,
+    18.5
+   ],
+   [
+    -1.5,
+    15.0
+   ],
+   [
+    24.0,
+    29.0
+   ],
+   [
+    32.5,
+    14.0
+   ],
+   [
+    7.0,
+    -0.5
+   ],
+   [
+    7.0,
+    -7.0
+   ],
+   [
+    3.0,
+    -9.0
+   ],
+   [
+    3.5,
+    -12.5
+   ],
+   [
+    -1.0,
+    -15.5
+   ],
+   [
+    1.0,
+    -20.5
+   ],
+   [
+    -5.5,
+    -24.5
+   ],
+   [
+    -7.5,
+    -23.0
+   ],
+   [
+    -11.0,
+    -25.0
+   ],
+   [
+    -11.5,
+    -28.0
+   ],
+   [
+    -21.0,
+    -33.5
+   ],
+   [
+    -28.0,
+    -21.0
+   ],
+   [
+    -26.0,
+    -18.0
+   ],
+   [
+    -29.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 1823
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Madison Avenue Church",
+  "addr:housenumber": "921",
+  "addr:street": "Madison Avenue",
+  "building": "church",
+  "height": "34.5",
+  "wikidata": "Q28453454",
+  "website": "https://www.mapc.com/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q28453454",
+  "label": "Madison Avenue Presbyterian Church",
+  "description": "church building in New York City, United States of America",
+  "images": [
+   "Madison Avenue Presbyterian Church (51661214800).jpg"
+  ],
+  "enwiki": "Madison Avenue Presbyterian Church"
+ },
+ "wikipedia": {
+  "title": "Madison Avenue Presbyterian Church",
+  "infoboxImage": "Madison Avenue Presbyterian Church (51661214800).jpg",
+  "infobox": {
+   "architect": "James E. Ware & Sons"
+  },
+  "lead": "Madison Avenue Presbyterian Church (MAPC) is a congregation of the Presbyterian Church (USA). It is located at East 73rd Street and Madison Avenue on the Upper East Side of Manhattan in New York City."
+ },
+ "heights": {
+  "layout": 40.5,
+  "osm": 34.5
+ }
+}

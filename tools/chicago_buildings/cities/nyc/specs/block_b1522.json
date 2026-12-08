@@ -1,0 +1,63 @@
+{
+ "id": "block_b1522",
+ "building": "b1522",
+ "name": "534;540 West 25th Street",
+ "address": "534;540 West 25th Street",
+ "replaces": [
+  "b1522"
+ ],
+ "heightM": 41.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.5,
+     7.5
+    ],
+    [
+     28.0,
+     -18.5
+    ],
+    [
+     1.0,
+     -33.5
+    ],
+    [
+     -13.0,
+     -7.0
+    ],
+    [
+     -7.5,
+     -4.0
+    ],
+    [
+     -22.5,
+     22.0
+    ],
+    [
+     -7.5,
+     30.5
+    ],
+    [
+     7.0,
+     4.0
+    ]
+   ],
+   "min": 0,
+   "top": 41.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264656593"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,385 @@
+{
+ "building": "b147",
+ "name": "Lotte New York Palace",
+ "osmRef": "way/162764018",
+ "layout": {
+  "xz": [
+   136.4,
+   77.9
+  ],
+  "heightM": 166.0,
+  "levels": 46,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    41.5,
+    -11.5
+   ],
+   [
+    -12.0,
+    -41.5
+   ],
+   [
+    -21.0,
+    -25.5
+   ],
+   [
+    -1.5,
+    -14.5
+   ],
+   [
+    -13.0,
+    6.5
+   ],
+   [
+    -33.0,
+    -4.5
+   ],
+   [
+    -41.5,
+    11.5
+   ],
+   [
+    12.5,
+    40.5
+   ]
+  ],
+  "areaM2": 3150
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lotte New York Palace",
+  "addr:housenumber": "455",
+  "addr:street": "Madison Avenue",
+  "building": "hotel",
+  "building:levels": "55",
+  "wikidata": "Q7753810",
+  "wikipedia": "en:Lotte New York Palace Hotel",
+  "website": "https://www.lottenypalace.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/162764017",
+   "poly": [
+    [
+     -13.27,
+     28.27
+    ],
+    [
+     6.04,
+     38.96
+    ],
+    [
+     6.5,
+     38.14
+    ],
+    [
+     7.81,
+     38.87
+    ],
+    [
+     12.42,
+     41.43
+    ],
+    [
+     26.42,
+     16.35
+    ],
+    [
+     41.64,
+     -10.9
+    ],
+    [
+     35.7,
+     -14.19
+    ],
+    [
+     16.39,
+     -24.88
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 1750,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/162764019",
+   "poly": [
+    [
+     -19.92,
+     -24.56
+    ],
+    [
+     -0.37,
+     -13.7
+    ],
+    [
+     -11.82,
+     6.78
+    ],
+    [
+     -31.36,
+     -4.07
+    ],
+    [
+     -40.83,
+     12.89
+    ],
+    [
+     -13.27,
+     28.27
+    ],
+    [
+     16.39,
+     -24.88
+    ],
+    [
+     -11.21,
+     -40.17
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 1394,
+   "roof_shape": "hipped",
+   "roof_height": "5",
+   "colour": "#867768",
+   "roof_colour": "#934A3B",
+   "roof_material": "roof_tiles",
+   "name": "Villard Mansion"
+  },
+  {
+   "osm": "way/291718562",
+   "poly": [
+    [
+     25.24,
+     -2.38
+    ],
+    [
+     11.78,
+     -9.83
+    ],
+    [
+     10.86,
+     -9.61
+    ],
+    [
+     9.93,
+     -9.38
+    ],
+    [
+     7.37,
+     -4.81
+    ],
+    [
+     7.74,
+     -2.37
+    ],
+    [
+     1.53,
+     8.78
+    ],
+    [
+     -0.36,
+     9.04
+    ],
+    [
+     -2.94,
+     13.74
+    ],
+    [
+     -2.76,
+     14.8
+    ],
+    [
+     -2.61,
+     15.63
+    ],
+    [
+     11.12,
+     23.25
+    ],
+    [
+     11.87,
+     22.95
+    ],
+    [
+     12.91,
+     22.53
+    ],
+    [
+     15.56,
+     17.86
+    ],
+    [
+     14.78,
+     16.12
+    ],
+    [
+     21.01,
+     4.99
+    ],
+    [
+     23.28,
+     4.01
+    ],
+    [
+     25.84,
+     -0.56
+    ],
+    [
+     25.52,
+     -1.53
+    ]
+   ],
+   "top": 172.0,
+   "min": 30.0,
+   "areaM2": 485,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291718563",
+   "poly": [
+    [
+     10.86,
+     -9.61
+    ],
+    [
+     14.81,
+     -16.7
+    ],
+    [
+     29.46,
+     -8.59
+    ],
+    [
+     25.52,
+     -1.53
+    ],
+    [
+     25.24,
+     -2.38
+    ],
+    [
+     11.78,
+     -9.83
+    ]
+   ],
+   "top": 169.0,
+   "min": 30.0,
+   "areaM2": 126,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291718564",
+   "poly": [
+    [
+     -2.76,
+     14.8
+    ],
+    [
+     -6.86,
+     22.15
+    ],
+    [
+     7.79,
+     30.27
+    ],
+    [
+     11.87,
+     22.95
+    ],
+    [
+     11.12,
+     23.25
+    ],
+    [
+     -2.61,
+     15.63
+    ]
+   ],
+   "top": 169.0,
+   "min": 30.0,
+   "areaM2": 130,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/162764021",
+   "poly": [
+    [
+     -13.27,
+     28.27
+    ],
+    [
+     16.39,
+     -24.88
+    ],
+    [
+     35.7,
+     -14.19
+    ],
+    [
+     6.5,
+     38.14
+    ],
+    [
+     6.04,
+     38.96
+    ]
+   ],
+   "top": 166.0,
+   "min": 30.0,
+   "areaM2": 1343,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 172.0,
+ "wikidata": {
+  "id": "Q7753810",
+  "label": "Lotte New York Palace Hotel",
+  "description": "hotel in Manhattan, New York",
+  "architect": [
+   "McKim, Mead & White"
+  ],
+  "images": [
+   "Ny-palace-hotel1.jpg"
+  ],
+  "commonsCategory": "New York Palace",
+  "enwiki": "Lotte New York Palace Hotel"
+ },
+ "wikipedia": {
+  "title": "Lotte New York Palace Hotel",
+  "infoboxImage": "Madison Av Oct 2024 57.jpg",
+  "infobox": {
+   "architect": "Villard Houses: McKim, Mead & WhiteHelmsley Palace: Emery Roth & SonsNew York Palace: Lee Jablin of Harman Jablin Architects",
+   "floor_count": "51"
+  },
+  "lead": "Lotte New York Palace Hotel is a luxury hotel in the Midtown Manhattan neighborhood of New York City, at the corner of 50th Street and Madison Avenue. It was originally developed between 1977 and 1980 by Harry Helmsley. The hotel consists of a portion of the Villard Houses, built in the 1880s by McKim, Mead & White, which are New York City designated landmarks and listed on the National Register of Historic Places. It also includes a 51-story skyscraper designed by Emery Roth & Sons and completed in 1980.\n\nThe Villard Houses, arranged in a U-shaped plan, consist of three wings surrounding a central courtyard on the east side of Madison Avenue. The houses' center wing serves as a lobby, while the south wing serves as an event space. Behind the Villard Houses to the east is the modern skyscraper addition. , the hotel has 909 rooms and suites. The top floors of the skyscraper are known as the Towers, which consist of 176 luxury units. Among the units in the Towers are four ornate triplex suites, each with their own decorations, as well as four other specialty suites.\n\nThe Helmsley Palace Hotel opened in 1981 and was operated by Helmsley until 1992. As part of a bankruptcy proceeding, it was sold in 1993 to the Sultan of Brunei, who completely renovated the hotel and Villard Houses. The government of Brunei took over the hotel from the royal family in 2009. Northwood Investors, an American real estate investment firm, bought the hotel from the government of Brunei in 2011 and renovated it. The hotel was sold again in 2015 to Korean luxury hotel operator Lotte Hotels & Resorts, which renamed it the Lotte New York Palace Hotel.",
+  "sections": {
+   "Description": ", the hotel has 909 rooms and suites, which are divided into 822 guest rooms and 87 suites. There are 72 rooms specifically designed for guests with disabilities."
+  }
+ },
+ "heights": {
+  "layout": 166.0,
+  "parts": 172.0
+ }
+}

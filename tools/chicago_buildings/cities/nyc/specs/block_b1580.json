@@ -1,0 +1,72 @@
+{
+ "id": "block_b1580",
+ "building": "b1580",
+ "name": "222 East 80th Street",
+ "address": "222 East 80th Street",
+ "replaces": [
+  "b1580"
+ ],
+ "heightM": 38.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.5,
+     -22.0
+    ],
+    [
+     -27.5,
+     -4.0
+    ],
+    [
+     4.5,
+     13.5
+    ],
+    [
+     2.5,
+     16.5
+    ],
+    [
+     16.5,
+     24.0
+    ],
+    [
+     22.0,
+     11.5
+    ],
+    [
+     24.5,
+     7.5
+    ],
+    [
+     24.5,
+     -2.0
+    ],
+    [
+     15.5,
+     -7.0
+    ],
+    [
+     14.0,
+     -4.5
+    ]
+   ],
+   "min": 0,
+   "top": 38.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266909302"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

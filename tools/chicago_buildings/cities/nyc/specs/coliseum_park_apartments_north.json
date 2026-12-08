@@ -1,0 +1,72 @@
+{
+ "id": "coliseum_park_apartments_north",
+ "building": "b1380",
+ "name": "Coliseum Park Apartments North",
+ "address": "30 West 60th Street",
+ "replaces": [
+  "b1380"
+ ],
+ "heightM": 40.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#ba6d6d",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -23.5,
+     -33.0
+    ],
+    [
+     -38.5,
+     -9.0
+    ],
+    [
+     -6.5,
+     6.0
+    ],
+    [
+     14.0,
+     18.0
+    ],
+    [
+     10.0,
+     25.0
+    ],
+    [
+     23.5,
+     33.0
+    ],
+    [
+     38.5,
+     9.0
+    ],
+    [
+     6.5,
+     -6.0
+    ],
+    [
+     -13.5,
+     -18.5
+    ],
+    [
+     -10.0,
+     -25.5
+    ]
+   ],
+   "min": 0,
+   "top": 40.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/262349419"
+ ],
+ "review": "OSM colour #ba6d6d, material brick."
+}

@@ -1,0 +1,71 @@
+{
+ "id": "block_b1231",
+ "building": "b1231",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1231"
+ ],
+ "heightM": 46.5,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8fb0",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.51,
+     -21.81
+    ],
+    [
+     2.65,
+     -13.57
+    ],
+    [
+     -18.36,
+     24.82
+    ],
+    [
+     -101.05,
+     -20.08
+    ],
+    [
+     -98.31,
+     -25.1
+    ],
+    [
+     -80.68,
+     -15.46
+    ],
+    [
+     -75.01,
+     -25.76
+    ],
+    [
+     -29.93,
+     -1.12
+    ],
+    [
+     -31.04,
+     0.89
+    ],
+    [
+     -26.5,
+     3.37
+    ]
+   ],
+   "min": 0.0,
+   "top": 25.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265317871"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

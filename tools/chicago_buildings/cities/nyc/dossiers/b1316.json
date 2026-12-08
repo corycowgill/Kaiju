@@ -1,0 +1,83 @@
+{
+ "building": "b1316",
+ "name": "",
+ "osmRef": "way/266170831",
+ "layout": {
+  "xz": [
+   79.1,
+   79.0
+  ],
+  "heightM": 43.0,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -23.0,
+    -29.5
+   ],
+   [
+    -35.0,
+    -7.5
+   ],
+   [
+    -28.0,
+    -3.5
+   ],
+   [
+    -31.0,
+    1.0
+   ],
+   [
+    22.5,
+    30.5
+   ],
+   [
+    37.5,
+    3.0
+   ]
+  ],
+  "areaM2": 2083
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "56.2",
+  "wikidata": "Q80838395",
+  "wikipedia": "en:608 Fifth Avenue"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q80838395",
+  "label": "608 Fifth Avenue",
+  "description": "building in Manhattan, New York",
+  "floors": [
+   11
+  ],
+  "year": "1932",
+  "images": [
+   "The Goelet Building (8191418358).jpg"
+  ],
+  "commonsCategory": "608 Fifth Avenue",
+  "enwiki": "608 Fifth Avenue"
+ },
+ "wikipedia": {
+  "title": "608 Fifth Avenue",
+  "infoboxImage": "608 Fifth Avenue (51396227929).jpg",
+  "infobox": {
+   "architect": "Victor L.S. Hafner",
+   "architectural_style": "Art Deco",
+   "floor_count": "10",
+   "completion_date": "1932"
+  },
+  "lead": "ed by Victor L. S. Hafner for the Goelet family, with Edward Hall Faile as structural engineer. The facade uses elements of both the Art Deco and International styles, while the lobby is designed exclusively in the Art Deco style.\nThe building consists of a two-story base and an eight-story upper section, with a facade of green and white marble. The base includes storefronts while the upper stories contain offices. The second story is cantilevered from the bottom of the third story so the storefronts could be combined into a large department store if necessary. The building's elaborately designed lobby is divided into an entrance vestibule, an S-shaped outer lobby, and an elevator lobby. These spaces are decorated extensively with marble and aluminum, and the outer and elevator lobbies also include the Goelet family's crest. The three elevator cabs contain ornate marble and aluminum decorations.\nPrior to the construction of the present office building, Mary and Ogden Goelet lived in a mansion at 608 Fifth Avenue. The mansion was torn down in 1930, and Ogden's nephew Robert Walton Goelet built the office building on the site, which was finished in 1932. The structure was built while the construction of Rockefeller Center was ongoing, and its design was meant to complement that of the other buildings in Rockefeller Center. During the 1960s, the building was sold to the Korein family and was renovated. 608 Fifth Avenue was renamed the Swiss Center Building in 1966 after several Swiss companies leased space there. Both the lobby interior and the exterior were designated by the New York City Landmarks Preservation Commission as official city landmarks in 1992. The leasehold was sold to RFR Holding in 1998, and Vornado Realty Trust operated the retail space from 2013 to 2020.",
+  "sections": {
+   "Architecture": "608 Fifth Avenue is a ten-story building in the Art Deco style, with elements of the International Style. It was designed by Victor L. S. Hafner and built by structural engineering firm E. H. Faile & Co. The planning application to the city's Department of Buildings was submitted by Roy Clinton Morris on behalf of Edward Hall Faile, leading to occasional disputes over who was the building's architect. Hafner worked for Faile for one and a half years. Although Hafner had worked on several projects in New York City, the Goelet Building was the only such design mentioned by name in his New York Times obituary in 1947.\n=== Form and facade ===\nThe facades at the first story and the second-level mezzanine are composed of glass curtain walls. Green marble fills the spaces between each floor. From the outset, 608 Fifth Avenue was designed as a commercial structure that would maximize the rapidly rising land value of the area, with retail on the lower floors and office stories above. At the time, retail space was more profitable per square foot than office space was. The retail space required large display windows facing the street, which were extremely profitable. To maximize the surface area of these show windows, Faile designed the third and higher stories on two-story-tall columns that are recessed from the facade. An archway surrounded with green marble is placed along the western end of the 49th Street facade. A metal screen, painted bronze, is at the second story.\nThe building ",
+   "Swiss Center Building": "608 Fifth Avenue became the Swiss Center Building in 1964 when fourteen Swiss-owned enterprises formed a coalition to \"foster commercial, cultural, travel and financial activities identified with Switzerland\". The companies signed a 17-year lease for the structure with options for a 45-year extension. Following that announcement, Robert Goelet signed a lease for space in another building, relocating from 608 Fifth Avenue. Lester Tichy was hired to redesign both the interior and exterior of the first and second floors. Former Swiss president Friedrich Wahlen dedicated the new Swiss Center on June 23, 1966, during a citywide \"Swiss Week\". The ground-floor tenants were replaced by offices for the Swiss National Tourist Office, Swiss Bank Corporation, and Swissair. By 1970, the Swiss Center Restaurant had opened within the building at 4 West 49th Street; the eatery was sponsored by the Swiss government.\nIn the early 1980s, the New York City Landmarks Preservation Commission (LPC) and the American Society of Interior Designers examined the Swiss Center Building's lobby as part of a citywide survey of historic interiors. A volunteer for the survey described the lobby as \"one of the richest Art Deco spaces anywhere\". The LPC first considered the building and its lobby for New York City landmark status in 1983. The building's then-owner Sarah Korein objected, as she wanted to expand the building by several stories once the Swiss Center's lease expired in 1996. Despite this, 608 Fifth"
+  }
+ },
+ "heights": {
+  "layout": 43.0,
+  "osm": 56.2
+ }
+}

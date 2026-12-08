@@ -1,0 +1,104 @@
+{
+ "id": "perlmutter_cancer_center",
+ "building": "b1251",
+ "name": "Perlmutter Cancer Center",
+ "address": "160 East 34th Street",
+ "replaces": [
+  "b1251"
+ ],
+ "heightM": 50.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b9a0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -32.0,
+     4.5
+    ],
+    [
+     -26.5,
+     7.5
+    ],
+    [
+     -18.5,
+     -5.5
+    ],
+    [
+     8.5,
+     9.0
+    ],
+    [
+     11.5,
+     3.5
+    ],
+    [
+     14.0,
+     4.0
+    ],
+    [
+     12.5,
+     12.0
+    ],
+    [
+     8.5,
+     17.0
+    ],
+    [
+     3.0,
+     17.5
+    ],
+    [
+     -2.5,
+     14.5
+    ],
+    [
+     -9.0,
+     26.5
+    ],
+    [
+     13.5,
+     38.5
+    ],
+    [
+     36.0,
+     -2.5
+    ],
+    [
+     24.0,
+     -9.5
+    ],
+    [
+     26.0,
+     -15.0
+    ],
+    [
+     -13.5,
+     -38.5
+    ],
+    [
+     -28.5,
+     -11.5
+    ],
+    [
+     -25.0,
+     -8.0
+    ]
+   ],
+   "min": 0,
+   "top": 50.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265261994"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

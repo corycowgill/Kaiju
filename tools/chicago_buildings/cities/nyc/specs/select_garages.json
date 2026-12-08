@@ -1,0 +1,92 @@
+{
+ "id": "select_garages",
+ "building": "b1300",
+ "name": "Select Garages",
+ "address": "9 Park Avenue",
+ "replaces": [
+  "b1300"
+ ],
+ "heightM": 52.1,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b9a0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     22.0,
+     -21.5
+    ],
+    [
+     1.5,
+     -33.5
+    ],
+    [
+     -27.5,
+     18.5
+    ],
+    [
+     -1.0,
+     33.5
+    ],
+    [
+     2.5,
+     26.5
+    ],
+    [
+     -3.0,
+     23.5
+    ],
+    [
+     0.5,
+     17.5
+    ],
+    [
+     5.5,
+     20.5
+    ],
+    [
+     12.0,
+     9.5
+    ],
+    [
+     13.0,
+     6.5
+    ],
+    [
+     8.0,
+     3.5
+    ],
+    [
+     16.0,
+     -10.5
+    ],
+    [
+     2.5,
+     -18.0
+    ],
+    [
+     4.0,
+     -21.0
+    ],
+    [
+     17.5,
+     -13.5
+    ]
+   ],
+   "min": 0,
+   "top": 52.1
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265417424"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

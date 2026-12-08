@@ -1,0 +1,64 @@
+{
+ "id": "block_b1205",
+ "building": "b1205",
+ "name": "29 West 36th Street",
+ "address": "29 West 36th Street",
+ "replaces": [
+  "b1205"
+ ],
+ "heightM": 58.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b89070",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.5,
+     -24.5
+    ],
+    [
+     -29.5,
+     -1.0
+    ],
+    [
+     17.0,
+     25.0
+    ],
+    [
+     30.0,
+     0.5
+    ],
+    [
+     25.0,
+     -2.5
+    ],
+    [
+     24.0,
+     -0.5
+    ],
+    [
+     14.0,
+     -6.0
+    ],
+    [
+     15.0,
+     -7.5
+    ]
+   ],
+   "min": 0,
+   "top": 58.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265301876"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

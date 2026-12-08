@@ -1,0 +1,70 @@
+{
+ "building": "b1201",
+ "name": "",
+ "osmRef": "way/265261810",
+ "layout": {
+  "xz": [
+   -9.2,
+   363.6
+  ],
+  "heightM": 47.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -26.0,
+    -33.5
+   ],
+   [
+    -33.5,
+    -21.0
+   ],
+   [
+    8.0,
+    0.0
+   ],
+   [
+    6.0,
+    3.5
+   ],
+   [
+    -2.0,
+    -1.0
+   ],
+   [
+    -16.5,
+    25.5
+   ],
+   [
+    22.0,
+    46.5
+   ],
+   [
+    51.0,
+    -6.0
+   ],
+   [
+    -22.0,
+    -46.5
+   ],
+   [
+    -28.5,
+    -35.0
+   ]
+  ],
+  "areaM2": 3646
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "36",
+  "addr:street": "East 31st Street",
+  "building": "yes",
+  "height": "46.9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.5,
+  "osm": 46.9
+ }
+}

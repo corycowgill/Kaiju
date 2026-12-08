@@ -1,0 +1,137 @@
+{
+ "id": "block_b1226",
+ "building": "b1226",
+ "name": "245 East 72nd Street",
+ "address": "245 East 72nd Street",
+ "replaces": [
+  "b1226"
+ ],
+ "heightM": 46.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b9a0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -38.5,
+     14.0
+    ],
+    [
+     8.5,
+     40.0
+    ],
+    [
+     23.5,
+     13.0
+    ],
+    [
+     22.0,
+     10.5
+    ],
+    [
+     26.5,
+     7.0
+    ],
+    [
+     26.0,
+     3.0
+    ],
+    [
+     29.5,
+     -2.5
+    ],
+    [
+     32.0,
+     -3.0
+    ],
+    [
+     37.0,
+     -15.0
+    ],
+    [
+     28.0,
+     -20.0
+    ],
+    [
+     24.5,
+     -19.5
+    ],
+    [
+     17.5,
+     -25.5
+    ],
+    [
+     14.5,
+     -25.0
+    ],
+    [
+     7.5,
+     -29.0
+    ],
+    [
+     1.0,
+     -18.0
+    ],
+    [
+     2.5,
+     -15.5
+    ],
+    [
+     -3.5,
+     -2.0
+    ],
+    [
+     6.5,
+     4.0
+    ],
+    [
+     3.5,
+     10.5
+    ],
+    [
+     -1.5,
+     9.0
+    ],
+    [
+     -2.0,
+     6.5
+    ],
+    [
+     -24.5,
+     -6.0
+    ],
+    [
+     -28.0,
+     0.5
+    ],
+    [
+     -25.5,
+     4.5
+    ],
+    [
+     -27.5,
+     8.0
+    ],
+    [
+     -34.0,
+     6.0
+    ]
+   ],
+   "min": 0,
+   "top": 46.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266877773",
+  "Wikidata Q46419031"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

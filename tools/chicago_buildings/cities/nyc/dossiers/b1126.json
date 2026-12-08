@@ -1,0 +1,52 @@
+{
+ "building": "b1126",
+ "name": "",
+ "osmRef": "way/265424434",
+ "layout": {
+  "xz": [
+   15.0,
+   265.4
+  ],
+  "heightM": 50.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    6.0,
+    31.0
+   ],
+   [
+    29.5,
+    -11.5
+   ],
+   [
+    -6.0,
+    -31.5
+   ],
+   [
+    -20.5,
+    -5.5
+   ],
+   [
+    -6.5,
+    2.5
+   ],
+   [
+    -15.5,
+    19.0
+   ]
+  ],
+  "areaM2": 1680
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "49.9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 50.0,
+  "osm": 49.9
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "building": "b947",
+ "name": "AKA Times Square",
+ "osmRef": "way/266170800",
+ "layout": {
+  "xz": [
+   -20.6,
+   103.4
+  ],
+  "heightM": 57.5,
+  "levels": 16,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    2.0,
+    -16.0
+   ],
+   [
+    -14.0,
+    -25.0
+   ],
+   [
+    -28.5,
+    1.5
+   ],
+   [
+    -23.0,
+    4.5
+   ],
+   [
+    -20.5,
+    -0.5
+   ],
+   [
+    -15.5,
+    2.0
+   ],
+   [
+    -18.5,
+    7.0
+   ],
+   [
+    14.0,
+    25.0
+   ],
+   [
+    27.5,
+    0.5
+   ],
+   [
+    26.0,
+    -0.5
+   ],
+   [
+    27.0,
+    -2.0
+   ],
+   [
+    20.5,
+    -5.5
+   ],
+   [
+    19.5,
+    -4.0
+   ],
+   [
+    18.5,
+    -4.5
+   ],
+   [
+    14.5,
+    2.5
+   ],
+   [
+    8.5,
+    -2.5
+   ],
+   [
+    6.0,
+    -2.5
+   ],
+   [
+    11.0,
+    -7.5
+   ],
+   [
+    8.0,
+    -10.5
+   ],
+   [
+    9.0,
+    -12.0
+   ],
+   [
+    3.5,
+    -15.5
+   ],
+   [
+    2.5,
+    -14.0
+   ]
+  ],
+  "areaM2": 1333
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "AKA Times Square",
+  "addr:housenumber": "123",
+  "addr:street": "West 44th Street",
+  "building": "hotel",
+  "height": "49.3",
+  "website": "https://www.stayaka.com/aka-times-square",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/288287973",
+   "poly": [
+    [
+     30.18,
+     -1.65
+    ],
+    [
+     28.66,
+     -2.5
+    ],
+    [
+     27.75,
+     -0.9
+    ],
+    [
+     28.67,
+     -0.39
+    ],
+    [
+     29.28,
+     -0.04
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "#90908E",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 45.0,
+ "heights": {
+  "layout": 57.5,
+  "osm": 49.3,
+  "parts": 45.0
+ }
+}

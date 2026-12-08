@@ -1,0 +1,136 @@
+{
+ "id": "block_b1121",
+ "building": "b1121",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1121"
+ ],
+ "heightM": 51.1,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#b89a78",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     17.55,
+     -0.03
+    ],
+    [
+     -9.08,
+     -14.67
+    ],
+    [
+     -17.66,
+     0.92
+    ],
+    [
+     9.31,
+     15.34
+    ],
+    [
+     -1.21,
+     35.06
+    ],
+    [
+     -54.72,
+     5.43
+    ],
+    [
+     -25.44,
+     -47.8
+    ],
+    [
+     27.74,
+     -18.54
+    ]
+   ],
+   "min": 0.0,
+   "top": 51.1
+  },
+  {
+   "poly": [
+    [
+     -1.21,
+     35.06
+    ],
+    [
+     9.31,
+     15.34
+    ],
+    [
+     21.72,
+     22.41
+    ],
+    [
+     11.23,
+     41.71
+    ]
+   ],
+   "min": 0.0,
+   "top": 15.0
+  },
+  {
+   "poly": [
+    [
+     21.72,
+     22.41
+    ],
+    [
+     9.31,
+     15.34
+    ],
+    [
+     -17.66,
+     0.92
+    ],
+    [
+     -9.08,
+     -14.67
+    ],
+    [
+     17.55,
+     -0.03
+    ],
+    [
+     27.74,
+     -18.54
+    ],
+    [
+     54.68,
+     -3.72
+    ],
+    [
+     51.98,
+     1.19
+    ],
+    [
+     51.68,
+     1.02
+    ],
+    [
+     44.31,
+     14.42
+    ],
+    [
+     30.43,
+     6.79
+    ]
+   ],
+   "min": 0.0,
+   "top": 10.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/292148411"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

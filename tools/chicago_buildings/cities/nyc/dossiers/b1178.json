@@ -1,0 +1,443 @@
+{
+ "building": "b1178",
+ "name": "Fiorello H. LaGuardia High School of Music & Art and Performing Arts",
+ "osmRef": "way/269211931",
+ "layout": {
+  "xz": [
+   -50.1,
+   -282.0
+  ],
+  "heightM": 48.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -43.0,
+    -55.5
+   ],
+   [
+    -47.5,
+    -43.5
+   ],
+   [
+    -50.5,
+    -45.5
+   ],
+   [
+    -65.0,
+    -19.5
+   ],
+   [
+    -62.0,
+    -17.5
+   ],
+   [
+    -69.5,
+    -7.5
+   ],
+   [
+    -4.5,
+    28.5
+   ],
+   [
+    1.0,
+    30.0
+   ],
+   [
+    0.5,
+    31.5
+   ],
+   [
+    27.5,
+    46.5
+   ],
+   [
+    29.5,
+    45.5
+   ],
+   [
+    33.0,
+    49.5
+   ],
+   [
+    44.5,
+    56.0
+   ],
+   [
+    71.5,
+    8.0
+   ],
+   [
+    59.5,
+    1.5
+   ],
+   [
+    54.5,
+    1.0
+   ],
+   [
+    54.0,
+    -1.5
+   ],
+   [
+    27.0,
+    -16.5
+   ],
+   [
+    25.0,
+    -15.5
+   ],
+   [
+    21.5,
+    -19.5
+   ]
+  ],
+  "areaM2": 7168
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Fiorello H. LaGuardia High School of Music & Art and Performing Arts",
+  "addr:housenumber": "100",
+  "addr:street": "Amsterdam Avenue",
+  "building": "school",
+  "height": "48.6",
+  "building:levels": "9",
+  "start_date": "1985",
+  "architect": "Eduardo Catalano",
+  "building:material": "concrete",
+  "wikidata": "Q3072747",
+  "wikipedia": "en:Fiorello H. LaGuardia High School",
+  "website": "https://www.laguardiahs.org/",
+  "amenity": "school"
+ },
+ "parts": [
+  {
+   "osm": "way/330177551",
+   "poly": [
+    [
+     0.95,
+     17.95
+    ],
+    [
+     39.91,
+     39.54
+    ],
+    [
+     54.24,
+     13.89
+    ],
+    [
+     58.12,
+     7.1
+    ],
+    [
+     51.68,
+     3.58
+    ],
+    [
+     49.44,
+     7.78
+    ],
+    [
+     45.95,
+     9.31
+    ],
+    [
+     23.0,
+     -3.48
+    ],
+    [
+     22.99,
+     -7.27
+    ],
+    [
+     25.19,
+     -11.14
+    ],
+    [
+     18.95,
+     -14.78
+    ]
+   ],
+   "top": 48.6,
+   "min": 0.0,
+   "areaM2": 1432
+  },
+  {
+   "osm": "way/1475174397",
+   "poly": [
+    [
+     10.0,
+     -25.19
+    ],
+    [
+     21.73,
+     -18.66
+    ],
+    [
+     25.0,
+     -14.77
+    ],
+    [
+     26.47,
+     -14.05
+    ],
+    [
+     27.23,
+     -15.42
+    ],
+    [
+     54.21,
+     -0.4
+    ],
+    [
+     53.44,
+     0.97
+    ],
+    [
+     54.76,
+     1.72
+    ],
+    [
+     59.74,
+     2.47
+    ],
+    [
+     67.64,
+     6.87
+    ],
+    [
+     71.51,
+     9.02
+    ],
+    [
+     44.83,
+     56.92
+    ],
+    [
+     41.26,
+     54.93
+    ],
+    [
+     33.22,
+     50.46
+    ],
+    [
+     29.89,
+     46.58
+    ],
+    [
+     28.48,
+     45.79
+    ],
+    [
+     27.62,
+     47.34
+    ],
+    [
+     0.5,
+     32.24
+    ],
+    [
+     1.36,
+     30.7
+    ],
+    [
+     0.08,
+     29.99
+    ],
+    [
+     -4.56,
+     29.42
+    ],
+    [
+     -16.41,
+     22.83
+    ],
+    [
+     -11.75,
+     14.34
+    ],
+    [
+     5.54,
+     -17.08
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 3817
+  },
+  {
+   "osm": "way/330177553",
+   "poly": [
+    [
+     -36.09,
+     1.04
+    ],
+    [
+     -37.82,
+     4.16
+    ],
+    [
+     -46.06,
+     -4.02
+    ],
+    [
+     -28.36,
+     -36.02
+    ],
+    [
+     -16.97,
+     -33.39
+    ],
+    [
+     -18.67,
+     -30.31
+    ]
+   ],
+   "top": 11.0,
+   "min": 0.0,
+   "areaM2": 446
+  },
+  {
+   "osm": "way/330177552",
+   "poly": [
+    [
+     -11.75,
+     14.34
+    ],
+    [
+     -36.09,
+     1.04
+    ],
+    [
+     -18.67,
+     -30.31
+    ],
+    [
+     5.54,
+     -17.08
+    ]
+   ],
+   "top": 9.0,
+   "min": 0.0,
+   "areaM2": 992
+  },
+  {
+   "osm": "way/1475174398",
+   "poly": [
+    [
+     10.0,
+     -25.19
+    ],
+    [
+     -42.67,
+     -54.51
+    ],
+    [
+     -46.99,
+     -46.74
+    ],
+    [
+     -45.69,
+     -46.02
+    ],
+    [
+     -47.46,
+     -42.84
+    ],
+    [
+     -50.55,
+     -44.55
+    ],
+    [
+     -65.07,
+     -18.45
+    ],
+    [
+     -62.0,
+     -16.74
+    ],
+    [
+     -64.0,
+     -13.14
+    ],
+    [
+     -65.3,
+     -13.86
+    ],
+    [
+     -68.66,
+     -7.83
+    ],
+    [
+     -69.33,
+     -6.62
+    ],
+    [
+     -16.41,
+     22.83
+    ],
+    [
+     -11.75,
+     14.34
+    ],
+    [
+     -36.09,
+     1.04
+    ],
+    [
+     -37.82,
+     4.16
+    ],
+    [
+     -46.06,
+     -4.02
+    ],
+    [
+     -28.36,
+     -36.02
+    ],
+    [
+     -16.97,
+     -33.39
+    ],
+    [
+     -18.67,
+     -30.31
+    ],
+    [
+     5.54,
+     -17.08
+    ]
+   ],
+   "top": 2.0,
+   "min": 0.0,
+   "areaM2": 1923
+  }
+ ],
+ "partsCoverage": 1.2,
+ "partsTopM": 48.6,
+ "wikidata": {
+  "id": "Q3072747",
+  "label": "Fiorello H. LaGuardia High School",
+  "description": "specialized high school in New York City",
+  "year": "1961",
+  "images": [
+   "Fiorello H LaGuardia High School (48269671892).jpg"
+  ],
+  "commonsCategory": "Fiorello H. LaGuardia High School of Music & Art and Performing Arts",
+  "enwiki": "Fiorello H. LaGuardia High School"
+ },
+ "wikipedia": {
+  "title": "Fiorello H. LaGuardia High School",
+  "infoboxImage": "Fiorello H LaGuardia High School (48269671892).jpg",
+  "lead": "The Fiorello H. LaGuardia High School of Music and Art and Performing Arts (often referred to simply as LaGuardia or \"LaG\") is a public high school in the Lincoln Square neighborhood of the Upper West Side in Manhattan, New York City. It specializes in teaching visual arts and performing arts. It is operated by the New York City Department of Education.\n\nSituated at 100 Amsterdam Avenue between West 64th and 65th Streets, near Lincoln Center, the school was created by merging the High School of Music & Art and the School of Performing Arts. The school aims to prepare students for higher education, including conservatory study, and a career in the arts.\n\nThe school is the only one of New York City's nine specialized high schools to receive special funding from the New York State Legislature through the Hecht-Calandra Act, as well as the only specialized high school that does not use the Specialized High Schools Admissions Test (SHSAT) as admissions criteria.\n\nThe school in 2024–2025 had 2251 students and 153 full-time equivalent staff members, with a teacher–student ratio of 1:14.7."
+ },
+ "heights": {
+  "layout": 48.5,
+  "osm": 48.6,
+  "parts": 48.6
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "building": "b1670",
+ "name": "Colony Club",
+ "osmRef": "way/265345716",
+ "layout": {
+  "xz": [
+   235.8,
+   -84.4
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -22.0,
+    -29.5
+   ],
+   [
+    -37.0,
+    -38.0
+   ],
+   [
+    -42.5,
+    -27.5
+   ],
+   [
+    -39.0,
+    -25.5
+   ],
+   [
+    -43.5,
+    -17.0
+   ],
+   [
+    -47.5,
+    -19.0
+   ],
+   [
+    -51.5,
+    -11.0
+   ],
+   [
+    36.5,
+    38.0
+   ],
+   [
+    51.5,
+    10.5
+   ],
+   [
+    41.5,
+    5.0
+   ],
+   [
+    39.5,
+    9.0
+   ],
+   [
+    20.0,
+    -1.5
+   ],
+   [
+    14.0,
+    9.0
+   ],
+   [
+    10.5,
+    7.0
+   ],
+   [
+    8.0,
+    11.0
+   ],
+   [
+    3.5,
+    8.5
+   ],
+   [
+    7.5,
+    0.5
+   ],
+   [
+    12.5,
+    3.5
+   ],
+   [
+    16.0,
+    -3.0
+   ],
+   [
+    -4.5,
+    -14.0
+   ],
+   [
+    -6.0,
+    -10.5
+   ],
+   [
+    -15.5,
+    -16.0
+   ],
+   [
+    -14.0,
+    -18.5
+   ],
+   [
+    -25.0,
+    -24.0
+   ]
+  ],
+  "areaM2": 2566
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Colony Club",
+  "building": "yes",
+  "height": "32.8",
+  "wikidata": "Q964460",
+  "wikipedia": "en:Colony Club"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q964460",
+  "label": "Colony Club",
+  "description": "clubhouse",
+  "year": "1904",
+  "architect": [
+   "McKim, Mead & White"
+  ],
+  "style": [
+   "Colonial Revival architecture"
+  ],
+  "images": [
+   "AADA Colony Club.jpg"
+  ],
+  "commonsCategory": "Colony Club",
+  "enwiki": "Colony Club"
+ },
+ "wikipedia": {
+  "title": "Colony Club",
+  "infoboxImage": "AADA Colony Club.jpg",
+  "infobox": {
+   "architect": "McKim, Mead & White; Kendall & Baldwin"
+  },
+  "lead": "The Colony Club is a women-only private social club in New York City. Founded in 1903 by Florence Jaffray Harriman, wife of J. Borden Harriman, as the first social club established in New York City by and for women, it was modeled on similar gentlemen's clubs. Today, men are admitted as guests.\n\nThe Colony Club has EIN 13-0590080 under the category 501(c)(7) Social and Recreation Clubs. In 2024 it claimed $19,746,297 in total revenue and $22,164,448 in total assets. Its mission is \"to operate as a private social club organized for the members' social pleasures.\""
+ },
+ "heights": {
+  "layout": 30.5,
+  "osm": 32.8
+ }
+}

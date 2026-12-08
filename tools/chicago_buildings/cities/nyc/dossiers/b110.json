@@ -1,0 +1,428 @@
+{
+ "building": "b110",
+ "name": "One MiMA Tower",
+ "osmRef": "way/243088863",
+ "layout": {
+  "xz": [
+   -201.4,
+   56.1
+  ],
+  "heightM": 186.0,
+  "levels": 52,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    65.5,
+    6.5
+   ],
+   [
+    -40.5,
+    -52.0
+   ],
+   [
+    -65.5,
+    -7.0
+   ],
+   [
+    -16.0,
+    20.5
+   ],
+   [
+    -7.0,
+    3.0
+   ],
+   [
+    50.5,
+    34.5
+   ]
+  ],
+  "areaM2": 4974
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "One MiMA Tower",
+  "addr:housenumber": "460",
+  "addr:street": "West 42nd Street",
+  "building": "yes",
+  "start_date": "2011",
+  "wikidata": "Q234368"
+ },
+ "parts": [
+  {
+   "osm": "way/243088867",
+   "poly": [
+    [
+     32.4,
+     9.29
+    ],
+    [
+     27.3,
+     18.54
+    ],
+    [
+     -6.25,
+     0.21
+    ],
+    [
+     -1.15,
+     -9.04
+    ]
+   ],
+   "top": 194.6,
+   "min": 0.0,
+   "areaM2": 404,
+   "roof_shape": "flat",
+   "colour": "#31535E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/243088871",
+   "poly": [
+    [
+     41.75,
+     32.57
+    ],
+    [
+     52.24,
+     13.53
+    ],
+    [
+     49.04,
+     11.78
+    ],
+    [
+     32.26,
+     2.61
+    ],
+    [
+     2.24,
+     -13.79
+    ],
+    [
+     -2.15,
+     -16.19
+    ],
+    [
+     -7.01,
+     -7.37
+    ],
+    [
+     -12.64,
+     2.85
+    ]
+   ],
+   "top": 190.0,
+   "min": 0.0,
+   "areaM2": 1347,
+   "roof_shape": "flat",
+   "colour": "#31535E",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/243088868",
+   "poly": [
+    [
+     49.04,
+     11.78
+    ],
+    [
+     50.17,
+     9.74
+    ],
+    [
+     33.38,
+     0.57
+    ],
+    [
+     32.26,
+     2.61
+    ]
+   ],
+   "top": 155.0,
+   "min": 0.0,
+   "areaM2": 45,
+   "colour": "#31535E",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/243088870",
+   "poly": [
+    [
+     -35.45,
+     -17.2
+    ],
+    [
+     -33.03,
+     -21.6
+    ],
+    [
+     -29.88,
+     -27.32
+    ],
+    [
+     -39.61,
+     -32.64
+    ],
+    [
+     -45.19,
+     -22.52
+    ],
+    [
+     -40.19,
+     -19.79
+    ]
+   ],
+   "top": 79.0,
+   "min": 0.0,
+   "areaM2": 128,
+   "roof_shape": "flat",
+   "colour": "#31535E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/243088865",
+   "poly": [
+    [
+     -33.03,
+     -21.6
+    ],
+    [
+     -7.01,
+     -7.37
+    ],
+    [
+     -2.15,
+     -16.19
+    ],
+    [
+     -0.93,
+     -18.4
+    ],
+    [
+     -42.42,
+     -41.08
+    ],
+    [
+     -61.48,
+     -6.47
+    ],
+    [
+     -50.75,
+     -0.61
+    ],
+    [
+     -40.19,
+     -19.79
+    ],
+    [
+     -45.19,
+     -22.52
+    ],
+    [
+     -39.61,
+     -32.64
+    ],
+    [
+     -29.88,
+     -27.32
+    ]
+   ],
+   "top": 75.0,
+   "min": 0.0,
+   "areaM2": 823,
+   "roof_shape": "flat",
+   "colour": "#31535E",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/243088866",
+   "poly": [
+    [
+     2.24,
+     -13.79
+    ],
+    [
+     7.85,
+     -24.14
+    ],
+    [
+     -39.86,
+     -50.64
+    ],
+    [
+     -64.0,
+     -7.1
+    ],
+    [
+     -40.5,
+     5.95
+    ],
+    [
+     -32.62,
+     -8.07
+    ],
+    [
+     -12.64,
+     2.85
+    ],
+    [
+     -7.01,
+     -7.37
+    ],
+    [
+     -33.03,
+     -21.6
+    ],
+    [
+     -35.45,
+     -17.2
+    ],
+    [
+     -40.19,
+     -19.79
+    ],
+    [
+     -50.75,
+     -0.61
+    ],
+    [
+     -61.48,
+     -6.47
+    ],
+    [
+     -42.42,
+     -41.08
+    ],
+    [
+     -0.93,
+     -18.4
+    ],
+    [
+     -2.15,
+     -16.19
+    ]
+   ],
+   "top": 22.0,
+   "min": 0.0,
+   "areaM2": 1213,
+   "roof_shape": "flat",
+   "colour": "#C1AD92",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/243088864",
+   "poly": [
+    [
+     41.75,
+     32.57
+    ],
+    [
+     -32.62,
+     -8.07
+    ],
+    [
+     -40.5,
+     5.95
+    ],
+    [
+     -36.03,
+     8.46
+    ],
+    [
+     39.29,
+     50.75
+    ],
+    [
+     63.8,
+     6.82
+    ],
+    [
+     40.74,
+     -5.94
+    ],
+    [
+     7.85,
+     -24.14
+    ],
+    [
+     2.24,
+     -13.79
+    ],
+    [
+     32.26,
+     2.61
+    ],
+    [
+     33.38,
+     0.57
+    ],
+    [
+     50.17,
+     9.74
+    ],
+    [
+     49.04,
+     11.78
+    ],
+    [
+     52.24,
+     13.53
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 2363,
+   "roof_shape": "flat",
+   "colour": "#C1AD92",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.27,
+ "partsTopM": 194.6,
+ "wikidata": {
+  "id": "Q234368",
+  "label": "MiMA",
+  "description": "skyscraper in New York City",
+  "heightM": [
+   204.0
+  ],
+  "floors": [
+   63
+  ],
+  "year": "2011",
+  "architect": [
+   "Arquitectonica"
+  ],
+  "style": [
+   "neomodern"
+  ],
+  "images": [
+   "YOtel W42 10Av jeh.jpg"
+  ],
+  "commonsCategory": "MiMA",
+  "enwiki": "MiMA (building)"
+ },
+ "wikipedia": {
+  "title": "MiMA (building)",
+  "infoboxImage": "MiMA - Middle of Manhattan (55283573141).jpg",
+  "infobox": {
+   "architect": "| architecture_firm = Arquitectonica",
+   "architecture_firm": "Arquitectonica",
+   "architectural_style": "Neomodern",
+   "floor_count": "63",
+   "antenna_spire": "| roof =",
+   "top_floor": "| other_dimensions =",
+   "completion_date": "2011"
+  },
+  "lead": "MiMA, a stylized abbreviation of \"Middle of Manhattan\", is a mixed-use building located at 450 West 42nd Street between Dyer and 10th Avenues in the Hell's Kitchen neighborhood of Manhattan, New York City. Ground was broken in 2007 and topping out occurred in early August 2010. It was designed by the Miami-based architecture firm of Arquitectonica, and has 43 floors of luxury rentals on floors 7 to 50, twelve floors of condominiums on floors 51 to 63, and a Yotel hotel on the lower levels. At 638 feet (194 m), it is the 101st tallest building in New York.\n\nThe building was developed by The Related Companies and Stephen M. Ross, the company's founder, chairman and CEO, stated that the project \"has been well received because of the amenity package...\", which includes a private health club, an outdoor movie theatre, and Dog City, a dog run and full pet spa. MiMA is also one of the first buildings to have a distribution antenna system which improves cell phone service and reception throughout the building.\n\nIn 2012, the Signature Theatre Company opened The Pershing Square Signature Center, designed by Frank Gehry, inside the MiMA Building. The center consists of three theatre spaces, two studios, a shared lobby with a café and bar, bookshop, and concierge desk, and administrative offices that span 70,000 contiguous square feet.\n\nMiMA's advertising campaign, carried out primarily on ads on bus shelters, suggested that \"MiMA\" was yet another Manhattan neighborhood acronym, like SoHo and TriBeCa."
+ },
+ "heights": {
+  "layout": 186.0,
+  "parts": 194.6,
+  "wikidata": 204.0
+ }
+}

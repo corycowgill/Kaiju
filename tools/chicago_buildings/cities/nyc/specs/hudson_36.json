@@ -1,0 +1,71 @@
+{
+ "id": "hudson_36",
+ "building": "b402",
+ "name": "Hudson 36",
+ "address": "515 West 36th Street",
+ "replaces": [
+  "b402"
+ ],
+ "heightM": 110.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8fb0",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -6.0,
+     1.5
+    ],
+    [
+     9.5,
+     -26.0
+    ],
+    [
+     3.0,
+     -29.5
+    ],
+    [
+     -13.5,
+     -3.0
+    ],
+    [
+     -10.5,
+     -1.0
+    ],
+    [
+     -12.5,
+     2.5
+    ],
+    [
+     -16.0,
+     0.0
+    ],
+    [
+     -26.5,
+     17.0
+    ],
+    [
+     -1.0,
+     31.5
+    ],
+    [
+     11.0,
+     10.0
+    ]
+   ],
+   "min": 0,
+   "top": 110.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265282563"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

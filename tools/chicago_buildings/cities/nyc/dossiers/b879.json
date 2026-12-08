@@ -1,0 +1,83 @@
+{
+ "building": "b879",
+ "name": "Bel Canto Condominium",
+ "osmRef": "way/241826158",
+ "layout": {
+  "xz": [
+   5.2,
+   -309.3
+  ],
+  "heightM": 60.5,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -19.5,
+    -32.5
+   ],
+   [
+    -24.0,
+    -25.0
+   ],
+   [
+    -23.0,
+    -22.5
+   ],
+   [
+    -25.0,
+    -23.5
+   ],
+   [
+    -33.0,
+    -9.0
+   ],
+   [
+    -19.5,
+    -1.5
+   ],
+   [
+    -17.5,
+    -5.0
+   ],
+   [
+    -10.5,
+    -1.5
+   ],
+   [
+    -14.5,
+    5.5
+   ],
+   [
+    -8.0,
+    9.0
+   ],
+   [
+    -11.5,
+    15.5
+   ],
+   [
+    20.0,
+    33.0
+   ],
+   [
+    21.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 1814
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bel Canto Condominium",
+  "addr:housenumber": "1991",
+  "addr:street": "Broadway",
+  "building": "apartments",
+  "height": "77.4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 60.5,
+  "osm": 77.4
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "id": "100_united_nations_plaza_tower",
+ "building": "b349",
+ "name": "100 United Nations Plaza Tower",
+ "address": "100 United Nations Plaza",
+ "replaces": [
+  "b349"
+ ],
+ "heightM": 170.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#948a84",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.5,
+     -16.5
+    ],
+    [
+     -28.5,
+     -25.5
+    ],
+    [
+     -30.0,
+     -23.0
+    ],
+    [
+     -33.5,
+     -25.0
+    ],
+    [
+     -42.0,
+     -10.0
+    ],
+    [
+     -37.5,
+     -7.5
+    ],
+    [
+     -38.5,
+     -5.5
+    ],
+    [
+     -24.5,
+     2.0
+    ],
+    [
+     -23.5,
+     0.0
+    ],
+    [
+     -17.0,
+     3.5
+    ],
+    [
+     -19.0,
+     6.5
+    ],
+    [
+     -11.5,
+     10.5
+    ],
+    [
+     -10.0,
+     7.5
+    ],
+    [
+     31.0,
+     30.5
+    ],
+    [
+     40.5,
+     14.0
+    ],
+    [
+     42.5,
+     6.0
+    ],
+    [
+     3.0,
+     -16.0
+    ],
+    [
+     -2.0,
+     -7.5
+    ],
+    [
+     -14.0,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 170.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265490484",
+  "Wikidata Q165184"
+ ],
+ "review": "OSM colour #948A84, material brick."
+}

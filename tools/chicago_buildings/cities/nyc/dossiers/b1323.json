@@ -1,0 +1,76 @@
+{
+ "building": "b1323",
+ "name": "FDNY Engine 26",
+ "osmRef": "way/265281584",
+ "layout": {
+  "xz": [
+   -130.5,
+   185.9
+  ],
+  "heightM": 42.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x10 (area-weighted)",
+  "footprint": [
+   [
+    0.0,
+    -34.5
+   ],
+   [
+    -13.5,
+    -10.5
+   ],
+   [
+    -42.0,
+    -26.5
+   ],
+   [
+    -58.0,
+    2.0
+   ],
+   [
+    12.5,
+    41.5
+   ],
+   [
+    24.5,
+    20.5
+   ],
+   [
+    41.0,
+    29.5
+   ],
+   [
+    46.5,
+    19.5
+   ],
+   [
+    36.5,
+    14.0
+   ],
+   [
+    48.5,
+    -7.5
+   ]
+  ],
+  "areaM2": 4370
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "FDNY Engine 26",
+  "addr:housenumber": "220",
+  "addr:street": "West 37th Street",
+  "building": "fire_station",
+  "height": "13.0",
+  "building:levels": "3",
+  "building:colour": "#AC907A",
+  "building:material": "brick",
+  "roof:shape": "flat",
+  "amenity": "fire_station"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 42.5,
+  "osm": 13.0
+ }
+}

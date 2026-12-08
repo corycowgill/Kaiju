@@ -1,0 +1,471 @@
+{
+ "building": "b684",
+ "name": "Harold Pratt House and Peterson Hall",
+ "osmRef": "way/265345375",
+ "layout": {
+  "xz": [
+   204.0,
+   -14.7
+  ],
+  "heightM": 74.0,
+  "levels": 21,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    33.0,
+    -17.0
+   ],
+   [
+    9.0,
+    -30.5
+   ],
+   [
+    3.0,
+    -19.5
+   ],
+   [
+    15.0,
+    -14.0
+   ],
+   [
+    11.5,
+    -8.0
+   ],
+   [
+    3.0,
+    -13.0
+   ],
+   [
+    -3.5,
+    -2.0
+   ],
+   [
+    -8.0,
+    -4.5
+   ],
+   [
+    -9.0,
+    -2.0
+   ],
+   [
+    -18.0,
+    -10.0
+   ],
+   [
+    -32.5,
+    17.0
+   ],
+   [
+    3.0,
+    36.5
+   ]
+  ],
+  "areaM2": 1959
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Harold Pratt House and Peterson Hall",
+  "addr:housenumber": "58",
+  "addr:street": "East 58th Street",
+  "building": "yes",
+  "height": "58.0",
+  "start_date": "1919",
+  "wikidata": "Q14706316",
+  "wikipedia": "en:Harold Pratt House",
+  "website": "https://www.pratthouse.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/289382217",
+   "poly": [
+    [
+     -18.86,
+     -1.95
+    ],
+    [
+     -21.84,
+     3.35
+    ],
+    [
+     -14.64,
+     7.37
+    ],
+    [
+     -11.66,
+     2.08
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 50,
+   "roof_shape": "flat",
+   "colour": "#9E9986",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289382218",
+   "poly": [
+    [
+     -6.93,
+     -3.05
+    ],
+    [
+     -3.24,
+     -0.94
+    ],
+    [
+     -1.13,
+     0.2
+    ],
+    [
+     -4.15,
+     5.55
+    ],
+    [
+     -9.95,
+     2.31
+    ],
+    [
+     -8.22,
+     -0.76
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 41,
+   "roof_shape": "flat",
+   "colour": "#9E9986",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289382220",
+   "poly": [
+    [
+     -1.13,
+     0.2
+    ],
+    [
+     4.05,
+     3.09
+    ],
+    [
+     -2.71,
+     15.1
+    ],
+    [
+     -15.09,
+     8.17
+    ],
+    [
+     -14.64,
+     7.37
+    ],
+    [
+     -11.66,
+     2.08
+    ],
+    [
+     -11.35,
+     1.53
+    ],
+    [
+     -9.95,
+     2.31
+    ],
+    [
+     -4.15,
+     5.55
+    ]
+   ],
+   "top": 83.5,
+   "min": 0.0,
+   "areaM2": 145,
+   "roof_shape": "flat",
+   "colour": "#9E9986",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289382216",
+   "poly": [
+    [
+     -8.22,
+     -0.76
+    ],
+    [
+     -9.95,
+     2.31
+    ],
+    [
+     -11.35,
+     1.53
+    ],
+    [
+     -11.66,
+     2.08
+    ],
+    [
+     -18.86,
+     -1.95
+    ],
+    [
+     -21.84,
+     3.35
+    ],
+    [
+     -14.64,
+     7.37
+    ],
+    [
+     -15.09,
+     8.17
+    ],
+    [
+     -2.71,
+     15.1
+    ],
+    [
+     4.05,
+     3.09
+    ],
+    [
+     13.42,
+     8.34
+    ],
+    [
+     10.37,
+     13.74
+    ],
+    [
+     7.46,
+     12.11
+    ],
+    [
+     0.0,
+     25.35
+    ],
+    [
+     -20.08,
+     14.12
+    ],
+    [
+     -17.61,
+     9.72
+    ],
+    [
+     -25.64,
+     5.24
+    ],
+    [
+     -17.71,
+     -9.01
+    ],
+    [
+     -12.86,
+     -6.3
+    ],
+    [
+     -14.06,
+     -4.15
+    ]
+   ],
+   "top": 78.0,
+   "min": 0.0,
+   "areaM2": 411,
+   "roof_shape": "flat",
+   "colour": "#97AB9F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289382215",
+   "poly": [
+    [
+     -25.64,
+     5.24
+    ],
+    [
+     -27.46,
+     8.47
+    ],
+    [
+     -20.51,
+     12.36
+    ],
+    [
+     -22.43,
+     15.77
+    ],
+    [
+     1.47,
+     29.12
+    ],
+    [
+     9.79,
+     14.38
+    ],
+    [
+     12.69,
+     16.0
+    ],
+    [
+     16.15,
+     9.86
+    ],
+    [
+     13.42,
+     8.34
+    ],
+    [
+     10.37,
+     13.74
+    ],
+    [
+     7.46,
+     12.11
+    ],
+    [
+     0.0,
+     25.35
+    ],
+    [
+     -20.08,
+     14.12
+    ],
+    [
+     -17.61,
+     9.72
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 176,
+   "roof_shape": "flat",
+   "colour": "#97AB9F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289382214",
+   "poly": [
+    [
+     -27.46,
+     8.47
+    ],
+    [
+     -29.5,
+     12.17
+    ],
+    [
+     -23.76,
+     15.39
+    ],
+    [
+     -25.37,
+     18.25
+    ],
+    [
+     2.6,
+     33.9
+    ],
+    [
+     12.69,
+     16.0
+    ],
+    [
+     9.79,
+     14.38
+    ],
+    [
+     1.47,
+     29.12
+    ],
+    [
+     -22.43,
+     15.77
+    ],
+    [
+     -20.51,
+     12.36
+    ]
+   ],
+   "top": 49.0,
+   "min": 0.0,
+   "areaM2": 205,
+   "roof_shape": "flat",
+   "colour": "#97AB9F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289382219",
+   "poly": [
+    [
+     16.15,
+     9.86
+    ],
+    [
+     18.02,
+     10.92
+    ],
+    [
+     3.12,
+     37.64
+    ],
+    [
+     -32.62,
+     17.7
+    ],
+    [
+     -29.5,
+     12.17
+    ],
+    [
+     -23.76,
+     15.39
+    ],
+    [
+     -25.37,
+     18.25
+    ],
+    [
+     2.6,
+     33.9
+    ],
+    [
+     12.69,
+     16.0
+    ]
+   ],
+   "top": 43.0,
+   "min": 0.0,
+   "areaM2": 207,
+   "roof_shape": "flat",
+   "colour": "#97AB9F",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.63,
+ "partsTopM": 85.0,
+ "wikidata": {
+  "id": "Q14706316",
+  "label": "Harold Pratt House",
+  "description": "building in Manhattan, New York, United States",
+  "year": "1920",
+  "images": [
+   "Harold Pratt House 004.JPG"
+  ],
+  "commonsCategory": "Harold I. Pratt House",
+  "enwiki": "Harold Pratt House"
+ },
+ "wikipedia": {
+  "title": "Harold Pratt House",
+  "lead": "The Harold Pratt House is a historic mansion located at 58 East 68th Street (at the corner of Park Avenue) on the Upper East Side of Manhattan in New York City. It serves as the headquarters of the Council on Foreign Relations think tank. The building's formal receptions rooms are also available to be rented for meetings, weddings and other special events.\n\nThe house was constructed from 1919 to 1920 as a residence for oil industrialist Harold I. Pratt and his family. The Council on Foreign Relations moved into the building in April 1945 after it was donated by Pratt's widow, Harriet Barnes Pratt, in 1944."
+ },
+ "heights": {
+  "layout": 74.0,
+  "osm": 58.0,
+  "parts": 85.0
+ }
+}

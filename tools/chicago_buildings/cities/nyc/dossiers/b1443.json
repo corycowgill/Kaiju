@@ -1,0 +1,89 @@
+{
+ "building": "b1443",
+ "name": "The Martin Building",
+ "osmRef": "relation/3565284",
+ "layout": {
+  "xz": [
+   -46.7,
+   268.4
+  ],
+  "heightM": 38.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    12.0,
+    1.0
+   ],
+   [
+    24.5,
+    -21.5
+   ],
+   [
+    3.5,
+    -33.0
+   ],
+   [
+    -7.5,
+    -13.0
+   ],
+   [
+    -12.0,
+    -15.5
+   ],
+   [
+    -18.0,
+    -4.0
+   ],
+   [
+    -13.0,
+    -0.5
+   ],
+   [
+    -19.5,
+    -4.5
+   ],
+   [
+    -16.5,
+    -10.0
+   ],
+   [
+    -29.5,
+    -17.0
+   ],
+   [
+    -44.0,
+    9.0
+   ],
+   [
+    15.5,
+    43.0
+   ],
+   [
+    34.5,
+    8.5
+   ],
+   [
+    27.5,
+    5.0
+   ],
+   [
+    26.0,
+    7.5
+   ]
+  ],
+  "areaM2": 2957
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Martin Building",
+  "building": "yes",
+  "height": "55.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 38.0,
+  "osm": 55.8
+ }
+}

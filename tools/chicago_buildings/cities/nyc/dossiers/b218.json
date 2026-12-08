@@ -1,0 +1,393 @@
+{
+ "building": "b218",
+ "name": "919 Third Avenue",
+ "osmRef": "way/265460323",
+ "layout": {
+  "xz": [
+   261.3,
+   56.3
+  ],
+  "heightM": 143.5,
+  "levels": 40,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -50.0,
+    -2.0
+   ],
+   [
+    -59.0,
+    -7.0
+   ],
+   [
+    -62.5,
+    0.0
+   ],
+   [
+    -31.0,
+    17.0
+   ],
+   [
+    -27.5,
+    10.5
+   ],
+   [
+    -29.5,
+    9.5
+   ],
+   [
+    -27.0,
+    5.0
+   ],
+   [
+    11.0,
+    25.5
+   ],
+   [
+    4.5,
+    37.0
+   ],
+   [
+    33.0,
+    53.0
+   ],
+   [
+    47.5,
+    26.5
+   ],
+   [
+    27.5,
+    15.5
+   ],
+   [
+    30.5,
+    10.0
+   ],
+   [
+    51.0,
+    21.5
+   ],
+   [
+    63.0,
+    0.0
+   ],
+   [
+    34.0,
+    -16.0
+   ],
+   [
+    27.5,
+    -4.5
+   ],
+   [
+    -32.5,
+    -38.0
+   ],
+   [
+    -49.0,
+    -7.5
+   ],
+   [
+    -47.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 4621
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "919 Third Avenue",
+  "addr:housenumber": "919",
+  "addr:street": "3rd Avenue",
+  "building": "yes",
+  "start_date": "1971",
+  "wikidata": "Q2818693",
+  "wikipedia": "en:919 Third Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/279728303",
+   "poly": [
+    [
+     -8.4,
+     -19.09
+    ],
+    [
+     28.36,
+     1.04
+    ],
+    [
+     15.06,
+     25.14
+    ],
+    [
+     -21.69,
+     5.01
+    ]
+   ],
+   "top": 187.0,
+   "min": 0.0,
+   "areaM2": 1153,
+   "roof_shape": "flat",
+   "colour": "black",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279728302",
+   "poly": [
+    [
+     27.66,
+     -3.81
+    ],
+    [
+     36.03,
+     0.8
+    ],
+    [
+     30.53,
+     10.69
+    ],
+    [
+     27.4,
+     16.32
+    ],
+    [
+     19.27,
+     30.93
+    ],
+    [
+     11.0,
+     26.36
+    ],
+    [
+     -26.6,
+     5.62
+    ],
+    [
+     -47.07,
+     -5.68
+    ],
+    [
+     -49.09,
+     -6.79
+    ],
+    [
+     -32.33,
+     -36.91
+    ]
+   ],
+   "top": 178.0,
+   "min": 0.0,
+   "areaM2": 2691,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293203136",
+   "poly": [
+    [
+     38.41,
+     44.71
+    ],
+    [
+     37.34,
+     46.63
+    ],
+    [
+     40.55,
+     48.39
+    ],
+    [
+     41.62,
+     46.46
+    ]
+   ],
+   "top": 95.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "flat",
+   "colour": "#CEB28D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293203123",
+   "poly": [
+    [
+     37.34,
+     46.63
+    ],
+    [
+     36.3,
+     48.52
+    ],
+    [
+     39.51,
+     50.27
+    ],
+    [
+     40.55,
+     48.39
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "flat",
+   "colour": "#CEB28D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279728304",
+   "poly": [
+    [
+     33.92,
+     -15.16
+    ],
+    [
+     27.66,
+     -3.81
+    ],
+    [
+     36.03,
+     0.8
+    ],
+    [
+     42.28,
+     -10.54
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 124,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279728305",
+   "poly": [
+    [
+     27.4,
+     16.32
+    ],
+    [
+     19.27,
+     30.93
+    ],
+    [
+     11.0,
+     26.36
+    ],
+    [
+     4.6,
+     37.96
+    ],
+    [
+     21.12,
+     47.07
+    ],
+    [
+     33.33,
+     53.82
+    ],
+    [
+     34.71,
+     51.38
+    ],
+    [
+     36.3,
+     48.52
+    ],
+    [
+     37.34,
+     46.63
+    ],
+    [
+     38.41,
+     44.71
+    ],
+    [
+     46.98,
+     29.23
+    ],
+    [
+     47.86,
+     27.64
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 826,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293203130",
+   "poly": [
+    [
+     36.3,
+     48.52
+    ],
+    [
+     34.71,
+     51.38
+    ],
+    [
+     37.9,
+     53.14
+    ],
+    [
+     39.51,
+     50.27
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 12,
+   "roof_shape": "flat",
+   "colour": "#CEB28D",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.04,
+ "partsTopM": 187.0,
+ "wikidata": {
+  "id": "Q2818693",
+  "label": "919 Third Avenue",
+  "description": "office skyscraper in Manhattan, New York",
+  "floors": [
+   47
+  ],
+  "year": "1971",
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "919thirdave.jpg"
+  ],
+  "commonsCategory": "919 Third Avenue",
+  "enwiki": "919 Third Avenue"
+ },
+ "wikipedia": {
+  "title": "919 Third Avenue",
+  "infoboxImage": "919_Third_Avenue_(55273671443).jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "47",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 47",
+   "completion_date": "1971"
+  },
+  "lead": "919 Third Avenue is an office building in at the intersection of Third Avenue and East 55th Street in Midtown Manhattan, New York City, U.S. Built in 1971, the building is tall with 47 floors, and is tied with four other buildings, 750 7th Avenue, the New York Life Building, Tower 49, and The Epic in its position as the 118th tallest building in New York. The building was designed by Skidmore, Owings and Merrill."
+ },
+ "heights": {
+  "layout": 143.5,
+  "parts": 187.0
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "building": "b235",
+ "name": "575 Fifth Avenue",
+ "osmRef": "way/266010434",
+ "layout": {
+  "xz": [
+   80.4,
+   116.1
+  ],
+  "heightM": 139.5,
+  "levels": 39,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    33.5,
+    1.0
+   ],
+   [
+    -19.5,
+    -28.0
+   ],
+   [
+    -34.0,
+    -1.5
+   ],
+   [
+    8.0,
+    21.5
+   ],
+   [
+    10.5,
+    17.5
+   ],
+   [
+    21.5,
+    23.5
+   ]
+  ],
+  "areaM2": 1771
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "575 Fifth Avenue",
+  "addr:housenumber": "575",
+  "addr:street": "5th Avenue",
+  "building": "commercial",
+  "height": "30",
+  "building:colour": "#A29D89",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/266010434",
+   "poly": [
+    [
+     21.9,
+     23.86
+    ],
+    [
+     10.98,
+     17.89
+    ],
+    [
+     8.36,
+     22.35
+    ],
+    [
+     -7.65,
+     13.81
+    ],
+    [
+     -18.69,
+     7.73
+    ],
+    [
+     -26.64,
+     3.23
+    ],
+    [
+     -33.66,
+     -0.63
+    ],
+    [
+     -19.07,
+     -27.11
+    ],
+    [
+     33.84,
+     2.2
+    ],
+    [
+     31.68,
+     6.12
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 1759,
+   "roof_shape": "flat",
+   "colour": "#A29D89",
+   "roof_material": "concrete",
+   "name": "575 Fifth Avenue"
+  },
+  {
+   "osm": "way/259704544",
+   "poly": [
+    [
+     -19.46,
+     -21.86
+    ],
+    [
+     7.09,
+     -7.33
+    ],
+    [
+     31.68,
+     6.12
+    ],
+    [
+     21.9,
+     23.86
+    ],
+    [
+     10.98,
+     17.89
+    ],
+    [
+     -2.78,
+     10.37
+    ],
+    [
+     -29.24,
+     -4.11
+    ]
+   ],
+   "top": 143.0,
+   "min": 30.0,
+   "areaM2": 1181,
+   "roof_shape": "flat",
+   "colour": "#A29D89",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259704535",
+   "poly": [
+    [
+     7.09,
+     -7.33
+    ],
+    [
+     -2.78,
+     10.37
+    ],
+    [
+     10.98,
+     17.89
+    ],
+    [
+     21.9,
+     23.86
+    ],
+    [
+     31.68,
+     6.12
+    ]
+   ],
+   "top": 148.0,
+   "min": 143.0,
+   "areaM2": 569,
+   "roof_shape": "flat",
+   "colour": "#A29D89",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 148.0,
+ "heights": {
+  "layout": 139.5,
+  "osm": 30.0,
+  "parts": 148.0
+ }
+}

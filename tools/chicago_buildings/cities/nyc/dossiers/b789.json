@@ -1,0 +1,219 @@
+{
+ "building": "b789",
+ "name": "Hilton Garden Inn",
+ "osmRef": "way/282860708",
+ "layout": {
+  "xz": [
+   -1.6,
+   -67.9
+  ],
+  "heightM": 64.5,
+  "levels": 18,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    25.5,
+    -3.0
+   ],
+   [
+    -11.0,
+    -23.5
+   ],
+   [
+    -26.0,
+    3.5
+   ],
+   [
+    10.5,
+    23.5
+   ]
+  ],
+  "areaM2": 1280
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hilton Garden Inn",
+  "addr:housenumber": "237",
+  "addr:street": "West 54th Street",
+  "building": "yes",
+  "start_date": "2013",
+  "website": "https://www.hilton.com/en/hotels/nycwfgi-hilton-garden-inn-new-york-central-park-south-midtown-west/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/282860711",
+   "poly": [
+    [
+     1.79,
+     6.39
+    ],
+    [
+     10.77,
+     -10.09
+    ],
+    [
+     18.02,
+     -6.16
+    ],
+    [
+     9.05,
+     10.32
+    ]
+   ],
+   "top": 104.0,
+   "min": 0.0,
+   "areaM2": 155,
+   "roof_shape": "flat",
+   "colour": "#AD9782",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282860709",
+   "poly": [
+    [
+     -1.32,
+     12.09
+    ],
+    [
+     1.79,
+     6.39
+    ],
+    [
+     9.05,
+     10.32
+    ],
+    [
+     5.94,
+     16.01
+    ]
+   ],
+   "top": 94.0,
+   "min": 0.0,
+   "areaM2": 54,
+   "roof_shape": "flat",
+   "colour": "#AD9782",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282860714",
+   "poly": [
+    [
+     16.6,
+     14.39
+    ],
+    [
+     20.13,
+     7.98
+    ],
+    [
+     23.02,
+     2.72
+    ],
+    [
+     25.62,
+     -2.0
+    ],
+    [
+     18.02,
+     -6.16
+    ],
+    [
+     10.77,
+     -10.09
+    ],
+    [
+     4.55,
+     -13.5
+    ],
+    [
+     3.43,
+     -14.1
+    ],
+    [
+     -5.65,
+     2.38
+    ],
+    [
+     1.79,
+     6.39
+    ],
+    [
+     9.05,
+     10.32
+    ]
+   ],
+   "top": 94.0,
+   "min": 0.0,
+   "areaM2": 474,
+   "roof_shape": "flat",
+   "colour": "#AD9782",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282860710",
+   "poly": [
+    [
+     1.79,
+     6.39
+    ],
+    [
+     -5.65,
+     2.38
+    ],
+    [
+     -8.74,
+     8.07
+    ],
+    [
+     -1.32,
+     12.09
+    ]
+   ],
+   "top": 57.0,
+   "min": 0.0,
+   "areaM2": 55,
+   "roof_shape": "flat",
+   "colour": "#AD9782",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282860712",
+   "poly": [
+    [
+     5.94,
+     16.01
+    ],
+    [
+     13.49,
+     20.1
+    ],
+    [
+     16.28,
+     14.93
+    ],
+    [
+     16.6,
+     14.39
+    ],
+    [
+     9.05,
+     10.32
+    ]
+   ],
+   "top": 57.0,
+   "min": 0.0,
+   "areaM2": 56,
+   "roof_shape": "flat",
+   "colour": "#AD9782",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.62,
+ "partsTopM": 104.0,
+ "heights": {
+  "layout": 64.5,
+  "parts": 104.0
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "id": "the_meurice",
+ "building": "b1059",
+ "name": "The Meurice",
+ "address": "145 West 58th Street",
+ "replaces": [
+  "b1059"
+ ],
+ "heightM": 42.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b89070",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.5,
+     -31.0
+    ],
+    [
+     -4.0,
+     -9.5
+    ],
+    [
+     11.5,
+     -0.5
+    ],
+    [
+     18.5,
+     -12.5
+    ],
+    [
+     21.5,
+     -11.0
+    ],
+    [
+     19.0,
+     -6.5
+    ],
+    [
+     22.5,
+     -5.0
+    ],
+    [
+     17.0,
+     5.0
+    ],
+    [
+     31.0,
+     12.5
+    ],
+    [
+     37.0,
+     1.0
+    ],
+    [
+     40.5,
+     3.0
+    ],
+    [
+     30.5,
+     21.0
+    ],
+    [
+     -8.5,
+     1.0
+    ],
+    [
+     -11.5,
+     6.0
+    ],
+    [
+     -44.0,
+     -12.5
+    ],
+    [
+     -54.0,
+     5.0
+    ],
+    [
+     24.0,
+     48.0
+    ],
+    [
+     53.5,
+     -5.0
+    ]
+   ],
+   "min": 0,
+   "top": 42.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265147720"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,46 @@
+{
+ "building": "b1136",
+ "name": "",
+ "osmRef": "way/265042503",
+ "layout": {
+  "xz": [
+   -58.1,
+   359.7
+  ],
+  "heightM": 50.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    17.0,
+    1.0
+   ],
+   [
+    -10.0,
+    -14.0
+   ],
+   [
+    -17.0,
+    -1.0
+   ],
+   [
+    10.0,
+    14.0
+   ]
+  ],
+  "areaM2": 456
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "267",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "height": "49.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 50.0,
+  "osm": 49.8
+ }
+}

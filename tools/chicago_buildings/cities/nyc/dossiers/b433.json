@@ -1,0 +1,67 @@
+{
+ "building": "b433",
+ "name": "",
+ "osmRef": "way/264685232",
+ "layout": {
+  "xz": [
+   -146.5,
+   284.1
+  ],
+  "heightM": 105.5,
+  "levels": 29,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -10.0,
+    7.5
+   ],
+   [
+    -11.5,
+    10.5
+   ],
+   [
+    19.5,
+    27.5
+   ],
+   [
+    34.0,
+    1.5
+   ],
+   [
+    -18.0,
+    -27.5
+   ],
+   [
+    -31.5,
+    -4.0
+   ]
+  ],
+  "areaM2": 1712
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "371",
+  "addr:street": "7th Avenue",
+  "building": "hotel",
+  "height": "105.4",
+  "wikidata": "Q57313318"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q57313318",
+  "label": "Governor Clinton Hotel",
+  "description": "hotel in New York, United States",
+  "architect": [
+   "George B. Post"
+  ],
+  "images": [
+   "HotelStewartManhattan.jpg"
+  ],
+  "commonsCategory": "Hotel Stewart"
+ },
+ "heights": {
+  "layout": 105.5,
+  "osm": 105.4
+ }
+}

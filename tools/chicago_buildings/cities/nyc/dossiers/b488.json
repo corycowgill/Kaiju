@@ -1,0 +1,189 @@
+{
+ "building": "b488",
+ "name": "Carnegie Mews Apartments",
+ "osmRef": "way/282878821",
+ "layout": {
+  "xz": [
+   24.0,
+   -89.1
+  ],
+  "heightM": 99.0,
+  "levels": 27,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -19.0,
+    2.0
+   ],
+   [
+    13.0,
+    20.5
+   ],
+   [
+    26.5,
+    -3.5
+   ],
+   [
+    -16.0,
+    -21.5
+   ]
+  ],
+  "areaM2": 1035
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Carnegie Mews Apartments",
+  "addr:housenumber": "211",
+  "addr:street": "West 56th Street",
+  "building": "apartments",
+  "height": "10",
+  "start_date": "1979",
+  "building:colour": "#DECBAA",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/282878825",
+   "poly": [
+    [
+     -5.05,
+     -7.81
+    ],
+    [
+     -8.31,
+     0.26
+    ],
+    [
+     3.79,
+     6.03
+    ],
+    [
+     7.7,
+     -2.47
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 123,
+   "roof_shape": "flat",
+   "colour": "#DECBAA",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282878824",
+   "poly": [
+    [
+     22.03,
+     5.88
+    ],
+    [
+     13.34,
+     21.46
+    ],
+    [
+     -19.0,
+     3.42
+    ],
+    [
+     -17.42,
+     0.58
+    ],
+    [
+     -18.46,
+     -0.01
+    ],
+    [
+     -16.77,
+     -3.04
+    ],
+    [
+     -17.67,
+     -3.54
+    ],
+    [
+     -12.7,
+     -15.75
+    ],
+    [
+     -10.44,
+     -14.82
+    ],
+    [
+     -9.17,
+     -17.79
+    ],
+    [
+     -2.23,
+     -14.59
+    ],
+    [
+     11.32,
+     -8.9
+    ],
+    [
+     8.33,
+     -1.48
+    ],
+    [
+     10.19,
+     -0.74
+    ],
+    [
+     9.6,
+     1.19
+    ]
+   ],
+   "top": 98.8,
+   "min": 0.0,
+   "areaM2": 835,
+   "roof_shape": "flat",
+   "colour": "#DECBAA",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282878826",
+   "poly": [
+    [
+     22.03,
+     5.88
+    ],
+    [
+     27.02,
+     -3.07
+    ],
+    [
+     11.32,
+     -8.9
+    ],
+    [
+     8.33,
+     -1.48
+    ],
+    [
+     10.19,
+     -0.74
+    ],
+    [
+     9.6,
+     1.19
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 158,
+   "roof_shape": "flat",
+   "colour": "#DECBAA",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.08,
+ "partsTopM": 110.0,
+ "heights": {
+  "layout": 99.0,
+  "osm": 10.0,
+  "parts": 110.0
+ }
+}

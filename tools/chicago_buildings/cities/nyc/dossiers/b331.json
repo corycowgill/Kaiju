@@ -1,0 +1,135 @@
+{
+ "building": "b331",
+ "name": "280 Park Avenue",
+ "osmRef": "way/161151013",
+ "layout": {
+  "xz": [
+   133.4,
+   112.6
+  ],
+  "heightM": 120.5,
+  "levels": 33,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -27.5,
+    15.0
+   ],
+   [
+    1.5,
+    31.0
+   ],
+   [
+    27.5,
+    -15.0
+   ],
+   [
+    -1.5,
+    -31.0
+   ]
+  ],
+  "areaM2": 1750
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "280 Park Avenue",
+  "old_name": "Bankers Trust Building",
+  "addr:housenumber": "280",
+  "addr:street": "Park Avenue",
+  "building": "commercial",
+  "height": "60",
+  "building:levels": "16",
+  "start_date": "1961",
+  "building:colour": "#B9B19E",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/161149623",
+   "poly": [
+    [
+     -8.68,
+     -17.46
+    ],
+    [
+     -8.93,
+     -16.74
+    ],
+    [
+     -19.63,
+     2.47
+    ],
+    [
+     -20.05,
+     3.48
+    ],
+    [
+     6.56,
+     17.82
+    ],
+    [
+     17.93,
+     -3.11
+    ]
+   ],
+   "top": 125.6,
+   "min": 0.0,
+   "areaM2": 720,
+   "roof_shape": "flat",
+   "colour": "#B9B19E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/161151013",
+   "poly": [
+    [
+     -20.05,
+     3.48
+    ],
+    [
+     -26.89,
+     16.08
+    ],
+    [
+     2.84,
+     32.09
+    ],
+    [
+     28.24,
+     -14.71
+    ],
+    [
+     -1.48,
+     -30.72
+    ],
+    [
+     -8.68,
+     -17.46
+    ],
+    [
+     -8.93,
+     -16.74
+    ],
+    [
+     -19.63,
+     2.47
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 1798,
+   "roof_shape": "flat",
+   "colour": "#B9B19E",
+   "roof_material": "concrete",
+   "name": "280 Park Avenue"
+  }
+ ],
+ "partsCoverage": 1.44,
+ "partsTopM": 125.6,
+ "heights": {
+  "layout": 120.5,
+  "osm": 60.0,
+  "parts": 125.6
+ }
+}

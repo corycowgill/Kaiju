@@ -1,0 +1,174 @@
+{
+ "building": "b481",
+ "name": "Fifth Avenue Tower",
+ "osmRef": "way/265424331",
+ "layout": {
+  "xz": [
+   20.1,
+   219.4
+  ],
+  "heightM": 100.5,
+  "levels": 28,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    17.5,
+    -4.5
+   ],
+   [
+    -9.0,
+    -19.0
+   ],
+   [
+    -21.0,
+    3.0
+   ],
+   [
+    8.5,
+    19.5
+   ],
+   [
+    18.0,
+    1.5
+   ],
+   [
+    15.0,
+    0.0
+   ]
+  ],
+  "areaM2": 831
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Fifth Avenue Tower",
+  "addr:housenumber": "445",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "start_date": "1986"
+ },
+ "parts": [
+  {
+   "osm": "way/289747640",
+   "poly": [
+    [
+     -3.23,
+     -5.19
+    ],
+    [
+     1.04,
+     -12.86
+    ],
+    [
+     9.03,
+     -8.46
+    ],
+    [
+     4.76,
+     -0.78
+    ]
+   ],
+   "top": 123.5,
+   "min": 0.0,
+   "areaM2": 80,
+   "roof_shape": "flat",
+   "colour": "#342F2B",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289747639",
+   "poly": [
+    [
+     9.03,
+     -8.46
+    ],
+    [
+     17.76,
+     -3.61
+    ],
+    [
+     15.21,
+     0.99
+    ],
+    [
+     18.3,
+     2.7
+    ],
+    [
+     10.75,
+     16.27
+    ],
+    [
+     -13.67,
+     2.79
+    ],
+    [
+     -3.56,
+     -15.4
+    ],
+    [
+     1.04,
+     -12.86
+    ],
+    [
+     -3.23,
+     -5.19
+    ],
+    [
+     4.76,
+     -0.78
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 482,
+   "roof_shape": "flat",
+   "colour": "#342F2B",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289747641",
+   "poly": [
+    [
+     -3.56,
+     -15.4
+    ],
+    [
+     -8.6,
+     -18.19
+    ],
+    [
+     -20.99,
+     4.1
+    ],
+    [
+     8.48,
+     20.36
+    ],
+    [
+     10.75,
+     16.27
+    ],
+    [
+     -13.67,
+     2.79
+    ]
+   ],
+   "top": 33.0,
+   "min": 0.0,
+   "areaM2": 277,
+   "roof_shape": "flat",
+   "colour": "#342F2B",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 123.5,
+ "heights": {
+  "layout": 100.5,
+  "parts": 123.5
+ }
+}

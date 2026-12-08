@@ -1,0 +1,72 @@
+{
+ "id": "the_belmont",
+ "building": "b922",
+ "name": "The Belmont",
+ "address": "320 East 46th Street",
+ "replaces": [
+  "b922"
+ ],
+ "heightM": 104.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a29a8f",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.0,
+     -11.5
+    ],
+    [
+     -34.0,
+     -30.0
+    ],
+    [
+     -42.0,
+     -15.0
+    ],
+    [
+     -35.5,
+     -11.0
+    ],
+    [
+     -37.0,
+     -8.0
+    ],
+    [
+     -24.0,
+     -1.0
+    ],
+    [
+     -22.5,
+     -4.0
+    ],
+    [
+     34.0,
+     29.0
+    ],
+    [
+     44.0,
+     11.5
+    ],
+    [
+     0.0,
+     -13.0
+    ]
+   ],
+   "min": 0,
+   "top": 104.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265511372"
+ ],
+ "review": "OSM colour #A29A8F."
+}

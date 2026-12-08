@@ -1,0 +1,131 @@
+{
+ "building": "b560",
+ "name": "Times Square Building",
+ "osmRef": "way/266149338",
+ "layout": {
+  "xz": [
+   -76.2,
+   87.2
+  ],
+  "heightM": 89.0,
+  "levels": 25,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    7.5,
+    -30.5
+   ],
+   [
+    -10.0,
+    -40.0
+   ],
+   [
+    -24.5,
+    -13.5
+   ],
+   [
+    -44.5,
+    -24.5
+   ],
+   [
+    -59.5,
+    2.5
+   ],
+   [
+    25.0,
+    49.0
+   ],
+   [
+    30.0,
+    40.0
+   ],
+   [
+    33.0,
+    41.5
+   ],
+   [
+    53.0,
+    8.5
+   ],
+   [
+    49.0,
+    6.0
+   ],
+   [
+    53.5,
+    -3.0
+   ],
+   [
+    37.0,
+    -12.0
+   ],
+   [
+    37.5,
+    -14.0
+   ],
+   [
+    7.0,
+    -28.5
+   ]
+  ],
+  "areaM2": 5299
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Times Square Building",
+  "old_name": "New York Times Building",
+  "addr:housenumber": "229",
+  "addr:street": "West 43rd Street",
+  "building": "commercial",
+  "height": "81",
+  "start_date": "1913",
+  "wikidata": "Q7769405",
+  "wikipedia": "en:229 West 43rd Street"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7769405",
+  "label": "The Times Square Building",
+  "description": "office skyscraper in Manhattan, New York",
+  "floors": [
+   18
+  ],
+  "year": "1913",
+  "architect": [
+   "Buchman & Fox",
+   "Ludlow and Peabody",
+   "Albert Kahn"
+  ],
+  "style": [
+   "Gothic Revival",
+   "French Renaissance architecture"
+  ],
+  "images": [
+   "Old NY Times Building 01.jpg"
+  ],
+  "commonsCategory": "229 West 43rd Street",
+  "enwiki": "229 West 43rd Street"
+ },
+ "wikipedia": {
+  "title": "229 West 43rd Street",
+  "infoboxImage": "Old NY Times Building 01.jpg",
+  "infobox": {
+   "architect": "Mortimer J. Fox (original)Ludlow and Peabody (1922 addition)Albert Kahn (1931–1932 addition)Shreve, Lamb & Harmon (1944–1947 addition)",
+   "architectural_style": "Neo-GothicFrench Renaissance",
+   "floor_count": "18",
+   "antenna_spire": "|renovation_date = 1922–1924 (addition; central section on 43rd Street and attic)1931–1932 (addition; western section on 43rd Street)1944–1947 (addition; sectio",
+   "top_floor": "|floor_count = 18",
+   "completion_date": "August 1913 (eastern section on 43rd Street)"
+  },
+  "lead": "e lowest four floors as a retail and entertainment complex.\nThe 43rd Street sections of the building are designed in the French Gothic, French Renaissance, and Italian Renaissance styles and are a New York City designated landmark. The original building and its additions rise 11 stories from the street, except for a four-story wing on the eastern end of the site. The 43rd Street sections of the building are topped by a set-back five-story attic, interrupted by a seven-story tower with a pyramidal hip roof. The facade is constructed of light-colored Indiana limestone, brick, and terracotta and is divided horizontally into a two-story base, a nine-story midsection, and the attic and tower stories. The elevations are divided into vertical bays with a mixture of single windows, double windows, and arches. The building contains of office space and of retail space. Originally, each floor was devoted to a different division of the Times.\nDue to overcrowding at the previous Times headquarters at One Times Square, the Times Annex was constructed to supplement the paper's printing plant and other mechanical divisions. The annex became the Times headquarters shortly after opening. As the Times circulation expanded and its issues grew longer, the building was expanded in 1922–1924, 1931–1932, and 1944–1947. The Times relocated its printing plant from the building in 1997 and announced plans for new headquarters two years later, relocating in June 2007. A partnership led by Tishman Speyer bought the building in 2004 and sold it three years later to AFI USA, which had trouble finding office tenants and sold the upper floors to The Blackstone Group in 2011. AFI USA operated the retail portion of the building until 2015, when Columbia acquired the offices and Kushner bought the retail.",
+  "sections": {
+   "Architecture": "229 West 43rd Street was originally known as the New York Times Annex and was built in four stages. The 43rd Street sections of the building are designed in the French Gothic, French Renaissance, and Italian Renaissance styles. The eastern third of the site was designed in 1912 by Mortimer J. Fox of Buchman & Fox. From 1922 to 1924, Ludlow and Peabody designed the central section as well as the attic stories. Albert Kahn designed the western section in 1931, including a second lobby and rooftop studio. A fourth section to the north was designed in 1947 by Shreve, Lamb & Harmon.\nThe George A. Fuller Company was the general contractor for the original section of the building, as well as for the central section on 43rd Street. The Cauldwell Wingate Company built the westernmost section on 43rd Street. Several other contractors were involved in the construction, including ironwork contractor Sexauer and Lemke.",
+   "Facade": "The facade is constructed of light-colored Indiana limestone, brick, and terracotta. The southern and eastern elevations were decorated elaborately, since they could readily be seen from Broadway. The original section of the building contains one-over-one sash windows, while the expansions contain three-over-three or six-over-six sash windows. In all three sections, the windows originally had steel frames. Some of the original windows remain, while others have been replaced with those containing aluminum or steel frames."
+  }
+ },
+ "heights": {
+  "layout": 89.0,
+  "osm": 81.0
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "building": "b1358",
+ "name": "Charlie West",
+ "osmRef": "way/623656517",
+ "layout": {
+  "xz": [
+   -210.8,
+   13.3
+  ],
+  "heightM": 41.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    0.0,
+    32.0
+   ],
+   [
+    27.0,
+    -17.5
+   ],
+   [
+    0.5,
+    -32.0
+   ],
+   [
+    -26.5,
+    17.5
+   ]
+  ],
+  "areaM2": 1703
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Charlie West",
+  "addr:housenumber": "505",
+  "addr:street": "West 43rd Street",
+  "building": "yes",
+  "architect": "ODA Architects"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 41.0
+ }
+}

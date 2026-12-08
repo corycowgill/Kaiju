@@ -1,0 +1,321 @@
+{
+ "building": "b1175",
+ "name": "Avenues",
+ "osmRef": "way/264656668",
+ "layout": {
+  "xz": [
+   -343.2,
+   268.2
+  ],
+  "heightM": 48.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -1.5,
+    33.5
+   ],
+   [
+    27.5,
+    -19.0
+   ],
+   [
+    1.5,
+    -33.5
+   ],
+   [
+    -27.5,
+    19.0
+   ]
+  ],
+  "areaM2": 1786
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Avenues",
+  "building": "school",
+  "height": "40",
+  "building:levels": "10",
+  "building:colour": "#F4EECE",
+  "roof:shape": "flat",
+  "wikidata": "Q4828229",
+  "wikipedia": "en:Avenues: The World School",
+  "website": "https://www.avenues.org/",
+  "amenity": "school"
+ },
+ "parts": [
+  {
+   "osm": "way/264656668",
+   "poly": [
+    [
+     -1.19,
+     34.28
+    ],
+    [
+     -27.45,
+     19.79
+    ],
+    [
+     1.49,
+     -32.62
+    ],
+    [
+     27.73,
+     -18.13
+    ],
+    [
+     10.89,
+     12.39
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 1795,
+   "roof_shape": "flat",
+   "colour": "#F4EECE",
+   "roof_material": "concrete",
+   "name": "Avenues"
+  },
+  {
+   "osm": "way/1013232698",
+   "poly": [
+    [
+     1.49,
+     -32.62
+    ],
+    [
+     27.73,
+     -18.13
+    ],
+    [
+     10.89,
+     12.39
+    ],
+    [
+     -1.19,
+     34.28
+    ],
+    [
+     -27.45,
+     19.79
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 1795,
+   "roof_shape": "flat",
+   "colour": "#F4EECE",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/325986938",
+   "poly": [
+    [
+     -5.23,
+     -11.67
+    ],
+    [
+     -18.83,
+     12.97
+    ],
+    [
+     -11.87,
+     16.79
+    ],
+    [
+     -10.29,
+     13.92
+    ],
+    [
+     -5.89,
+     5.96
+    ],
+    [
+     0.44,
+     9.44
+    ],
+    [
+     0.93,
+     9.7
+    ],
+    [
+     7.47,
+     -2.13
+    ],
+    [
+     8.57,
+     -4.12
+    ]
+   ],
+   "top": 48.4,
+   "min": 40.0,
+   "areaM2": 346,
+   "roof_shape": "flat",
+   "colour": "#F4EECE",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/325986913",
+   "poly": [
+    [
+     -10.29,
+     13.92
+    ],
+    [
+     -3.96,
+     17.4
+    ],
+    [
+     -3.15,
+     15.93
+    ],
+    [
+     0.44,
+     9.44
+    ],
+    [
+     -5.89,
+     5.96
+    ]
+   ],
+   "top": 45.0,
+   "min": 40.0,
+   "areaM2": 66,
+   "roof_shape": "flat",
+   "colour": "#F4EECE",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/325986939",
+   "poly": [
+    [
+     7.47,
+     -2.13
+    ],
+    [
+     8.57,
+     -4.12
+    ],
+    [
+     -5.23,
+     -11.67
+    ],
+    [
+     -8.16,
+     -13.28
+    ],
+    [
+     -0.17,
+     -27.75
+    ],
+    [
+     18.35,
+     -17.6
+    ],
+    [
+     23.26,
+     -14.92
+    ],
+    [
+     23.14,
+     -14.7
+    ],
+    [
+     14.17,
+     1.53
+    ]
+   ],
+   "top": 44.0,
+   "min": 40.0,
+   "areaM2": 459,
+   "roof_shape": "flat",
+   "colour": "#F4EECE",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/325986904",
+   "poly": [
+    [
+     -24.48,
+     15.6
+    ],
+    [
+     -18.69,
+     18.8
+    ],
+    [
+     -20.88,
+     22.74
+    ],
+    [
+     -26.68,
+     19.54
+    ]
+   ],
+   "top": 43.0,
+   "min": 40.0,
+   "areaM2": 30,
+   "roof_shape": "flat",
+   "colour": "#F4EECE",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/325986930",
+   "poly": [
+    [
+     18.35,
+     -17.6
+    ],
+    [
+     23.26,
+     -14.92
+    ],
+    [
+     23.14,
+     -14.7
+    ],
+    [
+     24.31,
+     -14.06
+    ],
+    [
+     25.97,
+     -17.06
+    ],
+    [
+     19.9,
+     -20.39
+    ]
+   ],
+   "top": 43.0,
+   "min": 40.0,
+   "areaM2": 22,
+   "roof_shape": "flat",
+   "colour": "#F4EECE",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 2.01,
+ "partsTopM": 48.4,
+ "wikidata": {
+  "id": "Q4828229",
+  "label": "Avenues: The World School",
+  "description": "school in New York City",
+  "year": "2011",
+  "images": [
+   "Avenues The World School.jpg"
+  ],
+  "enwiki": "Avenues: The World School"
+ },
+ "wikipedia": {
+  "title": "Avenues: The World School",
+  "infoboxImage": "Avenues The World School (55380998199).jpg",
+  "lead": "Avenues The World School is an international system of for-profit private schools for toddler-12th grade. The first campus opened in September 2012 in New York City in the neighborhood of Chelsea. The second one opened in 2018 in Sao Paulo, Brazil in the Morumbi neighborhood."
+ },
+ "heights": {
+  "layout": 48.5,
+  "osm": 40.0,
+  "parts": 48.4
+ }
+}

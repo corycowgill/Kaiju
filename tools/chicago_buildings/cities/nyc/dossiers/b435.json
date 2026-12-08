@@ -1,0 +1,337 @@
+{
+ "building": "b435",
+ "name": "Lefcourt Clothing Center Building",
+ "osmRef": "way/248144154",
+ "layout": {
+  "xz": [
+   -188.2,
+   354.1
+  ],
+  "heightM": 105.0,
+  "levels": 29,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    28.5,
+    -18.0
+   ],
+   [
+    -1.0,
+    -34.5
+   ],
+   [
+    -30.0,
+    18.0
+   ],
+   [
+    0.5,
+    34.5
+   ]
+  ],
+  "areaM2": 2045
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lefcourt Clothing Center Building",
+  "addr:housenumber": "164",
+  "addr:street": "West 26th Street",
+  "building": "yes",
+  "start_date": "1928"
+ },
+ "parts": [
+  {
+   "osm": "way/287506415",
+   "poly": [
+    [
+     20.86,
+     -3.27
+    ],
+    [
+     12.22,
+     12.25
+    ],
+    [
+     6.89,
+     21.96
+    ],
+    [
+     -7.73,
+     13.93
+    ],
+    [
+     -10.01,
+     12.67
+    ],
+    [
+     3.96,
+     -12.56
+    ],
+    [
+     6.35,
+     -11.28
+    ]
+   ],
+   "top": 103.0,
+   "min": 0.0,
+   "areaM2": 556,
+   "roof_shape": "flat",
+   "colour": "#966C42",
+   "material": "brick",
+   "roof_colour": "#2E303D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287506412",
+   "poly": [
+    [
+     3.96,
+     -12.56
+    ],
+    [
+     -1.49,
+     -15.55
+    ],
+    [
+     -15.46,
+     9.68
+    ],
+    [
+     -10.01,
+     12.67
+    ]
+   ],
+   "top": 99.0,
+   "min": 0.0,
+   "areaM2": 179,
+   "roof_shape": "flat",
+   "colour": "#966C42",
+   "material": "brick",
+   "roof_colour": "#2E303D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287506413",
+   "poly": [
+    [
+     1.2,
+     -22.52
+    ],
+    [
+     9.92,
+     -17.72
+    ],
+    [
+     6.35,
+     -11.28
+    ],
+    [
+     3.96,
+     -12.56
+    ],
+    [
+     -1.49,
+     -15.55
+    ],
+    [
+     -2.37,
+     -16.07
+    ]
+   ],
+   "top": 99.0,
+   "min": 0.0,
+   "areaM2": 74,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "brick",
+   "roof_colour": "black",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287506414",
+   "poly": [
+    [
+     -16.45,
+     9.13
+    ],
+    [
+     -15.46,
+     9.68
+    ],
+    [
+     -10.01,
+     12.67
+    ],
+    [
+     -7.73,
+     13.93
+    ],
+    [
+     -11.3,
+     20.38
+    ],
+    [
+     -20.02,
+     15.58
+    ]
+   ],
+   "top": 99.0,
+   "min": 0.0,
+   "areaM2": 73,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "brick",
+   "roof_colour": "black",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287506411",
+   "poly": [
+    [
+     6.89,
+     21.96
+    ],
+    [
+     2.9,
+     29.15
+    ],
+    [
+     -21.04,
+     15.99
+    ],
+    [
+     1.2,
+     -24.18
+    ],
+    [
+     25.15,
+     -11.01
+    ],
+    [
+     20.86,
+     -3.27
+    ],
+    [
+     6.35,
+     -11.28
+    ],
+    [
+     3.96,
+     -12.56
+    ],
+    [
+     -10.01,
+     12.67
+    ],
+    [
+     -7.73,
+     13.93
+    ]
+   ],
+   "top": 93.0,
+   "min": 0.0,
+   "areaM2": 698,
+   "roof_shape": "flat",
+   "colour": "#966C42",
+   "material": "brick",
+   "roof_colour": "#2E303D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287506417",
+   "poly": [
+    [
+     2.9,
+     29.15
+    ],
+    [
+     1.69,
+     31.35
+    ],
+    [
+     -24.53,
+     16.95
+    ],
+    [
+     0.25,
+     -27.8
+    ],
+    [
+     26.46,
+     -13.4
+    ],
+    [
+     25.15,
+     -11.01
+    ],
+    [
+     1.2,
+     -24.18
+    ],
+    [
+     -21.04,
+     15.99
+    ]
+   ],
+   "top": 82.0,
+   "min": 0.0,
+   "areaM2": 275,
+   "roof_shape": "flat",
+   "colour": "#966C42",
+   "material": "brick",
+   "roof_colour": "#2E303D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/287506416",
+   "poly": [
+    [
+     1.69,
+     31.35
+    ],
+    [
+     -0.41,
+     35.06
+    ],
+    [
+     -29.64,
+     18.76
+    ],
+    [
+     -0.69,
+     -33.51
+    ],
+    [
+     28.58,
+     -17.3
+    ],
+    [
+     26.46,
+     -13.4
+    ],
+    [
+     0.25,
+     -27.8
+    ],
+    [
+     -24.53,
+     16.95
+    ]
+   ],
+   "top": 63.0,
+   "min": 0.0,
+   "areaM2": 473,
+   "roof_shape": "flat",
+   "colour": "#966C42",
+   "material": "brick",
+   "roof_colour": "#2E303D",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.14,
+ "partsTopM": 103.0,
+ "heights": {
+  "layout": 105.0,
+  "parts": 103.0
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "id": "block_b1638",
+ "building": "b1638",
+ "name": "260 West 26th Street",
+ "address": "260 West 26th Street",
+ "replaces": [
+  "b1638"
+ ],
+ "heightM": 43.2,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.65,
+     -37.75
+    ],
+    [
+     27.34,
+     -5.87
+    ],
+    [
+     18.21,
+     10.62
+    ],
+    [
+     -25.05,
+     -13.03
+    ],
+    [
+     -34.02,
+     3.26
+    ],
+    [
+     -48.84,
+     -4.9
+    ]
+   ],
+   "min": 0.0,
+   "top": 43.2
+  },
+  {
+   "poly": [
+    [
+     18.21,
+     10.62
+    ],
+    [
+     14.19,
+     17.88
+    ],
+    [
+     12.64,
+     20.67
+    ],
+    [
+     6.63,
+     17.22
+    ],
+    [
+     -18.51,
+     3.55
+    ],
+    [
+     -21.98,
+     9.88
+    ],
+    [
+     -34.02,
+     3.26
+    ],
+    [
+     -25.05,
+     -13.03
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264651255"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,88 @@
+{
+ "id": "block_b882",
+ "building": "b882",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b882"
+ ],
+ "heightM": 60.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e4e0d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.0,
+     -2.0
+    ],
+    [
+     2.0,
+     -4.0
+    ],
+    [
+     -3.0,
+     -7.0
+    ],
+    [
+     0.5,
+     -13.5
+    ],
+    [
+     -13.0,
+     -20.5
+    ],
+    [
+     -24.5,
+     0.5
+    ],
+    [
+     -13.5,
+     6.5
+    ],
+    [
+     -13.0,
+     5.5
+    ],
+    [
+     12.5,
+     21.0
+    ],
+    [
+     16.5,
+     13.5
+    ],
+    [
+     15.0,
+     12.5
+    ],
+    [
+     20.5,
+     6.5
+    ],
+    [
+     17.0,
+     4.5
+    ],
+    [
+     16.0,
+     6.0
+    ]
+   ],
+   "min": 0,
+   "top": 60.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265451682"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

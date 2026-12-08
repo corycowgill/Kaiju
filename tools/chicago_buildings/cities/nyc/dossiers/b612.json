@@ -1,0 +1,127 @@
+{
+ "building": "b612",
+ "name": "",
+ "osmRef": "way/266894278",
+ "layout": {
+  "xz": [
+   308.4,
+   -207.7
+  ],
+  "heightM": 81.5,
+  "levels": 23,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -2.0,
+    -14.5
+   ],
+   [
+    -18.5,
+    -23.5
+   ],
+   [
+    -24.0,
+    -13.5
+   ],
+   [
+    -28.0,
+    -15.5
+   ],
+   [
+    -35.5,
+    -2.0
+   ],
+   [
+    20.5,
+    29.0
+   ],
+   [
+    36.0,
+    1.5
+   ],
+   [
+    21.0,
+    -6.5
+   ],
+   [
+    19.0,
+    -3.0
+   ],
+   [
+    9.0,
+    -8.5
+   ],
+   [
+    5.5,
+    -2.0
+   ],
+   [
+    10.5,
+    1.0
+   ],
+   [
+    8.5,
+    5.0
+   ],
+   [
+    -11.5,
+    -6.0
+   ],
+   [
+    -9.5,
+    -10.5
+   ],
+   [
+    -5.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 1563
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "apartments",
+  "height": "81.3",
+  "wikidata": "Q264972",
+  "wikipedia": "en:740 Park Avenue"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q264972",
+  "label": "740 Park Avenue",
+  "description": "residential building in New York City",
+  "floors": [
+   19
+  ],
+  "year": "1929",
+  "architect": [
+   "Rosario Candela"
+  ],
+  "style": [
+   "Art Deco"
+  ],
+  "images": [
+   "740 Park Avenue, 71st Street, Lenox Hill, Upper East Side, Manhattan, Apr 21 2024.jpg"
+  ],
+  "commonsCategory": "740 Park Avenue",
+  "enwiki": "740 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "740 Park Avenue",
+  "infoboxImage": "740 Park Avenue, 71st Street, Lenox Hill, Upper East Side, Manhattan, Apr 21 2024.jpg",
+  "infobox": {
+   "architect": "Rosario Candela and Arthur Loomis Harmon",
+   "architectural_style": "Art Deco",
+   "floor_count": "19",
+   "roof": "|top_floor =",
+   "top_floor": "|floor_count = 19",
+   "completion_date": "|opened_date = 1930"
+  },
+  "lead": "740 Park Avenue is a luxury cooperative apartment building on the west side of Park Avenue between East 71st and 72nd Streets in the Lenox Hill section of the Upper East Side of Manhattan, New York City, New York. It was described in Business Insider in 2011 as \"a legendary address\" that was \"at one time considered (and still thought to be by some) the most luxurious and powerful residential building in New York City\". The \"pre-war\" building's side entrance address is 71 East 71st Street.\n\nThe 19-story building was designed in an Art Deco architectural style and consists of 31 units, including duplexes and triplexes. The architectural height of the building is ."
+ },
+ "heights": {
+  "layout": 81.5,
+  "osm": 81.3
+ }
+}

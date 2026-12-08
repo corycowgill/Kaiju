@@ -1,0 +1,208 @@
+{
+ "building": "b396",
+ "name": "Nat Sherman Townhouse",
+ "osmRef": "way/265932613",
+ "layout": {
+  "xz": [
+   37.9,
+   187.9
+  ],
+  "heightM": 111.0,
+  "levels": 31,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    27.5,
+    -10.5
+   ],
+   [
+    -5.5,
+    -29.0
+   ],
+   [
+    -23.5,
+    3.5
+   ],
+   [
+    -10.5,
+    11.0
+   ],
+   [
+    -12.5,
+    18.0
+   ],
+   [
+    -1.0,
+    24.5
+   ],
+   [
+    9.5,
+    22.0
+   ]
+  ],
+  "areaM2": 1538
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Nat Sherman Townhouse",
+  "addr:housenumber": "12",
+  "addr:street": "East 42nd Street",
+  "building": "retail",
+  "height": "9",
+  "roof:shape": "flat",
+  "website": "https://www.natsherman.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/260073223",
+   "poly": [
+    [
+     -19.42,
+     6.41
+    ],
+    [
+     -12.64,
+     -5.91
+    ],
+    [
+     -12.75,
+     -6.91
+    ],
+    [
+     -20.04,
+     6.46
+    ]
+   ],
+   "top": 129.7,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "flat",
+   "colour": "#596163",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260073227",
+   "poly": [
+    [
+     7.78,
+     4.79
+    ],
+    [
+     0.2,
+     17.99
+    ],
+    [
+     -10.25,
+     12.05
+    ],
+    [
+     -20.04,
+     6.46
+    ],
+    [
+     -19.42,
+     6.41
+    ],
+    [
+     -12.64,
+     -5.91
+    ],
+    [
+     -12.75,
+     -6.91
+    ]
+   ],
+   "top": 129.7,
+   "min": 0.0,
+   "areaM2": 349,
+   "roof_shape": "flat",
+   "colour": "darkgray",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260073224",
+   "poly": [
+    [
+     -12.75,
+     -6.91
+    ],
+    [
+     -16.01,
+     -8.76
+    ],
+    [
+     -23.4,
+     4.55
+    ],
+    [
+     -20.04,
+     6.46
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 58,
+   "roof_shape": "flat",
+   "colour": "#596163",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265932615",
+   "poly": [
+    [
+     9.49,
+     5.76
+    ],
+    [
+     7.78,
+     4.79
+    ],
+    [
+     0.2,
+     17.99
+    ],
+    [
+     -10.25,
+     12.05
+    ],
+    [
+     -12.22,
+     15.8
+    ],
+    [
+     3.15,
+     24.5
+    ],
+    [
+     9.38,
+     22.86
+    ],
+    [
+     16.62,
+     9.8
+    ],
+    [
+     12.37,
+     7.41
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 240,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.43,
+ "partsTopM": 129.7,
+ "heights": {
+  "layout": 111.0,
+  "osm": 9.0,
+  "parts": 129.7
+ }
+}

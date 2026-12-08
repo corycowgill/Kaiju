@@ -1,0 +1,50 @@
+{
+ "building": "b640",
+ "name": "",
+ "osmRef": "way/269238987",
+ "layout": {
+  "xz": [
+   -67.0,
+   -347.4
+  ],
+  "heightM": 79.0,
+  "levels": 22,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    26.5,
+    -28.0
+   ],
+   [
+    9.5,
+    -37.0
+   ],
+   [
+    -26.5,
+    28.0
+   ],
+   [
+    -9.5,
+    37.0
+   ]
+  ],
+  "areaM2": 1429
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "165",
+  "addr:street": "West End Avenue",
+  "building": "apartments",
+  "height": "90",
+  "building:levels": "29",
+  "building:colour": "#C1B994",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 79.0,
+  "osm": 90.0
+ }
+}

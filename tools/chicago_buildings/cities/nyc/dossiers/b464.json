@@ -1,0 +1,51 @@
+{
+ "building": "b464",
+ "name": "The Empire",
+ "osmRef": "way/266899773",
+ "layout": {
+  "xz": [
+   417.8,
+   -268.5
+  ],
+  "heightM": 102.5,
+  "levels": 29,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    20.5,
+    0.5
+   ],
+   [
+    20.0,
+    -2.5
+   ],
+   [
+    -10.0,
+    -19.0
+   ],
+   [
+    -21.5,
+    1.0
+   ],
+   [
+    10.0,
+    19.0
+   ]
+  ],
+  "areaM2": 844
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Empire",
+  "addr:housenumber": "188",
+  "addr:street": "East 78th Street",
+  "building": "apartments",
+  "height": "102.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 102.5,
+  "osm": 102.8
+ }
+}

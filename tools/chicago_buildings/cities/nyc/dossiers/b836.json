@@ -1,0 +1,89 @@
+{
+ "building": "b836",
+ "name": "Paramount Hotel",
+ "osmRef": "way/266149312",
+ "layout": {
+  "xz": [
+   -67.5,
+   41.1
+  ],
+  "heightM": 62.0,
+  "levels": 17,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -12.5,
+    -24.0
+   ],
+   [
+    -27.0,
+    2.0
+   ],
+   [
+    12.0,
+    24.0
+   ],
+   [
+    26.5,
+    -2.0
+   ]
+  ],
+  "areaM2": 1333
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Paramount Hotel",
+  "addr:housenumber": "235",
+  "addr:street": "West 46th Street",
+  "building": "yes",
+  "height": "61.9",
+  "wikidata": "Q7135335",
+  "website": "https://www.nycparamount.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7135335",
+  "label": "Paramount Hotel",
+  "description": "hotel in New York City, USA",
+  "heightM": [
+   79.0
+  ],
+  "floors": [
+   19
+  ],
+  "year": "1928",
+  "architect": [
+   "Thomas W. Lamb"
+  ],
+  "material": [
+   "brick",
+   "stone",
+   "terracotta"
+  ],
+  "images": [
+   "Paramount Hotel 45 jeh.JPG"
+  ],
+  "commonsCategory": "Paramount Hotel (New York City)",
+  "enwiki": "Paramount Hotel"
+ },
+ "wikipedia": {
+  "title": "Paramount Hotel",
+  "infoboxImage": "Paramount Hotel 45 jeh.JPG",
+  "infobox": {
+   "architect": "Thomas W. Lamb",
+   "floor_count": "19"
+  },
+  "lead": ", designed in a Renaissance style, is a New York City designated landmark.\nThe hotel is 19 stories tall and is H-shaped in arrangement, with light courts to the west and east. The north and south faces of the hotel contain numerous setbacks. The facade is made of brick, stone, and terracotta; most of the decorative detail is concentrated on the south facade, along 46th Street. The hotel building contains a double-height colonnade at street level, as well as several terraces above each of the setbacks. The building has a double-height hip roof flanked by mansard roofs. The basement contains an event venue named Sony Hall, which has historically been used as a nightclub and theater. The double-height lobby's design dates to a 1990 renovation by Philippe Starck.\nIsidore Zimmer, Samuel Resnick, and Frank Locker developed the Hotel Paramount starting in 1927, and it opened on June 12, 1928. The property went into foreclosure shortly after its completion, and Chase National Bank took over in the 1930s. The Paramount became popular after Billy Rose's Diamond Horseshoe nightclub (now Sony Hall) opened in the basement in 1938. When the Diamond Horseshoe closed in 1951, the hotel began to decline, and the property was sold multiple times over the next few decades. The hotel was known as the Century-Paramount during the 1970s and 1980s. Philip Pilevsky and Arthur G. Cohen acquired the hotel in 1986, and Ian Schrager operated it for the next two decades. Starck renovated the hotel from 1988 to 1990, and several renovations have taken place since then. The hotel was sold in 2004 to Sol Melia Hotels and Resorts and Hard Rock Cafe, then in 2007 to Walton Street Capital. The hotel was sold to Aby Rosen's RFR Holding in 2011 and has been operated by management firm Generator since 2022.",
+  "sections": {
+   "Architecture": "The Paramount Hotel was designed by Thomas W. Lamb and built by the O'Day Construction Company. It was one of Lamb's few non-theatrical buildings; most of his work consisted of over 300 theaters and cinemas. An early source characterized the hotel as being Italian Renaissance in design, but the hotel's own website and the New York City Landmarks Preservation Commission describe the building as being French Renaissance-inspired.\nDue to the presence of a mezzanine level above the ground story, sources differ as to how many stories the hotel contains. While the New York City Landmarks Preservation Commission and SkyscraperPage give a figure of 19 stories (excluding the ground-story mezzanine), the New York City Department of City Planning cites the hotel as being 18 stories tall, and Emporis gives a figure of 20 stories. Originally, the hotel had 700 rooms.",
+   "Facade": "The facade is made of brick, stone, and terracotta. Most of the decorative detail is concentrated on the south elevation, facing 46th Street. The most ornate decorations are on the ground story, mezzanine, and 2nd story, since that is the most prominent portion of the facade from the street level. The other floors contain simpler decorative details."
+  }
+ },
+ "heights": {
+  "layout": 62.0,
+  "osm": 61.9,
+  "wikidata": 79.0
+ }
+}

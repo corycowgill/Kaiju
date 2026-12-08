@@ -1,0 +1,113 @@
+{
+ "id": "499_park_avenue",
+ "building": "b432",
+ "name": "499 Park Avenue",
+ "address": "",
+ "replaces": [
+  "b432"
+ ],
+ "heightM": 109.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.04,
+     5.8
+    ],
+    [
+     9.49,
+     11.52
+    ],
+    [
+     5.98,
+     17.79
+    ],
+    [
+     -4.48,
+     12.1
+    ]
+   ],
+   "min": 0.0,
+   "top": 109.0
+  },
+  {
+   "poly": [
+    [
+     10.37,
+     -9.13
+    ],
+    [
+     9.43,
+     -11.15
+    ],
+    [
+     10.15,
+     -12.44
+    ],
+    [
+     9.53,
+     -14.2
+    ],
+    [
+     -2.08,
+     -20.61
+    ],
+    [
+     -3.7,
+     -20.4
+    ],
+    [
+     -19.92,
+     8.95
+    ],
+    [
+     -19.42,
+     10.4
+    ],
+    [
+     3.13,
+     22.86
+    ],
+    [
+     4.41,
+     20.63
+    ],
+    [
+     5.98,
+     17.79
+    ],
+    [
+     9.49,
+     11.52
+    ],
+    [
+     12.41,
+     6.34
+    ],
+    [
+     4.3,
+     1.86
+    ],
+    [
+     9.58,
+     -7.78
+    ]
+   ],
+   "min": 0.0,
+   "top": 105.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266233436"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

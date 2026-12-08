@@ -1,0 +1,55 @@
+{
+ "building": "b702",
+ "name": "",
+ "osmRef": "way/266010319",
+ "layout": {
+  "xz": [
+   164.8,
+   39.1
+  ],
+  "heightM": 72.0,
+  "levels": 20,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    1.0,
+    3.0
+   ],
+   [
+    17.0,
+    -25.5
+   ],
+   [
+    2.5,
+    -33.5
+   ],
+   [
+    -27.0,
+    19.5
+   ],
+   [
+    -2.0,
+    33.5
+   ],
+   [
+    11.5,
+    8.5
+   ]
+  ],
+  "areaM2": 1340
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "45",
+  "addr:street": "East 53rd Street",
+  "building": "apartments",
+  "height": "86.0",
+  "start_date": "1991"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 72.0,
+  "osm": 86.0
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "building": "b1228",
+ "name": "Liberty Lofts",
+ "osmRef": "way/269212825",
+ "layout": {
+  "xz": [
+   29.2,
+   -238.8
+  ],
+  "heightM": 46.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    25.0,
+    -21.5
+   ],
+   [
+    11.5,
+    -28.5
+   ],
+   [
+    -4.0,
+    -0.5
+   ],
+   [
+    -11.0,
+    -4.5
+   ],
+   [
+    -25.0,
+    21.5
+   ],
+   [
+    -4.5,
+    32.5
+   ]
+  ],
+  "areaM2": 1176
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Liberty Lofts",
+  "building": "apartments",
+  "height": "46.3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 46.5,
+  "osm": 46.3
+ }
+}

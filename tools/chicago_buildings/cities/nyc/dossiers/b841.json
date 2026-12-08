@@ -1,0 +1,78 @@
+{
+ "building": "b841",
+ "name": "Equator LLC / The Timber Group",
+ "osmRef": "way/266170815",
+ "layout": {
+  "xz": [
+   99.8,
+   112.1
+  ],
+  "heightM": 62.0,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -5.0,
+    -35.5
+   ],
+   [
+    -32.5,
+    14.5
+   ],
+   [
+    5.5,
+    35.5
+   ],
+   [
+    33.0,
+    -14.0
+   ]
+  ],
+  "areaM2": 2475
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Equator LLC / The Timber Group",
+  "building": "yes",
+  "height": "81.7",
+  "wikidata": "Q106251296",
+  "wikipedia": "en:400 Madison Avenue"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q106251296",
+  "label": "400 Madison Avenue",
+  "description": "Office building in Manhattan, New York",
+  "floors": [
+   22
+  ],
+  "year": "1930",
+  "architect": [
+   "H. Craig Severance"
+  ],
+  "images": [
+   "400 Madison Avenue Mar 2021 22.jpg"
+  ],
+  "commonsCategory": "400 Madison Avenue",
+  "enwiki": "400 Madison Avenue"
+ },
+ "wikipedia": {
+  "title": "400 Madison Avenue",
+  "infoboxImage": "400 Madison Avenue Mar 2021 22.jpg",
+  "infobox": {
+   "architect": "H. Craig Severance",
+   "floor_count": "22",
+   "completion_date": "1930"
+  },
+  "lead": "400 Madison Avenue is a 22-story office building in Midtown Manhattan in New York City. It is along Madison Avenue's western sidewalk between 47th and 48th Streets, near Grand Central Terminal. 400 Madison Avenue was designed by H. Craig Severance with Neo-Gothic architectural detailing.\n\nThe building was erected within \"Terminal City\", a collection of buildings located above Grand Central's underground tracks, and as such, occupies the real-estate air rights above these tracks. 400 Madison Avenue's lot is relatively narrow, being about long and less than wide, but contains a \"veneer\" of offices along its three primary facades and a small office core at the center. The building contains several setbacks to comply with the 1916 Zoning Resolution. The cream-colored terracotta facade was meant to reflect light.\n\nThe building was constructed from 1927 to 1928 by the George A. Fuller Company. Despite being relatively narrow, the building attracted businessmen who sought small, imposing offices. The New York City Landmarks Preservation Commission designated 400 Madison Avenue as an official landmark in 2016.",
+  "sections": {
+   "Architecture": "The building was designed by H. Craig Severance and erected by the George A. Fuller Company. It consists of 22 stories, including the attic. The building measures tall to its roof. The building's 15th, 17th, and 20th stories contain setbacks to comply with the 1916 Zoning Resolution. The land lot is within a \"2X\" zoning district, allowing the first setback to be above ground. Unlike similar structures on small lots, such as the Fred F. French Building, 400 Madison Avenue is symmetrical.\nGeorge Shepard Chappell, writing in The New Yorker under the pseudonym \"T-Square\", lambasted 400 Madison Avenue's shape as \"distressingly pretentious\" with \"entirely unnecessary\" detailing on the facade. However, the design was praised in Architecture and Building magazine as \"a distinct ornament\" to Madison Avenue, with an \"exceedingly interesting block front\".",
+   "Facade": "The design of 400 Madison Avenue was meant to contain a French motif, but in practice, the design emphasis was on the vertical piers of the facade. The exterior is made of cream-colored architectural terracotta with Neo-Gothic decorative details. William LaZinsk, an architect for Severance's company, explained that cream terracotta was used because it was able to both absorb and reflect sunlight. According to LaZinsk, cream terracotta could be used to form highlights and shadows that \"vary with the changing position of the sun\", even as these details maintained the same general effect throughout the day. The three facades are relatively similar in design, with most ornamentation on the lowest and highest stories. The lowest five stories contain large windows, while the other stories contain smaller windows.\nAt the base, there are eleven bays on Madison Avenue. The third and ninth bays from south to north are narrow, corresponding to one window on the upper stories, while the other bays are wide, corresponding to two windows. On both 47th and 48th Streets, there are three bays: a narrow bay flanked by two wider ones. The primary facade at Madison Avenue contains a ground story clad with pink granite, as well as eight storefronts and two additional windows. This facade originally contained a large entrance portal, which was removed before 1983. The side facade on 47th Street had another arched entrance, which became a store window sometime after 1940. The storefront openings ar"
+  }
+ },
+ "heights": {
+  "layout": 62.0,
+  "osm": 81.7
+ }
+}

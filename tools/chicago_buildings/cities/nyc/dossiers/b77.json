@@ -1,0 +1,111 @@
+{
+ "building": "b77",
+ "name": "The Eugene",
+ "osmRef": "way/636863924",
+ "layout": {
+  "xz": [
+   -265.9,
+   203.1
+  ],
+  "heightM": 214.0,
+  "levels": 59,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    19.0,
+    39.0
+   ],
+   [
+    44.0,
+    -5.0
+   ],
+   [
+    27.0,
+    -14.5
+   ],
+   [
+    20.0,
+    -11.5
+   ],
+   [
+    -2.0,
+    -24.0
+   ],
+   [
+    -3.0,
+    -30.0
+   ],
+   [
+    -19.0,
+    -39.0
+   ],
+   [
+    -43.5,
+    6.0
+   ]
+  ],
+  "areaM2": 3462
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Eugene",
+  "alt_name": "Three Manhattan West",
+  "addr:housenumber": "435",
+  "addr:street": "West 31st Street",
+  "building": "apartments",
+  "height": "11",
+  "start_date": "2017",
+  "building:material": "glass"
+ },
+ "parts": [
+  {
+   "osm": "way/1239001276",
+   "poly": [
+    [
+     9.19,
+     13.04
+    ],
+    [
+     -0.31,
+     30.41
+    ],
+    [
+     -16.64,
+     21.49
+    ],
+    [
+     -42.02,
+     7.64
+    ],
+    [
+     -28.11,
+     -17.67
+    ],
+    [
+     -26.67,
+     -20.28
+    ],
+    [
+     -9.39,
+     -10.84
+    ],
+    [
+     -15.21,
+     -0.2
+    ]
+   ],
+   "top": 214.0,
+   "min": 0.0,
+   "areaM2": 1177,
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.34,
+ "partsTopM": 214.0,
+ "heights": {
+  "layout": 214.0,
+  "osm": 11.0,
+  "parts": 214.0
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "block_b1309",
+ "building": "b1309",
+ "name": "36 East 36th Street",
+ "address": "36 East 36th Street",
+ "replaces": [
+  "b1309"
+ ],
+ "heightM": 38.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b9a0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     25.5,
+     2.5
+    ],
+    [
+     -16.0,
+     -21.0
+    ],
+    [
+     -21.5,
+     -11.0
+    ],
+    [
+     -17.5,
+     -8.5
+    ],
+    [
+     -22.0,
+     -0.5
+    ],
+    [
+     11.5,
+     18.0
+    ],
+    [
+     15.0,
+     9.5
+    ],
+    [
+     20.0,
+     12.0
+    ]
+   ],
+   "min": 0,
+   "top": 38.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265419751"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

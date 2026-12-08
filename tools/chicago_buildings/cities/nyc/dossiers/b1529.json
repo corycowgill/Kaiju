@@ -1,0 +1,46 @@
+{
+ "building": "b1529",
+ "name": "",
+ "osmRef": "way/266848627",
+ "layout": {
+  "xz": [
+   336.2,
+   -64.4
+  ],
+  "heightM": 35.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    21.0,
+    0.5
+   ],
+   [
+    -12.0,
+    -18.0
+   ],
+   [
+    -21.5,
+    -1.0
+   ],
+   [
+    12.0,
+    17.5
+   ]
+  ],
+  "areaM2": 736
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "215",
+  "addr:street": "East 64th Street",
+  "building": "yes",
+  "height": "35.4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5,
+  "osm": 35.4
+ }
+}

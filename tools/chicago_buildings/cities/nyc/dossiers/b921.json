@@ -1,0 +1,79 @@
+{
+ "building": "b921",
+ "name": "Hotel Hendricks",
+ "osmRef": "way/265301856",
+ "layout": {
+  "xz": [
+   -20.0,
+   215.0
+  ],
+  "heightM": 58.5,
+  "levels": 16,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -32.0,
+    -2.0
+   ],
+   [
+    -4.5,
+    13.5
+   ],
+   [
+    -1.5,
+    10.0
+   ],
+   [
+    8.0,
+    15.0
+   ],
+   [
+    7.0,
+    19.5
+   ],
+   [
+    18.5,
+    26.0
+   ],
+   [
+    31.5,
+    2.5
+   ],
+   [
+    20.0,
+    -4.0
+   ],
+   [
+    18.0,
+    -3.0
+   ],
+   [
+    9.0,
+    -8.5
+   ],
+   [
+    8.5,
+    -10.5
+   ],
+   [
+    -17.5,
+    -24.0
+   ]
+  ],
+  "areaM2": 1451
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hotel Hendricks",
+  "addr:housenumber": "25",
+  "addr:street": "West 38th Street",
+  "building": "hotel",
+  "website": "https://www.hotelhendricksny.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 58.5
+ }
+}

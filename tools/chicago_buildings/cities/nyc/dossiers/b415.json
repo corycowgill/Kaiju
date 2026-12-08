@@ -1,0 +1,107 @@
+{
+ "building": "b415",
+ "name": "River House",
+ "osmRef": "way/265449440",
+ "layout": {
+  "xz": [
+   334.2,
+   151.3
+  ],
+  "heightM": 108.5,
+  "levels": 30,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -27.0,
+    19.5
+   ],
+   [
+    12.5,
+    42.0
+   ],
+   [
+    42.5,
+    -11.5
+   ],
+   [
+    24.5,
+    -21.5
+   ],
+   [
+    19.5,
+    -14.5
+   ],
+   [
+    9.0,
+    -22.5
+   ],
+   [
+    12.0,
+    -28.0
+   ],
+   [
+    -12.5,
+    -42.0
+   ],
+   [
+    -25.0,
+    -19.5
+   ],
+   [
+    -6.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 3048
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "River House",
+  "addr:housenumber": "435",
+  "addr:street": "East 52nd Street",
+  "building": "apartments",
+  "height": "92.5",
+  "building:levels": "26",
+  "start_date": "1931",
+  "architect": "Bottomley, Wagner & White",
+  "wikidata": "Q16899338",
+  "wikipedia": "en:River House (New York City)"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q16899338",
+  "label": "River House (New York City)",
+  "description": "apartment building in Manhattan, New York",
+  "floors": [
+   26
+  ],
+  "year": "1931",
+  "style": [
+   "Art Deco"
+  ],
+  "images": [
+   "River House Manhattan.jpg"
+  ],
+  "enwiki": "River House (New York City)"
+ },
+ "wikipedia": {
+  "title": "River House (New York City)",
+  "infoboxImage": "River House Manhattan.jpg",
+  "infobox": {
+   "architect": "| architecture_firm = Bottomley, Wagner & White",
+   "architecture_firm": "Bottomley, Wagner & White",
+   "architectural_style": "Art Deco",
+   "floor_count": "26",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| other_dimensions =",
+   "completion_date": "1931"
+  },
+  "lead": "River House is a co-op apartment building located at 435 East 52nd Street in Manhattan, New York City. Its rear entrance is on East 53rd Street, within the Sutton Place neighborhood."
+ },
+ "heights": {
+  "layout": 108.5,
+  "osm": 92.5
+ }
+}

@@ -1,0 +1,287 @@
+{
+ "building": "b1559",
+ "name": "",
+ "osmRef": "way/266010302",
+ "layout": {
+  "xz": [
+   122.8,
+   36.9
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    21.0,
+    -5.5
+   ],
+   [
+    13.5,
+    -9.5
+   ],
+   [
+    14.5,
+    -12.0
+   ],
+   [
+    -12.0,
+    -27.0
+   ],
+   [
+    -29.5,
+    4.0
+   ],
+   [
+    11.5,
+    27.0
+   ],
+   [
+    26.5,
+    0.5
+   ],
+   [
+    20.0,
+    -3.5
+   ]
+  ],
+  "areaM2": 1610
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "3",
+  "addr:street": "East 52nd Street",
+  "building": "yes",
+  "height": "15.3",
+  "wikidata": "Q6462920"
+ },
+ "parts": [
+  {
+   "osm": "way/266010362",
+   "poly": [
+    [
+     21.09,
+     -4.6
+    ],
+    [
+     19.98,
+     -2.61
+    ],
+    [
+     11.62,
+     12.4
+    ],
+    [
+     -9.79,
+     0.47
+    ],
+    [
+     -8.57,
+     -1.72
+    ],
+    [
+     -19.82,
+     -7.99
+    ],
+    [
+     -21.58,
+     -8.98
+    ],
+    [
+     -12.93,
+     -24.52
+    ],
+    [
+     -12.55,
+     -25.2
+    ],
+    [
+     -12.11,
+     -25.99
+    ],
+    [
+     -8.02,
+     -23.75
+    ],
+    [
+     0.21,
+     -19.15
+    ],
+    [
+     14.74,
+     -11.02
+    ],
+    [
+     13.51,
+     -8.83
+    ],
+    [
+     19.77,
+     -5.33
+    ]
+   ],
+   "top": 31.1,
+   "min": 0.0,
+   "areaM2": 808,
+   "roof_shape": "flat",
+   "colour": "#DBCDB2",
+   "roof_colour": "#707477",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/266010423",
+   "poly": [
+    [
+     5.09,
+     24.12
+    ],
+    [
+     -29.34,
+     4.94
+    ],
+    [
+     -21.58,
+     -8.98
+    ],
+    [
+     -19.82,
+     -7.99
+    ],
+    [
+     -8.57,
+     -1.72
+    ],
+    [
+     -9.79,
+     0.47
+    ],
+    [
+     11.62,
+     12.4
+    ],
+    [
+     5.96,
+     22.56
+    ]
+   ],
+   "top": 31.1,
+   "min": 0.0,
+   "areaM2": 566,
+   "roof_shape": "flat",
+   "colour": "#DBCDB2",
+   "roof_colour": "#707477",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/395476667",
+   "poly": [
+    [
+     -11.51,
+     -18.4
+    ],
+    [
+     -3.73,
+     -14.11
+    ],
+    [
+     -8.5,
+     -5.54
+    ],
+    [
+     -16.28,
+     -9.85
+    ]
+   ],
+   "top": 36.0,
+   "min": 31.1,
+   "areaM2": 87,
+   "roof_shape": "gabled",
+   "roof_height": "1.5",
+   "colour": "#DBCDB2",
+   "roof_colour": "#FCFFF2"
+  },
+  {
+   "osm": "way/395476668",
+   "poly": [
+    [
+     -19.82,
+     -7.99
+    ],
+    [
+     -26.65,
+     4.16
+    ],
+    [
+     5.96,
+     22.56
+    ],
+    [
+     11.62,
+     12.4
+    ],
+    [
+     -9.79,
+     0.47
+    ],
+    [
+     -8.57,
+     -1.72
+    ]
+   ],
+   "top": 35.1,
+   "min": 31.1,
+   "areaM2": 464,
+   "roof_shape": "flat",
+   "colour": "#DBCDB2",
+   "roof_colour": "#707477",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/395476666",
+   "poly": [
+    [
+     -2.53,
+     16.6
+    ],
+    [
+     0.9,
+     10.49
+    ],
+    [
+     8.58,
+     14.77
+    ],
+    [
+     5.15,
+     20.87
+    ]
+   ],
+   "top": 39.0,
+   "min": 35.1,
+   "areaM2": 62,
+   "roof_shape": "flat",
+   "colour": "#DBCDB2",
+   "roof_colour": "#707477",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.85,
+ "partsTopM": 39.0,
+ "wikidata": {
+  "id": "Q6462920",
+  "label": "La Grenouille",
+  "description": "French restaurant in New York City",
+  "year": "1962",
+  "enwiki": "La Grenouille (restaurant)"
+ },
+ "wikipedia": {
+  "title": "La Grenouille (restaurant)",
+  "infoboxImage": "La Grenouille NYC.jpg",
+  "lead": "La Grenouille (French for \"The Frog\") was a French restaurant at 3 East 52nd Street between Fifth Avenue and Madison Avenue in Midtown Manhattan, New York City. Founded in 1962 by former Henri Soulé apprentice Charles Masson Sr. and his wife Gisèle, later with sons Philippe and Charles, La Grenouille became a location of choice among New York, U.S., and eventually international diners, including designers from the nearby Garment District of Manhattan.\n\nThe restaurant announced in September 2024 that it would close permanently. When the closure was announced, La Grenouille was the last operating New York French haute cuisine restaurant from the 1960s, and it remained a highly rated restaurant."
+ },
+ "heights": {
+  "layout": 34.0,
+  "osm": 15.3,
+  "parts": 39.0
+ }
+}

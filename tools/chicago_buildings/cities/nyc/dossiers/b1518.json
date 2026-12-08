@@ -1,0 +1,80 @@
+{
+ "building": "b1518",
+ "name": "August Wilson Theatre",
+ "osmRef": "way/266155276",
+ "layout": {
+  "xz": [
+   -20.2,
+   -41.8
+  ],
+  "heightM": 35.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    25.0,
+    -3.5
+   ],
+   [
+    -10.0,
+    -23.0
+   ],
+   [
+    -24.5,
+    3.5
+   ],
+   [
+    10.0,
+    23.0
+   ]
+  ],
+  "areaM2": 1208
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "August Wilson Theatre",
+  "old_name": "Virginia Theater",
+  "addr:housenumber": "245",
+  "addr:street": "West 52nd Street",
+  "building": "yes",
+  "height": "35.6",
+  "start_date": "1927",
+  "wikidata": "Q12053066",
+  "wikipedia": "en:August Wilson Theatre",
+  "website": "http://www.august-wilson-theatre.com/",
+  "amenity": "theatre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q12053066",
+  "label": "August Wilson Theatre",
+  "description": "Broadway theater in Manhattan, New York",
+  "year": "1925",
+  "architect": [
+   "C. Howard Crane"
+  ],
+  "images": [
+   "August Wilson Theatre NYC crop.jpg"
+  ],
+  "commonsCategory": "August Wilson Theatre",
+  "enwiki": "August Wilson Theatre"
+ },
+ "wikipedia": {
+  "title": "August Wilson Theatre",
+  "infoboxImage": "W 52 St Nov 2021 16.jpg",
+  "infobox": {
+   "architect": "C. Howard Crane and Kenneth Franzheim"
+  },
+  "lead": "Entertainment. The facade is a New York City designated landmark.\nThe facade is designed as a variation of a 15th-century Tuscan villa, with a stage house to the west and an auditorium to the east. The facade has a stucco surface and openings with quoins, as well as a loggia. The placement of window openings reflected the theater's original interior arrangement. The front of the theater had facilities for the Theatre Guild, including classrooms, studios, a club room, a library, and a book store. The rear of the theater contains the auditorium, which was placed one story above ground to make room for a lounge below. The auditorium originally had elaborate decorations, including loggias and a frieze with depictions of scenes from the Theatre Guild's plays.\nThe Theatre Guild announced plans for its own theater in 1923, and the Guild Theatre opened on April 13, 1925. The theater's initial productions generally lasted only for several weeks, and the Theatre Guild started leasing the venue to other producers in 1938. Radio station WOR (AM) took over the auditorium as a broadcast studio in 1943, with the Theatre Guild moving out the next year. The American National Theater and Academy (ANTA) purchased the theater in 1950 and renamed it the ANTA Playhouse. The theater reopened as the ANTA Theatre in 1954 after a renovation that eliminated most of the interior detail. Jujamcyn Theaters purchased the ANTA Theatre in 1981 and renamed it for Virginia McKnight Binger, a co-owner. The Virginia was renovated again in the 1990s, and it was renamed for Wilson in 2005. Under Jujamcyn's ownership, productions such as City of Angels, Smokey Joe's Cafe, and Jersey Boys have had hundreds of performances at the theater. Jujamcyn merged in 2023 with ATG, which continued to operate the theater.",
+  "sections": {
+   "Design": "The August Wilson Theatre (previously the Guild Theatre, ANTA Theatre, and Virginia Theatre) was designed by C. Howard Crane, Kenneth Franzheim, and Charles H. Bettis. It was constructed in 1924 for the Theatre Guild, a theatrical society. Set designer Norman Bel Geddes was also involved in the August Wilson's interior design. The theater was erected by the O'Day Construction Company, and numerous other contractors participated in the theater's construction.",
+   "Facade": "The facade of the August Wilson Theatre was designed to resemble a 15th-century Tuscan villa, with a stucco surface and a heavy use of quoins around openings. On 52nd Street, the theater's height is shorter than its width. The extreme west and east ends of the facade contain vertical bands of quoins, while the rest of the facade includes stone-trimmed windows and doors. The placement of window openings reflected the theater's original interior arrangement. Architectural Forum described the openings as \"picturesquely grouped in an informal manner to give quaintness and charm to the exterior design\".\nThe western part of the ground story contains three doorways for the stage house. The rightmost doorway is an arch with rusticated limestone voussoirs; the arch's keystone is a cartouche with motifs signifying the arts, music, and tragedy. Within the archway are two steps leading up to a wood-and-glass double door, topped by a lunette window. To the east are wide metal doors that serve as emergency exits followed by narrow wood-and-glass doors that connect with the lobby. The lobby doors are flanked by sign boards, surrounded by large molded frames with console brackets below and cornices above. A single, modern marquee spans the emergency exits and the lobby doors. Originally, there were two marquees, one each above the emergency exits and the lobby doors.\nMost of the second-story windows are casement windows flanked by shutters, originally painted blue-green. The exceptions are t",
+   "Other design features": "The main ceiling had large beams and smaller transverse beams made of metal, decorated to resemble heavy wooden beams. The coffers between the beams were decorated in red, gold, green, and blue. Two metal chandeliers were hung from the ceiling; one critic described the chandeliers as containing \"tulip shaped lights\". The ceiling over the balcony had a different design, partially overhanging the orchestra. The balcony ceiling was made of milky green plaster with gilded stars and was lit indirectly by golden glazed discs. After the 1950s renovations, the ceiling decorations were totally removed and plain chandeliers were suspended there. After 1995, the balcony ceiling was painted blue, and gilded stars and white glass globes were added.\nThe stage is lower than in typical theaters of its time, extending over where the orchestra pit would normally be. This not only gave the impression of coziness but also allowed audience members in their first row to see a production without craning their necks. The stage opening is wide, and the stage itself measures deep and wide, making it New York City's fourth-largest stage when it opened. Traps were placed throughout the stage. The theater's large stage turned out to be a detriment, according to Lawrence Langner, a Guild cofounder. Langner reflected: \"We made the ghastly mistake of providing a theater with all the stage space necessary for a repertory of plays without enough seating capacity to provide the income necessary to support the "
+  }
+ },
+ "heights": {
+  "layout": 35.5,
+  "osm": 35.6
+ }
+}

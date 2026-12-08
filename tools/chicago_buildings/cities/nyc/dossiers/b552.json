@@ -1,0 +1,128 @@
+{
+ "building": "b552",
+ "name": "The Ritz-Carlton",
+ "osmRef": "way/265147729",
+ "layout": {
+  "xz": [
+   116.2,
+   -81.5
+  ],
+  "heightM": 89.5,
+  "levels": 25,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    1.5,
+    35.5
+   ],
+   [
+    30.0,
+    -18.5
+   ],
+   [
+    -1.5,
+    -35.5
+   ],
+   [
+    -16.0,
+    -9.0
+   ],
+   [
+    10.0,
+    5.0
+   ],
+   [
+    -0.5,
+    24.0
+   ],
+   [
+    -2.0,
+    23.0
+   ],
+   [
+    6.5,
+    7.0
+   ],
+   [
+    -2.5,
+    2.0
+   ],
+   [
+    -11.5,
+    18.0
+   ],
+   [
+    -17.5,
+    15.0
+   ],
+   [
+    -13.0,
+    6.5
+   ],
+   [
+    -8.5,
+    9.0
+   ],
+   [
+    -4.0,
+    0.0
+   ],
+   [
+    -17.0,
+    -7.0
+   ],
+   [
+    -30.5,
+    18.5
+   ]
+  ],
+  "areaM2": 2009
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Ritz-Carlton",
+  "old_name": "Hotel St. Moritz",
+  "addr:housenumber": "50",
+  "addr:street": "Central Park South",
+  "building": "yes",
+  "height": "117.0",
+  "wikidata": "Q5911999",
+  "wikipedia": "en:Hotel St. Moritz",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5911999",
+  "label": "Hotel St. Moritz",
+  "description": "hotel in Manhattan, New York",
+  "floors": [
+   33
+  ],
+  "year": "1930",
+  "architect": [
+   "Emery Roth"
+  ],
+  "images": [
+   "Hotel St.Moritz NYC.jpg"
+  ],
+  "commonsCategory": "Hotel St. Moritz",
+  "enwiki": "Hotel St. Moritz"
+ },
+ "wikipedia": {
+  "title": "Hotel St. Moritz",
+  "infoboxImage": "Hotel St.Moritz NYC.jpg",
+  "infobox": {
+   "architect": "Emery Roth",
+   "floor_count": "33"
+  },
+  "lead": "The Hotel St. Moritz was a luxury hotel located at 50 Central Park South, on the east side of Sixth Avenue, in Midtown Manhattan, New York City. The structure was extensively rebuilt from 1999 to 2002, and today it is a hotel/condominium combination known as The Ritz-Carlton New York, Central Park.",
+  "sections": {
+   "Architecture": "The building has a height of and has 33 floors. When it operated as the St. Moritz, it had 1,000 rooms that were serviced by six elevators. Close to 400 windows are at Central Park South directly facing the park, in addition to over 300 more windows on 6th Avenue with a partial view of the park. The facade was clad in brown sandstone, with the various towers of the building rising high above the park. In his review from 1931, W. Parker Chase described the hotel as \"a picturesque cliff, amidst towering trees to the north, and other soaring skyscrapers to the south.\"\nThe aim was to design a cosmopolitan home combining Continental hospitality with American comforts and service. The spacious lobby was luxuriously furnished. On a wall in the lobby, which was of Levanto marble, hung a large painting of the city of St. Moritz by Giovanni Giacometti, a gift to the hotel from the Swiss Alps resort for which it was named. The mayor of St. Moritz, Carl Nater, presented the painting. The various guest rooms, suites, especially the pent house suites with cooling parks breezes and sumptuous furnishings were designed to impress the guests. Both rooms and suites could be rented unfurnished by those wishing to use their own belongings.\nA dancing salon and dinner was located on the 31st floor, with Omar Khayyam murals done by David Karfunkle. Laurence Emmons designed the interior.\nThe original blueprints of the hotel by Roth are located in the Avery Architectural and Fine Arts Library at Colum"
+  }
+ },
+ "heights": {
+  "layout": 89.5,
+  "osm": 117.0
+ }
+}

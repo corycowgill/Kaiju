@@ -1,0 +1,46 @@
+{
+ "building": "b880",
+ "name": "",
+ "osmRef": "way/264678460",
+ "layout": {
+  "xz": [
+   -188.0,
+   268.6
+  ],
+  "heightM": 60.5,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -15.5,
+    -23.0
+   ],
+   [
+    -27.5,
+    -1.0
+   ],
+   [
+    15.5,
+    22.5
+   ],
+   [
+    27.5,
+    1.0
+   ]
+  ],
+  "areaM2": 1220
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "251",
+  "addr:street": "West 30th Street",
+  "building": "yes",
+  "height": "69.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 60.5,
+  "osm": 69.0
+ }
+}

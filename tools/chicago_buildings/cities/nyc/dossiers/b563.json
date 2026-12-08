@@ -1,0 +1,94 @@
+{
+ "building": "b563",
+ "name": "",
+ "osmRef": "way/265147565",
+ "layout": {
+  "xz": [
+   26.3,
+   -116.8
+  ],
+  "heightM": 88.0,
+  "levels": 24,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    23.5,
+    -3.5
+   ],
+   [
+    -9.0,
+    -22.0
+   ],
+   [
+    -14.0,
+    10.5
+   ],
+   [
+    9.0,
+    23.0
+   ]
+  ],
+  "areaM2": 970
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "5",
+  "addr:street": "Columbus Circle",
+  "building": "office",
+  "height": "88.1",
+  "building:levels": "20",
+  "wikidata": "Q101171807",
+  "wikipedia": "en:5 Columbus Circle"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q101171807",
+  "label": "5 Columbus Circle",
+  "description": "office building in Manhattan, New York",
+  "heightM": [
+   286.0
+  ],
+  "floors": [
+   20
+  ],
+  "year": "1912",
+  "architect": [
+   "Carrère and Hastings"
+  ],
+  "style": [
+   "Beaux-Arts"
+  ],
+  "material": [
+   "marble"
+  ],
+  "images": [
+   "US Rubber 1790 Bwy west jeh.jpg"
+  ],
+  "commonsCategory": "5 Columbus Circle",
+  "enwiki": "5 Columbus Circle"
+ },
+ "wikipedia": {
+  "title": "5 Columbus Circle",
+  "infoboxImage": "US_Rubber_1790_Bwy_west_jeh.jpg",
+  "infobox": {
+   "architect": "Carrère and Hastings",
+   "architecture_firm": "| developer =",
+   "architectural_style": "Beaux-Arts",
+   "floor_count": "20",
+   "roof": "| top_floor =",
+   "top_floor": "| structural_system =",
+   "material": "| size ="
+  },
+  "lead": "5 Columbus Circle (also known as 1790 Broadway and formerly known as the United States Rubber Company Building) is an office building on the southeast corner of Broadway and 58th Street, just south of Columbus Circle, in the Midtown Manhattan neighborhood of New York City, New York, United States. Designed by Carrère and Hastings in the Beaux-Arts style, it is tall with 20 stories.\n\nThe building contains a marble facade with a copper cornice above the 20th story. The windows are grouped into recessed bays, separated horizontally by metal spandrels and vertically by narrow piers. The base contains part of a flagship store for Nordstrom, which extends into Central Park Tower and another building.\n\n5 Columbus Circle was originally built as the headquarters of the United States Rubber Company (U.S. Rubber) in 1912. It was part of Broadway's \"Automobile Row\" during the early 20th century. U.S. Rubber moved to a new headquarters in 1940, and the building was sold several times before being acquired by the West Side Federal Savings and Loan Association. The First Nationwide Savings Bank, which acquired the West Side Federal Savings and Loan Association, sold the building in 1985 to John Phufas and John O'Donnell, and small renovations were undertaken in subsequent years. The New York City Landmarks Preservation Commission designated the building as a city landmark in 2000.",
+  "sections": {
+   "Architecture": "5 Columbus Circle is tall, with 20 stories and a penthouse, as well as two basement levels. The largely marble-clad building was designed by Carrère and Hastings. The building was erected by Norcross Brothers. For their design of 5 Columbus Circle, Carrère and Hastings took inspiration from their past work, which was largely in the French Renaissance style, including the former Blair Building in Manhattan's Financial District. There is also a \"light court\" on the eastern side of the building, facing Central Park Tower; it allowed sunlight to reach the interior offices at the time of 5 Columbus Circle's construction.",
+   "Facade": "5 Columbus Circle has a curtain wall facade made mainly of Vermont marble. This is a contrast to many commercial structures of the time, which mostly contained facades of brick, limestone, or terracotta, 5 Columbus Circle's main elevations, or sides, face 58th Street to the north and Broadway to the west. The two primary elevations are connected by a curved corner; the marble cladding served to emphasize the thinness of the curtain wall. The curved corner, similar to one on the Flatiron Building, is clad with smooth stone to soften the acute angle facing 58th Street and Broadway. On each floor, there are seven bays facing Broadway and eight facing 58th Street. The eastern and southern facades are faced in plain brick with some window openings on either side. The northern and western facades' windows have kalamein frames and sashes, while the eastern and southern facades have wire glass.\nThe main entrance to the building, in the southernmost bay facing Broadway, contains a double door of bronze and glass beneath a glass transom. A freight entrance is in the two eastern bays on 58th Street. The lowest two stories have a colonnade of Ionic columns, looking into the Nordstrom store in the base. There are arched windows on the 1st and 2nd stories, looking from the street into the Nordstrom store. These are replicas of the original windows that looked into the salesroom of the building's namesake, the United States Rubber Company (U.S. Rubber). After the 1958 renovation, there was "
+  }
+ },
+ "heights": {
+  "layout": 88.0,
+  "osm": 88.1,
+  "wikidata": 286.0
+ }
+}

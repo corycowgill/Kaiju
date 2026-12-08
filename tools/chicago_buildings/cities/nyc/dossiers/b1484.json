@@ -1,0 +1,95 @@
+{
+ "building": "b1484",
+ "name": "St. Vartan Cathedral",
+ "osmRef": "way/278326923",
+ "layout": {
+  "xz": [
+   130.8,
+   366.7
+  ],
+  "heightM": 37.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    32.0,
+    -16.0
+   ],
+   [
+    -3.0,
+    -36.0
+   ],
+   [
+    -15.5,
+    -13.5
+   ],
+   [
+    -10.5,
+    -11.0
+   ],
+   [
+    -12.0,
+    -7.5
+   ],
+   [
+    2.5,
+    -0.5
+   ],
+   [
+    -12.5,
+    27.0
+   ],
+   [
+    3.5,
+    36.0
+   ]
+  ],
+  "areaM2": 1704
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "St. Vartan Cathedral",
+  "addr:housenumber": "630",
+  "addr:street": "2nd Avenue",
+  "building": "church",
+  "height": "37.2",
+  "wikidata": "Q3249861",
+  "wikipedia": "en:St. Vartan Armenian Cathedral",
+  "website": "http://www.armenianchurch-ed.net/eastern-diocese/st-vartan-cathedral",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3249861",
+  "label": "St. Vartan Cathedral",
+  "description": "church building in Manhattan, United States of America",
+  "year": "1968",
+  "architect": [
+   "Rafael Israelyan"
+  ],
+  "style": [
+   "Armenian architecture"
+  ],
+  "images": [
+   "Stvartannyc-ryangomez.JPG"
+  ],
+  "commonsCategory": "St. Vartan Armenian Cathedral",
+  "enwiki": "St. Vartan Armenian Cathedral"
+ },
+ "wikipedia": {
+  "title": "St. Vartan Armenian Cathedral",
+  "infoboxImage": "St. Vartan Armenian Cathedral (55313963758).jpg",
+  "infobox": {
+   "architect": "Walker O. CainRafayel Israyelian"
+  },
+  "lead": "St. Vartan Armenian Cathedral () is a cathedral located on the east side of Second Avenue between East 34th and East 35th streets in the Murray Hill neighborhood of Manhattan in New York City. Built to resemble the Saint Hripsime Church in Etchmiadzin (Vagharshapat), it was consecrated in 1968 and is the first cathedral of the Armenian Apostolic Church to be constructed in North America. An Armenian cultural center and diocesan house are located adjacent to the cathedral, which serves as the headquarters of the Eastern Diocese of the Armenian Church of America.",
+  "sections": {
+   "Architecture": "Walker O. Cain, of the firm Steinman, Cain & White &ndash; successor firm to McKim, Mead and White &ndash; was the principal architect of the cathedral. The Armenian Church names Rafayel Israyelian as its architect. Varazdat Harutyunyan wrote that Israyelian provided the \"sketch designs\" and his design was modified slightly on site. Édouard Utudjian of Paris, who directed the restoration of the Armenian section of the Church of the Holy Sepulchre in Jerusalem, served as the consulting architect as Israyelian could not travel to the U.S.\nThe building includes two unique features distinct to Armenian architecture: the use of double-intersecting arches and a pyramidal dome soaring above street level. Churches in Armenia originally doubled as forts and were constructed with thick stone walls; the use of steel in the building's structural system enabled the size of the walls to be reduced from a traditional thickness of to .\n \nAround the dome there are various symbols, including the figure of Jesus Christ; the Holy Spirit represented by a dove; the Greek letters alpha and omega superimposed on the scriptures; wheat and grapes representing the Eucharist; and the Phoenix symbolizing resurrection etc. A series of high, narrow, stained-glass windows are set into the main walls of the cathedral below the dome depicting scenes in the life of Christ and early Christianity in Armenia. The patron saint of the cathedral, St. Vartan, is depicted fighting the Sassanid Persians who threatened "
+  }
+ },
+ "heights": {
+  "layout": 37.0,
+  "osm": 37.2
+ }
+}

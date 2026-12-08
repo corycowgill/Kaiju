@@ -1,0 +1,52 @@
+{
+ "building": "b1271",
+ "name": "",
+ "osmRef": "way/264643159",
+ "layout": {
+  "xz": [
+   -383.5,
+   320.5
+  ],
+  "heightM": 45.0,
+  "levels": 12,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    11.5,
+    -28.5
+   ],
+   [
+    -7.0,
+    4.0
+   ],
+   [
+    -20.0,
+    -3.0
+   ],
+   [
+    -31.5,
+    16.5
+   ],
+   [
+    2.0,
+    35.0
+   ],
+   [
+    31.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 1726
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "commercial",
+  "height": "44.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 45.0,
+  "osm": 44.8
+ }
+}

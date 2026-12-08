@@ -1,0 +1,100 @@
+{
+ "id": "the_revere",
+ "building": "b831",
+ "name": "The Revere",
+ "address": "",
+ "replaces": [
+  "b831"
+ ],
+ "heightM": 87.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7d6957",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -2.0,
+     -5.0
+    ],
+    [
+     3.0,
+     -11.0
+    ],
+    [
+     15.5,
+     -6.0
+    ],
+    [
+     22.5,
+     -18.5
+    ],
+    [
+     -8.5,
+     -36.0
+    ],
+    [
+     -20.5,
+     -15.0
+    ],
+    [
+     -24.0,
+     -17.0
+    ],
+    [
+     -39.0,
+     9.5
+    ],
+    [
+     -12.5,
+     24.0
+    ],
+    [
+     -11.5,
+     22.0
+    ],
+    [
+     13.5,
+     37.5
+    ],
+    [
+     27.5,
+     12.0
+    ],
+    [
+     22.0,
+     9.0
+    ],
+    [
+     18.0,
+     15.5
+    ],
+    [
+     -10.0,
+     0.0
+    ],
+    [
+     -13.0,
+     -4.5
+    ],
+    [
+     -10.5,
+     -9.5
+    ]
+   ],
+   "min": 0,
+   "top": 87.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265441632"
+ ],
+ "review": "OSM colour #7D6957, material brick."
+}

@@ -1,0 +1,65 @@
+{
+ "building": "b1295",
+ "name": "P.S. 267 - East Side Elementary School",
+ "osmRef": "way/266244482",
+ "layout": {
+  "xz": [
+   324.8,
+   -56.7
+  ],
+  "heightM": 44.0,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    2.5,
+    36.0
+   ],
+   [
+    31.5,
+    -17.5
+   ],
+   [
+    -0.5,
+    -35.0
+   ],
+   [
+    -8.5,
+    -20.5
+   ],
+   [
+    -6.0,
+    -19.0
+   ],
+   [
+    -12.5,
+    -7.5
+   ],
+   [
+    -16.5,
+    -9.5
+   ],
+   [
+    -31.5,
+    17.5
+   ]
+  ],
+  "areaM2": 2250
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "P.S. 267 - East Side Elementary School",
+  "addr:housenumber": "213",
+  "addr:street": "East 63rd Street",
+  "building": "yes",
+  "height": "33.6",
+  "website": "https://www.ps267.org/",
+  "amenity": "school"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 44.0,
+  "osm": 33.6
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "building": "b1612",
+ "name": "Lenox Hill Station Post Office",
+ "osmRef": "way/266877954",
+ "layout": {
+  "xz": [
+   391.6,
+   -143.4
+  ],
+  "heightM": 32.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -45.0,
+    -13.0
+   ],
+   [
+    -40.5,
+    -10.0
+   ],
+   [
+    -42.0,
+    -6.0
+   ],
+   [
+    -31.0,
+    0.0
+   ],
+   [
+    -29.0,
+    -2.5
+   ],
+   [
+    -23.0,
+    -1.0
+   ],
+   [
+    -11.5,
+    6.5
+   ],
+   [
+    -11.5,
+    9.0
+   ],
+   [
+    8.5,
+    20.0
+   ],
+   [
+    10.5,
+    19.0
+   ],
+   [
+    14.0,
+    21.0
+   ],
+   [
+    13.5,
+    25.0
+   ],
+   [
+    32.5,
+    35.0
+   ],
+   [
+    41.5,
+    18.5
+   ],
+   [
+    40.5,
+    16.0
+   ],
+   [
+    43.5,
+    10.0
+   ],
+   [
+    35.0,
+    5.5
+   ],
+   [
+    31.0,
+    5.5
+   ],
+   [
+    29.0,
+    8.5
+   ],
+   [
+    23.5,
+    8.0
+   ],
+   [
+    28.0,
+    -2.0
+   ],
+   [
+    5.0,
+    -15.0
+   ],
+   [
+    -0.5,
+    -8.0
+   ],
+   [
+    -7.0,
+    -11.5
+   ],
+   [
+    -5.0,
+    -17.0
+   ],
+   [
+    -34.0,
+    -33.0
+   ]
+  ],
+  "areaM2": 2304
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lenox Hill Station Post Office",
+  "old_name": "Station Y",
+  "addr:housenumber": "217",
+  "addr:street": "East 70th Street",
+  "building": "public",
+  "building:use": "government",
+  "height": "17.6",
+  "building:levels": "3",
+  "architect": "Eric Kebbon",
+  "building:architecture": "Colonial Revival",
+  "building:material": "limestone;brick",
+  "wikidata": "Q7891150",
+  "wikipedia": "en:United States Post Office (Lenox Hill Station)",
+  "website": "https://tools.usps.com/find-location.htm?address=10021&locationType=po&",
+  "heritage": "2",
+  "amenity": "post_office"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7891150",
+  "label": "United States Post Office Lenox Hill Station",
+  "description": "historic post office in Manhattan, New York",
+  "style": [
+   "Colonial Revival architecture"
+  ],
+  "images": [
+   "Lobby of Lenox Hill post office, New York, NY.jpg",
+   "Lenox-hill-post-office.jpg"
+  ],
+  "commonsCategory": "United States Post Office (Lenox Hill Station)",
+  "enwiki": "United States Post Office–Lenox Hill Station"
+ },
+ "wikipedia": {
+  "title": "United States Post Office–Lenox Hill Station",
+  "infoboxImage": "Lenox-hill-post-office.jpg",
+  "infobox": {
+   "architect": "Eric Kebbon; U.S. Treasury Department"
+  },
+  "lead": "The United States Post Office–Lenox Hill Station is located at 217 East 70th Street between Second and Third Avenues in the Lenox Hill neighborhood of the Upper East Side, Manhattan, New York City. It is a brick building constructed in 1935 and designed by Eric Kebbon in the Colonial Revival style, and is considered one of the finest post offices in that style in New York State. It was listed on the National Register of Historic Places in 1989, along with many other post offices in the state.",
+  "sections": {
+   "Building": "The post office is located on the north side of the street, midway between the two avenues. The neighboring buildings are large apartment houses, modern on either side of the post office and older across the street.\nThere are two sections to the building. Both are three stories in height, with the first story faced in rusticated limestone on a granite foundation and the upper stories in brick laid in Flemish bond with limestone trim. The five-bay main section has a three-bay central projecting front-gabled pavilion with a stone pediment. To the east is a three-bay wing with a segmental-arched garage.\nOn the main block, the south-facing first floor windows are all tripartite round-arched windows with 8-over-12 double-hung wooden sash windows in the center, five-pane sidelights and compound fanlights. They are complemented by a projecting keystone and radiating voussoirs.\nThe second floor windows are 12-over-12 double-hung sash with limestone balustrades in front on the main block. On the pavilion they are additionally topped with stone pediments; segmental arched with supporting brackets in the center and triangular in the middle. On the main block and the wing they have projecting stone lintels.\nAbove them, the third floor windows are four-over-eight sash with simple stone surrounds. The central window in the pavilion has a shouldered surround with volutes at the base. Below it a flagpole projects from a limestone panel between it and the second-story window below.\nThe pavili"
+  }
+ },
+ "heights": {
+  "layout": 32.5,
+  "osm": 17.6
+ }
+}

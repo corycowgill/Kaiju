@@ -1,0 +1,743 @@
+{
+ "building": "b487",
+ "name": "Herald Towers",
+ "osmRef": "way/265260925",
+ "layout": {
+  "xz": [
+   -77.1,
+   272.1
+  ],
+  "heightM": 99.0,
+  "levels": 28,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    41.0,
+    -11.5
+   ],
+   [
+    -12.5,
+    -41.0
+   ],
+   [
+    -22.5,
+    -21.0
+   ],
+   [
+    -28.0,
+    19.0
+   ],
+   [
+    12.0,
+    41.0
+   ]
+  ],
+  "areaM2": 3348
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Herald Towers",
+  "building": "yes",
+  "height": "99.2",
+  "building:levels": "25",
+  "wikidata": "Q12060552",
+  "wikipedia": "en:Hotel McAlpin",
+  "website": "https://www.heraldtowers.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/1575577215",
+   "poly": [
+    [
+     -27.81,
+     19.81
+    ],
+    [
+     -25.5,
+     3.47
+    ],
+    [
+     -24.56,
+     -3.22
+    ],
+    [
+     -22.18,
+     -20.12
+    ],
+    [
+     -19.99,
+     -26.11
+    ],
+    [
+     -12.24,
+     -40.1
+    ],
+    [
+     -11.75,
+     -39.84
+    ],
+    [
+     -9.88,
+     -38.8
+    ],
+    [
+     -8.08,
+     -37.8
+    ],
+    [
+     -4.48,
+     -35.82
+    ],
+    [
+     14.94,
+     -25.11
+    ],
+    [
+     23.03,
+     -20.66
+    ],
+    [
+     41.05,
+     -10.71
+    ],
+    [
+     39.77,
+     -8.37
+    ],
+    [
+     33.92,
+     2.21
+    ],
+    [
+     26.31,
+     15.99
+    ],
+    [
+     25.48,
+     17.49
+    ],
+    [
+     21.42,
+     24.78
+    ],
+    [
+     19.2,
+     28.87
+    ],
+    [
+     12.66,
+     40.7
+    ],
+    [
+     12.03,
+     41.84
+    ],
+    [
+     -20.84,
+     23.66
+    ]
+   ],
+   "top": 17.0,
+   "min": 0.0,
+   "areaM2": 3342,
+   "roof_shape": "flat",
+   "colour": "#D3D4CC",
+   "material": "brick",
+   "roof_colour": "#D8B998"
+  },
+  {
+   "osm": "way/1575577216",
+   "poly": [
+    [
+     -23.63,
+     -2.72
+    ],
+    [
+     -24.6,
+     3.98
+    ],
+    [
+     -0.92,
+     17.38
+    ],
+    [
+     2.27,
+     11.23
+    ]
+   ],
+   "top": 13.0,
+   "min": 0.0,
+   "areaM2": 188,
+   "roof_shape": "flat",
+   "colour": "#D3D4CC",
+   "material": "brick"
+  },
+  {
+   "osm": "way/1575577217",
+   "poly": [
+    [
+     -21.22,
+     -19.6
+    ],
+    [
+     9.84,
+     -2.51
+    ],
+    [
+     12.8,
+     -8.05
+    ],
+    [
+     -18.92,
+     -25.52
+    ]
+   ],
+   "top": 13.0,
+   "min": 0.0,
+   "areaM2": 225,
+   "roof_shape": "flat",
+   "colour": "#D3D4CC",
+   "material": "brick"
+  },
+  {
+   "osm": "way/1575577218",
+   "poly": [
+    [
+     -12.24,
+     -40.1
+    ],
+    [
+     -11.75,
+     -39.84
+    ],
+    [
+     -9.88,
+     -38.8
+    ],
+    [
+     -8.08,
+     -37.8
+    ],
+    [
+     -4.48,
+     -35.82
+    ],
+    [
+     14.94,
+     -25.11
+    ],
+    [
+     23.03,
+     -20.66
+    ],
+    [
+     41.05,
+     -10.71
+    ],
+    [
+     39.77,
+     -8.37
+    ],
+    [
+     33.92,
+     2.21
+    ],
+    [
+     26.78,
+     -1.66
+    ],
+    [
+     21.91,
+     7.26
+    ],
+    [
+     19.24,
+     12.16
+    ],
+    [
+     22.4,
+     13.87
+    ],
+    [
+     26.31,
+     15.99
+    ],
+    [
+     25.48,
+     17.49
+    ],
+    [
+     21.42,
+     24.78
+    ],
+    [
+     15.32,
+     21.56
+    ],
+    [
+     15.67,
+     20.89
+    ],
+    [
+     13.04,
+     19.47
+    ],
+    [
+     10.58,
+     24.16
+    ],
+    [
+     19.2,
+     28.87
+    ],
+    [
+     12.66,
+     40.7
+    ],
+    [
+     12.03,
+     41.84
+    ],
+    [
+     -20.84,
+     23.66
+    ],
+    [
+     -27.81,
+     19.81
+    ],
+    [
+     -25.5,
+     3.47
+    ],
+    [
+     -24.6,
+     3.98
+    ],
+    [
+     -0.92,
+     17.38
+    ],
+    [
+     2.27,
+     11.23
+    ],
+    [
+     -23.63,
+     -2.72
+    ],
+    [
+     -24.56,
+     -3.22
+    ],
+    [
+     -22.18,
+     -20.12
+    ],
+    [
+     -21.22,
+     -19.6
+    ],
+    [
+     9.84,
+     -2.51
+    ],
+    [
+     12.8,
+     -8.05
+    ],
+    [
+     -18.92,
+     -25.52
+    ],
+    [
+     -19.99,
+     -26.11
+    ]
+   ],
+   "top": 66.0,
+   "min": 17.0,
+   "areaM2": 2740,
+   "roof_shape": "flat",
+   "colour": "#B29786",
+   "material": "brick",
+   "roof_colour": "#D8B998"
+  },
+  {
+   "osm": "way/1575577219",
+   "poly": [
+    [
+     -27.81,
+     19.81
+    ],
+    [
+     -25.5,
+     3.47
+    ],
+    [
+     -24.6,
+     3.98
+    ],
+    [
+     -0.92,
+     17.38
+    ],
+    [
+     2.27,
+     11.23
+    ],
+    [
+     -23.63,
+     -2.72
+    ],
+    [
+     -24.56,
+     -3.22
+    ],
+    [
+     -22.18,
+     -20.12
+    ],
+    [
+     -21.22,
+     -19.6
+    ],
+    [
+     9.84,
+     -2.51
+    ],
+    [
+     12.8,
+     -8.05
+    ],
+    [
+     -18.92,
+     -25.52
+    ],
+    [
+     -19.99,
+     -26.11
+    ],
+    [
+     -12.24,
+     -40.1
+    ],
+    [
+     -11.75,
+     -39.84
+    ],
+    [
+     -9.88,
+     -38.8
+    ],
+    [
+     -8.08,
+     -37.8
+    ],
+    [
+     -4.48,
+     -35.82
+    ],
+    [
+     14.94,
+     -25.11
+    ],
+    [
+     23.03,
+     -20.66
+    ],
+    [
+     41.05,
+     -10.71
+    ],
+    [
+     39.77,
+     -8.37
+    ],
+    [
+     33.92,
+     2.21
+    ],
+    [
+     26.78,
+     -1.66
+    ],
+    [
+     21.91,
+     7.26
+    ],
+    [
+     19.24,
+     12.16
+    ],
+    [
+     22.4,
+     13.87
+    ],
+    [
+     26.31,
+     15.99
+    ],
+    [
+     25.48,
+     17.49
+    ],
+    [
+     21.42,
+     24.78
+    ],
+    [
+     15.32,
+     21.56
+    ],
+    [
+     15.67,
+     20.89
+    ],
+    [
+     13.04,
+     19.47
+    ],
+    [
+     10.58,
+     24.16
+    ],
+    [
+     19.2,
+     28.87
+    ],
+    [
+     12.66,
+     40.7
+    ],
+    [
+     12.03,
+     41.84
+    ],
+    [
+     -20.84,
+     23.66
+    ]
+   ],
+   "top": 87.0,
+   "min": 66.0,
+   "areaM2": 2740,
+   "roof_shape": "flat",
+   "colour": "#BDAFA6",
+   "material": "brick",
+   "roof_colour": "#D8B998"
+  },
+  {
+   "osm": "way/1575577221",
+   "poly": [
+    [
+     21.91,
+     7.26
+    ],
+    [
+     15.52,
+     3.77
+    ],
+    [
+     12.82,
+     8.59
+    ],
+    [
+     19.24,
+     12.16
+    ]
+   ],
+   "top": 105.0,
+   "min": 87.0,
+   "areaM2": 41,
+   "roof_shape": "flat",
+   "colour": "#BDAFA6",
+   "material": "brick",
+   "roof_colour": "#5A4D4A"
+  },
+  {
+   "osm": "way/1575577222",
+   "poly": [
+    [
+     26.31,
+     15.99
+    ],
+    [
+     22.4,
+     13.87
+    ],
+    [
+     21.04,
+     16.37
+    ],
+    [
+     18.66,
+     15.12
+    ],
+    [
+     15.67,
+     20.89
+    ],
+    [
+     15.32,
+     21.56
+    ],
+    [
+     21.42,
+     24.78
+    ],
+    [
+     25.48,
+     17.49
+    ]
+   ],
+   "top": 105.0,
+   "min": 87.0,
+   "areaM2": 63,
+   "roof_shape": "flat",
+   "colour": "#BDAFA6",
+   "material": "brick",
+   "roof_colour": "#5A4D4A"
+  },
+  {
+   "osm": "way/1575577223",
+   "poly": [
+    [
+     19.2,
+     28.87
+    ],
+    [
+     10.58,
+     24.16
+    ],
+    [
+     5.58,
+     21.46
+    ],
+    [
+     5.07,
+     22.35
+    ],
+    [
+     -0.86,
+     33.34
+    ],
+    [
+     12.66,
+     40.7
+    ]
+   ],
+   "top": 105.0,
+   "min": 87.0,
+   "areaM2": 209,
+   "roof_shape": "flat",
+   "colour": "#BDAFA6",
+   "material": "brick",
+   "roof_colour": "#5A4D4A"
+  },
+  {
+   "osm": "way/1575577220",
+   "poly": [
+    [
+     -1.48,
+     18.87
+    ],
+    [
+     3.67,
+     9.3
+    ],
+    [
+     -20.99,
+     -4.39
+    ],
+    [
+     -19.42,
+     -15.98
+    ],
+    [
+     8.78,
+     -0.1
+    ],
+    [
+     13.66,
+     -9.07
+    ],
+    [
+     -17.94,
+     -26.24
+    ],
+    [
+     -11.99,
+     -37.08
+    ],
+    [
+     32.14,
+     -12.69
+    ],
+    [
+     27.42,
+     -4.21
+    ],
+    [
+     21.75,
+     -7.32
+    ],
+    [
+     15.52,
+     3.77
+    ],
+    [
+     12.82,
+     8.59
+    ],
+    [
+     5.58,
+     21.46
+    ],
+    [
+     5.07,
+     22.35
+    ]
+   ],
+   "top": 99.2,
+   "min": 87.0,
+   "areaM2": 1170,
+   "roof_shape": "side_hipped",
+   "roof_height": "5",
+   "colour": "#B2A69A",
+   "material": "brick",
+   "roof_colour": "#5A4D4A"
+  }
+ ],
+ "partsCoverage": 1.12,
+ "partsTopM": 105.0,
+ "wikidata": {
+  "id": "Q12060552",
+  "label": "Hotel McAlpin",
+  "description": "Residential building in Manhattan, New York",
+  "images": [
+   "Hotel McAlpin 1914.jpg"
+  ],
+  "commonsCategory": "Herald Towers",
+  "enwiki": "Hotel McAlpin"
+ },
+ "wikipedia": {
+  "title": "Hotel McAlpin",
+  "infoboxImage": "1282_Broadway_Herald_Towers.jpg",
+  "infobox": {
+   "architect": "Frank Mills Andrews",
+   "floor_count": "25",
+   "completion_date": "1912"
+  },
+  "lead": "argest hotel in the world at the time of its completion, with 1,500 guestrooms. The hotel was expanded in 1917, when Warren and Wetmore designed an annex with 200 rooms.\nThe building is high and has 25 above-ground stories and four basement levels. It is divided into three wings facing Broadway and Sixth Avenue and is largely clad in brick, limestone, and terracotta. The hotel building contains of structural steel as well as an extensive system of mechanical equipment. Originally, the hotel included a triple-height lobby clad in marble and stone, as well as various public rooms in the Renaissance and Louis XVI styles. In the hotel's basement was the Marine Grill, which could fit 250 people. On the upper stories, two floors were set aside for men and women. The top floor had men's baths and a ballroom. In the late 1970s, the hotel was converted into about 690 apartments.\nThe Greeley Square Hotel Company operated the hotel for two decades and refurbished it in 1928. The hotel was sold in 1936 and refurbished the following year; the New York Life Insurance Company then resold the McAlpin to Joseph Levy in 1945. The hotel was managed by the Knott hotel chain from 1938 to 1952, when the Tisch Organization took over operation. Levy sold the hotel to Sheraton Hotels in 1954 and it was renamed the Sheraton-McAlpin. Following a renovation in 1959, the hotel became the Sheraton-Atlantic Hotel in 1959. Sol Goldman and Alexander DiLorenzo bought the hotel in 1968, restoring the hotel's original name. Sheraton reacquired the hotel in 1976 and resold it to developer William Zeckendorf Jr., who converted the McAlpin to 700 rental apartments. The building reopened in 1980 as the McAlpin House. The McAlpin was renamed Herald Towers in 1999 and was converted to condominiums in the 2000s.",
+  "sections": {
+   "Architecture": "Herald Towers was designed by architect Frank Mills Andrews, who was also president of the Greeley Square Hotel Company, the hotel's developer. It was designed in the Italian Renaissance style. Between 1915 and 1917, the hotel was expanded east to designs by Warren and Wetmore. The hotel's original owners cited the McAlpin as being 26 stories tall, although other sources gave a height of 25 stories. The roof is above the curb. The hotel also had four basement levels, three of which were full stories; these extended below ground.\nThe building is divided into three wings facing Broadway and Sixth Avenue, with light courts between each wing. The base is clad with Bedford limestone, while the main shaft of the building contains a facade of orange brick. There were originally iron and terracotta balconies in front of many of the windows. The top stories contain a facade of orange brick and terracotta, with intricate decorations. There are multi-story arched openings on the top several stories, above which are a terracotta cornice and attic. Fiske and Company Inc. manufactured most of the brick, while Michael Cohen and Co. made the limestone."
+  }
+ },
+ "heights": {
+  "layout": 99.0,
+  "osm": 99.2,
+  "parts": 105.0
+ }
+}

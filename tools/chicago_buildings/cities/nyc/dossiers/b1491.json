@@ -1,0 +1,125 @@
+{
+ "building": "b1491",
+ "name": "Herbert N. Straus House",
+ "osmRef": "way/266894268",
+ "layout": {
+  "xz": [
+   277.4,
+   -224.7
+  ],
+  "heightM": 36.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -1.0,
+    0.0
+   ],
+   [
+    4.5,
+    -10.0
+   ],
+   [
+    -15.5,
+    -21.0
+   ],
+   [
+    -21.5,
+    -10.5
+   ],
+   [
+    -25.0,
+    -12.0
+   ],
+   [
+    -31.0,
+    -1.0
+   ],
+   [
+    17.5,
+    24.5
+   ],
+   [
+    30.5,
+    1.0
+   ],
+   [
+    27.5,
+    -0.5
+   ],
+   [
+    26.0,
+    2.5
+   ],
+   [
+    24.0,
+    1.0
+   ],
+   [
+    20.5,
+    7.5
+   ],
+   [
+    17.5,
+    5.5
+   ],
+   [
+    22.5,
+    -3.5
+   ],
+   [
+    9.5,
+    -10.5
+   ],
+   [
+    2.5,
+    2.0
+   ]
+  ],
+  "areaM2": 1273
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Herbert N. Straus House",
+  "addr:housenumber": "9",
+  "addr:street": "East 71st Street",
+  "building": "house",
+  "height": "32.8",
+  "building:levels": "9",
+  "start_date": "1932",
+  "architect": "Horace Trumbauer",
+  "building:material": "limestone",
+  "wikidata": "Q65122665",
+  "wikipedia": "en:Herbert N. Straus House"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q65122665",
+  "label": "Herbert N. Straus House",
+  "description": "house in New York City",
+  "year": "1932",
+  "images": [
+   "9E71 from Frick 01 jeh.jpg"
+  ],
+  "commonsCategory": "Herbert N. Straus House",
+  "enwiki": "Herbert N. Straus House"
+ },
+ "wikipedia": {
+  "title": "Herbert N. Straus House",
+  "infoboxImage": "9E71 from Frick 01 jeh.jpg",
+  "infobox": {
+   "architect": "Horace Trumbauer",
+   "architecture_firm": "| parking =",
+   "architectural_style": "French Neoclassical",
+   "floor_count": "6",
+   "completion_date": "1932 (exterior)",
+   "material": "Limestone (exterior)"
+  },
+  "lead": "The Herbert N. Straus House is a large town house at 9 East 71st Street, on the north side in the middle of the block just east of Fifth Avenue in the Upper East Side neighborhood of the borough of Manhattan in New York City. The exterior was designed by Gilded Age architect Horace Trumbauer and completed in 1933. Work on the interior was abandoned after Straus's death and would not be fully redesigned until 1995. The size of the house was believed to be in the late 1980s, and by 2003 had been enlarged to , spread over nine levels, though official records with the New York City Department of City Planning show that it has six stories with . A oak door and large arched windows are distinctive features of the limestone exterior. A heated sidewalk is located in front of the house.\n\nVicky Ward in 2003 described the house as \"the crown jewel of the city's residential town houses ... it sits on—or, rather, commands—the block of 71st Street between Fifth and Madison Avenues. Almost ludicrously out of proportion with its four- and five-story neighbors, it seems more like an institution than a house\" and that it was believed to be the largest private residence in Manhattan. The house's 2008 property tax bill was the fourth highest for a single residence in New York City. In 2019, it was valued at $77 million by the United States Attorney for the Southern District of New York and at $56 million by the New York City Department of Finance."
+ },
+ "heights": {
+  "layout": 36.5,
+  "osm": 32.8
+ }
+}

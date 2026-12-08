@@ -1,0 +1,97 @@
+{
+ "building": "b238",
+ "name": "",
+ "osmRef": "way/1068603580",
+ "layout": {
+  "xz": [
+   -9.5,
+   313.6
+  ],
+  "heightM": 139.0,
+  "levels": 39,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    16.5,
+    -5.5
+   ],
+   [
+    -3.5,
+    -16.5
+   ],
+   [
+    -16.0,
+    5.5
+   ],
+   [
+    4.5,
+    16.0
+   ]
+  ],
+  "areaM2": 572
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "172",
+  "addr:street": "Madison Avenue",
+  "building": "yes",
+  "height": "127.7"
+ },
+ "parts": [
+  {
+   "osm": "way/319222704",
+   "poly": [
+    [
+     -4.38,
+     -25.04
+    ],
+    [
+     -8.17,
+     -18.33
+    ],
+    [
+     -3.52,
+     -15.74
+    ],
+    [
+     15.51,
+     -5.19
+    ],
+    [
+     19.23,
+     -11.76
+    ],
+    [
+     17.85,
+     -12.54
+    ],
+    [
+     15.61,
+     -13.8
+    ],
+    [
+     6.87,
+     -18.72
+    ],
+    [
+     -2.77,
+     -24.13
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 207,
+   "roof_shape": "flat",
+   "colour": "#BFAE90",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.36,
+ "partsTopM": 15.0,
+ "heights": {
+  "layout": 139.0,
+  "osm": 127.7,
+  "parts": 15.0
+ }
+}

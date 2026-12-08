@@ -1,0 +1,104 @@
+{
+ "building": "b1070",
+ "name": "Studio 54",
+ "osmRef": "way/266155267",
+ "layout": {
+  "xz": [
+   -10.0,
+   -61.3
+  ],
+  "heightM": 52.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -16.0,
+    -26.0
+   ],
+   [
+    -29.0,
+    -2.0
+   ],
+   [
+    -25.5,
+    0.0
+   ],
+   [
+    -27.0,
+    2.5
+   ],
+   [
+    -21.0,
+    5.5
+   ],
+   [
+    -20.0,
+    3.0
+   ],
+   [
+    -16.0,
+    5.0
+   ],
+   [
+    -17.5,
+    7.5
+   ],
+   [
+    3.0,
+    19.0
+   ],
+   [
+    5.0,
+    15.0
+   ],
+   [
+    18.0,
+    22.0
+   ],
+   [
+    30.5,
+    0.0
+   ]
+  ],
+  "areaM2": 1500
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Studio 54",
+  "addr:housenumber": "254",
+  "addr:street": "West 54th Street",
+  "building": "yes",
+  "height": "62.6",
+  "wikidata": "Q607212",
+  "wikipedia": "en:Studio 54",
+  "website": "https://www.roundabouttheatre.org/",
+  "amenity": "theatre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q607212",
+  "label": "Studio 54",
+  "description": "Broadway theater and former nightclub",
+  "year": "1977",
+  "architect": [
+   "Eugene De Rosa"
+  ],
+  "images": [
+   "54-ny.jpg"
+  ],
+  "commonsCategory": "Studio 54",
+  "enwiki": "Studio 54"
+ },
+ "wikipedia": {
+  "title": "Studio 54",
+  "infobox": {
+   "architect": "Eugene De Rosa"
+  },
+  "lead": "rs. By 1933, when it was being used as the Casino de Paree nightclub, the theater had 650 seats on the orchestra level and 500 seats in the balcony. CBS documents show that, when the theater was used as CBS Studio 52 in the mid-20th century, it had 828 seats on three levels: 312 in the orchestra, 371 in the balcony, and 145 in a mezzanine. The modern-day theater has 1,006 seats across two levels: 519&nbsp;in the orchestra and 487&nbsp;in the balcony. The theater contained nightclub tables during the late 20th century, which were removed in 1998 after Studio 54's re-conversion into a theater and replaced with raked seating.\nIda Louise Killam designed the original interior with a gold, blue, and rose palette. One early observer described the theater as having \"a Roxy foyer and a Paramount promenade\". The orchestra seats were originally divided by five aisles. The orchestra-level walls were clad with walnut, and the trimmings at balcony level and in the mezzanine lounge were also made of walnut. The vaulted ceiling contained a dome measuring across, as well as indirect lighting. This dome is decorated with medallions. According to CBS documents, Studio 54's proscenium arch measures high and wide. There was a fly system above the stage. Backstage were six dressing rooms, as well as a rehearsal space at stage left.\nTo avoid disrupting the construction of the New York City Subway's Eighth Avenue Line, structural engineer David M. Oltarsh placed the Gallo Opera House's foundation, orchestra, and balcony within an enclosure that was suspended from the theater building's roof. The modern mezzanine-level promenade has an exhibit with information on the theater's current production. The theater also contains a bar in its lobby, which is a tribute to the former Studio 54 nightclub."
+ },
+ "heights": {
+  "layout": 52.0,
+  "osm": 62.6
+ }
+}

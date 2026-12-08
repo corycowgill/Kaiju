@@ -1,0 +1,181 @@
+{
+ "id": "three_waterline_square",
+ "building": "b391",
+ "name": "Three Waterline Square",
+ "address": "639 West 59th Street",
+ "replaces": [
+  "b391"
+ ],
+ "heightM": 119.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#d8d4c8",
+  "glass": "#2f353b",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.99,
+     4.31
+    ],
+    [
+     4.19,
+     13.9
+    ],
+    [
+     15.5,
+     3.59
+    ],
+    [
+     -12.72,
+     -11.57
+    ]
+   ],
+   "min": 0.0,
+   "top": 119.0
+  },
+  {
+   "poly": [
+    [
+     -12.72,
+     -11.57
+    ],
+    [
+     15.5,
+     3.59
+    ],
+    [
+     15.89,
+     -0.54
+    ],
+    [
+     16.44,
+     -6.27
+    ],
+    [
+     16.69,
+     -8.8
+    ],
+    [
+     -2.78,
+     -19.4
+    ]
+   ],
+   "min": 0.0,
+   "top": 119.0
+  },
+  {
+   "poly": [
+    [
+     -16.69,
+     7.9
+    ],
+    [
+     0.75,
+     17.03
+    ],
+    [
+     4.19,
+     13.9
+    ],
+    [
+     -13.99,
+     4.31
+    ]
+   ],
+   "min": 0.0,
+   "top": 70.0
+  },
+  {
+   "poly": [
+    [
+     0.75,
+     17.03
+    ],
+    [
+     -2.45,
+     27.01
+    ],
+    [
+     -22.89,
+     16.16
+    ],
+    [
+     -16.69,
+     7.9
+    ]
+   ],
+   "min": 0.0,
+   "top": 70.0
+  },
+  {
+   "poly": [
+    [
+     -2.78,
+     -19.4
+    ],
+    [
+     0.38,
+     -24.6
+    ],
+    [
+     23.55,
+     -12.06
+    ],
+    [
+     16.78,
+     -9.77
+    ],
+    [
+     16.69,
+     -8.8
+    ]
+   ],
+   "min": 0.0,
+   "top": 50.0
+  },
+  {
+   "poly": [
+    [
+     27.88,
+     -13.52
+    ],
+    [
+     23.55,
+     -12.06
+    ],
+    [
+     0.38,
+     -24.6
+    ],
+    [
+     2.27,
+     -27.7
+    ],
+    [
+     8.72,
+     -24.13
+    ],
+    [
+     17.48,
+     -19.28
+    ]
+   ],
+   "min": 0.0,
+   "top": 50.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/783703834",
+  "Wikidata Q127692476"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

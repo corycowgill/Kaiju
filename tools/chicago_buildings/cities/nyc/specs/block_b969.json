@@ -1,0 +1,113 @@
+{
+ "id": "block_b969",
+ "building": "b969",
+ "name": "227 East 57th Street",
+ "address": "227 East 57th Street",
+ "replaces": [
+  "b969"
+ ],
+ "heightM": 61.6,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8cdb8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.5,
+     -41.0
+    ],
+    [
+     -25.5,
+     -48.0
+    ],
+    [
+     -26.5,
+     -46.5
+    ],
+    [
+     -33.0,
+     -50.0
+    ],
+    [
+     -61.0,
+     0.0
+    ],
+    [
+     -57.0,
+     2.0
+    ],
+    [
+     -56.5,
+     0.5
+    ],
+    [
+     -16.0,
+     22.5
+    ],
+    [
+     -17.0,
+     24.0
+    ],
+    [
+     32.5,
+     51.5
+    ],
+    [
+     42.0,
+     34.0
+    ],
+    [
+     18.0,
+     21.0
+    ],
+    [
+     13.5,
+     29.0
+    ],
+    [
+     10.5,
+     27.5
+    ],
+    [
+     17.5,
+     15.0
+    ],
+    [
+     1.5,
+     6.5
+    ],
+    [
+     -5.0,
+     18.5
+    ],
+    [
+     -8.0,
+     17.0
+    ],
+    [
+     14.5,
+     -23.5
+    ],
+    [
+     -13.5,
+     -39.0
+    ]
+   ],
+   "min": 0,
+   "top": 61.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265430671",
+  "Wikidata Q59762684"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

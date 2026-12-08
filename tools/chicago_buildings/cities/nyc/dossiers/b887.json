@@ -1,0 +1,58 @@
+{
+ "building": "b887",
+ "name": "",
+ "osmRef": "way/265424428",
+ "layout": {
+  "xz": [
+   36.5,
+   224.7
+  ],
+  "heightM": 60.0,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -8.0,
+    -38.5
+   ],
+   [
+    -36.5,
+    13.5
+   ],
+   [
+    -29.5,
+    17.5
+   ],
+   [
+    -15.5,
+    -8.5
+   ],
+   [
+    -29.5,
+    17.5
+   ],
+   [
+    8.5,
+    38.5
+   ],
+   [
+    37.0,
+    -13.5
+   ]
+  ],
+  "areaM2": 3055
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "270",
+  "addr:street": "Madison Avenue",
+  "building": "yes",
+  "height": "68.7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 60.0,
+  "osm": 68.7
+ }
+}

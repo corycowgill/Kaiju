@@ -1,0 +1,76 @@
+{
+ "building": "b694",
+ "name": "The Cortland",
+ "osmRef": "way/264656669",
+ "layout": {
+  "xz": [
+   -401.4,
+   292.8
+  ],
+  "heightM": 72.5,
+  "levels": 20,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -20.0,
+    14.0
+   ],
+   [
+    -24.0,
+    21.5
+   ],
+   [
+    -11.0,
+    28.5
+   ],
+   [
+    1.0,
+    6.0
+   ],
+   [
+    14.5,
+    13.5
+   ],
+   [
+    18.0,
+    8.0
+   ],
+   [
+    31.0,
+    15.0
+   ],
+   [
+    45.0,
+    -10.0
+   ],
+   [
+    -15.5,
+    -44.0
+   ],
+   [
+    -45.0,
+    9.5
+   ],
+   [
+    -24.0,
+    21.5
+   ]
+  ],
+  "areaM2": 3354
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Cortland",
+  "building": "yes",
+  "height": "76.2",
+  "roof:shape": "flat",
+  "website": "https://www.thecortlandnyc.com/home",
+  "tourism": "apartment"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 72.5,
+  "osm": 76.2
+ }
+}

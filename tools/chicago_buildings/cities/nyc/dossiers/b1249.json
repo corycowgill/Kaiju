@@ -1,0 +1,90 @@
+{
+ "building": "b1249",
+ "name": "",
+ "osmRef": "way/264685142",
+ "layout": {
+  "xz": [
+   -141.7,
+   311.9
+  ],
+  "heightM": 46.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -18.0,
+    -25.0
+   ],
+   [
+    -31.0,
+    -1.5
+   ],
+   [
+    17.5,
+    25.5
+   ],
+   [
+    26.0,
+    10.5
+   ],
+   [
+    29.0,
+    0.5
+   ]
+  ],
+  "areaM2": 1500
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "129",
+  "addr:street": "West 29th Street",
+  "building": "yes",
+  "height": "45.9"
+ },
+ "parts": [
+  {
+   "osm": "way/1323719144",
+   "poly": [
+    [
+     29.36,
+     0.38
+    ],
+    [
+     28.98,
+     1.25
+    ],
+    [
+     24.82,
+     10.98
+    ],
+    [
+     26.0,
+     11.31
+    ],
+    [
+     32.26,
+     13.07
+    ],
+    [
+     35.61,
+     5.24
+    ],
+    [
+     36.41,
+     3.36
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 85
+  }
+ ],
+ "partsCoverage": 0.06,
+ "partsTopM": 15.0,
+ "heights": {
+  "layout": 46.0,
+  "osm": 45.9,
+  "parts": 15.0
+ }
+}

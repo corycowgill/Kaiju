@@ -1,0 +1,86 @@
+{
+ "id": "cartier",
+ "building": "b1583",
+ "name": "Cartier",
+ "address": "651 5th Avenue",
+ "replaces": [
+  "b1583"
+ ],
+ "heightM": 32.7,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -2.5,
+     -1.5
+    ],
+    [
+     -5.0,
+     -4.5
+    ],
+    [
+     9.0,
+     5.5
+    ],
+    [
+     6.0,
+     10.5
+    ],
+    [
+     9.0,
+     12.0
+    ],
+    [
+     5.5,
+     18.5
+    ],
+    [
+     10.5,
+     21.5
+    ],
+    [
+     23.5,
+     -2.0
+    ],
+    [
+     -11.0,
+     -21.5
+    ],
+    [
+     -24.0,
+     2.0
+    ],
+    [
+     -0.5,
+     15.5
+    ],
+    [
+     5.0,
+     5.5
+    ],
+    [
+     -4.0,
+     0.5
+    ]
+   ],
+   "min": 0,
+   "top": 32.7
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266010395",
+  "Wikidata Q6914847",
+  "Wikipedia: Cartier Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

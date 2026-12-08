@@ -1,0 +1,58 @@
+{
+ "building": "b833",
+ "name": "Doxie Hotel",
+ "osmRef": "way/265296128",
+ "layout": {
+  "xz": [
+   -130.1,
+   150.3
+  ],
+  "heightM": 62.5,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x11 (area-weighted)",
+  "footprint": [
+   [
+    -60.0,
+    1.0
+   ],
+   [
+    31.0,
+    51.5
+   ],
+   [
+    45.5,
+    25.0
+   ],
+   [
+    41.5,
+    23.0
+   ],
+   [
+    56.0,
+    -3.5
+   ],
+   [
+    -31.0,
+    -51.5
+   ]
+  ],
+  "areaM2": 6114
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Doxie Hotel",
+  "addr:housenumber": "273",
+  "addr:street": "West 38th Street",
+  "building": "yes",
+  "height": "17.2",
+  "building:levels": "5",
+  "website": "https://doxiehotel.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 62.5,
+  "osm": 17.2
+ }
+}

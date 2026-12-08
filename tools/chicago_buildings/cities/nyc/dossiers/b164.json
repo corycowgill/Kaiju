@@ -1,0 +1,396 @@
+{
+ "building": "b164",
+ "name": "Barclays",
+ "osmRef": "way/266170754",
+ "layout": {
+  "xz": [
+   1.0,
+   20.9
+  ],
+  "heightM": 161.0,
+  "levels": 45,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    44.5,
+    -3.5
+   ],
+   [
+    42.0,
+    -5.0
+   ],
+   [
+    44.5,
+    -9.0
+   ],
+   [
+    -18.0,
+    -44.0
+   ],
+   [
+    -46.5,
+    8.0
+   ],
+   [
+    16.0,
+    42.5
+   ]
+  ],
+  "areaM2": 4296
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Barclays",
+  "addr:housenumber": "745",
+  "addr:street": "7th Avenue",
+  "building": "commercial",
+  "start_date": "2002",
+  "wikidata": "Q3229125"
+ },
+ "parts": [
+  {
+   "osm": "way/279790088",
+   "poly": [
+    [
+     34.36,
+     -0.5
+    ],
+    [
+     31.88,
+     4.0
+    ],
+    [
+     16.11,
+     32.57
+    ],
+    [
+     -17.39,
+     14.21
+    ],
+    [
+     -25.05,
+     10.0
+    ],
+    [
+     -21.19,
+     3.0
+    ],
+    [
+     -6.8,
+     -23.06
+    ],
+    [
+     30.13,
+     -2.82
+    ]
+   ],
+   "top": 175.0,
+   "min": 0.0,
+   "areaM2": 1773,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279790091",
+   "poly": [
+    [
+     30.13,
+     -2.82
+    ],
+    [
+     32.25,
+     -6.67
+    ],
+    [
+     2.13,
+     -23.16
+    ],
+    [
+     -8.4,
+     -28.94
+    ],
+    [
+     -10.18,
+     -25.72
+    ],
+    [
+     -24.91,
+     0.95
+    ],
+    [
+     -21.19,
+     3.0
+    ],
+    [
+     -6.8,
+     -23.06
+    ]
+   ],
+   "top": 140.0,
+   "min": 0.0,
+   "areaM2": 330,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279790086",
+   "poly": [
+    [
+     -17.39,
+     14.21
+    ],
+    [
+     -19.58,
+     18.19
+    ],
+    [
+     7.33,
+     32.92
+    ],
+    [
+     18.69,
+     39.15
+    ],
+    [
+     19.38,
+     39.53
+    ],
+    [
+     31.02,
+     18.44
+    ],
+    [
+     37.35,
+     6.99
+    ],
+    [
+     31.88,
+     4.0
+    ],
+    [
+     16.11,
+     32.57
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 405,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279790084",
+   "poly": [
+    [
+     31.02,
+     18.44
+    ],
+    [
+     32.57,
+     19.3
+    ],
+    [
+     44.64,
+     -2.57
+    ],
+    [
+     42.29,
+     -3.86
+    ],
+    [
+     3.46,
+     -25.72
+    ],
+    [
+     2.13,
+     -23.16
+    ],
+    [
+     32.25,
+     -6.67
+    ],
+    [
+     30.13,
+     -2.82
+    ],
+    [
+     34.36,
+     -0.5
+    ],
+    [
+     31.88,
+     4.0
+    ],
+    [
+     37.35,
+     6.99
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 244,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279790083",
+   "poly": [
+    [
+     7.33,
+     32.92
+    ],
+    [
+     6.37,
+     34.66
+    ],
+    [
+     -39.61,
+     9.46
+    ],
+    [
+     -17.86,
+     -29.93
+    ],
+    [
+     -10.18,
+     -25.72
+    ],
+    [
+     -24.91,
+     0.95
+    ],
+    [
+     -21.19,
+     3.0
+    ],
+    [
+     -25.05,
+     10.0
+    ],
+    [
+     -17.39,
+     14.21
+    ],
+    [
+     -19.58,
+     18.19
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 573,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279790085",
+   "poly": [
+    [
+     16.3,
+     43.48
+    ],
+    [
+     18.69,
+     39.15
+    ],
+    [
+     7.33,
+     32.92
+    ],
+    [
+     6.37,
+     34.66
+    ],
+    [
+     -39.61,
+     9.46
+    ],
+    [
+     -17.86,
+     -29.93
+    ],
+    [
+     -10.18,
+     -25.72
+    ],
+    [
+     -8.4,
+     -28.94
+    ],
+    [
+     2.13,
+     -23.16
+    ],
+    [
+     3.46,
+     -25.72
+    ],
+    [
+     42.29,
+     -3.86
+    ],
+    [
+     44.76,
+     -8.32
+    ],
+    [
+     -17.84,
+     -42.89
+    ],
+    [
+     -46.42,
+     8.85
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 992,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 175.0,
+ "wikidata": {
+  "id": "Q3229125",
+  "label": "745 Seventh Avenue",
+  "description": "office skyscraper in Manhattan, New York",
+  "floors": [
+   38
+  ],
+  "architect": [
+   "Kohn Pedersen Fox"
+  ],
+  "images": [
+   "Barclays (49576521642).jpg"
+  ],
+  "commonsCategory": "745 Seventh Avenue",
+  "enwiki": "745 Seventh Avenue"
+ },
+ "wikipedia": {
+  "title": "745 Seventh Avenue",
+  "infoboxImage": "745 Seventh Avenue (55284019830) (cropped).jpg",
+  "infobox": {
+   "architect": "Kohn Pedersen Fox",
+   "floor_count": "38",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 38",
+   "completion_date": "2001"
+  },
+  "lead": "745 Seventh Avenue (also known as the Lehman Brothers Building and Barclays Building) is a , 38-story skyscraper in the Midtown Manhattan neighborhood of New York City, New York. Designed by Kohn Pedersen Fox and originally built in 2001 for financial services firm Morgan Stanley, it was instead purchased by competing firm Lehman Brothers and served as Lehman's headquarters until the bank's collapse in 2008. The building has since served as the headquarters of Barclays' investment banking division.\n\nThe building occupies the western end of a block bounded by Seventh Avenue, 49th Street, Sixth Avenue, and 50th Street. It is made of steel, granite, and glass and is topped by a glass parapet. The building also features of screen displays incorporated into the facade of its third through fifth stories. The building is bounded to the east by a public plaza running through the block from 49th to 50th Street, and underground passageways connect the building to the New York City Subway's 49th Street station and the Rockefeller Center's underground mall. It has a floor area of .",
+  "sections": {
+   "Design": "745 Seventh Avenue was designed by Kevin Kennon and Gregory Clement of Kohn Pedersen Fox. The structure is tall, with 38 floors, and is made of steel, granite, and glass. It has of video screens facing the adjacent streets, which spans the third through fifth stories. There are three horizontal signs, one each on the facades along 49th Street, Seventh Avenue, and 50th Street. The signs on 49th and 50th streets extend halfway down the facade, while the sign on Seventh Avenue spans the entire facade; the windows are built around the signs. There is also a large vertical sign, originally created by Imaginary Forces, above the main entrance on Seventh Avenue. Morgan Stanley had originally planned to use these screens to display live images, but when Lehman Brothers bought the building, it instead displayed landscape images, such as wheat fields and waves. Barclays replaced the original screens in 2019, which by that time had become the oldest LED display in Times Square. The new screens were designed by Daktronics and have a surface area of as well as nearly five times the resolution of the original screens.\nUnder the building is a passageway that serves as a privately owned public space, which runs through the block between 49th and 50th streets; it has an area of . There is also a public plaza covering at grade level, which is \"L\"-shaped and is shared with 1251 Avenue of the Americas. \n745 Seventh Avenue has about of space. As designed, the building incorporated an entrance to "
+  }
+ },
+ "heights": {
+  "layout": 161.0,
+  "parts": 175.0
+ }
+}

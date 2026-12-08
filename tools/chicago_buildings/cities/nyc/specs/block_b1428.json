@@ -1,0 +1,56 @@
+{
+ "id": "block_b1428",
+ "building": "b1428",
+ "name": "11 West 51st Street",
+ "address": "11 West 51st Street",
+ "replaces": [
+  "b1428"
+ ],
+ "heightM": 38.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     5.0,
+     37.5
+    ],
+    [
+     34.5,
+     -15.5
+    ],
+    [
+     21.0,
+     -23.0
+    ],
+    [
+     6.0,
+     3.5
+    ],
+    [
+     -20.0,
+     -11.0
+    ],
+    [
+     -34.5,
+     15.5
+    ]
+   ],
+   "min": 0,
+   "top": 38.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266170551"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

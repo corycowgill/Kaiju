@@ -1,0 +1,387 @@
+{
+ "building": "b72",
+ "name": "1717 Broadway",
+ "osmRef": "way/259888102",
+ "layout": {
+  "xz": [
+   5.2,
+   -64.1
+  ],
+  "heightM": 225.0,
+  "levels": 62,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -8.5,
+    -22.0
+   ],
+   [
+    -23.5,
+    4.5
+   ],
+   [
+    8.5,
+    22.0
+   ],
+   [
+    16.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 986
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "1717 Broadway",
+  "addr:housenumber": "1717",
+  "addr:street": "Broadway",
+  "building": "hotel",
+  "height": "30",
+  "start_date": "2013",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q198238",
+  "wikipedia": "en:1717 Broadway"
+ },
+ "parts": [
+  {
+   "osm": "way/282855579",
+   "poly": [
+    [
+     -13.87,
+     -11.02
+    ],
+    [
+     -7.77,
+     0.7
+    ],
+    [
+     4.41,
+     -5.59
+    ],
+    [
+     -1.7,
+     -17.3
+    ],
+    [
+     -4.92,
+     -15.55
+    ],
+    [
+     -6.01,
+     -13.7
+    ],
+    [
+     -7.11,
+     -14.28
+    ]
+   ],
+   "top": 230.0,
+   "min": 0.0,
+   "areaM2": 178,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282855580",
+   "poly": [
+    [
+     -6.01,
+     -13.7
+    ],
+    [
+     -7.11,
+     -14.28
+    ],
+    [
+     -10.98,
+     -16.28
+    ],
+    [
+     -13.87,
+     -11.02
+    ],
+    [
+     -17.4,
+     -4.61
+    ],
+    [
+     -17.72,
+     -4.07
+    ],
+    [
+     -15.32,
+     -0.88
+    ],
+    [
+     -0.53,
+     7.13
+    ],
+    [
+     9.52,
+     -11.03
+    ],
+    [
+     -1.7,
+     -17.3
+    ],
+    [
+     -3.33,
+     -18.22
+    ],
+    [
+     -4.92,
+     -15.55
+    ]
+   ],
+   "top": 208.0,
+   "min": 0.0,
+   "areaM2": 394,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282855578",
+   "poly": [
+    [
+     -10.98,
+     -16.28
+    ],
+    [
+     -13.87,
+     -11.02
+    ],
+    [
+     -17.4,
+     -4.61
+    ],
+    [
+     -17.72,
+     -4.07
+    ],
+    [
+     -15.32,
+     -0.88
+    ],
+    [
+     -12.87,
+     3.23
+    ],
+    [
+     5.22,
+     12.72
+    ],
+    [
+     9.75,
+     -5.16
+    ],
+    [
+     11.01,
+     -10.15
+    ],
+    [
+     9.52,
+     -11.03
+    ],
+    [
+     -1.7,
+     -17.3
+    ],
+    [
+     -3.33,
+     -18.22
+    ],
+    [
+     -4.92,
+     -15.55
+    ],
+    [
+     -6.01,
+     -13.7
+    ],
+    [
+     -7.11,
+     -14.28
+    ]
+   ],
+   "top": 105.0,
+   "min": 0.0,
+   "areaM2": 538,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/282860712",
+   "poly": [
+    [
+     -28.06,
+     -2.99
+    ],
+    [
+     -20.51,
+     1.1
+    ],
+    [
+     -17.72,
+     -4.07
+    ],
+    [
+     -17.4,
+     -4.61
+    ],
+    [
+     -24.95,
+     -8.68
+    ]
+   ],
+   "top": 57.0,
+   "min": 0.0,
+   "areaM2": 56,
+   "roof_shape": "flat",
+   "colour": "#AD9782",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259888102",
+   "poly": [
+    [
+     -8.38,
+     -21.0
+    ],
+    [
+     -10.98,
+     -16.28
+    ],
+    [
+     -13.87,
+     -11.02
+    ],
+    [
+     -17.4,
+     -4.61
+    ],
+    [
+     -17.72,
+     -4.07
+    ],
+    [
+     -20.51,
+     1.1
+    ],
+    [
+     -22.37,
+     4.48
+    ],
+    [
+     5.91,
+     20.36
+    ],
+    [
+     12.17,
+     -4.7
+    ],
+    [
+     14.83,
+     -4.14
+    ],
+    [
+     15.74,
+     -7.56
+    ],
+    [
+     11.01,
+     -10.15
+    ],
+    [
+     9.52,
+     -11.03
+    ],
+    [
+     -1.7,
+     -17.3
+    ],
+    [
+     -3.33,
+     -18.22
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 844,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete",
+   "name": "1717 Broadway"
+  },
+  {
+   "osm": "way/458643654",
+   "poly": [
+    [
+     12.17,
+     -4.7
+    ],
+    [
+     9.75,
+     -5.16
+    ],
+    [
+     11.01,
+     -10.15
+    ],
+    [
+     15.74,
+     -7.56
+    ],
+    [
+     14.83,
+     -4.14
+    ]
+   ],
+   "top": 36.0,
+   "min": 30.0,
+   "areaM2": 23,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 2.04,
+ "partsTopM": 230.0,
+ "wikidata": {
+  "id": "Q198238",
+  "label": "1717 Broadway",
+  "description": "skyscraper in New York City",
+  "heightM": [
+   229.7
+  ],
+  "floors": [
+   68
+  ],
+  "year": "2013",
+  "images": [
+   "1717 Broadway Feb 2017.png"
+  ],
+  "commonsCategory": "1717 Broadway",
+  "enwiki": "1717 Broadway"
+ },
+ "wikipedia": {
+  "title": "1717 Broadway",
+  "infoboxImage": "1717 Broadway (55282698152).jpg",
+  "infobox": {
+   "architect": "Nobutaka Ashihara",
+   "floor_count": "68",
+   "completion_date": "2013"
+  },
+  "lead": "1717 Broadway is a skyscraper in the Midtown Manhattan neighborhood of New York City. At high, it is the tallest hotel in North America. The building contains two hotels, the Courtyard New York Manhattan/Central Park below the 35th floor and the Residence Inn New York Manhattan/Central Park on floors 35 and higher, with a total of 639 rooms. The glass-clad building is on the northwest corner of 54th Street and Broadway."
+ },
+ "heights": {
+  "layout": 225.0,
+  "osm": 30.0,
+  "parts": 230.0,
+  "wikidata": 229.7
+ }
+}

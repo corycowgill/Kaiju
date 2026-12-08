@@ -1,0 +1,56 @@
+{
+ "id": "block_b1147",
+ "building": "b1147",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1147"
+ ],
+ "heightM": 47.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     63.0,
+     0.5
+    ],
+    [
+     -34.0,
+     -53.0
+    ],
+    [
+     -44.0,
+     -34.5
+    ],
+    [
+     -27.0,
+     -25.5
+    ],
+    [
+     -45.5,
+     8.5
+    ],
+    [
+     34.0,
+     52.5
+    ]
+   ],
+   "min": 0,
+   "top": 47.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265302171"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

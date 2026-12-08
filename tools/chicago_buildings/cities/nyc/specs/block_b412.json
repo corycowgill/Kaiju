@@ -1,0 +1,47 @@
+{
+ "id": "block_b412",
+ "building": "b412",
+ "name": "404 East 51st Street",
+ "address": "404 East 51st Street",
+ "replaces": [
+  "b412"
+ ],
+ "heightM": 108.7,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.0,
+     15.0
+    ],
+    [
+     12.5,
+     -10.5
+    ],
+    [
+     2.5,
+     -16.0
+    ],
+    [
+     -12.0,
+     10.5
+    ]
+   ],
+   "min": 0,
+   "top": 108.7
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265458948"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

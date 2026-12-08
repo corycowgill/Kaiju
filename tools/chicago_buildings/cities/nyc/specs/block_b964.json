@@ -1,0 +1,64 @@
+{
+ "id": "block_b964",
+ "building": "b964",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b964"
+ ],
+ "heightM": 56.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#ab9f87",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     23.0,
+     -13.5
+    ],
+    [
+     -0.5,
+     -26.5
+    ],
+    [
+     -7.5,
+     -14.0
+    ],
+    [
+     4.0,
+     -7.5
+    ],
+    [
+     -13.0,
+     18.5
+    ],
+    [
+     1.0,
+     26.0
+    ],
+    [
+     11.0,
+     8.0
+    ],
+    [
+     9.0,
+     7.0
+    ]
+   ],
+   "min": 0,
+   "top": 56.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264658903"
+ ],
+ "review": "OSM colour #AB9F87, material brick."
+}

@@ -1,0 +1,72 @@
+{
+ "id": "block_b1469",
+ "building": "b1469",
+ "name": "315 East 65th Street",
+ "address": "315 East 65th Street",
+ "replaces": [
+  "b1469"
+ ],
+ "heightM": 36.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b9a0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.0,
+     -16.0
+    ],
+    [
+     -29.0,
+     -1.5
+    ],
+    [
+     17.0,
+     24.5
+    ],
+    [
+     24.5,
+     10.5
+    ],
+    [
+     20.5,
+     8.5
+    ],
+    [
+     27.0,
+     0.0
+    ],
+    [
+     23.0,
+     -2.0
+    ],
+    [
+     19.5,
+     4.0
+    ],
+    [
+     -16.5,
+     -16.0
+    ],
+    [
+     -17.5,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 36.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266864309"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

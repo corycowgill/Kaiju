@@ -1,0 +1,74 @@
+{
+ "building": "b286",
+ "name": "P.S.  / I.S. 78Q - Middle School",
+ "osmRef": "way/281336899",
+ "layout": {
+  "xz": [
+   459.9,
+   317.4
+  ],
+  "heightM": 130.0,
+  "levels": 36,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -13.0,
+    -24.0
+   ],
+   [
+    -14.0,
+    -21.5
+   ],
+   [
+    -19.0,
+    -25.0
+   ],
+   [
+    -15.0,
+    3.0
+   ],
+   [
+    1.0,
+    7.0
+   ],
+   [
+    -2.0,
+    20.0
+   ],
+   [
+    9.5,
+    23.0
+   ],
+   [
+    13.5,
+    8.5
+   ],
+   [
+    22.5,
+    11.0
+   ],
+   [
+    22.5,
+    -14.0
+   ]
+  ],
+  "areaM2": 1207
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "P.S.  / I.S. 78Q - Middle School",
+  "addr:housenumber": "46-08",
+  "addr:street": "5th Street",
+  "building": "school",
+  "height": "27",
+  "building:levels": "8",
+  "website": "https://www.psis78q.org/",
+  "amenity": "school"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 130.0,
+  "osm": 27.0
+ }
+}

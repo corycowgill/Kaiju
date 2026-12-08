@@ -1,0 +1,74 @@
+{
+ "id": "austrian_cultural_forum",
+ "building": "b712",
+ "name": "Austrian Cultural Forum",
+ "address": "11 East 52nd Street",
+ "replaces": [
+  "b712"
+ ],
+ "heightM": 84.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -24.5,
+     -17.5
+    ],
+    [
+     -33.5,
+     -1.5
+    ],
+    [
+     18.5,
+     27.5
+    ],
+    [
+     33.0,
+     1.0
+    ],
+    [
+     17.5,
+     -7.5
+    ],
+    [
+     11.5,
+     3.5
+    ],
+    [
+     2.0,
+     -1.5
+    ],
+    [
+     4.0,
+     -5.0
+    ],
+    [
+     -16.0,
+     -16.5
+    ],
+    [
+     -17.5,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 84.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266010270",
+  "Wikidata Q293298",
+  "Wikipedia: Austrian Cultural Forum New York"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,415 @@
+{
+ "building": "b212",
+ "name": "660 Fifth Avenue",
+ "osmRef": "way/118476502",
+ "layout": {
+  "xz": [
+   106.1,
+   24.8
+  ],
+  "heightM": 146.5,
+  "levels": 41,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -56.5,
+    3.0
+   ],
+   [
+    27.0,
+    49.5
+   ],
+   [
+    56.5,
+    -3.5
+   ],
+   [
+    -23.0,
+    -47.5
+   ],
+   [
+    -40.5,
+    -16.5
+   ],
+   [
+    -44.5,
+    -18.5
+   ]
+  ],
+  "areaM2": 5621
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "660 Fifth Avenue",
+  "old_name": "Tishman Building",
+  "addr:housenumber": "666",
+  "addr:street": "Fifth Avenue",
+  "building": "office",
+  "height": "30",
+  "building:levels": "41",
+  "start_date": "1957",
+  "architect": "Carson & Lundin",
+  "roof:shape": "flat",
+  "wikidata": "Q2818016",
+  "wikipedia": "en:660 Fifth Avenue",
+  "website": "https://sixsixtyfifthave.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/148243824",
+   "poly": [
+    [
+     27.87,
+     1.89
+    ],
+    [
+     -18.83,
+     -24.27
+    ],
+    [
+     -31.64,
+     -1.58
+    ],
+    [
+     14.96,
+     24.76
+    ],
+    [
+     22.81,
+     29.16
+    ],
+    [
+     25.0,
+     30.38
+    ],
+    [
+     37.91,
+     7.52
+    ],
+    [
+     35.72,
+     6.29
+    ]
+   ],
+   "top": 147.0,
+   "min": 0.0,
+   "areaM2": 1702,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/148243821",
+   "poly": [
+    [
+     37.91,
+     7.52
+    ],
+    [
+     35.72,
+     6.29
+    ],
+    [
+     27.87,
+     1.89
+    ],
+    [
+     30.82,
+     -3.33
+    ],
+    [
+     -23.74,
+     -33.88
+    ],
+    [
+     -29.06,
+     -36.86
+    ],
+    [
+     -38.47,
+     -20.19
+    ],
+    [
+     -41.06,
+     -15.6
+    ],
+    [
+     -47.86,
+     -3.54
+    ],
+    [
+     -42.54,
+     -0.57
+    ],
+    [
+     12.01,
+     29.98
+    ],
+    [
+     14.96,
+     24.76
+    ],
+    [
+     22.81,
+     29.16
+    ],
+    [
+     25.0,
+     30.38
+    ]
+   ],
+   "top": 58.0,
+   "min": 0.0,
+   "areaM2": 2927,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/148243823",
+   "poly": [
+    [
+     41.37,
+     -3.71
+    ],
+    [
+     12.56,
+     -19.85
+    ],
+    [
+     -21.04,
+     -38.67
+    ],
+    [
+     -23.74,
+     -33.88
+    ],
+    [
+     -29.06,
+     -36.86
+    ],
+    [
+     -38.47,
+     -20.19
+    ],
+    [
+     -41.06,
+     -15.6
+    ],
+    [
+     -47.86,
+     -3.54
+    ],
+    [
+     -42.54,
+     -0.57
+    ],
+    [
+     -45.24,
+     4.21
+    ],
+    [
+     -11.64,
+     23.04
+    ],
+    [
+     17.16,
+     39.18
+    ],
+    [
+     22.81,
+     29.16
+    ],
+    [
+     25.0,
+     30.38
+    ],
+    [
+     37.91,
+     7.52
+    ],
+    [
+     35.72,
+     6.29
+    ]
+   ],
+   "top": 42.0,
+   "min": 0.0,
+   "areaM2": 3821,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/148243822",
+   "poly": [
+    [
+     12.56,
+     -19.85
+    ],
+    [
+     15.75,
+     -25.5
+    ],
+    [
+     19.13,
+     -23.66
+    ],
+    [
+     56.78,
+     -2.52
+    ],
+    [
+     27.27,
+     50.06
+    ],
+    [
+     -14.36,
+     27.72
+    ],
+    [
+     -11.64,
+     23.04
+    ],
+    [
+     -45.24,
+     4.21
+    ],
+    [
+     -42.54,
+     -0.57
+    ],
+    [
+     -47.86,
+     -3.54
+    ],
+    [
+     -41.06,
+     -15.6
+    ],
+    [
+     -38.47,
+     -20.19
+    ],
+    [
+     -29.06,
+     -36.86
+    ],
+    [
+     -23.74,
+     -33.88
+    ],
+    [
+     -21.04,
+     -38.67
+    ]
+   ],
+   "top": 36.0,
+   "min": 0.0,
+   "areaM2": 4991,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/118476502",
+   "poly": [
+    [
+     -57.99,
+     4.51
+    ],
+    [
+     -45.3,
+     -17.98
+    ],
+    [
+     -41.06,
+     -15.6
+    ],
+    [
+     -38.47,
+     -20.19
+    ],
+    [
+     -29.06,
+     -36.86
+    ],
+    [
+     -23.19,
+     -47.31
+    ],
+    [
+     -15.95,
+     -43.26
+    ],
+    [
+     15.75,
+     -25.5
+    ],
+    [
+     19.13,
+     -23.66
+    ],
+    [
+     56.78,
+     -2.52
+    ],
+    [
+     27.27,
+     50.06
+    ],
+    [
+     -14.36,
+     27.72
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 5736,
+   "roof_shape": "flat",
+   "roof_material": "concrete",
+   "name": "660 Fifth Avenue"
+  }
+ ],
+ "partsCoverage": 3.41,
+ "partsTopM": 147.0,
+ "wikidata": {
+  "id": "Q2818016",
+  "label": "660 Fifth Avenue",
+  "description": "office skyscraper in Manhattan, New York",
+  "heightM": [
+   483.0
+  ],
+  "floors": [
+   41
+  ],
+  "year": "1957",
+  "architect": [
+   "Carson & Lundin"
+  ],
+  "images": [
+   "666 Fifth Avenue by David Shankbone.jpg"
+  ],
+  "commonsCategory": "660 Fifth Avenue",
+  "enwiki": "660 Fifth Avenue"
+ },
+ "wikipedia": {
+  "title": "660 Fifth Avenue",
+  "infoboxImage": "660 Fifth Avenue (55283844419).jpg",
+  "infobox": {
+   "architect": "Carson & Lundin",
+   "floor_count": "41",
+   "antenna_spire": "| roof =",
+   "completion_date": "1957"
+  },
+  "lead": "660 Fifth Avenue (formerly 666 Fifth Avenue and the Tishman Building) is a 41-story office building on the west side of Fifth Avenue between 52nd and 53rd Streets in Midtown Manhattan, New York City, United States. The office tower was designed by Carson & Lundin and built for its developer, Tishman Realty and Construction, from 1955 to 1957.\n\nWhen it was completed, the building featured a prominent red neon display of the number 666 at the top which could be seen from various locations in the city. It had a facade of embossed aluminum panels which were originally lit by the \"Tower of Light\" designed by Abe Feder. The interior had a T-shaped atrium open to the public, with retail space, a lobby extending from Fifth Avenue, and a waterfall sculpture by Isamu Noguchi. The upper floors had a variety of office tenants, including those in the law, finance, and publishing industries. In the early 2020s, the lobby and office spaces were rebuilt and the facade was replaced with one containing glass panels.\n\nTishman sold the building when the corporation dissolved in 1976. The building was sold to Sumitomo Realty & Development in the late 1990s, and Tishman Speyer bought it in 2000. Tishman sold the skyscraper yet again to Kushner Properties in 2007. Kushner Properties struggled with financing throughout the late 2000s and mid-2010s, even contemplating replacing it with a taller tower. Brookfield Properties leased the whole building in August 2018 and subsequently hired Kohn Pedersen Fox to extensively renovate the building through 2022. As part of the renovation, the building was renumbered to 660 Fifth Avenue.",
+  "sections": {
+   "Architecture": "660 Fifth Avenue, originally the Tishman Building at 666 Fifth Avenue, was designed by Carson and Lundin and built by its developer, Tishman Realty & Construction. It is one of the remaining office skyscrapers that the firm designed in the mid-20th century in Manhattan. The building is tall and was designed with 39 stories. Other contractors involved in the building's construction were structural engineer Victor Mayper, mechanical engineers Cosentini Associates, and electrical consultants Eitingon & Schlossberg.",
+   "Original facade": "The Tishman Building originally had an aluminum curtain wall covering . Described in The New York Times as the world's largest aluminum curtain wall, it consisted of nearly 3,000 spandrel panels, which were installed between windows on different stories. Each panel measured about and weighed . The Reynolds Metals Company prefabricated the pieces of the facade at their plant in Louisville, Kentucky. The panels were anodized and contained small embossed rhombuses to create the impression of a textured surface. These panels were mounted on the facade from the inside and then bolted to pieces of steel that had been welded to the superstructure. The effect was meant to resemble medieval armor. Before the original aluminum curtain wall was removed, Brookfield Properties' construction director said that occupants could feel wind coming through the panels because they were so porous. Part of the ground-story facade along Fifth Avenue was replaced in 1999 with a glass wall to make the retail space more visible.\nThe vertical aluminum mullions contained embedded pieces of porcelain enamel and white structural glass. The enamel or white glass strips were wide and were flanked by strips of aluminum, giving the mullions a total width of . The window widths varied from . The window panes between the mullions contained a gray tint for glare reduction. Each window contained two fixed sidelights flanking a movable center pane. The center panes were designed to pivot so window cleaners could cl",
+   "Renovated facade": "Between 2020 and 2022, the facade of 660 Fifth Avenue was replaced as part of a renovation designed by Kohn Pedersen Fox. The new facade consists of windows extending the full height of each story, measuring tall and wide. These panels do not contain any mullions, and each panel is cut from a single pane of glass. The glass panels contain insulation, as opposed to the original facade, which was not insulated. The new facade triples the amount of window space at 660 Fifth Avenue. According to owner Brookfield Properties, these would be the \"largest unitized windows in North America\". The renovation also includes terraces on the three sides facing the surrounding roads. These terraces are on the 8th, 10th, 11th, and 15th stories."
+  }
+ },
+ "heights": {
+  "layout": 146.5,
+  "osm": 30.0,
+  "parts": 147.0,
+  "wikidata": 483.0
+ }
+}

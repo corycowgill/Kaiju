@@ -1,0 +1,87 @@
+{
+ "id": "block_b797",
+ "building": "b797",
+ "name": "45 Park Avenue",
+ "address": "45 Park Avenue",
+ "replaces": [
+  "b797"
+ ],
+ "heightM": 70.1,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.0,
+     8.0
+    ],
+    [
+     27.5,
+     -18.5
+    ],
+    [
+     0.5,
+     -33.5
+    ],
+    [
+     -28.0,
+     19.0
+    ],
+    [
+     -15.0,
+     26.0
+    ],
+    [
+     -13.5,
+     24.5
+    ],
+    [
+     0.0,
+     32.0
+    ],
+    [
+     4.5,
+     23.0
+    ],
+    [
+     0.5,
+     21.5
+    ],
+    [
+     2.0,
+     19.0
+    ],
+    [
+     -3.5,
+     16.0
+    ],
+    [
+     2.5,
+     5.5
+    ],
+    [
+     0.0,
+     4.5
+    ],
+    [
+     1.5,
+     1.5
+    ]
+   ],
+   "min": 0,
+   "top": 70.1
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265419268"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

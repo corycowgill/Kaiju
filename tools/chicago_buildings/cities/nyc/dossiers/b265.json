@@ -1,0 +1,406 @@
+{
+ "building": "b265",
+ "name": "1 Lincoln Plaza",
+ "osmRef": "way/154416662",
+ "layout": {
+  "xz": [
+   25.6,
+   -222.9
+  ],
+  "heightM": 132.5,
+  "levels": 37,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    62.5,
+    4.5
+   ],
+   [
+    17.0,
+    -21.0
+   ],
+   [
+    18.0,
+    -23.0
+   ],
+   [
+    -35.5,
+    -53.0
+   ],
+   [
+    -34.5,
+    14.0
+   ],
+   [
+    -13.5,
+    25.5
+   ],
+   [
+    17.5,
+    4.5
+   ],
+   [
+    52.0,
+    23.5
+   ]
+  ],
+  "areaM2": 3877
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "1 Lincoln Plaza",
+  "addr:housenumber": "1",
+  "addr:street": "Lincoln Plaza",
+  "building": "apartments",
+  "start_date": "1974",
+  "wikidata": "Q4595990",
+  "wikipedia": "en:1 Lincoln Plaza"
+ },
+ "parts": [
+  {
+   "osm": "way/160212089",
+   "poly": [
+    [
+     -34.48,
+     14.83
+    ],
+    [
+     -27.1,
+     9.8
+    ],
+    [
+     -5.69,
+     -4.79
+    ],
+    [
+     -0.99,
+     -8.0
+    ],
+    [
+     16.91,
+     -20.2
+    ],
+    [
+     52.04,
+     -1.02
+    ],
+    [
+     58.13,
+     2.31
+    ],
+    [
+     62.33,
+     4.6
+    ],
+    [
+     51.38,
+     23.9
+    ],
+    [
+     41.51,
+     18.45
+    ],
+    [
+     17.65,
+     5.3
+    ],
+    [
+     -13.37,
+     26.55
+    ]
+   ],
+   "top": 136.0,
+   "min": 0.0,
+   "areaM2": 2071,
+   "roof_shape": "flat",
+   "colour": "#E4D4BB",
+   "roof_colour": "#638672",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315870576",
+   "poly": [
+    [
+     -35.29,
+     -51.93
+    ],
+    [
+     -34.48,
+     14.83
+    ],
+    [
+     -27.1,
+     9.8
+    ],
+    [
+     -5.69,
+     -4.79
+    ],
+    [
+     -0.99,
+     -8.0
+    ],
+    [
+     16.91,
+     -20.2
+    ],
+    [
+     18.14,
+     -22.23
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 1802,
+   "roof_shape": "flat",
+   "colour": "#E4D4BB",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315870567",
+   "poly": [
+    [
+     2.31,
+     7.36
+    ],
+    [
+     -5.69,
+     -4.79
+    ],
+    [
+     -27.1,
+     9.8
+    ],
+    [
+     -12.86,
+     17.58
+    ]
+   ],
+   "top": 141.0,
+   "min": 136.0,
+   "areaM2": 320,
+   "roof_shape": "flat",
+   "colour": "#E4D4BB",
+   "roof_colour": "#5B5861",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315870559",
+   "poly": [
+    [
+     -5.69,
+     -4.79
+    ],
+    [
+     2.31,
+     7.36
+    ],
+    [
+     4.45,
+     10.3
+    ],
+    [
+     17.25,
+     1.49
+    ],
+    [
+     34.56,
+     10.71
+    ],
+    [
+     43.17,
+     -3.99
+    ],
+    [
+     34.1,
+     -8.89
+    ],
+    [
+     31.74,
+     -10.22
+    ],
+    [
+     16.92,
+     -18.29
+    ],
+    [
+     2.22,
+     -8.11
+    ],
+    [
+     0.03,
+     -6.63
+    ],
+    [
+     -0.99,
+     -8.0
+    ]
+   ],
+   "top": 140.0,
+   "min": 136.0,
+   "areaM2": 779,
+   "roof_shape": "flat",
+   "colour": "#E4D4BB",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315870560",
+   "poly": [
+    [
+     2.22,
+     -8.11
+    ],
+    [
+     0.03,
+     -6.63
+    ],
+    [
+     8.0,
+     5.05
+    ],
+    [
+     10.19,
+     3.57
+    ]
+   ],
+   "top": 149.0,
+   "min": 140.0,
+   "areaM2": 37,
+   "roof_shape": "skillion",
+   "roof_height": "3",
+   "colour": "#E4D4BB",
+   "roof_colour": "#5B5861",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315870561",
+   "poly": [
+    [
+     31.74,
+     -10.22
+    ],
+    [
+     24.47,
+     2.51
+    ],
+    [
+     26.83,
+     3.84
+    ],
+    [
+     34.1,
+     -8.89
+    ]
+   ],
+   "top": 149.0,
+   "min": 140.0,
+   "areaM2": 40,
+   "roof_shape": "skillion",
+   "roof_height": "3",
+   "colour": "#E4D4BB",
+   "roof_colour": "#5B5861",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315870570",
+   "poly": [
+    [
+     2.22,
+     -8.11
+    ],
+    [
+     10.19,
+     3.57
+    ],
+    [
+     17.25,
+     -1.41
+    ],
+    [
+     24.47,
+     2.51
+    ],
+    [
+     31.74,
+     -10.22
+    ],
+    [
+     16.92,
+     -18.29
+    ]
+   ],
+   "top": 149.0,
+   "min": 140.0,
+   "areaM2": 371,
+   "roof_shape": "flat",
+   "colour": "#E4D4BB",
+   "roof_colour": "#5B5861",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/315870564",
+   "poly": [
+    [
+     -7.59,
+     -0.83
+    ],
+    [
+     -3.95,
+     4.46
+    ],
+    [
+     -14.3,
+     11.51
+    ],
+    [
+     -17.94,
+     6.23
+    ]
+   ],
+   "top": 143.0,
+   "min": 141.0,
+   "areaM2": 80,
+   "roof_shape": "round",
+   "colour": "#E4D4BB",
+   "roof_colour": "#5B5861",
+   "roof_material": "glass"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 149.0,
+ "wikidata": {
+  "id": "Q4595990",
+  "label": "1 Lincoln Plaza",
+  "description": "residential building in New York City",
+  "floors": [
+   43
+  ],
+  "year": "1974",
+  "architect": [
+   "Philip Birnbaum"
+  ],
+  "images": [
+   "1 Lincoln Plaza NYC.jpg"
+  ],
+  "commonsCategory": "1 Lincoln Plaza",
+  "enwiki": "1 Lincoln Plaza"
+ },
+ "wikipedia": {
+  "title": "1 Lincoln Plaza",
+  "infoboxImage": "1 Lincoln Plaza NYC.jpg",
+  "infobox": {
+   "architect": "Philip Birnbaum",
+   "floor_count": "43",
+   "roof": "| top_floor = 44",
+   "antenna_spire": "| floor_count = 43",
+   "top_floor": "44",
+   "completion_date": "1974"
+  },
+  "lead": "1 Lincoln Plaza is a mixed-use, commercial and luxury residential condominium building in Lincoln Square, Manhattan, New York City, with 43 floors and 671 units. Construction began in 1971. Completed and ready for occupancy in 1974, the building is divided into eight floors of commercial space and 36 floors of luxury residential apartments. The roof, which is often considered the 44th floor, is home to the building's private fitness club called Top of the One."
+ },
+ "heights": {
+  "layout": 132.5,
+  "parts": 149.0
+ }
+}

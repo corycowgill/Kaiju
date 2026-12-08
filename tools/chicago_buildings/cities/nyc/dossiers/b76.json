@@ -1,0 +1,334 @@
+{
+ "building": "b76",
+ "name": "Metropolitan Tower",
+ "osmRef": "way/265148534",
+ "layout": {
+  "xz": [
+   63.9,
+   -73.5
+  ],
+  "heightM": 214.0,
+  "levels": 59,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    19.0,
+    -13.0
+   ],
+   [
+    -3.0,
+    -25.5
+   ],
+   [
+    -23.5,
+    11.5
+   ],
+   [
+    2.5,
+    26.0
+   ],
+   [
+    8.5,
+    16.0
+   ],
+   [
+    4.0,
+    13.5
+   ]
+  ],
+  "areaM2": 1118
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Metropolitan Tower",
+  "addr:housenumber": "142",
+  "addr:street": "West 57th Street",
+  "building": "yes",
+  "start_date": "1987",
+  "wikidata": "Q1925883",
+  "wikipedia": "en:Metropolitan Tower (Manhattan)"
+ },
+ "parts": [
+  {
+   "osm": "way/286067164",
+   "poly": [
+    [
+     -2.94,
+     -24.66
+    ],
+    [
+     -17.46,
+     1.34
+    ],
+    [
+     -23.5,
+     12.18
+    ],
+    [
+     -20.58,
+     13.79
+    ],
+    [
+     -15.57,
+     16.55
+    ],
+    [
+     -6.2,
+     21.75
+    ],
+    [
+     -5.58,
+     20.66
+    ],
+    [
+     0.28,
+     23.91
+    ],
+    [
+     3.25,
+     18.45
+    ],
+    [
+     6.46,
+     20.2
+    ],
+    [
+     5.63,
+     15.26
+    ],
+    [
+     5.18,
+     12.8
+    ],
+    [
+     3.69,
+     4.4
+    ],
+    [
+     0.34,
+     -14.58
+    ],
+    [
+     -0.78,
+     -20.92
+    ],
+    [
+     -1.27,
+     -23.7
+    ]
+   ],
+   "top": 218.0,
+   "min": 0.0,
+   "areaM2": 745,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286067169",
+   "poly": [
+    [
+     0.34,
+     -14.58
+    ],
+    [
+     11.25,
+     -8.67
+    ],
+    [
+     3.69,
+     4.4
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 94,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286067181",
+   "poly": [
+    [
+     -6.2,
+     21.75
+    ],
+    [
+     -5.58,
+     20.66
+    ],
+    [
+     0.28,
+     23.91
+    ],
+    [
+     3.25,
+     18.45
+    ],
+    [
+     6.46,
+     20.2
+    ],
+    [
+     2.82,
+     26.75
+    ],
+    [
+     -4.75,
+     22.55
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 35,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259882495",
+   "poly": [
+    [
+     6.46,
+     20.2
+    ],
+    [
+     8.36,
+     16.74
+    ],
+    [
+     5.63,
+     15.26
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 6,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286067175",
+   "poly": [
+    [
+     18.12,
+     -10.41
+    ],
+    [
+     5.18,
+     12.8
+    ],
+    [
+     3.69,
+     4.4
+    ],
+    [
+     0.34,
+     -14.58
+    ],
+    [
+     -0.78,
+     -20.92
+    ],
+    [
+     1.3,
+     -19.77
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 287,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286067173",
+   "poly": [
+    [
+     18.12,
+     -10.41
+    ],
+    [
+     19.21,
+     -12.38
+    ],
+    [
+     15.29,
+     -14.57
+    ],
+    [
+     3.87,
+     -20.92
+    ],
+    [
+     2.4,
+     -21.73
+    ],
+    [
+     1.3,
+     -19.77
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 43,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.08,
+ "partsTopM": 218.0,
+ "wikidata": {
+  "id": "Q1925883",
+  "label": "Metropolitan Tower",
+  "description": "residential skyscraper in Manhattan",
+  "heightM": [
+   218.0
+  ],
+  "floors": [
+   68
+  ],
+  "year": "1987",
+  "style": [
+   "postmodern architecture"
+  ],
+  "images": [
+   "Metro Carnegie towers fr W58 jeh.jpg"
+  ],
+  "commonsCategory": "Metropolitan Tower (Manhattan)",
+  "enwiki": "Metropolitan Tower (Manhattan)"
+ },
+ "wikipedia": {
+  "title": "Metropolitan Tower (Manhattan)",
+  "infoboxImage": "W 57th St Aug 2021 35.jpg",
+  "infobox": {
+   "architect": "Schuman, Lichtenstein, Claman & Efron",
+   "architectural_style": "Postmodern",
+   "floor_count": "68",
+   "antenna_spire": "| roof =",
+   "top_floor": "77",
+   "completion_date": "1987"
+  },
+  "lead": "Metropolitan Tower is a mixed-use skyscraper at 146 West 57th Street in the Midtown Manhattan neighborhood of New York City. Completed in 1987 and designed by SLCE Architects, the building measures tall with 68 stories. Metropolitan Tower is designed with a black-glass facade, with a rectangular 18-story base topped by a 48-story triangular tower. It was developed by Harry Macklowe.\n\nMetropolitan Tower is next to Carnegie Hall Tower, separated from it only by the Russian Tea Room. The building has entrances at 57th and 56th Streets, connected by a passageway that forms part of 6½ Avenue. The base contains about of office space, with a triple-height mechanical area at the top. The office stories are owned as a single condominium, as are each of the 235 residential apartments in the upper stories. The residential tower resembles a right triangle in form, with a pointed edge facing north on 57th Street. Because of the high ceilings of the office stories, several floor numbers are skipped and the highest floor is numbered 78.\n\nThe site of Metropolitan Tower was occupied by low-rise buildings until 1982, when they were acquired by the Feinberg Realty and Construction Company and then Macklowe's company Macklowe Properties. Though Macklowe also tried to acquire what later became Carnegie Hall Tower's site, he was unable to obtain the Russian Tea Room between them. Construction began in 1984, and the residences were marketed to wealthy buyers after the building was completed. The office condominium has changed ownership several times in Metropolitan Tower's history. , the offices are owned by GDS Development Management and Sabal Investment Holdings.",
+  "sections": {
+   "Architecture": "Metropolitan Tower was designed by Schuman, Lichtenstein, Claman & Efron and was developed by Harry B. Macklowe, whose company Macklowe Properties still owns the building. Bill Derman of Polshek Partners and Sheldon Werdiger of Skidmore, Owings & Merrill were also involved in Metropolitan Tower's design. The structure was built by construction manager HRH Construction. Metropolitan Tower is tall with 68 stories. At the time of its completion, Metropolitan Tower was New York City's tallest residential building, as well as the city's tallest reinforced concrete building.",
+   "Form and facade": ", Essex House, Metropolitan Tower, Carnegie Hall Tower.]]\nMetropolitan Tower consists of a 48-story triangular tower on top of an 18-story rectangular base. This includes a triple-height mechanical space above the base. The tower section is designed like a right triangle in plan, with its hypotenuse facing northeast. The northeast facade was meant to maximize views of both Central Park to the north and Fifth Avenue to the east. The shape was also required due to zoning restrictions on the site. Due to the proximity of other buildings, some views from Metropolitan Tower are blocked by CitySpire Center and Carnegie Hall Tower. Metropolitan Tower was built \"as of right\" without using special zoning provisions to allow a greater height than would be normally allowed. Metropolitan Tower does use the air rights over 140 West 57th Street, but the buildings' zoning lots were merged, so the building's site technically includes 140 West 57th Street as well.\nThe curtain wall panels are composed of glass panes and aluminum strips. They are designed so that, when assembled, they appear as an unbroken sheet of glass.There are 7,200 curtain-wall panels in total with 72,000 panes between them. The black glass panes measure . The panels at the base are made of reflective glass. while those in the tower are non-reflective and contain sections that could open to allow fresh air into the upper-story apartments.\nAs designed, a canopy on 57th Street led to a double-height entryway with Italian-mar"
+  }
+ },
+ "heights": {
+  "layout": 214.0,
+  "parts": 218.0,
+  "wikidata": 218.0
+ }
+}

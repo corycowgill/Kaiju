@@ -1,0 +1,110 @@
+{
+ "building": "b876",
+ "name": "",
+ "osmRef": "way/265459548",
+ "layout": {
+  "xz": [
+   290.0,
+   144.9
+  ],
+  "heightM": 60.5,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    31.5,
+    -17.0
+   ],
+   [
+    5.0,
+    -32.0
+   ],
+   [
+    3.5,
+    -29.0
+   ],
+   [
+    -3.5,
+    -33.0
+   ],
+   [
+    -10.5,
+    -20.0
+   ],
+   [
+    7.5,
+    -9.5
+   ],
+   [
+    6.5,
+    -8.5
+   ],
+   [
+    9.0,
+    -7.0
+   ],
+   [
+    7.0,
+    -4.0
+   ],
+   [
+    -6.0,
+    -11.5
+   ],
+   [
+    -14.0,
+    3.0
+   ],
+   [
+    -20.5,
+    -0.5
+   ],
+   [
+    -30.5,
+    17.5
+   ],
+   [
+    2.0,
+    35.5
+   ]
+  ],
+  "areaM2": 2008
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "71.7",
+  "wikidata": "Q964759"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q964759",
+  "label": "P.S. 135",
+  "description": "school building in New York City",
+  "architect": [
+   "George W. Debevoise"
+  ],
+  "style": [
+   "Romanesque Revival architecture",
+   "facadism"
+  ],
+  "images": [
+   "PS 35 E51 St 1st Av sun jeh.jpg"
+  ],
+  "commonsCategory": "P.S. 135",
+  "enwiki": "P.S. 135"
+ },
+ "wikipedia": {
+  "title": "P.S. 135",
+  "infoboxImage": "PS 35 E51 St 1st Av sun jeh.jpg",
+  "infobox": {
+   "architect": "George W. Debevoise"
+  },
+  "lead": "P.S. 135 (Public School 135), also known as P.S. 35 (Public School 35), is a historic school building located at 931 First Avenue at East 51st Street in the Turtle Bay neighborhood of Manhattan, New York City. It was built in 1892 on the site of \"Mount Pleasant\", the estate of James Beekman. The school was designed by George W. Debevoise in the Romanesque Revival style, and has been at various times a community center, a homeless shelter and a nursery school, as well as the United Nations International School. There was an addition made to the building in 1904.\n\nThe building was added to the National Register of Historic Places in 1980. A condominium tower, The Beekman Regent designed by architect Costas Kondylis, was built inside the facade of the building in 2000."
+ },
+ "heights": {
+  "layout": 60.5,
+  "osm": 71.7
+ }
+}

@@ -1,0 +1,967 @@
+{
+ "building": "b248",
+ "name": "Hampshire House",
+ "osmRef": "way/265147721",
+ "layout": {
+  "xz": [
+   85.3,
+   -101.3
+  ],
+  "heightM": 136.0,
+  "levels": 38,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -18.0,
+    0.0
+   ],
+   [
+    -8.0,
+    5.5
+   ],
+   [
+    -12.5,
+    14.5
+   ],
+   [
+    5.0,
+    24.5
+   ],
+   [
+    23.5,
+    -8.5
+   ],
+   [
+    -5.0,
+    -24.0
+   ]
+  ],
+  "areaM2": 1091
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hampshire House",
+  "addr:housenumber": "150",
+  "addr:street": "Central Park South",
+  "building": "yes",
+  "start_date": "1937",
+  "wikidata": "Q44406603"
+ },
+ "parts": [
+  {
+   "osm": "way/292048666",
+   "poly": [
+    [
+     16.9,
+     3.47
+    ],
+    [
+     9.79,
+     16.15
+    ],
+    [
+     7.01,
+     14.57
+    ],
+    [
+     0.5,
+     10.99
+    ],
+    [
+     2.19,
+     7.94
+    ],
+    [
+     -0.92,
+     6.22
+    ],
+    [
+     -3.85,
+     4.51
+    ],
+    [
+     -6.95,
+     2.78
+    ],
+    [
+     -8.73,
+     5.93
+    ],
+    [
+     -15.23,
+     2.31
+    ],
+    [
+     -17.55,
+     1.03
+    ],
+    [
+     -10.41,
+     -11.71
+    ]
+   ],
+   "top": 136.2,
+   "min": 0.0,
+   "areaM2": 418,
+   "roof_shape": "hipped",
+   "roof_height": "16",
+   "colour": "#CAC7C3",
+   "roof_colour": "#98B19E",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/292048665",
+   "poly": [
+    [
+     17.59,
+     3.2
+    ],
+    [
+     10.0,
+     16.76
+    ],
+    [
+     -2.86,
+     9.69
+    ],
+    [
+     -0.92,
+     6.22
+    ],
+    [
+     -3.85,
+     4.51
+    ],
+    [
+     -5.61,
+     7.67
+    ],
+    [
+     -5.85,
+     8.08
+    ],
+    [
+     -18.24,
+     1.23
+    ],
+    [
+     -13.04,
+     -8.07
+    ],
+    [
+     -10.65,
+     -12.33
+    ],
+    [
+     -3.08,
+     -8.15
+    ],
+    [
+     9.78,
+     -1.1
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 487,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048664",
+   "poly": [
+    [
+     17.59,
+     3.2
+    ],
+    [
+     17.86,
+     2.72
+    ],
+    [
+     10.0,
+     -1.51
+    ],
+    [
+     7.45,
+     -2.93
+    ],
+    [
+     8.52,
+     -4.83
+    ],
+    [
+     0.81,
+     -9.12
+    ],
+    [
+     -0.27,
+     -7.21
+    ],
+    [
+     -2.82,
+     -8.64
+    ],
+    [
+     -10.38,
+     -12.81
+    ],
+    [
+     -10.65,
+     -12.33
+    ],
+    [
+     9.78,
+     -1.1
+    ]
+   ],
+   "top": 117.0,
+   "min": 0.0,
+   "areaM2": 36,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048688",
+   "poly": [
+    [
+     11.23,
+     -3.72
+    ],
+    [
+     -1.59,
+     -10.85
+    ],
+    [
+     -2.82,
+     -8.64
+    ],
+    [
+     -0.27,
+     -7.21
+    ],
+    [
+     7.45,
+     -2.93
+    ],
+    [
+     10.0,
+     -1.51
+    ]
+   ],
+   "top": 111.0,
+   "min": 0.0,
+   "areaM2": 37,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048668",
+   "poly": [
+    [
+     -2.82,
+     -8.64
+    ],
+    [
+     -1.59,
+     -10.85
+    ],
+    [
+     -9.15,
+     -15.02
+    ],
+    [
+     -10.38,
+     -12.81
+    ]
+   ],
+   "top": 108.0,
+   "min": 0.0,
+   "areaM2": 22,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048670",
+   "poly": [
+    [
+     17.86,
+     2.72
+    ],
+    [
+     19.1,
+     0.51
+    ],
+    [
+     11.23,
+     -3.72
+    ],
+    [
+     10.0,
+     -1.51
+    ]
+   ],
+   "top": 108.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048674",
+   "poly": [
+    [
+     -1.59,
+     -10.85
+    ],
+    [
+     -1.21,
+     -11.52
+    ],
+    [
+     11.61,
+     -4.39
+    ],
+    [
+     11.23,
+     -3.72
+    ]
+   ],
+   "top": 108.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048673",
+   "poly": [
+    [
+     -1.21,
+     -11.52
+    ],
+    [
+     -0.77,
+     -12.3
+    ],
+    [
+     12.05,
+     -5.17
+    ],
+    [
+     11.61,
+     -4.39
+    ]
+   ],
+   "top": 105.0,
+   "min": 0.0,
+   "areaM2": 13,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048678",
+   "poly": [
+    [
+     -0.77,
+     -12.3
+    ],
+    [
+     -0.25,
+     -13.23
+    ],
+    [
+     12.58,
+     -6.1
+    ],
+    [
+     12.05,
+     -5.17
+    ]
+   ],
+   "top": 102.0,
+   "min": 0.0,
+   "areaM2": 16,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048680",
+   "poly": [
+    [
+     -0.25,
+     -13.23
+    ],
+    [
+     0.01,
+     -13.7
+    ],
+    [
+     12.84,
+     -6.57
+    ],
+    [
+     12.58,
+     -6.1
+    ]
+   ],
+   "top": 98.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048687",
+   "poly": [
+    [
+     11.23,
+     -3.72
+    ],
+    [
+     11.61,
+     -4.39
+    ],
+    [
+     12.05,
+     -5.17
+    ],
+    [
+     12.58,
+     -6.1
+    ],
+    [
+     20.44,
+     -1.87
+    ],
+    [
+     19.1,
+     0.51
+    ]
+   ],
+   "top": 95.0,
+   "min": 0.0,
+   "areaM2": 24,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048690",
+   "poly": [
+    [
+     -9.15,
+     -15.02
+    ],
+    [
+     -7.81,
+     -17.41
+    ],
+    [
+     -0.25,
+     -13.23
+    ],
+    [
+     -0.77,
+     -12.3
+    ],
+    [
+     -1.21,
+     -11.52
+    ],
+    [
+     -1.59,
+     -10.85
+    ]
+   ],
+   "top": 95.0,
+   "min": 0.0,
+   "areaM2": 24,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048667",
+   "poly": [
+    [
+     1.35,
+     -16.1
+    ],
+    [
+     0.01,
+     -13.7
+    ],
+    [
+     12.84,
+     -6.57
+    ],
+    [
+     14.18,
+     -8.97
+    ]
+   ],
+   "top": 89.0,
+   "min": 0.0,
+   "areaM2": 40,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048677",
+   "poly": [
+    [
+     1.35,
+     -16.1
+    ],
+    [
+     14.18,
+     -8.97
+    ],
+    [
+     14.97,
+     -10.39
+    ],
+    [
+     2.15,
+     -17.52
+    ]
+   ],
+   "top": 83.0,
+   "min": 0.0,
+   "areaM2": 24,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048682",
+   "poly": [
+    [
+     -7.81,
+     -17.41
+    ],
+    [
+     -6.2,
+     -20.27
+    ],
+    [
+     1.35,
+     -16.1
+    ],
+    [
+     0.01,
+     -13.7
+    ],
+    [
+     -0.25,
+     -13.23
+    ]
+   ],
+   "top": 83.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048685",
+   "poly": [
+    [
+     12.58,
+     -6.1
+    ],
+    [
+     12.84,
+     -6.57
+    ],
+    [
+     14.18,
+     -8.97
+    ],
+    [
+     22.05,
+     -4.74
+    ],
+    [
+     20.44,
+     -1.87
+    ]
+   ],
+   "top": 83.0,
+   "min": 0.0,
+   "areaM2": 29,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048671",
+   "poly": [
+    [
+     2.15,
+     -17.52
+    ],
+    [
+     2.95,
+     -18.95
+    ],
+    [
+     15.79,
+     -11.82
+    ],
+    [
+     14.97,
+     -10.39
+    ]
+   ],
+   "top": 77.0,
+   "min": 0.0,
+   "areaM2": 24,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048683",
+   "poly": [
+    [
+     -6.2,
+     -20.27
+    ],
+    [
+     -4.64,
+     -23.22
+    ],
+    [
+     2.95,
+     -18.95
+    ],
+    [
+     2.15,
+     -17.52
+    ],
+    [
+     1.35,
+     -16.1
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 29,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048684",
+   "poly": [
+    [
+     14.18,
+     -8.97
+    ],
+    [
+     14.97,
+     -10.39
+    ],
+    [
+     15.79,
+     -11.82
+    ],
+    [
+     23.65,
+     -7.59
+    ],
+    [
+     22.05,
+     -4.74
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 29,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048686",
+   "poly": [
+    [
+     -5.85,
+     8.08
+    ],
+    [
+     -5.61,
+     7.67
+    ],
+    [
+     -3.85,
+     4.51
+    ],
+    [
+     -0.92,
+     6.22
+    ],
+    [
+     -2.86,
+     9.69
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 14,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048689",
+   "poly": [
+    [
+     -22.95,
+     9.71
+    ],
+    [
+     -18.24,
+     1.23
+    ],
+    [
+     -5.85,
+     8.08
+    ],
+    [
+     -2.86,
+     9.69
+    ],
+    [
+     10.0,
+     16.76
+    ],
+    [
+     5.28,
+     25.19
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 312,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048669",
+   "poly": [
+    [
+     7.08,
+     3.99
+    ],
+    [
+     8.64,
+     4.87
+    ],
+    [
+     7.13,
+     7.57
+    ],
+    [
+     5.57,
+     6.69
+    ]
+   ],
+   "top": 143.0,
+   "min": 120.0,
+   "areaM2": 6,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048681",
+   "poly": [
+    [
+     -7.49,
+     -4.09
+    ],
+    [
+     -5.92,
+     -3.23
+    ],
+    [
+     -7.44,
+     -0.53
+    ],
+    [
+     -9.0,
+     -1.4
+    ]
+   ],
+   "top": 143.0,
+   "min": 120.0,
+   "areaM2": 6,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048676",
+   "poly": [
+    [
+     9.78,
+     -1.1
+    ],
+    [
+     8.16,
+     1.81
+    ],
+    [
+     -4.67,
+     -5.32
+    ],
+    [
+     -4.31,
+     -5.96
+    ],
+    [
+     -3.08,
+     -8.15
+    ]
+   ],
+   "top": 127.0,
+   "min": 120.0,
+   "areaM2": 48,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048672",
+   "poly": [
+    [
+     -8.73,
+     5.93
+    ],
+    [
+     -15.23,
+     2.31
+    ],
+    [
+     -13.46,
+     -0.84
+    ],
+    [
+     -6.95,
+     2.78
+    ]
+   ],
+   "top": 124.0,
+   "min": 120.0,
+   "areaM2": 27,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048675",
+   "poly": [
+    [
+     7.01,
+     14.57
+    ],
+    [
+     0.5,
+     10.99
+    ],
+    [
+     2.19,
+     7.94
+    ],
+    [
+     8.7,
+     11.53
+    ]
+   ],
+   "top": 124.0,
+   "min": 120.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292048679",
+   "poly": [
+    [
+     -8.73,
+     5.93
+    ],
+    [
+     -5.61,
+     7.67
+    ],
+    [
+     -3.85,
+     4.51
+    ],
+    [
+     -6.95,
+     2.78
+    ]
+   ],
+   "top": 123.0,
+   "min": 120.0,
+   "areaM2": 13,
+   "roof_shape": "flat",
+   "colour": "#CAC7C3",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.51,
+ "partsTopM": 143.0,
+ "wikidata": {
+  "id": "Q44406603",
+  "label": "Hampshire House",
+  "description": "skyscraper in New York City",
+  "heightM": [
+   143.26
+  ],
+  "floors": [
+   37
+  ],
+  "year": "1937",
+  "style": [
+   "Beaux-Arts",
+   "historicism"
+  ],
+  "images": [
+   "NYC - Top of the Rock - view of Hampshire House - panoramio.jpg"
+  ],
+  "commonsCategory": "Hampshire House",
+  "enwiki": "Hampshire House"
+ },
+ "wikipedia": {
+  "title": "Hampshire House",
+  "lead": "]]\nHampshire House is an apartment building and hotel located at 150 Central Park South in Manhattan, New York City, on the southern edge of Central Park between Sixth and Seventh Avenues. It contains 155 apartments on 36 floors.",
+  "sections": {
+   "Architecture": "=== Interiors ===\nThe trustees hired Dorothy Draper, an interior designer, in order to make people want to live in a building which was at some point an empty shell on one of the most visible streets. According to The New York Times, the rooms featured \"daring contrasts of black, white and turquoise, overscale plaster carving, mirrors and glass block and extraordinary door moldings of cast clear glass\". Draper envisioned the building as a traditional London townhouse. She included a small lobby, and a garden with a fountain and pool to create the atmosphere of a Georgian townhouse in Britain. She also designed a restaurant within the building called “The Cottage,” which soon became one of New York's well-known party rooms."
+  }
+ },
+ "heights": {
+  "layout": 136.0,
+  "parts": 143.0,
+  "wikidata": 143.26
+ }
+}

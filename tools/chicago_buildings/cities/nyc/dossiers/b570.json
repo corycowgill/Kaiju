@@ -1,0 +1,195 @@
+{
+ "building": "b570",
+ "name": "The Ritz Plaza",
+ "osmRef": "way/164068273",
+ "layout": {
+  "xz": [
+   -48.7,
+   15.2
+  ],
+  "heightM": 87.0,
+  "levels": 24,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -26.5,
+    -32.0
+   ],
+   [
+    -31.0,
+    -24.0
+   ],
+   [
+    -33.0,
+    -25.0
+   ],
+   [
+    -40.5,
+    -11.5
+   ],
+   [
+    10.0,
+    16.5
+   ],
+   [
+    7.0,
+    21.5
+   ],
+   [
+    28.5,
+    33.0
+   ],
+   [
+    43.0,
+    6.5
+   ]
+  ],
+  "areaM2": 2140
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Ritz Plaza",
+  "addr:housenumber": "235",
+  "addr:street": "West 48th Street",
+  "building": "apartments",
+  "start_date": "1990"
+ },
+ "parts": [
+  {
+   "osm": "way/260127143",
+   "poly": [
+    [
+     -15.21,
+     -13.56
+    ],
+    [
+     -10.43,
+     -22.13
+    ],
+    [
+     3.65,
+     -14.33
+    ],
+    [
+     -1.13,
+     -5.75
+    ],
+    [
+     17.22,
+     4.4
+    ],
+    [
+     9.28,
+     18.66
+    ],
+    [
+     -2.42,
+     12.18
+    ],
+    [
+     -15.9,
+     4.79
+    ],
+    [
+     -29.5,
+     -2.77
+    ],
+    [
+     -41.26,
+     -9.29
+    ],
+    [
+     -33.3,
+     -23.56
+    ]
+   ],
+   "top": 121.0,
+   "min": 0.0,
+   "areaM2": 1102,
+   "roof_shape": "flat",
+   "colour": "#DACCB2",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260127149",
+   "poly": [
+    [
+     -17.29,
+     -5.47
+    ],
+    [
+     -6.44,
+     0.44
+    ],
+    [
+     -3.83,
+     -4.33
+    ],
+    [
+     -2.23,
+     -7.24
+    ],
+    [
+     -13.1,
+     -13.15
+    ],
+    [
+     -14.64,
+     -10.31
+    ]
+   ],
+   "top": 135.0,
+   "min": 121.0,
+   "areaM2": 108,
+   "roof_shape": "flat",
+   "colour": "#DACCB2",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260127148",
+   "poly": [
+    [
+     -29.5,
+     -2.77
+    ],
+    [
+     -22.8,
+     -14.81
+    ],
+    [
+     -14.64,
+     -10.31
+    ],
+    [
+     -3.83,
+     -4.33
+    ],
+    [
+     4.28,
+     0.15
+    ],
+    [
+     -2.42,
+     12.18
+    ],
+    [
+     -15.9,
+     4.79
+    ]
+   ],
+   "top": 124.0,
+   "min": 121.0,
+   "areaM2": 427,
+   "roof_shape": "flat",
+   "colour": "#DACCB2",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.51,
+ "partsTopM": 135.0,
+ "heights": {
+  "layout": 87.0,
+  "parts": 135.0
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "building": "b1545",
+ "name": "Racquet and Tennis Club",
+ "osmRef": "way/266010411",
+ "layout": {
+  "xz": [
+   165.2,
+   57.5
+  ],
+  "heightM": 34.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -28.5,
+    20.0
+   ],
+   [
+    -1.5,
+    35.0
+   ],
+   [
+    29.0,
+    -19.5
+   ],
+   [
+    2.0,
+    -34.5
+   ]
+  ],
+  "areaM2": 1929
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Racquet and Tennis Club",
+  "addr:housenumber": "370",
+  "addr:street": "Park Avenue",
+  "building": "yes",
+  "height": "38",
+  "start_date": "1918",
+  "building:colour": "#A9977F",
+  "building:material": "brick",
+  "roof:shape": "flat",
+  "wikidata": "Q7279841",
+  "wikipedia": "en:Racquet and Tennis Club"
+ },
+ "parts": [
+  {
+   "osm": "way/291729430",
+   "poly": [
+    [
+     -11.71,
+     -9.21
+    ],
+    [
+     -15.99,
+     -8.36
+    ],
+    [
+     -14.64,
+     -4.01
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#7A8A7D",
+   "material": "glass",
+   "roof_colour": "#DED3B3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/266010411",
+   "poly": [
+    [
+     1.94,
+     -33.71
+    ],
+    [
+     28.91,
+     -18.67
+    ],
+    [
+     -1.42,
+     35.73
+    ],
+    [
+     -28.39,
+     20.7
+    ],
+    [
+     -17.82,
+     1.83
+    ],
+    [
+     -14.64,
+     -4.01
+    ],
+    [
+     -11.71,
+     -9.21
+    ],
+    [
+     1.55,
+     -33.01
+    ]
+   ],
+   "top": 38.0,
+   "min": 0.0,
+   "areaM2": 1923,
+   "roof_shape": "flat",
+   "colour": "#A9977F",
+   "material": "brick",
+   "roof_material": "concrete",
+   "name": "Racquet and Tennis Club"
+  },
+  {
+   "osm": "way/291732258",
+   "poly": [
+    [
+     1.02,
+     -3.57
+    ],
+    [
+     -15.08,
+     25.91
+    ],
+    [
+     -25.49,
+     20.28
+    ],
+    [
+     -9.39,
+     -9.2
+    ]
+   ],
+   "top": 40.0,
+   "min": 38.0,
+   "areaM2": 398,
+   "roof_shape": "hipped",
+   "roof_height": "1.5",
+   "colour": "#A9977F",
+   "material": "brick",
+   "roof_colour": "#A3A590"
+  },
+  {
+   "osm": "way/291732259",
+   "poly": [
+    [
+     9.92,
+     -6.87
+    ],
+    [
+     18.18,
+     -21.57
+    ],
+    [
+     25.67,
+     -17.39
+    ],
+    [
+     17.42,
+     -2.69
+    ]
+   ],
+   "top": 40.0,
+   "min": 38.0,
+   "areaM2": 145,
+   "roof_shape": "hipped",
+   "roof_height": "1.5",
+   "colour": "#A9977F",
+   "material": "brick",
+   "roof_colour": "#A3A590"
+  },
+  {
+   "osm": "way/291732260",
+   "poly": [
+    [
+     14.27,
+     3.58
+    ],
+    [
+     -1.84,
+     33.07
+    ],
+    [
+     -12.24,
+     27.44
+    ],
+    [
+     3.86,
+     -2.05
+    ]
+   ],
+   "top": 40.0,
+   "min": 38.0,
+   "areaM2": 398,
+   "roof_shape": "hipped",
+   "roof_height": "1.5",
+   "colour": "#A9977F",
+   "material": "brick",
+   "roof_colour": "#A3A590"
+  },
+  {
+   "osm": "way/291732261",
+   "poly": [
+    [
+     1.6,
+     -11.54
+    ],
+    [
+     9.87,
+     -26.26
+    ],
+    [
+     17.36,
+     -22.08
+    ],
+    [
+     9.1,
+     -7.37
+    ]
+   ],
+   "top": 40.0,
+   "min": 38.0,
+   "areaM2": 145,
+   "roof_shape": "hipped",
+   "roof_height": "1.5",
+   "colour": "#A9977F",
+   "material": "brick",
+   "roof_colour": "#A3A590"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 40.0,
+ "wikidata": {
+  "id": "Q7279841",
+  "label": "Racquet and Tennis Club",
+  "description": "social and athletic club in New York City",
+  "architect": [
+   "William S. Richardson"
+  ],
+  "style": [
+   "Renaissance Revival architecture"
+  ],
+  "images": [
+   "Racquet and Tennis Club 370 Park Avenue.jpg"
+  ],
+  "commonsCategory": "Racquet and Tennis Club",
+  "enwiki": "Racquet and Tennis Club"
+ },
+ "wikipedia": {
+  "title": "Racquet and Tennis Club",
+  "infoboxImage": "Racquet and Tennis Club 370 Park Avenue.jpg",
+  "infobox": {
+   "architect": "William S. Richardson",
+   "architecture_firm": "McKim, Mead and White",
+   "architectural_style": "Italian Renaissance",
+   "completion_date": "1916"
+  },
+  "lead": "The Racquet and Tennis Club, familiarly known as the R&T, is a private social and athletic club at 370 Park Avenue, between East 52nd and 53rd Streets in Midtown Manhattan, New York City."
+ },
+ "heights": {
+  "layout": 34.5,
+  "osm": 38.0,
+  "parts": 40.0
+ }
+}

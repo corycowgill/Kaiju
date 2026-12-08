@@ -1,0 +1,362 @@
+{
+ "building": "b332",
+ "name": "Thompson Central Park New York",
+ "osmRef": "way/265148531",
+ "layout": {
+  "xz": [
+   77.8,
+   -64.1
+  ],
+  "heightM": 120.5,
+  "levels": 33,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    14.0,
+    -24.5
+   ],
+   [
+    8.5,
+    -27.5
+   ],
+   [
+    -6.0,
+    -1.5
+   ],
+   [
+    -27.0,
+    -13.5
+   ],
+   [
+    -40.0,
+    10.0
+   ],
+   [
+    12.5,
+    39.0
+   ],
+   [
+    25.5,
+    16.0
+   ],
+   [
+    -0.5,
+    1.5
+   ]
+  ],
+  "areaM2": 1783
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Thompson Central Park New York",
+  "addr:housenumber": "119",
+  "addr:street": "West 56th Street",
+  "building": "hotel",
+  "height": "20",
+  "start_date": "1981",
+  "building:colour": "lightgray",
+  "roof:shape": "flat",
+  "wikidata": "Q96398432",
+  "wikipedia": "en:Thompson Central Park New York Hotel",
+  "website": "https://www.hyatt.com/hotel/new-york/thompson-central-park-new-york/lgatp",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/146257155",
+   "poly": [
+    [
+     -16.18,
+     6.27
+    ],
+    [
+     1.57,
+     15.63
+    ],
+    [
+     -4.38,
+     26.75
+    ],
+    [
+     -22.1,
+     17.36
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 253,
+   "roof_shape": "flat",
+   "colour": "lightgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/146257157",
+   "poly": [
+    [
+     20.64,
+     25.69
+    ],
+    [
+     12.57,
+     39.95
+    ],
+    [
+     -39.71,
+     10.58
+    ],
+    [
+     -32.29,
+     -2.52
+    ],
+    [
+     -16.18,
+     6.27
+    ],
+    [
+     1.57,
+     15.63
+    ]
+   ],
+   "top": 105.0,
+   "min": 0.0,
+   "areaM2": 937,
+   "roof_shape": "flat",
+   "colour": "lightgray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289543073",
+   "poly": [
+    [
+     0.82,
+     -13.44
+    ],
+    [
+     1.23,
+     -13.21
+    ],
+    [
+     3.95,
+     -18.02
+    ],
+    [
+     3.51,
+     -18.27
+    ]
+   ],
+   "top": 91.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "#B2B6B7",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289543068",
+   "poly": [
+    [
+     1.23,
+     -13.21
+    ],
+    [
+     -1.41,
+     -8.56
+    ],
+    [
+     -1.83,
+     -8.77
+    ],
+    [
+     0.82,
+     -13.44
+    ]
+   ],
+   "top": 87.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "#B2B6B7",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289543069",
+   "poly": [
+    [
+     3.51,
+     -18.27
+    ],
+    [
+     6.11,
+     -22.86
+    ],
+    [
+     6.55,
+     -22.61
+    ],
+    [
+     3.95,
+     -18.02
+    ]
+   ],
+   "top": 83.0,
+   "min": 0.0,
+   "areaM2": 3,
+   "roof_shape": "flat",
+   "colour": "#4C463F",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289543078",
+   "poly": [
+    [
+     -1.83,
+     -8.77
+    ],
+    [
+     -3.73,
+     -5.5
+    ],
+    [
+     -3.28,
+     -5.25
+    ],
+    [
+     -1.41,
+     -8.56
+    ]
+   ],
+   "top": 83.0,
+   "min": 0.0,
+   "areaM2": 2,
+   "roof_shape": "flat",
+   "colour": "#4C463F",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265148531",
+   "poly": [
+    [
+     -0.33,
+     2.21
+    ],
+    [
+     19.21,
+     13.19
+    ],
+    [
+     25.66,
+     16.81
+    ],
+    [
+     20.64,
+     25.69
+    ],
+    [
+     12.57,
+     39.95
+    ],
+    [
+     -39.71,
+     10.58
+    ],
+    [
+     -32.29,
+     -2.52
+    ],
+    [
+     -29.45,
+     -7.55
+    ],
+    [
+     -26.66,
+     -12.46
+    ],
+    [
+     -5.82,
+     -0.75
+    ],
+    [
+     -3.28,
+     -5.25
+    ],
+    [
+     -1.41,
+     -8.56
+    ],
+    [
+     1.23,
+     -13.21
+    ],
+    [
+     3.95,
+     -18.02
+    ],
+    [
+     6.55,
+     -22.61
+    ],
+    [
+     8.69,
+     -26.4
+    ],
+    [
+     14.13,
+     -23.34
+    ],
+    [
+     9.35,
+     -14.9
+    ],
+    [
+     6.32,
+     -9.54
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 1775,
+   "roof_shape": "flat",
+   "colour": "lightgray",
+   "roof_material": "concrete",
+   "name": "Thompson Central Park New York"
+  }
+ ],
+ "partsCoverage": 1.67,
+ "partsTopM": 115.0,
+ "wikidata": {
+  "id": "Q96398432",
+  "label": "Thompson Central Park New York",
+  "description": "hotel in Manhattan, New York",
+  "images": [
+   "Thompson former Parker New York 2021 HDR jeh.jpg"
+  ],
+  "commonsCategory": "Parker New York",
+  "enwiki": "Thompson Central Park New York Hotel"
+ },
+ "wikipedia": {
+  "title": "Thompson Central Park New York Hotel",
+  "infoboxImage": "Thompson Central Park New York (55282697807).jpg",
+  "infobox": {
+   "architect": "Philip Birnbaum",
+   "architecture_firm": "| developer =",
+   "architectural_style": "| classification =",
+   "floor_count": "42",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "| opened_date = March 13, 1981",
+   "material": "| size ="
+  },
+  "lead": "The Thompson Central Park New York is a 587-room hotel located at 56th Street in Midtown Manhattan, New York City. Located near Central Park, the 42-story hotel building houses restaurants, a gym, and other retailers."
+ },
+ "heights": {
+  "layout": 120.5,
+  "osm": 20.0,
+  "parts": 115.0
+ }
+}

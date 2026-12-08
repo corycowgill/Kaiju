@@ -1,0 +1,54 @@
+{
+ "building": "b1426",
+ "name": "",
+ "osmRef": "way/265432771",
+ "layout": {
+  "xz": [
+   322.1,
+   47.6
+  ],
+  "heightM": 38.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    18.5,
+    -6.0
+   ],
+   [
+    -4.5,
+    -18.5
+   ],
+   [
+    -18.0,
+    6.0
+   ],
+   [
+    1.0,
+    16.5
+   ],
+   [
+    5.5,
+    6.0
+   ],
+   [
+    9.5,
+    8.5
+   ]
+  ],
+  "areaM2": 671
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "320",
+  "addr:street": "East 58th Street",
+  "building": "yes",
+  "height": "43.4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 38.5,
+  "osm": 43.4
+ }
+}

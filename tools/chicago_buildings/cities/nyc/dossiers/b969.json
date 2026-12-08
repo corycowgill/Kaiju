@@ -1,0 +1,150 @@
+{
+ "building": "b969",
+ "name": "",
+ "osmRef": "way/265430671",
+ "layout": {
+  "xz": [
+   285.5,
+   30.9
+  ],
+  "heightM": 56.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -12.5,
+    -41.0
+   ],
+   [
+    -25.5,
+    -48.0
+   ],
+   [
+    -26.5,
+    -46.5
+   ],
+   [
+    -33.0,
+    -50.0
+   ],
+   [
+    -61.0,
+    0.0
+   ],
+   [
+    -57.0,
+    2.0
+   ],
+   [
+    -56.5,
+    0.5
+   ],
+   [
+    -16.0,
+    22.5
+   ],
+   [
+    -17.0,
+    24.0
+   ],
+   [
+    32.5,
+    51.5
+   ],
+   [
+    42.0,
+    34.0
+   ],
+   [
+    18.0,
+    21.0
+   ],
+   [
+    13.5,
+    29.0
+   ],
+   [
+    10.5,
+    27.5
+   ],
+   [
+    17.5,
+    15.0
+   ],
+   [
+    1.5,
+    6.5
+   ],
+   [
+    -5.0,
+    18.5
+   ],
+   [
+    -8.0,
+    17.0
+   ],
+   [
+    14.5,
+    -23.5
+   ],
+   [
+    -13.5,
+    -39.0
+   ]
+  ],
+  "areaM2": 4108
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "227",
+  "addr:street": "East 57th Street",
+  "building": "yes",
+  "height": "61.6",
+  "wikidata": "Q59762684"
+ },
+ "parts": [
+  {
+   "osm": "way/290696648",
+   "poly": [
+    [
+     -50.08,
+     -18.45
+    ],
+    [
+     -52.39,
+     -16.82
+    ],
+    [
+     -58.42,
+     -6.06
+    ],
+    [
+     -59.02,
+     -2.25
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 20,
+   "roof_shape": "flat",
+   "colour": "#AFB2AB",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 120.0,
+ "wikidata": {
+  "id": "Q59762684",
+  "label": "227 East 57th Street",
+  "description": null,
+  "architect": [
+   "Boak & Paris"
+  ]
+ },
+ "heights": {
+  "layout": 56.0,
+  "osm": 61.6,
+  "parts": 120.0
+ }
+}

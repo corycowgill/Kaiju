@@ -1,0 +1,92 @@
+{
+ "id": "block_b905",
+ "building": "b905",
+ "name": "330 West 28th Street",
+ "address": "330 West 28th Street",
+ "replaces": [
+  "b905"
+ ],
+ "heightM": 59.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a8e80",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -0.5,
+     22.5
+    ],
+    [
+     0.5,
+     20.0
+    ],
+    [
+     -2.5,
+     18.5
+    ],
+    [
+     2.5,
+     9.5
+    ],
+    [
+     5.0,
+     8.0
+    ],
+    [
+     15.0,
+     13.5
+    ],
+    [
+     21.5,
+     1.5
+    ],
+    [
+     9.0,
+     -5.5
+    ],
+    [
+     13.5,
+     -16.0
+    ],
+    [
+     3.5,
+     -21.5
+    ],
+    [
+     -3.0,
+     -12.0
+    ],
+    [
+     -12.5,
+     -17.5
+    ],
+    [
+     -19.5,
+     -5.0
+    ],
+    [
+     -7.0,
+     2.0
+    ],
+    [
+     -15.0,
+     14.5
+    ]
+   ],
+   "min": 0,
+   "top": 59.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264668302"
+ ],
+ "review": "OSM colour #9A8E80, material brick."
+}

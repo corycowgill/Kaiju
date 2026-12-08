@@ -1,0 +1,141 @@
+{
+ "building": "b1421",
+ "name": "The New York Society Library",
+ "osmRef": "way/266928744",
+ "layout": {
+  "xz": [
+   365.7,
+   -329.1
+  ],
+  "heightM": 38.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -14.5,
+    -6.0
+   ],
+   [
+    -29.0,
+    -12.5
+   ],
+   [
+    -27.5,
+    -15.0
+   ],
+   [
+    -40.0,
+    -22.0
+   ],
+   [
+    -47.5,
+    -8.5
+   ],
+   [
+    32.5,
+    36.0
+   ],
+   [
+    37.0,
+    27.0
+   ],
+   [
+    34.0,
+    25.5
+   ],
+   [
+    41.5,
+    12.5
+   ],
+   [
+    30.0,
+    6.0
+   ],
+   [
+    23.0,
+    19.0
+   ],
+   [
+    20.0,
+    17.5
+   ],
+   [
+    30.0,
+    -0.5
+   ],
+   [
+    26.0,
+    -3.0
+   ],
+   [
+    22.0,
+    4.0
+   ],
+   [
+    17.5,
+    1.5
+   ],
+   [
+    14.5,
+    6.5
+   ],
+   [
+    11.0,
+    4.5
+   ],
+   [
+    15.0,
+    -6.0
+   ],
+   [
+    -8.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 1906
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The New York Society Library",
+  "old_name": "John S. Rogers House",
+  "addr:housenumber": "53",
+  "addr:street": "East 79th Street",
+  "building": "house",
+  "height": "26.3",
+  "building:levels": "5",
+  "start_date": "1917",
+  "architect": "Trowbridge & Livingston",
+  "building:material": "limestone",
+  "wikidata": "Q7013996",
+  "wikipedia": "en:New York Society Library",
+  "website": "https://www.nysoclib.org",
+  "amenity": "library"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7013996",
+  "label": "New York Society Library",
+  "description": "oldest cultural institution in New York City",
+  "images": [
+   "Society Library 53 E79 jeh.JPG"
+  ],
+  "commonsCategory": "New York Society Library",
+  "enwiki": "New York Society Library"
+ },
+ "wikipedia": {
+  "title": "New York Society Library",
+  "infoboxImage": "New York Society Library (48059130471).jpg",
+  "infobox": {
+   "architect": "Trowbridge & Livingston"
+  },
+  "lead": "The New York Society Library (NYSL) is the oldest cultural institution in New York City. It was founded in 1754 by the New York Society as a subscription library. During the time when New York was the capital of the United States, it was the de facto Library of Congress. Until the establishment of the New York Public Library in 1895, it functioned as the city's library as well. It has been patronized by a wide variety of literary and political figures, from George Washington to Wendy Wasserstein. Its special collections include books from the libraries of John Winthrop and Lorenzo Da Ponte.\n\nSince 1937, the library has been housed in the former John S. Rogers Mansion at 53 East 79th Street on Manhattan's Upper East Side, the fifth location in its history. The stone Renaissance Revival building was one of the earliest recognized as a New York City landmark in 1967, and it was further listed on the National Register of Historic Places (as the John S. Rogers House) in 1983 in recognition of both its architecture and the library's historic role in the city.\n\nThe library's collection of 300,000 volumes includes audio recordings and periodicals, as well as books on a broad range of subjects. It is open for browsing and research by the general public; only members may borrow books or use the upper floors. The library is a nonprofit organization supported primarily by its membership fees and endowment.",
+  "sections": {
+   "Building": "Trowbridge & Livingston designed the house at 53 East 79th Street for the John S. Rogers family in 1917, in the firm's later years. Most of their buildings in the city were commercial, such as the B. Altman and Company Building and the St. Regis Hotel on Fifth Avenue, and the east wing of the American Museum of Natural History. The John S. Rogers House is considered a prime example of their residential work.\nThe library is housed in a five-story, three-bay building faced in limestone. The main entrance at street level, behind a long awning, is flanked by two Doric pilasters supporting a horizontal lintel, set in rusticated stone. Above that story is a full-width balustrade.\nOn the upper stories the stone is laid in an ashlar pattern with quoins at the corners. The second story windows are double glass doors topped with carved bracketed pediments (rounded in the center). Belt courses at sill level divide the stories. Above the fifth story the roofline is marked by a frieze and cornice topped by another balustrade. Behind it is a small terrace sheltered by a wide overhang. An end chimney rises from the gabled tile roof.\nThe interior was extensively modified for the library in 1937. Much of this effort was focused on the rear; when it was completed, 39 rooms had been combined into 24. Original treatments remain, such as the coffered ceilings, stone walls and arched entryways on the first and second floors. The wood paneling and mantels in the card catalog room, second floor loun"
+  }
+ },
+ "heights": {
+  "layout": 38.5,
+  "osm": 26.3
+ }
+}

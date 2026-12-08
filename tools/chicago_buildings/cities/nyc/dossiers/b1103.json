@@ -1,0 +1,47 @@
+{
+ "building": "b1103",
+ "name": "Hyatt Centric 39th & 5th New York",
+ "osmRef": "way/265424380",
+ "layout": {
+  "xz": [
+   22.4,
+   234.8
+  ],
+  "heightM": 51.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -2.0,
+    -35.0
+   ],
+   [
+    -30.5,
+    17.0
+   ],
+   [
+    1.5,
+    35.0
+   ],
+   [
+    30.0,
+    -17.0
+   ]
+  ],
+  "areaM2": 2177
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hyatt Centric 39th & 5th New York",
+  "addr:housenumber": "16",
+  "addr:street": "East 39th Street",
+  "building": "yes",
+  "website": "https://www.hyatt.com/en-us/hotel/new-york/grayson-hotel/nycub",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 51.0
+ }
+}

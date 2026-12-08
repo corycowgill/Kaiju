@@ -1,0 +1,134 @@
+{
+ "building": "b1203",
+ "name": "Plaza Athénée",
+ "osmRef": "way/266864017",
+ "layout": {
+  "xz": [
+   246.3,
+   -115.0
+  ],
+  "heightM": 47.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -12.0,
+    -4.5
+   ],
+   [
+    -6.0,
+    -14.5
+   ],
+   [
+    -16.5,
+    -20.5
+   ],
+   [
+    -22.5,
+    -10.0
+   ],
+   [
+    -27.5,
+    -12.0
+   ],
+   [
+    -20.5,
+    -24.5
+   ],
+   [
+    -32.0,
+    -31.0
+   ],
+   [
+    -45.0,
+    -7.5
+   ],
+   [
+    30.0,
+    34.0
+   ],
+   [
+    34.5,
+    26.0
+   ],
+   [
+    33.5,
+    23.5
+   ],
+   [
+    40.5,
+    10.5
+   ],
+   [
+    28.5,
+    4.0
+   ],
+   [
+    31.5,
+    -0.5
+   ],
+   [
+    21.5,
+    -5.5
+   ],
+   [
+    19.5,
+    -2.5
+   ],
+   [
+    5.0,
+    -10.5
+   ],
+   [
+    -2.0,
+    2.0
+   ],
+   [
+    -4.5,
+    1.0
+   ],
+   [
+    -2.0,
+    -3.5
+   ],
+   [
+    -7.5,
+    -6.5
+   ],
+   [
+    -10.5,
+    -1.5
+   ]
+  ],
+  "areaM2": 2055
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Plaza Athénée",
+  "addr:housenumber": "37",
+  "addr:street": "East 64th Street",
+  "building": "yes",
+  "height": "49.3",
+  "wikidata": "Q28206674",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q28206674",
+  "label": "Plaza Athénée, New York",
+  "description": "hotel in Manhattan, New York",
+  "images": [
+   "Plaza Athénée, New York jeh.jpg"
+  ],
+  "enwiki": "Hotel Plaza Athénée (New York City)"
+ },
+ "wikipedia": {
+  "title": "Hotel Plaza Athénée (New York City)",
+  "lead": "The Hotel Plaza Athénée was a 5-star hotel at 37 East 64th Street, between Park Avenue and Madison Avenue, on the Upper East Side of Manhattan in New York City. It was a seventeen-story apartment and transient hotel building, and has been resold by Louis Schleifer (operator to the Ira Fischer Syndicate), in a transaction negotiated by Jack Stein of L. V."
+ },
+ "heights": {
+  "layout": 47.0,
+  "osm": 49.3
+ }
+}

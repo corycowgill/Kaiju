@@ -1,0 +1,46 @@
+{
+ "building": "b979",
+ "name": "",
+ "osmRef": "way/265296140",
+ "layout": {
+  "xz": [
+   -157.1,
+   120.8
+  ],
+  "heightM": 55.5,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -26.0,
+    -31.0
+   ],
+   [
+    -40.5,
+    -5.0
+   ],
+   [
+    26.0,
+    32.0
+   ],
+   [
+    41.0,
+    5.5
+   ]
+  ],
+  "areaM2": 2294
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "315",
+  "addr:street": "West 39th Street",
+  "building": "yes",
+  "height": "61.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 55.5,
+  "osm": 61.0
+ }
+}

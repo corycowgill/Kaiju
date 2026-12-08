@@ -1,0 +1,287 @@
+{
+ "building": "b208",
+ "name": "Hilton New York Midtown",
+ "osmRef": "way/145427087",
+ "layout": {
+  "xz": [
+   55.5,
+   -21.5
+  ],
+  "heightM": 147.5,
+  "levels": 41,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -76.5,
+    -8.0
+   ],
+   [
+    47.0,
+    60.5
+   ],
+   [
+    76.0,
+    7.5
+   ],
+   [
+    -44.0,
+    -59.0
+   ],
+   [
+    -58.5,
+    -32.5
+   ],
+   [
+    -62.0,
+    -34.5
+   ]
+  ],
+  "areaM2": 8407
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hilton New York Midtown",
+  "addr:housenumber": "1335",
+  "addr:street": "6th Avenue",
+  "building": "yes",
+  "height": "20",
+  "start_date": "1963",
+  "building:colour": "beige",
+  "roof:shape": "flat",
+  "wikidata": "Q2632341",
+  "wikipedia": "en:New York Hilton Midtown",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/1163061126",
+   "poly": [
+    [
+     -44.87,
+     -58.36
+    ],
+    [
+     -51.0,
+     -47.36
+    ],
+    [
+     -59.59,
+     -32.46
+    ],
+    [
+     -61.73,
+     -33.64
+    ],
+    [
+     -76.39,
+     -6.83
+    ],
+    [
+     -56.1,
+     4.27
+    ],
+    [
+     -45.71,
+     9.94
+    ],
+    [
+     39.28,
+     57.06
+    ],
+    [
+     47.06,
+     61.38
+    ],
+    [
+     59.93,
+     38.08
+    ],
+    [
+     76.35,
+     8.38
+    ],
+    [
+     68.73,
+     4.18
+    ],
+    [
+     -3.11,
+     -35.48
+    ],
+    [
+     -16.17,
+     -42.67
+    ],
+    [
+     -26.84,
+     -48.57
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 8449,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292275926",
+   "poly": [
+    [
+     -44.87,
+     -58.36
+    ],
+    [
+     -50.71,
+     -61.56
+    ],
+    [
+     -54.2,
+     -55.25
+    ],
+    [
+     -77.15,
+     -14.05
+    ],
+    [
+     -80.03,
+     -8.79
+    ],
+    [
+     -76.39,
+     -6.83
+    ],
+    [
+     -61.73,
+     -33.64
+    ],
+    [
+     -59.59,
+     -32.46
+    ],
+    [
+     -51.0,
+     -47.36
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 319,
+   "roof_shape": "flat",
+   "colour": "black",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/145427088",
+   "poly": [
+    [
+     53.51,
+     9.89
+    ],
+    [
+     45.02,
+     24.8
+    ],
+    [
+     -58.23,
+     -31.74
+    ],
+    [
+     -49.73,
+     -46.66
+    ]
+   ],
+   "top": 148.0,
+   "min": 20.0,
+   "areaM2": 2020,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259909819",
+   "poly": [
+    [
+     54.8,
+     10.6
+    ],
+    [
+     53.51,
+     9.89
+    ],
+    [
+     45.02,
+     24.8
+    ],
+    [
+     46.3,
+     25.5
+    ]
+   ],
+   "top": 148.0,
+   "min": 20.0,
+   "areaM2": 25,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259909820",
+   "poly": [
+    [
+     -49.73,
+     -46.66
+    ],
+    [
+     -51.0,
+     -47.36
+    ],
+    [
+     -59.59,
+     -32.46
+    ],
+    [
+     -58.23,
+     -31.74
+    ]
+   ],
+   "top": 148.0,
+   "min": 20.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.04,
+ "partsTopM": 148.0,
+ "wikidata": {
+  "id": "Q2632341",
+  "label": "New York Hilton Midtown",
+  "description": "hotel in Manhattan, USA",
+  "year": "1963",
+  "architect": [
+   "William B. Tabler"
+  ],
+  "images": [
+   "Hilton NY sunny low jeh.jpg"
+  ],
+  "commonsCategory": "Hilton New York",
+  "enwiki": "New York Hilton Midtown"
+ },
+ "wikipedia": {
+  "title": "New York Hilton Midtown",
+  "infoboxImage": "USA-NYC-Hilton Hotel.jpg",
+  "infobox": {
+   "architect": "William B. Tabler ArchitectsHarrison & Abramovitz;",
+   "floor_count": "47"
+  },
+  "lead": "The New York Hilton Midtown is the largest hotel in New York City. The hotel is owned by Park Hotels & Resorts and managed by Hilton Worldwide. It has approximately 2,000 rooms and over of meeting space.\n\nThe 47-floor building, north of Rockefeller Center at Sixth Avenue and 53rd Street in Midtown Manhattan, has hosted every U.S. president since John F. Kennedy. The world's first handheld cell phone call was made in 1973 by hotel guest Martin Cooper, an engineer, in front of the hotel. Donald Trump delivered his 2016 United States presidential election victory speech at the hotel."
+ },
+ "heights": {
+  "layout": 147.5,
+  "osm": 20.0,
+  "parts": 148.0
+ }
+}

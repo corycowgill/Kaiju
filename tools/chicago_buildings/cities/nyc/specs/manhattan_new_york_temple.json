@@ -1,0 +1,68 @@
+{
+ "id": "manhattan_new_york_temple",
+ "building": "b466",
+ "name": "Manhattan New York Temple",
+ "address": "125 Columbus Avenue",
+ "replaces": [
+  "b466"
+ ],
+ "heightM": 110.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#d8d4c8",
+  "glass": "#2f353b",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     34.0,
+     -14.5
+    ],
+    [
+     -1.5,
+     -34.5
+    ],
+    [
+     -6.5,
+     -26.0
+    ],
+    [
+     -10.0,
+     -28.0
+    ],
+    [
+     -34.0,
+     14.5
+    ],
+    [
+     -7.0,
+     28.5
+    ],
+    [
+     7.5,
+     3.0
+    ],
+    [
+     20.0,
+     10.5
+    ]
+   ],
+   "min": 0,
+   "top": 110.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/160143935",
+  "Wikidata Q3844902",
+  "Wikipedia: Manhattan New York Temple"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

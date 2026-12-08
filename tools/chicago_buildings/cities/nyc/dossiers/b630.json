@@ -1,0 +1,50 @@
+{
+ "building": "b630",
+ "name": "",
+ "osmRef": "way/269233878",
+ "layout": {
+  "xz": [
+   -25.3,
+   -338.1
+  ],
+  "heightM": 80.0,
+  "levels": 22,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -9.5,
+    37.0
+   ],
+   [
+    26.5,
+    -28.0
+   ],
+   [
+    9.5,
+    -37.5
+   ],
+   [
+    -26.0,
+    27.5
+   ]
+  ],
+  "areaM2": 1428
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "194",
+  "addr:street": "Amsterdam Avenue",
+  "building": "apartments",
+  "height": "90",
+  "building:levels": "29",
+  "building:colour": "#C1B994",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 80.0,
+  "osm": 90.0
+ }
+}

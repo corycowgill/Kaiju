@@ -1,0 +1,245 @@
+{
+ "building": "b593",
+ "name": "Hippodrome Building",
+ "osmRef": "way/266170848",
+ "layout": {
+  "xz": [
+   2.5,
+   130.9
+  ],
+  "heightM": 83.5,
+  "levels": 23,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    46.5,
+    -9.0
+   ],
+   [
+    -17.5,
+    -44.5
+   ],
+   [
+    -46.5,
+    9.0
+   ],
+   [
+    17.0,
+    44.5
+   ]
+  ],
+  "areaM2": 4449
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hippodrome Building",
+  "addr:housenumber": "1120",
+  "addr:street": "6th Avenue",
+  "building": "yes",
+  "height": "30",
+  "start_date": "1952",
+  "building:colour": "#A6B5B1",
+  "building:material": "glass",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/266170848",
+   "poly": [
+    [
+     17.15,
+     45.23
+    ],
+    [
+     -46.62,
+     10.03
+    ],
+    [
+     -17.15,
+     -43.35
+    ],
+    [
+     46.61,
+     -8.15
+    ],
+    [
+     42.71,
+     -1.09
+    ],
+    [
+     38.38,
+     6.73
+    ],
+    [
+     25.23,
+     30.49
+    ],
+    [
+     21.26,
+     37.55
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 4439,
+   "roof_shape": "flat",
+   "colour": "#A6B5B1",
+   "material": "glass",
+   "roof_material": "concrete",
+   "name": "Hippodrome Building"
+  },
+  {
+   "osm": "way/281838695",
+   "poly": [
+    [
+     -19.32,
+     -24.97
+    ],
+    [
+     38.38,
+     6.73
+    ],
+    [
+     25.23,
+     30.49
+    ],
+    [
+     16.78,
+     25.85
+    ],
+    [
+     -24.36,
+     3.2
+    ],
+    [
+     -32.48,
+     -1.17
+    ]
+   ],
+   "top": 80.0,
+   "min": 30.0,
+   "areaM2": 1787,
+   "roof_shape": "flat",
+   "colour": "#A6B5B1",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281838684",
+   "poly": [
+    [
+     16.78,
+     25.85
+    ],
+    [
+     12.84,
+     32.83
+    ],
+    [
+     21.26,
+     37.55
+    ],
+    [
+     25.23,
+     30.49
+    ]
+   ],
+   "top": 35.0,
+   "min": 30.0,
+   "areaM2": 78,
+   "roof_shape": "flat",
+   "colour": "#A6B5B1",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281838686",
+   "poly": [
+    [
+     -32.48,
+     -1.17
+    ],
+    [
+     -36.36,
+     5.98
+    ],
+    [
+     -28.24,
+     10.35
+    ],
+    [
+     -24.36,
+     3.2
+    ]
+   ],
+   "top": 35.0,
+   "min": 30.0,
+   "areaM2": 75,
+   "roof_shape": "flat",
+   "colour": "#A6B5B1",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281838688",
+   "poly": [
+    [
+     -19.32,
+     -24.97
+    ],
+    [
+     -14.99,
+     -32.8
+    ],
+    [
+     42.71,
+     -1.09
+    ],
+    [
+     38.38,
+     6.73
+    ]
+   ],
+   "top": 35.0,
+   "min": 30.0,
+   "areaM2": 589,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281838692",
+   "poly": [
+    [
+     -16.52,
+     -21.17
+    ],
+    [
+     36.25,
+     7.83
+    ],
+    [
+     24.89,
+     28.34
+    ],
+    [
+     -27.88,
+     -0.65
+    ]
+   ],
+   "top": 87.0,
+   "min": 80.0,
+   "areaM2": 1412,
+   "roof_shape": "flat",
+   "colour": "#A6B5B1",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 87.0,
+ "heights": {
+  "layout": 83.5,
+  "osm": 30.0,
+  "parts": 87.0
+ }
+}

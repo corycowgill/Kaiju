@@ -1,0 +1,64 @@
+{
+ "id": "block_b739",
+ "building": "b739",
+ "name": "433 West 34th Street",
+ "address": "433 West 34th Street",
+ "replaces": [
+  "b739"
+ ],
+ "heightM": 67.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d0c6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.0,
+     -17.5
+    ],
+    [
+     -14.0,
+     -4.5
+    ],
+    [
+     -16.5,
+     -6.0
+    ],
+    [
+     -21.0,
+     2.0
+    ],
+    [
+     10.0,
+     19.0
+    ],
+    [
+     16.0,
+     8.0
+    ],
+    [
+     13.0,
+     6.5
+    ],
+    [
+     18.5,
+     -3.5
+    ]
+   ],
+   "min": 0,
+   "top": 67.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265258265"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

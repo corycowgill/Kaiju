@@ -1,0 +1,84 @@
+{
+ "building": "b1321",
+ "name": "Brill Building",
+ "osmRef": "way/266151940",
+ "layout": {
+  "xz": [
+   -27.7,
+   7.7
+  ],
+  "heightM": 42.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    1.0,
+    -21.0
+   ],
+   [
+    -3.0,
+    -14.5
+   ],
+   [
+    -9.5,
+    -18.5
+   ],
+   [
+    -24.5,
+    8.5
+   ],
+   [
+    5.5,
+    25.0
+   ],
+   [
+    22.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 1214
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Brill Building",
+  "addr:housenumber": "1619",
+  "addr:street": "Broadway",
+  "building": "commercial",
+  "height": "42.7",
+  "building:levels": "11",
+  "start_date": "1931",
+  "wikidata": "Q917034",
+  "wikipedia": "en:Brill Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q917034",
+  "label": "Brill Building",
+  "description": "office building in New York City",
+  "floors": [
+   11
+  ],
+  "year": "1931",
+  "images": [
+   "The Brill Building (54077164908).jpg"
+  ],
+  "commonsCategory": "Brill Building",
+  "enwiki": "Brill Building"
+ },
+ "wikipedia": {
+  "title": "Brill Building",
+  "infoboxImage": "The_Brill_Building_(54077164908).jpg",
+  "infobox": {
+   "floor_count": "11"
+  },
+  "lead": "The Brill Building is an office building at 1619 Broadway on 49th Street in the New York City borough of Manhattan, just north of Times Square and farther uptown from the historic musical Tin Pan Alley neighborhood. The Brill Building housed music industry offices and studios where some of the most popular American songs were written. It is considered to have been the center of the American music industry that dominated the pop charts in the early 1960s. \n\nIt was built in 1931 as the Alan E. Lefcourt Building, after the son of its builder Abraham E. Lefcourt, and designed by Victor Bark Jr. The building is 11 stories high and has about of rentable area.\n\nThe \"Brill\" name comes from Maurice Brill, a haberdasher who operated a store at street level and subsequently bought the building. The Brill Building was purchased by 1619 Broadway Realty LLC in June 2013 and subsequently renovated. A CVS Pharmacy opened on the building's first two floors in 2019.",
+  "sections": {
+   "Businesses at 1619 Broadway (Brill Building) and 1650 Broadway": "=== 1619 Broadway ===\n* Hill and Range Songs\n* Elvis Presley Music\n* Broadway Video\n* Postworks LLC/Orbit Digital\n* Famous Music\n* Fiesta Records\n* Coed Records, Inc.\n* Mills Music\n* Clock Records\n* Southern Music\n* Red Bird Records\n* TM Music\n* SoundOne (primarily film sound editing) and Sound Mixers (sound studio for jingles and music albums)\n* Helios Music/Glamorous Music\n* KMA Music\n* New Vision Communications\n* Paul Simon Music\n* Key Brand Entertainment\n* Maggie Vision Productions\n* Alexa Management – President/CEO – Shafi Khan\n* TSQ LLC\n* Mission Big\n* Studio Center"
+  }
+ },
+ "heights": {
+  "layout": 42.5,
+  "osm": 42.7
+ }
+}

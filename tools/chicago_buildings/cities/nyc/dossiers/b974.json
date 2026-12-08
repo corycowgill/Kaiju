@@ -1,0 +1,78 @@
+{
+ "building": "b974",
+ "name": "",
+ "osmRef": "way/266894245",
+ "layout": {
+  "xz": [
+   278.6,
+   -232.2
+  ],
+  "heightM": 56.0,
+  "levels": 16,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    18.0,
+    -4.0
+   ],
+   [
+    -6.5,
+    -17.5
+   ],
+   [
+    -10.5,
+    -10.5
+   ],
+   [
+    -6.5,
+    -8.0
+   ],
+   [
+    -11.5,
+    0.5
+   ],
+   [
+    -15.5,
+    -1.5
+   ],
+   [
+    -18.5,
+    4.0
+   ],
+   [
+    6.5,
+    17.5
+   ],
+   [
+    10.0,
+    11.5
+   ],
+   [
+    5.5,
+    9.0
+   ],
+   [
+    10.0,
+    0.0
+   ],
+   [
+    14.5,
+    2.5
+   ]
+  ],
+  "areaM2": 596
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "4",
+  "addr:street": "East 72nd Street",
+  "building": "apartments",
+  "height": "56.1"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 56.0,
+  "osm": 56.1
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "building": "b1460",
+ "name": "Gertrude Rhinelander Waldo House",
+ "osmRef": "way/266894288",
+ "layout": {
+  "xz": [
+   301.7,
+   -218.9
+  ],
+  "heightM": 37.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    37.5,
+    4.0
+   ],
+   [
+    -17.5,
+    -28.0
+   ],
+   [
+    -22.0,
+    -29.0
+   ],
+   [
+    -25.0,
+    -27.0
+   ],
+   [
+    -34.0,
+    -7.5
+   ],
+   [
+    -37.0,
+    -5.0
+   ],
+   [
+    -37.0,
+    -2.0
+   ],
+   [
+    -25.0,
+    5.0
+   ],
+   [
+    -24.0,
+    3.0
+   ],
+   [
+    -20.5,
+    4.5
+   ],
+   [
+    -19.0,
+    1.5
+   ],
+   [
+    -4.5,
+    9.5
+   ],
+   [
+    2.5,
+    -3.5
+   ],
+   [
+    5.5,
+    -2.0
+   ],
+   [
+    -1.5,
+    11.0
+   ],
+   [
+    10.0,
+    17.5
+   ],
+   [
+    17.0,
+    4.5
+   ],
+   [
+    20.0,
+    6.0
+   ],
+   [
+    22.5,
+    1.0
+   ],
+   [
+    13.0,
+    19.5
+   ],
+   [
+    25.0,
+    26.0
+   ]
+  ],
+  "areaM2": 1775
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Gertrude Rhinelander Waldo House",
+  "building": "retail",
+  "height": "24.4",
+  "wikidata": "Q7320574",
+  "wikipedia": "en:Gertrude Rhinelander Waldo House"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7320574",
+  "label": "Gertrude Rhinelander Waldo House",
+  "description": "historic house in Manhattan, New York",
+  "year": "1898",
+  "architect": [
+   "Kimball & Thompson"
+  ],
+  "style": [
+   "Renaissance Revival architecture"
+  ],
+  "images": [
+   "Gertrude Rhinelander Waldo House 867 Madison Avenue.jpg"
+  ],
+  "commonsCategory": "Gertrude Rhinelander Waldo House",
+  "enwiki": "Gertrude Rhinelander Waldo House"
+ },
+ "wikipedia": {
+  "title": "Gertrude Rhinelander Waldo House",
+  "infoboxImage": "Gertrude Rhinelander Waldo House - 2026 (55515226141).jpg",
+  "infobox": {
+   "architect": "Kimball & Thompson",
+   "architectural_style": "French Renaissance",
+   "floor_count": "4",
+   "completion_date": "1898"
+  },
+  "lead": "e Ralph Lauren accessory and clothing company in the 1980s. The mansion is a New York City designated landmark and on the National Register of Historic Places.\nThe Gertrude Rhinelander Waldo House is four and a half stories tall and has a limestone facade modeled on a French château. Although storefront windows have been installed on the ground story over the years, the upper stories retain decorative details such as ornamental carvings and round-arched windows. The red roof contains various stone and copper dormers as well. The original interiors of the building are very poorly documented, as it was abandoned upon completion; the second story had various communal rooms, while the third and fourth stories originally had bedrooms. The interior layout has been significantly altered over the years, and few of the original interior plans and decorations survive.\nWaldo bought the site in 1882 but did not develop it for more than a decade. Waldo refused to move into the house for unknown reasons, and she also refused to maintain, rent out, or sell the building. The Dime Savings Bank of New York took ownership in 1912, and two developers attempted to build apartments on the site in the 1910s. The building was partially converted to commercial use in 1920, when the antique dealer Olivotti & Company moved into the lower stories. Through the early 1980s, the building was sold several more times and hosted various commercial and residential tenants. In 1984, the designer Ralph Lauren leased the building and had it renovated to serve as the flagship store of his company, which opened in 1986. Ralph Lauren has been the mansion's sole tenant since then, though the house was sold several more times after Ralph Lauren moved in. The building became a Ralph Lauren menswear store in 2010.",
+  "sections": {
+   "Architecture": "The Gertrude Rhinelander Waldo House is four and a half stories tall. Kimball & Thompson were credited with the design of the house. According to a photo caption published when the house was nearly complete, a local designer with the firm, Alexander Mackintosh, was responsible for most of the work. The mansion was designed in a Francois I style and was modeled on the châteaux of the Loire Valley in France. It is alternatively known as the Rhinelander Mansion.\n=== Exterior ===\nThe mansion has a limestone facade. Among the decorative details are ornamental carvings and round-arched windows in the French Renaissance style, which are concentrated on the upper stories. The roof is red and contains a copper cresting, as well as various dormers and finials.",
+   "Awards and design influence": "Following the house's 1986 renovation, the Friends of the Upper East Side Historic District gave Lauren an award in 1986. The New York Landmarks Conservancy gave the house itself an award for \"outstanding commercial renovation\" in 1988. The design of the Rhinelander Mansion inspired that of another Polo Ralph Lauren store on Michigan Avenue in Chicago, although the Chicago store was , nearly twice the Rhinelander Mansion's size. The arrangement of other Polo Ralph Lauren locations in London, Paris, Moscow, Tokyo, and Milan were based on the layout of the Rhinelander Mansion store as well. 888 Madison Avenue, immediately to the west, was inspired by the designs of the Rhinelander Mansion and the nearby James B. Duke and Henry Clay Frick mansions."
+  }
+ },
+ "heights": {
+  "layout": 37.5,
+  "osm": 24.4
+ }
+}

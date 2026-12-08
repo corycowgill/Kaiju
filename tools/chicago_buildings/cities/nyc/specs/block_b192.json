@@ -1,0 +1,107 @@
+{
+ "id": "block_b192",
+ "building": "b192",
+ "name": "300 Madison Avenue",
+ "address": "300 Madison Avenue",
+ "replaces": [
+  "b192"
+ ],
+ "heightM": 175.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#b9ad98",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.97,
+     5.0
+    ],
+    [
+     -22.01,
+     -7.51
+    ],
+    [
+     -19.64,
+     -11.77
+    ],
+    [
+     -9.46,
+     -30.07
+    ],
+    [
+     38.4,
+     -3.64
+    ],
+    [
+     18.88,
+     31.43
+    ]
+   ],
+   "min": 0.0,
+   "top": 175.0
+  },
+  {
+   "poly": [
+    [
+     -6.26,
+     -35.6
+    ],
+    [
+     -9.46,
+     -30.07
+    ],
+    [
+     -19.64,
+     -11.77
+    ],
+    [
+     -22.01,
+     -7.51
+    ],
+    [
+     -34.14,
+     -14.19
+    ],
+    [
+     -38.73,
+     -5.92
+    ],
+    [
+     -46.0,
+     7.15
+    ],
+    [
+     -46.75,
+     8.48
+    ],
+    [
+     18.65,
+     44.59
+    ],
+    [
+     46.85,
+     -6.12
+    ],
+    [
+     15.49,
+     -23.59
+    ]
+   ],
+   "min": 0.0,
+   "top": 42.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/148457887",
+  "Wikidata Q43864717"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

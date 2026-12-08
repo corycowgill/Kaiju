@@ -1,0 +1,102 @@
+{
+ "building": "b1416",
+ "name": "Soori High Line",
+ "osmRef": "way/264656554",
+ "layout": {
+  "xz": [
+   -334.1,
+   215.6
+  ],
+  "heightM": 39.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -53.5,
+    -21.5
+   ],
+   [
+    -41.5,
+    -14.0
+   ],
+   [
+    -41.5,
+    -11.5
+   ],
+   [
+    -36.0,
+    -9.0
+   ],
+   [
+    -34.0,
+    -10.0
+   ],
+   [
+    -16.5,
+    2.0
+   ],
+   [
+    -14.0,
+    1.0
+   ],
+   [
+    -1.5,
+    10.0
+   ],
+   [
+    1.0,
+    8.0
+   ],
+   [
+    32.5,
+    25.5
+   ],
+   [
+    30.5,
+    32.0
+   ],
+   [
+    44.0,
+    39.0
+   ],
+   [
+    47.0,
+    33.0
+   ],
+   [
+    46.0,
+    31.0
+   ],
+   [
+    49.0,
+    29.5
+   ],
+   [
+    56.5,
+    16.0
+   ],
+   [
+    -44.0,
+    -39.0
+   ]
+  ],
+  "areaM2": 2466
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Soori High Line",
+  "addr:housenumber": "522",
+  "addr:street": "West 29th Street",
+  "building": "residential",
+  "height": "41.1",
+  "building:levels": "11",
+  "building:colour": "#575038",
+  "building:material": "glass"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.0,
+  "osm": 41.1
+ }
+}

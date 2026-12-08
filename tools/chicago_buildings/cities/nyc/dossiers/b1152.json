@@ -1,0 +1,72 @@
+{
+ "building": "b1152",
+ "name": "NYU Langone Ambulatory Care West Side",
+ "osmRef": "way/265329518",
+ "layout": {
+  "xz": [
+   -62.9,
+   -65.5
+  ],
+  "heightM": 49.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -13.5,
+    -22.0
+   ],
+   [
+    -27.0,
+    3.0
+   ],
+   [
+    11.0,
+    22.5
+   ],
+   [
+    18.5,
+    12.0
+   ],
+   [
+    16.0,
+    10.5
+   ],
+   [
+    18.0,
+    7.5
+   ],
+   [
+    20.5,
+    9.0
+   ],
+   [
+    26.0,
+    -3.0
+   ],
+   [
+    4.0,
+    -15.5
+   ],
+   [
+    2.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 1274
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "NYU Langone Ambulatory Care West Side",
+  "addr:housenumber": "355",
+  "addr:street": "West 52nd Street",
+  "building": "yes",
+  "height": "33.1",
+  "amenity": "clinic"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 49.5,
+  "osm": 33.1
+ }
+}

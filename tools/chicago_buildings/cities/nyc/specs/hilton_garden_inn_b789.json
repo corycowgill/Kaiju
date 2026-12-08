@@ -1,0 +1,167 @@
+{
+ "id": "hilton_garden_inn_b789",
+ "building": "b789",
+ "name": "Hilton Garden Inn",
+ "address": "237 West 54th Street",
+ "replaces": [
+  "b789"
+ ],
+ "heightM": 64.5,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.79,
+     6.39
+    ],
+    [
+     10.77,
+     -10.09
+    ],
+    [
+     18.02,
+     -6.16
+    ],
+    [
+     9.05,
+     10.32
+    ]
+   ],
+   "min": 0.0,
+   "top": 104.0
+  },
+  {
+   "poly": [
+    [
+     -1.32,
+     12.09
+    ],
+    [
+     1.79,
+     6.39
+    ],
+    [
+     9.05,
+     10.32
+    ],
+    [
+     5.94,
+     16.01
+    ]
+   ],
+   "min": 0.0,
+   "top": 94.0
+  },
+  {
+   "poly": [
+    [
+     16.6,
+     14.39
+    ],
+    [
+     20.13,
+     7.98
+    ],
+    [
+     23.02,
+     2.72
+    ],
+    [
+     25.62,
+     -2.0
+    ],
+    [
+     18.02,
+     -6.16
+    ],
+    [
+     10.77,
+     -10.09
+    ],
+    [
+     4.55,
+     -13.5
+    ],
+    [
+     3.43,
+     -14.1
+    ],
+    [
+     -5.65,
+     2.38
+    ],
+    [
+     1.79,
+     6.39
+    ],
+    [
+     9.05,
+     10.32
+    ]
+   ],
+   "min": 0.0,
+   "top": 94.0
+  },
+  {
+   "poly": [
+    [
+     1.79,
+     6.39
+    ],
+    [
+     -5.65,
+     2.38
+    ],
+    [
+     -8.74,
+     8.07
+    ],
+    [
+     -1.32,
+     12.09
+    ]
+   ],
+   "min": 0.0,
+   "top": 57.0
+  },
+  {
+   "poly": [
+    [
+     5.94,
+     16.01
+    ],
+    [
+     13.49,
+     20.1
+    ],
+    [
+     16.28,
+     14.93
+    ],
+    [
+     16.6,
+     14.39
+    ],
+    [
+     9.05,
+     10.32
+    ]
+   ],
+   "min": 0.0,
+   "top": 57.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/282860708"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

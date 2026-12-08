@@ -1,0 +1,58 @@
+{
+ "id": "block_b702",
+ "building": "b702",
+ "name": "45 East 53rd Street",
+ "address": "45 East 53rd Street",
+ "replaces": [
+  "b702"
+ ],
+ "heightM": 86.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c8c0b0",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.0,
+     3.0
+    ],
+    [
+     17.0,
+     -25.5
+    ],
+    [
+     2.5,
+     -33.5
+    ],
+    [
+     -27.0,
+     19.5
+    ],
+    [
+     -2.0,
+     33.5
+    ],
+    [
+     11.5,
+     8.5
+    ]
+   ],
+   "min": 0,
+   "top": 86.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266010319"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

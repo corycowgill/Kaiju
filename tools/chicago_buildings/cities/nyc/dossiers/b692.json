@@ -1,0 +1,404 @@
+{
+ "building": "b692",
+ "name": "500 Park Tower",
+ "osmRef": "way/293845977",
+ "layout": {
+  "xz": [
+   208.6,
+   -29.6
+  ],
+  "heightM": 73.0,
+  "levels": 20,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    31.0,
+    9.5
+   ],
+   [
+    35.0,
+    11.5
+   ],
+   [
+    45.0,
+    -6.0
+   ],
+   [
+    11.5,
+    -24.5
+   ],
+   [
+    4.0,
+    -11.5
+   ],
+   [
+    1.5,
+    -12.5
+   ],
+   [
+    -10.0,
+    9.5
+   ],
+   [
+    -20.5,
+    3.5
+   ],
+   [
+    -13.5,
+    -10.5
+   ],
+   [
+    -26.5,
+    -18.0
+   ],
+   [
+    -34.0,
+    -4.5
+   ],
+   [
+    -38.0,
+    -7.0
+   ],
+   [
+    -45.0,
+    6.5
+   ],
+   [
+    18.5,
+    42.0
+   ],
+   [
+    33.5,
+    15.0
+   ],
+   [
+    29.5,
+    13.0
+   ]
+  ],
+  "areaM2": 2892
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "500 Park Tower",
+  "addr:housenumber": "500",
+  "addr:street": "Park Avenue",
+  "building": "office",
+  "start_date": "1984",
+  "wikidata": "Q19759763"
+ },
+ "parts": [
+  {
+   "osm": "way/293845975",
+   "poly": [
+    [
+     4.39,
+     -10.73
+    ],
+    [
+     0.79,
+     -12.73
+    ],
+    [
+     9.8,
+     -28.86
+    ],
+    [
+     -0.92,
+     -34.8
+    ],
+    [
+     -0.32,
+     -35.86
+    ],
+    [
+     5.83,
+     -32.49
+    ],
+    [
+     13.99,
+     -27.9
+    ],
+    [
+     11.66,
+     -23.74
+    ],
+    [
+     9.32,
+     -19.55
+    ]
+   ],
+   "top": 135.0,
+   "min": 0.0,
+   "areaM2": 96,
+   "roof_shape": "flat",
+   "colour": "#9F8B77",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293845971",
+   "poly": [
+    [
+     4.39,
+     -10.73
+    ],
+    [
+     4.21,
+     -10.42
+    ],
+    [
+     11.16,
+     -6.57
+    ],
+    [
+     16.26,
+     -15.7
+    ],
+    [
+     9.32,
+     -19.55
+    ]
+   ],
+   "top": 127.0,
+   "min": 0.0,
+   "areaM2": 83,
+   "roof_shape": "flat",
+   "colour": "#BDC1C4",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293845976",
+   "poly": [
+    [
+     -2.57,
+     -4.08
+    ],
+    [
+     1.73,
+     -11.82
+    ],
+    [
+     4.21,
+     -10.42
+    ],
+    [
+     27.67,
+     2.49
+    ],
+    [
+     23.36,
+     10.23
+    ],
+    [
+     21.19,
+     9.03
+    ],
+    [
+     9.91,
+     2.81
+    ],
+    [
+     -2.04,
+     -3.79
+    ]
+   ],
+   "top": 56.3,
+   "min": 0.0,
+   "areaM2": 262,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293845966",
+   "poly": [
+    [
+     9.52,
+     -19.91
+    ],
+    [
+     4.21,
+     -10.42
+    ],
+    [
+     1.73,
+     -11.82
+    ],
+    [
+     -2.57,
+     -4.08
+    ],
+    [
+     -2.04,
+     -3.79
+    ],
+    [
+     9.91,
+     2.81
+    ],
+    [
+     21.19,
+     9.03
+    ],
+    [
+     23.36,
+     10.23
+    ],
+    [
+     29.41,
+     13.73
+    ],
+    [
+     31.28,
+     10.38
+    ],
+    [
+     38.94,
+     -3.83
+    ]
+   ],
+   "top": 46.0,
+   "min": 0.0,
+   "areaM2": 691,
+   "roof_shape": "flat",
+   "colour": "#BDC1C4",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293845967",
+   "poly": [
+    [
+     34.4,
+     8.1
+    ],
+    [
+     35.31,
+     8.61
+    ],
+    [
+     34.8,
+     9.53
+    ],
+    [
+     33.88,
+     9.02
+    ]
+   ],
+   "top": 6.0,
+   "min": 0.0,
+   "areaM2": 1,
+   "roof_shape": "flat",
+   "colour": "#BDC1C4",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293845969",
+   "poly": [
+    [
+     40.2,
+     -2.85
+    ],
+    [
+     41.11,
+     -2.34
+    ],
+    [
+     40.6,
+     -1.41
+    ],
+    [
+     39.68,
+     -1.92
+    ]
+   ],
+   "top": 6.0,
+   "min": 0.0,
+   "areaM2": 1,
+   "roof_shape": "flat",
+   "colour": "#BDC1C4",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293845973",
+   "poly": [
+    [
+     31.28,
+     10.38
+    ],
+    [
+     38.94,
+     -3.83
+    ],
+    [
+     9.52,
+     -19.91
+    ],
+    [
+     11.66,
+     -23.74
+    ],
+    [
+     44.96,
+     -5.2
+    ],
+    [
+     35.1,
+     12.51
+    ]
+   ],
+   "top": 40.0,
+   "min": 6.0,
+   "areaM2": 234,
+   "roof_shape": "flat",
+   "colour": "#BDC1C4",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.39,
+ "partsTopM": 135.0,
+ "wikidata": {
+  "id": "Q19759763",
+  "label": "500 Park Tower",
+  "description": "building in New York City, New York, United States",
+  "floors": [
+   40
+  ],
+  "year": "1960",
+  "style": [
+   "postmodern architecture"
+  ],
+  "images": [
+   "500 Park Avenue.JPG"
+  ],
+  "commonsCategory": "500 Park Avenue",
+  "enwiki": "500 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "500 Park Avenue",
+  "infoboxImage": "500 Park Avenue - Full (55282695182).jpg",
+  "infobox": {
+   "architect": "{{Indented_plainlist|",
+   "architecture_firm": "| main_contractor =",
+   "architectural_style": "International Style",
+   "floor_count": "40",
+   "completion_date": "1960",
+   "material": "| size ="
+  },
+  "lead": "the 11-story Pepsi-Cola Building and the 40-story 500 Park Tower. The original Pepsi-Cola Building along Park Avenue was constructed from 1958 to 1960 and designed by Gordon Bunshaft and Natalie de Blois of Skidmore, Owings and Merrill (SOM). The tower along 59th Street was constructed between 1981 and 1984 to designs by James Stewart Polshek & Partners.\nThe old Pepsi-Cola Building was designed in the International Style with a curtain wall made of glass and aluminum. The second through tenth stories slightly overhang a plaza at ground level, while the eleventh floor contained a company penthouse. Inside, the original building's lobby was initially used as an exhibition space, while the upper stories contained offices. 500 Park Tower contains a facade made of thermal black granite, as well as glass and aluminum. Inside 500 Park Tower, the first eleven floors contain office space that extends into the original building, while the upper floors contain 56 residential condominiums.\nThe original structure was the headquarters of the Pepsi-Cola Company from its construction until 1967 and was initially owned by the John Hancock Mutual Insurance Company. It then served as the headquarters of Olivetti S.p.A. until 1978, when it was successively resold to Peter Kalikow, Securities Groups, and then the Equitable Life Assurance Society. The original building was occupied by the Amsterdam and Rotterdam Bank (later ABN AMRO) starting in 1982, and 500 Park Tower was concurrently developed to the west. In 1995, the New York City Landmarks Preservation Commission designated the Pepsi-Cola Building as a New York City landmark. Other companies such as The Walt Disney Company have taken space in the building since the 1990s. SL Green bought the original portion of 500 Park Avenue in 2024.",
+  "sections": {
+   "Architecture": "The original 11-story structure at the corner of Park Avenue and 59th Street was designed by Gordon Bunshaft and Natalie de Blois of Skidmore, Owings and Merrill (SOM), with de Blois as main designer. The original structure was built as the headquarters of the Pepsi-Cola Company and was formerly known as the Pepsi-Cola Building, Olivetti Building, and ABM-Amro Bank Building. 500 Park Tower along 59th Street was designed by Ennead Architects (then known as James Stewart Polshek & Partners). The tower is tall and is alternately described as containing 40 stories or 41 stories.",
+   "Original building": "The original building is eleven stories tall and largely retains its initial configuration, with a facade designed as a glass curtain wall. Pepsi had small office requirements, similar to the tenants of Lever House and the Manufacturers Trust Company Building, both of which SOM had previously designed. The base is set several feet behind the upper stories to give the impression that the office stories were a tower. According to de Blois, she had come up with the concept of the Pepsi-Cola Building as a glass box, while Bunshaft was responsible for arranging the structural columns to create this effect. It was designed under the 1916 Zoning Resolution and constructed just before the zoning regulations were changed. In practice, the original building was designed as a \"base without a tower\", as described by architectural writer Robert A. M. Stern. The original building's low height allowed SOM to avoid using overscaled design features and to use as few design components as possible.\nThe original structure is surrounded by a plaza with granite pavement, which reaches the curb on both Park Avenue and 59th Street. The plaza is at sidewalk level on Park Avenue and is four steps higher than the western end of the site on 59th Street, giving the impression that the plaza is a podium. The plaza's pavement dates from the 1980s when 500 Park Tower was built. The granite plaza extends in front of 500 Park Tower. The eastern end of the plaza contains a stainless steel cube. At the western ",
+   "Facade": "The ground story is recessed from Park Avenue and from 59th Street, while the second through 10th floors are recessed from 59th Street. The ground-story wall consists of nearly full-height glass windows within stainless steel frames, which are set atop a granite sill. Several revolving doors are set within these windows on both Park Avenue and 59th Street. As originally designed, the revolving doors were lighted. Five groups of two reinforced-concrete columns cantilever the second through 10th stories above the lobby and part of the surrounding plaza, extending outward from the facade.\nThe second through 10th stories are composed of a curtain-wall facade. There are five bays of windows along the facade's Park Avenue (eastern) elevation and nine bays along the 59th Street (northern) elevation. The panels generally measure about thick, tall, and wide. These glass panes were the largest available when the Pepsi-Cola Building was constructed. They were so large that they had to be stored inside the different stories of the building before installation. Neoprene strips were placed around the perimeters of each window pane, which was then coated into place with mastic. Vertical aluminum mullions protrude from between each bay and double as guide rails for window-washing equipment. The horizontal anodized aluminum spandrels between each story measure thick and are flush with the glass panes. At night, the curtain wall appeared to be illuminated by the interior lighting scheme.\nThe s"
+  }
+ },
+ "heights": {
+  "layout": 73.0,
+  "parts": 135.0
+ }
+}

@@ -1,0 +1,329 @@
+{
+ "building": "b361",
+ "name": "NYU Langone Ambulatory Care Center",
+ "osmRef": "way/144177848",
+ "layout": {
+  "xz": [
+   135.6,
+   316.1
+  ],
+  "heightM": 117.0,
+  "levels": 33,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    32.0,
+    -3.0
+   ],
+   [
+    26.0,
+    -6.5
+   ],
+   [
+    27.0,
+    -8.0
+   ],
+   [
+    -1.0,
+    -23.5
+   ],
+   [
+    -3.5,
+    -18.0
+   ],
+   [
+    -3.0,
+    -22.0
+   ],
+   [
+    -8.5,
+    -25.0
+   ],
+   [
+    -10.0,
+    -21.5
+   ],
+   [
+    -16.5,
+    -25.0
+   ],
+   [
+    -26.0,
+    -8.0
+   ],
+   [
+    -19.5,
+    -4.5
+   ],
+   [
+    -23.0,
+    2.0
+   ],
+   [
+    -16.0,
+    6.0
+   ],
+   [
+    -13.5,
+    11.5
+   ],
+   [
+    -6.0,
+    19.0
+   ],
+   [
+    10.5,
+    20.5
+   ],
+   [
+    17.0,
+    24.0
+   ]
+  ],
+  "areaM2": 1732
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "NYU Langone Ambulatory Care Center",
+  "addr:housenumber": "240",
+  "addr:street": "East 38th Street",
+  "building": "yes",
+  "wikipedia": "en:240 East 38th Street",
+  "amenity": "clinic"
+ },
+ "parts": [
+  {
+   "osm": "way/259046989",
+   "poly": [
+    [
+     -16.24,
+     -24.29
+    ],
+    [
+     -9.97,
+     -20.78
+    ],
+    [
+     -4.68,
+     -17.88
+    ],
+    [
+     1.59,
+     -14.45
+    ],
+    [
+     -8.09,
+     3.07
+    ],
+    [
+     -14.66,
+     -0.52
+    ],
+    [
+     -19.76,
+     -3.32
+    ],
+    [
+     -25.88,
+     -6.9
+    ]
+   ],
+   "top": 117.0,
+   "min": 0.0,
+   "areaM2": 407,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259046985",
+   "poly": [
+    [
+     -4.68,
+     -17.88
+    ],
+    [
+     -3.03,
+     -20.96
+    ],
+    [
+     -1.28,
+     -24.31
+    ],
+    [
+     4.51,
+     -23.34
+    ],
+    [
+     15.67,
+     -21.48
+    ],
+    [
+     27.76,
+     -8.06
+    ],
+    [
+     26.62,
+     -6.01
+    ],
+    [
+     10.39,
+     22.25
+    ],
+    [
+     9.45,
+     23.94
+    ],
+    [
+     -7.5,
+     20.51
+    ],
+    [
+     -15.65,
+     11.96
+    ],
+    [
+     -19.38,
+     8.05
+    ],
+    [
+     -18.03,
+     5.56
+    ],
+    [
+     -14.66,
+     -0.52
+    ],
+    [
+     -8.09,
+     3.07
+    ],
+    [
+     1.59,
+     -14.45
+    ]
+   ],
+   "top": 112.0,
+   "min": 0.0,
+   "areaM2": 1258,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259046986",
+   "poly": [
+    [
+     26.62,
+     -6.01
+    ],
+    [
+     10.39,
+     22.25
+    ],
+    [
+     16.63,
+     25.69
+    ],
+    [
+     27.55,
+     5.98
+    ],
+    [
+     32.38,
+     -2.84
+    ]
+   ],
+   "top": 107.0,
+   "min": 0.0,
+   "areaM2": 224,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259046987",
+   "poly": [
+    [
+     -3.03,
+     -20.96
+    ],
+    [
+     -4.68,
+     -17.88
+    ],
+    [
+     -9.97,
+     -20.78
+    ],
+    [
+     -8.35,
+     -23.86
+    ]
+   ],
+   "top": 107.0,
+   "min": 0.0,
+   "areaM2": 21,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259046988",
+   "poly": [
+    [
+     -18.03,
+     5.56
+    ],
+    [
+     -14.66,
+     -0.52
+    ],
+    [
+     -19.76,
+     -3.32
+    ],
+    [
+     -23.13,
+     2.76
+    ],
+    [
+     -18.13,
+     5.51
+    ]
+   ],
+   "top": 107.0,
+   "min": 0.0,
+   "areaM2": 40,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.13,
+ "partsTopM": 117.0,
+ "wikipedia": {
+  "title": "240 East 38th Street",
+  "infoboxImage": "240 E 38th St (13548).jpg",
+  "infobox": {
+   "architecture_firm": "Kahn & Jacobs",
+   "architectural_style": "Modern",
+   "floor_count": "24",
+   "completion_date": "1967"
+  },
+  "lead": "240 East 38th Street is a 24-story commercial building in the Murray Hill neighborhood of Manhattan in New York City. Located between Second and Third avenues with frontages on both East 37th and 38th streets, the building was completed in 1967 as an office and communication center for The New York Telephone Company. The hexagonal-shaped skyscraper was the first project to leverage 1965 revisions to the city's 1961 Zoning Resolution, which had previously required buildings to have walls parallel to the street line. In 2010, Verizon New York converted the building to office condominiums. The building has primarily housed an ambulatory care center operated by NYU Langone Health since 2012.",
+  "sections": {
+   "Architecture": "According to architect Robert Allan Jacobs of Kahn & Jacobs, their client \"wanted something better than the usual institutional building\" and if they had \"conformed with the original zoning regulations they would have produced a 'ghastly looking' building\". The firm's desire to create a \"distinctive design\" with an angular facade shaped like the prow of a ship is what prompted them to propose changes to the city's zoning regulations. The side walls of the building are clad in limestone and the angular portion of the facade has alternating columns of black granite strips and windows tinted in bronze with black aluminum framing. The north and south sides of the building each contained a landscaped plaza having a depth of and a width of .\nIn a 1975 article about the city's telephone company buildings, The New York Times architecture critic Paul Goldberger described Kahn & Jacob's design on East 37th Street as \"a decent equipment building\" and set it above \"a number of buildings that can only be described as dreadful\" including 375 Pearl Street, 811 Tenth Avenue and 1095 Avenue of the Americas. Robert A. M. Stern and the co-authors of his 1995 book New York 1960 described the building's design as \"otherwise banal, and it offered no real direction for a renewal of architectural aesthetics or an improved urbanism.\""
+  }
+ },
+ "heights": {
+  "layout": 117.0,
+  "parts": 117.0
+ }
+}

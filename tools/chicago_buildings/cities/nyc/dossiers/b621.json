@@ -1,0 +1,97 @@
+{
+ "building": "b621",
+ "name": "The Brevard",
+ "osmRef": "way/265461403",
+ "layout": {
+  "xz": [
+   273.6,
+   81.3
+  ],
+  "heightM": 81.0,
+  "levels": 23,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -24.5,
+    16.0
+   ],
+   [
+    -1.0,
+    29.5
+   ],
+   [
+    24.5,
+    -16.0
+   ],
+   [
+    8.0,
+    -25.5
+   ],
+   [
+    -7.0,
+    2.0
+   ],
+   [
+    -10.0,
+    4.0
+   ],
+   [
+    -16.0,
+    0.5
+   ]
+  ],
+  "areaM2": 1133
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Brevard",
+  "alt_name": "Brevard Apartments",
+  "addr:housenumber": "245",
+  "addr:street": "East 54th Street",
+  "building": "apartments",
+  "height": "81.2",
+  "building:levels": "30",
+  "start_date": "1981",
+  "building:colour": "#7A6E60",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/280191084",
+   "poly": [
+    [
+     -2.06,
+     2.29
+    ],
+    [
+     6.08,
+     6.75
+    ],
+    [
+     -0.96,
+     19.52
+    ],
+    [
+     -9.11,
+     15.07
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 135,
+   "roof_shape": "flat",
+   "colour": "#7A6E60",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.12,
+ "partsTopM": 90.0,
+ "heights": {
+  "layout": 81.0,
+  "osm": 81.2,
+  "parts": 90.0
+ }
+}

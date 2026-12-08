@@ -1,0 +1,62 @@
+{
+ "building": "b1434",
+ "name": "",
+ "osmRef": "way/265353670",
+ "layout": {
+  "xz": [
+   -55.3,
+   -161.9
+  ],
+  "heightM": 38.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -29.5,
+    -33.5
+   ],
+   [
+    -44.0,
+    -7.0
+   ],
+   [
+    7.0,
+    20.0
+   ],
+   [
+    18.0,
+    0.0
+   ],
+   [
+    20.0,
+    1.5
+   ],
+   [
+    11.0,
+    18.0
+   ],
+   [
+    31.5,
+    29.5
+   ],
+   [
+    43.0,
+    8.0
+   ]
+  ],
+  "areaM2": 2276
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "432",
+  "addr:street": "West 58th Street",
+  "building": "construction",
+  "height": "38.5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 38.0,
+  "osm": 38.5
+ }
+}

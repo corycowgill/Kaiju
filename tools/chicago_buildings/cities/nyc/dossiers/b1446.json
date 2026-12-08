@@ -1,0 +1,174 @@
+{
+ "building": "b1446",
+ "name": "45 Times Square Hotel",
+ "osmRef": "way/266170544",
+ "layout": {
+  "xz": [
+   -8.4,
+   92.4
+  ],
+  "heightM": 38.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -28.0,
+    -27.5
+   ],
+   [
+    -39.0,
+    -6.5
+   ],
+   [
+    27.0,
+    30.0
+   ],
+   [
+    30.0,
+    24.5
+   ],
+   [
+    26.5,
+    23.0
+   ],
+   [
+    31.5,
+    13.5
+   ],
+   [
+    35.0,
+    15.5
+   ],
+   [
+    40.0,
+    6.5
+   ]
+  ],
+  "areaM2": 1872
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "45 Times Square Hotel",
+  "building": "hotel",
+  "height": "51.5",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/289891883",
+   "poly": [
+    [
+     -35.9,
+     -11.52
+    ],
+    [
+     -27.71,
+     -26.52
+    ],
+    [
+     -28.29,
+     -26.83
+    ],
+    [
+     -36.46,
+     -11.82
+    ]
+   ],
+   "top": 167.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289891875",
+   "poly": [
+    [
+     -36.46,
+     -11.82
+    ],
+    [
+     -37.01,
+     -10.84
+    ],
+    [
+     -36.45,
+     -10.53
+    ],
+    [
+     -35.9,
+     -11.52
+    ]
+   ],
+   "top": 158.0,
+   "min": 0.0,
+   "areaM2": 1,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289891870",
+   "poly": [
+    [
+     -37.01,
+     -10.84
+    ],
+    [
+     -37.53,
+     -9.87
+    ],
+    [
+     -36.97,
+     -9.59
+    ],
+    [
+     -36.45,
+     -10.53
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 1,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289891887",
+   "poly": [
+    [
+     -37.53,
+     -9.87
+    ],
+    [
+     -38.06,
+     -8.93
+    ],
+    [
+     -37.52,
+     -8.62
+    ],
+    [
+     -36.97,
+     -9.59
+    ]
+   ],
+   "top": 72.0,
+   "min": 0.0,
+   "areaM2": 1,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.01,
+ "partsTopM": 167.0,
+ "heights": {
+  "layout": 38.0,
+  "osm": 51.5,
+  "parts": 167.0
+ }
+}

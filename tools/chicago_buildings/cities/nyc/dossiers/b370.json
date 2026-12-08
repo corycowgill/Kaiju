@@ -1,0 +1,285 @@
+{
+ "building": "b370",
+ "name": "The Helena",
+ "osmRef": "way/160318552",
+ "layout": {
+  "xz": [
+   -148.3,
+   -206.4
+  ],
+  "heightM": 116.5,
+  "levels": 32,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -25.5,
+    -31.5
+   ],
+   [
+    -40.5,
+    -4.5
+   ],
+   [
+    -16.5,
+    8.5
+   ],
+   [
+    -12.0,
+    0.0
+   ],
+   [
+    7.0,
+    21.5
+   ],
+   [
+    26.0,
+    32.0
+   ],
+   [
+    41.0,
+    5.0
+   ]
+  ],
+  "areaM2": 2208
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Helena",
+  "addr:housenumber": "601",
+  "addr:street": "West 57th Street",
+  "building": "apartments",
+  "height": "122",
+  "building:levels": "37",
+  "start_date": "2005",
+  "website": "http://www.thehelena.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/160318551",
+   "poly": [
+    [
+     -2.55,
+     -17.88
+    ],
+    [
+     -10.36,
+     -2.86
+    ],
+    [
+     15.34,
+     16.5
+    ],
+    [
+     28.13,
+     23.45
+    ],
+    [
+     38.79,
+     5.04
+    ]
+   ],
+   "top": 122.0,
+   "min": 0.0,
+   "areaM2": 929,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/160318553",
+   "poly": [
+    [
+     -2.55,
+     -17.88
+    ],
+    [
+     -14.93,
+     -24.78
+    ],
+    [
+     -20.42,
+     -14.36
+    ],
+    [
+     -23.67,
+     -7.94
+    ],
+    [
+     -12.72,
+     2.76
+    ],
+    [
+     -0.23,
+     9.99
+    ],
+    [
+     14.32,
+     18.36
+    ],
+    [
+     15.34,
+     16.5
+    ],
+    [
+     -10.36,
+     -2.86
+    ]
+   ],
+   "top": 105.0,
+   "min": 0.0,
+   "areaM2": 427,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/160319913",
+   "poly": [
+    [
+     14.32,
+     18.36
+    ],
+    [
+     12.63,
+     21.52
+    ],
+    [
+     18.74,
+     28.83
+    ],
+    [
+     26.09,
+     32.72
+    ],
+    [
+     40.94,
+     6.23
+    ],
+    [
+     38.79,
+     5.04
+    ],
+    [
+     28.13,
+     23.45
+    ],
+    [
+     15.34,
+     16.5
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 198,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "grass"
+  },
+  {
+   "osm": "way/281257612",
+   "poly": [
+    [
+     -20.42,
+     -14.36
+    ],
+    [
+     -31.5,
+     -20.25
+    ],
+    [
+     -40.28,
+     -3.89
+    ],
+    [
+     -16.55,
+     9.38
+    ],
+    [
+     -12.72,
+     2.76
+    ],
+    [
+     -23.67,
+     -7.94
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 378,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "grass"
+  },
+  {
+   "osm": "way/281257610",
+   "poly": [
+    [
+     -25.63,
+     -30.73
+    ],
+    [
+     -27.03,
+     -28.24
+    ],
+    [
+     -31.5,
+     -20.25
+    ],
+    [
+     -20.42,
+     -14.36
+    ],
+    [
+     -14.93,
+     -24.78
+    ]
+   ],
+   "top": 5.0,
+   "min": 0.0,
+   "areaM2": 147,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "grass"
+  },
+  {
+   "osm": "way/281257611",
+   "poly": [
+    [
+     -0.23,
+     9.99
+    ],
+    [
+     7.33,
+     22.81
+    ],
+    [
+     18.74,
+     28.83
+    ],
+    [
+     12.63,
+     21.52
+    ],
+    [
+     14.32,
+     18.36
+    ]
+   ],
+   "top": 5.0,
+   "min": 0.0,
+   "areaM2": 92,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "grass"
+  }
+ ],
+ "partsCoverage": 0.98,
+ "partsTopM": 122.0,
+ "heights": {
+  "layout": 116.5,
+  "osm": 122.0,
+  "parts": 122.0
+ }
+}

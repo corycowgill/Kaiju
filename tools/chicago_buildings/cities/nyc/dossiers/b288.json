@@ -1,0 +1,365 @@
+{
+ "building": "b288",
+ "name": "",
+ "osmRef": "way/265947363",
+ "layout": {
+  "xz": [
+   192.5,
+   76.1
+  ],
+  "heightM": 129.5,
+  "levels": 36,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    10.0,
+    14.0
+   ],
+   [
+    21.5,
+    -5.0
+   ],
+   [
+    -7.5,
+    -21.0
+   ],
+   [
+    -22.0,
+    5.0
+   ],
+   [
+    -3.0,
+    16.0
+   ],
+   [
+    1.0,
+    9.0
+   ]
+  ],
+  "areaM2": 898
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "600",
+  "addr:street": "Lexington Avenue",
+  "building": "yes",
+  "start_date": "1985"
+ },
+ "parts": [
+  {
+   "osm": "way/281580339",
+   "poly": [
+    [
+     -5.38,
+     -19.0
+    ],
+    [
+     -8.39,
+     -13.53
+    ],
+    [
+     -10.45,
+     -14.66
+    ],
+    [
+     -14.2,
+     -7.91
+    ],
+    [
+     -15.17,
+     -6.16
+    ],
+    [
+     -4.81,
+     -0.5
+    ],
+    [
+     -6.35,
+     2.3
+    ],
+    [
+     2.49,
+     7.13
+    ],
+    [
+     6.71,
+     -0.54
+    ],
+    [
+     8.47,
+     0.41
+    ],
+    [
+     13.44,
+     -8.63
+    ],
+    [
+     9.33,
+     -10.89
+    ]
+   ],
+   "top": 133.0,
+   "min": 0.0,
+   "areaM2": 386,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281580341",
+   "poly": [
+    [
+     8.47,
+     0.41
+    ],
+    [
+     12.74,
+     2.74
+    ],
+    [
+     17.7,
+     -6.27
+    ],
+    [
+     13.44,
+     -8.63
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 50,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281580343",
+   "poly": [
+    [
+     -5.38,
+     -19.0
+    ],
+    [
+     -6.93,
+     -19.86
+    ],
+    [
+     -7.41,
+     -20.12
+    ],
+    [
+     -10.45,
+     -14.66
+    ],
+    [
+     -8.39,
+     -13.53
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 15,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281580344",
+   "poly": [
+    [
+     -6.35,
+     2.3
+    ],
+    [
+     -16.72,
+     -3.37
+    ],
+    [
+     -15.17,
+     -6.16
+    ],
+    [
+     -4.81,
+     -0.5
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 38,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281580347",
+   "poly": [
+    [
+     8.47,
+     0.41
+    ],
+    [
+     2.12,
+     11.96
+    ],
+    [
+     1.13,
+     13.76
+    ],
+    [
+     -9.48,
+     7.97
+    ],
+    [
+     -6.35,
+     2.3
+    ],
+    [
+     2.49,
+     7.13
+    ],
+    [
+     6.71,
+     -0.54
+    ]
+   ],
+   "top": 120.0,
+   "min": 0.0,
+   "areaM2": 96,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281580340",
+   "poly": [
+    [
+     2.12,
+     11.96
+    ],
+    [
+     6.39,
+     14.29
+    ],
+    [
+     12.74,
+     2.74
+    ],
+    [
+     8.47,
+     0.41
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 64,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281580342",
+   "poly": [
+    [
+     -6.35,
+     2.3
+    ],
+    [
+     -16.72,
+     -3.37
+    ],
+    [
+     -19.87,
+     2.31
+    ],
+    [
+     -9.48,
+     7.97
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 77,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281580345",
+   "poly": [
+    [
+     1.13,
+     13.76
+    ],
+    [
+     -9.48,
+     7.97
+    ],
+    [
+     -19.87,
+     2.31
+    ],
+    [
+     -22.02,
+     6.17
+    ],
+    [
+     -0.88,
+     17.57
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 105,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281580346",
+   "poly": [
+    [
+     6.39,
+     14.29
+    ],
+    [
+     12.74,
+     2.74
+    ],
+    [
+     17.7,
+     -6.27
+    ],
+    [
+     21.61,
+     -4.12
+    ],
+    [
+     10.49,
+     16.56
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 107,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.04,
+ "partsTopM": 133.0,
+ "heights": {
+  "layout": 129.5,
+  "parts": 133.0
+ }
+}

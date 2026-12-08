@@ -1,0 +1,539 @@
+{
+ "building": "b113",
+ "name": "The Epic",
+ "osmRef": "way/264685194",
+ "layout": {
+  "xz": [
+   -121.2,
+   283.9
+  ],
+  "heightM": 184.5,
+  "levels": 51,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    32.5,
+    -18.0
+   ],
+   [
+    0.0,
+    -35.5
+   ],
+   [
+    -19.5,
+    -6.0
+   ],
+   [
+    -11.5,
+    -1.5
+   ],
+   [
+    -24.5,
+    22.0
+   ],
+   [
+    -11.5,
+    29.0
+   ],
+   [
+    -8.0,
+    22.0
+   ],
+   [
+    6.0,
+    30.0
+   ]
+  ],
+  "areaM2": 2054
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Epic",
+  "addr:housenumber": "125",
+  "addr:street": "West 31st Street",
+  "building": "yes",
+  "start_date": "2007",
+  "wikidata": "Q2671628",
+  "wikipedia": "en:The Epic (building)"
+ },
+ "parts": [
+  {
+   "osm": "way/283466352",
+   "poly": [
+    [
+     23.66,
+     -0.85
+    ],
+    [
+     20.62,
+     -2.53
+    ],
+    [
+     14.44,
+     -6.02
+    ],
+    [
+     7.94,
+     5.34
+    ],
+    [
+     14.23,
+     8.89
+    ],
+    [
+     17.32,
+     10.6
+    ],
+    [
+     18.08,
+     9.22
+    ],
+    [
+     19.44,
+     6.75
+    ],
+    [
+     16.38,
+     5.05
+    ],
+    [
+     18.47,
+     1.3
+    ],
+    [
+     21.53,
+     3.0
+    ]
+   ],
+   "top": 187.5,
+   "min": 0.0,
+   "areaM2": 124,
+   "roof_shape": "flat",
+   "colour": "#EADFC3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/283466370",
+   "poly": [
+    [
+     14.44,
+     -6.02
+    ],
+    [
+     -2.99,
+     -16.03
+    ],
+    [
+     -5.99,
+     -10.76
+    ],
+    [
+     -9.46,
+     -4.65
+    ],
+    [
+     7.94,
+     5.34
+    ]
+   ],
+   "top": 187.5,
+   "min": 0.0,
+   "areaM2": 263,
+   "roof_shape": "skillion",
+   "roof_height": "7.5",
+   "colour": "#EADFC3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/283466355",
+   "poly": [
+    [
+     -12.3,
+     -14.15
+    ],
+    [
+     -13.71,
+     -14.96
+    ],
+    [
+     -18.81,
+     -5.78
+    ],
+    [
+     -19.25,
+     -4.97
+    ],
+    [
+     -14.77,
+     -2.57
+    ],
+    [
+     -11.4,
+     -0.61
+    ],
+    [
+     -3.64,
+     3.62
+    ],
+    [
+     0.77,
+     7.25
+    ],
+    [
+     2.18,
+     8.42
+    ],
+    [
+     2.95,
+     7.28
+    ],
+    [
+     12.19,
+     12.54
+    ],
+    [
+     12.71,
+     11.59
+    ],
+    [
+     15.81,
+     13.34
+    ],
+    [
+     17.32,
+     10.6
+    ],
+    [
+     14.23,
+     8.89
+    ],
+    [
+     7.94,
+     5.34
+    ],
+    [
+     -9.46,
+     -4.65
+    ],
+    [
+     -5.99,
+     -10.76
+    ],
+    [
+     -9.03,
+     -12.39
+    ]
+   ],
+   "top": 174.0,
+   "min": 0.0,
+   "areaM2": 232,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/283466358",
+   "poly": [
+    [
+     -8.53,
+     -20.89
+    ],
+    [
+     -5.35,
+     -19.12
+    ],
+    [
+     -6.08,
+     -17.79
+    ],
+    [
+     -2.99,
+     -16.03
+    ],
+    [
+     14.44,
+     -6.02
+    ],
+    [
+     20.62,
+     -2.53
+    ],
+    [
+     23.66,
+     -0.85
+    ],
+    [
+     25.27,
+     -3.75
+    ],
+    [
+     22.25,
+     -5.45
+    ],
+    [
+     22.72,
+     -6.3
+    ],
+    [
+     18.8,
+     -8.47
+    ],
+    [
+     19.21,
+     -9.21
+    ],
+    [
+     10.34,
+     -14.47
+    ],
+    [
+     7.38,
+     -17.44
+    ],
+    [
+     6.27,
+     -15.57
+    ],
+    [
+     -4.11,
+     -21.33
+    ],
+    [
+     -7.25,
+     -23.2
+    ],
+    [
+     -7.76,
+     -22.3
+    ]
+   ],
+   "top": 174.0,
+   "min": 0.0,
+   "areaM2": 167,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/283466364",
+   "poly": [
+    [
+     16.38,
+     5.05
+    ],
+    [
+     18.47,
+     1.3
+    ],
+    [
+     21.53,
+     3.0
+    ],
+    [
+     19.44,
+     6.75
+    ]
+   ],
+   "top": 174.0,
+   "min": 0.0,
+   "areaM2": 15,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/283466367",
+   "poly": [
+    [
+     -8.53,
+     -20.89
+    ],
+    [
+     -12.3,
+     -14.15
+    ],
+    [
+     -9.03,
+     -12.39
+    ],
+    [
+     -6.08,
+     -17.79
+    ],
+    [
+     -5.35,
+     -19.12
+    ]
+   ],
+   "top": 174.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#EADFC3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/380548086",
+   "poly": [
+    [
+     25.27,
+     -3.75
+    ],
+    [
+     28.82,
+     -1.81
+    ],
+    [
+     21.62,
+     11.17
+    ],
+    [
+     18.08,
+     9.22
+    ],
+    [
+     19.44,
+     6.75
+    ],
+    [
+     21.53,
+     3.0
+    ],
+    [
+     23.66,
+     -0.85
+    ]
+   ],
+   "top": 68.7,
+   "min": 66.0,
+   "areaM2": 60,
+   "roof_shape": "flat",
+   "colour": "#BFA98B",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/283466361",
+   "poly": [
+    [
+     22.25,
+     -5.45
+    ],
+    [
+     22.72,
+     -6.3
+    ],
+    [
+     18.8,
+     -8.47
+    ],
+    [
+     6.27,
+     -15.57
+    ],
+    [
+     -4.11,
+     -21.33
+    ],
+    [
+     -5.35,
+     -19.12
+    ],
+    [
+     -8.53,
+     -20.89
+    ],
+    [
+     -12.3,
+     -14.15
+    ],
+    [
+     -16.51,
+     -6.63
+    ],
+    [
+     -13.44,
+     -4.93
+    ],
+    [
+     -14.77,
+     -2.57
+    ],
+    [
+     -11.4,
+     -0.61
+    ],
+    [
+     -3.64,
+     3.62
+    ],
+    [
+     2.95,
+     7.28
+    ],
+    [
+     12.19,
+     12.54
+    ],
+    [
+     12.71,
+     11.59
+    ],
+    [
+     14.23,
+     8.89
+    ],
+    [
+     16.38,
+     5.05
+    ],
+    [
+     18.47,
+     1.3
+    ],
+    [
+     20.62,
+     -2.53
+    ]
+   ],
+   "top": 177.0,
+   "min": 174.0,
+   "areaM2": 723,
+   "roof_shape": "flat",
+   "colour": "#EADFC3",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.4,
+ "partsTopM": 187.5,
+ "wikidata": {
+  "id": "Q2671628",
+  "label": "The Epic",
+  "description": "skyscraper in Manhattan, New York",
+  "floors": [
+   58
+  ],
+  "year": "2007",
+  "images": [
+   "Theepic.jpg"
+  ],
+  "commonsCategory": "The Epic",
+  "enwiki": "The Epic (building)"
+ },
+ "wikipedia": {
+  "title": "The Epic (building)",
+  "infoboxImage": "Theepic.jpg",
+  "infobox": {
+   "architect": "Schuman, Lichtenstein, Claman & Efron, FXFOWLE Architects",
+   "floor_count": "58",
+   "antenna_spire": "|roof =",
+   "completion_date": "2007"
+  },
+  "lead": "The Epic is a tall skyscraper in New York City. It was constructed from 2005 to 2007, and has 58 floors. It is tied with four other buildings, the New York Life Building, 919 Third Avenue, Tower 49, and 750 7th Avenue in its position as the 118th tallest building in New York, and has 460 rooms."
+ },
+ "heights": {
+  "layout": 184.5,
+  "parts": 187.5
+ }
+}

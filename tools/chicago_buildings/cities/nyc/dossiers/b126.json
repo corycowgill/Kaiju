@@ -1,0 +1,344 @@
+{
+ "building": "b126",
+ "name": "Park Avenue Plaza",
+ "osmRef": "way/266010441",
+ "layout": {
+  "xz": [
+   156.3,
+   52.7
+  ],
+  "heightM": 178.5,
+  "levels": 50,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    46.0,
+    -10.0
+   ],
+   [
+    -15.5,
+    -44.5
+   ],
+   [
+    -30.5,
+    -17.5
+   ],
+   [
+    -9.0,
+    -5.5
+   ],
+   [
+    -23.5,
+    21.0
+   ],
+   [
+    16.0,
+    44.0
+   ]
+  ],
+  "areaM2": 3575
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Park Avenue Plaza",
+  "addr:housenumber": "55",
+  "addr:street": "East 52nd Street",
+  "building": "commercial",
+  "building:levels": "20",
+  "start_date": "1981",
+  "wikidata": "Q55315937"
+ },
+ "parts": [
+  {
+   "osm": "way/138156627",
+   "poly": [
+    [
+     5.94,
+     -31.37
+    ],
+    [
+     15.58,
+     -25.99
+    ],
+    [
+     16.53,
+     -22.47
+    ],
+    [
+     19.91,
+     -23.59
+    ],
+    [
+     26.46,
+     -19.87
+    ],
+    [
+     36.05,
+     8.84
+    ],
+    [
+     32.79,
+     14.79
+    ],
+    [
+     28.51,
+     15.64
+    ],
+    [
+     29.86,
+     19.99
+    ],
+    [
+     26.68,
+     25.83
+    ],
+    [
+     -3.63,
+     33.37
+    ],
+    [
+     -9.65,
+     29.93
+    ],
+    [
+     -10.52,
+     25.89
+    ],
+    [
+     -14.34,
+     27.22
+    ],
+    [
+     -23.5,
+     22.02
+    ],
+    [
+     -8.4,
+     -5.21
+    ]
+   ],
+   "top": 175.0,
+   "min": 0.0,
+   "areaM2": 2299,
+   "roof_shape": "flat",
+   "colour": "#7A8A7D",
+   "material": "glass",
+   "roof_colour": "#DED3B3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293671817",
+   "poly": [
+    [
+     -33.14,
+     -15.03
+    ],
+    [
+     -31.92,
+     -14.35
+    ],
+    [
+     -33.16,
+     -12.14
+    ],
+    [
+     -34.34,
+     -10.03
+    ],
+    [
+     -33.05,
+     -9.31
+    ],
+    [
+     -29.07,
+     -16.35
+    ],
+    [
+     -30.23,
+     -17.04
+    ],
+    [
+     -31.61,
+     -17.79
+    ]
+   ],
+   "top": 76.0,
+   "min": 0.0,
+   "areaM2": 17,
+   "roof_shape": "flat",
+   "colour": "#BBAB95",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291729429",
+   "poly": [
+    [
+     26.46,
+     -19.87
+    ],
+    [
+     36.05,
+     8.84
+    ],
+    [
+     46.05,
+     -9.01
+    ],
+    [
+     35.22,
+     -15.02
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 229,
+   "roof_shape": "flat",
+   "colour": "#7A8A7D",
+   "material": "glass",
+   "roof_colour": "#DED3B3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291729430",
+   "poly": [
+    [
+     32.79,
+     14.79
+    ],
+    [
+     28.51,
+     15.64
+    ],
+    [
+     29.86,
+     19.99
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#7A8A7D",
+   "material": "glass",
+   "roof_colour": "#DED3B3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291729431",
+   "poly": [
+    [
+     26.68,
+     25.83
+    ],
+    [
+     -3.63,
+     33.37
+    ],
+    [
+     5.09,
+     38.38
+    ],
+    [
+     16.11,
+     44.7
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 246,
+   "roof_shape": "flat",
+   "colour": "#7A8A7D",
+   "material": "glass",
+   "roof_colour": "#DED3B3",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291729432",
+   "poly": [
+    [
+     -30.23,
+     -17.04
+    ],
+    [
+     -21.21,
+     -33.19
+    ],
+    [
+     -18.95,
+     -37.18
+    ],
+    [
+     -17.3,
+     -40.19
+    ],
+    [
+     -16.88,
+     -40.96
+    ],
+    [
+     -16.46,
+     -41.72
+    ],
+    [
+     -16.04,
+     -42.49
+    ],
+    [
+     -15.62,
+     -43.26
+    ],
+    [
+     5.94,
+     -31.37
+    ],
+    [
+     -8.4,
+     -5.21
+    ],
+    [
+     -29.07,
+     -16.35
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 740,
+   "roof_shape": "flat",
+   "colour": "#7A8A7D",
+   "material": "glass",
+   "roof_colour": "#DED3B3",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 175.0,
+ "wikidata": {
+  "id": "Q55315937",
+  "label": "Park Avenue Plaza",
+  "description": "building in New York, New York",
+  "year": "1981",
+  "images": [
+   "Racquet and Tennis Club & Park Avenue Plaza.JPG"
+  ],
+  "commonsCategory": "Park Avenue Plaza",
+  "enwiki": "Park Avenue Plaza"
+ },
+ "wikipedia": {
+  "title": "Park Avenue Plaza",
+  "infoboxImage": "Racquet and Tennis Club & Park Avenue Plaza.JPG",
+  "infobox": {
+   "architecture_firm": "Skidmore, Owings & Merrill",
+   "completion_date": "1981"
+  },
+  "lead": "idmore, Owings & Merrill (SOM) for development company Fisher Brothers and was completed in 1981. Despite its name, the building is not actually on Park Avenue, although it abuts the Racquet and Tennis Club building along the avenue. Rather, the building is in the middle of a city block, with entrances on 52nd and 53rd Streets. \nThe building has a 15-sided massing, with wide diagonal facades to its northeast and southeast, as well as a deep notch on its east. Park Avenue Plaza's facade is made of blue-green reflective panels of glass. The building has one basement, shallower than in other nearby skyscrapers. The building's lowest ten stories include a lobby, atrium, and mechanical equipment, enabling all the office stories to have windows facing Park Avenue. At the base of the building is an enclosed atrium measuring about tall and connecting the two entrances to the building's elevators. Each office story has about of rentable area; the entire building covers over a million square feet. The building's design prompted mixed reviews upon its completion.\nFisher Brothers acquired the site in the 1970s and proposed constructing a ground-level atrium in exchange for additional space. Construction commenced in March 1979 following negotiations with the Racquet and Tennis Club, which had threatened to build a hotel above its own building. The building was conceived as a speculative development and 90% of the space had been leased before construction was completed. Fisher Brothers has operated Park Avenue Plaza since the building opened in 1981. First Boston, a major tenant, owned a minority stake in the building until 1987. The Boston-based Rockpoint Group bought a 49% stake in 2010, selling it in 2011 to SOHO China. In 2026, Vornado Realty Trust bought SOHO China's 49% stake.",
+  "sections": {
+   "Architecture": "Park Avenue Plaza was designed by Raul de Armas of the firm Skidmore, Owings & Merrill (SOM). It was built for the development company Fisher Brothers. The structure measures tall. To erect a larger building than would have normally been allowed on the site, Fisher Brothers acquired air rights from the Racquet and Tennis Club Building and from the CBS Studio Building.",
+   "Form and facade": "The building has a 15-sided massing, with wide diagonal chamfers to its northeast and southeast. The building's wide northeastern and southeastern elevations converge at the middle of the block. The narrow eastern elevation contains a central groove facing Park Avenue. According to architectural critic Paul Goldberger, the presence of the groove makes the eastern elevation \"appear smaller still\". The groove is aligned with the three arches at the center of the Racquet and Tennis Club Building's facade. There are similar grooves on other elevations of the facade, which were intended to reduce the building's perceived scale. Early plans for the building had called for setbacks at two places, matching the heights of neighboring buildings, but SOM's final plans called for a tower without any setbacks.\nThe base of the tower is the same height as the Racquet and Tennis Club Building's cornice line. The main entrances are through revolving doors on 52nd and 53rd Streets. The facade is made of blue-green reflective panels of glass, alternating with silver mullions. SOM had chosen that color because they had wanted the facade to blend in with those of neighboring buildings, although the color contrasted with the tan-brick facade of the Racquet and Tennis Club Building. At the time of Park Avenue Plaza's completion, Lever House (also designed by SOM) was the only other nearby building with a blue-green glass facade. The facade contained a lightly glazed finish, which reflected heat dur"
+  }
+ },
+ "heights": {
+  "layout": 178.5,
+  "parts": 175.0
+ }
+}

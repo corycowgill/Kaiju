@@ -1,0 +1,74 @@
+{
+ "id": "lefcourt_manhattan_building",
+ "building": "b441",
+ "name": "Lefcourt Manhattan Building",
+ "address": "",
+ "replaces": [
+  "b441"
+ ],
+ "heightM": 85.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c8c0b0",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     24.5,
+     -1.5
+    ],
+    [
+     4.5,
+     -13.0
+    ],
+    [
+     1.0,
+     -6.0
+    ],
+    [
+     -27.5,
+     -22.0
+    ],
+    [
+     -33.5,
+     0.5
+    ],
+    [
+     23.0,
+     31.5
+    ],
+    [
+     34.5,
+     10.5
+    ],
+    [
+     28.0,
+     7.0
+    ],
+    [
+     32.5,
+     -1.0
+    ],
+    [
+     26.5,
+     -4.5
+    ]
+   ],
+   "min": 0,
+   "top": 85.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265302159"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

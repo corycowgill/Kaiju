@@ -1,0 +1,357 @@
+{
+ "building": "b115",
+ "name": "Calyon Building",
+ "osmRef": "way/146028962",
+ "layout": {
+  "xz": [
+   49.3,
+   -6.8
+  ],
+  "heightM": 183.5,
+  "levels": 51,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -8.5,
+    -32.5
+   ],
+   [
+    -5.5,
+    -37.5
+   ],
+   [
+    -29.5,
+    -51.0
+   ],
+   [
+    -60.5,
+    1.5
+   ],
+   [
+    -34.5,
+    16.0
+   ],
+   [
+    -31.5,
+    10.5
+   ],
+   [
+    23.5,
+    41.0
+   ],
+   [
+    28.0,
+    33.0
+   ],
+   [
+    38.0,
+    38.5
+   ],
+   [
+    52.5,
+    12.5
+   ],
+   [
+    42.5,
+    7.0
+   ],
+   [
+    47.0,
+    -1.5
+   ]
+  ],
+  "areaM2": 5160
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Calyon Building",
+  "alt_name": "1301 Avenue of Americas",
+  "addr:housenumber": "1301",
+  "addr:street": "6th Avenue",
+  "building": "commercial",
+  "start_date": "1964",
+  "wikidata": "Q2603784",
+  "wikipedia": "en:1301 Avenue of the Americas"
+ },
+ "parts": [
+  {
+   "osm": "way/146028975",
+   "poly": [
+    [
+     -11.34,
+     -23.31
+    ],
+    [
+     -26.85,
+     4.33
+    ],
+    [
+     28.76,
+     35.12
+    ],
+    [
+     38.71,
+     40.63
+    ],
+    [
+     54.23,
+     12.99
+    ],
+    [
+     43.33,
+     6.96
+    ]
+   ],
+   "top": 186.0,
+   "min": 0.0,
+   "areaM2": 2375,
+   "roof_shape": "flat",
+   "colour": "#51565A",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/146028966",
+   "poly": [
+    [
+     -24.46,
+     -30.58
+    ],
+    [
+     -37.56,
+     -37.83
+    ],
+    [
+     -48.33,
+     -18.52
+    ],
+    [
+     -51.0,
+     -13.73
+    ],
+    [
+     -53.07,
+     -10.19
+    ],
+    [
+     -39.97,
+     -2.93
+    ],
+    [
+     -26.85,
+     4.33
+    ],
+    [
+     -11.34,
+     -23.31
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 949,
+   "roof_shape": "flat",
+   "colour": "#51565A",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/146028970",
+   "poly": [
+    [
+     -37.56,
+     -37.83
+    ],
+    [
+     -24.46,
+     -30.58
+    ],
+    [
+     -11.34,
+     -23.31
+    ],
+    [
+     43.33,
+     6.96
+    ],
+    [
+     47.7,
+     -0.87
+    ],
+    [
+     -6.79,
+     -31.03
+    ],
+    [
+     -33.23,
+     -45.68
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 829,
+   "roof_shape": "flat",
+   "colour": "#51565A",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/394395236",
+   "poly": [
+    [
+     -53.07,
+     -10.19
+    ],
+    [
+     -57.63,
+     -2.12
+    ],
+    [
+     -31.48,
+     12.36
+    ],
+    [
+     24.33,
+     43.25
+    ],
+    [
+     28.76,
+     35.12
+    ],
+    [
+     -26.85,
+     4.33
+    ],
+    [
+     -39.97,
+     -2.93
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 867,
+   "roof_shape": "flat",
+   "colour": "#51565A",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/394395234",
+   "poly": [
+    [
+     -33.23,
+     -45.68
+    ],
+    [
+     -6.79,
+     -31.03
+    ],
+    [
+     -4.13,
+     -35.81
+    ],
+    [
+     -30.61,
+     -50.42
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 165,
+   "roof_shape": "flat",
+   "colour": "#51565A",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/394395235",
+   "poly": [
+    [
+     -57.63,
+     -2.12
+    ],
+    [
+     -60.31,
+     2.55
+    ],
+    [
+     -34.33,
+     17.48
+    ],
+    [
+     -31.48,
+     12.36
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 168,
+   "roof_shape": "flat",
+   "colour": "#51565A",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/146028979",
+   "poly": [
+    [
+     -11.34,
+     -23.31
+    ],
+    [
+     -24.46,
+     -30.58
+    ],
+    [
+     -39.97,
+     -2.93
+    ],
+    [
+     -26.85,
+     4.33
+    ]
+   ],
+   "top": 90.0,
+   "min": 65.0,
+   "areaM2": 475,
+   "roof_shape": "flat",
+   "colour": "#51565A",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.04,
+ "partsTopM": 186.0,
+ "wikidata": {
+  "id": "Q2603784",
+  "label": "Credit Lyonnais Building",
+  "description": "building in New York City",
+  "floors": [
+   45
+  ],
+  "year": "1964",
+  "architect": [
+   "Shreve, Lamb & Harmon"
+  ],
+  "images": [
+   "Credi- Lyonnais-building.jpg"
+  ],
+  "commonsCategory": "Credit Lyonnais Building",
+  "enwiki": "1301 Avenue of the Americas"
+ },
+ "wikipedia": {
+  "title": "1301 Avenue of the Americas",
+  "infoboxImage": "1301 Avenue of the Americas (55284018995).jpg",
+  "infobox": {
+   "architect": "Shreve, Lamb & Harmon",
+   "floor_count": "45",
+   "antenna_spire": "| roof =",
+   "completion_date": "1964"
+  },
+  "lead": "1301 Avenue of the Americas (also known as the Crédit Agricole CIB Building, formerly the Crédit Lyonnais Building and the J.C. Penney Building) is a 609&nbsp;ft (186m) tall skyscraper in Manhattan, New York City. It is located on the west side of Sixth Avenue (Avenue of the Americas) between 52nd and 53rd Streets."
+ },
+ "heights": {
+  "layout": 183.5,
+  "parts": 186.0
+ }
+}

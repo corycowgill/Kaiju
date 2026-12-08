@@ -1,0 +1,665 @@
+{
+ "building": "b214",
+ "name": "",
+ "osmRef": "way/266170615",
+ "layout": {
+  "xz": [
+   -21.8,
+   59.3
+  ],
+  "heightM": 146.0,
+  "levels": 41,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    35.0,
+    2.0
+   ],
+   [
+    -15.5,
+    -25.5
+   ],
+   [
+    -24.0,
+    -21.5
+   ],
+   [
+    -35.0,
+    -1.5
+   ],
+   [
+    -2.0,
+    16.5
+   ],
+   [
+    0.0,
+    13.5
+   ],
+   [
+    22.0,
+    25.5
+   ]
+  ],
+  "areaM2": 1805
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "160",
+  "addr:street": "West 47th Street",
+  "building": "yes",
+  "start_date": "1990",
+  "wikidata": "Q116167908",
+  "wikipedia": "en:TSX Broadway"
+ },
+ "parts": [
+  {
+   "osm": "way/289975876",
+   "poly": [
+    [
+     -23.45,
+     -11.0
+    ],
+    [
+     -30.47,
+     1.58
+    ],
+    [
+     -13.9,
+     10.7
+    ],
+    [
+     -10.94,
+     5.43
+    ],
+    [
+     -9.07,
+     2.07
+    ],
+    [
+     -6.89,
+     -1.83
+    ],
+    [
+     -20.0,
+     -9.09
+    ],
+    [
+     -23.01,
+     -10.77
+    ]
+   ],
+   "top": 146.0,
+   "min": 0.0,
+   "areaM2": 272,
+   "roof_shape": "flat",
+   "colour": "#AEA79D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289975864",
+   "poly": [
+    [
+     -9.07,
+     2.07
+    ],
+    [
+     21.4,
+     18.8
+    ],
+    [
+     25.81,
+     10.83
+    ],
+    [
+     -15.67,
+     -12.07
+    ],
+    [
+     -16.71,
+     -12.07
+    ],
+    [
+     -17.59,
+     -11.91
+    ],
+    [
+     -18.32,
+     -11.67
+    ],
+    [
+     -18.8,
+     -11.24
+    ],
+    [
+     -20.0,
+     -9.09
+    ],
+    [
+     -6.89,
+     -1.83
+    ]
+   ],
+   "top": 142.0,
+   "min": 0.0,
+   "areaM2": 387,
+   "roof_shape": "flat",
+   "colour": "#97A69F",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289975868",
+   "poly": [
+    [
+     25.81,
+     10.83
+    ],
+    [
+     27.34,
+     7.99
+    ],
+    [
+     18.51,
+     3.08
+    ],
+    [
+     -5.95,
+     -10.51
+    ],
+    [
+     -15.43,
+     -15.79
+    ],
+    [
+     -16.58,
+     -16.14
+    ],
+    [
+     -17.71,
+     -16.22
+    ],
+    [
+     -18.83,
+     -16.02
+    ],
+    [
+     -19.99,
+     -15.42
+    ],
+    [
+     -21.03,
+     -14.43
+    ],
+    [
+     -23.01,
+     -10.77
+    ],
+    [
+     -20.0,
+     -9.09
+    ],
+    [
+     -18.8,
+     -11.24
+    ],
+    [
+     -18.32,
+     -11.67
+    ],
+    [
+     -17.59,
+     -11.91
+    ],
+    [
+     -16.71,
+     -12.07
+    ],
+    [
+     -15.67,
+     -12.07
+    ]
+   ],
+   "top": 136.0,
+   "min": 0.0,
+   "areaM2": 189,
+   "roof_shape": "flat",
+   "colour": "#AEA79D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289975873",
+   "poly": [
+    [
+     21.4,
+     18.8
+    ],
+    [
+     19.55,
+     22.17
+    ],
+    [
+     -10.94,
+     5.43
+    ],
+    [
+     -9.07,
+     2.07
+    ]
+   ],
+   "top": 136.0,
+   "min": 0.0,
+   "areaM2": 134,
+   "roof_shape": "flat",
+   "colour": "#AEA79D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289975865",
+   "poly": [
+    [
+     22.57,
+     -4.01
+    ],
+    [
+     18.51,
+     3.08
+    ],
+    [
+     27.34,
+     7.99
+    ],
+    [
+     25.81,
+     10.83
+    ],
+    [
+     21.4,
+     18.8
+    ],
+    [
+     19.55,
+     22.17
+    ],
+    [
+     -10.94,
+     5.43
+    ],
+    [
+     -13.9,
+     10.7
+    ],
+    [
+     -1.68,
+     17.46
+    ],
+    [
+     -0.03,
+     14.46
+    ],
+    [
+     21.89,
+     26.61
+    ],
+    [
+     34.16,
+     4.48
+    ],
+    [
+     35.03,
+     2.9
+    ]
+   ],
+   "top": 24.0,
+   "min": 0.0,
+   "areaM2": 338,
+   "roof_shape": "flat",
+   "colour": "#635B58",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289975871",
+   "poly": [
+    [
+     -5.95,
+     -10.51
+    ],
+    [
+     -4.15,
+     -13.86
+    ],
+    [
+     -2.09,
+     -17.68
+    ],
+    [
+     -8.4,
+     -21.18
+    ],
+    [
+     -9.52,
+     -22.32
+    ],
+    [
+     -10.13,
+     -22.82
+    ],
+    [
+     -11.49,
+     -23.65
+    ],
+    [
+     -12.22,
+     -23.99
+    ],
+    [
+     -13.74,
+     -24.46
+    ],
+    [
+     -15.31,
+     -24.68
+    ],
+    [
+     -16.91,
+     -24.65
+    ],
+    [
+     -17.69,
+     -24.53
+    ],
+    [
+     -18.47,
+     -24.35
+    ],
+    [
+     -19.96,
+     -23.8
+    ],
+    [
+     -21.35,
+     -23.01
+    ],
+    [
+     -21.99,
+     -22.54
+    ],
+    [
+     -23.14,
+     -21.43
+    ],
+    [
+     -23.64,
+     -20.82
+    ],
+    [
+     -24.49,
+     -19.47
+    ],
+    [
+     -25.1,
+     -18.0
+    ],
+    [
+     -34.63,
+     -0.81
+    ],
+    [
+     -32.18,
+     0.6
+    ],
+    [
+     -30.47,
+     1.58
+    ],
+    [
+     -23.45,
+     -11.0
+    ],
+    [
+     -23.01,
+     -10.77
+    ],
+    [
+     -21.03,
+     -14.43
+    ],
+    [
+     -19.99,
+     -15.42
+    ],
+    [
+     -18.83,
+     -16.02
+    ],
+    [
+     -17.71,
+     -16.22
+    ],
+    [
+     -16.58,
+     -16.14
+    ],
+    [
+     -15.43,
+     -15.79
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 271,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289975866",
+   "poly": [
+    [
+     -2.09,
+     -17.68
+    ],
+    [
+     -4.15,
+     -13.86
+    ],
+    [
+     -5.95,
+     -10.51
+    ],
+    [
+     18.51,
+     3.08
+    ],
+    [
+     27.34,
+     7.99
+    ],
+    [
+     25.81,
+     10.83
+    ],
+    [
+     21.4,
+     18.8
+    ],
+    [
+     19.55,
+     22.17
+    ],
+    [
+     -10.94,
+     5.43
+    ],
+    [
+     -13.9,
+     10.7
+    ],
+    [
+     -1.68,
+     17.46
+    ],
+    [
+     -0.03,
+     14.46
+    ],
+    [
+     21.89,
+     26.61
+    ],
+    [
+     34.16,
+     4.48
+    ],
+    [
+     35.03,
+     2.9
+    ],
+    [
+     22.57,
+     -4.01
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 567,
+   "colour": "#635B58",
+   "material": "brick"
+  },
+  {
+   "osm": "way/289975875",
+   "poly": [
+    [
+     18.51,
+     3.08
+    ],
+    [
+     22.57,
+     -4.01
+    ],
+    [
+     -2.09,
+     -17.68
+    ],
+    [
+     -4.15,
+     -13.86
+    ],
+    [
+     -5.95,
+     -10.51
+    ]
+   ],
+   "top": 28.0,
+   "min": 18.0,
+   "areaM2": 229,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289975867",
+   "poly": [
+    [
+     -32.18,
+     0.6
+    ],
+    [
+     -25.1,
+     -18.0
+    ],
+    [
+     -21.36,
+     -27.63
+    ],
+    [
+     -8.28,
+     -22.75
+    ],
+    [
+     -8.4,
+     -21.18
+    ],
+    [
+     -9.48,
+     -16.77
+    ],
+    [
+     -4.15,
+     -13.86
+    ],
+    [
+     -5.95,
+     -10.51
+    ],
+    [
+     -15.43,
+     -15.79
+    ],
+    [
+     -16.58,
+     -16.14
+    ],
+    [
+     -17.71,
+     -16.22
+    ],
+    [
+     -18.83,
+     -16.02
+    ],
+    [
+     -19.99,
+     -15.42
+    ],
+    [
+     -21.03,
+     -14.43
+    ],
+    [
+     -23.01,
+     -10.77
+    ],
+    [
+     -23.45,
+     -11.0
+    ],
+    [
+     -30.47,
+     1.58
+    ]
+   ],
+   "top": 35.0,
+   "min": 20.0,
+   "areaM2": 239,
+   "roof_shape": "flat",
+   "roof_material": "metal"
+  }
+ ],
+ "partsCoverage": 1.2,
+ "partsTopM": 146.0,
+ "wikidata": {
+  "id": "Q116167908",
+  "label": "TSX Broadway",
+  "description": "skyscraper in Manhattan, New York",
+  "commonsCategory": "TSX Broadway",
+  "enwiki": "TSX Broadway"
+ },
+ "wikipedia": {
+  "title": "TSX Broadway",
+  "infoboxImage": "Times_Sq_Sep_2022_05.jpg",
+  "infobox": {
+   "architect": "}}",
+   "architectural_style": "| classification =",
+   "antenna_spire": "| material =",
+   "completion_date": "2024",
+   "material": "| size ="
+  },
+  "lead": "The Square, formerly known as TSX Broadway, is a 46-story mixed-use building on Times Square, at the southeastern corner of Broadway and 47th Street, in Midtown Manhattan, New York City. Developed by L&L Holding, the building includes a 669-room hotel, multi-story retail space, and an existing landmarked Broadway theater called the Palace Theatre. The Square development involved the reconstruction of a DoubleTree hotel that was completed in 1991, as well as the lifting of the Palace Theatre at the former hotel's base. The framework of the hotel's first 16 stories remains largely intact, but the upper floors have been demolished. Work on the new structure began in 2019, and the building was completed in 2024.",
+  "sections": {
+   "Architecture": "The owners hired Mancini Duffy as the architect of record to coordinate the entire project. Platt Byard Dovell White was hired to redesign the Palace Theatre's interior, and Perkins Eastman designed the exterior. The structure includes a 669-room hotel, which was built around, above, and below the Palace Theatre's auditorium. Due to modifications in New York City's zoning regulations, the DoubleTree Hotel exceeded the maximum floor area ratio (FAR) allowed for the site. However, zoning regulations allow new developments to contain the same amount of floor space as their predecessors, ignoring FAR limits, if the new building retains 25 percent of the original structure.\nTo meet city building codes, the new structure retains the lowest 16 stories of the DoubleTree structure, with new concrete slabs being poured around the old ones. The ground-floor areas is being replaced with retail space, extending three levels below ground. This requires the auditorium to be raised by about . The new development includes about of exterior LED signage stretching from the base to the roof of the building. The structure was to be enlarged from .\nThe original plans, filed in 2016, called for the basements and first ten stories to contain the Palace Theatre, as well as entertainment spaces and retail. The 10th floor was to contain two balconies and a restaurant, while the hotel's lobby was to be on the 11th floor. The new ground-story space includes of outdoor entertainment space and of retail. I"
+  }
+ },
+ "heights": {
+  "layout": 146.0,
+  "parts": 146.0
+ }
+}

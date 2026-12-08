@@ -1,0 +1,73 @@
+{
+ "building": "b1068",
+ "name": "Murray Hill East Suites",
+ "osmRef": "way/265864912",
+ "layout": {
+  "xz": [
+   111.2,
+   269.9
+  ],
+  "heightM": 52.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    2.0,
+    -13.5
+   ],
+   [
+    -16.5,
+    -24.0
+   ],
+   [
+    -20.5,
+    -16.5
+   ],
+   [
+    -15.5,
+    -14.0
+   ],
+   [
+    -20.0,
+    -5.5
+   ],
+   [
+    -25.0,
+    -8.5
+   ],
+   [
+    -29.0,
+    -1.0
+   ],
+   [
+    17.0,
+    22.5
+   ],
+   [
+    26.5,
+    6.0
+   ],
+   [
+    -0.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 1092
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Murray Hill East Suites",
+  "addr:housenumber": "149",
+  "addr:street": "East 39th Street",
+  "building": "yes",
+  "height": "37.2",
+  "website": "https://murrayhillsuites.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 52.0,
+  "osm": 37.2
+ }
+}

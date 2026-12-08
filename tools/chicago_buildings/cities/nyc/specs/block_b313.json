@@ -1,0 +1,52 @@
+{
+ "id": "block_b313",
+ "building": "b313",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b313"
+ ],
+ "heightM": 125.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a0705a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     26.5,
+     -3.0
+    ],
+    [
+     -11.5,
+     -24.0
+    ],
+    [
+     -19.0,
+     7.5
+    ],
+    [
+     -4.5,
+     10.5
+    ],
+    [
+     13.5,
+     20.5
+    ]
+   ],
+   "min": 0,
+   "top": 125.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265302097"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

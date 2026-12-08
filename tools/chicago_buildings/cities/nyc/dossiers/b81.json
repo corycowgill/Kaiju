@@ -1,0 +1,266 @@
+{
+ "building": "b81",
+ "name": "Times Square Tower",
+ "osmRef": "way/109285745",
+ "layout": {
+  "xz": [
+   -64.8,
+   132.8
+  ],
+  "heightM": 209.5,
+  "levels": 58,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    19.0,
+    -23.0
+   ],
+   [
+    -4.0,
+    -35.5
+   ],
+   [
+    -32.0,
+    15.5
+   ],
+   [
+    4.5,
+    35.5
+   ]
+  ],
+  "areaM2": 1974
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Times Square Tower",
+  "alt_name": "7 Times square",
+  "addr:housenumber": "7",
+  "addr:street": "Times Square",
+  "building": "commercial",
+  "height": "209.6",
+  "building:levels": "48",
+  "start_date": "2004",
+  "wikidata": "Q1580807",
+  "wikipedia": "en:Times Square Tower"
+ },
+ "parts": [
+  {
+   "osm": "way/137573494",
+   "poly": [
+    [
+     18.79,
+     -21.99
+    ],
+    [
+     16.4,
+     -12.21
+    ],
+    [
+     4.5,
+     36.58
+    ],
+    [
+     -22.22,
+     21.8
+    ],
+    [
+     -31.86,
+     16.47
+    ],
+    [
+     -29.11,
+     14.09
+    ],
+    [
+     17.49,
+     -20.77
+    ]
+   ],
+   "top": 218.0,
+   "min": 0.0,
+   "areaM2": 1210,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "colour": "#A1B9A9",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260156296",
+   "poly": [
+    [
+     17.49,
+     -20.77
+    ],
+    [
+     7.97,
+     -26.1
+    ],
+    [
+     -3.1,
+     -32.13
+    ],
+    [
+     -29.11,
+     14.09
+    ]
+   ],
+   "top": 201.0,
+   "min": 0.0,
+   "areaM2": 624,
+   "roof_shape": "flat",
+   "colour": "#A1B9A9",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260165955",
+   "poly": [
+    [
+     7.97,
+     -26.1
+    ],
+    [
+     8.78,
+     -27.6
+    ],
+    [
+     5.33,
+     -29.46
+    ],
+    [
+     -3.89,
+     -34.44
+    ],
+    [
+     -6.36,
+     -29.93
+    ],
+    [
+     -11.38,
+     -20.81
+    ],
+    [
+     -31.86,
+     16.47
+    ],
+    [
+     -29.11,
+     14.09
+    ],
+    [
+     -3.1,
+     -32.13
+    ]
+   ],
+   "top": 185.0,
+   "min": 0.0,
+   "areaM2": 108,
+   "roof_shape": "flat",
+   "colour": "#A1B9A9",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260165953",
+   "poly": [
+    [
+     7.97,
+     -26.1
+    ],
+    [
+     17.49,
+     -20.77
+    ],
+    [
+     18.79,
+     -21.99
+    ],
+    [
+     11.1,
+     -26.3
+    ],
+    [
+     8.78,
+     -27.6
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 19,
+   "roof_shape": "flat",
+   "colour": "#A1B9A9",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260156298",
+   "poly": [
+    [
+     17.24,
+     -19.51
+    ],
+    [
+     3.91,
+     35.29
+    ],
+    [
+     -30.26,
+     16.28
+    ]
+   ],
+   "top": 221.0,
+   "min": 208.0,
+   "areaM2": 1063,
+   "roof_shape": "flat",
+   "colour": "lightgray",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 221.0,
+ "wikidata": {
+  "id": "Q1580807",
+  "label": "Times Square Tower",
+  "description": "skyscraper in New York City",
+  "heightM": [
+   221.0
+  ],
+  "floors": [
+   47
+  ],
+  "year": "2004",
+  "style": [
+   "postmodern architecture"
+  ],
+  "images": [
+   "Times Square Tower (8156041008).jpg"
+  ],
+  "commonsCategory": "Times Square Tower",
+  "enwiki": "Times Square Tower"
+ },
+ "wikipedia": {
+  "title": "Times Square Tower",
+  "infoboxImage": "TimesSquareTower.jpg",
+  "infobox": {
+   "architect": "David Childs of Skidmore, Owings and Merrill",
+   "floor_count": "48",
+   "antenna_spire": "|roof =",
+   "completion_date": "2004"
+  },
+  "lead": "7 Times Square, is a 48-story office skyscraper at the southern end of Times Square in the Midtown Manhattan neighborhood of New York City, New York, U.S. Located on the city block bounded by Broadway, 42nd Street, Seventh Avenue, and 41st Street, the building measures tall. The building was designed by David Childs of Skidmore, Owings & Merrill and developed by Boston Properties. The site is owned by the New York City Department of Citywide Administrative Services, though Boston Properties and Norges Bank have a long-term leasehold on the building.\nChilds planned the facade as a glass curtain wall, with large billboards on lower stories as part of the 42nd Street Development Project. The foundation consists of shallow footings under most of the site, though parts of the plot abut New York City Subway tunnels and are supported by caissons. The steel superstructure includes a wind-resisting lattice of diagonal beams across the exterior of the tower, as well as a mechanical core. The building contains of floor space, much of which is devoted to offices. The lowest three stories contain retail space and an entrance to the Times Square subway station.\nDuring the 1980s and early 1990s, Park Tower Realty and the Prudential Insurance Company of America had planned to develop a tower for the site as part of a wide-ranging redevelopment of West 42nd Street. After the successful development of the nearby 3 and 4 Times Square, Boston Properties developed both 5 Times Square and Times Square Tower. Work started in 2001 after accounting firm Arthur Andersen was signed as the anchor tenant. Arthur Andersen's lease was canceled following the Enron scandal, and the building was completed in 2004 as a speculative development. In 2013, Norges Bank bought a partial stake in the leasehold.",
+  "sections": {
+   "Architecture": "Times Square Tower was designed by David Childs of Skidmore, Owings & Merrill (SOM) and was developed by Boston Properties. The New York Times cites Gordon Smith Corporation as the curtain wall consultant, though the Council on Tall Buildings and Urban Habitat states Permasteelisa worked on the curtain wall. Thornton Tomasetti was the structural engineer, Jaros, Baum & Bolles was the mechanical, electrical, and plumbing engineer, Mueser Rutledge Consulting Engineers was the geotechnical engineer, and Vollmer Associates was the site civil engineer. In addition, Grace Construction Products was the fireproofing supplier and Jordahl was the facade supplier. Officially, the New York City Department of Citywide Administrative Services owns the structure.\nTimes Square Tower has 48 usable floors above ground and measures to its architectural tip. The roof is above ground. There are also two basement stories measuring up to deep.",
+   "Form and facade": "The building is part of the 42nd Street Development Project and, thus, could bypass many city zoning rules such as those relating to floor area ratio (FAR). The tower follows the 42nd Street Development's zoning rules, which do not require setbacks or sky exposure planes at higher stories, and which also allow a much higher FAR for usable space. Consequently, Times Square Tower occupies its entire site, with a FAR of 42. On average, the building is wide from west to east. As a result of the small site, the 42nd Street facade has an aspect ratio of 9, and the 41st Street facade has an aspect ratio of 4.5. The 42nd Street Development Project also mandated a minimum floor area and a minimum number of stories. Since mechanical, electrical, and plumbing systems did not count toward these minimums, they were placed on the roof.\nTimes Square Tower contains several electronic billboards on its facade, which obscure much of the second through fourth floors. These billboards are included as part of the 42nd Street Development Project and were intended to evoke Times Square's historical signage. Most of the large signs are found near the base, but one 4-story sign is found above the middle of the building. In late 2011, an electronic billboard replaced the static billboard toward the top of the tower. Times Square Tower's facade itself is composed of eleven separate designs. The building contains diagonal patterns on its exterior, which form part of the steel superstructure (see ). The ",
+   "Substructure": "Underneath the site is durable Hartland bedrock, which is covered in some places by soil or weathered rock. Before the tower was constructed, the contractors made nine borings. They found that the Hartland bedrock had been covered by of manmade fill, with the thickest fill underneath the north end of the site. The southern lot line is adjacent to the IRT Flushing Line subway tunnel (used by the ) under 41st Street, which runs about beneath the lowest basement level and below the street level. The site also abuts the BMT Broadway Line (), which is about under Broadway, and the IRT Broadway–Seventh Avenue Line (), which is about under Seventh Avenue.\nThe foundation had to be excavated in phases because of the small site, and the north end of the foundation could not be excavated mechanically. Some of the foundation footings are reused from the former Heidelberg Building at the north end of the site, where the existing subway entrance could not be closed. Rust buildup was sandblasted from some of the preexisting foundations, which were incorporated into Times Square Tower's foundations. Most of the building is constructed on shallow foundations. Because the underlying rock is weathered, the footing subgrade has a bearing capacity of , less than the surrounding area. Near the Flushing Line tunnel, the south wall is supported by mini-caissons that are about in diameter, while the southeast and southwest corners are supported by caissons measuring across. The corner caissons are ma"
+  }
+ },
+ "heights": {
+  "layout": 209.5,
+  "osm": 209.6,
+  "parts": 221.0,
+  "wikidata": 221.0
+ }
+}

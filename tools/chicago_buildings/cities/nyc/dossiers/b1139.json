@@ -1,0 +1,130 @@
+{
+ "building": "b1139",
+ "name": "The Langham",
+ "osmRef": "way/269283415",
+ "layout": {
+  "xz": [
+   126.3,
+   -352.0
+  ],
+  "heightM": 50.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    27.5,
+    -21.0
+   ],
+   [
+    3.5,
+    -34.5
+   ],
+   [
+    -4.0,
+    -21.5
+   ],
+   [
+    6.5,
+    -16.0
+   ],
+   [
+    2.5,
+    -11.5
+   ],
+   [
+    -4.0,
+    -15.0
+   ],
+   [
+    -8.0,
+    -7.5
+   ],
+   [
+    -2.5,
+    -4.5
+   ],
+   [
+    -3.0,
+    0.0
+   ],
+   [
+    -11.0,
+    -3.0
+   ],
+   [
+    -15.0,
+    4.5
+   ],
+   [
+    -8.0,
+    10.0
+   ],
+   [
+    -10.0,
+    14.0
+   ],
+   [
+    -20.5,
+    8.5
+   ],
+   [
+    -27.5,
+    21.0
+   ],
+   [
+    -3.0,
+    34.5
+   ]
+  ],
+  "areaM2": 1534
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Langham",
+  "addr:housenumber": "135",
+  "addr:street": "Central Park West",
+  "building": "apartments",
+  "height": "40",
+  "building:levels": "13",
+  "start_date": "1907",
+  "wikidata": "Q5818178",
+  "wikipedia": "en:The Langham"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5818178",
+  "label": "The Langham",
+  "description": "apartment building in Manhattan, New York",
+  "floors": [
+   13
+  ],
+  "architect": [
+   "Clinton and Russell"
+  ],
+  "style": [
+   "Second Empire architecture in Europe"
+  ],
+  "images": [
+   "135 Central Park West (The Langham) by David Shankbone.jpg"
+  ],
+  "commonsCategory": "The Langham (Manhattan)",
+  "enwiki": "The Langham (apartment building)"
+ },
+ "wikipedia": {
+  "title": "The Langham (apartment building)",
+  "infoboxImage": "The Langham (55465048662).jpg",
+  "infobox": {
+   "architect": "Clinton and Russell"
+  },
+  "lead": "The Langham is a luxury apartment building located at 135 Central Park West on the Upper West Side of Manhattan, New York City. After the site was unused for more than 15 years, the building was constructed between 1905 and 1907. Built at a cost of US $2 million, the structure included modern amenities, such as an ice maker in every apartment. The building was designed in the French Second Empire style by architects Clinton and Russell. It was listed as a contributing property to the federal government designated Central Park West Historic District on November 9, 1982. It is also part of the city-designated West 73rd–74th Street Historic District and Upper West Side/Central Park West Historic District.",
+  "sections": {
+   "Architecture": "The Langham, occupying the entire western side of Central Park West between 73rd and 74th streets, was designed by architects Clinton & Russell. It is variously cited as being in the Beaux-Arts or French Second Empire style. The lowest two stories are clad in rusticated blocks of limestone, and there is an ornate segmental arch and a glass-and-iron canopy at the Central Park West entrance. The third floor has brick-and-limestone panels and stone balustrades, while the fourth story has iron balconies. The fourth through eleventh floors have limited ornamentation, divided into seven sections clad in either terracotta, limestone, or brick. There are decorative terracotta windows beneath the cornice. The mansard roof has terracotta dormers and four smaller hip roofs. The Langham has U-shaped floors surrounding interior light courts. Each floor originally had four apartments, which were later subdivided further.",
+   "Landmark designations": "The Langham was listed as a contributing property to the Central Park West Historic District when the district was listed on the U.S. National Register of Historic Places on November 9, 1982. It is also part of the New York City Landmarks Preservation Commission's city-designated West 73rd–74th Street Historic District, designated in 1982, and the LPC's Upper West Side/Central Park West Historic District, designated in 1990."
+  }
+ },
+ "heights": {
+  "layout": 50.0,
+  "osm": 40.0
+ }
+}

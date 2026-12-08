@@ -1,0 +1,187 @@
+{
+ "building": "b1286",
+ "name": "The Grand Hotel",
+ "osmRef": "relation/3564791",
+ "layout": {
+  "xz": [
+   -84.7,
+   321.7
+  ],
+  "heightM": 44.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -25.0,
+    21.0
+   ],
+   [
+    14.5,
+    40.0
+   ],
+   [
+    18.0,
+    30.5
+   ],
+   [
+    26.0,
+    18.5
+   ],
+   [
+    7.0,
+    8.5
+   ],
+   [
+    1.0,
+    20.0
+   ],
+   [
+    -2.0,
+    20.0
+   ],
+   [
+    5.5,
+    3.5
+   ],
+   [
+    3.0,
+    0.5
+   ],
+   [
+    5.0,
+    -0.5
+   ],
+   [
+    16.0,
+    5.5
+   ],
+   [
+    15.5,
+    9.0
+   ],
+   [
+    29.0,
+    16.5
+   ],
+   [
+    43.0,
+    -9.5
+   ],
+   [
+    -14.5,
+    -41.0
+   ]
+  ],
+  "areaM2": 3007
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Grand Hotel",
+  "addr:housenumber": "1234",
+  "addr:street": "Broadway",
+  "building": "hotel",
+  "building:use": "apartments",
+  "height": "45.9",
+  "start_date": "1868",
+  "architect": "Henry Engelbert",
+  "building:architecture": "second_empire",
+  "building:material": "marble",
+  "wikidata": "Q955590",
+  "wikipedia": "en:Grand Hotel (New York City)",
+  "heritage": "5"
+ },
+ "parts": [
+  {
+   "osm": "way/665885854",
+   "poly": [
+    [
+     30.32,
+     -16.57
+    ],
+    [
+     16.71,
+     -23.2
+    ],
+    [
+     11.4,
+     -12.48
+    ],
+    [
+     13.0,
+     -11.63
+    ],
+    [
+     10.67,
+     -7.19
+    ],
+    [
+     8.23,
+     -8.47
+    ],
+    [
+     3.84,
+     -0.05
+    ],
+    [
+     17.27,
+     7.3
+    ],
+    [
+     21.86,
+     -1.13
+    ],
+    [
+     17.76,
+     -3.45
+    ],
+    [
+     21.29,
+     -9.92
+    ],
+    [
+     25.45,
+     -7.72
+    ],
+    [
+     27.38,
+     -11.22
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 359
+  }
+ ],
+ "partsCoverage": 0.12,
+ "partsTopM": null,
+ "wikidata": {
+  "id": "Q955590",
+  "label": "Grand Hotel",
+  "description": "hotel in New York City, New York, United States",
+  "year": "1868",
+  "architect": [
+   "Henry Engelbert"
+  ],
+  "style": [
+   "Second Empire style"
+  ],
+  "images": [
+   "Grand Hotel 1232-38 Broadway.jpg"
+  ],
+  "commonsCategory": "Grand Hotel (New York City)",
+  "enwiki": "Grand Hotel (New York City)"
+ },
+ "wikipedia": {
+  "title": "Grand Hotel (New York City)",
+  "infoboxImage": "The Grand Hotel - Manhattan (55635155564).jpg",
+  "infobox": {
+   "architect": "Henry Engelbert"
+  },
+  "lead": "The Grand Hotel is located at 1232–1238 Broadway at the corner of West 31st Street in the NoMad neighborhood of Manhattan, New York City."
+ },
+ "heights": {
+  "layout": 44.5,
+  "osm": 45.9
+ }
+}

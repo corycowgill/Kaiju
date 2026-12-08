@@ -1,0 +1,44 @@
+{
+ "building": "b180",
+ "name": "",
+ "osmRef": "way/265302080",
+ "layout": {
+  "xz": [
+   -55.6,
+   151.3
+  ],
+  "heightM": 155.5,
+  "levels": 43,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    28.5,
+    3.0
+   ],
+   [
+    -18.0,
+    -22.5
+   ],
+   [
+    -23.0,
+    0.5
+   ],
+   [
+    17.5,
+    23.0
+   ]
+  ],
+  "areaM2": 1127
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "155.7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 155.5,
+  "osm": 155.7
+ }
+}

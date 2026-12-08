@@ -1,0 +1,317 @@
+{
+ "building": "b1235",
+ "name": "Saint Jean Baptiste Catholic Church",
+ "osmRef": "way/266879939",
+ "layout": {
+  "xz": [
+   390.2,
+   -246.2
+  ],
+  "heightM": 46.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    45.5,
+    9.5
+   ],
+   [
+    8.5,
+    -11.5
+   ],
+   [
+    9.0,
+    -13.0
+   ],
+   [
+    -23.5,
+    -28.5
+   ],
+   [
+    -27.0,
+    -33.0
+   ],
+   [
+    -30.0,
+    -32.5
+   ],
+   [
+    -34.0,
+    -25.5
+   ],
+   [
+    -35.5,
+    -26.5
+   ],
+   [
+    -41.5,
+    -16.0
+   ],
+   [
+    -39.5,
+    -15.0
+   ],
+   [
+    -43.5,
+    -8.0
+   ],
+   [
+    -16.0,
+    6.0
+   ],
+   [
+    -16.5,
+    8.0
+   ],
+   [
+    -5.5,
+    14.0
+   ],
+   [
+    -4.5,
+    12.5
+   ],
+   [
+    8.0,
+    19.0
+   ],
+   [
+    6.5,
+    22.0
+   ],
+   [
+    12.0,
+    24.5
+   ],
+   [
+    18.5,
+    12.5
+   ],
+   [
+    16.5,
+    11.5
+   ],
+   [
+    18.0,
+    8.0
+   ],
+   [
+    29.5,
+    14.5
+   ],
+   [
+    27.5,
+    18.0
+   ],
+   [
+    38.0,
+    23.5
+   ]
+  ],
+  "areaM2": 2155
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Saint Jean Baptiste Catholic Church",
+  "addr:housenumber": "184",
+  "addr:street": "East 76th Street",
+  "building": "church",
+  "height": "25.2",
+  "start_date": "1913",
+  "wikidata": "Q7588533",
+  "wikipedia": "en:St. Jean Baptiste Roman Catholic Church",
+  "website": "https://sjbny.org",
+  "amenity": "place_of_worship"
+ },
+ "parts": [
+  {
+   "osm": "way/295242014",
+   "poly": [
+    [
+     -6.51,
+     -8.69
+    ],
+    [
+     -8.57,
+     -8.02
+    ],
+    [
+     -10.33,
+     -6.74
+    ],
+    [
+     -11.61,
+     -4.99
+    ],
+    [
+     -12.27,
+     -2.94
+    ],
+    [
+     -12.27,
+     -0.77
+    ],
+    [
+     -11.61,
+     1.3
+    ],
+    [
+     -10.33,
+     3.04
+    ],
+    [
+     -8.57,
+     4.32
+    ],
+    [
+     -6.5,
+     4.98
+    ],
+    [
+     -4.33,
+     4.98
+    ],
+    [
+     -2.26,
+     4.32
+    ],
+    [
+     -0.5,
+     3.04
+    ],
+    [
+     0.77,
+     1.28
+    ],
+    [
+     1.45,
+     -0.77
+    ],
+    [
+     1.45,
+     -2.94
+    ],
+    [
+     0.77,
+     -4.99
+    ],
+    [
+     -0.5,
+     -6.74
+    ],
+    [
+     -2.26,
+     -8.02
+    ],
+    [
+     -4.33,
+     -8.69
+    ]
+   ],
+   "top": 53.0,
+   "min": 0.0,
+   "areaM2": 149,
+   "roof_shape": "dome",
+   "roof_height": "10"
+  },
+  {
+   "osm": "way/295242015",
+   "poly": [
+    [
+     -43.33,
+     -6.9
+    ],
+    [
+     -39.57,
+     -13.84
+    ],
+    [
+     -32.4,
+     -9.99
+    ],
+    [
+     -35.76,
+     -3.78
+    ],
+    [
+     -36.15,
+     -3.05
+    ]
+   ],
+   "top": 46.0,
+   "min": 0.0,
+   "areaM2": 64,
+   "roof_shape": "pyramidal",
+   "roof_height": "15"
+  },
+  {
+   "osm": "way/295242016",
+   "poly": [
+    [
+     -33.88,
+     -24.41
+    ],
+    [
+     -30.12,
+     -31.35
+    ],
+    [
+     -23.3,
+     -27.68
+    ],
+    [
+     -22.96,
+     -27.5
+    ],
+    [
+     -26.71,
+     -20.56
+    ]
+   ],
+   "top": 46.0,
+   "min": 0.0,
+   "areaM2": 64,
+   "roof_shape": "pyramidal",
+   "roof_height": "15"
+  }
+ ],
+ "partsCoverage": 0.13,
+ "partsTopM": 53.0,
+ "wikidata": {
+  "id": "Q7588533",
+  "label": "St. Jean Baptiste Catholic Church",
+  "description": "church in New York City",
+  "year": "1913",
+  "style": [
+   "Renaissance Revival architecture",
+   "Mediterranean Revival architecture"
+  ],
+  "material": [
+   "limestone"
+  ],
+  "images": [
+   "Upper East Side May 2026 17.jpg"
+  ],
+  "commonsCategory": "St. Jean Baptiste Church and Rectory",
+  "enwiki": "St. Jean Baptiste Roman Catholic Church"
+ },
+ "wikipedia": {
+  "title": "St. Jean Baptiste Roman Catholic Church",
+  "infoboxImage": "St. Jean Baptiste Roman Catholic Church (55505754726).jpg",
+  "infobox": {
+   "architect": "Nicholas Serracino"
+  },
+  "lead": "ench-Canadian National Parish until 1957. It has been staffed by the Fathers of the Blessed Sacrament since 1900.\nFinancier Thomas Fortune Ryan, a Catholic convert in his teens, bankrolled its construction. It was designed by Nicholas Serracino, an Italian architect practicing in New York, who, inspired by the Italian Mannerists, combined elements of the Italian Renaissance Revival and Classical Revival architectural styles, Seracino won first prize for the design at the Esposizione Internazionale delle Industrie e del Lavoro in Turin, Italy in 1911. It is his only surviving church in the city.\nThe church is one of the few Catholic churches in New York City with a dome, and only one of two – the other being St. Patrick's Cathedral – with stained glass windows from the glass studios of Chartres. The building was designated a city landmark in 1969, and was listed on the National Register of Historic Places in 1980 along with its rectory. From 1995 to 1996 the interior and exterior were both restored and renovated.\nStarted in 1882 in a rented hall above a stable, the congregation has been through three buildings at two locations. St. Jean Baptiste High School was started on the grounds as an elementary school by nuns of the Congregation of Notre Dame in 1886. In the late 19th century, an exposure by a visiting priest of a relic of St. Anne, intended for one night, grew into a three-week event during which many miracle cures were alleged by thousands of pilgrims who crowded the church; as a result, the church now has its own shrine to the saint, which led to a failed effort to get it designated a basilica. In 1900 it passed from the control of the founding Fathers of Mercy to the Congregation of the Blessed Sacrament, who introduced Eucharistic adoration as a worship style.",
+  "sections": {
+   "Architecture": "The church is located on the east side of Lexington Avenue at 76th Street. The building takes up most of the lot, with the rectory on the south side, facing East 75th Street. The area is densely developed. St. Jean Baptiste High School, run by the church, is on the other side of 75th Street. Lenox Hill Hospital is nearby.",
+   "Main building": "====Exterior====\nThe building, which opened in the spring of 1913, is faced in limestone. Its west (front) facade is rich in ornament. The main entrance is located in a pedimented portico with full entablature on a high plinth supported by four Corinthian columns. This design is echoed with smaller pediments on each of the side entrances above carved festoon and scroll motifs.\nAbove a broad cornice, twin bell towers rise to a total height of at the corners. Their lower stages with canted corners have round-arched openings framed by pilasters. Above them an open circle of Corinthian columns supports a ribbed dome, topped by a smaller version of the top with a cross. These are echoes of the larger dome in the middle of the church that rises to . Between the two towers, on the parapet, a statue of angels supporting a globe echoes the pediment below. The gabled, gently pitched roofs are sheathed in copper.\nOn either side of the front facade, projecting entrance bays with windows are topped with a statue of an angel blowing a trumpet. The side elevations, of which only the north is visible from the street, have high round-arched windows and continue the cornice at the roofline. Pediments similar to those on the front grace the second story above the windows on either end of the transept.",
+   "Associated structures": "The Rev. A. Letellier, rector, had a five-story brick and stone rectory at 170–190 East 76th Street and 1067 Lexington Avenue built in 1911 to designs by Nicholas Serracino of 1170 Broadway for $80,000. The rectory is also an Italian Renaissance-style palazzo. Five stories high, it is faced in white brick with granite steps leading down to 76th Street. The seven-bay north (front) facade features limestone voussoirs crowning each window. The end bays project slightly and are set off with large pilasters. The ground floor is rusticated. Limestone string courses are above the second and fourth stories, with a plain entablature and overhanging cornice at the roofline. There have been few alterations to the exterior. The interior, by contrast, has been extensively remodeled over time. Only the oak woodwork remains from the original building.\nThe Most Rev. Pat. J. Hayes had a four-story brick school with a tile roof at 163–173 East 75th built in 1925 to designs by Robert J. Reiley of 50 East 41st Street for $300,000. A five-story brick brothers apartment building at 194 East 76th Street, was built in 1930 to designs by Robert J. Reiley of 50 East 41st Street for $70,000 to 90,000. A five-story brick sisters apartment house at 163–175 East 75th Street and 170–198 East 76th Street and 1061–1071 Lexington Avenue was built in 1931 to designs by Robert J. Reiley of 50 East 41st Street for $125,000."
+  }
+ },
+ "heights": {
+  "layout": 46.5,
+  "osm": 25.2,
+  "parts": 53.0
+ }
+}

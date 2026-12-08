@@ -1,0 +1,132 @@
+{
+ "building": "b1374",
+ "name": "FDNY Rescue 1",
+ "osmRef": "way/265312769",
+ "layout": {
+  "xz": [
+   -236.9,
+   16.4
+  ],
+  "heightM": 40.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -12.5,
+    -40.5
+   ],
+   [
+    -18.5,
+    -45.5
+   ],
+   [
+    -33.5,
+    -18.5
+   ],
+   [
+    -27.0,
+    -14.5
+   ],
+   [
+    -22.0,
+    -23.5
+   ],
+   [
+    10.5,
+    -4.0
+   ],
+   [
+    6.5,
+    3.5
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    -1.5,
+    3.0
+   ],
+   [
+    -14.5,
+    -4.5
+   ],
+   [
+    -28.0,
+    19.5
+   ],
+   [
+    18.5,
+    45.0
+   ],
+   [
+    48.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 3505
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "FDNY Rescue 1",
+  "addr:housenumber": "530",
+  "addr:street": "West 43rd Street",
+  "building": "fire_station",
+  "height": "15.4",
+  "building:levels": "3",
+  "building:material": "concrete",
+  "roof:shape": "flat",
+  "wikipedia": "en:New York City Fire Department Rescue Company 1",
+  "amenity": "fire_station"
+ },
+ "parts": [
+  {
+   "osm": "way/293962709",
+   "poly": [
+    [
+     39.49,
+     8.56
+    ],
+    [
+     43.16,
+     1.94
+    ],
+    [
+     47.97,
+     4.6
+    ],
+    [
+     47.55,
+     5.36
+    ],
+    [
+     46.62,
+     4.86
+    ],
+    [
+     43.38,
+     10.72
+    ]
+   ],
+   "top": 102.0,
+   "min": 93.0,
+   "areaM2": 35,
+   "roof_shape": "flat",
+   "colour": "#B09F83",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 102.0,
+ "wikipedia": {
+  "title": "New York City Fire Department Rescue Company 1",
+  "lead": "New York City Fire Department Rescue Company 1, also known as Rescue 1, is one of five special operations rescue companies of the New York City Fire Department (FDNY) that responds to rescue operations requiring specialized equipment and training. \n\n]]"
+ },
+ "heights": {
+  "layout": 40.5,
+  "osm": 15.4,
+  "parts": 102.0
+ }
+}

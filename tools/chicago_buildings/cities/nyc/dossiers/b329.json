@@ -1,0 +1,751 @@
+{
+ "building": "b329",
+ "name": "HSBC Tower",
+ "osmRef": "way/265932612",
+ "layout": {
+  "xz": [
+   8.4,
+   209.1
+  ],
+  "heightM": 122.0,
+  "levels": 34,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    10.5,
+    39.5
+   ],
+   [
+    39.0,
+    -13.0
+   ],
+   [
+    0.0,
+    -33.5
+   ],
+   [
+    -14.0,
+    -7.5
+   ],
+   [
+    -24.5,
+    -13.5
+   ],
+   [
+    -39.0,
+    12.5
+   ]
+  ],
+  "areaM2": 2976
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "HSBC Tower",
+  "addr:housenumber": "452",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "start_date": "1984",
+  "wikidata": "Q24192513"
+ },
+ "parts": [
+  {
+   "osm": "way/162977905",
+   "poly": [
+    [
+     29.92,
+     -1.53
+    ],
+    [
+     28.82,
+     0.43
+    ],
+    [
+     26.99,
+     3.6
+    ],
+    [
+     25.03,
+     7.08
+    ],
+    [
+     23.06,
+     10.56
+    ],
+    [
+     21.09,
+     14.03
+    ],
+    [
+     17.51,
+     20.38
+    ],
+    [
+     -17.94,
+     0.31
+    ],
+    [
+     -14.01,
+     -6.87
+    ],
+    [
+     -12.1,
+     -10.08
+    ],
+    [
+     0.67,
+     -33.44
+    ],
+    [
+     5.72,
+     -30.53
+    ],
+    [
+     3.73,
+     -29.91
+    ],
+    [
+     2.57,
+     -27.91
+    ],
+    [
+     11.85,
+     -10.45
+    ],
+    [
+     27.21,
+     -1.08
+    ]
+   ],
+   "top": 122.0,
+   "min": 0.0,
+   "areaM2": 1128,
+   "roof_shape": "flat",
+   "colour": "#3A4454",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/302864526",
+   "poly": [
+    [
+     5.72,
+     -30.53
+    ],
+    [
+     3.73,
+     -29.91
+    ],
+    [
+     2.57,
+     -27.91
+    ],
+    [
+     11.85,
+     -10.45
+    ],
+    [
+     27.21,
+     -1.08
+    ],
+    [
+     29.92,
+     -1.53
+    ],
+    [
+     24.64,
+     -4.83
+    ],
+    [
+     19.13,
+     -8.34
+    ],
+    [
+     13.48,
+     -12.32
+    ],
+    [
+     14.32,
+     -13.8
+    ],
+    [
+     12.44,
+     -14.86
+    ],
+    [
+     12.81,
+     -15.52
+    ],
+    [
+     10.98,
+     -16.55
+    ],
+    [
+     11.42,
+     -17.34
+    ],
+    [
+     9.13,
+     -18.63
+    ],
+    [
+     9.73,
+     -19.68
+    ],
+    [
+     8.05,
+     -20.63
+    ],
+    [
+     8.66,
+     -21.71
+    ],
+    [
+     7.25,
+     -22.5
+    ],
+    [
+     7.89,
+     -23.6
+    ],
+    [
+     6.47,
+     -24.4
+    ],
+    [
+     7.14,
+     -25.59
+    ],
+    [
+     5.61,
+     -26.46
+    ],
+    [
+     6.26,
+     -27.61
+    ],
+    [
+     4.59,
+     -28.54
+    ]
+   ],
+   "top": 122.0,
+   "min": 0.0,
+   "areaM2": 87,
+   "roof_shape": "flat",
+   "colour": "#858F8F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/162977901",
+   "poly": [
+    [
+     28.82,
+     0.43
+    ],
+    [
+     26.99,
+     3.6
+    ],
+    [
+     25.03,
+     7.08
+    ],
+    [
+     23.06,
+     10.56
+    ],
+    [
+     21.09,
+     14.03
+    ],
+    [
+     17.51,
+     20.38
+    ],
+    [
+     -17.94,
+     0.31
+    ],
+    [
+     -14.01,
+     -6.87
+    ],
+    [
+     -22.52,
+     -11.49
+    ],
+    [
+     -36.89,
+     14.79
+    ],
+    [
+     -28.38,
+     19.41
+    ],
+    [
+     6.82,
+     39.17
+    ],
+    [
+     9.69,
+     40.78
+    ],
+    [
+     23.92,
+     15.62
+    ],
+    [
+     25.89,
+     12.13
+    ],
+    [
+     27.85,
+     8.66
+    ],
+    [
+     29.81,
+     5.18
+    ],
+    [
+     31.6,
+     1.97
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 1314,
+   "roof_shape": "flat",
+   "colour": "#858F8F",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/162977891",
+   "poly": [
+    [
+     5.72,
+     -30.53
+    ],
+    [
+     9.68,
+     -28.32
+    ],
+    [
+     13.45,
+     -26.21
+    ],
+    [
+     9.73,
+     -19.68
+    ],
+    [
+     8.05,
+     -20.63
+    ],
+    [
+     8.66,
+     -21.71
+    ],
+    [
+     7.25,
+     -22.5
+    ],
+    [
+     7.89,
+     -23.6
+    ],
+    [
+     6.47,
+     -24.4
+    ],
+    [
+     7.14,
+     -25.59
+    ],
+    [
+     5.61,
+     -26.46
+    ],
+    [
+     6.26,
+     -27.61
+    ],
+    [
+     4.59,
+     -28.54
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 44,
+   "roof_shape": "flat",
+   "colour": "#858F8F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/162977898",
+   "poly": [
+    [
+     26.99,
+     3.6
+    ],
+    [
+     25.03,
+     7.08
+    ],
+    [
+     23.06,
+     10.56
+    ],
+    [
+     21.09,
+     14.03
+    ],
+    [
+     17.51,
+     20.38
+    ],
+    [
+     -17.94,
+     0.31
+    ],
+    [
+     -14.01,
+     -6.87
+    ],
+    [
+     -22.52,
+     -11.49
+    ],
+    [
+     -36.89,
+     14.79
+    ],
+    [
+     -28.38,
+     19.41
+    ],
+    [
+     6.82,
+     39.17
+    ],
+    [
+     9.69,
+     40.78
+    ],
+    [
+     23.92,
+     15.62
+    ],
+    [
+     25.89,
+     12.13
+    ],
+    [
+     27.85,
+     8.66
+    ],
+    [
+     29.81,
+     5.18
+    ]
+   ],
+   "top": 29.0,
+   "min": 25.0,
+   "areaM2": 1303,
+   "roof_shape": "flat",
+   "colour": "#858F8F",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/162977894",
+   "poly": [
+    [
+     25.03,
+     7.08
+    ],
+    [
+     23.06,
+     10.56
+    ],
+    [
+     21.09,
+     14.03
+    ],
+    [
+     17.51,
+     20.38
+    ],
+    [
+     -17.94,
+     0.31
+    ],
+    [
+     -14.01,
+     -6.87
+    ],
+    [
+     -22.52,
+     -11.49
+    ],
+    [
+     -36.89,
+     14.79
+    ],
+    [
+     -28.38,
+     19.41
+    ],
+    [
+     6.82,
+     39.17
+    ],
+    [
+     9.69,
+     40.78
+    ],
+    [
+     23.92,
+     15.62
+    ],
+    [
+     25.89,
+     12.13
+    ],
+    [
+     27.85,
+     8.66
+    ]
+   ],
+   "top": 33.0,
+   "min": 29.0,
+   "areaM2": 1290,
+   "roof_shape": "flat",
+   "colour": "#858F8F",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/162977892",
+   "poly": [
+    [
+     23.06,
+     10.56
+    ],
+    [
+     21.09,
+     14.03
+    ],
+    [
+     17.51,
+     20.38
+    ],
+    [
+     -17.94,
+     0.31
+    ],
+    [
+     -14.01,
+     -6.87
+    ],
+    [
+     -22.52,
+     -11.49
+    ],
+    [
+     -36.89,
+     14.79
+    ],
+    [
+     -28.38,
+     19.41
+    ],
+    [
+     6.82,
+     39.17
+    ],
+    [
+     9.69,
+     40.78
+    ],
+    [
+     23.92,
+     15.62
+    ],
+    [
+     25.89,
+     12.13
+    ]
+   ],
+   "top": 37.0,
+   "min": 33.0,
+   "areaM2": 1277,
+   "roof_shape": "flat",
+   "colour": "#858F8F",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/162977889",
+   "poly": [
+    [
+     21.09,
+     14.03
+    ],
+    [
+     17.51,
+     20.38
+    ],
+    [
+     -17.94,
+     0.31
+    ],
+    [
+     -14.01,
+     -6.87
+    ],
+    [
+     -22.52,
+     -11.49
+    ],
+    [
+     -36.89,
+     14.79
+    ],
+    [
+     -28.38,
+     19.41
+    ],
+    [
+     6.82,
+     39.17
+    ],
+    [
+     9.69,
+     40.78
+    ],
+    [
+     23.92,
+     15.62
+    ]
+   ],
+   "top": 45.0,
+   "min": 37.0,
+   "areaM2": 1264,
+   "roof_shape": "flat",
+   "colour": "#858F8F",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/162977916",
+   "poly": [
+    [
+     17.51,
+     20.38
+    ],
+    [
+     6.82,
+     39.17
+    ],
+    [
+     -28.38,
+     19.41
+    ],
+    [
+     -36.89,
+     14.79
+    ],
+    [
+     -22.52,
+     -11.49
+    ],
+    [
+     -14.01,
+     -6.87
+    ],
+    [
+     -17.94,
+     0.31
+    ]
+   ],
+   "top": 53.0,
+   "min": 45.0,
+   "areaM2": 1170,
+   "roof_shape": "flat",
+   "colour": "#3A4454",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/162977914",
+   "poly": [
+    [
+     -36.89,
+     14.79
+    ],
+    [
+     -28.38,
+     19.41
+    ],
+    [
+     -17.94,
+     0.31
+    ],
+    [
+     -14.01,
+     -6.87
+    ],
+    [
+     -22.52,
+     -11.49
+    ]
+   ],
+   "top": 60.0,
+   "min": 53.0,
+   "areaM2": 290,
+   "roof_shape": "flat",
+   "colour": "#3A4454",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.86,
+ "partsTopM": 122.0,
+ "wikidata": {
+  "id": "Q24192513",
+  "label": "452 Fifth Avenue",
+  "description": "office building in Midtown Manhattan, New York City",
+  "heightM": [
+   121.9
+  ],
+  "floors": [
+   30
+  ],
+  "year": "1984",
+  "images": [
+   "452 Fifth Ave.jpeg"
+  ],
+  "commonsCategory": "452 Fifth Avenue",
+  "enwiki": "452 Fifth Avenue"
+ },
+ "wikipedia": {
+  "title": "452 Fifth Avenue",
+  "infoboxImage": "452 Fifth Avenue (55311018521).jpg",
+  "infobox": {
+   "architect": "Eli Attia Architects",
+   "architectural_style": "Modernism",
+   "floor_count": "30",
+   "completion_date": "1985"
+  },
+  "lead": "t the southwest corner of Fifth Avenue and 40th Street in the Midtown Manhattan neighborhood of New York City. The building primarily consists of the 30-story, HSBC Tower, completed in late 1985 and designed by Attia & Perkins. The 10-story Knox Building, a Beaux-Arts office building designed in 1902 by John H. Duncan, is preserved at the base of the skyscraper. 452 Fifth Avenue faces Bryant Park immediately to the north.\nThe HSBC Tower is designed with a glass facade, which curves around the Knox Building to the north; a similar curved tower across Fifth Avenue was never built. The Knox Building's facade remains largely as it was originally designed, with decorated limestone cladding, a cornice above the sixth floor, and a mansard roof. The Knox Building is a New York City designated landmark and is on the National Register of Historic Places. Internally, the tower is tied into the stories of the Knox Building.\nThe Knox Building was erected between 1901 and 1902 for Edward M. Knox, who operated the Knox Hat Company and leased out several stories to office tenants. In 1964, the Knox heirs sold the building to a group that founded the Republic National Bank of New York and used the building as the bank's headquarters. The bank acquired the neighboring lots in the 1970s and hired Attia & Perkins to design a tower to house its new world headquarters, which would wrap around the Knox Building. The tower was expanded in the 1990s and sold to the investment bank HSBC. In October 2009, HSBC Holdings sold the building to Midtown Equities and Israeli holding company IDB Group, the latter of which passed the building to a subsidiary, Property & Building Corporation (PBC). HSBC continued to lease back its space in the building until 2022, when the bank announced it would relocate.",
+  "sections": {
+   "Architecture": "The modern skyscraper at 452 Fifth Avenue, formerly known as the Republic National Bank Building, is composed of four distinct sections. The ten-story Knox Building, at the southwest corner of 40th Street and Fifth Avenue, was designed by John H. Duncan in the Beaux-Arts style. The newer HSBC Tower (originally the Republic National Bank Tower), occupying much of the rest of the site, was designed by Attia & Perkins. The Kress Building and another structure on 39th Street are also incorporated into the skyscraper. The building is tall, with 30 stories.\nThe Knox Building is on the National Register of Historic Places and is protected by the New York City Landmarks Preservation Commission (LPC) as a city landmark. However, the Kress Building was not similarly designated because the LPC did not find it to be architecturally significant.",
+   "Facade": "====Knox Building====\nThe Knox Building's facade remains largely as it was originally designed. The first six floors are clad with rusticated blocks of limestone along Fifth Avenue; a similar motif is used on 40th Street, but the third through sixth floors use buff brick instead of genuine rusticated limestone. The first floor has show windows, and the entrance is shielded by an iron-and-glass canopy on Fifth Avenue. A mezzanine level was originally placed in the upper section of the first floor, and a sparsely decorated cornice runs above the first floor. On the second floor, the arched windows on 40th Street have keyed blocks above them, while the rectangular window on Fifth Avenue has a palm branch and female head above the center.\nThe third through eighth floors have elaborately decorated window screens. The third through sixth floors use a similar window arrangement, with three windows per story on Fifth Avenue and eight per story on 40th Street. The extreme ends of either facade contain quoins. Above the sixth floor, there is a cornice with dentils and large console brackets; the metal railing above the cornice has since been removed. The seventh and eighth stories contain windows between vertical brick piers and horizontal ornamental spandrels. The spandrels on the Fifth Avenue facade and in the end bays on 40th Street are decorated with lions' heads and elaborate cartouches. A bracketed cornice runs above the eighth floor.\nThe top of the Knox Building is a double-heig"
+  }
+ },
+ "heights": {
+  "layout": 122.0,
+  "parts": 122.0,
+  "wikidata": 121.9
+ }
+}

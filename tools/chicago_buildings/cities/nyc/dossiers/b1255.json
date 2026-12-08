@@ -1,0 +1,48 @@
+{
+ "building": "b1255",
+ "name": "",
+ "osmRef": "way/374938990",
+ "layout": {
+  "xz": [
+   -205.1,
+   278.1
+  ],
+  "heightM": 45.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -7.0,
+    5.5
+   ],
+   [
+    -0.5,
+    9.5
+   ],
+   [
+    6.5,
+    -4.5
+   ],
+   [
+    0.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 112
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "257",
+  "addr:street": "West 29th Street",
+  "building": "apartments",
+  "height": "63",
+  "building:levels": "14",
+  "start_date": "2016"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 45.5,
+  "osm": 63.0
+ }
+}

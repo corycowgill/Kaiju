@@ -1,0 +1,100 @@
+{
+ "building": "b1655",
+ "name": "Saint John Nepomucene Catholic Church",
+ "osmRef": "way/266866300",
+ "layout": {
+  "xz": [
+   417.1,
+   -55.8
+  ],
+  "heightM": 31.0,
+  "levels": 9,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    16.0,
+    -4.5
+   ],
+   [
+    -9.5,
+    -18.5
+   ],
+   [
+    -12.0,
+    -14.5
+   ],
+   [
+    -13.0,
+    -15.5
+   ],
+   [
+    -21.0,
+    1.5
+   ],
+   [
+    8.0,
+    17.5
+   ],
+   [
+    17.5,
+    8.5
+   ],
+   [
+    17.5,
+    3.5
+   ],
+   [
+    14.0,
+    0.0
+   ]
+  ],
+  "areaM2": 794
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Saint John Nepomucene Catholic Church",
+  "alt_name": "Church of St. John Nepomucene",
+  "addr:housenumber": "411",
+  "addr:street": "East 66th Street",
+  "building": "church",
+  "height": "31.0",
+  "architect": "John V. Van Pelt",
+  "building:architecture": "romanesque_revival",
+  "wikidata": "Q5117240",
+  "wikipedia": "en:Church of St. John Nepomucene",
+  "website": "https://www.stjohnnepomucene.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5117240",
+  "label": "Church of St. John Nepomucene",
+  "description": "church building in Manhattan, United States of America",
+  "architect": [
+   "John Vredenburgh Van Pelt"
+  ],
+  "style": [
+   "Romanesque Revival architecture"
+  ],
+  "images": [
+   "John Nepomucene RCC 1Av 66 jeh.jpg"
+  ],
+  "commonsCategory": "Church of St. John Nepomucene, New York City",
+  "enwiki": "Church of St. John Nepomucene"
+ },
+ "wikipedia": {
+  "title": "Church of St. John Nepomucene",
+  "infoboxImage": "Slovak Church of St. John Nepomucene (New York).jpg",
+  "infobox": {
+   "architect": "John V. Van Pelt",
+   "architectural_style": "Romanesque Revival",
+   "completion_date": "| demolished_date ="
+  },
+  "lead": "The Church of St. John Nepomucene is a Roman Catholic parish located on East 66th Street and 1st Avenue in Manhattan, New York City. The founders of the church were recent immigrants from Slovakia, who began meeting in St. Brigid's Parish at 8th Street and Avenue B in about 1891 and established the Society of St. Matthew to organize their own parish.\n\nThe parish was established in 1895 from within St. Elizabeth of Hungary parish, which was centered on its church on 83rd Street. The church, school and rectory were built for $300,000."
+ },
+ "heights": {
+  "layout": 31.0,
+  "osm": 31.0
+ }
+}

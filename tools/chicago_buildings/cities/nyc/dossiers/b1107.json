@@ -1,0 +1,121 @@
+{
+ "building": "b1107",
+ "name": "",
+ "osmRef": "way/266233388",
+ "layout": {
+  "xz": [
+   208.2,
+   30.3
+  ],
+  "heightM": 50.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    0.5,
+    -6.0
+   ],
+   [
+    1.5,
+    -7.5
+   ],
+   [
+    -14.0,
+    -16.0
+   ],
+   [
+    -25.0,
+    3.5
+   ],
+   [
+    -4.0,
+    15.0
+   ],
+   [
+    -2.0,
+    11.0
+   ],
+   [
+    12.5,
+    19.0
+   ],
+   [
+    25.0,
+    -3.0
+   ],
+   [
+    10.0,
+    -11.0
+   ],
+   [
+    6.0,
+    -3.5
+   ]
+  ],
+  "areaM2": 942
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "123",
+  "addr:street": "East 55th Street",
+  "building": "yes",
+  "height": "41.6",
+  "building:levels": "9",
+  "building:colour": "#CFCFCD",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/1470399930",
+   "poly": [
+    [
+     -14.35,
+     -14.09
+    ],
+    [
+     -18.45,
+     -16.34
+    ],
+    [
+     -18.84,
+     -15.65
+    ],
+    [
+     -19.88,
+     -13.77
+    ],
+    [
+     -22.08,
+     -9.77
+    ],
+    [
+     -24.12,
+     -6.07
+    ],
+    [
+     -25.77,
+     -3.07
+    ],
+    [
+     -21.7,
+     -0.84
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 71,
+   "roof_shape": "flat",
+   "colour": "#2D4150",
+   "material": "metal",
+   "roof_colour": "#2D4150"
+  }
+ ],
+ "partsCoverage": 0.08,
+ "partsTopM": 14.4,
+ "heights": {
+  "layout": 50.5,
+  "osm": 41.6,
+  "parts": 14.4
+ }
+}

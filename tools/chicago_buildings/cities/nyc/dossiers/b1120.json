@@ -1,0 +1,71 @@
+{
+ "building": "b1120",
+ "name": "The Broadmore",
+ "osmRef": "way/264651585",
+ "layout": {
+  "xz": [
+   -272.2,
+   348.2
+  ],
+  "heightM": 50.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -4.5,
+    -13.5
+   ],
+   [
+    -17.0,
+    -20.0
+   ],
+   [
+    -26.0,
+    -3.5
+   ],
+   [
+    16.5,
+    20.0
+   ],
+   [
+    20.0,
+    14.0
+   ],
+   [
+    16.5,
+    12.0
+   ],
+   [
+    22.5,
+    1.5
+   ],
+   [
+    -1.0,
+    -11.5
+   ],
+   [
+    -7.0,
+    -1.0
+   ],
+   [
+    -10.0,
+    -3.0
+   ]
+  ],
+  "areaM2": 836
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Broadmore",
+  "addr:housenumber": "315",
+  "addr:street": "West 23rd Street",
+  "building": "apartments",
+  "height": "50.5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 50.5,
+  "osm": 50.5
+ }
+}

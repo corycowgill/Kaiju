@@ -1,0 +1,71 @@
+{
+ "building": "b1661",
+ "name": "Hyatt House",
+ "osmRef": "way/292851217",
+ "layout": {
+  "xz": [
+   -128.5,
+   333.5
+  ],
+  "heightM": 30.5,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x9 (area-weighted)",
+  "footprint": [
+   [
+    -27.5,
+    18.5
+   ],
+   [
+    -1.0,
+    33.5
+   ],
+   [
+    28.0,
+    -19.5
+   ],
+   [
+    5.0,
+    -32.0
+   ],
+   [
+    -7.0,
+    -10.0
+   ],
+   [
+    -2.0,
+    -7.0
+   ],
+   [
+    -4.0,
+    -2.0
+   ],
+   [
+    -6.0,
+    -1.5
+   ],
+   [
+    -13.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 1652
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hyatt House",
+  "addr:housenumber": "815",
+  "addr:street": "6th Avenue",
+  "building": "hotel",
+  "height": "90",
+  "building:levels": "32",
+  "start_date": "2016",
+  "website": "https://newyorkchelsea.house.hyatt.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.5,
+  "osm": 90.0
+ }
+}

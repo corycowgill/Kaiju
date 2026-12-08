@@ -1,0 +1,126 @@
+{
+ "building": "b1092",
+ "name": "",
+ "osmRef": "way/265338360",
+ "layout": {
+  "xz": [
+   -76.3,
+   -0.2
+  ],
+  "heightM": 51.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -24.5,
+    -0.5
+   ],
+   [
+    -12.0,
+    7.5
+   ],
+   [
+    -12.0,
+    10.5
+   ],
+   [
+    6.5,
+    21.0
+   ],
+   [
+    10.0,
+    15.0
+   ],
+   [
+    15.5,
+    17.5
+   ],
+   [
+    23.0,
+    4.5
+   ],
+   [
+    5.0,
+    -5.5
+   ],
+   [
+    8.0,
+    -13.0
+   ],
+   [
+    2.5,
+    -16.0
+   ],
+   [
+    -3.5,
+    -5.0
+   ],
+   [
+    -7.5,
+    -6.0
+   ],
+   [
+    -2.0,
+    -18.5
+   ],
+   [
+    -7.0,
+    -21.0
+   ],
+   [
+    -13.0,
+    -10.0
+   ],
+   [
+    -18.0,
+    -12.0
+   ]
+  ],
+  "areaM2": 936
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "311",
+  "addr:street": "West 48th Street",
+  "building": "yes",
+  "height": "13.2"
+ },
+ "parts": [
+  {
+   "osm": "way/288437723",
+   "poly": [
+    [
+     -21.02,
+     -11.86
+    ],
+    [
+     -18.49,
+     -10.46
+    ],
+    [
+     -20.56,
+     -6.75
+    ],
+    [
+     -23.08,
+     -8.15
+    ]
+   ],
+   "top": 50.0,
+   "min": 46.0,
+   "areaM2": 12,
+   "roof_shape": "flat",
+   "colour": "#A89376",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 50.0,
+ "heights": {
+  "layout": 51.0,
+  "osm": 13.2,
+  "parts": 50.0
+ }
+}

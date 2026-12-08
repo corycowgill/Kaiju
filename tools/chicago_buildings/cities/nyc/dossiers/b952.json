@@ -1,0 +1,44 @@
+{
+ "building": "b952",
+ "name": "",
+ "osmRef": "way/266866314",
+ "layout": {
+  "xz": [
+   425.7,
+   -73.5
+  ],
+  "heightM": 57.0,
+  "levels": 16,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    22.5,
+    -22.5
+   ],
+   [
+    7.0,
+    -30.5
+   ],
+   [
+    -22.5,
+    22.5
+   ],
+   [
+    -7.0,
+    31.0
+   ]
+  ],
+  "areaM2": 1069
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "hospital",
+  "height": "56.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 57.0,
+  "osm": 56.8
+ }
+}

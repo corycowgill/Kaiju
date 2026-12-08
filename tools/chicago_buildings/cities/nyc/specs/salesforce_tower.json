@@ -1,0 +1,178 @@
+{
+ "id": "salesforce_tower",
+ "building": "b102",
+ "name": "Salesforce Tower",
+ "address": "1095 6th Avenue",
+ "replaces": [
+  "b102"
+ ],
+ "heightM": 192.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "piers",
+  "wall": "#b9b6ae",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     21.1,
+     -11.92
+    ],
+    [
+     1.35,
+     -23.08
+    ],
+    [
+     -9.25,
+     -29.05
+    ],
+    [
+     -14.38,
+     -19.94
+    ],
+    [
+     -14.93,
+     -18.99
+    ],
+    [
+     -15.98,
+     -17.11
+    ],
+    [
+     -23.2,
+     -4.31
+    ],
+    [
+     -30.63,
+     8.86
+    ],
+    [
+     -19.67,
+     15.06
+    ],
+    [
+     -0.41,
+     25.92
+    ]
+   ],
+   "min": 0.0,
+   "top": 192.0
+  },
+  {
+   "poly": [
+    [
+     -19.67,
+     15.06
+    ],
+    [
+     -23.64,
+     22.27
+    ],
+    [
+     5.31,
+     38.51
+    ],
+    [
+     34.5,
+     -15.08
+    ],
+    [
+     9.66,
+     -28.65
+    ],
+    [
+     5.88,
+     -30.87
+    ],
+    [
+     1.35,
+     -23.08
+    ],
+    [
+     -9.25,
+     -29.05
+    ],
+    [
+     -14.38,
+     -19.94
+    ],
+    [
+     -14.93,
+     -18.99
+    ],
+    [
+     -15.98,
+     -17.11
+    ],
+    [
+     -23.2,
+     -4.31
+    ],
+    [
+     -30.63,
+     8.86
+    ]
+   ],
+   "min": 0.0,
+   "top": 181.0
+  },
+  {
+   "poly": [
+    [
+     5.88,
+     -30.87
+    ],
+    [
+     -4.85,
+     -36.85
+    ],
+    [
+     -9.25,
+     -29.05
+    ],
+    [
+     1.35,
+     -23.08
+    ]
+   ],
+   "min": 0.0,
+   "top": 12.0
+  },
+  {
+   "poly": [
+    [
+     -19.67,
+     15.06
+    ],
+    [
+     -30.63,
+     8.86
+    ],
+    [
+     -34.73,
+     16.11
+    ],
+    [
+     -23.64,
+     22.27
+    ]
+   ],
+   "min": 0.0,
+   "top": 12.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/86216914",
+  "Wikidata Q3286566",
+  "Wikipedia: 1095 Avenue of the Americas"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

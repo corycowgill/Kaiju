@@ -1,0 +1,54 @@
+{
+ "id": "the_empire",
+ "building": "b464",
+ "name": "The Empire",
+ "address": "188 East 78th Street",
+ "replaces": [
+  "b464"
+ ],
+ "heightM": 102.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c8c0b0",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.5,
+     0.5
+    ],
+    [
+     20.0,
+     -2.5
+    ],
+    [
+     -10.0,
+     -19.0
+    ],
+    [
+     -21.5,
+     1.0
+    ],
+    [
+     10.0,
+     19.0
+    ]
+   ],
+   "min": 0,
+   "top": 102.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266899773"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

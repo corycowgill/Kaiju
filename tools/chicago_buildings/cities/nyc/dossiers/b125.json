@@ -1,0 +1,202 @@
+{
+ "building": "b125",
+ "name": "590 Madison Avenue",
+ "osmRef": "way/265345393",
+ "layout": {
+  "xz": [
+   167.7,
+   -13.8
+  ],
+  "heightM": 178.5,
+  "levels": 50,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -3.0,
+    -36.5
+   ],
+   [
+    -6.5,
+    -30.0
+   ],
+   [
+    -13.5,
+    -34.0
+   ],
+   [
+    -34.0,
+    3.0
+   ],
+   [
+    -28.0,
+    6.5
+   ],
+   [
+    -33.5,
+    16.5
+   ],
+   [
+    -1.5,
+    34.0
+   ],
+   [
+    3.5,
+    24.0
+   ],
+   [
+    16.0,
+    30.5
+   ],
+   [
+    40.0,
+    -13.0
+   ]
+  ],
+  "areaM2": 3191
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "590 Madison Avenue",
+  "old_name": "IBM Building",
+  "addr:housenumber": "590",
+  "addr:street": "Madison Avenue",
+  "building": "commercial",
+  "height": "20",
+  "start_date": "1983",
+  "building:colour": "#46433A",
+  "roof:shape": "flat",
+  "wikidata": "Q1642787",
+  "wikipedia": "en:590 Madison Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/148457073",
+   "poly": [
+    [
+     -9.79,
+     -22.78
+    ],
+    [
+     3.83,
+     24.85
+    ],
+    [
+     16.02,
+     31.59
+    ],
+    [
+     40.11,
+     -12.04
+    ],
+    [
+     -2.71,
+     -35.7
+    ],
+    [
+     -6.27,
+     -29.26
+    ]
+   ],
+   "top": 184.0,
+   "min": 0.0,
+   "areaM2": 1823,
+   "roof_shape": "flat",
+   "colour": "#46433A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265345393",
+   "poly": [
+    [
+     40.11,
+     -12.04
+    ],
+    [
+     16.02,
+     31.59
+    ],
+    [
+     3.83,
+     24.85
+    ],
+    [
+     -1.62,
+     34.72
+    ],
+    [
+     -33.27,
+     17.24
+    ],
+    [
+     -27.81,
+     7.37
+    ],
+    [
+     -33.93,
+     3.98
+    ],
+    [
+     -25.1,
+     -12.0
+    ],
+    [
+     -13.4,
+     -33.19
+    ],
+    [
+     -6.27,
+     -29.26
+    ],
+    [
+     -2.71,
+     -35.7
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 3192,
+   "roof_shape": "flat",
+   "colour": "#46433A",
+   "roof_material": "concrete",
+   "name": "590 Madison Avenue"
+  }
+ ],
+ "partsCoverage": 1.57,
+ "partsTopM": 184.0,
+ "wikidata": {
+  "id": "Q1642787",
+  "label": "590 Madison Avenue",
+  "description": "skyscraper in New York City",
+  "floors": [
+   41
+  ],
+  "year": "1983",
+  "images": [
+   "IBM Building by Matthew Bisanz.jpg"
+  ],
+  "commonsCategory": "590 Madison Avenue",
+  "enwiki": "590 Madison Avenue"
+ },
+ "wikipedia": {
+  "title": "590 Madison Avenue",
+  "infoboxImage": "590_Madison_Avenue.jpg",
+  "infobox": {
+   "architect": "Edward Larrabee Barnes & Associates",
+   "floor_count": "41",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 41",
+   "completion_date": "1983"
+  },
+  "lead": "590 Madison Avenue, also known as the IBM Building, is a skyscraper at 57th Street and Madison Avenue in the Midtown Manhattan neighborhood of New York City. Designed by Edward Larrabee Barnes and Associates the 41-story, -tall tower was developed for the technology company IBM and built from 1978 to 1983.\n\nThe building is shaped like an irregular pentagon, with a chamfer cutting diagonally across what would typically be the southwest corner of a rectangular slab. The facade is made of gray-green glass and polished granite, which Barnes intended would give the building the appearance of a prism. The northeast corner of the tower is cantilevered over the main entrance, and there are no setbacks throughout the building's height. Adjacent to 590 Madison Avenue's southwest corner is a privately owned public space covered by a glass structure, which contains chairs, tables, and bamboo trees.\n\nFrom 1938 to 1964, IBM was headquartered at one of the previous structures on the site. Despite relocating its headquarters to a suburb of New York City, IBM retained office space at multiple locations in the city and proposed the current skyscraper to consolidate some of its operations. IBM owned the tower until May 1994, when it sold the building to Edward J. Minskoff and Odyssey Partners. Until the sale, IBM occupied most of the building's space; the firm continues to maintain offices in the building, though most space has been leased to other tenants. The State Teachers Retirement System of Ohio, which became a co-owner in 1995 and eventually took over ownership of the whole building, sold it in 2025 to RXR Realty.",
+  "sections": {
+   "Architecture": "590 Madison Avenue was originally owned by IBM and thus called the \"IBM Building\". 590 Madison Avenue was designed by Edward Larrabee Barnes and Associates. John M. Y. Lee and Armand P. Avakian were the associates-in-charge while Richard Klibschon was the project architect. Antanas Vytuvis was the chief resident architect. In addition, James Ruderman was the structural engineer, LeMessurier Associates was the structural consultant, and Joseph R. Loring & Associates was the mechanical and electrical engineer. Turner Construction was the general contractor.\nThe 41-story building is 603 feet (184 m) tall and contains a pentagonal floor plan. Adjacent to the building on its southwest corner is an enclosed atrium, a privately owned public space covered by a glass structure. , the State Teachers Retirement System of Ohio owns the entire building and holds the land under it. A portion of the land owned by STRS Ohio is leased to The Trump Organization.",
+   "Facade": "The building's facade consists of horizontal strips of gray-green glass between spandrel panels of polished granite. The gray-green facade was intended to blend in with the Corning Glass Building as well as 590 Madison Avenue's atrium. About 15,000 slabs of Canadian granite are used on the facade. American sculptor James Rappa was hired to select the granite from the LaCroix quarry in Saint-Sébastien, Estrie, Quebec, and classify it with three grades of quality. Rappa discarded the lowest-quality granite and used the highest-quality material on the lower stories. Barnes had specified the granite be polished because it would help make the building look like a prism. In total, the granite slabs cover around .\nEach slab has surface dimensions of and is about thick. Eight slabs are mounted to a single truss to create a continuous panel generally measuring . At the building's chamfer and each corner, the panels are half as wide. The panels measure thick in total. The 3-inch-thick granite slabs, at the front of each panel, are mounted to the truss using stainless-steel angles. In case rust developed on the trusses, the rust would not stain the granite. The outside face of each truss, directly behind the granite slabs, contains ducts. The backs of the panels consist of of mineral insulation. Each panel is attached to the building's superstructure at six locations.\nThe windows comprise 35 percent of the facade. Each window is double-glazed and consists of a blue-green outer pane and "
+  }
+ },
+ "heights": {
+  "layout": 178.5,
+  "osm": 20.0,
+  "parts": 184.0
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "building": "b1153",
+ "name": "",
+ "osmRef": "way/265448144",
+ "layout": {
+  "xz": [
+   316.1,
+   155.2
+  ],
+  "heightM": 49.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -22.0,
+    -26.0
+   ],
+   [
+    -27.0,
+    -17.0
+   ],
+   [
+    -23.5,
+    -15.0
+   ],
+   [
+    -30.5,
+    -2.5
+   ],
+   [
+    -8.5,
+    9.5
+   ],
+   [
+    -2.0,
+    -2.5
+   ],
+   [
+    6.5,
+    2.0
+   ],
+   [
+    -2.0,
+    12.5
+   ],
+   [
+    19.5,
+    24.5
+   ],
+   [
+    24.5,
+    15.5
+   ],
+   [
+    21.5,
+    14.0
+   ],
+   [
+    23.0,
+    11.0
+   ],
+   [
+    28.5,
+    14.0
+   ],
+   [
+    33.5,
+    5.0
+   ]
+  ],
+  "areaM2": 1320
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "414",
+  "addr:street": "East 52nd Street",
+  "building": "yes",
+  "height": "38.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 49.5,
+  "osm": 38.0
+ }
+}

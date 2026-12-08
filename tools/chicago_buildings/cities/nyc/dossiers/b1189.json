@@ -1,0 +1,73 @@
+{
+ "building": "b1189",
+ "name": "Ruxton Towers",
+ "osmRef": "way/269247833",
+ "layout": {
+  "xz": [
+   74.7,
+   -344.5
+  ],
+  "heightM": 48.0,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -13.0,
+    -25.5
+   ],
+   [
+    -27.5,
+    1.0
+   ],
+   [
+    -15.5,
+    7.5
+   ],
+   [
+    -10.5,
+    -3.5
+   ],
+   [
+    -9.0,
+    -3.0
+   ],
+   [
+    -15.5,
+    9.0
+   ],
+   [
+    4.5,
+    20.5
+   ],
+   [
+    6.5,
+    16.5
+   ],
+   [
+    15.0,
+    21.0
+   ],
+   [
+    28.0,
+    -2.5
+   ]
+  ],
+  "areaM2": 1400
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Ruxton Towers",
+  "addr:housenumber": "50",
+  "addr:street": "West 72nd Street",
+  "building": "apartments",
+  "height": "57.2",
+  "building:levels": "16",
+  "start_date": "1927"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 48.0,
+  "osm": 57.2
+ }
+}

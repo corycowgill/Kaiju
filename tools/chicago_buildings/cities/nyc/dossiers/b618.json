@@ -1,0 +1,61 @@
+{
+ "building": "b618",
+ "name": "Weill Cornell Medical Research Building",
+ "osmRef": "way/295969930",
+ "layout": {
+  "xz": [
+   451.9,
+   -91.3
+  ],
+  "heightM": 81.0,
+  "levels": 22,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -40.0,
+    -32.5
+   ],
+   [
+    -50.5,
+    -13.5
+   ],
+   [
+    -31.0,
+    -2.5
+   ],
+   [
+    -30.0,
+    -4.5
+   ],
+   [
+    40.0,
+    33.5
+   ],
+   [
+    50.5,
+    13.5
+   ],
+   [
+    -19.0,
+    -24.0
+   ],
+   [
+    -20.0,
+    -21.5
+   ]
+  ],
+  "areaM2": 2271
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Weill Cornell Medical Research Building",
+  "addr:housenumber": "413",
+  "addr:street": "East 69th Street",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 81.0
+ }
+}

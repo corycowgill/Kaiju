@@ -1,0 +1,47 @@
+{
+ "building": "b1674",
+ "name": "",
+ "osmRef": "way/278353408",
+ "layout": {
+  "xz": [
+   -289.9,
+   56.7
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    20.5,
+    3.0
+   ],
+   [
+    -14.0,
+    -16.5
+   ],
+   [
+    -21.5,
+    -3.5
+   ],
+   [
+    14.0,
+    16.5
+   ]
+  ],
+  "areaM2": 602
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "491",
+  "addr:street": "11th Avenue",
+  "building": "service",
+  "height": "30.4",
+  "building:material": "brick"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.5,
+  "osm": 30.4
+ }
+}

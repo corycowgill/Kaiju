@@ -1,0 +1,44 @@
+{
+ "building": "b1143",
+ "name": "",
+ "osmRef": "way/265260944",
+ "layout": {
+  "xz": [
+   -24.6,
+   299.3
+  ],
+  "heightM": 49.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    2.0,
+    25.0
+   ],
+   [
+    23.5,
+    -11.0
+   ],
+   [
+    -3.0,
+    -26.0
+   ],
+   [
+    -23.5,
+    10.5
+   ]
+  ],
+  "areaM2": 1252
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "office",
+  "height": "62.3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 49.5,
+  "osm": 62.3
+ }
+}

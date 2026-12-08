@@ -1,0 +1,62 @@
+{
+ "building": "b1483",
+ "name": "",
+ "osmRef": "way/266886520",
+ "layout": {
+  "xz": [
+   249.1,
+   -151.8
+  ],
+  "heightM": 37.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    2.0,
+    -6.0
+   ],
+   [
+    0.5,
+    -4.0
+   ],
+   [
+    -7.0,
+    -8.5
+   ],
+   [
+    -10.5,
+    -2.0
+   ],
+   [
+    -3.0,
+    2.5
+   ],
+   [
+    -4.0,
+    4.5
+   ],
+   [
+    5.5,
+    10.0
+   ],
+   [
+    11.5,
+    -0.5
+   ]
+  ],
+  "areaM2": 199
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "780",
+  "addr:street": "Madison Avenue",
+  "building": "yes",
+  "height": "37.2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 37.0,
+  "osm": 37.2
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "1001_sixth_avenue",
+ "building": "b812",
+ "name": "1001 Sixth Avenue",
+ "address": "1001 6th Avenue",
+ "replaces": [
+  "b812"
+ ],
+ "heightM": 63.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.0,
+     -12.0
+    ],
+    [
+     -5.5,
+     -24.0
+    ],
+    [
+     -30.0,
+     -38.0
+    ],
+    [
+     -38.0,
+     0.5
+    ],
+    [
+     30.0,
+     38.0
+    ],
+    [
+     44.0,
+     12.5
+    ],
+    [
+     18.0,
+     -2.5
+    ],
+    [
+     15.0,
+     3.0
+    ]
+   ],
+   "min": 0,
+   "top": 63.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265302152"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

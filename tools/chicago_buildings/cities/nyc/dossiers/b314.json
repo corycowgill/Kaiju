@@ -1,0 +1,162 @@
+{
+ "building": "b314",
+ "name": "909 Third Avenue",
+ "osmRef": "way/150389907",
+ "layout": {
+  "xz": [
+   257.6,
+   72.4
+  ],
+  "heightM": 125.0,
+  "levels": 35,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    56.0,
+    -3.5
+   ],
+   [
+    -47.0,
+    -60.5
+   ],
+   [
+    -76.5,
+    -7.5
+   ],
+   [
+    26.5,
+    49.5
+   ],
+   [
+    45.5,
+    14.5
+   ],
+   [
+    66.0,
+    26.0
+   ],
+   [
+    75.0,
+    9.0
+   ],
+   [
+    55.0,
+    -2.5
+   ]
+  ],
+  "areaM2": 7575
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "909 Third Avenue",
+  "addr:housenumber": "909",
+  "addr:street": "3rd Avenue",
+  "building": "yes",
+  "building:use": "office",
+  "height": "30",
+  "building:levels": "32",
+  "start_date": "1968",
+  "architect": "Emery Roth & Sons",
+  "building:architecture": "brutalist",
+  "building:colour": "#A09369",
+  "roof:shape": "flat",
+  "website": "https://909thirdavenue.info"
+ },
+ "parts": [
+  {
+   "osm": "way/150389901",
+   "poly": [
+    [
+     -48.84,
+     -43.42
+    ],
+    [
+     -63.15,
+     -17.81
+    ],
+    [
+     10.79,
+     23.19
+    ],
+    [
+     25.09,
+     -2.42
+    ]
+   ],
+   "top": 130.0,
+   "min": 0.0,
+   "areaM2": 2480,
+   "roof_shape": "flat",
+   "colour": "#F4ECDA",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/150389907",
+   "poly": [
+    [
+     -46.77,
+     -59.76
+    ],
+    [
+     -4.76,
+     -36.74
+    ],
+    [
+     37.63,
+     -13.14
+    ],
+    [
+     47.65,
+     -7.56
+    ],
+    [
+     56.15,
+     -2.83
+    ],
+    [
+     55.27,
+     -1.36
+    ],
+    [
+     45.88,
+     15.59
+    ],
+    [
+     35.34,
+     34.49
+    ],
+    [
+     26.53,
+     50.33
+    ],
+    [
+     18.69,
+     46.0
+    ],
+    [
+     8.3,
+     40.24
+    ],
+    [
+     -76.4,
+     -6.59
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 7168,
+   "roof_shape": "flat",
+   "colour": "#A09369",
+   "roof_material": "concrete",
+   "name": "909 Third Avenue"
+  }
+ ],
+ "partsCoverage": 1.27,
+ "partsTopM": 130.0,
+ "heights": {
+  "layout": 125.0,
+  "osm": 30.0,
+  "parts": 130.0
+ }
+}

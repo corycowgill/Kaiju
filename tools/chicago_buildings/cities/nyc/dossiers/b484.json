@@ -1,0 +1,106 @@
+{
+ "building": "b484",
+ "name": "Manhattan Place",
+ "osmRef": "way/144177849",
+ "layout": {
+  "xz": [
+   188.1,
+   362.6
+  ],
+  "heightM": 100.0,
+  "levels": 28,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -13.0,
+    -36.5
+   ],
+   [
+    -19.5,
+    -24.5
+   ],
+   [
+    -0.5,
+    28.5
+   ],
+   [
+    12.5,
+    36.0
+   ],
+   [
+    37.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 2117
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Manhattan Place",
+  "building": "apartments",
+  "height": "10",
+  "roof:shape": "flat",
+  "wikidata": "Q115816175",
+  "wikipedia": "en:Manhattan Place"
+ },
+ "parts": [
+  {
+   "osm": "way/144177847",
+   "poly": [
+    [
+     12.76,
+     36.8
+    ],
+    [
+     19.84,
+     23.96
+    ],
+    [
+     0.39,
+     -29.51
+    ],
+    [
+     -12.74,
+     -37.1
+    ],
+    [
+     -19.28,
+     -23.83
+    ],
+    [
+     -0.19,
+     29.64
+    ]
+   ],
+   "top": 99.9,
+   "min": 0.0,
+   "areaM2": 1391,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.66,
+ "partsTopM": 99.9,
+ "wikidata": {
+  "id": "Q115816175",
+  "label": "Manhattan Place",
+  "description": "residential skyscraper in Manhattan, New York",
+  "enwiki": "Manhattan Place"
+ },
+ "wikipedia": {
+  "title": "Manhattan Place",
+  "infoboxImage": "Manhattan Place 630 1st Ave.jpg",
+  "infobox": {
+   "architect": "Costas Kondylis",
+   "architecture_firm": "Philip Birnbaum & Associates",
+   "floor_count": "35"
+  },
+  "lead": "Manhattan Place is a 35-story apartment building at 630 First Avenue in the Murray Hill neighborhood of Manhattan in New York City. Opened in 1984, it was one of the city's first high-rise condominiums and the first project in the city for which Costas Kondylis received credit as the design architect."
+ },
+ "heights": {
+  "layout": 100.0,
+  "osm": 10.0,
+  "parts": 99.9
+ }
+}

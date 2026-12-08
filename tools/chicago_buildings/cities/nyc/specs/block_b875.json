@@ -1,0 +1,122 @@
+{
+ "id": "block_b875",
+ "building": "b875",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b875"
+ ],
+ "heightM": 60.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bfae90",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     33.0,
+     -16.5
+    ],
+    [
+     -3.5,
+     -37.0
+    ],
+    [
+     -11.0,
+     -24.0
+    ],
+    [
+     -8.5,
+     -22.5
+    ],
+    [
+     -16.0,
+     -9.0
+    ],
+    [
+     -8.5,
+     -5.0
+    ],
+    [
+     -1.0,
+     -18.0
+    ],
+    [
+     3.5,
+     -16.0
+    ],
+    [
+     6.0,
+     -20.0
+    ],
+    [
+     15.0,
+     -15.0
+    ],
+    [
+     16.0,
+     -9.0
+    ],
+    [
+     13.0,
+     -4.0
+    ],
+    [
+     9.5,
+     -6.0
+    ],
+    [
+     10.5,
+     -7.5
+    ],
+    [
+     3.0,
+     -12.0
+    ],
+    [
+     -7.5,
+     6.5
+    ],
+    [
+     -1.0,
+     10.0
+    ],
+    [
+     1.5,
+     6.0
+    ],
+    [
+     6.0,
+     9.0
+    ],
+    [
+     1.0,
+     18.5
+    ],
+    [
+     -13.0,
+     10.5
+    ],
+    [
+     -20.0,
+     23.5
+    ],
+    [
+     3.5,
+     37.0
+    ]
+   ],
+   "min": 0,
+   "top": 60.5
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

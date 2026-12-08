@@ -1,0 +1,48 @@
+{
+ "building": "b631",
+ "name": "",
+ "osmRef": "way/269233314",
+ "layout": {
+  "xz": [
+   -50.7,
+   -319.5
+  ],
+  "heightM": 80.0,
+  "levels": 22,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    49.5,
+    16.5
+   ],
+   [
+    -40.5,
+    -33.5
+   ],
+   [
+    -49.5,
+    -17.0
+   ],
+   [
+    40.5,
+    33.0
+   ]
+  ],
+  "areaM2": 1935
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "apartments",
+  "height": "90",
+  "building:levels": "29",
+  "building:colour": "#C1B994",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 80.0,
+  "osm": 90.0
+ }
+}

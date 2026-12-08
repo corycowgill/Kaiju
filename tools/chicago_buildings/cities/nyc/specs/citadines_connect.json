@@ -1,0 +1,100 @@
+{
+ "id": "citadines_connect",
+ "building": "b872",
+ "name": "Citadines Connect",
+ "address": "15 West 45th Street",
+ "replaces": [
+  "b872"
+ ],
+ "heightM": 72.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -33.5,
+     15.5
+    ],
+    [
+     -1.5,
+     33.0
+    ],
+    [
+     12.0,
+     9.5
+    ],
+    [
+     -0.5,
+     2.5
+    ],
+    [
+     -3.0,
+     4.5
+    ],
+    [
+     -9.5,
+     0.5
+    ],
+    [
+     -9.0,
+     -2.5
+    ],
+    [
+     -16.5,
+     -7.5
+    ],
+    [
+     -14.0,
+     -13.5
+    ],
+    [
+     -11.5,
+     -15.0
+    ],
+    [
+     3.5,
+     -6.5
+    ],
+    [
+     1.5,
+     -0.5
+    ],
+    [
+     28.0,
+     14.5
+    ],
+    [
+     42.0,
+     -10.5
+    ],
+    [
+     -13.5,
+     -41.0
+    ],
+    [
+     -25.0,
+     -20.5
+    ],
+    [
+     -17.0,
+     -14.5
+    ]
+   ],
+   "min": 0,
+   "top": 72.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266170597"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

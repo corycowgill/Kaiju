@@ -1,0 +1,104 @@
+{
+ "id": "david_dubinsky_student_center",
+ "building": "b1332",
+ "name": "David Dubinsky Student Center",
+ "address": "",
+ "replaces": [
+  "b1332"
+ ],
+ "heightM": 42.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -24.5,
+     -43.0
+    ],
+    [
+     -23.5,
+     -44.5
+    ],
+    [
+     -33.0,
+     -50.0
+    ],
+    [
+     -60.0,
+     -1.5
+    ],
+    [
+     -29.0,
+     16.0
+    ],
+    [
+     -23.0,
+     5.5
+    ],
+    [
+     -1.5,
+     17.5
+    ],
+    [
+     -7.5,
+     27.5
+    ],
+    [
+     29.5,
+     48.0
+    ],
+    [
+     31.5,
+     44.5
+    ],
+    [
+     34.5,
+     46.5
+    ],
+    [
+     48.5,
+     21.0
+    ],
+    [
+     46.0,
+     19.5
+    ],
+    [
+     48.0,
+     16.0
+    ],
+    [
+     10.5,
+     -5.0
+    ],
+    [
+     19.5,
+     -21.0
+    ],
+    [
+     -20.5,
+     -43.0
+    ],
+    [
+     -22.0,
+     -41.0
+    ]
+   ],
+   "min": 0,
+   "top": 42.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264651248"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,167 @@
+{
+ "building": "b931",
+ "name": "YMCA",
+ "osmRef": "way/265512002",
+ "layout": {
+  "xz": [
+   201.3,
+   183.1
+  ],
+  "heightM": 58.0,
+  "levels": 16,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -17.0,
+    -27.0
+   ],
+   [
+    -31.5,
+    -0.5
+   ],
+   [
+    -13.0,
+    10.0
+   ],
+   [
+    -7.0,
+    -1.0
+   ],
+   [
+    1.0,
+    3.5
+   ],
+   [
+    -5.0,
+    14.5
+   ],
+   [
+    16.5,
+    26.5
+   ],
+   [
+    21.0,
+    18.5
+   ],
+   [
+    16.5,
+    16.0
+   ],
+   [
+    25.5,
+    -1.0
+   ],
+   [
+    30.5,
+    1.5
+   ],
+   [
+    31.5,
+    0.0
+   ]
+  ],
+  "areaM2": 1459
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "YMCA",
+  "old_name": "YMCA Railroad Branch",
+  "addr:housenumber": "224",
+  "addr:street": "East 47th Street",
+  "building": "yes",
+  "height": "44.4",
+  "website": "https://ymcanyc.org/vanderbilt",
+  "amenity": "community_centre"
+ },
+ "parts": [
+  {
+   "osm": "way/302396221",
+   "poly": [
+    [
+     -8.1,
+     -14.45
+    ],
+    [
+     -15.74,
+     -0.8
+    ],
+    [
+     -27.25,
+     -7.19
+    ],
+    [
+     -19.61,
+     -20.84
+    ]
+   ],
+   "top": 100.0,
+   "min": 0.0,
+   "areaM2": 206,
+   "roof_shape": "flat",
+   "colour": "#D6D6B4",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/302396222",
+   "poly": [
+    [
+     -19.61,
+     -20.84
+    ],
+    [
+     -16.79,
+     -25.97
+    ],
+    [
+     -5.28,
+     -19.58
+    ],
+    [
+     -8.1,
+     -14.45
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 77,
+   "roof_shape": "flat",
+   "colour": "#D6D6B4",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/302396223",
+   "poly": [
+    [
+     -27.25,
+     -7.19
+    ],
+    [
+     -31.56,
+     0.6
+    ],
+    [
+     -20.05,
+     7.0
+    ],
+    [
+     -15.74,
+     -0.8
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 117,
+   "roof_shape": "flat",
+   "colour": "#D6D6B4",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.27,
+ "partsTopM": 100.0,
+ "heights": {
+  "layout": 58.0,
+  "osm": 44.4,
+  "parts": 100.0
+ }
+}

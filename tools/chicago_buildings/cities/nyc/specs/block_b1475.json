@@ -1,0 +1,144 @@
+{
+ "id": "block_b1475",
+ "building": "b1475",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1475"
+ ],
+ "heightM": 37.1,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9b9a0",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     26.0,
+     -17.0
+    ],
+    [
+     18.0,
+     -21.5
+    ],
+    [
+     18.5,
+     -23.5
+    ],
+    [
+     -8.0,
+     -36.0
+    ],
+    [
+     -16.5,
+     -21.0
+    ],
+    [
+     -13.5,
+     -19.5
+    ],
+    [
+     -15.0,
+     -17.0
+    ],
+    [
+     2.0,
+     -7.5
+    ],
+    [
+     1.0,
+     -5.0
+    ],
+    [
+     3.5,
+     4.5
+    ],
+    [
+     1.0,
+     8.5
+    ],
+    [
+     -2.0,
+     6.5
+    ],
+    [
+     -4.0,
+     10.0
+    ],
+    [
+     -7.0,
+     8.5
+    ],
+    [
+     -15.0,
+     23.0
+    ],
+    [
+     -10.0,
+     25.5
+    ],
+    [
+     -10.5,
+     27.0
+    ],
+    [
+     8.0,
+     35.5
+    ],
+    [
+     16.0,
+     21.0
+    ],
+    [
+     13.0,
+     19.5
+    ],
+    [
+     14.5,
+     16.5
+    ],
+    [
+     4.5,
+     10.0
+    ],
+    [
+     7.5,
+     4.5
+    ],
+    [
+     5.5,
+     -4.0
+    ],
+    [
+     6.0,
+     -5.5
+    ],
+    [
+     13.5,
+     -1.0
+    ],
+    [
+     15.0,
+     -3.5
+    ],
+    [
+     17.5,
+     -2.0
+    ]
+   ],
+   "min": 0,
+   "top": 37.1
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266909378"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

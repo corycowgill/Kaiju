@@ -1,0 +1,72 @@
+{
+ "id": "block_b978",
+ "building": "b978",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b978"
+ ],
+ "heightM": 55.8,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#ab9f87",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.0,
+     -18.5
+    ],
+    [
+     -0.5,
+     -26.5
+    ],
+    [
+     -10.5,
+     -8.5
+    ],
+    [
+     -8.5,
+     -7.5
+    ],
+    [
+     -15.0,
+     4.5
+    ],
+    [
+     -17.0,
+     3.5
+    ],
+    [
+     -22.5,
+     13.0
+    ],
+    [
+     1.0,
+     26.0
+    ],
+    [
+     8.0,
+     13.5
+    ],
+    [
+     -3.5,
+     7.5
+    ]
+   ],
+   "min": 0,
+   "top": 55.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/264662217"
+ ],
+ "review": "OSM colour #AB9F87, material brick."
+}

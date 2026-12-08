@@ -1,0 +1,105 @@
+{
+ "building": "b655",
+ "name": "The Copley",
+ "osmRef": "way/269224892",
+ "layout": {
+  "xz": [
+   26.3,
+   -310.3
+  ],
+  "heightM": 77.5,
+  "levels": 22,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    29.0,
+    2.0
+   ],
+   [
+    -13.0,
+    -20.5
+   ],
+   [
+    -10.0,
+    -26.5
+   ],
+   [
+    -23.5,
+    -34.0
+   ],
+   [
+    -25.0,
+    -30.5
+   ],
+   [
+    -37.5,
+    -37.0
+   ],
+   [
+    -38.0,
+    -0.5
+   ],
+   [
+    36.0,
+    40.0
+   ],
+   [
+    44.5,
+    24.5
+   ],
+   [
+    42.5,
+    23.5
+   ],
+   [
+    45.0,
+    19.0
+   ],
+   [
+    38.0,
+    17.0
+   ],
+   [
+    39.5,
+    13.5
+   ],
+   [
+    35.0,
+    11.0
+   ],
+   [
+    33.0,
+    14.5
+   ],
+   [
+    27.0,
+    11.0
+   ],
+   [
+    29.0,
+    8.0
+   ],
+   [
+    26.5,
+    6.5
+   ]
+  ],
+  "areaM2": 2698
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Copley",
+  "addr:housenumber": "2000",
+  "addr:street": "Broadway",
+  "building": "apartments",
+  "height": "92.0",
+  "building:levels": "28",
+  "start_date": "1987"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 77.5,
+  "osm": 92.0
+ }
+}

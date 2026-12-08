@@ -1,0 +1,47 @@
+{
+ "id": "block_b166",
+ "building": "b166",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b166"
+ ],
+ "heightM": 178.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.39,
+     -14.76
+    ],
+    [
+     6.17,
+     -2.02
+    ],
+    [
+     -3.67,
+     15.28
+    ],
+    [
+     -26.22,
+     2.54
+    ]
+   ],
+   "min": 0.0,
+   "top": 178.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266149370"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

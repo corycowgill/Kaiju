@@ -1,0 +1,919 @@
+{
+ "building": "b376",
+ "name": "Salmon Tower",
+ "osmRef": "way/266170819",
+ "layout": {
+  "xz": [
+   21.2,
+   159.5
+  ],
+  "heightM": 115.0,
+  "levels": 32,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    28.5,
+    -18.5
+   ],
+   [
+    -11.0,
+    -40.5
+   ],
+   [
+    -40.0,
+    12.0
+   ],
+   [
+    11.5,
+    40.5
+   ],
+   [
+    26.0,
+    14.5
+   ],
+   [
+    14.0,
+    7.5
+   ]
+  ],
+  "areaM2": 3117
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Salmon Tower",
+  "addr:housenumber": "11",
+  "addr:street": "West 42nd Street",
+  "building": "commercial",
+  "start_date": "1927",
+  "wikidata": "Q7405547",
+  "wikipedia": "en:Salmon Tower Building"
+ },
+ "parts": [
+  {
+   "osm": "way/291934525",
+   "poly": [
+    [
+     -1.25,
+     11.08
+    ],
+    [
+     1.87,
+     12.78
+    ],
+    [
+     4.83,
+     14.44
+    ],
+    [
+     0.89,
+     21.53
+    ],
+    [
+     -17.28,
+     11.51
+    ],
+    [
+     -13.32,
+     4.39
+    ],
+    [
+     -10.57,
+     -0.58
+    ],
+    [
+     1.52,
+     6.1
+    ]
+   ],
+   "top": 113.0,
+   "min": 0.0,
+   "areaM2": 247,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934505",
+   "poly": [
+    [
+     12.06,
+     21.06
+    ],
+    [
+     16.53,
+     23.51
+    ],
+    [
+     11.19,
+     33.1
+    ],
+    [
+     6.73,
+     30.64
+    ],
+    [
+     5.66,
+     32.57
+    ],
+    [
+     5.2,
+     32.33
+    ],
+    [
+     -28.71,
+     13.62
+    ],
+    [
+     -29.16,
+     13.36
+    ],
+    [
+     -28.1,
+     11.44
+    ],
+    [
+     -32.36,
+     9.08
+    ],
+    [
+     -27.03,
+     -0.51
+    ],
+    [
+     -22.77,
+     1.84
+    ],
+    [
+     -21.62,
+     -0.21
+    ],
+    [
+     -13.32,
+     4.39
+    ],
+    [
+     -1.25,
+     11.08
+    ],
+    [
+     1.87,
+     12.78
+    ],
+    [
+     4.83,
+     14.44
+    ],
+    [
+     13.2,
+     18.99
+    ]
+   ],
+   "top": 105.0,
+   "min": 0.0,
+   "areaM2": 726,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934500",
+   "poly": [
+    [
+     4.29,
+     33.96
+    ],
+    [
+     13.18,
+     38.87
+    ],
+    [
+     21.65,
+     23.63
+    ],
+    [
+     13.2,
+     18.99
+    ],
+    [
+     12.06,
+     21.06
+    ],
+    [
+     16.53,
+     23.51
+    ],
+    [
+     11.19,
+     33.1
+    ],
+    [
+     6.73,
+     30.64
+    ],
+    [
+     5.66,
+     32.57
+    ],
+    [
+     5.2,
+     32.33
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 113,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934502",
+   "poly": [
+    [
+     -29.63,
+     15.25
+    ],
+    [
+     -28.71,
+     13.62
+    ],
+    [
+     -29.16,
+     13.36
+    ],
+    [
+     -28.1,
+     11.44
+    ],
+    [
+     -32.36,
+     9.08
+    ],
+    [
+     -27.03,
+     -0.51
+    ],
+    [
+     -22.77,
+     1.84
+    ],
+    [
+     -21.62,
+     -0.21
+    ],
+    [
+     -30.14,
+     -4.86
+    ],
+    [
+     -38.51,
+     10.35
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 116,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934503",
+   "poly": [
+    [
+     -16.01,
+     -30.52
+    ],
+    [
+     -21.05,
+     -21.53
+    ],
+    [
+     -12.49,
+     -16.82
+    ],
+    [
+     -21.62,
+     -0.21
+    ],
+    [
+     -13.32,
+     4.39
+    ],
+    [
+     -10.57,
+     -0.58
+    ],
+    [
+     1.52,
+     6.1
+    ],
+    [
+     -1.25,
+     11.08
+    ],
+    [
+     1.87,
+     12.78
+    ],
+    [
+     11.34,
+     -3.92
+    ],
+    [
+     18.6,
+     0.0
+    ],
+    [
+     23.5,
+     -8.79
+    ],
+    [
+     10.05,
+     -16.21
+    ],
+    [
+     10.96,
+     -17.87
+    ],
+    [
+     -1.68,
+     -24.83
+    ],
+    [
+     -2.61,
+     -23.13
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 925,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934513",
+   "poly": [
+    [
+     -29.63,
+     15.25
+    ],
+    [
+     -28.71,
+     13.62
+    ],
+    [
+     5.2,
+     32.33
+    ],
+    [
+     4.29,
+     33.96
+    ]
+   ],
+   "top": 78.0,
+   "min": 0.0,
+   "areaM2": 72,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934522",
+   "poly": [
+    [
+     12.27,
+     -20.22
+    ],
+    [
+     10.96,
+     -17.87
+    ],
+    [
+     10.05,
+     -16.21
+    ],
+    [
+     23.5,
+     -8.79
+    ],
+    [
+     24.38,
+     -10.37
+    ],
+    [
+     16.19,
+     -14.89
+    ],
+    [
+     17.54,
+     -17.31
+    ]
+   ],
+   "top": 76.0,
+   "min": 0.0,
+   "areaM2": 44,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934523",
+   "poly": [
+    [
+     -0.37,
+     -27.17
+    ],
+    [
+     -1.68,
+     -24.83
+    ],
+    [
+     -2.61,
+     -23.13
+    ],
+    [
+     -16.01,
+     -30.52
+    ],
+    [
+     -15.14,
+     -32.09
+    ],
+    [
+     -6.94,
+     -27.57
+    ],
+    [
+     -5.57,
+     -30.05
+    ]
+   ],
+   "top": 76.0,
+   "min": 0.0,
+   "areaM2": 44,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934511",
+   "poly": [
+    [
+     2.74,
+     36.77
+    ],
+    [
+     4.29,
+     33.96
+    ],
+    [
+     13.18,
+     38.87
+    ],
+    [
+     11.61,
+     41.68
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 33,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934518",
+   "poly": [
+    [
+     -40.07,
+     13.16
+    ],
+    [
+     -38.51,
+     10.35
+    ],
+    [
+     -29.63,
+     15.25
+    ],
+    [
+     -31.19,
+     18.06
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 33,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934510",
+   "poly": [
+    [
+     -5.57,
+     -30.05
+    ],
+    [
+     -6.94,
+     -27.57
+    ],
+    [
+     -15.14,
+     -32.09
+    ],
+    [
+     -13.76,
+     -34.56
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934516",
+   "poly": [
+    [
+     25.71,
+     -12.81
+    ],
+    [
+     24.38,
+     -10.37
+    ],
+    [
+     16.19,
+     -14.89
+    ],
+    [
+     17.54,
+     -17.31
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934521",
+   "poly": [
+    [
+     1.23,
+     -30.06
+    ],
+    [
+     -0.37,
+     -27.17
+    ],
+    [
+     -1.68,
+     -24.83
+    ],
+    [
+     10.96,
+     -17.87
+    ],
+    [
+     12.27,
+     -20.22
+    ],
+    [
+     13.87,
+     -23.09
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 86,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934512",
+   "poly": [
+    [
+     -29.63,
+     15.25
+    ],
+    [
+     4.29,
+     33.96
+    ],
+    [
+     2.74,
+     36.77
+    ],
+    [
+     -31.19,
+     18.06
+    ]
+   ],
+   "top": 64.0,
+   "min": 0.0,
+   "areaM2": 124,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934526",
+   "poly": [
+    [
+     -13.76,
+     -34.56
+    ],
+    [
+     -12.36,
+     -37.09
+    ],
+    [
+     -4.24,
+     -32.63
+    ],
+    [
+     -2.88,
+     -35.07
+    ],
+    [
+     2.39,
+     -32.16
+    ],
+    [
+     1.23,
+     -30.06
+    ],
+    [
+     -0.37,
+     -27.17
+    ],
+    [
+     -5.57,
+     -30.05
+    ]
+   ],
+   "top": 56.0,
+   "min": 0.0,
+   "areaM2": 61,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934527",
+   "poly": [
+    [
+     25.71,
+     -12.81
+    ],
+    [
+     27.12,
+     -15.37
+    ],
+    [
+     18.96,
+     -19.87
+    ],
+    [
+     20.31,
+     -22.3
+    ],
+    [
+     15.04,
+     -25.21
+    ],
+    [
+     13.87,
+     -23.09
+    ],
+    [
+     12.27,
+     -20.22
+    ],
+    [
+     17.54,
+     -17.31
+    ]
+   ],
+   "top": 56.0,
+   "min": 0.0,
+   "areaM2": 62,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934517",
+   "poly": [
+    [
+     28.44,
+     -17.8
+    ],
+    [
+     27.12,
+     -15.37
+    ],
+    [
+     18.96,
+     -19.87
+    ],
+    [
+     20.31,
+     -22.3
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934519",
+   "poly": [
+    [
+     1.23,
+     -30.06
+    ],
+    [
+     13.87,
+     -23.09
+    ],
+    [
+     15.04,
+     -25.21
+    ],
+    [
+     2.39,
+     -32.16
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 35,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934520",
+   "poly": [
+    [
+     -2.88,
+     -35.07
+    ],
+    [
+     -4.24,
+     -32.63
+    ],
+    [
+     -12.36,
+     -37.09
+    ],
+    [
+     -11.07,
+     -39.56
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 26,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934515",
+   "poly": [
+    [
+     -21.05,
+     -21.53
+    ],
+    [
+     -30.14,
+     -4.86
+    ],
+    [
+     -21.62,
+     -0.21
+    ],
+    [
+     -12.49,
+     -16.82
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 185,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/291934524",
+   "poly": [
+    [
+     18.6,
+     0.0
+    ],
+    [
+     11.34,
+     -3.92
+    ],
+    [
+     1.87,
+     12.78
+    ],
+    [
+     4.83,
+     14.44
+    ],
+    [
+     13.2,
+     18.99
+    ],
+    [
+     21.65,
+     23.63
+    ],
+    [
+     26.39,
+     15.1
+    ],
+    [
+     13.98,
+     8.54
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 297,
+   "roof_shape": "flat",
+   "colour": "#B2AC96",
+   "roof_colour": "#5A574E",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.06,
+ "partsTopM": 113.0,
+ "wikidata": {
+  "id": "Q7405547",
+  "label": "Salmon Tower Building",
+  "description": "building in New York City, USA",
+  "floors": [
+   31
+  ],
+  "year": "1928",
+  "images": [
+   "West 42nd Street - Bryant Park (buildings).jpg"
+  ],
+  "enwiki": "Salmon Tower Building"
+ },
+ "wikipedia": {
+  "title": "Salmon Tower Building",
+  "infoboxImage": "West 42nd Street - Bryant Park (Salmon Tower Building).jpg",
+  "infobox": {
+   "architect": "York & Sawyer",
+   "floor_count": "31",
+   "completion_date": "1928"
+  },
+  "lead": "The Salmon Tower Building is a 31-story skyscraper located at 11 West 42nd Street and 20 West 43rd Street in Manhattan, New York City, near Bryant Park. It was designed by Albert J. Wilcox and finished in 1928. It was developed by a firm headed by Walter J. Salmon Sr. Directly to the west of the Salmon Tower Building is the former Aeolian Building, and to its east is 500 Fifth Avenue, also built by Salmon Sr."
+ },
+ "heights": {
+  "layout": 115.0,
+  "parts": 113.0
+ }
+}

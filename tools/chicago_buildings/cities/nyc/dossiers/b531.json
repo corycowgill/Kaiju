@@ -1,0 +1,39 @@
+{
+ "building": "b531",
+ "name": "",
+ "osmRef": "",
+ "layout": {
+  "xz": [
+   -127.1,
+   262.4
+  ],
+  "heightM": 92.5,
+  "levels": 26,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    66.5,
+    2.5
+   ],
+   [
+    -37.0,
+    -55.0
+   ],
+   [
+    -66.5,
+    -2.0
+   ],
+   [
+    37.0,
+    55.5
+   ]
+  ],
+  "areaM2": 7182
+ },
+ "podiums": [],
+ "osm": {},
+ "parts": [],
+ "heights": {
+  "layout": 92.5
+ }
+}

@@ -1,0 +1,889 @@
+{
+ "building": "b78",
+ "name": "One Astor Place",
+ "osmRef": "way/157835453",
+ "layout": {
+  "xz": [
+   -57.7,
+   79.4
+  ],
+  "heightM": 213.5,
+  "levels": 59,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -24.0,
+    -41.5
+   ],
+   [
+    -23.5,
+    -43.0
+   ],
+   [
+    -27.5,
+    -45.5
+   ],
+   [
+    -34.0,
+    -36.0
+   ],
+   [
+    -30.5,
+    -31.0
+   ],
+   [
+    -42.0,
+    -10.5
+   ],
+   [
+    -46.5,
+    -9.0
+   ],
+   [
+    -45.0,
+    -8.0
+   ],
+   [
+    -52.5,
+    2.0
+   ],
+   [
+    -42.5,
+    7.5
+   ],
+   [
+    -43.0,
+    9.0
+   ],
+   [
+    -39.0,
+    6.0
+   ],
+   [
+    -16.0,
+    18.5
+   ],
+   [
+    -19.0,
+    24.0
+   ],
+   [
+    19.5,
+    45.5
+   ],
+   [
+    24.0,
+    39.0
+   ],
+   [
+    29.0,
+    44.0
+   ],
+   [
+    53.0,
+    0.5
+   ],
+   [
+    45.5,
+    -0.5
+   ],
+   [
+    48.5,
+    -8.0
+   ],
+   [
+    12.0,
+    -28.5
+   ],
+   [
+    5.5,
+    -23.5
+   ],
+   [
+    -15.0,
+    -35.0
+   ],
+   [
+    -16.5,
+    -40.0
+   ],
+   [
+    -17.5,
+    -38.0
+   ]
+  ],
+  "areaM2": 4932
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "One Astor Place",
+  "alt_name": "VIACOM Building",
+  "addr:housenumber": "1515",
+  "addr:street": "Broadway",
+  "building": "yes",
+  "start_date": "1972",
+  "wikidata": "Q659652"
+ },
+ "parts": [
+  {
+   "osm": "way/258646154",
+   "poly": [
+    [
+     -11.9,
+     14.36
+    ],
+    [
+     -7.3,
+     6.28
+    ],
+    [
+     -0.62,
+     16.76
+    ],
+    [
+     3.26,
+     22.84
+    ],
+    [
+     0.92,
+     21.52
+    ],
+    [
+     -2.29,
+     19.73
+    ],
+    [
+     -9.8,
+     15.53
+    ]
+   ],
+   "top": 227.0,
+   "min": 0.0,
+   "areaM2": 81,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258646155",
+   "poly": [
+    [
+     -20.96,
+     -29.05
+    ],
+    [
+     -23.02,
+     -30.2
+    ],
+    [
+     -30.26,
+     -34.26
+    ],
+    [
+     -32.96,
+     -35.77
+    ],
+    [
+     -35.76,
+     -37.42
+    ],
+    [
+     -33.81,
+     -34.32
+    ],
+    [
+     -31.92,
+     -31.31
+    ],
+    [
+     -26.83,
+     -23.21
+    ],
+    [
+     -25.51,
+     -21.09
+    ]
+   ],
+   "top": 227.0,
+   "min": 0.0,
+   "areaM2": 77,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258646156",
+   "poly": [
+    [
+     -38.0,
+     -2.71
+    ],
+    [
+     -39.03,
+     -0.83
+    ],
+    [
+     -43.38,
+     7.16
+    ],
+    [
+     -45.34,
+     10.65
+    ],
+    [
+     -46.17,
+     12.24
+    ],
+    [
+     -40.65,
+     8.69
+    ],
+    [
+     -31.98,
+     3.12
+    ],
+    [
+     -29.91,
+     1.8
+    ]
+   ],
+   "top": 227.0,
+   "min": 0.0,
+   "areaM2": 79,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/1107985929",
+   "poly": [
+    [
+     5.41,
+     -12.38
+    ],
+    [
+     -1.8,
+     -16.42
+    ],
+    [
+     8.03,
+     -22.99
+    ],
+    [
+     13.16,
+     -26.41
+    ],
+    [
+     12.02,
+     -24.42
+    ],
+    [
+     10.45,
+     -21.63
+    ],
+    [
+     6.21,
+     -13.85
+    ]
+   ],
+   "top": 227.0,
+   "min": 0.0,
+   "areaM2": 66,
+   "roof_shape": "skillion",
+   "roof_height": "10",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258646150",
+   "poly": [
+    [
+     6.21,
+     -13.85
+    ],
+    [
+     -23.02,
+     -30.2
+    ],
+    [
+     -26.83,
+     -23.21
+    ],
+    [
+     -39.03,
+     -0.83
+    ],
+    [
+     -31.98,
+     3.12
+    ],
+    [
+     -9.8,
+     15.53
+    ],
+    [
+     5.41,
+     -12.38
+    ]
+   ],
+   "top": 216.0,
+   "min": 0.0,
+   "areaM2": 1121,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258646147",
+   "poly": [
+    [
+     -55.92,
+     4.74
+    ],
+    [
+     -45.34,
+     10.65
+    ],
+    [
+     -43.38,
+     7.16
+    ],
+    [
+     -40.65,
+     8.69
+    ],
+    [
+     -18.71,
+     20.93
+    ],
+    [
+     -14.13,
+     23.49
+    ],
+    [
+     -8.24,
+     26.79
+    ],
+    [
+     -9.79,
+     29.55
+    ],
+    [
+     -5.08,
+     32.18
+    ],
+    [
+     -0.34,
+     23.75
+    ],
+    [
+     0.92,
+     21.52
+    ],
+    [
+     -2.29,
+     19.73
+    ],
+    [
+     -0.62,
+     16.76
+    ],
+    [
+     11.12,
+     -4.1
+    ],
+    [
+     14.12,
+     -9.42
+    ],
+    [
+     17.27,
+     -15.03
+    ],
+    [
+     19.0,
+     -14.07
+    ],
+    [
+     21.76,
+     -18.98
+    ],
+    [
+     12.02,
+     -24.42
+    ],
+    [
+     10.45,
+     -21.63
+    ],
+    [
+     8.03,
+     -22.99
+    ],
+    [
+     -15.24,
+     -35.98
+    ],
+    [
+     -18.8,
+     -37.97
+    ],
+    [
+     -24.31,
+     -41.04
+    ],
+    [
+     -23.03,
+     -43.31
+    ],
+    [
+     -27.36,
+     -45.72
+    ],
+    [
+     -32.96,
+     -35.77
+    ],
+    [
+     -30.26,
+     -34.26
+    ],
+    [
+     -31.92,
+     -31.31
+    ],
+    [
+     -44.16,
+     -9.56
+    ],
+    [
+     -46.67,
+     -5.11
+    ],
+    [
+     -50.68,
+     2.03
+    ],
+    [
+     -53.51,
+     0.45
+    ]
+   ],
+   "top": 205.0,
+   "min": 0.0,
+   "areaM2": 2796,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258646146",
+   "poly": [
+    [
+     20.98,
+     48.1
+    ],
+    [
+     21.5,
+     46.9
+    ],
+    [
+     18.24,
+     44.92
+    ],
+    [
+     10.08,
+     36.56
+    ],
+    [
+     2.05,
+     28.31
+    ],
+    [
+     25.57,
+     -13.58
+    ],
+    [
+     42.63,
+     -8.65
+    ],
+    [
+     46.93,
+     -7.42
+    ],
+    [
+     47.42,
+     -8.29
+    ],
+    [
+     18.28,
+     -24.32
+    ],
+    [
+     15.21,
+     -26.01
+    ],
+    [
+     13.16,
+     -26.41
+    ],
+    [
+     12.02,
+     -24.42
+    ],
+    [
+     21.76,
+     -18.98
+    ],
+    [
+     19.0,
+     -14.07
+    ],
+    [
+     17.27,
+     -15.03
+    ],
+    [
+     14.12,
+     -9.42
+    ],
+    [
+     11.12,
+     -4.1
+    ],
+    [
+     -0.62,
+     16.76
+    ],
+    [
+     3.26,
+     22.84
+    ],
+    [
+     0.92,
+     21.52
+    ],
+    [
+     -0.34,
+     23.75
+    ],
+    [
+     -5.08,
+     32.18
+    ],
+    [
+     -9.79,
+     29.55
+    ],
+    [
+     -8.24,
+     26.79
+    ],
+    [
+     -14.13,
+     23.49
+    ],
+    [
+     -18.71,
+     20.93
+    ],
+    [
+     -20.93,
+     25.79
+    ],
+    [
+     -16.69,
+     28.19
+    ],
+    [
+     -10.27,
+     31.58
+    ],
+    [
+     17.49,
+     46.28
+    ]
+   ],
+   "top": 32.0,
+   "min": 0.0,
+   "areaM2": 719,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258646151",
+   "poly": [
+    [
+     10.08,
+     36.56
+    ],
+    [
+     18.34,
+     22.09
+    ],
+    [
+     24.24,
+     24.84
+    ],
+    [
+     42.63,
+     -8.65
+    ],
+    [
+     25.57,
+     -13.58
+    ],
+    [
+     2.05,
+     28.31
+    ]
+   ],
+   "top": 29.0,
+   "min": 0.0,
+   "areaM2": 806,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258646153",
+   "poly": [
+    [
+     18.24,
+     44.92
+    ],
+    [
+     10.08,
+     36.56
+    ],
+    [
+     18.34,
+     22.09
+    ],
+    [
+     24.24,
+     24.84
+    ],
+    [
+     42.63,
+     -8.65
+    ],
+    [
+     46.93,
+     -7.42
+    ],
+    [
+     20.75,
+     40.27
+    ]
+   ],
+   "top": 27.0,
+   "min": 0.0,
+   "areaM2": 374,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258646149",
+   "poly": [
+    [
+     20.75,
+     40.27
+    ],
+    [
+     46.93,
+     -7.42
+    ],
+    [
+     47.42,
+     -8.29
+    ],
+    [
+     44.97,
+     2.96
+    ],
+    [
+     50.67,
+     4.55
+    ],
+    [
+     27.87,
+     46.22
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 433,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/258646145",
+   "poly": [
+    [
+     19.69,
+     -6.3
+    ],
+    [
+     14.12,
+     -9.42
+    ],
+    [
+     6.21,
+     -13.85
+    ],
+    [
+     10.45,
+     -21.63
+    ],
+    [
+     8.03,
+     -22.99
+    ],
+    [
+     -15.24,
+     -35.98
+    ],
+    [
+     -16.93,
+     -41.41
+    ],
+    [
+     -18.8,
+     -37.97
+    ],
+    [
+     -23.02,
+     -30.2
+    ],
+    [
+     -30.26,
+     -34.26
+    ],
+    [
+     -31.92,
+     -31.31
+    ],
+    [
+     -44.16,
+     -9.56
+    ],
+    [
+     -48.5,
+     -8.37
+    ],
+    [
+     -51.19,
+     -7.64
+    ],
+    [
+     -49.46,
+     -6.67
+    ],
+    [
+     -46.67,
+     -5.11
+    ],
+    [
+     -39.03,
+     -0.83
+    ],
+    [
+     -43.38,
+     7.16
+    ],
+    [
+     -40.65,
+     8.69
+    ],
+    [
+     -18.71,
+     20.93
+    ],
+    [
+     -16.69,
+     28.19
+    ],
+    [
+     -14.13,
+     23.49
+    ],
+    [
+     -9.8,
+     15.53
+    ],
+    [
+     -2.29,
+     19.73
+    ],
+    [
+     -0.62,
+     16.76
+    ],
+    [
+     11.12,
+     -4.1
+    ]
+   ],
+   "top": 216.0,
+   "min": 208.0,
+   "areaM2": 2357,
+   "roof_shape": "flat",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.33,
+ "partsTopM": 227.0,
+ "wikidata": {
+  "id": "Q659652",
+  "label": "One Astor Plaza",
+  "description": "office skyscraper in Manhattan, New York, United States",
+  "heightM": [
+   227.0
+  ],
+  "floors": [
+   54,
+   200
+  ],
+  "year": "1972",
+  "architect": [
+   "Der Scutt"
+  ],
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "Times Sq Nov 2021 112.jpg"
+  ],
+  "commonsCategory": "One Astor Plaza",
+  "enwiki": "One Astor Plaza"
+ },
+ "wikipedia": {
+  "title": "One Astor Plaza",
+  "infoboxImage": "One Astor Plaza (55283615616).jpg",
+  "infobox": {
+   "architect": "Der Scutt",
+   "floor_count": "54",
+   "antenna_spire": "| roof =",
+   "completion_date": "1972"
+  },
+  "lead": " (then Paramount Skydance) from August 2025 until its acquisition of Warner Bros. Discovery in 2026, when it again became the primary headquarters. \nThe building consists of a low base that occupies most of the site, as well as a tower section with smaller floor areas. The facade is designed in glass and stone, with large signs. The upper stories have dark glass windows, with stone mechanical shafts on all sides of the tower. The lower stories contain a public passageway and retail at ground level, as well as a lobby and Skydance's Studio 1515 at the second story. The building was constructed with two theaters: a Broadway house called the Minskoff Theatre on the third floor, as well as a cinema in the basement (now an event venue called Palladium Times Square).\nSam Minskoff and Sons bought the Hotel Astor site in 1966 and initially proposed a 50-story tower without any theaters. Following a series of discussions, the Minskoff Theatre was included in exchange for additional floor area. Construction began on October 10, 1968, and the first tenants moved into the building in May 1971, with the building being completed the next year. One Astor Plaza was originally named after its anchor tenant, the W. T. Grant retail chain, which only occupied the space until 1976. Tishman Speyer and the Equitable Life Assurance Society bought One Astor Plaza in 1984. Tishman Speyer sold its ownership stake in 1990, just before Equitable filed a bankruptcy proceeding against the building, which was withdrawn after a lawsuit. Skydance first became involved with One Astor Plaza when its predecessor Viacom leased space in the building starting in 1990. Its predecessors gradually came to occupy most of the building. SL Green Realty has owned or co-owned the building in some capacity since 2003.",
+  "sections": {
+   "Architecture": "One Astor Plaza was developed by the Sam Minskoff and Sons company and designed by Kahn and Jacobs, with Der Scutt as the principal architect. In addition, Ben Schlanger was hired as a consultant for the design of two theaters in the building: the Minskoff Theatre, a Broadway house on the third floor, and the Loews Astor Plaza (now the Palladium Times Square), originally a movie house in the basement. The building engineers are Shmerykowsky Consulting Engineers.\nThe building has 54 stories and measures to its pinnacle. According to Emporis, the building is tall to its main roof. Internally, One Astor Plaza is served by 36 elevators. The New York City Department of City Planning cites the building as having a Gross Floor Area of , while The Skyscraper Center gives a floor area of . Underneath the building is a parking lot for 225 cars.",
+   "Form and facade": "in the Uptown Studio]]\nOne Astor Plaza consists of a 54-story office tower above a low base. The tower stories are set back from Broadway. Under normal zoning regulations, the maximum floor area ratio (FAR) for any building on the tower's site was 15, but the developers received two bonuses of 20 percent each, bringing the FAR to 21.6. The developers had to include privately owned public space at the building's base for the first bonus, and they built a new theater for the second bonus. The Minskoff Theatre was among the first theaters built under a 1968 regulation that allowed office buildings to include a legitimate theater in exchange for additional floor area. The bonus applied only to Broadway theaters; the movie theater in the basement did not provide any FAR bonus for the building. The building has two privately operated public spaces: the open-air Shubert Alley, as well as a ground-floor arcade beneath the center of the tower.\nAt the base of the tower, the facade's Broadway elevation contains a glass front. The second-floor studios contain full-height windows facing Times Square. A rooftop restaurant was originally planned for the setback above the Minskoff Theatre on the third floor, but it was never built. During a 2008 renovation by Kohn Pedersen Fox (KPF), the glass facade of the studios and theater was extended upward by . Two pairs of three-story-high LED signs are installed along the base's northeast and southeast corners. Each pair of signs consists of a prima"
+  }
+ },
+ "heights": {
+  "layout": 213.5,
+  "parts": 227.0,
+  "wikidata": 227.0
+ }
+}

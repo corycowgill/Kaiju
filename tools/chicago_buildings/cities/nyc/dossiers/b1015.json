@@ -1,0 +1,54 @@
+{
+ "building": "b1015",
+ "name": "",
+ "osmRef": "way/265281591",
+ "layout": {
+  "xz": [
+   -139.9,
+   180.7
+  ],
+  "heightM": 54.5,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -18.0,
+    -44.5
+   ],
+   [
+    -47.0,
+    8.5
+   ],
+   [
+    -11.0,
+    28.0
+   ],
+   [
+    5.0,
+    -0.5
+   ],
+   [
+    33.5,
+    15.5
+   ],
+   [
+    47.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 3382
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "240",
+  "addr:street": "West 37th Street",
+  "building": "yes",
+  "height": "48.1"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 54.5,
+  "osm": 48.1
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "building": "b285",
+ "name": "",
+ "osmRef": "way/281336843",
+ "layout": {
+  "xz": [
+   456.3,
+   316.4
+  ],
+  "heightM": 130.0,
+  "levels": 36,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -1.0,
+    -20.0
+   ],
+   [
+    -18.0,
+    -24.5
+   ],
+   [
+    -17.5,
+    -22.5
+   ],
+   [
+    -20.5,
+    -22.0
+   ],
+   [
+    -14.5,
+    17.0
+   ],
+   [
+    -10.0,
+    16.5
+   ],
+   [
+    -8.5,
+    18.5
+   ],
+   [
+    16.0,
+    25.0
+   ],
+   [
+    19.0,
+    12.0
+   ],
+   [
+    3.0,
+    8.0
+   ]
+  ],
+  "areaM2": 972
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "46-15",
+  "addr:street": "Center Boulevard",
+  "building": "residential",
+  "height": "129.8",
+  "building:levels": "42",
+  "website": "https://tfc.com/residential/4615-center-boulevard"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 130.0,
+  "osm": 129.8
+ }
+}

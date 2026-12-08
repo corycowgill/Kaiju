@@ -1,0 +1,149 @@
+{
+ "building": "b305",
+ "name": "",
+ "osmRef": "way/266195285",
+ "layout": {
+  "xz": [
+   388.5,
+   33.1
+  ],
+  "heightM": 126.5,
+  "levels": 35,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    5.5,
+    -17.0
+   ],
+   [
+    6.5,
+    -19.0
+   ],
+   [
+    1.5,
+    -21.5
+   ],
+   [
+    -17.0,
+    12.5
+   ],
+   [
+    -12.5,
+    15.5
+   ],
+   [
+    -11.5,
+    13.5
+   ],
+   [
+    -1.0,
+    20.0
+   ],
+   [
+    16.5,
+    -11.5
+   ]
+  ],
+  "areaM2": 651
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "420",
+  "addr:street": "East 61th Street",
+  "building": "apartments",
+  "start_date": "2003"
+ },
+ "parts": [
+  {
+   "osm": "way/293814193",
+   "poly": [
+    [
+     1.83,
+     -20.58
+    ],
+    [
+     -17.01,
+     13.67
+    ],
+    [
+     -12.28,
+     16.24
+    ],
+    [
+     -11.27,
+     14.42
+    ],
+    [
+     5.45,
+     -15.99
+    ],
+    [
+     6.56,
+     -17.99
+    ]
+   ],
+   "top": 128.0,
+   "min": 0.0,
+   "areaM2": 211,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/293814199",
+   "poly": [
+    [
+     5.45,
+     -15.99
+    ],
+    [
+     -11.27,
+     14.42
+    ],
+    [
+     -8.13,
+     16.14
+    ],
+    [
+     -8.51,
+     16.84
+    ],
+    [
+     -0.89,
+     21.01
+    ],
+    [
+     2.84,
+     14.23
+    ],
+    [
+     16.5,
+     -10.6
+    ],
+    [
+     8.97,
+     -14.71
+    ],
+    [
+     8.71,
+     -14.22
+    ]
+   ],
+   "top": 123.0,
+   "min": 0.0,
+   "areaM2": 438,
+   "roof_shape": "flat",
+   "colour": "black",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 128.0,
+ "heights": {
+  "layout": 126.5,
+  "parts": 128.0
+ }
+}

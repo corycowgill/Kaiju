@@ -1,0 +1,54 @@
+{
+ "building": "b1428",
+ "name": "",
+ "osmRef": "way/266170551",
+ "layout": {
+  "xz": [
+   94.8,
+   36.7
+  ],
+  "heightM": 38.5,
+  "levels": 11,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    5.0,
+    37.5
+   ],
+   [
+    34.5,
+    -15.5
+   ],
+   [
+    21.0,
+    -23.0
+   ],
+   [
+    6.0,
+    3.5
+   ],
+   [
+    -20.0,
+    -11.0
+   ],
+   [
+    -34.5,
+    15.5
+   ]
+  ],
+  "areaM2": 1842
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "11",
+  "addr:street": "West 51st Street",
+  "building": "yes",
+  "height": "38.3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 38.5,
+  "osm": 38.3
+ }
+}

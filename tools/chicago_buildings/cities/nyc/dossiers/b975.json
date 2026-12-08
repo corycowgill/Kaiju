@@ -1,0 +1,156 @@
+{
+ "building": "b975",
+ "name": "Lincoln Terrace",
+ "osmRef": "way/269223980",
+ "layout": {
+  "xz": [
+   -9.3,
+   -296.5
+  ],
+  "heightM": 56.0,
+  "levels": 16,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -25.5,
+    -48.5
+   ],
+   [
+    -33.0,
+    -31.5
+   ],
+   [
+    -34.5,
+    -32.5
+   ],
+   [
+    -55.0,
+    4.5
+   ],
+   [
+    -39.5,
+    13.0
+   ],
+   [
+    -38.5,
+    11.0
+   ],
+   [
+    -13.0,
+    25.0
+   ],
+   [
+    -14.0,
+    27.0
+   ],
+   [
+    -4.0,
+    32.5
+   ],
+   [
+    -3.5,
+    31.0
+   ],
+   [
+    -0.5,
+    33.0
+   ],
+   [
+    4.5,
+    24.0
+   ],
+   [
+    7.0,
+    18.5
+   ],
+   [
+    3.5,
+    16.5
+   ],
+   [
+    6.0,
+    12.0
+   ],
+   [
+    -8.5,
+    4.0
+   ],
+   [
+    -5.0,
+    -2.0
+   ],
+   [
+    -0.5,
+    0.0
+   ],
+   [
+    4.0,
+    -8.5
+   ],
+   [
+    44.5,
+    14.0
+   ],
+   [
+    52.5,
+    -0.5
+   ],
+   [
+    12.0,
+    -23.0
+   ],
+   [
+    14.0,
+    -26.5
+   ]
+  ],
+  "areaM2": 3732
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lincoln Terrace",
+  "addr:housenumber": "165",
+  "addr:street": "West 66th Street",
+  "building": "apartments",
+  "height": "57.3",
+  "start_date": "1964",
+  "architect": "Ralph E. Leff"
+ },
+ "parts": [
+  {
+   "osm": "way/316405187",
+   "poly": [
+    [
+     57.31,
+     3.62
+    ],
+    [
+     49.84,
+     17.14
+    ],
+    [
+     45.03,
+     14.49
+    ],
+    [
+     52.53,
+     1.0
+    ]
+   ],
+   "top": 94.5,
+   "min": 0.0,
+   "areaM2": 84,
+   "roof_shape": "flat",
+   "colour": "#D9CAAD",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.02,
+ "partsTopM": 94.5,
+ "heights": {
+  "layout": 56.0,
+  "osm": 57.3,
+  "parts": 94.5
+ }
+}

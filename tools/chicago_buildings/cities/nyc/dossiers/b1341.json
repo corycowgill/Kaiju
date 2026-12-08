@@ -1,0 +1,121 @@
+{
+ "building": "b1341",
+ "name": "Permanent Mission of Russia to the United Nations",
+ "osmRef": "way/266879107",
+ "layout": {
+  "xz": [
+   320.0,
+   -117.4
+  ],
+  "heightM": 42.0,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    18.5,
+    -7.0
+   ],
+   [
+    -35.0,
+    -37.5
+   ],
+   [
+    -48.5,
+    -13.0
+   ],
+   [
+    -35.0,
+    -5.5
+   ],
+   [
+    -29.0,
+    -16.5
+   ],
+   [
+    -21.0,
+    -12.0
+   ],
+   [
+    -22.0,
+    -10.5
+   ],
+   [
+    -15.5,
+    -8.0
+   ],
+   [
+    -20.0,
+    0.5
+   ],
+   [
+    -7.0,
+    7.5
+   ],
+   [
+    -2.0,
+    -1.5
+   ],
+   [
+    3.0,
+    1.5
+   ],
+   [
+    -4.5,
+    14.5
+   ],
+   [
+    29.0,
+    33.5
+   ],
+   [
+    33.5,
+    26.0
+   ],
+   [
+    39.5,
+    29.5
+   ],
+   [
+    45.0,
+    16.5
+   ],
+   [
+    46.5,
+    17.0
+   ],
+   [
+    50.0,
+    10.5
+   ],
+   [
+    42.0,
+    6.0
+   ],
+   [
+    39.0,
+    8.5
+   ],
+   [
+    18.0,
+    -3.0
+   ]
+  ],
+  "areaM2": 2358
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Permanent Mission of Russia to the United Nations",
+  "alt_name": "UN Mission Russia",
+  "addr:housenumber": "136",
+  "addr:street": "East 67th Street",
+  "building": "yes",
+  "height": "43.0",
+  "website": "https://russiaun.ru"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 42.0,
+  "osm": 43.0
+ }
+}

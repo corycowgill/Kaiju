@@ -1,0 +1,70 @@
+{
+ "building": "b1474",
+ "name": "",
+ "osmRef": "way/264643075",
+ "layout": {
+  "xz": [
+   -345.8,
+   355.9
+  ],
+  "heightM": 37.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -15.5,
+    -11.5
+   ],
+   [
+    -9.5,
+    -8.0
+   ],
+   [
+    -8.5,
+    -10.0
+   ],
+   [
+    55.5,
+    25.5
+   ],
+   [
+    60.5,
+    17.0
+   ],
+   [
+    -45.5,
+    -42.5
+   ],
+   [
+    -51.5,
+    -30.0
+   ],
+   [
+    -26.0,
+    -17.5
+   ],
+   [
+    -34.5,
+    -2.0
+   ],
+   [
+    -24.5,
+    3.5
+   ]
+  ],
+  "areaM2": 1552
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "420",
+  "addr:street": "West 21st Street",
+  "building": "yes",
+  "height": "36.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 37.0,
+  "osm": 36.8
+ }
+}

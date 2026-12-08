@@ -1,0 +1,52 @@
+{
+ "building": "b449",
+ "name": "The Avery",
+ "osmRef": "way/269205560",
+ "layout": {
+  "xz": [
+   -110.6,
+   -316.2
+  ],
+  "heightM": 104.0,
+  "levels": 29,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    7.0,
+    38.0
+   ],
+   [
+    13.5,
+    22.5
+   ],
+   [
+    35.0,
+    -15.0
+   ],
+   [
+    -0.5,
+    -35.5
+   ],
+   [
+    -35.5,
+    16.5
+   ]
+  ],
+  "areaM2": 2664
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Avery",
+  "addr:housenumber": "100",
+  "addr:street": "Riverside Boulevard",
+  "building": "apartments",
+  "height": "103.8",
+  "building:levels": "30"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 104.0,
+  "osm": 103.8
+ }
+}

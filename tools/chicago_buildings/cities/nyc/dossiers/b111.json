@@ -1,0 +1,59 @@
+{
+ "building": "b111",
+ "name": "555Ten",
+ "osmRef": "way/281273726",
+ "layout": {
+  "xz": [
+   -227.9,
+   60.0
+  ],
+  "heightM": 185.5,
+  "levels": 52,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -28.0,
+    19.5
+   ],
+   [
+    -1.5,
+    34.0
+   ],
+   [
+    28.0,
+    -19.5
+   ],
+   [
+    9.5,
+    -29.5
+   ],
+   [
+    -2.5,
+    -7.5
+   ],
+   [
+    -10.5,
+    -12.0
+   ]
+  ],
+  "areaM2": 1610
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "555Ten",
+  "addr:housenumber": "555",
+  "addr:street": "10th Avenue",
+  "building": "apartments",
+  "height": "186",
+  "building:levels": "56",
+  "building:colour": "#666666",
+  "building:material": "glass",
+  "website": "https://555ten.com"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 185.5,
+  "osm": 186.0
+ }
+}

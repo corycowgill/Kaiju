@@ -1,0 +1,94 @@
+{
+ "building": "b1166",
+ "name": "",
+ "osmRef": "way/266887381",
+ "layout": {
+  "xz": [
+   268.2,
+   -201.1
+  ],
+  "heightM": 49.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    31.5,
+    4.0
+   ],
+   [
+    -19.0,
+    -26.0
+   ],
+   [
+    -31.0,
+    -4.5
+   ],
+   [
+    -15.5,
+    4.0
+   ],
+   [
+    -11.0,
+    -3.5
+   ],
+   [
+    -13.5,
+    -5.0
+   ],
+   [
+    -11.5,
+    -8.5
+   ],
+   [
+    -6.5,
+    -5.5
+   ],
+   [
+    -10.0,
+    1.5
+   ],
+   [
+    -2.5,
+    5.5
+   ],
+   [
+    -4.5,
+    9.0
+   ],
+   [
+    13.0,
+    18.5
+   ],
+   [
+    14.5,
+    15.0
+   ],
+   [
+    17.5,
+    16.5
+   ],
+   [
+    14.0,
+    23.0
+   ],
+   [
+    19.0,
+    26.0
+   ]
+  ],
+  "areaM2": 1270
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "10",
+  "addr:street": "East 70th Street",
+  "building": "apartments",
+  "height": "49.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 49.0,
+  "osm": 49.8
+ }
+}

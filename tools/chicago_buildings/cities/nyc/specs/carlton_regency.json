@@ -1,0 +1,112 @@
+{
+ "id": "carlton_regency",
+ "building": "b1333",
+ "name": "Carlton Regency",
+ "address": "137 East 36th Street",
+ "replaces": [
+  "b1333"
+ ],
+ "heightM": 42.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.5,
+     -16.0
+    ],
+    [
+     -19.5,
+     -27.5
+    ],
+    [
+     -30.5,
+     -7.5
+    ],
+    [
+     -9.5,
+     4.5
+    ],
+    [
+     -12.5,
+     10.0
+    ],
+    [
+     20.0,
+     26.5
+    ],
+    [
+     27.5,
+     13.0
+    ],
+    [
+     21.5,
+     9.5
+    ],
+    [
+     24.0,
+     5.5
+    ],
+    [
+     19.0,
+     3.0
+    ],
+    [
+     20.5,
+     0.5
+    ],
+    [
+     17.5,
+     -1.0
+    ],
+    [
+     14.0,
+     5.5
+    ],
+    [
+     11.5,
+     4.0
+    ],
+    [
+     12.5,
+     2.5
+    ],
+    [
+     8.0,
+     -0.5
+    ],
+    [
+     6.5,
+     2.0
+    ],
+    [
+     -0.5,
+     -1.0
+    ],
+    [
+     5.0,
+     -11.0
+    ],
+    [
+     0.5,
+     -13.5
+    ]
+   ],
+   "min": 0,
+   "top": 42.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265417705"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

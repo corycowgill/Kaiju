@@ -1,0 +1,179 @@
+{
+ "building": "b585",
+ "name": "One Park Avenue",
+ "osmRef": "way/86710100",
+ "layout": {
+  "xz": [
+   25.2,
+   346.8
+  ],
+  "heightM": 85.0,
+  "levels": 24,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    42.0,
+    -11.0
+   ],
+   [
+    -12.5,
+    -41.5
+   ],
+   [
+    -41.5,
+    11.5
+   ],
+   [
+    12.5,
+    41.5
+   ]
+  ],
+  "areaM2": 3746
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "One Park Avenue",
+  "addr:housenumber": "1",
+  "addr:street": "Park Avenue",
+  "building": "yes",
+  "height": "56",
+  "start_date": "1922",
+  "building:colour": "#E7D8B9",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/150525445",
+   "poly": [
+    [
+     -4.41,
+     -20.4
+    ],
+    [
+     -18.34,
+     4.02
+    ],
+    [
+     1.75,
+     15.43
+    ],
+    [
+     15.68,
+     -8.99
+    ]
+   ],
+   "top": 76.0,
+   "min": 0.0,
+   "areaM2": 650,
+   "roof_shape": "flat",
+   "colour": "#E7D8B9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/150525446",
+   "poly": [
+    [
+     -1.89,
+     -24.81
+    ],
+    [
+     18.2,
+     -13.41
+    ],
+    [
+     15.68,
+     -8.99
+    ],
+    [
+     1.75,
+     15.43
+    ],
+    [
+     -1.61,
+     21.32
+    ],
+    [
+     -21.72,
+     9.93
+    ],
+    [
+     -18.34,
+     4.02
+    ],
+    [
+     -4.41,
+     -20.4
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 924,
+   "roof_shape": "flat",
+   "colour": "#E7D8B9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/150525444",
+   "poly": [
+    [
+     -35.63,
+     8.6
+    ],
+    [
+     9.99,
+     33.51
+    ],
+    [
+     32.96,
+     -8.27
+    ],
+    [
+     -12.67,
+     -33.18
+    ]
+   ],
+   "top": 68.0,
+   "min": 0.0,
+   "areaM2": 2478,
+   "roof_shape": "flat",
+   "colour": "#E7D8B9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/86710100",
+   "poly": [
+    [
+     -41.68,
+     12.16
+    ],
+    [
+     12.66,
+     42.28
+    ],
+    [
+     42.05,
+     -10.34
+    ],
+    [
+     -12.3,
+     -40.46
+    ]
+   ],
+   "top": 56.0,
+   "min": 0.0,
+   "areaM2": 3745,
+   "roof_shape": "flat",
+   "colour": "#E7D8B9",
+   "roof_material": "concrete",
+   "name": "One Park Avenue"
+  }
+ ],
+ "partsCoverage": 2.08,
+ "partsTopM": 76.0,
+ "heights": {
+  "layout": 85.0,
+  "osm": 56.0,
+  "parts": 76.0
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "building": "b136",
+ "name": "Tower 111",
+ "osmRef": "way/264685227",
+ "layout": {
+  "xz": [
+   -106.9,
+   291.8
+  ],
+  "heightM": 173.0,
+  "levels": 48,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    33.5,
+    -15.5
+   ],
+   [
+    -5.0,
+    -36.5
+   ],
+   [
+    -33.0,
+    15.0
+   ],
+   [
+    -22.0,
+    21.0
+   ],
+   [
+    -7.5,
+    -5.5
+   ],
+   [
+    19.0,
+    9.5
+   ]
+  ],
+  "areaM2": 1622
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Tower 111",
+  "addr:housenumber": "885",
+  "addr:street": "6th Avenue",
+  "building": "yes",
+  "start_date": "2011",
+  "wikidata": "Q7727475"
+ },
+ "parts": [
+  {
+   "osm": "way/279697774",
+   "poly": [
+    [
+     28.41,
+     -11.69
+    ],
+    [
+     25.57,
+     -6.59
+    ],
+    [
+     20.34,
+     2.79
+    ],
+    [
+     10.15,
+     -2.85
+    ],
+    [
+     -1.45,
+     -9.27
+    ],
+    [
+     -4.01,
+     -10.7
+    ],
+    [
+     4.06,
+     -25.16
+    ],
+    [
+     23.71,
+     -14.29
+    ]
+   ],
+   "top": 169.0,
+   "min": 0.0,
+   "areaM2": 461,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279697772",
+   "poly": [
+    [
+     10.15,
+     -2.85
+    ],
+    [
+     6.69,
+     3.36
+    ],
+    [
+     12.55,
+     6.61
+    ],
+    [
+     13.94,
+     7.38
+    ],
+    [
+     16.74,
+     8.93
+    ],
+    [
+     18.15,
+     9.7
+    ],
+    [
+     19.45,
+     10.43
+    ],
+    [
+     28.13,
+     -5.16
+    ],
+    [
+     25.57,
+     -6.59
+    ],
+    [
+     20.34,
+     2.79
+    ]
+   ],
+   "top": 145.0,
+   "min": 0.0,
+   "areaM2": 135,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279697776",
+   "poly": [
+    [
+     23.71,
+     -14.29
+    ],
+    [
+     24.61,
+     -15.89
+    ],
+    [
+     1.06,
+     -28.93
+    ],
+    [
+     -8.3,
+     -12.14
+    ],
+    [
+     -1.85,
+     -8.56
+    ],
+    [
+     -1.45,
+     -9.27
+    ],
+    [
+     -4.01,
+     -10.7
+    ],
+    [
+     4.06,
+     -25.16
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 129,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.45,
+ "partsTopM": 169.0,
+ "wikidata": {
+  "id": "Q7727475",
+  "label": "The Continental NYC",
+  "description": "residential skyscraper in Manhattan, New York",
+  "floors": [
+   53
+  ],
+  "year": "2011",
+  "architect": [
+   "Costas Kondylis"
+  ],
+  "images": [
+   "The Continental across 6th Ave jeh.jpg"
+  ],
+  "enwiki": "The Continental NYC"
+ },
+ "wikipedia": {
+  "title": "The Continental NYC",
+  "infoboxImage": "The Continental across 6th Ave jeh.jpg",
+  "infobox": {
+   "architect": "Costas Kondylis",
+   "floor_count": "53",
+   "roof": "|structural_engineer =",
+   "top_floor": "53",
+   "completion_date": "2011"
+  },
+  "lead": "The Continental NYC, originally known as Tower 111, is a 53-story, 338-unit luxury rental apartment skyscraper designed by architect Costas Kondylis at 885 Sixth Avenue and 32nd Street in Midtown Manhattan, New York City, United States. Its exclusive representative is the Atlantic Development Group."
+ },
+ "heights": {
+  "layout": 173.0,
+  "parts": 169.0
+ }
+}

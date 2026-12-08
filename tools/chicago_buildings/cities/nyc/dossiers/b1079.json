@@ -1,0 +1,114 @@
+{
+ "building": "b1079",
+ "name": "",
+ "osmRef": "way/265274857",
+ "layout": {
+  "xz": [
+   4.8,
+   317.6
+  ],
+  "heightM": 51.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x7 (area-weighted)",
+  "footprint": [
+   [
+    -16.5,
+    -44.5
+   ],
+   [
+    -46.5,
+    9.0
+   ],
+   [
+    17.0,
+    43.5
+   ],
+   [
+    30.0,
+    20.0
+   ],
+   [
+    -1.0,
+    2.5
+   ],
+   [
+    1.5,
+    -2.0
+   ],
+   [
+    8.0,
+    4.0
+   ],
+   [
+    13.5,
+    -5.5
+   ],
+   [
+    33.0,
+    5.0
+   ],
+   [
+    42.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 3858
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "73.4",
+  "wikidata": "Q99336904",
+  "wikipedia": "en:Madison Belmont Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q99336904",
+  "label": "Madison Belmont Building",
+  "description": "office building in Manhattan, New York",
+  "heightM": [
+   228.0
+  ],
+  "floors": [
+   18
+  ],
+  "year": "1925",
+  "architect": [
+   "Warren and Wetmore"
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "material": [
+   "brick",
+   "steel",
+   "architectural terracotta"
+  ],
+  "images": [
+   "Madison Belmont 181 Madison Avenue.jpg"
+  ],
+  "commonsCategory": "Madison Belmont Building",
+  "enwiki": "Madison Belmont Building"
+ },
+ "wikipedia": {
+  "title": "Madison Belmont Building",
+  "infoboxImage": "Madison Belmont 181 Madison Avenue.jpg",
+  "infobox": {
+   "architect": "Warren & Wetmore",
+   "architectural_style": "Neoclassical",
+   "floor_count": "18",
+   "completion_date": "1925"
+  },
+  "lead": "The Madison Belmont Building, also known as 183 Madison Avenue, is a commercial building at the southeast corner of Madison Avenue and 34th Street in Murray Hill, Manhattan, New York. It was designed by Warren & Wetmore in the Neoclassical style and built in 1924–1925. The Madison Belmont Building has a \"transitional\" design that deviates from Warren & Wetmore's other commissions, combining elements of the Neoclassical style and more modern influences from the Art Deco style.\n\n183 Madison Avenue's articulation consists of three horizontal sections similar to the components of a column, namely a base, shaft, and capital. The base, comprising the lowest three stories of the facade, contains iron-and-bronze showroom frames, grilles, and doors designed by Edgar Brandt. The shaft contains brick piers, between which are recessed bays that contain windows and spandrels. The upper stories contain architectural terracotta ornamentation and a large cornice. The lobby is finished in bronze and marble, and contains a vaulted ceiling.\n\n183 Madison Avenue was constructed as a showroom building for a development company called the Merchants & Manufacturers Exchange of New York. It originally housed showrooms for silk companies in Manhattan's \"Silk District\". In 2011, the building's exterior and first floor interior were made New York City designated landmarks.",
+  "sections": {
+   "Architecture": "183 Madison Avenue was designed by Warren and Wetmore in the neoclassical style. The doors and metal ornamentation at the base, as well as the metal work in the lobby, were designed by Edgar Brandt, a French iron worker. The building is tall, and was built with 17 stories. An additional floor was erected on the roof for mechanical equipment and commercial space in 1953. 183 Madison Avenue contains with 30 commercial units.\nThe design was distinguished from Warren and Wetmore's previous commissions, which had included the Grand Central Terminal and surrounding structures. 183 Madison Avenue's design also included more modern influences in the Art Deco style, which had just started to become popular when the building was completed. In addition to brick and architectural terracotta, the building used of iron. Brandt's lower-floor design was one of the first usages of Art Deco in a building in the United States. In 1925, International Studio magazine characterized the main entrance doors as being \"carried to the nth power of perfection\".",
+   "Facade": "The articulation of the facade consists of three horizontal sections similar to the components of a column, namely a base, shaft, and capital. While the facade was made mostly of brick, it also used carved terracotta motifs designed by the New York Architectural Terra-Cotta Company. The terracotta used on the Madison Belmont Building is flatter and simpler in design than on Warren and Wetmore's other structures.\nThe base is three stories tall. On Madison Avenue and 34th Street, the base is clad almost entirely with large display windows set between granite piers, which are twice as wide as the bays above. The windows are set within gilded bronze frames, and below the first floor windows, there are geometrically patterned iron motifs. The eastern end of the 34th Street facade contains the building's main entrance; there is also a showroom entrance on Madison Avenue and a service entrance at 33rd Street. The Art Deco-inspired entrance doors are decorated with leaves and floral patterns. Above are transoms with black-and-gold motifs resembling frozen fountains. The entrance gates on Madison Avenue and 34th Street have slightly different detailing but have similar floral motifs. On 33rd Street, the first-story opening is a steel service entrance while the second story contains a ventilation grate. The third and fourth stories on 33rd Street contain large windows with red frames, with metal spandrels underneath the windows, and a small cornice above the fourth story.\nThe shaft, co"
+  }
+ },
+ "heights": {
+  "layout": 51.5,
+  "osm": 73.4,
+  "wikidata": 228.0
+ }
+}

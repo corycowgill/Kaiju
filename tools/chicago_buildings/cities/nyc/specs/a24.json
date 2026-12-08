@@ -1,0 +1,92 @@
+{
+ "id": "a24",
+ "building": "b834",
+ "name": "A24",
+ "address": "1245 Broadway",
+ "replaces": [
+  "b834"
+ ],
+ "heightM": 62.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a0705a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.5,
+     -36.5
+    ],
+    [
+     -41.5,
+     3.0
+    ],
+    [
+     -24.0,
+     8.5
+    ],
+    [
+     -22.0,
+     5.0
+    ],
+    [
+     -27.0,
+     2.5
+    ],
+    [
+     -24.0,
+     -3.0
+    ],
+    [
+     -16.5,
+     1.0
+    ],
+    [
+     -11.5,
+     -10.0
+    ],
+    [
+     -10.0,
+     -9.0
+    ],
+    [
+     -20.0,
+     9.0
+    ],
+    [
+     -11.5,
+     11.5
+    ],
+    [
+     -7.5,
+     4.5
+    ],
+    [
+     -11.5,
+     11.5
+    ],
+    [
+     27.0,
+     24.0
+    ],
+    [
+     31.5,
+     -8.0
+    ]
+   ],
+   "min": 0,
+   "top": 62.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/292846301"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,80 @@
+{
+ "id": "block_b644",
+ "building": "b644",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b644"
+ ],
+ "heightM": 77.7,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.0,
+     -23.0
+    ],
+    [
+     -11.0,
+     -40.5
+    ],
+    [
+     -22.5,
+     -19.0
+    ],
+    [
+     -11.5,
+     -13.0
+    ],
+    [
+     -17.0,
+     -3.0
+    ],
+    [
+     -39.5,
+     -15.0
+    ],
+    [
+     -51.0,
+     6.0
+    ],
+    [
+     22.0,
+     46.5
+    ],
+    [
+     33.0,
+     26.5
+    ],
+    [
+     7.5,
+     12.5
+    ],
+    [
+     11.0,
+     6.0
+    ],
+    [
+     5.5,
+     3.0
+    ]
+   ],
+   "min": 0,
+   "top": 77.7
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265296257"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

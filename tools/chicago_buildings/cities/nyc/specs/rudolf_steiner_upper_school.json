@@ -1,0 +1,116 @@
+{
+ "id": "rudolf_steiner_upper_school",
+ "building": "b1682",
+ "name": "Rudolf Steiner Upper School",
+ "address": "169 East 78th Street",
+ "replaces": [
+  "b1682"
+ ],
+ "heightM": 31.6,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b698",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -40.5,
+     -8.0
+    ],
+    [
+     -15.5,
+     6.0
+    ],
+    [
+     -13.0,
+     4.5
+    ],
+    [
+     28.5,
+     29.5
+    ],
+    [
+     32.5,
+     22.0
+    ],
+    [
+     31.0,
+     19.5
+    ],
+    [
+     38.5,
+     6.0
+    ],
+    [
+     21.5,
+     -3.0
+    ],
+    [
+     17.5,
+     4.0
+    ],
+    [
+     20.5,
+     7.0
+    ],
+    [
+     15.5,
+     13.0
+    ],
+    [
+     14.0,
+     11.0
+    ],
+    [
+     16.0,
+     6.5
+    ],
+    [
+     14.0,
+     4.5
+    ],
+    [
+     15.5,
+     1.0
+    ],
+    [
+     8.5,
+     -3.0
+    ],
+    [
+     6.5,
+     -2.0
+    ],
+    [
+     -5.5,
+     -9.0
+    ],
+    [
+     -14.5,
+     -16.0
+    ],
+    [
+     -12.5,
+     -21.0
+    ],
+    [
+     -29.0,
+     -29.0
+    ]
+   ],
+   "min": 0,
+   "top": 31.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266899933"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

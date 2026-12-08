@@ -1,0 +1,63 @@
+{
+ "id": "four_points_by_sheraton",
+ "building": "b1242",
+ "name": "Four Points by Sheraton",
+ "address": "326 West 40th Street",
+ "replaces": [
+  "b1242"
+ ],
+ "heightM": 46.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -37.5,
+     -10.5
+    ],
+    [
+     -12.0,
+     3.5
+    ],
+    [
+     -13.5,
+     9.5
+    ],
+    [
+     26.0,
+     31.5
+    ],
+    [
+     40.0,
+     5.5
+    ],
+    [
+     0.5,
+     -16.5
+    ],
+    [
+     -3.5,
+     -11.0
+    ],
+    [
+     -29.5,
+     -25.5
+    ]
+   ],
+   "min": 0,
+   "top": 46.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266084217"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

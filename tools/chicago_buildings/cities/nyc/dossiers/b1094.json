@@ -1,0 +1,44 @@
+{
+ "building": "b1094",
+ "name": "",
+ "osmRef": "way/266898271",
+ "layout": {
+  "xz": [
+   345.3,
+   -263.5
+  ],
+  "heightM": 51.0,
+  "levels": 14,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    12.5,
+    -9.5
+   ],
+   [
+    1.0,
+    -15.5
+   ],
+   [
+    -12.5,
+    9.0
+   ],
+   [
+    -1.0,
+    15.0
+   ]
+  ],
+  "areaM2": 363
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "apartments",
+  "height": "51.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 51.0,
+  "osm": 51.0
+ }
+}

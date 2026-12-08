@@ -1,0 +1,469 @@
+{
+ "building": "b210",
+ "name": "Millennium Hotel Broadway Times Square",
+ "osmRef": "way/266170756",
+ "layout": {
+  "xz": [
+   -30.4,
+   98.0
+  ],
+  "heightM": 147.0,
+  "levels": 41,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -8.0,
+    -22.0
+   ],
+   [
+    -22.5,
+    4.5
+   ],
+   [
+    8.5,
+    22.0
+   ],
+   [
+    23.0,
+    -4.5
+   ]
+  ],
+  "areaM2": 1075
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Millennium Hotel Broadway Times Square",
+  "addr:housenumber": "145",
+  "addr:street": "West 44th Street",
+  "building": "hotel",
+  "start_date": "1990",
+  "wikidata": "Q25345177",
+  "website": "https://www.millenniumhotels.com/en/new-york/millennium-hotel-broadway-times-square/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/288290189",
+   "poly": [
+    [
+     -7.89,
+     -9.75
+    ],
+    [
+     -9.33,
+     -7.18
+    ],
+    [
+     -11.51,
+     -3.27
+    ],
+    [
+     -13.66,
+     0.57
+    ],
+    [
+     8.51,
+     12.88
+    ],
+    [
+     14.28,
+     2.56
+    ],
+    [
+     -4.17,
+     -7.68
+    ]
+   ],
+   "top": 147.0,
+   "min": 0.0,
+   "areaM2": 300,
+   "roof_shape": "flat",
+   "colour": "#6E7563",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288290181",
+   "poly": [
+    [
+     14.22,
+     -8.61
+    ],
+    [
+     1.54,
+     -15.63
+    ],
+    [
+     0.56,
+     -16.17
+    ],
+    [
+     -4.17,
+     -7.68
+    ],
+    [
+     -7.89,
+     -9.75
+    ],
+    [
+     -9.33,
+     -7.18
+    ],
+    [
+     -11.51,
+     -3.27
+    ],
+    [
+     -14.78,
+     -5.08
+    ],
+    [
+     -16.93,
+     -1.25
+    ],
+    [
+     -18.69,
+     1.94
+    ],
+    [
+     -14.33,
+     4.35
+    ],
+    [
+     6.91,
+     16.1
+    ],
+    [
+     10.93,
+     18.32
+    ],
+    [
+     21.27,
+     -0.24
+    ],
+    [
+     12.31,
+     -5.19
+    ]
+   ],
+   "top": 142.0,
+   "min": 0.0,
+   "areaM2": 706,
+   "roof_shape": "flat",
+   "colour": "#6E7563",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288290184",
+   "poly": [
+    [
+     6.91,
+     16.1
+    ],
+    [
+     6.33,
+     17.14
+    ],
+    [
+     -14.89,
+     5.36
+    ],
+    [
+     -14.33,
+     4.35
+    ]
+   ],
+   "top": 130.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "colour": "#6E7563",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288290182",
+   "poly": [
+    [
+     -14.89,
+     5.36
+    ],
+    [
+     -19.3,
+     2.91
+    ],
+    [
+     -18.69,
+     1.94
+    ],
+    [
+     -14.33,
+     4.35
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 6,
+   "roof_shape": "flat",
+   "colour": "#6E7563",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288290188",
+   "poly": [
+    [
+     -11.51,
+     -3.27
+    ],
+    [
+     -14.78,
+     -5.08
+    ],
+    [
+     -16.93,
+     -1.25
+    ],
+    [
+     -18.69,
+     1.94
+    ],
+    [
+     -19.96,
+     1.2
+    ],
+    [
+     -16.0,
+     -5.91
+    ],
+    [
+     -13.89,
+     -9.7
+    ],
+    [
+     -9.33,
+     -7.18
+    ]
+   ],
+   "top": 100.0,
+   "min": 0.0,
+   "areaM2": 35,
+   "roof_shape": "flat",
+   "colour": "#6E7563",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288290180",
+   "poly": [
+    [
+     -19.96,
+     1.2
+    ],
+    [
+     -21.37,
+     3.61
+    ],
+    [
+     -12.21,
+     8.7
+    ],
+    [
+     9.55,
+     20.78
+    ],
+    [
+     10.93,
+     18.32
+    ],
+    [
+     6.91,
+     16.1
+    ],
+    [
+     6.33,
+     17.14
+    ],
+    [
+     -14.89,
+     5.36
+    ],
+    [
+     -19.3,
+     2.91
+    ],
+    [
+     -18.69,
+     1.94
+    ]
+   ],
+   "top": 45.0,
+   "min": 0.0,
+   "areaM2": 64,
+   "roof_shape": "flat",
+   "colour": "#6E7563",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288290185",
+   "poly": [
+    [
+     -13.26,
+     10.64
+    ],
+    [
+     -12.21,
+     8.7
+    ],
+    [
+     9.55,
+     20.78
+    ],
+    [
+     8.5,
+     22.68
+    ],
+    [
+     -1.91,
+     16.85
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 54,
+   "roof_shape": "flat",
+   "colour": "#95958D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288290183",
+   "poly": [
+    [
+     -22.46,
+     5.56
+    ],
+    [
+     -13.26,
+     10.64
+    ],
+    [
+     -12.21,
+     8.7
+    ],
+    [
+     -21.37,
+     3.61
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "roof_shape": "flat",
+   "colour": "#95958D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288290186",
+   "poly": [
+    [
+     12.31,
+     -5.19
+    ],
+    [
+     14.22,
+     -8.61
+    ],
+    [
+     15.55,
+     -7.88
+    ],
+    [
+     23.18,
+     -3.66
+    ],
+    [
+     21.27,
+     -0.24
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 40,
+   "roof_shape": "flat",
+   "colour": "#95958D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288290187",
+   "poly": [
+    [
+     -13.89,
+     -9.7
+    ],
+    [
+     -7.77,
+     -20.78
+    ],
+    [
+     0.56,
+     -16.17
+    ],
+    [
+     -4.17,
+     -7.68
+    ],
+    [
+     -7.89,
+     -9.75
+    ],
+    [
+     -9.33,
+     -7.18
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 108,
+   "roof_shape": "flat",
+   "colour": "#95958D",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.27,
+ "partsTopM": 147.0,
+ "wikidata": {
+  "id": "Q25345177",
+  "label": "Millennium Times Square New York",
+  "description": "hotel in New York City",
+  "floors": [
+   52
+  ],
+  "year": "1992",
+  "images": [
+   "W 44 St Oct 2021 170.jpg"
+  ],
+  "commonsCategory": "Millennium Times Square New York",
+  "enwiki": "Millennium Times Square New York"
+ },
+ "wikipedia": {
+  "title": "Millennium Times Square New York",
+  "infoboxImage": "W 44 St Oct 2021 170.jpg",
+  "infobox": {
+   "architect": "Perkins & Will and William Derman (original)Stonehill & Taylor (Premier annex)",
+   "floor_count": "48",
+   "antenna_spire": "| roof =",
+   "completion_date": "1990"
+  },
+  "lead": "imes Square New York (formerly the Hotel Macklowe and the Millennium Broadway) is a hotel at 133 and 145 West 44th Street, between Times Square and Sixth Avenue, in the Theater District of Midtown Manhattan in New York City, New York, U.S. Operated by Millennium & Copthorne Hotels, the hotel has 750 guest units, as well as a conference center with 33 conference rooms. The hotel incorporates a Broadway theater called the Hudson Theatre into its base.\nThe hotel is composed of two guestroom towers flanking the Hudson Theatre. The original 48-story tower west of the theater was designed by William Derman and Perkins & Will, while the 22-story annex east of the theater was designed by Stonehill & Taylor. The original hotel tower contains a lobby with a passageway connecting two entrances on 44th and 45th Streets. In addition, there is a bar, restaurant, and fitness center in the original tower. The conference center in the lower stories extended into the Hudson Theatre, which in 2017 became a Broadway theater. The 22-story annex is branded as the Millennium Premier New York Times Square.\nThe hotel's original tower was developed by Harry Macklowe as the Hotel Macklowe. Though Macklowe had acquired land for the hotel in the early 1980s, he was penalized after illegally demolishing four structures on the site in 1985, and he could not develop the site until 1987. The original tower opened in early 1990 and incorporated the Hudson Theatre into the conference center. Chemical Bank acquired the hotel from Macklowe through foreclosure in 1994, reselling to CDL Hotels, which renamed it the Millennium Broadway. The Millennium Times Square New York was affiliated with the DoubleTree brand of Hilton Hotels & Resorts from 2019 to 2021, after which Highgate was hired to manage the hotel.",
+  "sections": {
+   "Architecture": "The Millennium Times Square New York consists of two wings flanking the Hudson Theatre. The section west of the theater was originally developed by Harry Macklowe as the Hotel Macklowe. The building has 48 stories according to the New York City Department of City Planning (DCP), and a height of . Macklowe's in-house architect William Derman, as well as Perkins & Will, were responsible for the final design. The firm of Gruzen Samton Steinglass had been involved in preliminary designs, but that company was replaced by Perkins & Will during development. To the east of the theater is a 22-story annex, developed in 1999 for Millennium & Copthorne Hotels. The annex was designed by Stonehill & Taylor and Kiat Supattapone; it is known as the Millennium Premier New York Times Square.",
+   "Form and facade": "The facade of the Hudson Theatre is incorporated into the base of the tower. The architectural firm of J. B. McElfatrick & Son was the theater's original architect, but the firm of Israels & Harder oversaw the completion of the theater's design. Both the theater's 44th and 45th Street elevations are clad in tan brick with Flemish bond. The four-story 44th Street elevation, serving as the theater's primary entrance, is divided into five vertical bays and contains entrance doors at ground level. The five-story 45th Street elevation is comparatively plain in design and has little decoration.\nMacklowe acquired the unused air rights of the Hudson Theatre to make the original tower taller than would normally be allowed under zoning laws. The first seven stories of the hotel are made of stone, designed in a classical style to complement the Hudson Theatre. The main entrance is at 44th Street, while the convention center entrance is at 45th Street. The 44th Street entrance is flanked by silver sconces and contains a canopy. The rest of the hotel was designed in a modern style because, according to William Derman, it would appeal to \"high-tech clients\". The facade of the upper stories is made of dark glass.\nA wall of Deer Isle granite was built in front of the lower stories of the annex, also complementing the theater; it was designed as a standalone slab rather than as a portion of the annex's facade. The entirety of the annex is set back from the stone wall, recessed from the lot li"
+  }
+ },
+ "heights": {
+  "layout": 147.0,
+  "parts": 147.0
+ }
+}

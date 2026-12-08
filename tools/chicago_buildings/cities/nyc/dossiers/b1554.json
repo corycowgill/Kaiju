@@ -1,0 +1,223 @@
+{
+ "building": "b1554",
+ "name": "",
+ "osmRef": "way/266894718",
+ "layout": {
+  "xz": [
+   323.3,
+   -246.5
+  ],
+  "heightM": 34.0,
+  "levels": 9,
+  "heightSource": "nyc:height_roof merged x14 (area-weighted)",
+  "footprint": [
+   [
+    -44.5,
+    -42.0
+   ],
+   [
+    -58.5,
+    -20.5
+   ],
+   [
+    -41.0,
+    -11.0
+   ],
+   [
+    -38.0,
+    -16.5
+   ],
+   [
+    -34.0,
+    -14.0
+   ],
+   [
+    -37.0,
+    -8.5
+   ],
+   [
+    -31.5,
+    -5.5
+   ],
+   [
+    -29.5,
+    -9.5
+   ],
+   [
+    -18.5,
+    -5.0
+   ],
+   [
+    -17.5,
+    -6.5
+   ],
+   [
+    -7.0,
+    -0.5
+   ],
+   [
+    -5.5,
+    1.0
+   ],
+   [
+    -11.0,
+    10.5
+   ],
+   [
+    -2.5,
+    17.0
+   ],
+   [
+    -0.5,
+    13.0
+   ],
+   [
+    3.0,
+    15.0
+   ],
+   [
+    6.5,
+    9.0
+   ],
+   [
+    10.0,
+    11.0
+   ],
+   [
+    6.0,
+    18.0
+   ],
+   [
+    9.5,
+    20.5
+   ],
+   [
+    13.0,
+    15.0
+   ],
+   [
+    18.5,
+    18.0
+   ],
+   [
+    23.5,
+    9.0
+   ],
+   [
+    26.0,
+    10.5
+   ],
+   [
+    20.0,
+    21.5
+   ],
+   [
+    30.5,
+    27.0
+   ],
+   [
+    35.5,
+    18.0
+   ],
+   [
+    42.5,
+    22.0
+   ],
+   [
+    35.5,
+    34.5
+   ],
+   [
+    47.0,
+    41.0
+   ],
+   [
+    60.5,
+    17.0
+   ],
+   [
+    7.5,
+    -13.0
+   ],
+   [
+    1.5,
+    -15.5
+   ],
+   [
+    1.0,
+    -14.0
+   ],
+   [
+    -15.5,
+    -23.0
+   ],
+   [
+    -14.5,
+    -25.0
+   ],
+   [
+    -19.0,
+    -28.0
+   ],
+   [
+    -20.0,
+    -26.5
+   ],
+   [
+    -25.5,
+    -29.0
+   ],
+   [
+    -24.5,
+    -31.0
+   ]
+  ],
+  "areaM2": 2720
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "32",
+  "addr:street": "East 74th Street",
+  "building": "yes",
+  "height": "13.7",
+  "wikidata": "Q60761270"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q60761270",
+  "label": "Raymond C. and Mildred Kramer House",
+  "description": "townhouse in New York City, United States",
+  "year": "1935",
+  "architect": [
+   "William Lescaze"
+  ],
+  "images": [
+   "Upper East Side Mar 2025 10.jpg"
+  ],
+  "commonsCategory": "Raymond C. and Mildred Kramer House",
+  "enwiki": "Raymond C. and Mildred Kramer House"
+ },
+ "wikipedia": {
+  "title": "Raymond C. and Mildred Kramer House",
+  "infoboxImage": "Upper East Side Mar 2025 10.jpg",
+  "infobox": {
+   "architect": "William Lescaze",
+   "architecture_firm": "| structural_engineer =",
+   "architectural_style": "Early Modern",
+   "floor_count": "| floor_area =",
+   "roof": "| observatory =",
+   "antenna_spire": "| roof =",
+   "completion_date": "1935"
+  },
+  "lead": "The Raymond C. and Mildred Kramer House is an early Modern–style townhouse at 32 East 74th Street on the Upper East Side of Manhattan in New York City, New York, U.S. Developed from 1934 to 1935, the house was designed by William Lescaze for the merchant Raymond C. Kramer and his wife Mildred. After Mildred's death in 1969, the building was used as the Madagascar government's mission to the United Nations. The house was sold in 2015 and renovated, after which it was placed on sale again.\n\nThe townhouse is stylistically similar to the Lescaze House and Morris B. Sanders Apartment in Midtown Manhattan. Its facade is composed of glass blocks and frosted glass casement windows, white stucco, blue-enameled steel panels, a projecting marquee, and a curved, inset front entrance. The house has of interior space. While the facade has been preserved over the years, the interior has been extensively modified.",
+  "sections": {
+   "Description": "The Kramer House is located at 32 East 74th Street on the Upper East Side of Manhattan in New York City, New York, U.S. The townhouse is on the south side of the street between Park Avenue to the east and Madison Avenue to the west. Designed by William Lescaze, the building is an early example of modern architecture in New York City and one of three Lescaze designs in Manhattan. Stylistically, it is similar to Lescaze's 48th Street house and to the Morris B. Sanders Apartment near Lescaze's residence.",
+   "Exterior": "As planned, the house was supposed to have a facade measuring wide and four stories high. The townhouse's facade is largely composed of glass blocks, frosted glass casement windows, and white stucco. This makes the building one of several glass-block structures on the Upper East Side. The first story is clad in blue-enameled steel panels, with a concrete marquee protruding above a curved, inset front entrance. The main doorway is to the right, and there is a recessed service doorway to the left. One of the walls is made of several types of glass. The glass walls were intended to provide soundproofing to the house while also illuminating the interiors. The house's curved rear facade has an asymmetrical cantilevered balcony; one article in The New York Observer wrote that the rear facade \"undulates like a Gaudi-sculpted tsunami\".\nFor the most part, the exterior of the building retains its original design. The 2010 edition of the AIA Guide to New York City described the building as \"a handcrafted version of a machine aesthetic common to most Bauhaus-inspired design and architecture\"."
+  }
+ },
+ "heights": {
+  "layout": 34.0,
+  "osm": 13.7
+ }
+}

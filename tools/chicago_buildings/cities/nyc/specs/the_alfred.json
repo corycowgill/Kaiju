@@ -1,0 +1,48 @@
+{
+ "id": "the_alfred",
+ "building": "b389",
+ "name": "The Alfred",
+ "address": "161 West 61st Street",
+ "replaces": [
+  "b389"
+ ],
+ "heightM": 112.7,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#6a4a38",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     23.0,
+     1.0
+    ],
+    [
+     -13.5,
+     -19.0
+    ],
+    [
+     -23.5,
+     -1.0
+    ],
+    [
+     13.0,
+     19.0
+    ]
+   ],
+   "min": 0,
+   "top": 112.7
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265354530"
+ ],
+ "review": "OSM colour brown, material brick."
+}

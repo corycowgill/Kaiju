@@ -1,0 +1,153 @@
+{
+ "building": "b1034",
+ "name": "Tiffany & Company",
+ "osmRef": "way/265345382",
+ "layout": {
+  "xz": [
+   155.7,
+   -24.5
+  ],
+  "heightM": 53.5,
+  "levels": 15,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    22.5,
+    -2.0
+   ],
+   [
+    -10.0,
+    -20.5
+   ],
+   [
+    -22.5,
+    2.5
+   ],
+   [
+    10.0,
+    20.5
+   ]
+  ],
+  "areaM2": 968
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Tiffany & Company",
+  "building": "yes",
+  "height": "40",
+  "building:colour": "#B7AC91",
+  "roof:shape": "flat",
+  "wikidata": "Q17191385",
+  "wikipedia": "en:Tiffany & Co. flagship store",
+  "website": "https://www.tiffany.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/291141967",
+   "poly": [
+    [
+     -20.74,
+     4.5
+    ],
+    [
+     -9.31,
+     -16.27
+    ],
+    [
+     21.63,
+     0.63
+    ],
+    [
+     10.21,
+     21.4
+    ]
+   ],
+   "top": 53.5,
+   "min": 0.0,
+   "areaM2": 836,
+   "roof_shape": "flat",
+   "colour": "#B7AC91",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265345382",
+   "poly": [
+    [
+     10.21,
+     21.4
+    ],
+    [
+     -20.74,
+     4.5
+    ],
+    [
+     -22.6,
+     3.49
+    ],
+    [
+     -10.06,
+     -19.3
+    ],
+    [
+     22.75,
+     -1.39
+    ],
+    [
+     21.63,
+     0.63
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 972,
+   "roof_shape": "flat",
+   "colour": "#B7AC91",
+   "roof_material": "concrete",
+   "name": "Tiffany & Company"
+  }
+ ],
+ "partsCoverage": 1.87,
+ "partsTopM": 53.5,
+ "wikidata": {
+  "id": "Q17191385",
+  "label": "Tiffany & Co. flagship store",
+  "description": "retail flagship in Manhattan, New York",
+  "year": "1940",
+  "architect": [
+   "Cross & Cross"
+  ],
+  "material": [
+   "granite",
+   "limestone"
+  ],
+  "images": [
+   "Tiffany & Co. 727 Fifth Avenue.jpg"
+  ],
+  "commonsCategory": "Tiffany & Co. (57th Street)",
+  "enwiki": "Tiffany & Co. flagship store"
+ },
+ "wikipedia": {
+  "title": "Tiffany & Co. flagship store",
+  "infoboxImage": "Tiffany & Co. flagship store (53872772975).jpg",
+  "infobox": {
+   "architect": "Cross & Cross",
+   "architectural_style": "| architect = Cross & Cross",
+   "floor_count": "10",
+   "roof": "| height =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 10",
+   "completion_date": "1940"
+  },
+  "lead": "The Tiffany & Co. flagship store (also known as The Landmark) is a ten-story retail building in Midtown Manhattan, New York City, within the luxury shopping district on Fifth Avenue between 49th and 60th Streets. The building, at 727 Fifth Avenue, has served as Tiffany & Co.'s sixth flagship store since its completion in 1940. It was designed by New York City architects Cross & Cross in a \"conservative modern\" style.\n\nThe building's facade is made of granite and limestone. Its five storefront displays, which are changed about eight times a year, have had various designers, including Gene Moore (who designed displays for over 40 years). A statue of the mythological figure Atlas is situated on the second story of the building's west facade, facing Fifth Avenue. The building's first-floor main salesroom, covering with a ceiling tall, has no supporting columns in its superstructure. The upper floors were built with public and private showrooms.\n\nPrior to the building's construction, Tiffany & Co. had its flagship at 401 Fifth Avenue, twenty blocks south. The new site was leased from First National City Bank in May 1939 and the store opened on October 21, 1940; Tiffany's bought the underlying land in 1963. The building was notably featured in the 1961 film Breakfast at Tiffany's. The store, originally seven stories tall, was expanded in 1980 with a three-story rooftop addition designed by Peter Claman. Tiffany's sold the building in 1984, continuing to lease the structure, and reacquired it fifteen years later. The store was renovated during the early 2000s. As part of another renovation, including a replacement rooftop structure, the store was temporarily closed from 2020 to 2023.",
+  "sections": {
+   "Architecture": "The original building is a seven-story structure designed by New York City architects Cross & Cross in a \"conservative modern\" style and completed in 1940. The main contractor for the work was Turner Construction. Architectural historian Paul Goldberger cites it as an important retail building in New York City, and an important example of the transition from classicism to modernism in architecture. Upon the building's completion, a critic for Architectural Forum magazine characterized it as a monumental structure with an \"orthodox\" exterior and a utilitarian interior.\nA three-story addition was built in 1980 to designs by Peter Claman. A 2020s renovation replaced the 1980 addition with a similarly-sized structure. As of 2023, the building encompasses of retail space. The store has been featured in multiple works of film and literature, such as Truman Capote's novella Breakfast at Tiffany's (1958) and the films Breakfast at Tiffany's (1961) and Sweet Home Alabama (2002).",
+   "Exterior": "The original structure's facade has a pink-granite base with limestone on its upper stories. The main entrance, on the western facade, has a rectangular limestone frame with a wheat-leaf pattern. The windows in the vertical bays are separated horizontally by marble spandrels between each floor. The window frames are made of stainless steel and are bounded by pieces of Alpine marble, which hold the facade's shatterproof glass windows in place. The top of the original building has a scalloped parapet. The use of limestone in the facade was intended to evoke older store buildings, but Cross & Cross used a more modernistic Art Deco style because, according to the author Peter Pennoyer, it \"better expressed the modern age\".\nThe eighth through tenth stories are clad with a glass facade designed by Office for Metropolitan Architecture. The eighth and ninth stories contain flat glass panes without any exterior columns. The top floor's facade is made of two types of glass, which is inspired by the original building's parapet. The top floor uses flat panes of low emissivity glass to reduce energy use, as well as slumped glass panes that are more structurally sturdy and serve as one-way mirrors. The flat roof of the building was covered in Ludowici quarry tile.\nThe building's exterior windows include five storefront displays (two on Fifth Avenue and three on 57th Street), which are changed about eight times a year and are planned more than a year in advance. The displays have been desig"
+  }
+ },
+ "heights": {
+  "layout": 53.5,
+  "osm": 40.0,
+  "parts": 53.5
+ }
+}

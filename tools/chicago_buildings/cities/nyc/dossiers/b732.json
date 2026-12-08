@@ -1,0 +1,225 @@
+{
+ "building": "b732",
+ "name": "Fifty Third and Eighth",
+ "osmRef": "way/265151966",
+ "layout": {
+  "xz": [
+   -31.5,
+   -69.7
+  ],
+  "heightM": 68.5,
+  "levels": 19,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    31.5,
+    -17.5
+   ],
+   [
+    -1.5,
+    -35.5
+   ],
+   [
+    -31.0,
+    17.5
+   ],
+   [
+    2.0,
+    36.0
+   ]
+  ],
+  "areaM2": 2296
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Fifty Third and Eighth",
+  "addr:housenumber": "301",
+  "addr:street": "West 53rd Street",
+  "building": "apartments",
+  "height": "72",
+  "building:levels": "25",
+  "start_date": "1980",
+  "building:colour": "#BBAB9B",
+  "building:material": "concrete",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/265151966",
+   "poly": [
+    [
+     1.98,
+     36.72
+    ],
+    [
+     -31.05,
+     18.38
+    ],
+    [
+     -30.19,
+     16.83
+    ],
+    [
+     -27.6,
+     12.18
+    ],
+    [
+     -24.64,
+     7.02
+    ],
+    [
+     -1.18,
+     -34.89
+    ],
+    [
+     31.5,
+     -16.44
+    ],
+    [
+     7.91,
+     26.04
+    ]
+   ],
+   "top": 72.0,
+   "min": 0.0,
+   "areaM2": 2294,
+   "roof_shape": "flat",
+   "colour": "#BBAB9B",
+   "material": "concrete",
+   "roof_material": "concrete",
+   "name": "Fifty Third and Eighth"
+  },
+  {
+   "osm": "way/288445284",
+   "poly": [
+    [
+     -1.17,
+     -3.55
+    ],
+    [
+     6.41,
+     0.6
+    ],
+    [
+     1.97,
+     8.63
+    ],
+    [
+     -5.61,
+     4.49
+    ]
+   ],
+   "top": 72.0,
+   "min": 0.0,
+   "areaM2": 79,
+   "roof_shape": "flat",
+   "colour": "#847057",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260947181",
+   "poly": [
+    [
+     5.08,
+     -26.14
+    ],
+    [
+     -2.24,
+     -12.88
+    ],
+    [
+     -2.54,
+     -13.04
+    ],
+    [
+     -14.22,
+     8.13
+    ],
+    [
+     -13.92,
+     8.3
+    ],
+    [
+     -20.92,
+     20.98
+    ],
+    [
+     -4.15,
+     30.17
+    ],
+    [
+     2.85,
+     17.48
+    ],
+    [
+     3.24,
+     17.7
+    ],
+    [
+     14.92,
+     -3.48
+    ],
+    [
+     14.53,
+     -3.69
+    ],
+    [
+     21.85,
+     -16.95
+    ]
+   ],
+   "top": 68.5,
+   "min": 0.0,
+   "areaM2": 1048,
+   "roof_shape": "flat",
+   "colour": "#847057",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/1278276932",
+   "poly": [
+    [
+     -1.18,
+     -34.89
+    ],
+    [
+     31.5,
+     -16.44
+    ],
+    [
+     1.98,
+     36.72
+    ],
+    [
+     -31.05,
+     18.38
+    ],
+    [
+     -30.19,
+     16.83
+    ],
+    [
+     -27.6,
+     12.18
+    ],
+    [
+     -24.64,
+     7.02
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 2294
+  }
+ ],
+ "partsCoverage": 2.49,
+ "partsTopM": 72.0,
+ "heights": {
+  "layout": 68.5,
+  "osm": 72.0,
+  "parts": 72.0
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "building": "b281",
+ "name": "Tower 56",
+ "osmRef": "way/159843711",
+ "layout": {
+  "xz": [
+   211.9,
+   25.3
+  ],
+  "heightM": 130.5,
+  "levels": 36,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    15.0,
+    -8.5
+   ],
+   [
+    -1.0,
+    -17.5
+   ],
+   [
+    -14.5,
+    9.5
+   ],
+   [
+    0.5,
+    18.0
+   ]
+  ],
+  "areaM2": 537
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Tower 56",
+  "addr:housenumber": "126",
+  "addr:street": "East 56th Street",
+  "building": "yes",
+  "start_date": "1982",
+  "website": "https://www.tower56nyc.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/159843712",
+   "poly": [
+    [
+     12.67,
+     -3.08
+    ],
+    [
+     0.87,
+     17.95
+    ],
+    [
+     0.46,
+     18.67
+    ],
+    [
+     -13.58,
+     10.86
+    ],
+    [
+     -10.47,
+     5.33
+    ],
+    [
+     -12.15,
+     4.39
+    ],
+    [
+     -3.05,
+     -11.83
+    ]
+   ],
+   "top": 118.0,
+   "min": 0.0,
+   "areaM2": 437,
+   "roof_shape": "flat",
+   "colour": "#8C8481",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/292033049",
+   "poly": [
+    [
+     -3.05,
+     -11.83
+    ],
+    [
+     -0.57,
+     -16.42
+    ],
+    [
+     15.22,
+     -7.63
+    ],
+    [
+     12.67,
+     -3.08
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 94,
+   "roof_shape": "skillion",
+   "roof_height": "16",
+   "colour": "#8C8481",
+   "roof_colour": "#8C8481",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 118.0,
+ "heights": {
+  "layout": 130.5,
+  "parts": 118.0
+ }
+}

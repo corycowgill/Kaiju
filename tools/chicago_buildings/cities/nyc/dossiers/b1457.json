@@ -1,0 +1,95 @@
+{
+ "building": "b1457",
+ "name": "",
+ "osmRef": "way/266879687",
+ "layout": {
+  "xz": [
+   360.2,
+   -186.6
+  ],
+  "heightM": 37.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -20.5,
+    -19.0
+   ],
+   [
+    -26.0,
+    -9.0
+   ],
+   [
+    -30.5,
+    -11.5
+   ],
+   [
+    -33.5,
+    -5.5
+   ],
+   [
+    4.0,
+    15.0
+   ],
+   [
+    5.5,
+    12.0
+   ],
+   [
+    14.0,
+    17.0
+   ],
+   [
+    18.0,
+    20.0
+   ],
+   [
+    15.5,
+    25.0
+   ],
+   [
+    21.0,
+    28.0
+   ],
+   [
+    34.5,
+    3.5
+   ],
+   [
+    -21.5,
+    -27.5
+   ],
+   [
+    -24.5,
+    -21.5
+   ]
+  ],
+  "areaM2": 1511
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "164",
+  "addr:street": "East 72nd Street",
+  "building": "apartments",
+  "height": "49.4",
+  "wikidata": "Q46420099"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q46420099",
+  "label": "164 East 72nd Street",
+  "description": "residential building in Manhattan",
+  "architect": [
+   "Rouse & Goldstone"
+  ],
+  "images": [
+   "164 East 72nd Street (north facade), between 3rd and Lex Av, Lenox Hill, Upper East Side, Manhattan 03.jpg"
+  ],
+  "commonsCategory": "164 East 72nd Street"
+ },
+ "heights": {
+  "layout": 37.5,
+  "osm": 49.4
+ }
+}

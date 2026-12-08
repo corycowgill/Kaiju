@@ -1,0 +1,58 @@
+{
+ "building": "b800",
+ "name": "",
+ "osmRef": "way/265417084",
+ "layout": {
+  "xz": [
+   104.2,
+   355.4
+  ],
+  "heightM": 64.0,
+  "levels": 18,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -10.0,
+    -23.0
+   ],
+   [
+    -19.5,
+    -6.0
+   ],
+   [
+    -23.0,
+    -8.0
+   ],
+   [
+    -26.5,
+    -2.5
+   ],
+   [
+    -25.0,
+    3.5
+   ],
+   [
+    14.0,
+    25.0
+   ],
+   [
+    28.5,
+    -1.5
+   ]
+  ],
+  "areaM2": 1379
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "221",
+  "addr:street": "East 34th Street",
+  "building": "yes",
+  "height": "64.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 64.0,
+  "osm": 64.0
+ }
+}

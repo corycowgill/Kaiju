@@ -1,0 +1,119 @@
+{
+ "building": "b923",
+ "name": "",
+ "osmRef": "way/266887835",
+ "layout": {
+  "xz": [
+   326.4,
+   -201.4
+  ],
+  "heightM": 58.5,
+  "levels": 16,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -2.5,
+    -5.0
+   ],
+   [
+    14.0,
+    4.0
+   ],
+   [
+    21.0,
+    -9.0
+   ],
+   [
+    24.0,
+    -7.5
+   ],
+   [
+    30.0,
+    -18.5
+   ],
+   [
+    -2.0,
+    -36.5
+   ],
+   [
+    -32.0,
+    18.0
+   ],
+   [
+    2.5,
+    37.0
+   ],
+   [
+    10.5,
+    22.0
+   ],
+   [
+    8.5,
+    20.5
+   ],
+   [
+    14.0,
+    10.5
+   ],
+   [
+    2.5,
+    4.0
+   ],
+   [
+    -0.5,
+    10.0
+   ],
+   [
+    -7.5,
+    6.0
+   ]
+  ],
+  "areaM2": 2099
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "apartments",
+  "height": "70.6",
+  "wikidata": "Q4643268",
+  "wikipedia": "en:737 Park Avenue"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4643268",
+  "label": "737 Park Avenue",
+  "description": "apartment building in Manhattan",
+  "floors": [
+   20
+  ],
+  "year": "1940",
+  "architect": [
+   "Sylvan Bien"
+  ],
+  "style": [
+   "Art Deco"
+  ],
+  "images": [
+   "737 Park Ave.jpg"
+  ],
+  "commonsCategory": "737 Park Avenue",
+  "enwiki": "737 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "737 Park Avenue",
+  "infoboxImage": "737 Park Ave.jpg",
+  "infobox": {
+   "architect": "Sylvan Bien",
+   "architectural_style": "Art deco",
+   "floor_count": "20",
+   "antenna_spire": "|height =",
+   "top_floor": "|floor_count = 20",
+   "completion_date": "1940"
+  },
+  "lead": "737 Park Avenue is a prewar residential building on the Upper East Side of Manhattan, New York City, United States. Initially, the building had more than 100 apartments. The current capacity after renovation is 60 apartments."
+ },
+ "heights": {
+  "layout": 58.5,
+  "osm": 70.6
+ }
+}

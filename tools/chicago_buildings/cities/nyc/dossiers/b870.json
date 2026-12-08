@@ -1,0 +1,110 @@
+{
+ "building": "b870",
+ "name": "Marriott Vacation Club, New York City",
+ "osmRef": "way/265301889",
+ "layout": {
+  "xz": [
+   -28.6,
+   227.9
+  ],
+  "heightM": 60.5,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x6 (area-weighted)",
+  "footprint": [
+   [
+    -55.0,
+    -14.0
+   ],
+   [
+    -26.0,
+    2.5
+   ],
+   [
+    -23.0,
+    -1.0
+   ],
+   [
+    9.5,
+    15.0
+   ],
+   [
+    17.5,
+    21.0
+   ],
+   [
+    16.0,
+    26.0
+   ],
+   [
+    40.5,
+    40.0
+   ],
+   [
+    54.0,
+    16.0
+   ],
+   [
+    30.0,
+    3.0
+   ],
+   [
+    30.0,
+    0.5
+   ],
+   [
+    21.5,
+    -4.5
+   ],
+   [
+    18.0,
+    -0.5
+   ],
+   [
+    3.0,
+    -8.5
+   ],
+   [
+    0.5,
+    -6.5
+   ],
+   [
+    -15.0,
+    -15.5
+   ],
+   [
+    -13.5,
+    -24.5
+   ],
+   [
+    -25.0,
+    -30.5
+   ],
+   [
+    -27.5,
+    -28.5
+   ],
+   [
+    -42.5,
+    -36.5
+   ]
+  ],
+  "areaM2": 2576
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Marriott Vacation Club, New York City",
+  "addr:housenumber": "33",
+  "addr:street": "West 37th Street",
+  "building": "hotel",
+  "height": "66.9",
+  "building:levels": "19",
+  "start_date": "2009",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 60.5,
+  "osm": 66.9
+ }
+}

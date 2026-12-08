@@ -1,0 +1,70 @@
+{
+ "building": "b1463",
+ "name": "",
+ "osmRef": "way/248144098",
+ "layout": {
+  "xz": [
+   -171.4,
+   349.0
+  ],
+  "heightM": 37.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x4 (area-weighted)",
+  "footprint": [
+   [
+    36.5,
+    6.5
+   ],
+   [
+    -15.0,
+    -22.0
+   ],
+   [
+    -16.0,
+    -25.5
+   ],
+   [
+    -23.5,
+    -29.5
+   ],
+   [
+    -28.5,
+    -20.0
+   ],
+   [
+    -26.5,
+    -19.0
+   ],
+   [
+    -27.5,
+    -17.0
+   ],
+   [
+    -29.5,
+    -18.5
+   ],
+   [
+    -37.5,
+    -4.0
+   ],
+   [
+    23.5,
+    30.0
+   ]
+  ],
+  "areaM2": 1888
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "151",
+  "addr:street": "West 26th Street",
+  "building": "yes",
+  "height": "46.6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 37.5,
+  "osm": 46.6
+ }
+}

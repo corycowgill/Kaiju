@@ -1,0 +1,199 @@
+{
+ "building": "b1521",
+ "name": "",
+ "osmRef": "way/265151138",
+ "layout": {
+  "xz": [
+   26.1,
+   -58.6
+  ],
+  "heightM": 35.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -3.5,
+    -23.5
+   ],
+   [
+    -7.5,
+    -16.5
+   ],
+   [
+    -2.0,
+    -13.5
+   ],
+   [
+    0.5,
+    -15.5
+   ],
+   [
+    -1.0,
+    -13.0
+   ],
+   [
+    4.0,
+    -10.5
+   ],
+   [
+    -5.0,
+    -14.5
+   ],
+   [
+    -8.0,
+    -9.0
+   ],
+   [
+    8.5,
+    1.0
+   ],
+   [
+    5.5,
+    -0.5
+   ],
+   [
+    4.5,
+    2.0
+   ],
+   [
+    -8.0,
+    -5.0
+   ],
+   [
+    -16.0,
+    9.5
+   ],
+   [
+    -3.5,
+    16.5
+   ],
+   [
+    -5.0,
+    19.0
+   ],
+   [
+    3.5,
+    24.0
+   ],
+   [
+    22.0,
+    -9.5
+   ]
+  ],
+  "areaM2": 878
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "854",
+  "addr:street": "7th Avenue",
+  "building": "yes",
+  "height": "21.5",
+  "wikidata": "Q2894308"
+ },
+ "parts": [
+  {
+   "osm": "way/1227704332",
+   "poly": [
+    [
+     -3.13,
+     -22.8
+    ],
+    [
+     22.16,
+     -8.64
+    ],
+    [
+     18.26,
+     -1.61
+    ],
+    [
+     12.39,
+     -4.85
+    ],
+    [
+     9.19,
+     -6.6
+    ],
+    [
+     4.0,
+     -9.45
+    ],
+    [
+     -0.7,
+     -12.04
+    ],
+    [
+     0.67,
+     -14.51
+    ],
+    [
+     -0.31,
+     -15.05
+    ],
+    [
+     -1.68,
+     -12.57
+    ],
+    [
+     -7.14,
+     -15.58
+    ],
+    [
+     -6.57,
+     -16.61
+    ]
+   ],
+   "top": 25.3,
+   "min": 0.0,
+   "areaM2": 233
+  },
+  {
+   "osm": "way/1227704333",
+   "poly": [
+    [
+     -4.37,
+     -23.49
+    ],
+    [
+     -3.13,
+     -22.8
+    ],
+    [
+     -6.57,
+     -16.61
+    ],
+    [
+     -7.78,
+     -17.26
+    ]
+   ],
+   "top": 4.0,
+   "min": 0.0,
+   "areaM2": 10
+  }
+ ],
+ "partsCoverage": 0.28,
+ "partsTopM": 25.3,
+ "wikidata": {
+  "id": "Q2894308",
+  "label": "Carnegie Deli",
+  "description": "former delicatessen based in Midtown Manhattan",
+  "year": "1937",
+  "images": [
+   "Carnegie deli exterior.JPG"
+  ],
+  "commonsCategory": "Carnegie Deli (Manhattan, New York)",
+  "enwiki": "Carnegie Deli"
+ },
+ "wikipedia": {
+  "title": "Carnegie Deli",
+  "infoboxImage": "Carnegie deli exterior.JPG",
+  "lead": "The Carnegie Deli is a Jewish delicatessen, formerly a chain, based in New York City. Its main branch, opened in 1937 near Carnegie Hall, was located at 854 7th Avenue (between 54th and 55th Streets) in Midtown Manhattan. It officially closed on December 31, 2016, but on September 15, 2026, Carnegie Deli opened a new flagship location at the site of the former Stage Deli. There is also one branch that has been in continuous operation at Madison Square Garden in Manhattan, and the deli continued to operate a wholesale distribution service after the original closure.\n\nThe Parker family's delicatessen was in its third generation of owners. Among the United States' most renowned delis, it was operated by a second-generation owner, Marian Harper Levine.\n\nThe restaurant offers pastrami, corned beef, and other sandwiches containing at least of meat, as well as traditional Jewish fare such as matzoh ball soup, latkes, chopped chicken livers, and lox. The restaurant also offered other, non-Jewish food such as ham, sausage, and bacon. Available for order were cheesecake portions of over one per serving. The restaurant's motto was: \"If you can finish your meal, we've done something wrong.\" In addition to the large servings, the restaurant was also known for its surly waiters, who allegedly tried to impart some of the stereotypical gruffness of New York to visitors."
+ },
+ "heights": {
+  "layout": 35.5,
+  "osm": 21.5,
+  "parts": 25.3
+ }
+}

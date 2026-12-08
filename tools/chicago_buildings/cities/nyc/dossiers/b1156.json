@@ -1,0 +1,54 @@
+{
+ "building": "b1156",
+ "name": "",
+ "osmRef": "way/265274828",
+ "layout": {
+  "xz": [
+   29.0,
+   305.5
+  ],
+  "heightM": 49.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -8.0,
+    -5.0
+   ],
+   [
+    -5.0,
+    -3.5
+   ],
+   [
+    -9.5,
+    6.0
+   ],
+   [
+    3.5,
+    13.0
+   ],
+   [
+    13.0,
+    -3.5
+   ],
+   [
+    -3.5,
+    -12.5
+   ]
+  ],
+  "areaM2": 322
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "16",
+  "addr:street": "Park Avenue",
+  "building": "yes",
+  "height": "49.6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 49.5,
+  "osm": 49.6
+ }
+}

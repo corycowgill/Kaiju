@@ -1,0 +1,104 @@
+{
+ "id": "dorchester_towers",
+ "building": "b534",
+ "name": "Dorchester Towers",
+ "address": "155 West 68th Street",
+ "replaces": [
+  "b534"
+ ],
+ "heightM": 91.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#eeeae0",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.0,
+     -14.0
+    ],
+    [
+     3.5,
+     -33.0
+    ],
+    [
+     -20.0,
+     -46.5
+    ],
+    [
+     -50.0,
+     7.0
+    ],
+    [
+     -26.0,
+     20.5
+    ],
+    [
+     -15.0,
+     0.5
+    ],
+    [
+     -9.5,
+     3.5
+    ],
+    [
+     -10.5,
+     6.0
+    ],
+    [
+     1.5,
+     12.5
+    ],
+    [
+     1.0,
+     35.0
+    ],
+    [
+     11.5,
+     35.0
+    ],
+    [
+     13.0,
+     41.5
+    ],
+    [
+     23.0,
+     42.0
+    ],
+    [
+     24.5,
+     -16.5
+    ],
+    [
+     14.5,
+     -22.5
+    ],
+    [
+     6.5,
+     -9.0
+    ],
+    [
+     0.0,
+     -13.0
+    ],
+    [
+     -2.5,
+     -11.5
+    ]
+   ],
+   "min": 0,
+   "top": 91.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269232581"
+ ],
+ "review": "OSM colour white, material brick."
+}

@@ -1,0 +1,659 @@
+{
+ "building": "b94",
+ "name": "Random House Tower",
+ "osmRef": "way/134658131",
+ "layout": {
+  "xz": [
+   9.3,
+   -83.4
+  ],
+  "heightM": 196.5,
+  "levels": 55,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    8.5,
+    39.5
+   ],
+   [
+    22.5,
+    -22.0
+   ],
+   [
+    -8.5,
+    -39.5
+   ],
+   [
+    -38.0,
+    13.5
+   ]
+  ],
+  "areaM2": 2692
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Random House Tower",
+  "alt_name": "Park Imperial",
+  "addr:housenumber": "1745",
+  "addr:street": "Broadway",
+  "building": "yes",
+  "start_date": "2003",
+  "wikidata": "Q2130764",
+  "wikipedia": "en:Random House Tower"
+ },
+ "parts": [
+  {
+   "osm": "way/259926007",
+   "poly": [
+    [
+     -18.0,
+     -5.17
+    ],
+    [
+     -22.67,
+     3.22
+    ],
+    [
+     3.04,
+     17.41
+    ],
+    [
+     7.7,
+     9.03
+    ],
+    [
+     5.6,
+     7.86
+    ],
+    [
+     3.39,
+     6.64
+    ]
+   ],
+   "top": 208.0,
+   "min": 0.0,
+   "areaM2": 282,
+   "roof_shape": "flat",
+   "colour": "#404040",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259926008",
+   "poly": [
+    [
+     -17.39,
+     -14.78
+    ],
+    [
+     -21.62,
+     -7.18
+    ],
+    [
+     -18.0,
+     -5.17
+    ],
+    [
+     3.39,
+     6.64
+    ],
+    [
+     7.63,
+     -0.97
+    ],
+    [
+     5.8,
+     -1.98
+    ],
+    [
+     3.86,
+     -3.06
+    ]
+   ],
+   "top": 204.0,
+   "min": 0.0,
+   "areaM2": 249,
+   "roof_shape": "flat",
+   "colour": "#404040",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259926001",
+   "poly": [
+    [
+     -16.11,
+     -24.85
+    ],
+    [
+     -20.71,
+     -16.63
+    ],
+    [
+     -17.39,
+     -14.78
+    ],
+    [
+     3.86,
+     -3.06
+    ],
+    [
+     8.4,
+     -11.22
+    ]
+   ],
+   "top": 200.0,
+   "min": 0.0,
+   "areaM2": 263,
+   "roof_shape": "flat",
+   "colour": "#404040",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259925993",
+   "poly": [
+    [
+     7.7,
+     9.03
+    ],
+    [
+     9.48,
+     10.0
+    ],
+    [
+     4.81,
+     18.39
+    ],
+    [
+     3.04,
+     17.41
+    ]
+   ],
+   "top": 193.0,
+   "min": 0.0,
+   "areaM2": 19,
+   "roof_shape": "flat",
+   "colour": "#404040",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259925997",
+   "poly": [
+    [
+     8.4,
+     -11.22
+    ],
+    [
+     10.34,
+     -10.14
+    ],
+    [
+     5.8,
+     -1.98
+    ],
+    [
+     3.86,
+     -3.06
+    ]
+   ],
+   "top": 193.0,
+   "min": 0.0,
+   "areaM2": 21,
+   "roof_shape": "flat",
+   "colour": "#404040",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259925999",
+   "poly": [
+    [
+     7.63,
+     -0.97
+    ],
+    [
+     3.39,
+     6.64
+    ],
+    [
+     5.6,
+     7.86
+    ],
+    [
+     9.84,
+     0.24
+    ]
+   ],
+   "top": 193.0,
+   "min": 0.0,
+   "areaM2": 22,
+   "roof_shape": "flat",
+   "colour": "#404040",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259926002",
+   "poly": [
+    [
+     -29.62,
+     -0.62
+    ],
+    [
+     -22.67,
+     3.22
+    ],
+    [
+     -18.0,
+     -5.17
+    ],
+    [
+     -21.62,
+     -7.18
+    ],
+    [
+     -17.39,
+     -14.78
+    ],
+    [
+     -20.71,
+     -16.63
+    ],
+    [
+     -20.96,
+     -16.18
+    ],
+    [
+     -25.26,
+     -8.45
+    ]
+   ],
+   "top": 118.0,
+   "min": 0.0,
+   "areaM2": 109,
+   "roof_shape": "flat",
+   "colour": "#404040",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259926003",
+   "poly": [
+    [
+     -9.28,
+     -37.05
+    ],
+    [
+     -16.11,
+     -24.85
+    ],
+    [
+     8.4,
+     -11.22
+    ],
+    [
+     10.34,
+     -10.14
+    ],
+    [
+     12.18,
+     -9.12
+    ],
+    [
+     19.02,
+     -21.31
+    ]
+   ],
+   "top": 118.0,
+   "min": 0.0,
+   "areaM2": 453,
+   "roof_shape": "flat",
+   "colour": "gray",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259926004",
+   "poly": [
+    [
+     6.59,
+     19.38
+    ],
+    [
+     4.81,
+     18.39
+    ],
+    [
+     -22.67,
+     3.22
+    ],
+    [
+     -26.0,
+     9.19
+    ],
+    [
+     -29.32,
+     15.17
+    ],
+    [
+     -0.06,
+     31.33
+    ]
+   ],
+   "top": 118.0,
+   "min": 0.0,
+   "areaM2": 457,
+   "roof_shape": "flat",
+   "colour": "gray",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259925994",
+   "poly": [
+    [
+     10.34,
+     -10.14
+    ],
+    [
+     12.18,
+     -9.12
+    ],
+    [
+     7.63,
+     -0.97
+    ],
+    [
+     5.8,
+     -1.98
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 20,
+   "roof_shape": "flat",
+   "colour": "#404040",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259925996",
+   "poly": [
+    [
+     9.84,
+     0.24
+    ],
+    [
+     5.6,
+     7.86
+    ],
+    [
+     7.7,
+     9.03
+    ],
+    [
+     11.94,
+     1.41
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 21,
+   "roof_shape": "flat",
+   "colour": "#404040",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259926000",
+   "poly": [
+    [
+     9.48,
+     10.0
+    ],
+    [
+     4.81,
+     18.39
+    ],
+    [
+     6.59,
+     19.38
+    ],
+    [
+     11.26,
+     10.99
+    ]
+   ],
+   "top": 115.0,
+   "min": 0.0,
+   "areaM2": 20,
+   "roof_shape": "flat",
+   "colour": "#404040",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259925995",
+   "poly": [
+    [
+     -32.95,
+     5.36
+    ],
+    [
+     -29.62,
+     -0.62
+    ],
+    [
+     -22.67,
+     3.22
+    ],
+    [
+     -26.0,
+     9.19
+    ]
+   ],
+   "top": 110.0,
+   "min": 0.0,
+   "areaM2": 54,
+   "roof_shape": "flat",
+   "colour": "gray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259925998",
+   "poly": [
+    [
+     -32.95,
+     5.36
+    ],
+    [
+     -26.0,
+     9.19
+    ],
+    [
+     -29.32,
+     15.17
+    ],
+    [
+     -36.27,
+     11.33
+    ]
+   ],
+   "top": 102.0,
+   "min": 0.0,
+   "areaM2": 54,
+   "roof_shape": "flat",
+   "colour": "gray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259925992",
+   "poly": [
+    [
+     12.18,
+     -9.12
+    ],
+    [
+     18.96,
+     -5.28
+    ],
+    [
+     12.51,
+     22.6
+    ],
+    [
+     6.59,
+     19.38
+    ],
+    [
+     11.26,
+     10.99
+    ],
+    [
+     9.48,
+     10.0
+    ],
+    [
+     7.7,
+     9.03
+    ],
+    [
+     11.94,
+     1.41
+    ],
+    [
+     9.84,
+     0.24
+    ],
+    [
+     7.63,
+     -0.97
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 195,
+   "roof_shape": "flat",
+   "colour": "#404040",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259926005",
+   "poly": [
+    [
+     12.18,
+     -9.12
+    ],
+    [
+     19.02,
+     -21.31
+    ],
+    [
+     -9.28,
+     -37.05
+    ],
+    [
+     -8.51,
+     -38.5
+    ],
+    [
+     22.43,
+     -21.52
+    ],
+    [
+     18.96,
+     -5.28
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 141,
+   "roof_shape": "flat",
+   "colour": "gray",
+   "material": "concrete",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259926006",
+   "poly": [
+    [
+     -36.27,
+     11.33
+    ],
+    [
+     -38.03,
+     14.5
+    ],
+    [
+     8.32,
+     39.69
+    ],
+    [
+     12.51,
+     22.6
+    ],
+    [
+     6.59,
+     19.38
+    ],
+    [
+     -0.06,
+     31.33
+    ],
+    [
+     -29.32,
+     15.17
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 298,
+   "roof_shape": "flat",
+   "colour": "gray",
+   "material": "concrete",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 208.0,
+ "wikidata": {
+  "id": "Q2130764",
+  "label": "Random House Tower",
+  "description": "skyscraper in Manhattan, New York",
+  "heightM": [
+   208.0
+  ],
+  "floors": [
+   52
+  ],
+  "year": "2003",
+  "images": [
+   "Random-house2.jpg"
+  ],
+  "commonsCategory": "Random House Tower",
+  "enwiki": "Random House Tower"
+ },
+ "wikipedia": {
+  "title": "Random House Tower",
+  "infoboxImage": "Random-house2.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings and Merrill and Ismael Leyva",
+   "floor_count": "| elevator_count =",
+   "antenna_spire": "| roof =",
+   "completion_date": "2003"
+  },
+  "lead": "The Random House Tower, also known as the Park Imperial Apartments, is a 52-story, mixed-use tower in Midtown Manhattan, New York City. It is owned by real estate companies SL Green Realty and Ivanhoé Cambridge.\n\nSince its opening, the office portion of the tower has been leased by Random House, a global publishing company. Since 2016, it also has served as the global headquarters for Penguin Random House, its parent company, which was the inspiration for the building's name. On upper floors, above the offices, the tower maintains a luxury apartment complex. The entrance to Penguin Random House is on Broadway, and includes the lower 27 floors. The apartment complex entrance is on West 56th Street.",
+  "sections": {
+   "Description": "The complex is on a trapezoidal block between 55th Street and 56th Street and follows the angle of Broadway. It has jagged setbacks to improve the views of Central Park.\nThe Random House Tower is divided into two parts: the office floors on the 2nd through 26th stories, and the residential floors between the 27th and 51st stories. The first floor contains of retail space. Separate architects designed each of the sections. Skidmore, Owings & Merrill designed the office portion, which has a steel frame. Ismael Leyva Architects and Adam D. Tihany designed the residential portion, which has a concrete frame. The two sections do not entirely line up, and trusses were built on the 26th and 27th floor to transfer the load.\nThe residential section of the tower has 130 apartments. The apartments have ten-foot ceilings, and there are five penthouses of up to . The residential floors are numbered 48-70 for marketing purposes. Among the first tenants were rapper P. Diddy and New York Yankees pitcher Randy Johnson.\nThe building has two fluid tuned mass dampers, which are designed to damp building sway. Located on the 50th floor mechanical room, they have concrete walls, and measure wide by long and tall. One tank runs west-east and the other runs north-south."
+  }
+ },
+ "heights": {
+  "layout": 196.5,
+  "parts": 208.0,
+  "wikidata": 208.0
+ }
+}

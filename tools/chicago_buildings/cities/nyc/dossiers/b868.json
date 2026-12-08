@@ -1,0 +1,94 @@
+{
+ "building": "b868",
+ "name": "Unitarian Church of All Souls",
+ "osmRef": "way/266927303",
+ "layout": {
+  "xz": [
+   418.3,
+   -307.1
+  ],
+  "heightM": 60.5,
+  "levels": 17,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -15.0,
+    10.0
+   ],
+   [
+    5.0,
+    21.0
+   ],
+   [
+    8.0,
+    15.5
+   ],
+   [
+    11.5,
+    17.5
+   ],
+   [
+    24.0,
+    -4.5
+   ],
+   [
+    -8.5,
+    -22.5
+   ],
+   [
+    -17.5,
+    -6.0
+   ],
+   [
+    0.0,
+    4.0
+   ],
+   [
+    -3.0,
+    9.0
+   ],
+   [
+    -11.5,
+    4.5
+   ]
+  ],
+  "areaM2": 951
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Unitarian Church of All Souls",
+  "addr:housenumber": "1157",
+  "addr:street": "Lexington Avenue",
+  "building": "church",
+  "height": "64.7",
+  "wikidata": "Q7887186",
+  "wikipedia": "en:Unitarian Church of All Souls",
+  "website": "https://allsoulsnyc.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7887186",
+  "label": "Unitarian Church of All Souls",
+  "description": "Unitarian Universalist congregation in New York City",
+  "year": "1819",
+  "images": [
+   "Unitarian Church of All Souls.jpg"
+  ],
+  "commonsCategory": "Unitarian Church of All Souls",
+  "enwiki": "Unitarian Church of All Souls"
+ },
+ "wikipedia": {
+  "title": "Unitarian Church of All Souls",
+  "infoboxImage": "Unitarian Church of All Souls.jpg",
+  "infobox": {
+   "architect": "| architecture_type ="
+  },
+  "lead": "The Unitarian Church of All Souls at 1157 Lexington Avenue at East 80th Street on the Upper East Side of Manhattan, New York City was built in 1932 and was designed by Hobart Upjohn &ndash; Richard Upjohn's grandson &ndash; in the Neo-colonial style with a Regency-influenced brick base. It is the congregation's fourth sanctuary. The congregation, dating back to 1819, was the first Unitarian Universalist congregation in the city. It has provided a pulpit for some of the movement's leading theologians and has also recorded many eminent persons in its membership."
+ },
+ "heights": {
+  "layout": 60.5,
+  "osm": 64.7
+ }
+}

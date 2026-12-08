@@ -1,0 +1,85 @@
+{
+ "building": "b95",
+ "name": "Burlington House",
+ "osmRef": "way/265150596",
+ "layout": {
+  "xz": [
+   66.6,
+   -33.5
+  ],
+  "heightM": 196.0,
+  "levels": 54,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    40.0,
+    -5.5
+   ],
+   [
+    -16.5,
+    -37.0
+   ],
+   [
+    -40.0,
+    5.5
+   ],
+   [
+    16.5,
+    37.0
+   ]
+  ],
+  "areaM2": 3142
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Burlington House",
+  "addr:housenumber": "1345",
+  "addr:street": "6th Avenue",
+  "building": "commercial",
+  "height": "191",
+  "building:levels": "50",
+  "start_date": "1969",
+  "building:colour": "black",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q3750408",
+  "wikipedia": "en:1345 Avenue of the Americas"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3750408",
+  "label": "1345 Avenue of the Americas",
+  "description": "Office skyscraper in Manhattan, New York",
+  "floors": [
+   50
+  ],
+  "year": "1969",
+  "architect": [
+   "Emery Roth"
+  ],
+  "style": [
+   "International Style"
+  ],
+  "images": [
+   "Burlington-house-nyc.jpg"
+  ],
+  "commonsCategory": "1345 Avenue of the Americas",
+  "enwiki": "1345 Avenue of the Americas"
+ },
+ "wikipedia": {
+  "title": "1345 Avenue of the Americas",
+  "infoboxImage": "1345_Avenue_of_the_Americas_April_2022.jpg",
+  "infobox": {
+   "architect": "Emery Roth & Sons",
+   "floor_count": "50",
+   "antenna_spire": "| roof =",
+   "completion_date": "1969"
+  },
+  "lead": "1345 Avenue of the Americas (also known as the AllianceBernstein Building and formerly the Burlington House) is a -tall, 50-story skyscraper in Midtown Manhattan, New York City. Located on Sixth Avenue between 54th and 55th Streets, the building was built by Fisher Brothers and designed by Emery Roth & Sons. When completed in 1969, the building was originally named after Burlington Industries.\n\n1345 Avenue of the Americas is an unrelieved slab structure in the International Style, sometimes referred to as \"corporate\" style, faced with dark glass. The building replaced the original Ziegfeld Theatre on the site. Its small plaza had two fountains on each street corner shaped like a dandelion seedheads, designed by Australian architect Robert Woodward in 1968. The fountains were of similar design to his 1961 El Alamein Fountain in Kings Cross, Sydney. The fountains were removed when the plaza was upgraded in 2019.\n\nIn 2025, Blackstone Inc. offered to buy an ownership stake in 1345 Avenue of the Americas from Fisher Brothers, obtaining an $850 million mortgage loan to finance the purchase."
+ },
+ "heights": {
+  "layout": 196.0,
+  "osm": 191.0
+ }
+}

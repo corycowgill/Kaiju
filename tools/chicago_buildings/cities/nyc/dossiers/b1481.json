@@ -1,0 +1,117 @@
+{
+ "building": "b1481",
+ "name": "",
+ "osmRef": "way/265261795",
+ "layout": {
+  "xz": [
+   -3.8,
+   330.7
+  ],
+  "heightM": 37.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x9 (area-weighted)",
+  "footprint": [
+   [
+    -11.5,
+    -40.5
+   ],
+   [
+    -40.5,
+    11.5
+   ],
+   [
+    12.0,
+    40.5
+   ],
+   [
+    24.5,
+    17.5
+   ],
+   [
+    4.5,
+    6.5
+   ],
+   [
+    6.0,
+    4.0
+   ],
+   [
+    -1.0,
+    0.0
+   ],
+   [
+    -7.0,
+    10.0
+   ],
+   [
+    -9.5,
+    8.5
+   ],
+   [
+    3.0,
+    -10.5
+   ],
+   [
+    1.5,
+    -11.5
+   ],
+   [
+    3.5,
+    -14.5
+   ],
+   [
+    6.0,
+    -13.0
+   ],
+   [
+    1.0,
+    -4.0
+   ],
+   [
+    27.5,
+    12.0
+   ],
+   [
+    40.5,
+    -11.5
+   ]
+  ],
+  "areaM2": 3296
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "old_name": "Grolier Club;Gilbert Kiamie House;The Madison",
+  "addr:housenumber": "29",
+  "addr:street": "East 32nd Street",
+  "building": "yes",
+  "height": "15.6",
+  "wikidata": "Q2879677"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2879677",
+  "label": "29 East 32nd Street",
+  "description": "building in Manhattan, New York, United States",
+  "style": [
+   "Richardsonian Romanesque"
+  ],
+  "images": [
+   "WTM sheila 0067.jpg"
+  ],
+  "commonsCategory": "29 East 32nd Street",
+  "enwiki": "29 East 32nd Street"
+ },
+ "wikipedia": {
+  "title": "29 East 32nd Street",
+  "infoboxImage": "Grolier Club 29 East 32nd Street.jpg",
+  "infobox": {
+   "architect": "Charles W. Romeyn"
+  },
+  "lead": "29 East 32nd Street (also known as the Old Grolier Club or Gilbert Kiamie House) is a building in Manhattan, New York City. Built in 1889 and designed by Charles W. Romeyn in the Richardsonian Romanesque style, it originally housed the Grolier Club. It is now called the Madison and became a New York City designated landmark in 1970. It was added to the National Register of Historic Places in 1980. Since 2023, the Korean restaurant Moono, a sister restaurant to Michelin-starred eatery Jua, has occupied the downstairs space."
+ },
+ "heights": {
+  "layout": 37.0,
+  "osm": 15.6
+ }
+}

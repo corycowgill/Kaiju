@@ -1,0 +1,88 @@
+{
+ "id": "block_b1594",
+ "building": "b1594",
+ "name": "308 East 38th Street",
+ "address": "308 East 38th Street",
+ "replaces": [
+  "b1594"
+ ],
+ "heightM": 33.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     0.0,
+     -15.0
+    ],
+    [
+     -6.0,
+     -2.0
+    ],
+    [
+     11.5,
+     6.5
+    ],
+    [
+     1.5,
+     19.5
+    ],
+    [
+     16.0,
+     29.0
+    ],
+    [
+     18.0,
+     25.0
+    ],
+    [
+     20.0,
+     26.0
+    ],
+    [
+     34.0,
+     -0.5
+    ],
+    [
+     3.0,
+     -18.0
+    ],
+    [
+     0.5,
+     -16.0
+    ],
+    [
+     2.0,
+     -18.5
+    ],
+    [
+     -18.5,
+     -29.5
+    ],
+    [
+     -29.0,
+     -10.0
+    ],
+    [
+     -8.0,
+     1.5
+    ]
+   ],
+   "min": 0,
+   "top": 33.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/278328263"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

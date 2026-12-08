@@ -1,0 +1,75 @@
+{
+ "id": "252_east_57th_street",
+ "building": "b80",
+ "name": "252 East 57th Street",
+ "address": "252 East 57th Street",
+ "replaces": [
+  "b80"
+ ],
+ "heightM": 218.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#8eaaba",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.03,
+     35.34
+    ],
+    [
+     -30.16,
+     19.34
+    ],
+    [
+     -0.75,
+     -33.82
+    ],
+    [
+     28.39,
+     -17.82
+    ],
+    [
+     -1.01,
+     35.3
+    ]
+   ],
+   "min": 0.0,
+   "top": 20.0
+  },
+  {
+   "poly": [
+    [
+     -22.94,
+     11.36
+    ],
+    [
+     0.96,
+     24.48
+    ],
+    [
+     24.23,
+     -17.56
+    ],
+    [
+     0.33,
+     -30.69
+    ]
+   ],
+   "min": 20.0,
+   "top": 218.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265430645",
+  "Wikidata Q217827",
+  "Wikipedia: 252 East 57th Street"
+ ],
+ "review": "OSM colour #8EAABA, material glass."
+}

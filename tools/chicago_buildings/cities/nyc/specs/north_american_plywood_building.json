@@ -1,0 +1,103 @@
+{
+ "id": "north_american_plywood_building",
+ "building": "b156",
+ "name": "North American Plywood Building",
+ "address": "800 3rd Avenue",
+ "replaces": [
+  "b156"
+ ],
+ "heightM": 158.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "grid",
+  "wall": "#474747",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     21.22,
+     -8.82
+    ],
+    [
+     2.82,
+     -18.96
+    ],
+    [
+     -6.05,
+     -2.99
+    ],
+    [
+     -9.47,
+     3.16
+    ],
+    [
+     -20.2,
+     -2.76
+    ],
+    [
+     -25.63,
+     7.01
+    ],
+    [
+     3.51,
+     23.07
+    ]
+   ],
+   "min": 0.0,
+   "top": 158.0
+  },
+  {
+   "poly": [
+    [
+     28.88,
+     -10.13
+    ],
+    [
+     5.23,
+     -23.28
+    ],
+    [
+     2.82,
+     -18.96
+    ],
+    [
+     -6.05,
+     -2.99
+    ],
+    [
+     -9.47,
+     3.16
+    ],
+    [
+     -20.2,
+     -2.76
+    ],
+    [
+     -25.63,
+     7.01
+    ],
+    [
+     -28.3,
+     11.8
+    ],
+    [
+     6.07,
+     30.91
+    ]
+   ],
+   "min": 0.0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/150402504",
+  "Wikidata Q59403422"
+ ],
+ "review": "OSM colour #474747, material glass."
+}

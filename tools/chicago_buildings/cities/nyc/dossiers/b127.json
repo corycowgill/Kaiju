@@ -1,0 +1,951 @@
+{
+ "building": "b127",
+ "name": "New York Marriott Marquis",
+ "osmRef": "way/163474780",
+ "layout": {
+  "xz": [
+   -54.7,
+   63.0
+  ],
+  "heightM": 176.0,
+  "levels": 49,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -64.0,
+    -17.5
+   ],
+   [
+    -52.5,
+    -11.0
+   ],
+   [
+    -59.0,
+    0.0
+   ],
+   [
+    -55.5,
+    3.5
+   ],
+   [
+    34.5,
+    53.0
+   ],
+   [
+    35.5,
+    51.5
+   ],
+   [
+    43.0,
+    55.5
+   ],
+   [
+    46.5,
+    43.5
+   ],
+   [
+    34.5,
+    37.0
+   ],
+   [
+    37.5,
+    32.5
+   ],
+   [
+    46.0,
+    35.0
+   ],
+   [
+    53.5,
+    31.0
+   ],
+   [
+    56.0,
+    25.5
+   ],
+   [
+    55.5,
+    20.5
+   ],
+   [
+    52.0,
+    16.0
+   ],
+   [
+    48.0,
+    13.5
+   ],
+   [
+    50.5,
+    8.0
+   ],
+   [
+    58.0,
+    12.0
+   ],
+   [
+    61.0,
+    0.0
+   ],
+   [
+    -15.5,
+    -42.5
+   ],
+   [
+    -22.0,
+    -31.0
+   ],
+   [
+    -28.0,
+    -34.5
+   ],
+   [
+    -36.0,
+    -20.5
+   ],
+   [
+    -56.0,
+    -31.5
+   ]
+  ],
+  "areaM2": 6256
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "New York Marriott Marquis",
+  "alt_name": "Marriott Marquis",
+  "addr:housenumber": "1535",
+  "addr:street": "Broadway",
+  "building": "yes",
+  "start_date": "1985",
+  "wikidata": "Q7013741",
+  "wikipedia": "en:New York Marriott Marquis",
+  "website": "https://www.marriott.com/hotels/travel/nycmq-new-york-marriott-marquis/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/261748063",
+   "poly": [
+    [
+     -0.05,
+     -8.94
+    ],
+    [
+     -1.35,
+     -8.53
+    ],
+    [
+     -3.14,
+     -7.67
+    ],
+    [
+     -4.3,
+     -6.86
+    ],
+    [
+     -5.35,
+     -5.92
+    ],
+    [
+     -6.39,
+     -4.71
+    ],
+    [
+     -7.13,
+     -3.54
+    ],
+    [
+     -7.69,
+     -2.37
+    ],
+    [
+     -8.12,
+     -1.14
+    ],
+    [
+     -8.44,
+     0.42
+    ],
+    [
+     -8.52,
+     2.21
+    ],
+    [
+     -8.37,
+     3.71
+    ],
+    [
+     -8.19,
+     4.53
+    ],
+    [
+     -7.74,
+     5.95
+    ],
+    [
+     -7.17,
+     7.15
+    ],
+    [
+     -6.64,
+     8.02
+    ],
+    [
+     -6.22,
+     8.6
+    ],
+    [
+     -5.42,
+     9.52
+    ],
+    [
+     -4.73,
+     10.19
+    ],
+    [
+     -3.78,
+     10.93
+    ],
+    [
+     -2.76,
+     11.56
+    ],
+    [
+     -1.71,
+     12.06
+    ],
+    [
+     -0.62,
+     12.45
+    ],
+    [
+     0.15,
+     12.66
+    ],
+    [
+     1.02,
+     12.82
+    ],
+    [
+     2.54,
+     12.93
+    ],
+    [
+     3.66,
+     12.88
+    ],
+    [
+     4.71,
+     12.73
+    ],
+    [
+     6.12,
+     12.36
+    ],
+    [
+     7.35,
+     11.87
+    ],
+    [
+     8.55,
+     11.22
+    ],
+    [
+     9.78,
+     10.32
+    ],
+    [
+     10.91,
+     9.24
+    ],
+    [
+     11.73,
+     8.19
+    ],
+    [
+     12.42,
+     7.08
+    ],
+    [
+     13.03,
+     5.72
+    ],
+    [
+     13.52,
+     4.04
+    ],
+    [
+     13.69,
+     2.86
+    ],
+    [
+     13.74,
+     1.6
+    ],
+    [
+     13.63,
+     0.22
+    ],
+    [
+     13.35,
+     -1.07
+    ],
+    [
+     12.79,
+     -2.64
+    ],
+    [
+     12.19,
+     -3.82
+    ],
+    [
+     11.46,
+     -4.88
+    ],
+    [
+     10.7,
+     -5.78
+    ],
+    [
+     9.48,
+     -6.89
+    ],
+    [
+     8.45,
+     -7.6
+    ],
+    [
+     7.77,
+     -7.99
+    ],
+    [
+     6.75,
+     -8.46
+    ],
+    [
+     5.7,
+     -8.81
+    ],
+    [
+     4.58,
+     -9.08
+    ],
+    [
+     3.91,
+     -9.18
+    ],
+    [
+     2.94,
+     -9.25
+    ],
+    [
+     2.12,
+     -9.25
+    ],
+    [
+     1.54,
+     -9.2
+    ]
+   ],
+   "top": 175.0,
+   "min": 0.0,
+   "areaM2": 387,
+   "colour": "white",
+   "roof_colour": "white"
+  },
+  {
+   "osm": "way/261748061",
+   "poly": [
+    [
+     -22.08,
+     -12.02
+    ],
+    [
+     -29.15,
+     -15.92
+    ],
+    [
+     -35.79,
+     -3.61
+    ],
+    [
+     -28.92,
+     0.06
+    ]
+   ],
+   "top": 165.0,
+   "min": 0.0,
+   "areaM2": 111,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261748065",
+   "poly": [
+    [
+     -14.31,
+     -25.72
+    ],
+    [
+     -22.08,
+     -12.02
+    ],
+    [
+     -28.92,
+     0.06
+    ],
+    [
+     -29.99,
+     1.93
+    ],
+    [
+     -20.68,
+     7.01
+    ],
+    [
+     -5.4,
+     -20.89
+    ]
+   ],
+   "top": 163.0,
+   "min": 0.0,
+   "areaM2": 330,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261748068",
+   "poly": [
+    [
+     -15.51,
+     -42.36
+    ],
+    [
+     -22.25,
+     -30.01
+    ],
+    [
+     -14.31,
+     -25.72
+    ],
+    [
+     -5.4,
+     -20.89
+    ],
+    [
+     25.78,
+     -4.0
+    ],
+    [
+     33.71,
+     0.29
+    ],
+    [
+     49.82,
+     9.01
+    ],
+    [
+     50.96,
+     9.63
+    ],
+    [
+     57.47,
+     -2.4
+    ],
+    [
+     -7.41,
+     -37.98
+    ]
+   ],
+   "top": 160.0,
+   "min": 0.0,
+   "areaM2": 1157,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261748069",
+   "poly": [
+    [
+     -52.54,
+     -10.24
+    ],
+    [
+     -59.41,
+     2.15
+    ],
+    [
+     -36.92,
+     14.52
+    ],
+    [
+     5.35,
+     37.69
+    ],
+    [
+     34.74,
+     53.83
+    ],
+    [
+     35.6,
+     52.32
+    ],
+    [
+     41.67,
+     41.17
+    ],
+    [
+     34.52,
+     37.16
+    ],
+    [
+     26.46,
+     32.66
+    ],
+    [
+     18.47,
+     28.22
+    ],
+    [
+     10.55,
+     23.93
+    ],
+    [
+     -20.68,
+     7.01
+    ],
+    [
+     -29.99,
+     1.93
+    ]
+   ],
+   "top": 160.0,
+   "min": 0.0,
+   "areaM2": 1551,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261748066",
+   "poly": [
+    [
+     -4.4,
+     -22.71
+    ],
+    [
+     -5.4,
+     -20.89
+    ],
+    [
+     -20.68,
+     7.01
+    ],
+    [
+     -21.6,
+     8.69
+    ],
+    [
+     9.56,
+     25.62
+    ],
+    [
+     10.55,
+     23.93
+    ],
+    [
+     25.78,
+     -4.0
+    ],
+    [
+     26.76,
+     -5.77
+    ]
+   ],
+   "top": 130.0,
+   "min": 0.0,
+   "areaM2": 1270,
+   "colour": "beige"
+  },
+  {
+   "osm": "way/261748062",
+   "poly": [
+    [
+     41.75,
+     4.54
+    ],
+    [
+     33.71,
+     0.29
+    ],
+    [
+     18.47,
+     28.22
+    ],
+    [
+     26.46,
+     32.66
+    ]
+   ],
+   "top": 67.0,
+   "min": 0.0,
+   "areaM2": 291,
+   "roof_shape": "skillion",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/261748064",
+   "poly": [
+    [
+     49.82,
+     9.01
+    ],
+    [
+     48.03,
+     12.31
+    ],
+    [
+     36.62,
+     33.27
+    ],
+    [
+     34.52,
+     37.16
+    ],
+    [
+     26.46,
+     32.66
+    ],
+    [
+     41.75,
+     4.54
+    ]
+   ],
+   "top": 67.0,
+   "min": 0.0,
+   "areaM2": 295,
+   "roof_shape": "round",
+   "colour": "beige",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/261748055",
+   "poly": [
+    [
+     48.03,
+     12.31
+    ],
+    [
+     36.62,
+     33.27
+    ],
+    [
+     40.67,
+     35.54
+    ],
+    [
+     42.49,
+     36.16
+    ],
+    [
+     44.36,
+     36.48
+    ],
+    [
+     46.37,
+     36.5
+    ],
+    [
+     48.1,
+     36.24
+    ],
+    [
+     49.23,
+     35.98
+    ],
+    [
+     51.44,
+     34.93
+    ],
+    [
+     53.66,
+     33.3
+    ],
+    [
+     55.03,
+     31.77
+    ],
+    [
+     56.06,
+     30.16
+    ],
+    [
+     56.99,
+     27.83
+    ],
+    [
+     57.39,
+     25.67
+    ],
+    [
+     57.36,
+     23.26
+    ],
+    [
+     56.9,
+     21.06
+    ],
+    [
+     55.95,
+     18.98
+    ],
+    [
+     54.82,
+     17.17
+    ],
+    [
+     53.68,
+     15.93
+    ],
+    [
+     52.25,
+     14.77
+    ],
+    [
+     50.24,
+     13.47
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 310,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261748058",
+   "poly": [
+    [
+     57.47,
+     -2.4
+    ],
+    [
+     59.97,
+     -0.67
+    ],
+    [
+     56.08,
+     12.6
+    ],
+    [
+     50.96,
+     9.63
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 60,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261748059",
+   "poly": [
+    [
+     41.67,
+     41.17
+    ],
+    [
+     35.6,
+     52.32
+    ],
+    [
+     43.2,
+     56.6
+    ],
+    [
+     46.87,
+     44.07
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 93,
+   "roof_shape": "flat",
+   "colour": "beige",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261748056",
+   "poly": [
+    [
+     25.78,
+     -4.0
+    ],
+    [
+     10.55,
+     23.93
+    ],
+    [
+     18.47,
+     28.22
+    ],
+    [
+     33.71,
+     0.29
+    ]
+   ],
+   "top": 110.0,
+   "min": 80.0,
+   "areaM2": 287,
+   "roof_shape": "skillion",
+   "roof_height": "6",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/261748060",
+   "poly": [
+    [
+     41.75,
+     4.54
+    ],
+    [
+     26.46,
+     32.66
+    ],
+    [
+     18.47,
+     28.22
+    ],
+    [
+     33.71,
+     0.29
+    ]
+   ],
+   "top": 107.0,
+   "min": 80.0,
+   "areaM2": 291,
+   "roof_shape": "round",
+   "roof_height": "4",
+   "colour": "beige",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/261748067",
+   "poly": [
+    [
+     -4.4,
+     -22.71
+    ],
+    [
+     26.76,
+     -5.77
+    ],
+    [
+     25.78,
+     -4.0
+    ],
+    [
+     10.55,
+     23.93
+    ],
+    [
+     9.56,
+     25.62
+    ],
+    [
+     -21.6,
+     8.69
+    ],
+    [
+     -20.68,
+     7.01
+    ],
+    [
+     -5.4,
+     -20.89
+    ]
+   ],
+   "top": 170.0,
+   "min": 130.0,
+   "areaM2": 1270,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/261748057",
+   "poly": [
+    [
+     33.71,
+     0.29
+    ],
+    [
+     18.47,
+     28.22
+    ],
+    [
+     10.55,
+     23.93
+    ],
+    [
+     25.78,
+     -4.0
+    ]
+   ],
+   "top": 157.0,
+   "min": 130.0,
+   "areaM2": 287,
+   "roof_shape": "round",
+   "roof_height": "4",
+   "colour": "beige",
+   "roof_material": "glass"
+  }
+ ],
+ "partsCoverage": 0.94,
+ "partsTopM": 175.0,
+ "wikidata": {
+  "id": "Q7013741",
+  "label": "New York Marriott Marquis",
+  "description": "hotel in Manhattan, New York",
+  "floors": [
+   56
+  ],
+  "year": "1985",
+  "architect": [
+   "John C. Portman Jr."
+  ],
+  "style": [
+   "brutalist architecture"
+  ],
+  "images": [
+   "Times Sq Nov 2021 23.jpg"
+  ],
+  "commonsCategory": "New York Marriott Marquis",
+  "enwiki": "New York Marriott Marquis"
+ },
+ "wikipedia": {
+  "title": "New York Marriott Marquis",
+  "infoboxImage": "New_York_Marriott_Marquis_(54077363060).jpg",
+  "infobox": {
+   "architect": "John Portman & Associates",
+   "architectural_style": "Brutalist",
+   "floor_count": "51 (+2 basement)"
+  },
+  "lead": "The New York Marriott Marquis is a Marriott hotel on Times Square, in the Theater District of Midtown Manhattan in New York City, New York, U.S. Designed by architect John C. Portman Jr., the hotel is at 1535 Broadway, between 45th and 46th Streets. It has 1,971 rooms and of meeting space.\n\nThe hotel has two wings, one on 45th Street and one on 46th Street, connected by a podium at ground level. The first two stories contain retail space, while the Marquis Theatre occupies the building's third story. The hotel's atrium lobby, including meeting space and restaurants, is located on the eighth level. Thirty-six stories of guestrooms rise above the lobby, overlooking it. The top three stories contain The View, one of New York City's highest restaurants, which revolves for a 360° view of the city. The hotel architecture features a freestanding concrete elevator core, with twelve glass elevator cabs on its exterior.\n\nConstruction began in 1982, following significant delays and extensive controversy concerning the destruction of historic theaters on the site. The hotel opened September 3, 1985, and has since undergone several renovations and modifications. By the late 1990s, the hotel was one of the most profitable in the Marriott chain. After securing all ownership stakes in 1993, Marriott acquired the underlying site in 2013.",
+  "sections": {
+   "Architecture": "The New York Marriott Marquis was designed by John C. Portman Jr. and is operated by Marriott International. It is part of the Marriott Marquis brand of hotels, a joint venture between Marriott and Portman. The hotel building has 51 stories and two basements, rising to a height of . While there had been rumors that the elevators serve a 55th floor, Marriott states that the top floor number in the hotel is 49, which is used as office space. According to Host Hotels & Resorts, the hotel's owner, the hotel has 1,966 rooms and of meeting space."
+  }
+ },
+ "heights": {
+  "layout": 176.0,
+  "parts": 175.0
+ }
+}

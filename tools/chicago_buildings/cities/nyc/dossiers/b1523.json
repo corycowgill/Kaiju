@@ -1,0 +1,45 @@
+{
+ "building": "b1523",
+ "name": "Detlev W Bronk Laboratory",
+ "osmRef": "way/266867261",
+ "layout": {
+  "xz": [
+   450.5,
+   -6.7
+  ],
+  "heightM": 35.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    20.0,
+    21.0
+   ],
+   [
+    28.5,
+    5.5
+   ],
+   [
+    -20.0,
+    -21.0
+   ],
+   [
+    -29.0,
+    -5.5
+   ]
+  ],
+  "areaM2": 988
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Detlev W Bronk Laboratory",
+  "building": "yes",
+  "height": "75.0"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5,
+  "osm": 75.0
+ }
+}

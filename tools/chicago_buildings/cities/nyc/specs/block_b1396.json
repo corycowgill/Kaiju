@@ -1,0 +1,80 @@
+{
+ "id": "block_b1396",
+ "building": "b1396",
+ "name": "310 Lexington Avenue",
+ "address": "310 Lexington Avenue",
+ "replaces": [
+  "b1396"
+ ],
+ "heightM": 45.4,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -2.5,
+     -27.0
+    ],
+    [
+     6.5,
+     -22.0
+    ],
+    [
+     -7.0,
+     2.5
+    ],
+    [
+     -3.0,
+     4.5
+    ],
+    [
+     -6.0,
+     10.5
+    ],
+    [
+     -15.5,
+     5.0
+    ],
+    [
+     -24.5,
+     21.0
+    ],
+    [
+     -1.5,
+     33.5
+    ],
+    [
+     23.0,
+     -13.0
+    ],
+    [
+     24.5,
+     -12.0
+    ],
+    [
+     28.0,
+     -18.5
+    ],
+    [
+     1.0,
+     -33.5
+    ]
+   ],
+   "min": 0,
+   "top": 45.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265419267"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

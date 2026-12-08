@@ -1,0 +1,259 @@
+{
+ "building": "b102",
+ "name": "Salesforce Tower",
+ "osmRef": "way/86216914",
+ "layout": {
+  "xz": [
+   -30.4,
+   151.7
+  ],
+  "heightM": 191.0,
+  "levels": 53,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -34.0,
+    15.0
+   ],
+   [
+    6.0,
+    37.0
+   ],
+   [
+    34.5,
+    -15.0
+   ],
+   [
+    -5.5,
+    -37.0
+   ]
+  ],
+  "areaM2": 2707
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Salesforce Tower",
+  "addr:housenumber": "1095",
+  "addr:street": "6th Avenue",
+  "building": "commercial",
+  "height": "192.0",
+  "building:levels": "40",
+  "start_date": "1974",
+  "architect": "Kahn & Jacobs",
+  "wikidata": "Q3286566",
+  "wikipedia": "en:1095 Avenue of the Americas"
+ },
+ "parts": [
+  {
+   "osm": "way/137892996",
+   "poly": [
+    [
+     21.1,
+     -11.92
+    ],
+    [
+     1.35,
+     -23.08
+    ],
+    [
+     -9.25,
+     -29.05
+    ],
+    [
+     -14.38,
+     -19.94
+    ],
+    [
+     -14.93,
+     -18.99
+    ],
+    [
+     -15.98,
+     -17.11
+    ],
+    [
+     -23.2,
+     -4.31
+    ],
+    [
+     -30.63,
+     8.86
+    ],
+    [
+     -19.67,
+     15.06
+    ],
+    [
+     -0.41,
+     25.92
+    ]
+   ],
+   "top": 192.0,
+   "min": 0.0,
+   "areaM2": 1514,
+   "colour": "#84B99F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/137892997",
+   "poly": [
+    [
+     -19.67,
+     15.06
+    ],
+    [
+     -23.64,
+     22.27
+    ],
+    [
+     5.31,
+     38.51
+    ],
+    [
+     34.5,
+     -15.08
+    ],
+    [
+     9.66,
+     -28.65
+    ],
+    [
+     5.88,
+     -30.87
+    ],
+    [
+     1.35,
+     -23.08
+    ],
+    [
+     -9.25,
+     -29.05
+    ],
+    [
+     -14.38,
+     -19.94
+    ],
+    [
+     -14.93,
+     -18.99
+    ],
+    [
+     -15.98,
+     -17.11
+    ],
+    [
+     -23.2,
+     -4.31
+    ],
+    [
+     -30.63,
+     8.86
+    ]
+   ],
+   "top": 181.0,
+   "min": 0.0,
+   "areaM2": 2549,
+   "roof_shape": "flat",
+   "colour": "#84B99F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259068328",
+   "poly": [
+    [
+     5.88,
+     -30.87
+    ],
+    [
+     -4.85,
+     -36.85
+    ],
+    [
+     -9.25,
+     -29.05
+    ],
+    [
+     1.35,
+     -23.08
+    ]
+   ],
+   "top": 12.0,
+   "min": 0.0,
+   "areaM2": 110,
+   "roof_shape": "flat",
+   "colour": "#84B99F",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259068330",
+   "poly": [
+    [
+     -19.67,
+     15.06
+    ],
+    [
+     -30.63,
+     8.86
+    ],
+    [
+     -34.73,
+     16.11
+    ],
+    [
+     -23.64,
+     22.27
+    ]
+   ],
+   "top": 12.0,
+   "min": 0.0,
+   "areaM2": 105,
+   "roof_shape": "flat",
+   "colour": "#84B99F",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.58,
+ "partsTopM": 192.0,
+ "wikidata": {
+  "id": "Q3286566",
+  "label": "1095 Avenue of the Americas",
+  "description": "Office skyscraper in Manhattan, New York",
+  "heightM": [
+   192.0
+  ],
+  "floors": [
+   41
+  ],
+  "year": "1974",
+  "architect": [
+   "Ely Jacques Kahn"
+  ],
+  "style": [
+   "International Style"
+  ],
+  "images": [
+   "1095 Avenue of the Americas and Bank of America Tower.jpg"
+  ],
+  "commonsCategory": "1095 Avenue of the Americas",
+  "enwiki": "1095 Avenue of the Americas"
+ },
+ "wikipedia": {
+  "title": "1095 Avenue of the Americas",
+  "infoboxImage": "1095 Avenue of the Americas (54816369413).jpg",
+  "infobox": {
+   "architect": "Kahn & Jacobs",
+   "floor_count": "41",
+   "completion_date": "1973"
+  },
+  "lead": "1095 Avenue of the Americas is a skyscraper in the Midtown Manhattan neighborhood of New York City. It was constructed from 1971 to 1973 to be the headquarters of the New York Telephone Company and has 41 floors. The building also served as the headquarters of NYNEX and Bell Atlantic. Kahn & Jacobs designed the tower, which is the 98th tallest building in the city. The original facade was said to be designed to resemble the relays which were commonly found inside telephones of the time."
+ },
+ "heights": {
+  "layout": 191.0,
+  "osm": 192.0,
+  "parts": 192.0,
+  "wikidata": 192.0
+ }
+}

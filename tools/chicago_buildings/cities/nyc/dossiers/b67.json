@@ -1,0 +1,1395 @@
+{
+ "building": "b67",
+ "name": "CitySpire Center",
+ "osmRef": "way/265150598",
+ "layout": {
+  "xz": [
+   53.3,
+   -59.0
+  ],
+  "heightM": 233.5,
+  "levels": 65,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    44.5,
+    -10.0
+   ],
+   [
+    -15.5,
+    -43.5
+   ],
+   [
+    -27.0,
+    -22.5
+   ],
+   [
+    -13.5,
+    -15.0
+   ],
+   [
+    -17.0,
+    -9.5
+   ],
+   [
+    10.0,
+    5.0
+   ],
+   [
+    -5.0,
+    32.0
+   ],
+   [
+    2.0,
+    35.5
+   ],
+   [
+    17.0,
+    9.0
+   ],
+   [
+    30.0,
+    16.0
+   ]
+  ],
+  "areaM2": 2212
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "CitySpire Center",
+  "addr:housenumber": "150-156",
+  "addr:street": "West 56th Street",
+  "building": "yes",
+  "start_date": "1989",
+  "wikidata": "Q910101",
+  "wikipedia": "en:CitySpire"
+ },
+ "parts": [
+  {
+   "osm": "way/260942888",
+   "poly": [
+    [
+     26.95,
+     -15.86
+    ],
+    [
+     17.13,
+     -21.51
+    ],
+    [
+     6.93,
+     -18.76
+    ],
+    [
+     6.05,
+     -18.53
+    ],
+    [
+     0.36,
+     -8.15
+    ],
+    [
+     0.85,
+     -6.48
+    ],
+    [
+     3.3,
+     2.37
+    ],
+    [
+     10.04,
+     6.13
+    ],
+    [
+     13.19,
+     7.88
+    ],
+    [
+     22.72,
+     5.29
+    ],
+    [
+     24.29,
+     4.87
+    ],
+    [
+     29.98,
+     -5.5
+    ],
+    [
+     29.68,
+     -6.52
+    ]
+   ],
+   "top": 226.0,
+   "min": 0.0,
+   "areaM2": 625,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942892",
+   "poly": [
+    [
+     24.0,
+     5.98
+    ],
+    [
+     22.72,
+     5.29
+    ],
+    [
+     13.19,
+     7.88
+    ],
+    [
+     14.46,
+     8.58
+    ]
+   ],
+   "top": 200.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942893",
+   "poly": [
+    [
+     5.65,
+     -19.45
+    ],
+    [
+     15.94,
+     -22.22
+    ],
+    [
+     17.13,
+     -21.51
+    ],
+    [
+     6.93,
+     -18.76
+    ]
+   ],
+   "top": 200.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942900",
+   "poly": [
+    [
+     28.2,
+     -15.13
+    ],
+    [
+     26.95,
+     -15.86
+    ],
+    [
+     29.68,
+     -6.52
+    ],
+    [
+     30.92,
+     -5.85
+    ]
+   ],
+   "top": 200.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942895",
+   "poly": [
+    [
+     25.27,
+     6.67
+    ],
+    [
+     24.0,
+     5.98
+    ],
+    [
+     14.46,
+     8.58
+    ],
+    [
+     15.71,
+     9.28
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942901",
+   "poly": [
+    [
+     30.92,
+     -5.85
+    ],
+    [
+     32.1,
+     -5.22
+    ],
+    [
+     32.15,
+     -5.3
+    ],
+    [
+     29.46,
+     -14.39
+    ],
+    [
+     28.2,
+     -15.13
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942903",
+   "poly": [
+    [
+     15.94,
+     -22.22
+    ],
+    [
+     14.72,
+     -22.92
+    ],
+    [
+     4.7,
+     -20.22
+    ],
+    [
+     4.59,
+     -20.02
+    ],
+    [
+     5.65,
+     -19.45
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942890",
+   "poly": [
+    [
+     -12.94,
+     -10.5
+    ],
+    [
+     -1.7,
+     -4.5
+    ],
+    [
+     22.54,
+     8.45
+    ],
+    [
+     29.31,
+     12.06
+    ],
+    [
+     33.32,
+     10.8
+    ],
+    [
+     39.79,
+     -0.75
+    ],
+    [
+     38.98,
+     -5.1
+    ],
+    [
+     32.16,
+     -8.74
+    ],
+    [
+     7.37,
+     -21.98
+    ],
+    [
+     -2.94,
+     -27.48
+    ],
+    [
+     -8.85,
+     -26.5
+    ],
+    [
+     -10.73,
+     -27.53
+    ],
+    [
+     -12.44,
+     -27.25
+    ],
+    [
+     -16.48,
+     -19.9
+    ],
+    [
+     -16.24,
+     -17.89
+    ],
+    [
+     -14.31,
+     -16.77
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 1092,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942897",
+   "poly": [
+    [
+     0.86,
+     1.01
+    ],
+    [
+     2.11,
+     1.71
+    ],
+    [
+     -0.39,
+     -7.14
+    ],
+    [
+     -1.63,
+     -7.81
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942899",
+   "poly": [
+    [
+     2.11,
+     1.71
+    ],
+    [
+     3.3,
+     2.37
+    ],
+    [
+     0.85,
+     -6.48
+    ],
+    [
+     -0.39,
+     -7.14
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942902",
+   "poly": [
+    [
+     -0.39,
+     0.32
+    ],
+    [
+     -1.7,
+     -4.5
+    ],
+    [
+     -2.88,
+     -8.5
+    ],
+    [
+     -1.63,
+     -7.81
+    ],
+    [
+     0.86,
+     1.01
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942906",
+   "poly": [
+    [
+     16.87,
+     9.93
+    ],
+    [
+     22.54,
+     8.45
+    ],
+    [
+     26.31,
+     7.43
+    ],
+    [
+     26.4,
+     7.27
+    ],
+    [
+     25.27,
+     6.67
+    ],
+    [
+     15.71,
+     9.28
+    ],
+    [
+     16.1,
+     9.49
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 10,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942907",
+   "poly": [
+    [
+     14.72,
+     -22.92
+    ],
+    [
+     13.5,
+     -23.63
+    ],
+    [
+     7.37,
+     -21.98
+    ],
+    [
+     4.02,
+     -21.08
+    ],
+    [
+     3.71,
+     -20.5
+    ],
+    [
+     4.59,
+     -20.02
+    ],
+    [
+     4.7,
+     -20.22
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 11,
+   "roof_shape": "flat",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942908",
+   "poly": [
+    [
+     29.46,
+     -14.39
+    ],
+    [
+     32.15,
+     -5.3
+    ],
+    [
+     32.1,
+     -5.22
+    ],
+    [
+     32.98,
+     -4.74
+    ],
+    [
+     33.21,
+     -5.14
+    ],
+    [
+     32.16,
+     -8.74
+    ],
+    [
+     30.72,
+     -13.67
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 9,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942889",
+   "poly": [
+    [
+     -29.85,
+     -15.99
+    ],
+    [
+     -27.85,
+     -19.82
+    ],
+    [
+     -26.7,
+     -21.63
+    ],
+    [
+     -15.16,
+     -42.37
+    ],
+    [
+     12.36,
+     -26.8
+    ],
+    [
+     13.5,
+     -23.63
+    ],
+    [
+     7.37,
+     -21.98
+    ],
+    [
+     -2.94,
+     -27.48
+    ],
+    [
+     -8.85,
+     -26.5
+    ],
+    [
+     -10.73,
+     -27.53
+    ],
+    [
+     -12.44,
+     -27.25
+    ],
+    [
+     -16.48,
+     -19.9
+    ],
+    [
+     -16.24,
+     -17.89
+    ],
+    [
+     -14.31,
+     -16.77
+    ],
+    [
+     -12.94,
+     -10.5
+    ],
+    [
+     -1.7,
+     -4.5
+    ],
+    [
+     -0.39,
+     0.32
+    ],
+    [
+     -16.67,
+     -8.74
+    ]
+   ],
+   "top": 22.0,
+   "min": 0.0,
+   "areaM2": 574,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942904",
+   "poly": [
+    [
+     16.87,
+     9.93
+    ],
+    [
+     22.54,
+     8.45
+    ],
+    [
+     29.31,
+     12.06
+    ],
+    [
+     33.32,
+     10.8
+    ],
+    [
+     29.88,
+     17.17
+    ]
+   ],
+   "top": 22.0,
+   "min": 0.0,
+   "areaM2": 57,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942905",
+   "poly": [
+    [
+     39.79,
+     -0.75
+    ],
+    [
+     44.52,
+     -9.15
+    ],
+    [
+     34.44,
+     -14.64
+    ],
+    [
+     30.72,
+     -13.67
+    ],
+    [
+     32.16,
+     -8.74
+    ],
+    [
+     38.98,
+     -5.1
+    ]
+   ],
+   "top": 22.0,
+   "min": 0.0,
+   "areaM2": 83,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/266804737",
+   "poly": [
+    [
+     10.04,
+     6.13
+    ],
+    [
+     7.04,
+     11.52
+    ],
+    [
+     2.8,
+     19.15
+    ],
+    [
+     -0.38,
+     24.85
+    ],
+    [
+     -4.74,
+     32.7
+    ],
+    [
+     -1.4,
+     34.54
+    ],
+    [
+     2.09,
+     36.51
+    ],
+    [
+     16.87,
+     9.93
+    ],
+    [
+     16.1,
+     9.49
+    ],
+    [
+     15.71,
+     9.28
+    ],
+    [
+     14.46,
+     8.58
+    ],
+    [
+     13.19,
+     7.88
+    ]
+   ],
+   "top": 22.0,
+   "min": 0.0,
+   "areaM2": 238,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942886",
+   "poly": [
+    [
+     12.36,
+     -26.8
+    ],
+    [
+     30.68,
+     -16.67
+    ],
+    [
+     34.44,
+     -14.64
+    ],
+    [
+     30.72,
+     -13.67
+    ],
+    [
+     29.46,
+     -14.39
+    ],
+    [
+     28.2,
+     -15.13
+    ],
+    [
+     26.95,
+     -15.86
+    ],
+    [
+     17.13,
+     -21.51
+    ],
+    [
+     15.94,
+     -22.22
+    ],
+    [
+     14.72,
+     -22.92
+    ],
+    [
+     13.5,
+     -23.63
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 55,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942887",
+   "poly": [
+    [
+     -11.58,
+     -11.46
+    ],
+    [
+     30.08,
+     10.84
+    ],
+    [
+     33.0,
+     9.98
+    ],
+    [
+     38.76,
+     -0.65
+    ],
+    [
+     38.22,
+     -3.74
+    ],
+    [
+     -3.19,
+     -25.91
+    ],
+    [
+     -5.93,
+     -25.41
+    ],
+    [
+     -7.28,
+     -26.05
+    ],
+    [
+     -8.85,
+     -25.74
+    ],
+    [
+     -13.79,
+     -16.85
+    ],
+    [
+     -13.28,
+     -14.89
+    ],
+    [
+     -12.03,
+     -14.17
+    ]
+   ],
+   "top": 150.0,
+   "min": 22.0,
+   "areaM2": 878,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942891",
+   "poly": [
+    [
+     -10.21,
+     -12.43
+    ],
+    [
+     -1.63,
+     -7.81
+    ],
+    [
+     -0.39,
+     -7.14
+    ],
+    [
+     0.85,
+     -6.48
+    ],
+    [
+     22.72,
+     5.29
+    ],
+    [
+     24.0,
+     5.98
+    ],
+    [
+     25.27,
+     6.67
+    ],
+    [
+     26.4,
+     7.27
+    ],
+    [
+     30.81,
+     9.54
+    ],
+    [
+     32.54,
+     9.04
+    ],
+    [
+     37.75,
+     -0.59
+    ],
+    [
+     37.43,
+     -2.46
+    ],
+    [
+     32.98,
+     -4.74
+    ],
+    [
+     32.1,
+     -5.22
+    ],
+    [
+     30.92,
+     -5.85
+    ],
+    [
+     29.68,
+     -6.52
+    ],
+    [
+     6.93,
+     -18.76
+    ],
+    [
+     5.65,
+     -19.45
+    ],
+    [
+     4.59,
+     -20.02
+    ],
+    [
+     3.71,
+     -20.5
+    ],
+    [
+     -3.44,
+     -24.34
+    ],
+    [
+     -4.95,
+     -24.07
+    ],
+    [
+     -10.46,
+     -13.92
+    ]
+   ],
+   "top": 200.0,
+   "min": 150.0,
+   "areaM2": 665,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942911",
+   "poly": [
+    [
+     25.54,
+     -14.75
+    ],
+    [
+     16.89,
+     -19.72
+    ],
+    [
+     7.17,
+     -17.1
+    ],
+    [
+     2.16,
+     -7.95
+    ],
+    [
+     4.8,
+     1.11
+    ],
+    [
+     13.45,
+     6.07
+    ],
+    [
+     23.16,
+     3.45
+    ],
+    [
+     28.18,
+     -5.69
+    ]
+   ],
+   "top": 230.0,
+   "min": 226.0,
+   "areaM2": 480,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942910",
+   "poly": [
+    [
+     23.95,
+     -13.52
+    ],
+    [
+     16.63,
+     -17.71
+    ],
+    [
+     8.43,
+     -15.5
+    ],
+    [
+     4.17,
+     -7.74
+    ],
+    [
+     6.39,
+     -0.14
+    ],
+    [
+     13.71,
+     4.06
+    ],
+    [
+     21.91,
+     1.86
+    ],
+    [
+     26.17,
+     -5.91
+    ]
+   ],
+   "top": 234.0,
+   "min": 230.0,
+   "areaM2": 343,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942912",
+   "poly": [
+    [
+     22.64,
+     -12.5
+    ],
+    [
+     16.42,
+     -16.07
+    ],
+    [
+     9.47,
+     -14.21
+    ],
+    [
+     5.82,
+     -7.55
+    ],
+    [
+     7.69,
+     -1.16
+    ],
+    [
+     13.92,
+     2.43
+    ],
+    [
+     20.87,
+     0.55
+    ],
+    [
+     24.51,
+     -6.09
+    ]
+   ],
+   "top": 238.0,
+   "min": 234.0,
+   "areaM2": 247,
+   "roof_shape": "flat",
+   "colour": "#F4EADE",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/260942894",
+   "poly": [
+    [
+     24.06,
+     -6.58
+    ],
+    [
+     6.28,
+     -7.79
+    ],
+    [
+     6.23,
+     -7.09
+    ],
+    [
+     24.02,
+     -5.88
+    ]
+   ],
+   "top": 246.0,
+   "min": 238.0,
+   "areaM2": 13,
+   "roof_shape": "round",
+   "roof_height": "8",
+   "material": "metal",
+   "roof_material": "metal"
+  },
+  {
+   "osm": "way/260942896",
+   "poly": [
+    [
+     22.0,
+     -12.42
+    ],
+    [
+     7.72,
+     -1.78
+    ],
+    [
+     8.14,
+     -1.22
+    ],
+    [
+     22.42,
+     -11.85
+    ]
+   ],
+   "top": 246.0,
+   "min": 238.0,
+   "areaM2": 13,
+   "roof_shape": "round",
+   "roof_height": "8",
+   "material": "metal",
+   "roof_material": "metal"
+  },
+  {
+   "osm": "way/260942898",
+   "poly": [
+    [
+     14.32,
+     2.06
+    ],
+    [
+     16.65,
+     -15.54
+    ],
+    [
+     15.95,
+     -15.63
+    ],
+    [
+     13.62,
+     1.97
+    ]
+   ],
+   "top": 246.0,
+   "min": 238.0,
+   "areaM2": 13,
+   "roof_shape": "round",
+   "roof_height": "8",
+   "material": "metal",
+   "roof_material": "metal"
+  },
+  {
+   "osm": "way/263052291",
+   "poly": [
+    [
+     21.01,
+     -0.06
+    ],
+    [
+     9.97,
+     -14.01
+    ],
+    [
+     9.43,
+     -13.56
+    ],
+    [
+     20.45,
+     0.38
+    ]
+   ],
+   "top": 246.0,
+   "min": 238.0,
+   "areaM2": 13,
+   "roof_shape": "round",
+   "roof_height": "8",
+   "material": "metal",
+   "roof_material": "metal"
+  },
+  {
+   "osm": "way/260942909",
+   "poly": [
+    [
+     22.07,
+     -12.05
+    ],
+    [
+     16.32,
+     -15.36
+    ],
+    [
+     9.92,
+     -13.63
+    ],
+    [
+     6.54,
+     -7.48
+    ],
+    [
+     8.26,
+     -1.6
+    ],
+    [
+     14.01,
+     1.71
+    ],
+    [
+     20.42,
+     -0.01
+    ],
+    [
+     23.8,
+     -6.17
+    ]
+   ],
+   "top": 245.0,
+   "min": 238.0,
+   "areaM2": 211,
+   "roof_shape": "dome",
+   "roof_height": "8",
+   "roof_material": "metal"
+  },
+  {
+   "osm": "way/260942913",
+   "poly": [
+    [
+     15.83,
+     -7.19
+    ],
+    [
+     15.3,
+     -7.56
+    ],
+    [
+     14.66,
+     -7.4
+    ],
+    [
+     14.42,
+     -7.02
+    ],
+    [
+     14.48,
+     -6.45
+    ],
+    [
+     15.03,
+     -6.07
+    ],
+    [
+     15.56,
+     -6.15
+    ],
+    [
+     15.92,
+     -6.7
+    ]
+   ],
+   "top": 248.0,
+   "min": 245.0,
+   "areaM2": 2,
+   "roof_shape": "pyramidal",
+   "roof_height": "2",
+   "roof_material": "metal"
+  }
+ ],
+ "partsCoverage": 1.29,
+ "partsTopM": 248.0,
+ "wikidata": {
+  "id": "Q910101",
+  "label": "CitySpire",
+  "description": "Skyscraper in Manhattan, New York",
+  "heightM": [
+   248.1
+  ],
+  "floors": [
+   75
+  ],
+  "year": "1987",
+  "architect": [
+   "Helmut Jahn"
+  ],
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "Cityspire 9th 54th jeh.jpg"
+  ],
+  "commonsCategory": "CitySpire",
+  "enwiki": "CitySpire"
+ },
+ "wikipedia": {
+  "title": "CitySpire",
+  "infoboxImage": "Cityspire Metro Carnegie tower 55 jeh ShiftNcut (cropped).jpg",
+  "infobox": {
+   "architect": "Murphy/Jahn",
+   "floor_count": "73",
+   "top_floor": "75",
+   "completion_date": "1990"
+  },
+  "lead": "CitySpire (also known as CitySpire Center) is a mixed-use skyscraper at 150 West 56th Street in the Midtown Manhattan neighborhood of New York City. Completed in 1990 and designed by Murphy/Jahn Architects, the building measures tall with 75 stories. CitySpire was developed by Ian Bruce Eichner on a site adjacent to the New York City Center theater. When completed, CitySpire was the second-tallest concrete tower in the United States after the Sears Tower.\n\nThe skyscraper has an octagonal plan with a dome inspired by that of the New York City Center. The facade is made of stone with glass windows, and it contains setbacks at the 46th and 62nd floors. The building has entrances at 56th and 55th Streets, connected by a passageway that forms part of 6½ Avenue. The lowest 22 floors of the tower are for commercial use. Above are luxury apartments, which are larger on higher floors.\n\nEichner proposed CitySpire in 1984, acquiring unused air rights above City Center and making improvements to the theater to almost double the tower's area. After several agencies approved the project, City Center began construction in 1985 and was topped out by June 1987. A controversy ensued when the building exceeded its approved height by ; Eichner agreed to add dance-studio space to compensate for the height overrun, but he ultimately never built the space. Soon after CitySpire's opening in 1989, the building went into foreclosure, and there were complaints of a whistling noise from the roof for two years.",
+  "sections": {
+   "Architecture": "CitySpire (also known as CitySpire Center) was designed by Murphy/Jahn and developed by Ian Bruce Eichner. It was constructed by Tishman Realty & Construction, with Robert Rosenwasser Associates as structural engineer. CitySpire is tall with 75 above-ground levels and two basement stories; the concrete frame reaches a height of . When completed, CitySpire was the second-tallest concrete tower in the United States after the Sears Tower in Chicago.",
+   "Form and facade": "CitySpire was designed from the beginning as an octagonal tower with wings on the east and west. CitySpire has three setbacks on the east and west they are placed at the 23rd, 46th, and 62nd floors. Most of the building is no more than wide. Because the building is so narrow, the upper stories sometimes sway during heavy storms.\nAs proposed, the main shaft of the tower was to be clad in stone, while the wings were to be made of glass. The facade is made of Sardinian \"luna pearl\" that is cut into slabs, measuring about . Each slab is attached to the aluminum curtain wall frame on all sides, supported only by the curtain wall. The stone panels are entirely prefabricated and are insulated with fiberglass panels measuring thick, along with neoprene gaskets and silicone caulk. The setbacks at the 46th and 62nd floors were designed with parapets of steel and concrete, which were reduced in size as part of a 1988 lawsuit settlement concerning the building's height. Eichner disliked the parapets; he suggested that residents on the 46th floor \"can look out at it and know they're looking at a wall instead of Central Park so that Helmut Jahn can rest easy knowing that his 'artistic integrity' is intact.\"\nThe roof has a copper-faced dome which, as originally proposed, was supposed to be tall. When it was ultimately installed in 1988, the dome contained eight steel ribs, each measuring long and weighing . Each rib consisted of three sections. The dome itself contains louvers and was desig"
+  }
+ },
+ "heights": {
+  "layout": 233.5,
+  "parts": 248.0,
+  "wikidata": 248.1
+ }
+}

@@ -1,0 +1,611 @@
+{
+ "building": "b1488",
+ "name": "Century Association Building",
+ "osmRef": "way/266170734",
+ "layout": {
+  "xz": [
+   31.8,
+   150.6
+  ],
+  "heightM": 36.5,
+  "levels": 10,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    33.5,
+    1.0
+   ],
+   [
+    -19.0,
+    -27.5
+   ],
+   [
+    -33.5,
+    -1.0
+   ],
+   [
+    18.5,
+    27.5
+   ]
+  ],
+  "areaM2": 1805
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Century Association Building",
+  "addr:housenumber": "7",
+  "addr:street": "West 43rd Street",
+  "building": "yes",
+  "wikidata": "Q5063128"
+ },
+ "parts": [
+  {
+   "osm": "way/389490513",
+   "poly": [
+    [
+     -40.29,
+     -9.35
+    ],
+    [
+     -32.55,
+     -5.07
+    ],
+    [
+     -24.98,
+     -18.71
+    ],
+    [
+     -26.76,
+     -19.71
+    ],
+    [
+     -33.16,
+     -8.21
+    ],
+    [
+     -39.1,
+     -11.5
+    ]
+   ],
+   "top": 60.7,
+   "min": 0.0,
+   "areaM2": 49,
+   "roof_shape": "flat",
+   "colour": "#AC9880",
+   "material": "brick",
+   "roof_colour": "#E3DECB",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/390405228",
+   "poly": [
+    [
+     -27.56,
+     2.92
+    ],
+    [
+     -23.14,
+     5.38
+    ],
+    [
+     -11.89,
+     11.59
+    ],
+    [
+     -7.7,
+     13.9
+    ],
+    [
+     -6.11,
+     11.02
+    ],
+    [
+     -5.26,
+     9.5
+    ],
+    [
+     -2.18,
+     3.97
+    ],
+    [
+     1.36,
+     -2.4
+    ],
+    [
+     3.8,
+     -6.77
+    ],
+    [
+     6.99,
+     -12.51
+    ],
+    [
+     0.05,
+     -16.35
+    ],
+    [
+     -12.87,
+     -23.48
+    ],
+    [
+     -18.5,
+     -13.37
+    ],
+    [
+     -22.05,
+     -6.99
+    ],
+    [
+     -26.05,
+     0.21
+    ]
+   ],
+   "top": 35.6,
+   "min": 0.0,
+   "areaM2": 686,
+   "roof_shape": "flat",
+   "colour": "#DBB683",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/390403905",
+   "poly": [
+    [
+     18.84,
+     28.55
+    ],
+    [
+     21.05,
+     24.57
+    ],
+    [
+     21.23,
+     24.23
+    ],
+    [
+     22.11,
+     22.63
+    ],
+    [
+     22.95,
+     21.12
+    ],
+    [
+     23.84,
+     19.46
+    ],
+    [
+     24.83,
+     17.72
+    ],
+    [
+     26.79,
+     14.18
+    ],
+    [
+     28.16,
+     11.71
+    ],
+    [
+     30.23,
+     7.94
+    ],
+    [
+     3.8,
+     -6.77
+    ],
+    [
+     1.36,
+     -2.4
+    ],
+    [
+     -2.18,
+     3.97
+    ],
+    [
+     -5.26,
+     9.5
+    ],
+    [
+     -6.11,
+     11.02
+    ],
+    [
+     -7.7,
+     13.9
+    ],
+    [
+     2.34,
+     19.44
+    ],
+    [
+     6.77,
+     21.89
+    ]
+   ],
+   "top": 14.0,
+   "min": 0.0,
+   "areaM2": 715,
+   "roof_shape": "flat",
+   "colour": "#B8AC94",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/390405236",
+   "poly": [
+    [
+     -33.35,
+     -0.26
+    ],
+    [
+     -32.57,
+     0.17
+    ],
+    [
+     -28.68,
+     2.31
+    ],
+    [
+     -27.56,
+     2.92
+    ],
+    [
+     -26.05,
+     0.21
+    ],
+    [
+     -22.05,
+     -6.99
+    ],
+    [
+     -18.5,
+     -13.37
+    ],
+    [
+     -12.87,
+     -23.48
+    ],
+    [
+     -13.34,
+     -23.81
+    ],
+    [
+     -18.72,
+     -26.77
+    ],
+    [
+     -23.59,
+     -17.94
+    ]
+   ],
+   "top": 12.0,
+   "min": 0.0,
+   "areaM2": 202,
+   "roof_shape": "flat",
+   "colour": "#DBB683",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/390403904",
+   "poly": [
+    [
+     3.8,
+     -6.77
+    ],
+    [
+     6.99,
+     -12.51
+    ],
+    [
+     33.35,
+     2.2
+    ],
+    [
+     31.32,
+     5.98
+    ],
+    [
+     30.23,
+     7.94
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 198,
+   "roof_shape": "flat",
+   "colour": "#B8AC94",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/390403902",
+   "poly": [
+    [
+     30.23,
+     7.94
+    ],
+    [
+     3.8,
+     -6.77
+    ],
+    [
+     1.36,
+     -2.4
+    ],
+    [
+     -2.18,
+     3.97
+    ],
+    [
+     -5.26,
+     9.5
+    ],
+    [
+     21.23,
+     24.23
+    ],
+    [
+     22.11,
+     22.63
+    ],
+    [
+     22.95,
+     21.12
+    ],
+    [
+     23.84,
+     19.46
+    ],
+    [
+     24.83,
+     17.72
+    ],
+    [
+     26.79,
+     14.18
+    ],
+    [
+     28.16,
+     11.71
+    ]
+   ],
+   "top": 22.0,
+   "min": 14.0,
+   "areaM2": 564,
+   "roof_shape": "flat",
+   "colour": "#B8AC94",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/390403903",
+   "poly": [
+    [
+     11.62,
+     0.28
+    ],
+    [
+     9.96,
+     3.26
+    ],
+    [
+     4.74,
+     0.35
+    ],
+    [
+     6.41,
+     -2.63
+    ]
+   ],
+   "top": 25.5,
+   "min": 22.0,
+   "areaM2": 20,
+   "roof_shape": "flat",
+   "colour": "#B8AC94",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/390403906",
+   "poly": [
+    [
+     18.78,
+     3.83
+    ],
+    [
+     16.44,
+     7.98
+    ],
+    [
+     24.03,
+     12.2
+    ],
+    [
+     25.49,
+     9.6
+    ],
+    [
+     21.17,
+     7.2
+    ],
+    [
+     22.04,
+     5.64
+    ]
+   ],
+   "top": 25.5,
+   "min": 22.0,
+   "areaM2": 33,
+   "roof_shape": "flat",
+   "colour": "#B8AC94",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/390405224",
+   "poly": [
+    [
+     -26.05,
+     0.21
+    ],
+    [
+     -21.61,
+     2.62
+    ],
+    [
+     -23.14,
+     5.38
+    ],
+    [
+     -11.89,
+     11.59
+    ],
+    [
+     -10.37,
+     8.71
+    ],
+    [
+     -6.11,
+     11.02
+    ],
+    [
+     -5.26,
+     9.5
+    ],
+    [
+     -2.18,
+     3.97
+    ],
+    [
+     1.36,
+     -2.4
+    ],
+    [
+     3.8,
+     -6.77
+    ],
+    [
+     6.99,
+     -12.51
+    ],
+    [
+     0.05,
+     -16.35
+    ],
+    [
+     -12.87,
+     -23.48
+    ],
+    [
+     -18.5,
+     -13.37
+    ],
+    [
+     -22.05,
+     -6.99
+    ]
+   ],
+   "top": 39.6,
+   "min": 35.6,
+   "areaM2": 654,
+   "roof_shape": "flat",
+   "colour": "#DBB683",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/390405233",
+   "poly": [
+    [
+     -22.05,
+     -6.99
+    ],
+    [
+     -13.16,
+     -2.08
+    ],
+    [
+     -6.85,
+     1.39
+    ],
+    [
+     -2.18,
+     3.97
+    ],
+    [
+     1.36,
+     -2.4
+    ],
+    [
+     -3.31,
+     -4.98
+    ],
+    [
+     -9.62,
+     -8.46
+    ],
+    [
+     -18.5,
+     -13.37
+    ]
+   ],
+   "top": 43.6,
+   "min": 39.6,
+   "areaM2": 166,
+   "roof_shape": "flat",
+   "colour": "#DBB683",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/390405231",
+   "poly": [
+    [
+     -3.31,
+     -4.98
+    ],
+    [
+     -6.85,
+     1.39
+    ],
+    [
+     -13.16,
+     -2.08
+    ],
+    [
+     -9.62,
+     -8.46
+    ]
+   ],
+   "top": 47.6,
+   "min": 43.6,
+   "areaM2": 53,
+   "roof_shape": "flat",
+   "colour": "#DBB683",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.02,
+ "partsTopM": 60.7,
+ "wikidata": {
+  "id": "Q5063128",
+  "label": "Century Association",
+  "description": "social club in New York City",
+  "year": "1847",
+  "images": [
+   "Century Association 7 West 43rd Street.jpg"
+  ],
+  "commonsCategory": "Century Association",
+  "enwiki": "Century Association"
+ },
+ "wikipedia": {
+  "title": "Century Association",
+  "infoboxImage": "Century Association 7 West 43rd Street.jpg",
+  "infobox": {
+   "architect": "McKim, Mead & White"
+  },
+  "lead": "n January 13, 1847, created the club known as the Century; it was incorporated in 1857. It was first housed at 495 Broadway in Lower Manhattan; the club gradually moved uptown, leading to the club's construction of its current location in 1899. During the Civil War, it became headquarters to the U.S. Sanitary Commission. One hundred thirty-four Centurions served in World War I; 110 served in World War II.\nThe clubhouse, a five-story Palazzo style building, was designed by McKim, Mead & White and built from 1889 to 1891. It became a New York City Landmark in 1967 and was added to the National Register of Historic Places in 1982. It was extensively renovated in the early 1990s, with a fifth floor and terrace constructed in 2009.\nMembers of the club have included artists and writers William Cullen Bryant, Frederic Church, Asher B. Durand, John La Farge, Winslow Homer, Paul Manship, Augustus Saint-Gaudens, Louis Comfort Tiffany, Jules Turcas, John Quincy Adams Ward, and J. Alden Weir. Architect members have included Calvert Vaux, Carrère and Hastings, Frederick Law Olmsted, James Renwick Jr., McKim, Mead & White, and York and Sawyer. Members are known for other endeavors, including eight Presidents of the United States, ten US Supreme Court justices, 43 Members of the Cabinet, 29 Nobel Prize laureates, members of the Rockefeller, Vanderbilt, Roosevelt, Jay, Schieffelin and Astor families, and noted individuals like Dan Beard, J. P. Morgan, Samuel Morse, and Anson Phelps Stokes.\nThe club has status under 501(c)(7) Social and Recreation Clubs; in 2024 it reported $11,994,497 in total revenue and total assets of $38,873,917. The separate Century Association Archives Foundation is a 501(c)(3) Public Charity; in 2024 it had total revenue of $140,365 and total assets of $744,346.",
+  "sections": {
+   "Buildings": "===Early homes===\nThe club's fourth home, on 8th Street, was first occupied by the association in 1852. Henry L. Pierson supervised the move-in, and used his collection of copies of casts of the works of Bertel Thorvaldsen to adorn the rooms. Other members gave similar artworks to decorate. It was kept like a residential home on the first floor, and with the oil paintings and small tables."
+  }
+ },
+ "heights": {
+  "layout": 36.5,
+  "parts": 60.7
+ }
+}

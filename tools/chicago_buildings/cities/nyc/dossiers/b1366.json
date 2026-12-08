@@ -1,0 +1,120 @@
+{
+ "building": "b1366",
+ "name": "Henry Clay Frick House",
+ "osmRef": "way/266894185",
+ "layout": {
+  "xz": [
+   267.3,
+   -216.2
+  ],
+  "heightM": 41.0,
+  "levels": 11,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -22.5,
+    -45.0
+   ],
+   [
+    -29.5,
+    -31.0
+   ],
+   [
+    -9.5,
+    -21.0
+   ],
+   [
+    -25.5,
+    8.0
+   ],
+   [
+    -29.0,
+    6.0
+   ],
+   [
+    -33.0,
+    13.5
+   ],
+   [
+    2.0,
+    34.0
+   ],
+   [
+    6.0,
+    33.5
+   ],
+   [
+    16.0,
+    15.5
+   ],
+   [
+    32.5,
+    24.5
+   ],
+   [
+    50.5,
+    -5.0
+   ]
+  ],
+  "areaM2": 3328
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Henry Clay Frick House",
+  "alt_name": "Frick Collection building",
+  "addr:housenumber": "1",
+  "addr:street": "East 70th Street",
+  "building": "residential",
+  "building:use": "museum",
+  "height": "16.0",
+  "building:levels": "3",
+  "start_date": "1914",
+  "architect": "Thomas S. Hastings",
+  "building:architecture": "beaux_arts",
+  "wikidata": "Q3784918",
+  "wikipedia": "en:Henry Clay Frick House",
+  "heritage": "2"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3784918",
+  "label": "Henry Clay Frick House",
+  "description": "mansion in New York City",
+  "floors": [
+   3
+  ],
+  "year": "1914",
+  "architect": [
+   "Carrère and Hastings"
+  ],
+  "style": [
+   "Beaux-Arts"
+  ],
+  "images": [
+   "Henry C Frick House 009.JPG"
+  ],
+  "commonsCategory": "Henry Clay Frick House",
+  "enwiki": "Henry Clay Frick House"
+ },
+ "wikipedia": {
+  "title": "Henry Clay Frick House",
+  "infoboxImage": "The Frick Collection (49958273187).jpg",
+  "infobox": {
+   "architect": "Thomas Hastings",
+   "architectural_style": "Beaux-Arts",
+   "floor_count": "3",
+   "completion_date": "1914"
+  },
+  "lead": " York City, United States. Designed by Thomas Hastings as the residence of the industrialist Henry Clay Frick, the house contains the Frick Collection museum and the Frick Art Reference Library. The house and library building are designated as a New York City landmark and National Historic Landmark.\nThe house has three stories and is separated from Fifth Avenue by an elevated garden. It has three wings to the north, center, and south, arranged in an L shape. The limestone facade contains several carved pediments and tympana. Most of the house remained essentially unchanged from the time of its construction until 1931. The first floor contained the family's communal rooms; the second floor contained their bedrooms and private rooms; and the third floor contained the servants' quarters. There was also a basement with service areas. The first and second-floor rooms have been adapted into museum spaces over the years.\nFrick bought the site of the Lenox Library in 1906 and 1907 but could not redevelop it for several years. Initially, Frick sought designs from Daniel Burnham, but ultimately he commissioned Hastings, who designed a three-story mansion in the Beaux-Arts style. Construction took place between 1912 and 1914. Frick lived in the building only until his death in 1919, but his wife Adelaide and daughter Helen continued to live there until Adelaide died in 1931. Following a renovation, and in accordance with Frick's will, the house opened to the public as the Frick Collection in 1935. The building was enlarged slightly in 1977 and 2011, which has altered the original appearance of the house. From 2020 to 2025, the house was closed for an extensive renovation that expanded the museum. Over the years, the mansion has received generally positive architectural commentary.",
+  "sections": {
+   "Architecture": "Thomas Hastings of the architectural partnership of Carrère and Hastings designed the mansion for the family of industrialist Henry Clay Frick in the Beaux-Arts or Italian Renaissance Revival style. Following multiple expansions over the years, the present structure is about double the size of the original mansion. John Russell Pope designed the entrance on 70th Street and the Frick Art Reference Library, completed in 1935. A one-story annex on 70th Street, finished in 1977, was designed by Harry van Dyke, G. Frederick Poehler, and John Barrington Bayley. Another expansion in the 2020s was designed by Annabelle Selldorf.\nIndiana limestone was used for the exterior and parts of the interior of the mansion. Frick hired limestone contractor William Bradley & Son, steel contractor Post & McCord, and masonry contractor Cauldwell-Wingate Company to build the house. The Piccirilli Brothers designed several pediments for the facade (which were contracted out to other sculptors), while Samuel Yellin and John Williams were responsible for grilles and ornamental steelwork.",
+   "Selection of architect": "The New-York Tribune reported in May 1907 that Frick was rumored to have hired C. P. H. Gilbert to draw up initial plans for the house. By 1908, Frick was negotiating with Daniel Burnham, who had previously designed the Frick Building in downtown Pittsburgh. Originally, Frick was going to hire Burnham to design either an annex to the Eagle Rock estate or a new building on the Lenox Library site. Frick wrote to Burnham in June 1908, asking whether Burnham would be willing to \"talk about the Lenox Library site\". After studying houses in Europe, Burnham wrote back to Frick in February 1909, saying that he planned to use two London mansions, Bridgewater House and Stafford House, as models for the new house. Burnham submitted a design for an 18th-century Italian palazzo. No further progress was made until the NYPL's Main Branch was completed in 1911. Concurrently, Frick was developing a picture gallery in his home at Eagle Rock. Frick asked two of his art-collector friends, Benjamin Altman and Peter Arrell Browne Widener, to advise on the dimensions of the Eagle Rock gallery.\nFrick ultimately decided not to hire Burnham to design the New York house, and Burnham died shortly afterward; sources disagree on the reasoning behind Frick's decision. According to Frick Collection director Colin B. Bailey, the impetus was a letter from Widener; according to Mark Alan Hewitt et al., it was another friend, the art dealer Joseph Duveen, who advised Frick to hire someone else. In January 1912,",
+   "Design process": "Much of Frick's correspondence with Hastings was handled by Frick's secretary, James Howard Bridge. Frick wanted Hastings to develop a house that would eventually become a public museum for his art collection, similar to the Wallace Collection in London and the Isabella Stewart Gardner Museum in Boston. This was poorly communicated to Hastings, who was initially unaware of the museum plan. Hastings initially devised a plan for a square residence surrounding a central courtyard, as well as a picture gallery facing east, but Frick disapproved of these plans. Hastings had revised his plans by April 1912, to which Frick gave his approval. The residence was proposed as an L-shaped building, with design elements that were \"kept simple and conservative in every way\". The plans included a guest house to the southeast and a servants' wing to the northeast of the main house, in addition to an art gallery.\nFrick formally took title to the Lenox Library plot on May 21, 1912, and the Lenox Library's demolition was announced five days later. Frick offered to move the Lenox Library building to the site of the Arsenal in Central Park shortly thereafter. The Municipal Art Commission approved the Lenox Library's relocation that June, drawing protests from numerous civic and social groups, and Frick withdrew his offer the same month due to the opposition. Drawings and a model of the proposed house had been finished by mid-1912. and Frick asked Widener to review Hastings's plans. Hastings went t"
+  }
+ },
+ "heights": {
+  "layout": 41.0,
+  "osm": 16.0
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "building": "b1662",
+ "name": "Gilsey House",
+ "osmRef": "way/265042587",
+ "layout": {
+  "xz": [
+   -84.5,
+   343.4
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "nyc:height_roof merged x5 (area-weighted)",
+  "footprint": [
+   [
+    -8.5,
+    -21.0
+   ],
+   [
+    -26.5,
+    -18.5
+   ],
+   [
+    -34.5,
+    -23.0
+   ],
+   [
+    -37.0,
+    -7.0
+   ],
+   [
+    -35.5,
+    -2.5
+   ],
+   [
+    -23.0,
+    4.5
+   ],
+   [
+    -17.0,
+    5.0
+   ],
+   [
+    30.0,
+    31.0
+   ],
+   [
+    42.5,
+    7.5
+   ],
+   [
+    38.0,
+    5.0
+   ],
+   [
+    33.0,
+    14.0
+   ],
+   [
+    30.0,
+    12.5
+   ],
+   [
+    33.5,
+    6.0
+   ],
+   [
+    30.5,
+    4.0
+   ],
+   [
+    29.0,
+    7.0
+   ],
+   [
+    24.5,
+    6.5
+   ],
+   [
+    28.5,
+    -0.5
+   ]
+  ],
+  "areaM2": 1953
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Gilsey House",
+  "building": "yes",
+  "height": "37.4",
+  "wikidata": "Q5562592"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5562592",
+  "label": "Gilsey House",
+  "description": "hotel in Manhattan, United States of America",
+  "year": "1871",
+  "architect": [
+   "Stephen Decatur Hatch"
+  ],
+  "style": [
+   "Second Empire style"
+  ],
+  "images": [
+   "Gilsey House from down Broadway.jpg"
+  ],
+  "commonsCategory": "Gilsey House",
+  "enwiki": "Gilsey House"
+ },
+ "wikipedia": {
+  "title": "Gilsey House",
+  "infoboxImage": "Gilsey House from down Broadway.jpg",
+  "infobox": {
+   "architect": "Stephen Decatur Hatch"
+  },
+  "lead": "Gilsey House is an eight-story, 300-room former hotel at 1200 Broadway at West 29th Street in the NoMad neighborhood of Manhattan, New York City. It is a New York City landmark and on the National Register of Historic Places."
+ },
+ "heights": {
+  "layout": 30.5,
+  "osm": 37.4
+ }
+}

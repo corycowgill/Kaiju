@@ -1,0 +1,59 @@
+{
+ "id": "saint_james_tower",
+ "building": "b471",
+ "name": "Saint James Tower",
+ "address": "415 East 54th Street",
+ "replaces": [
+  "b471"
+ ],
+ "heightM": 102.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     8.5,
+     7.0
+    ],
+    [
+     2.0,
+     3.5
+    ],
+    [
+     2.0,
+     1.0
+    ],
+    [
+     12.0,
+     -14.5
+    ],
+    [
+     -1.0,
+     -21.5
+    ],
+    [
+     -18.5,
+     10.5
+    ],
+    [
+     0.5,
+     21.5
+    ]
+   ],
+   "min": 0,
+   "top": 102.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265435099"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

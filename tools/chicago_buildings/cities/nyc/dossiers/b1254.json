@@ -1,0 +1,62 @@
+{
+ "building": "b1254",
+ "name": "232 Madison Ave",
+ "osmRef": "way/265424473",
+ "layout": {
+  "xz": [
+   20.4,
+   255.1
+  ],
+  "heightM": 45.5,
+  "levels": 13,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -10.0,
+    2.5
+   ],
+   [
+    1.0,
+    -17.0
+   ],
+   [
+    -13.0,
+    -24.5
+   ],
+   [
+    -27.5,
+    2.0
+   ],
+   [
+    12.5,
+    24.0
+   ],
+   [
+    20.5,
+    7.5
+   ],
+   [
+    -2.0,
+    -5.5
+   ],
+   [
+    -4.5,
+    -5.0
+   ]
+  ],
+  "areaM2": 1017
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "232 Madison Ave",
+  "building": "yes",
+  "height": "56.5",
+  "building:levels": "16"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 45.5,
+  "osm": 56.5
+ }
+}

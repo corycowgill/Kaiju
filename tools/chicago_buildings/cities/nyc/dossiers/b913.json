@@ -1,0 +1,103 @@
+{
+ "building": "b913",
+ "name": "",
+ "osmRef": "way/269231631",
+ "layout": {
+  "xz": [
+   100.4,
+   -308.4
+  ],
+  "heightM": 59.0,
+  "levels": 16,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    33.0,
+    -16.5
+   ],
+   [
+    3.5,
+    -33.0
+   ],
+   [
+    -5.0,
+    -18.0
+   ],
+   [
+    12.0,
+    -8.5
+   ],
+   [
+    8.5,
+    -3.0
+   ],
+   [
+    -6.0,
+    -11.0
+   ],
+   [
+    -13.0,
+    1.0
+   ],
+   [
+    2.0,
+    9.0
+   ],
+   [
+    -1.5,
+    16.0
+   ],
+   [
+    -25.5,
+    3.0
+   ],
+   [
+    -33.0,
+    16.5
+   ],
+   [
+    4.0,
+    37.0
+   ]
+  ],
+  "areaM2": 1895
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:street": "Central Park West",
+  "building": "apartments",
+  "height": "58.9",
+  "building:levels": "18",
+  "start_date": "1930",
+  "wikidata": "Q4546297"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4546297",
+  "label": "101 Central Park West",
+  "description": "building in New York, United States",
+  "images": [
+   "101 Central Park West.jpg"
+  ],
+  "enwiki": "101 Central Park West"
+ },
+ "wikipedia": {
+  "title": "101 Central Park West",
+  "infoboxImage": "101 Central Park West (55461493163).jpg",
+  "infobox": {
+   "architect": "| structural_engineer =",
+   "architectural_style": "| antenna_spire =",
+   "floor_count": "18",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 18",
+   "completion_date": "1929"
+  },
+  "lead": "101 Central Park West is a residential building on Central Park West, between 70th and 71st Streets, on the Upper West Side of Manhattan in New York City."
+ },
+ "heights": {
+  "layout": 59.0,
+  "osm": 58.9
+ }
+}

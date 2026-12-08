@@ -1,0 +1,56 @@
+{
+ "id": "block_b1546",
+ "building": "b1546",
+ "name": "35 West 64th Street",
+ "address": "35 West 64th Street",
+ "replaces": [
+  "b1546"
+ ],
+ "heightM": 34.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8d0be",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.5,
+     -9.0
+    ],
+    [
+     0.0,
+     -16.0
+    ],
+    [
+     -7.5,
+     1.5
+    ],
+    [
+     -9.5,
+     1.5
+    ],
+    [
+     -13.5,
+     9.0
+    ],
+    [
+     -0.5,
+     16.5
+    ]
+   ],
+   "min": 0,
+   "top": 34.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/269212816"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

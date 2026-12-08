@@ -1,0 +1,79 @@
+{
+ "id": "block_b363",
+ "building": "b363",
+ "name": "1113 York Avenue",
+ "address": "1113 York Avenue",
+ "replaces": [
+  "b363"
+ ],
+ "heightM": 128.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.0,
+     0.5
+    ],
+    [
+     -21.0,
+     -2.5
+    ],
+    [
+     -33.0,
+     16.5
+    ],
+    [
+     4.0,
+     36.5
+    ],
+    [
+     32.0,
+     -16.5
+    ],
+    [
+     10.5,
+     -29.0
+    ],
+    [
+     8.0,
+     -24.5
+    ],
+    [
+     0.5,
+     -28.5
+    ],
+    [
+     -5.0,
+     -18.0
+    ],
+    [
+     -7.5,
+     -19.5
+    ],
+    [
+     -16.5,
+     -3.0
+    ],
+    [
+     -14.0,
+     -1.5
+    ]
+   ],
+   "min": 0,
+   "top": 128.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266195287"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

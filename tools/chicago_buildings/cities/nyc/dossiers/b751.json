@@ -1,0 +1,164 @@
+{
+ "building": "b751",
+ "name": "",
+ "osmRef": "way/265151199",
+ "layout": {
+  "xz": [
+   -34.9,
+   -111.0
+  ],
+  "heightM": 67.0,
+  "levels": 19,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    29.0,
+    1.5
+   ],
+   [
+    -16.5,
+    -23.5
+   ],
+   [
+    -29.0,
+    -1.0
+   ],
+   [
+    16.5,
+    24.0
+   ]
+  ],
+  "areaM2": 1336
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "330",
+  "addr:street": "West 56th Street",
+  "building": "yes"
+ },
+ "parts": [
+  {
+   "osm": "way/281352784",
+   "poly": [
+    [
+     -17.49,
+     -4.12
+    ],
+    [
+     13.85,
+     13.33
+    ],
+    [
+     22.1,
+     -1.41
+    ],
+    [
+     -9.29,
+     -18.88
+    ]
+   ],
+   "top": 67.2,
+   "min": 0.0,
+   "areaM2": 606,
+   "roof_shape": "flat",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281352780",
+   "poly": [
+    [
+     -16.26,
+     -22.77
+    ],
+    [
+     -9.29,
+     -18.88
+    ],
+    [
+     -17.49,
+     -4.12
+    ],
+    [
+     -24.51,
+     -8.02
+    ]
+   ],
+   "top": 33.0,
+   "min": 0.0,
+   "areaM2": 135,
+   "roof_shape": "flat",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281352782",
+   "poly": [
+    [
+     22.1,
+     -1.41
+    ],
+    [
+     29.07,
+     2.47
+    ],
+    [
+     20.87,
+     17.23
+    ],
+    [
+     13.85,
+     13.33
+    ]
+   ],
+   "top": 33.0,
+   "min": 0.0,
+   "areaM2": 135,
+   "roof_shape": "flat",
+   "material": "brick",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/281352786",
+   "poly": [
+    [
+     -24.51,
+     -8.02
+    ],
+    [
+     -28.8,
+     -0.28
+    ],
+    [
+     16.54,
+     25.0
+    ],
+    [
+     20.87,
+     17.23
+    ],
+    [
+     13.85,
+     13.33
+    ],
+    [
+     -17.49,
+     -4.12
+    ]
+   ],
+   "top": 6.0,
+   "min": 0.0,
+   "areaM2": 461,
+   "roof_shape": "flat",
+   "material": "brick",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 67.2,
+ "heights": {
+  "layout": 67.0,
+  "parts": 67.2
+ }
+}

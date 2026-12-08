@@ -1,0 +1,80 @@
+{
+ "building": "b287",
+ "name": "The Rushmore",
+ "osmRef": "relation/3606128",
+ "layout": {
+  "xz": [
+   -118.9,
+   -302.8
+  ],
+  "heightM": 129.5,
+  "levels": 36,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    41.0,
+    -11.5
+   ],
+   [
+    -4.5,
+    -37.0
+   ],
+   [
+    -44.5,
+    10.0
+   ],
+   [
+    -36.0,
+    14.5
+   ],
+   [
+    -34.0,
+    11.5
+   ],
+   [
+    -26.5,
+    17.5
+   ],
+   [
+    -28.0,
+    19.0
+   ],
+   [
+    12.5,
+    41.0
+   ],
+   [
+    20.5,
+    25.0
+   ],
+   [
+    24.0,
+    26.5
+   ],
+   [
+    35.5,
+    6.0
+   ],
+   [
+    32.5,
+    4.0
+   ]
+  ],
+  "areaM2": 3564
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Rushmore",
+  "addr:housenumber": "80",
+  "addr:street": "Riverside Boulevard",
+  "building": "apartments",
+  "height": "144.9",
+  "building:levels": "43"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 129.5,
+  "osm": 144.9
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "building": "b231",
+ "name": "",
+ "osmRef": "way/266010279",
+ "layout": {
+  "xz": [
+   87.9,
+   120.2
+  ],
+  "heightM": 140.0,
+  "levels": 39,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    18.0,
+    -7.0
+   ],
+   [
+    -4.0,
+    -19.5
+   ],
+   [
+    -18.5,
+    7.5
+   ],
+   [
+    3.5,
+    19.5
+   ]
+  ],
+  "areaM2": 766
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "14",
+  "addr:street": "East 47th Street",
+  "building": "yes",
+  "height": "20",
+  "building:levels": "5",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 140.0,
+  "osm": 20.0
+ }
+}

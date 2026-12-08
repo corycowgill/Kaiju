@@ -1,0 +1,66 @@
+{
+ "id": "west_side_jewish_center",
+ "building": "b1202",
+ "name": "West Side Jewish Center",
+ "address": "347 West 34th Street",
+ "replaces": [
+  "b1202"
+ ],
+ "heightM": 47.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -32.0,
+     16.5
+    ],
+    [
+     11.5,
+     40.5
+    ],
+    [
+     41.0,
+     -11.5
+    ],
+    [
+     -12.0,
+     -41.0
+    ],
+    [
+     -26.5,
+     -14.5
+    ],
+    [
+     -7.0,
+     -4.0
+    ],
+    [
+     -8.5,
+     -1.5
+    ],
+    [
+     -19.0,
+     -7.0
+    ]
+   ],
+   "min": 0,
+   "top": 47.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265258258",
+  "Wikidata Q5160632",
+  "Wikipedia: Congregation Beth Israel / West Side Jewish Center"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

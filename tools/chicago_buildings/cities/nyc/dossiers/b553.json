@@ -1,0 +1,46 @@
+{
+ "building": "b553",
+ "name": "Windsor Tower",
+ "osmRef": "way/265517920",
+ "layout": {
+  "xz": [
+   204.8,
+   300.1
+  ],
+  "heightM": 89.5,
+  "levels": 25,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    2.0,
+    -33.0
+   ],
+   [
+    -27.0,
+    19.0
+   ],
+   [
+    -2.0,
+    33.0
+   ],
+   [
+    27.0,
+    -19.0
+   ]
+  ],
+  "areaM2": 1706
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Windsor Tower",
+  "building": "yes",
+  "height": "89.4",
+  "start_date": "1929"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 89.5,
+  "osm": 89.4
+ }
+}

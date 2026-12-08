@@ -1,0 +1,195 @@
+{
+ "building": "b710",
+ "name": "Carlton Towers",
+ "osmRef": "way/266244485",
+ "layout": {
+  "xz": [
+   317.8,
+   -60.1
+  ],
+  "heightM": 71.0,
+  "levels": 20,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    8.5,
+    25.5
+   ],
+   [
+    30.0,
+    -13.0
+   ],
+   [
+    15.0,
+    -23.5
+   ],
+   [
+    13.5,
+    -20.5
+   ],
+   [
+    7.0,
+    -24.5
+   ],
+   [
+    -2.5,
+    -4.0
+   ],
+   [
+    -14.0,
+    -10.5
+   ],
+   [
+    -18.0,
+    -4.0
+   ],
+   [
+    -19.5,
+    -4.5
+   ],
+   [
+    -29.5,
+    15.5
+   ],
+   [
+    1.0,
+    31.0
+   ],
+   [
+    5.0,
+    23.5
+   ]
+  ],
+  "areaM2": 1690
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Carlton Towers",
+  "addr:housenumber": "200",
+  "addr:street": "East 64th Street",
+  "building": "apartments",
+  "start_date": "1968"
+ },
+ "parts": [
+  {
+   "osm": "way/295841629",
+   "poly": [
+    [
+     13.63,
+     -19.83
+    ],
+    [
+     7.16,
+     -23.4
+    ],
+    [
+     1.74,
+     -13.59
+    ],
+    [
+     3.11,
+     -12.84
+    ],
+    [
+     -2.19,
+     -3.24
+    ],
+    [
+     11.74,
+     4.46
+    ],
+    [
+     15.65,
+     -2.46
+    ],
+    [
+     22.61,
+     1.28
+    ],
+    [
+     30.08,
+     -12.25
+    ],
+    [
+     23.89,
+     -15.67
+    ],
+    [
+     24.84,
+     -17.38
+    ],
+    [
+     15.22,
+     -22.7
+    ]
+   ],
+   "top": 89.0,
+   "min": 0.0,
+   "areaM2": 529,
+   "roof_shape": "flat",
+   "colour": "#A4988A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/295845385",
+   "poly": [
+    [
+     22.61,
+     1.28
+    ],
+    [
+     15.65,
+     -2.46
+    ],
+    [
+     11.74,
+     4.46
+    ],
+    [
+     18.71,
+     8.32
+    ]
+   ],
+   "top": 5.0,
+   "min": 0.0,
+   "areaM2": 63,
+   "roof_shape": "flat",
+   "colour": "#A4988A",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/295841630",
+   "poly": [
+    [
+     13.65,
+     -17.08
+    ],
+    [
+     20.41,
+     -13.37
+    ],
+    [
+     13.92,
+     -1.64
+    ],
+    [
+     7.16,
+     -5.35
+    ]
+   ],
+   "top": 95.8,
+   "min": 89.0,
+   "areaM2": 103,
+   "roof_shape": "flat",
+   "colour": "#A4988A",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.35,
+ "partsTopM": 95.8,
+ "heights": {
+  "layout": 71.0,
+  "parts": 95.8
+ }
+}

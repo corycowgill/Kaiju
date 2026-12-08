@@ -1,0 +1,70 @@
+{
+ "building": "b1510",
+ "name": "Asia Society",
+ "osmRef": "way/266887857",
+ "layout": {
+  "xz": [
+   315.9,
+   -185.4
+  ],
+  "heightM": 36.0,
+  "levels": 10,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    18.5,
+    -7.5
+   ],
+   [
+    -3.5,
+    -19.5
+   ],
+   [
+    -18.0,
+    7.5
+   ],
+   [
+    4.0,
+    19.5
+   ]
+  ],
+  "areaM2": 768
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Asia Society",
+  "addr:housenumber": "725",
+  "addr:street": "Park Avenue",
+  "building": "yes",
+  "height": "36.0",
+  "wikidata": "Q842828",
+  "wikipedia": "en:Asia Society",
+  "website": "https://asiasociety.org/new-york",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q842828",
+  "label": "Asia Society",
+  "description": "1956 nonprofit organisation in New York City",
+  "year": "1956",
+  "images": [
+   "Asia Society building, Manhattan, NY.jpg"
+  ],
+  "commonsCategory": "Asia Society",
+  "enwiki": "Asia Society"
+ },
+ "wikipedia": {
+  "title": "Asia Society",
+  "infoboxImage": "Asia Society (49957992536).jpg",
+  "lead": "The Asia Society is a 501(c)(3) organization that focuses on educating the world about Asia. It has several centers in the United States (Manhattan, Washington, D.C., Houston, Los Angeles, San Francisco and Seattle) and around the world (Hong Kong, Manila, Seoul, Melbourne, Sydney, Tokyo, Mumbai, Delhi, Paris and Zurich). The Society's headquarters are in New York City, and includes a museum that exhibits pre-modern, modern, and contemporary art from Asia, Oceania and the Asian diaspora. Asia Society also publishes an online magazine, ChinaFile.\n\nIn January 2024, Kyung-wha Kang, who served as the first female Minister of Foreign Affairs of South Korea, from 2017 to 2021, was named its president and CEO, effective in April 2024; in October 2025, she stood down to become South Korea's ambassador to the United States; former president and CEO, Kevin Rudd, returned to that position in March 2026, having resigned early from his role as Australian ambassador to the United States. Asia Society has sometimes been described by the Chinese Communist Party (CCP) as a participant in its \"backchannel\" diplomatic efforts with the United States government. Others have disputed any characterization of the Asia Society as speaking on behalf of the United States in track II diplomacy.",
+  "sections": {
+   "Buildings": "===Headquarters===\nThe Society's Manhattan headquarters, at Park Avenue and East 70th Street on the Upper East Side, is a nine-story building faced in smooth red Oklahoma granite designed by Edward Larrabee Barnes / John M.Y. Lee Architects in 1980. Barnes gave the building a strong facade to continue the line along Park, and set it back from East 70th with a terraced garden buffering it between the street and the older houses on that block. The semicircular window on the upper story and variations in the color and finish of the granite are intended to evoke Asian cultures. Paul Goldberger, architecture critic at The New York Times, called it \"an ambitious building, full of civilized intentions, some of which succeed and others that do not\". In the former category he put the interiors and the overall shape; in the latter he included the facade.\nIn 1999, it was closed for 18 months so that new interiors, designed by Bartholomew Voorsanger, could be built. During that time the society used the former Christie's Manhattan offices on 59th Street as a temporary home. The completed renovation included a atrium and cafe. The expansion doubled the museum's exhibition space, allowing the society space for special exhibitions in addition to displaying the Rockefeller Asian art collection on display.\nRobin Pogrebin of The New York Times said in 2011 that the Asia Society is \"perhaps best known for the elegance of its headquarters and galleries on Park Avenue at 70th Street\"."
+  }
+ },
+ "heights": {
+  "layout": 36.0,
+  "osm": 36.0
+ }
+}

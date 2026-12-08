@@ -1,0 +1,193 @@
+{
+ "building": "b778",
+ "name": "Beekman Tower",
+ "osmRef": "way/265451685",
+ "layout": {
+  "xz": [
+   291.8,
+   184.3
+  ],
+  "heightM": 66.0,
+  "levels": 18,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -15.0,
+    -5.0
+   ],
+   [
+    -9.0,
+    -15.0
+   ],
+   [
+    -15.0,
+    -18.5
+   ],
+   [
+    -16.5,
+    -16.0
+   ],
+   [
+    -24.5,
+    -20.5
+   ],
+   [
+    -21.5,
+    -25.5
+   ],
+   [
+    -30.0,
+    -30.5
+   ],
+   [
+    -31.0,
+    -29.0
+   ],
+   [
+    -42.5,
+    -33.5
+   ],
+   [
+    -52.0,
+    -14.5
+   ],
+   [
+    -36.0,
+    -7.0
+   ],
+   [
+    -5.5,
+    11.5
+   ],
+   [
+    -2.0,
+    5.0
+   ],
+   [
+    3.5,
+    8.0
+   ],
+   [
+    0.0,
+    14.5
+   ],
+   [
+    40.0,
+    36.5
+   ],
+   [
+    52.5,
+    14.0
+   ],
+   [
+    42.0,
+    8.0
+   ],
+   [
+    41.5,
+    9.5
+   ],
+   [
+    38.0,
+    8.0
+   ],
+   [
+    37.0,
+    9.5
+   ],
+   [
+    27.5,
+    4.0
+   ],
+   [
+    24.0,
+    10.0
+   ],
+   [
+    26.0,
+    11.0
+   ],
+   [
+    24.5,
+    13.5
+   ],
+   [
+    20.5,
+    11.5
+   ],
+   [
+    19.0,
+    14.0
+   ],
+   [
+    15.5,
+    12.5
+   ],
+   [
+    20.0,
+    4.0
+   ],
+   [
+    -7.5,
+    -11.0
+   ],
+   [
+    -12.0,
+    -3.5
+   ]
+  ],
+  "areaM2": 2074
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Beekman Tower",
+  "building": "yes",
+  "height": "85.8",
+  "building:levels": "26",
+  "wikidata": "Q4879827",
+  "wikipedia": "en:Beekman Tower",
+  "website": "https://thebeekmantowerny.com",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4879827",
+  "label": "Beekman Tower",
+  "description": "skyscraper in Manhattan",
+  "floors": [
+   26
+  ],
+  "year": "1928",
+  "architect": [
+   "John Mead Howells"
+  ],
+  "style": [
+   "Art Deco"
+  ],
+  "images": [
+   "Panhellenic Tower 1st Av 49 St hotel jeh.jpg"
+  ],
+  "commonsCategory": "Beekman Tower",
+  "enwiki": "Beekman Tower"
+ },
+ "wikipedia": {
+  "title": "Beekman Tower",
+  "infoboxImage": "The_Beekman_Tower_(55273671053).jpg",
+  "infobox": {
+   "architect": "John Mead Howells",
+   "architectural_style": "Art Deco",
+   "floor_count": "26",
+   "completion_date": "1928"
+  },
+  "lead": "The Beekman Tower, also known as the Panhellenic Tower, is a 26-story Art Deco skyscraper situated at the corner of First Avenue and East 49th Street in Midtown Manhattan, New York City. The building was constructed between 1927 and 1928 and was designed by John Mead Howells.\n\nThe Beekman Tower had been built for the Panhellenic Association's New York chapter as a club and hotel for women in college sororities. However, due to a lack of patronage, it was opened up to non-sorority women and men by the mid-1930s. It was later converted into a hotel and then corporate apartments.\n\nThe Beekman Tower contains a design with numerous setbacks, chamfers at its corners, and a massing that abuts onto the boundaries of its lot. Its sculptural ornamentation was designed by Rene Paul Chambellan in the Art Deco style with Gothic influences. In 1998, the New York City Landmarks Preservation Commission made the building an official city landmark.",
+  "sections": {
+   "Architecture": "The Beekman Tower is located at the northeast corner of First Avenue and Mitchell Place/49th Street. It has a frontage of on First Avenue and on Mitchell Place. The building consists of three portions. The westernmost portion, abutting First Avenue, is a 26-story tower with a square floor plan and short setbacks. The central portion contained a two-story event space with another entrance to Mitchell Place. The easternmost portion was an eight-story, -wide annex.\nThe design was inspired by two plans for the Tribune Tower in Chicago, as well as the American Radiator Building at 40th Street in Midtown Manhattan. Howells's plan incorporated the setback massing used in the Tribune Tower design by Finnish-American architect Eliel Saarinen, while incorporating the corners, lines, and decorations from Raymond Hood's final designs for both the Tribune Tower and the American Radiator Building. The decoration of the Beekman Tower was largely derived from geometric massing rather than ornamental decoration. This contrasted with the Gothic-style Tribune Tower and the Gothic and Art Deco-style American Radiator Building, which were both ornately decorated.",
+   "Facade": "The facade materials were colored so as \"to produce the impression that the building has been built out of, or carved out of one material\". The base is largely two stories tall, with two leaded-glass windows within each of the second-story bays. An entrance to the tower portion of the building is located at the building's southwestern corner, at First Avenue and Mitchell Place. The hotel entrance further east on Mitchell Place is distinctive in that it contains a three-story-tall base with three bays, separated by wide pilaster strips, as well as cast-stone moldings. There are three Art Deco sculptural panels designed by Rene Chambellan: one at the corner and two on Mitchell Place. The panel above the corner depicts a floral motif above an octagon, while the other two panels resemble \"frozen fountains\". On the third story of the Mitchell Place entrance, there were formerly tripartite windows topped with lunettes, which were later replaced with casement windows.\nThe building's western section contains a tower section, measuring square and rising 24 stories above the two-story base. Each of the tower's corners contain a small pier with a single column of windows. The tower's four sides contain piers that rise to the 24th floor, with recessed window bays located between them. The recessed bays, as well as vertical recesses within the piers in the upper levels of the building, were intended to create a shadow-like effect. The roofline of the building contains various ornamentatio"
+  }
+ },
+ "heights": {
+  "layout": 66.0,
+  "osm": 85.8
+ }
+}

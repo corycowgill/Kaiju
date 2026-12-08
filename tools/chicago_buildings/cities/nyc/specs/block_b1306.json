@@ -1,0 +1,53 @@
+{
+ "id": "block_b1306",
+ "building": "b1306",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1306"
+ ],
+ "heightM": 43.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     4.5,
+     6.5
+    ],
+    [
+     -21.5,
+     -7.5
+    ],
+    [
+     -26.5,
+     1.5
+    ],
+    [
+     13.0,
+     23.5
+    ],
+    [
+     27.0,
+     -1.0
+    ],
+    [
+     12.0,
+     -7.0
+    ]
+   ],
+   "min": 0,
+   "top": 43.5
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

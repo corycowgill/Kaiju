@@ -1,0 +1,52 @@
+{
+ "building": "b971",
+ "name": "",
+ "osmRef": "way/266898276",
+ "layout": {
+  "xz": [
+   339.6,
+   -292.6
+  ],
+  "heightM": 56.0,
+  "levels": 15,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    16.5,
+    12.5
+   ],
+   [
+    13.5,
+    10.5
+   ],
+   [
+    22.0,
+    -5.5
+   ],
+   [
+    -10.0,
+    -23.5
+   ],
+   [
+    -25.0,
+    3.5
+   ],
+   [
+    10.5,
+    23.5
+   ]
+  ],
+  "areaM2": 1188
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes",
+  "height": "55.8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 56.0,
+  "osm": 55.8
+ }
+}

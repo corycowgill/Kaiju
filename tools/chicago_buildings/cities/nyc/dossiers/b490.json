@@ -1,0 +1,866 @@
+{
+ "building": "b490",
+ "name": "461 Fifth Avenue",
+ "osmRef": "way/265424383",
+ "layout": {
+  "xz": [
+   29.4,
+   206.4
+  ],
+  "heightM": 98.5,
+  "levels": 27,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    13.0,
+    -1.0
+   ],
+   [
+    5.0,
+    -5.5
+   ],
+   [
+    8.0,
+    -11.0
+   ],
+   [
+    -16.5,
+    -24.5
+   ],
+   [
+    -27.0,
+    -5.5
+   ],
+   [
+    -24.5,
+    2.5
+   ],
+   [
+    -5.0,
+    13.0
+   ],
+   [
+    0.5,
+    2.5
+   ],
+   [
+    8.5,
+    7.0
+   ],
+   [
+    5.0,
+    14.0
+   ],
+   [
+    15.0,
+    21.0
+   ],
+   [
+    16.0,
+    19.5
+   ],
+   [
+    18.5,
+    21.0
+   ],
+   [
+    25.5,
+    8.5
+   ],
+   [
+    12.0,
+    1.0
+   ]
+  ],
+  "areaM2": 1070
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "461 Fifth Avenue",
+  "addr:housenumber": "461",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "height": "37",
+  "start_date": "1989",
+  "building:colour": "#E8E1D9",
+  "roof:shape": "flat",
+  "wikidata": "Q952714",
+  "wikipedia": "en:461 Fifth Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/289755411",
+   "poly": [
+    [
+     -9.36,
+     -15.0
+    ],
+    [
+     -7.56,
+     -8.9
+    ],
+    [
+     -3.63,
+     -6.77
+    ],
+    [
+     2.48,
+     -8.57
+    ]
+   ],
+   "top": 113.0,
+   "min": 0.0,
+   "areaM2": 40,
+   "roof_shape": "skillion",
+   "roof_height": "8",
+   "roof_colour": "#B8C5B1",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/289755412",
+   "poly": [
+    [
+     -15.8,
+     -3.23
+    ],
+    [
+     -9.69,
+     -5.02
+    ],
+    [
+     -5.76,
+     -2.88
+    ],
+    [
+     -3.96,
+     3.2
+    ]
+   ],
+   "top": 113.0,
+   "min": 0.0,
+   "areaM2": 40,
+   "roof_shape": "skillion",
+   "roof_height": "8",
+   "roof_colour": "#B8C5B1",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/289755413",
+   "poly": [
+    [
+     -3.96,
+     3.2
+    ],
+    [
+     -5.76,
+     -2.88
+    ],
+    [
+     -3.63,
+     -6.77
+    ],
+    [
+     2.48,
+     -8.57
+    ]
+   ],
+   "top": 113.0,
+   "min": 0.0,
+   "areaM2": 40,
+   "roof_shape": "skillion",
+   "roof_height": "8",
+   "roof_colour": "#B8C5B1",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/289755415",
+   "poly": [
+    [
+     -15.8,
+     -3.23
+    ],
+    [
+     -9.69,
+     -5.02
+    ],
+    [
+     -7.56,
+     -8.9
+    ],
+    [
+     -9.36,
+     -15.0
+    ]
+   ],
+   "top": 113.0,
+   "min": 0.0,
+   "areaM2": 40,
+   "roof_shape": "skillion",
+   "roof_height": "8",
+   "roof_colour": "#B8C5B1",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/289755410",
+   "poly": [
+    [
+     -9.95,
+     -17.02
+    ],
+    [
+     -7.94,
+     -15.92
+    ],
+    [
+     2.56,
+     -10.22
+    ],
+    [
+     4.52,
+     -9.16
+    ],
+    [
+     3.06,
+     -6.52
+    ],
+    [
+     -1.9,
+     2.58
+    ],
+    [
+     -3.35,
+     5.22
+    ],
+    [
+     -5.35,
+     4.15
+    ],
+    [
+     -15.93,
+     -1.61
+    ],
+    [
+     -17.82,
+     -2.64
+    ],
+    [
+     -16.32,
+     -5.37
+    ],
+    [
+     -11.39,
+     -14.39
+    ]
+   ],
+   "top": 105.0,
+   "min": 0.0,
+   "areaM2": 270,
+   "roof_shape": "flat",
+   "colour": "#E8E1D9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289755406",
+   "poly": [
+    [
+     -6.55,
+     -16.64
+    ],
+    [
+     -4.38,
+     -16.09
+    ],
+    [
+     -2.26,
+     -15.24
+    ],
+    [
+     -0.53,
+     -14.3
+    ],
+    [
+     1.11,
+     -13.1
+    ],
+    [
+     2.5,
+     -11.71
+    ],
+    [
+     3.01,
+     -11.0
+    ],
+    [
+     2.56,
+     -10.22
+    ],
+    [
+     -7.94,
+     -15.92
+    ],
+    [
+     -7.47,
+     -16.73
+    ]
+   ],
+   "top": 102.0,
+   "min": 0.0,
+   "areaM2": 21,
+   "roof_shape": "flat",
+   "colour": "#E8E1D9",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289755407",
+   "poly": [
+    [
+     -6.72,
+     4.87
+    ],
+    [
+     -8.89,
+     4.3
+    ],
+    [
+     -11.01,
+     3.46
+    ],
+    [
+     -12.73,
+     2.51
+    ],
+    [
+     -14.37,
+     1.3
+    ],
+    [
+     -15.75,
+     -0.09
+    ],
+    [
+     -16.35,
+     -0.84
+    ],
+    [
+     -15.93,
+     -1.61
+    ],
+    [
+     -5.35,
+     4.15
+    ],
+    [
+     -5.79,
+     4.96
+    ]
+   ],
+   "top": 102.0,
+   "min": 0.0,
+   "areaM2": 21,
+   "roof_shape": "flat",
+   "colour": "#E8E1D9",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289755408",
+   "poly": [
+    [
+     4.54,
+     -5.72
+    ],
+    [
+     4.39,
+     -5.12
+    ],
+    [
+     4.01,
+     -3.58
+    ],
+    [
+     3.16,
+     -1.47
+    ],
+    [
+     2.21,
+     0.25
+    ],
+    [
+     1.0,
+     1.89
+    ],
+    [
+     0.01,
+     2.9
+    ],
+    [
+     -0.44,
+     3.37
+    ],
+    [
+     -1.9,
+     2.58
+    ],
+    [
+     3.06,
+     -6.52
+    ]
+   ],
+   "top": 102.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "roof_shape": "flat",
+   "colour": "#E8E1D9",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289755417",
+   "poly": [
+    [
+     -17.82,
+     -6.18
+    ],
+    [
+     -17.25,
+     -8.34
+    ],
+    [
+     -16.4,
+     -10.45
+    ],
+    [
+     -15.45,
+     -12.16
+    ],
+    [
+     -14.23,
+     -13.8
+    ],
+    [
+     -12.85,
+     -15.17
+    ],
+    [
+     -11.39,
+     -14.39
+    ],
+    [
+     -16.32,
+     -5.37
+    ]
+   ],
+   "top": 102.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "roof_shape": "flat",
+   "colour": "#E8E1D9",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289755409",
+   "poly": [
+    [
+     13.28,
+     -0.4
+    ],
+    [
+     12.02,
+     1.92
+    ],
+    [
+     8.86,
+     7.77
+    ],
+    [
+     0.67,
+     3.32
+    ],
+    [
+     0.01,
+     2.9
+    ],
+    [
+     1.0,
+     1.89
+    ],
+    [
+     2.21,
+     0.25
+    ],
+    [
+     3.16,
+     -1.47
+    ],
+    [
+     4.01,
+     -3.58
+    ],
+    [
+     4.39,
+     -5.12
+    ],
+    [
+     5.26,
+     -4.74
+    ]
+   ],
+   "top": 97.0,
+   "min": 0.0,
+   "areaM2": 89,
+   "roof_shape": "flat",
+   "colour": "#E8E1D9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289755416",
+   "poly": [
+    [
+     -15.93,
+     -1.61
+    ],
+    [
+     -16.35,
+     -0.84
+    ],
+    [
+     -16.93,
+     0.24
+    ],
+    [
+     -21.17,
+     -2.07
+    ],
+    [
+     -18.67,
+     -6.65
+    ],
+    [
+     -17.82,
+     -6.18
+    ],
+    [
+     -16.32,
+     -5.37
+    ],
+    [
+     -17.82,
+     -2.64
+    ]
+   ],
+   "top": 97.0,
+   "min": 0.0,
+   "areaM2": 18,
+   "roof_shape": "flat",
+   "colour": "#E8E1D9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289755418",
+   "poly": [
+    [
+     -7.94,
+     -15.92
+    ],
+    [
+     -7.47,
+     -16.73
+    ],
+    [
+     -6.93,
+     -17.75
+    ],
+    [
+     -11.17,
+     -20.06
+    ],
+    [
+     -13.64,
+     -15.61
+    ],
+    [
+     -12.85,
+     -15.17
+    ],
+    [
+     -11.39,
+     -14.39
+    ],
+    [
+     -9.95,
+     -17.02
+    ]
+   ],
+   "top": 97.0,
+   "min": 0.0,
+   "areaM2": 18,
+   "roof_shape": "flat",
+   "colour": "#E8E1D9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289755419",
+   "poly": [
+    [
+     2.56,
+     -10.22
+    ],
+    [
+     3.01,
+     -11.0
+    ],
+    [
+     3.56,
+     -12.06
+    ],
+    [
+     7.92,
+     -9.66
+    ],
+    [
+     5.26,
+     -4.74
+    ],
+    [
+     4.39,
+     -5.12
+    ],
+    [
+     4.54,
+     -5.72
+    ],
+    [
+     3.06,
+     -6.52
+    ],
+    [
+     4.52,
+     -9.16
+    ]
+   ],
+   "top": 97.0,
+   "min": 0.0,
+   "areaM2": 19,
+   "roof_shape": "flat",
+   "colour": "#E8E1D9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/289755420",
+   "poly": [
+    [
+     -5.35,
+     4.15
+    ],
+    [
+     -5.79,
+     4.96
+    ],
+    [
+     -6.34,
+     5.96
+    ],
+    [
+     -2.11,
+     8.27
+    ],
+    [
+     0.67,
+     3.32
+    ],
+    [
+     0.01,
+     2.9
+    ],
+    [
+     -0.44,
+     3.37
+    ],
+    [
+     -1.9,
+     2.58
+    ],
+    [
+     -3.35,
+     5.22
+    ]
+   ],
+   "top": 97.0,
+   "min": 0.0,
+   "areaM2": 18,
+   "roof_shape": "flat",
+   "colour": "#E8E1D9",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/265424383",
+   "poly": [
+    [
+     8.29,
+     -10.32
+    ],
+    [
+     7.92,
+     -9.66
+    ],
+    [
+     5.26,
+     -4.74
+    ],
+    [
+     13.28,
+     -0.4
+    ],
+    [
+     12.02,
+     1.92
+    ],
+    [
+     8.86,
+     7.77
+    ],
+    [
+     0.67,
+     3.32
+    ],
+    [
+     -2.11,
+     8.27
+    ],
+    [
+     -5.32,
+     13.84
+    ],
+    [
+     -24.62,
+     3.39
+    ],
+    [
+     -24.08,
+     2.41
+    ],
+    [
+     -24.95,
+     1.95
+    ],
+    [
+     -25.64,
+     1.15
+    ],
+    [
+     -25.95,
+     0.65
+    ],
+    [
+     -26.39,
+     -0.44
+    ],
+    [
+     -26.59,
+     -1.61
+    ],
+    [
+     -26.52,
+     -2.85
+    ],
+    [
+     -25.88,
+     -4.03
+    ],
+    [
+     -26.85,
+     -4.55
+    ],
+    [
+     -16.43,
+     -23.74
+    ],
+    [
+     -11.48,
+     -21.03
+    ],
+    [
+     -9.49,
+     -19.95
+    ],
+    [
+     -2.16,
+     -16.0
+    ]
+   ],
+   "top": 37.0,
+   "min": 0.0,
+   "areaM2": 845,
+   "roof_shape": "flat",
+   "colour": "#E8E1D9",
+   "roof_material": "concrete",
+   "name": "461 Fifth Avenue"
+  },
+  {
+   "osm": "way/289755414",
+   "poly": [
+    [
+     -7.76,
+     -9.58
+    ],
+    [
+     -2.96,
+     -6.97
+    ],
+    [
+     -5.56,
+     -2.21
+    ],
+    [
+     -10.37,
+     -4.83
+    ]
+   ],
+   "top": 114.6,
+   "min": 113.0,
+   "areaM2": 30,
+   "roof_shape": "flat",
+   "colour": "#B8C5B1",
+   "material": "copper",
+   "roof_colour": "#B8C5B1",
+   "roof_material": "copper"
+  }
+ ],
+ "partsCoverage": 1.43,
+ "partsTopM": 114.6,
+ "wikidata": {
+  "id": "Q952714",
+  "label": "461 Fifth Avenue",
+  "description": "skyscraper in New York City",
+  "floors": [
+   28
+  ],
+  "year": "1989",
+  "images": [
+   "461-5th-Bisanz.jpg"
+  ],
+  "enwiki": "461 Fifth Avenue"
+ },
+ "wikipedia": {
+  "title": "461 Fifth Avenue",
+  "infoboxImage": "461-5th-Bisanz.jpg",
+  "infobox": {
+   "architect": "Skidmore, Owings & Merrill",
+   "floor_count": "28",
+   "antenna_spire": "|roof =",
+   "completion_date": "1989"
+  },
+  "lead": "461 Fifth Avenue is a 28-story skyscraper in Midtown Manhattan, New York City, at the northeast corner of Fifth Avenue and 40th Street. The building was constructed in 1988 by the Mitsui Fudosan development group and designed by Skidmore, Owings & Merrill.",
+  "sections": {
+   "Architecture": "The building uses modern materials, creating a stone-finish look, as well as a setback at the base, which is at the same height as older buildings in the neighborhood. The building is also noted architecturally for its combination of a 10-story 19th-century base, which mirrors nearby older buildings, and an 18-story post-modern tower.\nThe exterior uses a pre-cast concrete finish to mimic the appearance of limestone and has a copper mansard roof similar to other buildings in the area."
+  }
+ },
+ "heights": {
+  "layout": 98.5,
+  "osm": 37.0,
+  "parts": 114.6
+ }
+}

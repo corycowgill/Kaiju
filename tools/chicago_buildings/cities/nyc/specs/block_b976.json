@@ -1,0 +1,56 @@
+{
+ "id": "block_b976",
+ "building": "b976",
+ "name": "108 West 39th Street",
+ "address": "108 West 39th Street",
+ "replaces": [
+  "b976"
+ ],
+ "heightM": 62.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b89a78",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.5,
+     30.5
+    ],
+    [
+     24.0,
+     -20.0
+    ],
+    [
+     4.0,
+     -31.5
+    ],
+    [
+     -10.0,
+     -5.5
+    ],
+    [
+     0.0,
+     -0.5
+    ],
+    [
+     -14.5,
+     26.0
+    ]
+   ],
+   "min": 0,
+   "top": 62.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265301723"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

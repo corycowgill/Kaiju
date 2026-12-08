@@ -1,0 +1,70 @@
+{
+ "id": "manhattan_center",
+ "building": "b1259",
+ "name": "Manhattan Center",
+ "address": "311 West 34th Street",
+ "replaces": [
+  "b1259"
+ ],
+ "heightM": 45.7,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     31.5,
+     -17.0
+    ],
+    [
+     -2.0,
+     -35.5
+    ],
+    [
+     -13.0,
+     -16.5
+    ],
+    [
+     -10.5,
+     -15.0
+    ],
+    [
+     -20.0,
+     3.0
+    ],
+    [
+     -22.5,
+     7.0
+    ],
+    [
+     -25.0,
+     5.5
+    ],
+    [
+     -31.5,
+     16.5
+    ],
+    [
+     2.5,
+     35.5
+    ]
+   ],
+   "min": 0,
+   "top": 45.7
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/287686136",
+  "Wikidata Q3844593",
+  "Wikipedia: Manhattan Center"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

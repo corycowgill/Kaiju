@@ -1,0 +1,490 @@
+{
+ "building": "b106",
+ "name": "Mercantile Building",
+ "osmRef": "way/265424438",
+ "layout": {
+  "xz": [
+   30.2,
+   221.1
+  ],
+  "heightM": 188.5,
+  "levels": 52,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    24.0,
+    -21.5
+   ],
+   [
+    5.0,
+    -32.0
+   ],
+   [
+    -24.5,
+    21.0
+   ],
+   [
+    -5.0,
+    31.5
+   ]
+  ],
+  "areaM2": 1327
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Mercantile Building",
+  "building": "yes",
+  "start_date": "1929",
+  "wikidata": "Q3756931",
+  "wikipedia": "en:10 East 40th Street"
+ },
+ "parts": [
+  {
+   "osm": "way/286248798",
+   "poly": [
+    [
+     11.8,
+     -5.99
+    ],
+    [
+     -0.97,
+     17.16
+    ],
+    [
+     -13.43,
+     10.35
+    ],
+    [
+     -0.67,
+     -12.82
+    ]
+   ],
+   "top": 189.0,
+   "min": 0.0,
+   "areaM2": 376,
+   "roof_shape": "hipped",
+   "roof_height": "10",
+   "colour": "#C5B3A5",
+   "roof_material": "copper"
+  },
+  {
+   "osm": "way/286248801",
+   "poly": [
+    [
+     12.62,
+     -6.23
+    ],
+    [
+     -0.73,
+     17.99
+    ],
+    [
+     -14.25,
+     10.58
+    ],
+    [
+     -0.9,
+     -13.63
+    ]
+   ],
+   "top": 179.0,
+   "min": 0.0,
+   "areaM2": 426,
+   "roof_shape": "flat",
+   "colour": "#C5B3A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286248795",
+   "poly": [
+    [
+     14.52,
+     -6.78
+    ],
+    [
+     -0.18,
+     19.87
+    ],
+    [
+     -16.15,
+     11.13
+    ],
+    [
+     -1.45,
+     -15.53
+    ]
+   ],
+   "top": 170.0,
+   "min": 0.0,
+   "areaM2": 554,
+   "roof_shape": "flat",
+   "colour": "#C5B3A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286248793",
+   "poly": [
+    [
+     15.88,
+     -7.18
+    ],
+    [
+     0.22,
+     21.23
+    ],
+    [
+     -17.51,
+     11.52
+    ],
+    [
+     -1.85,
+     -16.88
+    ]
+   ],
+   "top": 145.0,
+   "min": 0.0,
+   "areaM2": 656,
+   "roof_shape": "flat",
+   "colour": "#C5B3A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286248807",
+   "poly": [
+    [
+     16.98,
+     -7.18
+    ],
+    [
+     0.8,
+     22.11
+    ],
+    [
+     -18.58,
+     11.47
+    ],
+    [
+     -2.38,
+     -17.81
+    ],
+    [
+     -1.44,
+     -17.29
+    ],
+    [
+     15.97,
+     -7.73
+    ]
+   ],
+   "top": 140.0,
+   "min": 0.0,
+   "areaM2": 739,
+   "roof_shape": "flat",
+   "colour": "#C5B3A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286248796",
+   "poly": [
+    [
+     -1.44,
+     -17.29
+    ],
+    [
+     0.2,
+     -20.27
+    ],
+    [
+     17.61,
+     -10.71
+    ],
+    [
+     15.97,
+     -7.73
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 68,
+   "roof_shape": "flat",
+   "colour": "#C5B3A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286248797",
+   "poly": [
+    [
+     -18.58,
+     11.47
+    ],
+    [
+     -19.17,
+     12.52
+    ],
+    [
+     0.22,
+     23.16
+    ],
+    [
+     0.8,
+     22.11
+    ]
+   ],
+   "top": 85.0,
+   "min": 0.0,
+   "areaM2": 27,
+   "roof_shape": "flat",
+   "colour": "#C5B3A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286248805",
+   "poly": [
+    [
+     0.2,
+     -20.27
+    ],
+    [
+     -0.3,
+     -20.55
+    ],
+    [
+     1.25,
+     -23.36
+    ],
+    [
+     19.56,
+     -13.3
+    ],
+    [
+     18.01,
+     -10.49
+    ],
+    [
+     17.61,
+     -10.71
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 67,
+   "roof_shape": "flat",
+   "colour": "#C5B3A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286248800",
+   "poly": [
+    [
+     -19.17,
+     12.52
+    ],
+    [
+     -22.26,
+     18.11
+    ],
+    [
+     -2.86,
+     28.75
+    ],
+    [
+     0.22,
+     23.16
+    ]
+   ],
+   "top": 65.0,
+   "min": 0.0,
+   "areaM2": 141,
+   "roof_shape": "flat",
+   "colour": "#C5B3A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286248792",
+   "poly": [
+    [
+     -1.44,
+     -17.29
+    ],
+    [
+     -2.38,
+     -17.81
+    ],
+    [
+     3.34,
+     -28.22
+    ],
+    [
+     22.76,
+     -17.67
+    ],
+    [
+     16.98,
+     -7.18
+    ],
+    [
+     15.97,
+     -7.73
+    ],
+    [
+     17.61,
+     -10.71
+    ],
+    [
+     18.01,
+     -10.49
+    ],
+    [
+     19.56,
+     -13.3
+    ],
+    [
+     1.25,
+     -23.36
+    ],
+    [
+     -0.3,
+     -20.55
+    ],
+    [
+     0.2,
+     -20.27
+    ]
+   ],
+   "top": 60.0,
+   "min": 0.0,
+   "areaM2": 129,
+   "roof_shape": "flat",
+   "colour": "#C5B3A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286248794",
+   "poly": [
+    [
+     -22.26,
+     18.11
+    ],
+    [
+     -23.31,
+     20.03
+    ],
+    [
+     -3.93,
+     30.66
+    ],
+    [
+     -2.86,
+     28.75
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 48,
+   "roof_shape": "flat",
+   "colour": "#C5B3A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286248802",
+   "poly": [
+    [
+     -23.31,
+     20.03
+    ],
+    [
+     -24.36,
+     21.97
+    ],
+    [
+     -5.01,
+     32.66
+    ],
+    [
+     -3.93,
+     30.66
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 50,
+   "roof_shape": "flat",
+   "colour": "#C5B3A5",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/286248803",
+   "poly": [
+    [
+     3.34,
+     -28.22
+    ],
+    [
+     5.02,
+     -31.28
+    ],
+    [
+     24.37,
+     -20.6
+    ],
+    [
+     23.76,
+     -19.5
+    ],
+    [
+     22.76,
+     -17.67
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 76,
+   "roof_shape": "flat",
+   "colour": "#C5B3A5",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 2.53,
+ "partsTopM": 189.0,
+ "wikidata": {
+  "id": "Q3756931",
+  "label": "10 East 40th Street",
+  "description": "skyscraper in New York City",
+  "heightM": [
+   192.0
+  ],
+  "floors": [
+   48
+  ],
+  "year": "1929",
+  "images": [
+   "10 E 40th Street NYC.jpg"
+  ],
+  "commonsCategory": "10 East 40th Street",
+  "enwiki": "10 East 40th Street"
+ },
+ "wikipedia": {
+  "title": "10 East 40th Street",
+  "infoboxImage": "10 E 40th St New York City 2024.jpg",
+  "infobox": {
+   "architect": "| architecture_firm = Ludlow and Peabody",
+   "architecture_firm": "Ludlow and Peabody",
+   "architectural_style": "Renaissance Revival",
+   "floor_count": "48",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "1929"
+  },
+  "lead": "10 East 40th Street or the Mercantile Building is a skyscraper on 40th Street in Midtown Manhattan, New York City. It is located in the middle of the block between Fifth and Madison avenues, extending south to 39th Street. Designed by Ludlow and Peabody and built by Jesse H. Jones, it was finished in 1929 and is an example of Renaissance Revival architecture. When it was built, it was the fourth-tallest tower in the world.\n\nIt is high, with 48 floors, and contains of office or mixed-use space.",
+  "sections": {
+   "Last building on the direct current grid": "On November 14, 2007, the building became the final site to be removed from Thomas Edison's original direct current grid in New York City.\nThe building was completed in 1929 when 90 percent of the electricity in lower Manhattan was direct current. In that year New York Edison announced plans that it was going to convert the entire system to alternating current. The last 2 rotary converter substations generating direct current (at West 26th and West 39th Street) were retired in 1977 and the DC conversions were handled by solid-state rectifier units. The 2007 event shifted the responsibility for providing the conversion from Con Edison to the building via a local converter. Many of the buildings built in 1929 and before still use direct current with the local converter – most notably for elevators. The New York City Subway's third rail electric system is still direct current (with the Metropolitan Transportation Authority providing the local converters from AC to DC."
+  }
+ },
+ "heights": {
+  "layout": 188.5,
+  "parts": 189.0,
+  "wikidata": 192.0
+ }
+}

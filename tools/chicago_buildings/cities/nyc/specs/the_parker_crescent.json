@@ -1,0 +1,68 @@
+{
+ "id": "the_parker_crescent",
+ "building": "b934",
+ "name": "The Parker Crescent",
+ "address": "225 East 36th Street",
+ "replaces": [
+  "b934"
+ ],
+ "heightM": 58.1,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e4e0d6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     29.0,
+     -2.5
+    ],
+    [
+     20.0,
+     -7.5
+    ],
+    [
+     1.5,
+     -11.0
+    ],
+    [
+     -13.5,
+     -8.5
+    ],
+    [
+     -28.5,
+     0.0
+    ],
+    [
+     -28.5,
+     1.5
+    ],
+    [
+     -13.5,
+     10.5
+    ],
+    [
+     3.5,
+     7.0
+    ],
+    [
+     20.0,
+     13.5
+    ]
+   ],
+   "min": 0,
+   "top": 58.1
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265416880"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

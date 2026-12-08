@@ -1,0 +1,91 @@
+{
+ "building": "b776",
+ "name": "The Redbury New York",
+ "osmRef": "way/265040104",
+ "layout": {
+  "xz": [
+   -27.3,
+   371.4
+  ],
+  "heightM": 66.0,
+  "levels": 18,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -9.5,
+    -39.5
+   ],
+   [
+    -39.0,
+    14.0
+   ],
+   [
+    -7.5,
+    31.0
+   ],
+   [
+    12.5,
+    31.0
+   ],
+   [
+    35.5,
+    -11.0
+   ],
+   [
+    37.0,
+    -10.0
+   ],
+   [
+    39.0,
+    -13.5
+   ]
+  ],
+  "areaM2": 3181
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Redbury New York",
+  "addr:housenumber": "29",
+  "addr:street": "East 29th Street",
+  "building": "hotel",
+  "height": "49.0",
+  "wikidata": "Q6774600",
+  "wikipedia": "en:Martha Washington Hotel",
+  "website": "https://redburynyc.com/",
+  "amenity": "social_facility"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6774600",
+  "label": "The Redbury New York",
+  "description": "historic hotel in midtown Manhattan, New York City",
+  "year": "1903",
+  "architect": [
+   "Robert W. Gibson"
+  ],
+  "images": [
+   "Hotel Thirty Thirty street level facade.jpg"
+  ],
+  "commonsCategory": "Martha Washington Hotel",
+  "enwiki": "Martha Washington Hotel"
+ },
+ "wikipedia": {
+  "title": "Martha Washington Hotel",
+  "infoboxImage": "Hotel Thirty Thirty street level facade.jpg",
+  "infobox": {
+   "architect": "Robert W. Gibson",
+   "architectural_style": "Renaissance Revival",
+   "floor_count": "13"
+  },
+  "lead": "on in the Renaissance Revival style for the Women's Hotel Company. The hotel's namesake, Martha Washington, was the first First Lady of the United States. It is a designated city landmark.\nThe facade is largely made of brick and stone and contains classical design elements such as brackets, dentils, ornate lintels, quoins, and rustication. On 29th and 30th Streets, the facade is divided vertically into seven bays and horizontally into a two-story base and ten-story upper section, with a recessed top floor. The lower two stories originally contained amenity areas for guests, including a lobby, dining rooms, reception rooms, and ballroom. Generally, men were only permitted to enter the ground-level spaces and some of the second-story spaces. The upper stories originally contained 200 short-term guest rooms and 400 long-term residences, which were downsized to 250 hotel rooms by the 2020s.\nThe Woman's Hotel Company was established in 1897 and sought to identify a site and raise money over the following four years. Construction began in mid-1901, and the Martha Washington Hotel opened on March 1, 1903, as a hotel and a long-term residence. Though there was initially high demand for the rooms, the hotel struggled, leading its owners to lease it out in 1907. The Manger family operated the Martha Washington from 1920 to 1948, and the Sillins Hotel Corporation operated the hotel from 1950 to 1997. The hotel was converted to a mixed-sex tourist hotel in 1998 and, after a renovation, was renamed the Thirty Thirty in 2000. The hotel was further renovated in 2011, 2014, 2016, and 2019, undergoing several name and ownership changes during that decade. As The Redbury New York, it saw decreased patronage during the COVID-19 pandemic and became a temporary shelter for migrants in 2023.",
+  "sections": {
+   "Architecture": "The Martha Washington Hotel was designed by architect Robert W. Gibson in the Renaissance Revival style. At the time of the hotel's construction in the early 1900s, many hotels were being built with classical architectural features because they had been designed by architects trained in Europe. Gibson, who had trained in England, incorporated classical elements such as brackets, dentils, ornate lintels, quoins, and rustication into the design.",
+   "Facade": "The two primary elevations of the facade, on 29th Street to the south and 30th Street to the north, are very similar to one another. Both elevations rise twelve stories from the ground and are divided vertically into seven bays; the top stories are recessed from the street. The western elevation is partially visible and is made of plain brick with one-over-one sash windows, a recessed exterior light court, and a metal-sheathed section near the top."
+  }
+ },
+ "heights": {
+  "layout": 66.0,
+  "osm": 49.0
+ }
+}

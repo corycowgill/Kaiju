@@ -1,0 +1,48 @@
+{
+ "id": "the_michelangelo_new_york",
+ "building": "b681",
+ "name": "The Michelangelo New York",
+ "address": "152 West 51st Street",
+ "replaces": [
+  "b681"
+ ],
+ "heightM": 72.3,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#d8d2c4",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     66.5,
+     2.5
+    ],
+    [
+     -37.5,
+     -55.5
+    ],
+    [
+     -67.0,
+     -2.0
+    ],
+    [
+     37.0,
+     55.5
+    ]
+   ],
+   "min": 0,
+   "top": 72.3
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266170798"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

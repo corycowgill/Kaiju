@@ -1,0 +1,136 @@
+{
+ "id": "the_mark",
+ "building": "b1342",
+ "name": "The Mark",
+ "address": "25 East 77th Street",
+ "replaces": [
+  "b1342"
+ ],
+ "heightM": 42.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -36.0,
+     -4.0
+    ],
+    [
+     -13.5,
+     8.5
+    ],
+    [
+     -14.5,
+     10.0
+    ],
+    [
+     22.0,
+     29.5
+    ],
+    [
+     37.0,
+     2.5
+    ],
+    [
+     23.0,
+     -5.0
+    ],
+    [
+     20.0,
+     0.0
+    ],
+    [
+     10.5,
+     -5.0
+    ],
+    [
+     11.5,
+     -7.5
+    ],
+    [
+     3.5,
+     -12.0
+    ],
+    [
+     2.0,
+     -9.0
+    ],
+    [
+     -2.5,
+     -11.5
+    ],
+    [
+     -5.0,
+     -7.0
+    ],
+    [
+     -9.5,
+     -9.5
+    ],
+    [
+     -5.5,
+     -17.0
+    ],
+    [
+     -7.5,
+     -18.0
+    ],
+    [
+     -12.0,
+     -10.5
+    ],
+    [
+     -14.0,
+     -11.5
+    ],
+    [
+     -12.0,
+     -15.0
+    ],
+    [
+     -16.5,
+     -18.0
+    ],
+    [
+     -12.5,
+     -25.0
+    ],
+    [
+     -17.0,
+     -27.5
+    ],
+    [
+     -23.0,
+     -17.0
+    ],
+    [
+     -24.5,
+     -18.0
+    ],
+    [
+     -21.5,
+     -24.0
+    ],
+    [
+     -24.0,
+     -25.5
+    ]
+   ],
+   "min": 0,
+   "top": 42.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266899063"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

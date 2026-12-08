@@ -1,0 +1,58 @@
+{
+ "id": "fuller_building",
+ "building": "b191",
+ "name": "Fuller Building",
+ "address": "",
+ "replaces": [
+  "b191"
+ ],
+ "heightM": 150.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     12.5,
+     -8.0
+    ],
+    [
+     11.0,
+     -4.5
+    ],
+    [
+     -15.5,
+     -19.5
+    ],
+    [
+     -26.5,
+     0.0
+    ],
+    [
+     13.5,
+     22.0
+    ],
+    [
+     26.5,
+     -0.5
+    ]
+   ],
+   "min": 0,
+   "top": 150.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265345340",
+  "Wikidata Q153116",
+  "Wikipedia: Fuller Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,79 @@
+{
+ "id": "the_rushmore",
+ "building": "b287",
+ "name": "The Rushmore",
+ "address": "80 Riverside Boulevard",
+ "replaces": [
+  "b287"
+ ],
+ "heightM": 144.9,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6f8a98",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     41.0,
+     -11.5
+    ],
+    [
+     -4.5,
+     -37.0
+    ],
+    [
+     -44.5,
+     10.0
+    ],
+    [
+     -36.0,
+     14.5
+    ],
+    [
+     -34.0,
+     11.5
+    ],
+    [
+     -26.5,
+     17.5
+    ],
+    [
+     -28.0,
+     19.0
+    ],
+    [
+     12.5,
+     41.0
+    ],
+    [
+     20.5,
+     25.0
+    ],
+    [
+     24.0,
+     26.5
+    ],
+    [
+     35.5,
+     6.0
+    ],
+    [
+     32.5,
+     4.0
+    ]
+   ],
+   "min": 0,
+   "top": 144.9
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/3606128"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

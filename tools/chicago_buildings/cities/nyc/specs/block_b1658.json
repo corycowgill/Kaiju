@@ -1,0 +1,56 @@
+{
+ "id": "block_b1658",
+ "building": "b1658",
+ "name": "155 East 49th Street",
+ "address": "155 East 49th Street",
+ "replaces": [
+  "b1658"
+ ],
+ "heightM": 31.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#5a4b36",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     14.0,
+     -6.5
+    ],
+    [
+     0.0,
+     -14.0
+    ],
+    [
+     -8.5,
+     1.5
+    ],
+    [
+     -10.5,
+     0.5
+    ],
+    [
+     -14.0,
+     7.0
+    ],
+    [
+     1.5,
+     15.5
+    ]
+   ],
+   "min": 0,
+   "top": 31.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265884388"
+ ],
+ "review": "OSM colour #5A4B36, material brick."
+}

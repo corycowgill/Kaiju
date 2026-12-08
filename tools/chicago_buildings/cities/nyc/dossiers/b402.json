@@ -1,0 +1,72 @@
+{
+ "building": "b402",
+ "name": "Hudson 36",
+ "osmRef": "way/265282563",
+ "layout": {
+  "xz": [
+   -269.5,
+   108.7
+  ],
+  "heightM": 110.5,
+  "levels": 31,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -6.0,
+    1.5
+   ],
+   [
+    9.5,
+    -26.0
+   ],
+   [
+    3.0,
+    -29.5
+   ],
+   [
+    -13.5,
+    -3.0
+   ],
+   [
+    -10.5,
+    -1.0
+   ],
+   [
+    -12.5,
+    2.5
+   ],
+   [
+    -16.0,
+    0.0
+   ],
+   [
+    -26.5,
+    17.0
+   ],
+   [
+    -1.0,
+    31.5
+   ],
+   [
+    11.0,
+    10.0
+   ]
+  ],
+  "areaM2": 927
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hudson 36",
+  "addr:housenumber": "515",
+  "addr:street": "West 36th Street",
+  "building": "apartments",
+  "height": "140.5",
+  "building:levels": "39"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 110.5,
+  "osm": 140.5
+ }
+}

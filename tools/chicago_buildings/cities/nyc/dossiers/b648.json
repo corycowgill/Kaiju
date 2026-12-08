@@ -1,0 +1,710 @@
+{
+ "building": "b648",
+ "name": "Five Manhattan West",
+ "osmRef": "way/288878360",
+ "layout": {
+  "xz": [
+   -277.5,
+   187.6
+  ],
+  "heightM": 78.5,
+  "levels": 22,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -7.5,
+    -81.0
+   ],
+   [
+    -74.5,
+    40.5
+   ],
+   [
+    -4.0,
+    79.0
+   ],
+   [
+    4.0,
+    64.0
+   ],
+   [
+    8.0,
+    66.0
+   ],
+   [
+    51.5,
+    -13.0
+   ],
+   [
+    57.5,
+    -10.0
+   ],
+   [
+    71.5,
+    -35.0
+   ],
+   [
+    33.5,
+    -56.0
+   ],
+   [
+    36.0,
+    -61.0
+   ],
+   [
+    22.5,
+    -68.5
+   ],
+   [
+    20.5,
+    -65.5
+   ]
+  ],
+  "areaM2": 11812
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Five Manhattan West",
+  "alt_name": "5 Manhattan West",
+  "old_name": "Westyard Distribution Center",
+  "addr:housenumber": "450",
+  "addr:street": "West 33rd Street",
+  "building": "office",
+  "building:levels": "16",
+  "start_date": "1970",
+  "building:material": "glass",
+  "wikidata": "Q64106783",
+  "wikipedia": "en:Five Manhattan West"
+ },
+ "parts": [
+  {
+   "osm": "way/288877789",
+   "poly": [
+    [
+     -3.68,
+     -59.26
+    ],
+    [
+     -6.23,
+     -54.78
+    ],
+    [
+     -10.94,
+     -57.45
+    ],
+    [
+     -8.43,
+     -61.87
+    ],
+    [
+     -4.2,
+     -59.54
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 28,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#3A444E"
+  },
+  {
+   "osm": "way/288877791",
+   "poly": [
+    [
+     -52.22,
+     27.28
+    ],
+    [
+     -54.84,
+     31.88
+    ],
+    [
+     -55.22,
+     31.68
+    ],
+    [
+     -59.59,
+     29.27
+    ],
+    [
+     -56.94,
+     24.62
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 29,
+   "roof_shape": "flat",
+   "roof_colour": "#3A444E"
+  },
+  {
+   "osm": "way/288877792",
+   "poly": [
+    [
+     10.93,
+     58.38
+    ],
+    [
+     6.8,
+     65.82
+    ],
+    [
+     3.06,
+     63.76
+    ],
+    [
+     2.15,
+     63.26
+    ],
+    [
+     6.26,
+     55.81
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 45,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#3A444E"
+  },
+  {
+   "osm": "way/288877794",
+   "poly": [
+    [
+     57.49,
+     -25.62
+    ],
+    [
+     53.27,
+     -18.02
+    ],
+    [
+     49.47,
+     -20.11
+    ],
+    [
+     48.56,
+     -20.61
+    ],
+    [
+     52.77,
+     -28.22
+    ],
+    [
+     54.25,
+     -27.42
+    ],
+    [
+     56.31,
+     -26.27
+    ]
+   ],
+   "top": 71.0,
+   "min": 0.0,
+   "areaM2": 47,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#3A444E"
+  },
+  {
+   "osm": "way/288877781",
+   "poly": [
+    [
+     -4.2,
+     -59.54
+    ],
+    [
+     -3.56,
+     -60.7
+    ],
+    [
+     -3.16,
+     -60.49
+    ],
+    [
+     54.35,
+     -28.76
+    ],
+    [
+     54.78,
+     -28.53
+    ],
+    [
+     54.25,
+     -27.42
+    ],
+    [
+     52.77,
+     -28.22
+    ],
+    [
+     48.56,
+     -20.61
+    ],
+    [
+     53.27,
+     -18.02
+    ],
+    [
+     10.93,
+     58.38
+    ],
+    [
+     6.26,
+     55.81
+    ],
+    [
+     2.15,
+     63.26
+    ],
+    [
+     3.06,
+     63.76
+    ],
+    [
+     2.53,
+     64.79
+    ],
+    [
+     2.11,
+     64.55
+    ],
+    [
+     -55.38,
+     32.86
+    ],
+    [
+     -55.8,
+     32.62
+    ],
+    [
+     -55.22,
+     31.68
+    ],
+    [
+     -54.84,
+     31.88
+    ],
+    [
+     -52.22,
+     27.28
+    ],
+    [
+     -56.94,
+     24.62
+    ],
+    [
+     -59.59,
+     29.27
+    ],
+    [
+     -60.25,
+     28.95
+    ],
+    [
+     -59.98,
+     28.46
+    ],
+    [
+     -9.45,
+     -61.78
+    ],
+    [
+     -9.17,
+     -62.29
+    ],
+    [
+     -8.43,
+     -61.87
+    ],
+    [
+     -10.94,
+     -57.45
+    ],
+    [
+     -6.23,
+     -54.78
+    ],
+    [
+     -3.68,
+     -59.26
+    ]
+   ],
+   "top": 67.0,
+   "min": 0.0,
+   "areaM2": 7988,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "gray",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/288877782",
+   "poly": [
+    [
+     -3.56,
+     -60.7
+    ],
+    [
+     4.35,
+     -74.92
+    ],
+    [
+     4.78,
+     -74.69
+    ],
+    [
+     -3.16,
+     -60.49
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "skillion",
+   "roof_height": "37",
+   "material": "glass",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/288877783",
+   "poly": [
+    [
+     -16.62,
+     -66.37
+    ],
+    [
+     -9.17,
+     -62.29
+    ],
+    [
+     -9.45,
+     -61.78
+    ],
+    [
+     -16.89,
+     -65.91
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 5,
+   "roof_shape": "skillion",
+   "roof_height": "37",
+   "material": "glass",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/288877784",
+   "poly": [
+    [
+     -63.72,
+     46.84
+    ],
+    [
+     -55.8,
+     32.62
+    ],
+    [
+     -55.38,
+     32.86
+    ],
+    [
+     -63.32,
+     47.06
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "skillion",
+   "roof_height": "37",
+   "material": "glass",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/288877785",
+   "poly": [
+    [
+     -9.45,
+     -61.78
+    ],
+    [
+     -59.98,
+     28.46
+    ],
+    [
+     -67.06,
+     24.55
+    ],
+    [
+     -16.89,
+     -65.91
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 858,
+   "roof_shape": "skillion",
+   "roof_height": "37",
+   "material": "glass",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/288877786",
+   "poly": [
+    [
+     -67.06,
+     24.55
+    ],
+    [
+     -59.98,
+     28.46
+    ],
+    [
+     -60.25,
+     28.95
+    ],
+    [
+     -67.32,
+     25.02
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 4,
+   "roof_shape": "skillion",
+   "roof_height": "37",
+   "material": "glass",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/288877787",
+   "poly": [
+    [
+     -5.8,
+     78.78
+    ],
+    [
+     -63.32,
+     47.06
+    ],
+    [
+     -55.38,
+     32.86
+    ],
+    [
+     2.11,
+     64.55
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 1069,
+   "roof_shape": "skillion",
+   "roof_height": "37",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/288877788",
+   "poly": [
+    [
+     -5.8,
+     78.78
+    ],
+    [
+     2.11,
+     64.55
+    ],
+    [
+     2.53,
+     64.79
+    ],
+    [
+     -5.38,
+     79.02
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "skillion",
+   "roof_height": "37",
+   "material": "glass",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/288877790",
+   "poly": [
+    [
+     54.35,
+     -28.76
+    ],
+    [
+     62.27,
+     -42.99
+    ],
+    [
+     62.7,
+     -42.75
+    ],
+    [
+     61.54,
+     -40.69
+    ],
+    [
+     54.78,
+     -28.53
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 8,
+   "roof_shape": "skillion",
+   "roof_height": "37",
+   "material": "glass",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/288877793",
+   "poly": [
+    [
+     54.35,
+     -28.76
+    ],
+    [
+     -3.16,
+     -60.49
+    ],
+    [
+     4.78,
+     -74.69
+    ],
+    [
+     46.27,
+     -51.82
+    ],
+    [
+     62.27,
+     -42.99
+    ]
+   ],
+   "top": 47.0,
+   "min": 0.0,
+   "areaM2": 1069,
+   "roof_shape": "skillion",
+   "roof_height": "37",
+   "material": "glass",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/288877795",
+   "poly": [
+    [
+     -67.32,
+     25.02
+    ],
+    [
+     -75.62,
+     40.28
+    ],
+    [
+     -63.72,
+     46.84
+    ],
+    [
+     -55.8,
+     32.62
+    ],
+    [
+     -55.22,
+     31.68
+    ],
+    [
+     -59.59,
+     29.27
+    ],
+    [
+     -60.25,
+     28.95
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 238,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#3a444e"
+  },
+  {
+   "osm": "way/288877796",
+   "poly": [
+    [
+     -8.13,
+     -81.84
+    ],
+    [
+     -16.62,
+     -66.37
+    ],
+    [
+     -9.17,
+     -62.29
+    ],
+    [
+     -8.43,
+     -61.87
+    ],
+    [
+     -4.2,
+     -59.54
+    ],
+    [
+     -3.56,
+     -60.7
+    ],
+    [
+     4.35,
+     -74.92
+    ]
+   ],
+   "top": 10.0,
+   "min": 0.0,
+   "areaM2": 251,
+   "roof_shape": "flat",
+   "material": "glass",
+   "roof_colour": "#3A444E"
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 71.0,
+ "wikidata": {
+  "id": "Q64106783",
+  "label": "5 Manhattan West",
+  "description": "skyscaper in Manhattan",
+  "images": [
+   "5 Manhattan West IMG 7892 HLG.jpg"
+  ],
+  "commonsCategory": "Westyard Distribution Center",
+  "enwiki": "Five Manhattan West"
+ },
+ "wikipedia": {
+  "title": "Five Manhattan West",
+  "infoboxImage": "5 Manhattan West IMG 7892 HLG.jpg",
+  "infobox": {
+   "architect": "Davis Brody Bond",
+   "floor_count": "| construction_start_date =",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count ="
+  },
+  "lead": "Five Manhattan West is a 16-story building at 450 West 33rd Street in Hudson Yards, Manhattan, New York City. Previously known as Westyard Distribution Center, it was designed by Davis Brody Bond and opened in 1969.\n\nThe building sits above rail tracks running west from Penn Station. The portals of the North River Tunnels and Empire Connection are beneath the building."
+ },
+ "heights": {
+  "layout": 78.5,
+  "parts": 71.0
+ }
+}

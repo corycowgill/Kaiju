@@ -1,0 +1,70 @@
+{
+ "building": "b982",
+ "name": "",
+ "osmRef": "way/266212008",
+ "layout": {
+  "xz": [
+   255.6,
+   17.4
+  ],
+  "heightM": 55.5,
+  "levels": 15,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -3.0,
+    -0.5
+   ],
+   [
+    5.0,
+    -14.5
+   ],
+   [
+    -21.5,
+    -29.5
+   ],
+   [
+    -36.5,
+    -2.5
+   ],
+   [
+    22.0,
+    29.5
+   ],
+   [
+    34.5,
+    7.5
+   ],
+   [
+    18.5,
+    0.5
+   ],
+   [
+    16.0,
+    5.0
+   ],
+   [
+    5.5,
+    -1.0
+   ],
+   [
+    3.5,
+    3.0
+   ]
+  ],
+  "areaM2": 1682
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "153",
+  "addr:street": "East 57th Street",
+  "building": "yes",
+  "height": "56.1"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 55.5,
+  "osm": 56.1
+ }
+}

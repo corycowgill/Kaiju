@@ -1,0 +1,51 @@
+{
+ "building": "b325",
+ "name": "Hilton Garden Inn New York/Times Square Central",
+ "osmRef": "way/277956176",
+ "layout": {
+  "xz": [
+   -44.9,
+   140.1
+  ],
+  "heightM": 123.0,
+  "levels": 34,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -17.0,
+    7.5
+   ],
+   [
+    3.0,
+    18.5
+   ],
+   [
+    17.5,
+    -7.5
+   ],
+   [
+    -2.5,
+    -18.5
+   ]
+  ],
+  "areaM2": 680
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hilton Garden Inn New York/Times Square Central",
+  "addr:housenumber": "136",
+  "addr:street": "West 42nd Street",
+  "building": "hotel",
+  "height": "123",
+  "building:levels": "37",
+  "start_date": "2014",
+  "website": "https://www.hilton.com/en/hotels/nycssgi-hilton-garden-inn-new-york-times-square-central/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 123.0,
+  "osm": 123.0
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "id": "macmillan_building",
+ "building": "b522",
+ "name": "MacMillan Building",
+ "address": "",
+ "replaces": [
+  "b522"
+ ],
+ "heightM": 111.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "grid",
+  "wall": "#1f2023",
+  "glass": "#2c343b",
+  "mullion": 0.17,
+  "floorM": 3.8,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.93,
+     -23.1
+    ],
+    [
+     -8.55,
+     -11.21
+    ],
+    [
+     2.49,
+     -5.07
+    ],
+    [
+     -2.74,
+     4.31
+    ],
+    [
+     -6.93,
+     11.84
+    ],
+    [
+     -9.72,
+     16.99
+    ],
+    [
+     10.03,
+     27.91
+    ],
+    [
+     28.94,
+     -6.04
+    ]
+   ],
+   "min": 0.0,
+   "top": 111.0
+  },
+  {
+   "poly": [
+    [
+     -1.93,
+     -23.1
+    ],
+    [
+     0.36,
+     -27.22
+    ],
+    [
+     34.51,
+     -8.35
+    ],
+    [
+     10.22,
+     35.26
+    ],
+    [
+     -12.87,
+     22.5
+    ],
+    [
+     -11.79,
+     20.62
+    ],
+    [
+     -9.72,
+     16.99
+    ],
+    [
+     10.03,
+     27.91
+    ],
+    [
+     28.94,
+     -6.04
+    ]
+   ],
+   "min": 0.0,
+   "top": 35.0
+  },
+  {
+   "poly": [
+    [
+     -12.87,
+     22.5
+    ],
+    [
+     -15.23,
+     26.72
+    ],
+    [
+     11.3,
+     41.5
+    ],
+    [
+     40.72,
+     -11.32
+    ],
+    [
+     3.17,
+     -32.25
+    ],
+    [
+     0.36,
+     -27.22
+    ],
+    [
+     34.51,
+     -8.35
+    ],
+    [
+     10.22,
+     35.26
+    ]
+   ],
+   "min": 0.0,
+   "top": 20.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265943136"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

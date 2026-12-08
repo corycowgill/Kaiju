@@ -1,0 +1,96 @@
+{
+ "id": "german_house",
+ "building": "b1330",
+ "name": "German House",
+ "address": "871 United Nations Plaza",
+ "replaces": [
+  "b1330"
+ ],
+ "heightM": 42.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a59188",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -34.0,
+     -9.5
+    ],
+    [
+     -7.0,
+     5.5
+    ],
+    [
+     -3.5,
+     0.5
+    ],
+    [
+     7.5,
+     5.5
+    ],
+    [
+     6.0,
+     12.0
+    ],
+    [
+     0.0,
+     23.5
+    ],
+    [
+     8.0,
+     28.0
+    ],
+    [
+     9.0,
+     32.0
+    ],
+    [
+     18.5,
+     37.5
+    ],
+    [
+     29.5,
+     17.5
+    ],
+    [
+     28.0,
+     15.5
+    ],
+    [
+     34.0,
+     4.5
+    ],
+    [
+     37.5,
+     4.0
+    ],
+    [
+     41.0,
+     -2.5
+    ],
+    [
+     1.5,
+     -26.0
+    ],
+    [
+     -19.0,
+     -36.0
+    ]
+   ],
+   "min": 0,
+   "top": 42.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265490482"
+ ],
+ "review": "OSM colour #A59188, material glass."
+}

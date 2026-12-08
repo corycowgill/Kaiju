@@ -1,0 +1,118 @@
+{
+ "id": "block_b995",
+ "building": "b995",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b995"
+ ],
+ "heightM": 54.5,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc4a8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -41.03,
+     -9.04
+    ],
+    [
+     28.42,
+     29.67
+    ],
+    [
+     30.8,
+     25.38
+    ],
+    [
+     34.78,
+     27.27
+    ],
+    [
+     36.7,
+     23.84
+    ],
+    [
+     32.97,
+     21.51
+    ],
+    [
+     34.41,
+     18.91
+    ],
+    [
+     36.25,
+     19.93
+    ],
+    [
+     40.24,
+     12.9
+    ],
+    [
+     38.5,
+     11.7
+    ],
+    [
+     39.2,
+     10.32
+    ],
+    [
+     2.21,
+     -10.12
+    ],
+    [
+     -21.68,
+     -23.33
+    ],
+    [
+     -30.34,
+     -28.19
+    ],
+    [
+     -31.12,
+     -26.79
+    ],
+    [
+     -32.79,
+     -27.63
+    ],
+    [
+     -36.64,
+     -20.54
+    ],
+    [
+     -35.07,
+     -19.73
+    ],
+    [
+     -36.19,
+     -17.7
+    ],
+    [
+     -39.97,
+     -19.05
+    ],
+    [
+     -42.08,
+     -15.27
+    ],
+    [
+     -38.9,
+     -12.84
+    ]
+   ],
+   "min": 0.0,
+   "top": 54.5
+  }
+ ],
+ "extras": [],
+ "sources": [],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

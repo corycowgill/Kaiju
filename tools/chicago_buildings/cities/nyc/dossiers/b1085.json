@@ -1,0 +1,95 @@
+{
+ "building": "b1085",
+ "name": "The Harmonie Club",
+ "osmRef": "way/265345372",
+ "layout": {
+  "xz": [
+   184.8,
+   -65.1
+  ],
+  "heightM": 51.5,
+  "levels": 14,
+  "heightSource": "nyc:height_roof merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -49.0,
+    -9.5
+   ],
+   [
+    -10.0,
+    12.5
+   ],
+   [
+    -5.0,
+    3.0
+   ],
+   [
+    -3.5,
+    3.5
+   ],
+   [
+    -7.5,
+    10.0
+   ],
+   [
+    0.5,
+    14.5
+   ],
+   [
+    -0.5,
+    16.5
+   ],
+   [
+    4.5,
+    19.5
+   ],
+   [
+    6.5,
+    16.0
+   ],
+   [
+    36.5,
+    32.5
+   ],
+   [
+    49.0,
+    9.5
+   ],
+   [
+    -34.0,
+    -36.5
+   ]
+  ],
+  "areaM2": 2739
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Harmonie Club",
+  "addr:housenumber": "4",
+  "addr:street": "East 60th Street",
+  "building": "yes",
+  "height": "37.6",
+  "wikidata": "Q5659343",
+  "website": "https://www.harmonieclub.org/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5659343",
+  "label": "Harmonie Club",
+  "description": "organization",
+  "images": [
+   "Harmonie Club 1905.JPG"
+  ],
+  "enwiki": "Harmonie Club"
+ },
+ "wikipedia": {
+  "title": "Harmonie Club",
+  "infoboxImage": "Harmonie Club 1905.JPG",
+  "lead": "The Harmonie Club is a private social club in New York City. Founded in 1852, the club is the second oldest social club in New York. It is located at 4 East 60th Street, in a building designed by Stanford White.\n\nThe club has EIN 13-0823740 as a 501(c)(7) Social and Recreation Clubs entity; in 2024 it claimed $11,771,443 in total revenue and total assets of $10,161,942."
+ },
+ "heights": {
+  "layout": 51.5,
+  "osm": 37.6
+ }
+}

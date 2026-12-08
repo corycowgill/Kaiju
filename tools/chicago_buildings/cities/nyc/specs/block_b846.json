@@ -1,0 +1,76 @@
+{
+ "id": "block_b846",
+ "building": "b846",
+ "name": "174 East 74th Street",
+ "address": "174 East 74th Street",
+ "replaces": [
+  "b846"
+ ],
+ "heightM": 51.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     27.0,
+     -17.5
+    ],
+    [
+     27.0,
+     -20.5
+    ],
+    [
+     3.0,
+     -32.5
+    ],
+    [
+     -0.5,
+     -26.0
+    ],
+    [
+     -2.5,
+     -27.0
+    ],
+    [
+     -13.5,
+     -7.0
+    ],
+    [
+     -2.0,
+     -1.0
+    ],
+    [
+     -8.0,
+     10.5
+    ],
+    [
+     -19.0,
+     4.5
+    ],
+    [
+     -28.0,
+     19.5
+    ],
+    [
+     -1.5,
+     34.5
+    ]
+   ],
+   "min": 0,
+   "top": 51.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266879957"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

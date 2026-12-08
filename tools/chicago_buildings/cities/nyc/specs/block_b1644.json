@@ -1,0 +1,96 @@
+{
+ "id": "block_b1644",
+ "building": "b1644",
+ "name": "211 East 67th Street",
+ "address": "211 East 67th Street",
+ "replaces": [
+  "b1644"
+ ],
+ "heightM": 38.6,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc4a8",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -44.5,
+     -40.0
+    ],
+    [
+     -48.0,
+     -34.0
+    ],
+    [
+     -46.5,
+     -33.0
+    ],
+    [
+     -52.5,
+     -22.0
+    ],
+    [
+     -54.0,
+     -23.0
+    ],
+    [
+     -58.0,
+     -15.5
+    ],
+    [
+     44.0,
+     42.0
+    ],
+    [
+     56.0,
+     19.0
+    ],
+    [
+     51.0,
+     16.5
+    ],
+    [
+     45.0,
+     24.5
+    ],
+    [
+     51.0,
+     14.5
+    ],
+    [
+     27.5,
+     3.5
+    ],
+    [
+     29.5,
+     0.5
+    ],
+    [
+     16.0,
+     -8.5
+    ],
+    [
+     3.0,
+     -16.0
+    ],
+    [
+     2.0,
+     -14.5
+    ]
+   ],
+   "min": 0,
+   "top": 38.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/266878915"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

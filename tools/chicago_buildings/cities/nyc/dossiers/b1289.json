@@ -1,0 +1,165 @@
+{
+ "building": "b1289",
+ "name": "Rockefeller Apartments",
+ "osmRef": "way/265149207",
+ "layout": {
+  "xz": [
+   105.3,
+   -7.9
+  ],
+  "heightM": 44.5,
+  "levels": 12,
+  "heightSource": "nyc:height_roof merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -33.5,
+    -5.5
+   ],
+   [
+    -15.5,
+    5.5
+   ],
+   [
+    -9.0,
+    6.5
+   ],
+   [
+    -7.5,
+    10.0
+   ],
+   [
+    -4.0,
+    10.0
+   ],
+   [
+    -2.0,
+    13.0
+   ],
+   [
+    1.5,
+    12.5
+   ],
+   [
+    10.5,
+    17.5
+   ],
+   [
+    12.0,
+    20.5
+   ],
+   [
+    15.5,
+    21.0
+   ],
+   [
+    17.5,
+    24.0
+   ],
+   [
+    23.0,
+    24.5
+   ],
+   [
+    30.5,
+    10.0
+   ],
+   [
+    24.0,
+    6.5
+   ],
+   [
+    25.5,
+    2.0
+   ],
+   [
+    7.0,
+    -8.5
+   ],
+   [
+    4.0,
+    -5.0
+   ],
+   [
+    -3.0,
+    -8.5
+   ],
+   [
+    -5.5,
+    -4.0
+   ],
+   [
+    -7.5,
+    -4.0
+   ],
+   [
+    -2.5,
+    -15.5
+   ],
+   [
+    -19.5,
+    -24.5
+   ],
+   [
+    -25.0,
+    -14.5
+   ],
+   [
+    -28.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 1303
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Rockefeller Apartments",
+  "addr:housenumber": "17",
+  "addr:street": "West 54th Street",
+  "building": "apartments",
+  "height": "41.6",
+  "building:levels": "11",
+  "wikidata": "Q107008859",
+  "wikipedia": "en:Rockefeller Apartments"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q107008859",
+  "label": "Rockefeller Apartments",
+  "description": "building in Manhattan, New York",
+  "floors": [
+   11
+  ],
+  "year": "1936",
+  "architect": [
+   "Wallace Harrison",
+   "J. André Fouilhoux"
+  ],
+  "images": [
+   "W 54th St Mar 2021 29.jpg"
+  ],
+  "commonsCategory": "Rockefeller Apartments",
+  "enwiki": "Rockefeller Apartments"
+ },
+ "wikipedia": {
+  "title": "Rockefeller Apartments",
+  "infoboxImage": "W 54th St Mar 2021 29.jpg",
+  "infobox": {
+   "architect": "Wallace Harrison and J. André Fouilhoux",
+   "architectural_style": "International Style",
+   "floor_count": "11",
+   "roof": "| floor_count = 11",
+   "completion_date": "October 1, 1936",
+   "material": "Tawny brick, glass (facade)"
+  },
+  "lead": " Rockefeller Apartments is a residential building at 17 West 54th Street and 24 West 55th Street in the Midtown Manhattan neighborhood of New York City, United States. Designed by Wallace Harrison and J. André Fouilhoux in the International Style, the Rockefeller Apartments was constructed between 1935 and 1936. The complex was originally designed with 138 apartments.\nThe apartment complex, just north of the Museum of Modern Art, was built on land left over from the construction of Rockefeller Center. The Rockefeller Apartments consists of two towers, one facing north toward 55th Street and one facing south toward 54th Street. The land under the Rockefeller Apartments had been owned by the Rockefeller family, and the architects had been involved in designing Rockefeller Center. The two towers are 11 stories and are faced with brick, with partially protruding cylindrical bays. The interior was intended to allow fifteen percent more air and natural light compared to contemporary building regulations. The ground floor contains a location of Michael's Restaurant.\nThe Rockefeller family had secretly acquired the site by the 1930s, although this was not disclosed until the plans for the apartment complex were announced in November 1935. The family had intended to remodel existing houses on the site, though they instead decided to build an apartment complex to complement Rockefeller Center, connected via an ultimately unbuilt extension of Rockefeller Plaza. The complex was fully leased by the time residents moved to the apartments in October 1936. The building was sold to the Astor family in 1945 and Henry Goelet in 1953, and it became a cooperative apartment complex in 1954. The New York City Landmarks Preservation Commission designated the complex as a city landmark in 1984.",
+  "sections": {
+   "Architecture": "The two towers comprising the Rockefeller Apartments were commissioned by Junior and his son, Nelson Rockefeller. They were designed in the International Style by Wallace Harrison and J. André Fouilhoux. The architects sought to design the apartment complex as an up-to-date model community. The general contractor was Barr, Irons & Lane Inc. Various contractors were hired for the windows, materials, elevators, floor and wall coverings, furnishings, hardware, electrical installation, plumbing, and heating and air conditioning.",
+   "Form and facade": "The complex's northern and southern towers are similar to one another. Both structures are eleven stories tall and symmetrically arranged with protruding glass-enclosed cylindrical \"bows\". The protruding bows measure deep by up to wide and extend to the sidewalk boundary on both ends. Both towers are separated from each other by a ground-floor garden. The lower nine floors of each tower occupy the same area as each other, but the tenth floor is set back on the west and east, and the eleventh floor is set back on all sides. According to the New York City Landmarks Preservation Commission (LPC), the Rockefeller Apartments' twin-tower layout may have been inspired from the work of German architect Otto Haesler, but the apartments' setback penthouses differed from Haesler's flat roofs.\nBoth facades are made of tawny-colored brick laid within tawny mortar. The bricks used in the facade are thick and were made by the Hanley Company. The facades contain steel casement windows, which are placed flush with the facade. The windows inside the bows are curved. There are no major decorative elements other than these cylindrical bows. The curved bows were glazed for two-thirds of their circumference and may have been inspired by Haesler's design for the Georgsgarten Settlement. The window frames were made by the Detroit Steel Products Company and the glass was made by the Pittsburgh Plate Glass Company.\nOn the southern tower facing 54th Street, the entrance is through two doors and contain"
+  }
+ },
+ "heights": {
+  "layout": 44.5,
+  "osm": 41.6
+ }
+}

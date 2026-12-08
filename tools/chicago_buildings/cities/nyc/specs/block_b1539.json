@@ -1,0 +1,82 @@
+{
+ "id": "block_b1539",
+ "building": "b1539",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b1539"
+ ],
+ "heightM": 32.1,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.64,
+     -15.03
+    ],
+    [
+     -24.3,
+     -1.02
+    ],
+    [
+     -38.38,
+     14.31
+    ],
+    [
+     9.39,
+     40.79
+    ],
+    [
+     24.66,
+     13.25
+    ],
+    [
+     7.73,
+     3.78
+    ],
+    [
+     10.67,
+     -2.25
+    ]
+   ],
+   "min": 0.0,
+   "top": 32.1
+  },
+  {
+   "poly": [
+    [
+     7.73,
+     3.78
+    ],
+    [
+     10.67,
+     -2.25
+    ],
+    [
+     27.89,
+     7.43
+    ],
+    [
+     24.66,
+     13.25
+    ]
+   ],
+   "min": 0.0,
+   "top": 15.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/265357864"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

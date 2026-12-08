@@ -1,0 +1,49 @@
+{
+ "building": "b730",
+ "name": "Hyatt Place",
+ "osmRef": "way/265296251",
+ "layout": {
+  "xz": [
+   -176.8,
+   120.3
+  ],
+  "heightM": 68.5,
+  "levels": 19,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    22.5,
+    -1.5
+   ],
+   [
+    -11.0,
+    -20.0
+   ],
+   [
+    -23.0,
+    1.5
+   ],
+   [
+    10.5,
+    20.0
+   ]
+  ],
+  "areaM2": 942
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hyatt Place",
+  "addr:housenumber": "350",
+  "addr:street": "West 39th Street",
+  "building": "hotel",
+  "height": "68.6",
+  "website": "https://www.hyatt.com/en-US/hotel/new-york/hyatt-place-new-york-city-times-square/nyczt",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 68.5,
+  "osm": 68.6
+ }
+}

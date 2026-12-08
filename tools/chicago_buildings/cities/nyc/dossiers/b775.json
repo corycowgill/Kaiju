@@ -1,0 +1,234 @@
+{
+ "building": "b775",
+ "name": "Manhattan House",
+ "osmRef": "way/266848635",
+ "layout": {
+  "xz": [
+   345.7,
+   -80.1
+  ],
+  "heightM": 66.0,
+  "levels": 18,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -51.0,
+    -53.0
+   ],
+   [
+    -56.0,
+    -55.5
+   ],
+   [
+    -54.5,
+    -58.0
+   ],
+   [
+    -69.5,
+    -66.5
+   ],
+   [
+    -93.0,
+    -24.0
+   ],
+   [
+    -66.5,
+    -9.0
+   ],
+   [
+    -54.5,
+    -30.5
+   ],
+   [
+    -42.0,
+    -23.5
+   ],
+   [
+    -47.5,
+    -13.5
+   ],
+   [
+    -34.5,
+    -6.0
+   ],
+   [
+    -29.0,
+    -16.0
+   ],
+   [
+    -7.0,
+    -4.0
+   ],
+   [
+    -12.5,
+    6.0
+   ],
+   [
+    1.0,
+    13.5
+   ],
+   [
+    7.0,
+    3.5
+   ],
+   [
+    28.5,
+    15.5
+   ],
+   [
+    22.5,
+    25.5
+   ],
+   [
+    36.5,
+    33.0
+   ],
+   [
+    42.0,
+    23.0
+   ],
+   [
+    57.5,
+    32.0
+   ],
+   [
+    45.5,
+    53.5
+   ],
+   [
+    69.0,
+    66.5
+   ],
+   [
+    93.0,
+    24.0
+   ],
+   [
+    77.5,
+    15.5
+   ],
+   [
+    76.0,
+    18.0
+   ],
+   [
+    73.5,
+    16.5
+   ],
+   [
+    69.5,
+    23.0
+   ],
+   [
+    49.0,
+    11.0
+   ],
+   [
+    52.5,
+    4.5
+   ],
+   [
+    38.5,
+    -3.0
+   ],
+   [
+    35.0,
+    3.5
+   ],
+   [
+    14.5,
+    -8.0
+   ],
+   [
+    18.0,
+    -14.5
+   ],
+   [
+    3.0,
+    -23.0
+   ],
+   [
+    -1.0,
+    -16.5
+   ],
+   [
+    -21.5,
+    -28.5
+   ],
+   [
+    -18.0,
+    -34.5
+   ],
+   [
+    -31.5,
+    -42.0
+   ],
+   [
+    -35.5,
+    -36.0
+   ],
+   [
+    -56.5,
+    -47.5
+   ],
+   [
+    -53.5,
+    -52.5
+   ],
+   [
+    -52.0,
+    -51.5
+   ]
+  ],
+  "areaM2": 5298
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Manhattan House",
+  "addr:housenumber": "200",
+  "addr:street": "East 66th Street",
+  "building": "apartments",
+  "height": "66.1",
+  "wikidata": "Q18619402",
+  "website": "https://en.wikipedia.org/wiki/Manhattan_House"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q18619402",
+  "label": "Manhattan House",
+  "description": "apartment building in Manhattan, New York City",
+  "year": "1951",
+  "architect": [
+   "Gordon Bunshaft"
+  ],
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "Manhattan House 65 jeh.JPG"
+  ],
+  "commonsCategory": "Manhattan House Apartments",
+  "enwiki": "Manhattan House"
+ },
+ "wikipedia": {
+  "title": "Manhattan House",
+  "infoboxImage": "Manhattan House 65 jeh.JPG",
+  "infobox": {
+   "architect": "Gordon Bunshaft of Skidmore, Owings & MerrillAlbert Mayer and Julian Whittlesey of Mayer & Whittlesey",
+   "architectural_style": "| size =",
+   "floor_count": "21",
+   "completion_date": "1951"
+  },
+  "lead": "ture is set back from both 65th and 66th Streets and only occupies about two-fifths of the lot. To allow the construction of a tall structure with fewer setbacks, New York Life donated the northern part of the site to the New York City government, and it placed a garden on the southern part. The facade is made of pale white brick. The main entrances are on the north side of the building, facing 66th Street, while there are various storefronts on Second and Third Avenues. Manhattan House contains a lobby with glass walls, as well as a basement parking garage and a roof garden. The upper stories were originally divided into five sections and contained approximately 582 apartments, each with two to seven rooms. Most of the apartments contained glass balconies, and some of the apartments included fireplaces.\nThe structure was built on the site of a 19th-century car barn, which New York Life had acquired in 1946. After various delays, New York Life began constructing the building in April 1949, and the first residents moved into Manhattan House in October 1950. Throughout the mid- and late 20th century, New York Life operated Manhattan House, renting apartments to largely middle-class tenants; its residents included Bunshaft, clarinetist Benny Goodman, and actress and later Princess of Monaco Grace Kelly. New York Life sold the building in 2005 to developer N. Richard Kalikow and investor Jeremiah W. O'Connor Jr., who converted the apartments into condominiums. The conversion project was delayed by numerous lawsuits, complaints from existing tenants, and the 2008 financial crisis. O'Connor ultimately completed the project by himself at a cost of $1.1&nbsp;billion, making it one of the most expensive condominium conversions in New York City; the last condos were sold in 2015.",
+  "sections": {
+   "Architecture": "Manhattan House was designed in the modernist style by Gordon Bunshaft of architectural firm Skidmore, Owings & Merrill (SOM), in partnership with the firm Mayer & Whittlesey, composed of Albert Mayer and Julian Whittlesey. Bunshaft, the project's lead architect, expressed doubts about the extent of Mayer & Whittlesey's involvement in the project, claiming that New York Life was not \"excited about their kind of architecture\". Bunshaft's claim conflicts with the fact that Manhattan House has many architectural features in common with Mayer & Whittlesey's design with 40 Central Park South; furthermore, New York Life had acquired the site on Mayer & Whittlesey's recommendation. Cauldwell-Wingate Company was the general contractor for the project. Chief construction engineer Richard Geoghegan; mechanical engineer Jaros, Baum & Bolles; and elevator manufacturer Otis Elevator were also involved in the building's construction.",
+   "Facade": "The facade is made of white brick. Manhattan House was one of the first in New York City to use pale white brick as the primary material in its facade. When Manhattan House was built, the New York Herald Tribune described the building as the first large apartment house to use \"full ceramic brick impervious to dirt and stain\" on its facade. The brick was glazed, which allowed dirt to wash off in the rain. There are also yellow-brick chimneys atop each of the wings.\nThe main entrances to the apartments are placed on the north side of the building, facing 66th Street, within the second-outermost sections on either end. Each of the building's two main entrances consists of a driveway and sidewalk that curves underneath the building, which in turn leads to a set of glass-and-aluminum doors. There are curved light boxes next to the driveways, as well as recessed lights mounted onto pillars next to the driveways. In addition, there are planted areas with iron fences between either driveway and the street, as well as on either side of both entrances. To the east of the eastern entrance are a stairway and ramp leading to a doctor's office; a storefront facing Second Avenue; and a planting bed with granite-block walls topped by an iron fence. Next to the western entrance is a storefront facing Third Avenue, a granite planting bed, and an iron fence.\nThe building contains several storefronts at street level, facing Second and Third Avenues. The storefronts on Second Avenue contain alumi",
+   "Influence on other buildings": "Although Manhattan House was widely praised, few developments on the Upper East Side followed its lead, largely because of the dearth of available sites in the neighborhood that occupied an entire block. Its design did inspire that of numerous other white-brick structures around New York City, including 2 Fifth Avenue, Washington Square Village, Stewart House, Imperial House, and the buildings at 215 East 68th Street and 500 East 77th Street. Goldberger wrote in 1979 that Manhattan House was \"the spiritual parent of all the white‐brick high‐rises that pollute the esthetic atmosphere of the Upper East Side\", although he said the building was the \"first distinguished piece of postwar housing in Manhattan, and in some ways it remains the best\". By 1994, Manhattan House was one of about 200 white-brick buildings in the city. Historic Districts Council director Simeon Bankoff said that, although white brick had become an overused material, \"Manhattan House is an incredibly important building, and it was really the very best of a bad lot.\" According to architectural historian Andrew Dolkart, the use of white brick also contributed to the increasing popularity of balconies at middle-class apartment buildings.\nA 1966 New York Times article credited the construction of Manhattan House, along with the Sutton Terrace development on Sutton Place, with having helped revitalize the southernmost part of the Upper East Side. Carter B. Horsley of the Times described Manhattan House as a \"pion"
+  }
+ },
+ "heights": {
+  "layout": 66.0,
+  "osm": 66.1
+ }
+}
