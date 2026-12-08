@@ -1083,10 +1083,16 @@ export class BossMech {
   }
 }
 
-// The Havoc finale's boss: a land fortress, not a bigger mech. It is slow and turns slowly;
-// its main battery only bears on what is in front of it (so flank it), its rocket racks
-// reach anywhere (each rocket marks where it will land), and its hull crushes what is
-// alongside. Below half health it fires faster and its rain grows.
+// The Havoc finale's boss: a land fortress, not a bigger mech. The hull is slow and turns
+// slowly; its twin-gun turret tracks the kaiju on its own but cannot traverse past
+// TURRET_ARC either side of the bow (so get behind it), its rocket racks reach anywhere
+// (each rocket marks where it will land), and its hull crushes what is alongside. Below half
+// health it fires faster and its rain grows.
+// The model's parts are separate nodes, posed here every frame (no clips): `turret` yaws,
+// `barrels` elevate and kick back on each shot, `rack_L` / `rack_R` raise to launch, `radar`
+// spins; `muzzle_*` and `rocket_*` are the points the shots leave from.
+const TURRET_ARC = 1.75, TURRET_RATE = 0.95;
+const _wrapPi = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 export const DREADNOUGHT_LENGTH = 36;
 const MUZ = [0.38, 0.6];
 export class Dreadnought {
@@ -1105,6 +1111,7 @@ export class Dreadnought {
     this._ripple = 0; this._rippleT = 0;   // second pair of a broadside
     this._rain = 0; this._rainT = 0;       // rockets still to launch
     this._smokeT = 0; this.overdrive = false;
+    this._turretYaw = 0; this._gunPitch = 0; this._gunKick = 0; this._rackLift = 0; this._dustT = 0; this._rumble = Math.random() * 10;
 
     const root = new THREE.Group();
     root.position.set(x, 0, z);
@@ -1119,6 +1126,12 @@ export class Dreadnought {
       tpl.position.y = -box.min.y;
       root.add(tpl);
       len = size.z * s; wid = size.x * s; tall = size.y * s;
+      const node = (n) => tpl.getObjectByName(n) || null;
+      this._turret = node('turret'); this._barrels = node('barrels'); this._radar = node('radar');
+      this._racks = [node('rack_L'), node('rack_R')].filter(Boolean);
+      if (this._barrels) this._barrelRest = this._barrels.position.z;
+      this._muzzleL = node('muzzle_L'); this._muzzleR = node('muzzle_R');
+      this._rackL = node('rocket_L'); this._rackR = node('rocket_R');
     } else {
       const armor = new THREE.MeshStandardMaterial({ color: 0x4a5148, roughness: 0.6, metalness: 0.5 });
       const hull = new THREE.Mesh(new THREE.BoxGeometry(wid, 5, len), armor);
@@ -1130,10 +1143,10 @@ export class Dreadnought {
     this.height = tall;
     const mk = (px, py, pz) => { const o = new THREE.Object3D(); o.position.set(px, py, pz); root.add(o); return o; };
     // (the model's twin barrels and its two rocket racks, as fractions of its bounds)
-    this._muzzleL = mk(-wid * 0.055, tall * MUZ[0], len * 0.49);
-    this._muzzleR = mk(wid * 0.055, tall * MUZ[0], len * 0.49);
-    this._rackL = mk(-wid * 0.34, tall * MUZ[1], -len * 0.02);
-    this._rackR = mk(wid * 0.34, tall * MUZ[1], -len * 0.02);
+    this._muzzleL ||= mk(-wid * 0.055, tall * MUZ[0], len * 0.49);
+    this._muzzleR ||= mk(wid * 0.055, tall * MUZ[0], len * 0.49);
+    this._rackL ||= mk(-wid * 0.34, tall * MUZ[1], -len * 0.02);
+    this._rackR ||= mk(wid * 0.34, tall * MUZ[1], -len * 0.02);
 
     this.root = root;
     setupMilitary(this);
@@ -1151,12 +1164,39 @@ export class Dreadnought {
     const pace = this.overdrive ? 0.7 : 1;
 
     // Grinds forward until it is in gun range; never stops turning onto its target
-    if (dist > 62 && this._slamT <= 0) moveMilitary(this, dt, world, Math.sin(this.root.rotation.y), Math.cos(this.root.rotation.y), this.speed, this.radius * 0.6);
+    const driving = dist > 62 && this._slamT <= 0;
+    if (driving) moveMilitary(this, dt, world, Math.sin(this.root.rotation.y), Math.cos(this.root.rotation.y), this.speed, this.radius * 0.6);
     else moveMilitary(this, dt, world, 0, 0, this.speed, this.radius * 0.6);
     faceMilitary(this, _aiVA.x, _aiVA.z, dt, this.overdrive ? 0.55 : 0.42);
     animateMilitary(this, dt);
-    // (how far off its bow the kaiju is: the battery only bears within ~40 degrees)
-    const bow = Math.sin(this.root.rotation.y) * _aiVA.x + Math.cos(this.root.rotation.y) * _aiVA.z;
+    // ---- the parts ----
+    // Turret: traverses towards the kaiju at its own rate, stopped at the arc's ends.
+    const want = _wrapPi(Math.atan2(_aiVA.x, _aiVA.z) - this.root.rotation.y);
+    const reach = Math.max(-TURRET_ARC, Math.min(TURRET_ARC, want));
+    const step = TURRET_RATE * (this.overdrive ? 1.3 : 1) * dt;
+    this._turretYaw += Math.max(-step, Math.min(step, reach - this._turretYaw));
+    // (how far off the guns' line the kaiju is: they fire only when laid on it)
+    const aimOff = Math.abs(_wrapPi(want - this._turretYaw));
+    const ease = 1 - Math.exp(-dt * 6);
+    // Guns: elevate onto the kaiju's chest, kick back on a shot and run out again
+    const pitch = Math.max(-0.1, Math.min(0.4, Math.atan2(kaijuPos.y * 0.5 + 8 - this.height * MUZ[0], Math.max(20, dist))));
+    this._gunPitch += (pitch - this._gunPitch) * ease;
+    this._gunKick *= Math.exp(-dt * 5);
+    // Racks: raised while a salvo is coming or leaving, stowed otherwise
+    const lift = this._rain > 0 || this.rainCooldown < 1.4 ? 0.55 : 0;
+    this._rackLift += (lift - this._rackLift) * (1 - Math.exp(-dt * 3.5));
+    if (this._turret) this._turret.rotation.y = this._turretYaw;
+    if (this._barrels) { this._barrels.rotation.x = -this._gunPitch; this._barrels.position.z = this._barrelRest - this._gunKick * 0.075; }
+    for (const rack of this._racks || []) rack.rotation.x = -this._rackLift;
+    if (this._radar) this._radar.rotation.y += dt * (this.overdrive ? 3.4 : 1.5);
+    // Hull: the engine's shudder, harder under way, and dust off the tracks
+    this._rumble += dt * (driving ? 38 : 21);
+    if (this._visual) this._visual.position.y = Math.sin(this._rumble) * (driving ? 0.05 : 0.02);
+    if (driving && (this._dustT -= dt) <= 0) {
+      this._dustT = 0.45;
+      const fx = Math.sin(this.root.rotation.y), fz = Math.cos(this.root.rotation.y), side = Math.random() < 0.5 ? -1 : 1;
+      world.spawnSmoke?.(new THREE.Vector3(myPos.x - fx * this.radius * 0.9 + fz * side * this.radius * 0.45, 1.2, myPos.z - fz * this.radius * 0.9 - fx * side * this.radius * 0.45), 0.9);
+    }
 
     if (this.overdrive && (this._smokeT -= dt) <= 0) {
       this._smokeT = 0.35;
@@ -1171,7 +1211,7 @@ export class Dreadnought {
         world.spawnShell(_aiVB, _aiVC, 'boss');
         world.spawnMuzzleFlash(_aiVB, 0.9);
       }
-      this._recoil = 1;
+      this._recoil = 1; this._gunKick = 1;
     };
     this.cooldown -= dt;
     if (this._ripple > 0 && (this._rippleT -= dt) <= 0) { this._ripple--; this._rippleT = 0.28; fire(); }
@@ -1182,9 +1222,9 @@ export class Dreadnought {
         for (const muzzle of [this._muzzleL, this._muzzleR]) { muzzle.getWorldPosition(_aiVB); world.spawnHitPulse(_aiVB.clone(), 0xff3322); }
       }
       if (this._volleyT <= 0) {
-        if (bow > 0.72) { fire(); this._ripple = 1; this._rippleT = 0.28; }
+        if (aimOff < 0.2) { fire(); this._ripple = 1; this._rippleT = 0.28; }
       }
-    } else if (this.cooldown <= 0 && dist < 190 && bow > 0.76) {
+    } else if (this.cooldown <= 0 && dist < 190 && aimOff < 0.14) {
       this.cooldown = (3.4 + Math.random() * 0.8) * pace;
       this._volleyT = 1.0; this._chargePulseT = 0;
       world.onBossWindup?.('volley', this, 1.0);
@@ -1203,8 +1243,8 @@ export class Dreadnought {
       world.spawnMuzzleFlash(_aiVB, 0.5);
     } else if (this.rainCooldown <= 0 && dist < 260 && this._rain <= 0) {
       this.rainCooldown = (10 + Math.random() * 3) * pace;
-      this._rain = this.overdrive ? 8 : 5; this._rainT = 0.5;
-      world.onBossWindup?.('rain', this, 0.5);
+      this._rain = this.overdrive ? 8 : 5; this._rainT = 1.1; // (the racks come up first)
+      world.onBossWindup?.('rain', this, 1.1);
     }
 
     // ---- hull crush: what stands alongside it gets run down ----

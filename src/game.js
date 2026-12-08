@@ -4413,7 +4413,7 @@ function startWave(n, reinforce = false) {
     audio.waveStart();
   } else if (isBossWave) {
     showWaveBanner(waveName, run && n === FINAL_WAVE ? 'THE DREADNOUGHT · BREAK IT AND THE CITY IS YOURS' : 'BOSS APPROACHING');
-    if (run && n === FINAL_WAVE) setTimeout(() => { if (!state.gameOver) toastMini('ITS GUNS ONLY FACE FORWARD · GET BEHIND IT', 'good'); }, 5000);
+    if (run && n === FINAL_WAVE) setTimeout(() => { if (!state.gameOver) toastMini('ITS TURRET CANNOT TURN ALL THE WAY ROUND · GET BEHIND IT', 'good'); }, 5000);
     toast('⚠\uFE0E BOSS WAVE ⚠\uFE0E', 'bad');
     audio.bossSpawn();
   } else {

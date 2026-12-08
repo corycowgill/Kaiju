@@ -359,7 +359,9 @@ Elites have an attack of their own (`_eliteAttacks`): the Siege Tank fires three
 bursts, the Gunship a fan of rockets, the War Mech lobbed shells. The wave-8 boss is the
 Mk II mech (tougher, shells from range). The finale's boss is the `Dreadnought`
 (`src/enemies.js`, model `assets/military/dreadnought.glb`: Meshy text-to-3D, 24k tris,
-rotated to face +Z, WebP + meshopt): its main battery only bears on what is off its bow,
+split in Blender into hull, turret, barrels, radar and two racks, front on +Z, WebP textures): its turret tracks the kaiju but cannot traverse past 100 degrees either side of the bow
+(the parts are posed in code each frame: turret yaw, gun elevation and recoil, racks raising
+to launch, radar spin, hull shudder and track dust),
 its rocket rain marks where each rocket lands, its hull crushes what is alongside, and it
 goes into overdrive below half health.
 

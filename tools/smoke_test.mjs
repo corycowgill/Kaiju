@@ -304,8 +304,9 @@ for (const C of [enemies.Tank, enemies.Helicopter, enemies.Mech, enemies.Jet, en
   await step(`spawn ${C.name}`, () => { const e = new C(10, 10); scene.add(e.root); e.update(1 / 60, world, new THREE.Vector3()); spawned[C.name] = e; });
 }
 await step('dreadnought attacks', () => {
-  // Its battery bears only on what is off its bow; its rockets reach anywhere and are lobbed
-  // (marked) shells; below half health it goes into overdrive once.
+  // Its turret traverses onto the kaiju but not past its arc (astern is safe); its rockets
+  // reach anywhere and are lobbed (marked) shells; below half health it goes into overdrive
+  // once. The model's parts (turret, barrels, racks, radar, muzzles) are there and move.
   const count = { boss: 0, lobbed: 0, phase: 0, slam: 0 };
   const w = { time: 0, enemies: [], buildings: [], spawnShell(o, d, type) { if (type === 'boss') count.boss++; }, spawnArtilleryShell() { count.lobbed++; },
     spawnMuzzleFlash() {}, spawnHitPulse() {}, spawnExplosion() {}, spawnSparks() {}, spawnSmoke() {}, spawnShockwave() {}, spawnBossTelegraph() {}, shake() {},
@@ -319,6 +320,20 @@ await step('dreadnought attacks', () => {
   const behind = new enemies.Dreadnought(0, 0);
   run(behind, new THREE.Vector3(0, 0, -120), 2.5); // (it turns slowly: still astern after 2.5 s)
   if (count.boss) fail('Dreadnought: its battery fired at a target astern');
+  const modelled = enemies.getTemplateStats().dreadnought;
+  if (modelled) for (const part of ['_turret', '_barrels', '_radar', '_muzzleL', '_muzzleR', '_rackL', '_rackR']) if (!ahead[part]?.isObject3D) fail(`Dreadnought: model part ${part} missing`);
+  if (modelled && ahead._racks?.length !== 2) fail('Dreadnought: rocket racks missing from the model');
+  // Abeam: the hull has not come round yet, the turret has
+  count.boss = 0;
+  const abeam = new enemies.Dreadnought(0, 0);
+  abeam.cooldown = 0;
+  run(abeam, new THREE.Vector3(120, 0, 15), 2.3);
+  if (!count.boss) fail('Dreadnought: its turret did not engage a target abeam');
+  if (modelled && !(abeam._turret?.rotation.y > 0.3)) fail(`Dreadnought: turret yaw ${abeam._turret?.rotation.y} on a target to its +X side`);
+  if (Math.abs(abeam.root.rotation.y) > 1.1) fail('Dreadnought: the hull spun round instead of the turret');
+  const tip = new THREE.Vector3(); abeam._muzzleL.getWorldPosition(tip);
+  if (modelled && !(tip.x > 6)) fail(`Dreadnought: muzzle at x ${tip.x.toFixed(1)} with the turret laid to +X`);
+  if (modelled && !(ahead._radar.rotation.y > 5)) fail('Dreadnought: radar is not turning');
   const near = new enemies.Dreadnought(0, 0);
   near.hp = near.maxHp * 0.4;
   run(near, new THREE.Vector3(12, 0, 0), 9);
