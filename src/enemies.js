@@ -3,7 +3,7 @@ import { initMilitaryMotion, observeTarget, moveMilitary, turnToward, damageMili
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as skinnedClone } from 'three/addons/utils/SkeletonUtils.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { cachedFetch, normalizeGLTFMaterials, disposeInstance, withParseSlot, reportLoadError, isCodeBug } from './assetCache.js';
+import { cachedFetch, normalizeGLTFMaterials, disposeInstance, withParseSlot, reportLoadError, isCodeBug, assetURL } from './assetCache.js';
 
 // Module-level scratch vectors reused by every AI tick to avoid GC churn.
 const _aiVA = new THREE.Vector3();
@@ -22,6 +22,7 @@ const _templates = {
   soldier: null, soldierAnims: {},
   mech: null, mechAnims: {},
   jet: null,
+  bossLivery: null, // { map, glow }: the boss mech's own paint (see BossMech)
 };
 
 // Enemy meshes used to set frustumCulled = false (skinned parts vanished
@@ -76,6 +77,9 @@ const SOLDIER_ANIMS = {
 };
 
 const MECH_FILE = './assets/enemies/mech/mech.glb';
+const BOSS_LIVERY = './assets/enemies/mech/boss_livery.webp', BOSS_GLOW = './assets/enemies/mech/boss_glow.webp';
+/** The boss mech's glow: the Mk I's reactor red, the Mk II's violet. */
+export const BOSS_GLOW_COLOR = { mk1: 0xff3814, mk2: 0x9a4cff };
 const MECH_ANIMS = {
   run:       'Running.glb',
   idle:      'Alert.glb',
@@ -184,6 +188,17 @@ export async function loadEnemyTemplates(onProgress) {
     _templates.mech = { scene: mechResult.scene, animations: mechResult.animations };
   }
   loaded = mechResult.nextIdx;
+  // The boss mech's livery, on the mech's own UVs: dark armour, and a mask of its lights
+  if (_templates.mech) {
+    try {
+      const tl = new THREE.TextureLoader();
+      const [map, glow] = await Promise.all([BOSS_LIVERY, BOSS_GLOW].map((u) => tl.loadAsync(assetURL(u))));
+      for (const t of [map, glow]) { t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; }
+      _templates.bossLivery = { map, glow };
+    } catch (e) {
+      reportLoadError('EnemyGLB', BOSS_LIVERY, e);
+    }
+  }
 }
 
 function _cloneTemplate(tpl) {
@@ -934,22 +949,30 @@ export class BossMech {
       const targetH = 16.0; // massive boss
       const s = targetH / size.y;
       biped.root.scale.setScalar(s);
-      // Tint red/dark to distinguish from normal mechs. Memoize per source
-      // material so meshes sharing a base material share the tinted clone
-      // (was: 1 cloned material per mesh = ~20 unique materials per boss).
-      const tintCache = new Map();
+      // Its own livery instead of the mech's grey: near-black armour with the mech's lights
+      // (chest core, joint discs, markers) glowing, from a repainted copy of the mech's
+      // texture and a mask of those lights. (It was the whole texture multiplied by red.)
+      // Memoized per source material so meshes sharing one share the clone.
+      const livery = _templates.bossLivery, tintCache = new Map();
+      this._liveryMats = [];
       biped.root.traverse((o) => {
         if (!o.isMesh || !o.material) return;
         const src = o.material;
-        let tinted = tintCache.get(src);
-        if (!tinted) {
-          tinted = src.clone();
-          tinted.color.set(0x882222);
-          tinted.emissive = new THREE.Color(0xff2222);
-          tinted.emissiveIntensity = 0.3;
-          tintCache.set(src, tinted);
+        let m = tintCache.get(src);
+        if (!m) {
+          m = src.clone();
+          if (livery) {
+            m.map = livery.map; m.color.set(0xffffff);
+            m.emissiveMap = livery.glow; m.emissive = new THREE.Color(BOSS_GLOW_COLOR.mk1);
+            m.emissiveIntensity = 2.4; // (past the bloom threshold: the lights read as lit)
+            m.metalness = 0.55; m.roughness = 0.42;
+          } else {
+            m.color.set(0x4a4e58); // no livery loaded: the mech's texture, darkened
+          }
+          tintCache.set(src, m);
+          this._liveryMats.push(m);
         }
-        o.material = tinted;
+        o.material = m;
       });
       box.setFromObject(biped.root);
       biped.root.position.y = -box.min.y;
@@ -989,9 +1012,21 @@ export class BossMech {
     this._currentAnim = name;
   }
 
+  /** The colour its lights glow (BOSS_GLOW_COLOR). */
+  setGlow(hex) {
+    this._glowHex = hex;
+    for (const m of this._liveryMats || []) if (m.emissiveMap) m.emissive.set(hex);
+  }
+
   update(dt, world, kaijuPos) {
     if (this.dead || !(dt > 0)) return;
     observeTarget(this, kaijuPos, dt);
+    // Its lights breathe, and flare while it charges a volley or winds up a slam
+    if (this._liveryMats) {
+      this._glowT = (this._glowT || 0) + dt;
+      const k = this._volleyT > 0 || this._slamT > 0 ? 4.2 + Math.sin(this._glowT * 26) * 1.2 : 2.4 + Math.sin(this._glowT * 2.6) * 0.5;
+      for (const m of this._liveryMats) if (m.emissiveMap) m.emissiveIntensity = k;
+    }
     this._attackHold = Math.max(0, this._attackHold - dt);
     const myPos = this.root.position;
     _aiVA.subVectors(kaijuPos, myPos); _aiVA.y = 0;

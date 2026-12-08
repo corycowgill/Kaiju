@@ -18,7 +18,7 @@ import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
 import { Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction } from './city.js';
-import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, loadEnemyTemplates } from './enemies.js';
+import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates } from './enemies.js';
 import * as legacyEffects from './effects.js';
 import {
   Effect, finishEffect, makeExplosion, makeSparks, makeShockwave,
@@ -4474,7 +4474,7 @@ function startWave(n, reinforce = false) {
     // the finale (and every other boss of an endless run after it) is the Dreadnought
     const fortress = run && n >= FINAL_WAVE && n % 8 === 4;
     const boss = fortress ? new Dreadnought(bx, bz) : new BossMech(bx, bz);
-    if (run && !fortress && n >= 8) { boss.mk2 = true; boss.maxHp = Math.round(boss.maxHp * 1.3); boss.hp = boss.maxHp; }
+    if (run && !fortress && n >= 8) { boss.mk2 = true; boss.setGlow(BOSS_GLOW_COLOR.mk2); boss.maxHp = Math.round(boss.maxHp * 1.3); boss.hp = boss.maxHp; }
     bossName.textContent = fortress ? '⚠\uFE0E DREADNOUGHT · LAND FORTRESS ⚠\uFE0E' : boss.mk2 ? '⚠\uFE0E MEGA-MECH ZX · MK II ⚠\uFE0E' : militaryBossName;
     markShadowCaster(boss.root);
     scene.add(boss.root);

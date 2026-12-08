@@ -1179,6 +1179,10 @@ if (Q.GLB_CONTENT) {
   for (const k of ['tank', 'helicopter', 'artillery', 'jet', 'dreadnought']) if (!en[k]) fail(`enemy ${k}: template missing (or v1 fallback in use)`);
   if (en.tankAnims !== 3) fail(`enemy tank anims: ${en.tankAnims}/3`);
   set('soldier clips', en.soldier); set('mech clips', en.mech); exact('soldier clips', en.soldier);
+  // The boss mech wears its own livery (dark armour, a glow mask), not a red wash over the mech's texture
+  if (en.mech.loaded.length) { const mats = spawned.BossMech?._liveryMats || [];
+    if (!mats.length || mats.some((m) => !m.map?.image || !m.emissiveMap?.image || m.map === spawned.Mech?.root.getObjectByProperty('isMesh', true)?.material.map)) fail('BossMech: livery textures missing (boss_livery.webp / boss_glow.webp)');
+    if (mats.some((m) => m.color.getHex() !== 0xffffff)) fail('BossMech: its texture is tinted'); }
   // The finale's boss: one rigid model at its class length, front on +Z, within its triangle budget
   { const d = spawned.Dreadnought, t = trisOf(d && d.root);
     if (!t) fail('Dreadnought: no mesh spawned'); else if (t > 30000) fail(`Dreadnought: ${t} tris, budget 30000`);
