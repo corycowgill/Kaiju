@@ -6996,7 +6996,7 @@ function drawMinimap() {
 // img = painted card art (emoji icon is the fallback if it fails to load),
 // ac = the card's accent glow.
 // havoc: only offered in a Havoc run. once: offered until taken, then never
-// again that run. No img: the card shows its emoji (no painted art yet).
+// again that run. A card without img shows its emoji.
 const UPGRADE_POOL = [
   { id: 'hp',    icon: '❤️', img: './assets/ui/upgrades/hp.webp', ac: '#ff4466', name: 'TITAN HEART',    desc: '+30 max HP and full heal', apply: () => { state.maxHp += 30; state.hp = state.maxHp; } },
   { id: 'dmg',   icon: '💥', img: './assets/ui/upgrades/dmg.webp', ac: '#ff8a3c', name: 'CRUSHING BLOWS', desc: '+20% damage to everything', apply: () => { state.upgrades.dmgMult *= 1.2; } },
@@ -7006,11 +7006,11 @@ const UPGRADE_POOL = [
   { id: 'combo', icon: '⏱️', img: './assets/ui/upgrades/combo.webp', ac: '#ff3355', name: 'BLOOD FRENZY',   desc: '+1.5s combo timer',        apply: () => { state.comboMaxTimer += 1.5; } },
   { id: 'hpkit', icon: '✨', img: './assets/ui/upgrades/hpkit.webp', ac: '#ffe066', name: 'BATTLE READY',   desc: 'Restore 60 HP and 60 rage', apply: () => { state.hp = Math.min(state.maxHp, state.hp + 60); state.rage = Math.min(state.maxRage, state.rage + 60); } },
   // Power modifiers (Havoc runs only)
-  { havoc: true, id: 'aftershock', once: true, icon: '🌋', ac: '#ffb347', name: 'AFTERSHOCK', desc: 'Every stomp is followed by a second, wider shockwave', apply: () => { state.upgrades.aftershock = true; } },
-  { havoc: true, id: 'stunroar', once: true, icon: '📣', ac: '#c9a2ff', name: 'PARALYZING ROAR', desc: 'Roar reaches 40% further and stuns the military for 3s', apply: () => { state.upgrades.stunRoar = true; } },
-  { havoc: true, id: 'chain', once: true, icon: '💣', ac: '#ff5a2a', name: 'CHAIN REACTION', desc: 'Falling buildings explode and wreck everything near them', apply: () => { state.upgrades.chain = true; } },
-  { havoc: true, id: 'vamp', icon: '🩸', ac: '#d81e5b', name: 'DEVOURER', desc: 'Every unit destroyed heals 3 HP', apply: () => { state.upgrades.vampiric += 3; } },
-  { havoc: true, id: 'haste', icon: '⚡', ac: '#ffe14a', name: 'ADRENAL GLANDS', desc: 'All powers recharge 25% faster', apply: () => { state.upgrades.cdMult *= 1.25; } },
+  { havoc: true, id: 'aftershock', img: './assets/ui/upgrades/aftershock.webp', once: true, icon: '🌋', ac: '#ffb347', name: 'AFTERSHOCK', desc: 'Every stomp is followed by a second, wider shockwave', apply: () => { state.upgrades.aftershock = true; } },
+  { havoc: true, id: 'stunroar', img: './assets/ui/upgrades/stunroar.webp', once: true, icon: '📣', ac: '#c9a2ff', name: 'PARALYZING ROAR', desc: 'Roar reaches 40% further and stuns the military for 3s', apply: () => { state.upgrades.stunRoar = true; } },
+  { havoc: true, id: 'chain', img: './assets/ui/upgrades/chain.webp', once: true, icon: '💣', ac: '#ff5a2a', name: 'CHAIN REACTION', desc: 'Falling buildings explode and wreck everything near them', apply: () => { state.upgrades.chain = true; } },
+  { havoc: true, id: 'vamp', img: './assets/ui/upgrades/vamp.webp', icon: '🩸', ac: '#d81e5b', name: 'DEVOURER', desc: 'Every unit destroyed heals 3 HP', apply: () => { state.upgrades.vampiric += 3; } },
+  { havoc: true, id: 'haste', img: './assets/ui/upgrades/haste.webp', icon: '⚡', ac: '#ffe14a', name: 'ADRENAL GLANDS', desc: 'All powers recharge 25% faster', apply: () => { state.upgrades.cdMult *= 1.25; } },
 ];
 
 // Decode the card art when a run starts so the picker never pops in empty.
@@ -7020,7 +7020,7 @@ let _upgradeArtLoaded = false;
 const _upgradeImgs = new Map();
 function _preloadUpgradeArt() {
   if (_upgradeArtLoaded) return _upgradeArtLoaded;
-  _upgradeArtLoaded = Promise.all(UPGRADE_POOL.filter((u) => u.img).map((u) => {
+  _upgradeArtLoaded = Promise.all([...UPGRADE_POOL, ...EVOLUTIONS].filter((u) => u.img).map((u) => {
     const im = new Image(); im.decoding = 'async'; im.src = u.img;
     _upgradeImgs.set(u.img, im);
     return im.decode().catch(() => { _upgradeImgs.delete(u.img); });
@@ -7348,7 +7348,7 @@ function _labRefresh() {
     const row = document.createElement('div');
     row.className = 'lab-row';
     const pips = p.costs.map((_, i) => `<i class="${i < lvl ? 'on' : ''}"></i>`).join('');
-    row.innerHTML = `<span class="lab-icon" aria-hidden="true">${p.icon}</span><div class="lab-what"><b>${p.name}</b><small>${lvl ? p.desc(lvl) : p.unit}</small><span class="lab-pips">${pips}</span></div>`;
+    row.innerHTML = `<span class="lab-icon" aria-hidden="true"><img src="${p.img}" alt="" width="56" height="56" decoding="async"></span><div class="lab-what"><b>${p.name}</b><small>${lvl ? p.desc(lvl) : p.unit}</small><span class="lab-pips">${pips}</span></div>`;
     const buy = document.createElement('button');
     buy.type = 'button';
     buy.textContent = cost === null ? 'MAX' : `${cost.toLocaleString()} DNA`;
@@ -7936,14 +7936,14 @@ function _wavesUpdate(dt = 0) {
 // modifiers and an evolution after each boss, elites and reinforcements as the
 // threat stage climbs, a finale at FINAL_WAVE, and DNA banked for the lab.
 const EVOLUTIONS = [
-  { id: 'apex', icon: '🦖', ac: '#ff8a3c', name: 'APEX FORM', desc: 'Grow 12% larger · +50 max HP · +25% damage',
+  { id: 'apex', img: './assets/ui/upgrades/apex.webp', icon: '🦖', ac: '#ff8a3c', name: 'APEX FORM', desc: 'Grow 12% larger · +50 max HP · +25% damage',
     apply: () => { state.maxHp += 50; state.hp = state.maxHp; state.upgrades.dmgMult *= 1.25;
       const root = state.kaiju?.root; if (root) { _apexGrown = { root, scale: root.scale.clone() }; root.scale.multiplyScalar(1.12); } } },
-  { id: 'storm', icon: '🌩️', ac: '#7fe0ff', name: 'STORM HIDE', desc: 'A shockwave bursts from you every 5s while the military is close',
+  { id: 'storm', img: './assets/ui/upgrades/storm.webp', icon: '🌩️', ac: '#7fe0ff', name: 'STORM HIDE', desc: 'A shockwave bursts from you every 5s while the military is close',
     apply: () => { state.upgrades.aura = true; } },
-  { id: 'blood', icon: '👹', ac: '#ff3355', name: 'BLOOD RAGE', desc: 'Below 40% HP: +60% damage and +20% speed',
+  { id: 'blood', img: './assets/ui/upgrades/blood.webp', icon: '👹', ac: '#ff3355', name: 'BLOOD RAGE', desc: 'Below 40% HP: +60% damage and +20% speed',
     apply: () => { state.upgrades.bloodRage = true; } },
-  { id: 'wind', icon: '💀', ac: '#66ff99', name: 'SECOND WIND', desc: 'Once per run, rise from a killing blow with 60% HP',
+  { id: 'wind', img: './assets/ui/upgrades/wind.webp', icon: '💀', ac: '#66ff99', name: 'SECOND WIND', desc: 'Once per run, rise from a killing blow with 60% HP',
     apply: () => { state.upgrades.secondWind += 1; } },
 ];
 // (the kaiju model is cached between runs: Apex Form's growth is undone when the run is torn down)
@@ -7986,9 +7986,9 @@ function _afterWave(n) {
   if (n === FINAL_WAVE && !run.endless) {
     const city = LEVELS[world.level || 'tokyo'].name;
     return offerCards([
-      { icon: '👑', ac: '#ffd24a', name: `CLAIM ${city}`, desc: 'End the run as its conqueror · +400 DNA',
+      { img: './assets/ui/upgrades/claim.webp', icon: '👑', ac: '#ffd24a', name: `CLAIM ${city}`, desc: 'End the run as its conqueror · +400 DNA',
         apply: () => gameOver(true, { subtitle: `${state.monsterCfg.name} broke the last line. ${city} is yours.` }) },
-      { icon: '♾️', ac: '#ff3355', name: 'ENDLESS RAMPAGE', desc: 'Keep going. They will never stop coming.',
+      { img: './assets/ui/upgrades/endless.webp', icon: '♾️', ac: '#ff3355', name: 'ENDLESS RAMPAGE', desc: 'Keep going. They will never stop coming.',
         apply: () => { run.endless = true; } },
     ], () => evolve(), `${city} HAS FALLEN <span class="jp-sub">勝利</span>`);
   }

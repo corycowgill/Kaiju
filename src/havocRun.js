@@ -8,10 +8,10 @@ export const FINAL_WAVE = 12;
 
 // Starting perks bought with DNA. costs[i] buys level i + 1.
 export const PERKS = Object.freeze([
-  { id: 'hide', name: 'THICK HIDE', icon: '🛡️', costs: [300, 800, 1800], desc: (l) => `+${l * 10}% max HP`, unit: '+10% max HP per level' },
-  { id: 'claws', name: 'KILLER INSTINCT', icon: '💥', costs: [300, 800, 1800], desc: (l) => `+${l * 6}% damage`, unit: '+6% damage per level' },
-  { id: 'fury', name: 'BORN ANGRY', icon: '🔥', costs: [200, 500, 1100], desc: (l) => `Start with ${[0, 35, 70, 100][l]} rage`, unit: 'Start each run with rage banked' },
-  { id: 'gene', name: 'HEAD START', icon: '🧬', costs: [1500], desc: () => 'Pick an upgrade before wave 1', unit: 'Pick an upgrade before wave 1' },
+  { id: 'hide', img: './assets/ui/upgrades/perk_hide.webp', name: 'THICK HIDE', icon: '🛡️', costs: [300, 800, 1800], desc: (l) => `+${l * 10}% max HP`, unit: '+10% max HP per level' },
+  { id: 'claws', img: './assets/ui/upgrades/perk_claws.webp', name: 'KILLER INSTINCT', icon: '💥', costs: [300, 800, 1800], desc: (l) => `+${l * 6}% damage`, unit: '+6% damage per level' },
+  { id: 'fury', img: './assets/ui/upgrades/perk_fury.webp', name: 'BORN ANGRY', icon: '🔥', costs: [200, 500, 1100], desc: (l) => `Start with ${[0, 35, 70, 100][l]} rage`, unit: 'Start each run with rage banked' },
+  { id: 'gene', img: './assets/ui/upgrades/perk_gene.webp', name: 'HEAD START', icon: '🧬', costs: [1500], desc: () => 'Pick an upgrade before wave 1', unit: 'Pick an upgrade before wave 1' },
 ]);
 const PERK_BY_ID = new Map(PERKS.map((p) => [p.id, p]));
 
