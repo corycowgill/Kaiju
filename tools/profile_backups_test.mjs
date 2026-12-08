@@ -6,6 +6,7 @@ import { createChampionshipTour } from '../src/championshipTour.js';
 import { createHavocChallenges, CHALLENGES } from '../src/havocChallenges.js';
 import { createPlayerHistory } from '../src/playerHistory.js';
 import { LANGUAGE_KEY, createLocalization } from '../src/i18n.js';
+import { createHavocMeta } from '../src/havocRun.js';
 const now = () => 1795564800000;
 function fixture() {
  const values = new Map();let serial=1,failKey=null;
@@ -19,6 +20,7 @@ function populated() {
  const tour=createChampionshipTour({storage:p.storage,now}),t=tour.prepare();tour.start(t.ticket);tour.finish(t.ticket,{winner:'player',playerFalls:2,rivalFalls:0,time:40});
  const c=createHavocChallenges({storage:p.storage,now}),m=c.prepare(CHALLENGES[0].id);c.start(m.ticket);c.finish(m.ticket,{won:true,time:20,score:900});
  const h=createPlayerHistory({storage:p.storage,now});h.begin({mode:'local-title',fighter:'godzilla',opponent:'mecha',city:'chicago'});h.finish('won',{playerFalls:2,rivalFalls:1,seconds:90,score:12345});
+ const meta=createHavocMeta(p.storage);meta.setTotal('chicago',40);meta.markLandmark('chicago','Willis Tower');meta.earn(900);meta.buy('hide');
  p.storage.setItem('kaiju_highscore','12345');p.storage.setItem('kaijuLevel','chicago');p.storage.setItem('kaijuMenuPick',JSON.stringify({mode:'title',monster:'godzilla',rival:'mecha',role:'infantry',players:'local',devices:'keyboard'}));p.storage.setItem('kaijuWrTut',JSON.stringify({strike:3,block:1}));p.storage.setItem(LANGUAGE_KEY,'zh-CN');
  return {f,p};
 }

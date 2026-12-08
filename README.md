@@ -343,6 +343,18 @@ roster styles in `src/championshipTour.css` and mission-specific styles in
 medal boundaries, power restrictions, timing, and same-frame collateral. Asset
 smoke checks validate actual mission targets and protected structures in every city.
 
+**The Havoc run.** `src/havocRun.js` owns what a Havoc run builds towards and what
+it leaves behind; `src/game.js` wires it in (`_havocRunStart`, `_havocRunUpdate`,
+`_afterWave`). Each wave marks one named landmark as a bounty (gold beam, minimap
+diamond, timer): razing it in time pays score, full rage and a second upgrade pick.
+Upgrades include power modifiers (Aftershock, Paralyzing Roar, Chain Reaction,
+Devourer, Adrenal Glands) and each boss (waves 4, 8, 12) is followed by an
+evolution. Elites arrive at wave 5, reinforcements at wave 7, and wave 12 is the
+finale: claim the city or go endless. The last few units of a wave close in and
+then retreat instead of being hunted. Runs bank DNA for the Evolution Lab (menu),
+which sells starting perks, and each city keeps a checklist of landmarks razed.
+Saved under `kaiju_havoc_meta_v1` (per player profile, included in backups).
+
 ---
 
 ## How It Was Built

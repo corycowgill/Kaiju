@@ -55,6 +55,7 @@ import { installLocalizationDOM } from './i18nDOM.js';
 import { createPlayerHistory } from './playerHistory.js';
 import { createPlayerProfilesUI } from './playerProfilesUI.js';
 import { createHavocChallenges } from './havocChallenges.js';
+import { createHavocMeta, PERKS, FINAL_WAVE, threatStage, stageStarts, eliteCount, dnaForRun } from './havocRun.js';
 import { createHavocChallengesUI } from './havocChallengesUI.js';
 import { createHavocChallengeMode, missionClock } from './havocChallengeMode.js';
 import { prebakeAnims } from './wrestling/anims.js';
@@ -965,7 +966,16 @@ function hurtKaiju(amount) {
   state._lastHurtT = world.time;
   if (state.hp <= 0 && !state.gameOver) {
     // A mode that scores knockouts itself (wrestling: a KO is a fall) ends the run when it decides to
-    if (_mode.ownsKO) state.hp = 0; else gameOver(false);
+    if (_mode.ownsKO) state.hp = 0;
+    else if (state.run && state.upgrades.secondWind > 0) {
+      state.upgrades.secondWind--;
+      state.hp = state.maxHp * 0.6; state.rage = state.maxRage; state._dmgWindow = 0;
+      const at = state.kaiju.root.position.clone();
+      world.spawnShockwave(at, 0x66ff99, 70); world.shake(1.2, 0.6);
+      damageInRadius(at, 70, 200, true, false, 'aoe');
+      havocCallout('SECOND WIND', 'NOT YET');
+      slowMo(0.3, 0.8);
+    } else gameOver(false);
   }
   return dmg;
 }
@@ -1463,7 +1473,10 @@ const state = {
   boss: null,
   // Improvements
   damageFlash: 0,    // 0..1 fade, > 0 means recently hit
-  upgrades: { hpBonus: 0, dmgMult: 1, speedMult: 1, regenRate: 0, comboTimerBonus: 0, rageGainMult: 1 },
+  upgrades: { hpBonus: 0, dmgMult: 1, speedMult: 1, regenRate: 0, comboTimerBonus: 0, rageGainMult: 1,
+    // power modifiers and evolutions (Havoc runs)
+    cdMult: 1, aftershock: false, stunRoar: false, vampiric: 0, chain: false, aura: false, bloodRage: false, secondWind: 0 },
+  run: null,           // the Havoc run in progress (bounty, evolutions, finale): _havocRunStart
   upgradePending: false,
   slowMoUntil: 0,      // performance.now() ms until slow-mo ends
   slowMoScale: 1,
@@ -1487,6 +1500,7 @@ for (const k of Object.keys(state)) {
 let trophyUI;
 const trophyStorage = playerStorage;
 const playerHistory = createPlayerHistory({ storage: playerStorage });
+const havocMeta = createHavocMeta(playerStorage); // DNA bank, starting perks, landmark checklists
 const achievements = createAchievementTracker({ storage: trophyStorage,
   onUnlock: (a) => trophyUI?.enqueue(a), onChange: () => trophyUI?.refresh(),
 });
@@ -3427,6 +3441,7 @@ function restartInPlace(preserveOnline = false) {
   document.getElementById('gameover').classList.remove('tour-result', 'tour-champion');
   document.getElementById('tour-next-btn').hidden = true;
   achievements.endRun();
+  _havocRunReset();
   _mode.dispose(); // the mode's own objects, DOM and listeners (before the scene goes)
   localMatch = null; document.body.classList.remove('local-play');
   document.getElementById('local-connection').textContent = '';
@@ -4136,7 +4151,7 @@ function updateHUD() {
     hudRefs.score.textContent = state.score.toLocaleString();
     _hudLastScore = state.score;
   }
-  _hudSet('wave', state.wave, (v) => { if (hudRefs.waveText) hudRefs.waveText.textContent = v; });
+  _hudSet('wave', state.run && !state.run.endless ? `${state.wave}/${FINAL_WAVE}` : state.wave, (v) => { if (hudRefs.waveText) hudRefs.waveText.textContent = v; });
   _hudSet('bld', state.buildingsDestroyed, (v) => { if (hudRefs.bldText) hudRefs.bldText.textContent = v; });
 
   const cfg = state.monsterCfg;
@@ -4296,9 +4311,14 @@ function showWaveBanner(text, sub) {
   setTimeout(() => el.classList.remove('show'), 2400);
 }
 
-function startWave(n) {
+// reinforce: a second drop into the wave already running (no new objective, banner or boss).
+function startWave(n, reinforce = false) {
   state.wave = n;
   state.inWave = true;
+  const run = state.run, stage = threatStage(n);
+  const spawn0 = world.enemies.length;
+  if (run && !reinforce) { run.waveT = 0; run.stragT = -1; run.reinforced = false; run.retreated = false; if (!run.bounty) run.bountyTried = false; }
+  if (!reinforce) {
 
   // Wave objective: pick a random kind so each wave gives the player a
   // different stretch goal. Each kind has its own goal scaling tuned to
@@ -4323,6 +4343,7 @@ function startWave(n) {
     objEl.style.display = 'flex';
   }
   updateWaveObjectiveText();
+  }
 
   const isBossWave = n > 0 && n % 4 === 0;
   // Wave themes pick a flavour for non-boss waves so each wave feels
@@ -4339,16 +4360,22 @@ function startWave(n) {
   // spiky ones (armor x2 tanks, air x2.5 helis+jets, siege x3 artillery)
   // unlock from wave 4 so pressure ramps instead of spiking at wave 2.
   const themePool = n <= 3 ? THEMES.slice(0, 2) : THEMES;
-  const theme = isBossWave ? null : (n <= 1 ? THEMES[0] : themePool[Math.floor(Math.random() * themePool.length)]);
-  if (isBossWave) {
-    showWaveBanner(`WAVE ${n}`, 'BOSS APPROACHING');
+  const theme = reinforce ? (state._waveTheme || THEMES[0]) : isBossWave ? null : (n <= 1 ? THEMES[0] : themePool[Math.floor(Math.random() * themePool.length)]);
+  const waveName = run && !run.endless ? (n === FINAL_WAVE ? 'FINAL WAVE' : `WAVE ${n} / ${FINAL_WAVE}`) : `WAVE ${n}`;
+  if (reinforce) {
+    toast('⚠\uFE0E REINFORCEMENTS INBOUND ⚠\uFE0E', 'bad');
+    audio.waveStart();
+  } else if (isBossWave) {
+    showWaveBanner(waveName, run && n === FINAL_WAVE ? 'THE LAST LINE · BREAK IT AND THE CITY IS YOURS' : 'BOSS APPROACHING');
     toast('⚠\uFE0E BOSS WAVE ⚠\uFE0E', 'bad');
     audio.bossSpawn();
   } else {
-    showWaveBanner(`WAVE ${n}`, theme.name);
+    showWaveBanner(waveName, run ? `${stage.tag} · ${theme.name}` : theme.name);
+    if (run && stageStarts(n)) toast(`${stage.tag} · ${stage.name}${n === 5 ? ' · ELITE UNITS DEPLOYED' : n === 7 ? ' · THEY WILL REINFORCE' : ''}`, 'bad');
+    else if (run && n === 5) toast('ELITE UNITS DEPLOYED', 'bad');
     audio.waveStart();
   }
-  state._waveTheme = theme;
+  if (!reinforce) state._waveTheme = theme;
 
   const enemies = world.enemies;
   const kpos = state.kaiju.root.position;
@@ -4394,9 +4421,10 @@ function startWave(n) {
   }
 
   // Boss replaces big mech spawn on boss waves
-  if (isBossWave) {
+  if (isBossWave && !reinforce) {
     const [bx, bz] = spawnPos(170);
     const boss = new BossMech(bx, bz);
+    if (run && n === FINAL_WAVE) { boss.maxHp = Math.round(boss.maxHp * 1.5); boss.hp = boss.maxHp; }
     markShadowCaster(boss.root);
     scene.add(boss.root);
     enemies.push(boss);
@@ -4407,7 +4435,9 @@ function startWave(n) {
   // Baseline scaling, then theme-modulated
   // Boss waves: the boss is the fight, so the escort is halved (wave 4 was
   // 7-9 tanks + 2-3 helis + artillery on top of the boss).
-  const m = theme ? theme.mods : { tank: 0.5, heli: 0.5, mech: 1.0, jet: 0.5, arty: 0.5, soldier: 0.5 };
+  const m0 = theme ? theme.mods : { tank: 0.5, heli: 0.5, mech: 1.0, jet: 0.5, arty: 0.5, soldier: 0.5 };
+  const rf = reinforce ? 0.4 : 1;
+  const m = { tank: m0.tank * rf, heli: m0.heli * rf, mech: m0.mech * rf, jet: m0.jet * rf, arty: m0.arty * rf, soldier: m0.soldier * rf };
   const tankCount   = Math.round((2 + n * 2) * m.tank);
   const heliCount   = Math.min(12, Math.round(Math.floor(n * 1.2) * m.heli));
   const mechCount   = (n >= 3 && !isBossWave) ? Math.max(0, Math.round((n - 2) * m.mech)) : 0;
@@ -4443,6 +4473,15 @@ function startWave(n) {
       const sz = cz + (Math.random() - 0.5) * 8;
       const sol = new Soldier(sx, sz); scene.add(sol.root); enemies.push(sol);
     }
+  }
+  // Elites (Havoc runs, wave 5 on): a few of the wave's tanks, helicopters and mechs
+  if (run) {
+    let left = 6;
+    for (const type of ['tank', 'heli', 'mech']) {
+      const fresh = enemies.filter((e, i) => i >= spawn0 && e.type === type);
+      for (const e of fresh.slice(0, Math.min(left, eliteCount(n, fresh.length)))) { _makeElite(e); left--; }
+    }
+    run.spawned = reinforce ? run.spawned : enemies.length;
   }
   // Phones: of this wave's spawns only the marked big enemies cast
   for (const e of enemies) restrictShadowCasters(e.root);
@@ -4691,7 +4730,21 @@ world.onBuildingDestroyed = (b) => {
   bumpCombo();
   // Drop a pickup at the rubble
   maybeDropPickup(b.group.position.clone(), 'building');
+  const run = state.run;
+  if (run && !state.gameOver) {
+    const name = _checklistName(b);
+    if (name && havocMeta.markLandmark(run.city, name)) {
+      run.newLandmarks++;
+      const pr = havocMeta.progress(run.city);
+      toastMini(`NEW LANDMARK · ${pr.done} / ${pr.total}`, 'good');
+    }
+    if (run.bounty && (run.bounty.target === b || name && name === run.bounty.name)) _bountyClaimed();
+    // Chain Reaction: the collapse is a bomb (its own blast does not chain on)
+    // (queued: this runs inside the hit that felled the building. _havocRunUpdate sets it off)
+    if (state.upgrades.chain && !_chainBlast && run.blasts.length < 8) run.blasts.push(b.group.position.clone());
+  }
 };
+let _chainBlast = false;
 
 // Confirm contacts without amplifying continuous beam ticks or rival/environment damage.
 const combatMarker = document.getElementById('combat-hit-confirm');
@@ -4700,6 +4753,10 @@ let combatHitUntil = 0, combatKillUntil = 0, lastCombatImpact = -Infinity;
 world.onMilitaryHit = (enemy, damage, killed) => {
   if (_dmgSrc) return;
   const now = performance.now();
+  if (killed && state.run) {
+    if (state.upgrades.vampiric) state.hp = Math.min(state.maxHp, state.hp + state.upgrades.vampiric);
+    if (enemy.elite) { addScore(500); maybeDropPickup(enemy.root.position.clone(), 'building'); toastMini('ELITE DOWN · +500', 'good'); }
+  }
   if (achievements.mode === 'havoc') {
     combatHitUntil = Math.max(combatHitUntil, now + (killed ? 190 : 120));
     if (killed) combatKillUntil = now + 190;
@@ -4782,6 +4839,7 @@ function gameOver(victory, text) {
       }
     }
   }
+  const runEnd = _havocRunFinish(victory);
   _hideRunHUD();
   _mode.onGameOver(victory);
   const goEl = document.getElementById('gameover');
@@ -4857,6 +4915,14 @@ function gameOver(victory, text) {
   const mins = Math.floor(state.elapsedTime / 60);
   const secs = Math.floor(state.elapsedTime % 60);
   document.getElementById('finalTime').textContent = mins + ':' + String(secs).padStart(2, '0');
+  { const row = document.getElementById('goDnaRow'), lm = document.getElementById('goLandmarkRow');
+    if (row) row.hidden = !runEnd;
+    if (lm) lm.hidden = !runEnd || !runEnd.total;
+    if (runEnd) {
+      document.getElementById('goDna').textContent = `+${runEnd.dna.toLocaleString()} · BANK ${runEnd.bank.toLocaleString()}`;
+      document.getElementById('goLandmarks').textContent = `${runEnd.done} / ${runEnd.total}${runEnd.fresh ? ` · ${runEnd.fresh} NEW` : ''}`;
+    }
+    _labRefresh(); }
   // PLAY AGAIN says what it replays; the cursor (keys / pad) starts on it, or on the Title Match's own first button
   { const rs = document.querySelector('#goRetryBtn small'), m = MONSTERS[state.monsterKey];
     if (rs) rs.textContent = m ? `${m.name.toUpperCase()} · ${LEVELS[world.level || selectedLevel]?.name || ''}` : ''; }
@@ -4877,7 +4943,7 @@ function gameOver(victory, text) {
 // rivalScale: share of the damage main's VS rival (duel) takes from this hit.
 function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample = false, kind = 'aoe', src = null, rivalScale = 1) {
   const other = src && src !== 'player' ? src : null;
-  if (!other) amount = amount * (state.upgrades?.dmgMult || 1);
+  if (!other) amount = amount * (state.upgrades?.dmgMult || 1) * (_bloodRaging() ? 1.6 : 1);
   const srcWas = _dmgSrc;
   _dmgSrc = other;
   const radiusSq = radius * radius;
@@ -5353,7 +5419,15 @@ function fireRoar() {
     world.spawnShockwave(center, cfg.color, cfg.radius);
   }
   world.shake(0.8, 0.5);
-  damageInRadius(center, cfg.radius, cfg.damage, true, false, 'roar');
+  const roarR = cfg.radius * (state.upgrades.stunRoar ? 1.4 : 1);
+  damageInRadius(center, roarR, cfg.damage, true, false, 'roar');
+  if (state.upgrades.stunRoar) {
+    world.spawnShockwave(center, 0xc9a2ff, roarR);
+    for (const e of world.enemies) {
+      if (e.dead || e.type === 'boss' || e === duel) continue;
+      if (Math.hypot(e.root.position.x - center.x, e.root.position.z - center.z) <= roarR) e._stunT = 3;
+    }
+  }
   audio.roar();
 
   // Universal "this is literally a roar" visuals: head-locked breath cone
@@ -5520,6 +5594,18 @@ function fireStomp() {
     kaijuOneShot(['stomp'], 0.1, 2.2, { commit: 0.9 });
   }
   audio.charge && audio.charge(); // launch whoosh
+}
+
+// Aftershock (upgrade): a second, wider ring half a second after a stomp lands
+function _aftershock(pos) {
+  if (!state.upgrades.aftershock) return;
+  const at = pos.clone();
+  setTimeout(() => {
+    if (state.gameOver || state.paused) return;
+    world.spawnShockwave(at, 0xffb347, 60);
+    world.shake(0.7, 0.35);
+    damageInRadius(at, 60, 130, true, false, 'stomp');
+  }, 450);
 }
 
 function fireUltimate() {
@@ -5783,7 +5869,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
   // Speed multipliers bumped: walk ~16 (was 11), sprint ~28 (was 18). Combined
   // with the per-monster `stats.speed` scalar this is roughly +50% across the
   // board so the kaiju actually feels like a kaiju.
-  const speed = state.monsterCfg.stats.speed * (sprint ? 32 : 18) * state.upgrades.speedMult * wadeSpeedMult() * C.move;
+  const speed = state.monsterCfg.stats.speed * (sprint ? 32 : 18) * state.upgrades.speedMult * (_bloodRaging() ? 1.2 : 1) * wadeSpeedMult() * C.move;
 
   let mx = 0, mz = 0;
   if (keys.KeyW) mz += 1;
@@ -5936,6 +6022,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
         world.shake(1.2, 0.55);
         damageInRadius(impactPos, 36, 220, true, false, 'stomp');
         audio.stomp();
+        _aftershock(impactPos);
       }
       k.root.position.y = 0;
     }
@@ -6028,6 +6115,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
       world.shake(1.1, 0.5);
       damageInRadius(impactPos, 38, 220, true);
       audio.stomp();
+      _aftershock(impactPos);
     }
     const bobAmt = moving ? (sprint ? 1.6 : 1.1) : 0.0;
     k.root.position.y = moving
@@ -6495,6 +6583,7 @@ function updateWorld(dt, dtReal = dt) {
     const e = world.enemies[i];
     if (e.dead) { world.enemies.splice(i, 1); continue; }
     if (e === duel && wrestling?.locked(wrestling.rival)) continue;
+    if (e._stunT > 0) { e._stunT -= dt; continue; } // Paralyzing Roar
     // (a run-in sent after the rival kaiju hunts it instead: spawnRunIn)
     e.update(dt, world, e._tgtRival && _rival ? _rival.root.position : kpos);
   }
@@ -6557,6 +6646,11 @@ function updateWorld(dt, dtReal = dt) {
 
   // Slowly regenerate small rage when idle (rageGain upgrade)
   if (_rules.passiveRage) state.rage = Math.min(state.maxRage, state.rage + dt * (duel ? 5 : 1.5) * state.upgrades.rageGainMult);
+  // Adrenal Glands: the share of the cooldown tick the upgrade adds
+  if (state.upgrades.cdMult > 1) {
+    const extra = dt * (state.upgrades.cdMult - 1);
+    for (const name in state.cooldowns) if (state.cooldowns[name] > 0) state.cooldowns[name] = Math.max(0, state.cooldowns[name] - extra);
+  }
   // Passive HP regen if upgraded
   if (state.upgrades.regenRate > 0) {
     state.hp = Math.min(state.maxHp, state.hp + state.upgrades.regenRate * dt);
@@ -6843,6 +6937,16 @@ function drawMinimap() {
     ctx.fillRect(x - 2, y - 2, 4, 4);
   }
 
+  // The bounty: a gold diamond, pinned to the map's edge while it is off it
+  if (state.run?.bounty) {
+    const tp = state.run.bounty.target.group.position;
+    const [bx, by] = w2m(tp.x, tp.z);
+    const x = Math.max(6, Math.min(cw - 6, bx)), y = Math.max(6, Math.min(ch - 6, by));
+    const r = 5 + Math.sin(world.time * 6);
+    ctx.fillStyle = '#ffd24a'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+
   // Air strikes (red ring)
   ctx.strokeStyle = '#ff3344';
   ctx.lineWidth = 1.5;
@@ -6891,6 +6995,8 @@ function drawMinimap() {
 // ------------------------- Upgrade choice modal -------------------------
 // img = painted card art (emoji icon is the fallback if it fails to load),
 // ac = the card's accent glow.
+// havoc: only offered in a Havoc run. once: offered until taken, then never
+// again that run. No img: the card shows its emoji (no painted art yet).
 const UPGRADE_POOL = [
   { id: 'hp',    icon: '❤️', img: './assets/ui/upgrades/hp.webp', ac: '#ff4466', name: 'TITAN HEART',    desc: '+30 max HP and full heal', apply: () => { state.maxHp += 30; state.hp = state.maxHp; } },
   { id: 'dmg',   icon: '💥', img: './assets/ui/upgrades/dmg.webp', ac: '#ff8a3c', name: 'CRUSHING BLOWS', desc: '+20% damage to everything', apply: () => { state.upgrades.dmgMult *= 1.2; } },
@@ -6899,6 +7005,12 @@ const UPGRADE_POOL = [
   { id: 'rage',  icon: '🔥', img: './assets/ui/upgrades/rage.webp', ac: '#ff7a2a', name: 'WRATH OVERFLOW', desc: '+50% rage gain',           apply: () => { state.upgrades.rageGainMult *= 1.5; } },
   { id: 'combo', icon: '⏱️', img: './assets/ui/upgrades/combo.webp', ac: '#ff3355', name: 'BLOOD FRENZY',   desc: '+1.5s combo timer',        apply: () => { state.comboMaxTimer += 1.5; } },
   { id: 'hpkit', icon: '✨', img: './assets/ui/upgrades/hpkit.webp', ac: '#ffe066', name: 'BATTLE READY',   desc: 'Restore 60 HP and 60 rage', apply: () => { state.hp = Math.min(state.maxHp, state.hp + 60); state.rage = Math.min(state.maxRage, state.rage + 60); } },
+  // Power modifiers (Havoc runs only)
+  { havoc: true, id: 'aftershock', once: true, icon: '🌋', ac: '#ffb347', name: 'AFTERSHOCK', desc: 'Every stomp is followed by a second, wider shockwave', apply: () => { state.upgrades.aftershock = true; } },
+  { havoc: true, id: 'stunroar', once: true, icon: '📣', ac: '#c9a2ff', name: 'PARALYZING ROAR', desc: 'Roar reaches 40% further and stuns the military for 3s', apply: () => { state.upgrades.stunRoar = true; } },
+  { havoc: true, id: 'chain', once: true, icon: '💣', ac: '#ff5a2a', name: 'CHAIN REACTION', desc: 'Falling buildings explode and wreck everything near them', apply: () => { state.upgrades.chain = true; } },
+  { havoc: true, id: 'vamp', icon: '🩸', ac: '#d81e5b', name: 'DEVOURER', desc: 'Every unit destroyed heals 3 HP', apply: () => { state.upgrades.vampiric += 3; } },
+  { havoc: true, id: 'haste', icon: '⚡', ac: '#ffe14a', name: 'ADRENAL GLANDS', desc: 'All powers recharge 25% faster', apply: () => { state.upgrades.cdMult *= 1.25; } },
 ];
 
 // Decode the card art when a run starts so the picker never pops in empty.
@@ -6908,7 +7020,7 @@ let _upgradeArtLoaded = false;
 const _upgradeImgs = new Map();
 function _preloadUpgradeArt() {
   if (_upgradeArtLoaded) return _upgradeArtLoaded;
-  _upgradeArtLoaded = Promise.all(UPGRADE_POOL.map((u) => {
+  _upgradeArtLoaded = Promise.all(UPGRADE_POOL.filter((u) => u.img).map((u) => {
     const im = new Image(); im.decoding = 'async'; im.src = u.img;
     _upgradeImgs.set(u.img, im);
     return im.decode().catch(() => { _upgradeImgs.delete(u.img); });
@@ -6919,8 +7031,9 @@ function _preloadUpgradeArt() {
 function _fillUpgradeCard(card, u) {
   card.className = 'ucard';
   card.style.setProperty('--ac', u.ac);
-  card.innerHTML = `<div class="u-art"><img class="icon" src="${u.img}" alt="" width="256" height="256" decoding="async"><span class="u-emoji" aria-hidden="true">${u.icon}</span></div><h3>${u.name}</h3><p>${u.desc}</p>`;
+  card.innerHTML = `<div class="u-art${u.img ? '' : ' noimg'}">${u.img ? `<img class="icon" src="${u.img}" alt="" width="256" height="256" decoding="async">` : ''}<span class="u-emoji" aria-hidden="true">${u.icon}</span></div><h3>${u.name}</h3><p>${u.desc}</p>`;
   let img = card.querySelector('img');
+  if (!img) return null;
   // (the preloaded, decoded element in its place)
   const pre = _upgradeImgs.get(u.img);
   if (pre) { pre.className = 'icon'; pre.alt = ''; pre.width = 256; pre.height = 256; img.replaceWith(pre); img = pre; }
@@ -7165,38 +7278,34 @@ async function _hudPrewarmEnd() {
   }
 }
 
-// onChosen: what happens once a card is picked (default: the next wave). A
-// mode passes its own continuation (wrestling: back to the bell).
-function offerUpgrades(onChosen) {
+// The card picker: shows `picks`, applies the one chosen, then calls onPick.
+// title: the heading (default: the between-wave upgrade heading).
+const UPGRADE_TITLE = 'CHOOSE A POWER <span class="jp-sub">強化</span>';
+function offerCards(picks, onPick, title = UPGRADE_TITLE) {
   state.upgradePending = true;
   state.paused = true;
   document.exitPointerLock?.();
   // Reset menu focus so the first upgrade card is highlighted by default
   _menuPad.focused = 0;
-  // Pick 3 random unique upgrades
-  const pool = [...UPGRADE_POOL];
-  const picks = [];
-  for (let i = 0; i < 3; i++) {
-    const idx = Math.floor(Math.random() * pool.length);
-    picks.push(pool.splice(idx, 1)[0]);
-  }
+  const head = document.getElementById('upgrade-title');
+  if (head) head.innerHTML = title;
   const wrap = document.getElementById('upgrade-cards');
   wrap.innerHTML = '';
   for (const u of picks) {
     const card = document.createElement('div');
     _fillUpgradeCard(card, u);
     const choose = () => {
-      u.apply();
-      audio.tone(660, 0.1); audio.tone(880, 0.15);
-      toast(`${u.name}!`, 'good');
+      if (!state.upgradePending) return;
       document.getElementById('upgrade-modal').style.display = 'none';
       state.upgradePending = false;
       state.paused = false;
       _menuPad.focused = -1;
-      if (!touchUI) _requestPointerLock();
-      // Now actually advance the wave
+      u.apply?.();
+      audio.tone(660, 0.1); audio.tone(880, 0.15);
       if (state.gameOver) return;
-      if (onChosen) onChosen(u); else startWave(state.wave + 1);
+      toast(`${u.name}!`, 'good');
+      if (!touchUI) _requestPointerLock();
+      onPick(u);
     };
     card.addEventListener('click', choose);
     card.addEventListener('touchstart', (e) => { e.preventDefault(); choose(); }, { passive: false });
@@ -7204,6 +7313,54 @@ function offerUpgrades(onChosen) {
   }
   document.getElementById('upgrade-modal').style.display = 'flex';
 }
+function _pickRandom(pool, n) {
+  const from = [...pool], picks = [];
+  while (picks.length < n && from.length) picks.push(from.splice(Math.floor(Math.random() * from.length), 1)[0]);
+  return picks;
+}
+// onChosen: what happens once a card is picked (default: the next wave). A
+// mode passes its own continuation (wrestling: back to the bell).
+function offerUpgrades(onChosen) {
+  const run = state.run;
+  const pool = UPGRADE_POOL.filter((u) => !u.havoc || (run && !(u.once && run.taken.has(u.id))));
+  // A claimed bounty buys a second pick from a fresh hand
+  const extra = run && run.bonusPicks > 0;
+  offerCards(_pickRandom(pool, 3), (u) => {
+    if (run && u.once) run.taken.add(u.id);
+    if (extra) { run.bonusPicks--; offerUpgrades(onChosen); return; }
+    if (onChosen) onChosen(u); else startWave(state.wave + 1);
+  }, extra ? 'BOUNTY REWARD · PICK TWO <span class="jp-sub">賞金</span>' : UPGRADE_TITLE);
+}
+
+// ------------------------- Evolution Lab (menu) -------------------------
+// Spend the DNA banked by Havoc runs on starting perks. Built on <dialog>.
+function _labRefresh() {
+  const btn = document.getElementById('lab-btn');
+  if (btn) btn.querySelector('b').textContent = havocMeta.bank.toLocaleString();
+  const list = document.getElementById('lab-list');
+  if (!list) return;
+  document.getElementById('lab-bank').textContent = havocMeta.bank.toLocaleString();
+  const pr = havocMeta.progress(selectedLevel), wins = havocMeta.wins(selectedLevel);
+  document.getElementById('lab-city').textContent = `${LEVELS[selectedLevel].name} · ${pr.total ? `LANDMARKS RAZED ${pr.done} / ${pr.total}` : 'NO HAVOC RUN YET'}${wins ? ` · CONQUERED ×${wins}` : ''}`;
+  list.innerHTML = '';
+  for (const p of PERKS) {
+    const lvl = havocMeta.perkLevel(p.id), cost = havocMeta.perkCost(p.id);
+    const row = document.createElement('div');
+    row.className = 'lab-row';
+    const pips = p.costs.map((_, i) => `<i class="${i < lvl ? 'on' : ''}"></i>`).join('');
+    row.innerHTML = `<span class="lab-icon" aria-hidden="true">${p.icon}</span><div class="lab-what"><b>${p.name}</b><small>${lvl ? p.desc(lvl) : p.unit}</small><span class="lab-pips">${pips}</span></div>`;
+    const buy = document.createElement('button');
+    buy.type = 'button';
+    buy.textContent = cost === null ? 'MAX' : `${cost.toLocaleString()} DNA`;
+    buy.disabled = cost === null || cost > havocMeta.bank;
+    buy.addEventListener('click', () => { if (havocMeta.buy(p.id)) { audio.tone(660, 0.1); audio.tone(880, 0.15); _labRefresh(); } });
+    row.appendChild(buy);
+    list.appendChild(row);
+  }
+}
+{ const btn = document.getElementById('lab-btn'), dlg = document.getElementById('lab-dialog');
+  if (btn && dlg?.showModal) btn.addEventListener('click', () => { _labRefresh(); dlg.showModal(); });
+  _labRefresh(); }
 
 // Mute toggle
 const muteBtn = document.getElementById('mute-btn');
@@ -7751,24 +7908,240 @@ function startCityChallenge() {
 }
 // waves: the classic loop, exactly as it was (startWave, the wave-clear
 // check, upgrades between waves).
-function _wavesUpdate() {
+function _wavesUpdate(dt = 0) {
   if (challengeRun) return;
+  _havocRunUpdate(dt);
   // Wave check
   if (state.inWave && world.enemies.length === 0) {
     state.inWave = false;
     achievements.havoc('wave', state.wave);
+    const retreated = state.run?.retreated; if (state.run) state.run.retreated = false;
     setTimeout(() => {
       if (state.gameOver) return;
       state.score += 1000;
       state.hp = Math.min(state.maxHp, state.hp + 30);
       audio.waveClear();
-      offerUpgrades();
+      havocMeta.flush();
+      _afterWave(state.wave);
     }, 1800);
-    showMessage('WAVE CLEARED · +1000', 2.0);
+    showMessage(retreated ? 'THEY RETREAT · WAVE CLEARED · +1000' : 'WAVE CLEARED · +1000', 2.0);
     // Victory dance on wave clear
     // (one-shot lock, commit 0: dances while standing, moving cuts it off)
     kaijuOneShot(['dance'], 0.3, 1, { commit: 0 });
   }
+}
+
+// ------------------------- The Havoc run -------------------------
+// What makes one run more than "wave n+1": a landmark bounty each wave, power
+// modifiers and an evolution after each boss, elites and reinforcements as the
+// threat stage climbs, a finale at FINAL_WAVE, and DNA banked for the lab.
+const EVOLUTIONS = [
+  { id: 'apex', icon: '🦖', ac: '#ff8a3c', name: 'APEX FORM', desc: 'Grow 12% larger · +50 max HP · +25% damage',
+    apply: () => { state.maxHp += 50; state.hp = state.maxHp; state.upgrades.dmgMult *= 1.25;
+      const root = state.kaiju?.root; if (root) { _apexGrown = { root, scale: root.scale.clone() }; root.scale.multiplyScalar(1.12); } } },
+  { id: 'storm', icon: '🌩️', ac: '#7fe0ff', name: 'STORM HIDE', desc: 'A shockwave bursts from you every 5s while the military is close',
+    apply: () => { state.upgrades.aura = true; } },
+  { id: 'blood', icon: '👹', ac: '#ff3355', name: 'BLOOD RAGE', desc: 'Below 40% HP: +60% damage and +20% speed',
+    apply: () => { state.upgrades.bloodRage = true; } },
+  { id: 'wind', icon: '💀', ac: '#66ff99', name: 'SECOND WIND', desc: 'Once per run, rise from a killing blow with 60% HP',
+    apply: () => { state.upgrades.secondWind += 1; } },
+];
+// (the kaiju model is cached between runs: Apex Form's growth is undone when the run is torn down)
+let _apexGrown = null;
+function _havocRunReset() {
+  if (_apexGrown) { _apexGrown.root.scale.copy(_apexGrown.scale); _apexGrown = null; }
+  _bountyClear();
+  havocMeta.flush();
+}
+const _bloodRaging = () => state.upgrades.bloodRage && state.hp > 0 && state.hp < state.maxHp * 0.4;
+function _havocRunStart() {
+  const lv = world.level || selectedLevel;
+  state.run = { city: lv, waveT: 0, bounty: null, bountyTried: false, bounties: 0, bonusPicks: 0, newLandmarks: 0,
+    taken: new Set(), evos: new Set(), endless: false, stragT: -1, retreated: false, reinforced: false, spawned: 0, auraT: 0, blasts: [], paid: false };
+  const names = new Set();
+  for (const b of world.buildings || []) { const n = _checklistName(b); if (n && !b.destroyed) names.add(n); }
+  havocMeta.setTotal(lv, names.size);
+  // Starting perks from the Evolution Lab
+  const hide = havocMeta.perkLevel('hide'), claws = havocMeta.perkLevel('claws'), fury = havocMeta.perkLevel('fury');
+  if (hide) { state.maxHp = Math.round(state.maxHp * (1 + 0.1 * hide)); state.hp = state.maxHp; }
+  if (claws) state.upgrades.dmgMult *= 1 + 0.06 * claws;
+  if (fury) state.rage = Math.min(state.maxRage, [0, 35, 70, 100][fury]);
+  if (havocMeta.perkLevel('gene')) offerUpgrades(() => startWave(1));
+  else startWave(1);
+}
+/** The name a building is listed under in the city's landmark checklist ('' = not a landmark). */
+function _checklistName(b) {
+  return b && b.landmarkId && !/^block_/.test(b.landmarkId) ? landmarkName(b) : '';
+}
+function _afterWave(n) {
+  const run = state.run;
+  const upgrades = () => offerUpgrades();
+  const evolve = () => {
+    const left = EVOLUTIONS.filter((e) => !run.evos.has(e.id));
+    if (!left.length) return upgrades();
+    offerCards(_pickRandom(left, 3), (e) => { run.evos.add(e.id); havocCallout('EVOLVED', e.name); upgrades(); },
+      'EVOLUTION <span class="jp-sub">進化</span>');
+  };
+  if (!run) return upgrades();
+  if (n === FINAL_WAVE && !run.endless) {
+    const city = LEVELS[world.level || 'tokyo'].name;
+    return offerCards([
+      { icon: '👑', ac: '#ffd24a', name: `CLAIM ${city}`, desc: 'End the run as its conqueror · +400 DNA',
+        apply: () => gameOver(true, { subtitle: `${state.monsterCfg.name} broke the last line. ${city} is yours.` }) },
+      { icon: '♾️', ac: '#ff3355', name: 'ENDLESS RAMPAGE', desc: 'Keep going. They will never stop coming.',
+        apply: () => { run.endless = true; } },
+    ], () => evolve(), `${city} HAS FALLEN <span class="jp-sub">勝利</span>`);
+  }
+  if (n % 4 === 0) return evolve();
+  upgrades();
+}
+// ---- bounty: one named landmark each wave, on a clock ----
+let _bountyBeam = null, _bountyChipT = 0;
+function _bountyClear() {
+  const run = state.run;
+  if (run) run.bounty = null;
+  if (_bountyBeam) { scene.remove(_bountyBeam); }
+  const chip = document.getElementById('bounty-chip');
+  if (chip) chip.hidden = true;
+}
+function _bountyStart() {
+  const run = state.run, kp = state.kaiju.root.position;
+  run.bountyTried = true;
+  const seen = new Set(), cands = [];
+  for (const b of world.buildings || []) {
+    if (b.destroyed || !b.group) continue;
+    const name = _checklistName(b);
+    if (!name || seen.has(name)) continue;
+    const d = Math.hypot(b.group.position.x - kp.x, b.group.position.z - kp.z);
+    if (d < 70 || d > 520) continue;
+    seen.add(name);
+    // (ones never brought down in this city come first)
+    cands.push({ b, name, d, rank: d + (havocMeta.hasLandmark(run.city, name) ? 160 : 0) });
+  }
+  if (!cands.length) return;
+  cands.sort((x, y) => x.rank - y.rank);
+  const c = cands[Math.floor(Math.random() * Math.min(5, cands.length))];
+  run.bounty = { target: c.b, name: c.name, t: 26 + c.d / 9, total: 26 + c.d / 9 };
+  if (!_bountyBeam) {
+    _bountyBeam = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 600, 10, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xffd24a, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    _bountyBeam.frustumCulled = false;
+  }
+  _bountyBeam.position.set(c.b.group.position.x, 300, c.b.group.position.z);
+  scene.add(_bountyBeam);
+  havocCallout('BOUNTY', c.name.toUpperCase());
+  toast(`BOUNTY · ${c.name.toUpperCase()} · FOLLOW THE BEAM`, 'good');
+  audio.tone(520, 0.12); audio.tone(780, 0.18);
+  _bountyChipT = 0;
+}
+function _bountyClaimed() {
+  const run = state.run, b = run.bounty;
+  _bountyClear();
+  run.bounties++; run.bonusPicks++;
+  const pay = 1500 * Math.max(1, state.wave);
+  state.score += pay;
+  state.rage = state.maxRage;
+  havocCallout('BOUNTY CLAIMED', `+${pay.toLocaleString()} · FULL RAGE · EXTRA UPGRADE`);
+  audio.tone(660, 0.1); audio.tone(990, 0.2);
+  slowMo(0.35, 0.5);
+}
+function _havocRunUpdate(dt) {
+  const run = state.run;
+  if (!run || !state.inWave || !(dt > 0)) return;
+  run.waveT += dt;
+  if (run.blasts.length) {
+    _chainBlast = true;
+    try {
+      for (const at of run.blasts.splice(0)) { world.spawnExplosion(at.clone().setY(6), 2.2); damageInRadius(at, 42, 90, true, false, 'aoe'); }
+    } finally { _chainBlast = false; }
+  }
+  // -- bounty --
+  const bo = run.bounty;
+  if (!bo) { if (!run.bountyTried && run.waveT > 5) _bountyStart(); }
+  else {
+    bo.t -= dt;
+    if (bo.target.destroyed) _bountyClaimed(); // (brought down by something that is not the player's hit)
+    else if (bo.t <= 0) { _bountyClear(); toast(`BOUNTY LOST · ${bo.name.toUpperCase()}`, 'bad'); }
+    else {
+      _bountyBeam.material.opacity = 0.3 + 0.15 * Math.sin(world.time * 5);
+      if ((_bountyChipT -= dt) <= 0) {
+        _bountyChipT = 0.2;
+        const chip = document.getElementById('bounty-chip'), kp = state.kaiju.root.position, tp = bo.target.group.position;
+        if (chip) {
+          chip.hidden = false;
+          chip.classList.toggle('urgent', bo.t < 10);
+          const sec = Math.ceil(bo.t);
+          document.getElementById('bounty-text').textContent = bo.name.toUpperCase();
+          document.getElementById('bounty-count').textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')} · ${Math.round(Math.hypot(tp.x - kp.x, tp.z - kp.z) * 5)}m`;
+          document.getElementById('bounty-bar').style.transform = `scaleX(${Math.max(0, bo.t / bo.total)})`;
+        }
+      }
+    }
+  }
+  // -- storm hide (evolution): a pulse whenever the military is close --
+  if (state.upgrades.aura && (run.auraT -= dt) <= 0) {
+    const kp = state.kaiju.root.position;
+    let near = false;
+    for (const e of world.enemies) if (!e.dead && Math.hypot(e.root.position.x - kp.x, e.root.position.z - kp.z) < 48) { near = true; break; }
+    run.auraT = near ? 5 : 0.5;
+    if (near) { world.spawnShockwave(kp.clone(), 0x7fe0ff, 48); damageInRadius(kp.clone(), 48, 70, true, false, 'aoe'); }
+  }
+  // -- no hunting for the last few: they come to you, and then they run --
+  const boss = state.boss && !state.boss.dead;
+  let live = 0;
+  for (const e of world.enemies) if (!e.dead) live++;
+  // (from wave 7 a thinned-out wave calls in a second drop, once)
+  if (state.wave >= 7 && !run.reinforced && run.spawned > 0 && live > 0 && live <= run.spawned * 0.35 && !boss) {
+    run.reinforced = true; run.stragT = -1;
+    startWave(state.wave, true);
+    return;
+  }
+  const few = Math.max(1, Math.min(3, Math.floor(run.spawned * 0.2)));
+  if (!boss && live > 0 && live <= few && run.waveT > 12) {
+    if (run.stragT < 0) { run.stragT = 25; toastMini(`LAST ${live} · CLOSING IN`, 'good'); }
+    run.stragT -= dt;
+    const kp = state.kaiju.root.position;
+    for (const e of world.enemies) {
+      if (e.dead) continue;
+      e._rush = true;
+      if (run.stragT <= 0) {
+        // Out of nerve: gone, no score (the wave check above ends the wave next frame)
+        world.spawnSmoke?.(e.root.position.clone().setY(3), 1.2);
+        e.dead = true;
+        e.root.parent && e.root.parent.remove(e.root);
+        disposeInstance(e.root);
+        run.retreated = true;
+      } else if (e.type === 'tank' || e.type === 'mech' || e.type === 'soldier' || e.type === 'artillery') {
+        // Ground units drive straight at the kaiju on top of their own steering
+        const dx = kp.x - e.root.position.x, dz = kp.z - e.root.position.z, d = Math.hypot(dx, dz);
+        if (d > 55) { e.root.position.x += dx / d * 11 * dt; e.root.position.z += dz / d * 11 * dt; }
+      }
+    }
+  } else if (live > few) run.stragT = -1;
+}
+/** Marks a spawned unit as an elite: tougher, bigger, flagged, and worth a drop. */
+const ELITE_GEOM = new THREE.OctahedronGeometry(0.9);
+ELITE_GEOM.userData.shared = true;
+const ELITE_MAT = new THREE.MeshBasicMaterial({ color: 0xff2a44, fog: false });
+function _makeElite(e) {
+  e.elite = true;
+  e.maxHp = Math.round(e.maxHp * 2.4); e.hp = e.maxHp;
+  if (e.shootRange) e.shootRange *= 1.15;
+  e.root.scale.multiplyScalar(1.3);
+  const flag = new THREE.Mesh(ELITE_GEOM, ELITE_MAT);
+  flag.position.y = e.type === 'mech' ? 13 : e.type === 'heli' ? 5 : 6;
+  e.root.add(flag);
+}
+/** End-of-run bookkeeping: DNA for the lab and the checklist written out. Returns what to show. */
+function _havocRunFinish(victory) {
+  const run = state.run;
+  if (!run || run.paid) return null;
+  run.paid = true;
+  _bountyClear();
+  const dna = havocMeta.earn(dnaForRun({ score: state.score, wave: state.wave, victory, bounties: run.bounties, newLandmarks: run.newLandmarks }));
+  if (victory) havocMeta.win(run.city);
+  havocMeta.flush();
+  return { dna, bank: havocMeta.bank, fresh: run.newLandmarks, ...havocMeta.progress(run.city) };
 }
 let _wr = null; // the wrestling composer, built on first use
 const MODES = {
@@ -7776,8 +8149,8 @@ const MODES = {
   // the run itself (the player's HP reaching 0 is a fall, not game over).
   waves: {
     id: 'waves', needsRival: false, ownsKO: false, onBuildingDestroyed: null,
-    start() { if (challengeRun) startCityChallenge(); else startWave(1); },
-    update() { _wavesUpdate(); },
+    start() { if (challengeRun) startCityChallenge(); else _havocRunStart(); },
+    update(dt) { _wavesUpdate(dt); },
     updateIdle() {},
     onGameOver() {},
     gameOverText() { return null; },

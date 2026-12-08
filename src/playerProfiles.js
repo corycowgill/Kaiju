@@ -4,7 +4,7 @@ import { LANGUAGE_KEY, normalizeLanguage } from './i18n.js';
 // reloads the game; delayed writes/pagehide from the old instance stay with it.
 export const PROFILE_INDEX_KEY = 'kaiju_profiles_v1';
 export const PROFILE_PREFIX = 'kaiju_profile_v1:';
-export const PROFILE_SAVE_KEYS = Object.freeze(['kaiju_achievements_v1', 'kaiju_championship_tour_v1', 'kaiju_city_challenges_v1', 'kaiju_highscore', 'kaijuLevel', 'kaijuMenuPick', 'kaijuWrTut', 'kaiju_history_v1', LANGUAGE_KEY]);
+export const PROFILE_SAVE_KEYS = Object.freeze(['kaiju_achievements_v1', 'kaiju_championship_tour_v1', 'kaiju_city_challenges_v1', 'kaiju_highscore', 'kaijuLevel', 'kaijuMenuPick', 'kaijuWrTut', 'kaiju_history_v1', 'kaiju_havoc_meta_v1', LANGUAGE_KEY]);
 export const localPlayerId = () => globalThis.crypto?.randomUUID?.() || `player-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 const validId = (id) => typeof id === 'string' && /^[a-z0-9-]{1,80}$/.test(id);
 export const profileName = (name) => Array.from(String(name || '').replace(/[\u0000-\u001f\u007f]/g, '').trim()).slice(0, 24).join('');
@@ -38,7 +38,7 @@ function validateSave(key, text) {
     for (const [field, options] of Object.entries(allowed)) if (Object.hasOwn(value, field) && !options.includes(value[field])) throw backupError();
   }
   if (key === 'kaijuWrTut' && Object.values(value).some((n) => !Number.isFinite(n) || n < 0)) throw backupError();
-  if (['kaiju_achievements_v1', 'kaiju_championship_tour_v1', 'kaiju_city_challenges_v1', 'kaiju_history_v1'].includes(key)) {
+  if (['kaiju_achievements_v1', 'kaiju_championship_tour_v1', 'kaiju_city_challenges_v1', 'kaiju_history_v1', 'kaiju_havoc_meta_v1'].includes(key)) {
     if (value.version !== 1) throw Error('This backup uses a save version this game cannot restore.');
     if (key === 'kaiju_achievements_v1') {
       if (!record(value.stats) || !record(value.unlocked) || !record(value.sets)) throw backupError();
@@ -49,6 +49,7 @@ function validateSave(key, text) {
       }
     }
     if (['kaiju_championship_tour_v1', 'kaiju_city_challenges_v1'].includes(key) && !record(value.records)) throw backupError();
+    if (key === 'kaiju_havoc_meta_v1' && (!Number.isFinite(value.bank) || value.bank < 0 || !record(value.perks) || !record(value.cities))) throw backupError();
     if (key === 'kaiju_history_v1' && (!record(value.totals) || !Array.isArray(value.recent) || value.recent.length > 100 || value.active !== null && !record(value.active))) throw backupError();
   }
 }
