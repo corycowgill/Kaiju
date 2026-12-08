@@ -46,6 +46,10 @@ V_ROOF = 0.972
 V_ACCENT = 0.992
 
 
+ROOF_TONES = ['#4a4d52', '#5c5e60', '#8a8983', '#a5a39b', '#6a6661', '#73767a', '#b4b1a8', '#55524e']
+U_PARAPET, U_PLANT = 0.625, 0.875   # columns of the accent band (see make_textures)
+
+
 def rgb(h):
     h = h.lstrip('#')
     return np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)], dtype=np.float32)
@@ -178,13 +182,17 @@ def make_textures(spec, H, name):
         streak = np.cumsum(rng.random((rows, WPX), dtype=np.float32) - 0.5, axis=0)
         streak = (streak - streak.min()) / max(float(np.ptp(streak)), 1e-6)
         img[:rows] *= (1 - wth * 0.35 * streak)[:, :, None]
-    roof = rgb(spec['facade'].get('roof', '#4a4d52'))
+    # Roof deck: the spec's colour, or one of the usual membranes and gravels picked by the name
+    roof = rgb(spec['facade'].get('roof') or ROOF_TONES[seed % len(ROOF_TONES)])
     # (a gabled building has no spire: its accent band holds the wall colour, for the gable ends)
     gabled = any(p.get('roof') == 'gable' for p in spec['parts'])
     accent = rgb(spec['facade'].get('accent', spec['facade'].get('wall', '#c9ccd0') if gabled else '#c9ccd0'))
     r0, a0 = rows, int(hpx * (V_ROOF + V_ACCENT) / 2)
     img[r0:a0] = roof * (1 + (rng.random((a0 - r0, WPX, 1), dtype=np.float32) - 0.5) * 0.08)
     img[a0:] = accent
+    # The accent band's right half: the wall colour (parapets, penthouses) and plant metal (rooftop units)
+    img[a0:, WPX // 2:WPX * 3 // 4] = rgb(fac['wall']) * 0.97
+    img[a0:, WPX * 3 // 4:] = rgb('#9a9ea1')
     rel[r0:] = 0.5
     img = np.clip(img, 0, 1)
     # Normal map from the relief (U wraps)
@@ -235,6 +243,102 @@ def clean_poly(poly, tol=0.08):
     out = keep if len(keep) >= 3 else out
     area = sum(out[i][0] * out[(i + 1) % len(out)][1] - out[(i + 1) % len(out)][0] * out[i][1] for i in range(len(out))) / 2
     return out if area > 0 else out[::-1]
+
+
+def pt_in(q, poly):
+    x, y, c = q[0], q[1], False
+    for i in range(len(poly)):
+        a, b = poly[i], poly[i - 1]
+        if (a[1] > y) != (b[1] > y) and x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]:
+            c = not c
+    return c
+
+
+def inset_poly(poly, d):
+    """Mitred inward offset of a counter-clockwise polygon (small d only)."""
+    n, out = len(poly), []
+    for i in range(n):
+        a, b, c = poly[i - 1], poly[i], poly[(i + 1) % n]
+        l0, l1 = math.hypot(b[0] - a[0], b[1] - a[1]) or 1, math.hypot(c[0] - b[0], c[1] - b[1]) or 1
+        n0 = (-(b[1] - a[1]) / l0, (b[0] - a[0]) / l0)
+        n1 = (-(c[1] - b[1]) / l1, (c[0] - b[0]) / l1)
+        k = d / max(1 + n0[0] * n1[0] + n0[1] * n1[1], 0.35)
+        out.append((b[0] + (n0[0] + n1[0]) * k, b[1] + (n0[1] + n1[1]) * k))
+    return out
+
+
+def roof_kit(quad, poly, hi, others, seed, tall, plain):
+    """What stands on a flat roof: a parapet with a coping, and (unless `plain`) a mechanical
+    penthouse or two and a scatter of rooftop units, all seeded by the building's name."""
+    import random
+    n = len(poly)
+    area = sum(poly[i][0] * poly[(i + 1) % n][1] - poly[(i + 1) % n][0] * poly[i][1] for i in range(n)) / 2
+    if area < 40:
+        return
+    vp = V_ACCENT + 0.003
+    pp, th = (1.2 if tall else 0.9), 0.45
+    inner = inset_poly(poly, th)
+    if all(pt_in(q, poly) for q in inner):
+        up = [(U_PARAPET, vp)] * 4
+        for i in range(n):
+            a, b, ai, bi = poly[i], poly[(i + 1) % n], inner[i], inner[(i + 1) % n]
+            if math.hypot(b[0] - a[0], b[1] - a[1]) < 0.05:
+                continue
+            quad([(a[0], a[1], hi), (b[0], b[1], hi), (b[0], b[1], hi + pp), (a[0], a[1], hi + pp)], up)
+            quad([(a[0], a[1], hi + pp), (b[0], b[1], hi + pp), (bi[0], bi[1], hi + pp), (ai[0], ai[1], hi + pp)], up)
+            quad([(bi[0], bi[1], hi), (ai[0], ai[1], hi), (ai[0], ai[1], hi + pp), (bi[0], bi[1], hi + pp)], up)
+    if plain or area < 150:
+        return
+    rnd = random.Random(seed)
+    # Work in a frame along the longest wall
+    L, ux, uy = 0, 1, 0
+    for i in range(n):
+        a, b = poly[i], poly[(i + 1) % n]
+        ln = math.hypot(b[0] - a[0], b[1] - a[1])
+        if ln > L:
+            L, ux, uy = ln, (b[0] - a[0]) / ln, (b[1] - a[1]) / ln
+    ss = [q[0] * ux + q[1] * uy for q in poly]
+    tt = [-q[0] * uy + q[1] * ux for q in poly]
+    W = lambda s_, t_: (s_ * ux - t_ * uy, s_ * uy + t_ * ux)
+    placed = []
+
+    def free(s_, t_, w, d, h, margin):
+        hw, hd = w / 2 + margin, d / 2 + margin
+        pts = [W(s_, t_)] + [W(s_ + i * hw, t_ + j * hd) for i in (-1, 1) for j in (-1, 1)]
+        if not all(pt_in(q, poly) for q in pts):
+            return False
+        for op, olo, ohi in others:   # under (or inside) a taller part of the same building
+            if ohi > hi + 0.5 and olo < hi + h and any(pt_in(q, op) for q in pts):
+                return False
+        return all(abs(s_ - o[0]) > (w + o[2]) / 2 + 1 or abs(t_ - o[1]) > (d + o[3]) / 2 + 1 for o in placed)
+
+    def box(s_, t_, w, d, h, useU, topV):
+        c = [W(s_ - w / 2, t_ - d / 2), W(s_ + w / 2, t_ - d / 2), W(s_ + w / 2, t_ + d / 2), W(s_ - w / 2, t_ + d / 2)]
+        for i in range(4):
+            a, b = c[i], c[(i + 1) % 4]
+            quad([(a[0], a[1], hi), (b[0], b[1], hi), (b[0], b[1], hi + h), (a[0], a[1], hi + h)], [(useU, vp)] * 4)
+        quad([(q[0], q[1], hi + h) for q in c], [topV] * 4)
+        placed.append((s_, t_, w, d))
+
+    def scatter(count, size, margin, useU, topV, spread):
+        sm, tm = (min(ss) + max(ss)) / 2, (min(tt) + max(tt)) / 2
+        se, te = (max(ss) - min(ss)) * spread, (max(tt) - min(tt)) * spread
+        for _ in range(count):
+            w, d, h = size()
+            for _try in range(24):
+                s_, t_ = sm + rnd.uniform(-se, se), tm + rnd.uniform(-te, te)
+                if free(s_, t_, w, d, h, margin):
+                    box(s_, t_, w, d, h, useU, topV)
+                    break
+
+    r = math.sqrt(area)
+    # Mechanical penthouse(s): lift overruns and plant rooms, set well back from the edge
+    scatter(3 if area > 9000 else 2 if area > 3000 else 1,
+            lambda: (min(max(r * rnd.uniform(0.26, 0.36), 5), 24), min(max(r * rnd.uniform(0.16, 0.22), 4), 13), rnd.uniform(3.2, 4.6)),
+            2.5, U_PARAPET, (0.3, V_ROOF), 0.22)
+    # Rooftop units: chillers, air handlers, fans
+    scatter(min(22, int(area / 350) + 1), lambda: (rnd.uniform(2.2, 4.2), rnd.uniform(1.6, 2.6), rnd.uniform(1.1, 2.0)),
+            1.6, U_PLANT, (U_PLANT, vp), 0.4)
 
 
 def build(spec):
@@ -336,6 +440,9 @@ def build(spec):
                 quad(g, [(0, V_ACCENT + 0.003)] * 3)
             quad([P(s0, t0, hi), P(s0, t1, hi), P(s1, t1, hi), P(s1, t0, hi)], [(0, V_ROOF)] * 4)   # soffit
         else:
+            if spec.get('roofKit', True):
+                others = [(clean_poly(o['poly']), float(o.get('min', 0)), float(o['top'])) for oi, o in enumerate(parts) if oi != pi]
+                roof_kit(quad, poly, hi, others, sum(ord(c) for c in name) * 31 + pi, H > 25, fac['style'] == 'garage' or hi - lo < 5)
             for tri in tessellate_polygon([[Vector((q[0], q[1], 0)) for q in poly]]):
                 t = [poly[k] for k in tri]
                 # tessellate_polygon's winding varies: make the cap face up
