@@ -4,7 +4,8 @@
  "name": "",
  "address": "",
  "replaces": [
-  "b685"
+  "b685",
+  "b1870"
  ],
  "heightM": 75.8,
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",

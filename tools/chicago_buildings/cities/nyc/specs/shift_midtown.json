@@ -4,7 +4,8 @@
  "name": "Shift Midtown",
  "address": "330 West 38th Street",
  "replaces": [
-  "b896"
+  "b896",
+  "b2190"
  ],
  "heightM": 63.1,
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",

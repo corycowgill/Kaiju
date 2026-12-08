@@ -4,7 +4,8 @@
  "name": "Martinique New York on Broadway, Curio Collection by Hilton",
  "address": "49 West 32nd Street",
  "replaces": [
-  "b1111"
+  "b1111",
+  "b1965"
  ],
  "heightM": 50.5,
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",

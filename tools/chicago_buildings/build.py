@@ -40,7 +40,7 @@ if '--all' in argv:
     ids = sorted(f[:-5] for f in os.listdir(SPECS) if f.endswith('.json'))
 
 NB = 8          # window bays per texture repeat
-WPX = 256
+WPX = 128 if CITY == 'nyc' else 256   # (New York: 1600 heroes, half-width columns)
 V_WALL = 0.955  # walls use v 0..V_WALL; above: roof and accent bands
 V_ROOF = 0.972
 V_ACCENT = 0.992
@@ -149,7 +149,10 @@ def facade_block(y, p, seed):
 def make_textures(spec, H, name):
     """Column textures for a building H metres tall: saves <name>_bc.jpg / _n.jpg, returns bpy images."""
     fac = {**DEFAULTS, **{k: v for k, v in spec['facade'].items() if k not in ('zones', 'roof', 'accent', 'weather')}}
-    hpx = 2048 if H > 170 else 1024 if H > 45 else 512
+    # New York has 1600 of these: its textures step up later (512 px to 90 m, 1024 to 250 m) and
+    # compress a little harder, which halves its download for a facade no softer in play
+    lean = CITY == 'nyc'
+    hpx = (2048 if H > 250 else 1024 if H > 90 else 512) if lean else (2048 if H > 170 else 1024 if H > 45 else 512)
     rows = int(hpx * V_WALL)
     y = (np.arange(rows) + 0.5) / rows * H
     img = np.zeros((hpx, WPX, 3), np.float32)
@@ -169,7 +172,7 @@ def make_textures(spec, H, name):
     grad = (0.93 + 0.14 * (y / H))[:, None, None]
     img[:rows] *= grad
     rng = np.random.default_rng(seed)
-    img[:rows] *= (1 + (rng.random((rows, WPX, 1), dtype=np.float32) - 0.5) * 0.05)
+    img[:rows] *= (1 + (rng.random((rows, WPX, 1), dtype=np.float32) - 0.5) * (0.015 if CITY == 'nyc' else 0.05))   # (fine grain is most of a JPEG's bytes)
     wth = spec['facade'].get('weather', 0.0)
     if wth:
         streak = np.cumsum(rng.random((rows, WPX), dtype=np.float32) - 0.5, axis=0)
@@ -196,7 +199,7 @@ def make_textures(spec, H, name):
     # The normal map is saved at half size: it stays uncompressed on the GPU (ETC1S wrecks
     # normals), so at full size it was 4/5 of a hero's texture memory once the colour map is KTX2
     nrm = nrm.reshape(hpx // 2, 2, WPX // 2, 2, 3).mean((1, 3))
-    for arr, suffix, cs, q in ((img, 'bc', 'sRGB', 80), (nrm, 'n', 'Non-Color', 78)):
+    for arr, suffix, cs, q in ((img, 'bc', 'sRGB', 72 if lean else 80), (nrm, 'n', 'Non-Color', 70 if lean else 78)):
         hh, ww = arr.shape[:2]
         im = bpy.data.images.new(f'{name}_{suffix}', ww, hh, alpha=False)
         px = np.ones((hh, ww, 4), np.float32)

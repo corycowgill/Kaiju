@@ -4,7 +4,8 @@
  "name": "Marvin Feldman Center",
  "address": "",
  "replaces": [
-  "b1241"
+  "b1241",
+  "b1700"
  ],
  "heightM": 46.6,
  "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
