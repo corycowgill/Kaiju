@@ -1668,7 +1668,7 @@ function clearFrameEdges() {
 }
 window.addEventListener('keydown', (e) => {
   if (_startingGame && !state.kaiju) return;
-  if (galleryDialog.open) return;
+  if (galleryDialog.open || _labDialog?.open) return;
   if (wrestling && !state.paused && !state.gameOver && !e.repeat) {
     if (e.code === 'KeyE') wrestleInput.grab = true;
     if (e.code === 'KeyF') wrestleInput.kick = true;
@@ -1864,6 +1864,8 @@ function _menuRows() {
     Array.from(document.querySelectorAll('#menu .deployment-options select, #online-fighter-btn')).filter(shown),
     [document.getElementById('startBtn')],
   ] : [];
+  // (the Evolution Lab button: Havoc only, under the command bar)
+  if (step !== 'title') rows.push([document.getElementById('lab-btn')].filter((el) => el && shown(el)));
   if (step !== 'title') rows.push([document.querySelector('#menu [data-open-profiles]')]);
   return rows.filter((r) => r.length && r[0]);
 }
@@ -1957,6 +1959,20 @@ function pollMenuGamepad(dt) {
     for (const index of [0, 1, 9, 12, 13, 14, 15]) _menuPad.prevDown[index] = !!pad.buttons[index]?.pressed;
     return;
   }
+  if (_labDialog?.open) {
+    // Evolution Lab: up / down through the perks and CLOSE, A buys or closes, B closes
+    const pressed = index => pad.buttons[index]?.pressed && !_menuPad.prevDown[index];
+    const ay = pad.axes[1] || 0;
+    const d = (pad.buttons[12]?.pressed || ay < -0.6) ? -1 : (pad.buttons[13]?.pressed || ay > 0.6) ? 1 : 0;
+    if (d && _menuPad.cool === 0) { _labFocus(_labAt + d); _menuPad.cool = 0.2; audio.ui?.('move'); }
+    if (pressed(1)) _labDialog.close();
+    else if (pressed(0)) {
+      const b = _labButtons()[_labAt];
+      if (b && !b.disabled) b.click(); // (a purchase rebuilds the rows: _labRefresh puts the cursor back)
+    }
+    for (const index of [0, 1, 9, 12, 13, 14, 15]) _menuPad.prevDown[index] = !!pad.buttons[index]?.pressed;
+    return;
+  }
   const dpadL = !!(pad.buttons[14] && pad.buttons[14].pressed);
   const dpadR = !!(pad.buttons[15] && pad.buttons[15].pressed);
   const dpadU = !!(pad.buttons[12] && pad.buttons[12].pressed);
@@ -2021,7 +2037,7 @@ function pollMenuGamepad(dt) {
 // Keyboard fallback: arrow keys + Enter while the menu / upgrade modal are open.
 window.addEventListener('keydown', (e) => {
   // Pause / result sheet: arrows step through its buttons, Enter / Space presses (Esc stays the pause key)
-  if (_startingGame || document.getElementById('online-lobby')?.open) return;
+  if (_startingGame || document.getElementById('online-lobby')?.open || _labDialog?.open) return;
   if (!galleryDialog.open && !_menuVisible() && !_upgradeVisible() && _sheetTargets().length) {
     const d = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
     if (d) { e.preventDefault(); navigateMenu(d); audio.ui?.('move'); return; }
@@ -7357,9 +7373,33 @@ function _labRefresh() {
     row.appendChild(buy);
     list.appendChild(row);
   }
+  if (_labDialog?.open) _labFocus(_labAt);
 }
+// The lab's cursor (controller / arrow keys): the perk buttons top to bottom, then CLOSE
+const _labDialog = document.getElementById('lab-dialog');
+let _labAt = 0;
+const _labButtons = () => Array.from(_labDialog.querySelectorAll('#lab-list button, form button'));
+function _labFocus(i) {
+  const items = _labButtons();
+  if (!items.length) return;
+  _labAt = Math.max(0, Math.min(items.length - 1, i));
+  _setFocus(items, _labAt);
+  items[_labAt].scrollIntoView?.({ block: 'nearest' });
+}
+_labDialog?.addEventListener('keydown', (e) => {
+  const d = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+  if (d) { e.preventDefault(); e.stopPropagation(); _labFocus(_labAt + d); }
+  else if (e.key === 'Enter' || e.key === ' ') {
+    const b = _labButtons()[_labAt];
+    if (b) { e.preventDefault(); e.stopPropagation(); if (!b.disabled) b.click(); }
+  }
+});
 { const btn = document.getElementById('lab-btn'), dlg = document.getElementById('lab-dialog');
-  if (btn && dlg?.showModal) btn.addEventListener('click', () => { _labRefresh(); dlg.showModal(); });
+  if (btn && dlg?.showModal) btn.addEventListener('click', () => {
+    _labAt = 0; dlg.showModal(); _labRefresh();
+    // (first row the player can afford, else the top)
+    const can = _labButtons().findIndex((b) => !b.disabled && b.type !== 'submit'); if (can > 0) _labFocus(can);
+  });
   _labRefresh(); }
 
 // Mute toggle
