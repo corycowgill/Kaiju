@@ -917,16 +917,53 @@ const _tracerAim = new THREE.Vector3();
 const _losV = new THREE.Vector3();
 /** A tracer for `profile` at `origin`, flying along `dir` (shared geometry and materials: nothing to dispose). */
 function makeTracer(profile, origin, dir) {
-  const g = new THREE.Group();
-  const core = new THREE.Mesh(SHARED_SHELL_GEOM, profile.mat);
-  core.scale.set(profile.size / 0.35, profile.size / 0.35, profile.size / 0.35 * profile.len);
-  const trail = new THREE.Mesh(SHARED_TRAIL_GEOM, profile.glow);
-  trail.scale.set(profile.wide, profile.wide, profile.trail); trail.position.z = profile.size * profile.len * .6;
-  trail.renderOrder = 3;
-  g.add(core, trail);
+  // (a bare transform: every tracer is drawn by the two instanced meshes below, _flushTracers)
+  const g = new THREE.Object3D();
+  g.userData.profile = profile;
   g.position.copy(origin); g.lookAt(_tracerAim.copy(origin).add(dir));
   return g;
 }
+// All tracers in two draw calls (cores, streaks) whatever the volume of fire: a tracer was
+// two meshes, so a late wave's 60 shots in the air were 120 draws. Colour is per instance.
+const TRACER_MAX = 320;
+let _tracerCores = null, _tracerTrails = null;
+const _trM = new THREE.Matrix4(), _trS = new THREE.Vector3(), _trT = new THREE.Matrix4();
+function _flushTracers() {
+  const n = world.shells.length + state.artyShells.length;
+  if (!_tracerCores) {
+    if (!n) return;
+    _tracerCores = new THREE.InstancedMesh(SHARED_SHELL_GEOM, new THREE.MeshBasicMaterial({ color: 0xffffff }), TRACER_MAX);
+    _tracerTrails = new THREE.InstancedMesh(SHARED_TRAIL_GEOM, _trailMat(0xffffff), TRACER_MAX);
+    _tracerTrails.renderOrder = 3;
+    for (const im of [_tracerCores, _tracerTrails]) {
+      im.frustumCulled = false; im.castShadow = im.receiveShadow = false;
+      im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      im.setColorAt(0, _tracerWhite); im.instanceColor.setUsage(THREE.DynamicDrawUsage);
+      im.count = 0;
+    }
+  }
+  // (a restart tears the scene down: back in on the next shot)
+  if (n && !_tracerCores.parent) scene.add(_tracerCores, _tracerTrails);
+  let k = 0;
+  for (const list of [world.shells, state.artyShells]) {
+    for (const s of list) {
+      if (k >= TRACER_MAX) break;
+      const g = s.mesh, p = g.userData.profile;
+      if (!p) continue;
+      g.updateMatrix();
+      const c = p.size / 0.35;
+      _tracerCores.setMatrixAt(k, _trM.copy(g.matrix).scale(_trS.set(c, c, c * p.len)));
+      _tracerCores.setColorAt(k, p.mat.color);
+      _trT.makeTranslation(0, 0, p.size * p.len * .6);
+      _tracerTrails.setMatrixAt(k, _trM.copy(g.matrix).multiply(_trT).scale(_trS.set(p.wide, p.wide, p.trail)));
+      _tracerTrails.setColorAt(k, p.glow.color);
+      k++;
+    }
+  }
+  if (!k && !_tracerCores.count) return;
+  for (const im of [_tracerCores, _tracerTrails]) { im.count = k; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; }
+}
+const _tracerWhite = new THREE.Color(1, 1, 1);
 
 // ----- Incoming damage tuning -----
 // Early waves were lethal: wave 1 (4 tanks + 1 heli, no line-of-sight
@@ -1179,7 +1216,6 @@ const world = {
   spawnShell: function (origin, dir, type) {
     const profile = SHELL_PROFILES[type] || SHELL_PROFILES.tank;
     const m = makeTracer(profile, origin, dir);
-    scene.add(m);
     this.shells.push({ mesh: m, vel: dir.clone().multiplyScalar(profile.speed), life: 4.0, damage: profile.damage, type, smoke: profile.smoke || 0, smokeT: 0 });
     audio.shoot(type, origin.distanceTo(camera.position));
   },
@@ -4805,7 +4841,6 @@ world.spawnArtilleryShell = (origin, target) => {
   const vz = (target.z - origin.z) / T;
   const vy = (target.y - origin.y) / T + 0.5 * g * T;
   const m = makeTracer(SHELL_PROFILES.arty, origin, _tmpV3.set(vx, vy, vz));
-  scene.add(m);
 
   // Ground marker at predicted impact
   const ring = new THREE.Mesh(
@@ -8435,6 +8470,7 @@ function tick(now) {
     _viewPM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     _viewFrustum.setFromProjectionMatrix(_viewPM);
     world.viewFrustum = _viewFrustum;
+    _flushTracers();
     if (composer) composer.render();
     else renderer.render(scene, camera);
   }

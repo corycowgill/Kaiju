@@ -2073,7 +2073,7 @@ function _buildGLBBuildingInstances(scene) {
 // column (the building's colours up its height, averaged across the facade): at that range a
 // tower is a few dozen pixels tall. A destroyed building's triangles are cut from the mesh
 // (Building.destroy -> _farProxy).
-const FAR_HERO_TILE = 120, FAR_HERO_DIST = 300, FAR_HERO_MIN = 3;
+const FAR_HERO_TILE = 120, FAR_HERO_DIST = 240, FAR_HERO_MIN = 2;
 let _farAtlasURL = null, _farAtlasTex = null;
 function _buildFarHeroProxies(scene, heroes) {
   const groups = new Map();
