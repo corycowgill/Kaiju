@@ -1,0 +1,43 @@
+{
+ "building": "b269",
+ "name": "",
+ "osmRef": "way/237825702",
+ "layout": {
+  "xz": [
+   319.0,
+   -144.8
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -34.5,
+    -17.0
+   ],
+   [
+    -34.5,
+    17.5
+   ],
+   [
+    20.5,
+    17.5
+   ],
+   [
+    35.0,
+    -17.0
+   ]
+  ],
+  "areaM2": 2148
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "300",
+  "building": "office",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "building": "b346",
+ "name": "Federal Reserve Board",
+ "osmRef": "way/65780877",
+ "layout": {
+  "xz": [
+   -180.9,
+   -192.4
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -27.0,
+    27.0
+   ],
+   [
+    38.0,
+    3.5
+   ],
+   [
+    28.5,
+    -23.5
+   ],
+   [
+    9.0,
+    -20.5
+   ],
+   [
+    -38.0,
+    -3.5
+   ]
+  ],
+  "areaM2": 2208
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Federal Reserve Board",
+  "addr:housenumber": "1709",
+  "addr:street": "New York Avenue Northwest",
+  "building": "office",
+  "building:levels": "8",
+  "wikipedia": "en:Eccles Building"
+ },
+ "parts": [],
+ "wikipedia": {
+  "title": "Eccles Building",
+  "infoboxImage": "Eccles Building (26088200676).jpg",
+  "infobox": {
+   "architect": "Paul Philippe Cret",
+   "architectural_style": "Stripped Classicism",
+   "floor_count": "6{{cite web",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "material": "| size ="
+  },
+  "lead": "The Marriner S. Eccles Federal Reserve Board Building houses the main offices of the Board of Governors of the United States' Federal Reserve System. It is located at the intersection of 20th Street and Constitution Avenue in Washington, D.C. The building, designed in the Stripped Classicism style, was designed by Paul Philippe Cret and completed in 1937. President Franklin D. Roosevelt dedicated the building on October&nbsp;20, 1937.\n\nThe building was named after Marriner S. Eccles (1890–1977), chairman of the Federal Reserve under President Roosevelt, by the Garn–St. Germain Depository Institutions Act on October&nbsp;15, 1982. Previously it had been known as the Federal Reserve Building.",
+  "sections": {
+   "Architectural competition": "From 1913 to 1937, the Federal Reserve Board met in the United States Treasury building on Pennsylvania Avenue in Washington, D.C., while employees were scattered across three locations throughout the city.\nIn response to the Banking Act of 1935, which centralized control of the Federal Reserve System and placed it in the hands of the Board, the Board decided to consolidate its growing staff in a new building, to be sited on Constitution Avenue and designed by an architect selected through an invited competition.\nThe principal officials overseeing the competition were Charles Moore, chairman of the United States Commission of Fine Arts, and Adolph C. Miller, a member of the Board since 1914. Miller drafted a statement to help the competing architects understand the concerns of Board, explaining that the traditional style of public architecture – with columns, pediments, and generous use of symbolic ornamentation – would not be of the utmost concern.\nIn describing the character of the building as governmental, it is not, however, intended to suggest that its monumental character should be emphasized. It is thought desirable that its aesthetic appeal should be through dignity of conception, proportion, scale and purity of line rather than through stressing of purely decorative or monumental features. For this reason it is suggested that the use of columns, pediments and other such forms may be altogether omitted and should be restricted to the character of the building as above",
+   "The architect and the design": "Cret was a naturalized U.S. citizen who had trained at the in Lyon and Paris. He was invited to the United States in 1903 to establish the department of architecture at the University of Pennsylvania, and established his own practice in 1907.\nHis first major commission was the Pan American Union Building, in Washington, D.C. (1908). Designed with Albert Kelsey, it was a building in quintessential Beaux-Arts style, with a classical façade, rich ornamentation, and allegorical references to the goals of the organization. This led to many other commissions for war memorials, civic buildings, court houses, and museums in cities such as Detroit, Hartford, Philadelphia, Indianapolis, and Washington, D.C.\nBy 1935, under the influence of Modernism, Cret's style had evolved toward the Stripped Classicism of buildings such as the Folger Shakespeare Library (1929–32). But true to the Beaux-Arts tradition, he oversaw every aspect of the building project, including technical and aesthetic details. His firm made more than 300 freehand sketches, measured plans, site plans, elevational studies, and perspective drawings, each of which could contain front, side, and top views, and sectional details when necessary.\nThe four-story building, with an exterior of Milford pink granite, is in the shape of the letter H, with the space on either side of the building's center forming east and west courtyards. The interior has a two-story atrium with dual staircases and a skylight etched with the outline ",
+   "Annex buildings": "In 2018, FRB acquired the former United States Public Health Service Building (USPHS is now headquartered at the Hubert H. Humphrey Building), which is now undergoing renovations and will be referred to as the Federal Reserve Board East Building.\nTo the north side of C Street is the William McChesney Martin Jr. Building, which was built from 1971 to 1974 but was planned when the Eccles Building was completed and land acquired to facilitate future needs. The building was named for William McChesney Martin, who was Fed Chair from 1951 to 1970."
+  }
+ },
+ "heights": {
+  "layout": 32.0
+ }
+}

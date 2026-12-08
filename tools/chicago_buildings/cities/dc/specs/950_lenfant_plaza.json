@@ -1,0 +1,48 @@
+{
+ "id": "950_lenfant_plaza",
+ "building": "b240",
+ "name": "950 L'Enfant Plaza",
+ "address": "",
+ "replaces": [
+  "b240"
+ ],
+ "heightM": 39.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -57.5,
+     -18.0
+    ],
+    [
+     -57.5,
+     17.5
+    ],
+    [
+     57.5,
+     17.5
+    ],
+    [
+     57.5,
+     -18.0
+    ]
+   ],
+   "min": 0,
+   "top": 39.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040384"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

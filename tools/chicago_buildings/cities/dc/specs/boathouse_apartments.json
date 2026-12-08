@@ -1,0 +1,64 @@
+{
+ "id": "boathouse_apartments",
+ "building": "b409",
+ "name": "Boathouse Apartments",
+ "address": "2601 Virginia Avenue Northwest",
+ "replaces": [
+  "b409"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     31.0,
+     26.5
+    ],
+    [
+     30.0,
+     26.0
+    ],
+    [
+     35.0,
+     18.5
+    ],
+    [
+     22.5,
+     5.0
+    ],
+    [
+     -26.0,
+     -28.5
+    ],
+    [
+     -31.0,
+     -28.5
+    ],
+    [
+     -40.0,
+     -16.0
+    ],
+    [
+     29.0,
+     31.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/533930172"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

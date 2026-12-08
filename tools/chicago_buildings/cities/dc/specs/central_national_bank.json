@@ -1,0 +1,86 @@
+{
+ "id": "central_national_bank",
+ "building": "b307",
+ "name": "Central National Bank",
+ "address": "",
+ "replaces": [
+  "b307"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9cdb6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     31.5,
+     28.0
+    ],
+    [
+     34.0,
+     24.5
+    ],
+    [
+     33.0,
+     21.0
+    ],
+    [
+     33.0,
+     7.0
+    ],
+    [
+     34.0,
+     4.0
+    ],
+    [
+     33.5,
+     2.0
+    ],
+    [
+     29.5,
+     0.0
+    ],
+    [
+     30.0,
+     -28.5
+    ],
+    [
+     -31.0,
+     -28.0
+    ],
+    [
+     -31.5,
+     -21.0
+    ],
+    [
+     -33.5,
+     -21.0
+    ],
+    [
+     -33.5,
+     5.5
+    ],
+    [
+     30.0,
+     28.5
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041285",
+  "Wikidata Q5061484",
+  "Wikipedia: Central National Bank (Washington, D.C.)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

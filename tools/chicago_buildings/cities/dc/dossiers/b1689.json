@@ -1,0 +1,85 @@
+{
+ "building": "b1689",
+ "name": "The Monocle",
+ "osmRef": "way/66418893",
+ "layout": {
+  "xz": [
+   430.4,
+   -145.0
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(28 m) clamped 4-10 m",
+  "footprint": [
+   [
+    6.5,
+    -16.0
+   ],
+   [
+    -7.0,
+    -16.0
+   ],
+   [
+    -7.0,
+    9.5
+   ],
+   [
+    -5.0,
+    9.5
+   ],
+   [
+    -5.0,
+    14.5
+   ],
+   [
+    -0.5,
+    14.5
+   ],
+   [
+    -0.5,
+    10.5
+   ],
+   [
+    2.5,
+    10.5
+   ],
+   [
+    2.5,
+    16.0
+   ],
+   [
+    6.5,
+    16.0
+   ]
+  ],
+  "areaM2": 396
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Monocle",
+  "addr:housenumber": "107",
+  "addr:street": "D Street Northeast",
+  "building": "retail",
+  "wikidata": "Q85807932",
+  "website": "https://themonocle.com/",
+  "amenity": "restaurant"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q85807932",
+  "label": "The Monocle",
+  "description": "restaurant",
+  "images": [
+   "The Monocle Restaurant.jpg"
+  ],
+  "enwiki": "The Monocle (restaurant)"
+ },
+ "wikipedia": {
+  "title": "The Monocle (restaurant)",
+  "infoboxImage": "The Monocle Restaurant.jpg",
+  "lead": "The Monocle is a restaurant in the Capitol Hill neighborhood of Washington, D.C."
+ },
+ "heights": {
+  "layout": 10.0
+ }
+}

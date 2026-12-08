@@ -1,0 +1,93 @@
+{
+ "building": "b437",
+ "name": "",
+ "osmRef": "way/48041521",
+ "layout": {
+  "xz": [
+   25.9,
+   -250.4
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(44 m) clamped 7-30 m",
+  "footprint": [
+   [
+    2.5,
+    -12.0
+   ],
+   [
+    2.5,
+    -7.5
+   ],
+   [
+    -3.5,
+    -7.5
+   ],
+   [
+    -3.5,
+    -3.5
+   ],
+   [
+    -23.5,
+    -3.5
+   ],
+   [
+    -23.5,
+    12.0
+   ],
+   [
+    24.0,
+    12.0
+   ],
+   [
+    24.0,
+    -8.0
+   ],
+   [
+    20.5,
+    -8.0
+   ],
+   [
+    20.5,
+    -12.0
+   ]
+  ],
+  "areaM2": 929
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "wikidata": "Q5092895",
+  "wikipedia": "en:Chesapeake and Potomac Telephone Company Building",
+  "heritage": "yes"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5092895",
+  "label": "Chesapeake and Potomac Telephone Company Building",
+  "description": "office building in the United States",
+  "year": "1927",
+  "architect": [
+   "Voorhees, Gmelin and Walker"
+  ],
+  "style": [
+   "Art Deco architecture"
+  ],
+  "images": [
+   "Chesapeake and Potomac Telephone Company Building, DC.jpg"
+  ],
+  "commonsCategory": "Chesapeake and Potomac Telephone Company Building",
+  "enwiki": "Chesapeake and Potomac Telephone Company Building"
+ },
+ "wikipedia": {
+  "title": "Chesapeake and Potomac Telephone Company Building",
+  "infoboxImage": "Chesapeake and Potomac Telephone Company Building, DC.jpg",
+  "infobox": {
+   "architect": "Voorhees, Gmelin and Walker"
+  },
+  "lead": "The Chesapeake and Potomac Telephone Company Building is a historic structure located in Downtown Washington, D.C. It was listed on the National Register of Historic Places in 1988."
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "id": "jacqueline_bouvier_kennedy_onassis_hall",
+ "building": "b348",
+ "name": "Jacqueline Bouvier Kennedy Onassis Hall",
+ "address": "",
+ "replaces": [
+  "b348"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d3cab4",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -16.0
+    ],
+    [
+     -13.5,
+     13.5
+    ],
+    [
+     -12.5,
+     13.5
+    ],
+    [
+     -12.5,
+     15.5
+    ],
+    [
+     1.0,
+     15.5
+    ],
+    [
+     1.0,
+     12.0
+    ],
+    [
+     5.0,
+     12.0
+    ],
+    [
+     5.0,
+     -7.5
+    ],
+    [
+     13.0,
+     -7.5
+    ],
+    [
+     13.0,
+     -16.0
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409195",
+  "Wikidata Q6120060",
+  "Wikipedia: Jacqueline Bouvier Kennedy Onassis Hall"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

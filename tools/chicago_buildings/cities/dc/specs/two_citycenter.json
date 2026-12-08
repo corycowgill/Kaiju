@@ -1,0 +1,48 @@
+{
+ "id": "two_citycenter",
+ "building": "b161",
+ "name": "Two CityCenter",
+ "address": "",
+ "replaces": [
+  "b161"
+ ],
+ "heightM": 43.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#bfb7a4",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.0,
+     -19.0
+    ],
+    [
+     -30.0,
+     19.5
+    ],
+    [
+     30.5,
+     19.0
+    ],
+    [
+     30.5,
+     -19.5
+    ]
+   ],
+   "min": 0,
+   "top": 43.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/273633124"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

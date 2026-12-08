@@ -1,0 +1,64 @@
+{
+ "id": "inter_american_development_bank",
+ "building": "b98",
+ "name": "Inter-American Development Bank",
+ "address": "1300 New York Avenue Northwest",
+ "replaces": [
+  "b98"
+ ],
+ "heightM": 47.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#d9d0bc",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -45.5,
+     32.5
+    ],
+    [
+     62.0,
+     32.5
+    ],
+    [
+     62.0,
+     -33.0
+    ],
+    [
+     17.5,
+     -33.0
+    ],
+    [
+     0.0,
+     -31.0
+    ],
+    [
+     -19.5,
+     -25.0
+    ],
+    [
+     -62.5,
+     -5.5
+    ]
+   ],
+   "min": 0,
+   "top": 47.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041450",
+  "Wikidata Q1153087",
+  "Wikipedia: Inter-American Development Bank"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

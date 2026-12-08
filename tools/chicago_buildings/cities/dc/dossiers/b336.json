@@ -1,0 +1,46 @@
+{
+ "building": "b336",
+ "name": "UDC Community College",
+ "osmRef": "way/67100270",
+ "layout": {
+  "xz": [
+   370.1,
+   -274.6
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -12.0,
+    9.5
+   ],
+   [
+    12.5,
+    9.5
+   ],
+   [
+    12.5,
+    -9.0
+   ],
+   [
+    -12.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 453
+ },
+ "podiums": [],
+ "osm": {
+  "name": "UDC Community College",
+  "addr:housenumber": "801",
+  "addr:street": "North Capitol Street Northeast",
+  "building": "public",
+  "building:levels": "9",
+  "amenity": "college"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

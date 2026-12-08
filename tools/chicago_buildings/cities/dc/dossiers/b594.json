@@ -1,0 +1,41 @@
+{
+ "building": "b594",
+ "name": "",
+ "osmRef": "way/823238640",
+ "layout": {
+  "xz": [
+   48.7,
+   149.2
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "heuristic:block-median(20 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -20.5,
+    1.0
+   ],
+   [
+    5.5,
+    14.0
+   ],
+   [
+    21.0,
+    -1.0
+   ],
+   [
+    -11.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 660
+ },
+ "podiums": [],
+ "osm": {
+  "building": "retail"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5
+ }
+}

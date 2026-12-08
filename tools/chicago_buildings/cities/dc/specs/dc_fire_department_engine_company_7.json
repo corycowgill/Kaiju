@@ -1,0 +1,82 @@
+{
+ "id": "dc_fire_department_engine_company_7",
+ "building": "b572",
+ "name": "DC Fire Department Engine Company 7",
+ "address": "",
+ "replaces": [
+  "b572"
+ ],
+ "heightM": 24.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b8968a",
+  "glass": "#3a4048",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     25.5,
+     -30.5
+    ],
+    [
+     25.5,
+     -35.0
+    ],
+    [
+     16.5,
+     -35.0
+    ],
+    [
+     17.0,
+     -30.5
+    ],
+    [
+     -27.0,
+     -30.5
+    ],
+    [
+     -27.0,
+     -7.0
+    ],
+    [
+     -33.5,
+     -7.0
+    ],
+    [
+     -33.5,
+     22.5
+    ],
+    [
+     -27.0,
+     22.5
+    ],
+    [
+     -27.0,
+     34.5
+    ],
+    [
+     33.5,
+     34.5
+    ],
+    [
+     33.0,
+     -30.5
+    ]
+   ],
+   "min": 0,
+   "top": 24.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48036846"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

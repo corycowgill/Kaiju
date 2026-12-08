@@ -1,0 +1,67 @@
+{
+ "id": "block_b574",
+ "building": "b574",
+ "name": "201 I Street Southwest",
+ "address": "201 I Street Southwest",
+ "replaces": [
+  "b574"
+ ],
+ "heightM": 24.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     40.5,
+     -17.5
+    ],
+    [
+     24.0,
+     -17.0
+    ],
+    [
+     24.0,
+     -5.5
+    ],
+    [
+     -77.0,
+     -5.5
+    ],
+    [
+     -77.0,
+     17.5
+    ],
+    [
+     77.5,
+     17.5
+    ],
+    [
+     77.0,
+     -5.5
+    ],
+    [
+     43.0,
+     -5.5
+    ],
+    [
+     43.0,
+     -17.0
+    ]
+   ],
+   "min": 0,
+   "top": 24.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037374"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

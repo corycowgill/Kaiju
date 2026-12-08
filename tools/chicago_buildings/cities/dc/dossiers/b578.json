@@ -1,0 +1,67 @@
+{
+ "building": "b578",
+ "name": "",
+ "osmRef": "way/67255700",
+ "layout": {
+  "xz": [
+   356.1,
+   267.9
+  ],
+  "heightM": 24.0,
+  "levels": 6,
+  "heightSource": "heuristic:block-median(24 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -7.5,
+    -17.0
+   ],
+   [
+    -6.5,
+    3.0
+   ],
+   [
+    -7.5,
+    3.0
+   ],
+   [
+    -7.5,
+    17.0
+   ],
+   [
+    6.0,
+    17.0
+   ],
+   [
+    7.0,
+    16.5
+   ],
+   [
+    6.5,
+    -0.5
+   ],
+   [
+    7.0,
+    -0.5
+   ],
+   [
+    7.0,
+    -16.5
+   ],
+   [
+    6.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 478
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1201",
+  "addr:street": "South Capitol Street Southwest",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.0
+ }
+}

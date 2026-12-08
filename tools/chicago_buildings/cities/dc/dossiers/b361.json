@@ -1,0 +1,60 @@
+{
+ "building": "b361",
+ "name": "Elliott School of International Affairs",
+ "osmRef": "way/681483857",
+ "layout": {
+  "xz": [
+   -243.5,
+   -183.1
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    35.5,
+    16.0
+   ],
+   [
+    34.5,
+    -14.5
+   ],
+   [
+    -35.5,
+    -15.5
+   ],
+   [
+    -35.5,
+    16.5
+   ]
+  ],
+  "areaM2": 2203
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Elliott School of International Affairs",
+  "addr:housenumber": "1957",
+  "addr:street": "E Street Northwest",
+  "building": "university",
+  "building:levels": "8",
+  "wikidata": "Q5365722",
+  "wikipedia": "en:Elliott School of International Affairs"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5365722",
+  "label": "Elliott School of International Affairs",
+  "description": "professional school of international relations of the George Washington University, Wash, DC",
+  "year": "1898",
+  "commonsCategory": "Elliott School of International Affairs",
+  "enwiki": "Elliott School of International Affairs"
+ },
+ "wikipedia": {
+  "title": "Elliott School of International Affairs",
+  "infoboxImage": "Elliott School George Washington University logo.png",
+  "lead": "ted States and across the world each year to pursue careers in international affairs. The school focuses on developing future international leaders by providing them with the knowledge, character, and skills needed in the field. Its faculty conducts research, publishes scholarly work, and participates in public discussions on global issues to deepen understanding and contribute to potential solutions. Alyssa Ayres, the first woman to hold the position, has served as dean since January 2021.\nThe Elliott School of International Affairs offers undergraduate and graduate programs designed to help students understand and navigate an increasingly interconnected world. The school's history dates back to 1898, when the School of Comparative Jurisprudence and Diplomacy was established. Since then, it has continued to evolve in response to changes in international affairs.\nLocated in central Washington, D.C., the Elliott School provides students and faculty with access to networking, internships, and professional opportunities, as well as nearby political, economic, and cultural institutions such as the U.S. State Department and the World Bank. Its location also brings together individuals with different perspectives and backgrounds to discuss and address global challenges.\nThe Elliott School hosts more than 300 events each year, bringing together members of the international affairs community. Elliott School alumni and faculty include ambassadors, diplomats, politicians, and public figures, among them heads of state and government, U.S. senators, prominent politicians, NATO officials, U.N. ambassadors, and foreign ministers. Through its academic programs, research, and events, the school maintains connections with professionals and institutions involved in international affairs."
+ },
+ "heights": {
+  "layout": 32.0
+ }
+}

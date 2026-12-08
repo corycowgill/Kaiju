@@ -1,0 +1,103 @@
+{
+ "building": "b234",
+ "name": "South Hall",
+ "osmRef": "way/333008920",
+ "layout": {
+  "xz": [
+   -314.2,
+   -213.9
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -25.0,
+    2.0
+   ],
+   [
+    -30.0,
+    2.0
+   ],
+   [
+    -30.0,
+    20.0
+   ],
+   [
+    30.0,
+    20.0
+   ],
+   [
+    30.0,
+    2.0
+   ],
+   [
+    25.0,
+    2.0
+   ],
+   [
+    25.0,
+    -20.0
+   ],
+   [
+    7.5,
+    -20.0
+   ],
+   [
+    7.5,
+    8.5
+   ],
+   [
+    3.5,
+    8.5
+   ],
+   [
+    3.5,
+    3.5
+   ],
+   [
+    -5.5,
+    3.5
+   ],
+   [
+    -5.0,
+    8.0
+   ],
+   [
+    -9.5,
+    8.0
+   ],
+   [
+    -9.5,
+    6.0
+   ],
+   [
+    -7.0,
+    6.0
+   ],
+   [
+    -7.0,
+    -20.0
+   ],
+   [
+    -25.0,
+    -20.0
+   ]
+  ],
+  "areaM2": 1806
+ },
+ "podiums": [],
+ "osm": {
+  "name": "South Hall",
+  "addr:housenumber": "2135",
+  "addr:street": "F Street Northwest",
+  "building": "dormitory",
+  "building:levels": "10",
+  "website": "https://living.gwu.edu/residence-halls",
+  "amenity": "student_accommodation"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

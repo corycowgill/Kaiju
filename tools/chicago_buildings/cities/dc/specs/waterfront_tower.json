@@ -1,0 +1,49 @@
+{
+ "id": "waterfront_tower",
+ "building": "b320",
+ "name": "Waterfront Tower",
+ "address": "1101 3rd Street Southwest",
+ "replaces": [
+  "b320"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.5,
+     9.5
+    ],
+    [
+     31.0,
+     9.5
+    ],
+    [
+     31.0,
+     -9.0
+    ],
+    [
+     -30.5,
+     -8.5
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037242",
+  "Wikidata Q7974097",
+  "Wikipedia: Waterfront Tower"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

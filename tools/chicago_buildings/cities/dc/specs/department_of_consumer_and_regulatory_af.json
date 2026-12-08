@@ -1,0 +1,92 @@
+{
+ "id": "department_of_consumer_and_regulatory_af",
+ "building": "b504",
+ "name": "Department of Consumer and Regulatory Affairs",
+ "address": "",
+ "replaces": [
+  "b504"
+ ],
+ "heightM": 29.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d2cdc0",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -39.5,
+     -48.5
+    ],
+    [
+     -39.5,
+     -41.5
+    ],
+    [
+     -41.0,
+     -41.0
+    ],
+    [
+     -41.0,
+     -40.0
+    ],
+    [
+     -46.0,
+     -40.0
+    ],
+    [
+     -50.0,
+     11.0
+    ],
+    [
+     -46.5,
+     49.0
+    ],
+    [
+     15.5,
+     48.5
+    ],
+    [
+     15.5,
+     43.0
+    ],
+    [
+     30.5,
+     43.0
+    ],
+    [
+     29.0,
+     1.0
+    ],
+    [
+     33.5,
+     1.0
+    ],
+    [
+     34.0,
+     -11.0
+    ],
+    [
+     49.5,
+     -11.0
+    ],
+    [
+     49.5,
+     -48.5
+    ]
+   ],
+   "min": 0,
+   "top": 29.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/193808576"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

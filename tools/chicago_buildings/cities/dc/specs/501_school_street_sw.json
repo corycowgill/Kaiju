@@ -1,0 +1,50 @@
+{
+ "id": "501_school_street_sw",
+ "building": "b377",
+ "name": "501 School Street SW",
+ "address": "501 School Street Southwest",
+ "replaces": [
+  "b377"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#e0d8c6",
+  "glass": "#46545e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.5,
+     13.5
+    ],
+    [
+     14.0,
+     -14.0
+    ],
+    [
+     -14.5,
+     -14.0
+    ],
+    [
+     -14.5,
+     13.5
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037662"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,50 @@
+{
+ "building": "b212",
+ "name": "Insignia on M",
+ "osmRef": "way/480676307",
+ "layout": {
+  "xz": [
+   435.5,
+   241.6
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(42 m) clamped 7-40 m",
+  "footprint": [
+   [
+    26.5,
+    33.0
+   ],
+   [
+    6.5,
+    -37.0
+   ],
+   [
+    -14.0,
+    -36.5
+   ],
+   [
+    -14.0,
+    -25.0
+   ],
+   [
+    -23.0,
+    -25.0
+   ],
+   [
+    -5.0,
+    42.0
+   ]
+  ],
+  "areaM2": 2353
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Insignia on M",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

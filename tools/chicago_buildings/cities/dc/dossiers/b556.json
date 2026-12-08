@@ -1,0 +1,81 @@
+{
+ "building": "b556",
+ "name": "Embassy of Canada",
+ "osmRef": "relation/380763",
+ "layout": {
+  "xz": [
+   201.4,
+   -110.5
+  ],
+  "heightM": 24.5,
+  "levels": 6,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -26.5,
+    -40.0
+   ],
+   [
+    -28.0,
+    -40.0
+   ],
+   [
+    -28.5,
+    19.5
+   ],
+   [
+    -25.5,
+    20.5
+   ],
+   [
+    -25.5,
+    24.0
+   ],
+   [
+    28.5,
+    43.5
+   ],
+   [
+    28.5,
+    -43.5
+   ],
+   [
+    -26.5,
+    -43.5
+   ]
+  ],
+  "areaM2": 4340
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Embassy of Canada",
+  "addr:housenumber": "501",
+  "addr:street": "Pennsylvania Avenue Northwest",
+  "building": "yes",
+  "building:levels": "6",
+  "wikidata": "Q137245",
+  "wikipedia": "en:Embassy of Canada, Washington, D.C."
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q137245",
+  "label": "Embassy of Canada, Washington, D.C.",
+  "description": "Canada's main diplomatic mission to the United States",
+  "images": [
+   "Embassy of Canada in Washington, D.C..JPG"
+  ],
+  "commonsCategory": "Embassy of Canada (Washington, D.C.)",
+  "enwiki": "Embassy of Canada, Washington, D.C."
+ },
+ "wikipedia": {
+  "title": "Embassy of Canada, Washington, D.C.",
+  "infoboxImage": "Embassy of Canada in Washington, D.C..JPG",
+  "lead": "The Embassy of Canada in Washington, D.C. () is Canada's main diplomatic mission to the United States. The embassy building designed by Arthur Erickson and opened in 1989 is located at 501 Pennsylvania Avenue Northwest, Washington, D.C., between the United States Capitol and the White House, just north of the National Gallery of Art. In addition to its diplomatic role, the embassy provides consular services for Delaware, Washington, D.C., Maryland, Virginia, and West Virginia. It also hosts a Trade Commissioner Service office responsible for the states of Maryland, Washington, D.C., Virginia, and West Virginia.",
+  "sections": {
+   "Architecture": "The Pennsylvania Avenue NW building was designed by British Columbia's Arthur Erickson, one of Canada's most decorated architects. Erickson tried to evoke a sense of Canada in the architecture of the building, using long horizontals, wide open spaces and water features. The large airy courtyard includes the sculpture Spirit of Haida Gwaii by Bill Reid, featured on Canada's twenty-dollar bill from 2004 to 2012, which sits in a pool of water representative of Canada's ocean limits.\nThe \"Rotunda of the Provinces\" on the courtyard's southeast corner has a domed roof that is supported by 12 pillars, each featuring one of the crests of the ten provinces and two territories in existence at the time of the embassy's construction. The seal above the rotunda's entranceway represents the territory of Nunavut, which was established in April 1999. The rotunda is also an echo chamber; noise is reflected and focused back, though this magnified volume is only appreciated by the person at the rotunda's centre. Surrounding the rotunda is a waterfall, incorporated by the architect to represent Niagara Falls, the most famous site along the Canada–U.S. border.\nIn the words of former U.S. Secretary of State James Baker, \"I think just as diplomats represent their country, people and interest to the world, so too an embassy chancery displays its country's face to the world…This bold and dramatic building, the new Chancery of Canada does that. Monumental in its appearance, it also I think conveys the"
+  }
+ },
+ "heights": {
+  "layout": 24.5
+ }
+}

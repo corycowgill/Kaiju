@@ -1,0 +1,82 @@
+{
+ "building": "b488",
+ "name": "Phoenix Park Hotel",
+ "osmRef": "way/48040920",
+ "layout": {
+  "xz": [
+   355.8,
+   -200.9
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(32 m) clamped 7-30 m",
+  "footprint": [
+   [
+    16.5,
+    -13.5
+   ],
+   [
+    -18.0,
+    -13.5
+   ],
+   [
+    -17.5,
+    13.5
+   ],
+   [
+    16.5,
+    13.5
+   ],
+   [
+    16.5,
+    -2.5
+   ],
+   [
+    18.0,
+    -2.5
+   ],
+   [
+    18.0,
+    -6.0
+   ],
+   [
+    16.5,
+    -6.0
+   ]
+  ],
+  "areaM2": 930
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Phoenix Park Hotel",
+  "addr:housenumber": "520",
+  "addr:street": "North Capitol Street Northwest",
+  "building": "yes",
+  "wikidata": "Q56426568",
+  "website": "https://www.phoenixparkhotel.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q56426568",
+  "label": "Phoenix Park Hotel",
+  "description": "hotel in Washington, D.C.",
+  "year": "1922",
+  "images": [
+   "Phoenix Park Hotel.jpg"
+  ],
+  "commonsCategory": "Phoenix Park Hotel",
+  "enwiki": "Phoenix Park Hotel"
+ },
+ "wikipedia": {
+  "title": "Phoenix Park Hotel",
+  "infoboxImage": "Phoenix_Park_Hotel_(55267119185).jpg",
+  "infobox": {
+   "completion_date": "1922"
+  },
+  "lead": "Phoenix Park Hotel (formerly the Commodore) is a hotel located in Washington, D.C. on North Capitol Street, at the corner of F St. NW and Massachusetts Avenue. The hotel is on Capitol Hill, close to the Capitol Building and Union Station.\n\nIt is a Georgian Revival-style hotel built in 1927 and originally known as The Commodore. It was bought in 1982 by Daniel J. Coleman and renamed after Dublin, Ireland's Phoenix Park. Its Irish themes include its toiletries and the Dubliner, Washington DC's oldest continually operating Irish bar. It has been a member of the Historic Hotels of America since 2002, and it was renovated in 2016."
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

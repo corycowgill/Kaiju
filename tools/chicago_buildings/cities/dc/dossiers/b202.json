@@ -1,0 +1,43 @@
+{
+ "building": "b202",
+ "name": "",
+ "osmRef": "way/48037395",
+ "layout": {
+  "xz": [
+   227.0,
+   139.9
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(41 m) clamped 7-40 m",
+  "footprint": [
+   [
+    35.5,
+    -11.0
+   ],
+   [
+    -35.0,
+    -11.0
+   ],
+   [
+    -35.0,
+    11.0
+   ],
+   [
+    35.5,
+    11.0
+   ]
+  ],
+  "areaM2": 1551
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "301",
+  "addr:street": "G Street Southwest",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "american_red_cross",
+ "building": "b587",
+ "name": "American Red Cross",
+ "address": "431 18th Street Northwest",
+ "replaces": [
+  "b587"
+ ],
+ "heightM": 20.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d3cab4",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -9.5,
+     34.5
+    ],
+    [
+     9.5,
+     34.5
+    ],
+    [
+     9.0,
+     -34.5
+    ],
+    [
+     -9.5,
+     -34.5
+    ]
+   ],
+   "min": 0,
+   "top": 20.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/65780859",
+  "Wikidata Q470110",
+  "Wikipedia: American Red Cross"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

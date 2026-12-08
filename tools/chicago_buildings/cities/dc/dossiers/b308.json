@@ -1,0 +1,68 @@
+{
+ "building": "b308",
+ "name": "US Secret Service Headquarters",
+ "osmRef": "way/48041436",
+ "layout": {
+  "xz": [
+   81.7,
+   -252.3
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -39.5,
+    32.5
+   ],
+   [
+    40.0,
+    32.5
+   ],
+   [
+    40.0,
+    -32.0
+   ],
+   [
+    -20.0,
+    -32.0
+   ],
+   [
+    -20.0,
+    6.5
+   ],
+   [
+    -39.5,
+    6.5
+   ]
+  ],
+  "areaM2": 4377
+ },
+ "podiums": [],
+ "osm": {
+  "name": "US Secret Service Headquarters",
+  "addr:housenumber": "950",
+  "addr:street": "H Street Northwest",
+  "building": "government",
+  "building:levels": "9",
+  "wikidata": "Q503224",
+  "wikipedia": "en:United States Secret Service",
+  "website": "https://www.secretservice.gov/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q503224",
+  "label": "United States Secret Service",
+  "description": "U.S. federal law enforcement agency",
+  "year": "1865",
+  "commonsCategory": "United States Secret Service",
+  "enwiki": "United States Secret Service"
+ },
+ "wikipedia": {
+  "title": "United States Secret Service",
+  "lead": "The United States Secret Service (USSS or Secret Service) is a federal law enforcement agency under the United States Department of Homeland Security. It is tasked with conducting criminal investigations and providing protection to American political leaders, their families, and visiting heads of state or government.\n\nThe Secret Service was, until 2003, part of the United States Department of the Treasury, due to their initial mandate of combating counterfeiting of United States currency. The agency has protected United States presidents and presidential candidates since 1901."
+ },
+ "heights": {
+  "layout": 35.5
+ }
+}

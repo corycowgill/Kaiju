@@ -1,0 +1,42 @@
+{
+ "building": "b1710",
+ "name": "National Law Enforcement Museum (West)",
+ "osmRef": "way/777486521",
+ "layout": {
+  "xz": [
+   210.3,
+   -175.8
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(26 m) clamped 4-10 m",
+  "footprint": [
+   [
+    -11.5,
+    7.5
+   ],
+   [
+    11.5,
+    8.0
+   ],
+   [
+    11.5,
+    -8.0
+   ],
+   [
+    -11.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 362
+ },
+ "podiums": [],
+ "osm": {
+  "name": "National Law Enforcement Museum (West)",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "building": "b510",
+ "name": "Federal Deposit Insurance Corporation",
+ "osmRef": "way/65780768",
+ "layout": {
+  "xz": [
+   -175.4,
+   -198.1
+  ],
+  "heightM": 28.0,
+  "levels": 7,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -32.5,
+    -28.5
+   ],
+   [
+    -33.0,
+    -10.5
+   ],
+   [
+    -36.5,
+    -10.5
+   ],
+   [
+    -37.0,
+    8.0
+   ],
+   [
+    4.0,
+    1.5
+   ],
+   [
+    14.0,
+    28.5
+   ],
+   [
+    36.5,
+    20.5
+   ],
+   [
+    36.5,
+    -28.5
+   ]
+  ],
+  "areaM2": 2910
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Federal Deposit Insurance Corporation",
+  "addr:housenumber": "550",
+  "addr:street": "17th Street Northwest",
+  "building": "office",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 28.0
+ }
+}

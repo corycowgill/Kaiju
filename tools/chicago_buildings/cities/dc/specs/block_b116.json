@@ -1,0 +1,152 @@
+{
+ "id": "block_b116",
+ "building": "b116",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b116"
+ ],
+ "heightM": 47.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#dcd6c8",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -27.5,
+     -55.0
+    ],
+    [
+     -51.5,
+     -55.5
+    ],
+    [
+     -54.5,
+     -54.0
+    ],
+    [
+     -56.0,
+     -50.5
+    ],
+    [
+     -56.5,
+     -47.0
+    ],
+    [
+     -54.5,
+     -42.5
+    ],
+    [
+     -54.5,
+     -40.5
+    ],
+    [
+     -56.0,
+     -40.0
+    ],
+    [
+     -55.0,
+     27.5
+    ],
+    [
+     -55.0,
+     28.5
+    ],
+    [
+     -56.5,
+     29.0
+    ],
+    [
+     -57.5,
+     37.5
+    ],
+    [
+     -56.0,
+     43.5
+    ],
+    [
+     -52.0,
+     46.5
+    ],
+    [
+     -47.5,
+     47.5
+    ],
+    [
+     -43.0,
+     46.0
+    ],
+    [
+     -40.0,
+     42.0
+    ],
+    [
+     2.5,
+     40.5
+    ],
+    [
+     2.5,
+     55.5
+    ],
+    [
+     35.5,
+     55.5
+    ],
+    [
+     35.5,
+     49.5
+    ],
+    [
+     57.5,
+     49.5
+    ],
+    [
+     57.5,
+     -19.5
+    ],
+    [
+     49.0,
+     -19.5
+    ],
+    [
+     49.0,
+     -55.5
+    ],
+    [
+     9.5,
+     -55.5
+    ],
+    [
+     9.5,
+     -21.5
+    ],
+    [
+     -17.0,
+     -21.5
+    ],
+    [
+     -17.5,
+     -55.5
+    ],
+    [
+     -28.0,
+     -55.5
+    ]
+   ],
+   "min": 0,
+   "top": 47.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/380770"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

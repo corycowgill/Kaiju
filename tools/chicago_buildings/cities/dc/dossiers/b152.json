@@ -1,0 +1,60 @@
+{
+ "building": "b152",
+ "name": "",
+ "osmRef": "way/48041556",
+ "layout": {
+  "xz": [
+   91.8,
+   -197.2
+  ],
+  "heightM": 43.5,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    13.5,
+    -15.0
+   ],
+   [
+    -8.0,
+    -15.0
+   ],
+   [
+    -8.0,
+    -12.5
+   ],
+   [
+    -13.0,
+    -12.5
+   ],
+   [
+    -13.0,
+    15.5
+   ],
+   [
+    9.0,
+    15.0
+   ],
+   [
+    9.0,
+    1.5
+   ],
+   [
+    13.5,
+    1.5
+   ]
+  ],
+  "areaM2": 727
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "43.50",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5,
+  "osm": 43.5
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "id": "hart_senate_office_building",
+ "building": "b674",
+ "name": "Hart Senate Office Building",
+ "address": "",
+ "replaces": [
+  "b674"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e1d6",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -42.0,
+     70.0
+    ],
+    [
+     5.0,
+     70.0
+    ],
+    [
+     5.0,
+     68.5
+    ],
+    [
+     6.5,
+     68.5
+    ],
+    [
+     6.5,
+     33.5
+    ],
+    [
+     32.5,
+     33.5
+    ],
+    [
+     32.5,
+     32.0
+    ],
+    [
+     34.0,
+     32.0
+    ],
+    [
+     34.0,
+     11.0
+    ],
+    [
+     42.5,
+     11.0
+    ],
+    [
+     42.0,
+     -11.5
+    ],
+    [
+     34.0,
+     -11.5
+    ],
+    [
+     34.0,
+     -32.5
+    ],
+    [
+     32.0,
+     -32.5
+    ],
+    [
+     32.0,
+     -34.5
+    ],
+    [
+     6.5,
+     -34.5
+    ],
+    [
+     6.5,
+     -69.0
+    ],
+    [
+     4.5,
+     -69.0
+    ],
+    [
+     4.5,
+     -70.5
+    ],
+    [
+     -41.5,
+     -70.5
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66733226",
+  "Wikidata Q1266147",
+  "Wikipedia: Hart Senate Office Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

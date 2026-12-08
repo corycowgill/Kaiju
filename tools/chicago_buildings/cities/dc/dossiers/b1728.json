@@ -1,0 +1,89 @@
+{
+ "building": "b1728",
+ "name": "Renwick Gallery",
+ "osmRef": "way/66420114",
+ "layout": {
+  "xz": [
+   -157.4,
+   -246.1
+  ],
+  "heightM": 9.0,
+  "levels": 2,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    15.5,
+    -18.5
+   ],
+   [
+    -15.5,
+    -18.0
+   ],
+   [
+    -15.5,
+    -13.0
+   ],
+   [
+    -13.5,
+    -13.0
+   ],
+   [
+    -13.5,
+    13.5
+   ],
+   [
+    -15.5,
+    13.5
+   ],
+   [
+    -15.5,
+    18.5
+   ],
+   [
+    16.0,
+    18.5
+   ]
+  ],
+  "areaM2": 1096
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Renwick Gallery",
+  "alt_name": "Renwick Gallery of the Smithsonian American Art Museum",
+  "addr:housenumber": "1661",
+  "addr:street": "Pennsylvania Avenue Northwest",
+  "building": "yes",
+  "building:levels": "2",
+  "roof:shape": "many",
+  "wikidata": "Q876537",
+  "wikipedia": "en:Renwick Gallery",
+  "website": "https://americanart.si.edu/visit/renwick",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q876537",
+  "label": "Renwick Gallery",
+  "description": "art museum in Washington, D.C.",
+  "year": "1972",
+  "architect": [
+   "James Renwick Jr."
+  ],
+  "images": [
+   "Renwick Gallery - Pennsylvania Avenue.JPG"
+  ],
+  "commonsCategory": "Renwick Gallery",
+  "enwiki": "Renwick Gallery"
+ },
+ "wikipedia": {
+  "title": "Renwick Gallery",
+  "infoboxImage": "Renwick Gallery (53844977480).jpg",
+  "infobox": {
+   "architect": "James Renwick Jr."
+  },
+  "lead": "The Renwick Gallery is a branch of the Smithsonian American Art Museum located in Washington, D.C. that displays American craft and decorative arts from the 19th to 21st century. The gallery is housed in a National Historic Landmark building that was opened in 1859 on Pennsylvania Avenue and originally housed the Corcoran Gallery of Art. When it was built in 1859, it was called \"the American Louvre\", and is now named for its architect James Renwick Jr."
+ },
+ "heights": {
+  "layout": 9.0
+ }
+}

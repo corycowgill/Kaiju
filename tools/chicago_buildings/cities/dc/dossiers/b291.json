@@ -1,0 +1,78 @@
+{
+ "building": "b291",
+ "name": "Potomac Plaza Apartments",
+ "osmRef": "way/66417589",
+ "layout": {
+  "xz": [
+   -390.6,
+   -245.1
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    3.5,
+    -42.0
+   ],
+   [
+    -16.5,
+    -42.0
+   ],
+   [
+    -16.5,
+    -14.5
+   ],
+   [
+    -37.5,
+    -15.0
+   ],
+   [
+    -37.5,
+    5.0
+   ],
+   [
+    -7.5,
+    5.0
+   ],
+   [
+    -7.5,
+    43.0
+   ],
+   [
+    12.0,
+    43.0
+   ],
+   [
+    12.0,
+    4.5
+   ],
+   [
+    45.0,
+    4.5
+   ],
+   [
+    45.0,
+    -15.0
+   ],
+   [
+    3.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 2902
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Potomac Plaza Apartments",
+  "addr:housenumber": "2475",
+  "addr:street": "Virginia Avenue Northwest",
+  "building": "apartments",
+  "building:levels": "9",
+  "website": "https://potomacplaza.org/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

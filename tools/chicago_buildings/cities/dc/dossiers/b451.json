@@ -1,0 +1,74 @@
+{
+ "building": "b451",
+ "name": "W. B. Hibbs and Company Building",
+ "osmRef": "way/48056865",
+ "layout": {
+  "xz": [
+   -56.5,
+   -254.4
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -17.0,
+    -7.0
+   ],
+   [
+    -17.0,
+    6.5
+   ],
+   [
+    8.5,
+    6.5
+   ],
+   [
+    17.0,
+    -7.0
+   ]
+  ],
+  "areaM2": 402
+ },
+ "podiums": [],
+ "osm": {
+  "name": "W. B. Hibbs and Company Building",
+  "alt_name": "Folger Building",
+  "addr:housenumber": "725",
+  "addr:street": "15th Street Northwest",
+  "building": "yes",
+  "start_date": "1906",
+  "architect": "Jules Henri de Sibour",
+  "wikidata": "Q16902800",
+  "wikipedia": "en:W. B. Hibbs and Company Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q16902800",
+  "label": "W. B. Hibbs and Company Building",
+  "description": "bank building in Washington, D.C., United States of America",
+  "year": "1907",
+  "architect": [
+   "Jules Henri de Sibour"
+  ],
+  "style": [
+   "Beaux-Arts"
+  ],
+  "images": [
+   "Folger Building - Washington, D.C..jpg"
+  ],
+  "commonsCategory": "Folger Building",
+  "enwiki": "W. B. Hibbs and Company Building"
+ },
+ "wikipedia": {
+  "title": "W. B. Hibbs and Company Building",
+  "infoboxImage": "725 15th Street NW.jpg",
+  "infobox": {
+   "architect": "Jules Henri de Sibour"
+  },
+  "lead": "The W. B. Hibbs and Company Building, also known as the Folger Building, is an historic structure located at 725 15th Street, Northwest, Washington, D.C., in Downtown Washington, D.C."
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

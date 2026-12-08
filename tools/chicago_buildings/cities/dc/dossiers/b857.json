@@ -1,0 +1,84 @@
+{
+ "building": "b857",
+ "name": "Superior Court of the District of Columbia - Building A",
+ "osmRef": "way/48040819",
+ "layout": {
+  "xz": [
+   203.1,
+   -192.4
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    17.5,
+    -46.5
+   ],
+   [
+    -17.0,
+    -46.5
+   ],
+   [
+    -17.0,
+    -30.0
+   ],
+   [
+    -13.0,
+    -30.5
+   ],
+   [
+    -13.0,
+    29.5
+   ],
+   [
+    -17.0,
+    29.5
+   ],
+   [
+    -17.0,
+    45.5
+   ],
+   [
+    -13.0,
+    45.5
+   ],
+   [
+    -13.0,
+    46.5
+   ],
+   [
+    17.0,
+    45.5
+   ],
+   [
+    17.0,
+    30.0
+   ],
+   [
+    14.0,
+    30.0
+   ],
+   [
+    13.5,
+    -30.5
+   ],
+   [
+    17.5,
+    -30.5
+   ]
+  ],
+  "areaM2": 2715
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Superior Court of the District of Columbia - Building A",
+  "building": "yes",
+  "building:levels": "3",
+  "amenity": "courthouse"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

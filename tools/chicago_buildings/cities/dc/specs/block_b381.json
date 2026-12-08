@@ -1,0 +1,74 @@
+{
+ "id": "block_b381",
+ "building": "b381",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b381"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#cbbfa6",
+  "glass": "#3a444c",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     10.0,
+     -17.5
+    ],
+    [
+     -6.0,
+     -17.5
+    ],
+    [
+     -6.0,
+     -12.5
+    ],
+    [
+     -10.0,
+     -12.5
+    ],
+    [
+     -10.5,
+     -4.5
+    ],
+    [
+     -6.5,
+     -4.5
+    ],
+    [
+     -6.5,
+     17.5
+    ],
+    [
+     5.0,
+     17.5
+    ],
+    [
+     5.0,
+     12.0
+    ],
+    [
+     9.5,
+     12.0
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040788"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,80 @@
+{
+ "building": "b1722",
+ "name": "National Museum of American Diplomacy",
+ "osmRef": "way/742619140",
+ "layout": {
+  "xz": [
+   -295.6,
+   -150.7
+  ],
+  "heightM": 9.0,
+  "levels": 2,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -12.0,
+    -11.5
+   ],
+   [
+    -16.5,
+    -11.5
+   ],
+   [
+    -16.5,
+    -5.5
+   ],
+   [
+    -10.0,
+    -5.5
+   ],
+   [
+    -10.0,
+    18.5
+   ],
+   [
+    16.0,
+    18.5
+   ],
+   [
+    16.0,
+    -19.0
+   ],
+   [
+    -12.5,
+    -18.5
+   ]
+  ],
+  "areaM2": 1024
+ },
+ "podiums": [],
+ "osm": {
+  "name": "National Museum of American Diplomacy",
+  "addr:housenumber": "330",
+  "addr:street": "21st Street Northwest",
+  "building": "yes",
+  "building:levels": "2",
+  "wikidata": "Q21014388",
+  "wikipedia": "en:National Museum of American Diplomacy",
+  "website": "https://diplomacy.state.gov/",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q21014388",
+  "label": "National Museum of American Diplomacy",
+  "description": "museum and education center at the U.S. Department of State",
+  "images": [
+   "US Diplomacy Center rendering.jpg"
+  ],
+  "commonsCategory": "United States Diplomacy Center",
+  "enwiki": "National Museum of American Diplomacy"
+ },
+ "wikipedia": {
+  "title": "National Museum of American Diplomacy",
+  "infoboxImage": "US Diplomacy Center rendering.jpg",
+  "lead": "The National Museum of American Diplomacy (NMAD) is the first museum in the United States dedicated to telling the stories of American diplomacy.\n\nThe museum is currently under development and is raising funds for its completion through a public-private partnership with the Diplomacy Center Foundation. NMAD is located at the 21st Street entrance to the Harry S Truman Building in Washington, D.C. where the U.S. Department of State is headquartered. The National Museum of American Diplomacy falls under the jurisdiction of the Bureau of Public Affairs. It was called the United States Diplomacy Center before being renamed in November 2019."
+ },
+ "heights": {
+  "layout": 9.0
+ }
+}

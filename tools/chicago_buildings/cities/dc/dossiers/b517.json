@@ -1,0 +1,378 @@
+{
+ "building": "b517",
+ "name": "Embassy of Saudi Arabia",
+ "osmRef": "way/66417858",
+ "layout": {
+  "xz": [
+   -415.2,
+   -216.9
+  ],
+  "heightM": 28.0,
+  "levels": 7,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    5.0,
+    -5.0
+   ],
+   [
+    25.5,
+    -33.0
+   ],
+   [
+    12.0,
+    -42.5
+   ],
+   [
+    -7.5,
+    -16.0
+   ],
+   [
+    -10.5,
+    -16.0
+   ],
+   [
+    -19.0,
+    -4.5
+   ],
+   [
+    -18.0,
+    -1.5
+   ],
+   [
+    -37.5,
+    24.5
+   ],
+   [
+    -23.5,
+    34.5
+   ],
+   [
+    -3.5,
+    7.0
+   ],
+   [
+    9.0,
+    16.0
+   ],
+   [
+    10.5,
+    13.5
+   ],
+   [
+    11.5,
+    14.5
+   ],
+   [
+    17.0,
+    6.5
+   ],
+   [
+    16.5,
+    6.0
+   ],
+   [
+    17.5,
+    4.0
+   ]
+  ],
+  "areaM2": 1672
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Embassy of Saudi Arabia",
+  "addr:housenumber": "601",
+  "addr:street": "New Hampshire Avenue Northwest",
+  "building": "yes",
+  "building:levels": "7",
+  "wikidata": "Q5369851",
+  "wikipedia": "en:Embassy of Saudi Arabia in Washington, D.C."
+ },
+ "parts": [
+  {
+   "osm": "way/445999487",
+   "poly": [
+    [
+     -19.01,
+     -4.31
+    ],
+    [
+     -18.19,
+     -3.73
+    ],
+    [
+     -3.55,
+     6.82
+    ],
+    [
+     8.98,
+     15.85
+    ],
+    [
+     10.52,
+     13.72
+    ],
+    [
+     16.33,
+     5.77
+    ],
+    [
+     17.67,
+     3.94
+    ],
+    [
+     5.06,
+     -5.13
+    ],
+    [
+     -9.4,
+     -15.55
+    ],
+    [
+     -10.33,
+     -16.21
+    ]
+   ],
+   "top": 21.0,
+   "min": 0.0,
+   "areaM2": 508
+  },
+  {
+   "osm": "way/445999492",
+   "poly": [
+    [
+     -19.1,
+     -2.49
+    ],
+    [
+     -18.19,
+     -3.73
+    ],
+    [
+     -3.55,
+     6.82
+    ],
+    [
+     -4.99,
+     8.79
+    ],
+    [
+     -16.96,
+     25.2
+    ],
+    [
+     -17.9,
+     24.53
+    ],
+    [
+     -29.59,
+     16.1
+    ],
+    [
+     -30.57,
+     15.4
+    ],
+    [
+     -18.06,
+     -1.73
+    ]
+   ],
+   "top": 19.0,
+   "min": 0.0,
+   "areaM2": 383
+  },
+  {
+   "osm": "way/445999493",
+   "poly": [
+    [
+     -9.4,
+     -15.55
+    ],
+    [
+     -8.53,
+     -16.73
+    ],
+    [
+     -7.58,
+     -16.04
+    ],
+    [
+     5.26,
+     -33.62
+    ],
+    [
+     6.43,
+     -32.78
+    ],
+    [
+     17.74,
+     -24.63
+    ],
+    [
+     18.76,
+     -23.9
+    ],
+    [
+     5.95,
+     -6.35
+    ],
+    [
+     5.06,
+     -5.13
+    ]
+   ],
+   "top": 19.0,
+   "min": 0.0,
+   "areaM2": 388
+  },
+  {
+   "osm": "way/445999488",
+   "poly": [
+    [
+     6.43,
+     -32.78
+    ],
+    [
+     12.31,
+     -40.84
+    ],
+    [
+     23.62,
+     -32.7
+    ],
+    [
+     17.74,
+     -24.63
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 139
+  },
+  {
+   "osm": "way/445999489",
+   "poly": [
+    [
+     -29.59,
+     16.1
+    ],
+    [
+     -35.53,
+     24.24
+    ],
+    [
+     -23.84,
+     32.66
+    ],
+    [
+     -17.9,
+     24.53
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 145
+  },
+  {
+   "osm": "way/445999490",
+   "poly": [
+    [
+     5.26,
+     -33.62
+    ],
+    [
+     6.43,
+     -32.78
+    ],
+    [
+     12.31,
+     -40.84
+    ],
+    [
+     23.62,
+     -32.7
+    ],
+    [
+     17.74,
+     -24.63
+    ],
+    [
+     18.76,
+     -23.9
+    ],
+    [
+     25.42,
+     -33.01
+    ],
+    [
+     11.91,
+     -42.74
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 49
+  },
+  {
+   "osm": "way/445999491",
+   "poly": [
+    [
+     -29.59,
+     16.1
+    ],
+    [
+     -30.57,
+     15.4
+    ],
+    [
+     -37.26,
+     24.57
+    ],
+    [
+     -23.66,
+     34.37
+    ],
+    [
+     -16.96,
+     25.2
+    ],
+    [
+     -17.9,
+     24.53
+    ],
+    [
+     -23.84,
+     32.66
+    ],
+    [
+     -35.53,
+     24.24
+    ]
+   ],
+   "top": 15.0,
+   "min": 0.0,
+   "areaM2": 45
+  }
+ ],
+ "partsCoverage": 0.99,
+ "partsTopM": 21.0,
+ "wikidata": {
+  "id": "Q5369851",
+  "label": "Embassy of Saudi Arabia in Washington, D.C.",
+  "description": "diplomatic mission",
+  "images": [
+   "Embassy of Saudi Arabia, Washington, D.C..jpg"
+  ],
+  "commonsCategory": "Embassy of Saudi Arabia, Washington, D.C.",
+  "enwiki": "Embassy of Saudi Arabia, Washington, D.C."
+ },
+ "wikipedia": {
+  "title": "Embassy of Saudi Arabia, Washington, D.C.",
+  "infoboxImage": "Embassy of Saudi Arabia (53844536281).jpg",
+  "lead": "The Royal Embassy of Saudi Arabia in Washington, D.C. () is the Kingdom of Saudi Arabia's main and largest diplomatic mission to the United States. It is located at 601 New Hampshire Avenue NW/Jamal Khashoggi Way, Washington, D.C., in the Foggy Bottom neighborhood, near the Watergate complex, and Kennedy Center."
+ },
+ "heights": {
+  "layout": 28.0,
+  "parts": 21.0
+ }
+}

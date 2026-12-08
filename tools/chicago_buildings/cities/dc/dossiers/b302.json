@@ -1,0 +1,79 @@
+{
+ "building": "b302",
+ "name": "Holiday Inn Washington Capitol",
+ "osmRef": "way/48037566",
+ "layout": {
+  "xz": [
+   184.1,
+   54.1
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    30.5,
+    21.5
+   ],
+   [
+    -11.0,
+    7.0
+   ],
+   [
+    -11.0,
+    2.0
+   ],
+   [
+    -7.0,
+    2.0
+   ],
+   [
+    -7.5,
+    -15.0
+   ],
+   [
+    -5.5,
+    -22.5
+   ],
+   [
+    22.5,
+    -22.5
+   ],
+   [
+    22.5,
+    -41.0
+   ],
+   [
+    -26.5,
+    -41.0
+   ],
+   [
+    -30.0,
+    -37.5
+   ],
+   [
+    -30.5,
+    20.0
+   ],
+   [
+    30.5,
+    41.5
+   ]
+  ],
+  "areaM2": 2779
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Holiday Inn Washington Capitol",
+  "addr:housenumber": "550",
+  "addr:street": "C Street Southwest",
+  "building": "yes",
+  "building:levels": "9",
+  "website": "https://www.ihg.com/holidayinn/hotels/us/en/washington/wassm/hoteldetail",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

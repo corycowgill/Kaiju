@@ -1,0 +1,80 @@
+{
+ "building": "b318",
+ "name": "McLachlen Building",
+ "osmRef": "way/963072810",
+ "layout": {
+  "xz": [
+   65.6,
+   -233.4
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -5.5,
+    -13.0
+   ],
+   [
+    -5.5,
+    0.5
+   ],
+   [
+    -7.5,
+    0.5
+   ],
+   [
+    -7.5,
+    13.0
+   ],
+   [
+    7.5,
+    12.5
+   ],
+   [
+    7.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 359
+ },
+ "podiums": [],
+ "osm": {
+  "name": "McLachlen Building",
+  "building": "yes",
+  "building:levels": "9",
+  "wikidata": "Q6802036",
+  "wikipedia": "en:McLachlen Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6802036",
+  "label": "McLachlen Building",
+  "description": "building in Washington, D.C., United States of America",
+  "architect": [
+   "Jules Henri de Sibour"
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "McLachlen Building.jpg"
+  ],
+  "commonsCategory": "McLachlen Building",
+  "enwiki": "McLachlen Building"
+ },
+ "wikipedia": {
+  "title": "McLachlen Building",
+  "infoboxImage": "McLachlen Building.jpg",
+  "infobox": {
+   "architect": "Jules Henri de Sibour"
+  },
+  "lead": "The McLachlen Building is a historic structure located in Downtown Washington, D.C. It has been listed on the District of Columbia Inventory of Historic Sites since 1985, and it was listed on the National Register of Historic Places in 1986.",
+  "sections": {
+   "Architecture": "The building was designed by prominent Washington architect Jules Henri de Sibour in the Classical Revival style with elements of the Chicago School. The nine-story structure occupies a corner lot. The exterior of the building is faced with ornamented marble and glazed terra cotta with textured spandrels. It features a Doric entrance and an exuberant cornice."
+  }
+ },
+ "heights": {
+  "layout": 35.5
+ }
+}

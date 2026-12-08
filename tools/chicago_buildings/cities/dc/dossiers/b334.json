@@ -1,0 +1,90 @@
+{
+ "building": "b334",
+ "name": "Bernard P. McDonough Hall",
+ "osmRef": "way/48040916",
+ "layout": {
+  "xz": [
+   296.3,
+   -217.4
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-40 m",
+  "footprint": [
+   [
+    10.5,
+    -29.5
+   ],
+   [
+    -33.5,
+    -30.0
+   ],
+   [
+    -33.5,
+    30.0
+   ],
+   [
+    10.0,
+    30.0
+   ],
+   [
+    10.0,
+    25.5
+   ],
+   [
+    21.0,
+    25.5
+   ],
+   [
+    21.0,
+    29.5
+   ],
+   [
+    31.0,
+    29.5
+   ],
+   [
+    31.0,
+    5.5
+   ],
+   [
+    34.0,
+    1.0
+   ],
+   [
+    33.0,
+    -3.0
+   ],
+   [
+    31.0,
+    -5.0
+   ],
+   [
+    31.0,
+    -29.0
+   ],
+   [
+    21.5,
+    -29.0
+   ],
+   [
+    21.5,
+    -25.0
+   ],
+   [
+    10.5,
+    -25.0
+   ]
+  ],
+  "areaM2": 3759
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bernard P. McDonough Hall",
+  "building": "university"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

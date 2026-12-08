@@ -1,0 +1,60 @@
+{
+ "building": "b221",
+ "name": "AC Hotel Washington DC Capitol Hill-Navy Yard",
+ "osmRef": "way/1024673843",
+ "layout": {
+  "xz": [
+   420.2,
+   172.1
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -20.5,
+    -24.0
+   ],
+   [
+    -17.5,
+    -11.0
+   ],
+   [
+    -8.0,
+    1.0
+   ],
+   [
+    0.0,
+    30.0
+   ],
+   [
+    18.5,
+    25.0
+   ],
+   [
+    9.5,
+    -8.5
+   ],
+   [
+    -8.5,
+    -30.0
+   ]
+  ],
+  "areaM2": 1129
+ },
+ "podiums": [],
+ "osm": {
+  "name": "AC Hotel Washington DC Capitol Hill-Navy Yard",
+  "addr:housenumber": "867",
+  "addr:street": "New Jersey Avenue Southeast",
+  "building": "apartments",
+  "height": "40",
+  "website": "https://www.marriott.com/en-us/hotels/wasao-ac-hotel-washington-dc-capitol-hill-navy-yard/overview/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0,
+  "osm": 40.0
+ }
+}

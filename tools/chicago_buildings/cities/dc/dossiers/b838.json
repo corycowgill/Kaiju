@@ -1,0 +1,42 @@
+{
+ "building": "b838",
+ "name": "Washington Sports Club",
+ "osmRef": "way/48038948",
+ "layout": {
+  "xz": [
+   472.2,
+   58.6
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(13 m) clamped 7-30 m",
+  "footprint": [
+   [
+    8.5,
+    -18.0
+   ],
+   [
+    -8.5,
+    -18.0
+   ],
+   [
+    -8.5,
+    18.0
+   ],
+   [
+    8.0,
+    18.0
+   ]
+  ],
+  "areaM2": 603
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Washington Sports Club",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

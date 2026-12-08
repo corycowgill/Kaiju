@@ -1,0 +1,45 @@
+{
+ "building": "b549",
+ "name": "Richard Wright Public Charter School",
+ "osmRef": "way/48037635",
+ "layout": {
+  "xz": [
+   193.9,
+   83.6
+  ],
+  "heightM": 24.5,
+  "levels": 6,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    13.0,
+    24.0
+   ],
+   [
+    13.0,
+    -24.0
+   ],
+   [
+    -12.5,
+    -24.0
+   ],
+   [
+    -12.5,
+    24.0
+   ]
+  ],
+  "areaM2": 1224
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Richard Wright Public Charter School",
+  "addr:housenumber": "475",
+  "addr:street": "School Street Southwest",
+  "building": "school",
+  "building:levels": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.5
+ }
+}

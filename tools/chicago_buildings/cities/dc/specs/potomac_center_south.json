@@ -1,0 +1,72 @@
+{
+ "id": "potomac_center_south",
+ "building": "b184",
+ "name": "Potomac Center South",
+ "address": "",
+ "replaces": [
+  "b184"
+ ],
+ "heightM": 39.87,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#dcd6c8",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.5,
+     -41.5
+    ],
+    [
+     -21.5,
+     -36.5
+    ],
+    [
+     -23.0,
+     -36.5
+    ],
+    [
+     -23.0,
+     37.5
+    ],
+    [
+     -20.0,
+     38.0
+    ],
+    [
+     -20.0,
+     41.5
+    ],
+    [
+     17.5,
+     42.0
+    ],
+    [
+     17.5,
+     37.5
+    ],
+    [
+     23.0,
+     37.0
+    ],
+    [
+     23.0,
+     -41.5
+    ]
+   ],
+   "min": 0,
+   "top": 39.87
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/535720695"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

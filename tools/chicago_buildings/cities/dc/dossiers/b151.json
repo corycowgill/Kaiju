@@ -1,0 +1,62 @@
+{
+ "building": "b151",
+ "name": "",
+ "osmRef": "way/48041535",
+ "layout": {
+  "xz": [
+   77.4,
+   -187.4
+  ],
+  "heightM": 43.5,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -26.5,
+    24.5
+   ],
+   [
+    26.5,
+    24.5
+   ],
+   [
+    26.0,
+    -24.0
+   ],
+   [
+    15.5,
+    -24.0
+   ],
+   [
+    15.5,
+    -11.0
+   ],
+   [
+    -7.5,
+    -11.0
+   ],
+   [
+    -7.5,
+    -1.0
+   ],
+   [
+    -26.5,
+    -1.0
+   ]
+  ],
+  "areaM2": 1822
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "999",
+  "addr:street": "E Street Northwest",
+  "building": "office",
+  "height": "43.59",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5,
+  "osm": 43.59
+ }
+}

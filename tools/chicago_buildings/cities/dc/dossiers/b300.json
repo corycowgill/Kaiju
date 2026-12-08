@@ -1,0 +1,78 @@
+{
+ "building": "b300",
+ "name": "GW Science & Engineering Hall",
+ "osmRef": "relation/18256787",
+ "layout": {
+  "xz": [
+   -337.7,
+   -267.5
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -12.0,
+    7.5
+   ],
+   [
+    -12.5,
+    44.0
+   ],
+   [
+    42.0,
+    45.0
+   ],
+   [
+    42.5,
+    -44.5
+   ],
+   [
+    18.5,
+    -44.5
+   ],
+   [
+    18.5,
+    -39.5
+   ],
+   [
+    26.5,
+    -40.0
+   ],
+   [
+    26.5,
+    -20.0
+   ],
+   [
+    -5.0,
+    -18.0
+   ],
+   [
+    -5.0,
+    -13.0
+   ],
+   [
+    -42.0,
+    -13.0
+   ],
+   [
+    -42.0,
+    7.5
+   ]
+  ],
+  "areaM2": 4467
+ },
+ "podiums": [],
+ "osm": {
+  "name": "GW Science & Engineering Hall",
+  "addr:housenumber": "800",
+  "addr:street": "22nd Street Northwest",
+  "building": "university",
+  "building:levels": "9",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

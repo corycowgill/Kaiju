@@ -1,0 +1,63 @@
+{
+ "building": "b164",
+ "name": "Woodward Building",
+ "osmRef": "way/958605480",
+ "layout": {
+  "xz": [
+   -55.1,
+   -263.4
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -24.0,
+    20.0
+   ],
+   [
+    24.0,
+    20.5
+   ],
+   [
+    24.0,
+    11.0
+   ],
+   [
+    21.5,
+    11.0
+   ],
+   [
+    21.5,
+    -20.5
+   ],
+   [
+    -23.5,
+    -20.5
+   ]
+  ],
+  "areaM2": 1867
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Woodward Building",
+  "building": "yes",
+  "building:levels": "11",
+  "start_date": "1911",
+  "wikidata": "Q124541491"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q124541491",
+  "label": "Woodward Building",
+  "description": "office building in Washington, District of Columbia",
+  "year": "1911",
+  "images": [
+   "Woodward Building - Washington, D.C.jpg"
+  ],
+  "commonsCategory": "Woodward Building"
+ },
+ "heights": {
+  "layout": 43.5
+ }
+}

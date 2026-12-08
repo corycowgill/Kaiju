@@ -1,0 +1,54 @@
+{
+ "id": "block_b77",
+ "building": "b77",
+ "name": "1001 Pennsylvania Avenue NW",
+ "address": "1001 Pennsylvania Avenue NW",
+ "replaces": [
+  "b77"
+ ],
+ "heightM": 48.77,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#e0d8c6",
+  "glass": "#46545e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -30.5,
+     42.5
+    ],
+    [
+     30.5,
+     64.5
+    ],
+    [
+     32.0,
+     61.0
+    ],
+    [
+     30.5,
+     -64.5
+    ],
+    [
+     -32.0,
+     -64.0
+    ]
+   ],
+   "min": 0,
+   "top": 48.77
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/451765114"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

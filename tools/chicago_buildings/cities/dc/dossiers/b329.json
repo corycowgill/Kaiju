@@ -1,0 +1,44 @@
+{
+ "building": "b329",
+ "name": "Public Storage",
+ "osmRef": "way/67260262",
+ "layout": {
+  "xz": [
+   371.4,
+   274.1
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-40 m",
+  "footprint": [
+   [
+    22.5,
+    -12.0
+   ],
+   [
+    -23.0,
+    -12.0
+   ],
+   [
+    -23.0,
+    11.5
+   ],
+   [
+    22.5,
+    11.5
+   ]
+  ],
+  "areaM2": 1069
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Public Storage",
+  "addr:housenumber": "1230",
+  "addr:street": "South Capitol Street Southeast",
+  "building": "commercial"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "building": "b1499",
+ "name": "Building JJ",
+ "osmRef": "way/574589200",
+ "layout": {
+  "xz": [
+   -280.9,
+   -213.7
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(17 m) clamped 4-10 m",
+  "footprint": [
+   [
+    -4.0,
+    -18.5
+   ],
+   [
+    -4.5,
+    18.5
+   ],
+   [
+    4.0,
+    18.5
+   ],
+   [
+    4.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 305
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Building JJ",
+  "addr:housenumber": "2031",
+  "addr:street": "F St. NW",
+  "building": "dormitory",
+  "website": "https://living.gwu.edu/residence-halls"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

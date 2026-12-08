@@ -1,0 +1,79 @@
+{
+ "building": "b299",
+ "name": "Mabel Thurston Hall",
+ "osmRef": "relation/1029266",
+ "layout": {
+  "xz": [
+   -241.4,
+   -199.3
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -20.5,
+    24.5
+   ],
+   [
+    23.5,
+    24.5
+   ],
+   [
+    24.5,
+    12.0
+   ],
+   [
+    23.5,
+    12.0
+   ],
+   [
+    23.5,
+    -10.5
+   ],
+   [
+    24.5,
+    -10.5
+   ],
+   [
+    24.5,
+    -17.0
+   ],
+   [
+    23.5,
+    -17.0
+   ],
+   [
+    23.5,
+    -24.5
+   ],
+   [
+    -24.0,
+    -24.5
+   ],
+   [
+    -24.0,
+    -10.5
+   ],
+   [
+    -20.5,
+    -10.5
+   ]
+  ],
+  "areaM2": 2218
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mabel Thurston Hall",
+  "addr:housenumber": "1900",
+  "addr:street": "F Street Northwest",
+  "building": "dormitory",
+  "building:levels": "9",
+  "roof:shape": "flat",
+  "website": "https://living.gwu.edu/residence-halls"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

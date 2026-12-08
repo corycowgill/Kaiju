@@ -1,0 +1,52 @@
+{
+ "building": "b159",
+ "name": "",
+ "osmRef": "way/66420041",
+ "layout": {
+  "xz": [
+   -152.9,
+   -265.0
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    7.0,
+    -11.5
+   ],
+   [
+    -8.0,
+    -11.5
+   ],
+   [
+    -8.0,
+    11.5
+   ],
+   [
+    6.0,
+    11.0
+   ],
+   [
+    6.0,
+    8.5
+   ],
+   [
+    7.5,
+    8.5
+   ]
+  ],
+  "areaM2": 344
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1616",
+  "addr:street": "H Street Northwest",
+  "building": "commercial",
+  "building:levels": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "corcoran_hall",
+ "building": "b630",
+ "name": "Corcoran Hall",
+ "address": "725 21st Street Northwest",
+ "replaces": [
+  "b630"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9cdb6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.0,
+     -24.0
+    ],
+    [
+     -12.5,
+     17.5
+    ],
+    [
+     -4.0,
+     17.5
+    ],
+    [
+     -4.0,
+     23.5
+    ],
+    [
+     12.0,
+     23.5
+    ],
+    [
+     12.0,
+     1.5
+    ],
+    [
+     9.0,
+     1.5
+    ],
+    [
+     9.0,
+     -24.0
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409168"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

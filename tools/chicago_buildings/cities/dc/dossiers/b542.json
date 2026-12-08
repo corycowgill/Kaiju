@@ -1,0 +1,61 @@
+{
+ "building": "b542",
+ "name": "Lisner Hall",
+ "osmRef": "way/66409324",
+ "layout": {
+  "xz": [
+   -273.5,
+   -234.5
+  ],
+  "heightM": 24.5,
+  "levels": 6,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    13.0,
+    -13.5
+   ],
+   [
+    -13.5,
+    -13.5
+   ],
+   [
+    -13.5,
+    11.5
+   ],
+   [
+    -6.5,
+    11.5
+   ],
+   [
+    -6.5,
+    13.5
+   ],
+   [
+    6.0,
+    13.5
+   ],
+   [
+    6.0,
+    11.5
+   ],
+   [
+    13.0,
+    11.5
+   ]
+  ],
+  "areaM2": 688
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Lisner Hall",
+  "addr:housenumber": "2023",
+  "addr:street": "G Street Northwest",
+  "building": "university",
+  "building:levels": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.5
+ }
+}

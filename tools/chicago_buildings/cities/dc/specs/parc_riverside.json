@@ -1,0 +1,56 @@
+{
+ "id": "parc_riverside",
+ "building": "b58",
+ "name": "Parc Riverside",
+ "address": "1101 1st Street Southeast",
+ "replaces": [
+  "b58"
+ ],
+ "heightM": 54.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -35.0,
+     -17.5
+    ],
+    [
+     -35.0,
+     4.5
+    ],
+    [
+     13.0,
+     5.0
+    ],
+    [
+     13.0,
+     17.5
+    ],
+    [
+     35.0,
+     17.5
+    ],
+    [
+     35.0,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 54.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/371354430"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

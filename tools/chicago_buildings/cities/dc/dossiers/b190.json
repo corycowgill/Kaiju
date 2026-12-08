@@ -1,0 +1,71 @@
+{
+ "building": "b190",
+ "name": "Shakespeare Theatre Company",
+ "osmRef": "way/48041277",
+ "layout": {
+  "xz": [
+   167.9,
+   -199.3
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    10.0,
+    -24.0
+   ],
+   [
+    -21.0,
+    -24.0
+   ],
+   [
+    -21.5,
+    24.0
+   ],
+   [
+    21.0,
+    24.0
+   ],
+   [
+    21.0,
+    11.5
+   ],
+   [
+    20.0,
+    11.5
+   ],
+   [
+    20.0,
+    8.0
+   ],
+   [
+    12.0,
+    8.0
+   ],
+   [
+    12.0,
+    -22.5
+   ],
+   [
+    10.5,
+    -22.5
+   ]
+  ],
+  "areaM2": 1734
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Shakespeare Theatre Company",
+  "addr:housenumber": "610",
+  "addr:street": "F Street Northwest",
+  "building": "yes",
+  "height": "39.87",
+  "building:levels": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0,
+  "osm": 39.87
+ }
+}

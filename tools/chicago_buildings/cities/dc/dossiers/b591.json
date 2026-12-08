@@ -1,0 +1,199 @@
+{
+ "building": "b591",
+ "name": "Sidney R. Yates Federal Building",
+ "osmRef": "way/66418753",
+ "layout": {
+  "xz": [
+   -47.3,
+   14.1
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -22.5,
+    -26.0
+   ],
+   [
+    -22.5,
+    -34.0
+   ],
+   [
+    -46.5,
+    -34.0
+   ],
+   [
+    -46.0,
+    -26.0
+   ],
+   [
+    -42.5,
+    -26.0
+   ],
+   [
+    -42.0,
+    -5.5
+   ],
+   [
+    -27.5,
+    -6.0
+   ],
+   [
+    -27.5,
+    1.0
+   ],
+   [
+    -42.0,
+    1.0
+   ],
+   [
+    -41.5,
+    27.0
+   ],
+   [
+    -27.0,
+    26.5
+   ],
+   [
+    -27.0,
+    13.0
+   ],
+   [
+    -5.0,
+    12.5
+   ],
+   [
+    -5.0,
+    15.5
+   ],
+   [
+    -2.5,
+    15.5
+   ],
+   [
+    -3.5,
+    34.5
+   ],
+   [
+    17.0,
+    34.5
+   ],
+   [
+    17.0,
+    26.5
+   ],
+   [
+    15.5,
+    27.0
+   ],
+   [
+    15.0,
+    12.5
+   ],
+   [
+    20.5,
+    12.5
+   ],
+   [
+    20.5,
+    15.5
+   ],
+   [
+    23.5,
+    15.5
+   ],
+   [
+    23.5,
+    13.0
+   ],
+   [
+    26.5,
+    13.0
+   ],
+   [
+    27.0,
+    30.5
+   ],
+   [
+    46.0,
+    30.5
+   ],
+   [
+    44.5,
+    4.5
+   ],
+   [
+    46.5,
+    4.5
+   ],
+   [
+    46.5,
+    -10.5
+   ],
+   [
+    33.5,
+    -10.0
+   ],
+   [
+    33.5,
+    -8.0
+   ],
+   [
+    -12.5,
+    -7.5
+   ],
+   [
+    -12.5,
+    -10.5
+   ],
+   [
+    -27.0,
+    -10.0
+   ],
+   [
+    -27.0,
+    -26.0
+   ]
+  ],
+  "areaM2": 3199
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Sidney R. Yates Federal Building",
+  "alt_name": "Sidney R. Yates Federal Building",
+  "addr:housenumber": "201",
+  "addr:street": "14th Street SW",
+  "building": "government",
+  "building:levels": "5",
+  "wikidata": "Q7509436",
+  "wikipedia": "en:Sidney R. Yates Federal Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7509436",
+  "label": "Sidney R. Yates Federal Building",
+  "description": "building in Washington, D.C., United States of America",
+  "architect": [
+   "James G. Hill"
+  ],
+  "style": [
+   "Romanesque Revival architecture"
+  ],
+  "images": [
+   "Auditors Building, completed in 1880 for a division of the Bureau of Printing and Engraving, Washington, D.C LCCN2011634656.tif"
+  ],
+  "commonsCategory": "Auditor's Building Complex",
+  "enwiki": "Sidney R. Yates Federal Building"
+ },
+ "wikipedia": {
+  "title": "Sidney R. Yates Federal Building",
+  "infobox": {
+   "architect": "James G. Hill"
+  },
+  "lead": "au's machinery and offices were originally located in the Treasury Building, but eventually more space was required. In 1878, land was purchased from philanthropist William Wilson Corcoran and an Act of Congress on June 28 of that year authorized commencement of construction. The building was completed in 1880. Three additions were later constructed in 1891, 1895 and 1900. The Bureau moved to a larger building at 14th & C Streets in 1914.\nFollowing the Bureau's move, the building was used by a number of government agencies, but primarily housed auditors from the Departments of Navy, Treasury, and State, and became known as the \"Auditors' Complex\". Engravers from the BEP also later used space on the west of the building as it provided excellent natural light for their work. By the 1960s, the building had become underutilized and in need of major renovation. It was slated for demolition in 1966, but was postponed due to lack of funding.\nThe building was listed on the National Register of Historic Places in April 1978 for its architectural and historical significance. The listing included three contributing buildings, named Annex #1-3, on .\nFollowing a repair and modernization campaign in 1985–1987, the USDA Forest Service moved into the building in 1990 and continues to occupy the building. In 1988, the 1891 addition known as the South Annex was demolished so that the adjacent United States Holocaust Memorial Museum could expand into the space. In 1999, it was redesignated the Sidney R. Yates Federal Building, honoring Illinois Congressman Sidney Richard Yates who helped establish the Holocaust Memorial Museum and served on its council.\nIn 2017, a working clock was added to the tower. It had been a part of the original design, but was not installed due to excessive costs."
+ },
+ "heights": {
+  "layout": 20.5
+ }
+}

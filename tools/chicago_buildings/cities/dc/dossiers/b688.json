@@ -1,0 +1,116 @@
+{
+ "building": "b688",
+ "name": "School Without Walls High School",
+ "osmRef": "way/66409163",
+ "layout": {
+  "xz": [
+   -313.5,
+   -221.9
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    7.5,
+    8.5
+   ],
+   [
+    7.5,
+    20.0
+   ],
+   [
+    21.5,
+    20.0
+   ],
+   [
+    21.5,
+    -18.5
+   ],
+   [
+    14.5,
+    -18.5
+   ],
+   [
+    14.5,
+    -17.5
+   ],
+   [
+    9.0,
+    -17.5
+   ],
+   [
+    9.0,
+    -15.0
+   ],
+   [
+    8.0,
+    -15.0
+   ],
+   [
+    8.0,
+    -19.0
+   ],
+   [
+    -3.5,
+    -19.0
+   ],
+   [
+    -3.5,
+    -20.0
+   ],
+   [
+    -21.5,
+    -19.0
+   ],
+   [
+    -21.5,
+    9.0
+   ],
+   [
+    -9.0,
+    9.0
+   ],
+   [
+    -9.0,
+    -2.5
+   ],
+   [
+    -6.0,
+    -2.5
+   ],
+   [
+    -6.0,
+    8.5
+   ]
+  ],
+  "areaM2": 1310
+ },
+ "podiums": [],
+ "osm": {
+  "name": "School Without Walls High School",
+  "addr:housenumber": "2130",
+  "addr:street": "G Street Northwest",
+  "building": "school",
+  "building:levels": "3",
+  "wikidata": "Q7432319"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7432319",
+  "label": "School Without Walls",
+  "description": "public high school in Washington DC",
+  "year": "1971",
+  "images": [
+   "Newly Redesigned School without Walls.jpg"
+  ],
+  "enwiki": "School Without Walls (Washington, D.C.)"
+ },
+ "wikipedia": {
+  "title": "School Without Walls (Washington, D.C.)",
+  "lead": "School Without Walls High School (SWW) is a small public magnet high school in the Foggy Bottom neighborhood of Washington, D.C. It is colloquially referred to by students and faculty as \"Walls.\" The school is based on a concept in urban education that encourages students to \"use the city as a classroom,\" which is the origin of its name.\n\nSWW offers a college-preparatory academic curriculum with 22 AP courses. It is part of the District of Columbia Public Schools (DCPS) system and draws students from all parts of the city. Applicants must earn at least a 3.0 GPA in seventh grade and the beginning of their eighth-grade year. In the application process, prospective students complete an interview with teachers and current students.\n\nAs part of the school's partnership with George Washington University, teachers and students are able to take dual enrollment classes at the university. Students in the GW Early College Program graduate with a high school diploma from School Without Walls and Associate of Arts degree from George Washington University."
+ },
+ "heights": {
+  "layout": 13.0
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "building": "b51",
+ "name": "",
+ "osmRef": "way/66417698",
+ "layout": {
+  "xz": [
+   -379.5,
+   -188.2
+  ],
+  "heightM": 66.0,
+  "levels": 16,
+  "heightSource": "osm:parts",
+  "footprint": [
+   [
+    18.5,
+    -29.0
+   ],
+   [
+    -18.5,
+    -29.0
+   ],
+   [
+    -18.0,
+    28.5
+   ],
+   [
+    18.0,
+    28.5
+   ]
+  ],
+  "areaM2": 2099
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "2401",
+  "addr:street": "E Street Northwest",
+  "building": "yes",
+  "building:levels": "16"
+ },
+ "parts": [
+  {
+   "osm": "way/446027804",
+   "poly": [
+    [
+     -12.86,
+     -22.14
+    ],
+    [
+     11.97,
+     -22.25
+    ],
+    [
+     12.16,
+     20.27
+    ],
+    [
+     -12.68,
+     20.38
+    ]
+   ],
+   "top": 61.2,
+   "min": 57.6,
+   "areaM2": 1056
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 61.2,
+ "heights": {
+  "layout": 66.0,
+  "parts": 61.2
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "id": "block_b148",
+ "building": "b148",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b148"
+ ],
+ "heightM": 43.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#a89e90",
+  "glass": "#37424a",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     -25.5
+    ],
+    [
+     -31.0,
+     -15.0
+    ],
+    [
+     -21.5,
+     6.0
+    ],
+    [
+     -4.5,
+     2.0
+    ],
+    [
+     -4.5,
+     25.0
+    ],
+    [
+     0.0,
+     25.0
+    ],
+    [
+     0.0,
+     28.5
+    ],
+    [
+     15.5,
+     28.0
+    ],
+    [
+     15.5,
+     24.5
+    ],
+    [
+     20.5,
+     24.5
+    ],
+    [
+     20.5,
+     15.5
+    ],
+    [
+     25.0,
+     15.5
+    ],
+    [
+     25.0,
+     -1.5
+    ],
+    [
+     10.5,
+     -1.5
+    ],
+    [
+     10.5,
+     4.0
+    ],
+    [
+     6.0,
+     4.0
+    ]
+   ],
+   "min": 0,
+   "top": 43.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041494"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

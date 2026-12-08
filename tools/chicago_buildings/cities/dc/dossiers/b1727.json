@@ -1,0 +1,133 @@
+{
+ "building": "b1727",
+ "name": "Saint John's Episcopal Church",
+ "osmRef": "way/48077340",
+ "layout": {
+  "xz": [
+   -105.8,
+   -274.6
+  ],
+  "heightM": 9.0,
+  "levels": 2,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -14.5,
+    -6.5
+   ],
+   [
+    -17.0,
+    -7.0
+   ],
+   [
+    -17.0,
+    5.0
+   ],
+   [
+    -14.5,
+    5.0
+   ],
+   [
+    -14.5,
+    8.5
+   ],
+   [
+    -9.5,
+    8.5
+   ],
+   [
+    -9.5,
+    5.5
+   ],
+   [
+    -2.0,
+    5.5
+   ],
+   [
+    -2.0,
+    8.0
+   ],
+   [
+    11.5,
+    8.0
+   ],
+   [
+    13.5,
+    9.5
+   ],
+   [
+    15.5,
+    9.5
+   ],
+   [
+    17.0,
+    8.0
+   ],
+   [
+    16.5,
+    -9.0
+   ],
+   [
+    -2.5,
+    -9.0
+   ],
+   [
+    -2.0,
+    -7.0
+   ],
+   [
+    -9.5,
+    -7.0
+   ],
+   [
+    -9.0,
+    -9.0
+   ],
+   [
+    -14.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 536
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Saint John's Episcopal Church",
+  "addr:housenumber": "1525",
+  "addr:street": "H Street Northwest",
+  "building": "church",
+  "building:levels": "2",
+  "wikidata": "Q7588667",
+  "website": "https://stjohns-dc.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7588667",
+  "label": "St. John's Episcopal Church",
+  "description": "church building in Washington, D.C., United States of America",
+  "year": "1816",
+  "architect": [
+   "Benjamin Henry Latrobe"
+  ],
+  "style": [
+   "Greek Revival architecture"
+  ],
+  "images": [
+   "St. John's Episcopal Church.JPG"
+  ],
+  "commonsCategory": "St. John's Episcopal Church (Washington, D.C.)",
+  "enwiki": "St. John's Episcopal Church (Lafayette Square)"
+ },
+ "wikipedia": {
+  "title": "St. John's Episcopal Church (Lafayette Square)",
+  "infoboxImage": "St. John's Church, Washington, D.C. LCCN2011631449.jpg",
+  "lead": "St. John's Episcopal Church is a historic Episcopal church located at Sixteenth Street and H Street NW, in Washington, D.C., United States. The Greek Revival building, designed by Benjamin Henry Latrobe, is adjacent to Lafayette Square, one block from the White House. It is often called the \"Church of the Presidents\". The church reported 2,445 members in 2019 and 1,527 members in 2023. Plate and pledge income reported for the congregation in 2024 was $1,481,895. Average Sunday attendance (ASA) in 2024 was 351 persons.\n\nEvery sitting president has attended the church at least once since it was built in 1816, starting with James Madison. Many of the traditional Inauguration Day spiritual services have been held at St. John's. It was designated a National Historic Landmark in 1960.",
+  "sections": {
+   "Design": "In 1966, St. John's Church was placed on the National Register of Historic Places by the U.S. Department of the Interior, and is designated a contributing property to the Lafayette Square Historic District and Sixteenth Street Historic District.\nThe church building was designed by Benjamin Latrobe, architect of the U.S. Capitol Building, and is constructed of stucco-covered brick, taking the form of a Greek cross. In 1820, the portico and tower were added.\nThe bell in St. John's steeple weighs nearly . It was cast by Paul Revere's son, Joseph, at his Boston foundry in August 1822 and installed at St. John's on November 30, 1822. President James Monroe authorized a $100 contribution of public funds toward the purchase of this church bell, which also served as an alarm bell for the neighborhoods and public buildings in the vicinity of the church. St. John's bell is one of two Revere bells in Washington, both cast and installed in 1822. Of the two, St. John's bell is the only one that has been in continuous service since its installation. According to at least two accounts, whenever the bell tolls because of the death of a notable person, six ghostly men in white robes appear in the president's pew at midnight and then vanish.\nArtwork in the church includes two sculptures by Jay Hall Carpenter, a chapel cross in polished brass, and Ascent Into Heaven, a 3/4 lifesize bronze angel and child overlooking the church's columbarium."
+  }
+ },
+ "heights": {
+  "layout": 9.0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "building": "b653",
+ "name": "Psychology Department",
+ "osmRef": "way/330441010",
+ "layout": {
+  "xz": [
+   -308.4,
+   -235.1
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -8.0,
+    20.5
+   ],
+   [
+    7.5,
+    20.5
+   ],
+   [
+    7.5,
+    -20.0
+   ],
+   [
+    -8.0,
+    -20.0
+   ]
+  ],
+  "areaM2": 628
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Psychology Department",
+  "addr:housenumber": "2125",
+  "addr:street": "G Street Northwest",
+  "building": "university",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

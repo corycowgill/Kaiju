@@ -1,0 +1,106 @@
+{
+ "id": "hotel_washington",
+ "building": "b150",
+ "name": "Hotel Washington",
+ "address": "515 15th Street Northwest",
+ "replaces": [
+  "b150"
+ ],
+ "heightM": 43.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.5,
+     -32.5
+    ],
+    [
+     -20.5,
+     -32.5
+    ],
+    [
+     -20.5,
+     24.5
+    ],
+    [
+     3.0,
+     32.5
+    ],
+    [
+     9.0,
+     15.0
+    ],
+    [
+     -2.0,
+     11.0
+    ],
+    [
+     -1.5,
+     6.0
+    ],
+    [
+     9.5,
+     5.5
+    ],
+    [
+     9.5,
+     8.0
+    ],
+    [
+     14.0,
+     7.5
+    ],
+    [
+     14.0,
+     -3.0
+    ],
+    [
+     16.0,
+     -3.0
+    ],
+    [
+     16.0,
+     -6.0
+    ],
+    [
+     14.5,
+     -6.0
+    ],
+    [
+     14.5,
+     -7.5
+    ],
+    [
+     -3.5,
+     -7.5
+    ],
+    [
+     -3.5,
+     -14.5
+    ],
+    [
+     20.5,
+     -14.5
+    ]
+   ],
+   "min": 0,
+   "top": 43.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041529",
+  "Wikidata Q15225890",
+  "Wikipedia: Hotel Washington (Washington, D.C.)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

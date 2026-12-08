@@ -1,0 +1,126 @@
+{
+ "id": "2000_penn",
+ "building": "b640",
+ "name": "2000 Penn",
+ "address": "2000 Pennsylvania",
+ "replaces": [
+  "b640"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -62.5,
+     -16.5
+    ],
+    [
+     -53.5,
+     -16.5
+    ],
+    [
+     -53.0,
+     -7.5
+    ],
+    [
+     -60.0,
+     -7.5
+    ],
+    [
+     -62.5,
+     -5.0
+    ],
+    [
+     -62.5,
+     17.5
+    ],
+    [
+     -60.0,
+     20.0
+    ],
+    [
+     -55.0,
+     19.5
+    ],
+    [
+     -49.5,
+     20.5
+    ],
+    [
+     -48.5,
+     19.5
+    ],
+    [
+     -22.0,
+     20.5
+    ],
+    [
+     -6.5,
+     19.5
+    ],
+    [
+     2.0,
+     20.5
+    ],
+    [
+     5.0,
+     20.0
+    ],
+    [
+     7.5,
+     17.5
+    ],
+    [
+     7.5,
+     14.0
+    ],
+    [
+     60.5,
+     14.0
+    ],
+    [
+     62.0,
+     12.5
+    ],
+    [
+     62.0,
+     -12.5
+    ],
+    [
+     61.0,
+     -13.5
+    ],
+    [
+     62.5,
+     -13.5
+    ],
+    [
+     62.5,
+     -20.0
+    ],
+    [
+     -62.5,
+     -20.0
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409271",
+  "Wikidata Q4597762",
+  "Wikipedia: 2000 Pennsylvania Avenue"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

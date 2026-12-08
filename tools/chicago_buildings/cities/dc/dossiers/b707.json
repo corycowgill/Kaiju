@@ -1,0 +1,53 @@
+{
+ "building": "b707",
+ "name": "Samson Hall",
+ "osmRef": "way/66409234",
+ "layout": {
+  "xz": [
+   -283.7,
+   -251.8
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -11.5,
+    8.0
+   ],
+   [
+    11.5,
+    8.0
+   ],
+   [
+    11.5,
+    -8.0
+   ],
+   [
+    6.0,
+    -8.0
+   ],
+   [
+    6.0,
+    -7.0
+   ],
+   [
+    -11.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 359
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Samson Hall",
+  "addr:housenumber": "2036",
+  "addr:street": "H Street Northwest",
+  "building": "university",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

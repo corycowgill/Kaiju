@@ -1,0 +1,71 @@
+{
+ "id": "world_bank_g_building",
+ "building": "b366",
+ "name": "World Bank (G Building)",
+ "address": "1776 G Street Northwest",
+ "replaces": [
+  "b366"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a7480",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     19.5,
+     39.0
+    ],
+    [
+     19.5,
+     13.0
+    ],
+    [
+     26.0,
+     13.0
+    ],
+    [
+     26.0,
+     0.0
+    ],
+    [
+     28.5,
+     0.0
+    ],
+    [
+     28.0,
+     -39.0
+    ],
+    [
+     -28.5,
+     -38.5
+    ],
+    [
+     -28.0,
+     13.0
+    ],
+    [
+     11.0,
+     13.0
+    ],
+    [
+     11.5,
+     39.0
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/1024433"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

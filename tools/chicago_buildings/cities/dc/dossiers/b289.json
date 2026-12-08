@@ -1,0 +1,61 @@
+{
+ "building": "b289",
+ "name": "Federal Deposit Insurance Corporation",
+ "osmRef": "way/65780727",
+ "layout": {
+  "xz": [
+   -195.5,
+   -200.5
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -22.0,
+    -17.0
+   ],
+   [
+    -23.0,
+    -16.0
+   ],
+   [
+    -23.0,
+    16.5
+   ],
+   [
+    -22.0,
+    17.0
+   ],
+   [
+    22.5,
+    17.0
+   ],
+   [
+    23.5,
+    16.0
+   ],
+   [
+    23.5,
+    -16.0
+   ],
+   [
+    22.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 1579
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Federal Deposit Insurance Corporation",
+  "addr:housenumber": "1776",
+  "addr:street": "F Street Northwest",
+  "building": "yes",
+  "building:levels": "9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

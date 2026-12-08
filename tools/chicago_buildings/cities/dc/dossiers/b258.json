@@ -1,0 +1,71 @@
+{
+ "building": "b258",
+ "name": "Naval Heritage Center",
+ "osmRef": "relation/7381336",
+ "layout": {
+  "xz": [
+   131.0,
+   -141.6
+  ],
+  "heightM": 39.5,
+  "levels": 13,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    34.0,
+    33.0
+   ],
+   [
+    34.5,
+    -35.5
+   ],
+   [
+    -34.0,
+    -35.5
+   ],
+   [
+    -32.0,
+    -1.0
+   ],
+   [
+    -21.0,
+    5.0
+   ],
+   [
+    -14.0,
+    13.5
+   ],
+   [
+    -9.5,
+    24.5
+   ],
+   [
+    -8.5,
+    35.5
+   ],
+   [
+    10.0,
+    35.5
+   ],
+   [
+    10.0,
+    33.0
+   ]
+  ],
+  "areaM2": 4046
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Naval Heritage Center",
+  "addr:housenumber": "701",
+  "addr:street": "Pennsylvania Avenue Northwest",
+  "building": "office",
+  "height": "39.62",
+  "building:levels": "13"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5,
+  "osm": 39.62
+ }
+}

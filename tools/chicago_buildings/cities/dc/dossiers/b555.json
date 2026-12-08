@@ -1,0 +1,57 @@
+{
+ "building": "b555",
+ "name": "",
+ "osmRef": "way/48040895",
+ "layout": {
+  "xz": [
+   228.2,
+   -173.3
+  ],
+  "heightM": 24.5,
+  "levels": 6,
+  "heightSource": "heuristic:block-median(25 m) clamped 7-30 m",
+  "footprint": [
+   [
+    7.5,
+    -20.5
+   ],
+   [
+    -7.0,
+    -20.5
+   ],
+   [
+    -7.0,
+    -18.0
+   ],
+   [
+    -15.5,
+    -18.0
+   ],
+   [
+    -15.5,
+    20.5
+   ],
+   [
+    15.5,
+    20.5
+   ],
+   [
+    16.0,
+    -17.5
+   ],
+   [
+    7.5,
+    -17.5
+   ]
+  ],
+  "areaM2": 1235
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.5
+ }
+}

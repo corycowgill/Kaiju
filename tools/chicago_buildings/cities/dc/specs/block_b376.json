@@ -1,0 +1,80 @@
+{
+ "id": "block_b376",
+ "building": "b376",
+ "name": "500 C Street Southwest",
+ "address": "500 C Street Southwest",
+ "replaces": [
+  "b376"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#cbbba2",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     4.5,
+     -1.5
+    ],
+    [
+     4.5,
+     -53.0
+    ],
+    [
+     -28.0,
+     -53.0
+    ],
+    [
+     -28.5,
+     -1.5
+    ],
+    [
+     -21.0,
+     -1.5
+    ],
+    [
+     -21.0,
+     7.0
+    ],
+    [
+     -28.0,
+     5.0
+    ],
+    [
+     -28.0,
+     33.0
+    ],
+    [
+     28.5,
+     53.0
+    ],
+    [
+     28.5,
+     25.5
+    ],
+    [
+     -2.0,
+     14.5
+    ],
+    [
+     -2.0,
+     -1.5
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037644"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

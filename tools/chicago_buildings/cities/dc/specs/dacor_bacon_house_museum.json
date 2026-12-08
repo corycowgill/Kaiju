@@ -1,0 +1,66 @@
+{
+ "id": "dacor_bacon_house_museum",
+ "building": "b624",
+ "name": "Dacor Bacon House Museum",
+ "address": "1801 F Street Northwest",
+ "replaces": [
+  "b624"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -8.0,
+     -3.5
+    ],
+    [
+     -10.5,
+     -3.5
+    ],
+    [
+     -10.0,
+     10.5
+    ],
+    [
+     10.0,
+     11.5
+    ],
+    [
+     9.5,
+     -6.5
+    ],
+    [
+     -4.5,
+     -6.5
+    ],
+    [
+     -4.5,
+     -11.5
+    ],
+    [
+     -8.5,
+     -11.5
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/65780838",
+  "Wikidata Q7334875",
+  "Wikipedia: Ringgold–Carroll House"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

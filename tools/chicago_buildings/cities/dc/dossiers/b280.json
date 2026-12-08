@@ -1,0 +1,48 @@
+{
+ "building": "b280",
+ "name": "First Congregational Church",
+ "osmRef": "way/128774641",
+ "layout": {
+  "xz": [
+   75.2,
+   -237.1
+  ],
+  "heightM": 36.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -15.5,
+    30.5
+   ],
+   [
+    15.5,
+    30.5
+   ],
+   [
+    16.0,
+    -30.5
+   ],
+   [
+    -15.5,
+    -30.5
+   ]
+  ],
+  "areaM2": 1906
+ },
+ "podiums": [],
+ "osm": {
+  "name": "First Congregational Church",
+  "addr:housenumber": "945",
+  "addr:street": "G Street Northwest",
+  "building": "church",
+  "height": "36.24",
+  "building:levels": "10",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 36.0,
+  "osm": 36.24
+ }
+}

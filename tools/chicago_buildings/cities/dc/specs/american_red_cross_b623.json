@@ -1,0 +1,98 @@
+{
+ "id": "american_red_cross_b623",
+ "building": "b623",
+ "name": "American Red Cross",
+ "address": "1730 E Street Northwest",
+ "replaces": [
+  "b623"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#a89e90",
+  "glass": "#37424a",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -10.5
+    ],
+    [
+     -13.0,
+     -9.0
+    ],
+    [
+     -18.5,
+     -9.0
+    ],
+    [
+     -18.5,
+     -6.0
+    ],
+    [
+     -20.0,
+     -6.0
+    ],
+    [
+     -20.0,
+     7.0
+    ],
+    [
+     -18.5,
+     7.0
+    ],
+    [
+     -18.5,
+     10.0
+    ],
+    [
+     19.0,
+     10.0
+    ],
+    [
+     19.0,
+     7.0
+    ],
+    [
+     20.0,
+     7.0
+    ],
+    [
+     20.5,
+     -5.5
+    ],
+    [
+     18.5,
+     -6.0
+    ],
+    [
+     18.5,
+     -9.0
+    ],
+    [
+     13.5,
+     -9.0
+    ],
+    [
+     13.5,
+     -10.5
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/65780813"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

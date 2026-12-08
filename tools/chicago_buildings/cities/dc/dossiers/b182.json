@@ -1,0 +1,73 @@
+{
+ "building": "b182",
+ "name": "InterContinental Washington D.C. - The Wharf",
+ "osmRef": "way/532861091",
+ "layout": {
+  "xz": [
+   86.1,
+   187.8
+  ],
+  "heightM": 40.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    28.0,
+    -9.5
+   ],
+   [
+    15.5,
+    3.0
+   ],
+   [
+    -16.0,
+    -28.5
+   ],
+   [
+    -38.5,
+    -5.5
+   ],
+   [
+    -27.0,
+    6.0
+   ],
+   [
+    -29.0,
+    8.0
+   ],
+   [
+    4.5,
+    41.5
+   ],
+   [
+    41.5,
+    3.5
+   ]
+  ],
+  "areaM2": 2516
+ },
+ "podiums": [],
+ "osm": {
+  "name": "InterContinental Washington D.C. - The Wharf",
+  "addr:housenumber": "801",
+  "addr:street": "Wharf Street Southwest",
+  "building": "yes",
+  "height": "39.87",
+  "wikidata": "Q111394716",
+  "website": "https://wharfintercontinentaldc.com",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111394716",
+  "label": "InterContinental Washington D.C. - the Wharf",
+  "description": "hotel in Washington, United States",
+  "images": [
+   "InterContinental Washington D.C. - the Wharf.jpg"
+  ]
+ },
+ "heights": {
+  "layout": 40.0,
+  "osm": 39.87
+ }
+}

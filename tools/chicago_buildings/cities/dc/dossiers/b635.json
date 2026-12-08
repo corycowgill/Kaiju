@@ -1,0 +1,108 @@
+{
+ "building": "b635",
+ "name": "Law School",
+ "osmRef": "way/66409251",
+ "layout": {
+  "xz": [
+   -262.4,
+   -233.4
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -9.0,
+    -13.0
+   ],
+   [
+    -8.5,
+    12.5
+   ],
+   [
+    -7.0,
+    13.5
+   ],
+   [
+    -5.0,
+    12.0
+   ],
+   [
+    8.0,
+    11.5
+   ],
+   [
+    8.5,
+    0.0
+   ],
+   [
+    7.0,
+    0.0
+   ],
+   [
+    7.0,
+    -3.5
+   ],
+   [
+    8.0,
+    -3.5
+   ],
+   [
+    8.0,
+    -7.5
+   ],
+   [
+    6.5,
+    -7.5
+   ],
+   [
+    7.5,
+    -12.0
+   ],
+   [
+    6.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 412
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Law School",
+  "addr:housenumber": "700",
+  "addr:street": "20th Street Northwest",
+  "building": "university",
+  "building:levels": "4",
+  "building:colour": "red",
+  "building:material": "brick",
+  "wikidata": "Q7241174",
+  "wikipedia": "en:President's Office, George Washington University"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7241174",
+  "label": "President's Office, George Washington University",
+  "description": "historic house in Washington, D.C., United States",
+  "architect": [
+   "George S. Cooper"
+  ],
+  "style": [
+   "Second Empire architecture in the United States and Canada"
+  ],
+  "images": [
+   "President's Office - GWU.jpg"
+  ],
+  "enwiki": "President's Office, George Washington University"
+ },
+ "wikipedia": {
+  "title": "President's Office, George Washington University",
+  "infoboxImage": "President's Office, George Washington University.jpg",
+  "infobox": {
+   "architect": "George S. Cooper and Victor Mendeleff"
+  },
+  "lead": "President's Office, George Washington University is a row of historic townhouses at 2003 G Street, N.W. in Washington, D.C., in the Foggy Bottom section of the city. The townhouses are now part of George Washington University Law School."
+ },
+ "heights": {
+  "layout": 16.5
+ }
+}

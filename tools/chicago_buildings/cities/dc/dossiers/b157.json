@@ -1,0 +1,54 @@
+{
+ "building": "b157",
+ "name": "",
+ "osmRef": "way/48056758",
+ "layout": {
+  "xz": [
+   -40.1,
+   -260.4
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    8.5,
+    30.0
+   ],
+   [
+    12.5,
+    26.0
+   ],
+   [
+    13.5,
+    22.0
+   ],
+   [
+    13.5,
+    -34.0
+   ],
+   [
+    -13.5,
+    -34.0
+   ],
+   [
+    -13.5,
+    5.0
+   ],
+   [
+    -0.5,
+    34.0
+   ]
+  ],
+  "areaM2": 1596
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "building:levels": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5
+ }
+}

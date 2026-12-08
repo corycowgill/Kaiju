@@ -1,0 +1,47 @@
+{
+ "building": "b338",
+ "name": "The Victor Building",
+ "osmRef": "way/48041503",
+ "layout": {
+  "xz": [
+   96.8,
+   -252.3
+  ],
+  "heightM": 33.5,
+  "levels": 9,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -26.0,
+    -32.0
+   ],
+   [
+    -26.0,
+    32.0
+   ],
+   [
+    26.0,
+    32.0
+   ],
+   [
+    26.0,
+    -32.0
+   ]
+  ],
+  "areaM2": 3328
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Victor Building",
+  "addr:housenumber": "750",
+  "addr:street": "9th Street Northwest",
+  "building": "yes",
+  "height": "33.53",
+  "building:levels": "9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 33.5,
+  "osm": 33.53
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "id": "house_page_dorm",
+ "building": "b1798",
+ "name": "House Page Dorm",
+ "address": "501 1st Street Southeast",
+ "replaces": [
+  "b1798"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     15.5,
+     -38.5
+    ],
+    [
+     -15.0,
+     -38.5
+    ],
+    [
+     -15.0,
+     -20.0
+    ],
+    [
+     -11.5,
+     -20.0
+    ],
+    [
+     -12.0,
+     -11.0
+    ],
+    [
+     -10.5,
+     -9.5
+    ],
+    [
+     -6.0,
+     -9.5
+    ],
+    [
+     -4.0,
+     -11.0
+    ],
+    [
+     -4.0,
+     -15.5
+    ],
+    [
+     2.0,
+     -15.5
+    ],
+    [
+     2.0,
+     -14.5
+    ],
+    [
+     0.0,
+     -14.5
+    ],
+    [
+     0.0,
+     -11.5
+    ],
+    [
+     2.0,
+     -11.5
+    ],
+    [
+     2.5,
+     38.5
+    ],
+    [
+     15.5,
+     38.5
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48039904"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

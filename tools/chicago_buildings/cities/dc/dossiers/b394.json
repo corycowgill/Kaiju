@@ -1,0 +1,73 @@
+{
+ "building": "b394",
+ "name": "Casimir Pulaski Building",
+ "osmRef": "way/67094127",
+ "layout": {
+  "xz": [
+   353.1,
+   -223.6
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    29.5,
+    -27.0
+   ],
+   [
+    1.5,
+    -27.0
+   ],
+   [
+    -13.0,
+    -18.0
+   ],
+   [
+    -16.5,
+    -11.5
+   ],
+   [
+    -21.0,
+    -14.0
+   ],
+   [
+    -30.0,
+    3.0
+   ],
+   [
+    12.5,
+    25.5
+   ],
+   [
+    17.0,
+    27.5
+   ],
+   [
+    23.5,
+    27.0
+   ],
+   [
+    27.5,
+    24.0
+   ],
+   [
+    29.5,
+    19.5
+   ]
+  ],
+  "areaM2": 2288
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Casimir Pulaski Building",
+  "addr:housenumber": "1",
+  "addr:street": "Massachusetts Avenue Northwest",
+  "building": "office",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

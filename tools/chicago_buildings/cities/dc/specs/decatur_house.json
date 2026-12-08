@@ -1,0 +1,88 @@
+{
+ "id": "decatur_house",
+ "building": "b826",
+ "name": "Decatur House",
+ "address": "1610 H Street Northwest",
+ "replaces": [
+  "b826"
+ ],
+ "heightM": 10.8,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#8e5f4a",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     21.91,
+     8.22
+    ],
+    [
+     10.38,
+     8.32
+    ],
+    [
+     7.5,
+     8.36
+    ],
+    [
+     7.41,
+     -1.97
+    ],
+    [
+     7.35,
+     -8.39
+    ],
+    [
+     22.43,
+     -8.54
+    ],
+    [
+     22.58,
+     8.21
+    ]
+   ],
+   "min": 0.0,
+   "top": 10.8
+  },
+  {
+   "poly": [
+    [
+     7.41,
+     -1.97
+    ],
+    [
+     -19.0,
+     -1.73
+    ],
+    [
+     -22.35,
+     -1.71
+    ],
+    [
+     -22.41,
+     -8.13
+    ],
+    [
+     7.35,
+     -8.39
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1341584665",
+  "Wikidata Q5248791",
+  "Wikipedia: Decatur House"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,87 @@
+{
+ "building": "b174",
+ "name": "Federal Home Loan Bank Board Building",
+ "osmRef": "way/750196018",
+ "layout": {
+  "xz": [
+   302.0,
+   -134.3
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    5.0,
+    -21.0
+   ],
+   [
+    5.0,
+    -2.0
+   ],
+   [
+    2.5,
+    0.0
+   ],
+   [
+    -16.0,
+    -6.5
+   ],
+   [
+    -21.5,
+    9.0
+   ],
+   [
+    13.0,
+    21.0
+   ],
+   [
+    21.0,
+    15.5
+   ],
+   [
+    21.0,
+    -21.0
+   ]
+  ],
+  "areaM2": 1055
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Federal Home Loan Bank Board Building",
+  "addr:housenumber": "101",
+  "addr:street": "Indiana Avenue Northwest",
+  "building": "office",
+  "building:levels": "11",
+  "wikidata": "Q5440251",
+  "wikipedia": "en:Federal Home Loan Bank Board Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5440251",
+  "label": "Federal Home Loan Bank Board Building",
+  "description": "building at 320 1st Street, NW in Washington, D.C., United States of America",
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "Federal Home Loan Bank Board Building 1.jpg"
+  ],
+  "commonsCategory": "Federal Home Loan Bank Board Building",
+  "enwiki": "Federal Home Loan Bank Board Building"
+ },
+ "wikipedia": {
+  "title": "Federal Home Loan Bank Board Building",
+  "infoboxImage": "Federal Home Loan Bank Board Building 1.jpg",
+  "infobox": {
+   "architect": "George E. Mathews Louis A. Simon"
+  },
+  "lead": "The Federal Home Loan Bank Board Building is a historic structure located in Downtown Washington, D.C. It was listed on the National Register of Historic Places in 2007.",
+  "sections": {
+   "Architecture": "George E. Mathews of the architectural firm of Hoggson Brothers was the original architect for the building. Louis A. Simon of the Public Works Branch in the Department of the Treasury was the architect for an addition that was built from 1935 to 1937. The building exemplifies early-20th-century Classical Revival intuitional office architecture. The exterior features facades covered with limestone with classical detail. The interior features an ornamented lobby."
+  }
+ },
+ "heights": {
+  "layout": 43.5
+ }
+}

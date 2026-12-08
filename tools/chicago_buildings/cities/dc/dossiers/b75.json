@@ -1,0 +1,48 @@
+{
+ "building": "b75",
+ "name": "Ashton at Judiciary Square",
+ "osmRef": "way/274292546",
+ "layout": {
+  "xz": [
+   250.8,
+   -244.4
+  ],
+  "heightM": 51.0,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -13.5,
+    -17.5
+   ],
+   [
+    -13.5,
+    18.0
+   ],
+   [
+    13.5,
+    18.0
+   ],
+   [
+    13.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 950
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Ashton at Judiciary Square",
+  "addr:housenumber": "750",
+  "addr:street": "3rd Street Northwest",
+  "building": "apartments",
+  "height": "50.75",
+  "building:levels": "12",
+  "website": "https://ashtonjs.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 51.0,
+  "osm": 50.75
+ }
+}

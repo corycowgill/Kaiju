@@ -1,0 +1,48 @@
+{
+ "building": "b1511",
+ "name": "Pier House",
+ "osmRef": "way/534162550",
+ "layout": {
+  "xz": [
+   78.3,
+   180.6
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(40 m) clamped 4-10 m",
+  "footprint": [
+   [
+    -4.0,
+    -9.0
+   ],
+   [
+    -12.0,
+    1.0
+   ],
+   [
+    -0.5,
+    13.0
+   ],
+   [
+    13.0,
+    0.5
+   ],
+   [
+    1.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 329
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Pier House",
+  "addr:housenumber": "100",
+  "addr:street": "District Square Southwest",
+  "building": "retail"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "building": "b245",
+ "name": "500 L'Enfant Plaza",
+ "osmRef": "way/535720698",
+ "layout": {
+  "xz": [
+   111.3,
+   105.6
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "heuristic:block-median(40 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -15.5,
+    -6.5
+   ],
+   [
+    -17.0,
+    29.5
+   ],
+   [
+    -10.5,
+    28.0
+   ],
+   [
+    12.5,
+    28.0
+   ],
+   [
+    13.5,
+    23.5
+   ],
+   [
+    18.5,
+    22.5
+   ],
+   [
+    13.0,
+    -5.5
+   ],
+   [
+    17.5,
+    -30.0
+   ],
+   [
+    -8.0,
+    -27.0
+   ],
+   [
+    -17.5,
+    -27.5
+   ]
+  ],
+  "areaM2": 1779
+ },
+ "podiums": [],
+ "osm": {
+  "name": "500 L'Enfant Plaza",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

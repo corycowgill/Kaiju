@@ -1,0 +1,67 @@
+{
+ "building": "b241",
+ "name": "Federal Aviation Administration",
+ "osmRef": "way/48040421",
+ "layout": {
+  "xz": [
+   122.2,
+   25.1
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    66.0,
+    -32.0
+   ],
+   [
+    -66.0,
+    -32.5
+   ],
+   [
+    -66.0,
+    32.5
+   ],
+   [
+    66.0,
+    32.5
+   ]
+  ],
+  "areaM2": 8547
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Federal Aviation Administration",
+  "alt_name": "Orville Wright Federal Building",
+  "addr:housenumber": "800",
+  "addr:street": "Independence Avenue Southwest",
+  "building": "office",
+  "building:levels": "10",
+  "wikidata": "Q139171714"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q139171714",
+  "label": null,
+  "description": "800 Independence Avenue SW Washington DC United States",
+  "heightM": [
+   150.0
+  ],
+  "floors": [
+   10
+  ],
+  "year": "1963",
+  "architect": [
+   "Holabird & Root"
+  ],
+  "images": [
+   "Orville Wright Federal Building.jpg"
+  ],
+  "commonsCategory": "Orville Wright Federal Building"
+ },
+ "heights": {
+  "layout": 39.5,
+  "wikidata": 150.0
+ }
+}

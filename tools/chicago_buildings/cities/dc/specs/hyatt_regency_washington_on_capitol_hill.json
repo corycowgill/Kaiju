@@ -1,0 +1,91 @@
+{
+ "id": "hyatt_regency_washington_on_capitol_hill",
+ "building": "b267",
+ "name": "Hyatt Regency Washington on Capitol Hill",
+ "address": "400 New Jersey Avenue Northwest",
+ "replaces": [
+  "b267"
+ ],
+ "heightM": 39.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#e0d8c6",
+  "glass": "#46545e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -32.5,
+     -60.0
+    ],
+    [
+     -32.5,
+     -42.0
+    ],
+    [
+     -17.0,
+     -42.0
+    ],
+    [
+     -14.5,
+     -34.0
+    ],
+    [
+     -17.0,
+     -33.0
+    ],
+    [
+     -18.5,
+     -37.0
+    ],
+    [
+     -32.5,
+     -37.0
+    ],
+    [
+     -32.5,
+     60.0
+    ],
+    [
+     31.0,
+     60.0
+    ],
+    [
+     22.5,
+     30.5
+    ],
+    [
+     32.5,
+     28.0
+    ],
+    [
+     28.5,
+     14.0
+    ],
+    [
+     19.0,
+     16.5
+    ],
+    [
+     -3.0,
+     -60.0
+    ]
+   ],
+   "min": 0,
+   "top": 39.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/74035719",
+  "Wikidata Q111394718"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

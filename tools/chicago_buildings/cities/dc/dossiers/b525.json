@@ -1,0 +1,117 @@
+{
+ "building": "b525",
+ "name": "Federal Trade Commission",
+ "osmRef": "relation/1029354",
+ "layout": {
+  "xz": [
+   154.5,
+   -102.7
+  ],
+  "heightM": 28.0,
+  "levels": 7,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    42.0,
+    0.0
+   ],
+   [
+    -40.0,
+    -29.0
+   ],
+   [
+    -41.0,
+    -26.5
+   ],
+   [
+    -49.0,
+    -21.0
+   ],
+   [
+    -49.5,
+    28.5
+   ],
+   [
+    36.0,
+    28.0
+   ],
+   [
+    44.5,
+    24.5
+   ],
+   [
+    47.5,
+    21.5
+   ],
+   [
+    49.5,
+    16.5
+   ],
+   [
+    49.5,
+    11.5
+   ],
+   [
+    45.5,
+    4.0
+   ],
+   [
+    41.5,
+    1.5
+   ]
+  ],
+  "areaM2": 4109
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Federal Trade Commission",
+  "addr:housenumber": "600",
+  "addr:street": "Pennsylvania Avenue Northwest",
+  "building": "yes",
+  "building:levels": "7",
+  "roof:shape": "flat",
+  "wikidata": "Q5440464",
+  "wikipedia": "en:Federal Trade Commission Building",
+  "website": "https://www.ftc.gov/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5440464",
+  "label": "Federal Trade Commission Building",
+  "description": "headquarters location of the United States Federal Trade Commission, in Washington, DC",
+  "floors": [
+   9
+  ],
+  "year": "1937",
+  "architect": [
+   "Edward H. Bennett"
+  ],
+  "style": [
+   "Neoclassicism"
+  ],
+  "material": [
+   "granite",
+   "limestone"
+  ],
+  "images": [
+   "ApexBuildingHighsmith.jpg"
+  ],
+  "commonsCategory": "Federal Trade Commission Building",
+  "enwiki": "Federal Trade Commission Building"
+ },
+ "wikipedia": {
+  "title": "Federal Trade Commission Building",
+  "infoboxImage": "ApexBuildingHighsmith.jpg",
+  "infobox": {
+   "architect": "Edward H. Bennett,"
+  },
+  "lead": "The Federal Trade Commission Building, known historically as the Apex Building, is the Washington, D.C., headquarters of the Federal Trade Commission. Completed in 1938, the building was designated by Congress in 1966 as a contributing structure to the Pennsylvania Avenue National Historic Site, and was subsequently listed in the National Register of Historic Places.",
+  "sections": {
+   "Architecture": "style]]\nThe Federal Trade Commission Building is designed in the Classical Revival style of architecture. It is a refined style that conveys the dignity and stability of the federal government, which was particularly important during the Great Depression. The buildings within the Federal Triangle were designed according to principles of the City Beautiful movement, which espoused the use of formal arrangements, axial streets, and monumental, classical public buildings in city planning. Earlier in his career, the FTC Building's architect, Edward H. Bennett, was an assistant to prominent architect and planner Daniel H. Burnham, a pioneer in city planning responsible for the layout of the 1893 World's Columbian Exposition in Chicago, as well as designs for Chicago and San Francisco. Burnham's influence is evident in Bennett's work on the FTC Building.\nBennett's design emphasizes the relationship between the building and its site. It is located on a triangular parcel of land bounded by Pennsylvania and Constitution avenues and Seventh Street, NW; the building has an essentially triangular footprint with a semicircular portico at one end. An interior courtyard provides natural light to interior offices. The building has undergone few changes since its construction.\nThe seven-story building sits on a simple base of Mount Airy granite. The walls above are clad in large, smooth blocks of Indiana limestone laid in a regular pattern. Bays on the midsection of each elevation are divided",
+   "Building facts": "*Location: 600 Pennsylvania Ave., NW\n*Architects: Bennett, Parsons and Frost\n*Construction Dates: 1937-1938\n*Architectural Style: Classical Revival\n*Landmark Status: Contributing building to the Pennsylvania Avenue National Historic Site\n*Primary Materials: Granite and Limestone\n*Prominent Features: Part of Federal Triangle development initiative; Colonnade; Man Controlling Trade sculptures"
+  }
+ },
+ "heights": {
+  "layout": 28.0
+ }
+}

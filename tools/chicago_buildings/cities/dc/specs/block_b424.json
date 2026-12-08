@@ -1,0 +1,56 @@
+{
+ "id": "block_b424",
+ "building": "b424",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b424"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#cbbba2",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.0,
+     -13.0
+    ],
+    [
+     11.0,
+     -13.0
+    ],
+    [
+     10.5,
+     1.5
+    ],
+    [
+     -20.0,
+     1.5
+    ],
+    [
+     -20.5,
+     13.5
+    ],
+    [
+     20.0,
+     13.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041353"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

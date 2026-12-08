@@ -1,0 +1,77 @@
+{
+ "building": "b142",
+ "name": "Carroll Square",
+ "osmRef": "way/48041274",
+ "layout": {
+  "xz": [
+   79.4,
+   -212.8
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    38.5,
+    -19.5
+   ],
+   [
+    20.0,
+    -19.5
+   ],
+   [
+    19.5,
+    -15.5
+   ],
+   [
+    -38.5,
+    -16.0
+   ],
+   [
+    -38.5,
+    16.5
+   ],
+   [
+    -20.0,
+    16.5
+   ],
+   [
+    -19.5,
+    18.5
+   ],
+   [
+    -10.0,
+    18.5
+   ],
+   [
+    -10.0,
+    14.5
+   ],
+   [
+    11.0,
+    15.0
+   ],
+   [
+    11.0,
+    0.5
+   ],
+   [
+    38.0,
+    1.0
+   ]
+  ],
+  "areaM2": 2098
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Carroll Square",
+  "addr:housenumber": "975",
+  "addr:street": "F Street Northwest",
+  "building": "commercial",
+  "building:levels": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5
+ }
+}

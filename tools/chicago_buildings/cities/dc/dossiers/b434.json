@@ -1,0 +1,51 @@
+{
+ "building": "b434",
+ "name": "",
+ "osmRef": "way/48041491",
+ "layout": {
+  "xz": [
+   -21.4,
+   -248.9
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(43 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -1.0,
+    -22.5
+   ],
+   [
+    -15.0,
+    -16.0
+   ],
+   [
+    -14.5,
+    -15.0
+   ],
+   [
+    -15.5,
+    -14.5
+   ],
+   [
+    -1.5,
+    16.5
+   ],
+   [
+    16.0,
+    16.0
+   ]
+  ],
+  "areaM2": 630
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1330",
+  "addr:street": "New York Avenue Northwest",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

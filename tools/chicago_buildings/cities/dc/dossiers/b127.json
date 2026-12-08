@@ -1,0 +1,46 @@
+{
+ "building": "b127",
+ "name": "",
+ "osmRef": "way/48041527",
+ "layout": {
+  "xz": [
+   45.1,
+   -255.2
+  ],
+  "heightM": 46.5,
+  "levels": 15,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -15.0,
+    17.0
+   ],
+   [
+    15.0,
+    17.0
+   ],
+   [
+    15.0,
+    -17.5
+   ],
+   [
+    -15.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 1035
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1100",
+  "addr:street": "H Street Northwest",
+  "building": "yes",
+  "height": "46.3296",
+  "building:levels": "15"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 46.5,
+  "osm": 46.3296
+ }
+}

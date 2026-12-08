@@ -1,0 +1,48 @@
+{
+ "id": "block_b400",
+ "building": "b400",
+ "name": "122 C Street Northwest",
+ "address": "122 C Street Northwest",
+ "replaces": [
+  "b400"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.5,
+     14.5
+    ],
+    [
+     26.5,
+     14.5
+    ],
+    [
+     26.5,
+     -14.5
+    ],
+    [
+     -26.0,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/750196016"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

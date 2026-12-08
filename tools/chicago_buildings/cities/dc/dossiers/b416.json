@@ -1,0 +1,96 @@
+{
+ "building": "b416",
+ "name": "Calvary Baptist Church",
+ "osmRef": "way/48041262",
+ "layout": {
+  "xz": [
+   128.2,
+   -256.3
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(33 m) clamped 7-30 m",
+  "footprint": [
+   [
+    14.5,
+    -11.0
+   ],
+   [
+    -9.5,
+    -11.0
+   ],
+   [
+    -9.5,
+    -12.0
+   ],
+   [
+    -14.5,
+    -12.0
+   ],
+   [
+    -14.5,
+    -7.0
+   ],
+   [
+    -13.5,
+    -7.0
+   ],
+   [
+    -14.5,
+    1.0
+   ],
+   [
+    -14.0,
+    1.0
+   ],
+   [
+    -13.0,
+    6.0
+   ],
+   [
+    -13.5,
+    12.5
+   ],
+   [
+    14.5,
+    12.5
+   ]
+  ],
+  "areaM2": 669
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Calvary Baptist Church",
+  "addr:housenumber": "755",
+  "addr:street": "8th Street Northwest",
+  "building": "church",
+  "wikidata": "Q5024143",
+  "website": "https://calvarydc.org",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5024143",
+  "label": "Calvary Baptist Church",
+  "description": "church in Washington, D.C., United States",
+  "architect": [
+   "Adolf Cluss"
+  ],
+  "images": [
+   "Calvary Baptist Church DC.JPG"
+  ],
+  "commonsCategory": "Calvary Baptist Church (Washington, D.C.)",
+  "enwiki": "Calvary Baptist Church (Washington, D.C.)"
+ },
+ "wikipedia": {
+  "title": "Calvary Baptist Church (Washington, D.C.)",
+  "infoboxImage": "Calvary_Baptist_Church_(55267118495).jpg",
+  "infobox": {
+   "architect": "Adolf Cluss"
+  },
+  "lead": "Calvary Baptist Church is a progressive Baptist church located in the Chinatown neighborhood in Washington, D.C. affiliated with the American Baptist Churches USA, the Cooperative Baptist Fellowship, the Baptist Peace Fellowship of North America, the Alliance of Baptists, the District of Columbia Baptist Convention, and the Association of Welcoming and Affirming Baptists.\n\nIn July 2012, the church severed ties with the Southern Baptist Convention. Since 2017, Calvary's Senior Co-Pastors have been Rev. Sally Sarratt and Rev. Maria Swearingen."
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

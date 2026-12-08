@@ -1,0 +1,52 @@
+{
+ "building": "b256",
+ "name": "",
+ "osmRef": "way/65780661",
+ "layout": {
+  "xz": [
+   -172.4,
+   -235.5
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -23.5,
+    22.0
+   ],
+   [
+    25.5,
+    22.0
+   ],
+   [
+    26.0,
+    -3.5
+   ],
+   [
+    -17.5,
+    -22.0
+   ],
+   [
+    -26.5,
+    -2.0
+   ],
+   [
+    -23.5,
+    -0.5
+   ]
+  ],
+  "areaM2": 1742
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1700",
+  "addr:street": "Pennsylvania Avenue Northwest",
+  "building": "office",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

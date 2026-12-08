@@ -1,0 +1,72 @@
+{
+ "building": "b109",
+ "name": "",
+ "osmRef": "way/48041629",
+ "layout": {
+  "xz": [
+   26.9,
+   -270.1
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -5.0,
+    -20.0
+   ],
+   [
+    -2.0,
+    -14.0
+   ],
+   [
+    -18.0,
+    -14.5
+   ],
+   [
+    -11.5,
+    2.0
+   ],
+   [
+    -12.0,
+    30.5
+   ],
+   [
+    18.5,
+    30.5
+   ],
+   [
+    18.5,
+    10.0
+   ],
+   [
+    10.5,
+    13.5
+   ],
+   [
+    7.0,
+    5.5
+   ],
+   [
+    18.0,
+    5.5
+   ],
+   [
+    18.0,
+    -30.5
+   ]
+  ],
+  "areaM2": 1572
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1200",
+  "addr:street": "New York Avenue Northwest",
+  "building": "yes",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

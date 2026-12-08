@@ -1,0 +1,88 @@
+{
+ "building": "b185",
+ "name": "International Spy Museum",
+ "osmRef": "way/685765699",
+ "layout": {
+  "xz": [
+   77.3,
+   90.4
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(40 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -5.0,
+    -28.5
+   ],
+   [
+    -17.5,
+    -28.5
+   ],
+   [
+    -18.0,
+    35.5
+   ],
+   [
+    13.0,
+    35.5
+   ],
+   [
+    13.0,
+    18.5
+   ],
+   [
+    18.0,
+    18.5
+   ],
+   [
+    18.0,
+    -28.0
+   ],
+   [
+    12.5,
+    -28.0
+   ],
+   [
+    12.5,
+    -35.0
+   ],
+   [
+    -5.0,
+    -35.0
+   ]
+  ],
+  "areaM2": 2314
+ },
+ "podiums": [],
+ "osm": {
+  "name": "International Spy Museum",
+  "addr:housenumber": "700",
+  "addr:street": "L'Enfant Plaza Southwest",
+  "building": "yes",
+  "wikidata": "Q2668693",
+  "wikipedia": "en:International Spy Museum",
+  "website": "https://www.spymuseum.org",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2668693",
+  "label": "International Spy Museum",
+  "description": "museum in Washington, D.C., United States",
+  "year": "2002",
+  "images": [
+   "2019 International Spy Museum 02.jpg"
+  ],
+  "commonsCategory": "International Spy Museum",
+  "enwiki": "International Spy Museum"
+ },
+ "wikipedia": {
+  "title": "International Spy Museum",
+  "infoboxImage": "2019 International Spy Museum 03.jpg",
+  "lead": "The International Spy Museum is an independent non-profit history museum which documents the tradecraft, history, and contemporary role of the intelligence field and espionage. It holds the largest collection of international espionage artifacts on public display. The museum opened in 2002 in the Penn Quarter neighborhood of Washington, D.C., and relocated to L'Enfant Plaza in 2019."
+ },
+ "heights": {
+  "layout": 40.0
+ }
+}

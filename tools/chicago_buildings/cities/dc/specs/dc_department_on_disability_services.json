@@ -1,0 +1,122 @@
+{
+ "id": "dc_department_on_disability_services",
+ "building": "b327",
+ "name": "DC Department on Disability Services",
+ "address": "250 E Street Southwest",
+ "replaces": [
+  "b327"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#e0d8c6",
+  "glass": "#46545e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     52.5,
+     -16.5
+    ],
+    [
+     49.0,
+     -16.5
+    ],
+    [
+     49.0,
+     -20.5
+    ],
+    [
+     45.5,
+     -20.5
+    ],
+    [
+     45.5,
+     -16.5
+    ],
+    [
+     43.0,
+     -16.5
+    ],
+    [
+     43.0,
+     -20.5
+    ],
+    [
+     -25.0,
+     -20.5
+    ],
+    [
+     -25.0,
+     -10.5
+    ],
+    [
+     -29.5,
+     -10.5
+    ],
+    [
+     -29.5,
+     -14.5
+    ],
+    [
+     -49.0,
+     -14.5
+    ],
+    [
+     -49.0,
+     -2.0
+    ],
+    [
+     -52.5,
+     -1.5
+    ],
+    [
+     -52.5,
+     7.5
+    ],
+    [
+     -49.5,
+     8.5
+    ],
+    [
+     -49.5,
+     20.5
+    ],
+    [
+     19.0,
+     20.5
+    ],
+    [
+     19.0,
+     19.0
+    ],
+    [
+     24.0,
+     19.0
+    ],
+    [
+     24.0,
+     20.0
+    ],
+    [
+     53.0,
+     13.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037411"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

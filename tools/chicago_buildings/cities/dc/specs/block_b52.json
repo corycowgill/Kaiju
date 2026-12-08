@@ -1,0 +1,162 @@
+{
+ "id": "block_b52",
+ "building": "b52",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b52"
+ ],
+ "heightM": 62.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#a89e90",
+  "glass": "#37424a",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     85.0,
+     -53.0
+    ],
+    [
+     3.0,
+     -52.0
+    ],
+    [
+     3.0,
+     -5.0
+    ],
+    [
+     -5.5,
+     -5.0
+    ],
+    [
+     -5.5,
+     25.5
+    ],
+    [
+     -19.0,
+     25.5
+    ],
+    [
+     -18.5,
+     21.0
+    ],
+    [
+     -19.5,
+     21.0
+    ],
+    [
+     -19.5,
+     16.5
+    ],
+    [
+     -18.5,
+     16.5
+    ],
+    [
+     -18.5,
+     13.0
+    ],
+    [
+     -30.5,
+     13.0
+    ],
+    [
+     -30.5,
+     16.5
+    ],
+    [
+     -29.5,
+     16.5
+    ],
+    [
+     -30.5,
+     25.5
+    ],
+    [
+     -65.0,
+     25.5
+    ],
+    [
+     -65.5,
+     -7.5
+    ],
+    [
+     -84.0,
+     -8.0
+    ],
+    [
+     -84.0,
+     38.0
+    ],
+    [
+     -85.0,
+     38.0
+    ],
+    [
+     -85.0,
+     40.0
+    ],
+    [
+     -84.0,
+     40.0
+    ],
+    [
+     -85.0,
+     44.0
+    ],
+    [
+     -83.5,
+     44.0
+    ],
+    [
+     -83.5,
+     47.5
+    ],
+    [
+     -84.5,
+     47.5
+    ],
+    [
+     -84.5,
+     51.5
+    ],
+    [
+     7.0,
+     52.0
+    ],
+    [
+     6.5,
+     10.0
+    ],
+    [
+     58.0,
+     10.0
+    ],
+    [
+     57.5,
+     -11.5
+    ],
+    [
+     85.0,
+     -11.0
+    ]
+   ],
+   "min": 0,
+   "top": 62.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041532"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

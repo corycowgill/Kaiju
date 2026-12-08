@@ -1,0 +1,105 @@
+{
+ "building": "b540",
+ "name": "Duquès Hall",
+ "osmRef": "way/66409156",
+ "layout": {
+  "xz": [
+   -333.0,
+   -242.4
+  ],
+  "heightM": 24.5,
+  "levels": 6,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -3.0,
+    -28.5
+   ],
+   [
+    -3.0,
+    -27.0
+   ],
+   [
+    -19.0,
+    -27.0
+   ],
+   [
+    -18.5,
+    22.0
+   ],
+   [
+    -7.5,
+    22.0
+   ],
+   [
+    -7.5,
+    28.5
+   ],
+   [
+    7.0,
+    28.5
+   ],
+   [
+    7.0,
+    22.0
+   ],
+   [
+    19.0,
+    22.0
+   ],
+   [
+    19.0,
+    -27.5
+   ],
+   [
+    3.0,
+    -27.5
+   ],
+   [
+    3.0,
+    -28.5
+   ]
+  ],
+  "areaM2": 1961
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Duquès Hall",
+  "addr:housenumber": "2201",
+  "addr:street": "G Street Northwest",
+  "building": "university",
+  "building:levels": "6",
+  "roof:shape": "flat"
+ },
+ "parts": [
+  {
+   "osm": "way/331159287",
+   "poly": [
+    [
+     -7.29,
+     22.19
+    ],
+    [
+     7.02,
+     22.15
+    ],
+    [
+     7.04,
+     28.25
+    ],
+    [
+     -7.28,
+     28.31
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 87
+  }
+ ],
+ "partsCoverage": 0.04,
+ "partsTopM": null,
+ "heights": {
+  "layout": 24.5
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "building": "b58",
+ "name": "Parc Riverside",
+ "osmRef": "way/371354430",
+ "layout": {
+  "xz": [
+   407.3,
+   218.0
+  ],
+  "heightM": 54.5,
+  "levels": 14,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -35.0,
+    -17.5
+   ],
+   [
+    -35.0,
+    4.5
+   ],
+   [
+    13.0,
+    5.0
+   ],
+   [
+    13.0,
+    17.5
+   ],
+   [
+    35.0,
+    17.5
+   ],
+   [
+    35.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 1838
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Parc Riverside",
+  "addr:housenumber": "1101",
+  "addr:street": "1st Street Southeast",
+  "building": "apartments",
+  "building:levels": "14"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 54.5
+ }
+}

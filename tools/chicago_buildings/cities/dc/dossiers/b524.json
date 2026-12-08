@@ -1,0 +1,87 @@
+{
+ "building": "b524",
+ "name": "Riggs National Bank",
+ "osmRef": "way/48056816",
+ "layout": {
+  "xz": [
+   -72.2,
+   -245.6
+  ],
+  "heightM": 28.0,
+  "levels": 7,
+  "heightSource": "heuristic:block-median(28 m) clamped 7-30 m",
+  "footprint": [
+   [
+    13.0,
+    -19.5
+   ],
+   [
+    -0.5,
+    -19.5
+   ],
+   [
+    -0.5,
+    -15.5
+   ],
+   [
+    -11.5,
+    -15.5
+   ],
+   [
+    -11.5,
+    15.5
+   ],
+   [
+    -12.5,
+    15.5
+   ],
+   [
+    -12.5,
+    20.0
+   ],
+   [
+    13.0,
+    19.5
+   ]
+  ],
+  "areaM2": 922
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Riggs National Bank",
+  "addr:housenumber": "1503",
+  "addr:street": "Pennsylvania Avenue Northwest",
+  "building": "commercial",
+  "wikidata": "Q7333429"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7333429",
+  "label": "Riggs National Bank",
+  "description": "historic former headquarters building of Riggs Bank in Washington, D.C., United States",
+  "year": "1902",
+  "architect": [
+   "York and Sawyer",
+   "Appleton P. Clark, Jr."
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "PNC Bank - Pennsylvania Avenue.JPG"
+  ],
+  "commonsCategory": "Riggs National Bank",
+  "enwiki": "Riggs National Bank"
+ },
+ "wikipedia": {
+  "title": "Riggs National Bank",
+  "infoboxImage": "PNC Bank - Pennsylvania Avenue.JPG",
+  "infobox": {
+   "architect": "| architecture ="
+  },
+  "lead": "Riggs National Bank is the historic former headquarters building of Riggs Bank, located at 1503–1505 Pennsylvania Avenue, Northwest, Washington, D.C., in the downtown Washington, D.C. neighborhood.\n\nDesigned by architects York and Sawyer in 1899 and completed in 1902, the building is an example of Classical Revival architecture. \nA western office wing designed by Appleton P. Clark Jr. was added between 1922 and 1924.\n\nRiggs National Bank was added to the National Register of Historic Places in 1973. The building is also a contributing property to the Fifteenth Street Financial Historic District and the Lafayette Square Historic District."
+ },
+ "heights": {
+  "layout": 28.0
+ }
+}

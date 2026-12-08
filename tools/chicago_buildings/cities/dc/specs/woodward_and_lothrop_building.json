@@ -1,0 +1,56 @@
+{
+ "id": "woodward_and_lothrop_building",
+ "building": "b279",
+ "name": "Woodward and Lothrop Building",
+ "address": "",
+ "replaces": [
+  "b279"
+ ],
+ "heightM": 36.24,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#c6bfae",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     25.0,
+     13.5
+    ],
+    [
+     31.0,
+     13.5
+    ],
+    [
+     31.0,
+     -39.5
+    ],
+    [
+     -31.0,
+     -39.5
+    ],
+    [
+     -31.0,
+     40.0
+    ],
+    [
+     25.0,
+     39.5
+    ]
+   ],
+   "min": 0,
+   "top": 36.24
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041622"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

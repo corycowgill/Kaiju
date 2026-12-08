@@ -1,0 +1,41 @@
+{
+ "building": "b321",
+ "name": "",
+ "osmRef": "way/48037292",
+ "layout": {
+  "xz": [
+   286.7,
+   138.4
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-40 m",
+  "footprint": [
+   [
+    11.5,
+    37.0
+   ],
+   [
+    11.5,
+    -36.5
+   ],
+   [
+    -11.5,
+    -36.5
+   ],
+   [
+    -11.5,
+    37.0
+   ]
+  ],
+  "areaM2": 1690
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "building": "b77",
+ "name": "",
+ "osmRef": "way/451765114",
+ "layout": {
+  "xz": [
+   60.9,
+   -164.5
+  ],
+  "heightM": 49.0,
+  "levels": 14,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -30.5,
+    42.5
+   ],
+   [
+    30.5,
+    64.5
+   ],
+   [
+    32.0,
+    61.0
+   ],
+   [
+    30.5,
+    -64.5
+   ],
+   [
+    -32.0,
+    -64.0
+   ]
+  ],
+  "areaM2": 7360
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1001",
+  "addr:street": "Pennsylvania Avenue NW",
+  "building": "office",
+  "height": "48.77",
+  "building:levels": "14"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 49.0,
+  "osm": 48.77
+ }
+}

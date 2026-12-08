@@ -1,0 +1,62 @@
+{
+ "building": "b198",
+ "name": "",
+ "osmRef": "way/48041600",
+ "layout": {
+  "xz": [
+   25.8,
+   -221.7
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    24.0,
+    19.0
+   ],
+   [
+    24.0,
+    -14.0
+   ],
+   [
+    22.5,
+    -18.0
+   ],
+   [
+    18.0,
+    -20.0
+   ],
+   [
+    -24.5,
+    -20.0
+   ],
+   [
+    -24.5,
+    10.0
+   ],
+   [
+    -5.5,
+    10.0
+   ],
+   [
+    -5.5,
+    19.5
+   ]
+  ],
+  "areaM2": 1717
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1200",
+  "addr:street": "G Street Northwest",
+  "building": "office",
+  "height": "39.87",
+  "building:levels": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0,
+  "osm": 39.87
+ }
+}

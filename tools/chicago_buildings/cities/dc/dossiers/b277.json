@@ -1,0 +1,79 @@
+{
+ "building": "b277",
+ "name": "Atlantic Building",
+ "osmRef": "way/48041278",
+ "layout": {
+  "xz": [
+   79.3,
+   -199.1
+  ],
+  "heightM": 36.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -17.0,
+    -23.0
+   ],
+   [
+    -17.0,
+    -12.0
+   ],
+   [
+    -29.5,
+    -12.0
+   ],
+   [
+    -29.0,
+    -6.0
+   ],
+   [
+    -35.5,
+    -5.5
+   ],
+   [
+    -35.5,
+    20.5
+   ],
+   [
+    -10.0,
+    20.5
+   ],
+   [
+    -10.0,
+    14.5
+   ],
+   [
+    5.5,
+    17.5
+   ],
+   [
+    5.5,
+    24.5
+   ],
+   [
+    35.5,
+    24.5
+   ],
+   [
+    35.5,
+    -24.0
+   ]
+  ],
+  "areaM2": 2922
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Atlantic Building",
+  "addr:housenumber": "950",
+  "addr:street": "F Street Northwest",
+  "building": "office",
+  "height": "36.24",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 36.0,
+  "osm": 36.24
+ }
+}

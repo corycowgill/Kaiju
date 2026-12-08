@@ -1,0 +1,132 @@
+{
+ "id": "clara_barton",
+ "building": "b143",
+ "name": "Clara Barton",
+ "address": "616 E Street Northwest",
+ "replaces": [
+  "b143"
+ ],
+ "heightM": 43.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -8.5,
+     56.5
+    ],
+    [
+     -8.5,
+     62.0
+    ],
+    [
+     32.0,
+     61.5
+    ],
+    [
+     32.0,
+     -61.0
+    ],
+    [
+     23.5,
+     -61.0
+    ],
+    [
+     23.5,
+     -54.0
+    ],
+    [
+     12.5,
+     -54.0
+    ],
+    [
+     12.5,
+     -61.5
+    ],
+    [
+     -2.5,
+     -61.0
+    ],
+    [
+     -2.5,
+     -54.5
+    ],
+    [
+     -14.5,
+     -54.5
+    ],
+    [
+     -14.5,
+     -38.0
+    ],
+    [
+     -32.0,
+     -38.0
+    ],
+    [
+     -31.5,
+     -8.0
+    ],
+    [
+     -8.0,
+     -8.0
+    ],
+    [
+     -8.0,
+     -34.5
+    ],
+    [
+     -5.0,
+     -38.0
+    ],
+    [
+     11.0,
+     -38.0
+    ],
+    [
+     14.5,
+     -34.5
+    ],
+    [
+     14.5,
+     28.5
+    ],
+    [
+     11.0,
+     31.5
+    ],
+    [
+     -11.5,
+     32.5
+    ],
+    [
+     -11.5,
+     38.5
+    ],
+    [
+     -21.0,
+     38.5
+    ],
+    [
+     -20.5,
+     56.5
+    ]
+   ],
+   "min": 0,
+   "top": 43.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041313"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

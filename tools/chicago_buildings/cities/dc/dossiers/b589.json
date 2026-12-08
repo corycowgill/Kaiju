@@ -1,0 +1,126 @@
+{
+ "building": "b589",
+ "name": "University Student Center",
+ "osmRef": "way/66409289",
+ "layout": {
+  "xz": [
+   -297.9,
+   -267.4
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -19.5,
+    -16.5
+   ],
+   [
+    -4.5,
+    -17.0
+   ],
+   [
+    -4.5,
+    -14.5
+   ],
+   [
+    -7.0,
+    -14.5
+   ],
+   [
+    -7.0,
+    -2.0
+   ],
+   [
+    -4.5,
+    -2.0
+   ],
+   [
+    -4.5,
+    0.0
+   ],
+   [
+    -32.0,
+    0.0
+   ],
+   [
+    -31.5,
+    34.5
+   ],
+   [
+    -34.0,
+    35.5
+   ],
+   [
+    -34.0,
+    44.5
+   ],
+   [
+    -27.0,
+    43.0
+   ],
+   [
+    32.5,
+    43.5
+   ],
+   [
+    32.5,
+    0.0
+   ],
+   [
+    31.5,
+    0.0
+   ],
+   [
+    31.5,
+    -2.0
+   ],
+   [
+    32.5,
+    -2.0
+   ],
+   [
+    33.0,
+    -4.5
+   ],
+   [
+    33.5,
+    -17.0
+   ],
+   [
+    32.5,
+    -18.0
+   ],
+   [
+    14.5,
+    -18.0
+   ],
+   [
+    14.5,
+    -45.0
+   ],
+   [
+    -23.0,
+    -45.0
+   ],
+   [
+    -23.0,
+    -22.5
+   ]
+  ],
+  "areaM2": 4532
+ },
+ "podiums": [],
+ "osm": {
+  "name": "University Student Center",
+  "addr:housenumber": "800",
+  "addr:street": "21st Street Northwest",
+  "building": "university",
+  "building:levels": "5",
+  "website": "https://students.gwu.edu/university-student-center"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5
+ }
+}

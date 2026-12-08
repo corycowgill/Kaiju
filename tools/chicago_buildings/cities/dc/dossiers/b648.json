@@ -1,0 +1,178 @@
+{
+ "building": "b648",
+ "name": "American Pharmacists Association",
+ "osmRef": "way/66418980",
+ "layout": {
+  "xz": [
+   -337.4,
+   -111.8
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "heuristic:block-median(17 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -11.5,
+    37.0
+   ],
+   [
+    12.5,
+    37.0
+   ],
+   [
+    12.5,
+    32.5
+   ],
+   [
+    19.0,
+    32.5
+   ],
+   [
+    19.0,
+    30.5
+   ],
+   [
+    23.0,
+    30.5
+   ],
+   [
+    23.0,
+    32.5
+   ],
+   [
+    36.5,
+    32.5
+   ],
+   [
+    36.5,
+    21.0
+   ],
+   [
+    31.5,
+    21.0
+   ],
+   [
+    31.5,
+    7.0
+   ],
+   [
+    34.5,
+    7.0
+   ],
+   [
+    34.5,
+    -8.0
+   ],
+   [
+    32.0,
+    -8.0
+   ],
+   [
+    32.0,
+    -26.5
+   ],
+   [
+    28.0,
+    -26.5
+   ],
+   [
+    28.0,
+    -36.0
+   ],
+   [
+    -12.0,
+    -36.5
+   ],
+   [
+    -12.0,
+    -35.0
+   ],
+   [
+    -28.5,
+    -35.0
+   ],
+   [
+    -28.5,
+    -26.0
+   ],
+   [
+    -34.5,
+    -26.0
+   ],
+   [
+    -34.5,
+    -7.5
+   ],
+   [
+    -36.5,
+    -7.5
+   ],
+   [
+    -36.5,
+    7.0
+   ],
+   [
+    -31.0,
+    7.0
+   ],
+   [
+    -31.0,
+    12.5
+   ],
+   [
+    -17.5,
+    12.5
+   ],
+   [
+    -17.5,
+    31.5
+   ],
+   [
+    -11.5,
+    31.5
+   ]
+  ],
+  "areaM2": 4297
+ },
+ "podiums": [],
+ "osm": {
+  "name": "American Pharmacists Association",
+  "addr:housenumber": "2200",
+  "addr:street": "C Street Northwest",
+  "building": "office",
+  "wikidata": "Q4744153",
+  "wikipedia": "fr:American Institute of Pharmacy Building",
+  "website": "https://www.pharmacist.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4744153",
+  "label": "American Institute of Pharmacy Building",
+  "description": "historic building in Washington, DC",
+  "year": "1932",
+  "architect": [
+   "John Russell Pope",
+   "George A. Fuller Company"
+  ],
+  "style": [
+   "Beaux-Arts",
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "AI Pharmacy DC.JPG"
+  ],
+  "commonsCategory": "American Institute of Pharmacy Building",
+  "enwiki": "American Institute of Pharmacy Building"
+ },
+ "wikipedia": {
+  "title": "American Institute of Pharmacy Building",
+  "infoboxImage": "AI Pharmacy DC.JPG",
+  "infobox": {
+   "architect": "Pope, John Russell; George A. Fuller Co."
+  },
+  "lead": "The American Institute of Pharmacy Building, also known as the Americal Pharmaceutical Association Building and the American Pharmacists Association Building, is a late Beaux Arts style building in Washington, D.C., the headquarters of the American Pharmacists Association. The building, prominently located on Constitution Avenue, is on the only privately held lot in the area, surrounded by protected Federal lands. It was listed on the National Register of Historic Places in 1977."
+ },
+ "heights": {
+  "layout": 16.5
+ }
+}

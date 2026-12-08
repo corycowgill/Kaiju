@@ -1,0 +1,86 @@
+{
+ "building": "b215",
+ "name": "St. Matthew's Redevelopment",
+ "osmRef": "way/533043434",
+ "layout": {
+  "xz": [
+   267.1,
+   264.1
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(41 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -42.0,
+    -11.5
+   ],
+   [
+    -36.5,
+    -11.0
+   ],
+   [
+    -37.5,
+    28.0
+   ],
+   [
+    6.5,
+    27.0
+   ],
+   [
+    6.5,
+    20.0
+   ],
+   [
+    32.5,
+    20.0
+   ],
+   [
+    34.5,
+    12.0
+   ],
+   [
+    37.0,
+    11.5
+   ],
+   [
+    41.5,
+    -3.5
+   ],
+   [
+    38.5,
+    -3.5
+   ],
+   [
+    41.0,
+    -19.0
+   ],
+   [
+    38.5,
+    -22.5
+   ],
+   [
+    31.5,
+    -23.5
+   ],
+   [
+    31.5,
+    -25.5
+   ],
+   [
+    -42.0,
+    -26.5
+   ]
+  ],
+  "areaM2": 3845
+ },
+ "podiums": [],
+ "osm": {
+  "name": "St. Matthew's Redevelopment",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "building": "b377",
+ "name": "501 School Street SW",
+ "osmRef": "way/48037662",
+ "layout": {
+  "xz": [
+   187.6,
+   85.4
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    13.5,
+    13.5
+   ],
+   [
+    14.0,
+    -14.0
+   ],
+   [
+    -14.5,
+    -14.0
+   ],
+   [
+    -14.5,
+    13.5
+   ]
+  ],
+  "areaM2": 777
+ },
+ "podiums": [],
+ "osm": {
+  "name": "501 School Street SW",
+  "addr:housenumber": "501",
+  "addr:street": "School Street Southwest",
+  "building": "commercial",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

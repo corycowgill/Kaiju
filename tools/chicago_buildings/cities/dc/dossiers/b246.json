@@ -1,0 +1,42 @@
+{
+ "building": "b246",
+ "name": "",
+ "osmRef": "way/48041310",
+ "layout": {
+  "xz": [
+   182.6,
+   -167.7
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    22.0,
+    46.0
+   ],
+   [
+    21.5,
+    -46.5
+   ],
+   [
+    -22.0,
+    -46.5
+   ],
+   [
+    -22.0,
+    46.0
+   ]
+  ],
+  "areaM2": 4047
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

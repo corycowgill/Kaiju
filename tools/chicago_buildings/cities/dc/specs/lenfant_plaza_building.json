@@ -1,0 +1,162 @@
+{
+ "id": "lenfant_plaza_building",
+ "building": "b90",
+ "name": "L'Enfant Plaza Building",
+ "address": "470 L'Enfant Plaza Southwest",
+ "replaces": [
+  "b90"
+ ],
+ "heightM": 43.2,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#dcd6c8",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     44.39,
+     -40.44
+    ],
+    [
+     23.69,
+     -40.3
+    ],
+    [
+     23.83,
+     -19.97
+    ],
+    [
+     24.09,
+     19.96
+    ],
+    [
+     24.22,
+     40.16
+    ],
+    [
+     44.91,
+     40.03
+    ]
+   ],
+   "min": 0.0,
+   "top": 43.2
+  },
+  {
+   "poly": [
+    [
+     -25.54,
+     -40.21
+    ],
+    [
+     -25.44,
+     -19.86
+    ],
+    [
+     23.83,
+     -19.97
+    ],
+    [
+     23.69,
+     -40.3
+    ]
+   ],
+   "min": 0.0,
+   "top": 43.2
+  },
+  {
+   "poly": [
+    [
+     -25.26,
+     20.08
+    ],
+    [
+     -25.16,
+     40.39
+    ],
+    [
+     24.22,
+     40.16
+    ],
+    [
+     24.09,
+     19.96
+    ]
+   ],
+   "min": 0.0,
+   "top": 43.2
+  },
+  {
+   "poly": [
+    [
+     -44.78,
+     -40.11
+    ],
+    [
+     -25.54,
+     -40.21
+    ],
+    [
+     -25.44,
+     -19.86
+    ],
+    [
+     -25.26,
+     20.08
+    ],
+    [
+     -25.16,
+     40.39
+    ],
+    [
+     -44.39,
+     40.49
+    ],
+    [
+     -44.62,
+     7.41
+    ],
+    [
+     -44.48,
+     -7.85
+    ]
+   ],
+   "min": 0.0,
+   "top": 43.2
+  },
+  {
+   "poly": [
+    [
+     -25.44,
+     -19.86
+    ],
+    [
+     -25.26,
+     20.08
+    ],
+    [
+     24.09,
+     19.96
+    ],
+    [
+     23.83,
+     -19.97
+    ]
+   ],
+   "min": 0.0,
+   "top": 32.4
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040335",
+  "Wikidata Q6455669",
+  "Wikipedia: L'Enfant Plaza"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

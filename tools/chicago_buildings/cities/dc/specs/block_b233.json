@@ -1,0 +1,50 @@
+{
+ "id": "block_b233",
+ "building": "b233",
+ "name": "1875 Pennsylvania Avenue Northwest",
+ "address": "1875 Pennsylvania Avenue Northwest",
+ "replaces": [
+  "b233"
+ ],
+ "heightM": 39.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#cbbfa6",
+  "glass": "#3a444c",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -29.0,
+     8.5
+    ],
+    [
+     29.0,
+     9.0
+    ],
+    [
+     29.0,
+     -9.5
+    ],
+    [
+     -29.0,
+     -9.5
+    ]
+   ],
+   "min": 0,
+   "top": 39.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66420132"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,46 @@
+{
+ "building": "b201",
+ "name": "United States Capitol Police: Vehicle Maintenance Division",
+ "osmRef": "way/48036845",
+ "layout": {
+  "xz": [
+   326.1,
+   206.4
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(47 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -34.0,
+    -16.0
+   ],
+   [
+    -34.0,
+    16.5
+   ],
+   [
+    32.0,
+    16.5
+   ],
+   [
+    34.0,
+    11.5
+   ],
+   [
+    34.0,
+    -16.0
+   ]
+  ],
+  "areaM2": 2205
+ },
+ "podiums": [],
+ "osm": {
+  "name": "United States Capitol Police: Vehicle Maintenance Division",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

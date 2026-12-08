@@ -1,0 +1,79 @@
+{
+ "id": "potomac_plaza_apartments",
+ "building": "b291",
+ "name": "Potomac Plaza Apartments",
+ "address": "2475 Virginia Avenue Northwest",
+ "replaces": [
+  "b291"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.5,
+     -42.0
+    ],
+    [
+     -16.5,
+     -42.0
+    ],
+    [
+     -16.5,
+     -14.5
+    ],
+    [
+     -37.5,
+     -15.0
+    ],
+    [
+     -37.5,
+     5.0
+    ],
+    [
+     -7.5,
+     5.0
+    ],
+    [
+     -7.5,
+     43.0
+    ],
+    [
+     12.0,
+     43.0
+    ],
+    [
+     12.0,
+     4.5
+    ],
+    [
+     45.0,
+     4.5
+    ],
+    [
+     45.0,
+     -15.0
+    ],
+    [
+     3.0,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66417589"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

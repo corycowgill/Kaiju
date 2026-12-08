@@ -1,0 +1,225 @@
+{
+ "building": "b621",
+ "name": "Mary E. Switzer Building",
+ "osmRef": "way/48037397",
+ "layout": {
+  "xz": [
+   236.2,
+   56.6
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    25.0,
+    -28.5
+   ],
+   [
+    -83.0,
+    -28.0
+   ],
+   [
+    -83.0,
+    27.0
+   ],
+   [
+    -78.0,
+    28.0
+   ],
+   [
+    -78.0,
+    29.0
+   ],
+   [
+    -71.0,
+    29.0
+   ],
+   [
+    -71.0,
+    28.0
+   ],
+   [
+    -66.5,
+    28.0
+   ],
+   [
+    -66.5,
+    -11.0
+   ],
+   [
+    -53.0,
+    -10.5
+   ],
+   [
+    -53.5,
+    27.5
+   ],
+   [
+    -41.5,
+    28.0
+   ],
+   [
+    -42.0,
+    27.5
+   ],
+   [
+    -36.0,
+    27.0
+   ],
+   [
+    -36.5,
+    -11.0
+   ],
+   [
+    -23.0,
+    -11.5
+   ],
+   [
+    -22.5,
+    27.0
+   ],
+   [
+    -20.0,
+    27.0
+   ],
+   [
+    -20.0,
+    28.0
+   ],
+   [
+    -5.5,
+    27.5
+   ],
+   [
+    -6.0,
+    -11.5
+   ],
+   [
+    9.5,
+    -11.5
+   ],
+   [
+    10.0,
+    28.5
+   ],
+   [
+    24.5,
+    27.5
+   ],
+   [
+    25.0,
+    -10.5
+   ],
+   [
+    37.0,
+    -10.5
+   ],
+   [
+    36.5,
+    28.0
+   ],
+   [
+    46.0,
+    27.5
+   ],
+   [
+    46.0,
+    28.5
+   ],
+   [
+    49.0,
+    28.5
+   ],
+   [
+    49.0,
+    27.5
+   ],
+   [
+    53.0,
+    27.5
+   ],
+   [
+    53.0,
+    -10.0
+   ],
+   [
+    67.5,
+    -10.0
+   ],
+   [
+    67.5,
+    27.5
+   ],
+   [
+    82.5,
+    28.0
+   ],
+   [
+    83.0,
+    -26.5
+   ],
+   [
+    82.5,
+    -28.0
+   ],
+   [
+    79.0,
+    -28.0
+   ],
+   [
+    79.0,
+    -28.5
+   ],
+   [
+    25.0,
+    -27.5
+   ]
+  ],
+  "areaM2": 6625
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mary E. Switzer Building",
+  "addr:housenumber": "330",
+  "addr:street": "C Street SW",
+  "building": "office",
+  "height": "18.1356",
+  "building:levels": "5",
+  "roof:shape": "flat",
+  "wikidata": "Q7284075",
+  "wikipedia": "en:Mary E. Switzer Memorial Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7284075",
+  "label": "Mary E. Switzer Memorial Building",
+  "description": "U.S. federal office building",
+  "architect": [
+   "Charles Klauder"
+  ],
+  "style": [
+   "Egyptian Revival architecture"
+  ],
+  "images": [
+   "Railroad Retirement Board Building.jpg"
+  ],
+  "commonsCategory": "Mary E. Switzer Memorial Building",
+  "enwiki": "Mary E. Switzer Memorial Building"
+ },
+ "wikipedia": {
+  "title": "Mary E. Switzer Memorial Building",
+  "infoboxImage": "Mary E. Switzer Memorial Building (53840483320).jpg",
+  "infobox": {
+   "architect": "Charles Zeller Klauder; Office of the Supervising Architect"
+  },
+  "lead": "The Mary E. Switzer Memorial Building (formerly known as the Railroad Retirement Board Building) is a federally owned office building located at 330 C Street SW in Washington, D.C., United States. It was designed in the Egyptian Revival style by Charles Klauder and Louis A. Simon and completed on September 15, 1940. Although intended for the Railroad Retirement Board, its first occupant was the United States Department of War. By Act of Congress, it was renamed for Mary E. Switzer on October 21, 1972, becoming the first federal building to be named for a woman.\n\nThe Switzer Building was added to the National Register of Historic Places on July 6, 2007.",
+  "sections": {
+   "Design": "Progress on construction was quite rapid. Design of the building was overseen by Louis A. Simon, the Supervising Architect in the Office of the Supervising Architect in the United States Department of the Treasury, which had oversight of all federal construction. The primary architect was Charles Zeller Klauder, a designer who worked in a variety of styles.\nOn July 28, 1938, Simon and Klauder presented their design for the two structures to the United States Commission of Fine Arts, which had the authority to review all new public buildings erected in the District of Columbia. Klauder designed back-to-back buildings, with the Social Security structure facing Independence Avenue SW and the Railroad Retirement building facing C Street SW. Because of the need to provide a great deal of interior light via windows, Klauder proposed a \"fishbone\" structure: A long central corridor from which five short, narrow wings projected on both the north and south sides. The overall length of the building was , and it had elements of both Streamline Moderne and Egyptian Revival in its facade. Klauder also proposed an alternative treatment of the building. He suggested making the three central wings look like pylons from the street, each with a low base. All the wings would have high windows, set apart with deep reveals. Pilasters high topped by non-load bearing lintels would help screen the bays created by the wings. The entire two-building structure would have a uniform cornice line, be five "
+  }
+ },
+ "heights": {
+  "layout": 18.0,
+  "osm": 18.1356
+ }
+}

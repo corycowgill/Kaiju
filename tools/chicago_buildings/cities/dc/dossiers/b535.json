@@ -1,0 +1,61 @@
+{
+ "building": "b535",
+ "name": "Dept of Agriculture Cotton Annex",
+ "osmRef": "way/48040304",
+ "layout": {
+  "xz": [
+   39.0,
+   54.3
+  ],
+  "heightM": 25.5,
+  "levels": 7,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    5.0,
+    -29.0
+   ],
+   [
+    -13.5,
+    -29.0
+   ],
+   [
+    -13.0,
+    29.5
+   ],
+   [
+    -2.0,
+    29.0
+   ],
+   [
+    -2.0,
+    25.0
+   ],
+   [
+    13.5,
+    25.0
+   ],
+   [
+    13.5,
+    -10.5
+   ],
+   [
+    3.5,
+    -10.5
+   ]
+  ],
+  "areaM2": 1321
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Dept of Agriculture Cotton Annex",
+  "building": "yes",
+  "height": "25.36",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.5,
+  "osm": 25.36
+ }
+}

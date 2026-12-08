@@ -29,7 +29,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 CITY = os.environ.get('KAIJU_CITY', 'chicago')
 DATA = HERE if CITY == 'chicago' else os.path.join(HERE, 'cities', CITY)
 SPECS = os.path.join(DATA, 'specs')
-OUT = os.path.join(REPO, {'chicago': 'assets/buildings/chicago', 'sf': 'assets/buildings/sf/heroes', 'nyc': 'assets/buildings/nyc/heroes', 'seattle': 'assets/buildings/seattle/heroes'}[CITY])
+OUT = os.path.join(REPO, {'chicago': 'assets/buildings/chicago', 'sf': 'assets/buildings/sf/heroes', 'nyc': 'assets/buildings/nyc/heroes', 'seattle': 'assets/buildings/seattle/heroes', 'dc': 'assets/buildings/dc/heroes'}[CITY])
 PREV = os.path.join(DATA, '.cache/previews')
 BUILT = os.path.join(DATA, 'built.json')
 

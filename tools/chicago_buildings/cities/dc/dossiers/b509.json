@@ -1,0 +1,149 @@
+{
+ "building": "b509",
+ "name": "American Institute of Architects",
+ "osmRef": "way/65780678",
+ "layout": {
+  "xz": [
+   -193.3,
+   -190.9
+  ],
+  "heightM": 28.0,
+  "levels": 7,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    19.5,
+    -23.5
+   ],
+   [
+    19.5,
+    -27.0
+   ],
+   [
+    14.5,
+    -27.0
+   ],
+   [
+    13.5,
+    -25.5
+   ],
+   [
+    13.0,
+    -26.5
+   ],
+   [
+    3.5,
+    -26.5
+   ],
+   [
+    2.5,
+    -25.5
+   ],
+   [
+    -32.0,
+    -25.5
+   ],
+   [
+    -32.0,
+    -12.0
+   ],
+   [
+    -34.0,
+    -9.0
+   ],
+   [
+    -34.0,
+    -1.0
+   ],
+   [
+    -30.5,
+    -2.5
+   ],
+   [
+    1.0,
+    -2.5
+   ],
+   [
+    6.0,
+    -1.0
+   ],
+   [
+    8.0,
+    0.5
+   ],
+   [
+    9.5,
+    5.0
+   ],
+   [
+    4.0,
+    12.5
+   ],
+   [
+    8.0,
+    23.5
+   ],
+   [
+    17.0,
+    20.5
+   ],
+   [
+    17.5,
+    22.0
+   ],
+   [
+    15.5,
+    24.5
+   ],
+   [
+    16.5,
+    26.0
+   ],
+   [
+    20.5,
+    24.5
+   ],
+   [
+    23.0,
+    21.5
+   ],
+   [
+    34.0,
+    17.5
+   ]
+  ],
+  "areaM2": 1890
+ },
+ "podiums": [],
+ "osm": {
+  "name": "American Institute of Architects",
+  "addr:housenumber": "1735",
+  "addr:street": "New York Avenue Northwest",
+  "building": "office",
+  "building:levels": "7",
+  "wikidata": "Q465197",
+  "wikipedia": "en:American Institute of Architects"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q465197",
+  "label": "American Institute of Architects",
+  "description": "professional association for architects in the United States",
+  "year": "1857",
+  "images": [
+   "Octagon house.jpg"
+  ],
+  "commonsCategory": "American Institute of Architects",
+  "enwiki": "American Institute of Architects"
+ },
+ "wikipedia": {
+  "title": "American Institute of Architects",
+  "lead": "The American Institute of Architects (AIA) is a professional organization for architects in the United States. It is headquartered in Washington, D.C. AIA offers education, government advocacy, community redevelopment, and public outreach programs, and collaborates with other stakeholders in the design and construction industries.. While many US-based architects are members of the AIA, it is not a professional requirement.",
+  "sections": {
+   "Structure": "AIA operates under the governance of a board of directors and maintains a staff of nearly 200 employees. While AIA serves as a national organization, its reach is extended through its 217 local and state chapters. Chapters span the United States and its territories. AIA components also operate in several international locations, including the United Kingdom, Continental Europe, the Middle East, Japan, Hong Kong, Shanghai, and Canada. These chapters offer programming and direct services to support AIA members at various stages of their professional careers.\nIn June 2013, The American Institute of Architects unveiled the \"Designing Recovery\" initiative during CGI America, an annual event of the Clinton Global Initiative. This initiative involved a design contest conducted in partnership with charitable organizations such as Make It Right, SBP, and Architecture for Humanity. The contest focused on single-family housing designs aimed at enhancing the quality, diversity, and resilience of housing in each community. The portfolio of designs, including those from non-winning entries, was made available to communities recovering from natural disasters. Dow Building Solutions sponsored the contest, providing a total prize money of $30,000. The prize was equally distributed among three winning designs from New Orleans, Louisiana; Joplin, Missouri; and New York City."
+  }
+ },
+ "heights": {
+  "layout": 28.0
+ }
+}

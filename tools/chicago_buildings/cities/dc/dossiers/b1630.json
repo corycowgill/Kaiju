@@ -1,0 +1,94 @@
+{
+ "building": "b1630",
+ "name": "Westminster Presbyterian Church",
+ "osmRef": "way/48037737",
+ "layout": {
+  "xz": [
+   203.3,
+   198.9
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(13 m) clamped 4-10 m",
+  "footprint": [
+   [
+    10.0,
+    -15.0
+   ],
+   [
+    7.0,
+    -15.0
+   ],
+   [
+    6.5,
+    -11.5
+   ],
+   [
+    0.5,
+    -10.5
+   ],
+   [
+    -1.0,
+    -12.5
+   ],
+   [
+    -6.5,
+    -12.0
+   ],
+   [
+    -6.0,
+    -9.5
+   ],
+   [
+    -2.0,
+    -9.5
+   ],
+   [
+    0.0,
+    -5.5
+   ],
+   [
+    -4.0,
+    3.5
+   ],
+   [
+    -8.0,
+    6.0
+   ],
+   [
+    -10.0,
+    4.5
+   ],
+   [
+    -12.5,
+    9.0
+   ],
+   [
+    2.0,
+    19.0
+   ],
+   [
+    6.0,
+    12.5
+   ],
+   [
+    9.0,
+    3.5
+   ]
+  ],
+  "areaM2": 386
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Westminster Presbyterian Church",
+  "addr:housenumber": "400",
+  "addr:street": "I Street Southwest",
+  "building": "church",
+  "website": "westminsterdc.org",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

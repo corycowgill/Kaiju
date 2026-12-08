@@ -1,0 +1,44 @@
+{
+ "building": "b303",
+ "name": "",
+ "osmRef": "way/48037735",
+ "layout": {
+  "xz": [
+   184.4,
+   225.4
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    30.5,
+    9.0
+   ],
+   [
+    30.5,
+    -9.0
+   ],
+   [
+    -30.5,
+    -9.0
+   ],
+   [
+    -30.5,
+    9.0
+   ]
+  ],
+  "areaM2": 1098
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1000",
+  "addr:street": "6th Street Southwest",
+  "building": "yes",
+  "building:levels": "9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

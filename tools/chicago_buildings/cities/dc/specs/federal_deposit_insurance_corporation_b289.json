@@ -1,0 +1,66 @@
+{
+ "id": "federal_deposit_insurance_corporation_b289",
+ "building": "b289",
+ "name": "Federal Deposit Insurance Corporation",
+ "address": "1776 F Street Northwest",
+ "replaces": [
+  "b289"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b8968a",
+  "glass": "#3a4048",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.0,
+     -17.0
+    ],
+    [
+     -23.0,
+     -16.0
+    ],
+    [
+     -23.0,
+     16.5
+    ],
+    [
+     -22.0,
+     17.0
+    ],
+    [
+     22.5,
+     17.0
+    ],
+    [
+     23.5,
+     16.0
+    ],
+    [
+     23.5,
+     -16.0
+    ],
+    [
+     22.5,
+     -17.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/65780727"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,60 @@
+{
+ "building": "b141",
+ "name": "",
+ "osmRef": "way/1044603849",
+ "layout": {
+  "xz": [
+   130.2,
+   228.4
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    12.5,
+    -36.0
+   ],
+   [
+    -37.5,
+    13.0
+   ],
+   [
+    -37.0,
+    16.0
+   ],
+   [
+    -14.5,
+    38.0
+   ],
+   [
+    -11.5,
+    37.0
+   ],
+   [
+    38.0,
+    -12.5
+   ],
+   [
+    37.0,
+    -15.5
+   ],
+   [
+    15.0,
+    -37.0
+   ]
+  ],
+  "areaM2": 2591
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "670",
+  "addr:street": "Maine Avenue Southwest",
+  "building": "office",
+  "building:levels": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5
+ }
+}

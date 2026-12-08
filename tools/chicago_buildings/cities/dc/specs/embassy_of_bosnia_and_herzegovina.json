@@ -1,0 +1,50 @@
+{
+ "id": "embassy_of_bosnia_and_herzegovina",
+ "building": "b1489",
+ "name": "Embassy of Bosnia and Herzegovina",
+ "address": "2109 E Street Northwest",
+ "replaces": [
+  "b1489"
+ ],
+ "heightM": 10.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#cbbba2",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     9.5,
+     8.5
+    ],
+    [
+     9.0,
+     -9.0
+    ],
+    [
+     -9.0,
+     -8.5
+    ],
+    [
+     -9.0,
+     8.5
+    ]
+   ],
+   "min": 0,
+   "top": 10.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409320",
+  "Wikidata Q5369578",
+  "Wikipedia: Bosnia and Herzegovina–United States relations"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

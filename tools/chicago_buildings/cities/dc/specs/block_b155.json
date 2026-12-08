@@ -1,0 +1,74 @@
+{
+ "id": "block_b155",
+ "building": "b155",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b155"
+ ],
+ "heightM": 43.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#d9d0bc",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     -19.0
+    ],
+    [
+     -10.0,
+     -21.0
+    ],
+    [
+     -22.5,
+     -21.0
+    ],
+    [
+     -23.0,
+     19.0
+    ],
+    [
+     -21.0,
+     19.0
+    ],
+    [
+     -21.0,
+     21.5
+    ],
+    [
+     23.0,
+     20.5
+    ],
+    [
+     23.0,
+     -16.5
+    ],
+    [
+     21.5,
+     -16.5
+    ],
+    [
+     21.5,
+     -18.0
+    ]
+   ],
+   "min": 0,
+   "top": 43.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041591"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,56 @@
+{
+ "building": "b544",
+ "name": "Federal Aviation Administration (USA)",
+ "osmRef": "way/48037641",
+ "layout": {
+  "xz": [
+   157.9,
+   17.9
+  ],
+  "heightM": 24.5,
+  "levels": 6,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -66.0,
+    15.0
+   ],
+   [
+    66.0,
+    15.0
+   ],
+   [
+    66.0,
+    -15.0
+   ],
+   [
+    -66.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 3960
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Federal Aviation Administration (USA)",
+  "alt_name": "Wilbur Wright Federal Building",
+  "addr:housenumber": "600",
+  "addr:street": "Independence Avenue Southwest",
+  "building": "office",
+  "building:levels": "6",
+  "wikidata": "Q139173535"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q139173535",
+  "label": "Wilbur Wright Federal Building",
+  "description": null,
+  "images": [
+   "Wilbur Wright Federal Building.jpg"
+  ],
+  "commonsCategory": "Wilbur Wright Federal Building"
+ },
+ "heights": {
+  "layout": 24.5
+ }
+}

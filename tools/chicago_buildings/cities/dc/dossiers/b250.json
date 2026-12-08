@@ -1,0 +1,75 @@
+{
+ "building": "b250",
+ "name": "Harris and Ewing Photographic Studio",
+ "osmRef": "way/48041574",
+ "layout": {
+  "xz": [
+   -6.9,
+   -213.3
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    8.5,
+    -16.5
+   ],
+   [
+    -8.5,
+    -16.5
+   ],
+   [
+    -8.5,
+    17.0
+   ],
+   [
+    8.0,
+    16.5
+   ]
+  ],
+  "areaM2": 557
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Harris and Ewing Photographic Studio",
+  "building": "yes",
+  "building:levels": "10",
+  "wikidata": "Q5664722"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5664722",
+  "label": "Harris & Ewing Photographic Studio",
+  "description": "photographic studio building in Washington, D.C., United States",
+  "floors": [
+   4
+  ],
+  "year": "1924",
+  "style": [
+   "Renaissance Revival architecture",
+   "Neoclassical architecture"
+  ],
+  "material": [
+   "limestone",
+   "concrete",
+   "metal"
+  ],
+  "images": [
+   "Harris & Ewing Studio.JPG"
+  ],
+  "commonsCategory": "Harris & Ewing Photographic Studio",
+  "enwiki": "Harris & Ewing Photographic Studio"
+ },
+ "wikipedia": {
+  "title": "Harris & Ewing Photographic Studio",
+  "infoboxImage": "Harris & Ewing Studio.JPG",
+  "infobox": {
+   "architect": "Sonnemann & Justement"
+  },
+  "lead": "Harris & Ewing Photographic Studio is an historic structure located in downtown Washington, D.C. It was built in 1924 and listed on the National Register of Historic Places in 1994."
+ },
+ "heights": {
+  "layout": 39.5
+ }
+}

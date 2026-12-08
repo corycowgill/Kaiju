@@ -1,0 +1,56 @@
+{
+ "building": "b401",
+ "name": "",
+ "osmRef": "way/750196017",
+ "layout": {
+  "xz": [
+   303.0,
+   -117.5
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -17.0,
+    11.5
+   ],
+   [
+    -5.5,
+    11.5
+   ],
+   [
+    -5.5,
+    17.5
+   ],
+   [
+    17.0,
+    17.5
+   ],
+   [
+    17.0,
+    -8.0
+   ],
+   [
+    -9.5,
+    -17.5
+   ],
+   [
+    -17.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 995
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "100",
+  "addr:street": "Indiana Avenue Northwest",
+  "building": "yes",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

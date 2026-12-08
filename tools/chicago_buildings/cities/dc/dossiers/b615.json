@@ -1,0 +1,76 @@
+{
+ "building": "b615",
+ "name": "VFW Building",
+ "osmRef": "way/66732329",
+ "layout": {
+  "xz": [
+   464.2,
+   -99.4
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "heuristic:block-median(19 m) clamped 7-30 m",
+  "footprint": [
+   [
+    15.5,
+    11.0
+   ],
+   [
+    12.5,
+    4.5
+   ],
+   [
+    15.5,
+    3.5
+   ],
+   [
+    3.0,
+    -20.5
+   ],
+   [
+    -12.0,
+    -12.0
+   ],
+   [
+    -9.5,
+    -7.0
+   ],
+   [
+    -12.5,
+    -6.0
+   ],
+   [
+    -4.5,
+    8.5
+   ],
+   [
+    -8.0,
+    10.5
+   ],
+   [
+    -5.0,
+    16.0
+   ],
+   [
+    -1.5,
+    14.5
+   ],
+   [
+    0.5,
+    19.0
+   ]
+  ],
+  "areaM2": 663
+ },
+ "podiums": [],
+ "osm": {
+  "name": "VFW Building",
+  "addr:housenumber": "200",
+  "addr:street": "Maryland Avenue Northeast",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

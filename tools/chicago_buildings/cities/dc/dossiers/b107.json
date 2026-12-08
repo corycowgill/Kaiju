@@ -1,0 +1,94 @@
+{
+ "building": "b107",
+ "name": "",
+ "osmRef": "way/48041586",
+ "layout": {
+  "xz": [
+   -48.5,
+   -217.9
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -24.5,
+    -39.0
+   ],
+   [
+    -24.5,
+    -33.5
+   ],
+   [
+    -30.0,
+    -33.5
+   ],
+   [
+    -30.0,
+    -39.5
+   ],
+   [
+    -56.5,
+    -39.5
+   ],
+   [
+    -56.5,
+    39.5
+   ],
+   [
+    53.5,
+    39.5
+   ],
+   [
+    57.0,
+    36.5
+   ],
+   [
+    57.0,
+    -5.0
+   ],
+   [
+    55.5,
+    -5.0
+   ],
+   [
+    55.5,
+    -9.0
+   ],
+   [
+    56.5,
+    -9.0
+   ],
+   [
+    56.5,
+    -39.0
+   ]
+  ],
+  "areaM2": 8866
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "615‑27",
+  "addr:street": "15th Street Northwest",
+  "building": "yes",
+  "building:levels": "12",
+  "wikidata": "Q124541848"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q124541848",
+  "label": "Keith Albee Building",
+  "description": "office building in Washington, District of Columbia",
+  "year": "1912",
+  "architect": [
+   "Jules Henri de Sibour"
+  ],
+  "images": [
+   "Chase's Theater and Riggs Building.jpg"
+  ],
+  "commonsCategory": "Keith Albee Building"
+ },
+ "heights": {
+  "layout": 47.0
+ }
+}

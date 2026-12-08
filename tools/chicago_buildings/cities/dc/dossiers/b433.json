@@ -1,0 +1,53 @@
+{
+ "building": "b433",
+ "name": "DC Fire Department Engine Company 2",
+ "osmRef": "way/48041477",
+ "layout": {
+  "xz": [
+   182.3,
+   -200.6
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(40 m) clamped 7-30 m",
+  "footprint": [
+   [
+    22.0,
+    -16.5
+   ],
+   [
+    -22.0,
+    -16.5
+   ],
+   [
+    -21.5,
+    17.0
+   ],
+   [
+    4.5,
+    16.5
+   ],
+   [
+    4.5,
+    -1.5
+   ],
+   [
+    22.0,
+    -2.0
+   ]
+  ],
+  "areaM2": 1131
+ },
+ "podiums": [],
+ "osm": {
+  "name": "DC Fire Department Engine Company 2",
+  "addr:housenumber": "531",
+  "addr:street": "6th Street Northwest",
+  "building": "yes",
+  "amenity": "fire_station"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

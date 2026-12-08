@@ -1,0 +1,71 @@
+{
+ "building": "b667",
+ "name": "Tariff Commission Building",
+ "osmRef": "relation/380772",
+ "layout": {
+  "xz": [
+   130.9,
+   -192.0
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -31.5,
+    42.5
+   ],
+   [
+    32.0,
+    42.5
+   ],
+   [
+    31.5,
+    -43.0
+   ],
+   [
+    -31.5,
+    -43.0
+   ]
+  ],
+  "areaM2": 5408
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Tariff Commission Building",
+  "building": "hotel",
+  "building:levels": "4",
+  "wikidata": "Q5532118"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5532118",
+  "label": "General Post Office",
+  "description": "post office, later hotel, in Washington, D.C.",
+  "architect": [
+   "Robert Mills"
+  ],
+  "style": [
+   "Greek Revival architecture"
+  ],
+  "images": [
+   "Kimpton Hotel Monaco.jpg"
+  ],
+  "commonsCategory": "General Post Office (Washington, D.C.)",
+  "enwiki": "General Post Office (Washington, D.C.)"
+ },
+ "wikipedia": {
+  "title": "General Post Office (Washington, D.C.)",
+  "infoboxImage": "Kimpton Hotel Monaco.jpg",
+  "infobox": {
+   "architect": "Robert Mills (architect) & Thomas U. Walter"
+  },
+  "lead": "The General Post Office, also known as the Tariff Commission Building, is a historic building at 700 F Street NW in Washington, D.C., United States. Built in 1839 to a design by Robert Mills and enlarged in 1866 to a design by Thomas U. Walter, it is an example of Greek Revival architecture. It was designated a US National Historic Landmark in 1971 for its architecture. The building has housed the Hotel Monaco since 2002.",
+  "sections": {
+   "Description": "The former General Post Office building occupies an entire city block in central Washington, bounded by 7th and 8th Streets NW, and E and F Streets NW. Built in two major stages, it is composed of two U-shaped structures surrounding a central courtyard. The southern section, mainly facing E Street, is a marble structure three stories in height, set on a raised basement. Its main facade is nineteen bays wide, with the entrance recessed in an enlarged bay at the center. Bays are articulated by banded piers on the first floor and Corinthian pilasters above. Windows on the second floor are topped by peaked lintels. The northern section has a more elaborate facade fronting F Street, which serves as the main hotel entrance. At its center is a five-bay entrance pavilion, with an arcaded recess above the entrances framed by Corinthian pillars and pilasters. The building's public interior spaces on the south side exhibit characteristics of Robert Mills' design, including barrel-vaulted passageways."
+  }
+ },
+ "heights": {
+  "layout": 16.5
+ }
+}

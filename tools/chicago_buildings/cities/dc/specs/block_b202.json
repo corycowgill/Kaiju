@@ -1,0 +1,48 @@
+{
+ "id": "block_b202",
+ "building": "b202",
+ "name": "301 G Street Southwest",
+ "address": "301 G Street Southwest",
+ "replaces": [
+  "b202"
+ ],
+ "heightM": 40.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#dcd6c8",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     35.5,
+     -11.0
+    ],
+    [
+     -35.0,
+     -11.0
+    ],
+    [
+     -35.0,
+     11.0
+    ],
+    [
+     35.5,
+     11.0
+    ]
+   ],
+   "min": 0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037395"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

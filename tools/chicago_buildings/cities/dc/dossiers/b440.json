@@ -1,0 +1,72 @@
+{
+ "building": "b440",
+ "name": "Baltimore Sun Building",
+ "osmRef": "way/48041564",
+ "layout": {
+  "xz": [
+   -10.4,
+   -213.3
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(44 m) clamped 7-30 m",
+  "footprint": [
+   [
+    9.0,
+    17.0
+   ],
+   [
+    9.0,
+    -17.5
+   ],
+   [
+    -7.5,
+    -17.5
+   ],
+   [
+    -7.5,
+    4.5
+   ],
+   [
+    -9.0,
+    4.5
+   ],
+   [
+    -9.0,
+    17.5
+   ]
+  ],
+  "areaM2": 592
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Baltimore Sun Building",
+  "alt_name": "American Bank Building",
+  "addr:housenumber": "1317",
+  "addr:street": "F Street Northwest",
+  "building": "office",
+  "wikidata": "Q7638214"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7638214",
+  "label": "Sun Building",
+  "description": "historic building in Washington, D.C.",
+  "images": [
+   "Sun Building, DC.jpg"
+  ],
+  "commonsCategory": "Sun Building",
+  "enwiki": "Sun Building"
+ },
+ "wikipedia": {
+  "title": "Sun Building",
+  "infoboxImage": "Sun Building, DC.jpg",
+  "infobox": {
+   "architect": "Alfred B. Mullett"
+  },
+  "lead": "The Sun Building (also known as the Baltimore Sun Building or American Bank Building) is a historic building, located at 1317 F Street, Northwest, Washington, D.C., in the Downtown Washington, D.C. neighborhood."
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

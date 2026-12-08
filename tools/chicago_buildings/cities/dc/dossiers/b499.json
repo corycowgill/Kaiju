@@ -1,0 +1,53 @@
+{
+ "building": "b499",
+ "name": "Washington Marina",
+ "osmRef": "way/48040314",
+ "layout": {
+  "xz": [
+   6.3,
+   132.2
+  ],
+  "heightM": 29.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(29 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -6.0,
+    -23.5
+   ],
+   [
+    -20.0,
+    14.5
+   ],
+   [
+    -14.0,
+    16.5
+   ],
+   [
+    -11.0,
+    7.5
+   ],
+   [
+    10.0,
+    14.5
+   ],
+   [
+    20.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 917
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Washington Marina",
+  "addr:housenumber": "1300",
+  "addr:street": "Maine Avenue Southwest",
+  "building": "yes",
+  "website": "https://www.washingtonmarina.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 29.0
+ }
+}

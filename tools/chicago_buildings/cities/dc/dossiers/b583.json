@@ -1,0 +1,52 @@
+{
+ "building": "b583",
+ "name": "Jessie Taylor Seafood",
+ "osmRef": "way/48040450",
+ "layout": {
+  "xz": [
+   30.0,
+   148.8
+  ],
+  "heightM": 21.0,
+  "levels": 5,
+  "heightSource": "heuristic:block-median(21 m) clamped 7-30 m",
+  "footprint": [
+   [
+    12.0,
+    -13.0
+   ],
+   [
+    8.0,
+    -9.0
+   ],
+   [
+    3.0,
+    -13.0
+   ],
+   [
+    -18.5,
+    7.0
+   ],
+   [
+    -7.5,
+    18.0
+   ],
+   [
+    18.5,
+    -7.0
+   ]
+  ],
+  "areaM2": 509
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Jessie Taylor Seafood",
+  "addr:housenumber": "1100",
+  "addr:street": "Maine Avenue Southwest",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 21.0
+ }
+}

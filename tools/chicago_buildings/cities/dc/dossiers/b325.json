@@ -1,0 +1,135 @@
+{
+ "building": "b325",
+ "name": "Mary W. Jackson NASA Headquarters",
+ "osmRef": "way/48037371",
+ "layout": {
+  "xz": [
+   236.5,
+   112.1
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    60.0,
+    -8.5
+   ],
+   [
+    60.0,
+    -20.0
+   ],
+   [
+    -86.0,
+    -19.5
+   ],
+   [
+    -87.5,
+    -14.5
+   ],
+   [
+    -86.5,
+    20.5
+   ],
+   [
+    84.5,
+    20.5
+   ],
+   [
+    84.5,
+    8.5
+   ],
+   [
+    87.5,
+    7.0
+   ],
+   [
+    87.5,
+    -1.5
+   ],
+   [
+    84.5,
+    -2.0
+   ],
+   [
+    84.5,
+    -12.5
+   ],
+   [
+    78.5,
+    -13.0
+   ],
+   [
+    78.0,
+    -14.5
+   ],
+   [
+    72.0,
+    -14.5
+   ],
+   [
+    71.5,
+    -13.5
+   ],
+   [
+    65.5,
+    -12.5
+   ],
+   [
+    65.5,
+    -8.5
+   ]
+  ],
+  "areaM2": 6748
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mary W. Jackson NASA Headquarters",
+  "alt_name": "Mary W. Jackson National Aeronautics and Space Administration Headquarters",
+  "addr:housenumber": "300",
+  "addr:street": "E Street Southwest",
+  "building": "yes",
+  "building:levels": "9",
+  "wikidata": "Q618673",
+  "wikipedia": "en:NASA Headquarters"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q618673",
+  "label": "Mary W. Jackson NASA Headquarters",
+  "description": "headquarters of NASA in Washington, D.C.",
+  "heightM": [
+   106.92
+  ],
+  "floors": [
+   9
+  ],
+  "year": "1992",
+  "architect": [
+   "Kohn Pedersen Fox"
+  ],
+  "style": [
+   "Art Deco architecture",
+   "postmodern architecture"
+  ],
+  "images": [
+   "NASA HQ Building.jpg"
+  ],
+  "commonsCategory": "NASA Headquarters",
+  "enwiki": "NASA Headquarters"
+ },
+ "wikipedia": {
+  "title": "NASA Headquarters",
+  "infoboxImage": "NASA HQ Building.jpg",
+  "infobox": {
+   "architect": "{{Unbulleted list",
+   "floor_count": "9",
+   "completion_date": "1992"
+  },
+  "lead": "m, named for NASA's second administrator, James E. Webb, hosts agency news conferences and NASA Social events. A lending library, the history office, archives, production facilities for NASA TV, and a NASA gift shop are also located in the building.\nThe building opened in 1992 as Two Independence Square as part of the two-building Independence Square complex, which was designed by Kohn Pedersen Fox. It is owned by South Korean investment firm Hana Asset Management and leased to NASA through 2028.\n insignia]]\nOn June 12, 2019, the street in front of the building was given the honorary name Hidden Figures Way in honor of some of NASA's Black women mathematicians—Katherine Johnson, Dorothy Vaughan, and Mary W. Jackson—who were central figures in the 2016 book Hidden Figures and its film adaptation. On June 24, 2020, NASA administrator Jim Bridenstine announced that the headquarters building had been renamed the Mary W. Jackson NASA Headquarters, after NASA's first Black woman engineer. A ceremony officially renaming the building was held on February 26, 2021.\nIn 2023, NASA opened an exhibit in the lobby, marking the first time the agency welcomed the public into the building. The Earth Information Center exhibit shows how NASA views Earth from space, tracking patterns in air temperature and quality, climate, water levels, and ecosystems, and how these data can help humans understand and address climate change. The entrance to the exhibit also features a large NASA worm sculpture, dedicated in honor of its designers, Bruce Blackburn and Richard Danne, as well as NASA's former art director Robert Schulman.\nNASA's lease on the building expires in August 2028, and the agency has expressed that it plans to move out of the building, looking for a smaller space of approximately ."
+ },
+ "heights": {
+  "layout": 35.5,
+  "wikidata": 106.92
+ }
+}

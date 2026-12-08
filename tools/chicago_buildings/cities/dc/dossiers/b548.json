@@ -1,0 +1,51 @@
+{
+ "building": "b548",
+ "name": "Warder Building",
+ "osmRef": "way/48041541",
+ "layout": {
+  "xz": [
+   108.5,
+   -197.3
+  ],
+  "heightM": 24.5,
+  "levels": 6,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -8.0,
+    -18.5
+   ],
+   [
+    -7.5,
+    18.5
+   ],
+   [
+    6.0,
+    18.5
+   ],
+   [
+    6.0,
+    -4.5
+   ],
+   [
+    8.0,
+    -4.5
+   ],
+   [
+    8.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 537
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Warder Building",
+  "building": "yes",
+  "building:levels": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.5
+ }
+}

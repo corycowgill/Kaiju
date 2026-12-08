@@ -1,0 +1,138 @@
+{
+ "id": "old_city_hall",
+ "building": "b605",
+ "name": "Old City Hall",
+ "address": "",
+ "replaces": [
+  "b605"
+ ],
+ "heightM": 20.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.5,
+     -27.0
+    ],
+    [
+     -10.5,
+     -24.5
+    ],
+    [
+     -23.5,
+     -24.5
+    ],
+    [
+     -23.5,
+     -26.0
+    ],
+    [
+     -38.0,
+     -26.0
+    ],
+    [
+     -38.0,
+     27.0
+    ],
+    [
+     -35.0,
+     27.0
+    ],
+    [
+     -35.0,
+     26.0
+    ],
+    [
+     -23.0,
+     27.0
+    ],
+    [
+     -23.5,
+     7.5
+    ],
+    [
+     -12.5,
+     7.5
+    ],
+    [
+     -12.5,
+     6.5
+    ],
+    [
+     -9.0,
+     6.5
+    ],
+    [
+     -9.0,
+     14.0
+    ],
+    [
+     8.5,
+     14.0
+    ],
+    [
+     8.5,
+     6.5
+    ],
+    [
+     12.0,
+     6.5
+    ],
+    [
+     12.0,
+     8.0
+    ],
+    [
+     23.0,
+     8.0
+    ],
+    [
+     22.5,
+     26.5
+    ],
+    [
+     37.5,
+     27.0
+    ],
+    [
+     37.5,
+     -25.0
+    ],
+    [
+     23.5,
+     -25.5
+    ],
+    [
+     23.5,
+     -24.0
+    ],
+    [
+     11.0,
+     -24.5
+    ],
+    [
+     11.0,
+     -27.0
+    ]
+   ],
+   "min": 0,
+   "top": 20.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040808",
+  "Wikidata Q5283406",
+  "Wikipedia: District of Columbia City Hall"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

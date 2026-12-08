@@ -1,0 +1,72 @@
+{
+ "building": "b436",
+ "name": "Second National Bank",
+ "osmRef": "way/48041516",
+ "layout": {
+  "xz": [
+   -22.0,
+   -233.8
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(43 m) clamped 7-30 m",
+  "footprint": [
+   [
+    7.5,
+    14.5
+   ],
+   [
+    7.0,
+    -15.0
+   ],
+   [
+    -6.0,
+    -14.5
+   ],
+   [
+    -7.0,
+    15.0
+   ]
+  ],
+  "areaM2": 406
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Second National Bank",
+  "building": "yes",
+  "wikidata": "Q7443431"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7443431",
+  "label": "Second National Bank",
+  "description": "office building in Washington, District of Columbia",
+  "year": "1927",
+  "architect": [
+   "Appleton P. Clark, Jr."
+  ],
+  "style": [
+   "Neoclassical architecture",
+   "Renaissance Revival architecture"
+  ],
+  "images": [
+   "Second National Bank (Washington, D.C.).jpg"
+  ],
+  "commonsCategory": "Second National Bank (Washington, D.C.)",
+  "enwiki": "Second National Bank (Washington, D.C.)"
+ },
+ "wikipedia": {
+  "title": "Second National Bank (Washington, D.C.)",
+  "infoboxImage": "Second National Bank Washington, D.C..JPG",
+  "infobox": {
+   "architect": "Appleton P. Clark Jr."
+  },
+  "lead": "The Second National Bank is a historic structure located in Downtown Washington, D.C. It was listed on the National Register of Historic Places in 1994.",
+  "sections": {
+   "Architect": "The building is an example of the flattened neoclassicism that was popular in the 1920s. The exterior of the building is faced with limestone and features bronze infills."
+  }
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

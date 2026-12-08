@@ -1,0 +1,42 @@
+{
+ "building": "b479",
+ "name": "Homewood Suites",
+ "osmRef": "way/398745156",
+ "layout": {
+  "xz": [
+   397.8,
+   248.8
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(49 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -23.5,
+    -14.5
+   ],
+   [
+    -23.5,
+    14.5
+   ],
+   [
+    24.0,
+    13.5
+   ],
+   [
+    24.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 1354
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Homewood Suites",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

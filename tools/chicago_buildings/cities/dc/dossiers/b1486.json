@@ -1,0 +1,44 @@
+{
+ "building": "b1486",
+ "name": "Theatre & Dance Studio",
+ "osmRef": "way/66409221",
+ "layout": {
+  "xz": [
+   -314.6,
+   -238.5
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(13 m) clamped 4-10 m",
+  "footprint": [
+   [
+    -7.5,
+    12.5
+   ],
+   [
+    7.5,
+    12.5
+   ],
+   [
+    7.5,
+    -12.0
+   ],
+   [
+    -7.5,
+    -12.0
+   ]
+  ],
+  "areaM2": 368
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Theatre & Dance Studio",
+  "addr:housenumber": "2131",
+  "addr:street": "G Street Northwest",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

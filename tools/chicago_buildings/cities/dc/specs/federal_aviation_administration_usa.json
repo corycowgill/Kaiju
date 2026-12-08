@@ -1,0 +1,51 @@
+{
+ "id": "federal_aviation_administration_usa",
+ "building": "b544",
+ "name": "Federal Aviation Administration (USA)",
+ "address": "600 Independence Avenue Southwest",
+ "replaces": [
+  "b544"
+ ],
+ "heightM": 24.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#d9d0bc",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -66.0,
+     15.0
+    ],
+    [
+     66.0,
+     15.0
+    ],
+    [
+     66.0,
+     -15.0
+    ],
+    [
+     -66.0,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 24.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037641",
+  "Wikidata Q139173535"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

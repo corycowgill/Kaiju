@@ -1,0 +1,62 @@
+{
+ "building": "b637",
+ "name": "Gelman Library",
+ "osmRef": "way/66409261",
+ "layout": {
+  "xz": [
+   -318.5,
+   -248.1
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "heuristic:block-median(17 m) clamped 7-40 m",
+  "footprint": [
+   [
+    26.5,
+    -26.0
+   ],
+   [
+    -26.5,
+    -26.5
+   ],
+   [
+    -26.5,
+    26.0
+   ],
+   [
+    26.5,
+    26.5
+   ]
+  ],
+  "areaM2": 2782
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Gelman Library",
+  "addr:housenumber": "2130",
+  "addr:street": "H Street Northwest",
+  "building": "civic",
+  "wikidata": "Q5530482",
+  "website": "https://library.gwu.edu/",
+  "amenity": "library"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5530482",
+  "label": "Gelman Library",
+  "description": "main academic library of George Washington University",
+  "images": [
+   "Gelman GWU Air.JPG"
+  ],
+  "commonsCategory": "Gelman Library",
+  "enwiki": "Gelman Library"
+ },
+ "wikipedia": {
+  "title": "Gelman Library",
+  "infoboxImage": "Gelman Library - George Washington University (53844539736).jpg",
+  "lead": "The Estelle and Melvin Gelman Library, more commonly known as Gelman Library, is the main library of George Washington University, and is located on its Foggy Bottom campus, at the corner of 22nd and H Streets. Along with the Eckles Library at the Mount Vernon Campus and the library at the George Washington University Virginia Campus, it is one of three major libraries of George Washington University. The Himmelfarb Health Sciences Library and the Jacob Burns Law Library also serve the university. The Gelman Library is a member of the Washington Research Library Consortium and the Association of Research Libraries.\n\nThe 7-story library was built in 1973 and was renamed the Gelman Library in 1980 after a contribution from the estate of Melvin Gelman, a local real estate developer and alumnus of the university. In 2010, after his wife, Estelle Gelman, died, the library was renamed Estelle and Melvin Gelman Library.\n\nFor most of the year, parts of the library are open 24 hours per day, seven days per week for use by students, faculty, and staff.\n\nIt contains over two million volumes.\n\nIt is constructed in the Brutalist architectural style. It features a concrete façade punctuated by windows that are divided by projecting vertical slabs.\n\nThe ground level contains a Starbucks."
+ },
+ "heights": {
+  "layout": 16.5
+ }
+}

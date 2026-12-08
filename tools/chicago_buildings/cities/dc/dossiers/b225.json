@@ -1,0 +1,67 @@
+{
+ "building": "b225",
+ "name": "Union Station Parking Garage",
+ "osmRef": "way/67100619",
+ "layout": {
+  "xz": [
+   410.1,
+   -246.6
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(43 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -77.0,
+    72.5
+   ],
+   [
+    26.0,
+    101.0
+   ],
+   [
+    31.0,
+    82.5
+   ],
+   [
+    33.5,
+    83.5
+   ],
+   [
+    75.5,
+    -66.0
+   ],
+   [
+    -6.5,
+    -88.5
+   ],
+   [
+    -4.5,
+    -95.5
+   ],
+   [
+    -9.5,
+    -97.0
+   ],
+   [
+    -11.5,
+    -90.0
+   ],
+   [
+    -30.0,
+    -95.5
+   ]
+  ],
+  "areaM2": 19044
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Union Station Parking Garage",
+  "building": "yes",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

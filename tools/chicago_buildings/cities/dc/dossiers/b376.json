@@ -1,0 +1,76 @@
+{
+ "building": "b376",
+ "name": "",
+ "osmRef": "way/48037644",
+ "layout": {
+  "xz": [
+   197.9,
+   56.5
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    4.5,
+    -1.5
+   ],
+   [
+    4.5,
+    -53.0
+   ],
+   [
+    -28.0,
+    -53.0
+   ],
+   [
+    -28.5,
+    -1.5
+   ],
+   [
+    -21.0,
+    -1.5
+   ],
+   [
+    -21.0,
+    7.0
+   ],
+   [
+    -28.0,
+    5.0
+   ],
+   [
+    -28.0,
+    33.0
+   ],
+   [
+    28.5,
+    53.0
+   ],
+   [
+    28.5,
+    25.5
+   ],
+   [
+    -2.0,
+    14.5
+   ],
+   [
+    -2.0,
+    -1.5
+   ]
+  ],
+  "areaM2": 3493
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "500",
+  "addr:street": "C Street Southwest",
+  "building": "yes",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

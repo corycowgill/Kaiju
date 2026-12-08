@@ -1,0 +1,129 @@
+{
+ "building": "b150",
+ "name": "Hotel Washington",
+ "osmRef": "way/48041529",
+ "layout": {
+  "xz": [
+   -55.9,
+   -197.6
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    20.5,
+    -32.5
+   ],
+   [
+    -20.5,
+    -32.5
+   ],
+   [
+    -20.5,
+    24.5
+   ],
+   [
+    3.0,
+    32.5
+   ],
+   [
+    9.0,
+    15.0
+   ],
+   [
+    -2.0,
+    11.0
+   ],
+   [
+    -1.5,
+    6.0
+   ],
+   [
+    9.5,
+    5.5
+   ],
+   [
+    9.5,
+    8.0
+   ],
+   [
+    14.0,
+    7.5
+   ],
+   [
+    14.0,
+    -3.0
+   ],
+   [
+    16.0,
+    -3.0
+   ],
+   [
+    16.0,
+    -6.0
+   ],
+   [
+    14.5,
+    -6.0
+   ],
+   [
+    14.5,
+    -7.5
+   ],
+   [
+    -3.5,
+    -7.5
+   ],
+   [
+    -3.5,
+    -14.5
+   ],
+   [
+    20.5,
+    -14.5
+   ]
+  ],
+  "areaM2": 1894
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hotel Washington",
+  "addr:housenumber": "515",
+  "addr:street": "15th Street Northwest",
+  "building": "hotel",
+  "building:levels": "11",
+  "wikidata": "Q15225890",
+  "website": "https://www.thehotelwashington.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q15225890",
+  "label": "Hotel Washington",
+  "description": "hotel in Washington, D.C., United States",
+  "architect": [
+   "Carrère and Hastings"
+  ],
+  "style": [
+   "Beaux-Arts"
+  ],
+  "images": [
+   "Washington Hotel HDR.jpg",
+   "Hotel Washington - November 2023.jpg"
+  ],
+  "commonsCategory": "Hotel Washington",
+  "enwiki": "Hotel Washington (Washington, D.C.)"
+ },
+ "wikipedia": {
+  "title": "Hotel Washington (Washington, D.C.)",
+  "infoboxImage": "Hotel Washington - November 2023.jpg",
+  "infobox": {
+   "architect": "Carrère and Hastings"
+  },
+  "lead": "The Hotel Washington is a historic hotel located at 515 15th Street NW (between Pennsylvania Avenue and F Street) in downtown Washington, D.C."
+ },
+ "heights": {
+  "layout": 43.5
+ }
+}

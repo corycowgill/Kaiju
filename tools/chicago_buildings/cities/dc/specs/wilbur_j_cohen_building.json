@@ -1,0 +1,114 @@
+{
+ "id": "wilbur_j_cohen_building",
+ "building": "b581",
+ "name": "Wilbur J. Cohen Building",
+ "address": "",
+ "replaces": [
+  "b581"
+ ],
+ "heightM": 21.76,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a6850",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     82.74,
+     -51.19
+    ],
+    [
+     82.43,
+     50.91
+    ],
+    [
+     66.45,
+     50.86
+    ],
+    [
+     66.32,
+     12.83
+    ],
+    [
+     53.08,
+     12.88
+    ],
+    [
+     53.16,
+     50.78
+    ],
+    [
+     -50.98,
+     50.73
+    ],
+    [
+     -51.08,
+     14.97
+    ],
+    [
+     -65.99,
+     15.01
+    ],
+    [
+     -65.89,
+     50.81
+    ],
+    [
+     -82.27,
+     50.9
+    ],
+    [
+     -82.86,
+     -50.8
+    ],
+    [
+     -65.48,
+     -50.9
+    ],
+    [
+     -65.4,
+     -25.22
+    ],
+    [
+     -52.1,
+     -25.26
+    ],
+    [
+     -52.17,
+     -51.01
+    ],
+    [
+     53.84,
+     -51.29
+    ],
+    [
+     53.91,
+     -26.88
+    ],
+    [
+     66.16,
+     -26.91
+    ],
+    [
+     66.09,
+     -51.25
+    ]
+   ],
+   "min": 0.0,
+   "top": 21.76
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/535720704",
+  "Wikidata Q7550822",
+  "Wikipedia: Wilbur J. Cohen Federal Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

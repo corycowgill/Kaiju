@@ -1,0 +1,77 @@
+{
+ "building": "b345",
+ "name": "United Unions",
+ "osmRef": "way/65780765",
+ "layout": {
+  "xz": [
+   -190.6,
+   -170.3
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    19.5,
+    -18.5
+   ],
+   [
+    -19.5,
+    -18.5
+   ],
+   [
+    -19.5,
+    -14.0
+   ],
+   [
+    -27.5,
+    -14.0
+   ],
+   [
+    -27.5,
+    14.0
+   ],
+   [
+    -19.5,
+    14.0
+   ],
+   [
+    -19.5,
+    18.0
+   ],
+   [
+    19.5,
+    18.0
+   ],
+   [
+    19.5,
+    14.0
+   ],
+   [
+    28.0,
+    14.0
+   ],
+   [
+    28.0,
+    -14.0
+   ],
+   [
+    19.5,
+    -14.0
+   ]
+  ],
+  "areaM2": 1886
+ },
+ "podiums": [],
+ "osm": {
+  "name": "United Unions",
+  "addr:housenumber": "1750",
+  "addr:street": "New York Avenue Northwest",
+  "building": "office",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

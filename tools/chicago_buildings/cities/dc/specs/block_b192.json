@@ -1,0 +1,88 @@
+{
+ "id": "block_b192",
+ "building": "b192",
+ "name": "575 7th Street Northwest",
+ "address": "575 7th Street Northwest",
+ "replaces": [
+  "b192"
+ ],
+ "heightM": 39.87,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e3ddd0",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     45.5,
+     -42.0
+    ],
+    [
+     -45.5,
+     -41.5
+    ],
+    [
+     -45.5,
+     42.0
+    ],
+    [
+     -28.5,
+     42.0
+    ],
+    [
+     -28.5,
+     33.0
+    ],
+    [
+     -9.5,
+     33.0
+    ],
+    [
+     -9.0,
+     19.0
+    ],
+    [
+     -6.0,
+     19.0
+    ],
+    [
+     -6.0,
+     -3.0
+    ],
+    [
+     1.5,
+     -3.0
+    ],
+    [
+     1.5,
+     5.5
+    ],
+    [
+     40.0,
+     5.5
+    ],
+    [
+     40.0,
+     6.5
+    ],
+    [
+     45.5,
+     6.5
+    ]
+   ],
+   "min": 0,
+   "top": 39.87
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041316"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

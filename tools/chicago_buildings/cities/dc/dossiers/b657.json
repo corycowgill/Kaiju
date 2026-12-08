@@ -1,0 +1,100 @@
+{
+ "building": "b657",
+ "name": "Concordia United Church of Christ and Rectory",
+ "osmRef": "relation/9457285",
+ "layout": {
+  "xz": [
+   -253.2,
+   -222.4
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "heuristic:block-median(17 m) clamped 7-30 m",
+  "footprint": [
+   [
+    2.0,
+    6.5
+   ],
+   [
+    2.0,
+    -17.5
+   ],
+   [
+    -8.0,
+    -17.5
+   ],
+   [
+    -9.5,
+    -20.0
+   ],
+   [
+    -13.0,
+    -20.0
+   ],
+   [
+    -14.5,
+    -19.0
+   ],
+   [
+    -13.0,
+    -13.0
+   ],
+   [
+    -14.5,
+    2.5
+   ],
+   [
+    -13.0,
+    3.5
+   ],
+   [
+    -12.5,
+    20.0
+   ],
+   [
+    14.5,
+    20.5
+   ],
+   [
+    15.0,
+    6.5
+   ]
+  ],
+  "areaM2": 766
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Concordia United Church of Christ and Rectory",
+  "addr:housenumber": "1920",
+  "addr:street": "G Street Northwest",
+  "building": "church",
+  "start_date": "1932",
+  "wikidata": "Q5158961",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5158961",
+  "label": "Concordia German Evangelical Church and Rectory",
+  "description": "church in D.C., United States",
+  "style": [
+   "Renaissance Revival architecture"
+  ],
+  "images": [
+   "Concordia German Evangelical Church and Rectory aka United Church.JPG"
+  ],
+  "commonsCategory": "Concordia United Church of Christ (Washington, D.C.)",
+  "enwiki": "Concordia German Evangelical Church and Rectory"
+ },
+ "wikipedia": {
+  "title": "Concordia German Evangelical Church and Rectory",
+  "infoboxImage": "Concordia German Evangelical Church aka Concordia United Church of Christ in Washington DC.jpg",
+  "infobox": {
+   "architect": "Paul SchulzeAlbert Goenner"
+  },
+  "lead": "Concordia German Evangelical Church and Rectory, also known as Concordia United Church of Christ and Rectory, is a historic church in Northwest, Washington, D.C. Concordia Church has been located in Foggy Bottom on the corner of G and 20th streets since 1833. The parsonage was built in 1885. The church building, located directly west of the parsonage, was dedicated May 15, 1892, and remains mostly in its original state. To the rear of the church, on its southern end, a three-bay Sunday School was added in 1899 and reconstructed in 1932. Founded as Concordia German Evangelical United Church, the congregation is now known as The United Church. It is a member congregation of the United Church of Christ and the United Methodist Church. It continues to offer German language services and events today, as well as in English.\n\nIt is significant both historically and architecturally. The two buildings stand on a site that was in continuous ownership of the German congregation that built them since the late eighteenth century when the area was known as Funkstown or Hamburg, an early settlement that predated the founding of Washington. The church design is an example of late-nineteenth-century eclectic Victorian architecture.\n\nIts current building was built in 1885–1891 and added to the National Register of Historic Places in 1978."
+ },
+ "heights": {
+  "layout": 16.5
+ }
+}

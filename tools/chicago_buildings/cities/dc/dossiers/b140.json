@@ -1,0 +1,60 @@
+{
+ "building": "b140",
+ "name": "",
+ "osmRef": "way/1044603848",
+ "layout": {
+  "xz": [
+   123.0,
+   221.2
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -38.0,
+    11.0
+   ],
+   [
+    -38.0,
+    15.0
+   ],
+   [
+    -16.0,
+    37.0
+   ],
+   [
+    -13.0,
+    37.5
+   ],
+   [
+    37.5,
+    -11.5
+   ],
+   [
+    38.0,
+    -14.5
+   ],
+   [
+    16.0,
+    -37.5
+   ],
+   [
+    13.0,
+    -38.0
+   ]
+  ],
+  "areaM2": 2708
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "680",
+  "addr:street": "Maine Avenue Southwest",
+  "building": "office",
+  "building:levels": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5
+ }
+}

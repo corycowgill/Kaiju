@@ -1,0 +1,68 @@
+{
+ "id": "john_a_wilson_building",
+ "building": "b620",
+ "name": "John A. Wilson Building",
+ "address": "1350 Pennsylvania Avenue Northwest",
+ "replaces": [
+  "b620"
+ ],
+ "heightM": 18.1356,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c9b7a0",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -6.5,
+     -30.0
+    ],
+    [
+     -6.5,
+     -29.0
+    ],
+    [
+     -37.0,
+     -29.5
+    ],
+    [
+     -37.0,
+     29.5
+    ],
+    [
+     37.5,
+     30.0
+    ],
+    [
+     37.5,
+     -29.0
+    ],
+    [
+     7.5,
+     -29.0
+    ],
+    [
+     7.5,
+     -30.0
+    ]
+   ],
+   "min": 0,
+   "top": 18.1356
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66418778",
+  "Wikidata Q3180858",
+  "Wikipedia: John A. Wilson Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

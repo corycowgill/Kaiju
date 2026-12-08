@@ -1,0 +1,278 @@
+{
+ "building": "b824",
+ "name": "President's Guest House",
+ "osmRef": "way/892200618",
+ "layout": {
+  "xz": [
+   -147.6,
+   -244.8
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:parts",
+  "footprint": [
+   [
+    33.0,
+    -1.5
+   ],
+   [
+    11.0,
+    -1.0
+   ],
+   [
+    11.0,
+    -15.5
+   ],
+   [
+    -2.5,
+    -15.5
+   ],
+   [
+    -2.5,
+    -0.5
+   ],
+   [
+    -31.5,
+    -1.5
+   ],
+   [
+    -31.5,
+    -3.5
+   ],
+   [
+    -33.5,
+    -3.5
+   ],
+   [
+    -33.0,
+    10.0
+   ],
+   [
+    -30.5,
+    10.0
+   ],
+   [
+    -30.5,
+    12.0
+   ],
+   [
+    3.5,
+    11.5
+   ],
+   [
+    3.5,
+    15.0
+   ],
+   [
+    12.0,
+    15.0
+   ],
+   [
+    12.0,
+    16.0
+   ],
+   [
+    33.5,
+    15.5
+   ]
+  ],
+  "areaM2": 1162
+ },
+ "podiums": [],
+ "osm": {
+  "name": "President's Guest House",
+  "alt_name": "Blair House",
+  "building": "yes",
+  "wikidata": "Q881182",
+  "wikipedia": "en:President's Guest House"
+ },
+ "parts": [
+  {
+   "osm": "way/66420122",
+   "poly": [
+    [
+     -16.66,
+     -0.55
+    ],
+    [
+     -16.55,
+     11.84
+    ],
+    [
+     -30.31,
+     11.98
+    ],
+    [
+     -30.33,
+     9.8
+    ],
+    [
+     -32.97,
+     9.82
+    ],
+    [
+     -33.01,
+     5.16
+    ],
+    [
+     -33.46,
+     5.18
+    ],
+    [
+     -33.54,
+     -3.42
+    ],
+    [
+     -31.3,
+     -3.43
+    ],
+    [
+     -31.28,
+     -1.56
+    ],
+    [
+     -16.68,
+     -1.69
+    ]
+   ],
+   "top": 10.8,
+   "min": 0.0,
+   "areaM2": 224,
+   "roof_shape": "gabled",
+   "roof_levels": "1",
+   "name": "Lee House"
+  },
+  {
+   "osm": "way/66420098",
+   "poly": [
+    [
+     -2.62,
+     11.72
+    ],
+    [
+     -16.55,
+     11.84
+    ],
+    [
+     -16.66,
+     -0.55
+    ],
+    [
+     -2.74,
+     -0.68
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 173,
+   "name": "Blair House"
+  },
+  {
+   "osm": "way/66420136",
+   "poly": [
+    [
+     20.01,
+     -1.29
+    ],
+    [
+     33.2,
+     -1.41
+    ],
+    [
+     33.36,
+     15.57
+    ],
+    [
+     11.87,
+     15.77
+    ],
+    [
+     11.86,
+     14.76
+    ],
+    [
+     3.64,
+     14.84
+    ],
+    [
+     3.6,
+     11.67
+    ],
+    [
+     -2.62,
+     11.72
+    ],
+    [
+     -2.74,
+     -0.68
+    ],
+    [
+     -2.87,
+     -14.66
+    ],
+    [
+     -2.53,
+     -14.67
+    ],
+    [
+     -2.53,
+     -15.47
+    ],
+    [
+     10.81,
+     -15.6
+    ],
+    [
+     10.94,
+     -1.22
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 773
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 10.8,
+ "wikidata": {
+  "id": "Q881182",
+  "label": "Blair House",
+  "description": "U.S. presidential guest house in Washington, D.C.",
+  "floors": [
+   4
+  ],
+  "year": "1989",
+  "style": [
+   "Federal architecture",
+   "Victorian architecture"
+  ],
+  "material": [
+   "brick"
+  ],
+  "images": [
+   "President's Guest House.jpg"
+  ],
+  "commonsCategory": "Blair House",
+  "enwiki": "Blair House"
+ },
+ "wikipedia": {
+  "title": "Blair House",
+  "infoboxImage": "President's Guest House.jpg",
+  "infobox": {
+   "architect": "| architecture_firm = Mendel, Mesick, Cohen, Waite, Hall Architects (1982 merger of four existing structures)",
+   "architecture_firm": "Mendel, Mesick, Cohen, Waite, Hall Architects (1982 merger of four existing structures)",
+   "architectural_style": "{{unbulleted list|Federal (Blair House and Lee House)",
+   "floor_count": "4",
+   "completion_date": "1989",
+   "material": "Brick and stucco"
+  },
+  "lead": "Blair House, also known as The President's Guest House, is an official residence in Washington, D.C., the capital of the United States. The President's Guest House has been called \"the world's most exclusive hotel\" because it is primarily used as a state guest house to host visiting dignitaries and other guests of the president. Parts of the historic complex have been used for an official residence since the 1940s.\n\nLocated diagonally across Pennsylvania Avenue from the White House, it is a complex of four formerly separate homes, Blair House, Lee House, Peter Parker House, and 704 Jackson Place. Major renovations of these 19th-century residences between the 1950s and 1980s joined the homes together. It now has 14 guest bedrooms and at is larger than the Executive Residence of the White House. Blair House is one of several residences owned by the United States government for use by the president and vice president of the United States; other such residences include the White House, Camp David, One Observatory Circle, the Presidential Townhouse, and Trowbridge House.\n\nPresident Harry S. Truman and his family lived in the original Blair House from late November 1948 to March 27, 1952, during the White House Reconstruction. Truman survived a 1950 assassination attempt at Blair House. It is one of only seven houses to serve as the presidential residence in the history of the United States, and one of only three along with the White House and The Octagon House that still stand.",
+  "sections": {
+   "Unification of Blair–Lee House with Jackson Place buildings": "of South Korea (left) hosts a 2013 meeting with World Bank leaders in the President's Guest House.]]\nCongress appropriated $9.7 million in the early 1980s for the property's further renovation and improvement. Federally appropriated funds were augmented with $5 million in private donations. The Jackson Place properties were internally combined into a single building and then merged with Blair–Lee House by way of a connecting structure occupying the alleyway that had separated them. The renovation and merger of the four properties resulted in their closure from 1982 through 1988."
+  }
+ },
+ "heights": {
+  "layout": 13.0,
+  "parts": 10.8
+ }
+}

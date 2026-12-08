@@ -1,0 +1,43 @@
+{
+ "building": "b568",
+ "name": "Ellipse Visitor Pavilion",
+ "osmRef": "way/66419018",
+ "layout": {
+  "xz": [
+   -83.2,
+   -151.6
+  ],
+  "heightM": 24.0,
+  "levels": 6,
+  "heightSource": "heuristic:block-median(24 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -1.0,
+    -15.5
+   ],
+   [
+    -15.0,
+    -3.5
+   ],
+   [
+    1.0,
+    15.5
+   ],
+   [
+    15.0,
+    3.0
+   ]
+  ],
+  "areaM2": 458
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Ellipse Visitor Pavilion",
+  "building": "yes",
+  "tourism": "information"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.0
+ }
+}

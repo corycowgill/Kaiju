@@ -1,0 +1,64 @@
+{
+ "id": "town_square_towers",
+ "building": "b301",
+ "name": "Town Square Towers",
+ "address": "700 7th Street Southwest",
+ "replaces": [
+  "b301"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b99474",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     12.5,
+     90.0
+    ],
+    [
+     12.5,
+     -89.5
+    ],
+    [
+     -10.5,
+     -89.5
+    ],
+    [
+     -10.5,
+     -9.5
+    ],
+    [
+     -12.0,
+     -9.5
+    ],
+    [
+     -12.0,
+     10.0
+    ],
+    [
+     -10.5,
+     10.0
+    ],
+    [
+     -10.5,
+     90.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037555"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

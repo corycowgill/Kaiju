@@ -1,0 +1,45 @@
+{
+ "building": "b670",
+ "name": "Capitol Hill Office Building",
+ "osmRef": "way/48040008",
+ "layout": {
+  "xz": [
+   423.9,
+   79.3
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    14.0,
+    -11.0
+   ],
+   [
+    -13.5,
+    -11.0
+   ],
+   [
+    -13.5,
+    11.5
+   ],
+   [
+    14.0,
+    11.0
+   ]
+  ],
+  "areaM2": 612
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Capitol Hill Office Building",
+  "addr:housenumber": "412",
+  "addr:street": "1st Street Southeast",
+  "building": "office",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

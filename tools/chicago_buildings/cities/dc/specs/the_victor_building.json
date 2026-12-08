@@ -1,0 +1,50 @@
+{
+ "id": "the_victor_building",
+ "building": "b338",
+ "name": "The Victor Building",
+ "address": "750 9th Street Northwest",
+ "replaces": [
+  "b338"
+ ],
+ "heightM": 33.53,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c9b7a0",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.0,
+     -32.0
+    ],
+    [
+     -26.0,
+     32.0
+    ],
+    [
+     26.0,
+     32.0
+    ],
+    [
+     26.0,
+     -32.0
+    ]
+   ],
+   "min": 0,
+   "top": 33.53
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041503"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

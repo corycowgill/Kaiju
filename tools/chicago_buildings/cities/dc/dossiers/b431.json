@@ -1,0 +1,41 @@
+{
+ "building": "b431",
+ "name": "",
+ "osmRef": "way/48041444",
+ "layout": {
+  "xz": [
+   134.7,
+   -253.1
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(33 m) clamped 7-30 m",
+  "footprint": [
+   [
+    15.0,
+    -16.0
+   ],
+   [
+    -15.0,
+    -16.0
+   ],
+   [
+    -15.0,
+    15.5
+   ],
+   [
+    15.0,
+    16.0
+   ]
+  ],
+  "areaM2": 952
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

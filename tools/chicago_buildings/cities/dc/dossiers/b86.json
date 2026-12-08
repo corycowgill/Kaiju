@@ -1,0 +1,44 @@
+{
+ "building": "b86",
+ "name": "",
+ "osmRef": "way/66420043",
+ "layout": {
+  "xz": [
+   -183.4,
+   -274.6
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -36.5,
+    9.0
+   ],
+   [
+    36.0,
+    9.0
+   ],
+   [
+    36.0,
+    -9.0
+   ],
+   [
+    -36.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 1305
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1717",
+  "addr:street": "H Street Northwest",
+  "building": "office",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

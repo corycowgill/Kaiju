@@ -1,0 +1,55 @@
+{
+ "id": "block_b422",
+ "building": "b422",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b422"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.0,
+     -20.5
+    ],
+    [
+     -6.0,
+     -20.5
+    ],
+    [
+     -5.5,
+     16.0
+    ],
+    [
+     -7.0,
+     16.0
+    ],
+    [
+     -7.0,
+     21.0
+    ],
+    [
+     6.0,
+     19.5
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041350"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

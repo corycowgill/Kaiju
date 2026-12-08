@@ -1,0 +1,150 @@
+{
+ "building": "b543",
+ "name": "General Services Administration",
+ "osmRef": "relation/1024428",
+ "layout": {
+  "xz": [
+   -217.8,
+   -191.9
+  ],
+  "heightM": 24.5,
+  "levels": 6,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    43.0,
+    -59.5
+   ],
+   [
+    43.0,
+    -59.0
+   ],
+   [
+    -43.0,
+    -59.0
+   ],
+   [
+    -43.5,
+    -60.0
+   ],
+   [
+    -62.0,
+    -59.5
+   ],
+   [
+    -62.0,
+    -41.0
+   ],
+   [
+    -60.5,
+    -41.0
+   ],
+   [
+    -60.0,
+    40.0
+   ],
+   [
+    -62.0,
+    41.0
+   ],
+   [
+    -62.0,
+    60.0
+   ],
+   [
+    -44.0,
+    60.0
+   ],
+   [
+    -42.5,
+    58.0
+   ],
+   [
+    -10.0,
+    58.0
+   ],
+   [
+    -9.0,
+    60.0
+   ],
+   [
+    8.0,
+    60.0
+   ],
+   [
+    9.5,
+    58.0
+   ],
+   [
+    42.0,
+    58.0
+   ],
+   [
+    43.5,
+    60.0
+   ],
+   [
+    60.5,
+    60.0
+   ],
+   [
+    62.0,
+    59.0
+   ],
+   [
+    62.0,
+    41.0
+   ],
+   [
+    61.0,
+    40.0
+   ],
+   [
+    62.0,
+    -59.5
+   ],
+   [
+    60.5,
+    -60.5
+   ]
+  ],
+  "areaM2": 14460
+ },
+ "podiums": [],
+ "osm": {
+  "name": "General Services Administration",
+  "addr:housenumber": "1800",
+  "addr:street": "F Street Northwest",
+  "building": "yes",
+  "building:levels": "6",
+  "wikidata": "Q7889904",
+  "wikipedia": "en:United States General Services Administration Building",
+  "website": "https://www.gsa.gov/real-estate/gsa-properties/visiting-public-buildings/general-services-administration-headquarters-building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7889904",
+  "label": "United States General Services Administration Building",
+  "description": "office building in Washington, D.C., United States of America",
+  "year": "1917",
+  "images": [
+   "United States General Services Administration Building - Washington, D.C.jpg"
+  ],
+  "commonsCategory": "United States General Services Administration Building",
+  "enwiki": "United States General Services Administration Building"
+ },
+ "wikipedia": {
+  "title": "United States General Services Administration Building",
+  "infoboxImage": "United States General Services Administration Building - Washington, D.C.jpg",
+  "infobox": {
+   "architect": "Charles Butler; Office of the Supervising Architect"
+  },
+  "lead": "The U.S. General Services Administration Building is a historic office building and the headquarters of General Services Administration (GSA) located at 1800 F Street Northwest in Washington, D.C. Designed by Charles Butler in the neoclassical style, it was built between 1915 and 1917 and originally housed offices of the United States Department of the Interior. The building has a facade of Indiana limestone, with an E-shaped plan allowing for open courtyards, and a carved stone eagle and limestone panels designed by Ernest C. Bairstow. An oak-paneled Administrator's Suite is inside.\n\nIn 1935, the building underwent alterations with the construction of a seventh floor and the installation of air-conditioning. The Department of the Interior departed between 1937 and 1939, and the Federal Works Administration became the primary tenant. The GSA was established in 1949, absorbing the activities and offices of the Federal Works Administration. The building was listed in the National Register of Historic Places in 1976, and a renovation took place between 1999 and 2002.",
+  "sections": {
+   "Architecture": "The U.S. General Services Administration Building, the first government building designed for the specific needs of a designated federal department, was the first federal building to use limestone facing and one of the first buildings in Washington, DC constructed of steel framing. It fills the entire city block between E, F, Eighteenth and Nineteenth Streets.\nThe site was thought by some Congressional representatives to be a poor location for a major federal building due to its distance from Capitol Hill. One Congressman stated in 1913, \"Every time we build one of these buildings, we get them farther and farther out, after a while they will go to the city limits...it is not a good business policy to scatter these buildings everywhere.\nThe building was designed in an \"E-shaped\" configuration, creating open courtyards that provided maximum exposure to natural light and cooling breezes for all offices. This design resulted in glass covering fifty percent of the total wall surface on the street elevations and seventy percent of the total wall surface on the courtyard elevations. The facade was originally to have been built of brick, but substantial cost-savings measures undertaken during construction permitted the use of Indiana limestone for all of the building's exterior.\nA large building, its exterior is presented without undue ornamentation. The major exterior decorative element is the centrally located F Street entrance. Pilasters and a modillioned cornice frame each of the"
+  }
+ },
+ "heights": {
+  "layout": 24.5
+ }
+}

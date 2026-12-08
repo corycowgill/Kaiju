@@ -1,0 +1,83 @@
+{
+ "building": "b447",
+ "name": "",
+ "osmRef": "way/48041608",
+ "layout": {
+  "xz": [
+   98.1,
+   -212.5
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -11.0,
+    -2.5
+   ],
+   [
+    -10.5,
+    -14.5
+   ],
+   [
+    -21.0,
+    -14.5
+   ],
+   [
+    -20.5,
+    14.5
+   ],
+   [
+    20.5,
+    14.5
+   ],
+   [
+    20.0,
+    -2.5
+   ]
+  ],
+  "areaM2": 817
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "901",
+  "addr:street": "F Street Northwest",
+  "building": "yes",
+  "wikidata": "Q6309927"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6309927",
+  "label": "The Gallup Building",
+  "description": "post–American Civil War fraternal and commercial building in Washington, DC",
+  "floors": [
+   4,
+   8
+  ],
+  "year": "1870",
+  "architect": [
+   "Adolf Cluss"
+  ],
+  "material": [
+   "brick",
+   "cast iron"
+  ],
+  "images": [
+   "Old Masonic Temple - F Street NW.jpg",
+   "Lansburgh-furniture-building.jpg"
+  ],
+  "commonsCategory": "Lansburgh Building",
+  "enwiki": "Julius Lansburgh Furniture Co., Inc."
+ },
+ "wikipedia": {
+  "title": "Julius Lansburgh Furniture Co., Inc.",
+  "infoboxImage": "Old Masonic Temple - F Street NW.jpg",
+  "infobox": {
+   "architect": "Adolf Cluss, Kammerheuber"
+  },
+  "lead": "Julius Lansburgh Furniture Co., Inc., also known as the Old Masonic Temple, is an historic building at 901 F Street, Northwest, Washington, D.C., in the Penn Quarter neighborhood."
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

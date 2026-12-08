@@ -1,0 +1,61 @@
+{
+ "building": "b301",
+ "name": "Town Square Towers",
+ "osmRef": "way/48037555",
+ "layout": {
+  "xz": [
+   146.7,
+   170.6
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    12.5,
+    90.0
+   ],
+   [
+    12.5,
+    -89.5
+   ],
+   [
+    -10.5,
+    -89.5
+   ],
+   [
+    -10.5,
+    -9.5
+   ],
+   [
+    -12.0,
+    -9.5
+   ],
+   [
+    -12.0,
+    10.0
+   ],
+   [
+    -10.5,
+    10.0
+   ],
+   [
+    -10.5,
+    90.0
+   ]
+  ],
+  "areaM2": 4158
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Town Square Towers",
+  "addr:housenumber": "700",
+  "addr:street": "7th Street Southwest",
+  "building": "residential",
+  "building:levels": "9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

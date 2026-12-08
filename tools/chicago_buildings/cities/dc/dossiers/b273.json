@@ -1,0 +1,79 @@
+{
+ "building": "b273",
+ "name": "Tejjy Inc.- Building Information Modeling Services in USA",
+ "osmRef": "way/67260273",
+ "layout": {
+  "xz": [
+   409.8,
+   242.7
+  ],
+  "heightM": 36.5,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    23.0,
+    20.5
+   ],
+   [
+    23.5,
+    -41.5
+   ],
+   [
+    -23.5,
+    -41.5
+   ],
+   [
+    -23.5,
+    20.5
+   ],
+   [
+    -22.5,
+    20.5
+   ],
+   [
+    -22.5,
+    22.0
+   ],
+   [
+    -23.5,
+    22.0
+   ],
+   [
+    -23.5,
+    41.5
+   ],
+   [
+    23.0,
+    41.5
+   ],
+   [
+    23.0,
+    22.5
+   ],
+   [
+    22.0,
+    22.5
+   ],
+   [
+    22.0,
+    20.5
+   ]
+  ],
+  "areaM2": 3872
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Tejjy Inc.- Building Information Modeling Services in USA",
+  "addr:housenumber": "80",
+  "addr:street": "M Street Southeast",
+  "building": "yes",
+  "height": "36.57",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 36.5,
+  "osm": 36.57
+ }
+}

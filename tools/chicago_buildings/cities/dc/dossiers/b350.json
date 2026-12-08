@@ -1,0 +1,178 @@
+{
+ "building": "b350",
+ "name": "Pan-American Health Organization",
+ "osmRef": "way/66409207",
+ "layout": {
+  "xz": [
+   -314.0,
+   -185.6
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    26.5,
+    -28.0
+   ],
+   [
+    27.0,
+    -2.0
+   ],
+   [
+    22.5,
+    -2.0
+   ],
+   [
+    20.5,
+    -15.5
+   ],
+   [
+    14.5,
+    -19.5
+   ],
+   [
+    14.5,
+    -21.0
+   ],
+   [
+    6.0,
+    -27.0
+   ],
+   [
+    -38.5,
+    -19.5
+   ],
+   [
+    -41.0,
+    -15.0
+   ],
+   [
+    -41.0,
+    -13.5
+   ],
+   [
+    -33.5,
+    -10.0
+   ],
+   [
+    -32.5,
+    -6.0
+   ],
+   [
+    -21.5,
+    1.5
+   ],
+   [
+    -18.0,
+    1.0
+   ],
+   [
+    -16.0,
+    4.0
+   ],
+   [
+    -7.0,
+    10.0
+   ],
+   [
+    -5.5,
+    9.5
+   ],
+   [
+    -3.0,
+    11.0
+   ],
+   [
+    -2.5,
+    14.5
+   ],
+   [
+    8.5,
+    22.0
+   ],
+   [
+    12.0,
+    21.0
+   ],
+   [
+    14.0,
+    22.5
+   ],
+   [
+    14.0,
+    24.5
+   ],
+   [
+    18.0,
+    27.0
+   ],
+   [
+    19.5,
+    26.5
+   ],
+   [
+    22.5,
+    22.5
+   ],
+   [
+    19.5,
+    7.5
+   ],
+   [
+    23.5,
+    1.0
+   ],
+   [
+    26.5,
+    1.0
+   ],
+   [
+    27.0,
+    28.0
+   ],
+   [
+    40.5,
+    27.5
+   ],
+   [
+    41.0,
+    -27.5
+   ]
+  ],
+  "areaM2": 2699
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Pan-American Health Organization",
+  "addr:housenumber": "2121",
+  "addr:street": "Virginia Avenue Northwest",
+  "building": "commercial",
+  "building:levels": "8",
+  "wikidata": "Q789915",
+  "wikipedia": "en:United States Department of State"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q789915",
+  "label": "United States Department of State",
+  "description": "executive department of the U.S. federal government",
+  "year": "1789",
+  "images": [
+   "United States Department of State headquarters.jpg"
+  ],
+  "commonsCategory": "United States Department of State",
+  "enwiki": "United States Department of State"
+ },
+ "wikipedia": {
+  "title": "United States Department of State",
+  "infoboxImage": "United States Department of State headquarters.jpg",
+  "lead": "ntries, its primary duties are advising the U.S. president on international relations, administering diplomatic missions, negotiating international treaties and agreements, protecting citizens abroad, and representing the U.S. at the United Nations. The department is headquartered in the Harry S Truman Building, a few blocks from the White House, in the Foggy Bottom neighborhood of Washington, D.C.; \"Foggy Bottom\" is thus sometimes used as a metonym.\nEstablished in 1789 as the first administrative arm of the U.S. executive branch, the State Department is considered among the most powerful and prestigious executive agencies. It is headed by the U.S. secretary of state, who reports directly to the U.S. president and is a member of the Cabinet. Analogous to a foreign minister, the secretary of state serves as the federal government's chief diplomat and representative abroad, and is the first Cabinet official in the order of precedence and in the presidential line of succession. The position is currently held by Marco Rubio, who was appointed by President Donald Trump and confirmed by the U.S. Senate on January 20, 2025, by a vote of 99–0.\n, the State Department maintains 271 diplomatic posts worldwide, second only to the Ministry of Foreign Affairs of China. It also manages the U.S. Foreign Service, provides diplomatic training to U.S. officials and military personnel, exercises partial jurisdiction over immigration, and provides various services to Americans, such as issuing passports and visas, posting foreign travel advisories, and advancing commercial ties abroad. The department administers the oldest U.S. civilian intelligence agency, the Bureau of Intelligence and Research (INR), and maintains a law enforcement and security arm, the Diplomatic Security Service (DSS).",
+  "sections": {
+   "Secretary of state and leadership structure": "The most senior official in the Department is the Secretary of State. The Secretary is the chief executive officer of the Department of State and a member of the Cabinet who answers directly to, and advises, the president of the United States. The Secretary organizes and supervises the entire department and its staff.\nImmediately subordinate to the Secretary are the Deputy Secretary and the Deputy Secretary for Management and Resources, the second- and third-highest-ranking officials in the department. Ranking below the two Deputy Secretaries are six Under Secretaries, who each oversee several bureaus and offices tasked with specific areas of policy and administration. Each bureau or office, in turn, is managed by a senior official. The senior official in most bureaus is an Assistant Secretary of State, with some senior officials having other titles such as Director or Ambassador-at-Large. The final tier of senior leadership below Assistant Secretary is Deputy Assistant Secretary, of which there are several dozen. Staff below the Deputy Assistant Secretary rank are generally considered \"working level.\"\nOfficials from the Secretary through the Assistant Secretaries are nominated by the President and confirmed by the Senate."
+  }
+ },
+ "heights": {
+  "layout": 32.0
+ }
+}

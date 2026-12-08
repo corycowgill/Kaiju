@@ -1,0 +1,58 @@
+{
+ "id": "commercial_national_bank",
+ "building": "b435",
+ "name": "Commercial National Bank",
+ "address": "700 14th Street Northwest",
+ "replaces": [
+  "b435"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#dcd6c8",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -6.5,
+     -15.0
+    ],
+    [
+     -6.5,
+     2.0
+    ],
+    [
+     -11.0,
+     2.0
+    ],
+    [
+     -12.0,
+     15.5
+    ],
+    [
+     12.5,
+     15.0
+    ],
+    [
+     12.5,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041496",
+  "Wikidata Q5152513",
+  "Wikipedia: Commercial National Bank (Washington, D.C.)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

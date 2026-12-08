@@ -1,0 +1,213 @@
+{
+ "building": "b90",
+ "name": "L'Enfant Plaza Building",
+ "osmRef": "way/48040335",
+ "layout": {
+  "xz": [
+   104.8,
+   90.6
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -45.0,
+    -40.0
+   ],
+   [
+    -44.5,
+    40.5
+   ],
+   [
+    45.0,
+    40.0
+   ],
+   [
+    44.5,
+    -40.5
+   ]
+  ],
+  "areaM2": 7205
+ },
+ "podiums": [],
+ "osm": {
+  "name": "L'Enfant Plaza Building",
+  "addr:housenumber": "470",
+  "addr:street": "L'Enfant Plaza Southwest",
+  "building": "yes",
+  "building:levels": "12",
+  "wikidata": "Q6455669"
+ },
+ "parts": [
+  {
+   "osm": "way/1366482648",
+   "poly": [
+    [
+     44.39,
+     -40.44
+    ],
+    [
+     23.69,
+     -40.3
+    ],
+    [
+     23.83,
+     -19.97
+    ],
+    [
+     24.09,
+     19.96
+    ],
+    [
+     24.22,
+     40.16
+    ],
+    [
+     44.91,
+     40.03
+    ]
+   ],
+   "top": 43.2,
+   "min": 0.0,
+   "areaM2": 1665
+  },
+  {
+   "osm": "way/1366482649",
+   "poly": [
+    [
+     -25.54,
+     -40.21
+    ],
+    [
+     -25.44,
+     -19.86
+    ],
+    [
+     23.83,
+     -19.97
+    ],
+    [
+     23.69,
+     -40.3
+    ]
+   ],
+   "top": 43.2,
+   "min": 0.0,
+   "areaM2": 1002
+  },
+  {
+   "osm": "way/1366482650",
+   "poly": [
+    [
+     -25.26,
+     20.08
+    ],
+    [
+     -25.16,
+     40.39
+    ],
+    [
+     24.22,
+     40.16
+    ],
+    [
+     24.09,
+     19.96
+    ]
+   ],
+   "top": 43.2,
+   "min": 0.0,
+   "areaM2": 1000
+  },
+  {
+   "osm": "way/1366482651",
+   "poly": [
+    [
+     -44.78,
+     -40.11
+    ],
+    [
+     -25.54,
+     -40.21
+    ],
+    [
+     -25.44,
+     -19.86
+    ],
+    [
+     -25.26,
+     20.08
+    ],
+    [
+     -25.16,
+     40.39
+    ],
+    [
+     -44.39,
+     40.49
+    ],
+    [
+     -44.62,
+     7.41
+    ],
+    [
+     -44.48,
+     -7.85
+    ]
+   ],
+   "top": 43.2,
+   "min": 0.0,
+   "areaM2": 1549
+  },
+  {
+   "osm": "way/1347151031",
+   "poly": [
+    [
+     -25.44,
+     -19.86
+    ],
+    [
+     -25.26,
+     20.08
+    ],
+    [
+     24.09,
+     19.96
+    ],
+    [
+     23.83,
+     -19.97
+    ]
+   ],
+   "top": 32.4,
+   "min": 0.0,
+   "areaM2": 1969
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 43.2,
+ "wikidata": {
+  "id": "Q6455669",
+  "label": "L'Enfant Plaza",
+  "description": "complex of four commercial buildings grouped around a plaza in Washington, D.C., United States",
+  "images": [
+   "South Building and Hotel - LEnfant Plaza - Washington DC.jpg"
+  ],
+  "commonsCategory": "L'Enfant Plaza",
+  "enwiki": "L'Enfant Plaza"
+ },
+ "wikipedia": {
+  "title": "L'Enfant Plaza",
+  "lead": "in 2011; the glass pyramid, installed in the late 1990s, was removed two years later, in 2013.]]\nL'Enfant Plaza ( ) is a complex of four commercial buildings grouped around a large plaza in the Southwest section of Washington, D.C., United States. Immediately below the plaza and the buildings is La Promenade shopping mall. \n\nThe plaza is located south of Independence Avenue SW between 12th and 9th Streets SW (9th Street actually runs underneath the centers of the buildings on the easternmost side of the plaza). It was built perpendicular to L'Enfant Promenade, a north-south running street and pedestrian esplanade part of which is directly above 10th Street SW. The plaza is named for Pierre Charles L'Enfant, the architect and planner who first designed a street layout for the capital city, known as the L'Enfant Plan. It was dedicated in 1968 following completion of the north and south buildings.",
+  "sections": {
+   "Architects": "Vlastimil Koubek was the architect of the West Building (475 L'Enfant Plaza SW) and East Building (or L'Enfant Plaza Hotel; 480 L'Enfant Plaza SW). In February 1969, Koubek, former First Lady Mamie Eisenhower, and developer William Zeckendorf ceremonially broke ground for the West Building, which with of interior office space was the largest private office building at the time in Washington. In June 1972, the United States Postal Service purchased the West Building for its national headquarters.\nA third architect, Edwin F. Schnedl, designed the shopping mall and food court areas. Known as \"La Promenade\", the shopping mall connects all four buildings and the Metro station together underground.",
+   "Structures": "===Washington Metro and Virginia Railway Express===\n, one of the four major transfer points in the and one of the largest and busiest stations in the Washington Metro system which serves every line except the Red Line]]\nThe Washington Metro's L'Enfant Plaza station opened on July 1, 1977. The initial entrances were in the courtyard of 400 7th Street SW and at 7th Street SW at Maryland Avenue SW. The entrance inside L'Enfant Plaza, which connects with the \"La Promenade\" underground shopping mall, opened in October 1977. In June 1992, Virginia Railway Express opened its new $1.1 million L'Enfant Station on Virginia Avenue.\nL'Enfant Plaza also has a 1,622-space parking garage underneath the plaza's northern section, the second largest in the city.",
+   "Architectural assessment": ", pictured in 2011]]\nL'Enfant Plaza was considered a masterpiece when it opened in 1968. The Washington Post architectural critic Wolf Von Eckardt called it \"a triumph of good architecture over bad planning.\" He believed it would be Washington, D.C.'s version of Rockefeller Center or the Place Ville-Marie, and predicted people would throng the plaza—which he felt would be the \"city's major urban attraction.\" Von Eckardt piled praise on the plaza itself, calling it \"exceptionally attractive\" and \"modern America's most beautiful 'outdoor salon'\". He also lauded the \"marvelous\" cruciform-and-globe light fixtures and the huge \"dramatic\" fountain. Architects Chloethiel Woodard Smith and Louis Justement felt the esplanade and plaza were an \"essential ... appropriate entrance to the Southwest.\" Five years later, in 1973, Von Eckardt continued to sing the plaza's praises despite its shortcomings. Although he recognized that the plaza was largely devoid of foot traffic most of the time, he considered it a \"superb work of urban design\" on par with the great plazas and squares built in Paris under Napoleon III or Lincoln Center for the Performing Arts in New York City.\nSuch high praise did not last. Even Von Eckardt felt the Forrestal building was an \"esthetic disaster\" (sic) and \"silly\"—\"like an elephant tottering on the legs of a giraffe.\" He heartily disliked the design of the plaza itself (\"all the charm of an empty freeway\") Banneker Park, with its minimalist fountain, came in for "
+  }
+ },
+ "heights": {
+  "layout": 47.0,
+  "parts": 43.2
+ }
+}

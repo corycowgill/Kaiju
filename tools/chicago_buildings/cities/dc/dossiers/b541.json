@@ -1,0 +1,62 @@
+{
+ "building": "b541",
+ "name": "School of Media & Public Affairs",
+ "osmRef": "way/66409229",
+ "layout": {
+  "xz": [
+   -280.9,
+   -261.7
+  ],
+  "heightM": 24.5,
+  "levels": 6,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    25.0,
+    -15.0
+   ],
+   [
+    -25.0,
+    -15.0
+   ],
+   [
+    -25.0,
+    15.0
+   ],
+   [
+    25.0,
+    15.0
+   ]
+  ],
+  "areaM2": 1500
+ },
+ "podiums": [],
+ "osm": {
+  "name": "School of Media & Public Affairs",
+  "addr:housenumber": "805",
+  "addr:street": "21st Street Northwest",
+  "building": "university",
+  "building:levels": "6",
+  "wikidata": "Q5546039",
+  "wikipedia": "en:George Washington University School of Media and Public Affairs"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5546039",
+  "label": "George Washington University School of Media and Public Affairs",
+  "description": "Public policy school of George Washington University",
+  "year": "1865",
+  "images": [
+   "School of Media and Public Affairs GWU SMPA.JPG"
+  ],
+  "enwiki": "George Washington University School of Media and Public Affairs"
+ },
+ "wikipedia": {
+  "title": "George Washington University School of Media and Public Affairs",
+  "infoboxImage": "SMPA GWU Logo.png",
+  "lead": "The School of Media and Public Affairs (SMPA) at the George Washington University in Washington, DC, a school in the Columbian College of Arts and Sciences, offers both undergraduate and graduate programs in journalism and political and international communication. The school's director is Frank Sesno, former CNN correspondent, creator of PBS's Planet Forward, and professor."
+ },
+ "heights": {
+  "layout": 24.5
+ }
+}

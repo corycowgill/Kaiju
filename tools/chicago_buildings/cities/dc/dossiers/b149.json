@@ -1,0 +1,45 @@
+{
+ "building": "b149",
+ "name": "",
+ "osmRef": "way/48041520",
+ "layout": {
+  "xz": [
+   20.3,
+   -237.4
+  ],
+  "heightM": 43.5,
+  "levels": 23,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -51.5,
+    -33.5
+   ],
+   [
+    -52.0,
+    32.5
+   ],
+   [
+    51.5,
+    33.0
+   ],
+   [
+    51.5,
+    -32.5
+   ]
+  ],
+  "areaM2": 6789
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "701",
+  "building": "office",
+  "height": "43.50",
+  "building:levels": "23"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5,
+  "osm": 43.5
+ }
+}

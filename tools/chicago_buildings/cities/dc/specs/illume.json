@@ -1,0 +1,80 @@
+{
+ "id": "illume",
+ "building": "b220",
+ "name": "Illume",
+ "address": "853 New Jersey Avenue Southeast",
+ "replaces": [
+  "b220"
+ ],
+ "heightM": 40.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -22.5,
+     -44.0
+    ],
+    [
+     -20.5,
+     -24.5
+    ],
+    [
+     1.0,
+     42.0
+    ],
+    [
+     10.0,
+     48.0
+    ],
+    [
+     21.0,
+     43.5
+    ],
+    [
+     21.0,
+     35.0
+    ],
+    [
+     10.0,
+     2.5
+    ],
+    [
+     10.0,
+     -8.5
+    ],
+    [
+     6.5,
+     -19.0
+    ],
+    [
+     3.5,
+     -22.5
+    ],
+    [
+     1.0,
+     -31.5
+    ],
+    [
+     -4.5,
+     -44.0
+    ]
+   ],
+   "min": 0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1024673842"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,229 @@
+{
+ "building": "b1859",
+ "name": "National Museum of Asian Art",
+ "osmRef": "way/26765042",
+ "layout": {
+  "xz": [
+   61.8,
+   0.8
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "osm:parts",
+  "footprint": [
+   [
+    -14.0,
+    10.0
+   ],
+   [
+    13.5,
+    10.0
+   ],
+   [
+    13.5,
+    -10.0
+   ],
+   [
+    -14.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 550
+ },
+ "podiums": [],
+ "osm": {
+  "name": "National Museum of Asian Art",
+  "addr:housenumber": "1050",
+  "addr:street": "Independence Avenue Southwest",
+  "building": "yes",
+  "height": "6 m",
+  "wikidata": "Q259767",
+  "wikipedia": "en:Arthur M. Sackler Gallery",
+  "website": "https://www.si.edu/museums/sackler-gallery",
+  "tourism": "museum"
+ },
+ "parts": [
+  {
+   "osm": "way/1017915422",
+   "poly": [
+    [
+     -12.91,
+     -7.94
+    ],
+    [
+     -12.9,
+     -0.97
+    ],
+    [
+     -5.9,
+     -0.99
+    ],
+    [
+     -5.92,
+     -7.95
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 49,
+   "roof_shape": "pyramidal",
+   "roof_colour": "#43b3ae"
+  },
+  {
+   "osm": "way/1017915423",
+   "poly": [
+    [
+     -3.72,
+     -7.74
+    ],
+    [
+     -3.7,
+     -0.78
+    ],
+    [
+     3.29,
+     -0.79
+    ],
+    [
+     3.27,
+     -7.76
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 49,
+   "roof_shape": "pyramidal",
+   "roof_colour": "#43b3ae"
+  },
+  {
+   "osm": "way/1017915424",
+   "poly": [
+    [
+     5.56,
+     -7.84
+    ],
+    [
+     5.59,
+     -0.87
+    ],
+    [
+     12.57,
+     -0.89
+    ],
+    [
+     12.55,
+     -7.85
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 49,
+   "roof_shape": "pyramidal",
+   "roof_colour": "#43b3ae"
+  },
+  {
+   "osm": "way/1017915425",
+   "poly": [
+    [
+     -12.66,
+     1.19
+    ],
+    [
+     -12.64,
+     8.15
+    ],
+    [
+     -5.65,
+     8.13
+    ],
+    [
+     -5.67,
+     1.16
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 49,
+   "roof_shape": "pyramidal",
+   "roof_colour": "#43b3ae"
+  },
+  {
+   "osm": "way/1017915426",
+   "poly": [
+    [
+     -3.86,
+     1.15
+    ],
+    [
+     -3.83,
+     8.12
+    ],
+    [
+     3.15,
+     8.1
+    ],
+    [
+     3.13,
+     1.13
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 49,
+   "roof_shape": "pyramidal",
+   "roof_colour": "#43b3ae"
+  },
+  {
+   "osm": "way/1017915427",
+   "poly": [
+    [
+     5.34,
+     1.41
+    ],
+    [
+     5.36,
+     8.37
+    ],
+    [
+     12.35,
+     8.35
+    ],
+    [
+     12.33,
+     1.38
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 49,
+   "roof_shape": "pyramidal",
+   "roof_colour": "#43b3ae"
+  }
+ ],
+ "partsCoverage": 0.53,
+ "partsTopM": 8.0,
+ "wikidata": {
+  "id": "Q259767",
+  "label": "Arthur M. Sackler Gallery",
+  "description": "museum of Asian art in Washington, D.C.",
+  "year": "1987",
+  "images": [
+   "Sackler Gallery.jpg"
+  ],
+  "commonsCategory": "Arthur M. Sackler Gallery",
+  "enwiki": "Arthur M. Sackler Gallery"
+ },
+ "wikipedia": {
+  "title": "Arthur M. Sackler Gallery",
+  "infoboxImage": "Arthur M. Sackler Gallery - 2026 (55255174687).jpg",
+  "lead": "The Arthur M. Sackler Gallery is an art museum of the Smithsonian Institution in Washington, D.C., focusing on Asian art. The Sackler Gallery and the Freer Gallery of Art together form the National Museum of Asian Art in the United States. The Freer and Sackler galleries house the largest Asian art research library in the country.\n\nFounded in 1982, the Gallery is named after Arthur M. Sackler, who donated approximately 1,000 objects and $4 million to the building of the museum. Located on the south side of the National Mall, and being physically connected to the Freer Gallery of Art, 96% of the museum is located underground below the Enid A. Haupt Garden.\n\nIn 2018, the gallery was the target of protesters accusing the Sackler family of being a key contributor to the opioid epidemic in the United States.",
+  "sections": {
+   "Architecture": "The Gallery is located in the Quadrangle Complex behind the Smithsonian Institution Castle. It shares the complex with the National Museum of African Art and the S. Dillon Ripley Center. The complex, which is 96% underground and covers , was designed by Jean Paul Carlhian, with the goal of connecting various underground buildings. Geometric forms, influenced by the Smithsonian Castle, the Arts and Industries Building and the Freer Gallery of Art, were used in the design, as was pink and gray granite representative of the color of those buildings. The Sackler Gallery is next to the Freer Gallery of Art. It is decorated with designs inspired by Islamic art. A granite pavilion was built in the Enid A. Haupt Victorian Garden to serve as an entrance to the facility. A fountain, shaped like a diamond, is located on the third and lowest floor, which can be viewed from the two upper levels. Construction of a tunnel between the Freer and Sackler was begun in early 1987 and completed in 1989. The sections of the Gallery open to the public cover ."
+  }
+ },
+ "heights": {
+  "layout": 8.0,
+  "osm": 6.0,
+  "parts": 8.0
+ }
+}

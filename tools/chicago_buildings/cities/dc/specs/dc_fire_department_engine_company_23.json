@@ -1,0 +1,48 @@
+{
+ "id": "dc_fire_department_engine_company_23",
+ "building": "b1721",
+ "name": "DC Fire Department Engine Company 23",
+ "address": "2119 G Street Northwest",
+ "replaces": [
+  "b1721"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d2cdc0",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.5,
+     16.0
+    ],
+    [
+     5.5,
+     16.0
+    ],
+    [
+     5.5,
+     -15.5
+    ],
+    [
+     -6.0,
+     -15.5
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/331160766"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

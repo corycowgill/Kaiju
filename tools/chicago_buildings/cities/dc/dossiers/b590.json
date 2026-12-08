@@ -1,0 +1,45 @@
+{
+ "building": "b590",
+ "name": "Editor's Building",
+ "osmRef": "way/66420091",
+ "layout": {
+  "xz": [
+   -192.6,
+   -274.6
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -9.5,
+    9.0
+   ],
+   [
+    9.5,
+    9.0
+   ],
+   [
+    9.5,
+    -9.0
+   ],
+   [
+    -9.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 342
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Editor's Building",
+  "addr:housenumber": "1729",
+  "addr:street": "H Street Northwest",
+  "building": "hotel",
+  "building:levels": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "building": "b351",
+ "name": "Madison Hall",
+ "osmRef": "way/66409254",
+ "layout": {
+  "xz": [
+   -332.1,
+   -251.5
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -15.5,
+    -10.5
+   ],
+   [
+    -15.5,
+    -8.5
+   ],
+   [
+    -14.5,
+    -8.5
+   ],
+   [
+    -14.5,
+    7.5
+   ],
+   [
+    -5.5,
+    8.0
+   ],
+   [
+    -5.5,
+    5.0
+   ],
+   [
+    5.5,
+    4.5
+   ],
+   [
+    5.5,
+    11.0
+   ],
+   [
+    16.0,
+    11.0
+   ],
+   [
+    16.0,
+    -10.5
+   ]
+  ],
+  "areaM2": 560
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Madison Hall",
+  "addr:housenumber": "736",
+  "addr:street": "22nd Street Northwest",
+  "building": "dormitory",
+  "building:levels": "8",
+  "start_date": "1926",
+  "building:colour": "red",
+  "building:material": "brick",
+  "roof:shape": "flat",
+  "wikidata": "Q6727989",
+  "website": "https://living.gwu.edu/madison-hall",
+  "amenity": "student_accommodation"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6727989",
+  "label": "Madison Hall",
+  "description": null,
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "Flagler Madison GWU DC.jpg"
+  ],
+  "enwiki": "Madison Hall"
+ },
+ "wikipedia": {
+  "title": "Madison Hall",
+  "infoboxImage": "Madison Hall, George Washington University.jpg",
+  "infobox": {
+   "architect": "Stern and Tomlinson"
+  },
+  "lead": "Madison Hall, formerly known as the Flagler Apartments, is a residence hall on the campus of George Washington University (GW) in Washington, D.C. The building was designed by Stern and Tomlinson and was built in 1926. The building is representative of the apartment buildings that were built from the 1920s to the 1940s that have been acquired by the university and converted into dormitories. GW bought the building in 1957 and replaced its manually operated elevators during its renovations. The building was named for both James Madison and Dolley Madison. It was listed on the District of Columbia Inventory of Historic Sites and the National Register of Historic Places in 2010."
+ },
+ "heights": {
+  "layout": 32.0
+ }
+}

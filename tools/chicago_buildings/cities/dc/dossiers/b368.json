@@ -1,0 +1,351 @@
+{
+ "building": "b368",
+ "name": "U.S. Bureau of Engraving and Printing",
+ "osmRef": "way/48040310",
+ "layout": {
+  "xz": [
+   -12.6,
+   56.2
+  ],
+  "heightM": 32.0,
+  "levels": 3,
+  "heightSource": "osm:parts",
+  "footprint": [
+   [
+    78.5,
+    -38.5
+   ],
+   [
+    -79.5,
+    -38.0
+   ],
+   [
+    -80.5,
+    -36.5
+   ],
+   [
+    -80.0,
+    39.0
+   ],
+   [
+    79.5,
+    38.5
+   ],
+   [
+    80.0,
+    -36.5
+   ]
+  ],
+  "areaM2": 12319
+ },
+ "podiums": [],
+ "osm": {
+  "name": "U.S. Bureau of Engraving and Printing",
+  "addr:street": "D Street Southwest",
+  "building": "office",
+  "building:levels": "3",
+  "wikidata": "Q1010519",
+  "wikipedia": "en:Bureau of Engraving and Printing",
+  "website": "https://www.bep.gov/",
+  "tourism": "yes"
+ },
+ "parts": [
+  {
+   "osm": "way/385750470",
+   "poly": [
+    [
+     63.81,
+     -37.77
+    ],
+    [
+     63.84,
+     -8.3
+    ],
+    [
+     44.03,
+     -8.29
+    ],
+    [
+     44.02,
+     -37.75
+    ],
+    [
+     44.01,
+     -38.25
+    ],
+    [
+     27.37,
+     -38.23
+    ],
+    [
+     27.37,
+     -37.74
+    ],
+    [
+     27.4,
+     -8.27
+    ],
+    [
+     8.26,
+     -8.26
+    ],
+    [
+     8.23,
+     -37.73
+    ],
+    [
+     8.23,
+     -38.22
+    ],
+    [
+     -8.54,
+     -38.2
+    ],
+    [
+     -8.53,
+     -37.7
+    ],
+    [
+     -8.5,
+     -8.25
+    ],
+    [
+     -27.93,
+     -8.22
+    ],
+    [
+     -27.96,
+     -37.69
+    ],
+    [
+     -27.96,
+     -38.19
+    ],
+    [
+     -44.56,
+     -38.18
+    ],
+    [
+     -44.56,
+     -37.68
+    ],
+    [
+     -44.53,
+     -8.2
+    ],
+    [
+     -63.44,
+     -8.19
+    ],
+    [
+     -63.46,
+     -37.66
+    ],
+    [
+     -63.46,
+     -38.16
+    ],
+    [
+     -79.35,
+     -38.15
+    ],
+    [
+     -79.35,
+     -37.65
+    ],
+    [
+     -80.01,
+     -37.65
+    ],
+    [
+     -80.01,
+     -36.4
+    ],
+    [
+     -80.31,
+     -36.4
+    ],
+    [
+     -80.25,
+     37.38
+    ],
+    [
+     -79.95,
+     37.38
+    ],
+    [
+     -79.95,
+     38.87
+    ],
+    [
+     -63.4,
+     38.85
+    ],
+    [
+     -63.4,
+     38.32
+    ],
+    [
+     -63.43,
+     10.16
+    ],
+    [
+     -44.52,
+     10.14
+    ],
+    [
+     -44.5,
+     38.3
+    ],
+    [
+     -44.5,
+     38.82
+    ],
+    [
+     -34.12,
+     38.81
+    ],
+    [
+     -27.89,
+     38.81
+    ],
+    [
+     -27.89,
+     38.28
+    ],
+    [
+     -27.93,
+     10.12
+    ],
+    [
+     -8.49,
+     10.11
+    ],
+    [
+     -8.45,
+     38.26
+    ],
+    [
+     -8.45,
+     38.79
+    ],
+    [
+     8.29,
+     38.78
+    ],
+    [
+     8.29,
+     38.26
+    ],
+    [
+     8.26,
+     10.1
+    ],
+    [
+     27.41,
+     10.09
+    ],
+    [
+     27.44,
+     38.24
+    ],
+    [
+     27.44,
+     38.77
+    ],
+    [
+     36.09,
+     38.76
+    ],
+    [
+     44.08,
+     38.76
+    ],
+    [
+     44.08,
+     38.23
+    ],
+    [
+     44.05,
+     10.06
+    ],
+    [
+     63.86,
+     10.05
+    ],
+    [
+     63.88,
+     38.21
+    ],
+    [
+     63.88,
+     38.74
+    ],
+    [
+     79.6,
+     38.72
+    ],
+    [
+     79.6,
+     37.13
+    ],
+    [
+     79.97,
+     37.13
+    ],
+    [
+     79.91,
+     -36.53
+    ],
+    [
+     79.54,
+     -36.53
+    ],
+    [
+     79.54,
+     -38.28
+    ],
+    [
+     78.67,
+     -38.28
+    ],
+    [
+     78.67,
+     -38.41
+    ],
+    [
+     63.84,
+     -38.4
+    ],
+    [
+     63.82,
+     -38.27
+    ]
+   ],
+   "top": 28.8,
+   "min": 0.0,
+   "areaM2": 7804
+  }
+ ],
+ "partsCoverage": 0.63,
+ "partsTopM": 28.8,
+ "wikidata": {
+  "id": "Q1010519",
+  "label": "Bureau of Engraving and Printing",
+  "description": "United States government agency",
+  "year": "1862",
+  "images": [
+   "Bep-dc.jpg"
+  ],
+  "commonsCategory": "Bureau of Engraving and Printing",
+  "enwiki": "Bureau of Engraving and Printing"
+ },
+ "wikipedia": {
+  "title": "Bureau of Engraving and Printing",
+  "lead": "The Bureau of Engraving and Printing (BEP) is a government agency within the United States Department of the Treasury that designs and produces a variety of security products for the United States government, most notable of which is Federal Reserve Notes (paper money) for the Federal Reserve, the nation's central bank. In addition to paper currency, the BEP produces Treasury securities; military commissions and award certificates; invitations and admission cards; and many different types of identification cards, forms, and other special security documents for a variety of government agencies. The BEP's role as printer of paper currency makes it one of two Treasury Department agencies involved in currency production. The other is the United States Mint, which mints coinage. With production facilities in Washington, D.C., and Fort Worth, Texas, the Bureau of Engraving and Printing is the largest producer of government security documents in the United States."
+ },
+ "heights": {
+  "layout": 32.0,
+  "parts": 28.8
+ }
+}

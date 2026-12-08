@@ -1,0 +1,64 @@
+{
+ "building": "b153",
+ "name": "The Westory",
+ "osmRef": "way/48041579",
+ "layout": {
+  "xz": [
+   -27.2,
+   -215.1
+  ],
+  "heightM": 43.5,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    17.5,
+    26.5
+   ],
+   [
+    17.0,
+    0.0
+   ],
+   [
+    11.5,
+    0.0
+   ],
+   [
+    11.0,
+    -23.5
+   ],
+   [
+    10.0,
+    -23.5
+   ],
+   [
+    10.0,
+    -26.5
+   ],
+   [
+    -16.0,
+    -26.5
+   ],
+   [
+    -17.0,
+    27.0
+   ]
+  ],
+  "areaM2": 1634
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Westory",
+  "addr:housenumber": "607",
+  "addr:street": "14th Street Northwest",
+  "building": "office",
+  "height": "43.50",
+  "building:levels": "12",
+  "website": "https://www.thewestory.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5,
+  "osm": 43.5
+ }
+}

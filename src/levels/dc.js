@@ -17,6 +17,12 @@ import { buildArena, arenaNoTree, setArenaSite } from './chicago_arena.js';
 import { setLookLayerKey } from '../look.js';
 import { DC_LOOK } from './dcLook.js';
 import { DC_BASE, DC_LANDMARK_GLBS, DC_GENERIC_GLBS, DC_PROP_GLBS, DC_VEHICLE_GLBS, DC_KIT_GLBS } from './dcManifest.js';
+import { DC_HEROES, DC_HEROES_FAR } from './dc_heroes.js';
+
+// Real buildings from tools/chicago_buildings (KAIJU_CITY=dc): one-off models at true size on their
+// own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
+const _HEROES = DC_HEROES.filter((h) => !(isMobile && h.desktopOnly));
+for (const h of _HEROES) DC_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'd8d2c2', 16) });
 
 // The cartographer's layout once delivered; the integrator's placeholder until then
 const LAYOUT_URL = './assets/levels/dc_layout.json';
@@ -34,6 +40,11 @@ export async function loadDcLayout() {
   const r = await fetch(LAYOUT_URL, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`dc layout: HTTP ${r.status}`);
   const raw = await r.json();
+  if (_HEROES.length) {
+    const gone = new Set(_HEROES.flatMap((h) => h.replaces));
+    raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
+    raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building' }))];
+  }
   _layout = LK.normalizeLayout(raw);
   const pt = (p) => (p ? { x: +p.x, z: +p.z, rot: p.rot !== undefined ? +p.rot : undefined } : null);
   // DC extras: the ring site, VS spawns, the Lone Soldier start, wave entry points
@@ -797,6 +808,11 @@ export function buildDc(scene, world, opts, K) {
         b.x += Math.sin(rotY) * def.shiftM * S; b.z += Math.cos(rotY) * def.shiftM * S;
         b.group.position.set(b.x, 0, b.z); b.group.updateMatrix();
         grid.add(b);
+      }
+      if (def.far && !isMobile) {
+        // Its column in the heroes' far atlas: merged with its neighbours at a distance (city.js _buildFarHeroProxies)
+        b.farSlot = { u: (def.far[0] + 0.5) / DC_HEROES_FAR.cols, v0: def.far[1] / DC_HEROES_FAR.bands, vs: 1 / DC_HEROES_FAR.bands };
+        K.setFarAtlas(DC_BASE + DC_HEROES_FAR.file);
       }
       if (def.exact) K.queueGLB({ url, h: def.trueHeightM * S, building: b, maxW: 0, maxD: 0, rotY, landmark: true, atOrigin: !!def.atOrigin });
       else if (def.fit === 'footprint') K.queueGLB({ url, h: lm.h * (def.maxH || 1.6), building: b, maxW: aw, maxD: ad, rotY, landmark: true, stretch: def.stretch || 1.3 });

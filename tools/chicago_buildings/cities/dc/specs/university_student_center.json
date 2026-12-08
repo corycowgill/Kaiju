@@ -1,0 +1,128 @@
+{
+ "id": "university_student_center",
+ "building": "b589",
+ "name": "University Student Center",
+ "address": "800 21st Street Northwest",
+ "replaces": [
+  "b589"
+ ],
+ "heightM": 20.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b99474",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.5,
+     -16.5
+    ],
+    [
+     -4.5,
+     -17.0
+    ],
+    [
+     -4.5,
+     -14.5
+    ],
+    [
+     -7.0,
+     -14.5
+    ],
+    [
+     -7.0,
+     -2.0
+    ],
+    [
+     -4.5,
+     -2.0
+    ],
+    [
+     -4.5,
+     0.0
+    ],
+    [
+     -32.0,
+     0.0
+    ],
+    [
+     -31.5,
+     34.5
+    ],
+    [
+     -34.0,
+     35.5
+    ],
+    [
+     -34.0,
+     44.5
+    ],
+    [
+     -27.0,
+     43.0
+    ],
+    [
+     32.5,
+     43.5
+    ],
+    [
+     32.5,
+     0.0
+    ],
+    [
+     31.5,
+     0.0
+    ],
+    [
+     31.5,
+     -2.0
+    ],
+    [
+     32.5,
+     -2.0
+    ],
+    [
+     33.0,
+     -4.5
+    ],
+    [
+     33.5,
+     -17.0
+    ],
+    [
+     32.5,
+     -18.0
+    ],
+    [
+     14.5,
+     -18.0
+    ],
+    [
+     14.5,
+     -45.0
+    ],
+    [
+     -23.0,
+     -45.0
+    ],
+    [
+     -23.0,
+     -22.5
+    ]
+   ],
+   "min": 0,
+   "top": 20.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409289"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

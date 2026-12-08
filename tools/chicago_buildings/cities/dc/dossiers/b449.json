@@ -1,0 +1,51 @@
+{
+ "building": "b449",
+ "name": "Walker Building",
+ "osmRef": "way/48056811",
+ "layout": {
+  "xz": [
+   -70.9,
+   -256.1
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -21.5,
+    -7.5
+   ],
+   [
+    -21.5,
+    7.5
+   ],
+   [
+    22.0,
+    7.5
+   ],
+   [
+    22.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 652
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Walker Building",
+  "addr:housenumber": "734",
+  "addr:street": "15th Street Northwest",
+  "building": "yes",
+  "wikidata": "Q124620746"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q124620746",
+  "label": "Walker Building",
+  "description": "office building in Washington, District of Columbia",
+  "year": "1937"
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

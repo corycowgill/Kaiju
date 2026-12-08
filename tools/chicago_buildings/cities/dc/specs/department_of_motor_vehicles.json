@@ -1,0 +1,64 @@
+{
+ "id": "department_of_motor_vehicles",
+ "building": "b577",
+ "name": "Department of Motor Vehicles",
+ "address": "95 M Street Southwest",
+ "replaces": [
+  "b577"
+ ],
+ "heightM": 24.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e1d6",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     14.5
+    ],
+    [
+     -15.5,
+     19.5
+    ],
+    [
+     -7.5,
+     20.0
+    ],
+    [
+     0.5,
+     19.5
+    ],
+    [
+     0.5,
+     13.5
+    ],
+    [
+     17.5,
+     13.5
+    ],
+    [
+     18.0,
+     -20.0
+    ],
+    [
+     -17.5,
+     -20.0
+    ]
+   ],
+   "min": 0,
+   "top": 24.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48109223"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

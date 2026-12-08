@@ -1,0 +1,50 @@
+{
+ "id": "block_b232",
+ "building": "b232",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b232"
+ ],
+ "heightM": 39.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#d9d0bc",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -21.5,
+     6.5
+    ],
+    [
+     21.5,
+     15.5
+    ],
+    [
+     21.5,
+     -16.0
+    ],
+    [
+     -21.5,
+     -15.5
+    ]
+   ],
+   "min": 0,
+   "top": 39.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66420053"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

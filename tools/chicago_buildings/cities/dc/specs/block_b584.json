@@ -1,0 +1,48 @@
+{
+ "id": "block_b584",
+ "building": "b584",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b584"
+ ],
+ "heightM": 21.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#c6bfae",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.5,
+     -12.0
+    ],
+    [
+     12.5,
+     16.5
+    ],
+    [
+     20.5,
+     0.5
+    ],
+    [
+     -13.0,
+     -16.5
+    ]
+   ],
+   "min": 0,
+   "top": 21.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1206217292"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

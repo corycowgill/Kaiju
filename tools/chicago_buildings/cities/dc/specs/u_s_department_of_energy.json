@@ -1,0 +1,50 @@
+{
+ "id": "u_s_department_of_energy",
+ "building": "b508",
+ "name": "U.S. Department of Energy",
+ "address": "",
+ "replaces": [
+  "b508"
+ ],
+ "heightM": 28.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     23.5,
+     42.0
+    ],
+    [
+     22.5,
+     -42.5
+    ],
+    [
+     -23.0,
+     -42.5
+    ],
+    [
+     -23.0,
+     42.5
+    ]
+   ],
+   "min": 0,
+   "top": 28.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040428",
+  "Wikidata Q217810",
+  "Wikipedia: United States Department of Energy"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

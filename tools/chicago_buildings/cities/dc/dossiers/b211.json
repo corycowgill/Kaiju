@@ -1,0 +1,56 @@
+{
+ "building": "b211",
+ "name": "Ore 82",
+ "osmRef": "way/480675090",
+ "layout": {
+  "xz": [
+   422.3,
+   184.9
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -10.5,
+    -28.5
+   ],
+   [
+    -3.5,
+    -7.0
+   ],
+   [
+    -3.5,
+    4.0
+   ],
+   [
+    -14.5,
+    4.0
+   ],
+   [
+    -14.0,
+    24.0
+   ],
+   [
+    25.5,
+    24.0
+   ],
+   [
+    9.0,
+    -33.0
+   ]
+  ],
+  "areaM2": 1461
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Ore 82",
+  "building": "apartments",
+  "height": "40"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0,
+  "osm": 40.0
+ }
+}

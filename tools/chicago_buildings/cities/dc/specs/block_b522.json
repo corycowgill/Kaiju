@@ -1,0 +1,56 @@
+{
+ "id": "block_b522",
+ "building": "b522",
+ "name": "400 7th Street Northwest",
+ "address": "400 7th Street Northwest",
+ "replaces": [
+  "b522"
+ ],
+ "heightM": 28.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#c6bfae",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.5,
+     -9.5
+    ],
+    [
+     -14.5,
+     6.5
+    ],
+    [
+     -15.5,
+     6.5
+    ],
+    [
+     -15.5,
+     9.0
+    ],
+    [
+     16.5,
+     9.0
+    ],
+    [
+     16.0,
+     -9.0
+    ]
+   ],
+   "min": 0,
+   "top": 28.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041311"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

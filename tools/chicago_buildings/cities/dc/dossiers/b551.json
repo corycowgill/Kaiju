@@ -1,0 +1,119 @@
+{
+ "building": "b551",
+ "name": "Capitol Hill Hotel",
+ "osmRef": "way/48039867",
+ "layout": {
+  "xz": [
+   465.7,
+   38.6
+  ],
+  "heightM": 24.5,
+  "levels": 6,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -20.0,
+    -12.0
+   ],
+   [
+    -20.0,
+    -4.5
+   ],
+   [
+    -21.0,
+    -4.5
+   ],
+   [
+    -21.0,
+    -1.0
+   ],
+   [
+    -20.0,
+    -1.0
+   ],
+   [
+    -20.0,
+    2.5
+   ],
+   [
+    -21.0,
+    2.0
+   ],
+   [
+    -20.0,
+    12.0
+   ],
+   [
+    -15.0,
+    12.0
+   ],
+   [
+    -15.0,
+    13.0
+   ],
+   [
+    -7.0,
+    13.0
+   ],
+   [
+    -6.5,
+    12.0
+   ],
+   [
+    8.0,
+    12.0
+   ],
+   [
+    8.0,
+    13.0
+   ],
+   [
+    16.0,
+    13.5
+   ],
+   [
+    16.0,
+    12.0
+   ],
+   [
+    21.0,
+    12.0
+   ],
+   [
+    21.0,
+    -13.0
+   ],
+   [
+    11.0,
+    -13.0
+   ],
+   [
+    11.0,
+    -6.5
+   ],
+   [
+    -5.0,
+    -6.0
+   ],
+   [
+    -5.0,
+    -12.0
+   ]
+  ],
+  "areaM2": 928
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Capitol Hill Hotel",
+  "addr:housenumber": "200",
+  "addr:street": "C Street Southeast",
+  "building": "hotel",
+  "building:levels": "6",
+  "website": "https://www.capitolhillhotel-dc.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.5
+ }
+}

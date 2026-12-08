@@ -1,0 +1,81 @@
+{
+ "building": "b622",
+ "name": "National Building Museum",
+ "osmRef": "way/48040795",
+ "layout": {
+  "xz": [
+   215.7,
+   -215.7
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    62.0,
+    -31.5
+   ],
+   [
+    -61.5,
+    -31.5
+   ],
+   [
+    -61.5,
+    31.0
+   ],
+   [
+    62.0,
+    31.5
+   ]
+  ],
+  "areaM2": 7750
+ },
+ "podiums": [],
+ "osm": {
+  "name": "National Building Museum",
+  "addr:housenumber": "401",
+  "addr:street": "F Street Northwest",
+  "building": "yes",
+  "height": "18.14",
+  "building:levels": "5",
+  "wikidata": "Q624008",
+  "website": "https://nbm.org/",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q624008",
+  "label": "National Building Museum",
+  "description": "museum in Washington, D.C.",
+  "year": "1980",
+  "architect": [
+   "Montgomery C. Meigs"
+  ],
+  "style": [
+   "Art Nouveau architecture"
+  ],
+  "material": [
+   "brick"
+  ],
+  "images": [
+   "National Building Museum - November 2023 - 2.jpg"
+  ],
+  "commonsCategory": "National Building Museum",
+  "enwiki": "National Building Museum"
+ },
+ "wikipedia": {
+  "title": "National Building Museum",
+  "infoboxImage": "National Building Museum - November 2023 - 2.jpg",
+  "infobox": {
+   "architect": "Montgomery C. Meigs"
+  },
+  "lead": "The National Building Museum is a museum of architecture, design, engineering, construction, and urban planning in Northwest Washington, D.C., U.S. It was created by an act of Congress in 1980, and is a private non-profit institution. Located at 401 F Street NW, it is adjacent to the National Law Enforcement Officers Memorial and the Judiciary Square Metro station. The museum hosts various temporary exhibits in galleries around the spacious Great Hall.\n\nThe building, completed in 1887, served as the Pension Building, housing the United States Pension Bureau, and hosted several presidential inaugural balls. It is centered around a high-columned interior central courtyard hall often used for various events. It is an important early large-scale example of Renaissance Revival architecture, and was designated a National Historic Landmark in 1985.",
+  "sections": {
+   "Pension Building": "s are among the largest in the world measuring 75 ft. (23&nbsp;m) tall and 8 ft. (2.4&nbsp;m) in diameter. They are made of 70,000 bricks and are painted to look like marble. ]]\nThe National Building Museum is housed in the former Pension Bureau building, a brick structure completed in 1887 and designed by Montgomery C. Meigs, the U.S. Army quartermaster general. It is notable for several architectural features, including the spectacular interior columns and a frieze, sculpted by Caspar Buberl, stretching around the exterior of the building and depicting Civil War soldiers in scenes somewhat reminiscent of those on Trajan's Column as well as the Horsemen Frieze of the Parthenon. The vast interior, measuring 316 × 116 feet (96 × 35 m), has been used to hold inauguration balls; a Presidential Seal is set into the floor near the south entrance.\nAfter the Civil War, the United States Congress passed legislation that greatly extended the scope of pension coverage for veterans and their survivors and dependents, notably their widows and orphans. The number of staff needed to implement and administer the new benefits system ballooned to over 1,500, and quickly required a new building from which to run it all. Meigs was chosen to design and construct the new building. He departed from the established Greco-Roman models that had been the basis of government buildings in Washington, D.C., until then and which continued after the Pension Building's completion. Meigs based his design on "
+  }
+ },
+ "heights": {
+  "layout": 18.0,
+  "osm": 18.14
+ }
+}

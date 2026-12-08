@@ -1,0 +1,71 @@
+{
+ "building": "b259",
+ "name": "Market Square",
+ "osmRef": "relation/7381353",
+ "layout": {
+  "xz": [
+   113.3,
+   -141.5
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    11.0,
+    21.5
+   ],
+   [
+    18.5,
+    8.0
+   ],
+   [
+    26.5,
+    1.5
+   ],
+   [
+    32.5,
+    -1.5
+   ],
+   [
+    31.5,
+    -36.0
+   ],
+   [
+    -32.5,
+    -36.0
+   ],
+   [
+    -32.5,
+    33.5
+   ],
+   [
+    -9.5,
+    33.5
+   ],
+   [
+    -9.5,
+    35.5
+   ],
+   [
+    9.5,
+    35.5
+   ]
+  ],
+  "areaM2": 3959
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Market Square",
+  "addr:housenumber": "801",
+  "addr:street": "Pennsylvania Avenue Northwest",
+  "building": "apartments",
+  "height": "39.62",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5,
+  "osm": 39.62
+ }
+}

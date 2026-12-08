@@ -1,0 +1,198 @@
+{
+ "id": "mary_e_switzer_building",
+ "building": "b621",
+ "name": "Mary E. Switzer Building",
+ "address": "330 C Street SW",
+ "replaces": [
+  "b621"
+ ],
+ "heightM": 18.1356,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#cbbba2",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     25.0,
+     -28.5
+    ],
+    [
+     -83.0,
+     -28.0
+    ],
+    [
+     -83.0,
+     27.0
+    ],
+    [
+     -78.0,
+     28.0
+    ],
+    [
+     -78.0,
+     29.0
+    ],
+    [
+     -71.0,
+     29.0
+    ],
+    [
+     -71.0,
+     28.0
+    ],
+    [
+     -66.5,
+     28.0
+    ],
+    [
+     -66.5,
+     -11.0
+    ],
+    [
+     -53.0,
+     -10.5
+    ],
+    [
+     -53.5,
+     27.5
+    ],
+    [
+     -41.5,
+     28.0
+    ],
+    [
+     -42.0,
+     27.5
+    ],
+    [
+     -36.0,
+     27.0
+    ],
+    [
+     -36.5,
+     -11.0
+    ],
+    [
+     -23.0,
+     -11.5
+    ],
+    [
+     -22.5,
+     27.0
+    ],
+    [
+     -20.0,
+     27.0
+    ],
+    [
+     -20.0,
+     28.0
+    ],
+    [
+     -5.5,
+     27.5
+    ],
+    [
+     -6.0,
+     -11.5
+    ],
+    [
+     9.5,
+     -11.5
+    ],
+    [
+     10.0,
+     28.5
+    ],
+    [
+     24.5,
+     27.5
+    ],
+    [
+     25.0,
+     -10.5
+    ],
+    [
+     37.0,
+     -10.5
+    ],
+    [
+     36.5,
+     28.0
+    ],
+    [
+     46.0,
+     27.5
+    ],
+    [
+     46.0,
+     28.5
+    ],
+    [
+     49.0,
+     28.5
+    ],
+    [
+     49.0,
+     27.5
+    ],
+    [
+     53.0,
+     27.5
+    ],
+    [
+     53.0,
+     -10.0
+    ],
+    [
+     67.5,
+     -10.0
+    ],
+    [
+     67.5,
+     27.5
+    ],
+    [
+     82.5,
+     28.0
+    ],
+    [
+     83.0,
+     -26.5
+    ],
+    [
+     82.5,
+     -28.0
+    ],
+    [
+     79.0,
+     -28.0
+    ],
+    [
+     79.0,
+     -28.5
+    ],
+    [
+     25.0,
+     -27.5
+    ]
+   ],
+   "min": 0,
+   "top": 18.1356
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037397",
+  "Wikidata Q7284075",
+  "Wikipedia: Mary E. Switzer Memorial Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

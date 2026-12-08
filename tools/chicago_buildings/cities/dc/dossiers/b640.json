@@ -1,0 +1,146 @@
+{
+ "building": "b640",
+ "name": "2000 Penn",
+ "osmRef": "way/66409271",
+ "layout": {
+  "xz": [
+   -273.4,
+   -272.4
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -62.5,
+    -16.5
+   ],
+   [
+    -53.5,
+    -16.5
+   ],
+   [
+    -53.0,
+    -7.5
+   ],
+   [
+    -60.0,
+    -7.5
+   ],
+   [
+    -62.5,
+    -5.0
+   ],
+   [
+    -62.5,
+    17.5
+   ],
+   [
+    -60.0,
+    20.0
+   ],
+   [
+    -55.0,
+    19.5
+   ],
+   [
+    -49.5,
+    20.5
+   ],
+   [
+    -48.5,
+    19.5
+   ],
+   [
+    -22.0,
+    20.5
+   ],
+   [
+    -6.5,
+    19.5
+   ],
+   [
+    2.0,
+    20.5
+   ],
+   [
+    5.0,
+    20.0
+   ],
+   [
+    7.5,
+    17.5
+   ],
+   [
+    7.5,
+    14.0
+   ],
+   [
+    60.5,
+    14.0
+   ],
+   [
+    62.0,
+    12.5
+   ],
+   [
+    62.0,
+    -12.5
+   ],
+   [
+    61.0,
+    -13.5
+   ],
+   [
+    62.5,
+    -13.5
+   ],
+   [
+    62.5,
+    -20.0
+   ],
+   [
+    -62.5,
+    -20.0
+   ]
+  ],
+  "areaM2": 4562
+ },
+ "podiums": [],
+ "osm": {
+  "name": "2000 Penn",
+  "addr:street": "2000 Pennsylvania",
+  "building": "yes",
+  "building:levels": "4",
+  "wikidata": "Q4597762",
+  "wikipedia": "en:2000 Pennsylvania Avenue"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4597762",
+  "label": "2000 Pennsylvania Avenue",
+  "description": "historic block of residences incorporated into a commercial building in Washington, D.C.",
+  "year": "1831",
+  "style": [
+   "Renaissance Revival architecture",
+   "Italianate architecture",
+   "Federal architecture"
+  ],
+  "images": [
+   "2000Penn.jpg"
+  ],
+  "commonsCategory": "2000 Block of Eye Street, NW",
+  "enwiki": "2000 Pennsylvania Avenue"
+ },
+ "wikipedia": {
+  "title": "2000 Pennsylvania Avenue",
+  "infoboxImage": "2000Penn.jpg",
+  "infobox": {
+   "architect": "several including Thomas Franklin Schneider"
+  },
+  "lead": "2000 Pennsylvania Avenue (now Western Market), formerly known as The Shops at 2000 Penn and Red Lion Row, is a shopping center and eight-story office complex located on Pennsylvania Avenue, NW in Washington, D.C. It forms a busy gateway into the main campus of the George Washington University, which owns the property. As the 2000 Block of Eye Street, NW, the houses were named a DC Landmark and added to the National Register of Historic Places, both in 1977."
+ },
+ "heights": {
+  "layout": 16.5
+ }
+}

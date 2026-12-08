@@ -1,0 +1,52 @@
+{
+ "building": "b239",
+ "name": "",
+ "osmRef": "way/48040380",
+ "layout": {
+  "xz": [
+   87.8,
+   76.9
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    60.0,
+    -23.0
+   ],
+   [
+    -60.0,
+    -22.5
+   ],
+   [
+    -60.0,
+    18.5
+   ],
+   [
+    -53.5,
+    18.5
+   ],
+   [
+    -53.5,
+    22.5
+   ],
+   [
+    60.0,
+    22.0
+   ]
+  ],
+  "areaM2": 5376
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "955",
+  "addr:street": "L'Enfant Plaza Southwest",
+  "building": "yes",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

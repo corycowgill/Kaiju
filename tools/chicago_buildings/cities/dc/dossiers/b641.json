@@ -1,0 +1,112 @@
+{
+ "building": "b641",
+ "name": "Graduate School of Education and Human Development",
+ "osmRef": "way/66409281",
+ "layout": {
+  "xz": [
+   -307.7,
+   -222.1
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -1.0,
+    -20.5
+   ],
+   [
+    -5.5,
+    -20.5
+   ],
+   [
+    -6.0,
+    -19.5
+   ],
+   [
+    -5.5,
+    -9.5
+   ],
+   [
+    -4.5,
+    -9.5
+   ],
+   [
+    -5.5,
+    -4.0
+   ],
+   [
+    -4.5,
+    2.0
+   ],
+   [
+    -5.5,
+    5.0
+   ],
+   [
+    -4.5,
+    6.5
+   ],
+   [
+    -4.5,
+    11.0
+   ],
+   [
+    -5.5,
+    11.0
+   ],
+   [
+    -6.0,
+    20.5
+   ],
+   [
+    6.5,
+    21.0
+   ],
+   [
+    7.5,
+    -19.5
+   ],
+   [
+    7.0,
+    -20.5
+   ],
+   [
+    3.5,
+    -20.5
+   ],
+   [
+    2.0,
+    -20.5
+   ],
+   [
+    2.0,
+    -19.5
+   ],
+   [
+    -1.0,
+    -19.5
+   ]
+  ],
+  "areaM2": 506
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Graduate School of Education and Human Development",
+  "addr:housenumber": "2134",
+  "addr:street": "G Street Northwest",
+  "building": "university",
+  "building:levels": "4",
+  "wikidata": "Q123014029",
+  "website": "https://gsehd.gwu.edu/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q123014029",
+  "label": "George Washington University Graduate School of Education and Human Development",
+  "description": "Graduate School of George Washington University (GWU)"
+ },
+ "heights": {
+  "layout": 16.5
+ }
+}

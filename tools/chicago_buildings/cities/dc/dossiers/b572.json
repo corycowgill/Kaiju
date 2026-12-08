@@ -1,0 +1,75 @@
+{
+ "building": "b572",
+ "name": "DC Fire Department Engine Company 7",
+ "osmRef": "way/48036846",
+ "layout": {
+  "xz": [
+   326.2,
+   244.8
+  ],
+  "heightM": 24.0,
+  "levels": 6,
+  "heightSource": "heuristic:block-median(24 m) clamped 7-40 m",
+  "footprint": [
+   [
+    25.5,
+    -30.5
+   ],
+   [
+    25.5,
+    -35.0
+   ],
+   [
+    16.5,
+    -35.0
+   ],
+   [
+    17.0,
+    -30.5
+   ],
+   [
+    -27.0,
+    -30.5
+   ],
+   [
+    -27.0,
+    -7.0
+   ],
+   [
+    -33.5,
+    -7.0
+   ],
+   [
+    -33.5,
+    22.5
+   ],
+   [
+    -27.0,
+    22.5
+   ],
+   [
+    -27.0,
+    34.5
+   ],
+   [
+    33.5,
+    34.5
+   ],
+   [
+    33.0,
+    -30.5
+   ]
+  ],
+  "areaM2": 4147
+ },
+ "podiums": [],
+ "osm": {
+  "name": "DC Fire Department Engine Company 7",
+  "building": "yes",
+  "amenity": "fire_station"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.0
+ }
+}

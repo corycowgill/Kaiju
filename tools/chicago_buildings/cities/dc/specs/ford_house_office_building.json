@@ -1,0 +1,108 @@
+{
+ "id": "ford_house_office_building",
+ "building": "b580",
+ "name": "Ford House Office Building",
+ "address": "",
+ "replaces": [
+  "b580"
+ ],
+ "heightM": 21.76,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#d4cdbc",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     49.14,
+     -59.49
+    ],
+    [
+     48.66,
+     60.46
+    ],
+    [
+     29.37,
+     60.38
+    ],
+    [
+     29.44,
+     43.16
+    ],
+    [
+     -12.67,
+     42.99
+    ],
+    [
+     -12.62,
+     30.98
+    ],
+    [
+     -11.77,
+     -2.92
+    ],
+    [
+     -32.18,
+     -3.04
+    ],
+    [
+     -32.38,
+     30.9
+    ],
+    [
+     -48.95,
+     30.77
+    ],
+    [
+     -48.23,
+     -60.49
+    ],
+    [
+     -29.91,
+     -60.34
+    ],
+    [
+     -30.07,
+     -32.79
+    ],
+    [
+     -11.24,
+     -32.68
+    ],
+    [
+     -11.08,
+     -60.09
+    ],
+    [
+     10.78,
+     -59.78
+    ],
+    [
+     10.63,
+     -33.48
+    ],
+    [
+     30.42,
+     -33.37
+    ],
+    [
+     30.57,
+     -59.57
+    ]
+   ],
+   "min": 0.0,
+   "top": 21.76
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/535720703"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

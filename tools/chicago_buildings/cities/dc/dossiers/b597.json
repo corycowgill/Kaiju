@@ -1,0 +1,98 @@
+{
+ "building": "b597",
+ "name": "National Saving and Trust Company",
+ "osmRef": "way/48056860",
+ "layout": {
+  "xz": [
+   -56.9,
+   -250.0
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    15.0,
+    -10.0
+   ],
+   [
+    13.5,
+    -14.0
+   ],
+   [
+    -15.0,
+    -13.5
+   ],
+   [
+    -15.0,
+    4.0
+   ],
+   [
+    -16.5,
+    5.5
+   ],
+   [
+    -16.0,
+    13.0
+   ],
+   [
+    -15.0,
+    13.5
+   ],
+   [
+    -15.0,
+    23.0
+   ],
+   [
+    -11.5,
+    25.0
+   ],
+   [
+    28.5,
+    7.0
+   ],
+   [
+    20.0,
+    -12.0
+   ]
+  ],
+  "areaM2": 1221
+ },
+ "podiums": [],
+ "osm": {
+  "name": "National Saving and Trust Company",
+  "old_name": "National Safe Deposit Savings and Trust Company",
+  "building": "office",
+  "building:levels": "5",
+  "start_date": "1888",
+  "architect": "James Hamilton Windrim",
+  "wikidata": "Q6978238",
+  "wikipedia": "en:National Savings and Trust Company"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6978238",
+  "label": "National Saving And Trust Company",
+  "description": null,
+  "year": "1888",
+  "architect": [
+   "James H. Windrim"
+  ],
+  "images": [
+   "National Savings and Trust Company.jpg"
+  ],
+  "commonsCategory": "National Saving and Trust Company Building",
+  "enwiki": "National Savings and Trust Company"
+ },
+ "wikipedia": {
+  "title": "National Savings and Trust Company",
+  "infoboxImage": "National Savings and Trust Company.jpg",
+  "infobox": {
+   "architect": "James H. Windrim"
+  },
+  "lead": "The National Savings and Trust Company is a historic bank building located at the corner of New York Avenue and 15th Street, NW in Downtown Washington, D.C. It has also been known as the National Safe Deposit Company and the National Safe Deposit Savings and Trust Company."
+ },
+ "heights": {
+  "layout": 20.5
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "building": "b249",
+ "name": "",
+ "osmRef": "way/48041522",
+ "layout": {
+  "xz": [
+   14.7,
+   -248.9
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    22.5,
+    -3.5
+   ],
+   [
+    22.5,
+    -10.0
+   ],
+   [
+    0.5,
+    -10.5
+   ],
+   [
+    0.5,
+    -19.5
+   ],
+   [
+    -24.0,
+    -19.0
+   ],
+   [
+    -24.5,
+    19.0
+   ],
+   [
+    24.0,
+    19.0
+   ],
+   [
+    24.0,
+    -3.5
+   ]
+  ],
+  "areaM2": 1624
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "725",
+  "addr:street": "13th Street Northwest",
+  "building": "yes",
+  "building:levels": "10"
+ },
+ "parts": [
+  {
+   "osm": "way/1290045333",
+   "poly": [
+    [
+     16.14,
+     -3.36
+    ],
+    [
+     16.09,
+     4.8
+    ],
+    [
+     24.06,
+     4.84
+    ],
+    [
+     24.1,
+     -3.32
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 65,
+   "material": "metal",
+   "name": "AT&T Long Lines Tower"
+  }
+ ],
+ "partsCoverage": 0.04,
+ "partsTopM": 7.2,
+ "heights": {
+  "layout": 39.5,
+  "parts": 7.2
+ }
+}

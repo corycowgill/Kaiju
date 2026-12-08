@@ -1,0 +1,68 @@
+{
+ "building": "b410",
+ "name": "Saint Mary's Episcopal Church",
+ "osmRef": "way/1133535745",
+ "layout": {
+  "xz": [
+   -354.1,
+   -245.6
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(32 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -11.5,
+    14.5
+   ],
+   [
+    5.0,
+    14.5
+   ],
+   [
+    4.5,
+    12.0
+   ],
+   [
+    11.0,
+    12.0
+   ],
+   [
+    11.5,
+    -14.5
+   ],
+   [
+    -11.5,
+    -14.5
+   ],
+   [
+    -10.5,
+    -5.5
+   ],
+   [
+    4.5,
+    -5.5
+   ],
+   [
+    4.0,
+    2.0
+   ],
+   [
+    -11.5,
+    2.0
+   ]
+  ],
+  "areaM2": 521
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Saint Mary's Episcopal Church",
+  "building": "yes",
+  "website": "https://www.stmarysfoggybottom.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "building": "b213",
+ "name": "One Hill South",
+ "osmRef": "way/480676308",
+ "layout": {
+  "xz": [
+   382.4,
+   202.7
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(55 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -30.5,
+    -36.5
+   ],
+   [
+    -30.5,
+    -17.5
+   ],
+   [
+    17.0,
+    -17.5
+   ],
+   [
+    17.0,
+    -12.5
+   ],
+   [
+    10.5,
+    -12.5
+   ],
+   [
+    10.5,
+    16.5
+   ],
+   [
+    -30.0,
+    17.0
+   ],
+   [
+    -30.0,
+    36.0
+   ],
+   [
+    31.0,
+    36.5
+   ],
+   [
+    31.0,
+    -36.5
+   ]
+  ],
+  "areaM2": 3028
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One Hill South",
+  "addr:housenumber": "28",
+  "addr:street": "K Street Southeast",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

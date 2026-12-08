@@ -1,0 +1,47 @@
+{
+ "building": "b163",
+ "name": "Motto by Hilton Washington DC City Center",
+ "osmRef": "way/502173611",
+ "layout": {
+  "xz": [
+   152.4,
+   -267.9
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -9.0,
+    -20.5
+   ],
+   [
+    -9.0,
+    20.5
+   ],
+   [
+    9.5,
+    20.5
+   ],
+   [
+    9.5,
+    -20.5
+   ]
+  ],
+  "areaM2": 758
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Motto by Hilton Washington DC City Center",
+  "addr:housenumber": "627",
+  "addr:street": "H Street Northwest",
+  "building": "commercial",
+  "building:levels": "11",
+  "website": "https://www.hilton.com/en/hotels/wasuaua-motto-washington-dc-city-center/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5
+ }
+}

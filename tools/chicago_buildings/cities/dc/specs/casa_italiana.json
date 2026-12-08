@@ -1,0 +1,55 @@
+{
+ "id": "casa_italiana",
+ "building": "b485",
+ "name": "Casa Italiana",
+ "address": "595 3rd Street Northwest",
+ "replaces": [
+  "b485"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.5,
+     10.5
+    ],
+    [
+     13.5,
+     -10.0
+    ],
+    [
+     -13.5,
+     -10.0
+    ],
+    [
+     -13.5,
+     6.5
+    ],
+    [
+     8.0,
+     7.0
+    ],
+    [
+     8.0,
+     10.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040907"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

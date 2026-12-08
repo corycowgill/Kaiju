@@ -1,0 +1,58 @@
+{
+ "building": "b413",
+ "name": "L'Enfant Plaza Food Court Entrance",
+ "osmRef": "way/535720696",
+ "layout": {
+  "xz": [
+   85.4,
+   90.6
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(40 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -21.5,
+    7.5
+   ],
+   [
+    15.5,
+    7.5
+   ],
+   [
+    15.5,
+    3.5
+   ],
+   [
+    21.5,
+    3.5
+   ],
+   [
+    21.5,
+    -3.5
+   ],
+   [
+    15.5,
+    -3.5
+   ],
+   [
+    15.5,
+    -7.0
+   ],
+   [
+    -21.5,
+    -7.0
+   ]
+  ],
+  "areaM2": 578
+ },
+ "podiums": [],
+ "osm": {
+  "name": "L'Enfant Plaza Food Court Entrance",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

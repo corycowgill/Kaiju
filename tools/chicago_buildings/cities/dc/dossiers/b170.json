@@ -1,0 +1,60 @@
+{
+ "building": "b170",
+ "name": "",
+ "osmRef": "way/48040868",
+ "layout": {
+  "xz": [
+   302.0,
+   -143.2
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    21.0,
+    23.5
+   ],
+   [
+    21.0,
+    -24.0
+   ],
+   [
+    -21.0,
+    -24.0
+   ],
+   [
+    -21.0,
+    -7.5
+   ],
+   [
+    -4.0,
+    -7.5
+   ],
+   [
+    -4.0,
+    -2.5
+   ],
+   [
+    0.0,
+    -2.5
+   ],
+   [
+    0.0,
+    23.5
+   ]
+  ],
+  "areaM2": 1364
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "320",
+  "addr:street": "1st Street Northwest",
+  "building": "yes",
+  "building:levels": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5
+ }
+}

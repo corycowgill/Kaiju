@@ -1,0 +1,45 @@
+{
+ "building": "b79",
+ "name": "",
+ "osmRef": "way/48041517",
+ "layout": {
+  "xz": [
+   38.4,
+   -175.6
+  ],
+  "heightM": 47.5,
+  "levels": 13,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -14.0,
+    -8.5
+   ],
+   [
+    -14.0,
+    8.5
+   ],
+   [
+    13.5,
+    8.5
+   ],
+   [
+    13.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 461
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "425",
+  "addr:street": "12th Street Northwest",
+  "building": "yes",
+  "height": "47.74"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.5,
+  "osm": 47.74
+ }
+}

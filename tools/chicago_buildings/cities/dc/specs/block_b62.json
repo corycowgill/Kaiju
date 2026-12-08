@@ -1,0 +1,88 @@
+{
+ "id": "block_b62",
+ "building": "b62",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b62"
+ ],
+ "heightM": 51.45,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.5,
+     -27.5
+    ],
+    [
+     -19.5,
+     9.5
+    ],
+    [
+     -15.5,
+     9.5
+    ],
+    [
+     -15.5,
+     16.5
+    ],
+    [
+     -3.0,
+     20.0
+    ],
+    [
+     -3.5,
+     21.0
+    ],
+    [
+     13.0,
+     27.5
+    ],
+    [
+     16.0,
+     24.5
+    ],
+    [
+     18.0,
+     25.5
+    ],
+    [
+     19.0,
+     17.0
+    ],
+    [
+     14.0,
+     17.0
+    ],
+    [
+     14.5,
+     -21.0
+    ],
+    [
+     -9.5,
+     -21.5
+    ],
+    [
+     -9.5,
+     -27.5
+    ]
+   ],
+   "min": 0,
+   "top": 51.45
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041482"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

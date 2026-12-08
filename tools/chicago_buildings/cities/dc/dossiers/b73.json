@@ -1,0 +1,45 @@
+{
+ "building": "b73",
+ "name": "Novel South Capitol",
+ "osmRef": "relation/11274867",
+ "layout": {
+  "xz": [
+   374.3,
+   181.5
+  ],
+  "heightM": 51.0,
+  "levels": 13,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    28.0,
+    42.5
+   ],
+   [
+    29.5,
+    -41.0
+   ],
+   [
+    -29.0,
+    -42.0
+   ],
+   [
+    -29.5,
+    42.0
+   ]
+  ],
+  "areaM2": 4858
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Novel South Capitol",
+  "addr:housenumber": "2",
+  "addr:street": "I Street Southeast",
+  "building": "apartments",
+  "building:levels": "13"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 51.0
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "id": "block_b117",
+ "building": "b117",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b117"
+ ],
+ "heightM": 47.12,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     31.5,
+     -10.0
+    ],
+    [
+     32.0,
+     -19.5
+    ],
+    [
+     -0.5,
+     -31.0
+    ],
+    [
+     -0.5,
+     14.5
+    ],
+    [
+     -8.5,
+     14.5
+    ],
+    [
+     -8.5,
+     13.5
+    ],
+    [
+     -10.5,
+     13.5
+    ],
+    [
+     -11.0,
+     -27.5
+    ],
+    [
+     -20.0,
+     -26.0
+    ],
+    [
+     -19.5,
+     -27.5
+    ],
+    [
+     -22.0,
+     -27.5
+    ],
+    [
+     -22.0,
+     -31.0
+    ],
+    [
+     -26.5,
+     -31.0
+    ],
+    [
+     -27.0,
+     12.5
+    ],
+    [
+     -37.0,
+     12.5
+    ],
+    [
+     -36.5,
+     28.0
+    ],
+    [
+     -26.5,
+     27.5
+    ],
+    [
+     -26.5,
+     30.5
+    ],
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     26.5
+    ],
+    [
+     8.0,
+     27.0
+    ],
+    [
+     8.0,
+     30.5
+    ],
+    [
+     34.5,
+     30.5
+    ],
+    [
+     33.0,
+     -3.0
+    ],
+    [
+     37.0,
+     -8.0
+    ]
+   ],
+   "min": 0,
+   "top": 47.12
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037244"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

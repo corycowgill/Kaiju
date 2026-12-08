@@ -1,0 +1,182 @@
+{
+ "building": "b760",
+ "name": "Saint Dominic Church",
+ "osmRef": "way/48037636",
+ "layout": {
+  "xz": [
+   159.2,
+   111.5
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(13 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -10.5,
+    11.5
+   ],
+   [
+    16.0,
+    11.5
+   ],
+   [
+    21.0,
+    12.0
+   ],
+   [
+    21.0,
+    15.0
+   ],
+   [
+    26.0,
+    15.0
+   ],
+   [
+    26.0,
+    12.0
+   ],
+   [
+    39.0,
+    12.0
+   ],
+   [
+    39.0,
+    15.0
+   ],
+   [
+    44.5,
+    15.0
+   ],
+   [
+    44.5,
+    12.0
+   ],
+   [
+    53.0,
+    12.0
+   ],
+   [
+    53.0,
+    15.0
+   ],
+   [
+    58.5,
+    15.0
+   ],
+   [
+    58.5,
+    7.5
+   ],
+   [
+    61.0,
+    7.5
+   ],
+   [
+    61.0,
+    3.5
+   ],
+   [
+    60.0,
+    3.5
+   ],
+   [
+    60.0,
+    -12.5
+   ],
+   [
+    25.5,
+    -12.5
+   ],
+   [
+    25.5,
+    -15.0
+   ],
+   [
+    21.0,
+    -15.0
+   ],
+   [
+    21.0,
+    -12.5
+   ],
+   [
+    4.5,
+    -12.5
+   ],
+   [
+    4.5,
+    -4.5
+   ],
+   [
+    2.5,
+    -2.0
+   ],
+   [
+    2.5,
+    2.0
+   ],
+   [
+    -11.0,
+    3.0
+   ],
+   [
+    -27.0,
+    3.0
+   ],
+   [
+    -27.5,
+    -10.5
+   ],
+   [
+    -61.0,
+    -10.5
+   ],
+   [
+    -61.0,
+    4.5
+   ],
+   [
+    -44.5,
+    4.5
+   ],
+   [
+    -44.5,
+    12.0
+   ],
+   [
+    -10.5,
+    12.5
+   ]
+  ],
+  "areaM2": 2351
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Saint Dominic Catholic Church",
+  "addr:housenumber": "501",
+  "addr:street": "6th Street Southwest",
+  "building": "yes",
+  "wikidata": "Q55633775",
+  "website": "https://www.stdominicchurch.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q55633775",
+  "label": "St. Dominic Catholic Church",
+  "description": "church",
+  "images": [
+   "St. Dominic DC 01.JPG"
+  ],
+  "commonsCategory": "St. Dominic's Church (Washington, D.C.)",
+  "enwiki": "St. Dominic Catholic Church (Washington, D.C.)"
+ },
+ "wikipedia": {
+  "title": "St. Dominic Catholic Church (Washington, D.C.)",
+  "infoboxImage": "St._Dominic_DC_01.JPG",
+  "lead": "St. Dominic Church is a parish of the Roman Catholic Church in the United States, established in 1852. It is located in Southwest Washington, D.C. in the Archdiocese of Washington, and is administered by the Order of Preachers, more commonly known as the Dominicans, in the Province of St. Joseph (Eastern)."
+ },
+ "heights": {
+  "layout": 13.0
+ }
+}

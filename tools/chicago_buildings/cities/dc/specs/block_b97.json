@@ -1,0 +1,63 @@
+{
+ "id": "block_b97",
+ "building": "b97",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b97"
+ ],
+ "heightM": 47.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     16.0,
+     18.5
+    ],
+    [
+     18.0,
+     18.5
+    ],
+    [
+     18.0,
+     5.0
+    ],
+    [
+     31.0,
+     5.0
+    ],
+    [
+     30.5,
+     -30.0
+    ],
+    [
+     -31.0,
+     -30.0
+    ],
+    [
+     -30.5,
+     30.0
+    ],
+    [
+     16.0,
+     30.0
+    ]
+   ],
+   "min": 0,
+   "top": 47.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041447"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

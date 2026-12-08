@@ -1,0 +1,82 @@
+{
+ "building": "b595",
+ "name": "Martin Luther King Jr. Memorial Library",
+ "osmRef": "way/48041501",
+ "layout": {
+  "xz": [
+   90.7,
+   -236.4
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    55.0,
+    27.5
+   ],
+   [
+    55.0,
+    -27.5
+   ],
+   [
+    -55.0,
+    -27.5
+   ],
+   [
+    -55.0,
+    27.5
+   ]
+  ],
+  "areaM2": 6050
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Martin Luther King Jr. Memorial Library",
+  "addr:housenumber": "901",
+  "addr:street": "G Street Northwest",
+  "building": "yes",
+  "building:levels": "5",
+  "wikidata": "Q2211847",
+  "website": "https://www.dclibrary.org/mlk/",
+  "amenity": "library"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2211847",
+  "label": "Martin Luther King Jr. Memorial Library",
+  "description": "main public library in Washington, D.C.",
+  "heightM": [
+   59.4
+  ],
+  "floors": [
+   4,
+   5
+  ],
+  "year": "1972",
+  "architect": [
+   "Ludwig Mies van der Rohe",
+   "Mecanoo"
+  ],
+  "style": [
+   "International Style"
+  ],
+  "images": [
+   "MLK Library.jpg"
+  ],
+  "commonsCategory": "Martin Luther King Jr. Memorial Library",
+  "enwiki": "Martin Luther King Jr. Memorial Library"
+ },
+ "wikipedia": {
+  "title": "Martin Luther King Jr. Memorial Library",
+  "infoboxImage": "Martin Luther King Jr. Memorial Library.jpg",
+  "lead": "The Martin Luther King Jr. Memorial Library (MLKML) is the central facility of the District of Columbia Public Library (DCPL), named in honor of the American civil rights leader Martin Luther King Jr. Designed by Ludwig Mies van der Rohe, it is situated at 901 G St. NW in Downtown Washington, D.C., with its main entrance between 9th and 10th St. on the opposite corner to Gallery Place station, and the Smithsonian American Art Museum. The library is located in and around the Chinatown, Mount Vernon Square, and Penn Quarter neighborhoods. It is listed on the National Register of Historic Places.",
+  "sections": {
+   "Landmark designations": "In June 2007 the DC Historic Preservation Review Board (HPRB) designated the building exterior, enclosure, and the interior public spaces on the ground floor as a historic landmark; it is in the DC Inventory of Historic Sites. In the same year, it was listed in the National Register of Historic Places."
+  }
+ },
+ "heights": {
+  "layout": 20.5,
+  "wikidata": 59.4
+ }
+}

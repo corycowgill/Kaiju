@@ -1,0 +1,123 @@
+{
+ "building": "b200",
+ "name": "Capitol Skyline",
+ "osmRef": "way/48036786",
+ "layout": {
+  "xz": [
+   350.5,
+   201.3
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(49 m) clamped 7-40 m",
+  "footprint": [
+   [
+    7.5,
+    -21.5
+   ],
+   [
+    7.5,
+    -30.0
+   ],
+   [
+    0.0,
+    -30.0
+   ],
+   [
+    0.0,
+    -21.5
+   ],
+   [
+    -33.5,
+    -21.5
+   ],
+   [
+    -33.5,
+    -19.5
+   ],
+   [
+    -40.5,
+    -19.5
+   ],
+   [
+    -40.5,
+    2.5
+   ],
+   [
+    -32.0,
+    2.5
+   ],
+   [
+    -32.0,
+    22.5
+   ],
+   [
+    -14.5,
+    22.5
+   ],
+   [
+    -14.5,
+    30.5
+   ],
+   [
+    7.0,
+    30.5
+   ],
+   [
+    7.0,
+    2.0
+   ],
+   [
+    -1.0,
+    2.0
+   ],
+   [
+    -1.0,
+    -3.5
+   ],
+   [
+    40.5,
+    -3.5
+   ],
+   [
+    40.5,
+    -21.5
+   ]
+  ],
+  "areaM2": 2701
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Capitol Skyline",
+  "building": "yes",
+  "wikidata": "Q16890103"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q16890103",
+  "label": "Capitol Skyline Hotel",
+  "description": "hotel in Washington, D.C., U.S.",
+  "floors": [
+   7
+  ],
+  "architect": [
+   "Morris Lapidus"
+  ],
+  "images": [
+   "Capitol Skyline Hotel, Washington, D.C. (2013).jpg"
+  ],
+  "enwiki": "Capitol Skyline Hotel"
+ },
+ "wikipedia": {
+  "title": "Capitol Skyline Hotel",
+  "infoboxImage": "Capitol Skyline Hotel aerial view, March 2024 (cropped).jpg",
+  "infobox": {
+   "architect": "Morris Lapidus",
+   "floor_count": "7"
+  },
+  "lead": "The Capitol Skyline Hotel was a hotel located near the United States Capitol in Capitol Hill, Washington, D.C. Designed by Morris Lapidus, the hotel opened in November 1962 as the Skyline Inn, and was once part of the Best Western chain. The hotel closed during the COVID-19 pandemic and was used to shelter medically vulnerable residents."
+ },
+ "heights": {
+  "layout": 40.0
+ }
+}

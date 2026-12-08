@@ -1,0 +1,76 @@
+{
+ "id": "block_b481",
+ "building": "b481",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b481"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b99474",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.0,
+     3.0
+    ],
+    [
+     -3.0,
+     2.5
+    ],
+    [
+     -2.5,
+     10.5
+    ],
+    [
+     -7.5,
+     10.5
+    ],
+    [
+     -10.0,
+     13.0
+    ],
+    [
+     -10.5,
+     20.0
+    ],
+    [
+     15.5,
+     20.5
+    ],
+    [
+     17.0,
+     -20.0
+    ],
+    [
+     9.0,
+     -20.0
+    ],
+    [
+     9.0,
+     -19.0
+    ],
+    [
+     -16.0,
+     -18.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1462419875"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,56 @@
+{
+ "id": "cosmos_club_building",
+ "building": "b598",
+ "name": "Cosmos Club Building",
+ "address": "",
+ "replaces": [
+  "b598"
+ ],
+ "heightM": 20.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b9a2",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.5,
+     -5.0
+    ],
+    [
+     4.5,
+     -5.0
+    ],
+    [
+     4.5,
+     -9.5
+    ],
+    [
+     -8.0,
+     -9.0
+    ],
+    [
+     -8.0,
+     9.0
+    ],
+    [
+     7.5,
+     9.0
+    ]
+   ],
+   "min": 0,
+   "top": 20.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48056886"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,45 @@
+{
+ "building": "b511",
+ "name": "Strong Hall",
+ "osmRef": "way/66409176",
+ "layout": {
+  "xz": [
+   -293.2,
+   -221.5
+  ],
+  "heightM": 28.0,
+  "levels": 7,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    6.5,
+    -20.0
+   ],
+   [
+    -6.5,
+    -20.0
+   ],
+   [
+    -6.0,
+    20.0
+   ],
+   [
+    6.5,
+    20.0
+   ]
+  ],
+  "areaM2": 510
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Strong Hall",
+  "addr:housenumber": "620",
+  "addr:street": "21st Street Northwest",
+  "building": "yes",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 28.0
+ }
+}

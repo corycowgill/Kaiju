@@ -1,0 +1,60 @@
+{
+ "building": "b81",
+ "name": "",
+ "osmRef": "way/65780618",
+ "layout": {
+  "xz": [
+   -217.7,
+   -220.8
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    24.0,
+    21.5
+   ],
+   [
+    62.0,
+    22.5
+   ],
+   [
+    60.0,
+    -24.5
+   ],
+   [
+    -62.0,
+    -23.0
+   ],
+   [
+    -61.5,
+    15.0
+   ],
+   [
+    4.5,
+    14.0
+   ],
+   [
+    4.5,
+    9.5
+   ],
+   [
+    24.5,
+    9.0
+   ]
+  ],
+  "areaM2": 4868
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1800",
+  "addr:street": "G Street Northwest",
+  "building": "yes",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "building": "b1891",
+ "name": "Kadampa Meditation Center",
+ "osmRef": "way/67255609",
+ "layout": {
+  "xz": [
+   318.1,
+   260.4
+  ],
+  "heightM": 5.5,
+  "levels": 1,
+  "heightSource": "heuristic:block-median(5 m) clamped 4-10 m",
+  "footprint": [
+   [
+    -12.5,
+    8.5
+   ],
+   [
+    7.5,
+    8.5
+   ],
+   [
+    7.5,
+    10.0
+   ],
+   [
+    13.0,
+    10.0
+   ],
+   [
+    13.0,
+    -10.5
+   ],
+   [
+    5.5,
+    -10.5
+   ],
+   [
+    5.5,
+    -5.0
+   ],
+   [
+    -12.5,
+    -5.0
+   ]
+  ],
+  "areaM2": 394
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Kadampa Meditation Center",
+  "addr:housenumber": "1200",
+  "addr:street": "Canal Street Southwest",
+  "building": "yes",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 5.5
+ }
+}

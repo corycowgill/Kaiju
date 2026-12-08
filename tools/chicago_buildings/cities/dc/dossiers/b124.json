@@ -1,0 +1,45 @@
+{
+ "building": "b124",
+ "name": "Bernard S. and Sarah M. Gewirz Residence Hall",
+ "osmRef": "way/48040923",
+ "layout": {
+  "xz": [
+   287.9,
+   -196.5
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    9.5,
+    33.5
+   ],
+   [
+    9.5,
+    -34.0
+   ],
+   [
+    -9.5,
+    -34.0
+   ],
+   [
+    -9.5,
+    33.5
+   ]
+  ],
+  "areaM2": 1282
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bernard S. and Sarah M. Gewirz Residence Hall",
+  "addr:housenumber": "120",
+  "addr:street": "F Street Northwest",
+  "building": "university",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

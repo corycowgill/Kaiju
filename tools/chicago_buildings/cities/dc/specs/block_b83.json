@@ -1,0 +1,56 @@
+{
+ "id": "block_b83",
+ "building": "b83",
+ "name": "600 19th Street Northwest",
+ "address": "600 19th Street Northwest",
+ "replaces": [
+  "b83"
+ ],
+ "heightM": 43.2,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b99474",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -34.0,
+     41.0
+    ],
+    [
+     33.0,
+     41.5
+    ],
+    [
+     33.5,
+     -40.5
+    ],
+    [
+     -2.0,
+     -41.0
+    ],
+    [
+     -2.0,
+     -39.0
+    ],
+    [
+     -33.5,
+     -39.5
+    ]
+   ],
+   "min": 0,
+   "top": 43.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409270"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

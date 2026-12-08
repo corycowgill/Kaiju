@@ -1,0 +1,58 @@
+{
+ "building": "b480",
+ "name": "NAB",
+ "osmRef": "way/911011475",
+ "layout": {
+  "xz": [
+   371.7,
+   260.5
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -20.5,
+    15.5
+   ],
+   [
+    21.0,
+    15.5
+   ],
+   [
+    21.0,
+    -13.0
+   ],
+   [
+    10.5,
+    -13.0
+   ],
+   [
+    10.5,
+    -15.5
+   ],
+   [
+    1.5,
+    -15.5
+   ],
+   [
+    -3.5,
+    -13.0
+   ],
+   [
+    -21.0,
+    -13.5
+   ]
+  ],
+  "areaM2": 1223
+ },
+ "podiums": [],
+ "osm": {
+  "name": "NAB",
+  "building": "office"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

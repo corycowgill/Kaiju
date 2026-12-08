@@ -1,0 +1,78 @@
+{
+ "building": "b309",
+ "name": "The Washington Building",
+ "osmRef": "way/48041463",
+ "layout": {
+  "xz": [
+   -53.3,
+   -235.2
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    6.5,
+    -22.0
+   ],
+   [
+    -32.0,
+    -4.5
+   ],
+   [
+    -32.0,
+    19.5
+   ],
+   [
+    -33.5,
+    19.5
+   ],
+   [
+    -33.5,
+    22.0
+   ],
+   [
+    32.5,
+    21.5
+   ],
+   [
+    33.0,
+    4.5
+   ],
+   [
+    10.5,
+    4.5
+   ],
+   [
+    7.0,
+    -3.0
+   ],
+   [
+    13.5,
+    -6.0
+   ]
+  ],
+  "areaM2": 1888
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Washington Building",
+  "building": "yes",
+  "building:levels": "9",
+  "wikidata": "Q124533873"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q124533873",
+  "label": "Washington Building",
+  "description": "office building in Washington, District of Columbia",
+  "year": "1927",
+  "images": [
+   "Washington Building - Washington, D.C.jpg"
+  ],
+  "commonsCategory": "Washington Building"
+ },
+ "heights": {
+  "layout": 35.5
+ }
+}

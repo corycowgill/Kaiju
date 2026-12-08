@@ -1,0 +1,54 @@
+{
+ "building": "b96",
+ "name": "",
+ "osmRef": "way/48041355",
+ "layout": {
+  "xz": [
+   21.2,
+   -268.4
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    14.0,
+    22.0
+   ],
+   [
+    13.5,
+    -8.0
+   ],
+   [
+    7.0,
+    -22.5
+   ],
+   [
+    -12.5,
+    -13.5
+   ],
+   [
+    -6.0,
+    1.0
+   ],
+   [
+    -13.0,
+    5.0
+   ],
+   [
+    -12.5,
+    22.0
+   ]
+  ],
+  "areaM2": 975
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

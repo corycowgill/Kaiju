@@ -1,0 +1,143 @@
+{
+ "id": "909_capital_yards",
+ "building": "b209",
+ "name": "909 Capital Yards",
+ "address": "909 1st Street Southeast",
+ "replaces": [
+  "b209"
+ ],
+ "heightM": 40.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -19.5,
+     -37.5
+    ],
+    [
+     -23.5,
+     -37.0
+    ],
+    [
+     -23.0,
+     -18.5
+    ],
+    [
+     -22.0,
+     -18.5
+    ],
+    [
+     -23.0,
+     36.5
+    ],
+    [
+     -0.5,
+     35.5
+    ],
+    [
+     -0.5,
+     37.0
+    ],
+    [
+     8.0,
+     37.0
+    ],
+    [
+     8.0,
+     35.5
+    ],
+    [
+     15.0,
+     35.5
+    ],
+    [
+     15.5,
+     37.5
+    ],
+    [
+     23.5,
+     35.0
+    ],
+    [
+     19.5,
+     21.0
+    ],
+    [
+     18.0,
+     21.5
+    ],
+    [
+     15.5,
+     13.0
+    ],
+    [
+     16.5,
+     12.5
+    ],
+    [
+     11.5,
+     -1.0
+    ],
+    [
+     12.5,
+     -1.5
+    ],
+    [
+     7.5,
+     -15.5
+    ],
+    [
+     9.0,
+     -15.5
+    ],
+    [
+     6.5,
+     -23.0
+    ],
+    [
+     5.5,
+     -23.0
+    ],
+    [
+     1.5,
+     -36.0
+    ],
+    [
+     -1.5,
+     -36.0
+    ],
+    [
+     -1.5,
+     -37.0
+    ],
+    [
+     -10.0,
+     -37.0
+    ],
+    [
+     -10.0,
+     -35.5
+    ],
+    [
+     -19.5,
+     -36.0
+    ]
+   ],
+   "min": 0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/222190263"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

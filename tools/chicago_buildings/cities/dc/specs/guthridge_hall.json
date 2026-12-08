@@ -1,0 +1,80 @@
+{
+ "id": "guthridge_hall",
+ "building": "b359",
+ "name": "Guthridge Hall",
+ "address": "2115 F Street Northwest",
+ "replaces": [
+  "b359"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e3ddd0",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.5,
+     7.0
+    ],
+    [
+     6.5,
+     -6.0
+    ],
+    [
+     11.5,
+     -6.0
+    ],
+    [
+     11.5,
+     -16.5
+    ],
+    [
+     -11.0,
+     -16.5
+    ],
+    [
+     -11.0,
+     -6.5
+    ],
+    [
+     -6.5,
+     -6.5
+    ],
+    [
+     -6.5,
+     6.5
+    ],
+    [
+     -14.5,
+     6.0
+    ],
+    [
+     -14.5,
+     17.0
+    ],
+    [
+     14.5,
+     17.0
+    ],
+    [
+     14.5,
+     7.5
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/478538037"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

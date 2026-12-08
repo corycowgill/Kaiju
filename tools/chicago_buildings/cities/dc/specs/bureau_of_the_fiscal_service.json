@@ -1,0 +1,68 @@
+{
+ "id": "bureau_of_the_fiscal_service",
+ "building": "b592",
+ "name": "Bureau of the Fiscal Service",
+ "address": "401 14th Street Southwest",
+ "replaces": [
+  "b592"
+ ],
+ "heightM": 20.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bdb8aa",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     44.5,
+     3.0
+    ],
+    [
+     45.5,
+     -39.0
+    ],
+    [
+     44.5,
+     -40.5
+    ],
+    [
+     -45.5,
+     -39.5
+    ],
+    [
+     -45.5,
+     -19.0
+    ],
+    [
+     27.5,
+     -19.0
+    ],
+    [
+     27.5,
+     40.0
+    ],
+    [
+     44.5,
+     40.5
+    ],
+    [
+     45.5,
+     39.5
+    ]
+   ],
+   "min": 0,
+   "top": 20.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66418936"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

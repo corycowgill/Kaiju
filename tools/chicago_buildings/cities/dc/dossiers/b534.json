@@ -1,0 +1,88 @@
+{
+ "building": "b534",
+ "name": "United States Court of Military Appeals",
+ "osmRef": "way/48040901",
+ "layout": {
+  "xz": [
+   203.1,
+   -173.5
+  ],
+  "heightM": 26.0,
+  "levels": 7,
+  "heightSource": "heuristic:block-median(26 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -15.0,
+    21.0
+   ],
+   [
+    16.5,
+    21.0
+   ],
+   [
+    16.0,
+    -17.0
+   ],
+   [
+    8.0,
+    -17.5
+   ],
+   [
+    8.0,
+    -21.0
+   ],
+   [
+    -6.5,
+    -20.5
+   ],
+   [
+    -6.5,
+    -18.0
+   ],
+   [
+    -15.0,
+    -17.5
+   ],
+   [
+    -15.5,
+    13.0
+   ],
+   [
+    -15.0,
+    13.0
+   ]
+  ],
+  "areaM2": 1258
+ },
+ "podiums": [],
+ "osm": {
+  "name": "United States Court of Military Appeals",
+  "building": "yes",
+  "wikidata": "Q16902319"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q16902319",
+  "label": "United States Court of Military Appeals",
+  "description": "courthouse in building, United States",
+  "architect": [
+   "Elliott Woods"
+  ],
+  "images": [
+   "United States Court of Military Appeals.jpg"
+  ],
+  "commonsCategory": "United States Court of Military Appeals building",
+  "enwiki": "United States Court of Military Appeals (building)"
+ },
+ "wikipedia": {
+  "title": "United States Court of Military Appeals (building)",
+  "infoboxImage": "United States Court of Military Appeals.jpg",
+  "infobox": {
+   "architect": "Elliot Woods"
+  },
+  "lead": "The building of the United States Court of Military Appeals, formerly known as the District of Columbia Court of Appeals, is a historic building located at 450 E St., Northwest, Washington, D.C. It is regarded as \"a particularly fine and remarkably early example of revived (20th century) Greek Revival architecture.\""
+ },
+ "heights": {
+  "layout": 26.0
+ }
+}

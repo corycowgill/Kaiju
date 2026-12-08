@@ -1,0 +1,48 @@
+{
+ "id": "block_b257",
+ "building": "b257",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b257"
+ ],
+ "heightM": 39.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#cbbba2",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     10.0,
+     4.5
+    ],
+    [
+     10.0,
+     -5.0
+    ],
+    [
+     -13.0,
+     -5.0
+    ],
+    [
+     -8.5,
+     11.0
+    ]
+   ],
+   "min": 0,
+   "top": 39.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/535901090"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

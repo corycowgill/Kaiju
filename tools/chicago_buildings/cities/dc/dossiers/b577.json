@@ -1,0 +1,60 @@
+{
+ "building": "b577",
+ "name": "Department of Motor Vehicles",
+ "osmRef": "way/48109223",
+ "layout": {
+  "xz": [
+   315.1,
+   236.5
+  ],
+  "heightM": 24.0,
+  "levels": 6,
+  "heightSource": "heuristic:block-median(24 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -18.0,
+    14.5
+   ],
+   [
+    -15.5,
+    19.5
+   ],
+   [
+    -7.5,
+    20.0
+   ],
+   [
+    0.5,
+    19.5
+   ],
+   [
+    0.5,
+    13.5
+   ],
+   [
+    17.5,
+    13.5
+   ],
+   [
+    18.0,
+    -20.0
+   ],
+   [
+    -17.5,
+    -20.0
+   ]
+  ],
+  "areaM2": 1298
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Department of Motor Vehicles",
+  "addr:housenumber": "95",
+  "addr:street": "M Street Southwest",
+  "building": "public"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.0
+ }
+}

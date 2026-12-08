@@ -1,0 +1,106 @@
+{
+ "id": "school_without_walls_high_school",
+ "building": "b688",
+ "name": "School Without Walls High School",
+ "address": "2130 G Street Northwest",
+ "replaces": [
+  "b688"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.5,
+     8.5
+    ],
+    [
+     7.5,
+     20.0
+    ],
+    [
+     21.5,
+     20.0
+    ],
+    [
+     21.5,
+     -18.5
+    ],
+    [
+     14.5,
+     -18.5
+    ],
+    [
+     14.5,
+     -17.5
+    ],
+    [
+     9.0,
+     -17.5
+    ],
+    [
+     9.0,
+     -15.0
+    ],
+    [
+     8.0,
+     -15.0
+    ],
+    [
+     8.0,
+     -19.0
+    ],
+    [
+     -3.5,
+     -19.0
+    ],
+    [
+     -3.5,
+     -20.0
+    ],
+    [
+     -21.5,
+     -19.0
+    ],
+    [
+     -21.5,
+     9.0
+    ],
+    [
+     -9.0,
+     9.0
+    ],
+    [
+     -9.0,
+     -2.5
+    ],
+    [
+     -6.0,
+     -2.5
+    ],
+    [
+     -6.0,
+     8.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409163",
+  "Wikidata Q7432319",
+  "Wikipedia: School Without Walls (Washington, D.C.)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

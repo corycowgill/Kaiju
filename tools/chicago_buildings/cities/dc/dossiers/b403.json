@@ -1,0 +1,54 @@
+{
+ "building": "b403",
+ "name": "",
+ "osmRef": "way/74035732",
+ "layout": {
+  "xz": [
+   301.3,
+   -155.6
+  ],
+  "heightM": 31.0,
+  "levels": 8,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    24.5,
+    15.0
+   ],
+   [
+    24.5,
+    -15.5
+   ],
+   [
+    1.0,
+    -15.5
+   ],
+   [
+    1.0,
+    -9.5
+   ],
+   [
+    -25.0,
+    -9.5
+   ],
+   [
+    -25.0,
+    15.5
+   ]
+  ],
+  "areaM2": 1366
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "400",
+  "addr:street": "1st Street Northwest",
+  "building": "yes",
+  "height": "30.78",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 31.0,
+  "osm": 30.78
+ }
+}

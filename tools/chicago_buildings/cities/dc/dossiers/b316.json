@@ -1,0 +1,94 @@
+{
+ "building": "b316",
+ "name": "New Executive Office Building",
+ "osmRef": "way/66420109",
+ "layout": {
+  "xz": [
+   -154.4,
+   -257.6
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -8.5,
+    -46.5
+   ],
+   [
+    -28.0,
+    -46.5
+   ],
+   [
+    -28.5,
+    37.0
+   ],
+   [
+    -8.5,
+    37.0
+   ],
+   [
+    -8.5,
+    27.5
+   ],
+   [
+    3.5,
+    27.5
+   ],
+   [
+    3.5,
+    46.5
+   ],
+   [
+    28.0,
+    46.0
+   ],
+   [
+    28.0,
+    -14.5
+   ],
+   [
+    4.0,
+    -14.5
+   ],
+   [
+    4.0,
+    5.0
+   ],
+   [
+    -8.0,
+    5.0
+   ]
+  ],
+  "areaM2": 3411
+ },
+ "podiums": [],
+ "osm": {
+  "name": "New Executive Office Building",
+  "addr:housenumber": "725",
+  "addr:street": "17th Street Northwest",
+  "building": "commercial",
+  "building:levels": "9",
+  "wikidata": "Q7007532",
+  "wikipedia": "en:New Executive Office Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7007532",
+  "label": "New Executive Office Building",
+  "description": "U.S. federal government office building",
+  "year": "1969",
+  "images": [
+   "New Executive Office Building (1).jpg"
+  ],
+  "commonsCategory": "New Executive Office Building",
+  "enwiki": "New Executive Office Building"
+ },
+ "wikipedia": {
+  "title": "New Executive Office Building",
+  "lead": "he executive branch.\nThe building is located at 725 17th Street NW, on the north side of Pennsylvania Avenue. To the south is the Eisenhower Executive Office Building (EEOB), which is next to the White House―the EEOB before 1999 was known as the Old Executive Office Building. The other sides are bounded by 17th Street NW (west), H Street NW (north), and Jackson Place and Lafayette Park (east). Within the same block are several buildings: Blair House, Trowbridge House, and Renwick Gallery in the south and the National Grange Headquarters and the Decatur House to the north.\nKnown as Federal Office Building #7, it was built from 1965 to 1969 and is ten stories tall, double the height of the EEOB. According to Michael J. Bednar of the University of Virginia School of Architecture, \"Four taller office buildings dating to earlier in the 20th century were demolished and replaced with new rowhouse office buildings. One has an open base to serve as an entry to the New Executive Office Building via a courtyard. The historic structures were preserved and rehabilitated for smaller federal agencies. The New Executive Office Building has an offset H-shaped plan with a long blank brick facade along Seventeenth Street.\"\nThe building was designed by architect John Carl Warnecke, who also designed 722 Jackson Place and the National Courts Building (717 Madison Place) on the opposite side of Lafayette Park during the same period. Warnecke sought to \"harmonize [the structures] with Lafayette Square's historic character and retained the domestic facades but joined the separate interiors.\"\nAccording to Shelley Lynne Tomkin in Inside OMB, most Office of Management and Budget (OMB) civil service employees work in the NEOB, while most OMB political appointees work across the street in the EEOB."
+ },
+ "heights": {
+  "layout": 35.5
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "building": "b430",
+ "name": "",
+ "osmRef": "way/48041439",
+ "layout": {
+  "xz": [
+   26.0,
+   -246.5
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(45 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -24.0,
+    -7.5
+   ],
+   [
+    -24.0,
+    6.5
+   ],
+   [
+    14.5,
+    6.5
+   ],
+   [
+    14.5,
+    7.5
+   ],
+   [
+    24.0,
+    7.5
+   ],
+   [
+    24.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 682
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "wikidata": "Q5092891",
+  "wikipedia": "en:Chesapeake and Potomac Telephone Company, Old Main Building",
+  "heritage": "yes"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5092891",
+  "label": "Chesapeake and Potomac Telephone Company, Old Main Building",
+  "description": "building in Washington, D.C., United States of America",
+  "images": [
+   "Chesapeake and Potomac Telephone Company, Old Main Building.jpg"
+  ],
+  "commonsCategory": "Chesapeake and Potomac Telephone Company, Old Main Building",
+  "enwiki": "Chesapeake and Potomac Telephone Company, Old Main Building"
+ },
+ "wikipedia": {
+  "title": "Chesapeake and Potomac Telephone Company, Old Main Building",
+  "infoboxImage": "Chesapeake and Potomac Telephone Company, Old Main Building.jpg",
+  "infobox": {
+   "architect": "Leon Eidlitz"
+  },
+  "lead": "The Chesapeake and Potomac Telephone Company, Old Main Building is a historic structure located in Downtown Washington, D.C. It was listed on the National Register of Historic Places in 1988."
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "id": "consumer_finance_protection_bureau",
+ "building": "b538",
+ "name": "Consumer Finance Protection Bureau",
+ "address": "",
+ "replaces": [
+  "b538"
+ ],
+ "heightM": 24.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#d4cdbc",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -46.5,
+     -38.5
+    ],
+    [
+     -46.5,
+     -8.5
+    ],
+    [
+     -44.5,
+     -8.5
+    ],
+    [
+     -44.5,
+     -2.0
+    ],
+    [
+     -47.0,
+     -2.0
+    ],
+    [
+     -47.0,
+     15.5
+    ],
+    [
+     -56.0,
+     15.5
+    ],
+    [
+     -56.0,
+     39.0
+    ],
+    [
+     -16.5,
+     39.0
+    ],
+    [
+     -16.5,
+     34.0
+    ],
+    [
+     -19.0,
+     34.0
+    ],
+    [
+     -19.0,
+     28.0
+    ],
+    [
+     -16.5,
+     28.0
+    ],
+    [
+     -16.5,
+     -2.5
+    ],
+    [
+     -18.5,
+     -2.5
+    ],
+    [
+     -18.5,
+     -8.5
+    ],
+    [
+     -16.5,
+     -8.5
+    ],
+    [
+     -16.5,
+     -10.5
+    ],
+    [
+     -10.5,
+     -10.5
+    ],
+    [
+     -10.5,
+     -8.0
+    ],
+    [
+     20.5,
+     -8.0
+    ],
+    [
+     20.5,
+     -10.0
+    ],
+    [
+     26.0,
+     -10.0
+    ],
+    [
+     26.0,
+     -8.5
+    ],
+    [
+     56.5,
+     -8.5
+    ],
+    [
+     56.5,
+     -38.5
+    ],
+    [
+     26.0,
+     -38.5
+    ],
+    [
+     26.0,
+     -36.5
+    ],
+    [
+     20.0,
+     -36.5
+    ],
+    [
+     20.0,
+     -38.5
+    ],
+    [
+     -10.5,
+     -38.5
+    ],
+    [
+     -10.5,
+     -36.5
+    ],
+    [
+     -16.0,
+     -36.5
+    ],
+    [
+     -16.0,
+     -39.0
+    ]
+   ],
+   "min": 0,
+   "top": 24.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/65780712"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

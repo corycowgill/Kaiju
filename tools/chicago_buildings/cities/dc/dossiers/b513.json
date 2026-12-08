@@ -1,0 +1,78 @@
+{
+ "building": "b513",
+ "name": "Jacob Burns Law Library",
+ "osmRef": "way/66409257",
+ "layout": {
+  "xz": [
+   -264.2,
+   -240.2
+  ],
+  "heightM": 28.0,
+  "levels": 7,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    15.5,
+    -16.5
+   ],
+   [
+    -16.0,
+    -16.0
+   ],
+   [
+    -16.0,
+    2.0
+   ],
+   [
+    -9.0,
+    2.5
+   ],
+   [
+    -9.0,
+    7.5
+   ],
+   [
+    -1.0,
+    16.0
+   ],
+   [
+    14.5,
+    15.0
+   ],
+   [
+    14.5,
+    13.0
+   ],
+   [
+    15.5,
+    13.0
+   ]
+  ],
+  "areaM2": 875
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Jacob Burns Law Library",
+  "addr:housenumber": "716",
+  "addr:street": "20th Street Northwest",
+  "building": "yes",
+  "building:levels": "7",
+  "wikidata": "Q19880948",
+  "website": "https://www.law.gwu.edu/library",
+  "amenity": "library"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q19880948",
+  "label": "Jacob Burns Law Library",
+  "description": "academic law library",
+  "enwiki": "Jacob Burns Law Library"
+ },
+ "wikipedia": {
+  "title": "Jacob Burns Law Library",
+  "lead": "The Jacob Burns Law Library is the library of the George Washington University Law School. The library was completed in September 1967. The library was named with a gift from Jacob Burns, who earned his law degree in 1924.\n\nThe library is a part of the George Washington University Law School Complex, and adjoins Stockton Hall to the north. According to the school's website, the library contains over 700,000 volumes."
+ },
+ "heights": {
+  "layout": 28.0
+ }
+}

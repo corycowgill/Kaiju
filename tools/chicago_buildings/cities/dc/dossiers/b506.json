@@ -1,0 +1,46 @@
+{
+ "building": "b506",
+ "name": "",
+ "osmRef": "way/74035683",
+ "layout": {
+  "xz": [
+   303.7,
+   -164.6
+  ],
+  "heightM": 29.0,
+  "levels": 8,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    13.0,
+    -24.0
+   ],
+   [
+    -13.5,
+    -24.0
+   ],
+   [
+    -13.5,
+    24.5
+   ],
+   [
+    13.0,
+    24.5
+   ]
+  ],
+  "areaM2": 1285
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "440",
+  "addr:street": "1st Street Northwest",
+  "building": "yes",
+  "height": "28.99",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 29.0,
+  "osm": 28.99
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "building": "b253",
+ "name": "",
+ "osmRef": "way/48041607",
+ "layout": {
+  "xz": [
+   -16.1,
+   -213.1
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    19.5,
+    3.5
+   ],
+   [
+    21.0,
+    3.5
+   ],
+   [
+    21.0,
+    -17.0
+   ],
+   [
+    -21.0,
+    -16.5
+   ],
+   [
+    -21.0,
+    16.5
+   ],
+   [
+    -7.5,
+    16.5
+   ],
+   [
+    -7.5,
+    15.5
+   ],
+   [
+    19.5,
+    15.0
+   ]
+  ],
+  "areaM2": 1343
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1331",
+  "addr:street": "F Street Northwest",
+  "building": "yes",
+  "height": "39.624",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5,
+  "osm": 39.624
+ }
+}

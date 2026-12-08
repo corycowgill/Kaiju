@@ -1,0 +1,42 @@
+{
+ "building": "b331",
+ "name": "Avidian Condominimums",
+ "osmRef": "way/911011476",
+ "layout": {
+  "xz": [
+   371.8,
+   267.7
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -21.0,
+    20.5
+   ],
+   [
+    20.5,
+    20.0
+   ],
+   [
+    20.5,
+    -20.5
+   ],
+   [
+    -21.0,
+    -20.5
+   ]
+  ],
+  "areaM2": 1691
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Avidian Condominimums",
+  "building": "residential"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

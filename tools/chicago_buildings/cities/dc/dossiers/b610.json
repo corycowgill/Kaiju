@@ -1,0 +1,77 @@
+{
+ "building": "b610",
+ "name": "Acacia Building",
+ "osmRef": "way/74035711",
+ "layout": {
+  "xz": [
+   348.2,
+   -155.9
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    11.5,
+    18.0
+   ],
+   [
+    14.5,
+    15.5
+   ],
+   [
+    13.0,
+    14.5
+   ],
+   [
+    38.0,
+    -8.5
+   ],
+   [
+    36.0,
+    -11.0
+   ],
+   [
+    38.5,
+    -13.5
+   ],
+   [
+    34.5,
+    -18.0
+   ],
+   [
+    20.0,
+    -18.0
+   ],
+   [
+    20.0,
+    -13.5
+   ],
+   [
+    -25.0,
+    -13.0
+   ],
+   [
+    -38.5,
+    0.5
+   ],
+   [
+    -38.5,
+    18.5
+   ]
+  ],
+  "areaM2": 2009
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Acacia Building",
+  "addr:housenumber": "25",
+  "addr:street": "Louisiana Avenue Northwest",
+  "building": "yes",
+  "building:levels": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5
+ }
+}

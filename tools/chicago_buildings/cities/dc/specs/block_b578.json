@@ -1,0 +1,71 @@
+{
+ "id": "block_b578",
+ "building": "b578",
+ "name": "1201 South Capitol Street Southwest",
+ "address": "1201 South Capitol Street Southwest",
+ "replaces": [
+  "b578"
+ ],
+ "heightM": 24.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     -17.0
+    ],
+    [
+     -6.5,
+     3.0
+    ],
+    [
+     -7.5,
+     3.0
+    ],
+    [
+     -7.5,
+     17.0
+    ],
+    [
+     6.0,
+     17.0
+    ],
+    [
+     7.0,
+     16.5
+    ],
+    [
+     6.5,
+     -0.5
+    ],
+    [
+     7.0,
+     -0.5
+    ],
+    [
+     7.0,
+     -16.5
+    ],
+    [
+     6.5,
+     -17.0
+    ]
+   ],
+   "min": 0,
+   "top": 24.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/67255700"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

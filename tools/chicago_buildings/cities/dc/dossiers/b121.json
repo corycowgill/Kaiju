@@ -1,0 +1,61 @@
+{
+ "building": "b121",
+ "name": "301M",
+ "osmRef": "way/1046055287",
+ "layout": {
+  "xz": [
+   247.1,
+   249.3
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -30.5,
+    7.5
+   ],
+   [
+    -24.0,
+    7.5
+   ],
+   [
+    -24.0,
+    10.5
+   ],
+   [
+    24.5,
+    10.5
+   ],
+   [
+    24.5,
+    8.0
+   ],
+   [
+    31.0,
+    8.0
+   ],
+   [
+    31.0,
+    -11.0
+   ],
+   [
+    -30.5,
+    -11.0
+   ]
+  ],
+  "areaM2": 1286
+ },
+ "podiums": [],
+ "osm": {
+  "name": "301M",
+  "addr:housenumber": "301",
+  "addr:street": "M Street Southwest",
+  "building": "apartments",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

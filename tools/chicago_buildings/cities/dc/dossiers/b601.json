@@ -1,0 +1,76 @@
+{
+ "building": "b601",
+ "name": "",
+ "osmRef": "way/48039918",
+ "layout": {
+  "xz": [
+   423.4,
+   48.8
+  ],
+  "heightM": 20.5,
+  "levels": 4,
+  "heightSource": "osm:parts",
+  "footprint": [
+   [
+    -12.0,
+    -15.5
+   ],
+   [
+    -12.0,
+    16.0
+   ],
+   [
+    12.0,
+    15.5
+   ],
+   [
+    12.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 750
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "300",
+  "addr:street": "1st Street Southeast",
+  "building": "yes",
+  "building:levels": "4"
+ },
+ "parts": [
+  {
+   "osm": "way/447116314",
+   "poly": [
+    [
+     11.95,
+     -5.64
+    ],
+    [
+     -2.78,
+     -5.62
+    ],
+    [
+     -2.78,
+     8.14
+    ],
+    [
+     11.94,
+     8.2
+    ],
+    [
+     11.95,
+     0.7
+    ]
+   ],
+   "top": 18.0,
+   "min": 14.4,
+   "areaM2": 203
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 18.0,
+ "heights": {
+  "layout": 20.5,
+  "parts": 18.0
+ }
+}

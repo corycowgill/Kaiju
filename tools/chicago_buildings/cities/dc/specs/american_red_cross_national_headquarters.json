@@ -1,0 +1,98 @@
+{
+ "id": "american_red_cross_national_headquarters",
+ "building": "b678",
+ "name": "American Red Cross National Headquarters",
+ "address": "430 17th Street Northwest",
+ "replaces": [
+  "b678"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bdb8aa",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     5.0,
+     -21.5
+    ],
+    [
+     5.0,
+     -23.5
+    ],
+    [
+     -8.5,
+     -23.5
+    ],
+    [
+     -8.5,
+     -21.5
+    ],
+    [
+     -13.5,
+     -21.5
+    ],
+    [
+     -13.5,
+     21.0
+    ],
+    [
+     -8.5,
+     21.0
+    ],
+    [
+     -8.5,
+     23.0
+    ],
+    [
+     4.5,
+     23.0
+    ],
+    [
+     4.5,
+     21.5
+    ],
+    [
+     10.0,
+     21.5
+    ],
+    [
+     10.0,
+     6.5
+    ],
+    [
+     13.5,
+     6.5
+    ],
+    [
+     14.0,
+     -7.0
+    ],
+    [
+     10.0,
+     -7.0
+    ],
+    [
+     10.5,
+     -21.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/65780635",
+  "Wikidata Q4744805",
+  "Wikipedia: American Red Cross National Headquarters"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

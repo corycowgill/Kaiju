@@ -1,0 +1,66 @@
+{
+ "id": "block_b170",
+ "building": "b170",
+ "name": "320 1st Street Northwest",
+ "address": "320 1st Street Northwest",
+ "replaces": [
+  "b170"
+ ],
+ "heightM": 43.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c9b7a0",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     21.0,
+     23.5
+    ],
+    [
+     21.0,
+     -24.0
+    ],
+    [
+     -21.0,
+     -24.0
+    ],
+    [
+     -21.0,
+     -7.5
+    ],
+    [
+     -4.0,
+     -7.5
+    ],
+    [
+     -4.0,
+     -2.5
+    ],
+    [
+     0.0,
+     -2.5
+    ],
+    [
+     0.0,
+     23.5
+    ]
+   ],
+   "min": 0,
+   "top": 43.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040868"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

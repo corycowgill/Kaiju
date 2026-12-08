@@ -1,0 +1,58 @@
+{
+ "id": "fords_theatre",
+ "building": "b452",
+ "name": "Ford's Theatre",
+ "address": "",
+ "replaces": [
+  "b452"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     16.5,
+     -16.5
+    ],
+    [
+     -17.0,
+     -16.5
+    ],
+    [
+     -17.0,
+     16.5
+    ],
+    [
+     2.0,
+     16.5
+    ],
+    [
+     2.0,
+     6.5
+    ],
+    [
+     17.0,
+     6.5
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/152132898",
+  "Wikidata Q1416812",
+  "Wikipedia: Ford's Theatre"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,89 @@
+{
+ "building": "b158",
+ "name": "Union Trust Building",
+ "osmRef": "way/48056818",
+ "layout": {
+  "xz": [
+   -70.8,
+   -262.4
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    22.0,
+    24.0
+   ],
+   [
+    22.0,
+    -24.5
+   ],
+   [
+    -7.5,
+    -24.5
+   ],
+   [
+    -7.5,
+    -23.5
+   ],
+   [
+    -10.5,
+    -23.0
+   ],
+   [
+    -10.5,
+    16.0
+   ],
+   [
+    -22.0,
+    16.0
+   ],
+   [
+    -22.0,
+    24.0
+   ]
+  ],
+  "areaM2": 1664
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Union Trust Building",
+  "alt_name": "Union Trust Company Building",
+  "addr:housenumber": "740",
+  "addr:street": "15th Street Northwest",
+  "building": "yes",
+  "building:levels": "11",
+  "wikidata": "Q7886363",
+  "wikipedia": "en:Union Trust Building (Washington, D.C.)"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7886363",
+  "label": "Union Trust Building",
+  "description": "office building in Washington, D.C., United States of America",
+  "year": "1906",
+  "architect": [
+   "Waddy Butler Wood"
+  ],
+  "material": [
+   "granite"
+  ],
+  "images": [
+   "740 15th Street NW.jpg"
+  ],
+  "commonsCategory": "Union Trust Building (Washington, D.C.)",
+  "enwiki": "Union Trust Building (Washington, D.C.)"
+ },
+ "wikipedia": {
+  "title": "Union Trust Building (Washington, D.C.)",
+  "infoboxImage": "740 15th Street NW.jpg",
+  "infobox": {
+   "architect": "Wood, Donn, and Deming"
+  },
+  "lead": "The Union Trust Building is a nine-story office building at 740 15th Street Northwest in Washington, D.C. It was built between 1906 and 1907 by the Union Trust Company, It was the first bank designed by Waddy Butler Wood, touching off a trend of DC banks using local architects. \n\nThe building was expanded in 1927 and again in 1983 during its renovation as a modern office building. It is listed on the National Register of Historic Places, and is a contributing property to the Financial Historic District. \n\nIt sits on the site of Wormley's Hotel, where the Compromise of 1877 was reached, ending Reconstruction and electing President Rutherford B. Hayes."
+ },
+ "heights": {
+  "layout": 43.5
+ }
+}

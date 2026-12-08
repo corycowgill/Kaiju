@@ -1,0 +1,134 @@
+{
+ "id": "arena_stage_mead_center_for_american_the",
+ "building": "b305",
+ "name": "Arena Stage (Mead Center for American Theater)",
+ "address": "1101 6th Street Southwest",
+ "replaces": [
+  "b305"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9c4b6",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -58.0,
+     -58.5
+    ],
+    [
+     -23.0,
+     -5.5
+    ],
+    [
+     -19.5,
+     -1.0
+    ],
+    [
+     -7.5,
+     8.5
+    ],
+    [
+     -3.5,
+     15.5
+    ],
+    [
+     -2.0,
+     23.5
+    ],
+    [
+     3.5,
+     37.5
+    ],
+    [
+     13.5,
+     49.0
+    ],
+    [
+     18.5,
+     53.5
+    ],
+    [
+     25.5,
+     57.0
+    ],
+    [
+     33.5,
+     58.0
+    ],
+    [
+     40.0,
+     58.0
+    ],
+    [
+     51.0,
+     51.0
+    ],
+    [
+     56.5,
+     41.0
+    ],
+    [
+     58.0,
+     33.0
+    ],
+    [
+     58.0,
+     24.5
+    ],
+    [
+     54.5,
+     3.5
+    ],
+    [
+     55.0,
+     -3.5
+    ],
+    [
+     59.0,
+     -11.5
+    ],
+    [
+     52.0,
+     -16.5
+    ],
+    [
+     52.5,
+     -28.5
+    ],
+    [
+     50.0,
+     -32.5
+    ],
+    [
+     52.5,
+     -35.0
+    ],
+    [
+     52.5,
+     -57.0
+    ],
+    [
+     -25.5,
+     -56.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/238899866",
+  "Wikidata Q4788912",
+  "Wikipedia: Arena Stage"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

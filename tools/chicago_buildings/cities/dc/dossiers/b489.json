@@ -1,0 +1,79 @@
+{
+ "building": "b489",
+ "name": "Holy Rosary Church",
+ "osmRef": "way/48040927",
+ "layout": {
+  "xz": [
+   262.6,
+   -211.3
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -13.0,
+    -8.5
+   ],
+   [
+    -13.5,
+    4.5
+   ],
+   [
+    -12.5,
+    4.5
+   ],
+   [
+    -12.5,
+    8.0
+   ],
+   [
+    13.5,
+    8.5
+   ],
+   [
+    13.5,
+    -2.5
+   ],
+   [
+    12.5,
+    -2.5
+   ],
+   [
+    12.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 433
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Holy Rosary Church",
+  "addr:housenumber": "595",
+  "addr:street": "3rd Street Northwest",
+  "building": "yes",
+  "wikidata": "Q16539852",
+  "website": "https://www.holyrosarychurchdc.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q16539852",
+  "label": "Holy Rosary Catholic Church",
+  "description": "church building in Washington, D.C., United States of America",
+  "year": "1919",
+  "images": [
+   "Holy Rosary DC.JPG"
+  ],
+  "commonsCategory": "Holy Rosary Catholic Church (Washington, D.C.)",
+  "enwiki": "Holy Rosary Catholic Church (Washington, D.C.)"
+ },
+ "wikipedia": {
+  "title": "Holy Rosary Catholic Church (Washington, D.C.)",
+  "infoboxImage": "Holy Rosary DC.JPG",
+  "lead": "Holy Rosary was established in 1913 as a parish located in the Northwest-East Deanery of the Roman Catholic Archdiocese of Washington in an area known as Swampoodle. The parish is administered by the Scalabrinian Fathers."
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

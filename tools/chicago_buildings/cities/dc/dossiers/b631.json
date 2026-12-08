@@ -1,0 +1,53 @@
+{
+ "building": "b631",
+ "name": "Stuart Hall",
+ "osmRef": "way/66409193",
+ "layout": {
+  "xz": [
+   -267.5,
+   -233.6
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    16.5,
+    -12.0
+   ],
+   [
+    -17.0,
+    -12.0
+   ],
+   [
+    -17.0,
+    4.0
+   ],
+   [
+    -14.0,
+    4.0
+   ],
+   [
+    -14.0,
+    12.0
+   ],
+   [
+    16.5,
+    12.0
+   ]
+  ],
+  "areaM2": 780
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Stuart Hall",
+  "addr:housenumber": "2013",
+  "addr:street": "G Street Northwest",
+  "building": "university",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

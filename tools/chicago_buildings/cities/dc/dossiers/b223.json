@@ -1,0 +1,61 @@
+{
+ "building": "b223",
+ "name": "",
+ "osmRef": "way/1462419876",
+ "layout": {
+  "xz": [
+   431.3,
+   221.7
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(55 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -15.5,
+    36.0
+   ],
+   [
+    12.5,
+    36.5
+   ],
+   [
+    21.0,
+    33.5
+   ],
+   [
+    1.0,
+    -37.5
+   ],
+   [
+    -21.5,
+    -36.0
+   ],
+   [
+    -14.5,
+    -1.5
+   ],
+   [
+    -10.0,
+    3.5
+   ],
+   [
+    -10.0,
+    13.5
+   ],
+   [
+    -15.5,
+    13.5
+   ]
+  ],
+  "areaM2": 1978
+ },
+ "podiums": [],
+ "osm": {
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

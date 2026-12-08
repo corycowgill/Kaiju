@@ -1,0 +1,66 @@
+{
+ "id": "renwick_gallery",
+ "building": "b1728",
+ "name": "Renwick Gallery",
+ "address": "1661 Pennsylvania Avenue Northwest",
+ "replaces": [
+  "b1728"
+ ],
+ "heightM": 9.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8c2b2",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     15.5,
+     -18.5
+    ],
+    [
+     -15.5,
+     -18.0
+    ],
+    [
+     -15.5,
+     -13.0
+    ],
+    [
+     -13.5,
+     -13.0
+    ],
+    [
+     -13.5,
+     13.5
+    ],
+    [
+     -15.5,
+     13.5
+    ],
+    [
+     -15.5,
+     18.5
+    ],
+    [
+     16.0,
+     18.5
+    ]
+   ],
+   "min": 0,
+   "top": 9.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66420114",
+  "Wikidata Q876537",
+  "Wikipedia: Renwick Gallery"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

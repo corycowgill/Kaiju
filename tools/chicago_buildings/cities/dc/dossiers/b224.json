@@ -1,0 +1,41 @@
+{
+ "building": "b224",
+ "name": "",
+ "osmRef": "way/48040804",
+ "layout": {
+  "xz": [
+   263.8,
+   -164.5
+  ],
+  "heightM": 40.0,
+  "levels": 10,
+  "heightSource": "heuristic:block-median(40 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -18.5,
+    -61.5
+   ],
+   [
+    -18.5,
+    61.5
+   ],
+   [
+    18.0,
+    61.5
+   ],
+   [
+    18.0,
+    -61.5
+   ]
+  ],
+  "areaM2": 4490
+ },
+ "podiums": [],
+ "osm": {
+  "building": "office"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "building": "b607",
+ "name": "Saint Joseph's on Capitol Hill",
+ "osmRef": "way/66732510",
+ "layout": {
+  "xz": [
+   466.7,
+   -128.5
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "heuristic:block-median(20 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -23.5,
+    11.5
+   ],
+   [
+    -19.5,
+    10.5
+   ],
+   [
+    17.0,
+    10.0
+   ],
+   [
+    17.0,
+    5.0
+   ],
+   [
+    21.5,
+    1.0
+   ],
+   [
+    21.0,
+    -1.5
+   ],
+   [
+    23.5,
+    -1.5
+   ],
+   [
+    23.5,
+    -11.0
+   ],
+   [
+    -22.0,
+    -11.5
+   ],
+   [
+    -23.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 951
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Saint Joseph's on Capitol Hill",
+  "addr:housenumber": "313",
+  "addr:street": "2nd Street Northeast",
+  "building": "yes",
+  "wikidata": "Q65121776",
+  "website": "https://stjosephsdc.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q65121776",
+  "label": "St. Joseph's Catholic Church",
+  "description": "church building in Washington D.C., United States of America",
+  "images": [
+   "St. Joseph Capitol Hill.jpg"
+  ],
+  "commonsCategory": "St. Joseph's on Capitol Hill (Washington, D.C.)",
+  "enwiki": "St. Joseph's Catholic Church (Washington, D.C.)"
+ },
+ "wikipedia": {
+  "title": "St. Joseph's Catholic Church (Washington, D.C.)",
+  "infoboxImage": "St. Joseph Capitol Hill.jpg",
+  "lead": "St. Joseph's Catholic Church, also commonly known as St. Joseph's on Capitol Hill, is a parish of the Roman Catholic Church in the Capitol Hill neighborhood of Washington, D.C., in the Archdiocese of Washington. The church is located less than half a mile from the United States Capitol Building and United States Supreme Court Building.\n\nThe church's proximity to the Supreme Court, Capitol, and congressional office buildings have attracted many members of Congress, congressional staffers, and Supreme Court justices to daily Mass. St. Joseph is located on the Senate side of the Capitol, and is commonly known as the Senate church, while its counterpart on the House side of the Capitol, St. Peter's, is commonly known as the House church. Those known to attend daily Mass at St. Joseph's include Senator John E. Kenna, Senator Robert F. Kennedy, Senator Ted Kennedy, and Antonin Scalia. In 2017, the church began holding an annual \"Gold Mass\" for congressional staffers."
+ },
+ "heights": {
+  "layout": 20.5
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "id": "smithsonian_institute_donald_w_reynolds",
+ "building": "b811",
+ "name": "Smithsonian Institute Donald W. Reynolds Center for American Art and Portraiture",
+ "address": "750 9th Street Northwest",
+ "replaces": [
+  "b811"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b4ae9f",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     15.5,
+     46.5
+    ],
+    [
+     15.5,
+     36.0
+    ],
+    [
+     39.5,
+     36.0
+    ],
+    [
+     39.5,
+     40.5
+    ],
+    [
+     62.0,
+     40.5
+    ],
+    [
+     62.5,
+     8.5
+    ],
+    [
+     68.0,
+     8.5
+    ],
+    [
+     68.0,
+     -14.5
+    ],
+    [
+     62.5,
+     -14.5
+    ],
+    [
+     62.5,
+     -38.5
+    ],
+    [
+     65.0,
+     -38.5
+    ],
+    [
+     65.0,
+     -43.0
+    ],
+    [
+     62.5,
+     -43.0
+    ],
+    [
+     62.5,
+     -45.0
+    ],
+    [
+     39.5,
+     -45.0
+    ],
+    [
+     39.5,
+     -41.5
+    ],
+    [
+     15.0,
+     -41.5
+    ],
+    [
+     15.0,
+     -47.0
+    ],
+    [
+     -15.0,
+     -47.0
+    ],
+    [
+     -15.0,
+     -41.5
+    ],
+    [
+     -39.5,
+     -41.5
+    ],
+    [
+     -39.5,
+     -45.0
+    ],
+    [
+     -62.0,
+     -45.0
+    ],
+    [
+     -62.0,
+     -15.0
+    ],
+    [
+     -67.5,
+     -15.0
+    ],
+    [
+     -67.5,
+     8.0
+    ],
+    [
+     -62.5,
+     8.0
+    ],
+    [
+     -62.5,
+     32.5
+    ],
+    [
+     -66.0,
+     33.0
+    ],
+    [
+     -66.0,
+     35.0
+    ],
+    [
+     -62.5,
+     35.0
+    ],
+    [
+     -62.5,
+     39.5
+    ],
+    [
+     -39.5,
+     39.5
+    ],
+    [
+     -39.5,
+     36.0
+    ],
+    [
+     -16.0,
+     36.0
+    ],
+    [
+     -16.0,
+     46.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041275",
+  "Wikidata Q2018451",
+  "Wikipedia: Old Patent Office Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

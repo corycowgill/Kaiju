@@ -1,0 +1,66 @@
+{
+ "id": "block_b552",
+ "building": "b552",
+ "name": "1100 New Jersey Avenue Southeast",
+ "address": "1100 New Jersey Avenue Southeast",
+ "replaces": [
+  "b552"
+ ],
+ "heightM": 24.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#d9d0bc",
+  "glass": "#3f4a52",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     22.0,
+     -43.0
+    ],
+    [
+     -22.5,
+     -43.0
+    ],
+    [
+     1.0,
+     41.5
+    ],
+    [
+     12.0,
+     41.5
+    ],
+    [
+     12.0,
+     43.5
+    ],
+    [
+     22.5,
+     42.5
+    ],
+    [
+     19.5,
+     31.0
+    ],
+    [
+     22.0,
+     31.0
+    ]
+   ],
+   "min": 0,
+   "top": 24.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/67260146"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

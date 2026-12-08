@@ -1,0 +1,74 @@
+{
+ "id": "block_b404",
+ "building": "b404",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b404"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#cbbfa6",
+  "glass": "#3a444c",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.0,
+     -3.5
+    ],
+    [
+     -14.0,
+     -4.5
+    ],
+    [
+     -27.5,
+     -5.0
+    ],
+    [
+     -27.5,
+     -14.0
+    ],
+    [
+     -30.5,
+     -14.0
+    ],
+    [
+     -30.5,
+     4.5
+    ],
+    [
+     14.0,
+     4.5
+    ],
+    [
+     14.0,
+     11.5
+    ],
+    [
+     31.0,
+     11.5
+    ],
+    [
+     31.0,
+     -3.5
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66417564"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

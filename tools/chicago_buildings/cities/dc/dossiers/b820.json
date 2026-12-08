@@ -1,0 +1,82 @@
+{
+ "building": "b820",
+ "name": "Cutts-Madison House",
+ "osmRef": "way/48056889",
+ "layout": {
+  "xz": [
+   -83.8,
+   -265.8
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    12.5,
+    -8.0
+   ],
+   [
+    -11.0,
+    -8.0
+   ],
+   [
+    -12.5,
+    8.0
+   ],
+   [
+    1.0,
+    7.5
+   ],
+   [
+    0.5,
+    2.0
+   ],
+   [
+    9.0,
+    2.0
+   ],
+   [
+    9.0,
+    -1.5
+   ],
+   [
+    12.5,
+    -1.5
+   ]
+  ],
+  "areaM2": 302
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Cutts-Madison House",
+  "addr:street": "H Street Northwest",
+  "building": "yes",
+  "building:levels": "3",
+  "wikidata": "Q1146590",
+  "wikipedia": "en:Cutts–Madison House"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1146590",
+  "label": "Cutts-Madison House",
+  "description": "house in Washington, D.C.",
+  "year": "1819",
+  "images": [
+   "Dolley madison house northwest01.JPG"
+  ],
+  "commonsCategory": "Cutts-Madison House",
+  "enwiki": "Cutts–Madison House"
+ },
+ "wikipedia": {
+  "title": "Cutts–Madison House",
+  "infoboxImage": "Dolley Madison House west side.jpg",
+  "infobox": {
+   "architect": "| client=Richard Cutts",
+   "architectural_style": "American colonial"
+  },
+  "lead": "The Cutts–Madison House (also known as the Dolley Madison House) is a Federal-style historic home, now used for offices, located at 1520 H Street NW in Washington, D.C. The house is best known for being the residence of former First Lady Dolley Madison, who lived there from November 1837 until her death in July 1849.\n\nThe Cutts–Madison House is part of the Lafayette Square Historic District, a National Historic Landmark District. Now owned by the federal government, it is used as part of a federal courts complex."
+ },
+ "heights": {
+  "layout": 13.0
+ }
+}

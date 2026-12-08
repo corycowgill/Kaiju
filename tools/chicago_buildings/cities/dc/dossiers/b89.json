@@ -1,0 +1,152 @@
+{
+ "building": "b89",
+ "name": "International Monetary Fund",
+ "osmRef": "relation/1029285",
+ "layout": {
+  "xz": [
+   -245.8,
+   -242.0
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    38.0,
+    -54.5
+   ],
+   [
+    -40.5,
+    -54.5
+   ],
+   [
+    -40.5,
+    -51.5
+   ],
+   [
+    -45.5,
+    -51.5
+   ],
+   [
+    -45.5,
+    -36.5
+   ],
+   [
+    -49.5,
+    -36.5
+   ],
+   [
+    -49.5,
+    -16.5
+   ],
+   [
+    -46.0,
+    -16.5
+   ],
+   [
+    -46.0,
+    51.5
+   ],
+   [
+    -40.5,
+    51.5
+   ],
+   [
+    -40.5,
+    57.5
+   ],
+   [
+    -12.0,
+    57.5
+   ],
+   [
+    -12.0,
+    55.0
+   ],
+   [
+    36.0,
+    55.0
+   ],
+   [
+    36.0,
+    49.5
+   ],
+   [
+    41.5,
+    49.5
+   ],
+   [
+    41.5,
+    24.0
+   ],
+   [
+    49.5,
+    24.0
+   ],
+   [
+    49.5,
+    9.5
+   ],
+   [
+    42.0,
+    9.5
+   ],
+   [
+    42.0,
+    -13.5
+   ],
+   [
+    37.0,
+    -13.5
+   ],
+   [
+    37.5,
+    -36.5
+   ],
+   [
+    42.0,
+    -36.5
+   ],
+   [
+    42.0,
+    -51.5
+   ],
+   [
+    38.0,
+    -51.5
+   ]
+  ],
+  "areaM2": 9676
+ },
+ "podiums": [],
+ "osm": {
+  "name": "International Monetary Fund",
+  "addr:housenumber": "700",
+  "addr:street": "19th Street Northwest",
+  "building": "office",
+  "building:levels": "12",
+  "wikidata": "Q7804",
+  "wikipedia": "en:International Monetary Fund",
+  "website": "https://www.imf.org/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7804",
+  "label": "International Monetary Fund",
+  "description": "international financial institution",
+  "year": "1944",
+  "images": [
+   "IMF building HR.jpg"
+  ],
+  "commonsCategory": "International Monetary Fund",
+  "enwiki": "International Monetary Fund"
+ },
+ "wikipedia": {
+  "title": "International Monetary Fund",
+  "infoboxImage": "International Monetary Fund (IMF) (53844898894).jpg",
+  "lead": ", secure financial stability, facilitate international trade, promote high employment and sustainable economic growth, and reduce poverty around the world\". The IMF acts as a lender of last resort to its members experiencing actual or potential balance of payments crises.\nEstablished in July 1944 at the Bretton Woods Conference based on the ideas of Harry Dexter White and John Maynard Keynes, the IMF came into formal existence in 1945 with 29 member countries and the goal of reconstructing the international monetary system. For its first three decades, the IMF oversaw the Bretton Woods system of fixed exchange rate arrangements. Following the collapse of this system in 1971, the Fund's role shifted to managing balance-of-payments difficulties and international financial crises, becoming a key institution in the era of globalization.\nThrough a quota system, countries contribute funds to a pool from which they can borrow if they experience balance-of-payments problems; a country's quota also determines its voting power. As a condition for loans, the IMF often requires borrowing countries to undertake policy reforms, known as structural adjustment. The organization also provides technical assistance and economic surveillance of its members' economies.\nThe IMF's loan conditions have been criticized for imposing austerity measures that can hinder economic recovery and harm the most vulnerable populations. Critics argue that the Fund's policies limit the economic sovereignty of borrowing nations and that its governance structure is dominated by Western countries, which hold a disproportionate share of voting power. The current managing director is Bulgarian economist Kristalina Georgieva, who has served since 1 October 2019 and began a second five-year term on 1 October 2024."
+ },
+ "heights": {
+  "layout": 47.0
+ }
+}

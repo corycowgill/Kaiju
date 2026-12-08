@@ -1,0 +1,56 @@
+{
+ "id": "patriots_plaza_iii",
+ "building": "b167",
+ "name": "Patriots Plaza III",
+ "address": "375 E Street Southwest",
+ "replaces": [
+  "b167"
+ ],
+ "heightM": 43.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8c2b2",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     53.5,
+     -23.0
+    ],
+    [
+     -49.5,
+     -61.0
+    ],
+    [
+     -49.5,
+     -18.5
+    ],
+    [
+     14.0,
+     4.0
+    ],
+    [
+     14.0,
+     48.0
+    ],
+    [
+     54.5,
+     48.5
+    ]
+   ],
+   "min": 0,
+   "top": 43.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/535720700"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

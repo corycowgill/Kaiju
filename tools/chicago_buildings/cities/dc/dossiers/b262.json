@@ -1,0 +1,53 @@
+{
+ "building": "b262",
+ "name": "Harlow",
+ "osmRef": "way/674542586",
+ "layout": {
+  "xz": [
+   473.8,
+   237.8
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    6.0,
+    -1.0
+   ],
+   [
+    6.0,
+    -18.5
+   ],
+   [
+    -14.5,
+    -18.5
+   ],
+   [
+    -14.5,
+    18.5
+   ],
+   [
+    14.0,
+    18.5
+   ],
+   [
+    14.0,
+    -1.0
+   ]
+  ],
+  "areaM2": 914
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Harlow",
+  "addr:housenumber": "1100",
+  "addr:street": "2nd Place Southeast",
+  "building": "apartments",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

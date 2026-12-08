@@ -1,0 +1,55 @@
+{
+ "building": "b337",
+ "name": "",
+ "osmRef": "way/67100534",
+ "layout": {
+  "xz": [
+   382.3,
+   -251.7
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-40 m",
+  "footprint": [
+   [
+    67.5,
+    -15.0
+   ],
+   [
+    -71.5,
+    -15.0
+   ],
+   [
+    -71.5,
+    11.5
+   ],
+   [
+    45.5,
+    11.5
+   ],
+   [
+    45.5,
+    15.0
+   ],
+   [
+    66.5,
+    15.5
+   ],
+   [
+    71.0,
+    -3.5
+   ]
+  ],
+  "areaM2": 3810
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "715",
+  "addr:street": "North Capitol Street Northeast",
+  "building": "warehouse"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

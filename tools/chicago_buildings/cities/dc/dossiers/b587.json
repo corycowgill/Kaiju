@@ -1,0 +1,63 @@
+{
+ "building": "b587",
+ "name": "American Red Cross",
+ "osmRef": "way/65780859",
+ "layout": {
+  "xz": [
+   -197.5,
+   -151.9
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -9.5,
+    34.5
+   ],
+   [
+    9.5,
+    34.5
+   ],
+   [
+    9.0,
+    -34.5
+   ],
+   [
+    -9.5,
+    -34.5
+   ]
+  ],
+  "areaM2": 1294
+ },
+ "podiums": [],
+ "osm": {
+  "name": "American Red Cross",
+  "addr:housenumber": "431",
+  "addr:street": "18th Street Northwest",
+  "building": "yes",
+  "building:levels": "5",
+  "wikidata": "Q470110",
+  "wikipedia": "en:American Red Cross"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q470110",
+  "label": null,
+  "description": "National Red Cross Society in the United States",
+  "year": "1881",
+  "images": [
+   "American Red Cross headquarters.JPG"
+  ],
+  "commonsCategory": "American Red Cross",
+  "enwiki": "American Red Cross"
+ },
+ "wikipedia": {
+  "title": "American Red Cross",
+  "infoboxImage": "Headquarters building of the American Red Cross, Washington, D.C LCCN2011632232.jpg",
+  "lead": "The American Red Cross (ARC) is an American nonprofit humanitarian organization that provides emergency assistance, disaster relief, and disaster preparedness education in the United States. Clara Barton founded the organization in 1881 initially learning of the Red Cross, founded 1867 in Geneva, Switzerland. It is the designated American affiliate of the International Federation of Red Cross and Red Crescent Societies and the International Red Cross and Red Crescent Movement.\n\nThe organization has provided services after many notable disasters, including the sinking of the RMS Titanic in 1912, World War I, the Spanish flu pandemic of 1917, World War II, Hurricane Katrina, and the Maui wildfires of 2016. It also provides blood banking services."
+ },
+ "heights": {
+  "layout": 20.5
+ }
+}

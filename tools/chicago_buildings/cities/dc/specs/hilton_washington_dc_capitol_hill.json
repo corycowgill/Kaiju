@@ -1,0 +1,78 @@
+{
+ "id": "hilton_washington_dc_capitol_hill",
+ "building": "b74",
+ "name": "Hilton Washington DC Capitol Hill",
+ "address": "525 New Jersey Avenue Northwest",
+ "replaces": [
+  "b74"
+ ],
+ "heightM": 50.75,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b8968a",
+  "glass": "#3a4048",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     60.5,
+     -31.0
+    ],
+    [
+     -43.0,
+     -31.0
+    ],
+    [
+     -61.0,
+     -31.0
+    ],
+    [
+     -51.5,
+     5.0
+    ],
+    [
+     -42.5,
+     2.0
+    ],
+    [
+     -34.5,
+     30.5
+    ],
+    [
+     -4.5,
+     22.5
+    ],
+    [
+     -2.0,
+     31.0
+    ],
+    [
+     52.0,
+     30.5
+    ],
+    [
+     52.0,
+     3.5
+    ],
+    [
+     60.5,
+     3.5
+    ]
+   ],
+   "min": 0,
+   "top": 50.75
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040879"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

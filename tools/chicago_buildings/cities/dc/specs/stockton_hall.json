@@ -1,0 +1,50 @@
+{
+ "id": "stockton_hall",
+ "building": "b627",
+ "name": "Stockton Hall",
+ "address": "720 20th Street Northwest",
+ "replaces": [
+  "b627"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d8cfba",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     10.5,
+     16.5
+    ],
+    [
+     10.5,
+     -16.5
+    ],
+    [
+     -10.5,
+     -16.0
+    ],
+    [
+     -10.5,
+     17.0
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409147",
+  "Wikidata Q7618229",
+  "Wikipedia: Stockton Hall"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

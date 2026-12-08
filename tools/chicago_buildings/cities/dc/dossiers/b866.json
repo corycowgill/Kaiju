@@ -1,0 +1,79 @@
+{
+ "building": "b866",
+ "name": "Central Union Mission",
+ "osmRef": "way/67093742",
+ "layout": {
+  "xz": [
+   328.2,
+   -236.3
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    14.0,
+    -1.0
+   ],
+   [
+    14.0,
+    -12.0
+   ],
+   [
+    2.0,
+    -12.0
+   ],
+   [
+    2.0,
+    -10.5
+   ],
+   [
+    -14.0,
+    -10.5
+   ],
+   [
+    -14.0,
+    10.5
+   ],
+   [
+    2.5,
+    10.5
+   ],
+   [
+    2.5,
+    12.5
+   ],
+   [
+    14.0,
+    12.5
+   ],
+   [
+    14.0,
+    1.5
+   ],
+   [
+    10.5,
+    1.5
+   ],
+   [
+    10.5,
+    -1.0
+   ]
+  ],
+  "areaM2": 620
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Central Union Mission",
+  "addr:housenumber": "65",
+  "addr:street": "Massachusetts Avenue Northwest",
+  "building": "yes",
+  "building:levels": "3",
+  "website": "https://www.missiondc.org/",
+  "amenity": "social_facility"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

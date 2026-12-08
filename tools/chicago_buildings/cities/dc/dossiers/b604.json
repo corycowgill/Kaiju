@@ -1,0 +1,41 @@
+{
+ "building": "b604",
+ "name": "",
+ "osmRef": "way/906933186",
+ "layout": {
+  "xz": [
+   474.0,
+   247.2
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "heuristic:block-median(20 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -13.0,
+    -19.5
+   ],
+   [
+    -12.5,
+    19.5
+   ],
+   [
+    13.0,
+    19.5
+   ],
+   [
+    13.0,
+    -19.5
+   ]
+  ],
+  "areaM2": 1004
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5
+ }
+}

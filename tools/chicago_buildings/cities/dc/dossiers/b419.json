@@ -1,0 +1,44 @@
+{
+ "building": "b419",
+ "name": "Woolly Mamoth Theatre Company",
+ "osmRef": "way/48041298",
+ "layout": {
+  "xz": [
+   144.5,
+   -154.8
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(40 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -9.5,
+    -12.0
+   ],
+   [
+    -9.5,
+    12.0
+   ],
+   [
+    9.5,
+    12.0
+   ],
+   [
+    9.0,
+    -12.0
+   ]
+  ],
+  "areaM2": 450
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Woolly Mamoth Theatre Company",
+  "addr:housenumber": "641",
+  "addr:street": "D Street Northwest",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

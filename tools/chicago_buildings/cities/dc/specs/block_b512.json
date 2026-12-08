@@ -1,0 +1,55 @@
+{
+ "id": "block_b512",
+ "building": "b512",
+ "name": "2013 H Street Northwest",
+ "address": "2013 H Street Northwest",
+ "replaces": [
+  "b512"
+ ],
+ "heightM": 28.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a7480",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     5.5,
+     -21.5
+    ],
+    [
+     -5.5,
+     -21.5
+    ],
+    [
+     -5.5,
+     13.0
+    ],
+    [
+     -1.0,
+     13.0
+    ],
+    [
+     -1.0,
+     21.0
+    ],
+    [
+     5.0,
+     21.0
+    ]
+   ],
+   "min": 0,
+   "top": 28.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409248"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

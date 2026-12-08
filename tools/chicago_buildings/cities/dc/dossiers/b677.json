@@ -1,0 +1,95 @@
+{
+ "building": "b677",
+ "name": "Federal Reserve",
+ "osmRef": "way/66419042",
+ "layout": {
+  "xz": [
+   -246.2,
+   -109.9
+  ],
+  "heightM": 14.5,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -23.5,
+    -22.0
+   ],
+   [
+    -39.5,
+    -22.0
+   ],
+   [
+    -39.5,
+    21.5
+   ],
+   [
+    39.5,
+    21.5
+   ],
+   [
+    39.0,
+    -21.5
+   ],
+   [
+    23.5,
+    -21.5
+   ],
+   [
+    23.5,
+    5.5
+   ],
+   [
+    7.5,
+    5.5
+   ],
+   [
+    7.5,
+    -16.5
+   ],
+   [
+    2.5,
+    -16.5
+   ],
+   [
+    2.5,
+    -19.5
+   ],
+   [
+    -3.0,
+    -19.5
+   ],
+   [
+    -3.0,
+    -16.5
+   ],
+   [
+    -7.5,
+    -16.5
+   ],
+   [
+    -7.5,
+    5.5
+   ],
+   [
+    -23.5,
+    5.5
+   ]
+  ],
+  "areaM2": 2472
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Federal Reserve",
+  "addr:housenumber": "1951",
+  "addr:street": "Constitution Avenue Northwest",
+  "building": "office",
+  "height": "14.51",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.5,
+  "osm": 14.51
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "w_b_hibbs_and_company_building",
+ "building": "b451",
+ "name": "W. B. Hibbs and Company Building",
+ "address": "725 15th Street Northwest",
+ "replaces": [
+  "b451"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.0,
+     -7.0
+    ],
+    [
+     -17.0,
+     6.5
+    ],
+    [
+     8.5,
+     6.5
+    ],
+    [
+     17.0,
+     -7.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48056865",
+  "Wikidata Q16902800",
+  "Wikipedia: W. B. Hibbs and Company Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

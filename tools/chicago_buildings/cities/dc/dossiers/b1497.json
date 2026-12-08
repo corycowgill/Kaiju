@@ -1,0 +1,44 @@
+{
+ "building": "b1497",
+ "name": "Multiculture Student Service Center",
+ "osmRef": "way/330441009",
+ "layout": {
+  "xz": [
+   -310.7,
+   -235.2
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(13 m) clamped 4-10 m",
+  "footprint": [
+   [
+    -4.0,
+    -21.0
+   ],
+   [
+    -4.0,
+    21.5
+   ],
+   [
+    3.5,
+    21.5
+   ],
+   [
+    3.5,
+    -21.0
+   ]
+  ],
+  "areaM2": 319
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Multiculture Student Service Center",
+  "addr:housenumber": "2127",
+  "addr:street": "G Street Northwest",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

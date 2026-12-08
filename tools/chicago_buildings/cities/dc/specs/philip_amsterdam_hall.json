@@ -1,0 +1,88 @@
+{
+ "id": "philip_amsterdam_hall",
+ "building": "b292",
+ "name": "Philip Amsterdam Hall",
+ "address": "2350 H Street Northwest",
+ "replaces": [
+  "b292"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bdb8aa",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -12.0,
+     -14.5
+    ],
+    [
+     -30.0,
+     -15.0
+    ],
+    [
+     -30.0,
+     14.5
+    ],
+    [
+     6.5,
+     14.0
+    ],
+    [
+     6.5,
+     13.0
+    ],
+    [
+     10.5,
+     13.0
+    ],
+    [
+     10.5,
+     6.5
+    ],
+    [
+     30.5,
+     6.5
+    ],
+    [
+     30.5,
+     -14.5
+    ],
+    [
+     2.0,
+     -14.5
+    ],
+    [
+     3.0,
+     -3.5
+    ],
+    [
+     -8.0,
+     -3.5
+    ],
+    [
+     -8.0,
+     -2.0
+    ],
+    [
+     -12.0,
+     -2.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66417642"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

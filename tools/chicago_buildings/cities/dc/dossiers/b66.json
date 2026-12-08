@@ -1,0 +1,101 @@
+{
+ "building": "b66",
+ "name": "Johns Hopkins University Bloomberg Center",
+ "osmRef": "way/48040787",
+ "layout": {
+  "xz": [
+   186.8,
+   -111.9
+  ],
+  "heightM": 51.0,
+  "levels": 13,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    45.0,
+    -33.0
+   ],
+   [
+    35.0,
+    -33.0
+   ],
+   [
+    35.0,
+    -31.0
+   ],
+   [
+    -31.0,
+    -31.5
+   ],
+   [
+    -37.0,
+    -15.5
+   ],
+   [
+    -35.0,
+    -14.5
+   ],
+   [
+    -35.5,
+    -12.5
+   ],
+   [
+    -40.0,
+    -14.5
+   ],
+   [
+    -44.5,
+    -1.0
+   ],
+   [
+    -40.0,
+    0.5
+   ],
+   [
+    -44.0,
+    12.5
+   ],
+   [
+    14.5,
+    33.0
+   ],
+   [
+    17.5,
+    24.5
+   ],
+   [
+    24.5,
+    27.0
+   ],
+   [
+    25.5,
+    23.5
+   ],
+   [
+    30.5,
+    25.0
+   ],
+   [
+    31.5,
+    21.0
+   ],
+   [
+    44.5,
+    26.5
+   ]
+  ],
+  "areaM2": 4653
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Johns Hopkins University Bloomberg Center",
+  "addr:housenumber": "555",
+  "addr:street": "Pennsylvania Avenue Northwest",
+  "building": "university",
+  "building:levels": "13"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 51.0
+ }
+}

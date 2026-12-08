@@ -1,0 +1,44 @@
+{
+ "building": "b397",
+ "name": "",
+ "osmRef": "way/74035688",
+ "layout": {
+  "xz": [
+   349.7,
+   -173.6
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    46.0,
+    16.5
+   ],
+   [
+    46.0,
+    -16.5
+   ],
+   [
+    -45.5,
+    -16.0
+   ],
+   [
+    -45.5,
+    16.5
+   ]
+  ],
+  "areaM2": 2997
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "444",
+  "addr:street": "North Capitol Street Northwest",
+  "building": "yes",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

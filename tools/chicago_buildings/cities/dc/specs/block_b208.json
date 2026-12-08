@@ -1,0 +1,92 @@
+{
+ "id": "block_b208",
+ "building": "b208",
+ "name": "1015 Half Street Southeast",
+ "address": "1015 Half Street Southeast",
+ "replaces": [
+  "b208"
+ ],
+ "heightM": 40.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9c4b6",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -31.0,
+     30.5
+    ],
+    [
+     -31.0,
+     34.0
+    ],
+    [
+     -28.5,
+     35.0
+    ],
+    [
+     21.0,
+     34.5
+    ],
+    [
+     21.0,
+     35.5
+    ],
+    [
+     33.0,
+     35.5
+    ],
+    [
+     33.0,
+     28.5
+    ],
+    [
+     31.0,
+     28.5
+    ],
+    [
+     31.0,
+     -35.5
+    ],
+    [
+     -17.0,
+     -35.5
+    ],
+    [
+     -17.0,
+     -31.5
+    ],
+    [
+     -18.5,
+     -31.5
+    ],
+    [
+     -18.5,
+     7.5
+    ],
+    [
+     -32.5,
+     7.5
+    ],
+    [
+     -32.5,
+     30.5
+    ]
+   ],
+   "min": 0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/218572765"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

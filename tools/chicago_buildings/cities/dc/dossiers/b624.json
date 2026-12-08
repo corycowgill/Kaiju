@@ -1,0 +1,87 @@
+{
+ "building": "b624",
+ "name": "Dacor Bacon House Museum",
+ "osmRef": "way/65780838",
+ "layout": {
+  "xz": [
+   -207.4,
+   -212.1
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -8.0,
+    -3.5
+   ],
+   [
+    -10.5,
+    -3.5
+   ],
+   [
+    -10.0,
+    10.5
+   ],
+   [
+    10.0,
+    11.5
+   ],
+   [
+    9.5,
+    -6.5
+   ],
+   [
+    -4.5,
+    -6.5
+   ],
+   [
+    -4.5,
+    -11.5
+   ],
+   [
+    -8.5,
+    -11.5
+   ]
+  ],
+  "areaM2": 362
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Dacor Bacon House Museum",
+  "alt_name": "Ringold-Carroll House",
+  "addr:housenumber": "1801",
+  "addr:street": "F Street Northwest",
+  "building": "house",
+  "building:levels": "4",
+  "start_date": "1825",
+  "wikidata": "Q7334875",
+  "website": "https://dacorbacon.org",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7334875",
+  "label": "Ringgold-Carroll House",
+  "description": "historic house in Washington, D.C., United States",
+  "style": [
+   "Federal architecture"
+  ],
+  "images": [
+   "Ringgold.jpg"
+  ],
+  "commonsCategory": "Ringgold-Carroll House",
+  "enwiki": "Ringgold–Carroll House"
+ },
+ "wikipedia": {
+  "title": "Ringgold–Carroll House",
+  "infoboxImage": "Ringgold.jpg",
+  "infobox": {
+   "architect": "| architecture = Federal"
+  },
+  "lead": "The Ringgold–Carroll House (also formerly known as the John Marshall House and now known as the DACOR–Bacon House) is a historic residence located at 1801 F St Northwest, Washington, D.C. One of the finest of the few remaining examples of Federal period residential architecture in the neighborhood of the White House, it is listed on the National Register of Historic Places. It has been adapted from a historic home into a private club and office space by Diplomatic and Consular Officers, Retired (DACOR) and the DACOR–Bacon House Foundation."
+ },
+ "heights": {
+  "layout": 16.5
+ }
+}

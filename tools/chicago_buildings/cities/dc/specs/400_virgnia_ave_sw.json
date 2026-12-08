@@ -1,0 +1,67 @@
+{
+ "id": "400_virgnia_ave_sw",
+ "building": "b328",
+ "name": "400 Virgnia Ave SW",
+ "address": "400 Virginia Avenue Southwest",
+ "replaces": [
+  "b328"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -31.0,
+     -26.5
+    ],
+    [
+     -31.0,
+     26.5
+    ],
+    [
+     -2.0,
+     26.5
+    ],
+    [
+     -2.0,
+     25.0
+    ],
+    [
+     1.5,
+     25.0
+    ],
+    [
+     1.5,
+     26.5
+    ],
+    [
+     31.0,
+     26.5
+    ],
+    [
+     31.0,
+     -14.5
+    ],
+    [
+     12.0,
+     -5.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037704"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

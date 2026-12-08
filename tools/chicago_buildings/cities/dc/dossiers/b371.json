@@ -1,0 +1,85 @@
+{
+ "building": "b371",
+ "name": "Bond Building",
+ "osmRef": "way/48041498",
+ "layout": {
+  "xz": [
+   -42.1,
+   -241.5
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    25.5,
+    22.5
+   ],
+   [
+    25.5,
+    -21.0
+   ],
+   [
+    23.5,
+    -23.0
+   ],
+   [
+    21.5,
+    -23.0
+   ],
+   [
+    -26.0,
+    -1.0
+   ],
+   [
+    -20.5,
+    11.0
+   ],
+   [
+    -12.5,
+    7.0
+   ],
+   [
+    -5.5,
+    22.5
+   ]
+  ],
+  "areaM2": 1560
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bond Building",
+  "building": "yes",
+  "building:levels": "8",
+  "wikidata": "Q4941273"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4941273",
+  "label": "Bond Building",
+  "description": "building in Washington, D.C., United States of America",
+  "year": "1901",
+  "architect": [
+   "George S. Cooper"
+  ],
+  "style": [
+   "Beaux-Arts"
+  ],
+  "images": [
+   "Bond Building.jpg"
+  ],
+  "commonsCategory": "Bond Building (Washington, DC)",
+  "enwiki": "Bond Building"
+ },
+ "wikipedia": {
+  "title": "Bond Building",
+  "infoboxImage": "Bond Building.jpg",
+  "infobox": {
+   "architect": "George S. Cooper"
+  },
+  "lead": "The Bond Building is an historic office building located at 1400 New York Avenue, N.W., in downtown Washington, D.C. It was designed by architect George S. Cooper in 1901. The building was constructed by Charles Henry Bond, for an estimated $300,000. A developer bought the building in 1979, and applied for a demolition permit.\n\nIn 1980, D.C. Superior Court Judge William E. Stewart, Jr. blocked demolition in 1980. In 1983, the building was listed on the National Register of Historic Places."
+ },
+ "heights": {
+  "layout": 32.0
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "id": "republican_national_committee_offices",
+ "building": "b602",
+ "name": "Republican National Committee Offices",
+ "address": "310 1st Street Southeast",
+ "replaces": [
+  "b602"
+ ],
+ "heightM": 18.0,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9c4b6",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.26,
+     -24.7
+    ],
+    [
+     -6.64,
+     -24.7
+    ],
+    [
+     -2.85,
+     -24.69
+    ],
+    [
+     12.58,
+     -24.68
+    ],
+    [
+     12.57,
+     -23.89
+    ],
+    [
+     12.56,
+     -3.4
+    ],
+    [
+     12.55,
+     7.16
+    ],
+    [
+     12.53,
+     24.11
+    ],
+    [
+     12.53,
+     24.54
+    ],
+    [
+     -15.28,
+     24.52
+    ],
+    [
+     -15.25,
+     -5.38
+    ],
+    [
+     -14.83,
+     -5.38
+    ],
+    [
+     -14.82,
+     -16.67
+    ],
+    [
+     -15.27,
+     -16.67
+    ]
+   ],
+   "min": 0.0,
+   "top": 14.4
+  },
+  {
+   "poly": [
+    [
+     12.56,
+     -3.4
+    ],
+    [
+     15.68,
+     -3.4
+    ],
+    [
+     15.71,
+     -23.89
+    ],
+    [
+     12.57,
+     -23.89
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.6
+  },
+  {
+   "poly": [
+    [
+     12.53,
+     24.11
+    ],
+    [
+     15.65,
+     24.11
+    ],
+    [
+     15.67,
+     7.16
+    ],
+    [
+     12.55,
+     7.16
+    ]
+   ],
+   "min": 0.0,
+   "top": 3.6
+  },
+  {
+   "poly": [
+    [
+     -3.02,
+     -18.66
+    ],
+    [
+     10.44,
+     -18.61
+    ],
+    [
+     10.36,
+     7.91
+    ],
+    [
+     -3.1,
+     7.88
+    ]
+   ],
+   "min": 14.4,
+   "top": 18.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48039982",
+  "Wikidata Q2145369",
+  "Wikipedia: Republican National Committee"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

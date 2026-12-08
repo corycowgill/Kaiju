@@ -1,0 +1,86 @@
+{
+ "building": "b1560",
+ "name": "Swartzell, Rheem and Hensey Building",
+ "osmRef": "way/48056756",
+ "layout": {
+  "xz": [
+   -56.0,
+   -256.8
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(40 m) clamped 4-10 m",
+  "footprint": [
+   [
+    -17.0,
+    -5.0
+   ],
+   [
+    -17.0,
+    -2.0
+   ],
+   [
+    -19.5,
+    -2.0
+   ],
+   [
+    -19.0,
+    3.5
+   ],
+   [
+    -17.0,
+    3.5
+   ],
+   [
+    -17.0,
+    5.0
+   ],
+   [
+    14.5,
+    5.0
+   ],
+   [
+    14.5,
+    -2.0
+   ],
+   [
+    19.5,
+    -2.0
+   ],
+   [
+    19.5,
+    -5.0
+   ]
+  ],
+  "areaM2": 342
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Swartzell, Rheem and Hensey Building",
+  "old_name": "Playhouse Theater",
+  "addr:housenumber": "727",
+  "addr:street": "15th Street Northwest",
+  "building": "yes",
+  "start_date": "1908",
+  "wikidata": "Q16900969",
+  "wikipedia": "en:Swartzell, Rheem and Hensey Company Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q16900969",
+  "label": "Swartzell, Rheem and Hensey Company Building",
+  "description": "building in Washington DC, United States",
+  "images": [
+   "725-729 15th Street NW.jpg"
+  ],
+  "commonsCategory": "Swartzell, Rheem and Hensey Company Building",
+  "enwiki": "Swartzell, Rheem and Hensey Company Building"
+ },
+ "wikipedia": {
+  "title": "Swartzell, Rheem and Hensey Company Building",
+  "lead": "The Swartzell, Rheem and Hensey Company Building is a neo-classical building on 727 15th Street NW, Washington DC. It was designed by architect Paul J. Pelz in 1907 for a local brokerage firm, which neighbored other brokers in this section of 15th Street neighboring the US Treasury. \n\nIn 1948 the building was converted into a movie theater and renamed Playhouse Theater. The theater closed in the early 1980s and an apartment block was built above what had until then been a low-rise building."
+ },
+ "heights": {
+  "layout": 10.0
+ }
+}

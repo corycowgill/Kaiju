@@ -1,0 +1,137 @@
+{
+ "id": "onyx",
+ "building": "b206",
+ "name": "Onyx",
+ "address": "1100 1st Street Southeast",
+ "replaces": [
+  "b206"
+ ],
+ "heightM": 40.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -0.5,
+     -22.5
+    ],
+    [
+     -3.5,
+     -22.5
+    ],
+    [
+     -3.5,
+     -21.0
+    ],
+    [
+     -9.5,
+     -22.0
+    ],
+    [
+     -9.5,
+     -20.5
+    ],
+    [
+     -15.0,
+     -20.5
+    ],
+    [
+     -15.0,
+     -23.0
+    ],
+    [
+     -23.0,
+     -23.0
+    ],
+    [
+     -22.5,
+     23.0
+    ],
+    [
+     1.5,
+     23.5
+    ],
+    [
+     1.5,
+     2.0
+    ],
+    [
+     22.5,
+     2.0
+    ],
+    [
+     22.5,
+     -21.0
+    ],
+    [
+     16.5,
+     -21.0
+    ],
+    [
+     16.5,
+     -22.0
+    ],
+    [
+     14.5,
+     -22.0
+    ],
+    [
+     14.5,
+     -21.0
+    ],
+    [
+     11.5,
+     -21.0
+    ],
+    [
+     11.5,
+     -22.5
+    ],
+    [
+     8.0,
+     -22.5
+    ],
+    [
+     8.0,
+     -21.0
+    ],
+    [
+     5.5,
+     -21.0
+    ],
+    [
+     5.5,
+     -22.5
+    ],
+    [
+     2.5,
+     -22.0
+    ],
+    [
+     2.5,
+     -21.0
+    ],
+    [
+     -0.5,
+     -21.0
+    ]
+   ],
+   "min": 0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/67260512",
+  "Wikidata Q7095202",
+  "Wikipedia: Onyx on First"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

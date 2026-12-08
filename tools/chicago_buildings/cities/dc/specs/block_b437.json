@@ -1,0 +1,73 @@
+{
+ "id": "block_b437",
+ "building": "b437",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b437"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a7480",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     2.5,
+     -12.0
+    ],
+    [
+     2.5,
+     -7.5
+    ],
+    [
+     -3.5,
+     -7.5
+    ],
+    [
+     -3.5,
+     -3.5
+    ],
+    [
+     -23.5,
+     -3.5
+    ],
+    [
+     -23.5,
+     12.0
+    ],
+    [
+     24.0,
+     12.0
+    ],
+    [
+     24.0,
+     -8.0
+    ],
+    [
+     20.5,
+     -8.0
+    ],
+    [
+     20.5,
+     -12.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041521",
+  "Wikidata Q5092895",
+  "Wikipedia: Chesapeake and Potomac Telephone Company Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

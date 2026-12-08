@@ -1,0 +1,422 @@
+{
+ "building": "b131",
+ "name": "Pan American Health Organization",
+ "osmRef": "way/66409143",
+ "layout": {
+  "xz": [
+   -337.8,
+   -183.9
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:parts",
+  "footprint": [
+   [
+    2.0,
+    -24.0
+   ],
+   [
+    -7.5,
+    -29.0
+   ],
+   [
+    -29.0,
+    -36.5
+   ],
+   [
+    -32.5,
+    -23.5
+   ],
+   [
+    -13.5,
+    -16.5
+   ],
+   [
+    -16.0,
+    -11.0
+   ],
+   [
+    -25.0,
+    -8.5
+   ],
+   [
+    -31.0,
+    -2.0
+   ],
+   [
+    -32.0,
+    3.5
+   ],
+   [
+    -32.0,
+    7.5
+   ],
+   [
+    -27.5,
+    15.5
+   ],
+   [
+    -23.0,
+    18.5
+   ],
+   [
+    -17.5,
+    19.5
+   ],
+   [
+    -12.0,
+    19.0
+   ],
+   [
+    -7.5,
+    16.0
+   ],
+   [
+    -4.0,
+    13.0
+   ],
+   [
+    -2.0,
+    8.0
+   ],
+   [
+    -1.5,
+    2.5
+   ],
+   [
+    -3.5,
+    -2.5
+   ],
+   [
+    1.5,
+    -8.0
+   ],
+   [
+    15.0,
+    4.5
+   ],
+   [
+    26.5,
+    20.0
+   ],
+   [
+    37.5,
+    13.0
+   ],
+   [
+    33.0,
+    5.5
+   ],
+   [
+    20.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 1892
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Pan American Health Organization",
+  "alt_name": "World Health Organization (WHO) - Regional office for the Americas",
+  "addr:housenumber": "525",
+  "addr:street": "23rd Street Northwest",
+  "building": "yes",
+  "architect": "Román Fresnedo Siri",
+  "wikidata": "Q1856835"
+ },
+ "parts": [
+  {
+   "osm": "way/445811335",
+   "poly": [
+    [
+     -25.54,
+     -24.05
+    ],
+    [
+     -22.77,
+     -32.12
+    ],
+    [
+     -13.85,
+     -28.98
+    ],
+    [
+     -5.1,
+     -24.75
+    ],
+    [
+     3.99,
+     -19.24
+    ],
+    [
+     12.29,
+     -13.29
+    ],
+    [
+     19.96,
+     -6.37
+    ],
+    [
+     26.58,
+     1.3
+    ],
+    [
+     32.1,
+     8.12
+    ],
+    [
+     24.5,
+     13.19
+    ],
+    [
+     18.92,
+     5.75
+    ],
+    [
+     12.82,
+     -0.84
+    ],
+    [
+     6.26,
+     -6.49
+    ],
+    [
+     -0.8,
+     -11.78
+    ],
+    [
+     -8.71,
+     -16.71
+    ],
+    [
+     -17.32,
+     -20.91
+    ]
+   ],
+   "top": 39.6,
+   "min": 0.0,
+   "areaM2": 587
+  },
+  {
+   "osm": "way/445811336",
+   "poly": [
+    [
+     -32.73,
+     -23.6
+    ],
+    [
+     -29.16,
+     -36.52
+    ],
+    [
+     -17.9,
+     -33.17
+    ],
+    [
+     -7.55,
+     -28.97
+    ],
+    [
+     1.91,
+     -23.91
+    ],
+    [
+     11.02,
+     -17.75
+    ],
+    [
+     20.07,
+     -10.03
+    ],
+    [
+     26.89,
+     -2.69
+    ],
+    [
+     33.17,
+     5.31
+    ],
+    [
+     37.74,
+     12.91
+    ],
+    [
+     26.67,
+     20.01
+    ],
+    [
+     20.13,
+     10.58
+    ],
+    [
+     15.03,
+     4.51
+    ],
+    [
+     7.46,
+     -2.9
+    ],
+    [
+     1.27,
+     -7.86
+    ],
+    [
+     -5.41,
+     -12.85
+    ],
+    [
+     -13.47,
+     -16.72
+    ]
+   ],
+   "top": 36.0,
+   "min": 0.0,
+   "areaM2": 1097
+  },
+  {
+   "osm": "way/445811337",
+   "poly": [
+    [
+     -15.84,
+     -10.89
+    ],
+    [
+     -21.03,
+     -10.36
+    ],
+    [
+     -25.05,
+     -8.59
+    ],
+    [
+     -28.41,
+     -5.75
+    ],
+    [
+     -30.83,
+     -2.07
+    ],
+    [
+     -32.2,
+     3.26
+    ],
+    [
+     -31.86,
+     7.66
+    ],
+    [
+     -30.27,
+     11.78
+    ],
+    [
+     -27.55,
+     15.26
+    ],
+    [
+     -22.96,
+     18.3
+    ],
+    [
+     -17.61,
+     19.53
+    ],
+    [
+     -12.16,
+     18.8
+    ],
+    [
+     -7.32,
+     16.21
+    ],
+    [
+     -4.23,
+     12.89
+    ],
+    [
+     -2.09,
+     8.27
+    ],
+    [
+     -1.66,
+     2.55
+    ],
+    [
+     -3.27,
+     -2.68
+    ],
+    [
+     -6.41,
+     -6.8
+    ],
+    [
+     -10.77,
+     -9.65
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 720
+  },
+  {
+   "osm": "way/445811338",
+   "poly": [
+    [
+     -13.47,
+     -16.72
+    ],
+    [
+     -15.84,
+     -10.89
+    ],
+    [
+     -10.77,
+     -9.65
+    ],
+    [
+     -6.41,
+     -6.8
+    ],
+    [
+     -3.27,
+     -2.68
+    ],
+    [
+     1.27,
+     -7.86
+    ],
+    [
+     -5.41,
+     -12.85
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 94
+  }
+ ],
+ "partsCoverage": 1.32,
+ "partsTopM": 39.6,
+ "wikidata": {
+  "id": "Q1856835",
+  "label": "Pan American Health Organization",
+  "description": "international public health agency",
+  "year": "1902",
+  "images": [
+   "Pan American Health Organization building.jpg"
+  ],
+  "commonsCategory": "Pan American Health Organization",
+  "enwiki": "Pan American Health Organization"
+ },
+ "wikipedia": {
+  "title": "Pan American Health Organization",
+  "lead": "The Pan American Health Organization (PAHO) is a specialized agency of the United Nations (UN) in charge of international health cooperation in the Americas. It fosters technical cooperation among member countries to fight communicable and noncommunicable diseases, strengthen health systems, and respond to emergencies and disasters.\n\nPAHO has 35 Member States and four Associate Members in the region. Headquartered in Washington, D.C., PAHO is the regional office for the World Health Organization in the Americas, and the health organization of the Inter-American System. It is known in Latin America as the OPS () or OPAS ().",
+  "sections": {
+   "Description": "PAHO has scientific and technical expertise at its headquarters, in its 27 country offices, and its three Pan American centers, all working with the countries of the Americas in dealing with priority health issues. The health authorities of PAHO's Member States set PAHO's technical and administrative policies through its governing bodies. The PAHO Member States include all 35 countries in the Americas; Puerto Rico is an associate member. France, the Kingdom of the Netherlands, and the United Kingdom of Great Britain and Northern Ireland are the participating states, and Portugal and Spain are the observer states.\nThe Organization's mission is to strengthen national and local health systems and improve the health of the peoples of the Americas, in collaboration with Ministries of Health, other government and international agencies, nongovernmental organizations, universities, social security agencies, community groups, and many others.\nPAHO promotes universal health coverage and universal access to health and strengthening of health systems based on primary health care strategies. It assists countries in fighting infectious diseases such as malaria, cholera, dengue, HIV and tuberculosis as well as the region's growing epidemic of noncommunicable diseases such as cardiovascular disease, cancer and diabetes. PAHO engages in technical cooperation with ministries of health and facilitates coordination with other sectors to promote health in all policies. PAHO also promotes the use",
+   "Headquarters building": "In March 1960, President Eisenhower signed into law a bill passed by the U.S. Congress authorizing the U.S. government to purchase and donate a lot for the PAHO headquarters in Washington, D.C. After a competitive bid, in October 1961, the PAHO declared Uruguayan architect Román Fresnedo Siri the winner of its competition. At the ceremony announcing him as a winner, the organization's Director Abraham Horwitz said \"this beautiful building will become a monument to the ideal of better health for the peoples of the Americas.\" He described the winning design as one of \"both grace and utility\", and said, \"it reflects the high ideals of the Pan-American spirit in an age when we must move ahead to build a better future for our peoples.\"\nThe building was designed in a modernist style. Constructed in 1965, the exterior features 29 round bronze seals of the founding nations of the Pan American Health Organization, designed by American sculptor Michael Lantz. In 1993 the seals were surveyed by the Smithsonian Institution's Save Outdoor Sculpture! program and were described as needing conservation treatment.\nConstructed of reinforced concrete over a steel frame with an exterior of glass and marble, the building is one of Washington's most recognized examples of midcentury modern architecture. The building is divided into two distinct volumes: a gracefully curved ten-story building that hosts the organization's main offices, and an adjoining four-story cylindrical annex that serves as th"
+  }
+ },
+ "heights": {
+  "layout": 43.5,
+  "parts": 39.6
+ }
+}

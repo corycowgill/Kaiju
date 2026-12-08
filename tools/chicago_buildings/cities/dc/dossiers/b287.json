@@ -1,0 +1,78 @@
+{
+ "building": "b287",
+ "name": "",
+ "osmRef": "way/67093977",
+ "layout": {
+  "xz": [
+   340.6,
+   -232.6
+  ],
+  "heightM": 36.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -34.5,
+    -30.5
+   ],
+   [
+    -34.5,
+    -15.5
+   ],
+   [
+    -42.0,
+    -1.0
+   ],
+   [
+    -41.5,
+    6.0
+   ],
+   [
+    -40.0,
+    9.0
+   ],
+   [
+    -36.5,
+    12.5
+   ],
+   [
+    -3.5,
+    28.0
+   ],
+   [
+    -4.0,
+    28.5
+   ],
+   [
+    27.0,
+    44.5
+   ],
+   [
+    44.5,
+    10.5
+   ],
+   [
+    2.5,
+    -11.0
+   ],
+   [
+    3.0,
+    -30.0
+   ]
+  ],
+  "areaM2": 3514
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "25",
+  "addr:street": "Massachusetts Avenue Northwest",
+  "building": "office",
+  "height": "36.24",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 36.0,
+  "osm": 36.24
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "block_b141",
+ "building": "b141",
+ "name": "670 Maine Avenue Southwest",
+ "address": "670 Maine Avenue Southwest",
+ "replaces": [
+  "b141"
+ ],
+ "heightM": 43.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#dcd6c8",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     12.5,
+     -36.0
+    ],
+    [
+     -37.5,
+     13.0
+    ],
+    [
+     -37.0,
+     16.0
+    ],
+    [
+     -14.5,
+     38.0
+    ],
+    [
+     -11.5,
+     37.0
+    ],
+    [
+     38.0,
+     -12.5
+    ],
+    [
+     37.0,
+     -15.5
+    ],
+    [
+     15.0,
+     -37.0
+    ]
+   ],
+   "min": 0,
+   "top": 43.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1044603849"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

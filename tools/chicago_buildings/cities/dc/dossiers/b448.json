@@ -1,0 +1,51 @@
+{
+ "building": "b448",
+ "name": "",
+ "osmRef": "way/48041623",
+ "layout": {
+  "xz": [
+   44.9,
+   -222.4
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(44 m) clamped 7-30 m",
+  "footprint": [
+   [
+    15.5,
+    15.0
+   ],
+   [
+    15.5,
+    -15.0
+   ],
+   [
+    -15.0,
+    -15.0
+   ],
+   [
+    -15.5,
+    13.0
+   ],
+   [
+    -8.0,
+    13.0
+   ],
+   [
+    -8.0,
+    15.0
+   ]
+  ],
+  "areaM2": 908
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1100",
+  "addr:street": "G Street Northwest",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

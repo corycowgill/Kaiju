@@ -1,0 +1,103 @@
+{
+ "id": "empire_apartments",
+ "building": "b353",
+ "name": "Empire Apartments",
+ "address": "2000 F Street Northwest",
+ "replaces": [
+  "b353"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     23.5,
+     -12.5
+    ],
+    [
+     -23.0,
+     -12.5
+    ],
+    [
+     -23.0,
+     1.0
+    ],
+    [
+     -20.0,
+     1.0
+    ],
+    [
+     -20.0,
+     10.0
+    ],
+    [
+     -10.5,
+     10.5
+    ],
+    [
+     -9.5,
+     12.5
+    ],
+    [
+     -9.0,
+     10.5
+    ],
+    [
+     -1.0,
+     10.5
+    ],
+    [
+     -1.0,
+     5.0
+    ],
+    [
+     2.0,
+     4.5
+    ],
+    [
+     4.5,
+     4.5
+    ],
+    [
+     5.0,
+     10.5
+    ],
+    [
+     9.5,
+     10.5
+    ],
+    [
+     9.5,
+     12.5
+    ],
+    [
+     11.0,
+     12.5
+    ],
+    [
+     11.0,
+     11.0
+    ],
+    [
+     23.0,
+     10.5
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409279"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

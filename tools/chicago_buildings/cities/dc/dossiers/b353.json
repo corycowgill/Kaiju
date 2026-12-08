@@ -1,0 +1,101 @@
+{
+ "building": "b353",
+ "name": "Empire Apartments",
+ "osmRef": "way/66409279",
+ "layout": {
+  "xz": [
+   -265.8,
+   -201.7
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    23.5,
+    -12.5
+   ],
+   [
+    -23.0,
+    -12.5
+   ],
+   [
+    -23.0,
+    1.0
+   ],
+   [
+    -20.0,
+    1.0
+   ],
+   [
+    -20.0,
+    10.0
+   ],
+   [
+    -10.5,
+    10.5
+   ],
+   [
+    -9.5,
+    12.5
+   ],
+   [
+    -9.0,
+    10.5
+   ],
+   [
+    -1.0,
+    10.5
+   ],
+   [
+    -1.0,
+    5.0
+   ],
+   [
+    2.0,
+    4.5
+   ],
+   [
+    4.5,
+    4.5
+   ],
+   [
+    5.0,
+    10.5
+   ],
+   [
+    9.5,
+    10.5
+   ],
+   [
+    9.5,
+    12.5
+   ],
+   [
+    11.0,
+    12.5
+   ],
+   [
+    11.0,
+    11.0
+   ],
+   [
+    23.0,
+    10.5
+   ]
+  ],
+  "areaM2": 1007
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Empire Apartments",
+  "addr:housenumber": "2000",
+  "addr:street": "F Street Northwest",
+  "building": "apartments",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

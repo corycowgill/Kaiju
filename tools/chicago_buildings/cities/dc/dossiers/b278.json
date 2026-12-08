@@ -1,0 +1,74 @@
+{
+ "building": "b278",
+ "name": "Colorado Building",
+ "osmRef": "way/48041497",
+ "layout": {
+  "xz": [
+   -27.0,
+   -234.3
+  ],
+  "heightM": 36.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    16.0,
+    -6.5
+   ],
+   [
+    16.0,
+    -13.5
+   ],
+   [
+    14.5,
+    -13.5
+   ],
+   [
+    14.5,
+    -18.0
+   ],
+   [
+    -18.5,
+    -17.5
+   ],
+   [
+    -18.0,
+    17.5
+   ],
+   [
+    18.0,
+    17.5
+   ],
+   [
+    18.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 1255
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Colorado Building",
+  "addr:housenumber": "1341",
+  "addr:street": "G Street Northwest",
+  "building": "yes",
+  "height": "36.24",
+  "building:levels": "10",
+  "wikidata": "Q124541482"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q124541482",
+  "label": "Colorado Building",
+  "description": "office building in Washington, District of Columbia",
+  "year": "1922",
+  "images": [
+   "Colorado Building - Washington, D.C.jpg"
+  ],
+  "commonsCategory": "Colorado Building (Washington, D.C.)"
+ },
+ "heights": {
+  "layout": 36.0,
+  "osm": 36.24
+ }
+}

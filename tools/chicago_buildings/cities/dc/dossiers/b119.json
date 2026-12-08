@@ -1,0 +1,83 @@
+{
+ "building": "b119",
+ "name": "Hyatt Place",
+ "osmRef": "way/48085044",
+ "layout": {
+  "xz": [
+   208.4,
+   112.6
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:parts",
+  "footprint": [
+   [
+    20.0,
+    -23.5
+   ],
+   [
+    -20.5,
+    -24.0
+   ],
+   [
+    -20.5,
+    24.0
+   ],
+   [
+    20.0,
+    24.0
+   ]
+  ],
+  "areaM2": 1934
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hyatt Place",
+  "addr:housenumber": "400",
+  "addr:street": "E Street Southwest",
+  "building": "yes",
+  "website": "https://www.hyatt.com/en-us/hotel/washington-dc/hyatt-place-washington-dc-national-mall/waszc",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/535720699",
+   "poly": [
+    [
+     -20.29,
+     -23.81
+    ],
+    [
+     -20.34,
+     -2.72
+    ],
+    [
+     -0.39,
+     -2.68
+    ],
+    [
+     -0.45,
+     24.18
+    ],
+    [
+     20.02,
+     24.23
+    ],
+    [
+     20.13,
+     -23.72
+    ]
+   ],
+   "top": 43.2,
+   "min": 0.0,
+   "areaM2": 1402,
+   "roof_shape": "flat"
+  }
+ ],
+ "partsCoverage": 0.72,
+ "partsTopM": 43.2,
+ "heights": {
+  "layout": 47.0,
+  "parts": 43.2
+ }
+}

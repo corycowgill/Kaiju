@@ -1,0 +1,66 @@
+{
+ "id": "federal_deposit_insurance_corporation",
+ "building": "b510",
+ "name": "Federal Deposit Insurance Corporation",
+ "address": "550 17th Street Northwest",
+ "replaces": [
+  "b510"
+ ],
+ "heightM": 28.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#cbbfa6",
+  "glass": "#3a444c",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -32.5,
+     -28.5
+    ],
+    [
+     -33.0,
+     -10.5
+    ],
+    [
+     -36.5,
+     -10.5
+    ],
+    [
+     -37.0,
+     8.0
+    ],
+    [
+     4.0,
+     1.5
+    ],
+    [
+     14.0,
+     28.5
+    ],
+    [
+     36.5,
+     20.5
+    ],
+    [
+     36.5,
+     -28.5
+    ]
+   ],
+   "min": 0,
+   "top": 28.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/65780768"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

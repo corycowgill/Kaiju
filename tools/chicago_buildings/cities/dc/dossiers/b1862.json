@@ -1,0 +1,63 @@
+{
+ "building": "b1862",
+ "name": "Art Museum of the Americas",
+ "osmRef": "way/65780890",
+ "layout": {
+  "xz": [
+   -199.0,
+   -107.3
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "heuristic:block-median(7 m) clamped 4-10 m",
+  "footprint": [
+   [
+    5.5,
+    13.5
+   ],
+   [
+    5.5,
+    -14.0
+   ],
+   [
+    -5.5,
+    -14.0
+   ],
+   [
+    -5.5,
+    13.5
+   ]
+  ],
+  "areaM2": 302
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Art Museum of the Americas",
+  "addr:housenumber": "201",
+  "addr:street": "18th Street Northwest",
+  "building": "yes",
+  "wikidata": "Q4796989",
+  "wikipedia": "en:Art Museum of the Americas",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4796989",
+  "label": "Art Museum of the Americas",
+  "description": "art museum in Washington, D.C.",
+  "year": "1976",
+  "images": [
+   "Art Museum of the Americas.jpg"
+  ],
+  "commonsCategory": "Art Museum of the Americas",
+  "enwiki": "Art Museum of the Americas"
+ },
+ "wikipedia": {
+  "title": "Art Museum of the Americas",
+  "infoboxImage": "Art Museum of the Americas (53844537181).jpg",
+  "lead": "Peláez, and Alejandro Obregón.\nThe art collection of the OAS was initiated under the organization's Visual Arts Unit, beginning with the first donated artwork by the Brazilian neo-realist artist Portinari, in 1949. In the 1957 the Permanent Council of the OAS establish an acquisitions fund, in order to build up a permanent collection of artworks by significant contemporary artists from the member states of the OAS. A number of works were also purchased from or donated directly by artists, after the temporary exhibitions periodically held at the OAS gallery.\nThe Art Museum of the Americas itself was established in 1976 by OAS Permanent Council resolution, on the occasion of the United States Bicentennial. The museum opened in what was formerly the official residence of the OAS Secretary General, a Spanish Colonial-style structure designed in 1912 by the architect Paul Cret on October 14th, 1976.\nInitially the permanent collection held some 250 artworks, expanding over the next quarter-century to over 2000 items of painting, sculpture, installations, photography, and drawing, from the early 20th century and onwards. In addition to its permanent collection of mainly Caribbean and Latin American art, AMA hosts temporary and special exhibitions from across the region, and provides educational seminars and lectures from invited speakers.\nThe Art Museum of the Americas has also expanded its programs to include evening events, such as Art After Dark, with cutting edge music, video, performance, and installation art.\nIn February 2025, the Trump administration canceled an exhibition featuring Black and LGBTQ+ artists due to it being identified as a \"DEI program and event.\" The Trump administration's goal was to withdraw all funding that supported diversity, equity, and inclusion."
+ },
+ "heights": {
+  "layout": 7.0
+ }
+}

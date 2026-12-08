@@ -1,0 +1,57 @@
+{
+ "building": "b183",
+ "name": "Potomac Center North",
+ "osmRef": "way/535720694",
+ "layout": {
+  "xz": [
+   42.9,
+   86.8
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    19.0,
+    -43.5
+   ],
+   [
+    -17.0,
+    -30.0
+   ],
+   [
+    -23.5,
+    -26.5
+   ],
+   [
+    -26.0,
+    -20.0
+   ],
+   [
+    -25.0,
+    43.5
+   ],
+   [
+    26.0,
+    43.5
+   ],
+   [
+    26.0,
+    -43.5
+   ]
+  ],
+  "areaM2": 4100
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Potomac Center North",
+  "building": "yes",
+  "height": "39.87",
+  "building:levels": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0,
+  "osm": 39.87
+ }
+}

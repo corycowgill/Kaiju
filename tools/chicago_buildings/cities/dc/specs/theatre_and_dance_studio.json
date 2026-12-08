@@ -1,0 +1,48 @@
+{
+ "id": "theatre_and_dance_studio",
+ "building": "b1486",
+ "name": "Theatre & Dance Studio",
+ "address": "2131 G Street Northwest",
+ "replaces": [
+  "b1486"
+ ],
+ "heightM": 10.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.5,
+     12.5
+    ],
+    [
+     7.5,
+     12.5
+    ],
+    [
+     7.5,
+     -12.0
+    ],
+    [
+     -7.5,
+     -12.0
+    ]
+   ],
+   "min": 0,
+   "top": 10.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409221"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,50 @@
+{
+ "id": "national_building_museum",
+ "building": "b622",
+ "name": "National Building Museum",
+ "address": "401 F Street Northwest",
+ "replaces": [
+  "b622"
+ ],
+ "heightM": 18.14,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#ddd6c4",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     62.0,
+     -31.5
+    ],
+    [
+     -61.5,
+     -31.5
+    ],
+    [
+     -61.5,
+     31.0
+    ],
+    [
+     62.0,
+     31.5
+    ]
+   ],
+   "min": 0,
+   "top": 18.14
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040795",
+  "Wikidata Q624008",
+  "Wikipedia: National Building Museum"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

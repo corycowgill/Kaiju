@@ -1,0 +1,108 @@
+{
+ "building": "b195",
+ "name": "Capital One Arena",
+ "osmRef": "way/48041466",
+ "layout": {
+  "xz": [
+   157.1,
+   -223.0
+  ],
+  "heightM": 40.0,
+  "levels": 10,
+  "heightSource": "heuristic:block-median(40 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -71.0,
+    -67.0
+   ],
+   [
+    -71.5,
+    39.5
+   ],
+   [
+    -70.0,
+    39.5
+   ],
+   [
+    -70.0,
+    45.5
+   ],
+   [
+    -71.0,
+    45.5
+   ],
+   [
+    -71.5,
+    66.5
+   ],
+   [
+    -24.0,
+    66.5
+   ],
+   [
+    -24.0,
+    64.5
+   ],
+   [
+    22.0,
+    64.5
+   ],
+   [
+    22.0,
+    66.5
+   ],
+   [
+    70.0,
+    66.5
+   ],
+   [
+    71.0,
+    -62.0
+   ],
+   [
+    31.0,
+    -62.5
+   ],
+   [
+    31.0,
+    -67.0
+   ]
+  ],
+  "areaM2": 18637
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Capital One Arena",
+  "addr:housenumber": "601",
+  "addr:street": "F Street Northwest",
+  "building": "yes",
+  "wikidata": "Q223240",
+  "website": "https://capitalonearena.monumentalnetwork.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q223240",
+  "label": "Capital One Arena",
+  "description": "multi-purpose arena in Washington, D.C.",
+  "year": "1997",
+  "architect": [
+   "Ellerbe Becket"
+  ],
+  "images": [
+   "Verizon Center wide.jpg"
+  ],
+  "commonsCategory": "Capital One Arena",
+  "enwiki": "Capital One Arena"
+ },
+ "wikipedia": {
+  "title": "Capital One Arena",
+  "infoboxImage": "Capital One Arena - Washington, D.C.jpg",
+  "infobox": {
+   "architect": "Ellerbe BecketDevrouax & PurnellKCF-SHG Architects"
+  },
+  "lead": "Capital One Arena is a multi-purpose indoor arena in Washington, D.C., United States. Located in the Chinatown section of the larger Penn Quarter neighborhood, the arena sits atop the Gallery Place rapid transit station of the Washington Metro. The arena opened on December 2, 1997, as MCI Center, and was renamed Verizon Center in 2006 after MCI was acquired by Verizon Communications. The name was changed to Capital One Arena in 2017 when Capital One bank, headquartered in nearby Tysons, Virginia, purchased the naming rights.\n\nOwned and operated by Monumental Sports & Entertainment, it is the home arena of the Washington Capitals of the National Hockey League (NHL), the Washington Wizards of the National Basketball Association (NBA), and the Georgetown University men's basketball team. It was also home to the Washington Mystics of the Women's National Basketball Association (WNBA) from 1998 to 2018, after which they moved to the CareFirst Arena in southeast Washington for the 2019 season."
+ },
+ "heights": {
+  "layout": 40.0
+ }
+}

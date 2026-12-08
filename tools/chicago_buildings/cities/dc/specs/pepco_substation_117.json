@@ -1,0 +1,48 @@
+{
+ "id": "pepco_substation_117",
+ "building": "b662",
+ "name": "PEPCO Substation 117",
+ "address": "422 8th Street Northwest",
+ "replaces": [
+  "b662"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c9c4b6",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.5,
+     -27.0
+    ],
+    [
+     -15.5,
+     27.5
+    ],
+    [
+     15.5,
+     27.5
+    ],
+    [
+     15.5,
+     -27.0
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041458"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

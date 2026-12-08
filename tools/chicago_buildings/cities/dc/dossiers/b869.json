@@ -1,0 +1,118 @@
+{
+ "building": "b869",
+ "name": "Folger Shakespeare Library",
+ "osmRef": "way/67460587",
+ "layout": {
+  "xz": [
+   470.6,
+   -30.7
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    30.0,
+    -18.0
+   ],
+   [
+    -30.0,
+    -18.0
+   ],
+   [
+    -30.0,
+    16.5
+   ],
+   [
+    -14.0,
+    16.5
+   ],
+   [
+    -14.0,
+    8.5
+   ],
+   [
+    -12.0,
+    8.5
+   ],
+   [
+    -12.0,
+    17.0
+   ],
+   [
+    -11.0,
+    17.5
+   ],
+   [
+    20.0,
+    17.5
+   ],
+   [
+    21.0,
+    17.0
+   ],
+   [
+    21.0,
+    8.0
+   ],
+   [
+    23.0,
+    8.0
+   ],
+   [
+    23.0,
+    15.5
+   ],
+   [
+    30.0,
+    15.5
+   ]
+  ],
+  "areaM2": 2062
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Folger Shakespeare Library",
+  "addr:housenumber": "201",
+  "addr:street": "East Capitol Street Southeast",
+  "building": "yes",
+  "height": "10.88",
+  "building:levels": "3",
+  "wikidata": "Q728116",
+  "website": "https://www.folger.edu/",
+  "amenity": "library"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q728116",
+  "label": "Folger Shakespeare Library",
+  "description": "library in Washington, D.C., United States",
+  "year": "1932",
+  "style": [
+   "Moderne architecture"
+  ],
+  "images": [
+   "Folger Shakespeare Library DC.JPG",
+   "New entrance to the theater, Folger Shakespeare Library.jpg",
+   "New entrance to the theater, Folger Shakespeare Library.jpg"
+  ],
+  "commonsCategory": "Folger Shakespeare Library",
+  "enwiki": "Folger Shakespeare Library"
+ },
+ "wikipedia": {
+  "title": "Folger Shakespeare Library",
+  "infoboxImage": "Folger Reading Room.jpg",
+  "infobox": {
+   "architect": "Cret, Paul P.; Trowbridge, Alexander B. (Modern architecture)"
+  },
+  "lead": "The Folger Shakespeare Library is an independent research library on Capitol Hill in Washington, D.C., United States. It has the world's largest collection of the printed works of William Shakespeare, and is a primary repository for rare materials from the early modern period (1500–1750) in Britain and Europe. The library was established by Henry Clay Folger in association with his wife, Emily Jordan Folger. It opened in 1932, two years after his death.\n\nThe library offers advanced scholarly programs and national outreach to K–12 classroom teachers on Shakespeare education. Other performances and events at the Folger include the award-winning Folger Theatre, which produces Shakespeare-inspired theater; Folger Consort, the early-music ensemble-in-residence; the O.B. Hardison Poetry Series; the PEN/Faulkner Foundation Reading Series; and numerous other exhibits, seminars, talks and lectures, and family programs. It also has several publications, including the Folger Library editions of Shakespeare's plays, the journal Shakespeare Quarterly, the teacher resource books Shakespeare Set Free, and catalogs of exhibitions. The Folger is also a leader in methods of preserving rare materials.\n\nThe library is privately endowed and administered by the Trustees of Amherst College. The library building is listed on the National Register of Historic Places.",
+  "sections": {
+   "Buildings and grounds": "The main Folger building was designed by architect Paul Philippe Cret. The white marble exterior includes nine carved reliefs of scenes from Shakespeare's plays created by the sculptor John Gregory, an aluminum cast of a statue of Puck by Brenda Putnam, as well as many inscriptions personally selected by Henry Folger. The large Art Deco window and door grilles are aluminum.\nInside, the building is designed in a Tudor style with oak paneling and plaster ceilings. The Elizabethan Theatre lobby contains the original marble Puck statue (restored and moved indoors in 2001), and architectural painting by muralist Austin M. Purves Jr. The two reading rooms (one added in the early 1980s) are reserved for use by scholars who have obtained advance permission. Public spaces include the large exhibition gallery, a gift shop, and an Elizabethan theatre.",
+   "Architecture": "Henry Folger's search for an architect began with an acquaintance, Alexander B. Trowbridge, who had redesigned a home in Glen Cove, Long Island, in the old English style the Folgers were eager to feature in their Library. Folger contracted Trowbridge in 1928, but Trowbridge preferred to consult, rather than be the primary architect, and so recommended French émigré Paul Phillippe Cret. Trowbridge and Cret shared a similar vision for the design of the Library—a neoclassical building that stripped the facade of any decorative elements. Though the Folgers had initially desired an entirely Elizabethan building, they ultimately agreed that a neoclassical building would blend with other existing buildings on Capitol Hill. To retain an Elizabethan quality on the exterior of the building, Cret and Trowbridge proposed to decorate the facade with scenes from Shakespeare's works. Moving from left to right, the front facade's nine relief sculptures depict iconic scenes from A Midsummer Night's Dream, Romeo and Juliet, The Merchant of Venice, Macbeth, Julius Caesar, King Lear, Richard III, Hamlet, and Henry IV, Part 1.\nIn 1959, the Folger contracted Harbeson, Hough, Livingston, and Larson, a Philadelphia firm that succeeded Cret's, to design a new wing by building over a rear parking lot. The additions also yielded a roof garden on top of the new wing. A second Folger building, the Haskell Center, opened in 2000 across Third Street from the original building. The nineteenth-century office"
+  }
+ },
+ "heights": {
+  "layout": 11.0,
+  "osm": 10.88
+ }
+}

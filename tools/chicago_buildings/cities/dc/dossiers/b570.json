@@ -1,0 +1,87 @@
+{
+ "building": "b570",
+ "name": "Metropolitan Police Department First District Headquarters",
+ "osmRef": "way/48036787",
+ "layout": {
+  "xz": [
+   297.4,
+   246.2
+  ],
+  "heightM": 24.0,
+  "levels": 6,
+  "heightSource": "heuristic:block-median(24 m) clamped 7-40 m",
+  "footprint": [
+   [
+    24.5,
+    -27.5
+   ],
+   [
+    24.5,
+    -26.0
+   ],
+   [
+    -7.0,
+    -26.0
+   ],
+   [
+    -7.0,
+    -16.5
+   ],
+   [
+    -34.5,
+    -17.0
+   ],
+   [
+    -35.0,
+    -1.5
+   ],
+   [
+    -24.5,
+    -1.5
+   ],
+   [
+    -24.5,
+    0.0
+   ],
+   [
+    -46.5,
+    0.5
+   ],
+   [
+    -46.5,
+    20.0
+   ],
+   [
+    22.0,
+    20.5
+   ],
+   [
+    25.5,
+    19.5
+   ],
+   [
+    25.5,
+    28.0
+   ],
+   [
+    46.5,
+    28.0
+   ],
+   [
+    46.0,
+    -27.5
+   ]
+  ],
+  "areaM2": 3899
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Metropolitan Police Department First District Headquarters",
+  "building": "yes",
+  "amenity": "police"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.0
+ }
+}

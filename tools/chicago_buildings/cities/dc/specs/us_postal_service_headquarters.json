@@ -1,0 +1,64 @@
+{
+ "id": "us_postal_service_headquarters",
+ "building": "b91",
+ "name": "US Postal Service Headquarters",
+ "address": "475 L'Enfant Plaza Southwest",
+ "replaces": [
+  "b91"
+ ],
+ "heightM": 47.12,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#d4cdbc",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     17.0,
+     -85.0
+    ],
+    [
+     -17.0,
+     -85.0
+    ],
+    [
+     -17.0,
+     81.5
+    ],
+    [
+     0.0,
+     81.5
+    ],
+    [
+     0.0,
+     84.5
+    ],
+    [
+     3.0,
+     84.5
+    ],
+    [
+     3.0,
+     81.5
+    ],
+    [
+     17.0,
+     81.5
+    ]
+   ],
+   "min": 0,
+   "top": 47.12
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040426"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

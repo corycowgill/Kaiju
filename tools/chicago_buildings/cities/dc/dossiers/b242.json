@@ -1,0 +1,265 @@
+{
+ "building": "b242",
+ "name": "U.S. Department of Housing and Urban Development",
+ "osmRef": "way/48040455",
+ "layout": {
+  "xz": [
+   124.9,
+   90.1
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -44.5,
+    -89.0
+   ],
+   [
+    -50.5,
+    -81.5
+   ],
+   [
+    -55.0,
+    -84.5
+   ],
+   [
+    -57.0,
+    -82.0
+   ],
+   [
+    -53.0,
+    -78.5
+   ],
+   [
+    -58.5,
+    -71.0
+   ],
+   [
+    -34.5,
+    -51.5
+   ],
+   [
+    -30.0,
+    -45.0
+   ],
+   [
+    -27.0,
+    -38.0
+   ],
+   [
+    -25.0,
+    -27.5
+   ],
+   [
+    -25.0,
+    29.5
+   ],
+   [
+    -26.0,
+    35.5
+   ],
+   [
+    -29.5,
+    45.5
+   ],
+   [
+    -33.5,
+    50.5
+   ],
+   [
+    -52.5,
+    69.5
+   ],
+   [
+    -45.0,
+    77.5
+   ],
+   [
+    -48.5,
+    80.0
+   ],
+   [
+    -46.0,
+    83.5
+   ],
+   [
+    -43.0,
+    81.5
+   ],
+   [
+    -37.5,
+    89.0
+   ],
+   [
+    -11.5,
+    69.5
+   ],
+   [
+    2.5,
+    66.0
+   ],
+   [
+    14.5,
+    67.5
+   ],
+   [
+    21.5,
+    70.0
+   ],
+   [
+    47.5,
+    88.5
+   ],
+   [
+    53.5,
+    81.5
+   ],
+   [
+    58.0,
+    84.5
+   ],
+   [
+    59.0,
+    82.0
+   ],
+   [
+    55.0,
+    78.0
+   ],
+   [
+    58.0,
+    72.5
+   ],
+   [
+    32.0,
+    55.0
+   ],
+   [
+    27.5,
+    49.5
+   ],
+   [
+    21.0,
+    38.0
+   ],
+   [
+    19.5,
+    28.5
+   ],
+   [
+    19.5,
+    -26.0
+   ],
+   [
+    20.5,
+    -36.0
+   ],
+   [
+    27.5,
+    -50.0
+   ],
+   [
+    32.0,
+    -55.0
+   ],
+   [
+    53.0,
+    -71.0
+   ],
+   [
+    47.0,
+    -79.0
+   ],
+   [
+    50.5,
+    -82.0
+   ],
+   [
+    48.5,
+    -84.5
+   ],
+   [
+    45.0,
+    -82.0
+   ],
+   [
+    39.0,
+    -89.0
+   ],
+   [
+    17.5,
+    -72.5
+   ],
+   [
+    5.0,
+    -67.5
+   ],
+   [
+    -3.5,
+    -66.5
+   ],
+   [
+    -11.5,
+    -68.0
+   ],
+   [
+    -20.5,
+    -71.0
+   ]
+  ],
+  "areaM2": 9464
+ },
+ "podiums": [],
+ "osm": {
+  "name": "U.S. Department of Housing and Urban Development",
+  "addr:housenumber": "451",
+  "addr:street": "7th Street Southwest",
+  "building": "office",
+  "building:levels": "10",
+  "wikidata": "Q7342666"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7342666",
+  "label": "Robert C. Weaver Federal Building",
+  "description": "office building in Washington, D.C., serving as the headquarters of the United States Department of Housing and Urban Development",
+  "floors": [
+   10
+  ],
+  "year": "1968",
+  "architect": [
+   "Marcel Breuer"
+  ],
+  "style": [
+   "brutalist architecture",
+   "expressionist architecture"
+  ],
+  "material": [
+   "concrete",
+   "precast concrete"
+  ],
+  "images": [
+   "Department of Housing and Urban Development.JPG"
+  ],
+  "commonsCategory": "Robert C. Weaver Federal Building",
+  "enwiki": "Robert C. Weaver Federal Building"
+ },
+ "wikipedia": {
+  "title": "Robert C. Weaver Federal Building",
+  "infobox": {
+   "architect": "Marcel Breuer",
+   "architecture_firm": "| structural_engineer =",
+   "architectural_style": "Brutalist",
+   "completion_date": "September 9, 1968"
+  },
+  "lead": "Department of Housing and Urban Development (HUD). Designed by Marcel Breuer in the brutalist style, it was completed in 1968. The building is one of two that Breuer designed for the U.S. federal government in the District of Columbia, along with the Hubert H. Humphrey Building, and is listed on the National Register of Historic Places.\nThe building was first conceived in 1962, when President John F. Kennedy established the Ad Hoc Committee on Federal Office Space. Work began after Kennedy's successor Lyndon B. Johnson signed the Housing and Urban Development Act of 1965. A cornerstone-laying ceremony took place in November 1966, and the building was formally dedicated on September 21, 1968. The plaza was redesigned in the 1990s by Martha Schwartz. The structure was renamed for Dr. Robert C. Weaver, the first Secretary of Housing and Urban Development and the first African American Cabinet member, in 2000. After HUD announced plans to move out of the building in 2025, the federal government considered demolishing it.\nThe Weaver Building has a curvilinear precast concrete facade, similar to Breuer's previous UNESCO Headquarters and IBM La Gaude. It is shaped like two back-to-back \"Y\"s, with four curving wings extending off an elongated core. Breuer designed a plaza, which serves as the roof for an underground parking garage. The facade contains concrete panels with deeply recessed rectangular windows; the ground floor is recessed behind concrete pilotis. As built, there were two basements, a ground-level lobby and communal area, and nine office floors above. Although the building's design received architectural praise when it was built, its brutalist style and the unoriginality of its design have also received negative commentary, especially from several HUD secretaries.",
+  "sections": {
+   "Site selection and design": "The General Services Administration, which was responsible for the development of nearly all U.S. federal buildings, oversaw the building's construction. In January 1963, the District Redevelopment Land Agency proposed constructing a building for HHFA within the Southwest Urban Renewal area, at the corner of 7th and D streets SW. This was to be the sixth federal building in the redevelopment area. A site had not been selected by that April, when the United States House Committee on Appropriations approved $3 million in funding for site selection and further planning activities. The GSA acquired a site from the District Redevelopment Land Agency that June.\nIn August 1963, the GSA awarded the design contract to Marcel Breuer & Associates of New York City and Nolan-Swinburne & Associates of Philadelphia. The building, to be located on D Street SW between 7th and 9th streets SW, was to house several federal urban-renewal and development agencies across about . At the time, the engineering work was supposed to be completed in February 1965 so construction could begin the next year. One unidentified federal official said of Breuer's involvement that \"a sense of victory attends [his] selection\", expressing optimism that the building's design would conform to contemporary \"cultural values\". Karel Yasko, the GSA's assistant commissioner for design and construction, oversaw the design process in accordance with the Ad Hoc Committee's guidelines. Yasko said of the plans, \"We're proving ",
+   "Architecture": "The Robert C. Weaver Federal Building was primarily designed by Marcel Breuer. The Weaver Building is the first of two buildings in Washington, D.C., designed by Breuer; the other is the Hubert H. Humphrey Building, for which Breuer received the commission after positive reception to the HUD design. Breuer and Herbert Beckhard, one of his frequent collaborators, collaborated on the initial drawings. Nolen-Swinburne & Associates oversaw the final drawings; the Architectural Record specifically credited Nolen-Swinburne employee Chard F. Webb. Paul Weidlinger was the structural engineer, and Loring & Associates was the mechanical engineering firm.\nThe Weaver Building was the first precast concrete building to be built for the federal government of the United States in the District of Columbia, the first federal office building with a modular design, and among the first precast-concrete U.S. federal buildings overall. It was one of nine brutalist federal government buildings constructed in Southwest Washington, D.C., in the third quarter of the 20th century. In addition, the building may have been D.C.'s first project to adhere to Kennedy's Guiding Principles for Federal Architecture, though the extent to which the building's design or the architects' selection was influenced by the Guiding Principles is disputed. The curved design contrasted with the rectangular federal buildings that preceded it; at the time, architecturally-distinctive U.S. government buildings tended to be ch"
+  }
+ },
+ "heights": {
+  "layout": 39.5
+ }
+}

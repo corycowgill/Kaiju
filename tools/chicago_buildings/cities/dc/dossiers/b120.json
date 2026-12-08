@@ -1,0 +1,55 @@
+{
+ "building": "b120",
+ "name": "Residence Inn",
+ "osmRef": "way/503283627",
+ "layout": {
+  "xz": [
+   409.5,
+   269.6
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    24.5,
+    -17.0
+   ],
+   [
+    -24.0,
+    -17.0
+   ],
+   [
+    -24.0,
+    17.0
+   ],
+   [
+    -7.5,
+    17.0
+   ],
+   [
+    -7.5,
+    10.0
+   ],
+   [
+    24.5,
+    10.0
+   ]
+  ],
+  "areaM2": 1425
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Residence Inn",
+  "addr:housenumber": "1233",
+  "addr:street": "1st Street Southeast",
+  "building": "yes",
+  "building:levels": "12",
+  "website": "https://www.marriott.com/hotels/travel/wasxr-residence-inn-washington-capitol-hill-navy-yard/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

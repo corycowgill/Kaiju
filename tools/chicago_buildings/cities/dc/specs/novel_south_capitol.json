@@ -1,0 +1,48 @@
+{
+ "id": "novel_south_capitol",
+ "building": "b73",
+ "name": "Novel South Capitol",
+ "address": "2 I Street Southeast",
+ "replaces": [
+  "b73"
+ ],
+ "heightM": 51.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b99474",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     28.0,
+     42.5
+    ],
+    [
+     29.5,
+     -41.0
+    ],
+    [
+     -29.0,
+     -42.0
+    ],
+    [
+     -29.5,
+     42.0
+    ]
+   ],
+   "min": 0,
+   "top": 51.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/11274867"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

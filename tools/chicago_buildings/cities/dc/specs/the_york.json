@@ -1,0 +1,80 @@
+{
+ "id": "the_york",
+ "building": "b356",
+ "name": "The York",
+ "address": "532 20th Street Northwest",
+ "replaces": [
+  "b356"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cdc3ad",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.5,
+     -14.0
+    ],
+    [
+     8.0,
+     -14.0
+    ],
+    [
+     7.5,
+     -4.5
+    ],
+    [
+     -7.5,
+     -4.5
+    ],
+    [
+     -7.5,
+     -11.0
+    ],
+    [
+     -20.0,
+     -11.0
+    ],
+    [
+     -20.0,
+     11.5
+    ],
+    [
+     -7.5,
+     12.0
+    ],
+    [
+     -7.5,
+     7.5
+    ],
+    [
+     7.5,
+     7.5
+    ],
+    [
+     7.5,
+     14.5
+    ],
+    [
+     20.0,
+     14.5
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409322"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

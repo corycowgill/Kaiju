@@ -1,0 +1,103 @@
+{
+ "building": "b582",
+ "name": "National Postal Museum",
+ "osmRef": "way/67100670",
+ "layout": {
+  "xz": [
+   379.7,
+   -222.6
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    64.0,
+    -76.0
+   ],
+   [
+    61.5,
+    -80.0
+   ],
+   [
+    -60.5,
+    -79.5
+   ],
+   [
+    -64.0,
+    -76.5
+   ],
+   [
+    -64.0,
+    42.5
+   ],
+   [
+    -52.0,
+    48.5
+   ],
+   [
+    -51.5,
+    47.5
+   ],
+   [
+    -2.5,
+    73.0
+   ],
+   [
+    -3.0,
+    74.0
+   ],
+   [
+    9.0,
+    80.5
+   ],
+   [
+    16.0,
+    68.0
+   ],
+   [
+    21.5,
+    70.5
+   ],
+   [
+    23.0,
+    70.0
+   ]
+  ],
+  "areaM2": 15493
+ },
+ "podiums": [],
+ "osm": {
+  "name": "National Postal Museum",
+  "addr:housenumber": "2",
+  "addr:street": "Massachusetts Avenue Northeast",
+  "building": "yes",
+  "height": "21.76",
+  "building:levels": "6",
+  "wikidata": "Q144900",
+  "website": "https://www.postalmuseum.si.edu/",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q144900",
+  "label": "National Postal Museum",
+  "description": "museum in Washington, D.C., a division of the Smithsonian Institution",
+  "year": "1993",
+  "images": [
+   "National postal museum.jpg",
+   "National Postal Museum at night.jpg"
+  ],
+  "commonsCategory": "National Postal Museum",
+  "enwiki": "National Postal Museum"
+ },
+ "wikipedia": {
+  "title": "National Postal Museum",
+  "infoboxImage": "National Postal Museum (55266859203).jpg",
+  "lead": "The National Postal Museum, located in Washington, D.C., is the primary postal museum in the United States. It covers large portions of the postal history of the United States and other countries. It was established through joint agreement between the United States Postal Service and the Smithsonian Institution and opened in 1993."
+ },
+ "heights": {
+  "layout": 22.0,
+  "osm": 21.76
+ }
+}

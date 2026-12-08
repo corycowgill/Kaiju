@@ -1,0 +1,67 @@
+{
+ "building": "b627",
+ "name": "Stockton Hall",
+ "osmRef": "way/66409147",
+ "layout": {
+  "xz": [
+   -263.1,
+   -246.8
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    10.5,
+    16.5
+   ],
+   [
+    10.5,
+    -16.5
+   ],
+   [
+    -10.5,
+    -16.0
+   ],
+   [
+    -10.5,
+    17.0
+   ]
+  ],
+  "areaM2": 693
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Stockton Hall",
+  "addr:housenumber": "720",
+  "addr:street": "20th Street Northwest",
+  "building": "university",
+  "building:levels": "4",
+  "wikidata": "Q7618229",
+  "wikipedia": "en:Stockton Hall"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7618229",
+  "label": "Stockton Hall",
+  "description": "historic building in Washington, DC",
+  "images": [
+   "George Washington University Law School Buildings.JPG"
+  ],
+  "enwiki": "Stockton Hall"
+ },
+ "wikipedia": {
+  "title": "Stockton Hall",
+  "infoboxImage": "George Washington University Law School Buildings.JPG",
+  "infobox": {
+   "architect": "Albert L. Harris & Arthur B. Heaton"
+  },
+  "lead": "Stockton Hall is a building on the campus of George Washington University in Washington, D.C. It was listed on the District of Columbia Inventory of Historic Sites in 1987 and on the National Register of Historic Places in 1991.",
+  "sections": {
+   "Architecture": "Stockton Hall is a concrete and steel frame structure covered in red brick and sandstone. A cupola is featured in the center of the roof. It is similar in style to Corcoran Hall, across University Yard to the west. It rises four-stories from the ground. The building is flanked by two classroom buildings that were built in the post modern style."
+  }
+ },
+ "heights": {
+  "layout": 16.5
+ }
+}

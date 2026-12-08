@@ -1,0 +1,75 @@
+{
+ "building": "b458",
+ "name": "Randall Recreation Center",
+ "osmRef": "way/48037275",
+ "layout": {
+  "xz": [
+   356.8,
+   186.5
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(51 m) clamped 7-30 m",
+  "footprint": [
+   [
+    11.0,
+    -17.5
+   ],
+   [
+    -11.0,
+    -17.5
+   ],
+   [
+    -11.0,
+    -7.0
+   ],
+   [
+    -6.0,
+    -7.0
+   ],
+   [
+    -6.0,
+    7.5
+   ],
+   [
+    -11.0,
+    7.5
+   ],
+   [
+    -11.0,
+    18.0
+   ],
+   [
+    11.0,
+    18.0
+   ],
+   [
+    10.0,
+    -7.0
+   ],
+   [
+    11.0,
+    -7.0
+   ]
+  ],
+  "areaM2": 696
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Randall Recreation Center",
+  "building": "yes",
+  "wikidata": "Q49548072"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q49548072",
+  "label": "Randall Recreation Center",
+  "description": "recreation center in Washington, D.C., United States",
+  "images": [
+   "Randall Recreation Center - Washington DC - 2011.jpg"
+  ]
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

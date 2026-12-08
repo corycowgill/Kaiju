@@ -1,0 +1,115 @@
+{
+ "building": "b176",
+ "name": "Constitution Center",
+ "osmRef": "relation/380735",
+ "layout": {
+  "xz": [
+   158.1,
+   87.5
+  ],
+  "heightM": 42.5,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -72.5,
+    -54.5
+   ],
+   [
+    -73.0,
+    54.0
+   ],
+   [
+    -54.5,
+    54.0
+   ],
+   [
+    -54.5,
+    72.5
+   ],
+   [
+    54.0,
+    72.5
+   ],
+   [
+    54.0,
+    54.0
+   ],
+   [
+    72.5,
+    54.0
+   ],
+   [
+    72.5,
+    -54.5
+   ],
+   [
+    54.0,
+    -54.5
+   ],
+   [
+    54.0,
+    -72.5
+   ],
+   [
+    -54.5,
+    -72.5
+   ],
+   [
+    -54.5,
+    -54.5
+   ]
+  ],
+  "areaM2": 19720
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Constitution Center",
+  "old_name": "David Nassif Building",
+  "addr:housenumber": "400",
+  "addr:street": "7th Street Southwest",
+  "building": "yes",
+  "height": "42.672",
+  "building:levels": "10",
+  "start_date": "1968",
+  "wikidata": "Q5164089",
+  "wikipedia": "en:Constitution Center (Washington, D.C.)"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5164089",
+  "label": "Constitution Center",
+  "description": "office building in Washington, DC, USA",
+  "floors": [
+   10
+  ],
+  "year": "1969",
+  "architect": [
+   "Edward Durell Stone"
+  ],
+  "images": [
+   "Constitution Center - Washington DC - 2011 - northeast entrance above LEnfant Plaza Metro station.jpg"
+  ],
+  "commonsCategory": "Constitution Center",
+  "enwiki": "Constitution Center (Washington, D.C.)"
+ },
+ "wikipedia": {
+  "title": "Constitution Center (Washington, D.C.)",
+  "infoboxImage": "Constitution Center - Washington DC (53840482180).jpg",
+  "infobox": {
+   "architect": "Edward Durrell Stone (1969); SmithGroup (2006)",
+   "floor_count": "10",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 10",
+   "completion_date": "1969"
+  },
+  "lead": "The Constitution Center, formerly known as the David Nassif Building, is an office building located at 400 7th Street SW in Washington, D.C. It is high and has 10 floors. Covering an entire city block, it is the largest privately owned office building in Washington, D.C. Current tenants include the Federal Housing Finance Agency and the Office of the Comptroller of the Currency. As of February 2014, Constitution Center was worth $725.8 million, making it the most valuable taxable property in the city.",
+  "sections": {
+   "Original structure": "In the 1950s, the U.S. Congress, then the governing institution of the District of Columbia, undertook the Southwest D.C. urban renewal project, the first in the capital district and one of the earliest such programs in the nation. In 1946, Congress passed the District of Columbia Redevelopment Act, which established the District of Columbia Redevelopment Land Agency (RLA) and provided legal authority to clear land and funds to spur redevelopment in the capital. Congress also gave the National Capital Planning Commission (NCPC) the authority to designate which land would be redeveloped and how. However, the RLA was not funded until the passage of the Housing Act of 1949. A 1950 study by the NCPC found that the small Southwest quarter of the city suffered from high concentrations of old and poorly maintained buildings, overcrowding, and threats to public health (such as lack of running indoor water, sewage systems, electricity, central heating, and indoor toilets). Competing visions for the redevelopment ranged from renovation to wholesale leveling of neighborhoods, but the latter view prevailed as more likely to qualify for federal funding. Original plans called for the demolition of almost all structures in Southwest Washington beginning in 1950, but legal challenges led to piecemeal razing of the area until the mid-1950s.\nIssues surrounding the planning and construction of L'Enfant Plaza (immediately to the west of the site) delayed the construction of any buildings on the "
+  }
+ },
+ "heights": {
+  "layout": 42.5,
+  "osm": 42.672
+ }
+}

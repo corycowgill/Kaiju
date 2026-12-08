@@ -1,0 +1,43 @@
+{
+ "building": "b468",
+ "name": "",
+ "osmRef": "way/48037385",
+ "layout": {
+  "xz": [
+   282.2,
+   110.9
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -9.5,
+    19.5
+   ],
+   [
+    9.5,
+    11.0
+   ],
+   [
+    9.5,
+    -19.0
+   ],
+   [
+    -10.0,
+    -19.0
+   ]
+  ],
+  "areaM2": 660
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "200",
+  "addr:street": "E Street Southwest",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

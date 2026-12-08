@@ -1,0 +1,61 @@
+{
+ "building": "b122",
+ "name": "Gallery 64",
+ "osmRef": "way/1173837236",
+ "layout": {
+  "xz": [
+   322.2,
+   178.5
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -54.0,
+    27.5
+   ],
+   [
+    -33.0,
+    27.0
+   ],
+   [
+    -33.0,
+    -6.5
+   ],
+   [
+    32.5,
+    -6.5
+   ],
+   [
+    32.5,
+    28.0
+   ],
+   [
+    53.5,
+    28.0
+   ],
+   [
+    53.5,
+    -28.0
+   ],
+   [
+    -54.0,
+    -28.0
+   ]
+  ],
+  "areaM2": 3744
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Gallery 64",
+  "addr:housenumber": "64",
+  "addr:street": "H Street Southwest",
+  "building": "apartments",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

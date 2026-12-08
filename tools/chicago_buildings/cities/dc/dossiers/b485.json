@@ -1,0 +1,53 @@
+{
+ "building": "b485",
+ "name": "Casa Italiana",
+ "osmRef": "way/48040907",
+ "layout": {
+  "xz": [
+   262.6,
+   -215.0
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(44 m) clamped 7-30 m",
+  "footprint": [
+   [
+    13.5,
+    10.5
+   ],
+   [
+    13.5,
+    -10.0
+   ],
+   [
+    -13.5,
+    -10.0
+   ],
+   [
+    -13.5,
+    6.5
+   ],
+   [
+    8.0,
+    7.0
+   ],
+   [
+    8.0,
+    10.0
+   ]
+  ],
+  "areaM2": 472
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Casa Italiana",
+  "addr:housenumber": "595",
+  "addr:street": "3rd Street Northwest",
+  "building": "yes",
+  "amenity": "language_school"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "id": "american_pharmacists_association",
+ "building": "b648",
+ "name": "American Pharmacists Association",
+ "address": "2200 C Street Northwest",
+ "replaces": [
+  "b648"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -11.5,
+     37.0
+    ],
+    [
+     12.5,
+     37.0
+    ],
+    [
+     12.5,
+     32.5
+    ],
+    [
+     19.0,
+     32.5
+    ],
+    [
+     19.0,
+     30.5
+    ],
+    [
+     23.0,
+     30.5
+    ],
+    [
+     23.0,
+     32.5
+    ],
+    [
+     36.5,
+     32.5
+    ],
+    [
+     36.5,
+     21.0
+    ],
+    [
+     31.5,
+     21.0
+    ],
+    [
+     31.5,
+     7.0
+    ],
+    [
+     34.5,
+     7.0
+    ],
+    [
+     34.5,
+     -8.0
+    ],
+    [
+     32.0,
+     -8.0
+    ],
+    [
+     32.0,
+     -26.5
+    ],
+    [
+     28.0,
+     -26.5
+    ],
+    [
+     28.0,
+     -36.0
+    ],
+    [
+     -12.0,
+     -36.5
+    ],
+    [
+     -12.0,
+     -35.0
+    ],
+    [
+     -28.5,
+     -35.0
+    ],
+    [
+     -28.5,
+     -26.0
+    ],
+    [
+     -34.5,
+     -26.0
+    ],
+    [
+     -34.5,
+     -7.5
+    ],
+    [
+     -36.5,
+     -7.5
+    ],
+    [
+     -36.5,
+     7.0
+    ],
+    [
+     -31.0,
+     7.0
+    ],
+    [
+     -31.0,
+     12.5
+    ],
+    [
+     -17.5,
+     12.5
+    ],
+    [
+     -17.5,
+     31.5
+    ],
+    [
+     -11.5,
+     31.5
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66418980",
+  "Wikidata Q4744153",
+  "Wikipedia: American Institute of Pharmacy Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

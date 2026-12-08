@@ -1,0 +1,46 @@
+{
+ "building": "b166",
+ "name": "The Westerly",
+ "osmRef": "way/193809533",
+ "layout": {
+  "xz": [
+   227.4,
+   213.0
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -46.0,
+    23.5
+   ],
+   [
+    46.0,
+    23.5
+   ],
+   [
+    46.0,
+    -23.5
+   ],
+   [
+    -46.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 4324
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Westerly",
+  "addr:housenumber": "1000",
+  "addr:street": "4th Street Southwest",
+  "building": "apartments",
+  "building:levels": "11",
+  "website": "https://www.thewesterlydc.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5
+ }
+}

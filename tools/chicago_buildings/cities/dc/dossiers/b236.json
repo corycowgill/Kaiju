@@ -1,0 +1,64 @@
+{
+ "building": "b236",
+ "name": "",
+ "osmRef": "way/48037733",
+ "layout": {
+  "xz": [
+   168.0,
+   215.1
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -11.5,
+    43.5
+   ],
+   [
+    -9.5,
+    43.5
+   ],
+   [
+    -9.5,
+    44.0
+   ],
+   [
+    9.5,
+    44.0
+   ],
+   [
+    9.5,
+    43.0
+   ],
+   [
+    11.0,
+    43.0
+   ],
+   [
+    10.5,
+    -43.0
+   ],
+   [
+    9.5,
+    -44.0
+   ],
+   [
+    -11.0,
+    -43.0
+   ]
+  ],
+  "areaM2": 1923
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "901",
+  "addr:street": "6th Street Southwest",
+  "building": "yes",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

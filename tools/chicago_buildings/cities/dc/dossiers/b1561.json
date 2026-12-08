@@ -1,0 +1,57 @@
+{
+ "building": "b1561",
+ "name": "Securities Building",
+ "osmRef": "way/48056847",
+ "layout": {
+  "xz": [
+   -55.8,
+   -258.6
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(40 m) clamped 4-10 m",
+  "footprint": [
+   [
+    20.5,
+    -3.5
+   ],
+   [
+    -20.5,
+    -4.0
+   ],
+   [
+    -20.5,
+    4.0
+   ],
+   [
+    20.5,
+    4.0
+   ]
+  ],
+  "areaM2": 318
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Securities Building",
+  "alt_name": "Walker Building",
+  "addr:housenumber": "729",
+  "addr:street": "15th Street Northwest",
+  "building": "yes",
+  "start_date": "1925",
+  "wikidata": "Q124533875"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q124533875",
+  "label": "Securities Building",
+  "description": "office building in Washington, District of Columbia",
+  "year": "1927",
+  "images": [
+   "729 15th Street NW.jpg"
+  ],
+  "commonsCategory": "Securities Building (Washington, D.C.)"
+ },
+ "heights": {
+  "layout": 10.0
+ }
+}

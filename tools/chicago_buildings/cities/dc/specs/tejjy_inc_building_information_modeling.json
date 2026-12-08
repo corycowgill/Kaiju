@@ -1,0 +1,79 @@
+{
+ "id": "tejjy_inc_building_information_modeling",
+ "building": "b273",
+ "name": "Tejjy Inc.- Building Information Modeling Services in USA",
+ "address": "80 M Street Southeast",
+ "replaces": [
+  "b273"
+ ],
+ "heightM": 36.57,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4f7c9c",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     23.0,
+     20.5
+    ],
+    [
+     23.5,
+     -41.5
+    ],
+    [
+     -23.5,
+     -41.5
+    ],
+    [
+     -23.5,
+     20.5
+    ],
+    [
+     -22.5,
+     20.5
+    ],
+    [
+     -22.5,
+     22.0
+    ],
+    [
+     -23.5,
+     22.0
+    ],
+    [
+     -23.5,
+     41.5
+    ],
+    [
+     23.0,
+     41.5
+    ],
+    [
+     23.0,
+     22.5
+    ],
+    [
+     22.0,
+     22.5
+    ],
+    [
+     22.0,
+     20.5
+    ]
+   ],
+   "min": 0,
+   "top": 36.57
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/67260273"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

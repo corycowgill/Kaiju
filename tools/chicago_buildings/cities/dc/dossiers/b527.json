@@ -1,0 +1,209 @@
+{
+ "building": "b527",
+ "name": "H. Carl Moultrie Courthouse",
+ "osmRef": "way/48040872",
+ "layout": {
+  "xz": [
+   195.3,
+   -136.3
+  ],
+  "heightM": 28.0,
+  "levels": 7,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    65.5,
+    -34.5
+   ],
+   [
+    65.5,
+    -38.5
+   ],
+   [
+    49.5,
+    -38.5
+   ],
+   [
+    49.5,
+    -33.5
+   ],
+   [
+    7.5,
+    -33.5
+   ],
+   [
+    7.5,
+    -31.0
+   ],
+   [
+    2.0,
+    -31.0
+   ],
+   [
+    2.0,
+    -25.5
+   ],
+   [
+    -4.0,
+    -25.0
+   ],
+   [
+    -4.0,
+    -7.0
+   ],
+   [
+    -27.0,
+    -7.0
+   ],
+   [
+    -27.0,
+    -9.0
+   ],
+   [
+    -32.5,
+    -9.0
+   ],
+   [
+    -32.5,
+    -13.0
+   ],
+   [
+    -74.5,
+    -13.0
+   ],
+   [
+    -74.5,
+    -4.0
+   ],
+   [
+    -79.5,
+    -4.0
+   ],
+   [
+    -79.5,
+    26.5
+   ],
+   [
+    -74.5,
+    26.5
+   ],
+   [
+    -74.5,
+    35.5
+   ],
+   [
+    -32.5,
+    35.0
+   ],
+   [
+    -32.5,
+    29.0
+   ],
+   [
+    1.0,
+    29.0
+   ],
+   [
+    1.0,
+    35.0
+   ],
+   [
+    7.0,
+    35.0
+   ],
+   [
+    7.0,
+    38.0
+   ],
+   [
+    56.5,
+    38.0
+   ],
+   [
+    56.5,
+    35.5
+   ],
+   [
+    61.5,
+    35.5
+   ],
+   [
+    61.5,
+    26.5
+   ],
+   [
+    67.0,
+    26.5
+   ],
+   [
+    67.0,
+    -14.5
+   ],
+   [
+    74.0,
+    -14.5
+   ],
+   [
+    74.0,
+    -17.5
+   ],
+   [
+    79.0,
+    -17.5
+   ],
+   [
+    79.0,
+    -31.5
+   ],
+   [
+    74.0,
+    -31.5
+   ],
+   [
+    74.0,
+    -34.5
+   ]
+  ],
+  "areaM2": 8382
+ },
+ "podiums": [],
+ "osm": {
+  "name": "H. Carl Moultrie Courthouse",
+  "addr:housenumber": "500",
+  "addr:street": "Indiana Avenue Northwest",
+  "building": "yes",
+  "building:levels": "7",
+  "wikidata": "Q5628128",
+  "wikipedia": "en:H. Carl Moultrie Courthouse"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5628128",
+  "label": "H. Carl Moultrie Courthouse",
+  "description": "courthouse in Washington D.C, US",
+  "floors": [
+   7
+  ],
+  "year": "1976",
+  "images": [
+   "H. Carl Moultrie Courthouse - Washington, D.C.jpg"
+  ],
+  "commonsCategory": "H. Carl Moultrie Courthouse",
+  "enwiki": "H. Carl Moultrie Courthouse"
+ },
+ "wikipedia": {
+  "title": "H. Carl Moultrie Courthouse",
+  "infoboxImage": "Superior Court of the District of Columbia - H. Carl Moultrie Courthouse.jpg",
+  "infobox": {
+   "architect": "| architecture_firm = Hellmuth, Obata & Kassabaum",
+   "architecture_firm": "Hellmuth, Obata & Kassabaum",
+   "architectural_style": "| structural_system =",
+   "floor_count": "8",
+   "completion_date": "1976"
+  },
+  "lead": "The H. Carl Moultrie Courthouse is a courthouse of the Superior Court of the District of Columbia located at 500 Indiana Avenue NW, in the Judiciary Square neighborhood of Washington, D.C., United States."
+ },
+ "heights": {
+  "layout": 28.0
+ }
+}

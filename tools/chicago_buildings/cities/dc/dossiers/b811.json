@@ -1,0 +1,195 @@
+{
+ "building": "b811",
+ "name": "Smithsonian Institute Donald W. Reynolds Center for American Art and Portraiture",
+ "osmRef": "way/48041275",
+ "layout": {
+  "xz": [
+   121.9,
+   -217.5
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    15.5,
+    46.5
+   ],
+   [
+    15.5,
+    36.0
+   ],
+   [
+    39.5,
+    36.0
+   ],
+   [
+    39.5,
+    40.5
+   ],
+   [
+    62.0,
+    40.5
+   ],
+   [
+    62.5,
+    8.5
+   ],
+   [
+    68.0,
+    8.5
+   ],
+   [
+    68.0,
+    -14.5
+   ],
+   [
+    62.5,
+    -14.5
+   ],
+   [
+    62.5,
+    -38.5
+   ],
+   [
+    65.0,
+    -38.5
+   ],
+   [
+    65.0,
+    -43.0
+   ],
+   [
+    62.5,
+    -43.0
+   ],
+   [
+    62.5,
+    -45.0
+   ],
+   [
+    39.5,
+    -45.0
+   ],
+   [
+    39.5,
+    -41.5
+   ],
+   [
+    15.0,
+    -41.5
+   ],
+   [
+    15.0,
+    -47.0
+   ],
+   [
+    -15.0,
+    -47.0
+   ],
+   [
+    -15.0,
+    -41.5
+   ],
+   [
+    -39.5,
+    -41.5
+   ],
+   [
+    -39.5,
+    -45.0
+   ],
+   [
+    -62.0,
+    -45.0
+   ],
+   [
+    -62.0,
+    -15.0
+   ],
+   [
+    -67.5,
+    -15.0
+   ],
+   [
+    -67.5,
+    8.0
+   ],
+   [
+    -62.5,
+    8.0
+   ],
+   [
+    -62.5,
+    32.5
+   ],
+   [
+    -66.0,
+    33.0
+   ],
+   [
+    -66.0,
+    35.0
+   ],
+   [
+    -62.5,
+    35.0
+   ],
+   [
+    -62.5,
+    39.5
+   ],
+   [
+    -39.5,
+    39.5
+   ],
+   [
+    -39.5,
+    36.0
+   ],
+   [
+    -16.0,
+    36.0
+   ],
+   [
+    -16.0,
+    46.5
+   ]
+  ],
+  "areaM2": 10766
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Smithsonian Institute Donald W. Reynolds Center for American Art and Portraiture",
+  "alt_name": "Old Patent Office Building",
+  "addr:housenumber": "750",
+  "addr:street": "9th Street Northwest",
+  "building": "civic",
+  "building:levels": "3",
+  "wikidata": "Q2018451",
+  "website": "https://npg.si.edu/",
+  "amenity": "arts_centre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2018451",
+  "label": "Old Patent Office Building",
+  "description": "U.S. National Historic Landmark building in Washington, D.C., United States",
+  "style": [
+   "Greek Revival architecture"
+  ],
+  "images": [
+   "Old Patent Office, Washington, D.C. 2011.jpg"
+  ],
+  "commonsCategory": "Patent Office Building",
+  "enwiki": "Old Patent Office Building"
+ },
+ "wikipedia": {
+  "title": "Old Patent Office Building",
+  "infoboxImage": "Old Patent Office, Washington, D.C. 2011.jpg",
+  "lead": "The Old Patent Office Building is a historic building in Washington, D.C. that covers an entire city block between F and G Streets and 7th and 9th Streets NW in the Penn Quarter section of Chinatown. Built 1836–1867 in the Greek Revival style, the building first served as one of the earliest U.S. Patent Office buildings.\n\nThe building has housed many U.S. federal government departments, including the first exhibits of the Smithsonian Institution. The structure now houses two Smithsonian art museums: the Smithsonian American Art Museum and the National Portrait Gallery."
+ },
+ "heights": {
+  "layout": 13.0
+ }
+}

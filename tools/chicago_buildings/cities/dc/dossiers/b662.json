@@ -1,0 +1,45 @@
+{
+ "building": "b662",
+ "name": "PEPCO Substation 117",
+ "osmRef": "way/48041458",
+ "layout": {
+  "xz": [
+   116.2,
+   -168.6
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -15.5,
+    -27.0
+   ],
+   [
+    -15.5,
+    27.5
+   ],
+   [
+    15.5,
+    27.5
+   ],
+   [
+    15.5,
+    -27.0
+   ]
+  ],
+  "areaM2": 1690
+ },
+ "podiums": [],
+ "osm": {
+  "name": "PEPCO Substation 117",
+  "addr:housenumber": "422",
+  "addr:street": "8th Street Northwest",
+  "building": "yes",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "building": "b168",
+ "name": "",
+ "osmRef": "way/48040830",
+ "layout": {
+  "xz": [
+   313.5,
+   -188.1
+  ],
+  "heightM": 43.5,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -8.5,
+    -28.5
+   ],
+   [
+    -9.5,
+    7.5
+   ],
+   [
+    -8.0,
+    28.5
+   ],
+   [
+    12.0,
+    28.5
+   ],
+   [
+    8.5,
+    13.5
+   ],
+   [
+    -5.0,
+    -29.0
+   ]
+  ],
+  "areaM2": 739
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "500",
+  "addr:street": "New Jersey Avenue Northwest",
+  "building": "yes",
+  "height": "43.50",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5,
+  "osm": 43.5
+ }
+}

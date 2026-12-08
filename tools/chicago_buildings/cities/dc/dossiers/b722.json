@@ -1,0 +1,141 @@
+{
+ "building": "b722",
+ "name": "Corcoran School of the Arts & Design",
+ "osmRef": "relation/1024439",
+ "layout": {
+  "xz": [
+   -175.6,
+   -174.6
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    40.0,
+    -35.0
+   ],
+   [
+    35.5,
+    -39.0
+   ],
+   [
+    30.0,
+    -40.0
+   ],
+   [
+    2.0,
+    -30.5
+   ],
+   [
+    5.5,
+    -21.5
+   ],
+   [
+    5.5,
+    -15.5
+   ],
+   [
+    8.0,
+    -15.5
+   ],
+   [
+    7.5,
+    -7.5
+   ],
+   [
+    -3.0,
+    -7.5
+   ],
+   [
+    -3.0,
+    -2.0
+   ],
+   [
+    -12.5,
+    -2.5
+   ],
+   [
+    -12.5,
+    2.5
+   ],
+   [
+    -25.5,
+    2.5
+   ],
+   [
+    -25.5,
+    -1.5
+   ],
+   [
+    -36.5,
+    -1.5
+   ],
+   [
+    -36.5,
+    26.0
+   ],
+   [
+    -43.0,
+    26.0
+   ],
+   [
+    -43.0,
+    40.0
+   ],
+   [
+    42.0,
+    40.0
+   ],
+   [
+    42.0,
+    33.0
+   ],
+   [
+    43.0,
+    33.0
+   ],
+   [
+    42.5,
+    -22.0
+   ],
+   [
+    41.5,
+    -22.0
+   ],
+   [
+    41.5,
+    -32.0
+   ]
+  ],
+  "areaM2": 4664
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Corcoran School of the Arts & Design",
+  "addr:housenumber": "500",
+  "addr:street": "17th Street Northwest",
+  "building": "university",
+  "building:levels": "3",
+  "wikidata": "Q1132041",
+  "website": "https://corcoran.gwu.edu/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1132041",
+  "label": "Corcoran School of the Arts & Design",
+  "description": "college of art and design in Washington, D.C.",
+  "year": "1890",
+  "images": [
+   "USA-Corcoran Gallery of Art2.jpg"
+  ],
+  "enwiki": "Corcoran School of the Arts and Design"
+ },
+ "wikipedia": {
+  "title": "Corcoran School of the Arts and Design",
+  "lead": "The Corcoran School of the Arts and Design (known as the Corcoran School or CSAD) is the professional art school of the George Washington University, in Washington, D.C. Founded in 1878, the school is housed in the Corcoran Gallery of Art, the oldest private cultural institution in Washington, located on The Ellipse, facing the White House. The Corcoran School is part of GW's Columbian College of Arts and Sciences and was formerly an independent college, until 2014."
+ },
+ "heights": {
+  "layout": 13.0
+ }
+}

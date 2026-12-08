@@ -1,0 +1,77 @@
+{
+ "building": "b220",
+ "name": "Illume",
+ "osmRef": "way/1024673842",
+ "layout": {
+  "xz": [
+   412.8,
+   169.8
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(40 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -22.5,
+    -44.0
+   ],
+   [
+    -20.5,
+    -24.5
+   ],
+   [
+    1.0,
+    42.0
+   ],
+   [
+    10.0,
+    48.0
+   ],
+   [
+    21.0,
+    43.5
+   ],
+   [
+    21.0,
+    35.0
+   ],
+   [
+    10.0,
+    2.5
+   ],
+   [
+    10.0,
+    -8.5
+   ],
+   [
+    6.5,
+    -19.0
+   ],
+   [
+    3.5,
+    -22.5
+   ],
+   [
+    1.0,
+    -31.5
+   ],
+   [
+    -4.5,
+    -44.0
+   ]
+  ],
+  "areaM2": 1999
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Illume",
+  "addr:housenumber": "853",
+  "addr:street": "New Jersey Avenue Southeast",
+  "building": "apartments",
+  "website": "https://illumedc.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

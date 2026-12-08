@@ -1,0 +1,64 @@
+{
+ "id": "block_b503",
+ "building": "b503",
+ "name": "400 C Street Southwest",
+ "address": "400 C Street Southwest",
+ "replaces": [
+  "b503"
+ ],
+ "heightM": 28.99,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b9a2",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     28.5,
+     61.0
+    ],
+    [
+     28.5,
+     -61.0
+    ],
+    [
+     -29.0,
+     -59.5
+    ],
+    [
+     -29.0,
+     -33.5
+    ],
+    [
+     2.0,
+     -33.5
+    ],
+    [
+     2.0,
+     -16.0
+    ],
+    [
+     -4.0,
+     -16.0
+    ],
+    [
+     -4.0,
+     50.5
+    ]
+   ],
+   "min": 0,
+   "top": 28.99
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037516"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

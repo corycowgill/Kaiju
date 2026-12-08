@@ -1,0 +1,65 @@
+{
+ "id": "washington_marriott_at_metro_center",
+ "building": "b68",
+ "name": "Washington Marriott at Metro Center",
+ "address": "775 12th Street Northwest",
+ "replaces": [
+  "b68"
+ ],
+ "heightM": 51.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9cdb6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     30.5,
+     25.0
+    ],
+    [
+     5.5,
+     25.0
+    ],
+    [
+     5.0,
+     17.0
+    ],
+    [
+     -4.5,
+     17.0
+    ],
+    [
+     -4.5,
+     -37.0
+    ],
+    [
+     -31.0,
+     -37.0
+    ],
+    [
+     -31.0,
+     36.5
+    ],
+    [
+     30.5,
+     36.5
+    ]
+   ],
+   "min": 0,
+   "top": 51.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041479",
+  "Wikidata Q111394686"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

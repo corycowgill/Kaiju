@@ -1,0 +1,124 @@
+{
+ "building": "b388",
+ "name": "Government Accountability Office",
+ "osmRef": "way/48040885",
+ "layout": {
+  "xz": [
+   215.8,
+   -244.9
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    97.0,
+    50.0
+   ],
+   [
+    97.5,
+    -50.5
+   ],
+   [
+    91.5,
+    -50.5
+   ],
+   [
+    91.5,
+    -53.5
+   ],
+   [
+    88.5,
+    -53.5
+   ],
+   [
+    88.5,
+    -59.5
+   ],
+   [
+    -46.5,
+    -60.0
+   ],
+   [
+    -47.0,
+    6.5
+   ],
+   [
+    -98.0,
+    6.5
+   ],
+   [
+    -98.0,
+    49.5
+   ],
+   [
+    -92.0,
+    49.5
+   ],
+   [
+    -92.0,
+    53.0
+   ],
+   [
+    -88.5,
+    53.0
+   ],
+   [
+    -88.5,
+    59.0
+   ],
+   [
+    88.0,
+    60.0
+   ],
+   [
+    88.0,
+    53.0
+   ],
+   [
+    91.0,
+    53.0
+   ],
+   [
+    91.0,
+    50.0
+   ]
+  ],
+  "areaM2": 19655
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Government Accountability Office",
+  "addr:housenumber": "441",
+  "addr:street": "G Street Northwest",
+  "building": "yes",
+  "building:levels": "8",
+  "wikidata": "Q7875886",
+  "wikipedia": "en:US General Accounting Office Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7875886",
+  "label": "US General Accounting Office Building",
+  "description": "office building in Washington, D.C., United States of America",
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "General Accounting Office Building.jpg"
+  ],
+  "commonsCategory": "General Accounting Office Building",
+  "enwiki": "US General Accounting Office Building"
+ },
+ "wikipedia": {
+  "title": "US General Accounting Office Building",
+  "infoboxImage": "US General Accounting Office Building.jpg",
+  "infobox": {
+   "architect": "| architecture = Modern"
+  },
+  "lead": "The U.S. Government Accountability Office Building (the GAO Building -- formerly known as the General Accounting Office Building) is a historic government office building mainly serving as the headquarters of the Government Accountability Office, a legislative branch agency that provides auditing, evaluative, and investigative services for the United States Congress in an independent and nonpartisan capacity. Unlike most other federal government buildings it is directly owned and operated by the agency itself and is managed by EMCOR Government Services (Emcor / EMCOR Group) through a government contract, rather than the General Services Administration in order the prevent a conflict of interest with the executive branch agencies they audit; unlike other legislative branch agencies it is not operated by the Architect of the Capitol which manages the physical infrastructure for core buildings that are part of the United States Capitol Complex.\n\nIt is located at 441 G Street NW in Washington, D.C. 20226 in the Judiciary Square neighborhood, the building is adjacent to the National Building Museum.\n\nUnique in its \"block style\" design, federal office buildings before central air conditioning were designed with interior courtyards and wings, to allow for maximum ventilation and light. While the initial 1941 design utilized a \"fish bone\" style, with a central spine and interior courtyards, WWII placed the project on hold while technology advanced.\n\nIn 1946, an updated, novel \"solid building\" design made headlines. Untested, planning officials wondered whether such a structure would prove claustrophobic for employees. It was dedicated on September 11, 1951, by President Harry S. Truman. The building also serves as headquarters for U.S. Army Corps of Engineers."
+ },
+ "heights": {
+  "layout": 32.0
+ }
+}

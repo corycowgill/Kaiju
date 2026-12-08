@@ -1,0 +1,79 @@
+{
+ "building": "b80",
+ "name": "District House",
+ "osmRef": "way/59247016",
+ "layout": {
+  "xz": [
+   -307.7,
+   -267.5
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -15.5,
+    -36.5
+   ],
+   [
+    -13.0,
+    -36.5
+   ],
+   [
+    -13.0,
+    33.5
+   ],
+   [
+    -16.5,
+    33.5
+   ],
+   [
+    -16.5,
+    45.0
+   ],
+   [
+    15.0,
+    45.0
+   ],
+   [
+    15.0,
+    36.0
+   ],
+   [
+    13.0,
+    36.0
+   ],
+   [
+    13.0,
+    -36.0
+   ],
+   [
+    16.5,
+    -36.0
+   ],
+   [
+    16.5,
+    -44.5
+   ],
+   [
+    -15.5,
+    -44.5
+   ]
+  ],
+  "areaM2": 2435
+ },
+ "podiums": [],
+ "osm": {
+  "name": "District House",
+  "addr:housenumber": "2121",
+  "addr:street": "H Street Northwest",
+  "building": "dormitory",
+  "building:levels": "12",
+  "website": "https://living.gwu.edu/district-house",
+  "amenity": "student_accommodation"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

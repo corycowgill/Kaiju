@@ -1,0 +1,84 @@
+{
+ "building": "b391",
+ "name": "",
+ "osmRef": "way/55323991",
+ "layout": {
+  "xz": [
+   470.2,
+   -164.4
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    4.0,
+    14.0
+   ],
+   [
+    0.5,
+    12.5
+   ],
+   [
+    13.5,
+    -12.5
+   ],
+   [
+    13.5,
+    -20.5
+   ],
+   [
+    10.5,
+    -20.5
+   ],
+   [
+    10.5,
+    -21.5
+   ],
+   [
+    2.0,
+    -21.5
+   ],
+   [
+    2.0,
+    -20.5
+   ],
+   [
+    -1.0,
+    -20.5
+   ],
+   [
+    -1.0,
+    -11.0
+   ],
+   [
+    -11.5,
+    8.5
+   ],
+   [
+    -13.0,
+    7.5
+   ],
+   [
+    -18.0,
+    17.5
+   ],
+   [
+    -2.0,
+    26.0
+   ]
+  ],
+  "areaM2": 666
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "208",
+  "addr:street": "Massachusetts Avenue Northeast",
+  "building": "yes",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

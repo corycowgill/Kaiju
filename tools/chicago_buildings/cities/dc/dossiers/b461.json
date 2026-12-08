@@ -1,0 +1,45 @@
+{
+ "building": "b461",
+ "name": "Southwest Health Center - Unity Healthcare",
+ "osmRef": "way/48037309",
+ "layout": {
+  "xz": [
+   304.5,
+   187.2
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(47 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -8.5,
+    -14.0
+   ],
+   [
+    -8.5,
+    14.0
+   ],
+   [
+    9.0,
+    14.0
+   ],
+   [
+    9.0,
+    -14.0
+   ]
+  ],
+  "areaM2": 490
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Southwest Health Center - Unity Healthcare",
+  "addr:housenumber": "850",
+  "addr:street": "Delaware Avenue Southwest",
+  "building": "yes",
+  "website": "https://unityhealthcare.org/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

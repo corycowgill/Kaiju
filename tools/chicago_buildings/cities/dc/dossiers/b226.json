@@ -1,0 +1,70 @@
+{
+ "building": "b226",
+ "name": "Potomac House",
+ "osmRef": "way/66409242",
+ "layout": {
+  "xz": [
+   -268.1,
+   -213.4
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    9.5,
+    -19.0
+   ],
+   [
+    -9.5,
+    -19.0
+   ],
+   [
+    -9.5,
+    0.0
+   ],
+   [
+    -13.5,
+    0.5
+   ],
+   [
+    -13.5,
+    17.5
+   ],
+   [
+    -3.0,
+    18.5
+   ],
+   [
+    -3.0,
+    19.5
+   ],
+   [
+    13.5,
+    18.0
+   ],
+   [
+    13.0,
+    0.0
+   ],
+   [
+    9.5,
+    0.0
+   ]
+  ],
+  "areaM2": 854
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Potomac House",
+  "addr:housenumber": "2021",
+  "addr:street": "F Street Northwest",
+  "building": "dormitory",
+  "building:levels": "10",
+  "website": "https://living.gwu.edu/residence-halls"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

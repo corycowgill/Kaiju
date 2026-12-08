@@ -1,0 +1,79 @@
+{
+ "building": "b435",
+ "name": "Commercial National Bank",
+ "osmRef": "way/48041496",
+ "layout": {
+  "xz": [
+   -39.5,
+   -233.9
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(40 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -6.5,
+    -15.0
+   ],
+   [
+    -6.5,
+    2.0
+   ],
+   [
+    -11.0,
+    2.0
+   ],
+   [
+    -12.0,
+    15.5
+   ],
+   [
+    12.5,
+    15.0
+   ],
+   [
+    12.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 641
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Commercial National Bank",
+  "addr:housenumber": "700",
+  "addr:street": "14th Street Northwest",
+  "building": "yes",
+  "wikidata": "Q5152513",
+  "wikipedia": "en:Commercial National Bank (Washington, D.C.)",
+  "heritage": "yes"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5152513",
+  "label": "Commercial National Bank",
+  "description": "historic building located in Downtown Washington, D.C., USA",
+  "architect": [
+   "Waddy Butler Wood"
+  ],
+  "images": [
+   "Commercial National Bank - Washington, D.C.JPG"
+  ],
+  "commonsCategory": "Commercial National Bank (Washington, D.C.)",
+  "enwiki": "Commercial National Bank (Washington, D.C.)"
+ },
+ "wikipedia": {
+  "title": "Commercial National Bank (Washington, D.C.)",
+  "infoboxImage": "Commercial National Bank - Washington, D.C.JPG",
+  "infobox": {
+   "architect": "Waddy B. Wood"
+  },
+  "lead": "Commercial National Bank is an historic structure located in Downtown Washington, D.C. It was listed on the National Register of Historic Places in 1991.",
+  "sections": {
+   "Architecture": "The building was designed by Washington architect Waddy B. Wood. It is an early example of the simplified and stylized classicism that became popular in the 1920s. The exterior of the 11-story structure features strong corner massing, limestone facades with flattened porticos, a plain ashlar middle section and a prominent cornice. Greek Doric motifs are featured in its austere decoration. The interior of the building has a three-story banking lobby that features monumental columns."
+  }
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

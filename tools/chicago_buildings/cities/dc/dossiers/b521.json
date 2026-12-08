@@ -1,0 +1,42 @@
+{
+ "building": "b521",
+ "name": "",
+ "osmRef": "way/48041303",
+ "layout": {
+  "xz": [
+   146.3,
+   -164.1
+  ],
+  "heightM": 28.0,
+  "levels": 7,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    18.5,
+    11.5
+   ],
+   [
+    18.5,
+    -12.0
+   ],
+   [
+    -18.5,
+    -12.0
+   ],
+   [
+    -18.5,
+    12.0
+   ]
+  ],
+  "areaM2": 879
+ },
+ "podiums": [],
+ "osm": {
+  "building": "office",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 28.0
+ }
+}

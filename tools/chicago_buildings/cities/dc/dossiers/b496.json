@@ -1,0 +1,114 @@
+{
+ "building": "b496",
+ "name": "Capital Jewish Museum",
+ "osmRef": "way/1388793917",
+ "layout": {
+  "xz": [
+   263.0,
+   -199.9
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -15.0,
+    -19.0
+   ],
+   [
+    -15.0,
+    -11.0
+   ],
+   [
+    -8.5,
+    -11.0
+   ],
+   [
+    -8.5,
+    -5.5
+   ],
+   [
+    -15.5,
+    -5.5
+   ],
+   [
+    -15.5,
+    19.5
+   ],
+   [
+    -8.5,
+    19.5
+   ],
+   [
+    -8.5,
+    18.5
+   ],
+   [
+    -6.0,
+    18.5
+   ],
+   [
+    -6.0,
+    15.0
+   ],
+   [
+    15.5,
+    14.5
+   ],
+   [
+    15.0,
+    -19.0
+   ],
+   [
+    7.0,
+    -19.0
+   ],
+   [
+    7.0,
+    -12.0
+   ],
+   [
+    3.0,
+    -12.0
+   ],
+   [
+    3.0,
+    -19.5
+   ]
+  ],
+  "areaM2": 1014
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Capital Jewish Museum",
+  "addr:housenumber": "575",
+  "addr:street": "3rd Street Northwest",
+  "building": "yes",
+  "wikidata": "Q6548073",
+  "wikipedia": "en:Lillian & Albert Small Capital Jewish Museum",
+  "website": "https://capitaljewishmuseum.org",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6548073",
+  "label": "Lillian & Albert Small Capital Jewish Museum",
+  "description": "synagogue in Washington, D.C., United States of America",
+  "images": [
+   "Adas Israel Synagogue.JPG"
+  ],
+  "commonsCategory": "Lillian & Albert Small Jewish Museum",
+  "enwiki": "Lillian & Albert Small Capital Jewish Museum"
+ },
+ "wikipedia": {
+  "title": "Lillian & Albert Small Capital Jewish Museum",
+  "infoboxImage": "Capital Jewish Museum (53839144287).jpg",
+  "infobox": {
+   "architect": "Max Kleinman; J. William & Co."
+  },
+  "lead": "The Capital Jewish Museum, officially the Lillian & Albert Small Capital Jewish Museum, is a historical society and museum in Washington, D.C., focused on the history of Jewish life in the American capital city and the surrounding Washington metropolitan area.\n\nFormerly known as the Jewish Historical Society of Greater Washington (JHSGW), the organization adopted a new name in 2018 as it prepared for the opening of its new museum. The organization was founded in 1960 and incorporated as a nonprofit organization in 1965. From 1975 to 2016, it operated the Lillian & Albert Small Jewish Museum in the historic Adas Israel Synagogue building, an 1876 structure that is the oldest surviving synagogue in the city. The synagogue building has been moved three times in its history, with a final move in 2019 to become part of the Capital Jewish Museum."
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

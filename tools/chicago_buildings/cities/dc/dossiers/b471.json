@@ -1,0 +1,47 @@
+{
+ "building": "b471",
+ "name": "Rubell Museum DC",
+ "osmRef": "way/48037428",
+ "layout": {
+  "xz": [
+   328.2,
+   187.4
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(47 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -13.0,
+    -10.0
+   ],
+   [
+    -13.0,
+    9.5
+   ],
+   [
+    13.0,
+    9.5
+   ],
+   [
+    12.5,
+    -10.0
+   ]
+  ],
+  "areaM2": 502
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Rubell Museum DC",
+  "addr:housenumber": "65",
+  "addr:street": "I Street Southwest",
+  "building": "yes",
+  "start_date": "2022-10-29",
+  "website": "https://rubellmuseum.org/dc",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

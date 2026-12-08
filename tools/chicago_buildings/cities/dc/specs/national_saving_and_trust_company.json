@@ -1,0 +1,78 @@
+{
+ "id": "national_saving_and_trust_company",
+ "building": "b597",
+ "name": "National Saving and Trust Company",
+ "address": "",
+ "replaces": [
+  "b597"
+ ],
+ "heightM": 20.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc6ae",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     15.0,
+     -10.0
+    ],
+    [
+     13.5,
+     -14.0
+    ],
+    [
+     -15.0,
+     -13.5
+    ],
+    [
+     -15.0,
+     4.0
+    ],
+    [
+     -16.5,
+     5.5
+    ],
+    [
+     -16.0,
+     13.0
+    ],
+    [
+     -15.0,
+     13.5
+    ],
+    [
+     -15.0,
+     23.0
+    ],
+    [
+     -11.5,
+     25.0
+    ],
+    [
+     28.5,
+     7.0
+    ],
+    [
+     20.0,
+     -12.0
+    ]
+   ],
+   "min": 0,
+   "top": 20.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48056860",
+  "Wikidata Q6978238",
+  "Wikipedia: National Savings and Trust Company"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

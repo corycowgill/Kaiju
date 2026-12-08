@@ -1,0 +1,42 @@
+{
+ "building": "b232",
+ "name": "",
+ "osmRef": "way/66420053",
+ "layout": {
+  "xz": [
+   -189.0,
+   -264.1
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -21.5,
+    6.5
+   ],
+   [
+    21.5,
+    15.5
+   ],
+   [
+    21.5,
+    -16.0
+   ],
+   [
+    -21.5,
+    -15.5
+   ]
+  ],
+  "areaM2": 1150
+ },
+ "podiums": [],
+ "osm": {
+  "building": "office",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

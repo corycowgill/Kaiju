@@ -1,0 +1,64 @@
+{
+ "id": "district_of_columbia_department_of_foren",
+ "building": "b550",
+ "name": "District of Columbia Department of Forensic Sciences",
+ "address": "401 E Street Southwest",
+ "replaces": [
+  "b550"
+ ],
+ "heightM": 24.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b4ae9f",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     47.5,
+     -23.5
+    ],
+    [
+     -45.0,
+     -23.5
+    ],
+    [
+     -45.0,
+     2.5
+    ],
+    [
+     -48.0,
+     2.5
+    ],
+    [
+     -48.0,
+     12.0
+    ],
+    [
+     -45.0,
+     12.0
+    ],
+    [
+     -45.0,
+     23.0
+    ],
+    [
+     47.5,
+     23.0
+    ]
+   ],
+   "min": 0,
+   "top": 24.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037716"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,78 @@
+{
+ "building": "b405",
+ "name": "Western Presbyterian Church",
+ "osmRef": "way/66417573",
+ "layout": {
+  "xz": [
+   -378.0,
+   -234.7
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -19.5,
+    -18.5
+   ],
+   [
+    -19.5,
+    -3.5
+   ],
+   [
+    -12.0,
+    -3.5
+   ],
+   [
+    -12.0,
+    -6.0
+   ],
+   [
+    1.5,
+    -6.0
+   ],
+   [
+    1.5,
+    4.5
+   ],
+   [
+    -12.0,
+    4.5
+   ],
+   [
+    -12.0,
+    0.0
+   ],
+   [
+    -20.0,
+    0.0
+   ],
+   [
+    -19.5,
+    18.5
+   ],
+   [
+    19.5,
+    19.0
+   ],
+   [
+    20.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 1289
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Western Presbyterian Church",
+  "addr:housenumber": "2401",
+  "addr:street": "Virginia Avenue Northwest",
+  "building": "yes",
+  "website": "westernpresbyterian.net",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

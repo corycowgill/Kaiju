@@ -1,0 +1,88 @@
+{
+ "building": "b1726",
+ "name": "American Security and Trust Company Building",
+ "osmRef": "way/48056817",
+ "layout": {
+  "xz": [
+   -67.7,
+   -245.6
+  ],
+  "heightM": 9.0,
+  "levels": 2,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -9.5,
+    -20.0
+   ],
+   [
+    -9.5,
+    19.5
+   ],
+   [
+    7.0,
+    19.5
+   ],
+   [
+    7.0,
+    13.0
+   ],
+   [
+    9.5,
+    13.0
+   ],
+   [
+    9.0,
+    -14.0
+   ],
+   [
+    7.0,
+    -14.0
+   ],
+   [
+    7.0,
+    -20.0
+   ]
+  ],
+  "areaM2": 712
+ },
+ "podiums": [],
+ "osm": {
+  "name": "American Security and Trust Company Building",
+  "building": "commercial",
+  "building:levels": "2",
+  "wikidata": "Q4744966"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4744966",
+  "label": "American Security and Trust Company Building",
+  "description": "office building in Washington, D.C.",
+  "year": "1905",
+  "architect": [
+   "York and Sawyer"
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "Bank of America Washington DC.jpg"
+  ],
+  "commonsCategory": "American Security and Trust Company Building",
+  "enwiki": "American Security and Trust Company Building"
+ },
+ "wikipedia": {
+  "title": "American Security and Trust Company Building",
+  "infoboxImage": "Bank of America Washington DC.jpg",
+  "infobox": {
+   "architect": "York and Sawyer"
+  },
+  "lead": "The American Security and Trust Company Building is a Neoclassical bank office in Washington, D.C., designed by the architectural firm of York and Sawyer. It was listed on the National Register of Historic Places in 1973.",
+  "sections": {
+   "Design": "The building's neoclassical exterior closely matches that of the Riggs National Bank building next door, also designed by York and Sawyer and completed in 1902, so they are sometimes considered a single building. The east facade of the building presents a multiple bay arrangement with two plain bays flanking a hexastyle portico of six Ionic columns and entablature, while the narrower and plainer south face has a single bay with two plain Doric pilasters flanking the entrance in a shallow recess. The parapet conceals three skylights. Although the exterior has two rows of windows, the interior is a single floor, also decorated in the neoclassical style; it was remodeled in 1931&ndash;1932 but retained essentially the same form except for the removal of a pair of balconies and new openings into the adjoining annex which was constructed at the same time to the north. A basement floor formerly contained vaults, but with the construction of the annex, these were moved to the adjoining building. The building exterior is constructed of granite ashlars with deep horizontal joints at the corners, creating a striped effect; the interior is largely faced in various marbles."
+  }
+ },
+ "heights": {
+  "layout": 9.0
+ }
+}

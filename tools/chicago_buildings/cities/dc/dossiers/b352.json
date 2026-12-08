@@ -1,0 +1,90 @@
+{
+ "building": "b352",
+ "name": "Munson Hall",
+ "osmRef": "way/66409273",
+ "layout": {
+  "xz": [
+   -336.2,
+   -274.5
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -11.0,
+    -5.0
+   ],
+   [
+    -7.5,
+    -5.0
+   ],
+   [
+    -8.5,
+    9.5
+   ],
+   [
+    7.0,
+    9.0
+   ],
+   [
+    7.0,
+    -4.5
+   ],
+   [
+    11.0,
+    -4.5
+   ],
+   [
+    11.0,
+    -9.5
+   ],
+   [
+    -11.0,
+    -9.5
+   ]
+  ],
+  "areaM2": 315
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Munson Hall",
+  "addr:housenumber": "2212",
+  "addr:street": "I Street Northwest",
+  "building": "dormitory",
+  "building:levels": "8",
+  "start_date": "1945",
+  "wikidata": "Q6936895",
+  "wikipedia": "en:Munson Hall",
+  "website": "https://living.gwu.edu/munson-hall",
+  "amenity": "student_accommodation"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6936895",
+  "label": "Munson Hall",
+  "description": null,
+  "architect": [
+   "Robert O. Scholz"
+  ],
+  "style": [
+   "modern architecture",
+   "Art Deco architecture"
+  ],
+  "images": [
+   "Munson GWU.png"
+  ],
+  "enwiki": "Munson Hall"
+ },
+ "wikipedia": {
+  "title": "Munson Hall",
+  "infoboxImage": "Munson Hall.jpg",
+  "infobox": {
+   "architect": "Robert O. Scholz"
+  },
+  "lead": "Munson Hall is a residence hall on the campus of George Washington University, located at 2212 I St., Northwest, Washington, D.C. in the Foggy Bottom neighborhood."
+ },
+ "heights": {
+  "layout": 32.0
+ }
+}

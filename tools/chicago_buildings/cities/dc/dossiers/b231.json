@@ -1,0 +1,64 @@
+{
+ "building": "b231",
+ "name": "",
+ "osmRef": "way/66417838",
+ "layout": {
+  "xz": [
+   -376.6,
+   -245.8
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    11.5,
+    -36.5
+   ],
+   [
+    10.5,
+    -36.5
+   ],
+   [
+    10.5,
+    -37.5
+   ],
+   [
+    -10.0,
+    -37.0
+   ],
+   [
+    -11.0,
+    -36.5
+   ],
+   [
+    -11.5,
+    36.0
+   ],
+   [
+    -10.0,
+    36.0
+   ],
+   [
+    -10.0,
+    37.0
+   ],
+   [
+    11.5,
+    37.5
+   ]
+  ],
+  "areaM2": 1692
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "730",
+  "addr:street": "24th Street Northwest",
+  "building": "yes",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

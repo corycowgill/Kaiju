@@ -1,0 +1,134 @@
+{
+ "building": "b674",
+ "name": "Hart Senate Office Building",
+ "osmRef": "way/66733226",
+ "layout": {
+  "xz": [
+   447.5,
+   -107.1
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -42.0,
+    70.0
+   ],
+   [
+    5.0,
+    70.0
+   ],
+   [
+    5.0,
+    68.5
+   ],
+   [
+    6.5,
+    68.5
+   ],
+   [
+    6.5,
+    33.5
+   ],
+   [
+    32.5,
+    33.5
+   ],
+   [
+    32.5,
+    32.0
+   ],
+   [
+    34.0,
+    32.0
+   ],
+   [
+    34.0,
+    11.0
+   ],
+   [
+    42.5,
+    11.0
+   ],
+   [
+    42.0,
+    -11.5
+   ],
+   [
+    34.0,
+    -11.5
+   ],
+   [
+    34.0,
+    -32.5
+   ],
+   [
+    32.0,
+    -32.5
+   ],
+   [
+    32.0,
+    -34.5
+   ],
+   [
+    6.5,
+    -34.5
+   ],
+   [
+    6.5,
+    -69.0
+   ],
+   [
+    4.5,
+    -69.0
+   ],
+   [
+    4.5,
+    -70.5
+   ],
+   [
+    -41.5,
+    -70.5
+   ]
+  ],
+  "areaM2": 8823
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hart Senate Office Building",
+  "building": "office",
+  "building:levels": "4",
+  "wikidata": "Q1266147",
+  "wikipedia": "en:Hart Senate Office Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1266147",
+  "label": "Hart Senate Office Building",
+  "description": "architectural structure",
+  "year": "1982",
+  "images": [
+   "HartSenateOfficeBuilding.jpg"
+  ],
+  "commonsCategory": "Hart Senate Office Building",
+  "enwiki": "Hart Senate Office Building"
+ },
+ "wikipedia": {
+  "title": "Hart Senate Office Building",
+  "infoboxImage": "Hart_Senate_Office_Building_(55256306854).jpg",
+  "infobox": {
+   "architect": "| architecture_firm = John Carl Warnecke & Associates",
+   "architecture_firm": "John Carl Warnecke & Associates",
+   "material": "Steel, reinforced concrete, marble"
+  },
+  "lead": "The Philip A. Hart Senate Office Building is the third U.S. Senate office building, and is located on 2nd Street NE between Constitution Avenue NE and C Street NE, northeast of the United States Capitol in Washington, D.C., in the United States. Construction began in January 1975, and it was first occupied in November 1982. Rapidly rising construction costs plagued the building, creating several unfortunate scandals. The structure is named for Philip A. Hart (1912–1976), who served 18 years as a United States Senator from Michigan. Accessed via a spur of the United States Capitol subway system, the building features a nine-story atrium dominated by massive artwork, and a large Central Hearing Facility which provides television facilities as well as extensive seating.",
+  "sections": {
+   "Design and construction": "The Dirksen Senate Office Building was intended to occupy the entire block bounded by 1st Street NE, Constitution Avenue NE, 2nd Street NE, and C Street NE. However, due to the resource and financial demands of the Korean War, the building was scaled back and occupied only the western half of this area.\nIn 1969, Congress voted to acquire the eastern half of the block for a \"New Senate Office Building\". Originally, the Senate intended only to build a $21 million ($ in dollars) underground parking garage here. That effort was approved in June 1971. But in May 1972, the Subcommittee on Buildings of the Senate Committee on Public Works approved a plan to construct the New Senate Office Building above the parking garage. The building's cost was estimated at $48 million ($ in dollars) in June 1972. The full Senate approved the building plan in September 1972, but by then the building's estimated cost had risen to $53.5 million ($ in dollars).\nIn April 1973, the Architect of the Capitol awarded the architectural design contract to John Carl Warnecke, a nationally prominent architect working in the District of Columbia who had helped save Lafayette Square and designed the John F. Kennedy grave site. Warnecke's design for the building was approved by the Senate Committee on Public Works on August 8, 1974. Warnecke was given just two weeks to come up with the cost estimate, which the Architect of the Capitol later claimed was far too little time to generate an accurate cost forecast. B",
+   "Structure": "The Hart Senate Office Building consists of nine above-ground stories. The structure has of internal floor space, of which is usable.\nInstead of the Neoclassical architectural style of the Dirksen and Russell Senate Office Buildings, the Hart Senate Office Building is Modernist. To fit within the context provided by the Dirksen and Russell buildings, Hart's building lines were designed to mesh with those of the earlier structures and the new building clad in dazzlingly white marble from Vermont. The marble was thick, twice the usual thickness for an office building, and used to cover even the most mundane aspects of the structure (such as the mechanical shed on the roof). More than of marble were needed for interior and exterior use.\nTo echo the courtyards of Dirksen and Russell, the Hart building has an atrium covered by a vast skylight. The walls of the interior of the structure, including the atrium, are clad in the same white Vermont marble as the exterior. The atrium's floor, however, is rose-colored Tennessee marble. Walkways on the interior of the atrium provide access to each office suite.\nThe public entrance to each suite is on an odd-numbered floor, with private staff entrances on even-numbered floors. Each office suite contains a private office for a senator which has outward-facing windows and has high ceilings. Due to the building's layout, a workspace with identical ceilings and views is adjacent to each senator's office. Workspace elsewhere in the suite exists "
+  }
+ },
+ "heights": {
+  "layout": 16.5
+ }
+}

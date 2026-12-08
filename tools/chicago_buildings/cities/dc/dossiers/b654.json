@@ -1,0 +1,82 @@
+{
+ "building": "b654",
+ "name": "GWU Museum and Textile Museum",
+ "osmRef": "way/330986446",
+ "layout": {
+  "xz": [
+   -283.5,
+   -237.9
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "heuristic:block-median(17 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -4.5,
+    -14.0
+   ],
+   [
+    -4.5,
+    -20.0
+   ],
+   [
+    -12.0,
+    -20.0
+   ],
+   [
+    -12.5,
+    6.0
+   ],
+   [
+    -6.0,
+    13.5
+   ],
+   [
+    -5.5,
+    20.0
+   ],
+   [
+    3.0,
+    20.0
+   ],
+   [
+    3.0,
+    4.5
+   ],
+   [
+    11.0,
+    1.0
+   ],
+   [
+    12.0,
+    -0.5
+   ],
+   [
+    11.5,
+    -10.0
+   ],
+   [
+    12.5,
+    -13.0
+   ],
+   [
+    11.5,
+    -14.0
+   ]
+  ],
+  "areaM2": 646
+ },
+ "podiums": [],
+ "osm": {
+  "name": "GWU Museum and Textile Museum",
+  "addr:housenumber": "701",
+  "addr:street": "21st Street Northwest",
+  "building": "yes",
+  "website": "https://museum.gwu.edu",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

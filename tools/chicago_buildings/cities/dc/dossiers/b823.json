@@ -1,0 +1,79 @@
+{
+ "building": "b823",
+ "name": "St. John’s Church Parish House",
+ "osmRef": "way/171530225",
+ "layout": {
+  "xz": [
+   -99.9,
+   -275.0
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -12.5,
+    -1.5
+   ],
+   [
+    -7.5,
+    -1.5
+   ],
+   [
+    -7.5,
+    7.5
+   ],
+   [
+    12.0,
+    7.5
+   ],
+   [
+    13.0,
+    -7.0
+   ],
+   [
+    -13.0,
+    -7.0
+   ]
+  ],
+  "areaM2": 319
+ },
+ "podiums": [],
+ "osm": {
+  "name": "St. John’s Church Parish House",
+  "alt_name": "Ashburton House",
+  "addr:housenumber": "1525",
+  "addr:street": "H Street Northwest",
+  "building": "house",
+  "building:levels": "3",
+  "roof:shape": "flat",
+  "wikidata": "Q4804671",
+  "wikipedia": "en:Ashburton House"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4804671",
+  "label": "Ashburton House",
+  "description": "United States historic place",
+  "year": "1836",
+  "images": [
+   "Ashburton House.jpg"
+  ],
+  "commonsCategory": "Ashburton House",
+  "enwiki": "Ashburton House"
+ },
+ "wikipedia": {
+  "title": "Ashburton House",
+  "infoboxImage": "Ashburton House.jpg",
+  "infobox": {
+   "architect": "Matthew St. Clair Clarke"
+  },
+  "lead": "Ashburton House, also known as St. John's Church Parish House or the British Legation, is a historic house at 1525 H Street NW, on Lafayette Square in Washington, D.C. Built in 1836, it is notable as the residence of Lord Ashburton in 1842, during which time negotiations took place there culminating the Webster–Ashburton Treaty. This settled a long list of border disputes between the U.S. and the British provinces that are now Canada, and ended the Aroostook War. It was declared a National Historic Landmark in 1973. It presently serves as the parish house for St. John's Episcopal Church.",
+  "sections": {
+   "Description and history": "Ashburton House stands on the north side of H Street, facing Lafayette Square to the south, just east of St. John's Episcopal Church, to which it is now connected by a narrow hyphen. It is a -story brick structure, with a mansard roof. The roof has a broad eave supported by decorative brackets, and is pierced by dormers with deeply pedimented gables. Its main facade is five bays wide, with each outer pair projecting slightly. Windows on the ground floor, and the center entrance, are framed by bracketed gabled lintels. Second floor windows have flat bracketed lintels, and third floor windows have simpler entablatures. The central windows on the second and third floor are three-part windows in the Palladian style, with narrow side windows.\nMatthew St. Clair Clarke, clerk of the United States House of Representatives, purchased land for the house in 1834 and began the original brick building in 1836. Shortly afterwards, it was sold to Joseph Gales, publisher of the National Intelligencer and a past Mayor of Washington, D.C. Lord Alexander Ashburton took up residence in the house in 1842, which was rented for him by United States Secretary of State Daniel Webster. While he lived there, the two men negotiated the Webster-Ashburton Treaty in its parlor, which resolved most of the boundary disputes between the U.S. and the British Canadian provinces as far west as the Great Lakes. Ashburton was succeeded by novelist Edward Bulwer-Lytton; both made changes to Clark's design. The hous"
+  }
+ },
+ "heights": {
+  "layout": 13.0
+ }
+}

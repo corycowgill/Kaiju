@@ -1,0 +1,48 @@
+{
+ "id": "block_b333",
+ "building": "b333",
+ "name": "500 1st Street Northwest",
+ "address": "500 1st Street Northwest",
+ "replaces": [
+  "b333"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b99474",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     22.0,
+     15.0
+    ],
+    [
+     22.0,
+     -15.0
+    ],
+    [
+     -22.0,
+     -15.0
+    ],
+    [
+     -22.0,
+     15.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040840"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

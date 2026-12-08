@@ -1,0 +1,60 @@
+{
+ "building": "b508",
+ "name": "U.S. Department of Energy",
+ "osmRef": "way/48040428",
+ "layout": {
+  "xz": [
+   58.7,
+   37.5
+  ],
+  "heightM": 28.5,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(29 m) clamped 7-40 m",
+  "footprint": [
+   [
+    23.5,
+    42.0
+   ],
+   [
+    22.5,
+    -42.5
+   ],
+   [
+    -23.0,
+    -42.5
+   ],
+   [
+    -23.0,
+    42.5
+   ]
+  ],
+  "areaM2": 3899
+ },
+ "podiums": [],
+ "osm": {
+  "name": "U.S. Department of Energy",
+  "building": "office",
+  "wikidata": "Q217810",
+  "wikipedia": "en:United States Department of Energy"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q217810",
+  "label": "United States Department of Energy",
+  "description": "cabinet-level department of the United States government",
+  "year": "1977",
+  "images": [
+   "US Dept of Energy Forrestal Building.jpg"
+  ],
+  "commonsCategory": "United States Department of Energy",
+  "enwiki": "United States Department of Energy"
+ },
+ "wikipedia": {
+  "title": "United States Department of Energy",
+  "infoboxImage": "US Dept of Energy Forrestal Building.jpg",
+  "lead": "The United States Department of Energy (DOE) is an executive department of the U.S. federal government that oversees national energy policy and energy production, the research and development of nuclear power, the military's nuclear weapons program, nuclear reactor production for the United States Navy, energy-related research, and energy conservation.\n\nThe DOE was created in 1977 in the aftermath of the 1973 oil crisis. It sponsors more physical science research than any other U.S. federal agency, the majority of which is conducted through its system of National Laboratories. The DOE also directs research in genomics, with the Human Genome Project originating from a DOE initiative.\n\nThe department is headed by the secretary of energy, who reports directly to the president of the United States and is a member of the Cabinet. The current Secretary of energy is Chris Wright, who has served in the position since February 2025. The department's headquarters are in southwestern Washington, D.C., in the James V. Forrestal Building, with additional offices in Germantown, Maryland."
+ },
+ "heights": {
+  "layout": 28.5
+ }
+}

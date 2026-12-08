@@ -1,0 +1,47 @@
+{
+ "id": "block_b269",
+ "building": "b269",
+ "name": "300",
+ "address": "300",
+ "replaces": [
+  "b269"
+ ],
+ "heightM": 39.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -34.5,
+     -17.0
+    ],
+    [
+     -34.5,
+     17.5
+    ],
+    [
+     20.5,
+     17.5
+    ],
+    [
+     35.0,
+     -17.0
+    ]
+   ],
+   "min": 0,
+   "top": 39.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/237825702"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

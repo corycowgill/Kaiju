@@ -1,0 +1,63 @@
+{
+ "id": "block_b441",
+ "building": "b441",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b441"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a7480",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     8.5,
+     -18.0
+    ],
+    [
+     2.5,
+     -18.0
+    ],
+    [
+     2.5,
+     -16.0
+    ],
+    [
+     -3.5,
+     -16.0
+    ],
+    [
+     -3.5,
+     -17.5
+    ],
+    [
+     -9.0,
+     -17.5
+    ],
+    [
+     -8.5,
+     18.0
+    ],
+    [
+     8.5,
+     18.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041570"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

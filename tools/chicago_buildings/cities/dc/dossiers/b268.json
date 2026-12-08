@@ -1,0 +1,85 @@
+{
+ "building": "b268",
+ "name": "YOTEL Washington DC",
+ "osmRef": "way/74035728",
+ "layout": {
+  "xz": [
+   336.2,
+   -164.1
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:parts",
+  "footprint": [
+   [
+    15.5,
+    -36.5
+   ],
+   [
+    -31.5,
+    -23.0
+   ],
+   [
+    -14.5,
+    36.5
+   ],
+   [
+    15.5,
+    28.0
+   ]
+  ],
+  "areaM2": 2480
+ },
+ "podiums": [],
+ "osm": {
+  "name": "YOTEL Washington DC",
+  "addr:housenumber": "415",
+  "addr:street": "New Jersey Avenue Northwest",
+  "building": "yes",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/535751700",
+   "poly": [
+    [
+     -18.88,
+     -26.64
+    ],
+    [
+     -31.72,
+     -23.22
+    ],
+    [
+     -25.22,
+     -0.62
+    ],
+    [
+     15.69,
+     -12.31
+    ],
+    [
+     15.71,
+     -18.68
+    ],
+    [
+     15.44,
+     -36.3
+    ],
+    [
+     6.73,
+     -34.04
+    ]
+   ],
+   "top": 36.0,
+   "min": 0.0,
+   "areaM2": 1069
+  }
+ ],
+ "partsCoverage": 0.43,
+ "partsTopM": 36.0,
+ "heights": {
+  "layout": 39.5,
+  "parts": 36.0
+ }
+}

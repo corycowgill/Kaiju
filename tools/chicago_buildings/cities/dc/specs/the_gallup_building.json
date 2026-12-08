@@ -1,0 +1,55 @@
+{
+ "id": "the_gallup_building",
+ "building": "b372",
+ "name": "The Gallup Building",
+ "address": "901 F Street Northwest",
+ "replaces": [
+  "b372"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a7480",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.0,
+     -18.0
+    ],
+    [
+     -19.5,
+     -17.0
+    ],
+    [
+     -20.0,
+     5.5
+    ],
+    [
+     -9.5,
+     5.5
+    ],
+    [
+     -10.0,
+     17.5
+    ],
+    [
+     20.0,
+     17.5
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041615"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

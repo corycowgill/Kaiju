@@ -1,0 +1,58 @@
+{
+ "id": "20_m_street_se",
+ "building": "b205",
+ "name": "20 M Street SE",
+ "address": "20 M Street Southeast",
+ "replaces": [
+  "b205"
+ ],
+ "heightM": 40.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#a89e90",
+  "glass": "#37424a",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -26.0,
+     -20.0
+    ],
+    [
+     -26.0,
+     18.5
+    ],
+    [
+     7.0,
+     18.5
+    ],
+    [
+     9.0,
+     20.0
+    ],
+    [
+     26.5,
+     18.0
+    ],
+    [
+     23.0,
+     -20.0
+    ]
+   ],
+   "min": 0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/67260431"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

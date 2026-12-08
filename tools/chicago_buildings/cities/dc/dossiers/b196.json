@@ -1,0 +1,57 @@
+{
+ "building": "b196",
+ "name": "",
+ "osmRef": "way/48041555",
+ "layout": {
+  "xz": [
+   -7.3,
+   -186.8
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(45 m) clamped 7-40 m",
+  "footprint": [
+   [
+    16.5,
+    -3.5
+   ],
+   [
+    23.0,
+    -3.5
+   ],
+   [
+    23.0,
+    -15.0
+   ],
+   [
+    26.0,
+    -15.0
+   ],
+   [
+    26.0,
+    -21.0
+   ],
+   [
+    -25.5,
+    -21.0
+   ],
+   [
+    -25.0,
+    21.0
+   ],
+   [
+    17.0,
+    21.0
+   ]
+  ],
+  "areaM2": 1891
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

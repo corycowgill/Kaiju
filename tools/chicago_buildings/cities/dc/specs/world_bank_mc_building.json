@@ -1,0 +1,136 @@
+{
+ "id": "world_bank_mc_building",
+ "building": "b63",
+ "name": "World Bank (MC Building)",
+ "address": "1818 H Street Northwest",
+ "replaces": [
+  "b63"
+ ],
+ "heightM": 51.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#a89e90",
+  "glass": "#37424a",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     33.5,
+     -56.5
+    ],
+    [
+     -60.0,
+     -56.0
+    ],
+    [
+     -60.0,
+     -37.0
+    ],
+    [
+     -50.0,
+     -37.0
+    ],
+    [
+     -50.0,
+     -31.5
+    ],
+    [
+     -58.0,
+     -31.5
+    ],
+    [
+     -58.0,
+     -5.0
+    ],
+    [
+     -61.0,
+     -5.0
+    ],
+    [
+     -61.0,
+     53.5
+    ],
+    [
+     -60.0,
+     54.5
+    ],
+    [
+     -47.5,
+     54.5
+    ],
+    [
+     -47.5,
+     56.5
+    ],
+    [
+     32.0,
+     56.5
+    ],
+    [
+     32.0,
+     54.5
+    ],
+    [
+     33.5,
+     54.5
+    ],
+    [
+     33.5,
+     51.5
+    ],
+    [
+     53.0,
+     51.0
+    ],
+    [
+     53.0,
+     54.5
+    ],
+    [
+     61.0,
+     54.5
+    ],
+    [
+     61.5,
+     -50.5
+    ],
+    [
+     59.0,
+     -50.5
+    ],
+    [
+     58.5,
+     -52.5
+    ],
+    [
+     39.0,
+     -53.0
+    ],
+    [
+     39.0,
+     -43.0
+    ],
+    [
+     33.5,
+     -43.0
+    ]
+   ],
+   "min": 0,
+   "top": 51.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/65780738",
+  "Wikidata Q105153707",
+  "Wikipedia: World Bank Group"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

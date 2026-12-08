@@ -1,0 +1,160 @@
+{
+ "building": "b581",
+ "name": "Wilbur J. Cohen Building",
+ "osmRef": "way/535720704",
+ "layout": {
+  "xz": [
+   236.2,
+   25.4
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "osm:parts",
+  "footprint": [
+   [
+    82.5,
+    -51.0
+   ],
+   [
+    -83.0,
+    -51.0
+   ],
+   [
+    -82.5,
+    51.0
+   ],
+   [
+    82.5,
+    51.0
+   ]
+  ],
+  "areaM2": 16856
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Wilbur J. Cohen Building",
+  "building": "yes",
+  "wikidata": "Q7550822",
+  "wikipedia": "en:Wilbur J. Cohen Federal Building"
+ },
+ "parts": [
+  {
+   "osm": "way/48037342",
+   "poly": [
+    [
+     82.74,
+     -51.19
+    ],
+    [
+     82.43,
+     50.91
+    ],
+    [
+     66.45,
+     50.86
+    ],
+    [
+     66.32,
+     12.83
+    ],
+    [
+     53.08,
+     12.88
+    ],
+    [
+     53.16,
+     50.78
+    ],
+    [
+     -50.98,
+     50.73
+    ],
+    [
+     -51.08,
+     14.97
+    ],
+    [
+     -65.99,
+     15.01
+    ],
+    [
+     -65.89,
+     50.81
+    ],
+    [
+     -82.27,
+     50.9
+    ],
+    [
+     -82.86,
+     -50.8
+    ],
+    [
+     -65.48,
+     -50.9
+    ],
+    [
+     -65.4,
+     -25.22
+    ],
+    [
+     -52.1,
+     -25.26
+    ],
+    [
+     -52.17,
+     -51.01
+    ],
+    [
+     53.84,
+     -51.29
+    ],
+    [
+     53.91,
+     -26.88
+    ],
+    [
+     66.16,
+     -26.91
+    ],
+    [
+     66.09,
+     -51.25
+    ]
+   ],
+   "top": 21.76,
+   "min": 0.0,
+   "areaM2": 15152
+  }
+ ],
+ "partsCoverage": 0.9,
+ "partsTopM": 21.76,
+ "wikidata": {
+  "id": "Q7550822",
+  "label": "Wilbur J. Cohen Federal Building",
+  "description": "Government building in Washington, D.C.",
+  "architect": [
+   "Charles Klauder"
+  ],
+  "style": [
+   "Egyptian Revival architecture"
+  ],
+  "images": [
+   "Entrance to Wilbur J Cohen building VOA Washington DC 2025-02-07 14-05-40.jpg"
+  ],
+  "commonsCategory": "Wilbur J. Cohen Federal Building",
+  "enwiki": "Wilbur J. Cohen Federal Building"
+ },
+ "wikipedia": {
+  "title": "Wilbur J. Cohen Federal Building",
+  "infoboxImage": "Wilbur J. Cohen Federal Building.jpg",
+  "infobox": {
+   "architect": "Charles Zeller Klauder; Office of the Supervising Architect"
+  },
+  "lead": "The Wilbur J. Cohen Federal Building is a historic building at 330 Independence Avenue SW in the Southwest quadrant of Washington, D.C., United States. Originally known as the Social Security Administration Building, it is recognized for its architecture."
+ },
+ "heights": {
+  "layout": 22.0,
+  "parts": 21.76
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "tariff_commission_building",
+ "building": "b667",
+ "name": "Tariff Commission Building",
+ "address": "",
+ "replaces": [
+  "b667"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#ddd6c4",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -31.5,
+     42.5
+    ],
+    [
+     32.0,
+     42.5
+    ],
+    [
+     31.5,
+     -43.0
+    ],
+    [
+     -31.5,
+     -43.0
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/380772",
+  "Wikidata Q5532118",
+  "Wikipedia: General Post Office (Washington, D.C.)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

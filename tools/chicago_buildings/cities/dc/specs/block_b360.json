@@ -1,0 +1,64 @@
+{
+ "id": "block_b360",
+ "building": "b360",
+ "name": "1700 New York Avenue Northwest",
+ "address": "1700 New York Avenue Northwest",
+ "replaces": [
+  "b360"
+ ],
+ "heightM": 32.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#dcd6c8",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     19.5,
+     -20.0
+    ],
+    [
+     5.0,
+     -17.0
+    ],
+    [
+     -25.5,
+     -7.0
+    ],
+    [
+     -26.5,
+     3.0
+    ],
+    [
+     -22.0,
+     14.0
+    ],
+    [
+     7.5,
+     13.0
+    ],
+    [
+     25.0,
+     4.0
+    ],
+    [
+     25.5,
+     -6.0
+    ]
+   ],
+   "min": 0,
+   "top": 32.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/533930157"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

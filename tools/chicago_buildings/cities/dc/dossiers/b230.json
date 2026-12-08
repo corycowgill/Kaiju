@@ -1,0 +1,111 @@
+{
+ "building": "b230",
+ "name": "Shenkman Hall",
+ "osmRef": "way/66417670",
+ "layout": {
+  "xz": [
+   -357.8,
+   -218.8
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    28.5,
+    -33.0
+   ],
+   [
+    26.0,
+    -33.0
+   ],
+   [
+    25.5,
+    -34.5
+   ],
+   [
+    -5.5,
+    -34.5
+   ],
+   [
+    -5.5,
+    -31.5
+   ],
+   [
+    -9.0,
+    -31.5
+   ],
+   [
+    -9.0,
+    -15.0
+   ],
+   [
+    11.0,
+    -14.5
+   ],
+   [
+    11.0,
+    11.0
+   ],
+   [
+    6.5,
+    11.0
+   ],
+   [
+    -19.5,
+    -6.5
+   ],
+   [
+    -28.5,
+    7.0
+   ],
+   [
+    -26.0,
+    9.0
+   ],
+   [
+    -27.5,
+    11.5
+   ],
+   [
+    5.5,
+    34.0
+   ],
+   [
+    11.0,
+    26.5
+   ],
+   [
+    10.5,
+    26.0
+   ],
+   [
+    11.5,
+    24.0
+   ],
+   [
+    15.0,
+    26.0
+   ],
+   [
+    29.0,
+    26.5
+   ]
+  ],
+  "areaM2": 2264
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Shenkman Hall",
+  "addr:housenumber": "616",
+  "addr:street": "23rd Street Northwest",
+  "building": "dormitory",
+  "building:levels": "10",
+  "website": "https://living.gwu.edu/residence-halls",
+  "amenity": "student_accommodation"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

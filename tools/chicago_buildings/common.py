@@ -27,6 +27,11 @@ CITIES = {
                 'heroes': 'src/levels/seattle_heroes.js', 'const': 'SEATTLE', 'data': os.path.join(HERE, 'cities', 'seattle'),
                 'kx': 75188.2, 'kz': 111182.7,
                 'also': {'zones': [], 'name': r'^$', 'minAreaM2': 1e9, 'namedMinAreaM2': 300}},
+    # Washington DC: under the height limit, so the cut is 20 m (queue.py --min-height 20), and
+    # every named building of 300 m2 and up. The layout's own projection is common.py's default.
+    'dc': {'layout': 'dc_layout.json', 'glb': 'assets/buildings/dc/heroes', 'prefix': 'heroes/',
+           'heroes': 'src/levels/dc_heroes.js', 'const': 'DC', 'data': os.path.join(HERE, 'cities', 'dc'),
+           'also': {'zones': [], 'name': r'^$', 'minAreaM2': 1e9, 'namedMinAreaM2': 300}},
 }
 CFG = CITIES[CITY]
 DATA = CFG['data']

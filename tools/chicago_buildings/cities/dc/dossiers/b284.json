@@ -1,0 +1,70 @@
+{
+ "building": "b284",
+ "name": "One Judiciary Square",
+ "osmRef": "way/48040816",
+ "layout": {
+  "xz": [
+   248.8,
+   -164.6
+  ],
+  "heightM": 36.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    23.0,
+    -61.0
+   ],
+   [
+    -23.5,
+    -61.0
+   ],
+   [
+    -23.5,
+    61.0
+   ],
+   [
+    23.0,
+    61.5
+   ]
+  ],
+  "areaM2": 5685
+ },
+ "podiums": [],
+ "osm": {
+  "name": "One Judiciary Square",
+  "building": "office",
+  "height": "36.24",
+  "building:levels": "10",
+  "wikidata": "Q7092763",
+  "wikipedia": "en:One Judiciary Square"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7092763",
+  "label": "One Judiciary Square",
+  "description": "office in D.C., United States",
+  "floors": [
+   10
+  ],
+  "year": "1990",
+  "images": [
+   "UDC School of Law - DSC 9952 (33512353646).jpg"
+  ],
+  "commonsCategory": "One Judiciary Square",
+  "enwiki": "One Judiciary Square"
+ },
+ "wikipedia": {
+  "title": "One Judiciary Square",
+  "infoboxImage": "One_Judiciary_Square_(53840038521).jpg",
+  "infobox": {
+   "architect": "Vlastimil Koubek & Associates",
+   "floor_count": "10"
+  },
+  "lead": "One Judiciary Square is a highrise office building at 441 Fourth Street NW in the Judiciary Square neighborhood of Washington, D.C. Designed by architect Vlastimil Koubek, the building is tall and has approximately 10 floors. Its construction ended in 1990."
+ },
+ "heights": {
+  "layout": 36.0,
+  "osm": 36.24
+ }
+}

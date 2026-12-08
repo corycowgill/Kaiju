@@ -1,0 +1,93 @@
+{
+ "building": "b612",
+ "name": "Lutheran Church of the Reformation",
+ "osmRef": "way/66732549",
+ "layout": {
+  "xz": [
+   469.2,
+   -48.8
+  ],
+  "heightM": 19.5,
+  "levels": 5,
+  "heightSource": "heuristic:block-median(19 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -4.5,
+    14.0
+   ],
+   [
+    -4.5,
+    19.0
+   ],
+   [
+    17.0,
+    19.0
+   ],
+   [
+    17.0,
+    7.5
+   ],
+   [
+    14.0,
+    7.5
+   ],
+   [
+    14.0,
+    -7.5
+   ],
+   [
+    20.5,
+    -7.5
+   ],
+   [
+    20.5,
+    -10.5
+   ],
+   [
+    18.0,
+    -10.5
+   ],
+   [
+    18.0,
+    -18.5
+   ],
+   [
+    -4.0,
+    -18.5
+   ],
+   [
+    -4.0,
+    -6.0
+   ],
+   [
+    -8.0,
+    -6.0
+   ],
+   [
+    -8.0,
+    -7.0
+   ],
+   [
+    -20.5,
+    -6.5
+   ],
+   [
+    -21.0,
+    14.0
+   ]
+  ],
+  "areaM2": 1108
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Lutheran Church of the Reformation",
+  "addr:housenumber": "212",
+  "addr:street": "East Capitol Street Northeast",
+  "building": "yes",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.5
+ }
+}

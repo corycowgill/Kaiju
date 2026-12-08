@@ -1,0 +1,44 @@
+{
+ "building": "b87",
+ "name": "",
+ "osmRef": "way/66420057",
+ "layout": {
+  "xz": [
+   -180.1,
+   -254.0
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    28.0,
+    -4.0
+   ],
+   [
+    -15.5,
+    -23.5
+   ],
+   [
+    -28.0,
+    4.5
+   ],
+   [
+    16.0,
+    24.0
+   ]
+  ],
+  "areaM2": 1464
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1717",
+  "addr:street": "Pennsylvania Avenue Northwest",
+  "building": "yes",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "bell_hall",
+ "building": "b628",
+ "name": "Bell Hall",
+ "address": "2029 G Street Northwest",
+ "replaces": [
+  "b628"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bdb8aa",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -17.0,
+     -12.5
+    ],
+    [
+     -17.0,
+     12.0
+    ],
+    [
+     13.5,
+     12.0
+    ],
+    [
+     13.5,
+     0.5
+    ],
+    [
+     16.5,
+     0.5
+    ],
+    [
+     16.5,
+     -12.0
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409164"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

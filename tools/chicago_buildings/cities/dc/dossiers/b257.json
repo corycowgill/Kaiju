@@ -1,0 +1,42 @@
+{
+ "building": "b257",
+ "name": "",
+ "osmRef": "way/535901090",
+ "layout": {
+  "xz": [
+   169.9,
+   -147.1
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    10.0,
+    4.5
+   ],
+   [
+    10.0,
+    -5.0
+   ],
+   [
+    -13.0,
+    -5.0
+   ],
+   [
+    -8.5,
+    11.0
+   ]
+  ],
+  "areaM2": 272
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

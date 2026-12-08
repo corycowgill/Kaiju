@@ -1,0 +1,96 @@
+{
+ "building": "b620",
+ "name": "John A. Wilson Building",
+ "osmRef": "way/66418778",
+ "layout": {
+  "xz": [
+   -23.2,
+   -154.9
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -6.5,
+    -30.0
+   ],
+   [
+    -6.5,
+    -29.0
+   ],
+   [
+    -37.0,
+    -29.5
+   ],
+   [
+    -37.0,
+    29.5
+   ],
+   [
+    37.5,
+    30.0
+   ],
+   [
+    37.5,
+    -29.0
+   ],
+   [
+    7.5,
+    -29.0
+   ],
+   [
+    7.5,
+    -30.0
+   ]
+  ],
+  "areaM2": 4398
+ },
+ "podiums": [],
+ "osm": {
+  "name": "John A. Wilson Building",
+  "alt_name": "Wilson Building",
+  "old_name": "District Building",
+  "addr:housenumber": "1350",
+  "addr:street": "Pennsylvania Avenue Northwest",
+  "building": "government",
+  "height": "18.1356",
+  "building:levels": "5",
+  "wikidata": "Q3180858",
+  "heritage": "2",
+  "amenity": "townhall"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q3180858",
+  "label": "John A. Wilson Building",
+  "description": "historic building in Washington, D.C.",
+  "year": "1908",
+  "architect": [
+   "Cope and Stewardson"
+  ],
+  "style": [
+   "Beaux-Arts"
+  ],
+  "images": [
+   "Wilsonbldg.JPG"
+  ],
+  "commonsCategory": "John A. Wilson Building",
+  "enwiki": "John A. Wilson Building"
+ },
+ "wikipedia": {
+  "title": "John A. Wilson Building",
+  "infoboxImage": "John A. Wilson Building west side.jpg",
+  "infobox": {
+   "architect": "Cope and Stewardson"
+  },
+  "lead": "The John A. Wilson District Building, popularly known simply as the Wilson Building, houses the district offices and chambers of the Mayor and the Council of the District of Columbia. It was originally called the District Building. In 1994, it was renamed in recognition of former Council Chair John A. Wilson. Completed in 1908, during the administration of 26th President Theodore Roosevelt, the building is a contributing structure to the Pennsylvania Avenue National Historic Site.",
+  "sections": {
+   "Exterior": "outside the Wilson Building]]\nThe District Building was designed in the American Beaux Arts classical revival style and takes up the entire block between 14th and 13 1/2th Streets NW, south of Pennsylvania Avenue across from Freedom Plaza. The base of the building is made of grey granite from Maine, while the upper four stories are constructed of white marble from New York. The main entrance to the building features an eagle with outstretched wings surrounded by two sculptures representing \"Justice\" and \"Law.\" The fifth (attic) story features alternating male and female sculptures of heroic figures that represent: sculpture, painting, architecture, music, commerce, engineering, agriculture, and statesmanship.\nIn January 2005, the statue of Alexander Robey Shepherd, Governor of the District of Columbia from 1873 to 1874, was restored to its original location in front of the Wilson Building at the northwest corner. It had been removed in 1979 during the first year of Mayor Marion Barry's administration."
+  }
+ },
+ "heights": {
+  "layout": 18.0,
+  "osm": 18.1356
+ }
+}

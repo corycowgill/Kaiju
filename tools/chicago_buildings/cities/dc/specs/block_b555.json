@@ -1,0 +1,64 @@
+{
+ "id": "block_b555",
+ "building": "b555",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b555"
+ ],
+ "heightM": 24.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc4b4",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.5,
+     -20.5
+    ],
+    [
+     -7.0,
+     -20.5
+    ],
+    [
+     -7.0,
+     -18.0
+    ],
+    [
+     -15.5,
+     -18.0
+    ],
+    [
+     -15.5,
+     20.5
+    ],
+    [
+     15.5,
+     20.5
+    ],
+    [
+     16.0,
+     -17.5
+    ],
+    [
+     7.5,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 24.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040895"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

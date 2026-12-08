@@ -1,0 +1,62 @@
+{
+ "building": "b550",
+ "name": "District of Columbia Department of Forensic Sciences",
+ "osmRef": "way/48037716",
+ "layout": {
+  "xz": [
+   201.2,
+   97.3
+  ],
+  "heightM": 24.5,
+  "levels": 6,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    47.5,
+    -23.5
+   ],
+   [
+    -45.0,
+    -23.5
+   ],
+   [
+    -45.0,
+    2.5
+   ],
+   [
+    -48.0,
+    2.5
+   ],
+   [
+    -48.0,
+    12.0
+   ],
+   [
+    -45.0,
+    12.0
+   ],
+   [
+    -45.0,
+    23.0
+   ],
+   [
+    47.5,
+    23.0
+   ]
+  ],
+  "areaM2": 4330
+ },
+ "podiums": [],
+ "osm": {
+  "name": "District of Columbia Department of Forensic Sciences",
+  "addr:housenumber": "401",
+  "addr:street": "E Street Southwest",
+  "building": "yes",
+  "building:levels": "6",
+  "website": "https://dfs.dc.gov/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.5
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "id": "charles_e_smith_center",
+ "building": "b710",
+ "name": "Charles E. Smith Center",
+ "address": "600 22nd Street Northwest",
+ "replaces": [
+  "b710"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -18.0,
+     -37.5
+    ],
+    [
+     -18.0,
+     -27.5
+    ],
+    [
+     -23.0,
+     -22.0
+    ],
+    [
+     -30.0,
+     -21.0
+    ],
+    [
+     -30.0,
+     -14.0
+    ],
+    [
+     -31.0,
+     -14.0
+    ],
+    [
+     -31.5,
+     19.5
+    ],
+    [
+     -27.0,
+     19.5
+    ],
+    [
+     -26.5,
+     26.5
+    ],
+    [
+     -23.5,
+     26.0
+    ],
+    [
+     -18.5,
+     32.0
+    ],
+    [
+     -18.5,
+     37.0
+    ],
+    [
+     20.5,
+     37.0
+    ],
+    [
+     20.5,
+     26.0
+    ],
+    [
+     24.0,
+     26.0
+    ],
+    [
+     24.0,
+     27.5
+    ],
+    [
+     28.0,
+     27.5
+    ],
+    [
+     28.0,
+     25.0
+    ],
+    [
+     25.0,
+     25.0
+    ],
+    [
+     25.0,
+     21.5
+    ],
+    [
+     29.0,
+     21.5
+    ],
+    [
+     29.0,
+     19.5
+    ],
+    [
+     31.0,
+     19.5
+    ],
+    [
+     31.5,
+     -13.5
+    ],
+    [
+     25.0,
+     -13.5
+    ],
+    [
+     25.0,
+     -19.5
+    ],
+    [
+     27.5,
+     -19.5
+    ],
+    [
+     28.0,
+     -22.5
+    ],
+    [
+     20.5,
+     -21.5
+    ],
+    [
+     20.5,
+     -37.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409288",
+  "Wikidata Q5077180",
+  "Wikipedia: Charles E. Smith Center"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

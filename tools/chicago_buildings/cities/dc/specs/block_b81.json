@@ -1,0 +1,64 @@
+{
+ "id": "block_b81",
+ "building": "b81",
+ "name": "1800 G Street Northwest",
+ "address": "1800 G Street Northwest",
+ "replaces": [
+  "b81"
+ ],
+ "heightM": 47.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b99474",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     24.0,
+     21.5
+    ],
+    [
+     62.0,
+     22.5
+    ],
+    [
+     60.0,
+     -24.5
+    ],
+    [
+     -62.0,
+     -23.0
+    ],
+    [
+     -61.5,
+     15.0
+    ],
+    [
+     4.5,
+     14.0
+    ],
+    [
+     4.5,
+     9.5
+    ],
+    [
+     24.5,
+     9.0
+    ]
+   ],
+   "min": 0,
+   "top": 47.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/65780618"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

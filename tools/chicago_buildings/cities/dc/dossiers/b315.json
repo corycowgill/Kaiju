@@ -1,0 +1,44 @@
+{
+ "building": "b315",
+ "name": "",
+ "osmRef": "way/48056882",
+ "layout": {
+  "xz": [
+   -74.5,
+   -263.8
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    8.0,
+    -16.0
+   ],
+   [
+    -8.0,
+    -16.0
+   ],
+   [
+    -8.0,
+    16.0
+   ],
+   [
+    8.0,
+    16.0
+   ]
+  ],
+  "areaM2": 512
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1510",
+  "addr:street": "H Street Northwest",
+  "building": "university",
+  "building:levels": "9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "building": "b415",
+ "name": "",
+ "osmRef": "way/1190494285",
+ "layout": {
+  "xz": [
+   121.5,
+   238.1
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(43 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -4.5,
+    -19.0
+   ],
+   [
+    -19.5,
+    -4.5
+   ],
+   [
+    4.5,
+    19.5
+   ],
+   [
+    19.0,
+    5.0
+   ]
+  ],
+  "areaM2": 698
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

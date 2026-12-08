@@ -1,0 +1,97 @@
+{
+ "building": "b395",
+ "name": "Government Publishing Office",
+ "osmRef": "way/67094571",
+ "layout": {
+  "xz": [
+   344.7,
+   -255.6
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -73.0,
+    58.5
+   ],
+   [
+    72.5,
+    58.5
+   ],
+   [
+    72.5,
+    3.0
+   ],
+   [
+    57.0,
+    3.0
+   ],
+   [
+    56.5,
+    -4.0
+   ],
+   [
+    72.5,
+    -4.0
+   ],
+   [
+    72.0,
+    -59.0
+   ],
+   [
+    -45.5,
+    -58.0
+   ],
+   [
+    -45.5,
+    -5.0
+   ],
+   [
+    -40.5,
+    -5.0
+   ],
+   [
+    -40.5,
+    4.5
+   ],
+   [
+    -73.0,
+    4.5
+   ]
+  ],
+  "areaM2": 15120
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Government Publishing Office",
+  "building": "yes",
+  "building:levels": "8",
+  "wikidata": "Q2928358",
+  "wikipedia": "en:United States Government Publishing Office"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q2928358",
+  "label": "United States Government Publishing Office",
+  "description": "printing and binding agency of the U.S. federal government",
+  "year": "1861",
+  "images": [
+   "GPOBuilding.JPG"
+  ],
+  "commonsCategory": "United States Government Publishing Office",
+  "enwiki": "United States Government Publishing Office"
+ },
+ "wikipedia": {
+  "title": "United States Government Publishing Office",
+  "infoboxImage": "U.S._Government_Publishing_Office_(55267119075).jpg",
+  "lead": "The United States Government Publishing Office (USGPO or GPO), formerly the United States Government Printing Office, is an agency of the legislative branch of the United States federal government. The office produces and distributes information products and services for all three branches of the federal government, including U.S. passports for the Department of State as well as the official publications of the Supreme Court, Congress, the Executive Office of the President, executive departments, and independent agencies.\n\nAn act of Congress changed the office's name to its current form in 2014.",
+  "sections": {
+   "Headquarters and unique architecture": "For its entire history, the GPO has occupied the corner of North Capitol Street NW and H&nbsp;Street NW in the District of Columbia. The large red brick building that houses the GPO was erected in 1903 and is unusual in being one of the few large, red brick government structures in a city where most government buildings are mostly marble and granite. (The Smithsonian Castle and the Pension Building, now the National Building Museum, are other exceptions.) An additional structure was attached to its north in later years.",
+   "Role and structure of the GPO": "The activities of the GPO are defined in the public printing and documents chapters of Title 44 of the United States Code. The Director (formerly the Public Printer), who serves as the head of the GPO, is appointed by the President with the advice and consent of the Senate. The Director selects a Superintendent of Documents."
+  }
+ },
+ "heights": {
+  "layout": 32.0
+ }
+}

@@ -1,0 +1,10098 @@
+{
+ "1000_maine": {
+  "id": "1000_maine",
+  "file": "1000_maine.glb",
+  "bboxM": [
+   73.0,
+   36.25,
+   66.0
+  ],
+  "roofM": 36.25,
+  "originOffsetM": [
+   1.5,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 33
+ },
+ "1331_maryland": {
+  "id": "1331_maryland",
+  "file": "1331_maryland.glb",
+  "bboxM": [
+   111.0,
+   54.5,
+   81.0
+  ],
+  "roofM": 54.5,
+  "originOffsetM": [
+   10.0,
+   -14.0
+  ],
+  "tris": 22,
+  "kb": 69
+ },
+ "1959_e_street": {
+  "id": "1959_e_street",
+  "file": "1959_e_street.glb",
+  "bboxM": [
+   28.5,
+   35.5,
+   32.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 34
+ },
+ "2000_penn": {
+  "id": "2000_penn",
+  "file": "2000_penn.glb",
+  "bboxM": [
+   125.0,
+   16.5,
+   40.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 67,
+  "kb": 29
+ },
+ "200_mass_ave": {
+  "id": "200_mass_ave",
+  "file": "200_mass_ave.glb",
+  "bboxM": [
+   40.5,
+   47.0,
+   88.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 37,
+  "kb": 57
+ },
+ "20_m_street_se": {
+  "id": "20_m_street_se",
+  "file": "20_m_street_se.glb",
+  "bboxM": [
+   52.5,
+   40.0,
+   40.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 37
+ },
+ "250_mass_ave": {
+  "id": "250_mass_ave",
+  "file": "250_mass_ave.glb",
+  "bboxM": [
+   46.23,
+   43.2,
+   117.03
+  ],
+  "roofM": 43.2,
+  "originOffsetM": [
+   -0.15,
+   0.01
+  ],
+  "tris": 36,
+  "kb": 35
+ },
+ "301_apartments": {
+  "id": "301_apartments",
+  "file": "301_apartments.glb",
+  "bboxM": [
+   61.5,
+   35.5,
+   18.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 32
+ },
+ "301m": {
+  "id": "301m",
+  "file": "301m.glb",
+  "bboxM": [
+   61.5,
+   47.0,
+   21.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 61
+ },
+ "400_virgnia_ave_sw": {
+  "id": "400_virgnia_ave_sw",
+  "file": "400_virgnia_ave_sw.glb",
+  "bboxM": [
+   62.0,
+   35.5,
+   53.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 25,
+  "kb": 33
+ },
+ "500_lenfant_plaza": {
+  "id": "500_lenfant_plaza",
+  "file": "500_lenfant_plaza.glb",
+  "bboxM": [
+   36.0,
+   39.5,
+   59.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.5,
+   -0.25
+  ],
+  "tris": 28,
+  "kb": 35
+ },
+ "501_school_street_sw": {
+  "id": "501_school_street_sw",
+  "file": "501_school_street_sw.glb",
+  "bboxM": [
+   28.5,
+   32.0,
+   27.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 35
+ },
+ "525_water": {
+  "id": "525_water",
+  "file": "525_water.glb",
+  "bboxM": [
+   62.0,
+   18.12,
+   54.0
+  ],
+  "roofM": 18.12,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 30
+ },
+ "565_penn_residences": {
+  "id": "565_penn_residences",
+  "file": "565_penn_residences.glb",
+  "bboxM": [
+   82.0,
+   47.0,
+   27.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 50
+ },
+ "600_5th": {
+  "id": "600_5th",
+  "file": "600_5th.glb",
+  "bboxM": [
+   54.0,
+   47.0,
+   78.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 51
+ },
+ "800_maine": {
+  "id": "800_maine",
+  "file": "800_maine.glb",
+  "bboxM": [
+   71.5,
+   47.0,
+   66.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   1.75,
+   -3.75
+  ],
+  "tris": 16,
+  "kb": 53
+ },
+ "909_capital_yards": {
+  "id": "909_capital_yards",
+  "file": "909_capital_yards.glb",
+  "bboxM": [
+   47.0,
+   40.0,
+   75.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 82,
+  "kb": 43
+ },
+ "950_lenfant_plaza": {
+  "id": "950_lenfant_plaza",
+  "file": "950_lenfant_plaza.glb",
+  "bboxM": [
+   115.0,
+   39.5,
+   35.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 41
+ },
+ "99m": {
+  "id": "99m",
+  "file": "99m.glb",
+  "bboxM": [
+   49.5,
+   33.5,
+   42.5
+  ],
+  "roofM": 33.5,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 16,
+  "kb": 33
+ },
+ "ac_hotel_washington_dc_capitol_hill_navy": {
+  "id": "ac_hotel_washington_dc_capitol_hill_navy",
+  "file": "ac_hotel_washington_dc_capitol_hill_navy.glb",
+  "bboxM": [
+   39.0,
+   40.0,
+   60.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   -1.0,
+   -0.0
+  ],
+  "tris": 19,
+  "kb": 39
+ },
+ "acacia_building": {
+  "id": "acacia_building",
+  "file": "acacia_building.glb",
+  "bboxM": [
+   85.5,
+   28.0,
+   68.5
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.25,
+   -0.75
+  ],
+  "tris": 25,
+  "kb": 33
+ },
+ "acacia_building_b610": {
+  "id": "acacia_building_b610",
+  "file": "acacia_building_b610.glb",
+  "bboxM": [
+   77.0,
+   20.5,
+   36.5
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 34,
+  "kb": 34
+ },
+ "academic_center": {
+  "id": "academic_center",
+  "file": "academic_center.glb",
+  "bboxM": [
+   32.7,
+   25.2,
+   45.32
+  ],
+  "roofM": 25.2,
+  "originOffsetM": [
+   11.71,
+   -29.12
+  ],
+  "tris": 37,
+  "kb": 30
+ },
+ "agora": {
+  "id": "agora",
+  "file": "agora.glb",
+  "bboxM": [
+   124.0,
+   40.0,
+   40.5
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.0,
+   -0.75
+  ],
+  "tris": 16,
+  "kb": 35
+ },
+ "aka_white_house": {
+  "id": "aka_white_house",
+  "file": "aka_white_house.glb",
+  "bboxM": [
+   41.0,
+   43.5,
+   35.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 43
+ },
+ "amaris": {
+  "id": "amaris",
+  "file": "amaris.glb",
+  "bboxM": [
+   68.5,
+   47.0,
+   73.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   -7.25,
+   -5.0
+  ],
+  "tris": 37,
+  "kb": 59
+ },
+ "american_institute_of_architects": {
+  "id": "american_institute_of_architects",
+  "file": "american_institute_of_architects.glb",
+  "bboxM": [
+   68.0,
+   28.0,
+   53.0
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.0,
+   -0.5
+  ],
+  "tris": 73,
+  "kb": 36
+ },
+ "american_pharmacists_association": {
+  "id": "american_pharmacists_association",
+  "file": "american_pharmacists_association.glb",
+  "bboxM": [
+   73.0,
+   16.5,
+   73.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 88,
+  "kb": 35
+ },
+ "american_red_cross": {
+  "id": "american_red_cross",
+  "file": "american_red_cross.glb",
+  "bboxM": [
+   19.0,
+   20.5,
+   69.0
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 32
+ },
+ "american_red_cross_b623": {
+  "id": "american_red_cross_b623",
+  "file": "american_red_cross_b623.glb",
+  "bboxM": [
+   40.5,
+   16.5,
+   20.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 46,
+  "kb": 33
+ },
+ "american_red_cross_national_headquarters": {
+  "id": "american_red_cross_national_headquarters",
+  "file": "american_red_cross_national_headquarters.glb",
+  "bboxM": [
+   27.5,
+   13.0,
+   46.5
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 46,
+  "kb": 30
+ },
+ "american_security_and_trust_company_buil": {
+  "id": "american_security_and_trust_company_buil",
+  "file": "american_security_and_trust_company_buil.glb",
+  "bboxM": [
+   19.0,
+   9.0,
+   39.5
+  ],
+  "roofM": 9.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 24
+ },
+ "american_security_building": {
+  "id": "american_security_building",
+  "file": "american_security_building.glb",
+  "bboxM": [
+   45.0,
+   30.0,
+   25.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 33
+ },
+ "amidon_bowen_elementary_school": {
+  "id": "amidon_bowen_elementary_school",
+  "file": "amidon_bowen_elementary_school.glb",
+  "bboxM": [
+   95.0,
+   13.0,
+   92.0
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 76,
+  "kb": 34
+ },
+ "anthropology_american_studies_and_religi": {
+  "id": "anthropology_american_studies_and_religi",
+  "file": "anthropology_american_studies_and_religi.glb",
+  "bboxM": [
+   22.0,
+   13.0,
+   26.5
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 34,
+  "kb": 32
+ },
+ "arena_stage_mead_center_for_american_the": {
+  "id": "arena_stage_mead_center_for_american_the",
+  "file": "arena_stage_mead_center_for_american_the.glb",
+  "bboxM": [
+   117.0,
+   35.5,
+   116.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.5,
+   -0.25
+  ],
+  "tris": 73,
+  "kb": 38
+ },
+ "art_museum_of_the_americas": {
+  "id": "art_museum_of_the_americas",
+  "file": "art_museum_of_the_americas.glb",
+  "bboxM": [
+   11.0,
+   7.0,
+   27.5
+  ],
+  "roofM": 7.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 25
+ },
+ "ashton_at_judiciary_square": {
+  "id": "ashton_at_judiciary_square",
+  "file": "ashton_at_judiciary_square.glb",
+  "bboxM": [
+   27.0,
+   50.75,
+   35.5
+  ],
+  "roofM": 50.75,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 55
+ },
+ "atlantic_building": {
+  "id": "atlantic_building",
+  "file": "atlantic_building.glb",
+  "bboxM": [
+   71.0,
+   36.24,
+   48.5
+  ],
+  "roofM": 36.24,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 34,
+  "kb": 38
+ },
+ "avidian_condominimums": {
+  "id": "avidian_condominimums",
+  "file": "avidian_condominimums.glb",
+  "bboxM": [
+   41.5,
+   35.5,
+   41.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 32
+ },
+ "baltimore_sun_building": {
+  "id": "baltimore_sun_building",
+  "file": "baltimore_sun_building.glb",
+  "bboxM": [
+   18.0,
+   30.0,
+   35.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 37
+ },
+ "bell_hall": {
+  "id": "bell_hall",
+  "file": "bell_hall.glb",
+  "bboxM": [
+   33.5,
+   16.5,
+   24.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 28
+ },
+ "bernard_p_mcdonough_hall": {
+  "id": "bernard_p_mcdonough_hall",
+  "file": "bernard_p_mcdonough_hall.glb",
+  "bboxM": [
+   67.5,
+   35.5,
+   60.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 46,
+  "kb": 40
+ },
+ "bernard_s_and_sarah_m_gewirz_residence_h": {
+  "id": "bernard_s_and_sarah_m_gewirz_residence_h",
+  "file": "bernard_s_and_sarah_m_gewirz_residence_h.glb",
+  "bboxM": [
+   19.0,
+   47.0,
+   67.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 61
+ },
+ "block_b100": {
+  "id": "block_b100",
+  "file": "block_b100.glb",
+  "bboxM": [
+   60.0,
+   47.0,
+   63.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 37,
+  "kb": 62
+ },
+ "block_b101": {
+  "id": "block_b101",
+  "file": "block_b101.glb",
+  "bboxM": [
+   33.5,
+   47.12,
+   66.0
+  ],
+  "roofM": 47.12,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 52,
+  "kb": 58
+ },
+ "block_b102": {
+  "id": "block_b102",
+  "file": "block_b102.glb",
+  "bboxM": [
+   43.5,
+   47.0,
+   33.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   3.75,
+   -6.5
+  ],
+  "tris": 16,
+  "kb": 64
+ },
+ "block_b103": {
+  "id": "block_b103",
+  "file": "block_b103.glb",
+  "bboxM": [
+   31.0,
+   47.12,
+   72.0
+  ],
+  "roofM": 47.12,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 19,
+  "kb": 51
+ },
+ "block_b104": {
+  "id": "block_b104",
+  "file": "block_b104.glb",
+  "bboxM": [
+   63.0,
+   47.12,
+   106.5
+  ],
+  "roofM": 47.12,
+  "originOffsetM": [
+   0.5,
+   0.25
+  ],
+  "tris": 73,
+  "kb": 66
+ },
+ "block_b105": {
+  "id": "block_b105",
+  "file": "block_b105.glb",
+  "bboxM": [
+   103.5,
+   47.0,
+   53.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 53
+ },
+ "block_b106": {
+  "id": "block_b106",
+  "file": "block_b106.glb",
+  "bboxM": [
+   55.5,
+   47.0,
+   33.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 63
+ },
+ "block_b107": {
+  "id": "block_b107",
+  "file": "block_b107.glb",
+  "bboxM": [
+   113.5,
+   47.0,
+   79.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 37,
+  "kb": 52
+ },
+ "block_b108": {
+  "id": "block_b108",
+  "file": "block_b108.glb",
+  "bboxM": [
+   34.5,
+   47.0,
+   80.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 73,
+  "kb": 65
+ },
+ "block_b109": {
+  "id": "block_b109",
+  "file": "block_b109.glb",
+  "bboxM": [
+   36.5,
+   47.0,
+   61.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 31,
+  "kb": 65
+ },
+ "block_b110": {
+  "id": "block_b110",
+  "file": "block_b110.glb",
+  "bboxM": [
+   48.0,
+   47.0,
+   81.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   3.5,
+   1.75
+  ],
+  "tris": 25,
+  "kb": 62
+ },
+ "block_b111": {
+  "id": "block_b111",
+  "file": "block_b111.glb",
+  "bboxM": [
+   41.5,
+   47.0,
+   30.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 13,
+  "kb": 47
+ },
+ "block_b112": {
+  "id": "block_b112",
+  "file": "block_b112.glb",
+  "bboxM": [
+   30.5,
+   47.0,
+   14.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 64
+ },
+ "block_b113": {
+  "id": "block_b113",
+  "file": "block_b113.glb",
+  "bboxM": [
+   61.0,
+   47.12,
+   35.5
+  ],
+  "roofM": 47.12,
+  "originOffsetM": [
+   2.5,
+   8.75
+  ],
+  "tris": 13,
+  "kb": 64
+ },
+ "block_b116": {
+  "id": "block_b116",
+  "file": "block_b116.glb",
+  "bboxM": [
+   115.0,
+   47.0,
+   111.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 85,
+  "kb": 58
+ },
+ "block_b117": {
+  "id": "block_b117",
+  "file": "block_b117.glb",
+  "bboxM": [
+   74.0,
+   47.12,
+   61.5
+  ],
+  "roofM": 47.12,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 73,
+  "kb": 61
+ },
+ "block_b123": {
+  "id": "block_b123",
+  "file": "block_b123.glb",
+  "bboxM": [
+   95.5,
+   47.12,
+   46.0
+  ],
+  "roofM": 47.12,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 79,
+  "kb": 69
+ },
+ "block_b127": {
+  "id": "block_b127",
+  "file": "block_b127.glb",
+  "bboxM": [
+   30.0,
+   46.33,
+   34.5
+  ],
+  "roofM": 46.33,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 62
+ },
+ "block_b128": {
+  "id": "block_b128",
+  "file": "block_b128.glb",
+  "bboxM": [
+   34.5,
+   46.73,
+   46.5
+  ],
+  "roofM": 46.73,
+  "originOffsetM": [
+   1.75,
+   1.75
+  ],
+  "tris": 22,
+  "kb": 64
+ },
+ "block_b129": {
+  "id": "block_b129",
+  "file": "block_b129.glb",
+  "bboxM": [
+   46.0,
+   45.26,
+   109.0
+  ],
+  "roofM": 45.26,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 70,
+  "kb": 67
+ },
+ "block_b132": {
+  "id": "block_b132",
+  "file": "block_b132.glb",
+  "bboxM": [
+   112.5,
+   43.5,
+   24.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 91,
+  "kb": 42
+ },
+ "block_b133": {
+  "id": "block_b133",
+  "file": "block_b133.glb",
+  "bboxM": [
+   83.0,
+   39.6,
+   23.0
+  ],
+  "roofM": 39.6,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 100,
+  "kb": 45
+ },
+ "block_b134": {
+  "id": "block_b134",
+  "file": "block_b134.glb",
+  "bboxM": [
+   45.5,
+   43.5,
+   41.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 61,
+  "kb": 39
+ },
+ "block_b135": {
+  "id": "block_b135",
+  "file": "block_b135.glb",
+  "bboxM": [
+   58.5,
+   43.5,
+   37.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.25,
+   5.25
+  ],
+  "tris": 22,
+  "kb": 35
+ },
+ "block_b137": {
+  "id": "block_b137",
+  "file": "block_b137.glb",
+  "bboxM": [
+   66.0,
+   43.5,
+   50.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 36
+ },
+ "block_b140": {
+  "id": "block_b140",
+  "file": "block_b140.glb",
+  "bboxM": [
+   76.0,
+   43.5,
+   75.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 35
+ },
+ "block_b141": {
+  "id": "block_b141",
+  "file": "block_b141.glb",
+  "bboxM": [
+   75.5,
+   43.5,
+   75.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.25,
+   0.5
+  ],
+  "tris": 22,
+  "kb": 35
+ },
+ "block_b144": {
+  "id": "block_b144",
+  "file": "block_b144.glb",
+  "bboxM": [
+   43.5,
+   43.5,
+   48.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.25,
+   2.75
+  ],
+  "tris": 31,
+  "kb": 38
+ },
+ "block_b145": {
+  "id": "block_b145",
+  "file": "block_b145.glb",
+  "bboxM": [
+   46.0,
+   43.5,
+   41.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 35
+ },
+ "block_b146": {
+  "id": "block_b146",
+  "file": "block_b146.glb",
+  "bboxM": [
+   26.0,
+   43.5,
+   23.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 37
+ },
+ "block_b147": {
+  "id": "block_b147",
+  "file": "block_b147.glb",
+  "bboxM": [
+   30.5,
+   43.5,
+   34.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 36
+ },
+ "block_b148": {
+  "id": "block_b148",
+  "file": "block_b148.glb",
+  "bboxM": [
+   56.0,
+   43.5,
+   54.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   -3.0,
+   1.5
+  ],
+  "tris": 46,
+  "kb": 39
+ },
+ "block_b149": {
+  "id": "block_b149",
+  "file": "block_b149.glb",
+  "bboxM": [
+   103.5,
+   43.5,
+   66.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 42
+ },
+ "block_b151": {
+  "id": "block_b151",
+  "file": "block_b151.glb",
+  "bboxM": [
+   53.0,
+   43.59,
+   48.5
+  ],
+  "roofM": 43.59,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 43
+ },
+ "block_b152": {
+  "id": "block_b152",
+  "file": "block_b152.glb",
+  "bboxM": [
+   26.5,
+   43.5,
+   30.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 34
+ },
+ "block_b155": {
+  "id": "block_b155",
+  "file": "block_b155.glb",
+  "bboxM": [
+   46.0,
+   43.5,
+   42.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 28,
+  "kb": 39
+ },
+ "block_b156": {
+  "id": "block_b156",
+  "file": "block_b156.glb",
+  "bboxM": [
+   56.0,
+   43.5,
+   29.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 31,
+  "kb": 35
+ },
+ "block_b157": {
+  "id": "block_b157",
+  "file": "block_b157.glb",
+  "bboxM": [
+   27.0,
+   43.5,
+   68.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 19,
+  "kb": 44
+ },
+ "block_b159": {
+  "id": "block_b159",
+  "file": "block_b159.glb",
+  "bboxM": [
+   15.5,
+   43.5,
+   23.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 40
+ },
+ "block_b160": {
+  "id": "block_b160",
+  "file": "block_b160.glb",
+  "bboxM": [
+   45.5,
+   43.5,
+   52.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   -8.75,
+   5.0
+  ],
+  "tris": 37,
+  "kb": 36
+ },
+ "block_b162": {
+  "id": "block_b162",
+  "file": "block_b162.glb",
+  "bboxM": [
+   33.0,
+   43.5,
+   63.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "block_b165": {
+  "id": "block_b165",
+  "file": "block_b165.glb",
+  "bboxM": [
+   39.59,
+   43.5,
+   46.61
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   -0.12,
+   -0.18
+  ],
+  "tris": 61,
+  "kb": 41
+ },
+ "block_b168": {
+  "id": "block_b168",
+  "file": "block_b168.glb",
+  "bboxM": [
+   21.5,
+   43.5,
+   57.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   1.25,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 33
+ },
+ "block_b169": {
+  "id": "block_b169",
+  "file": "block_b169.glb",
+  "bboxM": [
+   36.5,
+   43.5,
+   66.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 43,
+  "kb": 43
+ },
+ "block_b170": {
+  "id": "block_b170",
+  "file": "block_b170.glb",
+  "bboxM": [
+   42.0,
+   43.5,
+   47.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 38
+ },
+ "block_b171": {
+  "id": "block_b171",
+  "file": "block_b171.glb",
+  "bboxM": [
+   28.5,
+   43.5,
+   19.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 49,
+  "kb": 36
+ },
+ "block_b172": {
+  "id": "block_b172",
+  "file": "block_b172.glb",
+  "bboxM": [
+   93.5,
+   43.5,
+   49.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 94,
+  "kb": 45
+ },
+ "block_b173": {
+  "id": "block_b173",
+  "file": "block_b173.glb",
+  "bboxM": [
+   119.0,
+   43.5,
+   30.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 52,
+  "kb": 36
+ },
+ "block_b177": {
+  "id": "block_b177",
+  "file": "block_b177.glb",
+  "bboxM": [
+   98.5,
+   42.46,
+   169.0
+  ],
+  "roofM": 42.46,
+  "originOffsetM": [
+   -17.25,
+   -10.0
+  ],
+  "tris": 139,
+  "kb": 46
+ },
+ "block_b178": {
+  "id": "block_b178",
+  "file": "block_b178.glb",
+  "bboxM": [
+   25.0,
+   41.54,
+   23.0
+  ],
+  "roofM": 41.54,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 37
+ },
+ "block_b179": {
+  "id": "block_b179",
+  "file": "block_b179.glb",
+  "bboxM": [
+   29.5,
+   40.39,
+   38.5
+  ],
+  "roofM": 40.39,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 39
+ },
+ "block_b187": {
+  "id": "block_b187",
+  "file": "block_b187.glb",
+  "bboxM": [
+   121.92,
+   39.99,
+   55.69
+  ],
+  "roofM": 39.99,
+  "originOffsetM": [
+   -0.22,
+   4.05
+  ],
+  "tris": 188,
+  "kb": 48
+ },
+ "block_b188": {
+  "id": "block_b188",
+  "file": "block_b188.glb",
+  "bboxM": [
+   27.5,
+   39.87,
+   73.5
+  ],
+  "roofM": 39.87,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 36
+ },
+ "block_b191": {
+  "id": "block_b191",
+  "file": "block_b191.glb",
+  "bboxM": [
+   29.5,
+   39.87,
+   123.0
+  ],
+  "roofM": 39.87,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 37
+ },
+ "block_b192": {
+  "id": "block_b192",
+  "file": "block_b192.glb",
+  "bboxM": [
+   91.0,
+   39.87,
+   84.0
+  ],
+  "roofM": 39.87,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 40,
+  "kb": 40
+ },
+ "block_b194": {
+  "id": "block_b194",
+  "file": "block_b194.glb",
+  "bboxM": [
+   71.0,
+   40.0,
+   50.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 33
+ },
+ "block_b196": {
+  "id": "block_b196",
+  "file": "block_b196.glb",
+  "bboxM": [
+   51.5,
+   40.0,
+   42.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 39
+ },
+ "block_b197": {
+  "id": "block_b197",
+  "file": "block_b197.glb",
+  "bboxM": [
+   36.5,
+   40.0,
+   63.5
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 28,
+  "kb": 40
+ },
+ "block_b198": {
+  "id": "block_b198",
+  "file": "block_b198.glb",
+  "bboxM": [
+   48.5,
+   39.87,
+   39.5
+  ],
+  "roofM": 39.87,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 34
+ },
+ "block_b202": {
+  "id": "block_b202",
+  "file": "block_b202.glb",
+  "bboxM": [
+   70.5,
+   40.0,
+   22.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "block_b203": {
+  "id": "block_b203",
+  "file": "block_b203.glb",
+  "bboxM": [
+   44.0,
+   40.0,
+   70.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 34
+ },
+ "block_b207": {
+  "id": "block_b207",
+  "file": "block_b207.glb",
+  "bboxM": [
+   58.0,
+   40.0,
+   37.5
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 40,
+  "kb": 34
+ },
+ "block_b208": {
+  "id": "block_b208",
+  "file": "block_b208.glb",
+  "bboxM": [
+   65.5,
+   40.0,
+   71.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 43,
+  "kb": 37
+ },
+ "block_b218": {
+  "id": "block_b218",
+  "file": "block_b218.glb",
+  "bboxM": [
+   45.0,
+   40.0,
+   72.5
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 31,
+  "kb": 34
+ },
+ "block_b219": {
+  "id": "block_b219",
+  "file": "block_b219.glb",
+  "bboxM": [
+   166.5,
+   40.0,
+   20.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 38
+ },
+ "block_b222": {
+  "id": "block_b222",
+  "file": "block_b222.glb",
+  "bboxM": [
+   80.0,
+   40.0,
+   82.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.5,
+   0.5
+  ],
+  "tris": 55,
+  "kb": 34
+ },
+ "block_b223": {
+  "id": "block_b223",
+  "file": "block_b223.glb",
+  "bboxM": [
+   42.5,
+   40.0,
+   74.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   -0.25,
+   -0.5
+  ],
+  "tris": 25,
+  "kb": 33
+ },
+ "block_b224": {
+  "id": "block_b224",
+  "file": "block_b224.glb",
+  "bboxM": [
+   36.5,
+   40.0,
+   123.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 37
+ },
+ "block_b228": {
+  "id": "block_b228",
+  "file": "block_b228.glb",
+  "bboxM": [
+   124.5,
+   39.5,
+   59.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 76,
+  "kb": 43
+ },
+ "block_b231": {
+  "id": "block_b231",
+  "file": "block_b231.glb",
+  "bboxM": [
+   23.0,
+   39.5,
+   75.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 25,
+  "kb": 41
+ },
+ "block_b232": {
+  "id": "block_b232",
+  "file": "block_b232.glb",
+  "bboxM": [
+   43.0,
+   39.5,
+   31.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 35
+ },
+ "block_b233": {
+  "id": "block_b233",
+  "file": "block_b233.glb",
+  "bboxM": [
+   58.0,
+   39.5,
+   18.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 35
+ },
+ "block_b236": {
+  "id": "block_b236",
+  "file": "block_b236.glb",
+  "bboxM": [
+   22.5,
+   39.5,
+   88.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 25,
+  "kb": 35
+ },
+ "block_b237": {
+  "id": "block_b237",
+  "file": "block_b237.glb",
+  "bboxM": [
+   57.0,
+   39.5,
+   22.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 34,
+  "kb": 41
+ },
+ "block_b238": {
+  "id": "block_b238",
+  "file": "block_b238.glb",
+  "bboxM": [
+   22.5,
+   39.5,
+   73.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 33
+ },
+ "block_b239": {
+  "id": "block_b239",
+  "file": "block_b239.glb",
+  "bboxM": [
+   120.0,
+   39.5,
+   45.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 32
+ },
+ "block_b244": {
+  "id": "block_b244",
+  "file": "block_b244.glb",
+  "bboxM": [
+   98.0,
+   39.5,
+   35.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 35
+ },
+ "block_b246": {
+  "id": "block_b246",
+  "file": "block_b246.glb",
+  "bboxM": [
+   44.0,
+   39.5,
+   92.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 38
+ },
+ "block_b247": {
+  "id": "block_b247",
+  "file": "block_b247.glb",
+  "bboxM": [
+   98.0,
+   39.5,
+   60.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 112,
+  "kb": 48
+ },
+ "block_b248": {
+  "id": "block_b248",
+  "file": "block_b248.glb",
+  "bboxM": [
+   52.5,
+   39.5,
+   61.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 46,
+  "kb": 36
+ },
+ "block_b249": {
+  "id": "block_b249",
+  "file": "block_b249.glb",
+  "bboxM": [
+   48.5,
+   39.5,
+   38.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 35
+ },
+ "block_b251": {
+  "id": "block_b251",
+  "file": "block_b251.glb",
+  "bboxM": [
+   8.0,
+   39.5,
+   20.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 16,
+  "kb": 33
+ },
+ "block_b253": {
+  "id": "block_b253",
+  "file": "block_b253.glb",
+  "bboxM": [
+   42.0,
+   39.62,
+   33.5
+  ],
+  "roofM": 39.62,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 34
+ },
+ "block_b254": {
+  "id": "block_b254",
+  "file": "block_b254.glb",
+  "bboxM": [
+   42.0,
+   39.5,
+   18.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 34
+ },
+ "block_b255": {
+  "id": "block_b255",
+  "file": "block_b255.glb",
+  "bboxM": [
+   38.5,
+   39.5,
+   67.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 28,
+  "kb": 40
+ },
+ "block_b256": {
+  "id": "block_b256",
+  "file": "block_b256.glb",
+  "bboxM": [
+   52.5,
+   39.5,
+   44.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 38
+ },
+ "block_b257": {
+  "id": "block_b257",
+  "file": "block_b257.glb",
+  "bboxM": [
+   23.0,
+   39.5,
+   16.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   -1.5,
+   3.0
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "block_b260": {
+  "id": "block_b260",
+  "file": "block_b260.glb",
+  "bboxM": [
+   26.5,
+   39.32,
+   74.5
+  ],
+  "roofM": 39.32,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 34,
+  "kb": 38
+ },
+ "block_b261": {
+  "id": "block_b261",
+  "file": "block_b261.glb",
+  "bboxM": [
+   26.5,
+   39.32,
+   74.0
+  ],
+  "roofM": 39.32,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 38
+ },
+ "block_b264": {
+  "id": "block_b264",
+  "file": "block_b264.glb",
+  "bboxM": [
+   16.5,
+   39.5,
+   21.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 35
+ },
+ "block_b265": {
+  "id": "block_b265",
+  "file": "block_b265.glb",
+  "bboxM": [
+   37.0,
+   39.5,
+   124.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 37
+ },
+ "block_b269": {
+  "id": "block_b269",
+  "file": "block_b269.glb",
+  "bboxM": [
+   69.5,
+   39.5,
+   34.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 38
+ },
+ "block_b270": {
+  "id": "block_b270",
+  "file": "block_b270.glb",
+  "bboxM": [
+   24.5,
+   37.83,
+   15.5
+  ],
+  "roofM": 37.83,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 40
+ },
+ "block_b271": {
+  "id": "block_b271",
+  "file": "block_b271.glb",
+  "bboxM": [
+   45.5,
+   38.0,
+   84.0
+  ],
+  "roofM": 38.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 142,
+  "kb": 46
+ },
+ "block_b272": {
+  "id": "block_b272",
+  "file": "block_b272.glb",
+  "bboxM": [
+   171.5,
+   37.5,
+   183.5
+  ],
+  "roofM": 37.5,
+  "originOffsetM": [
+   -5.25,
+   -7.25
+  ],
+  "tris": 244,
+  "kb": 55
+ },
+ "block_b276": {
+  "id": "block_b276",
+  "file": "block_b276.glb",
+  "bboxM": [
+   66.5,
+   36.24,
+   56.5
+  ],
+  "roofM": 36.24,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 64,
+  "kb": 40
+ },
+ "block_b281": {
+  "id": "block_b281",
+  "file": "block_b281.glb",
+  "bboxM": [
+   61.0,
+   36.24,
+   37.0
+  ],
+  "roofM": 36.24,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 33
+ },
+ "block_b282": {
+  "id": "block_b282",
+  "file": "block_b282.glb",
+  "bboxM": [
+   20.5,
+   36.24,
+   31.5
+  ],
+  "roofM": 36.24,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 33
+ },
+ "block_b283": {
+  "id": "block_b283",
+  "file": "block_b283.glb",
+  "bboxM": [
+   102.0,
+   36.24,
+   83.0
+  ],
+  "roofM": 36.24,
+  "originOffsetM": [
+   -0.5,
+   -0.0
+  ],
+  "tris": 64,
+  "kb": 36
+ },
+ "block_b285": {
+  "id": "block_b285",
+  "file": "block_b285.glb",
+  "bboxM": [
+   45.0,
+   36.24,
+   75.5
+  ],
+  "roofM": 36.24,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "block_b287": {
+  "id": "block_b287",
+  "file": "block_b287.glb",
+  "bboxM": [
+   86.5,
+   36.24,
+   75.0
+  ],
+  "roofM": 36.24,
+  "originOffsetM": [
+   1.25,
+   7.0
+  ],
+  "tris": 34,
+  "kb": 34
+ },
+ "block_b288": {
+  "id": "block_b288",
+  "file": "block_b288.glb",
+  "bboxM": [
+   54.0,
+   36.24,
+   125.5
+  ],
+  "roofM": 36.24,
+  "originOffsetM": [
+   0.5,
+   -0.25
+  ],
+  "tris": 46,
+  "kb": 38
+ },
+ "block_b294": {
+  "id": "block_b294",
+  "file": "block_b294.glb",
+  "bboxM": [
+   52.0,
+   35.5,
+   27.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.5,
+   2.25
+  ],
+  "tris": 28,
+  "kb": 38
+ },
+ "block_b296": {
+  "id": "block_b296",
+  "file": "block_b296.glb",
+  "bboxM": [
+   77.5,
+   35.5,
+   74.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   -1.25,
+   0.25
+  ],
+  "tris": 217,
+  "kb": 53
+ },
+ "block_b303": {
+  "id": "block_b303",
+  "file": "block_b303.glb",
+  "bboxM": [
+   61.0,
+   35.5,
+   18.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 32
+ },
+ "block_b304": {
+  "id": "block_b304",
+  "file": "block_b304.glb",
+  "bboxM": [
+   61.0,
+   35.5,
+   18.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 36
+ },
+ "block_b306": {
+  "id": "block_b306",
+  "file": "block_b306.glb",
+  "bboxM": [
+   61.0,
+   35.5,
+   27.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 13,
+  "kb": 34
+ },
+ "block_b310": {
+  "id": "block_b310",
+  "file": "block_b310.glb",
+  "bboxM": [
+   31.5,
+   35.36,
+   7.5
+  ],
+  "roofM": 35.36,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 37
+ },
+ "block_b311": {
+  "id": "block_b311",
+  "file": "block_b311.glb",
+  "bboxM": [
+   38.5,
+   35.5,
+   39.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 42
+ },
+ "block_b312": {
+  "id": "block_b312",
+  "file": "block_b312.glb",
+  "bboxM": [
+   56.0,
+   35.5,
+   23.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 34
+ },
+ "block_b313": {
+  "id": "block_b313",
+  "file": "block_b313.glb",
+  "bboxM": [
+   35.5,
+   35.5,
+   49.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   2.75,
+   -0.0
+  ],
+  "tris": 19,
+  "kb": 33
+ },
+ "block_b314": {
+  "id": "block_b314",
+  "file": "block_b314.glb",
+  "bboxM": [
+   12.0,
+   35.5,
+   41.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 36
+ },
+ "block_b315": {
+  "id": "block_b315",
+  "file": "block_b315.glb",
+  "bboxM": [
+   16.0,
+   35.5,
+   32.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 37
+ },
+ "block_b321": {
+  "id": "block_b321",
+  "file": "block_b321.glb",
+  "bboxM": [
+   23.0,
+   35.5,
+   73.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 31
+ },
+ "block_b322": {
+  "id": "block_b322",
+  "file": "block_b322.glb",
+  "bboxM": [
+   70.5,
+   35.5,
+   22.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 31
+ },
+ "block_b323": {
+  "id": "block_b323",
+  "file": "block_b323.glb",
+  "bboxM": [
+   29.5,
+   35.5,
+   160.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 112,
+  "kb": 43
+ },
+ "block_b326": {
+  "id": "block_b326",
+  "file": "block_b326.glb",
+  "bboxM": [
+   45.5,
+   35.5,
+   84.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 124,
+  "kb": 41
+ },
+ "block_b330": {
+  "id": "block_b330",
+  "file": "block_b330.glb",
+  "bboxM": [
+   49.0,
+   35.5,
+   63.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "block_b332": {
+  "id": "block_b332",
+  "file": "block_b332.glb",
+  "bboxM": [
+   49.0,
+   35.5,
+   79.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   -0.5,
+   -0.0
+  ],
+  "tris": 49,
+  "kb": 36
+ },
+ "block_b333": {
+  "id": "block_b333",
+  "file": "block_b333.glb",
+  "bboxM": [
+   44.0,
+   35.5,
+   30.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 33
+ },
+ "block_b337": {
+  "id": "block_b337",
+  "file": "block_b337.glb",
+  "bboxM": [
+   142.5,
+   35.5,
+   30.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 19,
+  "kb": 33
+ },
+ "block_b341": {
+  "id": "block_b341",
+  "file": "block_b341.glb",
+  "bboxM": [
+   57.0,
+   32.5,
+   53.5
+  ],
+  "roofM": 32.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 52,
+  "kb": 39
+ },
+ "block_b342": {
+  "id": "block_b342",
+  "file": "block_b342.glb",
+  "bboxM": [
+   49.0,
+   32.61,
+   63.0
+  ],
+  "roofM": 32.61,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 25,
+  "kb": 37
+ },
+ "block_b344": {
+  "id": "block_b344",
+  "file": "block_b344.glb",
+  "bboxM": [
+   26.0,
+   32.61,
+   37.0
+  ],
+  "roofM": 32.61,
+  "originOffsetM": [
+   -0.5,
+   -0.0
+  ],
+  "tris": 52,
+  "kb": 38
+ },
+ "block_b357": {
+  "id": "block_b357",
+  "file": "block_b357.glb",
+  "bboxM": [
+   37.5,
+   32.0,
+   47.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 64,
+  "kb": 33
+ },
+ "block_b360": {
+  "id": "block_b360",
+  "file": "block_b360.glb",
+  "bboxM": [
+   52.0,
+   32.0,
+   34.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -0.5,
+   -3.0
+  ],
+  "tris": 22,
+  "kb": 30
+ },
+ "block_b373": {
+  "id": "block_b373",
+  "file": "block_b373.glb",
+  "bboxM": [
+   28.0,
+   32.0,
+   14.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 35
+ },
+ "block_b375": {
+  "id": "block_b375",
+  "file": "block_b375.glb",
+  "bboxM": [
+   104.0,
+   32.0,
+   48.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 13,
+  "kb": 30
+ },
+ "block_b376": {
+  "id": "block_b376",
+  "file": "block_b376.glb",
+  "bboxM": [
+   57.0,
+   32.0,
+   106.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 31
+ },
+ "block_b378": {
+  "id": "block_b378",
+  "file": "block_b378.glb",
+  "bboxM": [
+   88.0,
+   32.0,
+   72.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.5,
+   3.0
+  ],
+  "tris": 64,
+  "kb": 42
+ },
+ "block_b381": {
+  "id": "block_b381",
+  "file": "block_b381.glb",
+  "bboxM": [
+   20.5,
+   32.0,
+   35.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 37
+ },
+ "block_b382": {
+  "id": "block_b382",
+  "file": "block_b382.glb",
+  "bboxM": [
+   45.5,
+   32.0,
+   78.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 64,
+  "kb": 39
+ },
+ "block_b383": {
+  "id": "block_b383",
+  "file": "block_b383.glb",
+  "bboxM": [
+   29.0,
+   32.0,
+   45.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 31
+ },
+ "block_b384": {
+  "id": "block_b384",
+  "file": "block_b384.glb",
+  "bboxM": [
+   33.5,
+   32.0,
+   70.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "block_b385": {
+  "id": "block_b385",
+  "file": "block_b385.glb",
+  "bboxM": [
+   43.5,
+   32.0,
+   51.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -0.75,
+   -3.5
+  ],
+  "tris": 34,
+  "kb": 32
+ },
+ "block_b386": {
+  "id": "block_b386",
+  "file": "block_b386.glb",
+  "bboxM": [
+   30.0,
+   32.0,
+   43.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "block_b387": {
+  "id": "block_b387",
+  "file": "block_b387.glb",
+  "bboxM": [
+   22.0,
+   32.0,
+   27.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 28,
+  "kb": 32
+ },
+ "block_b391": {
+  "id": "block_b391",
+  "file": "block_b391.glb",
+  "bboxM": [
+   31.5,
+   32.0,
+   47.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -2.25,
+   2.25
+  ],
+  "tris": 40,
+  "kb": 33
+ },
+ "block_b393": {
+  "id": "block_b393",
+  "file": "block_b393.glb",
+  "bboxM": [
+   36.0,
+   32.0,
+   54.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 31
+ },
+ "block_b396": {
+  "id": "block_b396",
+  "file": "block_b396.glb",
+  "bboxM": [
+   56.0,
+   32.0,
+   51.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 40,
+  "kb": 36
+ },
+ "block_b397": {
+  "id": "block_b397",
+  "file": "block_b397.glb",
+  "bboxM": [
+   91.5,
+   32.0,
+   33.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 31
+ },
+ "block_b399": {
+  "id": "block_b399",
+  "file": "block_b399.glb",
+  "bboxM": [
+   36.0,
+   32.0,
+   31.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -2.5,
+   -3.75
+  ],
+  "tris": 13,
+  "kb": 35
+ },
+ "block_b400": {
+  "id": "block_b400",
+  "file": "block_b400.glb",
+  "bboxM": [
+   53.0,
+   32.0,
+   29.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 37
+ },
+ "block_b401": {
+  "id": "block_b401",
+  "file": "block_b401.glb",
+  "bboxM": [
+   34.0,
+   32.0,
+   35.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 19,
+  "kb": 37
+ },
+ "block_b403": {
+  "id": "block_b403",
+  "file": "block_b403.glb",
+  "bboxM": [
+   49.5,
+   30.78,
+   31.0
+  ],
+  "roofM": 30.78,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 29
+ },
+ "block_b404": {
+  "id": "block_b404",
+  "file": "block_b404.glb",
+  "bboxM": [
+   61.5,
+   30.0,
+   25.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   -1.25
+  ],
+  "tris": 28,
+  "kb": 36
+ },
+ "block_b406": {
+  "id": "block_b406",
+  "file": "block_b406.glb",
+  "bboxM": [
+   63.5,
+   30.0,
+   25.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 46,
+  "kb": 33
+ },
+ "block_b411": {
+  "id": "block_b411",
+  "file": "block_b411.glb",
+  "bboxM": [
+   101.0,
+   30.0,
+   5.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "block_b414": {
+  "id": "block_b414",
+  "file": "block_b414.glb",
+  "bboxM": [
+   48.5,
+   30.0,
+   46.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   0.75
+  ],
+  "tris": 16,
+  "kb": 35
+ },
+ "block_b415": {
+  "id": "block_b415",
+  "file": "block_b415.glb",
+  "bboxM": [
+   38.5,
+   30.0,
+   38.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 36
+ },
+ "block_b417": {
+  "id": "block_b417",
+  "file": "block_b417.glb",
+  "bboxM": [
+   30.5,
+   30.0,
+   43.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 31,
+  "kb": 37
+ },
+ "block_b418": {
+  "id": "block_b418",
+  "file": "block_b418.glb",
+  "bboxM": [
+   19.5,
+   30.0,
+   23.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 30
+ },
+ "block_b420": {
+  "id": "block_b420",
+  "file": "block_b420.glb",
+  "bboxM": [
+   33.5,
+   30.0,
+   29.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 35
+ },
+ "block_b422": {
+  "id": "block_b422",
+  "file": "block_b422.glb",
+  "bboxM": [
+   14.0,
+   30.0,
+   41.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 16,
+  "kb": 34
+ },
+ "block_b423": {
+  "id": "block_b423",
+  "file": "block_b423.glb",
+  "bboxM": [
+   27.5,
+   30.0,
+   18.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 25,
+  "kb": 35
+ },
+ "block_b424": {
+  "id": "block_b424",
+  "file": "block_b424.glb",
+  "bboxM": [
+   40.5,
+   30.0,
+   26.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 16,
+  "kb": 31
+ },
+ "block_b425": {
+  "id": "block_b425",
+  "file": "block_b425.glb",
+  "bboxM": [
+   27.0,
+   30.0,
+   34.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 35
+ },
+ "block_b426": {
+  "id": "block_b426",
+  "file": "block_b426.glb",
+  "bboxM": [
+   33.0,
+   30.0,
+   38.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 35
+ },
+ "block_b427": {
+  "id": "block_b427",
+  "file": "block_b427.glb",
+  "bboxM": [
+   33.5,
+   30.0,
+   23.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 16,
+  "kb": 34
+ },
+ "block_b428": {
+  "id": "block_b428",
+  "file": "block_b428.glb",
+  "bboxM": [
+   30.0,
+   30.0,
+   24.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 32
+ },
+ "block_b430": {
+  "id": "block_b430",
+  "file": "block_b430.glb",
+  "bboxM": [
+   48.0,
+   30.0,
+   15.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 37
+ },
+ "block_b431": {
+  "id": "block_b431",
+  "file": "block_b431.glb",
+  "bboxM": [
+   30.0,
+   30.0,
+   32.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 35
+ },
+ "block_b432": {
+  "id": "block_b432",
+  "file": "block_b432.glb",
+  "bboxM": [
+   30.0,
+   30.0,
+   17.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "block_b434": {
+  "id": "block_b434",
+  "file": "block_b434.glb",
+  "bboxM": [
+   31.5,
+   30.0,
+   39.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   -3.0
+  ],
+  "tris": 16,
+  "kb": 31
+ },
+ "block_b437": {
+  "id": "block_b437",
+  "file": "block_b437.glb",
+  "bboxM": [
+   47.5,
+   30.0,
+   24.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 32
+ },
+ "block_b438": {
+  "id": "block_b438",
+  "file": "block_b438.glb",
+  "bboxM": [
+   15.5,
+   30.0,
+   46.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 32
+ },
+ "block_b439": {
+  "id": "block_b439",
+  "file": "block_b439.glb",
+  "bboxM": [
+   9.5,
+   30.0,
+   48.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 40,
+  "kb": 37
+ },
+ "block_b441": {
+  "id": "block_b441",
+  "file": "block_b441.glb",
+  "bboxM": [
+   17.5,
+   30.0,
+   36.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 31
+ },
+ "block_b442": {
+  "id": "block_b442",
+  "file": "block_b442.glb",
+  "bboxM": [
+   13.5,
+   30.0,
+   35.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "block_b443": {
+  "id": "block_b443",
+  "file": "block_b443.glb",
+  "bboxM": [
+   38.5,
+   30.0,
+   39.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 33
+ },
+ "block_b444": {
+  "id": "block_b444",
+  "file": "block_b444.glb",
+  "bboxM": [
+   26.5,
+   30.0,
+   25.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 34
+ },
+ "block_b445": {
+  "id": "block_b445",
+  "file": "block_b445.glb",
+  "bboxM": [
+   30.5,
+   30.0,
+   39.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 36
+ },
+ "block_b447": {
+  "id": "block_b447",
+  "file": "block_b447.glb",
+  "bboxM": [
+   41.5,
+   30.0,
+   29.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 33
+ },
+ "block_b448": {
+  "id": "block_b448",
+  "file": "block_b448.glb",
+  "bboxM": [
+   31.0,
+   30.0,
+   30.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 36
+ },
+ "block_b453": {
+  "id": "block_b453",
+  "file": "block_b453.glb",
+  "bboxM": [
+   35.0,
+   30.0,
+   33.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 34
+ },
+ "block_b456": {
+  "id": "block_b456",
+  "file": "block_b456.glb",
+  "bboxM": [
+   26.5,
+   30.0,
+   46.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 31
+ },
+ "block_b457": {
+  "id": "block_b457",
+  "file": "block_b457.glb",
+  "bboxM": [
+   31.0,
+   30.0,
+   18.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 30
+ },
+ "block_b459": {
+  "id": "block_b459",
+  "file": "block_b459.glb",
+  "bboxM": [
+   51.5,
+   30.0,
+   11.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 52,
+  "kb": 33
+ },
+ "block_b460": {
+  "id": "block_b460",
+  "file": "block_b460.glb",
+  "bboxM": [
+   52.0,
+   30.0,
+   11.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 36
+ },
+ "block_b464": {
+  "id": "block_b464",
+  "file": "block_b464.glb",
+  "bboxM": [
+   50.0,
+   30.0,
+   43.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 52,
+  "kb": 33
+ },
+ "block_b465": {
+  "id": "block_b465",
+  "file": "block_b465.glb",
+  "bboxM": [
+   47.0,
+   30.0,
+   13.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 37
+ },
+ "block_b467": {
+  "id": "block_b467",
+  "file": "block_b467.glb",
+  "bboxM": [
+   13.5,
+   30.0,
+   45.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 32
+ },
+ "block_b468": {
+  "id": "block_b468",
+  "file": "block_b468.glb",
+  "bboxM": [
+   19.5,
+   30.0,
+   38.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 36
+ },
+ "block_b469": {
+  "id": "block_b469",
+  "file": "block_b469.glb",
+  "bboxM": [
+   65.5,
+   30.0,
+   43.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   0.5
+  ],
+  "tris": 70,
+  "kb": 41
+ },
+ "block_b470": {
+  "id": "block_b470",
+  "file": "block_b470.glb",
+  "bboxM": [
+   14.0,
+   30.0,
+   57.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 34,
+  "kb": 35
+ },
+ "block_b472": {
+  "id": "block_b472",
+  "file": "block_b472.glb",
+  "bboxM": [
+   26.5,
+   30.0,
+   27.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 35
+ },
+ "block_b473": {
+  "id": "block_b473",
+  "file": "block_b473.glb",
+  "bboxM": [
+   40.5,
+   30.0,
+   43.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 31
+ },
+ "block_b474": {
+  "id": "block_b474",
+  "file": "block_b474.glb",
+  "bboxM": [
+   20.0,
+   30.0,
+   75.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 58,
+  "kb": 35
+ },
+ "block_b475": {
+  "id": "block_b475",
+  "file": "block_b475.glb",
+  "bboxM": [
+   21.0,
+   30.0,
+   58.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 88,
+  "kb": 42
+ },
+ "block_b477": {
+  "id": "block_b477",
+  "file": "block_b477.glb",
+  "bboxM": [
+   19.0,
+   30.0,
+   40.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 31
+ },
+ "block_b481": {
+  "id": "block_b481",
+  "file": "block_b481.glb",
+  "bboxM": [
+   33.0,
+   30.0,
+   40.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.5,
+   0.25
+  ],
+  "tris": 31,
+  "kb": 33
+ },
+ "block_b484": {
+  "id": "block_b484",
+  "file": "block_b484.glb",
+  "bboxM": [
+   33.0,
+   30.0,
+   13.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 31
+ },
+ "block_b486": {
+  "id": "block_b486",
+  "file": "block_b486.glb",
+  "bboxM": [
+   20.0,
+   30.0,
+   47.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 91,
+  "kb": 40
+ },
+ "block_b487": {
+  "id": "block_b487",
+  "file": "block_b487.glb",
+  "bboxM": [
+   30.5,
+   30.0,
+   16.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "block_b490": {
+  "id": "block_b490",
+  "file": "block_b490.glb",
+  "bboxM": [
+   26.0,
+   30.0,
+   26.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 49,
+  "kb": 38
+ },
+ "block_b491": {
+  "id": "block_b491",
+  "file": "block_b491.glb",
+  "bboxM": [
+   37.0,
+   30.0,
+   21.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 35
+ },
+ "block_b492": {
+  "id": "block_b492",
+  "file": "block_b492.glb",
+  "bboxM": [
+   52.0,
+   30.0,
+   35.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -4.5
+  ],
+  "tris": 16,
+  "kb": 33
+ },
+ "block_b493": {
+  "id": "block_b493",
+  "file": "block_b493.glb",
+  "bboxM": [
+   37.5,
+   30.0,
+   77.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -1.25,
+   -0.75
+  ],
+  "tris": 28,
+  "kb": 30
+ },
+ "block_b494": {
+  "id": "block_b494",
+  "file": "block_b494.glb",
+  "bboxM": [
+   4.5,
+   30.0,
+   10.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 32
+ },
+ "block_b497": {
+  "id": "block_b497",
+  "file": "block_b497.glb",
+  "bboxM": [
+   32.5,
+   30.0,
+   113.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 35
+ },
+ "block_b502": {
+  "id": "block_b502",
+  "file": "block_b502.glb",
+  "bboxM": [
+   30.5,
+   28.99,
+   97.5
+  ],
+  "roofM": 28.99,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 52,
+  "kb": 34
+ },
+ "block_b503": {
+  "id": "block_b503",
+  "file": "block_b503.glb",
+  "bboxM": [
+   57.5,
+   28.99,
+   122.0
+  ],
+  "roofM": 28.99,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 36
+ },
+ "block_b506": {
+  "id": "block_b506",
+  "file": "block_b506.glb",
+  "bboxM": [
+   26.5,
+   28.99,
+   48.5
+  ],
+  "roofM": 28.99,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 29
+ },
+ "block_b507": {
+  "id": "block_b507",
+  "file": "block_b507.glb",
+  "bboxM": [
+   58.5,
+   28.99,
+   43.5
+  ],
+  "roofM": 28.99,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 16,
+  "kb": 36
+ },
+ "block_b51": {
+  "id": "block_b51",
+  "file": "block_b51.glb",
+  "bboxM": [
+   37.0,
+   61.2,
+   57.5
+  ],
+  "roofM": 61.2,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 67
+ },
+ "block_b512": {
+  "id": "block_b512",
+  "file": "block_b512.glb",
+  "bboxM": [
+   11.0,
+   28.0,
+   42.5
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 28
+ },
+ "block_b515": {
+  "id": "block_b515",
+  "file": "block_b515.glb",
+  "bboxM": [
+   42.5,
+   28.0,
+   205.5
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   3.75,
+   -0.75
+  ],
+  "tris": 73,
+  "kb": 34
+ },
+ "block_b52": {
+  "id": "block_b52",
+  "file": "block_b52.glb",
+  "bboxM": [
+   170.0,
+   62.5,
+   105.0
+  ],
+  "roofM": 62.5,
+  "originOffsetM": [
+   0.0,
+   -0.5
+  ],
+  "tris": 94,
+  "kb": 70
+ },
+ "block_b520": {
+  "id": "block_b520",
+  "file": "block_b520.glb",
+  "bboxM": [
+   79.46,
+   27.89,
+   47.8
+  ],
+  "roofM": 27.89,
+  "originOffsetM": [
+   5.61,
+   -5.69
+  ],
+  "tris": 46,
+  "kb": 33
+ },
+ "block_b521": {
+  "id": "block_b521",
+  "file": "block_b521.glb",
+  "bboxM": [
+   37.0,
+   28.0,
+   24.0
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 29
+ },
+ "block_b522": {
+  "id": "block_b522",
+  "file": "block_b522.glb",
+  "bboxM": [
+   32.0,
+   28.0,
+   18.5
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.5,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 29
+ },
+ "block_b523": {
+  "id": "block_b523",
+  "file": "block_b523.glb",
+  "bboxM": [
+   47.5,
+   28.0,
+   25.0
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 31
+ },
+ "block_b530": {
+  "id": "block_b530",
+  "file": "block_b530.glb",
+  "bboxM": [
+   43.92,
+   25.2,
+   31.3
+  ],
+  "roofM": 25.2,
+  "originOffsetM": [
+   6.18,
+   -6.2
+  ],
+  "tris": 34,
+  "kb": 35
+ },
+ "block_b531": {
+  "id": "block_b531",
+  "file": "block_b531.glb",
+  "bboxM": [
+   52.0,
+   28.0,
+   17.0
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 33
+ },
+ "block_b532": {
+  "id": "block_b532",
+  "file": "block_b532.glb",
+  "bboxM": [
+   49.5,
+   28.0,
+   24.0
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 30
+ },
+ "block_b536": {
+  "id": "block_b536",
+  "file": "block_b536.glb",
+  "bboxM": [
+   94.5,
+   25.5,
+   41.5
+  ],
+  "roofM": 25.5,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 64,
+  "kb": 37
+ },
+ "block_b537": {
+  "id": "block_b537",
+  "file": "block_b537.glb",
+  "bboxM": [
+   34.0,
+   25.5,
+   17.5
+  ],
+  "roofM": 25.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "block_b546": {
+  "id": "block_b546",
+  "file": "block_b546.glb",
+  "bboxM": [
+   12.5,
+   24.5,
+   20.5
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   2.75,
+   0.75
+  ],
+  "tris": 28,
+  "kb": 29
+ },
+ "block_b547": {
+  "id": "block_b547",
+  "file": "block_b547.glb",
+  "bboxM": [
+   44.0,
+   24.5,
+   31.5
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   0.0,
+   -0.75
+  ],
+  "tris": 16,
+  "kb": 33
+ },
+ "block_b55": {
+  "id": "block_b55",
+  "file": "block_b55.glb",
+  "bboxM": [
+   66.0,
+   54.5,
+   56.0
+  ],
+  "roofM": 54.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 46,
+  "kb": 70
+ },
+ "block_b552": {
+  "id": "block_b552",
+  "file": "block_b552.glb",
+  "bboxM": [
+   45.0,
+   24.5,
+   86.5
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 35
+ },
+ "block_b555": {
+  "id": "block_b555",
+  "file": "block_b555.glb",
+  "bboxM": [
+   31.5,
+   24.5,
+   41.0
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 34
+ },
+ "block_b557": {
+  "id": "block_b557",
+  "file": "block_b557.glb",
+  "bboxM": [
+   69.5,
+   24.0,
+   55.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 58,
+  "kb": 37
+ },
+ "block_b558": {
+  "id": "block_b558",
+  "file": "block_b558.glb",
+  "bboxM": [
+   32.5,
+   24.0,
+   30.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 32
+ },
+ "block_b559": {
+  "id": "block_b559",
+  "file": "block_b559.glb",
+  "bboxM": [
+   67.0,
+   24.0,
+   109.0
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   -1.5,
+   0.5
+  ],
+  "tris": 25,
+  "kb": 30
+ },
+ "block_b56": {
+  "id": "block_b56",
+  "file": "block_b56.glb",
+  "bboxM": [
+   91.0,
+   54.5,
+   96.0
+  ],
+  "roofM": 54.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 112,
+  "kb": 65
+ },
+ "block_b560": {
+  "id": "block_b560",
+  "file": "block_b560.glb",
+  "bboxM": [
+   92.0,
+   24.0,
+   121.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 40,
+  "kb": 35
+ },
+ "block_b561": {
+  "id": "block_b561",
+  "file": "block_b561.glb",
+  "bboxM": [
+   39.0,
+   24.0,
+   39.0
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   4.0,
+   -3.5
+  ],
+  "tris": 58,
+  "kb": 31
+ },
+ "block_b562": {
+  "id": "block_b562",
+  "file": "block_b562.glb",
+  "bboxM": [
+   55.0,
+   24.0,
+   77.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   -9.0,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 34
+ },
+ "block_b563": {
+  "id": "block_b563",
+  "file": "block_b563.glb",
+  "bboxM": [
+   40.0,
+   24.0,
+   41.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   0.5,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 29
+ },
+ "block_b564": {
+  "id": "block_b564",
+  "file": "block_b564.glb",
+  "bboxM": [
+   79.5,
+   24.0,
+   51.0
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   0.25,
+   -1.0
+  ],
+  "tris": 22,
+  "kb": 32
+ },
+ "block_b565": {
+  "id": "block_b565",
+  "file": "block_b565.glb",
+  "bboxM": [
+   41.5,
+   24.0,
+   40.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 27
+ },
+ "block_b566": {
+  "id": "block_b566",
+  "file": "block_b566.glb",
+  "bboxM": [
+   42.0,
+   24.0,
+   40.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 32
+ },
+ "block_b567": {
+  "id": "block_b567",
+  "file": "block_b567.glb",
+  "bboxM": [
+   44.0,
+   24.0,
+   42.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 28
+ },
+ "block_b569": {
+  "id": "block_b569",
+  "file": "block_b569.glb",
+  "bboxM": [
+   31.0,
+   24.0,
+   51.0
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 46,
+  "kb": 31
+ },
+ "block_b573": {
+  "id": "block_b573",
+  "file": "block_b573.glb",
+  "bboxM": [
+   22.5,
+   24.0,
+   73.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 28
+ },
+ "block_b574": {
+  "id": "block_b574",
+  "file": "block_b574.glb",
+  "bboxM": [
+   154.5,
+   24.0,
+   35.0
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 25,
+  "kb": 29
+ },
+ "block_b575": {
+  "id": "block_b575",
+  "file": "block_b575.glb",
+  "bboxM": [
+   40.0,
+   24.0,
+   18.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 40,
+  "kb": 30
+ },
+ "block_b576": {
+  "id": "block_b576",
+  "file": "block_b576.glb",
+  "bboxM": [
+   49.5,
+   24.0,
+   85.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 31,
+  "kb": 30
+ },
+ "block_b578": {
+  "id": "block_b578",
+  "file": "block_b578.glb",
+  "bboxM": [
+   14.5,
+   24.0,
+   34.0
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 36
+ },
+ "block_b579": {
+  "id": "block_b579",
+  "file": "block_b579.glb",
+  "bboxM": [
+   74.0,
+   24.0,
+   102.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 25,
+  "kb": 31
+ },
+ "block_b584": {
+  "id": "block_b584",
+  "file": "block_b584.glb",
+  "bboxM": [
+   36.0,
+   21.0,
+   33.0
+  ],
+  "roofM": 21.0,
+  "originOffsetM": [
+   2.5,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 27
+ },
+ "block_b585": {
+  "id": "block_b585",
+  "file": "block_b585.glb",
+  "bboxM": [
+   42.0,
+   20.5,
+   19.5
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 34,
+  "kb": 29
+ },
+ "block_b588": {
+  "id": "block_b588",
+  "file": "block_b588.glb",
+  "bboxM": [
+   37.5,
+   20.5,
+   18.0
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 31,
+  "kb": 28
+ },
+ "block_b594": {
+  "id": "block_b594",
+  "file": "block_b594.glb",
+  "bboxM": [
+   41.5,
+   20.5,
+   31.0
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.25,
+   -1.5
+  ],
+  "tris": 10,
+  "kb": 33
+ },
+ "block_b599": {
+  "id": "block_b599",
+  "file": "block_b599.glb",
+  "bboxM": [
+   9.0,
+   20.5,
+   30.5
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 19,
+  "kb": 32
+ },
+ "block_b60": {
+  "id": "block_b60",
+  "file": "block_b60.glb",
+  "bboxM": [
+   43.0,
+   54.5,
+   86.5
+  ],
+  "roofM": 54.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 67,
+  "kb": 59
+ },
+ "block_b600": {
+  "id": "block_b600",
+  "file": "block_b600.glb",
+  "bboxM": [
+   26.5,
+   20.5,
+   37.5
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 34,
+  "kb": 33
+ },
+ "block_b601": {
+  "id": "block_b601",
+  "file": "block_b601.glb",
+  "bboxM": [
+   24.0,
+   18.0,
+   31.5
+  ],
+  "roofM": 18.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 25
+ },
+ "block_b603": {
+  "id": "block_b603",
+  "file": "block_b603.glb",
+  "bboxM": [
+   107.0,
+   20.5,
+   83.0
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 76,
+  "kb": 33
+ },
+ "block_b604": {
+  "id": "block_b604",
+  "file": "block_b604.glb",
+  "bboxM": [
+   26.0,
+   20.5,
+   39.0
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 32
+ },
+ "block_b608": {
+  "id": "block_b608",
+  "file": "block_b608.glb",
+  "bboxM": [
+   15.0,
+   20.5,
+   42.5
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 28,
+  "kb": 29
+ },
+ "block_b61": {
+  "id": "block_b61",
+  "file": "block_b61.glb",
+  "bboxM": [
+   24.0,
+   54.5,
+   30.5
+  ],
+  "roofM": 54.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 37,
+  "kb": 56
+ },
+ "block_b62": {
+  "id": "block_b62",
+  "file": "block_b62.glb",
+  "bboxM": [
+   38.5,
+   51.45,
+   55.0
+  ],
+  "roofM": 51.45,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 40,
+  "kb": 67
+ },
+ "block_b64": {
+  "id": "block_b64",
+  "file": "block_b64.glb",
+  "bboxM": [
+   50.5,
+   51.0,
+   72.0
+  ],
+  "roofM": 51.0,
+  "originOffsetM": [
+   2.75,
+   -1.0
+  ],
+  "tris": 49,
+  "kb": 65
+ },
+ "block_b65": {
+  "id": "block_b65",
+  "file": "block_b65.glb",
+  "bboxM": [
+   33.0,
+   51.0,
+   43.5
+  ],
+  "roofM": 51.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 136,
+  "kb": 76
+ },
+ "block_b70": {
+  "id": "block_b70",
+  "file": "block_b70.glb",
+  "bboxM": [
+   40.5,
+   51.0,
+   54.5
+  ],
+  "roofM": 51.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 53
+ },
+ "block_b71": {
+  "id": "block_b71",
+  "file": "block_b71.glb",
+  "bboxM": [
+   103.5,
+   51.0,
+   59.0
+  ],
+  "roofM": 51.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 58
+ },
+ "block_b76": {
+  "id": "block_b76",
+  "file": "block_b76.glb",
+  "bboxM": [
+   81.5,
+   43.2,
+   66.5
+  ],
+  "roofM": 43.2,
+  "originOffsetM": [
+   -4.75,
+   4.75
+  ],
+  "tris": 28,
+  "kb": 37
+ },
+ "block_b77": {
+  "id": "block_b77",
+  "file": "block_b77.glb",
+  "bboxM": [
+   64.0,
+   48.77,
+   129.0
+  ],
+  "roofM": 48.77,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 13,
+  "kb": 65
+ },
+ "block_b78": {
+  "id": "block_b78",
+  "file": "block_b78.glb",
+  "bboxM": [
+   61.5,
+   47.74,
+   40.0
+  ],
+  "roofM": 47.74,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 55
+ },
+ "block_b79": {
+  "id": "block_b79",
+  "file": "block_b79.glb",
+  "bboxM": [
+   27.5,
+   47.74,
+   17.0
+  ],
+  "roofM": 47.74,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 62
+ },
+ "block_b81": {
+  "id": "block_b81",
+  "file": "block_b81.glb",
+  "bboxM": [
+   124.0,
+   47.0,
+   47.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.0,
+   -1.0
+  ],
+  "tris": 22,
+  "kb": 54
+ },
+ "block_b82": {
+  "id": "block_b82",
+  "file": "block_b82.glb",
+  "bboxM": [
+   48.5,
+   47.0,
+   58.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.75,
+   -2.25
+  ],
+  "tris": 43,
+  "kb": 64
+ },
+ "block_b83": {
+  "id": "block_b83",
+  "file": "block_b83.glb",
+  "bboxM": [
+   67.5,
+   43.2,
+   82.5
+  ],
+  "roofM": 43.2,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 16,
+  "kb": 36
+ },
+ "block_b86": {
+  "id": "block_b86",
+  "file": "block_b86.glb",
+  "bboxM": [
+   72.5,
+   47.0,
+   18.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 63
+ },
+ "block_b87": {
+  "id": "block_b87",
+  "file": "block_b87.glb",
+  "bboxM": [
+   56.0,
+   47.0,
+   47.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 50
+ },
+ "block_b95": {
+  "id": "block_b95",
+  "file": "block_b95.glb",
+  "bboxM": [
+   70.5,
+   47.0,
+   85.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 28,
+  "kb": 63
+ },
+ "block_b96": {
+  "id": "block_b96",
+  "file": "block_b96.glb",
+  "bboxM": [
+   27.0,
+   47.0,
+   44.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.5,
+   -0.25
+  ],
+  "tris": 19,
+  "kb": 62
+ },
+ "block_b97": {
+  "id": "block_b97",
+  "file": "block_b97.glb",
+  "bboxM": [
+   62.0,
+   47.0,
+   60.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 58
+ },
+ "block_b99": {
+  "id": "block_b99",
+  "file": "block_b99.glb",
+  "bboxM": [
+   66.5,
+   47.0,
+   85.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 46,
+  "kb": 55
+ },
+ "boathouse_apartments": {
+  "id": "boathouse_apartments",
+  "file": "boathouse_apartments.glb",
+  "bboxM": [
+   75.0,
+   30.0,
+   59.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -2.5,
+   1.25
+  ],
+  "tris": 22,
+  "kb": 31
+ },
+ "bond_building": {
+  "id": "bond_building",
+  "file": "bond_building.glb",
+  "bboxM": [
+   51.5,
+   32.0,
+   45.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 37
+ },
+ "building_jj": {
+  "id": "building_jj",
+  "file": "building_jj.glb",
+  "bboxM": [
+   8.5,
+   10.0,
+   37.0
+  ],
+  "roofM": 10.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 31
+ },
+ "bureau_of_the_fiscal_service": {
+  "id": "bureau_of_the_fiscal_service",
+  "file": "bureau_of_the_fiscal_service.glb",
+  "bboxM": [
+   91.0,
+   20.5,
+   81.0
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 25,
+  "kb": 30
+ },
+ "capital_gallery": {
+  "id": "capital_gallery",
+  "file": "capital_gallery.glb",
+  "bboxM": [
+   32.5,
+   39.62,
+   110.5
+  ],
+  "roofM": 39.62,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 13,
+  "kb": 38
+ },
+ "capital_jewish_museum": {
+  "id": "capital_jewish_museum",
+  "file": "capital_jewish_museum.glb",
+  "bboxM": [
+   31.0,
+   30.0,
+   39.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 46,
+  "kb": 38
+ },
+ "capital_one_arena": {
+  "id": "capital_one_arena",
+  "file": "capital_one_arena.glb",
+  "bboxM": [
+   142.5,
+   40.0,
+   133.5
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 40,
+  "kb": 42
+ },
+ "capitol_hill_hotel": {
+  "id": "capitol_hill_hotel",
+  "file": "capitol_hill_hotel.glb",
+  "bboxM": [
+   42.0,
+   24.5,
+   26.5
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 64,
+  "kb": 32
+ },
+ "capitol_hill_office_building": {
+  "id": "capitol_hill_office_building",
+  "file": "capitol_hill_office_building.glb",
+  "bboxM": [
+   27.5,
+   16.5,
+   22.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 31
+ },
+ "capitol_power_plant": {
+  "id": "capitol_power_plant",
+  "file": "capitol_power_plant.glb",
+  "bboxM": [
+   77.0,
+   9.0,
+   74.5
+  ],
+  "roofM": 9.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 118,
+  "kb": 36
+ },
+ "capitol_skyline": {
+  "id": "capitol_skyline",
+  "file": "capitol_skyline.glb",
+  "bboxM": [
+   81.0,
+   40.0,
+   60.5
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 52,
+  "kb": 36
+ },
+ "carroll_square": {
+  "id": "carroll_square",
+  "file": "carroll_square.glb",
+  "bboxM": [
+   77.0,
+   43.5,
+   38.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   -0.5
+  ],
+  "tris": 34,
+  "kb": 36
+ },
+ "casa_italiana": {
+  "id": "casa_italiana",
+  "file": "casa_italiana.glb",
+  "bboxM": [
+   27.0,
+   30.0,
+   20.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 16,
+  "kb": 32
+ },
+ "casimir_pulaski_building": {
+  "id": "casimir_pulaski_building",
+  "file": "casimir_pulaski_building.glb",
+  "bboxM": [
+   59.5,
+   32.0,
+   54.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 31,
+  "kb": 34
+ },
+ "central_national_bank": {
+  "id": "central_national_bank",
+  "file": "central_national_bank.glb",
+  "bboxM": [
+   67.5,
+   35.5,
+   57.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 37,
+  "kb": 42
+ },
+ "central_union_mission": {
+  "id": "central_union_mission",
+  "file": "central_union_mission.glb",
+  "bboxM": [
+   28.0,
+   13.0,
+   24.5
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 34,
+  "kb": 33
+ },
+ "charles_e_smith_center": {
+  "id": "charles_e_smith_center",
+  "file": "charles_e_smith_center.glb",
+  "bboxM": [
+   63.0,
+   13.0,
+   74.5
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 88,
+  "kb": 28
+ },
+ "citibank": {
+  "id": "citibank",
+  "file": "citibank.glb",
+  "bboxM": [
+   33.5,
+   47.0,
+   48.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 31,
+  "kb": 56
+ },
+ "clara_barton": {
+  "id": "clara_barton",
+  "file": "clara_barton.glb",
+  "bboxM": [
+   64.0,
+   43.5,
+   123.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 73,
+  "kb": 37
+ },
+ "colombia_plaza": {
+  "id": "colombia_plaza",
+  "file": "colombia_plaza.glb",
+  "bboxM": [
+   33.0,
+   47.0,
+   45.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   -0.5,
+   -0.25
+  ],
+  "tris": 181,
+  "kb": 67
+ },
+ "colorado_building": {
+  "id": "colorado_building",
+  "file": "colorado_building.glb",
+  "bboxM": [
+   37.0,
+   36.24,
+   35.5
+  ],
+  "roofM": 36.24,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 33
+ },
+ "commercial_national_bank": {
+  "id": "commercial_national_bank",
+  "file": "commercial_national_bank.glb",
+  "bboxM": [
+   24.5,
+   30.0,
+   30.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 16,
+  "kb": 32
+ },
+ "constitution_center": {
+  "id": "constitution_center",
+  "file": "constitution_center.glb",
+  "bboxM": [
+   145.5,
+   42.67,
+   145.0
+  ],
+  "roofM": 42.67,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 44
+ },
+ "consumer_finance_protection_bureau": {
+  "id": "consumer_finance_protection_bureau",
+  "file": "consumer_finance_protection_bureau.glb",
+  "bboxM": [
+   112.5,
+   24.5,
+   78.0
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 100,
+  "kb": 35
+ },
+ "corcoran_hall": {
+  "id": "corcoran_hall",
+  "file": "corcoran_hall.glb",
+  "bboxM": [
+   24.5,
+   16.5,
+   47.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 33
+ },
+ "corcoran_school_of_the_arts_and_design": {
+  "id": "corcoran_school_of_the_arts_and_design",
+  "file": "corcoran_school_of_the_arts_and_design.glb",
+  "bboxM": [
+   86.0,
+   13.0,
+   80.0
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 70,
+  "kb": 35
+ },
+ "cosmos_club_building": {
+  "id": "cosmos_club_building",
+  "file": "cosmos_club_building.glb",
+  "bboxM": [
+   15.5,
+   20.5,
+   18.5
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 33
+ },
+ "courtyard": {
+  "id": "courtyard",
+  "file": "courtyard.glb",
+  "bboxM": [
+   72.0,
+   24.5,
+   73.0
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   -0.5,
+   -0.5
+  ],
+  "tris": 235,
+  "kb": 50
+ },
+ "courtyard_marriott_foggy_bottom": {
+  "id": "courtyard_marriott_foggy_bottom",
+  "file": "courtyard_marriott_foggy_bottom.glb",
+  "bboxM": [
+   45.5,
+   30.0,
+   27.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 35
+ },
+ "cutts_madison_house": {
+  "id": "cutts_madison_house",
+  "file": "cutts_madison_house.glb",
+  "bboxM": [
+   25.0,
+   13.0,
+   16.0
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 24
+ },
+ "dacor_bacon_house_museum": {
+  "id": "dacor_bacon_house_museum",
+  "file": "dacor_bacon_house_museum.glb",
+  "bboxM": [
+   20.5,
+   16.5,
+   23.0
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 32
+ },
+ "dc_crossing": {
+  "id": "dc_crossing",
+  "file": "dc_crossing.glb",
+  "bboxM": [
+   107.08,
+   46.8,
+   70.87
+  ],
+  "roofM": 46.8,
+  "originOffsetM": [
+   0.1,
+   0.14
+  ],
+  "tris": 158,
+  "kb": 65
+ },
+ "dc_department_on_disability_services": {
+  "id": "dc_department_on_disability_services",
+  "file": "dc_department_on_disability_services.glb",
+  "bboxM": [
+   105.5,
+   35.5,
+   41.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 64,
+  "kb": 41
+ },
+ "dc_fire_department_engine_company_2": {
+  "id": "dc_fire_department_engine_company_2",
+  "file": "dc_fire_department_engine_company_2.glb",
+  "bboxM": [
+   44.0,
+   30.0,
+   33.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 16,
+  "kb": 29
+ },
+ "dc_fire_department_engine_company_23": {
+  "id": "dc_fire_department_engine_company_23",
+  "file": "dc_fire_department_engine_company_23.glb",
+  "bboxM": [
+   11.5,
+   9.0,
+   31.5
+  ],
+  "roofM": 9.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 28
+ },
+ "dc_fire_department_engine_company_7": {
+  "id": "dc_fire_department_engine_company_7",
+  "file": "dc_fire_department_engine_company_7.glb",
+  "bboxM": [
+   67.0,
+   24.0,
+   69.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 34,
+  "kb": 34
+ },
+ "dc_office_of_tax_and_revenue": {
+  "id": "dc_office_of_tax_and_revenue",
+  "file": "dc_office_of_tax_and_revenue.glb",
+  "bboxM": [
+   89.5,
+   29.0,
+   96.0
+  ],
+  "roofM": 29.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 40,
+  "kb": 38
+ },
+ "dcx": {
+  "id": "dcx",
+  "file": "dcx.glb",
+  "bboxM": [
+   53.5,
+   18.0,
+   68.5
+  ],
+  "roofM": 18.0,
+  "originOffsetM": [
+   -0.75,
+   -0.25
+  ],
+  "tris": 49,
+  "kb": 33
+ },
+ "decatur_carriage_house": {
+  "id": "decatur_carriage_house",
+  "file": "decatur_carriage_house.glb",
+  "bboxM": [
+   12.5,
+   5.5,
+   31.5
+  ],
+  "roofM": 5.5,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 22
+ },
+ "decatur_house": {
+  "id": "decatur_house",
+  "file": "decatur_house.glb",
+  "bboxM": [
+   44.99,
+   10.8,
+   16.9
+  ],
+  "roofM": 10.8,
+  "originOffsetM": [
+   0.08,
+   -0.09
+  ],
+  "tris": 20,
+  "kb": 24
+ },
+ "department_of_agricultural_extensible_bu": {
+  "id": "department_of_agricultural_extensible_bu",
+  "file": "department_of_agricultural_extensible_bu.glb",
+  "bboxM": [
+   22.0,
+   10.0,
+   17.5
+  ],
+  "roofM": 10.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 25
+ },
+ "department_of_consumer_and_regulatory_af": {
+  "id": "department_of_consumer_and_regulatory_af",
+  "file": "department_of_consumer_and_regulatory_af.glb",
+  "bboxM": [
+   99.5,
+   29.0,
+   97.5
+  ],
+  "roofM": 29.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 43,
+  "kb": 35
+ },
+ "department_of_motor_vehicles": {
+  "id": "department_of_motor_vehicles",
+  "file": "department_of_motor_vehicles.glb",
+  "bboxM": [
+   36.0,
+   24.0,
+   40.0
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 34
+ },
+ "dept_of_agriculture_cotton_annex": {
+  "id": "dept_of_agriculture_cotton_annex",
+  "file": "dept_of_agriculture_cotton_annex.glb",
+  "bboxM": [
+   27.0,
+   25.36,
+   58.5
+  ],
+  "roofM": 25.36,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 30
+ },
+ "disabled_american_veterans": {
+  "id": "disabled_american_veterans",
+  "file": "disabled_american_veterans.glb",
+  "bboxM": [
+   50.5,
+   9.0,
+   40.5
+  ],
+  "roofM": 9.0,
+  "originOffsetM": [
+   -7.25,
+   10.75
+  ],
+  "tris": 25,
+  "kb": 29
+ },
+ "district_house": {
+  "id": "district_house",
+  "file": "district_house.glb",
+  "bboxM": [
+   33.0,
+   47.0,
+   89.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 34,
+  "kb": 52
+ },
+ "district_of_columbia_department_of_foren": {
+  "id": "district_of_columbia_department_of_foren",
+  "file": "district_of_columbia_department_of_foren.glb",
+  "bboxM": [
+   95.5,
+   24.5,
+   46.5
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 30
+ },
+ "district_of_columbia_motor_vehicle_inspe": {
+  "id": "district_of_columbia_motor_vehicle_inspe",
+  "file": "district_of_columbia_motor_vehicle_inspe.glb",
+  "bboxM": [
+   52.5,
+   24.0,
+   67.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 34,
+  "kb": 33
+ },
+ "duqu_s_hall": {
+  "id": "duqu_s_hall",
+  "file": "duqu_s_hall.glb",
+  "bboxM": [
+   38.0,
+   24.5,
+   57.0
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 34
+ },
+ "e_barrett_prettyman_federal_courthouse": {
+  "id": "e_barrett_prettyman_federal_courthouse",
+  "file": "e_barrett_prettyman_federal_courthouse.glb",
+  "bboxM": [
+   145.0,
+   32.0,
+   131.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 109,
+  "kb": 44
+ },
+ "east_turkistan_government_in_exile_etge": {
+  "id": "east_turkistan_government_in_exile_etge",
+  "file": "east_turkistan_government_in_exile_etge.glb",
+  "bboxM": [
+   29.0,
+   32.0,
+   57.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 32
+ },
+ "edison_place": {
+  "id": "edison_place",
+  "file": "edison_place.glb",
+  "bboxM": [
+   58.5,
+   39.87,
+   72.5
+  ],
+  "roofM": 39.87,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 34,
+  "kb": 40
+ },
+ "editors_building": {
+  "id": "editors_building",
+  "file": "editors_building.glb",
+  "bboxM": [
+   19.0,
+   20.5,
+   18.0
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 24
+ },
+ "edward_bennett_williams_law_library": {
+  "id": "edward_bennett_williams_law_library",
+  "file": "edward_bennett_williams_law_library.glb",
+  "bboxM": [
+   76.5,
+   16.5,
+   51.0
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   4.75,
+   -9.5
+  ],
+  "tris": 46,
+  "kb": 32
+ },
+ "eliot_on_4th": {
+  "id": "eliot_on_4th",
+  "file": "eliot_on_4th.glb",
+  "bboxM": [
+   91.5,
+   39.87,
+   49.0
+  ],
+  "roofM": 39.87,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 31,
+  "kb": 35
+ },
+ "elliott_school_of_international_affairs": {
+  "id": "elliott_school_of_international_affairs",
+  "file": "elliott_school_of_international_affairs.glb",
+  "bboxM": [
+   71.0,
+   32.0,
+   32.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   0.5
+  ],
+  "tris": 10,
+  "kb": 29
+ },
+ "ellipse_visitor_pavilion": {
+  "id": "ellipse_visitor_pavilion",
+  "file": "ellipse_visitor_pavilion.glb",
+  "bboxM": [
+   30.0,
+   24.0,
+   31.0
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 33
+ },
+ "embassy_of_bosnia_and_herzegovina": {
+  "id": "embassy_of_bosnia_and_herzegovina",
+  "file": "embassy_of_bosnia_and_herzegovina.glb",
+  "bboxM": [
+   18.5,
+   10.0,
+   17.5
+  ],
+  "roofM": 10.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 22
+ },
+ "embassy_of_canada": {
+  "id": "embassy_of_canada",
+  "file": "embassy_of_canada.glb",
+  "bboxM": [
+   57.0,
+   24.5,
+   87.0
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 31
+ },
+ "embassy_of_saudi_arabia": {
+  "id": "embassy_of_saudi_arabia",
+  "file": "embassy_of_saudi_arabia.glb",
+  "bboxM": [
+   62.68,
+   21.0,
+   77.11
+  ],
+  "roofM": 21.0,
+  "originOffsetM": [
+   -5.92,
+   -4.19
+  ],
+  "tris": 106,
+  "kb": 39
+ },
+ "empire_apartments": {
+  "id": "empire_apartments",
+  "file": "empire_apartments.glb",
+  "bboxM": [
+   46.5,
+   32.0,
+   25.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 52,
+  "kb": 39
+ },
+ "eric_e_hotung_international_law_building": {
+  "id": "eric_e_hotung_international_law_building",
+  "file": "eric_e_hotung_international_law_building.glb",
+  "bboxM": [
+   72.5,
+   21.6,
+   69.0
+  ],
+  "roofM": 21.6,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 43,
+  "kb": 30
+ },
+ "fairchild_building": {
+  "id": "fairchild_building",
+  "file": "fairchild_building.glb",
+  "bboxM": [
+   85.5,
+   32.0,
+   31.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 36
+ },
+ "fairfield_inn": {
+  "id": "fairfield_inn",
+  "file": "fairfield_inn.glb",
+  "bboxM": [
+   18.0,
+   36.24,
+   45.0
+  ],
+  "roofM": 36.24,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 37
+ },
+ "federal_aviation_administration": {
+  "id": "federal_aviation_administration",
+  "file": "federal_aviation_administration.glb",
+  "bboxM": [
+   132.0,
+   39.5,
+   65.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 38
+ },
+ "federal_aviation_administration_usa": {
+  "id": "federal_aviation_administration_usa",
+  "file": "federal_aviation_administration_usa.glb",
+  "bboxM": [
+   132.0,
+   24.5,
+   30.0
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "federal_deposit_insurance_corporation": {
+  "id": "federal_deposit_insurance_corporation",
+  "file": "federal_deposit_insurance_corporation.glb",
+  "bboxM": [
+   73.5,
+   28.0,
+   57.0
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 34
+ },
+ "federal_deposit_insurance_corporation_b289": {
+  "id": "federal_deposit_insurance_corporation_b289",
+  "file": "federal_deposit_insurance_corporation_b289.glb",
+  "bboxM": [
+   46.5,
+   35.5,
+   34.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 37
+ },
+ "federal_home_loan_bank_board_building": {
+  "id": "federal_home_loan_bank_board_building",
+  "file": "federal_home_loan_bank_board_building.glb",
+  "bboxM": [
+   42.5,
+   43.5,
+   42.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 43
+ },
+ "federal_reserve": {
+  "id": "federal_reserve",
+  "file": "federal_reserve.glb",
+  "bboxM": [
+   79.0,
+   14.51,
+   43.5
+  ],
+  "roofM": 14.51,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 46,
+  "kb": 32
+ },
+ "federal_reserve_board": {
+  "id": "federal_reserve_board",
+  "file": "federal_reserve_board.glb",
+  "bboxM": [
+   76.0,
+   32.0,
+   50.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   1.75
+  ],
+  "tris": 13,
+  "kb": 29
+ },
+ "federal_reserve_martin_building": {
+  "id": "federal_reserve_martin_building",
+  "file": "federal_reserve_martin_building.glb",
+  "bboxM": [
+   94.5,
+   20.0,
+   39.5
+  ],
+  "roofM": 20.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 32
+ },
+ "federal_trade_commission": {
+  "id": "federal_trade_commission",
+  "file": "federal_trade_commission.glb",
+  "bboxM": [
+   99.0,
+   28.0,
+   57.5
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 34,
+  "kb": 31
+ },
+ "folger_shakespeare_library": {
+  "id": "folger_shakespeare_library",
+  "file": "folger_shakespeare_library.glb",
+  "bboxM": [
+   60.0,
+   10.88,
+   35.5
+  ],
+  "roofM": 10.88,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 40,
+  "kb": 29
+ },
+ "ford_house_office_building": {
+  "id": "ford_house_office_building",
+  "file": "ford_house_office_building.glb",
+  "bboxM": [
+   98.09,
+   21.76,
+   120.95
+  ],
+  "roofM": 21.76,
+  "originOffsetM": [
+   0.09,
+   -0.02
+  ],
+  "tris": 55,
+  "kb": 31
+ },
+ "fords_theatre": {
+  "id": "fords_theatre",
+  "file": "fords_theatre.glb",
+  "bboxM": [
+   34.0,
+   30.0,
+   33.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 36
+ },
+ "francis_scott_key_hall": {
+  "id": "francis_scott_key_hall",
+  "file": "francis_scott_key_hall.glb",
+  "bboxM": [
+   23.0,
+   32.0,
+   34.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 34
+ },
+ "fulbright_hall": {
+  "id": "fulbright_hall",
+  "file": "fulbright_hall.glb",
+  "bboxM": [
+   20.5,
+   32.0,
+   26.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 34,
+  "kb": 38
+ },
+ "funger_hall": {
+  "id": "funger_hall",
+  "file": "funger_hall.glb",
+  "bboxM": [
+   77.0,
+   28.0,
+   25.5
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 70,
+  "kb": 39
+ },
+ "gallery_64": {
+  "id": "gallery_64",
+  "file": "gallery_64.glb",
+  "bboxM": [
+   107.5,
+   47.0,
+   56.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 65
+ },
+ "gelman_library": {
+  "id": "gelman_library",
+  "file": "gelman_library.glb",
+  "bboxM": [
+   53.0,
+   16.5,
+   53.0
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 28
+ },
+ "general_service_administration_regional": {
+  "id": "general_service_administration_regional",
+  "file": "general_service_administration_regional.glb",
+  "bboxM": [
+   146.5,
+   32.0,
+   82.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 49,
+  "kb": 31
+ },
+ "general_services_administration": {
+  "id": "general_services_administration",
+  "file": "general_services_administration.glb",
+  "bboxM": [
+   124.0,
+   24.5,
+   120.5
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 70,
+  "kb": 35
+ },
+ "georgetown_university_capitol_campus": {
+  "id": "georgetown_university_capitol_campus",
+  "file": "georgetown_university_capitol_campus.glb",
+  "bboxM": [
+   56.0,
+   35.5,
+   92.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   8.5,
+   -2.5
+  ],
+  "tris": 46,
+  "kb": 39
+ },
+ "government_accountability_office": {
+  "id": "government_accountability_office",
+  "file": "government_accountability_office.glb",
+  "bboxM": [
+   195.5,
+   32.0,
+   120.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 52,
+  "kb": 40
+ },
+ "government_publishing_office": {
+  "id": "government_publishing_office",
+  "file": "government_publishing_office.glb",
+  "bboxM": [
+   145.5,
+   32.0,
+   117.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 34,
+  "kb": 34
+ },
+ "graduate_school_of_education_and_human_d": {
+  "id": "graduate_school_of_education_and_human_d",
+  "file": "graduate_school_of_education_and_human_d.glb",
+  "bboxM": [
+   13.5,
+   16.5,
+   41.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.75,
+   0.25
+  ],
+  "tris": 52,
+  "kb": 34
+ },
+ "grand_hyatt_washington": {
+  "id": "grand_hyatt_washington",
+  "file": "grand_hyatt_washington.glb",
+  "bboxM": [
+   61.5,
+   51.0,
+   78.0
+  ],
+  "roofM": 51.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 66
+ },
+ "guthridge_hall": {
+  "id": "guthridge_hall",
+  "file": "guthridge_hall.glb",
+  "bboxM": [
+   29.0,
+   32.0,
+   33.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 34,
+  "kb": 38
+ },
+ "gw_science_and_engineering_hall": {
+  "id": "gw_science_and_engineering_hall",
+  "file": "gw_science_and_engineering_hall.glb",
+  "bboxM": [
+   84.5,
+   35.5,
+   89.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 34,
+  "kb": 41
+ },
+ "gwu_alumni_association": {
+  "id": "gwu_alumni_association",
+  "file": "gwu_alumni_association.glb",
+  "bboxM": [
+   16.5,
+   16.5,
+   23.0
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 32
+ },
+ "gwu_museum_and_textile_museum": {
+  "id": "gwu_museum_and_textile_museum",
+  "file": "gwu_museum_and_textile_museum.glb",
+  "bboxM": [
+   25.0,
+   16.5,
+   40.0
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 37,
+  "kb": 29
+ },
+ "h_carl_moultrie_courthouse": {
+  "id": "h_carl_moultrie_courthouse",
+  "file": "h_carl_moultrie_courthouse.glb",
+  "bboxM": [
+   158.5,
+   28.0,
+   76.5
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 112,
+  "kb": 41
+ },
+ "hall_of_government": {
+  "id": "hall_of_government",
+  "file": "hall_of_government.glb",
+  "bboxM": [
+   27.5,
+   18.5,
+   37.5
+  ],
+  "roofM": 18.5,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 29
+ },
+ "hall_of_government_b651": {
+  "id": "hall_of_government_b651",
+  "file": "hall_of_government_b651.glb",
+  "bboxM": [
+   27.5,
+   16.5,
+   37.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 32
+ },
+ "harlow": {
+  "id": "harlow",
+  "file": "harlow.glb",
+  "bboxM": [
+   28.5,
+   39.5,
+   37.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 32
+ },
+ "harris_and_ewing_photographic_studio": {
+  "id": "harris_and_ewing_photographic_studio",
+  "file": "harris_and_ewing_photographic_studio.glb",
+  "bboxM": [
+   17.0,
+   39.5,
+   33.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 35
+ },
+ "hart_senate_office_building": {
+  "id": "hart_senate_office_building",
+  "file": "hart_senate_office_building.glb",
+  "bboxM": [
+   84.5,
+   16.5,
+   140.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 58,
+  "kb": 34
+ },
+ "henry_j_daly_building": {
+  "id": "henry_j_daly_building",
+  "file": "henry_j_daly_building.glb",
+  "bboxM": [
+   118.5,
+   28.0,
+   80.5
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 64,
+  "kb": 33
+ },
+ "hillel_schusterman_international_center": {
+  "id": "hillel_schusterman_international_center",
+  "file": "hillel_schusterman_international_center.glb",
+  "bboxM": [
+   14.5,
+   32.61,
+   27.5
+  ],
+  "roofM": 32.61,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 36
+ },
+ "hilton_washington_dc_capitol_hill": {
+  "id": "hilton_washington_dc_capitol_hill",
+  "file": "hilton_washington_dc_capitol_hill.glb",
+  "bboxM": [
+   121.5,
+   50.75,
+   62.0
+  ],
+  "roofM": 50.75,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 63
+ },
+ "holiday_inn_washington_capitol": {
+  "id": "holiday_inn_washington_capitol",
+  "file": "holiday_inn_washington_capitol.glb",
+  "bboxM": [
+   61.0,
+   35.5,
+   82.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 34,
+  "kb": 42
+ },
+ "homewood_suites": {
+  "id": "homewood_suites",
+  "file": "homewood_suites.glb",
+  "bboxM": [
+   47.5,
+   30.0,
+   29.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 36
+ },
+ "hospitality_public_charter_school": {
+  "id": "hospitality_public_charter_school",
+  "file": "hospitality_public_charter_school.glb",
+  "bboxM": [
+   20.5,
+   51.0,
+   30.5
+  ],
+  "roofM": 51.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 55
+ },
+ "hotel_hive": {
+  "id": "hotel_hive",
+  "file": "hotel_hive.glb",
+  "bboxM": [
+   35.0,
+   16.5,
+   25.0
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 109,
+  "kb": 37
+ },
+ "hotel_washington": {
+  "id": "hotel_washington",
+  "file": "hotel_washington.glb",
+  "bboxM": [
+   41.0,
+   43.5,
+   65.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 52,
+  "kb": 38
+ },
+ "house_page_dorm": {
+  "id": "house_page_dorm",
+  "file": "house_page_dorm.glb",
+  "bboxM": [
+   30.5,
+   9.0,
+   77.0
+  ],
+  "roofM": 9.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 46,
+  "kb": 26
+ },
+ "howard_t_markey_national_courts_building": {
+  "id": "howard_t_markey_national_courts_building",
+  "file": "howard_t_markey_national_courts_building.glb",
+  "bboxM": [
+   44.5,
+   35.5,
+   87.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 40,
+  "kb": 41
+ },
+ "hyatt_house_and_canopy_by_hilton": {
+  "id": "hyatt_house_and_canopy_by_hilton",
+  "file": "hyatt_house_and_canopy_by_hilton.glb",
+  "bboxM": [
+   105.5,
+   43.5,
+   102.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.25,
+   -1.25
+  ],
+  "tris": 28,
+  "kb": 45
+ },
+ "hyatt_place": {
+  "id": "hyatt_place",
+  "file": "hyatt_place.glb",
+  "bboxM": [
+   40.47,
+   43.2,
+   48.04
+  ],
+  "roofM": 43.2,
+  "originOffsetM": [
+   -0.11,
+   0.21
+  ],
+  "tris": 16,
+  "kb": 35
+ },
+ "hyatt_regency_washington_on_capitol_hill": {
+  "id": "hyatt_regency_washington_on_capitol_hill",
+  "file": "hyatt_regency_washington_on_capitol_hill.glb",
+  "bboxM": [
+   65.0,
+   39.5,
+   120.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 40,
+  "kb": 37
+ },
+ "illume": {
+  "id": "illume",
+  "file": "illume.glb",
+  "bboxM": [
+   43.5,
+   40.0,
+   92.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   -0.75,
+   2.0
+  ],
+  "tris": 34,
+  "kb": 43
+ },
+ "insignia_on_m": {
+  "id": "insignia_on_m",
+  "file": "insignia_on_m.glb",
+  "bboxM": [
+   49.5,
+   40.0,
+   79.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   1.75,
+   2.5
+  ],
+  "tris": 16,
+  "kb": 38
+ },
+ "inter_american_development_bank": {
+  "id": "inter_american_development_bank",
+  "file": "inter_american_development_bank.glb",
+  "bboxM": [
+   124.5,
+   47.0,
+   65.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 19,
+  "kb": 65
+ },
+ "intercontinental_washington_d_c_the_whar": {
+  "id": "intercontinental_washington_d_c_the_whar",
+  "file": "intercontinental_washington_d_c_the_whar.glb",
+  "bboxM": [
+   80.0,
+   39.87,
+   70.0
+  ],
+  "roofM": 39.87,
+  "originOffsetM": [
+   1.5,
+   6.5
+  ],
+  "tris": 22,
+  "kb": 35
+ },
+ "international_house": {
+  "id": "international_house",
+  "file": "international_house.glb",
+  "bboxM": [
+   20.0,
+   35.5,
+   29.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 13,
+  "kb": 31
+ },
+ "international_monetary_fund": {
+  "id": "international_monetary_fund",
+  "file": "international_monetary_fund.glb",
+  "bboxM": [
+   99.0,
+   47.0,
+   112.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.0,
+   1.5
+  ],
+  "tris": 76,
+  "kb": 69
+ },
+ "international_monetary_fund_b84": {
+  "id": "international_monetary_fund_b84",
+  "file": "international_monetary_fund_b84.glb",
+  "bboxM": [
+   95.0,
+   47.0,
+   85.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 52,
+  "kb": 55
+ },
+ "international_spy_museum": {
+  "id": "international_spy_museum",
+  "file": "international_spy_museum.glb",
+  "bboxM": [
+   36.0,
+   40.0,
+   70.5
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 28,
+  "kb": 40
+ },
+ "jacob_burns_law_library": {
+  "id": "jacob_burns_law_library",
+  "file": "jacob_burns_law_library.glb",
+  "bboxM": [
+   31.5,
+   28.0,
+   32.5
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 25,
+  "kb": 35
+ },
+ "jacqueline_bouvier_kennedy_onassis_hall": {
+  "id": "jacqueline_bouvier_kennedy_onassis_hall",
+  "file": "jacqueline_bouvier_kennedy_onassis_hall.glb",
+  "bboxM": [
+   26.5,
+   32.0,
+   31.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 28,
+  "kb": 37
+ },
+ "james_forrestal_energy_department_buildi": {
+  "id": "james_forrestal_energy_department_buildi",
+  "file": "james_forrestal_energy_department_buildi.glb",
+  "bboxM": [
+   220.0,
+   32.0,
+   140.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 82,
+  "kb": 41
+ },
+ "jefferson_middle_school": {
+  "id": "jefferson_middle_school",
+  "file": "jefferson_middle_school.glb",
+  "bboxM": [
+   106.5,
+   13.0,
+   66.5
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 82,
+  "kb": 29
+ },
+ "jessie_taylor_seafood": {
+  "id": "jessie_taylor_seafood",
+  "file": "jessie_taylor_seafood.glb",
+  "bboxM": [
+   37.0,
+   21.0,
+   31.0
+  ],
+  "roofM": 21.0,
+  "originOffsetM": [
+   0.0,
+   2.5
+  ],
+  "tris": 16,
+  "kb": 32
+ },
+ "john_a_wilson_building": {
+  "id": "john_a_wilson_building",
+  "file": "john_a_wilson_building.glb",
+  "bboxM": [
+   74.5,
+   18.14,
+   60.0
+  ],
+  "roofM": 18.14,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 33
+ },
+ "johns_hopkins_university_bloomberg_cente": {
+  "id": "johns_hopkins_university_bloomberg_cente",
+  "file": "johns_hopkins_university_bloomberg_cente.glb",
+  "bboxM": [
+   89.5,
+   51.0,
+   66.0
+  ],
+  "roofM": 51.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 52,
+  "kb": 58
+ },
+ "judiciary_house": {
+  "id": "judiciary_house",
+  "file": "judiciary_house.glb",
+  "bboxM": [
+   85.0,
+   39.5,
+   23.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 154,
+  "kb": 45
+ },
+ "kadampa_meditation_center": {
+  "id": "kadampa_meditation_center",
+  "file": "kadampa_meditation_center.glb",
+  "bboxM": [
+   25.5,
+   5.5,
+   20.5
+  ],
+  "roofM": 5.5,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 30
+ },
+ "keck_center": {
+  "id": "keck_center",
+  "file": "keck_center.glb",
+  "bboxM": [
+   58.5,
+   39.87,
+   77.0
+  ],
+  "roofM": 39.87,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 64,
+  "kb": 43
+ },
+ "lafayette_hall": {
+  "id": "lafayette_hall",
+  "file": "lafayette_hall.glb",
+  "bboxM": [
+   16.0,
+   32.0,
+   20.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 25,
+  "kb": 38
+ },
+ "law_school": {
+  "id": "law_school",
+  "file": "law_school.glb",
+  "bboxM": [
+   17.5,
+   16.5,
+   26.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 37,
+  "kb": 25
+ },
+ "le_droit_building": {
+  "id": "le_droit_building",
+  "file": "le_droit_building.glb",
+  "bboxM": [
+   32.0,
+   16.5,
+   23.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 31
+ },
+ "lenfant_plaza_building": {
+  "id": "lenfant_plaza_building",
+  "file": "lenfant_plaza_building.glb",
+  "bboxM": [
+   89.69,
+   43.2,
+   80.93
+  ],
+  "roofM": 43.2,
+  "originOffsetM": [
+   0.06,
+   0.03
+  ],
+  "tris": 56,
+  "kb": 38
+ },
+ "lenfant_plaza_food_court_entrance": {
+  "id": "lenfant_plaza_food_court_entrance",
+  "file": "lenfant_plaza_food_court_entrance.glb",
+  "bboxM": [
+   43.0,
+   30.0,
+   14.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 31
+ },
+ "lerner_hall": {
+  "id": "lerner_hall",
+  "file": "lerner_hall.glb",
+  "bboxM": [
+   33.5,
+   16.5,
+   17.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 31,
+  "kb": 32
+ },
+ "lerner_health_and_wellness_center": {
+  "id": "lerner_health_and_wellness_center",
+  "file": "lerner_health_and_wellness_center.glb",
+  "bboxM": [
+   64.0,
+   32.0,
+   37.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 32
+ },
+ "letterman_house": {
+  "id": "letterman_house",
+  "file": "letterman_house.glb",
+  "bboxM": [
+   43.5,
+   39.5,
+   20.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 70,
+  "kb": 36
+ },
+ "lisner_auditorium": {
+  "id": "lisner_auditorium",
+  "file": "lisner_auditorium.glb",
+  "bboxM": [
+   49.5,
+   16.5,
+   34.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 30
+ },
+ "lisner_hall": {
+  "id": "lisner_hall",
+  "file": "lisner_hall.glb",
+  "bboxM": [
+   26.5,
+   24.5,
+   27.0
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 34
+ },
+ "lyndon_baines_johnson_u_s_department_of": {
+  "id": "lyndon_baines_johnson_u_s_department_of",
+  "file": "lyndon_baines_johnson_u_s_department_of.glb",
+  "bboxM": [
+   164.5,
+   28.0,
+   41.0
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "mabel_thurston_hall": {
+  "id": "mabel_thurston_hall",
+  "file": "mabel_thurston_hall.glb",
+  "bboxM": [
+   48.5,
+   35.5,
+   49.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 39
+ },
+ "madison_hall": {
+  "id": "madison_hall",
+  "file": "madison_hall.glb",
+  "bboxM": [
+   31.5,
+   32.0,
+   21.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 28,
+  "kb": 29
+ },
+ "market_square": {
+  "id": "market_square",
+  "file": "market_square.glb",
+  "bboxM": [
+   65.0,
+   39.62,
+   71.5
+  ],
+  "roofM": 39.62,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 28,
+  "kb": 35
+ },
+ "marriott_hospitality_primary_charter_hig": {
+  "id": "marriott_hospitality_primary_charter_hig",
+  "file": "marriott_hospitality_primary_charter_hig.glb",
+  "bboxM": [
+   31.5,
+   24.5,
+   53.5
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 16,
+  "kb": 34
+ },
+ "martin_luther_king_jr_memorial_library": {
+  "id": "martin_luther_king_jr_memorial_library",
+  "file": "martin_luther_king_jr_memorial_library.glb",
+  "bboxM": [
+   110.0,
+   20.5,
+   55.0
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 33
+ },
+ "mary_e_switzer_building": {
+  "id": "mary_e_switzer_building",
+  "file": "mary_e_switzer_building.glb",
+  "bboxM": [
+   166.0,
+   18.14,
+   57.5
+  ],
+  "roofM": 18.14,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 121,
+  "kb": 34
+ },
+ "mary_w_jackson_nasa_headquarters": {
+  "id": "mary_w_jackson_nasa_headquarters",
+  "file": "mary_w_jackson_nasa_headquarters.glb",
+  "bboxM": [
+   175.0,
+   35.5,
+   40.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 49,
+  "kb": 36
+ },
+ "mather_building": {
+  "id": "mather_building",
+  "file": "mather_building.glb",
+  "bboxM": [
+   23.0,
+   39.5,
+   34.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 16,
+  "kb": 35
+ },
+ "mccourt_school_of_public_policy": {
+  "id": "mccourt_school_of_public_policy",
+  "file": "mccourt_school_of_public_policy.glb",
+  "bboxM": [
+   58.0,
+   30.0,
+   29.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 37
+ },
+ "mclachlen_building": {
+  "id": "mclachlen_building",
+  "file": "mclachlen_building.glb",
+  "bboxM": [
+   15.0,
+   35.5,
+   26.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 37
+ },
+ "meridian_on_first": {
+  "id": "meridian_on_first",
+  "file": "meridian_on_first.glb",
+  "bboxM": [
+   30.0,
+   58.5,
+   73.5
+  ],
+  "roofM": 58.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 19,
+  "kb": 58
+ },
+ "metropolitan_police_department_first_dis": {
+  "id": "metropolitan_police_department_first_dis",
+  "file": "metropolitan_police_department_first_dis.glb",
+  "bboxM": [
+   93.0,
+   24.0,
+   55.5
+  ],
+  "roofM": 24.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 43,
+  "kb": 35
+ },
+ "metropolitian_medical_center": {
+  "id": "metropolitian_medical_center",
+  "file": "metropolitian_medical_center.glb",
+  "bboxM": [
+   22.0,
+   32.0,
+   26.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 29
+ },
+ "mitchell_hall": {
+  "id": "mitchell_hall",
+  "file": "mitchell_hall.glb",
+  "bboxM": [
+   43.0,
+   32.0,
+   35.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 37
+ },
+ "monroe_hall": {
+  "id": "monroe_hall",
+  "file": "monroe_hall.glb",
+  "bboxM": [
+   33.0,
+   16.5,
+   24.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 30
+ },
+ "monroe_house_condominium": {
+  "id": "monroe_house_condominium",
+  "file": "monroe_house_condominium.glb",
+  "bboxM": [
+   34.5,
+   39.5,
+   36.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 46,
+  "kb": 36
+ },
+ "motto_by_hilton_washington_dc_city_cente": {
+  "id": "motto_by_hilton_washington_dc_city_cente",
+  "file": "motto_by_hilton_washington_dc_city_cente.glb",
+  "bboxM": [
+   18.5,
+   43.5,
+   41.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 40
+ },
+ "multiculture_student_service_center": {
+  "id": "multiculture_student_service_center",
+  "file": "multiculture_student_service_center.glb",
+  "bboxM": [
+   7.5,
+   10.0,
+   42.5
+  ],
+  "roofM": 10.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 27
+ },
+ "munson_hall": {
+  "id": "munson_hall",
+  "file": "munson_hall.glb",
+  "bboxM": [
+   22.0,
+   32.0,
+   19.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 37
+ },
+ "museum_of_the_bible": {
+  "id": "museum_of_the_bible",
+  "file": "museum_of_the_bible.glb",
+  "bboxM": [
+   105.5,
+   32.0,
+   62.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 34
+ },
+ "nab": {
+  "id": "nab",
+  "file": "nab.glb",
+  "bboxM": [
+   42.0,
+   30.0,
+   31.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 37
+ },
+ "national_building_museum": {
+  "id": "national_building_museum",
+  "file": "national_building_museum.glb",
+  "bboxM": [
+   123.5,
+   18.14,
+   63.0
+  ],
+  "roofM": 18.14,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 31
+ },
+ "national_law_enforcement_museum_west": {
+  "id": "national_law_enforcement_museum_west",
+  "file": "national_law_enforcement_museum_west.glb",
+  "bboxM": [
+   23.0,
+   10.0,
+   16.0
+  ],
+  "roofM": 10.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 27
+ },
+ "national_law_enforcement_musuem_east": {
+  "id": "national_law_enforcement_musuem_east",
+  "file": "national_law_enforcement_musuem_east.glb",
+  "bboxM": [
+   23.5,
+   10.0,
+   16.0
+  ],
+  "roofM": 10.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 28
+ },
+ "national_museum_of_african_art": {
+  "id": "national_museum_of_african_art",
+  "file": "national_museum_of_african_art.glb",
+  "bboxM": [
+   28.5,
+   8.0,
+   19.5
+  ],
+  "roofM": 8.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 26
+ },
+ "national_museum_of_american_diplomacy": {
+  "id": "national_museum_of_american_diplomacy",
+  "file": "national_museum_of_american_diplomacy.glb",
+  "bboxM": [
+   32.5,
+   9.0,
+   37.5
+  ],
+  "roofM": 9.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 29
+ },
+ "national_museum_of_asian_art": {
+  "id": "national_museum_of_asian_art",
+  "file": "national_museum_of_asian_art.glb",
+  "bboxM": [
+   27.5,
+   8.0,
+   20.0
+  ],
+  "roofM": 8.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 27
+ },
+ "national_postal_museum": {
+  "id": "national_postal_museum",
+  "file": "national_postal_museum.glb",
+  "bboxM": [
+   128.0,
+   21.76,
+   160.5
+  ],
+  "roofM": 21.76,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 37,
+  "kb": 34
+ },
+ "national_press_building": {
+  "id": "national_press_building",
+  "file": "national_press_building.glb",
+  "bboxM": [
+   87.0,
+   43.01,
+   49.5
+  ],
+  "roofM": 43.01,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 36
+ },
+ "national_saving_and_trust_company": {
+  "id": "national_saving_and_trust_company",
+  "file": "national_saving_and_trust_company.glb",
+  "bboxM": [
+   45.0,
+   20.5,
+   39.0
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   6.0,
+   5.5
+  ],
+  "tris": 31,
+  "kb": 33
+ },
+ "naval_heritage_center": {
+  "id": "naval_heritage_center",
+  "file": "naval_heritage_center.glb",
+  "bboxM": [
+   68.5,
+   39.62,
+   71.0
+  ],
+  "roofM": 39.62,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 36
+ },
+ "navy_medical_command_building": {
+  "id": "navy_medical_command_building",
+  "file": "navy_medical_command_building.glb",
+  "bboxM": [
+   72.5,
+   16.5,
+   67.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 235,
+  "kb": 42
+ },
+ "nbc_newschannel_c_span": {
+  "id": "nbc_newschannel_c_span",
+  "file": "nbc_newschannel_c_span.glb",
+  "bboxM": [
+   91.5,
+   32.0,
+   33.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "new_executive_office_building": {
+  "id": "new_executive_office_building",
+  "file": "new_executive_office_building.glb",
+  "bboxM": [
+   56.5,
+   35.5,
+   93.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 42
+ },
+ "novel_south_capitol": {
+  "id": "novel_south_capitol",
+  "file": "novel_south_capitol.glb",
+  "bboxM": [
+   59.0,
+   51.0,
+   84.5
+  ],
+  "roofM": 51.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 54
+ },
+ "office_of_personnel_management": {
+  "id": "office_of_personnel_management",
+  "file": "office_of_personnel_management.glb",
+  "bboxM": [
+   86.0,
+   32.0,
+   133.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 58,
+  "kb": 40
+ },
+ "office_of_the_united_states_trade_repres": {
+  "id": "office_of_the_united_states_trade_repres",
+  "file": "office_of_the_united_states_trade_repres.glb",
+  "bboxM": [
+   65.5,
+   20.5,
+   32.0
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 28
+ },
+ "office_of_the_united_states_trade_repres_b539": {
+  "id": "office_of_the_united_states_trade_repres_b539",
+  "file": "office_of_the_united_states_trade_repres_b539.glb",
+  "bboxM": [
+   26.0,
+   24.5,
+   34.5
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 28,
+  "kb": 32
+ },
+ "old_city_hall": {
+  "id": "old_city_hall",
+  "file": "old_city_hall.glb",
+  "bboxM": [
+   75.5,
+   20.5,
+   54.0
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 76,
+  "kb": 38
+ },
+ "old_main": {
+  "id": "old_main",
+  "file": "old_main.glb",
+  "bboxM": [
+   47.5,
+   16.5,
+   55.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 34,
+  "kb": 34
+ },
+ "old_naval_observatory": {
+  "id": "old_naval_observatory",
+  "file": "old_naval_observatory.glb",
+  "bboxM": [
+   65.5,
+   30.0,
+   51.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 193,
+  "kb": 51
+ },
+ "one_hill_south": {
+  "id": "one_hill_south",
+  "file": "one_hill_south.glb",
+  "bboxM": [
+   61.5,
+   40.0,
+   73.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 43
+ },
+ "one_judiciary_square": {
+  "id": "one_judiciary_square",
+  "file": "one_judiciary_square.glb",
+  "bboxM": [
+   46.5,
+   36.24,
+   122.5
+  ],
+  "roofM": 36.24,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 32
+ },
+ "oneill_house_office_building": {
+  "id": "oneill_house_office_building",
+  "file": "oneill_house_office_building.glb",
+  "bboxM": [
+   100.0,
+   28.0,
+   56.5
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 28
+ },
+ "onyx": {
+  "id": "onyx",
+  "file": "onyx.glb",
+  "bboxM": [
+   45.5,
+   40.0,
+   46.5
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 76,
+  "kb": 44
+ },
+ "ore_82": {
+  "id": "ore_82",
+  "file": "ore_82.glb",
+  "bboxM": [
+   40.0,
+   40.0,
+   57.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   5.5,
+   -4.5
+  ],
+  "tris": 19,
+  "kb": 35
+ },
+ "organization_of_american_states": {
+  "id": "organization_of_american_states",
+  "file": "organization_of_american_states.glb",
+  "bboxM": [
+   85.0,
+   28.0,
+   40.5
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 31,
+  "kb": 35
+ },
+ "organization_of_american_states_annex": {
+  "id": "organization_of_american_states_annex",
+  "file": "organization_of_american_states_annex.glb",
+  "bboxM": [
+   53.0,
+   14.5,
+   29.5
+  ],
+  "roofM": 14.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 34,
+  "kb": 26
+ },
+ "pan_american_health_organization": {
+  "id": "pan_american_health_organization",
+  "file": "pan_american_health_organization.glb",
+  "bboxM": [
+   70.47,
+   39.6,
+   56.53
+  ],
+  "roofM": 39.6,
+  "originOffsetM": [
+   2.51,
+   -8.26
+  ],
+  "tris": 169,
+  "kb": 50
+ },
+ "pan_american_health_organization_b350": {
+  "id": "pan_american_health_organization_b350",
+  "file": "pan_american_health_organization_b350.glb",
+  "bboxM": [
+   82.0,
+   32.0,
+   56.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 94,
+  "kb": 43
+ },
+ "parc_riverside": {
+  "id": "parc_riverside",
+  "file": "parc_riverside.glb",
+  "bboxM": [
+   70.0,
+   54.5,
+   35.0
+  ],
+  "roofM": 54.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 52
+ },
+ "parc_riverside_ii": {
+  "id": "parc_riverside_ii",
+  "file": "parc_riverside_ii.glb",
+  "bboxM": [
+   38.0,
+   54.5,
+   70.0
+  ],
+  "roofM": 54.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 57
+ },
+ "park_chelsea_apartments": {
+  "id": "park_chelsea_apartments",
+  "file": "park_chelsea_apartments.glb",
+  "bboxM": [
+   85.0,
+   40.0,
+   72.5
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 13,
+  "kb": 31
+ },
+ "patriots_plaza_i": {
+  "id": "patriots_plaza_i",
+  "file": "patriots_plaza_i.glb",
+  "bboxM": [
+   47.0,
+   47.0,
+   68.5
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 46,
+  "kb": 58
+ },
+ "patriots_plaza_iii": {
+  "id": "patriots_plaza_iii",
+  "file": "patriots_plaza_iii.glb",
+  "bboxM": [
+   104.0,
+   43.5,
+   109.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   2.5,
+   -6.25
+  ],
+  "tris": 16,
+  "kb": 42
+ },
+ "pavilion_caf": {
+  "id": "pavilion_caf",
+  "file": "pavilion_caf.glb",
+  "bboxM": [
+   13.0,
+   7.0,
+   38.0
+  ],
+  "roofM": 7.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 21
+ },
+ "pepco_substation_117": {
+  "id": "pepco_substation_117",
+  "file": "pepco_substation_117.glb",
+  "bboxM": [
+   31.0,
+   16.5,
+   54.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 28
+ },
+ "philip_amsterdam_hall": {
+  "id": "philip_amsterdam_hall",
+  "file": "philip_amsterdam_hall.glb",
+  "bboxM": [
+   60.5,
+   35.5,
+   29.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 40,
+  "kb": 34
+ },
+ "phoenix_park_hotel": {
+  "id": "phoenix_park_hotel",
+  "file": "phoenix_park_hotel.glb",
+  "bboxM": [
+   36.0,
+   30.0,
+   27.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 35
+ },
+ "pier_house": {
+  "id": "pier_house",
+  "file": "pier_house.glb",
+  "bboxM": [
+   25.0,
+   10.0,
+   25.5
+  ],
+  "roofM": 10.0,
+  "originOffsetM": [
+   0.5,
+   0.25
+  ],
+  "tris": 13,
+  "kb": 28
+ },
+ "potomac_center_north": {
+  "id": "potomac_center_north",
+  "file": "potomac_center_north.glb",
+  "bboxM": [
+   52.0,
+   39.87,
+   87.0
+  ],
+  "roofM": 39.87,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 19,
+  "kb": 38
+ },
+ "potomac_center_south": {
+  "id": "potomac_center_south",
+  "file": "potomac_center_south.glb",
+  "bboxM": [
+   46.0,
+   39.87,
+   83.5
+  ],
+  "roofM": 39.87,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 28,
+  "kb": 36
+ },
+ "potomac_house": {
+  "id": "potomac_house",
+  "file": "potomac_house.glb",
+  "bboxM": [
+   27.0,
+   39.5,
+   38.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 28,
+  "kb": 36
+ },
+ "potomac_park_apartments": {
+  "id": "potomac_park_apartments",
+  "file": "potomac_park_apartments.glb",
+  "bboxM": [
+   42.5,
+   32.0,
+   47.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 58,
+  "kb": 41
+ },
+ "potomac_plaza_apartments": {
+  "id": "potomac_plaza_apartments",
+  "file": "potomac_plaza_apartments.glb",
+  "bboxM": [
+   82.5,
+   35.5,
+   85.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   3.75,
+   0.5
+  ],
+  "tris": 34,
+  "kb": 38
+ },
+ "presidents_guest_house": {
+  "id": "presidents_guest_house",
+  "file": "presidents_guest_house.glb",
+  "bboxM": [
+   16.99,
+   10.8,
+   15.41
+  ],
+  "roofM": 10.8,
+  "originOffsetM": [
+   -25.05,
+   4.28
+  ],
+  "tris": 28,
+  "kb": 25
+ },
+ "psychology_department": {
+  "id": "psychology_department",
+  "file": "psychology_department.glb",
+  "bboxM": [
+   15.5,
+   16.5,
+   40.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   -0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 29
+ },
+ "public_storage": {
+  "id": "public_storage",
+  "file": "public_storage.glb",
+  "bboxM": [
+   45.5,
+   35.5,
+   23.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 33
+ },
+ "randall_recreation_center": {
+  "id": "randall_recreation_center",
+  "file": "randall_recreation_center.glb",
+  "bboxM": [
+   22.0,
+   30.0,
+   35.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 28,
+  "kb": 33
+ },
+ "remington_executive_suites": {
+  "id": "remington_executive_suites",
+  "file": "remington_executive_suites.glb",
+  "bboxM": [
+   24.0,
+   35.5,
+   28.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 73,
+  "kb": 42
+ },
+ "renwick_gallery": {
+  "id": "renwick_gallery",
+  "file": "renwick_gallery.glb",
+  "bboxM": [
+   31.5,
+   9.0,
+   37.0
+  ],
+  "roofM": 9.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 28
+ },
+ "republican_national_committee_offices": {
+  "id": "republican_national_committee_offices",
+  "file": "republican_national_committee_offices.glb",
+  "bboxM": [
+   30.99,
+   18.0,
+   49.24
+  ],
+  "roofM": 18.0,
+  "originOffsetM": [
+   0.22,
+   -0.08
+  ],
+  "tris": 52,
+  "kb": 32
+ },
+ "residence_inn": {
+  "id": "residence_inn",
+  "file": "residence_inn.glb",
+  "bboxM": [
+   48.5,
+   47.0,
+   34.0
+  ],
+  "roofM": 47.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 64
+ },
+ "richard_wright_public_charter_school": {
+  "id": "richard_wright_public_charter_school",
+  "file": "richard_wright_public_charter_school.glb",
+  "bboxM": [
+   25.5,
+   24.5,
+   48.0
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 27
+ },
+ "riggs_national_bank": {
+  "id": "riggs_national_bank",
+  "file": "riggs_national_bank.glb",
+  "bboxM": [
+   25.5,
+   28.0,
+   39.5
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 33
+ },
+ "ross_hall": {
+  "id": "ross_hall",
+  "file": "ross_hall.glb",
+  "bboxM": [
+   81.5,
+   28.0,
+   88.0
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 106,
+  "kb": 41
+ },
+ "rubell_museum_dc": {
+  "id": "rubell_museum_dc",
+  "file": "rubell_museum_dc.glb",
+  "bboxM": [
+   26.0,
+   30.0,
+   19.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 35
+ },
+ "saint_josephs_on_capitol_hill": {
+  "id": "saint_josephs_on_capitol_hill",
+  "file": "saint_josephs_on_capitol_hill.glb",
+  "bboxM": [
+   47.0,
+   20.5,
+   23.0
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 27
+ },
+ "salamander_washington_dc": {
+  "id": "salamander_washington_dc",
+  "file": "salamander_washington_dc.glb",
+  "bboxM": [
+   97.0,
+   39.87,
+   79.5
+  ],
+  "roofM": 39.87,
+  "originOffsetM": [
+   -7.0,
+   10.25
+  ],
+  "tris": 100,
+  "kb": 47
+ },
+ "samson_hall": {
+  "id": "samson_hall",
+  "file": "samson_hall.glb",
+  "bboxM": [
+   23.0,
+   13.0,
+   16.0
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 26
+ },
+ "school_of_media_and_public_affairs": {
+  "id": "school_of_media_and_public_affairs",
+  "file": "school_of_media_and_public_affairs.glb",
+  "bboxM": [
+   50.0,
+   24.5,
+   30.0
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "school_without_walls_high_school": {
+  "id": "school_without_walls_high_school",
+  "file": "school_without_walls_high_school.glb",
+  "bboxM": [
+   43.0,
+   13.0,
+   40.0
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 52,
+  "kb": 24
+ },
+ "second_national_bank": {
+  "id": "second_national_bank",
+  "file": "second_national_bank.glb",
+  "bboxM": [
+   14.5,
+   30.0,
+   30.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 35
+ },
+ "securities_building": {
+  "id": "securities_building",
+  "file": "securities_building.glb",
+  "bboxM": [
+   41.0,
+   10.0,
+   8.0
+  ],
+  "roofM": 10.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 27
+ },
+ "seventy1hundred_capitol_yards": {
+  "id": "seventy1hundred_capitol_yards",
+  "file": "seventy1hundred_capitol_yards.glb",
+  "bboxM": [
+   107.5,
+   40.0,
+   77.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 202,
+  "kb": 57
+ },
+ "shakespeare_theatre_company": {
+  "id": "shakespeare_theatre_company",
+  "file": "shakespeare_theatre_company.glb",
+  "bboxM": [
+   42.5,
+   39.87,
+   48.0
+  ],
+  "roofM": 39.87,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 36
+ },
+ "shenkman_hall": {
+  "id": "shenkman_hall",
+  "file": "shenkman_hall.glb",
+  "bboxM": [
+   57.5,
+   39.5,
+   68.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 58,
+  "kb": 44
+ },
+ "sidney_r_yates_federal_building": {
+  "id": "sidney_r_yates_federal_building",
+  "file": "sidney_r_yates_federal_building.glb",
+  "bboxM": [
+   93.0,
+   20.5,
+   68.5
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 106,
+  "kb": 34
+ },
+ "smithsonian_institute_donald_w_reynolds": {
+  "id": "smithsonian_institute_donald_w_reynolds",
+  "file": "smithsonian_institute_donald_w_reynolds.glb",
+  "bboxM": [
+   135.5,
+   13.0,
+   93.5
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 106,
+  "kb": 34
+ },
+ "south_hall": {
+  "id": "south_hall",
+  "file": "south_hall.glb",
+  "bboxM": [
+   60.0,
+   39.5,
+   40.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 52,
+  "kb": 41
+ },
+ "southwest_health_center_unity_healthcare": {
+  "id": "southwest_health_center_unity_healthcare",
+  "file": "southwest_health_center_unity_healthcare.glb",
+  "bboxM": [
+   17.5,
+   30.0,
+   28.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 29
+ },
+ "southwest_neighborhood_library": {
+  "id": "southwest_neighborhood_library",
+  "file": "southwest_neighborhood_library.glb",
+  "bboxM": [
+   44.0,
+   30.0,
+   28.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 35
+ },
+ "southwest_substation": {
+  "id": "southwest_substation",
+  "file": "southwest_substation.glb",
+  "bboxM": [
+   48.5,
+   30.0,
+   20.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 31
+ },
+ "splash_car_wash": {
+  "id": "splash_car_wash",
+  "file": "splash_car_wash.glb",
+  "bboxM": [
+   16.0,
+   30.0,
+   47.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 40,
+  "kb": 37
+ },
+ "st_marys_court_housing_development_corpo": {
+  "id": "st_marys_court_housing_development_corpo",
+  "file": "st_marys_court_housing_development_corpo.glb",
+  "bboxM": [
+   21.5,
+   35.5,
+   44.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 34
+ },
+ "state_plaza_hotel": {
+  "id": "state_plaza_hotel",
+  "file": "state_plaza_hotel.glb",
+  "bboxM": [
+   19.38,
+   28.8,
+   120.28
+  ],
+  "roofM": 28.8,
+  "originOffsetM": [
+   2.36,
+   0.24
+  ],
+  "tris": 44,
+  "kb": 39
+ },
+ "statesman_apartments": {
+  "id": "statesman_apartments",
+  "file": "statesman_apartments.glb",
+  "bboxM": [
+   79.5,
+   35.5,
+   50.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 58,
+  "kb": 36
+ },
+ "station_house": {
+  "id": "station_house",
+  "file": "station_house.glb",
+  "bboxM": [
+   79.5,
+   32.0,
+   60.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 46,
+  "kb": 35
+ },
+ "stockton_hall": {
+  "id": "stockton_hall",
+  "file": "stockton_hall.glb",
+  "bboxM": [
+   21.0,
+   16.5,
+   33.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 29
+ },
+ "strong_hall": {
+  "id": "strong_hall",
+  "file": "strong_hall.glb",
+  "bboxM": [
+   13.0,
+   28.0,
+   40.0
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 34
+ },
+ "stuart_hall": {
+  "id": "stuart_hall",
+  "file": "stuart_hall.glb",
+  "bboxM": [
+   33.5,
+   16.5,
+   24.0
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 30
+ },
+ "superior_court_of_the_district_of_columb": {
+  "id": "superior_court_of_the_district_of_columb",
+  "file": "superior_court_of_the_district_of_columb.glb",
+  "bboxM": [
+   34.5,
+   13.0,
+   93.0
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 40,
+  "kb": 25
+ },
+ "superior_court_of_the_district_of_columb_b859": {
+  "id": "superior_court_of_the_district_of_columb_b859",
+  "file": "superior_court_of_the_district_of_columb_b859.glb",
+  "bboxM": [
+   34.5,
+   13.0,
+   92.5
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 40,
+  "kb": 32
+ },
+ "support_building": {
+  "id": "support_building",
+  "file": "support_building.glb",
+  "bboxM": [
+   46.0,
+   13.0,
+   19.5
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 40,
+  "kb": 31
+ },
+ "swartzell_rheem_and_hensey_building": {
+  "id": "swartzell_rheem_and_hensey_building",
+  "file": "swartzell_rheem_and_hensey_building.glb",
+  "bboxM": [
+   39.0,
+   10.0,
+   10.0
+  ],
+  "roofM": 10.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 24
+ },
+ "tariff_commission_building": {
+  "id": "tariff_commission_building",
+  "file": "tariff_commission_building.glb",
+  "bboxM": [
+   63.5,
+   16.5,
+   85.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 30
+ },
+ "tejjy_inc_building_information_modeling": {
+  "id": "tejjy_inc_building_information_modeling",
+  "file": "tejjy_inc_building_information_modeling.glb",
+  "bboxM": [
+   47.0,
+   36.57,
+   83.0
+  ],
+  "roofM": 36.57,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 40
+ },
+ "the_anthem_and_channel_apartments": {
+  "id": "the_anthem_and_channel_apartments",
+  "file": "the_anthem_and_channel_apartments.glb",
+  "bboxM": [
+   115.0,
+   20.5,
+   120.5
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   10.0,
+   -0.75
+  ],
+  "tris": 16,
+  "kb": 29
+ },
+ "the_banks": {
+  "id": "the_banks",
+  "file": "the_banks.glb",
+  "bboxM": [
+   73.0,
+   43.5,
+   64.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   -3.0,
+   7.25
+  ],
+  "tris": 25,
+  "kb": 37
+ },
+ "the_dakota": {
+  "id": "the_dakota",
+  "file": "the_dakota.glb",
+  "bboxM": [
+   22.5,
+   39.5,
+   30.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 52,
+  "kb": 41
+ },
+ "the_esquire_on_fifth": {
+  "id": "the_esquire_on_fifth",
+  "file": "the_esquire_on_fifth.glb",
+  "bboxM": [
+   22.5,
+   40.69,
+   86.0
+  ],
+  "roofM": 40.69,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 37
+ },
+ "the_gallup_building": {
+  "id": "the_gallup_building",
+  "file": "the_gallup_building.glb",
+  "bboxM": [
+   40.0,
+   32.0,
+   35.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 16,
+  "kb": 31
+ },
+ "the_garrett": {
+  "id": "the_garrett",
+  "file": "the_garrett.glb",
+  "bboxM": [
+   44.5,
+   40.0,
+   112.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.75,
+   -0.0
+  ],
+  "tris": 22,
+  "kb": 38
+ },
+ "the_heritage_foundation": {
+  "id": "the_heritage_foundation",
+  "file": "the_heritage_foundation.glb",
+  "bboxM": [
+   34.0,
+   32.0,
+   42.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   -4.5,
+   0.75
+  ],
+  "tris": 34,
+  "kb": 33
+ },
+ "the_homer_building": {
+  "id": "the_homer_building",
+  "file": "the_homer_building.glb",
+  "bboxM": [
+   52.5,
+   43.5,
+   79.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 40
+ },
+ "the_monocle": {
+  "id": "the_monocle",
+  "file": "the_monocle.glb",
+  "bboxM": [
+   13.5,
+   10.0,
+   32.0
+  ],
+  "roofM": 10.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 29
+ },
+ "the_montana": {
+  "id": "the_montana",
+  "file": "the_montana.glb",
+  "bboxM": [
+   27.5,
+   13.0,
+   16.0
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 30
+ },
+ "the_portals_i": {
+  "id": "the_portals_i",
+  "file": "the_portals_i.glb",
+  "bboxM": [
+   82.5,
+   28.99,
+   138.0
+  ],
+  "roofM": 28.99,
+  "originOffsetM": [
+   9.25,
+   5.5
+  ],
+  "tris": 61,
+  "kb": 38
+ },
+ "the_portals_ii": {
+  "id": "the_portals_ii",
+  "file": "the_portals_ii.glb",
+  "bboxM": [
+   97.5,
+   28.99,
+   94.5
+  ],
+  "roofM": 28.99,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 19,
+  "kb": 31
+ },
+ "the_portals_ii_b500": {
+  "id": "the_portals_ii_b500",
+  "file": "the_portals_ii_b500.glb",
+  "bboxM": [
+   46.0,
+   28.99,
+   31.0
+  ],
+  "roofM": 28.99,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 34,
+  "kb": 35
+ },
+ "the_portals_iii": {
+  "id": "the_portals_iii",
+  "file": "the_portals_iii.glb",
+  "bboxM": [
+   133.0,
+   36.24,
+   51.0
+  ],
+  "roofM": 36.24,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 40,
+  "kb": 35
+ },
+ "the_residences_at_citycenter": {
+  "id": "the_residences_at_citycenter",
+  "file": "the_residences_at_citycenter.glb",
+  "bboxM": [
+   60.84,
+   39.87,
+   32.96
+  ],
+  "roofM": 39.87,
+  "originOffsetM": [
+   -0.12,
+   4.52
+  ],
+  "tris": 28,
+  "kb": 40
+ },
+ "the_royal_sonesta": {
+  "id": "the_royal_sonesta",
+  "file": "the_royal_sonesta.glb",
+  "bboxM": [
+   101.5,
+   39.5,
+   63.5
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.25,
+   0.75
+  ],
+  "tris": 13,
+  "kb": 32
+ },
+ "the_tides": {
+  "id": "the_tides",
+  "file": "the_tides.glb",
+  "bboxM": [
+   89.5,
+   40.0,
+   100.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   2.25,
+   -0.0
+  ],
+  "tris": 25,
+  "kb": 32
+ },
+ "the_victor_building": {
+  "id": "the_victor_building",
+  "file": "the_victor_building.glb",
+  "bboxM": [
+   52.0,
+   33.53,
+   64.0
+  ],
+  "roofM": 33.53,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 36
+ },
+ "the_washington_building": {
+  "id": "the_washington_building",
+  "file": "the_washington_building.glb",
+  "bboxM": [
+   66.5,
+   35.5,
+   44.0
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   -0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 38
+ },
+ "the_west_wing": {
+  "id": "the_west_wing",
+  "file": "the_west_wing.glb",
+  "bboxM": [
+   45.7,
+   10.0,
+   41.12
+  ],
+  "roofM": 10.0,
+  "originOffsetM": [
+   0.1,
+   -0.07
+  ],
+  "tris": 161,
+  "kb": 33
+ },
+ "the_westerly": {
+  "id": "the_westerly",
+  "file": "the_westerly.glb",
+  "bboxM": [
+   92.0,
+   43.5,
+   47.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 43
+ },
+ "the_westory": {
+  "id": "the_westory",
+  "file": "the_westory.glb",
+  "bboxM": [
+   34.5,
+   43.5,
+   53.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 34
+ },
+ "the_york": {
+  "id": "the_york",
+  "file": "the_york.glb",
+  "bboxM": [
+   40.5,
+   32.0,
+   28.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 34,
+  "kb": 39
+ },
+ "theatre_and_dance_studio": {
+  "id": "theatre_and_dance_studio",
+  "file": "theatre_and_dance_studio.glb",
+  "bboxM": [
+   15.0,
+   10.0,
+   24.5
+  ],
+  "roofM": 10.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 28
+ },
+ "thompson_markward_hall": {
+  "id": "thompson_markward_hall",
+  "file": "thompson_markward_hall.glb",
+  "bboxM": [
+   37.0,
+   20.5,
+   50.5
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 34,
+  "kb": 31
+ },
+ "thurgood_marshall_federal_judiciary_buil": {
+  "id": "thurgood_marshall_federal_judiciary_buil",
+  "file": "thurgood_marshall_federal_judiciary_buil.glb",
+  "bboxM": [
+   91.5,
+   9.0,
+   134.5
+  ],
+  "roofM": 9.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 31,
+  "kb": 29
+ },
+ "tompkins_hall": {
+  "id": "tompkins_hall",
+  "file": "tompkins_hall.glb",
+  "bboxM": [
+   20.0,
+   16.5,
+   53.0
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.5,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 30
+ },
+ "town_square_towers": {
+  "id": "town_square_towers",
+  "file": "town_square_towers.glb",
+  "bboxM": [
+   24.5,
+   35.5,
+   179.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 22,
+  "kb": 34
+ },
+ "townhouse_row": {
+  "id": "townhouse_row",
+  "file": "townhouse_row.glb",
+  "bboxM": [
+   20.0,
+   16.5,
+   78.5
+  ],
+  "roofM": 16.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 85,
+  "kb": 37
+ },
+ "two_citycenter": {
+  "id": "two_citycenter",
+  "file": "two_citycenter.glb",
+  "bboxM": [
+   60.5,
+   43.5,
+   39.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 33
+ },
+ "u_s_bureau_of_engraving_and_printing": {
+  "id": "u_s_bureau_of_engraving_and_printing",
+  "file": "u_s_bureau_of_engraving_and_printing.glb",
+  "bboxM": [
+   160.28,
+   28.8,
+   77.28
+  ],
+  "roofM": 28.8,
+  "originOffsetM": [
+   -0.17,
+   0.23
+  ],
+  "tris": 142,
+  "kb": 47
+ },
+ "u_s_department_of_energy": {
+  "id": "u_s_department_of_energy",
+  "file": "u_s_department_of_energy.glb",
+  "bboxM": [
+   46.5,
+   28.5,
+   85.0
+  ],
+  "roofM": 28.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 36
+ },
+ "u_s_department_of_health_and_human_servi": {
+  "id": "u_s_department_of_health_and_human_servi",
+  "file": "u_s_department_of_health_and_human_servi.glb",
+  "bboxM": [
+   102.5,
+   35.5,
+   95.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 82,
+  "kb": 38
+ },
+ "u_s_department_of_housing_and_urban_deve": {
+  "id": "u_s_department_of_housing_and_urban_deve",
+  "file": "u_s_department_of_housing_and_urban_deve.glb",
+  "bboxM": [
+   117.5,
+   39.5,
+   178.0
+  ],
+  "roofM": 39.5,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 145,
+  "kb": 44
+ },
+ "udc_community_college": {
+  "id": "udc_community_college",
+  "file": "udc_community_college.glb",
+  "bboxM": [
+   24.5,
+   35.5,
+   18.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 31
+ },
+ "union_station_parking_garage": {
+  "id": "union_station_parking_garage",
+  "file": "union_station_parking_garage.glb",
+  "bboxM": [
+   152.5,
+   40.0,
+   198.0
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   -0.75,
+   2.0
+  ],
+  "tris": 28,
+  "kb": 40
+ },
+ "union_trust_building": {
+  "id": "union_trust_building",
+  "file": "union_trust_building.glb",
+  "bboxM": [
+   44.0,
+   43.5,
+   48.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 35
+ },
+ "united_methodist_building": {
+  "id": "united_methodist_building",
+  "file": "united_methodist_building.glb",
+  "bboxM": [
+   37.0,
+   20.5,
+   39.0
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   7.5,
+   4.5
+  ],
+  "tris": 31,
+  "kb": 34
+ },
+ "united_states_capitol_police_headquarter": {
+  "id": "united_states_capitol_police_headquarter",
+  "file": "united_states_capitol_police_headquarter.glb",
+  "bboxM": [
+   28.0,
+   28.0,
+   51.0
+  ],
+  "roofM": 28.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 35
+ },
+ "united_states_capitol_police_vehicle_mai": {
+  "id": "united_states_capitol_police_vehicle_mai",
+  "file": "united_states_capitol_police_vehicle_mai.glb",
+  "bboxM": [
+   68.0,
+   40.0,
+   32.5
+  ],
+  "roofM": 40.0,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 13,
+  "kb": 35
+ },
+ "united_states_court_of_military_appeals": {
+  "id": "united_states_court_of_military_appeals",
+  "file": "united_states_court_of_military_appeals.glb",
+  "bboxM": [
+   32.0,
+   26.0,
+   42.0
+  ],
+  "roofM": 26.0,
+  "originOffsetM": [
+   0.5,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 33
+ },
+ "united_unions": {
+  "id": "united_unions",
+  "file": "united_unions.glb",
+  "bboxM": [
+   55.5,
+   32.0,
+   36.5
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.25,
+   -0.25
+  ],
+  "tris": 34,
+  "kb": 32
+ },
+ "university_student_center": {
+  "id": "university_student_center",
+  "file": "university_student_center.glb",
+  "bboxM": [
+   67.5,
+   20.5,
+   89.5
+  ],
+  "roofM": 20.5,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 70,
+  "kb": 32
+ },
+ "us_international_trade_commission": {
+  "id": "us_international_trade_commission",
+  "file": "us_international_trade_commission.glb",
+  "bboxM": [
+   98.0,
+   32.61,
+   31.5
+  ],
+  "roofM": 32.61,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 40,
+  "kb": 40
+ },
+ "us_postal_service_headquarters": {
+  "id": "us_postal_service_headquarters",
+  "file": "us_postal_service_headquarters.glb",
+  "bboxM": [
+   34.0,
+   47.12,
+   169.5
+  ],
+  "roofM": 47.12,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 53
+ },
+ "us_secret_service_headquarters": {
+  "id": "us_secret_service_headquarters",
+  "file": "us_secret_service_headquarters.glb",
+  "bboxM": [
+   79.5,
+   35.5,
+   64.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 16,
+  "kb": 41
+ },
+ "velocity_condominiums": {
+  "id": "velocity_condominiums",
+  "file": "velocity_condominiums.glb",
+  "bboxM": [
+   71.0,
+   54.5,
+   31.5
+  ],
+  "roofM": 54.5,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 58,
+  "kb": 57
+ },
+ "vfw_building": {
+  "id": "vfw_building",
+  "file": "vfw_building.glb",
+  "bboxM": [
+   28.0,
+   18.5,
+   39.5
+  ],
+  "roofM": 18.5,
+  "originOffsetM": [
+   1.5,
+   -0.75
+  ],
+  "tris": 34,
+  "kb": 33
+ },
+ "vio_condominium_and_incanto_apartments": {
+  "id": "vio_condominium_and_incanto_apartments",
+  "file": "vio_condominium_and_incanto_apartments.glb",
+  "bboxM": [
+   89.0,
+   47.12,
+   97.5
+  ],
+  "roofM": 47.12,
+  "originOffsetM": [
+   4.5,
+   -0.75
+  ],
+  "tris": 34,
+  "kb": 55
+ },
+ "visitor_screening_center": {
+  "id": "visitor_screening_center",
+  "file": "visitor_screening_center.glb",
+  "bboxM": [
+   48.0,
+   5.5,
+   41.5
+  ],
+  "roofM": 5.5,
+  "originOffsetM": [
+   -1.5,
+   -4.75
+  ],
+  "tris": 70,
+  "kb": 30
+ },
+ "w_b_hibbs_and_company_building": {
+  "id": "w_b_hibbs_and_company_building",
+  "file": "w_b_hibbs_and_company_building.glb",
+  "bboxM": [
+   34.0,
+   30.0,
+   13.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 10,
+  "kb": 29
+ },
+ "wah_luck_house": {
+  "id": "wah_luck_house",
+  "file": "wah_luck_house.glb",
+  "bboxM": [
+   26.0,
+   30.0,
+   62.5
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 30
+ },
+ "walker_building": {
+  "id": "walker_building",
+  "file": "walker_building.glb",
+  "bboxM": [
+   43.5,
+   30.0,
+   15.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 30
+ },
+ "warder_building": {
+  "id": "warder_building",
+  "file": "warder_building.glb",
+  "bboxM": [
+   16.0,
+   24.5,
+   37.0
+  ],
+  "roofM": 24.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 34
+ },
+ "washington_marina": {
+  "id": "washington_marina",
+  "file": "washington_marina.glb",
+  "bboxM": [
+   40.0,
+   29.0,
+   40.0
+  ],
+  "roofM": 29.0,
+  "originOffsetM": [
+   0.0,
+   -3.5
+  ],
+  "tris": 16,
+  "kb": 30
+ },
+ "washington_marriott_at_metro_center": {
+  "id": "washington_marriott_at_metro_center",
+  "file": "washington_marriott_at_metro_center.glb",
+  "bboxM": [
+   61.5,
+   51.0,
+   73.5
+  ],
+  "roofM": 51.0,
+  "originOffsetM": [
+   -0.25,
+   -0.25
+  ],
+  "tris": 22,
+  "kb": 67
+ },
+ "washington_office_center": {
+  "id": "washington_office_center",
+  "file": "washington_office_center.glb",
+  "bboxM": [
+   66.5,
+   32.0,
+   85.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 33
+ },
+ "washington_sports_club": {
+  "id": "washington_sports_club",
+  "file": "washington_sports_club.glb",
+  "bboxM": [
+   17.0,
+   13.0,
+   36.0
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 32
+ },
+ "waterfront_centre": {
+  "id": "waterfront_centre",
+  "file": "waterfront_centre.glb",
+  "bboxM": [
+   57.5,
+   13.0,
+   86.0
+  ],
+  "roofM": 13.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 70,
+  "kb": 28
+ },
+ "waterfront_tower": {
+  "id": "waterfront_tower",
+  "file": "waterfront_tower.glb",
+  "bboxM": [
+   61.5,
+   35.5,
+   18.5
+  ],
+  "roofM": 35.5,
+  "originOffsetM": [
+   0.25,
+   0.25
+  ],
+  "tris": 10,
+  "kb": 37
+ },
+ "west_colonnade": {
+  "id": "west_colonnade",
+  "file": "west_colonnade.glb",
+  "bboxM": [
+   38.0,
+   7.0,
+   18.0
+  ],
+  "roofM": 7.0,
+  "originOffsetM": [
+   0.0,
+   0.5
+  ],
+  "tris": 28,
+  "kb": 28
+ },
+ "wilbur_j_cohen_building": {
+  "id": "wilbur_j_cohen_building",
+  "file": "wilbur_j_cohen_building.glb",
+  "bboxM": [
+   165.6,
+   21.76,
+   102.2
+  ],
+  "roofM": 21.76,
+  "originOffsetM": [
+   -0.06,
+   -0.19
+  ],
+  "tris": 58,
+  "kb": 32
+ },
+ "woodward_and_lothrop_building": {
+  "id": "woodward_and_lothrop_building",
+  "file": "woodward_and_lothrop_building.glb",
+  "bboxM": [
+   62.0,
+   36.24,
+   79.5
+  ],
+  "roofM": 36.24,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 16,
+  "kb": 32
+ },
+ "woodward_building": {
+  "id": "woodward_building",
+  "file": "woodward_building.glb",
+  "bboxM": [
+   48.0,
+   43.5,
+   41.0
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 16,
+  "kb": 39
+ },
+ "woolly_mamoth_theatre_company": {
+  "id": "woolly_mamoth_theatre_company",
+  "file": "woolly_mamoth_theatre_company.glb",
+  "bboxM": [
+   19.0,
+   30.0,
+   24.0
+  ],
+  "roofM": 30.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 36
+ },
+ "world_bank_g_building": {
+  "id": "world_bank_g_building",
+  "file": "world_bank_g_building.glb",
+  "bboxM": [
+   57.0,
+   32.0,
+   78.0
+  ],
+  "roofM": 32.0,
+  "originOffsetM": [
+   0.0,
+   -0.0
+  ],
+  "tris": 28,
+  "kb": 32
+ },
+ "world_bank_j_building": {
+  "id": "world_bank_j_building",
+  "file": "world_bank_j_building.glb",
+  "bboxM": [
+   48.0,
+   43.5,
+   98.5
+  ],
+  "roofM": 43.5,
+  "originOffsetM": [
+   0.0,
+   0.25
+  ],
+  "tris": 28,
+  "kb": 38
+ },
+ "world_bank_mc_building": {
+  "id": "world_bank_mc_building",
+  "file": "world_bank_mc_building.glb",
+  "bboxM": [
+   122.5,
+   51.0,
+   113.0
+  ],
+  "roofM": 51.0,
+  "originOffsetM": [
+   0.25,
+   -0.0
+  ],
+  "tris": 73,
+  "kb": 66
+ },
+ "yotel_washington_dc": {
+  "id": "yotel_washington_dc",
+  "file": "yotel_washington_dc.glb",
+  "bboxM": [
+   47.0,
+   36.0,
+   73.0
+  ],
+  "roofM": 36.0,
+  "originOffsetM": [
+   -8.0,
+   -0.0
+  ],
+  "tris": 10,
+  "kb": 31
+ }
+}

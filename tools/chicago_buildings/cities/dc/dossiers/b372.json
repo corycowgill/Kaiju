@@ -1,0 +1,53 @@
+{
+ "building": "b372",
+ "name": "The Gallup Building",
+ "osmRef": "way/48041615",
+ "layout": {
+  "xz": [
+   97.9,
+   -216.5
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    20.0,
+    -18.0
+   ],
+   [
+    -19.5,
+    -17.0
+   ],
+   [
+    -20.0,
+    5.5
+   ],
+   [
+    -9.5,
+    5.5
+   ],
+   [
+    -10.0,
+    17.5
+   ],
+   [
+    20.0,
+    17.5
+   ]
+  ],
+  "areaM2": 1271
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Gallup Building",
+  "addr:housenumber": "901",
+  "addr:street": "F Street Northwest",
+  "building": "yes",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

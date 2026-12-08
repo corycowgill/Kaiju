@@ -1,0 +1,43 @@
+{
+ "building": "b477",
+ "name": "",
+ "osmRef": "way/67260134",
+ "layout": {
+  "xz": [
+   379.8,
+   238.2
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(46 m) clamped 7-30 m",
+  "footprint": [
+   [
+    9.5,
+    20.0
+   ],
+   [
+    9.5,
+    -19.5
+   ],
+   [
+    -9.0,
+    -20.0
+   ],
+   [
+    -9.5,
+    20.0
+   ]
+  ],
+  "areaM2": 745
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "37",
+  "addr:street": "L Street Southeast",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

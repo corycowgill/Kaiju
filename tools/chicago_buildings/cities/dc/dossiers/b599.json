@@ -1,0 +1,79 @@
+{
+ "building": "b599",
+ "name": "",
+ "osmRef": "way/1275717770",
+ "layout": {
+  "xz": [
+   171.2,
+   -200.8
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -4.5,
+    15.5
+   ],
+   [
+    3.5,
+    15.5
+   ],
+   [
+    3.5,
+    -4.5
+   ],
+   [
+    4.5,
+    -4.5
+   ],
+   [
+    4.5,
+    -12.5
+   ],
+   [
+    1.5,
+    -15.0
+   ],
+   [
+    -4.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 251
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "600",
+  "addr:street": "F Street Northwest",
+  "building": "yes",
+  "building:levels": "5",
+  "wikidata": "Q7102321",
+  "wikipedia": "en:Oriental Building Association No. 6 Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7102321",
+  "label": "Oriental Building Association No. 6 Building",
+  "description": "bank building in Washington, D.C., United States of America",
+  "style": [
+   "Renaissance Revival architecture"
+  ],
+  "images": [
+   "Oriental Building Association No. 6 Building.jpg"
+  ],
+  "commonsCategory": "Oriental Building Association",
+  "enwiki": "Oriental Building Association No. 6 Building"
+ },
+ "wikipedia": {
+  "title": "Oriental Building Association No. 6 Building",
+  "infoboxImage": "Oriental Building Association No. 6 Building.jpg",
+  "infobox": {
+   "architect": "Albert Goehner"
+  },
+  "lead": "The Oriental Building Association No. 6 Building is a historic building, located at 600 F Street, Northwest Washington, D.C. in the Penn Quarter neighborhood."
+ },
+ "heights": {
+  "layout": 20.5
+ }
+}

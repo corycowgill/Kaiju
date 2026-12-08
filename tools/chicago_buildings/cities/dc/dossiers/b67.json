@@ -1,0 +1,44 @@
+{
+ "building": "b67",
+ "name": "Hospitality Public Charter School",
+ "osmRef": "way/48041308",
+ "layout": {
+  "xz": [
+   117.3,
+   -155.5
+  ],
+  "heightM": 51.0,
+  "levels": 13,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -10.0,
+    -15.0
+   ],
+   [
+    -10.0,
+    15.0
+   ],
+   [
+    10.0,
+    15.5
+   ],
+   [
+    10.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 613
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hospitality Public Charter School",
+  "building": "yes",
+  "building:levels": "13",
+  "amenity": "school"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 51.0
+ }
+}

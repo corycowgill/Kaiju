@@ -1,0 +1,82 @@
+{
+ "id": "the_portals_ii_b500",
+ "building": "b500",
+ "name": "The Portals II",
+ "address": "",
+ "replaces": [
+  "b500"
+ ],
+ "heightM": 28.99,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#a89e90",
+  "glass": "#37424a",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     21.5,
+     -14.0
+    ],
+    [
+     18.5,
+     -15.5
+    ],
+    [
+     15.5,
+     -15.5
+    ],
+    [
+     11.5,
+     -12.0
+    ],
+    [
+     10.5,
+     -13.5
+    ],
+    [
+     -23.0,
+     -1.5
+    ],
+    [
+     -23.0,
+     15.5
+    ],
+    [
+     21.0,
+     15.0
+    ],
+    [
+     23.0,
+     14.0
+    ],
+    [
+     23.0,
+     -4.0
+    ],
+    [
+     21.5,
+     -6.0
+    ],
+    [
+     23.0,
+     -9.0
+    ]
+   ],
+   "min": 0,
+   "top": 28.99
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040434"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

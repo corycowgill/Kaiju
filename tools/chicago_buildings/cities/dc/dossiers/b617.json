@@ -1,0 +1,78 @@
+{
+ "building": "b617",
+ "name": "525 Water",
+ "osmRef": "way/67255079",
+ "layout": {
+  "xz": [
+   167.1,
+   265.8
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    21.0,
+    18.5
+   ],
+   [
+    26.0,
+    14.0
+   ],
+   [
+    29.5,
+    7.0
+   ],
+   [
+    31.0,
+    -10.0
+   ],
+   [
+    31.0,
+    -27.0
+   ],
+   [
+    -28.5,
+    -26.5
+   ],
+   [
+    -28.0,
+    17.5
+   ],
+   [
+    -31.0,
+    24.5
+   ],
+   [
+    -23.5,
+    27.0
+   ],
+   [
+    -22.5,
+    25.0
+   ],
+   [
+    -1.5,
+    25.5
+   ],
+   [
+    12.5,
+    23.0
+   ]
+  ],
+  "areaM2": 2907
+ },
+ "podiums": [],
+ "osm": {
+  "name": "525 Water",
+  "addr:housenumber": "525",
+  "addr:street": "Water Street Southwest",
+  "building": "apartments",
+  "height": "18.12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.0,
+  "osm": 18.12
+ }
+}

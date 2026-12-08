@@ -1,0 +1,62 @@
+{
+ "building": "b54",
+ "name": "1331 Maryland",
+ "osmRef": "way/926399745",
+ "layout": {
+  "xz": [
+   -20.8,
+   86.3
+  ],
+  "heightM": 54.5,
+  "levels": 14,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -44.5,
+    -54.5
+   ],
+   [
+    -45.5,
+    23.0
+   ],
+   [
+    -39.5,
+    23.0
+   ],
+   [
+    -39.5,
+    26.5
+   ],
+   [
+    25.5,
+    6.0
+   ],
+   [
+    28.0,
+    11.5
+   ],
+   [
+    63.0,
+    -1.0
+   ],
+   [
+    65.5,
+    -17.5
+   ]
+  ],
+  "areaM2": 5352
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1331 Maryland",
+  "addr:housenumber": "1331",
+  "addr:street": "Maryland Avenue Southwest",
+  "building": "apartments",
+  "building:levels": "14",
+  "architect": "Robert A.M. Stern"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 54.5
+ }
+}

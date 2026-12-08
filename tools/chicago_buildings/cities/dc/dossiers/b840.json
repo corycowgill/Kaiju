@@ -1,0 +1,150 @@
+{
+ "building": "b840",
+ "name": "Saint Peter's Catholic Church",
+ "osmRef": "way/48039359",
+ "layout": {
+  "xz": [
+   451.8,
+   48.4
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(13 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -9.5,
+    14.5
+   ],
+   [
+    -9.5,
+    9.0
+   ],
+   [
+    17.0,
+    9.0
+   ],
+   [
+    18.0,
+    11.0
+   ],
+   [
+    20.5,
+    10.5
+   ],
+   [
+    21.5,
+    9.0
+   ],
+   [
+    22.0,
+    4.0
+   ],
+   [
+    22.0,
+    -12.0
+   ],
+   [
+    19.5,
+    -13.0
+   ],
+   [
+    18.0,
+    -12.0
+   ],
+   [
+    -9.5,
+    -12.5
+   ],
+   [
+    -9.5,
+    -14.5
+   ],
+   [
+    -14.5,
+    -14.5
+   ],
+   [
+    -14.5,
+    -12.5
+   ],
+   [
+    -17.5,
+    -10.0
+   ],
+   [
+    -17.0,
+    -7.0
+   ],
+   [
+    -20.0,
+    -5.5
+   ],
+   [
+    -21.0,
+    -3.5
+   ],
+   [
+    -21.0,
+    0.0
+   ],
+   [
+    -20.0,
+    2.0
+   ],
+   [
+    -21.5,
+    4.0
+   ],
+   [
+    -22.0,
+    12.5
+   ],
+   [
+    -20.0,
+    12.5
+   ],
+   [
+    -20.0,
+    14.5
+   ]
+  ],
+  "areaM2": 970
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Saint Peter's Catholic Church",
+  "addr:housenumber": "301",
+  "addr:street": "2nd Street Southeast",
+  "building": "church",
+  "wikidata": "Q54196070",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q54196070",
+  "label": "St. Peter's Church",
+  "description": "Catholic church in Capitol Hill neighborhood of Washington, D.C.",
+  "year": "1820",
+  "material": [
+   "marble",
+   "granite"
+  ],
+  "images": [
+   "St. Peter's on Capitol Hill.JPG"
+  ],
+  "commonsCategory": "St. Peter's on Capitol Hill (Washington, D.C.)",
+  "enwiki": "St. Peter's Church (Washington, D.C.)"
+ },
+ "wikipedia": {
+  "title": "St. Peter's Church (Washington, D.C.)",
+  "infoboxImage": "Saint Peter's Church on Capitol Hill.jpg",
+  "lead": "St. Peter's Church, also referred to as St. Peter's on Capitol Hill, is a Catholic church on Capitol Hill in Washington, D.C., within the Archdiocese of Washington. Founded in 1820, St. Peter's was the second oldest Catholic parish in the City of Washington (but not the District of Columbia). The church was originally constructed in 1889. However, it was destroyed by a fire in 1940 and rebuilt. Its motto is, \"To be a tangible manifestation of Christ in the community.\"\n\nThe church's proximity to the United States Capitol Building attracts many members of Congress and congressional staffers, and its location on the House side of the Capitol has made it commonly known as the House church, while its counterpart on the Senate side, St. Joseph's, is known as the Senate church.",
+  "sections": {
+   "Original church building": "St. Peter's Church was founded in 1821 to serve a growing Catholic population in Washington. As it grew, the first Catholic church in the city, St. Patrick's Church, became increasingly distant from many parishioners, especially for those east of the Anacostia River. As a result, plans for the construction of a second Catholic church in the City of Washington date to as early as 1801, when John Carroll, Bishop of Baltimore, requested President Thomas Jefferson's permission to construct a church on South Capitol Street between N and O Streets. The territory of the parish, which was intended to primarily serve residents of the Navy Yard, Washington Arsenal, and Capitol Hill, originally comprised the area between Tiber Creek and the Navy Yard, and the Washington City Canal and the eastern border of the District of Columbia.\nIn May 1820, a committee of nine influential Catholics, including William Leigh Brent, William Matthews, James Hoban, and Daniel Carroll as chairman, was convened to raise funds for the construction of a church. In order to facilitate contributions, Archbishop Ambrose Maréchal appointed a pastor for the church and canonically established the parish in 1820. On September 3, 1821, James F. M. Lucas was made pastor of St. Peter's. Daniel Carroll donated three lots of land on Capitol Hill, which were complemented by an additional three, on which the original church building was built in 1821. Matthews was particularly consumed with combatting the lay trusteesism ",
+   "New church building": "During the next pastorate of Monsignor James O'Brien, who began in 1888, the demolition of the church began in 1889. The foundation of the building was dedicated by Cardinal James Gibbons on November 23, 1890. Within the year, the building was sufficiently complete to allow Mass to be said in the church on Christmas day. By the end of 1889, the building made of granite and marble quarried in Maryland was complete, with its spire rising to 140 feet and the nave seating 950 people. It was outfitted with French glass windows. In 1901, the rectory was rebuilt under O'Brien to provide for more comfortable living conditions. O'Brien retired in December 1922 and was succeeded by Eugene J. Connelly as pastor in 1922, previously the chancellor to the archbishop. A new school was built in 1923 and again in the 1930s due to overcrowding.\nOn the morning of March 17, 1940, the church building was destroyed by a five-alarm fire, which was caused by a spark from a blowtorch being used to remove paint from the windows of the clerestory. Assistant priests Charles W. Nelson and Frances E. Sullivan rushed to remove the Eucharistic vessels from the building. Following the fire, the nearby Foundry United Methodist Church took up a collection of its parishioners to assist St. Peter's. Likewise, the Lutheran Church of the Reformation and St. Mark's Episcopal Church offered to allow the priests of St. Peter's to celebrate Mass there, though these offers were not taken up.\nThe church began to be rebu"
+  }
+ },
+ "heights": {
+  "layout": 13.0
+ }
+}

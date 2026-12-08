@@ -1,0 +1,99 @@
+{
+ "building": "b586",
+ "name": "Office of the United States Trade Representative",
+ "osmRef": "way/65780843",
+ "layout": {
+  "xz": [
+   -173.7,
+   -213.0
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    33.0,
+    -16.0
+   ],
+   [
+    17.5,
+    -16.0
+   ],
+   [
+    17.5,
+    -9.5
+   ],
+   [
+    13.0,
+    -9.5
+   ],
+   [
+    13.0,
+    -15.5
+   ],
+   [
+    11.0,
+    -15.5
+   ],
+   [
+    5.0,
+    -10.0
+   ],
+   [
+    -31.5,
+    -9.5
+   ],
+   [
+    -31.5,
+    -1.0
+   ],
+   [
+    -32.5,
+    -1.0
+   ],
+   [
+    -32.5,
+    16.0
+   ],
+   [
+    33.0,
+    16.0
+   ]
+  ],
+  "areaM2": 1803
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Office of the United States Trade Representative",
+  "addr:housenumber": "600",
+  "addr:street": "17th Street Northwest",
+  "building": "yes",
+  "building:levels": "5",
+  "wikidata": "Q8024105"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q8024105",
+  "label": "Winder Building",
+  "description": "office building in Washington, D.C., on the National Register of Historic Places",
+  "style": [
+   "Federal architecture"
+  ],
+  "images": [
+   "Winder Building - Washington, D.C.jpg"
+  ],
+  "commonsCategory": "Winder Building",
+  "enwiki": "Winder Building"
+ },
+ "wikipedia": {
+  "title": "Winder Building",
+  "infoboxImage": "Winder Building - Washington, D.C.jpg",
+  "infobox": {
+   "architect": "Richard A. Gilpin"
+  },
+  "lead": "The Winder Building is an office building in Washington, D.C., just west of the White House.\nIt is located at 604 17th Street, Northwest, Washington, D.C."
+ },
+ "heights": {
+  "layout": 20.5
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "building": "b354",
+ "name": "Lafayette Hall",
+ "osmRef": "way/66409312",
+ "layout": {
+  "xz": [
+   -292.8,
+   -274.4
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -8.0,
+    -8.5
+   ],
+   [
+    -5.0,
+    -8.5
+   ],
+   [
+    -5.0,
+    9.5
+   ],
+   [
+    -4.0,
+    10.5
+   ],
+   [
+    6.0,
+    9.5
+   ],
+   [
+    6.0,
+    10.5
+   ],
+   [
+    8.0,
+    10.0
+   ],
+   [
+    8.0,
+    -10.0
+   ],
+   [
+    -8.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 265
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Lafayette Hall",
+  "addr:housenumber": "2100",
+  "addr:street": "I Street Northwest",
+  "building": "dormitory",
+  "building:levels": "8",
+  "start_date": "1926",
+  "website": "https://living.gwu.edu/lafayette-hall",
+  "amenity": "student_accommodation"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

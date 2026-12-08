@@ -1,0 +1,92 @@
+{
+ "building": "b348",
+ "name": "Jacqueline Bouvier Kennedy Onassis Hall",
+ "osmRef": "way/66409195",
+ "layout": {
+  "xz": [
+   -343.3,
+   -273.2
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -13.0,
+    -16.0
+   ],
+   [
+    -13.5,
+    13.5
+   ],
+   [
+    -12.5,
+    13.5
+   ],
+   [
+    -12.5,
+    15.5
+   ],
+   [
+    1.0,
+    15.5
+   ],
+   [
+    1.0,
+    12.0
+   ],
+   [
+    5.0,
+    12.0
+   ],
+   [
+    5.0,
+    -7.5
+   ],
+   [
+    13.0,
+    -7.5
+   ],
+   [
+    13.0,
+    -16.0
+   ]
+  ],
+  "areaM2": 627
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Jacqueline Bouvier Kennedy Onassis Hall",
+  "building": "university",
+  "building:levels": "8",
+  "wikidata": "Q6120060",
+  "website": "https://living.gwu.edu/residence-halls"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6120060",
+  "label": "Jacqueline Bouvier Kennedy Onassis Hall",
+  "description": null,
+  "architect": [
+   "Robert O. Scholz"
+  ],
+  "style": [
+   "Art Deco architecture"
+  ],
+  "images": [
+   "K O Hall GWU DC.jpg"
+  ],
+  "enwiki": "Jacqueline Bouvier Kennedy Onassis Hall"
+ },
+ "wikipedia": {
+  "title": "Jacqueline Bouvier Kennedy Onassis Hall",
+  "infoboxImage": "Jacqueline Bouvier Kennedy Onassis Hall.jpg",
+  "infobox": {
+   "architect": "Robert O. Scholz"
+  },
+  "lead": "Jacqueline Bouvier Kennedy Onassis Hall (formerly known as Milton Hall) is a residence hall on the campus of the George Washington University, in Washington, DC. It is named after GW alumna Jacqueline Bouvier Kennedy Onassis, former First Lady of the United States."
+ },
+ "heights": {
+  "layout": 32.0
+ }
+}

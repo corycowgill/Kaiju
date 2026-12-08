@@ -1,0 +1,41 @@
+{
+ "building": "b219",
+ "name": "",
+ "osmRef": "way/935048358",
+ "layout": {
+  "xz": [
+   236.8,
+   130.8
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(41 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -83.5,
+    10.0
+   ],
+   [
+    83.0,
+    10.0
+   ],
+   [
+    83.0,
+    -10.0
+   ],
+   [
+    -83.5,
+    -10.0
+   ]
+  ],
+  "areaM2": 3330
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "id": "amidon_bowen_elementary_school",
+ "building": "b830",
+ "name": "Amidon-Bowen Elementary School",
+ "address": "401 I Street Southwest",
+ "replaces": [
+  "b830"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c4b9a2",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     22.5,
+     22.5
+    ],
+    [
+     22.5,
+     -16.5
+    ],
+    [
+     15.5,
+     -16.5
+    ],
+    [
+     15.5,
+     -20.0
+    ],
+    [
+     40.5,
+     -20.0
+    ],
+    [
+     40.5,
+     -46.0
+    ],
+    [
+     -16.5,
+     -46.0
+    ],
+    [
+     -16.5,
+     -20.5
+    ],
+    [
+     5.5,
+     -20.0
+    ],
+    [
+     5.5,
+     22.5
+    ],
+    [
+     -42.5,
+     22.0
+    ],
+    [
+     -44.0,
+     23.0
+    ],
+    [
+     -47.5,
+     23.0
+    ],
+    [
+     -47.5,
+     32.5
+    ],
+    [
+     -44.0,
+     32.5
+    ],
+    [
+     -44.0,
+     39.5
+    ],
+    [
+     5.5,
+     39.5
+    ],
+    [
+     5.5,
+     41.5
+    ],
+    [
+     10.5,
+     41.5
+    ],
+    [
+     12.0,
+     46.0
+    ],
+    [
+     22.0,
+     43.0
+    ],
+    [
+     22.0,
+     45.5
+    ],
+    [
+     47.0,
+     45.5
+    ],
+    [
+     47.5,
+     29.5
+    ],
+    [
+     43.5,
+     29.5
+    ],
+    [
+     43.5,
+     22.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037579"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

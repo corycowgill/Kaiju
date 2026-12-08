@@ -1,0 +1,52 @@
+{
+ "id": "united_states_capitol_police_vehicle_mai",
+ "building": "b201",
+ "name": "United States Capitol Police: Vehicle Maintenance Division",
+ "address": "",
+ "replaces": [
+  "b201"
+ ],
+ "heightM": 40.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d2cdc0",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -34.0,
+     -16.0
+    ],
+    [
+     -34.0,
+     16.5
+    ],
+    [
+     32.0,
+     16.5
+    ],
+    [
+     34.0,
+     11.5
+    ],
+    [
+     34.0,
+     -16.0
+    ]
+   ],
+   "min": 0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48036845"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

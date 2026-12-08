@@ -1,0 +1,152 @@
+{
+ "building": "b63",
+ "name": "World Bank (MC Building)",
+ "osmRef": "way/65780738",
+ "layout": {
+  "xz": [
+   -217.8,
+   -241.9
+  ],
+  "heightM": 51.0,
+  "levels": 13,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    33.5,
+    -56.5
+   ],
+   [
+    -60.0,
+    -56.0
+   ],
+   [
+    -60.0,
+    -37.0
+   ],
+   [
+    -50.0,
+    -37.0
+   ],
+   [
+    -50.0,
+    -31.5
+   ],
+   [
+    -58.0,
+    -31.5
+   ],
+   [
+    -58.0,
+    -5.0
+   ],
+   [
+    -61.0,
+    -5.0
+   ],
+   [
+    -61.0,
+    53.5
+   ],
+   [
+    -60.0,
+    54.5
+   ],
+   [
+    -47.5,
+    54.5
+   ],
+   [
+    -47.5,
+    56.5
+   ],
+   [
+    32.0,
+    56.5
+   ],
+   [
+    32.0,
+    54.5
+   ],
+   [
+    33.5,
+    54.5
+   ],
+   [
+    33.5,
+    51.5
+   ],
+   [
+    53.0,
+    51.0
+   ],
+   [
+    53.0,
+    54.5
+   ],
+   [
+    61.0,
+    54.5
+   ],
+   [
+    61.5,
+    -50.5
+   ],
+   [
+    59.0,
+    -50.5
+   ],
+   [
+    58.5,
+    -52.5
+   ],
+   [
+    39.0,
+    -53.0
+   ],
+   [
+    39.0,
+    -43.0
+   ],
+   [
+    33.5,
+    -43.0
+   ]
+  ],
+  "areaM2": 13319
+ },
+ "podiums": [],
+ "osm": {
+  "name": "World Bank (MC Building)",
+  "addr:housenumber": "1818",
+  "addr:street": "H Street Northwest",
+  "building": "office",
+  "building:levels": "13",
+  "wikidata": "Q105153707",
+  "wikipedia": "en:World Bank",
+  "website": "https://www.worldbank.org"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q105153707",
+  "label": "World Bank Headquarters",
+  "description": "office building in Washington, D.C., United States of America",
+  "architect": [
+   "Kohn Pedersen Fox"
+  ],
+  "images": [
+   "World Bank building at Washington.jpg"
+  ],
+  "commonsCategory": "World Bank Group headquarters"
+ },
+ "wikipedia": {
+  "title": "World Bank Group",
+  "infoboxImage": "The World Bank Group (53844804648).jpg",
+  "lead": "The World Bank Group (WBG) is a family of five international organizations that make leveraged loans to developing countries. The group is the largest development bank in the world. It is headquartered in Washington, D.C., United States. The bank's stated mission is to achieve the twin goals of ending extreme poverty and building shared prosperity. Historically, within the group, the IBRD and IDA were collectively known as the World Bank due to their emphasis on global lending.\n\nThe World Bank was established along with the International Monetary Fund at the 1944 Bretton Woods Conference. Initially, its loans helped rebuild countries devastated by World War II. Over time, it has shifted its focus to development, with a stated mission of eradicating extreme poverty and boosting shared prosperity. It has been criticized for its structural adjustment programs, governance, environmental record, and policies detrimental to social welfare.\n\nThe group comprises five organizations, as established over time:\n\n* International Bank for Reconstruction and Development (IBRD), 1944\n* International Development Association (IDA), 1960\n* International Finance Corporation (IFC), 1956\n* International Centre for Settlement of Investment Disputes (ICSID), 1965\n* Multilateral Investment Guarantee Agency (MIGA), 1988",
+  "sections": {
+   "Organizational structure": "]]\nTogether with four affiliated agencies created between 1957 and 1988, the IBRD is part of the World Bank Group. The group's headquarters are in Washington, D.C. It is an international organization owned by member governments; although it makes profits, they are used to support continued efforts in poverty reduction.\nTechnically the World Bank is part of the United Nations system, but its governance structure is different: each institution in the World Bank Group is owned by its member governments, which subscribe to its basic share capital, with votes proportional to shareholding. Membership gives certain voting rights that are the same for all countries but there are also additional votes that depend on financial contributions to the organization. The president of the World Bank is nominated by the president of the United States and elected by the bank's Board of Governors. As of 15 November 2009, the United States held 16.4% of total votes, Japan 7.9%, Germany 4.5%, the United Kingdom 4.3%, and France 4.3%. As changes to the bank's Charter require an 85% supermajority, the U.S. can block any major change in the bank's governing structure. Because the U.S. exerts formal and informal influence over the bank as a result of its vote share, control over the presidency, and the bank's headquarters location in Washington, D.C., friends and allies of the U.S. receive more projects with more lenient terms."
+  }
+ },
+ "heights": {
+  "layout": 51.0
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "motto_by_hilton_washington_dc_city_cente",
+ "building": "b163",
+ "name": "Motto by Hilton Washington DC City Center",
+ "address": "627 H Street Northwest",
+ "replaces": [
+  "b163"
+ ],
+ "heightM": 43.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e1d6",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -9.0,
+     -20.5
+    ],
+    [
+     -9.0,
+     20.5
+    ],
+    [
+     9.5,
+     20.5
+    ],
+    [
+     9.5,
+     -20.5
+    ]
+   ],
+   "min": 0,
+   "top": 43.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/502173611"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

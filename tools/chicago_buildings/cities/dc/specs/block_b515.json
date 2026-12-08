@@ -1,0 +1,132 @@
+{
+ "id": "block_b515",
+ "building": "b515",
+ "name": "2450 Virginia Avenue Northwest",
+ "address": "2450 Virginia Avenue Northwest",
+ "replaces": [
+  "b515"
+ ],
+ "heightM": 28.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#d4cdbc",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     11.0,
+     -103.5
+    ],
+    [
+     -8.0,
+     -99.0
+    ],
+    [
+     -1.5,
+     -66.0
+    ],
+    [
+     -0.5,
+     -44.5
+    ],
+    [
+     -0.5,
+     -27.0
+    ],
+    [
+     -5.5,
+     6.0
+    ],
+    [
+     -16.5,
+     48.0
+    ],
+    [
+     -17.5,
+     61.5
+    ],
+    [
+     -15.5,
+     71.0
+    ],
+    [
+     -12.5,
+     78.5
+    ],
+    [
+     -3.5,
+     90.5
+    ],
+    [
+     8.5,
+     98.5
+    ],
+    [
+     17.5,
+     101.0
+    ],
+    [
+     25.0,
+     102.0
+    ],
+    [
+     25.0,
+     85.5
+    ],
+    [
+     17.0,
+     83.5
+    ],
+    [
+     9.5,
+     78.5
+    ],
+    [
+     5.0,
+     74.5
+    ],
+    [
+     2.5,
+     70.0
+    ],
+    [
+     0.5,
+     60.5
+    ],
+    [
+     2.0,
+     48.5
+    ],
+    [
+     12.5,
+     10.5
+    ],
+    [
+     16.0,
+     -9.5
+    ],
+    [
+     18.5,
+     -44.5
+    ],
+    [
+     16.0,
+     -79.0
+    ]
+   ],
+   "min": 0,
+   "top": 28.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66417754"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

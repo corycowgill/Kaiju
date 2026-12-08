@@ -1,0 +1,88 @@
+{
+ "id": "dc_office_of_tax_and_revenue",
+ "building": "b505",
+ "name": "DC Office of Tax and Revenue",
+ "address": "",
+ "replaces": [
+  "b505"
+ ],
+ "heightM": 29.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc4b4",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -44.0,
+     -10.0
+    ],
+    [
+     -25.5,
+     -10.5
+    ],
+    [
+     -25.5,
+     2.0
+    ],
+    [
+     -22.0,
+     2.0
+    ],
+    [
+     -21.5,
+     48.0
+    ],
+    [
+     36.5,
+     48.0
+    ],
+    [
+     45.0,
+     -39.5
+    ],
+    [
+     6.5,
+     -38.5
+    ],
+    [
+     5.5,
+     -31.5
+    ],
+    [
+     -21.5,
+     -31.5
+    ],
+    [
+     -22.0,
+     -38.5
+    ],
+    [
+     -18.5,
+     -38.5
+    ],
+    [
+     -19.0,
+     -48.0
+    ],
+    [
+     -44.5,
+     -47.5
+    ]
+   ],
+   "min": 0,
+   "top": 29.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/193809629"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

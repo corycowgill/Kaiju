@@ -1,0 +1,47 @@
+{
+ "building": "b306",
+ "name": "",
+ "osmRef": "way/833941593",
+ "layout": {
+  "xz": [
+   184.1,
+   248.8
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-40 m",
+  "footprint": [
+   [
+    30.5,
+    13.5
+   ],
+   [
+    30.0,
+    -13.5
+   ],
+   [
+    -7.0,
+    -13.5
+   ],
+   [
+    -30.5,
+    -11.5
+   ],
+   [
+    -30.0,
+    14.0
+   ]
+  ],
+  "areaM2": 1626
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "465",
+  "addr:street": "M Street Southwest",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

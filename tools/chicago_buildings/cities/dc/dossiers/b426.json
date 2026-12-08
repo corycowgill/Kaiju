@@ -1,0 +1,59 @@
+{
+ "building": "b426",
+ "name": "",
+ "osmRef": "way/48041384",
+ "layout": {
+  "xz": [
+   27.3,
+   -254.9
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(44 m) clamped 7-30 m",
+  "footprint": [
+   [
+    16.5,
+    10.5
+   ],
+   [
+    16.5,
+    -19.0
+   ],
+   [
+    -16.5,
+    -19.0
+   ],
+   [
+    -16.5,
+    19.0
+   ],
+   [
+    -10.5,
+    19.0
+   ],
+   [
+    -10.5,
+    15.0
+   ],
+   [
+    -4.5,
+    15.0
+   ],
+   [
+    -4.5,
+    10.5
+   ]
+  ],
+  "areaM2": 1052
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1200",
+  "addr:street": "H Street Northwest",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

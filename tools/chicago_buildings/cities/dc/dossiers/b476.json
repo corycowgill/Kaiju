@@ -1,0 +1,74 @@
+{
+ "building": "b476",
+ "name": "Saint Vincent de Paul Roman Catholic Church",
+ "osmRef": "way/67260104",
+ "layout": {
+  "xz": [
+   369.7,
+   250.1
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(45 m) clamped 7-30 m",
+  "footprint": [
+   [
+    5.0,
+    -11.0
+   ],
+   [
+    5.0,
+    -7.5
+   ],
+   [
+    -14.5,
+    -7.5
+   ],
+   [
+    -15.0,
+    8.5
+   ],
+   [
+    5.5,
+    8.5
+   ],
+   [
+    5.5,
+    10.5
+   ],
+   [
+    14.5,
+    10.0
+   ],
+   [
+    14.5,
+    7.5
+   ],
+   [
+    15.5,
+    7.5
+   ],
+   [
+    15.0,
+    -10.0
+   ],
+   [
+    14.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 530
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Saint Vincent de Paul Roman Catholic Church",
+  "addr:housenumber": "14",
+  "addr:street": "M Street Southeast",
+  "building": "yes",
+  "website": "https://stvincentdepauldc.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

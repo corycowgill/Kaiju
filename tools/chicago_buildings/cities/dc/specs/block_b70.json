@@ -1,0 +1,64 @@
+{
+ "id": "block_b70",
+ "building": "b70",
+ "name": "1275 Pennsylvania Avenue Northwest",
+ "address": "1275 Pennsylvania Avenue Northwest",
+ "replaces": [
+  "b70"
+ ],
+ "heightM": 51.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#cbbba2",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     19.5,
+     -27.0
+    ],
+    [
+     -20.5,
+     -27.0
+    ],
+    [
+     -19.5,
+     17.5
+    ],
+    [
+     -17.5,
+     19.0
+    ],
+    [
+     6.0,
+     27.5
+    ],
+    [
+     14.0,
+     6.0
+    ],
+    [
+     17.0,
+     8.0
+    ],
+    [
+     20.0,
+     4.5
+    ]
+   ],
+   "min": 0,
+   "top": 51.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041519"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

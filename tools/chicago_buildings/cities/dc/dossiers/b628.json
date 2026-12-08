@@ -1,0 +1,53 @@
+{
+ "building": "b628",
+ "name": "Bell Hall",
+ "osmRef": "way/66409164",
+ "layout": {
+  "xz": [
+   -279.5,
+   -233.6
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -17.0,
+    -12.5
+   ],
+   [
+    -17.0,
+    12.0
+   ],
+   [
+    13.5,
+    12.0
+   ],
+   [
+    13.5,
+    0.5
+   ],
+   [
+    16.5,
+    0.5
+   ],
+   [
+    16.5,
+    -12.0
+   ]
+  ],
+  "areaM2": 778
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Bell Hall",
+  "addr:housenumber": "2029",
+  "addr:street": "G Street Northwest",
+  "building": "university",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

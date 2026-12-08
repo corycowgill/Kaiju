@@ -1,0 +1,79 @@
+{
+ "building": "b180",
+ "name": "The Esquire on Fifth",
+ "osmRef": "way/48041435",
+ "layout": {
+  "xz": [
+   187.4,
+   -240.8
+  ],
+  "heightM": 40.5,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    10.5,
+    43.0
+   ],
+   [
+    11.0,
+    -43.0
+   ],
+   [
+    -11.5,
+    -43.0
+   ],
+   [
+    -11.0,
+    43.0
+   ]
+  ],
+  "areaM2": 1892
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Esquire on Fifth",
+  "addr:housenumber": "740",
+  "addr:street": "5th St NW",
+  "building": "apartments",
+  "height": "40.69",
+  "building:levels": "12",
+  "website": "https://www.theesquireonfifth.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/1015893835",
+   "poly": [
+    [
+     3.68,
+     -6.32
+    ],
+    [
+     9.52,
+     -6.45
+    ],
+    [
+     9.66,
+     3.9
+    ],
+    [
+     3.68,
+     4.58
+    ],
+    [
+     3.55,
+     -1.21
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 64
+  }
+ ],
+ "partsCoverage": 0.03,
+ "partsTopM": null,
+ "heights": {
+  "layout": 40.5,
+  "osm": 40.69
+ }
+}

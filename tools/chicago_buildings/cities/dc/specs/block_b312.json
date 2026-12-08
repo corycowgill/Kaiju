@@ -1,0 +1,56 @@
+{
+ "id": "block_b312",
+ "building": "b312",
+ "name": "900 G Street",
+ "address": "900 G Street",
+ "replaces": [
+  "b312"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#cbbba2",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     27.5,
+     11.5
+    ],
+    [
+     28.0,
+     -11.0
+    ],
+    [
+     -20.5,
+     -11.5
+    ],
+    [
+     -20.5,
+     -10.5
+    ],
+    [
+     -27.5,
+     -10.5
+    ],
+    [
+     -28.0,
+     11.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041626"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

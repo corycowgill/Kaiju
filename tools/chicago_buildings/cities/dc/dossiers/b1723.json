@@ -1,0 +1,63 @@
+{
+ "building": "b1723",
+ "name": "Disabled American Veterans",
+ "osmRef": "way/48040408",
+ "layout": {
+  "xz": [
+   126.5,
+   194.7
+  ],
+  "heightM": 9.0,
+  "levels": 2,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    18.0,
+    20.5
+   ],
+   [
+    18.0,
+    -9.5
+   ],
+   [
+    -25.5,
+    -9.5
+   ],
+   [
+    -32.5,
+    -2.5
+   ],
+   [
+    -30.0,
+    -0.5
+   ],
+   [
+    -11.5,
+    -0.5
+   ],
+   [
+    -11.5,
+    5.5
+   ],
+   [
+    -15.0,
+    9.0
+   ],
+   [
+    7.0,
+    31.0
+   ]
+  ],
+  "areaM2": 1140
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Disabled American Veterans",
+  "building": "yes",
+  "building:levels": "2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.0
+ }
+}

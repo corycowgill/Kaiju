@@ -1,0 +1,122 @@
+{
+ "id": "henry_j_daly_building",
+ "building": "b533",
+ "name": "Henry J. Daly Building",
+ "address": "",
+ "replaces": [
+  "b533"
+ ],
+ "heightM": 28.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#c6bfae",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -46.5,
+     -35.5
+    ],
+    [
+     -53.5,
+     -35.5
+    ],
+    [
+     -53.5,
+     -33.5
+    ],
+    [
+     -59.0,
+     -33.5
+    ],
+    [
+     -59.0,
+     -17.5
+    ],
+    [
+     -54.0,
+     -17.5
+    ],
+    [
+     -54.0,
+     -15.5
+    ],
+    [
+     -46.0,
+     -15.5
+    ],
+    [
+     -46.5,
+     20.5
+    ],
+    [
+     -44.5,
+     20.5
+    ],
+    [
+     -45.0,
+     38.0
+    ],
+    [
+     -26.5,
+     38.5
+    ],
+    [
+     -26.5,
+     39.0
+    ],
+    [
+     40.0,
+     40.5
+    ],
+    [
+     40.5,
+     38.0
+    ],
+    [
+     57.5,
+     38.0
+    ],
+    [
+     59.5,
+     -16.5
+    ],
+    [
+     57.5,
+     -16.5
+    ],
+    [
+     58.0,
+     -34.0
+    ],
+    [
+     -26.0,
+     -35.5
+    ],
+    [
+     -26.0,
+     -39.5
+    ],
+    [
+     -46.0,
+     -40.0
+    ]
+   ],
+   "min": 0,
+   "top": 28.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/1141993",
+  "Wikidata Q52308581",
+  "Wikipedia: Henry Daly Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

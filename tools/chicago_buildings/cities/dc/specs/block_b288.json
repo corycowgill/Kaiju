@@ -1,0 +1,98 @@
+{
+ "id": "block_b288",
+ "building": "b288",
+ "name": "700 2nd Street Northeast",
+ "address": "700 2nd Street Northeast",
+ "replaces": [
+  "b288"
+ ],
+ "heightM": 36.24,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b8968a",
+  "glass": "#3a4048",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     17.5,
+     -63.0
+    ],
+    [
+     17.5,
+     -62.0
+    ],
+    [
+     -0.5,
+     -62.5
+    ],
+    [
+     -0.5,
+     -46.0
+    ],
+    [
+     -13.5,
+     -45.5
+    ],
+    [
+     -26.0,
+     -1.5
+    ],
+    [
+     -15.0,
+     1.5
+    ],
+    [
+     -26.5,
+     43.5
+    ],
+    [
+     -22.0,
+     44.5
+    ],
+    [
+     -24.5,
+     53.0
+    ],
+    [
+     10.5,
+     62.5
+    ],
+    [
+     12.5,
+     54.5
+    ],
+    [
+     14.5,
+     55.0
+    ],
+    [
+     16.5,
+     47.5
+    ],
+    [
+     27.5,
+     47.0
+    ],
+    [
+     27.0,
+     -62.5
+    ]
+   ],
+   "min": 0,
+   "top": 36.24
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/67100282"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,46 @@
+{
+ "building": "b399",
+ "name": "",
+ "osmRef": "way/74035729",
+ "layout": {
+  "xz": [
+   337.4,
+   -154.6
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    12.0,
+    -19.5
+   ],
+   [
+    -20.5,
+    -11.0
+   ],
+   [
+    -14.0,
+    12.0
+   ],
+   [
+    15.5,
+    12.0
+   ],
+   [
+    15.5,
+    -6.0
+   ]
+  ],
+  "areaM2": 898
+ },
+ "podiums": [],
+ "osm": {
+  "building": "office",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

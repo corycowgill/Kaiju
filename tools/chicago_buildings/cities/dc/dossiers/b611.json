@@ -1,0 +1,61 @@
+{
+ "building": "b611",
+ "name": "Federal Reserve Martin Building",
+ "osmRef": "way/66418703",
+ "layout": {
+  "xz": [
+   -273.8,
+   -130.2
+  ],
+  "heightM": 20.0,
+  "levels": 5,
+  "heightSource": "heuristic:block-median(20 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -47.0,
+    19.0
+   ],
+   [
+    47.5,
+    19.5
+   ],
+   [
+    47.5,
+    -20.0
+   ],
+   [
+    -47.0,
+    -20.0
+   ]
+  ],
+  "areaM2": 3709
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Federal Reserve Martin Building",
+  "alt_name": "Martin Building",
+  "building": "yes",
+  "wikidata": "Q105046459",
+  "wikipedia": "en:Federal Reserve",
+  "website": "https://www.federalreserve.gov"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q105046459",
+  "label": "William McChesney Martin, Jr. Building",
+  "description": "building in Washington, D.C., United States of America",
+  "images": [
+   "AnnexFedReserve.jpg"
+  ]
+ },
+ "wikipedia": {
+  "title": "Federal Reserve",
+  "lead": "ment of the Federal Reserve Act, after a series of financial panics led to the desire for central control of the American monetary system. Although an instrument of the U.S. government, the Federal Reserve System is considered an independent central bank due to its structural insulation from political interference. Over the years, events such as the Great Depression in the 1930s and the Great Recession during the 2000s have led to the expansion of central bank's remit.\nCongress established three key objectives for monetary policy in the Federal Reserve Act: maximizing employment, stabilizing prices, and moderating long-term interest rates. The first two objectives are sometimes referred to as the Federal Reserve's dual mandate. Its duties have expanded over the years, and include supervising and regulating banks, maintaining the stability of the financial system, and providing financial services to depository institutions, the U.S. government, and foreign official institutions. The Fed also conducts research into the economy and provides numerous publications, such as the Beige Book and the FRED database.\nThe Federal Reserve System is composed of several layers. It is governed by the presidentially appointed board of governors or Federal Reserve Board (FRB). Twelve regional Federal Reserve Banks, located in cities throughout the nation, regulate and oversee privately owned commercial banks. The Federal Open Market Committee (FOMC) sets monetary policy by adjusting the target for the federal funds rate, which generally influences market interest rates and, in turn, the American economy via the monetary transmission mechanism.\nThe Federal Reserve has been criticized for its approach to managing inflation, perceived lack of transparency, and its role in economic downturns.",
+  "sections": {
+   "Structure": "The Federal Reserve System has a \"unique structure that is both public and private\" and is described as \"independent within the government\" rather than \"independent of government\". The System does not draw upon public funding, and derives its authority and purpose from the Federal Reserve Act, which was passed by Congress in 1913 and is subject to Congressional modification or repeal. The four main components of the Federal Reserve System are the board of governors, the Federal Open Market Committee, the twelve regional Federal Reserve Banks, and the member banks throughout the country.\n{| class=\"wikitable sortable\"\n|+ List of Federal Reserve Banks by district number/letter\n|-\n!scope=\"col\"| Number\n!scope=\"col\"| Letter\n!scope=\"col\"| Federal Reserve Bank\n!scope=\"col\" class=\"unsortable\"| Branches\n!scope=\"col\" class=\"unsortable\"| Website\n!scope=\"col\"| President\n|-\n!scope=\"row\"| 1\n|style=\"text-align:center\"| A\n| Boston\n| \n| \n| Susan M. Collins\n|-\n!scope=\"row\"| 2\n|style=\"text-align:center\"| B\n| New York City\n| \n| \n| John C. Williams\n|-\n!scope=\"row\"| 3\n|style=\"text-align:center\"| C\n| Philadelphia\n| \n| \n| Anna Paulson\n|-\n!scope=\"row\"| 4\n|style=\"text-align:center\"| D\n| Cleveland\n| \n| \n| Beth M. Hammack\n|-\n!scope=\"row\"| 5\n|style=\"text-align:center\"| E\n| Richmond\n| \n| \n| Thomas Barkin\n|-\n!scope=\"row\"| 6\n|style=\"text-align:center\"| F\n| Atlanta\n| \n| \n| Cheryl Venable \n|-\n!scope=\"row\"| 7\n|style=\"text-align:center\"| G\n| Chicago\n| Detroit, Michigan\n| \n| Austan Goolsbee\n|-\n!scope=\"row\"| 8\n|st"
+  }
+ },
+ "heights": {
+  "layout": 20.0
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "cutts_madison_house",
+ "building": "b820",
+ "name": "Cutts-Madison House",
+ "address": "H Street Northwest",
+ "replaces": [
+  "b820"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#a9765e",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     12.5,
+     -8.0
+    ],
+    [
+     -11.0,
+     -8.0
+    ],
+    [
+     -12.5,
+     8.0
+    ],
+    [
+     1.0,
+     7.5
+    ],
+    [
+     0.5,
+     2.0
+    ],
+    [
+     9.0,
+     2.0
+    ],
+    [
+     9.0,
+     -1.5
+    ],
+    [
+     12.5,
+     -1.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48056889",
+  "Wikidata Q1146590",
+  "Wikipedia: Cutts–Madison House"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,61 @@
+{
+ "building": "b495",
+ "name": "McCourt School of Public Policy",
+ "osmRef": "way/1123922522",
+ "layout": {
+  "xz": [
+   291.7,
+   -185.5
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(40 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -29.0,
+    -14.5
+   ],
+   [
+    -29.0,
+    14.5
+   ],
+   [
+    18.0,
+    15.0
+   ],
+   [
+    18.0,
+    4.5
+   ],
+   [
+    29.0,
+    4.5
+   ],
+   [
+    29.0,
+    -5.0
+   ],
+   [
+    18.0,
+    -4.5
+   ],
+   [
+    18.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 1476
+ },
+ "podiums": [],
+ "osm": {
+  "name": "McCourt School of Public Policy",
+  "addr:housenumber": "125",
+  "addr:street": "E Street Northwest",
+  "building": "school",
+  "website": "https://mccourt.georgetown.edu/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

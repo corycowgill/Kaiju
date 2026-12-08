@@ -1,0 +1,153 @@
+{
+ "building": "b605",
+ "name": "Old City Hall",
+ "osmRef": "way/48040808",
+ "layout": {
+  "xz": [
+   215.7,
+   -163.2
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "heuristic:block-median(20 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -10.5,
+    -27.0
+   ],
+   [
+    -10.5,
+    -24.5
+   ],
+   [
+    -23.5,
+    -24.5
+   ],
+   [
+    -23.5,
+    -26.0
+   ],
+   [
+    -38.0,
+    -26.0
+   ],
+   [
+    -38.0,
+    27.0
+   ],
+   [
+    -35.0,
+    27.0
+   ],
+   [
+    -35.0,
+    26.0
+   ],
+   [
+    -23.0,
+    27.0
+   ],
+   [
+    -23.5,
+    7.5
+   ],
+   [
+    -12.5,
+    7.5
+   ],
+   [
+    -12.5,
+    6.5
+   ],
+   [
+    -9.0,
+    6.5
+   ],
+   [
+    -9.0,
+    14.0
+   ],
+   [
+    8.5,
+    14.0
+   ],
+   [
+    8.5,
+    6.5
+   ],
+   [
+    12.0,
+    6.5
+   ],
+   [
+    12.0,
+    8.0
+   ],
+   [
+    23.0,
+    8.0
+   ],
+   [
+    22.5,
+    26.5
+   ],
+   [
+    37.5,
+    27.0
+   ],
+   [
+    37.5,
+    -25.0
+   ],
+   [
+    23.5,
+    -25.5
+   ],
+   [
+    23.5,
+    -24.0
+   ],
+   [
+    11.0,
+    -24.5
+   ],
+   [
+    11.0,
+    -27.0
+   ]
+  ],
+  "areaM2": 3177
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Old City Hall",
+  "alt_name": "District of Columbia Court of Appeals Building",
+  "building": "yes",
+  "wikidata": "Q5283406"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5283406",
+  "label": "District of Columbia City Hall",
+  "description": "Washington, D.C., also known as Old City Hall",
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "District of Columbia Court of Appeals.JPG"
+  ],
+  "commonsCategory": "District of Columbia City Hall",
+  "enwiki": "District of Columbia City Hall"
+ },
+ "wikipedia": {
+  "title": "District of Columbia City Hall",
+  "infoboxImage": "District of Columbia City Hall - District of Columbia Court of Appeals.jpg",
+  "infobox": {
+   "architect": "| architecture = Neoclassical"
+  },
+  "lead": "District of Columbia City Hall, also known as Old City Hall and the District of Columbia Courthouse, is a historic building at Judiciary Square in downtown Washington, D.C. facing Indiana Avenue. Originally built for the offices of the government of the District of Columbia, the District's courthouse was subsequently used as a Federal courthouse, and was the scene of several notable criminal trials including those of three accused presidential assassins. The building was declared a National Historic Landmark in 1960. It now houses the District of Columbia Court of Appeals."
+ },
+ "heights": {
+  "layout": 20.5
+ }
+}

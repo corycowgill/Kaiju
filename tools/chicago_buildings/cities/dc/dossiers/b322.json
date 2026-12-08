@@ -1,0 +1,41 @@
+{
+ "building": "b322",
+ "name": "",
+ "osmRef": "way/48037310",
+ "layout": {
+  "xz": [
+   241.1,
+   139.9
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -35.0,
+    11.0
+   ],
+   [
+    35.5,
+    11.0
+   ],
+   [
+    35.5,
+    -11.0
+   ],
+   [
+    -35.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 1551
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

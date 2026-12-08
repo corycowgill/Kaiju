@@ -1,0 +1,102 @@
+{
+ "building": "b365",
+ "name": "Fulbright Hall",
+ "osmRef": "way/1331399008",
+ "layout": {
+  "xz": [
+   -344.0,
+   -261.2
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -10.5,
+    5.0
+   ],
+   [
+    -10.5,
+    11.5
+   ],
+   [
+    2.0,
+    11.5
+   ],
+   [
+    2.0,
+    13.0
+   ],
+   [
+    8.0,
+    13.0
+   ],
+   [
+    8.0,
+    11.5
+   ],
+   [
+    10.0,
+    11.5
+   ],
+   [
+    10.0,
+    -13.5
+   ],
+   [
+    -10.5,
+    -13.5
+   ],
+   [
+    -10.5,
+    -9.0
+   ],
+   [
+    -9.0,
+    -9.0
+   ],
+   [
+    -9.0,
+    5.0
+   ]
+  ],
+  "areaM2": 500
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Fulbright Hall",
+  "addr:housenumber": "2223",
+  "addr:street": "H Street Northwest",
+  "building": "yes",
+  "building:levels": "8",
+  "start_date": "1950",
+  "wikidata": "Q5507797",
+  "wikipedia": "en:Fulbright Hall",
+  "website": "https://living.gwu.edu/fulbright-hall",
+  "amenity": "student_accommodation"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5507797",
+  "label": "Fulbright Hall",
+  "description": null,
+  "style": [
+   "Art Deco architecture"
+  ],
+  "images": [
+   "Everglades GWU DC.jpg"
+  ],
+  "enwiki": "Fulbright Hall"
+ },
+ "wikipedia": {
+  "title": "Fulbright Hall",
+  "infoboxImage": "Fulbright Hall.jpg",
+  "infobox": {
+   "architect": "Joseph Abel"
+  },
+  "lead": "Fulbright Hall, formerly known as The Everglades, is an undergraduate residence hall on the Foggy Bottom campus of the George Washington University (GW), named after J. William Fulbright, located at 2223 H St., Northwest, Washington, D.C., in the Foggy Bottom neighborhood."
+ },
+ "heights": {
+  "layout": 32.0
+ }
+}

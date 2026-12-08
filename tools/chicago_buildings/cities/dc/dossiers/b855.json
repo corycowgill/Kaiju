@@ -1,0 +1,77 @@
+{
+ "building": "b855",
+ "name": "The Montana",
+ "osmRef": "way/48039857",
+ "layout": {
+  "xz": [
+   464.2,
+   27.9
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -2.0,
+    5.5
+   ],
+   [
+    13.5,
+    5.5
+   ],
+   [
+    13.5,
+    -5.5
+   ],
+   [
+    -2.0,
+    -5.5
+   ],
+   [
+    -2.0,
+    -8.0
+   ],
+   [
+    -13.0,
+    -8.0
+   ],
+   [
+    -14.0,
+    -1.5
+   ],
+   [
+    -11.5,
+    -1.0
+   ],
+   [
+    -11.0,
+    1.0
+   ],
+   [
+    -14.0,
+    1.0
+   ],
+   [
+    -12.5,
+    8.0
+   ],
+   [
+    -2.0,
+    8.0
+   ]
+  ],
+  "areaM2": 348
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Montana",
+  "addr:housenumber": "220",
+  "addr:street": "2nd Street Southeast",
+  "building": "apartments",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

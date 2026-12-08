@@ -1,0 +1,48 @@
+{
+ "building": "b113",
+ "name": "",
+ "osmRef": "way/535901091",
+ "layout": {
+  "xz": [
+   161.6,
+   -146.3
+  ],
+  "heightM": 47.0,
+  "levels": 13,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -28.0,
+    9.0
+   ],
+   [
+    -22.0,
+    26.5
+   ],
+   [
+    33.0,
+    7.0
+   ],
+   [
+    28.5,
+    -9.0
+   ],
+   [
+    -28.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 1541
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "height": "47.12",
+  "building:levels": "13"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0,
+  "osm": 47.12
+ }
+}

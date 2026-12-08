@@ -1,0 +1,45 @@
+{
+ "building": "b626",
+ "name": "GWU Alumni Association",
+ "osmRef": "way/66409142",
+ "layout": {
+  "xz": [
+   -247.9,
+   -201.9
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    8.5,
+    11.5
+   ],
+   [
+    8.5,
+    -11.5
+   ],
+   [
+    -8.0,
+    -11.5
+   ],
+   [
+    -8.0,
+    11.5
+   ]
+  ],
+  "areaM2": 380
+ },
+ "podiums": [],
+ "osm": {
+  "name": "GWU Alumni Association",
+  "addr:housenumber": "1918",
+  "addr:street": "F Street Northwest",
+  "building": "yes",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

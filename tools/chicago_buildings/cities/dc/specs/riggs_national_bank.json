@@ -1,0 +1,68 @@
+{
+ "id": "riggs_national_bank",
+ "building": "b524",
+ "name": "Riggs National Bank",
+ "address": "1503 Pennsylvania Avenue Northwest",
+ "replaces": [
+  "b524"
+ ],
+ "heightM": 28.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#bdb8ae",
+  "glass": "#3d4852",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.0,
+     -19.5
+    ],
+    [
+     -0.5,
+     -19.5
+    ],
+    [
+     -0.5,
+     -15.5
+    ],
+    [
+     -11.5,
+     -15.5
+    ],
+    [
+     -11.5,
+     15.5
+    ],
+    [
+     -12.5,
+     15.5
+    ],
+    [
+     -12.5,
+     20.0
+    ],
+    [
+     13.0,
+     19.5
+    ]
+   ],
+   "min": 0,
+   "top": 28.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48056816",
+  "Wikidata Q7333429",
+  "Wikipedia: Riggs National Bank"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

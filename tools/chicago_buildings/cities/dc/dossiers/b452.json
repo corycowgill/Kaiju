@@ -1,0 +1,73 @@
+{
+ "building": "b452",
+ "name": "Ford's Theatre",
+ "osmRef": "way/152132898",
+ "layout": {
+  "xz": [
+   75.5,
+   -190.9
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(40 m) clamped 7-30 m",
+  "footprint": [
+   [
+    16.5,
+    -16.5
+   ],
+   [
+    -17.0,
+    -16.5
+   ],
+   [
+    -17.0,
+    16.5
+   ],
+   [
+    2.0,
+    16.5
+   ],
+   [
+    2.0,
+    6.5
+   ],
+   [
+    17.0,
+    6.5
+   ]
+  ],
+  "areaM2": 966
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Ford's Theatre",
+  "building": "government",
+  "wikidata": "Q1416812",
+  "wikipedia": "en:Ford's Theatre",
+  "website": "https://www.fords.org/",
+  "amenity": "theatre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1416812",
+  "label": "Ford's Theatre",
+  "description": "theater in Washington, DC",
+  "year": "1863",
+  "style": [
+   "Georgian architecture"
+  ],
+  "images": [
+   "USA-Ford Theatre0.jpg"
+  ],
+  "commonsCategory": "Ford's Theatre",
+  "enwiki": "Ford's Theatre"
+ },
+ "wikipedia": {
+  "title": "Ford's Theatre",
+  "infoboxImage": "Ford's Theatre - 2026 (55266858418).jpg",
+  "lead": "Ford's Theatre is a theater in Washington, D.C., which opened in 1863. In 1865, it was the site of the assassination of Abraham Lincoln by John Wilkes Booth. The theater was later used as a warehouse and government office building. In 1893, part of its interior flooring collapsed, causing 22 deaths, and needed repairs were made. The building became a museum in 1932, and it was renovated and re-opened as a theater in 1968. A related Center for Education and Leadership museum opened in 2012, next to Petersen House.\n\nThe Petersen House and the theater are preserved together as Ford's Theatre National Historic Site, administered by the National Park Service. Programming within the theater and the Center for Education is overseen separately by the Ford's Theatre Society."
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

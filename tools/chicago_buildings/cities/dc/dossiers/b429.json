@@ -1,0 +1,130 @@
+{
+ "building": "b429",
+ "name": "Church of the Epiphany",
+ "osmRef": "way/48041437",
+ "layout": {
+  "xz": [
+   -8.5,
+   -236.4
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(44 m) clamped 7-30 m",
+  "footprint": [
+   [
+    8.5,
+    -9.0
+   ],
+   [
+    8.5,
+    -13.5
+   ],
+   [
+    5.0,
+    -13.5
+   ],
+   [
+    5.0,
+    -24.5
+   ],
+   [
+    -3.5,
+    -24.5
+   ],
+   [
+    -3.5,
+    -13.5
+   ],
+   [
+    -7.0,
+    -13.5
+   ],
+   [
+    -7.0,
+    -9.5
+   ],
+   [
+    -13.0,
+    -9.5
+   ],
+   [
+    -13.0,
+    3.0
+   ],
+   [
+    -8.0,
+    3.0
+   ],
+   [
+    -8.0,
+    19.0
+   ],
+   [
+    -2.5,
+    19.0
+   ],
+   [
+    -2.5,
+    25.0
+   ],
+   [
+    3.5,
+    25.0
+   ],
+   [
+    3.5,
+    19.0
+   ],
+   [
+    8.5,
+    19.0
+   ],
+   [
+    9.0,
+    2.5
+   ],
+   [
+    13.5,
+    2.5
+   ],
+   [
+    13.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 786
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Church of the Epiphany",
+  "addr:housenumber": "1317",
+  "addr:street": "G Street Northwest",
+  "building": "church",
+  "wikidata": "Q5117846",
+  "website": "https://epiphanydc.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5117846",
+  "label": "Church of the Epiphany",
+  "description": "listed on the National Register of Historic Places in Washington, D.C",
+  "year": "1844",
+  "style": [
+   "Gothic Revival"
+  ],
+  "images": [
+   "Church of the Epiphany 2.JPG"
+  ],
+  "commonsCategory": "Church of the Epiphany (Washington, D.C.)",
+  "enwiki": "Church of the Epiphany (Washington, D.C.)"
+ },
+ "wikipedia": {
+  "title": "Church of the Epiphany (Washington, D.C.)",
+  "infoboxImage": "Church of the Epiphany (Washington, D.C.).jpg",
+  "lead": "The Church of the Epiphany, built in 1844, is an historic Episcopal church located at 1317 G Street, N.W., in Washington, D.C. It was added to the National Register of Historic Places on September 10, 1971. The church reported 319 members in 2015 and 173 members in 2023; no membership statistics were reported in 2024 parochial reports. Plate and pledge income reported for the congregation in 2024 was $498,037. Average Sunday attendance (ASA) in 2024 was 43 persons.\n\nThe parish was organized in 1842, and the new building consecrated in 1852. During the next five years, a tower, transepts and chancel were added. In 1858, the congregation established the Epiphany Church home to help the poor and sick. The American Civil War split the congregation. As Senator, Jefferson Davis had rented pew number 14, and three of his children were confirmed at the church. After secession, when Davis moved to Richmond, Virginia and became the Confederacy's president, that pew was rented by Secretary of War Edwin Stanton. On March 6, 1862, President Abraham Lincoln attended the funeral of General Frederick Lander at this church, which also served as a hospital between May and December of that year.\n\nSoprano and conductor Virginia Goodwin McRoberts was appointed choir director at the church in 1912; a post she had previously served in prior to her marriage in 1906. She was still conductor at the church as late as 1928."
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

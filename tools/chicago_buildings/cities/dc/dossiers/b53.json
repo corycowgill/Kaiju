@@ -1,0 +1,58 @@
+{
+ "building": "b53",
+ "name": "Meridian on First",
+ "osmRef": "way/906935697",
+ "layout": {
+  "xz": [
+   423.8,
+   221.7
+  ],
+  "heightM": 58.5,
+  "levels": 15,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    15.0,
+    36.5
+   ],
+   [
+    15.0,
+    14.0
+   ],
+   [
+    10.5,
+    14.0
+   ],
+   [
+    10.5,
+    0.5
+   ],
+   [
+    7.0,
+    -37.0
+   ],
+   [
+    -15.0,
+    -37.0
+   ],
+   [
+    -14.5,
+    36.5
+   ]
+  ],
+  "areaM2": 1892
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Meridian on First",
+  "addr:housenumber": "1000",
+  "addr:street": "1st Street Southeast",
+  "building": "apartments",
+  "building:levels": "15",
+  "website": "https://www.meridianonfirst.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 58.5
+ }
+}

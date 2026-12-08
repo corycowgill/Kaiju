@@ -1,0 +1,46 @@
+{
+ "building": "b463",
+ "name": "Southwest Neighborhood Library",
+ "osmRef": "way/48037323",
+ "layout": {
+  "xz": [
+   246.1,
+   206.2
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(38 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -22.0,
+    -14.0
+   ],
+   [
+    -22.0,
+    13.5
+   ],
+   [
+    21.5,
+    14.0
+   ],
+   [
+    22.0,
+    -13.5
+   ]
+  ],
+  "areaM2": 1203
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Southwest Neighborhood Library",
+  "addr:housenumber": "900",
+  "addr:street": "Wesley Place Southwest",
+  "building": "library",
+  "website": "https://www.dclibrary.org/southwest",
+  "amenity": "library"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

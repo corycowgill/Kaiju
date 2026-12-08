@@ -1,0 +1,77 @@
+{
+ "building": "b74",
+ "name": "Hilton Washington DC Capitol Hill",
+ "osmRef": "way/48040879",
+ "layout": {
+  "xz": [
+   332.4,
+   -197.3
+  ],
+  "heightM": 51.0,
+  "levels": 14,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    60.5,
+    -31.0
+   ],
+   [
+    -43.0,
+    -31.0
+   ],
+   [
+    -61.0,
+    -31.0
+   ],
+   [
+    -51.5,
+    5.0
+   ],
+   [
+    -42.5,
+    2.0
+   ],
+   [
+    -34.5,
+    30.5
+   ],
+   [
+    -4.5,
+    22.5
+   ],
+   [
+    -2.0,
+    31.0
+   ],
+   [
+    52.0,
+    30.5
+   ],
+   [
+    52.0,
+    3.5
+   ],
+   [
+    60.5,
+    3.5
+   ]
+  ],
+  "areaM2": 6357
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hilton Washington DC Capitol Hill",
+  "addr:housenumber": "525",
+  "addr:street": "New Jersey Avenue Northwest",
+  "building": "yes",
+  "height": "50.75",
+  "building:levels": "14",
+  "website": "https://www.hilton.com/en/hotels/dcadchh-hilton-washington-dc-capitol-hill/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 51.0,
+  "osm": 50.75
+ }
+}

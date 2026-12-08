@@ -1,0 +1,57 @@
+{
+ "building": "b203",
+ "name": "",
+ "osmRef": "way/48110937",
+ "layout": {
+  "xz": [
+   372.1,
+   221.5
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(55 m) clamped 7-40 m",
+  "footprint": [
+   [
+    11.5,
+    11.5
+   ],
+   [
+    1.0,
+    11.5
+   ],
+   [
+    1.0,
+    -15.0
+   ],
+   [
+    22.0,
+    -15.0
+   ],
+   [
+    22.0,
+    -35.0
+   ],
+   [
+    -21.5,
+    -35.0
+   ],
+   [
+    -22.0,
+    35.0
+   ],
+   [
+    11.0,
+    35.0
+   ]
+  ],
+  "areaM2": 2253
+ },
+ "podiums": [],
+ "osm": {
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

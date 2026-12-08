@@ -1,0 +1,71 @@
+{
+ "id": "block_b238",
+ "building": "b238",
+ "name": "907 6th Street Southwest",
+ "address": "907 6th Street Southwest",
+ "replaces": [
+  "b238"
+ ],
+ "heightM": 39.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     11.0,
+     -35.5
+    ],
+    [
+     9.5,
+     -35.5
+    ],
+    [
+     9.5,
+     -36.5
+    ],
+    [
+     -9.5,
+     -36.0
+    ],
+    [
+     -9.5,
+     -35.5
+    ],
+    [
+     -11.0,
+     -35.5
+    ],
+    [
+     -11.0,
+     35.5
+    ],
+    [
+     -9.5,
+     35.5
+    ],
+    [
+     -9.5,
+     36.5
+    ],
+    [
+     11.5,
+     35.5
+    ]
+   ],
+   "min": 0,
+   "top": 39.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037740"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

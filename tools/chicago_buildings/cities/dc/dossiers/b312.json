@@ -1,0 +1,53 @@
+{
+ "building": "b312",
+ "name": "",
+ "osmRef": "way/48041626",
+ "layout": {
+  "xz": [
+   96.5,
+   -223.5
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    27.5,
+    11.5
+   ],
+   [
+    28.0,
+    -11.0
+   ],
+   [
+    -20.5,
+    -11.5
+   ],
+   [
+    -20.5,
+    -10.5
+   ],
+   [
+    -27.5,
+    -10.5
+   ],
+   [
+    -28.0,
+    11.0
+   ]
+  ],
+  "areaM2": 1244
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "900",
+  "addr:street": "G Street",
+  "building": "office",
+  "building:levels": "9",
+  "website": "http://900gstreet.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

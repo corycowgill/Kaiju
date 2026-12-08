@@ -1,0 +1,47 @@
+{
+ "building": "b154",
+ "name": "The Homer Building",
+ "osmRef": "way/48041587",
+ "layout": {
+  "xz": [
+   15.0,
+   -217.8
+  ],
+  "heightM": 43.5,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    24.5,
+    -39.5
+   ],
+   [
+    -26.5,
+    -39.5
+   ],
+   [
+    -26.0,
+    39.5
+   ],
+   [
+    26.0,
+    39.5
+   ]
+  ],
+  "areaM2": 4068
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Homer Building",
+  "addr:housenumber": "601",
+  "addr:street": "13th Street Northwest",
+  "building": "office",
+  "height": "43.50",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5,
+  "osm": 43.5
+ }
+}

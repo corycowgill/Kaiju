@@ -1,0 +1,174 @@
+{
+ "building": "b324",
+ "name": "U.S. Department of Health and Human Services",
+ "osmRef": "way/48037330",
+ "layout": {
+  "xz": [
+   270.6,
+   30.0
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -51.0,
+    -36.0
+   ],
+   [
+    -51.0,
+    36.5
+   ],
+   [
+    -46.0,
+    36.5
+   ],
+   [
+    -46.0,
+    44.0
+   ],
+   [
+    -41.5,
+    44.0
+   ],
+   [
+    -41.0,
+    42.0
+   ],
+   [
+    -39.0,
+    42.0
+   ],
+   [
+    -39.0,
+    47.5
+   ],
+   [
+    39.5,
+    47.5
+   ],
+   [
+    40.0,
+    41.5
+   ],
+   [
+    41.5,
+    42.0
+   ],
+   [
+    42.5,
+    44.0
+   ],
+   [
+    46.5,
+    44.0
+   ],
+   [
+    46.5,
+    38.0
+   ],
+   [
+    51.0,
+    37.0
+   ],
+   [
+    51.5,
+    -34.5
+   ],
+   [
+    44.0,
+    -34.5
+   ],
+   [
+    44.0,
+    -43.0
+   ],
+   [
+    41.0,
+    -43.0
+   ],
+   [
+    40.0,
+    -40.5
+   ],
+   [
+    37.5,
+    -41.0
+   ],
+   [
+    37.5,
+    -48.0
+   ],
+   [
+    -39.0,
+    -47.5
+   ],
+   [
+    -39.5,
+    -40.0
+   ],
+   [
+    -42.0,
+    -40.0
+   ],
+   [
+    -43.0,
+    -42.5
+   ],
+   [
+    -46.5,
+    -42.5
+   ],
+   [
+    -46.5,
+    -36.0
+   ]
+  ],
+  "areaM2": 9346
+ },
+ "podiums": [],
+ "osm": {
+  "name": "U.S. Department of Health and Human Services",
+  "addr:housenumber": "200",
+  "addr:street": "Independence Avenue Southwest",
+  "building": "yes",
+  "building:levels": "9",
+  "wikidata": "Q15226468",
+  "wikipedia": "en:Hubert H. Humphrey Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q15226468",
+  "label": "Hubert H. Humphrey Building",
+  "description": "federal office building in Washington, D.C.",
+  "year": "1977",
+  "style": [
+   "postmodern architecture"
+  ],
+  "images": [
+   "Dept Health and Human Services HQ sign Washington DC 2025-02-07 13-58-43 1.jpg"
+  ],
+  "commonsCategory": "Hubert H. Humphrey Building",
+  "enwiki": "Hubert H. Humphrey Building"
+ },
+ "wikipedia": {
+  "title": "Hubert H. Humphrey Building",
+  "infoboxImage": "Hubert H. Humphrey Building, located at the foot of Capitol Hill, Washington, D.C LCCN2013634632.jpg",
+  "infobox": {
+   "architect": "Marcel Breuer",
+   "architecture_firm": "| main_contractor = Hass & Haynie, Blake Construction Company (joint venture)",
+   "architectural_style": "Postmodern, brutalist",
+   "floor_count": "8",
+   "completion_date": "November 1, 1977",
+   "material": "Steel and precast concrete"
+  },
+  "lead": "he District of Columbia, along with the Robert C. Weaver Federal Building, and is listed on the National Register of Historic Places.\nPlanning for a generic federal structure on the site began in the mid-1960s, and HEW secretary Wilbur J. Cohen decided to move the department's executive offices there. Construction began in May 1972 after several changes to plans. The Hubert H. Humphrey Building was dedicated on November 1, 1977, in honor of former U.S. vice president and sitting U.S. senator Hubert H. Humphrey. After the HEW's education component was given to the newly created United States Department of Education in 1979, the HHS continued to occupy the structure.\nThe design of the building was influenced by its location above a sewage line, the Third Street highway tunnel, and adjoining air ducts. The Humphrey Building is set back significantly from Independence Avenue, and there is a large concrete plaza outside. The lowest two floors are set back from the upper stories, which are suspended from steel trusses above. The facade is composed of travertine, along with cast-in-place and precast concrete. The ground floor has spaces such as a lobby, exhibition space, and an auditorium, and there are additional amenity areas on the second floor. There are also three basements. The interiors are broken up by the main support columns and three cores, which contain elevators and other essential infrastructure. The third through seventh stories are mostly identical in layout, except for the sixth floor, which has the HHS secretary's suite. The interior walls were prefabricated with infrastructure such as wiring and piping. Meeting, office, and dining facilities occupy the penthouse level of the building, which is surrounded by a balcony. Commentary on the design has been mixed.",
+  "sections": {
+   "Architecture": "The Hubert H. Humphrey Building was primarily designed by Marcel Breuer in the brutalist style. It was one of Breuer's final designs, as he retired from his architectural practice in 1976. The Humphrey Building is also the second of Breuer's two designs in Washington, D.C., after the Robert C. Weaver Federal Building, Herbert Beckhard and Nolen-Swinburne & Associates assisted with the design, having previously collaborated with him in the design of the Weaver Building. In addition, the Humphrey Building includes multiple works of art, since Breuer had preferred to incorporate visual art in his buildings. Breuer, Annette Kaplan, James Rosati, and Jan Yoors were commissioned to design the building's original artworks, including tapestries and sculptures.\nThe Humphrey Building was one of nine brutalist federal government buildings constructed in Southwest Washington, D.C., in the third quarter of the 20th century. When it opened, Breuer's office issued a fact sheet calling it \"a large building which still maintains a human scale\".",
+   "Facade": "The facade is made of travertine, along with light-hued cast-in-place and darker-toned precast concrete. The stair towers, along with the columns on the north, east, and west elevations, are each made of cast-in-place concrete. This material is also used for the south elevation and the adjoining sections of the east and west elevations, while precast concrete is used in the rest of the facade. The facade is divided vertically into bays on the north elevation, 49 on the south elevation, and 45 on the west and east elevations. The cast-in-place concrete was poured into wooden formwork boards, creating vertical grooves at the stair towers and horizontal grooves elsewhere."
+  }
+ },
+ "heights": {
+  "layout": 35.5
+ }
+}

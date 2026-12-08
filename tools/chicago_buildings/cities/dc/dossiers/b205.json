@@ -1,0 +1,52 @@
+{
+ "building": "b205",
+ "name": "20 M Street SE",
+ "osmRef": "way/67260431",
+ "layout": {
+  "xz": [
+   383.2,
+   248.0
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(42 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -26.0,
+    -20.0
+   ],
+   [
+    -26.0,
+    18.5
+   ],
+   [
+    7.0,
+    18.5
+   ],
+   [
+    9.0,
+    20.0
+   ],
+   [
+    26.5,
+    18.0
+   ],
+   [
+    23.0,
+    -20.0
+   ]
+  ],
+  "areaM2": 1965
+ },
+ "podiums": [],
+ "osm": {
+  "name": "20 M Street SE",
+  "addr:housenumber": "20",
+  "addr:street": "M Street Southeast",
+  "building": "office"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

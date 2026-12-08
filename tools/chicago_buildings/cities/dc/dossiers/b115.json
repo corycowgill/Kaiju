@@ -1,0 +1,59 @@
+{
+ "building": "b115",
+ "name": "600 5th",
+ "osmRef": "way/1539818202",
+ "layout": {
+  "xz": [
+   183.3,
+   -217.7
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -27.0,
+    38.5
+   ],
+   [
+    18.0,
+    39.0
+   ],
+   [
+    18.0,
+    -20.0
+   ],
+   [
+    27.0,
+    -20.0
+   ],
+   [
+    27.0,
+    -37.0
+   ],
+   [
+    18.0,
+    -37.0
+   ],
+   [
+    18.0,
+    -39.0
+   ],
+   [
+    -26.5,
+    -39.0
+   ]
+  ],
+  "areaM2": 3632
+ },
+ "podiums": [],
+ "osm": {
+  "name": "600 5th",
+  "building": "commercial",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "building": "b366",
+ "name": "World Bank (G Building)",
+ "osmRef": "relation/1024433",
+ "layout": {
+  "xz": [
+   -194.4,
+   -217.8
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    19.5,
+    39.0
+   ],
+   [
+    19.5,
+    13.0
+   ],
+   [
+    26.0,
+    13.0
+   ],
+   [
+    26.0,
+    0.0
+   ],
+   [
+    28.5,
+    0.0
+   ],
+   [
+    28.0,
+    -39.0
+   ],
+   [
+    -28.5,
+    -38.5
+   ],
+   [
+    -28.0,
+    13.0
+   ],
+   [
+    11.0,
+    13.0
+   ],
+   [
+    11.5,
+    39.0
+   ]
+  ],
+  "areaM2": 3109
+ },
+ "podiums": [],
+ "osm": {
+  "name": "World Bank (G Building)",
+  "addr:housenumber": "1776",
+  "addr:street": "G Street Northwest",
+  "building": "office",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "building": "b118",
+ "name": "Patriots Plaza I",
+ "osmRef": "way/48037331",
+ "layout": {
+  "xz": [
+   223.9,
+   95.4
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -23.5,
+    -34.0
+   ],
+   [
+    -23.0,
+    34.5
+   ],
+   [
+    6.0,
+    34.5
+   ],
+   [
+    6.0,
+    33.0
+   ],
+   [
+    16.5,
+    33.0
+   ],
+   [
+    17.0,
+    8.5
+   ],
+   [
+    18.0,
+    8.5
+   ],
+   [
+    18.0,
+    15.5
+   ],
+   [
+    23.5,
+    15.5
+   ],
+   [
+    23.5,
+    0.0
+   ],
+   [
+    18.0,
+    0.0
+   ],
+   [
+    18.0,
+    2.0
+   ],
+   [
+    17.0,
+    2.0
+   ],
+   [
+    17.0,
+    -15.0
+   ],
+   [
+    15.0,
+    -15.0
+   ],
+   [
+    15.0,
+    -21.0
+   ]
+  ],
+  "areaM2": 2538
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Patriots Plaza I",
+  "addr:housenumber": "395",
+  "addr:street": "E Street Southwest",
+  "building": "commercial",
+  "building:levels": "12",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

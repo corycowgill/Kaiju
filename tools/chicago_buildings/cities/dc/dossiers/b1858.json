@@ -1,0 +1,589 @@
+{
+ "building": "b1858",
+ "name": "National Museum of African Art",
+ "osmRef": "way/26765041",
+ "layout": {
+  "xz": [
+   77.9,
+   0.8
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "osm:parts",
+  "footprint": [
+   [
+    -14.0,
+    -10.0
+   ],
+   [
+    -14.0,
+    9.5
+   ],
+   [
+    14.5,
+    9.5
+   ],
+   [
+    14.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 551
+ },
+ "podiums": [],
+ "osm": {
+  "name": "National Museum of African Art",
+  "addr:housenumber": "950",
+  "addr:street": "Independence Avenue Southwest",
+  "building": "yes",
+  "height": "6 m",
+  "wikidata": "Q46812",
+  "wikipedia": "en:National Museum of African Art",
+  "website": "https://africa.si.edu/",
+  "tourism": "museum"
+ },
+ "parts": [
+  {
+   "osm": "way/1017915428",
+   "poly": [
+    [
+     -6.03,
+     -6.05
+    ],
+    [
+     -6.57,
+     -7.22
+    ],
+    [
+     -7.48,
+     -8.14
+    ],
+    [
+     -8.66,
+     -8.7
+    ],
+    [
+     -9.95,
+     -8.83
+    ],
+    [
+     -11.11,
+     -8.57
+    ],
+    [
+     -12.14,
+     -7.96
+    ],
+    [
+     -12.91,
+     -7.06
+    ],
+    [
+     -13.38,
+     -5.97
+    ],
+    [
+     -13.47,
+     -4.79
+    ],
+    [
+     -13.19,
+     -3.64
+    ],
+    [
+     -12.58,
+     -2.63
+    ],
+    [
+     -11.67,
+     -1.87
+    ],
+    [
+     -10.57,
+     -1.41
+    ],
+    [
+     -9.28,
+     -1.32
+    ],
+    [
+     -8.03,
+     -1.69
+    ],
+    [
+     -6.97,
+     -2.44
+    ],
+    [
+     -6.24,
+     -3.51
+    ],
+    [
+     -5.92,
+     -4.76
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 44,
+   "roof_shape": "dome",
+   "roof_colour": "#43b3ae"
+  },
+  {
+   "osm": "way/1017915429",
+   "poly": [
+    [
+     3.04,
+     -6.08
+    ],
+    [
+     2.49,
+     -7.25
+    ],
+    [
+     1.57,
+     -8.17
+    ],
+    [
+     0.4,
+     -8.73
+    ],
+    [
+     -0.89,
+     -8.87
+    ],
+    [
+     -2.05,
+     -8.6
+    ],
+    [
+     -3.07,
+     -7.98
+    ],
+    [
+     -3.85,
+     -7.09
+    ],
+    [
+     -4.31,
+     -6.0
+    ],
+    [
+     -4.41,
+     -4.82
+    ],
+    [
+     -4.14,
+     -3.67
+    ],
+    [
+     -3.51,
+     -2.66
+    ],
+    [
+     -2.61,
+     -1.89
+    ],
+    [
+     -1.51,
+     -1.45
+    ],
+    [
+     -0.21,
+     -1.36
+    ],
+    [
+     1.03,
+     -1.72
+    ],
+    [
+     2.09,
+     -2.47
+    ],
+    [
+     2.82,
+     -3.55
+    ],
+    [
+     3.15,
+     -4.8
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 44,
+   "roof_shape": "dome",
+   "roof_colour": "#43b3ae"
+  },
+  {
+   "osm": "way/1017915430",
+   "poly": [
+    [
+     12.29,
+     -6.11
+    ],
+    [
+     11.74,
+     -7.28
+    ],
+    [
+     10.83,
+     -8.2
+    ],
+    [
+     9.66,
+     -8.75
+    ],
+    [
+     8.36,
+     -8.89
+    ],
+    [
+     7.2,
+     -8.62
+    ],
+    [
+     6.19,
+     -8.01
+    ],
+    [
+     5.41,
+     -7.12
+    ],
+    [
+     4.95,
+     -6.03
+    ],
+    [
+     4.85,
+     -4.85
+    ],
+    [
+     5.12,
+     -3.7
+    ],
+    [
+     5.74,
+     -2.7
+    ],
+    [
+     6.65,
+     -1.92
+    ],
+    [
+     7.75,
+     -1.47
+    ],
+    [
+     9.05,
+     -1.39
+    ],
+    [
+     10.3,
+     -1.74
+    ],
+    [
+     11.35,
+     -2.51
+    ],
+    [
+     12.08,
+     -3.57
+    ],
+    [
+     12.41,
+     -4.82
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 44,
+   "roof_shape": "dome",
+   "roof_colour": "#43b3ae"
+  },
+  {
+   "osm": "way/1017915431",
+   "poly": [
+    [
+     -6.22,
+     3.08
+    ],
+    [
+     -6.76,
+     1.92
+    ],
+    [
+     -7.67,
+     0.99
+    ],
+    [
+     -8.85,
+     0.43
+    ],
+    [
+     -10.14,
+     0.3
+    ],
+    [
+     -11.3,
+     0.57
+    ],
+    [
+     -12.32,
+     1.17
+    ],
+    [
+     -13.1,
+     2.07
+    ],
+    [
+     -13.57,
+     3.17
+    ],
+    [
+     -13.66,
+     4.34
+    ],
+    [
+     -13.38,
+     5.49
+    ],
+    [
+     -12.77,
+     6.49
+    ],
+    [
+     -11.86,
+     7.27
+    ],
+    [
+     -10.76,
+     7.72
+    ],
+    [
+     -9.47,
+     7.8
+    ],
+    [
+     -8.21,
+     7.44
+    ],
+    [
+     -7.16,
+     6.68
+    ],
+    [
+     -6.43,
+     5.62
+    ],
+    [
+     -6.1,
+     4.37
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 44,
+   "roof_shape": "dome",
+   "roof_colour": "#43b3ae"
+  },
+  {
+   "osm": "way/1017915432",
+   "poly": [
+    [
+     3.03,
+     2.88
+    ],
+    [
+     2.48,
+     1.71
+    ],
+    [
+     1.57,
+     0.79
+    ],
+    [
+     0.4,
+     0.23
+    ],
+    [
+     -0.9,
+     0.1
+    ],
+    [
+     -2.06,
+     0.37
+    ],
+    [
+     -3.07,
+     0.98
+    ],
+    [
+     -3.85,
+     1.87
+    ],
+    [
+     -4.31,
+     2.96
+    ],
+    [
+     -4.42,
+     4.14
+    ],
+    [
+     -4.14,
+     5.29
+    ],
+    [
+     -3.52,
+     6.29
+    ],
+    [
+     -2.61,
+     7.07
+    ],
+    [
+     -1.51,
+     7.52
+    ],
+    [
+     -0.21,
+     7.6
+    ],
+    [
+     1.03,
+     7.23
+    ],
+    [
+     2.08,
+     6.48
+    ],
+    [
+     2.82,
+     5.41
+    ],
+    [
+     3.15,
+     4.16
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 44,
+   "roof_shape": "dome",
+   "roof_colour": "#43b3ae"
+  },
+  {
+   "osm": "way/1017915433",
+   "poly": [
+    [
+     12.39,
+     2.99
+    ],
+    [
+     11.84,
+     1.82
+    ],
+    [
+     10.92,
+     0.9
+    ],
+    [
+     9.75,
+     0.33
+    ],
+    [
+     8.46,
+     0.2
+    ],
+    [
+     7.3,
+     0.47
+    ],
+    [
+     6.28,
+     1.09
+    ],
+    [
+     5.5,
+     1.97
+    ],
+    [
+     5.04,
+     3.07
+    ],
+    [
+     4.94,
+     4.25
+    ],
+    [
+     5.21,
+     5.4
+    ],
+    [
+     5.83,
+     6.41
+    ],
+    [
+     6.74,
+     7.18
+    ],
+    [
+     7.84,
+     7.62
+    ],
+    [
+     9.14,
+     7.71
+    ],
+    [
+     10.38,
+     7.34
+    ],
+    [
+     11.44,
+     6.59
+    ],
+    [
+     12.17,
+     5.52
+    ],
+    [
+     12.5,
+     4.27
+    ]
+   ],
+   "top": 8.0,
+   "min": 0.0,
+   "areaM2": 44,
+   "roof_shape": "dome",
+   "roof_colour": "#43b3ae"
+  }
+ ],
+ "partsCoverage": 0.48,
+ "partsTopM": 8.0,
+ "wikidata": {
+  "id": "Q46812",
+  "label": "National Museum of African Art",
+  "description": "museum about African Art located in Washington, D.C., a division of the Smithsonian Institution",
+  "year": "1964",
+  "images": [
+   "National Museum of African Art DC 2007 003.jpg"
+  ],
+  "commonsCategory": "National Museum of African Art",
+  "enwiki": "National Museum of African Art"
+ },
+ "wikipedia": {
+  "title": "National Museum of African Art",
+  "infoboxImage": "National Museum of African Art, 2019.jpg",
+  "lead": "The National Museum of African Art is the Smithsonian Institution's African art museum, located on the National Mall of the United States capital. Its collections include 9,000 works of traditional and contemporary African art from both Sub-Saharan and North Africa, 300,000 photographs, and 50,000 library volumes. It was the first institution dedicated to African art in the United States and remains the largest collection. The Washington Post called the museum a mainstay in the international art world and the main venue for contemporary African art in the United States.\n\nThe museum was founded in 1964 by a former Foreign Service officer in Capitol Hill. The collection focused on traditional African art and an educational mission to teach black cultural heritage. To ensure the museum's longevity, the founder lobbied Congress to adopt the museum under the Smithsonian's auspices. It joined the Smithsonian in 1979 and became the National Museum of African Art two years later. A new, primarily underground museum building was completed in 1987, just off the National Mall and adjacent to other Smithsonian museums. It is among the Smithsonian's smallest museums.\n\nThe African art museum took a scholarly direction over the next twenty years, with less social programming. It collected traditional and contemporary works of historical importance. Exhibitions include both internal and borrowed works and have ranged from solo artists to broad survey shows. The museum hosts two-to-three temporary exhibitions and ten special events annually. The preferred abbreviation for its name is NMAfA.",
+  "sections": {
+   "Architecture": "and Smithsonian Institution Building (center), and African art museum (near right)]]\nThe museum's National Mall building construction began in mid-1983. The project, which also included the Sackler Gallery for the Smithsonian's Asian art, created 368,000 square feet of exhibition space at the cost of $73.2 million, half of which from the federal government. Almost all of this room was created underground so as not to affect the quadrangle's landmark Smithsonian Institution Building (the Castle), its greenery, or its view. The Smithsonian Castle hides the museum and South Quadrangle from the National Mall, which has contributed to the museum's lower attendance compared with other Mall attractions. The quadrangle project's design architect was Jean-Paul Carlhian of Shepley, Bulfinch, Richardson & Abbott, based on a concept by Junzō Yoshimura. The two new museums had little involvement in the architectural designs drawn in the 1970s before their arrival.\nThe African art and Sackler buildings were built as twin pavilions, each one story above ground and with similar display space: five galleries each, and only one with natural light. They are differentiated by their roof adornments: domes on the African art building and pyramids on the Sackler. The African art pavilion was built in red granite and used the circle shape as its architectural theme, with round windows, a rounded entrance staircase, and six round domes on its roof. Inside, a limestone foyer overlooks the gardens. A c"
+  }
+ },
+ "heights": {
+  "layout": 8.0,
+  "osm": 6.0,
+  "parts": 8.0
+ }
+}

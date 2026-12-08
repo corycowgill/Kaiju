@@ -1,0 +1,53 @@
+{
+ "building": "b358",
+ "name": "Lerner Health and Wellness Center",
+ "osmRef": "way/66417848",
+ "layout": {
+  "xz": [
+   -358.4,
+   -234.7
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(32 m) clamped 7-40 m",
+  "footprint": [
+   [
+    32.0,
+    -18.0
+   ],
+   [
+    -5.0,
+    -18.5
+   ],
+   [
+    -5.0,
+    0.5
+   ],
+   [
+    -32.0,
+    0.5
+   ],
+   [
+    -32.0,
+    18.0
+   ],
+   [
+    32.0,
+    18.5
+   ]
+  ],
+  "areaM2": 1830
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Lerner Health and Wellness Center",
+  "addr:housenumber": "2301",
+  "addr:street": "G Street Northwest",
+  "building": "university",
+  "website": "https://students.gwu.edu/campus-rec-facilities-hours-operation"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "id": "block_b464",
+ "building": "b464",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b464"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#c6bfae",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -14.5,
+     -10.0
+    ],
+    [
+     -7.0,
+     -10.0
+    ],
+    [
+     -7.0,
+     -21.5
+    ],
+    [
+     -25.0,
+     -21.5
+    ],
+    [
+     -25.0,
+     20.5
+    ],
+    [
+     -7.5,
+     20.5
+    ],
+    [
+     -7.5,
+     21.5
+    ],
+    [
+     6.0,
+     21.5
+    ],
+    [
+     6.0,
+     20.5
+    ],
+    [
+     15.0,
+     20.5
+    ],
+    [
+     15.0,
+     21.5
+    ],
+    [
+     25.0,
+     21.5
+    ],
+    [
+     25.0,
+     10.5
+    ],
+    [
+     16.0,
+     10.5
+    ],
+    [
+     16.0,
+     9.0
+    ],
+    [
+     6.0,
+     9.0
+    ],
+    [
+     6.0,
+     10.5
+    ],
+    [
+     -14.5,
+     9.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037326"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

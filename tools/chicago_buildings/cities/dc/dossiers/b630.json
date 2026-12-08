@@ -1,0 +1,61 @@
+{
+ "building": "b630",
+ "name": "Corcoran Hall",
+ "osmRef": "way/66409168",
+ "layout": {
+  "xz": [
+   -283.6,
+   -245.4
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -12.0,
+    -24.0
+   ],
+   [
+    -12.5,
+    17.5
+   ],
+   [
+    -4.0,
+    17.5
+   ],
+   [
+    -4.0,
+    23.5
+   ],
+   [
+    12.0,
+    23.5
+   ],
+   [
+    12.0,
+    1.5
+   ],
+   [
+    9.0,
+    1.5
+   ],
+   [
+    9.0,
+    -24.0
+   ]
+  ],
+  "areaM2": 1026
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Corcoran Hall",
+  "addr:housenumber": "725",
+  "addr:street": "21st Street Northwest",
+  "building": "university",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

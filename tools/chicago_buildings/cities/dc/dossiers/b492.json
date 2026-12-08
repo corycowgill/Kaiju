@@ -1,0 +1,49 @@
+{
+ "building": "b492",
+ "name": "",
+ "osmRef": "way/67100200",
+ "layout": {
+  "xz": [
+   428.6,
+   -226.4
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -11.5,
+    -10.5
+   ],
+   [
+    23.5,
+    -0.5
+   ],
+   [
+    26.0,
+    -10.5
+   ],
+   [
+    -17.0,
+    -22.0
+   ],
+   [
+    -26.0,
+    10.5
+   ],
+   [
+    -18.0,
+    13.0
+   ]
+  ],
+  "areaM2": 646
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

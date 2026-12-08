@@ -1,0 +1,43 @@
+{
+ "building": "b240",
+ "name": "950 L'Enfant Plaza",
+ "osmRef": "way/48040384",
+ "layout": {
+  "xz": [
+   87.4,
+   104.6
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -57.5,
+    -18.0
+   ],
+   [
+    -57.5,
+    17.5
+   ],
+   [
+    57.5,
+    17.5
+   ],
+   [
+    57.5,
+    -18.0
+   ]
+  ],
+  "areaM2": 4082
+ },
+ "podiums": [],
+ "osm": {
+  "name": "950 L'Enfant Plaza",
+  "building": "yes",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

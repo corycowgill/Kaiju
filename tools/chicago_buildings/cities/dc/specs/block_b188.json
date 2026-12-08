@@ -1,0 +1,64 @@
+{
+ "id": "block_b188",
+ "building": "b188",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b188"
+ ],
+ "heightM": 39.87,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#dcd6c8",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     13.5,
+     -37.0
+    ],
+    [
+     -12.5,
+     -37.0
+    ],
+    [
+     -12.0,
+     26.0
+    ],
+    [
+     -13.5,
+     29.0
+    ],
+    [
+     -11.5,
+     31.0
+    ],
+    [
+     3.0,
+     30.5
+    ],
+    [
+     3.0,
+     36.5
+    ],
+    [
+     14.0,
+     36.5
+    ]
+   ],
+   "min": 0,
+   "top": 39.87
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041261"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

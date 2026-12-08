@@ -1,0 +1,58 @@
+{
+ "id": "aka_white_house",
+ "building": "b136",
+ "name": "AKA White House",
+ "address": "1710 H Street Northwest",
+ "replaces": [
+  "b136"
+ ],
+ "heightM": 43.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc4b4",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.0,
+     17.5
+    ],
+    [
+     20.5,
+     -17.5
+    ],
+    [
+     -20.5,
+     -17.0
+    ],
+    [
+     -20.5,
+     13.5
+    ],
+    [
+     -9.0,
+     13.5
+    ],
+    [
+     -9.0,
+     17.5
+    ]
+   ],
+   "min": 0,
+   "top": 43.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66420126",
+  "Wikidata Q17510259",
+  "Wikipedia: AKA White House"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,45 @@
+{
+ "building": "b398",
+ "name": "NBC NewsChannel, C-SPAN",
+ "osmRef": "way/74035691",
+ "layout": {
+  "xz": [
+   349.7,
+   -163.6
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    46.0,
+    -16.5
+   ],
+   [
+    -45.5,
+    -16.5
+   ],
+   [
+    -45.5,
+    16.5
+   ],
+   [
+    46.0,
+    16.5
+   ]
+  ],
+  "areaM2": 3020
+ },
+ "podiums": [],
+ "osm": {
+  "name": "NBC NewsChannel, C-SPAN",
+  "addr:housenumber": "400",
+  "addr:street": "North Capitol Street Northwest",
+  "building": "yes",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

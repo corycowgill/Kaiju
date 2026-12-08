@@ -1,0 +1,65 @@
+{
+ "id": "intercontinental_washington_d_c_the_whar",
+ "building": "b182",
+ "name": "InterContinental Washington D.C. - The Wharf",
+ "address": "801 Wharf Street Southwest",
+ "replaces": [
+  "b182"
+ ],
+ "heightM": 39.87,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#c6bfae",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     28.0,
+     -9.5
+    ],
+    [
+     15.5,
+     3.0
+    ],
+    [
+     -16.0,
+     -28.5
+    ],
+    [
+     -38.5,
+     -5.5
+    ],
+    [
+     -27.0,
+     6.0
+    ],
+    [
+     -29.0,
+     8.0
+    ],
+    [
+     4.5,
+     41.5
+    ],
+    [
+     41.5,
+     3.5
+    ]
+   ],
+   "min": 0,
+   "top": 39.87
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/532861091",
+  "Wikidata Q111394716"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

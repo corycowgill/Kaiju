@@ -1,0 +1,60 @@
+{
+ "building": "b409",
+ "name": "Boathouse Apartments",
+ "osmRef": "way/533930172",
+ "layout": {
+  "xz": [
+   -438.6,
+   -270.7
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(40 m) clamped 7-30 m",
+  "footprint": [
+   [
+    31.0,
+    26.5
+   ],
+   [
+    30.0,
+    26.0
+   ],
+   [
+    35.0,
+    18.5
+   ],
+   [
+    22.5,
+    5.0
+   ],
+   [
+    -26.0,
+    -28.5
+   ],
+   [
+    -31.0,
+    -28.5
+   ],
+   [
+    -40.0,
+    -16.0
+   ],
+   [
+    29.0,
+    31.0
+   ]
+  ],
+  "areaM2": 1426
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Boathouse Apartments",
+  "addr:housenumber": "2601",
+  "addr:street": "Virginia Avenue Northwest",
+  "building": "residential"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

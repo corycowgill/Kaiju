@@ -1,0 +1,48 @@
+{
+ "id": "block_b418",
+ "building": "b418",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b418"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#cbbba2",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     9.5,
+     -11.5
+    ],
+    [
+     -10.0,
+     -11.0
+    ],
+    [
+     -10.0,
+     11.5
+    ],
+    [
+     9.5,
+     11.5
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041297"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

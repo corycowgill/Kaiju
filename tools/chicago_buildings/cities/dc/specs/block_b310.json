@@ -1,0 +1,50 @@
+{
+ "id": "block_b310",
+ "building": "b310",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b310"
+ ],
+ "heightM": 35.36,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#e0d8c6",
+  "glass": "#46545e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.0,
+     -3.5
+    ],
+    [
+     -16.0,
+     3.5
+    ],
+    [
+     15.5,
+     4.0
+    ],
+    [
+     15.5,
+     -3.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.36
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041528"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,88 @@
+{
+ "building": "b340",
+ "name": "US International Trade Commission",
+ "osmRef": "way/48037593",
+ "layout": {
+  "xz": [
+   188.7,
+   111.2
+  ],
+  "heightM": 32.5,
+  "levels": 9,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    49.0,
+    -15.5
+   ],
+   [
+    -43.0,
+    -15.5
+   ],
+   [
+    -43.0,
+    -14.5
+   ],
+   [
+    -46.5,
+    -14.0
+   ],
+   [
+    -49.0,
+    -9.5
+   ],
+   [
+    -48.0,
+    -6.5
+   ],
+   [
+    -46.0,
+    -4.5
+   ],
+   [
+    -43.5,
+    -4.0
+   ],
+   [
+    -43.5,
+    -3.0
+   ],
+   [
+    -25.0,
+    15.5
+   ],
+   [
+    12.5,
+    16.0
+   ],
+   [
+    12.5,
+    15.0
+   ],
+   [
+    30.5,
+    15.0
+   ],
+   [
+    49.0,
+    -2.5
+   ]
+  ],
+  "areaM2": 2568
+ },
+ "podiums": [],
+ "osm": {
+  "name": "US International Trade Commission",
+  "addr:housenumber": "500",
+  "addr:street": "E Street Southwest",
+  "building": "yes",
+  "height": "32.6136",
+  "building:levels": "9",
+  "website": "https://www.usitc.gov/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.5,
+  "osm": 32.6136
+ }
+}

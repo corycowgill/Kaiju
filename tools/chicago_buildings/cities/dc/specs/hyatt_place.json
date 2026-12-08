@@ -1,0 +1,56 @@
+{
+ "id": "hyatt_place",
+ "building": "b119",
+ "name": "Hyatt Place",
+ "address": "400 E Street Southwest",
+ "replaces": [
+  "b119"
+ ],
+ "heightM": 43.2,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -20.29,
+     -23.81
+    ],
+    [
+     -20.34,
+     -2.72
+    ],
+    [
+     -0.39,
+     -2.68
+    ],
+    [
+     -0.45,
+     24.18
+    ],
+    [
+     20.02,
+     24.23
+    ],
+    [
+     20.13,
+     -23.72
+    ]
+   ],
+   "min": 0.0,
+   "top": 43.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48085044"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

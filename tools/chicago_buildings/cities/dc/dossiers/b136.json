@@ -1,0 +1,81 @@
+{
+ "building": "b136",
+ "name": "AKA White House",
+ "osmRef": "way/66420126",
+ "layout": {
+  "xz": [
+   -179.4,
+   -263.8
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    20.0,
+    17.5
+   ],
+   [
+    20.5,
+    -17.5
+   ],
+   [
+    -20.5,
+    -17.0
+   ],
+   [
+    -20.5,
+    13.5
+   ],
+   [
+    -9.0,
+    13.5
+   ],
+   [
+    -9.0,
+    17.5
+   ]
+  ],
+  "areaM2": 1370
+ },
+ "podiums": [],
+ "osm": {
+  "name": "AKA White House",
+  "addr:housenumber": "1710",
+  "addr:street": "H Street Northwest",
+  "building": "yes",
+  "building:levels": "11",
+  "wikidata": "Q17510259",
+  "website": "https://www.stayaka.com/locations/washington-dc",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q17510259",
+  "label": "AKA White House",
+  "description": "building in the United States",
+  "floors": [
+   11
+  ],
+  "year": "2005",
+  "images": [
+   "AKA White House, Washington, DC.jpg"
+  ],
+  "enwiki": "AKA White House"
+ },
+ "wikipedia": {
+  "title": "AKA White House",
+  "infoboxImage": "AKA White House, Washington, DC.jpg",
+  "infobox": {
+   "architect": "| operator = AKA",
+   "floor_count": "11"
+  },
+  "lead": "AKA White House is a luxury extended stay hotel owned by Korman Communities located at 1710 H Street NW in Washington, D.C., in the United States. The operator is AKA, the extended-stay hotel brand owned by Korman Communities. AKA White House opened in 2005.",
+  "sections": {
+   "The Metropolitan Building": "1710 H Street NW was constructed in 1958. Originally known as the Metropolitan Building, it was considered one of the finest Modern architecture structures in the city. It was occupied for many years by the Bell Atlantic subsidiary of AT&T, which purchased the building in 1967. The building was shuttered in 1990, and some time after 1997 to H Street Associates, a consortium of developers."
+  }
+ },
+ "heights": {
+  "layout": 43.5
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "building": "b114",
+ "name": "565 Penn Residences",
+ "osmRef": "way/1207911106",
+ "layout": {
+  "xz": [
+   186.2,
+   -118.4
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -28.0,
+    1.0
+   ],
+   [
+    38.0,
+    1.5
+   ],
+   [
+    38.0,
+    -0.5
+   ],
+   [
+    41.0,
+    -0.5
+   ],
+   [
+    41.0,
+    -13.5
+   ],
+   [
+    -41.0,
+    -14.0
+   ],
+   [
+    -40.5,
+    10.0
+   ],
+   [
+    -32.5,
+    13.5
+   ]
+  ],
+  "areaM2": 1334
+ },
+ "podiums": [],
+ "osm": {
+  "name": "565 Penn Residences",
+  "addr:housenumber": "565",
+  "addr:street": "Pennsylvania Avenue Northwest",
+  "building": "apartments",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

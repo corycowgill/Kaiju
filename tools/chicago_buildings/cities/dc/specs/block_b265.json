@@ -1,0 +1,55 @@
+{
+ "id": "block_b265",
+ "building": "b265",
+ "name": "425 2nd Street Northwest",
+ "address": "425 2nd Street Northwest",
+ "replaces": [
+  "b265"
+ ],
+ "heightM": 39.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#6a94b0",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     18.0,
+     -19.5
+    ],
+    [
+     15.0,
+     -19.5
+    ],
+    [
+     15.0,
+     -62.0
+    ],
+    [
+     -18.5,
+     -62.0
+    ],
+    [
+     -18.0,
+     62.0
+    ],
+    [
+     18.5,
+     61.5
+    ]
+   ],
+   "min": 0,
+   "top": 39.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/74035698"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,61 @@
+{
+ "building": "b614",
+ "name": "Hall of Government",
+ "osmRef": "relation/3092192",
+ "layout": {
+  "xz": [
+   -294.5,
+   -235.1
+  ],
+  "heightM": 18.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -5.5,
+    19.0
+   ],
+   [
+    13.5,
+    19.0
+   ],
+   [
+    13.5,
+    -18.5
+   ],
+   [
+    -5.5,
+    -18.5
+   ],
+   [
+    -5.5,
+    4.0
+   ],
+   [
+    -13.5,
+    4.0
+   ],
+   [
+    -14.0,
+    13.5
+   ],
+   [
+    -5.5,
+    14.0
+   ]
+  ],
+  "areaM2": 793
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Hall of Government",
+  "addr:housenumber": "710",
+  "addr:street": "21st Street Northwest",
+  "building": "yes",
+  "building:levels": "4.5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

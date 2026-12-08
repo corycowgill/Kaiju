@@ -1,0 +1,112 @@
+{
+ "id": "shenkman_hall",
+ "building": "b230",
+ "name": "Shenkman Hall",
+ "address": "616 23rd Street Northwest",
+ "replaces": [
+  "b230"
+ ],
+ "heightM": 39.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d6cfbe",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     28.5,
+     -33.0
+    ],
+    [
+     26.0,
+     -33.0
+    ],
+    [
+     25.5,
+     -34.5
+    ],
+    [
+     -5.5,
+     -34.5
+    ],
+    [
+     -5.5,
+     -31.5
+    ],
+    [
+     -9.0,
+     -31.5
+    ],
+    [
+     -9.0,
+     -15.0
+    ],
+    [
+     11.0,
+     -14.5
+    ],
+    [
+     11.0,
+     11.0
+    ],
+    [
+     6.5,
+     11.0
+    ],
+    [
+     -19.5,
+     -6.5
+    ],
+    [
+     -28.5,
+     7.0
+    ],
+    [
+     -26.0,
+     9.0
+    ],
+    [
+     -27.5,
+     11.5
+    ],
+    [
+     5.5,
+     34.0
+    ],
+    [
+     11.0,
+     26.5
+    ],
+    [
+     10.5,
+     26.0
+    ],
+    [
+     11.5,
+     24.0
+    ],
+    [
+     15.0,
+     26.0
+    ],
+    [
+     29.0,
+     26.5
+    ]
+   ],
+   "min": 0,
+   "top": 39.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66417670"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

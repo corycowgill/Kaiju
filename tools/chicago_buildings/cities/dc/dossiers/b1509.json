@@ -1,0 +1,51 @@
+{
+ "building": "b1509",
+ "name": "Department of Agricultural Extensible Building",
+ "osmRef": "way/66418556",
+ "layout": {
+  "xz": [
+   -10.6,
+   3.8
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(20 m) clamped 4-10 m",
+  "footprint": [
+   [
+    5.0,
+    -8.5
+   ],
+   [
+    -11.0,
+    -9.0
+   ],
+   [
+    -11.0,
+    8.5
+   ],
+   [
+    11.0,
+    8.5
+   ],
+   [
+    11.0,
+    -3.0
+   ],
+   [
+    4.5,
+    -2.5
+   ]
+  ],
+  "areaM2": 342
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Department of Agricultural Extensible Building",
+  "addr:street": "Independence Avenue Southwest",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "building": "b478",
+ "name": "Splash Car Wash",
+ "osmRef": "way/67260461",
+ "layout": {
+  "xz": [
+   378.0,
+   163.1
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(51 m) clamped 7-30 m",
+  "footprint": [
+   [
+    6.5,
+    2.0
+   ],
+   [
+    4.0,
+    2.0
+   ],
+   [
+    4.0,
+    -20.5
+   ],
+   [
+    1.5,
+    -20.5
+   ],
+   [
+    1.5,
+    -23.5
+   ],
+   [
+    -8.0,
+    -23.5
+   ],
+   [
+    -7.5,
+    17.5
+   ],
+   [
+    -0.5,
+    17.5
+   ],
+   [
+    -0.5,
+    23.5
+   ],
+   [
+    8.0,
+    23.5
+   ],
+   [
+    7.5,
+    14.5
+   ],
+   [
+    5.0,
+    14.5
+   ],
+   [
+    5.0,
+    6.0
+   ],
+   [
+    6.5,
+    6.0
+   ]
+  ],
+  "areaM2": 554
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Splash Car Wash",
+  "addr:housenumber": "10",
+  "addr:street": "I Street Southeast",
+  "building": "yes",
+  "website": "https://www.splashcarwash.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

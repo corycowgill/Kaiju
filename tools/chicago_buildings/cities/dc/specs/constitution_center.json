@@ -1,0 +1,82 @@
+{
+ "id": "constitution_center",
+ "building": "b176",
+ "name": "Constitution Center",
+ "address": "400 7th Street Southwest",
+ "replaces": [
+  "b176"
+ ],
+ "heightM": 42.672,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9cdb6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -72.5,
+     -54.5
+    ],
+    [
+     -73.0,
+     54.0
+    ],
+    [
+     -54.5,
+     54.0
+    ],
+    [
+     -54.5,
+     72.5
+    ],
+    [
+     54.0,
+     72.5
+    ],
+    [
+     54.0,
+     54.0
+    ],
+    [
+     72.5,
+     54.0
+    ],
+    [
+     72.5,
+     -54.5
+    ],
+    [
+     54.0,
+     -54.5
+    ],
+    [
+     54.0,
+     -72.5
+    ],
+    [
+     -54.5,
+     -72.5
+    ],
+    [
+     -54.5,
+     -54.5
+    ]
+   ],
+   "min": 0,
+   "top": 42.672
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap relation/380735",
+  "Wikidata Q5164089",
+  "Wikipedia: Constitution Center (Washington, D.C.)"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

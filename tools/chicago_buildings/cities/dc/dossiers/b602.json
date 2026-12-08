@@ -1,0 +1,217 @@
+{
+ "building": "b602",
+ "name": "Republican National Committee Offices",
+ "osmRef": "way/48039982",
+ "layout": {
+  "xz": [
+   424.1,
+   57.3
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -15.5,
+    -24.5
+   ],
+   [
+    -15.5,
+    24.5
+   ],
+   [
+    15.5,
+    24.0
+   ],
+   [
+    15.5,
+    7.0
+   ],
+   [
+    12.5,
+    7.0
+   ],
+   [
+    12.5,
+    -3.5
+   ],
+   [
+    15.5,
+    -3.5
+   ],
+   [
+    15.5,
+    -24.0
+   ]
+  ],
+  "areaM2": 1472
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Republican National Committee Offices",
+  "addr:housenumber": "310",
+  "addr:street": "1st Street Southeast",
+  "building": "yes",
+  "building:levels": "5",
+  "wikidata": "Q2145369",
+  "wikipedia": "en:Republican National Committee",
+  "website": "https://www.gop.com"
+ },
+ "parts": [
+  {
+   "osm": "way/447116310",
+   "poly": [
+    [
+     -15.26,
+     -24.7
+    ],
+    [
+     -6.64,
+     -24.7
+    ],
+    [
+     -2.85,
+     -24.69
+    ],
+    [
+     12.58,
+     -24.68
+    ],
+    [
+     12.57,
+     -23.89
+    ],
+    [
+     12.56,
+     -3.4
+    ],
+    [
+     12.55,
+     7.16
+    ],
+    [
+     12.53,
+     24.11
+    ],
+    [
+     12.53,
+     24.54
+    ],
+    [
+     -15.28,
+     24.52
+    ],
+    [
+     -15.25,
+     -5.38
+    ],
+    [
+     -14.83,
+     -5.38
+    ],
+    [
+     -14.82,
+     -16.67
+    ],
+    [
+     -15.27,
+     -16.67
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 1364
+  },
+  {
+   "osm": "way/447116312",
+   "poly": [
+    [
+     12.56,
+     -3.4
+    ],
+    [
+     15.68,
+     -3.4
+    ],
+    [
+     15.71,
+     -23.89
+    ],
+    [
+     12.57,
+     -23.89
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 64
+  },
+  {
+   "osm": "way/447116313",
+   "poly": [
+    [
+     12.53,
+     24.11
+    ],
+    [
+     15.65,
+     24.11
+    ],
+    [
+     15.67,
+     7.16
+    ],
+    [
+     12.55,
+     7.16
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 53
+  },
+  {
+   "osm": "way/447116311",
+   "poly": [
+    [
+     -3.02,
+     -18.66
+    ],
+    [
+     10.44,
+     -18.61
+    ],
+    [
+     10.36,
+     7.91
+    ],
+    [
+     -3.1,
+     7.88
+    ]
+   ],
+   "top": 18.0,
+   "min": 14.4,
+   "areaM2": 357
+  }
+ ],
+ "partsCoverage": 1.01,
+ "partsTopM": 18.0,
+ "wikidata": {
+  "id": "Q2145369",
+  "label": "Republican National Committee",
+  "description": "top institution of the U.S. Republican Party",
+  "year": "1856",
+  "commonsCategory": "Republican National Committee",
+  "enwiki": "Republican National Committee"
+ },
+ "wikipedia": {
+  "title": "Republican National Committee",
+  "infoboxImage": "Republican National Committee (53832137970).jpg",
+  "lead": "The Republican National Committee (RNC) is the primary committee of the Republican Party of the United States. Its members are chosen by the state delegations at the national convention every four years. It is responsible for developing and promoting the Republican brand and political platform, as well as assisting in fundraising and election strategy. It does not have direct authority over elected officials. It is also responsible for organizing and running the Republican National Convention. \n\nWhen a Republican is president, the White House controls the committee. According to Boris Heersink, \"political scientists have traditionally described the parties' national committees as inconsequential but impartial service providers.\"\n\nSimilar committees exist in every U.S. state and most U.S. counties, although in some states party organization is structured by congressional district, allied campaign organizations being governed by a national committee. Joe Gruters is the current committee chairman. An election for the seat is scheduled for January 2027.\n\nThe Democratic Party's counterpart to the RNC is the Democratic National Committee."
+ },
+ "heights": {
+  "layout": 20.5,
+  "parts": 18.0
+ }
+}

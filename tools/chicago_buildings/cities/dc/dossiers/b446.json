@@ -1,0 +1,127 @@
+{
+ "building": "b446",
+ "name": "Saint Patricks Catholic Church",
+ "osmRef": "way/48041605",
+ "layout": {
+  "xz": [
+   77.9,
+   -219.6
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-30 m",
+  "footprint": [
+   [
+    22.0,
+    -15.5
+   ],
+   [
+    -20.5,
+    -15.5
+   ],
+   [
+    -20.5,
+    -6.0
+   ],
+   [
+    -23.5,
+    -6.0
+   ],
+   [
+    -23.5,
+    8.5
+   ],
+   [
+    -20.0,
+    8.5
+   ],
+   [
+    -20.0,
+    13.5
+   ],
+   [
+    4.0,
+    13.0
+   ],
+   [
+    4.0,
+    15.0
+   ],
+   [
+    13.0,
+    15.0
+   ],
+   [
+    13.0,
+    13.5
+   ],
+   [
+    19.5,
+    13.5
+   ],
+   [
+    21.5,
+    11.0
+   ],
+   [
+    20.5,
+    8.0
+   ],
+   [
+    24.0,
+    3.5
+   ],
+   [
+    23.5,
+    -0.5
+   ],
+   [
+    20.5,
+    -5.0
+   ],
+   [
+    21.5,
+    -8.0
+   ],
+   [
+    19.5,
+    -9.5
+   ],
+   [
+    22.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 1276
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Saint Patricks Catholic Church",
+  "addr:housenumber": "619",
+  "addr:street": "10th Street Northwest",
+  "building": "church",
+  "wikidata": "Q18674978",
+  "website": "https://www.saintpatrickdc.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q18674978",
+  "label": "St. Patrick's Catholic Church",
+  "description": "Catholic church in Washington, D.C.",
+  "year": "1794",
+  "images": [
+   "St. Patrick's Catholic Church.JPG"
+  ],
+  "commonsCategory": "St. Patrick's Catholic Church (Washington, D.C.)",
+  "enwiki": "St. Patrick's Catholic Church (Washington, D.C.)"
+ },
+ "wikipedia": {
+  "title": "St. Patrick's Catholic Church (Washington, D.C.)",
+  "infoboxImage": "St. Patrick's Catholic Church.JPG",
+  "lead": "St Patrick's Catholic Church is a Catholic parish in Washington, District of Columbia, United States of America. Established in 1794, it is the oldest Catholic parish in the city of Washington."
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "building": "b374",
+ "name": "Fairchild Building",
+ "osmRef": "way/48037276",
+ "layout": {
+  "xz": [
+   346.4,
+   101.4
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    37.0,
+    -9.5
+   ],
+   [
+    37.0,
+    -15.5
+   ],
+   [
+    -24.5,
+    -15.5
+   ],
+   [
+    -24.5,
+    -9.5
+   ],
+   [
+    -42.5,
+    -9.5
+   ],
+   [
+    -42.5,
+    9.5
+   ],
+   [
+    -24.5,
+    9.5
+   ],
+   [
+    -24.5,
+    15.5
+   ],
+   [
+    36.5,
+    15.0
+   ],
+   [
+    37.0,
+    9.5
+   ],
+   [
+    43.0,
+    9.5
+   ],
+   [
+    43.0,
+    -9.5
+   ]
+  ],
+  "areaM2": 2346
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Fairchild Building",
+  "addr:housenumber": "499",
+  "addr:street": "South Capitol Street Southwest",
+  "building": "office",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

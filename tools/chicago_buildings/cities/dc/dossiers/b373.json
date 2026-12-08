@@ -1,0 +1,44 @@
+{
+ "building": "b373",
+ "name": "",
+ "osmRef": "way/74100356",
+ "layout": {
+  "xz": [
+   45.3,
+   -250.4
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    14.0,
+    7.5
+   ],
+   [
+    14.0,
+    -7.0
+   ],
+   [
+    -14.0,
+    -7.0
+   ],
+   [
+    -14.0,
+    7.5
+   ]
+  ],
+  "areaM2": 406
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "730",
+  "addr:street": "11th Street Northwest",
+  "building": "yes",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

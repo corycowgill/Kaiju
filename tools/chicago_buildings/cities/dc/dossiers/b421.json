@@ -1,0 +1,58 @@
+{
+ "building": "b421",
+ "name": "Wah Luck House",
+ "osmRef": "way/48041330",
+ "layout": {
+  "xz": [
+   169.6,
+   -270.1
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -9.0,
+    -19.0
+   ],
+   [
+    -13.0,
+    -18.5
+   ],
+   [
+    -13.0,
+    -4.5
+   ],
+   [
+    -7.5,
+    -4.5
+   ],
+   [
+    -8.0,
+    31.0
+   ],
+   [
+    13.0,
+    31.0
+   ],
+   [
+    13.0,
+    -31.5
+   ],
+   [
+    -9.0,
+    -31.5
+   ]
+  ],
+  "areaM2": 1388
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Wah Luck House",
+  "building": "residential"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "id": "howard_t_markey_national_courts_building",
+ "building": "b317",
+ "name": "Howard T. Markey National Courts Building",
+ "address": "717 Madison Place Northwest",
+ "replaces": [
+  "b317"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c8c2b2",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.5,
+     43.5
+    ],
+    [
+     22.5,
+     43.5
+    ],
+    [
+     22.0,
+     -43.5
+    ],
+    [
+     1.0,
+     -43.5
+    ],
+    [
+     1.5,
+     9.5
+    ],
+    [
+     -22.0,
+     8.5
+    ],
+    [
+     -22.0,
+     14.0
+    ],
+    [
+     -20.0,
+     14.0
+    ],
+    [
+     -20.0,
+     37.0
+    ],
+    [
+     -22.0,
+     37.0
+    ],
+    [
+     -22.0,
+     43.5
+    ],
+    [
+     -11.0,
+     43.5
+    ],
+    [
+     -11.0,
+     14.5
+    ],
+    [
+     1.0,
+     14.5
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/176111814",
+  "Wikidata Q5920994",
+  "Wikipedia: Howard T. Markey National Courts Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

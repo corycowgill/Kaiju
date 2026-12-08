@@ -1,0 +1,119 @@
+{
+ "id": "250_mass_ave",
+ "building": "b126",
+ "name": "250 Mass Ave",
+ "address": "250 Massachusetts Avenue Northwest",
+ "replaces": [
+  "b126"
+ ],
+ "heightM": 43.2,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -15.48,
+     -58.51
+    ],
+    [
+     -17.99,
+     -54.27
+    ],
+    [
+     -23.1,
+     -54.18
+    ],
+    [
+     -23.1,
+     -12.17
+    ],
+    [
+     -19.15,
+     -10.46
+    ],
+    [
+     8.93,
+     1.69
+    ],
+    [
+     22.54,
+     7.59
+    ],
+    [
+     22.73,
+     -41.53
+    ]
+   ],
+   "min": 0.0,
+   "top": 43.2
+  },
+  {
+   "poly": [
+    [
+     -23.26,
+     17.23
+    ],
+    [
+     -19.66,
+     17.22
+    ],
+    [
+     8.78,
+     17.11
+    ],
+    [
+     22.81,
+     17.05
+    ],
+    [
+     22.97,
+     58.33
+    ],
+    [
+     -11.69,
+     58.47
+    ],
+    [
+     -23.09,
+     58.52
+    ]
+   ],
+   "min": 0.0,
+   "top": 43.2
+  },
+  {
+   "poly": [
+    [
+     -19.15,
+     -10.46
+    ],
+    [
+     -19.66,
+     17.22
+    ],
+    [
+     8.78,
+     17.11
+    ],
+    [
+     8.93,
+     1.69
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1028877116"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

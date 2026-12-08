@@ -1,0 +1,42 @@
+{
+ "building": "b531",
+ "name": "",
+ "osmRef": "way/74035733",
+ "layout": {
+  "xz": [
+   345.8,
+   -168.6
+  ],
+  "heightM": 28.0,
+  "levels": 7,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    26.0,
+    -8.5
+   ],
+   [
+    -26.0,
+    -8.5
+   ],
+   [
+    -26.0,
+    8.5
+   ],
+   [
+    26.0,
+    8.5
+   ]
+  ],
+  "areaM2": 884
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 28.0
+ }
+}

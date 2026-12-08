@@ -1,0 +1,46 @@
+{
+ "building": "b363",
+ "name": "Metropolitian Medical Center",
+ "osmRef": "way/1020448063",
+ "layout": {
+  "xz": [
+   -297.9,
+   -201.2
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -11.0,
+    -13.0
+   ],
+   [
+    -11.0,
+    13.5
+   ],
+   [
+    11.0,
+    13.0
+   ],
+   [
+    11.0,
+    -13.0
+   ]
+  ],
+  "areaM2": 578
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Metropolitian Medical Center",
+  "addr:housenumber": "2112",
+  "addr:street": "F Street Northwest",
+  "building": "commercial",
+  "building:levels": "8",
+  "amenity": "doctors"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

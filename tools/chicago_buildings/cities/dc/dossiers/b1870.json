@@ -1,0 +1,46 @@
+{
+ "building": "b1870",
+ "name": "Pavilion Café",
+ "osmRef": "way/574897355",
+ "layout": {
+  "xz": [
+   112.3,
+   -72.9
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "heuristic:block-median(5 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -6.5,
+    -19.0
+   ],
+   [
+    -6.5,
+    19.0
+   ],
+   [
+    6.5,
+    19.0
+   ],
+   [
+    6.5,
+    -19.0
+   ]
+  ],
+  "areaM2": 494
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Pavilion Café",
+  "addr:housenumber": "401",
+  "addr:street": "Constitution Avenue Northwest",
+  "building": "retail",
+  "website": "https://www.nga.gov/visit/cafes/pavilion-cafe.html/",
+  "amenity": "cafe"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.0
+ }
+}

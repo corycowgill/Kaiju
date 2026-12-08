@@ -1,0 +1,84 @@
+{
+ "building": "b379",
+ "name": "Museum of the Bible",
+ "osmRef": "way/217168150",
+ "layout": {
+  "xz": [
+   229.5,
+   73.8
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    32.5,
+    -31.0
+   ],
+   [
+    32.5,
+    -30.0
+   ],
+   [
+    28.0,
+    -30.0
+   ],
+   [
+    28.0,
+    -31.0
+   ],
+   [
+    -52.5,
+    -31.0
+   ],
+   [
+    -52.5,
+    -5.5
+   ],
+   [
+    53.0,
+    31.0
+   ],
+   [
+    52.5,
+    -31.0
+   ]
+  ],
+  "areaM2": 4596
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Museum of the Bible",
+  "addr:housenumber": "400",
+  "addr:street": "4th Street Southwest",
+  "building": "yes",
+  "building:levels": "8",
+  "wikidata": "Q20980966",
+  "wikipedia": "en:Museum of the Bible",
+  "website": "https://www.museumofthebible.org/",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q20980966",
+  "label": "Museum of the Bible",
+  "description": "history museum in Washington DC, United States",
+  "year": "2017",
+  "images": [
+   "Museumofthebible-2017-11-04-exterior-front-up.jpg"
+  ],
+  "commonsCategory": "Museum of the Bible",
+  "enwiki": "Museum of the Bible"
+ },
+ "wikipedia": {
+  "title": "Museum of the Bible",
+  "infoboxImage": "Museum of the Bible (53839146587).jpg",
+  "infobox": {
+   "architect": "David Greenbaum"
+  },
+  "lead": "The Museum of the Bible is a museum in Washington, D.C., United States, owned by Museum of the Bible, Inc., a nonprofit Christian missionary organization established in 2010 by the Green family. The museum documents the narrative, history, and impact of the Bible. The museum, which opened on November 17, 2017, exhibits around 1,500 objects and artifacts, ranging across 4,000 years of history. Carlos A. Campo has been the CEO since June 2024. The museum states that it had 453,000 guests in 2024, bringing total admissions to date past 3 million.\n\nThe museum claims that it is nonsectarian and does not engage in politics or proselytizing.However, members of the board of directors sign a \"faith statement\" regarding the truth of the Bible.\n\nPrior to its opening, the acquisition of the museum collection was investigated, including a federal case over smuggled Iraqi antiquities and the provenance\nof various artifacts. At the dedication ceremony, the museum was granted a pontifical blessing from Pope Francis.\n\nThe Museum of the Bible charges admission and offers several dining options."
+ },
+ "heights": {
+  "layout": 32.0
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "building": "b369",
+ "name": "General Service Administration Regional Office",
+ "osmRef": "way/48040411",
+ "layout": {
+  "xz": [
+   122.1,
+   59.1
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -17.0,
+    -40.0
+   ],
+   [
+    -16.5,
+    -36.5
+   ],
+   [
+    -21.0,
+    -35.5
+   ],
+   [
+    -22.5,
+    -40.0
+   ],
+   [
+    -50.5,
+    -34.5
+   ],
+   [
+    -49.0,
+    -30.0
+   ],
+   [
+    -73.0,
+    -25.0
+   ],
+   [
+    -73.0,
+    38.5
+   ],
+   [
+    -10.0,
+    38.5
+   ],
+   [
+    -9.5,
+    41.0
+   ],
+   [
+    10.5,
+    41.0
+   ],
+   [
+    10.5,
+    38.5
+   ],
+   [
+    73.5,
+    38.5
+   ],
+   [
+    73.5,
+    -25.0
+   ],
+   [
+    10.5,
+    -38.5
+   ],
+   [
+    -9.5,
+    -38.0
+   ],
+   [
+    -10.5,
+    -41.5
+   ]
+  ],
+  "areaM2": 10615
+ },
+ "podiums": [],
+ "osm": {
+  "name": "General Service Administration Regional Office",
+  "addr:housenumber": "801",
+  "addr:street": "D Street Southwest",
+  "building": "office",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

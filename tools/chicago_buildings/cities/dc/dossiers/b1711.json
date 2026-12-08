@@ -1,0 +1,42 @@
+{
+ "building": "b1711",
+ "name": "National Law Enforcement Musuem (East)",
+ "osmRef": "way/777486522",
+ "layout": {
+  "xz": [
+   221.0,
+   -175.8
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(25 m) clamped 4-10 m",
+  "footprint": [
+   [
+    -11.5,
+    7.5
+   ],
+   [
+    12.0,
+    8.0
+   ],
+   [
+    12.0,
+    -8.0
+   ],
+   [
+    -11.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 370
+ },
+ "podiums": [],
+ "osm": {
+  "name": "National Law Enforcement Musuem (East)",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "building": "b264",
+ "name": "",
+ "osmRef": "way/48040867",
+ "layout": {
+  "xz": [
+   203.3,
+   -256.2
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    8.5,
+    6.0
+   ],
+   [
+    8.5,
+    -11.0
+   ],
+   [
+    -8.0,
+    -11.0
+   ],
+   [
+    -8.0,
+    10.5
+   ],
+   [
+    7.0,
+    10.5
+   ],
+   [
+    7.0,
+    6.0
+   ]
+  ],
+  "areaM2": 348
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "450",
+  "addr:street": "H St",
+  "building": "office",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

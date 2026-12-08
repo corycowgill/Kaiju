@@ -1,0 +1,85 @@
+{
+ "building": "b676",
+ "name": "Organization of American States Annex",
+ "osmRef": "way/66418914",
+ "layout": {
+  "xz": [
+   -219.3,
+   -102.0
+  ],
+  "heightM": 14.5,
+  "levels": 4,
+  "heightSource": "heuristic:block-median(15 m) clamped 7-30 m",
+  "footprint": [
+   [
+    26.5,
+    13.5
+   ],
+   [
+    26.5,
+    -14.5
+   ],
+   [
+    12.0,
+    -14.5
+   ],
+   [
+    12.0,
+    -1.0
+   ],
+   [
+    -12.5,
+    -1.0
+   ],
+   [
+    -12.5,
+    -14.5
+   ],
+   [
+    -26.5,
+    -14.5
+   ],
+   [
+    -26.5,
+    13.5
+   ],
+   [
+    -21.5,
+    13.5
+   ],
+   [
+    -21.5,
+    15.0
+   ],
+   [
+    21.0,
+    15.0
+   ],
+   [
+    21.0,
+    13.5
+   ]
+  ],
+  "areaM2": 1217
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Organization of American States Annex",
+  "addr:housenumber": "1801",
+  "addr:street": "Constitution Avenue Northwest",
+  "building": "government",
+  "wikidata": "Q105161296"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q105161296",
+  "label": "Organization of American States Administration Building",
+  "description": null,
+  "images": [
+   "Organization of American States Building, Washington, D.C..jpg"
+  ]
+ },
+ "heights": {
+  "layout": 14.5
+ }
+}

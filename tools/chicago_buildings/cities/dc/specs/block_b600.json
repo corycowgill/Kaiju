@@ -1,0 +1,79 @@
+{
+ "id": "block_b600",
+ "building": "b600",
+ "name": "215 C Street Southeast",
+ "address": "215 C Street Southeast",
+ "replaces": [
+  "b600"
+ ],
+ "heightM": 20.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5f8088",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -13.0,
+     -4.0
+    ],
+    [
+     -1.5,
+     -4.0
+    ],
+    [
+     -1.5,
+     18.5
+    ],
+    [
+     12.5,
+     18.5
+    ],
+    [
+     13.5,
+     -17.5
+    ],
+    [
+     10.0,
+     -17.5
+    ],
+    [
+     10.0,
+     -19.0
+    ],
+    [
+     3.5,
+     -19.0
+    ],
+    [
+     3.5,
+     -17.5
+    ],
+    [
+     -9.5,
+     -18.5
+    ],
+    [
+     -9.5,
+     -17.5
+    ],
+    [
+     -13.0,
+     -17.5
+    ]
+   ],
+   "min": 0,
+   "top": 20.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48039875"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

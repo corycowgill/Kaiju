@@ -1,0 +1,70 @@
+{
+ "building": "b347",
+ "name": "Francis Scott Key Hall",
+ "osmRef": "way/66409144",
+ "layout": {
+  "xz": [
+   -263.2,
+   -213.1
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -9.0,
+    -17.0
+   ],
+   [
+    -9.0,
+    -15.0
+   ],
+   [
+    -8.0,
+    -15.0
+   ],
+   [
+    -8.0,
+    -3.0
+   ],
+   [
+    -3.0,
+    -3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -11.5,
+    3.0
+   ],
+   [
+    -11.0,
+    17.0
+   ],
+   [
+    11.5,
+    17.0
+   ],
+   [
+    11.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 680
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Francis Scott Key Hall",
+  "addr:housenumber": "600",
+  "addr:street": "20th Street Northwest",
+  "building": "dormitory",
+  "building:levels": "8",
+  "website": "https://living.gwu.edu/residence-halls"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

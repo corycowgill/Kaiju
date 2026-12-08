@@ -1,0 +1,170 @@
+{
+ "building": "b710",
+ "name": "Charles E. Smith Center",
+ "osmRef": "way/66409288",
+ "layout": {
+  "xz": [
+   -335.4,
+   -217.6
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(13 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -18.0,
+    -37.5
+   ],
+   [
+    -18.0,
+    -27.5
+   ],
+   [
+    -23.0,
+    -22.0
+   ],
+   [
+    -30.0,
+    -21.0
+   ],
+   [
+    -30.0,
+    -14.0
+   ],
+   [
+    -31.0,
+    -14.0
+   ],
+   [
+    -31.5,
+    19.5
+   ],
+   [
+    -27.0,
+    19.5
+   ],
+   [
+    -26.5,
+    26.5
+   ],
+   [
+    -23.5,
+    26.0
+   ],
+   [
+    -18.5,
+    32.0
+   ],
+   [
+    -18.5,
+    37.0
+   ],
+   [
+    20.5,
+    37.0
+   ],
+   [
+    20.5,
+    26.0
+   ],
+   [
+    24.0,
+    26.0
+   ],
+   [
+    24.0,
+    27.5
+   ],
+   [
+    28.0,
+    27.5
+   ],
+   [
+    28.0,
+    25.0
+   ],
+   [
+    25.0,
+    25.0
+   ],
+   [
+    25.0,
+    21.5
+   ],
+   [
+    29.0,
+    21.5
+   ],
+   [
+    29.0,
+    19.5
+   ],
+   [
+    31.0,
+    19.5
+   ],
+   [
+    31.5,
+    -13.5
+   ],
+   [
+    25.0,
+    -13.5
+   ],
+   [
+    25.0,
+    -19.5
+   ],
+   [
+    27.5,
+    -19.5
+   ],
+   [
+    28.0,
+    -22.5
+   ],
+   [
+    20.5,
+    -21.5
+   ],
+   [
+    20.5,
+    -37.0
+   ]
+  ],
+  "areaM2": 3933
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Charles E. Smith Center",
+  "addr:housenumber": "600",
+  "addr:street": "22nd Street Northwest",
+  "building": "yes",
+  "wikidata": "Q5077180",
+  "wikipedia": "en:Charles E. Smith Center",
+  "website": "https://gwsports.com/sports/2018/7/23/facilities-gewa-baskbl-facility-html.aspx"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5077180",
+  "label": "Charles E. Smith Athletic Center",
+  "description": "multipurpose arena in Washington, D.C.",
+  "year": "1975",
+  "images": [
+   "Charles E. Smith Center, George Washington University.jpg"
+  ],
+  "commonsCategory": "Charles E. Smith Center",
+  "enwiki": "Charles E. Smith Center"
+ },
+ "wikipedia": {
+  "title": "Charles E. Smith Center",
+  "infoboxImage": "Charles E. Smith Center, George Washington University.jpg",
+  "infobox": {
+   "architect": "| former_names ="
+  },
+  "lead": "The Charles E. Smith Center is a 5,000-seat multipurpose arena in Washington, D.C. Opened on November 17, 1975, it is home to the George Washington Revolutionaries men's and women's basketball teams, as well as the university's swimming, water polo, gymnastics, and volleyball teams. From 2014 to 2018, it was the home of the Washington Kastles of World TeamTennis. Smith Center also became the temporary home of the Washington Mystics as they made a run at a WNBA Championship in 2018. Smith Center is located on the main George Washington campus in Foggy Bottom, on the block bounded by 22nd and 23rd and F and G Streets NW. The arena also has hosted concerts and includes practice courts, a swimming pool, a weight room, and athletic department offices.\n\nThe building was named for Charles E. Smith, who was a university trustee and chairman of the Committee on University Development.\n\nA $43 million update and expansion of the Smith Center began in February 2008, due in part to a $10 million gift from the family of Charles E. Smith. Renovations were finished before the start of the 2010-2011 Basketball season.\n\nOn September 11, 2018, the Smith Center's Jumbotron collapsed onto the court below while undergoing maintenance. No one was injured in the incident, possibly due to the Jumbotron's already-lowered position before the fall."
+ },
+ "heights": {
+  "layout": 13.0
+ }
+}

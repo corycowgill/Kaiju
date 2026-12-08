@@ -1,0 +1,84 @@
+{
+ "id": "gwu_museum_and_textile_museum",
+ "building": "b654",
+ "name": "GWU Museum and Textile Museum",
+ "address": "701 21st Street Northwest",
+ "replaces": [
+  "b654"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b4ae9f",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.5,
+     -14.0
+    ],
+    [
+     -4.5,
+     -20.0
+    ],
+    [
+     -12.0,
+     -20.0
+    ],
+    [
+     -12.5,
+     6.0
+    ],
+    [
+     -6.0,
+     13.5
+    ],
+    [
+     -5.5,
+     20.0
+    ],
+    [
+     3.0,
+     20.0
+    ],
+    [
+     3.0,
+     4.5
+    ],
+    [
+     11.0,
+     1.0
+    ],
+    [
+     12.0,
+     -0.5
+    ],
+    [
+     11.5,
+     -10.0
+    ],
+    [
+     12.5,
+     -13.0
+    ],
+    [
+     11.5,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/330986446"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

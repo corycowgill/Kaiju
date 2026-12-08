@@ -1,0 +1,54 @@
+{
+ "building": "b507",
+ "name": "",
+ "osmRef": "way/535751706",
+ "layout": {
+  "xz": [
+   353.2,
+   -235.0
+  ],
+  "heightM": 29.0,
+  "levels": 8,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -25.5,
+    -21.5
+   ],
+   [
+    -26.0,
+    2.5
+   ],
+   [
+    -29.0,
+    8.0
+   ],
+   [
+    -2.0,
+    21.5
+   ],
+   [
+    28.5,
+    22.0
+   ],
+   [
+    29.5,
+    -20.5
+   ]
+  ],
+  "areaM2": 2206
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "660",
+  "addr:street": "North Capitol Street Northwest",
+  "building": "office",
+  "height": "28.99",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 29.0,
+  "osm": 28.99
+ }
+}

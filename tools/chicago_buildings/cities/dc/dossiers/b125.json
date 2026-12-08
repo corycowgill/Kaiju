@@ -1,0 +1,82 @@
+{
+ "building": "b125",
+ "name": "200 Mass Ave",
+ "osmRef": "way/832423804",
+ "layout": {
+  "xz": [
+   276.5,
+   -239.8
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -14.0,
+    -40.0
+   ],
+   [
+    -20.0,
+    -40.0
+   ],
+   [
+    -19.5,
+    0.5
+   ],
+   [
+    -16.0,
+    0.5
+   ],
+   [
+    -16.0,
+    8.5
+   ],
+   [
+    -19.5,
+    8.5
+   ],
+   [
+    -19.5,
+    44.0
+   ],
+   [
+    20.5,
+    44.5
+   ],
+   [
+    19.5,
+    -26.5
+   ],
+   [
+    15.5,
+    -26.5
+   ],
+   [
+    14.0,
+    -28.0
+   ],
+   [
+    16.0,
+    -32.0
+   ],
+   [
+    -12.5,
+    -44.0
+   ]
+  ],
+  "areaM2": 3196
+ },
+ "podiums": [],
+ "osm": {
+  "name": "200 Mass Ave",
+  "addr:housenumber": "200",
+  "addr:street": "Massachusetts Avenue Northwest",
+  "building": "commercial",
+  "building:levels": "12",
+  "website": "https://capitolcrossingdc.com/workplace-200/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

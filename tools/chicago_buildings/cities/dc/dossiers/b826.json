@@ -1,0 +1,149 @@
+{
+ "building": "b826",
+ "name": "Decatur House",
+ "osmRef": "way/1341584665",
+ "layout": {
+  "xz": [
+   -145.4,
+   -265.7
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:parts",
+  "footprint": [
+   [
+    -22.5,
+    -1.5
+   ],
+   [
+    7.5,
+    -2.0
+   ],
+   [
+    7.5,
+    8.5
+   ],
+   [
+    22.5,
+    8.0
+   ],
+   [
+    22.5,
+    -8.5
+   ],
+   [
+    -22.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 442
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Decatur House",
+  "alt_name": "David M. Rubenstein National Center for White House History",
+  "addr:housenumber": "1610",
+  "addr:street": "H Street Northwest",
+  "building": "yes",
+  "wikidata": "Q5248791",
+  "wikipedia": "en:Decatur House",
+  "tourism": "museum"
+ },
+ "parts": [
+  {
+   "osm": "way/66420020",
+   "poly": [
+    [
+     21.91,
+     8.22
+    ],
+    [
+     10.38,
+     8.32
+    ],
+    [
+     7.5,
+     8.36
+    ],
+    [
+     7.41,
+     -1.97
+    ],
+    [
+     7.35,
+     -8.39
+    ],
+    [
+     22.43,
+     -8.54
+    ],
+    [
+     22.58,
+     8.21
+    ]
+   ],
+   "top": 10.8,
+   "min": 0.0,
+   "areaM2": 253
+  },
+  {
+   "osm": "way/66420088",
+   "poly": [
+    [
+     7.41,
+     -1.97
+    ],
+    [
+     -19.0,
+     -1.73
+    ],
+    [
+     -22.35,
+     -1.71
+    ],
+    [
+     -22.41,
+     -8.13
+    ],
+    [
+     7.35,
+     -8.39
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 191
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 10.8,
+ "wikidata": {
+  "id": "Q5248791",
+  "label": "Decatur House",
+  "description": "historic house in Washington, D.C., United States",
+  "year": "1818",
+  "architect": [
+   "Benjamin Henry Latrobe"
+  ],
+  "style": [
+   "Federal architecture"
+  ],
+  "images": [
+   "Decatur House north side.jpg"
+  ],
+  "commonsCategory": "Decatur House",
+  "enwiki": "Decatur House"
+ },
+ "wikipedia": {
+  "title": "Decatur House",
+  "infoboxImage": "Decatur House north side.jpg",
+  "infobox": {
+   "architect": "Benjamin Henry Latrobe"
+  },
+  "lead": "Decatur House is a historic house museum at 748 Jackson Place in Washington, D.C., the capital of the United States. It is named after its first owner and occupant, the naval officer Stephen Decatur Jr. Built in 1818, the house is located at the northwest corner of Lafayette Square, about a block from the White House.\n\nIn the winter of 1820-21, new owners built an outbuilding on the property at the back which was in part used for slave quarters. Until the Emancipation Proclamation went into effect on January 1, 1863, weekly auctions of enslaved black persons were held in the house's backyard, now a wedding venue. The building currently houses a museum, as well as the National Center for White House History, operated by the White House Historical Association."
+ },
+ "heights": {
+  "layout": 13.0,
+  "parts": 10.8
+ }
+}

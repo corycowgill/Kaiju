@@ -1,0 +1,53 @@
+{
+ "building": "b279",
+ "name": "Woodward and Lothrop Building",
+ "osmRef": "way/48041622",
+ "layout": {
+  "xz": [
+   60.8,
+   -217.8
+  ],
+  "heightM": 36.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    25.0,
+    13.5
+   ],
+   [
+    31.0,
+    13.5
+   ],
+   [
+    31.0,
+    -39.5
+   ],
+   [
+    -31.0,
+    -39.5
+   ],
+   [
+    -31.0,
+    40.0
+   ],
+   [
+    25.0,
+    39.5
+   ]
+  ],
+  "areaM2": 4756
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Woodward and Lothrop Building",
+  "building": "yes",
+  "height": "36.24",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 36.0,
+  "osm": 36.24
+ }
+}

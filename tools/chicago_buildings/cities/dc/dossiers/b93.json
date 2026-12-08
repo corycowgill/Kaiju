@@ -1,0 +1,53 @@
+{
+ "building": "b93",
+ "name": "800 Maine",
+ "osmRef": "way/938212251",
+ "layout": {
+  "xz": [
+   90.4,
+   182.6
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    37.5,
+    13.0
+   ],
+   [
+    -13.5,
+    -37.0
+   ],
+   [
+    -34.0,
+    -11.0
+   ],
+   [
+    0.0,
+    23.5
+   ],
+   [
+    6.5,
+    16.5
+   ],
+   [
+    20.0,
+    29.5
+   ]
+  ],
+  "areaM2": 2129
+ },
+ "podiums": [],
+ "osm": {
+  "name": "800 Maine",
+  "addr:housenumber": "800",
+  "addr:street": "Maine Avenue Southwest",
+  "building": "office",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "id": "presidents_guest_house",
+ "building": "b824",
+ "name": "President's Guest House",
+ "address": "",
+ "replaces": [
+  "b824"
+ ],
+ "heightM": 10.8,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#b99474",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.66,
+     -0.55
+    ],
+    [
+     -16.55,
+     11.84
+    ],
+    [
+     -30.31,
+     11.98
+    ],
+    [
+     -30.33,
+     9.8
+    ],
+    [
+     -32.97,
+     9.82
+    ],
+    [
+     -33.01,
+     5.16
+    ],
+    [
+     -33.46,
+     5.18
+    ],
+    [
+     -33.54,
+     -3.42
+    ],
+    [
+     -31.3,
+     -3.43
+    ],
+    [
+     -31.28,
+     -1.56
+    ],
+    [
+     -16.68,
+     -1.69
+    ]
+   ],
+   "min": 0.0,
+   "top": 10.8
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/892200618",
+  "Wikidata Q881182",
+  "Wikipedia: Blair House"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

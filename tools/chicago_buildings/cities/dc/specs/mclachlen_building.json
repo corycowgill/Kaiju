@@ -1,0 +1,60 @@
+{
+ "id": "mclachlen_building",
+ "building": "b318",
+ "name": "McLachlen Building",
+ "address": "",
+ "replaces": [
+  "b318"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c9b7a0",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.5,
+     -13.0
+    ],
+    [
+     -5.5,
+     0.5
+    ],
+    [
+     -7.5,
+     0.5
+    ],
+    [
+     -7.5,
+     13.0
+    ],
+    [
+     7.5,
+     12.5
+    ],
+    [
+     7.5,
+     -13.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/963072810",
+  "Wikidata Q6802036",
+  "Wikipedia: McLachlen Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

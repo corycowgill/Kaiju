@@ -1,0 +1,176 @@
+{
+ "building": "b370",
+ "name": "James Forrestal Energy Department Building",
+ "osmRef": "relation/380759",
+ "layout": {
+  "xz": [
+   75.0,
+   32.0
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    91.5,
+    -70.0
+   ],
+   [
+    -110.0,
+    -70.0
+   ],
+   [
+    -110.0,
+    -32.0
+   ],
+   [
+    38.5,
+    -32.5
+   ],
+   [
+    38.5,
+    -15.0
+   ],
+   [
+    17.5,
+    -15.0
+   ],
+   [
+    17.5,
+    -5.5
+   ],
+   [
+    19.5,
+    -5.5
+   ],
+   [
+    19.5,
+    -3.0
+   ],
+   [
+    17.5,
+    -3.0
+   ],
+   [
+    18.0,
+    58.0
+   ],
+   [
+    19.5,
+    58.0
+   ],
+   [
+    19.5,
+    61.0
+   ],
+   [
+    17.5,
+    61.0
+   ],
+   [
+    17.5,
+    70.5
+   ],
+   [
+    110.0,
+    70.5
+   ],
+   [
+    110.0,
+    61.0
+   ],
+   [
+    108.5,
+    61.0
+   ],
+   [
+    108.5,
+    58.0
+   ],
+   [
+    110.0,
+    58.0
+   ],
+   [
+    110.0,
+    -3.0
+   ],
+   [
+    108.0,
+    -3.0
+   ],
+   [
+    108.0,
+    -5.5
+   ],
+   [
+    110.0,
+    -5.5
+   ],
+   [
+    110.0,
+    -15.5
+   ],
+   [
+    53.0,
+    -15.0
+   ],
+   [
+    53.0,
+    -32.5
+   ],
+   [
+    91.5,
+    -32.5
+   ]
+  ],
+  "areaM2": 15734
+ },
+ "podiums": [],
+ "osm": {
+  "name": "James Forrestal Energy Department Building",
+  "addr:housenumber": "1000",
+  "addr:street": "Independence Avenue Southwest",
+  "building": "public",
+  "building:levels": "8",
+  "start_date": "1969-11-18",
+  "wikidata": "Q6144552",
+  "wikipedia": "en:James V. Forrestal Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6144552",
+  "label": "James V. Forrestal Building",
+  "description": "headquarters of the United States Department of Energy",
+  "year": "1969",
+  "architect": [
+   "Curtis and Davis"
+  ],
+  "style": [
+   "brutalist architecture"
+  ],
+  "images": [
+   "US Dept of Energy Forrestal Building.jpg"
+  ],
+  "commonsCategory": "James V. Forrestal Building",
+  "enwiki": "James V. Forrestal Building"
+ },
+ "wikipedia": {
+  "title": "James V. Forrestal Building",
+  "infoboxImage": "James Forrestal Building 2026b.jpg",
+  "infobox": {
+   "architecture_firm": "Curtis & Davis;Fordyce & Hamby Associates;Frank Grad & Sons",
+   "architectural_style": "Modernist",
+   "completion_date": "November 18, 1969"
+  },
+  "lead": "The James V. Forrestal Building is a low-rise Brutalist office building in Washington, D.C. Originally known as Federal Office Building 5, and nicknamed the Little Pentagon, the Forrestal Building was constructed between 1965 and 1969 to accommodate United States Armed Forces personnel. It is named after James Forrestal, the first U.S. defense secretary. It became the headquarters of the United States Department of Energy after that agency's creation in 1977.\n\nThe Forrestal Building is located at 1000 Independence Avenue SW. It consists of three structures: a Southern Building with eight floors above ground, the Northern Building with four floors above ground, and a Western Building with two floors above ground. All three structures are connected by two floors of underground office space. In order to provide access to L'Enfant Plaza, the North Building is raised up on pilotis (or columns).",
+  "sections": {
+   "Description": "The Forrestal Building is located at 1000 Independence Avenue SW. The site is bounded by Independence Avenue SW, 9th Street SW, 11th Street SW, and the CSX railroad tracks (which run below-grade along what used to be Maryland Avenue on a southwest–northeast alignment). Although the site falls within the protected historic area of the National Mall, the Forrestal Building itself is not on the National Register of Historic Places.\nForrestal is a single building, although it consists of three structures (often referred to as \"building\"): An East Building with eight floors above ground; the North Building with four floors above ground, and a West Building with two floors above ground. Two floors of underground office space (including the area beneath 10th Street) connect all three structures. The exterior of the Forrestal Building is clad in pre—cast concrete units, each of which has two recessed glass windows. The interior office space was configured by interior designers, and was one of the first large office buildings in the country to be designed by this type of professional. The interior space of all three buildings is open and contains few walls. This configuration was chosen not only because it was considered a superior design, but because it was supposed to provide the greatest flexibility in office management. This open space was subsequently divided into offices by installing walls, which created significant ventilation and lighting problems. Although press reports at t",
+   "Design issues": "When the federal government issued its call for proposals, it specified a building with of office space, dining facilities for 2,500 people, and an underground parking garage for 1,800 automobiles. (Architect David Dibner, who was the project partner on the building, says the prospectus called for two wings of .) The architectural firms of Curtis & Davis, Fordyce and Hamby Associates, and Frank Grad & Sons formed a joint venture which won the design competition for the $38 million structure on October 3, 1961. Architect David R. Dibner led the joint venture's design team. (In 1972, he wrote a book about his experiences, Joint Ventures for Architects and engineers.)",
+   "Conflict over the building's aesthetics": "The second design obstacle involved the look of the building. Arthur Quentin Davis, of Curtis & Davis, said that the design team's goal was to avoid the typical blocky, monumental mass that typified too many office buildings. The architects wanted to introduce a \"new vocabulary\" to Washington, D.C. architecture, one which emphasized a sense of floating, gracefulness, and rectilinear elements. According to Nathaniel Cortlandt Curtis Jr., Davis's business partner, \"A controversy existed between those who wanted to maintain the granite and marble of the Federal City and the new thinkers who favored exposed aggregate concrete, steel, and glass.\" In April 1963, the joint venture led by Curtis & Davis produced a low structure with glass panels held in place by aluminum frames. Two symmetrical wings extended down either side of 10th Street SW. CFA, however, felt that the Modernist structure did not fit with the Neoclassical architecture of the capital. The CFA, which had explicit statutory authority over the aesthetics of the building, prodded the architectural joint venture to design a smaller building and to use traditional masonry. The commission argued that \"uniqueness of individual design\" must come second to retaining a unified look for buildings along the National Mall.\nAfter meeting with high-level GSA officials, the joint venture team produced a second design. Presented to the CFA on September 18, 1963, the new design featured a wall consisting of thin, vertical concrete ri"
+  }
+ },
+ "heights": {
+  "layout": 32.0
+ }
+}

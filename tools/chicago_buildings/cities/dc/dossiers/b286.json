@@ -1,0 +1,50 @@
+{
+ "building": "b286",
+ "name": "Fairfield Inn",
+ "osmRef": "way/48041383",
+ "layout": {
+  "xz": [
+   187.7,
+   -253.9
+  ],
+  "heightM": 36.0,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    8.5,
+    22.5
+   ],
+   [
+    9.0,
+    -22.5
+   ],
+   [
+    -9.0,
+    -22.5
+   ],
+   [
+    -9.0,
+    22.5
+   ]
+  ],
+  "areaM2": 799
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Fairfield Inn",
+  "alt_name": "Fairfield by Marriott",
+  "addr:housenumber": "500",
+  "addr:street": "H Street Northwest",
+  "building": "yes",
+  "height": "36.24",
+  "building:levels": "10",
+  "website": "https://www.marriott.com/wasfc",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 36.0,
+  "osm": 36.24
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "building": "b1846",
+ "name": "Thurgood Marshall Federal Judiciary Building",
+ "osmRef": "way/66418725",
+ "layout": {
+  "xz": [
+   445.1,
+   -189.7
+  ],
+  "heightM": 9.0,
+  "levels": 2,
+  "heightSource": "heuristic:block-median(9 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -31.5,
+    -67.5
+   ],
+   [
+    -45.5,
+    -16.5
+   ],
+   [
+    -31.0,
+    -12.5
+   ],
+   [
+    -31.0,
+    1.5
+   ],
+   [
+    -42.0,
+    23.5
+   ],
+   [
+    46.0,
+    67.0
+   ],
+   [
+    45.5,
+    -22.0
+   ],
+   [
+    42.5,
+    -22.0
+   ],
+   [
+    42.5,
+    -33.0
+   ],
+   [
+    45.0,
+    -33.0
+   ],
+   [
+    45.5,
+    -67.5
+   ]
+  ],
+  "areaM2": 9367
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Thurgood Marshall Federal Judiciary Building",
+  "addr:housenumber": "1",
+  "addr:street": "Columbus Circle Northeast",
+  "building": "yes",
+  "wikidata": "Q7799284",
+  "wikipedia": "en:Thurgood Marshall Federal Judiciary Building",
+  "website": "https://www.aoc.gov/capitol-buildings/thurgood-marshall-federal-judiciary-building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7799284",
+  "label": "Thurgood Marshall Federal Judiciary Building",
+  "description": "federal building in Washington, DC",
+  "images": [
+   "Flickr - USCapitol - Thurgood Marshall Federal Judiciary Building.jpg"
+  ],
+  "commonsCategory": "Thurgood Marshall Federal Judiciary Building",
+  "enwiki": "Thurgood Marshall Federal Judiciary Building"
+ },
+ "wikipedia": {
+  "title": "Thurgood Marshall Federal Judiciary Building",
+  "lead": "The Thurgood Marshall Federal Judiciary Building (TMFJB) at the crossroads of the Capitol Hill and NoMA neighborhoods in Washington, D.C., houses offices that support the work of the United States Courts, including the Administrative Office of the United States Courts, the Federal Judicial Center, the United States Sentencing Commission, and the Office of the Clerk of the Judicial Panel on Multidistrict Litigation. \n\nThe building was named after Thurgood Marshall, the first African-American justice of the Supreme Court; and is part of the United States Capitol Complex under the Architect of the Capitol's Supreme Court Building and Grounds jurisdiction which it shares in common with the United States Supreme Court Building that houses the Supreme Court of the United States. \n\nIt is located at One Columbus Circle NE in Washington D.C. adjacent to Union Station, a few blocks from the United States Capitol. It was completed in 1992 and was designed by architecture firm Edward Larrabee Barnes and partner John Ming Yee Lee. It features a dramatic five-story tall glass atrium at its main entrance with a signature indoor bamboo forest. A jury unanimously selected the firm of Barnes/Lee & Partners as the architects and Boston Properties as the developer. Chief Justice William H. Rehnquist approved the selection on January 13, 1989.\n\nThe Thurgood Marshall Federal Judiciary Building is an administrative center for the federal court system located next to Union Station. Its construction completed the Columbus Circle area and was considered a long overdue addition to the Washington DC's Union Station and post office."
+ },
+ "heights": {
+  "layout": 9.0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "building": "b333",
+ "name": "",
+ "osmRef": "way/48040840",
+ "layout": {
+  "xz": [
+   301.9,
+   -185.4
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    22.0,
+    15.0
+   ],
+   [
+    22.0,
+    -15.0
+   ],
+   [
+    -22.0,
+    -15.0
+   ],
+   [
+    -22.0,
+    15.0
+   ]
+  ],
+  "areaM2": 1320
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "500",
+  "addr:street": "1st Street Northwest",
+  "building": "yes",
+  "building:levels": "9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

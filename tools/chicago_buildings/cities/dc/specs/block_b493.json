@@ -1,0 +1,72 @@
+{
+ "id": "block_b493",
+ "building": "b493",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b493"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     15.0,
+     -24.5
+    ],
+    [
+     17.5,
+     -33.5
+    ],
+    [
+     13.0,
+     -35.0
+    ],
+    [
+     13.0,
+     -36.0
+    ],
+    [
+     1.0,
+     -39.5
+    ],
+    [
+     -20.0,
+     34.5
+    ],
+    [
+     -8.0,
+     38.0
+    ],
+    [
+     8.0,
+     -18.5
+    ],
+    [
+     14.5,
+     -16.5
+    ],
+    [
+     16.5,
+     -24.0
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/67100599"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

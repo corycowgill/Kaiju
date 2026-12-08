@@ -1,0 +1,62 @@
+{
+ "building": "b362",
+ "name": "Mitchell Hall",
+ "osmRef": "way/681483858",
+ "layout": {
+  "xz": [
+   -241.0,
+   -189.9
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -21.0,
+    15.0
+   ],
+   [
+    -10.0,
+    15.0
+   ],
+   [
+    -10.0,
+    -5.5
+   ],
+   [
+    10.0,
+    -6.0
+   ],
+   [
+    10.0,
+    17.5
+   ],
+   [
+    21.5,
+    17.5
+   ],
+   [
+    21.0,
+    -17.5
+   ],
+   [
+    -21.5,
+    -17.5
+   ]
+  ],
+  "areaM2": 994
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mitchell Hall",
+  "addr:housenumber": "514",
+  "addr:street": "19th Street Northwest",
+  "building": "dormitory",
+  "building:levels": "8",
+  "website": "https://living.gwu.edu/residence-halls"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

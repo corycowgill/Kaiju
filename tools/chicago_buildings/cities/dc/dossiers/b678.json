@@ -1,0 +1,120 @@
+{
+ "building": "b678",
+ "name": "American Red Cross National Headquarters",
+ "osmRef": "way/65780635",
+ "layout": {
+  "xz": [
+   -176.5,
+   -151.7
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    5.0,
+    -21.5
+   ],
+   [
+    5.0,
+    -23.5
+   ],
+   [
+    -8.5,
+    -23.5
+   ],
+   [
+    -8.5,
+    -21.5
+   ],
+   [
+    -13.5,
+    -21.5
+   ],
+   [
+    -13.5,
+    21.0
+   ],
+   [
+    -8.5,
+    21.0
+   ],
+   [
+    -8.5,
+    23.0
+   ],
+   [
+    4.5,
+    23.0
+   ],
+   [
+    4.5,
+    21.5
+   ],
+   [
+    10.0,
+    21.5
+   ],
+   [
+    10.0,
+    6.5
+   ],
+   [
+    13.5,
+    6.5
+   ],
+   [
+    14.0,
+    -7.0
+   ],
+   [
+    10.0,
+    -7.0
+   ],
+   [
+    10.5,
+    -21.5
+   ]
+  ],
+  "areaM2": 1109
+ },
+ "podiums": [],
+ "osm": {
+  "name": "American Red Cross National Headquarters",
+  "addr:housenumber": "430",
+  "addr:street": "17th Street Northwest",
+  "building": "yes",
+  "building:levels": "3",
+  "wikidata": "Q4744805",
+  "wikipedia": "en:American Red Cross National Headquarters"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4744805",
+  "label": "American Red Cross National Headquarters",
+  "description": "historic building in Washington, DC",
+  "year": "1915",
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "Headquarter Red Cross Washington 03.jpg"
+  ],
+  "commonsCategory": "American Red Cross National Headquarters",
+  "enwiki": "American Red Cross National Headquarters"
+ },
+ "wikipedia": {
+  "title": "American Red Cross National Headquarters",
+  "infoboxImage": "American Red Cross headquarters.JPG",
+  "infobox": {
+   "architect": "Trowbridge & Livingston"
+  },
+  "lead": "The American Red Cross National Headquarters is located at 430 17th Street NW in Washington, D.C. Built between 1915 and 1917, it serves both as a memorial to women who served in the American Civil War and as the headquarters building for the American Red Cross. It was declared a National Historic Landmark in 1965.",
+  "sections": {
+   "Architecture": "The national headquarters of the American Red Cross is located in central Washington, D.C., on the east side of a city block bounded by 17th, D, and E Streets NW. This block, on the west side of The Ellipse south of the White House, is entirely devoted to Red Cross facilities. The main headquarters building is a large stone structure, faced in white Vermont marble and roofed with Ludowici tile. It is three stories in height, its third floor recessed behind a balustrade. Its east-facing main facade has a central classical temple portico, with six Corinthian columns supporting a gabled pediment with a red cross at the center. The flanking building bays are articulated by attached Corinthian columns. The main bronze doorways lead into a large central marble entrance hall, with a broad stairway to the second floor. Niches in the hall are filled with sculptural depictions of \"Faith\", \"Hope\", and \"Charity\", executed by Hiram Powers."
+  }
+ },
+ "heights": {
+  "layout": 13.0
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "building": "b359",
+ "name": "Guthridge Hall",
+ "osmRef": "way/478538037",
+ "layout": {
+  "xz": [
+   -302.5,
+   -213.6
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    6.5,
+    7.0
+   ],
+   [
+    6.5,
+    -6.0
+   ],
+   [
+    11.5,
+    -6.0
+   ],
+   [
+    11.5,
+    -16.5
+   ],
+   [
+    -11.0,
+    -16.5
+   ],
+   [
+    -11.0,
+    -6.5
+   ],
+   [
+    -6.5,
+    -6.5
+   ],
+   [
+    -6.5,
+    6.5
+   ],
+   [
+    -14.5,
+    6.0
+   ],
+   [
+    -14.5,
+    17.0
+   ],
+   [
+    14.5,
+    17.0
+   ],
+   [
+    14.5,
+    7.5
+   ]
+  ],
+  "areaM2": 697
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Guthridge Hall",
+  "addr:housenumber": "2115",
+  "addr:street": "F Street Northwest",
+  "building": "dormitory",
+  "building:levels": "8",
+  "website": "https://living.gwu.edu/guthridge-hall",
+  "amenity": "student_accommodation"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "block_b426",
+ "building": "b426",
+ "name": "1200 H Street Northwest",
+ "address": "1200 H Street Northwest",
+ "replaces": [
+  "b426"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#c9b7a0",
+  "glass": "#44525e",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     16.5,
+     10.5
+    ],
+    [
+     16.5,
+     -19.0
+    ],
+    [
+     -16.5,
+     -19.0
+    ],
+    [
+     -16.5,
+     19.0
+    ],
+    [
+     -10.5,
+     19.0
+    ],
+    [
+     -10.5,
+     15.0
+    ],
+    [
+     -4.5,
+     15.0
+    ],
+    [
+     -4.5,
+     10.5
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041384"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

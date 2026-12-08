@@ -1,0 +1,77 @@
+{
+ "building": "b526",
+ "name": "O'Neill House Office Building",
+ "osmRef": "way/48037324",
+ "layout": {
+  "xz": [
+   270.4,
+   56.4
+  ],
+  "heightM": 28.0,
+  "levels": 7,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    50.0,
+    -28.0
+   ],
+   [
+    -50.0,
+    -28.0
+   ],
+   [
+    -50.0,
+    28.5
+   ],
+   [
+    50.0,
+    28.5
+   ]
+  ],
+  "areaM2": 5650
+ },
+ "podiums": [],
+ "osm": {
+  "name": "O'Neill House Office Building",
+  "addr:housenumber": "200",
+  "addr:street": "C Street Southwest",
+  "building": "yes",
+  "building:levels": "7",
+  "start_date": "1963",
+  "wikidata": "Q21028308",
+  "wikipedia": "en:O'Neill House Office Building (2014)"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q21028308",
+  "label": "O'Neill House Office Building",
+  "description": "United States federal government office building in Washington, DC",
+  "heightM": [
+   96.0
+  ],
+  "floors": [
+   7
+  ],
+  "year": "1963",
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "Federal Office Building No. 8 in 1963.jpg"
+  ],
+  "enwiki": "O'Neill House Office Building"
+ },
+ "wikipedia": {
+  "title": "O'Neill House Office Building",
+  "infoboxImage": "O'Neill_House_Office_Building_(53840390514).jpg",
+  "infobox": {
+   "architecture_firm": "Naramore, Bain, Brady, and Johanson",
+   "material": "Limestone"
+  },
+  "lead": "The O'Neill House Office Building is an office building in Washington, D.C., that houses offices of both the House of Representatives and the U.S. Department of Health and Human Services. It is named after former United States Representative (congressman) from Massachusetts and Speaker of the United States House of Representatives Thomas P. \"Tip\" O'Neill Jr. (1912-1994), and located at 200 C Street Southwest in the Southwest Federal Center district, at the foot of Capitol Hill."
+ },
+ "heights": {
+  "layout": 28.0,
+  "wikidata": 96.0
+ }
+}

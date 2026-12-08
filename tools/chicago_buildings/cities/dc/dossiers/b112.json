@@ -1,0 +1,42 @@
+{
+ "building": "b112",
+ "name": "",
+ "osmRef": "way/288170463",
+ "layout": {
+  "xz": [
+   -27.7,
+   -274.0
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    15.5,
+    -7.0
+   ],
+   [
+    -15.0,
+    -7.0
+   ],
+   [
+    -15.0,
+    7.0
+   ],
+   [
+    15.5,
+    7.0
+   ]
+  ],
+  "areaM2": 427
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

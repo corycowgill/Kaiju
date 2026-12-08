@@ -1,0 +1,79 @@
+{
+ "id": "525_water",
+ "building": "b617",
+ "name": "525 Water",
+ "address": "525 Water Street Southwest",
+ "replaces": [
+  "b617"
+ ],
+ "heightM": 18.12,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     21.0,
+     18.5
+    ],
+    [
+     26.0,
+     14.0
+    ],
+    [
+     29.5,
+     7.0
+    ],
+    [
+     31.0,
+     -10.0
+    ],
+    [
+     31.0,
+     -27.0
+    ],
+    [
+     -28.5,
+     -26.5
+    ],
+    [
+     -28.0,
+     17.5
+    ],
+    [
+     -31.0,
+     24.5
+    ],
+    [
+     -23.5,
+     27.0
+    ],
+    [
+     -22.5,
+     25.0
+    ],
+    [
+     -1.5,
+     25.5
+    ],
+    [
+     12.5,
+     23.0
+    ]
+   ],
+   "min": 0,
+   "top": 18.12
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/67255079"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

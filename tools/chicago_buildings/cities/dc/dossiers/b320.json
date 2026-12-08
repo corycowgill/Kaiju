@@ -1,0 +1,70 @@
+{
+ "building": "b320",
+ "name": "Waterfront Tower",
+ "osmRef": "way/48037242",
+ "layout": {
+  "xz": [
+   247.1,
+   225.3
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -30.5,
+    9.5
+   ],
+   [
+    31.0,
+    9.5
+   ],
+   [
+    31.0,
+    -9.0
+   ],
+   [
+    -30.5,
+    -8.5
+   ]
+  ],
+  "areaM2": 1122
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Waterfront Tower",
+  "addr:housenumber": "1101",
+  "addr:street": "3rd Street Southwest",
+  "building": "yes",
+  "building:levels": "9",
+  "wikidata": "Q7974097",
+  "wikipedia": "en:Waterfront Tower (Washington, D.C.)"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7974097",
+  "label": "Waterfront Tower",
+  "description": "condominium in Washington D.C., United States",
+  "architect": [
+   "I. M. Pei"
+  ],
+  "enwiki": "Waterfront Tower"
+ },
+ "wikipedia": {
+  "title": "Waterfront Tower",
+  "infobox": {
+   "architect": "I. M. Pei",
+   "architecture_firm": "| developer =",
+   "architectural_style": "| state =",
+   "floor_count": "9",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "material": "| size ="
+  },
+  "lead": "Waterfront Tower is a condominium building in the Southwest area of Washington, D.C. It was designed by architect I. M. Pei in the 1960s, as part of the Southwest Washington Urban Renewal Plan. Located at 1101 3rd Street SW, the building is similar in construction to Pei's work for the Kips Bay residences in New York City, which were built during the same era.\n\nThe building was refurbished and remodeled in late 2009 by developers The Bernstein Companies, using sustainable building practices, sustainable and renewable materials, and high-efficiency lighting and heating systems. There are 123 condominiums within the building ranging from studios to two-bedroom units. The mural in the lobby was designed specifically for the building by youth non-profit arts association Arts on the Block."
+ },
+ "heights": {
+  "layout": 35.5
+ }
+}

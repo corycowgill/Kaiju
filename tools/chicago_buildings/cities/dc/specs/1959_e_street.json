@@ -1,0 +1,56 @@
+{
+ "id": "1959_e_street",
+ "building": "b297",
+ "name": "1959 E Street",
+ "address": "1959 E Street Northwest",
+ "replaces": [
+  "b297"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9a6850",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     14.0,
+     -8.5
+    ],
+    [
+     0.5,
+     -8.0
+    ],
+    [
+     1.0,
+     -16.0
+    ],
+    [
+     -14.5,
+     -16.0
+    ],
+    [
+     -13.0,
+     16.0
+    ],
+    [
+     14.0,
+     16.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/229812621"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

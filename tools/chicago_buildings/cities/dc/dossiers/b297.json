@@ -1,0 +1,54 @@
+{
+ "building": "b297",
+ "name": "1959 E Street",
+ "osmRef": "way/229812621",
+ "layout": {
+  "xz": [
+   -253.4,
+   -183.0
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    14.0,
+    -8.5
+   ],
+   [
+    0.5,
+    -8.0
+   ],
+   [
+    1.0,
+    -16.0
+   ],
+   [
+    -14.5,
+    -16.0
+   ],
+   [
+    -13.0,
+    16.0
+   ],
+   [
+    14.0,
+    16.0
+   ]
+  ],
+  "areaM2": 785
+ },
+ "podiums": [],
+ "osm": {
+  "name": "1959 E Street",
+  "addr:housenumber": "1959",
+  "addr:street": "E Street Northwest",
+  "building": "residential",
+  "building:levels": "9",
+  "website": "https://living.gwu.edu/residence-halls"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

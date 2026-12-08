@@ -1,0 +1,41 @@
+{
+ "building": "b573",
+ "name": "",
+ "osmRef": "way/48037252",
+ "layout": {
+  "xz": [
+   301.7,
+   138.4
+  ],
+  "heightM": 24.0,
+  "levels": 6,
+  "heightSource": "heuristic:block-median(24 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -11.5,
+    37.0
+   ],
+   [
+    11.0,
+    37.0
+   ],
+   [
+    11.0,
+    -36.5
+   ],
+   [
+    -11.5,
+    -36.5
+   ]
+  ],
+  "areaM2": 1654
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.0
+ }
+}

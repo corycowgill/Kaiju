@@ -1,0 +1,59 @@
+{
+ "building": "b665",
+ "name": "Le Droit Building",
+ "osmRef": "way/48041576",
+ "layout": {
+  "xz": [
+   116.3,
+   -198.7
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    16.0,
+    11.5
+   ],
+   [
+    15.5,
+    -12.0
+   ],
+   [
+    -16.0,
+    -12.0
+   ],
+   [
+    -16.0,
+    8.5
+   ],
+   [
+    -12.0,
+    10.0
+   ],
+   [
+    -12.0,
+    8.0
+   ],
+   [
+    3.0,
+    8.0
+   ],
+   [
+    3.0,
+    11.5
+   ]
+  ],
+  "areaM2": 685
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Le Droit Building",
+  "building": "yes",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

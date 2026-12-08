@@ -1,0 +1,152 @@
+{
+ "building": "b206",
+ "name": "Onyx",
+ "osmRef": "way/67260512",
+ "layout": {
+  "xz": [
+   425.5,
+   238.5
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(55 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -0.5,
+    -22.5
+   ],
+   [
+    -3.5,
+    -22.5
+   ],
+   [
+    -3.5,
+    -21.0
+   ],
+   [
+    -9.5,
+    -22.0
+   ],
+   [
+    -9.5,
+    -20.5
+   ],
+   [
+    -15.0,
+    -20.5
+   ],
+   [
+    -15.0,
+    -23.0
+   ],
+   [
+    -23.0,
+    -23.0
+   ],
+   [
+    -22.5,
+    23.0
+   ],
+   [
+    1.5,
+    23.5
+   ],
+   [
+    1.5,
+    2.0
+   ],
+   [
+    22.5,
+    2.0
+   ],
+   [
+    22.5,
+    -21.0
+   ],
+   [
+    16.5,
+    -21.0
+   ],
+   [
+    16.5,
+    -22.0
+   ],
+   [
+    14.5,
+    -22.0
+   ],
+   [
+    14.5,
+    -21.0
+   ],
+   [
+    11.5,
+    -21.0
+   ],
+   [
+    11.5,
+    -22.5
+   ],
+   [
+    8.0,
+    -22.5
+   ],
+   [
+    8.0,
+    -21.0
+   ],
+   [
+    5.5,
+    -21.0
+   ],
+   [
+    5.5,
+    -22.5
+   ],
+   [
+    2.5,
+    -22.0
+   ],
+   [
+    2.5,
+    -21.0
+   ],
+   [
+    -0.5,
+    -21.0
+   ]
+  ],
+  "areaM2": 1587
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Onyx",
+  "addr:housenumber": "1100",
+  "addr:street": "1st Street Southeast",
+  "building": "apartments",
+  "wikidata": "Q7095202"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7095202",
+  "label": "Onyx on First",
+  "description": "building in D.C., United States",
+  "floors": [
+   14
+  ],
+  "year": "2008",
+  "enwiki": "Onyx on First"
+ },
+ "wikipedia": {
+  "title": "Onyx on First",
+  "infobox": {
+   "architect": "Esocoff & Associates",
+   "floor_count": "14",
+   "completion_date": "2008"
+  },
+  "lead": "Onyx on First is a high-rise building located in the United States capital of Washington, D.C. The 260 unit building was developed by the Canyon-Johnson Urban Fund. Demolition of the original buildings in the location began in September 2006 and construction began on October 31, 2006. It was completed in August 2008 and move-in began October 2009.\n\nThe building rises , with 14 stories and 4 below-grade parking levels. The building is an apartment complex with 266 units."
+ },
+ "heights": {
+  "layout": 40.0
+ }
+}

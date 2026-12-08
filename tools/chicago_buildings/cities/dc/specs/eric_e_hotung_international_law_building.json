@@ -1,0 +1,92 @@
+{
+ "id": "eric_e_hotung_international_law_building",
+ "building": "b554",
+ "name": "Eric E. Hotung International Law Building",
+ "address": "550 1st Street Northwest",
+ "replaces": [
+  "b554"
+ ],
+ "heightM": 21.6,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     36.5,
+     -33.0
+    ],
+    [
+     24.5,
+     -34.5
+    ],
+    [
+     11.5,
+     -33.0
+    ],
+    [
+     11.5,
+     -1.0
+    ],
+    [
+     4.5,
+     -1.0
+    ],
+    [
+     4.5,
+     -3.5
+    ],
+    [
+     2.0,
+     -3.5
+    ],
+    [
+     2.0,
+     -4.5
+    ],
+    [
+     -34.0,
+     -5.0
+    ],
+    [
+     -34.0,
+     -3.0
+    ],
+    [
+     -36.0,
+     -3.0
+    ],
+    [
+     -36.0,
+     32.5
+    ],
+    [
+     11.0,
+     33.0
+    ],
+    [
+     11.0,
+     34.5
+    ],
+    [
+     36.5,
+     34.5
+    ]
+   ],
+   "min": 0,
+   "top": 21.6
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040818"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

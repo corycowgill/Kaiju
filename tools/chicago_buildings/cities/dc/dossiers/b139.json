@@ -1,0 +1,65 @@
+{
+ "building": "b139",
+ "name": "The Banks",
+ "osmRef": "way/942925707",
+ "layout": {
+  "xz": [
+   142.4,
+   200.0
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -39.5,
+    14.5
+   ],
+   [
+    -14.5,
+    39.5
+   ],
+   [
+    -10.5,
+    23.5
+   ],
+   [
+    15.0,
+    -0.5
+   ],
+   [
+    27.5,
+    -3.5
+   ],
+   [
+    33.5,
+    -9.0
+   ],
+   [
+    29.5,
+    -25.0
+   ],
+   [
+    -7.0,
+    -16.0
+   ],
+   [
+    -5.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 1720
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Banks",
+  "addr:housenumber": "900",
+  "addr:street": "7th Street Southwest",
+  "building": "residential",
+  "building:levels": "11"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5
+ }
+}

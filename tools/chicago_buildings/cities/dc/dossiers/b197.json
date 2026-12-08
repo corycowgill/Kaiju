@@ -1,0 +1,67 @@
+{
+ "building": "b197",
+ "name": "",
+ "osmRef": "way/48041557",
+ "layout": {
+  "xz": [
+   -0.4,
+   -188.9
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(45 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -9.0,
+    -32.0
+   ],
+   [
+    -8.5,
+    -4.5
+   ],
+   [
+    -11.5,
+    -4.5
+   ],
+   [
+    -11.5,
+    7.0
+   ],
+   [
+    -18.0,
+    7.0
+   ],
+   [
+    -17.5,
+    31.5
+   ],
+   [
+    16.0,
+    31.5
+   ],
+   [
+    16.0,
+    29.5
+   ],
+   [
+    18.0,
+    29.5
+   ],
+   [
+    18.5,
+    -31.5
+   ]
+  ],
+  "areaM2": 1955
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1301",
+  "addr:street": "Pennsylvania Avenue Northwest",
+  "building": "office"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

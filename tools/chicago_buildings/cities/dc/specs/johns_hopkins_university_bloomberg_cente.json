@@ -1,0 +1,104 @@
+{
+ "id": "johns_hopkins_university_bloomberg_cente",
+ "building": "b66",
+ "name": "Johns Hopkins University Bloomberg Center",
+ "address": "555 Pennsylvania Avenue Northwest",
+ "replaces": [
+  "b66"
+ ],
+ "heightM": 51.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b99474",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     45.0,
+     -33.0
+    ],
+    [
+     35.0,
+     -33.0
+    ],
+    [
+     35.0,
+     -31.0
+    ],
+    [
+     -31.0,
+     -31.5
+    ],
+    [
+     -37.0,
+     -15.5
+    ],
+    [
+     -35.0,
+     -14.5
+    ],
+    [
+     -35.5,
+     -12.5
+    ],
+    [
+     -40.0,
+     -14.5
+    ],
+    [
+     -44.5,
+     -1.0
+    ],
+    [
+     -40.0,
+     0.5
+    ],
+    [
+     -44.0,
+     12.5
+    ],
+    [
+     14.5,
+     33.0
+    ],
+    [
+     17.5,
+     24.5
+    ],
+    [
+     24.5,
+     27.0
+    ],
+    [
+     25.5,
+     23.5
+    ],
+    [
+     30.5,
+     25.0
+    ],
+    [
+     31.5,
+     21.0
+    ],
+    [
+     44.5,
+     26.5
+    ]
+   ],
+   "min": 0,
+   "top": 51.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040787"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

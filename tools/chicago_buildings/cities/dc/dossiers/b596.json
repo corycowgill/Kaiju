@@ -1,0 +1,97 @@
+{
+ "building": "b596",
+ "name": "New York Avenue Presbyterian Church",
+ "osmRef": "way/48056845",
+ "layout": {
+  "xz": [
+   -19.8,
+   -264.1
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -19.5,
+    16.0
+   ],
+   [
+    14.0,
+    1.5
+   ],
+   [
+    14.5,
+    -0.5
+   ],
+   [
+    21.0,
+    -2.0
+   ],
+   [
+    20.5,
+    -3.5
+   ],
+   [
+    25.0,
+    -4.5
+   ],
+   [
+    23.0,
+    -14.5
+   ],
+   [
+    18.5,
+    -13.5
+   ],
+   [
+    18.0,
+    -15.5
+   ],
+   [
+    11.5,
+    -14.0
+   ],
+   [
+    9.0,
+    -16.5
+   ],
+   [
+    -24.5,
+    -16.0
+   ],
+   [
+    -25.0,
+    4.5
+   ]
+  ],
+  "areaM2": 1096
+ },
+ "podiums": [],
+ "osm": {
+  "name": "New York Avenue Presbyterian Church",
+  "addr:housenumber": "1313",
+  "addr:street": "New York Avenue Northwest",
+  "building": "yes",
+  "building:levels": "5",
+  "wikidata": "Q7013061",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7013061",
+  "label": "New York Avenue Presbyterian Church",
+  "description": "church building in Washington, D.C., United States of America",
+  "images": [
+   "New York Avenue Presbyterian Church.jpg"
+  ],
+  "commonsCategory": "New York Avenue Presbyterian Church",
+  "enwiki": "New York Avenue Presbyterian Church"
+ },
+ "wikipedia": {
+  "title": "New York Avenue Presbyterian Church",
+  "lead": ", the church's pastor from 1860 to 1868, was a spiritual advisor to President Abraham Lincoln]]\nThe New York Avenue Presbyterian Church in Washington, DC was formed in 1859–1860 but traces its roots to 1803 as the F Street Associate Reformed Presbyterian Church and another congregation founded in 1820 on its current site, the Second Presbyterian Church."
+ },
+ "heights": {
+  "layout": 20.5
+ }
+}

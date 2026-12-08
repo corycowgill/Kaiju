@@ -1,0 +1,48 @@
+{
+ "id": "block_b179",
+ "building": "b179",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b179"
+ ],
+ "heightM": 40.39,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e3ddd0",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     14.5,
+     19.5
+    ],
+    [
+     14.5,
+     -19.0
+    ],
+    [
+     -15.0,
+     -18.5
+    ],
+    [
+     -15.0,
+     19.5
+    ]
+   ],
+   "min": 0,
+   "top": 40.39
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/535901092"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

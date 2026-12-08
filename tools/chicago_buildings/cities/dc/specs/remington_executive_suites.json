@@ -1,0 +1,132 @@
+{
+ "id": "remington_executive_suites",
+ "building": "b295",
+ "name": "Remington Executive Suites",
+ "address": "601 24th Street Northwest",
+ "replaces": [
+  "b295"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d3cab4",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -2.0,
+     -14.0
+    ],
+    [
+     -2.0,
+     -12.0
+    ],
+    [
+     -10.0,
+     -12.0
+    ],
+    [
+     -10.0,
+     -11.0
+    ],
+    [
+     -12.0,
+     -11.0
+    ],
+    [
+     -11.0,
+     -3.0
+    ],
+    [
+     -12.0,
+     -3.0
+    ],
+    [
+     -12.0,
+     2.5
+    ],
+    [
+     -11.0,
+     2.5
+    ],
+    [
+     -11.0,
+     4.0
+    ],
+    [
+     -12.0,
+     4.0
+    ],
+    [
+     -12.0,
+     10.5
+    ],
+    [
+     -2.0,
+     12.0
+    ],
+    [
+     -2.0,
+     14.0
+    ],
+    [
+     4.5,
+     14.0
+    ],
+    [
+     7.5,
+     8.0
+    ],
+    [
+     7.0,
+     3.0
+    ],
+    [
+     12.0,
+     2.5
+    ],
+    [
+     12.0,
+     -4.0
+    ],
+    [
+     11.0,
+     -4.0
+    ],
+    [
+     11.0,
+     -5.0
+    ],
+    [
+     6.5,
+     -5.0
+    ],
+    [
+     6.5,
+     -12.0
+    ],
+    [
+     5.0,
+     -12.0
+    ],
+    [
+     5.0,
+     -14.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66417801"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

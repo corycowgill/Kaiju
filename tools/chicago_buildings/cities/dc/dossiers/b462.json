@@ -1,0 +1,62 @@
+{
+ "building": "b462",
+ "name": "Christ United Methodist Church",
+ "osmRef": "way/48037321",
+ "layout": {
+  "xz": [
+   228.4,
+   200.5
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-30 m",
+  "footprint": [
+   [
+    1.5,
+    -1.0
+   ],
+   [
+    -18.0,
+    -1.0
+   ],
+   [
+    -18.0,
+    16.5
+   ],
+   [
+    14.5,
+    16.5
+   ],
+   [
+    14.5,
+    15.0
+   ],
+   [
+    17.0,
+    15.0
+   ],
+   [
+    18.0,
+    -16.0
+   ],
+   [
+    1.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 857
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Christ United Methodist Church",
+  "addr:housenumber": "900",
+  "addr:street": "4th Street Southwest",
+  "building": "yes",
+  "website": "cumcdc.org",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

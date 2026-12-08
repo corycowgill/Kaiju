@@ -1,0 +1,86 @@
+{
+ "id": "national_postal_museum",
+ "building": "b582",
+ "name": "National Postal Museum",
+ "address": "2 Massachusetts Avenue Northeast",
+ "replaces": [
+  "b582"
+ ],
+ "heightM": 21.76,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d3cab4",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     64.0,
+     -76.0
+    ],
+    [
+     61.5,
+     -80.0
+    ],
+    [
+     -60.5,
+     -79.5
+    ],
+    [
+     -64.0,
+     -76.5
+    ],
+    [
+     -64.0,
+     42.5
+    ],
+    [
+     -52.0,
+     48.5
+    ],
+    [
+     -51.5,
+     47.5
+    ],
+    [
+     -2.5,
+     73.0
+    ],
+    [
+     -3.0,
+     74.0
+    ],
+    [
+     9.0,
+     80.5
+    ],
+    [
+     16.0,
+     68.0
+    ],
+    [
+     21.5,
+     70.5
+    ],
+    [
+     23.0,
+     70.0
+    ]
+   ],
+   "min": 0,
+   "top": 21.76
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/67100670",
+  "Wikidata Q144900",
+  "Wikipedia: National Postal Museum"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

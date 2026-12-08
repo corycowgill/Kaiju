@@ -1,0 +1,77 @@
+{
+ "building": "b412",
+ "name": "Saint Augustine's Episcopal Church",
+ "osmRef": "way/443274867",
+ "layout": {
+  "xz": [
+   167.3,
+   258.0
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(38 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -25.5,
+    -0.5
+   ],
+   [
+    -22.5,
+    2.0
+   ],
+   [
+    -22.0,
+    7.5
+   ],
+   [
+    -29.5,
+    7.5
+   ],
+   [
+    -29.5,
+    12.5
+   ],
+   [
+    30.0,
+    12.0
+   ],
+   [
+    29.5,
+    7.0
+   ],
+   [
+    22.5,
+    6.5
+   ],
+   [
+    15.5,
+    0.5
+   ],
+   [
+    6.0,
+    -4.5
+   ],
+   [
+    -9.5,
+    -8.0
+   ],
+   [
+    -13.0,
+    -12.0
+   ]
+  ],
+  "areaM2": 830
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Saint Augustine's Episcopal Church",
+  "addr:housenumber": "555",
+  "addr:street": "Water Street Southwest",
+  "building": "yes",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

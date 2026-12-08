@@ -1,0 +1,51 @@
+{
+ "building": "b598",
+ "name": "Cosmos Club Building",
+ "osmRef": "way/48056886",
+ "layout": {
+  "xz": [
+   -84.5,
+   -262.4
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    7.5,
+    -5.0
+   ],
+   [
+    4.5,
+    -5.0
+   ],
+   [
+    4.5,
+    -9.5
+   ],
+   [
+    -8.0,
+    -9.0
+   ],
+   [
+    -8.0,
+    9.0
+   ],
+   [
+    7.5,
+    9.0
+   ]
+  ],
+  "areaM2": 270
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Cosmos Club Building",
+  "building": "yes",
+  "building:levels": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5
+ }
+}

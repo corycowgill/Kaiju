@@ -1,0 +1,64 @@
+{
+ "id": "565_penn_residences",
+ "building": "b114",
+ "name": "565 Penn Residences",
+ "address": "565 Pennsylvania Avenue Northwest",
+ "replaces": [
+  "b114"
+ ],
+ "heightM": 47.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#9c6a52",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -28.0,
+     1.0
+    ],
+    [
+     38.0,
+     1.5
+    ],
+    [
+     38.0,
+     -0.5
+    ],
+    [
+     41.0,
+     -0.5
+    ],
+    [
+     41.0,
+     -13.5
+    ],
+    [
+     -41.0,
+     -14.0
+    ],
+    [
+     -40.5,
+     10.0
+    ],
+    [
+     -32.5,
+     13.5
+    ]
+   ],
+   "min": 0,
+   "top": 47.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/1207911106"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

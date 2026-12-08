@@ -1,0 +1,48 @@
+{
+ "id": "hospitality_public_charter_school",
+ "building": "b67",
+ "name": "Hospitality Public Charter School",
+ "address": "",
+ "replaces": [
+  "b67"
+ ],
+ "heightM": 51.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c2a184",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -10.0,
+     -15.0
+    ],
+    [
+     -10.0,
+     15.0
+    ],
+    [
+     10.0,
+     15.5
+    ],
+    [
+     10.5,
+     -15.0
+    ]
+   ],
+   "min": 0,
+   "top": 51.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041308"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

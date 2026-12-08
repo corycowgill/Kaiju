@@ -1,0 +1,51 @@
+{
+ "building": "b243",
+ "name": "Capital Gallery",
+ "osmRef": "way/64651362",
+ "layout": {
+  "xz": [
+   168.6,
+   42.2
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    16.5,
+    55.5
+   ],
+   [
+    16.5,
+    -54.0
+   ],
+   [
+    15.0,
+    -55.0
+   ],
+   [
+    -16.0,
+    -44.0
+   ],
+   [
+    -16.0,
+    55.5
+   ]
+  ],
+  "areaM2": 3420
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Capital Gallery",
+  "addr:housenumber": "600",
+  "addr:street": "6th Street Southwest",
+  "building": "office",
+  "height": "39.624",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5,
+  "osm": 39.624
+ }
+}

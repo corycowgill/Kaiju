@@ -1,0 +1,80 @@
+{
+ "id": "holiday_inn_washington_capitol",
+ "building": "b302",
+ "name": "Holiday Inn Washington Capitol",
+ "address": "550 C Street Southwest",
+ "replaces": [
+  "b302"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d9cdb6",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     30.5,
+     21.5
+    ],
+    [
+     -11.0,
+     7.0
+    ],
+    [
+     -11.0,
+     2.0
+    ],
+    [
+     -7.0,
+     2.0
+    ],
+    [
+     -7.5,
+     -15.0
+    ],
+    [
+     -5.5,
+     -22.5
+    ],
+    [
+     22.5,
+     -22.5
+    ],
+    [
+     22.5,
+     -41.0
+    ],
+    [
+     -26.5,
+     -41.0
+    ],
+    [
+     -30.0,
+     -37.5
+    ],
+    [
+     -30.5,
+     20.0
+    ],
+    [
+     30.5,
+     41.5
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037566"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

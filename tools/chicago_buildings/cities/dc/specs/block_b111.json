@@ -1,0 +1,52 @@
+{
+ "id": "block_b111",
+ "building": "b111",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b111"
+ ],
+ "heightM": 47.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.5,
+     15.0
+    ],
+    [
+     20.5,
+     -15.5
+    ],
+    [
+     -21.0,
+     -15.5
+    ],
+    [
+     -21.0,
+     1.5
+    ],
+    [
+     -12.5,
+     15.0
+    ]
+   ],
+   "min": 0,
+   "top": 47.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66420032"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,102 @@
+{
+ "building": "b235",
+ "name": "The Dakota",
+ "osmRef": "way/333669027",
+ "layout": {
+  "xz": [
+   -293.5,
+   -201.2
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -10.0,
+    13.0
+   ],
+   [
+    -10.0,
+    15.0
+   ],
+   [
+    11.5,
+    15.0
+   ],
+   [
+    11.5,
+    11.5
+   ],
+   [
+    10.0,
+    11.5
+   ],
+   [
+    11.5,
+    5.5
+   ],
+   [
+    6.0,
+    5.5
+   ],
+   [
+    6.0,
+    -3.5
+   ],
+   [
+    11.5,
+    -3.5
+   ],
+   [
+    11.5,
+    -7.0
+   ],
+   [
+    10.5,
+    -7.0
+   ],
+   [
+    11.5,
+    -13.0
+   ],
+   [
+    9.5,
+    -13.0
+   ],
+   [
+    9.5,
+    -15.0
+   ],
+   [
+    -8.5,
+    -15.0
+   ],
+   [
+    -8.5,
+    -13.0
+   ],
+   [
+    -11.0,
+    -13.0
+   ],
+   [
+    -11.0,
+    13.0
+   ]
+  ],
+  "areaM2": 607
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Dakota",
+  "addr:housenumber": "2100",
+  "addr:street": "F Street Northwest",
+  "building": "dormitory",
+  "building:levels": "10",
+  "website": "https://living.gwu.edu/residence-halls"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

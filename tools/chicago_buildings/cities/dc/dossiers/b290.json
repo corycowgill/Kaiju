@@ -1,0 +1,53 @@
+{
+ "building": "b290",
+ "name": "International House",
+ "osmRef": "way/66409214",
+ "layout": {
+  "xz": [
+   -331.1,
+   -196.1
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    9.5,
+    -14.0
+   ],
+   [
+    -10.0,
+    -14.5
+   ],
+   [
+    -10.0,
+    1.0
+   ],
+   [
+    8.5,
+    14.5
+   ],
+   [
+    10.0,
+    13.0
+   ]
+  ],
+  "areaM2": 442
+ },
+ "podiums": [],
+ "osm": {
+  "name": "International House",
+  "addr:housenumber": "2201",
+  "addr:street": "Virginia Avenue Northwest",
+  "building": "dormitory",
+  "building:levels": "9",
+  "start_date": "1966",
+  "roof:shape": "flat",
+  "website": "https://living.gwu.edu/international-house",
+  "amenity": "student_accommodation"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

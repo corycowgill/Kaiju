@@ -1,0 +1,52 @@
+{
+ "building": "b263",
+ "name": "The Royal Sonesta",
+ "osmRef": "way/48040796",
+ "layout": {
+  "xz": [
+   335.5,
+   -216.1
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    51.0,
+    16.5
+   ],
+   [
+    -41.0,
+    -31.0
+   ],
+   [
+    -50.5,
+    -13.0
+   ],
+   [
+    -50.5,
+    32.5
+   ],
+   [
+    47.0,
+    31.0
+   ]
+  ],
+  "areaM2": 4067
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The Royal Sonesta",
+  "alt_name": "Sonesta Hotel",
+  "addr:housenumber": "20",
+  "addr:street": "Massachusetts Avenue Northwest",
+  "building": "yes",
+  "building:levels": "10",
+  "website": "https://www.sonesta.com/royal-sonesta/dc/washington/royal-sonesta-washington-dc-capitol-hill",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

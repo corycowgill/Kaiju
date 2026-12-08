@@ -1,0 +1,71 @@
+{
+ "building": "b69",
+ "name": "Grand Hyatt Washington",
+ "osmRef": "way/48041504",
+ "layout": {
+  "xz": [
+   60.9,
+   -250.8
+  ],
+  "heightM": 51.0,
+  "levels": 13,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    30.5,
+    39.0
+   ],
+   [
+    30.5,
+    -39.0
+   ],
+   [
+    -31.0,
+    -39.0
+   ],
+   [
+    -31.0,
+    39.0
+   ]
+  ],
+  "areaM2": 4797
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Grand Hyatt Washington",
+  "addr:housenumber": "1000",
+  "addr:street": "H Street Northwest",
+  "building": "hotel",
+  "building:levels": "13",
+  "wikidata": "Q5594664",
+  "website": "https://washingtondc.grand.hyatt.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5594664",
+  "label": "Grand Hyatt Washington",
+  "description": "hotel in Washington D.C.",
+  "year": "1987",
+  "architect": [
+   "RTKL Associates"
+  ],
+  "images": [
+   "Grand Hyatt Washington.jpg"
+  ],
+  "commonsCategory": "Grand Hyatt Washington",
+  "enwiki": "Grand Hyatt Washington"
+ },
+ "wikipedia": {
+  "title": "Grand Hyatt Washington",
+  "infoboxImage": "Grand Hyatt Washington, D.C.jpg",
+  "infobox": {
+   "architect": "RTKL Associates",
+   "floor_count": "12 above-ground; five below-ground"
+  },
+  "lead": "The Grand Hyatt Washington is a hotel in Washington, D.C., in the United States. The 897-room hotel, located at 1000 H Street NW, serves both tourist and business travel. From the time the hotel opened until 2003, it was directly across from the Washington Convention Center and served as a \"convention headquarters\" hotel for many conventions. The convention center closed and was demolished in 2004. CityCenterDC, a major office, residential, and retail complex, now occupies the site."
+ },
+ "heights": {
+  "layout": 51.0
+ }
+}

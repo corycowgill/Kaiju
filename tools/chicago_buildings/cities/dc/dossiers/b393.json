@@ -1,0 +1,51 @@
+{
+ "building": "b393",
+ "name": "",
+ "osmRef": "way/67093212",
+ "layout": {
+  "xz": [
+   326.5,
+   -249.5
+  ],
+  "heightM": 32.0,
+  "levels": 8,
+  "heightSource": "heuristic:block-median(32 m) clamped 7-40 m",
+  "footprint": [
+   [
+    5.0,
+    -26.0
+   ],
+   [
+    5.0,
+    -27.0
+   ],
+   [
+    -18.0,
+    -26.5
+   ],
+   [
+    -18.0,
+    27.0
+   ],
+   [
+    18.0,
+    27.0
+   ],
+   [
+    18.0,
+    -26.0
+   ]
+  ],
+  "areaM2": 1925
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "65",
+  "addr:street": "G Street Northwest",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

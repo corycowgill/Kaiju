@@ -1,0 +1,88 @@
+{
+ "building": "b130",
+ "name": "World Bank (J building)",
+ "osmRef": "way/65780904",
+ "layout": {
+  "xz": [
+   -195.3,
+   -240.8
+  ],
+  "heightM": 43.5,
+  "levels": 11,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    7.0,
+    -2.5
+   ],
+   [
+    19.0,
+    -30.0
+   ],
+   [
+    17.5,
+    -32.5
+   ],
+   [
+    -19.5,
+    -49.0
+   ],
+   [
+    -23.0,
+    -48.0
+   ],
+   [
+    -24.0,
+    47.0
+   ],
+   [
+    -22.0,
+    49.5
+   ],
+   [
+    24.0,
+    49.0
+   ],
+   [
+    24.0,
+    15.5
+   ],
+   [
+    18.5,
+    14.5
+   ]
+  ],
+  "areaM2": 3740
+ },
+ "podiums": [],
+ "osm": {
+  "name": "World Bank (J building)",
+  "addr:street": "18th Street Northwest",
+  "building": "office",
+  "building:levels": "11",
+  "wikidata": "Q7164"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7164",
+  "label": "World Bank",
+  "description": "international financial institution",
+  "year": "1945",
+  "images": [
+   "World Bank building at Washington.jpg"
+  ],
+  "commonsCategory": "World Bank",
+  "enwiki": "World Bank"
+ },
+ "wikipedia": {
+  "title": "World Bank Group",
+  "infoboxImage": "The World Bank Group (53844804648).jpg",
+  "lead": "The World Bank Group (WBG) is a family of five international organizations that make leveraged loans to developing countries. The group is the largest development bank in the world. It is headquartered in Washington, D.C., United States. The bank's stated mission is to achieve the twin goals of ending extreme poverty and building shared prosperity. Historically, within the group, the IBRD and IDA were collectively known as the World Bank due to their emphasis on global lending.\n\nThe World Bank was established along with the International Monetary Fund at the 1944 Bretton Woods Conference. Initially, its loans helped rebuild countries devastated by World War II. Over time, it has shifted its focus to development, with a stated mission of eradicating extreme poverty and boosting shared prosperity. It has been criticized for its structural adjustment programs, governance, environmental record, and policies detrimental to social welfare.\n\nThe group comprises five organizations, as established over time:\n\n* International Bank for Reconstruction and Development (IBRD), 1944\n* International Development Association (IDA), 1960\n* International Finance Corporation (IFC), 1956\n* International Centre for Settlement of Investment Disputes (ICSID), 1965\n* Multilateral Investment Guarantee Agency (MIGA), 1988",
+  "sections": {
+   "Organizational structure": "]]\nTogether with four affiliated agencies created between 1957 and 1988, the IBRD is part of the World Bank Group. The group's headquarters are in Washington, D.C. It is an international organization owned by member governments; although it makes profits, they are used to support continued efforts in poverty reduction.\nTechnically the World Bank is part of the United Nations system, but its governance structure is different: each institution in the World Bank Group is owned by its member governments, which subscribe to its basic share capital, with votes proportional to shareholding. Membership gives certain voting rights that are the same for all countries but there are also additional votes that depend on financial contributions to the organization. The president of the World Bank is nominated by the president of the United States and elected by the bank's Board of Governors. As of 15 November 2009, the United States held 16.4% of total votes, Japan 7.9%, Germany 4.5%, the United Kingdom 4.3%, and France 4.3%. As changes to the bank's Charter require an 85% supermajority, the U.S. can block any major change in the bank's governing structure. Because the U.S. exerts formal and informal influence over the bank as a result of its vote share, control over the presidency, and the bank's headquarters location in Washington, D.C., friends and allies of the U.S. receive more projects with more lenient terms."
+  }
+ },
+ "heights": {
+  "layout": 43.5
+ }
+}

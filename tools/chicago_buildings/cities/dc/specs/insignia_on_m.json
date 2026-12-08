@@ -1,0 +1,55 @@
+{
+ "id": "insignia_on_m",
+ "building": "b212",
+ "name": "Insignia on M",
+ "address": "",
+ "replaces": [
+  "b212"
+ ],
+ "heightM": 40.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a8a98",
+  "wall": "#c4cdd3",
+  "floorM": 3.1,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     26.5,
+     33.0
+    ],
+    [
+     6.5,
+     -37.0
+    ],
+    [
+     -14.0,
+     -36.5
+    ],
+    [
+     -14.0,
+     -25.0
+    ],
+    [
+     -23.0,
+     -25.0
+    ],
+    [
+     -5.0,
+     42.0
+    ]
+   ],
+   "min": 0,
+   "top": 40.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/480676307"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

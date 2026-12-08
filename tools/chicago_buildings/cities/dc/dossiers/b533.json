@@ -1,0 +1,153 @@
+{
+ "building": "b533",
+ "name": "Henry J. Daly Building",
+ "osmRef": "relation/1141993",
+ "layout": {
+  "xz": [
+   231.9,
+   -136.1
+  ],
+  "heightM": 28.0,
+  "levels": 7,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -46.5,
+    -35.5
+   ],
+   [
+    -53.5,
+    -35.5
+   ],
+   [
+    -53.5,
+    -33.5
+   ],
+   [
+    -59.0,
+    -33.5
+   ],
+   [
+    -59.0,
+    -17.5
+   ],
+   [
+    -54.0,
+    -17.5
+   ],
+   [
+    -54.0,
+    -15.5
+   ],
+   [
+    -46.0,
+    -15.5
+   ],
+   [
+    -46.5,
+    20.5
+   ],
+   [
+    -44.5,
+    20.5
+   ],
+   [
+    -45.0,
+    38.0
+   ],
+   [
+    -26.5,
+    38.5
+   ],
+   [
+    -26.5,
+    39.0
+   ],
+   [
+    40.0,
+    40.5
+   ],
+   [
+    40.5,
+    38.0
+   ],
+   [
+    57.5,
+    38.0
+   ],
+   [
+    59.5,
+    -16.5
+   ],
+   [
+    57.5,
+    -16.5
+   ],
+   [
+    58.0,
+    -34.0
+   ],
+   [
+    -26.0,
+    -35.5
+   ],
+   [
+    -26.0,
+    -39.5
+   ],
+   [
+    -46.0,
+    -40.0
+   ]
+  ],
+  "areaM2": 8038
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Henry J. Daly Building",
+  "building": "office",
+  "building:levels": "7",
+  "wikidata": "Q52308581",
+  "wikipedia": "en:Henry Daly Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q52308581",
+  "label": "Henry J. Daly Building",
+  "description": "administrative building owned by the government of the District of Columbia, United States",
+  "heightM": [
+   95.0
+  ],
+  "floors": [
+   7
+  ],
+  "year": "1941",
+  "architect": [
+   "Nathan C. Wyeth"
+  ],
+  "style": [
+   "Art Deco architecture"
+  ],
+  "images": [
+   "MuniCenter3.jpg"
+  ],
+  "commonsCategory": "District of Columbia Municipal Center",
+  "enwiki": "Henry Daly Building"
+ },
+ "wikipedia": {
+  "title": "Henry Daly Building",
+  "infoboxImage": "MuniCenter3.jpg",
+  "infobox": {
+   "architect": "Nathan C. Wyeth and the D.C. Office of the Municipal Architect",
+   "architectural_style": "Classical Moderne"
+  },
+  "lead": "The Henry J. Daly Building (previously known as the Municipal Center and also referred to as 300 Indiana and the Daly Building) is located at 300 Indiana Avenue, NW, and 301 C Street, NW, in the Judiciary Square neighborhood of Washington, D.C., United States. The administrative building is owned by the government of the District of Columbia and has served as the home of various city offices since it opened in 1941 as a unified location for previously dispersed municipal functions. Currently, the building is primarily occupied by the Metropolitan Police Department; although the District of Columbia Department of Corrections, the District of Columbia Office of the Chief Financial Officer and the Court Services and Offender Supervision Agency (CSOSA) also maintain offices in the building.",
+  "sections": {
+   "Art and architecture": "Like many other civic buildings constructed during the New Deal, the Daly Building is an example of the Classical Moderne style. The National Register of Historic Places nomination for the Daly Building notes that “[a]mong the defining Classical Moderne features of the building are its ziggurat configuration achieved through the progressive setback of its upper stories and its use of the abstracted classical form.” Although some had originally called for a Colonial Revival design, the architects of the Municipal Center wanted its design to complement the nearby Hadfield Courthouse and Federal Triangle.\nTo make up for its overall, spartan appearance (keeping with New Deal ideals), the building contains a good deal of public art, including bas reliefs next to the plaza staircase by Lee Lawrie and John Gregory. There are also murals made from ceramic tiles in the interior courtyards by Hildreth Meiere and Waylande Gregory. A tile mosaic on the C Street lobby floor depicting a map of the District of Columbia by Eric Menke was described by Alexander M. Padro in a January 2000 letter to The Washington Post as a \"...giant, brilliantly colored and detailed map of the city...made from tens of thousands of tiny pieces of colored stone.\" On the Indiana Avenue side is the DC Police Memorial Fountain by John J. Earley, built in 1942 with Italian marble at the hands of Italian immigrants. The idea for such a memorial had been simmering for years, but it finally received funding in 1940. It"
+  }
+ },
+ "heights": {
+  "layout": 28.0,
+  "wikidata": 95.0
+ }
+}

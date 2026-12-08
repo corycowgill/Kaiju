@@ -1,0 +1,51 @@
+{
+ "building": "b265",
+ "name": "",
+ "osmRef": "way/74035698",
+ "layout": {
+  "xz": [
+   289.6,
+   -164.6
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "heuristic:block-median(40 m) clamped 7-40 m",
+  "footprint": [
+   [
+    18.0,
+    -19.5
+   ],
+   [
+    15.0,
+    -19.5
+   ],
+   [
+    15.0,
+    -62.0
+   ],
+   [
+    -18.5,
+    -62.0
+   ],
+   [
+    -18.0,
+    62.0
+   ],
+   [
+    18.5,
+    61.5
+   ]
+  ],
+  "areaM2": 4379
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "425",
+  "addr:street": "2nd Street Northwest",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 39.5
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "building": "b655",
+ "name": "Tompkins Hall",
+ "osmRef": "way/331159440",
+ "layout": {
+  "xz": [
+   -341.0,
+   -243.2
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    9.5,
+    26.0
+   ],
+   [
+    10.5,
+    -26.0
+   ],
+   [
+    -2.5,
+    -26.5
+   ],
+   [
+    -2.5,
+    -16.0
+   ],
+   [
+    -9.5,
+    -16.0
+   ],
+   [
+    -9.5,
+    26.5
+   ]
+  ],
+  "areaM2": 952
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Tompkins Hall",
+  "addr:housenumber": "725",
+  "addr:street": "23rd Street Northwest",
+  "building": "university",
+  "building:levels": "4",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

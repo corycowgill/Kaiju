@@ -1,0 +1,106 @@
+{
+ "id": "international_monetary_fund_b84",
+ "building": "b84",
+ "name": "International Monetary Fund",
+ "address": "1900 Pennsylvania Avenue Northwest",
+ "replaces": [
+  "b84"
+ ],
+ "heightM": 47.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#d4cdbc",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -47.0,
+     -43.0
+    ],
+    [
+     -47.0,
+     -23.0
+    ],
+    [
+     -46.0,
+     -23.5
+    ],
+    [
+     -46.0,
+     -15.0
+    ],
+    [
+     -47.5,
+     -15.0
+    ],
+    [
+     -47.5,
+     40.0
+    ],
+    [
+     -35.5,
+     40.0
+    ],
+    [
+     -35.0,
+     42.5
+    ],
+    [
+     -28.5,
+     40.0
+    ],
+    [
+     44.0,
+     40.0
+    ],
+    [
+     44.0,
+     21.5
+    ],
+    [
+     42.5,
+     21.5
+    ],
+    [
+     42.5,
+     15.5
+    ],
+    [
+     47.5,
+     18.5
+    ],
+    [
+     47.5,
+     -1.5
+    ],
+    [
+     31.0,
+     -9.0
+    ],
+    [
+     31.0,
+     -12.5
+    ],
+    [
+     22.5,
+     -12.5
+    ]
+   ],
+   "min": 0,
+   "top": 47.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409303",
+  "Wikidata Q7804",
+  "Wikipedia: International Monetary Fund"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

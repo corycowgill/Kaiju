@@ -1,0 +1,48 @@
+{
+ "building": "b210",
+ "name": "Park Chelsea Apartments",
+ "osmRef": "way/296261818",
+ "layout": {
+  "xz": [
+   438.8,
+   182.6
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "heuristic:block-median(40 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -23.0,
+    36.5
+   ],
+   [
+    42.5,
+    36.0
+   ],
+   [
+    42.5,
+    -36.0
+   ],
+   [
+    -29.0,
+    -36.0
+   ],
+   [
+    -42.5,
+    -28.0
+   ]
+  ],
+  "areaM2": 5463
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Park Chelsea Apartments",
+  "addr:housenumber": "880",
+  "addr:street": "New Jersey Avenue Southeast",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

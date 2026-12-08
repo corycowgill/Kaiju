@@ -1,0 +1,62 @@
+{
+ "building": "b137",
+ "name": "",
+ "osmRef": "way/48037617",
+ "layout": {
+  "xz": [
+   184.7,
+   77.3
+  ],
+  "heightM": 43.5,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -27.0,
+    17.5
+   ],
+   [
+    -27.0,
+    24.5
+   ],
+   [
+    33.0,
+    25.0
+   ],
+   [
+    32.5,
+    -19.0
+   ],
+   [
+    10.5,
+    -19.0
+   ],
+   [
+    10.5,
+    -25.5
+   ],
+   [
+    -33.0,
+    -25.5
+   ],
+   [
+    -33.0,
+    17.5
+   ]
+  ],
+  "areaM2": 3116
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "400",
+  "addr:street": "6th Street Southwest",
+  "building": "yes",
+  "height": "43.50",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5,
+  "osm": 43.5
+ }
+}

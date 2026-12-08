@@ -1,0 +1,100 @@
+{
+ "building": "b317",
+ "name": "Howard T. Markey National Courts Building",
+ "osmRef": "way/176111814",
+ "layout": {
+  "xz": [
+   -81.5,
+   -258.7
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    1.5,
+    43.5
+   ],
+   [
+    22.5,
+    43.5
+   ],
+   [
+    22.0,
+    -43.5
+   ],
+   [
+    1.0,
+    -43.5
+   ],
+   [
+    1.5,
+    9.5
+   ],
+   [
+    -22.0,
+    8.5
+   ],
+   [
+    -22.0,
+    14.0
+   ],
+   [
+    -20.0,
+    14.0
+   ],
+   [
+    -20.0,
+    37.0
+   ],
+   [
+    -22.0,
+    37.0
+   ],
+   [
+    -22.0,
+    43.5
+   ],
+   [
+    -11.0,
+    43.5
+   ],
+   [
+    -11.0,
+    14.5
+   ],
+   [
+    1.0,
+    14.5
+   ]
+  ],
+  "areaM2": 2228
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Howard T. Markey National Courts Building",
+  "addr:housenumber": "717",
+  "addr:street": "Madison Place Northwest",
+  "building": "office",
+  "building:levels": "9",
+  "wikidata": "Q5920994"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5920994",
+  "label": "Howard T. Markey National Courts Building",
+  "description": "courthouse building in Washington, D.C.",
+  "images": [
+   "United States Court of Federal Claims.JPG"
+  ],
+  "commonsCategory": "Howard T. Markey National Courts Building",
+  "enwiki": "Howard T. Markey National Courts Building"
+ },
+ "wikipedia": {
+  "title": "Howard T. Markey National Courts Building",
+  "lead": ", NW in Lafayette Square, houses the United States Court of Federal Claims and United States Court of Appeals for the Federal Circuit.]]\nThe Howard T. Markey National Courts Building (formerly the National Courts Building) is a courthouse in Washington, D.C., which houses the U.S. Court of Appeals for the Federal Circuit and the U.S. Court of Federal Claims. Opened in 1967, it is located at 717 Madison Place NW, east of Lafayette Square and north of the White House, and borders the Freedman's Bank Building to the south. The Benjamin Ogle Tayloe House at 721 Madison Place NW, the former Cosmos Club building at 725 Madison Place NW, and the Cutts-Madison House at 1520 H Street NW are now joined with the Markey building to provide the court's facilities."
+ },
+ "heights": {
+  "layout": 35.5
+ }
+}

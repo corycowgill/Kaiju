@@ -1,0 +1,75 @@
+{
+ "building": "b98",
+ "name": "Inter-American Development Bank",
+ "osmRef": "way/48041450",
+ "layout": {
+  "xz": [
+   -9.1,
+   -252.1
+  ],
+  "heightM": 47.0,
+  "levels": 12,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -45.5,
+    32.5
+   ],
+   [
+    62.0,
+    32.5
+   ],
+   [
+    62.0,
+    -33.0
+   ],
+   [
+    17.5,
+    -33.0
+   ],
+   [
+    0.0,
+    -31.0
+   ],
+   [
+    -19.5,
+    -25.0
+   ],
+   [
+    -62.5,
+    -5.5
+   ]
+  ],
+  "areaM2": 6954
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Inter-American Development Bank",
+  "addr:housenumber": "1300",
+  "addr:street": "New York Avenue Northwest",
+  "building": "office",
+  "building:levels": "12",
+  "wikidata": "Q1153087",
+  "website": "https://www.iadb.org/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q1153087",
+  "label": "Inter-American Development Bank",
+  "description": "international organization",
+  "year": "1959",
+  "images": [
+   "Inter-American Development Bank headquarters.jpg"
+  ],
+  "commonsCategory": "Inter-American Development Bank",
+  "enwiki": "Inter-American Development Bank"
+ },
+ "wikipedia": {
+  "title": "Inter-American Development Bank",
+  "infoboxImage": "Inter-American Development Bank headquarters - 2.jpg",
+  "lead": "The Inter-American Development Bank (IDB or IADB) is an international development finance institution headquartered in Washington, D.C., United States. It serves as one of the leading sources of development financing for the countries of Latin America and the Caribbean. Established in 1959, the IDB supports Latin American and Caribbean economic, social, and institutional development and regional integration by lending to governments and sub-national agencies, developing new financial tools, creating enabling conditions for private-sector-led growth, convening and aligning countries around common interests, and bridging the region with the rest of the world. \n\nThe IDB also provides extensive technical assistance to its borrowing member countries. It works across a range of sectors, including infrastructure, health, education, energy, citizen security, environmental sustainability, trade, transportation, housing, and small businesses. \n\nIt works in conjunction with IDB Invest, which pursues development by supporting the region's private sector through lending, mobilization, and advisory services. IDB Lab is the Bank's entrepreneurial innovation and venture-capital arm."
+ },
+ "heights": {
+  "layout": 47.0
+ }
+}

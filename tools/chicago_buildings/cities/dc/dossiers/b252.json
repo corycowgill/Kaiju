@@ -1,0 +1,62 @@
+{
+ "building": "b252",
+ "name": "Mather Building",
+ "osmRef": "way/48041597",
+ "layout": {
+  "xz": [
+   88.5,
+   -222.0
+  ],
+  "heightM": 39.5,
+  "levels": 10,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    10.0,
+    -9.5
+   ],
+   [
+    11.0,
+    -9.5
+   ],
+   [
+    11.0,
+    -17.0
+   ],
+   [
+    -11.5,
+    -16.5
+   ],
+   [
+    -11.0,
+    17.5
+   ],
+   [
+    11.5,
+    17.5
+   ]
+  ],
+  "areaM2": 755
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Mather Building",
+  "addr:housenumber": "916",
+  "addr:street": "G Street Northwest",
+  "building": "yes",
+  "building:levels": "10",
+  "wikidata": "Q115664547"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q115664547",
+  "label": "Mather Building",
+  "description": "building in Washington, D.C.",
+  "images": [
+   "Mather building from MLK library.jpg"
+  ]
+ },
+ "heights": {
+  "layout": 39.5
+ }
+}

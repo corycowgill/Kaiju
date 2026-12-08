@@ -1,0 +1,67 @@
+{
+ "building": "b608",
+ "name": "",
+ "osmRef": "way/66733270",
+ "layout": {
+  "xz": [
+   469.8,
+   -82.1
+  ],
+  "heightM": 20.5,
+  "levels": 5,
+  "heightSource": "heuristic:block-median(20 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -4.0,
+    -6.0
+   ],
+   [
+    -4.0,
+    21.5
+   ],
+   [
+    6.5,
+    21.5
+   ],
+   [
+    7.5,
+    -20.0
+   ],
+   [
+    5.5,
+    -21.0
+   ],
+   [
+    3.0,
+    -20.0
+   ],
+   [
+    -3.0,
+    -20.0
+   ],
+   [
+    -4.5,
+    -21.0
+   ],
+   [
+    -7.5,
+    -20.0
+   ],
+   [
+    -7.5,
+    -6.0
+   ]
+  ],
+  "areaM2": 510
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "215",
+  "addr:street": "Constitution Avenue Northeast",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5
+ }
+}

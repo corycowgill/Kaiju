@@ -1,0 +1,73 @@
+{
+ "building": "b633",
+ "name": "Lerner Hall",
+ "osmRef": "way/66409217",
+ "layout": {
+  "xz": [
+   -264.2,
+   -251.8
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    15.5,
+    2.5
+   ],
+   [
+    16.5,
+    2.5
+   ],
+   [
+    16.5,
+    -7.5
+   ],
+   [
+    16.0,
+    -8.5
+   ],
+   [
+    -4.5,
+    -9.0
+   ],
+   [
+    -4.5,
+    -7.0
+   ],
+   [
+    -15.5,
+    -7.0
+   ],
+   [
+    -15.5,
+    -2.0
+   ],
+   [
+    -17.0,
+    -2.0
+   ],
+   [
+    -15.5,
+    8.5
+   ],
+   [
+    16.0,
+    8.5
+   ]
+  ],
+  "areaM2": 536
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Lerner Hall",
+  "addr:housenumber": "2000",
+  "addr:street": "H Street Northwest",
+  "building": "university",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

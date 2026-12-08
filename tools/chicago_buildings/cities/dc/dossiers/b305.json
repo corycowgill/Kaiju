@@ -1,0 +1,142 @@
+{
+ "building": "b305",
+ "name": "Arena Stage (Mead Center for American Theater)",
+ "osmRef": "way/238899866",
+ "layout": {
+  "xz": [
+   161.5,
+   236.4
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "heuristic:block-median(36 m) clamped 7-40 m",
+  "footprint": [
+   [
+    -58.0,
+    -58.5
+   ],
+   [
+    -23.0,
+    -5.5
+   ],
+   [
+    -19.5,
+    -1.0
+   ],
+   [
+    -7.5,
+    8.5
+   ],
+   [
+    -3.5,
+    15.5
+   ],
+   [
+    -2.0,
+    23.5
+   ],
+   [
+    3.5,
+    37.5
+   ],
+   [
+    13.5,
+    49.0
+   ],
+   [
+    18.5,
+    53.5
+   ],
+   [
+    25.5,
+    57.0
+   ],
+   [
+    33.5,
+    58.0
+   ],
+   [
+    40.0,
+    58.0
+   ],
+   [
+    51.0,
+    51.0
+   ],
+   [
+    56.5,
+    41.0
+   ],
+   [
+    58.0,
+    33.0
+   ],
+   [
+    58.0,
+    24.5
+   ],
+   [
+    54.5,
+    3.5
+   ],
+   [
+    55.0,
+    -3.5
+   ],
+   [
+    59.0,
+    -11.5
+   ],
+   [
+    52.0,
+    -16.5
+   ],
+   [
+    52.5,
+    -28.5
+   ],
+   [
+    50.0,
+    -32.5
+   ],
+   [
+    52.5,
+    -35.0
+   ],
+   [
+    52.5,
+    -57.0
+   ],
+   [
+    -25.5,
+    -56.0
+   ]
+  ],
+  "areaM2": 8246
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Arena Stage (Mead Center for American Theater)",
+  "addr:housenumber": "1101",
+  "addr:street": "6th Street Southwest",
+  "building": "yes",
+  "wikidata": "Q4788912",
+  "website": "https://www.arenastage.org/",
+  "amenity": "theatre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4788912",
+  "label": "Arena Stage",
+  "description": "not-for-profit regional theater in Washington D.C.",
+  "year": "1950",
+  "enwiki": "Arena Stage"
+ },
+ "wikipedia": {
+  "title": "Arena Stage",
+  "lead": "Arena Stage is a not-for-profit regional theater based in Southwest, Washington, D.C. Established in 1950, it was the first racially integrated theater in Washington, D.C., and its founders helped start the U.S. regional theater movement. It has three stages. \n\nArena Stage is currently led by President and Executive Producer Edgar Dobie, after Artistic Director Hana S. Sharif resigned effective June 30, 2026. It is the largest company in the country dedicated to American plays and playwrights. Arena Stage commissions and develops new plays through its Power Plays initiative. The company serves an annual audience of more than 300,000. Its productions have received numerous local and national awards, including the Tony Award for best regional theater and over 600 Helen Hayes Awards."
+ },
+ "heights": {
+  "layout": 35.5
+ }
+}

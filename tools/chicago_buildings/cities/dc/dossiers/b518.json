@@ -1,0 +1,91 @@
+{
+ "building": "b518",
+ "name": "Organization of American States",
+ "osmRef": "way/218129368",
+ "layout": {
+  "xz": [
+   -221.6,
+   -213.9
+  ],
+  "heightM": 28.0,
+  "levels": 7,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    42.0,
+    -20.5
+   ],
+   [
+    3.5,
+    -20.0
+   ],
+   [
+    3.0,
+    -17.0
+   ],
+   [
+    -42.5,
+    -16.5
+   ],
+   [
+    -42.5,
+    20.0
+   ],
+   [
+    21.5,
+    20.0
+   ],
+   [
+    21.0,
+    19.0
+   ],
+   [
+    23.5,
+    12.0
+   ],
+   [
+    28.5,
+    5.0
+   ],
+   [
+    36.0,
+    0.5
+   ],
+   [
+    42.5,
+    -1.5
+   ]
+  ],
+  "areaM2": 2925
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Organization of American States",
+  "building": "yes",
+  "building:levels": "7",
+  "wikidata": "Q123759",
+  "wikipedia": "en:Organization of American States"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q123759",
+  "label": "Organization of American States",
+  "description": "international organization of states in the Americas",
+  "year": "1948",
+  "images": [
+   "Pan American Building, Washington.jpg"
+  ],
+  "commonsCategory": "Organization of American States",
+  "enwiki": "Organization of American States"
+ },
+ "wikipedia": {
+  "title": "Organization of American States",
+  "lead": "The Organization of American States (OAS or OEA; ; ; ) is an international organization founded on 30 April 1948 to promote cooperation among its member states within the Americas.\n\nHeadquartered in Washington, D.C., United States, the OAS is a voluntary \"multilateral regional body focused on human rights, electoral oversight, social and economic development, and security in the Western Hemisphere\", according to the Council on Foreign Relations. As of November 2023, 32 states in the Americas are OAS members.\n\nAlbert Ramdin of Suriname was inaugurated as OAS secretary general in May 2025, replacing Luis Almagro of Uruguay.",
+  "sections": {
+   "Organizational structure": "Mike Pompeo speaks at the OAS Permanent Council in January 2019.]]\nThe Organization of American States is composed of a General Secretariat, the Permanent Council, the Inter-American Council for Integral Development, and a number of committees.\nThe General Secretariat of the Organization of American States consists of six secretariats.\n*Secretariat for Political Affairs\n*Executive Secretariat for Integral Development\n*Secretariat for Multidimensional Security\n*Secretariat for Administration and Finance\n*Secretariat for Legal Affairs\n*Secretariat for External Relations\nThe various committees of the Organization of American States include:\n* The Committee on Juridical and Political Affairs\n* The Committee on Administrative and Budgetary Affairs\n* The Committee on Hemispheric Security\n* The Committee on Inter-American Summits Management and Civil Society Participation in OAS Activities\nThe various commissions of the Organization of American States include: \n* Inter-American Commission of Women (CIM)\n* Inter-American Commission on Human Rights (CIDH)\n* Inter-American Telecommunication Commission (CITEL)"
+  }
+ },
+ "heights": {
+  "layout": 28.0
+ }
+}

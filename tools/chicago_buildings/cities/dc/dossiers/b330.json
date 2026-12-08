@@ -1,0 +1,44 @@
+{
+ "building": "b330",
+ "name": "",
+ "osmRef": "way/67260311",
+ "layout": {
+  "xz": [
+   398.0,
+   264.0
+  ],
+  "heightM": 35.5,
+  "levels": 9,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -24.5,
+    -31.5
+   ],
+   [
+    -24.5,
+    32.0
+   ],
+   [
+    24.5,
+    31.5
+   ],
+   [
+    24.0,
+    -31.5
+   ]
+  ],
+  "areaM2": 3084
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "55",
+  "addr:street": "N Street Southeast",
+  "building": "yes",
+  "building:levels": "9"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "block_b430",
+ "building": "b430",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b430"
+ ],
+ "heightM": 30.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -24.0,
+     -7.5
+    ],
+    [
+     -24.0,
+     6.5
+    ],
+    [
+     14.5,
+     6.5
+    ],
+    [
+     14.5,
+     7.5
+    ],
+    [
+     24.0,
+     7.5
+    ],
+    [
+     24.0,
+     -7.5
+    ]
+   ],
+   "min": 0,
+   "top": 30.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041439",
+  "Wikidata Q5092891",
+  "Wikipedia: Chesapeake and Potomac Telephone Company, Old Main Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,60 @@
+{
+ "id": "block_b337",
+ "building": "b337",
+ "name": "715 North Capitol Street Northeast",
+ "address": "715 North Capitol Street Northeast",
+ "replaces": [
+  "b337"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     67.5,
+     -15.0
+    ],
+    [
+     -71.5,
+     -15.0
+    ],
+    [
+     -71.5,
+     11.5
+    ],
+    [
+     45.5,
+     11.5
+    ],
+    [
+     45.5,
+     15.0
+    ],
+    [
+     66.5,
+     15.5
+    ],
+    [
+     71.0,
+     -3.5
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/67100534"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,46 @@
+{
+ "building": "b1721",
+ "name": "DC Fire Department Engine Company 23",
+ "osmRef": "way/331160766",
+ "layout": {
+  "xz": [
+   -305.5,
+   -234.1
+  ],
+  "heightM": 9.0,
+  "levels": 2,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -5.5,
+    16.0
+   ],
+   [
+    5.5,
+    16.0
+   ],
+   [
+    5.5,
+    -15.5
+   ],
+   [
+    -6.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 354
+ },
+ "podiums": [],
+ "osm": {
+  "name": "DC Fire Department Engine Company 23",
+  "addr:housenumber": "2119",
+  "addr:street": "G Street Northwest",
+  "building": "yes",
+  "building:levels": "2",
+  "amenity": "fire_station"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.0
+ }
+}

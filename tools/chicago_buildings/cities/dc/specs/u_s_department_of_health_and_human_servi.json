@@ -1,0 +1,146 @@
+{
+ "id": "u_s_department_of_health_and_human_servi",
+ "building": "b324",
+ "name": "U.S. Department of Health and Human Services",
+ "address": "200 Independence Avenue Southwest",
+ "replaces": [
+  "b324"
+ ],
+ "heightM": 35.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#c6bfae",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -51.0,
+     -36.0
+    ],
+    [
+     -51.0,
+     36.5
+    ],
+    [
+     -46.0,
+     36.5
+    ],
+    [
+     -46.0,
+     44.0
+    ],
+    [
+     -41.5,
+     44.0
+    ],
+    [
+     -41.0,
+     42.0
+    ],
+    [
+     -39.0,
+     42.0
+    ],
+    [
+     -39.0,
+     47.5
+    ],
+    [
+     39.5,
+     47.5
+    ],
+    [
+     40.0,
+     41.5
+    ],
+    [
+     41.5,
+     42.0
+    ],
+    [
+     42.5,
+     44.0
+    ],
+    [
+     46.5,
+     44.0
+    ],
+    [
+     46.5,
+     38.0
+    ],
+    [
+     51.0,
+     37.0
+    ],
+    [
+     51.5,
+     -34.5
+    ],
+    [
+     44.0,
+     -34.5
+    ],
+    [
+     44.0,
+     -43.0
+    ],
+    [
+     41.0,
+     -43.0
+    ],
+    [
+     40.0,
+     -40.5
+    ],
+    [
+     37.5,
+     -41.0
+    ],
+    [
+     37.5,
+     -48.0
+    ],
+    [
+     -39.0,
+     -47.5
+    ],
+    [
+     -39.5,
+     -40.0
+    ],
+    [
+     -42.0,
+     -40.0
+    ],
+    [
+     -43.0,
+     -42.5
+    ],
+    [
+     -46.5,
+     -42.5
+    ],
+    [
+     -46.5,
+     -36.0
+    ]
+   ],
+   "min": 0,
+   "top": 35.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037330",
+  "Wikidata Q15226468",
+  "Wikipedia: Hubert H. Humphrey Building"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,63 @@
+{
+ "building": "b91",
+ "name": "US Postal Service Headquarters",
+ "osmRef": "way/48040426",
+ "layout": {
+  "xz": [
+   60.3,
+   91.1
+  ],
+  "heightM": 47.0,
+  "levels": 13,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    17.0,
+    -85.0
+   ],
+   [
+    -17.0,
+    -85.0
+   ],
+   [
+    -17.0,
+    81.5
+   ],
+   [
+    0.0,
+    81.5
+   ],
+   [
+    0.0,
+    84.5
+   ],
+   [
+    3.0,
+    84.5
+   ],
+   [
+    3.0,
+    81.5
+   ],
+   [
+    17.0,
+    81.5
+   ]
+  ],
+  "areaM2": 5670
+ },
+ "podiums": [],
+ "osm": {
+  "name": "US Postal Service Headquarters",
+  "addr:housenumber": "475",
+  "addr:street": "L'Enfant Plaza Southwest",
+  "building": "yes",
+  "height": "47.12",
+  "building:levels": "13"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0,
+  "osm": 47.12
+ }
+}

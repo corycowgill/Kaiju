@@ -1,0 +1,60 @@
+{
+ "building": "b70",
+ "name": "",
+ "osmRef": "way/48041519",
+ "layout": {
+  "xz": [
+   13.8,
+   -171.9
+  ],
+  "heightM": 51.0,
+  "levels": 13,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    19.5,
+    -27.0
+   ],
+   [
+    -20.5,
+    -27.0
+   ],
+   [
+    -19.5,
+    17.5
+   ],
+   [
+    -17.5,
+    19.0
+   ],
+   [
+    6.0,
+    27.5
+   ],
+   [
+    14.0,
+    6.0
+   ],
+   [
+    17.0,
+    8.0
+   ],
+   [
+    20.0,
+    4.5
+   ]
+  ],
+  "areaM2": 1838
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1275",
+  "addr:street": "Pennsylvania Avenue Northwest",
+  "building": "office",
+  "building:levels": "13"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 51.0
+ }
+}
