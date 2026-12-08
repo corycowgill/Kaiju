@@ -1,0 +1,259 @@
+{
+ "building": "b79",
+ "name": "277 Park Avenue",
+ "osmRef": "way/137860913",
+ "layout": {
+  "xz": [
+   148.3,
+   139.0
+  ],
+  "heightM": 212.0,
+  "levels": 59,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    64.0,
+    1.5
+   ],
+   [
+    -35.5,
+    -53.5
+   ],
+   [
+    -64.0,
+    -1.5
+   ],
+   [
+    35.5,
+    53.5
+   ]
+  ],
+  "areaM2": 6742
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "277 Park Avenue",
+  "addr:housenumber": "277",
+  "addr:street": "Park Avenue",
+  "building": "commercial",
+  "height": "30",
+  "start_date": "1963",
+  "building:colour": "#45424B",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q219984",
+  "wikipedia": "en:277 Park Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/137860916",
+   "poly": [
+    [
+     -39.88,
+     -43.64
+    ],
+    [
+     -58.25,
+     -9.85
+    ],
+    [
+     -52.41,
+     -6.69
+    ],
+    [
+     -48.45,
+     -4.55
+    ],
+    [
+     -8.6,
+     16.97
+    ],
+    [
+     9.79,
+     -16.81
+    ],
+    [
+     -30.25,
+     -38.43
+    ],
+    [
+     -34.21,
+     -40.58
+    ]
+   ],
+   "top": 209.0,
+   "min": 0.0,
+   "areaM2": 2171,
+   "roof_shape": "flat",
+   "colour": "#45424B",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/144919871",
+   "poly": [
+    [
+     51.4,
+     5.65
+    ],
+    [
+     33.02,
+     39.45
+    ],
+    [
+     -8.6,
+     16.97
+    ],
+    [
+     9.79,
+     -16.81
+    ]
+   ],
+   "top": 70.0,
+   "min": 0.0,
+   "areaM2": 1819,
+   "roof_shape": "flat",
+   "colour": "#45424B",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/144919876",
+   "poly": [
+    [
+     -8.6,
+     16.97
+    ],
+    [
+     -48.45,
+     -4.55
+    ],
+    [
+     -50.98,
+     0.09
+    ],
+    [
+     35.13,
+     46.59
+    ],
+    [
+     58.4,
+     3.81
+    ],
+    [
+     -27.88,
+     -42.79
+    ],
+    [
+     -30.25,
+     -38.43
+    ],
+    [
+     9.79,
+     -16.81
+    ]
+   ],
+   "top": 50.0,
+   "min": 0.0,
+   "areaM2": 3025,
+   "roof_shape": "flat",
+   "colour": "#45424B",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/137860913",
+   "poly": [
+    [
+     -29.71,
+     -48.85
+    ],
+    [
+     -34.21,
+     -40.58
+    ],
+    [
+     -39.88,
+     -43.64
+    ],
+    [
+     -58.25,
+     -9.85
+    ],
+    [
+     -52.41,
+     -6.69
+    ],
+    [
+     -57.09,
+     1.91
+    ],
+    [
+     13.56,
+     40.02
+    ],
+    [
+     36.97,
+     52.65
+    ],
+    [
+     64.5,
+     1.97
+    ]
+   ],
+   "top": 30.0,
+   "min": 0.0,
+   "areaM2": 6420,
+   "roof_shape": "flat",
+   "colour": "#45424B",
+   "material": "glass",
+   "roof_material": "concrete",
+   "name": "277 Park Avenue"
+  }
+ ],
+ "partsCoverage": 1.99,
+ "partsTopM": 209.0,
+ "wikidata": {
+  "id": "Q219984",
+  "label": "277 Park Avenue",
+  "description": "skyscraper",
+  "heightM": [
+   209.0
+  ],
+  "floors": [
+   50
+  ],
+  "year": "1963",
+  "architect": [
+   "Emery Roth & Sons"
+  ],
+  "style": [
+   "Neues Bauen"
+  ],
+  "images": [
+   "277parkave.jpg"
+  ],
+  "commonsCategory": "277 Park Avenue",
+  "enwiki": "277 Park Avenue"
+ },
+ "wikipedia": {
+  "title": "277 Park Avenue",
+  "infoboxImage": "277parkave.jpg",
+  "infobox": {
+   "architect": "Emery Roth & Sons",
+   "architectural_style": "International",
+   "floor_count": "50",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 50",
+   "completion_date": "1964"
+  },
+  "lead": "277 Park Avenue is an office building in the Midtown Manhattan neighborhood of New York City. It stands on the east side of Park Avenue between East 47th and 48th Streets, and is tall, with 50 floors. It is tied with two other buildings, 55 Water Street and 5 Beekman Street, as the 73rd tallest building in New York. The building is assigned its own ZIP Code, 10172; it was one of 41 buildings in Manhattan that had their own ZIP Codes ."
+ },
+ "heights": {
+  "layout": 212.0,
+  "osm": 30.0,
+  "parts": 209.0,
+  "wikidata": 209.0
+ }
+}

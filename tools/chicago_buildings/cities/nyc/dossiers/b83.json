@@ -1,0 +1,188 @@
+{
+ "building": "b83",
+ "name": "",
+ "osmRef": "way/42496314",
+ "layout": {
+  "xz": [
+   12.9,
+   45.7
+  ],
+  "heightM": 205.5,
+  "levels": 57,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    60.5,
+    14.0
+   ],
+   [
+    -5.5,
+    -22.5
+   ],
+   [
+    0.5,
+    -33.5
+   ],
+   [
+    -37.5,
+    -55.0
+   ],
+   [
+    -65.0,
+    -2.0
+   ],
+   [
+    13.5,
+    41.5
+   ],
+   [
+    19.5,
+    30.5
+   ],
+   [
+    44.0,
+    44.0
+   ]
+  ],
+  "areaM2": 5735
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "alt_name": "1221 Avenue of the Americas",
+  "old_name": "McGraw-Hill Building",
+  "addr:housenumber": "1221",
+  "addr:street": "6th Avenue",
+  "building": "commercial",
+  "building:levels": "51",
+  "start_date": "1969",
+  "wikidata": "Q172811",
+  "wikipedia": "en:1221 Avenue of the Americas"
+ },
+ "parts": [
+  {
+   "osm": "way/146109250",
+   "poly": [
+    [
+     -30.33,
+     -34.95
+    ],
+    [
+     -47.08,
+     -4.54
+    ],
+    [
+     20.32,
+     32.3
+    ],
+    [
+     44.93,
+     45.76
+    ],
+    [
+     61.68,
+     15.34
+    ],
+    [
+     -4.06,
+     -20.59
+    ]
+   ],
+   "top": 205.0,
+   "min": 0.0,
+   "areaM2": 3641,
+   "roof_shape": "flat",
+   "colour": "#84857D",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/279722318",
+   "poly": [
+    [
+     -4.06,
+     -20.59
+    ],
+    [
+     2.11,
+     -31.83
+    ],
+    [
+     -38.93,
+     -54.2
+    ],
+    [
+     -58.89,
+     -18.48
+    ],
+    [
+     -68.1,
+     -2.14
+    ],
+    [
+     14.32,
+     42.6
+    ],
+    [
+     20.32,
+     32.3
+    ],
+    [
+     -47.08,
+     -4.54
+    ],
+    [
+     -30.33,
+     -34.95
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 2320,
+   "roof_shape": "flat",
+   "colour": "#84857D",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.04,
+ "partsTopM": 205.0,
+ "wikidata": {
+  "id": "Q172811",
+  "label": "1221 Avenue of the Americas",
+  "description": "skyscraper in Manhattan, New York City, USA",
+  "heightM": [
+   205.0
+  ],
+  "floors": [
+   51
+  ],
+  "year": "1972",
+  "architect": [
+   "Wallace Harrison"
+  ],
+  "style": [
+   "International Style"
+  ],
+  "images": [
+   "McGraw-Hill Building Rock Center by David Shankbone.jpg"
+  ],
+  "commonsCategory": "1221 Avenue of the Americas",
+  "enwiki": "1221 Avenue of the Americas"
+ },
+ "wikipedia": {
+  "title": "1221 Avenue of the Americas",
+  "infoboxImage": "1221 Avenue of the Americas 2016.jpg",
+  "infobox": {
+   "architect": "Wallace Harrison",
+   "architectural_style": "International style",
+   "floor_count": "51",
+   "antenna_spire": "| roof =",
+   "completion_date": "1969"
+  },
+  "lead": "1221 Avenue of the Americas (formerly also known as the McGraw-Hill Building) is an international-style skyscraper at 1221 Sixth Avenue (also known as the Avenue of the Americas) in Midtown Manhattan, New York City. The 51-floor structure has a seven-story base and a simple, cuboid massing. The facade has no decoration and consists of red granite piers alternating with glass stripes to underline the tower's verticality. It served as the headquarters of McGraw Hill Financial from 1972 to 2015.\n\nThe building is set back from Sixth Avenue. Its sunken courtyard formerly contained Sun Triangle, a abstract steel sculpture by Athelstan Spilhaus. The tower's lobby is clad in dark red terrazzo and red marble, with aphorisms by Plato and John F. Kennedy."
+ },
+ "heights": {
+  "layout": 205.5,
+  "parts": 205.0,
+  "wikidata": 205.0
+ }
+}

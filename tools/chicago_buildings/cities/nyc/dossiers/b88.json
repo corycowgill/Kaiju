@@ -1,0 +1,232 @@
+{
+ "building": "b88",
+ "name": "Paramount Plaza",
+ "osmRef": "way/137874157",
+ "layout": {
+  "xz": [
+   -28.9,
+   -13.8
+  ],
+  "heightM": 203.0,
+  "levels": 56,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    -73.0,
+    -5.5
+   ],
+   [
+    -44.0,
+    11.0
+   ],
+   [
+    -41.0,
+    5.5
+   ],
+   [
+    -39.5,
+    8.0
+   ],
+   [
+    44.0,
+    54.0
+   ],
+   [
+    50.0,
+    43.0
+   ],
+   [
+    31.5,
+    32.5
+   ],
+   [
+    43.0,
+    12.0
+   ],
+   [
+    63.0,
+    23.0
+   ],
+   [
+    70.0,
+    9.5
+   ],
+   [
+    -14.5,
+    -37.0
+   ],
+   [
+    -17.5,
+    -37.0
+   ],
+   [
+    -14.5,
+    -42.5
+   ],
+   [
+    -43.5,
+    -58.5
+   ]
+  ],
+  "areaM2": 6578
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Paramount Plaza",
+  "addr:housenumber": "1633",
+  "addr:street": "Broadway",
+  "building": "commercial",
+  "height": "202.8",
+  "building:levels": "48",
+  "start_date": "1970",
+  "building:colour": "black",
+  "building:material": "glass",
+  "roof:shape": "flat",
+  "wikidata": "Q2051730",
+  "wikipedia": "en:Paramount Plaza"
+ },
+ "parts": [
+  {
+   "osm": "way/137875405",
+   "poly": [
+    [
+     -36.8,
+     -40.79
+    ],
+    [
+     -49.16,
+     -47.58
+    ],
+    [
+     -51.06,
+     -44.16
+    ],
+    [
+     -57.98,
+     -31.67
+    ],
+    [
+     -63.47,
+     -21.75
+    ],
+    [
+     -65.72,
+     -17.71
+    ],
+    [
+     -67.41,
+     -14.65
+    ],
+    [
+     -55.01,
+     -7.85
+    ]
+   ],
+   "top": 40.0,
+   "min": 0.0,
+   "areaM2": 532
+  },
+  {
+   "osm": "way/137874843",
+   "poly": [
+    [
+     -43.87,
+     11.74
+    ],
+    [
+     -73.12,
+     -4.34
+    ],
+    [
+     -67.41,
+     -14.65
+    ],
+    [
+     -65.72,
+     -17.71
+    ],
+    [
+     -63.47,
+     -21.75
+    ],
+    [
+     -57.98,
+     -31.67
+    ],
+    [
+     -51.06,
+     -44.16
+    ],
+    [
+     -49.16,
+     -47.58
+    ],
+    [
+     -43.53,
+     -57.74
+    ],
+    [
+     -14.28,
+     -41.65
+    ],
+    [
+     -17.42,
+     -35.93
+    ],
+    [
+     -40.98,
+     6.47
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 2038,
+   "name": "Gershwin Theatre"
+  }
+ ],
+ "partsCoverage": 0.39,
+ "partsTopM": 40.0,
+ "wikidata": {
+  "id": "Q2051730",
+  "label": "Paramount Plaza",
+  "description": "office skyscraper in Manhattan, New York",
+  "heightM": [
+   204.2
+  ],
+  "floors": [
+   48
+  ],
+  "year": "1970",
+  "architect": [
+   "Emery Roth"
+  ],
+  "images": [
+   "Paramount-plaza.jpg"
+  ],
+  "commonsCategory": "Paramount Plaza",
+  "enwiki": "Paramount Plaza"
+ },
+ "wikipedia": {
+  "title": "Paramount Plaza",
+  "infoboxImage": "Paramount Plaza Uris Building New York.jpg",
+  "infobox": {
+   "architect": "Emery Roth & Sons",
+   "architectural_style": "International Style",
+   "floor_count": "48",
+   "antenna_spire": "| roof =",
+   "completion_date": "| est_completion ="
+  },
+  "lead": "town Manhattan neighborhood of New York City. Designed by Emery Roth and Sons, the building was developed by the Uris brothers and was renamed for a former owner, the Paramount Group, by 1980. Paramount Plaza occupies a site bounded by Broadway to the east, 51st Street to the north, and 50th Street to the south.\nThe building has a slab-like massing, rising straight from street level to the roof, above ground. The facade is covered in dark glass and carries the name of German company Allianz near the roof. There is a sunken plaza on the eastern side of the building, leading to the 50th Street station of the New York City Subway, as well as a pedestrian corridor and driveway under the western side. The driveway and corridor lead to the building's two Broadway theaters: the 1,900-seat Gershwin Theatre on the second floor and the 650-seat Circle in the Square Theatre in the basement.\nThe Uris Buildings Corporation leased the site of the Capitol Theatre in 1967 and proposed a skyscraper on the site. The two Broadway theaters were included in exchange for additional floor area, and the building opened in August 1971. The building went into foreclosure in May 1974, just two years after it was completed, and the Paramount Group bought a majority ownership stake in the building in 1976. J.C. Penney and Sears initially took up much of the building's space, though the subsequent tenants came from a wider variety of fields, including law and finance. The retail space and plazas have been renovated multiple times during the building's history. The Paramount Group and several banks jointly owned the building until 2011, when Beacon Capital Group acquired a partial ownership stake; Paramount assumed full ownership in 2015, and Rithm Capital acquired Paramount and the building in 2025.",
+  "sections": {
+   "Architecture": "Paramount Plaza, originally known as the Uris Building, was developed by the Uris Buildings Corporation and designed by Emery Roth. The tower has 48 stories. Paramount Plaza has two Broadway theaters: the Gershwin Theatre on the second floor and the smaller Circle in the Square Theatre in the basement. The building is named after its owner, the Paramount Group; it is not related to media conglomerate Paramount Global, which is headquartered nearby at One Astor Plaza but also has offices at Paramount Plaza.",
+   "Form and facade": "Under normal zoning regulations, the maximum floor area ratio (FAR) for any building on the tower's site was 15, but the developers received two bonuses of 20 percent each, bringing the FAR to 21.6. The developers had to include privately owned public spaces at the building's base for the first bonus, and they built new theaters for the second bonus. The Gershwin and Circle in the Square Theatres were built under a 1968 regulation that allowed office buildings to include a legitimate theater in exchange for additional floor area. The inclusion of the theaters allowed the Uris Buildings Corporation to add four more stories than would typically have been allowed.\nAt the base of Paramount Plaza runs a promenade that connects 50th and 51st Street. The promenade measures tall and wide, with a terrazzo floor and advertisements on the walls. The promenade also functions as an entrance to the Gershwin and Circle in the Square theaters, and it does not have any stores. There are marquees for the theaters' entrances on both 50th and 51st Streets. A separate, parallel driveway for vehicles is immediately to the west; it can fit three lanes of traffic. There are also 200 parking spaces.\nThe facade is made of tinted gray glass, separated by vertical aluminum mullions. The name of German financial services company Allianz is affixed to the top of the building on all four sides. Paul Goldberger criticized the building as having brought \"nothing more than Third Avenue banality to a part of t"
+  }
+ },
+ "heights": {
+  "layout": 203.0,
+  "osm": 202.8,
+  "parts": 40.0,
+  "wikidata": 204.2
+ }
+}

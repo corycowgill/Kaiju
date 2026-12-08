@@ -20,6 +20,12 @@ import { buildArena, arenaNoTree, setArenaSite } from './chicago_arena.js';
 import { setLookLayerKey } from '../look.js';
 import { NYC_LOOK } from './nycLook.js';
 import { NYC_BASE, NYC_LANDMARK_GLBS, NYC_GENERIC_GLBS, NYC_PROP_GLBS, NYC_VEHICLE_GLBS, NYC_KIT_GLBS } from './nycManifest.js';
+import { NYC_HEROES, NYC_HEROES_FAR } from './nyc_heroes.js';
+
+// Real buildings from tools/chicago_buildings (KAIJU_CITY=nyc): one-off models at true size on their
+// own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
+const _HEROES = NYC_HEROES.filter((h) => !(isMobile && h.desktopOnly));
+for (const h of _HEROES) NYC_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
 
 // The cartographer's layout once delivered; the integrator's placeholder until then
 const LAYOUT_URL = './assets/levels/nyc_layout.json';
@@ -39,6 +45,11 @@ export async function loadNycLayout() {
   const r = await fetch(LAYOUT_URL, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`nyc layout: HTTP ${r.status}`);
   const raw = await r.json();
+  if (_HEROES.length) {
+    const gone = new Set(_HEROES.flatMap((h) => h.replaces));
+    raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
+    raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building' }))];
+  }
   _layout = LK.normalizeLayout(raw);
   const pt = (p) => (p ? { x: +p.x, z: +p.z, rot: p.rot !== undefined ? +p.rot : undefined } : null);
   // Layout extras (DC's): the ring site, VS spawns, the Lone Soldier start, wave entry points
@@ -1006,6 +1017,11 @@ export function buildNyc(scene, world, opts, K) {
       }
       // (models whose z0 is the waterline or a bank: intrepid, gapstow_bridge sit at the water surface, not lifted to their keel)
       const y0 = /^(intrepid|gapstow_bridge)$/.test(lm.id) ? 0.2 : def.y0 != null ? def.y0 * S : undefined;
+      if (def.far && !isMobile) {
+        // Its column in the heroes' far atlas: merged with its neighbours at a distance (city.js _buildFarHeroProxies)
+        b.farSlot = { u: (def.far[0] + 0.5) / NYC_HEROES_FAR.cols, v0: def.far[1] / NYC_HEROES_FAR.bands, vs: 1 / NYC_HEROES_FAR.bands };
+        K.setFarAtlas(NYC_BASE + NYC_HEROES_FAR.file);
+      }
       if (def.exact) K.queueGLB({ url, h: def.trueHeightM * S, building: b, maxW: 0, maxD: 0, rotY, landmark: true, atOrigin: !!def.atOrigin, y0 });
       else if (def.fit === 'footprint') K.queueGLB({ url, h: lm.h * (def.maxH || 1.6), building: b, maxW: aw, maxD: ad, rotY, landmark: true, stretch: def.stretch || 1.3, lot: lotOf(lm.w, lm.d, lm.rotY) });
       else K.queueGLB({ url, h, building: b, maxW: 0, maxD: 0, rotY, landmark: true, y0 });

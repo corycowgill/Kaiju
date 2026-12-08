@@ -66,6 +66,48 @@ def osm_element(ref):
     return el.get('tags', {}), [m['ref'] for m in el.get('members', []) if m['type'] == 'way']
 
 
+def osm_building(b):
+    """For a layout block with no OSM ref (New York's come from the city's own footprints): the
+    OSM building whose centroid lies in the block's footprint, the largest when several do.
+    Returns ('way/123', tags) or ('', {}). Reads the map reply osm_parts has cached."""
+    x0, z0, x1, z1 = b['aabb']
+    la1, lo0 = P.to_latlon(x0, z0)
+    la0, lo1 = P.to_latlon(x1, z1)
+    pad = 0.00012
+    raw = fetch(f'https://api.openstreetmap.org/api/0.6/map.json?bbox={lo0 - pad:.6f},{la0 - pad:.6f},{lo1 + pad:.6f},{la1 + pad:.6f}',
+                f'osm/map_{b["id"]}.json', timeout=90)
+    if not raw:
+        return '', {}
+    els = json.loads(raw)['elements']
+    nodes = {e['id']: (e['lat'], e['lon']) for e in els if e['type'] == 'node'}
+    ways = {e['id']: e for e in els if e['type'] == 'way'}
+    cands = []   # (ref, tags, outer way id)
+    for wid, w in ways.items():
+        t = w.get('tags', {})
+        if t.get('building') and t['building'] != 'no':
+            cands.append((f'way/{wid}', t, wid))
+    for e in els:
+        t = e.get('tags', {})
+        if e['type'] == 'relation' and t.get('building') and t['building'] != 'no':
+            for m in e['members']:
+                if m['type'] == 'way' and m.get('role') in ('outer', '') and m['ref'] in ways:
+                    cands.append((f"relation/{e['id']}", t, m['ref']))
+    best = None
+    for ref, t, wid in cands:
+        nd = ways[wid]['nodes']
+        nd = nd[:-1] if len(nd) > 1 and nd[0] == nd[-1] else nd
+        if len(nd) < 3 or any(n not in nodes for n in nd):
+            continue
+        world = [P.to_xz(*nodes[n]) for n in nd]
+        if dist_to_poly(poly_centroid(world), b['footprint']) > 0:
+            continue
+        # a named building beats a bigger anonymous one (a tower on a shared podium)
+        key = (1 if t.get('name') or t.get('wikidata') else 0, abs(poly_area(world)))
+        if best is None or key > best[0]:
+            best = (key, ref, t)
+    return (best[1], best[2]) if best else ('', {})
+
+
 def osm_parts(b):
     """building:part ways whose centroid lies in (or within 4 m of) the layout
     footprint, as local-metre polygons."""
@@ -253,8 +295,15 @@ for bid in ids:
     ref = d['osmRef']
     if re.match(r'(way|relation)/\d+$', ref):
         tags, _ = osm_element(ref)
-    d['osm'] = {k: tags[k] for k in TAG_KEYS if k in tags}
     parts = osm_parts(b)
+    if not ref:   # no ref on the block: match the OSM building standing in its footprint
+        ref, tags = osm_building(b)
+        d['osmRef'] = ref
+        if ref:
+            d['osmMatched'] = True
+        if not d['name'] and tags.get('name'):
+            d['name'] = tags['name']
+    d['osm'] = {k: tags[k] for k in TAG_KEYS if k in tags}
     d['parts'] = parts or []
     if parts:
         ground = sum(p['areaM2'] for p in parts if p['min'] < 1)

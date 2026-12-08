@@ -1,0 +1,558 @@
+{
+ "building": "b70",
+ "name": "AXA Equitable Center",
+ "osmRef": "way/137707119",
+ "layout": {
+  "xz": [
+   20.4,
+   -4.6
+  ],
+  "heightM": 227.5,
+  "levels": 63,
+  "heightSource": "nyc:height_roof",
+  "footprint": [
+   [
+    66.5,
+    6.0
+   ],
+   [
+    -40.0,
+    -53.0
+   ],
+   [
+    -48.0,
+    -39.0
+   ],
+   [
+    -45.0,
+    -37.5
+   ],
+   [
+    -55.5,
+    -18.5
+   ],
+   [
+    -58.5,
+    -20.0
+   ],
+   [
+    -66.5,
+    -5.5
+   ],
+   [
+    40.0,
+    53.5
+   ]
+  ],
+  "areaM2": 6554
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "AXA Equitable Center",
+  "addr:housenumber": "787",
+  "addr:street": "7th Avenue",
+  "building": "commercial",
+  "start_date": "1986",
+  "wikidata": "Q300254",
+  "wikipedia": "en:Axa Equitable Center"
+ },
+ "parts": [
+  {
+   "osm": "way/148572714",
+   "poly": [
+    [
+     -17.78,
+     -26.51
+    ],
+    [
+     -21.38,
+     -19.94
+    ],
+    [
+     -29.86,
+     -4.52
+    ],
+    [
+     -33.46,
+     2.04
+    ],
+    [
+     -36.1,
+     6.85
+    ],
+    [
+     -38.98,
+     12.08
+    ],
+    [
+     8.45,
+     37.95
+    ],
+    [
+     11.3,
+     32.78
+    ],
+    [
+     13.94,
+     27.96
+    ],
+    [
+     17.55,
+     21.4
+    ],
+    [
+     26.05,
+     5.92
+    ],
+    [
+     29.66,
+     -0.63
+    ],
+    [
+     32.3,
+     -5.45
+    ],
+    [
+     35.19,
+     -10.7
+    ],
+    [
+     -12.25,
+     -36.57
+    ],
+    [
+     -15.13,
+     -31.33
+    ]
+   ],
+   "top": 55.0,
+   "min": 0.0,
+   "areaM2": 2999,
+   "roof_shape": "flat",
+   "colour": "#A68F7F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259914616",
+   "poly": [
+    [
+     -12.25,
+     -36.57
+    ],
+    [
+     -40.96,
+     -52.15
+    ],
+    [
+     -49.37,
+     -36.83
+    ],
+    [
+     -46.3,
+     -35.17
+    ],
+    [
+     -56.4,
+     -16.79
+    ],
+    [
+     -59.47,
+     -18.47
+    ],
+    [
+     -67.69,
+     -3.5
+    ],
+    [
+     -38.98,
+     12.08
+    ],
+    [
+     -36.1,
+     6.85
+    ],
+    [
+     -33.46,
+     2.04
+    ],
+    [
+     -29.86,
+     -4.52
+    ],
+    [
+     -21.38,
+     -19.94
+    ],
+    [
+     -17.78,
+     -26.51
+    ],
+    [
+     -15.13,
+     -31.33
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 1740,
+   "roof_shape": "flat",
+   "colour": "#A68F7F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259914620",
+   "poly": [
+    [
+     51.58,
+     -1.79
+    ],
+    [
+     24.86,
+     46.85
+    ],
+    [
+     39.86,
+     55.15
+    ],
+    [
+     43.92,
+     47.88
+    ],
+    [
+     62.42,
+     13.99
+    ],
+    [
+     66.59,
+     6.5
+    ]
+   ],
+   "top": 35.0,
+   "min": 0.0,
+   "areaM2": 952,
+   "roof_shape": "flat",
+   "colour": "#A68F7F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259914615",
+   "poly": [
+    [
+     51.58,
+     -1.79
+    ],
+    [
+     43.51,
+     -6.17
+    ],
+    [
+     35.19,
+     -10.7
+    ],
+    [
+     32.3,
+     -5.45
+    ],
+    [
+     29.66,
+     -0.63
+    ],
+    [
+     26.05,
+     5.92
+    ],
+    [
+     17.55,
+     21.4
+    ],
+    [
+     13.94,
+     27.96
+    ],
+    [
+     11.3,
+     32.78
+    ],
+    [
+     8.45,
+     37.95
+    ],
+    [
+     16.57,
+     42.36
+    ],
+    [
+     24.86,
+     46.85
+    ]
+   ],
+   "top": 35.0,
+   "min": 25.0,
+   "areaM2": 1036,
+   "roof_shape": "flat",
+   "colour": "#A68F7F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/259914617",
+   "poly": [
+    [
+     25.78,
+     9.95
+    ],
+    [
+     30.33,
+     1.65
+    ],
+    [
+     43.26,
+     8.66
+    ],
+    [
+     38.71,
+     16.98
+    ]
+   ],
+   "top": 38.0,
+   "min": 35.0,
+   "areaM2": 139,
+   "roof_shape": "mansard",
+   "roof_height": "3",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/259914618",
+   "poly": [
+    [
+     21.23,
+     18.27
+    ],
+    [
+     16.68,
+     26.58
+    ],
+    [
+     29.6,
+     33.61
+    ],
+    [
+     34.16,
+     25.29
+    ]
+   ],
+   "top": 38.0,
+   "min": 35.0,
+   "areaM2": 139,
+   "roof_shape": "mansard",
+   "roof_height": "3",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/259914619",
+   "poly": [
+    [
+     25.78,
+     9.95
+    ],
+    [
+     21.23,
+     18.27
+    ],
+    [
+     34.16,
+     25.29
+    ],
+    [
+     38.71,
+     16.98
+    ]
+   ],
+   "top": 38.0,
+   "min": 35.0,
+   "areaM2": 139,
+   "roof_shape": "mansard",
+   "roof_height": "3",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/148572712",
+   "poly": [
+    [
+     -15.13,
+     -31.33
+    ],
+    [
+     -17.78,
+     -26.51
+    ],
+    [
+     -21.38,
+     -19.94
+    ],
+    [
+     -29.86,
+     -4.52
+    ],
+    [
+     -33.46,
+     2.04
+    ],
+    [
+     -36.1,
+     6.85
+    ],
+    [
+     11.3,
+     32.78
+    ],
+    [
+     13.94,
+     27.96
+    ],
+    [
+     17.55,
+     21.4
+    ],
+    [
+     26.05,
+     5.92
+    ],
+    [
+     29.66,
+     -0.63
+    ],
+    [
+     32.3,
+     -5.45
+    ]
+   ],
+   "top": 160.0,
+   "min": 55.0,
+   "areaM2": 2355,
+   "roof_shape": "flat",
+   "colour": "#A68F7F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/148572718",
+   "poly": [
+    [
+     -17.78,
+     -26.51
+    ],
+    [
+     -21.38,
+     -19.94
+    ],
+    [
+     -29.86,
+     -4.52
+    ],
+    [
+     -33.46,
+     2.04
+    ],
+    [
+     13.94,
+     27.96
+    ],
+    [
+     17.55,
+     21.4
+    ],
+    [
+     26.05,
+     5.92
+    ],
+    [
+     29.66,
+     -0.63
+    ]
+   ],
+   "top": 215.0,
+   "min": 160.0,
+   "areaM2": 1761,
+   "roof_shape": "flat",
+   "colour": "#A68F7F",
+   "material": "glass",
+   "roof_material": "concrete"
+  },
+  {
+   "osm": "way/148572717",
+   "poly": [
+    [
+     -21.38,
+     -19.94
+    ],
+    [
+     -29.86,
+     -4.52
+    ],
+    [
+     17.55,
+     21.4
+    ],
+    [
+     26.05,
+     5.92
+    ]
+   ],
+   "top": 229.0,
+   "min": 215.0,
+   "areaM2": 952,
+   "roof_shape": "flat",
+   "colour": "#A68F7F",
+   "material": "glass",
+   "roof_material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.87,
+ "partsTopM": 229.0,
+ "wikidata": {
+  "id": "Q300254",
+  "label": "AXA Equitable Center",
+  "description": "Office skyscraper in Manhattan, New York",
+  "heightM": [
+   229.0
+  ],
+  "floors": [
+   54
+  ],
+  "year": "1986",
+  "architect": [
+   "Edward Larrabee Barnes"
+  ],
+  "images": [
+   "AXA Center from GE Building, cropped.jpg"
+  ],
+  "commonsCategory": "AXA Equitable Center",
+  "enwiki": "Axa Equitable Center"
+ },
+ "wikipedia": {
+  "title": "Axa Equitable Center",
+  "infoboxImage": "AXA Center from GE Building, cropped.jpg",
+  "infobox": {
+   "architect": "Edward Larrabee Barnes",
+   "floor_count": "54",
+   "antenna_spire": "| roof =",
+   "top_floor": "51",
+   "completion_date": "1986"
+  },
+  "lead": "Axa Equitable Center (originally the Equitable Tower or Equitable Center West) is an office skyscraper at 787 Seventh Avenue, between 51st and 52nd Streets, in the Midtown Manhattan neighborhood of New York City. Completed in 1986 and designed by Edward Larrabee Barnes, the building measures tall with 54 stories. Equitable Center West was developed by the Equitable Life Assurance Society (later renamed Equitable Holdings, part of Axa) adjacent to Equitable's existing skyscraper at 1285 Avenue of the Americas.\n\nThe facade is clad in granite, applied in a two-tone pattern of white horizontal and red vertical bands. The building has three setbacks, as well as a penthouse at the top with arched windows. Equitable acquired an extensive collection of artwork to display in the building's public spaces. There is a public galleria from 51st to 52nd Street, which forms part of 6½ Avenue, as well as an arched entrance atrium from Seventh Avenue. The complex also includes an underground concourse, several restaurants, and a corporate auditorium.\n\nThe building was proposed in the early 1980s and, after the site was acquired, Equitable's board approved the plans for the tower in 1983. When the tower opened, the company's corporate offices occupied about a third of the space, and the ground story had commercial concerns such as the Le Bernardin restaurant and a branch of the Whitney Museum. Equitable only used the tower as its headquarters until the late 1990s, and the California Public Employees' Retirement System (CalPERS) acquired Axa Equitable Center in 2016.",
+  "sections": {
+   "Architecture": "Axa Equitable Center was designed in the postmodern style by Edward Larrabee Barnes for the Equitable Life Assurance Society. The building is tall with 54 stories. Severud Associates was the structural engineer and Turner Construction was the main contractor. The structure uses of stone and of steel. Rather than dictate the precise style for the building, Equitable CEO John B. Carter had requested only that Barnes create \"a top-quality building\". Nonetheless, Carter had specific requests for several of the interior spaces.\nFor Equitable Tower's construction, Equitable acquired $7 million or $7.5 million worth of artwork to display in both public and private spaces. The work includes large murals by Sol LeWitt and Roy Lichtenstein and sculptures by Scott Burton and Barry Flanagan. In addition, works by Milton Avery, George Bellows, James E. Buttersworth, Marsden Hartley, and Alex Katz decorated the offices. Some works, such as a mobile by Alexander Calder and the bronze sculpture Day by Paul Manship, were already in Equitable's art collection when Equitable Tower was built. Equitable hired several experts, including art consultant Emily Braun, to assist in arranging the artwork. Equitable publications referred to 787 Seventh Avenue, along with 1285 Sixth Avenue, as \"one square block of art\".",
+   "Form and facade": "The entire building is set back from the street on each side. A public galleria runs from north to south, dividing the lowest six floors of the building. The seventh and eighth stories span the north and south ends of the galleria. The north and south elevations rise with three setbacks, while the west and east elevations rise without setbacks. The setbacks on the north and south elevations are placed at the 12th, 34th, and 50th stories, with each setback being deep. Barnes intended for the setbacks to recall those on 30 Rockefeller Plaza and the International Building, two of Rockefeller Center's tallest buildings. One of the early plans for Axa Equitable Center, which was illustrated in a monograph of Barnes's work, was for the massing to instead contain setbacks on the west and east, with the north and south elevations rising as a slab-like wall from the street. In a subsequent iteration of the plans, Barnes had planned deep porches at the setbacks.\nThe facade is made of limestone, granite, and glass. The Indiana limestone and Brazilian granite on the facade is applied in a two-tone pattern. The vertical pilasters are clad with reddish-brown granite, which is also used for some horizontal bands just below each setback. The pilasters divide the facades into horizontal spandrel bands of buff-colored limestone, which alternate with glass windows on each floor. Barnes had used these materials because they harmonized with the colors and materials used on the neighboring buildin"
+  }
+ },
+ "heights": {
+  "layout": 227.5,
+  "parts": 229.0,
+  "wikidata": 229.0
+ }
+}
