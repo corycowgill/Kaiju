@@ -1,0 +1,48 @@
+{
+ "id": "block_b661",
+ "building": "b661",
+ "name": "801",
+ "address": "801",
+ "replaces": [
+  "b661"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#cfc4b4",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     20.0,
+     -7.5
+    ],
+    [
+     -20.5,
+     -7.0
+    ],
+    [
+     -20.5,
+     8.0
+    ],
+    [
+     20.0,
+     7.5
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48041373"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

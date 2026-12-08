@@ -1,0 +1,52 @@
+{
+ "building": "b856",
+ "name": "",
+ "osmRef": "way/48040033",
+ "layout": {
+  "xz": [
+   422.9,
+   71.9
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    5.5,
+    1.5
+   ],
+   [
+    8.5,
+    1.5
+   ],
+   [
+    8.5,
+    -3.5
+   ],
+   [
+    -9.0,
+    -4.5
+   ],
+   [
+    -9.0,
+    4.5
+   ],
+   [
+    5.5,
+    4.0
+   ]
+  ],
+  "areaM2": 136
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "406",
+  "addr:street": "1st Street Southeast",
+  "building": "yes",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

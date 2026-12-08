@@ -1,0 +1,59 @@
+{
+ "id": "block_b844",
+ "building": "b844",
+ "name": "217 E Street Southeast",
+ "address": "217 E Street Southeast",
+ "replaces": [
+  "b844"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#5a7480",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.0,
+     -8.5
+    ],
+    [
+     1.0,
+     -10.5
+    ],
+    [
+     -3.5,
+     -10.5
+    ],
+    [
+     -3.5,
+     10.5
+    ],
+    [
+     -3.0,
+     7.0
+    ],
+    [
+     3.0,
+     7.0
+    ],
+    [
+     2.5,
+     -8.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48039689"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,88 @@
+{
+ "id": "block_b725",
+ "building": "b725",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b725"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#c6bfae",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     8.0,
+     -2.5
+    ],
+    [
+     1.5,
+     -12.0
+    ],
+    [
+     -6.0,
+     -18.0
+    ],
+    [
+     -14.0,
+     -22.0
+    ],
+    [
+     -18.5,
+     -10.0
+    ],
+    [
+     -9.0,
+     -3.5
+    ],
+    [
+     -4.5,
+     2.5
+    ],
+    [
+     -1.0,
+     14.0
+    ],
+    [
+     -1.5,
+     21.0
+    ],
+    [
+     11.5,
+     23.0
+    ],
+    [
+     12.5,
+     13.5
+    ],
+    [
+     9.0,
+     0.5
+    ],
+    [
+     12.5,
+     -1.0
+    ],
+    [
+     11.0,
+     -4.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037527"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

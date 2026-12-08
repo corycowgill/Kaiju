@@ -1,0 +1,60 @@
+{
+ "id": "block_b845",
+ "building": "b845",
+ "name": "215 Pennsylvania Avenue Southeast",
+ "address": "215 Pennsylvania Avenue Southeast",
+ "replaces": [
+  "b845"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     0.0,
+     -21.0
+    ],
+    [
+     -12.5,
+     3.0
+    ],
+    [
+     -12.5,
+     15.0
+    ],
+    [
+     -3.5,
+     15.0
+    ],
+    [
+     -3.0,
+     13.5
+    ],
+    [
+     2.5,
+     15.0
+    ],
+    [
+     17.5,
+     -12.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48039700"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

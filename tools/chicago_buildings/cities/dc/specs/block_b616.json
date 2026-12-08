@@ -1,0 +1,56 @@
+{
+ "id": "block_b616",
+ "building": "b616",
+ "name": "221 Constitution Avenue Northeast",
+ "address": "221 Constitution Avenue Northeast",
+ "replaces": [
+  "b616"
+ ],
+ "heightM": 18.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e6e1d6",
+  "glass": "#343a40",
+  "floorM": 3.7,
+  "bayM": 2.3,
+  "weather": 0.25
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.5,
+     -15.0
+    ],
+    [
+     -7.0,
+     -15.0
+    ],
+    [
+     -7.5,
+     15.0
+    ],
+    [
+     5.5,
+     14.5
+    ],
+    [
+     5.5,
+     -7.5
+    ],
+    [
+     7.5,
+     -7.5
+    ]
+   ],
+   "min": 0,
+   "top": 18.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66732780"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,44 @@
+{
+ "building": "b736",
+ "name": "",
+ "osmRef": "way/48037569",
+ "layout": {
+  "xz": [
+   167.8,
+   188.6
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    2.5,
+    6.5
+   ],
+   [
+    2.5,
+    -6.5
+   ],
+   [
+    -2.0,
+    -6.5
+   ],
+   [
+    -1.5,
+    6.5
+   ]
+  ],
+  "areaM2": 55
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "611",
+  "addr:street": "I Street Southwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

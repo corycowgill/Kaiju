@@ -1,0 +1,56 @@
+{
+ "building": "b690",
+ "name": "",
+ "osmRef": "way/66409174",
+ "layout": {
+  "xz": [
+   -263.4,
+   -222.6
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    3.5,
+    -15.0
+   ],
+   [
+    -3.5,
+    -15.0
+   ],
+   [
+    -3.5,
+    2.0
+   ],
+   [
+    -1.5,
+    2.0
+   ],
+   [
+    -3.0,
+    14.5
+   ],
+   [
+    3.5,
+    15.0
+   ],
+   [
+    2.5,
+    2.0
+   ]
+  ],
+  "areaM2": 178
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "2002",
+  "addr:street": "G Street Northwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

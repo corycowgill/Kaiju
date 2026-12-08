@@ -1,0 +1,75 @@
+{
+ "building": "b818",
+ "name": "",
+ "osmRef": "way/48056885",
+ "layout": {
+  "xz": [
+   -80.7,
+   -246.2
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -26.0,
+    -19.0
+   ],
+   [
+    -26.0,
+    18.5
+   ],
+   [
+    26.0,
+    18.5
+   ],
+   [
+    26.0,
+    -12.5
+   ],
+   [
+    2.0,
+    -12.5
+   ],
+   [
+    2.0,
+    -19.0
+   ]
+  ],
+  "areaM2": 1794
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "building:levels": "3",
+  "wikidata": "Q107339827"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q107339827",
+  "label": "Freedman's Bank Building",
+  "description": "building in Washington, DC",
+  "architect": [
+   "Cass Gilbert"
+  ],
+  "images": [
+   "Treasury Annex.JPG"
+  ],
+  "commonsCategory": "Freedman's Bank Building",
+  "enwiki": "Freedman's Bank Building"
+ },
+ "wikipedia": {
+  "title": "Freedman's Bank Building",
+  "infoboxImage": "Freedman's Bank Building - November 2023.jpg",
+  "infobox": {
+   "architect": "Cass Gilbert"
+  },
+  "lead": "k, established by Congress in 1865 for recently emancipated enslaved people and freedmen. Despite the bank's initial success, the combination of mismanagement, fraud, and the Panic of 1873 resulted in the bank's failure and closure in 1874. Over 60,000 African Americans collectively lost the equivalent of $75 million. This caused a distrust of the government and banks for many generations.\nThe third and present building to be constructed on the site was the Treasury Annex, designed by Cass Gilbert in the Beaux-Arts style and completed in 1919. It was the first large building planned as part of a massive redevelopment of Lafayette Square. The McMillan Plan, which called for the demolition of all buildings on Madison Place and Jackson Place, was only partially completed in the Lafayette Square area. The other completed building, the U.S. Chamber of Commerce Building, was also designed by Gilbert.\nThe initial plan of eventually expanding the Treasury Annex to H Street NW never happened due to several factors. The construction of Federal Triangle, the work of early historic preservationists, and assistance from President John F. Kennedy and First Lady Jacqueline Kennedy meant several of the historic buildings on Madison Place were never demolished, and the Annex was never expanded. The Annex was renamed the Freedman's Bank Building in 2016 to mark the importance of the site's history.\nThe Freedman's Bank Building is a contributing property to the Lafayette Square Historic District, a National Historic Landmark, and the Financial Historic District. It is also listed on the District of Columbia Inventory of Historic Sites. The Office of Foreign Assets Control, the Treasury Library, and the main branch of the Treasury Department Federal Credit Union are housed in the building.",
+  "sections": {
+   "Usage and design": "The Freedman's Bank Building houses office space for the Office of Foreign Assets Control, the Treasury Library, and the main branch of the Treasury Department Federal Credit Union. Security for the property and surrounding area in the White House vicinity is provided by the Secret Service.\nThe building was designed in the Beaux-Arts style, which complements the Treasury Building's neoclassical design and the U.S. Chamber of Commerce Building's Beaux-Arts design, though the latter features more ornate exterior details. The main entrance to the building is located on Madison Place. When it was built, there was a street grade difference of between Pennsylvania Avenue and H Street.\nSince the original plan was for the Annex to eventually be expanded north to H Street, the first floor facing Pennsylvania Avenue was built higher. A granite terrace was built along the sides, adding to the setback required by planners. The southern and western faces of the building are made of Indiana limestone. The windows on the first floor feature wrought iron grilles; the third-and-fourth-floor windows display ornamental iron spandrels between them.\nThere are six floors in the building. The fifth floor is at the same level as the entablature, resulting in the top two floors being obscured from street level by that and a parapet. The basement level includes offices, mechanical rooms, and a tunnel connecting the Treasury Building across the street. It originally included segregated bathrooms for Af"
+  }
+ },
+ "heights": {
+  "layout": 13.0
+ }
+}

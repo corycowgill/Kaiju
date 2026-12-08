@@ -1,0 +1,51 @@
+{
+ "building": "b616",
+ "name": "",
+ "osmRef": "way/66732780",
+ "layout": {
+  "xz": [
+   473.7,
+   -83.2
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "heuristic:block-median(19 m) clamped 7-30 m",
+  "footprint": [
+   [
+    7.5,
+    -15.0
+   ],
+   [
+    -7.0,
+    -15.0
+   ],
+   [
+    -7.5,
+    15.0
+   ],
+   [
+    5.5,
+    14.5
+   ],
+   [
+    5.5,
+    -7.5
+   ],
+   [
+    7.5,
+    -7.5
+   ]
+  ],
+  "areaM2": 394
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "221",
+  "addr:street": "Constitution Avenue Northeast",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

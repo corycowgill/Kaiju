@@ -1,0 +1,74 @@
+{
+ "building": "b683",
+ "name": "The F Street House",
+ "osmRef": "way/66409153",
+ "layout": {
+  "xz": [
+   -254.3,
+   -212.3
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -1.5,
+    -12.0
+   ],
+   [
+    -7.0,
+    -12.0
+   ],
+   [
+    -7.0,
+    12.0
+   ],
+   [
+    7.5,
+    12.0
+   ],
+   [
+    7.5,
+    -0.5
+   ],
+   [
+    -1.5,
+    -0.5
+   ]
+  ],
+  "areaM2": 244
+ },
+ "podiums": [],
+ "osm": {
+  "name": "The F Street House",
+  "addr:housenumber": "1925",
+  "addr:street": "F Street Northwest",
+  "building": "yes",
+  "building:levels": "3",
+  "wikidata": "Q4561713",
+  "wikipedia": "en:F Street House"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4561713",
+  "label": "F Street House",
+  "description": "historic 19th-century mansion in Washington, DC",
+  "year": "1849",
+  "style": [
+   "Greek Revival architecture"
+  ],
+  "images": [
+   "F Street House - Washington, D.C.jpg"
+  ],
+  "commonsCategory": "Steedman-Ray House",
+  "enwiki": "F Street House"
+ },
+ "wikipedia": {
+  "title": "F Street House",
+  "infoboxImage": "F Street House - Washington, D.C.jpg",
+  "lead": "The F Street House is a historic 19th-century mansion in Washington, D.C., blocks away from the White House, that serves as the official residence of the President of the George Washington University. It is a registered landmark on the National Register of Historic Places and was previously known as the Steedman-Ray House, Alexander Ray House, and as the F Street Club."
+ },
+ "heights": {
+  "layout": 13.0
+ }
+}

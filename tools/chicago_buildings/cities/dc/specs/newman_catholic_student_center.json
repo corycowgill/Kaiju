@@ -1,0 +1,48 @@
+{
+ "id": "newman_catholic_student_center",
+ "building": "b695",
+ "name": "Newman Catholic Student Center",
+ "address": "2210 F Street Northwest",
+ "replaces": [
+  "b695"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#c2a184",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.0,
+     -11.0
+    ],
+    [
+     -2.5,
+     -11.0
+    ],
+    [
+     -3.0,
+     11.0
+    ],
+    [
+     2.0,
+     11.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409190"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

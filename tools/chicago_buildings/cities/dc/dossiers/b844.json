@@ -1,0 +1,56 @@
+{
+ "building": "b844",
+ "name": "",
+ "osmRef": "way/48039689",
+ "layout": {
+  "xz": [
+   470.4,
+   111.0
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    1.0,
+    -8.5
+   ],
+   [
+    1.0,
+    -10.5
+   ],
+   [
+    -3.5,
+    -10.5
+   ],
+   [
+    -3.5,
+    10.5
+   ],
+   [
+    -3.0,
+    7.0
+   ],
+   [
+    3.0,
+    7.0
+   ],
+   [
+    2.5,
+    -8.5
+   ]
+  ],
+  "areaM2": 107
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "217",
+  "addr:street": "E Street Southeast",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

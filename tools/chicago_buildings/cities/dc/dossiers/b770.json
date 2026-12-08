@@ -1,0 +1,44 @@
+{
+ "building": "b770",
+ "name": "",
+ "osmRef": "way/48037656",
+ "layout": {
+  "xz": [
+   166.9,
+   188.6
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    2.5,
+    -6.5
+   ],
+   [
+    -3.0,
+    -6.5
+   ],
+   [
+    -3.0,
+    6.5
+   ],
+   [
+    3.0,
+    6.5
+   ]
+  ],
+  "areaM2": 75
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "613",
+  "addr:street": "I Street Southwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

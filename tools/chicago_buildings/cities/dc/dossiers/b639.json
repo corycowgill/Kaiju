@@ -1,0 +1,61 @@
+{
+ "building": "b639",
+ "name": "Sigma Psi Zeta",
+ "osmRef": "way/66409269",
+ "layout": {
+  "xz": [
+   -333.5,
+   -202.4
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -2.5,
+    8.0
+   ],
+   [
+    0.5,
+    9.5
+   ],
+   [
+    1.5,
+    4.0
+   ],
+   [
+    2.5,
+    4.0
+   ],
+   [
+    2.5,
+    -9.0
+   ],
+   [
+    -1.0,
+    -9.0
+   ],
+   [
+    -1.0,
+    -7.5
+   ],
+   [
+    -2.5,
+    -7.5
+   ]
+  ],
+  "areaM2": 80
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Sigma Psi Zeta",
+  "addr:housenumber": "2206",
+  "addr:street": "F Street Northwest",
+  "building": "house",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "building": "b684",
+ "name": "Zeta Beta Tau",
+ "osmRef": "way/66409157",
+ "layout": {
+  "xz": [
+   -322.3,
+   -211.6
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -8.0,
+    3.0
+   ],
+   [
+    2.5,
+    2.5
+   ],
+   [
+    2.5,
+    1.5
+   ],
+   [
+    7.5,
+    1.5
+   ],
+   [
+    7.5,
+    -2.5
+   ],
+   [
+    -8.0,
+    -2.5
+   ]
+  ],
+  "areaM2": 75
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Zeta Beta Tau",
+  "addr:housenumber": "603",
+  "addr:street": "22nd Street Northwest",
+  "building": "house",
+  "building:levels": "3",
+  "website": "https://living.gwu.edu/fraternity-and-sorority-housing",
+  "amenity": "student_accommodation"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

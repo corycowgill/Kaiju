@@ -1,0 +1,48 @@
+{
+ "id": "block_b801",
+ "building": "b801",
+ "name": "707 G Street Southwest",
+ "address": "707 G Street Southwest",
+ "replaces": [
+  "b801"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#cbbba2",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     2.5,
+     -6.0
+    ],
+    [
+     -3.0,
+     -6.0
+    ],
+    [
+     -3.0,
+     6.5
+    ],
+    [
+     2.5,
+     6.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040394"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,56 @@
+{
+ "id": "fobogro",
+ "building": "b698",
+ "name": "FoBoGro",
+ "address": "2140 F Street Northwest",
+ "replaces": [
+  "b698"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#bfb7a4",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.0,
+     7.5
+    ],
+    [
+     0.5,
+     7.5
+    ],
+    [
+     0.5,
+     4.5
+    ],
+    [
+     3.0,
+     4.5
+    ],
+    [
+     3.0,
+     -7.5
+    ],
+    [
+     -3.0,
+     -7.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409201"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

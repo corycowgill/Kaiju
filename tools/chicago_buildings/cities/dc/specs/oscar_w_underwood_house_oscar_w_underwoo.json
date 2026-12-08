@@ -1,0 +1,66 @@
+{
+ "id": "oscar_w_underwood_house_oscar_w_underwoo",
+ "building": "b625",
+ "name": "Oscar W. Underwood House;Oscar W Underwood House",
+ "address": "2000 G Street Northwest",
+ "replaces": [
+  "b625"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#b08468",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.5,
+     17.0
+    ],
+    [
+     3.0,
+     16.5
+    ],
+    [
+     2.5,
+     -4.0
+    ],
+    [
+     5.0,
+     -5.5
+    ],
+    [
+     5.0,
+     -8.0
+    ],
+    [
+     2.5,
+     -10.0
+    ],
+    [
+     2.5,
+     -16.5
+    ],
+    [
+     -5.0,
+     -16.5
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409141",
+  "Wikidata Q7106303",
+  "Wikipedia: Oscar W. Underwood House"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

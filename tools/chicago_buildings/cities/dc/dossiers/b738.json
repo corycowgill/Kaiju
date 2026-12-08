@@ -1,0 +1,44 @@
+{
+ "building": "b738",
+ "name": "",
+ "osmRef": "way/48037582",
+ "layout": {
+  "xz": [
+   171.2,
+   186.8
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    6.5,
+    3.0
+   ],
+   [
+    6.5,
+    -3.0
+   ],
+   [
+    -6.0,
+    -3.0
+   ],
+   [
+    -6.0,
+    3.0
+   ]
+  ],
+  "areaM2": 75
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "831",
+  "addr:street": "6th Street Southwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

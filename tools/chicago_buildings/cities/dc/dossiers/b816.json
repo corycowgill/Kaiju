@@ -1,0 +1,42 @@
+{
+ "building": "b816",
+ "name": "",
+ "osmRef": "way/48041562",
+ "layout": {
+  "xz": [
+   65.5,
+   -185.0
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    8.0,
+    -11.0
+   ],
+   [
+    -8.5,
+    -11.5
+   ],
+   [
+    -8.5,
+    11.0
+   ],
+   [
+    8.0,
+    12.0
+   ]
+  ],
+  "areaM2": 375
+ },
+ "podiums": [],
+ "osm": {
+  "building": "retail",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

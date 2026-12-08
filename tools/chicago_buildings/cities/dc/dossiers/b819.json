@@ -1,0 +1,67 @@
+{
+ "building": "b819",
+ "name": "Benjamin Ogle Tayloe House",
+ "osmRef": "way/48056888",
+ "layout": {
+  "xz": [
+   -84.6,
+   -258.7
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -7.5,
+    -9.5
+   ],
+   [
+    -7.0,
+    8.5
+   ],
+   [
+    7.5,
+    9.5
+   ],
+   [
+    8.0,
+    -9.5
+   ]
+  ],
+  "areaM2": 278
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Benjamin Ogle Tayloe House",
+  "alt_name": "Little White House",
+  "old_name": "Cameron House",
+  "building": "yes",
+  "building:levels": "3",
+  "wikidata": "Q4889076",
+  "wikipedia": "en:Benjamin Ogle Tayloe House"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4889076",
+  "label": "Benjamin Ogle Tayloe House",
+  "description": "Federal-style house located at 21 Madison Place NW in Washington, D.C.",
+  "year": "1828",
+  "images": [
+   "Benjamin Ogle Tayloe House.jpg"
+  ],
+  "commonsCategory": "Benjamin Ogle Tayloe House",
+  "enwiki": "Benjamin Ogle Tayloe House"
+ },
+ "wikipedia": {
+  "title": "Benjamin Ogle Tayloe House",
+  "infoboxImage": "Benjamin Ogle Tayloe House.jpg",
+  "infobox": {
+   "architect": "| client=Benjamin Ogle Tayloe",
+   "architectural_style": "Federal"
+  },
+  "lead": "t visitors and meetings held on the premises, with esteemed guests such as the International Boundary Commission and Prince Albert of Belgium. Hobart's failing health led the family to leave the Tayloe House in the fall of 1899 and Cameron then leased the home to Republican Senator Mark Hanna from January 1900 to 1902. Hanna's important political discussions of the moment with William McKinley and Theodore Roosevelt over substantial breakfasts of corned beef hash and pancakes became famous.\nThe Congressional Union for Woman Suffrage leased the house in the fall of 1915, and made the building its headquarters for two years. The Cosmos Club had considered purchasing the house from the Tayloe family in 1885 and eventually bought it in December 1917. They vacated it in 1952 to move to their new headquarters; the building was purchased by the U.S. government and used for offices. From October 1958 until November 1961, the house was the headquarters of the National Aeronautics and Space Administration (NASA).\nNearly razed to the ground in 1960 along with other buildings on Lafayette Square, successful lobbying and support from the newly elected Kennedy administration in 1961 led to the original proposals to gut the building being dropped. First Lady Jacqueline Kennedy was instrumental in persuading architect John Carl Warnecke, a friend of her husband, to create a design that would incorporate the new buildings with the old, based on the architectural theory of contextualism. The Cutts-Madison House, Cosmos Club building, and Benjamin Ogle Tayloe House were joined, and a courtyard built between them and the National Courts building. The building has remained part of the National Courts Building complex ever since, and is now listed on the National Register of Historic Places."
+ },
+ "heights": {
+  "layout": 13.0
+ }
+}

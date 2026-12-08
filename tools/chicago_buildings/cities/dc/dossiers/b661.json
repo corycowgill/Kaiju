@@ -1,0 +1,43 @@
+{
+ "building": "b661",
+ "name": "",
+ "osmRef": "way/48041373",
+ "layout": {
+  "xz": [
+   146.6,
+   -265.3
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    20.0,
+    -7.5
+   ],
+   [
+    -20.5,
+    -7.0
+   ],
+   [
+    -20.5,
+    8.0
+   ],
+   [
+    20.0,
+    7.5
+   ]
+  ],
+  "areaM2": 608
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "801",
+  "building": "yes",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

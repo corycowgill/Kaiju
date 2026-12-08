@@ -1,0 +1,61 @@
+{
+ "building": "b687",
+ "name": "Public History, GW Solar Institute",
+ "osmRef": "way/66409161",
+ "layout": {
+  "xz": [
+   -322.5,
+   -214.6
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    3.5,
+    1.0
+   ],
+   [
+    8.5,
+    1.0
+   ],
+   [
+    9.0,
+    -3.0
+   ],
+   [
+    -7.0,
+    -3.0
+   ],
+   [
+    -8.5,
+    -1.0
+   ],
+   [
+    -8.5,
+    1.5
+   ],
+   [
+    -6.5,
+    2.5
+   ],
+   [
+    3.5,
+    2.5
+   ]
+  ],
+  "areaM2": 84
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Public History, GW Solar Institute",
+  "addr:housenumber": "609",
+  "addr:street": "22nd Street Northwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "building": "b846",
+ "name": "",
+ "osmRef": "way/48039712",
+ "layout": {
+  "xz": [
+   463.1,
+   25.7
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    3.5,
+    1.5
+   ],
+   [
+    8.5,
+    1.0
+   ],
+   [
+    8.5,
+    -2.5
+   ],
+   [
+    -7.5,
+    -2.5
+   ],
+   [
+    -7.5,
+    -1.0
+   ],
+   [
+    -9.0,
+    -1.0
+   ],
+   [
+    -9.0,
+    1.0
+   ],
+   [
+    -7.5,
+    1.5
+   ],
+   [
+    -7.5,
+    3.0
+   ],
+   [
+    3.5,
+    3.0
+   ]
+  ],
+  "areaM2": 83
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "218",
+  "addr:street": "2nd Street Southeast",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

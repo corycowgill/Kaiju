@@ -1,0 +1,48 @@
+{
+ "id": "block_b743",
+ "building": "b743",
+ "name": "607 G Street Southwest",
+ "address": "607 G Street Southwest",
+ "replaces": [
+  "b743"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#d4cdbc",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -3.0,
+     -6.0
+    ],
+    [
+     -3.0,
+     6.5
+    ],
+    [
+     3.0,
+     6.5
+    ],
+    [
+     3.0,
+     -6.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037599"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

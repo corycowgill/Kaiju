@@ -1,0 +1,41 @@
+{
+ "building": "b797",
+ "name": "",
+ "osmRef": "way/48040372",
+ "layout": {
+  "xz": [
+   110.8,
+   165.4
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(13 m) clamped 7-30 m",
+  "footprint": [
+   [
+    15.0,
+    14.0
+   ],
+   [
+    15.0,
+    -14.0
+   ],
+   [
+    -15.0,
+    -14.0
+   ],
+   [
+    -14.5,
+    14.0
+   ]
+  ],
+  "areaM2": 833
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "building": "b713",
+ "name": "George Washington Williams House",
+ "osmRef": "way/66409304",
+ "layout": {
+  "xz": [
+   -322.4,
+   -215.7
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    3.0,
+    1.5
+   ],
+   [
+    8.5,
+    1.5
+   ],
+   [
+    8.5,
+    -3.0
+   ],
+   [
+    -7.0,
+    -2.5
+   ],
+   [
+    -7.0,
+    -0.5
+   ],
+   [
+    -9.0,
+    -0.5
+   ],
+   [
+    -9.0,
+    2.5
+   ],
+   [
+    -7.5,
+    2.5
+   ],
+   [
+    3.0,
+    2.5
+   ]
+  ],
+  "areaM2": 82
+ },
+ "podiums": [],
+ "osm": {
+  "name": "George Washington Williams House",
+  "addr:housenumber": "611",
+  "addr:street": "22nd Street Northwest",
+  "building": "house",
+  "building:levels": "3",
+  "website": "https://living.gwu.edu/fraternity-and-sorority-housing"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

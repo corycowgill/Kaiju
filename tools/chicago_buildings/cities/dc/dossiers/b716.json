@@ -1,0 +1,65 @@
+{
+ "building": "b716",
+ "name": "Fraternity House",
+ "osmRef": "way/66409323",
+ "layout": {
+  "xz": [
+   -323.3,
+   -202.6
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    3.5,
+    -6.5
+   ],
+   [
+    -1.5,
+    -7.5
+   ],
+   [
+    -3.0,
+    -6.0
+   ],
+   [
+    -2.0,
+    0.0
+   ],
+   [
+    -3.5,
+    1.0
+   ],
+   [
+    -3.5,
+    3.0
+   ],
+   [
+    -2.0,
+    4.0
+   ],
+   [
+    -2.0,
+    7.5
+   ],
+   [
+    4.0,
+    7.5
+   ]
+  ],
+  "areaM2": 91
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Fraternity House",
+  "addr:housenumber": "2156",
+  "addr:street": "F Street Northwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

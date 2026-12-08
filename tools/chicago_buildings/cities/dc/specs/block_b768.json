@@ -1,0 +1,50 @@
+{
+ "id": "block_b768",
+ "building": "b768",
+ "name": "619 I Street Southwest",
+ "address": "619 I Street Southwest",
+ "replaces": [
+  "b768"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "piers",
+  "wall": "#b8968a",
+  "glass": "#3a4048",
+  "spandrel": "#8f8c84",
+  "mullion": 0.32,
+  "spandrelH": 0.3,
+  "floorM": 3.9,
+  "bayM": 1.8
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     2.0,
+     -6.5
+    ],
+    [
+     -3.0,
+     -6.5
+    ],
+    [
+     -3.0,
+     6.5
+    ],
+    [
+     2.5,
+     6.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037654"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

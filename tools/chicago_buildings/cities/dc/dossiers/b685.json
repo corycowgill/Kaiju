@@ -1,0 +1,53 @@
+{
+ "building": "b685",
+ "name": "NROTC Naval Science Dept",
+ "osmRef": "way/66409159",
+ "layout": {
+  "xz": [
+   -283.3,
+   -211.5
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    1.0,
+    -3.0
+   ],
+   [
+    1.0,
+    -7.5
+   ],
+   [
+    -3.0,
+    -7.5
+   ],
+   [
+    -3.0,
+    8.0
+   ],
+   [
+    3.0,
+    8.0
+   ],
+   [
+    3.0,
+    -3.0
+   ]
+  ],
+  "areaM2": 84
+ },
+ "podiums": [],
+ "osm": {
+  "name": "NROTC Naval Science Dept",
+  "addr:housenumber": "2035",
+  "addr:street": "F Street Northwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

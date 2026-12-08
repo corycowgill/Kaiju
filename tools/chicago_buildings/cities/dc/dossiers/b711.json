@@ -1,0 +1,44 @@
+{
+ "building": "b711",
+ "name": "",
+ "osmRef": "way/66409292",
+ "layout": {
+  "xz": [
+   -330.5,
+   -199.5
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -7.0,
+    -2.5
+   ],
+   [
+    -7.0,
+    1.5
+   ],
+   [
+    7.0,
+    2.5
+   ],
+   [
+    7.0,
+    -2.0
+   ]
+  ],
+  "areaM2": 60
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "518",
+  "addr:street": "22nd Street Northwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

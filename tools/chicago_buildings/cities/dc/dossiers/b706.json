@@ -1,0 +1,52 @@
+{
+ "building": "b706",
+ "name": "",
+ "osmRef": "way/66409231",
+ "layout": {
+  "xz": [
+   -251.8,
+   -223.7
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -4.5,
+    0.0
+   ],
+   [
+    -3.0,
+    0.0
+   ],
+   [
+    -3.0,
+    9.5
+   ],
+   [
+    5.0,
+    10.5
+   ],
+   [
+    4.5,
+    -11.0
+   ],
+   [
+    -4.5,
+    -11.0
+   ]
+  ],
+  "areaM2": 179
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "1914",
+  "addr:street": "G Street Northwest",
+  "building": "yes",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

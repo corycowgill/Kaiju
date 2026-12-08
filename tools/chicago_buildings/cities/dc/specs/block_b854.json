@@ -1,0 +1,64 @@
+{
+ "id": "block_b854",
+ "building": "b854",
+ "name": "214 2nd Street Southeast",
+ "address": "214 2nd Street Southeast",
+ "replaces": [
+  "b854"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#e0dace",
+  "glass": "#3d4750",
+  "floorM": 3.0,
+  "bayM": 1.8,
+  "windowW": 0.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.5,
+     1.5
+    ],
+    [
+     8.5,
+     1.5
+    ],
+    [
+     8.5,
+     -3.0
+    ],
+    [
+     -7.5,
+     -2.5
+    ],
+    [
+     -7.5,
+     -1.0
+    ],
+    [
+     -9.0,
+     -1.0
+    ],
+    [
+     -9.0,
+     2.5
+    ],
+    [
+     4.0,
+     3.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48039797"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

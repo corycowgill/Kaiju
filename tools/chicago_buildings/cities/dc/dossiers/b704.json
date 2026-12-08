@@ -1,0 +1,48 @@
+{
+ "building": "b704",
+ "name": "",
+ "osmRef": "way/66409222",
+ "layout": {
+  "xz": [
+   -284.7,
+   -216.7
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    7.5,
+    -3.0
+   ],
+   [
+    -7.0,
+    -2.5
+   ],
+   [
+    -7.5,
+    2.0
+   ],
+   [
+    -7.0,
+    3.0
+   ],
+   [
+    8.0,
+    2.5
+   ]
+  ],
+  "areaM2": 83
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "609",
+  "addr:street": "21st Street Northwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

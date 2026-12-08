@@ -1,0 +1,42 @@
+{
+ "building": "b659",
+ "name": "",
+ "osmRef": "way/48037580",
+ "layout": {
+  "xz": [
+   161.8,
+   162.9
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    6.5,
+    22.5
+   ],
+   [
+    6.5,
+    -22.5
+   ],
+   [
+    -6.5,
+    -22.5
+   ],
+   [
+    -7.0,
+    22.5
+   ]
+  ],
+  "areaM2": 596
+ },
+ "podiums": [],
+ "osm": {
+  "building": "apartments",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

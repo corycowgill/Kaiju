@@ -1,0 +1,60 @@
+{
+ "building": "b853",
+ "name": "",
+ "osmRef": "way/48039791",
+ "layout": {
+  "xz": [
+   472.8,
+   110.5
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    1.0,
+    -6.0
+   ],
+   [
+    1.0,
+    -8.0
+   ],
+   [
+    -3.0,
+    -8.0
+   ],
+   [
+    -3.0,
+    4.0
+   ],
+   [
+    -1.0,
+    4.0
+   ],
+   [
+    -1.0,
+    7.5
+   ],
+   [
+    2.5,
+    7.5
+   ],
+   [
+    3.0,
+    -6.0
+   ]
+  ],
+  "areaM2": 79
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "221",
+  "addr:street": "E Street Southeast",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "building": "b741",
+ "name": "",
+ "osmRef": "way/48037596",
+ "layout": {
+  "xz": [
+   163.3,
+   153.0
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    2.5,
+    -6.5
+   ],
+   [
+    -2.5,
+    -6.5
+   ],
+   [
+    -2.0,
+    6.0
+   ],
+   [
+    2.5,
+    6.0
+   ]
+  ],
+  "areaM2": 59
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "616",
+  "addr:street": "G Street Southwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

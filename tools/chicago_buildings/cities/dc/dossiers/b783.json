@@ -1,0 +1,44 @@
+{
+ "building": "b783",
+ "name": "",
+ "osmRef": "way/48037718",
+ "layout": {
+  "xz": [
+   167.2,
+   144.3
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -3.0,
+    -6.0
+   ],
+   [
+    -3.0,
+    6.5
+   ],
+   [
+    3.5,
+    6.5
+   ],
+   [
+    3.5,
+    -6.0
+   ]
+  ],
+  "areaM2": 81
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "605",
+  "addr:street": "G Street Southwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

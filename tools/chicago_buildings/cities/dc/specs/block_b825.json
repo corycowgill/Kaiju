@@ -1,0 +1,78 @@
+{
+ "id": "block_b825",
+ "building": "b825",
+ "name": "",
+ "address": "",
+ "replaces": [
+  "b825"
+ ],
+ "heightM": 10.8,
+ "massing": "osm building:part",
+ "facade": {
+  "style": "punched",
+  "wall": "#c2a184",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.05,
+     8.07
+    ],
+    [
+     -6.92,
+     8.19
+    ],
+    [
+     -6.99,
+     0.52
+    ],
+    [
+     -4.54,
+     0.5
+    ],
+    [
+     6.98,
+     0.38
+    ]
+   ],
+   "min": 0.0,
+   "top": 10.8
+  },
+  {
+   "poly": [
+    [
+     6.98,
+     0.38
+    ],
+    [
+     -4.54,
+     0.5
+    ],
+    [
+     -4.62,
+     -7.68
+    ],
+    [
+     6.91,
+     -7.78
+    ],
+    [
+     6.94,
+     -4.51
+    ]
+   ],
+   "min": 0.0,
+   "top": 7.2
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/892200619"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

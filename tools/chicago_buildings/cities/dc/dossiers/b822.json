@@ -1,0 +1,94 @@
+{
+ "building": "b822",
+ "name": "United States Digital Service",
+ "osmRef": "way/66420119",
+ "layout": {
+  "xz": [
+   -142.6,
+   -260.0
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    8.0,
+    -4.5
+   ],
+   [
+    -8.5,
+    -4.5
+   ],
+   [
+    -8.0,
+    5.0
+   ],
+   [
+    8.0,
+    4.5
+   ]
+  ],
+  "areaM2": 150
+ },
+ "podiums": [],
+ "osm": {
+  "name": "United States Digital Service",
+  "alt_name": "Marcy/Townsend House",
+  "addr:housenumber": "736",
+  "addr:street": "Jackson Place Northwest",
+  "building": "yes",
+  "building:levels": "3",
+  "roof:shape": "flat",
+  "wikidata": "Q19898124",
+  "wikipedia": "en:United States Digital Service"
+ },
+ "parts": [
+  {
+   "osm": "way/66420076",
+   "poly": [
+    [
+     8.05,
+     -4.43
+    ],
+    [
+     -5.92,
+     -4.31
+    ],
+    [
+     -5.99,
+     -11.98
+    ],
+    [
+     -3.54,
+     -12.0
+    ],
+    [
+     7.98,
+     -12.12
+    ]
+   ],
+   "top": 10.8,
+   "min": 0.0,
+   "areaM2": 107,
+   "name": "White House Historical Association"
+  }
+ ],
+ "partsCoverage": 0.71,
+ "partsTopM": 10.8,
+ "wikidata": {
+  "id": "Q19898124",
+  "label": "United States Digital Service",
+  "description": "former digital services department of the Executive Office of the President of the United States",
+  "year": "2014",
+  "commonsCategory": "United States Digital Service",
+  "enwiki": "United States Digital Service"
+ },
+ "wikipedia": {
+  "title": "United States Digital Service",
+  "lead": "The United States Digital Service (USDS) is a technology unit housed within the Executive Office of the President of the United States and established by congressional appropriations. The agency is known for modernizing federal government services. The agency was established by the Obama administration on August 11, 2014, in response to issues regarding the HealthCare.gov website. \n\nOn January 20, 2025, the agency was reorganized by the second Trump administration to align with the Department of Government Efficiency (DOGE). Part of this included renaming the agency to the \"U.S. DOGE Service\" to advance the administration's goals for modernizing federal technology. \n\nUSDS should not be confused with DOGE, which is a separate temporary organization that expired on July 4, 2026. In November 2025, the U.S. Office of Personnel Management stated that DOGE \"didn't exist\" with eight months left on its charter. These comments are referring to DOGE no longer being a centralized agency, but rather institutionalized."
+ },
+ "heights": {
+  "layout": 13.0,
+  "parts": 10.8
+ }
+}

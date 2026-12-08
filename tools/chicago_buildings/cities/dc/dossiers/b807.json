@@ -1,0 +1,45 @@
+{
+ "building": "b807",
+ "name": "",
+ "osmRef": "way/48040413",
+ "layout": {
+  "xz": [
+   135.9,
+   144.7
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -6.0,
+    -3.5
+   ],
+   [
+    -6.0,
+    3.5
+   ],
+   [
+    6.0,
+    3.5
+   ],
+   [
+    6.0,
+    -3.5
+   ]
+  ],
+  "areaM2": 84
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "701",
+  "addr:street": "G Street Southwest",
+  "building": "house",
+  "building:levels": "3",
+  "roof:shape": "gabled"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

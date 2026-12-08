@@ -1,0 +1,55 @@
+{
+ "building": "b694",
+ "name": "",
+ "osmRef": "way/66409188",
+ "layout": {
+  "xz": [
+   -318.6,
+   -202.6
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    2.0,
+    -8.0
+   ],
+   [
+    -3.0,
+    -6.5
+   ],
+   [
+    -3.0,
+    8.0
+   ],
+   [
+    1.5,
+    8.0
+   ],
+   [
+    1.5,
+    3.5
+   ],
+   [
+    3.0,
+    3.5
+   ],
+   [
+    2.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 82
+ },
+ "podiums": [],
+ "osm": {
+  "addr:street": "F Street Northwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

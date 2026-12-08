@@ -1,0 +1,54 @@
+{
+ "building": "b681",
+ "name": "GW Community Policing Center",
+ "osmRef": "way/66409149",
+ "layout": {
+  "xz": [
+   -330.7,
+   -200.4
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -2.0,
+    -2.5
+   ],
+   [
+    -2.0,
+    -1.5
+   ],
+   [
+    -8.0,
+    -1.0
+   ],
+   [
+    -8.0,
+    2.0
+   ],
+   [
+    8.0,
+    2.5
+   ],
+   [
+    8.0,
+    -2.5
+   ]
+  ],
+  "areaM2": 68
+ },
+ "podiums": [],
+ "osm": {
+  "name": "GW Community Policing Center",
+  "addr:housenumber": "520",
+  "addr:street": "22nd Street Northwest",
+  "building": "yes",
+  "building:levels": "3",
+  "amenity": "police"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

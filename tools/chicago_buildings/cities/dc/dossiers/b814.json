@@ -1,0 +1,76 @@
+{
+ "building": "b814",
+ "name": "",
+ "osmRef": "way/48041510",
+ "layout": {
+  "xz": [
+   74.4,
+   -255.4
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    11.5,
+    -5.0
+   ],
+   [
+    12.0,
+    -16.5
+   ],
+   [
+    -12.0,
+    -16.5
+   ],
+   [
+    -10.5,
+    5.0
+   ],
+   [
+    -12.0,
+    5.0
+   ],
+   [
+    -12.0,
+    16.5
+   ],
+   [
+    12.0,
+    16.5
+   ],
+   [
+    12.0,
+    5.0
+   ],
+   [
+    3.0,
+    5.0
+   ],
+   [
+    3.0,
+    4.0
+   ],
+   [
+    1.5,
+    4.0
+   ],
+   [
+    1.5,
+    -4.0
+   ]
+  ],
+  "areaM2": 674
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "940",
+  "addr:street": "H Street Northwest",
+  "building": "yes",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

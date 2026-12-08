@@ -1,0 +1,47 @@
+{
+ "building": "b692",
+ "name": "Tau Kappa Epsilon",
+ "osmRef": "way/66409179",
+ "layout": {
+  "xz": [
+   -322.6,
+   -221.7
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    7.5,
+    -2.5
+   ],
+   [
+    -6.0,
+    -2.5
+   ],
+   [
+    -7.0,
+    2.0
+   ],
+   [
+    7.5,
+    2.5
+   ]
+  ],
+  "areaM2": 67
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Tau Kappa Epsilon",
+  "addr:housenumber": "621",
+  "addr:street": "22nd Street Northwest",
+  "building": "house",
+  "building:levels": "3",
+  "website": "https://living.gwu.edu/fraternity-and-sorority-housing",
+  "amenity": "student_accommodation"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

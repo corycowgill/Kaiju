@@ -1,0 +1,60 @@
+{
+ "id": "block_b690",
+ "building": "b690",
+ "name": "2002 G Street Northwest",
+ "address": "2002 G Street Northwest",
+ "replaces": [
+  "b690"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#bfb7a4",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.5,
+     -15.0
+    ],
+    [
+     -3.5,
+     -15.0
+    ],
+    [
+     -3.5,
+     2.0
+    ],
+    [
+     -1.5,
+     2.0
+    ],
+    [
+     -3.0,
+     14.5
+    ],
+    [
+     3.5,
+     15.0
+    ],
+    [
+     2.5,
+     2.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409174"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

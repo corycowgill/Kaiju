@@ -1,0 +1,60 @@
+{
+ "id": "block_b810",
+ "building": "b810",
+ "name": "480 K Street Southwest",
+ "address": "480 K Street Southwest",
+ "replaces": [
+  "b810"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#dcd6c8",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -5.5,
+     14.0
+    ],
+    [
+     30.5,
+     13.5
+    ],
+    [
+     31.0,
+     -14.0
+    ],
+    [
+     -30.5,
+     -14.0
+    ],
+    [
+     -31.0,
+     3.0
+    ],
+    [
+     -29.5,
+     3.0
+    ],
+    [
+     -29.0,
+     11.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/833941592"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

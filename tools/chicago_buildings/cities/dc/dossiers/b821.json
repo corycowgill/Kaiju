@@ -1,0 +1,72 @@
+{
+ "building": "b821",
+ "name": "American Peace Society House",
+ "osmRef": "way/66420093",
+ "layout": {
+  "xz": [
+   -142.4,
+   -258.4
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    7.0,
+    -3.5
+   ],
+   [
+    -7.5,
+    -3.0
+   ],
+   [
+    -7.5,
+    3.5
+   ],
+   [
+    7.0,
+    3.5
+   ]
+  ],
+  "areaM2": 98
+ },
+ "podiums": [],
+ "osm": {
+  "name": "American Peace Society House",
+  "alt_name": "Glover House",
+  "addr:housenumber": "734",
+  "addr:street": "Jackson Place Northwest",
+  "building": "yes",
+  "building:levels": "3",
+  "wikidata": "Q4744668",
+  "wikipedia": "en:American Peace Society house"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4744668",
+  "label": "American Peace Society house",
+  "description": "historic house in Washington, DC",
+  "style": [
+   "Renaissance Revival architecture"
+  ],
+  "images": [
+   "734 Jackson Place.jpg"
+  ],
+  "commonsCategory": "American Peace Society House",
+  "enwiki": "American Peace Society house"
+ },
+ "wikipedia": {
+  "title": "American Peace Society house",
+  "infoboxImage": "734 Jackson Place.jpg",
+  "infobox": {
+   "architect": "| architecture = Italianate"
+  },
+  "lead": "The American Peace Society House, also known as the Glover House, is a historic house at 734 Jackson Place NW, facing Lafayette Square in the heart of Washington, D.C. Built in 1878 for banker and philanthropist Charles Carroll Glover, it is most notable as the national headquarters of the American Peace Society from 1911 to 1948. The Peace Society was one of the first overtly pacifist organizations in the nation, with a history dating to 1815. The house was declared a National Historic Landmark in 1974.",
+  "sections": {
+   "Description and history": "The former American Peace Society House stands on the west side of Jackson Place, the street flanking Lafayette Square's west side. It is one of a series of row houses, built of brick with sandstone trim. It is three stories in height, with a two-bay front facade. The entrance is in the right bay, and the left bay has a two-story polygonal projecting bay. Windows are framed by bracketed hoods that are segmental arches on the first floor, and shallow gables on the upper levels. The entrance is set under a bracketed segmented-arch opening with flanking paneled pilasters.\nThe house was built in 1878, and its first prominent occupant was Charles Carroll Glover, a prominent Washington banker and philanthropist. In 1902 it was briefly occupied by the War College Board. From 1911 to 1947 it served as the headquarters of the American Peace Society. The Society has its origins in a number of local and state peace societies organized in the early decades of the 19th century, the oldest of which, the New York Peace Society, was founded in 1815. In 1828 these disparate groups came together, creating the nation's first organization dedicated to the promotion of international peace.\nIn the 1970s the house was occupied by the American Revolution Bicentennial Commission, by which time it had been combined by the creation of openings in party walls with one of the adjacent units. The series of rowhouses it is part of now belong to the federal government, and are managed by the General Service"
+  }
+ },
+ "heights": {
+  "layout": 13.0
+ }
+}

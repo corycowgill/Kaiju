@@ -1,0 +1,44 @@
+{
+ "building": "b802",
+ "name": "",
+ "osmRef": "way/48040395",
+ "layout": {
+  "xz": [
+   127.9,
+   144.2
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    2.5,
+    -6.0
+   ],
+   [
+    -2.5,
+    -6.0
+   ],
+   [
+    -2.0,
+    6.5
+   ],
+   [
+    2.5,
+    6.5
+   ]
+  ],
+  "areaM2": 59
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "711",
+  "addr:street": "G Street Southwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

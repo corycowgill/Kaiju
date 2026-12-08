@@ -1,0 +1,58 @@
+{
+ "building": "b717",
+ "name": "",
+ "osmRef": "way/66409334",
+ "layout": {
+  "xz": [
+   -322.3,
+   -213.6
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    2.5,
+    1.0
+   ],
+   [
+    8.0,
+    1.0
+   ],
+   [
+    8.0,
+    -2.5
+   ],
+   [
+    -7.5,
+    -2.5
+   ],
+   [
+    -8.5,
+    -1.0
+   ],
+   [
+    -8.0,
+    2.5
+   ],
+   [
+    2.5,
+    2.0
+   ]
+  ],
+  "areaM2": 70
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "607",
+  "addr:street": "22nd Street Northwest",
+  "building": "house",
+  "building:levels": "3",
+  "website": "https://living.gwu.edu/fraternity-and-sorority-housing",
+  "amenity": "student_accommodation"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

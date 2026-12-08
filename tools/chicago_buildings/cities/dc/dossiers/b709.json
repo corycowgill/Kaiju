@@ -1,0 +1,65 @@
+{
+ "building": "b709",
+ "name": "Phi Sigma Kappa House",
+ "osmRef": "way/66409272",
+ "layout": {
+  "xz": [
+   -285.7,
+   -211.3
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    3.5,
+    -8.5
+   ],
+   [
+    -2.0,
+    -8.5
+   ],
+   [
+    -2.0,
+    -5.0
+   ],
+   [
+    -3.5,
+    -2.0
+   ],
+   [
+    -2.0,
+    -1.0
+   ],
+   [
+    -2.0,
+    5.0
+   ],
+   [
+    -3.0,
+    6.5
+   ],
+   [
+    -1.5,
+    8.0
+   ],
+   [
+    3.5,
+    7.0
+   ]
+  ],
+  "areaM2": 92
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Phi Sigma Kappa House",
+  "addr:housenumber": "601",
+  "addr:street": "21st Street Northwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "building": "b715",
+ "name": "",
+ "osmRef": "way/66409317",
+ "layout": {
+  "xz": [
+   -337.1,
+   -201.5
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    3.5,
+    -12.0
+   ],
+   [
+    -3.0,
+    -11.5
+   ],
+   [
+    -3.0,
+    12.0
+   ],
+   [
+    0.0,
+    8.0
+   ],
+   [
+    0.0,
+    -0.5
+   ],
+   [
+    3.5,
+    -0.5
+   ]
+  ],
+  "areaM2": 105
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "2212",
+  "addr:street": "F Street Northwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

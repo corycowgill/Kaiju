@@ -1,0 +1,44 @@
+{
+ "building": "b768",
+ "name": "",
+ "osmRef": "way/48037654",
+ "layout": {
+  "xz": [
+   163.9,
+   188.6
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    2.0,
+    -6.5
+   ],
+   [
+    -3.0,
+    -6.5
+   ],
+   [
+    -3.0,
+    6.5
+   ],
+   [
+    2.5,
+    6.5
+   ]
+  ],
+  "areaM2": 68
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "619",
+  "addr:street": "I Street Southwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

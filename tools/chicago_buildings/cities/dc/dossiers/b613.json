@@ -1,0 +1,59 @@
+{
+ "building": "b613",
+ "name": "",
+ "osmRef": "way/66733049",
+ "layout": {
+  "xz": [
+   463.8,
+   -51.5
+  ],
+  "heightM": 19.5,
+  "levels": 5,
+  "heightSource": "heuristic:block-median(19 m) clamped 7-30 m",
+  "footprint": [
+   [
+    10.5,
+    -9.0
+   ],
+   [
+    0.0,
+    -8.5
+   ],
+   [
+    0.0,
+    -10.0
+   ],
+   [
+    -11.0,
+    -10.0
+   ],
+   [
+    -10.5,
+    10.5
+   ],
+   [
+    6.5,
+    10.5
+   ],
+   [
+    6.0,
+    5.5
+   ],
+   [
+    10.5,
+    5.5
+   ]
+  ],
+  "areaM2": 401
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "11",
+  "addr:street": "2nd Street Northeast",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.5
+ }
+}

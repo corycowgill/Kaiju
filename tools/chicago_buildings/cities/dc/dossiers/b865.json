@@ -1,0 +1,44 @@
+{
+ "building": "b865",
+ "name": "",
+ "osmRef": "way/55323974",
+ "layout": {
+  "xz": [
+   472.3,
+   -183.7
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -2.5,
+    7.5
+   ],
+   [
+    2.5,
+    8.5
+   ],
+   [
+    2.0,
+    -9.0
+   ],
+   [
+    -2.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 81
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "220",
+  "addr:street": "E Street Northeast",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

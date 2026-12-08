@@ -1,0 +1,67 @@
+{
+ "building": "b852",
+ "name": "",
+ "osmRef": "way/48039782",
+ "layout": {
+  "xz": [
+   475.2,
+   59.4
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(13 m) clamped 7-30 m",
+  "footprint": [
+   [
+    2.5,
+    -8.5
+   ],
+   [
+    2.5,
+    -15.0
+   ],
+   [
+    -6.5,
+    -15.0
+   ],
+   [
+    -7.0,
+    14.5
+   ],
+   [
+    -5.0,
+    14.5
+   ],
+   [
+    -5.0,
+    15.5
+   ],
+   [
+    4.5,
+    14.0
+   ],
+   [
+    4.5,
+    15.5
+   ],
+   [
+    7.0,
+    15.5
+   ],
+   [
+    7.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 381
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "218",
+  "addr:street": "D Street Southeast",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

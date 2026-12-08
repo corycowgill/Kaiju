@@ -1,0 +1,47 @@
+{
+ "id": "block_b711",
+ "building": "b711",
+ "name": "518 22nd Street Northwest",
+ "address": "518 22nd Street Northwest",
+ "replaces": [
+  "b711"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4a6a80",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -7.0,
+     -2.5
+    ],
+    [
+     -7.0,
+     1.5
+    ],
+    [
+     7.0,
+     2.5
+    ],
+    [
+     7.0,
+     -2.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409292"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,75 @@
+{
+ "building": "b847",
+ "name": "",
+ "osmRef": "way/48039722",
+ "layout": {
+  "xz": [
+   473.7,
+   39.4
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(13 m) clamped 7-30 m",
+  "footprint": [
+   [
+    0.0,
+    -7.0
+   ],
+   [
+    0.0,
+    -9.0
+   ],
+   [
+    -12.0,
+    -9.0
+   ],
+   [
+    -12.0,
+    -5.5
+   ],
+   [
+    -14.0,
+    -5.5
+   ],
+   [
+    -14.0,
+    8.0
+   ],
+   [
+    2.5,
+    9.0
+   ],
+   [
+    2.5,
+    8.0
+   ],
+   [
+    9.5,
+    8.0
+   ],
+   [
+    9.5,
+    9.0
+   ],
+   [
+    14.5,
+    9.0
+   ],
+   [
+    14.5,
+    -7.0
+   ]
+  ],
+  "areaM2": 462
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "220",
+  "addr:street": "C Street Southeast",
+  "building": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

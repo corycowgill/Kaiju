@@ -1,0 +1,55 @@
+{
+ "id": "block_b696",
+ "building": "b696",
+ "name": "2146 F Street Northwest",
+ "address": "2146 F Street Northwest",
+ "replaces": [
+  "b696"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     2.0,
+     9.0
+    ],
+    [
+     3.0,
+     -9.0
+    ],
+    [
+     -0.5,
+     -9.0
+    ],
+    [
+     -0.5,
+     -7.5
+    ],
+    [
+     -2.5,
+     -7.5
+    ],
+    [
+     -2.0,
+     9.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409194"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

@@ -1,0 +1,44 @@
+{
+ "building": "b771",
+ "name": "",
+ "osmRef": "way/48037661",
+ "layout": {
+  "xz": [
+   171.2,
+   181.5
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    6.5,
+    -2.0
+   ],
+   [
+    -6.0,
+    -2.5
+   ],
+   [
+    -6.0,
+    2.5
+   ],
+   [
+    6.5,
+    2.5
+   ]
+  ],
+  "areaM2": 59
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "821",
+  "addr:street": "6th Street Southwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

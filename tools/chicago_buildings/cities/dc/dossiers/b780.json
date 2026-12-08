@@ -1,0 +1,44 @@
+{
+ "building": "b780",
+ "name": "",
+ "osmRef": "way/48037709",
+ "layout": {
+  "xz": [
+   171.2,
+   180.6
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    6.5,
+    -2.5
+   ],
+   [
+    -6.0,
+    -2.5
+   ],
+   [
+    -6.0,
+    2.0
+   ],
+   [
+    6.5,
+    2.0
+   ]
+  ],
+  "areaM2": 56
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "819",
+  "addr:street": "6th Street Southwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

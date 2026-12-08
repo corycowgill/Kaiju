@@ -1,0 +1,82 @@
+{
+ "building": "b703",
+ "name": "Delta Tau Delta",
+ "osmRef": "way/66409218",
+ "layout": {
+  "xz": [
+   -330.5,
+   -203.5
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    7.0,
+    0.5
+   ],
+   [
+    8.5,
+    -0.5
+   ],
+   [
+    8.0,
+    -2.5
+   ],
+   [
+    7.0,
+    -3.5
+   ],
+   [
+    5.0,
+    -3.5
+   ],
+   [
+    4.5,
+    -2.0
+   ],
+   [
+    -0.5,
+    -2.0
+   ],
+   [
+    -0.5,
+    -3.5
+   ],
+   [
+    -4.0,
+    -3.5
+   ],
+   [
+    -4.0,
+    -2.0
+   ],
+   [
+    -8.5,
+    -2.0
+   ],
+   [
+    -8.5,
+    3.5
+   ],
+   [
+    7.0,
+    3.0
+   ]
+  ],
+  "areaM2": 94
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Delta Tau Delta",
+  "addr:street": "22nd Street Northwest",
+  "building": "house",
+  "building:levels": "3",
+  "website": "https://living.gwu.edu/fraternity-and-sorority-housing",
+  "amenity": "student_accommodation"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

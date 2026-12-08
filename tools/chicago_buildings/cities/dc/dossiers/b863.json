@@ -1,0 +1,52 @@
+{
+ "building": "b863",
+ "name": "",
+ "osmRef": "way/55323400",
+ "layout": {
+  "xz": [
+   474.5,
+   -183.7
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -2.5,
+    7.5
+   ],
+   [
+    -1.0,
+    7.5
+   ],
+   [
+    -1.0,
+    8.5
+   ],
+   [
+    2.5,
+    8.5
+   ],
+   [
+    2.0,
+    -8.5
+   ],
+   [
+    -2.5,
+    -8.5
+   ]
+  ],
+  "areaM2": 79
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "224",
+  "addr:street": "E Street Northeast",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

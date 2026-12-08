@@ -1,0 +1,53 @@
+{
+ "building": "b718",
+ "name": "Graduate School of Education and Human Development",
+ "osmRef": "way/330441008",
+ "layout": {
+  "xz": [
+   -312.3,
+   -233.6
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    4.0,
+    12.5
+   ],
+   [
+    4.0,
+    -12.5
+   ],
+   [
+    -1.5,
+    -12.5
+   ],
+   [
+    -1.5,
+    3.5
+   ],
+   [
+    -3.5,
+    3.5
+   ],
+   [
+    -3.5,
+    12.5
+   ]
+  ],
+  "areaM2": 156
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Graduate School of Education and Human Development",
+  "addr:housenumber": "2129",
+  "addr:street": "G Street Northwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

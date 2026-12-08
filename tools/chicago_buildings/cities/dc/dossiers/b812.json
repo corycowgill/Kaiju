@@ -1,0 +1,44 @@
+{
+ "building": "b812",
+ "name": "",
+ "osmRef": "way/48041315",
+ "layout": {
+  "xz": [
+   134.6,
+   -157.9
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    15.5,
+    -11.0
+   ],
+   [
+    -16.0,
+    -11.0
+   ],
+   [
+    -15.0,
+    10.0
+   ],
+   [
+    15.5,
+    10.5
+   ]
+  ],
+  "areaM2": 659
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "406",
+  "addr:street": "7th Street Northwest",
+  "building": "retail",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

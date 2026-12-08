@@ -1,0 +1,44 @@
+{
+ "building": "b669",
+ "name": "",
+ "osmRef": "way/48039972",
+ "layout": {
+  "xz": [
+   422.9,
+   87.3
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -8.5,
+    -11.5
+   ],
+   [
+    -8.5,
+    11.0
+   ],
+   [
+    8.5,
+    11.5
+   ],
+   [
+    8.5,
+    -11.5
+   ]
+  ],
+  "areaM2": 387
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "430",
+  "addr:street": "1st Street Southeast",
+  "building": "yes",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

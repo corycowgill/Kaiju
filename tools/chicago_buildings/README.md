@@ -103,7 +103,7 @@ San Francisco desktop: 1149 heroes (every block of 30 m and up, Fisherman's Whar
 New York desktop (`KAIJU_CITY=nyc`): 1627 heroes, every block of 30 m and up; in view 1087 at worst and 368 on average; download 127.1 MB (70.6 MB before). Its blocks carry no OSM ref (the footprints are the city's), so research.py matches the OSM building standing in each footprint for the name, tags and parts. Its textures are leaner (128 px wide, 512 px to 90 m, 1024 to 250 m, JPEG 72): at the first settings the download was 185.8 MB.
 Seattle desktop (`KAIJU_CITY=seattle`): 844 heroes (every block of 30 m and up and every named building of 300 m2 and up); in view 872 at worst and 352 on average; download 100.9 MB (67.3 MB before).
 
-Washington DC desktop (`KAIJU_CITY=dc`): 631 heroes (every block of 20 m and up and every named building of 300 m2 and up, churches excepted; the 68 hand-made landmarks stay as they are); in view 676 at worst and 246 on average, inside the standard 815 budget; download 103.6 MB.
+Washington DC desktop (`KAIJU_CITY=dc`): 824 heroes (every block of 12 m and up and every named building of 300 m2 and up, churches excepted; the 68 hand-made landmarks stay as they are; the rowhouse blocks below 12 m stay kit pieces); in view 744 at worst and 265 on average, inside the standard 815 budget; download 109.0 MB.
 Phones: 450 draws; heroes stay off phones unless `phone: true`.
 
 ## Other cities

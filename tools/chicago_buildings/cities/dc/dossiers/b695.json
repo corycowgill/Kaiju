@@ -1,0 +1,45 @@
+{
+ "building": "b695",
+ "name": "Newman Catholic Student Center",
+ "osmRef": "way/66409190",
+ "layout": {
+  "xz": [
+   -335.9,
+   -201.7
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    3.0,
+    -11.0
+   ],
+   [
+    -2.5,
+    -11.0
+   ],
+   [
+    -3.0,
+    11.0
+   ],
+   [
+    2.0,
+    11.0
+   ]
+  ],
+  "areaM2": 116
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Newman Catholic Student Center",
+  "addr:housenumber": "2210",
+  "addr:street": "F Street Northwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "the_f_street_house",
+ "building": "b683",
+ "name": "The F Street House",
+ "address": "1925 F Street Northwest",
+ "replaces": [
+  "b683"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#8f6450",
+  "glass": "#33393f",
+  "floorM": 3.1,
+  "bayM": 1.9,
+  "windowW": 0.55
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -1.5,
+     -12.0
+    ],
+    [
+     -7.0,
+     -12.0
+    ],
+    [
+     -7.0,
+     12.0
+    ],
+    [
+     7.5,
+     12.0
+    ],
+    [
+     7.5,
+     -0.5
+    ],
+    [
+     -1.5,
+     -0.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409153",
+  "Wikidata Q4561713",
+  "Wikipedia: F Street House"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

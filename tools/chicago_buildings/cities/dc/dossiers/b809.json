@@ -1,0 +1,50 @@
+{
+ "building": "b809",
+ "name": "",
+ "osmRef": "way/66418973",
+ "layout": {
+  "xz": [
+   -59.0,
+   15.3
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    8.5,
+    -38.5
+   ],
+   [
+    -10.0,
+    -38.5
+   ],
+   [
+    -9.5,
+    39.0
+   ],
+   [
+    10.5,
+    39.0
+   ],
+   [
+    10.5,
+    29.5
+   ],
+   [
+    9.0,
+    29.5
+   ]
+  ],
+  "areaM2": 1450
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "american_peace_society_house",
+ "building": "b821",
+ "name": "American Peace Society House",
+ "address": "734 Jackson Place Northwest",
+ "replaces": [
+  "b821"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#7e5444",
+  "glass": "#2f3439",
+  "floorM": 3.5,
+  "bayM": 2.2,
+  "weather": 0.3
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.0,
+     -3.5
+    ],
+    [
+     -7.5,
+     -3.0
+    ],
+    [
+     -7.5,
+     3.5
+    ],
+    [
+     7.0,
+     3.5
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66420093",
+  "Wikidata Q4744668",
+  "Wikipedia: American Peace Society house"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

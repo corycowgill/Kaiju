@@ -1,0 +1,44 @@
+{
+ "building": "b660",
+ "name": "",
+ "osmRef": "way/48037688",
+ "layout": {
+  "xz": [
+   181.2,
+   85.8
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -16.0,
+    -11.0
+   ],
+   [
+    -16.0,
+    11.5
+   ],
+   [
+    16.0,
+    11.5
+   ],
+   [
+    16.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 720
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "525",
+  "addr:street": "School Street Southwest",
+  "building": "yes",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

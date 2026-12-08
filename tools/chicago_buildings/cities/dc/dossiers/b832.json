@@ -1,0 +1,42 @@
+{
+ "building": "b832",
+ "name": "",
+ "osmRef": "way/48037637",
+ "layout": {
+  "xz": [
+   184.6,
+   174.0
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    3.0,
+    5.5
+   ],
+   [
+    3.0,
+    -5.5
+   ],
+   [
+    -2.5,
+    -5.5
+   ],
+   [
+    -2.5,
+    5.5
+   ]
+  ],
+  "areaM2": 60
+ },
+ "podiums": [],
+ "osm": {
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

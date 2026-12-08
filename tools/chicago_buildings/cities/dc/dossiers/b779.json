@@ -1,0 +1,52 @@
+{
+ "building": "b779",
+ "name": "",
+ "osmRef": "way/48037707",
+ "layout": {
+  "xz": [
+   168.1,
+   174.5
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    3.0,
+    -7.5
+   ],
+   [
+    -3.0,
+    -7.5
+   ],
+   [
+    -3.0,
+    6.5
+   ],
+   [
+    -1.0,
+    6.5
+   ],
+   [
+    -1.0,
+    7.5
+   ],
+   [
+    3.0,
+    7.5
+   ]
+  ],
+  "areaM2": 88
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "606",
+  "addr:street": "H Street Southwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

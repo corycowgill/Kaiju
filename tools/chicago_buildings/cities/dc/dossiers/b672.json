@@ -1,0 +1,51 @@
+{
+ "building": "b672",
+ "name": "",
+ "osmRef": "way/66732779",
+ "layout": {
+  "xz": [
+   424.0,
+   -84.3
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "heuristic:block-median(17 m) clamped 7-30 m",
+  "footprint": [
+   [
+    11.5,
+    -9.0
+   ],
+   [
+    -14.0,
+    -9.0
+   ],
+   [
+    -14.0,
+    9.5
+   ],
+   [
+    14.5,
+    9.0
+   ],
+   [
+    14.5,
+    3.0
+   ],
+   [
+    11.5,
+    3.0
+   ]
+  ],
+  "areaM2": 484
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "101",
+  "addr:street": "Constitution Avenue Northeast",
+  "building": "office"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

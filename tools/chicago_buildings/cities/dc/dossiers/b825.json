@@ -1,0 +1,113 @@
+{
+ "building": "b825",
+ "name": "",
+ "osmRef": "way/892200619",
+ "layout": {
+  "xz": [
+   -142.4,
+   -262.5
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:parts",
+  "footprint": [
+   [
+    7.0,
+    8.0
+   ],
+   [
+    7.0,
+    -8.0
+   ],
+   [
+    -4.5,
+    -7.5
+   ],
+   [
+    -4.5,
+    0.5
+   ],
+   [
+    -7.0,
+    0.5
+   ],
+   [
+    -7.0,
+    8.0
+   ]
+  ],
+  "areaM2": 200
+ },
+ "podiums": [],
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [
+  {
+   "osm": "way/66420076",
+   "poly": [
+    [
+     7.05,
+     8.07
+    ],
+    [
+     -6.92,
+     8.19
+    ],
+    [
+     -6.99,
+     0.52
+    ],
+    [
+     -4.54,
+     0.5
+    ],
+    [
+     6.98,
+     0.38
+    ]
+   ],
+   "top": 10.8,
+   "min": 0.0,
+   "areaM2": 107,
+   "name": "White House Historical Association"
+  },
+  {
+   "osm": "way/66420090",
+   "poly": [
+    [
+     6.98,
+     0.38
+    ],
+    [
+     -4.54,
+     0.5
+    ],
+    [
+     -4.62,
+     -7.68
+    ],
+    [
+     6.91,
+     -7.78
+    ],
+    [
+     6.94,
+     -4.51
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 94,
+   "roof_shape": "gabled",
+   "roof_levels": "1",
+   "name": "White House Historical Association"
+  }
+ ],
+ "partsCoverage": 1.0,
+ "partsTopM": 10.8,
+ "heights": {
+  "layout": 13.0,
+  "parts": 10.8
+ }
+}

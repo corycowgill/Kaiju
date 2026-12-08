@@ -1,0 +1,56 @@
+{
+ "id": "block_b730",
+ "building": "b730",
+ "name": "609 H Street Southwest",
+ "address": "609 H Street Southwest",
+ "replaces": [
+  "b730"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#c6bfae",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.0,
+     -7.5
+    ],
+    [
+     -1.5,
+     -8.0
+    ],
+    [
+     -1.5,
+     -6.0
+    ],
+    [
+     -2.5,
+     -6.0
+    ],
+    [
+     -2.5,
+     7.5
+    ],
+    [
+     3.0,
+     7.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037540"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

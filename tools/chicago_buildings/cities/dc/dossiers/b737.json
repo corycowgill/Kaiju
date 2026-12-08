@@ -1,0 +1,44 @@
+{
+ "building": "b737",
+ "name": "",
+ "osmRef": "way/48037570",
+ "layout": {
+  "xz": [
+   171.2,
+   179.5
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    6.5,
+    -3.0
+   ],
+   [
+    -6.5,
+    -3.5
+   ],
+   [
+    -6.0,
+    3.0
+   ],
+   [
+    6.5,
+    2.5
+   ]
+  ],
+  "areaM2": 76
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "817",
+  "addr:street": "6th Street Southwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "building": "b842",
+ "name": "",
+ "osmRef": "way/48039686",
+ "layout": {
+  "xz": [
+   469.2,
+   111.4
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    2.5,
+    -10.5
+   ],
+   [
+    -2.5,
+    -10.5
+   ],
+   [
+    -2.0,
+    10.5
+   ],
+   [
+    2.5,
+    10.5
+   ]
+  ],
+  "areaM2": 100
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "215",
+  "addr:street": "E Street Southeast",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

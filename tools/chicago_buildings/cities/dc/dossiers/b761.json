@@ -1,0 +1,44 @@
+{
+ "building": "b761",
+ "name": "",
+ "osmRef": "way/48037638",
+ "layout": {
+  "xz": [
+   165.8,
+   174.2
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    3.0,
+    -6.5
+   ],
+   [
+    -3.5,
+    -6.5
+   ],
+   [
+    -3.5,
+    6.5
+   ],
+   [
+    3.0,
+    6.5
+   ]
+  ],
+  "areaM2": 84
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "610",
+  "addr:street": "H Street Southwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "building": "b625",
+ "name": "Oscar W. Underwood House;Oscar W Underwood House",
+ "osmRef": "way/66409141",
+ "layout": {
+  "xz": [
+   -261.7,
+   -222.3
+  ],
+  "heightM": 16.5,
+  "levels": 4,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -4.5,
+    17.0
+   ],
+   [
+    3.0,
+    16.5
+   ],
+   [
+    2.5,
+    -4.0
+   ],
+   [
+    5.0,
+    -5.5
+   ],
+   [
+    5.0,
+    -8.0
+   ],
+   [
+    2.5,
+    -10.0
+   ],
+   [
+    2.5,
+    -16.5
+   ],
+   [
+    -5.0,
+    -16.5
+   ]
+  ],
+  "areaM2": 257
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Oscar W. Underwood House;Oscar W Underwood House",
+  "addr:housenumber": "2000",
+  "addr:street": "G Street Northwest",
+  "building": "house",
+  "building:levels": "4",
+  "wikidata": "Q7106303",
+  "wikipedia": "en:Oscar W. Underwood House"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7106303",
+  "label": "Oscar W. Underwood House",
+  "description": "historic house in Washington, D.C., United States",
+  "style": [
+   "Second Empire architecture in the United States and Canada"
+  ],
+  "images": [
+   "Oscar Underwood House.JPG"
+  ],
+  "commonsCategory": "Oscar W. Underwood House",
+  "enwiki": "Oscar W. Underwood House"
+ },
+ "wikipedia": {
+  "title": "Oscar W. Underwood House",
+  "infoboxImage": "Oscar W. Underwood House, Washington, D.C.jpg",
+  "infobox": {
+   "architect": "| architecture = Second Empire"
+  },
+  "lead": "The Oscar W. Underwood House is a historic house located in the Foggy Bottom neighborhood Northwest, Washington, D.C. It is nationally significant for its association with Major Archibald Butt (military aide to both presidents Theodore Roosevelt and William Howard Taft), and painter Francis Davis Millet – both of whom died in the Titanic disaster on April 15, 1912 – and also Alabama politician Oscar Underwood (1862–1929) who lived there 1914–1925. It was the first long-term home of the Washington College of Law, the nation's first law school founded and run by women. The property was declared a National Historic Landmark in 1976. The building presently houses a legal aid clinic operated by George Washington University.",
+  "sections": {
+   "Description and history": "The Oscar Underwood House stands in Washington's Foggy Bottom neighborhood, at the southwest corner of G and 20th Streets NW. It is a -story brick building, with a mansard roof providing a full third floor over its main block. It is one of three similar row houses extending along G Street. Its main facade is three bays wide, with the entrance in the rightmost bay. The entrance and windows are set in segmented-arch openings with bracketed and eared stone hoods, the windows with bracketed sills. The mansard roof is pierced by dormers on both the front and side, with round-arch windows framed by pilastered and pedimented gables. The interior retains some of its original finishes, with larger rooms subdivided into offices.\nThe house is the only known residence to survive relatively intact from the period of its association with Oscar Underwood. Underwood was a conservative Southern Democrat at the height of his influence in the first decades of the 20th century. He served in major leadership positions in both houses of Congress, and was several times a serious contender for the Democrat nomination for President of the United States. In 1926 he retired to the Woodlawn plantation.\nAfter Underwood left the house, it was acquired by the Washington College of Law. It was founded in 1898 by Ellen Spencer Mussey and Emma Gillett, who were both refused admission to several law schools but eventually entered the bar despite that handicap. Working with limited financial resources, the scho"
+  }
+ },
+ "heights": {
+  "layout": 16.5
+ }
+}

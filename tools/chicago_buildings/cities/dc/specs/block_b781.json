@@ -1,0 +1,56 @@
+{
+ "id": "block_b781",
+ "building": "b781",
+ "name": "602 H Street Southwest",
+ "address": "602 H Street Southwest",
+ "replaces": [
+  "b781"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#bfb7a4",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     3.5,
+     -7.5
+    ],
+    [
+     -2.5,
+     -7.5
+    ],
+    [
+     -3.0,
+     6.5
+    ],
+    [
+     -1.0,
+     6.5
+    ],
+    [
+     -1.0,
+     8.0
+    ],
+    [
+     3.0,
+     8.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037715"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

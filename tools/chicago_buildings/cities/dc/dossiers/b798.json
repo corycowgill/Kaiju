@@ -1,0 +1,45 @@
+{
+ "building": "b798",
+ "name": "",
+ "osmRef": "way/48040377",
+ "layout": {
+  "xz": [
+   135.9,
+   143.5
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    6.5,
+    -2.5
+   ],
+   [
+    -6.0,
+    -2.5
+   ],
+   [
+    -6.0,
+    2.5
+   ],
+   [
+    6.0,
+    2.5
+   ]
+  ],
+  "areaM2": 61
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "619",
+  "addr:street": "7th Street Southwest",
+  "building": "house",
+  "building:levels": "3",
+  "roof:shape": "gabled"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

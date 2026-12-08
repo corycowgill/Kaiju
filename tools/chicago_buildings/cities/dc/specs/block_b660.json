@@ -1,0 +1,48 @@
+{
+ "id": "block_b660",
+ "building": "b660",
+ "name": "525 School Street Southwest",
+ "address": "525 School Street Southwest",
+ "replaces": [
+  "b660"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#d2cdc0",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -16.0,
+     -11.0
+    ],
+    [
+     -16.0,
+     11.5
+    ],
+    [
+     16.0,
+     11.5
+    ],
+    [
+     16.0,
+     -11.0
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48037688"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

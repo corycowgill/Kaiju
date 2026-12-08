@@ -1,0 +1,56 @@
+{
+ "id": "block_b668",
+ "building": "b668",
+ "name": "422 1st Street Southeast",
+ "address": "422 1st Street Southeast",
+ "replaces": [
+  "b668"
+ ],
+ "heightM": 16.5,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "punched",
+  "wall": "#bdb8aa",
+  "glass": "#2c3035",
+  "floorM": 3.2,
+  "bayM": 1.6,
+  "windowW": 0.22
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     7.0,
+     8.0
+    ],
+    [
+     7.0,
+     2.5
+    ],
+    [
+     9.0,
+     2.5
+    ],
+    [
+     9.0,
+     -9.0
+    ],
+    [
+     -9.0,
+     -8.5
+    ],
+    [
+     -9.0,
+     8.5
+    ]
+   ],
+   "min": 0,
+   "top": 16.5
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48039885"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

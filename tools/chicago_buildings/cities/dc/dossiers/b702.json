@@ -1,0 +1,53 @@
+{
+ "building": "b702",
+ "name": "Department of Athletics",
+ "osmRef": "way/66409215",
+ "layout": {
+  "xz": [
+   -322.3,
+   -217.1
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    8.0,
+    0.5
+   ],
+   [
+    4.5,
+    1.0
+   ],
+   [
+    4.5,
+    -4.5
+   ],
+   [
+    -8.0,
+    -4.5
+   ],
+   [
+    -7.5,
+    4.5
+   ],
+   [
+    8.0,
+    4.0
+   ]
+  ],
+  "areaM2": 120
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Department of Athletics",
+  "addr:housenumber": "613",
+  "addr:street": "22nd Street Northwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "block_b682",
+ "building": "b682",
+ "name": "2037 F Street Northwest",
+ "address": "2037 F Street Northwest",
+ "replaces": [
+  "b682"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#567886",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.5,
+     -3.0
+    ],
+    [
+     1.5,
+     -7.5
+    ],
+    [
+     -2.5,
+     -7.5
+    ],
+    [
+     -2.5,
+     8.0
+    ],
+    [
+     3.0,
+     8.0
+    ],
+    [
+     3.0,
+     -3.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409151"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

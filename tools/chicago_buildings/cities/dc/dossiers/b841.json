@@ -1,0 +1,76 @@
+{
+ "building": "b841",
+ "name": "",
+ "osmRef": "way/48039511",
+ "layout": {
+  "xz": [
+   424.9,
+   74.4
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -18.5,
+    5.5
+   ],
+   [
+    -4.5,
+    5.5
+   ],
+   [
+    -4.5,
+    8.0
+   ],
+   [
+    8.0,
+    8.0
+   ],
+   [
+    8.0,
+    5.5
+   ],
+   [
+    19.0,
+    5.0
+   ],
+   [
+    19.0,
+    0.0
+   ],
+   [
+    15.0,
+    0.0
+   ],
+   [
+    15.0,
+    -5.0
+   ],
+   [
+    13.0,
+    -5.0
+   ],
+   [
+    13.0,
+    -8.5
+   ],
+   [
+    -19.0,
+    -8.0
+   ]
+  ],
+  "areaM2": 508
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "410",
+  "addr:street": "1st Street Southeast",
+  "building": "yes",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

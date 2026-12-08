@@ -1,0 +1,55 @@
+{
+ "id": "block_b850",
+ "building": "b850",
+ "name": "219 E Street Southeast",
+ "address": "219 E Street Southeast",
+ "replaces": [
+  "b850"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#3f5a6c",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     1.0,
+     -4.0
+    ],
+    [
+     1.0,
+     -6.0
+    ],
+    [
+     -3.5,
+     -6.0
+    ],
+    [
+     -3.0,
+     6.0
+    ],
+    [
+     3.0,
+     6.0
+    ],
+    [
+     3.0,
+     -4.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48039750"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

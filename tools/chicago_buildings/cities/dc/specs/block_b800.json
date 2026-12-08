@@ -1,0 +1,48 @@
+{
+ "id": "block_b800",
+ "building": "b800",
+ "name": "609 7th Street Southwest",
+ "address": "609 7th Street Southwest",
+ "replaces": [
+  "b800"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "ribbon",
+  "wall": "#d4cdbc",
+  "glass": "#33383d",
+  "spandrelH": 0.48,
+  "floorM": 3.8,
+  "bayM": 1.6
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     6.5,
+     -2.0
+    ],
+    [
+     -6.5,
+     -2.0
+    ],
+    [
+     -6.5,
+     2.5
+    ],
+    [
+     6.5,
+     3.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/48040386"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

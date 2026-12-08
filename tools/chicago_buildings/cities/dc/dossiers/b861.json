@@ -1,0 +1,64 @@
+{
+ "building": "b861",
+ "name": "",
+ "osmRef": "way/55323054",
+ "layout": {
+  "xz": [
+   473.4,
+   -183.7
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -2.5,
+    7.5
+   ],
+   [
+    -0.5,
+    7.5
+   ],
+   [
+    0.0,
+    8.5
+   ],
+   [
+    2.0,
+    8.5
+   ],
+   [
+    3.0,
+    7.5
+   ],
+   [
+    3.0,
+    -5.0
+   ],
+   [
+    1.5,
+    -5.0
+   ],
+   [
+    1.5,
+    -8.5
+   ],
+   [
+    -2.5,
+    -8.5
+   ]
+  ],
+  "areaM2": 86
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "222",
+  "addr:street": "E Street Northeast",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

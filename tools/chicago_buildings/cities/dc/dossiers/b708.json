@@ -1,0 +1,43 @@
+{
+ "building": "b708",
+ "name": "",
+ "osmRef": "way/66409255",
+ "layout": {
+  "xz": [
+   -309.7,
+   -195.4
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "heuristic:block-median(13 m) clamped 7-30 m",
+  "footprint": [
+   [
+    -15.0,
+    -12.5
+   ],
+   [
+    -15.0,
+    12.5
+   ],
+   [
+    15.0,
+    12.5
+   ],
+   [
+    15.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 750
+ },
+ "podiums": [],
+ "osm": {
+  "addr:housenumber": "2128",
+  "addr:street": "F Street Northwest",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

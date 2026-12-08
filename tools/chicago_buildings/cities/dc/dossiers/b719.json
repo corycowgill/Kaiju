@@ -1,0 +1,89 @@
+{
+ "building": "b719",
+ "name": "Anthropology",
+ "osmRef": "way/620421223",
+ "layout": {
+  "xz": [
+   -302.2,
+   -224.1
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -6.5,
+    9.0
+   ],
+   [
+    0.0,
+    9.0
+   ],
+   [
+    0.0,
+    -0.5
+   ],
+   [
+    1.5,
+    -0.5
+   ],
+   [
+    1.5,
+    1.5
+   ],
+   [
+    3.0,
+    2.0
+   ],
+   [
+    3.0,
+    8.0
+   ],
+   [
+    4.0,
+    8.0
+   ],
+   [
+    4.0,
+    10.0
+   ],
+   [
+    6.5,
+    10.0
+   ],
+   [
+    7.5,
+    -8.5
+   ],
+   [
+    6.0,
+    -8.5
+   ],
+   [
+    5.0,
+    -10.0
+   ],
+   [
+    1.5,
+    -9.0
+   ],
+   [
+    -6.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 217
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Anthropology",
+  "addr:housenumber": "2112",
+  "addr:street": "G Street Northwest",
+  "building": "yes",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

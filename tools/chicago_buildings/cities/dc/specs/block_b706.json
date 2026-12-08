@@ -1,0 +1,55 @@
+{
+ "id": "block_b706",
+ "building": "b706",
+ "name": "1914 G Street Northwest",
+ "address": "1914 G Street Northwest",
+ "replaces": [
+  "b706"
+ ],
+ "heightM": 13.0,
+ "massing": "layout footprint (no usable OSM parts): one prism; add setbacks by hand",
+ "facade": {
+  "style": "curtain",
+  "glass": "#4c7068",
+  "wall": "#a3adb3",
+  "floorM": 3.9,
+  "bayM": 1.5
+ },
+ "parts": [
+  {
+   "poly": [
+    [
+     -4.5,
+     0.0
+    ],
+    [
+     -3.0,
+     0.0
+    ],
+    [
+     -3.0,
+     9.5
+    ],
+    [
+     5.0,
+     10.5
+    ],
+    [
+     4.5,
+     -11.0
+    ],
+    [
+     -4.5,
+     -11.0
+    ]
+   ],
+   "min": 0,
+   "top": 13.0
+  }
+ ],
+ "extras": [],
+ "sources": [
+  "OpenStreetMap way/66409231"
+ ],
+ "review": "Not individually reviewed against a photo: facade preset chosen from the building type, era, OSM tags and the written record; low confidence, recheck."
+}

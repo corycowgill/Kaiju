@@ -1,0 +1,53 @@
+{
+ "building": "b701",
+ "name": "Casa Cisneros",
+ "osmRef": "way/66409213",
+ "layout": {
+  "xz": [
+   -330.7,
+   -201.4
+  ],
+  "heightM": 13.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -7.5,
+    -2.0
+   ],
+   [
+    -7.5,
+    1.0
+   ],
+   [
+    -2.0,
+    1.0
+   ],
+   [
+    -2.0,
+    2.5
+   ],
+   [
+    8.0,
+    2.5
+   ],
+   [
+    8.0,
+    -2.0
+   ]
+  ],
+  "areaM2": 62
+ },
+ "podiums": [],
+ "osm": {
+  "name": "Casa Cisneros",
+  "addr:housenumber": "522",
+  "addr:street": "22nd Street Northwest",
+  "building": "house",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

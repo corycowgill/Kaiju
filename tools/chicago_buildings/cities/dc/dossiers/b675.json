@@ -1,0 +1,45 @@
+{
+ "building": "b675",
+ "name": "University Honors Program",
+ "osmRef": "way/66409316",
+ "layout": {
+  "xz": [
+   -292.8,
+   -240.3
+  ],
+  "heightM": 15.0,
+  "levels": 3,
+  "heightSource": "osm:levels",
+  "footprint": [
+   [
+    -7.0,
+    6.0
+   ],
+   [
+    7.0,
+    6.0
+   ],
+   [
+    7.0,
+    -6.0
+   ],
+   [
+    -7.0,
+    -6.0
+   ]
+  ],
+  "areaM2": 168
+ },
+ "podiums": [],
+ "osm": {
+  "name": "University Honors Program",
+  "addr:housenumber": "714",
+  "addr:street": "21st Street Northwest",
+  "building": "office",
+  "building:levels": "3.5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0
+ }
+}
