@@ -1,0 +1,193 @@
+{
+ "building": "b904",
+ "name": "Seattle Children's Theater",
+ "osmRef": "way/56817917",
+ "layout": {
+  "xz": [
+   -145.1,
+   -266.9
+  ],
+  "heightM": 16.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -34.0,
+    36.0
+   ],
+   [
+    -25.5,
+    36.0
+   ],
+   [
+    -25.5,
+    41.0
+   ],
+   [
+    11.5,
+    40.0
+   ],
+   [
+    11.5,
+    36.5
+   ],
+   [
+    19.0,
+    36.5
+   ],
+   [
+    19.0,
+    25.0
+   ],
+   [
+    22.5,
+    25.0
+   ],
+   [
+    22.5,
+    18.5
+   ],
+   [
+    19.0,
+    18.5
+   ],
+   [
+    19.0,
+    -10.5
+   ],
+   [
+    17.5,
+    -11.5
+   ],
+   [
+    20.5,
+    -11.5
+   ],
+   [
+    20.5,
+    -15.0
+   ],
+   [
+    32.5,
+    -15.0
+   ],
+   [
+    32.5,
+    -12.5
+   ],
+   [
+    37.0,
+    -12.5
+   ],
+   [
+    37.5,
+    -27.5
+   ],
+   [
+    33.5,
+    -27.5
+   ],
+   [
+    33.5,
+    -35.0
+   ],
+   [
+    8.5,
+    -35.0
+   ],
+   [
+    8.5,
+    -36.5
+   ],
+   [
+    4.5,
+    -36.5
+   ],
+   [
+    4.5,
+    -39.0
+   ],
+   [
+    -6.0,
+    -40.0
+   ],
+   [
+    -9.5,
+    -39.0
+   ],
+   [
+    -9.5,
+    -37.0
+   ],
+   [
+    -13.5,
+    -37.0
+   ],
+   [
+    -13.5,
+    -31.5
+   ],
+   [
+    -33.5,
+    -31.0
+   ],
+   [
+    -33.5,
+    -26.0
+   ],
+   [
+    -39.0,
+    -24.5
+   ],
+   [
+    -39.0,
+    -19.0
+   ],
+   [
+    -34.0,
+    -17.5
+   ],
+   [
+    -35.0,
+    11.5
+   ],
+   [
+    -23.0,
+    11.5
+   ],
+   [
+    -23.0,
+    16.0
+   ],
+   [
+    -26.0,
+    19.0
+   ],
+   [
+    -34.0,
+    19.0
+   ]
+  ],
+  "areaM2": 4278
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seattle Children's Theater",
+  "addr:housenumber": "201",
+  "addr:street": "Thomas Street",
+  "building": "yes",
+  "building:levels": "2",
+  "wikipedia": "en:Seattle Children's Theatre",
+  "website": "https://www.sct.org/",
+  "amenity": "theatre"
+ },
+ "parts": [],
+ "wikipedia": {
+  "title": "Seattle Children's Theatre",
+  "lead": "[[File:Seattle Children's Theatre (presents) \"Flight\" a living newspaper play LCCN98518444.jpg|thumb|Seattle Children's Theatre [presents] \"Flight\" a living newspaper play]]\nThe Seattle Children's Theatre (SCT) is a resident theatre for young audiences in Seattle, Washington, founded in 1975. Its main performances are at the Seattle Center in a 482-seat and a 275-seat theatre, and its main theater runs from June through September. SCT also has a drama school with its own performances during the summer, connecting education and the arts.\n\nSCT is a member of Theatre Puget Sound, International Performing Arts for Youth, and Theatre Communications Group.\n\nAs of 2020, SCT has produced over 269 plays, 120 of which are world premieres."
+ },
+ "heights": {
+  "layout": 16.5
+ }
+}

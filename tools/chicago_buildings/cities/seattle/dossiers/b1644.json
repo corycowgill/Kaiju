@@ -1,0 +1,556 @@
+{
+ "building": "b1644",
+ "name": "Kiara",
+ "osmRef": "way/400874898",
+ "layout": {
+  "xz": [
+   74.3,
+   -236.8
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.0,
+    -55.0
+   ],
+   [
+    -17.0,
+    -33.5
+   ],
+   [
+    -9.5,
+    -33.0
+   ],
+   [
+    -9.5,
+    -36.0
+   ],
+   [
+    -2.0,
+    -36.0
+   ],
+   [
+    -1.0,
+    -25.0
+   ],
+   [
+    -15.0,
+    -26.0
+   ],
+   [
+    -17.0,
+    -16.5
+   ],
+   [
+    -15.5,
+    4.5
+   ],
+   [
+    -11.0,
+    14.5
+   ],
+   [
+    -12.0,
+    54.5
+   ],
+   [
+    13.0,
+    55.5
+   ],
+   [
+    13.5,
+    22.5
+   ],
+   [
+    15.0,
+    22.0
+   ],
+   [
+    15.5,
+    8.0
+   ],
+   [
+    14.5,
+    -6.0
+   ],
+   [
+    17.5,
+    -6.5
+   ],
+   [
+    18.0,
+    -54.5
+   ]
+  ],
+  "areaM2": 3166
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Kiara",
+  "old_name": "970 Denny",
+  "addr:housenumber": "111",
+  "addr:street": "Terry Avenue North",
+  "building": "apartments",
+  "start_date": "2018",
+  "wikidata": "Q24192500",
+  "wikipedia": "en:Kiara (building)",
+  "website": "https://www.hollandresidential.com/kiara/"
+ },
+ "parts": [
+  {
+   "osm": "way/1427592568",
+   "poly": [
+    [
+     16.27,
+     -13.86
+    ],
+    [
+     -8.92,
+     -14.03
+    ],
+    [
+     -17.87,
+     -14.09
+    ],
+    [
+     -18.42,
+     -14.09
+    ],
+    [
+     -18.45,
+     1.66
+    ],
+    [
+     -18.46,
+     8.55
+    ],
+    [
+     -18.51,
+     55.91
+    ],
+    [
+     -13.29,
+     55.92
+    ],
+    [
+     11.81,
+     55.96
+    ],
+    [
+     11.64,
+     29.3
+    ],
+    [
+     14.68,
+     28.26
+    ],
+    [
+     15.12,
+     22.16
+    ],
+    [
+     14.5,
+     17.34
+    ],
+    [
+     15.28,
+     17.4
+    ],
+    [
+     15.64,
+     12.77
+    ],
+    [
+     15.55,
+     8.47
+    ],
+    [
+     15.16,
+     3.6
+    ],
+    [
+     16.28,
+     3.56
+    ]
+   ],
+   "top": 6.0,
+   "min": 0.0,
+   "areaM2": 2278,
+   "material": "glass"
+  },
+  {
+   "osm": "way/489904628",
+   "poly": [
+    [
+     -1.65,
+     27.42
+    ],
+    [
+     -7.3,
+     21.15
+    ],
+    [
+     -11.03,
+     12.88
+    ],
+    [
+     -12.08,
+     5.67
+    ],
+    [
+     -11.36,
+     -1.76
+    ],
+    [
+     -9.03,
+     -6.9
+    ],
+    [
+     -7.2,
+     -7.57
+    ],
+    [
+     4.84,
+     -9.2
+    ],
+    [
+     6.46,
+     -6.36
+    ],
+    [
+     9.2,
+     -1.51
+    ],
+    [
+     11.61,
+     4.18
+    ],
+    [
+     13.32,
+     9.68
+    ],
+    [
+     14.08,
+     13.81
+    ],
+    [
+     14.5,
+     17.34
+    ],
+    [
+     15.12,
+     22.16
+    ],
+    [
+     14.68,
+     28.26
+    ],
+    [
+     11.64,
+     29.3
+    ],
+    [
+     4.03,
+     30.82
+    ]
+   ],
+   "top": 134.0,
+   "min": 6.0,
+   "areaM2": 807,
+   "material": "glass"
+  },
+  {
+   "osm": "way/489904626",
+   "poly": [
+    [
+     11.97,
+     -7.41
+    ],
+    [
+     6.46,
+     -6.36
+    ],
+    [
+     9.2,
+     -1.51
+    ],
+    [
+     11.61,
+     4.18
+    ],
+    [
+     13.32,
+     9.68
+    ],
+    [
+     14.08,
+     13.81
+    ],
+    [
+     14.5,
+     17.34
+    ],
+    [
+     15.28,
+     17.4
+    ],
+    [
+     15.64,
+     12.77
+    ],
+    [
+     15.55,
+     8.47
+    ],
+    [
+     15.16,
+     3.6
+    ],
+    [
+     13.84,
+     -2.12
+    ]
+   ],
+   "top": 130.0,
+   "min": 6.0,
+   "areaM2": 81,
+   "colour": "#7b7b7d",
+   "material": "glass"
+  },
+  {
+   "osm": "way/489904627",
+   "poly": [
+    [
+     -1.65,
+     27.42
+    ],
+    [
+     -8.63,
+     30.88
+    ],
+    [
+     -13.12,
+     32.1
+    ],
+    [
+     -16.59,
+     22.13
+    ],
+    [
+     -18.04,
+     15.2
+    ],
+    [
+     -18.46,
+     8.55
+    ],
+    [
+     -18.45,
+     1.66
+    ],
+    [
+     -17.62,
+     -4.61
+    ],
+    [
+     -16.41,
+     -9.23
+    ],
+    [
+     -9.31,
+     -8.52
+    ],
+    [
+     -7.12,
+     -8.35
+    ],
+    [
+     -7.2,
+     -7.57
+    ],
+    [
+     -9.03,
+     -6.9
+    ],
+    [
+     -11.36,
+     -1.76
+    ],
+    [
+     -12.08,
+     5.67
+    ],
+    [
+     -11.03,
+     12.88
+    ],
+    [
+     -7.3,
+     21.15
+    ]
+   ],
+   "top": 127.0,
+   "min": 6.0,
+   "areaM2": 329,
+   "colour": "#7b7b7d",
+   "material": "glass"
+  },
+  {
+   "osm": "way/489904631",
+   "poly": [
+    [
+     -13.12,
+     32.1
+    ],
+    [
+     -13.29,
+     55.92
+    ],
+    [
+     11.81,
+     55.96
+    ],
+    [
+     11.64,
+     29.3
+    ],
+    [
+     4.03,
+     30.82
+    ],
+    [
+     -1.65,
+     27.42
+    ],
+    [
+     -8.63,
+     30.88
+    ]
+   ],
+   "top": 20.0,
+   "min": 6.0,
+   "areaM2": 650,
+   "colour": "#7b7b7d",
+   "material": "glass"
+  },
+  {
+   "osm": "way/489904629",
+   "poly": [
+    [
+     16.28,
+     3.56
+    ],
+    [
+     16.27,
+     -13.86
+    ],
+    [
+     -8.92,
+     -14.03
+    ],
+    [
+     -9.31,
+     -8.52
+    ],
+    [
+     -7.12,
+     -8.35
+    ],
+    [
+     -7.2,
+     -7.57
+    ],
+    [
+     4.84,
+     -9.2
+    ],
+    [
+     6.46,
+     -6.36
+    ],
+    [
+     11.97,
+     -7.41
+    ],
+    [
+     13.84,
+     -2.12
+    ],
+    [
+     15.16,
+     3.6
+    ]
+   ],
+   "top": 13.0,
+   "min": 6.0,
+   "areaM2": 182,
+   "colour": "#7b7b7d",
+   "material": "glass"
+  },
+  {
+   "osm": "way/489904630",
+   "poly": [
+    [
+     -6.0,
+     41.2
+    ],
+    [
+     -6.0,
+     50.29
+    ],
+    [
+     10.09,
+     50.31
+    ],
+    [
+     10.09,
+     41.22
+    ]
+   ],
+   "top": 23.0,
+   "min": 20.0,
+   "areaM2": 146,
+   "colour": "#7b7b7d",
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.72,
+ "partsTopM": 134.0,
+ "wikidata": {
+  "id": "Q24192500",
+  "label": "970 Denny Way",
+  "description": "high-rise apartment building in Seattle",
+  "floors": [
+   40
+  ],
+  "images": [
+   "970 Denny Way site demolition, February 2016 (25367791015).jpg"
+  ],
+  "commonsCategory": "970 Denny",
+  "enwiki": "Kiara (building)"
+ },
+ "wikipedia": {
+  "title": "Kiara (building)",
+  "infoboxImage": "970 Denny construction, Sept. 2017 (37127995220).jpg",
+  "infobox": {
+   "architecture_firm": "Weber Thompson",
+   "architectural_style": "| classification =",
+   "floor_count": "40",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "| opened_date = September 2018",
+   "material": "| size ="
+  },
+  "lead": "Kiara (also known as 970 Denny Way) is a residential skyscraper in Seattle, Washington. The 40-story, tower has 461 apartments and was completed in 2018. It is first skyscraper in the South Lake Union neighborhood and is one of the few highrise buildings outside the traditional boundaries of Downtown Seattle. The building is located at the intersection of Denny Way and Terry Avenue, near the headquarters of The Seattle Times and the Cornish College of the Arts. Kiara is owned by Pontegadea, who acquired the building in 2022.",
+  "sections": {
+   "Design and features": "Developer Holland Partner Group contracted architecture firm Weber Thompson to design a building that reflected both the industrial origins of the neighborhood (as seen in the six-story brick podium) as well as the high-tech future (as seen in the tower's glass exterior). The building will feature a 374-stall parking garage, as well as 188 bike spaces, and amenity spaces such as an outdoor porch and rooftop deck. The podium will house of retail space.\nThe building's penthouse is and has a monthly lease of $19,265."
+  }
+ },
+ "heights": {
+  "layout": 10.0,
+  "parts": 134.0
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "building": "b159",
+ "name": "Fifth & Yesler Building",
+ "osmRef": "way/226323011",
+ "layout": {
+  "xz": [
+   229.5,
+   143.5
+  ],
+  "heightM": 59.5,
+  "levels": 17,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -29.0,
+    -25.0
+   ],
+   [
+    -26.0,
+    -20.0
+   ],
+   [
+    -28.0,
+    -19.0
+   ],
+   [
+    -21.5,
+    -6.5
+   ],
+   [
+    -17.0,
+    10.0
+   ],
+   [
+    -13.0,
+    9.5
+   ],
+   [
+    -10.5,
+    21.0
+   ],
+   [
+    -3.5,
+    21.5
+   ],
+   [
+    -2.0,
+    24.0
+   ],
+   [
+    33.5,
+    24.0
+   ],
+   [
+    32.5,
+    22.5
+   ],
+   [
+    35.0,
+    22.5
+   ],
+   [
+    -3.5,
+    -40.5
+   ]
+  ],
+  "areaM2": 2223
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Fifth & Yesler Building",
+  "addr:housenumber": "300",
+  "addr:street": "5th Avenue",
+  "building": "government",
+  "building:levels": "17",
+  "start_date": "2009"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 59.5
+ }
+}

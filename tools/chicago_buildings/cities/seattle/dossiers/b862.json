@@ -1,0 +1,60 @@
+{
+ "building": "b862",
+ "name": "RDA Building",
+ "osmRef": "way/226306330",
+ "layout": {
+  "xz": [
+   268.1,
+   288.7
+  ],
+  "heightM": 17.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.5,
+    -21.0
+   ],
+   [
+    -18.5,
+    16.0
+   ],
+   [
+    0.5,
+    16.0
+   ],
+   [
+    0.5,
+    21.0
+   ],
+   [
+    6.5,
+    21.0
+   ],
+   [
+    6.5,
+    16.0
+   ],
+   [
+    17.0,
+    17.5
+   ],
+   [
+    18.0,
+    -21.0
+   ]
+  ],
+  "areaM2": 1371
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "RDA Building",
+  "building": "yes",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.5
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "building": "b472",
+ "name": "5th & Bell Building",
+ "osmRef": "way/223921448",
+ "layout": {
+  "xz": [
+   -22.1,
+   -171.9
+  ],
+  "heightM": 25.0,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -52.5,
+    -24.0
+   ],
+   [
+    30.5,
+    49.5
+   ],
+   [
+    54.0,
+    25.0
+   ],
+   [
+    -31.5,
+    -50.0
+   ]
+  ],
+  "areaM2": 3779
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "5th & Bell Building",
+  "addr:housenumber": "2301",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "building:levels": "6",
+  "start_date": "2002"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.0
+ }
+}

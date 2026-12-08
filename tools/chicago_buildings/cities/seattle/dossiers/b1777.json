@@ -1,0 +1,64 @@
+{
+ "building": "b1777",
+ "name": "The Governor",
+ "osmRef": "relation/3168677",
+ "layout": {
+  "xz": [
+   237.1,
+   200.9
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    18.5,
+    -17.0
+   ],
+   [
+    9.5,
+    -17.0
+   ],
+   [
+    9.5,
+    -9.5
+   ],
+   [
+    -18.5,
+    -10.0
+   ],
+   [
+    -19.0,
+    15.0
+   ],
+   [
+    -17.5,
+    17.0
+   ],
+   [
+    7.5,
+    17.5
+   ],
+   [
+    7.5,
+    15.5
+   ],
+   [
+    18.0,
+    15.5
+   ]
+  ],
+  "areaM2": 1042
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Governor",
+  "building": "yes",
+  "building:levels": "2"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.0
+ }
+}

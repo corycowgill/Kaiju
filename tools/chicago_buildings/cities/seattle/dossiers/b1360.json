@@ -1,0 +1,78 @@
+{
+ "building": "b1360",
+ "name": "The Queensbourgh",
+ "osmRef": "way/397032027",
+ "layout": {
+  "xz": [
+   -238.7,
+   -393.8
+  ],
+  "heightM": 12.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -18.5,
+    46.0
+   ],
+   [
+    18.5,
+    46.0
+   ],
+   [
+    19.0,
+    14.5
+   ],
+   [
+    16.5,
+    13.0
+   ],
+   [
+    16.5,
+    1.0
+   ],
+   [
+    19.0,
+    0.0
+   ],
+   [
+    19.0,
+    -46.5
+   ],
+   [
+    -18.5,
+    -46.5
+   ],
+   [
+    -18.5,
+    -1.0
+   ],
+   [
+    -16.0,
+    0.5
+   ],
+   [
+    -16.5,
+    13.0
+   ],
+   [
+    -18.5,
+    14.5
+   ]
+  ],
+  "areaM2": 3396
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Queensbourgh",
+  "addr:housenumber": "101",
+  "addr:street": "West Olympic Place",
+  "building": "apartments",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

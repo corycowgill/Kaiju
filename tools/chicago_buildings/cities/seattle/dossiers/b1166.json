@@ -1,0 +1,46 @@
+{
+ "building": "b1166",
+ "name": "Chardonnay Apartments",
+ "osmRef": "way/206048448",
+ "layout": {
+  "xz": [
+   233.7,
+   -248.4
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    19.0,
+    -10.0
+   ],
+   [
+    -18.5,
+    -9.5
+   ],
+   [
+    -18.5,
+    9.5
+   ],
+   [
+    19.0,
+    9.0
+   ]
+  ],
+  "areaM2": 712
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Chardonnay Apartments",
+  "addr:housenumber": "203",
+  "addr:street": "Bellevue Avenue East",
+  "building": "apartments",
+  "architect": "Frank H. Perkins"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.5
+ }
+}

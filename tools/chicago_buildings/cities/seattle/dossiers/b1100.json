@@ -1,0 +1,46 @@
+{
+ "building": "b1100",
+ "name": "The Point",
+ "osmRef": "way/368560865",
+ "layout": {
+  "xz": [
+   274.2,
+   -98.0
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "heuristic:neighbour-median",
+  "footprint": [
+   [
+    -9.5,
+    22.5
+   ],
+   [
+    22.5,
+    2.5
+   ],
+   [
+    22.5,
+    -1.5
+   ],
+   [
+    -24.5,
+    -1.5
+   ]
+  ],
+  "areaM2": 628
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Point",
+  "addr:housenumber": "1320",
+  "addr:street": "University Street",
+  "building": "apartments",
+  "website": "https://www.seattle.gov/dpd/shapingseattle/detail-dev.aspx?id=3022715"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

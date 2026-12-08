@@ -1,0 +1,70 @@
+{
+ "building": "b1411",
+ "name": "Olympus Manor",
+ "osmRef": "way/231753235",
+ "layout": {
+  "xz": [
+   -266.4,
+   -410.4
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    -13.0
+   ],
+   [
+    -18.0,
+    13.0
+   ],
+   [
+    -7.0,
+    13.0
+   ],
+   [
+    -6.5,
+    2.0
+   ],
+   [
+    5.0,
+    2.0
+   ],
+   [
+    5.0,
+    13.0
+   ],
+   [
+    16.0,
+    13.0
+   ],
+   [
+    16.0,
+    -6.0
+   ],
+   [
+    18.0,
+    -6.0
+   ],
+   [
+    18.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 753
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Olympus Manor",
+  "addr:housenumber": "220",
+  "addr:street": "West Olympic Place",
+  "building": "residential",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5
+ }
+}

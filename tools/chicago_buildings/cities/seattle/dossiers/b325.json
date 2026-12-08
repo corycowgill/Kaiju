@@ -1,0 +1,81 @@
+{
+ "building": "b325",
+ "name": "",
+ "osmRef": "way/357821824",
+ "layout": {
+  "xz": [
+   117.0,
+   417.1
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -22.5,
+    -37.0
+   ],
+   [
+    -22.5,
+    43.0
+   ],
+   [
+    -12.5,
+    43.0
+   ],
+   [
+    -2.0,
+    28.0
+   ],
+   [
+    0.0,
+    29.5
+   ],
+   [
+    7.0,
+    19.5
+   ],
+   [
+    5.0,
+    18.0
+   ],
+   [
+    22.5,
+    -7.0
+   ],
+   [
+    22.5,
+    -36.5
+   ],
+   [
+    14.5,
+    -41.5
+   ],
+   [
+    5.5,
+    -42.5
+   ],
+   [
+    -11.0,
+    -41.5
+   ],
+   [
+    -18.0,
+    -37.0
+   ]
+  ],
+  "areaM2": 2915
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "1501",
+  "addr:street": "1st Avenue South",
+  "building": "yes",
+  "building:levels": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "building": "b552",
+ "name": "Denny Park Apartments",
+ "osmRef": "way/231664175",
+ "layout": {
+  "xz": [
+   27.1,
+   -271.6
+  ],
+  "heightM": 22.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -19.0,
+    -10.0
+   ],
+   [
+    -19.0,
+    10.5
+   ],
+   [
+    19.0,
+    10.5
+   ],
+   [
+    19.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 779
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Denny Park Apartments",
+  "addr:housenumber": "230",
+  "addr:street": "8th Avenue North",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "2005",
+  "website": "https://lihi.org/properties/denny-park-apartments/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.5
+ }
+}

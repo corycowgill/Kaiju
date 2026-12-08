@@ -1,0 +1,53 @@
+{
+ "building": "b181",
+ "name": "Harbor Steps Southwest Tower",
+ "osmRef": "way/363197078",
+ "layout": {
+  "xz": [
+   56.5,
+   53.1
+  ],
+  "heightM": 51.5,
+  "levels": 14,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -21.5,
+    -15.5
+   ],
+   [
+    4.0,
+    25.5
+   ],
+   [
+    21.0,
+    15.5
+   ],
+   [
+    -4.5,
+    -26.0
+   ]
+  ],
+  "areaM2": 963
+ },
+ "podiums": [
+  "b918",
+  "b919"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Harbor Steps Southwest Tower",
+  "addr:housenumber": "1200",
+  "addr:street": "Western Avenue",
+  "building": "yes",
+  "height": "50.3",
+  "building:levels": "17",
+  "start_date": "1994",
+  "building:material": "glass"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 51.5,
+  "osm": 50.3
+ }
+}

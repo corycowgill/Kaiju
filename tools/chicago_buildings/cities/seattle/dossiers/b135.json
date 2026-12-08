@@ -1,0 +1,257 @@
+{
+ "building": "b135",
+ "name": "Washington Athletic Club Building",
+ "osmRef": "way/232079314",
+ "layout": {
+  "xz": [
+   132.0,
+   -29.9
+  ],
+  "heightM": 73.5,
+  "levels": 20,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -12.5,
+    0.0
+   ],
+   [
+    -5.0,
+    11.5
+   ],
+   [
+    -1.5,
+    12.0
+   ],
+   [
+    11.5,
+    4.5
+   ],
+   [
+    10.5,
+    2.0
+   ],
+   [
+    12.0,
+    0.5
+   ],
+   [
+    5.0,
+    -11.0
+   ],
+   [
+    1.5,
+    -11.5
+   ],
+   [
+    -11.5,
+    -4.0
+   ]
+  ],
+  "areaM2": 369
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Washington Athletic Club Building",
+  "building": "yes",
+  "building:levels": "11",
+  "start_date": "1930",
+  "building:material": "brick",
+  "wikidata": "Q7971664",
+  "wikipedia": "en:Washington Athletic Club"
+ },
+ "parts": [
+  {
+   "osm": "way/396824063",
+   "poly": [
+    [
+     -12.61,
+     -5.07
+    ],
+    [
+     -11.27,
+     -2.89
+    ],
+    [
+     -13.9,
+     -1.27
+    ],
+    [
+     -6.62,
+     10.59
+    ],
+    [
+     -4.29,
+     9.17
+    ],
+    [
+     -2.98,
+     11.3
+    ],
+    [
+     10.33,
+     3.17
+    ],
+    [
+     9.02,
+     1.05
+    ],
+    [
+     11.9,
+     -0.71
+    ],
+    [
+     4.87,
+     -12.16
+    ],
+    [
+     2.45,
+     -10.68
+    ],
+    [
+     0.86,
+     -13.27
+    ]
+   ],
+   "top": 82.8,
+   "min": 0.0,
+   "areaM2": 380,
+   "material": "brick"
+  },
+  {
+   "osm": "way/396824064",
+   "poly": [
+    [
+     4.87,
+     -12.16
+    ],
+    [
+     3.28,
+     -14.75
+    ],
+    [
+     0.86,
+     -13.27
+    ],
+    [
+     2.45,
+     -10.68
+    ]
+   ],
+   "top": 75.6,
+   "min": 0.0,
+   "areaM2": 9,
+   "material": "brick"
+  },
+  {
+   "osm": "way/396824066",
+   "poly": [
+    [
+     -13.9,
+     -1.27
+    ],
+    [
+     -15.24,
+     -3.45
+    ],
+    [
+     -12.61,
+     -5.07
+    ],
+    [
+     -11.27,
+     -2.89
+    ]
+   ],
+   "top": 75.6,
+   "min": 0.0,
+   "areaM2": 8,
+   "material": "brick"
+  },
+  {
+   "osm": "way/396824067",
+   "poly": [
+    [
+     -6.62,
+     10.59
+    ],
+    [
+     -5.31,
+     12.71
+    ],
+    [
+     -2.98,
+     11.3
+    ],
+    [
+     -4.29,
+     9.17
+    ]
+   ],
+   "top": 75.6,
+   "min": 0.0,
+   "areaM2": 7,
+   "material": "brick"
+  },
+  {
+   "osm": "way/396824068",
+   "poly": [
+    [
+     10.33,
+     3.17
+    ],
+    [
+     13.21,
+     1.42
+    ],
+    [
+     11.9,
+     -0.71
+    ],
+    [
+     9.02,
+     1.05
+    ]
+   ],
+   "top": 75.6,
+   "min": 0.0,
+   "areaM2": 8,
+   "material": "brick"
+  }
+ ],
+ "partsCoverage": 1.12,
+ "partsTopM": 82.8,
+ "wikidata": {
+  "id": "Q7971664",
+  "label": "Washington Athletic Club",
+  "description": "athletic club, hotel in Seattle, United States",
+  "floors": [
+   21
+  ],
+  "year": "1930",
+  "images": [
+   "Seattle - Washington Athletic Club pano 01.jpg"
+  ],
+  "commonsCategory": "Washington Athletic Club",
+  "enwiki": "Washington Athletic Club"
+ },
+ "wikipedia": {
+  "title": "Washington Athletic Club",
+  "infoboxImage": "Seattle - Washington Athletic Club pano 01.jpg",
+  "infobox": {
+   "architect": "Sherwood D. Ford",
+   "floor_count": "21",
+   "antenna_spire": "| floor_count = 21",
+   "completion_date": "1930"
+  },
+  "lead": "The Washington Athletic Club, founded in 1930, is a private social and athletic club located in downtown Seattle. The 21-story WAC clubhouse opened in December 1930, and was designed in the Art Deco style by Seattle architect Sherwood D. Ford.\n\nThe five-story WAC includes a 25-yard pool, full-size basketball court, running track, handball and racquetball courts, and pilates and yoga studios. The top ten floors house the Inn at the WAC, a 109-room boutique hotel. The club also offers a full-service day spa and a wellness center with nutrition, physical therapy, and naturopathic services. The building is also home to three restaurants, a private ballroom, social areas, and numerous meeting spaces.\n\nThe idea of the Century 21 Exposition was first conceived by club members within the building in January 1955.\n\nIn 2009, the Washington Athletic Club became a City of Seattle Landmark, and in 2018 its 6th Street building was listed on the National Register of Historic Places.",
+  "sections": {
+   "Grand opening and design": "The Washington Athletic Club officially opened on December 16, 1930 followed by a week long celebration of dining, dancing and facility touring. Upon completion, the club, dubbed 'the skyscraper of sports' by local media, made a major addition to Seattle's skyline and was even erroneously said to be taller than Seattle's other art deco skyscraper, the Northern Life Tower. While the latter contained seven more floors, the W.A.C.'s floors were claimed to be taller. Of special note at the time was that out of superstition, the building had no 13th floor, or at least according to the elevators buttons which skipped from 12 to 14.\nA full-page article in the Seattle Times from December 16, described the layout of the new building in detail:\nWomen were largely segregated from men in the new quarters, having their own entrance and elevator as described by the article:\nThe fourth floor contained the men's grill restaurant while the above that were the men's area including most of the athletic aspects of the club:\nThe entire seventh and eighth floors were occupied by the swimming pool while the ninth floor, the top floor of the building's base section, contained sleeping rooms for guests of club members. The twelve story tower contained 125 hotel-like rooms \"for the use of club members\" while a conference room occupied the very top floor.\nThe Athletic club soon became the social epicenter of Washington's athletic community and hosted many luncheons and social gatherings. The club also "
+  }
+ },
+ "heights": {
+  "layout": 73.5,
+  "parts": 82.8
+ }
+}

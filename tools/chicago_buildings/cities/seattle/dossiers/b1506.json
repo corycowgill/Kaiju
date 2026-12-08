@@ -1,0 +1,79 @@
+{
+ "building": "b1506",
+ "name": "Queen's Court",
+ "osmRef": "way/231761493",
+ "layout": {
+  "xz": [
+   -169.8,
+   -241.0
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -13.0,
+    4.0
+   ],
+   [
+    -13.5,
+    15.5
+   ],
+   [
+    3.5,
+    15.5
+   ],
+   [
+    3.5,
+    18.0
+   ],
+   [
+    13.5,
+    18.5
+   ],
+   [
+    14.0,
+    -17.5
+   ],
+   [
+    6.5,
+    -17.5
+   ],
+   [
+    6.5,
+    -15.5
+   ],
+   [
+    -13.0,
+    -16.0
+   ],
+   [
+    -13.0,
+    -4.5
+   ],
+   [
+    -1.0,
+    -4.5
+   ],
+   [
+    -1.0,
+    4.0
+   ]
+  ],
+  "areaM2": 778
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Queen's Court",
+  "addr:housenumber": "124",
+  "addr:street": "Warren Avenue North",
+  "building": "apartments",
+  "building:levels": "4",
+  "start_date": "1930"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

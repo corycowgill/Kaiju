@@ -1,0 +1,47 @@
+{
+ "building": "b1169",
+ "name": "Buena-Vista",
+ "osmRef": "way/206051233",
+ "layout": {
+  "xz": [
+   282.1,
+   -171.0
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.0,
+    -9.5
+   ],
+   [
+    -15.0,
+    9.5
+   ],
+   [
+    15.5,
+    9.5
+   ],
+   [
+    15.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 582
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Buena-Vista",
+  "addr:housenumber": "1633",
+  "addr:street": "Boylston Avenue",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1907"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.5
+ }
+}

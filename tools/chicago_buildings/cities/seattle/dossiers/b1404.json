@@ -1,0 +1,55 @@
+{
+ "building": "b1404",
+ "name": "Auditorium Apartments",
+ "osmRef": "",
+ "layout": {
+  "xz": [
+   -82.0,
+   -363.2
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    -17.0
+   ],
+   [
+    -17.5,
+    -1.5
+   ],
+   [
+    7.5,
+    -1.5
+   ],
+   [
+    7.5,
+    2.0
+   ],
+   [
+    -17.0,
+    2.0
+   ],
+   [
+    -17.5,
+    17.5
+   ],
+   [
+    17.5,
+    17.5
+   ],
+   [
+    17.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 1116
+ },
+ "podiums": [],
+ "osm": {},
+ "parts": [],
+ "heights": {
+  "layout": 11.5
+ }
+}

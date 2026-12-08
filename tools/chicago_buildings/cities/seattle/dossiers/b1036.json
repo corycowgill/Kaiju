@@ -1,0 +1,49 @@
+{
+ "building": "b1036",
+ "name": "Goat Hill Parking Garage",
+ "osmRef": "way/226323014",
+ "layout": {
+  "xz": [
+   226.9,
+   123.2
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -4.0,
+    -40.0
+   ],
+   [
+    -34.5,
+    -21.5
+   ],
+   [
+    4.0,
+    40.5
+   ],
+   [
+    34.5,
+    22.0
+   ]
+  ],
+  "areaM2": 2603
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Goat Hill Parking Garage",
+  "addr:housenumber": "415",
+  "addr:street": "6th Avenue",
+  "building": "yes",
+  "building:levels": "9",
+  "start_date": "2005",
+  "website": "https://parkwithdiamond.com/facilities/goat-hill/",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0
+ }
+}

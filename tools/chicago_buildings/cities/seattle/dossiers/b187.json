@@ -1,0 +1,86 @@
+{
+ "building": "b187",
+ "name": "505 Union Station",
+ "osmRef": "way/235385513",
+ "layout": {
+  "xz": [
+   210.3,
+   235.4
+  ],
+  "heightM": 50.5,
+  "levels": 14,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -23.5,
+    -19.0
+   ],
+   [
+    -23.5,
+    33.0
+   ],
+   [
+    -20.5,
+    33.0
+   ],
+   [
+    -20.5,
+    35.5
+   ],
+   [
+    22.5,
+    36.5
+   ],
+   [
+    23.0,
+    10.5
+   ],
+   [
+    17.0,
+    10.5
+   ],
+   [
+    16.0,
+    -3.0
+   ],
+   [
+    23.0,
+    -2.5
+   ],
+   [
+    23.0,
+    -36.5
+   ],
+   [
+    12.5,
+    -36.5
+   ],
+   [
+    13.0,
+    -32.5
+   ],
+   [
+    -19.0,
+    -29.5
+   ],
+   [
+    -11.5,
+    -22.0
+   ]
+  ],
+  "areaM2": 2984
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "505 Union Station",
+  "addr:housenumber": "505",
+  "addr:street": "5th Avenue South",
+  "building": "yes",
+  "building:levels": "10"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 50.5
+ }
+}

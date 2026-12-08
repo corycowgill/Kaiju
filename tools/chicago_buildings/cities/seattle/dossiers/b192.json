@@ -1,0 +1,42 @@
+{
+ "building": "b192",
+ "name": "",
+ "osmRef": "way/206082248",
+ "layout": {
+  "xz": [
+   242.3,
+   -384.4
+  ],
+  "heightM": 49.5,
+  "levels": 14,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    6.5,
+    -3.5
+   ],
+   [
+    -6.5,
+    -3.5
+   ],
+   [
+    -6.5,
+    3.5
+   ],
+   [
+    6.5,
+    3.0
+   ]
+  ],
+  "areaM2": 88
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "garages"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 49.5
+ }
+}

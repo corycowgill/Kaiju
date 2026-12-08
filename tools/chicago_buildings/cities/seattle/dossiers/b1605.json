@@ -1,0 +1,64 @@
+{
+ "building": "b1605",
+ "name": "9th Avenue Garage",
+ "osmRef": "way/140676001",
+ "layout": {
+  "xz": [
+   208.0,
+   -18.9
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -32.0,
+    -20.5
+   ],
+   [
+    4.0,
+    37.5
+   ],
+   [
+    14.0,
+    31.5
+   ],
+   [
+    13.0,
+    30.0
+   ],
+   [
+    31.0,
+    20.0
+   ],
+   [
+    -4.0,
+    -37.0
+   ],
+   [
+    -21.0,
+    -25.5
+   ],
+   [
+    -21.5,
+    -27.0
+   ]
+  ],
+  "areaM2": 2162
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "9th Avenue Garage",
+  "addr:housenumber": "1101",
+  "addr:street": "9th Avenue",
+  "building": "parking",
+  "building:levels": "4",
+  "start_date": "1966",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

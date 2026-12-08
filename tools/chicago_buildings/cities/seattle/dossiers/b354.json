@@ -1,0 +1,172 @@
+{
+ "building": "b354",
+ "name": "Trinity Episcopal Church",
+ "osmRef": "way/236754250",
+ "layout": {
+  "xz": [
+   241.2,
+   72.8
+  ],
+  "heightM": 28.0,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    1.5,
+    -33.5
+   ],
+   [
+    -29.5,
+    -13.0
+   ],
+   [
+    -25.0,
+    -5.5
+   ],
+   [
+    -21.5,
+    -8.0
+   ],
+   [
+    -19.0,
+    -3.5
+   ],
+   [
+    -22.5,
+    -1.5
+   ],
+   [
+    -18.0,
+    6.0
+   ],
+   [
+    -10.5,
+    1.0
+   ],
+   [
+    -8.5,
+    5.0
+   ],
+   [
+    -13.0,
+    8.0
+   ],
+   [
+    -9.0,
+    15.0
+   ],
+   [
+    -12.5,
+    17.0
+   ],
+   [
+    -7.5,
+    25.0
+   ],
+   [
+    -4.0,
+    23.0
+   ],
+   [
+    0.0,
+    29.0
+   ],
+   [
+    5.5,
+    25.5
+   ],
+   [
+    7.0,
+    27.5
+   ],
+   [
+    14.5,
+    22.5
+   ],
+   [
+    11.0,
+    16.5
+   ],
+   [
+    21.5,
+    9.5
+   ],
+   [
+    25.0,
+    14.0
+   ],
+   [
+    30.0,
+    11.0
+   ],
+   [
+    19.0,
+    -6.5
+   ],
+   [
+    3.0,
+    3.5
+   ],
+   [
+    1.5,
+    0.5
+   ],
+   [
+    4.5,
+    -1.0
+   ],
+   [
+    1.5,
+    -6.5
+   ],
+   [
+    -0.5,
+    -5.5
+   ],
+   [
+    0.0,
+    -2.0
+   ],
+   [
+    -5.0,
+    -11.5
+   ],
+   [
+    9.5,
+    -21.0
+   ]
+  ],
+  "areaM2": 1528
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Trinity Episcopal Church",
+  "addr:housenumber": "609",
+  "addr:street": "8th Avenue",
+  "building": "yes",
+  "building:levels": "2",
+  "wikidata": "Q7842794",
+  "website": "https://www.trinityseattle.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7842794",
+  "label": "Trinity Episcopal Parish Church",
+  "description": "church in Seattle",
+  "images": [
+   "Seattle - Trinity Parish Episcopal Church 04.jpg"
+  ],
+  "commonsCategory": "Trinity Parish Church (Seattle)",
+  "enwiki": "Trinity Parish Church (Seattle)"
+ },
+ "wikipedia": {
+  "title": "Trinity Parish Church (Seattle)",
+  "infoboxImage": "Trin1.JPG",
+  "lead": "Trinity Parish Church is a historic church located in the First Hill neighborhood of Seattle, Washington, that was added to the National Register of Historic Places in 1991. It is an Episcopal congregation in the Diocese of Olympia."
+ },
+ "heights": {
+  "layout": 28.0
+ }
+}

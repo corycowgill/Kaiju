@@ -1,0 +1,77 @@
+{
+ "building": "b1443",
+ "name": "Summit View",
+ "osmRef": "way/206081855",
+ "layout": {
+  "xz": [
+   252.9,
+   -398.8
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -13.5,
+    12.5
+   ],
+   [
+    12.5,
+    13.0
+   ],
+   [
+    11.5,
+    7.0
+   ],
+   [
+    14.0,
+    4.5
+   ],
+   [
+    14.0,
+    1.0
+   ],
+   [
+    11.0,
+    1.0
+   ],
+   [
+    12.0,
+    -4.0
+   ],
+   [
+    9.5,
+    -4.0
+   ],
+   [
+    9.5,
+    -13.0
+   ],
+   [
+    -6.0,
+    -11.5
+   ],
+   [
+    -6.0,
+    -13.0
+   ],
+   [
+    -13.5,
+    -13.0
+   ]
+  ],
+  "areaM2": 629
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Summit View",
+  "addr:housenumber": "745",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

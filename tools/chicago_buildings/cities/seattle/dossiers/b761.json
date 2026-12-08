@@ -1,0 +1,88 @@
+{
+ "building": "b761",
+ "name": "Belmont Court",
+ "osmRef": "way/206081811",
+ "layout": {
+  "xz": [
+   262.5,
+   -399.6
+  ],
+  "heightM": 19.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.0,
+    -16.5
+   ],
+   [
+    -17.0,
+    -13.0
+   ],
+   [
+    -13.5,
+    -11.5
+   ],
+   [
+    -13.5,
+    -8.0
+   ],
+   [
+    -9.0,
+    -7.5
+   ],
+   [
+    -9.0,
+    -5.0
+   ],
+   [
+    2.5,
+    -5.0
+   ],
+   [
+    3.0,
+    16.0
+   ],
+   [
+    16.5,
+    16.0
+   ],
+   [
+    16.5,
+    9.0
+   ],
+   [
+    13.5,
+    9.0
+   ],
+   [
+    13.5,
+    1.5
+   ],
+   [
+    11.0,
+    1.5
+   ],
+   [
+    11.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 511
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Belmont Court",
+  "addr:housenumber": "750",
+  "addr:street": "Belmont Avenue East",
+  "building": "apartments",
+  "building:levels": "4",
+  "architect": "Fred Anhalt",
+  "roof:shape": "gabled"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.0
+ }
+}

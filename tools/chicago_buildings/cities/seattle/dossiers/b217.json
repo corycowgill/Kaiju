@@ -1,0 +1,86 @@
+{
+ "building": "b217",
+ "name": "Exeter House",
+ "osmRef": "way/37585127",
+ "layout": {
+  "xz": [
+   183.6,
+   -21.1
+  ],
+  "heightM": 45.0,
+  "levels": 12,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -6.0,
+    25.5
+   ],
+   [
+    26.0,
+    5.5
+   ],
+   [
+    6.5,
+    -25.5
+   ],
+   [
+    -25.5,
+    -5.5
+   ]
+  ],
+  "areaM2": 1382
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Exeter House",
+  "addr:housenumber": "720",
+  "addr:street": "Seneca Street",
+  "building": "apartments",
+  "height": "6.6",
+  "building:levels": "2",
+  "start_date": "1926"
+ },
+ "parts": [
+  {
+   "osm": "way/543592182",
+   "poly": [
+    [
+     -16.73,
+     8.93
+    ],
+    [
+     -6.82,
+     24.8
+    ],
+    [
+     24.84,
+     5.17
+    ],
+    [
+     5.03,
+     -26.59
+    ],
+    [
+     -10.95,
+     -16.68
+    ],
+    [
+     -1.04,
+     -0.79
+    ]
+   ],
+   "top": 32.9,
+   "min": 6.6,
+   "areaM2": 1049,
+   "material": "brick"
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 32.9,
+ "heights": {
+  "layout": 45.0,
+  "osm": 6.6,
+  "parts": 32.9
+ }
+}

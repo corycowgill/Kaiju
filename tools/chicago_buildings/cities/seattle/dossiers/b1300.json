@@ -1,0 +1,51 @@
+{
+ "building": "b1300",
+ "name": "Brewster Apartments",
+ "osmRef": "way/231664569",
+ "layout": {
+  "xz": [
+   148.7,
+   -244.8
+  ],
+  "heightM": 12.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.5,
+    -7.5
+   ],
+   [
+    -18.5,
+    7.5
+   ],
+   [
+    18.5,
+    7.5
+   ],
+   [
+    18.5,
+    -8.0
+   ]
+  ],
+  "areaM2": 564
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Brewster Apartments",
+  "addr:housenumber": "133",
+  "addr:street": "Pontius Avenue North",
+  "building": "apartments",
+  "building:levels": "4",
+  "start_date": "1916",
+  "building:colour": "#85552e",
+  "building:material": "brick",
+  "roof:shape": "flat",
+  "website": "https://capitolhillhousing.org/ourproperties/buildings/brewster.php"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.5
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "building": "b711",
+ "name": "Carrara",
+ "osmRef": "way/231761605",
+ "layout": {
+  "xz": [
+   -219.8,
+   -243.3
+  ],
+  "heightM": 20.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -18.5,
+    26.5
+   ],
+   [
+    1.0,
+    28.5
+   ],
+   [
+    15.5,
+    27.5
+   ],
+   [
+    16.0,
+    -7.0
+   ],
+   [
+    18.5,
+    -12.5
+   ],
+   [
+    18.0,
+    -27.5
+   ],
+   [
+    -8.0,
+    -27.5
+   ],
+   [
+    -8.0,
+    -8.0
+   ],
+   [
+    -17.5,
+    -7.0
+   ],
+   [
+    -18.5,
+    -3.0
+   ],
+   [
+    -15.5,
+    -1.5
+   ],
+   [
+    -15.0,
+    1.5
+   ],
+   [
+    -4.5,
+    2.5
+   ],
+   [
+    -6.5,
+    11.5
+   ],
+   [
+    -4.5,
+    18.0
+   ],
+   [
+    -15.5,
+    19.0
+   ]
+  ],
+  "areaM2": 1482
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Carrara",
+  "addr:housenumber": "123",
+  "addr:street": "Queen Anne Avenue North",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "1999",
+  "building:colour": "#85552e",
+  "building:material": "brick"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.0
+ }
+}

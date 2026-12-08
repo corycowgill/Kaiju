@@ -1,0 +1,77 @@
+{
+ "building": "b801",
+ "name": "Cascade Court Apartments",
+ "osmRef": "relation/7900890",
+ "layout": {
+  "xz": [
+   265.1,
+   -76.1
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    32.0,
+    21.5
+   ],
+   [
+    22.0,
+    4.5
+   ],
+   [
+    18.5,
+    2.5
+   ],
+   [
+    14.0,
+    -5.0
+   ],
+   [
+    14.0,
+    -8.5
+   ],
+   [
+    -4.0,
+    -36.0
+   ],
+   [
+    -13.0,
+    -30.5
+   ],
+   [
+    -11.0,
+    -27.5
+   ],
+   [
+    -20.0,
+    -21.5
+   ],
+   [
+    -23.5,
+    -27.5
+   ],
+   [
+    -31.5,
+    -22.5
+   ],
+   [
+    5.0,
+    38.0
+   ]
+  ],
+  "areaM2": 2098
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Cascade Court Apartments",
+  "addr:housenumber": "1201",
+  "addr:street": "Summit Avenue",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

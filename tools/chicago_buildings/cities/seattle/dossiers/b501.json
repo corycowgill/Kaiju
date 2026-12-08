@@ -1,0 +1,39 @@
+{
+ "building": "b501",
+ "name": "The Publix",
+ "osmRef": "",
+ "layout": {
+  "xz": [
+   226.6,
+   231.4
+  ],
+  "heightM": 24.0,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -9.0,
+    18.5
+   ],
+   [
+    9.0,
+    18.5
+   ],
+   [
+    9.5,
+    -18.5
+   ],
+   [
+    -9.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 675
+ },
+ "podiums": [],
+ "osm": {},
+ "parts": [],
+ "heights": {
+  "layout": 24.0
+ }
+}

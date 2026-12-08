@@ -1,0 +1,144 @@
+{
+ "building": "b91",
+ "name": "Escala",
+ "osmRef": "way/331309048",
+ "layout": {
+  "xz": [
+   47.5,
+   -100.3
+  ],
+  "heightM": 107.0,
+  "levels": 30,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -30.0,
+    -4.5
+   ],
+   [
+    -24.0,
+    0.5
+   ],
+   [
+    -22.5,
+    -1.0
+   ],
+   [
+    -14.5,
+    4.0
+   ],
+   [
+    -12.0,
+    11.5
+   ],
+   [
+    -4.5,
+    17.5
+   ],
+   [
+    -4.5,
+    15.0
+   ],
+   [
+    -0.5,
+    18.5
+   ],
+   [
+    -1.5,
+    20.0
+   ],
+   [
+    8.0,
+    29.0
+   ],
+   [
+    21.5,
+    24.5
+   ],
+   [
+    29.0,
+    13.5
+   ],
+   [
+    30.0,
+    4.0
+   ],
+   [
+    20.0,
+    -5.0
+   ],
+   [
+    17.5,
+    -2.0
+   ],
+   [
+    11.5,
+    -7.5
+   ],
+   [
+    10.0,
+    -14.0
+   ],
+   [
+    2.5,
+    -15.0
+   ],
+   [
+    -5.0,
+    -22.0
+   ],
+   [
+    -2.5,
+    -24.5
+   ],
+   [
+    -8.5,
+    -29.5
+   ],
+   [
+    -17.5,
+    -27.0
+   ],
+   [
+    -25.0,
+    -21.5
+   ],
+   [
+    -29.0,
+    -13.0
+   ]
+  ],
+  "areaM2": 1844
+ },
+ "podiums": [
+  "b1287",
+  "b1288",
+  "b1289"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Escala",
+  "addr:housenumber": "1920",
+  "addr:street": "4th Avenue",
+  "building": "apartments",
+  "height": "100",
+  "building:levels": "30",
+  "start_date": "2009",
+  "wikidata": "Q15885484"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q15885484",
+  "label": "Escala",
+  "description": "residential building in Seattle",
+  "year": "2009",
+  "images": [
+   "Seattle - Escala under construction 01.jpg"
+  ],
+  "commonsCategory": "Escala, Seattle"
+ },
+ "heights": {
+  "layout": 107.0,
+  "osm": 100.0
+ }
+}

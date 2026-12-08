@@ -1,0 +1,253 @@
+{
+ "building": "b155",
+ "name": "Dexter Horton Building",
+ "osmRef": "way/110176007",
+ "layout": {
+  "xz": [
+   145.7,
+   111.8
+  ],
+  "heightM": 61.5,
+  "levels": 17,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -41.0,
+    3.5
+   ],
+   [
+    -21.0,
+    35.0
+   ],
+   [
+    41.0,
+    -3.0
+   ],
+   [
+    21.0,
+    -35.5
+   ]
+  ],
+  "areaM2": 2754
+ },
+ "podiums": [
+  "b639",
+  "b640"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Dexter Horton Building",
+  "addr:housenumber": "710",
+  "addr:street": "2nd Avenue",
+  "building": "yes",
+  "start_date": "1922",
+  "wikidata": "Q115916386",
+  "website": "https://www.dexterhortonbuilding.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/490748359",
+   "poly": [
+    [
+     -21.93,
+     34.76
+    ],
+    [
+     -9.78,
+     27.31
+    ],
+    [
+     -22.78,
+     6.21
+    ],
+    [
+     -17.55,
+     3.01
+    ],
+    [
+     -4.54,
+     24.11
+    ],
+    [
+     7.59,
+     16.68
+    ],
+    [
+     -5.42,
+     -4.43
+    ],
+    [
+     -0.26,
+     -7.59
+    ],
+    [
+     12.75,
+     13.52
+    ],
+    [
+     23.68,
+     6.82
+    ],
+    [
+     10.68,
+     -14.28
+    ],
+    [
+     15.65,
+     -17.34
+    ],
+    [
+     28.66,
+     3.77
+    ],
+    [
+     40.8,
+     -3.66
+    ],
+    [
+     24.35,
+     -30.35
+    ],
+    [
+     20.82,
+     -36.09
+    ],
+    [
+     7.0,
+     -27.61
+    ],
+    [
+     -9.75,
+     -17.36
+    ],
+    [
+     -13.57,
+     -15.02
+    ],
+    [
+     -41.08,
+     1.84
+    ],
+    [
+     -41.91,
+     2.35
+    ],
+    [
+     -38.62,
+     7.7
+    ]
+   ],
+   "top": 51.8,
+   "min": 0.0,
+   "areaM2": 2355,
+   "material": "marble"
+  },
+  {
+   "osm": "way/490748356",
+   "poly": [
+    [
+     23.68,
+     6.82
+    ],
+    [
+     28.66,
+     3.77
+    ],
+    [
+     15.65,
+     -17.34
+    ],
+    [
+     10.68,
+     -14.28
+    ]
+   ],
+   "top": 7.4,
+   "min": 0.0,
+   "areaM2": 145,
+   "material": "marble"
+  },
+  {
+   "osm": "way/490748357",
+   "poly": [
+    [
+     7.59,
+     16.68
+    ],
+    [
+     12.75,
+     13.52
+    ],
+    [
+     -0.26,
+     -7.59
+    ],
+    [
+     -5.42,
+     -4.43
+    ]
+   ],
+   "top": 7.4,
+   "min": 0.0,
+   "areaM2": 150,
+   "material": "marble"
+  },
+  {
+   "osm": "way/490748358",
+   "poly": [
+    [
+     -4.54,
+     24.11
+    ],
+    [
+     -17.55,
+     3.01
+    ],
+    [
+     -22.78,
+     6.21
+    ],
+    [
+     -9.78,
+     27.31
+    ]
+   ],
+   "top": 7.4,
+   "min": 0.0,
+   "areaM2": 152,
+   "material": "marble"
+  }
+ ],
+ "partsCoverage": 1.02,
+ "partsTopM": 51.8,
+ "wikidata": {
+  "id": "Q115916386",
+  "label": "Dexter Horton Building",
+  "description": "building in Seattle, Washington, U.S",
+  "year": "1929",
+  "images": [
+   "Dexter Horton Building, circa 1924 (SEATTLE 262).jpg"
+  ],
+  "commonsCategory": "Dexter Horton Building",
+  "enwiki": "Dexter Horton Building"
+ },
+ "wikipedia": {
+  "title": "Dexter Horton Building",
+  "infoboxImage": "Seattle - Dexter Horton Building pano 02.jpg",
+  "infobox": {
+   "architect": "| architecture_firm =",
+   "architecture_firm": "| developer =",
+   "architectural_style": "| classification =",
+   "floor_count": "| floor_area =",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "material": "| size ="
+  },
+  "lead": "The Dexter Horton Building (710 2nd Avenue) is a 15-story office building in Seattle, Washington, United States. It is located at the intersection of 2nd Avenue and Cherry Street in Downtown Seattle and was the headquarters of the Seattle First National Bank (Seafirst) until it built a new building, now known as Safeco Plaza, in 1969. The building was opened in 1924 and designed by John Graham. It underwent seismic renovations in 2002 and was sold to Gerding Edlen in 2013 for $76.6&nbsp;million. The building was later sold in 2015 to a subsidiary of Great Eagle Holdings for $124.4&nbsp;million. CIM Group purchased the building for $151&nbsp;million in 2019; it was the third time the Dexter Horton Building had been sold in a five-year period. On June 11, 2024, the building was sold again at a steep discount to King County as CIM went into default.\n\nPegasus Coffee opened in the building as the first specialty coffee bar in downtown Seattle in 1983."
+ },
+ "heights": {
+  "layout": 61.5,
+  "parts": 51.8
+ }
+}

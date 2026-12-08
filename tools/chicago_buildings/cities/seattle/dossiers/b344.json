@@ -1,0 +1,80 @@
+{
+ "building": "b344",
+ "name": "Amazon.com Wainwright",
+ "osmRef": "way/148409880",
+ "layout": {
+  "xz": [
+   75.3,
+   -346.1
+  ],
+  "heightM": 28.5,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    33.0
+   ],
+   [
+    -5.5,
+    35.0
+   ],
+   [
+    -5.5,
+    43.0
+   ],
+   [
+    2.5,
+    43.0
+   ],
+   [
+    2.5,
+    36.5
+   ],
+   [
+    7.5,
+    37.0
+   ],
+   [
+    7.5,
+    31.0
+   ],
+   [
+    16.5,
+    26.5
+   ],
+   [
+    16.5,
+    -42.5
+   ],
+   [
+    4.0,
+    -42.5
+   ],
+   [
+    4.0,
+    -40.0
+   ],
+   [
+    -17.0,
+    -40.5
+   ]
+  ],
+  "areaM2": 2573
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Amazon.com Wainwright",
+  "alt_name": "SEA23",
+  "addr:housenumber": "535",
+  "addr:street": "Terry Avenue North",
+  "building": "yes",
+  "building:levels": "5",
+  "start_date": "2010"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 28.5
+ }
+}

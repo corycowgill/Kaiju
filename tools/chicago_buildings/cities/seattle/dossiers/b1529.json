@@ -1,0 +1,87 @@
+{
+ "building": "b1529",
+ "name": "Jackson Court",
+ "osmRef": "way/206049374",
+ "layout": {
+  "xz": [
+   225.5,
+   -345.1
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    5.0,
+    -16.0
+   ],
+   [
+    -5.0,
+    -17.5
+   ],
+   [
+    -14.0,
+    -14.5
+   ],
+   [
+    -16.5,
+    0.5
+   ],
+   [
+    -14.0,
+    11.0
+   ],
+   [
+    -5.0,
+    13.0
+   ],
+   [
+    -5.0,
+    17.5
+   ],
+   [
+    12.0,
+    16.5
+   ],
+   [
+    12.0,
+    13.0
+   ],
+   [
+    16.5,
+    13.0
+   ],
+   [
+    16.5,
+    -7.5
+   ],
+   [
+    12.0,
+    -8.0
+   ],
+   [
+    12.0,
+    -14.5
+   ],
+   [
+    5.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 935
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Jackson Court",
+  "addr:housenumber": "530",
+  "addr:street": "Melrose Avenue East",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "1991"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

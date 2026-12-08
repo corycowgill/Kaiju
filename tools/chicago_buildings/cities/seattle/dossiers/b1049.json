@@ -1,0 +1,89 @@
+{
+ "building": "b1049",
+ "name": "Lorelei Apartments",
+ "osmRef": "way/206049369",
+ "layout": {
+  "xz": [
+   253.2,
+   -330.9
+  ],
+  "heightM": 14.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.0,
+    -17.5
+   ],
+   [
+    -15.0,
+    14.0
+   ],
+   [
+    0.5,
+    14.0
+   ],
+   [
+    0.5,
+    17.0
+   ],
+   [
+    8.0,
+    17.5
+   ],
+   [
+    8.0,
+    14.0
+   ],
+   [
+    15.0,
+    14.0
+   ],
+   [
+    15.0,
+    -1.5
+   ],
+   [
+    3.5,
+    -3.5
+   ],
+   [
+    1.5,
+    -1.0
+   ],
+   [
+    3.0,
+    -9.0
+   ],
+   [
+    -1.0,
+    -9.0
+   ],
+   [
+    -0.5,
+    -11.5
+   ],
+   [
+    2.0,
+    -11.5
+   ],
+   [
+    2.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 770
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lorelei Apartments",
+  "addr:housenumber": "501",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.5
+ }
+}

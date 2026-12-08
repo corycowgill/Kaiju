@@ -1,0 +1,65 @@
+{
+ "building": "b1021",
+ "name": "Seattle & King County Public Health - Downtown Public Health Center",
+ "osmRef": "way/223927918",
+ "layout": {
+  "xz": [
+   5.5,
+   -135.5
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -20.0,
+    -4.5
+   ],
+   [
+    6.5,
+    20.5
+   ],
+   [
+    18.0,
+    7.0
+   ],
+   [
+    -3.0,
+    -10.5
+   ],
+   [
+    0.5,
+    -14.5
+   ],
+   [
+    -1.5,
+    -16.5
+   ],
+   [
+    -5.0,
+    -12.5
+   ],
+   [
+    -9.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 624
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seattle & King County Public Health - Downtown Public Health Center",
+  "addr:housenumber": "2124",
+  "addr:street": "4th Avenue",
+  "building": "government",
+  "height": "15",
+  "building:levels": "4",
+  "start_date": "1952"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0,
+  "osm": 15.0
+ }
+}

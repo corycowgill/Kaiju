@@ -1,0 +1,48 @@
+{
+ "building": "b419",
+ "name": "Chase",
+ "osmRef": "way/223916460",
+ "layout": {
+  "xz": [
+   -130.0,
+   -161.2
+  ],
+  "heightM": 26.0,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -1.5,
+    -22.0
+   ],
+   [
+    -22.0,
+    0.5
+   ],
+   [
+    1.5,
+    22.0
+   ],
+   [
+    22.0,
+    -1.0
+   ]
+  ],
+  "areaM2": 970
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Chase",
+  "addr:housenumber": "2701",
+  "addr:street": "1st Avenue",
+  "building": "yes",
+  "building:levels": "5",
+  "start_date": "1974",
+  "amenity": "bank"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 26.0
+ }
+}

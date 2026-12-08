@@ -1,0 +1,53 @@
+{
+ "building": "b482",
+ "name": "Prefontaine Building",
+ "osmRef": "way/226323031",
+ "layout": {
+  "xz": [
+   197.6,
+   157.4
+  ],
+  "heightM": 24.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.5,
+    -22.0
+   ],
+   [
+    -18.5,
+    -13.0
+   ],
+   [
+    -4.0,
+    -4.0
+   ],
+   [
+    14.0,
+    22.0
+   ],
+   [
+    18.0,
+    22.0
+   ],
+   [
+    18.5,
+    -22.0
+   ]
+  ],
+  "areaM2": 941
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Prefontaine Building",
+  "building": "yes",
+  "building:levels": "6",
+  "start_date": "1909"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.5
+ }
+}

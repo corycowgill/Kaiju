@@ -1,0 +1,72 @@
+{
+ "building": "b1135",
+ "name": "Astra Hotel Seattle",
+ "osmRef": "way/231663371",
+ "layout": {
+  "xz": [
+   86.0,
+   -281.1
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    18.5,
+    0.0
+   ],
+   [
+    1.0,
+    -0.5
+   ],
+   [
+    1.5,
+    -21.5
+   ],
+   [
+    -6.5,
+    -21.5
+   ],
+   [
+    -6.5,
+    -18.5
+   ],
+   [
+    -18.5,
+    -18.5
+   ],
+   [
+    -18.0,
+    19.5
+   ],
+   [
+    8.5,
+    21.0
+   ],
+   [
+    8.5,
+    18.0
+   ],
+   [
+    18.5,
+    18.0
+   ]
+  ],
+  "areaM2": 1110
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Astra Hotel Seattle",
+  "addr:housenumber": "300",
+  "addr:street": "Terry Avenue North",
+  "building": "hotel",
+  "start_date": "2022",
+  "website": "https://astrahotelseattle.com",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "building": "b698",
+ "name": "Thunderbird Apartments",
+ "osmRef": "way/206049341",
+ "layout": {
+  "xz": [
+   272.5,
+   -285.0
+  ],
+  "heightM": 20.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -12.0,
+    4.5
+   ],
+   [
+    -12.0,
+    6.5
+   ],
+   [
+    -3.0,
+    6.0
+   ],
+   [
+    -3.0,
+    4.5
+   ],
+   [
+    15.5,
+    6.0
+   ],
+   [
+    15.0,
+    -6.5
+   ],
+   [
+    -15.5,
+    -6.5
+   ],
+   [
+    -15.5,
+    4.5
+   ]
+  ],
+  "areaM2": 368
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Thunderbird Apartments",
+  "addr:housenumber": "315",
+  "addr:street": "Belmont Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.0
+ }
+}

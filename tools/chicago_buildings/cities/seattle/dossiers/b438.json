@@ -1,0 +1,49 @@
+{
+ "building": "b438",
+ "name": "Belvedere Vista Apartments",
+ "osmRef": "way/206051305",
+ "layout": {
+  "xz": [
+   224.4,
+   -186.7
+  ],
+  "heightM": 25.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    15.5,
+    -6.0
+   ],
+   [
+    15.0,
+    -9.5
+   ],
+   [
+    -15.0,
+    -9.5
+   ],
+   [
+    -15.0,
+    7.0
+   ],
+   [
+    -9.5,
+    9.5
+   ]
+  ],
+  "areaM2": 378
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Belvedere Vista Apartments",
+  "building": "apartments",
+  "building:levels": "4",
+  "start_date": "1914"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.5
+ }
+}

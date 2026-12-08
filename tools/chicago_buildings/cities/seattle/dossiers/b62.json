@@ -1,0 +1,333 @@
+{
+ "building": "b62",
+ "name": "Amazon.com Blackfoot",
+ "osmRef": "way/203321142",
+ "layout": {
+  "xz": [
+   98.4,
+   -159.2
+  ],
+  "heightM": 150.5,
+  "levels": 42,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.0,
+    -36.0
+   ],
+   [
+    -37.5,
+    -12.0
+   ],
+   [
+    -34.0,
+    -9.0
+   ],
+   [
+    -36.5,
+    -6.5
+   ],
+   [
+    -21.0,
+    7.5
+   ],
+   [
+    -18.0,
+    4.5
+   ],
+   [
+    -11.0,
+    10.5
+   ],
+   [
+    -13.5,
+    13.5
+   ],
+   [
+    2.0,
+    27.5
+   ],
+   [
+    4.5,
+    25.5
+   ],
+   [
+    16.0,
+    36.0
+   ],
+   [
+    37.5,
+    12.5
+   ],
+   [
+    28.5,
+    5.0
+   ],
+   [
+    30.5,
+    3.0
+   ],
+   [
+    26.5,
+    -0.5
+   ],
+   [
+    28.0,
+    -1.5
+   ],
+   [
+    12.5,
+    -15.5
+   ],
+   [
+    11.0,
+    -14.5
+   ],
+   [
+    -10.5,
+    -35.5
+   ],
+   [
+    -12.5,
+    -33.5
+   ]
+  ],
+  "areaM2": 2611
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Amazon.com Blackfoot",
+  "alt_name": "SEA33",
+  "addr:housenumber": "1918",
+  "addr:street": "8th Avenue",
+  "building": "office",
+  "height": "150",
+  "building:levels": "36",
+  "start_date": "2009",
+  "wikidata": "Q4560484",
+  "wikipedia": "en:1918 Eighth Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/417967820",
+   "poly": [
+    [
+     4.98,
+     16.89
+    ],
+    [
+     20.14,
+     -0.45
+    ],
+    [
+     -8.27,
+     -25.12
+    ],
+    [
+     -23.42,
+     -7.78
+    ]
+   ],
+   "top": 150.0,
+   "min": 0.0,
+   "areaM2": 866
+  },
+  {
+   "osm": "way/417967818",
+   "poly": [
+    [
+     25.85,
+     -0.72
+    ],
+    [
+     4.57,
+     23.61
+    ],
+    [
+     3.38,
+     24.97
+    ],
+    [
+     -10.57,
+     12.86
+    ],
+    [
+     -9.38,
+     11.51
+    ],
+    [
+     -13.09,
+     8.25
+    ],
+    [
+     -16.86,
+     5.0
+    ],
+    [
+     -18.05,
+     6.36
+    ],
+    [
+     -31.76,
+     -5.55
+    ],
+    [
+     -30.57,
+     -6.91
+    ],
+    [
+     -9.28,
+     -31.25
+    ],
+    [
+     -8.07,
+     -32.64
+    ],
+    [
+     5.63,
+     -20.75
+    ],
+    [
+     4.41,
+     -19.36
+    ],
+    [
+     11.94,
+     -12.81
+    ],
+    [
+     13.11,
+     -14.14
+    ],
+    [
+     27.01,
+     -2.06
+    ]
+   ],
+   "top": 146.0,
+   "min": 0.0,
+   "areaM2": 1637
+  },
+  {
+   "osm": "way/417967817",
+   "poly": [
+    [
+     4.57,
+     23.61
+    ],
+    [
+     7.17,
+     25.88
+    ],
+    [
+     28.46,
+     1.53
+    ],
+    [
+     25.85,
+     -0.72
+    ],
+    [
+     11.94,
+     -12.81
+    ],
+    [
+     4.41,
+     -19.36
+    ],
+    [
+     -9.28,
+     -31.25
+    ],
+    [
+     -11.92,
+     -33.55
+    ],
+    [
+     -33.21,
+     -9.2
+    ],
+    [
+     -30.57,
+     -6.91
+    ],
+    [
+     -16.86,
+     5.0
+    ],
+    [
+     -13.09,
+     8.25
+    ],
+    [
+     -9.38,
+     11.51
+    ]
+   ],
+   "top": 134.0,
+   "min": 0.0,
+   "areaM2": 1730
+  },
+  {
+   "osm": "way/417967819",
+   "poly": [
+    [
+     7.17,
+     25.88
+    ],
+    [
+     28.46,
+     1.53
+    ],
+    [
+     38.15,
+     9.96
+    ],
+    [
+     16.87,
+     34.31
+    ]
+   ],
+   "top": 4.0,
+   "min": 0.0,
+   "areaM2": 416
+  }
+ ],
+ "partsCoverage": 1.78,
+ "partsTopM": 150.0,
+ "wikidata": {
+  "id": "Q4560484",
+  "label": "1918 Eighth Avenue",
+  "description": "building in Washington, United States",
+  "floors": [
+   36
+  ],
+  "year": "2009",
+  "architect": [
+   "NBBJ"
+  ],
+  "images": [
+   "1918 Eighth Avenue (Seattle, Washington).jpg"
+  ],
+  "commonsCategory": "1918 Eighth Avenue",
+  "enwiki": "1918 Eighth Avenue"
+ },
+ "wikipedia": {
+  "title": "1918 Eighth Avenue",
+  "infoboxImage": "1918 Eighth Avenue (Seattle, Washington).jpg",
+  "infobox": {
+   "architect": "NBBJ",
+   "floor_count": "36",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 36",
+   "completion_date": "2009"
+  },
+  "lead": "1918 Eighth Avenue is a skyscraper in the Denny Regrade neighborhood of Seattle, in the U.S. state of Washington. It was completed in 2009 and has 36 floors, consisting mostly of office space. On August 25, 2008, the tower gained its first tenant, law firm Hagens Berman Sobol Shapiro. The firm leased of the building. The building was developed by Schnitzer West, LLC and is now owned by an affiliate of JPMorgan Chase, which purchased it for $350 million after Schnitzer put it up for sale in May 2011, shortly after Amazon.com signed a long-term lease for more than two thirds of the office space."
+ },
+ "heights": {
+  "layout": 150.5,
+  "osm": 150.0,
+  "parts": 150.0
+ }
+}

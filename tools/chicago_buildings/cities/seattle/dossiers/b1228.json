@@ -1,0 +1,115 @@
+{
+ "building": "b1228",
+ "name": "Union Manor;Union Arms",
+ "osmRef": "way/236754239",
+ "layout": {
+  "xz": [
+   279.4,
+   -106.1
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -31.0,
+    -7.5
+   ],
+   [
+    -30.5,
+    23.0
+   ],
+   [
+    31.0,
+    22.5
+   ],
+   [
+    29.0,
+    -22.5
+   ],
+   [
+    12.0,
+    -23.0
+   ],
+   [
+    11.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 2120
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Union Manor;Union Arms",
+  "addr:housenumber": "604",
+  "addr:street": "East Union Street",
+  "building": "yes",
+  "start_date": "1925",
+  "building:material": "brick"
+ },
+ "parts": [
+  {
+   "osm": "way/568586004",
+   "poly": [
+    [
+     -13.94,
+     -8.87
+    ],
+    [
+     -13.85,
+     3.19
+    ],
+    [
+     -15.57,
+     3.2
+    ],
+    [
+     -15.56,
+     5.34
+    ],
+    [
+     16.23,
+     5.12
+    ],
+    [
+     16.21,
+     2.98
+    ],
+    [
+     14.47,
+     2.99
+    ],
+    [
+     14.38,
+     -9.07
+    ],
+    [
+     30.58,
+     -9.19
+    ],
+    [
+     30.81,
+     22.25
+    ],
+    [
+     -30.01,
+     22.7
+    ],
+    [
+     -30.24,
+     -8.75
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 1503
+  }
+ ],
+ "partsCoverage": 0.71,
+ "partsTopM": 14.4,
+ "heights": {
+  "layout": 13.0,
+  "parts": 14.4
+ }
+}

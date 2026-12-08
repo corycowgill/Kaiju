@@ -1,0 +1,107 @@
+{
+ "building": "b471",
+ "name": "Ava Capitol Hill",
+ "osmRef": "way/363193927",
+ "layout": {
+  "xz": [
+   279.0,
+   -137.0
+  ],
+  "heightM": 25.0,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -32.0,
+    -50.5
+   ],
+   [
+    -30.5,
+    -45.5
+   ],
+   [
+    -32.0,
+    -21.0
+   ],
+   [
+    -28.5,
+    -18.0
+   ],
+   [
+    -30.5,
+    -15.5
+   ],
+   [
+    -30.5,
+    -8.0
+   ],
+   [
+    -27.5,
+    -7.0
+   ],
+   [
+    -27.0,
+    17.5
+   ],
+   [
+    -29.0,
+    20.5
+   ],
+   [
+    -30.0,
+    51.5
+   ],
+   [
+    32.5,
+    51.5
+   ],
+   [
+    32.5,
+    7.5
+   ],
+   [
+    27.5,
+    8.5
+   ],
+   [
+    25.0,
+    6.5
+   ],
+   [
+    26.5,
+    5.0
+   ],
+   [
+    30.0,
+    5.5
+   ],
+   [
+    31.5,
+    1.0
+   ],
+   [
+    30.0,
+    -25.0
+   ],
+   [
+    31.0,
+    -51.5
+   ]
+  ],
+  "areaM2": 6234
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Ava Capitol Hill",
+  "addr:housenumber": "1530",
+  "addr:street": "Belmont Avenue",
+  "building": "apartments",
+  "building:levels": "7",
+  "start_date": "2016"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.0
+ }
+}

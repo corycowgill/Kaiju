@@ -1,0 +1,77 @@
+{
+ "building": "b1466",
+ "name": "The Scandia",
+ "osmRef": "way/206047745",
+ "layout": {
+  "xz": [
+   254.4,
+   -251.2
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    13.5,
+    -14.5
+   ],
+   [
+    7.0,
+    -14.5
+   ],
+   [
+    7.0,
+    -11.0
+   ],
+   [
+    -1.0,
+    -11.0
+   ],
+   [
+    -1.0,
+    -15.0
+   ],
+   [
+    -12.5,
+    -15.0
+   ],
+   [
+    -12.0,
+    -10.5
+   ],
+   [
+    -7.5,
+    -10.5
+   ],
+   [
+    -7.5,
+    5.0
+   ],
+   [
+    -12.5,
+    5.0
+   ],
+   [
+    -14.0,
+    15.0
+   ],
+   [
+    13.5,
+    14.5
+   ]
+  ],
+  "areaM2": 667
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Scandia",
+  "addr:housenumber": "205",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

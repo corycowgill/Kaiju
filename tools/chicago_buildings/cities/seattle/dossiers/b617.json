@@ -1,0 +1,45 @@
+{
+ "building": "b617",
+ "name": "Heritage Building",
+ "osmRef": "way/226324185",
+ "layout": {
+  "xz": [
+   131.0,
+   212.2
+  ],
+  "heightM": 21.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    -18.5
+   ],
+   [
+    -17.0,
+    18.5
+   ],
+   [
+    17.5,
+    18.5
+   ],
+   [
+    17.5,
+    -19.0
+   ]
+  ],
+  "areaM2": 1294
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Heritage Building",
+  "building": "yes",
+  "building:levels": "5",
+  "start_date": "1904"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 21.5
+ }
+}

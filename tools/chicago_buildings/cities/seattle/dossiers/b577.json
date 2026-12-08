@@ -1,0 +1,46 @@
+{
+ "building": "b577",
+ "name": "Bellevue Place",
+ "osmRef": "way/206048458",
+ "layout": {
+  "xz": [
+   231.9,
+   -205.1
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    11.5,
+    -11.0
+   ],
+   [
+    -11.5,
+    -11.5
+   ],
+   [
+    -11.5,
+    11.0
+   ],
+   [
+    11.0,
+    11.0
+   ]
+  ],
+  "areaM2": 506
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bellevue Place",
+  "addr:housenumber": "1717",
+  "addr:street": "Bellevue Avenue",
+  "building": "apartments",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.0
+ }
+}

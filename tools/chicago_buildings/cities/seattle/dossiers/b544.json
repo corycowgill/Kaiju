@@ -1,0 +1,47 @@
+{
+ "building": "b544",
+ "name": "Rosen Building",
+ "osmRef": "way/231658299",
+ "layout": {
+  "xz": [
+   75.0,
+   -332.8
+  ],
+  "heightM": 23.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    -19.5
+   ],
+   [
+    -18.5,
+    18.0
+   ],
+   [
+    17.5,
+    19.0
+   ],
+   [
+    18.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 1341
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Rosen Building",
+  "addr:housenumber": "960",
+  "addr:street": "Republican Street",
+  "building": "yes",
+  "building:levels": "3",
+  "start_date": "1928"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.0
+ }
+}

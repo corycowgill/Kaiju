@@ -1,0 +1,61 @@
+{
+ "building": "b319",
+ "name": "",
+ "osmRef": "way/174393233",
+ "layout": {
+  "xz": [
+   167.5,
+   -343.9
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    19.0,
+    22.5
+   ],
+   [
+    19.0,
+    10.0
+   ],
+   [
+    7.5,
+    10.0
+   ],
+   [
+    5.5,
+    -2.0
+   ],
+   [
+    19.0,
+    -2.0
+   ],
+   [
+    18.5,
+    -22.5
+   ],
+   [
+    -18.5,
+    -22.0
+   ],
+   [
+    -18.0,
+    22.5
+   ]
+  ],
+  "areaM2": 1512
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "528",
+  "addr:street": "Pontius Avenue North",
+  "building": "yes",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

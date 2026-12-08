@@ -1,0 +1,61 @@
+{
+ "building": "b1323",
+ "name": "Rialto Court",
+ "osmRef": "way/206051256",
+ "layout": {
+  "xz": [
+   281.8,
+   -194.2
+  ],
+  "heightM": 12.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -16.5,
+    -17.5
+   ],
+   [
+    -14.5,
+    3.5
+   ],
+   [
+    2.5,
+    5.0
+   ],
+   [
+    1.0,
+    7.0
+   ],
+   [
+    -14.5,
+    7.0
+   ],
+   [
+    -14.5,
+    17.5
+   ],
+   [
+    14.5,
+    18.0
+   ],
+   [
+    16.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 1032
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Rialto Court",
+  "addr:housenumber": "1729",
+  "addr:street": "Boylston Avenue",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

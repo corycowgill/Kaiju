@@ -1,0 +1,47 @@
+{
+ "building": "b1103",
+ "name": "Stockbridge",
+ "osmRef": "way/236755661",
+ "layout": {
+  "xz": [
+   225.8,
+   -86.4
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    25.0,
+    5.5
+   ],
+   [
+    6.0,
+    -25.5
+   ],
+   [
+    -26.0,
+    -6.0
+   ],
+   [
+    -6.0,
+    25.5
+   ]
+  ],
+  "areaM2": 1370
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Stockbridge",
+  "addr:housenumber": "1330",
+  "addr:street": "Boren Avenue",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "1925"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "building": "b885",
+ "name": "Sovereign",
+ "osmRef": "way/236754238",
+ "layout": {
+  "xz": [
+   219.4,
+   -73.8
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    2.5,
+    -23.5
+   ],
+   [
+    -22.0,
+    -7.0
+   ],
+   [
+    -3.5,
+    21.5
+   ],
+   [
+    3.5,
+    17.0
+   ],
+   [
+    5.0,
+    19.0
+   ],
+   [
+    22.5,
+    8.0
+   ]
+  ],
+  "areaM2": 1061
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Sovereign",
+  "building": "yes",
+  "start_date": "1925"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0
+ }
+}

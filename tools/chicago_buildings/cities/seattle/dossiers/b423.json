@@ -1,0 +1,48 @@
+{
+ "building": "b423",
+ "name": "Seattle Vault",
+ "osmRef": "way/223937022",
+ "layout": {
+  "xz": [
+   152.4,
+   -164.8
+  ],
+  "heightM": 26.0,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    29.5,
+    1.5
+   ],
+   [
+    -4.5,
+    -28.5
+   ],
+   [
+    -28.5,
+    -1.0
+   ],
+   [
+    5.5,
+    29.0
+   ]
+  ],
+  "areaM2": 1655
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seattle Vault",
+  "addr:housenumber": "1800",
+  "addr:street": "Terry Avenue",
+  "building": "yes",
+  "building:levels": "5",
+  "start_date": "1964",
+  "website": "https://www.storagepartners.com/self-storage/seattle-wa-98101"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 26.0
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "building": "b415",
+ "name": "Capitol Steps Apartments and Executive Suites",
+ "osmRef": "way/206051251",
+ "layout": {
+  "xz": [
+   227.9,
+   -169.9
+  ],
+  "heightM": 26.0,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -32.5,
+    -15.5
+   ],
+   [
+    -32.5,
+    -0.5
+   ],
+   [
+    -26.5,
+    -0.5
+   ],
+   [
+    -26.5,
+    -2.0
+   ],
+   [
+    -23.0,
+    -2.5
+   ],
+   [
+    3.0,
+    -2.0
+   ],
+   [
+    3.0,
+    9.0
+   ],
+   [
+    25.0,
+    9.5
+   ],
+   [
+    28.5,
+    10.5
+   ],
+   [
+    28.5,
+    12.5
+   ],
+   [
+    26.5,
+    12.5
+   ],
+   [
+    26.5,
+    15.5
+   ],
+   [
+    32.5,
+    15.5
+   ],
+   [
+    32.5,
+    -14.5
+   ],
+   [
+    26.5,
+    -14.5
+   ],
+   [
+    25.0,
+    -12.5
+   ],
+   [
+    4.5,
+    -13.0
+   ],
+   [
+    4.5,
+    -14.5
+   ]
+  ],
+  "areaM2": 1161
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Capitol Steps Apartments and Executive Suites",
+  "addr:housenumber": "1633",
+  "addr:street": "Bellevue Avenue",
+  "building": "apartments",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 26.0
+ }
+}

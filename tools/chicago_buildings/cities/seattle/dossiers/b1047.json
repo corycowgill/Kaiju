@@ -1,0 +1,54 @@
+{
+ "building": "b1047",
+ "name": "Winchester Apartments",
+ "osmRef": "way/206048376",
+ "layout": {
+  "xz": [
+   282.9,
+   -217.2
+  ],
+  "heightM": 14.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -8.5,
+    -15.0
+   ],
+   [
+    -8.5,
+    -8.0
+   ],
+   [
+    -5.5,
+    -8.0
+   ],
+   [
+    -5.5,
+    14.5
+   ],
+   [
+    9.0,
+    14.5
+   ],
+   [
+    9.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 449
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Winchester Apartments",
+  "addr:housenumber": "605",
+  "addr:street": "East Denny Way",
+  "building": "apartments",
+  "building:material": "brick"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.5
+ }
+}

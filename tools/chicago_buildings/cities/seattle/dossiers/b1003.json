@@ -1,0 +1,77 @@
+{
+ "building": "b1003",
+ "name": "Diller Building",
+ "osmRef": "way/232079820",
+ "layout": {
+  "xz": [
+   72.2,
+   37.5
+  ],
+  "heightM": 15.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    8.0,
+    -20.0
+   ],
+   [
+    -20.5,
+    -2.5
+   ],
+   [
+    -7.5,
+    19.0
+   ],
+   [
+    21.0,
+    2.0
+   ]
+  ],
+  "areaM2": 844
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Diller Building",
+  "old_name": "The Diller Hotel",
+  "building": "yes",
+  "height": "15",
+  "building:levels": "4",
+  "start_date": "1889",
+  "building:material": "brick",
+  "wikidata": "Q7730193",
+  "wikipedia": "en:The Diller Hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7730193",
+  "label": "The Diller Hotel",
+  "description": "building in Seattle, Washington",
+  "year": "1890",
+  "images": [
+   "Seattle - Hotel Diller 1909.jpg"
+  ],
+  "commonsCategory": "Diller Hotel Building, Seattle",
+  "enwiki": "The Diller Hotel"
+ },
+ "wikipedia": {
+  "title": "The Diller Hotel",
+  "infoboxImage": "Seattle - Hotel Diller 1909.jpg",
+  "infobox": {
+   "architect": "Louis L. Mendel",
+   "architecture_firm": "| structural_engineer =",
+   "architectural_style": "| structural_system =",
+   "floor_count": "| floor_area =",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| other_dimensions =",
+   "completion_date": "| opened_date = June 6, 1890"
+  },
+  "lead": "The Diller Hotel is a former hotel building in downtown Seattle, Washington. In the early 1900s, it was known as one of Seattle's few luxury hotels. This historic building is located at the corner of First Avenue and University Street, across from the Seattle Art Museum, and is one of the few remaining buildings left from the 1890s, a period of reconstruction and commercial development after the area was destroyed by the fire of 1889. The hotel was owned by Leonard Diller (1839–1901) and family and was designed by architect Louis L. Mendel. The building is now home to The Diller Room, a craft cocktail bar housed in the former hotel lobby."
+ },
+ "heights": {
+  "layout": 15.5,
+  "osm": 15.0
+ }
+}

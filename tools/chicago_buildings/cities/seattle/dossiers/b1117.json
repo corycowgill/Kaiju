@@ -1,0 +1,64 @@
+{
+ "building": "b1117",
+ "name": "The Oleta",
+ "osmRef": "way/206048452",
+ "layout": {
+  "xz": [
+   241.9,
+   -218.6
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.5,
+    -9.5
+   ],
+   [
+    -16.5,
+    8.5
+   ],
+   [
+    -7.0,
+    8.5
+   ],
+   [
+    -7.0,
+    6.0
+   ],
+   [
+    6.5,
+    6.0
+   ],
+   [
+    6.5,
+    9.0
+   ],
+   [
+    16.0,
+    9.0
+   ],
+   [
+    16.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 552
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Oleta",
+  "addr:housenumber": "1816",
+  "addr:street": "Bellevue Avenue",
+  "building": "apartments",
+  "building:levels": "4",
+  "start_date": "1910",
+  "website": "https://communityrootshousing.org/building/oleta/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

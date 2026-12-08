@@ -1,0 +1,112 @@
+{
+ "building": "b916",
+ "name": "Griffis Belltown",
+ "osmRef": "way/223920786",
+ "layout": {
+  "xz": [
+   -109.1,
+   -106.4
+  ],
+  "heightM": 16.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -40.0,
+    -10.5
+   ],
+   [
+    15.5,
+    38.0
+   ],
+   [
+    39.5,
+    12.0
+   ],
+   [
+    40.0,
+    10.5
+   ],
+   [
+    20.5,
+    -7.0
+   ],
+   [
+    16.0,
+    -3.5
+   ],
+   [
+    17.5,
+    0.0
+   ],
+   [
+    11.0,
+    8.0
+   ],
+   [
+    7.5,
+    4.0
+   ],
+   [
+    10.5,
+    0.5
+   ],
+   [
+    8.5,
+    -4.5
+   ],
+   [
+    3.0,
+    -9.5
+   ],
+   [
+    -2.5,
+    -10.5
+   ],
+   [
+    -12.0,
+    -3.0
+   ],
+   [
+    -14.0,
+    -5.0
+   ],
+   [
+    -2.0,
+    -20.5
+   ],
+   [
+    1.0,
+    -19.5
+   ],
+   [
+    -1.0,
+    -21.0
+   ],
+   [
+    1.5,
+    -23.0
+   ],
+   [
+    -15.5,
+    -38.0
+   ]
+  ],
+  "areaM2": 2370
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Griffis Belltown",
+  "addr:housenumber": "2400",
+  "addr:street": "Elliott Avenue",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "1990",
+  "website": "https://griffisresidential.com/property/belltown/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

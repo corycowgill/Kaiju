@@ -1,0 +1,53 @@
+{
+ "building": "b119",
+ "name": "Hilton Motif Seattle",
+ "osmRef": "way/232078049",
+ "layout": {
+  "xz": [
+   104.2,
+   -33.2
+  ],
+  "heightM": 82.0,
+  "levels": 23,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -22.0,
+    -7.5
+   ],
+   [
+    -3.0,
+    23.0
+   ],
+   [
+    22.0,
+    7.5
+   ],
+   [
+    2.5,
+    -23.0
+   ]
+  ],
+  "areaM2": 1053
+ },
+ "podiums": [
+  "b476"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hilton Motif Seattle",
+  "addr:housenumber": "1415",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "height": "81",
+  "building:levels": "20",
+  "start_date": "1973",
+  "website": "https://www.hilton.com/en/hotels/seamfhh-hilton-motif-seattle/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 82.0,
+  "osm": 81.0
+ }
+}

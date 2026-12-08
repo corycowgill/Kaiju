@@ -1,0 +1,79 @@
+{
+ "building": "b1046",
+ "name": "Carlton",
+ "osmRef": "way/231658296",
+ "layout": {
+  "xz": [
+   156.6,
+   -354.4
+  ],
+  "heightM": 14.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.5,
+    9.5
+   ],
+   [
+    18.5,
+    9.5
+   ],
+   [
+    18.5,
+    -9.0
+   ],
+   [
+    11.5,
+    -9.0
+   ],
+   [
+    11.5,
+    -4.0
+   ],
+   [
+    5.5,
+    -4.0
+   ],
+   [
+    5.5,
+    -9.0
+   ],
+   [
+    -1.5,
+    -9.0
+   ],
+   [
+    -1.5,
+    -4.0
+   ],
+   [
+    -7.5,
+    -3.5
+   ],
+   [
+    -7.5,
+    -9.0
+   ],
+   [
+    -18.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 623
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Carlton",
+  "addr:housenumber": "603",
+  "addr:street": "Pontius Avenue North",
+  "building": "apartments",
+  "building:levels": "3",
+  "website": "https://www.redsidepartners.com/property/carlton/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.5
+ }
+}

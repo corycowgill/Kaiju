@@ -1,0 +1,60 @@
+{
+ "building": "b951",
+ "name": "New Central Building",
+ "osmRef": "way/235386619",
+ "layout": {
+  "xz": [
+   268.0,
+   251.6
+  ],
+  "heightM": 16.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -19.5,
+    -28.0
+   ],
+   [
+    -19.0,
+    28.0
+   ],
+   [
+    18.0,
+    28.0
+   ],
+   [
+    18.0,
+    9.5
+   ],
+   [
+    -8.5,
+    9.5
+   ],
+   [
+    -8.5,
+    7.0
+   ],
+   [
+    18.5,
+    7.0
+   ],
+   [
+    19.0,
+    -28.0
+   ]
+  ],
+  "areaM2": 2046
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "New Central Building",
+  "building": "yes",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "building": "b670",
+ "name": "Archdiocesan Offices",
+ "osmRef": "way/236757193",
+ "layout": {
+  "xz": [
+   258.7,
+   40.7
+  ],
+  "heightM": 20.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -21.0,
+    -2.5
+   ],
+   [
+    -11.5,
+    12.5
+   ],
+   [
+    -7.5,
+    12.0
+   ],
+   [
+    -9.5,
+    15.5
+   ],
+   [
+    -8.5,
+    19.5
+   ],
+   [
+    -3.5,
+    25.0
+   ],
+   [
+    25.0,
+    8.5
+   ],
+   [
+    3.5,
+    -26.5
+   ],
+   [
+    -6.0,
+    -20.5
+   ],
+   [
+    -3.0,
+    -13.5
+   ]
+  ],
+  "areaM2": 1185
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Archdiocesan Offices",
+  "addr:housenumber": "725",
+  "addr:street": "9th Avenue",
+  "building": "yes",
+  "building:use": "religious"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5
+ }
+}

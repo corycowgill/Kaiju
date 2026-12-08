@@ -1,0 +1,45 @@
+{
+ "building": "b1290",
+ "name": "Sheffield",
+ "osmRef": "way/206082374",
+ "layout": {
+  "xz": [
+   288.6,
+   -359.1
+  ],
+  "heightM": 12.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    9.0,
+    31.0
+   ],
+   [
+    9.5,
+    -30.5
+   ],
+   [
+    -9.0,
+    -30.5
+   ],
+   [
+    -10.0,
+    30.0
+   ]
+  ],
+  "areaM2": 1144
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Sheffield",
+  "addr:housenumber": "605",
+  "addr:street": "Boylston Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.5
+ }
+}

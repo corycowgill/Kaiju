@@ -1,0 +1,47 @@
+{
+ "building": "b564",
+ "name": "Haight Building",
+ "osmRef": "way/232079585",
+ "layout": {
+  "xz": [
+   47.8,
+   -39.4
+  ],
+  "heightM": 22.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -10.5,
+    17.0
+   ],
+   [
+    18.0,
+    -1.5
+   ],
+   [
+    11.0,
+    -17.0
+   ],
+   [
+    -19.5,
+    2.0
+   ]
+  ],
+  "areaM2": 600
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Haight Building",
+  "addr:housenumber": "211",
+  "addr:street": "Pine Street",
+  "building": "apartments",
+  "building:levels": "7",
+  "start_date": "1909"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.5
+ }
+}

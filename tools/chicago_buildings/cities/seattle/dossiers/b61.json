@@ -1,0 +1,450 @@
+{
+ "building": "b61",
+ "name": "Amazon.com re:Invent",
+ "osmRef": "way/584763258",
+ "layout": {
+  "xz": [
+   56.9,
+   -176.9
+  ],
+  "heightM": 158.0,
+  "levels": 44,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    12.0,
+    -30.0
+   ],
+   [
+    10.0,
+    -29.5
+   ],
+   [
+    9.5,
+    -32.5
+   ],
+   [
+    1.0,
+    -31.5
+   ],
+   [
+    1.0,
+    -28.5
+   ],
+   [
+    -24.0,
+    -27.0
+   ],
+   [
+    -23.0,
+    -21.5
+   ],
+   [
+    -27.5,
+    -21.0
+   ],
+   [
+    -36.5,
+    -29.0
+   ],
+   [
+    -38.5,
+    -26.5
+   ],
+   [
+    -31.5,
+    -20.5
+   ],
+   [
+    -33.5,
+    -20.0
+   ],
+   [
+    -33.0,
+    -16.5
+   ],
+   [
+    -36.0,
+    -16.5
+   ],
+   [
+    -35.0,
+    -7.5
+   ],
+   [
+    -31.5,
+    -7.5
+   ],
+   [
+    -35.5,
+    -5.0
+   ],
+   [
+    -31.0,
+    24.5
+   ],
+   [
+    -22.0,
+    26.0
+   ],
+   [
+    -21.0,
+    33.0
+   ],
+   [
+    20.0,
+    26.5
+   ],
+   [
+    21.5,
+    30.0
+   ],
+   [
+    37.5,
+    12.0
+   ],
+   [
+    34.0,
+    -13.0
+   ],
+   [
+    31.5,
+    -12.5
+   ],
+   [
+    31.0,
+    -15.0
+   ],
+   [
+    34.0,
+    -15.5
+   ],
+   [
+    21.0,
+    -27.0
+   ],
+   [
+    12.5,
+    -27.0
+   ]
+  ],
+  "areaM2": 3709
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Amazon.com re:Invent",
+  "old_name": "Amazon Tower III",
+  "addr:housenumber": "2121",
+  "addr:street": "8th Avenue",
+  "building": "office",
+  "height": "158",
+  "building:levels": "38",
+  "start_date": "2019",
+  "wikidata": "Q65052357",
+  "wikipedia": "en:Re:Invent"
+ },
+ "parts": [
+  {
+   "osm": "way/584763252",
+   "poly": [
+    [
+     18.32,
+     -22.38
+    ],
+    [
+     18.32,
+     -17.6
+    ],
+    [
+     18.38,
+     23.56
+    ],
+    [
+     18.39,
+     28.38
+    ],
+    [
+     -22.2,
+     28.44
+    ],
+    [
+     -23.07,
+     28.44
+    ],
+    [
+     -23.07,
+     24.46
+    ],
+    [
+     -23.08,
+     23.4
+    ],
+    [
+     -23.13,
+     -17.6
+    ],
+    [
+     -23.14,
+     -22.33
+    ],
+    [
+     10.68,
+     -22.37
+    ]
+   ],
+   "top": 152.3,
+   "min": 0.0,
+   "areaM2": 2104,
+   "colour": "#375055",
+   "material": "glass"
+  },
+  {
+   "osm": "way/584763248",
+   "poly": [
+    [
+     -23.13,
+     -17.6
+    ],
+    [
+     -23.08,
+     23.4
+    ],
+    [
+     -27.9,
+     23.41
+    ],
+    [
+     -27.96,
+     -17.59
+    ]
+   ],
+   "top": 129.6,
+   "min": 0.0,
+   "areaM2": 198,
+   "colour": "#375055",
+   "material": "glass"
+  },
+  {
+   "osm": "way/584763247",
+   "poly": [
+    [
+     18.32,
+     -17.6
+    ],
+    [
+     18.38,
+     23.56
+    ],
+    [
+     22.53,
+     23.56
+    ],
+    [
+     22.47,
+     -17.6
+    ]
+   ],
+   "top": 122.4,
+   "min": 0.0,
+   "areaM2": 171,
+   "colour": "#375055",
+   "material": "glass"
+  },
+  {
+   "osm": "way/584763245",
+   "poly": [
+    [
+     10.68,
+     -22.37
+    ],
+    [
+     9.67,
+     -29.96
+    ],
+    [
+     -0.42,
+     -28.61
+    ],
+    [
+     -0.58,
+     -29.86
+    ],
+    [
+     -19.12,
+     -27.39
+    ],
+    [
+     -18.63,
+     -23.75
+    ],
+    [
+     -29.7,
+     -22.28
+    ],
+    [
+     -33.94,
+     -21.72
+    ],
+    [
+     -36.0,
+     -21.44
+    ],
+    [
+     -29.73,
+     25.34
+    ],
+    [
+     -23.07,
+     24.46
+    ],
+    [
+     -23.08,
+     23.4
+    ],
+    [
+     -27.9,
+     23.41
+    ],
+    [
+     -27.96,
+     -17.59
+    ],
+    [
+     -23.13,
+     -17.6
+    ],
+    [
+     -23.14,
+     -22.33
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 461,
+   "colour": "#375055",
+   "material": "glass"
+  },
+  {
+   "osm": "way/584763250",
+   "poly": [
+    [
+     -21.51,
+     33.65
+    ],
+    [
+     -22.2,
+     28.44
+    ],
+    [
+     18.39,
+     28.38
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 106,
+   "colour": "#375055",
+   "material": "glass"
+  },
+  {
+   "osm": "way/584763251",
+   "poly": [
+    [
+     18.32,
+     -22.38
+    ],
+    [
+     18.32,
+     -17.6
+    ],
+    [
+     22.47,
+     -17.6
+    ],
+    [
+     22.53,
+     23.56
+    ],
+    [
+     18.38,
+     23.56
+    ],
+    [
+     18.39,
+     28.38
+    ],
+    [
+     33.56,
+     11.56
+    ],
+    [
+     30.54,
+     -11.84
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 342,
+   "colour": "#375055",
+   "material": "glass"
+  },
+  {
+   "osm": "way/584763254",
+   "poly": [
+    [
+     -39.72,
+     -30.78
+    ],
+    [
+     -41.6,
+     -28.61
+    ],
+    [
+     -33.94,
+     -21.72
+    ],
+    [
+     -29.7,
+     -22.28
+    ]
+   ],
+   "top": 10.8,
+   "min": 7.2,
+   "areaM2": 36,
+   "colour": "#375055",
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.91,
+ "partsTopM": 152.3,
+ "wikidata": {
+  "id": "Q65052357",
+  "label": "Re:Invent",
+  "description": "building",
+  "images": [
+   "AmazonTowers1-3.jpg"
+  ],
+  "commonsCategory": "ReInvent",
+  "enwiki": "Re:Invent"
+ },
+ "wikipedia": {
+  "title": "Re:Invent",
+  "infoboxImage": "AmazonTowers1-3.jpg",
+  "infobox": {
+   "architect": "| architecture_firm = NBBJ",
+   "architecture_firm": "NBBJ",
+   "architectural_style": "| classification =",
+   "floor_count": "37",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "material": "| size ="
+  },
+  "lead": "re:Invent is a 37-story high-rise office building on the Amazon headquarters campus in Seattle, Washington, United States. It opened in 2019 and houses 5,000 employees as one of three major high-rise towers on Amazon's campus in the Denny Triangle neighborhood north of Downtown Seattle."
+ },
+ "heights": {
+  "layout": 158.0,
+  "osm": 158.0,
+  "parts": 152.3
+ }
+}

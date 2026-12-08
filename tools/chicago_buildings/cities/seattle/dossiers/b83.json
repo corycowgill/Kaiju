@@ -1,0 +1,79 @@
+{
+ "building": "b83",
+ "name": "Westin Building",
+ "osmRef": "way/223928497",
+ "layout": {
+  "xz": [
+   54.6,
+   -130.2
+  ],
+  "heightM": 123.5,
+  "levels": 34,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -24.5,
+    0.5
+   ],
+   [
+    3.5,
+    24.5
+   ],
+   [
+    25.0,
+    0.0
+   ],
+   [
+    -2.0,
+    -24.0
+   ]
+  ],
+  "areaM2": 1202
+ },
+ "podiums": [
+  "b289"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Westin Building",
+  "addr:housenumber": "2001",
+  "addr:street": "6th Avenue",
+  "building": "commercial",
+  "building:levels": "34",
+  "start_date": "1981",
+  "building:colour": "#dddddd",
+  "building:material": "glass",
+  "wikidata": "Q7988917",
+  "wikipedia": "en:Westin Building",
+  "website": "https://www.westinbldg.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7988917",
+  "label": "Westin Building",
+  "description": "high-rise office building in Seattle",
+  "floors": [
+   34
+  ],
+  "year": "1981",
+  "images": [
+   "WestinBuilding.jpg"
+  ],
+  "commonsCategory": "Westin Building",
+  "enwiki": "Westin Building"
+ },
+ "wikipedia": {
+  "title": "Westin Building",
+  "infoboxImage": "Westin Building from Lenora Street.jpg",
+  "infobox": {
+   "architect": "| structural_engineer =",
+   "floor_count": "34",
+   "top_floor": "| floor_count = 34",
+   "completion_date": "1981"
+  },
+  "lead": "The Westin Building Exchange is a major telecommunications hub facility located downtown Seattle, Washington. The building was constructed in 1981 as the Westin Building, housing the corporate offices of Westin Hotels, which was then based in Seattle. It is also home to the Seattle Internet Exchange (SIX) and Pacific Northwest Gigapop's Pacific Wave Exchange.\n\nThe facility has a pair of \"Meet-me Rooms\" on the 19th floor, which are used by telecommunication carriers and internet service providers to cross-connect their individual networks. These carriers situate their POPs within racks spread throughout the building, connecting back to the meet-me room via optical fiber cabling, facilitating interconnection with other carriers' infrastructure within the building. The Westin Building's meet-me room is the heart of the facility, where buyers and sellers of broadband services offer interconnectivity to their backbones and diverse services without the need to utilize telephone company provided interconnections.\n\nAs of 2019 or earlier, heat generated from the data centers in this building is piped over to Amazon's Doppler building and used to heat Doppler and several other Amazon buildings. While backup boilers are installed, they are rarely used, and Amazon estimates over the 25 year expected lifespan of the system it will save 80 million kilowatt hours of electricity, equivalent to 65 million pounds of coal, [https://seattle.gov/city-light/energy/power-supply-and-delivery though over 80% of electricity in Seattle comes from hydropower].\n\nIn 2020, real estate investment trust Digital Realty acquired a majority stake in the building and assumed management responsibilities."
+ },
+ "heights": {
+  "layout": 123.5
+ }
+}

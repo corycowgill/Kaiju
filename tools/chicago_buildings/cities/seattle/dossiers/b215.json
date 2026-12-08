@@ -1,0 +1,39 @@
+{
+ "building": "b215",
+ "name": "",
+ "osmRef": "",
+ "layout": {
+  "xz": [
+   269.1,
+   -362.3
+  ],
+  "heightM": 45.0,
+  "levels": 13,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -2.5,
+    -15.0
+   ],
+   [
+    -2.5,
+    15.0
+   ],
+   [
+    3.0,
+    15.0
+   ],
+   [
+    3.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 165
+ },
+ "podiums": [],
+ "osm": {},
+ "parts": [],
+ "heights": {
+  "layout": 45.0
+ }
+}

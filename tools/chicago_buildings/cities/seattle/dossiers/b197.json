@@ -1,0 +1,49 @@
+{
+ "building": "b197",
+ "name": "Denny Building",
+ "osmRef": "way/432313068",
+ "layout": {
+  "xz": [
+   20.7,
+   -176.0
+  ],
+  "heightM": 49.0,
+  "levels": 14,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -21.0,
+    -31.0
+   ],
+   [
+    -33.5,
+    -16.5
+   ],
+   [
+    21.0,
+    31.0
+   ],
+   [
+    33.0,
+    16.5
+   ]
+  ],
+  "areaM2": 1368
+ },
+ "podiums": [
+  "b1430"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Denny Building",
+  "addr:housenumber": "2200",
+  "addr:street": "6th Avenue",
+  "building": "office",
+  "building:levels": "12",
+  "start_date": "1968"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 49.0
+ }
+}

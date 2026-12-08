@@ -1,0 +1,60 @@
+{
+ "building": "b658",
+ "name": "Site 17",
+ "osmRef": "way/223918391",
+ "layout": {
+  "xz": [
+   -106.1,
+   -129.6
+  ],
+  "heightM": 20.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    6.0,
+    -20.5
+   ],
+   [
+    -18.5,
+    8.0
+   ],
+   [
+    -12.0,
+    15.0
+   ],
+   [
+    -7.5,
+    16.0
+   ],
+   [
+    -8.5,
+    17.0
+   ],
+   [
+    -6.0,
+    19.0
+   ],
+   [
+    18.5,
+    -8.5
+   ]
+  ],
+  "areaM2": 636
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Site 17",
+  "addr:housenumber": "2500",
+  "addr:street": "Western Avenue",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1998",
+  "website": "http://site17.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5
+ }
+}

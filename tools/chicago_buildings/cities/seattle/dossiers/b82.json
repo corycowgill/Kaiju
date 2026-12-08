@@ -1,0 +1,149 @@
+{
+ "building": "b82",
+ "name": "Aspira",
+ "osmRef": "way/223937029",
+ "layout": {
+  "xz": [
+   134.0,
+   -165.6
+  ],
+  "heightM": 124.5,
+  "levels": 35,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -24.0,
+    4.5
+   ],
+   [
+    -1.5,
+    24.0
+   ],
+   [
+    23.5,
+    -5.0
+   ],
+   [
+    1.5,
+    -24.0
+   ]
+  ],
+  "areaM2": 1126
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Aspira",
+  "addr:housenumber": "1823",
+  "addr:street": "Terry Avenue",
+  "building": "yes",
+  "building:levels": "37",
+  "start_date": "2010",
+  "wikidata": "Q4808080",
+  "wikipedia": "en:Aspira (building)",
+  "website": "https://www.aspiraseattle.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/486849047",
+   "poly": [
+    [
+     0.42,
+     21.58
+    ],
+    [
+     20.64,
+     -1.18
+    ],
+    [
+     22.39,
+     -3.15
+    ],
+    [
+     15.05,
+     -9.63
+    ],
+    [
+     15.77,
+     -10.45
+    ],
+    [
+     7.86,
+     -17.43
+    ],
+    [
+     7.08,
+     -16.55
+    ],
+    [
+     1.02,
+     -21.9
+    ],
+    [
+     -22.46,
+     4.54
+    ],
+    [
+     -16.41,
+     9.87
+    ],
+    [
+     -17.24,
+     10.81
+    ],
+    [
+     -9.3,
+     17.82
+    ],
+    [
+     -8.42,
+     16.83
+    ],
+    [
+     -1.1,
+     23.29
+    ]
+   ],
+   "top": 122.0,
+   "min": 0.0,
+   "areaM2": 1031,
+   "colour": "#3a6ea8",
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.92,
+ "partsTopM": 122.0,
+ "wikidata": {
+  "id": "Q4808080",
+  "label": "Aspira",
+  "description": "building in Washington, United States",
+  "floors": [
+   37
+  ],
+  "year": "2009",
+  "architect": [
+   "LMN Architects"
+  ],
+  "images": [
+   "Aspira.jpg",
+   "Aspira from Virginia & Boren, Seattle (23516661022).jpg"
+  ],
+  "enwiki": "Aspira (building)"
+ },
+ "wikipedia": {
+  "title": "Aspira (building)",
+  "infoboxImage": "Aspira from Virginia & Boren, Seattle (23516661022).jpg",
+  "infobox": {
+   "architect": "LMN Architects",
+   "floor_count": "37",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 37",
+   "completion_date": "2009"
+  },
+  "lead": "Aspira is a skyscraper in the Denny Triangle neighborhood of Seattle, Washington. It has 37 floors, and mostly consists of apartments, of which there are 325 units. Parking spaces total 355. Construction began in 2007 and was completed in late 2009. The building is located on Stewart Street at Terry Avenue."
+ },
+ "heights": {
+  "layout": 124.5,
+  "parts": 122.0
+ }
+}

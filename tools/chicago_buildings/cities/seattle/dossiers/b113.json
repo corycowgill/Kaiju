@@ -1,0 +1,42 @@
+{
+ "building": "b113",
+ "name": "",
+ "osmRef": "way/238141951",
+ "layout": {
+  "xz": [
+   261.5,
+   -435.4
+  ],
+  "heightM": 84.0,
+  "levels": 23,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -8.0,
+    -2.5
+   ],
+   [
+    -8.0,
+    5.0
+   ],
+   [
+    7.0,
+    4.5
+   ],
+   [
+    7.0,
+    -4.0
+   ]
+  ],
+  "areaM2": 120
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 84.0
+ }
+}

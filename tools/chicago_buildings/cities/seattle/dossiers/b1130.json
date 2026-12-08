@@ -1,0 +1,70 @@
+{
+ "building": "b1130",
+ "name": "Barclay Court",
+ "osmRef": "way/231753635",
+ "layout": {
+  "xz": [
+   -199.9,
+   -382.0
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -0.5,
+    -16.5
+   ],
+   [
+    0.0,
+    4.0
+   ],
+   [
+    -8.0,
+    4.0
+   ],
+   [
+    -8.0,
+    -1.5
+   ],
+   [
+    -14.0,
+    -1.5
+   ],
+   [
+    -14.0,
+    1.5
+   ],
+   [
+    -21.0,
+    1.5
+   ],
+   [
+    -21.5,
+    16.0
+   ],
+   [
+    20.5,
+    16.5
+   ],
+   [
+    21.0,
+    -16.5
+   ]
+  ],
+  "areaM2": 996
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Barclay Court",
+  "addr:housenumber": "701",
+  "addr:street": "1st Avenue North",
+  "building": "apartments",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

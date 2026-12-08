@@ -1,0 +1,49 @@
+{
+ "building": "b1106",
+ "name": "Jensen Block",
+ "osmRef": "way/115042822",
+ "layout": {
+  "xz": [
+   196.3,
+   -356.5
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -7.5,
+    -20.0
+   ],
+   [
+    -12.0,
+    -16.5
+   ],
+   [
+    -10.5,
+    19.0
+   ],
+   [
+    12.5,
+    19.5
+   ],
+   [
+    12.0,
+    -20.0
+   ]
+  ],
+  "areaM2": 917
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Jensen Block",
+  "building": "yes",
+  "building:levels": "3",
+  "start_date": "1906"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

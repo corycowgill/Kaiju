@@ -1,0 +1,106 @@
+{
+ "building": "b1167",
+ "name": "Oak Manor",
+ "osmRef": "way/206081829",
+ "layout": {
+  "xz": [
+   269.6,
+   -389.0
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -14.0,
+    -15.0
+   ],
+   [
+    -14.0,
+    -10.5
+   ],
+   [
+    -11.0,
+    -10.5
+   ],
+   [
+    -11.0,
+    -4.5
+   ],
+   [
+    0.0,
+    -6.0
+   ],
+   [
+    2.0,
+    0.5
+   ],
+   [
+    2.0,
+    13.5
+   ],
+   [
+    5.5,
+    14.5
+   ],
+   [
+    5.5,
+    17.0
+   ],
+   [
+    12.0,
+    17.0
+   ],
+   [
+    12.0,
+    11.0
+   ],
+   [
+    14.0,
+    11.0
+   ],
+   [
+    14.0,
+    -0.5
+   ],
+   [
+    11.0,
+    -0.5
+   ],
+   [
+    11.0,
+    -15.0
+   ],
+   [
+    -8.0,
+    -15.0
+   ],
+   [
+    -8.0,
+    -17.0
+   ],
+   [
+    -11.0,
+    -17.0
+   ],
+   [
+    -11.0,
+    -15.0
+   ]
+  ],
+  "areaM2": 469
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Oak Manor",
+  "addr:housenumber": "730",
+  "addr:street": "Belmont Avenue East",
+  "building": "apartments",
+  "architect": "Fred Anhalt"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.5
+ }
+}

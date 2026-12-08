@@ -1,0 +1,51 @@
+{
+ "building": "b1201",
+ "name": "Bellevue Court Apartments",
+ "osmRef": "way/174864401",
+ "layout": {
+  "xz": [
+   234.6,
+   -321.9
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.0,
+    -9.5
+   ],
+   [
+    -15.0,
+    9.5
+   ],
+   [
+    -1.5,
+    9.5
+   ],
+   [
+    -1.5,
+    3.0
+   ],
+   [
+    15.0,
+    1.5
+   ],
+   [
+    15.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 458
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bellevue Court Apartments",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

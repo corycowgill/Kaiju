@@ -1,0 +1,99 @@
+{
+ "building": "b1111",
+ "name": "Porter",
+ "osmRef": "way/206051253",
+ "layout": {
+  "xz": [
+   290.8,
+   -171.4
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    5.0,
+    -9.0
+   ],
+   [
+    5.0,
+    -11.0
+   ],
+   [
+    1.5,
+    -10.5
+   ],
+   [
+    1.5,
+    -9.0
+   ],
+   [
+    -6.0,
+    -9.0
+   ],
+   [
+    -6.0,
+    -10.5
+   ],
+   [
+    -9.5,
+    -10.5
+   ],
+   [
+    -12.0,
+    -7.0
+   ],
+   [
+    -11.5,
+    9.0
+   ],
+   [
+    -9.5,
+    9.0
+   ],
+   [
+    -9.5,
+    11.0
+   ],
+   [
+    -5.5,
+    11.0
+   ],
+   [
+    -5.5,
+    9.0
+   ],
+   [
+    2.5,
+    9.0
+   ],
+   [
+    2.5,
+    11.0
+   ],
+   [
+    12.0,
+    9.5
+   ],
+   [
+    12.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 459
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Porter",
+  "addr:housenumber": "1630",
+  "addr:street": "Boylston Avenue",
+  "building": "apartments",
+  "building:levels": "4",
+  "start_date": "1917"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "building": "b272",
+ "name": "",
+ "osmRef": "way/231753060",
+ "layout": {
+  "xz": [
+   -228.8,
+   -443.8
+  ],
+  "heightM": 36.0,
+  "levels": 10,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -6.5,
+    5.0
+   ],
+   [
+    6.5,
+    4.0
+   ],
+   [
+    6.5,
+    -4.5
+   ],
+   [
+    -5.5,
+    -4.5
+   ]
+  ],
+  "areaM2": 112
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "1022",
+  "addr:street": "1st Avenue West",
+  "building": "house"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 36.0
+ }
+}

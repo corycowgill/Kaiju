@@ -1,0 +1,53 @@
+{
+ "building": "b662",
+ "name": "The Omeros Building",
+ "osmRef": "way/144481645",
+ "layout": {
+  "xz": [
+   -273.2,
+   -254.5
+  ],
+  "heightM": 20.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    29.0,
+    60.5
+   ],
+   [
+    56.5,
+    37.5
+   ],
+   [
+    -25.0,
+    -62.5
+   ],
+   [
+    -50.0,
+    -42.5
+   ],
+   [
+    -45.5,
+    -37.5
+   ],
+   [
+    -52.0,
+    -32.0
+   ]
+  ],
+  "areaM2": 4879
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Omeros Building",
+  "building": "commercial",
+  "building:levels": "5",
+  "start_date": "1925"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5
+ }
+}

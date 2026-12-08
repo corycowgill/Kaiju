@@ -1,0 +1,346 @@
+{
+ "building": "b92",
+ "name": "Crowne Plaza Seattle Downtown",
+ "osmRef": "way/396824069",
+ "layout": {
+  "xz": [
+   155.7,
+   8.1
+  ],
+  "heightM": 107.0,
+  "levels": 30,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -22.0,
+    -1.0
+   ],
+   [
+    -12.5,
+    14.5
+   ],
+   [
+    -2.5,
+    8.5
+   ],
+   [
+    0.5,
+    14.0
+   ],
+   [
+    16.0,
+    4.5
+   ],
+   [
+    12.5,
+    -0.5
+   ],
+   [
+    18.0,
+    -4.5
+   ],
+   [
+    8.5,
+    -19.5
+   ]
+  ],
+  "areaM2": 762
+ },
+ "podiums": [
+  "b338"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Crowne Plaza Seattle Downtown",
+  "addr:housenumber": "1113",
+  "addr:street": "6th Avenue",
+  "building": "yes",
+  "start_date": "1980",
+  "wikidata": "Q111393657",
+  "wikipedia": "en:Crowne Plaza Seattle-Downtown",
+  "website": "https://www.ihg.com/crowneplaza/hotels/us/en/seattle/seadt/hoteldetail",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/491431717",
+   "poly": [
+    [
+     17.82,
+     -4.17
+    ],
+    [
+     8.04,
+     -19.89
+    ],
+    [
+     4.15,
+     -18.92
+    ],
+    [
+     3.8,
+     -17.4
+    ],
+    [
+     0.22,
+     -16.52
+    ],
+    [
+     -0.15,
+     -14.99
+    ],
+    [
+     -3.71,
+     -14.13
+    ],
+    [
+     -4.11,
+     -12.58
+    ],
+    [
+     -7.64,
+     -11.73
+    ],
+    [
+     -8.05,
+     -10.17
+    ],
+    [
+     -11.57,
+     -9.34
+    ],
+    [
+     -12.0,
+     -7.77
+    ],
+    [
+     -15.5,
+     -6.93
+    ],
+    [
+     -15.96,
+     -5.36
+    ],
+    [
+     -19.43,
+     -4.53
+    ],
+    [
+     -19.9,
+     -2.94
+    ],
+    [
+     -23.87,
+     -1.81
+    ],
+    [
+     -13.99,
+     14.07
+    ],
+    [
+     -10.51,
+     13.26
+    ],
+    [
+     -10.03,
+     11.67
+    ],
+    [
+     -6.56,
+     10.84
+    ],
+    [
+     -6.11,
+     9.27
+    ],
+    [
+     -2.61,
+     8.43
+    ],
+    [
+     -2.17,
+     6.86
+    ],
+    [
+     1.34,
+     6.03
+    ],
+    [
+     1.76,
+     4.47
+    ],
+    [
+     5.29,
+     3.62
+    ],
+    [
+     5.68,
+     2.07
+    ],
+    [
+     9.24,
+     1.2
+    ],
+    [
+     9.62,
+     -0.32
+    ],
+    [
+     13.19,
+     -1.2
+    ],
+    [
+     13.55,
+     -2.72
+    ]
+   ],
+   "top": 104.0,
+   "min": 0.0,
+   "areaM2": 686,
+   "colour": "#3c3431",
+   "material": "glass"
+  },
+  {
+   "osm": "way/491431714",
+   "poly": [
+    [
+     -13.99,
+     14.07
+    ],
+    [
+     -4.11,
+     29.96
+    ],
+    [
+     27.56,
+     10.38
+    ],
+    [
+     18.31,
+     -4.47
+    ],
+    [
+     17.82,
+     -4.17
+    ],
+    [
+     13.55,
+     -2.72
+    ],
+    [
+     13.19,
+     -1.2
+    ],
+    [
+     9.62,
+     -0.32
+    ],
+    [
+     9.24,
+     1.2
+    ],
+    [
+     5.68,
+     2.07
+    ],
+    [
+     5.29,
+     3.62
+    ],
+    [
+     1.76,
+     4.47
+    ],
+    [
+     1.34,
+     6.03
+    ],
+    [
+     -2.17,
+     6.86
+    ],
+    [
+     -2.61,
+     8.43
+    ],
+    [
+     -6.11,
+     9.27
+    ],
+    [
+     -6.56,
+     10.84
+    ],
+    [
+     -10.03,
+     11.67
+    ],
+    [
+     -10.51,
+     13.26
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 672
+  },
+  {
+   "osm": "way/491431710",
+   "poly": [
+    [
+     -13.57,
+     -1.24
+    ],
+    [
+     -9.5,
+     5.32
+    ],
+    [
+     13.68,
+     -9.01
+    ],
+    [
+     9.6,
+     -15.57
+    ]
+   ],
+   "top": 107.0,
+   "min": 122.4,
+   "areaM2": 210
+  }
+ ],
+ "partsCoverage": 1.78,
+ "partsTopM": 107.0,
+ "wikidata": {
+  "id": "Q111393657",
+  "label": "Crowne Plaza Seattle",
+  "description": "hotel in Seattle, United States",
+  "images": [
+   "Seattle - Crowne Plaza Hotel 01.jpg"
+  ],
+  "commonsCategory": "Crowne Plaza Seattle",
+  "enwiki": "Crowne Plaza Seattle-Downtown"
+ },
+ "wikipedia": {
+  "title": "Crowne Plaza Seattle-Downtown",
+  "infoboxImage": "Seattle - Crowne Plaza Hotel 01.jpg",
+  "infobox": {
+   "architect": "| architecture_firm =",
+   "architecture_firm": "| developer =",
+   "architectural_style": "| classification =",
+   "floor_count": "| floor_area =",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "material": "| size ="
+  },
+  "lead": "The Crowne Plaza Seattle-Downtown is a 34-story hotel in downtown Seattle, in the U.S. state of Washington.",
+  "sections": {
+   "Description and history": "The building was completed in 1980 and renovated in 2019. Close to the Seattle Convention Center and generally geared towards business travelers, the Crowne Plaza Seattle has 415 rooms and suites. The hotel has a gym and the restaurant Regatta Bar & Grille.\nCrowne Plaza Seattle is affiliated with IHG Hotels & Resorts and has been ranked number 48 in U.S. News & World Report's list of the best Seattle hotels. Lonely Planet says, \"This 34-floor downtown skyscraper is more business-like than ostentatious, although a 2014 renovation has upped its ante somewhat. Get a room on one of the higher floors and enjoy broad Seattle vistas while swanning around in your bathrobe using the free wi-fi.\""
+  }
+ },
+ "heights": {
+  "layout": 107.0,
+  "parts": 107.0
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "building": "b213",
+ "name": "Mera",
+ "osmRef": "way/795391734",
+ "layout": {
+  "xz": [
+   106.2,
+   -372.0
+  ],
+  "heightM": 45.0,
+  "levels": 13,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -15.5,
+    -34.5
+   ],
+   [
+    -15.5,
+    -0.5
+   ],
+   [
+    -17.5,
+    -0.5
+   ],
+   [
+    -18.0,
+    41.0
+   ],
+   [
+    -2.0,
+    41.5
+   ],
+   [
+    -2.0,
+    38.0
+   ],
+   [
+    2.5,
+    38.0
+   ],
+   [
+    2.5,
+    42.0
+   ],
+   [
+    17.0,
+    42.0
+   ],
+   [
+    17.5,
+    -42.0
+   ],
+   [
+    0.0,
+    -42.5
+   ],
+   [
+    0.0,
+    -39.0
+   ],
+   [
+    -6.5,
+    -39.0
+   ],
+   [
+    -6.5,
+    -34.5
+   ]
+  ],
+  "areaM2": 2734
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Mera",
+  "addr:housenumber": "630",
+  "addr:street": "Boren Avenue North",
+  "building": "apartments",
+  "building:levels": "12",
+  "start_date": "2019"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 45.0
+ }
+}

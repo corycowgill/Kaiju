@@ -1,0 +1,78 @@
+{
+ "building": "b680",
+ "name": "Emerald Arms Apartments",
+ "osmRef": "way/206051292",
+ "layout": {
+  "xz": [
+   265.9,
+   -199.3
+  ],
+  "heightM": 20.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -15.0,
+    0.0
+   ],
+   [
+    -13.5,
+    8.0
+   ],
+   [
+    -15.0,
+    21.5
+   ],
+   [
+    12.5,
+    22.0
+   ],
+   [
+    15.0,
+    -22.5
+   ],
+   [
+    -12.5,
+    -22.5
+   ],
+   [
+    -13.5,
+    -13.5
+   ],
+   [
+    -12.0,
+    -7.5
+   ],
+   [
+    5.0,
+    -8.5
+   ],
+   [
+    6.5,
+    -5.5
+   ],
+   [
+    5.0,
+    -4.0
+   ],
+   [
+    -13.5,
+    -4.0
+   ]
+  ],
+  "areaM2": 1140
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Emerald Arms Apartments",
+  "addr:housenumber": "1741",
+  "addr:street": "Belmont Avenue",
+  "building": "apartments",
+  "start_date": "1926"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.0
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "building": "b989",
+ "name": "Pier 55",
+ "osmRef": "way/166910704",
+ "layout": {
+  "xz": [
+   38.4,
+   82.7
+  ],
+  "heightM": 15.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    35.0,
+    13.5
+   ],
+   [
+    19.0,
+    -13.0
+   ],
+   [
+    -35.5,
+    -15.0
+   ],
+   [
+    -35.5,
+    15.0
+   ],
+   [
+    -23.5,
+    15.0
+   ],
+   [
+    -23.5,
+    13.0
+   ]
+  ],
+  "areaM2": 1714
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Pier 55",
+  "addr:housenumber": "1101",
+  "addr:street": "Alaskan Way",
+  "building": "warehouse",
+  "building:levels": "3",
+  "start_date": "1902"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.5
+ }
+}

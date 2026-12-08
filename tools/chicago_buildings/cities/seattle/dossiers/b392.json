@@ -1,0 +1,48 @@
+{
+ "building": "b392",
+ "name": "Aperture On Fifth",
+ "osmRef": "way/436966882",
+ "layout": {
+  "xz": [
+   -70.9,
+   -255.6
+  ],
+  "heightM": 27.0,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    17.5,
+    -18.5
+   ],
+   [
+    -17.0,
+    -18.5
+   ],
+   [
+    -17.0,
+    18.5
+   ],
+   [
+    17.5,
+    18.5
+   ]
+  ],
+  "areaM2": 1276
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Aperture On Fifth",
+  "addr:housenumber": "206",
+  "addr:street": "5th Avenue North",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "2015",
+  "website": "https://www.apertureonfifth.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 27.0
+ }
+}

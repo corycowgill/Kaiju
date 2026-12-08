@@ -1,0 +1,72 @@
+{
+ "building": "b1384",
+ "name": "Saint Ingbert Apartments",
+ "osmRef": "way/175009344",
+ "layout": {
+  "xz": [
+   225.6,
+   -294.3
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -19.0,
+    -17.5
+   ],
+   [
+    -18.5,
+    1.0
+   ],
+   [
+    -6.5,
+    0.5
+   ],
+   [
+    -6.5,
+    -2.0
+   ],
+   [
+    2.5,
+    -2.0
+   ],
+   [
+    2.0,
+    18.5
+   ],
+   [
+    8.5,
+    18.5
+   ],
+   [
+    8.0,
+    13.0
+   ],
+   [
+    18.5,
+    13.0
+   ],
+   [
+    18.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 890
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Saint Ingbert Apartments",
+  "addr:housenumber": "309",
+  "addr:street": "East Harrison Street",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "1928",
+  "building:colour": "beige"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5
+ }
+}

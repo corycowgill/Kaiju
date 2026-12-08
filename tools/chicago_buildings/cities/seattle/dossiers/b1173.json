@@ -1,0 +1,93 @@
+{
+ "building": "b1173",
+ "name": "University Women's Club Annex",
+ "osmRef": "way/232080839",
+ "layout": {
+  "xz": [
+   159.6,
+   15.0
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -4.0,
+    27.5
+   ],
+   [
+    26.5,
+    8.5
+   ],
+   [
+    16.5,
+    -7.5
+   ],
+   [
+    8.5,
+    -3.0
+   ],
+   [
+    7.0,
+    -5.0
+   ],
+   [
+    13.0,
+    -9.0
+   ],
+   [
+    4.5,
+    -22.0
+   ],
+   [
+    -20.0,
+    -7.0
+   ],
+   [
+    -23.5,
+    -10.5
+   ],
+   [
+    -26.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 1305
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "University Women's Club Annex",
+  "addr:housenumber": "1105",
+  "addr:street": "6th Avenue",
+  "building": "yes",
+  "building:levels": "2",
+  "start_date": "1962",
+  "building:material": "brick",
+  "wikidata": "Q20712721"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q20712721",
+  "label": "Women's University Club of Seattle",
+  "description": "building in United States of America",
+  "style": [
+   "Colonial Revival architecture"
+  ],
+  "images": [
+   "Women's University Club of Seattle Building.jpg"
+  ],
+  "enwiki": "Women's University Club of Seattle"
+ },
+ "wikipedia": {
+  "title": "Women's University Club of Seattle",
+  "infoboxImage": "Women's University Club of Seattle Building.jpg",
+  "infobox": {
+   "architect": "Abraham H. Albertson & Édouard Frère Champney"
+  },
+  "lead": "The Women's University Club of Seattle (WUC) is a social club for women located at 1105 Sixth Avenue in Seattle, Washington.\n\nFounded in 1914 by Edith Backus, the club was a hub for college-educated women. It started with 276 members.\n\nThe club's building was added to the National Register of Historic Places on July 10, 2009."
+ },
+ "heights": {
+  "layout": 13.5
+ }
+}

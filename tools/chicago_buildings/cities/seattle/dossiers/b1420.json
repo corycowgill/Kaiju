@@ -1,0 +1,48 @@
+{
+ "building": "b1420",
+ "name": "Larned Apartments",
+ "osmRef": "way/363045536",
+ "layout": {
+  "xz": [
+   65.3,
+   -163.3
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -6.5,
+    -27.0
+   ],
+   [
+    -28.0,
+    -2.0
+   ],
+   [
+    6.0,
+    27.5
+   ],
+   [
+    -1.0,
+    -23.0
+   ]
+  ],
+  "areaM2": 867
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Larned Apartments",
+  "addr:housenumber": "2030",
+  "addr:street": "7th Avenue",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1909",
+  "building:material": "brick"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5
+ }
+}

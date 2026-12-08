@@ -1,0 +1,52 @@
+{
+ "building": "b277",
+ "name": "Hotel Seattle",
+ "osmRef": "way/1123129665",
+ "layout": {
+  "xz": [
+   121.5,
+   28.4
+  ],
+  "heightM": 35.5,
+  "levels": 10,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -20.5,
+    2.0
+   ],
+   [
+    -12.0,
+    14.5
+   ],
+   [
+    4.5,
+    4.0
+   ],
+   [
+    6.5,
+    7.5
+   ],
+   [
+    20.0,
+    -1.5
+   ],
+   [
+    10.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 606
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hotel Seattle",
+  "building": "yes",
+  "start_date": "1926"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.5
+ }
+}

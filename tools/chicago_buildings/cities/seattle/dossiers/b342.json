@@ -1,0 +1,101 @@
+{
+ "building": "b342",
+ "name": "Old Federal Reserve Bank Building",
+ "osmRef": "way/232080838",
+ "layout": {
+  "xz": [
+   100.4,
+   69.8
+  ],
+  "heightM": 28.5,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -26.5,
+    -16.5
+   ],
+   [
+    2.5,
+    31.5
+   ],
+   [
+    10.0,
+    27.0
+   ],
+   [
+    12.0,
+    29.5
+   ],
+   [
+    28.5,
+    19.0
+   ],
+   [
+    -4.0,
+    -33.5
+   ],
+   [
+    -21.0,
+    -23.0
+   ],
+   [
+    -19.5,
+    -20.5
+   ]
+  ],
+  "areaM2": 1706
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Old Federal Reserve Bank Building",
+  "building": "yes",
+  "building:levels": "4",
+  "start_date": "1950",
+  "wikidata": "Q22908344"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q22908344",
+  "label": "Federal Reserve Bank Building",
+  "description": "bank building in Seattle, Washington",
+  "floors": [
+   6
+  ],
+  "year": "1950",
+  "architect": [
+   "William J. Bain"
+  ],
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "Seattle - 1015 2nd Avenue 01.jpg"
+  ],
+  "commonsCategory": "Federal Reserve Bank Building (Seattle)",
+  "enwiki": "Federal Reserve Bank Building (Seattle)"
+ },
+ "wikipedia": {
+  "title": "Federal Reserve Bank Building (Seattle)",
+  "infoboxImage": "Seattle - 1015 2nd Avenue 01.jpg",
+  "infobox": {
+   "architect": "William J. Bain",
+   "architecture_firm": "NBBJ",
+   "architectural_style": "Modernist",
+   "floor_count": "6",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| other_dimensions =",
+   "completion_date": "1950",
+   "material": "Reinforced concrete"
+  },
+  "lead": "The Federal Reserve Bank Building, also known as the Federal Reserve Bank of San Francisco, Seattle Branch, served as the offices of the Seattle branch of the Federal Reserve Bank of San Francisco for over 50 years, from 1951 to 2008.\n\nThe building site has been the subject of several recent redevelopment proposals, including a 2008 plan to demolish the building that was halted after a U.S. District Court ruling. After ownership of the Federal Reserve Bank Building was transferred to the General Services Administration in 2013, it was auctioned to Martin Selig Real Estate in 2015 for $16 million; the firm later announced plans to build a 48-story mixed-use skyscraper atop the existing building, but scaled back the project to only seven floors. The addition was completed in 2020.\n\nThe building has been listed on the National Register of Historic Places since 2013.",
+  "sections": {
+   "Architecture and design": "The Federal Reserve Bank Building is located on a half-block on the west side of 2nd Avenue between Madison Street and Spring Street. The Modernist building consists of six stories, four above street level and two below, and is composed of structural steel and reinforced concrete. The main facade, facing 2nd Avenue, is clad partially in light gray Indiana limestone; the basement's exterior walls are clad in reddish-brown granite. A small plaza on 2nd Avenue in front of the building's main entrance, setback from the street by , features terraced planters finished with polished granite and serve as a plinth.\nThe two basement floors of the building, located below street level, housed a vault measuring , behind reinforced concrete walls and stainless steel doors in the southeast corner; the vault used of material during its construction and once included a circular staircase that was removed in 2005. The basement floors also contained a small parking garage and secure truck lobby accessible via an alleyway, workspaces, and a shooting range for use by security personnel. The first floor features the only public spaces in the building, mainly the lobby and former teller stands, as well as the main entrance to 2nd Avenue; a small rentable space on the first floor was formerly occupied by the Federal Bureau of Investigation in the 1950s and has remained unoccupied since 1990. The upper floors of the building contained open offices and check processing areas, along with employee ameni"
+  }
+ },
+ "heights": {
+  "layout": 28.5
+ }
+}

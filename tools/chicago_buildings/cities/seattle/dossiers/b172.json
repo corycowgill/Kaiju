@@ -1,0 +1,121 @@
+{
+ "building": "b172",
+ "name": "Harbour Heights",
+ "osmRef": "way/223918398",
+ "layout": {
+  "xz": [
+   -109.1,
+   -169.3
+  ],
+  "heightM": 54.5,
+  "levels": 15,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    3.0,
+    18.0
+   ],
+   [
+    1.0,
+    16.0
+   ],
+   [
+    4.5,
+    12.0
+   ],
+   [
+    10.0,
+    14.5
+   ],
+   [
+    9.5,
+    11.5
+   ],
+   [
+    14.5,
+    6.0
+   ],
+   [
+    17.0,
+    6.5
+   ],
+   [
+    14.0,
+    1.5
+   ],
+   [
+    18.5,
+    -2.0
+   ],
+   [
+    15.0,
+    -9.5
+   ],
+   [
+    3.0,
+    -20.0
+   ],
+   [
+    -0.5,
+    -19.5
+   ],
+   [
+    -5.0,
+    -15.0
+   ],
+   [
+    -9.5,
+    -15.0
+   ],
+   [
+    -14.5,
+    -9.0
+   ],
+   [
+    -13.5,
+    -4.5
+   ],
+   [
+    -17.5,
+    0.0
+   ],
+   [
+    -15.0,
+    2.0
+   ],
+   [
+    -15.0,
+    6.0
+   ],
+   [
+    -4.5,
+    15.0
+   ],
+   [
+    -6.5,
+    17.0
+   ],
+   [
+    -0.5,
+    22.0
+   ]
+  ],
+  "areaM2": 869
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Harbour Heights",
+  "addr:housenumber": "2621",
+  "addr:street": "2nd Avenue",
+  "building": "apartments",
+  "building:levels": "19",
+  "start_date": "1980",
+  "building:material": "concrete",
+  "website": "https://harbourheightsseattle.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 54.5
+ }
+}

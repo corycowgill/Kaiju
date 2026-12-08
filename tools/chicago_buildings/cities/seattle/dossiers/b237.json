@@ -1,0 +1,90 @@
+{
+ "building": "b237",
+ "name": "Shannon",
+ "osmRef": "way/206081817",
+ "layout": {
+  "xz": [
+   273.4,
+   -359.4
+  ],
+  "heightM": 41.5,
+  "levels": 12,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    4.5,
+    22.0
+   ],
+   [
+    4.0,
+    6.0
+   ],
+   [
+    12.5,
+    6.0
+   ],
+   [
+    12.5,
+    0.5
+   ],
+   [
+    4.0,
+    0.5
+   ],
+   [
+    6.0,
+    -1.0
+   ],
+   [
+    6.0,
+    -6.0
+   ],
+   [
+    3.0,
+    -6.0
+   ],
+   [
+    4.5,
+    -23.5
+   ],
+   [
+    -12.5,
+    -24.0
+   ],
+   [
+    -12.0,
+    22.0
+   ],
+   [
+    -3.5,
+    22.0
+   ],
+   [
+    -3.5,
+    24.0
+   ],
+   [
+    0.5,
+    24.0
+   ],
+   [
+    0.5,
+    22.0
+   ]
+  ],
+  "areaM2": 809
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Shannon",
+  "addr:housenumber": "601",
+  "addr:street": "Belmont Avenue East",
+  "building": "apartments",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 41.5
+ }
+}

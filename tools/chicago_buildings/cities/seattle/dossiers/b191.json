@@ -1,0 +1,74 @@
+{
+ "building": "b191",
+ "name": "705 Union Station",
+ "osmRef": "way/235386596",
+ "layout": {
+  "xz": [
+   213.2,
+   269.2
+  ],
+  "heightM": 49.5,
+  "levels": 14,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -40.0,
+    -24.0
+   ],
+   [
+    -34.5,
+    -14.0
+   ],
+   [
+    11.5,
+    21.0
+   ],
+   [
+    12.5,
+    19.5
+   ],
+   [
+    18.5,
+    24.0
+   ],
+   [
+    21.0,
+    22.5
+   ],
+   [
+    29.5,
+    25.5
+   ],
+   [
+    35.0,
+    24.0
+   ],
+   [
+    39.0,
+    20.0
+   ],
+   [
+    40.5,
+    -23.5
+   ],
+   [
+    -6.0,
+    -26.0
+   ]
+  ],
+  "areaM2": 2692
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "705 Union Station",
+  "addr:housenumber": "705",
+  "addr:street": "5th Avenue South",
+  "building": "yes",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 49.5
+ }
+}

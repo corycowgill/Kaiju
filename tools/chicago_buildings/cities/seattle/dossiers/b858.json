@@ -1,0 +1,83 @@
+{
+ "building": "b858",
+ "name": "Captain of the Port",
+ "osmRef": "way/226197696",
+ "layout": {
+  "xz": [
+   21.0,
+   441.4
+  ],
+  "heightM": 17.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    28.0,
+    -3.0
+   ],
+   [
+    6.5,
+    -12.5
+   ],
+   [
+    7.0,
+    -14.0
+   ],
+   [
+    0.5,
+    -17.0
+   ],
+   [
+    0.0,
+    -15.0
+   ],
+   [
+    -16.0,
+    -22.0
+   ],
+   [
+    -24.5,
+    -2.5
+   ],
+   [
+    -26.0,
+    -3.0
+   ],
+   [
+    -27.5,
+    1.0
+   ],
+   [
+    -26.0,
+    1.5
+   ],
+   [
+    -27.5,
+    5.0
+   ],
+   [
+    -0.5,
+    16.5
+   ],
+   [
+    19.5,
+    16.5
+   ]
+  ],
+  "areaM2": 1349
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Captain of the Port",
+  "alt_name": "Joint Harbor Operations Center",
+  "addr:housenumber": "1519",
+  "addr:street": "Alaskan Way South",
+  "building": "yes",
+  "website": "https://www.pacificarea.uscg.mil/Our-Organization/District-13/Units/Sector-Puget-Sound/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.5
+ }
+}

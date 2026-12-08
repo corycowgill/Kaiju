@@ -1,0 +1,81 @@
+{
+ "building": "b881",
+ "name": "Mediterranean Inn",
+ "osmRef": "relation/3126617",
+ "layout": {
+  "xz": [
+   -219.3,
+   -321.4
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -20.5,
+    2.0
+   ],
+   [
+    -18.5,
+    10.0
+   ],
+   [
+    -19.5,
+    26.5
+   ],
+   [
+    16.5,
+    26.5
+   ],
+   [
+    17.5,
+    13.5
+   ],
+   [
+    13.0,
+    9.5
+   ],
+   [
+    17.5,
+    8.5
+   ],
+   [
+    17.5,
+    -13.0
+   ],
+   [
+    20.5,
+    -16.5
+   ],
+   [
+    20.5,
+    -23.5
+   ],
+   [
+    16.0,
+    -27.0
+   ],
+   [
+    -19.0,
+    -26.5
+   ]
+  ],
+  "areaM2": 1980
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Mediterranean Inn",
+  "addr:housenumber": "425",
+  "addr:street": "Queen Anne Avenue North",
+  "building": "yes",
+  "building:levels": "5",
+  "start_date": "2002",
+  "website": "https://www.mediterranean-inn.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0
+ }
+}

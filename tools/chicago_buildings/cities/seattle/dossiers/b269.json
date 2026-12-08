@@ -1,0 +1,125 @@
+{
+ "building": "b269",
+ "name": "Bayview Retirement Community",
+ "osmRef": "way/231753072",
+ "layout": {
+  "xz": [
+   -223.1,
+   -407.5
+  ],
+  "heightM": 36.5,
+  "levels": 10,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    37.0,
+    -10.0
+   ],
+   [
+    36.5,
+    -26.5
+   ],
+   [
+    -1.5,
+    -27.0
+   ],
+   [
+    -1.5,
+    -23.5
+   ],
+   [
+    -6.0,
+    -24.0
+   ],
+   [
+    -6.0,
+    -20.5
+   ],
+   [
+    -10.0,
+    -20.5
+   ],
+   [
+    -10.0,
+    -5.5
+   ],
+   [
+    -34.0,
+    0.5
+   ],
+   [
+    -33.5,
+    15.0
+   ],
+   [
+    -36.5,
+    15.5
+   ],
+   [
+    -34.5,
+    23.0
+   ],
+   [
+    -32.0,
+    22.0
+   ],
+   [
+    -29.5,
+    27.5
+   ],
+   [
+    0.0,
+    20.0
+   ],
+   [
+    27.0,
+    26.5
+   ],
+   [
+    30.0,
+    15.0
+   ],
+   [
+    32.5,
+    15.5
+   ],
+   [
+    34.5,
+    9.5
+   ],
+   [
+    32.0,
+    9.0
+   ],
+   [
+    33.5,
+    1.0
+   ],
+   [
+    15.0,
+    -4.0
+   ],
+   [
+    15.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 2635
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bayview Retirement Community",
+  "addr:housenumber": "11",
+  "addr:street": "West Aloha Street",
+  "building": "apartments",
+  "building:levels": "10",
+  "start_date": "1961",
+  "website": "https://bayviewcommunity.org/",
+  "amenity": "social_facility"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 36.5
+ }
+}

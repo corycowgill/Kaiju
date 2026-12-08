@@ -1,0 +1,103 @@
+{
+ "building": "b505",
+ "name": "Axis Apartments",
+ "osmRef": "way/231761491",
+ "layout": {
+  "xz": [
+   -160.8,
+   -241.4
+  ],
+  "heightM": 24.0,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.5,
+    -36.0
+   ],
+   [
+    -18.5,
+    -23.5
+   ],
+   [
+    -9.0,
+    -23.5
+   ],
+   [
+    -8.5,
+    -11.0
+   ],
+   [
+    -12.0,
+    -11.0
+   ],
+   [
+    -12.0,
+    10.5
+   ],
+   [
+    -9.5,
+    10.5
+   ],
+   [
+    -9.5,
+    23.0
+   ],
+   [
+    -18.5,
+    23.5
+   ],
+   [
+    -18.5,
+    35.0
+   ],
+   [
+    18.0,
+    36.0
+   ],
+   [
+    18.0,
+    16.0
+   ],
+   [
+    12.5,
+    16.0
+   ],
+   [
+    12.5,
+    10.0
+   ],
+   [
+    14.0,
+    10.0
+   ],
+   [
+    13.0,
+    -17.5
+   ],
+   [
+    18.0,
+    -17.5
+   ],
+   [
+    17.5,
+    -36.0
+   ]
+  ],
+  "areaM2": 2072
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Axis Apartments",
+  "addr:housenumber": "123",
+  "addr:street": "Sue Bird Court North",
+  "building": "apartments",
+  "building:levels": "5",
+  "start_date": "2008"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.0
+ }
+}

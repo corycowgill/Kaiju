@@ -1,0 +1,124 @@
+{
+ "building": "b1076",
+ "name": "Hahn Building",
+ "osmRef": "way/231361932",
+ "layout": {
+  "xz": [
+   44.4,
+   -7.1
+  ],
+  "heightM": 14.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    11.5,
+    -17.0
+   ],
+   [
+    -19.5,
+    1.0
+   ],
+   [
+    -16.5,
+    9.0
+   ],
+   [
+    -15.0,
+    8.0
+   ],
+   [
+    -13.0,
+    11.5
+   ],
+   [
+    -14.5,
+    12.5
+   ],
+   [
+    -11.5,
+    17.5
+   ],
+   [
+    0.0,
+    11.5
+   ],
+   [
+    -4.0,
+    5.5
+   ],
+   [
+    -2.0,
+    4.5
+   ],
+   [
+    1.0,
+    9.5
+   ],
+   [
+    7.0,
+    5.5
+   ],
+   [
+    4.0,
+    0.5
+   ],
+   [
+    7.0,
+    -1.0
+   ],
+   [
+    11.0,
+    5.0
+   ],
+   [
+    18.0,
+    0.5
+   ],
+   [
+    19.5,
+    -2.5
+   ]
+  ],
+  "areaM2": 625
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hahn Building",
+  "old_name": "Hotel Elliott",
+  "building": "hotel",
+  "building:levels": "3",
+  "start_date": "1908",
+  "building:material": "brick",
+  "wikidata": "Q119240994"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q119240994",
+  "label": "Hahn Building",
+  "description": "building in Seattle, Washington, U.S",
+  "images": [
+   "Seattle Green Tortoise Hostel 2007.jpg"
+  ],
+  "enwiki": "Hahn Building (Seattle)"
+ },
+ "wikipedia": {
+  "title": "Hahn Building (Seattle)",
+  "infoboxImage": "Seattle Green Tortoise Hostel 2007.jpg",
+  "infobox": {
+   "architect": "| architecture_firm =",
+   "architecture_firm": "| developer =",
+   "architectural_style": "| classification =",
+   "floor_count": "| floor_area =",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "material": "| size ="
+  },
+  "lead": "The Hahn Building (formerly Hotel Elliott) is a historic building at the intersection of Pike Street and 1st Avenue (103 Pike Street) in Seattle, in the U.S. state of Washington. The structure has been designated a city landmark. It currently houses Green Tortoise Hostel."
+ },
+ "heights": {
+  "layout": 14.5
+ }
+}

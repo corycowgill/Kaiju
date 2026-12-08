@@ -1,0 +1,45 @@
+{
+ "building": "b1014",
+ "name": "Thomas Park View",
+ "osmRef": "way/206047756",
+ "layout": {
+  "xz": [
+   247.6,
+   -270.9
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -9.0,
+    9.0
+   ],
+   [
+    9.5,
+    9.0
+   ],
+   [
+    9.5,
+    -9.0
+   ],
+   [
+    -9.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 338
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Thomas Park View",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1909"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0
+ }
+}

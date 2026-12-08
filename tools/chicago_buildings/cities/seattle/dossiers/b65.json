@@ -1,0 +1,408 @@
+{
+ "building": "b65",
+ "name": "Henry M. Jackson Federal Building",
+ "osmRef": "way/389138211",
+ "layout": {
+  "xz": [
+   105.9,
+   86.3
+  ],
+  "heightM": 140.0,
+  "levels": 39,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -7.0,
+    32.0
+   ],
+   [
+    28.5,
+    11.5
+   ],
+   [
+    29.5,
+    6.0
+   ],
+   [
+    27.0,
+    1.5
+   ],
+   [
+    30.0,
+    -0.5
+   ],
+   [
+    17.5,
+    -22.0
+   ],
+   [
+    13.5,
+    -20.0
+   ],
+   [
+    9.0,
+    -28.5
+   ],
+   [
+    3.0,
+    -29.5
+   ],
+   [
+    -31.5,
+    -10.0
+   ],
+   [
+    -32.5,
+    -4.0
+   ],
+   [
+    -12.5,
+    30.5
+   ]
+  ],
+  "areaM2": 2406
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Henry M. Jackson Federal Building",
+  "addr:housenumber": "915",
+  "addr:street": "2nd Avenue",
+  "building": "government",
+  "start_date": "1974",
+  "architect": "Bassetti/Norton/Metler/Rekevics and John Graham & Associates",
+  "wikidata": "Q3132927",
+  "wikipedia": "en:Henry M. Jackson Federal Building"
+ },
+ "parts": [
+  {
+   "osm": "way/1120872434",
+   "poly": [
+    [
+     1.18,
+     -26.64
+    ],
+    [
+     7.27,
+     -25.19
+    ],
+    [
+     13.4,
+     -15.25
+    ],
+    [
+     23.62,
+     1.37
+    ],
+    [
+     26.99,
+     6.84
+    ],
+    [
+     25.63,
+     12.86
+    ],
+    [
+     -6.76,
+     32.73
+    ],
+    [
+     -12.78,
+     31.19
+    ],
+    [
+     -21.34,
+     17.32
+    ],
+    [
+     -32.35,
+     -0.5
+    ],
+    [
+     -30.41,
+     -7.26
+    ]
+   ],
+   "top": 144.0,
+   "min": 0.0,
+   "areaM2": 2126,
+   "material": "stone"
+  },
+  {
+   "osm": "way/497939536",
+   "poly": [
+    [
+     23.62,
+     1.37
+    ],
+    [
+     13.4,
+     -15.25
+    ],
+    [
+     18.2,
+     -18.2
+    ],
+    [
+     23.35,
+     -9.86
+    ],
+    [
+     28.45,
+     -1.6
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 110
+  },
+  {
+   "osm": "way/458203283",
+   "poly": [
+    [
+     -5.85,
+     18.48
+    ],
+    [
+     -12.78,
+     31.19
+    ],
+    [
+     -6.76,
+     32.73
+    ]
+   ],
+   "top": 148.0,
+   "min": 144.0,
+   "areaM2": 44,
+   "roof_shape": "skillion",
+   "roof_levels": "1",
+   "roof_colour": "#7c4e02"
+  },
+  {
+   "osm": "way/458203284",
+   "poly": [
+    [
+     13.22,
+     6.78
+    ],
+    [
+     25.63,
+     12.86
+    ],
+    [
+     26.99,
+     6.84
+    ]
+   ],
+   "top": 148.0,
+   "min": 144.0,
+   "areaM2": 41,
+   "roof_shape": "skillion",
+   "roof_levels": "1",
+   "roof_colour": "#7c4e02"
+  },
+  {
+   "osm": "way/458203286",
+   "poly": [
+    [
+     -30.41,
+     -7.26
+    ],
+    [
+     -32.35,
+     -0.5
+    ],
+    [
+     -17.61,
+     -0.58
+    ]
+   ],
+   "top": 148.0,
+   "min": 144.0,
+   "areaM2": 50,
+   "roof_shape": "skillion",
+   "roof_levels": "1",
+   "roof_colour": "#7c4e02"
+  },
+  {
+   "osm": "way/458203288",
+   "poly": [
+    [
+     1.46,
+     -12.27
+    ],
+    [
+     7.27,
+     -25.19
+    ],
+    [
+     1.18,
+     -26.64
+    ]
+   ],
+   "top": 148.0,
+   "min": 144.0,
+   "areaM2": 44,
+   "roof_shape": "skillion",
+   "roof_levels": "1",
+   "roof_colour": "#7c4e02"
+  },
+  {
+   "osm": "way/458203291",
+   "poly": [
+    [
+     13.22,
+     6.78
+    ],
+    [
+     25.63,
+     12.86
+    ],
+    [
+     -6.76,
+     32.73
+    ],
+    [
+     -5.85,
+     18.48
+    ]
+   ],
+   "top": 148.0,
+   "min": 144.0,
+   "areaM2": 352,
+   "roof_shape": "skillion",
+   "roof_levels": "1",
+   "roof_colour": "#7c4e02"
+  },
+  {
+   "osm": "way/458203293",
+   "poly": [
+    [
+     -5.85,
+     18.48
+    ],
+    [
+     -17.61,
+     -0.58
+    ],
+    [
+     -32.35,
+     -0.5
+    ],
+    [
+     -21.34,
+     17.32
+    ],
+    [
+     -12.78,
+     31.19
+    ]
+   ],
+   "top": 148.0,
+   "min": 144.0,
+   "areaM2": 375,
+   "roof_shape": "skillion",
+   "roof_levels": "1",
+   "roof_colour": "#7c4e02"
+  },
+  {
+   "osm": "way/458203295",
+   "poly": [
+    [
+     -30.41,
+     -7.26
+    ],
+    [
+     1.18,
+     -26.64
+    ],
+    [
+     1.46,
+     -12.27
+    ],
+    [
+     -17.61,
+     -0.58
+    ]
+   ],
+   "top": 148.0,
+   "min": 144.0,
+   "areaM2": 368,
+   "roof_shape": "skillion",
+   "roof_levels": "1",
+   "roof_colour": "#7c4e02"
+  },
+  {
+   "osm": "way/458203303",
+   "poly": [
+    [
+     1.46,
+     -12.27
+    ],
+    [
+     13.22,
+     6.78
+    ],
+    [
+     26.99,
+     6.84
+    ],
+    [
+     23.62,
+     1.37
+    ],
+    [
+     13.4,
+     -15.25
+    ],
+    [
+     7.27,
+     -25.19
+    ]
+   ],
+   "top": 148.0,
+   "min": 144.0,
+   "areaM2": 351,
+   "roof_shape": "skillion",
+   "roof_levels": "1",
+   "roof_colour": "#7c4e02"
+  }
+ ],
+ "partsCoverage": 0.93,
+ "partsTopM": 148.0,
+ "wikidata": {
+  "id": "Q3132927",
+  "label": "Henry M. Jackson Federal Building",
+  "description": "37-story United States Federal Government skyscraper in downtown Seattle, Washington",
+  "floors": [
+   37
+  ],
+  "year": "1974",
+  "images": [
+   "Seattle - Jackson Federal Building 02.jpg"
+  ],
+  "commonsCategory": "Henry M. Jackson Federal Building",
+  "enwiki": "Henry M. Jackson Federal Building"
+ },
+ "wikipedia": {
+  "title": "Henry M. Jackson Federal Building",
+  "infoboxImage": "Seattle - Jackson Federal Building 02.jpg",
+  "infobox": {
+   "architect": "Bassetti ArchitectsJohn Graham & Company",
+   "floor_count": "37",
+   "top_floor": "| floor_count = 37",
+   "completion_date": "1974"
+  },
+  "lead": "The Henry M. Jackson Federal Building (JFB) is a 37-story United States Federal Government skyscraper in downtown Seattle, Washington. Located on the block bounded by Marion and Madison Streets and First and Second Avenues, the building was completed in 1974 and won the Honor Award of the American Institute of Architects in 1976. It received its current name after the death of U.S. Senator Henry M. Jackson in 1983. Architects for the project were Bassetti/Norton/Metler/Rekevics and John Graham & Associates. The building was listed on the National Register of Historic Places in 2024.\n\nAmong the structures torn down to build the federal building were the Richardsonian Romanesque Burke Building (built 1889–91), the Hotel Stevens, and the Rivoli Theater, a burlesque house. It is located across from the Old Federal Building.\n\nThe largest occupant of the building is a regional office of the Internal Revenue Service, alongside the U.S. Department of Veterans Affairs, and the Thirteenth U.S. Coast Guard District. It formerly served as a courthouse for the United States District Court for the Western District of Washington.",
+  "sections": {
+   "Building history": "In the 1970s, although Seattle already had two nearby federal buildings, the growing city needed another building to serve its citizens. Master architects John Graham & Associates and Fred Bassetti & Company, joined forces with renowned Seattle landscape architect Richard Haag to design the new federal building. John Graham is best known for the design of Seattle's Space Needle and as the innovator of revolving restaurants, which are featured in several of his designs. Fred Bassetti designed numerous landmark Seattle buildings, including the Seattle Aquarium, the Children's Zoo at Woodland Park, and many educational buildings. Haag's revolutionary landscape designs in Washington State include Seattle's Gas Works Park and the Bloedel Reserve on Bainbridge Island. Bassetti and Haag together championed the preservation of Seattle's historic Pike Place Market in the 1960s and 1970s.\nConstruction commenced in 1971 and was completed in 1974. The late-nineteenth-century Burke Building, which existed on the site, was demolished to construct the Jackson Building. In 1984, the building was rededicated and named to honor Henry M. \"Scoop\" Jackson (1912-1983), a Democratic U.S. Congressman and Senator who is best remembered for contributing to and guiding environmental legislation, including the National Environmental Policy Act of 1969. He also championed the protection and expansion of national parks and wilderness areas.\nOn December 3, 1997, a juvenile coyote ran into the building via ",
+   "Architecture": "The Henry M. Jackson Federal Building is a striking 37-story tower located within the Pioneer Square Commercial Business District on the block bounded by First and Second avenues and Madison and Marion streets. The parcel of land is steep and slopes toward the waterfront and piers of Elliott Bay on Puget Sound. The site is the original location of the Romanesque Revival style Burke Building (1889-1891), which was constructed in the aftermath of the Great Seattle Fire. Local preservationists lobbied against the government's 1971 demolition of the Burke Building, which cleared the site for the new office tower. Although the project proceeded as planned, the architects incorporated architectural fragments of the landmark building into their design. Elements such as the Romanesque entry arch, which is part of the landscaped plaza on Second Avenue, represent a compromise that, though not prevalent today, was often employed in the early years of the historic preservation movement.\nThe footprint of the monolithic building is square; however, the corners are all clipped, resulting in a less angular form on the skyline. The steel-frame building is clad in pre-cast concrete with prominent vertical members and recessed windows that emphasize the height of the structure. Arched entrance arcades on the federal building allude to the Romanesque entry of the Burke Building. The building's elevations are symmetrical and maintain a consistent geometric rhythm. Twelve stories from the street, ",
+   "Building facts": "*Location: 915 Second Avenue\n*Architects: John Graham & Associates; Fred Bassetti & Company\n*Landscape Architect: Richard Haag\n*Construction Dates: 1971-1974\n*Architectural Style: Seventies Modern\n*Primary Materials: Concrete; brick; teak\n*Prominent Features: 37-story tower; Landscaped plaza; Incorporated Romanesque Revival architectural fragments"
+  }
+ },
+ "heights": {
+  "layout": 140.0,
+  "parts": 148.0
+ }
+}

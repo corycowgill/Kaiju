@@ -1,0 +1,61 @@
+{
+ "building": "b1086",
+ "name": "The Hillsborough",
+ "osmRef": "way/206081831",
+ "layout": {
+  "xz": [
+   244.2,
+   -395.7
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    12.0,
+    -15.0
+   ],
+   [
+    -2.5,
+    -13.5
+   ],
+   [
+    -2.5,
+    -9.0
+   ],
+   [
+    -12.0,
+    -9.5
+   ],
+   [
+    -12.5,
+    9.0
+   ],
+   [
+    -3.0,
+    9.0
+   ],
+   [
+    -2.5,
+    13.0
+   ],
+   [
+    12.0,
+    15.5
+   ]
+  ],
+  "areaM2": 592
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Hillsborough",
+  "addr:housenumber": "740",
+  "addr:street": "Bellevue Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

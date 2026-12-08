@@ -1,0 +1,59 @@
+{
+ "building": "b584",
+ "name": "Third & Broad",
+ "osmRef": "way/223915543",
+ "layout": {
+  "xz": [
+   -140.9,
+   -218.1
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    16.5,
+    62.0
+   ],
+   [
+    63.5,
+    8.5
+   ],
+   [
+    40.5,
+    -12.0
+   ],
+   [
+    21.0,
+    -19.0
+   ],
+   [
+    -54.0,
+    -19.0
+   ],
+   [
+    -56.5,
+    -12.0
+   ],
+   [
+    -54.0,
+    0.5
+   ]
+  ],
+  "areaM2": 5652
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Third & Broad",
+  "addr:housenumber": "2901",
+  "addr:street": "3rd Avenue",
+  "building": "office",
+  "building:levels": "6",
+  "start_date": "1982"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.0
+ }
+}

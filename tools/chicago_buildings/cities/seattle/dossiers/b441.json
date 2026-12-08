@@ -1,0 +1,61 @@
+{
+ "building": "b441",
+ "name": "Burlingame Apartments",
+ "osmRef": "way/206048442",
+ "layout": {
+  "xz": [
+   241.7,
+   -209.1
+  ],
+  "heightM": 25.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.5,
+    -8.5
+   ],
+   [
+    -16.0,
+    8.0
+   ],
+   [
+    7.0,
+    9.0
+   ],
+   [
+    16.5,
+    -8.0
+   ],
+   [
+    3.0,
+    -8.5
+   ],
+   [
+    2.5,
+    -4.5
+   ],
+   [
+    -6.0,
+    -4.5
+   ],
+   [
+    -6.0,
+    -8.0
+   ]
+  ],
+  "areaM2": 432
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Burlingame Apartments",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "1925"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.5
+ }
+}

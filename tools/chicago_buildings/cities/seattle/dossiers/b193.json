@@ -1,0 +1,57 @@
+{
+ "building": "b193",
+ "name": "Hilton Garden Inn Seattle Downtown",
+ "osmRef": "way/223937045",
+ "layout": {
+  "xz": [
+   159.5,
+   -170.1
+  ],
+  "heightM": 49.5,
+  "levels": 14,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -24.5,
+    4.0
+   ],
+   [
+    0.5,
+    25.5
+   ],
+   [
+    19.5,
+    3.0
+   ],
+   [
+    18.0,
+    1.5
+   ],
+   [
+    24.0,
+    -5.0
+   ],
+   [
+    -1.0,
+    -25.5
+   ]
+  ],
+  "areaM2": 1260
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hilton Garden Inn Seattle Downtown",
+  "addr:housenumber": "1821",
+  "addr:street": "Boren Avenue",
+  "building": "yes",
+  "building:levels": "15",
+  "start_date": "2015",
+  "website": "https://www.hilton.com/en/hotels/seabagi-hilton-garden-inn-seattle-downtown/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 49.5
+ }
+}

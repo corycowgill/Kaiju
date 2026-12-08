@@ -1,0 +1,53 @@
+{
+ "building": "b1148",
+ "name": "Marianne",
+ "osmRef": "way/206049461",
+ "layout": {
+  "xz": [
+   282.7,
+   -311.0
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.5,
+    -7.0
+   ],
+   [
+    -15.5,
+    7.5
+   ],
+   [
+    12.5,
+    7.0
+   ],
+   [
+    13.5,
+    -2.0
+   ],
+   [
+    15.5,
+    -2.0
+   ],
+   [
+    15.5,
+    -7.0
+   ]
+  ],
+  "areaM2": 418
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Marianne",
+  "addr:housenumber": "414",
+  "addr:street": "Belmont Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.5
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "building": "b979",
+ "name": "Dakar",
+ "osmRef": "way/206049342",
+ "layout": {
+  "xz": [
+   263.4,
+   -342.8
+  ],
+  "heightM": 15.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.0,
+    -9.0
+   ],
+   [
+    -15.0,
+    9.5
+   ],
+   [
+    15.0,
+    8.5
+   ],
+   [
+    15.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 532
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Dakar",
+  "addr:housenumber": "520",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.5
+ }
+}

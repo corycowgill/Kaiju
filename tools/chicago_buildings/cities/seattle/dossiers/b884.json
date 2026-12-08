@@ -1,0 +1,73 @@
+{
+ "building": "b884",
+ "name": "Jem Way",
+ "osmRef": "way/231753634",
+ "layout": {
+  "xz": [
+   -219.2,
+   -423.8
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -19.5,
+    -13.0
+   ],
+   [
+    -19.5,
+    3.5
+   ],
+   [
+    -16.5,
+    3.5
+   ],
+   [
+    -16.5,
+    -1.5
+   ],
+   [
+    9.0,
+    -1.5
+   ],
+   [
+    9.0,
+    8.5
+   ],
+   [
+    7.5,
+    8.5
+   ],
+   [
+    7.5,
+    11.5
+   ],
+   [
+    8.5,
+    13.0
+   ],
+   [
+    19.5,
+    13.5
+   ],
+   [
+    20.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 621
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Jem Way",
+  "addr:housenumber": "915",
+  "addr:street": "Queen Anne Avenue North",
+  "building": "residential"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0
+ }
+}

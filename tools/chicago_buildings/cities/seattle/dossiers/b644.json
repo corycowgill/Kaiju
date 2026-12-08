@@ -1,0 +1,79 @@
+{
+ "building": "b644",
+ "name": "Viceroy",
+ "osmRef": "way/206049334",
+ "layout": {
+  "xz": [
+   285.4,
+   -330.9
+  ],
+  "heightM": 21.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    26.5,
+    -18.5
+   ],
+   [
+    12.5,
+    -18.5
+   ],
+   [
+    12.5,
+    -8.0
+   ],
+   [
+    -5.0,
+    -8.0
+   ],
+   [
+    -5.0,
+    4.5
+   ],
+   [
+    -7.0,
+    4.5
+   ],
+   [
+    -7.0,
+    -17.0
+   ],
+   [
+    -26.0,
+    -17.0
+   ],
+   [
+    -26.0,
+    15.0
+   ],
+   [
+    -20.0,
+    15.0
+   ],
+   [
+    -20.0,
+    17.5
+   ],
+   [
+    26.0,
+    18.5
+   ]
+  ],
+  "areaM2": 1631
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Viceroy",
+  "addr:housenumber": "505",
+  "addr:street": "Boylston Avenue East",
+  "building": "apartments",
+  "start_date": "1930",
+  "architect": "William J. Bain, Sr"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 21.0
+ }
+}

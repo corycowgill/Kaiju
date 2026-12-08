@@ -1,0 +1,63 @@
+{
+ "building": "b802",
+ "name": "Marq 221",
+ "osmRef": "way/223928488",
+ "layout": {
+  "xz": [
+   1.2,
+   -88.6
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -9.5,
+    -30.0
+   ],
+   [
+    -31.5,
+    -5.0
+   ],
+   [
+    -14.0,
+    10.0
+   ],
+   [
+    -3.0,
+    -1.5
+   ],
+   [
+    1.5,
+    2.5
+   ],
+   [
+    -8.5,
+    15.0
+   ],
+   [
+    9.0,
+    30.5
+   ],
+   [
+    31.5,
+    5.0
+   ]
+  ],
+  "areaM2": 1700
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Marq 221",
+  "addr:housenumber": "211",
+  "addr:street": "Lenora Street",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "1999"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

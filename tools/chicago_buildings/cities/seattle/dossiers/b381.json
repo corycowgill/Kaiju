@@ -1,0 +1,73 @@
+{
+ "building": "b381",
+ "name": "Hyatt House",
+ "osmRef": "way/359861671",
+ "layout": {
+  "xz": [
+   -82.7,
+   -258.6
+  ],
+  "heightM": 27.0,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    6.5
+   ],
+   [
+    -18.0,
+    33.0
+   ],
+   [
+    17.0,
+    33.5
+   ],
+   [
+    17.5,
+    13.0
+   ],
+   [
+    15.5,
+    13.0
+   ],
+   [
+    17.5,
+    -33.0
+   ],
+   [
+    -10.5,
+    0.0
+   ],
+   [
+    -5.0,
+    4.5
+   ],
+   [
+    -7.5,
+    7.0
+   ],
+   [
+    -13.5,
+    2.0
+   ]
+  ],
+  "areaM2": 1536
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hyatt House",
+  "addr:housenumber": "201",
+  "addr:street": "5th Avenue North",
+  "building": "yes",
+  "building:levels": "7",
+  "start_date": "2015",
+  "website": "https://seattledowntown.house.hyatt.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 27.0
+ }
+}

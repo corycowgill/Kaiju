@@ -1,0 +1,115 @@
+{
+ "building": "b907",
+ "name": "The Maxwell Hotel",
+ "osmRef": "way/231753245",
+ "layout": {
+  "xz": [
+   -124.9,
+   -382.2
+  ],
+  "heightM": 16.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -19.0,
+    -18.0
+   ],
+   [
+    -25.0,
+    -17.5
+   ],
+   [
+    -25.0,
+    -14.5
+   ],
+   [
+    -28.0,
+    -14.5
+   ],
+   [
+    -28.0,
+    -12.5
+   ],
+   [
+    -36.5,
+    -14.0
+   ],
+   [
+    -38.5,
+    13.5
+   ],
+   [
+    -3.5,
+    13.5
+   ],
+   [
+    9.0,
+    14.5
+   ],
+   [
+    9.0,
+    17.0
+   ],
+   [
+    37.5,
+    14.5
+   ],
+   [
+    36.0,
+    -15.0
+   ],
+   [
+    19.0,
+    -15.5
+   ],
+   [
+    19.0,
+    -12.0
+   ],
+   [
+    16.0,
+    -12.0
+   ],
+   [
+    17.5,
+    3.5
+   ],
+   [
+    13.0,
+    3.5
+   ],
+   [
+    13.0,
+    -6.0
+   ],
+   [
+    -22.5,
+    -6.5
+   ],
+   [
+    -22.5,
+    -10.5
+   ],
+   [
+    -19.0,
+    -10.5
+   ]
+  ],
+  "areaM2": 1818
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Maxwell Hotel",
+  "addr:housenumber": "300",
+  "addr:street": "Roy Street",
+  "building": "yes",
+  "website": "http://www.themaxwellhotel.com",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

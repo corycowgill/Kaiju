@@ -1,0 +1,46 @@
+{
+ "building": "b227",
+ "name": "Belgrove Court",
+ "osmRef": "way/206048380",
+ "layout": {
+  "xz": [
+   241.6,
+   -213.7
+  ],
+  "heightM": 43.0,
+  "levels": 12,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -13.5,
+    -14.0
+   ],
+   [
+    -14.5,
+    12.5
+   ],
+   [
+    14.0,
+    13.0
+   ],
+   [
+    14.5,
+    -13.5
+   ]
+  ],
+  "areaM2": 749
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Belgrove Court",
+  "addr:housenumber": "1808",
+  "addr:street": "Bellevue Avenue",
+  "building": "apartments",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.0
+ }
+}

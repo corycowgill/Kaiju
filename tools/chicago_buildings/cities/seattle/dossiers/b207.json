@@ -1,0 +1,50 @@
+{
+ "building": "b207",
+ "name": "",
+ "osmRef": "way/238141877",
+ "layout": {
+  "xz": [
+   236.8,
+   -419.6
+  ],
+  "heightM": 46.5,
+  "levels": 13,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    3.0,
+    -9.0
+   ],
+   [
+    -6.5,
+    -5.0
+   ],
+   [
+    -5.0,
+    -1.5
+   ],
+   [
+    -7.5,
+    0.0
+   ],
+   [
+    -0.5,
+    8.5
+   ],
+   [
+    9.0,
+    4.5
+   ]
+  ],
+  "areaM2": 168
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 46.5
+ }
+}

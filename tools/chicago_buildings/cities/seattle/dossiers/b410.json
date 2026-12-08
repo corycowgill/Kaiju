@@ -1,0 +1,135 @@
+{
+ "building": "b410",
+ "name": "Residence Inn by Marriott Seattle Downtown/Lake Union",
+ "osmRef": "way/217604444",
+ "layout": {
+  "xz": [
+   137.5,
+   -400.8
+  ],
+  "heightM": 26.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    49.5,
+    52.5
+   ],
+   [
+    47.0,
+    -52.0
+   ],
+   [
+    44.0,
+    -54.5
+   ],
+   [
+    37.0,
+    -54.5
+   ],
+   [
+    34.0,
+    -51.0
+   ],
+   [
+    34.0,
+    -45.0
+   ],
+   [
+    29.5,
+    -44.0
+   ],
+   [
+    29.0,
+    -3.5
+   ],
+   [
+    25.0,
+    0.0
+   ],
+   [
+    19.5,
+    0.0
+   ],
+   [
+    19.5,
+    -1.5
+   ],
+   [
+    12.5,
+    -1.5
+   ],
+   [
+    12.5,
+    -4.5
+   ],
+   [
+    -6.5,
+    -3.5
+   ],
+   [
+    -8.5,
+    -1.5
+   ],
+   [
+    -9.0,
+    17.5
+   ],
+   [
+    -6.5,
+    17.5
+   ],
+   [
+    -4.5,
+    30.0
+   ],
+   [
+    -8.0,
+    34.5
+   ],
+   [
+    -40.5,
+    35.5
+   ],
+   [
+    -41.5,
+    40.0
+   ],
+   [
+    -44.5,
+    40.0
+   ],
+   [
+    -47.5,
+    43.0
+   ],
+   [
+    -47.5,
+    50.5
+   ],
+   [
+    -44.5,
+    53.0
+   ],
+   [
+    -34.5,
+    54.0
+   ]
+  ],
+  "areaM2": 4727
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Residence Inn by Marriott Seattle Downtown/Lake Union",
+  "addr:housenumber": "800",
+  "addr:street": "Fairview Avenue North",
+  "building": "yes",
+  "building:levels": "7",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 26.5
+ }
+}

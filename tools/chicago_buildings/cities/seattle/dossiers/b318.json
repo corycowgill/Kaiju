@@ -1,0 +1,120 @@
+{
+ "building": "b318",
+ "name": "Hyatt Place Seattle/Downtown",
+ "osmRef": "way/359894111",
+ "layout": {
+  "xz": [
+   -32.1,
+   -232.3
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -14.5,
+    -35.0
+   ],
+   [
+    -16.5,
+    -23.0
+   ],
+   [
+    -15.0,
+    -23.0
+   ],
+   [
+    -14.5,
+    -16.0
+   ],
+   [
+    -11.0,
+    -15.5
+   ],
+   [
+    -11.0,
+    -8.5
+   ],
+   [
+    -17.5,
+    -7.5
+   ],
+   [
+    -18.0,
+    2.5
+   ],
+   [
+    -14.0,
+    2.5
+   ],
+   [
+    -15.5,
+    30.0
+   ],
+   [
+    -13.5,
+    30.0
+   ],
+   [
+    -13.5,
+    33.5
+   ],
+   [
+    7.5,
+    33.0
+   ],
+   [
+    16.0,
+    34.5
+   ],
+   [
+    17.5,
+    10.0
+   ],
+   [
+    16.0,
+    5.0
+   ],
+   [
+    10.0,
+    5.0
+   ],
+   [
+    10.0,
+    -7.5
+   ],
+   [
+    13.5,
+    -8.0
+   ],
+   [
+    13.5,
+    -15.0
+   ],
+   [
+    17.0,
+    -15.5
+   ],
+   [
+    17.0,
+    -35.0
+   ]
+  ],
+  "areaM2": 2057
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hyatt Place Seattle/Downtown",
+  "addr:housenumber": "110",
+  "addr:street": "6th Avenue North",
+  "building": "yes",
+  "start_date": "2010",
+  "website": "https://seattledowntown.place.hyatt.com/en/hotel/home.html",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.0
+ }
+}

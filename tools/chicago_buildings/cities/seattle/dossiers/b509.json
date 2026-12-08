@@ -1,0 +1,45 @@
+{
+ "building": "b509",
+ "name": "Queen Anne Square",
+ "osmRef": "way/231753234",
+ "layout": {
+  "xz": [
+   -268.1,
+   -364.6
+  ],
+  "heightM": 23.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -12.5,
+    -21.0
+   ],
+   [
+    -12.5,
+    21.0
+   ],
+   [
+    12.5,
+    21.5
+   ],
+   [
+    13.0,
+    -21.0
+   ]
+  ],
+  "areaM2": 1067
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Queen Anne Square",
+  "addr:housenumber": "220",
+  "addr:street": "West Mercer Street",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.5
+ }
+}

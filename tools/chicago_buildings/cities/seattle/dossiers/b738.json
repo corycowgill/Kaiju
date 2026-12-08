@@ -1,0 +1,82 @@
+{
+ "building": "b738",
+ "name": "Biltmore Apartments",
+ "osmRef": "way/169508513",
+ "layout": {
+  "xz": [
+   252.2,
+   -242.7
+  ],
+  "heightM": 19.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -25.0,
+    -16.5
+   ],
+   [
+    -25.0,
+    -4.5
+   ],
+   [
+    -19.0,
+    -4.5
+   ],
+   [
+    -20.5,
+    16.5
+   ],
+   [
+    -2.5,
+    15.5
+   ],
+   [
+    -4.5,
+    -2.5
+   ],
+   [
+    2.5,
+    -1.0
+   ],
+   [
+    8.0,
+    -2.5
+   ],
+   [
+    6.5,
+    16.5
+   ],
+   [
+    25.0,
+    15.5
+   ],
+   [
+    24.5,
+    3.5
+   ],
+   [
+    23.0,
+    3.5
+   ],
+   [
+    24.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 1312
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Biltmore Apartments",
+  "addr:housenumber": "418",
+  "addr:street": "East Loretta Place",
+  "building": "apartments",
+  "architect": "Bertram Dudley Stuart; Arthur Wheatley"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.5
+ }
+}

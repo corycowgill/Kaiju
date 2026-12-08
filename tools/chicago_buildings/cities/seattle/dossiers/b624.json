@@ -1,0 +1,79 @@
+{
+ "building": "b624",
+ "name": "St. Paul's Episcopal Church",
+ "osmRef": "way/333906056",
+ "layout": {
+  "xz": [
+   -201.7,
+   -371.0
+  ],
+  "heightM": 21.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -11.5,
+    7.5
+   ],
+   [
+    -11.5,
+    17.5
+   ],
+   [
+    11.0,
+    17.5
+   ],
+   [
+    11.0,
+    2.5
+   ],
+   [
+    8.5,
+    2.5
+   ],
+   [
+    8.5,
+    -17.5
+   ],
+   [
+    -8.0,
+    -17.5
+   ],
+   [
+    -8.0,
+    -12.5
+   ],
+   [
+    -10.5,
+    -12.5
+   ],
+   [
+    -10.5,
+    3.0
+   ],
+   [
+    -8.0,
+    3.0
+   ],
+   [
+    -8.0,
+    7.5
+   ]
+  ],
+  "areaM2": 689
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "St. Paul's Episcopal Church",
+  "addr:housenumber": "15",
+  "addr:street": "Roy Street",
+  "building": "yes",
+  "website": "https://www.stpaulseattle.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 21.5
+ }
+}

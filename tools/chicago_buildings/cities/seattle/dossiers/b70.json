@@ -1,0 +1,111 @@
+{
+ "building": "b70",
+ "name": "1111 Third Avenue",
+ "osmRef": "way/232080287",
+ "layout": {
+  "xz": [
+   106.7,
+   41.5
+  ],
+  "heightM": 135.5,
+  "levels": 38,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -27.0,
+    -14.0
+   ],
+   [
+    0.0,
+    30.5
+   ],
+   [
+    27.0,
+    14.0
+   ],
+   [
+    27.5,
+    12.0
+   ],
+   [
+    -0.5,
+    -30.5
+   ]
+  ],
+  "areaM2": 1679
+ },
+ "podiums": [
+  "b526",
+  "b527"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "1111 Third Avenue",
+  "addr:housenumber": "1111",
+  "addr:street": "3rd Avenue",
+  "building": "yes",
+  "height": "138",
+  "building:levels": "34",
+  "start_date": "1980",
+  "roof:shape": "flat",
+  "wikidata": "Q4547301",
+  "wikipedia": "en:1111 Third Avenue"
+ },
+ "parts": [
+  {
+   "osm": "way/447325045",
+   "poly": [
+    [
+     -11.98,
+     -9.74
+    ],
+    [
+     -4.33,
+     2.15
+    ],
+    [
+     2.84,
+     -2.45
+    ],
+    [
+     -4.81,
+     -14.33
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 120
+  }
+ ],
+ "partsCoverage": 0.07,
+ "partsTopM": null,
+ "wikidata": {
+  "id": "Q4547301",
+  "label": "1111 Third Avenue",
+  "description": "building in Seattle",
+  "floors": [
+   34
+  ],
+  "year": "1980",
+  "images": [
+   "1111 Third Avenue (Seattle, Washington).jpg"
+  ],
+  "enwiki": "1111 Third Avenue"
+ },
+ "wikipedia": {
+  "title": "1111 Third Avenue",
+  "infoboxImage": "1111 Third Avenue, Seattle, from the west.jpg",
+  "infobox": {
+   "architect": "| structural_engineer =",
+   "floor_count": "34",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 34",
+   "completion_date": "1980"
+  },
+  "lead": "1111 Third Avenue is a high-rise office building located in downtown Seattle, Washington. It was completed in 1980 and has 34 floors. At the time of the completion, it became the 8th tallest building in Seattle. It is owned and operated by Unico Properties. It has an outdoor landscaped area with seating and tables accented by bronze statues by sculptor Robert Graham, and floor to ceiling windows. The exterior of the building is composed of precast concrete with exposed aggregate surfaces and dual-glazed, solar bronze glass."
+ },
+ "heights": {
+  "layout": 135.5,
+  "osm": 138.0
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "building": "b220",
+ "name": "Frye Apartments",
+ "osmRef": "way/226323020",
+ "layout": {
+  "xz": [
+   178.5,
+   156.3
+  ],
+  "heightM": 44.0,
+  "levels": 12,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -20.0,
+    -19.0
+   ],
+   [
+    -18.5,
+    -14.5
+   ],
+   [
+    -19.0,
+    17.5
+   ],
+   [
+    20.5,
+    18.5
+   ],
+   [
+    20.5,
+    3.0
+   ],
+   [
+    8.5,
+    3.5
+   ],
+   [
+    7.5,
+    2.0
+   ],
+   [
+    8.5,
+    -3.0
+   ],
+   [
+    20.5,
+    -2.0
+   ],
+   [
+    20.5,
+    -19.0
+   ]
+  ],
+  "areaM2": 1382
+ },
+ "podiums": [
+  "b994",
+  "b995"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Frye Apartments",
+  "addr:housenumber": "223",
+  "addr:street": "Yesler Way",
+  "building": "apartments",
+  "building:levels": "10",
+  "start_date": "1908"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 44.0
+ }
+}

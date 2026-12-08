@@ -1,0 +1,48 @@
+{
+ "building": "b162",
+ "name": "CenturyLink",
+ "osmRef": "way/362819087",
+ "layout": {
+  "xz": [
+   -16.4,
+   -87.9
+  ],
+  "heightM": 56.5,
+  "levels": 16,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -3.0,
+    -25.0
+   ],
+   [
+    -25.5,
+    0.0
+   ],
+   [
+    3.0,
+    25.0
+   ],
+   [
+    25.0,
+    0.0
+   ]
+  ],
+  "areaM2": 1262
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "CenturyLink",
+  "addr:housenumber": "2101",
+  "addr:street": "2nd Avenue",
+  "building": "commercial",
+  "building:levels": "12",
+  "start_date": "1985",
+  "building:material": "brick"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 56.5
+ }
+}

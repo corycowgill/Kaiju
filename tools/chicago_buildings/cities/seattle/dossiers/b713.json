@@ -1,0 +1,83 @@
+{
+ "building": "b713",
+ "name": "Maritime Building",
+ "osmRef": "way/140345965",
+ "layout": {
+  "xz": [
+   76.9,
+   106.1
+  ],
+  "heightM": 20.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -1.0,
+    -43.5
+   ],
+   [
+    -36.5,
+    -21.0
+   ],
+   [
+    -23.0,
+    0.5
+   ],
+   [
+    -24.5,
+    1.5
+   ],
+   [
+    2.5,
+    42.0
+   ],
+   [
+    38.5,
+    20.0
+   ]
+  ],
+  "areaM2": 3172
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Maritime Building",
+  "addr:housenumber": "911",
+  "addr:street": "Western Avenue",
+  "building": "office",
+  "building:levels": "4",
+  "start_date": "1910",
+  "website": "https://www.maritimebuilding.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/719044278",
+   "poly": [
+    [
+     -20.43,
+     -17.13
+    ],
+    [
+     5.01,
+     24.29
+    ],
+    [
+     19.85,
+     15.23
+    ],
+    [
+     -5.6,
+     -26.19
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 845
+  }
+ ],
+ "partsCoverage": 0.27,
+ "partsTopM": null,
+ "heights": {
+  "layout": 20.0
+ }
+}

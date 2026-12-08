@@ -1,0 +1,551 @@
+{
+ "building": "b967",
+ "name": "Stadium Place",
+ "osmRef": "way/155091106",
+ "layout": {
+  "xz": [
+   151.4,
+   236.5
+  ],
+  "heightM": 15.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -50.5,
+    7.0
+   ],
+   [
+    -52.5,
+    6.5
+   ],
+   [
+    -52.5,
+    15.0
+   ],
+   [
+    -50.0,
+    15.0
+   ],
+   [
+    -50.0,
+    29.0
+   ],
+   [
+    -52.5,
+    29.0
+   ],
+   [
+    -52.5,
+    32.0
+   ],
+   [
+    -50.5,
+    32.0
+   ],
+   [
+    -50.5,
+    36.0
+   ],
+   [
+    -48.5,
+    37.5
+   ],
+   [
+    -23.5,
+    37.5
+   ],
+   [
+    -23.5,
+    34.0
+   ],
+   [
+    35.0,
+    34.5
+   ],
+   [
+    35.0,
+    33.0
+   ],
+   [
+    52.5,
+    36.0
+   ],
+   [
+    53.5,
+    7.0
+   ],
+   [
+    51.0,
+    6.5
+   ],
+   [
+    52.5,
+    6.5
+   ],
+   [
+    52.5,
+    1.5
+   ],
+   [
+    51.0,
+    0.0
+   ],
+   [
+    53.0,
+    0.0
+   ],
+   [
+    53.0,
+    -8.5
+   ],
+   [
+    51.0,
+    -10.0
+   ],
+   [
+    53.0,
+    -10.0
+   ],
+   [
+    53.0,
+    -16.5
+   ],
+   [
+    51.0,
+    -16.5
+   ],
+   [
+    52.5,
+    -18.0
+   ],
+   [
+    51.0,
+    -24.0
+   ],
+   [
+    53.0,
+    -24.0
+   ],
+   [
+    51.5,
+    -34.5
+   ],
+   [
+    48.5,
+    -34.5
+   ],
+   [
+    48.5,
+    -37.5
+   ],
+   [
+    41.5,
+    -37.0
+   ],
+   [
+    41.5,
+    -34.5
+   ],
+   [
+    40.0,
+    -34.5
+   ],
+   [
+    40.0,
+    -37.5
+   ],
+   [
+    33.0,
+    -37.5
+   ],
+   [
+    33.0,
+    -34.5
+   ],
+   [
+    31.5,
+    -34.5
+   ],
+   [
+    31.5,
+    -37.0
+   ],
+   [
+    25.0,
+    -37.0
+   ],
+   [
+    25.0,
+    -34.5
+   ],
+   [
+    23.5,
+    -34.5
+   ],
+   [
+    23.5,
+    -37.0
+   ],
+   [
+    16.5,
+    -37.0
+   ],
+   [
+    16.0,
+    -33.5
+   ],
+   [
+    15.0,
+    -36.0
+   ],
+   [
+    8.0,
+    -35.5
+   ],
+   [
+    7.0,
+    -33.5
+   ],
+   [
+    7.0,
+    -36.0
+   ],
+   [
+    0.5,
+    -35.5
+   ],
+   [
+    0.5,
+    -33.5
+   ],
+   [
+    -5.5,
+    -33.5
+   ],
+   [
+    -5.5,
+    -36.0
+   ],
+   [
+    -12.0,
+    -36.0
+   ],
+   [
+    -12.0,
+    -33.0
+   ],
+   [
+    -14.0,
+    -33.0
+   ],
+   [
+    -14.0,
+    -36.0
+   ],
+   [
+    -18.5,
+    -36.0
+   ],
+   [
+    -18.5,
+    -33.0
+   ],
+   [
+    -25.0,
+    -33.0
+   ],
+   [
+    -25.0,
+    -27.5
+   ],
+   [
+    -27.5,
+    -27.5
+   ],
+   [
+    -27.5,
+    -31.5
+   ],
+   [
+    -33.0,
+    -31.5
+   ],
+   [
+    -33.0,
+    -28.0
+   ],
+   [
+    -35.0,
+    -28.0
+   ],
+   [
+    -34.5,
+    -31.5
+   ],
+   [
+    -40.0,
+    -31.5
+   ],
+   [
+    -40.0,
+    -28.0
+   ],
+   [
+    -42.0,
+    -28.0
+   ],
+   [
+    -42.0,
+    -31.5
+   ],
+   [
+    -47.0,
+    -31.0
+   ],
+   [
+    -49.0,
+    -25.5
+   ],
+   [
+    -52.5,
+    -25.5
+   ],
+   [
+    -52.5,
+    -21.0
+   ],
+   [
+    -50.5,
+    -20.0
+   ],
+   [
+    -52.5,
+    -20.0
+   ],
+   [
+    -52.0,
+    -16.0
+   ],
+   [
+    -50.5,
+    -15.0
+   ],
+   [
+    -52.5,
+    -15.0
+   ],
+   [
+    -52.5,
+    -10.5
+   ],
+   [
+    -50.5,
+    -10.0
+   ],
+   [
+    -52.5,
+    -10.0
+   ],
+   [
+    -52.5,
+    -5.5
+   ],
+   [
+    -50.5,
+    -5.5
+   ],
+   [
+    -52.5,
+    -4.5
+   ],
+   [
+    -52.5,
+    -0.5
+   ],
+   [
+    -50.5,
+    0.5
+   ],
+   [
+    -52.5,
+    0.5
+   ],
+   [
+    -52.5,
+    5.0
+   ],
+   [
+    -50.5,
+    5.0
+   ]
+  ],
+  "areaM2": 7227
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Stadium Place",
+  "alt_name": "North Lot Development",
+  "addr:housenumber": "521",
+  "addr:street": "Stadium Place South",
+  "building": "apartments",
+  "height": "79",
+  "start_date": "2013",
+  "wikidata": "Q7596493",
+  "wikipedia": "en:Stadium Place"
+ },
+ "parts": [
+  {
+   "osm": "way/439990193",
+   "poly": [
+    [
+     -0.31,
+     34.22
+    ],
+    [
+     5.18,
+     15.65
+    ],
+    [
+     6.76,
+     15.74
+    ],
+    [
+     6.97,
+     9.5
+    ],
+    [
+     33.69,
+     5.23
+    ],
+    [
+     48.56,
+     8.29
+    ],
+    [
+     48.39,
+     34.52
+    ]
+   ],
+   "top": 79.0,
+   "min": 0.0,
+   "areaM2": 1216,
+   "material": "glass",
+   "name": "The Wave"
+  },
+  {
+   "osm": "way/439990190",
+   "poly": [
+    [
+     -25.9,
+     -29.85
+    ],
+    [
+     -26.31,
+     34.05
+    ],
+    [
+     -50.31,
+     33.89
+    ],
+    [
+     -50.19,
+     16.16
+    ],
+    [
+     -49.9,
+     -30.0
+    ]
+   ],
+   "top": 36.0,
+   "min": 0.0,
+   "areaM2": 1533,
+   "name": "The Nolo"
+  },
+  {
+   "osm": "way/487499036",
+   "poly": [
+    [
+     -25.88,
+     -33.92
+    ],
+    [
+     -25.9,
+     -29.85
+    ],
+    [
+     -26.31,
+     34.05
+    ],
+    [
+     -0.31,
+     34.22
+    ],
+    [
+     5.18,
+     15.65
+    ],
+    [
+     6.76,
+     15.74
+    ],
+    [
+     6.97,
+     9.5
+    ],
+    [
+     33.69,
+     5.23
+    ],
+    [
+     48.56,
+     8.29
+    ],
+    [
+     48.84,
+     -35.04
+    ],
+    [
+     14.63,
+     -35.26
+    ],
+    [
+     14.63,
+     -33.66
+    ]
+   ],
+   "top": 10.8,
+   "min": 0.0,
+   "areaM2": 3917
+  }
+ ],
+ "partsCoverage": 0.92,
+ "partsTopM": 79.0,
+ "wikidata": {
+  "id": "Q7596493",
+  "label": "Stadium Place",
+  "description": "development project in Seattle, Washington, US",
+  "images": [
+   "Stadium Place West from CenturyLink Field parking lot.jpg"
+  ],
+  "commonsCategory": "Stadium Place",
+  "enwiki": "Stadium Place"
+ },
+ "wikipedia": {
+  "title": "Stadium Place",
+  "infoboxImage": "Stadium Place West from CenturyLink Field parking lot.jpg",
+  "infobox": {
+   "architecture_firm": "Zimmer Gunsul Frasca Architects"
+  },
+  "lead": "Stadium Place, also known as the North Lot Development, is a mixed-use development project in the Pioneer Square neighborhood of Seattle, Washington, replacing a parking lot north of Lumen Field.\n\nThe first phase of the project, located on the west side of 2nd Avenue South, was completed in 2014 and consists of The Wave, a 26-story residential high-rise building, and The Nolo, a 10-story apartment building. The second phase, on the east side, will be completed in 2017 and consist of an office building named Hawk Tower and an Embassy Suites hotel.",
+  "sections": {
+   "Buildings": "Stadium Place consists of four buildings on two blocks along South King Street:\n*The Wave: a 26-story, residential high-rise with condominiums (opened in 2014)\n*The Nolo, a 10-story apartment building (opened in 2013)\n*Hawk Tower: a 21-story office building partially leased by Avalara, to open in 2017"
+  }
+ },
+ "heights": {
+  "layout": 15.5,
+  "osm": 79.0,
+  "parts": 79.0
+ }
+}

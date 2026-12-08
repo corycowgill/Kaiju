@@ -1,0 +1,111 @@
+{
+ "building": "b142",
+ "name": "Market Place Tower",
+ "osmRef": "way/206880345",
+ "layout": {
+  "xz": [
+   -20.3,
+   -63.6
+  ],
+  "heightM": 68.5,
+  "levels": 19,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -27.0,
+    -9.0
+   ],
+   [
+    -9.0,
+    6.0
+   ],
+   [
+    -17.5,
+    15.5
+   ],
+   [
+    -5.0,
+    26.5
+   ],
+   [
+    -3.0,
+    24.0
+   ],
+   [
+    -0.5,
+    26.0
+   ],
+   [
+    5.5,
+    25.5
+   ],
+   [
+    8.0,
+    27.5
+   ],
+   [
+    14.0,
+    21.5
+   ],
+   [
+    17.0,
+    24.0
+   ],
+   [
+    21.0,
+    19.0
+   ],
+   [
+    20.0,
+    18.0
+   ],
+   [
+    23.0,
+    14.5
+   ],
+   [
+    21.0,
+    12.5
+   ],
+   [
+    23.0,
+    10.0
+   ],
+   [
+    19.0,
+    7.0
+   ],
+   [
+    30.0,
+    -5.5
+   ],
+   [
+    -5.5,
+    -36.5
+   ],
+   [
+    -26.5,
+    -12.5
+   ]
+  ],
+  "areaM2": 2044
+ },
+ "podiums": [
+  "b688"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Market Place Tower",
+  "addr:housenumber": "2025",
+  "addr:street": "1st Avenue",
+  "building": "apartments",
+  "building:levels": "17",
+  "start_date": "1988",
+  "building:material": "glass",
+  "website": "http://marketplacetower.com/home.axis"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 68.5
+ }
+}

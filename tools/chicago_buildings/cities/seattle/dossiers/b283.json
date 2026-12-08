@@ -1,0 +1,62 @@
+{
+ "building": "b283",
+ "name": "Lindeman Pavilion",
+ "osmRef": "way/333368184",
+ "layout": {
+  "xz": [
+   216.8,
+   -42.3
+  ],
+  "heightM": 35.0,
+  "levels": 10,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -26.0,
+    -8.0
+   ],
+   [
+    -5.5,
+    24.5
+   ],
+   [
+    -2.5,
+    23.0
+   ],
+   [
+    -1.0,
+    24.5
+   ],
+   [
+    23.5,
+    9.5
+   ],
+   [
+    22.0,
+    7.0
+   ],
+   [
+    24.5,
+    6.0
+   ],
+   [
+    4.0,
+    -27.0
+   ]
+  ],
+  "areaM2": 1437
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lindeman Pavilion",
+  "addr:housenumber": "1201",
+  "addr:street": "Terry Avenue",
+  "building": "hospital",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "building": "b295",
+ "name": "",
+ "osmRef": "way/206048381",
+ "layout": {
+  "xz": [
+   235.6,
+   -270.7
+  ],
+  "heightM": 32.0,
+  "levels": 9,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -10.5,
+    -7.0
+   ],
+   [
+    -10.5,
+    7.0
+   ],
+   [
+    10.5,
+    7.0
+   ],
+   [
+    10.0,
+    -5.5
+   ]
+  ],
+  "areaM2": 275
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "321",
+  "addr:street": "East Thomas Street",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.0
+ }
+}

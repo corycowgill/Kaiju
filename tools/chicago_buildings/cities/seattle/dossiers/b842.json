@@ -1,0 +1,45 @@
+{
+ "building": "b842",
+ "name": "Homborness",
+ "osmRef": "way/206049393",
+ "layout": {
+  "xz": [
+   288.4,
+   -295.3
+  ],
+  "heightM": 17.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -9.5,
+    14.5
+   ],
+   [
+    9.5,
+    15.0
+   ],
+   [
+    10.0,
+    -15.0
+   ],
+   [
+    -9.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 570
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Homborness",
+  "addr:housenumber": "321",
+  "addr:street": "Boylston Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.5
+ }
+}

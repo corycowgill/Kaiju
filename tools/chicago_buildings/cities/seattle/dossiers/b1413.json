@@ -1,0 +1,46 @@
+{
+ "building": "b1413",
+ "name": "Summit Place",
+ "osmRef": "way/206051278",
+ "layout": {
+  "xz": [
+   249.8,
+   -169.9
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.0,
+    -11.5
+   ],
+   [
+    -15.0,
+    12.0
+   ],
+   [
+    15.0,
+    12.0
+   ],
+   [
+    15.0,
+    -11.5
+   ]
+  ],
+  "areaM2": 705
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Summit Place",
+  "addr:housenumber": "1629",
+  "addr:street": "Summit Avenue",
+  "building": "apartments",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "building": "b2073",
+ "name": "Metro Employee Parking",
+ "osmRef": "way/23780967",
+ "layout": {
+  "xz": [
+   239.8,
+   378.3
+  ],
+  "heightM": 6.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -28.5,
+    -52.5
+   ],
+   [
+    -29.0,
+    53.0
+   ],
+   [
+    25.0,
+    53.5
+   ],
+   [
+    25.0,
+    50.0
+   ],
+   [
+    28.5,
+    50.0
+   ],
+   [
+    28.0,
+    -48.5
+   ],
+   [
+    26.5,
+    -48.5
+   ],
+   [
+    26.5,
+    -52.0
+   ],
+   [
+    20.0,
+    -53.0
+   ]
+  ],
+  "areaM2": 6022
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Metro Employee Parking",
+  "addr:housenumber": "1233",
+  "addr:street": "6th Avenue South",
+  "building": "yes",
+  "building:levels": "5",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 6.0
+ }
+}

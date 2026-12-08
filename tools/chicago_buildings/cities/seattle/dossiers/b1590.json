@@ -1,0 +1,43 @@
+{
+ "building": "b1590",
+ "name": "Maintenance",
+ "osmRef": "way/86572667",
+ "layout": {
+  "xz": [
+   175.9,
+   426.4
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    13.0,
+    -91.5
+   ],
+   [
+    -13.5,
+    -91.5
+   ],
+   [
+    -13.0,
+    91.5
+   ],
+   [
+    13.5,
+    91.5
+   ]
+  ],
+  "areaM2": 4850
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Maintenance",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

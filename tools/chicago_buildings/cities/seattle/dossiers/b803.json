@@ -1,0 +1,68 @@
+{
+ "building": "b803",
+ "name": "Hotel Five",
+ "osmRef": "way/223926962",
+ "layout": {
+  "xz": [
+   8.8,
+   -160.6
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -35.0,
+    -8.5
+   ],
+   [
+    14.5,
+    33.0
+   ],
+   [
+    35.0,
+    8.5
+   ],
+   [
+    22.5,
+    -2.0
+   ],
+   [
+    12.0,
+    10.0
+   ],
+   [
+    -9.5,
+    -8.5
+   ],
+   [
+    -13.0,
+    -4.5
+   ],
+   [
+    -4.0,
+    -17.0
+   ],
+   [
+    -18.0,
+    -29.0
+   ]
+  ],
+  "areaM2": 1500
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hotel Five",
+  "addr:housenumber": "2200",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "building:levels": "5",
+  "start_date": "1978",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

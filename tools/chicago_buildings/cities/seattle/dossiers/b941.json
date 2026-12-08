@@ -1,0 +1,45 @@
+{
+ "building": "b941",
+ "name": "San Marco",
+ "osmRef": "way/236757174",
+ "layout": {
+  "xz": [
+   274.7,
+   -44.7
+  ],
+  "heightM": 16.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    11.5,
+    -18.5
+   ],
+   [
+    -21.5,
+    2.0
+   ],
+   [
+    -11.5,
+    18.5
+   ],
+   [
+    22.0,
+    -2.0
+   ]
+  ],
+  "areaM2": 759
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "San Marco",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1905"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "building": "b243",
+ "name": "Avenue One",
+ "osmRef": "way/223916475",
+ "layout": {
+  "xz": [
+   -135.6,
+   -166.5
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -23.0,
+    4.0
+   ],
+   [
+    -7.0,
+    15.0
+   ],
+   [
+    -2.0,
+    21.0
+   ],
+   [
+    2.0,
+    19.5
+   ],
+   [
+    20.0,
+    -1.0
+   ],
+   [
+    21.5,
+    -5.5
+   ],
+   [
+    1.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 1016
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Avenue One",
+  "addr:housenumber": "2721",
+  "addr:street": "1st Avenue",
+  "building": "apartments",
+  "building:levels": "12",
+  "start_date": "2005"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

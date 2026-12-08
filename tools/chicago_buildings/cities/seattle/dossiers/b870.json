@@ -1,0 +1,73 @@
+{
+ "building": "b870",
+ "name": "Hacienda",
+ "osmRef": "way/238141818",
+ "layout": {
+  "xz": [
+   240.8,
+   -441.5
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    2.0,
+    -14.0
+   ],
+   [
+    0.5,
+    -15.0
+   ],
+   [
+    -15.5,
+    9.0
+   ],
+   [
+    -4.0,
+    19.0
+   ],
+   [
+    5.5,
+    6.0
+   ],
+   [
+    1.0,
+    3.0
+   ],
+   [
+    3.0,
+    0.0
+   ],
+   [
+    7.5,
+    3.5
+   ],
+   [
+    16.5,
+    -8.5
+   ],
+   [
+    6.5,
+    -16.0
+   ],
+   [
+    3.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 511
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hacienda",
+  "addr:housenumber": "1029",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0
+ }
+}

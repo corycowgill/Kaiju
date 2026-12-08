@@ -1,0 +1,108 @@
+{
+ "building": "b1123",
+ "name": "University Club",
+ "osmRef": "way/236757192",
+ "layout": {
+  "xz": [
+   264.1,
+   -26.9
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -20.0,
+    -8.5
+   ],
+   [
+    -13.0,
+    6.5
+   ],
+   [
+    -9.5,
+    4.5
+   ],
+   [
+    -2.0,
+    13.0
+   ],
+   [
+    2.5,
+    10.0
+   ],
+   [
+    9.0,
+    15.0
+   ],
+   [
+    21.0,
+    7.0
+   ],
+   [
+    6.0,
+    -16.0
+   ],
+   [
+    3.5,
+    -14.5
+   ],
+   [
+    -0.5,
+    -21.0
+   ]
+  ],
+  "areaM2": 807
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "University Club",
+  "addr:housenumber": "1004",
+  "addr:street": "Boren Avenue",
+  "building": "yes",
+  "start_date": "1889",
+  "website": "https://www.theuniversityclub.net/"
+ },
+ "parts": [
+  {
+   "osm": "way/522001669",
+   "poly": [
+    [
+     8.93,
+     -11.32
+    ],
+    [
+     18.76,
+     5.05
+    ],
+    [
+     21.52,
+     3.39
+    ],
+    [
+     13.68,
+     -9.65
+    ],
+    [
+     12.47,
+     -8.91
+    ],
+    [
+     10.47,
+     -12.24
+    ]
+   ],
+   "top": 9.0,
+   "min": 6.0,
+   "areaM2": 56,
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 9.0,
+ "heights": {
+  "layout": 14.0,
+  "parts": 9.0
+ }
+}

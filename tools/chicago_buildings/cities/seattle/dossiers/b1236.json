@@ -1,0 +1,54 @@
+{
+ "building": "b1236",
+ "name": "Bradbury Apartments",
+ "osmRef": "way/338073572",
+ "layout": {
+  "xz": [
+   231.0,
+   59.3
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -3.0,
+    -19.5
+   ],
+   [
+    -17.0,
+    -11.0
+   ],
+   [
+    2.0,
+    20.0
+   ],
+   [
+    17.5,
+    10.5
+   ],
+   [
+    15.0,
+    6.5
+   ],
+   [
+    13.5,
+    7.0
+   ]
+  ],
+  "areaM2": 607
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bradbury Apartments",
+  "addr:housenumber": "718",
+  "addr:street": "Cherry Street",
+  "building": "apartments",
+  "start_date": "1902"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

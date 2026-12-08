@@ -1,0 +1,80 @@
+{
+ "building": "b927",
+ "name": "Lauren Renee Apartments",
+ "osmRef": "way/206048369",
+ "layout": {
+  "xz": [
+   231.4,
+   -196.8
+  ],
+  "heightM": 16.0,
+  "levels": 4,
+  "heightSource": "osm:height+sea2015:apex-ground merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -16.5,
+    22.5
+   ],
+   [
+    -5.0,
+    22.5
+   ],
+   [
+    -4.0,
+    25.0
+   ],
+   [
+    -0.5,
+    25.0
+   ],
+   [
+    1.0,
+    23.0
+   ],
+   [
+    13.5,
+    23.0
+   ],
+   [
+    13.5,
+    16.0
+   ],
+   [
+    16.0,
+    15.0
+   ],
+   [
+    16.0,
+    -25.0
+   ],
+   [
+    -14.0,
+    -25.5
+   ],
+   [
+    -14.0,
+    -12.0
+   ],
+   [
+    -16.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 1507
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lauren Renee Apartments",
+  "addr:housenumber": "312",
+  "addr:street": "East Olive Place",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1914",
+  "architect": "John Creutzer"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0
+ }
+}

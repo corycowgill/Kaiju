@@ -1,0 +1,42 @@
+{
+ "building": "b148",
+ "name": "",
+ "osmRef": "way/238141954",
+ "layout": {
+  "xz": [
+   259.4,
+   -440.8
+  ],
+  "heightM": 66.5,
+  "levels": 19,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -3.0,
+    -6.5
+   ],
+   [
+    -3.0,
+    6.5
+   ],
+   [
+    3.0,
+    6.5
+   ],
+   [
+    3.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 78
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 66.5
+ }
+}

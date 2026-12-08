@@ -1,0 +1,44 @@
+{
+ "building": "b311",
+ "name": "",
+ "osmRef": "way/206082329",
+ "layout": {
+  "xz": [
+   270.3,
+   -402.3
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -6.5,
+    -4.5
+   ],
+   [
+    -7.0,
+    4.5
+   ],
+   [
+    7.0,
+    4.5
+   ],
+   [
+    7.0,
+    -4.5
+   ]
+  ],
+  "areaM2": 124
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "733",
+  "addr:street": "Belmont Place East",
+  "building": "house"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 30.5
+ }
+}

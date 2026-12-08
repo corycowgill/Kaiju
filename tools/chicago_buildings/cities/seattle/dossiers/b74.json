@@ -1,0 +1,450 @@
+{
+ "building": "b74",
+ "name": "Stratus",
+ "osmRef": "way/490586222",
+ "layout": {
+  "xz": [
+   70.2,
+   -194.7
+  ],
+  "heightM": 134.0,
+  "levels": 37,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -23.5,
+    -42.5
+   ],
+   [
+    -16.5,
+    1.5
+   ],
+   [
+    -18.5,
+    3.5
+   ],
+   [
+    -15.5,
+    6.0
+   ],
+   [
+    -17.0,
+    9.5
+   ],
+   [
+    -3.0,
+    21.5
+   ],
+   [
+    3.0,
+    29.5
+   ],
+   [
+    1.5,
+    31.0
+   ],
+   [
+    3.5,
+    29.5
+   ],
+   [
+    8.0,
+    34.5
+   ],
+   [
+    6.5,
+    36.0
+   ],
+   [
+    8.5,
+    34.5
+   ],
+   [
+    15.5,
+    39.5
+   ],
+   [
+    18.0,
+    39.5
+   ],
+   [
+    27.0,
+    30.0
+   ],
+   [
+    32.0,
+    32.5
+   ],
+   [
+    49.0,
+    12.5
+   ],
+   [
+    6.5,
+    -24.5
+   ],
+   [
+    5.0,
+    -23.0
+   ],
+   [
+    -19.0,
+    -45.0
+   ]
+  ],
+  "areaM2": 2914
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Stratus",
+  "alt_name": "9th & Lenora",
+  "addr:housenumber": "820",
+  "addr:street": "Lenora Street",
+  "building": "apartments",
+  "height": "15.2",
+  "building:levels": "5",
+  "start_date": "2018",
+  "building:material": "glass",
+  "wikidata": "Q28452046",
+  "wikipedia": "en:Stratus (building)",
+  "website": "https://www.stratusseattle.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/490586225",
+   "poly": [
+    [
+     -0.74,
+     20.51
+    ],
+    [
+     0.14,
+     19.53
+    ],
+    [
+     19.47,
+     -2.22
+    ],
+    [
+     20.53,
+     -3.41
+    ],
+    [
+     21.26,
+     -4.23
+    ],
+    [
+     34.98,
+     7.89
+    ],
+    [
+     34.25,
+     8.71
+    ],
+    [
+     25.23,
+     18.86
+    ],
+    [
+     23.63,
+     20.66
+    ],
+    [
+     15.36,
+     29.95
+    ],
+    [
+     12.97,
+     32.64
+    ]
+   ],
+   "top": 134.1,
+   "min": 0.0,
+   "areaM2": 606,
+   "roof_shape": "flat",
+   "roof_height": "12",
+   "material": "glass"
+  },
+  {
+   "osm": "way/490586223",
+   "poly": [
+    [
+     19.47,
+     -2.22
+    ],
+    [
+     10.93,
+     -9.59
+    ],
+    [
+     -6.1,
+     10.0
+    ],
+    [
+     -4.42,
+     13.25
+    ],
+    [
+     -2.37,
+     16.42
+    ],
+    [
+     -1.54,
+     17.45
+    ],
+    [
+     0.14,
+     19.53
+    ]
+   ],
+   "top": 123.0,
+   "min": 0.0,
+   "areaM2": 309,
+   "material": "glass"
+  },
+  {
+   "osm": "way/490586224",
+   "poly": [
+    [
+     -8.57,
+     2.76
+    ],
+    [
+     -1.6,
+     -0.82
+    ],
+    [
+     0.31,
+     -2.96
+    ],
+    [
+     -0.47,
+     -3.66
+    ],
+    [
+     7.86,
+     -13.02
+    ],
+    [
+     10.25,
+     -10.91
+    ],
+    [
+     10.94,
+     -11.69
+    ],
+    [
+     20.53,
+     -3.41
+    ],
+    [
+     34.25,
+     8.71
+    ],
+    [
+     35.45,
+     9.78
+    ],
+    [
+     26.43,
+     19.93
+    ],
+    [
+     25.23,
+     18.86
+    ],
+    [
+     23.63,
+     20.66
+    ],
+    [
+     24.17,
+     21.14
+    ],
+    [
+     20.9,
+     24.86
+    ],
+    [
+     17.54,
+     28.66
+    ],
+    [
+     16.12,
+     30.21
+    ],
+    [
+     15.36,
+     29.95
+    ],
+    [
+     11.93,
+     28.47
+    ],
+    [
+     8.62,
+     26.66
+    ],
+    [
+     5.5,
+     24.51
+    ],
+    [
+     2.62,
+     22.08
+    ],
+    [
+     0.14,
+     19.53
+    ],
+    [
+     -1.54,
+     17.45
+    ],
+    [
+     -2.37,
+     16.42
+    ],
+    [
+     -4.42,
+     13.25
+    ],
+    [
+     -6.1,
+     10.0
+    ],
+    [
+     -7.53,
+     6.39
+    ]
+   ],
+   "top": 114.0,
+   "min": 0.0,
+   "areaM2": 1034,
+   "material": "glass"
+  },
+  {
+   "osm": "way/490586222",
+   "poly": [
+    [
+     -17.53,
+     2.05
+    ],
+    [
+     -8.75,
+     -7.81
+    ],
+    [
+     -7.32,
+     -6.54
+    ],
+    [
+     -3.81,
+     -10.49
+    ],
+    [
+     -5.08,
+     -11.61
+    ],
+    [
+     5.17,
+     -23.13
+    ],
+    [
+     33.29,
+     1.62
+    ],
+    [
+     44.58,
+     11.7
+    ],
+    [
+     29.01,
+     29.26
+    ],
+    [
+     27.6,
+     30.78
+    ],
+    [
+     20.9,
+     24.86
+    ],
+    [
+     17.54,
+     28.66
+    ],
+    [
+     16.12,
+     30.21
+    ],
+    [
+     15.36,
+     29.95
+    ],
+    [
+     12.97,
+     32.64
+    ],
+    [
+     -0.74,
+     20.51
+    ],
+    [
+     0.14,
+     19.53
+    ],
+    [
+     -1.54,
+     17.45
+    ],
+    [
+     -3.57,
+     18.26
+    ],
+    [
+     -17.19,
+     6.23
+    ]
+   ],
+   "top": 15.2,
+   "min": 0.0,
+   "areaM2": 1816,
+   "material": "glass",
+   "name": "Stratus"
+  }
+ ],
+ "partsCoverage": 1.29,
+ "partsTopM": 134.1,
+ "wikidata": {
+  "id": "Q28452046",
+  "label": "Stratus",
+  "description": "building in Seattle",
+  "year": "2017",
+  "images": [
+   "Stratus - Seattle 01.jpg"
+  ],
+  "commonsCategory": "Stratus (building)",
+  "enwiki": "Stratus (building)"
+ },
+ "wikipedia": {
+  "title": "Stratus (building)",
+  "infoboxImage": "Stratus from Lenora Street, April 2018.jpg",
+  "infobox": {
+   "architecture_firm": "Weber ThompsonGBD Architects",
+   "architectural_style": "| structural_system =",
+   "floor_count": "43",
+   "roof": "| observatory =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 43",
+   "completion_date": "2017"
+  },
+  "lead": "Stratus is a residential high-rise building in Seattle, Washington. The 43-story skyscraper, located in the Denny Triangle neighborhood, was completed in 2017, with 396 apartments and ground-floor retail space.\n\nStratus is located across the street from Cirrus, another apartment building developed by GID that opened in 2015. Both buildings, designed by Weber Thompson, are named after cloud types stratus and cirrus, respectively."
+ },
+ "heights": {
+  "layout": 134.0,
+  "osm": 15.2,
+  "parts": 134.1
+ }
+}

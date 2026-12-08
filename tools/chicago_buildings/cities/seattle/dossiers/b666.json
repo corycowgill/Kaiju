@@ -1,0 +1,62 @@
+{
+ "building": "b666",
+ "name": "Thomas Park Ridge",
+ "osmRef": "way/206049347",
+ "layout": {
+  "xz": [
+   253.3,
+   -277.8
+  ],
+  "heightM": 20.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.0,
+    -7.0
+   ],
+   [
+    -16.5,
+    7.0
+   ],
+   [
+    -1.5,
+    7.0
+   ],
+   [
+    -1.5,
+    4.0
+   ],
+   [
+    0.5,
+    4.0
+   ],
+   [
+    0.5,
+    8.0
+   ],
+   [
+    17.0,
+    6.5
+   ],
+   [
+    16.5,
+    -7.5
+   ]
+  ],
+  "areaM2": 476
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Thomas Park Ridge",
+  "addr:housenumber": "301",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments",
+  "building:levels": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5
+ }
+}

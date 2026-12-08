@@ -1,0 +1,45 @@
+{
+ "building": "b656",
+ "name": "The Curben Hotel",
+ "osmRef": "way/206051224",
+ "layout": {
+  "xz": [
+   259.6,
+   -193.0
+  ],
+  "heightM": 20.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -13.5,
+    -6.0
+   ],
+   [
+    -13.0,
+    6.5
+   ],
+   [
+    14.0,
+    6.5
+   ],
+   [
+    13.5,
+    -6.5
+   ]
+  ],
+  "areaM2": 344
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Curben Hotel",
+  "addr:housenumber": "1726",
+  "addr:street": "Summit Avenue",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5
+ }
+}

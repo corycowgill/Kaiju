@@ -1,0 +1,317 @@
+{
+ "building": "b75",
+ "name": "Helios",
+ "osmRef": "way/94026095",
+ "layout": {
+  "xz": [
+   42.4,
+   -48.0
+  ],
+  "heightM": 134.0,
+  "levels": 37,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -21.0,
+    -9.0
+   ],
+   [
+    -19.0,
+    -5.5
+   ],
+   [
+    -21.5,
+    -4.0
+   ],
+   [
+    -25.0,
+    -9.0
+   ],
+   [
+    -27.5,
+    -7.5
+   ],
+   [
+    -15.5,
+    12.5
+   ],
+   [
+    -13.0,
+    11.0
+   ],
+   [
+    -14.5,
+    12.5
+   ],
+   [
+    -5.5,
+    28.0
+   ],
+   [
+    24.0,
+    10.0
+   ],
+   [
+    23.0,
+    8.0
+   ],
+   [
+    25.0,
+    6.5
+   ],
+   [
+    6.5,
+    -26.0
+   ]
+  ],
+  "areaM2": 1492
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Helios",
+  "alt_name": "2nd & Pine",
+  "addr:housenumber": "1600",
+  "addr:street": "2nd Avenue",
+  "building": "apartments",
+  "building:levels": "7",
+  "start_date": "2017",
+  "wikidata": "Q24192499",
+  "wikipedia": "en:Helios (building)"
+ },
+ "parts": [
+  {
+   "osm": "way/494777670",
+   "poly": [
+    [
+     -20.62,
+     -4.17
+    ],
+    [
+     -22.6,
+     -7.4
+    ],
+    [
+     -5.43,
+     -17.77
+    ],
+    [
+     2.26,
+     -22.4
+    ],
+    [
+     17.43,
+     -1.52
+    ],
+    [
+     14.74,
+     0.07
+    ],
+    [
+     19.81,
+     8.41
+    ],
+    [
+     3.08,
+     18.5
+    ],
+    [
+     -3.51,
+     22.48
+    ],
+    [
+     -7.21,
+     17.39
+    ],
+    [
+     -22.09,
+     -3.11
+    ]
+   ],
+   "top": 109.0,
+   "min": 0.0,
+   "areaM2": 1063,
+   "material": "glass"
+  },
+  {
+   "osm": "way/494777669",
+   "poly": [
+    [
+     14.74,
+     0.07
+    ],
+    [
+     0.56,
+     -19.47
+    ],
+    [
+     -4.18,
+     -16.04
+    ],
+    [
+     -5.43,
+     -17.77
+    ],
+    [
+     -22.6,
+     -7.4
+    ],
+    [
+     -20.62,
+     -4.17
+    ],
+    [
+     -22.09,
+     -3.11
+    ],
+    [
+     -7.21,
+     17.39
+    ],
+    [
+     -6.12,
+     16.56
+    ],
+    [
+     -3.15,
+     20.7
+    ],
+    [
+     2.35,
+     17.3
+    ],
+    [
+     3.08,
+     18.5
+    ],
+    [
+     19.81,
+     8.41
+    ]
+   ],
+   "top": 115.6,
+   "min": 109.0,
+   "areaM2": 954,
+   "material": "glass"
+  },
+  {
+   "osm": "way/494777668",
+   "poly": [
+    [
+     -4.18,
+     -16.04
+    ],
+    [
+     -20.62,
+     -4.17
+    ],
+    [
+     -22.09,
+     -3.11
+    ],
+    [
+     -7.21,
+     17.39
+    ],
+    [
+     -6.12,
+     16.56
+    ],
+    [
+     -3.15,
+     20.7
+    ],
+    [
+     2.35,
+     17.3
+    ],
+    [
+     3.08,
+     18.5
+    ],
+    [
+     19.81,
+     8.41
+    ],
+    [
+     14.74,
+     0.07
+    ],
+    [
+     0.56,
+     -19.47
+    ]
+   ],
+   "top": 122.0,
+   "min": 115.6,
+   "areaM2": 894,
+   "material": "glass"
+  },
+  {
+   "osm": "way/494777667",
+   "poly": [
+    [
+     15.84,
+     8.3
+    ],
+    [
+     0.8,
+     -16.49
+    ],
+    [
+     -5.58,
+     -12.65
+    ],
+    [
+     -5.26,
+     -12.11
+    ],
+    [
+     -14.74,
+     -6.39
+    ],
+    [
+     -0.59,
+     16.91
+    ]
+   ],
+   "top": 134.0,
+   "min": 122.0,
+   "areaM2": 520,
+   "colour": "#eeeeee",
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.71,
+ "partsTopM": 134.0,
+ "wikidata": {
+  "id": "Q24192499",
+  "label": "Helios",
+  "description": "apartment building in Seattle, Washington, United States",
+  "year": "2017",
+  "images": [
+   "Helios Seattle.jpg"
+  ],
+  "commonsCategory": "Helios (building)",
+  "enwiki": "Helios (building)"
+ },
+ "wikipedia": {
+  "title": "Helios (building)",
+  "infoboxImage": "Helios (2nd & Pine) from Columbia Center.jpg",
+  "infobox": {
+   "architecture_firm": "Weber ThompsonGBD Architects",
+   "architectural_style": "| classification =",
+   "floor_count": "40",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "2017",
+   "material": "| size ="
+  },
+  "lead": "Helios, also known as 2nd & Pine, is a residential skyscraper in downtown Seattle, Washington. The 40-story tower is tall with 398 luxury apartments. Plans for the project were first proposed in 2013 and construction began in late 2014. It is located at the intersection of 2nd Avenue and Pine Street near the Pike Place Market and the city's retail core.\n\nArchitects Weber Thompson and GBD Architects, working on the project in a joint venture, described the tower's design as \"slender and sculpted\". It sits atop a podium, housing of retail space, with a terra-cotta facade. The building also includes Zipcar parking spaces, electric vehicle charging stations, bicycle parking, low-energy appliances, and other environmentally-friendly features in a bid to earn a LEED rating.\n\nThe five-story, 217-stall underground parking garage extends north from the tower's lot to a site that is occupied by a 16-story hotel that opened in 2018."
+ },
+ "heights": {
+  "layout": 134.0,
+  "parts": 134.0
+ }
+}

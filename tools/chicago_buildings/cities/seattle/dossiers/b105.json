@@ -1,0 +1,81 @@
+{
+ "building": "b105",
+ "name": "Continental Place",
+ "osmRef": "way/223927921",
+ "layout": {
+  "xz": [
+   -39.2,
+   -82.5
+  ],
+  "heightM": 95.5,
+  "levels": 27,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -18.0,
+    3.0
+   ],
+   [
+    0.0,
+    18.0
+   ],
+   [
+    18.0,
+    -3.0
+   ],
+   [
+    0.5,
+    -18.0
+   ]
+  ],
+  "areaM2": 646
+ },
+ "podiums": [
+  "b1136"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Continental Place",
+  "building": "apartments",
+  "building:levels": "4",
+  "start_date": "1981",
+  "website": "http://www.continentalplace.org/"
+ },
+ "parts": [
+  {
+   "osm": "way/397007171",
+   "poly": [
+    [
+     -0.99,
+     -19.34
+    ],
+    [
+     -19.6,
+     1.92
+    ],
+    [
+     -2.11,
+     17.15
+    ],
+    [
+     16.52,
+     -4.11
+    ],
+    [
+     7.86,
+     -11.65
+    ]
+   ],
+   "top": 122.4,
+   "min": 14.4,
+   "areaM2": 656,
+   "material": "concrete"
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 122.4,
+ "heights": {
+  "layout": 95.5,
+  "parts": 122.4
+ }
+}

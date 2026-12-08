@@ -1,0 +1,73 @@
+{
+ "building": "b1693",
+ "name": "PACCAR Pavilion",
+ "osmRef": "way/223783258",
+ "layout": {
+  "xz": [
+   -174.5,
+   -175.4
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -23.0,
+    -30.5
+   ],
+   [
+    -38.5,
+    -12.5
+   ],
+   [
+    8.0,
+    15.5
+   ],
+   [
+    9.5,
+    13.0
+   ],
+   [
+    28.5,
+    24.5
+   ],
+   [
+    34.0,
+    19.5
+   ],
+   [
+    23.5,
+    10.0
+   ],
+   [
+    25.0,
+    8.5
+   ],
+   [
+    12.0,
+    -1.0
+   ],
+   [
+    0.0,
+    -14.5
+   ],
+   [
+    -2.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 1283
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "PACCAR Pavilion",
+  "addr:housenumber": "2909",
+  "addr:street": "Western Avenue",
+  "building": "pavilion"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.5
+ }
+}

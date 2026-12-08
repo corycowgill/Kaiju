@@ -1,0 +1,70 @@
+{
+ "building": "b208",
+ "name": "First & Stewart Building",
+ "osmRef": "way/231360589",
+ "layout": {
+  "xz": [
+   23.8,
+   -40.4
+  ],
+  "heightM": 46.0,
+  "levels": 13,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -14.5,
+    8.0
+   ],
+   [
+    -8.0,
+    18.5
+   ],
+   [
+    -5.5,
+    20.0
+   ],
+   [
+    15.0,
+    9.0
+   ],
+   [
+    15.0,
+    7.0
+   ],
+   [
+    22.0,
+    3.0
+   ],
+   [
+    8.0,
+    -19.0
+   ],
+   [
+    3.0,
+    -19.5
+   ],
+   [
+    -4.0,
+    -11.5
+   ]
+  ],
+  "areaM2": 802
+ },
+ "podiums": [
+  "b679"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "First & Stewart Building",
+  "addr:housenumber": "101",
+  "addr:street": "Stewart Street",
+  "building": "yes",
+  "building:levels": "12",
+  "start_date": "1986",
+  "building:material": "brick"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 46.0
+ }
+}

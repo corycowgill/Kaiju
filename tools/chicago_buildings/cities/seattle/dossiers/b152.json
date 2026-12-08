@@ -1,0 +1,48 @@
+{
+ "building": "b152",
+ "name": "KODA Condominiums",
+ "osmRef": "way/27183159",
+ "layout": {
+  "xz": [
+   217.7,
+   182.9
+  ],
+  "heightM": 63.0,
+  "levels": 18,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -18.5,
+    -20.0
+   ],
+   [
+    -18.5,
+    19.0
+   ],
+   [
+    18.5,
+    20.0
+   ],
+   [
+    17.0,
+    -20.0
+   ]
+  ],
+  "areaM2": 1432
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "KODA Condominiums",
+  "addr:housenumber": "450",
+  "addr:street": "South Main Street",
+  "building": "yes",
+  "building:levels": "17",
+  "start_date": "2021",
+  "website": "https://ownkoda.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 63.0
+ }
+}

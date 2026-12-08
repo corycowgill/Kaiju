@@ -1,0 +1,109 @@
+{
+ "building": "b817",
+ "name": "The Chasselton",
+ "osmRef": "way/140676009",
+ "layout": {
+  "xz": [
+   249.0,
+   -27.6
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    8.5,
+    -21.5
+   ],
+   [
+    -23.0,
+    -2.0
+   ],
+   [
+    -8.5,
+    21.5
+   ],
+   [
+    23.5,
+    2.0
+   ]
+  ],
+  "areaM2": 1034
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Chasselton",
+  "addr:housenumber": "1017",
+  "addr:street": "Boren Avenue",
+  "building": "apartments"
+ },
+ "parts": [
+  {
+   "osm": "way/727126825",
+   "poly": [
+    [
+     9.07,
+     9.85
+    ],
+    [
+     3.38,
+     0.36
+    ],
+    [
+     -15.46,
+     11.59
+    ],
+    [
+     -23.84,
+     -2.39
+    ],
+    [
+     7.78,
+     -21.22
+    ],
+    [
+     14.28,
+     -10.36
+    ],
+    [
+     21.84,
+     2.25
+    ]
+   ],
+   "top": 21.6,
+   "min": 0.0,
+   "areaM2": 764
+  },
+  {
+   "osm": "way/384046049",
+   "poly": [
+    [
+     9.07,
+     9.85
+    ],
+    [
+     3.38,
+     0.36
+    ],
+    [
+     -15.46,
+     11.59
+    ],
+    [
+     -9.78,
+     21.08
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 243
+  }
+ ],
+ "partsCoverage": 0.97,
+ "partsTopM": 21.6,
+ "heights": {
+  "layout": 18.0,
+  "parts": 21.6
+ }
+}

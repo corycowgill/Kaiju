@@ -1,0 +1,78 @@
+{
+ "building": "b238",
+ "name": "605 Union Station",
+ "osmRef": "way/235386588",
+ "layout": {
+  "xz": [
+   210.0,
+   253.5
+  ],
+  "heightM": 41.0,
+  "levels": 11,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    18.5,
+    38.0
+   ],
+   [
+    19.5,
+    2.5
+   ],
+   [
+    22.5,
+    2.5
+   ],
+   [
+    22.5,
+    -3.0
+   ],
+   [
+    19.5,
+    -3.0
+   ],
+   [
+    19.5,
+    -38.0
+   ],
+   [
+    -22.5,
+    -38.0
+   ],
+   [
+    -22.5,
+    -18.5
+   ],
+   [
+    -18.5,
+    -18.5
+   ],
+   [
+    -18.5,
+    17.5
+   ],
+   [
+    -22.5,
+    17.5
+   ],
+   [
+    -22.5,
+    38.0
+   ]
+  ],
+  "areaM2": 3047
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "605 Union Station",
+  "addr:housenumber": "605",
+  "addr:street": "5th Avenue South",
+  "building": "yes",
+  "building:levels": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 41.0
+ }
+}

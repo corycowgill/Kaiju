@@ -1,0 +1,83 @@
+{
+ "building": "b123",
+ "name": "",
+ "osmRef": "",
+ "layout": {
+  "xz": [
+   -137.7,
+   -193.5
+  ],
+  "heightM": 80.5,
+  "levels": 22,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -9.0,
+    11.5
+   ],
+   [
+    9.0,
+    10.5
+   ],
+   [
+    19.5,
+    -1.5
+   ],
+   [
+    -1.0,
+    -20.5
+   ],
+   [
+    -20.5,
+    1.5
+   ]
+  ],
+  "areaM2": 731
+ },
+ "podiums": [
+  "b570"
+ ],
+ "osm": {},
+ "parts": [
+  {
+   "osm": "way/491431732",
+   "poly": [
+    [
+     -9.68,
+     11.36
+    ],
+    [
+     7.78,
+     10.15
+    ],
+    [
+     18.64,
+     -1.48
+    ],
+    [
+     18.4,
+     -3.28
+    ],
+    [
+     -2.64,
+     -21.95
+    ],
+    [
+     -22.04,
+     0.13
+    ]
+   ],
+   "top": 86.4,
+   "min": 0.0,
+   "areaM2": 784,
+   "colour": "grey",
+   "material": "concrete"
+  }
+ ],
+ "partsCoverage": 1.07,
+ "partsTopM": 86.4,
+ "heights": {
+  "layout": 80.5,
+  "parts": 86.4
+ }
+}

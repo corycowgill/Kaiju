@@ -1,0 +1,73 @@
+{
+ "building": "b543",
+ "name": "Fairfield Inn & Suites by Marriott Norman",
+ "osmRef": "way/217604432",
+ "layout": {
+  "xz": [
+   -11.5,
+   -260.5
+  ],
+  "heightM": 23.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    14.5,
+    -45.0
+   ],
+   [
+    -4.0,
+    -45.0
+   ],
+   [
+    -4.5,
+    -4.0
+   ],
+   [
+    -14.5,
+    -4.0
+   ],
+   [
+    -14.5,
+    5.5
+   ],
+   [
+    -4.5,
+    5.5
+   ],
+   [
+    -3.5,
+    44.5
+   ],
+   [
+    5.0,
+    44.5
+   ],
+   [
+    5.0,
+    41.5
+   ],
+   [
+    14.0,
+    42.0
+   ]
+  ],
+  "areaM2": 1718
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Fairfield Inn & Suites by Marriott Norman",
+  "addr:housenumber": "226",
+  "addr:street": "7th Avenue North",
+  "building": "yes",
+  "building:levels": "7",
+  "start_date": "1997",
+  "website": "https://www.marriott.com/seafc",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.0
+ }
+}

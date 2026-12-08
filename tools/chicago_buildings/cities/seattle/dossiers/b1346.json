@@ -1,0 +1,46 @@
+{
+ "building": "b1346",
+ "name": "Lui Building",
+ "osmRef": "way/223928483",
+ "layout": {
+  "xz": [
+   99.9,
+   -184.5
+  ],
+  "heightM": 12.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -33.0,
+    -4.0
+   ],
+   [
+    8.5,
+    32.0
+   ],
+   [
+    32.5,
+    4.0
+   ],
+   [
+    -9.0,
+    -32.0
+   ]
+  ],
+  "areaM2": 2026
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lui Building",
+  "addr:housenumber": "2002",
+  "addr:street": "9th Avenue",
+  "building": "university",
+  "start_date": "1928"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

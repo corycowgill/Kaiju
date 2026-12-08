@@ -1,0 +1,48 @@
+{
+ "building": "b87",
+ "name": "Financial Center",
+ "osmRef": "way/232079587",
+ "layout": {
+  "xz": [
+   116.3,
+   19.6
+  ],
+  "heightM": 115.5,
+  "levels": 32,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -3.5,
+    26.0
+   ],
+   [
+    25.0,
+    8.5
+   ],
+   [
+    3.5,
+    -26.5
+   ],
+   [
+    -25.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 1374
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Financial Center",
+  "addr:housenumber": "1215",
+  "addr:street": "4th Avenue",
+  "building": "commercial",
+  "building:levels": "28",
+  "start_date": "1972",
+  "building:material": "concrete"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 115.5
+ }
+}

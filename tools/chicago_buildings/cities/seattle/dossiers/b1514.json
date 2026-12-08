@@ -1,0 +1,66 @@
+{
+ "building": "b1514",
+ "name": "La Charme",
+ "osmRef": "way/231753492",
+ "layout": {
+  "xz": [
+   -278.3,
+   -380.3
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.0,
+    -17.5
+   ],
+   [
+    -18.0,
+    0.0
+   ],
+   [
+    -15.5,
+    0.0
+   ],
+   [
+    -15.5,
+    12.5
+   ],
+   [
+    -12.0,
+    12.5
+   ],
+   [
+    -12.0,
+    17.0
+   ],
+   [
+    17.5,
+    17.0
+   ],
+   [
+    18.0,
+    -11.5
+   ],
+   [
+    12.5,
+    -17.5
+   ]
+  ],
+  "areaM2": 1160
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "La Charme",
+  "addr:housenumber": "637",
+  "addr:street": "3rd Avenue West",
+  "building": "apartments",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "building": "b144",
+ "name": "Hoge Building",
+ "osmRef": "way/110176004",
+ "layout": {
+  "xz": [
+   133.3,
+   122.1
+  ],
+  "heightM": 68.0,
+  "levels": 19,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -19.5,
+    1.0
+   ],
+   [
+    -10.0,
+    17.5
+   ],
+   [
+    20.5,
+    -0.5
+   ],
+   [
+    10.5,
+    -17.5
+   ],
+   [
+    -3.5,
+    -9.5
+   ],
+   [
+    -0.5,
+    -4.0
+   ],
+   [
+    -9.5,
+    1.0
+   ],
+   [
+    -12.0,
+    -3.5
+   ]
+  ],
+  "areaM2": 632
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hoge Building",
+  "addr:housenumber": "705",
+  "addr:street": "2nd Avenue",
+  "building": "yes",
+  "height": "62.9",
+  "building:levels": "17",
+  "start_date": "1911",
+  "building:material": "brick",
+  "wikidata": "Q5877173",
+  "wikipedia": "en:Hoge Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5877173",
+  "label": "Hoge Building",
+  "description": "historic building in Seattle, Washington",
+  "floors": [
+   17
+  ],
+  "year": "1911",
+  "style": [
+   "Beaux-Arts"
+  ],
+  "images": [
+   "Seattle - Hoge Building 07.jpg"
+  ],
+  "commonsCategory": "Hoge Building, Seattle",
+  "enwiki": "Hoge Building"
+ },
+ "wikipedia": {
+  "title": "Hoge Building",
+  "infoboxImage": "Hoge Building.jpg",
+  "infobox": {
+   "architect": "Bebb & Mendel",
+   "architecture_firm": "| engineer =",
+   "architectural_style": "| classification =",
+   "floor_count": "17",
+   "completion_date": "1911"
+  },
+  "lead": "The Hoge Building is a 17-story building constructed in 1911 by, and named for James D. Hoge, a banker and real estate investor, on the northwest corner of Second Avenue and Cherry Street in Seattle, Washington. The building was constructed primarily of tan brick and terracotta built over a steel frame in the architectural style of Second Renaissance Revival with elements of Beaux Arts. It was the tallest building in Seattle from 1911 to 1914, until the completion of Smith Tower."
+ },
+ "heights": {
+  "layout": 68.0,
+  "osm": 62.9
+ }
+}

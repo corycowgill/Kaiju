@@ -1,0 +1,80 @@
+{
+ "building": "b307",
+ "name": "450 Alaskan",
+ "osmRef": "way/439990194",
+ "layout": {
+  "xz": [
+   109.8,
+   216.5
+  ],
+  "heightM": 31.0,
+  "levels": 9,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    21.0,
+    -11.0
+   ],
+   [
+    19.0,
+    -11.0
+   ],
+   [
+    19.5,
+    -40.0
+   ],
+   [
+    -19.0,
+    -40.0
+   ],
+   [
+    -21.5,
+    36.0
+   ],
+   [
+    -18.5,
+    36.0
+   ],
+   [
+    -19.0,
+    38.5
+   ],
+   [
+    -13.5,
+    38.5
+   ],
+   [
+    -13.5,
+    40.0
+   ],
+   [
+    18.5,
+    39.0
+   ],
+   [
+    19.0,
+    -3.0
+   ],
+   [
+    21.0,
+    -3.0
+   ]
+  ],
+  "areaM2": 3122
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "450 Alaskan",
+  "addr:housenumber": "450",
+  "addr:street": "Alaskan Way South",
+  "building": "yes",
+  "building:levels": "8",
+  "start_date": "2017",
+  "website": "https://www.hudsonpacificproperties.com/office/450-alaskan"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 31.0
+ }
+}

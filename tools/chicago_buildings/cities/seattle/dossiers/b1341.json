@@ -1,0 +1,62 @@
+{
+ "building": "b1341",
+ "name": "624 Yale",
+ "osmRef": "way/217604439",
+ "layout": {
+  "xz": [
+   181.5,
+   -365.5
+  ],
+  "heightM": 12.0,
+  "levels": 3,
+  "heightSource": "heuristic:neighbour-median",
+  "footprint": [
+   [
+    -6.0,
+    -13.0
+   ],
+   [
+    -20.0,
+    -7.0
+   ],
+   [
+    -15.0,
+    8.5
+   ],
+   [
+    -10.0,
+    16.5
+   ],
+   [
+    -1.0,
+    10.5
+   ],
+   [
+    -0.5,
+    12.0
+   ],
+   [
+    16.5,
+    11.5
+   ],
+   [
+    16.0,
+    -13.5
+   ]
+  ],
+  "areaM2": 825
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "624 Yale",
+  "addr:housenumber": "624",
+  "addr:street": "Yale Avenue North",
+  "building": "apartments",
+  "website": "https://www.624yale.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

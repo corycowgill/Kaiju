@@ -1,0 +1,137 @@
+{
+ "building": "b317",
+ "name": "Hotel Sorrento",
+ "osmRef": "way/165086034",
+ "layout": {
+  "xz": [
+   236.7,
+   -10.4
+  ],
+  "heightM": 30.0,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    6.0,
+    19.5
+   ],
+   [
+    4.5,
+    16.5
+   ],
+   [
+    7.5,
+    14.5
+   ],
+   [
+    5.0,
+    10.5
+   ],
+   [
+    3.5,
+    11.5
+   ],
+   [
+    -1.0,
+    1.0
+   ],
+   [
+    -3.5,
+    2.0
+   ],
+   [
+    -2.5,
+    -4.0
+   ],
+   [
+    0.0,
+    -2.0
+   ],
+   [
+    8.5,
+    -9.5
+   ],
+   [
+    9.0,
+    -8.0
+   ],
+   [
+    13.5,
+    -10.5
+   ],
+   [
+    12.0,
+    -13.0
+   ],
+   [
+    14.0,
+    -14.0
+   ],
+   [
+    7.5,
+    -25.0
+   ],
+   [
+    -14.0,
+    -11.5
+   ],
+   [
+    -17.0,
+    -12.5
+   ],
+   [
+    -23.0,
+    -9.0
+   ],
+   [
+    -24.5,
+    -3.5
+   ],
+   [
+    -6.5,
+    26.0
+   ]
+  ],
+  "areaM2": 943
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hotel Sorrento",
+  "alt_name": "Sorrento Hotel",
+  "addr:housenumber": "900",
+  "addr:street": "Madison Street",
+  "building": "hotel",
+  "building:levels": "7",
+  "start_date": "1909",
+  "architect": "Harlan Thomas",
+  "wikidata": "Q7563684",
+  "wikipedia": "en:Sorrento Hotel",
+  "website": "https://hotelsorrento.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7563684",
+  "label": "Sorrento Hotel",
+  "description": "hotel in Seattle",
+  "year": "1909",
+  "images": [
+   "Seattle - Sorrento Hotel 04A.jpg"
+  ],
+  "commonsCategory": "Sorrento Hotel",
+  "enwiki": "Sorrento Hotel"
+ },
+ "wikipedia": {
+  "title": "Sorrento Hotel",
+  "infoboxImage": "Seattle - Sorrento Hotel 04A.jpg",
+  "infobox": {
+   "architect": "Harlan Thomas",
+   "floor_count": "| parking ="
+  },
+  "lead": "Hotel Sorrento is an Italian oasis style hotel in Seattle, Washington, United States, located in the historic First Hill neighborhood.\n\nThe Hotel Sorrento opened in 1909, just before the Alaska-Yukon-Pacific Exposition was held in the city. Developed by a Seattle clothier named Samuel Rosenberg, the hotel was under financial distress in its early existence. After suffering losses, in 1910 Rosenberg traded the hotel for a 240-acre orchard in Oregon's Rogue River Valley. Incidentally, Rosenberg's sons, Harry and David, assumed management of the orchard, selling their prized pears in baskets under the famed Harry & David nameplate.\n\nAmong the hotel's architectural features, the Rookwood tiles composing the fireplace surround in the Fireside Room are especially noteworthy.\n\nThe hotel was bought by the Malone Family in the 1980s who fully renovated the building. It was listed on the National Register of Historic Places in 2021.\n\nA fictional version of the building named Serevena Hotel is featured in the 2020 video game The Last of Us Part II."
+ },
+ "heights": {
+  "layout": 30.0
+ }
+}

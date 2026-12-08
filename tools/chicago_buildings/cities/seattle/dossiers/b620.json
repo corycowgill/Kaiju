@@ -1,0 +1,112 @@
+{
+ "building": "b620",
+ "name": "Newmark Tower",
+ "osmRef": "way/231361925",
+ "layout": {
+  "xz": [
+   55.9,
+   -3.3
+  ],
+  "heightM": 21.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -13.0,
+    -55.5
+   ],
+   [
+    -41.5,
+    -38.5
+   ],
+   [
+    14.0,
+    55.0
+   ],
+   [
+    42.0,
+    38.5
+   ]
+  ],
+  "areaM2": 3574
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Newmark Tower",
+  "alt_name": "Newmark",
+  "addr:housenumber": "1415",
+  "addr:street": "2nd Avenue",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1991",
+  "building:material": "concrete",
+  "website": "http://www.newmarktower.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/397007169",
+   "poly": [
+    [
+     -38.42,
+     -36.72
+    ],
+    [
+     -19.48,
+     -5.98
+    ],
+    [
+     -10.43,
+     -11.52
+    ],
+    [
+     -11.48,
+     -13.23
+    ],
+    [
+     -6.54,
+     -16.25
+    ],
+    [
+     -5.8,
+     -15.04
+    ],
+    [
+     2.7,
+     -20.25
+    ],
+    [
+     -15.91,
+     -50.43
+    ],
+    [
+     -24.51,
+     -45.17
+    ],
+    [
+     -23.66,
+     -43.79
+    ],
+    [
+     -28.78,
+     -40.65
+    ],
+    [
+     -29.66,
+     -42.08
+    ]
+   ],
+   "top": 86.4,
+   "min": 0.0,
+   "areaM2": 924,
+   "material": "concrete",
+   "name": "Newmark Tower"
+  }
+ ],
+ "partsCoverage": 0.26,
+ "partsTopM": 86.4,
+ "heights": {
+  "layout": 21.5,
+  "parts": 86.4
+ }
+}

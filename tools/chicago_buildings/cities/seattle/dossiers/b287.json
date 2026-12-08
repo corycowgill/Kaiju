@@ -1,0 +1,76 @@
+{
+ "building": "b287",
+ "name": "Colman Building",
+ "osmRef": "relation/3115695",
+ "layout": {
+  "xz": [
+   104.0,
+   111.4
+  ],
+  "heightM": 33.0,
+  "levels": 9,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    5.0,
+    43.0
+   ],
+   [
+    36.0,
+    23.5
+   ],
+   [
+    -4.5,
+    -43.0
+   ],
+   [
+    -36.5,
+    -23.5
+   ],
+   [
+    4.0,
+    39.5
+   ]
+  ],
+  "areaM2": 2855
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Colman Building",
+  "building": "yes",
+  "building:levels": "6",
+  "start_date": "1889",
+  "wikidata": "Q5147719",
+  "wikipedia": "en:Colman Building",
+  "website": "http://colmanbuilding.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5147719",
+  "label": "Colman Building",
+  "description": "building in Washington, United States",
+  "architect": [
+   "August Tidemand"
+  ],
+  "images": [
+   "Seattle Colman Building 05.jpg"
+  ],
+  "commonsCategory": "Colman Building, Seattle",
+  "enwiki": "Colman Building"
+ },
+ "wikipedia": {
+  "title": "Colman Building",
+  "infoboxImage": "Colman Building.jpg",
+  "infobox": {
+   "architect": "Stephen Meany, August Tidemand"
+  },
+  "lead": "The Colman Building is a historic office building on First Avenue in downtown Seattle, Washington. It occupies a half of a block in proximity to Pioneer Square, and is bound by First Avenue, Marion, and Columbia Streets. It is listed on the National Register of Historic Places and is a City of Seattle landmark.\n\nThe building was built in several stages with a change of design between 1889 and 1906. It was commissioned by Scottish immigrant and master machinist James Murray Colman who arrived in Seattle in 1872 and would later build Seattle's first brick office building (1875) and Colman Dock which originally was the city's main coal shipping point. Colman owned large tracts of lands along Seattle's waterfront and was instrumental in bringing the first railroad (Seattle and Walla Walla Railroad) to the city as well as helping start the city's first street car line.\n\nArchitect Stephen J. Meany drew the original plans in a Victorian style while the reconstruction that is visible today was the work of August Tidemand, inspired by the Chicago School with less ornamentation and large pivoting windows. The architectural cast-iron elements from the original design remain on the first floor, while the second floor was re-faced rusticated stone. Four floors of red brick trimmed with marble were built on top of this. The building is crowned with a copper cornice. The Colman building was one of the largest office buildings in Seattle in the 1900s and was the centerpiece of Colman's multi-million dollar estate at the time of his death in 1906 shortly after its completion.",
+  "sections": {
+   "James Colman and the first Colman Building": "Among his numerous land holdings along Seattle's waterfront, James Colman owned the entire block of First Avenue between Columbia and Marion Streets. According to legend, he came to acquire the property when he towed the wrecked ship Windward to shore there intending to salvage it. When the Colman building was later built on the site, the ship's hull was surrounded by land and buried under the foundation where it is said to still lie in the sub-basement. By the mid 1880s Colman had built up the lot with a uniform row of 2-story wood frame shops, occupied by everything from fruit sellers to undertakers and one of the earliest permanent locations of Seattle's YMCA.\nIn 1888, Colman commissioned architect Stephen Meany to design a large office building that would occupy his property. Meany's design was of an ornate five story brick Victorian/Romanesque edifice trimmed in cast iron and faced in cement and would feature a large central tower. While the cornerstone was laid and foundation begun in early 1889, a shortage of stone plaguing the city forced Colman to put off construction in order to keep collecting rents on buildings still on the property as long as possible. Construction of the building was made easier when the Great Seattle Fire of 1889 wiped out all of the buildings on the block. Construction commenced as soon as the debris was cleared.\nDuring the rebuilding of Seattle in the aftermath of the fire, a huge surplus of office space was being created with all of the mult"
+  }
+ },
+ "heights": {
+  "layout": 33.0
+ }
+}

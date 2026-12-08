@@ -1,0 +1,60 @@
+{
+ "building": "b327",
+ "name": "First and Vine Apartments",
+ "osmRef": "way/223918093",
+ "layout": {
+  "xz": [
+   -106.6,
+   -142.8
+  ],
+  "heightM": 29.5,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    20.0,
+    5.0
+   ],
+   [
+    -7.5,
+    -19.5
+   ],
+   [
+    -12.0,
+    -14.5
+   ],
+   [
+    -11.0,
+    -13.5
+   ],
+   [
+    -18.5,
+    -7.0
+   ],
+   [
+    -1.5,
+    7.5
+   ],
+   [
+    -3.5,
+    9.5
+   ],
+   [
+    7.5,
+    19.5
+   ]
+  ],
+  "areaM2": 639
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "First and Vine Apartments",
+  "building": "apartments",
+  "start_date": "1980"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 29.5
+ }
+}

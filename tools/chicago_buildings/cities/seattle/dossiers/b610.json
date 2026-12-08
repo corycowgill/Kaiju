@@ -1,0 +1,57 @@
+{
+ "building": "b610",
+ "name": "Baroness Hotel",
+ "osmRef": "way/140676007",
+ "layout": {
+  "xz": [
+   241.2,
+   -24.3
+  ],
+  "heightM": 21.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -12.0,
+    16.0
+   ],
+   [
+    19.5,
+    -3.5
+   ],
+   [
+    12.0,
+    -16.0
+   ],
+   [
+    -19.5,
+    3.5
+   ]
+  ],
+  "areaM2": 540
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Baroness Hotel",
+  "addr:housenumber": "1005",
+  "addr:street": "Spring Street",
+  "building": "yes",
+  "start_date": "1930",
+  "wikidata": "Q111119609",
+  "website": "https://www.baronesshotel.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111119609",
+  "label": "The Baroness Hotel",
+  "description": "hotel in Seattle",
+  "images": [
+   "Seattle - Baroness Apartment Hotel 01.jpg"
+  ]
+ },
+ "heights": {
+  "layout": 21.5
+ }
+}

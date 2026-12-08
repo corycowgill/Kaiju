@@ -1,0 +1,87 @@
+{
+ "building": "b149",
+ "name": "The Tower Building",
+ "osmRef": "way/223937046",
+ "layout": {
+  "xz": [
+   101.7,
+   -115.2
+  ],
+  "heightM": 66.0,
+  "levels": 18,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -27.0,
+    -2.0
+   ],
+   [
+    -17.0,
+    11.0
+   ],
+   [
+    -9.0,
+    17.0
+   ],
+   [
+    -11.0,
+    19.0
+   ],
+   [
+    -2.0,
+    27.5
+   ],
+   [
+    26.5,
+    10.0
+   ],
+   [
+    27.0,
+    4.5
+   ],
+   [
+    19.5,
+    -3.5
+   ],
+   [
+    20.5,
+    -4.5
+   ],
+   [
+    16.5,
+    -8.5
+   ],
+   [
+    17.5,
+    -10.0
+   ],
+   [
+    4.5,
+    -24.0
+   ],
+   [
+    -1.0,
+    -23.0
+   ],
+   [
+    -5.5,
+    -26.5
+   ]
+  ],
+  "areaM2": 1645
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Tower Building",
+  "building": "retail",
+  "height": "105.7",
+  "building:levels": "17",
+  "start_date": "1930"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 66.0,
+  "osm": 105.7
+ }
+}

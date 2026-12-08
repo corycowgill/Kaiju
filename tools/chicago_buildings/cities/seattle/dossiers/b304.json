@@ -1,0 +1,48 @@
+{
+ "building": "b304",
+ "name": "Derby SLU",
+ "osmRef": "way/1408863728",
+ "layout": {
+  "xz": [
+   150.4,
+   -328.8
+  ],
+  "heightM": 31.0,
+  "levels": 9,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -8.5,
+    -9.0
+   ],
+   [
+    -8.5,
+    9.0
+   ],
+   [
+    8.0,
+    8.5
+   ],
+   [
+    8.0,
+    -9.0
+   ]
+  ],
+  "areaM2": 293
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Derby SLU",
+  "alt_name": "Derby Boutique Apartments",
+  "addr:housenumber": "1210",
+  "addr:street": "Republican Street",
+  "building": "residential",
+  "building:levels": "8",
+  "website": "https://www.liveatderbyslu.com"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 31.0
+ }
+}

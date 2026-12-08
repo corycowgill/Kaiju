@@ -1,0 +1,65 @@
+{
+ "building": "b1006",
+ "name": "Sherwood Apartments",
+ "osmRef": "way/206051232",
+ "layout": {
+  "xz": [
+   217.8,
+   -172.3
+  ],
+  "heightM": 15.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -1.5,
+    -23.5
+   ],
+   [
+    -23.5,
+    -10.0
+   ],
+   [
+    -2.0,
+    24.0
+   ],
+   [
+    -0.5,
+    24.5
+   ],
+   [
+    2.5,
+    22.0
+   ],
+   [
+    3.0,
+    6.0
+   ],
+   [
+    -4.0,
+    -5.0
+   ],
+   [
+    3.0,
+    -9.5
+   ],
+   [
+    3.5,
+    -21.5
+   ]
+  ],
+  "areaM2": 683
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Sherwood Apartments",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "1916"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.5
+ }
+}

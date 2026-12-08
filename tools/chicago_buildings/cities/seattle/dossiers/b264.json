@@ -1,0 +1,44 @@
+{
+ "building": "b264",
+ "name": "",
+ "osmRef": "way/238141944",
+ "layout": {
+  "xz": [
+   261.4,
+   -438.8
+  ],
+  "heightM": 37.0,
+  "levels": 10,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    7.5,
+    -5.0
+   ],
+   [
+    -6.0,
+    -5.5
+   ],
+   [
+    -7.0,
+    5.0
+   ],
+   [
+    7.0,
+    5.0
+   ]
+  ],
+  "areaM2": 141
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "1028",
+  "addr:street": "Summit Avenue East",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 37.0
+ }
+}

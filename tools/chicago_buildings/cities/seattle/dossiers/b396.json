@@ -1,0 +1,61 @@
+{
+ "building": "b396",
+ "name": "Main Campus Center",
+ "osmRef": "way/223927929",
+ "layout": {
+  "xz": [
+   94.2,
+   -215.6
+  ],
+  "heightM": 27.0,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -3.5,
+    -27.5
+   ],
+   [
+    -27.5,
+    0.0
+   ],
+   [
+    3.5,
+    27.5
+   ],
+   [
+    27.5,
+    -0.5
+   ]
+  ],
+  "areaM2": 1514
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Main Campus Center",
+  "addr:housenumber": "1000",
+  "addr:street": "Lenora Street",
+  "building": "yes",
+  "building:levels": "7",
+  "start_date": "1928",
+  "wikidata": "Q54449361"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q54449361",
+  "label": "William Volker Building",
+  "description": "art deco building in Seattle",
+  "year": "1928",
+  "style": [
+   "Art Deco architecture"
+  ],
+  "images": [
+   "Seattle - Cornish - 1000 Lenora 01.jpg"
+  ],
+  "commonsCategory": "William Volker Building"
+ },
+ "heights": {
+  "layout": 27.0
+ }
+}

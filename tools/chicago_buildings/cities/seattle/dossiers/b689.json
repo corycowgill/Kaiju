@@ -1,0 +1,95 @@
+{
+ "building": "b689",
+ "name": "Plymouth Place",
+ "osmRef": "way/223789675",
+ "layout": {
+  "xz": [
+   -198.2,
+   -220.7
+  ],
+  "heightM": 20.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -22.5,
+    -4.5
+   ],
+   [
+    -24.5,
+    -1.5
+   ],
+   [
+    -19.0,
+    4.5
+   ],
+   [
+    -15.5,
+    4.5
+   ],
+   [
+    -10.5,
+    10.0
+   ],
+   [
+    -8.5,
+    10.0
+   ],
+   [
+    -8.5,
+    12.0
+   ],
+   [
+    -3.5,
+    12.0
+   ],
+   [
+    6.5,
+    20.5
+   ],
+   [
+    14.5,
+    11.0
+   ],
+   [
+    14.5,
+    7.5
+   ],
+   [
+    18.0,
+    7.5
+   ],
+   [
+    22.0,
+    5.0
+   ],
+   [
+    26.0,
+    -2.0
+   ],
+   [
+    23.5,
+    -4.0
+   ],
+   [
+    10.5,
+    -5.5
+   ]
+  ],
+  "areaM2": 726
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Plymouth Place",
+  "addr:housenumber": "94",
+  "addr:street": "Bay Street",
+  "building": "apartments",
+  "building:levels": "5",
+  "start_date": "2003"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.0
+ }
+}

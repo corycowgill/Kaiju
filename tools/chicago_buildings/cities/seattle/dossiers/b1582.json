@@ -1,0 +1,48 @@
+{
+ "building": "b1582",
+ "name": "Downtown Cornerstone Church",
+ "osmRef": "way/1123086096",
+ "layout": {
+  "xz": [
+   -139.2,
+   -185.2
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.0,
+    -37.0
+   ],
+   [
+    -38.5,
+    -11.5
+   ],
+   [
+    16.5,
+    37.0
+   ],
+   [
+    39.0,
+    11.5
+   ]
+  ],
+  "areaM2": 2494
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Downtown Cornerstone Church",
+  "addr:housenumber": "2816",
+  "addr:street": "1st Avenue",
+  "building": "yes",
+  "start_date": "1946",
+  "website": "https://www.downtowncornerstone.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

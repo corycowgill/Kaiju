@@ -1,0 +1,60 @@
+{
+ "building": "b281",
+ "name": "The Parc",
+ "osmRef": "way/223916469",
+ "layout": {
+  "xz": [
+   -138.3,
+   -158.0
+  ],
+  "heightM": 35.0,
+  "levels": 10,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.5,
+    -38.0
+   ],
+   [
+    -40.0,
+    -9.5
+   ],
+   [
+    -33.5,
+    -3.5
+   ],
+   [
+    -32.5,
+    -5.0
+   ],
+   [
+    7.5,
+    31.0
+   ],
+   [
+    16.5,
+    36.5
+   ],
+   [
+    39.5,
+    10.5
+   ]
+  ],
+  "areaM2": 2656
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Parc",
+  "addr:housenumber": "76",
+  "addr:street": "Cedar Street",
+  "building": "apartments",
+  "building:levels": "13",
+  "start_date": "2008",
+  "website": "https://belltownparc.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 35.0
+ }
+}

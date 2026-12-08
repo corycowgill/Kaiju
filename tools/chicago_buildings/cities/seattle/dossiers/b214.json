@@ -1,0 +1,93 @@
+{
+ "building": "b214",
+ "name": "Fourth and Battery Building",
+ "osmRef": "way/223920796",
+ "layout": {
+  "xz": [
+   -52.1,
+   -171.9
+  ],
+  "heightM": 45.0,
+  "levels": 12,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -26.0,
+    -27.5
+   ],
+   [
+    -29.5,
+    -23.5
+   ],
+   [
+    -27.5,
+    -0.5
+   ],
+   [
+    -23.5,
+    3.0
+   ],
+   [
+    -19.5,
+    2.5
+   ],
+   [
+    2.5,
+    21.0
+   ],
+   [
+    3.0,
+    26.5
+   ],
+   [
+    17.5,
+    37.0
+   ],
+   [
+    31.0,
+    20.5
+   ],
+   [
+    29.5,
+    2.0
+   ],
+   [
+    25.0,
+    -2.0
+   ],
+   [
+    20.0,
+    -1.5
+   ],
+   [
+    -1.5,
+    -19.0
+   ],
+   [
+    -1.5,
+    -25.5
+   ],
+   [
+    -6.5,
+    -29.0
+   ]
+  ],
+  "areaM2": 2100
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Fourth and Battery Building",
+  "addr:housenumber": "2401",
+  "addr:street": "4th Avenue",
+  "building": "yes",
+  "building:levels": "12",
+  "start_date": "1978",
+  "building:colour": "#111111",
+  "building:material": "glass"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 45.0
+ }
+}

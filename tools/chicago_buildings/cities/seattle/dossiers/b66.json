@@ -1,0 +1,73 @@
+{
+ "building": "b66",
+ "name": "Olive 8",
+ "osmRef": "way/331281878",
+ "layout": {
+  "xz": [
+   125.4,
+   -115.3
+  ],
+  "heightM": 139.0,
+  "levels": 39,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -23.0,
+    -6.5
+   ],
+   [
+    -4.5,
+    23.5
+   ],
+   [
+    23.0,
+    6.5
+   ],
+   [
+    4.5,
+    -24.0
+   ]
+  ],
+  "areaM2": 1151
+ },
+ "podiums": [
+  "b1782",
+  "b1783"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Olive 8",
+  "addr:housenumber": "1635",
+  "addr:street": "8th Avenue",
+  "building": "yes",
+  "height": "139",
+  "building:levels": "39",
+  "start_date": "2009",
+  "building:material": "glass",
+  "wikidata": "Q7087125"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7087125",
+  "label": "Olive 8",
+  "description": "mixed-use skyscraper in Seattle, Washington",
+  "floors": [
+   39
+  ],
+  "year": "2006",
+  "architect": [
+   "Gluckman Tang Architects"
+  ],
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "Seattle Olive-8 01.jpg"
+  ],
+  "commonsCategory": "Olive 8"
+ },
+ "heights": {
+  "layout": 139.0,
+  "osm": 139.0
+ }
+}

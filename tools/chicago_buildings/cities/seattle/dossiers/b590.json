@@ -1,0 +1,46 @@
+{
+ "building": "b590",
+ "name": "Inscape",
+ "osmRef": "way/226306327",
+ "layout": {
+  "xz": [
+   231.8,
+   297.9
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -22.0,
+    -33.0
+   ],
+   [
+    -37.5,
+    -12.0
+   ],
+   [
+    22.0,
+    32.5
+   ],
+   [
+    38.0,
+    11.5
+   ]
+  ],
+  "areaM2": 1956
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Inscape",
+  "addr:housenumber": "815",
+  "addr:street": "Seattle Boulevard South",
+  "building": "yes",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.0
+ }
+}

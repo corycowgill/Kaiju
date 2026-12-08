@@ -1,0 +1,129 @@
+{
+ "building": "b296",
+ "name": "Olympic Warehouse and Cold Storage Building",
+ "osmRef": "way/363197080",
+ "layout": {
+  "xz": [
+   48.1,
+   58.5
+  ],
+  "heightM": 32.0,
+  "levels": 9,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -38.0,
+    -21.0
+   ],
+   [
+    2.0,
+    43.5
+   ],
+   [
+    38.5,
+    21.0
+   ],
+   [
+    -1.5,
+    -43.5
+   ]
+  ],
+  "areaM2": 3254
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Olympic Warehouse and Cold Storage Building",
+  "old_name": "Agen Warehouse",
+  "addr:housenumber": "1201",
+  "addr:street": "Western Avenue",
+  "building": "yes",
+  "height": "25.9",
+  "start_date": "1910",
+  "wikidata": "Q28035251",
+  "wikipedia": "en:Agen Warehouse",
+  "website": "http://www.martinsmith.com/western-building/"
+ },
+ "parts": [
+  {
+   "osm": "way/457119621",
+   "poly": [
+    [
+     -7.57,
+     3.42
+    ],
+    [
+     -4.85,
+     7.88
+    ],
+    [
+     -6.34,
+     8.79
+    ],
+    [
+     -1.38,
+     16.91
+    ],
+    [
+     0.29,
+     15.9
+    ],
+    [
+     1.77,
+     18.32
+    ],
+    [
+     12.4,
+     11.86
+    ],
+    [
+     11.21,
+     9.91
+    ],
+    [
+     12.77,
+     8.95
+    ],
+    [
+     7.22,
+     -0.15
+    ],
+    [
+     5.66,
+     0.8
+    ],
+    [
+     3.25,
+     -3.15
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 258
+  }
+ ],
+ "partsCoverage": 0.08,
+ "partsTopM": null,
+ "wikidata": {
+  "id": "Q28035251",
+  "label": "Agen Warehouse",
+  "description": "building in Seattle, Washington, United States",
+  "images": [
+   "Seattle - 1201 Western Avenue 03.jpg"
+  ],
+  "commonsCategory": "Agen Warehouse",
+  "enwiki": "Agen Warehouse"
+ },
+ "wikipedia": {
+  "title": "Agen Warehouse",
+  "infoboxImage": "Seattle - 1201 Western Avenue 03.jpg",
+  "infobox": {
+   "architect": "John Graham, Sr.David J. Myers"
+  },
+  "lead": "The Agen Warehouse, also known as the 1201 Western Building, is an historic former warehouse building located at 1201 Western Avenue in Seattle, Washington. Originally constructed in 1910 for John B. Agen (1856–1920), widely considered the father of the modern dairy industry in the Pacific Northwest, for his wholesale dairy commission business, it was designed by the partnership of John Graham, Sr. and David J. Myers with later additions designed by Graham alone. After years of industrial use, the building was fully restored to its present appearance in 1986 for offices and retail with the addition of a penthouse and was added to the National Register of Historic Places on January 23, 1998."
+ },
+ "heights": {
+  "layout": 32.0,
+  "osm": 25.9
+ }
+}

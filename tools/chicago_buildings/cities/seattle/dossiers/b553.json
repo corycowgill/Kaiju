@@ -1,0 +1,112 @@
+{
+ "building": "b553",
+ "name": "Harbor Steps Northeast Tower",
+ "osmRef": "way/363197074",
+ "layout": {
+  "xz": [
+   56.5,
+   35.0
+  ],
+  "heightM": 22.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    3.5,
+    -22.5
+   ],
+   [
+    -21.5,
+    -7.5
+   ],
+   [
+    -19.5,
+    -4.5
+   ],
+   [
+    -22.0,
+    -3.5
+   ],
+   [
+    -9.0,
+    18.0
+   ],
+   [
+    -4.5,
+    15.5
+   ],
+   [
+    4.5,
+    17.5
+   ],
+   [
+    22.0,
+    7.0
+   ],
+   [
+    18.5,
+    1.0
+   ],
+   [
+    20.0,
+    0.0
+   ],
+   [
+    7.0,
+    -21.0
+   ],
+   [
+    5.0,
+    -19.5
+   ]
+  ],
+  "areaM2": 1101
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Harbor Steps Northeast Tower",
+  "building": "apartments",
+  "start_date": "2000"
+ },
+ "parts": [
+  {
+   "osm": "way/363197076",
+   "poly": [
+    [
+     -8.85,
+     17.64
+    ],
+    [
+     19.69,
+     -0.09
+    ],
+    [
+     15.34,
+     -6.74
+    ],
+    [
+     4.92,
+     -22.65
+    ],
+    [
+     -23.46,
+     -5.36
+    ],
+    [
+     -13.27,
+     10.66
+    ]
+   ],
+   "top": 77.7,
+   "min": 0.0,
+   "areaM2": 905
+  }
+ ],
+ "partsCoverage": 0.82,
+ "partsTopM": 77.7,
+ "heights": {
+  "layout": 22.5,
+  "parts": 77.7
+ }
+}

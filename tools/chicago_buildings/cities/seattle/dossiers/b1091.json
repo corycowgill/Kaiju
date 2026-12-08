@@ -1,0 +1,74 @@
+{
+ "building": "b1091",
+ "name": "The Maxwell",
+ "osmRef": "way/206048384",
+ "layout": {
+  "xz": [
+   290.3,
+   -231.9
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    6.5,
+    2.0
+   ],
+   [
+    4.5,
+    -1.0
+   ],
+   [
+    5.5,
+    -21.5
+   ],
+   [
+    -7.5,
+    -23.0
+   ],
+   [
+    -7.5,
+    -21.0
+   ],
+   [
+    -15.0,
+    -21.0
+   ],
+   [
+    -14.0,
+    19.0
+   ],
+   [
+    -7.0,
+    23.5
+   ],
+   [
+    -4.0,
+    22.5
+   ],
+   [
+    14.5,
+    11.0
+   ],
+   [
+    14.5,
+    -2.5
+   ]
+  ],
+  "areaM2": 963
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Maxwell",
+  "addr:housenumber": "700",
+  "addr:street": "East Denny Way",
+  "building": "apartments",
+  "building:levels": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "building": "b107",
+ "name": "Norton Building",
+ "osmRef": "way/232088570",
+ "layout": {
+  "xz": [
+   119.7,
+   107.5
+  ],
+  "heightM": 91.0,
+  "levels": 25,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -33.0,
+    7.5
+   ],
+   [
+    -21.5,
+    26.0
+   ],
+   [
+    33.5,
+    -8.0
+   ],
+   [
+    22.0,
+    -26.0
+   ]
+  ],
+  "areaM2": 1392
+ },
+ "podiums": [
+  "b1008"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Norton Building",
+  "addr:housenumber": "801",
+  "addr:street": "2nd Avenue",
+  "building": "commercial",
+  "height": "60.4",
+  "building:levels": "19",
+  "start_date": "1958",
+  "building:material": "glass",
+  "wikidata": "Q15262594",
+  "wikipedia": "en:Norton Building"
+ },
+ "parts": [
+  {
+   "osm": "way/457997474",
+   "poly": [
+    [
+     -16.03,
+     -3.16
+    ],
+    [
+     -10.07,
+     6.62
+    ],
+    [
+     9.46,
+     -5.21
+    ],
+    [
+     3.49,
+     -14.99
+    ],
+    [
+     1.76,
+     -13.94
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 262
+  }
+ ],
+ "partsCoverage": 0.19,
+ "partsTopM": null,
+ "wikidata": {
+  "id": "Q15262594",
+  "label": "Norton Building",
+  "description": "office in Seattle, Washington",
+  "year": "1959",
+  "images": [
+   "Seattle - Norton Building 01.jpg"
+  ],
+  "enwiki": "Norton Building"
+ },
+ "wikipedia": {
+  "title": "Norton Building",
+  "infoboxImage": "[[Seattle - Norton Building 01.jpg",
+  "infobox": {
+   "architect": "Bindon & Wright, Skidmore, Owings & Merrill",
+   "floor_count": "17 (excluding 4 story base)",
+   "roof": "| elevator_count =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 17 (excluding 4 story base)"
+  },
+  "lead": "The Norton Building is a post-World War II office building in the International Style, located in Seattle, Washington, United States. Built on a sloping lot with the foundation of a large granite base, the building rises 17 stories above the city.\n\nIt is notable as one of the first post-World War II private office buildings in the city and among the first in the country to use pre-stressed concrete construction. Furthermore, its Modernism contrasts with the neighboring Exchange Building which is in the Art Deco style.\n\nThe Norton Building was constructed on the site of the Haller Building, which was built in 1889 and was demolished in 1957. The new tower opened on October 30, 1959. The Norton Building was designated as a city landmark by the Seattle City Council in 2009."
+ },
+ "heights": {
+  "layout": 91.0,
+  "osm": 60.4
+ }
+}

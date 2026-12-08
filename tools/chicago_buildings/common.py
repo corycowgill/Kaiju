@@ -22,6 +22,11 @@ CITIES = {
     'nyc': {'layout': 'nyc_layout.json', 'glb': 'assets/buildings/nyc/heroes', 'prefix': 'heroes/',
             'heroes': 'src/levels/nyc_heroes.js', 'const': 'NYC', 'data': os.path.join(HERE, 'cities', 'nyc'),
             'kx': 84437.8, 'kz': 111049.3},
+    # Seattle: the tall blocks, and every named building of 300 m2 and up
+    'seattle': {'layout': 'seattle_layout.json', 'glb': 'assets/buildings/seattle/heroes', 'prefix': 'heroes/',
+                'heroes': 'src/levels/seattle_heroes.js', 'const': 'SEATTLE', 'data': os.path.join(HERE, 'cities', 'seattle'),
+                'kx': 75188.2, 'kz': 111182.7,
+                'also': {'zones': [], 'name': r'^$', 'minAreaM2': 1e9, 'namedMinAreaM2': 300}},
 }
 CFG = CITIES[CITY]
 DATA = CFG['data']

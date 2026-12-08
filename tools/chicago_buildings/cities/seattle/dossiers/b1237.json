@@ -1,0 +1,48 @@
+{
+ "building": "b1237",
+ "name": "MarQueen Hotel",
+ "osmRef": "way/333906054",
+ "layout": {
+  "xz": [
+   -208.0,
+   -367.6
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.5,
+    -37.5
+   ],
+   [
+    -19.0,
+    37.5
+   ],
+   [
+    18.0,
+    37.5
+   ],
+   [
+    18.5,
+    -37.5
+   ]
+  ],
+  "areaM2": 2775
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "MarQueen Hotel",
+  "addr:housenumber": "600",
+  "addr:street": "Queen Anne Avenue North",
+  "building": "hotel",
+  "start_date": "1918",
+  "website": "https://www.marqueen.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

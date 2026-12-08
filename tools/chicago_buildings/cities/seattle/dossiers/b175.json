@@ -1,0 +1,43 @@
+{
+ "building": "b175",
+ "name": "",
+ "osmRef": "way/206048406",
+ "layout": {
+  "xz": [
+   280.7,
+   -212.2
+  ],
+  "heightM": 53.0,
+  "levels": 15,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -2.5,
+    -3.0
+   ],
+   [
+    -2.0,
+    3.0
+   ],
+   [
+    2.0,
+    3.0
+   ],
+   [
+    1.5,
+    -3.5
+   ]
+  ],
+  "areaM2": 25
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "garage",
+  "roof:shape": "gabled"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 53.0
+ }
+}

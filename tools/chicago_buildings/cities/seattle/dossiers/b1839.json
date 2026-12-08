@@ -1,0 +1,127 @@
+{
+ "building": "b1839",
+ "name": "Amazon.com Fiona",
+ "osmRef": "way/148411844",
+ "layout": {
+  "xz": [
+   105.8,
+   -342.5
+  ],
+  "heightM": 8.5,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -13.0,
+    59.0
+   ],
+   [
+    18.0,
+    59.0
+   ],
+   [
+    18.5,
+    -58.5
+   ],
+   [
+    -12.5,
+    -58.5
+   ],
+   [
+    -12.5,
+    -47.0
+   ],
+   [
+    -17.5,
+    -47.0
+   ],
+   [
+    -17.5,
+    -18.5
+   ],
+   [
+    -14.5,
+    -18.5
+   ],
+   [
+    -14.5,
+    -13.5
+   ],
+   [
+    -18.0,
+    -13.5
+   ],
+   [
+    -18.0,
+    -4.0
+   ],
+   [
+    -14.5,
+    -4.0
+   ],
+   [
+    -14.5,
+    -0.5
+   ],
+   [
+    -18.0,
+    -0.5
+   ],
+   [
+    -18.0,
+    19.0
+   ],
+   [
+    -15.0,
+    19.0
+   ],
+   [
+    -15.0,
+    27.0
+   ],
+   [
+    -18.0,
+    27.0
+   ],
+   [
+    -18.0,
+    46.5
+   ],
+   [
+    -13.0,
+    46.5
+   ]
+  ],
+  "areaM2": 4066
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Amazon.com Fiona",
+  "alt_name": "SEA24",
+  "addr:housenumber": "500",
+  "addr:street": "Boren Avenue North",
+  "building": "office",
+  "building:levels": "4",
+  "start_date": "2010",
+  "wikidata": "Q5163308"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5163308",
+  "label": "Consolidated Works",
+  "description": null,
+  "year": "1997",
+  "images": [
+   "Seattle - Consolidated Works 02.jpg"
+  ],
+  "enwiki": "Consolidated Works"
+ },
+ "wikipedia": {
+  "title": "Consolidated Works",
+  "lead": "Consolidated Works was a \"multi-disciplinary contemporary arts center\" located successively in two former warehouses in the South Lake Union neighborhood of Seattle, Washington, USA, just west of what would be considered the Cascade neighborhood within South Lake Union. It incorporated an art gallery, theater, cinema, and music/dance/lecture hall, as well as studio spaces for artists and a bar and lounge."
+ },
+ "heights": {
+  "layout": 8.5
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "building": "b833",
+ "name": "Matae Belltown Condominiums",
+ "osmRef": "way/223883433",
+ "layout": {
+  "xz": [
+   -167.0,
+   -220.1
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -30.0,
+    -9.5
+   ],
+   [
+    -30.0,
+    -3.5
+   ],
+   [
+    -10.5,
+    13.5
+   ],
+   [
+    -8.5,
+    11.5
+   ],
+   [
+    -0.5,
+    20.0
+   ],
+   [
+    2.0,
+    20.5
+   ],
+   [
+    0.0,
+    23.0
+   ],
+   [
+    7.5,
+    28.0
+   ],
+   [
+    9.5,
+    26.0
+   ],
+   [
+    13.0,
+    27.5
+   ],
+   [
+    16.5,
+    25.5
+   ],
+   [
+    29.0,
+    9.0
+   ],
+   [
+    27.5,
+    7.5
+   ],
+   [
+    29.0,
+    4.0
+   ],
+   [
+    26.5,
+    0.5
+   ],
+   [
+    16.0,
+    -9.0
+   ],
+   [
+    -13.5,
+    -8.0
+   ],
+   [
+    -13.5,
+    -9.5
+   ]
+  ],
+  "areaM2": 1346
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Matae Belltown Condominiums",
+  "addr:housenumber": "159",
+  "addr:street": "Denny Way",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "2006",
+  "website": "http://www.mataebelltown.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.0
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "building": "b72",
+ "name": "Premiere on Pine",
+ "osmRef": "way/44598313",
+ "layout": {
+  "xz": [
+   156.0,
+   -104.4
+  ],
+  "heightM": 134.0,
+  "levels": 37,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -25.0,
+    -2.5
+   ],
+   [
+    -9.0,
+    23.0
+   ],
+   [
+    -7.0,
+    22.0
+   ],
+   [
+    -5.0,
+    25.5
+   ],
+   [
+    22.0,
+    8.5
+   ],
+   [
+    20.5,
+    6.0
+   ],
+   [
+    18.0,
+    7.5
+   ],
+   [
+    17.0,
+    5.5
+   ],
+   [
+    22.0,
+    2.5
+   ],
+   [
+    17.5,
+    -5.5
+   ],
+   [
+    19.5,
+    -7.0
+   ],
+   [
+    17.0,
+    -10.5
+   ],
+   [
+    15.0,
+    -9.0
+   ],
+   [
+    5.5,
+    -26.0
+   ],
+   [
+    -23.0,
+    -7.0
+   ]
+  ],
+  "areaM2": 1383
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Premiere on Pine",
+  "old_name": "The Roosevelt Hotel",
+  "addr:housenumber": "815",
+  "addr:street": "Pine Street",
+  "building": "apartments",
+  "height": "130",
+  "building:levels": "42",
+  "start_date": "2014",
+  "building:colour": "#2f414f",
+  "building:material": "glass",
+  "wikidata": "Q4827372",
+  "wikipedia": "en:Premiere on Pine",
+  "website": "https://www.premiereonpine.com/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4827372",
+  "label": "Premiere on Pine",
+  "description": "highrise apartment building",
+  "floors": [
+   42
+  ],
+  "year": "2014",
+  "images": [
+   "Premiere on Pine from Olive 8.jpg"
+  ],
+  "commonsCategory": "Premiere on Pine",
+  "enwiki": "Premiere on Pine"
+ },
+ "wikipedia": {
+  "title": "Premiere on Pine",
+  "infoboxImage": "Premiere on Pine from Olive 8.jpg",
+  "infobox": {
+   "architecture_firm": "Weber Thompson",
+   "floor_count": "42",
+   "antenna_spire": "|roof =",
+   "top_floor": "|floor_count = 42",
+   "completion_date": "2014"
+  },
+  "lead": "Premiere on Pine (formerly known as 815 Pine) is a tall residential skyscraper in Seattle, Washington. The building, designed by Weber Thompson and developed by Holland Partners Group, has 40 floors and is located at Pine Street and 9th Avenue, adjacent to the Paramount Theatre and Convention Place station. Construction on the building began in August 2012, topping off in March 2014. Leasing began in December 2014.\n\nAs of July 2021, Premiere on Pine is managed & leased by Bozzuto Management Company"
+ },
+ "heights": {
+  "layout": 134.0,
+  "osm": 130.0
+ }
+}

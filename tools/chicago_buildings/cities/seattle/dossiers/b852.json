@@ -1,0 +1,67 @@
+{
+ "building": "b852",
+ "name": "Church of Scientology of Washington State",
+ "osmRef": "way/231761516",
+ "layout": {
+  "xz": [
+   -278.6,
+   -306.7
+  ],
+  "heightM": 17.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    18.0,
+    -9.5
+   ],
+   [
+    -18.0,
+    -9.5
+   ],
+   [
+    -18.0,
+    -4.0
+   ],
+   [
+    -15.5,
+    -4.0
+   ],
+   [
+    -15.5,
+    9.0
+   ],
+   [
+    18.0,
+    10.0
+   ]
+  ],
+  "areaM2": 650
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Church of Scientology of Washington State",
+  "addr:housenumber": "300",
+  "addr:street": "West Harrison Street",
+  "building": "yes",
+  "building:levels": "5",
+  "start_date": "1955",
+  "wikidata": "Q137262635",
+  "website": "https://www.scientology-seattle.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q137262635",
+  "label": "Church of Scientology of Washington State",
+  "description": "Scientology org in Seattle, Washington",
+  "year": "1956",
+  "images": [
+   "Grand Opening of the Church of Scientology Washington State in Seattle.jpg"
+  ]
+ },
+ "heights": {
+  "layout": 17.5
+ }
+}

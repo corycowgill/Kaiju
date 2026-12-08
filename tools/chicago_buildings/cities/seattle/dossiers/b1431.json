@@ -1,0 +1,101 @@
+{
+ "building": "b1431",
+ "name": "Arcadian Court",
+ "osmRef": "way/206081854",
+ "layout": {
+  "xz": [
+   263.7,
+   -362.6
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.5,
+    -26.5
+   ],
+   [
+    -15.0,
+    23.0
+   ],
+   [
+    -4.0,
+    22.0
+   ],
+   [
+    -4.0,
+    24.0
+   ],
+   [
+    8.0,
+    25.0
+   ],
+   [
+    8.0,
+    27.0
+   ],
+   [
+    16.0,
+    26.0
+   ],
+   [
+    16.0,
+    6.5
+   ],
+   [
+    13.0,
+    6.5
+   ],
+   [
+    13.0,
+    8.5
+   ],
+   [
+    2.5,
+    7.5
+   ],
+   [
+    2.5,
+    10.0
+   ],
+   [
+    0.0,
+    10.0
+   ],
+   [
+    0.0,
+    -12.0
+   ],
+   [
+    4.0,
+    -12.0
+   ],
+   [
+    3.5,
+    -4.0
+   ],
+   [
+    16.0,
+    -4.5
+   ],
+   [
+    15.5,
+    -26.5
+   ]
+  ],
+  "areaM2": 1356
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Arcadian Court",
+  "addr:housenumber": "511",
+  "addr:street": "East Roy Street",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5
+ }
+}

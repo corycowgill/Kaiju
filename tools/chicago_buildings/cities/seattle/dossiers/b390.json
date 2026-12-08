@@ -1,0 +1,67 @@
+{
+ "building": "b390",
+ "name": "Center West",
+ "osmRef": "way/231761552",
+ "layout": {
+  "xz": [
+   -277.8,
+   -350.8
+  ],
+  "heightM": 27.0,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -5.5,
+    -18.5
+   ],
+   [
+    -5.5,
+    -7.0
+   ],
+   [
+    -11.0,
+    -7.0
+   ],
+   [
+    -11.0,
+    -5.0
+   ],
+   [
+    -6.0,
+    -5.0
+   ],
+   [
+    -5.5,
+    18.5
+   ],
+   [
+    -3.5,
+    18.5
+   ],
+   [
+    -3.5,
+    20.5
+   ],
+   [
+    10.5,
+    21.5
+   ],
+   [
+    10.5,
+    -21.0
+   ]
+  ],
+  "areaM2": 664
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Center West",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 27.0
+ }
+}

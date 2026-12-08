@@ -1,0 +1,179 @@
+{
+ "building": "b735",
+ "name": "Inn at the Market Building",
+ "osmRef": "way/409363106",
+ "layout": {
+  "xz": [
+   15.7,
+   -30.9
+  ],
+  "heightM": 19.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    3.5,
+    -26.5
+   ],
+   [
+    -15.5,
+    -4.5
+   ],
+   [
+    -11.5,
+    2.5
+   ],
+   [
+    -16.5,
+    5.5
+   ],
+   [
+    -16.5,
+    7.5
+   ],
+   [
+    -6.5,
+    24.5
+   ],
+   [
+    -2.5,
+    24.5
+   ],
+   [
+    8.0,
+    17.0
+   ],
+   [
+    9.0,
+    18.5
+   ],
+   [
+    24.0,
+    7.0
+   ]
+  ],
+  "areaM2": 1155
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Inn at the Market Building",
+  "addr:housenumber": "86",
+  "addr:street": "Pine Street",
+  "building": "retail",
+  "start_date": "1985",
+  "website": "https://www.innatthemarket.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/396819739",
+   "poly": [
+    [
+     -0.68,
+     -4.77
+    ],
+    [
+     -6.97,
+     -14.98
+    ],
+    [
+     3.09,
+     -26.52
+    ],
+    [
+     23.48,
+     6.54
+    ],
+    [
+     11.01,
+     14.18
+    ]
+   ],
+   "top": 21.6,
+   "min": 0.0,
+   "areaM2": 535,
+   "material": "brick"
+  },
+  {
+   "osm": "way/396819733",
+   "poly": [
+    [
+     -11.58,
+     1.89
+    ],
+    [
+     -9.56,
+     0.66
+    ],
+    [
+     -0.68,
+     -4.77
+    ],
+    [
+     -6.97,
+     -14.98
+    ],
+    [
+     -8.83,
+     -12.8
+    ],
+    [
+     -15.7,
+     -4.78
+    ],
+    [
+     -14.12,
+     -2.23
+    ]
+   ],
+   "top": 18.0,
+   "min": 0.0,
+   "areaM2": 127,
+   "material": "brick"
+  },
+  {
+   "osm": "way/396819735",
+   "poly": [
+    [
+     -11.58,
+     1.89
+    ],
+    [
+     -17.18,
+     5.33
+    ],
+    [
+     -5.36,
+     24.46
+    ],
+    [
+     7.17,
+     16.78
+    ],
+    [
+     0.82,
+     6.48
+    ],
+    [
+     -4.11,
+     9.5
+    ],
+    [
+     -9.56,
+     0.66
+    ]
+   ],
+   "top": 14.4,
+   "min": 0.0,
+   "areaM2": 271,
+   "material": "brick"
+  }
+ ],
+ "partsCoverage": 0.81,
+ "partsTopM": 21.6,
+ "heights": {
+  "layout": 19.5,
+  "parts": 21.6
+ }
+}

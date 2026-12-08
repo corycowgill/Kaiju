@@ -1,0 +1,74 @@
+{
+ "building": "b456",
+ "name": "Zephyr Apartments",
+ "osmRef": "way/171729607",
+ "layout": {
+  "xz": [
+   282.5,
+   -256.3
+  ],
+  "heightM": 25.0,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -14.0,
+    -24.0
+   ],
+   [
+    -14.0,
+    -7.5
+   ],
+   [
+    -7.5,
+    -8.0
+   ],
+   [
+    -7.5,
+    4.0
+   ],
+   [
+    -16.5,
+    4.5
+   ],
+   [
+    -16.0,
+    18.0
+   ],
+   [
+    -8.0,
+    24.0
+   ],
+   [
+    16.5,
+    14.0
+   ],
+   [
+    16.5,
+    -7.0
+   ],
+   [
+    13.0,
+    -7.0
+   ],
+   [
+    13.0,
+    -24.5
+   ]
+  ],
+  "areaM2": 1230
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Zephyr Apartments",
+  "addr:housenumber": "200",
+  "addr:street": "Belmont Avenue East",
+  "building": "apartments",
+  "building:levels": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.0
+ }
+}

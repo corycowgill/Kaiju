@@ -1,0 +1,61 @@
+{
+ "building": "b1093",
+ "name": "Belmont Court",
+ "osmRef": "way/206049358",
+ "layout": {
+  "xz": [
+   281.9,
+   -320.4
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -10.0,
+    -15.5
+   ],
+   [
+    -10.0,
+    16.0
+   ],
+   [
+    9.0,
+    16.0
+   ],
+   [
+    9.0,
+    14.0
+   ],
+   [
+    10.5,
+    14.0
+   ],
+   [
+    10.5,
+    -13.5
+   ],
+   [
+    8.5,
+    -13.5
+   ],
+   [
+    8.5,
+    -15.5
+   ]
+  ],
+  "areaM2": 639
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Belmont Court",
+  "addr:housenumber": "424",
+  "addr:street": "Belmont Avenue East",
+  "building": "residential"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

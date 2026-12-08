@@ -1,0 +1,45 @@
+{
+ "building": "b1168",
+ "name": "Hyatt House",
+ "osmRef": "way/206049464",
+ "layout": {
+  "xz": [
+   272.3,
+   -296.7
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.0,
+    6.0
+   ],
+   [
+    17.5,
+    5.5
+   ],
+   [
+    17.5,
+    -5.5
+   ],
+   [
+    -17.0,
+    -5.5
+   ]
+  ],
+  "areaM2": 388
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hyatt House",
+  "addr:housenumber": "525",
+  "building": "yes",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.5
+ }
+}

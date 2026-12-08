@@ -1,0 +1,58 @@
+{
+ "building": "b1361",
+ "name": "Pacific Office Automation",
+ "osmRef": "way/226306367",
+ "layout": {
+  "xz": [
+   213.5,
+   352.5
+  ],
+  "heightM": 12.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -41.0,
+    -9.0
+   ],
+   [
+    -41.0,
+    12.0
+   ],
+   [
+    41.0,
+    11.5
+   ],
+   [
+    41.0,
+    -9.0
+   ],
+   [
+    -10.0,
+    -9.0
+   ],
+   [
+    -10.0,
+    -12.0
+   ],
+   [
+    -16.0,
+    -9.5
+   ]
+  ],
+  "areaM2": 1718
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Pacific Office Automation",
+  "addr:housenumber": "1064",
+  "addr:street": "4th Avenue South",
+  "building": "office",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

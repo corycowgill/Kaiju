@@ -1,0 +1,120 @@
+{
+ "building": "b829",
+ "name": "Expo",
+ "osmRef": "way/293912693",
+ "layout": {
+  "xz": [
+   -184.4,
+   -339.3
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -38.5,
+    -45.5
+   ],
+   [
+    -40.0,
+    -29.5
+   ],
+   [
+    -37.0,
+    -28.0
+   ],
+   [
+    -38.0,
+    44.0
+   ],
+   [
+    6.0,
+    45.0
+   ],
+   [
+    9.0,
+    35.5
+   ],
+   [
+    15.0,
+    35.0
+   ],
+   [
+    17.0,
+    27.0
+   ],
+   [
+    22.0,
+    25.5
+   ],
+   [
+    26.5,
+    44.5
+   ],
+   [
+    39.5,
+    44.5
+   ],
+   [
+    39.5,
+    27.5
+   ],
+   [
+    36.5,
+    26.0
+   ],
+   [
+    36.5,
+    -40.0
+   ],
+   [
+    20.5,
+    -40.0
+   ],
+   [
+    20.0,
+    -37.5
+   ],
+   [
+    17.0,
+    -37.0
+   ],
+   [
+    17.0,
+    -29.5
+   ],
+   [
+    14.0,
+    -28.5
+   ],
+   [
+    12.5,
+    -22.0
+   ],
+   [
+    -17.0,
+    -22.5
+   ],
+   [
+    -15.5,
+    -45.5
+   ]
+  ],
+  "areaM2": 5649
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Expo",
+  "addr:housenumber": "118-120",
+  "addr:street": "Republican Street",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "2012",
+  "website": "https://www.essexapartmenthomes.com/washington/seattle-area/seattle/expo"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "building": "b869",
+ "name": "Summit Vista Apartments",
+ "osmRef": "way/206051218",
+ "layout": {
+  "xz": [
+   259.4,
+   -197.6
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "heuristic:neighbour-median+sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -14.0,
+    -13.5
+   ],
+   [
+    -12.5,
+    14.5
+   ],
+   [
+    12.5,
+    14.5
+   ],
+   [
+    14.0,
+    -14.0
+   ]
+  ],
+  "areaM2": 749
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Summit Vista Apartments",
+  "addr:housenumber": "1736",
+  "addr:street": "Summit Avenue",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0
+ }
+}

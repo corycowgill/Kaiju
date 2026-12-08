@@ -1,0 +1,71 @@
+{
+ "building": "b569",
+ "name": "Elliott Bayview",
+ "osmRef": "way/231761496",
+ "layout": {
+  "xz": [
+   -169.2,
+   -246.5
+  ],
+  "heightM": 22.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.5,
+    -10.0
+   ],
+   [
+    -18.5,
+    7.5
+   ],
+   [
+    -2.5,
+    9.5
+   ],
+   [
+    -2.5,
+    7.5
+   ],
+   [
+    8.5,
+    8.0
+   ],
+   [
+    10.0,
+    3.5
+   ],
+   [
+    12.0,
+    4.0
+   ],
+   [
+    12.0,
+    9.0
+   ],
+   [
+    18.5,
+    9.5
+   ],
+   [
+    19.0,
+    -9.5
+   ]
+  ],
+  "areaM2": 663
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Elliott Bayview",
+  "addr:housenumber": "151",
+  "addr:street": "John Street",
+  "building": "apartments",
+  "start_date": "2012",
+  "website": "https://www.elliottbayview.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.5
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "building": "b800",
+ "name": "Griffis Belltown",
+ "osmRef": "way/223920806",
+ "layout": {
+  "xz": [
+   -103.6,
+   -112.7
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -39.5,
+    -11.0
+   ],
+   [
+    16.0,
+    37.0
+   ],
+   [
+    40.0,
+    10.0
+   ],
+   [
+    -15.5,
+    -38.0
+   ]
+  ],
+  "areaM2": 2650
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Griffis Belltown",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "1992",
+  "website": "https://griffisresidential.com/property/belltown/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

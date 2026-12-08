@@ -1,0 +1,150 @@
+{
+ "building": "b446",
+ "name": "The Seattle Times",
+ "osmRef": "way/231664575",
+ "layout": {
+  "xz": [
+   90.0,
+   -236.8
+  ],
+  "heightM": 25.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -38.0,
+    -61.5
+   ],
+   [
+    -38.5,
+    -32.5
+   ],
+   [
+    -33.0,
+    -32.5
+   ],
+   [
+    -33.0,
+    -24.0
+   ],
+   [
+    -38.0,
+    -24.0
+   ],
+   [
+    -39.0,
+    24.5
+   ],
+   [
+    -18.5,
+    26.0
+   ],
+   [
+    -18.5,
+    24.5
+   ],
+   [
+    -12.0,
+    24.5
+   ],
+   [
+    -12.5,
+    55.5
+   ],
+   [
+    -9.0,
+    56.0
+   ],
+   [
+    -9.5,
+    60.0
+   ],
+   [
+    35.5,
+    60.0
+   ],
+   [
+    35.5,
+    57.5
+   ],
+   [
+    38.0,
+    57.5
+   ],
+   [
+    39.0,
+    -13.5
+   ],
+   [
+    -15.5,
+    -14.5
+   ],
+   [
+    -15.0,
+    -24.0
+   ],
+   [
+    -28.5,
+    -24.0
+   ],
+   [
+    -28.0,
+    -32.5
+   ],
+   [
+    0.0,
+    -32.0
+   ],
+   [
+    0.0,
+    -40.5
+   ],
+   [
+    -4.5,
+    -40.5
+   ],
+   [
+    -4.5,
+    -52.0
+   ],
+   [
+    -11.5,
+    -52.0
+   ],
+   [
+    -11.0,
+    -61.0
+   ]
+  ],
+  "areaM2": 5985
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Seattle Times",
+  "addr:housenumber": "1000",
+  "addr:street": "Denny Way",
+  "building": "commercial",
+  "building:levels": "8",
+  "start_date": "1929",
+  "wikidata": "Q221718",
+  "wikipedia": "en:The Seattle Times"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q221718",
+  "label": "The Seattle Times",
+  "description": "main daily newspaper of Seattle, Washington, U.S.",
+  "year": "1891",
+  "commonsCategory": "The Seattle Times",
+  "enwiki": "The Seattle Times"
+ },
+ "wikipedia": {
+  "title": "The Seattle Times",
+  "infoboxImage": "seattletimes-frontpage.jpg",
+  "lead": "The Seattle Times is an American daily newspaper based in Seattle, Washington. Founded in 1886, it has the largest circulation of any newspaper in the state of Washington and the Pacific Northwest region. The Seattle Times Company, which publishes the paper, has been owned by the Blethen family for five generations.\n\nIn 2006, the McClatchy Company inherited the 49.5% of voting common stock formerly held by Knight Ridder, and sold it back to the Blethens in 2024.\n\nThe Seattle Times has received 11 Pulitzer Prizes, most recently in 2015, and is widely renowned for its investigative journalism."
+ },
+ "heights": {
+  "layout": 25.5
+ }
+}

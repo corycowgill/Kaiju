@@ -1,0 +1,54 @@
+{
+ "building": "b736",
+ "name": "The Siena Condominiums",
+ "osmRef": "way/231761564",
+ "layout": {
+  "xz": [
+   -208.2,
+   -295.1
+  ],
+  "heightM": 19.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    18.0,
+    8.0
+   ],
+   [
+    17.5,
+    -8.0
+   ],
+   [
+    -12.5,
+    -8.0
+   ],
+   [
+    -12.5,
+    -5.0
+   ],
+   [
+    -17.5,
+    -6.0
+   ],
+   [
+    -17.5,
+    8.0
+   ]
+  ],
+  "areaM2": 552
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Siena Condominiums",
+  "addr:housenumber": "326",
+  "addr:street": "Queen Anne Avenue North",
+  "building": "apartments",
+  "start_date": "2001"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.5
+ }
+}

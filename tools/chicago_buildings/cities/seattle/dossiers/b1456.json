@@ -1,0 +1,63 @@
+{
+ "building": "b1456",
+ "name": "Sentinel",
+ "osmRef": "way/175459751",
+ "layout": {
+  "xz": [
+   224.7,
+   -286.8
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -11.0,
+    -14.5
+   ],
+   [
+    -11.0,
+    15.0
+   ],
+   [
+    11.0,
+    15.0
+   ],
+   [
+    11.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    1.0,
+    -2.5
+   ],
+   [
+    11.0,
+    -3.0
+   ],
+   [
+    11.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 612
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Sentinel",
+  "addr:housenumber": "320",
+  "addr:street": "Melrose Avenue East",
+  "building": "apartments",
+  "building:levels": "7",
+  "start_date": "1966"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

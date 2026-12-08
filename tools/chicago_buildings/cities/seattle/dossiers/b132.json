@@ -1,0 +1,72 @@
+{
+ "building": "b132",
+ "name": "Arbor Place Tower",
+ "osmRef": "way/223918390",
+ "layout": {
+  "xz": [
+   -94.4,
+   -156.5
+  ],
+  "heightM": 75.0,
+  "levels": 21,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    1.0,
+    22.5
+   ],
+   [
+    15.5,
+    5.5
+   ],
+   [
+    8.5,
+    -1.0
+   ],
+   [
+    13.5,
+    -7.0
+   ],
+   [
+    7.5,
+    -12.0
+   ],
+   [
+    7.0,
+    -16.0
+   ],
+   [
+    -0.5,
+    -22.5
+   ],
+   [
+    -21.5,
+    1.0
+   ],
+   [
+    -20.5,
+    4.0
+   ]
+  ],
+  "areaM2": 889
+ },
+ "podiums": [
+  "b332",
+  "b333"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Arbor Place Tower",
+  "addr:housenumber": "121",
+  "addr:street": "Vine Street",
+  "building": "apartments",
+  "building:levels": "26",
+  "start_date": "1989",
+  "building:material": "concrete",
+  "website": "https://www.arborplacetower.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 75.0
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "building": "b1295",
+ "name": "The Century Terrace Apartments",
+ "osmRef": "way/231753048",
+ "layout": {
+  "xz": [
+   -227.2,
+   -433.8
+  ],
+  "heightM": 12.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -14.0,
+    -13.5
+   ],
+   [
+    -14.5,
+    13.0
+   ],
+   [
+    14.5,
+    13.5
+   ],
+   [
+    14.5,
+    2.0
+   ],
+   [
+    -1.0,
+    2.0
+   ],
+   [
+    0.5,
+    -13.5
+   ]
+  ],
+  "areaM2": 540
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Century Terrace Apartments",
+  "addr:housenumber": "1000",
+  "addr:street": "1st Avenue West",
+  "building": "yes",
+  "building:levels": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.5
+ }
+}

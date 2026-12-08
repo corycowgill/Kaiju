@@ -1,0 +1,44 @@
+{
+ "building": "b242",
+ "name": "",
+ "osmRef": "way/206082199",
+ "layout": {
+  "xz": [
+   262.8,
+   -374.5
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -7.0,
+    -3.5
+   ],
+   [
+    -7.0,
+    4.0
+   ],
+   [
+    7.0,
+    4.0
+   ],
+   [
+    7.0,
+    -3.5
+   ]
+  ],
+  "areaM2": 105
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "706",
+  "addr:street": "Summit Avenue East",
+  "building": "house"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

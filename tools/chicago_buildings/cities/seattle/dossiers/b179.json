@@ -1,0 +1,202 @@
+{
+ "building": "b179",
+ "name": "Alaska Building",
+ "osmRef": "way/240874271",
+ "layout": {
+  "xz": [
+   148.3,
+   123.5
+  ],
+  "heightM": 52.5,
+  "levels": 15,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -23.5,
+    -6.5
+   ],
+   [
+    -4.5,
+    23.5
+   ],
+   [
+    14.0,
+    13.5
+   ],
+   [
+    10.0,
+    15.5
+   ],
+   [
+    6.5,
+    9.5
+   ],
+   [
+    8.0,
+    8.5
+   ],
+   [
+    10.0,
+    11.5
+   ],
+   [
+    18.5,
+    6.0
+   ],
+   [
+    11.0,
+    -6.0
+   ],
+   [
+    4.5,
+    -2.0
+   ],
+   [
+    2.5,
+    -5.0
+   ],
+   [
+    12.5,
+    -11.5
+   ],
+   [
+    4.5,
+    -24.0
+   ]
+  ],
+  "areaM2": 1029
+ },
+ "podiums": [
+  "b1035"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Alaska Building",
+  "building": "hotel",
+  "height": "62",
+  "building:levels": "14",
+  "start_date": "1904",
+  "wikidata": "Q4708507",
+  "wikipedia": "en:Alaska Building"
+ },
+ "parts": [
+  {
+   "osm": "way/457997477",
+   "poly": [
+    [
+     9.88,
+     15.36
+    ],
+    [
+     5.53,
+     8.26
+    ],
+    [
+     7.06,
+     7.32
+    ],
+    [
+     8.12,
+     9.06
+    ],
+    [
+     16.56,
+     3.92
+    ],
+    [
+     9.8,
+     -7.13
+    ],
+    [
+     1.98,
+     -2.38
+    ],
+    [
+     5.04,
+     2.62
+    ],
+    [
+     3.18,
+     3.77
+    ],
+    [
+     -2.17,
+     -4.98
+    ],
+    [
+     11.4,
+     -13.24
+    ],
+    [
+     4.66,
+     -24.17
+    ],
+    [
+     -23.54,
+     -6.88
+    ],
+    [
+     -4.4,
+     24.12
+    ]
+   ],
+   "top": 54.0,
+   "min": 0.0,
+   "areaM2": 957
+  },
+  {
+   "osm": "way/457997480",
+   "poly": [
+    [
+     -12.24,
+     -0.91
+    ],
+    [
+     -5.45,
+     10.26
+    ],
+    [
+     1.69,
+     5.93
+    ],
+    [
+     -5.1,
+     -5.23
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 109
+  }
+ ],
+ "partsCoverage": 1.04,
+ "partsTopM": 54.0,
+ "wikidata": {
+  "id": "Q4708507",
+  "label": "Alaska Building",
+  "description": "former office building, now hotel, in Seattle",
+  "floors": [
+   15
+  ],
+  "year": "1904",
+  "images": [
+   "Seattle - Alaska Building 01.jpg"
+  ],
+  "commonsCategory": "Alaska Building",
+  "enwiki": "Alaska Building"
+ },
+ "wikipedia": {
+  "title": "Alaska Building",
+  "infoboxImage": "Seattle - Alaska Building 01.jpg",
+  "infobox": {
+   "architect": "Eames and Young with Saunders and Lawton",
+   "floor_count": "15"
+  },
+  "lead": "The Alaska Building, which now houses the Courtyard Seattle Downtown/Pioneer Square hotel, is a 15-floor building in Seattle, Washington completed in 1904 to designs by St. Louis architects Eames and Young. At the time of its completion, it was the tallest building in the state of Washington—and remained so until the 1910 completion of Spokane's Old National Bank Building.\n\nThe building was purchased by American Life, Inc. on December 6, 2007, for $38.7 million and renovated to begin a new life as a Courtyard by Marriott in June 2010. The original exterior of the structure was maintained, as were the marble lobby, original crown molding, window framing and wood pillars."
+ },
+ "heights": {
+  "layout": 52.5,
+  "osm": 62.0,
+  "parts": 54.0
+ }
+}

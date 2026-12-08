@@ -1,0 +1,162 @@
+{
+ "building": "b166",
+ "name": "Residence Inn Seattle Downtown/Convention Center",
+ "osmRef": "way/827069612",
+ "layout": {
+  "xz": [
+   144.5,
+   -156.9
+  ],
+  "heightM": 56.0,
+  "levels": 16,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -33.0,
+    -3.5
+   ],
+   [
+    9.5,
+    33.5
+   ],
+   [
+    34.5,
+    5.0
+   ],
+   [
+    19.0,
+    -8.5
+   ],
+   [
+    16.5,
+    -6.0
+   ],
+   [
+    14.5,
+    -9.0
+   ],
+   [
+    16.0,
+    -11.0
+   ],
+   [
+    -7.5,
+    -31.5
+   ],
+   [
+    -12.0,
+    -27.5
+   ],
+   [
+    -14.0,
+    -28.5
+   ],
+   [
+    -18.5,
+    -23.0
+   ],
+   [
+    -17.0,
+    -21.5
+   ]
+  ],
+  "areaM2": 2135
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Residence Inn Seattle Downtown/Convention Center",
+  "addr:housenumber": "1815",
+  "addr:street": "Terry Avenue",
+  "building": "yes",
+  "building:levels": "15",
+  "start_date": "2017",
+  "website": "https://www.marriott.com/seaav",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/931042623",
+   "poly": [
+    [
+     -9.79,
+     -29.59
+    ],
+    [
+     -12.9,
+     -26.14
+    ],
+    [
+     10.43,
+     -5.93
+    ],
+    [
+     13.45,
+     -9.42
+    ]
+   ],
+   "top": 7.2,
+   "min": 0.0,
+   "areaM2": 143,
+   "roof_colour": "grey"
+  },
+  {
+   "osm": "way/240576140",
+   "poly": [
+    [
+     27.32,
+     9.85
+    ],
+    [
+     6.92,
+     32.44
+    ],
+    [
+     -6.82,
+     20.14
+    ],
+    [
+     -33.14,
+     -3.41
+    ],
+    [
+     -17.93,
+     -20.51
+    ],
+    [
+     -12.9,
+     -26.14
+    ],
+    [
+     -9.79,
+     -29.59
+    ],
+    [
+     13.45,
+     -9.42
+    ],
+    [
+     10.43,
+     -5.93
+    ],
+    [
+     13.67,
+     -3.08
+    ],
+    [
+     16.45,
+     -4.7
+    ]
+   ],
+   "top": 3.6,
+   "min": 0.0,
+   "areaM2": 1826
+  }
+ ],
+ "partsCoverage": 0.92,
+ "partsTopM": 7.2,
+ "heights": {
+  "layout": 56.0,
+  "parts": 7.2
+ }
+}

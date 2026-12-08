@@ -1,0 +1,47 @@
+{
+ "building": "b1231",
+ "name": "Performance Radiator",
+ "osmRef": "way/226306311",
+ "layout": {
+  "xz": [
+   265.3,
+   339.9
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    -7.5
+   ],
+   [
+    -17.5,
+    8.0
+   ],
+   [
+    17.5,
+    8.0
+   ],
+   [
+    11.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 492
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Performance Radiator",
+  "addr:housenumber": "1101",
+  "addr:street": "Airport Way South",
+  "building": "yes",
+  "building:levels": "3",
+  "website": "https://www.performanceradiator.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

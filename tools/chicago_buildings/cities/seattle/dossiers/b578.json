@@ -1,0 +1,49 @@
+{
+ "building": "b578",
+ "name": "Queen Anne Post Office",
+ "osmRef": "way/231761547",
+ "layout": {
+  "xz": [
+   -200.0,
+   -319.7
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.5,
+    29.5
+   ],
+   [
+    16.0,
+    29.5
+   ],
+   [
+    16.0,
+    -29.5
+   ],
+   [
+    -16.0,
+    -30.0
+   ]
+  ],
+  "areaM2": 1911
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Queen Anne Post Office",
+  "addr:housenumber": "415",
+  "addr:street": "1st Avenue North",
+  "building": "yes",
+  "building:levels": "4",
+  "start_date": "1964",
+  "website": "https://tools.usps.com/locations/details/1378608",
+  "amenity": "post_office"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.0
+ }
+}

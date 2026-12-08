@@ -1,0 +1,74 @@
+{
+ "building": "b1518",
+ "name": "Belmont Place",
+ "osmRef": "way/206081694",
+ "layout": {
+  "xz": [
+   279.0,
+   -386.3
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    13.5,
+    19.5
+   ],
+   [
+    12.5,
+    9.5
+   ],
+   [
+    8.5,
+    9.5
+   ],
+   [
+    9.0,
+    -20.5
+   ],
+   [
+    -14.0,
+    -19.5
+   ],
+   [
+    -14.0,
+    -13.5
+   ],
+   [
+    -10.0,
+    -13.5
+   ],
+   [
+    -9.0,
+    -9.5
+   ],
+   [
+    -9.0,
+    15.5
+   ],
+   [
+    -14.5,
+    15.5
+   ],
+   [
+    -14.5,
+    21.0
+   ]
+  ],
+  "areaM2": 821
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Belmont Place",
+  "addr:housenumber": "721",
+  "addr:street": "Boylston Avenue East",
+  "building": "apartments",
+  "architect": "Fred Anhalt"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

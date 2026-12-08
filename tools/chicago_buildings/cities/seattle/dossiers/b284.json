@@ -1,0 +1,78 @@
+{
+ "building": "b284",
+ "name": "Optum Madison Center",
+ "osmRef": "way/184526371",
+ "layout": {
+  "xz": [
+   203.9,
+   28.0
+  ],
+  "heightM": 34.5,
+  "levels": 10,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    32.5,
+    18.0
+   ],
+   [
+    -3.5,
+    -41.5
+   ],
+   [
+    -24.5,
+    -28.5
+   ],
+   [
+    -23.0,
+    -26.0
+   ],
+   [
+    -33.0,
+    -23.0
+   ],
+   [
+    -23.0,
+    -1.5
+   ],
+   [
+    5.5,
+    34.5
+   ],
+   [
+    9.0,
+    31.5
+   ],
+   [
+    14.0,
+    35.0
+   ],
+   [
+    17.0,
+    32.5
+   ],
+   [
+    16.0,
+    28.0
+   ]
+  ],
+  "areaM2": 2442
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Optum Madison Center",
+  "alt_name": "Polyclinic",
+  "addr:housenumber": "904",
+  "addr:street": "7th Avenue",
+  "building": "yes",
+  "building:levels": "9",
+  "building:material": "glass",
+  "website": "https://www.optum.com/en/care/facilities/wa/optum-madison-center-11999_11999265049.html",
+  "amenity": "clinic"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 34.5
+ }
+}

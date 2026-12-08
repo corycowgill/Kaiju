@@ -1,0 +1,113 @@
+{
+ "building": "b228",
+ "name": "Seattle Opera at the Center",
+ "osmRef": "way/56629825",
+ "layout": {
+  "xz": [
+   -104.7,
+   -344.4
+  ],
+  "heightM": 43.0,
+  "levels": 12,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -26.0,
+    50.5
+   ],
+   [
+    -9.5,
+    49.5
+   ],
+   [
+    -9.5,
+    40.5
+   ],
+   [
+    -13.0,
+    40.5
+   ],
+   [
+    -13.0,
+    34.5
+   ],
+   [
+    -10.5,
+    34.5
+   ],
+   [
+    -10.5,
+    26.5
+   ],
+   [
+    28.0,
+    26.5
+   ],
+   [
+    29.0,
+    -49.5
+   ],
+   [
+    -28.5,
+    -51.0
+   ],
+   [
+    -28.5,
+    -35.5
+   ],
+   [
+    -19.5,
+    -35.5
+   ],
+   [
+    -18.0,
+    -34.0
+   ],
+   [
+    -18.0,
+    36.5
+   ],
+   [
+    -26.0,
+    37.5
+   ]
+  ],
+  "areaM2": 4000
+ },
+ "podiums": [
+  "b710"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seattle Opera at the Center",
+  "old_name": "Mercer Arena",
+  "addr:housenumber": "363",
+  "addr:street": "Mercer Street",
+  "building": "yes",
+  "building:levels": "4",
+  "start_date": "2018",
+  "wikidata": "Q7442146",
+  "wikipedia": "en:Seattle Opera",
+  "website": "https://www.seattleopera.org/atthecenter/",
+  "amenity": "arts_centre"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7442146",
+  "label": "Seattle Opera",
+  "description": "opera company in Seattle, Washington, U.S.",
+  "year": "1963",
+  "images": [
+   "McCaw Hall Kreielsheimer Promenade.JPG"
+  ],
+  "commonsCategory": "Seattle Opera",
+  "enwiki": "Seattle Opera"
+ },
+ "wikipedia": {
+  "title": "Seattle Opera",
+  "lead": ", seen from Kreielsheimer Promenade with the Space Needle in the background]]\n\nSeattle Opera is an American opera company based in Seattle, Washington. The company's season runs from August through late May, comprising five or six operas of eight to ten performances each, often featuring double casts in major roles to allow for successive evening presentations.\n\nSince August 2003, Seattle Opera has performed at Marion Oliver McCaw Hall (capacity: 2,967), which was built on the site of the old Seattle Opera House at Seattle Center. The company's current general director is James Robinson."
+ },
+ "heights": {
+  "layout": 43.0
+ }
+}

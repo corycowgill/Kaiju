@@ -1,0 +1,72 @@
+{
+ "building": "b1705",
+ "name": "First United Methodist Church of Seattle",
+ "osmRef": "way/140633099",
+ "layout": {
+  "xz": [
+   -161.0,
+   -229.4
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.0,
+    -14.0
+   ],
+   [
+    -18.0,
+    13.0
+   ],
+   [
+    13.5,
+    14.5
+   ],
+   [
+    13.5,
+    12.0
+   ],
+   [
+    17.5,
+    12.0
+   ],
+   [
+    18.0,
+    -4.0
+   ],
+   [
+    13.5,
+    -4.0
+   ],
+   [
+    13.5,
+    -9.5
+   ],
+   [
+    7.0,
+    -9.5
+   ],
+   [
+    7.0,
+    -14.0
+   ]
+  ],
+  "areaM2": 913
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "First United Methodist Church of Seattle",
+  "addr:housenumber": "180",
+  "addr:street": "Denny Way",
+  "building": "yes",
+  "start_date": "2010",
+  "website": "https://firstchurchseattle.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.5
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "building": "b1158",
+ "name": "The Avalon",
+ "osmRef": "way/140633058",
+ "layout": {
+  "xz": [
+   -200.2,
+   -254.4
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.0,
+    -9.5
+   ],
+   [
+    -19.0,
+    9.5
+   ],
+   [
+    19.0,
+    10.0
+   ],
+   [
+    19.5,
+    -10.0
+   ],
+   [
+    6.5,
+    -10.0
+   ],
+   [
+    6.5,
+    -3.5
+   ],
+   [
+    -6.5,
+    -4.0
+   ],
+   [
+    -6.0,
+    -9.5
+   ]
+  ],
+  "areaM2": 660
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Avalon",
+  "addr:housenumber": "22",
+  "addr:street": "John Street",
+  "building": "yes",
+  "start_date": "1907"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.5
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "building": "b1764",
+ "name": "O2 Apartments",
+ "osmRef": "way/478122676",
+ "layout": {
+  "xz": [
+   -61.8,
+   -154.3
+  ],
+  "heightM": 9.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -4.5,
+    -24.0
+   ],
+   [
+    -26.0,
+    0.5
+   ],
+   [
+    1.5,
+    24.5
+   ],
+   [
+    3.5,
+    24.5
+   ],
+   [
+    26.0,
+    -0.5
+   ],
+   [
+    6.0,
+    -18.0
+   ],
+   [
+    2.5,
+    -18.0
+   ]
+  ],
+  "areaM2": 1310
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "O2 Apartments",
+  "addr:housenumber": "2401",
+  "addr:street": "3rd Avenue",
+  "building": "yes",
+  "start_date": "2019"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.0
+ }
+}

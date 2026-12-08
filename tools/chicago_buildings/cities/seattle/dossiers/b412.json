@@ -1,0 +1,76 @@
+{
+ "building": "b412",
+ "name": "Bell Apartments",
+ "osmRef": "way/223921993",
+ "layout": {
+  "xz": [
+   -70.3,
+   -124.8
+  ],
+  "heightM": 26.5,
+  "levels": 7,
+  "heightSource": "osm:height+sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -10.0,
+    -31.0
+   ],
+   [
+    -31.5,
+    -6.0
+   ],
+   [
+    10.0,
+    31.5
+   ],
+   [
+    32.0,
+    5.5
+   ]
+  ],
+  "areaM2": 1869
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bell Apartments",
+  "alt_name": "Austin A. Bell Building",
+  "addr:housenumber": "2324",
+  "addr:street": "1st Avenue",
+  "building": "apartments",
+  "building:levels": "5",
+  "start_date": "1889",
+  "wikidata": "Q4883107",
+  "wikipedia": "en:Bell Apartments"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4883107",
+  "label": "Bell Apartments",
+  "description": "Historic building in Seattle, Washington",
+  "architect": [
+   "Elmer H. Fisher"
+  ],
+  "images": [
+   "Seattle Austin Bell Bldg 03.jpg"
+  ],
+  "commonsCategory": "Austin A. Bell Building",
+  "enwiki": "Bell Apartments"
+ },
+ "wikipedia": {
+  "title": "Bell Apartments",
+  "infoboxImage": "Seattle Austin Bell Bldg 03.jpg",
+  "infobox": {
+   "architect": "Elmer H. Fisher"
+  },
+  "lead": "arliest pioneers, but built under the supervision of his wife Eva following Bell's unexpected suicide in 1889 soon after proposing the building. It was designed with a mix of Richardsonian, Gothic and Italianate design elements by notable northwest architect, Elmer Fisher, who designed many of Seattle's commercial buildings following the Great Seattle fire.\nThe Bell Building, along with the adjacent Barnes and Hull Buildings, formed the nucleus of a development attempt in Belltown in the 1890s that never materialized. Originally designed for commercial use, the building's 65 office suites were being rented as unfurnished apartments by the end of 1890. Early on, the building earned the moniker of Bell's Folly for being built so far away from the central business district in the then underdeveloped and economically depressed Belltown neighborhood, named for Bell's father, William Nathaniel Bell, once landowner of the entire north end of Seattle. The area today is considered the heart of Belltown and the Bell building remains one of Belltown's most historic landmarks.\nThe building fell into disrepair throughout most of the 20th century, eventually losing its massive cornice to a fire in 1913. The building was first surveyed in June 1969 and included on the Municipal Art Commission List of Historic Buildings, at which time it was nominated for inclusion on the National Register. It was finally listed on the National Register of Historic Places on July 12, 1974. It also became a Seattle City Landmark in 1978. The upper floors stayed vacant until the 1990s, sustaining much weather damage in the meantime and later being destroyed by fire. Most of the building was rebuilt behind the main facade in 1997–1998 and now houses condominiums with a Starbucks Coffee on the first level.",
+  "sections": {
+   "Architecture": "The Austin A. Bell Building is a four-story structure of brick with Terra cotta ornamentation. Both brick and Terra cotta are of a distinct reddish-orange hue and the mortar joints are narrow. Its architect, Elmer H. Fisher would later design many of the buildings in the Pioneer Square district of Seattle. While Fisher's designs were predominantly Richardsonian, the Bell Building is less so, with several Gothic elements thrown into the mix.\nThe ground floor served as a commercial space for two businesses and the windows are large for display purposes. Slender cast iron columns frame the recessed doorway. Wooden decorative panels appear above the transom of the double doors. A single door in an arched entry way at the south end of the storefront provides access to the upper floors. cast iron columns support the small arch and a decorative wooden panel also appears above the doorway.\nColumns of pillowed granite blocks on either side of the doorway and storefront continue for the first story only and then are extended by brick pilasters to the full height of the building. The brick pilasters above the doorway continue above the fourth story to form a small tower. The tower is flat-roofed now but was originally capped by a shallow-pitched roof.\nWindow openings are deeply recessed. Windows occur in sets of three above the commercial section of the ground floor in pairs on either side of bordering pilasters. Single windows are placed on each floor above the south doorway. All windo",
+   "The Bell Building": "Eva Bell carried out her husband's plans, drawn by local architect Elmer Fisher, and dedicated the building in her husband's name. Completed in 1890, the building adorned in stone, pressed red brick shipped in from San Francisco and red Terra cotta cost $50,000 ($ in dollars) and was hailed as one of the showiest buildings in the city. The building contained two store rooms on the first floor and 65 apartments above, first known as the Bell Apartments then later The Belle Apartments; the owners having parlayed Bell's name into the French word for \"fine\" or \"pretty\". The first commercial tenants included the Woodhouse – Longuet & Co. Hardware store and Rafael Sartori's liquor store. Newspapers later noted the building as having the \"dour, brooding aspect of the unhappy man that built it.\"\nDuring the Alaska Gold Rush of 1897, the Bell served as a hotel and dance hall. Pool tables were manufactured in the building in the early 1900s. In the early morning of May 12, 1913, a fire from a nearby building destroyed the roof and upper floor of the Bell Building, leading to the loss of most of the architectural elements above the roof line. At the time of the fire the top floor held a fully occupied boarding lodge known as The Sioux, but there were no deaths in the fire. In 1937, for $9,800, the building was added to bargain real estate tycoon (and later Samis Foundation founder) Sam Israel's stock of low-maintenance properties. Like most of Israel's property, he kept the roof fixed, r",
+   "The Bell Building today": "In 1982, the upper floors were ravaged by a fire, destroying much of what was left of the interior. Developers Cassimar US Inc. and Murray Franklyn Co., working jointly as Austin A. Bell Associates L.L.C., bought the gutted and boarded up building and an adjoining parking area from the Samis Foundation in 1997 for $1 million. Under the supervision of architect Chris Snell, all but the facade and the south wall of the building was demolished and a new 52-unit condominium structure with underground parking and of retail space was built in its shell while a new connecting building sympathetic in design to its neighbors was built on the parking lot. The 6 million dollar project was completed by the Spring of 1998. One of the first retail tenants was the fifth installment of Starbucks Coffee's short-lived concept restaurant, Cafe Starbucks. A regular Starbucks Coffee store currently occupies the entire first floor retail space."
+  }
+ },
+ "heights": {
+  "layout": 26.5
+ }
+}

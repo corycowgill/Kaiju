@@ -1,0 +1,135 @@
+{
+ "building": "b1084",
+ "name": "The Cairns",
+ "osmRef": "way/231658859",
+ "layout": {
+  "xz": [
+   186.9,
+   -312.5
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "heuristic:neighbour-median+sea2015:apex-ground merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -19.0,
+    -8.5
+   ],
+   [
+    -18.0,
+    9.5
+   ],
+   [
+    -10.5,
+    12.0
+   ],
+   [
+    -14.5,
+    26.5
+   ],
+   [
+    -9.5,
+    32.5
+   ],
+   [
+    -9.0,
+    35.5
+   ],
+   [
+    9.0,
+    37.0
+   ],
+   [
+    9.5,
+    54.0
+   ],
+   [
+    12.0,
+    55.0
+   ],
+   [
+    18.0,
+    54.0
+   ],
+   [
+    16.0,
+    38.5
+   ],
+   [
+    18.5,
+    37.0
+   ],
+   [
+    19.0,
+    28.0
+   ],
+   [
+    19.0,
+    -15.0
+   ],
+   [
+    17.0,
+    -18.5
+   ],
+   [
+    16.5,
+    -44.0
+   ],
+   [
+    18.5,
+    -45.5
+   ],
+   [
+    18.5,
+    -54.5
+   ],
+   [
+    -16.5,
+    -55.0
+   ],
+   [
+    -18.5,
+    -53.5
+   ],
+   [
+    -18.0,
+    -45.5
+   ],
+   [
+    8.0,
+    -45.5
+   ],
+   [
+    9.5,
+    -41.0
+   ],
+   [
+    8.0,
+    -39.5
+   ],
+   [
+    -18.0,
+    -39.5
+   ],
+   [
+    -17.0,
+    -17.0
+   ]
+  ],
+  "areaM2": 3122
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Cairns",
+  "addr:housenumber": "422",
+  "addr:street": "Yale Avenue North",
+  "building": "yes",
+  "building:levels": "8",
+  "website": "https://www.essexapartmenthomes.com/washington/seattle-area-apartments/seattle-apartments/the-cairns"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

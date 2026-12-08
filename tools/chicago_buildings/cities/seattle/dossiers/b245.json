@@ -1,0 +1,55 @@
+{
+ "building": "b245",
+ "name": "Ellington Condominiums I",
+ "osmRef": "way/223916459",
+ "layout": {
+  "xz": [
+   -144.2,
+   -174.1
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    1.5,
+    -20.0
+   ],
+   [
+    -15.5,
+    -3.0
+   ],
+   [
+    -21.0,
+    5.0
+   ],
+   [
+    -1.5,
+    21.0
+   ],
+   [
+    21.0,
+    -3.0
+   ],
+   [
+    15.5,
+    -10.0
+   ]
+  ],
+  "areaM2": 892
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Ellington Condominiums I",
+  "addr:housenumber": "2701",
+  "addr:street": "1st Avenue",
+  "building": "apartments",
+  "building:levels": "12",
+  "start_date": "2001"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

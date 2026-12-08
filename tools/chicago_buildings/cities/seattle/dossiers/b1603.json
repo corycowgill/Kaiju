@@ -1,0 +1,89 @@
+{
+ "building": "b1603",
+ "name": "The Harrison",
+ "osmRef": "way/174864405",
+ "layout": {
+  "xz": [
+   233.8,
+   -305.3
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -18.0,
+    1.0
+   ],
+   [
+    -18.0,
+    18.5
+   ],
+   [
+    18.0,
+    18.5
+   ],
+   [
+    18.0,
+    2.5
+   ],
+   [
+    -5.5,
+    3.0
+   ],
+   [
+    -7.0,
+    1.0
+   ],
+   [
+    0.5,
+    -2.5
+   ],
+   [
+    18.0,
+    -2.5
+   ],
+   [
+    18.0,
+    -18.5
+   ],
+   [
+    6.5,
+    -18.5
+   ],
+   [
+    5.0,
+    -14.5
+   ],
+   [
+    -0.5,
+    -14.5
+   ],
+   [
+    -1.0,
+    -18.0
+   ],
+   [
+    -12.0,
+    -18.0
+   ],
+   [
+    -12.0,
+    -0.5
+   ]
+  ],
+  "areaM2": 1071
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Harrison",
+  "addr:housenumber": "316",
+  "addr:street": "East Harrison Street",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "building": "b1004",
+ "name": "Tate Mason House",
+ "osmRef": "way/236755646",
+ "layout": {
+  "xz": [
+   267.7,
+   -55.6
+  ],
+  "heightM": 15.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    31.5,
+    18.5
+   ],
+   [
+    -3.0,
+    -37.5
+   ],
+   [
+    -19.0,
+    -26.0
+   ],
+   [
+    -20.0,
+    -27.0
+   ],
+   [
+    -30.5,
+    -20.5
+   ],
+   [
+    -1.0,
+    24.0
+   ],
+   [
+    -2.0,
+    28.5
+   ],
+   [
+    3.5,
+    37.0
+   ]
+  ],
+  "areaM2": 2094
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Tate Mason House",
+  "building": "apartments",
+  "building:levels": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.5
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "building": "b367",
+ "name": "Skinner Building",
+ "osmRef": "way/37585125",
+ "layout": {
+  "xz": [
+   129.2,
+   -18.5
+  ],
+  "heightM": 27.5,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -44.5,
+    -37.5
+   ],
+   [
+    14.0,
+    56.5
+   ],
+   [
+    46.0,
+    37.0
+   ],
+   [
+    -12.5,
+    -57.5
+   ]
+  ],
+  "areaM2": 4171
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Skinner Building",
+  "addr:housenumber": "1301",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "building:levels": "6",
+  "start_date": "1926",
+  "building:material": "sandstone",
+  "wikidata": "Q115213678",
+  "wikipedia": "en:Skinner Building (Seattle)"
+ },
+ "parts": [
+  {
+   "osm": "way/397021764",
+   "poly": [
+    [
+     -17.13,
+     -24.46
+    ],
+    [
+     -24.14,
+     -20.15
+    ],
+    [
+     -18.21,
+     -10.57
+    ],
+    [
+     -11.2,
+     -14.88
+    ],
+    [
+     -15.31,
+     -21.52
+    ]
+   ],
+   "top": 32.4,
+   "min": 0.0,
+   "areaM2": 93
+  },
+  {
+   "osm": "way/397021753",
+   "poly": [
+    [
+     -33.01,
+     -18.74
+    ],
+    [
+     -18.95,
+     -27.39
+    ],
+    [
+     -17.13,
+     -24.46
+    ],
+    [
+     -15.31,
+     -21.52
+    ],
+    [
+     -11.2,
+     -14.88
+    ],
+    [
+     -9.55,
+     -12.21
+    ],
+    [
+     8.07,
+     -23.05
+    ],
+    [
+     37.73,
+     24.85
+    ],
+    [
+     19.63,
+     35.99
+    ],
+    [
+     16.63,
+     31.16
+    ],
+    [
+     3.06,
+     39.51
+    ],
+    [
+     -6.15,
+     24.65
+    ],
+    [
+     -2.74,
+     22.54
+    ],
+    [
+     -20.12,
+     -5.52
+    ],
+    [
+     -23.52,
+     -3.42
+    ]
+   ],
+   "top": 28.8,
+   "min": 0.0,
+   "areaM2": 2168
+  },
+  {
+   "osm": "way/397021765",
+   "poly": [
+    [
+     -9.55,
+     -12.21
+    ],
+    [
+     -11.2,
+     -14.88
+    ],
+    [
+     -15.31,
+     -21.52
+    ],
+    [
+     2.3,
+     -32.36
+    ],
+    [
+     8.07,
+     -23.05
+    ]
+   ],
+   "top": 25.2,
+   "min": 0.0,
+   "areaM2": 226
+  }
+ ],
+ "partsCoverage": 0.6,
+ "partsTopM": 32.4,
+ "wikidata": {
+  "id": "Q115213678",
+  "label": "Skinner Building",
+  "description": "building in Seattle, Washington, U.S",
+  "year": "1926",
+  "images": [
+   "Seattle - Skinner Building 06.jpg"
+  ],
+  "commonsCategory": "Skinner Building",
+  "enwiki": "Skinner Building (Seattle)"
+ },
+ "wikipedia": {
+  "title": "Skinner Building (Seattle)",
+  "infoboxImage": "Seattle_-_Skinner_Building_06.jpg",
+  "infobox": {
+   "architect": "Robert Reamer",
+   "architecture_firm": "| developer =",
+   "architectural_style": "Italian Renaissance Revival",
+   "floor_count": "8",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "1926",
+   "material": "| size ="
+  },
+  "lead": "The Skinner Building is an eight-story building in Seattle, in the U.S. state of Washington, which includes the historic 5th Avenue Theatre at its southern end. Part of the Metropolitan Tract, the structure is listed on the National Register of Historic Places for the architecture of the interior theatre and of the rest of the building. The exterior features an unadorned sandstone facade with a false loggia and red mission tile roof.\n\nThe building was constructed in 1926, designed by the architecture firm of Robert Reamer in the Italian Renaissance Revival style. The majority of the surrounding buildings constructed in the Metropolitan Tract have since been replaced with modern structures; only about four original buildings remain, retained due to public intervention.",
+  "sections": {
+   "Description": "Named after industrialist David E. Skinner, the eight-story Skinner Building exhibits a \"restrained\" Italian Renaissance revival design. It is an E-shaped mixed-use building with offices on the upper floors and retail space on the ground floor and basement level. The theatre entrance and box office are located at 1308 Fifth Avenue. The main entrance to the Skinner Building is at 1326 Fifth Avenue, where there is a plaque dedicating the Skinner Chimes in memory of philanthropist David E. \"Ned\" Skinner II (1920–1988). The chimes, which can be heard daily at noon in the downtown Seattle area, are actually an electronic carillon.\nAccording to the National Register of Historic Places nomination form, \"The building is faced with Wilkeson sandstone and displays excellent cut-stonework on three street front facades. It also possesses quality metal detailing around exterior show windows and shop entrances, as well as in its lobby. Interior details include rinceau friezes above the elevator door frames and decorative newel! posts on the staircase... Hipped parapets of red mission tile are visible on all roof surfaces from the ground and the projecting cornices of the seventh story are supported by handsome consoles. As an urban design element, this restrained, elegant building plays a strong role in the sophisticated, pedestrianized qualities of Fifth Avenue and creates an excellent street wall with its low key, block long unity.\"\nHistoryLink says, \"Despite the Skinner Building's rathe"
+  }
+ },
+ "heights": {
+  "layout": 27.5,
+  "parts": 32.4
+ }
+}

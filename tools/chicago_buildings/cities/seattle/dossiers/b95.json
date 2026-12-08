@@ -1,0 +1,192 @@
+{
+ "building": "b95",
+ "name": "Fourth and Blanchard Building",
+ "osmRef": "way/223927905",
+ "layout": {
+  "xz": [
+   1.8,
+   -124.2
+  ],
+  "heightM": 105.0,
+  "levels": 29,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -6.0,
+    -27.0
+   ],
+   [
+    -43.0,
+    -16.0
+   ],
+   [
+    10.5,
+    30.5
+   ],
+   [
+    42.5,
+    16.5
+   ],
+   [
+    25.5,
+    1.0
+   ],
+   [
+    21.0,
+    2.5
+   ],
+   [
+    9.0,
+    -8.0
+   ],
+   [
+    12.0,
+    -11.5
+   ]
+  ],
+  "areaM2": 2129
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Fourth and Blanchard Building",
+  "addr:housenumber": "2121",
+  "addr:street": "4th Avenue",
+  "building": "office",
+  "start_date": "1979",
+  "wikidata": "Q5476220",
+  "wikipedia": "en:Fourth and Blanchard Building"
+ },
+ "parts": [
+  {
+   "osm": "way/497041670",
+   "poly": [
+    [
+     -42.53,
+     -14.94
+    ],
+    [
+     -7.35,
+     -27.97
+    ],
+    [
+     9.5,
+     -13.31
+    ],
+    [
+     4.39,
+     -7.48
+    ],
+    [
+     -12.2,
+     11.46
+    ]
+   ],
+   "top": 105.0,
+   "min": 0.0,
+   "areaM2": 1030,
+   "roof_shape": "skillion",
+   "roof_height": "33",
+   "roof_levels": "6",
+   "colour": "#111111",
+   "material": "glass",
+   "roof_colour": "#111111",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/497041669",
+   "poly": [
+    [
+     -9.23,
+     14.04
+    ],
+    [
+     17.74,
+     4.13
+    ],
+    [
+     21.98,
+     2.57
+    ],
+    [
+     38.55,
+     17.11
+    ],
+    [
+     7.77,
+     28.83
+    ]
+   ],
+   "top": 72.0,
+   "min": 0.0,
+   "areaM2": 649,
+   "roof_shape": "skillion",
+   "roof_height": "33",
+   "roof_levels": "5",
+   "colour": "#111111",
+   "material": "glass",
+   "roof_colour": "#111111",
+   "roof_material": "glass"
+  },
+  {
+   "osm": "way/497041668",
+   "poly": [
+    [
+     -9.23,
+     14.04
+    ],
+    [
+     17.74,
+     4.13
+    ],
+    [
+     4.39,
+     -7.48
+    ],
+    [
+     -12.2,
+     11.46
+    ]
+   ],
+   "top": 68.0,
+   "min": 0.0,
+   "areaM2": 272,
+   "roof_shape": "skillion",
+   "roof_height": "33",
+   "roof_levels": "5",
+   "colour": "#111111",
+   "material": "glass",
+   "roof_colour": "#111111",
+   "roof_material": "glass"
+  }
+ ],
+ "partsCoverage": 0.92,
+ "partsTopM": 105.0,
+ "wikidata": {
+  "id": "Q5476220",
+  "label": "Fourth and Blanchard Building",
+  "description": "building in Washington, United States",
+  "year": "1979",
+  "images": [
+   "Seattle 4th Avenue north from Virginia.jpg"
+  ],
+  "commonsCategory": "Fourth and Blanchard Building",
+  "enwiki": "Fourth and Blanchard Building"
+ },
+ "wikipedia": {
+  "title": "Fourth and Blanchard Building",
+  "infoboxImage": "Seattle 4th Avenue north from Virginia.jpg",
+  "infobox": {
+   "architect": "Chester L. Lindsey Architects",
+   "floor_count": "25 (Above) 3 (Below)",
+   "antenna_spire": "| floor_count = 25 (Above) 3 (Below)",
+   "top_floor": "| antenna_spire =",
+   "completion_date": "1979"
+  },
+  "lead": "The Fourth and Blanchard Building, also known as the Sedgwick James Building or the Darth Vader building, is a skyscraper located in the Belltown neighborhood just north of downtown Seattle. The high-rise style construction rises to 105 meters (344&nbsp;feet) and has 25 floors above the ground. Chester L. Lindsey Architects, notable as the architects of the Columbia Center, designed the building. The building holds commercial office space. It is located in the Denny Regrade, on the site of what was once the highest point of Denny Hill, and is about one hundred feet taller than the peak of the former hill.\n\nThe building was completed in 1979 and is clad in reflective glass. Its design is reminiscent of Houston's Pennzoil Place. The Red Popsicle is installed outside the building.\n\n\nFile:Darth Vader Bldg 02.jpg|View from the east of the Fourth and Blanchard Building, Seattle, Washington."
+ },
+ "heights": {
+  "layout": 105.0,
+  "parts": 105.0
+ }
+}

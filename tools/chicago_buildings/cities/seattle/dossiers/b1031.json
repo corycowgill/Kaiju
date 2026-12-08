@@ -1,0 +1,79 @@
+{
+ "building": "b1031",
+ "name": "Edge Cliff Apartments",
+ "osmRef": "way/231753664",
+ "layout": {
+  "xz": [
+   -219.0,
+   -433.3
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -3.5,
+    -13.0
+   ],
+   [
+    -3.5,
+    -10.5
+   ],
+   [
+    -16.0,
+    -10.5
+   ],
+   [
+    -16.0,
+    2.5
+   ],
+   [
+    -8.0,
+    2.5
+   ],
+   [
+    -8.0,
+    13.5
+   ],
+   [
+    4.5,
+    13.5
+   ],
+   [
+    4.5,
+    5.5
+   ],
+   [
+    15.5,
+    5.5
+   ],
+   [
+    15.5,
+    -7.0
+   ],
+   [
+    6.0,
+    -7.0
+   ],
+   [
+    6.0,
+    -13.0
+   ]
+  ],
+  "areaM2": 570
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Edge Cliff Apartments",
+  "addr:housenumber": "929",
+  "addr:street": "Queen Anne Avenue North",
+  "building": "residential",
+  "building:levels": "4",
+  "building:material": "brick"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0
+ }
+}

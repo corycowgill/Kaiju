@@ -1,0 +1,106 @@
+{
+ "building": "b1395",
+ "name": "The Roundcliffe",
+ "osmRef": "way/238141871",
+ "layout": {
+  "xz": [
+   232.4,
+   -414.8
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -14.5,
+    16.0
+   ],
+   [
+    -9.0,
+    24.0
+   ],
+   [
+    -6.5,
+    23.0
+   ],
+   [
+    -4.0,
+    29.0
+   ],
+   [
+    24.5,
+    18.5
+   ],
+   [
+    24.0,
+    14.5
+   ],
+   [
+    27.0,
+    14.5
+   ],
+   [
+    0.0,
+    -29.0
+   ],
+   [
+    -22.5,
+    -19.0
+   ],
+   [
+    -16.0,
+    -4.0
+   ],
+   [
+    -5.5,
+    -8.0
+   ],
+   [
+    -1.0,
+    -1.0
+   ],
+   [
+    -3.5,
+    0.5
+   ],
+   [
+    -1.5,
+    4.0
+   ],
+   [
+    3.0,
+    2.5
+   ],
+   [
+    7.0,
+    6.5
+   ],
+   [
+    6.5,
+    10.0
+   ],
+   [
+    0.5,
+    11.5
+   ],
+   [
+    0.0,
+    9.5
+   ]
+  ],
+  "areaM2": 1303
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Roundcliffe",
+  "addr:housenumber": "845",
+  "addr:street": "Bellevue Place East",
+  "building": "apartments",
+  "architect": "Bertram Dudley Stuart; Arthur Wheatley"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5
+ }
+}

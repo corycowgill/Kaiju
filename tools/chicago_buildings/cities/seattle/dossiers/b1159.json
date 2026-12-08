@@ -1,0 +1,61 @@
+{
+ "building": "b1159",
+ "name": "Vesper",
+ "osmRef": "way/332956734",
+ "layout": {
+  "xz": [
+   234.6,
+   -87.5
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.5,
+    4.0
+   ],
+   [
+    -6.5,
+    19.5
+   ],
+   [
+    21.0,
+    3.0
+   ],
+   [
+    6.0,
+    -19.5
+   ],
+   [
+    -3.5,
+    -14.0
+   ],
+   [
+    -2.5,
+    -12.5
+   ],
+   [
+    -4.5,
+    -11.0
+   ],
+   [
+    -1.5,
+    -6.0
+   ]
+  ],
+  "areaM2": 710
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Vesper",
+  "addr:housenumber": "1323",
+  "addr:street": "Minor Avenue",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.5
+ }
+}

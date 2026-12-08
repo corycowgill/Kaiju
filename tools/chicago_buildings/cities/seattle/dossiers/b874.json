@@ -1,0 +1,60 @@
+{
+ "building": "b874",
+ "name": "International Building",
+ "osmRef": "way/235386599",
+ "layout": {
+  "xz": [
+   276.1,
+   268.7
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    17.0,
+    -15.5
+   ],
+   [
+    -14.5,
+    -15.5
+   ],
+   [
+    -14.5,
+    -8.0
+   ],
+   [
+    -17.0,
+    -8.0
+   ],
+   [
+    -17.0,
+    0.5
+   ],
+   [
+    -14.5,
+    0.5
+   ],
+   [
+    -14.5,
+    16.0
+   ],
+   [
+    17.0,
+    16.0
+   ]
+  ],
+  "areaM2": 1014
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "International Building",
+  "building": "yes",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0
+ }
+}

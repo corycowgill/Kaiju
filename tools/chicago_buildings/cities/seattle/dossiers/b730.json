@@ -1,0 +1,149 @@
+{
+ "building": "b730",
+ "name": "Republic Parking",
+ "osmRef": "way/549038655",
+ "layout": {
+  "xz": [
+   17.3,
+   13.5
+  ],
+  "heightM": 19.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -40.0,
+    -5.0
+   ],
+   [
+    -10.5,
+    20.5
+   ],
+   [
+    -3.5,
+    16.0
+   ],
+   [
+    -15.5,
+    -5.5
+   ],
+   [
+    3.0,
+    25.5
+   ],
+   [
+    33.5,
+    7.0
+   ],
+   [
+    34.5,
+    8.5
+   ],
+   [
+    40.0,
+    5.5
+   ],
+   [
+    30.5,
+    -10.5
+   ],
+   [
+    18.0,
+    -3.0
+   ],
+   [
+    25.0,
+    9.0
+   ],
+   [
+    20.0,
+    12.0
+   ],
+   [
+    19.0,
+    10.0
+   ],
+   [
+    16.5,
+    12.0
+   ],
+   [
+    16.0,
+    14.5
+   ],
+   [
+    -7.5,
+    -25.0
+   ]
+  ],
+  "areaM2": 1663
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bakun Building",
+  "addr:housenumber": "1426",
+  "addr:street": "Alaskan Way",
+  "building": "yes",
+  "building:levels": "3",
+  "start_date": "1925"
+ },
+ "parts": [
+  {
+   "osm": "way/549073886",
+   "poly": [
+    [
+     1.63,
+     23.3
+    ],
+    [
+     -22.89,
+     -16.17
+    ],
+    [
+     -8.51,
+     -25.05
+    ],
+    [
+     16.01,
+     14.42
+    ]
+   ],
+   "top": 14.4,
+   "min": 14.4,
+   "areaM2": 785,
+   "name": "Hillclimb Court -West Building"
+  },
+  {
+   "osm": "way/549073889",
+   "poly": [
+    [
+     29.26,
+     -10.23
+    ],
+    [
+     36.53,
+     1.44
+    ],
+    [
+     20.7,
+     11.25
+    ],
+    [
+     13.43,
+     -0.42
+    ]
+   ],
+   "top": 14.4,
+   "min": 14.4,
+   "areaM2": 256,
+   "name": "Hillclimb Court - Southeast Building"
+  }
+ ],
+ "partsCoverage": 0.0,
+ "partsTopM": 14.4,
+ "heights": {
+  "layout": 19.5,
+  "parts": 14.4
+ }
+}

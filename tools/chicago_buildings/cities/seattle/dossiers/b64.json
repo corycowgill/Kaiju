@@ -1,0 +1,97 @@
+{
+ "building": "b64",
+ "name": "Qwest Plaza",
+ "osmRef": "way/331281876",
+ "layout": {
+  "xz": [
+   121.8,
+   -105.5
+  ],
+  "heightM": 140.5,
+  "levels": 39,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -31.5,
+    -21.5
+   ],
+   [
+    -33.0,
+    -17.0
+   ],
+   [
+    0.0,
+    36.5
+   ],
+   [
+    5.0,
+    37.5
+   ],
+   [
+    31.5,
+    21.0
+   ],
+   [
+    33.0,
+    16.5
+   ],
+   [
+    0.0,
+    -37.0
+   ],
+   [
+    -5.0,
+    -38.0
+   ]
+  ],
+  "areaM2": 2653
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Qwest Plaza",
+  "addr:housenumber": "1600",
+  "addr:street": "7th Avenue",
+  "building": "office",
+  "height": "152",
+  "building:levels": "32",
+  "start_date": "1976",
+  "wikidata": "Q7273149",
+  "wikipedia": "en:1600 Seventh Avenue"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7273149",
+  "label": "1600 Seventh Avenue",
+  "description": "32-story skyscraper in Seattle, Washington",
+  "floors": [
+   32
+  ],
+  "year": "1976",
+  "architect": [
+   "John Graham & Company"
+  ],
+  "style": [
+   "modern architecture"
+  ],
+  "images": [
+   "Qwest Plaza.jpg"
+  ],
+  "enwiki": "1600 Seventh Avenue"
+ },
+ "wikipedia": {
+  "title": "1600 Seventh Avenue",
+  "infoboxImage": "1600 Seventh Avenue (Seattle) from Plymouth Pillars Park.jpg",
+  "infobox": {
+   "architect": "John Graham & Company",
+   "architectural_style": "International",
+   "floor_count": "32",
+   "completion_date": "1976"
+  },
+  "lead": "1600 Seventh is a 32-story, skyscraper in downtown Seattle, Washington, United States. Designed by John Graham & Company, it was completed in 1976; as of 2022, it is the 22nd-tallest building in the city. Originally built as the headquarters of Pacific Northwest Bell, it was first known as the Pacific Northwest Bell Building during construction and subsequently as 1600 Bell Plaza upon opening; it was later known as Bell Plaza and Qwest Plaza under US West and Qwest ownership."
+ },
+ "heights": {
+  "layout": 140.5,
+  "osm": 152.0
+ }
+}

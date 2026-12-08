@@ -1,0 +1,73 @@
+{
+ "building": "b1574",
+ "name": "H T Kubota Building",
+ "osmRef": "way/235384838",
+ "layout": {
+  "xz": [
+   237.1,
+   193.4
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    18.5,
+    -16.5
+   ],
+   [
+    -18.5,
+    -17.0
+   ],
+   [
+    -18.5,
+    0.5
+   ],
+   [
+    3.0,
+    1.0
+   ],
+   [
+    3.0,
+    16.5
+   ],
+   [
+    10.5,
+    16.5
+   ],
+   [
+    10.5,
+    12.0
+   ],
+   [
+    16.0,
+    10.5
+   ],
+   [
+    16.0,
+    2.0
+   ],
+   [
+    14.5,
+    0.5
+   ],
+   [
+    18.0,
+    0.5
+   ]
+  ],
+  "areaM2": 817
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "H T Kubota Building",
+  "building": "yes",
+  "building:levels": "2",
+  "website": "https://www.kubota.com.mx/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

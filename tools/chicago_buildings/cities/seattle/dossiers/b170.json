@@ -1,0 +1,251 @@
+{
+ "building": "b170",
+ "name": "Seattle Municipal Court",
+ "osmRef": "way/333212253",
+ "layout": {
+  "xz": [
+   200.7,
+   95.2
+  ],
+  "heightM": 55.5,
+  "levels": 15,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    7.5,
+    33.0
+   ],
+   [
+    11.5,
+    36.0
+   ],
+   [
+    31.5,
+    23.0
+   ],
+   [
+    29.0,
+    19.5
+   ],
+   [
+    33.5,
+    16.5
+   ],
+   [
+    3.0,
+    -33.5
+   ],
+   [
+    2.5,
+    -34.5
+   ],
+   [
+    -2.0,
+    -31.5
+   ],
+   [
+    -6.5,
+    -38.5
+   ],
+   [
+    -36.5,
+    -20.0
+   ],
+   [
+    -25.0,
+    -2.5
+   ],
+   [
+    -15.5,
+    -8.5
+   ],
+   [
+    -13.0,
+    -4.5
+   ],
+   [
+    -19.0,
+    -0.5
+   ],
+   [
+    3.5,
+    35.5
+   ]
+  ],
+  "areaM2": 2564
+ },
+ "podiums": [
+  "b493",
+  "b494"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seattle Municipal Court",
+  "addr:housenumber": "600",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "building:levels": "12",
+  "start_date": "2002",
+  "building:material": "glass",
+  "wikidata": "Q23302932",
+  "wikipedia": "en:Seattle Justice Center",
+  "website": "https://www.seattle.gov/courts/about-us/contact-information-and-hours",
+  "amenity": "courthouse"
+ },
+ "parts": [
+  {
+   "osm": "way/458203306",
+   "poly": [
+    [
+     2.27,
+     35.15
+    ],
+    [
+     7.63,
+     31.86
+    ],
+    [
+     11.56,
+     29.44
+    ],
+    [
+     -9.37,
+     -4.41
+    ],
+    [
+     -14.56,
+     -1.22
+    ],
+    [
+     -18.66,
+     1.31
+    ],
+    [
+     -2.42,
+     27.51
+    ]
+   ],
+   "top": 43.2,
+   "min": 0.0,
+   "areaM2": 433
+  },
+  {
+   "osm": "way/458203275",
+   "poly": [
+    [
+     6.85,
+     -13.3
+    ],
+    [
+     27.5,
+     20.07
+    ],
+    [
+     30.5,
+     24.92
+    ],
+    [
+     10.82,
+     37.02
+    ],
+    [
+     7.63,
+     31.86
+    ],
+    [
+     11.56,
+     29.44
+    ],
+    [
+     -9.37,
+     -4.41
+    ],
+    [
+     -14.56,
+     -1.22
+    ],
+    [
+     -16.87,
+     -4.94
+    ],
+    [
+     4.06,
+     -17.82
+    ]
+   ],
+   "top": 39.6,
+   "min": 0.0,
+   "areaM2": 983,
+   "material": "glass"
+  },
+  {
+   "osm": "way/458203309",
+   "poly": [
+    [
+     -2.68,
+     -28.71
+    ],
+    [
+     4.06,
+     -17.82
+    ],
+    [
+     -16.87,
+     -4.94
+    ],
+    [
+     -25.02,
+     0.06
+    ],
+    [
+     -32.46,
+     -11.97
+    ],
+    [
+     -36.97,
+     -19.26
+    ],
+    [
+     -7.89,
+     -37.14
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 776
+  }
+ ],
+ "partsCoverage": 0.85,
+ "partsTopM": 43.2,
+ "wikidata": {
+  "id": "Q23302932",
+  "label": "Seattle Justice Center",
+  "description": "government office building and courthouse in Seattle, Washington, US",
+  "year": "2002",
+  "images": [
+   "Seattle Justice Center - March 10th, 2025.jpg"
+  ],
+  "commonsCategory": "Seattle Justice Center",
+  "enwiki": "Seattle Justice Center"
+ },
+ "wikipedia": {
+  "title": "Seattle Justice Center",
+  "infoboxImage": "Seattle Justice Center - March 10th, 2025.jpg",
+  "infobox": {
+   "architect": "| architecture_firm = NBBJ",
+   "architecture_firm": "NBBJ",
+   "architectural_style": "| classification =",
+   "floor_count": "13",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "November 2002",
+   "material": "| size ="
+  },
+  "lead": "The Seattle Justice Center is a 13-story government office building in Seattle, Washington, United States. It is located at 600 5th Avenue in the city's civic center complex and houses the Municipal Court of Seattle and the headquarters of the Seattle Police Department. The building was completed in 2002 at a cost of approximately $92 million, taking two years to construct. NBBJ was the architect, and Hoffman Construction was the general contractor.\n\nThe Municipal Court occupies the lower three floors and floors eight through twelve, while the police department has offices in the rest of the building. It replaced the Public Safety Building, which was demolished in 2005. The facility was built to the city's green design standards, including a green roof, but as of 2010, \"struggled to take hold, plagued to different degrees by weeds, a lack of summer irrigation, and the need for repeated replanting\". Other environmentally friendly features include a façade providing ventilation to the building, and a water retention system.\n\nThe Justice Center is connected to the adjacent City Hall by an underground waterway, which forms an artificial waterfall in the western plaza."
+ },
+ "heights": {
+  "layout": 55.5,
+  "parts": 43.2
+ }
+}

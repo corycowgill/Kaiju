@@ -1,0 +1,107 @@
+{
+ "building": "b1945",
+ "name": "Coppins Well",
+ "osmRef": "way/384068229",
+ "layout": {
+  "xz": [
+   278.4,
+   -37.7
+  ],
+  "heightM": 7.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -26.5,
+    -12.5
+   ],
+   [
+    -13.5,
+    7.5
+   ],
+   [
+    -17.5,
+    10.0
+   ],
+   [
+    -15.0,
+    13.5
+   ],
+   [
+    -11.5,
+    11.5
+   ],
+   [
+    -10.0,
+    13.5
+   ],
+   [
+    -11.5,
+    14.5
+   ],
+   [
+    -8.0,
+    20.0
+   ],
+   [
+    -6.5,
+    19.0
+   ],
+   [
+    -7.5,
+    20.5
+   ],
+   [
+    -3.5,
+    26.5
+   ],
+   [
+    -2.5,
+    26.0
+   ],
+   [
+    0.5,
+    28.0
+   ],
+   [
+    29.5,
+    10.0
+   ],
+   [
+    12.5,
+    -19.0
+   ],
+   [
+    7.5,
+    -16.0
+   ],
+   [
+    3.5,
+    -22.5
+   ],
+   [
+    8.5,
+    -25.5
+   ],
+   [
+    5.0,
+    -31.5
+   ]
+  ],
+  "areaM2": 1739
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Coppins Well",
+  "addr:housenumber": "1000",
+  "addr:street": "Minor Avenue",
+  "building": "apartments",
+  "building:levels": "17",
+  "website": "https://www.coppinswell.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 7.0
+ }
+}

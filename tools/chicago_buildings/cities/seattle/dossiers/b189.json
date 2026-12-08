@@ -1,0 +1,103 @@
+{
+ "building": "b189",
+ "name": "Kimpton Hotel Monaco Seattle",
+ "osmRef": "way/232080837",
+ "layout": {
+  "xz": [
+   126.0,
+   34.7
+  ],
+  "heightM": 50.5,
+  "levels": 14,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -21.5,
+    -11.0
+   ],
+   [
+    -5.5,
+    14.5
+   ],
+   [
+    -7.5,
+    16.0
+   ],
+   [
+    -1.5,
+    26.0
+   ],
+   [
+    1.0,
+    24.5
+   ],
+   [
+    3.0,
+    27.5
+   ],
+   [
+    9.0,
+    24.0
+   ],
+   [
+    8.0,
+    22.5
+   ],
+   [
+    23.5,
+    14.5
+   ],
+   [
+    15.0,
+    0.5
+   ],
+   [
+    17.5,
+    -1.0
+   ],
+   [
+    8.5,
+    -15.0
+   ],
+   [
+    6.0,
+    -13.5
+   ],
+   [
+    -3.5,
+    -26.5
+   ],
+   [
+    -15.0,
+    -19.5
+   ],
+   [
+    -13.0,
+    -16.5
+   ]
+  ],
+  "areaM2": 1235
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Kimpton Hotel Monaco Seattle",
+  "addr:housenumber": "1101",
+  "addr:street": "4th Avenue",
+  "building": "hotel",
+  "building:levels": "11",
+  "start_date": "1969",
+  "wikidata": "Q111393861",
+  "website": "https://www.monaco-seattle.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393861",
+  "label": "Kimpton Hotel Monaco Seattle",
+  "description": "hotel in Seattle, United States"
+ },
+ "heights": {
+  "layout": 50.5
+ }
+}

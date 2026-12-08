@@ -1,0 +1,47 @@
+{
+ "building": "b912",
+ "name": "Grange Insurance",
+ "osmRef": "way/432313076",
+ "layout": {
+  "xz": [
+   -108.5,
+   -194.7
+  ],
+  "heightM": 16.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -10.0,
+    -30.5
+   ],
+   [
+    -32.0,
+    -6.0
+   ],
+   [
+    9.5,
+    30.5
+   ],
+   [
+    31.5,
+    5.5
+   ]
+  ],
+  "areaM2": 1825
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Grange Insurance",
+  "addr:housenumber": "2717",
+  "addr:street": "3rd Avenue",
+  "building": "yes",
+  "start_date": "1982",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

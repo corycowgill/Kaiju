@@ -1,0 +1,84 @@
+{
+ "building": "b1304",
+ "name": "Amazon.com Stackhouse",
+ "osmRef": "way/332219434",
+ "layout": {
+  "xz": [
+   176.1,
+   -318.4
+  ],
+  "heightM": 12.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -19.0,
+    -24.5
+   ],
+   [
+    -18.5,
+    -12.0
+   ],
+   [
+    -6.5,
+    -12.0
+   ],
+   [
+    -6.5,
+    11.0
+   ],
+   [
+    -4.0,
+    11.0
+   ],
+   [
+    -4.0,
+    24.5
+   ],
+   [
+    18.0,
+    25.0
+   ],
+   [
+    17.5,
+    -24.5
+   ]
+  ],
+  "areaM2": 1313
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Amazon.com Stackhouse",
+  "alt_name": "SEA57",
+  "old_name": "Supply Laundry Building",
+  "addr:housenumber": "447",
+  "addr:street": "Yale Avenue North",
+  "building": "industrial",
+  "building:levels": "2",
+  "wikidata": "Q26708573",
+  "wikipedia": "en:Supply Laundry Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q26708573",
+  "label": "Supply Laundry Building",
+  "description": "building located at 1265 Republican Street in Seattle, Washington",
+  "images": [
+   "Supply Laundry.jpg"
+  ],
+  "commonsCategory": "Supply Laundry Building",
+  "enwiki": "Supply Laundry Building"
+ },
+ "wikipedia": {
+  "title": "Supply Laundry Building",
+  "infoboxImage": "Supply Laundry.jpg",
+  "infobox": {
+   "architect": "Buchinger, T.; Van House, Max; Skoog, Joseph L.; Lamont & Fey"
+  },
+  "lead": "The Supply Laundry Building is a historic building in the Cascade neighborhood in South Lake Union, Seattle, Washington, United States, that is listed on the National Register of Historic Places.\n\nIt has now been converted into an Amazon office but retains the historical appearance of the historical building."
+ },
+ "heights": {
+  "layout": 12.5
+ }
+}

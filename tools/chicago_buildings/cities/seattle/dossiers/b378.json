@@ -1,0 +1,51 @@
+{
+ "building": "b378",
+ "name": "Mercerview",
+ "osmRef": "way/231658290",
+ "layout": {
+  "xz": [
+   146.4,
+   -355.0
+  ],
+  "heightM": 27.0,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    28.0,
+    12.5
+   ],
+   [
+    27.5,
+    -12.5
+   ],
+   [
+    8.5,
+    -12.5
+   ],
+   [
+    -28.0,
+    2.5
+   ],
+   [
+    -27.5,
+    12.5
+   ]
+  ],
+  "areaM2": 1118
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Mercerview",
+  "addr:housenumber": "1200",
+  "addr:street": "Mercer Street",
+  "building": "residential",
+  "building:levels": "6",
+  "website": "https://www.nwsoundproperties.com/mercer/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 27.0
+ }
+}

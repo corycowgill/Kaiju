@@ -1,0 +1,116 @@
+{
+ "building": "b286",
+ "name": "Addison on Fourth",
+ "osmRef": "way/235384851",
+ "layout": {
+  "xz": [
+   213.3,
+   197.3
+  ],
+  "heightM": 33.5,
+  "levels": 9,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -40.5,
+    12.0
+   ],
+   [
+    -38.0,
+    26.0
+   ],
+   [
+    -34.0,
+    26.5
+   ],
+   [
+    -33.5,
+    32.0
+   ],
+   [
+    -27.0,
+    32.0
+   ],
+   [
+    -26.0,
+    34.5
+   ],
+   [
+    14.5,
+    34.0
+   ],
+   [
+    17.0,
+    36.5
+   ],
+   [
+    40.5,
+    36.5
+   ],
+   [
+    40.5,
+    -34.5
+   ],
+   [
+    16.0,
+    -34.5
+   ],
+   [
+    15.0,
+    9.5
+   ],
+   [
+    -20.0,
+    10.5
+   ],
+   [
+    -21.5,
+    9.5
+   ],
+   [
+    -21.0,
+    0.0
+   ],
+   [
+    1.0,
+    -0.5
+   ],
+   [
+    2.0,
+    -36.5
+   ],
+   [
+    -40.0,
+    -36.0
+   ],
+   [
+    -39.5,
+    3.5
+   ],
+   [
+    -37.5,
+    4.5
+   ],
+   [
+    -37.0,
+    9.5
+   ]
+  ],
+  "areaM2": 4701
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Addison on Fourth",
+  "addr:housenumber": "308",
+  "addr:street": "4th Avenue South",
+  "building": "apartments",
+  "building:levels": "9",
+  "start_date": "1910",
+  "website": "https://www.addisononfourth.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 33.5
+ }
+}

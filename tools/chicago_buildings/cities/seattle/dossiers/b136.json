@@ -1,0 +1,69 @@
+{
+ "building": "b136",
+ "name": "Meridian Tower Condos",
+ "osmRef": "way/236754263",
+ "layout": {
+  "xz": [
+   199.2,
+   -92.0
+  ],
+  "heightM": 72.5,
+  "levels": 20,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    16.5,
+    6.5
+   ],
+   [
+    19.5,
+    0.5
+   ],
+   [
+    17.0,
+    -5.0
+   ],
+   [
+    12.0,
+    -13.0
+   ],
+   [
+    5.5,
+    -19.0
+   ],
+   [
+    -13.5,
+    -9.0
+   ],
+   [
+    -20.0,
+    0.0
+   ],
+   [
+    -8.0,
+    17.0
+   ],
+   [
+    2.5,
+    15.0
+   ]
+  ],
+  "areaM2": 881
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Meridian Tower Condos",
+  "addr:housenumber": "1420",
+  "addr:street": "Terry Avenue",
+  "building": "yes",
+  "height": "83",
+  "building:levels": "27",
+  "start_date": "2002"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 72.5,
+  "osm": 83.0
+ }
+}

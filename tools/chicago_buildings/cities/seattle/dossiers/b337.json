@@ -1,0 +1,55 @@
+{
+ "building": "b337",
+ "name": "Viewpoint",
+ "osmRef": "way/223920789",
+ "layout": {
+  "xz": [
+   -115.6,
+   -97.0
+  ],
+  "heightM": 29.0,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -44.5,
+    -14.5
+   ],
+   [
+    19.5,
+    41.5
+   ],
+   [
+    40.0,
+    19.5
+   ],
+   [
+    32.5,
+    8.0
+   ],
+   [
+    34.5,
+    5.5
+   ],
+   [
+    -20.0,
+    -42.0
+   ]
+  ],
+  "areaM2": 3086
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Viewpoint",
+  "addr:housenumber": "2401",
+  "addr:street": "Elliott Avenue",
+  "building": "office",
+  "building:levels": "5",
+  "start_date": "2000"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 29.0
+ }
+}

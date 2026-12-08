@@ -1,0 +1,61 @@
+{
+ "building": "b1487",
+ "name": "Val-Anne Apartments",
+ "osmRef": "way/231753865",
+ "layout": {
+  "xz": [
+   -207.8,
+   -402.8
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -2.5,
+    -21.0
+   ],
+   [
+    -14.5,
+    -21.5
+   ],
+   [
+    -14.5,
+    -18.5
+   ],
+   [
+    -18.0,
+    -19.0
+   ],
+   [
+    -18.5,
+    21.0
+   ],
+   [
+    17.0,
+    21.5
+   ],
+   [
+    18.0,
+    6.5
+   ],
+   [
+    -3.0,
+    6.0
+   ]
+  ],
+  "areaM2": 954
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Val-Anne Apartments",
+  "addr:housenumber": "800",
+  "addr:street": "Queen Anne Avenue North",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

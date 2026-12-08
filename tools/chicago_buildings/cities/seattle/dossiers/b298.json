@@ -1,0 +1,46 @@
+{
+ "building": "b298",
+ "name": "Melrose Condo",
+ "osmRef": "way/206048400",
+ "layout": {
+  "xz": [
+   224.2,
+   -197.3
+  ],
+  "heightM": 31.5,
+  "levels": 9,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    9.5,
+    4.5
+   ],
+   [
+    9.5,
+    -4.5
+   ],
+   [
+    -10.5,
+    -4.5
+   ],
+   [
+    -10.5,
+    4.5
+   ]
+  ],
+  "areaM2": 180
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Melrose Condo",
+  "addr:housenumber": "1708",
+  "addr:street": "Melrose Avenue",
+  "building": "apartments",
+  "start_date": "1994"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 31.5
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "building": "b722",
+ "name": "Martha Lee Apartments",
+ "osmRef": "way/174864403",
+ "layout": {
+  "xz": [
+   234.3,
+   -312.7
+  ],
+  "heightM": 19.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -13.5,
+    -14.0
+   ],
+   [
+    -13.5,
+    14.5
+   ],
+   [
+    8.0,
+    14.5
+   ],
+   [
+    8.0,
+    8.0
+   ],
+   [
+    13.5,
+    8.0
+   ],
+   [
+    13.0,
+    -8.0
+   ],
+   [
+    8.0,
+    -8.0
+   ],
+   [
+    7.5,
+    -14.0
+   ]
+  ],
+  "areaM2": 695
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Martha Lee Apartments",
+  "addr:housenumber": "427",
+  "addr:street": "Bellevue Avenue East",
+  "building": "apartments",
+  "architect": "William Whiteley"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.5
+ }
+}

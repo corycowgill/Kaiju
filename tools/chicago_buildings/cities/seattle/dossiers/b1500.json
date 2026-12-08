@@ -1,0 +1,95 @@
+{
+ "building": "b1500",
+ "name": "Daniel's Broiler",
+ "osmRef": "way/51475049",
+ "layout": {
+  "xz": [
+   114.4,
+   -405.1
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -12.5,
+    -18.0
+   ],
+   [
+    -19.0,
+    -11.5
+   ],
+   [
+    -19.0,
+    -3.0
+   ],
+   [
+    -17.0,
+    -0.5
+   ],
+   [
+    -17.0,
+    6.0
+   ],
+   [
+    -14.5,
+    6.0
+   ],
+   [
+    -14.5,
+    14.5
+   ],
+   [
+    -11.0,
+    18.0
+   ],
+   [
+    -3.5,
+    18.0
+   ],
+   [
+    -0.5,
+    15.0
+   ],
+   [
+    -0.5,
+    9.5
+   ],
+   [
+    4.0,
+    5.5
+   ],
+   [
+    16.0,
+    5.5
+   ],
+   [
+    19.5,
+    2.5
+   ],
+   [
+    19.5,
+    -10.0
+   ],
+   [
+    16.0,
+    -16.0
+   ]
+  ],
+  "areaM2": 992
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Daniel's Broiler",
+  "addr:housenumber": "809",
+  "addr:street": "Fairview Place North",
+  "building": "yes",
+  "website": "https://www.schwartzbros.com/daniels-broiler",
+  "amenity": "restaurant"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

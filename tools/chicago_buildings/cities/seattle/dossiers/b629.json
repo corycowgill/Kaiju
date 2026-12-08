@@ -1,0 +1,62 @@
+{
+ "building": "b629",
+ "name": "Consulate",
+ "osmRef": "way/206051221",
+ "layout": {
+  "xz": [
+   266.1,
+   -162.8
+  ],
+  "heightM": 21.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    14.5,
+    -10.5
+   ],
+   [
+    8.5,
+    -10.5
+   ],
+   [
+    8.5,
+    -6.5
+   ],
+   [
+    -15.0,
+    -6.5
+   ],
+   [
+    -15.0,
+    7.5
+   ],
+   [
+    7.0,
+    7.5
+   ],
+   [
+    7.0,
+    11.0
+   ],
+   [
+    15.5,
+    11.0
+   ]
+  ],
+  "areaM2": 474
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Consulate",
+  "addr:housenumber": "1619",
+  "addr:street": "Belmont Avenue",
+  "building": "apartments",
+  "start_date": "1928"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 21.0
+ }
+}

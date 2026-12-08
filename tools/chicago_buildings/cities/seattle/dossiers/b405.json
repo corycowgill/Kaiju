@@ -1,0 +1,75 @@
+{
+ "building": "b405",
+ "name": "Rivet",
+ "osmRef": "way/231658300",
+ "layout": {
+  "xz": [
+   147.9,
+   -343.4
+  ],
+  "heightM": 26.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    17.5,
+    -26.0
+   ],
+   [
+    -17.5,
+    -27.0
+   ],
+   [
+    -15.5,
+    -5.0
+   ],
+   [
+    -16.5,
+    26.5
+   ],
+   [
+    -3.0,
+    28.0
+   ],
+   [
+    -3.0,
+    26.0
+   ],
+   [
+    18.0,
+    26.0
+   ],
+   [
+    17.5,
+    6.0
+   ],
+   [
+    8.0,
+    6.0
+   ],
+   [
+    8.0,
+    -7.0
+   ],
+   [
+    17.5,
+    -7.0
+   ]
+  ],
+  "areaM2": 1667
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Rivet",
+  "addr:housenumber": "1201",
+  "addr:street": "Mercer Street",
+  "building": "yes",
+  "building:levels": "7",
+  "website": "https://www.rivetseattle.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 26.5
+ }
+}

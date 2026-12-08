@@ -1,0 +1,51 @@
+{
+ "building": "b1023",
+ "name": "The Kenneth",
+ "osmRef": "way/231761617",
+ "layout": {
+  "xz": [
+   -218.8,
+   -284.1
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -13.5,
+    -7.0
+   ],
+   [
+    -13.5,
+    8.5
+   ],
+   [
+    13.5,
+    8.0
+   ],
+   [
+    13.5,
+    -9.0
+   ],
+   [
+    6.5,
+    -9.0
+   ],
+   [
+    6.5,
+    -7.0
+   ]
+  ],
+  "areaM2": 426
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Kenneth",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0
+ }
+}

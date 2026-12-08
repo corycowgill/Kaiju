@@ -1,0 +1,42 @@
+{
+ "building": "b290",
+ "name": "",
+ "osmRef": "way/226129459",
+ "layout": {
+  "xz": [
+   -71.1,
+   -442.9
+  ],
+  "heightM": 32.5,
+  "levels": 9,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -12.5,
+    -3.5
+   ],
+   [
+    -12.5,
+    3.5
+   ],
+   [
+    12.5,
+    4.0
+   ],
+   [
+    12.5,
+    -2.0
+   ]
+  ],
+  "areaM2": 162
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 32.5
+ }
+}

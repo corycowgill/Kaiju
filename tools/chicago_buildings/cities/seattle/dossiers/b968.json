@@ -1,0 +1,83 @@
+{
+ "building": "b968",
+ "name": "Crest Apartments",
+ "osmRef": "way/169634344",
+ "layout": {
+  "xz": [
+   224.4,
+   -203.4
+  ],
+  "heightM": 15.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    11.0,
+    -20.5
+   ],
+   [
+    -11.0,
+    -21.5
+   ],
+   [
+    -11.0,
+    -9.5
+   ],
+   [
+    -8.0,
+    -9.5
+   ],
+   [
+    -8.0,
+    -6.0
+   ],
+   [
+    -10.5,
+    -6.5
+   ],
+   [
+    -11.0,
+    -3.0
+   ],
+   [
+    -11.0,
+    5.5
+   ],
+   [
+    -8.5,
+    6.0
+   ],
+   [
+    -8.5,
+    9.5
+   ],
+   [
+    -11.5,
+    9.0
+   ],
+   [
+    -11.5,
+    21.0
+   ],
+   [
+    10.5,
+    20.5
+   ]
+  ],
+  "areaM2": 895
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Crest Apartments",
+  "addr:housenumber": "1718",
+  "addr:street": "Melrose Avenue",
+  "building": "apartments",
+  "building:levels": "4",
+  "start_date": "1988"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.5
+ }
+}

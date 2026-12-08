@@ -1,0 +1,44 @@
+{
+ "building": "b104",
+ "name": "",
+ "osmRef": "way/206081993",
+ "layout": {
+  "xz": [
+   289.4,
+   -441.8
+  ],
+  "heightM": 95.5,
+  "levels": 26,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    3.5,
+    -5.0
+   ],
+   [
+    -3.5,
+    -5.5
+   ],
+   [
+    -4.0,
+    5.0
+   ],
+   [
+    3.5,
+    5.0
+   ]
+  ],
+  "areaM2": 74
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "1016",
+  "addr:street": "Boylston Avenue East",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 95.5
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "building": "b404",
+ "name": "AMLI 535",
+ "osmRef": "way/231658306",
+ "layout": {
+  "xz": [
+   156.8,
+   -337.9
+  ],
+  "heightM": 26.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    4.0,
+    53.0
+   ],
+   [
+    9.0,
+    53.5
+   ],
+   [
+    9.0,
+    55.5
+   ],
+   [
+    18.5,
+    55.5
+   ],
+   [
+    16.5,
+    35.0
+   ],
+   [
+    17.0,
+    27.5
+   ],
+   [
+    18.5,
+    27.5
+   ],
+   [
+    18.5,
+    11.5
+   ],
+   [
+    13.5,
+    12.0
+   ],
+   [
+    13.0,
+    1.0
+   ],
+   [
+    18.5,
+    1.0
+   ],
+   [
+    16.0,
+    -41.5
+   ],
+   [
+    18.5,
+    -42.0
+   ],
+   [
+    18.5,
+    -55.5
+   ],
+   [
+    9.5,
+    -55.5
+   ],
+   [
+    9.5,
+    -54.0
+   ],
+   [
+    4.0,
+    -54.0
+   ],
+   [
+    4.0,
+    -53.0
+   ],
+   [
+    -14.5,
+    -54.0
+   ],
+   [
+    -13.0,
+    3.5
+   ],
+   [
+    -13.5,
+    14.0
+   ],
+   [
+    -18.0,
+    14.0
+   ],
+   [
+    -18.0,
+    54.0
+   ]
+  ],
+  "areaM2": 3508
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "AMLI 535",
+  "addr:housenumber": "535",
+  "addr:street": "Pontius Avenue North",
+  "building": "yes",
+  "building:levels": "7",
+  "website": "https://www.amli.com/apartments/seattle/south-lake-union/seattle/535-pontius-ave"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 26.5
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "building": "b944",
+ "name": "Immanuel Lutheran Church",
+ "osmRef": "way/176411159",
+ "layout": {
+  "xz": [
+   156.9,
+   -270.0
+  ],
+  "heightM": 16.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.0,
+    7.5
+   ],
+   [
+    -12.5,
+    7.5
+   ],
+   [
+    -12.5,
+    11.0
+   ],
+   [
+    -6.5,
+    11.0
+   ],
+   [
+    -5.5,
+    8.0
+   ],
+   [
+    2.5,
+    6.0
+   ],
+   [
+    16.0,
+    6.0
+   ],
+   [
+    16.0,
+    3.5
+   ],
+   [
+    18.0,
+    2.0
+   ],
+   [
+    18.0,
+    -6.5
+   ],
+   [
+    16.0,
+    -6.5
+   ],
+   [
+    16.0,
+    -10.0
+   ],
+   [
+    -18.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 629
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Immanuel Lutheran Church",
+  "addr:housenumber": "1215",
+  "addr:street": "Thomas Street",
+  "building": "church",
+  "building:levels": "2",
+  "start_date": "1899",
+  "wikidata": "Q6004681",
+  "website": "https://immanuelseattle.org/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6004681",
+  "label": "Immanuel Lutheran Church",
+  "description": "lutheran historic church in Seattle",
+  "style": [
+   "Gothic Revival"
+  ],
+  "images": [
+   "Immanuel Lutheran Church (Seattle).jpg"
+  ],
+  "commonsCategory": "Immanuel Lutheran Church (Seattle)",
+  "enwiki": "Immanuel Lutheran Church (Seattle)"
+ },
+ "wikipedia": {
+  "title": "Immanuel Lutheran Church (Seattle)",
+  "infoboxImage": "Immanuel Lutheran Church (Seattle).jpg",
+  "infobox": {
+   "architect": "Vernon, Watson"
+  },
+  "lead": "Immanuel Lutheran Church is a historic church at 1215 Thomas Street in Seattle, Washington.\n\nIt was built in 1907 and added to the National Register in 1982."
+ },
+ "heights": {
+  "layout": 16.0
+ }
+}

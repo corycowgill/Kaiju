@@ -1,0 +1,79 @@
+{
+ "building": "b1613",
+ "name": "Blackford Hall",
+ "osmRef": "way/236754219",
+ "layout": {
+  "xz": [
+   226.7,
+   -48.0
+  ],
+  "heightM": 10.0,
+  "levels": 3,
+  "heightSource": "heuristic:neighbour-median+sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -26.0,
+    -5.0
+   ],
+   [
+    -6.5,
+    26.0
+   ],
+   [
+    5.5,
+    17.0
+   ],
+   [
+    -2.5,
+    5.0
+   ],
+   [
+    -2.0,
+    2.5
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    10.0,
+    15.5
+   ],
+   [
+    22.5,
+    8.0
+   ],
+   [
+    14.5,
+    -6.5
+   ],
+   [
+    17.5,
+    -9.5
+   ],
+   [
+    7.5,
+    -25.5
+   ],
+   [
+    -9.0,
+    -13.5
+   ],
+   [
+    -11.0,
+    -14.5
+   ]
+  ],
+  "areaM2": 1250
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Blackford Hall",
+  "building": "hospital"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.0
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "building": "b923",
+ "name": "Belmont",
+ "osmRef": "way/236754229",
+ "layout": {
+  "xz": [
+   267.0,
+   -104.5
+  ],
+  "heightM": 16.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -13.0,
+    -0.5
+   ],
+   [
+    -13.0,
+    15.5
+   ],
+   [
+    13.5,
+    15.0
+   ],
+   [
+    13.0,
+    -15.5
+   ],
+   [
+    -3.5,
+    -15.5
+   ],
+   [
+    -3.5,
+    -2.0
+   ],
+   [
+    -1.5,
+    -0.5
+   ]
+  ],
+  "areaM2": 663
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Belmont",
+  "addr:housenumber": "516",
+  "addr:street": "East Union Street",
+  "building": "apartments",
+  "building:levels": "4",
+  "building:material": "brick"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0
+ }
+}

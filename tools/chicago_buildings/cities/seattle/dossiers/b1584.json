@@ -1,0 +1,54 @@
+{
+ "building": "b1584",
+ "name": "BMW Seattle",
+ "osmRef": "way/505603836",
+ "layout": {
+  "xz": [
+   273.7,
+   328.5
+  ],
+  "heightM": 10.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    29.5,
+    24.0
+   ],
+   [
+    30.0,
+    -23.5
+   ],
+   [
+    -10.5,
+    -23.5
+   ],
+   [
+    -10.5,
+    -18.0
+   ],
+   [
+    -29.5,
+    -21.5
+   ],
+   [
+    -9.5,
+    24.0
+   ]
+  ],
+  "areaM2": 2288
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "BMW Seattle",
+  "addr:housenumber": "1002",
+  "addr:street": "Airport Way South",
+  "building": "yes",
+  "website": "https://www.bmwseattle.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 10.5
+ }
+}

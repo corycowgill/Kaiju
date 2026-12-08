@@ -104,14 +104,15 @@ function trySetHighScore(s) {
 }
 
 // ------------------------- Level select -------------------------
-// ?level= wins (testing), then the saved menu pick, then Tokyo.
+// ?level= wins (testing), then the saved menu pick, then Washington DC. The menu lists the
+// cities in this object's order.
 const LEVELS = {
-  tokyo: { name: 'TOKYO', short: 'TOKYO', jp: '東京', tag: 'NEON DUSK · TOKYO BAY', h2: 'TOKYO DESTRUCTION', h2jp: '東京破壊', arena: true, data: true, title: 'TOKYO HEAVYWEIGHT TITLE' },
-  chicago: { name: 'CHICAGO', short: 'CHICAGO', jp: 'シカゴ', tag: 'GOLDEN HOUR · THE LOOP', h2: 'CHICAGO DESTRUCTION', h2jp: 'シカゴ破壊', arena: true, data: true, title: 'CHICAGO HEAVYWEIGHT TITLE' },
   dc: { name: 'WASHINGTON DC', short: 'DC', jp: 'ワシントン', tag: 'LATE MORNING · THE NATIONAL MALL', h2: 'WASHINGTON DC DESTRUCTION', h2jp: 'ワシントン破壊', arena: true, data: true, title: 'NATIONAL MALL HEAVYWEIGHT TITLE' },
+  chicago: { name: 'CHICAGO', short: 'CHICAGO', jp: 'シカゴ', tag: 'GOLDEN HOUR · THE LOOP', h2: 'CHICAGO DESTRUCTION', h2jp: 'シカゴ破壊', arena: true, data: true, title: 'CHICAGO HEAVYWEIGHT TITLE' },
   nyc: { name: 'NEW YORK CITY', short: 'NYC', jp: 'ニューヨーク', tag: 'AFTERNOON · MIDTOWN MANHATTAN', h2: 'NEW YORK CITY DESTRUCTION', h2jp: 'ニューヨーク破壊', arena: true, data: true, title: 'NEW YORK HEAVYWEIGHT TITLE' },
   seattle: { name: 'SEATTLE', short: 'SEATTLE', jp: 'シアトル', tag: 'LATE AFTERNOON · ELLIOTT BAY', h2: 'SEATTLE DESTRUCTION', h2jp: 'シアトル破壊', arena: true, data: true, title: 'SEATTLE HEAVYWEIGHT TITLE' },
   sf: { name: 'SAN FRANCISCO', short: 'SF', jp: 'サンフランシスコ', tag: 'MORNING · SAN FRANCISCO BAY', h2: 'SAN FRANCISCO DESTRUCTION', h2jp: 'サンフランシスコ破壊', arena: true, data: true, title: 'SAN FRANCISCO HEAVYWEIGHT TITLE' },
+  tokyo: { name: 'TOKYO', short: 'TOKYO', jp: '東京', tag: 'NEON DUSK · TOKYO BAY', h2: 'TOKYO DESTRUCTION', h2jp: '東京破壊', arena: true, data: true, title: 'TOKYO HEAVYWEIGHT TITLE' },
 };
 // data: built from a map layout (src/levels/<level>.js): GLB buildings on
 // every tier, the look layer, open water, explicit bounds and spawns
@@ -133,7 +134,7 @@ function _detectLevel() {
     const saved = playerStorage.getItem(LEVEL_KEY);
     if (saved && LEVELS[saved]) return saved;
   } catch (e) { /* storage blocked: default */ }
-  return 'tokyo';
+  return 'dc';
 }
 let selectedLevel = _detectLevel();
 function _setLevel(level) {
@@ -865,30 +866,77 @@ if (Q_HIGH) _captureEnv();
 // ------------------------- World object -------------------------
 // Shared shell geometry + per-type materials so each shot doesn't
 // allocate a fresh BufferGeometry / MeshBasicMaterial pair.
-const SHARED_SHELL_GEOM = new THREE.SphereGeometry(0.35, 6, 6);
-markShared(SHARED_SHELL_GEOM);
+// Enemy fire is drawn as a tracer: a bright stretched core with a glowing streak behind it,
+// pointed along its flight (it was a 0.35 u sphere: a dot at any distance). One shared core
+// and one shared streak geometry; per weapon a core colour, a streak colour and the lengths.
+const SHARED_SHELL_GEOM = new THREE.SphereGeometry(0.35, 8, 6);
+// (two crossed quads, 1 u wide, running from z = 0 back to z = -1; v = 0 at the head)
+const SHARED_TRAIL_GEOM = (() => {
+  const g = new THREE.BufferGeometry();
+  const P = [], U = [], I = [];
+  for (const [ax, ay] of [[1, 0], [0, 1]]) {
+    const o = P.length / 3;
+    P.push(-.5 * ax, -.5 * ay, 0, .5 * ax, .5 * ay, 0, .5 * ax, .5 * ay, -1, -.5 * ax, -.5 * ay, -1);
+    U.push(0, 0, 1, 0, 1, 1, 0, 1); I.push(o, o + 1, o + 2, o, o + 2, o + 3);
+  }
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I);
+  return g;
+})();
+markShared(SHARED_SHELL_GEOM, SHARED_TRAIL_GEOM);
+// The streak's falloff: bright down the centre line and at the head, fading to nothing at the tail
+const TRAIL_TEX = (() => {
+  const W = 16, H = 64, d = new Uint8Array(W * H * 4);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const across = 1 - Math.abs((x + .5) / W * 2 - 1), along = 1 - (y + .5) / H;
+    const a = Math.pow(across, 1.6) * Math.pow(along, 1.4) * 255, k = (y * W + x) * 4;
+    d[k] = d[k + 1] = d[k + 2] = a; d[k + 3] = 255;
+  }
+  const t = new THREE.DataTexture(d, W, H, THREE.RGBAFormat);
+  t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
+  return t;
+})();
+const _trailMat = (color) => new THREE.MeshBasicMaterial({ color, map: TRAIL_TEX, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+// size: core radius; len: how far the core is stretched along its flight; trail / wide: the
+// streak's length and width (u); smoke: seconds between smoke puffs left behind (rockets)
 const SHELL_PROFILES = {
-  tank:  { speed: 80,  damage: 9,  size: 0.35, mat: new THREE.MeshBasicMaterial({ color: 0xffaa44 }) },
-  heli:  { speed: 90,  damage: 6,  size: 0.30, mat: new THREE.MeshBasicMaterial({ color: 0xffeeaa }) },
-  mech:  { speed: 70,  damage: 20, size: 0.40, mat: new THREE.MeshBasicMaterial({ color: 0xff8844 }) },
-  jet:   { speed: 110, damage: 7,  size: 0.32, mat: new THREE.MeshBasicMaterial({ color: 0xff5533 }) }, // was 11 @ 0.4 s strafe cadence
-  rifle: { speed: 140, damage: 2,  size: 0.18, mat: new THREE.MeshBasicMaterial({ color: 0xffeecc }) },
-  boss:  { speed: 75,  damage: 14, size: 0.85, mat: new THREE.MeshBasicMaterial({ color: 0xff3322 }) }, // was 32 / 0.55: telegraphed now, bigger + readable
+  tank:   { speed: 80,  damage: 9,  size: 0.42, len: 4.5, trail: 15, wide: 1.5, mat: new THREE.MeshBasicMaterial({ color: 0xffc070 }), glow: _trailMat(0xff8a30) },
+  heli:   { speed: 90,  damage: 6,  size: 0.26, len: 5.0, trail: 11, wide: 0.9, mat: new THREE.MeshBasicMaterial({ color: 0xfff0b0 }), glow: _trailMat(0xffc850) },
+  mech:   { speed: 70,  damage: 20, size: 0.50, len: 3.6, trail: 13, wide: 1.9, smoke: .07, mat: new THREE.MeshBasicMaterial({ color: 0xffa060 }), glow: _trailMat(0xff6a28) },
+  jet:    { speed: 110, damage: 7,  size: 0.30, len: 5.5, trail: 14, wide: 1.1, mat: new THREE.MeshBasicMaterial({ color: 0xff9070 }), glow: _trailMat(0xff4a2a) }, // was 11 @ 0.4 s strafe cadence
+  rifle:  { speed: 140, damage: 2,  size: 0.13, len: 6.0, trail: 7,  wide: 0.45, mat: new THREE.MeshBasicMaterial({ color: 0xfff4d8 }), glow: _trailMat(0xffd890) },
+  boss:   { speed: 75,  damage: 14, size: 0.95, len: 2.6, trail: 18, wide: 3.2, smoke: .08, mat: new THREE.MeshBasicMaterial({ color: 0xff6050 }), glow: _trailMat(0xff2a1a) }, // was 32 / 0.55: telegraphed now, bigger + readable
+  // a helicopter's rocket (later waves): slower than its gun, hits like two tank shells
+  rocket: { speed: 62,  damage: 13, size: 0.40, len: 3.4, trail: 12, wide: 1.6, smoke: .06, mat: new THREE.MeshBasicMaterial({ color: 0xffb070 }), glow: _trailMat(0xff7030) },
+  // artillery (its own ballistic loop, state.artyShells): drawn the same way
+  arty:   { speed: 0,   damage: 25, size: 0.55, len: 3.0, trail: 16, wide: 2.2, smoke: .1, mat: new THREE.MeshBasicMaterial({ color: 0xffb060 }), glow: _trailMat(0xff7a2a) },
 };
-// Push shell colours into HDR (>1) so they cross the bloom threshold and
-// read as glowing tracers; at 1.0 they were near-invisible dots.
-for (const p of Object.values(SHELL_PROFILES)) p.mat.color.multiplyScalar(2.6);
+// Push the colours into HDR (>1) so they cross the bloom threshold and read as glowing tracers
+for (const p of Object.values(SHELL_PROFILES)) { p.mat.color.multiplyScalar(2.6); p.glow.color.multiplyScalar(1.9); }
+const _tracerAim = new THREE.Vector3();
+const _losV = new THREE.Vector3();
+/** A tracer for `profile` at `origin`, flying along `dir` (shared geometry and materials: nothing to dispose). */
+function makeTracer(profile, origin, dir) {
+  const g = new THREE.Group();
+  const core = new THREE.Mesh(SHARED_SHELL_GEOM, profile.mat);
+  core.scale.set(profile.size / 0.35, profile.size / 0.35, profile.size / 0.35 * profile.len);
+  const trail = new THREE.Mesh(SHARED_TRAIL_GEOM, profile.glow);
+  trail.scale.set(profile.wide, profile.wide, profile.trail); trail.position.z = profile.size * profile.len * .6;
+  trail.renderOrder = 3;
+  g.add(core, trail);
+  g.position.copy(origin); g.lookAt(_tracerAim.copy(origin).add(dir));
+  return g;
+}
 
 // ----- Incoming damage tuning -----
 // Early waves were lethal: wave 1 (4 tanks + 1 heli, no line-of-sight
 // check) dealt ~14.6 DPS to a stationary kaiju, i.e. death in 12-18 s.
 // All damage TO the kaiju now goes through hurtKaiju(), which scales it
-// by wave (x0.20 on wave 1, +0.16 per wave, full strength from wave 6)
+// by wave (x0.30 on wave 1, +0.175 per wave, full strength from wave 5; was x0.20 / +0.16 / wave 6)
 // and stamps the time for out-of-combat regen. Shells are also stopped
 // by buildings (see _shellHitsBuilding), so cover matters.
 function incomingDamageMult() {
   if (duel) return 1;
-  return Math.min(1, 0.20 + 0.16 * Math.max(0, (state.wave || 1) - 1));
+  return Math.min(1, 0.30 + 0.175 * Math.max(0, (state.wave || 1) - 1));
 }
 const OOC_REGEN_DELAY = 5.0; // seconds without taking damage
 const OOC_REGEN_RATE  = 2.5; // HP per second once out of combat
@@ -901,7 +949,8 @@ const DPS_WINDOW = 3.0;
 function dpsCapFrac() {
   if (duel) return .10;
   const w = state.wave || 1;
-  const base = w <= 3 ? 0.025 + 0.005 * (w - 1) : Math.min(0.10, 0.035 + 0.008 * (w - 3));
+  // (raised with the army's better gunnery: was 0.025 + 0.005 per wave, then 0.035 + 0.008 up to 0.10)
+  const base = w <= 3 ? 0.032 + 0.006 * (w - 1) : Math.min(0.12, 0.046 + 0.009 * (w - 3));
   // Boss waves (every 4th) get 20% headroom off: the boss fight should be
   // a 60-120 s duel, not an escort-fire race (wave 4 killed in 18-33 s).
   return state.boss && !state.boss.dead ? base * 0.8 : base;
@@ -1109,13 +1158,19 @@ const world = {
     this.effects.push(effect);
     return effect;
   },
+  // How good the army's gunnery is, 0..1: it climbs over the first eight waves (enemies.js muzzleShot)
+  militarySkill: function () { return duel ? .6 : Math.min(1, Math.max(0, ((state.wave || 1) - 1) / 7)); },
+  // Does a building stand on the line from `from` to `to`? (a gunner checks before firing)
+  fireBlocked: function (from, to) {
+    const n = Math.max(3, Math.min(18, Math.ceil(from.distanceTo(to) / 6)));
+    for (let i = 1; i < n; i++) { _losV.lerpVectors(from, to, i / n); if (_shellHitsBuilding(_losV)) return true; }
+    return false;
+  },
   spawnShell: function (origin, dir, type) {
     const profile = SHELL_PROFILES[type] || SHELL_PROFILES.tank;
-    const m = new THREE.Mesh(SHARED_SHELL_GEOM, profile.mat);
-    m.position.copy(origin);
-    m.scale.setScalar(profile.size / 0.35); // base geom is r=0.35
+    const m = makeTracer(profile, origin, dir);
     scene.add(m);
-    this.shells.push({ mesh: m, vel: dir.clone().multiplyScalar(profile.speed), life: 4.0, damage: profile.damage, type });
+    this.shells.push({ mesh: m, vel: dir.clone().multiplyScalar(profile.speed), life: 4.0, damage: profile.damage, type, smoke: profile.smoke || 0, smokeT: 0 });
     audio.shoot(type, origin.distanceTo(camera.position));
   },
   showMessage,
@@ -4676,11 +4731,7 @@ world.spawnArtilleryShell = (origin, target) => {
   const vx = (target.x - origin.x) / T;
   const vz = (target.z - origin.z) / T;
   const vy = (target.y - origin.y) / T + 0.5 * g * T;
-  const m = new THREE.Mesh(
-    new THREE.SphereGeometry(0.4, 6, 6),
-    new THREE.MeshBasicMaterial({ color: 0xffaa44 })
-  );
-  m.position.copy(origin);
+  const m = makeTracer(SHELL_PROFILES.arty, origin, _tmpV3.set(vx, vy, vz));
   scene.add(m);
 
   // Ground marker at predicted impact
@@ -6458,6 +6509,7 @@ function updateWorld(dt, dtReal = dt) {
     const s = world.shells[i];
     s.mesh.position.addScaledVector(s.vel, dt);
     s.life -= dt;
+    if (s.smoke) { s.smokeT -= dt; if (s.smokeT <= 0) { s.smokeT = s.smoke; world.spawnSmoke(s.mesh.position.clone(), 0.55); } } // (a rocket's smoke trail)
     // Hit kaiju?
     if (state.kaiju) {
       if (s.mesh.position.distanceTo(_tmpV3) < 5) {
@@ -6601,6 +6653,7 @@ function updateWorld(dt, dtReal = dt) {
     s.life -= dt;
     s.vel.y -= s.gravity * dt;
     s.mesh.position.addScaledVector(s.vel, dt);
+    s.mesh.lookAt(_tracerAim.copy(s.mesh.position).add(s.vel)); // (the shell noses over along its arc)
     // Pulse the marker
     if (s.ring) {
       const t01 = 1 - Math.max(0, s.life - 1.0) / 2.4;

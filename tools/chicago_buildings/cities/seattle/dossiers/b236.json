@@ -1,0 +1,173 @@
+{
+ "building": "b236",
+ "name": "William Kenzo Nakamura US Courthouse",
+ "osmRef": "way/107124293",
+ "layout": {
+  "xz": [
+   167.6,
+   28.4
+  ],
+  "heightM": 41.5,
+  "levels": 12,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    1.5,
+    33.0
+   ],
+   [
+    4.5,
+    31.5
+   ],
+   [
+    8.0,
+    34.5
+   ],
+   [
+    27.5,
+    22.5
+   ],
+   [
+    25.5,
+    18.5
+   ],
+   [
+    29.0,
+    16.5
+   ],
+   [
+    -2.0,
+    -34.0
+   ],
+   [
+    -6.0,
+    -31.5
+   ],
+   [
+    -8.0,
+    -35.0
+   ],
+   [
+    -27.5,
+    -23.0
+   ],
+   [
+    -25.5,
+    -19.5
+   ],
+   [
+    -29.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 2101
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "William Kenzo Nakamura US Courthouse",
+  "addr:housenumber": "1010",
+  "addr:street": "5th Avenue",
+  "building": "government",
+  "building:levels": "3",
+  "start_date": "1940",
+  "wikidata": "Q12072933",
+  "wikipedia": "en:William Kenzo Nakamura United States Courthouse",
+  "website": "https://www.gsa.gov/real-estate/explore-historic-buildings/find-a-historic-federal-building/william-kenzo-nakamura-us-courthouse-seattle-washington",
+  "amenity": "courthouse"
+ },
+ "parts": [
+  {
+   "osm": "way/457997465",
+   "poly": [
+    [
+     -15.87,
+     -16.82
+    ],
+    [
+     5.84,
+     19.28
+    ],
+    [
+     13.95,
+     14.43
+    ],
+    [
+     -7.76,
+     -21.67
+    ]
+   ],
+   "top": 39.6,
+   "min": 0.0,
+   "areaM2": 398
+  },
+  {
+   "osm": "way/457997464",
+   "poly": [
+    [
+     -26.06,
+     -19.72
+    ],
+    [
+     4.48,
+     29.55
+    ],
+    [
+     23.66,
+     17.74
+    ],
+    [
+     -6.88,
+     -31.54
+    ]
+   ],
+   "top": 36.0,
+   "min": 0.0,
+   "areaM2": 1306
+  }
+ ],
+ "partsCoverage": 0.81,
+ "partsTopM": 39.6,
+ "wikidata": {
+  "id": "Q12072933",
+  "label": "William Kenzo Nakamura United States Courthouse",
+  "description": "courthouse in Seattle, Washington",
+  "floors": [
+   10
+  ],
+  "year": "1940",
+  "architect": [
+   "Gilbert Stanley Underwood"
+  ],
+  "style": [
+   "Art Deco architecture"
+  ],
+  "images": [
+   "Seattle - old Federal Court House 03.jpg"
+  ],
+  "commonsCategory": "William Kenzo Nakamura Federal Courthouse",
+  "enwiki": "William Kenzo Nakamura United States Courthouse"
+ },
+ "wikipedia": {
+  "title": "William Kenzo Nakamura United States Courthouse",
+  "infoboxImage": "Seattle - old Federal Court House 03.jpg",
+  "infobox": {
+   "architect": "Gilbert Stanley Underwood, Weinstein A/U Architects-Urban Design, Seattle (2006-2009 renovation)",
+   "architectural_style": "Art deco, PWA Moderne",
+   "floor_count": "10, 13",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "completion_date": "August 1940",
+   "material": "Concrete & Terracotta"
+  },
+  "lead": "The William Kenzo Nakamura United States Courthouse is a federal courthouse in Seattle, Washington primarily used by the United States Court of Appeals for the Ninth Circuit. Built in 1940 as the United States Courthouse to consolidate federal agencies within the city, it was renamed for Medal of Honor recipient William K. Nakamura in 2001. The Ninth Circuit started using the building in the 1970s and became the principal tenant in 2004 when most other users moved to the new 23-story United States Courthouse in the Denny Triangle.\n\nThe 10-story Art Deco building at 1010 Fifth Avenue houses 5 courtrooms and is one of four regular meeting places for the Ninth Circuit, where appeals from northern Districts are heard. With a mix of Neoclassical and modern abstract features, the Nakamura Courthouse overlooks a large sloping lawn (landscaped with a large central walkway, planters, hedges, and oak trees) which has become one of the more significant public green spaces in downtown Seattle.",
+  "sections": {
+   "Architecture": "Located at the eastern edge of a large site in Seattle's Central Business District, the courthouse's expansive lawn, with views of Elliott Bay to the west, is a distinctive open space in the densely developed district. The consulting design architect was Gilbert Stanley Underwood, who designed numerous Union Pacific railroad stations and the Neoclassical Modernist San Francisco Mint of 1936–1937. The building's final plans were likely approved by Supervising Architect of the Treasury Louis A. Simon, who in the 1930s went to Europe to study emerging Modern design techniques with a goal of incorporating them into new federal architecture. This experience shaped the use of modernized Classicism on hundreds of federal buildings with designs Simon oversaw in the 1930s and 1940s.\nThe courthouse is ten stories with a penthouse, creating a monumental and restrained but modern presence. Its elevations are of a solid, symmetrical, Neoclassical massing. Its east-facing facade presents the illusion of an elevated, abstracted temple colonnade. The building's reinforced concrete skeleton frame is clad in terracotta plates, with Art Deco accents of patterned terracotta, metal moldings, and glass.\nThe abstracted Neoclassical features seen upon this building are characteristic of many federal buildings constructed in the 1930s. The courthouse is distinguished by its location on the eastern third of a large parcel that slopes down the hill twenty-four feet toward Fifth Avenue, facing Elliott B"
+  }
+ },
+ "heights": {
+  "layout": 41.5,
+  "parts": 39.6
+ }
+}

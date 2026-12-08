@@ -1,0 +1,44 @@
+{
+ "building": "b232",
+ "name": "",
+ "osmRef": "way/206082229",
+ "layout": {
+  "xz": [
+   252.5,
+   -380.1
+  ],
+  "heightM": 42.0,
+  "levels": 12,
+  "heightSource": "heuristic:neighbour-median+sea2015:apex-ground merged x4 (area-weighted)",
+  "footprint": [
+   [
+    -17.5,
+    -3.5
+   ],
+   [
+    -17.0,
+    4.0
+   ],
+   [
+    17.5,
+    3.5
+   ],
+   [
+    17.5,
+    -4.0
+   ]
+  ],
+  "areaM2": 261
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "715",
+  "addr:street": "Summit Avenue East",
+  "building": "house"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 42.0
+ }
+}

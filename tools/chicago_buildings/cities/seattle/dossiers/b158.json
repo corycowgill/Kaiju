@@ -1,0 +1,58 @@
+{
+ "building": "b158",
+ "name": "1411 Fourth Avenue",
+ "osmRef": "",
+ "layout": {
+  "xz": [
+   93.0,
+   -17.9
+  ],
+  "heightM": 59.5,
+  "levels": 16,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -13.5,
+    -12.0
+   ],
+   [
+    -10.5,
+    -7.0
+   ],
+   [
+    -4.5,
+    -9.5
+   ],
+   [
+    2.5,
+    1.0
+   ],
+   [
+    -12.5,
+    11.0
+   ],
+   [
+    -5.0,
+    23.5
+   ],
+   [
+    23.5,
+    6.0
+   ],
+   [
+    5.5,
+    -23.5
+   ]
+  ],
+  "areaM2": 847
+ },
+ "podiums": [
+  "b618",
+  "b619"
+ ],
+ "osm": {},
+ "parts": [],
+ "heights": {
+  "layout": 59.5
+ }
+}

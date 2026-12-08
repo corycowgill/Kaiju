@@ -1,0 +1,71 @@
+{
+ "building": "b1127",
+ "name": "The Bremer",
+ "osmRef": "way/223789671",
+ "layout": {
+  "xz": [
+   -158.8,
+   -186.8
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -25.0,
+    1.5
+   ],
+   [
+    -12.5,
+    11.5
+   ],
+   [
+    -5.5,
+    1.5
+   ],
+   [
+    -10.0,
+    -2.5
+   ],
+   [
+    -2.5,
+    -11.0
+   ],
+   [
+    4.5,
+    -5.0
+   ],
+   [
+    -11.0,
+    13.5
+   ],
+   [
+    2.5,
+    25.5
+   ],
+   [
+    25.0,
+    -0.5
+   ],
+   [
+    -3.0,
+    -24.5
+   ]
+  ],
+  "areaM2": 1104
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Bremer",
+  "addr:housenumber": "2905",
+  "addr:street": "1st Avenue",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1924"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

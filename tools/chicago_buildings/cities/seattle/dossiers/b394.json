@@ -1,0 +1,68 @@
+{
+ "building": "b394",
+ "name": "The Mutual Life Building",
+ "osmRef": "way/140345971",
+ "layout": {
+  "xz": [
+   119.0,
+   145.6
+  ],
+  "heightM": 27.0,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.0,
+    -16.5
+   ],
+   [
+    -17.0,
+    15.5
+   ],
+   [
+    17.0,
+    16.5
+   ],
+   [
+    17.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 1105
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Mutual Life Building",
+  "building": "office",
+  "height": "27",
+  "building:levels": "6",
+  "start_date": "1890",
+  "building:architecture": "neo-romanesque",
+  "wikidata": "Q109561209",
+  "wikipedia": "en:Mutual Life Building (Seattle)"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q109561209",
+  "label": "Mutual Life Building",
+  "description": "office building in Seattle",
+  "images": [
+   "Mutual Life Building, ca 1893 (SEATTLE 169).jpg"
+  ],
+  "commonsCategory": "Mutual Life Building",
+  "enwiki": "Mutual Life Building (Seattle)"
+ },
+ "wikipedia": {
+  "title": "Mutual Life Building (Seattle)",
+  "infoboxImage": "Seattle - Mutual Life Building 02A.jpg",
+  "infobox": {
+   "architect": "Elmer H. Fisher (1890)Emil De Neuf (1892)Clinton and RussellWilliam E. Boone (Supt.) (1896)James Blackwell (1904)"
+  },
+  "lead": "tried in King County. By the late 1880s Yesler had replaced the old shanties with several substantial brick buildings including the grand Yesler-Leary Building, which would all be destroyed by the Great Seattle Fire in 1889. The realignment of First Avenue to reconcile Seattle's clashing street grids immediately after the fire would split Yesler's corner into two pieces; the severed eastern corner would become part of Pioneer Square park, and on the western lot Yesler would begin construction of his eponymous block in 1890 to house the First National Bank, which had previously been located in the Yesler-Leary Building. Portland brewer Louis Feurer began construction of a conjoined building to the west of Yesler's at the same time. Progress of both would be stunted and the original plans of architect Elmer H. Fisher were dropped by the time construction resumed in 1892. It would take 4 phases and 4 different architects before the building reached its final form in 1905. The Mutual Life Insurance Company of New York only owned the building from 1896 to 1909, but it would retain their name even after the company moved out in 1916.\nThough well maintained as an office building into the 1940s under the ownership of the Shafer Brothers, by the 1950s the building was largely vacant and deteriorating, becoming a poster child of the blight facing the Pioneer Square neighborhood and in the early 1960s was recognized as one of the most historically significant buildings on the square. The building became the birthplace of Seattle's historic preservation movement and was listed on the National Register of Historic Places in 1970 as a contributing property in the Pioneer Square Historic District but was not fully restored until the early 1980s, which returned its use to office space."
+ },
+ "heights": {
+  "layout": 27.0,
+  "osm": 27.0
+ }
+}

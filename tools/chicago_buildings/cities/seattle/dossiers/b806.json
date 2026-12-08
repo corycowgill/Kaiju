@@ -1,0 +1,56 @@
+{
+ "building": "b806",
+ "name": "The Fionia",
+ "osmRef": "way/231761608",
+ "layout": {
+  "xz": [
+   -187.3,
+   -244.8
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -10.5,
+    -18.5
+   ],
+   [
+    -10.5,
+    -5.0
+   ],
+   [
+    -8.0,
+    -5.0
+   ],
+   [
+    -8.0,
+    18.5
+   ],
+   [
+    10.0,
+    18.5
+   ],
+   [
+    10.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 700
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Fionia",
+  "addr:housenumber": "109",
+  "addr:street": "John Street",
+  "building": "apartments",
+  "building:levels": "5",
+  "start_date": "1922",
+  "website": "http://www.washingtonapartments.org/F_Home.html"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

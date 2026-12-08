@@ -1,0 +1,90 @@
+{
+ "building": "b665",
+ "name": "Grange Insurance Group",
+ "osmRef": "way/223915536",
+ "layout": {
+  "xz": [
+   -114.9,
+   -190.1
+  ],
+  "heightM": 20.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -24.5,
+    0.5
+   ],
+   [
+    3.0,
+    24.5
+   ],
+   [
+    24.5,
+    -0.5
+   ],
+   [
+    -3.0,
+    -24.5
+   ]
+  ],
+  "areaM2": 1204
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Grange Insurance Group",
+  "addr:housenumber": "200",
+  "addr:street": "Cedar Street",
+  "building": "yes",
+  "building:levels": "4",
+  "start_date": "1982"
+ },
+ "parts": [
+  {
+   "osm": "way/445119544",
+   "poly": [
+    [
+     -6.04,
+     0.25
+    ],
+    [
+     -5.8,
+     4.4
+    ],
+    [
+     1.06,
+     10.26
+    ],
+    [
+     4.98,
+     9.89
+    ],
+    [
+     10.86,
+     3.67
+    ],
+    [
+     10.61,
+     -0.23
+    ],
+    [
+     3.63,
+     -6.34
+    ],
+    [
+     -0.53,
+     -6.34
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 196
+  }
+ ],
+ "partsCoverage": 0.16,
+ "partsTopM": null,
+ "heights": {
+  "layout": 20.5
+ }
+}

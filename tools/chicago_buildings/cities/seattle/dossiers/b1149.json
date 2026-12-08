@@ -1,0 +1,65 @@
+{
+ "building": "b1149",
+ "name": "Kerry Hall",
+ "osmRef": "way/206081845",
+ "layout": {
+  "xz": [
+   290.0,
+   -373.5
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    12.5,
+    -10.0
+   ],
+   [
+    12.5,
+    -6.0
+   ],
+   [
+    -16.0,
+    -7.5
+   ],
+   [
+    -14.5,
+    9.0
+   ],
+   [
+    16.0,
+    9.5
+   ],
+   [
+    16.0,
+    -10.0
+   ]
+  ],
+  "areaM2": 511
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Kerry Hall",
+  "addr:housenumber": "710",
+  "addr:street": "East Roy Street",
+  "building": "yes",
+  "start_date": "1921",
+  "wikidata": "Q61862521",
+  "heritage": "2"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q61862521",
+  "label": "Kerry Hall",
+  "description": "college building in Seattle",
+  "images": [
+   "Cornish Kerry Hall 02.jpg"
+  ],
+  "commonsCategory": "Kerry Hall, Cornish College"
+ },
+ "heights": {
+  "layout": 13.5
+ }
+}

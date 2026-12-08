@@ -1,0 +1,47 @@
+{
+ "building": "b386",
+ "name": "200 Occidental Building",
+ "osmRef": "way/27183365",
+ "layout": {
+  "xz": [
+   151.1,
+   179.0
+  ],
+  "heightM": 27.0,
+  "levels": 8,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -17.0,
+    -36.5
+   ],
+   [
+    -17.5,
+    37.0
+   ],
+   [
+    17.0,
+    37.0
+   ],
+   [
+    17.0,
+    -37.0
+   ]
+  ],
+  "areaM2": 2526
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "200 Occidental Building",
+  "addr:housenumber": "200",
+  "addr:street": "Occidental Avenue South",
+  "building": "commercial",
+  "building:levels": "7",
+  "start_date": "2016"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 27.0
+ }
+}

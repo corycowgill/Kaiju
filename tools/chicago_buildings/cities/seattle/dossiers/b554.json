@@ -1,0 +1,46 @@
+{
+ "building": "b554",
+ "name": "West Harrison North Tower",
+ "osmRef": "way/231761597",
+ "layout": {
+  "xz": [
+   -239.1,
+   -323.2
+  ],
+  "heightM": 22.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    18.0,
+    18.0
+   ],
+   [
+    18.5,
+    -17.5
+   ],
+   [
+    -18.0,
+    -18.5
+   ],
+   [
+    -18.5,
+    18.0
+   ]
+  ],
+  "areaM2": 1314
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "West Harrison North Tower",
+  "addr:housenumber": "100",
+  "addr:street": "West Harrison Street",
+  "building": "office",
+  "start_date": "1972"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.5
+ }
+}

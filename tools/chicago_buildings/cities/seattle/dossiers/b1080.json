@@ -1,0 +1,46 @@
+{
+ "building": "b1080",
+ "name": "Ace Hotel",
+ "osmRef": "way/223920803",
+ "layout": {
+  "xz": [
+   -94.9,
+   -130.6
+  ],
+  "heightM": 14.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    4.0,
+    -19.0
+   ],
+   [
+    -18.0,
+    7.0
+   ],
+   [
+    -4.0,
+    18.5
+   ],
+   [
+    18.0,
+    -7.0
+   ]
+  ],
+  "areaM2": 619
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Ace Hotel",
+  "addr:housenumber": "2423",
+  "addr:street": "1st Avenue",
+  "building": "hotel",
+  "start_date": "1909"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.5
+ }
+}

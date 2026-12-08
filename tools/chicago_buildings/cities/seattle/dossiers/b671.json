@@ -1,0 +1,44 @@
+{
+ "building": "b671",
+ "name": "Plymouth on First Hill",
+ "osmRef": "way/495040435",
+ "layout": {
+  "xz": [
+   226.5,
+   64.1
+  ],
+  "heightM": 20.5,
+  "levels": 6,
+  "heightSource": "heuristic:neighbour-median",
+  "footprint": [
+   [
+    19.0,
+    -1.5
+   ],
+   [
+    10.5,
+    -15.5
+   ],
+   [
+    -19.0,
+    2.0
+   ],
+   [
+    -10.0,
+    16.5
+   ]
+  ],
+  "areaM2": 572
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Plymouth on First Hill",
+  "building": "apartments",
+  "start_date": "2017"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5
+ }
+}

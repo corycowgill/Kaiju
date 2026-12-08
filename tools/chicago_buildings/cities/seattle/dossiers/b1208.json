@@ -1,0 +1,61 @@
+{
+ "building": "b1208",
+ "name": "Melrose Court Apartments",
+ "osmRef": "way/206051216",
+ "layout": {
+  "xz": [
+   224.1,
+   -176.3
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    14.5,
+    13.5
+   ],
+   [
+    14.5,
+    -11.5
+   ],
+   [
+    3.5,
+    -13.5
+   ],
+   [
+    3.5,
+    2.5
+   ],
+   [
+    -11.0,
+    2.5
+   ],
+   [
+    -11.0,
+    -1.5
+   ],
+   [
+    -13.5,
+    -1.5
+   ],
+   [
+    -13.5,
+    13.5
+   ]
+  ],
+  "areaM2": 483
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Melrose Court Apartments",
+  "building": "apartments",
+  "building:levels": "3",
+  "start_date": "1956"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

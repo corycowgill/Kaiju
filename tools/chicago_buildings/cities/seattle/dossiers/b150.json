@@ -1,0 +1,52 @@
+{
+ "building": "b150",
+ "name": "Ninth & Jefferson Building",
+ "osmRef": "way/228887619",
+ "layout": {
+  "xz": [
+   281.5,
+   67.6
+  ],
+  "heightM": 65.5,
+  "levels": 18,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    0.0,
+    30.0
+   ],
+   [
+    5.5,
+    36.5
+   ],
+   [
+    31.0,
+    20.0
+   ],
+   [
+    -3.5,
+    -36.0
+   ],
+   [
+    -31.5,
+    -20.0
+   ]
+  ],
+  "areaM2": 2121
+ },
+ "podiums": [
+  "b837",
+  "b838"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Ninth & Jefferson Building",
+  "addr:housenumber": "908",
+  "addr:street": "Jefferson Street",
+  "building": "hospital"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 65.5
+ }
+}

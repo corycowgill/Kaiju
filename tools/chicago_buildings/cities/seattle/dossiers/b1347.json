@@ -1,0 +1,72 @@
+{
+ "building": "b1347",
+ "name": "Carolina Court",
+ "osmRef": "way/174393223",
+ "layout": {
+  "xz": [
+   195.1,
+   -344.2
+  ],
+  "heightM": 12.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    17.0,
+    -24.5
+   ],
+   [
+    -17.5,
+    -24.5
+   ],
+   [
+    -17.0,
+    24.5
+   ],
+   [
+    17.5,
+    24.0
+   ],
+   [
+    17.5,
+    7.0
+   ],
+   [
+    -1.0,
+    8.0
+   ],
+   [
+    -1.0,
+    2.0
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    -1.0,
+    -8.5
+   ],
+   [
+    17.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 1410
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Carolina Court",
+  "addr:housenumber": "527",
+  "addr:street": "Eastlake Avenue East",
+  "building": "apartments",
+  "building:levels": "5",
+  "start_date": "1916",
+  "website": "https://www.carolinacourtapts.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.0
+ }
+}

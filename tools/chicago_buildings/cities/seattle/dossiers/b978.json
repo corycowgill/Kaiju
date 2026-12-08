@@ -1,0 +1,45 @@
+{
+ "building": "b978",
+ "name": "Coach House",
+ "osmRef": "way/206081708",
+ "layout": {
+  "xz": [
+   290.1,
+   -384.9
+  ],
+  "heightM": 15.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    13.5,
+    -12.0
+   ],
+   [
+    -13.0,
+    -11.5
+   ],
+   [
+    -13.5,
+    11.0
+   ],
+   [
+    13.5,
+    12.0
+   ]
+  ],
+  "areaM2": 622
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Coach House",
+  "addr:housenumber": "726",
+  "addr:street": "Boylston Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.5
+ }
+}

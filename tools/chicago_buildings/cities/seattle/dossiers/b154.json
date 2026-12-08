@@ -1,0 +1,176 @@
+{
+ "building": "b154",
+ "name": "Seattle Children's Research Institute B. Wayne Hughes Building",
+ "osmRef": "way/520649943",
+ "layout": {
+  "xz": [
+   125.9,
+   -187.0
+  ],
+  "heightM": 62.5,
+  "levels": 17,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    20.5,
+    38.5
+   ],
+   [
+    36.5,
+    24.5
+   ],
+   [
+    45.0,
+    14.0
+   ],
+   [
+    -11.5,
+    -36.5
+   ],
+   [
+    -21.5,
+    -41.5
+   ],
+   [
+    -42.0,
+    -15.5
+   ],
+   [
+    -18.5,
+    9.0
+   ]
+  ],
+  "areaM2": 3127
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seattle Children's Research Institute B. Wayne Hughes Building",
+  "alt_name": "Building Cure",
+  "addr:housenumber": "1920",
+  "addr:street": "Terry Avenue",
+  "building": "office",
+  "height": "5.5",
+  "building:levels": "1",
+  "start_date": "2019"
+ },
+ "parts": [
+  {
+   "osm": "way/520649943",
+   "poly": [
+    [
+     59.93,
+     25.3
+    ],
+    [
+     45.24,
+     42.59
+    ],
+    [
+     27.86,
+     27.69
+    ],
+    [
+     20.49,
+     34.06
+    ],
+    [
+     3.85,
+     21.17
+    ],
+    [
+     -38.39,
+     -15.58
+    ],
+    [
+     -40.63,
+     -17.5
+    ],
+    [
+     -27.6,
+     -32.57
+    ],
+    [
+     -22.18,
+     -38.86
+    ],
+    [
+     -11.13,
+     -35.39
+    ],
+    [
+     -9.87,
+     -36.66
+    ],
+    [
+     24.1,
+     -7.21
+    ],
+    [
+     23.05,
+     -6.19
+    ],
+    [
+     42.66,
+     10.55
+    ]
+   ],
+   "top": 5.5,
+   "min": 0.0,
+   "areaM2": 3239,
+   "name": "Seattle Children's Research Institute B. Wayne Hughes Building"
+  },
+  {
+   "osm": "way/520649939",
+   "poly": [
+    [
+     27.86,
+     27.69
+    ],
+    [
+     20.49,
+     34.06
+    ],
+    [
+     3.85,
+     21.17
+    ],
+    [
+     -38.39,
+     -15.58
+    ],
+    [
+     -27.6,
+     -32.57
+    ],
+    [
+     -22.18,
+     -38.86
+    ],
+    [
+     -11.13,
+     -35.39
+    ],
+    [
+     23.05,
+     -6.19
+    ],
+    [
+     42.66,
+     10.55
+    ]
+   ],
+   "top": 62.3,
+   "min": 5.5,
+   "areaM2": 2620,
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 1.04,
+ "partsTopM": 62.3,
+ "heights": {
+  "layout": 62.5,
+  "osm": 5.5,
+  "parts": 62.3
+ }
+}

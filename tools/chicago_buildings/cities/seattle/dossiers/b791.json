@@ -1,0 +1,82 @@
+{
+ "building": "b791",
+ "name": "Shag - The Terrace",
+ "osmRef": "relation/3168678",
+ "layout": {
+  "xz": [
+   248.5,
+   160.2
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.0,
+    34.5
+   ],
+   [
+    -16.0,
+    36.5
+   ],
+   [
+    18.0,
+    36.0
+   ],
+   [
+    18.0,
+    -36.5
+   ],
+   [
+    2.0,
+    -36.5
+   ],
+   [
+    2.0,
+    -21.5
+   ],
+   [
+    9.5,
+    -21.5
+   ],
+   [
+    9.5,
+    -15.5
+   ],
+   [
+    2.0,
+    -15.5
+   ],
+   [
+    2.0,
+    -1.0
+   ],
+   [
+    7.0,
+    -1.0
+   ],
+   [
+    7.0,
+    2.0
+   ],
+   [
+    -17.0,
+    2.0
+   ]
+  ],
+  "areaM2": 1771
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Shag - The Terrace",
+  "addr:housenumber": "120",
+  "addr:street": "6th Avenue South",
+  "building": "apartments",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

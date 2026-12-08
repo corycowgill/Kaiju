@@ -1,0 +1,92 @@
+{
+ "building": "b430",
+ "name": "Charbern",
+ "osmRef": "way/206051294",
+ "layout": {
+  "xz": [
+   266.0,
+   -179.1
+  ],
+  "heightM": 25.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.0,
+    14.5
+   ],
+   [
+    -5.5,
+    14.5
+   ],
+   [
+    -5.5,
+    16.5
+   ],
+   [
+    15.5,
+    16.0
+   ],
+   [
+    15.5,
+    -16.5
+   ],
+   [
+    -15.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 982
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Charbern",
+  "addr:housenumber": "1705",
+  "addr:street": "Belmont Avenue",
+  "building": "apartments",
+  "building:levels": "9",
+  "start_date": "1925",
+  "architect": "John A. Creutzer"
+ },
+ "parts": [
+  {
+   "osm": "way/570813199",
+   "poly": [
+    [
+     -2.54,
+     -15.6
+    ],
+    [
+     -2.43,
+     5.93
+    ],
+    [
+     -6.48,
+     5.95
+    ],
+    [
+     -6.45,
+     14.27
+    ],
+    [
+     15.15,
+     14.17
+    ],
+    [
+     15.02,
+     -15.68
+    ]
+   ],
+   "top": 28.8,
+   "min": 0.0,
+   "areaM2": 558
+  }
+ ],
+ "partsCoverage": 0.57,
+ "partsTopM": 28.8,
+ "heights": {
+  "layout": 25.5,
+  "parts": 28.8
+ }
+}

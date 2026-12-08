@@ -1,0 +1,50 @@
+{
+ "building": "b225",
+ "name": "Terminal Sales Building",
+ "osmRef": "way/206883226",
+ "layout": {
+  "xz": [
+   5.9,
+   -58.5
+  ],
+  "heightM": 43.5,
+  "levels": 12,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    21.0,
+    -3.5
+   ],
+   [
+    0.5,
+    -21.5
+   ],
+   [
+    -20.5,
+    2.5
+   ],
+   [
+    0.0,
+    21.0
+   ]
+  ],
+  "areaM2": 880
+ },
+ "podiums": [
+  "b775"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Terminal Sales Building",
+  "addr:housenumber": "1932",
+  "addr:street": "1st Avenue",
+  "building": "yes",
+  "building:levels": "11",
+  "start_date": "1923",
+  "website": "https://viaducthistory.com/neighborhood/TerminalSales.htm"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 43.5
+ }
+}

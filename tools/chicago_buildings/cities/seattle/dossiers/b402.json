@@ -1,0 +1,46 @@
+{
+ "building": "b402",
+ "name": "The Washington Shoe Building",
+ "osmRef": "way/226324184",
+ "layout": {
+  "xz": [
+   150.6,
+   212.3
+  ],
+  "heightM": 26.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    -18.5
+   ],
+   [
+    -17.5,
+    18.5
+   ],
+   [
+    17.0,
+    19.0
+   ],
+   [
+    17.0,
+    -18.5
+   ]
+  ],
+  "areaM2": 1285
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Washington Shoe Building",
+  "building": "office",
+  "building:levels": "6",
+  "start_date": "1892",
+  "building:architecture": "neo-romanesque"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 26.5
+ }
+}

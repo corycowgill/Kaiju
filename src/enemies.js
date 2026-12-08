@@ -232,11 +232,29 @@ function animateMilitary(actor, dt, bank = 0, pitch = 0) {
   if (actor._actions && actor._currentAnim === 'attack') action?.setEffectiveTimeScale(1);
   if (actor.mixer && (actor.root.position.x - actor._targetX) ** 2 + (actor.root.position.z - actor._targetZ) ** 2 < MIXER_CULL_DIST_SQ) actor.mixer.update(dt);
 }
+// Muzzle velocities of world.spawnShell's profiles (game.js SHELL_PROFILES), for the lead
+const SHELL_SPEED = { tank: 80, heli: 90, mech: 70, jet: 110, rifle: 140, boss: 75, rocket: 62 };
+// A shot at where the target will be. Crews improve over a run (world.militarySkill, 0..1):
+// a green crew leads by a fixed fraction of a second and scatters; a veteran leads by the
+// shell's real time of flight and shoots straight, so a kaiju walking in a line gets hit.
 function muzzleShot(actor, world, target, type, lead = .2, size = .4) {
   actor._muzzle?.getWorldPosition(_aiVB);
   if (!actor._muzzle) _aiVB.copy(actor.root.position);
-  _aiVC.set(target.x + actor._targetVX * lead, target.y * .5 + 8, target.z + actor._targetVZ * lead).sub(_aiVB).normalize();
+  const skill = world.militarySkill ? world.militarySkill() : 0;
+  const flight = Math.min(1.5, Math.hypot(target.x - _aiVB.x, target.z - _aiVB.z) / (SHELL_SPEED[type] || 80));
+  const t = lead + (flight - lead) * skill, spread = (1 - skill) * (type === 'rifle' ? .05 : .03);
+  _aiVC.set(target.x + actor._targetVX * t, target.y * .5 + 8, target.z + actor._targetVZ * t).sub(_aiVB).normalize();
+  if (spread) { _aiVC.x += (Math.random() - .5) * 2 * spread; _aiVC.y += (Math.random() - .5) * spread; _aiVC.z += (Math.random() - .5) * 2 * spread; _aiVC.normalize(); }
   world.spawnShell(_aiVB, _aiVC, type); world.spawnMuzzleFlash(_aiVB, size); actor._recoil = 1;
+}
+// Is there a building between the muzzle and the kaiju? (world.fireBlocked walks the line
+// through the building grid.) A blocked gunner holds fire and manoeuvres for a clear line.
+function fireBlocked(actor, world, target) {
+  if (!world.fireBlocked) return false;
+  actor._muzzle?.getWorldPosition(_aiVB);
+  if (!actor._muzzle) _aiVB.copy(actor.root.position);
+  _aiVC.set(target.x, target.y * .5 + 8, target.z);
+  return world.fireBlocked(_aiVB, _aiVC);
 }
 
 // Military units. Each has hp, type, mesh, ai().
@@ -306,21 +324,30 @@ export class Tank {
     if (dist < 4.5) { this.die(world); return; }
     const nx = dx / dist, nz = dz / dist;
     this.cooldown -= dt;
+    const skill = world.militarySkill ? world.militarySkill() : 0;
+    this._blocked = Math.max(0, (this._blocked || 0) - dt); this._scoot = Math.max(0, (this._scoot || 0) - dt);
     if (this._windup <= 0 && this._stagger <= 0 && this.cooldown <= 0 && dist < this.shootRange) {
-      this._windup = .7; this.cooldown = 2.8 + this._unitId % 3 * .3;
-      this._muzzle.getWorldPosition(_aiVB); world.spawnHitPulse?.(_aiVB, 0xffbb55);
+      if (fireBlocked(this, world, kaijuPos)) {
+        // No line of fire: do not waste the round on a building; swing wide and look again
+        this.cooldown = .4; if (!this._blocked) this._side = -this._side; this._blocked = 2.4;
+      } else {
+        this._windup = .7 - skill * .2; this.cooldown = 2.8 - skill * .9 + this._unitId % 3 * .3;
+        this._muzzle.getWorldPosition(_aiVB); world.spawnHitPulse?.(_aiVB, 0xffbb55);
+      }
     }
     const brace = this._windup > 0;
-    this.tactic = brace ? 'brace' : dist < 48 ? 'reverse' : 'flank';
-    const radial = dist > 78 ? 1 : dist < 48 ? -1 : .15;
-    const flank = dist < 110 && dist > 48 ? this._side * .65 : 0;
+    // (veteran crews keep more room: they back off sooner and hold a wider ring)
+    const near = 48 + skill * 10;
+    this.tactic = brace ? 'brace' : dist < near ? 'reverse' : this._blocked ? 'reposition' : this._scoot ? 'scoot' : 'flank';
+    const radial = dist > 78 ? 1 : dist < near ? -1 : this._blocked ? .45 : .15;
+    const flank = dist < 110 && dist > near ? this._side * (this._blocked ? 1.25 : this._scoot ? 1.05 : .65) : 0;
     moveMilitary(this, dt, world, brace ? 0 : nx * radial - nz * flank, brace ? 0 : nz * radial + nx * flank, this.speed, 3.2);
     if (brace || radial < 0) faceMilitary(this, nx, nz, dt, 1.9);
     else faceMilitary(this, this._vx, this._vz, dt, 1.9);
     if (brace) {
       this._windup = Math.max(.001, this._windup - dt);
       const error = Math.abs(Math.atan2(Math.sin(Math.atan2(nx, nz) - this.root.rotation.y), Math.cos(Math.atan2(nx, nz) - this.root.rotation.y)));
-      if (this._windup <= .001 && error < .22) { this._windup = 0; if (dist < this.shootRange + 8) muzzleShot(this, world, kaijuPos, 'tank', .25, .5); }
+      if (this._windup <= .001 && error < .22) { this._windup = 0; if (dist < this.shootRange + 8) { muzzleShot(this, world, kaijuPos, 'tank', .25, .7); this._scoot = 1.1 + skill; if (skill > .3 && this._unitId % 2) this._side = -this._side; } } // (shoot and scoot)
       if (dist > this.shootRange + 20) this._windup = 0;
     }
     animateMilitary(this, dt, -this._vx * Math.cos(this.root.rotation.y) * .006 + this._vz * Math.sin(this.root.rotation.y) * .006);
@@ -398,7 +425,8 @@ export class Helicopter {
     const p = this.root.position, dx = kaijuPos.x - p.x, dz = kaijuPos.z - p.z, dist = Math.hypot(dx, dz) || 1;
     const nx = dx / dist, nz = dz / dist;
     this._passT = Math.max(0, (this._passT || 0) - dt); this.cooldown -= dt;
-    if (!this._passT && this.cooldown <= 0 && dist < 125 && this._stagger <= 0) { this._passT = 1.05; this._burstCD = 0; this.cooldown = 4.8; }
+    const skill = world.militarySkill ? world.militarySkill() : 0;
+    if (!this._passT && this.cooldown <= 0 && dist < 125 && this._stagger <= 0) { this._passT = 1.05 + skill * .35; this._burstCD = 0; this._rockets = skill >= .25 ? 2 : 0; this.cooldown = 4.8 - skill * 1.2; }
     const pass = this._passT > 0, breaking = !pass && this.cooldown > 1.2;
     this.tactic = pass ? 'strafe' : breaking ? 'break' : 'ingress';
     const radial = breaking ? (dist < 125 ? -1 : 0) : dist > 82 ? 1 : dist < 58 ? -1 : 0;
@@ -411,7 +439,14 @@ export class Helicopter {
     if (this.tailRotor) this.tailRotor.rotation.x += dt * 40;
     if (pass && this._stagger <= 0) {
       this._burstCD -= dt;
-      if (this._burstCD <= 0 && dist < 140) { this._burstCD = .34; muzzleShot(this, world, kaijuPos, 'heli', .18, .3); }
+      if (this._burstCD <= 0 && dist < 140) { this._burstCD = .34 - skill * .08; muzzleShot(this, world, kaijuPos, 'heli', .18, .4); }
+      // Later waves: the gun run ends with a pair of rockets off the stub wings
+      if (this._rockets && this._passT < .3 && dist < 130) {
+        const mz = this._muzzle;
+        if (mz) { const x0 = mz.position.x; mz.position.x = x0 + (this._rockets === 2 ? 1.2 : -1.2); muzzleShot(this, world, kaijuPos, 'rocket', .3, .6); mz.position.x = x0; }
+        else muzzleShot(this, world, kaijuPos, 'rocket', .3, .6);
+        this._rockets--;
+      }
     }
   }
 
@@ -508,13 +543,16 @@ export class Mech {
     if (dist < 5) { this.die(world); return; }
     const nx = dx / dist, nz = dz / dist;
     this.cooldown -= dt; this._attackHold = Math.max(0, this._attackHold - dt);
+    const skill = world.militarySkill ? world.militarySkill() : 0;
+    this._blocked = Math.max(0, (this._blocked || 0) - dt);
+    if (this.cooldown <= 0 && this._stagger <= 0 && dist < 110 && this._windup <= 0 && fireBlocked(this, world, kaijuPos)) { this.cooldown = .4; this._blocked = 2; } // (walk round the building first)
     if (this.cooldown <= 0 && this._stagger <= 0 && dist < 110 && this._windup <= 0) {
-      this._windup = .65; this._attackHold = 1.2; this.cooldown = 3 + this._unitId % 3 * .2;
+      this._windup = .65; this._attackHold = 1.2; this.cooldown = 3 - skill * .8 + this._unitId % 3 * .2;
       this._playAnim('attack'); this._muzzle.getWorldPosition(_aiVB); world.spawnHitPulse?.(_aiVB, 0xffaa55);
     }
-    const attack = this._attackHold > 0, radial = dist > 52 ? 1 : dist < 32 ? -1 : 0;
-    this.tactic = attack ? 'volley' : radial < 0 ? 'backstep' : 'advance';
-    moveMilitary(this, dt, world, attack ? 0 : nx * radial, attack ? 0 : nz * radial, this.speed * (dist > 85 ? 1.35 : 1), 3);
+    const attack = this._attackHold > 0, radial = dist > 52 ? 1 : dist < 32 ? -1 : this._blocked ? .4 : 0, side = this._blocked ? this._side * .9 : 0;
+    this.tactic = attack ? 'volley' : radial < 0 ? 'backstep' : this._blocked ? 'reposition' : 'advance';
+    moveMilitary(this, dt, world, attack ? 0 : nx * radial - nz * side, attack ? 0 : nz * radial + nx * side, this.speed * (dist > 85 ? 1.35 : 1), 3);
     faceMilitary(this, nx, nz, dt, 2);
     if (!attack) this._playAnim(this._moveSpeed < .2 ? 'idle' : dist > 85 ? (this._actions?.runFast ? 'runFast' : 'run') : 'walk', radial < 0);
     if (this._windup > 0) {

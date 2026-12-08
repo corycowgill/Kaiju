@@ -1,0 +1,136 @@
+{
+ "building": "b1334",
+ "name": "Blackstone",
+ "osmRef": "way/206047743",
+ "layout": {
+  "xz": [
+   264.0,
+   -261.1
+  ],
+  "heightM": 12.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -19.0,
+    5.5
+   ],
+   [
+    -17.5,
+    16.5
+   ],
+   [
+    -12.0,
+    17.5
+   ],
+   [
+    -12.0,
+    26.5
+   ],
+   [
+    0.5,
+    26.5
+   ],
+   [
+    1.0,
+    14.0
+   ],
+   [
+    19.5,
+    13.5
+   ],
+   [
+    19.5,
+    0.5
+   ],
+   [
+    -6.0,
+    0.5
+   ],
+   [
+    -7.0,
+    -1.0
+   ],
+   [
+    -5.5,
+    -7.0
+   ],
+   [
+    17.5,
+    -7.5
+   ],
+   [
+    19.5,
+    -17.0
+   ],
+   [
+    17.5,
+    -18.0
+   ],
+   [
+    17.5,
+    -24.5
+   ],
+   [
+    -7.5,
+    -24.5
+   ],
+   [
+    -9.0,
+    -26.5
+   ],
+   [
+    -17.5,
+    -26.5
+   ]
+  ],
+  "areaM2": 1423
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Blackstone",
+  "addr:housenumber": "222",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments",
+  "roof:shape": "flat",
+  "wikidata": "Q4923390"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q4923390",
+  "label": "Blackstone Apartments",
+  "description": "apartment complex in the United States",
+  "floors": [
+   4
+  ],
+  "year": "1927",
+  "images": [
+   "Blackstone Apartments.JPG"
+  ],
+  "commonsCategory": "Blackstone Apartments, Seattle",
+  "enwiki": "Blackstone Apartments"
+ },
+ "wikipedia": {
+  "title": "Blackstone Apartments",
+  "infoboxImage": "Blackstone Apartments.JPG",
+  "infobox": {
+   "architect": "J.S. Long",
+   "architecture_firm": "| structural_engineer =",
+   "architectural_style": "Classic Revival",
+   "floor_count": "4",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| other_dimensions =",
+   "completion_date": "1927"
+  },
+  "lead": "The Blackstone Apartments are located at 222 Summit Ave East in the Capitol Hill neighborhood of Seattle, Washington, United States. The apartment complex was designed and owned by J.S. Long and built by the Long Building Company in 1927. The Long Building Company was known for designing and building many of the Bungalow-style homes, particularly in the First Hill neighborhood of Seattle under the guidance of Stanley Long. The building consists of 26 units with a mixture of 2-, 3-, 4-, and 6-room suites; it has a brick exterior with a great deal of mahogany woodwork in the interiors and built-ins throughout the units, and was originally fitted with Monarch electric stoves and Frigidaires. The complex was \"regarded as one of the most modern units of its kind in the city\" when it was completed.",
+  "sections": {
+   "1920s Seattle Architecture": "The 1920s in Seattle saw a change in the style of popular architecture. Inspired by the newness of the country, Seattle architects had expressed freedom in their architectural creations. By this time people's interest in the Arts and Crafts Movement, seen in the popular residential bungalow designs in the early 20th century, was beginning to decline. Design now turned to an eclectic-historic combination, particularly of the Classical Revival and English Revival styles. The Blackstone particularly reflects this turn, combining Classical design elements with modern technology.",
+   "Architect/Owner": "Not much is known about the complex's designer and original owner, J.S. Long. He was a designer for the Long Building Company, particularly of their Arts and Crafts style bungalows, some of which were featured in The Craftsman magazine. The Sears Catalog Home \"The Ashmore,\" available between 1916 and 1922, is believed to have been based on one of J.S. Long and the Long Building Company's Seattle bungalow designs.\nJ. S. Long is Stanley Long, as Stanley's obituary on the HistoryLink article regarding him reads \"...he leaves wife Blanche\". The 1923 Seattle directory shows that J. S. was married to Blanche. There is no listing for a Stanley, and only J. S. is listed as owner in directories."
+  }
+ },
+ "heights": {
+  "layout": 12.0
+ }
+}

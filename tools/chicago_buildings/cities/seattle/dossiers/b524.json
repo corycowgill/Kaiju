@@ -1,0 +1,63 @@
+{
+ "building": "b524",
+ "name": "Hana",
+ "osmRef": "way/693639210",
+ "layout": {
+  "xz": [
+   237.3,
+   158.1
+  ],
+  "heightM": 23.5,
+  "levels": 7,
+  "heightSource": "osm:height",
+  "footprint": [
+   [
+    -18.0,
+    -26.0
+   ],
+   [
+    -18.5,
+    26.0
+   ],
+   [
+    18.5,
+    26.0
+   ],
+   [
+    18.5,
+    6.0
+   ],
+   [
+    -2.0,
+    6.0
+   ],
+   [
+    -2.0,
+    -6.0
+   ],
+   [
+    18.5,
+    -6.0
+   ],
+   [
+    18.5,
+    -26.0
+   ]
+  ],
+  "areaM2": 1665
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hana",
+  "addr:housenumber": "101",
+  "addr:street": "6th",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "2019"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.5
+ }
+}

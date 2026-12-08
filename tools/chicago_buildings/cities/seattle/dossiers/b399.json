@@ -1,0 +1,85 @@
+{
+ "building": "b399",
+ "name": "Central Building",
+ "osmRef": "way/232088568",
+ "layout": {
+  "xz": [
+   147.2,
+   85.1
+  ],
+  "heightM": 27.0,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    5.0,
+    41.0
+   ],
+   [
+    34.5,
+    23.0
+   ],
+   [
+    -4.0,
+    -41.5
+   ],
+   [
+    -34.5,
+    -23.5
+   ],
+   [
+    -20.0,
+    0.0
+   ],
+   [
+    -18.5,
+    -1.0
+   ]
+  ],
+  "areaM2": 2590
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Central Building",
+  "addr:housenumber": "810",
+  "addr:street": "3rd Avenue",
+  "building": "yes",
+  "building:levels": "9",
+  "start_date": "1907",
+  "wikidata": "Q115916440"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q115916440",
+  "label": "Central Building",
+  "description": "office building in Seattle, Washington, United States",
+  "year": "1907",
+  "images": [
+   "Central Building, Seattle, ca 1917 (MOHAI 2260).jpg"
+  ],
+  "commonsCategory": "Central Building, Seattle",
+  "enwiki": "Central Building (Seattle)"
+ },
+ "wikipedia": {
+  "title": "Central Building (Seattle)",
+  "infoboxImage": "Seattle_-_Central_Building_04.jpg",
+  "infobox": {
+   "architect": "Charles Ronald Aldrich",
+   "architecture_firm": "| developer =",
+   "architectural_style": "| classification =",
+   "floor_count": "| floor_area =",
+   "roof": "| top_floor =",
+   "antenna_spire": "| roof =",
+   "top_floor": "| observatory =",
+   "material": "| size ="
+  },
+  "lead": "The Central Building is a historic building at 810 3rd Avenue in downtown Seattle, in the U.S. state of Washington.",
+  "sections": {
+   "Design": "Charles Ronald Aldrich designed the building following the 1906 San Francisco earthquake. It has a facade apparently made of granite, but the structure is actually terra cotta."
+  }
+ },
+ "heights": {
+  "layout": 27.0
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "building": "b492",
+ "name": "Astro Apartments",
+ "osmRef": "way/513506764",
+ "layout": {
+  "xz": [
+   -199.9,
+   -290.0
+  ],
+  "heightM": 24.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -5.0,
+    -5.0
+   ],
+   [
+    -18.0,
+    -5.0
+   ],
+   [
+    -18.5,
+    55.0
+   ],
+   [
+    -5.0,
+    55.0
+   ],
+   [
+    -5.0,
+    53.0
+   ],
+   [
+    -1.0,
+    53.0
+   ],
+   [
+    -1.0,
+    57.0
+   ],
+   [
+    18.0,
+    57.0
+   ],
+   [
+    18.0,
+    31.5
+   ],
+   [
+    4.0,
+    31.5
+   ],
+   [
+    4.5,
+    12.5
+   ],
+   [
+    18.0,
+    12.5
+   ],
+   [
+    18.5,
+    -57.0
+   ],
+   [
+    -0.5,
+    -57.5
+   ],
+   [
+    -0.5,
+    -53.5
+   ],
+   [
+    -18.0,
+    -54.5
+   ],
+   [
+    -18.0,
+    -31.5
+   ],
+   [
+    -4.5,
+    -31.5
+   ]
+  ],
+  "areaM2": 3434
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Astro Apartments",
+  "addr:housenumber": "315",
+  "addr:street": "1st Avenue North",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "2015",
+  "website": "https://www.astroseattle.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.5
+ }
+}

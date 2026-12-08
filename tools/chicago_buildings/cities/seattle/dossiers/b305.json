@@ -1,0 +1,87 @@
+{
+ "building": "b305",
+ "name": "The Paramount Hotel",
+ "osmRef": "way/232076569",
+ "layout": {
+  "xz": [
+   133.5,
+   -102.3
+  ],
+  "heightM": 31.0,
+  "levels": 9,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -20.5,
+    1.5
+   ],
+   [
+    -10.5,
+    17.5
+   ],
+   [
+    9.5,
+    5.0
+   ],
+   [
+    11.0,
+    8.0
+   ],
+   [
+    17.5,
+    4.0
+   ],
+   [
+    16.0,
+    1.0
+   ],
+   [
+    20.0,
+    -1.5
+   ],
+   [
+    10.5,
+    -17.5
+   ],
+   [
+    3.5,
+    -13.5
+   ],
+   [
+    2.0,
+    -16.0
+   ],
+   [
+    -6.0,
+    -11.0
+   ],
+   [
+    -4.5,
+    -8.5
+   ]
+  ],
+  "areaM2": 734
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Paramount Hotel",
+  "addr:housenumber": "724",
+  "addr:street": "Pine Street",
+  "building": "hotel",
+  "building:levels": "11",
+  "start_date": "1996",
+  "wikidata": "Q111393864",
+  "website": "https://www.paramounthotelseattle.com/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393864",
+  "label": "The Paramount Hotel",
+  "description": "hotel in Seattle, United States"
+ },
+ "heights": {
+  "layout": 31.0
+ }
+}

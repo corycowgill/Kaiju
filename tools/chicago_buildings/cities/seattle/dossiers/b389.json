@@ -1,0 +1,48 @@
+{
+ "building": "b389",
+ "name": "The Cornelius Apartments",
+ "osmRef": "way/223926983",
+ "layout": {
+  "xz": [
+   -15.2,
+   -128.9
+  ],
+  "heightM": 27.0,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -24.5,
+    0.5
+   ],
+   [
+    2.5,
+    25.5
+   ],
+   [
+    25.5,
+    0.5
+   ],
+   [
+    -2.5,
+    -25.5
+   ]
+  ],
+  "areaM2": 1275
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Cornelius Apartments",
+  "addr:housenumber": "306",
+  "addr:street": "Blanchard Street",
+  "building": "apartments",
+  "building:levels": "9",
+  "start_date": "1925",
+  "website": "http://thecornelius.mgproperties.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 27.0
+ }
+}

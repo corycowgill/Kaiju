@@ -1,0 +1,82 @@
+{
+ "building": "b153",
+ "name": "1800 Ninth",
+ "osmRef": "way/223937051",
+ "layout": {
+  "xz": [
+   138.8,
+   -150.4
+  ],
+  "heightM": 63.0,
+  "levels": 17,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -29.0,
+    -7.5
+   ],
+   [
+    -23.0,
+    -2.0
+   ],
+   [
+    -25.0,
+    2.0
+   ],
+   [
+    2.5,
+    26.0
+   ],
+   [
+    5.5,
+    23.5
+   ],
+   [
+    11.0,
+    28.0
+   ],
+   [
+    29.0,
+    7.5
+   ],
+   [
+    24.0,
+    2.5
+   ],
+   [
+    25.5,
+    -1.0
+   ],
+   [
+    -2.0,
+    -25.0
+   ],
+   [
+    -5.0,
+    -22.5
+   ],
+   [
+    -11.5,
+    -28.0
+   ]
+  ],
+  "areaM2": 1772
+ },
+ "podiums": [
+  "b622",
+  "b623"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "1800 Ninth",
+  "addr:housenumber": "1800",
+  "addr:street": "9th Avenue",
+  "building": "office",
+  "building:levels": "16",
+  "start_date": "1990"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 63.0
+ }
+}

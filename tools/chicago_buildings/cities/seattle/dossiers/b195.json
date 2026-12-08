@@ -1,0 +1,98 @@
+{
+ "building": "b195",
+ "name": "Parkview",
+ "osmRef": "way/236755638",
+ "layout": {
+  "xz": [
+   248.8,
+   -48.5
+  ],
+  "heightM": 49.0,
+  "levels": 14,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -11.0,
+    7.0
+   ],
+   [
+    -6.5,
+    12.0
+   ],
+   [
+    -7.5,
+    12.5
+   ],
+   [
+    -4.5,
+    17.5
+   ],
+   [
+    9.5,
+    10.5
+   ],
+   [
+    3.5,
+    0.5
+   ],
+   [
+    10.0,
+    -2.5
+   ],
+   [
+    5.0,
+    -11.0
+   ],
+   [
+    7.5,
+    -13.0
+   ],
+   [
+    5.0,
+    -17.0
+   ],
+   [
+    -15.0,
+    -7.5
+   ],
+   [
+    -13.5,
+    -5.5
+   ],
+   [
+    -17.5,
+    -3.0
+   ],
+   [
+    -12.5,
+    2.0
+   ],
+   [
+    -14.0,
+    3.0
+   ],
+   [
+    -13.0,
+    5.0
+   ],
+   [
+    -11.5,
+    4.0
+   ]
+  ],
+  "areaM2": 533
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Parkview",
+  "addr:housenumber": "1101",
+  "addr:street": "Seneca Street",
+  "building": "apartments",
+  "start_date": "1981"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 49.0
+ }
+}

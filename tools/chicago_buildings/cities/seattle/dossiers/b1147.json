@@ -1,0 +1,43 @@
+{
+ "building": "b1147",
+ "name": "Olympic Arms",
+ "osmRef": "way/231753758",
+ "layout": {
+  "xz": [
+   -256.6,
+   -400.8
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -8.5,
+    -12.5
+   ],
+   [
+    -8.5,
+    11.5
+   ],
+   [
+    9.5,
+    11.5
+   ],
+   [
+    9.5,
+    -12.5
+   ]
+  ],
+  "areaM2": 432
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Olympic Arms",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.5
+ }
+}

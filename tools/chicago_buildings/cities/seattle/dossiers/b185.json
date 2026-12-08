@@ -1,0 +1,144 @@
+{
+ "building": "b185",
+ "name": "Olympic Tower",
+ "osmRef": "way/232079590",
+ "layout": {
+  "xz": [
+   53.8,
+   -42.8
+  ],
+  "heightM": 51.0,
+  "levels": 14,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    15.5,
+    0.0
+   ],
+   [
+    6.5,
+    -14.5
+   ],
+   [
+    -16.0,
+    -0.5
+   ],
+   [
+    -6.5,
+    15.0
+   ]
+  ],
+  "areaM2": 468
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Olympic Tower",
+  "addr:housenumber": "217",
+  "addr:street": "Pine Street",
+  "building": "yes",
+  "building:levels": "3",
+  "start_date": "1929",
+  "wikidata": "Q7889143",
+  "wikipedia": "en:United Shopping Tower"
+ },
+ "parts": [
+  {
+   "osm": "way/421508939",
+   "poly": [
+    [
+     -6.52,
+     15.25
+    ],
+    [
+     16.12,
+     1.31
+    ],
+    [
+     6.5,
+     -14.22
+    ],
+    [
+     -16.14,
+     -0.28
+    ]
+   ],
+   "top": 46.8,
+   "min": 0.0,
+   "areaM2": 486
+  },
+  {
+   "osm": "way/232079590",
+   "poly": [
+    [
+     1.9,
+     28.83
+    ],
+    [
+     -6.52,
+     15.25
+    ],
+    [
+     -16.14,
+     -0.28
+    ],
+    [
+     6.5,
+     -14.22
+    ],
+    [
+     11.57,
+     -17.35
+    ],
+    [
+     29.61,
+     11.76
+    ],
+    [
+     20.75,
+     17.22
+    ],
+    [
+     6.53,
+     25.98
+    ]
+   ],
+   "top": 10.8,
+   "min": 0.0,
+   "areaM2": 1115,
+   "name": "Olympic Tower"
+  }
+ ],
+ "partsCoverage": 3.42,
+ "partsTopM": 46.8,
+ "wikidata": {
+  "id": "Q7889143",
+  "label": "United Shopping Tower",
+  "description": null,
+  "year": "1929",
+  "style": [
+   "Art Deco architecture"
+  ],
+  "images": [
+   "Seattle - Olympic Tower 01.jpg"
+  ],
+  "commonsCategory": "Olympic Tower, Seattle",
+  "enwiki": "United Shopping Tower"
+ },
+ "wikipedia": {
+  "title": "United Shopping Tower",
+  "infoboxImage": "Seattle - Olympic Tower 01.jpg",
+  "infobox": {
+   "architect": "Henry Bittman"
+  },
+  "lead": " then the Northwestern Mutual Insurance Building, and later, the Olympic Savings Tower, is a historic 12-story office tower located in Seattle, Washington and listed on the National Register of Historic Places. It was originally built in 1929 at the Southwest corner of Third Avenue and Pine Street for the United Pacific Corporation under the control of Seattle investment firm Drumheller, Ehrlichman and White. It was designed by Henry Bittman who also designed additions to the building in 1939.\nThe building consists of a ten-story reinforced concrete and terra cotta tower setback from 3rd Avenue but flush with Pine Street, on top of a three-story (originally two-story) base that fills the lot. A large part of the facade consists of large windows bringing natural light into almost every interior space. It was reported at the time of construction that the shopping tower had more glass in proportion to its size than any other building in Seattle.\nThe building's original purpose was to house retail tenants, one per floor with a tea room on the tenth floor. The building was an early incarnation of the indoor shopping center and the only of its kind in the Pacific Northwest. Also in the original plans, grass was to be planted on the roof of the second floor for a putting green owned by a sporting goods store on the third floor (the base of the tower). By the end of 1932 the vertical retail concept, already hobbled by the onset of the Great Depression, proved to be a failure and the building was converted into offices for the Northwestern Mutual Insurance Company. It later housed the headquarters for the Olympic Savings Bank, after whose closure in 1994 was sold to private investors and converted into office space. The building became a City of Seattle Landmark on May 18, 1987.",
+  "sections": {
+   "Building opens to public": "The grand opening of the Bargain Basement on October 26, 1929 also marked the unofficial opening of the Shopping tower, though still not fully completed. With several more tenants secured it officially opened to the public on November 2, 1929. The lobby of the building, on Pine Street, was decorated with marble and mahogany trimming and featured display cases for the various retail tenants to display their wares. Two high-speed, micro-leveling, signal controlling Otis elevators that served the building were also decorated with marble and bronze. A unique feature of the building at the time was the inclusion of a rooftop garden:\nLater in 1929, radio station KPBC, the predecessor to KIRO, opened a new studio in the building. The renamed station would move to the Cobb Building in 1935.",
+   "Northwestern Mutual Insurance Building": "While a novel concept at first, the Great Depression soon revealed that the vertical shopping concept was not good for businesses trying to make themselves as accessible as possible to what few people were still freely spending money. In December 1932, the Northwestern Mutual Fire Association, the nation's biggest fire insurance company at the time, signed a ten-year lease with the Gottstein Estate for the majority of the vacated space in the building and renamed it the Northwestern Mutual Insurance Building. In February 1933, following $40,000 in renovations including remodeling the lobby and the addition of a new scientific sprinkler system, the company moved their offices from the Central Building in the financial district to the former shopping tower where they would occupy the basement, 2nd, 3rd, 10th, 11th and 12th floors. Remaining retail tenants occupying the basement and second floors were forced to vacate.\nThe original plans for the building had called for a mast consisting of a ten foot copper base on a concrete pedestal holding a tall pole surmounted by a zinc ball 16-inches in diameter. A mast wasn't built until 1937 and of a heavier design than originally intended. From late 1939 to early 1940, the spire was used as a light-up \"thermometer\" to gauge the progress of Seattle's Community Campaign fund. The lighting was divided into six sections each representing $100,000 donated to the fund and another section would light up each time a goal was met. The airway bea"
+  }
+ },
+ "heights": {
+  "layout": 51.0,
+  "parts": 46.8
+ }
+}

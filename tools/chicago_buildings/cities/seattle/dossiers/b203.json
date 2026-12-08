@@ -1,0 +1,52 @@
+{
+ "building": "b203",
+ "name": "",
+ "osmRef": "way/231753232",
+ "layout": {
+  "xz": [
+   -139.7,
+   -430.0
+  ],
+  "heightM": 47.0,
+  "levels": 13,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    6.5,
+    -5.5
+   ],
+   [
+    -3.0,
+    -6.0
+   ],
+   [
+    -3.0,
+    -4.5
+   ],
+   [
+    -6.0,
+    -4.5
+   ],
+   [
+    -6.0,
+    5.5
+   ],
+   [
+    6.5,
+    6.5
+   ]
+  ],
+  "areaM2": 143
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "219",
+  "addr:street": "Ward Street",
+  "building": "house"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

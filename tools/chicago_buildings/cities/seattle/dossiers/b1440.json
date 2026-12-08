@@ -1,0 +1,66 @@
+{
+ "building": "b1440",
+ "name": "Bamberg",
+ "osmRef": "way/206082292",
+ "layout": {
+  "xz": [
+   252.4,
+   -372.9
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "osm:height+sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -17.0,
+    -12.0
+   ],
+   [
+    -18.0,
+    12.0
+   ],
+   [
+    18.0,
+    9.5
+   ],
+   [
+    18.0,
+    -1.0
+   ],
+   [
+    7.5,
+    -2.0
+   ],
+   [
+    2.5,
+    -1.0
+   ],
+   [
+    2.5,
+    2.0
+   ],
+   [
+    0.5,
+    2.5
+   ],
+   [
+    -1.0,
+    -12.0
+   ]
+  ],
+  "areaM2": 605
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bamberg",
+  "addr:housenumber": "416",
+  "addr:street": "East Roy Street",
+  "building": "apartments",
+  "architect": "John Corrigan"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.0
+ }
+}

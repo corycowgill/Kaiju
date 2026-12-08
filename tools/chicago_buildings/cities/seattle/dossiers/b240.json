@@ -1,0 +1,41 @@
+{
+ "building": "b240",
+ "name": "Chancery Place Apartments",
+ "osmRef": "",
+ "layout": {
+  "xz": [
+   240.9,
+   9.1
+  ],
+  "heightM": 40.5,
+  "levels": 11,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -14.0,
+    -8.5
+   ],
+   [
+    1.5,
+    16.5
+   ],
+   [
+    14.0,
+    8.5
+   ],
+   [
+    -1.0,
+    -16.5
+   ]
+  ],
+  "areaM2": 441
+ },
+ "podiums": [
+  "b921"
+ ],
+ "osm": {},
+ "parts": [],
+ "heights": {
+  "layout": 40.5
+ }
+}

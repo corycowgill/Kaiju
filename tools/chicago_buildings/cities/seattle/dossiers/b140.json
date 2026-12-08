@@ -1,0 +1,63 @@
+{
+ "building": "b140",
+ "name": "",
+ "osmRef": "way/232080846",
+ "layout": {
+  "xz": [
+   118.3,
+   36.7
+  ],
+  "heightM": 70.0,
+  "levels": 19,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -36.5,
+    -20.0
+   ],
+   [
+    3.0,
+    41.0
+   ],
+   [
+    31.5,
+    23.5
+   ],
+   [
+    19.0,
+    3.0
+   ],
+   [
+    24.5,
+    0.0
+   ],
+   [
+    23.0,
+    -2.5
+   ],
+   [
+    17.5,
+    1.0
+   ],
+   [
+    -6.5,
+    -38.5
+   ]
+  ],
+  "areaM2": 2510
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "1122",
+  "addr:street": "3rd Avenue",
+  "building": "service",
+  "building:levels": "13",
+  "start_date": "1955",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 70.0
+ }
+}

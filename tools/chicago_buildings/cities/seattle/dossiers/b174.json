@@ -1,0 +1,53 @@
+{
+ "building": "b174",
+ "name": "Warwick Seattle Hotel",
+ "osmRef": "way/185786800",
+ "layout": {
+  "xz": [
+   24.6,
+   -120.6
+  ],
+  "heightM": 54.0,
+  "levels": 15,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    17.5,
+    -5.5
+   ],
+   [
+    3.5,
+    -19.5
+   ],
+   [
+    -18.5,
+    6.0
+   ],
+   [
+    -3.5,
+    19.0
+   ]
+  ],
+  "areaM2": 653
+ },
+ "podiums": [
+  "b809",
+  "b810",
+  "b811"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Warwick Seattle Hotel",
+  "addr:housenumber": "401",
+  "addr:street": "Lenora Street",
+  "building": "yes",
+  "building:levels": "19",
+  "start_date": "1981",
+  "website": "https://warwickhotels.com/seattle/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 54.0
+ }
+}

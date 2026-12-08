@@ -1,0 +1,80 @@
+{
+ "building": "b787",
+ "name": "Verve",
+ "osmRef": "way/233927968",
+ "layout": {
+  "xz": [
+   -88.3,
+   -219.5
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    6.5,
+    28.5
+   ],
+   [
+    28.0,
+    3.5
+   ],
+   [
+    8.5,
+    -15.0
+   ],
+   [
+    5.0,
+    -11.0
+   ],
+   [
+    1.5,
+    -13.5
+   ],
+   [
+    -4.0,
+    -7.5
+   ],
+   [
+    -8.0,
+    -11.0
+   ],
+   [
+    -12.0,
+    -6.5
+   ],
+   [
+    -19.5,
+    -13.0
+   ],
+   [
+    -24.0,
+    -7.5
+   ],
+   [
+    -15.0,
+    0.5
+   ],
+   [
+    -19.0,
+    5.5
+   ]
+  ],
+  "areaM2": 1184
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Verve",
+  "addr:housenumber": "2720",
+  "addr:street": "4th Avenue",
+  "building": "apartments",
+  "building:levels": "14",
+  "start_date": "2015",
+  "website": "https://www.liveatverve.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

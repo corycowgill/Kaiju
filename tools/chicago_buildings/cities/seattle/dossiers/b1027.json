@@ -1,0 +1,55 @@
+{
+ "building": "b1027",
+ "name": "Hadley House Cooperative",
+ "osmRef": "way/231753846",
+ "layout": {
+  "xz": [
+   -257.1,
+   -421.7
+  ],
+  "heightM": 15.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -9.5,
+    -17.0
+   ],
+   [
+    -9.5,
+    -8.0
+   ],
+   [
+    -7.5,
+    -8.0
+   ],
+   [
+    -7.5,
+    17.5
+   ],
+   [
+    9.5,
+    17.5
+   ],
+   [
+    9.5,
+    -17.0
+   ]
+  ],
+  "areaM2": 604
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hadley House Cooperative",
+  "addr:housenumber": "919",
+  "addr:street": "2nd Avenue West",
+  "building": "apartments",
+  "building:levels": "7",
+  "building:material": "cement_block"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.0
+ }
+}

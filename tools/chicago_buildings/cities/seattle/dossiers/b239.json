@@ -1,0 +1,69 @@
+{
+ "building": "b239",
+ "name": "Melbourne Tower",
+ "osmRef": "way/173339734",
+ "layout": {
+  "xz": [
+   62.7,
+   -29.6
+  ],
+  "heightM": 41.0,
+  "levels": 11,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -16.0,
+    5.0
+   ],
+   [
+    -1.0,
+    -2.5
+   ],
+   [
+    1.5,
+    3.0
+   ],
+   [
+    -12.0,
+    11.0
+   ],
+   [
+    -4.0,
+    23.5
+   ],
+   [
+    23.0,
+    7.0
+   ],
+   [
+    4.0,
+    -23.5
+   ],
+   [
+    -23.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 1031
+ },
+ "podiums": [
+  "b804",
+  "b805"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Melbourne Tower",
+  "addr:housenumber": "1511",
+  "addr:street": "3rd Avenue",
+  "building": "office",
+  "height": "51",
+  "building:levels": "11",
+  "start_date": "1927",
+  "website": "https://www.melbournetower.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 41.0,
+  "osm": 51.0
+ }
+}

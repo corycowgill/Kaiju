@@ -1,0 +1,119 @@
+{
+ "building": "b288",
+ "name": "Broderick Building",
+ "osmRef": "way/140628855",
+ "layout": {
+  "xz": [
+   140.2,
+   133.2
+  ],
+  "heightM": 33.0,
+  "levels": 9,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -34.0,
+    -22.5
+   ],
+   [
+    5.0,
+    40.0
+   ],
+   [
+    33.5,
+    22.0
+   ],
+   [
+    -6.0,
+    -39.0
+   ]
+  ],
+  "areaM2": 2422
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Broderick Building",
+  "old_name": "Baily Building",
+  "addr:housenumber": "623",
+  "addr:street": "2nd Avenue",
+  "building": "yes",
+  "height": "29",
+  "building:levels": "7",
+  "start_date": "1892",
+  "architect": "Saunders and Houghton Partnership",
+  "building:architecture": "neo-romanesque"
+ },
+ "parts": [
+  {
+   "osm": "way/457997478",
+   "poly": [
+    [
+     -32.52,
+     -20.54
+    ],
+    [
+     -9.04,
+     -35.04
+    ],
+    [
+     4.82,
+     -12.71
+    ],
+    [
+     -18.52,
+     1.7
+    ],
+    [
+     -22.98,
+     -5.47
+    ],
+    [
+     -22.08,
+     -6.03
+    ],
+    [
+     -26.16,
+     -12.61
+    ],
+    [
+     -27.19,
+     -11.97
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 714
+  },
+  {
+   "osm": "way/457997479",
+   "poly": [
+    [
+     -12.98,
+     -22.66
+    ],
+    [
+     -8.16,
+     -15.09
+    ],
+    [
+     -2.41,
+     -18.74
+    ],
+    [
+     -7.24,
+     -26.3
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 61
+  }
+ ],
+ "partsCoverage": 0.32,
+ "partsTopM": null,
+ "heights": {
+  "layout": 33.0,
+  "osm": 29.0
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "building": "b969",
+ "name": "Mission Inn",
+ "osmRef": "way/206051295",
+ "layout": {
+  "xz": [
+   281.9,
+   -201.6
+  ],
+  "heightM": 15.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    3.5,
+    3.5
+   ],
+   [
+    14.0,
+    3.5
+   ],
+   [
+    14.0,
+    -11.5
+   ],
+   [
+    -6.0,
+    -11.5
+   ],
+   [
+    -6.5,
+    -9.5
+   ],
+   [
+    -14.0,
+    -9.0
+   ],
+   [
+    -14.0,
+    12.0
+   ],
+   [
+    -6.5,
+    12.0
+   ],
+   [
+    -6.5,
+    -0.5
+   ],
+   [
+    3.5,
+    -1.0
+   ]
+  ],
+  "areaM2": 424
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Mission Inn",
+  "addr:housenumber": "1743",
+  "addr:street": "Boylston Avenue",
+  "building": "apartments",
+  "building:levels": "4",
+  "start_date": "1926",
+  "architect": "Max A van House",
+  "building:colour": "lightgoldenrodyellow",
+  "building:material": "plaster"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 15.5
+ }
+}

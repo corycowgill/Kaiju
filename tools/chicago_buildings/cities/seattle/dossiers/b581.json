@@ -1,0 +1,102 @@
+{
+ "building": "b581",
+ "name": "Pat Williams Apartments",
+ "osmRef": "way/231664165",
+ "layout": {
+  "xz": [
+   157.3,
+   -262.4
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -8.5,
+    12.0
+   ],
+   [
+    -8.5,
+    7.5
+   ],
+   [
+    8.5,
+    7.5
+   ],
+   [
+    8.5,
+    12.5
+   ],
+   [
+    17.0,
+    12.0
+   ],
+   [
+    17.0,
+    -12.5
+   ],
+   [
+    10.5,
+    -12.5
+   ],
+   [
+    9.0,
+    -10.5
+   ],
+   [
+    9.0,
+    -12.5
+   ],
+   [
+    6.0,
+    -12.5
+   ],
+   [
+    6.0,
+    -8.5
+   ],
+   [
+    -2.5,
+    -8.5
+   ],
+   [
+    -2.5,
+    -12.0
+   ],
+   [
+    -9.0,
+    -12.0
+   ],
+   [
+    -10.5,
+    -10.5
+   ],
+   [
+    -10.5,
+    -12.0
+   ],
+   [
+    -17.0,
+    -12.0
+   ],
+   [
+    -17.0,
+    12.5
+   ]
+  ],
+  "areaM2": 717
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Pat Williams Apartments",
+  "addr:housenumber": "219",
+  "addr:street": "Pontius Avenue North",
+  "building": "apartments",
+  "building:levels": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.0
+ }
+}

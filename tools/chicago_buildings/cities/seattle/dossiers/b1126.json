@@ -1,0 +1,140 @@
+{
+ "building": "b1126",
+ "name": "Holiday Inn Express & Suites Seattle Downtown - Lake Union",
+ "osmRef": "way/217604429",
+ "layout": {
+  "xz": [
+   -4.5,
+   -262.6
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground merged x3 (area-weighted)",
+  "footprint": [
+   [
+    -15.5,
+    34.5
+   ],
+   [
+    -9.5,
+    35.5
+   ],
+   [
+    -10.0,
+    55.0
+   ],
+   [
+    14.5,
+    55.0
+   ],
+   [
+    15.0,
+    14.5
+   ],
+   [
+    0.5,
+    15.5
+   ],
+   [
+    -4.5,
+    12.0
+   ],
+   [
+    -4.0,
+    9.5
+   ],
+   [
+    0.5,
+    8.0
+   ],
+   [
+    12.0,
+    8.0
+   ],
+   [
+    13.0,
+    6.5
+   ],
+   [
+    12.0,
+    -11.0
+   ],
+   [
+    1.0,
+    -11.0
+   ],
+   [
+    -1.5,
+    -13.5
+   ],
+   [
+    0.5,
+    -15.5
+   ],
+   [
+    15.0,
+    -14.5
+   ],
+   [
+    16.0,
+    -16.0
+   ],
+   [
+    15.5,
+    -55.0
+   ],
+   [
+    -15.5,
+    -55.0
+   ],
+   [
+    -15.5,
+    -4.0
+   ],
+   [
+    -12.0,
+    -2.5
+   ],
+   [
+    -12.5,
+    0.5
+   ],
+   [
+    -15.5,
+    1.0
+   ],
+   [
+    -15.5,
+    9.0
+   ],
+   [
+    -8.5,
+    11.0
+   ],
+   [
+    -9.5,
+    13.5
+   ],
+   [
+    -15.5,
+    14.0
+   ]
+  ],
+  "areaM2": 2987
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Holiday Inn Express & Suites Seattle Downtown - Lake Union",
+  "addr:housenumber": "211",
+  "addr:street": "Dexter Avenue North",
+  "building": "yes",
+  "start_date": "2000",
+  "website": "https://www.ihg.com/holidayinnexpress/hotels/us/en/seattle/seasc/hoteldetail",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

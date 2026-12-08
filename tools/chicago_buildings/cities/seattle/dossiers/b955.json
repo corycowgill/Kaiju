@@ -1,0 +1,62 @@
+{
+ "building": "b955",
+ "name": "Fred Rogers Building",
+ "osmRef": "way/231664154",
+ "layout": {
+  "xz": [
+   85.5,
+   -262.1
+  ],
+  "heightM": 16.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -13.5,
+    -55.0
+   ],
+   [
+    -13.0,
+    0.5
+   ],
+   [
+    -14.5,
+    0.0
+   ],
+   [
+    -15.5,
+    55.0
+   ],
+   [
+    15.5,
+    55.0
+   ],
+   [
+    15.5,
+    0.5
+   ],
+   [
+    12.5,
+    0.0
+   ],
+   [
+    12.5,
+    -55.0
+   ]
+  ],
+  "areaM2": 3093
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Fred Rogers Building",
+  "addr:housenumber": "200",
+  "addr:street": "Terry Avenue North",
+  "building": "yes",
+  "start_date": "1954"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0
+ }
+}

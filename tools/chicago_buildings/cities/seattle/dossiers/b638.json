@@ -1,0 +1,90 @@
+{
+ "building": "b638",
+ "name": "Metropolitan Park Apartments",
+ "osmRef": "way/235384833",
+ "layout": {
+  "xz": [
+   252.7,
+   173.6
+  ],
+  "heightM": 21.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -39.5,
+    -9.0
+   ],
+   [
+    -39.5,
+    9.0
+   ],
+   [
+    27.0,
+    8.5
+   ],
+   [
+    27.0,
+    10.5
+   ],
+   [
+    34.0,
+    10.5
+   ],
+   [
+    34.0,
+    8.5
+   ],
+   [
+    39.5,
+    7.0
+   ],
+   [
+    39.5,
+    -9.5
+   ],
+   [
+    13.5,
+    -10.5
+   ],
+   [
+    11.0,
+    -7.0
+   ],
+   [
+    11.0,
+    -9.5
+   ],
+   [
+    4.5,
+    -10.5
+   ],
+   [
+    -11.5,
+    -9.5
+   ],
+   [
+    -11.5,
+    -7.5
+   ],
+   [
+    -12.5,
+    -9.5
+   ]
+  ],
+  "areaM2": 1463
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Metropolitan Park Apartments",
+  "addr:housenumber": "601",
+  "addr:street": "South Washington Street",
+  "building": "yes",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 21.0
+ }
+}

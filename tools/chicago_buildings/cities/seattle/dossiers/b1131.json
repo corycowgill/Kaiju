@@ -1,0 +1,80 @@
+{
+ "building": "b1131",
+ "name": "Tuscany",
+ "osmRef": "way/236755624",
+ "layout": {
+  "xz": [
+   274.8,
+   -60.2
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "heuristic:neighbour-median+sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -34.0,
+    -21.5
+   ],
+   [
+    -18.5,
+    6.5
+   ],
+   [
+    -15.5,
+    6.0
+   ],
+   [
+    -12.5,
+    10.0
+   ],
+   [
+    -13.5,
+    12.0
+   ],
+   [
+    -6.5,
+    23.5
+   ],
+   [
+    14.5,
+    10.5
+   ],
+   [
+    16.5,
+    11.0
+   ],
+   [
+    16.0,
+    13.0
+   ],
+   [
+    -2.5,
+    25.0
+   ],
+   [
+    4.5,
+    39.5
+   ],
+   [
+    34.0,
+    20.5
+   ],
+   [
+    -2.5,
+    -41.0
+   ]
+  ],
+  "areaM2": 2530
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Tuscany",
+  "building": "apartments",
+  "start_date": "1928"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

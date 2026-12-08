@@ -1,0 +1,48 @@
+{
+ "building": "b184",
+ "name": "Hill7",
+ "osmRef": "way/223937042",
+ "layout": {
+  "xz": [
+   150.5,
+   -177.6
+  ],
+  "heightM": 51.0,
+  "levels": 14,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    40.0,
+    10.0
+   ],
+   [
+    -16.0,
+    -38.0
+   ],
+   [
+    -40.0,
+    -10.0
+   ],
+   [
+    15.5,
+    38.5
+   ]
+  ],
+  "areaM2": 2745
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hill7",
+  "addr:housenumber": "1099",
+  "addr:street": "Stewart Street",
+  "building": "apartments",
+  "building:levels": "11",
+  "start_date": "2015",
+  "website": "http://hill7seattle.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 51.0
+ }
+}

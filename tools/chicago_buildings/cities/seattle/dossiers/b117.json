@@ -1,0 +1,94 @@
+{
+ "building": "b117",
+ "name": "Exchange Building",
+ "osmRef": "way/240874270",
+ "layout": {
+  "xz": [
+   114.0,
+   101.0
+  ],
+  "heightM": 83.0,
+  "levels": 23,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -33.5,
+    -1.0
+   ],
+   [
+    -15.0,
+    30.0
+   ],
+   [
+    0.5,
+    20.5
+   ],
+   [
+    -8.5,
+    3.5
+   ],
+   [
+    21.5,
+    -14.0
+   ],
+   [
+    23.0,
+    -16.5
+   ],
+   [
+    15.0,
+    -29.5
+   ]
+  ],
+  "areaM2": 1295
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Exchange Building",
+  "addr:housenumber": "817",
+  "addr:street": "2nd Avenue",
+  "building": "commercial",
+  "building:levels": "23",
+  "start_date": "1930",
+  "building:architecture": "art_deco",
+  "building:material": "stone",
+  "wikidata": "Q5419564",
+  "wikipedia": "en:Exchange Building (Seattle)"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5419564",
+  "label": "Exchange Building",
+  "description": "Art Deco building in Seattle, Washington, U.S.",
+  "floors": [
+   23
+  ],
+  "year": "1930",
+  "architect": [
+   "John Graham & Company"
+  ],
+  "style": [
+   "Art Deco"
+  ],
+  "images": [
+   "Seattle - Exchange Building 01.jpg"
+  ],
+  "commonsCategory": "Exchange Building (Seattle)",
+  "enwiki": "Exchange Building (Seattle)"
+ },
+ "wikipedia": {
+  "title": "Exchange Building (Seattle)",
+  "infoboxImage": "Exchange Building, Seattle.jpg",
+  "infobox": {
+   "architect": "John Graham & AssociatesMithun Architects",
+   "floor_count": "23",
+   "top_floor": "| floor_count = 23",
+   "completion_date": "1930"
+  },
+  "lead": "The Exchange Building is a 23-story (275&nbsp;ft) Art Deco office building located in the central business district of Seattle, Washington. It was designed to house the Seattle Stock Exchange by John Graham & Associates and completed in 1930.\n\nJohn Graham, an English-born architect, also designed many other landmark Seattle buildings, including the downtown Frederick & Nelson (now Nordstrom), the downtown Bon Marché (now a Macy's), and the Dexter Horton Building.\n\nAt the time of its completion, the Exchange Building was the second-tallest reinforced concrete skyscraper in the United States. Early tenants included General Electric, Standard Oil, Edison Lamp Works, and Underwriters Laboratories. Later tenants included Pacific Northwest Bell and the Municipality of Metropolitan Seattle. As of 2016, major tenants include Slalom Consulting, Deloitte Digital, and Nuance Communications.\n\nLandmark status was awarded in April 20, 1990. The Exchange Building won the \"Office Building of the Year\" award from the Building Owners and Managers Associationin 2002.\n\n\nFile:Seattle - Exchange Building 01.jpg |Exchange Building, seen from across the street to the north on the grounds of the Henry M. Jackson Federal Building.\nFile:Exchange Building in Seattle from 4th & Marion (2015).jpg |View of the building's narrower side, from the east"
+ },
+ "heights": {
+  "layout": 83.0
+ }
+}

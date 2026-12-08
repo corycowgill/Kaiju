@@ -1,0 +1,66 @@
+{
+ "building": "b528",
+ "name": "The Local",
+ "osmRef": "way/667932174",
+ "layout": {
+  "xz": [
+   264.0,
+   -314.5
+  ],
+  "heightM": 23.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    -7.5
+   ],
+   [
+    -16.5,
+    8.5
+   ],
+   [
+    -7.0,
+    6.5
+   ],
+   [
+    -7.0,
+    5.0
+   ],
+   [
+    -1.5,
+    7.5
+   ],
+   [
+    11.0,
+    6.5
+   ],
+   [
+    11.0,
+    8.5
+   ],
+   [
+    18.0,
+    8.5
+   ],
+   [
+    18.0,
+    -8.0
+   ]
+  ],
+  "areaM2": 528
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Local",
+  "addr:housenumber": "422",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments",
+  "building:levels": "7"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.0
+ }
+}

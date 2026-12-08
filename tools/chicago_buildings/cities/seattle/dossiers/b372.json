@@ -1,0 +1,72 @@
+{
+ "building": "b372",
+ "name": "Times Square Building",
+ "osmRef": "way/223937026",
+ "layout": {
+  "xz": [
+   66.6,
+   -89.0
+  ],
+  "heightM": 27.5,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    13.0,
+    -34.0
+   ],
+   [
+    -31.5,
+    16.0
+   ],
+   [
+    -29.5,
+    19.5
+   ],
+   [
+    -28.0,
+    20.5
+   ],
+   [
+    31.5,
+    -16.0
+   ]
+  ],
+  "areaM2": 1062
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Times Square Building",
+  "building": "yes",
+  "building:levels": "6",
+  "start_date": "1916",
+  "wikidata": "Q7806556",
+  "wikipedia": "en:Times Square Building"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7806556",
+  "label": "Times Square Building",
+  "description": "Seattle, Washington, formerly known as Times Building and listed on the NRHP as that",
+  "style": [
+   "Beaux-Arts"
+  ],
+  "images": [
+   "Old Seattle Times Building 01.jpg"
+  ],
+  "commonsCategory": "Seattle Times Building (1916)",
+  "enwiki": "Times Square Building"
+ },
+ "wikipedia": {
+  "title": "Times Square Building",
+  "infoboxImage": "Times Square Building, Seattle.jpg",
+  "infobox": {
+   "architect": "Charles Bebb and Carl Freylinghausen Gould"
+  },
+  "lead": "The Times Square Building, formerly the Times Building, is a registered landmark building in Seattle, Washington. It was completed in 1916 and housed editorial operations of the Seattle Times newspaper, which was housed there until 1930. Located at 414 Olive Way, it is entirely surrounded by streets: 4th Avenue, Olive Way, Stewart Street and 5th Avenue. The building has a Beaux-Arts design and flatiron shape. It is five stories high.\n\nDesigned by the Seattle architects Bebb and Gould, the Times Square building was listed on the National Register of Historic Places in 1983 and was designated a city landmark in 1984."
+ },
+ "heights": {
+  "layout": 27.5
+ }
+}

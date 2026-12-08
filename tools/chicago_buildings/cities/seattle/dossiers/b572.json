@@ -1,0 +1,72 @@
+{
+ "building": "b572",
+ "name": "The Cedars",
+ "osmRef": "way/223918092",
+ "layout": {
+  "xz": [
+   -118.8,
+   -152.0
+  ],
+  "heightM": 22.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    19.0,
+    34.5
+   ],
+   [
+    39.5,
+    12.5
+   ],
+   [
+    11.0,
+    -11.5
+   ],
+   [
+    8.5,
+    -16.5
+   ],
+   [
+    5.0,
+    -17.0
+   ],
+   [
+    1.0,
+    -22.0
+   ],
+   [
+    -17.5,
+    -36.5
+   ],
+   [
+    -40.0,
+    -11.0
+   ],
+   [
+    -11.5,
+    14.0
+   ],
+   [
+    -8.5,
+    10.5
+   ]
+  ],
+  "areaM2": 2413
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Cedars",
+  "addr:housenumber": "2615",
+  "addr:street": "1st Avenue",
+  "building": "apartments",
+  "building:levels": "5",
+  "start_date": "1988",
+  "website": "http://thecedarsapts.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.5
+ }
+}

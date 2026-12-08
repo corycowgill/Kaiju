@@ -1,0 +1,66 @@
+{
+ "building": "b614",
+ "name": "Grand Central",
+ "osmRef": "way/140631769",
+ "layout": {
+  "xz": [
+   131.1,
+   178.9
+  ],
+  "heightM": 21.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    -35.5
+   ],
+   [
+    -17.5,
+    36.5
+   ],
+   [
+    17.0,
+    37.0
+   ],
+   [
+    17.0,
+    -37.0
+   ],
+   [
+    -15.0,
+    -37.0
+   ]
+  ],
+  "areaM2": 2542
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Grand Central",
+  "addr:housenumber": "107",
+  "addr:street": "Occidental Avenue South",
+  "building": "yes",
+  "building:levels": "4",
+  "start_date": "1890",
+  "building:architecture": "neo-romanesque",
+  "wikidata": "Q55091759"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q55091759",
+  "label": "Squire Latimer Building",
+  "description": "building in the Pioneer Square neighborhood of Seattle",
+  "year": "1890",
+  "style": [
+   "Richardsonian Romanesque"
+  ],
+  "images": [
+   "Seattle - Grand Central Hotel 03.jpg"
+  ],
+  "commonsCategory": "Squire Latimer Building"
+ },
+ "heights": {
+  "layout": 21.5
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "building": "b302",
+ "name": "Morrison Hotel",
+ "osmRef": "way/226321730",
+ "layout": {
+  "xz": [
+   166.6,
+   138.8
+  ],
+  "heightM": 31.5,
+  "levels": 9,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -5.5,
+    -41.5
+   ],
+   [
+    -34.0,
+    -24.0
+   ],
+   [
+    -14.5,
+    9.5
+   ],
+   [
+    6.5,
+    -3.5
+   ],
+   [
+    10.0,
+    2.0
+   ],
+   [
+    -11.0,
+    15.5
+   ],
+   [
+    -5.0,
+    25.5
+   ],
+   [
+    16.0,
+    12.5
+   ],
+   [
+    20.0,
+    18.0
+   ],
+   [
+    -1.5,
+    31.5
+   ],
+   [
+    5.0,
+    41.5
+   ],
+   [
+    34.5,
+    23.5
+   ]
+  ],
+  "areaM2": 2276
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Morrison Hotel",
+  "alt_name": "The Morrison",
+  "addr:housenumber": "509",
+  "addr:street": "3rd Avenue",
+  "building": "yes",
+  "building:levels": "8",
+  "start_date": "1908"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 31.5
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "building": "b550",
+ "name": "Taylor Edwards Building",
+ "osmRef": "way/164258069",
+ "layout": {
+  "xz": [
+   132.2,
+   420.6
+  ],
+  "heightM": 23.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    23.5,
+    -9.5
+   ],
+   [
+    -24.0,
+    -10.0
+   ],
+   [
+    -24.0,
+    10.0
+   ],
+   [
+    24.0,
+    9.0
+   ]
+  ],
+  "areaM2": 919
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Taylor Edwards Building",
+  "addr:housenumber": "1518",
+  "addr:street": "1st Avenue South",
+  "building": "yes",
+  "building:levels": "6",
+  "website": "https://www.henbart.com/properties/taylor-edwards.html"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.0
+ }
+}

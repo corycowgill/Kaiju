@@ -1,0 +1,59 @@
+{
+ "building": "b114",
+ "name": "Dimension",
+ "osmRef": "way/326292530",
+ "layout": {
+  "xz": [
+   -95.7,
+   -183.8
+  ],
+  "heightM": 84.0,
+  "levels": 23,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -2.5,
+    20.0
+   ],
+   [
+    0.5,
+    17.5
+   ],
+   [
+    5.0,
+    21.5
+   ],
+   [
+    24.0,
+    -1.5
+   ],
+   [
+    -4.0,
+    -23.5
+   ],
+   [
+    -24.5,
+    0.0
+   ]
+  ],
+  "areaM2": 1145
+ },
+ "podiums": [
+  "b1695",
+  "b1696"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Dimension",
+  "addr:housenumber": "225",
+  "addr:street": "Cedar Street",
+  "building": "apartments",
+  "building:levels": "26",
+  "start_date": "2014",
+  "website": "https://www.dimensionseattle.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 84.0
+ }
+}

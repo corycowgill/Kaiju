@@ -1,0 +1,684 @@
+{
+ "building": "b76",
+ "name": "Insignia",
+ "osmRef": "way/175464262",
+ "layout": {
+  "xz": [
+   -12.0,
+   -183.6
+  ],
+  "heightM": 132.5,
+  "levels": 37,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -66.0,
+    -7.5
+   ],
+   [
+    -41.0,
+    14.5
+   ],
+   [
+    -38.0,
+    11.0
+   ],
+   [
+    -23.5,
+    26.0
+   ],
+   [
+    -21.5,
+    25.0
+   ],
+   [
+    -23.0,
+    27.0
+   ],
+   [
+    -9.0,
+    36.0
+   ],
+   [
+    15.5,
+    58.5
+   ],
+   [
+    37.5,
+    34.5
+   ],
+   [
+    35.5,
+    33.0
+   ],
+   [
+    38.0,
+    29.5
+   ],
+   [
+    40.5,
+    29.0
+   ],
+   [
+    46.0,
+    32.5
+   ],
+   [
+    53.0,
+    24.5
+   ],
+   [
+    49.5,
+    19.5
+   ],
+   [
+    60.0,
+    8.0
+   ],
+   [
+    56.5,
+    3.0
+   ],
+   [
+    58.0,
+    1.0
+   ],
+   [
+    -10.5,
+    -60.5
+   ],
+   [
+    -12.5,
+    -58.0
+   ],
+   [
+    -17.0,
+    -62.0
+   ],
+   [
+    -29.0,
+    -48.5
+   ],
+   [
+    -30.5,
+    -50.0
+   ]
+  ],
+  "areaM2": 7715
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Insignia",
+  "addr:housenumber": "2301",
+  "addr:street": "6th Avenue",
+  "building": "apartments",
+  "start_date": "2015",
+  "wikidata": "Q14713699",
+  "wikipedia": "en:Insignia Towers",
+  "website": "http://www.insigniabybosa.com/"
+ },
+ "parts": [
+  {
+   "osm": "way/493117457",
+   "poly": [
+    [
+     12.64,
+     60.09
+    ],
+    [
+     38.2,
+     31.32
+    ],
+    [
+     40.08,
+     32.96
+    ],
+    [
+     50.68,
+     21.03
+    ],
+    [
+     48.73,
+     19.37
+    ],
+    [
+     60.53,
+     6.09
+    ],
+    [
+     -13.75,
+     -59.47
+    ],
+    [
+     -46.01,
+     -23.11
+    ],
+    [
+     -61.65,
+     -5.49
+    ],
+    [
+     -38.94,
+     14.56
+    ],
+    [
+     -11.65,
+     -16.18
+    ],
+    [
+     17.38,
+     9.44
+    ],
+    [
+     -9.92,
+     40.18
+    ]
+   ],
+   "top": 25.0,
+   "min": 0.0,
+   "areaM2": 5601,
+   "material": "glass"
+  },
+  {
+   "osm": "way/493117453",
+   "poly": [
+    [
+     -38.94,
+     14.56
+    ],
+    [
+     -39.63,
+     15.36
+    ],
+    [
+     -63.36,
+     -5.47
+    ],
+    [
+     -46.93,
+     -23.9
+    ],
+    [
+     -46.01,
+     -23.11
+    ],
+    [
+     -61.65,
+     -5.49
+    ]
+   ],
+   "top": 21.6,
+   "min": 0.0,
+   "areaM2": 64,
+   "material": "brick"
+  },
+  {
+   "osm": "way/493117456",
+   "poly": [
+    [
+     -9.92,
+     40.18
+    ],
+    [
+     17.38,
+     9.44
+    ],
+    [
+     -11.65,
+     -16.18
+    ],
+    [
+     -38.94,
+     14.56
+    ]
+   ],
+   "top": 20.0,
+   "min": 0.0,
+   "areaM2": 1592,
+   "material": "glass"
+  },
+  {
+   "osm": "way/241709740",
+   "poly": [
+    [
+     40.98,
+     -10.92
+    ],
+    [
+     23.77,
+     8.4
+    ],
+    [
+     22.79,
+     7.56
+    ],
+    [
+     10.16,
+     21.86
+    ],
+    [
+     8.35,
+     20.3
+    ],
+    [
+     5.12,
+     23.95
+    ],
+    [
+     11.74,
+     29.76
+    ],
+    [
+     10.98,
+     30.62
+    ],
+    [
+     18.35,
+     37.12
+    ],
+    [
+     20.08,
+     35.13
+    ],
+    [
+     28.2,
+     42.3
+    ],
+    [
+     31.59,
+     38.51
+    ],
+    [
+     29.71,
+     36.87
+    ],
+    [
+     40.46,
+     24.75
+    ],
+    [
+     41.06,
+     25.24
+    ],
+    [
+     43.92,
+     22.05
+    ],
+    [
+     44.67,
+     22.75
+    ],
+    [
+     47.9,
+     19.08
+    ],
+    [
+     46.55,
+     17.89
+    ],
+    [
+     48.5,
+     15.75
+    ],
+    [
+     54.44,
+     9.07
+    ],
+    [
+     56.25,
+     10.72
+    ],
+    [
+     59.63,
+     6.91
+    ],
+    [
+     57.75,
+     5.27
+    ],
+    [
+     51.51,
+     -0.26
+    ],
+    [
+     50.98,
+     0.39
+    ],
+    [
+     43.62,
+     -6.1
+    ],
+    [
+     42.04,
+     -7.51
+    ],
+    [
+     43.24,
+     -8.89
+    ]
+   ],
+   "top": 122.0,
+   "min": 25.0,
+   "areaM2": 1211,
+   "material": "glass",
+   "name": "Insignia South"
+  },
+  {
+   "osm": "way/241709741",
+   "poly": [
+    [
+     5.57,
+     -41.85
+    ],
+    [
+     -11.57,
+     -22.53
+    ],
+    [
+     -10.59,
+     -21.68
+    ],
+    [
+     -23.3,
+     -7.38
+    ],
+    [
+     -21.57,
+     -5.84
+    ],
+    [
+     -24.8,
+     -2.19
+    ],
+    [
+     -31.35,
+     -8.0
+    ],
+    [
+     -32.1,
+     -7.15
+    ],
+    [
+     -39.54,
+     -13.66
+    ],
+    [
+     -37.74,
+     -15.65
+    ],
+    [
+     -45.86,
+     -22.82
+    ],
+    [
+     -42.47,
+     -26.61
+    ],
+    [
+     -40.67,
+     -24.96
+    ],
+    [
+     -29.84,
+     -37.08
+    ],
+    [
+     -30.44,
+     -37.57
+    ],
+    [
+     -27.59,
+     -40.77
+    ],
+    [
+     -28.41,
+     -41.47
+    ],
+    [
+     -25.11,
+     -45.13
+    ],
+    [
+     -23.75,
+     -43.94
+    ],
+    [
+     -21.87,
+     -46.08
+    ],
+    [
+     -15.93,
+     -52.75
+    ],
+    [
+     -17.81,
+     -54.4
+    ],
+    [
+     -14.43,
+     -58.21
+    ],
+    [
+     -12.55,
+     -56.55
+    ],
+    [
+     -6.31,
+     -51.04
+    ],
+    [
+     -6.91,
+     -50.39
+    ],
+    [
+     0.46,
+     -43.91
+    ],
+    [
+     2.04,
+     -42.5
+    ],
+    [
+     3.32,
+     -43.89
+    ]
+   ],
+   "top": 122.0,
+   "min": 25.0,
+   "areaM2": 1211,
+   "material": "glass",
+   "name": "Insignia North"
+  },
+  {
+   "osm": "way/493117455",
+   "poly": [
+    [
+     -10.82,
+     -45.97
+    ],
+    [
+     -3.45,
+     -39.45
+    ],
+    [
+     -31.35,
+     -8.0
+    ],
+    [
+     -32.1,
+     -7.15
+    ],
+    [
+     -39.54,
+     -13.66
+    ],
+    [
+     -37.74,
+     -15.65
+    ],
+    [
+     -17.51,
+     -38.42
+    ]
+   ],
+   "top": 134.0,
+   "min": 120.0,
+   "areaM2": 425,
+   "material": "glass"
+  },
+  {
+   "osm": "way/493117458",
+   "poly": [
+    [
+     47.0,
+     4.81
+    ],
+    [
+     39.63,
+     -1.69
+    ],
+    [
+     11.74,
+     29.76
+    ],
+    [
+     10.98,
+     30.62
+    ],
+    [
+     18.35,
+     37.12
+    ],
+    [
+     20.08,
+     35.13
+    ],
+    [
+     40.31,
+     12.36
+    ]
+   ],
+   "top": 134.0,
+   "min": 120.0,
+   "areaM2": 424,
+   "material": "glass"
+  },
+  {
+   "osm": "way/493117454",
+   "poly": [
+    [
+     -12.55,
+     -56.55
+    ],
+    [
+     -6.31,
+     -51.04
+    ],
+    [
+     -6.91,
+     -50.39
+    ],
+    [
+     -10.82,
+     -45.97
+    ],
+    [
+     -17.51,
+     -38.42
+    ],
+    [
+     -23.75,
+     -43.94
+    ],
+    [
+     -21.87,
+     -46.08
+    ],
+    [
+     -15.93,
+     -52.75
+    ]
+   ],
+   "top": 126.5,
+   "min": 120.0,
+   "areaM2": 140,
+   "material": "glass"
+  },
+  {
+   "osm": "way/493117459",
+   "poly": [
+    [
+     57.75,
+     5.27
+    ],
+    [
+     51.51,
+     -0.26
+    ],
+    [
+     50.98,
+     0.39
+    ],
+    [
+     47.0,
+     4.81
+    ],
+    [
+     40.31,
+     12.36
+    ],
+    [
+     46.55,
+     17.89
+    ],
+    [
+     48.5,
+     15.75
+    ],
+    [
+     54.44,
+     9.07
+    ]
+   ],
+   "top": 126.5,
+   "min": 120.0,
+   "areaM2": 141,
+   "material": "glass"
+  }
+ ],
+ "partsCoverage": 0.94,
+ "partsTopM": 134.0,
+ "wikidata": {
+  "id": "Q14713699",
+  "label": "Insignia Towers",
+  "description": "residential buildings in Washington state, US",
+  "floors": [
+   41
+  ],
+  "year": "2015",
+  "images": [
+   "Insignia Towers June 2015.jpg"
+  ],
+  "commonsCategory": "Insignia Towers",
+  "enwiki": "Insignia Towers"
+ },
+ "wikipedia": {
+  "title": "Insignia Towers",
+  "infoboxImage": "Insignia Towers, Seattle.jpg",
+  "infobox": {
+   "architect": "| architecture_firm =",
+   "architecture_firm": "| developer =",
+   "architectural_style": "| classification =",
+   "floor_count": "41",
+   "antenna_spire": "| roof =",
+   "completion_date": "2015–2016",
+   "material": "| size ="
+  },
+  "lead": "The Insignia Towers are a pair of 41-story residential skyscrapers on a shared podium in the Denny Regrade neighborhood of Seattle, Washington, United States. The towers have a combined 698 condominiums and were developed by Canadian firm Bosa Development. The complex includes of retail space, an underground parking garage with 900 stalls, and amenity areas for residents in both towers.\n\nThe Insignia project was announced by another developer, Vancouver-based Embassy Development, in 2006 with a design of two towers by Perkins & Company. The full city block was acquired in 2007 from Clise Properties for $49.9&nbsp;million. The condominium towers were planned to include sustainable features, such as heat pumps, and received planning approval from the city government and planned to begin construction in 2008. Embassy paused work on Insignia due to the late-2000s recession and later sold its stake in the project to Bosa Development, which announced plans to restart work in 2012 after market conditions had improved. Amazon had begun construction of their new headquarters campus nearby, which triggered new interest in condominium development in the Denny Regrade.\n\nThe project was the largest post-recession residential development in Seattle and cost an estimated $450&nbsp;million. Construction of the complex's south tower began in June 2012, with plans to complete the foundation and underground portions for both towers but leave the north tower for a later phase. Preliminary work on the north tower began in September 2013. The south tower topped out in August 2014 and was finished in July 2015. The north tower was completed in 2016, with three units in the entire complex still for sale. The final unit, a two-bedroom penthouse, was sold in March 2017."
+ },
+ "heights": {
+  "layout": 132.5,
+  "parts": 134.0
+ }
+}

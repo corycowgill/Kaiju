@@ -1,0 +1,84 @@
+{
+ "building": "b1232",
+ "name": "Downtown School",
+ "osmRef": "way/231761498",
+ "layout": {
+  "xz": [
+   -169.0,
+   -256.5
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.5,
+    -9.0
+   ],
+   [
+    -16.5,
+    17.5
+   ],
+   [
+    -7.5,
+    18.0
+   ],
+   [
+    -4.5,
+    14.0
+   ],
+   [
+    7.5,
+    14.5
+   ],
+   [
+    7.5,
+    17.5
+   ],
+   [
+    16.5,
+    17.5
+   ],
+   [
+    16.0,
+    -18.0
+   ],
+   [
+    9.0,
+    -18.5
+   ],
+   [
+    9.0,
+    -8.5
+   ],
+   [
+    4.0,
+    -8.5
+   ],
+   [
+    4.0,
+    -5.5
+   ],
+   [
+    -7.5,
+    -5.5
+   ],
+   [
+    -7.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 851
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "160",
+  "addr:street": "John Street",
+  "building": "school"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

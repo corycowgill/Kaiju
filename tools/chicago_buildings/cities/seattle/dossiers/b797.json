@@ -1,0 +1,91 @@
+{
+ "building": "b797",
+ "name": "World Trade Center West",
+ "osmRef": "way/223926935",
+ "layout": {
+  "xz": [
+   -79.8,
+   -60.4
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -24.0,
+    -28.0
+   ],
+   [
+    -26.0,
+    -25.5
+   ],
+   [
+    -29.5,
+    -28.5
+   ],
+   [
+    -35.5,
+    -21.5
+   ],
+   [
+    14.5,
+    24.0
+   ],
+   [
+    20.5,
+    25.0
+   ],
+   [
+    23.0,
+    23.5
+   ],
+   [
+    23.0,
+    21.0
+   ],
+   [
+    26.0,
+    23.5
+   ],
+   [
+    40.0,
+    8.5
+   ],
+   [
+    36.0,
+    5.0
+   ],
+   [
+    38.5,
+    -0.5
+   ],
+   [
+    42.0,
+    0.5
+   ],
+   [
+    43.0,
+    -1.5
+   ],
+   [
+    39.5,
+    -4.0
+   ]
+  ],
+  "areaM2": 1863
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "World Trade Center West",
+  "addr:housenumber": "2200",
+  "addr:street": "Alaskan Way",
+  "building": "office",
+  "building:levels": "4",
+  "start_date": "1999"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

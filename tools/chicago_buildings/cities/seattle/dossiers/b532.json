@@ -1,0 +1,67 @@
+{
+ "building": "b532",
+ "name": "81 Vine Lofts",
+ "osmRef": "way/223918087",
+ "layout": {
+  "xz": [
+   -114.1,
+   -136.8
+  ],
+  "heightM": 23.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -20.5,
+    7.5
+   ],
+   [
+    -6.0,
+    20.0
+   ],
+   [
+    10.0,
+    1.5
+   ],
+   [
+    11.5,
+    2.5
+   ],
+   [
+    13.5,
+    1.0
+   ],
+   [
+    18.0,
+    -5.0
+   ],
+   [
+    16.5,
+    -6.5
+   ],
+   [
+    18.5,
+    -8.5
+   ],
+   [
+    4.0,
+    -21.0
+   ]
+  ],
+  "areaM2": 742
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "81 Vine Lofts",
+  "addr:housenumber": "81",
+  "addr:street": "Vine Street",
+  "building": "apartments",
+  "start_date": "1914",
+  "website": "https://81vinelofts.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.0
+ }
+}

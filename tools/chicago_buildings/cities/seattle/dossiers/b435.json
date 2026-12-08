@@ -1,0 +1,63 @@
+{
+ "building": "b435",
+ "name": "A.L. Humphrey House",
+ "osmRef": "way/223918397",
+ "layout": {
+  "xz": [
+   -115.6,
+   -164.4
+  ],
+  "heightM": 25.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    19.5,
+    -7.0
+   ],
+   [
+    4.5,
+    -20.0
+   ],
+   [
+    -13.0,
+    1.5
+   ],
+   [
+    -14.0,
+    0.5
+   ],
+   [
+    -19.5,
+    7.0
+   ],
+   [
+    -7.0,
+    18.0
+   ],
+   [
+    -5.5,
+    16.0
+   ],
+   [
+    -2.5,
+    18.0
+   ]
+  ],
+  "areaM2": 696
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "A.L. Humphrey House",
+  "addr:housenumber": "111",
+  "addr:street": "Cedar Street",
+  "building": "yes",
+  "building:levels": "7",
+  "start_date": "2010"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.5
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "building": "b67",
+ "name": "One Union Square",
+ "osmRef": "way/331281879",
+ "layout": {
+  "xz": [
+   155.8,
+   -27.2
+  ],
+  "heightM": 138.5,
+  "levels": 39,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -30.0,
+    -6.0
+   ],
+   [
+    -7.5,
+    30.5
+   ],
+   [
+    30.5,
+    7.0
+   ],
+   [
+    8.5,
+    -28.5
+   ],
+   [
+    5.0,
+    -28.5
+   ]
+  ],
+  "areaM2": 1928
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "One Union Square",
+  "addr:housenumber": "600",
+  "addr:street": "University Street",
+  "building": "office",
+  "height": "139",
+  "building:levels": "36",
+  "start_date": "1981",
+  "building:material": "metal",
+  "wikidata": "Q3049315",
+  "wikipedia": "en:Union Square (Seattle)"
+ },
+ "parts": [
+  {
+   "osm": "way/331281879",
+   "poly": [
+    [
+     -28.49,
+     -4.8
+    ],
+    [
+     -27.42,
+     -8.45
+    ],
+    [
+     4.39,
+     -28.42
+    ],
+    [
+     7.99,
+     -27.67
+    ],
+    [
+     28.02,
+     4.52
+    ],
+    [
+     27.06,
+     8.01
+    ],
+    [
+     -5.1,
+     28.2
+    ],
+    [
+     -8.58,
+     27.27
+    ],
+    [
+     -8.9,
+     26.75
+    ]
+   ],
+   "top": 139.0,
+   "min": 0.0,
+   "areaM2": 1835,
+   "material": "metal",
+   "name": "One Union Square"
+  }
+ ],
+ "partsCoverage": 0.95,
+ "partsTopM": 139.0,
+ "wikidata": {
+  "id": "Q3049315",
+  "label": "Union Square",
+  "description": "twin tower skyscraper complex in Seattle, Washington, United States",
+  "year": "1981",
+  "architect": [
+   "NBBJ"
+  ],
+  "images": [
+   "Two Union Square 2.jpg"
+  ],
+  "commonsCategory": "Union Square (Seattle, Washington)",
+  "enwiki": "Union Square (Seattle)"
+ },
+ "wikipedia": {
+  "title": "Union Square (Seattle)",
+  "infoboxImage": "Two Union Square 2.jpg",
+  "infobox": {
+   "architect": "TRA ArchitectsNBBJ",
+   "floor_count": "One Union Square: 36Two Union Square: 56",
+   "roof": "One Union Square:Two Union Square:",
+   "antenna_spire": "Two Union Square:",
+   "completion_date": "One Union Square: 1981Two Union Square: 1989"
+  },
+  "lead": "Union Square is a skyscraper complex at Sixth Avenue between Union and University Streets in Downtown Seattle, Washington, adjacent to Freeway Park. It consists of two skyscrapers built in the 1980s and primarily used for office space. The entire complex features a 1,100-stall parking garage, a courtyard, a retail plaza spanning three stories and an underground pedestrian concourse that connects with the Fifth Avenue Theater and Rainier Square. Both structures were awarded LEED certification in 2009 and eventually received LEED Platinum certification 6 years later as a result of reduced annual energy consumption by 40 percent through recent renovations. The entire complex is currently managed by Washington Holdings, a real estate firm also known as Union Square LLC which is based in Seattle.",
+  "sections": {
+   "Buildings": "===One Union Square===\nOne Union Square is an aluminum clad skyscraper consisting of 36 floors with 2 floors below ground. Construction of this class A office building was completed in 1981. It is the first office building in Seattle to house all life-support systems in one location. The architect of One Union Square was TRA."
+  }
+ },
+ "heights": {
+  "layout": 138.5,
+  "osm": 139.0,
+  "parts": 139.0
+ }
+}

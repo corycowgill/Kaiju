@@ -1,0 +1,43 @@
+{
+ "building": "b820",
+ "name": "Wiloma Apartments",
+ "osmRef": "way/231753624",
+ "layout": {
+  "xz": [
+   -148.6,
+   -411.6
+  ],
+  "heightM": 18.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.5,
+    -7.0
+   ],
+   [
+    -15.5,
+    8.0
+   ],
+   [
+    14.5,
+    8.0
+   ],
+   [
+    16.0,
+    -8.5
+   ]
+  ],
+  "areaM2": 484
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Wiloma Apartments",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.0
+ }
+}

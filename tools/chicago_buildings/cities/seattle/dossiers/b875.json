@@ -1,0 +1,39 @@
+{
+ "building": "b875",
+ "name": "Union Square",
+ "osmRef": "",
+ "layout": {
+  "xz": [
+   145.4,
+   -26.5
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -1.5,
+    -12.0
+   ],
+   [
+    -11.0,
+    0.5
+   ],
+   [
+    -2.0,
+    15.0
+   ],
+   [
+    14.5,
+    4.0
+   ]
+  ],
+  "areaM2": 345
+ },
+ "podiums": [],
+ "osm": {},
+ "parts": [],
+ "heights": {
+  "layout": 17.0
+ }
+}

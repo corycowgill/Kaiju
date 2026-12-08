@@ -1,0 +1,67 @@
+{
+ "building": "b773",
+ "name": "The Northwest School - Administration Building",
+ "osmRef": "way/236754234",
+ "layout": {
+  "xz": [
+   241.2,
+   -115.9
+  ],
+  "heightM": 19.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -16.0,
+    -4.5
+   ],
+   [
+    -9.0,
+    -3.5
+   ],
+   [
+    -9.0,
+    8.5
+   ],
+   [
+    2.5,
+    9.5
+   ],
+   [
+    3.5,
+    12.5
+   ],
+   [
+    16.0,
+    12.5
+   ],
+   [
+    15.5,
+    -10.0
+   ],
+   [
+    14.0,
+    -12.5
+   ],
+   [
+    -16.0,
+    -12.0
+   ]
+  ],
+  "areaM2": 626
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Northwest School - Administration Building",
+  "addr:housenumber": "1422",
+  "addr:street": "Bellevue Avenue",
+  "building": "school",
+  "building:levels": "2",
+  "start_date": "1911"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.0
+ }
+}

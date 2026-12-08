@@ -1,0 +1,58 @@
+{
+ "building": "b266",
+ "name": "Hotel Vintage",
+ "osmRef": "way/358232880",
+ "layout": {
+  "xz": [
+   154.0,
+   22.2
+  ],
+  "heightM": 37.0,
+  "levels": 10,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    22.0,
+    -2.0
+   ],
+   [
+    13.5,
+    -15.5
+   ],
+   [
+    -6.5,
+    -2.0
+   ],
+   [
+    -8.5,
+    -5.5
+   ],
+   [
+    -22.0,
+    1.5
+   ],
+   [
+    -11.5,
+    19.0
+   ]
+  ],
+  "areaM2": 676
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hotel Vintage",
+  "addr:housenumber": "1100",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "building:levels": "11",
+  "start_date": "1922",
+  "building:material": "brick",
+  "website": "https://www.kimptonhotels.com/stay/hotel-vintage-seattle-wa",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 37.0
+ }
+}

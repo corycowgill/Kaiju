@@ -1,0 +1,62 @@
+{
+ "building": "b483",
+ "name": "Novi at Queen Anne",
+ "osmRef": "way/231761614",
+ "layout": {
+  "xz": [
+   -247.7,
+   -290.1
+  ],
+  "heightM": 24.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.0,
+    -52.0
+   ],
+   [
+    -17.0,
+    -37.0
+   ],
+   [
+    -16.5,
+    51.5
+   ],
+   [
+    13.0,
+    52.5
+   ],
+   [
+    13.0,
+    -11.5
+   ],
+   [
+    13.5,
+    -29.0
+   ],
+   [
+    17.5,
+    -29.5
+   ],
+   [
+    18.0,
+    -52.5
+   ]
+  ],
+  "areaM2": 3211
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Novi at Queen Anne",
+  "addr:housenumber": "322",
+  "addr:street": "2nd Avenue West",
+  "building": "apartments",
+  "start_date": "1994"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 24.5
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "building": "b355",
+ "name": "Midtown Parking",
+ "osmRef": "way/223937038",
+ "layout": {
+  "xz": [
+   95.0,
+   -109.5
+  ],
+  "heightM": 28.0,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    25.5,
+    -0.5
+   ],
+   [
+    1.0,
+    -25.5
+   ],
+   [
+    -22.5,
+    2.5
+   ],
+   [
+    -7.5,
+    19.0
+   ],
+   [
+    -4.0,
+    19.5
+   ]
+  ],
+  "areaM2": 1098
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Midtown Parking",
+  "building": "parking",
+  "building:levels": "6",
+  "start_date": "1925",
+  "amenity": "parking"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 28.0
+ }
+}

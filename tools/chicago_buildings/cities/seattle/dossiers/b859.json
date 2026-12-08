@@ -1,0 +1,73 @@
+{
+ "building": "b859",
+ "name": "Cove",
+ "osmRef": "way/541433378",
+ "layout": {
+  "xz": [
+   279.3,
+   -119.9
+  ],
+  "heightM": 17.5,
+  "levels": 5,
+  "heightSource": "heuristic:neighbour-median+sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -31.0,
+    -13.0
+   ],
+   [
+    -30.5,
+    13.5
+   ],
+   [
+    0.0,
+    13.5
+   ],
+   [
+    0.5,
+    10.0
+   ],
+   [
+    6.5,
+    10.0
+   ],
+   [
+    7.5,
+    3.0
+   ],
+   [
+    23.5,
+    3.0
+   ],
+   [
+    24.5,
+    9.5
+   ],
+   [
+    30.5,
+    9.5
+   ],
+   [
+    30.5,
+    -10.5
+   ],
+   [
+    28.5,
+    -13.5
+   ]
+  ],
+  "areaM2": 1408
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Cove",
+  "addr:housenumber": "601",
+  "addr:street": "East Pike Street",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.5
+ }
+}

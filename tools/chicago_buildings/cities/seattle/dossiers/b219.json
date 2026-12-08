@@ -1,0 +1,44 @@
+{
+ "building": "b219",
+ "name": "",
+ "osmRef": "way/206049438",
+ "layout": {
+  "xz": [
+   235.3,
+   -339.3
+  ],
+  "heightM": 44.0,
+  "levels": 12,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    7.0,
+    4.5
+   ],
+   [
+    7.0,
+    -4.5
+   ],
+   [
+    -5.5,
+    -4.5
+   ],
+   [
+    -7.0,
+    4.0
+   ]
+  ],
+  "areaM2": 116
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "519",
+  "addr:street": "Bellevue Avenue East",
+  "building": "detached"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 44.0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "building": "b895",
+ "name": "Oriana",
+ "osmRef": "way/206049453",
+ "layout": {
+  "xz": [
+   263.0,
+   -310.9
+  ],
+  "heightM": 16.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    11.5,
+    -7.0
+   ],
+   [
+    -11.0,
+    -8.0
+   ],
+   [
+    -11.0,
+    8.0
+   ],
+   [
+    11.5,
+    6.5
+   ]
+  ],
+  "areaM2": 332
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Oriana",
+  "addr:housenumber": "416",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

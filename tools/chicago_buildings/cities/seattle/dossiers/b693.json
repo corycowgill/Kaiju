@@ -1,0 +1,121 @@
+{
+ "building": "b693",
+ "name": "Seattle Housing Authority",
+ "osmRef": "way/221921002",
+ "layout": {
+  "xz": [
+   -254.7,
+   -233.4
+  ],
+  "heightM": 20.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -11.0,
+    -39.5
+   ],
+   [
+    -22.5,
+    -30.0
+   ],
+   [
+    -24.5,
+    -32.5
+   ],
+   [
+    -27.0,
+    -7.0
+   ],
+   [
+    5.5,
+    33.5
+   ],
+   [
+    22.0,
+    35.0
+   ],
+   [
+    36.5,
+    23.0
+   ],
+   [
+    34.5,
+    20.0
+   ],
+   [
+    36.0,
+    18.5
+   ],
+   [
+    23.5,
+    3.5
+   ],
+   [
+    17.5,
+    3.0
+   ],
+   [
+    0.5,
+    -17.5
+   ],
+   [
+    1.0,
+    -24.0
+   ]
+  ],
+  "areaM2": 2250
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seattle Housing Authority",
+  "addr:housenumber": "101",
+  "addr:street": "Elliott Avenue West",
+  "building": "yes",
+  "wikidata": "Q7442112",
+  "website": "https://www.seattlehousing.org/"
+ },
+ "parts": [
+  {
+   "osm": "way/445120451",
+   "poly": [
+    [
+     -12.53,
+     1.83
+    ],
+    [
+     -2.38,
+     -6.38
+    ],
+    [
+     5.47,
+     3.26
+    ],
+    [
+     -4.68,
+     11.47
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 162
+  }
+ ],
+ "partsCoverage": 0.07,
+ "partsTopM": null,
+ "wikidata": {
+  "id": "Q7442112",
+  "label": "Seattle Housing Authority",
+  "description": "government organization in Seattle, United States",
+  "year": "1939",
+  "enwiki": "Seattle Housing Authority"
+ },
+ "wikipedia": {
+  "title": "Seattle Housing Authority",
+  "lead": "Seattle Housing Authority is an independent public corporation in the city of Seattle, Washington, responsible for public housing for low-income, elderly, and disabled residents. SHA serves more than 25,500 people, just under a third of whom are children, through around 5,200 HUD units, 1,000 units for the elderly and disabled, and 800 additional units that receive local funding. SHA is also the local administrator for Section 8 housing. It is run by a seven-member Board of Commissioners appointed by the mayor.\n\nOne of SHA's most notable properties is Yesler Terrace, which at the time of its completion in 1941 was Washington's first public housing development and the first racially integrated public housing development in the United States. Keeping with its efforts to diversify, the SHA created the Scattered Site program in 1978. This program has currently established 800 small-scale public housing units in diverse neighborhoods throughout the city."
+ },
+ "heights": {
+  "layout": 20.0
+ }
+}

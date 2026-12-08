@@ -1,0 +1,243 @@
+{
+ "building": "b538",
+ "name": "Saint James Cathedral",
+ "osmRef": "way/108384951",
+ "layout": {
+  "xz": [
+   250.4,
+   18.7
+  ],
+  "heightM": 23.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    0.5,
+    11.5
+   ],
+   [
+    3.0,
+    14.5
+   ],
+   [
+    9.0,
+    16.0
+   ],
+   [
+    14.0,
+    13.0
+   ],
+   [
+    16.0,
+    6.5
+   ],
+   [
+    21.0,
+    14.0
+   ],
+   [
+    32.5,
+    7.0
+   ],
+   [
+    29.5,
+    1.5
+   ],
+   [
+    35.5,
+    -2.5
+   ],
+   [
+    30.0,
+    -12.0
+   ],
+   [
+    27.5,
+    -21.0
+   ],
+   [
+    22.0,
+    -24.5
+   ],
+   [
+    17.5,
+    -31.5
+   ],
+   [
+    -1.0,
+    -20.5
+   ],
+   [
+    -4.5,
+    -22.0
+   ],
+   [
+    -10.5,
+    -20.0
+   ],
+   [
+    -13.0,
+    -16.5
+   ],
+   [
+    -13.0,
+    -11.0
+   ],
+   [
+    -16.5,
+    -9.0
+   ],
+   [
+    -15.0,
+    -6.5
+   ],
+   [
+    -29.5,
+    2.0
+   ],
+   [
+    -33.0,
+    -3.5
+   ],
+   [
+    -40.0,
+    1.0
+   ],
+   [
+    -35.5,
+    7.5
+   ],
+   [
+    -33.5,
+    6.0
+   ],
+   [
+    -22.5,
+    24.5
+   ],
+   [
+    -24.5,
+    25.5
+   ],
+   [
+    -20.5,
+    32.0
+   ],
+   [
+    -13.5,
+    28.0
+   ],
+   [
+    -17.0,
+    22.0
+   ]
+  ],
+  "areaM2": 2180
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Saint James Cathedral",
+  "addr:housenumber": "804",
+  "addr:street": "9th Avenue",
+  "building": "cathedral",
+  "height": "22",
+  "start_date": "1907",
+  "wikidata": "Q7588439",
+  "wikipedia": "en:St. James Cathedral (Seattle)",
+  "amenity": "place_of_worship"
+ },
+ "parts": [
+  {
+   "osm": "way/1363023932",
+   "poly": [
+    [
+     -27.83,
+     1.39
+    ],
+    [
+     -28.47,
+     0.36
+    ],
+    [
+     -31.74,
+     -4.89
+    ],
+    [
+     -38.49,
+     -0.73
+    ],
+    [
+     -34.58,
+     5.56
+    ]
+   ],
+   "top": 50.2,
+   "min": 0.0,
+   "areaM2": 59
+  },
+  {
+   "osm": "way/1363023933",
+   "poly": [
+    [
+     -16.7,
+     19.26
+    ],
+    [
+     -16.15,
+     20.16
+    ],
+    [
+     -12.55,
+     26.13
+    ],
+    [
+     -19.47,
+     30.28
+    ],
+    [
+     -23.61,
+     23.41
+    ]
+   ],
+   "top": 50.2,
+   "min": 0.0,
+   "areaM2": 65
+  }
+ ],
+ "partsCoverage": 0.06,
+ "partsTopM": 50.2,
+ "wikidata": {
+  "id": "Q7588439",
+  "label": "St. James Cathedral",
+  "description": "Catholic cathedral in Seattle",
+  "year": "1907",
+  "architect": [
+   "Heins & LaFarge"
+  ],
+  "style": [
+   "Renaissance Revival architecture"
+  ],
+  "images": [
+   "Seattle - Saint James Cathedral pano 01.jpg"
+  ],
+  "commonsCategory": "Saint James Cathedral, Seattle",
+  "enwiki": "St. James Cathedral (Seattle)"
+ },
+ "wikipedia": {
+  "title": "St. James Cathedral (Seattle)",
+  "infoboxImage": "Seattle - Saint James Cathedral pano 01.jpg",
+  "infobox": {
+   "architect": "Heins & LaFarge"
+  },
+  "lead": "St. James Cathedral is a Catholic cathedral located at 804 Ninth Avenue in the First Hill neighborhood of Seattle, Washington, United States. It is the mother church of the Archdiocese of Seattle and the seat of its archbishop, currently Paul D. Etienne. The cathedral is named for St. James the Greater, patron saint of the archdiocese, and is the third church in the territory presently known as the Archdiocese of Seattle to bear the name.\n\nThe need for a cathedral in Seattle arose in 1903 when Edward O'Dea, bishop of what was then known as the Diocese of Nesqually (later spelled \"Nisqually\"), elected to move the episcopal see from Vancouver, Washington, to Seattle. Construction began in 1905. The cathedral was dedicated in 1907. In 1916, the cathedral underwent major renovations as a result of the collapse of its dome; other significant renovations were completed in 1950 and 1994. The cathedral, rectory, and site were designated city landmarks in 1984.",
+  "sections": {
+   "Exterior": "The cathedral's roof is covered in red interlocking clay roof tiles originally manufactured by the Celadon Roofing Tile Company.\nMajor artwork at St. James Cathedral includes an extensive collection of stained glass by Charles Connick, installed in 1917-1920 during the rebuilding of the cathedral following the collapse of the dome. In 1994, three new windows were added, the work of Hans Gottfried von Stockhausen, a noted German stained-glass artist, who has served on the faculty of the Pilchuck School.\n \nIn 1999, ceremonial bronze doors were added, the work of German sculptor Ulrich Henn. The central bronze doors portray humanity's pilgrimage to the heavenly Jerusalem. Old Testament scenes begin on the bottom left and show the journey of God's people: the expulsion from Eden, the sacrifice of Noah with a rainbow symbolizing the covenant, and Moses leading the people through the Red Sea. The right side shows Jesus’ journey, again beginning from the bottom: his baptism in the Jordan, the healing of the man born blind and the paralyzed man, preaching the Beatitudes, the entry into Jerusalem on Palm Sunday; the betrayal by Judas; the passion and carrying the cross.\nIn the tympanum above the door, the victorious Lamb of God brings the pilgrimage to its triumphant conclusion in the heavenly city. Rivers flow out of the city, and on the banks spring up trees, covered in fruit for the healing of the nations. Whereas the angel at Eden pointed the way out of paradise, this angel points"
+  }
+ },
+ "heights": {
+  "layout": 23.0,
+  "osm": 22.0,
+  "parts": 50.2
+ }
+}

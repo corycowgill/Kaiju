@@ -1,0 +1,109 @@
+{
+ "building": "b125",
+ "name": "Park Place",
+ "osmRef": "way/232079312",
+ "layout": {
+  "xz": [
+   157.4,
+   -13.1
+  ],
+  "heightM": 79.0,
+  "levels": 22,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    13.5,
+    -28.0
+   ],
+   [
+    -31.0,
+    -1.0
+   ],
+   [
+    -13.5,
+    27.5
+   ],
+   [
+    31.0,
+    0.5
+   ]
+  ],
+  "areaM2": 1741
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Park Place",
+  "addr:housenumber": "1200",
+  "addr:street": "6th Avenue",
+  "building": "yes",
+  "start_date": "1972"
+ },
+ "parts": [
+  {
+   "osm": "way/1300136441",
+   "poly": [
+    [
+     -29.37,
+     -1.1
+    ],
+    [
+     13.13,
+     -27.57
+    ],
+    [
+     29.87,
+     -0.85
+    ],
+    [
+     -1.73,
+     18.84
+    ],
+    [
+     -11.07,
+     24.65
+    ],
+    [
+     -12.62,
+     25.62
+    ]
+   ],
+   "top": 75.6,
+   "min": 0.0,
+   "areaM2": 1579,
+   "roof_shape": "flat",
+   "material": "mirror"
+  },
+  {
+   "osm": "way/456870611",
+   "poly": [
+    [
+     4.45,
+     -10.22
+    ],
+    [
+     10.51,
+     -0.54
+    ],
+    [
+     -4.01,
+     8.5
+    ],
+    [
+     -10.07,
+     -1.18
+    ]
+   ],
+   "top": 79.2,
+   "min": 75.6,
+   "areaM2": 195,
+   "roof_shape": "flat"
+  }
+ ],
+ "partsCoverage": 0.91,
+ "partsTopM": 79.2,
+ "heights": {
+  "layout": 79.0,
+  "parts": 79.2
+ }
+}

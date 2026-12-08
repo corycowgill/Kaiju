@@ -1,0 +1,52 @@
+{
+ "building": "b211",
+ "name": "Joseph Arnold Lofts",
+ "osmRef": "way/359884265",
+ "layout": {
+  "xz": [
+   -148.4,
+   -140.5
+  ],
+  "heightM": 45.5,
+  "levels": 13,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    1.0,
+    25.5
+   ],
+   [
+    26.5,
+    -1.5
+   ],
+   [
+    -2.5,
+    -26.0
+   ],
+   [
+    -25.5,
+    0.5
+   ],
+   [
+    -14.5,
+    12.5
+   ]
+  ],
+  "areaM2": 1364
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Joseph Arnold Lofts",
+  "addr:housenumber": "62",
+  "addr:street": "Cedar Street",
+  "building": "apartments",
+  "building:levels": "13",
+  "start_date": "2013",
+  "website": "https://thejoeseattle.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 45.5
+ }
+}

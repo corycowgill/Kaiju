@@ -1,0 +1,44 @@
+{
+ "building": "b168",
+ "name": "",
+ "osmRef": "way/206081598",
+ "layout": {
+  "xz": [
+   243.7,
+   -367.3
+  ],
+  "heightM": 55.5,
+  "levels": 15,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -8.0,
+    -4.0
+   ],
+   [
+    -8.0,
+    4.0
+   ],
+   [
+    8.0,
+    4.0
+   ],
+   [
+    8.0,
+    -4.0
+   ]
+  ],
+  "areaM2": 128
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "620",
+  "addr:street": "Bellevue Avenue East",
+  "building": "detached"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 55.5
+ }
+}

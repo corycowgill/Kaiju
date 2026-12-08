@@ -1,0 +1,91 @@
+{
+ "building": "b201",
+ "name": "ARTE Tower",
+ "osmRef": "way/223927912",
+ "layout": {
+  "xz": [
+   86.6,
+   -206.0
+  ],
+  "heightM": 48.0,
+  "levels": 13,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -12.5,
+    2.0
+   ],
+   [
+    -16.5,
+    10.0
+   ],
+   [
+    -14.5,
+    12.5
+   ],
+   [
+    -3.5,
+    23.0
+   ],
+   [
+    -1.5,
+    21.0
+   ],
+   [
+    0.5,
+    22.0
+   ],
+   [
+    21.5,
+    -1.5
+   ],
+   [
+    20.5,
+    -3.5
+   ],
+   [
+    22.5,
+    -6.0
+   ],
+   [
+    6.0,
+    -20.5
+   ],
+   [
+    -2.0,
+    -15.0
+   ],
+   [
+    -5.0,
+    -17.0
+   ],
+   [
+    -15.0,
+    -5.5
+   ],
+   [
+    -12.5,
+    -3.0
+   ],
+   [
+    -14.5,
+    0.0
+   ]
+  ],
+  "areaM2": 1004
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "ARTE Tower",
+  "addr:housenumber": "910",
+  "addr:street": "Lenora Street",
+  "building": "apartments",
+  "building:levels": "15",
+  "start_date": "2006"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 48.0
+ }
+}

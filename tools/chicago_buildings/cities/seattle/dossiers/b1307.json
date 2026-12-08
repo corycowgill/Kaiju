@@ -1,0 +1,71 @@
+{
+ "building": "b1307",
+ "name": "The Uptown",
+ "osmRef": "way/231761567",
+ "layout": {
+  "xz": [
+   -247.9,
+   -345.3
+  ],
+  "heightM": 12.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -13.0,
+    -15.0
+   ],
+   [
+    -14.5,
+    -7.0
+   ],
+   [
+    -13.0,
+    -4.0
+   ],
+   [
+    -16.0,
+    -4.0
+   ],
+   [
+    -16.0,
+    3.5
+   ],
+   [
+    -13.0,
+    4.0
+   ],
+   [
+    -13.0,
+    7.0
+   ],
+   [
+    -14.5,
+    7.0
+   ],
+   [
+    -13.0,
+    15.0
+   ],
+   [
+    14.0,
+    15.0
+   ],
+   [
+    14.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 855
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Uptown",
+  "building": "yes"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.5
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "building": "b274",
+ "name": "Lloyd Building",
+ "osmRef": "way/223937025",
+ "layout": {
+  "xz": [
+   89.4,
+   -115.2
+  ],
+  "heightM": 36.0,
+  "levels": 10,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    6.0,
+    -21.0
+   ],
+   [
+    -19.5,
+    8.0
+   ],
+   [
+    -6.5,
+    20.5
+   ],
+   [
+    2.5,
+    9.0
+   ],
+   [
+    0.5,
+    7.0
+   ],
+   [
+    16.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 597
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lloyd Building",
+  "building": "yes",
+  "building:levels": "10",
+  "start_date": "1926",
+  "website": "https://vancecorp.com/lloyd.html"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 36.0
+ }
+}

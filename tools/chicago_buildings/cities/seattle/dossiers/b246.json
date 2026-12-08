@@ -1,0 +1,46 @@
+{
+ "building": "b246",
+ "name": "The Vine North",
+ "osmRef": "way/223917718",
+ "layout": {
+  "xz": [
+   -131.4,
+   -136.8
+  ],
+  "heightM": 40.0,
+  "levels": 11,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -38.5,
+    -7.5
+   ],
+   [
+    15.0,
+    36.0
+   ],
+   [
+    38.5,
+    9.0
+   ],
+   [
+    -13.5,
+    -36.0
+   ]
+  ],
+  "areaM2": 2537
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Vine North",
+  "building": "apartments",
+  "building:levels": "12",
+  "start_date": "2002",
+  "website": "https://thevinecondos.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 40.0
+ }
+}

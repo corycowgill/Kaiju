@@ -1,0 +1,78 @@
+{
+ "building": "b356",
+ "name": "Interurban Building",
+ "osmRef": "way/226321146",
+ "layout": {
+  "xz": [
+   151.0,
+   156.3
+  ],
+  "heightM": 28.0,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.0,
+    19.0
+   ],
+   [
+    16.5,
+    18.5
+   ],
+   [
+    17.5,
+    -19.0
+   ],
+   [
+    -16.5,
+    -18.0
+   ],
+   [
+    -18.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 1301
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Interurban Building",
+  "building": "retail",
+  "building:levels": "6",
+  "start_date": "1892",
+  "wikidata": "Q106433874",
+  "wikipedia": "en:Interurban Building (Seattle)"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q106433874",
+  "label": "Interurban Building",
+  "description": null,
+  "architect": [
+   "The Parkinsons"
+  ],
+  "style": [
+   "Richardsonian Romanesque"
+  ],
+  "images": [
+   "Seattle - Interurban Building 01.jpg"
+  ],
+  "commonsCategory": "Interurban Building",
+  "enwiki": "Interurban Building (Seattle)"
+ },
+ "wikipedia": {
+  "title": "Interurban Building (Seattle)",
+  "infoboxImage": "Seattle - Interurban Building 01.jpg",
+  "infobox": {
+   "architect": "John B. Parkinson"
+  },
+  "lead": "c office building located at Yesler Way and Occidental Way S in the Pioneer Square neighborhood of Seattle, Washington, United States. Built from 1890 to 1891 for the then recently formed Seattle National Bank, it is one of the finest examples of Richardsonian Romanesque architecture in the Pacific Northwest and has been cited by local architects as one of the most beautiful buildings in downtown Seattle. It was the breakthrough project of young architect John Parkinson, who would go on to design many notable buildings in the Los Angeles area in the late 19th and early 20th century.\nThe Seattle National Bank would vacate the building after only five years, followed by numerous legal battles between its owners, creditors and builders that ultimately led to the foreclosure of the building. It came under the ownership of New York industrialist Lyman Cornelius Smith who would rename it the Pacific Block in 1899. From 1904 to 1928, the Puget Sound Electric Railway's Seattle–Tacoma interurban line terminated in front of the building and the former bank lobby was used as a ticket office and waiting room. The building was threatened with demolition several times in the 1910s and 1920s but plans to replace the building with a skyscraper always fell through. The building underwent a major interior modernization beginning in 1929 under L.C. Smith's heirs, which included demolition of the entire Southeast wing of the building. The building was renamed again to the Smith Tower Annex, which it would remain until its most recent restoration in the late 1970s after which it was renamed the Interurban Building as a nod to its role in local transportation. It was listed on the National Register of Historic Places in 1970 as a contributing property to the Pioneer Square Historic District.",
+  "sections": {
+   "The Interurban Building": "In the early 1970s the building, which had become mostly vacant and infested with pigeons over the course of the previous decade, was purchased by architect and contractor George Filler and his wife Evelyn who undertook a multi-year $1.7 million project to upgrade the building's interior for modern office and retail tenants. During this time a faux vintage mural advertising Washington State Ferries was painted over a ghost sign for Sperry Flour on the building's south wall by Wallmarx as part of the \"Seattle Walls\" mural program, funded by the Downtown Seattle Development Association and the Seattle Arts Commission. Upon completion of renovations in 1977 the building was renamed the Interurban Building and once again became a prestigious office address for lawyers and agents."
+  }
+ },
+ "heights": {
+  "layout": 28.0
+ }
+}

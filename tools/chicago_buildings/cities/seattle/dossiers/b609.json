@@ -1,0 +1,62 @@
+{
+ "building": "b609",
+ "name": "Bart Harvey",
+ "osmRef": "way/231658839",
+ "layout": {
+  "xz": [
+   148.3,
+   -321.3
+  ],
+  "heightM": 21.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.0,
+    9.5
+   ],
+   [
+    15.5,
+    9.0
+   ],
+   [
+    15.5,
+    -1.0
+   ],
+   [
+    19.0,
+    -1.5
+   ],
+   [
+    18.0,
+    -9.0
+   ],
+   [
+    -11.5,
+    -9.0
+   ],
+   [
+    -17.0,
+    -10.5
+   ],
+   [
+    -19.0,
+    -8.0
+   ]
+  ],
+  "areaM2": 649
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Bart Harvey",
+  "addr:housenumber": "430",
+  "addr:street": "Minor Avenue North",
+  "building": "yes",
+  "website": "https://lihi.org/properties/bart-harvey/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 21.5
+ }
+}

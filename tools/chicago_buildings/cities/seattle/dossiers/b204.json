@@ -1,0 +1,46 @@
+{
+ "building": "b204",
+ "name": "Kelleher House",
+ "osmRef": "way/365611009",
+ "layout": {
+  "xz": [
+   260.3,
+   -46.8
+  ],
+  "heightM": 47.0,
+  "levels": 13,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.5,
+    -2.5
+   ],
+   [
+    -4.0,
+    15.0
+   ],
+   [
+    15.0,
+    3.5
+   ],
+   [
+    3.5,
+    -15.0
+   ]
+  ],
+  "areaM2": 480
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Kelleher House",
+  "addr:housenumber": "1120",
+  "addr:street": "Spring Street",
+  "building": "apartments",
+  "building:levels": "17"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 47.0
+ }
+}

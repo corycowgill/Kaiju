@@ -1,0 +1,96 @@
+{
+ "building": "b1094",
+ "name": "Denny Park Lutheran Church",
+ "osmRef": "way/231664176",
+ "layout": {
+  "xz": [
+   15.5,
+   -254.9
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    17.5,
+    9.0
+   ],
+   [
+    18.0,
+    -17.0
+   ],
+   [
+    8.5,
+    -17.5
+   ],
+   [
+    8.5,
+    -11.5
+   ],
+   [
+    1.5,
+    -11.5
+   ],
+   [
+    1.5,
+    -17.5
+   ],
+   [
+    -10.0,
+    -17.5
+   ],
+   [
+    -10.0,
+    -15.5
+   ],
+   [
+    -13.5,
+    -15.5
+   ],
+   [
+    -15.0,
+    1.5
+   ],
+   [
+    -18.0,
+    1.5
+   ],
+   [
+    -17.5,
+    13.0
+   ],
+   [
+    0.5,
+    13.5
+   ],
+   [
+    0.0,
+    17.0
+   ],
+   [
+    15.5,
+    16.0
+   ],
+   [
+    15.5,
+    8.5
+   ]
+  ],
+  "areaM2": 1012
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Denny Park Lutheran Church",
+  "addr:housenumber": "766",
+  "addr:street": "John Street",
+  "building": "yes",
+  "start_date": "1939",
+  "website": "http://dennyparklutheran.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

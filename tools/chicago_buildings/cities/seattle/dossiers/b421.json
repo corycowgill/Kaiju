@@ -1,0 +1,123 @@
+{
+ "building": "b421",
+ "name": "Seattle Marriott Waterfront",
+ "osmRef": "way/223927903",
+ "layout": {
+  "xz": [
+   -61.1,
+   -48.5
+  ],
+  "heightM": 26.0,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -27.0,
+    -52.0
+   ],
+   [
+    -49.5,
+    -27.5
+   ],
+   [
+    -54.5,
+    -19.0
+   ],
+   [
+    -41.0,
+    -7.5
+   ],
+   [
+    -37.5,
+    -9.0
+   ],
+   [
+    -31.5,
+    -6.5
+   ],
+   [
+    -25.5,
+    -12.0
+   ],
+   [
+    -16.5,
+    -4.5
+   ],
+   [
+    -26.0,
+    6.0
+   ],
+   [
+    -9.5,
+    22.0
+   ],
+   [
+    -8.0,
+    20.5
+   ],
+   [
+    -6.5,
+    22.0
+   ],
+   [
+    -7.5,
+    24.5
+   ],
+   [
+    -4.5,
+    27.0
+   ],
+   [
+    23.5,
+    49.0
+   ],
+   [
+    32.0,
+    48.0
+   ],
+   [
+    52.5,
+    24.5
+   ],
+   [
+    47.5,
+    20.5
+   ],
+   [
+    51.0,
+    17.0
+   ],
+   [
+    45.5,
+    12.0
+   ],
+   [
+    46.5,
+    10.5
+   ]
+  ],
+  "areaM2": 4597
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seattle Marriott Waterfront",
+  "addr:housenumber": "2100",
+  "addr:street": "Alaskan Way",
+  "building": "yes",
+  "building:levels": "8",
+  "start_date": "2003",
+  "wikidata": "Q111393882",
+  "website": "https://www.marriott.com/hotels/travel/seawf-seattle-marriott-waterfront/",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q111393882",
+  "label": "Seattle Marriott Waterfront",
+  "description": "hotel in Seattle, United States"
+ },
+ "heights": {
+  "layout": 26.0
+ }
+}

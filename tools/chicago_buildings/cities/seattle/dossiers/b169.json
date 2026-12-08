@@ -1,0 +1,88 @@
+{
+ "building": "b169",
+ "name": "Amazon.com Brazil",
+ "osmRef": "way/338467042",
+ "layout": {
+  "xz": [
+   46.7,
+   -314.3
+  ],
+  "heightM": 55.5,
+  "levels": 15,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.0,
+    25.0
+   ],
+   [
+    4.5,
+    23.0
+   ],
+   [
+    4.5,
+    31.0
+   ],
+   [
+    -3.5,
+    31.0
+   ],
+   [
+    -3.5,
+    55.5
+   ],
+   [
+    18.5,
+    55.5
+   ],
+   [
+    19.0,
+    -55.0
+   ],
+   [
+    3.5,
+    -55.0
+   ],
+   [
+    3.0,
+    -53.5
+   ],
+   [
+    -3.0,
+    -53.5
+   ],
+   [
+    -3.0,
+    -55.0
+   ],
+   [
+    -18.0,
+    -55.5
+   ],
+   [
+    -18.5,
+    -4.0
+   ],
+   [
+    -15.5,
+    -4.0
+   ]
+  ],
+  "areaM2": 3492
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Amazon.com Brazil",
+  "alt_name": "SEA53",
+  "addr:housenumber": "400",
+  "addr:street": "9th Avenue North",
+  "building": "commercial",
+  "building:levels": "12",
+  "start_date": "2015"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 55.5
+ }
+}

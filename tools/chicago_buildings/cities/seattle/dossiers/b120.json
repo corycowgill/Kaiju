@@ -1,0 +1,71 @@
+{
+ "building": "b120",
+ "name": "Coast Seattle Downtown",
+ "osmRef": "",
+ "layout": {
+  "xz": [
+   141.1,
+   -15.2
+  ],
+  "heightM": 81.5,
+  "levels": 23,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -21.5,
+    -1.0
+   ],
+   [
+    -10.0,
+    18.5
+   ],
+   [
+    21.5,
+    0.5
+   ],
+   [
+    9.5,
+    -20.0
+   ]
+  ],
+  "areaM2": 842
+ },
+ "podiums": [
+  "b253",
+  "b254"
+ ],
+ "osm": {},
+ "parts": [
+  {
+   "osm": "way/396824065",
+   "poly": [
+    [
+     -22.48,
+     -2.22
+    ],
+    [
+     8.13,
+     -20.9
+    ],
+    [
+     18.75,
+     -3.61
+    ],
+    [
+     -11.87,
+     15.07
+    ]
+   ],
+   "top": 90.0,
+   "min": 0.0,
+   "areaM2": 728,
+   "material": "brick"
+  }
+ ],
+ "partsCoverage": 0.86,
+ "partsTopM": 90.0,
+ "heights": {
+  "layout": 81.5,
+  "parts": 90.0
+ }
+}

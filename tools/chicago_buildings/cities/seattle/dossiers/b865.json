@@ -1,0 +1,58 @@
+{
+ "building": "b865",
+ "name": "The Bemis Building",
+ "osmRef": "way/226281365",
+ "layout": {
+  "xz": [
+   94.1,
+   413.4
+  ],
+  "heightM": 17.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -19.0,
+    -5.0
+   ],
+   [
+    -19.5,
+    30.5
+   ],
+   [
+    25.5,
+    30.5
+   ],
+   [
+    25.5,
+    -18.0
+   ],
+   [
+    22.0,
+    -30.5
+   ],
+   [
+    -25.5,
+    -31.0
+   ],
+   [
+    -25.5,
+    -5.0
+   ]
+  ],
+  "areaM2": 2879
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Bemis Building",
+  "addr:housenumber": "55",
+  "addr:street": "South Atlantic Street",
+  "building": "yes",
+  "website": "http://www.bemisbuilding.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.5
+ }
+}

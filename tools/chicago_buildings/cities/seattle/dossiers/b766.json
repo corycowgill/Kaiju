@@ -1,0 +1,52 @@
+{
+ "building": "b766",
+ "name": "Amazon.com Roxanne",
+ "osmRef": "way/231664192",
+ "layout": {
+  "xz": [
+   66.8,
+   -259.7
+  ],
+  "heightM": 19.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.0,
+    -47.0
+   ],
+   [
+    -17.0,
+    43.5
+   ],
+   [
+    -16.0,
+    45.5
+   ],
+   [
+    16.5,
+    47.5
+   ],
+   [
+    17.0,
+    -47.0
+   ]
+  ],
+  "areaM2": 3154
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Amazon.com Roxanne",
+  "alt_name": "SEA37",
+  "addr:housenumber": "202",
+  "addr:street": "Westlake Avenue North",
+  "building": "office",
+  "building:levels": "6",
+  "start_date": "2013"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 19.0
+ }
+}

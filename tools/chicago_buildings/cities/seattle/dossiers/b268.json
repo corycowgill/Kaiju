@@ -1,0 +1,68 @@
+{
+ "building": "b268",
+ "name": "",
+ "osmRef": "way/226128966",
+ "layout": {
+  "xz": [
+   -167.6,
+   -442.7
+  ],
+  "heightM": 36.5,
+  "levels": 10,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -12.0,
+    -4.0
+   ],
+   [
+    -13.5,
+    4.0
+   ],
+   [
+    -12.0,
+    4.0
+   ],
+   [
+    -12.0,
+    7.0
+   ],
+   [
+    13.5,
+    6.5
+   ],
+   [
+    13.5,
+    -2.0
+   ],
+   [
+    5.5,
+    -2.0
+   ],
+   [
+    2.0,
+    -7.5
+   ],
+   [
+    -7.5,
+    -7.5
+   ],
+   [
+    -9.0,
+    -4.0
+   ]
+  ],
+  "areaM2": 303
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "1000",
+  "addr:street": "Warren Avenue North",
+  "building": "house"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 36.5
+ }
+}

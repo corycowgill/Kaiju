@@ -1,0 +1,103 @@
+{
+ "building": "b1301",
+ "name": "Sacred Heart Catholic Church",
+ "osmRef": "way/108121486",
+ "layout": {
+  "xz": [
+   -160.3,
+   -267.7
+  ],
+  "heightM": 12.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    13.0,
+    5.5
+   ],
+   [
+    10.5,
+    5.5
+   ],
+   [
+    10.0,
+    -11.0
+   ],
+   [
+    11.5,
+    -11.0
+   ],
+   [
+    11.5,
+    -20.0
+   ],
+   [
+    14.0,
+    -23.5
+   ],
+   [
+    10.5,
+    -25.5
+   ],
+   [
+    -4.0,
+    -25.0
+   ],
+   [
+    -4.0,
+    -27.0
+   ],
+   [
+    -8.0,
+    -27.0
+   ],
+   [
+    -8.0,
+    5.0
+   ],
+   [
+    -14.0,
+    5.0
+   ],
+   [
+    -13.0,
+    13.0
+   ],
+   [
+    -8.5,
+    12.0
+   ],
+   [
+    -8.5,
+    27.0
+   ],
+   [
+    10.0,
+    27.0
+   ],
+   [
+    9.5,
+    18.5
+   ],
+   [
+    13.0,
+    18.5
+   ]
+  ],
+  "areaM2": 1065
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Sacred Heart Catholic Church",
+  "addr:housenumber": "231",
+  "addr:street": "2nd Avenue North",
+  "building": "church",
+  "website": "https://sacredheartseattle.org/",
+  "amenity": "place_of_worship"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.5
+ }
+}

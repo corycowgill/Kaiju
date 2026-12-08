@@ -1,0 +1,372 @@
+{
+ "building": "b512",
+ "name": "Town Hall Seattle",
+ "osmRef": "way/140675988",
+ "layout": {
+  "xz": [
+   189.6,
+   -11.3
+  ],
+  "heightM": 23.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    4.0,
+    -22.0
+   ],
+   [
+    -2.5,
+    -17.5
+   ],
+   [
+    -3.5,
+    -19.0
+   ],
+   [
+    -24.0,
+    -4.5
+   ],
+   [
+    -6.0,
+    24.5
+   ],
+   [
+    21.0,
+    4.0
+   ],
+   [
+    10.5,
+    -17.5
+   ],
+   [
+    8.0,
+    -15.5
+   ]
+  ],
+  "areaM2": 1139
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Town Hall Seattle",
+  "addr:housenumber": "1119",
+  "addr:street": "8th Avenue",
+  "building": "civic",
+  "building:levels": "3",
+  "start_date": "1916",
+  "wikidata": "Q7829968",
+  "wikipedia": "en:Town Hall Seattle",
+  "website": "https://townhallseattle.org/",
+  "amenity": "community_centre"
+ },
+ "parts": [
+  {
+   "osm": "way/396819722",
+   "poly": [
+    [
+     -9.56,
+     2.23
+    ],
+    [
+     -8.12,
+     3.74
+    ],
+    [
+     -6.21,
+     4.59
+    ],
+    [
+     -4.12,
+     4.63
+    ],
+    [
+     -2.16,
+     3.88
+    ],
+    [
+     -0.65,
+     2.44
+    ],
+    [
+     0.19,
+     0.53
+    ],
+    [
+     0.24,
+     -1.55
+    ],
+    [
+     -0.52,
+     -3.49
+    ],
+    [
+     -1.96,
+     -5.01
+    ],
+    [
+     -3.87,
+     -5.84
+    ],
+    [
+     -5.96,
+     -5.9
+    ],
+    [
+     -7.91,
+     -5.14
+    ],
+    [
+     -9.43,
+     -3.71
+    ],
+    [
+     -10.27,
+     -1.79
+    ],
+    [
+     -10.32,
+     0.29
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 88,
+   "roof_shape": "dome"
+  },
+  {
+   "osm": "way/396819723",
+   "poly": [
+    [
+     -10.33,
+     2.69
+    ],
+    [
+     -8.64,
+     4.5
+    ],
+    [
+     -6.39,
+     5.53
+    ],
+    [
+     -3.91,
+     5.62
+    ],
+    [
+     -1.58,
+     4.77
+    ],
+    [
+     0.24,
+     3.09
+    ],
+    [
+     1.27,
+     0.84
+    ],
+    [
+     1.36,
+     -1.63
+    ],
+    [
+     0.5,
+     -3.95
+    ],
+    [
+     -1.19,
+     -5.76
+    ],
+    [
+     -3.44,
+     -6.8
+    ],
+    [
+     -5.91,
+     -6.89
+    ],
+    [
+     -8.24,
+     -6.03
+    ],
+    [
+     -10.06,
+     -4.35
+    ],
+    [
+     -11.09,
+     -2.1
+    ],
+    [
+     -11.19,
+     0.37
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 123
+  },
+  {
+   "osm": "way/396819726",
+   "poly": [
+    [
+     -7.68,
+     11.34
+    ],
+    [
+     6.87,
+     2.71
+    ],
+    [
+     10.98,
+     9.6
+    ],
+    [
+     -3.57,
+     18.23
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 136,
+   "roof_shape": "gabled"
+  },
+  {
+   "osm": "way/396819727",
+   "poly": [
+    [
+     -2.0,
+     -12.16
+    ],
+    [
+     6.04,
+     -16.91
+    ],
+    [
+     10.18,
+     -9.97
+    ],
+    [
+     14.91,
+     -2.05
+    ],
+    [
+     6.87,
+     2.71
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 162,
+   "roof_shape": "gabled"
+  },
+  {
+   "osm": "way/396819728",
+   "poly": [
+    [
+     -16.55,
+     -3.53
+    ],
+    [
+     -7.68,
+     11.34
+    ],
+    [
+     6.87,
+     2.71
+    ],
+    [
+     -2.0,
+     -12.16
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 293
+  },
+  {
+   "osm": "way/396819730",
+   "poly": [
+    [
+     -2.0,
+     -12.16
+    ],
+    [
+     -16.55,
+     -3.53
+    ],
+    [
+     -21.14,
+     -11.22
+    ],
+    [
+     -6.59,
+     -19.85
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 152,
+   "roof_shape": "gabled"
+  },
+  {
+   "osm": "way/396819731",
+   "poly": [
+    [
+     -7.68,
+     11.34
+    ],
+    [
+     -12.97,
+     14.48
+    ],
+    [
+     -17.15,
+     7.48
+    ],
+    [
+     -21.84,
+     -0.38
+    ],
+    [
+     -16.55,
+     -3.53
+    ]
+   ],
+   "top": null,
+   "min": 0.0,
+   "areaM2": 107,
+   "roof_shape": "gabled"
+  }
+ ],
+ "partsCoverage": 0.93,
+ "partsTopM": null,
+ "wikidata": {
+  "id": "Q7829968",
+  "label": "Town Hall Seattle",
+  "description": "non-profit organization in the USA",
+  "year": "1916",
+  "architect": [
+   "George Foote Dunham"
+  ],
+  "style": [
+   "Neoclassical architecture"
+  ],
+  "images": [
+   "Seattle Town Hall 01B.jpg"
+  ],
+  "commonsCategory": "Town Hall Seattle",
+  "enwiki": "Town Hall Seattle"
+ },
+ "wikipedia": {
+  "title": "Town Hall Seattle",
+  "infoboxImage": "Seattle Town Hall 01B.jpg",
+  "infobox": {
+   "architect": "George Foote Dunham"
+  },
+  "lead": "Town Hall Seattle, or Town Hall locally, is a cultural center and performance hall located on Seattle, Washington, USA's First Hill at 1119 8th Ave. Built as Fourth Church of Christ, Scientist, Seattle, a Church of Christ, Scientist church, from 1916 to 1922, it was sold by the church to its current owners in 1998 and reopened in 1999. In 2017, Town Hall announced they raised $20 million for a \"top-to-bottom\" renovation. In January 2019, they announced construction issues delayed their planned reopening. Town Hall officially completed construction and reopened its doors to the public on May 16, 2019.\n\nIt was designated a Seattle Landmark in 2012 and was listed on the National Register of Historic Places as \"Fourth Church of Christ, Scientist\" in 2013."
+ },
+ "heights": {
+  "layout": 23.5
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "building": "b1178",
+ "name": "Frye Art Museum",
+ "osmRef": "relation/3185569",
+ "layout": {
+  "xz": [
+   277.1,
+   26.2
+  ],
+  "heightM": 13.5,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -38.0,
+    -19.0
+   ],
+   [
+    -52.0,
+    -10.5
+   ],
+   [
+    -13.5,
+    52.0
+   ],
+   [
+    -9.5,
+    49.5
+   ],
+   [
+    -13.0,
+    44.5
+   ],
+   [
+    -8.5,
+    44.5
+   ],
+   [
+    -6.0,
+    49.0
+   ],
+   [
+    19.5,
+    33.5
+   ],
+   [
+    17.5,
+    29.5
+   ],
+   [
+    30.5,
+    23.0
+   ],
+   [
+    30.0,
+    21.5
+   ],
+   [
+    43.0,
+    13.5
+   ],
+   [
+    38.0,
+    5.0
+   ],
+   [
+    36.5,
+    6.0
+   ],
+   [
+    35.5,
+    4.0
+   ],
+   [
+    44.5,
+    -1.5
+   ],
+   [
+    41.0,
+    -7.0
+   ],
+   [
+    38.0,
+    -5.0
+   ],
+   [
+    34.0,
+    -11.0
+   ],
+   [
+    24.0,
+    -8.0
+   ],
+   [
+    25.0,
+    -5.5
+   ],
+   [
+    21.0,
+    -2.0
+   ],
+   [
+    3.5,
+    9.0
+   ],
+   [
+    -6.0,
+    -6.5
+   ],
+   [
+    -20.5,
+    2.5
+   ],
+   [
+    -33.0,
+    -20.0
+   ],
+   [
+    -36.5,
+    -23.0
+   ],
+   [
+    -39.5,
+    -21.0
+   ]
+  ],
+  "areaM2": 3204
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Frye Art Museum",
+  "addr:housenumber": "704",
+  "addr:street": "Terry Avenue",
+  "building": "yes",
+  "wikidata": "Q5506587",
+  "website": "https://fryemuseum.org/",
+  "tourism": "museum"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q5506587",
+  "label": "Frye Art Museum",
+  "description": "art museum in Seattle",
+  "year": "1952",
+  "images": [
+   "Frye Museum winter.jpg"
+  ],
+  "commonsCategory": "Frye Museum",
+  "enwiki": "Frye Art Museum"
+ },
+ "wikipedia": {
+  "title": "Frye Art Museum",
+  "infoboxImage": "Frye Museum winter.jpg",
+  "infobox": {
+   "architect": "Paul Thiry (1952) original; Rick Sundberg of Olson Sundberg Kundig Allen Architects – (1997) remodel"
+  },
+  "lead": "The Frye Art Museum is a modern and contemporary art museum in the First Hill neighborhood of Seattle, Washington. It was founded in 1952 to house the collection of Charles and Emma Frye and has since grown to include rotating temporary exhibitions of emerging and contemporary artists.",
+  "sections": {
+   "Architecture": "The building for the Frye Art Museum was originally designed by architect Paul Thiry. In the mid 1990s the museum was expanded and renovated by architect Rick Sundberg of Olson Sundberg Kundig Allen Architects. The museum added a 142-seat auditorium and an education studio as part of the renovation."
+  }
+ },
+ "heights": {
+  "layout": 13.5
+ }
+}

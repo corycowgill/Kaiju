@@ -1,0 +1,131 @@
+{
+ "building": "b127",
+ "name": "1200 Fifth",
+ "osmRef": "way/107124282",
+ "layout": {
+  "xz": [
+   142.8,
+   3.0
+  ],
+  "heightM": 79.0,
+  "levels": 22,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    5.5,
+    -25.0
+   ],
+   [
+    -25.0,
+    -6.0
+   ],
+   [
+    -6.0,
+    25.0
+   ],
+   [
+    25.0,
+    6.0
+   ]
+  ],
+  "areaM2": 1319
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "1200 Fifth",
+  "addr:housenumber": "1200",
+  "addr:street": "5th Avenue",
+  "building": "yes",
+  "start_date": "1964",
+  "building:material": "glass",
+  "wikidata": "Q5968781",
+  "wikipedia": "en:1200 Fifth"
+ },
+ "parts": [
+  {
+   "osm": "way/397021759",
+   "poly": [
+    [
+     -9.7,
+     -2.5
+    ],
+    [
+     1.53,
+     -9.45
+    ],
+    [
+     8.85,
+     2.31
+    ],
+    [
+     -2.38,
+     9.27
+    ]
+   ],
+   "top": 84.0,
+   "min": 0.0,
+   "areaM2": 183
+  },
+  {
+   "osm": "way/357831876",
+   "poly": [
+    [
+     -23.78,
+     -4.64
+    ],
+    [
+     6.27,
+     -23.23
+    ],
+    [
+     24.53,
+     6.11
+    ],
+    [
+     -5.52,
+     24.7
+    ]
+   ],
+   "top": 81.0,
+   "min": 0.0,
+   "areaM2": 1221,
+   "material": "mirror"
+  }
+ ],
+ "partsCoverage": 1.06,
+ "partsTopM": 84.0,
+ "wikidata": {
+  "id": "Q5968781",
+  "label": "IBM Building",
+  "description": "building in Seattle, Washington, USA",
+  "floors": [
+   20
+  ],
+  "year": "1964",
+  "architect": [
+   "Minoru Yamasaki"
+  ],
+  "images": [
+   "Ibm building in seattle.jpg"
+  ],
+  "commonsCategory": "IBM Tower, Seattle",
+  "enwiki": "1200 Fifth"
+ },
+ "wikipedia": {
+  "title": "1200 Fifth",
+  "infoboxImage": "IBM Tower 3.JPG",
+  "infobox": {
+   "architect": "Minoru Yamasaki NBBJ",
+   "floor_count": "20",
+   "antenna_spire": "| roof =",
+   "top_floor": "| floor_count = 20",
+   "completion_date": "October 1964"
+  },
+  "lead": "1200 Fifth, formerly the IBM Building, is a 20-story office building in the Metropolitan Tract, part of downtown Seattle, Washington, United States. The building was designed by Minoru Yamasaki, who also was architect of Rainier Tower on the corner diagonally opposite, and the World Trade Center in New York City. Yamasaki also designed the surrounding plaza, and had been interested in public spaces after spending the beginning of his career in New York City, where he was influenced by the Rockefeller Center. These public plazas later became a recurring feature in his work. Construction on the building began in May 1963 and it was completed in October 1964.\n\nThe base of the tower features arches that form 12 columns around the perimeter, which take the load of the bundled tube structure above and channel it into the substructure of a parking garage below the tower. The arches are true arches, meaning they are load bearing, not decorative. Above the arches are 18 stories of bundled tube facade, structured with high-strength steel tubes encased in white precast concrete sleeves. These sleeves both act as mullions and function as a sun shade system.\n\nNard Jones wrote in 1972 that \"There is an architectural poetry about [the building] that is at variance with the endless jibes at computerization and the alleged sober pragmatism of IBM personnel.\" The building's crown has a series of 191 \"fins\" that measure tall and surround the machinery floors.\n\nThe corner of the complex at 5th Avenue and University Street was the site of the Seattle Ice Arena from 1915 to 1963."
+ },
+ "heights": {
+  "layout": 79.0,
+  "parts": 84.0
+ }
+}

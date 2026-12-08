@@ -1,0 +1,94 @@
+{
+ "building": "b316",
+ "name": "Hotel Theodore",
+ "osmRef": "way/363046838",
+ "layout": {
+  "xz": [
+   125.9,
+   -77.6
+  ],
+  "heightM": 30.5,
+  "levels": 8,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -43.0,
+    -35.0
+   ],
+   [
+    12.0,
+    54.5
+   ],
+   [
+    43.5,
+    35.5
+   ],
+   [
+    -12.0,
+    -54.0
+   ]
+  ],
+  "areaM2": 3847
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Hotel Theodore",
+  "addr:housenumber": "1531",
+  "addr:street": "7th Avenue",
+  "building": "yes",
+  "start_date": "1930",
+  "wikidata": "Q111393868",
+  "website": "https://hoteltheodore.com/",
+  "tourism": "hotel"
+ },
+ "parts": [
+  {
+   "osm": "way/363046837",
+   "poly": [
+    [
+     -30.95,
+     -40.48
+    ],
+    [
+     -23.92,
+     -29.14
+    ],
+    [
+     -17.41,
+     -33.15
+    ],
+    [
+     -13.54,
+     -26.9
+    ],
+    [
+     -1.46,
+     -34.35
+    ],
+    [
+     -3.09,
+     -36.98
+    ],
+    [
+     -12.36,
+     -51.93
+    ]
+   ],
+   "top": 69.8,
+   "min": 0.0,
+   "areaM2": 396
+  }
+ ],
+ "partsCoverage": 0.1,
+ "partsTopM": 69.8,
+ "wikidata": {
+  "id": "Q111393868",
+  "label": "Hotel Theodore",
+  "description": "hotel in Seattle, United States"
+ },
+ "heights": {
+  "layout": 30.5,
+  "parts": 69.8
+ }
+}

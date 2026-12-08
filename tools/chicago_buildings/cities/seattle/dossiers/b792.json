@@ -1,0 +1,73 @@
+{
+ "building": "b792",
+ "name": "Trio Condos",
+ "osmRef": "way/223789672",
+ "layout": {
+  "xz": [
+   -206.3,
+   -217.4
+  ],
+  "heightM": 18.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -30.0,
+    -25.0
+   ],
+   [
+    -30.5,
+    -2.0
+   ],
+   [
+    -24.5,
+    -3.0
+   ],
+   [
+    0.5,
+    19.5
+   ],
+   [
+    -2.0,
+    22.5
+   ],
+   [
+    17.0,
+    39.5
+   ],
+   [
+    40.0,
+    13.5
+   ],
+   [
+    20.5,
+    -3.5
+   ],
+   [
+    16.0,
+    1.5
+   ],
+   [
+    0.5,
+    -11.5
+   ],
+   [
+    1.0,
+    -25.0
+   ]
+  ],
+  "areaM2": 2094
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Trio Condos",
+  "building": "apartments",
+  "building:levels": "6",
+  "start_date": "2008"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 18.5
+ }
+}

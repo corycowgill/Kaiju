@@ -1,0 +1,44 @@
+{
+ "building": "b263",
+ "name": "",
+ "osmRef": "way/980668941",
+ "layout": {
+  "xz": [
+   281.2,
+   -409.5
+  ],
+  "heightM": 37.0,
+  "levels": 10,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -5.5,
+    -7.5
+   ],
+   [
+    -5.5,
+    7.0
+   ],
+   [
+    5.0,
+    7.5
+   ],
+   [
+    5.0,
+    -8.0
+   ]
+  ],
+  "areaM2": 158
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "addr:housenumber": "761",
+  "addr:street": "Boylston Avenue East",
+  "building": "house"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 37.0
+ }
+}

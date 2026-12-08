@@ -1,0 +1,94 @@
+{
+ "building": "b1104",
+ "name": "Debonair",
+ "osmRef": "way/365611775",
+ "layout": {
+  "xz": [
+   228.5,
+   -81.4
+  ],
+  "heightM": 14.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.0,
+    3.5
+   ],
+   [
+    -10.0,
+    13.0
+   ],
+   [
+    -2.0,
+    8.0
+   ],
+   [
+    -1.0,
+    10.0
+   ],
+   [
+    1.5,
+    8.5
+   ],
+   [
+    -1.0,
+    4.5
+   ],
+   [
+    4.0,
+    1.0
+   ],
+   [
+    6.5,
+    5.5
+   ],
+   [
+    9.5,
+    4.0
+   ],
+   [
+    8.0,
+    2.0
+   ],
+   [
+    16.0,
+    -3.0
+   ],
+   [
+    9.5,
+    -12.5
+   ],
+   [
+    2.0,
+    -8.0
+   ],
+   [
+    0.5,
+    -10.0
+   ],
+   [
+    -9.5,
+    -4.0
+   ],
+   [
+    -8.0,
+    -1.5
+   ]
+  ],
+  "areaM2": 376
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Debonair",
+  "addr:housenumber": "1320",
+  "addr:street": "Boren Avenue",
+  "building": "apartments",
+  "start_date": "1963"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 14.0
+ }
+}

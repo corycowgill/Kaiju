@@ -1,0 +1,103 @@
+{
+ "building": "b864",
+ "name": "O'Dea High School",
+ "osmRef": "way/53192725",
+ "layout": {
+  "xz": [
+   264.3,
+   12.2
+  ],
+  "heightM": 17.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -4.0,
+    -40.0
+   ],
+   [
+    -34.0,
+    -21.5
+   ],
+   [
+    -12.5,
+    13.5
+   ],
+   [
+    4.0,
+    3.0
+   ],
+   [
+    10.5,
+    14.0
+   ],
+   [
+    -7.5,
+    25.0
+   ],
+   [
+    2.5,
+    41.0
+   ],
+   [
+    32.5,
+    22.5
+   ],
+   [
+    29.5,
+    17.5
+   ],
+   [
+    32.0,
+    16.0
+   ],
+   [
+    29.5,
+    11.5
+   ],
+   [
+    27.0,
+    13.0
+   ],
+   [
+    22.5,
+    6.0
+   ],
+   [
+    24.5,
+    5.0
+   ]
+  ],
+  "areaM2": 2343
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "O'Dea High School",
+  "addr:housenumber": "802",
+  "addr:street": "Terry Avenue",
+  "building": "school",
+  "wikidata": "Q7071753",
+  "website": "https://www.odea.org/"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q7071753",
+  "label": "O'Dea High School",
+  "description": "Catholic high school in Seattle",
+  "year": "1923",
+  "images": [
+   "Seattle O'Dea pano 01.jpg"
+  ],
+  "commonsCategory": "O'Dea High School",
+  "enwiki": "O'Dea High School"
+ },
+ "wikipedia": {
+  "title": "O'Dea High School",
+  "infoboxImage": "O'Dea High School.png",
+  "lead": "O'Dea High School is a Catholic all boys high school founded in 1923 and is located in Seattle's First Hill neighborhood. The school is named after Edward John O'Dea who was bishop of Seattle when the school was built. O'Dea is a part of the Archdiocese of Seattle.\n\nOf its 480 students in four grades in 2022, 56% were Catholics, 53% were Caucasian, 16% were African American, and 19% were multi-racial. There are 36 instructors and the student-teacher ratio is 14 to 1. The tuition at O'Dea High School for the 2023–2024 school year was $19,555; the school provides over $2 million in financial aid every year."
+ },
+ "heights": {
+  "layout": 17.5
+ }
+}

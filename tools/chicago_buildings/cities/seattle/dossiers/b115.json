@@ -1,0 +1,71 @@
+{
+ "building": "b115",
+ "name": "Plaza 600",
+ "osmRef": "way/223929018",
+ "layout": {
+  "xz": [
+   81.0,
+   -122.7
+  ],
+  "heightM": 83.5,
+  "levels": 23,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -22.5,
+    -7.5
+   ],
+   [
+    -13.5,
+    0.5
+   ],
+   [
+    -19.5,
+    7.5
+   ],
+   [
+    -4.0,
+    21.0
+   ],
+   [
+    2.5,
+    14.0
+   ],
+   [
+    11.0,
+    21.5
+   ],
+   [
+    25.0,
+    5.0
+   ],
+   [
+    -2.5,
+    -19.5
+   ],
+   [
+    1.0,
+    -23.5
+   ],
+   [
+    -3.5,
+    -27.5
+   ]
+  ],
+  "areaM2": 1187
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Plaza 600",
+  "addr:housenumber": "600",
+  "addr:street": "Stewart Street",
+  "building": "commercial",
+  "building:levels": "20",
+  "start_date": "1969"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 83.5
+ }
+}

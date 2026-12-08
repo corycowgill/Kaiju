@@ -1,0 +1,47 @@
+{
+ "building": "b847",
+ "name": "The Pontius Building",
+ "osmRef": "way/231658837",
+ "layout": {
+  "xz": [
+   156.8,
+   -317.7
+  ],
+  "heightM": 17.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.0,
+    27.5
+   ],
+   [
+    18.5,
+    27.5
+   ],
+   [
+    18.0,
+    -27.5
+   ],
+   [
+    -18.5,
+    -27.0
+   ]
+  ],
+  "areaM2": 1998
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Pontius Building",
+  "addr:housenumber": "425",
+  "addr:street": "Pontius Avenue North",
+  "building": "yes",
+  "building:levels": "4",
+  "start_date": "1982"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.5
+ }
+}

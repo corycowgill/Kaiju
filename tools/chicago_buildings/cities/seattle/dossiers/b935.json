@@ -1,0 +1,45 @@
+{
+ "building": "b935",
+ "name": "Kelo",
+ "osmRef": "way/206049396",
+ "layout": {
+  "xz": [
+   288.0,
+   -303.8
+  ],
+  "heightM": 16.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -11.5,
+    -8.0
+   ],
+   [
+    -12.0,
+    7.5
+   ],
+   [
+    11.5,
+    8.0
+   ],
+   [
+    12.0,
+    -7.5
+   ]
+  ],
+  "areaM2": 364
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Kelo",
+  "addr:housenumber": "401",
+  "addr:street": "Boylston Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0
+ }
+}

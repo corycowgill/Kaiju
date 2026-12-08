@@ -1,0 +1,67 @@
+{
+ "building": "b1192",
+ "name": "Conrad",
+ "osmRef": "way/206051289",
+ "layout": {
+  "xz": [
+   266.2,
+   -169.9
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -15.0,
+    14.5
+   ],
+   [
+    12.5,
+    14.5
+   ],
+   [
+    14.5,
+    -15.0
+   ],
+   [
+    -14.0,
+    -14.5
+   ],
+   [
+    -13.5,
+    -2.0
+   ],
+   [
+    1.5,
+    -2.0
+   ],
+   [
+    3.0,
+    0.5
+   ],
+   [
+    1.0,
+    2.0
+   ],
+   [
+    -14.5,
+    1.5
+   ]
+  ],
+  "areaM2": 750
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Conrad",
+  "addr:housenumber": "1631",
+  "addr:street": "Belmont Avenue",
+  "building": "apartments",
+  "building:levels": "4",
+  "start_date": "1928"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

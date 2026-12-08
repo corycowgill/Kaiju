@@ -1,0 +1,78 @@
+{
+ "building": "b433",
+ "name": "Three20 Apartments",
+ "osmRef": "way/344582817",
+ "layout": {
+  "xz": [
+   231.1,
+   -159.3
+  ],
+  "heightM": 25.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground merged x2 (area-weighted)",
+  "footprint": [
+   [
+    -16.5,
+    36.5
+   ],
+   [
+    -14.0,
+    39.0
+   ],
+   [
+    -5.0,
+    39.5
+   ],
+   [
+    14.5,
+    37.0
+   ],
+   [
+    16.0,
+    -37.0
+   ],
+   [
+    10.5,
+    -37.0
+   ],
+   [
+    9.0,
+    -39.0
+   ],
+   [
+    -13.0,
+    -37.5
+   ],
+   [
+    -13.0,
+    -25.0
+   ],
+   [
+    -10.0,
+    -24.0
+   ],
+   [
+    -10.0,
+    16.5
+   ],
+   [
+    -16.0,
+    18.0
+   ]
+  ],
+  "areaM2": 2105
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Three20 Apartments",
+  "addr:housenumber": "320",
+  "addr:street": "East Pine Street",
+  "building": "apartments",
+  "building:levels": "6"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.5
+ }
+}

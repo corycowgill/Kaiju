@@ -1,0 +1,143 @@
+{
+ "building": "b145",
+ "name": "Cornish Commons",
+ "osmRef": "way/239939829",
+ "layout": {
+  "xz": [
+   94.9,
+   -199.8
+  ],
+  "heightM": 68.0,
+  "levels": 19,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    -21.0,
+    4.5
+   ],
+   [
+    -1.5,
+    21.5
+   ],
+   [
+    1.0,
+    18.5
+   ],
+   [
+    -0.5,
+    16.5
+   ],
+   [
+    21.0,
+    -5.5
+   ],
+   [
+    1.5,
+    -22.5
+   ]
+  ],
+  "areaM2": 871
+ },
+ "podiums": [
+  "b1133"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Cornish Commons",
+  "addr:housenumber": "2025",
+  "addr:street": "Terry Avenue",
+  "building": "residential",
+  "start_date": "2015",
+  "building:colour": "#34566f"
+ },
+ "parts": [
+  {
+   "osm": "way/491431733",
+   "poly": [
+    [
+     -0.57,
+     -20.38
+    ],
+    [
+     -10.49,
+     -8.99
+    ],
+    [
+     6.63,
+     5.83
+    ],
+    [
+     7.61,
+     6.67
+    ],
+    [
+     17.53,
+     -4.71
+    ]
+   ],
+   "top": 72.0,
+   "min": 0.0,
+   "areaM2": 362,
+   "colour": "#34566f",
+   "roof_colour": "#fbce13"
+  },
+  {
+   "osm": "way/491431736",
+   "poly": [
+    [
+     8.76,
+     7.68
+    ],
+    [
+     18.69,
+     -3.71
+    ],
+    [
+     17.53,
+     -4.71
+    ],
+    [
+     7.61,
+     6.67
+    ]
+   ],
+   "top": 72.0,
+   "min": 0.0,
+   "areaM2": 23,
+   "colour": "#fbce13",
+   "roof_colour": "#fbce13"
+  },
+  {
+   "osm": "way/491431734",
+   "poly": [
+    [
+     -10.49,
+     -8.99
+    ],
+    [
+     -21.87,
+     4.08
+    ],
+    [
+     -4.75,
+     18.9
+    ],
+    [
+     6.63,
+     5.83
+    ]
+   ],
+   "top": 68.4,
+   "min": 0.0,
+   "areaM2": 392,
+   "colour": "#34566f",
+   "roof_colour": "#fbce13"
+  }
+ ],
+ "partsCoverage": 0.89,
+ "partsTopM": 72.0,
+ "heights": {
+  "layout": 68.0,
+  "parts": 72.0
+ }
+}

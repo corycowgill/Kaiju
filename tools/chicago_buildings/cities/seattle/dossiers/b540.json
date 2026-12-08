@@ -1,0 +1,46 @@
+{
+ "building": "b540",
+ "name": "West Harrison South Tower",
+ "osmRef": "way/231761599",
+ "layout": {
+  "xz": [
+   -239.2,
+   -308.5
+  ],
+  "heightM": 23.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.0,
+    -18.0
+   ],
+   [
+    -18.5,
+    17.5
+   ],
+   [
+    18.5,
+    18.0
+   ],
+   [
+    18.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 1305
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "West Harrison South Tower",
+  "addr:housenumber": "100",
+  "addr:street": "West Harrison Street",
+  "building": "office",
+  "start_date": "1970"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 23.0
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "building": "b1385",
+ "name": "Joey Ray",
+ "osmRef": "way/175951561",
+ "layout": {
+  "xz": [
+   233.9,
+   -294.7
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.5,
+    -16.5
+   ],
+   [
+    -18.5,
+    -1.0
+   ],
+   [
+    -6.0,
+    0.0
+   ],
+   [
+    3.0,
+    -3.0
+   ],
+   [
+    3.5,
+    16.0
+   ],
+   [
+    19.0,
+    16.0
+   ],
+   [
+    18.5,
+    -16.5
+   ]
+  ],
+  "areaM2": 842
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Joey Ray",
+  "addr:housenumber": "331",
+  "addr:street": "Bellevue Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "building": "b882",
+ "name": "The Glengarry",
+ "osmRef": "way/206049404",
+ "layout": {
+  "xz": [
+   272.5,
+   -281.7
+  ],
+  "heightM": 17.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -17.5,
+    7.5
+   ],
+   [
+    18.0,
+    6.5
+   ],
+   [
+    18.0,
+    -7.0
+   ],
+   [
+    -18.0,
+    -6.5
+   ]
+  ],
+  "areaM2": 492
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Glengarry",
+  "addr:housenumber": "309",
+  "addr:street": "Belmont Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 17.0
+ }
+}

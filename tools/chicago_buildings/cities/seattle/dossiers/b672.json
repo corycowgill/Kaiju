@@ -1,0 +1,56 @@
+{
+ "building": "b672",
+ "name": "Taylor 28",
+ "osmRef": "way/231664579",
+ "layout": {
+  "xz": [
+   -43.6,
+   -244.2
+  ],
+  "heightM": 20.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.5,
+    -19.0
+   ],
+   [
+    -16.0,
+    0.0
+   ],
+   [
+    -3.0,
+    0.0
+   ],
+   [
+    -1.0,
+    2.5
+   ],
+   [
+    -1.0,
+    18.5
+   ],
+   [
+    17.0,
+    18.5
+   ],
+   [
+    17.0,
+    -17.5
+   ]
+  ],
+  "areaM2": 942
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Taylor 28",
+  "building": "yes",
+  "start_date": "2009"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.5
+ }
+}

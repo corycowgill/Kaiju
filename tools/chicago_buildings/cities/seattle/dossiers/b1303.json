@@ -1,0 +1,50 @@
+{
+ "building": "b1303",
+ "name": "Strathmore Cooperative",
+ "osmRef": "way/514008279",
+ "layout": {
+  "xz": [
+   -208.1,
+   -298.8
+  ],
+  "heightM": 12.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -18.5,
+    8.5
+   ],
+   [
+    18.5,
+    8.0
+   ],
+   [
+    18.0,
+    -8.5
+   ],
+   [
+    -19.0,
+    -8.0
+   ]
+  ],
+  "areaM2": 611
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Strathmore Cooperative",
+  "addr:housenumber": "7",
+  "addr:street": "Harrison Street",
+  "building": "apartments",
+  "building:levels": "4",
+  "start_date": "1908",
+  "building:colour": "tan",
+  "building:material": "brick",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 12.5
+ }
+}

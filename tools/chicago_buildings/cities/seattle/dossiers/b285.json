@@ -1,0 +1,76 @@
+{
+ "building": "b285",
+ "name": "Imperial House 520",
+ "osmRef": "way/235384853",
+ "layout": {
+  "xz": [
+   237.1,
+   183.8
+  ],
+  "heightM": 33.5,
+  "levels": 9,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    18.5,
+    -6.0
+   ],
+   [
+    -9.5,
+    -5.5
+   ],
+   [
+    -9.5,
+    -12.5
+   ],
+   [
+    -19.0,
+    -12.5
+   ],
+   [
+    -19.0,
+    -6.5
+   ],
+   [
+    -15.5,
+    -6.5
+   ],
+   [
+    -15.5,
+    0.5
+   ],
+   [
+    -18.0,
+    0.5
+   ],
+   [
+    -18.0,
+    9.5
+   ],
+   [
+    -15.5,
+    9.5
+   ],
+   [
+    -15.5,
+    12.5
+   ],
+   [
+    19.0,
+    12.5
+   ]
+  ],
+  "areaM2": 709
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Imperial House 520",
+  "building": "apartments",
+  "building:levels": "12"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 33.5
+ }
+}

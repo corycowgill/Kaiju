@@ -1,0 +1,81 @@
+{
+ "building": "b445",
+ "name": "Amazon.com Obidos",
+ "osmRef": "way/148410636",
+ "layout": {
+  "xz": [
+   90.6,
+   -349.4
+  ],
+  "heightM": 25.5,
+  "levels": 7,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -38.5,
+    -24.0
+   ],
+   [
+    -37.5,
+    18.0
+   ],
+   [
+    13.0,
+    18.0
+   ],
+   [
+    13.0,
+    23.5
+   ],
+   [
+    33.0,
+    26.0
+   ],
+   [
+    33.0,
+    18.0
+   ],
+   [
+    37.5,
+    18.0
+   ],
+   [
+    37.0,
+    13.0
+   ],
+   [
+    38.5,
+    13.0
+   ],
+   [
+    39.0,
+    -23.0
+   ],
+   [
+    -23.0,
+    -26.0
+   ],
+   [
+    -23.0,
+    -23.5
+   ]
+  ],
+  "areaM2": 3378
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Amazon.com Obidos",
+  "alt_name": "SEA25",
+  "addr:housenumber": "551",
+  "addr:street": "Boren Avenue North",
+  "building": "yes",
+  "building:levels": "5",
+  "start_date": "2011",
+  "building:material": "glass"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 25.5
+ }
+}

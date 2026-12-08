@@ -1,0 +1,103 @@
+{
+ "building": "b542",
+ "name": "National Building",
+ "osmRef": "way/232080848",
+ "layout": {
+  "xz": [
+   77.1,
+   84.6
+  ],
+  "heightM": 23.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -7.0,
+    -41.0
+   ],
+   [
+    -35.0,
+    -23.5
+   ],
+   [
+    5.0,
+    42.0
+   ],
+   [
+    33.5,
+    24.0
+   ],
+   [
+    19.5,
+    4.0
+   ],
+   [
+    22.0,
+    2.5
+   ],
+   [
+    18.5,
+    -2.5
+   ],
+   [
+    16.5,
+    -1.5
+   ],
+   [
+    6.5,
+    -16.5
+   ],
+   [
+    9.0,
+    -18.0
+   ],
+   [
+    6.0,
+    -23.5
+   ],
+   [
+    3.5,
+    -22.0
+   ]
+  ],
+  "areaM2": 2526
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "National Building",
+  "addr:housenumber": "1018",
+  "addr:street": "Western Avenue",
+  "building": "yes",
+  "building:levels": "6",
+  "start_date": "1905",
+  "wikidata": "Q6971138",
+  "wikipedia": "en:National Building",
+  "heritage": "yes"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q6971138",
+  "label": "National Building",
+  "description": "building in Washington, United States of America",
+  "images": [
+   "Seattle - National Building 01.jpg"
+  ],
+  "commonsCategory": "National Building, Seattle",
+  "enwiki": "National Building"
+ },
+ "wikipedia": {
+  "title": "National Building",
+  "infoboxImage": "Seattle - National Building 01.jpg",
+  "infobox": {
+   "architect": "Kingsley & AndersonRobert C. Reamer (interior alterations only)"
+  },
+  "lead": "The National Building is a historic warehouse building in downtown Seattle, Washington, located on the east side of Western Avenue between Spring and Madison Streets in what was historically Seattle's commission district. It is now home to the Seattle Weekly. It is a six-story plus basement brick building that covers the entire half-block. The dark red brick facade is simply decorated with piers capped with small Ionic capitals and a small cornice, which is a reproduction of the original cornice. Kingsley & Anderson of Seattle were the architects.\n\nThe National Building was constructed from late 1904 to mid 1905 by the Northern Pacific Railway as part of the road's multimillion-dollar plan to improve their many Seattle properties and capitalize on the city's booming commission trade. One of the building's first tenants was the National Grocery Company which at first only occupied two of the building's eight stories and would later occupy the entire building, becoming its namesake. It would occupy the building until 1930. The building was later home to many small manufacturing and distributing firms and has been an office building since the late 1960s.\n\nThe National Building individually was listed on the National Register of Historic Places on April 29, 1982, and became a city of Seattle landmark collectively with the Globe Building, Beebe Building and Hotel Cecil one year later as \"First Avenue Groups/Waterfront Center\".",
+  "sections": {
+   "Building site": "In the 1890s, The Northern Pacific Railway had acquired large strips of narrow land between Seattle's downtown and the railroad tracks, mostly reclaimed tideland. Their goal was to locate the railroad's terminus here but strong local opposition made them reconsider, eventually leading to the construction of a tunnel and King Street Station. With their original plans scrapped, Northern Pacific rented the property to wholesalers and produce distributors which quickly became a success. Northern Pacific decided to capitalize on this and planned to replace the ramshackle tin buildings with permanent brick warehouses that could be rented to large wholesale firms.\nIn 1904, Northern Pacific subsidiary the Northwest Improvement Company hired the Seattle architectural firm of William Kingsley and Joseph Anderson to design two four story brick warehouses that would face each other on Western Avenue between Spring and Madison Streets in the heart of the city's produce district. Each building, costing about $200,000, would have ample lighting, ten freight elevators, and facilities for moving and storing heavy goods. In the end, only the National Building was built at height. One of the first companies to sign up for the building, which had not yet been built, was the National Grocery Company who had outgrown their small space in Pioneer Square. They leased the southern 40% of the building. As more tenants lined up to lease space in the buildings, Northern Pacific responded by adding two m"
+  }
+ },
+ "heights": {
+  "layout": 23.0
+ }
+}

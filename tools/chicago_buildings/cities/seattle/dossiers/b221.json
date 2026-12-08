@@ -1,0 +1,89 @@
+{
+ "building": "b221",
+ "name": "Seaboard Building",
+ "osmRef": "way/232078051",
+ "layout": {
+  "xz": [
+   89.7,
+   -46.1
+  ],
+  "heightM": 44.0,
+  "levels": 12,
+  "heightSource": "sea2015:apex-ground tower part",
+  "footprint": [
+   [
+    24.5,
+    5.0
+   ],
+   [
+    22.5,
+    4.0
+   ],
+   [
+    5.5,
+    -23.0
+   ],
+   [
+    -13.0,
+    -12.5
+   ],
+   [
+    -8.5,
+    20.0
+   ],
+   [
+    -4.0,
+    22.5
+   ]
+  ],
+  "areaM2": 985
+ },
+ "podiums": [
+  "b424"
+ ],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seaboard Building",
+  "building": "yes",
+  "height": "41.76",
+  "building:levels": "11",
+  "start_date": "1909"
+ },
+ "parts": [
+  {
+   "osm": "way/363046823",
+   "poly": [
+    [
+     6.33,
+     -21.13
+    ],
+    [
+     -9.43,
+     -11.31
+    ],
+    [
+     -5.88,
+     13.35
+    ],
+    [
+     -4.51,
+     14.01
+    ],
+    [
+     19.19,
+     -0.2
+    ]
+   ],
+   "top": 41.76,
+   "min": 0.0,
+   "areaM2": 579
+  }
+ ],
+ "partsCoverage": 0.59,
+ "partsTopM": 41.76,
+ "heights": {
+  "layout": 44.0,
+  "osm": 41.76,
+  "parts": 41.76
+ }
+}

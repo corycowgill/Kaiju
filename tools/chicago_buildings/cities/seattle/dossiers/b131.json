@@ -1,0 +1,39 @@
+{
+ "building": "b131",
+ "name": "",
+ "osmRef": "",
+ "layout": {
+  "xz": [
+   250.9,
+   -429.0
+  ],
+  "heightM": 75.0,
+  "levels": 21,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -4.0,
+    0.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    4.5,
+    0.0
+   ],
+   [
+    3.0,
+    -3.0
+   ]
+  ],
+  "areaM2": 26
+ },
+ "podiums": [],
+ "osm": {},
+ "parts": [],
+ "heights": {
+  "layout": 75.0
+ }
+}

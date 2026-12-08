@@ -1,0 +1,45 @@
+{
+ "building": "b1410",
+ "name": "Carlyle",
+ "osmRef": "way/206049367",
+ "layout": {
+  "xz": [
+   264.0,
+   -288.7
+  ],
+  "heightM": 11.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -16.0,
+    -8.5
+   ],
+   [
+    -16.0,
+    8.5
+   ],
+   [
+    16.5,
+    8.0
+   ],
+   [
+    16.5,
+    -9.0
+   ]
+  ],
+  "areaM2": 552
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Carlyle",
+  "addr:housenumber": "320",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 11.5
+ }
+}

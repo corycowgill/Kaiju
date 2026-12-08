@@ -1,0 +1,76 @@
+{
+ "building": "b1505",
+ "name": "SIFF Cinema Uptown",
+ "osmRef": "way/231761619",
+ "layout": {
+  "xz": [
+   -219.2,
+   -334.2
+  ],
+  "heightM": 11.0,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -20.0,
+    -18.5
+   ],
+   [
+    -19.0,
+    18.0
+   ],
+   [
+    17.0,
+    18.5
+   ],
+   [
+    17.0,
+    -5.0
+   ],
+   [
+    20.0,
+    -9.0
+   ],
+   [
+    17.0,
+    -13.5
+   ],
+   [
+    17.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 1345
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "SIFF Cinema Uptown",
+  "addr:housenumber": "511",
+  "addr:street": "Queen Anne Avenue North",
+  "building": "yes",
+  "start_date": "1926",
+  "wikidata": "Q43306738",
+  "website": "https://www.siff.net/",
+  "amenity": "cinema"
+ },
+ "parts": [],
+ "wikidata": {
+  "id": "Q43306738",
+  "label": "SIFF Cinema Uptown",
+  "description": "movie theater in Seattle, Washington, United States",
+  "images": [
+   "SIFF 2025 Uptown Theater.jpg"
+  ],
+  "commonsCategory": "SIFF Cinema Uptown",
+  "enwiki": "SIFF Cinema Uptown"
+ },
+ "wikipedia": {
+  "title": "SIFF Cinema Uptown",
+  "infoboxImage": "SIFF Uptown Cinema marque—Escape to the Reel World.jpg",
+  "lead": "The SIFF Cinema Uptown, originally known as the Uptown Theater, is a movie theater in the Queen Anne neighborhood of Seattle, Washington. It is owned and operated by the Seattle International Film Festival (SIFF)."
+ },
+ "heights": {
+  "layout": 11.0
+ }
+}

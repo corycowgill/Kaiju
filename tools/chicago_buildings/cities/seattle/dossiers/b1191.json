@@ -1,0 +1,62 @@
+{
+ "building": "b1191",
+ "name": "Richard M. Hudson House",
+ "osmRef": "way/206051227",
+ "layout": {
+  "xz": [
+   259.6,
+   -182.7
+  ],
+  "heightM": 13.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -15.5,
+    -12.5
+   ],
+   [
+    -15.0,
+    12.5
+   ],
+   [
+    15.0,
+    12.0
+   ],
+   [
+    14.5,
+    0.0
+   ],
+   [
+    -2.5,
+    1.5
+   ],
+   [
+    -2.5,
+    -1.5
+   ],
+   [
+    15.0,
+    -0.5
+   ],
+   [
+    15.0,
+    -12.5
+   ]
+  ],
+  "areaM2": 716
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Richard M. Hudson House",
+  "addr:housenumber": "1712",
+  "addr:street": "Summit Avenue",
+  "building": "apartments",
+  "building:levels": "3"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 13.0
+ }
+}

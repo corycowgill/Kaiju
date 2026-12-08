@@ -1,0 +1,55 @@
+{
+ "building": "b681",
+ "name": "The Granada",
+ "osmRef": "way/206051291",
+ "layout": {
+  "xz": [
+   275.3,
+   -199.2
+  ],
+  "heightM": 20.0,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    15.0,
+    -23.5
+   ],
+   [
+    -15.0,
+    -23.5
+   ],
+   [
+    -14.5,
+    23.0
+   ],
+   [
+    2.0,
+    23.0
+   ],
+   [
+    2.0,
+    -7.0
+   ],
+   [
+    15.0,
+    -7.0
+   ]
+  ],
+  "areaM2": 993
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Granada",
+  "addr:housenumber": "1736",
+  "addr:street": "Belmont Avenue",
+  "building": "apartments",
+  "start_date": "1923",
+  "architect": "John A. Creutzer"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 20.0
+ }
+}

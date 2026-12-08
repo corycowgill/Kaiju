@@ -1,0 +1,85 @@
+{
+ "building": "b946",
+ "name": "Base Seattle Command",
+ "osmRef": "way/226197702",
+ "layout": {
+  "xz": [
+   69.3,
+   406.2
+  ],
+  "heightM": 16.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    22.5,
+    -19.5
+   ],
+   [
+    4.0,
+    -20.5
+   ],
+   [
+    -18.5,
+    -19.5
+   ],
+   [
+    -19.0,
+    12.5
+   ],
+   [
+    -21.5,
+    13.0
+   ],
+   [
+    -22.0,
+    17.5
+   ],
+   [
+    -6.5,
+    16.5
+   ],
+   [
+    -6.5,
+    21.5
+   ],
+   [
+    -3.0,
+    21.0
+   ],
+   [
+    -3.0,
+    16.5
+   ],
+   [
+    6.0,
+    18.0
+   ],
+   [
+    6.5,
+    13.0
+   ],
+   [
+    12.0,
+    13.0
+   ]
+  ],
+  "areaM2": 1320
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Base Seattle Command",
+  "alt_name": "Building 1",
+  "addr:housenumber": "1519",
+  "addr:street": "Alaskan Way South",
+  "building": "yes",
+  "start_date": "1925",
+  "website": "https://www.dcms.uscg.mil/Our-Organization/Director-of-Operational-Logistics-DOL/Bases/Base-Seattle/",
+  "heritage": "8"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0
+ }
+}

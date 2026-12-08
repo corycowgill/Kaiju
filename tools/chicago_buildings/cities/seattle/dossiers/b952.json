@@ -1,0 +1,57 @@
+{
+ "building": "b952",
+ "name": "Montage",
+ "osmRef": "way/206623416",
+ "layout": {
+  "xz": [
+   291.1,
+   -111.4
+  ],
+  "heightM": 16.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    5.0,
+    -8.5
+   ],
+   [
+    -10.0,
+    -6.0
+   ],
+   [
+    -9.0,
+    7.0
+   ],
+   [
+    7.5,
+    8.5
+   ],
+   [
+    7.5,
+    6.0
+   ],
+   [
+    10.5,
+    6.0
+   ],
+   [
+    10.5,
+    -8.5
+   ]
+  ],
+  "areaM2": 302
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Montage",
+  "addr:housenumber": "1416",
+  "addr:street": "Boylston Avenue",
+  "building": "apartments"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0
+ }
+}

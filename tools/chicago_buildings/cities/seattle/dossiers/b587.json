@@ -1,0 +1,72 @@
+{
+ "building": "b587",
+ "name": "Seattle Heights",
+ "osmRef": "way/223916478",
+ "layout": {
+  "xz": [
+   -98.5,
+   -175.4
+  ],
+  "heightM": 22.0,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    18.5,
+    35.0
+   ],
+   [
+    40.0,
+    11.0
+   ],
+   [
+    -15.0,
+    -37.5
+   ],
+   [
+    -36.5,
+    -13.0
+   ],
+   [
+    -5.0,
+    14.5
+   ],
+   [
+    -7.0,
+    13.0
+   ],
+   [
+    -8.5,
+    15.0
+   ],
+   [
+    -5.0,
+    19.5
+   ],
+   [
+    1.5,
+    24.0
+   ],
+   [
+    4.5,
+    22.5
+   ]
+  ],
+  "areaM2": 2415
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Seattle Heights",
+  "addr:housenumber": "2600",
+  "addr:street": "2nd Avenue",
+  "building": "apartments",
+  "building:levels": "26",
+  "start_date": "1993",
+  "website": "http://www.seattleheights.com/"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.0
+ }
+}

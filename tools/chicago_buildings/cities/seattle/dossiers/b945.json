@@ -1,0 +1,86 @@
+{
+ "building": "b945",
+ "name": "Serana",
+ "osmRef": "way/231753471",
+ "layout": {
+  "xz": [
+   -81.7,
+   -370.8
+  ],
+  "heightM": 16.0,
+  "levels": 4,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    16.5,
+    17.5
+   ],
+   [
+    17.5,
+    5.5
+   ],
+   [
+    16.5,
+    0.5
+   ],
+   [
+    15.0,
+    0.5
+   ],
+   [
+    16.0,
+    -14.5
+   ],
+   [
+    14.5,
+    -16.0
+   ],
+   [
+    -17.5,
+    -16.5
+   ],
+   [
+    -17.5,
+    0.0
+   ],
+   [
+    -8.5,
+    0.0
+   ],
+   [
+    -8.5,
+    7.0
+   ],
+   [
+    -2.5,
+    7.0
+   ],
+   [
+    -2.5,
+    13.0
+   ],
+   [
+    7.0,
+    13.5
+   ],
+   [
+    7.0,
+    17.0
+   ]
+  ],
+  "areaM2": 875
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Serana",
+  "addr:housenumber": "613",
+  "addr:street": "5th Avenue North",
+  "building": "yes",
+  "building:levels": "4"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.0
+ }
+}

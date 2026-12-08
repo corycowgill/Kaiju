@@ -1,0 +1,130 @@
+{
+ "building": "b1872",
+ "name": "Amazon.com Invictus",
+ "osmRef": "way/148413633",
+ "layout": {
+  "xz": [
+   90.2,
+   -306.8
+  ],
+  "heightM": 8.0,
+  "levels": 2,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -24.0,
+    -20.5
+   ],
+   [
+    -39.5,
+    -20.5
+   ],
+   [
+    -39.5,
+    -5.5
+   ],
+   [
+    -36.0,
+    -5.5
+   ],
+   [
+    -36.0,
+    -3.0
+   ],
+   [
+    -38.5,
+    -3.0
+   ],
+   [
+    -38.5,
+    4.5
+   ],
+   [
+    -36.0,
+    4.5
+   ],
+   [
+    -36.0,
+    7.0
+   ],
+   [
+    -39.0,
+    7.0
+   ],
+   [
+    -39.0,
+    17.5
+   ],
+   [
+    -36.0,
+    17.5
+   ],
+   [
+    -36.0,
+    19.0
+   ],
+   [
+    -22.0,
+    19.0
+   ],
+   [
+    -22.0,
+    20.5
+   ],
+   [
+    -3.0,
+    19.0
+   ],
+   [
+    -3.0,
+    18.0
+   ],
+   [
+    39.5,
+    19.0
+   ],
+   [
+    39.5,
+    5.5
+   ],
+   [
+    36.0,
+    5.5
+   ],
+   [
+    36.0,
+    -11.0
+   ],
+   [
+    6.5,
+    -11.5
+   ],
+   [
+    6.5,
+    -18.0
+   ],
+   [
+    -24.0,
+    -18.0
+   ]
+  ],
+  "areaM2": 2638
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Amazon.com Invictus",
+  "alt_name": "SEA22",
+  "old_name": "Day 1 South",
+  "addr:housenumber": "410",
+  "addr:street": "Terry Avenue North",
+  "building": "office",
+  "building:levels": "6",
+  "start_date": "2010",
+  "building:material": "glass"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 8.0
+ }
+}

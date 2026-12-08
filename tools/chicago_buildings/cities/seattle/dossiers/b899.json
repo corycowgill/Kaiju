@@ -1,0 +1,78 @@
+{
+ "building": "b899",
+ "name": "Lakeview Apartments",
+ "osmRef": "way/231658851",
+ "layout": {
+  "xz": [
+   137.6,
+   -304.9
+  ],
+  "heightM": 16.5,
+  "levels": 5,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -4.5,
+    18.0
+   ],
+   [
+    -4.5,
+    -4.0
+   ],
+   [
+    -0.5,
+    0.5
+   ],
+   [
+    7.5,
+    -1.0
+   ],
+   [
+    7.5,
+    18.0
+   ],
+   [
+    13.5,
+    18.5
+   ],
+   [
+    18.0,
+    16.5
+   ],
+   [
+    18.0,
+    -15.5
+   ],
+   [
+    16.5,
+    -15.5
+   ],
+   [
+    16.5,
+    -18.5
+   ],
+   [
+    -18.5,
+    -17.5
+   ],
+   [
+    -18.5,
+    18.0
+   ]
+  ],
+  "areaM2": 1084
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Lakeview Apartments",
+  "addr:housenumber": "1170",
+  "addr:street": "Harrison Street",
+  "building": "apartments",
+  "building:levels": "5"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

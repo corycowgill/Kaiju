@@ -1,0 +1,103 @@
+{
+ "building": "b567",
+ "name": "Homewood Suites by Hilton Seattle Downtown",
+ "osmRef": "way/231761575",
+ "layout": {
+  "xz": [
+   -258.8,
+   -266.1
+  ],
+  "heightM": 22.5,
+  "levels": 6,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    -14.5,
+    25.0
+   ],
+   [
+    7.0,
+    44.0
+   ],
+   [
+    10.5,
+    44.0
+   ],
+   [
+    15.5,
+    40.0
+   ],
+   [
+    15.5,
+    15.0
+   ],
+   [
+    17.5,
+    15.0
+   ],
+   [
+    19.0,
+    11.5
+   ],
+   [
+    17.5,
+    7.0
+   ],
+   [
+    15.5,
+    7.0
+   ],
+   [
+    17.0,
+    -44.5
+   ],
+   [
+    -14.5,
+    -44.5
+   ],
+   [
+    -14.5,
+    -38.5
+   ],
+   [
+    -19.5,
+    -38.5
+   ],
+   [
+    -19.5,
+    -26.0
+   ],
+   [
+    -12.5,
+    -26.0
+   ],
+   [
+    -12.5,
+    -3.0
+   ],
+   [
+    -14.0,
+    -3.0
+   ],
+   [
+    -15.5,
+    8.5
+   ]
+  ],
+  "areaM2": 2529
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Homewood Suites by Hilton Seattle Downtown",
+  "addr:housenumber": "206",
+  "addr:street": "Western Avenue West",
+  "building": "yes",
+  "website": "https://homewoodsuites3.hilton.com/en/hotels/washington/homewood-suites-by-hilton-seattle-downtown-SEAHWHW/index.html",
+  "tourism": "hotel"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 22.5
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "building": "b908",
+ "name": "Murano",
+ "osmRef": "way/712502634",
+ "layout": {
+  "xz": [
+   283.5,
+   44.2
+  ],
+  "heightM": 16.5,
+  "levels": 5,
+  "heightSource": "heuristic:neighbour-median",
+  "footprint": [
+   [
+    -31.5,
+    -21.0
+   ],
+   [
+    -10.5,
+    11.0
+   ],
+   [
+    -13.5,
+    13.0
+   ],
+   [
+    -10.0,
+    18.0
+   ],
+   [
+    -8.0,
+    16.5
+   ],
+   [
+    5.5,
+    37.5
+   ],
+   [
+    31.5,
+    20.0
+   ],
+   [
+    29.0,
+    16.0
+   ],
+   [
+    31.0,
+    14.5
+   ],
+   [
+    -4.0,
+    -39.0
+   ]
+  ],
+  "areaM2": 2299
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "Murano",
+  "addr:housenumber": "620",
+  "addr:street": "Terry Avenue",
+  "building": "apartments",
+  "start_date": "2019"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 16.5
+ }
+}

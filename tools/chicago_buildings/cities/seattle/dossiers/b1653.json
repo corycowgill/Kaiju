@@ -1,0 +1,79 @@
+{
+ "building": "b1653",
+ "name": "The Summit",
+ "osmRef": "way/206081611",
+ "layout": {
+  "xz": [
+   253.0,
+   -386.8
+  ],
+  "heightM": 9.5,
+  "levels": 3,
+  "heightSource": "sea2015:apex-ground",
+  "footprint": [
+   [
+    15.0,
+    -25.0
+   ],
+   [
+    -10.5,
+    -25.0
+   ],
+   [
+    -11.0,
+    -7.5
+   ],
+   [
+    -15.0,
+    -7.5
+   ],
+   [
+    -15.0,
+    8.0
+   ],
+   [
+    -11.0,
+    8.0
+   ],
+   [
+    -11.0,
+    25.0
+   ],
+   [
+    15.0,
+    25.5
+   ],
+   [
+    15.0,
+    11.0
+   ],
+   [
+    3.5,
+    11.0
+   ],
+   [
+    3.5,
+    -11.0
+   ],
+   [
+    15.0,
+    -11.0
+   ]
+  ],
+  "areaM2": 1111
+ },
+ "podiums": [],
+ "osmMatched": true,
+ "osm": {
+  "name": "The Summit",
+  "addr:housenumber": "733",
+  "addr:street": "Summit Avenue East",
+  "building": "apartments",
+  "building:levels": "3",
+  "roof:shape": "flat"
+ },
+ "parts": [],
+ "heights": {
+  "layout": 9.5
+ }
+}
