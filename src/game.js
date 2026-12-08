@@ -2099,13 +2099,7 @@ window.addEventListener('keydown', (e) => {
   }
   if (e.key === 'ArrowLeft')  { e.preventDefault(); navigateMenu(-1); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); navigateMenu(+1); }
-  else if (e.key === 'ArrowDown' && _menuVisible() && !_upgradeVisible()) {
-    e.preventDefault();
-    navigateMenuRow(+1);
-  } else if (e.key === 'ArrowUp' && _menuVisible() && !_upgradeVisible()) {
-    e.preventDefault();
-    navigateMenuRow(-1);
-  } else if (e.key === 'Enter' || e.key === ' ') {
+  else if (e.key === 'Enter' || e.key === ' ') {
     e.preventDefault();
     confirmMenu();
   }
