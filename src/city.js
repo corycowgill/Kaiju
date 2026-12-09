@@ -1242,6 +1242,11 @@ export class Building {
       this._fxT = fxNow;
       world.spawnSparks(hitPoint, 6);
       world.spawnHitPulse?.(hitPoint, 0xffaa44);
+      // Chips off the wall, out from the building: more of them as it weakens
+      if (this.h >= 4 && Math.random() < (this.hp / this.maxHp < 0.5 ? 0.6 : 0.35)) {
+        const ox = hitPoint.x - this.group.position.x, oz = hitPoint.z - this.group.position.z, ol = Math.hypot(ox, oz);
+        if (ol > 0.3) _shed(world, this, hitPoint, isMobile ? 1 : 1 + (Math.random() < 0.4 ? 1 : 0), ox / ol, oz / ol, [0.35, 1.0], 7, 0.4);
+      }
     }
     // emit smoke when crossing damage thresholds (50% / 25%)
     const halfPct = before / this.maxHp;
@@ -1464,6 +1469,34 @@ function _collapseFx(world, j, level) {
   // Lingering smoke column visible from afar
   if (!festival) world.spawnSmokeColumn?.(_fxV.set(j.x, 0, j.z).clone(), j.h);
 }
+
+/** n small pieces of b's wall break off at `at` and fly out along (ox, oz), a unit vector: the
+ *  chips of a blow, the burst of a hole opening, the crumbs of a hole that keeps crumbling.
+ *  size: [min, max] u; speed: how hard they leave; spread: how far along the wall (and up
+ *  and down it) they start. Counts against the frame's debris room like every flying chunk. */
+function _shed(world, b, at, n, ox, oz, size, speed, spread = 0) {
+  if (!world.scene || !world.debris || b.fest || b.isFence) return 0;
+  const room = typeof world.debrisRoom === 'function' ? world.debrisRoom(n) : n;
+  if (Number.isFinite(room)) n = room;
+  const color = b.debrisTint != null ? _shedCol.set(b.debrisTint) : _boxDebrisTint || (b.body && b.body.material.color) || _coreWhite;
+  for (let i = 0; i < n; i++) {
+    const sz = rand(size[0], size[1]);
+    const m = (_debrisTemplates.length ? _cloneDebris(sz, _pickDebrisTemplate(b.debrisTint ?? null, true)) : null)
+      || _boxDebris(color, sz, sz * rand(0.3, 0.7), sz * rand(0.5, 1));
+    const along = rand(-spread, spread);
+    m.position.set(at.x - oz * along + ox * 0.2, Math.max(0.3, at.y + rand(-spread, spread) * 0.8), at.z + ox * along + oz * 0.2);
+    m.rotation.set(rand(0, Math.PI), rand(0, Math.PI), rand(0, Math.PI));
+    const u = m.userData, v = speed * rand(0.45, 1.1);
+    (u.vel || (u.vel = new THREE.Vector3())).set(ox * v + rand(-1.5, 1.5), speed * rand(0.05, 0.55), oz * v + rand(-1.5, 1.5));
+    (u.angVel || (u.angVel = new THREE.Vector3())).set(rand(-6, 6), rand(-6, 6), rand(-6, 6));
+    u.life = 4.5;
+    u.landed = false; u.sunk = false;
+    world.scene.add(m);
+    world.debris.push(m);
+  }
+  return n;
+}
+const _shedCol = new THREE.Color();
 
 /** Throw n chunks of the building j (a collapse job: x, z, w, d, h, color, tint, fest) from
  *  heights y0..y1, up at about `up` u/s and away along (ax, az). A chunk's size follows the
@@ -2022,6 +2055,10 @@ function _damageHole(world, b, hit) {
   world.spawnSparks?.(mouth.clone(), 8);
   world.spawnSmoke?.(mouth.clone(), 1.2 + hh * 0.3);
   hole.mouth = mouth;
+  // ...and the wall that was there, thrown out into the street, with its dust
+  hole.ox = onX ? sign : 0; hole.oz = onX ? 0 : sign;
+  _shed(world, b, mouth, isMobile ? 3 : 6 + Math.floor(rand(0, 3)), hole.ox, hole.oz, [0.6, Math.min(2.4, 0.9 + hh * 0.4)], 11, Math.min(half, hh) * 0.8);
+  world.spawnDustBurst?.(mouth.clone(), Math.max(half, hh) * 0.9, isMobile ? 2 : 4);
   if (_crushNow || Math.random() < 0.4) _addFire(world, mouth.x, cy - hh * 0.7, mouth.z, THREE.MathUtils.clamp(hh * 0.8, 1.2, 3.2), rand(9, 15), d);
 }
 /** b is no longer drawn as a damaged building (it fell, was torn, or made room): its copies
@@ -2045,6 +2082,9 @@ function _updateDamage(world, now) {
     d.smokeT = now + rand(1.3, 2.2) * (_dmgs.length > 6 ? 1.6 : 1);
     const h = d.holes[d.holes.length - 1];
     if (h && h.mouth) world.spawnSmoke?.(_fV.copy(h.mouth).setY(h.cy + h.hh * 0.5).clone(), 0.9 + h.hh * 0.25);
+    // (and a hole keeps crumbling: a piece off its lip now and then)
+    const c = d.holes[Math.floor(Math.random() * d.holes.length)];
+    if (c && c.mouth && Math.random() < 0.45) _shed(world, d.b, _fV.copy(c.mouth).setY(c.cy - c.hh * rand(0.5, 1)), 1, c.ox, c.oz, [0.3, 0.8], 2.2, c.half * 0.7);
   }
 }
 

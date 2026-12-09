@@ -181,7 +181,11 @@ that discard what is inside the holes' boxes (the tear shader: jogged, charred,
 glowing edges), both sides of its walls so the far wall is seen dark from
 within, with boxes of bare floors fitted behind each hole. Its bands and blocks
 keep the holes when it falls. 40 meshes of damaged buildings at once on desktop,
-8 on phones; the one damaged longest ago is made whole again for room.
+8 on phones; the one damaged longest ago is made whole again for room. The wall
+breaks off in pieces too (`_shed`, the collapse's flying debris at small sizes):
+chips fly from each blow, more of them once the building is under half health;
+an opening hole throws its wall into the street with a burst of dust; and an
+open hole keeps crumbling, a piece off its lip now and then.
 
 **Fire.** Some holes (all of those a toppling tower makes in its neighbours)
 and a few blocks of each wreck burn for 10 to 20 s: two additive cones a fire,

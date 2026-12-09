@@ -1420,7 +1420,7 @@ await step('rampage', () => {
   // own meshes; it is out of the shared meshes meanwhile, and all of that goes when it falls
   {
     const cand = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && !b.fest && !b.isFence && b.h >= 8 && b._glbSlots?.length && b._glbSlots.filter((sl) => !sl.im.userData.lodFar).length === 1);
-    const hurt = [];
+    const hurt = [], deb0 = world.debris.length;
     for (const b of cand.slice(0, 14)) {
       for (const sl of b._glbSlots) if (!sl.im.userData.lodFar) sl.im.visible = true;
       b.damage(b.maxHp * 0.45, new THREE.Vector3(b.group.position.x + b.w, b.h * 0.5, b.group.position.z), world);
@@ -1428,6 +1428,13 @@ await step('rampage', () => {
     }
     const d1 = city.getFallStats(), capM = device === 'desktop' ? 40 : 8;
     if (cand.length >= 3 && !d1.damaged) fail('damage: no building shows a hole at 55 % health');
+    { // (an opening hole throws its wall out: pieces at the hole, leaving along the wall's normal, all finite)
+      const shed = world.debris.slice(deb0); let off = 0;
+      for (const m of shed) { const v = m.userData.vel; if (!m.parent || !v || ![m.position.x, m.position.y, m.position.z, v.x, v.y, v.z].every(Number.isFinite) || m.position.y < 0) off++; }
+      if (d1.damaged && shed.length < d1.damaged) fail(`damage: ${shed.length} pieces thrown from ${d1.damaged} opening holes`);
+      if (off) fail(`damage: ${off} thrown pieces out of place`);
+      summary += `shed ${shed.length}; `;
+    }
     if (d1.dmgMeshes > capM) fail(`damage: ${d1.dmgMeshes} meshes of damaged buildings (cap ${capM})`);
     if (d1.holes !== d1.damaged) fail(`damage: ${d1.holes} holes on ${d1.damaged} buildings after one blow each`);
     if (scene.children.filter((o) => o.userData.fallDamage).length !== d1.dmgMeshes) fail('damage: the damaged copies in the scene are not the ones counted');
