@@ -126,3 +126,5 @@ folder, and place.py writes `src/levels/<city>_heroes.js`.
     KAIJU_CITY=sf python3 spec.py b23
     KAIJU_CITY=sf blender -b -P build.py -- 50_california_street --preview
     KAIJU_CITY=sf python3 place.py
+
+Texture sizes (`tex_height`, `tex_width` in `build.py`): every city now uses the density New York shipped with, about 6 to 11 px a metre up the wall and 128 px across the eight bays: 256 px tall to 45 m, 512 to 90 m, 1024 above, 2048 for a supertall (over 170 m; over 250 m in New York). Supertalls outside New York keep 256 px across. This roughly halved the hero downloads of Chicago's lower buildings, San Francisco, Seattle and Washington DC. `SMOKE_BREAKDOWN=bytes node tools/smoke_test.mjs --run desktop high <city> waves` lists a city's download by folder (source GLB sizes; a desktop browser fetches the smaller KTX2 copies under `assets/ktx2/`).

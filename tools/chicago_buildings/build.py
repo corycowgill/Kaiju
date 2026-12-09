@@ -40,7 +40,7 @@ if '--all' in argv:
     ids = sorted(f[:-5] for f in os.listdir(SPECS) if f.endswith('.json'))
 
 NB = 8          # window bays per texture repeat
-WPX = 128 if CITY == 'nyc' else 256   # (New York: 1600 heroes, half-width columns)
+WPX = 128      # texture width: set per building in build() (128; 256 for a supertall outside New York)
 V_WALL = 0.90   # walls use v 0..V_WALL; above: the roof surface, then the accent band
 V_ROOF_TOP = 0.975
 V_ROOF = (V_WALL + V_ROOF_TOP) / 2   # a plain sample of the roof colour (pitched roofs, penthouse tops)
@@ -49,8 +49,14 @@ ROOF_REPEAT = 4   # the roof surface repeats every ROOF_REPEAT * NB bays across 
 
 
 def tex_height(H):
-    lean = CITY == 'nyc'
-    return (2048 if H > 250 else 1024 if H > 90 else 512) if lean else (2048 if H > 170 else 1024 if H > 45 else 512)
+    # About 6 to 11 px a metre up the wall: the density New York shipped with, now every city's
+    # (the supertalls outside New York keep their full-size textures: they are the skyline)
+    top = 250 if CITY == 'nyc' else 170
+    return 2048 if H > top else 1024 if H > 90 else 512 if H > 45 else 256
+
+
+def tex_width(H):
+    return 256 if H > 170 and CITY != 'nyc' else 128
 
 
 ROOF_TONES = ['#4a4d52', '#5c5e60', '#8a8983', '#a5a39b', '#6a6661', '#73767a', '#b4b1a8', '#55524e']
@@ -162,7 +168,7 @@ def make_textures(spec, H, name):
     fac = {**DEFAULTS, **{k: v for k, v in spec['facade'].items() if k not in ('zones', 'roof', 'accent', 'weather')}}
     # New York has 1600 of these: its textures step up later (512 px to 90 m, 1024 to 250 m) and
     # compress a little harder, which halves its download for a facade no softer in play
-    lean = CITY == 'nyc'
+    lean = WPX == 128
     hpx = tex_height(H)
     rows = int(hpx * V_WALL)
     y = (np.arange(rows) + 0.5) / rows * H
@@ -193,7 +199,7 @@ def make_textures(spec, H, name):
     grad = (0.93 + 0.14 * (y / H))[:, None, None]
     img[:rows] *= grad
     rng = np.random.default_rng(seed)
-    img[:rows] *= (1 + (rng.random((rows, WPX, 1), dtype=np.float32) - 0.5) * (0.015 if CITY == 'nyc' else 0.05))   # (fine grain is most of a JPEG's bytes)
+    img[:rows] *= (1 + (rng.random((rows, WPX, 1), dtype=np.float32) - 0.5) * (0.015 if lean else 0.05))   # (fine grain is most of a JPEG's bytes)
     wth = spec['facade'].get('weather', 0.0)
     if wth:
         streak = np.cumsum(rng.random((rows, WPX), dtype=np.float32) - 0.5, axis=0)
@@ -421,6 +427,8 @@ def build(spec):
     Hfull = max([H] + [e['top'] for e in extras])
     fac = {**DEFAULTS, **spec['facade']}
     bay = fac['bayM']
+    global WPX
+    WPX = tex_width(H)
     verts, uvs, faces = [], [], []   # faces: tuples of vertex indices (verts are per-face: flat shading)
 
     def quad(pts, uv):

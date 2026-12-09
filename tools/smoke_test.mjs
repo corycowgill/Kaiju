@@ -1259,5 +1259,10 @@ if (failures.length) {
   for (const f of failures) log('  - ' + f.split('\n').slice(0, 4).join('\n    '));
   process.exit(1);
 }
+if (process.env.SMOKE_BREAKDOWN === 'bytes') {   // where the download goes, by folder
+  const by = new Map();
+  for (const u of fetched) { let n = 0; try { n = fs.statSync(repoFile(u)).size; } catch {} const k = String(u).replace(/^.*\/assets\//, '').split('/').slice(0, -1).join('/'); const e = by.get(k) || [0, 0]; e[0] += n; e[1]++; by.set(k, e); }
+  for (const [k, [n, c]] of [...by].sort((x, y) => y[1][0] - x[1][0]).slice(0, 14)) log(`BYTES ${(n / 1e6).toFixed(1).padStart(6)} MB ${String(c).padStart(5)} files  ${k}`);
+}
 log(`${label} ok: ${fetched.size} files fetched (${(fetchedBytes / 1e6).toFixed(1)} MB), no warnings; ${summary}`);
 process.exit(0);
