@@ -252,7 +252,7 @@ export class KaijuWrestling {
   }
 
   breakBuilding(building, point) {
-    building.damage(Math.max((building.hp || 0) + 1, 220), point, this.world);
+    building.damage(Infinity, point, this.world);
   }
 
   framePosition(position, start, direction, distance) {

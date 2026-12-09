@@ -1423,7 +1423,7 @@ await step('rampage', () => {
     const hurt = [], deb0 = world.debris.length;
     for (const b of cand.slice(0, 14)) {
       for (const sl of b._glbSlots) if (!sl.im.userData.lodFar) sl.im.visible = true;
-      b.damage(b.maxHp * 0.45, new THREE.Vector3(b.group.position.x + b.w, b.h * 0.5, b.group.position.z), world);
+      b.damage(b.maxHp * 0.45 * city.BUILDING_TOUGHNESS, new THREE.Vector3(b.group.position.x + b.w, b.h * 0.5, b.group.position.z), world);
       if (b._dmg) hurt.push(b);
     }
     const d1 = city.getFallStats(), capM = device === 'desktop' ? 40 : 8;
@@ -1447,7 +1447,7 @@ await step('rampage', () => {
     const still = hurt.filter((b) => b._dmg);
     if (still.length) {
       const b = still[still.length - 1];
-      b.damage(b.maxHp * 0.3, null, world);
+      b.damage(b.maxHp * 0.3 * city.BUILDING_TOUGHNESS, null, world);
       if (!b.destroyed && b._dmg && b._dmg.holes.length !== 2) fail(`damage: ${b._dmg.holes.length} holes at 25 % health (2 expected)`);
       for (let k = 0; k < 30; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
       world.fallTopple = false;

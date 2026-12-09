@@ -44,7 +44,7 @@ export class LoneKaijuAI {
     }
     k.mixer?.update(dt);world.kaijuPos=kp;
     world.buildingGrid?.forEachNear(kp.x,kp.z,35,b=>{
-      if(!b.destroyed&&Math.abs(kp.x-b.x)<b.w/2+10&&Math.abs(kp.z-b.z)<b.d/2+10)b.damage(!b.isBridge&&(b.isFence||b.crushOnContact||b.h<3.4)?b.hp+1:100*dt,kp,world);
+      if(!b.destroyed&&Math.abs(kp.x-b.x)<b.w/2+10&&Math.abs(kp.z-b.z)<b.d/2+10)b.damage(!b.isBridge&&(b.isFence||b.crushOnContact||b.h<3.4)?Infinity:100*dt,kp,world);
     });
     this.timer=Math.max(0,this.timer-dt);
     if(this.phase==='approach'&&this.timer===0&&(flying||distance<=MELEE_REACH)) {

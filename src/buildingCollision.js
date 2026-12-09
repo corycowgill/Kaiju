@@ -8,7 +8,7 @@ export function resolveStructureContact(pos, radius, b, dt, world, hit) {
     const t = obbTouch(pos, radius, b);
     if (!t) return;
     hit.set(t.x, Math.min(b.h * 0.6, radius), t.z);
-    if (!b.isBridge && (b.crushOnContact || b.isFence || b.h <= radius * 0.85)) { b.damage(b.hp + 1, hit, world); return; }
+    if (!b.isBridge && (b.crushOnContact || b.isFence || b.h <= radius * 0.85)) { b.damage(Infinity, hit, world); return; }
     b.damage(35 * dt, hit, world);
     if (!b.destroyed) obbPush(pos, radius, b, t);
     return;
@@ -41,7 +41,7 @@ export function resolveStructureContact(pos, radius, b, dt, world, hit) {
   hit.set(cx, Math.min(b.h * 0.6, radius), cz);
   // Bridges carry roads; their shallow deck is never a crushable kiosk.
   if (!b.isBridge && (b.crushOnContact || b.isFence || b.h <= radius * 0.85)) {
-    b.damage(b.hp + 1, hit, world);
+    b.damage(Infinity, hit, world);
     return;
   }
   // Damage first: a building that falls this frame must not push us back.

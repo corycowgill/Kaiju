@@ -932,6 +932,11 @@ export { BuildingGrid };
 let _windowQueue = [];
 const _zeroMatrix = new THREE.Matrix4().makeScale(0.0001, 0.0001, 0.0001);
 
+/** Every blow to a building is divided by this: how much punishment buildings take, in one
+ *  place (their health itself is set per level and per landmark). Building.damage(Infinity)
+ *  still razes one outright. */
+export const BUILDING_TOUGHNESS = 1.3;
+
 export class Building {
   constructor(x, z, w, d, h, opts = {}) {
     this.x = x; this.z = z; this.w = w; this.d = d; this.h = h;
@@ -1225,6 +1230,8 @@ export class Building {
 
   damage(amount, hitPoint, world) {
     if (this.destroyed) return 0;
+    // (Infinity: a blow meant to bring it down whatever its health)
+    amount = amount === Infinity ? this.hp + 1 : amount / BUILDING_TOUGHNESS;
     const before = this.hp;
     this.hp -= amount;
     // Tint darker as it weakens -- write into the IM but DEFER the
