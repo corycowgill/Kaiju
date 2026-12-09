@@ -1131,6 +1131,8 @@ if (process.env.SMOKE_BREAKDOWN === 'view') {
   const spots = [[sp.x, sp.z]];
   for (const [fx, fz] of [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5], [0, -0.6], [0, 0.6]]) spots.push([sp.x + fx * 400, sp.z + fz * 400]);
   const acc = new Map(); let frames = 0, worst = 0, worstD = 0;
+  let worstTop = null;
+  const top = process.env.SMOKE_VIEW_TOP ? new Map() : null; // (SMOKE_VIEW_TOP=n: the n dearest models in view too)
   const shadow = { tris: 0, draws: 0, inst: 0, n: 0 };
   for (const [x, z] of spots) for (let h = 0; h < 8; h++) {
     const a = h * Math.PI / 4;
@@ -1139,6 +1141,7 @@ if (process.env.SMOKE_BREAKDOWN === 'view') {
     scene.traverse((o) => { if (o.onBeforeRender !== base) o.onBeforeRender(null, scene, cam); if (o.userData && o.userData.festivalPeople && o.sync) o.sync(cam.position); });
     fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     let tot = 0, draws = 0;
+    const one = top ? new Map() : null;
     scene.traverseVisible((o) => {
       if (!o.isMesh || !o.geometry.attributes.position) return;
       const inst = o.isInstancedMesh ? o.count : 1;
@@ -1155,6 +1158,7 @@ if (process.env.SMOKE_BREAKDOWN === 'view') {
       if (!o.frustumCulled) sph.center.set(x, 0, z);
       const dc = sph.center.distanceTo(cam.position); if (dc > 300) e.far += n; else if (dc > 150) e.mid += n;
       tot += n; draws++;
+      if (top) { const kk = (g.name || g.type) + ' / ' + (o.material.name || '') + ' x' + Math.round(n / inst) + (o.isInstancedMesh ? ' IM' : '') + ' side' + o.material.side; const e = top.get(kk) || [0, 0, 0, 0]; e[0] += n; e[1]++; e[2] += inst; if (dc > 300) e[3] += n; top.set(kk, e); const w = one.get(kk) || [0, 0]; w[0] += n; w[1] += inst; one.set(kk, w); }
     });
     if (h === 0) {
       // The shadow pass at this spot: casters meeting the sun's +-112 u box around the kaiju
@@ -1179,8 +1183,11 @@ if (process.env.SMOKE_BREAKDOWN === 'view') {
       for (const t of twins) { t.near.visible = true; t.far.visible = false; }
       shadow.n++;
     }
+    if (one && tot > worst) worstTop = { one, x, z, h };
     frames++; worst = Math.max(worst, tot); worstD = Math.max(worstD, draws);
   }
+  if (top) for (const [k, e] of [...top].sort((a, b) => b[1][0] - a[1][0]).slice(0, +process.env.SMOKE_VIEW_TOP || 20)) log(`VIEW   ${(e[0] / frames / 1e3).toFixed(0)}k tris (${Math.round(100 * e[3] / e[0])} % past 300 u), ${(e[1] / frames).toFixed(1)} draws, ${Math.round(e[2] / frames)} copies: ${k}`);
+  if (worstTop) { log(`VIEW worst view: at ${Math.round(worstTop.x)}, ${Math.round(worstTop.z)} heading ${worstTop.h * 45} deg`); for (const [k, e] of [...worstTop.one].sort((a, b) => b[1][0] - a[1][0]).slice(0, +process.env.SMOKE_VIEW_TOP || 20)) log(`VIEW   worst: ${(e[0] / 1e3).toFixed(0)}k tris, ${e[1]} copies: ${k}`); }
   log(`VIEW shadow pass, mean of ${shadow.n} spots: ${(shadow.tris / shadow.n / 1e3).toFixed(0)}k tris, ${Math.round(shadow.draws / shadow.n)} draws, ${Math.round(shadow.inst / shadow.n)} objects`);
   const T = [...acc.values()].reduce((n, c) => n + c.tris, 0), D = [...acc.values()].reduce((n, c) => n + c.draws, 0);
   log(`VIEW mean of ${frames} views: ${(T / frames / 1e6).toFixed(2)}M tris, ${Math.round(D / frames)} draws (worst view ${(worst / 1e6).toFixed(2)}M tris, ${worstD} draws)`);
