@@ -4796,6 +4796,15 @@ world.onBuildingDestroyed = (b) => {
   }
 };
 let _chainBlast = false;
+// A building's fall (city.js _startFall): a big one the player brought down holds the moment as
+// it starts to go, and lands with a second boom. size 0..1: a shop .. a skyscraper.
+let _bigFallAt = -10;
+world.onBuildingFalling = (b, size) => {
+  if (_dmgSrc || state.gameOver || !(size >= 0.6 || b.landmarkId) || world.time - _bigFallAt < 2.5 && world.time >= _bigFallAt) return;
+  _bigFallAt = world.time;
+  slowMo(0.5, 0.4);
+};
+world.onBuildingFell = (b, size) => { if (size >= 0.35) audio.collapse(); };
 
 // Confirm contacts without amplifying continuous beam ticks or rival/environment damage.
 const combatMarker = document.getElementById('combat-hit-confirm');

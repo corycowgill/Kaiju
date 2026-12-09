@@ -20,6 +20,8 @@ import { SF_DEBRIS_GLBS } from './levels/sfManifest.js';
 import { buildTokyo as buildTokyoLevel, loadTokyoLayout, tokyoBuildingGLBs, tokyoPropGLBs, tokyoVehicleGLBs, tokyoLod1GLBs } from './levels/tokyo.js';
 import { TOKYO_DEBRIS_GLBS } from './levels/tokyoManifest.js';
 import { setArenaSite } from './levels/chicago_arena.js';
+import { carveUniforms, carveCloneMat, carveDepthMat } from './wrestling/carve.js';
+import { originalMatrix } from './online/buildings.js';
 
 // Shared GLTFLoader instance — must be declared early because loadTreeTemplates()
 // and loadPedestrianTemplates() run at module-load time via top-level await in game.js.
@@ -1161,17 +1163,22 @@ export class Building {
     this.destroyed = true;
     // Drop out of the spatial grid so future queries skip us
     if (this._grid) this._grid.remove(this);
+    // The fall: the building comes down as sections of its own model (or, past the caps,
+    // as one sinking mass), and only then leaves the scene (_startFall / _updateFalls).
+    // null: it goes at once, as every building used to.
+    const fall = world ? _startFall(world, this) : null;
     // Hide our slot in the global body InstancedMesh (deferred flush)
-    if (this._bodyIM && this._bodyIndex >= 0) {
+    if (!fall && this._bodyIM && this._bodyIndex >= 0) {
       this._bodyIM.setMatrixAt(this._bodyIndex, _zeroMatrix);
       this._bodyIM._matrixDirty = true;
     }
     // Custom landmark mesh -- remove it on destruction.
-    if (this.customMesh && this.customMesh.parent) {
+    if (!(fall && fall.obj) && this.customMesh && this.customMesh.parent) {
       this.customMesh.parent.remove(this.customMesh);
     }
-    // Instanced GLB building: zero its slots in the shared InstancedMeshes.
-    if (this._glbSlots) {
+    // Instanced GLB building: zero its slots in the shared InstancedMeshes
+    // (a fall in pieces has done so; a fall in one mass does it when it ends).
+    if (!fall && this._glbSlots) {
       for (const sl of this._glbSlots) {
         sl.im.setMatrixAt(sl.idx, _zeroMatrix);
         sl.im.instanceMatrix.needsUpdate = true;
@@ -1198,13 +1205,14 @@ export class Building {
     const festival = !!this.fest;
     // Ground rubble (stays permanently): placed at once, so the lot is never bare
     const useGLBDebris = !festival && _debrisTemplates.length > 0;
-    const rubbleCount = festival ? 2 : 3 + Math.floor(Math.random() * 2);
+    // (the pile is as big as the lot: a pair of pieces for a kiosk, nine across a city block)
+    const rubbleCount = festival ? 2 : THREE.MathUtils.clamp(2 + Math.round(this.w * this.d / 110) + Math.floor(Math.random() * 2), 3, 9);
     for (let i = 0; i < rubbleCount && world; i++) {
-      const rubSize = THREE.MathUtils.clamp(Math.max(this.w, this.d) * rand(0.15, 0.3), 2.5, 8);
+      const rubSize = THREE.MathUtils.clamp(Math.max(this.w, this.d) * rand(0.15, 0.3), 2.5, 9);
       if (useGLBDebris && _placeRubbleInstanced(world.scene, rubSize, this.debrisTint ?? null,
-          this.group.position.x + rand(-this.w / 4, this.w / 4),
+          this.group.position.x + rand(-this.w / 2.7, this.w / 2.7),
           rubSize * 0.15,
-          this.group.position.z + rand(-this.d / 4, this.d / 4),
+          this.group.position.z + rand(-this.d / 2.7, this.d / 2.7),
           rand(-0.2, 0.2), rand(0, Math.PI), rand(-0.2, 0.2))) {
         continue;
       }
@@ -1220,12 +1228,16 @@ export class Building {
     }
 
     if (world) {
-      world.shake(festival ? .16 : .9 + Math.min(.7, this.h / 40), festival ? .18 : .7);
-      // Fireballs, flying debris, the dust plume and ring, the burning column:
-      // queued, and built a few buildings per frame (_drainCollapseFx)
-      _queueCollapseFx(world, this);
+      if (fall) _fallBegin(world, fall);   // (its effects come in stages, as each section goes)
+      else {
+        world.shake(festival ? .16 : .9 + Math.min(.7, this.h / 40), festival ? .18 : .7);
+        // Fireballs, flying debris, the dust plume and ring, the burning column:
+        // queued, and built a few buildings per frame (_drainCollapseFx)
+        _queueCollapseFx(world, this);
+      }
       world.onBuildingDestroyed?.(this);
     }
+    if (fall && fall.obj) return;   // (a landmark built as its own meshes: removed and freed when its fall ends)
 
     // remove building from scene
     this.group.parent && this.group.parent.remove(this.group);
@@ -1306,6 +1318,7 @@ function _drainCollapseFx(world) {
 /** A new city (restart, level switch): nothing of the old one is owed. */
 function _resetCollapseFx() {
   _fxJobs.length = 0; _fxLater.length = 0; _fxHead = 0; _fxInlineT = -1; _fxInlineN = 0;
+  _resetFalls();
 }
 
 /** One collapsed building's show. level 2: all of it (what collapse() always
@@ -1339,35 +1352,226 @@ function _collapseFx(world, j, level) {
   // only that many anyway); a lone collapse still gets every chunk
   const room = typeof world.debrisRoom === 'function' ? world.debrisRoom(chunks) : chunks;
   if (Number.isFinite(room)) chunks = room;
-  for (let i = 0; i < chunks; i++) {
+  _throwChunks(world, j, chunks, j.h * 0.2, j.h * 0.7, festival ? 5.5 : 16, awayX / awayL, awayZ / awayL);
+
+  // Dust plume spreading from the base
+  world.spawnDustBurst?.(new THREE.Vector3(j.x, 0, j.z), spread, festival ? 5 : (level >= 2 ? 9 : 5));
+  // Lingering smoke column visible from afar
+  if (!festival) world.spawnSmokeColumn?.(_fxV.set(j.x, 0, j.z).clone(), j.h);
+}
+
+/** Throw n chunks of the building j (a collapse job: x, z, w, d, h, color, tint, fest) from
+ *  heights y0..y1, up at about `up` u/s and away along (ax, az). A chunk's size follows the
+ *  building's (a tower sheds slabs, a shop bricks) and, where the kit allows, its stone. */
+function _throwChunks(world, j, n, y0, y1, up, ax, az, out = 1) {
+  const festival = j.fest, useGLBDebris = !festival && _debrisTemplates.length > 0;
+  const big = Math.max(j.w, j.d), tall = Math.min(1.5, 0.85 + j.h / 90);
+  for (let i = 0; i < n; i++) {
     // Capped in world units so wide GLB footprints don't throw kaiju-sized chunks
     const targetSize = useGLBDebris
-      ? THREE.MathUtils.clamp(Math.max(j.w, j.d) * rand(0.06, 0.16), 1.2, 5.5)
-      : Math.max(j.w, j.d) * rand(0.25, 0.65);
+      ? THREE.MathUtils.clamp(big * rand(0.05, 0.15) * tall, 1.0, 7)
+      : big * rand(0.25, 0.65);
     let m;
-    if (useGLBDebris) {
-      m = _cloneDebris(targetSize, _pickDebrisTemplate(j.tint));
-    }
+    if (useGLBDebris) m = _cloneDebris(targetSize, _pickDebrisTemplate(j.tint, true));
     if (!m) {
       // Fallback to a procedural box if GLBs not loaded (pooled, see _boxDebris)
       m = festival ? _boxDebris(j.color, rand(.25, 1.1), rand(.04, .16), rand(.2, .8))
         : _boxDebris(j.color, j.w * rand(0.18, 0.55), j.h * rand(0.08, 0.32), j.d * rand(0.18, 0.55));
     }
-    m.position.set(j.x + rand(-j.w / 3, j.w / 3), j.h * rand(0.2, 0.7), j.z + rand(-j.d / 3, j.d / 3));
+    // (from the walls, not the middle: the faces are what breaks off)
+    const edge = Math.random() < 0.5, sx = Math.random() < 0.5 ? -1 : 1, sz = Math.random() < 0.5 ? -1 : 1;
+    const px = edge ? sx * j.w * 0.46 : rand(-j.w / 2.2, j.w / 2.2), pz = edge ? rand(-j.d / 2.2, j.d / 2.2) : sz * j.d * 0.46;
+    m.position.set(j.x + px, rand(y0, y1), j.z + pz);
     m.rotation.set(rand(0, Math.PI), rand(0, Math.PI), rand(0, Math.PI));
-    const u = m.userData;
-    (u.vel || (u.vel = new THREE.Vector3())).set(rand(-6, 6) + awayX / awayL * 7, festival ? rand(3, 8) : rand(10, 22), rand(-6, 6) + awayZ / awayL * 7);
+    const u = m.userData, ol = Math.hypot(px, pz) || 1;
+    (u.vel || (u.vel = new THREE.Vector3())).set(rand(-4, 4) + ax * 7 + px / ol * 6 * out, up * rand(0.6, 1.35), rand(-4, 4) + az * 7 + pz / ol * 6 * out);
     (u.angVel || (u.angVel = new THREE.Vector3())).set(rand(-5, 5), rand(-5, 5), rand(-5, 5));
     u.life = 6.5;
     u.landed = false; u.sunk = false; // a reused chunk's last flight
     world.scene.add(m);
     world.debris.push(m);
   }
+}
 
-  // Dust plume spreading from the base
-  world.spawnDustBurst?.(new THREE.Vector3(j.x, 0, j.z), spread, festival ? 5 : (level >= 2 ? 9 : 5));
-  // Lingering smoke column visible from afar
-  if (!festival) world.spawnSmokeColumn?.(_fxV.set(j.x, 0, j.z).clone(), j.h);
+// ---- The fall ----
+// A destroyed building used to vanish in a fireball. Now it comes down: its own model is
+// drawn as up to five storey-bands (the carve shader's boxes: one-instance copies of its
+// meshes, each seen through its own band, the break jogged and charred), and the bands give
+// way from the bottom: each is crushed flat in turn while the stack above rides down on it
+// and leans away from whatever hit it. Dust, chunks and a kick of the camera come with every
+// band, the ring, plume and smoke column when the last one lands; the flattened stack then
+// settles into the rubble. Time, dust, chunks and shake all follow the building's size.
+// Caps: a handful of buildings fall in pieces at once (each band is a draw per mesh); the
+// rest of a burst sink and flatten as one mass (their instance matrices: no extra draws);
+// past that, and for fences, festival kit and anything under 5 u, a building goes at once.
+const _FALL_PIECE_MESHES = isMobile ? 10 : 64;   // band meshes in the scene at once
+const _FALL_MAX = isMobile ? 12 : 44;            // buildings falling at once, either way
+const _FALL_HOLD = 0.7, _FALL_SETTLE = 1.3;      // s the flattened stack lies, then sinks away
+const _falls = [];
+let _fallMeshes = 0;
+const _fallVAO = new Map();   // a building mesh's geometry -> our copy (its own vertex array object)
+const _fM = new THREE.Matrix4(), _fM2 = new THREE.Matrix4(), _fQ = new THREE.Quaternion();
+const _fAx = new THREE.Vector3(), _fV = new THREE.Vector3(), _fS = new THREE.Vector3();
+const _FBIG = 1e5;
+/** Falls in progress: { all, pieces (in bands), meshes (band meshes in the scene) } (tests). */
+export function getFallStats() { return { all: _falls.length, pieces: _falls.filter((f) => f.bands).length, meshes: _fallMeshes }; }
+
+function _startFall(world, b) {
+  if (!world.scene || typeof world.time !== 'number' || b.fest || b.isFence || b._wound || !(b.h >= 5) || _falls.length >= _FALL_MAX) return null;
+  const real = b.customMesh && b.customMesh !== _GLB_MARKER && b.customMesh.parent ? b.customMesh : null;
+  const orig = (im, idx) => { const m = new THREE.Matrix4(); originalMatrix(b, im, idx, m); return m; };
+  const slots = (b._glbSlots || []).map((s) => ({ im: s.im, idx: s.idx, m0: orig(s.im, s.idx) }));
+  const body = !slots.length && !real && b._bodyIM && b._bodyIndex >= 0 ? { im: b._bodyIM, idx: b._bodyIndex, m0: orig(b._bodyIM, b._bodyIndex) } : null;
+  if (!slots.length && !real && !body) return null;
+  const kp = world.kaijuPos, x = b.group.position.x, z = b.group.position.z;
+  let ax = kp ? x - kp.x : rand(-1, 1), az = kp ? z - kp.z : rand(-1, 1);
+  const al = Math.hypot(ax, az) || 1; ax /= al; az /= al;
+  const f = { b, x, z, w: b.w, d: b.d, h: b.h, t0: world.time, ax, az, slots, body, obj: real, bands: null, stage: 0, landed: false, done: false,
+    color: b.debrisTint != null ? new THREE.Color(b.debrisTint) : _boxDebrisTint || b.body.material.color, tint: b.debrisTint ?? null, fest: false,
+    lean: rand(0.14, 0.3) * (Math.random() < 0.85 ? 1 : -0.5), twist: rand(-0.16, 0.16),
+    flat: THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16) };
+  // In bands, if it is in view as its own meshes and the budget allows two or more
+  const near = slots.filter((s) => !s.im.userData.lodFar);
+  const shown = near.length && near.length <= 8 && near.every((s) => s.im.visible !== false && s.im.parent);
+  let K = THREE.MathUtils.clamp(Math.round(b.h / 11), 2, 5);
+  if (shown) K = Math.min(K, Math.floor((_FALL_PIECE_MESHES - _fallMeshes) / near.length));
+  if (shown && K >= 2) {
+    f.bands = [];
+    for (let i = 0; i < K; i++) {
+      const y0 = b.h * i / K, y1 = b.h * (i + 1) / K, U = carveUniforms();
+      U.uCarveMode.value = 2; U.uCarveGlow.value = 0.7;
+      U.uCarveMin.value[0].set(-_FBIG, i ? y0 : -_FBIG, -_FBIG); U.uCarveMax.value[0].set(_FBIG, i < K - 1 ? y1 : _FBIG, _FBIG);
+      const band = { y0, hgt: y1 - y0, meshes: [], depth: null, wob: rand(-1, 1), slip: rand(-1, 1) * Math.min(2.5, Math.min(b.w, b.d) * 0.07) };
+      for (const s of near) {
+        let g = _fallVAO.get(s.im.geometry);
+        if (!g) _fallVAO.set(s.im.geometry, g = _ownVAO(s.im.geometry));
+        const im = new THREE.InstancedMesh(g, carveCloneMat(s.im.material, U), 1);
+        im.setMatrixAt(0, s.m0);
+        im.matrixAutoUpdate = false; im.frustumCulled = false; im.userData.fallBand = true;
+        im.receiveShadow = s.im.receiveShadow;
+        im.castShadow = !isMobile && s.im.castShadow;
+        if (im.castShadow) im.customDepthMaterial = band.depth || (band.depth = carveDepthMat(U));
+        world.scene.add(im);
+        band.meshes.push(im);
+        _fallMeshes++;
+      }
+      f.bands.push(band);
+    }
+    // (out of the city's shared instanced meshes, near and far twins: it is its bands now)
+    for (const s of slots) { s.im.setMatrixAt(s.idx, _zeroMatrix); s.im.instanceMatrix.needsUpdate = true; }
+  }
+  if (real) f.obj0 = { y: real.position.y, sy: real.scale.y, rx: real.rotation.x, rz: real.rotation.z };
+  // Each band takes `crush` s to flatten and the next starts `step` s after it: a tower takes longer
+  const n = f.bands ? f.bands.length : 3;
+  f.step = 0.2 + Math.min(0.22, b.h / 260); f.crush = 0.42 + Math.min(0.5, b.h / 110);
+  f.n = n; f.T = (n - 1) * f.step + f.crush;
+  f.size = Math.min(1, (b.h + Math.max(b.w, b.d)) / 110);   // 0..1: a shop .. a skyscraper
+  _falls.push(f);
+  _updateFall(world, f, 0);
+  return f;
+}
+
+/** The first moment: the blow that breaks it (on the side it was hit from), then stage 0. */
+function _fallBegin(world, f) {
+  world.spawnExplosion(new THREE.Vector3(f.x - f.ax * f.w * 0.35, Math.min(f.h * 0.3, 9), f.z - f.az * f.d * 0.35), 0.9 + f.size * 1.3);
+  _fallStage(world, f, 0);
+  world.onBuildingFalling?.(f.b, f.size);
+}
+/** Band i has started to go (i = n: the last one is down). */
+function _fallStage(world, f, i) {
+  f.stage = i;
+  const spread = Math.max(1.5, Math.min(24, Math.hypot(f.w, f.d) * .65));
+  const busy = _falls.length > 10, at = _fV.set(f.x, 0, f.z);
+  if (i >= f.n) {
+    f.landed = true;
+    world.spawnShockwave(at.clone(), 0xaa8866, spread * (1.5 + f.size * 0.6));
+    world.spawnDustBurst?.(at.clone(), spread * (1.1 + f.size * 0.5), busy ? 6 : 9 + Math.round(f.size * 5));
+    world.spawnSmokeColumn?.(at.clone(), Math.max(10, f.h * 0.6));
+    world.shake(0.7 + f.size * 0.9, 0.5 + f.size * 0.4);
+    world.onBuildingFell?.(f.b, f.size);
+    return;
+  }
+  // (a band going: dust rolls out along the street, chunks burst from the walls at the crush line)
+  if (!busy || i === 0) world.spawnDustBurst?.(at.clone(), spread * (0.55 + 0.45 * i / f.n), 4 + Math.round(f.size * 4));
+  const pileTop = f.h * f.flat * i / f.n + 1;
+  let chunks = Math.round((5 + f.size * 9 + (_debrisTemplates.length ? 3 : 0)) * (busy ? 0.5 : 1));
+  const room = typeof world.debrisRoom === 'function' ? world.debrisRoom(chunks) : chunks;
+  if (Number.isFinite(room)) chunks = room;
+  _throwChunks(world, f, chunks, pileTop, pileTop + Math.max(3, f.h / f.n * 0.6), 9 + f.size * 10, f.ax, f.az, 1.5);
+  if (!busy) {
+    world.spawnSparks(new THREE.Vector3(f.x + rand(-f.w, f.w) * 0.4, pileTop + 2, f.z + rand(-f.d, f.d) * 0.4), 6 + Math.round(f.size * 8));
+    world.spawnSmoke?.(new THREE.Vector3(f.x + rand(-f.w, f.w) * 0.3, pileTop + f.h / f.n * 0.5, f.z + rand(-f.d, f.d) * 0.3), 1.4 + f.size * 1.6);
+  }
+  if (i) world.shake(0.22 + f.size * 0.4, 0.22);
+}
+const _fallEase = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u) * (0.35 + 0.65 * u));   // (slow to give, then gone)
+/** The transform of a band (or of the whole mass) of f: its foot at height `base`, flattened to
+ *  `s` of its height, leaning `lean` rad away from the blow, into out. (cx, y0, cz): its foot in
+ *  the building's original space. */
+function _fallMatrix(f, out, y0, base, s, lean, twist, drift) {
+  _fQ.setFromAxisAngle(_fAx.set(f.az, 0, -f.ax), lean);
+  out.makeTranslation(f.x + f.ax * drift, base, f.z + f.az * drift);
+  out.multiply(_fM2.makeRotationFromQuaternion(_fQ));
+  if (twist) out.multiply(_fM2.makeRotationY(twist));
+  out.multiply(_fM2.makeScale(1, s, 1));
+  out.multiply(_fM2.makeTranslation(-f.x, -y0, -f.z));
+  return out;
+}
+function _updateFall(world, f, t) {
+  const n = f.n, end = f.T + _FALL_HOLD + _FALL_SETTLE;
+  for (let i = f.stage + 1; i <= n; i++) if (t >= (i < n ? i * f.step : f.T)) _fallStage(world, f, i); else break;
+  // (settling: the flattened stack sinks into the rubble that was laid when it broke)
+  const sink = t > f.T + _FALL_HOLD ? ((t - f.T - _FALL_HOLD) / _FALL_SETTLE) ** 2 * (f.h * f.flat + 2.5) : 0;
+  const g = Math.min(1, t / f.T), shudder = t < f.T ? Math.sin(t * 47) * 0.05 * (1 - g) : 0;
+  if (f.bands) {
+    let base = -sink;
+    for (let i = 0; i < n; i++) {
+      const band = f.bands[i], c = _fallEase((t - i * f.step) / f.crush), s = 1 - (1 - f.flat) * c;
+      const up = i / Math.max(1, n - 1);   // (the higher the band, the further it leans and slides)
+      _fallMatrix(f, _fM, band.y0, base, s, f.lean * up * g * g * (1.2 - 0.5 * c) + band.wob * 0.035 * c, f.twist * up * g + band.wob * 0.05 * c, up * g * g * Math.min(5, f.h * 0.07) + band.slip * c + shudder);
+      for (const im of band.meshes) { im.matrix.copy(_fM); im.matrixWorld.copy(_fM); }
+      base += band.hgt * s;
+    }
+  } else {
+    // One mass: it sinks into its own dust as its storeys go, a little askew
+    const s = 1 - (1 - f.flat) * _fallEase(g);
+    _fallMatrix(f, _fM, 0, -sink, s, f.lean * 0.45 * g * g, f.twist * 0.5 * g, shudder);
+    for (const sl of f.slots) { sl.im.setMatrixAt(sl.idx, _fM2.multiplyMatrices(_fM, sl.m0)); sl.im.instanceMatrix.needsUpdate = true; }
+    if (f.body) { f.body.im.setMatrixAt(f.body.idx, _fM2.multiplyMatrices(_fM, f.body.m0)); f.body.im._matrixDirty = true; }
+    if (f.obj) { const o = f.obj, o0 = f.obj0; o.scale.y = o0.sy * s; o.position.y = o0.y * s - sink; o.rotation.x = o0.rx + f.az * f.lean * 0.3 * g * g; o.rotation.z = o0.rz - f.ax * f.lean * 0.3 * g * g; }
+  }
+  if (t >= end) _endFall(f);
+}
+function _endFall(f, inScene = true) {
+  if (f.done) return;
+  f.done = true;
+  if (f.bands) for (const band of f.bands) {
+    for (const im of band.meshes) { im.parent && im.parent.remove(im); im.material.dispose(); im.dispose(); _fallMeshes--; }
+    if (band.depth) band.depth.dispose();
+  } else if (inScene) {
+    for (const sl of f.slots) { sl.im.setMatrixAt(sl.idx, _zeroMatrix); sl.im.instanceMatrix.needsUpdate = true; }
+    if (f.body) { f.body.im.setMatrixAt(f.body.idx, _zeroMatrix); f.body.im._matrixDirty = true; }
+  }
+  if (f.obj) {
+    const b = f.b;
+    f.obj.parent && f.obj.parent.remove(f.obj);
+    b.group.parent && b.group.parent.remove(b.group);
+    b.group.traverse((o) => { const g = o.geometry; if (g && !g.userData.template && !g.userData.shared) g.dispose(); });
+  }
+}
+/** Once a frame (a city animator): every fall, on game time. */
+function _updateFalls(world) {
+  const now = typeof world.time === 'number' ? world.time : 0;
+  for (let i = _falls.length - 1; i >= 0; i--) {
+    const f = _falls[i];
+    if (!f.done) _updateFall(world, f, Math.max(0, now - f.t0));
+    if (f.done) { _falls[i] = _falls[_falls.length - 1]; _falls.pop(); }
+  }
+}
+/** A new city: the old one's falls are dropped with it (their bands freed; its instances are gone already). */
+function _resetFalls() {
+  for (const f of _falls) _endFall(f, false);
+  _falls.length = 0; _fallMeshes = 0; _fallVAO.clear();
 }
 
 // --------------- GLB building system ---------------
@@ -1475,7 +1679,8 @@ function _loadDebrisList(list, set = 'default') {
     _cachedGLB(url).then((gltf) => {
       const s = gltf.scene;
       s.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-      _debrisTemplates.push({ scene: s, box: new THREE.Box3().setFromObject(s), set });
+      // (the plain concrete of the shared kit takes a building's stone in flight: _pickDebrisTemplate)
+      _debrisTemplates.push({ scene: s, box: new THREE.Box3().setFromObject(s), set, stone: /concrete|rebar_slab|chunk|slab/.test(url) });
     }).catch((err) => {
       reportLoadError('DebrisGLB', url, err);
     })
@@ -1485,12 +1690,19 @@ function _loadDebrisList(list, set = 'default') {
 /** A debris template for the level in play; tint (0xRRGGBB, a level's own
  *  kit only): the fallen building's stone, as a tinted copy of the template
  *  (made once per template and stone: same program, its own material). */
-function _pickDebrisTemplate(tint = null) {
+function _pickDebrisTemplate(tint = null, flying = false) {
   if (_debrisTemplates.length === 0) return null;
   const own = _debrisTemplates.filter((t) => t.set === _debrisSet);
   const list = own.length ? own : _debrisTemplates.filter((t) => t.set === 'default');
   const tpl = list[Math.floor(Math.random() * list.length)] || null;
-  return tpl && tint != null && tpl.set !== 'default' ? _tintedDebris(tpl, tint) : tpl;
+  if (!tpl || tint == null) return tpl;
+  if (tpl.set !== 'default') return _tintedDebris(tpl, tint);
+  // The shared kit: its concrete takes the building's stone while it flies (a few stones per
+  // piece at most: each is a material of its own, so a draw of its own); glass, steel and
+  // the window panel stay as they are, and so does the rubble left on the ground.
+  if (!flying || !tpl.stone) return tpl;
+  const hex = tint & 0xe0e0e0 | 0x101010, byHex = _tinted.get(tpl);   // (3 bits a channel)
+  return byHex && byHex.size >= 6 && !byHex.has(hex) ? tpl : _tintedDebris(tpl, hex);
 }
 // The level kit is authored in marble: other stones scale its colour by stone / marble
 const DEBRIS_MARBLE = new THREE.Color(0xd6d0c4);
@@ -1611,7 +1823,7 @@ function _placeBoxRubble(scene, color, w, h, d, x, y, z, rx, ry, rz) {
 // ~4k tris city-wide, mostly off screen). After an in-place restart sweeps
 // the IMs out of the scene, the next placement re-adds them with count
 // reset to 0.
-const RUBBLE_CAP = 160; // instances per template (oldest overwritten)
+const RUBBLE_CAP = 240; // instances per template (oldest overwritten)
 const _rubblePools = new Map(); // tpl -> { parts: [{ im, local }], next, count }
 const _rubM = new THREE.Matrix4();
 const _rubQ = new THREE.Quaternion();
@@ -2222,7 +2434,7 @@ export function buildCity(scene, world, opts = {}) {
   const res = opts.level === 'chicago' ? buildChicago(scene, world, opts, CITY_KIT)
     : (MAP_LEVELS[opts.level] || MAP_LEVELS.tokyo).build(scene, world, opts, CITY_KIT);
   // Queued collapse effects, a few buildings per frame (see _drainCollapseFx)
-  (res.cityAnimators || (res.cityAnimators = [])).push({ update: () => _drainCollapseFx(world) });
+  (res.cityAnimators || (res.cityAnimators = [])).push({ update: () => { _drainCollapseFx(world); _updateFalls(world); } });
   return res;
 }
 

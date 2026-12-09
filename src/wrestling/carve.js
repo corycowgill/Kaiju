@@ -119,6 +119,8 @@ function depthMat(U) {
   return d;
 }
 const _plain = new THREE.Material(); // (what an unhooked material's program key says)
+// (city.js draws a collapsing building as sections of its own model the same way)
+export { mkU as carveUniforms, cloneMat as carveCloneMat, depthMat as carveDepthMat };
 
 // ------------------------------------------------------------------ the carver
 /** @param ctx game ctx (scene, world, fx, collapseBuilding, landmarkName, quality) @param W wrestling state */

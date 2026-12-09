@@ -1279,7 +1279,28 @@ await step('rampage', () => {
   const live = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge).slice(0, 12);
   if (live.length) cam.position.set(live[0].group.position.x, 80, live[0].group.position.z + 120);
   cam.lookAt(cam.position.x, 0, cam.position.z - 120);
+  // (the camera of this step is far off: the first few are shown as their near meshes, as a building the kaiju has just hit is)
+  for (const b of live.slice(0, 4)) for (const sl of b._glbSlots || []) if (!sl.im.userData.lodFar) sl.im.visible = true;
   for (const b of live) b.collapse(world);
+  // The fall: a building of any size comes down over a second or more (in bands of its own
+  // model while the budget lasts, else as one sinking mass), then leaves the shared meshes
+  const falling = live.filter((b) => b.h >= 5 && !b.fest && !b.isFence);
+  const fall0 = city.getFallStats();
+  if (falling.length && fall0.all !== Math.min(falling.length, device === 'desktop' ? 44 : 12)) fail(`rampage: ${fall0.all} falls from ${falling.length} collapsed buildings`);
+  if (falling.length && live.slice(0, 4).some((b) => falling.includes(b) && b._glbSlots?.length) && !fall0.pieces) fail('rampage: no building fell in bands of its own model');
+  if (fall0.meshes > (device === 'desktop' ? 64 : 10)) fail(`rampage: ${fall0.meshes} band meshes in the scene (over the cap)`);
+  if (scene.children.filter((o) => o.userData.fallBand).length !== fall0.meshes) fail('rampage: the band meshes in the scene are not the ones counted');
+  const tFall = world.time, m4 = new THREE.Matrix4();
+  for (let k = 0; k < 4; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
+  if (falling.length && city.getFallStats().all !== fall0.all) fail('rampage: a fall ended in its first 0.4 s');
+  for (const b of falling) if (!b._glbSlots?.length && !b._bodyIM && !(b.group.parent)) fail('rampage: a building with its own meshes left the scene before its fall ended');
+  for (let k = 0; k < 70; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
+  const fall1 = city.getFallStats();
+  if (fall1.all || fall1.meshes) fail(`rampage: falls not over after 7.4 s: ${JSON.stringify(fall1)}`);
+  if (scene.children.some((o) => o.userData.fallBand)) fail('rampage: band meshes left in the scene after the falls');
+  for (const b of live) for (const sl of b._glbSlots || []) { sl.im.getMatrixAt(sl.idx, m4); if (Math.abs(m4.elements[0]) + Math.abs(m4.elements[5]) + Math.abs(m4.elements[10]) > 0.01) { fail('rampage: a fallen building is still drawn in a shared mesh'); break; } }
+  summary += `falls ${fall0.all} (${fall0.pieces} in bands, ${fall0.meshes} band meshes); `;
+  world.time = tFall;
   for (const c of traffic.cars.slice(0, 4)) c.explode(world);
   traffic.cars.push(...city.spawnCars(scene, 2, 380, 40));
   const far = new THREE.Vector3(1e4, 0, 1e4);
