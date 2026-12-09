@@ -197,6 +197,7 @@ const assetCache = await imp('assetCache.js');
 const { loadLoneView } = await imp('loneSoldier.js');
 const carBatch = await imp('carBatch.js');
 const effects = await imp('effects.js');
+const KP = await imp('kaijuPowers.js');
 
 const scene = new THREE.Scene();
 const world = new Proxy({ scene, enemies: [], effects: [], shells: [], debris: [], time: 0 },
@@ -1506,6 +1507,41 @@ await step('rampage', () => {
   }
   if (live.length && !world.debris.length) fail('rampage: 12 collapses spawned no flying debris');
   summary += `rampage ${live.length} collapses, ${world.debris.length} debris; `;
+  // Kaiju powers: every kaiju's moves build, run to their end on the sim clock with finite
+  // instance data, leave an aftermath after the ultimate, and hand the pooled lights back dark
+  {
+    try {
+      const sp = (res && res.spawn) || { x: 0, z: 0 }, pos = new THREE.Vector3(sp.x, 0.3, sp.z), dir = new THREE.Vector3(0.3, 0, 1).normalize();
+      const lights = []; scene.traverse((o) => { if (o.isPointLight) lights.push(o); });
+      let n = 0, lit = 0;
+      for (const key of Object.keys(MONSTERS)) {
+        const v = MONSTERS[key].variant;
+        if (KP.KAIJU_POWERS[v]) {
+          for (const mv of ['beam', 'impact', 'roar', 'charge', 'ult']) {
+            if (!KP.spawnKaijuPower(world, { variant: v }, mv, pos, { direction: dir, extent: mv === 'ult' ? KP.KAIJU_POWERS[v].ult : mv === 'beam' ? 150 : 30 })) fail(`powers: ${v} ${mv} did not spawn`);
+          }
+        } else if (!KP.spawnPowerAftermath(world, v, pos, 130)) fail(`powers: ${v} has no aftermath`);
+        let after = false, bad = 0;
+        for (let k = 0; k < 360 && KP.liveKaijuPowers().length; k++) {
+          KP.updateKaijuPowers(0.05);
+          if (k === 4) lit += lights.filter((l) => l.intensity > 0).length;
+          for (const fx of KP.liveKaijuPowers()) {
+            if (/_after$/.test(fx.mesh.name)) after = true;
+            if (k % 12 === 0) fx.mesh.traverse((o) => { if (!o.isMesh) return; for (const a of [o.instanceMatrix, ...Object.values(o.geometry.attributes)]) if (a && a.array && a.array.length < 60000) for (let q = 0; q < a.array.length; q += 5) if (!Number.isFinite(a.array[q])) { bad++; break; } });
+          }
+        }
+        if (!after) fail(`powers: ${v} ultimate left no aftermath`);
+        if (bad) fail(`powers: ${v} wrote ${bad} non-finite instance buffers`);
+        if (KP.liveKaijuPowers().length) fail(`powers: ${v} still has ${KP.liveKaijuPowers().length} effects live after 18 s`);
+        const on = lights.filter((l) => l.intensity > 0).length;
+        if (on) fail(`powers: ${v} left ${on} pooled lights on`);
+        n++;
+      }
+      if (lights.length && !lit) fail('powers: no power lit a pooled light');
+      KP.resetKaijuPowers();
+      summary += `powers ${n} kaiju; `;
+    } catch (e) { fail(`kaiju powers threw: ${(e && e.stack) || e}`); }
+  }
 });
 
 const label = `[${device} ${tier} ${level}${modeArg ? ' ' + modeArg : ''}]`;

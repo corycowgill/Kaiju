@@ -35,7 +35,7 @@ import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, 
 import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
-import { KAIJU_POWERS, spawnKaijuPower, updateKaijuPowers, resetKaijuPowers } from './kaijuPowers.js';
+import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, updateKaijuPowers, resetKaijuPowers } from './kaijuPowers.js';
 import { releasePowerPart, warmPowerPool } from './powerVfx.js';
 import { bindWater, wadeSpeedMult, wadeSink, updateWading, footfall as waterFootfall, impact as waterImpact, boatSunk, waterDepth } from './waterPlay.js';
 import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady } from './vfx.js';
@@ -5731,6 +5731,8 @@ function fireUltimate() {
     return;
   }
 
+  // (what the blast leaves behind for a few seconds: embers, sparks, small fires, haze)
+  spawnPowerAftermath(world, cfg.variant, center, 130);
   if (cfg.variant === 'gojira') {
     // GOJIRA -- ATOMIC DEVASTATION
     // Mushroom-cloud nuke. Mega beam + radial blast + radioactive green

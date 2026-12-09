@@ -8,7 +8,7 @@
 // explosion's fragments. Everything is built once at spawn; the per-frame
 // work only writes instance attributes and uniforms.
 import * as THREE from 'three';
-import vfx, { flipTexture, placeScorch } from './vfx.js';
+import vfx, { flipTexture, placeScorch, acquirePooledLight } from './vfx.js';
 import { puffs, trail, randStable as rs, releasePowerPart } from './powerVfx.js';
 import { QUALITY_PROFILE, isMobile } from './quality.js';
 
@@ -36,7 +36,7 @@ const count = (n) => Math.max(3, Math.round(n * Math.max(0.35, QUALITY_PROFILE.p
 class KaijuFx {
   constructor(world, group, life) {
     this.world = world; this.mesh = group; this.life = life; this.maxLife = life;
-    this.T = 0; this.dead = false; this.layers = [];
+    this.T = 0; this.dead = false; this.layers = []; this.onEnd = [];
   }
   start() { this.world.scene.add(this.mesh); for (const f of this.layers) f(0, 0); return this; }
   tick(dt) {
@@ -47,6 +47,7 @@ class KaijuFx {
   }
   dispose() {
     this.dead = true;
+    for (const f of this.onEnd) f();
     this.mesh.removeFromParent();
     // (puff layers and ribbons go back to powerVfx's pool for the next power: no buffers made in play)
     const pooled = [];
@@ -1044,6 +1045,120 @@ const ferr = {
 
 const ELEMENTS = { cindervault: cinder, brineveil: brine, rimehorn: rime, vesperax: vesp, thornwake: thorn, ferrumaw: ferr };
 
+// ---------------------------------------------------------------- shared by every element
+/** The power lights the street: one of the pooled point lights (vfx.js; taken over by
+ *  whoever asks next, so the _seq check), y above the power's origin (and fwd along it, a
+ *  beam), on an envelope. Intensity is in candela with inverse-square falloff, the sun about 2: 520 at
+ *  40 u up (clear of the kaiju's head) gives the street below a sixth of the sun. */
+function flash(fx, world, parent, y, color, intensity, dist, t0, rise, hold, fade, fwd = 0) {
+  let light = null, seq = 0;
+  fx.layers.push((T) => {
+    if (T < t0) return;
+    if (!light) {
+      light = acquirePooledLight(world.scene);
+      seq = light._seq = (light._seq || 0) + 1;
+      light.color.set(color); light.distance = dist;
+      parent.localToWorld(light.position.set(0, 0, fwd)); light.position.y += y;
+    }
+    if (light._seq === seq) light.intensity = intensity * env(T, t0, t0 + rise, t0 + rise + hold, t0 + rise + hold + fade);
+  });
+  fx.onEnd.push(() => { if (light && light._seq === seq) { light.intensity = 0; light.color.setHex(0xffaa33); } });
+}
+
+// What an ultimate leaves behind for a few seconds, per kaiju (the three originals too):
+// light: the colour its powers throw on the street. haze: ground-hugging smoke of that tint.
+// motes: glowing specks, rising (rise > 0: embers, spores) or falling (snow, spray), twinkling
+// or steady. fires: small flames left burning. arcs: stray lightning along the ground.
+// mark: a burn on the ground under impacts and ultimates (not for water and ice).
+const AFTER = {
+  cindervault: { light: 0xff7a2a, haze: 0x4a3a34, hazeOp: 0.3, motes: [0xffa040, 0xff5a1e], rise: 5, size: 1.1, fires: 9, mark: true },
+  brineveil: { light: 0x61ffe1, haze: 0xbfe6e6, hazeOp: 0.26, motes: [0xd6f2f0, 0x61ffe1], rise: -9, size: 0.8, mark: false },
+  rimehorn: { light: 0xa8d8ff, haze: 0xe8f4ff, hazeOp: 0.3, motes: [0xffffff, 0xd9f1ff], rise: -3.2, size: 0.9, sway: 2.2, mark: false },
+  vesperax: { light: 0xbe62ff, haze: 0x7a4aa8, hazeOp: 0.16, motes: [0xf6e2ff, 0x6ae8ff, 0xff6ad5], rise: 0.8, size: 1.3, twinkle: 7, mark: true },
+  thornwake: { light: 0xc8f06a, haze: 0x8c7454, hazeOp: 0.22, motes: [0xd9ff7a, 0xa4c653], rise: 2.2, size: 0.9, sway: 3, mark: true },
+  ferrumaw: { light: 0xff8fa8, haze: 0x5a4a50, hazeOp: 0.2, motes: [0xffc27a, 0xff8fc0], rise: 1.2, size: 0.8, twinkle: 13, arcs: 7, mark: true },
+  gojira: { light: 0x8cff8c, haze: 0x4a5a44, hazeOp: 0.3, motes: [0xaaffaa, 0x66ff66], rise: 3.5, size: 1.1, fires: 6, mark: true },
+  ghidorah: { light: 0x9fe8ff, haze: 0x56606c, hazeOp: 0.2, motes: [0xd2f8ff, 0x5fe3ff], rise: 1.5, size: 0.8, twinkle: 12, arcs: 8, mark: true },
+  mecha: { light: 0xff8844, haze: 0x3c3836, hazeOp: 0.32, motes: [0xffb060, 0xff5a3a], rise: 4.5, size: 1.0, fires: 10, mark: true },
+};
+const AFTER_LIFE = 7.5;
+/** The aftermath over radius R, starting t0 into fx (g at ground level). */
+function linger(fx, g, R, A, world, t0 = 0) {
+  const r = Math.min(R, 110) * 0.72, end = t0 + AFTER_LIFE, live = (T) => env(T, t0, t0 + 1.2, end - 2.6, end);
+  cloud(fx, g, 20, smoke(A.haze, 0.8), (i, T, p) => {
+    const age = T - t0 - rs(i, 0, 1.2);
+    if (age < 0) return;
+    const a = i * 2.399 + age * 0.05, d = r * Math.sqrt(rs(i + 3, 0.02, 1)) + age * 1.2;
+    p.x = Math.sin(a) * d; p.z = Math.cos(a) * d; p.y = rs(i + 7, 2.5, 6) + age * 0.9;
+    p.w = p.h = rs(i + 5, 16, 26) + age * 2.2; p.r = i * 1.7 + age * 0.06; p.f = Math.min(62, 22 + age * 4);
+    p.o = live(T) * Math.min(1, age) * A.hazeOp;
+  });
+  const H = A.rise < 0 ? 46 : 30, loop = H / Math.abs(A.rise);
+  for (let k = 0; k < A.motes.length; k++) {
+    cloud(fx, g, Math.round(54 / A.motes.length), glow(A.motes[k]), (i, T, p) => {
+      const j = i * 7 + k * 131, u = ((T - t0) / loop + rs(j, 0, 1)) % 1;
+      const a = rs(j + 1, 0, TAU), d = r * 1.15 * Math.sqrt(rs(j + 2, 0.01, 1)), sway = A.sway || 0.6;
+      p.x = Math.sin(a) * d + Math.sin(T * 0.9 + j) * sway; p.z = Math.cos(a) * d + Math.cos(T * 0.7 + j * 1.3) * sway;
+      p.y = A.rise < 0 ? H * (1 - u) + 0.4 : 0.6 + H * u;
+      p.w = p.h = A.size * rs(j + 4, 0.6, 1.4);
+      const tw = A.twinkle ? 0.35 + 0.65 * Math.max(0, Math.sin(T * A.twinkle + j)) : 1;
+      p.o = live(T) * Math.sin(u * PI) * tw * 0.9;
+    });
+  }
+  if (A.fires) {
+    cloud(fx, g, A.fires, fire(A.motes[0]), (i, T, p) => {
+      const a = rs(i + 11, 0, TAU), d = r * rs(i + 12, 0.15, 0.95), s = rs(i + 13, 2.2, 4.4), burn = rs(i + 14, 0.55, 1);
+      p.x = Math.sin(a) * d; p.z = Math.cos(a) * d; p.y = s * 0.45;
+      p.w = s; p.h = s * 1.25; p.f = (T * 24 + i * 9) % 63;
+      p.o = env(T, t0, t0 + 0.6, t0 + AFTER_LIFE * burn - 1.6, t0 + AFTER_LIFE * burn) * 0.8;
+    });
+  }
+  for (let k = 0; k < (A.arcs || 0) * (isMobile ? 0.5 : 1); k++) {
+    at(fx, t0 + 0.4 + rs(k + 21, 0, 1) * (AFTER_LIFE - 2.8), () => {
+      const a = rs(k + 22, 0, TAU), d = r * rs(k + 23, 0.2, 0.9), b = a + rs(k + 24, 0.5, 1.4), e = Math.min(r, d + rs(k + 25, 6, 16));
+      lightning(world, new THREE.Vector3(Math.sin(a) * d, 0.8, Math.cos(a) * d).add(g.position), new THREE.Vector3(Math.sin(b) * e, rs(k + 26, 0.6, 5), Math.cos(b) * e).add(g.position), A.motes[1], 0.32, 7);
+    });
+  }
+}
+/** The lingering aftermath of an ultimate at pos over radius R: the six elements get it with
+ *  their own power; this is for the three original kaiju, whose ultimates are built elsewhere. */
+export function spawnPowerAftermath(world, variant, pos, R, delay = 1.6) {
+  const A = AFTER[variant];
+  if (!A || !world?.scene || !world.effects || !(R > 1)) return false;
+  const p = pos.clone(); p.y = Math.max(0.2, p.y);
+  const root = new THREE.Group(), g = group(p, null);
+  root.name = `${variant}_after`;
+  root.add(g);
+  const fx = new KaijuFx(world, root, delay + AFTER_LIFE);
+  linger(fx, g, R, A, world, delay);
+  flash(fx, world, g, 40, A.light, 520, Math.min(170, R * 1.2), 0, 0.12, 0.5, 1.8);
+  _live.push(fx.start());
+  if (_live.length > MAX_LIVE) _live.shift().dispose();
+  return true;
+}
+/** What every element's power adds to its own layers: its light on the street, a burn on the
+ *  ground, and (an ultimate) the aftermath, as an effect of its own that outlives the power. */
+function dress(fx, g, move, extent, variant, world, stub) {
+  const A = AFTER[variant];
+  if (!A) return;
+  const lit = !isMobile || move === 'ult';
+  if (move === 'beam' && lit) flash(fx, world, g, 0, A.light, 90, 60, 0, 0.08, fx.maxLife * 0.45, fx.maxLife * 0.4, 12);
+  else if (move === 'impact' && lit) flash(fx, world, g, 4, A.light, Math.min(120, 20 + extent * 2.5), 34 + extent, 0, 0.05, 0.12, 0.7);
+  else if (move === 'roar' && lit) flash(fx, world, g, 34, A.light, 300, Math.min(110, extent * 1.1), 0, 0.1, 0.35, 0.9);
+  else if (move === 'ult') flash(fx, world, g, 40, A.light, 520, Math.min(170, extent * 1.2), 0, 0.12, 0.6, 1.8);
+  // (cindervault marks the ground itself)
+  if (A.mark && variant !== 'cindervault' && (move === 'ult' || move === 'impact')) at(fx, 0.05, () => placeScorch(world, g.position, move === 'ult' ? 22 : Math.min(14, extent * 0.5)));
+  if (move === 'ult' && !stub) at(fx, fx.maxLife * 0.5, () => {
+    const root = new THREE.Group(), g2 = group(g.position, null);
+    root.name = `${variant}_after`;
+    root.add(g2);
+    const after = new KaijuFx(world, root, AFTER_LIFE);
+    linger(after, g2, extent, A, world, 0);
+    _live.push(after.start());
+    if (_live.length > MAX_LIVE) _live.shift().dispose();
+  });
+}
+
 /**
  * Spawn one of a newer kaiju's powers. move: 'beam' (position = muzzle, direction, extent = length),
  * 'charge' (position = where the dash started, direction = the dash, extent = its length),
@@ -1096,6 +1211,7 @@ function build(world, cfg, move, position, { direction, extent } = {}) {
   root.add(g);
   const fx = new KaijuFx(world, root, E.life[move]);
   E[move](fx, g, Math.min(extent, 420), world, position, direction);
+  dress(fx, g, move, Math.min(extent, 420), cfg.variant, world, false);
   return fx.start();
 }
 
