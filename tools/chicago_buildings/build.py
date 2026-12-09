@@ -163,6 +163,16 @@ def make_textures(spec, H, name):
     rel = np.zeros((hpx, WPX), np.float32)
     seed = sum(ord(c) for c in name)
     zones = sorted(spec['facade'].get('zones', []), key=lambda z: z['from'])
+    if not zones and spec.get('autoZones', True) and fac['style'] in ('curtain', 'grid', 'ribbon', 'piers', 'punched') and H > 11:
+        # No hand-written zones: a ground floor of tall glazing between piers under a fascia, and a
+        # top band (a plain attic on masonry and concrete, plant louvres on a tall glass tower)
+        gl = '#%02x%02x%02x' % tuple(int(c * 255 * 0.92) for c in rgb(fac['glass']))
+        zones.append({'from': 0, 'to': 4.6 if H < 30 else 6.2 if H < 90 else 9.0, 'style': 'lobby', 'glass': gl})
+        if fac['style'] in ('curtain', 'grid'):
+            if H > 60:
+                zones.append({'from': H - 3.6, 'to': H + 1, 'style': 'louver'})
+        else:
+            zones.append({'from': H - 1.1, 'to': H + 1, 'style': 'solid'})
     cuts = [(0.0, H + 1, fac)]
     for z in zones:   # later zones overwrite the shaft
         cuts.append((z['from'], z['to'], {**fac, **{k: v for k, v in z.items() if k not in ('from', 'to')}}))
@@ -267,7 +277,7 @@ def inset_poly(poly, d):
     return out
 
 
-def roof_kit(quad, poly, hi, others, seed, tall, plain):
+def roof_kit(quad, poly, hi, others, seed, tall, plain, cornice=False):
     """What stands on a flat roof: a parapet with a coping, and (unless `plain`) a mechanical
     penthouse or two and a scatter of rooftop units, all seeded by the building's name."""
     import random
@@ -278,8 +288,8 @@ def roof_kit(quad, poly, hi, others, seed, tall, plain):
     vp = V_ACCENT + 0.003
     pp, th = (1.2 if tall else 0.9), 0.45
     inner = inset_poly(poly, th)
+    up = [(U_PARAPET, vp)] * 4
     if all(pt_in(q, poly) for q in inner):
-        up = [(U_PARAPET, vp)] * 4
         for i in range(n):
             a, b, ai, bi = poly[i], poly[(i + 1) % n], inner[i], inner[(i + 1) % n]
             if math.hypot(b[0] - a[0], b[1] - a[1]) < 0.05:
@@ -287,6 +297,16 @@ def roof_kit(quad, poly, hi, others, seed, tall, plain):
             quad([(a[0], a[1], hi), (b[0], b[1], hi), (b[0], b[1], hi + pp), (a[0], a[1], hi + pp)], up)
             quad([(a[0], a[1], hi + pp), (b[0], b[1], hi + pp), (bi[0], bi[1], hi + pp), (ai[0], ai[1], hi + pp)], up)
             quad([(bi[0], bi[1], hi), (ai[0], ai[1], hi), (ai[0], ai[1], hi + pp), (bi[0], bi[1], hi + pp)], up)
+    if cornice:   # a projecting ledge at the roofline, under the parapet
+        outer = inset_poly(poly, -0.55)
+        z0, z1 = hi - 0.45, hi
+        for i in range(n):
+            a, b, ao, bo = poly[i], poly[(i + 1) % n], outer[i], outer[(i + 1) % n]
+            if math.hypot(b[0] - a[0], b[1] - a[1]) < 0.05:
+                continue
+            quad([(b[0], b[1], z0), (a[0], a[1], z0), (ao[0], ao[1], z0), (bo[0], bo[1], z0)], up)
+            quad([(ao[0], ao[1], z0), (bo[0], bo[1], z0), (bo[0], bo[1], z1), (ao[0], ao[1], z1)], up)
+            quad([(ao[0], ao[1], z1), (bo[0], bo[1], z1), (b[0], b[1], z1), (a[0], a[1], z1)], up)
     if plain or area < 150:
         return
     rnd = random.Random(seed)
@@ -442,7 +462,8 @@ def build(spec):
         else:
             if spec.get('roofKit', True):
                 others = [(clean_poly(o['poly']), float(o.get('min', 0)), float(o['top'])) for oi, o in enumerate(parts) if oi != pi]
-                roof_kit(quad, poly, hi, others, sum(ord(c) for c in name) * 31 + pi, H > 25, fac['style'] == 'garage' or hi - lo < 5)
+                roof_kit(quad, poly, hi, others, sum(ord(c) for c in name) * 31 + pi, H > 25, fac['style'] == 'garage' or hi - lo < 5,
+                         cornice=fac['style'] == 'punched' and hi - lo >= 8 and spec.get('autoZones', True) and not spec['facade'].get('zones'))
             for tri in tessellate_polygon([[Vector((q[0], q[1], 0)) for q in poly]]):
                 t = [poly[k] for k in tri]
                 # tessellate_polygon's winding varies: make the cap face up
