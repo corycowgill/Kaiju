@@ -1837,6 +1837,7 @@ function _damageHole(world, b, hit) {
   }
   // Where: on the wall toward the blow (the hit itself, else the kaiju), at the height of the hit
   const x = b.group.position.x, z = b.group.position.z, kp = world.kaijuPos;
+  const kp0 = kp && Number.isFinite(kp.x) && Number.isFinite(kp.z) ? kp : null;
   let dx = hit ? hit.x - x : 0, dz = hit ? hit.z - z : 0;
   if (Math.abs(dx) < 0.3 && Math.abs(dz) < 0.3 && kp && Number.isFinite(kp.x) && Number.isFinite(kp.z)) { dx = kp.x - x; dz = kp.z - z; }
   if (!(Math.abs(dx) > 0.01 || Math.abs(dz) > 0.01)) { dx = rand(-1, 1); dz = rand(-1, 1) || 1; }
@@ -1868,7 +1869,12 @@ function _damageHole(world, b, hit) {
     max: onX ? new THREE.Vector3(a1, cy + hh, lc + half) : new THREE.Vector3(lc + half, cy + hh, a1) };
   if (fresh) {
     // (room for it: the building damaged longest ago is whole again)
-    while (_dmgs.length && _dmgMeshes + d.near.length > _DMG_MESHES) _dropDamage(_dmgs[0].b, true);
+    while (_dmgs.length && _dmgMeshes + d.near.length > _DMG_MESHES) {
+      // (the one farthest from the kaiju, where it is least seen to mend; no kaiju: the oldest)
+      let far = _dmgs[0], best = -1;
+      if (kp0) for (const q of _dmgs) { const r = (q.b.group.position.x - kp0.x) ** 2 + (q.b.group.position.z - kp0.z) ** 2; if (r > best) { best = r; far = q; } }
+      _dropDamage(far.b, true);
+    }
     d.U.uCarveMode.value = 1; d.U.uCarveGlow.value = 0.85;
     for (const s of d.near) {
       let g = _fallVAO.get(s.im.geometry);
@@ -1960,9 +1966,47 @@ function _updateFires(world, now) {
   if (!_fires.length && !_fireIM) return;
   if (_fireIM && _fireIM.parent !== world.scene) _dropFiresMesh();
   if (!_fireIM && world.scene) {
-    const geo = new THREE.ConeGeometry(0.5, 1, 6, 1, true);
+    const geo = new THREE.ConeGeometry(0.5, 1, 8, 5, true);
     geo.translate(0, 0.5, 0);
-    _fireIM = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false, side: THREE.DoubleSide }), _FIRE_MAX * 2);
+    // A flame, not a cone: pale and solid at the foot, its colour and then nothing toward the
+    // tip, and the upper part sways (each fire out of step with the next, by where it stands)
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uTime: { value: 0 } },
+      vertexShader: `
+        uniform float uTime;
+        varying float vY;
+        varying vec3 vCol;
+        void main() {
+          vY = position.y;
+          vec4 wp = vec4( position, 1.0 );
+          float sc = 1.0;
+          float ph = 0.0;
+          #ifdef USE_INSTANCING
+            wp = instanceMatrix * wp;
+            sc = length( instanceMatrix[ 0 ].xyz );
+            ph = instanceMatrix[ 3 ][ 0 ] * 1.7 + instanceMatrix[ 3 ][ 2 ] * 2.3;
+          #endif
+          float sway = position.y * position.y * sc * 0.3;
+          wp.x += sin( uTime * 7.0 + ph + position.y * 5.0 ) * sway;
+          wp.z += cos( uTime * 6.1 + ph * 1.3 + position.y * 4.0 ) * sway;
+          vCol = vec3( 1.0, 0.4, 0.08 );
+          #ifdef USE_INSTANCING_COLOR
+            vCol = instanceColor;
+          #endif
+          gl_Position = projectionMatrix * viewMatrix * modelMatrix * wp;
+        }`,
+      fragmentShader: `
+        varying float vY;
+        varying vec3 vCol;
+        void main() {
+          float y = clamp( vY, 0.0, 1.0 );
+          float a = pow( 1.0 - y, 1.5 ) * 0.9;
+          vec3 c = mix( vec3( 1.0, 0.86, 0.5 ), vCol, smoothstep( 0.0, 0.5, y ) );
+          gl_FragColor = vec4( c * a, a );
+        }`,
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false, toneMapped: false,
+    });
+    _fireIM = new THREE.InstancedMesh(geo, mat, _FIRE_MAX * 2);
     for (let i = 0; i < _FIRE_MAX * 2; i++) { _fireIM.setMatrixAt(i, _zeroMatrix); _fireIM.setColorAt(i, i & 1 ? _fireInner : _fireOuter); }
     _fireIM.frustumCulled = false; _fireIM.matrixAutoUpdate = false; _fireIM.castShadow = false; _fireIM.receiveShadow = false; _fireIM.renderOrder = 5; _fireIM.userData.fallFire = true;
     world.scene.add(_fireIM);
@@ -1983,6 +2027,7 @@ function _updateFires(world, now) {
     }
   }
   _fireIM.instanceMatrix.needsUpdate = true;
+  _fireIM.material.uniforms.uTime.value = now;
 }
 function _dropFiresMesh() { const keep = _fires.splice(0); _dropFires(); _fires.push(...keep); }
 
@@ -2087,6 +2132,21 @@ function* _bakeWreck(f, keep) {
             const deep = _clipPoly(q, ST, ax, sg, inner), rim = _clipPoly(q, ST, ax, -sg, inner);
             if (deep.length >= 3 * ST) next.push(deep);
             if (rim.length >= 3 * ST) next.push(rim);
+          }
+          parts = next;
+        }
+        // (a hole broken into the building before it fell is a hole in its wreckage too: the piece is
+        // split along the hole's sides and what lies inside it is left out)
+        for (const hl of f.holes) {
+          if (!parts.length) break;
+          const hm = [hl.min.x, hl.min.y, hl.min.z], hx = [hl.max.x, hl.max.y, hl.max.z], next = [];
+          for (let q of parts) {
+            for (let ax = 0; ax < 3 && q.length >= 3 * ST; ax++) {
+              const below = _clipPoly(q, ST, ax, -1, hm[ax]), above = _clipPoly(q, ST, ax, 1, hx[ax]);
+              if (below.length >= 3 * ST) next.push(below);
+              if (above.length >= 3 * ST) next.push(above);
+              q = _clipPoly(_clipPoly(q, ST, ax, 1, hm[ax]), ST, ax, -1, hx[ax]);
+            }
           }
           parts = next;
         }

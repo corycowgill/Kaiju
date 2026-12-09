@@ -1308,7 +1308,7 @@ await step('rampage', () => {
   if (fall0.blocks && !fall1.wrecks) fail('rampage: no wreckage was left by the buildings that fell in blocks');
   if (fall1.wrecks > fall0.pieces) fail(`rampage: ${fall1.wrecks} wrecks from ${fall0.pieces} buildings in bands`);
   if (fall1.wrecks && !(fall1.wreckTris > 0)) fail('rampage: wreckage with no triangles');
-  if (fall1.wreckTris > fall1.wrecks * (device === 'desktop' ? 20000 : 4000)) fail(`rampage: ${fall1.wreckTris} triangles of wreckage in ${fall1.wrecks} wrecks`);
+  if (fall1.wreckTris > fall1.wrecks * (device === 'desktop' ? 20500 : 4100)) fail(`rampage: ${fall1.wreckTris} triangles of wreckage in ${fall1.wrecks} wrecks`);
   if (fall1.coreSlots !== fall1.wreckCores + fall1.dmgFill) fail(`rampage: ${fall1.coreSlots} inside boxes in use, ${fall1.wreckCores} belong to wreckage`);
   { const wm = scene.children.filter((o) => o.userData.fallWreck); let bad = 0;
     for (const o of wm) { const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i += 97) if (!Number.isFinite(p.getX(i) + p.getY(i) + p.getZ(i)) || p.getY(i) > 60 || p.getY(i) < -12) bad++; }
