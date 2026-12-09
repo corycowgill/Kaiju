@@ -1095,11 +1095,24 @@ if (process.env.SMOKE_BREAKDOWN) {
     if (!o.isMesh) return;
     const g = o.geometry; const n = g.index ? g.index.count : (g.attributes.position ? g.attributes.position.count : 0);
     const key = (o.isInstancedMesh ? 'IM ' : '') + (g.name || g.type) + ' / ' + (o.material.name || o.material.type) + ' ' + (o.material.color ? o.material.color.getHexString() : '');
-    const e = by.get(key) || { tris: 0, draws: 0 }; e.tris += n / 3 * (o.isInstancedMesh ? o.count : 1); e.draws++; by.set(key, e);
+    const e = by.get(key) || { tris: 0, draws: 0, inst: 0, each: n / 3, cast: 0 }; e.tris += n / 3 * (o.isInstancedMesh ? o.count : 1); e.draws++; e.inst += o.isInstancedMesh ? o.count : 1; if (o.castShadow) e.cast++; by.set(key, e);
   });
+  // SMOKE_BREAKDOWN=kinds: the whole scene by kind of thing (trees, vehicles, street furniture, ground, the rest)
+  if (process.env.SMOKE_BREAKDOWN === 'kinds') {
+    const kind = (k) => { k = k.toLowerCase();
+      return /canopy|bark|tree|palm|cypress|ficus|cherry|leaf|trunk|ginkgo|maple|pine|oak|elm|sakura/.test(k) ? 'trees'
+        : /sedan|taxi|suv|hatch|_van|truck|_bus_|car_|police|ambul|vehicle|kei|pickup|limo/.test(k) ? 'vehicles'
+        : /lamp|signal|hydrant|trash|shelter|bench|sign|crane|mailbox|pole|vending|bollard|kiosk|planter/.test(k) ? 'street furniture'
+        : /pavement|road|ground|water|grass|lawn|asphalt|terrain|sea|river|park|plaza/.test(k) ? 'ground'
+        : 'buildings and the rest'; };
+    const cat = new Map();
+    for (const [k, e] of by) { const c = cat.get(kind(k)) || { tris: 0, draws: 0, cast: 0 }; c.tris += e.tris; c.draws += e.draws; c.cast += e.cast; cat.set(kind(k), c); }
+    const T = [...cat.values()].reduce((n, c) => n + c.tris, 0), D = [...cat.values()].reduce((n, c) => n + c.draws, 0);
+    for (const [k, c] of [...cat].sort((a, b) => b[1].tris - a[1].tris)) log(`KIND ${k}: ${(c.tris / 1e6).toFixed(2)}M tris (${Math.round(100 * c.tris / T)} %), ${c.draws} draws (${Math.round(100 * c.draws / D)} %), ${c.cast} cast shadows`);
+  }
   // SMOKE_BREAKDOWN=draws ranks by draw count instead
   const rank = process.env.SMOKE_BREAKDOWN === 'draws' ? 'draws' : 'tris';
-  for (const [k, e] of [...by].sort((a, b) => b[1][rank] - a[1][rank]).slice(0, 25)) log(`${(e.tris / 1e3).toFixed(0)}k tris, ${e.draws} draws: ${k}`);
+  for (const [k, e] of [...by].sort((a, b) => b[1][rank] - a[1][rank]).slice(0, 25)) log(`${(e.tris / 1e3).toFixed(0)}k tris, ${e.draws} draws, ${e.inst} instances of ${Math.round(e.each)} tris: ${k}`);
 }
 if (process.env.SMOKE_ASSETS) {
   // Per-material instance / draw / triangle table (asset audits): every mesh
