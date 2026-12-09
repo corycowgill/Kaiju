@@ -41,9 +41,16 @@ if '--all' in argv:
 
 NB = 8          # window bays per texture repeat
 WPX = 128 if CITY == 'nyc' else 256   # (New York: 1600 heroes, half-width columns)
-V_WALL = 0.955  # walls use v 0..V_WALL; above: roof and accent bands
-V_ROOF = 0.972
-V_ACCENT = 0.992
+V_WALL = 0.90   # walls use v 0..V_WALL; above: the roof surface, then the accent band
+V_ROOF_TOP = 0.975
+V_ROOF = (V_WALL + V_ROOF_TOP) / 2   # a plain sample of the roof colour (pitched roofs, penthouse tops)
+V_ACCENT = 0.985
+ROOF_REPEAT = 4   # the roof surface repeats every ROOF_REPEAT * NB bays across a flat roof
+
+
+def tex_height(H):
+    lean = CITY == 'nyc'
+    return (2048 if H > 250 else 1024 if H > 90 else 512) if lean else (2048 if H > 170 else 1024 if H > 45 else 512)
 
 
 ROOF_TONES = ['#4a4d52', '#5c5e60', '#8a8983', '#a5a39b', '#6a6661', '#73767a', '#b4b1a8', '#55524e']
@@ -156,7 +163,7 @@ def make_textures(spec, H, name):
     # New York has 1600 of these: its textures step up later (512 px to 90 m, 1024 to 250 m) and
     # compress a little harder, which halves its download for a facade no softer in play
     lean = CITY == 'nyc'
-    hpx = (2048 if H > 250 else 1024 if H > 90 else 512) if lean else (2048 if H > 170 else 1024 if H > 45 else 512)
+    hpx = tex_height(H)
     rows = int(hpx * V_WALL)
     y = (np.arange(rows) + 0.5) / rows * H
     img = np.zeros((hpx, WPX, 3), np.float32)
@@ -197,8 +204,16 @@ def make_textures(spec, H, name):
     # (a gabled building has no spire: its accent band holds the wall colour, for the gable ends)
     gabled = any(p.get('roof') == 'gable' for p in spec['parts'])
     accent = rgb(spec['facade'].get('accent', spec['facade'].get('wall', '#c9ccd0') if gabled else '#c9ccd0'))
-    r0, a0 = rows, int(hpx * (V_ROOF + V_ACCENT) / 2)
-    img[r0:a0] = roof * (1 + (rng.random((a0 - r0, WPX, 1), dtype=np.float32) - 0.5) * 0.08)
+    r0, a0 = rows, int(hpx * V_ROOF_TOP)
+    # The roof surface: speckled gravel or membrane, sheet seams, and broad patchy weathering
+    nr = a0 - r0
+    deck = 1 + (rng.random((nr, WPX), dtype=np.float32) - 0.5) * 0.14
+    kx = np.interp(np.arange(WPX), np.linspace(0, WPX, 9), np.append(rng.random(8), 0)[[0, 1, 2, 3, 4, 5, 6, 7, 0]])
+    ky = np.interp(np.arange(nr), np.linspace(0, nr, 4), rng.random(4))
+    deck *= 0.93 + 0.10 * kx[None, :] + 0.05 * ky[:, None]
+    deck[:, ::WPX // 16] *= 0.86            # sheet seams
+    deck[int(nr * 0.36)] *= 0.88            # a cross seam
+    img[r0:a0] = roof[None, None, :] * deck[:, :, None]
     img[a0:] = accent
     # The accent band's right half: the wall colour (parapets, penthouses) and plant metal (rooftop units)
     img[a0:, WPX // 2:WPX * 3 // 4] = rgb(fac['wall']) * 0.97
@@ -262,6 +277,20 @@ def pt_in(q, poly):
         if (a[1] > y) != (b[1] > y) and x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]:
             c = not c
     return c
+
+
+def clip_y(poly, y0, sign):
+    """The part of a polygon with sign * (y - y0) >= 0 (Sutherland-Hodgman)."""
+    out = []
+    for i in range(len(poly)):
+        a, b = poly[i - 1], poly[i]
+        da, db = sign * (a[1] - y0), sign * (b[1] - y0)
+        if (da >= 0) != (db >= 0):
+            t = da / (da - db)
+            out.append((a[0] + (b[0] - a[0]) * t, y0))
+        if db >= 0:
+            out.append(b)
+    return out
 
 
 def inset_poly(poly, d):
@@ -355,7 +384,7 @@ def roof_kit(quad, poly, hi, others, seed, tall, plain, cornice=False):
     # Mechanical penthouse(s): lift overruns and plant rooms, set well back from the edge
     scatter(3 if area > 9000 else 2 if area > 3000 else 1,
             lambda: (min(max(r * rnd.uniform(0.26, 0.36), 5), 24), min(max(r * rnd.uniform(0.16, 0.22), 4), 13), rnd.uniform(3.2, 4.6)),
-            2.5, U_PARAPET, (0.3, V_ROOF), 0.22)
+            2.5, U_PARAPET, (0.5 + 1 / 32, V_ROOF), 0.22)
     # Rooftop units: chillers, air handlers, fans
     scatter(min(22, int(area / 350) + 1), lambda: (rnd.uniform(2.2, 4.2), rnd.uniform(1.6, 2.6), rnd.uniform(1.1, 2.0)),
             1.6, U_PLANT, (U_PLANT, vp), 0.4)
@@ -418,6 +447,12 @@ def build(spec):
             quad([(a[0], a[1], lo), (b[0], b[1], lo), (b[0], b[1], hi), (a[0], a[1], hi)],
                  [(u0, vw(lo)), (u1, vw(lo)), (u1, vw(hi)), (u0, vw(hi))])
         ruv = lambda q: (q[0] / (bay * NB), V_ROOF + 0.004 * math.sin(q[1] * 0.1))
+        # A flat roof takes the whole roof surface at square texels, mirrored back and forth along y
+        mpp = ROOF_REPEAT * bay * NB / WPX
+        band = tex_height(H) * (V_ROOF_TOP - V_WALL) * 0.8 * mpp
+        def flat_uv(q, k):   # k: which strip of the roof (each strip runs the surface the other way)
+            t = min(max(q[1] / band - k, 0), 1)
+            return (q[0] / (ROOF_REPEAT * bay * NB), V_WALL + (V_ROOF_TOP - V_WALL) * (0.1 + 0.8 * (1 - t if k % 2 else t)))
         if p.get('roof') == 'pyramid' and p.get('roofH'):
             cx = sum(q[0] for q in poly) / n
             cy = sum(q[1] for q in poly) / n
@@ -464,12 +499,20 @@ def build(spec):
                 others = [(clean_poly(o['poly']), float(o.get('min', 0)), float(o['top'])) for oi, o in enumerate(parts) if oi != pi]
                 roof_kit(quad, poly, hi, others, sum(ord(c) for c in name) * 31 + pi, H > 25, fac['style'] == 'garage' or hi - lo < 5,
                          cornice=fac['style'] == 'punched' and hi - lo >= 8 and spec.get('autoZones', True) and not spec['facade'].get('zones'))
-            for tri in tessellate_polygon([[Vector((q[0], q[1], 0)) for q in poly]]):
-                t = [poly[k] for k in tri]
-                # tessellate_polygon's winding varies: make the cap face up
-                if (t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]) < 0:
-                    t = t[::-1]
-                quad([(q[0], q[1], hi) for q in t], [ruv(q) for q in t])
+            # The cap, cut into strips one roof-surface band deep (a UV can't fold inside a triangle)
+            ys = [q[1] for q in poly]
+            for k in range(math.floor(min(ys) / band), math.floor(max(ys) / band) + 1):
+                strip = clip_y(clip_y(poly, k * band, 1), (k + 1) * band, -1)
+                if len(strip) < 3:
+                    continue
+                for tri in tessellate_polygon([[Vector((q[0], q[1], 0)) for q in strip]]):
+                    t = [strip[j] for j in tri]
+                    ar = (t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[1][1] - t[0][1]) * (t[2][0] - t[0][0])
+                    if abs(ar) < 1e-4:
+                        continue
+                    if ar < 0:   # tessellate_polygon's winding varies: make the cap face up
+                        t = t[::-1]
+                    quad([(q[0], q[1], hi) for q in t], [flat_uv(q, k) for q in t])
     for e in extras:   # spires, masts, flagpoles: tapered prisms in the accent colour
         if e['type'] != 'spire':
             raise SystemExit(f"{name}: unknown extra {e['type']}")
