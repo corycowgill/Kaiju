@@ -1114,6 +1114,53 @@ if (process.env.SMOKE_BREAKDOWN) {
   const rank = process.env.SMOKE_BREAKDOWN === 'draws' ? 'draws' : 'tris';
   for (const [k, e] of [...by].sort((a, b) => b[1][rank] - a[1][rank]).slice(0, 25)) log(`${(e.tris / 1e3).toFixed(0)}k tris, ${e.draws} draws, ${e.inst} instances of ${Math.round(e.each)} tris: ${k}`);
 }
+if (process.env.SMOKE_BREAKDOWN === 'view') {
+  // What a frame really draws, by kind of thing: the LOD controllers run for a chase camera at
+  // each of a grid of spots (8 headings each), and every visible mesh whose bounds meet the
+  // frustum counts its triangles x instances (the GPU transforms all of an instanced tile)
+  const kind = (k) => { k = k.toLowerCase();
+    return /festival/.test(k) ? 'festival crowd'
+      : /canopy|bark|tree|palm|cypress|ficus|cherry|leaf|trunk|ginkgo|maple|pine|oak|elm|sakura|zelkova/.test(k) ? 'trees'
+      : /sedan|taxi|suv|hatch|_van|truck|_bus_|car_|police|ambul|vehicle|kei|pickup|limo/.test(k) ? 'vehicles'
+      : /lamp|signal|hydrant|trash|shelter|bench|sign|crane|mailbox|pole|vending|bollard|kiosk|planter/.test(k) ? 'street furniture'
+      : /pavement|road|ground|water|grass|lawn|asphalt|terrain|sea|river|park|plaza|deck|pier|viaduct|bridge/.test(k) ? 'ground, bridges, viaducts'
+      : 'buildings and the rest'; };
+  const base = THREE.Object3D.prototype.onBeforeRender;
+  const sp = (res && res.spawn) || { x: 0, z: 0 }, B = (res && res.bounds) || null;
+  const cam = new THREE.PerspectiveCamera(70, 16 / 9, 0.5, 2000), fr = new THREE.Frustum(), pm = new THREE.Matrix4(), sph = new THREE.Sphere();
+  const spots = [[sp.x, sp.z]];
+  for (const [fx, fz] of [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5], [0, -0.6], [0, 0.6]]) spots.push([sp.x + fx * 400, sp.z + fz * 400]);
+  const acc = new Map(); let frames = 0, worst = 0, worstD = 0;
+  for (const [x, z] of spots) for (let h = 0; h < 8; h++) {
+    const a = h * Math.PI / 4;
+    cam.position.set(x - Math.sin(a) * 40, 40, z - Math.cos(a) * 40); cam.lookAt(x, 12, z); cam.updateMatrixWorld(true);
+    world.kaijuPos = new THREE.Vector3(x, 0, z);
+    scene.traverse((o) => { if (o.onBeforeRender !== base) o.onBeforeRender(null, scene, cam); if (o.userData && o.userData.festivalPeople && o.sync) o.sync(cam.position); });
+    fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    let tot = 0, draws = 0;
+    scene.traverseVisible((o) => {
+      if (!o.isMesh || !o.geometry.attributes.position) return;
+      const inst = o.isInstancedMesh ? o.count : 1;
+      if (!inst) return;
+      if (o.frustumCulled) {
+        if (o.isInstancedMesh) { if (!o.boundingSphere) o.computeBoundingSphere(); sph.copy(o.boundingSphere); }
+        else { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); sph.copy(o.geometry.boundingSphere); }
+        o.updateWorldMatrix(true, false); sph.applyMatrix4(o.matrixWorld);
+        if (!fr.intersectsSphere(sph)) return;
+      }
+      const g = o.geometry, n = (g.index ? g.index.count : g.attributes.position.count) / 3 * inst;
+      const k = kind((g.name || g.type) + ' / ' + (o.material.name || o.material.type) + ' ' + (o.name || ''));
+      const e = acc.get(k) || { tris: 0, draws: 0, cast: 0, far: 0, mid: 0 }; e.tris += n; e.draws++; if (o.castShadow) e.cast++; acc.set(k, e);
+      if (!o.frustumCulled) sph.center.set(x, 0, z);
+      const dc = sph.center.distanceTo(cam.position); if (dc > 300) e.far += n; else if (dc > 150) e.mid += n;
+      tot += n; draws++;
+    });
+    frames++; worst = Math.max(worst, tot); worstD = Math.max(worstD, draws);
+  }
+  const T = [...acc.values()].reduce((n, c) => n + c.tris, 0), D = [...acc.values()].reduce((n, c) => n + c.draws, 0);
+  log(`VIEW mean of ${frames} views: ${(T / frames / 1e6).toFixed(2)}M tris, ${Math.round(D / frames)} draws (worst view ${(worst / 1e6).toFixed(2)}M tris, ${worstD} draws)`);
+  for (const [k, c] of [...acc].sort((a, b) => b[1].tris - a[1].tris)) log(`VIEW ${k}: ${(c.tris / frames / 1e3).toFixed(0)}k tris (${Math.round(100 * c.tris / T)} %), ${Math.round(c.draws / frames)} draws (${Math.round(100 * c.draws / D)} %), ${Math.round(c.cast / frames)} casting; ${Math.round(100 * c.mid / c.tris)} % at 150-300 u, ${Math.round(100 * c.far / c.tris)} % past 300 u`);
+}
 if (process.env.SMOKE_ASSETS) {
   // Per-material instance / draw / triangle table (asset audits): every mesh
   // in the scene, visible ones split from hidden LOD twins, appended as JSON

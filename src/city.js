@@ -456,12 +456,112 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
     // Same tile, same instances: exactly one of the pair is visible, so the
     // draw-call count doesn't change
     if (ims.length === 2) ims[1].visible = false;
-    if (ims.length === 2 || cull2) {
+    // A third level for small props (cars, vans, kiosks): once the whole
+    // tile is past _LOD2_DIST they are a few pixels tall, and a model
+    // rebuilt on a coarse grid draws the same pixels
+    let far2 = null;
+    if (tile !== Infinity && !cull2) { // (phones hide these props sooner than this: smallCull)
+      const g2 = _coarseTwin(ims[ims.length - 1].geometry, b.matrices);
+      if (g2) {
+        far2 = new THREE.InstancedMesh(_ownVAO(g2), b.material, b.matrices.length);
+        far2.instanceMatrix.copy(ims[0].instanceMatrix);
+        far2.boundingSphere = ims[0].boundingSphere;
+        far2.castShadow = false; far2.receiveShadow = b.recv;
+        far2.matrixAutoUpdate = false; far2.visible = false;
+        scene.add(far2);
+      }
+    }
+    if (ims.length === 2 || cull2 || far2) {
       const bs = ims[0].boundingSphere;
-      lodPairs.push({ near: ims[0], far: ims[1] || null, center: bs.center, dist2:b.lodDistance?b.lodDistance*b.lodDistance:0, cull2: cull2 && (Math.sqrt(cull2) + bs.radius) ** 2 });
+      lodPairs.push({ near: ims[0], far: ims[1] || null, far2, far2d2: (_LOD2_DIST + bs.radius) ** 2, center: bs.center, dist2:b.lodDistance?b.lodDistance*b.lodDistance:0, cull2: cull2 && (Math.sqrt(cull2) + bs.radius) ** 2 });
     }
   }
   if (lodPairs.length) _makeLodController(scene, lodPairs, lodDist);
+}
+
+// Past this distance to a tile's nearest edge its small props draw their
+// coarse twin: a 1.5 u car is under 4 px tall on a 1080p view there, and the
+// twin's 0.5 u grid is about a pixel
+const _LOD2_DIST = 300, _LOD2_CELL = 0.5, _LOD2_MAXH = 3.6, _LOD2_MIN_TRIS = 150;
+const _coarseTwins = new WeakMap(); // geometry -> twin, or null when not worth it
+const _c2box = new THREE.Box3(), _c2v = new THREE.Vector3(), _c2n = new THREE.Vector3();
+/** The geometry rebuilt on a grid of _LOD2_CELL world units (vertex
+ *  clustering): every vertex moves to the mean of its cell, triangles with
+ *  two corners in one cell go. Vertices of one cell stay apart when their uv
+ *  or facing differ, so palette colours and flat faces survive. null for
+ *  anything tall, already light, or that loses a part or saves under 40%. */
+function _coarseTwin(geom, matrices) {
+  if (_coarseTwins.has(geom)) return _coarseTwins.get(geom);
+  let out = null;
+  const pos = geom.attributes.position, uv = geom.attributes.uv, nor = geom.attributes.normal, col = geom.attributes.color;
+  const idx = geom.index, n = idx ? idx.count : pos.count;
+  if (!geom.boundingBox) geom.computeBoundingBox();
+  const scale = matrices[0].getMaxScaleOnAxis();
+  _c2box.copy(geom.boundingBox).applyMatrix4(matrices[0]);
+  const tall = _c2box.max.y - _c2box.min.y;
+  if (n / 3 >= _LOD2_MIN_TRIS && tall < _LOD2_MAXH && scale > 0 && !Object.keys(geom.morphAttributes).length) {
+    const cell = _LOD2_CELL / scale, min = geom.boundingBox.min;
+    const cells = new Map(), verts = new Map(), cellOf = new Int32Array(pos.count), vertOf = new Int32Array(pos.count);
+    const sum = [], vcell = [], vuv = [], vnor = [], vcol = [];
+    for (let i = 0; i < pos.count; i++) {
+      _c2v.fromBufferAttribute(pos, i);
+      const ck = Math.floor((_c2v.x - min.x) / cell) + ',' + Math.floor((_c2v.y - min.y) / cell) + ',' + Math.floor((_c2v.z - min.z) / cell);
+      let c = cells.get(ck);
+      if (c === undefined) { cells.set(ck, c = sum.length / 4); sum.push(0, 0, 0, 0); }
+      sum[c * 4] += _c2v.x; sum[c * 4 + 1] += _c2v.y; sum[c * 4 + 2] += _c2v.z; sum[c * 4 + 3]++;
+      cellOf[i] = c;
+      let face = 0;
+      if (nor) { _c2n.fromBufferAttribute(nor, i); const ax = Math.abs(_c2n.x), ay = Math.abs(_c2n.y), az = Math.abs(_c2n.z); face = ax >= ay && ax >= az ? (_c2n.x < 0 ? 1 : 2) : ay >= az ? (_c2n.y < 0 ? 3 : 4) : (_c2n.z < 0 ? 5 : 6); }
+      const vk = c + '|' + face + (uv ? '|' + Math.round(uv.getX(i) * 128) + ',' + Math.round(uv.getY(i) * 128) : '');
+      let v = verts.get(vk);
+      if (v === undefined) {
+        verts.set(vk, v = vcell.length); vcell.push(c);
+        if (uv) vuv.push(uv.getX(i), uv.getY(i));
+        if (nor) vnor.push(0, 0, 0);
+        if (col) for (let k = 0; k < col.itemSize; k++) vcol.push(col.getComponent(i, k));
+      }
+      if (nor) { vnor[v * 3] += _c2n.x; vnor[v * 3 + 1] += _c2n.y; vnor[v * 3 + 2] += _c2n.z; }
+      vertOf[i] = v;
+    }
+    const tris = [], seen = new Set();
+    for (let t = 0; t < n; t += 3) {
+      const a = idx ? idx.getX(t) : t, b = idx ? idx.getX(t + 1) : t + 1, c = idx ? idx.getX(t + 2) : t + 2;
+      const ca = cellOf[a], cb = cellOf[b], cc = cellOf[c];
+      if (ca === cb || cb === cc || ca === cc) continue;
+      // (one copy of a triangle per winding: stacked faces of one cell triple collapse to one)
+      const k = ca < cb && ca < cc ? `${ca},${cb},${cc}` : cb < cc ? `${cb},${cc},${ca}` : `${cc},${ca},${cb}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      tris.push(vertOf[a], vertOf[b], vertOf[c]);
+    }
+    if (tris.length >= 36 && tris.length <= n * 0.6) {
+      const P = new Float32Array(vcell.length * 3);
+      vcell.forEach((c, v) => { const k = sum[c * 4 + 3]; P[v * 3] = sum[c * 4] / k; P[v * 3 + 1] = sum[c * 4 + 1] / k; P[v * 3 + 2] = sum[c * 4 + 2] / k; });
+      const g = new THREE.BufferGeometry();
+      g.name = geom.name;
+      g.setAttribute('position', new THREE.BufferAttribute(P, 3));
+      if (uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(vuv), 2));
+      if (nor) {
+        const N = new Float32Array(vnor);
+        for (let v = 0; v < N.length; v += 3) { const l = Math.hypot(N[v], N[v + 1], N[v + 2]) || 1; N[v] /= l; N[v + 1] /= l; N[v + 2] /= l; }
+        g.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+      }
+      if (col) g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(vcol), col.itemSize));
+      g.setIndex(tris);
+      // (the used triangles only: a part that vanished, wheels or a mast, must not shrink the model)
+      const used = new THREE.Box3();
+      for (const v of tris) used.expandByPoint(_c2v.fromArray(P, v * 3));
+      const slack = cell * 1.5, o = geom.boundingBox;
+      if (o.min.distanceTo(used.min) <= slack * 1.8 && o.max.distanceTo(used.max) <= slack * 1.8) {
+        g.boundingBox = o; g.boundingSphere = geom.boundingSphere || null;
+        if (!g.boundingSphere) g.computeBoundingSphere();
+        g.userData.shared = true;
+        out = g;
+      } else g.dispose();
+    }
+  }
+  _coarseTwins.set(geom, out);
+  return out;
 }
 
 /** A geometry of its own over the same buffers (index, attributes, groups,
@@ -535,7 +635,9 @@ function _makeLodController(scene, pairs, dist = LOD1_DIST) {
     camera.getWorldPosition(camPos);
     for (const p of pairs) {
       const c2 = p.center.distanceToSquared(camPos);
-      if (p.cull2 && c2 > p.cull2) {
+      const f2 = !!p.far2 && c2 > p.far2d2;
+      if (p.far2) p.far2.visible = f2 && !(p.cull2 && c2 > p.cull2);
+      if (f2 || (p.cull2 && c2 > p.cull2)) {
         p.near.visible = false;
         if (p.far) p.far.visible = false;
         continue;
