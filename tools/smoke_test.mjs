@@ -1301,6 +1301,20 @@ await step('rampage', () => {
   if (scene.children.some((o) => o.userData.fallBand)) fail('rampage: band meshes left in the scene after the falls');
   for (const b of live) for (const sl of b._glbSlots || []) { sl.im.getMatrixAt(sl.idx, m4); if (Math.abs(m4.elements[0]) + Math.abs(m4.elements[5]) + Math.abs(m4.elements[10]) > 0.01) { fail('rampage: a fallen building is still drawn in a shared mesh'); break; } }
   summary += `falls ${fall0.all} (${fall0.pieces} in bands, ${fall0.blocks} blocks, ${fall0.meshes} meshes); `;
+  // A tower (36 u and up) goes in more, shorter bands on desktop, each breaking into four blocks or more
+  const tower = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && b.h >= 36 && b._glbSlots?.length && b._glbSlots.filter((sl) => !sl.im.userData.lodFar).length === 1).sort((p, q) => q.h - p.h)[0];
+  if (tower) {
+    for (const sl of tower._glbSlots) if (!sl.im.userData.lodFar) sl.im.visible = true;
+    tower.collapse(world);
+    const tw0 = city.getFallStats();
+    if (device === 'desktop' && tw0.bands < 5) fail(`rampage: a ${tower.h.toFixed(0)} u tower fell in ${tw0.bands} bands (5 or more expected)`);
+    let most = 0;
+    for (let k = 0; k < 74; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); most = Math.max(most, city.getFallStats().blocks); }
+    if (device === 'desktop' && most < tw0.bands * 2) fail(`rampage: the tower's ${tw0.bands} bands made only ${most} blocks`);
+    const tw1 = city.getFallStats();
+    if (tw1.all || tw1.meshes || scene.children.some((o) => o.userData.fallBand)) fail(`rampage: the tower's fall not over after 7.4 s: ${JSON.stringify(tw1)}`);
+    summary += `tower ${tower.h.toFixed(0)} u: ${tw0.bands} bands, ${most} blocks; `;
+  }
   world.time = tFall;
   for (const c of traffic.cars.slice(0, 4)) c.explode(world);
   traffic.cars.push(...city.spawnCars(scene, 2, 380, 40));

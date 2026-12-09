@@ -1413,8 +1413,8 @@ const _fallVAO = new Map();   // a building mesh's geometry -> our copy (its own
 const _fM = new THREE.Matrix4(), _fM2 = new THREE.Matrix4(), _fQ = new THREE.Quaternion();
 const _fAx = new THREE.Vector3(), _fV = new THREE.Vector3(), _fS = new THREE.Vector3();
 const _FBIG = 1e5;
-/** Falls in progress: { all, pieces (in bands), meshes (band meshes in the scene) } (tests). */
-export function getFallStats() { return { all: _falls.length, pieces: _falls.filter((f) => f.bands).length, meshes: _fallMeshes, blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
+/** Falls in progress: { all, pieces (in bands), meshes (band meshes in the scene), bands (most in one fall), blocks } (tests). */
+export function getFallStats() { return { all: _falls.length, pieces: _falls.filter((f) => f.bands).length, meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
 
 function _startFall(world, b) {
   if (!world.scene || typeof world.time !== 'number' || b.fest || b.isFence || b._wound || !(b.h >= 5) || _falls.length >= _FALL_MAX) return null;
@@ -1433,7 +1433,8 @@ function _startFall(world, b) {
   // In bands, if it is in view as its own meshes and the budget allows two or more
   const near = slots.filter((s) => !s.im.userData.lodFar);
   const shown = near.length && near.length <= 8 && near.every((s) => s.im.visible !== false && s.im.parent);
-  let K = THREE.MathUtils.clamp(Math.round(b.h / 11), 2, 5);
+  // (a tower, over ~180 m, goes in more and shorter bands: up to nine, so it comes down floor group by floor group)
+  let K = b.h >= 36 && !isMobile ? THREE.MathUtils.clamp(Math.round(b.h / 8.5), 5, 9) : THREE.MathUtils.clamp(Math.round(b.h / 11), 2, 5);
   if (shown) K = Math.min(K, Math.floor((_FALL_PIECE_MESHES - _fallMeshes) / near.length));
   if (shown && K >= 2) {
     f.bands = []; f.near = near;
@@ -1554,6 +1555,7 @@ function _updateFall(world, f, t) {
  *  through its own box, thrown outward as a body of its own. */
 function _breakBand(world, f, band, M) {
   let nx = THREE.MathUtils.clamp(Math.round(f.w / 9), 1, 3), nz = THREE.MathUtils.clamp(Math.round(f.d / 9), 1, 3);
+  if (f.h >= 36) { if (f.w >= 6) nx = Math.max(nx, 2); if (f.d >= 6) nz = Math.max(nz, 2); }   // a tower's band: four corners at least
   if (nx * nz < 2) { if (f.w >= f.d) nx = 2; else nz = 2; }
   const top = band.i === f.bands.length - 1, cells = [];
   for (let ix = 0; ix < nx; ix++) for (let iz = 0; iz < nz; iz++) if (top || ix === 0 || iz === 0 || ix === nx - 1 || iz === nz - 1) cells.push([ix, iz]);
@@ -1572,9 +1574,11 @@ function _breakBand(world, f, band, M) {
     let ox = c0.x - f.x, oz = c0.z - f.z;
     const ol = Math.hypot(ox, oz);
     if (ol > 0.5) { ox /= ol; oz /= ol; } else { const a = rand(0, Math.PI * 2); ox = Math.cos(a) * 0.4; oz = Math.sin(a) * 0.4; }
-    const sp = rand(3.5, 7.5) + f.size * 4 + band.i * 1.2;
+    // (each a little off the straight line out, or a tower's blocks land as a neat star)
+    { const ja = rand(-0.7, 0.7), jc = Math.cos(ja), js = Math.sin(ja), tx = ox * jc - oz * js; oz = ox * js + oz * jc; ox = tx; }
+    const sp = (rand(3.5, 7.5) + f.size * 4 + Math.min(7, band.i * 1.2)) * rand(0.7, 1.25);
     const blk = { meshes: [], p: pc.clone(), v: new THREE.Vector3(ox * sp + f.ax * 3.5 + rand(-1.5, 1.5), rand(-1, 4.5), oz * sp + f.az * 3.5 + rand(-1.5, 1.5)),
-      q: new THREE.Quaternion(), w: new THREE.Vector3(oz, rand(-0.4, 0.4), -ox).normalize(), spin: rand(0.9, 2.6) * (Math.random() < 0.85 ? 1 : -1),
+      q: new THREE.Quaternion(), w: new THREE.Vector3(oz, rand(-0.4, 0.4), -ox).normalize(), spin: rand(0.9, 2.6) * (top ? 1.5 : 1) * (Math.random() < 0.85 ? 1 : -1),
       A: new THREE.Matrix4().makeTranslation(-pc.x, -pc.y, -pc.z).multiply(M), rest: Math.max(0.8, Math.min(band.hgt, cw, cd) * rand(0.28, 0.42)), hits: 0 };
     for (const s of f.near) {
       const im = new THREE.InstancedMesh(_fallVAO.get(s.im.geometry), carveCloneMat(s.im.material, U), 1);

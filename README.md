@@ -144,7 +144,9 @@ melee and trample damage no longer hit jets overhead.
 **Buildings fall.** A destroyed building does not vanish in a fireball: it comes
 down. Its own model is drawn as two to five storey-bands (the tear shader's
 boxes, so the break is jogged and charred) that give way from the bottom while
-the stack above rides down, leans away from the blow and shears apart. As each
+the stack above rides down, leans away from the blow and shears apart. A tower (36 u, about
+180 m, and up) goes in five to nine shorter bands on desktop, so it comes down
+floor group by floor group over three to four seconds. As each
 band gives way it breaks into two to nine blocks of the building's own walls
 (`_breakBand`) that tumble outward, bounce once and come to rest around the
 footprint. Every band throws dust and chunks from the walls and kicks the
