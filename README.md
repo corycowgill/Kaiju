@@ -143,16 +143,19 @@ melee and trample damage no longer hit jets overhead.
 `src/militaryMotion.js` owns steering, collision and hit reactions;
 **Buildings fall.** A destroyed building does not vanish in a fireball: it comes
 down. Its own model is drawn as two to five storey-bands (the tear shader's
-boxes, so the break is jogged and charred) that give way from the bottom, each
-crushed flat in turn while the stack above rides down, leans away from the blow
-and shears apart. Every band throws dust and chunks from the walls and kicks the
+boxes, so the break is jogged and charred) that give way from the bottom while
+the stack above rides down, leans away from the blow and shears apart. As each
+band gives way it breaks into two to nine blocks of the building's own walls
+(`_breakBand`) that tumble outward, bounce once and come to rest around the
+footprint. Every band throws dust and chunks from the walls and kicks the
 camera; the last one lands with a shock ring, a dust plume, a smoke column and a
-second boom, and the flattened stack settles into the rubble. How long it takes,
+second boom, and the blocks settle into the rubble. How long it takes,
 how much dust and debris, how big the chunks and the rubble pile, and how hard
 the camera shakes all follow the building's height and footprint; flying
 concrete takes the building's stone. A tower or landmark the player fells holds
 a beat of slow motion as it starts to go. A handful of buildings fall in bands
-at once (64 band meshes on desktop, 10 on phones); the rest of a burst sink and
+at once (110 band and block meshes on desktop, 14 on phones; a band that
+would go over is crushed flat instead); the rest of a burst sink and
 flatten as one mass at no extra draws; fences, festival kit and anything under
 5 u still go at once (`_startFall` in `src/city.js`).
 

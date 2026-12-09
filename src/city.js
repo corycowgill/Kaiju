@@ -1404,9 +1404,9 @@ function _throwChunks(world, j, n, y0, y1, up, ax, az, out = 1) {
 // Caps: a handful of buildings fall in pieces at once (each band is a draw per mesh); the
 // rest of a burst sink and flatten as one mass (their instance matrices: no extra draws);
 // past that, and for fences, festival kit and anything under 5 u, a building goes at once.
-const _FALL_PIECE_MESHES = isMobile ? 10 : 64;   // band meshes in the scene at once
+const _FALL_PIECE_MESHES = isMobile ? 14 : 110;  // band and block meshes in the scene at once
 const _FALL_MAX = isMobile ? 12 : 44;            // buildings falling at once, either way
-const _FALL_HOLD = 0.7, _FALL_SETTLE = 1.3;      // s the flattened stack lies, then sinks away
+const _FALL_HOLD = 1.5, _FALL_SETTLE = 1.4;      // s the wreckage lies, then sinks away
 const _falls = [];
 let _fallMeshes = 0;
 const _fallVAO = new Map();   // a building mesh's geometry -> our copy (its own vertex array object)
@@ -1414,7 +1414,7 @@ const _fM = new THREE.Matrix4(), _fM2 = new THREE.Matrix4(), _fQ = new THREE.Qua
 const _fAx = new THREE.Vector3(), _fV = new THREE.Vector3(), _fS = new THREE.Vector3();
 const _FBIG = 1e5;
 /** Falls in progress: { all, pieces (in bands), meshes (band meshes in the scene) } (tests). */
-export function getFallStats() { return { all: _falls.length, pieces: _falls.filter((f) => f.bands).length, meshes: _fallMeshes }; }
+export function getFallStats() { return { all: _falls.length, pieces: _falls.filter((f) => f.bands).length, meshes: _fallMeshes, blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
 
 function _startFall(world, b) {
   if (!world.scene || typeof world.time !== 'number' || b.fest || b.isFence || b._wound || !(b.h >= 5) || _falls.length >= _FALL_MAX) return null;
@@ -1436,12 +1436,12 @@ function _startFall(world, b) {
   let K = THREE.MathUtils.clamp(Math.round(b.h / 11), 2, 5);
   if (shown) K = Math.min(K, Math.floor((_FALL_PIECE_MESHES - _fallMeshes) / near.length));
   if (shown && K >= 2) {
-    f.bands = [];
+    f.bands = []; f.near = near;
     for (let i = 0; i < K; i++) {
       const y0 = b.h * i / K, y1 = b.h * (i + 1) / K, U = carveUniforms();
       U.uCarveMode.value = 2; U.uCarveGlow.value = 0.7;
       U.uCarveMin.value[0].set(-_FBIG, i ? y0 : -_FBIG, -_FBIG); U.uCarveMax.value[0].set(_FBIG, i < K - 1 ? y1 : _FBIG, _FBIG);
-      const band = { y0, hgt: y1 - y0, meshes: [], depth: null, wob: rand(-1, 1), slip: rand(-1, 1) * Math.min(2.5, Math.min(b.w, b.d) * 0.07) };
+      const band = { y0, y1, i, hgt: y1 - y0, meshes: [], depth: null, blocks: null, broke: false, wob: rand(-1, 1), slip: rand(-1, 1) * Math.min(2.5, Math.min(b.w, b.d) * 0.07) };
       for (const s of near) {
         let g = _fallVAO.get(s.im.geometry);
         if (!g) _fallVAO.set(s.im.geometry, g = _ownVAO(s.im.geometry));
@@ -1521,15 +1521,22 @@ function _updateFall(world, f, t) {
   const n = f.n, end = f.T + _FALL_HOLD + _FALL_SETTLE;
   for (let i = f.stage + 1; i <= n; i++) if (t >= (i < n ? i * f.step : f.T)) _fallStage(world, f, i); else break;
   // (settling: the flattened stack sinks into the rubble that was laid when it broke)
-  const sink = t > f.T + _FALL_HOLD ? ((t - f.T - _FALL_HOLD) / _FALL_SETTLE) ** 2 * (f.h * f.flat + 2.5) : 0;
+  const sink = t > f.T + _FALL_HOLD ? ((t - f.T - _FALL_HOLD) / _FALL_SETTLE) ** 2 * (f.bands ? Math.max(f.h * f.flat, f.h / f.n) + 4 : f.h * f.flat + 2.5) : 0;
   const g = Math.min(1, t / f.T), shudder = t < f.T ? Math.sin(t * 47) * 0.05 * (1 - g) : 0;
+  const dt = Math.min(0.05, Math.max(0, t - (f.lastT || 0))); f.lastT = t;
   if (f.bands) {
     let base = -sink;
     for (let i = 0; i < n; i++) {
       const band = f.bands[i], c = _fallEase((t - i * f.step) / f.crush), s = 1 - (1 - f.flat) * c;
       const up = i / Math.max(1, n - 1);   // (the higher the band, the further it leans and slides)
-      _fallMatrix(f, _fM, band.y0, base, s, f.lean * up * g * g * (1.2 - 0.5 * c) + band.wob * 0.035 * c, f.twist * up * g + band.wob * 0.05 * c, up * g * g * Math.min(5, f.h * 0.07) + band.slip * c + shudder);
-      for (const im of band.meshes) { im.matrix.copy(_fM); im.matrixWorld.copy(_fM); }
+      if (band.blocks) _moveBlocks(world, f, band, dt, sink);
+      else {
+        _fallMatrix(f, _fM, band.y0, base, s, f.lean * up * g * g * (1.2 - 0.5 * c) + band.wob * 0.035 * c, f.twist * up * g + band.wob * 0.05 * c, up * g * g * Math.min(5, f.h * 0.07) + band.slip * c + shudder);
+        // Its turn: it breaks into blocks of its own walls (if the budget has room; else it is crushed flat)
+        if (!band.broke && t >= i * f.step) { band.broke = true; _breakBand(world, f, band, _fM); }
+        if (band.blocks) _moveBlocks(world, f, band, 0, sink);
+        else for (const im of band.meshes) { im.matrix.copy(_fM); im.matrixWorld.copy(_fM); }
+      }
       base += band.hgt * s;
     }
   } else {
@@ -1542,11 +1549,74 @@ function _updateFall(world, f, t) {
   }
   if (t >= end) _endFall(f);
 }
+/** A band of f, at M now, becomes blocks: its plan cut into a grid of up to 3 x 3 cells (the
+ *  inner cell of a lower band is empty air: skipped), each cell the building's meshes seen
+ *  through its own box, thrown outward as a body of its own. */
+function _breakBand(world, f, band, M) {
+  let nx = THREE.MathUtils.clamp(Math.round(f.w / 9), 1, 3), nz = THREE.MathUtils.clamp(Math.round(f.d / 9), 1, 3);
+  if (nx * nz < 2) { if (f.w >= f.d) nx = 2; else nz = 2; }
+  const top = band.i === f.bands.length - 1, cells = [];
+  for (let ix = 0; ix < nx; ix++) for (let iz = 0; iz < nz; iz++) if (top || ix === 0 || iz === 0 || ix === nx - 1 || iz === nz - 1) cells.push([ix, iz]);
+  const per = f.near.length;
+  if (_fallMeshes - band.meshes.length + cells.length * per > _FALL_PIECE_MESHES) return;
+  const K = f.bands.length, x0 = f.x - f.w / 2, z0 = f.z - f.d / 2, cw = f.w / nx, cd = f.d / nz;
+  band.blocks = [];
+  for (const [ix, iz] of cells) {
+    const U = carveUniforms();
+    U.uCarveMode.value = 2; U.uCarveGlow.value = 0.9;
+    U.uCarveMin.value[0].set(ix ? x0 + ix * cw : -_FBIG, band.i ? band.y0 : -_FBIG, iz ? z0 + iz * cd : -_FBIG);
+    U.uCarveMax.value[0].set(ix < nx - 1 ? x0 + (ix + 1) * cw : _FBIG, band.i < K - 1 ? band.y1 : _FBIG, iz < nz - 1 ? z0 + (iz + 1) * cd : _FBIG);
+    const c0 = new THREE.Vector3(x0 + (ix + 0.5) * cw, band.y0 + band.hgt / 2, z0 + (iz + 0.5) * cd);
+    const pc = c0.clone().applyMatrix4(M);
+    // (out from the middle of the building, and away from the blow; the higher bands are thrown wider)
+    let ox = c0.x - f.x, oz = c0.z - f.z;
+    const ol = Math.hypot(ox, oz);
+    if (ol > 0.5) { ox /= ol; oz /= ol; } else { const a = rand(0, Math.PI * 2); ox = Math.cos(a) * 0.4; oz = Math.sin(a) * 0.4; }
+    const sp = rand(3.5, 7.5) + f.size * 4 + band.i * 1.2;
+    const blk = { meshes: [], p: pc.clone(), v: new THREE.Vector3(ox * sp + f.ax * 3.5 + rand(-1.5, 1.5), rand(-1, 4.5), oz * sp + f.az * 3.5 + rand(-1.5, 1.5)),
+      q: new THREE.Quaternion(), w: new THREE.Vector3(oz, rand(-0.4, 0.4), -ox).normalize(), spin: rand(0.9, 2.6) * (Math.random() < 0.85 ? 1 : -1),
+      A: new THREE.Matrix4().makeTranslation(-pc.x, -pc.y, -pc.z).multiply(M), rest: Math.max(0.8, Math.min(band.hgt, cw, cd) * rand(0.28, 0.42)), hits: 0 };
+    for (const s of f.near) {
+      const im = new THREE.InstancedMesh(_fallVAO.get(s.im.geometry), carveCloneMat(s.im.material, U), 1);
+      im.setMatrixAt(0, s.m0);
+      im.matrixAutoUpdate = false; im.frustumCulled = false; im.userData.fallBand = true;
+      im.receiveShadow = s.im.receiveShadow; im.castShadow = false;
+      world.scene.add(im);
+      blk.meshes.push(im);
+      _fallMeshes++;
+    }
+    band.blocks.push(blk);
+  }
+  for (const im of band.meshes) { im.parent && im.parent.remove(im); im.material.dispose(); im.dispose(); _fallMeshes--; }
+  band.meshes.length = 0;
+  if (band.depth) { band.depth.dispose(); band.depth = null; }
+}
+/** The blocks of a broken band: thrown, falling, turning; each bounces once and lies where it stops. */
+function _moveBlocks(world, f, band, dt, sink) {
+  for (const k of band.blocks) {
+    if (dt > 0 && k.hits < 2) {
+      k.v.y -= 30 * dt;
+      k.p.addScaledVector(k.v, dt);
+      _fQ.setFromAxisAngle(k.w, k.spin * dt); k.q.premultiply(_fQ);
+      if (k.p.y < k.rest) {
+        k.p.y = k.rest; k.hits++;
+        if (k.hits === 1) {
+          if (k.v.y < -9 && _falls.length <= 10) world.spawnDustBurst?.(new THREE.Vector3(k.p.x, 0, k.p.z), 2.5 + k.rest * 1.5, 3);
+          k.v.set(k.v.x * 0.35, -k.v.y * 0.22, k.v.z * 0.35); k.spin *= 0.3;
+        } else k.v.set(0, 0, 0);
+      }
+    }
+    _fM2.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y - sink, k.p.z);
+    _fM2.multiply(k.A);
+    for (const im of k.meshes) { im.matrix.copy(_fM2); im.matrixWorld.copy(_fM2); }
+  }
+}
 function _endFall(f, inScene = true) {
   if (f.done) return;
   f.done = true;
   if (f.bands) for (const band of f.bands) {
     for (const im of band.meshes) { im.parent && im.parent.remove(im); im.material.dispose(); im.dispose(); _fallMeshes--; }
+    for (const k of band.blocks || []) for (const im of k.meshes) { im.parent && im.parent.remove(im); im.material.dispose(); im.dispose(); _fallMeshes--; }
     if (band.depth) band.depth.dispose();
   } else if (inScene) {
     for (const sl of f.slots) { sl.im.setMatrixAt(sl.idx, _zeroMatrix); sl.im.instanceMatrix.needsUpdate = true; }

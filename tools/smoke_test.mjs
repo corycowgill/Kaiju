@@ -1288,7 +1288,8 @@ await step('rampage', () => {
   const fall0 = city.getFallStats();
   if (falling.length && fall0.all !== Math.min(falling.length, device === 'desktop' ? 44 : 12)) fail(`rampage: ${fall0.all} falls from ${falling.length} collapsed buildings`);
   if (falling.length && live.slice(0, 4).some((b) => falling.includes(b) && b._glbSlots?.length) && !fall0.pieces) fail('rampage: no building fell in bands of its own model');
-  if (fall0.meshes > (device === 'desktop' ? 64 : 10)) fail(`rampage: ${fall0.meshes} band meshes in the scene (over the cap)`);
+  if (device === 'desktop' && fall0.pieces && !fall0.blocks) fail('rampage: no band broke into blocks of the building');
+  if (fall0.meshes > (device === 'desktop' ? 110 : 14)) fail(`rampage: ${fall0.meshes} band meshes in the scene (over the cap)`);
   if (scene.children.filter((o) => o.userData.fallBand).length !== fall0.meshes) fail('rampage: the band meshes in the scene are not the ones counted');
   const tFall = world.time, m4 = new THREE.Matrix4();
   for (let k = 0; k < 4; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
@@ -1299,7 +1300,7 @@ await step('rampage', () => {
   if (fall1.all || fall1.meshes) fail(`rampage: falls not over after 7.4 s: ${JSON.stringify(fall1)}`);
   if (scene.children.some((o) => o.userData.fallBand)) fail('rampage: band meshes left in the scene after the falls');
   for (const b of live) for (const sl of b._glbSlots || []) { sl.im.getMatrixAt(sl.idx, m4); if (Math.abs(m4.elements[0]) + Math.abs(m4.elements[5]) + Math.abs(m4.elements[10]) > 0.01) { fail('rampage: a fallen building is still drawn in a shared mesh'); break; } }
-  summary += `falls ${fall0.all} (${fall0.pieces} in bands, ${fall0.meshes} band meshes); `;
+  summary += `falls ${fall0.all} (${fall0.pieces} in bands, ${fall0.blocks} blocks, ${fall0.meshes} meshes); `;
   world.time = tFall;
   for (const c of traffic.cars.slice(0, 4)) c.explode(world);
   traffic.cars.push(...city.spawnCars(scene, 2, 380, 40));
