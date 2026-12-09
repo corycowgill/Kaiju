@@ -1281,6 +1281,7 @@ await step('rampage', () => {
   cam.lookAt(cam.position.x, 0, cam.position.z - 120);
   // (the camera of this step is far off: the first few are shown as their near meshes, as a building the kaiju has just hit is)
   for (const b of live.slice(0, 4)) for (const sl of b._glbSlots || []) if (!sl.im.userData.lodFar) sl.im.visible = true;
+  world.fallTopple = false;   // (straight down here; the tower below goes over)
   for (const b of live) b.collapse(world);
   // The fall: a building of any size comes down over a second or more (in bands of its own
   // model while the budget lasts, else as one sinking mass), then leaves the shared meshes
@@ -1289,6 +1290,7 @@ await step('rampage', () => {
   if (falling.length && fall0.all !== Math.min(falling.length, device === 'desktop' ? 44 : 12)) fail(`rampage: ${fall0.all} falls from ${falling.length} collapsed buildings`);
   if (falling.length && live.slice(0, 4).some((b) => falling.includes(b) && b._glbSlots?.length) && !fall0.pieces) fail('rampage: no building fell in bands of its own model');
   if (device === 'desktop' && fall0.pieces && !fall0.blocks) fail('rampage: no band broke into blocks of the building');
+  if (fall0.solid > fall0.blocks || fall0.cores < fall0.solid) fail(`rampage: ${fall0.solid} solid blocks (${fall0.cores} boxes) of ${fall0.blocks}`);
   if (fall0.meshes > (device === 'desktop' ? 110 : 14)) fail(`rampage: ${fall0.meshes} band meshes in the scene (over the cap)`);
   if (scene.children.filter((o) => o.userData.fallBand).length !== fall0.meshes) fail('rampage: the band meshes in the scene are not the ones counted');
   const tFall = world.time, m4 = new THREE.Matrix4();
@@ -1297,23 +1299,40 @@ await step('rampage', () => {
   for (const b of falling) if (!b._glbSlots?.length && !b._bodyIM && !(b.group.parent)) fail('rampage: a building with its own meshes left the scene before its fall ended');
   for (let k = 0; k < 70; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
   const fall1 = city.getFallStats();
+  if (fall1.cores) fail(`rampage: ${fall1.cores} block insides left after the falls`);
   if (fall1.all || fall1.meshes) fail(`rampage: falls not over after 7.4 s: ${JSON.stringify(fall1)}`);
   if (scene.children.some((o) => o.userData.fallBand)) fail('rampage: band meshes left in the scene after the falls');
   for (const b of live) for (const sl of b._glbSlots || []) { sl.im.getMatrixAt(sl.idx, m4); if (Math.abs(m4.elements[0]) + Math.abs(m4.elements[5]) + Math.abs(m4.elements[10]) > 0.01) { fail('rampage: a fallen building is still drawn in a shared mesh'); break; } }
-  summary += `falls ${fall0.all} (${fall0.pieces} in bands, ${fall0.blocks} blocks, ${fall0.meshes} meshes); `;
+  summary += `falls ${fall0.all} (${fall0.pieces} in bands, ${fall0.blocks} blocks, ${fall0.solid} solid, ${fall0.meshes} meshes); `;
   // A tower (36 u and up) goes in more, shorter bands on desktop, each breaking into four blocks or more
-  const tower = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && b.h >= 36 && b._glbSlots?.length && b._glbSlots.filter((sl) => !sl.im.userData.lodFar).length === 1).sort((p, q) => q.h - p.h)[0];
+  const tower = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && b.h >= 36 && b._glbSlots?.length && b._glbSlots.filter((sl) => !sl.im.userData.lodFar).length === 1).sort((p, q) => (q.h >= Math.max(q.w, q.d) * 1.8) - (p.h >= Math.max(p.w, p.d) * 1.8) || q.h - p.h)[0];
   if (tower) {
     for (const sl of tower._glbSlots) if (!sl.im.userData.lodFar) sl.im.visible = true;
+    const slender = tower.h >= Math.max(tower.w, tower.d) * 1.8;
+    let crush = null;
+    world.fallTopple = true;
+    world.onTowerCrush = (b, pts, r, amount) => { crush = { b, pts, r, amount }; };
     tower.collapse(world);
+    delete world.fallTopple;
     const tw0 = city.getFallStats();
+    if (slender && tw0.bands >= 3 && tw0.toppling !== 1) fail('rampage: the slender tower did not go over');
     if (device === 'desktop' && tw0.bands < 5) fail(`rampage: a ${tower.h.toFixed(0)} u tower fell in ${tw0.bands} bands (5 or more expected)`);
-    let most = 0;
-    for (let k = 0; k < 74; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); most = Math.max(most, city.getFallStats().blocks); }
+    let most = 0, solid = 0;
+    for (let k = 0; k < 74; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); const st = city.getFallStats(); most = Math.max(most, st.blocks); solid = Math.max(solid, st.solid); }
     if (device === 'desktop' && most < tw0.bands * 2) fail(`rampage: the tower's ${tw0.bands} bands made only ${most} blocks`);
     const tw1 = city.getFallStats();
     if (tw1.all || tw1.meshes || scene.children.some((o) => o.userData.fallBand)) fail(`rampage: the tower's fall not over after 7.4 s: ${JSON.stringify(tw1)}`);
-    summary += `tower ${tower.h.toFixed(0)} u: ${tw0.bands} bands, ${most} blocks; `;
+    if (tw0.toppling) {
+      if (!crush || crush.b !== tower || crush.pts.length < 2 || !(crush.r > 0 && crush.amount > 0)) fail('rampage: the toppled tower did not report what it fell on');
+      else {
+        const far = crush.pts[crush.pts.length - 1], dist = Math.hypot(far.x - tower.group.position.x, far.z - tower.group.position.z);
+        if (!(dist > tower.h * 0.5 && dist < tower.h * 1.2)) fail(`rampage: the toppled ${tower.h.toFixed(0)} u tower landed ${dist.toFixed(0)} u away`);
+      }
+    }
+    delete world.onTowerCrush;
+    if (solid > most) fail(`rampage: ${solid} solid blocks of the tower's ${most}`);
+    if (tw1.cores) fail('rampage: block insides left after the tower');
+    summary += `tower ${tower.h.toFixed(0)} u: ${tw0.bands} bands, ${most} blocks (${solid} solid)${tw0.toppling ? ', toppled' : ''}; `;
   }
   world.time = tFall;
   for (const c of traffic.cars.slice(0, 4)) c.explode(world);

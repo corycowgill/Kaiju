@@ -151,7 +151,16 @@ band gives way it breaks into two to nine blocks of the building's own walls
 (`_breakBand`) that tumble outward, bounce once and come to rest around the
 footprint. Every band throws dust and chunks from the walls and kicks the
 camera; the last one lands with a shock ring, a dust plume, a smoke column and a
-second boom, and the blocks settle into the rubble. How long it takes,
+second boom, and the blocks settle into the rubble. A block is not a shell: its inside is filled
+with boxes of bare floors and columns (`_coreRows`: rows fitted to the
+building's real outline at two levels of the band, so turned, round and
+stepped plans stay within their walls; all of them one instanced mesh, 320
+boxes on desktop, 48 on phones; lattice structures get none). About half of
+slender towers (28 u and up, 1.8 times taller than wide) do not come straight
+down but go over sideways, away from the blow: the foot is crushed, the rest
+turns about its far edge as one piece and breaks into blocks along the street
+where it lands, and `world.onTowerCrush` lets the game flatten what it fell on
+(not online, where each client rolls its own dice). How long it takes,
 how much dust and debris, how big the chunks and the rubble pile, and how hard
 the camera shakes all follow the building's height and footprint; flying
 concrete takes the building's stone. A tower or landmark the player fells holds

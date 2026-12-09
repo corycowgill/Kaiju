@@ -1413,8 +1413,111 @@ const _fallVAO = new Map();   // a building mesh's geometry -> our copy (its own
 const _fM = new THREE.Matrix4(), _fM2 = new THREE.Matrix4(), _fQ = new THREE.Quaternion();
 const _fAx = new THREE.Vector3(), _fV = new THREE.Vector3(), _fS = new THREE.Vector3();
 const _FBIG = 1e5;
+const _FALL_TOPPLE = 0.45;                       // of slender towers go over sideways rather than straight down
+const _FALL_CORES = isMobile ? 48 : 320;         // boxes of blocks' insides at once (one instanced mesh: one draw)
+let _core = null;   // { im, free: [slot, ...], scene }
+/** The inside of a block: a box of bare floors and columns, a little within the walls, so a
+ *  block lying in the street is solid and not a shell to see through. All of them are one
+ *  instanced mesh. Returns a slot, or -1 when they are all out. */
+function _coreSlot(world) {
+  if (_core && _core.scene !== world.scene) _dropCores();
+  if (!_core) {
+    const W = 16, H = 64, px = new Uint8Array(W * H * 4);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      // (dark rooms, a pale slab every eighth row, a column every eighth pixel)
+      const slab = y % 8 < 2, col = x % 8 === 0, v = (slab ? 132 : col ? 96 : 34) + ((x * 7 + y * 13) % 5) * 4, o = (y * W + x) * 4;
+      px[o] = v; px[o + 1] = v * 0.97; px[o + 2] = v * 0.93; px[o + 3] = 255;
+    }
+    const map = new THREE.DataTexture(px, W, H, THREE.RGBAFormat);
+    map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping;
+    map.magFilter = THREE.NearestFilter; map.minFilter = THREE.LinearMipmapLinearFilter; map.generateMipmaps = true; map.needsUpdate = true;
+    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ map }), _FALL_CORES);
+    for (let i = 0; i < _FALL_CORES; i++) { im.setMatrixAt(i, _zeroMatrix); im.setColorAt(i, _coreWhite); }
+    im.frustumCulled = false; im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = true; im.userData.fallCore = true;
+    world.scene.add(im);
+    _core = { im, free: Array.from({ length: _FALL_CORES }, (_, i) => _FALL_CORES - 1 - i), scene: world.scene };
+  }
+  return _core.free.length ? _core.free.pop() : -1;
+}
+const _coreWhite = new THREE.Color(1, 1, 1), _coreCol = new THREE.Color();
+function _dropCores() {
+  if (!_core) return;
+  const im = _core.im;
+  im.parent && im.parent.remove(im);
+  im.material.map.dispose(); im.material.dispose(); im.geometry.dispose(); im.dispose();
+  _core = null;
+}
+/** The triangles of f's own meshes in world space, as they stood (once a fall; null: too many to be worth it). */
+function _fallTris(f) {
+  if (f.tris !== undefined) return f.tris;
+  let n = 0;
+  for (const s of f.near) { const g = s.im.geometry; n += (g.index ? g.index.count : g.attributes.position.count); }
+  if (n > 36000) return (f.tris = null);
+  const out = new Float32Array(n * 3);
+  let o = 0;
+  for (const s of f.near) {
+    const g = s.im.geometry, pos = g.attributes.position, ix = g.index, cnt = ix ? ix.count : pos.count;
+    for (let i = 0; i < cnt; i++) {
+      _fV.fromBufferAttribute(pos, ix ? ix.getX(i) : i).applyMatrix4(s.m0);
+      out[o++] = _fV.x; out[o++] = _fV.y; out[o++] = _fV.z;
+    }
+  }
+  return (f.tris = out);
+}
+/** The building's outline at height y: where its triangles cross that level, as plan segments (x, z, x, z ...). */
+function _outlineAt(tris, y) {
+  const out = [];
+  for (let i = 0; i < tris.length; i += 9) {
+    let n = 0, px = 0, pz = 0;
+    for (let e = 0; e < 3; e++) {
+      const a = i + e * 3, b = i + ((e + 1) % 3) * 3, ya = tris[a + 1], yb = tris[b + 1];
+      if ((ya > y) === (yb > y)) continue;
+      const t = (y - ya) / (yb - ya), x = tris[a] + (tris[b] - tris[a]) * t, z = tris[a + 2] + (tris[b + 2] - tris[a + 2]) * t;
+      if (n++) out.push(px, pz, x, z); else { px = x; pz = z; }
+    }
+  }
+  return out;
+}
+/** The longest stretch of the line z = const, between x0 and x1, that is inside the outline
+ *  (its walls crossed in pairs), into _iv; false: none. */
+const _iv = [0, 0], _xs = [];
+function _scanIn(segs, z, x0, x1) {
+  _xs.length = 0;
+  for (let i = 0; i < segs.length; i += 4) {
+    const az = segs[i + 1], bz = segs[i + 3];
+    if ((az > z) !== (bz > z)) _xs.push(segs[i] + (z - az) / (bz - az) * (segs[i + 2] - segs[i]));
+  }
+  _xs.sort((a, b) => a - b);
+  // (a model made of several closed parts side by side has their shared walls twice: stretches that touch are one)
+  let best = 0;
+  for (let i = 0; i + 1 < _xs.length;) {
+    let a = _xs[i], b = _xs[i + 1];
+    i += 2;
+    while (i + 1 < _xs.length && _xs[i] <= b + 0.06) { b = Math.max(b, _xs[i + 1]); i += 2; }
+    a = Math.max(x0, a); b = Math.min(x1, b);
+    if (b - a > best) { best = b - a; _iv[0] = a; _iv[1] = b; }
+  }
+  return best > 0;
+}
+/** The inside of the cell lo..hi as a few boxes: the cell in rows along x, each row as long as
+ *  the building's outline (at two levels of the band) lets it be, so a plan that is turned,
+ *  round, notched or stepped back is filled in steps that stay within its walls.
+ *  Returns [x0, x1, z0, z1, ...]. */
+function _coreRows(outA, outB, lo, hi) {
+  const out = [], cd = hi[2] - lo[2], R = THREE.MathUtils.clamp(Math.round(cd / 2.5), 2, 5), rd = cd / R;
+  for (let r = 0; r < R; r++) {
+    const z0 = lo[2] + r * rd, z1 = z0 + rd;
+    let xa = lo[0], xb = hi[0], ok = true;
+    for (const segs of [outA, outB]) for (const u of [0.1, 0.5, 0.9]) {
+      if (!ok) break;
+      if (!_scanIn(segs, z0 + rd * u, xa, xb)) ok = false; else { xa = _iv[0]; xb = _iv[1]; }
+    }
+    if (ok && xb - xa > 0.8) out.push(xa, xb, z0, z1);
+  }
+  return out;
+}
 /** Falls in progress: { all, pieces (in bands), meshes (band meshes in the scene), bands (most in one fall), blocks } (tests). */
-export function getFallStats() { return { all: _falls.length, pieces: _falls.filter((f) => f.bands).length, meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
+export function getFallStats() { return { all: _falls.length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
 
 function _startFall(world, b) {
   if (!world.scene || typeof world.time !== 'number' || b.fest || b.isFence || b._wound || !(b.h >= 5) || _falls.length >= _FALL_MAX) return null;
@@ -1424,7 +1527,8 @@ function _startFall(world, b) {
   const body = !slots.length && !real && b._bodyIM && b._bodyIndex >= 0 ? { im: b._bodyIM, idx: b._bodyIndex, m0: orig(b._bodyIM, b._bodyIndex) } : null;
   if (!slots.length && !real && !body) return null;
   const kp = world.kaijuPos, x = b.group.position.x, z = b.group.position.z;
-  let ax = kp ? x - kp.x : rand(-1, 1), az = kp ? z - kp.z : rand(-1, 1);
+  let ax = kp ? x - kp.x : NaN, az = kp ? z - kp.z : NaN;
+  if (!Number.isFinite(ax) || !Number.isFinite(az) || !(ax || az)) { ax = rand(-1, 1); az = rand(-1, 1) || 1; }
   const al = Math.hypot(ax, az) || 1; ax /= al; az /= al;
   const f = { b, x, z, w: b.w, d: b.d, h: b.h, t0: world.time, ax, az, slots, body, obj: real, bands: null, stage: 0, landed: false, done: false,
     color: b.debrisTint != null ? new THREE.Color(b.debrisTint) : _boxDebrisTint || b.body.material.color, tint: b.debrisTint ?? null, fest: false,
@@ -1467,6 +1571,13 @@ function _startFall(world, b) {
   f.step = 0.2 + Math.min(0.22, b.h / 260); f.crush = 0.42 + Math.min(0.5, b.h / 110);
   f.n = n; f.T = (n - 1) * f.step + f.crush;
   f.size = Math.min(1, (b.h + Math.max(b.w, b.d)) / 110);   // 0..1: a shop .. a skyscraper
+  // A slender tower in bands may go over sideways instead: its foot is crushed, the rest
+  // turns about the far edge of the foot as one piece, away from the blow, and breaks into
+  // blocks along the street where it lands (on whatever stands there: world.onTowerCrush).
+  if (f.bands && n >= 3 && b.h >= 28 && b.h >= Math.max(b.w, b.d) * 1.8 && (world.fallTopple ?? Math.random() < _FALL_TOPPLE)) {
+    f.topple = { e: (Math.abs(ax) * b.w + Math.abs(az) * b.d) * 0.42, t0: 0.3, D: 1.5 + Math.min(1.3, b.h / 55) };
+    f.T = f.topple.t0 + f.topple.D; f.step = f.T / n;
+  }
   _falls.push(f);
   _updateFall(world, f, 0);
   return f;
@@ -1483,6 +1594,31 @@ function _fallStage(world, f, i) {
   f.stage = i;
   const spread = Math.max(1.5, Math.min(24, Math.hypot(f.w, f.d) * .65));
   const busy = _falls.length > 10, at = _fV.set(f.x, 0, f.z);
+  if (i >= f.n && f.topple) {
+    // It has landed along the street: dust and sparks down its length, a harder kick, and what it fell on
+    f.landed = true;
+    const len = f.h - f.bands[0].hgt, wide = Math.max(f.w, f.d), e = f.topple.e, k = Math.max(2, Math.min(6, Math.round(len / Math.max(8, wide))));
+    const pts = [];
+    for (let j = 0; j < k; j++) pts.push(new THREE.Vector3(f.x + f.ax * (e + len * (j + 0.5) / k), 0, f.z + f.az * (e + len * (j + 0.5) / k)));
+    for (const p of pts) {
+      world.spawnDustBurst?.(p.clone(), wide * 0.9 + 4, busy ? 4 : 7);
+      if (!busy) world.spawnSparks(p.clone().setY(2), 6);
+    }
+    const mid = pts[pts.length >> 1];
+    world.spawnShockwave(mid.clone(), 0xaa8866, Math.max(spread, len * 0.55) * 1.4);
+    world.spawnSmokeColumn?.(mid.clone(), Math.max(10, wide * 1.2));
+    world.spawnSmokeColumn?.(at.clone(), Math.max(8, wide));
+    world.shake(1.0 + f.size * 1.1, 0.6 + f.size * 0.4);
+    world.onBuildingFell?.(f.b, f.size);
+    world.onTowerCrush?.(f.b, pts, wide * 0.55 + 2, 90 + f.h * 3);
+    return;
+  }
+  if (f.topple && i > 0) {
+    // (going over: the foot grinds)
+    if (!busy) world.spawnDustBurst?.(at.clone(), spread * 0.6, 3);
+    world.shake(0.15 + f.size * 0.2, 0.2);
+    return;
+  }
   if (i >= f.n) {
     f.landed = true;
     world.spawnShockwave(at.clone(), 0xaa8866, spread * (1.5 + f.size * 0.6));
@@ -1531,7 +1667,17 @@ function _updateFall(world, f, t) {
       const band = f.bands[i], c = _fallEase((t - i * f.step) / f.crush), s = 1 - (1 - f.flat) * c;
       const up = i / Math.max(1, n - 1);   // (the higher the band, the further it leans and slides)
       if (band.blocks) _moveBlocks(world, f, band, dt, sink);
-      else {
+      else if (f.topple && i) {
+        // Going over: everything above the foot is one piece until it lands, then breaks band by band
+        const tp = f.topple, u = THREE.MathUtils.clamp((t - tp.t0) / tp.D, 0, 1);
+        const th = 0.03 * Math.min(1, t / tp.t0) + (Math.PI / 2 - 0.07) * u ** 2.4 + shudder * 0.2;
+        const px = f.x + f.ax * tp.e, pz = f.z + f.az * tp.e;
+        _fQ.setFromAxisAngle(_fAx.set(f.az, 0, -f.ax), th);
+        _fM.makeTranslation(px, f.toppleBase, pz).multiply(_fM2.makeRotationFromQuaternion(_fQ)).multiply(_fM2.makeTranslation(-px, -f.bands[1].y0, -pz));
+        if (!band.broke && t >= f.T + (i - 1) * 0.035) { band.broke = true; _breakBand(world, f, band, _fM, true); }
+        if (band.blocks) _moveBlocks(world, f, band, 0, sink);
+        else for (const im of band.meshes) { im.matrix.copy(_fM); im.matrixWorld.copy(_fM); }
+      } else {
         _fallMatrix(f, _fM, band.y0, base, s, f.lean * up * g * g * (1.2 - 0.5 * c) + band.wob * 0.035 * c, f.twist * up * g + band.wob * 0.05 * c, up * g * g * Math.min(5, f.h * 0.07) + band.slip * c + shudder);
         // Its turn: it breaks into blocks of its own walls (if the budget has room; else it is crushed flat)
         if (!band.broke && t >= i * f.step) { band.broke = true; _breakBand(world, f, band, _fM); }
@@ -1539,6 +1685,7 @@ function _updateFall(world, f, t) {
         else for (const im of band.meshes) { im.matrix.copy(_fM); im.matrixWorld.copy(_fM); }
       }
       base += band.hgt * s;
+      if (!i) f.toppleBase = base;
     }
   } else {
     // One mass: it sinks into its own dust as its storeys go, a little askew
@@ -1553,7 +1700,7 @@ function _updateFall(world, f, t) {
 /** A band of f, at M now, becomes blocks: its plan cut into a grid of up to 3 x 3 cells (the
  *  inner cell of a lower band is empty air: skipped), each cell the building's meshes seen
  *  through its own box, thrown outward as a body of its own. */
-function _breakBand(world, f, band, M) {
+function _breakBand(world, f, band, M, lying = false) {
   let nx = THREE.MathUtils.clamp(Math.round(f.w / 9), 1, 3), nz = THREE.MathUtils.clamp(Math.round(f.d / 9), 1, 3);
   if (f.h >= 36) { if (f.w >= 6) nx = Math.max(nx, 2); if (f.d >= 6) nz = Math.max(nz, 2); }   // a tower's band: four corners at least
   if (nx * nz < 2) { if (f.w >= f.d) nx = 2; else nz = 2; }
@@ -1577,8 +1724,10 @@ function _breakBand(world, f, band, M) {
     // (each a little off the straight line out, or a tower's blocks land as a neat star)
     { const ja = rand(-0.7, 0.7), jc = Math.cos(ja), js = Math.sin(ja), tx = ox * jc - oz * js; oz = ox * js + oz * jc; ox = tx; }
     const sp = (rand(3.5, 7.5) + f.size * 4 + Math.min(7, band.i * 1.2)) * rand(0.7, 1.25);
-    const blk = { meshes: [], p: pc.clone(), v: new THREE.Vector3(ox * sp + f.ax * 3.5 + rand(-1.5, 1.5), rand(-1, 4.5), oz * sp + f.az * 3.5 + rand(-1.5, 1.5)),
-      q: new THREE.Quaternion(), w: new THREE.Vector3(oz, rand(-0.4, 0.4), -ox).normalize(), spin: rand(0.9, 2.6) * (top ? 1.5 : 1) * (Math.random() < 0.85 ? 1 : -1),
+    // (a toppled tower's blocks: on along the way it fell and out to the sides, not far)
+    const side = lying ? rand(-1, 1) * (4 + f.size * 3) : 0, on = lying ? rand(1, 5.5) : 0;
+    const blk = { meshes: [], cores: [], p: pc.clone(), v: lying ? new THREE.Vector3(f.ax * on + f.az * side, rand(1.5, 6), f.az * on - f.ax * side) : new THREE.Vector3(ox * sp + f.ax * 3.5 + rand(-1.5, 1.5), rand(-1, 4.5), oz * sp + f.az * 3.5 + rand(-1.5, 1.5)),
+      q: new THREE.Quaternion(), w: new THREE.Vector3(oz, rand(-0.4, 0.4), -ox).normalize(), spin: rand(0.9, 2.6) * (lying ? 0.5 : top ? 1.5 : 1) * (Math.random() < 0.85 ? 1 : -1),
       A: new THREE.Matrix4().makeTranslation(-pc.x, -pc.y, -pc.z).multiply(M), rest: Math.max(0.8, Math.min(band.hgt, cw, cd) * rand(0.28, 0.42)), hits: 0 };
     for (const s of f.near) {
       const im = new THREE.InstancedMesh(_fallVAO.get(s.im.geometry), carveCloneMat(s.im.material, U), 1);
@@ -1588,6 +1737,29 @@ function _breakBand(world, f, band, M) {
       world.scene.add(im);
       blk.meshes.push(im);
       _fallMeshes++;
+    }
+    // Its inside: a box of bare floors, as much of the cell as lies within the building's walls
+    const tris = _fallTris(f);
+    if (tris) {
+      // (the top band: its lower part only; what is above is roof, plant and spire)
+      const topB = band.i === K - 1, ya = band.y0 + band.hgt * (topB ? 0.12 : 0.2), yb = band.y0 + band.hgt * (topB ? 0.5 : 0.8);
+      const outA = band.outA || (band.outA = _outlineAt(tris, ya)), outB = band.outB || (band.outB = _outlineAt(tris, yb));
+      const lo = [x0 + ix * cw, band.y0, z0 + iz * cd], hi = [lo[0] + cw, topB ? band.y0 + band.hgt * 0.6 : band.y1, lo[2] + cd];
+      const rows = _coreRows(outA, outB, lo, hi), tint = _coreCol.copy(f.color).lerp(_coreWhite, 0.55);
+      for (let r = 0; r < rows.length; r += 4) {
+        // (a little within the walls; flush where the block was cut from its neighbours)
+        let xa = rows[r], xb = rows[r + 1], za = rows[r + 2], zb = rows[r + 3];
+        if (!(ix > 0 && xa < lo[0] + 0.02)) xa += 0.22;
+        if (!(ix < nx - 1 && xb > hi[0] - 0.02)) xb -= 0.22;
+        if (iz === 0 && za < lo[2] + 0.02) za += 0.22;
+        if (iz === nz - 1 && zb > hi[2] - 0.02) zb -= 0.22;
+        if (xb - xa < 0.5 || zb - za < 0.5) continue;
+        const slot = _coreSlot(world);
+        if (slot < 0) break;
+        blk.cores.push({ slot, C0: new THREE.Matrix4().makeTranslation((xa + xb) / 2, (lo[1] + hi[1]) / 2, (za + zb) / 2).multiply(_fM2.makeScale(xb - xa, hi[1] - lo[1], zb - za)) });
+        _core.im.setColorAt(slot, tint);
+        _core.im.instanceColor.needsUpdate = true;
+      }
     }
     band.blocks.push(blk);
   }
@@ -1613,6 +1785,7 @@ function _moveBlocks(world, f, band, dt, sink) {
     _fM2.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y - sink, k.p.z);
     _fM2.multiply(k.A);
     for (const im of k.meshes) { im.matrix.copy(_fM2); im.matrixWorld.copy(_fM2); }
+    if (k.cores.length && _core) { for (const c of k.cores) _core.im.setMatrixAt(c.slot, _fM.multiplyMatrices(_fM2, c.C0)); _core.im.instanceMatrix.needsUpdate = true; }
   }
 }
 function _endFall(f, inScene = true) {
@@ -1620,7 +1793,11 @@ function _endFall(f, inScene = true) {
   f.done = true;
   if (f.bands) for (const band of f.bands) {
     for (const im of band.meshes) { im.parent && im.parent.remove(im); im.material.dispose(); im.dispose(); _fallMeshes--; }
-    for (const k of band.blocks || []) for (const im of k.meshes) { im.parent && im.parent.remove(im); im.material.dispose(); im.dispose(); _fallMeshes--; }
+    for (const k of band.blocks || []) {
+      for (const im of k.meshes) { im.parent && im.parent.remove(im); im.material.dispose(); im.dispose(); _fallMeshes--; }
+      if (_core) { for (const c of k.cores) { _core.im.setMatrixAt(c.slot, _zeroMatrix); _core.free.push(c.slot); } _core.im.instanceMatrix.needsUpdate = true; }
+      k.cores.length = 0;
+    }
     if (band.depth) band.depth.dispose();
   } else if (inScene) {
     for (const sl of f.slots) { sl.im.setMatrixAt(sl.idx, _zeroMatrix); sl.im.instanceMatrix.needsUpdate = true; }
@@ -1645,7 +1822,7 @@ function _updateFalls(world) {
 /** A new city: the old one's falls are dropped with it (their bands freed; its instances are gone already). */
 function _resetFalls() {
   for (const f of _falls) _endFall(f, false);
-  _falls.length = 0; _fallMeshes = 0; _fallVAO.clear();
+  _falls.length = 0; _fallMeshes = 0; _fallVAO.clear(); _dropCores();
 }
 
 // --------------- GLB building system ---------------

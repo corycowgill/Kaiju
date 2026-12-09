@@ -4805,6 +4805,12 @@ world.onBuildingFalling = (b, size) => {
   slowMo(0.5, 0.4);
 };
 world.onBuildingFell = (b, size) => { if (size >= 0.35) audio.collapse(); };
+// A tower that went over sideways has landed (city.js): it flattens what it fell on, to the
+// player's credit. (Not online: which towers topple is each client's own dice.)
+world.onTowerCrush = (b, pts, radius, amount) => {
+  if (state.gameOver || onlineSession) return;
+  for (const p of pts) damageInRadius(p, radius, amount, false, false, 'aoe');
+};
 
 // Confirm contacts without amplifying continuous beam ticks or rival/environment damage.
 const combatMarker = document.getElementById('combat-hit-confirm');
