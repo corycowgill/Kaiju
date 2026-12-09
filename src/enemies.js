@@ -733,7 +733,9 @@ export class Jet {
       glb.updateMatrixWorld(true);
       const scaled = new THREE.Box3().setFromObject(glb);
       glb.position.y = -(scaled.min.y + scaled.max.y) / 2; // center vertically
-      glb.rotation.y = Math.PI; // face +Z forward
+      // (the model's nose is along its own -X, tail fin at +X: a quarter turn puts the nose on +Z,
+      // the way the root is turned to its heading by faceMilitary)
+      glb.rotation.y = Math.PI / 2;
       root.add(glb);
     } else {
       // Procedural fallback

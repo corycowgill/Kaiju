@@ -1534,7 +1534,7 @@ function _coreRows(outA, outB, lo, hi, fine = false) {
   return out;
 }
 /** Falls in progress: { all, pieces (in bands), meshes (band meshes in the scene), bands (most in one fall), blocks } (tests). */
-export function getFallStats() { return { all: _falls.length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, baking: _bakes.length, fading: _wrecks.filter((w) => w.fade >= 0).length, damaged: _dmgs.length, holes: _dmgs.reduce((n, d) => n + d.holes.length, 0), dmgMeshes: _dmgMeshes, dmgFill: _dmgs.reduce((n, d) => n + d.fill.length, 0), fires: _fires.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
+export function getFallStats() { return { all: _falls.length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, scorched: _scorch ? _scorch.im.count - _scorch.free.length : 0, baking: _bakes.length, fading: _wrecks.filter((w) => w.fade >= 0).length, damaged: _dmgs.length, holes: _dmgs.reduce((n, d) => n + d.holes.length, 0), dmgMeshes: _dmgMeshes, dmgFill: _dmgs.reduce((n, d) => n + d.fill.length, 0), fires: _fires.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
 
 function _startFall(world, b) {
   if (!world.scene || typeof world.time !== 'number' || b.fest || b.isFence || b._wound || !(b.h >= 5) || _falls.length >= _FALL_MAX) return null;
@@ -2074,9 +2074,45 @@ function _clipPoly(poly, st, axis, sign, v) {
   }
   return out;
 }
-const _WRECK_CHAR = 1.3;   // u from a break over which the wreckage is charred
+const _WRECK_CHAR = 2.2;   // u from a break over which the wreckage is charred
 const _wreckMats = new Map();   // a building material -> its copy that takes the wreckage's vertex colours (the char)
 const _wreckOff = carveUniforms();
+_wreckOff.uCarveMode.value = 3; _wreckOff.uCarveGlow.value = 0.7;   // (the tear shader's wreckage look: sooted, greyed, a few embers)
+// Burnt ground under a wreck: a dark stain, soft at its edge (all of them one instanced mesh)
+let _scorch = null;   // { im, free, scene }
+function _scorchAt(scene, x, z, r) {
+  if (_scorch && _scorch.scene !== scene) _dropScorch();
+  if (!_scorch) {
+    const W = 32, px = new Uint8Array(W * W * 4);
+    for (let y = 0; y < W; y++) for (let x2 = 0; x2 < W; x2++) {
+      const dx = (x2 + 0.5) / W * 2 - 1, dy = (y + 0.5) / W * 2 - 1, rr = Math.hypot(dx, dy), n = ((x2 * 13 + y * 7) % 5) / 5;
+      const a = Math.max(0, 1 - rr) ** 0.8 * (0.75 + 0.25 * n), o = (y * W + x2) * 4;
+      px[o] = px[o + 1] = px[o + 2] = 14; px[o + 3] = Math.round(Math.min(1, a * 1.25) * 215);
+    }
+    const map = new THREE.DataTexture(px, W, W, THREE.RGBAFormat);
+    map.colorSpace = THREE.SRGBColorSpace; map.magFilter = THREE.LinearFilter; map.minFilter = THREE.LinearFilter; map.needsUpdate = true;
+    const geo = new THREE.CircleGeometry(1, 20);
+    geo.rotateX(-Math.PI / 2);
+    const cap = _WRECK_MAX + 6;
+    const im = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3, fog: true }), cap);
+    for (let i = 0; i < cap; i++) im.setMatrixAt(i, _zeroMatrix);
+    im.frustumCulled = false; im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = false; im.renderOrder = 1; im.userData.fallScorch = true;
+    scene.add(im);
+    _scorch = { im, free: Array.from({ length: cap }, (_, i) => cap - 1 - i), scene };
+  }
+  if (!_scorch.free.length) return -1;
+  const slot = _scorch.free.pop();
+  _scorch.im.setMatrixAt(slot, _fM.makeTranslation(x, 0.07 + slot * 0.002, z).multiply(_fM2.makeRotationY(rand(0, 6.28))).multiply(_fM2.makeScale(r * rand(0.9, 1.15), 1, r * rand(0.9, 1.15))));
+  _scorch.im.instanceMatrix.needsUpdate = true;
+  return slot;
+}
+function _dropScorch() {
+  if (!_scorch) return;
+  const im = _scorch.im;
+  im.parent && im.parent.remove(im);
+  im.material.map.dispose(); im.material.dispose(); im.geometry.dispose(); im.dispose();
+  _scorch = null;
+}
 function _wreckMat(src) {
   let m = _wreckMats.get(src);
   if (!m) { m = carveCloneMat(src, _wreckOff); m.vertexColors = true; _wreckMats.set(src, m); }
@@ -2092,7 +2128,7 @@ function _freeBlock(k) {
 /** The kept blocks of f become its wreckage. A generator: it yields between slices of the work
  *  (_runBakes gives it a few milliseconds a frame), and the live blocks stay drawn until it is done. */
 function* _bakeWreck(f, keep) {
-  const rec = { meshes: [], cores: [], fade: -1 };
+  const rec = { meshes: [], cores: [], fade: -1, scorch: -1 };
   let budget = _WRECK_VERTS, work = 0;
   for (const s of f.near) {
     const g = s.im.geometry, mat = s.im.material, pos = g.attributes.position, nor = g.attributes.normal, uv = g.attributes.uv, col = g.attributes.color, ix = g.index;
@@ -2191,6 +2227,18 @@ function* _bakeWreck(f, keep) {
     _freeBlock(k);
   }
   if (!rec.meshes.length) return;
+  // It lies in its own mess: broken masonry heaped against the blocks, and the ground burnt black under them
+  let cx = 0, cz = 0, far = 0, heaps = 0;
+  for (const k of keep) { cx += k.p.x / keep.length; cz += k.p.z / keep.length; }
+  for (const k of keep) {
+    far = Math.max(far, Math.hypot(k.p.x - cx, k.p.z - cz) + k.rest * 1.6);
+    if (heaps >= 8 || !_debrisTemplates.length || f.b.fest) continue;
+    for (let j = 0; j < 2; j++, heaps++) {
+      const sz = THREE.MathUtils.clamp(k.rest * rand(0.9, 1.6), 1.6, 5.5), a = rand(0, Math.PI * 2), r = k.rest * rand(0.9, 1.7);
+      _placeRubbleInstanced(f.scene, sz, f.tint, k.p.x + Math.cos(a) * r, sz * 0.14, k.p.z + Math.sin(a) * r, rand(-0.3, 0.3), rand(0, Math.PI * 2), rand(-0.3, 0.3));
+    }
+  }
+  rec.scorch = _scorchAt(f.scene, cx, cz, THREE.MathUtils.clamp(far * 1.15, 4, 60));
   _wrecks.push(rec);
   // (too much lying about: the oldest sinks away)
   const live = _wrecks.filter((w) => w.fade < 0);
@@ -2218,6 +2266,7 @@ function _updateWrecks(now) {
 function _dropWreck(rec) {
   for (const im of rec.meshes) { im.parent && im.parent.remove(im); im.geometry.dispose(); im.dispose(); }
   if (_core && rec.cores.length) { for (const c of rec.cores) { _core.im.setMatrixAt(c.slot, _zeroMatrix); _core.free.push(c.slot); } _core.im.instanceMatrix.needsUpdate = true; }
+  if (_scorch && rec.scorch >= 0) { _scorch.im.setMatrixAt(rec.scorch, _zeroMatrix); _scorch.im.instanceMatrix.needsUpdate = true; _scorch.free.push(rec.scorch); rec.scorch = -1; }
 }
 function _endFall(f, inScene = true) {
   if (f.done) return;
@@ -2262,7 +2311,7 @@ function _resetFalls() {
   while (_dmgs.length) _dropDamage(_dmgs[0].b, false);
   _falls.length = 0; _fallMeshes = 0; _dmgMeshes = 0; _fallVAO.clear();
   for (const rec of _wrecks) _dropWreck(rec);
-  _wrecks.length = 0; _dropCores(); _dropFires();
+  _wrecks.length = 0; _dropCores(); _dropFires(); _dropScorch();
   for (const m of _wreckMats.values()) m.dispose();
   _wreckMats.clear();
 }

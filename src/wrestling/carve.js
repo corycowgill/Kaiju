@@ -47,7 +47,7 @@ const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 // ------------------------------------------------------------------ the shader addition
 const mkU = () => ({
   uCarveGlow: { value: 0 }, // embers along the break, 0..1
-  uCarveMode: { value: 0 }, // 0 off | 1 discard inside the boxes | 2 keep inside box 0 (and still discard inside boxes 1, 2)
+  uCarveMode: { value: 0 }, // 0 off | 1 discard inside the boxes | 2 keep inside box 0 (and still discard inside boxes 1, 2) | 3 nothing cut: sooted wreckage
   uCarveMin: { value: [new THREE.Vector3(BIG, BIG, BIG), new THREE.Vector3(BIG, BIG, BIG), new THREE.Vector3(BIG, BIG, BIG)] },
   uCarveMax: { value: [new THREE.Vector3(-BIG, -BIG, -BIG), new THREE.Vector3(-BIG, -BIG, -BIG), new THREE.Vector3(-BIG, -BIG, -BIG)] },
 });
@@ -71,7 +71,14 @@ float carveD( vec3 p, vec3 a, vec3 b ) { vec3 d = max( a - p, p - b ); return ma
 const FRAG_MAIN = `
 	float carveShade = 1.0;
 	float carveEmber = 0.0;
-	if ( uCarveMode > 0.5 ) {
+	float carveGrey = 0.0;
+	if ( uCarveMode > 2.5 ) {
+		// wreckage that lies in the street (city.js): soot in blocks of three sizes, most of the colour gone out of it, an ember here and there
+		float cs = carveH( vCarveW.xz * 0.8 + vCarveW.y * 0.6 ) * 0.5 + carveH( vCarveW.xz * 2.6 + vCarveW.y * 2.1 + 5.0 ) * 0.3 + carveH( vCarveW.xy * 5.5 + vCarveW.z * 4.7 ) * 0.2;
+		carveShade = 0.3 + 0.5 * cs;
+		carveGrey = 0.6;
+		carveEmber = uCarveGlow * step( 0.975, carveH( vCarveW.xz * 3.3 + vCarveW.y * 2.9 ) );
+	} else if ( uCarveMode > 0.5 ) {
 		// the broken edge: each face of a box jogs by blocks (storeys, bays), the same on both sides of the break
 		vec3 cp = vCarveW + ( vec3( carveH( vCarveW.yz * 0.5 + 3.0 ), carveH( vCarveW.xz * 0.45 ), carveH( vCarveW.xy * 0.5 + 9.0 ) ) - 0.5 ) * vec3( 2.2, 2.6, 2.2 );
 		float c0 = carveD( cp, uCarveMin[ 0 ], uCarveMax[ 0 ] );
@@ -99,7 +106,7 @@ function installCarveShader() {
     if (!L || L.fragmentShader.includes('uCarveMode') || !L.vertexShader.includes('void main() {') || !L.fragmentShader.includes('void main() {')) continue;
     L.vertexShader = VERT_HEAD + L.vertexShader.replace('void main() {', 'void main() {' + VERT_MAIN);
     L.fragmentShader = FRAG_HEAD + L.fragmentShader.replace('void main() {', 'void main() {' + FRAG_MAIN)
-      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\n\tgl_FragColor.rgb = gl_FragColor.rgb * carveShade + vec3( 1.0, 0.32, 0.05 ) * carveEmber;');
+      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\n\tgl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( dot( gl_FragColor.rgb, vec3( 0.3, 0.59, 0.11 ) ) ) * vec3( 1.0, 0.95, 0.88 ), carveGrey ) * carveShade + vec3( 1.0, 0.32, 0.05 ) * carveEmber;');
     Object.assign(L.uniforms, mkU());
   }
 }

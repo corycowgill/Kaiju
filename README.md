@@ -168,7 +168,11 @@ mesh with the building's own shared material; up to 12 blocks a building, 70
 buildings and 120 meshes of wreckage on desktop, 4 / 10 / 16 on phones, the
 oldest sinking away first). The merge is a generator given 2.5 ms a frame
 (`_runBakes`), the live blocks staying drawn until it is done, and the wreckage
-is charred toward its breaks (vertex colours, on a copy of the material).
+is charred toward its breaks (vertex colours, on a copy of the material). It
+looks wrecked, not clean: the tear shader's mode 3 soots it in blocks of three
+sizes, takes most of the colour out and leaves an ember here and there; broken
+masonry is heaped against the blocks and the ground under them is burnt black
+(`_scorchAt`, one instanced mesh).
 
 **Damage shows before the fall.** As a building's health passes 60 % and 30 % a
 hole is broken into the wall that faces the blow (`_damageHole`): the building
