@@ -1300,10 +1300,20 @@ await step('rampage', () => {
   for (let k = 0; k < 70; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
   const fall1 = city.getFallStats();
   if (fall1.cores) fail(`rampage: ${fall1.cores} block insides left after the falls`);
+  // What stays: a few blocks of each building that fell in bands, as merged wreckage of its own model
+  if (fall0.blocks && !fall1.wrecks) fail('rampage: no wreckage was left by the buildings that fell in blocks');
+  if (fall1.wrecks > fall0.pieces) fail(`rampage: ${fall1.wrecks} wrecks from ${fall0.pieces} buildings in bands`);
+  if (fall1.wrecks && !(fall1.wreckTris > 0)) fail('rampage: wreckage with no triangles');
+  if (fall1.wreckTris > fall1.wrecks * (device === 'desktop' ? 12000 : 3000)) fail(`rampage: ${fall1.wreckTris} triangles of wreckage in ${fall1.wrecks} wrecks`);
+  if (fall1.coreSlots !== fall1.wreckCores) fail(`rampage: ${fall1.coreSlots} inside boxes in use, ${fall1.wreckCores} belong to wreckage`);
+  { const wm = scene.children.filter((o) => o.userData.fallWreck); let bad = 0;
+    for (const o of wm) { const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i += 97) if (!Number.isFinite(p.getX(i) + p.getY(i) + p.getZ(i)) || p.getY(i) > 60 || p.getY(i) < -12) bad++; }
+    if (fall1.wrecks && !wm.length) fail('rampage: the wreckage is not in the scene');
+    if (bad) fail(`rampage: ${bad} wreckage vertices out of place`); }
   if (fall1.all || fall1.meshes) fail(`rampage: falls not over after 7.4 s: ${JSON.stringify(fall1)}`);
   if (scene.children.some((o) => o.userData.fallBand)) fail('rampage: band meshes left in the scene after the falls');
   for (const b of live) for (const sl of b._glbSlots || []) { sl.im.getMatrixAt(sl.idx, m4); if (Math.abs(m4.elements[0]) + Math.abs(m4.elements[5]) + Math.abs(m4.elements[10]) > 0.01) { fail('rampage: a fallen building is still drawn in a shared mesh'); break; } }
-  summary += `falls ${fall0.all} (${fall0.pieces} in bands, ${fall0.blocks} blocks, ${fall0.solid} solid, ${fall0.meshes} meshes); `;
+  summary += `falls ${fall0.all} (${fall0.pieces} in bands, ${fall0.blocks} blocks, ${fall0.solid} solid, ${fall0.meshes} meshes), wrecks ${fall1.wrecks} (${Math.round(fall1.wreckTris)} tris); `;
   // A tower (36 u and up) goes in more, shorter bands on desktop, each breaking into four blocks or more
   const tower = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && b.h >= 36 && b._glbSlots?.length && b._glbSlots.filter((sl) => !sl.im.userData.lodFar).length === 1).sort((p, q) => (q.h >= Math.max(q.w, q.d) * 1.8) - (p.h >= Math.max(p.w, p.d) * 1.8) || q.h - p.h)[0];
   if (tower) {
@@ -1332,6 +1342,7 @@ await step('rampage', () => {
     delete world.onTowerCrush;
     if (solid > most) fail(`rampage: ${solid} solid blocks of the tower's ${most}`);
     if (tw1.cores) fail('rampage: block insides left after the tower');
+    if (most && tw1.wrecks <= fall1.wrecks) fail('rampage: the tower left no wreckage');
     summary += `tower ${tower.h.toFixed(0)} u: ${tw0.bands} bands, ${most} blocks (${solid} solid)${tw0.toppling ? ', toppled' : ''}; `;
   }
   world.time = tFall;

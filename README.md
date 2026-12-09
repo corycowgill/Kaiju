@@ -154,13 +154,19 @@ camera; the last one lands with a shock ring, a dust plume, a smoke column and a
 second boom, and the blocks settle into the rubble. A block is not a shell: its inside is filled
 with boxes of bare floors and columns (`_coreRows`: rows fitted to the
 building's real outline at two levels of the band, so turned, round and
-stepped plans stay within their walls; all of them one instanced mesh, 320
-boxes on desktop, 48 on phones; lattice structures get none). About half of
+stepped plans stay within their walls; all of them one instanced mesh, 3000
+boxes on desktop, 260 on phones, wreckage included; lattice structures get none). About half of
 slender towers (28 u and up, 1.8 times taller than wide) do not come straight
 down but go over sideways, away from the blow: the foot is crushed, the rest
 turns about its far edge as one piece and breaks into blocks along the street
 where it lands, and `world.onTowerCrush` lets the game flatten what it fell on
-(not online, where each client rolls its own dice). How long it takes,
+(not online, where each client rolls its own dice). About half the blocks of a
+building do not sink away with the rest: they bed into the rubble and stay for
+the round (`_bakeWreck`: when the fall ends, the building's triangles inside
+each kept block's box are cut out on the CPU and merged, one mesh per building
+mesh with the building's own shared material; up to 12 blocks a building, 70
+buildings and 120 meshes of wreckage on desktop, 4 / 10 / 16 on phones, the
+oldest going first). How long it takes,
 how much dust and debris, how big the chunks and the rubble pile, and how hard
 the camera shakes all follow the building's height and footprint; flying
 concrete takes the building's stone. A tower or landmark the player fells holds

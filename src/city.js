@@ -1414,7 +1414,7 @@ const _fM = new THREE.Matrix4(), _fM2 = new THREE.Matrix4(), _fQ = new THREE.Qua
 const _fAx = new THREE.Vector3(), _fV = new THREE.Vector3(), _fS = new THREE.Vector3();
 const _FBIG = 1e5;
 const _FALL_TOPPLE = 0.45;                       // of slender towers go over sideways rather than straight down
-const _FALL_CORES = isMobile ? 48 : 320;         // boxes of blocks' insides at once (one instanced mesh: one draw)
+const _FALL_CORES = isMobile ? 260 : 3000;        // boxes of blocks' insides at once (one instanced mesh: one draw)
 let _core = null;   // { im, free: [slot, ...], scene }
 /** The inside of a block: a box of bare floors and columns, a little within the walls, so a
  *  block lying in the street is solid and not a shell to see through. All of them are one
@@ -1517,7 +1517,7 @@ function _coreRows(outA, outB, lo, hi) {
   return out;
 }
 /** Falls in progress: { all, pieces (in bands), meshes (band meshes in the scene), bands (most in one fall), blocks } (tests). */
-export function getFallStats() { return { all: _falls.length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
+export function getFallStats() { return { all: _falls.length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
 
 function _startFall(world, b) {
   if (!world.scene || typeof world.time !== 'number' || b.fest || b.isFence || b._wound || !(b.h >= 5) || _falls.length >= _FALL_MAX) return null;
@@ -1530,7 +1530,7 @@ function _startFall(world, b) {
   let ax = kp ? x - kp.x : NaN, az = kp ? z - kp.z : NaN;
   if (!Number.isFinite(ax) || !Number.isFinite(az) || !(ax || az)) { ax = rand(-1, 1); az = rand(-1, 1) || 1; }
   const al = Math.hypot(ax, az) || 1; ax /= al; az /= al;
-  const f = { b, x, z, w: b.w, d: b.d, h: b.h, t0: world.time, ax, az, slots, body, obj: real, bands: null, stage: 0, landed: false, done: false,
+  const f = { b, scene: world.scene, x, z, w: b.w, d: b.d, h: b.h, t0: world.time, ax, az, slots, body, obj: real, bands: null, stage: 0, landed: false, done: false,
     color: b.debrisTint != null ? new THREE.Color(b.debrisTint) : _boxDebrisTint || b.body.material.color, tint: b.debrisTint ?? null, fest: false,
     lean: rand(0.14, 0.3) * (Math.random() < 0.85 ? 1 : -0.5), twist: rand(-0.16, 0.16),
     flat: THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16) };
@@ -1659,6 +1659,7 @@ function _updateFall(world, f, t) {
   for (let i = f.stage + 1; i <= n; i++) if (t >= (i < n ? i * f.step : f.T)) _fallStage(world, f, i); else break;
   // (settling: the flattened stack sinks into the rubble that was laid when it broke)
   const sink = t > f.T + _FALL_HOLD ? ((t - f.T - _FALL_HOLD) / _FALL_SETTLE) ** 2 * (f.bands ? Math.max(f.h * f.flat, f.h / f.n) + 4 : f.h * f.flat + 2.5) : 0;
+  if (sink > 0 && !f.kept) { f.kept = true; _pickKeepers(f); }
   const g = Math.min(1, t / f.T), shudder = t < f.T ? Math.sin(t * 47) * 0.05 * (1 - g) : 0;
   const dt = Math.min(0.05, Math.max(0, t - (f.lastT || 0))); f.lastT = t;
   if (f.bands) {
@@ -1726,7 +1727,7 @@ function _breakBand(world, f, band, M, lying = false) {
     const sp = (rand(3.5, 7.5) + f.size * 4 + Math.min(7, band.i * 1.2)) * rand(0.7, 1.25);
     // (a toppled tower's blocks: on along the way it fell and out to the sides, not far)
     const side = lying ? rand(-1, 1) * (4 + f.size * 3) : 0, on = lying ? rand(1, 5.5) : 0;
-    const blk = { meshes: [], cores: [], p: pc.clone(), v: lying ? new THREE.Vector3(f.ax * on + f.az * side, rand(1.5, 6), f.az * on - f.ax * side) : new THREE.Vector3(ox * sp + f.ax * 3.5 + rand(-1.5, 1.5), rand(-1, 4.5), oz * sp + f.az * 3.5 + rand(-1.5, 1.5)),
+    const blk = { meshes: [], cores: [], keep: false, keepSink: 0, bmin: U.uCarveMin.value[0].clone(), bmax: U.uCarveMax.value[0].clone(), p: pc.clone(), v: lying ? new THREE.Vector3(f.ax * on + f.az * side, rand(1.5, 6), f.az * on - f.ax * side) : new THREE.Vector3(ox * sp + f.ax * 3.5 + rand(-1.5, 1.5), rand(-1, 4.5), oz * sp + f.az * 3.5 + rand(-1.5, 1.5)),
       q: new THREE.Quaternion(), w: new THREE.Vector3(oz, rand(-0.4, 0.4), -ox).normalize(), spin: rand(0.9, 2.6) * (lying ? 0.5 : top ? 1.5 : 1) * (Math.random() < 0.85 ? 1 : -1),
       A: new THREE.Matrix4().makeTranslation(-pc.x, -pc.y, -pc.z).multiply(M), rest: Math.max(0.8, Math.min(band.hgt, cw, cd) * rand(0.28, 0.42)), hits: 0 };
     for (const s of f.near) {
@@ -1782,15 +1783,125 @@ function _moveBlocks(world, f, band, dt, sink) {
         } else k.v.set(0, 0, 0);
       }
     }
-    _fM2.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y - sink, k.p.z);
+    _fM2.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y - (k.keep ? Math.min(sink, k.keepSink) : sink), k.p.z);
     _fM2.multiply(k.A);
     for (const im of k.meshes) { im.matrix.copy(_fM2); im.matrixWorld.copy(_fM2); }
     if (k.cores.length && _core) { for (const c of k.cores) _core.im.setMatrixAt(c.slot, _fM.multiplyMatrices(_fM2, c.C0)); _core.im.instanceMatrix.needsUpdate = true; }
   }
 }
+// ---- Wreckage that stays. A few blocks of each building that fell in bands do not sink away
+// with the rest: they bed a little into the rubble and stay for the rest of the round, so a
+// flattened district is still the buildings that stood there and a toppled tower lies along
+// its street. When the fall ends they stop being live pieces (a draw per mesh per block, each
+// with its own material): the building's triangles inside each block's box are cut out on the
+// CPU, moved to where the block lies and merged, one mesh per building mesh with the
+// building's own shared material. The oldest wrecks go when there are too many.
+const _WRECK_MAX = isMobile ? 10 : 70;             // buildings with wreckage lying at once
+const _WRECK_MESHES = isMobile ? 16 : 120;          // meshes (draws) of wreckage in all
+const _WRECK_BLOCKS = isMobile ? 4 : 12;           // blocks kept of one building
+const _WRECK_VERTS = isMobile ? 9000 : 36000;      // vertices of one building's wreckage
+const _wrecks = [];   // { meshes, cores: [slot, ...] }
+function _pickKeepers(f) {
+  if (!f.bands || !f.scene) return;
+  // About half of them, taken band by band in turn (so a toppled tower's lie all along it), the solid ones first
+  const per = [];
+  let all = 0;
+  for (const band of f.bands) {
+    const ks = (band.blocks || []).filter((k) => k.hits >= 1).sort((p, q) => (q.cores.length ? 1 : 0) - (p.cores.length ? 1 : 0) || Math.random() - 0.5);
+    if (ks.length) { per.push(ks); all += ks.length; }
+  }
+  let n = Math.min(all, _WRECK_BLOCKS, Math.max(2, Math.ceil(all * 0.5)));
+  for (let r = 0; n > 0 && r < 9; r++) for (const ks of per) if (n > 0 && ks[r]) { ks[r].keep = true; ks[r].keepSink = ks[r].rest * 0.3 + 0.15; n--; }
+}
+const _wN = new THREE.Matrix3(), _wX = new THREE.Matrix4();
+/** Polygon `poly` (vertices of `st` floats, x y z first) cut to the half-space axis >= v (sign 1) or <= v (sign -1). */
+function _clipPoly(poly, st, axis, sign, v) {
+  const out = [], n = poly.length / st;
+  for (let i = 0; i < n; i++) {
+    const a = i * st, b = ((i + 1) % n) * st, da = (poly[a + axis] - v) * sign, db = (poly[b + axis] - v) * sign;
+    if (da >= 0) for (let c = 0; c < st; c++) out.push(poly[a + c]);
+    if ((da >= 0) !== (db >= 0)) { const t = da / (da - db); for (let c = 0; c < st; c++) out.push(poly[a + c] + (poly[b + c] - poly[a + c]) * t); }
+  }
+  return out;
+}
+function _bakeWreck(f) {
+  const keep = [];
+  for (const band of f.bands) for (const k of band.blocks || []) if (k.keep) keep.push(k);
+  if (!keep.length || !f.scene) return;
+  const rec = { meshes: [], cores: [] };
+  let budget = _WRECK_VERTS;
+  for (const s of f.near) {
+    const g = s.im.geometry, mat = s.im.material, pos = g.attributes.position, nor = g.attributes.normal, uv = g.attributes.uv, col = g.attributes.color, ix = g.index;
+    if (Array.isArray(mat) || !pos || !nor) continue;
+    const ST = 8 + (col ? 3 : 0), cnt = ix ? ix.count : pos.count;
+    // (every vertex as it stood: place, then normal / uv / colour as the model has them)
+    const V = new Float32Array(pos.count * ST);
+    for (let i = 0, o = 0; i < pos.count; i++, o += ST) {
+      _fV.fromBufferAttribute(pos, i).applyMatrix4(s.m0);
+      V[o] = _fV.x; V[o + 1] = _fV.y; V[o + 2] = _fV.z;
+      V[o + 3] = nor.getX(i); V[o + 4] = nor.getY(i); V[o + 5] = nor.getZ(i);
+      if (uv) { V[o + 6] = uv.getX(i); V[o + 7] = uv.getY(i); }
+      if (col) { V[o + 8] = col.getX(i); V[o + 9] = col.getY(i); V[o + 10] = col.getZ(i); }
+    }
+    const P = [], N = [], T = [], C = [];
+    for (const k of keep) {
+      // (where the block lies: its last transform, and the normals' with the instance's own)
+      _wX.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y - k.keepSink, k.p.z).multiply(k.A);
+      _wN.getNormalMatrix(_fM2.multiplyMatrices(_wX, s.m0));
+      const lo = k.bmin, hi = k.bmax;
+      for (let i = 0; i < cnt && budget > 0; i += 3) {
+        const a = (ix ? ix.getX(i) : i) * ST, b = (ix ? ix.getX(i + 1) : i + 1) * ST, c = (ix ? ix.getX(i + 2) : i + 2) * ST;
+        if (Math.max(V[a], V[b], V[c]) < lo.x || Math.min(V[a], V[b], V[c]) > hi.x || Math.max(V[a + 1], V[b + 1], V[c + 1]) < lo.y || Math.min(V[a + 1], V[b + 1], V[c + 1]) > hi.y
+          || Math.max(V[a + 2], V[b + 2], V[c + 2]) < lo.z || Math.min(V[a + 2], V[b + 2], V[c + 2]) > hi.z) continue;
+        let poly = [];
+        for (const v of [a, b, c]) for (let q = 0; q < ST; q++) poly.push(V[v + q]);
+        for (let ax = 0; ax < 3 && poly.length; ax++) {
+          const l = lo.getComponent(ax), h = hi.getComponent(ax);
+          if (l > -_FBIG / 2) poly = _clipPoly(poly, ST, ax, 1, l);
+          if (h < _FBIG / 2 && poly.length) poly = _clipPoly(poly, ST, ax, -1, h);
+        }
+        const m = poly.length / ST;
+        for (let q = 1; q + 1 < m; q++) for (const w of [0, q, q + 1]) {
+          const o = w * ST;
+          _fV.set(poly[o], poly[o + 1], poly[o + 2]).applyMatrix4(_wX); P.push(_fV.x, _fV.y, _fV.z);
+          _fV.set(poly[o + 3], poly[o + 4], poly[o + 5]).applyMatrix3(_wN).normalize(); N.push(_fV.x, _fV.y, _fV.z);
+          T.push(poly[o + 6], poly[o + 7]);
+          if (col) C.push(poly[o + 8], poly[o + 9], poly[o + 10]);
+          budget--;
+        }
+      }
+    }
+    if (P.length < 9) continue;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(T, 2));
+    if (col) geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
+    // (an instanced mesh of one, like the city's own: the same shader program, nothing to compile)
+    const im = new THREE.InstancedMesh(geo, mat, 1);
+    im.setMatrixAt(0, _fM2.identity());
+    im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = s.im.receiveShadow; im.userData.fallWreck = true;
+    im.computeBoundingSphere();
+    f.scene.add(im);
+    rec.meshes.push(im);
+  }
+  if (!rec.meshes.length) return;
+  // (their insides stay with them, where they lie)
+  for (const k of keep) {
+    if (_core) { _wX.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y - k.keepSink, k.p.z).multiply(k.A); for (const c of k.cores) { _core.im.setMatrixAt(c.slot, _fM2.multiplyMatrices(_wX, c.C0)); rec.cores.push(c.slot); } _core.im.instanceMatrix.needsUpdate = true; }
+    k.cores.length = 0;
+  }
+  _wrecks.push(rec);
+  while (_wrecks.length > 1 && (_wrecks.length > _WRECK_MAX || _wrecks.reduce((n, w) => n + w.meshes.length, 0) > _WRECK_MESHES)) _dropWreck(_wrecks.shift());
+}
+function _dropWreck(rec) {
+  for (const im of rec.meshes) { im.parent && im.parent.remove(im); im.geometry.dispose(); im.dispose(); }
+  if (_core && rec.cores.length) { for (const slot of rec.cores) { _core.im.setMatrixAt(slot, _zeroMatrix); _core.free.push(slot); } _core.im.instanceMatrix.needsUpdate = true; }
+}
 function _endFall(f, inScene = true) {
   if (f.done) return;
   f.done = true;
+  if (f.bands && inScene) _bakeWreck(f);
   if (f.bands) for (const band of f.bands) {
     for (const im of band.meshes) { im.parent && im.parent.remove(im); im.material.dispose(); im.dispose(); _fallMeshes--; }
     for (const k of band.blocks || []) {
@@ -1822,7 +1933,9 @@ function _updateFalls(world) {
 /** A new city: the old one's falls are dropped with it (their bands freed; its instances are gone already). */
 function _resetFalls() {
   for (const f of _falls) _endFall(f, false);
-  _falls.length = 0; _fallMeshes = 0; _fallVAO.clear(); _dropCores();
+  _falls.length = 0; _fallMeshes = 0; _fallVAO.clear();
+  for (const rec of _wrecks) _dropWreck(rec);
+  _wrecks.length = 0; _dropCores();
 }
 
 // --------------- GLB building system ---------------
