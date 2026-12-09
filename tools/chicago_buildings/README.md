@@ -105,7 +105,7 @@ Seattle desktop (`KAIJU_CITY=seattle`): 844 heroes (every block of 30 m and up a
 
 Washington DC desktop (`KAIJU_CITY=dc`): 824 heroes (every block of 12 m and up and every named building of 300 m2 and up, churches excepted; the 68 hand-made landmarks stay as they are; the rowhouse blocks below 12 m stay kit pieces); in view 739 at worst and 264 on average, inside the standard 815 budget; download 116.5 MB.
 
-Roof kit (`build.py`, on by default; `"roofKit": false` in a spec turns it off): every flat roof gets a parapet with a coping, one to three mechanical penthouses and a scatter of rooftop units, placed from the building\'s name so a rebuild gives the same roof, and the roof deck takes one of eight membrane and gravel tones unless the spec names a `roof` colour. About 130 triangles a building. Washington DC is built with it; the other cities pick it up when they are next rebuilt.
+Roof kit (`build.py`, on by default; `"roofKit": false` in a spec turns it off): every flat roof gets a parapet with a coping, one to three mechanical penthouses and a scatter of rooftop units, placed from the building\'s name so a rebuild gives the same roof, and the roof deck takes one of eight membrane and gravel tones unless the spec names a `roof` colour. About 130 triangles a building. All five cities are built with it.
 Phones: 450 draws; heroes stay off phones unless `phone: true`.
 
 ## Other cities
