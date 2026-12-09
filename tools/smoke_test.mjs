@@ -340,6 +340,46 @@ await step('dreadnought attacks', () => {
   if (count.phase !== 1) fail(`Dreadnought: overdrive announced ${count.phase} times`);
   if (!count.slam) fail('Dreadnought: no hull crush on a target alongside');
 });
+await step('wrecks and damage smoke', () => {
+  // A hurt unit smokes; a killed one stays in the scene as a wreck (run as a world effect)
+  // and is gone, disposed and uncounted, when the effect ends, is finished early, or is over the cap.
+  const n = { smoke: 0, boom: 0 };
+  const w = { time: 0, enemies: [], effects: [], buildings: [], spawnShell() {}, spawnArtilleryShell() {}, spawnMuzzleFlash() {}, spawnHitPulse() {},
+    spawnExplosion() { n.boom++; }, spawnSparks() {}, spawnSmoke() { n.smoke++; }, spawnDustBurst() {}, spawnShockwave() {}, shake() {} };
+  const far = new THREE.Vector3(60, 0, 0);
+  const tickAll = (secs) => { for (let t = 0; t < secs; t += 1 / 30) for (const e of w.effects) e.tick(1 / 30); };
+  for (const C of [enemies.Tank, enemies.Helicopter, enemies.Mech, enemies.Jet, enemies.Artillery, enemies.Soldier]) {
+    const e = new C(0, 0); scene.add(e.root); w.enemies.push(e);
+    e.update(1 / 30, w, far);
+    n.smoke = 0; e.hp = e.maxHp * 0.3;
+    for (let t = 0; t < 2; t += 1 / 30) e.update(1 / 30, w, far);
+    if (C !== enemies.Soldier && !n.smoke) fail(`${C.name}: no smoke at 30% health`);
+    if (C === enemies.Soldier && n.smoke) fail('Soldier: smokes when hurt');
+    const under = C === enemies.Helicopter || C === enemies.Jet ? new enemies.Tank(e.root.position.x, e.root.position.z) : null;
+    if (under) { scene.add(under.root); w.enemies.push(under); under.update(1 / 30, w, far); under.root.position.set(e.root.position.x, 0, e.root.position.z); e._vx = e._vz = 0; }
+    n.boom = 0;
+    e.damage(1e5, w);
+    if (!e.dead) fail(`${C.name}: not dead after a killing hit`);
+    if (!e.root.parent || w.effects.filter((x) => x.wreck && !x.dead).length < 1) fail(`${C.name}: left no wreck`);
+    tickAll(12);
+    if (e.root.parent) fail(`${C.name}: its wreck is still in the scene after 12 s`);
+    if (under && under.hp >= under.maxHp) fail(`${C.name}: its crash did not hurt the tank it landed on`);
+    if (under && n.boom < 2) fail(`${C.name}: no explosion where it came down`);
+    if (under && !under.dead) under.damage(1e5, w);
+    tickAll(12);
+    w.effects = w.effects.filter((x) => !x.dead); w.enemies.length = 0;
+    if (w.effects.length) fail(`${C.name}: ${w.effects.length} wreck effects never ended`);
+  }
+  // The cap, and an early finish (a restart, or the effect cap) both clean up
+  const tanks = []; for (let i = 0; i < 9; i++) { const t = new enemies.Tank(i * 20, 0); scene.add(t.root); t.update(1 / 30, w, far); t.damage(1e5, w); tanks.push(t); }
+  const hulks = enemies.getWreckCounts().hulk;
+  if (hulks !== 6) fail(`${hulks} tank hulks from 9 kills (cap 6)`);
+  if (tanks.filter((t) => t.root.parent).length !== 6) fail('tanks over the wreck cap were not removed at once');
+  for (const e of w.effects) { e.life = 0; e.tick(0); }
+  if (tanks.some((t) => t.root.parent)) fail('finishing a wreck effect left its model in the scene');
+  const left = enemies.getWreckCounts();
+  if (Object.values(left).some((v) => v)) fail(`wreck counts not back to zero: ${JSON.stringify(left)}`);
+});
 await step('military animation holds', () => {
   const quiet = { time: 0, enemies: [], buildings: [], spawnShell() {}, spawnMuzzleFlash() {}, spawnHitPulse() {}, spawnExplosion() {}, spawnSparks() {}, shake() {} };
   const mech = spawned.Mech, soldier = spawned.Soldier;

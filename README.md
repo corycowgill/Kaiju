@@ -141,6 +141,13 @@ Reduced-motion preferences disable that extra camera kick and hit pause. Ground
 melee and trample damage no longer hit jets overhead.
 
 `src/militaryMotion.js` owns steering, collision and hit reactions;
+**Damage and wrecks.** A unit below half health trails smoke, thicker below a
+quarter. A killed unit does not vanish: helicopters and jets spin down trailing
+smoke and blow up where they land (hurting ground units there), tanks and guns
+burn out as charred hulks (flattened if they were stepped on), mechs topple and
+then go up, and soldiers drop. Wrecks run as world effects (`Wreck` in
+`src/enemies.js`), are capped per kind and clear themselves after a few seconds.
+
 `src/enemies.js` owns tactics and model animation. `npm test` covers the actual
 enemy classes, movement bounds, obstacle avoidance, attack cadence, interrupts,
 freeze behavior, and continuous jet passes. Asset smoke checks also verify that

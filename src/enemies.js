@@ -276,6 +276,109 @@ function fireBlocked(actor, world, target) {
   return world.fireBlocked(_aiVB, _aiVC);
 }
 
+// ---- Damage and death presentation ----
+// A unit below half health trails smoke (thicker below a quarter), so the player can see
+// what is nearly finished. Bosses have their own tells; soldiers are too small.
+const HURT_Y = { tank: 2.6, artillery: 3, mech: 6.5, heli: .8, jet: .2 };
+function hurtSmoke(actor, dt, world) {
+  if (!(actor.hp < actor.maxHp * .5) || !world.spawnSmoke) return;
+  actor._smokeT = (actor._smokeT || 0) - dt;
+  if (actor._smokeT > 0) return;
+  actor._smokeT = actor.hp < actor.maxHp * .25 ? .2 : .42;
+  const p = actor.root.position;
+  if ((p.x - actor._targetX) ** 2 + (p.z - actor._targetZ) ** 2 > 170 * 170) return;
+  world.spawnSmoke(_aiVD.set(p.x, p.y + (HURT_Y[actor.type] || 2), p.z), actor.type === 'mech' ? .9 : .65);
+}
+// A killed unit does not vanish: its model stays in the scene as a wreck, run as a world
+// effect (tick / dead / life, so restarts and the effect cap clean it up like any other).
+//   crash:  aircraft spin down trailing smoke and blow up where they land, hurting ground units there
+//   hulk:   a vehicle burns out where it stopped
+//   topple: a mech falls over, then burns
+//   fall:   a soldier drops
+const WRECK_CAP = { hulk: 6, topple: 3, fall: 14, crash: 8 };
+const _wrecks = { hulk: 0, topple: 0, fall: 0, crash: 0 };
+class Wreck {
+  constructor(actor, world, kind) {
+    this.actor = actor; this.world = world; this.kind = kind; this.root = actor.root; this.visual = actor._visual || actor.root;
+    this.dead = false; this.wreck = true; this.t = 0; this.smokeT = 0; this.mats = [];
+    this.life = kind === 'crash' ? 6 : kind === 'hulk' ? 9 : kind === 'topple' ? 8 : 4;
+    this.vx = (actor._vx || 0); this.vz = (actor._vz || 0); this.vy = kind === 'crash' ? 3 : 0;
+    this.spin = 0; this.fallW = .4; this.down = false; this.dir = actor._side < 0 ? -1 : 1;
+    if (kind === 'hulk') { this._char(); this.visual.rotation.z = .1 * this.dir; this.visual.rotation.x = -.05; if (actor._crushed) { this.visual.scale.y *= .4; this.visual.scale.x *= 1.12; } }
+    _wrecks[kind]++;
+  }
+  // Burnt-out look: this instance gets its own darkened copies of the template's materials
+  _char() {
+    this.root.traverse((o) => {
+      if (!o.isMesh || !o.material || Array.isArray(o.material) || o.material.isMeshBasicMaterial) return;
+      const m = o.material.clone(); m.color.multiplyScalar(.24); if (m.emissive) m.emissive.setScalar(0); m.roughness = 1;
+      o.material = m; this.mats.push(m);
+    });
+  }
+  _smoke(dt, every, y, size) {
+    this.smokeT -= dt;
+    if (this.smokeT > 0) return;
+    this.smokeT = every; const p = this.root.position;
+    this.world.spawnSmoke?.(_aiVD.set(p.x, p.y + y, p.z), size);
+  }
+  _end() {
+    if (this.dead) return;
+    this.dead = true; _wrecks[this.kind]--;
+    this.root.parent && this.root.parent.remove(this.root);
+    disposeInstance(this.root);
+    for (const m of this.mats) m.dispose();
+  }
+  tick(dt) {
+    if (this.dead) return;
+    if (this.life <= 0 || !this.root.parent) { this._end(); return; } // (finishEffect, restart, or the cap)
+    this.life -= dt; this.t += dt;
+    const w = this.world, p = this.root.position, a = this.actor;
+    if (this.kind === 'crash') {
+      this.vy -= 30 * dt; p.y += this.vy * dt; p.x += this.vx * dt; p.z += this.vz * dt;
+      if (a.type === 'jet') { this.visual.rotation.z += 5.5 * dt * this.dir; this.visual.rotation.x = Math.min(.9, this.visual.rotation.x + 1.2 * dt); }
+      else {
+        this.vx *= Math.exp(-dt * .9); this.vz *= Math.exp(-dt * .9);
+        this.spin = Math.min(11, this.spin + 14 * dt); this.root.rotation.y += this.spin * dt * this.dir;
+        this.visual.rotation.z = Math.sin(this.t * 9) * .3; this.visual.rotation.x = .25;
+        if (a.rotor) a.rotor.rotation.y += dt * 12;
+      }
+      this._smoke(dt, .06, .5, 1);
+      if (p.y <= 1.2) {
+        p.y = 1.2;
+        w.spawnExplosion(p.clone(), a.type === 'jet' ? 1.6 : 1.4); w.spawnDustBurst?.(p, 7, 8); w.shake(.5, .4);
+        // What it lands on takes the hit
+        for (const e of w.enemies || []) {
+          if (e.dead || e === a || e.type === 'boss' || e.type === 'heli' || e.type === 'jet' || !e.damage) continue;
+          const q = e.root.position;
+          if ((q.x - p.x) ** 2 + (q.z - p.z) ** 2 < 81) e.damage(35, w);
+        }
+        this._end();
+      }
+      return;
+    }
+    if (this.kind === 'topple' && !this.down) {
+      this.fallW += 5.5 * dt; this.visual.rotation.x -= this.fallW * dt * this.dir;
+      if (Math.abs(this.visual.rotation.x) >= 1.5) {
+        this.visual.rotation.x = -1.5 * this.dir; this.down = true; this._char();
+        _aiVD.set(p.x, 1.5, p.z); w.spawnExplosion(_aiVD.clone(), 1.5); w.spawnDustBurst?.(_aiVD, 9, 10); w.shake(.6, .4);
+      }
+      return;
+    }
+    if (this.kind === 'fall') { if (!this.down) { this.visual.rotation.x -= 5 * dt; if (this.visual.rotation.x <= -1.45) { this.visual.rotation.x = -1.45; this.down = true; } } }
+    else this._smoke(dt, this.kind === 'hulk' ? .4 : .5, this.kind === 'hulk' ? 2.6 : 1.8, 1.2);
+    const sink = this.kind === 'fall' ? .6 : 1.5;
+    if (this.life < sink) p.y -= dt * (this.kind === 'fall' ? 1.2 : 2.4); // (settles into the rubble and is gone)
+  }
+}
+// Leave a wreck if this world runs effects and the cap allows; false = remove the unit as before.
+function leaveWreck(actor, world, kind) {
+  if (!world.effects || !actor.root.parent || _wrecks[kind] >= WRECK_CAP[kind]) return false;
+  world.effects.push(new Wreck(actor, world, kind));
+  return true;
+}
+/** Wrecks in the scene now, by kind (tests). */
+export function getWreckCounts() { return { ..._wrecks }; }
+
 // Military units. Each has hp, type, mesh, ai().
 
 export class Tank {
@@ -340,7 +443,7 @@ export class Tank {
     if (this.dead || !(dt > 0)) return;
     observeTarget(this, kaijuPos, dt);
     const p = this.root.position, dx = kaijuPos.x - p.x, dz = kaijuPos.z - p.z, dist = Math.hypot(dx, dz);
-    if (dist < 4.5) { this.die(world); return; }
+    if (dist < 4.5) { this._crushed = true; this.die(world); return; }
     const nx = dx / dist, nz = dz / dist;
     this.cooldown -= dt;
     const skill = world.militarySkill ? world.militarySkill() : 0;
@@ -369,6 +472,7 @@ export class Tank {
       if (this._windup <= .001 && error < .22) { this._windup = 0; if (dist < this.shootRange + 8) { muzzleShot(this, world, kaijuPos, 'tank', .25, .7); this._scoot = 1.1 + skill; if (skill > .3 && this._unitId % 2) this._side = -this._side; } } // (shoot and scoot)
       if (dist > this.shootRange + 20) this._windup = 0;
     }
+    hurtSmoke(this, dt, world);
     animateMilitary(this, dt, -this._vx * Math.cos(this.root.rotation.y) * .006 + this._vz * Math.sin(this.root.rotation.y) * .006);
   }
 
@@ -382,8 +486,7 @@ export class Tank {
     this.dead = true;
     world.spawnExplosion(this.root.position.clone().setY(2), 1.0);
     world.shake(0.3, 0.3);
-    this.root.parent && this.root.parent.remove(this.root);
-    disposeInstance(this.root);
+    if (!leaveWreck(this, world, 'hulk')) { this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
     world.onTankKilled?.();
   }
 }
@@ -453,6 +556,7 @@ export class Helicopter {
     faceMilitary(this, nx, nz, dt, 2.3);
     p.y += (this.altitude + Math.sin(this._tacticalTime * 1.5 + this._phase) * .45 - p.y) * (1 - Math.exp(-dt * 3));
     const lateral = this._vx * nz - this._vz * nx, forward = this._vx * nx + this._vz * nz;
+    hurtSmoke(this, dt, world);
     animateMilitary(this, dt, -lateral / this.speed * .22, forward / this.speed * .1);
     if (this.rotor) this.rotor.rotation.y += dt * 30;
     if (this.tailRotor) this.tailRotor.rotation.x += dt * 40;
@@ -477,10 +581,10 @@ export class Helicopter {
   die(world) {
     if (this.dead) return;
     this.dead = true;
-    world.spawnExplosion(this.root.position.clone(), 1.2);
+    const crash = leaveWreck(this, world, 'crash');   // (hit: it spins down and blows up where it lands)
+    world.spawnExplosion(this.root.position.clone(), crash ? .7 : 1.2);
     world.shake(0.4, 0.4);
-    this.root.parent && this.root.parent.remove(this.root);
-    disposeInstance(this.root);
+    if (!crash) { this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
     world.onHeliKilled?.();
   }
 }
@@ -582,6 +686,7 @@ export class Mech {
       }
     }
     if (this.legL) { const gait = Math.sin(this._tacticalTime * 6) * Math.min(1, this._moveSpeed / this.speed) * .35; this.legL.rotation.x = gait; this.legR.rotation.x = -gait; }
+    hurtSmoke(this, dt, world);
     animateMilitary(this, dt);
   }
 
@@ -593,10 +698,9 @@ export class Mech {
   die(world) {
     if (this.dead) return;
     this.dead = true;
-    world.spawnExplosion(this.root.position.clone().setY(4), 1.6);
-    world.shake(0.6, 0.4);
-    this.root.parent && this.root.parent.remove(this.root);
-    disposeInstance(this.root);
+    const topple = leaveWreck(this, world, 'topple');   // (it falls over, and goes up when it lands)
+    if (topple) world.spawnSparks(this.root.position.clone().setY(6), 10);
+    else { world.spawnExplosion(this.root.position.clone().setY(4), 1.6); world.shake(0.6, 0.4); this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
     world.onMechKilled?.();
   }
 }
@@ -697,6 +801,7 @@ export class Jet {
     faceMilitary(this, this._vx, this._vz, dt, 2.2);
     const turn = Math.atan2(Math.sin(this.root.rotation.y - oldYaw), Math.cos(this.root.rotation.y - oldYaw)) / dt;
     p.y += (this.altitude + (this.state === 'egress' ? 5 : 0) - p.y) * (1 - Math.exp(-dt * 2));
+    hurtSmoke(this, dt, world);
     animateMilitary(this, dt, Math.max(-.65, Math.min(.65, -turn * .4)), this.state === 'egress' ? -.06 : .02);
     this.burner.scale.y = 1.15 + Math.sin(this._tacticalTime * 30 + this._phase) * .12;
   }
@@ -709,10 +814,10 @@ export class Jet {
   die(world) {
     if (this.dead) return;
     this.dead = true;
-    world.spawnExplosion(this.root.position.clone(), 1.4);
+    const crash = leaveWreck(this, world, 'crash');   // (it rolls in trailing smoke and hits the ground)
+    world.spawnExplosion(this.root.position.clone(), crash ? .7 : 1.4);
     world.shake(0.5, 0.4);
-    this.root.parent && this.root.parent.remove(this.root);
-    disposeInstance(this.root);
+    if (!crash) { this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
     world.onJetKilled?.();
   }
 }
@@ -801,6 +906,7 @@ export class Artillery {
       this._windup = 1; this.cooldown = 5.5 + this._unitId % 3 * .4;
       this._muzzle.getWorldPosition(_aiVB); world.spawnHitPulse?.(_aiVB, 0xffbb55);
     }
+    hurtSmoke(this, dt, world);
     animateMilitary(this, dt);
   }
 
@@ -814,8 +920,7 @@ export class Artillery {
     this.dead = true;
     world.spawnExplosion(this.root.position.clone().setY(2), 1.3);
     world.shake(0.4, 0.3);
-    this.root.parent && this.root.parent.remove(this.root);
-    disposeInstance(this.root);
+    if (!leaveWreck(this, world, 'hulk')) { this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
     world.onArtilleryKilled?.();
   }
 }
@@ -910,8 +1015,7 @@ export class Soldier {
     if (this.dead) return;
     this.dead = true;
     world.spawnSparks(this.root.position.clone().setY(1), 4);
-    this.root.parent && this.root.parent.remove(this.root);
-    disposeInstance(this.root);
+    if (!leaveWreck(this, world, 'fall')) { this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
     world.onSoldierKilled?.();
   }
 }

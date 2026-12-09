@@ -106,6 +106,7 @@ export function moveMilitary(actor, dt, world, dx, dz, speed, radius = 2, airbor
 export function damageMilitary(actor, amount, world) {
   if (actor.dead || !Number.isFinite(amount) || amount <= 0) return;
   const dealt = Math.min(actor.hp, amount); actor.hp -= amount;
+  if (amount >= 999) actor._crushed = true;   // (stepped on: its wreck is flattened)
   actor._hitTilt = Math.min(.18, .05 + dealt / actor.maxHp * .2) * actor._side;
   if (actor.hp > 0 && actor.type !== 'boss') {
     actor._stagger = Math.min(.32, .1 + dealt / actor.maxHp * .4);
