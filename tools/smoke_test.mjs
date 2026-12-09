@@ -1520,7 +1520,7 @@ await step('rampage', () => {
           for (const mv of ['beam', 'impact', 'roar', 'charge', 'ult']) {
             if (!KP.spawnKaijuPower(world, { variant: v }, mv, pos, { direction: dir, extent: mv === 'ult' ? KP.KAIJU_POWERS[v].ult : mv === 'beam' ? 150 : 30 })) fail(`powers: ${v} ${mv} did not spawn`);
           }
-        } else if (!KP.spawnPowerAftermath(world, v, pos, 130)) fail(`powers: ${v} has no aftermath`);
+        } else if (!KP.spawnPowerAftermath(world, v, pos, 130) || !KP.spawnPowerAccent(world, v, 'impact', pos, 16) || !KP.spawnPowerAccent(world, v, 'roar', pos, 80)) fail(`powers: ${v} has no aftermath or accents`);
         let after = false, bad = 0;
         for (let k = 0; k < 360 && KP.liveKaijuPowers().length; k++) {
           KP.updateKaijuPowers(0.05);

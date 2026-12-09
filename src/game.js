@@ -35,7 +35,7 @@ import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, 
 import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
-import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, updateKaijuPowers, resetKaijuPowers } from './kaijuPowers.js';
+import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, updateKaijuPowers, resetKaijuPowers } from './kaijuPowers.js';
 import { releasePowerPart, warmPowerPool } from './powerVfx.js';
 import { bindWater, wadeSpeedMult, wadeSink, updateWading, footfall as waterFootfall, impact as waterImpact, boatSunk, waterDepth } from './waterPlay.js';
 import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady } from './vfx.js';
@@ -65,7 +65,7 @@ import { NYC_LOOK } from './levels/nycLook.js';
 import { SEATTLE_LOOK } from './levels/seattleLook.js';
 import { SF_LOOK } from './levels/sfLook.js';
 import { TOKYO_LOOK } from './levels/tokyoLook.js';
-import { initLook, bindLook, setLookLevel, updateLook, buildLookMap, tagLookScene, styleKaiju, makeLookSky, resetLookClock, lookSunDir, lookSunUp, withLookEnvSky, setLookDip } from './look.js';
+import { initLook, bindLook, setLookLevel, updateLook, buildLookMap, tagLookScene, styleKaiju, makeLookSky, resetLookClock, lookSunDir, lookSunUp, withLookEnvSky, setLookDip, setKaijuGlow } from './look.js';
 i18n.bindStorage(playerStorage);
 installLocalizationDOM(i18n);
 let localMatch = null;
@@ -1207,10 +1207,10 @@ const world = {
     if(!this._fxRoom())return;
     const e=vfx.spawn('ballisticImpact',{world:this,pos,normal,role,kind});if(e)this.effects.push(e);
   },
-  spawnKaijuCharge: function (source, life) {
-    audio.charge();
+  spawnKaijuCharge: function (source, life, color, quiet) {
+    if(!quiet)audio.charge();
     if(!this._fxRoom())return;
-    const e=vfx.spawn('kaijuCharge',{world:this,source,life});if(e)this.effects.push(e);
+    const e=vfx.spawn('kaijuCharge',color==null?{world:this,source,life}:{world:this,source,life,color});if(e)this.effects.push(e);
     return e;
   },
   spawnEnergyImpact: function (pos, normal) {
@@ -5304,6 +5304,55 @@ function beginAtomicBreath(cfg) {
   audio.atomicCharge?.();
 }
 
+// ---- A power as the kaiju's own act, not only what leaves its mouth: its body glows in the
+// power's colour as it casts (look.js setKaijuGlow, the rim-weighted emissive the title
+// matches use), energy gathers at its head, and the lens kicks on the release (the film
+// pass's fringe and vignette, back to rest within a third of a second). With a full rage
+// bar the body keeps a slow pulse of the ultimate's colour: the power is ready.
+const _CAST = {
+  beam: { glow: 0.9, hold: 0.35, fade: 0.7, gather: 0.35, punch: 0.5 },
+  roar: { glow: 0.8, hold: 0.45, fade: 0.8, gather: 0, punch: 0.6 },
+  charge: { glow: 1.0, hold: 0.3, fade: 0.6, gather: 0, punch: 0.8 },
+  ult: { glow: 1.7, hold: 1.0, fade: 1.6, gather: 0.55, punch: 1.6 },
+};
+const _cast = { hex: 0, peak: 0, t: 0, hold: 0, fade: 0, shown: 0, shownHex: -1, punch: 0, punchT: 0, ca0: null, vig0: null, clock: 0 };
+function castPresence(kind, colorHex) {
+  const c = _CAST[kind];
+  if (!c || !state.kaiju) return;
+  _cast.hex = colorHex; _cast.peak = c.glow; _cast.t = 0; _cast.hold = c.hold; _cast.fade = c.fade;
+  if (c.gather && state.kaiju.head) world.spawnKaijuCharge(state.kaiju.head, c.gather, colorHex, true);
+  // (a still frame for those who ask for less motion: the glow stays, the lens does not kick)
+  if (!reducedCombatMotion && c.punch > _cast.punch) { _cast.punch = c.punch; _cast.punchT = 0; }
+}
+function updateCastPresence(dt) {
+  const k = state.kaiju;
+  _cast.clock += dt;
+  if (k && k.root && !wrestling) { // (a title match drives the glow itself: wrestling/vfx.js)
+    let g = 0, hex = _cast.hex;
+    if (_cast.peak > 0) {
+      _cast.t += dt;
+      const u = _cast.t < 0.1 ? _cast.t / 0.1 : _cast.t < 0.1 + _cast.hold ? 1 : 1 - (_cast.t - 0.1 - _cast.hold) / _cast.fade;
+      if (u <= 0) _cast.peak = 0; else g = _cast.peak * u;
+    }
+    if (!lone && state.rage >= 100 && !(state.cooldowns.ult > 0) && state.monsterCfg) {
+      const ready = 0.2 + 0.12 * Math.sin(_cast.clock * 3.2);
+      if (ready > g) { g = ready; hex = state.monsterCfg.beam.glow ?? state.monsterCfg.beam.color; }
+    }
+    g = Math.round(g * 50) / 50;
+    if (g !== _cast.shown || (g > 0 && hex !== _cast.shownHex)) { _cast.shown = g; _cast.shownHex = hex; setKaijuGlow(k.root, hex, g); }
+  }
+  const U = window.__cinePass && window.__cinePass.uniforms;
+  if (U && U.ca && U.vignette) {
+    if (_cast.ca0 === null) { _cast.ca0 = U.ca.value; _cast.vig0 = U.vignette.value; }
+    if (_cast.punch > 0) {
+      _cast.punchT += dt;
+      const u = Math.max(0, 1 - _cast.punchT / 0.32), e = u * u * _cast.punch;
+      U.ca.value = _cast.ca0 * (1 + 3.5 * e); U.vignette.value = _cast.vig0 + 0.1 * e;
+      if (u <= 0) { _cast.punch = 0; U.ca.value = _cast.ca0; U.vignette.value = _cast.vig0; }
+    }
+  } else _cast.punch = 0;
+}
+
 function fireBeam() {
   if (onlineSession?.seat === 1) return onlineSession.queuePower('beam');
   if (!challengePowerAllowed('beam')) return;
@@ -5317,6 +5366,7 @@ function fireBeam() {
   // Gorrak's breath ends in an atomic detonation: a longer recharge
   const atomic = variant === 'gojira';
   state.cooldowns.beam = atomic ? 6.0 : 4.0;
+  castPresence('beam', cfg.glow ?? cfg.color);
 
   state._beamStanceT = 0.6; // pose: head leans forward, jaw opens
   if (state.kaiju.glb) {
@@ -5380,6 +5430,7 @@ function fireBeam() {
     const hp = _beamImpact.clone();
     hitB.damage(beamDmg, hp, world);
     world.spawnExplosion(hp, 0.8);
+    if (!profile) spawnPowerAccent(world, variant, 'impact', hp, 16);
     // Variant-specific impact signature at the hit point
     if (variant === 'mecha') {
       // Plasma cannon: secondary explosion ring for double-impact
@@ -5490,6 +5541,7 @@ function fireRoar() {
   state.rage -= cfg.cost;
   achievements.havoc('power', 'roar');
   state.cooldowns.roar = 5.0;
+  castPresence('roar', cfg.color);
   state._roarStanceT = 0.7; // pose: head tilts BACK, jaw wide open
   if (state.kaiju.glb) {
     const v = state.monsterCfg.variant;
@@ -5500,6 +5552,7 @@ function fireRoar() {
   const center = state.kaiju.root.position.clone();
   if (!world.spawnKaijuPower(state.monsterCfg, 'roar', center, { extent: cfg.radius })) {
     world.spawnShockwave(center, cfg.color, cfg.radius);
+    spawnPowerAccent(world, variant, 'roar', center, cfg.radius);
   }
   world.shake(0.8, 0.5);
   const roarR = cfg.radius * (state.upgrades.stunRoar ? 1.4 : 1);
@@ -5571,6 +5624,7 @@ function fireCharge() {
   state.rage -= cfg.cost;
   achievements.havoc('power', 'charge');
   state.cooldowns.charge = 6.0;
+  castPresence('charge', state.monsterCfg.charge.color);
   state._chargeStanceT = 0.45; // pose: deep forward lean, head down
   if (state.kaiju.glb) {
     const v = state.monsterCfg.variant;
@@ -5702,6 +5756,7 @@ function fireUltimate() {
   // of a spammable spell. The HUD power bar already shows the countdown
   // generically from state.cooldowns[id].
   state.cooldowns.ult = 20.0;
+  castPresence('ult', state.monsterCfg.beam.glow ?? state.monsterCfg.beam.color);
   state._announcedUlt = false;
   const cfg = state.monsterCfg;
   const profile = KAIJU_POWERS[cfg.variant];
@@ -6615,6 +6670,7 @@ function updateWorldEffects(dt) {
   }
   updateAtomicBlasts(dt); // pooled breath bolts + detonations (not in world.effects: never trimmed)
   updateKaijuPowers(dt); // the newer kaiju's powers (likewise)
+  updateCastPresence(dt);
   // Cap effect count -- splice once instead of shifting in a loop (O(n) vs O(n^2))
   if (world.effects.length > MAX_EFFECTS) {
     const drop = world.effects.length - MAX_EFFECTS;

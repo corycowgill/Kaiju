@@ -1136,6 +1136,45 @@ export function spawnPowerAftermath(world, variant, pos, R, delay = 1.6) {
   if (_live.length > MAX_LIVE) _live.shift().dispose();
   return true;
 }
+/** For the three original kaiju, whose powers are built elsewhere: what `dress` gives the six
+ *  (the power's light on the street, a burn on the ground) and a burst of the kaiju's own motes,
+ *  at a beam's hit ('impact', extent ~16) or around a roar ('roar', extent = its radius). */
+export function spawnPowerAccent(world, variant, move, pos, extent) {
+  const A = AFTER[variant];
+  if (!A || ELEMENTS[variant] || (move !== 'impact' && move !== 'roar') || !world?.scene || !world.effects || !(extent > 1)) return false;
+  const p = pos.clone();
+  if (move === 'roar') p.y = Math.max(0.2, p.y);
+  const root = new THREE.Group(), g = group(p, null);
+  root.name = `${variant}_${move}_accent`;
+  root.add(g);
+  const fx = new KaijuFx(world, root, move === 'roar' ? 2.2 : 1.6), s = extent / 16;
+  if (move === 'impact') {
+    for (let k = 0; k < A.motes.length; k++) cloud(fx, g, Math.round(26 / A.motes.length), glow(A.motes[k]), (i, T, q) => {
+      const j = i * 5 + k * 97, t = Math.min(T, 1.3);
+      arc(q, rs(j, 0, TAU), rs(j + 1, 4, 13) * s, rs(j + 2, 7, 19) * Math.sqrt(s), 0.6, 30, t);
+      q.w = q.h = rs(j + 3, 0.5, 1.3) * Math.sqrt(s); q.o = cl(1 - T / 1.4) * 0.95;
+    });
+    cloud(fx, g, 8, smoke(A.haze, 0.8), (i, T, q) => {
+      const a = i * 2.399, age = T - i * 0.02;
+      if (age < 0) return;
+      q.x = Math.sin(a) * (1.5 + age * 3) * s; q.z = Math.cos(a) * (1.5 + age * 3) * s; q.y = (1 + age * 5) * s;
+      q.w = q.h = (4 + age * 6) * s; q.f = Math.min(62, 8 + age * 30); q.o = Math.min(1, age * 6) * cl((1.6 - T) / 0.8) * 0.5;
+    });
+  } else {
+    // (motes thrown up off the street in a ring that runs out with the roar)
+    for (let k = 0; k < A.motes.length; k++) cloud(fx, g, Math.round(48 / A.motes.length), glow(A.motes[k]), (i, T, q) => {
+      const j = i * 5 + k * 97, a = rs(j, 0, TAU), d = extent * rs(j + 1, 0.2, 1), t = T - d / extent * 0.55;
+      if (t < 0 || t > 1.5) return;
+      q.x = Math.sin(a) * d; q.z = Math.cos(a) * d; q.y = 0.6 + rs(j + 2, 5, 14) * t - 6 * t * t;
+      if (q.y < 0.3) return;
+      q.w = q.h = rs(j + 3, 0.6, 1.4); q.o = cl(1.5 - t) * 0.9;
+    });
+  }
+  dress(fx, g, move, extent, variant, world, true);
+  _live.push(fx.start());
+  if (_live.length > MAX_LIVE) _live.shift().dispose();
+  return true;
+}
 /** What every element's power adds to its own layers: its light on the street, a burn on the
  *  ground, and (an ultimate) the aftermath, as an effect of its own that outlives the power. */
 function dress(fx, g, move, extent, variant, world, stub) {
