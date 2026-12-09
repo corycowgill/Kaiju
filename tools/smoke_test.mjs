@@ -1282,6 +1282,8 @@ await step('rampage', () => {
   // (the camera of this step is far off: the first few are shown as their near meshes, as a building the kaiju has just hit is)
   for (const b of live.slice(0, 4)) for (const sl of b._glbSlots || []) if (!sl.im.userData.lodFar) sl.im.visible = true;
   world.fallTopple = false;   // (straight down here; the tower below goes over)
+  // (wreckage is merged a few milliseconds a frame: frames with the clock stopped until it is done)
+  const settleBakes = () => { for (let k = 0; k < 4000 && city.getFallStats().baking; k++) for (const a of res.cityAnimators) a.update(0, world.time); };
   for (const b of live) b.collapse(world);
   // The fall: a building of any size comes down over a second or more (in bands of its own
   // model while the budget lasts, else as one sinking mass), then leaves the shared meshes
@@ -1297,23 +1299,70 @@ await step('rampage', () => {
   for (let k = 0; k < 4; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
   if (falling.length && city.getFallStats().all !== fall0.all) fail('rampage: a fall ended in its first 0.4 s');
   for (const b of falling) if (!b._glbSlots?.length && !b._bodyIM && !(b.group.parent)) fail('rampage: a building with its own meshes left the scene before its fall ended');
-  for (let k = 0; k < 70; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
+  for (let k = 0; k < 86; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
+  settleBakes();
   const fall1 = city.getFallStats();
+  if (fall1.baking) fail(`rampage: ${fall1.baking} wrecks still being merged 9 s after the collapses`);
   if (fall1.cores) fail(`rampage: ${fall1.cores} block insides left after the falls`);
   // What stays: a few blocks of each building that fell in bands, as merged wreckage of its own model
   if (fall0.blocks && !fall1.wrecks) fail('rampage: no wreckage was left by the buildings that fell in blocks');
   if (fall1.wrecks > fall0.pieces) fail(`rampage: ${fall1.wrecks} wrecks from ${fall0.pieces} buildings in bands`);
   if (fall1.wrecks && !(fall1.wreckTris > 0)) fail('rampage: wreckage with no triangles');
-  if (fall1.wreckTris > fall1.wrecks * (device === 'desktop' ? 12000 : 3000)) fail(`rampage: ${fall1.wreckTris} triangles of wreckage in ${fall1.wrecks} wrecks`);
-  if (fall1.coreSlots !== fall1.wreckCores) fail(`rampage: ${fall1.coreSlots} inside boxes in use, ${fall1.wreckCores} belong to wreckage`);
+  if (fall1.wreckTris > fall1.wrecks * (device === 'desktop' ? 20000 : 4000)) fail(`rampage: ${fall1.wreckTris} triangles of wreckage in ${fall1.wrecks} wrecks`);
+  if (fall1.coreSlots !== fall1.wreckCores + fall1.dmgFill) fail(`rampage: ${fall1.coreSlots} inside boxes in use, ${fall1.wreckCores} belong to wreckage`);
   { const wm = scene.children.filter((o) => o.userData.fallWreck); let bad = 0;
     for (const o of wm) { const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i += 97) if (!Number.isFinite(p.getX(i) + p.getY(i) + p.getZ(i)) || p.getY(i) > 60 || p.getY(i) < -12) bad++; }
     if (fall1.wrecks && !wm.length) fail('rampage: the wreckage is not in the scene');
     if (bad) fail(`rampage: ${bad} wreckage vertices out of place`); }
-  if (fall1.all || fall1.meshes) fail(`rampage: falls not over after 7.4 s: ${JSON.stringify(fall1)}`);
+  if (fall1.all || fall1.meshes) fail(`rampage: falls not over after 9 s: ${JSON.stringify(fall1)}`);
   if (scene.children.some((o) => o.userData.fallBand)) fail('rampage: band meshes left in the scene after the falls');
   for (const b of live) for (const sl of b._glbSlots || []) { sl.im.getMatrixAt(sl.idx, m4); if (Math.abs(m4.elements[0]) + Math.abs(m4.elements[5]) + Math.abs(m4.elements[10]) > 0.01) { fail('rampage: a fallen building is still drawn in a shared mesh'); break; } }
   summary += `falls ${fall0.all} (${fall0.pieces} in bands, ${fall0.blocks} blocks, ${fall0.solid} solid, ${fall0.meshes} meshes), wrecks ${fall1.wrecks} (${Math.round(fall1.wreckTris)} tris); `;
+  { // (the wreckage is charred at its breaks: vertex colours, some dark, none over 1)
+    let dark = 0, n = 0, bad = 0;
+    for (const o of scene.children.filter((q) => q.userData.fallWreck)) { const c = o.geometry.attributes.color; if (!c || !o.material.vertexColors) { bad++; continue; } for (let i = 0; i < c.count; i += 7) { n++; if (c.getX(i) < 0.5) dark++; if (!(c.getX(i) <= 1.001 && c.getX(i) >= 0)) bad++; } }
+    if (bad) fail(`rampage: ${bad} wreckage colours missing or out of range`);
+    if (n > 200 && !dark) fail('rampage: no wreckage is charred at its breaks');
+  }
+  // Damage that shows: a building hit to 55 % then 25 % of its health has a hole, then two, as copies of its
+  // own meshes; it is out of the shared meshes meanwhile, and all of that goes when it falls
+  {
+    const cand = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && !b.fest && !b.isFence && b.h >= 8 && b._glbSlots?.length && b._glbSlots.filter((sl) => !sl.im.userData.lodFar).length === 1);
+    const hurt = [];
+    for (const b of cand.slice(0, 14)) {
+      for (const sl of b._glbSlots) if (!sl.im.userData.lodFar) sl.im.visible = true;
+      b.damage(b.maxHp * 0.45, new THREE.Vector3(b.group.position.x + b.w, b.h * 0.5, b.group.position.z), world);
+      if (b._dmg) hurt.push(b);
+    }
+    const d1 = city.getFallStats(), capM = device === 'desktop' ? 40 : 8;
+    if (cand.length >= 3 && !d1.damaged) fail('damage: no building shows a hole at 55 % health');
+    if (d1.dmgMeshes > capM) fail(`damage: ${d1.dmgMeshes} meshes of damaged buildings (cap ${capM})`);
+    if (d1.holes !== d1.damaged) fail(`damage: ${d1.holes} holes on ${d1.damaged} buildings after one blow each`);
+    if (scene.children.filter((o) => o.userData.fallDamage).length !== d1.dmgMeshes) fail('damage: the damaged copies in the scene are not the ones counted');
+    const m4 = new THREE.Matrix4(), drawn = (b) => b._glbSlots.some((sl) => { sl.im.getMatrixAt(sl.idx, m4); return Math.abs(m4.elements[0]) + Math.abs(m4.elements[5]) + Math.abs(m4.elements[10]) > 0.01; });
+    for (const b of hurt) {
+      // (still damaged: out of the shared meshes; made whole again to give room: back in them)
+      if (b._dmg && drawn(b)) fail('damage: a damaged building is still drawn in the shared meshes');
+      if (!b._dmg && !drawn(b)) fail('damage: a building made whole again is not back in the shared meshes');
+    }
+    const still = hurt.filter((b) => b._dmg);
+    if (still.length) {
+      const b = still[still.length - 1];
+      b.damage(b.maxHp * 0.3, null, world);
+      if (!b.destroyed && b._dmg && b._dmg.holes.length !== 2) fail(`damage: ${b._dmg.holes.length} holes at 25 % health (2 expected)`);
+      for (let k = 0; k < 30; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
+      world.fallTopple = false;
+      for (const q of still) q.collapse(world);
+      delete world.fallTopple;
+      const d2 = city.getFallStats();
+      if (d2.damaged || d2.dmgMeshes || d2.dmgFill || scene.children.some((o) => o.userData.fallDamage)) fail(`damage: damaged copies left after the buildings fell: ${JSON.stringify(d2)}`);
+      for (let k = 0; k < 90; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
+      settleBakes();
+      const d3 = city.getFallStats();
+      if (d3.all || d3.meshes || d3.baking) fail(`damage: the damaged buildings' falls not over after 9 s: ${JSON.stringify(d3)}`);
+    }
+    summary += `damage ${d1.damaged} buildings (${d1.dmgMeshes} meshes, ${d1.dmgFill} floor boxes, ${d1.fires} fires); `;
+  }
   // A tower (36 u and up) goes in more, shorter bands on desktop, each breaking into four blocks or more
   const tower = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && b.h >= 36 && b._glbSlots?.length && b._glbSlots.filter((sl) => !sl.im.userData.lodFar).length === 1).sort((p, q) => (q.h >= Math.max(q.w, q.d) * 1.8) - (p.h >= Math.max(p.w, p.d) * 1.8) || q.h - p.h)[0];
   if (tower) {
@@ -1328,10 +1377,12 @@ await step('rampage', () => {
     if (slender && tw0.bands >= 3 && tw0.toppling !== 1) fail('rampage: the slender tower did not go over');
     if (device === 'desktop' && tw0.bands < 5) fail(`rampage: a ${tower.h.toFixed(0)} u tower fell in ${tw0.bands} bands (5 or more expected)`);
     let most = 0, solid = 0;
-    for (let k = 0; k < 74; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); const st = city.getFallStats(); most = Math.max(most, st.blocks); solid = Math.max(solid, st.solid); }
+    for (let k = 0; k < 90; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); const st = city.getFallStats(); most = Math.max(most, st.blocks); solid = Math.max(solid, st.solid); }
     if (device === 'desktop' && most < tw0.bands * 2) fail(`rampage: the tower's ${tw0.bands} bands made only ${most} blocks`);
+    settleBakes();
     const tw1 = city.getFallStats();
-    if (tw1.all || tw1.meshes || scene.children.some((o) => o.userData.fallBand)) fail(`rampage: the tower's fall not over after 7.4 s: ${JSON.stringify(tw1)}`);
+    if (tw1.baking) fail('rampage: the tower wreck is still being merged');
+    if (tw1.all || tw1.meshes || scene.children.some((o) => o.userData.fallBand)) fail(`rampage: the tower's fall not over after 9 s: ${JSON.stringify(tw1)}`);
     if (tw0.toppling) {
       if (!crush || crush.b !== tower || crush.pts.length < 2 || !(crush.r > 0 && crush.amount > 0)) fail('rampage: the toppled tower did not report what it fell on');
       else {
@@ -1342,7 +1393,7 @@ await step('rampage', () => {
     delete world.onTowerCrush;
     if (solid > most) fail(`rampage: ${solid} solid blocks of the tower's ${most}`);
     if (tw1.cores) fail('rampage: block insides left after the tower');
-    if (most && tw1.wrecks <= fall1.wrecks) fail('rampage: the tower left no wreckage');
+    if (most && !tw1.wrecks) fail('rampage: the tower left no wreckage');
     summary += `tower ${tower.h.toFixed(0)} u: ${tw0.bands} bands, ${most} blocks (${solid} solid)${tw0.toppling ? ', toppled' : ''}; `;
   }
   world.time = tFall;

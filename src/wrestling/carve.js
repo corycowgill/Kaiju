@@ -80,6 +80,8 @@ const FRAG_MAIN = `
 		if ( uCarveMode > 1.5 ) { if ( c0 > 0.0 || c1 < 0.0 ) discard; ce = min( - c0, c1 ); }
 		else { ce = min( c0, c1 ); if ( ce < 0.0 ) discard; }
 		carveShade = 0.16 + 0.84 * smoothstep( 0.0, 5.5, ce + ( carveH( vCarveW.xz * 1.7 + vCarveW.y * 1.3 ) - 0.5 ) * 2.0 );
+		// (a wall seen from inside, where a material draws both sides: the dark of the building's interior)
+		if ( ! gl_FrontFacing ) carveShade *= 0.22;
 		// embers in the broken edge
 		carveEmber = uCarveGlow * smoothstep( 1.5, 0.0, ce ) * step( 0.55, carveH( vCarveW.xz * 2.3 + vCarveW.y * 3.1 ) );
 	}
@@ -272,6 +274,7 @@ export function createCarver(ctx, W) {
       ax: 0, az: 1, lean: 0, lean0: 0, lean1: 0, drop: 0, drop0: 0, drop1: 0, offX: 0, offZ: 0, dropU: 1, landed: true,
       smoke: 0, smokeT: 0, sx: b.x, sy: T.stump, sz: b.z, bitesAt: [], biteHalf: T.bite };
     if (!wd.slots.length) return null;
+    b._dmg?.drop();   // (city.js: holes broken into it by damage; the tear takes over how it is drawn)
     // out of the city's shared instanced meshes (near and far twins): from here on it is drawn as its own pieces
     for (const s of b._glbSlots) { s.im.setMatrixAt(s.idx, _zero); s.im.instanceMatrix.needsUpdate = true; }
     b._wound = wd;

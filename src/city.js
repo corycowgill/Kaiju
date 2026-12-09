@@ -21,7 +21,7 @@ import { buildTokyo as buildTokyoLevel, loadTokyoLayout, tokyoBuildingGLBs, toky
 import { TOKYO_DEBRIS_GLBS } from './levels/tokyoManifest.js';
 import { setArenaSite } from './levels/chicago_arena.js';
 import { carveUniforms, carveCloneMat, carveDepthMat } from './wrestling/carve.js';
-import { originalMatrix } from './online/buildings.js';
+import { originalMatrix, rememberBuilding } from './online/buildings.js';
 
 // Shared GLTFLoader instance — must be declared early because loadTreeTemplates()
 // and loadPedestrianTemplates() run at module-load time via top-level await in game.js.
@@ -1155,6 +1155,8 @@ export class Building {
       this.collapse(world);
       return this.maxHp; // score
     }
+    // A hole where it was hit, as it passes 60 % and 30 % (_damageHole)
+    if (world && (halfPct > 0.6 && nowPct <= 0.6 || halfPct > 0.3 && nowPct <= 0.3)) _damageHole(world, this, hitPoint);
     return amount;
   }
 
@@ -1167,6 +1169,7 @@ export class Building {
     // as one sinking mass), and only then leaves the scene (_startFall / _updateFalls).
     // null: it goes at once, as every building used to.
     const fall = world ? _startFall(world, this) : null;
+    if (this._dmg) _dropDamage(this, false);   // (its bands and blocks have its holes now)
     // Hide our slot in the global body InstancedMesh (deferred flush)
     if (!fall && this._bodyIM && this._bodyIndex >= 0) {
       this._bodyIM.setMatrixAt(this._bodyIndex, _zeroMatrix);
@@ -1449,20 +1452,34 @@ function _dropCores() {
 }
 /** The triangles of f's own meshes in world space, as they stood (once a fall; null: too many to be worth it). */
 function _fallTris(f) {
-  if (f.tris !== undefined) return f.tris;
+  if (f.tris === undefined) f.tris = _nearTris(f.near);
+  return f.tris;
+}
+function _nearTris(near) {
   let n = 0;
-  for (const s of f.near) { const g = s.im.geometry; n += (g.index ? g.index.count : g.attributes.position.count); }
-  if (n > 36000) return (f.tris = null);
+  for (const s of near) { const g = s.im.geometry; n += (g.index ? g.index.count : g.attributes.position.count); }
+  if (n > 36000) return null;
   const out = new Float32Array(n * 3);
   let o = 0;
-  for (const s of f.near) {
+  for (const s of near) {
     const g = s.im.geometry, pos = g.attributes.position, ix = g.index, cnt = ix ? ix.count : pos.count;
     for (let i = 0; i < cnt; i++) {
       _fV.fromBufferAttribute(pos, ix ? ix.getX(i) : i).applyMatrix4(s.m0);
       out[o++] = _fV.x; out[o++] = _fV.y; out[o++] = _fV.z;
     }
   }
-  return (f.tris = out);
+  return out;
+}
+/** Where the line z = c (alongX) or x = c crosses the outline: the places along it, in order. */
+function _crossings(segs, alongX, c) {
+  const out = [];
+  for (let i = 0; i < segs.length; i += 4) {
+    const a0 = alongX ? segs[i + 1] : segs[i], b0 = alongX ? segs[i + 3] : segs[i + 2];
+    if ((a0 > c) === (b0 > c)) continue;
+    const a1 = alongX ? segs[i] : segs[i + 1], b1 = alongX ? segs[i + 2] : segs[i + 3];
+    out.push(a1 + (c - a0) / (b0 - a0) * (b1 - a1));
+  }
+  return out.sort((p, q) => p - q);
 }
 /** The building's outline at height y: where its triangles cross that level, as plan segments (x, z, x, z ...). */
 function _outlineAt(tris, y) {
@@ -1503,12 +1520,12 @@ function _scanIn(segs, z, x0, x1) {
  *  the building's outline (at two levels of the band) lets it be, so a plan that is turned,
  *  round, notched or stepped back is filled in steps that stay within its walls.
  *  Returns [x0, x1, z0, z1, ...]. */
-function _coreRows(outA, outB, lo, hi) {
-  const out = [], cd = hi[2] - lo[2], R = THREE.MathUtils.clamp(Math.round(cd / 2.5), 2, 5), rd = cd / R;
+function _coreRows(outA, outB, lo, hi, fine = false) {
+  const out = [], cd = hi[2] - lo[2], R = fine ? THREE.MathUtils.clamp(Math.round(cd / 1.5), 2, 8) : THREE.MathUtils.clamp(Math.round(cd / 2.5), 2, 5), rd = cd / R;
   for (let r = 0; r < R; r++) {
     const z0 = lo[2] + r * rd, z1 = z0 + rd;
     let xa = lo[0], xb = hi[0], ok = true;
-    for (const segs of [outA, outB]) for (const u of [0.1, 0.5, 0.9]) {
+    for (const segs of [outA, outB]) for (const u of fine ? [0.25, 0.75] : [0.1, 0.5, 0.9]) {
       if (!ok) break;
       if (!_scanIn(segs, z0 + rd * u, xa, xb)) ok = false; else { xa = _iv[0]; xb = _iv[1]; }
     }
@@ -1517,7 +1534,7 @@ function _coreRows(outA, outB, lo, hi) {
   return out;
 }
 /** Falls in progress: { all, pieces (in bands), meshes (band meshes in the scene), bands (most in one fall), blocks } (tests). */
-export function getFallStats() { return { all: _falls.length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
+export function getFallStats() { return { all: _falls.length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, baking: _bakes.length, fading: _wrecks.filter((w) => w.fade >= 0).length, damaged: _dmgs.length, holes: _dmgs.reduce((n, d) => n + d.holes.length, 0), dmgMeshes: _dmgMeshes, dmgFill: _dmgs.reduce((n, d) => n + d.fill.length, 0), fires: _fires.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
 
 function _startFall(world, b) {
   if (!world.scene || typeof world.time !== 'number' || b.fest || b.isFence || b._wound || !(b.h >= 5) || _falls.length >= _FALL_MAX) return null;
@@ -1530,7 +1547,8 @@ function _startFall(world, b) {
   let ax = kp ? x - kp.x : NaN, az = kp ? z - kp.z : NaN;
   if (!Number.isFinite(ax) || !Number.isFinite(az) || !(ax || az)) { ax = rand(-1, 1); az = rand(-1, 1) || 1; }
   const al = Math.hypot(ax, az) || 1; ax /= al; az /= al;
-  const f = { b, scene: world.scene, x, z, w: b.w, d: b.d, h: b.h, t0: world.time, ax, az, slots, body, obj: real, bands: null, stage: 0, landed: false, done: false,
+  const dm = b._dmg || null;
+  const f = { b, scene: world.scene, world, holes: dm ? dm.holes : [], tris: dm && dm.tris ? dm.tris : undefined, x, z, w: b.w, d: b.d, h: b.h, t0: world.time, ax, az, slots, body, obj: real, bands: null, stage: 0, landed: false, done: false,
     color: b.debrisTint != null ? new THREE.Color(b.debrisTint) : _boxDebrisTint || b.body.material.color, tint: b.debrisTint ?? null, fest: false,
     lean: rand(0.14, 0.3) * (Math.random() < 0.85 ? 1 : -0.5), twist: rand(-0.16, 0.16),
     flat: THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16) };
@@ -1546,6 +1564,7 @@ function _startFall(world, b) {
       const y0 = b.h * i / K, y1 = b.h * (i + 1) / K, U = carveUniforms();
       U.uCarveMode.value = 2; U.uCarveGlow.value = 0.7;
       U.uCarveMin.value[0].set(-_FBIG, i ? y0 : -_FBIG, -_FBIG); U.uCarveMax.value[0].set(_FBIG, i < K - 1 ? y1 : _FBIG, _FBIG);
+      f.holes.forEach((h, j) => { U.uCarveMin.value[j + 1].copy(h.min); U.uCarveMax.value[j + 1].copy(h.max); });
       const band = { y0, y1, i, hgt: y1 - y0, meshes: [], depth: null, blocks: null, broke: false, wob: rand(-1, 1), slip: rand(-1, 1) * Math.min(2.5, Math.min(b.w, b.d) * 0.07) };
       for (const s of near) {
         let g = _fallVAO.get(s.im.geometry);
@@ -1610,7 +1629,8 @@ function _fallStage(world, f, i) {
     world.spawnSmokeColumn?.(at.clone(), Math.max(8, wide));
     world.shake(1.0 + f.size * 1.1, 0.6 + f.size * 0.4);
     world.onBuildingFell?.(f.b, f.size);
-    world.onTowerCrush?.(f.b, pts, wide * 0.55 + 2, 90 + f.h * 3);
+    _crushNow = true;
+    try { world.onTowerCrush?.(f.b, pts, wide * 0.55 + 2, 90 + f.h * 3); } finally { _crushNow = false; }
     return;
   }
   if (f.topple && i > 0) {
@@ -1716,6 +1736,7 @@ function _breakBand(world, f, band, M, lying = false) {
     U.uCarveMode.value = 2; U.uCarveGlow.value = 0.9;
     U.uCarveMin.value[0].set(ix ? x0 + ix * cw : -_FBIG, band.i ? band.y0 : -_FBIG, iz ? z0 + iz * cd : -_FBIG);
     U.uCarveMax.value[0].set(ix < nx - 1 ? x0 + (ix + 1) * cw : _FBIG, band.i < K - 1 ? band.y1 : _FBIG, iz < nz - 1 ? z0 + (iz + 1) * cd : _FBIG);
+    f.holes.forEach((h, j) => { U.uCarveMin.value[j + 1].copy(h.min); U.uCarveMax.value[j + 1].copy(h.max); });
     const c0 = new THREE.Vector3(x0 + (ix + 0.5) * cw, band.y0 + band.hgt / 2, z0 + (iz + 0.5) * cd);
     const pc = c0.clone().applyMatrix4(M);
     // (out from the middle of the building, and away from the blow; the higher bands are thrown wider)
@@ -1789,6 +1810,182 @@ function _moveBlocks(world, f, band, dt, sink) {
     if (k.cores.length && _core) { for (const c of k.cores) _core.im.setMatrixAt(c.slot, _fM.multiplyMatrices(_fM2, c.C0)); _core.im.instanceMatrix.needsUpdate = true; }
   }
 }
+// ---- Damage that shows before the fall. A building does not stand whole until the moment it
+// goes: as its health passes 60 % and 30 % a hole is broken into it where it was hit, on the
+// wall that faces the blow. It is the tear shader again: the building leaves the city's
+// shared instanced meshes and is drawn as one-instance copies of its own meshes that discard
+// what lies inside the holes' boxes (jogged, charred, glowing at the edge), and behind each
+// hole the bare floors show (boxes of the block insides' mesh, fitted within the walls). Some
+// holes burn. When it falls, its bands and blocks keep the holes. A few buildings at once;
+// the one hit longest ago is made whole again when another needs the room.
+const _DMG_MESHES = isMobile ? 8 : 40;   // meshes of damaged buildings standing at once
+const _dmgs = [];     // { b, slots, near, meshes, depth, U, holes, fill, tris, smokeT, drop }
+let _dmgMeshes = 0, _crushNow = false;
+function _damageHole(world, b, hit) {
+  if (!world.scene || typeof world.time !== 'number' || b.destroyed || b.fest || b.isFence || b.isBridge || b._wound || !(b.h >= 8) || !b._glbSlots || !b._glbSlots.length) return;
+  let d = b._dmg, fresh = false;
+  if (d && d.holes.length >= 2) return;
+  if (!d) {
+    const near = b._glbSlots.filter((s) => !s.im.userData.lodFar);
+    if (!near.length || near.length > 6 || near.length > _DMG_MESHES || !near.every((s) => s.im.visible !== false && s.im.parent)) return;
+    rememberBuilding(b);
+    const slots = b._glbSlots.map((s) => { const m0 = new THREE.Matrix4(); originalMatrix(b, s.im, s.idx, m0); return { im: s.im, idx: s.idx, m0 }; });
+    d = { b, slots, near: slots.filter((s) => !s.im.userData.lodFar), meshes: [], depth: null, U: carveUniforms(), holes: [], fill: [], tris: null, smokeT: 0, drop: () => _dropDamage(b, false) };
+    d.tris = _nearTris(d.near);
+    if (!d.tris) return;
+    fresh = true;
+  }
+  // Where: on the wall toward the blow (the hit itself, else the kaiju), at the height of the hit
+  const x = b.group.position.x, z = b.group.position.z, kp = world.kaijuPos;
+  let dx = hit ? hit.x - x : 0, dz = hit ? hit.z - z : 0;
+  if (Math.abs(dx) < 0.3 && Math.abs(dz) < 0.3 && kp && Number.isFinite(kp.x) && Number.isFinite(kp.z)) { dx = kp.x - x; dz = kp.z - z; }
+  if (!(Math.abs(dx) > 0.01 || Math.abs(dz) > 0.01)) { dx = rand(-1, 1); dz = rand(-1, 1) || 1; }
+  const onX = Math.abs(dx) / b.w > Math.abs(dz) / b.d, sign = (onX ? dx : dz) >= 0 ? 1 : -1, side = onX ? b.d : b.w;
+  const half = THREE.MathUtils.clamp(side * 0.2, 1.6, 3.8) * rand(0.8, 1.2), hh = THREE.MathUtils.clamp(b.h * 0.14, 1.6, 3.8) * rand(0.8, 1.2);
+  const room = Math.max(0, side / 2 - half * 0.7);
+  let cl = THREE.MathUtils.clamp((onX ? dz : dx) * 0.6 + rand(-1, 1) * side * 0.12, -room, room);
+  const yLo = hh + 0.8, yHi = Math.max(yLo, b.h * 0.88 - hh);
+  let cy = THREE.MathUtils.clamp(hit && hit.y > 1 && (Math.abs(hit.x - x) > 0.3 || Math.abs(hit.z - z) > 0.3) ? hit.y : b.h * rand(0.3, 0.6), yLo, yHi);
+  const prev = d.holes[0];
+  if (prev && prev.onX === onX && prev.sign === sign && Math.abs(cy - prev.cy) < (hh + prev.hh) * 0.9 && Math.abs(cl - prev.cl) < (half + prev.half) * 0.9) {
+    // (not on top of the first one: above or below it, or along the wall)
+    const up = prev.cy + prev.hh + hh + 1, dn = prev.cy - prev.hh - hh - 1;
+    if (up <= yHi) cy = up; else if (dn >= yLo) cy = dn; else cl = THREE.MathUtils.clamp(prev.cl + (prev.cl > 0 ? -1 : 1) * (prev.half + half + 1), -room, room);
+  }
+  // (the wall there: where the line in from the blow meets the building's outline. A tower on a
+  // wider base, or a plan that is not a block, may have no wall at that spot: try the middle, then lower)
+  let lc = 0, xs = [];
+  for (const [ty, tl] of [[cy, cl], [cy, 0], [Math.min(cy, Math.max(yLo, b.h * 0.25)), cl], [Math.min(cy, Math.max(yLo, b.h * 0.25)), 0]]) {
+    lc = (onX ? z : x) + tl; xs = _crossings(_outlineAt(d.tris, ty), onX, lc);
+    if (xs.length >= 2 && xs[xs.length - 1] - xs[0] > 1.5) { cy = ty; cl = tl; break; }
+    xs = [];
+  }
+  if (xs.length < 2) return;
+  const face = sign > 0 ? xs[xs.length - 1] : xs[0], depth = THREE.MathUtils.clamp((xs[xs.length - 1] - xs[0]) * 0.3, 1.5, 4.5);
+  const a0 = sign > 0 ? face - depth : face - 3, a1 = sign > 0 ? face + 3 : face + depth;
+  const hole = { cy, hh, cl, half, onX, sign, face,
+    min: onX ? new THREE.Vector3(a0, cy - hh, lc - half) : new THREE.Vector3(lc - half, cy - hh, a0),
+    max: onX ? new THREE.Vector3(a1, cy + hh, lc + half) : new THREE.Vector3(lc + half, cy + hh, a1) };
+  if (fresh) {
+    // (room for it: the building damaged longest ago is whole again)
+    while (_dmgs.length && _dmgMeshes + d.near.length > _DMG_MESHES) _dropDamage(_dmgs[0].b, true);
+    d.U.uCarveMode.value = 1; d.U.uCarveGlow.value = 0.85;
+    for (const s of d.near) {
+      let g = _fallVAO.get(s.im.geometry);
+      if (!g) _fallVAO.set(s.im.geometry, g = _ownVAO(s.im.geometry));
+      // (both sides of its walls: through a hole the far wall is seen from within, dark; see the tear shader)
+      const mat = carveCloneMat(s.im.material, d.U);
+      mat.side = THREE.DoubleSide;
+      const im = new THREE.InstancedMesh(g, mat, 1);
+      im.setMatrixAt(0, s.m0);
+      im.matrixAutoUpdate = false; im.userData.fallDamage = true;
+      im.receiveShadow = s.im.receiveShadow; im.castShadow = !isMobile && s.im.castShadow;
+      if (im.castShadow) im.customDepthMaterial = d.depth || (d.depth = carveDepthMat(d.U));
+      im.computeBoundingSphere();
+      world.scene.add(im);
+      d.meshes.push(im);
+      _dmgMeshes++;
+    }
+    for (const s of d.slots) { s.im.setMatrixAt(s.idx, _zeroMatrix); s.im.instanceMatrix.needsUpdate = true; }
+    b._dmg = d;
+    _dmgs.push(d);
+  }
+  const hi = d.holes.length;
+  d.holes.push(hole);
+  d.U.uCarveMin.value[hi].copy(hole.min); d.U.uCarveMax.value[hi].copy(hole.max);
+  // Behind it, the bare floors: boxes within the walls, a little wider than the hole (its edge is jogged)
+  const g = 1.5, lo = [hole.min.x - (onX ? 0 : g), Math.max(0.3, cy - hh - g), hole.min.z - (onX ? g : 0)], hiB = [hole.max.x + (onX ? 0 : g), Math.min(b.h * 0.97, cy + hh + g), hole.max.z + (onX ? g : 0)];
+  if (onX) { if (sign > 0) { lo[0] -= g; hiB[0] = face; } else { lo[0] = face; hiB[0] += g; } } else if (sign > 0) { lo[2] -= g; hiB[2] = face - 0.3; } else { lo[2] = face + 0.3; hiB[2] += g; }
+  const rows = _coreRows(_outlineAt(d.tris, Math.max(0.4, cy - hh * 0.5)), _outlineAt(d.tris, cy + hh * 0.5), lo, hiB, true), tint = _coreCol.copy(b.debrisTint != null ? _coreCol.set(b.debrisTint) : _coreWhite).lerp(_coreWhite, 0.55).multiplyScalar(0.8);
+  for (let r = 0; r < rows.length; r += 4) {
+    let xa = rows[r], xb = rows[r + 1];
+    if (xa > lo[0] + 0.02 || (onX && sign < 0)) xa += 0.28;
+    if (xb < hiB[0] - 0.02 || (onX && sign > 0)) xb -= 0.28;
+    if (xb - xa < 0.4) continue;
+    const slot = _coreSlot(world);
+    if (slot < 0) break;
+    _core.im.setMatrixAt(slot, _fM.makeTranslation((xa + xb) / 2, (lo[1] + hiB[1]) / 2, (rows[r + 2] + rows[r + 3]) / 2).multiply(_fM2.makeScale(xb - xa, hiB[1] - lo[1], rows[r + 3] - rows[r + 2])));
+    _core.im.setColorAt(slot, tint);
+    _core.im.instanceColor.needsUpdate = true; _core.im.instanceMatrix.needsUpdate = true;
+    d.fill.push(slot);
+  }
+  // The blow: sparks and a puff from the wall; a hole a falling tower made, and some others, catch fire
+  const mouth = onX ? new THREE.Vector3(face + sign * 0.4, cy, lc) : new THREE.Vector3(lc, cy, face + sign * 0.4);
+  world.spawnSparks?.(mouth.clone(), 8);
+  world.spawnSmoke?.(mouth.clone(), 1.2 + hh * 0.3);
+  hole.mouth = mouth;
+  if (_crushNow || Math.random() < 0.4) _addFire(world, mouth.x, cy - hh * 0.7, mouth.z, THREE.MathUtils.clamp(hh * 0.8, 1.2, 3.2), rand(9, 15), d);
+}
+/** b is no longer drawn as a damaged building (it fell, was torn, or made room): its copies
+ *  and the floors behind its holes go; restore: it stands whole in the shared meshes again. */
+function _dropDamage(b, restore) {
+  const d = b._dmg;
+  if (!d) return;
+  b._dmg = null;
+  const i = _dmgs.indexOf(d);
+  if (i >= 0) _dmgs.splice(i, 1);
+  for (const im of d.meshes) { im.parent && im.parent.remove(im); im.material.dispose(); im.dispose(); _dmgMeshes--; }
+  if (d.depth) d.depth.dispose();
+  if (_core && d.fill.length) { for (const slot of d.fill) { _core.im.setMatrixAt(slot, _zeroMatrix); _core.free.push(slot); } _core.im.instanceMatrix.needsUpdate = true; }
+  for (let k = _fires.length - 1; k >= 0; k--) if (_fires[k].owner === d) _fires.splice(k, 1);
+  if (restore) for (const s of d.slots) { s.im.setMatrixAt(s.idx, s.m0); s.im.instanceMatrix.needsUpdate = true; }
+}
+/** Holes smoke now and then while the building stands. */
+function _updateDamage(world, now) {
+  for (const d of _dmgs) {
+    if (now < d.smokeT && now > d.smokeT - 5) continue;
+    d.smokeT = now + rand(1.3, 2.2) * (_dmgs.length > 6 ? 1.6 : 1);
+    const h = d.holes[d.holes.length - 1];
+    if (h && h.mouth) world.spawnSmoke?.(_fV.copy(h.mouth).setY(h.cy + h.hh * 0.5).clone(), 0.9 + h.hh * 0.25);
+  }
+}
+
+// ---- Fire. Wreckage and some holes burn for a while: flames (all of them one instanced
+// mesh of two cones each, additive, so they glow at night), smoke now and then, embers.
+const _FIRE_MAX = isMobile ? 6 : 24;
+const _fires = [];   // { x, y, z, s, t0, t1, seed, smokeT, owner }
+let _fireIM = null;
+function _addFire(world, x, y, z, size, dur, owner = null) {
+  if (_fires.length >= _FIRE_MAX || typeof world.time !== 'number') return null;
+  const f = { x, y, z, s: size, t0: world.time, t1: world.time + dur, seed: rand(0, 100), smokeT: world.time + rand(0.2, 0.8), owner };
+  _fires.push(f);
+  return f;
+}
+function _dropFires() {
+  _fires.length = 0;
+  if (_fireIM) { _fireIM.parent && _fireIM.parent.remove(_fireIM); _fireIM.geometry.dispose(); _fireIM.material.dispose(); _fireIM.dispose(); _fireIM = null; }
+}
+const _fireOuter = new THREE.Color(1.0, 0.36, 0.06), _fireInner = new THREE.Color(1.0, 0.78, 0.25);
+function _updateFires(world, now) {
+  if (!_fires.length && !_fireIM) return;
+  if (_fireIM && _fireIM.parent !== world.scene) _dropFiresMesh();
+  if (!_fireIM && world.scene) {
+    const geo = new THREE.ConeGeometry(0.5, 1, 6, 1, true);
+    geo.translate(0, 0.5, 0);
+    _fireIM = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false, side: THREE.DoubleSide }), _FIRE_MAX * 2);
+    for (let i = 0; i < _FIRE_MAX * 2; i++) { _fireIM.setMatrixAt(i, _zeroMatrix); _fireIM.setColorAt(i, i & 1 ? _fireInner : _fireOuter); }
+    _fireIM.frustumCulled = false; _fireIM.matrixAutoUpdate = false; _fireIM.castShadow = false; _fireIM.receiveShadow = false; _fireIM.renderOrder = 5; _fireIM.userData.fallFire = true;
+    world.scene.add(_fireIM);
+  }
+  if (!_fireIM) return;
+  for (let i = _fires.length - 1; i >= 0; i--) if (now >= _fires[i].t1 || now < _fires[i].t0 - 0.01) _fires.splice(i, 1);
+  for (let i = 0; i < _FIRE_MAX; i++) {
+    const f = _fires[i];
+    if (!f) { _fireIM.setMatrixAt(i * 2, _zeroMatrix); _fireIM.setMatrixAt(i * 2 + 1, _zeroMatrix); continue; }
+    // (it catches, burns unevenly, and dies down)
+    const k = Math.min(1, (now - f.t0) / 0.6, (f.t1 - now) / 2.5), a = now * 9 + f.seed, w = f.s * k * (0.85 + 0.15 * Math.sin(a * 1.7)), h = f.s * k * (2.1 + 0.55 * Math.sin(a) + 0.3 * Math.sin(a * 2.3 + 1));
+    _fireIM.setMatrixAt(i * 2, _fM.makeTranslation(f.x + Math.sin(a * 0.7) * f.s * 0.08, f.y, f.z + Math.cos(a * 0.9) * f.s * 0.08).multiply(_fM2.makeScale(w, h, w)));
+    _fireIM.setMatrixAt(i * 2 + 1, _fM.makeTranslation(f.x, f.y, f.z).multiply(_fM2.makeScale(w * 0.5, h * 0.62, w * 0.5)));
+    if (now >= f.smokeT) {
+      f.smokeT = now + rand(0.55, 1.0) * (_fires.length > 10 ? 1.7 : 1);
+      world.spawnSmoke?.(new THREE.Vector3(f.x + rand(-0.3, 0.3) * f.s, f.y + h * 0.9, f.z + rand(-0.3, 0.3) * f.s), 0.8 + f.s * 0.35);
+      if (Math.random() < 0.3) world.spawnSparks?.(new THREE.Vector3(f.x, f.y + h * 0.5, f.z), 3);
+    }
+  }
+  _fireIM.instanceMatrix.needsUpdate = true;
+}
+function _dropFiresMesh() { const keep = _fires.splice(0); _dropFires(); _fires.push(...keep); }
+
 // ---- Wreckage that stays. A few blocks of each building that fell in bands do not sink away
 // with the rest: they bed a little into the rubble and stay for the rest of the round, so a
 // flattened district is still the buildings that stood there and a toppled tower lies along
@@ -1799,8 +1996,8 @@ function _moveBlocks(world, f, band, dt, sink) {
 const _WRECK_MAX = isMobile ? 10 : 70;             // buildings with wreckage lying at once
 const _WRECK_MESHES = isMobile ? 16 : 120;          // meshes (draws) of wreckage in all
 const _WRECK_BLOCKS = isMobile ? 4 : 12;           // blocks kept of one building
-const _WRECK_VERTS = isMobile ? 9000 : 36000;      // vertices of one building's wreckage
-const _wrecks = [];   // { meshes, cores: [slot, ...] }
+const _WRECK_VERTS = isMobile ? 12000 : 60000;     // vertices of one building's wreckage
+const _wrecks = [];   // { meshes, cores: [{ slot, m }, ...], fade: -1 | the time it began to sink away }
 function _pickKeepers(f) {
   if (!f.bands || !f.scene) return;
   // About half of them, taken band by band in turn (so a toppled tower's lie all along it), the solid ones first
@@ -1811,7 +2008,15 @@ function _pickKeepers(f) {
     if (ks.length) { per.push(ks); all += ks.length; }
   }
   let n = Math.min(all, _WRECK_BLOCKS, Math.max(2, Math.ceil(all * 0.5)));
-  for (let r = 0; n > 0 && r < 9; r++) for (const ks of per) if (n > 0 && ks[r]) { ks[r].keep = true; ks[r].keepSink = ks[r].rest * 0.3 + 0.15; n--; }
+  const kept = [];
+  for (let r = 0; n > 0 && r < 9; r++) for (const ks of per) if (n > 0 && ks[r]) { ks[r].keep = true; ks[r].keepSink = ks[r].rest * 0.3 + 0.15; kept.push(ks[r]); n--; }
+  // Some of it burns for a while: more of a tower's than of a shop's, less when the whole street is coming down
+  let fires = f.size >= 0.7 ? 3 : f.size >= 0.3 ? 2 : Math.random() < 0.5 ? 1 : 0;
+  if (_falls.length > 10) fires = Math.min(fires, 1);
+  for (let i = 0; i < kept.length && fires > 0; i += Math.max(1, Math.floor(kept.length / fires))) {
+    const k = kept[i];
+    if (_addFire(f.world, k.p.x + rand(-0.4, 0.4) * k.rest, Math.max(0.2, k.p.y - k.keepSink + k.rest * 0.4), k.p.z + rand(-0.4, 0.4) * k.rest, THREE.MathUtils.clamp(k.rest * 0.9, 1.2, 3.6), rand(12, 20))) fires--; else break;
+  }
 }
 const _wN = new THREE.Matrix3(), _wX = new THREE.Matrix4();
 /** Polygon `poly` (vertices of `st` floats, x y z first) cut to the half-space axis >= v (sign 1) or <= v (sign -1). */
@@ -1824,16 +2029,30 @@ function _clipPoly(poly, st, axis, sign, v) {
   }
   return out;
 }
-function _bakeWreck(f) {
-  const keep = [];
-  for (const band of f.bands) for (const k of band.blocks || []) if (k.keep) keep.push(k);
-  if (!keep.length || !f.scene) return;
-  const rec = { meshes: [], cores: [] };
-  let budget = _WRECK_VERTS;
+const _WRECK_CHAR = 1.3;   // u from a break over which the wreckage is charred
+const _wreckMats = new Map();   // a building material -> its copy that takes the wreckage's vertex colours (the char)
+const _wreckOff = carveUniforms();
+function _wreckMat(src) {
+  let m = _wreckMats.get(src);
+  if (!m) { m = carveCloneMat(src, _wreckOff); m.vertexColors = true; _wreckMats.set(src, m); }
+  return m;
+}
+const _bakes = [];   // { f, keep, gen }: wreckage being merged, a few milliseconds a frame
+function _freeBlock(k) {
+  for (const im of k.meshes) { im.parent && im.parent.remove(im); im.material.dispose(); im.dispose(); _fallMeshes--; }
+  k.meshes.length = 0;
+  if (_core && k.cores.length) { for (const c of k.cores) { _core.im.setMatrixAt(c.slot, _zeroMatrix); _core.free.push(c.slot); } _core.im.instanceMatrix.needsUpdate = true; }
+  k.cores.length = 0;
+}
+/** The kept blocks of f become its wreckage. A generator: it yields between slices of the work
+ *  (_runBakes gives it a few milliseconds a frame), and the live blocks stay drawn until it is done. */
+function* _bakeWreck(f, keep) {
+  const rec = { meshes: [], cores: [], fade: -1 };
+  let budget = _WRECK_VERTS, work = 0;
   for (const s of f.near) {
     const g = s.im.geometry, mat = s.im.material, pos = g.attributes.position, nor = g.attributes.normal, uv = g.attributes.uv, col = g.attributes.color, ix = g.index;
     if (Array.isArray(mat) || !pos || !nor) continue;
-    const ST = 8 + (col ? 3 : 0), cnt = ix ? ix.count : pos.count;
+    const ST = 11, cnt = ix ? ix.count : pos.count;
     // (every vertex as it stood: place, then normal / uv / colour as the model has them)
     const V = new Float32Array(pos.count * ST);
     for (let i = 0, o = 0; i < pos.count; i++, o += ST) {
@@ -1841,33 +2060,49 @@ function _bakeWreck(f) {
       V[o] = _fV.x; V[o + 1] = _fV.y; V[o + 2] = _fV.z;
       V[o + 3] = nor.getX(i); V[o + 4] = nor.getY(i); V[o + 5] = nor.getZ(i);
       if (uv) { V[o + 6] = uv.getX(i); V[o + 7] = uv.getY(i); }
-      if (col) { V[o + 8] = col.getX(i); V[o + 9] = col.getY(i); V[o + 10] = col.getZ(i); }
+      if (col) { V[o + 8] = col.getX(i); V[o + 9] = col.getY(i); V[o + 10] = col.getZ(i); } else V[o + 8] = V[o + 9] = V[o + 10] = 1;
     }
+    yield;
     const P = [], N = [], T = [], C = [];
     for (const k of keep) {
       // (where the block lies: its last transform, and the normals' with the instance's own)
       _wX.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y - k.keepSink, k.p.z).multiply(k.A);
-      _wN.getNormalMatrix(_fM2.multiplyMatrices(_wX, s.m0));
-      const lo = k.bmin, hi = k.bmax;
+      const X = _wX.clone(), NM = new THREE.Matrix3().getNormalMatrix(_fM2.multiplyMatrices(X, s.m0));
+      const lo = k.bmin, hi = k.bmax, cuts = [];   // (its finite sides: [axis, sign, at])
+      for (let ax = 0; ax < 3; ax++) { if (lo.getComponent(ax) > -_FBIG / 2) cuts.push([ax, 1, lo.getComponent(ax)]); if (hi.getComponent(ax) < _FBIG / 2) cuts.push([ax, -1, hi.getComponent(ax)]); }
       for (let i = 0; i < cnt && budget > 0; i += 3) {
+        if (++work % 600 === 0) yield;
         const a = (ix ? ix.getX(i) : i) * ST, b = (ix ? ix.getX(i + 1) : i + 1) * ST, c = (ix ? ix.getX(i + 2) : i + 2) * ST;
         if (Math.max(V[a], V[b], V[c]) < lo.x || Math.min(V[a], V[b], V[c]) > hi.x || Math.max(V[a + 1], V[b + 1], V[c + 1]) < lo.y || Math.min(V[a + 1], V[b + 1], V[c + 1]) > hi.y
           || Math.max(V[a + 2], V[b + 2], V[c + 2]) < lo.z || Math.min(V[a + 2], V[b + 2], V[c + 2]) > hi.z) continue;
         let poly = [];
         for (const v of [a, b, c]) for (let q = 0; q < ST; q++) poly.push(V[v + q]);
-        for (let ax = 0; ax < 3 && poly.length; ax++) {
-          const l = lo.getComponent(ax), h = hi.getComponent(ax);
-          if (l > -_FBIG / 2) poly = _clipPoly(poly, ST, ax, 1, l);
-          if (h < _FBIG / 2 && poly.length) poly = _clipPoly(poly, ST, ax, -1, h);
+        for (const [ax, sg, at] of cuts) { if (!poly.length) break; poly = _clipPoly(poly, ST, ax, sg, at); }
+        if (poly.length < 3 * ST) continue;
+        // Charred toward the breaks: the piece is split again a little within each, so the dark stays in that strip
+        let parts = [poly];
+        for (const [ax, sg, at] of cuts) {
+          const inner = at + sg * _WRECK_CHAR, next = [];
+          for (const q of parts) {
+            const deep = _clipPoly(q, ST, ax, sg, inner), rim = _clipPoly(q, ST, ax, -sg, inner);
+            if (deep.length >= 3 * ST) next.push(deep);
+            if (rim.length >= 3 * ST) next.push(rim);
+          }
+          parts = next;
         }
-        const m = poly.length / ST;
-        for (let q = 1; q + 1 < m; q++) for (const w of [0, q, q + 1]) {
-          const o = w * ST;
-          _fV.set(poly[o], poly[o + 1], poly[o + 2]).applyMatrix4(_wX); P.push(_fV.x, _fV.y, _fV.z);
-          _fV.set(poly[o + 3], poly[o + 4], poly[o + 5]).applyMatrix3(_wN).normalize(); N.push(_fV.x, _fV.y, _fV.z);
-          T.push(poly[o + 6], poly[o + 7]);
-          if (col) C.push(poly[o + 8], poly[o + 9], poly[o + 10]);
-          budget--;
+        for (const q of parts) {
+          const m = q.length / ST;
+          for (let j = 1; j + 1 < m; j++) for (const w of [0, j, j + 1]) {
+            const o = w * ST;
+            let d = _WRECK_CHAR;
+            for (const [ax, sg, at] of cuts) d = Math.min(d, (q[o + ax] - at) * sg);
+            const u = Math.max(0, d / _WRECK_CHAR), sh = 0.2 + 0.8 * u * u * (3 - 2 * u);
+            _fV.set(q[o], q[o + 1], q[o + 2]).applyMatrix4(X); P.push(_fV.x, _fV.y, _fV.z);
+            _fV.set(q[o + 3], q[o + 4], q[o + 5]).applyMatrix3(NM).normalize(); N.push(_fV.x, _fV.y, _fV.z);
+            T.push(q[o + 6], q[o + 7]);
+            C.push(q[o + 8] * sh, q[o + 9] * sh, q[o + 10] * sh);
+            budget--;
+          }
         }
       }
     }
@@ -1876,39 +2111,64 @@ function _bakeWreck(f) {
     geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
     geo.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute(T, 2));
-    if (col) geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
-    // (an instanced mesh of one, like the city's own: the same shader program, nothing to compile)
-    const im = new THREE.InstancedMesh(geo, mat, 1);
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
+    const im = new THREE.InstancedMesh(geo, _wreckMat(mat), 1);
     im.setMatrixAt(0, _fM2.identity());
     im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = s.im.receiveShadow; im.userData.fallWreck = true;
     im.computeBoundingSphere();
-    f.scene.add(im);
     rec.meshes.push(im);
+    yield;
+  }
+  // Done: the merged wreckage in, the live blocks out, in the same frame (their insides stay, where they lie)
+  for (const im of rec.meshes) f.scene.add(im);
+  for (const k of keep) {
+    if (rec.meshes.length && _core) {
+      _wX.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y - k.keepSink, k.p.z).multiply(k.A);
+      for (const c of k.cores) { const m = new THREE.Matrix4().multiplyMatrices(_wX, c.C0); _core.im.setMatrixAt(c.slot, m); rec.cores.push({ slot: c.slot, m }); }
+      _core.im.instanceMatrix.needsUpdate = true;
+      k.cores.length = 0;
+    }
+    _freeBlock(k);
   }
   if (!rec.meshes.length) return;
-  // (their insides stay with them, where they lie)
-  for (const k of keep) {
-    if (_core) { _wX.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y - k.keepSink, k.p.z).multiply(k.A); for (const c of k.cores) { _core.im.setMatrixAt(c.slot, _fM2.multiplyMatrices(_wX, c.C0)); rec.cores.push(c.slot); } _core.im.instanceMatrix.needsUpdate = true; }
-    k.cores.length = 0;
-  }
   _wrecks.push(rec);
-  while (_wrecks.length > 1 && (_wrecks.length > _WRECK_MAX || _wrecks.reduce((n, w) => n + w.meshes.length, 0) > _WRECK_MESHES)) _dropWreck(_wrecks.shift());
+  // (too much lying about: the oldest sinks away)
+  const live = _wrecks.filter((w) => w.fade < 0);
+  let meshes = live.reduce((n, w) => n + w.meshes.length, 0);
+  for (let i = 0; live.length - i > 1 && (live.length - i > _WRECK_MAX || meshes > _WRECK_MESHES); i++) { live[i].fade = typeof f.world.time === 'number' ? f.world.time : 0; meshes -= live[i].meshes.length; }
+}
+function _runBakes() {
+  if (!_bakes.length) return;
+  const t0 = performance.now();
+  const ms = _bakes.length > 4 ? 4 : 2.5;   // (a street of them waiting: a little more a frame)
+  while (_bakes.length && performance.now() - t0 < ms) if (_bakes[0].gen.next().done) _bakes.shift();
+}
+const _WRECK_FADE = 1.8;   // s an old wreck takes to sink away
+function _updateWrecks(now) {
+  for (let i = _wrecks.length - 1; i >= 0; i--) {
+    const w = _wrecks[i];
+    if (w.fade < 0) continue;
+    const u = (now - w.fade) / _WRECK_FADE;
+    if (u >= 1 || u < 0) { _dropWreck(w); _wrecks.splice(i, 1); continue; }
+    _fM.makeTranslation(0, -u * u * 9, 0);
+    for (const im of w.meshes) { im.matrix.copy(_fM); im.matrixWorld.copy(_fM); }
+    if (_core && w.cores.length) { for (const c of w.cores) _core.im.setMatrixAt(c.slot, _fM2.multiplyMatrices(_fM, c.m)); _core.im.instanceMatrix.needsUpdate = true; }
+  }
 }
 function _dropWreck(rec) {
   for (const im of rec.meshes) { im.parent && im.parent.remove(im); im.geometry.dispose(); im.dispose(); }
-  if (_core && rec.cores.length) { for (const slot of rec.cores) { _core.im.setMatrixAt(slot, _zeroMatrix); _core.free.push(slot); } _core.im.instanceMatrix.needsUpdate = true; }
+  if (_core && rec.cores.length) { for (const c of rec.cores) { _core.im.setMatrixAt(c.slot, _zeroMatrix); _core.free.push(c.slot); } _core.im.instanceMatrix.needsUpdate = true; }
 }
 function _endFall(f, inScene = true) {
   if (f.done) return;
   f.done = true;
-  if (f.bands && inScene) _bakeWreck(f);
+  // (the blocks that stay are handed to the merge; everything else goes now)
+  const keep = [];
+  if (f.bands && inScene && f.scene) for (const band of f.bands) if (band.blocks) { for (const k of band.blocks) if (k.keep) keep.push(k); band.blocks = band.blocks.filter((k) => !k.keep); }
+  if (keep.length) _bakes.push({ f, keep, gen: _bakeWreck(f, keep) });
   if (f.bands) for (const band of f.bands) {
     for (const im of band.meshes) { im.parent && im.parent.remove(im); im.material.dispose(); im.dispose(); _fallMeshes--; }
-    for (const k of band.blocks || []) {
-      for (const im of k.meshes) { im.parent && im.parent.remove(im); im.material.dispose(); im.dispose(); _fallMeshes--; }
-      if (_core) { for (const c of k.cores) { _core.im.setMatrixAt(c.slot, _zeroMatrix); _core.free.push(c.slot); } _core.im.instanceMatrix.needsUpdate = true; }
-      k.cores.length = 0;
-    }
+    for (const k of band.blocks || []) _freeBlock(k);
     if (band.depth) band.depth.dispose();
   } else if (inScene) {
     for (const sl of f.slots) { sl.im.setMatrixAt(sl.idx, _zeroMatrix); sl.im.instanceMatrix.needsUpdate = true; }
@@ -1929,13 +2189,22 @@ function _updateFalls(world) {
     if (!f.done) _updateFall(world, f, Math.max(0, now - f.t0));
     if (f.done) { _falls[i] = _falls[_falls.length - 1]; _falls.pop(); }
   }
+  _runBakes();
+  _updateWrecks(now);
+  _updateDamage(world, now);
+  _updateFires(world, now);
 }
 /** A new city: the old one's falls are dropped with it (their bands freed; its instances are gone already). */
 function _resetFalls() {
   for (const f of _falls) _endFall(f, false);
-  _falls.length = 0; _fallMeshes = 0; _fallVAO.clear();
+  for (const j of _bakes) for (const k of j.keep) _freeBlock(k);
+  _bakes.length = 0;
+  while (_dmgs.length) _dropDamage(_dmgs[0].b, false);
+  _falls.length = 0; _fallMeshes = 0; _dmgMeshes = 0; _fallVAO.clear();
   for (const rec of _wrecks) _dropWreck(rec);
-  _wrecks.length = 0; _dropCores();
+  _wrecks.length = 0; _dropCores(); _dropFires();
+  for (const m of _wreckMats.values()) m.dispose();
+  _wreckMats.clear();
 }
 
 // --------------- GLB building system ---------------

@@ -166,7 +166,23 @@ the round (`_bakeWreck`: when the fall ends, the building's triangles inside
 each kept block's box are cut out on the CPU and merged, one mesh per building
 mesh with the building's own shared material; up to 12 blocks a building, 70
 buildings and 120 meshes of wreckage on desktop, 4 / 10 / 16 on phones, the
-oldest going first). How long it takes,
+oldest sinking away first). The merge is a generator given 2.5 ms a frame
+(`_runBakes`), the live blocks staying drawn until it is done, and the wreckage
+is charred toward its breaks (vertex colours, on a copy of the material).
+
+**Damage shows before the fall.** As a building's health passes 60 % and 30 % a
+hole is broken into the wall that faces the blow (`_damageHole`): the building
+leaves the shared instanced meshes and is drawn as copies of its own meshes
+that discard what is inside the holes' boxes (the tear shader: jogged, charred,
+glowing edges), both sides of its walls so the far wall is seen dark from
+within, with boxes of bare floors fitted behind each hole. Its bands and blocks
+keep the holes when it falls. 40 meshes of damaged buildings at once on desktop,
+8 on phones; the one damaged longest ago is made whole again for room.
+
+**Fire.** Some holes (all of those a toppling tower makes in its neighbours)
+and a few blocks of each wreck burn for 10 to 20 s: two additive cones a fire,
+all in one instanced mesh (24 fires on desktop, 6 on phones), with smoke and
+embers (`_updateFires`). How long it takes,
 how much dust and debris, how big the chunks and the rubble pile, and how hard
 the camera shakes all follow the building's height and footprint; flying
 concrete takes the building's stone. A tower or landmark the player fells holds
