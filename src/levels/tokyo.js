@@ -1052,20 +1052,34 @@ export function buildTokyo(scene, world, opts, K) {
       for (let i = 0; i < n; i++) { const p = at((i + 0.5) * total / n); if ((overWater || !isWater(p.x, p.z)) && !inBridge(p.x, p.z)) segs.push({ ...p, t: -1 }); }
     }
     if (!segs.length) return null;
+    // Batched by 540 u tile (s.c the tile's mesh, s.j the slot in it): one mesh for the whole run was drawn
+    // entire, in the main pass and the shadow pass, wherever the camera looked
+    const tiles = new Map();
+    for (const s of segs) {
+      const key = Math.floor(s.x / 540) + ',' + Math.floor(s.z / 540);
+      if (!tiles.has(key)) tiles.set(key, { c: tiles.size, n: 0 });
+      const t = tiles.get(key); s.c = t.c; s.j = t.n++;
+    }
+    const counts = [...tiles.values()].map((t) => t.n);
+    const tiled = (geom, mat, each) => counts.map((n, c) => {
+      const im = new THREE.InstancedMesh(geom, mat, n);
+      for (const s of segs) if (s.c === c) each(im, s);
+      im.castShadow = true; im.receiveShadow = true;
+      im.computeBoundingSphere(); im.boundingSphere.radius += 6; // (a falling segment rolls and drops inside this)
+      scene.add(im);
+      return im;
+    });
     const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), v3 = new THREE.Vector3(), sc = new THREE.Vector3(), roll = new THREE.Quaternion(), zAx = new THREE.Vector3(0, 0, 1);
-    const run = { segs, y, im: null, k: 1, kz: 1, y0: 0 };
-    const pose = (s, i, k) => {
+    const run = { segs, y, ims: null, k: 1, kz: 1, y0: 0 };
+    const pose = (s, k, im = run.ims[s.c]) => {
       q.setFromAxisAngle(up, s.ry).multiply(roll.setFromAxisAngle(zAx, k * 0.5));
-      run.im.setMatrixAt(i, mtx.compose(v3.set(s.x, run.y0 - k * run.drop, s.z), q, sc.set(run.k * kx, run.k, run.k * run.kz)));
+      im.setMatrixAt(s.j, mtx.compose(v3.set(s.x, run.y0 - k * run.drop, s.z), q, sc.set(run.k * kx, run.k, run.k * run.kz)));
     };
     const set = (geom, mat, k, kz, y0, drop) => {
-      if (run.im) { scene.remove(run.im); run.im.dispose(); }
-      run.im = new THREE.InstancedMesh(geom, mat, segs.length);
+      for (const im of run.ims || []) { scene.remove(im); im.dispose(); }
       Object.assign(run, { k, kz, y0, drop });
-      segs.forEach((s, i) => pose(s, i, s.t < 0 ? 0 : 1));
-      run.im.castShadow = true; run.im.receiveShadow = true; run.im.frustumCulled = false;
-      run.im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      scene.add(run.im);
+      run.ims = tiled(geom, mat, (im, s) => pose(s, s.t < 0 ? 0 : 1, im));
+      for (const im of run.ims) im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     };
     run.pose = pose;
     // (the stand-in: a deck slab on a centre pier, one geometry)
@@ -1085,10 +1099,7 @@ export function buildTokyo(scene, world, opts, K) {
       set(seg.g, seg.mat, S, segLen / (kit.segM * S), (y - kit.topM * S), y * 0.8);
       // (the piers: a second instanced mesh, one under every segment; they stay standing when a segment falls)
       if (geoms[1]) {
-        const pim = new THREE.InstancedMesh(geoms[1].g, geoms[1].mat, segs.length);
-        segs.forEach((s, i) => pim.setMatrixAt(i, mtx.compose(v3.set(s.x, 0, s.z), q.setFromAxisAngle(up, s.ry), sc.set(S * kx, S * (y / (kit.topM * S)), S))));
-        pim.castShadow = true; pim.receiveShadow = true; pim.frustumCulled = false;
-        scene.add(pim);
+        tiled(geoms[1].g, geoms[1].mat, (im, s) => im.setMatrixAt(s.j, mtx.compose(v3.set(s.x, 0, s.z), q.setFromAxisAngle(up, s.ry), sc.set(S * kx, S * (y / (kit.topM * S)), S))));
       }
     });
     elevated.push(run);
@@ -1179,12 +1190,10 @@ export function buildTokyo(scene, world, opts, K) {
         const check = acc > 0.1;
         if (check) acc = 0;
         for (const run of elevated) {
-          let dirty = false;
-          run.segs.forEach((s, i) => {
+          for (const s of run.segs) {
             if (check && kp && s.t < 0 && Math.abs(kp.x - s.x) < 6 && Math.abs(kp.z - s.z) < 6 && Math.hypot(kp.x - s.x, kp.z - s.z) < 5.6) { s.t = 0; world.onCarDestroyed?.(); }
-            if (s.t >= 0 && s.t < RT) { s.t = Math.min(RT, s.t + dt); const k = s.t / RT; run.pose(s, i, k * k); dirty = true; }
-          });
-          if (dirty) run.im.instanceMatrix.needsUpdate = true;
+            if (s.t >= 0 && s.t < RT) { s.t = Math.min(RT, s.t + dt); const k = s.t / RT; run.pose(s, k * k); run.ims[s.c].instanceMatrix.needsUpdate = true; }
+          }
         }
         for (const tr of trains) {
           if (tr.fall >= 0) {

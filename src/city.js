@@ -3091,6 +3091,12 @@ let _bldgTile = BLDG_TILE;
 const _glbBuckets = new Map();
 function _buildGLBBuildingInstances(scene) {
   const lodPairs = [], farHeroes = [];
+  // { near, far } tiles whose far twin stands in for the near one in the
+  // shadow pass (game.js swaps them there): a 4,000-triangle rowhouse and its
+  // 200-triangle twin throw the same shadow. Single-sided materials only:
+  // their shadow is drawn from back faces, so the twin's small departures
+  // from the full model's lit walls cannot speckle them.
+  const shadowTwins = scene.userData.shadowTwins = [];
   for (const b of _glbBuckets.values()) {
     // Templates with a registered LOD1 twin get a far copy of the bucket;
     // the LOD controller shows exactly one of the pair (Tokyo has none)
@@ -3114,6 +3120,8 @@ function _buildGLBBuildingInstances(scene) {
       ims[1].visible = false;
       ims[1].userData.lodFar = true; // (wrestling/carve.js: a building's far twins are skipped when it is redrawn in pieces)
       lodPairs.push({ near: ims[0], far: ims[1], center: ims[0].boundingSphere.center });
+      const tris = (g) => (g.index ? g.index.count : g.attributes.position.count) / 3;
+      if (b.cast && !Array.isArray(b.material) && b.material.side === THREE.FrontSide && tris(geoms[1]) * 2 <= tris(geoms[0])) shadowTwins.push({ near: ims[0], far: ims[1], on: false });
     }
     const one = b.items.length === 1 && ims.length === 1 ? b.items[0] : null;
     if (one && one.building.farSlot && !one.building.destroyed && _farAtlasURL) farHeroes.push({ im: ims[0], geometry: b.geometry, matrix: one.matrix, building: one.building, material: b.material });

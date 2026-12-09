@@ -704,6 +704,24 @@ if (RP.shadows) {
   sun.shadow.camera.near = 1;   sun.shadow.camera.far = 290;
   sun.shadow.bias = -0.00015;
   sun.shadow.normalBias = .045;
+  // The shadow pass draws near buildings by their light twins
+  // (scene.userData.shadowTwins, city.js). three builds the main pass's draw
+  // list before the shadow pass and asks the light for its matrices as that
+  // pass starts, so visibility flipped here changes the shadow pass alone;
+  // it is put back when the render ends.
+  const updateMatrices = sun.shadow.updateMatrices;
+  sun.shadow.updateMatrices = function (light) {
+    for (const t of scene.userData.shadowTwins || []) {
+      if (!t.near.visible || t.far.visible || !t.near.castShadow) continue;
+      t.near.visible = false; t.far.visible = true; t.on = true;
+    }
+    updateMatrices.call(this, light);
+  };
+  const afterRender = scene.onAfterRender;
+  scene.onAfterRender = function (...args) {
+    for (const t of scene.userData.shadowTwins || []) if (t.on) { t.near.visible = true; t.far.visible = false; t.on = false; }
+    afterRender.apply(this, args);
+  };
 }
 scene.add(sun);
 const soldierShadowAnchor=new THREE.Object3D();scene.add(soldierShadowAnchor);
