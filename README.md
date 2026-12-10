@@ -95,6 +95,8 @@ Use a shared keyboard, P1 keyboard + P2 controller, or two standard controllers.
 | Sprint / signature modifier | Left Shift | Right Shift | LB |
 | Pause | Esc | Esc | Start |
 
+New to the Title Match? Pick **Training · learn the moves** in the PLAYERS list on the fighter screen: seventeen short lessons against a partner who will not fight back, from moving and striking through blocks, reversals, every grapple, powers and the finisher to the pin. Nothing in a training session is recorded.
+
 Grab a downed opponent: hold to pin, tap to pick up. In a lock-up, move and strike to choose a throw; grab performs a slam. Mash your own strike, grab or power buttons to escape a pin or hold. The in-game **CONTROLS** panel shows these bindings. Some keyboards limit simultaneous keys; a controller layout avoids that hardware limitation.
 
 P2 is a guest. The active P1 profile records local wins, losses, falls and the opponent separately from solo modes. Local matches do not advance solo trophies, high scores, challenges or championship campaigns. **Play Again** rematches the same setup.

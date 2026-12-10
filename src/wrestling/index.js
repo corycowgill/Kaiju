@@ -23,6 +23,7 @@ import { createSfx } from './sfx.js';
 import { createArena } from '../levels/chicago_arena.js';
 import { createSpots } from './spots.js';
 import { createCommentary } from './commentary.js';
+import { createTutorial } from './tutorial.js';
 import { bindWrestlingAchievements } from './achievements.js';
 import { bindTourMatch } from '../championshipTour.js';
 import { writeIntent } from '../online/protocol.js';
@@ -96,7 +97,8 @@ export function createWrestling(ctx, { online = null } = {}) {
   // Update order. Presentation modules come after the core so they see this frame's events.
   const core = [W.anims, W.match];
   W.booth = createCommentary(ctx, W); // the two announcers: captions + voice (commentary)
-  const show = [W.cam, W.hud, W.vfx, W.sfx, W.arena, W.spots, W.booth];
+  W.tutorial = createTutorial(ctx, W); // training sessions (ctx.tutorial): drives the partner, runs the lessons
+  const show = [W.cam, W.hud, W.vfx, W.sfx, W.arena, W.spots, W.booth, W.tutorial];
 
   // ---- QA: event log + state forcing (window.__qa.wr under ?debug) ----
   const log = { on: false, events: [], counts: {}, max: 4000 };
@@ -132,10 +134,10 @@ export function createWrestling(ctx, { online = null } = {}) {
       ctx.rules.oocRegen = false;
       W.running = true;
       W.input.start();
-      if (ctx.local?.enabled || online) W.ai.enabled = false; else W.ai.start();
+      if (ctx.local?.enabled || online || ctx.tutorial) W.ai.enabled = false; else W.ai.start();
       W.grapple.start(); W.anims.start();
       for (const m of show) if (!ctx.local?.enabled || m !== W.cam) m.start();
-      releaseAchievements = bindWrestlingAchievements(bus, ctx.achievements);
+      releaseAchievements = ctx.tutorial ? () => {} : bindWrestlingAchievements(bus, ctx.achievements);
       releaseTour = bindTourMatch(bus, ctx.tour);
       W.match.start(); // last: its opening events reach every listener
     },
@@ -143,7 +145,7 @@ export function createWrestling(ctx, { online = null } = {}) {
     update(dt, dtReal) {
       if (!W.running) return;
       if (ctx.local?.enabled) ctx.local.fillFighters(W);
-      else { W.input.update(dt); if(online) { const raw=online.consumeRemoteInput(); writeIntent(W.rival,W.player,raw,['fight','pin','finisher'].includes(W.match.state.phase)); W.input.ui.skip ||= raw.skip; } else W.ai.update(dt); }
+      else { W.input.update(dt); if(online) { const raw=online.consumeRemoteInput(); writeIntent(W.rival,W.player,raw,['fight','pin','finisher'].includes(W.match.state.phase)); W.input.ui.skip ||= raw.skip; } else if (ctx.tutorial) W.tutorial.drive(dt); else W.ai.update(dt); }
       W.spots.pre(dt);   // pick-ups and weapon swings read the intents before the fighters do
       W.grapple.update(dt);
       W.player.update(dt);

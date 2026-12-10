@@ -12,6 +12,7 @@
 // --settle <ms>    time in the run before the power / first shot         default 2500
 // --menu           screenshot the menu instead of starting a run
 // --click <css>    click this in the menu first (repeatable), e.g. --click "#lab-btn"
+// --mode <m>      the menu's MODE list (havoc | title | vs | lone); --players <p> its PLAYERS list (solo | local | tutorial)
 // --eval <js>      run this in the page before the first shot (window.__qa is there)
 // --size <WxH>     viewport                                              default 1280x720
 // --mobile         a phone-sized touch viewport (844x390)
@@ -105,6 +106,11 @@ try {
     await finish(0);
   }
   // The menu's own controls, as its code documents for QA: the kaiju's card, then the start button
+  // --mode / --players: the menu's MODE and PLAYERS lists, set before the run starts
+  await page.evaluate(([mode, players]) => {
+    const set = (id, v) => { const el = document.getElementById(id); if (v && el) { el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); } };
+    set('game-mode', mode); set('match-players', players);
+  }, [opt('mode', ''), opt('players', '')]);
   const started = await page.evaluate((key) => {
     const card = document.querySelector(`.monster-card[data-key="${key}"]`) || document.querySelector('.monster-card');
     if (!card) return 'no kaiju card';

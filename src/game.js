@@ -69,6 +69,7 @@ import { initLook, bindLook, setLookLevel, updateLook, buildLookMap, tagLookScen
 i18n.bindStorage(playerStorage);
 installLocalizationDOM(i18n);
 let localMatch = null;
+let tutorialRun = false; // a Title Match training session (PLAYERS: Training): wrestling/tutorial.js
 let onlineSession = null;
 let _onlineInputBlocked = false;
 const localSeatPoint = new THREE.Vector3();
@@ -2394,10 +2395,15 @@ function _syncDeployment() {
   const active = modePicker.value === 'lone';
   const vs = modePicker.value === 'vs';
   const title = modePicker.value === 'title';
+  // (training is the Title Match's: any other mode falls back to solo)
+  const trainOpt = playersPicker.querySelector('option[value="tutorial"]');
+  if (trainOpt) trainOpt.hidden = trainOpt.disabled = !title;
+  if (!title && playersPicker.value === 'tutorial') playersPicker.value = 'solo';
+  const training = title && playersPicker.value === 'tutorial';
   const local = (vs || title) && playersPicker.value === 'local';
   document.getElementById('menu').classList.toggle('local-setup', local);
   document.getElementById('match-players-label').hidden = !(vs || title);
-  document.getElementById('ai-level-label').hidden = !(title && !local);
+  document.getElementById('ai-level-label').hidden = !(title && !local && !training);
   document.getElementById('local-devices-label').hidden = !local;
   document.getElementById('local-menu-help').hidden = !local;
   document.querySelector('#vs-rival-label > span').textContent = local ? 'PLAYER 2 · 相手' : 'AI RIVAL · 相手';
@@ -2411,6 +2417,7 @@ function _syncDeployment() {
   document.getElementById('vs-menu-help').hidden = !vs;
   document.getElementById('title-menu-help').hidden = !title;
   if (title) document.getElementById('title-menu-help').textContent = `Best of three falls in a ring raised in the middle of ${LEVELS[selectedLevel].name === 'WASHINGTON DC' ? 'Washington DC' : LEVELS[selectedLevel].name.replace(/\B\w+/g, (w) => w.toLowerCase())}. Strike, grapple, whip your rival through the streets and pin for the three-count.`;
+  if (training) document.getElementById('title-menu-help').textContent = 'A training session with a partner who will not fight back. Seventeen short lessons: strikes, blocks, reversals, grapples, powers, the finisher and the pin. Nothing is recorded.';
   document.getElementById('lone-role-label').hidden = !active;
   document.getElementById('lone-menu-help').hidden = !active;
   document.getElementById('startBtn').textContent = active ? 'DEPLOY · LONE SOLDIER' : vs ? 'FIGHT · VS' : title ? 'RING THE BELL · TITLE MATCH' : 'UNLEASH HAVOC';
@@ -2520,7 +2527,7 @@ const MENU_PICK_KEY = 'kaijuMenuPick';
 function _saveMenuPick() {
   try {
     playerStorage.setItem(MENU_PICK_KEY, JSON.stringify({ mode: modePicker.value, monster: state.monsterKey,
-      rival: rivalPicker.value, aiLevel: aiLevelPicker.value, players: playersPicker.value, devices: devicesPicker.value, role: document.getElementById('lone-role').value }));
+      rival: rivalPicker.value, aiLevel: aiLevelPicker.value, players: playersPicker.value === 'tutorial' ? 'solo' : playersPicker.value, devices: devicesPicker.value, role: document.getElementById('lone-role').value }));
   } catch (e) { /* not persisted */ }
 }
 {
@@ -3505,7 +3512,7 @@ function restartInPlace(preserveOnline = false) {
   document.getElementById('gameover').classList.remove('hc-result');
   document.getElementById('hc-result').hidden = document.getElementById('hc-next-btn').hidden = true;
   if (tourRun) championshipTour.cancel(tourRun.ticket);
-  tourRun = null;
+  tourRun = null; tutorialRun = false;
   document.getElementById('gameover').classList.remove('tour-result', 'tour-champion');
   document.getElementById('tour-next-btn').hidden = true;
   achievements.endRun();
@@ -3634,6 +3641,7 @@ async function startGame(key) {
       strip.querySelector('[data-seat="1"]').textContent = localMatch.label(1);
       document.getElementById('local-connection').textContent = '';
     }
+    tutorialRun = !onlineSession && !tourRun && !challengeRun && modePicker.value === 'title' && playersPicker.value === 'tutorial';
     await _startGameInner(key);
     if (modePicker.value !== 'title' && !localMatch && !onlineSession) beginPlayerHistory();
     return true;
@@ -4006,7 +4014,7 @@ async function _startGameInner(key) {
   // falls back to a procedural ambient drone if no asset is present.
   audio.startMusic();
 
-  achievements.beginRun({ mode: (localMatch || onlineSession) ? null : gameMode === 'title' ? 'wrestling' : gameMode === 'havoc' ? 'havoc' : null,
+  achievements.beginRun({ mode: (localMatch || onlineSession || tutorialRun) ? null : gameMode === 'title' ? 'wrestling' : gameMode === 'havoc' ? 'havoc' : null,
     monster: key, level: world.level || selectedLevel });
   if (gameMode === 'lone') {
     const role = document.getElementById('lone-role').value;
@@ -4983,7 +4991,7 @@ function gameOver(victory, text) {
   else goEl.classList.remove('victory');
   audio.gameOver();
   audio.stopMusic();
-  const isNewHigh = !duel && !localMatch && !onlineSession && trySetHighScore(state.score);
+  const isNewHigh = !duel && !localMatch && !onlineSession && !tutorialRun && trySetHighScore(state.score);
   const newHighEl = document.getElementById('newHighScore');
   if (newHighEl) newHighEl.style.display = isNewHigh ? 'block' : 'none';
   const highScore = document.getElementById('goHighScore');
@@ -7929,10 +7937,11 @@ const _playerView = {
 // ---- ctx: the one object the wrestling modules get ----
 const ctx = {
   get local() { return localMatch; },
+  get tutorial() { return tutorialRun; }, // a training session: scripted partner, lessons, nothing recorded
   playerStorage,
   achievements: { wrestling(event, payload) {
     if (!onlineSession) achievements.wrestling(event, payload);
-    if (event === 'match:start') beginPlayerHistory();
+    if (event === 'match:start' && !tutorialRun) beginPlayerHistory();
     else if (event === 'match:won' || event === 'match:lost') playerHistory.finish(event === 'match:won' ? 'won' : 'lost', {
       seconds: payload.time, score: state.score, wave: state.wave,
       playerFalls: payload.playerFalls, rivalFalls: payload.rivalFalls,

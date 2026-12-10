@@ -43,7 +43,7 @@ const MOUSE = { M0: 'M8 1.5A6.5 6.5 0 0 0 1.5 8V9.5H8Z', M2: 'M8 1.5A6.5 6.5 0 0
 const DPAD = { DU: 'M8 1h6v7H8z', DD: 'M8 14h6v7H8z', DL: 'M1 8h7v6H1z', DR: 'M14 8h7v6h-7z' };
 const TOUCH_CLASS = { GRAB: 'grab', BLOCK: 'block', ULT: 'ult', SMASH: '' };
 /** HTML for one binding token (see BINDINGS in input.js). */
-function glyph(tok) {
+export function glyph(tok) {
   if (!tok) return '';
   if (MOUSE[tok]) return `<svg class="wr-g" viewBox="0 0 16 22" aria-label="${tok === 'M0' ? 'left' : 'right'} mouse button"><rect x="1.5" y="1.5" width="13" height="19" rx="6.5"/><path class="on" d="${MOUSE[tok]}"/></svg>`;
   if (tok === 'M1') return '<svg class="wr-g" viewBox="0 0 16 22" aria-label="middle mouse button"><rect x="1.5" y="1.5" width="13" height="19" rx="6.5"/><rect class="on" x="6.5" y="4" width="3" height="6" rx="1.5"/></svg>';
@@ -782,13 +782,14 @@ export function createHud(ctx, W) {
       if (!el) return;
       hideLayers();
       const P = W.player, R = W.rival;
-      el.go.classList.add('wr', victory ? 'wr-win' : 'wr-loss');
+      // (a training session is no title win: no belt, no DEFEND THE TITLE)
+      el.go.classList.add('wr', ctx.tutorial ? 'wr-train' : victory ? 'wr-win' : 'wr-loss');
       if (victory && el.defend && P && R) {
         const next = Object.keys(ctx.MONSTERS).find((k) => k !== P.key && k !== R.key);
         const sm = el.defend.querySelector('small');
         if (sm) sm.textContent = next ? `NEXT CHALLENGER · ${ctx.MONSTERS[next].name.toUpperCase()}` : '';
       }
-      if (el.again) el.again.textContent = ctx.local?.enabled ? 'CHANGE FIGHTERS' : victory ? 'RETIRE CHAMPION' : 'BACK TO THE LOCKER ROOM';
+      if (el.again) el.again.textContent = ctx.tutorial ? 'BACK TO THE MENU' : ctx.local?.enabled ? 'CHANGE FIGHTERS' : victory ? 'RETIRE CHAMPION' : 'BACK TO THE LOCKER ROOM';
     },
     dispose() {
       if (!el) return;

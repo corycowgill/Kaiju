@@ -189,6 +189,7 @@ export function createMatch(ctx, W) {
   function tuneRival() {
     const r = W.rival;
     if (ctx.local?.enabled || W.online) { s.difficulty = 0; r.atkMult = 1; return; }
+    if (ctx.tutorial) { s.difficulty = 0; r.atkMult = 0.3; return; } // (a training partner pulls its punches)
     // (the first title match ramps more gently fall to fall: it is where a new player learns the game)
     const first = s.defense === 0, k = first ? MATCH.firstRamp : 1;
     const L = AI_LEVELS[ctx.aiLevel] || AI_LEVELS.medium;
@@ -199,7 +200,7 @@ export function createMatch(ctx, W) {
   // ------------------------------------------------------------------ match / fall
   function beginMatch() {
     const p = W.player, r = W.rival;
-    s.bestOf = W.online ? W.online.room.mode === 'vs' ? 1 : 3 : ctx.local?.enabled ? ctx.local.versus ? 1 : 3 : ctx.tour?.bestOf || MATCH.bestOf;
+    s.bestOf = W.online ? W.online.room.mode === 'vs' ? 1 : 3 : ctx.local?.enabled ? ctx.local.versus ? 1 : 3 : ctx.tutorial ? 1 : ctx.tour?.bestOf || MATCH.bestOf;
     s.fall = 0; s.playerFalls = 0; s.rivalFalls = 0; s.time = 0; s.winner = ''; s.by = '';
     reported = false; picked = false; koT = 0; koRunT = -1; intState = 0;
     W.grapple.clear(); W.grapple.resetRopes();
@@ -374,7 +375,8 @@ export function createMatch(ctx, W) {
     e = bus.ev(name);
     e.by = by; e.playerFalls = s.playerFalls; e.rivalFalls = s.rivalFalls; e.time = s.time; e.defense = s.defense;
     bus.emit(name);
-    if (winner === 'player') {
+    if (ctx.tutorial) callout('TRAINING COMPLETE', 'result', 'player', `${W.player.name} · READY FOR THE TITLE MATCH`);
+    else if (winner === 'player') {
       ctx.addScore(Math.round(MATCH.scoreMatch * (1 + 0.5 * s.defense)));
       callout(s.defense > 0 ? 'AND STILL...' : 'AND NEW...', 'result', 'player', `${W.player.name} · CHICAGO HEAVYWEIGHT CHAMPION`);
     } else callout(s.defense > 0 ? 'AND NEW...' : 'AND STILL...', 'result', 'rival', `${W.rival.name} · CHICAGO HEAVYWEIGHT CHAMPION`);
@@ -675,7 +677,7 @@ export function createMatch(ctx, W) {
       if (s.phase === 'entrance') updateEntrance(dt);
       else if (s.phase === 'fight' || s.phase === 'pin' || s.phase === 'finisher') {
         s.time += dt; fallT += dt;
-        if (s.phase === 'fight' && !ctx.local?.enabled) { updateInterference(dt); if(!W.online)updateStall(dt); }
+        if (s.phase === 'fight' && !ctx.local?.enabled && !ctx.tutorial) { updateInterference(dt); if(!W.online)updateStall(dt); }
         updateKO(dt);
       } else if (s.phase === 'between' || s.phase === 'over') updateSeq(dt, dtReal);
       // Prompts and crowd heat a few times a second
@@ -698,7 +700,7 @@ export function createMatch(ctx, W) {
     },
     /** Title defense: the same run goes on against the other kaiju, harder. */
     defend() {
-      if (ctx.tour || ctx.local?.enabled || W.online) return false; // city progression is owned by the campaign board
+      if (ctx.tour || ctx.local?.enabled || W.online || ctx.tutorial) return false; // city progression is owned by the campaign board
       if (swapping || s.phase !== 'over' || s.winner !== 'player') return false;
       const keys = Object.keys(ctx.MONSTERS || {}).filter((k) => k !== W.player.key && k !== W.rival.key);
       const key = keys[0];
@@ -721,6 +723,10 @@ export function createMatch(ctx, W) {
     },
     /** Result-screen strings (game.js asks for these if the run ends some other way, e.g. __qa.gameOver). */
     gameOverText(victory) {
+      if (ctx.tutorial) {
+        const t = W.tutorial ? W.tutorial.state : { passed: 0, total: 0 };
+        return { title: 'TRAINING COMPLETE', subtitle: `${W.player.name} · READY FOR THE TITLE MATCH`, waveLabel: 'Lessons Passed', waveValue: `${t.passed} / ${t.total}`, keepPose: true };
+      }
       const falls = `${s.playerFalls} - ${s.rivalFalls}`;
       const def = s.defense > 0 ? ` · ${s.defense} TITLE DEFENSE${s.defense > 1 ? 'S' : ''}` : '';
       const r = victory

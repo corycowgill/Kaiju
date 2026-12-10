@@ -515,7 +515,7 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     fx: { dustBurst: noop, add: noop, waterImpact: never }, markShadowCaster: noop,
     ui: { popup: noop, message: noop, banner: noop, toast: noop, toastMini: noop, warnIndicator: noop, damageIndicator: noop },
     input: { keys: {}, held: never, pressed: never, released: never, moveX: 0, moveZ: 0, sprint: false, attack: false, wheel: 0, lookX: 0, lookY: 0, pointerLocked: false, registerTouchControl: noop, bindTouchButton: noop, pad: { connected: false, down: never, pressed: never, axis: () => 0, lt: 0, rt: 0, reserve: noop } },
-    aiLevel: 'medium', rules: { oocRegen: true, passiveRage: true }, addScore: noop, addRage: noop,
+    aiLevel: 'medium', tutorial: false, rules: { oocRegen: true, passiveRage: true }, addScore: noop, addRage: noop,
     gameOver: (victory, text) => { over = { victory, text }; },
     offerUpgrades: (cb) => { upgradesOffered++; if (cb) cb({}); }, // corner advice: picked at once
     military: { spawn: (k, n) => n, clear: noop, count: 0 },
@@ -842,6 +842,39 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     if (results.length !== 1 || results[0].playerFalls !== 3 || results[0].winner !== 'player') fail('tour: final result was not reported exactly once');
     if (wr.W.match.defend()) fail('tour: campaign accidentally entered exhibition title defense');
     wr.dispose(); ctx.tour = null;
+  }
+  // Training: a scripted partner instead of the AI, one fall, lessons passed by the game's own
+  // events, and the session ends as TRAINING COMPLETE without a title defense on offer.
+  {
+    const { LESSONS } = await imp('wrestling/tutorial.js');
+    ctx.tutorial = true; over = null;
+    wr.start({ rival: { key: 'mecha', cfg: MON.mecha, glb: kaijuGLB.mecha } });
+    const W = wr.W, T = W.tutorial, m = W.match.state;
+    const run = (n) => { for (let i = 0; i < n; i++) wr.update(1 / 60, 1 / 60); };
+    run(3);
+    if (!T.state.on || m.phase !== 'fight' || m.bestOf !== 1 || W.ai.enabled) fail('training: did not start as a one-fall session at the bell with the AI off');
+    if (W.rival.atkMult > 0.5 || T.state.id !== LESSONS[0].id) fail('training: partner not softened / first lesson not up');
+    // the block lesson: the partner walks in and swings; a held guard passes it
+    while (T.state.id !== 'block' && !T.state.complete) T.skip();
+    const at = T.state.index;
+    const heldWas = ctx.input.held;
+    ctx.input.held = (code) => code === 'KeyC'; // (the guard, held)
+    for (let i = 0; i < 60 * 30 && T.state.index === at; i++) wr.update(1 / 60, 1 / 60);
+    ctx.input.held = heldWas;
+    if (T.state.index === at || T.state.passed !== 1) fail(`training: three blocked strikes did not pass the block lesson (${T.state.count} counted)`);
+    if (W.player.hp < W.player.maxHp * 0.6) fail('training: the player was allowed to get hurt');
+    // the ground lessons put the partner on the mat
+    while (T.state.id !== 'ground' && !T.state.complete) T.skip();
+    run(60 * 4);
+    if (W.rival.state !== 'downed') fail(`training: the partner is ${W.rival.state}, not down, for the ground lesson`);
+    while (T.state.id !== 'pin' && !T.state.complete) T.skip();
+    for (let i = 0; i < 60 * 6 && !(W.rival.state === 'downed' && W.rival.falling <= 0); i++) wr.update(1 / 60, 1 / 60);
+    run(2); // (the lesson's own frame: the partner is spent before the cover)
+    if (!W.grapple.startPin(W.player, W.rival, false)) fail('training: could not cover the downed partner');
+    for (let i = 0; i < 60 * 30 && !over; i++) wr.update(1 / 60, 1 / 60);
+    if (!over || !over.victory || over.text?.title !== 'TRAINING COMPLETE' || !T.state.complete) fail(`training: the pin did not end the session as TRAINING COMPLETE (phase ${m.phase}, rival ${W.rival.state}, over ${JSON.stringify(over)}, complete ${T.state.complete})`);
+    if (W.match.defend()) fail('training: a title defense was offered after a training session');
+    wr.dispose(); ctx.tutorial = false;
   }
   // Both local seats use real combat and equal human rules, without the AI.
   {
