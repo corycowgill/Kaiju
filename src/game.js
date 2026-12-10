@@ -1019,6 +1019,7 @@ function hurtKaiju(amount) {
   const room = Math.max(0, limit - (state._dmgWindow || 0));
   if (dmg > room) dmg = room + (dmg - room) * 0.05;
   state._dmgWindow = (state._dmgWindow || 0) + dmg;
+  if (state.run) state.run.waveHurt = (state.run.waveHurt || 0) + dmg;
   state.hp -= dmg;
   state._lastHurtT = world.time;
   if (state.hp <= 0 && !state.gameOver) {
@@ -4395,7 +4396,7 @@ function startWave(n, reinforce = false) {
   state.inWave = true;
   const run = state.run, stage = threatStage(n);
   const spawn0 = world.enemies.length;
-  if (run && !reinforce) { run.waveT = 0; run.stragT = -1; run.reinforced = false; run.retreated = false; if (!run.bounty) run.bountyTried = false; }
+  if (run && !reinforce) { run.waveT = 0; run.waveHurt = 0; run.stragT = -1; run.reinforced = false; run.retreated = false; if (!run.bounty) run.bountyTried = false; }
   if (!reinforce) {
 
   // Wave objective: pick a random kind so each wave gives the player a
@@ -4570,6 +4571,12 @@ function startWave(n, reinforce = false) {
     for (const type of ['tank', 'heli', 'mech']) {
       const fresh = enemies.filter((e, i) => i >= spawn0 && e.type === type);
       for (const e of fresh.slice(0, Math.min(left, eliteCount(n, fresh.length)))) { _makeElite(e); left--; }
+    }
+    // A command tank (wave 3 on, two from wave 9): units near it reload faster until it is destroyed
+    if (!reinforce && n >= 3) {
+      const tanks = enemies.filter((e, i) => i >= spawn0 && e.type === 'tank' && !e.elite);
+      for (const e of tanks.slice(0, n >= 9 ? 2 : 1)) _makeCommander(e);
+      if (n === 3 && tanks.length) setTimeout(() => { if (!state.gameOver) toastMini('COMMAND TANK ON THE FIELD · GOLD MARKER · KILL IT FIRST', 'bad'); }, 3500);
     }
     run.spawned = reinforce ? run.spawned : enemies.length;
   }
@@ -8117,10 +8124,16 @@ function _wavesUpdate(dt = 0) {
     state.inWave = false;
     achievements.havoc('wave', state.wave);
     const retreated = state.run?.retreated; if (state.run) state.run.retreated = false;
+    // How the wave was fought (Havoc runs): fast, and without being hit much
+    const wr = state.run, wn = state.wave, boss = wn % 4 === 0;
+    const swift = !!wr && !retreated && wr.waveT <= 50 + wn * 9 + (boss ? 45 : 0);
+    const clean = !!wr && !retreated && (wr.waveHurt || 0) < state.maxHp * 0.1;
     setTimeout(() => {
       if (state.gameOver) return;
       state.score += 1000;
       state.hp = Math.min(state.maxHp, state.hp + 30);
+      if (swift) { state.score += 400 * wn; state.rage = Math.min(state.maxRage, state.rage + 20); toastMini(`SWIFT · +${400 * wn} · +20 RAGE`, 'good'); }
+      if (clean) { state.score += 600 * wn; state.hp = Math.min(state.maxHp, state.hp + 20); setTimeout(() => toastMini(`UNTOUCHED · +${600 * wn} · +20 HP`, 'good'), swift ? 900 : 0); }
       audio.waveClear();
       havocMeta.flush();
       _afterWave(state.wave);
@@ -8287,6 +8300,7 @@ function _havocRunUpdate(dt) {
     run.auraT = near ? 5 : 0.5;
     if (near) { world.spawnShockwave(kp.clone(), 0x7fe0ff, 48); damageInRadius(kp.clone(), 48, 70, true, false, 'aoe'); }
   }
+  _commandTanks(dt);
   _eliteAttacks(dt);
   // -- no hunting for the last few: they come to you, and then they run --
   const boss = state.boss && !state.boss.dead;
@@ -8360,6 +8374,47 @@ function _eliteAttacks(dt) {
       world.spawnMuzzleFlash(_elFrom, 0.8);
       e._eliteT = e.mk2 ? 6.5 : 6;
     } else e._eliteT = 1e9;
+  }
+}
+/** A command tank: gold marker, tougher, and it drives the units round it. */
+const CMD_MAT = new THREE.MeshBasicMaterial({ color: 0xffc83a, fog: false });
+const CMD_RANGE = 85;
+function _makeCommander(e) {
+  e.commander = true;
+  (state.run.cmds ||= []).push(e);
+  e.maxHp = Math.round(e.maxHp * 1.8); e.hp = e.maxHp;
+  e.root.scale.multiplyScalar(1.2);
+  const flag = new THREE.Mesh(ELITE_GEOM, CMD_MAT);
+  flag.position.y = 7; flag.scale.set(1.3, 2, 1.3);
+  e.root.add(flag);
+}
+// Units inside a live command tank's range tick their weapon cooldowns 60% faster. Destroying one
+// (not a retreat) stuns everything that was taking its orders and pays a bonus.
+const _cmds = [];
+function _commandTanks(dt) {
+  _cmds.length = 0;
+  const list = state.run.cmds;
+  if (!list || !list.length) return;
+  // (the run's own list: a destroyed unit leaves world.enemies before this runs)
+  for (let i = list.length - 1; i >= 0; i--) if (list[i]._cmdDone) list.splice(i, 1);
+  for (const e of list) {
+    if (!e.dead) { _cmds.push(e); e._cmdAt = e._cmdAt || new THREE.Vector3(); e._cmdAt.copy(e.root.position); continue; }
+    if (e._cmdDone) continue;
+    e._cmdDone = true;
+    if (!(e.hp <= 0 || e._crushed) || !e._cmdAt) continue;
+    for (const o of world.enemies) {
+      if (!o.dead && o.type !== 'boss' && Math.hypot(o.root.position.x - e._cmdAt.x, o.root.position.z - e._cmdAt.z) <= CMD_RANGE) o._stunT = Math.max(o._stunT || 0, 3);
+    }
+    world.spawnShockwave(e._cmdAt.clone().setY(1), 0xffc83a, CMD_RANGE * 0.6);
+    addScore(600); addRage(10);
+    havocCallout('COMMAND TANK DOWN', 'THEIR LINE BREAKS');
+  }
+  if (!_cmds.length) return;
+  for (const o of world.enemies) {
+    if (o.dead || o.commander || o._stunT > 0 || typeof o.cooldown !== 'number') continue;
+    for (const c of _cmds) {
+      if (Math.hypot(o.root.position.x - c.root.position.x, o.root.position.z - c.root.position.z) <= CMD_RANGE) { o.cooldown -= dt * 0.6; break; }
+    }
   }
 }
 /** Marks a spawned unit as an elite: tougher, bigger, flagged, and worth a drop. */

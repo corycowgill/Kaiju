@@ -417,7 +417,10 @@ it leaves behind; `src/game.js` wires it in (`_havocRunStart`, `_havocRunUpdate`
 diamond, timer): razing it in time pays score, full rage and a second upgrade pick.
 Upgrades include power modifiers (Aftershock, Paralyzing Roar, Chain Reaction,
 Devourer, Adrenal Glands) and each boss (waves 4, 8, 12) is followed by an
-evolution. Elites and reinforcements arrive at wave 4, and wave 12 is the
+evolution. Elites and reinforcements arrive at wave 4; from wave 3 a gold-marked command
+tank makes the units round it reload faster until it is destroyed, which stuns
+them. Clearing a wave fast (SWIFT) or nearly unhurt (UNTOUCHED) pays a bonus.
+Wave 12 is the
 finale: claim the city or go endless. The last few units of a wave close in and
 then retreat instead of being hunted. Runs bank DNA for the Evolution Lab (menu),
 which sells starting perks, and each city keeps a checklist of landmarks razed.
