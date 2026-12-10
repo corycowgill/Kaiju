@@ -158,8 +158,11 @@ const _o = new THREE.Object3D();
 _o.rotation.order = 'YXZ';
 /** Instanced solid pieces; fn poses _o per piece (scale 0 = hidden). mat.heat: the colour
  *  each piece glows at its foot (a second, additive mesh on the same poses). */
-function shards(fx, parent, shape, n, { heat = null, ...mat }, fn) {
+function shards(fx, parent, shape, n, { heat = null, tex = null, gain = 1, ...mat }, fn) {
   const k = count(n);
+  // (its surface tile, once loaded: the tile carries the colour, so the material only scales it)
+  const map = tex && flipTexture(`matter_${tex}_color`), normalMap = tex && flipTexture(`matter_${tex}_normal`);
+  if (map) { mat.map = map; mat.color = new THREE.Color().setScalar(gain); if (normalMap) { mat.normalMap = normalMap; mat.normalScale = new THREE.Vector2(1.4, 1.4); } }
   const mesh = new THREE.InstancedMesh(geo(shape), new THREE.MeshStandardMaterial({ ...mat, vertexColors: true }), k);
   let glowMesh = null;
   if (heat != null) {
@@ -237,7 +240,7 @@ const lightning = (world, a, b, color, life = 0.4, segs = 10) => {
 // (charge along +z from where the dash started). Lifetimes are the fx's.
 
 const MAGMA = { core: 0xfff1c0, hot: 0xffa040, magma: 0xff5a1e, deep: 0xb8200c, crust: 0x2b1d17, ash: 0x463a35 };
-const BASALT = { color: 0x5a4c46, roughness: 0.9, metalness: 0.05, emissive: 0xff4a12, emissiveIntensity: 0.012 };
+const BASALT = { tex: 'basalt', gain: 3.2, color: 0x5a4c46, roughness: 0.9, metalness: 0.05, emissive: 0xff4a12, emissiveIntensity: 0.012 };
 const BASALT_HOT = { ...BASALT, heat: 0xff5a1e };
 const cinder = {
   life: { beam: 1.7, impact: 2.6, roar: 3.0, charge: 2.4, ult: 4.4 },
@@ -561,7 +564,7 @@ const brine = {
 };
 
 const ICE = { core: 0xffffff, pale: 0xd9f1ff, blue: 0x73baff, deep: 0x2f6fd0, snow: 0xf2f8ff };
-const ICEMAT = { color: 0xcdeeff, roughness: 0.12, metalness: 0.1, emissive: 0x3d8fd8, emissiveIntensity: 0.12, heat: 0x2f6fd0 };
+const ICEMAT = { tex: 'ice', gain: 1, color: 0xcdeeff, roughness: 0.12, metalness: 0.1, emissive: 0x3d8fd8, emissiveIntensity: 0.12, heat: 0x2f6fd0 };
 const rime = {
   life: { beam: 2.8, impact: 2.8, roar: 3.2, charge: 3.0, ult: 4.8 },
   // ice spires out of the ground (in g's frame), each leaning out from (cx, cz)
@@ -678,7 +681,7 @@ const rime = {
 
 const PRISM = { violet: 0xbe62ff, pink: 0xff6ad5, cyan: 0x6ae8ff, white: 0xf6e2ff, deep: 0x7a2fd0 };
 const RAINBOW = [PRISM.violet, PRISM.pink, PRISM.cyan, PRISM.white, 0xffd36a];
-const AMETHYST = { color: 0x8a52d6, roughness: 0.18, metalness: 0.3, emissive: 0x7a2fd0, emissiveIntensity: 0.14, heat: 0xbe62ff };
+const AMETHYST = { tex: 'amethyst', gain: 1.5, color: 0x8a52d6, roughness: 0.18, metalness: 0.3, emissive: 0x7a2fd0, emissiveIntensity: 0.14, heat: 0xbe62ff };
 const vesp = {
   life: { beam: 1.1, impact: 2.0, roar: 2.4, charge: 1.3, ult: 3.8 },
   // scythe crescents, baked into one mesh per colour: each [r, span, roll, dx, dy, dz, upright]
@@ -799,8 +802,8 @@ const vesp = {
 };
 
 const WOOD = { leaf: 0xa4c653, glow: 0xe4ff8c, moss: 0x7aa233, spore: 0xd9ff7a, earth: 0x8c7454 };
-const ROOT = { color: 0x7a5a36, roughness: 0.95, metalness: 0, emissive: 0x3f7a12, emissiveIntensity: 0.05, heat: 0x8fd42a };
-const THORN = { color: 0x8a7040, roughness: 0.8, metalness: 0, emissive: 0x587a14, emissiveIntensity: 0.05 };
+const ROOT = { tex: 'bark', gain: 1.9, color: 0x7a5a36, roughness: 0.95, metalness: 0, emissive: 0x3f7a12, emissiveIntensity: 0.05, heat: 0x8fd42a };
+const THORN = { tex: 'bark', gain: 2.1, color: 0x8a7040, roughness: 0.8, metalness: 0, emissive: 0x587a14, emissiveIntensity: 0.05 };
 const thorn = {
   life: { beam: 1.6, impact: 2.8, roar: 3.4, charge: 2.8, ult: 4.8 },
   // roots heaved up out of the ground, curling outward, each with a thorn beside it
@@ -922,7 +925,7 @@ const thorn = {
 };
 
 const IRON = { pink: 0xff6589, hot: 0xffd0ac, copper: 0xefad72, spark: 0xffc27a, arc: 0xff8fc0 };
-const SCRAP = { color: 0xa39c94, roughness: 0.42, metalness: 0.85, emissive: 0x4a0c1c, emissiveIntensity: 0.12 };
+const SCRAP = { tex: 'iron', gain: 2.2, color: 0xa39c94, roughness: 0.42, metalness: 0.85, emissive: 0x4a0c1c, emissiveIntensity: 0.12 };
 const ferr = {
   life: { beam: 1.2, impact: 2.2, roar: 2.6, charge: 1.6, ult: 4.4 },
   sparks(fx, g, n, s, t0 = 0) {
@@ -1123,6 +1126,127 @@ const AFTER = {
   mecha: { light: 0xff8844, haze: 0x3c3836, hazeOp: 0.32, motes: [0xffb060, 0xff5a3a], rise: 4.5, size: 1.0, fires: 10, mark: true },
 };
 const AFTER_LIFE = 7.5;
+
+// ---- Ground marks -------------------------------------------------------------------------
+// What a power leaves on the street: its element's mark (assets/vfx/power_decal_*: RGB the
+// glowing pattern, A the stain under it), spreading out from the centre white-hot, cooling
+// to a low ember glow, then fading with its stain. One pooled quad each, one program.
+const DECALS = {
+  cindervault: { tex: 'cinder', stain: 0x0b0705, op: 0.9, hot: 3.2, ember: 0.3, cool: 4.5 },
+  brineveil: { tex: 'brine', stain: 0x08181c, op: 0.62, hot: 1.7, ember: 0.4, cool: 6 },
+  rimehorn: { tex: 'rime', stain: 0xb4cce0, op: 0.38, hot: 0.75, ember: 0.3, cool: 7 },
+  vesperax: { tex: 'vesp', stain: 0x10071a, op: 0.72, hot: 1.6, ember: 0.28, cool: 4 },
+  thornwake: { tex: 'thorn', stain: 0x161006, op: 0.8, hot: 1.5, ember: 0.6, cool: 8 },
+  ferrumaw: { tex: 'ferr', stain: 0x0d0b0c, op: 0.72, hot: 2.4, ember: 0.3, cool: 4 },
+  // (the three originals borrow a pattern, in their own colour)
+  gojira: { tex: 'cinder', tint: 0x7dff8c, stain: 0x070b06, op: 0.9, hot: 3, ember: 0.3, cool: 5 },
+  ghidorah: { tex: 'vesp', tint: 0x9fe8ff, stain: 0x080c12, op: 0.75, hot: 2.6, ember: 0.25, cool: 3.5 },
+  mecha: { tex: 'cinder', stain: 0x0b0705, op: 0.9, hot: 2.8, ember: 0.25, cool: 4 },
+};
+const DECAL_LIFE = 38, DECAL_FADE = 9, MAX_DECALS = isMobile ? 4 : 9;
+const _DECAL_VS = `
+varying vec2 vUv;
+#include <fog_pars_vertex>
+void main() {
+ vUv = uv;
+ vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+ gl_Position = projectionMatrix * mvPosition;
+ #include <fog_vertex>
+}`;
+const _DECAL_FS = `
+uniform sampler2D map; uniform vec3 stain; uniform vec3 tint; uniform float mono;
+uniform float reveal; uniform float glow; uniform float cool; uniform float stainOp; uniform float time;
+varying vec2 vUv;
+#include <fog_pars_fragment>
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p) {
+ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+ return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.0), f.x), f.y);
+}
+void main() {
+ vec2 p = vUv * 2.0 - 1.0;
+ float r = length(p);
+ vec4 t = texture2D(map, vUv);
+ // the mark spreads from the centre, its leading edge the hottest and a little ragged
+ float edge = reveal + (noise(p * 5.0) - 0.5) * 0.16;
+ float shown = 1.0 - smoothstep(edge - 0.1, edge, r);
+ float front = smoothstep(edge - 0.3, edge, r) * shown * step(reveal, 1.25);
+ float lum = max(t.r, max(t.g, t.b));
+ vec3 pattern = mix(t.rgb, tint * lum, mono);
+ // (it cools from the rim inward, and breathes while it does)
+ float breathe = 0.82 + 0.36 * noise(p * 7.0 + vec2(time * 0.7, -time * 0.45));
+ float heat = glow * mix(1.0, clamp(1.25 - r * 1.1, 0.0, 1.0), cool) * breathe * (1.0 + 2.5 * front);
+ float a = t.a * stainOp * shown;
+ vec3 rgb = stain * (0.75 + 0.5 * lum) * a + pattern * heat * shown;
+ #ifdef USE_FOG
+  #ifdef FOG_EXP2
+   float f = 1.0 - exp(-fogDensity * fogDensity * vFogDepth * vFogDepth);
+  #else
+   float f = smoothstep(fogNear, fogFar, vFogDepth);
+  #endif
+  rgb = mix(rgb, fogColor * a, f);
+ #endif
+ if (a < 0.003 && dot(rgb, vec3(1.0)) < 0.003) discard;
+ gl_FragColor = vec4(rgb, a);
+}`;
+const _decals = [];
+let _decalGeo = null, _decalNext = 0;
+function _decalMesh() {
+  if (!_decalGeo) { _decalGeo = new THREE.PlaneGeometry(2, 2); _decalGeo.rotateX(-PI / 2); _decalGeo.userData.keep = true; }
+  const mat = new THREE.ShaderMaterial({
+    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
+      map: { value: null }, stain: { value: new THREE.Color() }, tint: { value: new THREE.Color() }, mono: { value: 0 },
+      reveal: { value: 0 }, glow: { value: 0 }, cool: { value: 0 }, stainOp: { value: 0 }, time: { value: 0 },
+    }]),
+    vertexShader: _DECAL_VS, fragmentShader: _DECAL_FS, fog: true,
+    transparent: true, premultipliedAlpha: true, depthWrite: false, toneMapped: false,
+    polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5,
+  });
+  const mesh = new THREE.Mesh(_decalGeo, mat);
+  mesh.name = 'kaiju_power_decal'; mesh.renderOrder = -1; mesh.matrixAutoUpdate = false;
+  return mesh;
+}
+/** Lay variant's mark at pos, radius R (strength scales its glow and stain; spread is how
+ *  long it takes to reach its rim). Re-heats a fresh mark of the same kind under it instead. */
+function placePowerDecal(world, variant, pos, R, strength = 1, spread = 0.45) {
+  const D = DECALS[variant], map = D && flipTexture(`power_decal_${D.tex}`);
+  if (!map || !world?.scene || !(R > 1) || pos.y > 6) return null;
+  for (const d of _decals) {
+    if (!d.on || d.variant !== variant || d.age > DECAL_LIFE - DECAL_FADE) continue;
+    const dx = d.mesh.position.x - pos.x, dz = d.mesh.position.z - pos.z;
+    if (dx * dx + dz * dz < d.R * d.R * 0.3 && R < d.R * 1.5) { d.heatAge = 0; d.age = Math.min(d.age, d.spread); d.strength = Math.max(d.strength, strength); return d; }
+  }
+  let d = _decals.find((x) => !x.on);
+  if (!d && _decals.length < MAX_DECALS) { d = { mesh: _decalMesh(), on: false }; _decals.push(d); }
+  if (!d) d = _decals.reduce((a, b) => (a.age > b.age ? a : b));
+  const u = d.mesh.material.uniforms;
+  Object.assign(d, { on: true, variant, D, R, strength, spread, age: 0, heatAge: 0 });
+  u.map.value = map; u.stain.value.setHex(D.stain); u.tint.value.setHex(D.tint ?? 0xffffff); u.mono.value = D.tint != null ? 1 : 0;
+  // (stacked a hair apart so two marks over each other never fight for the same depth)
+  d.mesh.position.set(pos.x, 0.14 + (_decalNext++ % 16) * 0.006, pos.z);
+  d.mesh.rotation.y = rs(_decalNext * 7.1, 0, TAU);
+  d.mesh.scale.set(R, 1, R);
+  d.mesh.updateMatrix();
+  d.mesh.visible = true;
+  if (d.mesh.parent !== world.scene) world.scene.add(d.mesh);
+  _tickDecal(d, 0);
+  return d;
+}
+function _tickDecal(d, dt) {
+  d.age += dt; d.heatAge += dt;
+  if (d.age >= DECAL_LIFE) { d.on = false; d.mesh.visible = false; return; }
+  const u = d.mesh.material.uniforms, D = d.D, out = cl((DECAL_LIFE - d.age) / DECAL_FADE);
+  u.reveal.value = sm(d.age / d.spread) * 1.3;
+  u.glow.value = (D.ember + (D.hot - D.ember) * Math.exp(-d.heatAge / D.cool)) * d.strength * out;
+  u.cool.value = sm(d.heatAge / (D.cool * 1.6));
+  u.stainOp.value = D.op * Math.min(1, 0.55 + 0.45 * d.strength) * out;
+  u.time.value = d.age;
+}
+function _dropDecals() {
+  for (const d of _decals) { d.on = false; d.mesh.visible = false; d.mesh.parent && d.mesh.parent.remove(d.mesh); }
+}
+/** The live ground marks (tests, QA). */
+export function livePowerDecals() { return _decals.filter((d) => d.on); }
 /** The aftermath over radius R, starting t0 into fx (g at ground level). */
 function linger(fx, g, R, A, world, t0 = 0) {
   const r = Math.min(R, 110) * 0.6, end = t0 + AFTER_LIFE, live = (T) => env(T, t0, t0 + 1.2, end - 2.6, end);
@@ -1175,6 +1299,7 @@ export function spawnPowerAftermath(world, variant, pos, R, delay = 1.6) {
   const fx = new KaijuFx(world, root, delay + AFTER_LIFE);
   linger(fx, g, R, A, world, delay);
   flash(fx, world, g, 40, A.light, 520, Math.min(170, R * 1.2), 0, 0.12, 0.5, 1.8);
+  placePowerDecal(world, variant, p, Math.min(R, 110) * 0.62, 1, 0.9);
   _live.push(fx.start());
   if (_live.length > MAX_LIVE) _live.shift().dispose();
   return true;
@@ -1191,6 +1316,8 @@ export function spawnPowerAccent(world, variant, move, pos, extent) {
   root.name = `${variant}_${move}_accent`;
   root.add(g);
   const fx = new KaijuFx(world, root, move === 'roar' ? 2.2 : 1.6), s = extent / 16;
+  if (move === 'impact') placePowerDecal(world, variant, p, Math.max(6, Math.min(18, extent * 0.6)), 0.85, 0.3);
+  else placePowerDecal(world, variant, p, Math.min(extent, 90) * 0.5, 0.6, 0.7);
   if (move === 'impact') {
     for (let k = 0; k < A.motes.length; k++) cloud(fx, g, Math.round(26 / A.motes.length), glow(A.motes[k]), (i, T, q) => {
       const j = i * 5 + k * 97, t = Math.min(T, 1.3);
@@ -1230,6 +1357,10 @@ function dress(fx, g, move, extent, variant, world, stub) {
   else if (move === 'ult') flash(fx, world, g, 40, A.light, 520, Math.min(170, extent * 1.2), 0, 0.12, 0.6, 1.8);
   // (cindervault marks the ground itself)
   if (A.mark && variant !== 'cindervault' && (move === 'ult' || move === 'impact')) at(fx, 0.05, () => placeScorch(world, g.position, move === 'ult' ? 22 : Math.min(14, extent * 0.5)));
+  // its element's mark on the ground
+  if (move === 'ult') at(fx, 0.12, () => placePowerDecal(world, variant, g.position, Math.min(extent, 110) * 0.62, 1, 0.9));
+  else if (move === 'impact') at(fx, 0.04, () => placePowerDecal(world, variant, g.position, Math.max(6, Math.min(18, extent * 0.6)), 0.85, 0.3));
+  else if (move === 'roar') at(fx, 0.15, () => placePowerDecal(world, variant, g.position, Math.min(extent, 90) * 0.5, 0.6, 0.7));
   if (move === 'ult' && !stub) at(fx, fx.maxLife * 0.5, () => {
     const root = new THREE.Group(), g2 = group(g.position, null);
     root.name = `${variant}_after`;
@@ -1264,11 +1395,13 @@ export function updateKaijuPowers(dt) {
     fx.tick(dt);
     if (fx.dead) _live.splice(i, 1);
   }
+  for (const d of _decals) if (d.on) _tickDecal(d, dt);
 }
 /** Drop every live power (a level teardown). */
 export function resetKaijuPowers() {
   for (const fx of _live) if (!fx.dead) fx.dispose();
   _live.length = 0;
+  _dropDecals();
 }
 /** The live powers (tests, QA). */
 export function liveKaijuPowers() { return _live; }

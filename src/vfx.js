@@ -51,6 +51,8 @@ export function loadFlipbook(baseName) {
       tex.minFilter = THREE.LinearMipmapLinearFilter;
       tex.magFilter = THREE.LinearFilter;
       tex.anisotropy = QUALITY_PROFILE.anisotropy;
+      // (surface tiles for the kaiju powers' solid pieces: they repeat, and a normal map is data)
+      if (baseName.startsWith('matter_')) { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; if (baseName.endsWith('_normal')) tex.colorSpace = THREE.NoColorSpace; }
       resolve(tex);
     }, undefined, reject);
   });
@@ -65,7 +67,11 @@ export function loadFlipbook(baseName) {
 // available, so a missing file never breaks an effect.
 const FLIPBOOKS = ['explosion_fireball_8x8', 'smoke_plume_8x8', 'dust_burst_8x8', 'fire_loop_8x8', 'scorch_decal',
   // Grayscale-intensity sheets, tinted per monster with additive blending:
-  'energy_burst_8x8', 'impact_glow_decal', 'arc_strip_1x8'];
+  'energy_burst_8x8', 'impact_glow_decal', 'arc_strip_1x8',
+  // The kaiju powers' art (tools/build_power_textures.py): a ground mark per element
+  // (RGB its glow, A the stain it leaves) and surface tiles for the matter they throw up
+  ...['cinder', 'rime', 'brine', 'vesp', 'thorn', 'ferr'].map((n) => `power_decal_${n}`),
+  ...['basalt', 'ice', 'amethyst', 'bark', 'iron'].flatMap((n) => [`matter_${n}_color`, `matter_${n}_normal`])];
 const _flipTex = Object.create(null);
 
 // init kicks off the flipbook preloads; tick is still a no-op hook.
