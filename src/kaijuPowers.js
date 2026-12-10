@@ -357,13 +357,13 @@ const cinder = {
     cinder.spikes(fx, g, 12, R * 0.3, R * 0.95, 20, 0.05, 0.1, 2.1);
   },
   charge(fx, g, L) {
-    ribbon(fx, g, [[[-5, 6, -2], [-3, 6, L * 0.5], [0, 6, L]], [[0, 15, -2], [0, 15, L * 0.5], [0, 15, L]]], MAGMA.magma, 4.5, { rise: 0.22, hold: 0.15, fade: 0.45, op: 0.85 });
-    ribbon(fx, g, [[5, 9, -2], [3, 9, L * 0.5], [0, 9, L]], MAGMA.hot, 3, { rise: 0.22, hold: 0.15, fade: 0.45, op: 0.85 });
+    ribbon(fx, g, [[[-5, 6, -2], [-3, 6, L * 0.5], [0, 6, L]], [[0, 15, -2], [0, 15, L * 0.5], [0, 15, L]]], MAGMA.magma, 6, { rise: 0.22, hold: 0.4, fade: 0.6, op: 0.9 });
+    ribbon(fx, g, [[5, 9, -2], [3, 9, L * 0.5], [0, 9, L]], MAGMA.hot, 4, { rise: 0.22, hold: 0.4, fade: 0.6, op: 0.9 });
     // a molten scar where it ran
     cloud(fx, g, 16, fire(0xff6a20), (i, T, p, n) => {
       const z = ((i + 0.5) / n) * L, t0 = (z / L) * 0.22;
       p.x = Math.sin(i * 2.7) * 3; p.z = z; p.y = 1.2;
-      p.w = 7; p.h = 4; p.f = (T * 30 + i * 11) % 63; p.o = env(T, t0, t0 + 0.05, 1.3, 2.3) * 0.8;
+      p.w = 10; p.h = 6; p.f = (T * 30 + i * 11) % 63; p.o = env(T, t0, t0 + 0.05, 1.3, 2.3) * 0.9;
     });
     cloud(fx, g, 22, smoke(MAGMA.ash), (i, T, p, n) => {
       const z = ((i + 0.5) / n) * L, age = T - (z / L) * 0.22;
@@ -518,9 +518,9 @@ const brine = {
     for (let k = 0; k < 2; k++) {
       const pts = [];
       for (let i = 0; i <= 60; i++) { const u = i / 60, a = u * 8 + k * PI; pts.push([Math.sin(a) * 6, 9 + Math.cos(a) * 6, u * L]); }
-      ribbon(fx, g, pts, k ? SEA.lum : SEA.foam, 2.2, { rise: 0.24, hold: 0.25, fade: 0.5, op: 0.9 });
+      ribbon(fx, g, pts, k ? SEA.lum : SEA.foam, 3, { rise: 0.24, hold: 0.45, fade: 0.6, op: 0.95 });
     }
-    ribbon(fx, g, [[0, 9, 0], [0, 9, L]], SEA.teal, 6, { rise: 0.24, hold: 0.2, fade: 0.4, op: 0.5 });
+    ribbon(fx, g, [[0, 9, 0], [0, 9, L]], SEA.teal, 8, { rise: 0.24, hold: 0.4, fade: 0.5, op: 0.65 });
     // spray thrown off both sides of the wake
     cloud(fx, g, 34, smoke(SEA.foam, 0.9), (i, T, p, n) => {
       const z = ((i >> 1) / (n >> 1)) * L, age = T - (z / L) * 0.24, side = i % 2 ? 1 : -1;
@@ -532,7 +532,7 @@ const brine = {
       const z = (i / n) * L, age = T - (z / L) * 0.24;
       if (age < 0 || age > 1) return;
       arc(p, (i % 2 ? 1 : -1) * rs(i, 1.1, 2), rs(i, 6, 14), rs(i, 10, 18), 3, 30, age);
-      p.z += z; p.w = 0.6; p.h = 1.8; p.o = 1 - age;
+      p.z += z; p.w = 0.9; p.h = 2.6; p.o = 1 - age;
     });
   },
   ult(fx, g, R, world) {
@@ -655,8 +655,8 @@ const rime = {
       pts.push({ x: side * rs(i + 1, 6, 11), z, a: side * PI / 2, tilt: rs(i, 0.3, 0.6), w: h * 0.3, h, d: (z / L) * 0.22 });
     }
     rime.spires(fx, g, pts, { t1: 2.4, sink: 0.6 });
-    ribbon(fx, g, [[[-4, 7, -3], [-4, 7, L]], [[0, 17, -3], [0, 17, L]]], ICE.pale, 3, { rise: 0.22, hold: 0.15, fade: 0.4, op: 0.8 });
-    ribbon(fx, g, [[4, 12, -3], [4, 12, L]], ICE.blue, 3, { rise: 0.22, hold: 0.15, fade: 0.4, op: 0.8 });
+    ribbon(fx, g, [[[-4, 7, -3], [-4, 7, L]], [[0, 17, -3], [0, 17, L]]], ICE.pale, 4, { rise: 0.22, hold: 0.4, fade: 0.55, op: 0.9 });
+    ribbon(fx, g, [[4, 12, -3], [4, 12, L]], ICE.blue, 4, { rise: 0.22, hold: 0.4, fade: 0.55, op: 0.9 });
     cloud(fx, g, 30, smoke(ICE.snow, 0.6), (i, T, p, n) => {
       const z = (i / n) * L, age = T - (z / L) * 0.22, side = i % 2 ? 1 : -1;
       if (age < 0) return;
@@ -683,7 +683,7 @@ const PRISM = { violet: 0xbe62ff, pink: 0xff6ad5, cyan: 0x6ae8ff, white: 0xf6e2f
 const RAINBOW = [PRISM.violet, PRISM.pink, PRISM.cyan, PRISM.white, 0xffd36a];
 const AMETHYST = { tex: 'amethyst', gain: 1.5, color: 0x8a52d6, roughness: 0.18, metalness: 0.3, emissive: 0x7a2fd0, emissiveIntensity: 0.14, heat: 0xbe62ff };
 const vesp = {
-  life: { beam: 1.1, impact: 2.0, roar: 2.4, charge: 1.3, ult: 3.8 },
+  life: { beam: 1.2, impact: 2.0, roar: 2.4, charge: 1.4, ult: 3.8 },
   // scythe crescents, baked into one mesh per colour: each [r, span, roll, dx, dy, dz, upright]
   blades(fx, parent, list, c1, c2, o) {
     const outer = [], inner = [];
@@ -700,12 +700,12 @@ const vesp = {
     for (let i = 0; i < p.n; i++) p.tint(i, RAINBOW[i % RAINBOW.length]);
   },
   beam(fx, g, L) {
-    ribbon(fx, g, [[0, 0, 0], [0, 0, L]], PRISM.deep, 7, { rise: 0.06, hold: 0.32, fade: 0.35, op: 0.5 });
-    ribbon(fx, g, [[0, 0, 0], [0, 0, L]], PRISM.violet, 3, { rise: 0.06, hold: 0.32, fade: 0.3 });
-    ribbon(fx, g, [[0, 0, 0], [0, 0, L]], PRISM.white, 1.1, { rise: 0.05, hold: 0.3, fade: 0.25 });
+    ribbon(fx, g, [[0, 0, 0], [0, 0, L]], PRISM.deep, 9, { rise: 0.06, hold: 0.48, fade: 0.4, op: 0.6 });
+    ribbon(fx, g, [[0, 0, 0], [0, 0, L]], PRISM.violet, 4, { rise: 0.06, hold: 0.48, fade: 0.35 });
+    ribbon(fx, g, [[0, 0, 0], [0, 0, L]], PRISM.white, 1.6, { rise: 0.05, hold: 0.46, fade: 0.3 });
     // the light split into a fan of colours
-    ribbon(fx, g, [[[0, 0, 0], [-0.06 * L, -0.02 * L, L]], [[0, 0, 0], [0.06 * L, 0.02 * L, L]]], PRISM.pink, 1.3, { rise: 0.08, hold: 0.28, fade: 0.3, op: 0.85 });
-    ribbon(fx, g, [[0, 0, 0], [0, 0.035 * L, L]], PRISM.cyan, 1.3, { rise: 0.08, hold: 0.28, fade: 0.3, op: 0.85 });
+    ribbon(fx, g, [[[0, 0, 0], [-0.06 * L, -0.02 * L, L]], [[0, 0, 0], [0.06 * L, 0.02 * L, L]]], PRISM.pink, 1.8, { rise: 0.08, hold: 0.44, fade: 0.35, op: 0.9 });
+    ribbon(fx, g, [[0, 0, 0], [0, 0.035 * L, L]], PRISM.cyan, 1.8, { rise: 0.08, hold: 0.44, fade: 0.35, op: 0.9 });
     // three scythe crescents riding the beam, one behind the other
     const rider = new THREE.Group();
     g.add(rider);
@@ -714,7 +714,7 @@ const vesp = {
     vesp.glints(fx, g, 40, (i, T, p) => {
       const u = rs(i, 0, 1), a = i * 2.4;
       p.x = Math.sin(a) * rs(i, 1, 4) + u * L * (i % 3 - 1) * 0.04; p.y = Math.cos(a) * rs(i, 1, 4); p.z = u * L;
-      p.w = p.h = 1.2 * (0.4 + 0.6 * Math.abs(Math.sin(T * 30 + i))); p.o = env(T, u * 0.1, u * 0.1 + 0.03, 0.5, 0.9);
+      p.w = p.h = 1.8 * (0.4 + 0.6 * Math.abs(Math.sin(T * 30 + i))); p.o = env(T, u * 0.1, u * 0.1 + 0.03, 0.65, 1.05);
     });
   },
   impact(fx, g, e) {
@@ -770,15 +770,15 @@ const vesp = {
     });
   },
   charge(fx, g, L) {
-    ribbon(fx, g, [[[-3, 6, -4], [-3, 6, L]], [[3, 11, -4], [3, 11, L]]], PRISM.pink, 2.4, { rise: 0.16, hold: 0.1, fade: 0.35, op: 0.85 });
-    ribbon(fx, g, [[0, 16, -4], [0, 16, L]], PRISM.cyan, 2.4, { rise: 0.16, hold: 0.1, fade: 0.35, op: 0.85 });
+    ribbon(fx, g, [[[-3, 6, -4], [-3, 6, L]], [[3, 11, -4], [3, 11, L]]], PRISM.pink, 3.4, { rise: 0.16, hold: 0.35, fade: 0.5, op: 0.9 });
+    ribbon(fx, g, [[0, 16, -4], [0, 16, L]], PRISM.cyan, 3.4, { rise: 0.16, hold: 0.35, fade: 0.5, op: 0.9 });
     // an X slashed through the air at the end of the dash
-    vesp.blades(fx, g, [[16, 2.4, 0.75, 0, 14, L * 0.85, true], [16, 2.4, -0.75, 0, 14, L * 0.85, true]], PRISM.violet, PRISM.white, { t0: 0.12, rise: 0.08, hold: 0.25, fade: 0.35 });
+    vesp.blades(fx, g, [[16, 2.4, 0.75, 0, 14, L * 0.85, true], [16, 2.4, -0.75, 0, 14, L * 0.85, true]], PRISM.violet, PRISM.white, { t0: 0.12, rise: 0.08, hold: 0.4, fade: 0.45 });
     vesp.glints(fx, g, 30, (i, T, p, n) => {
       const z = (i / n) * L, age = T - (z / L) * 0.16;
       if (age < 0) return;
       p.x = Math.sin(i * 2.4) * (3 + age * 6); p.y = 3 + rs(i, 0, 16) + age * 3; p.z = z;
-      p.w = p.h = 1.2; p.o = cl(1 - age / 1);
+      p.w = p.h = 1.8; p.o = cl(1 - age / 1);
     });
   },
   ult(fx, g, R, world) {
@@ -842,8 +842,8 @@ const thorn = {
     });
   },
   beam(fx, g, L) {
-    ribbon(fx, g, [[0, 0, 0], [0, 0, L]], WOOD.moss, 8, { rise: 0.12, hold: 0.4, fade: 0.4, op: 0.5 });
-    ribbon(fx, g, [[[-2, 0, 0], [-0.07 * L, 0, L]], [[2, 0, 0], [0.07 * L, 0, L]], [[0, 1, 0], [0, 0.04 * L, L]]], WOOD.glow, 1.6, { rise: 0.12, hold: 0.35, fade: 0.3, op: 0.8 });
+    ribbon(fx, g, [[0, 0, 0], [0, 0, L]], WOOD.moss, 9, { rise: 0.12, hold: 0.55, fade: 0.45, op: 0.65 });
+    ribbon(fx, g, [[[-2, 0, 0], [-0.07 * L, 0, L]], [[2, 0, 0], [0.07 * L, 0, L]], [[0, 1, 0], [0, 0.04 * L, L]]], WOOD.glow, 2.2, { rise: 0.12, hold: 0.5, fade: 0.35, op: 0.9 });
     // a volley of thorns, fanned and staggered
     const N = 18, speed = 300;
     const tip = (i, T, out) => {
@@ -899,8 +899,8 @@ const thorn = {
       pts.push({ x: side * rs(i + 1, 6, 10), z, a: side * PI / 2 + rs(i, -0.4, 0.4), w: h * 0.42, h, d: (z / L) * 0.24 });
     }
     thorn.roots(fx, g, pts, 2.2);
-    ribbon(fx, g, [[[-4, 6, -3], [-4, 6, L]], [[0, 16, -3], [0, 16, L]]], WOOD.leaf, 2.6, { rise: 0.24, hold: 0.12, fade: 0.4, op: 0.75 });
-    ribbon(fx, g, [[4, 11, -3], [4, 11, L]], WOOD.glow, 2.6, { rise: 0.24, hold: 0.12, fade: 0.4, op: 0.75 });
+    ribbon(fx, g, [[[-4, 6, -3], [-4, 6, L]], [[0, 16, -3], [0, 16, L]]], WOOD.leaf, 3.6, { rise: 0.24, hold: 0.4, fade: 0.55, op: 0.9 });
+    ribbon(fx, g, [[4, 11, -3], [4, 11, L]], WOOD.glow, 3.6, { rise: 0.24, hold: 0.4, fade: 0.55, op: 0.9 });
     cloud(fx, g, 24, dust(0x8f7a58), (i, T, p, n) => {
       const z = (i / n) * L, age = T - (z / L) * 0.24;
       if (age < 0) return;
@@ -938,9 +938,9 @@ const ferr = {
     });
   },
   beam(fx, g, L, world, origin, dir) {
-    ribbon(fx, g, [[0, 0, 0], [0, 0, L]], IRON.pink, 7, { rise: 0.04, hold: 0.25, fade: 0.4, op: 0.55 });
-    ribbon(fx, g, [[0, 0, 0], [0, 0, L]], IRON.hot, 2.6, { rise: 0.035, hold: 0.22, fade: 0.3 });
-    ribbon(fx, g, [[0, 0, 0], [0, 0, L]], 0xffffff, 0.9, { rise: 0.03, hold: 0.2, fade: 0.2 });
+    ribbon(fx, g, [[0, 0, 0], [0, 0, L]], IRON.pink, 9, { rise: 0.04, hold: 0.4, fade: 0.5, op: 0.65 });
+    ribbon(fx, g, [[0, 0, 0], [0, 0, L]], IRON.hot, 3.4, { rise: 0.035, hold: 0.38, fade: 0.4 });
+    ribbon(fx, g, [[0, 0, 0], [0, 0, L]], 0xffffff, 1.4, { rise: 0.03, hold: 0.36, fade: 0.3 });
     // the rails: coil rings strung out along the shot, flashing in sequence
     const NR = 12, rings = [[], []];
     for (let k = 0; k < NR; k++) {
@@ -948,7 +948,7 @@ const ferr = {
       rings[k % 2].push(circlePts(20, r, 0).map(([x, , y]) => [x, y, z]));
     }
     for (let k = 0; k < 2; k++) {
-      const m = ribbon(fx, g, rings[k], k ? IRON.copper : IRON.pink, 1.1, { t0: k * 0.04, rise: 0.02, hold: 0.25, fade: 0.35, op: 0.95 });
+      const m = ribbon(fx, g, rings[k], k ? IRON.copper : IRON.pink, 1.6, { t0: k * 0.04, rise: 0.02, hold: 0.4, fade: 0.45, op: 0.95 });
       fx.layers.push((T) => { const sc = 1 + T * 2.5; m.scale.set(sc, sc, 1); });
     }
     // scrap slugs fired down the rail
@@ -962,7 +962,7 @@ const ferr = {
     cloud(fx, g, 36, glow(IRON.spark), (i, T, p) => {
       const u = rs(i, 0, 1), age = T - u * 0.06, t = Math.min(Math.max(0, age), 0.8), a = i * 2.399;
       p.x = Math.sin(a) * rs(i, 4, 14) * t; p.y = Math.cos(a) * rs(i, 4, 14) * t - 10 * t * t; p.z = u * L;
-      p.w = 0.3; p.h = 1.8; p.r = a; p.o = age < 0 ? 0 : cl(1 - age / 0.8);
+      p.w = 0.45; p.h = 2.6; p.r = a; p.o = age < 0 ? 0 : cl(1 - age / 0.8);
     });
     at(fx, 0.02, () => {
       _w.copy(dir).normalize();
@@ -1039,13 +1039,13 @@ const ferr = {
   charge(fx, g, L) {
     const pts = [];
     for (let i = 0; i <= 90; i++) { const u = i / 90, a = u * L * 0.3; pts.push([Math.sin(a) * 7, 8 + Math.cos(a) * 7, u * L]); }
-    ribbon(fx, g, pts, IRON.pink, 2.2, { rise: 0.2, hold: 0.2, fade: 0.45, op: 0.95 });
-    ribbon(fx, g, [[0, 8, -3], [0, 8, L]], IRON.hot, 5, { rise: 0.2, hold: 0.15, fade: 0.4, op: 0.5 });
+    ribbon(fx, g, pts, IRON.pink, 3, { rise: 0.2, hold: 0.45, fade: 0.55, op: 0.95 });
+    ribbon(fx, g, [[0, 8, -3], [0, 8, L]], IRON.hot, 7, { rise: 0.2, hold: 0.4, fade: 0.5, op: 0.65 });
     cloud(fx, g, 40, glow(IRON.spark), (i, T, p, n) => {
       const z = (i / n) * L, age = T - (z / L) * 0.2;
       if (age < 0 || age > 1) return;
       arc(p, (i % 2 ? 1 : -1) * rs(i, 1.2, 2.2), rs(i, 8, 18), rs(i, 6, 14), 1, 30, age);
-      p.z += z; p.w = 0.35; p.h = 2; p.r = i; p.o = 1 - age;
+      p.z += z; p.w = 0.5; p.h = 2.8; p.r = i; p.o = 1 - age;
     });
     shards(fx, g, 'plate', 10, SCRAP, (i, T, o, n) => {
       const z = (i / n) * L, age = T - (z / L) * 0.2;
@@ -1145,10 +1145,11 @@ const DECALS = {
 };
 const DECAL_LIFE = 38, DECAL_FADE = 9, MAX_DECALS = isMobile ? 4 : 9;
 const _DECAL_VS = `
-varying vec2 vUv;
+attribute float land;
+varying vec2 vUv; varying float vLand;
 #include <fog_pars_vertex>
 void main() {
- vUv = uv;
+ vUv = uv; vLand = land;
  vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
  gl_Position = projectionMatrix * mvPosition;
  #include <fog_vertex>
@@ -1156,7 +1157,7 @@ void main() {
 const _DECAL_FS = `
 uniform sampler2D map; uniform vec3 stain; uniform vec3 tint; uniform float mono;
 uniform float reveal; uniform float glow; uniform float cool; uniform float stainOp; uniform float time;
-varying vec2 vUv;
+varying vec2 vUv; varying float vLand;
 #include <fog_pars_fragment>
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -1169,7 +1170,8 @@ void main() {
  vec4 t = texture2D(map, vUv);
  // the mark spreads from the centre, its leading edge the hottest and a little ragged
  float edge = reveal + (noise(p * 5.0) - 0.5) * 0.16;
- float shown = 1.0 - smoothstep(edge - 0.1, edge, r);
+ // (nothing burns into open water: the mark stops at the shore)
+ float shown = (1.0 - smoothstep(edge - 0.1, edge, r)) * smoothstep(0.3, 0.7, vLand);
  float front = smoothstep(edge - 0.3, edge, r) * shown * step(reveal, 1.25);
  float lum = max(t.r, max(t.g, t.b));
  vec3 pattern = mix(t.rgb, tint * lum, mono);
@@ -1190,9 +1192,12 @@ void main() {
  gl_FragColor = vec4(rgb, a);
 }`;
 const _decals = [];
-let _decalGeo = null, _decalNext = 0;
+let _decalNext = 0;
+const DECAL_GRID = 14; // cells a side: each corner asks the level whether it is over water
 function _decalMesh() {
-  if (!_decalGeo) { _decalGeo = new THREE.PlaneGeometry(2, 2); _decalGeo.rotateX(-PI / 2); _decalGeo.userData.keep = true; }
+  // (a grid of its own per mark, for its shoreline)
+  const _decalGeo = new THREE.PlaneGeometry(2, 2, DECAL_GRID, DECAL_GRID); _decalGeo.rotateX(-PI / 2); _decalGeo.userData.keep = true;
+  _decalGeo.setAttribute('land', new THREE.BufferAttribute(new Float32Array(_decalGeo.attributes.position.count).fill(1), 1));
   const mat = new THREE.ShaderMaterial({
     uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
       map: { value: null }, stain: { value: new THREE.Color() }, tint: { value: new THREE.Color() }, mono: { value: 0 },
@@ -1216,6 +1221,9 @@ function placePowerDecal(world, variant, pos, R, strength = 1, spread = 0.45) {
     const dx = d.mesh.position.x - pos.x, dz = d.mesh.position.z - pos.z;
     if (dx * dx + dz * dz < d.R * d.R * 0.3 && R < d.R * 1.5) { d.heatAge = 0; d.age = Math.min(d.age, d.spread); d.strength = Math.max(d.strength, strength); return d; }
   }
+  // Where the mark would lie on water: none there, and none at all if little of it is on land
+  const yaw = rs(++_decalNext * 7.1, 0, TAU), wet = typeof world.isWater === 'function' ? world.isWater : null;
+  if (wet && wet(pos.x, pos.z) && _landShare(wet, pos, R, yaw, null) < 0.2) return null;
   let d = _decals.find((x) => !x.on);
   if (!d && _decals.length < MAX_DECALS) { d = { mesh: _decalMesh(), on: false }; _decals.push(d); }
   if (!d) d = _decals.reduce((a, b) => (a.age > b.age ? a : b));
@@ -1223,14 +1231,30 @@ function placePowerDecal(world, variant, pos, R, strength = 1, spread = 0.45) {
   Object.assign(d, { on: true, variant, D, R, strength, spread, age: 0, heatAge: 0 });
   u.map.value = map; u.stain.value.setHex(D.stain); u.tint.value.setHex(D.tint ?? 0xffffff); u.mono.value = D.tint != null ? 1 : 0;
   // (stacked a hair apart so two marks over each other never fight for the same depth)
-  d.mesh.position.set(pos.x, 0.14 + (_decalNext++ % 16) * 0.006, pos.z);
-  d.mesh.rotation.y = rs(_decalNext * 7.1, 0, TAU);
+  d.mesh.position.set(pos.x, 0.14 + (_decalNext % 16) * 0.006, pos.z);
+  d.mesh.rotation.y = yaw;
+  const land = d.mesh.geometry.attributes.land;
+  if (wet) _landShare(wet, pos, R, yaw, land); else land.array.fill(1);
+  land.needsUpdate = true;
   d.mesh.scale.set(R, 1, R);
   d.mesh.updateMatrix();
   d.mesh.visible = true;
   if (d.mesh.parent !== world.scene) world.scene.add(d.mesh);
   _tickDecal(d, 0);
   return d;
+}
+/** The share of a mark's grid (centre pos, radius R, turned yaw) that is on land; writes 1 / 0 per corner into attr when given. */
+function _landShare(wet, pos, R, yaw, attr) {
+  const n = DECAL_GRID + 1, c = Math.cos(yaw), s = Math.sin(yaw);
+  let dry = 0;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    // (the plane's own vertex order: x from -1 to 1 across a row, z from -1 to 1 down the rows; then turned about y)
+    const lx = (i / DECAL_GRID * 2 - 1) * R, lz = (j / DECAL_GRID * 2 - 1) * R;
+    const on = wet(pos.x + lx * c + lz * s, pos.z - lx * s + lz * c) ? 0 : 1;
+    dry += on;
+    if (attr) attr.array[j * n + i] = on;
+  }
+  return dry / (n * n);
 }
 function _tickDecal(d, dt) {
   d.age += dt; d.heatAge += dt;
@@ -1273,9 +1297,13 @@ function linger(fx, g, R, A, world, t0 = 0) {
     });
   }
   if (A.fires) {
+    const wet = typeof world?.isWater === 'function' ? world.isWater : null, doused = [];
     cloud(fx, g, A.fires, fire(A.motes[0]), (i, T, p) => {
       const a = rs(i + 11, 0, TAU), d = r * rs(i + 12, 0.12, 0.8), s = rs(i + 13, 4, 8), burn = rs(i + 14, 0.55, 1);
       p.x = Math.sin(a) * d; p.z = Math.cos(a) * d; p.y = s * 0.45;
+      // (no fire burns on open water)
+      if (doused[i] === undefined) doused[i] = !!(wet && wet(g.position.x + p.x, g.position.z + p.z));
+      if (doused[i]) return;
       p.w = s; p.h = s * 1.25; p.f = (T * 24 + i * 9) % 63;
       p.o = env(T, t0, t0 + 0.6, t0 + AFTER_LIFE * burn - 1.6, t0 + AFTER_LIFE * burn) * 0.8;
     });
@@ -1304,21 +1332,207 @@ export function spawnPowerAftermath(world, variant, pos, R, delay = 1.6) {
   if (_live.length > MAX_LIVE) _live.shift().dispose();
   return true;
 }
+// ---- the three original kaiju -------------------------------------------------------------
+// Their powers are built in game.js / vfx.js (the atomic breath, the forked lightning, the
+// plasma cannon, the missile barrage...). These are the layers those lack next to the six
+// elements': matter thrown up, weather, exhaust, a path left on the ground. Same toolkit, same
+// conventions: beam along +z from the mouth, charge along +z from where it started, the rest
+// centred at ground level.
+const circle = (r, y, a0, a1, n = 18) => Array.from({ length: n + 1 }, (_, k) => { const a = a0 + (a1 - a0) * (k / n); return [Math.sin(a) * r, y, Math.cos(a) * r]; });
+const helix = (L, r, turns, ph, n = 22, z0 = 0) => Array.from({ length: n + 1 }, (_, k) => { const u = k / n, a = ph + u * turns * TAU; return [Math.sin(a) * r, Math.cos(a) * r, z0 + u * (L - z0)]; });
+const ORIGINALS = {
+  gojira: {
+    // PRIMAL ROAR: the street splits and throws its dust and stone up in a ring
+    roar(fx, g, R) {
+      cinder.cracks(fx, g, 10, R * 0.8, 0.02, 3.4, 0xe6ffe0, 0x2aff6a);
+      const K = 10, ring = Array.from({ length: K }, (_, k) => ({ a: (k / K) * TAU + rs(k + 40, -0.3, 0.3), r: R * rs(k + 41, 0.3, 0.85) }));
+      cloud(fx, g, K * 4, dust(0x9a8468), (i, T, p) => {
+        const q = ring[i % K], j = Math.floor(i / K), age = T - 0.04 - (q.r / R) * 0.35 - j * 0.04;
+        if (age < 0) return;
+        p.x = Math.sin(q.a) * q.r; p.z = Math.cos(q.a) * q.r; p.y = 3 + j * 5 + age * 9;
+        p.w = p.h = 15 + j * 3 + age * 12; p.f = Math.min(62, age * 46); p.o = env(age, 0, 0.06, 0.8, 1.7) * 0.85;
+      });
+      shards(fx, g, 'rock', 16, BASALT, (i, T, o) => {
+        const q = ring[i % K], age = T - 0.05 - (q.r / R) * 0.35;
+        if (age < 0) return;
+        const t = Math.min(age, 1.5);
+        arc(o.position, q.a + rs(i, -0.5, 0.5), rs(i, 3, 10), rs(i + 9, 16, 30), 1, 34, t);
+        o.position.x += Math.sin(q.a) * q.r; o.position.z += Math.cos(q.a) * q.r;
+        o.rotation.set(T * 5 + i, T * 3 + i * 2, 0);
+        o.scale.setScalar(rs(i, 1.6, 3.4) * (1 - sm((T - 1.9) / 0.5)));
+      });
+    },
+    // TAIL SWEEP: the tail's arc behind it, in dust, stone and a green edge of light
+    charge(fx, g) {
+      const R = 24, a0 = PI * 0.5, a1 = PI * 1.5;
+      ribbon(fx, g, [circle(R, 5, a0, a1), circle(R - 3, 8, a0, a1)], 0x8cff9a, 6, { rise: 0.26, hold: 0.25, fade: 0.6, op: 0.95 });
+      ribbon(fx, g, circle(R - 1.5, 6.5, a0, a1), 0xf2fff0, 3, { rise: 0.26, hold: 0.2, fade: 0.5 });
+      cloud(fx, g, 26, dust(0x9a8468), (i, T, p, n) => {
+        const u = (i + 0.5) / n, a = a0 + (a1 - a0) * u, age = T - u * 0.26;
+        if (age < 0) return;
+        const r = R * rs(i, 0.75, 1.1) + age * 9;
+        p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 2.5 + age * 6;
+        p.w = p.h = 13 + age * 13; p.f = Math.min(62, age * 40); p.o = env(age, 0, 0.05, 0.8, 1.8) * 0.85;
+      });
+      shards(fx, g, 'rock', 14, BASALT, (i, T, o, n) => {
+        const u = (i + 0.5) / n, a = a0 + (a1 - a0) * u, age = T - u * 0.26;
+        if (age < 0) return;
+        const t = Math.min(age, 1.4), r = R + rs(i, 6, 24) * t;
+        o.position.set(Math.sin(a) * r, Math.max(0.5, 2 + rs(i + 3, 10, 22) * t - 17 * t * t), Math.cos(a) * r);
+        o.rotation.set(T * 6 + i, T * 4, 0);
+        o.scale.setScalar(rs(i, 1.4, 3) * (1 - sm((T - 1.7) / 0.4)));
+      });
+    },
+  },
+  ghidorah: {
+    // VOLT BEAM: two cores wound round each other inside the forks, shedding sparks
+    beam(fx, g, L) {
+      ribbon(fx, g, helix(L, 1.5, L / 34, 0), 0xf4ffff, 4, { rise: 0.07, hold: 0.45, fade: 0.5, energy: 1.6, scroll: 3 });
+      ribbon(fx, g, helix(L, 1.5, L / 34, PI), 0x5fe3ff, 3.4, { rise: 0.07, hold: 0.45, fade: 0.5, energy: 1.4, scroll: 3 });
+      cloud(fx, g, 34, glow(0xd2f8ff), (i, T, p, n) => {
+        const z = ((i + 0.5) / n) * L, age = T - 0.04 - (z / L) * 0.07, a = rs(i, 0, TAU);
+        if (age < 0) return;
+        const r = 1.5 + rs(i + 5, 5, 16) * age;
+        p.x = Math.sin(a) * r; p.y = Math.cos(a) * r - 9 * age * age; p.z = z + rs(i + 7, -3, 3);
+        p.w = p.h = rs(i + 9, 1, 2.2) * (0.6 + 0.4 * Math.sin(T * 40 + i)); p.o = cl(1 - age / 1.1);
+      });
+    },
+    // STORM CRY: a thunderhead turning overhead that strikes the ground around it, and its rain
+    roar(fx, g, R, world) {
+      const H = 46;
+      cloud(fx, g, 30, smoke(0xa8b8cc, 0.7), (i, T, p) => {
+        const a = i * 2.399 + T * 0.35, r = R * rs(i, 0.12, 0.72);
+        p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = H + rs(i + 3, -5, 6);
+        p.w = rs(i + 4, 30, 46); p.h = p.w * 0.62; p.f = 20 + ((T * 6 + i * 7) % 30); p.o = env(T, 0, 0.3, 1.9, 2.8) * 0.9;
+      });
+      cloud(fx, g, 8, glow(0xcfefff), (i, T, p) => {
+        // (the cloud lit from inside as each strike goes)
+        const a = i * 2.399, r = R * rs(i + 20, 0.1, 0.55), k = Math.max(0, Math.sin(T * 9 + i * 2.1));
+        p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = H - 2; p.w = p.h = 36; p.o = env(T, 0.1, 0.3, 1.8, 2.4) * k * k * 0.5;
+      });
+      const strikes = isMobile ? 4 : 7;
+      for (let k = 0; k < strikes; k++) {
+        const a = rs(k + 60, 0, TAU), r = R * rs(k + 61, 0.25, 0.9), t0 = 0.12 + (k / strikes) * 1.45;
+        const x = Math.sin(a) * r, z = Math.cos(a) * r;
+        at(fx, t0, () => lightning(world, new THREE.Vector3(x * 0.6, H - 4, z * 0.6).add(g.position), new THREE.Vector3(x, 0.6, z).add(g.position), 0xbff2ff, 0.3, 9));
+        cloud(fx, g, 7, glow(0xeaffff), (i, T, p) => {
+          const age = T - t0;
+          if (age < 0 || age > 0.7) return;
+          arc(p, rs(i + k * 9, 0, TAU), rs(i + k, 6, 16), rs(i + k * 3, 8, 18), 0.6, 40, age);
+          p.x += x; p.z += z; p.w = p.h = rs(i, 1.4, 2.8); p.o = cl(1 - age / 0.7);
+        });
+      }
+      cloud(fx, g, 44, glow(0x9fd8ff), (i, T, p) => {
+        const a = rs(i + 80, 0, TAU), r = R * 0.8 * Math.sqrt(rs(i + 81, 0.02, 1)), u = (T * 1.5 + rs(i + 82, 0, 1)) % 1;
+        p.x = Math.sin(a) * r + u * 3; p.z = Math.cos(a) * r; p.y = (H - 6) * (1 - u) + 0.5;
+        p.w = 0.5; p.h = 4; p.r = 0.12; p.o = env(T, 0.2, 0.5, 2, 2.7) * 0.7;
+      });
+    },
+    // THUNDER SLAM: the dash leaves its own lightning hanging in the air, and sparks on the street
+    charge(fx, g, L) {
+      const jag = (y, seed) => Array.from({ length: 11 }, (_, k) => [rs(seed + k, -3.5, 3.5) * (k % 10 ? 1 : 0), y + rs(seed + k * 3, -2, 2), (k / 10) * L]);
+      ribbon(fx, g, [jag(8, 1), jag(19, 30)], 0x5fe3ff, 5, { rise: 0.18, hold: 0.6, fade: 0.9, energy: 1.6, scroll: 3 });
+      ribbon(fx, g, jag(13, 60), 0xf4ffff, 3.4, { rise: 0.18, hold: 0.55, fade: 0.8, energy: 1.8, scroll: 3 });
+      cloud(fx, g, 30, glow(0xd2f8ff), (i, T, p, n) => {
+        const z = ((i + 0.5) / n) * L, age = T - (z / L) * 0.18;
+        if (age < 0 || age > 1.6) return;
+        p.x = rs(i, -7, 7) * (0.4 + age); p.z = z + rs(i + 4, -2, 2); p.y = Math.max(0.4, rs(i + 5, 1, 12) + rs(i + 6, 2, 9) * age - 16 * age * age);
+        p.w = p.h = rs(i + 7, 1, 2.4) * (0.5 + 0.5 * Math.sin(T * 34 + i)); p.o = cl(1.6 - age);
+      });
+      cloud(fx, g, 14, smoke(0xb8dcec, 0.7), (i, T, p, n) => {
+        const z = ((i + 0.5) / n) * L, age = T - (z / L) * 0.18;
+        if (age < 0) return;
+        p.x = Math.sin(i * 2.1) * (2 + age * 4); p.z = z; p.y = 4 + age * 5;
+        p.w = p.h = 7 + age * 7; p.f = Math.min(62, 10 + age * 26); p.o = Math.min(1, age * 5) * cl((2.1 - T) / 1) * 0.5;
+      });
+    },
+  },
+  mecha: {
+    // PLASMA CANNON: the muzzle's flash and collar, a coil of containment round the shot, heat off the barrel
+    beam(fx, g, L) {
+      const C = Math.min(L, 80);
+      ribbon(fx, g, helix(C, 2.6, C / 16, 0, 30), 0xffd9a0, 2.2, { rise: 0.08, hold: 0.45, fade: 0.45, energy: 1.4, scroll: 4 });
+      ribbon(fx, g, [circle(4.2, 0, 0, TAU, 20).map(([x, , z]) => [x, z, 1.5]), circle(6.5, 0, 0, TAU, 20).map(([x, , z]) => [x, z, 5])], 0xffb060, 2.6, { rise: 0.05, hold: 0.25, fade: 0.4, energy: 1.5 });
+      cloud(fx, g, 6, burst(0xffc890), (i, T, p) => {
+        p.z = 1 + i * 0.8; p.w = p.h = (11 + i * 3.2) * (0.5 + T * 4); p.f = Math.min(62, T * 150 + i * 4); p.o = cl(1 - T / 0.4) * 0.9;
+      });
+      cloud(fx, g, 12, smoke(0xa49a92, 0.8), (i, T, p) => {
+        const age = T - 0.12 - i * 0.03;
+        if (age < 0) return;
+        p.x = Math.sin(i * 2.4) * (1.5 + age * 3); p.y = 1 + age * 7; p.z = rs(i, 0, 16);
+        p.w = p.h = 4 + age * 6; p.f = Math.min(62, 8 + age * 30); p.o = Math.min(1, age * 6) * cl((1.5 - T) / 0.7) * 0.4;
+      });
+    },
+    // MISSILE BARRAGE: the launch: backblast rolling off the shoulders, sparks, dust blown flat
+    roar(fx, g, R) {
+      cloud(fx, g, 14, smoke(0xd8d0c8, 0.55), (i, T, p) => {
+        const a = i * 2.399, age = T - rs(i, 0, 0.25);
+        if (age < 0) return;
+        const r = 6 + age * rs(i + 3, 10, 22);
+        p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = rs(i + 4, 16, 30) + age * 5;
+        p.w = p.h = 11 + age * 11; p.f = Math.min(62, 6 + age * 26); p.o = Math.min(1, age * 7) * cl((2.2 - T) / 1.2) * 0.42;
+      });
+      cloud(fx, g, 10, fire(0xffa050), (i, T, p) => {
+        const a = i * 2.399 + 0.6, age = T - rs(i + 10, 0, 0.2);
+        if (age < 0 || age > 0.6) return;
+        p.x = Math.sin(a) * 6; p.z = Math.cos(a) * 6; p.y = rs(i + 11, 18, 28);
+        p.w = p.h = 10 + age * 12; p.f = (T * 40 + i * 9) % 63; p.o = cl(1 - age / 0.7) * 0.95;
+      });
+      cloud(fx, g, 30, glow(0xffc27a), (i, T, p) => {
+        const age = T - rs(i + 20, 0, 0.3);
+        if (age < 0 || age > 1.6) return;
+        arc(p, rs(i + 21, 0, TAU), rs(i + 22, 4, 14), rs(i + 23, 2, 12), rs(i + 24, 16, 28), 30, age);
+        p.w = p.h = rs(i + 25, 0.9, 2); p.o = cl(1.6 - age) * 0.9;
+      });
+      cloud(fx, g, 20, dust(0x8c8078), (i, T, p) => {
+        const a = i * 2.399, age = T - 0.05;
+        if (age < 0) return;
+        const r = Math.min(R * 0.5, 8 + age * 46) * rs(i + 30, 0.7, 1);
+        p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 2 + age * 2;
+        p.w = 12 + age * 8; p.h = 5 + age * 3; p.f = Math.min(62, age * 50); p.o = env(age, 0, 0.06, 0.5, 1.3) * 0.6;
+      });
+    },
+    // ROCKET DASH: the burn it rode in on: flame, exhaust, a scorched line and sparks off the street
+    charge(fx, g, L) {
+      ribbon(fx, g, [[[-2.2, 0.6, 0], [-2.2, 0.6, L]], [[2.2, 0.6, 0], [2.2, 0.6, L]]], 0xff8a3a, 3.4, { rise: 0.18, hold: 0.9, fade: 1, op: 0.9 });
+      cloud(fx, g, 18, fire(0x8ccaff), (i, T, p, n) => {
+        const z = ((i + 0.5) / n) * L, age = T - (z / L) * 0.18;
+        if (age < 0 || age > 1.3) return;
+        p.x = Math.sin(i * 2.7) * 2.5; p.z = z; p.y = 9 + rs(i, -3, 3);
+        p.w = p.h = 15 - age * 5; p.f = (T * 36 + i * 11) % 63; p.o = cl(1.3 - age) * 0.95;
+      });
+      cloud(fx, g, 16, smoke(0xd0c8c0, 0.55), (i, T, p, n) => {
+        const z = ((i + 0.5) / n) * L, age = T - (z / L) * 0.18 - 0.08;
+        if (age < 0) return;
+        p.x = Math.sin(i * 2.1) * (3 + age * 5); p.z = z; p.y = 6 + age * 7;
+        p.w = p.h = 11 + age * 11; p.f = Math.min(62, 8 + age * 24); p.o = Math.min(1, age * 5) * cl((2.3 - T) / 1.1) * 0.45;
+      });
+      cloud(fx, g, 26, glow(0xffc27a), (i, T, p, n) => {
+        const z = ((i + 0.5) / n) * L, age = T - (z / L) * 0.18;
+        if (age < 0 || age > 1.5) return;
+        const side = i % 2 ? 1 : -1;
+        p.x = side * (2.2 + rs(i, 3, 12) * age); p.z = z + rs(i + 2, 0, 6) * age; p.y = Math.max(0.3, 0.6 + rs(i + 3, 5, 13) * age - 15 * age * age);
+        p.w = p.h = rs(i + 4, 0.9, 1.9); p.o = cl(1.5 - age);
+      });
+    },
+  },
+};
 /** For the three original kaiju, whose powers are built elsewhere: what `dress` gives the six
- *  (the power's light on the street, a burn on the ground) and a burst of the kaiju's own motes,
- *  at a beam's hit ('impact', extent ~16) or around a roar ('roar', extent = its radius). */
-export function spawnPowerAccent(world, variant, move, pos, extent) {
-  const A = AFTER[variant];
-  if (!A || ELEMENTS[variant] || (move !== 'impact' && move !== 'roar') || !world?.scene || !world.effects || !(extent > 1)) return false;
+ *  (the power's light on the street, a mark on the ground), a burst of the kaiju's own motes,
+ *  and the kaiju's own layers for the move (ORIGINALS). move: 'impact' (a beam's hit, extent
+ *  ~16), 'roar' (extent = its radius), 'beam' / 'charge' (from pos along dir, extent = length). */
+export function spawnPowerAccent(world, variant, move, pos, extent, dir = null) {
+  const A = AFTER[variant], own = ORIGINALS[variant]?.[move], along = move === 'beam' || move === 'charge';
+  if (!A || ELEMENTS[variant] || !world?.scene || !world.effects || !(extent > 1)) return false;
+  if (along ? !(own && dir && dir.lengthSq() > 1e-6) : (move !== 'impact' && move !== 'roar')) return false;
   const p = pos.clone();
-  if (move === 'roar') p.y = Math.max(0.2, p.y);
-  const root = new THREE.Group(), g = group(p, null);
+  if (move !== 'impact' && move !== 'beam') p.y = Math.max(0.2, move === 'charge' ? 0.2 : p.y);
+  const root = new THREE.Group(), g = group(p, along ? dir : null);
   root.name = `${variant}_${move}_accent`;
   root.add(g);
-  const fx = new KaijuFx(world, root, move === 'roar' ? 2.2 : 1.6), s = extent / 16;
-  if (move === 'impact') placePowerDecal(world, variant, p, Math.max(6, Math.min(18, extent * 0.6)), 0.85, 0.3);
-  else placePowerDecal(world, variant, p, Math.min(extent, 90) * 0.5, 0.6, 0.7);
+  const fx = new KaijuFx(world, root, move === 'roar' ? 2.9 : move === 'charge' ? 2.4 : 1.7), s = extent / 16;
   if (move === 'impact') {
+    placePowerDecal(world, variant, p, Math.max(6, Math.min(18, extent * 0.6)), 0.85, 0.3);
     for (let k = 0; k < A.motes.length; k++) cloud(fx, g, Math.round(26 / A.motes.length), glow(A.motes[k]), (i, T, q) => {
       const j = i * 5 + k * 97, t = Math.min(T, 1.3);
       arc(q, rs(j, 0, TAU), rs(j + 1, 4, 13) * s, rs(j + 2, 7, 19) * Math.sqrt(s), 0.6, 30, t);
@@ -1330,7 +1544,8 @@ export function spawnPowerAccent(world, variant, move, pos, extent) {
       q.x = Math.sin(a) * (1.5 + age * 3) * s; q.z = Math.cos(a) * (1.5 + age * 3) * s; q.y = (1 + age * 5) * s;
       q.w = q.h = (4 + age * 6) * s; q.f = Math.min(62, 8 + age * 30); q.o = Math.min(1, age * 6) * cl((1.6 - T) / 0.8) * 0.5;
     });
-  } else {
+  } else if (move === 'roar') {
+    placePowerDecal(world, variant, p, Math.min(extent, 90) * 0.5, 0.6, 0.7);
     // (motes thrown up off the street in a ring that runs out with the roar)
     for (let k = 0; k < A.motes.length; k++) cloud(fx, g, Math.round(48 / A.motes.length), glow(A.motes[k]), (i, T, q) => {
       const j = i * 5 + k * 97, a = rs(j, 0, TAU), d = extent * rs(j + 1, 0.2, 1), t = T - d / extent * 0.55;
@@ -1340,6 +1555,7 @@ export function spawnPowerAccent(world, variant, move, pos, extent) {
       q.w = q.h = rs(j + 3, 0.6, 1.4); q.o = cl(1.5 - t) * 0.9;
     });
   }
+  if (own) own(fx, g, extent, world);
   dress(fx, g, move, extent, variant, world, true);
   _live.push(fx.start());
   if (_live.length > MAX_LIVE) _live.shift().dispose();

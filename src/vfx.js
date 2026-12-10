@@ -536,7 +536,7 @@ const _G_SCORCH = new THREE.PlaneGeometry(1, 1);
 _G_SCORCH.rotateX(-Math.PI / 2);
 function _placeScorch(world, pos, radius) {
   const tex = _flipTex.scorch_decal;
-  if (!tex || pos.y > 4) return;
+  if (!tex || pos.y > 4 || world.isWater?.(pos.x, pos.z)) return; // (nothing scorches open water)
   let d = _scorchPool[_scorchCursor];
   if (!d) {
     const mat = new THREE.MeshStandardMaterial({

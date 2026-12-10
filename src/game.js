@@ -5461,6 +5461,7 @@ function fireBeam() {
     world.spawnKaijuPower(state.monsterCfg, 'beam', _beamOrigin, { direction: _beamDir, extent: visualLength });
   }
   if (variant === 'mecha') world.spawnBeam(_beamOrigin, _beamDir, visualLength, cfg.color, cfg.glow);
+  if (!profile) spawnPowerAccent(world, variant, 'beam', _beamOrigin, visualLength, _beamDir); // (the original's own extra layers)
   // Per-variant beam signature: a few extras spawned alongside the beam.
   if (variant === 'ghidorah') {
     // Electrical discharge has no solid beam tube: narrow re-striking
@@ -5659,6 +5660,7 @@ function fireCharge() {
       world.spawnShockwave(sweepCenter, cfg.color, 28);
       world.shake(0.8, 0.4);
       world.effects.push(makeTailSweep(world, state.kaiju.root.position, state.yaw, cfg.color));
+      spawnPowerAccent(world, variant, 'charge', state.kaiju.root.position, 25, forward);
     } else {
       state._tailSwingT     = 0.75;
       state._tailSwingD     = 0.75;
@@ -5706,6 +5708,8 @@ function fireCharge() {
     world.spawnKaijuPower(state.monsterCfg, 'impact', endPos, { extent: profile.impact });
   } else {
     world.effects.push(makeWindStreaks(world, streakOrigin, forward, 0xffffff, 10));
+    const path = endPos.clone().sub(startPos);
+    if (path.lengthSq() > 16) spawnPowerAccent(world, variant, 'charge', startPos, path.length(), path);
   }
 
   // Per-variant signature trail
