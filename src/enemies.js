@@ -459,9 +459,11 @@ export class Tank {
     }
     const brace = this._windup > 0;
     // (veteran crews keep more room: they back off sooner and hold a wider ring)
-    const near = 48 + skill * 10;
+    // (and a trained crew with a holed tank pulls right back to the edge of its range and fights from there)
+    const hurt = skill >= .3 && this.hp < this.maxHp * .4 && !this._rush;
+    const near = hurt ? this.shootRange - 14 : 48 + skill * 10;
     this.tactic = brace ? 'brace' : dist < near ? 'reverse' : this._blocked ? 'reposition' : this._scoot ? 'scoot' : 'flank';
-    const radial = dist > 78 ? 1 : dist < near ? -1 : this._blocked ? .45 : .15;
+    const radial = dist > (hurt ? this.shootRange - 2 : 78) ? 1 : dist < near ? -1 : this._blocked ? .45 : .15;
     const flank = dist < 110 && dist > near ? this._side * (this._blocked ? 1.25 : this._scoot ? 1.05 : .65) : 0;
     moveMilitary(this, dt, world, brace ? 0 : nx * radial - nz * flank, brace ? 0 : nz * radial + nx * flank, this.speed, 3.2);
     if (brace || radial < 0) faceMilitary(this, nx, nz, dt, 1.9);
@@ -548,10 +550,12 @@ export class Helicopter {
     const nx = dx / dist, nz = dz / dist;
     this._passT = Math.max(0, (this._passT || 0) - dt); this.cooldown -= dt;
     const skill = world.militarySkill ? world.militarySkill() : 0;
-    if (!this._passT && this.cooldown <= 0 && dist < 125 && this._stagger <= 0) { this._passT = 1.05 + skill * .35; this._burstCD = 0; this._rockets = skill >= .25 ? 2 : 0; this.cooldown = 4.8 - skill * 1.2; }
+    // A trained pilot in a damaged machine stops flying gun runs through claw range: it stands off and fires from there
+    const hurt = skill >= .3 && this.hp < this.maxHp * .45 && !this._rush, far = hurt ? 124 : 82, close = hurt ? 100 : 58;
+    if (!this._passT && this.cooldown <= 0 && dist < (hurt ? 150 : 125) && this._stagger <= 0) { this._passT = 1.05 + skill * .35; this._burstCD = 0; this._rockets = skill >= .25 ? 2 : 0; this.cooldown = 4.8 - skill * 1.2; }
     const pass = this._passT > 0, breaking = !pass && this.cooldown > 1.2;
     this.tactic = pass ? 'strafe' : breaking ? 'break' : 'ingress';
-    const radial = breaking ? (dist < 125 ? -1 : 0) : dist > 82 ? 1 : dist < 58 ? -1 : 0;
+    const radial = breaking ? (dist < (hurt ? 140 : 125) ? -1 : 0) : dist > far ? 1 : dist < close ? -1 : 0;
     moveMilitary(this, dt, world, nx * radial - nz * this._side * .8, nz * radial + nx * this._side * .8, this.speed * (breaking ? 1.2 : 1), 0, true);
     faceMilitary(this, nx, nz, dt, 2.3);
     p.y += (this.altitude + Math.sin(this._tacticalTime * 1.5 + this._phase) * .45 - p.y) * (1 - Math.exp(-dt * 3));
@@ -562,9 +566,9 @@ export class Helicopter {
     if (this.tailRotor) this.tailRotor.rotation.x += dt * 40;
     if (pass && this._stagger <= 0) {
       this._burstCD -= dt;
-      if (this._burstCD <= 0 && dist < 140) { this._burstCD = .34 - skill * .08; muzzleShot(this, world, kaijuPos, 'heli', .18, .4); }
+      if (this._burstCD <= 0 && dist < (hurt ? 160 : 140)) { this._burstCD = .34 - skill * .08; muzzleShot(this, world, kaijuPos, 'heli', .18, .4); }
       // Later waves: the gun run ends with a pair of rockets off the stub wings
-      if (this._rockets && this._passT < .3 && dist < 130) {
+      if (this._rockets && this._passT < .3 && dist < (hurt ? 160 : 130)) {
         const mz = this._muzzle;
         if (mz) { const x0 = mz.position.x; mz.position.x = x0 + (this._rockets === 2 ? 1.2 : -1.2); muzzleShot(this, world, kaijuPos, 'rocket', .3, .6); mz.position.x = x0; }
         else muzzleShot(this, world, kaijuPos, 'rocket', .3, .6);
@@ -670,7 +674,7 @@ export class Mech {
     this._blocked = Math.max(0, (this._blocked || 0) - dt);
     if (this.cooldown <= 0 && this._stagger <= 0 && dist < 110 && this._windup <= 0 && fireBlocked(this, world, kaijuPos)) { this.cooldown = .4; this._blocked = 2; } // (walk round the building first)
     if (this.cooldown <= 0 && this._stagger <= 0 && dist < 110 && this._windup <= 0) {
-      this._windup = .65; this._attackHold = 1.2; this.cooldown = 3 - skill * .8 + this._unitId % 3 * .2;
+      this._windup = .65; this._attackHold = 1.2; this.cooldown = (3 - skill * .8 + this._unitId % 3 * .2) * (skill >= .3 && this.hp < this.maxHp * .35 ? .65 : 1); // (a crippled mech stops pacing itself)
       this._playAnim('attack'); this._muzzle.getWorldPosition(_aiVB); world.spawnHitPulse?.(_aiVB, 0xffaa55);
     }
     const attack = this._attackHold > 0, radial = dist > 52 ? 1 : dist < 32 ? -1 : this._blocked ? .4 : 0, side = this._blocked ? this._side * .9 : 0;
@@ -889,8 +893,11 @@ export class Artillery {
     if (dist < 5) { this.die(world); return; }
     const nx = dx / dist, nz = dz / dist;
     const retreat = dist < 95;
-    this.tactic = retreat ? 'relocate' : this._windup > 0 ? 'aim' : 'battery';
-    moveMilitary(this, dt, world, retreat ? -nx - nz * this._side * .3 : 0, retreat ? -nz + nx * this._side * .3 : 0, 4, 4);
+    // (a trained battery does not fire twice from the same spot: after each round it shifts along its arc)
+    this._shift = Math.max(0, (this._shift || 0) - dt);
+    const shift = !retreat && this._shift > 0 && this._windup <= 0;
+    this.tactic = retreat ? 'relocate' : this._windup > 0 ? 'aim' : shift ? 'shift' : 'battery';
+    moveMilitary(this, dt, world, retreat ? -nx - nz * this._side * .3 : shift ? -nz * this._side : 0, retreat ? -nz + nx * this._side * .3 : shift ? nx * this._side : 0, shift ? 6.5 : 4, 4);
     faceMilitary(this, nx, nz, dt, 1.2);
     this.cooldown -= dt;
     if (retreat || this._stagger > 0) this._windup = 0;
@@ -903,6 +910,7 @@ export class Artillery {
         const lead = .55 + 1.05 * (world.militarySkill ? world.militarySkill() : 0);
         _aiVC.set(kaijuPos.x + this._targetVX * lead, 0, kaijuPos.z + this._targetVZ * lead);
         world.spawnArtilleryShell?.(_aiVB, _aiVC); world.spawnMuzzleFlash(_aiVB, .8); this._recoil = 1;
+        if ((world.militarySkill ? world.militarySkill() : 0) >= .3) { this._shift = 3.4; if (this._unitId % 2) this._side = -this._side; }
       }
     } else if (this.cooldown <= 0 && dist < 300) {
       this._windup = 1; this.cooldown = 5.5 + this._unitId % 3 * .4;
@@ -996,7 +1004,7 @@ export class Soldier {
     const brace = (this._burst || 0) > 0, radial = dist > 38 ? 1 : dist < 20 ? -1 : 0;
     const flank = dist < 80 ? this._side * .55 : this._side * .22;
     this.tactic = brace ? 'fire' : radial < 0 ? 'fall-back' : 'skirmish';
-    moveMilitary(this, dt, world, brace ? 0 : nx * radial - nz * flank, brace ? 0 : nz * radial + nx * flank, this.speed * (dist < 40 ? .55 : 1), .8);
+    moveMilitary(this, dt, world, brace ? 0 : nx * radial - nz * flank, brace ? 0 : nz * radial + nx * flank, this.speed * (radial < 0 ? 1.2 : dist < 40 ? .55 : 1), .8); // (they sprint out from under the feet, and creep when holding a firing line)
     faceMilitary(this, this._moveSpeed > .5 && dist > 65 ? this._vx : nx, this._moveSpeed > .5 && dist > 65 ? this._vz : nz, dt, 5);
     if (this.cooldown <= 0 && dist < 60 && this._stagger <= 0) {
       if (!this._burst) this._burst = 2;

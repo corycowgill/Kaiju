@@ -105,3 +105,29 @@ test('boss warnings survive light hits and paused/frozen frames never move, shoo
   }
   assert.equal(shots.length, 0);
 });
+
+test('trained crews change how they fight once damaged; raw ones do not', () => {
+  // a holed tank backs off to the edge of its range instead of holding its usual ring
+  for (const [skill, backs] of [[1, true], [0, false]]) {
+    const { world } = arena(); world.militarySkill = () => skill;
+    const e = new Tank(0, 0); world.enemies.push(e); e.hp = e.maxHp * .3; e.cooldown = 99;
+    run(e, world, 3, new THREE.Vector3(0, 0, 68));
+    assert.equal(e.root.position.z < -1, backs, `skill ${skill}`);
+  }
+  // a damaged helicopter stands off: it will not close inside its long band
+  const { world } = arena(); world.militarySkill = () => 1;
+  const h = new Helicopter(0, 0); world.enemies.push(h); h.hp = h.maxHp * .3; h.cooldown = 1;
+  run(h, world, 4, new THREE.Vector3(0, 0, 80));
+  assert.ok(Math.hypot(h.root.position.x, h.root.position.z - 80) > 90);
+});
+
+test('a trained battery shifts position after each round', () => {
+  const { world, arty } = arena(); world.militarySkill = () => 1;
+  const e = new Artillery(0, 0); world.enemies.push(e); e.cooldown = 0;
+  const target = new THREE.Vector3(0, 0, 160);
+  run(e, world, 1.2, target); assert.equal(arty.length, 1);
+  const at = e.root.position.clone();
+  run(e, world, 2.5, target);
+  assert.equal(arty.length, 1); assert.ok(Math.abs(e.root.position.x - at.x) > 5, 'moved along its arc');
+  assert.ok(Math.abs(Math.hypot(e.root.position.x, e.root.position.z - 160) - 160) < 12, 'without closing or fleeing');
+});
