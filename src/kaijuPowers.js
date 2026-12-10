@@ -94,12 +94,25 @@ const burst = (color) => ({ sheet: 'energy_burst_8x8', color, additive: true });
 const dust = (color) => ({ sheet: 'dust_burst_8x8', color, textureWeight: 0.6 });
 
 // Solid matter: unit shapes (base at the origin, growing along +y) shared by every spawn
-const _geo = {};
+const _geo = {}, _geoHot = {};
 function geo(name) {
   if (_geo[name]) return _geo[name];
   let g;
   if (name === 'rock') g = new THREE.DodecahedronGeometry(1, 0);
-  else if (name === 'spike') { g = new THREE.ConeGeometry(1, 1, 5); g.translate(0, 0.5, 0); }
+  else if (name === 'spike') {
+    // A craggy spire rather than a clean cone: rings of six, each vertex pushed in or out,
+    // the rings drifting off the axis so it rises a little crooked
+    g = new THREE.ConeGeometry(1, 1, 6, 6); g.translate(0, 0.5, 0);
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const y = pos.getY(i), x = pos.getX(i), z = pos.getZ(i), r = Math.hypot(x, z);
+      if (r < 1e-5) continue; // (tip and the cap's centre)
+      // keyed on position, so the seam's doubled vertices and the cap's rim stay welded
+      const ring = Math.round(y * 6), spoke = Math.round((Math.atan2(z, x) / TAU + 1) * 6) % 6, key = ring * 6 + spoke;
+      const k = (y > 0.01 ? Math.pow(1 - y, 0.82) / Math.max(1e-5, 1 - y) : 1) * rs(key + 31, 0.74, 1.22);
+      pos.setXYZ(i, x * k + Math.sin(ring * 1.9) * 0.07 * y, y + (ring > 0 && ring < 6 ? rs(key + 57, -0.05, 0.05) : 0), z * k + Math.cos(ring * 2.7) * 0.07 * y);
+    }
+  }
   else if (name === 'thorn') g = new THREE.ConeGeometry(0.5, 1, 5);
   else if (name === 'plate') g = new THREE.BoxGeometry(1, 0.14, 0.72);
   else if (name === 'crystal') {
@@ -120,15 +133,42 @@ function geo(name) {
     }
     g.computeVertexNormals();
   }
+  // Form without a key light (dusk, night, the shade of a street): faceted shapes get flat
+  // facets, each a touch lighter or darker than the next, and every shape runs from a dark
+  // foot to a pale tip. Vertex colours, so the instances still share one material.
+  if (name !== 'root' && g.index) { const flat = g.toNonIndexed(); g.dispose(); g = flat; g.computeVertexNormals(); }
+  g.computeBoundingBox();
+  const P = g.attributes.position, y0 = g.boundingBox.min.y, yh = Math.max(1e-6, g.boundingBox.max.y - y0), col = new Float32Array(P.count * 3);
+  for (let i = 0; i < P.count; i++) {
+    const t = (P.getY(i) - y0) / yh, face = name === 'root' ? 0.92 + 0.16 * (Math.floor(t * 9) % 2) : 0.82 + 0.36 * rs(Math.floor(i / 3) + 17, 0, 1);
+    const v = (0.5 + 0.8 * t) * face;
+    col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = v;
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.userData.keep = true;
+  // (the same shape with white at its foot fading to black a third of the way up: drawn
+  // additively in the element's hot colour over a piece, it is the glow where it left the ground)
+  const hot = g.clone(), hc = hot.attributes.color;
+  for (let i = 0; i < P.count; i++) { const t = (P.getY(i) - y0) / yh, v = 0.8 * Math.pow(Math.max(0, 1 - t / 0.42), 2); hc.setXYZ(i, v, v, v); }
+  hot.userData.keep = true;
+  _geoHot[name] = hot;
   return (_geo[name] = g);
 }
 const _o = new THREE.Object3D();
 _o.rotation.order = 'YXZ';
-/** Instanced solid pieces; fn poses _o per piece (scale 0 = hidden). */
-function shards(fx, parent, shape, n, mat, fn) {
+/** Instanced solid pieces; fn poses _o per piece (scale 0 = hidden). mat.heat: the colour
+ *  each piece glows at its foot (a second, additive mesh on the same poses). */
+function shards(fx, parent, shape, n, { heat = null, ...mat }, fn) {
   const k = count(n);
-  const mesh = new THREE.InstancedMesh(geo(shape), new THREE.MeshStandardMaterial(mat), k);
+  const mesh = new THREE.InstancedMesh(geo(shape), new THREE.MeshStandardMaterial({ ...mat, vertexColors: true }), k);
+  let glowMesh = null;
+  if (heat != null) {
+    glowMesh = new THREE.InstancedMesh(_geoHot[shape], new THREE.MeshBasicMaterial({ color: heat, vertexColors: true, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, fog: false }), k);
+    glowMesh.frustumCulled = false;
+    glowMesh.instanceMatrix = mesh.instanceMatrix;
+    glowMesh.name = 'kaiju_power_matter_heat';
+    parent.add(glowMesh);
+  }
   mesh.frustumCulled = false;
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   mesh.name = 'kaiju_power_matter';
@@ -197,7 +237,8 @@ const lightning = (world, a, b, color, life = 0.4, segs = 10) => {
 // (charge along +z from where the dash started). Lifetimes are the fx's.
 
 const MAGMA = { core: 0xfff1c0, hot: 0xffa040, magma: 0xff5a1e, deep: 0xb8200c, crust: 0x2b1d17, ash: 0x463a35 };
-const BASALT = { color: 0x231d1b, roughness: 0.9, metalness: 0.05, emissive: 0xff4a12, emissiveIntensity: 0.06 };
+const BASALT = { color: 0x5a4c46, roughness: 0.9, metalness: 0.05, emissive: 0xff4a12, emissiveIntensity: 0.012 };
+const BASALT_HOT = { ...BASALT, heat: 0xff5a1e };
 const cinder = {
   life: { beam: 1.7, impact: 2.6, roar: 3.0, charge: 2.4, ult: 4.4 },
   beam(fx, g, L) {
@@ -264,7 +305,7 @@ const cinder = {
   },
   // basalt columns punched up through the street
   spikes(fx, g, n, r0, r1, h, t0, spread, t1) {
-    shards(fx, g, 'spike', n, BASALT, (i, T, o) => {
+    shards(fx, g, 'spike', n, BASALT_HOT, (i, T, o) => {
       const a = i * 2.399 + 0.3, r = rs(i, r0, r1), d = t0 + (r / r1) * spread * 4;
       erupt(o, Math.sin(a) * r, Math.cos(a) * r, a, rs(i, 0.2, 0.55), rs(i, 0.16, 0.26) * h, rs(i, 0.6, 1) * h, T, d, 0.16, t1 + d * 0.5);
     });
@@ -520,7 +561,7 @@ const brine = {
 };
 
 const ICE = { core: 0xffffff, pale: 0xd9f1ff, blue: 0x73baff, deep: 0x2f6fd0, snow: 0xf2f8ff };
-const ICEMAT = { color: 0xcdeeff, roughness: 0.12, metalness: 0.1, emissive: 0x3d8fd8, emissiveIntensity: 0.3 };
+const ICEMAT = { color: 0xcdeeff, roughness: 0.12, metalness: 0.1, emissive: 0x3d8fd8, emissiveIntensity: 0.12, heat: 0x2f6fd0 };
 const rime = {
   life: { beam: 2.8, impact: 2.8, roar: 3.2, charge: 3.0, ult: 4.8 },
   // ice spires out of the ground (in g's frame), each leaning out from (cx, cz)
@@ -637,7 +678,7 @@ const rime = {
 
 const PRISM = { violet: 0xbe62ff, pink: 0xff6ad5, cyan: 0x6ae8ff, white: 0xf6e2ff, deep: 0x7a2fd0 };
 const RAINBOW = [PRISM.violet, PRISM.pink, PRISM.cyan, PRISM.white, 0xffd36a];
-const AMETHYST = { color: 0x8a52d6, roughness: 0.18, metalness: 0.3, emissive: 0x7a2fd0, emissiveIntensity: 0.35 };
+const AMETHYST = { color: 0x8a52d6, roughness: 0.18, metalness: 0.3, emissive: 0x7a2fd0, emissiveIntensity: 0.14, heat: 0xbe62ff };
 const vesp = {
   life: { beam: 1.1, impact: 2.0, roar: 2.4, charge: 1.3, ult: 3.8 },
   // scythe crescents, baked into one mesh per colour: each [r, span, roll, dx, dy, dz, upright]
@@ -758,8 +799,8 @@ const vesp = {
 };
 
 const WOOD = { leaf: 0xa4c653, glow: 0xe4ff8c, moss: 0x7aa233, spore: 0xd9ff7a, earth: 0x8c7454 };
-const ROOT = { color: 0x4a3420, roughness: 0.95, metalness: 0, emissive: 0x3f7a12, emissiveIntensity: 0.22 };
-const THORN = { color: 0x6f5a34, roughness: 0.8, metalness: 0, emissive: 0x587a14, emissiveIntensity: 0.15 };
+const ROOT = { color: 0x7a5a36, roughness: 0.95, metalness: 0, emissive: 0x3f7a12, emissiveIntensity: 0.05, heat: 0x8fd42a };
+const THORN = { color: 0x8a7040, roughness: 0.8, metalness: 0, emissive: 0x587a14, emissiveIntensity: 0.05 };
 const thorn = {
   life: { beam: 1.6, impact: 2.8, roar: 3.4, charge: 2.8, ult: 4.8 },
   // roots heaved up out of the ground, curling outward, each with a thorn beside it
@@ -1084,30 +1125,32 @@ const AFTER = {
 const AFTER_LIFE = 7.5;
 /** The aftermath over radius R, starting t0 into fx (g at ground level). */
 function linger(fx, g, R, A, world, t0 = 0) {
-  const r = Math.min(R, 110) * 0.72, end = t0 + AFTER_LIFE, live = (T) => env(T, t0, t0 + 1.2, end - 2.6, end);
-  cloud(fx, g, 20, smoke(A.haze, 0.8), (i, T, p) => {
+  const r = Math.min(R, 110) * 0.6, end = t0 + AFTER_LIFE, live = (T) => env(T, t0, t0 + 1.2, end - 2.6, end);
+  // (wide, low, level wisps that sit on the street: a big square card would cut into it)
+  cloud(fx, g, 30, smoke(A.haze, 0.8), (i, T, p) => {
     const age = T - t0 - rs(i, 0, 1.2);
     if (age < 0) return;
-    const a = i * 2.399 + age * 0.05, d = r * Math.sqrt(rs(i + 3, 0.02, 1)) + age * 1.2;
-    p.x = Math.sin(a) * d; p.z = Math.cos(a) * d; p.y = rs(i + 7, 2.5, 6) + age * 0.9;
-    p.w = p.h = rs(i + 5, 16, 26) + age * 2.2; p.r = i * 1.7 + age * 0.06; p.f = Math.min(62, 22 + age * 4);
+    const a = i * 2.399 + age * 0.04, d = r * Math.sqrt(rs(i + 3, 0.02, 1)) + age * 1.1;
+    p.h = rs(i + 5, 5, 9) + age * 0.5; p.w = p.h * rs(i + 6, 1.8, 2.6);
+    p.x = Math.sin(a) * d; p.z = Math.cos(a) * d; p.y = p.h * 0.56 + rs(i + 7, 0, 3) + age * 0.5;
+    p.r = rs(i + 8, -0.12, 0.12); p.f = Math.min(62, 22 + age * 4);
     p.o = live(T) * Math.min(1, age) * A.hazeOp;
   });
   const H = A.rise < 0 ? 46 : 30, loop = H / Math.abs(A.rise);
   for (let k = 0; k < A.motes.length; k++) {
-    cloud(fx, g, Math.round(54 / A.motes.length), glow(A.motes[k]), (i, T, p) => {
+    cloud(fx, g, Math.round(110 / A.motes.length), glow(A.motes[k]), (i, T, p) => {
       const j = i * 7 + k * 131, u = ((T - t0) / loop + rs(j, 0, 1)) % 1;
-      const a = rs(j + 1, 0, TAU), d = r * 1.15 * Math.sqrt(rs(j + 2, 0.01, 1)), sway = A.sway || 0.6;
+      const a = rs(j + 1, 0, TAU), d = r * 1.1 * Math.sqrt(rs(j + 2, 0.01, 1)), sway = A.sway || 0.6;
       p.x = Math.sin(a) * d + Math.sin(T * 0.9 + j) * sway; p.z = Math.cos(a) * d + Math.cos(T * 0.7 + j * 1.3) * sway;
       p.y = A.rise < 0 ? H * (1 - u) + 0.4 : 0.6 + H * u;
-      p.w = p.h = A.size * rs(j + 4, 0.6, 1.4);
+      p.w = p.h = A.size * rs(j + 4, 1.0, 2.2);
       const tw = A.twinkle ? 0.35 + 0.65 * Math.max(0, Math.sin(T * A.twinkle + j)) : 1;
-      p.o = live(T) * Math.sin(u * PI) * tw * 0.9;
+      p.o = live(T) * Math.sin(u * PI) * tw * 0.95;
     });
   }
   if (A.fires) {
     cloud(fx, g, A.fires, fire(A.motes[0]), (i, T, p) => {
-      const a = rs(i + 11, 0, TAU), d = r * rs(i + 12, 0.15, 0.95), s = rs(i + 13, 2.2, 4.4), burn = rs(i + 14, 0.55, 1);
+      const a = rs(i + 11, 0, TAU), d = r * rs(i + 12, 0.12, 0.8), s = rs(i + 13, 4, 8), burn = rs(i + 14, 0.55, 1);
       p.x = Math.sin(a) * d; p.z = Math.cos(a) * d; p.y = s * 0.45;
       p.w = s; p.h = s * 1.25; p.f = (T * 24 + i * 9) % 63;
       p.o = env(T, t0, t0 + 0.6, t0 + AFTER_LIFE * burn - 1.6, t0 + AFTER_LIFE * burn) * 0.8;

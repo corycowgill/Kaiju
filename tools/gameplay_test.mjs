@@ -269,8 +269,10 @@ test('all six new Kaiju powers initialize, animate, and release their resources'
           object.material.addEventListener('dispose', () => materials++);
           if (object.isInstancedMesh) { instanced++; object.addEventListener('dispose', () => instances++); }
         }
-        // only the shared effect programs: the puff / ribbon shaders and the fragments' standard material
-        assert.ok(object.material.isShaderMaterial || (object.material.isMeshStandardMaterial && object.isInstancedMesh && !object.material.transparent && !object.instanceColor),
+        // only the shared effect programs: the puff / ribbon shaders, the fragments' standard material
+        // and the one additive basic material of the glow at their feet (all staged by the START prewarm)
+        const heat = object.name === 'kaiju_power_matter_heat' && object.material.isMeshBasicMaterial && object.isInstancedMesh && !object.instanceColor;
+        assert.ok(object.material.isShaderMaterial || heat || (object.material.isMeshStandardMaterial && object.isInstancedMesh && !object.material.transparent && !object.instanceColor),
           `${key} ${move}: ${object.material.type} would need a program of its own`);
       });
       assert.ok(draws >= 3 && draws <= 12, `${key} ${move}: ${draws} draw calls`);

@@ -5310,10 +5310,10 @@ function beginAtomicBreath(cfg) {
 // pass's fringe and vignette, back to rest within a third of a second). With a full rage
 // bar the body keeps a slow pulse of the ultimate's colour: the power is ready.
 const _CAST = {
-  beam: { glow: 0.9, hold: 0.35, fade: 0.7, gather: 0.35, punch: 0.5 },
-  roar: { glow: 0.8, hold: 0.45, fade: 0.8, gather: 0, punch: 0.6 },
-  charge: { glow: 1.0, hold: 0.3, fade: 0.6, gather: 0, punch: 0.8 },
-  ult: { glow: 1.7, hold: 1.0, fade: 1.6, gather: 0.55, punch: 1.6 },
+  beam: { glow: 0.6, hold: 0.35, fade: 0.7, gather: 0.35, punch: 0.5 },
+  roar: { glow: 0.55, hold: 0.45, fade: 0.8, gather: 0, punch: 0.6 },
+  charge: { glow: 0.7, hold: 0.3, fade: 0.6, gather: 0, punch: 0.8 },
+  ult: { glow: 1.0, hold: 1.0, fade: 1.6, gather: 0.55, punch: 1.6 },
 };
 const _cast = { hex: 0, peak: 0, t: 0, hold: 0, fade: 0, shown: 0, shownHex: -1, punch: 0, punchT: 0, ca0: null, vig0: null, clock: 0 };
 function castPresence(kind, colorHex) {
