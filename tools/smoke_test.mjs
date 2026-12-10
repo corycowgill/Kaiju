@@ -724,6 +724,18 @@ if (mode === 'wrestling') await step('wrestling', async () => {
       expect(until(() => W.grapple.pin.active, 3) && M.phase === 'pin' && pl.state === 'pinning' && rv.state === 'pinned', 'pin: no cover on the downed rival');
       expect(until(() => n(EV.PIN_KICKOUT) >= 1, 4) && M.phase === 'fight', 'pin: a healthy rival did not kick out');
       until(() => rv.state === 'neutral' && pl.state === 'neutral', 6);
+      // A badly hurt player mashing at a steady 3 presses a second gets out (not the first title match's easier mashing)
+      {
+        const def0 = M.defense, hp0 = pl.hp;
+        M.defense = 1; pl.hp = pl.maxHp * 0.2; pl.lastImpact = 0.5; pl.invuln = false;
+        pl.setState('downed', 8); rv.setState('neutral');
+        const k0 = n(EV.PIN_KICKOUT), f0 = n(EV.PIN_FALL);
+        if (!W.grapple.startPin(rv, pl, false)) fail('pin: could not cover the downed player');
+        for (let f = 0; f < 240 && W.grapple.pin.active; f++) { if (f % 20 === 0) drive.player.mash = 1; tick(); }
+        expect(n(EV.PIN_KICKOUT) > k0 && n(EV.PIN_FALL) === f0, 'pin: a hurt player mashing 3 a second could not kick out');
+        M.defense = def0; pl.hp = hp0;
+        until(() => rv.state === 'neutral' && pl.state === 'neutral', 6);
+      }
       // ---- finisher ----
       faceOff();
       pl.momentum = 100; rv.stun(3, 'player'); tick(2);

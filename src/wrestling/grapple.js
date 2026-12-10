@@ -61,9 +61,12 @@ export const GRAPPLE = {
   ropeHp: 3,
   // pin
   countAt: [1.0, 2.0, 3.0], forcedAt: [0.8, 1.6, 2.4], nearFall: 2.55,
-  pinGain: 0.07, pinGainS: 0.22, pinDecay: 0.22, pinLate: 2.7,
+  // a human's kick-out meter: per counted press pinGain + pinGainS x strength, draining pinDecay a second
+  // (made easier: was 0.07 + 0.22 S per press, 0.22 drain, so a hurt kaiju needed 5+ presses a second
+  //  and could not get out before 2.7 even then; now ~3 a second gets a hurt one out)
+  pinGain: 0.15, pinGainS: 0.22, pinDecay: 0.12, pinLate: 2.3,
   pinFirstMatch: 1.6,                  // x the player's kick-out mashing in the first title match (defense 0)
-  pinLateS: 0.4,                       // the player's kick-out cannot come before pinLate while its strength is under this (then earlier, to ~1 s when fresh)
+  pinLateS: 0.2,                       // a human's kick-out cannot come before pinLate while its strength is under this (then earlier: any time from 0.6)
   kickSpan: 0.78,                       // the rival's kick-out curve: strength 0.13 .. 0.13 + span maps 2.95 s .. 0.45 s (wider = more 2.9s)
   nearSlow: 2.45, nearSlowScale: 0.4,   // the referee's hand coming down for three: the last of the count in slow motion
   wearPerFall: 0.05,                    // kick-outs get harder fall by fall (a long match wears both down)
