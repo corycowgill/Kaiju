@@ -4573,6 +4573,14 @@ function startWave(n, reinforce = false) {
       const fresh = enemies.filter((e, i) => i >= spawn0 && e.type === type);
       for (const e of fresh.slice(0, Math.min(left, eliteCount(n, fresh.length)))) { _makeElite(e); left--; }
     }
+    // Specialists: from wave 5 each infantry squad (the first six of a drop) has a rocket man, and from wave 6 every other jet carries a bomb
+    let sq = 0, jt = 0;
+    for (let i = spawn0; i < enemies.length; i++) {
+      const e = enemies[i];
+      if (e.type === 'soldier' && n >= 5 && sq++ % 5 === 0 && sq <= 30) { e.rpg = true; e.root.scale.multiplyScalar(1.25); }
+      if (e.type === 'jet' && n >= 6 && jt++ % 2 === 0) e.bomber = true;
+    }
+    if (!reinforce && (n === 5 || n === 6)) setTimeout(() => { if (!state.gameOver) toastMini(n === 5 ? 'ROCKET TEAMS IN THE INFANTRY' : 'STRIKE JETS · WATCH THE GROUND RINGS', 'bad'); }, 5200);
     // A command tank (wave 3 on, two from wave 9): units near it reload faster until it is destroyed
     if (!reinforce && n >= 3) {
       const tanks = enemies.filter((e, i) => i >= spawn0 && e.type === 'tank' && !e.elite);
@@ -8366,6 +8374,17 @@ function _eliteAttacks(dt) {
     if (e._burst > 0 && (e._burstT -= dt) <= 0) { e._burst--; e._burstT = 0.17; _eliteAim(e, kp); world.spawnShell(_elFrom, _elDir, 'tank'); world.spawnMuzzleFlash(_elFrom, 0.5); }
     if (e._eliteT === undefined) e._eliteT = 3 + Math.random() * 4;
     if ((e._eliteT -= dt) > 0) continue;
+    // Every special attack is announced: red flashes at the muzzle for 0.6 s, then it comes
+    const ready = e.type === 'tank' ? d <= 115 : e.type === 'heli' ? d <= 130 : (e.type === 'mech' || e.mk2) ? d <= 190 && d >= 28 : true;
+    if (ready && !e._eliteWind) {
+      e._eliteWind = 0.6; e._eliteFlash = 0;
+    }
+    if (e._eliteWind > 0) {
+      e._eliteWind -= dt;
+      if ((e._eliteFlash -= dt) <= 0) { e._eliteFlash = 0.2; _eliteAim(e, kp); world.spawnHitPulse(_elFrom, 0xff2a44); }
+      if (e._eliteWind > 0) continue;
+      e._eliteWind = 0;
+    }
     if (e.type === 'tank') {
       _eliteAim(e, kp);
       if (d > 115 || world.fireBlocked(_elFrom, _elTo.set(kp.x, 8, kp.z))) { e._eliteT = 0.6; continue; }

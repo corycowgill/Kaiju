@@ -797,10 +797,17 @@ export class Jet {
     } else if (this.state === 'strafe') {
       this.cooldown -= dt;
       if (this.cooldown <= 0 && dist < 105 && this._stagger <= 0) { this.cooldown = .45; muzzleShot(this, world, kaijuPos, 'jet', .15); }
+      // A strike jet (game.js marks them in later waves) lets one bomb go on each pass, led to where the kaiju is
+      // walking: the ring on the ground shows where it lands
+      if (this.bomber && !this._bombed && dist < 70 && this._stagger <= 0) {
+        this._bombed = true;
+        _aiVB.copy(p); _aiVC.set(kaijuPos.x + this._targetVX * 1.4, 0, kaijuPos.z + this._targetVZ * 1.4);
+        world.spawnArtilleryShell?.(_aiVB, _aiVC);
+      }
       if (dist > 100) { this.state = 'egress'; this.egressTimer = 1.8; }
     } else {
       this.egressTimer -= dt;
-      if (this.egressTimer <= 0) this.state = 'approach';
+      if (this.egressTimer <= 0) { this.state = 'approach'; this._bombed = false; }
     }
     this.tactic = this.state;
     moveMilitary(this, dt, world, this.passDir.x, this.passDir.z, this.speed, 0, true);
@@ -1010,6 +1017,17 @@ export class Soldier {
       if (!this._burst) this._burst = 2;
       muzzleShot(this, world, kaijuPos, 'rifle', .08, .2); this._burst--;
       this.cooldown = this._burst ? .18 : 1.5 + this._unitId % 4 * .12;
+    }
+    // The squad's rocket man (game.js marks one a squad in later waves): a flash at the tube, then a rocket
+    if (this.rpg && this._stagger <= 0) {
+      this._rpgT = (this._rpgT ?? 2 + this._unitId % 4) - dt;
+      if (this._rpgAim > 0) {
+        if ((this._rpgAim -= dt) <= 0 && dist < 110 && !fireBlocked(this, world, kaijuPos)) muzzleShot(this, world, kaijuPos, 'rocket', .25, .5);
+      } else if (this._rpgT <= 0 && dist < 95 && dist > 16) {
+        this._rpgT = 6 + this._unitId % 3 * .5; this._rpgAim = .55;
+        this._muzzle?.getWorldPosition(_aiVB); if (!this._muzzle) _aiVB.copy(p).setY(p.y + 1.6);
+        world.spawnHitPulse?.(_aiVB, 0xff5533);
+      }
     }
     this._playAnim(this._moveSpeed < .6 ? 'rifleCharge' : dist < 60 ? 'runAndShoot' : 'run');
     if (this.legL) { const gait = Math.sin(this._tacticalTime * 11 + this._phase) * Math.min(1, this._moveSpeed / this.speed) * .6; this.legL.rotation.x = gait; this.legR.rotation.x = -gait; }

@@ -131,3 +131,14 @@ test('a trained battery shifts position after each round', () => {
   assert.equal(arty.length, 1); assert.ok(Math.abs(e.root.position.x - at.x) > 5, 'moved along its arc');
   assert.ok(Math.abs(Math.hypot(e.root.position.x, e.root.position.z - 160) - 160) < 12, 'without closing or fleeing');
 });
+
+test('specialists: a rocket man announces then fires a rocket, a strike jet drops one bomb a pass', () => {
+  const a = arena(); a.world.militarySkill = () => 1;
+  const s = new Soldier(0, 0); a.world.enemies.push(s); s.rpg = true; s._rpgT = 0; s.cooldown = 99;
+  run(s, a.world, .3, new THREE.Vector3(0, 0, 60)); assert.equal(a.shots.filter((x) => x.type === 'rocket').length, 0, 'still aiming');
+  run(s, a.world, .5, new THREE.Vector3(0, 0, 60)); assert.equal(a.shots.filter((x) => x.type === 'rocket').length, 1);
+  const plain = new Soldier(0, 0); plain.cooldown = 99; run(plain, a.world, 8, new THREE.Vector3(0, 0, 60));
+  assert.equal(a.shots.filter((x) => x.type === 'rocket').length, 1, 'riflemen carry none');
+  const b = arena(), j = new Jet(0, -150); b.world.enemies.push(j); j.bomber = true;
+  run(j, b.world, 6, new THREE.Vector3(0, 0, 0)); assert.equal(b.arty.length, 1, 'one bomb on the first pass');
+});
