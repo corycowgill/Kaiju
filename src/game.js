@@ -3779,6 +3779,7 @@ async function _startGameInner(key) {
   state.rage = 0;
   state.wave = 0;
   state.run = null; // (a Havoc run sets its own in _havocRunStart; no other mode inherits the last one)
+  if (_cmdLinks) _cmdLinks.visible = false;
   state.elapsedTime = 0;
 
   // Loading screen elements
@@ -6765,7 +6766,17 @@ function updateWorld(dt, dtReal = dt) {
     const e = world.enemies[i];
     if (e.dead) { world.enemies.splice(i, 1); continue; }
     if (e === duel && wrestling?.locked(wrestling.rival)) continue;
-    if (e._stunT > 0) { e._stunT -= dt; continue; } // Paralyzing Roar
+    if (e._stunT > 0) {
+      // Paralyzing Roar, a command tank lost: the unit stands dead, arcing, until it wears off
+      e._stunT -= dt;
+      if ((e._stunFx = (e._stunFx || 0) - dt) <= 0) {
+        e._stunFx = 0.42 + (e._unitId || 0) % 5 * 0.04;
+        _stunAt.copy(e.root.position); _stunAt.y += e.type === 'mech' ? 9 : e.type === 'boss' ? 14 : e.type === 'soldier' ? 2 : 3.2;
+        _stunAt.x += (Math.random() - 0.5) * 2.4; _stunAt.z += (Math.random() - 0.5) * 2.4;
+        world.spawnHitPulse(_stunAt, 0x9fe8ff); world.spawnSparks(_stunAt.clone(), 4);
+      }
+      continue;
+    }
     // (a run-in sent after the rival kaiju hunts it instead: spawnRunIn)
     e.update(dt, world, e._tgtRival && _rival ? _rival.root.position : kpos);
   }
@@ -8132,6 +8143,7 @@ function _wavesUpdate(dt = 0) {
       if (state.gameOver) return;
       state.score += 1000;
       state.hp = Math.min(state.maxHp, state.hp + 30);
+      if ((swift || clean) && state.kaiju) { const kp = state.kaiju.root.position.clone(); world.spawnShockwave(kp, clean ? 0x7dffb0 : 0xffd24a, 60); if (swift && clean) world.spawnShockwave(kp.clone(), 0xffd24a, 90); }
       if (swift) { state.score += 400 * wn; state.rage = Math.min(state.maxRage, state.rage + 20); toastMini(`SWIFT · +${400 * wn} · +20 RAGE`, 'good'); }
       if (clean) { state.score += 600 * wn; state.hp = Math.min(state.maxHp, state.hp + 20); setTimeout(() => toastMini(`UNTOUCHED · +${600 * wn} · +20 HP`, 'good'), swift ? 900 : 0); }
       audio.waveClear();
@@ -8379,6 +8391,17 @@ function _eliteAttacks(dt) {
 /** A command tank: gold marker, tougher, and it drives the units round it. */
 const CMD_MAT = new THREE.MeshBasicMaterial({ color: 0xffc83a, fog: false });
 const CMD_RANGE = 85;
+// The orders themselves: a thin gold line from each command tank to every unit it is driving
+const CMD_LINKS = 28;
+let _cmdLinks = null;
+function _cmdLinkMesh() {
+  if (_cmdLinks) return _cmdLinks;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(CMD_LINKS * 6), 3).setUsage(THREE.DynamicDrawUsage));
+  _cmdLinks = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xffc83a, fog: false, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
+  _cmdLinks.frustumCulled = false; _cmdLinks.renderOrder = 3; _cmdLinks.visible = false;
+  return _cmdLinks;
+}
 // Its reach, drawn on the street: a gold rim at the range, and a pulse that runs out to it
 const CMD_RING_GEOM = new THREE.RingGeometry(0.958, 1, 72).rotateX(-Math.PI / 2);
 const CMD_PULSE_GEOM = new THREE.RingGeometry(0.86, 1, 72).rotateX(-Math.PI / 2);
@@ -8402,11 +8425,11 @@ function _makeCommander(e) {
 }
 // Units inside a live command tank's range tick their weapon cooldowns 60% faster. Destroying one
 // (not a retreat) stuns everything that was taking its orders and pays a bonus.
-const _cmds = [];
+const _cmds = [], _stunAt = new THREE.Vector3();
 function _commandTanks(dt) {
   _cmds.length = 0;
   const list = state.run.cmds;
-  if (!list || !list.length) return;
+  if (!list || !list.length) { if (_cmdLinks) _cmdLinks.visible = false; return; }
   // (the run's own list: a destroyed unit leaves world.enemies before this runs)
   for (let i = list.length - 1; i >= 0; i--) if (list[i]._cmdDone) list.splice(i, 1);
   for (const e of list) {
@@ -8439,13 +8462,27 @@ function _commandTanks(dt) {
     addScore(600); addRage(10);
     havocCallout('COMMAND TANK DOWN', 'THEIR LINE BREAKS');
   }
-  if (!_cmds.length) return;
+  const links = _cmdLinkMesh();
+  if (!_cmds.length) { links.visible = false; return; }
+  if (links.parent !== scene) scene.add(links);
+  const pos = links.geometry.attributes.position, lift = (o) => (o.type === 'mech' ? 8 : o.type === 'heli' || o.type === 'jet' ? 0 : 3);
+  let n = 0;
   for (const o of world.enemies) {
     if (o.dead || o.commander || o._stunT > 0 || typeof o.cooldown !== 'number') continue;
     for (const c of _cmds) {
-      if (Math.hypot(o.root.position.x - c.root.position.x, o.root.position.z - c.root.position.z) <= CMD_RANGE) { o.cooldown -= dt * 0.6; break; }
+      if (Math.hypot(o.root.position.x - c.root.position.x, o.root.position.z - c.root.position.z) > CMD_RANGE) continue;
+      o.cooldown -= dt * 0.6;
+      if (n < CMD_LINKS) {
+        pos.setXYZ(n * 2, c.root.position.x, c.root.position.y + 8, c.root.position.z);
+        pos.setXYZ(n * 2 + 1, o.root.position.x, o.root.position.y + lift(o), o.root.position.z);
+        n++;
+      }
+      break;
     }
   }
+  links.geometry.setDrawRange(0, n * 2); pos.needsUpdate = true;
+  links.visible = n > 0;
+  links.material.opacity = 0.6 + 0.25 * Math.sin(world.time * 5);
 }
 /** Marks a spawned unit as an elite: tougher, bigger, flagged, and worth a drop. */
 const ELITE_GEOM = new THREE.OctahedronGeometry(0.9);

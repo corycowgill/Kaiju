@@ -313,22 +313,23 @@ const cinder = {
       erupt(o, Math.sin(a) * r, Math.cos(a) * r, a, rs(i, 0.2, 0.55), rs(i, 0.16, 0.26) * h, rs(i, 0.6, 1) * h, T, d, 0.16, t1 + d * 0.5);
     });
   },
-  cracks(fx, g, n, R, t0, w, c1 = MAGMA.hot, c2 = MAGMA.magma) {
+  // (given the world, a crack stops at the water's edge: the ground it splits ends there)
+  cracks(fx, g, n, R, t0, w, c1 = MAGMA.hot, c2 = MAGMA.magma, world = null) {
     const lines = [[], []];
     for (let k = 0; k < n; k++) {
       const a = (k / n) * TAU + rs(k, -0.25, 0.25), pts = [];
       for (let j = 0; j <= 10; j++) {
         const r = (j / 10) * R * rs(k + 7, 0.75, 1), b = a + Math.sin(j * 2.1 + k) * 0.07;
+        if (j && world?.isWater?.(g.position.x + Math.sin(b) * r, g.position.z + Math.cos(b) * r)) break;
         pts.push([Math.sin(b) * r, 0.5, Math.cos(b) * r]);
       }
-      lines[k % 2].push(pts);
+      if (pts.length > 2) lines[k % 2].push(pts);
     }
-    ribbon(fx, g, lines[0], c1, w, { t0, rise: 0.35, hold: 1.3, fade: 0.9, op: 0.9 });
-    ribbon(fx, g, lines[1], c2, w, { t0, rise: 0.35, hold: 1.3, fade: 0.9, op: 0.9 });
+    for (let k = 0; k < 2; k++) if (lines[k].length) ribbon(fx, g, lines[k], k ? c2 : c1, w, { t0, rise: 0.35, hold: 1.3, fade: 0.9, op: 0.9 });
   },
   roar(fx, g, R, world) {
     at(fx, 0, () => { world.spawnExplosion?.(g.position.clone().setY(4), 1.8); world.spawnShockwave?.(g.position.clone(), MAGMA.magma, R); });
-    cinder.cracks(fx, g, 9, R, 0, 2.6);
+    cinder.cracks(fx, g, 9, R, 0, 2.6, MAGMA.hot, MAGMA.magma, world);
     const K = 9;
     // lava fountains bursting up in a ring that runs outward
     const gr = Array.from({ length: K }, (_, k) => { const r = R * rs(k, 0.35, 0.92); return { a: (k / K) * TAU + rs(k, -0.3, 0.3), r, d: 0.05 + (r / R) * 0.4 }; });
@@ -382,7 +383,7 @@ const cinder = {
   },
   ult(fx, g, R, world) {
     at(fx, 0, () => { world.spawnExplosion?.(g.position.clone().setY(8), 3); placeScorch(world, g.position, 24); world.spawnShockwave?.(g.position.clone(), MAGMA.magma, R); });
-    cinder.cracks(fx, g, 14, R, 0.05, 3.4);
+    cinder.cracks(fx, g, 14, R, 0.05, 3.4, MAGMA.hot, MAGMA.magma, world);
     // the eruption column and its ash crown
     cloud(fx, g, 26, fire(0xffa040), (i, T, p) => {
       const age = T - i * 0.04, a = i * 2.399;
@@ -882,7 +883,7 @@ const thorn = {
   },
   roar(fx, g, R, world) {
     at(fx, 0, () => world.spawnShockwave?.(g.position.clone(), WOOD.leaf, R));
-    cinder.cracks(fx, g, 10, R, 0, 2.4, WOOD.glow, WOOD.leaf);
+    cinder.cracks(fx, g, 10, R, 0, 2.4, WOOD.glow, WOOD.leaf, world);
     cloud(fx, g, 1, burst(WOOD.leaf), (i, T, p) => { p.y = 8; p.w = p.h = 44; p.f = Math.min(63, T * 60); p.o = cl(1 - T / 1); });
     thorn.roots(fx, g, thorn.ring(24, R * 0.2, R * 0.95, 13, 26, 0.04, 0.6, 3), 2.6);
     thorn.spores(fx, g, 44, R, 0.1, 2.8, 40);
@@ -911,7 +912,7 @@ const thorn = {
   ult(fx, g, R, world) {
     at(fx, 0, () => world.spawnShockwave?.(g.position.clone(), WOOD.leaf, R));
     // a forest torn up out of the city
-    cinder.cracks(fx, g, 16, R, 0.05, 3, WOOD.glow, WOOD.leaf);
+    cinder.cracks(fx, g, 16, R, 0.05, 3, WOOD.glow, WOOD.leaf, world);
     cloud(fx, g, 1, burst(WOOD.leaf), (i, T, p) => { p.y = 14; p.w = p.h = 80; p.f = Math.min(63, T * 50); p.o = cl(1 - T / 1.2); });
     thorn.roots(fx, g, [...thorn.ring(16, R * 0.12, R * 0.45, 22, 36, 0.05, 0.4, 1), ...thorn.ring(22, R * 0.45, R, 26, 44, 0.45, 0.8, 31)], 3.4);
     thorn.spores(fx, g, 80, R, 0.2, 3.8, 60);
@@ -1344,7 +1345,7 @@ const ORIGINALS = {
   gojira: {
     // PRIMAL ROAR: the street splits and throws its dust and stone up in a ring
     roar(fx, g, R, world) {
-      cinder.cracks(fx, g, 10, R * 0.8, 0.02, 3.4, 0xe6ffe0, 0x2aff6a);
+      cinder.cracks(fx, g, 10, R * 0.8, 0.02, 3.4, 0xe6ffe0, 0x2aff6a, world);
       // (dust and stone come up off the street only: a burst that would land on water is pulled in to the feet)
       const K = 10, ring = Array.from({ length: K }, (_, k) => ({ a: (k / K) * TAU + rs(k + 40, -0.3, 0.3), r: R * rs(k + 41, 0.3, 0.85) }));
       if (world?.isWater) for (const q of ring) if (world.isWater(g.position.x + Math.sin(q.a) * q.r, g.position.z + Math.cos(q.a) * q.r)) q.r = R * 0.08;
