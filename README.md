@@ -420,6 +420,9 @@ Devourer, Adrenal Glands) and each boss (waves 4, 8, 12) is followed by an
 evolution. Elites and reinforcements arrive at wave 4; from wave 3 a gold-marked command
 tank makes the units round it reload faster until it is destroyed, which stuns
 them. Clearing a wave fast (SWIFT) or nearly unhurt (UNTOUCHED) pays a bonus.
+The menu's DIFFICULTY (Easy / Medium / Hard, `HAVOC_LEVELS` in `src/havocRun.js`)
+scales drop size, enemy health, damage taken, gunnery, rage and DNA, and delays the
+special units by one or two waves; Hard is the army at full strength.
 Wave 12 is the
 finale: claim the city or go endless. The last few units of a wave close in and
 then retreat instead of being hunted. Runs bank DNA for the Evolution Lab (menu),

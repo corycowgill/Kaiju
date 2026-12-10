@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHavocMeta, HAVOC_META_KEY, PERKS, FINAL_WAVE, threatStage, stageStarts, eliteCount, dnaForRun } from '../src/havocRun.js';
+import { createHavocMeta, HAVOC_META_KEY, PERKS, FINAL_WAVE, threatStage, stageStarts, eliteCount, dnaForRun, HAVOC_LEVELS, havocLevel } from '../src/havocRun.js';
 import { PROFILE_SAVE_KEYS } from '../src/playerProfiles.js';
 
 function store(initial) {
@@ -75,4 +75,13 @@ test('threat stages, elites and run payout scale with the wave', () => {
   assert.ok(dnaForRun({ score: 30000, wave: 6, bounties: 2 }) > dnaForRun({ score: 30000, wave: 6 }));
   assert.equal(dnaForRun({ score: 0, wave: 1, victory: true }), 400);
   assert.ok(PROFILE_SAVE_KEYS.includes(HAVOC_META_KEY));
+});
+
+test('difficulty levels: hard is the army unscaled, each step down is easier on every axis, unknown ids play medium', () => {
+  const { easy, medium, hard } = HAVOC_LEVELS;
+  for (const k of ['count', 'hp', 'dmg', 'skill']) { assert.equal(hard[k], 1); assert.ok(easy[k] < medium[k] && medium[k] < hard[k], k); }
+  assert.ok(easy.rage > medium.rage && medium.rage > hard.rage);
+  assert.ok(easy.late > medium.late && medium.late > hard.late && hard.late === 0);
+  assert.ok(easy.dna < medium.dna && medium.dna < hard.dna);
+  assert.equal(havocLevel('nightmare'), medium); assert.equal(havocLevel('hard'), hard);
 });

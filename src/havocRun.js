@@ -31,6 +31,18 @@ export function threatStage(wave) {
 /** True on the first wave of a stage (its arrival is announced). */
 export const stageStarts = (wave) => STAGES.some((s) => s.from === wave && wave > 1);
 
+// How hard a Havoc run is. Hard is the army at full strength; the others scale it down:
+//   count  size of each drop            hp     enemy health
+//   dmg    damage the kaiju takes       skill  gunnery (aim, fire rate, how they use ground)
+//   rage   rage earned                  late   waves by which elites, reinforcements, command tanks,
+//   dna    DNA paid for the run                rocket teams and strike jets arrive later
+export const HAVOC_LEVELS = Object.freeze({
+  easy: Object.freeze({ count: 0.7, hp: 0.75, dmg: 0.65, skill: 0.55, rage: 1.25, late: 2, dna: 0.7 }),
+  medium: Object.freeze({ count: 0.85, hp: 0.9, dmg: 0.82, skill: 0.8, rage: 1.1, late: 1, dna: 1 }),
+  hard: Object.freeze({ count: 1, hp: 1, dmg: 1, skill: 1, rage: 1, late: 0, dna: 1.3 }),
+});
+export const havocLevel = (id) => HAVOC_LEVELS[id] || HAVOC_LEVELS.medium;
+
 /** How many of a wave's units of one kind are elites (tougher, bigger, worth more). */
 export function eliteCount(wave, count) {
   if (wave < 4 || count <= 0) return 0;

@@ -55,7 +55,7 @@ import { installLocalizationDOM } from './i18nDOM.js';
 import { createPlayerHistory } from './playerHistory.js';
 import { createPlayerProfilesUI } from './playerProfilesUI.js';
 import { createHavocChallenges } from './havocChallenges.js';
-import { createHavocMeta, PERKS, FINAL_WAVE, threatStage, stageStarts, eliteCount, dnaForRun } from './havocRun.js';
+import { createHavocMeta, PERKS, FINAL_WAVE, threatStage, stageStarts, eliteCount, dnaForRun, HAVOC_LEVELS, havocLevel } from './havocRun.js';
 import { createHavocChallengesUI } from './havocChallengesUI.js';
 import { createHavocChallengeMode, missionClock } from './havocChallengeMode.js';
 import { prebakeAnims } from './wrestling/anims.js';
@@ -991,9 +991,12 @@ const _tracerWhite = new THREE.Color(1, 1, 1);
 // by wave (x0.42 on wave 1, +0.2 per wave, full strength from wave 4; was x0.30 / +0.175 / wave 5)
 // and stamps the time for out-of-combat regen. Shells are also stopped
 // by buildings (see _shellHitsBuilding), so cover matters.
+// The run's difficulty (havocRun.js HAVOC_LEVELS); anything that is not a Havoc run plays unscaled
+const _HV_FULL = HAVOC_LEVELS.hard;
+const _hv = () => state.run?.diff || _HV_FULL;
 function incomingDamageMult() {
   if (duel) return 1;
-  return Math.min(1, 0.42 + 0.2 * Math.max(0, (state.wave || 1) - 1));
+  return Math.min(1, 0.42 + 0.2 * Math.max(0, (state.wave || 1) - 1)) * _hv().dmg;
 }
 const OOC_REGEN_DELAY = 6.5; // seconds without taking damage
 const OOC_REGEN_RATE  = 2.0; // HP per second once out of combat
@@ -1227,7 +1230,7 @@ const world = {
     return effect;
   },
   // How good the army's gunnery is, 0..1: trained crews from the start, veterans by wave six (enemies.js muzzleShot)
-  militarySkill: function () { return duel ? .6 : Math.min(1, .15 + Math.max(0, (state.wave || 1) - 1) * .17); },
+  militarySkill: function () { return duel ? .6 : Math.min(1, .15 + Math.max(0, (state.wave || 1) - 1) * .17) * _hv().skill; },
   // Does a building stand on the line from `from` to `to`? (a gunner checks before firing)
   fireBlocked: function (from, to) {
     const n = Math.max(3, Math.min(18, Math.ceil(from.distanceTo(to) / 6)));
@@ -2381,6 +2384,7 @@ const modePicker = document.getElementById('game-mode');
 const playersPicker = document.getElementById('match-players');
 const devicesPicker = document.getElementById('local-devices');
 const rivalPicker = document.getElementById('vs-rival');
+const havocLevelPicker = document.getElementById('havoc-level'); // (how hard a Havoc run is: havocRun.js HAVOC_LEVELS)
 const aiLevelPicker = document.getElementById('ai-level'); // (the Title Match rival's skill: easy / medium / hard)
 for (const [key, monster] of Object.entries(MONSTERS)) rivalPicker.add(new Option(monster.name, key));
 const vsWarning = document.getElementById('vs-warning');
@@ -2406,6 +2410,7 @@ function _syncDeployment() {
   document.getElementById('menu').classList.toggle('local-setup', local);
   document.getElementById('match-players-label').hidden = !(vs || title);
   document.getElementById('ai-level-label').hidden = !(title && !local && !training);
+  document.getElementById('havoc-level-label').hidden = modePicker.value !== 'havoc';
   document.getElementById('local-devices-label').hidden = !local;
   document.getElementById('local-menu-help').hidden = !local;
   document.querySelector('#vs-rival-label > span').textContent = local ? 'PLAYER 2 · 相手' : 'AI RIVAL · 相手';
@@ -2448,6 +2453,7 @@ playersPicker.addEventListener('change', _syncDeployment);
 devicesPicker.addEventListener('change', _syncDeployment);
 rivalPicker.addEventListener('change', _syncDeployment);
 aiLevelPicker.addEventListener('change', _saveMenuPick);
+havocLevelPicker.addEventListener('change', _saveMenuPick);
 document.getElementById('lone-role').addEventListener('change',_syncDeployment);
 _syncDeployment();
 function updateLoneSoldier(dt) {
@@ -2529,7 +2535,7 @@ const MENU_PICK_KEY = 'kaijuMenuPick';
 function _saveMenuPick() {
   try {
     playerStorage.setItem(MENU_PICK_KEY, JSON.stringify({ mode: modePicker.value, monster: state.monsterKey,
-      rival: rivalPicker.value, aiLevel: aiLevelPicker.value, players: playersPicker.value === 'tutorial' ? 'solo' : playersPicker.value, devices: devicesPicker.value, role: document.getElementById('lone-role').value }));
+      rival: rivalPicker.value, aiLevel: aiLevelPicker.value, havocLevel: havocLevelPicker.value, players: playersPicker.value === 'tutorial' ? 'solo' : playersPicker.value, devices: devicesPicker.value, role: document.getElementById('lone-role').value }));
   } catch (e) { /* not persisted */ }
 }
 {
@@ -2541,6 +2547,7 @@ function _saveMenuPick() {
   if (saved && has(devicesPicker, saved.devices)) devicesPicker.value = saved.devices;
   if (saved && has(rivalPicker, saved.rival)) rivalPicker.value = saved.rival;
   if (saved && has(aiLevelPicker, saved.aiLevel)) aiLevelPicker.value = saved.aiLevel;
+  if (saved && has(havocLevelPicker, saved.havocLevel)) havocLevelPicker.value = saved.havocLevel;
   const role = document.getElementById('lone-role');
   if (saved && has(role, saved.role)) role.value = saved.role;
   const key = saved && MONSTERS[saved.monster] ? saved.monster : Object.keys(MONSTERS)[0];
@@ -4452,7 +4459,8 @@ function startWave(n, reinforce = false) {
     audio.bossSpawn();
   } else {
     showWaveBanner(waveName, run ? `${stage.tag} · ${theme.name}` : theme.name);
-    if (run && stageStarts(n)) toast(`${stage.tag} · ${stage.name}${n === 4 ? ' · ELITES DEPLOYED · THEY WILL REINFORCE' : ''}`, 'bad');
+    if (run && stageStarts(n)) toast(`${stage.tag} · ${stage.name}${n - _hv().late === 4 ? ' · ELITES DEPLOYED · THEY WILL REINFORCE' : ''}`, 'bad');
+    else if (run && n - _hv().late === 4) toast('ELITES DEPLOYED · THEY WILL REINFORCE', 'bad');
     audio.waveStart();
   }
   if (!reinforce) state._waveTheme = theme;
@@ -4520,7 +4528,7 @@ function startWave(n, reinforce = false) {
   // Boss waves: the boss is the fight, so the escort is halved (wave 4 was
   // 7-9 tanks + 2-3 helis + artillery on top of the boss).
   const m0 = theme ? theme.mods : { tank: 0.65, heli: 0.65, mech: 1.0, jet: 0.65, arty: 0.65, soldier: 0.65 };
-  const rf = reinforce ? 0.5 : 1;
+  const diff = _hv(), late = diff.late, rf = (reinforce ? 0.5 : 1) * diff.count;
   const m = { tank: m0.tank * rf, heli: m0.heli * rf, mech: m0.mech * rf, jet: m0.jet * rf, arty: m0.arty * rf, soldier: m0.soldier * rf };
   // (a bigger army, and everything a wave sooner: was 2 + 2n tanks, 1.2n helicopters, mechs and guns from wave 3)
   const tankCount   = Math.round((3 + n * 2.2) * m.tank);
@@ -4561,31 +4569,31 @@ function startWave(n, reinforce = false) {
   }
   // Armour thickens as the run goes on: +7% health a wave on everything in this drop (up to double),
   // and the bosses carry a quarter more on top
-  const tough = Math.min(2, 1 + 0.07 * (n - 1));
+  const tough = Math.min(2, 1 + 0.07 * (n - 1)) * diff.hp;
   for (let i = spawn0; i < enemies.length; i++) {
     const e = enemies[i], k = e === state.boss ? tough * 1.25 : tough;
-    if (k > 1 && e.maxHp) { e.maxHp = Math.round(e.maxHp * k); e.hp = e.maxHp; }
+    if (k !== 1 && e.maxHp) { e.maxHp = Math.max(1, Math.round(e.maxHp * k)); e.hp = e.maxHp; }
   }
   // Elites (Havoc runs, wave 4 on): a few of the wave's tanks, helicopters and mechs
   if (run) {
     let left = 6;
     for (const type of ['tank', 'heli', 'mech']) {
       const fresh = enemies.filter((e, i) => i >= spawn0 && e.type === type);
-      for (const e of fresh.slice(0, Math.min(left, eliteCount(n, fresh.length)))) { _makeElite(e); left--; }
+      for (const e of fresh.slice(0, Math.min(left, eliteCount(n - late, fresh.length)))) { _makeElite(e); left--; }
     }
     // Specialists: from wave 5 each infantry squad (the first six of a drop) has a rocket man, and from wave 6 every other jet carries a bomb
     let sq = 0, jt = 0;
     for (let i = spawn0; i < enemies.length; i++) {
       const e = enemies[i];
-      if (e.type === 'soldier' && n >= 5 && sq++ % 5 === 0 && sq <= 30) { e.rpg = true; e.root.scale.multiplyScalar(1.25); }
-      if (e.type === 'jet' && n >= 6 && jt++ % 2 === 0) e.bomber = true;
+      if (e.type === 'soldier' && n - late >= 5 && sq++ % 5 === 0 && sq <= 30) { e.rpg = true; e.root.scale.multiplyScalar(1.25); }
+      if (e.type === 'jet' && n - late >= 6 && jt++ % 2 === 0) e.bomber = true;
     }
-    if (!reinforce && (n === 5 || n === 6)) setTimeout(() => { if (!state.gameOver) toastMini(n === 5 ? 'ROCKET TEAMS IN THE INFANTRY' : 'STRIKE JETS · WATCH THE GROUND RINGS', 'bad'); }, 5200);
+    if (!reinforce && (n - late === 5 || n - late === 6)) setTimeout(() => { if (!state.gameOver) toastMini(n - late === 5 ? 'ROCKET TEAMS IN THE INFANTRY' : 'STRIKE JETS · WATCH THE GROUND RINGS', 'bad'); }, 5200);
     // A command tank (wave 3 on, two from wave 9): units near it reload faster until it is destroyed
-    if (!reinforce && n >= 3) {
+    if (!reinforce && n - late >= 3) {
       const tanks = enemies.filter((e, i) => i >= spawn0 && e.type === 'tank' && !e.elite);
-      for (const e of tanks.slice(0, n >= 9 ? 2 : 1)) _makeCommander(e);
-      if (n === 3 && tanks.length) setTimeout(() => { if (!state.gameOver) toastMini('COMMAND TANK ON THE FIELD · GOLD MARKER · KILL IT FIRST', 'bad'); }, 3500);
+      for (const e of tanks.slice(0, n - late >= 9 ? 2 : 1)) _makeCommander(e);
+      if (n - late === 3 && tanks.length) setTimeout(() => { if (!state.gameOver) toastMini('COMMAND TANK ON THE FIELD · GOLD MARKER · KILL IT FIRST', 'bad'); }, 3500);
     }
     run.spawned = reinforce ? run.spawned : enemies.length;
   }
@@ -4653,7 +4661,7 @@ function addScore(base) {
 function addRage(amount) {
   if (_dmgSrc) return;
   // (a Havoc run pays out a fifth less: the ultimate is earned, not waited for)
-  state.rage = Math.min(state.maxRage, state.rage + amount * (state.run ? 0.8 : 1) * (state.upgrades?.rageGainMult || 1));
+  state.rage = Math.min(state.maxRage, state.rage + amount * (state.run ? 0.8 * state.run.diff.rage : 1) * (state.upgrades?.rageGainMult || 1));
   if (state.rage >= state.maxRage && !state._announcedUlt) {
     state._announcedUlt = true;
     toastMini('ULTIMATE READY · Q', 'good');
@@ -6846,7 +6854,7 @@ function updateWorld(dt, dtReal = dt) {
   if (_rival) _rivalWorldTick(dt); // the rival kaiju wades and crushes what it stands on, as the player does
 
   // Slowly regenerate small rage when idle (rageGain upgrade)
-  if (_rules.passiveRage) state.rage = Math.min(state.maxRage, state.rage + dt * (duel ? 5 : state.run ? 1 : 1.5) * state.upgrades.rageGainMult);
+  if (_rules.passiveRage) state.rage = Math.min(state.maxRage, state.rage + dt * (duel ? 5 : state.run ? state.run.diff.rage : 1.5) * state.upgrades.rageGainMult);
   // Adrenal Glands: the share of the cooldown tick the upgrade adds
   if (state.upgrades.cdMult > 1) {
     const extra = dt * (state.upgrades.cdMult - 1);
@@ -8190,7 +8198,7 @@ function _havocRunReset() {
 const _bloodRaging = () => state.upgrades.bloodRage && state.hp > 0 && state.hp < state.maxHp * 0.4;
 function _havocRunStart() {
   const lv = world.level || selectedLevel;
-  state.run = { city: lv, waveT: 0, bounty: null, bountyTried: false, bounties: 0, bonusPicks: 0, newLandmarks: 0,
+  state.run = { city: lv, level: havocLevelPicker.value, diff: havocLevel(havocLevelPicker.value), waveT: 0, bounty: null, bountyTried: false, bounties: 0, bonusPicks: 0, newLandmarks: 0,
     taken: new Set(), evos: new Set(), endless: false, stragT: -1, retreated: false, reinforced: false, spawned: 0, auraT: 0, blasts: [], paid: false };
   const names = new Set();
   for (const b of world.buildings || []) { const n = _checklistName(b); if (n && !b.destroyed) names.add(n); }
@@ -8327,7 +8335,7 @@ function _havocRunUpdate(dt) {
   let live = 0;
   for (const e of world.enemies) if (!e.dead) live++;
   // (from wave 4 a thinned-out wave calls in a second drop, once)
-  if (state.wave >= 4 && !run.reinforced && run.spawned > 0 && live > 0 && live <= run.spawned * 0.4 && !boss) {
+  if (state.wave - run.diff.late >= 4 && !run.reinforced && run.spawned > 0 && live > 0 && live <= run.spawned * 0.4 && !boss) {
     run.reinforced = true; run.stragT = -1;
     startWave(state.wave, true);
     return;
@@ -8522,7 +8530,7 @@ function _havocRunFinish(victory) {
   if (!run || run.paid) return null;
   run.paid = true;
   _bountyClear();
-  const dna = havocMeta.earn(dnaForRun({ score: state.score, wave: state.wave, victory, bounties: run.bounties, newLandmarks: run.newLandmarks }));
+  const dna = havocMeta.earn(Math.round(dnaForRun({ score: state.score, wave: state.wave, victory, bounties: run.bounties, newLandmarks: run.newLandmarks }) * run.diff.dna));
   if (victory) havocMeta.win(run.city);
   havocMeta.flush();
   return { dna, bank: havocMeta.bank, fresh: run.newLandmarks, ...havocMeta.progress(run.city) };
