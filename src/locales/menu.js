@@ -44,6 +44,9 @@ Player 1|Jugador 1|Joueur 1|プレイヤー1|玩家1
 Player 2|Jugador 2|Joueur 2|プレイヤー2|玩家2
 Solo|En solitario|Solo|1人プレイ|单人
 Solo · vs AI|Solo · contra IA|Solo · contre l’IA|1人 · CPU対戦|单人 · 对战电脑
+Easy|Fácil|Facile|かんたん|简单
+Medium|Normal|Moyen|ふつう|普通
+Hard|Difícil|Difficile|むずかしい|困难
 Local · 2 players|Local · 2 jugadores|Local · 2 joueurs|ローカル · 2人|本地 · 双人
 Auto · connected devices|Auto · dispositivos conectados|Auto · appareils connectés|自動 · 接続中の機器|自动 · 已连接的设备
 Shared keyboard|Teclado compartido|Clavier partagé|キーボード共有|共享键盘

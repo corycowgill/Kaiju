@@ -515,7 +515,7 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     fx: { dustBurst: noop, add: noop, waterImpact: never }, markShadowCaster: noop,
     ui: { popup: noop, message: noop, banner: noop, toast: noop, toastMini: noop, warnIndicator: noop, damageIndicator: noop },
     input: { keys: {}, held: never, pressed: never, released: never, moveX: 0, moveZ: 0, sprint: false, attack: false, wheel: 0, lookX: 0, lookY: 0, pointerLocked: false, registerTouchControl: noop, bindTouchButton: noop, pad: { connected: false, down: never, pressed: never, axis: () => 0, lt: 0, rt: 0, reserve: noop } },
-    rules: { oocRegen: true, passiveRage: true }, addScore: noop, addRage: noop,
+    aiLevel: 'medium', rules: { oocRegen: true, passiveRage: true }, addScore: noop, addRage: noop,
     gameOver: (victory, text) => { over = { victory, text }; },
     offerUpgrades: (cb) => { upgradesOffered++; if (cb) cb({}); }, // corner advice: picked at once
     military: { spawn: (k, n) => n, clear: noop, count: 0 },

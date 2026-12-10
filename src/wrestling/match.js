@@ -16,6 +16,14 @@ import { FINISHERS } from './grapple.js';
 import { placeText } from './venue.js';
 
 /** Match tuning. */
+/** The solo rival's level (ctx.aiLevel, the menu's AI LEVEL): medium is the game as tuned.
+ *  skill scales and shifts the difficulty the AI turns into reactions, blocks and reversals
+ *  (rivalAI.js AI_TUNE), floor is the least it may be; atk and hp scale its damage and health. */
+export const AI_LEVELS = {
+  easy: { skillMul: 0.45, skillAdd: 0, floor: 0, cap: 0.3, atk: 0.75, hp: 0.82 },
+  medium: { skillMul: 1, skillAdd: 0, floor: 0, cap: Infinity, atk: 1, hp: 1 },
+  hard: { skillMul: 1.15, skillAdd: 0.45, floor: 0.45, cap: Infinity, atk: 1.2, hp: 1.15 },
+};
 export const MATCH = {
   bestOf: 3,
   hpBase: 150, hpStat: 0.45, // match health = hpBase + hpStat x the kaiju's stats.hp (226 / 249 / 267: character, not a mismatch)
@@ -183,8 +191,9 @@ export function createMatch(ctx, W) {
     if (ctx.local?.enabled || W.online) { s.difficulty = 0; r.atkMult = 1; return; }
     // (the first title match ramps more gently fall to fall: it is where a new player learns the game)
     const first = s.defense === 0, k = first ? MATCH.firstRamp : 1;
-    s.difficulty = 0.25 * s.defense + 0.12 * k * Math.max(0, s.fall - 1) + (ctx.tour?.difficulty || 0);
-    r.atkMult = Math.min(MATCH.rivalAtkMax, (first ? MATCH.firstAtk : MATCH.rivalAtk) + MATCH.rivalAtkPerFall * k * Math.max(0, s.fall - 1) + MATCH.rivalAtkPerDefense * s.defense + (ctx.tour?.attack || 0));
+    const L = AI_LEVELS[ctx.aiLevel] || AI_LEVELS.medium;
+    s.difficulty = Math.min(L.cap, Math.max(L.floor, (0.25 * s.defense + 0.12 * k * Math.max(0, s.fall - 1) + (ctx.tour?.difficulty || 0)) * L.skillMul + L.skillAdd));
+    r.atkMult = Math.min(MATCH.rivalAtkMax, ((first ? MATCH.firstAtk : MATCH.rivalAtk) + MATCH.rivalAtkPerFall * k * Math.max(0, s.fall - 1) + MATCH.rivalAtkPerDefense * s.defense + (ctx.tour?.attack || 0)) * L.atk);
   }
 
   // ------------------------------------------------------------------ match / fall
@@ -198,7 +207,7 @@ export function createMatch(ctx, W) {
     if (s.defense === 0) p.maxHp = Math.round(MATCH.hpBase + MATCH.hpStat * p.cfg.stats.hp); // (health upgrades add to it from here)
     p.hp = p.maxHp;
     const hp = Math.round((MATCH.hpBase + MATCH.hpStat * r.cfg.stats.hp) * ((ctx.local?.enabled || W.online) ? 1 : s.defense === 0 ? MATCH.firstHp : MATCH.rivalHp) * (1 + MATCH.rivalHpPerDefense * s.defense));
-    r.maxHp = Math.round(hp * (ctx.tour?.hp || 1)); r.hp = r.maxHp;
+    r.maxHp = Math.round(hp * (ctx.tour?.hp || 1) * ((ctx.local?.enabled || W.online) ? 1 : (AI_LEVELS[ctx.aiLevel] || AI_LEVELS.medium).hp)); r.hp = r.maxHp;
     p.momentum = Math.min(p.momentum, 50); r.momentum = 0;
     for (const f of [p, r]) { f._cbMatch = 0; f.finKicked = false; }
     rallied.player = rallied.rival = false;

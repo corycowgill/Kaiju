@@ -2378,6 +2378,7 @@ const modePicker = document.getElementById('game-mode');
 const playersPicker = document.getElementById('match-players');
 const devicesPicker = document.getElementById('local-devices');
 const rivalPicker = document.getElementById('vs-rival');
+const aiLevelPicker = document.getElementById('ai-level'); // (the Title Match rival's skill: easy / medium / hard)
 for (const [key, monster] of Object.entries(MONSTERS)) rivalPicker.add(new Option(monster.name, key));
 const vsWarning = document.getElementById('vs-warning');
 const bossName = document.getElementById('boss-name');
@@ -2396,6 +2397,7 @@ function _syncDeployment() {
   const local = (vs || title) && playersPicker.value === 'local';
   document.getElementById('menu').classList.toggle('local-setup', local);
   document.getElementById('match-players-label').hidden = !(vs || title);
+  document.getElementById('ai-level-label').hidden = !(title && !local);
   document.getElementById('local-devices-label').hidden = !local;
   document.getElementById('local-menu-help').hidden = !local;
   document.querySelector('#vs-rival-label > span').textContent = local ? 'PLAYER 2 · 相手' : 'AI RIVAL · 相手';
@@ -2436,6 +2438,7 @@ modePicker.addEventListener('change',_syncDeployment);
 playersPicker.addEventListener('change', _syncDeployment);
 devicesPicker.addEventListener('change', _syncDeployment);
 rivalPicker.addEventListener('change', _syncDeployment);
+aiLevelPicker.addEventListener('change', _saveMenuPick);
 document.getElementById('lone-role').addEventListener('change',_syncDeployment);
 _syncDeployment();
 function updateLoneSoldier(dt) {
@@ -2517,7 +2520,7 @@ const MENU_PICK_KEY = 'kaijuMenuPick';
 function _saveMenuPick() {
   try {
     playerStorage.setItem(MENU_PICK_KEY, JSON.stringify({ mode: modePicker.value, monster: state.monsterKey,
-      rival: rivalPicker.value, players: playersPicker.value, devices: devicesPicker.value, role: document.getElementById('lone-role').value }));
+      rival: rivalPicker.value, aiLevel: aiLevelPicker.value, players: playersPicker.value, devices: devicesPicker.value, role: document.getElementById('lone-role').value }));
   } catch (e) { /* not persisted */ }
 }
 {
@@ -2528,6 +2531,7 @@ function _saveMenuPick() {
   if (saved && has(playersPicker, saved.players)) playersPicker.value = saved.players;
   if (saved && has(devicesPicker, saved.devices)) devicesPicker.value = saved.devices;
   if (saved && has(rivalPicker, saved.rival)) rivalPicker.value = saved.rival;
+  if (saved && has(aiLevelPicker, saved.aiLevel)) aiLevelPicker.value = saved.aiLevel;
   const role = document.getElementById('lone-role');
   if (saved && has(role, saved.role)) role.value = saved.role;
   const key = saved && MONSTERS[saved.monster] ? saved.monster : Object.keys(MONSTERS)[0];
@@ -8026,6 +8030,7 @@ const ctx = {
     },
   },
   // flow
+  get aiLevel() { return aiLevelPicker.value; }, // the solo Title Match rival: 'easy' | 'medium' | 'hard'
   rules: _rules,
   addScore, addRage,
   gameOver, offerUpgrades, continueRun,
