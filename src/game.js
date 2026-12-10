@@ -988,15 +988,15 @@ const _tracerWhite = new THREE.Color(1, 1, 1);
 // Early waves were lethal: wave 1 (4 tanks + 1 heli, no line-of-sight
 // check) dealt ~14.6 DPS to a stationary kaiju, i.e. death in 12-18 s.
 // All damage TO the kaiju now goes through hurtKaiju(), which scales it
-// by wave (x0.30 on wave 1, +0.175 per wave, full strength from wave 5; was x0.20 / +0.16 / wave 6)
+// by wave (x0.42 on wave 1, +0.2 per wave, full strength from wave 4; was x0.30 / +0.175 / wave 5)
 // and stamps the time for out-of-combat regen. Shells are also stopped
 // by buildings (see _shellHitsBuilding), so cover matters.
 function incomingDamageMult() {
   if (duel) return 1;
-  return Math.min(1, 0.30 + 0.175 * Math.max(0, (state.wave || 1) - 1));
+  return Math.min(1, 0.42 + 0.2 * Math.max(0, (state.wave || 1) - 1));
 }
-const OOC_REGEN_DELAY = 5.0; // seconds without taking damage
-const OOC_REGEN_RATE  = 2.5; // HP per second once out of combat
+const OOC_REGEN_DELAY = 6.5; // seconds without taking damage
+const OOC_REGEN_RATE  = 2.0; // HP per second once out of combat
 // Burst cap: damage over a ~3 s leaky window is limited to
 // DPS_CAP_FRAC(wave) x maxHp per second; anything above it is cut to 5%
 // (was 15%, which let a boss volley stream through: ~12 HP/s sustained).
@@ -1007,7 +1007,8 @@ function dpsCapFrac() {
   if (duel) return .10;
   const w = state.wave || 1;
   // (raised with the army's better gunnery: was 0.025 + 0.005 per wave, then 0.035 + 0.008 up to 0.10)
-  const base = w <= 3 ? 0.032 + 0.006 * (w - 1) : Math.min(0.12, 0.046 + 0.009 * (w - 3));
+  // (and again with the harder army: x1.2 on the line above it)
+  const base = w <= 3 ? 0.038 + 0.008 * (w - 1) : Math.min(0.145, 0.056 + 0.011 * (w - 3));
   // Boss waves (every 4th) get 20% headroom off: the boss fight should be
   // a 60-120 s duel, not an escort-fire race (wave 4 killed in 18-33 s).
   return state.boss && !state.boss.dead ? base * 0.8 : base;
@@ -1224,8 +1225,8 @@ const world = {
     this.effects.push(effect);
     return effect;
   },
-  // How good the army's gunnery is, 0..1: it climbs over the first eight waves (enemies.js muzzleShot)
-  militarySkill: function () { return duel ? .6 : Math.min(1, Math.max(0, ((state.wave || 1) - 1) / 7)); },
+  // How good the army's gunnery is, 0..1: trained crews from the start, veterans by wave six (enemies.js muzzleShot)
+  militarySkill: function () { return duel ? .6 : Math.min(1, .15 + Math.max(0, (state.wave || 1) - 1) * .17); },
   // Does a building stand on the line from `from` to `to`? (a gunner checks before firing)
   fireBlocked: function (from, to) {
     const n = Math.max(3, Math.min(18, Math.ceil(from.distanceTo(to) / 6)));
@@ -3776,6 +3777,7 @@ async function _startGameInner(key) {
   state.score = 0;
   state.rage = 0;
   state.wave = 0;
+  state.run = null; // (a Havoc run sets its own in _havocRunStart; no other mode inherits the last one)
   state.elapsedTime = 0;
 
   // Loading screen elements
@@ -4432,10 +4434,10 @@ function startWave(n, reinforce = false) {
     { id: 'air',      name: 'AIR DOMINANCE',             mods: { tank: 0.5, heli: 2.5, mech: 0.0, jet: 2.5, arty: 0.0, soldier: 0.0 } },
     { id: 'siege',    name: 'ARTILLERY SIEGE',           mods: { tank: 0.5, heli: 0.5, mech: 1.2, jet: 0.5, arty: 3.0, soldier: 0.5 } },
   ];
-  // Waves 2-3 only roll the gentle themes (standard / infantry swarm); the
+  // Wave 2 only rolls the gentle themes (standard / infantry swarm); the
   // spiky ones (armor x2 tanks, air x2.5 helis+jets, siege x3 artillery)
-  // unlock from wave 4 so pressure ramps instead of spiking at wave 2.
-  const themePool = n <= 3 ? THEMES.slice(0, 2) : THEMES;
+  // unlock from wave 3 so pressure ramps instead of spiking at wave 2.
+  const themePool = n <= 2 ? THEMES.slice(0, 2) : THEMES;
   const theme = reinforce ? (state._waveTheme || THEMES[0]) : isBossWave ? null : (n <= 1 ? THEMES[0] : themePool[Math.floor(Math.random() * themePool.length)]);
   const waveName = run && !run.endless ? (n === FINAL_WAVE ? 'FINAL WAVE' : `WAVE ${n} / ${FINAL_WAVE}`) : `WAVE ${n}`;
   if (reinforce) {
@@ -4448,8 +4450,7 @@ function startWave(n, reinforce = false) {
     audio.bossSpawn();
   } else {
     showWaveBanner(waveName, run ? `${stage.tag} · ${theme.name}` : theme.name);
-    if (run && stageStarts(n)) toast(`${stage.tag} · ${stage.name}${n === 5 ? ' · ELITE UNITS DEPLOYED' : n === 7 ? ' · THEY WILL REINFORCE' : ''}`, 'bad');
-    else if (run && n === 5) toast('ELITES DEPLOYED · SIEGE TANKS · GUNSHIPS · WAR MECHS', 'bad');
+    if (run && stageStarts(n)) toast(`${stage.tag} · ${stage.name}${n === 4 ? ' · ELITES DEPLOYED · THEY WILL REINFORCE' : ''}`, 'bad');
     audio.waveStart();
   }
   if (!reinforce) state._waveTheme = theme;
@@ -4516,15 +4517,16 @@ function startWave(n, reinforce = false) {
   // Baseline scaling, then theme-modulated
   // Boss waves: the boss is the fight, so the escort is halved (wave 4 was
   // 7-9 tanks + 2-3 helis + artillery on top of the boss).
-  const m0 = theme ? theme.mods : { tank: 0.5, heli: 0.5, mech: 1.0, jet: 0.5, arty: 0.5, soldier: 0.5 };
-  const rf = reinforce ? 0.4 : 1;
+  const m0 = theme ? theme.mods : { tank: 0.65, heli: 0.65, mech: 1.0, jet: 0.65, arty: 0.65, soldier: 0.65 };
+  const rf = reinforce ? 0.5 : 1;
   const m = { tank: m0.tank * rf, heli: m0.heli * rf, mech: m0.mech * rf, jet: m0.jet * rf, arty: m0.arty * rf, soldier: m0.soldier * rf };
-  const tankCount   = Math.round((2 + n * 2) * m.tank);
-  const heliCount   = Math.min(12, Math.round(Math.floor(n * 1.2) * m.heli));
-  const mechCount   = (n >= 3 && !isBossWave) ? Math.max(0, Math.round((n - 2) * m.mech)) : 0;
-  const jetCount    = n >= 2 ? Math.min(8, Math.round(Math.floor(n / 2) * m.jet)) : 0;
-  const artyCount   = n >= 3 ? Math.min(8, Math.round(Math.floor((n - 1) / 2) * m.arty)) : 0;
-  const soldierSquads = Math.max(0, Math.round((n >= 2 ? Math.floor(n / 2) : 0) * m.soldier));
+  // (a bigger army, and everything a wave sooner: was 2 + 2n tanks, 1.2n helicopters, mechs and guns from wave 3)
+  const tankCount   = Math.round((3 + n * 2.2) * m.tank);
+  const heliCount   = Math.min(14, Math.round((1 + Math.floor(n * 1.3)) * m.heli));
+  const mechCount   = (n >= 2 && !isBossWave) ? Math.max(0, Math.round((n - 1) * m.mech)) : 0;
+  const jetCount    = n >= 2 ? Math.min(10, Math.round(Math.floor((n + 1) / 2) * m.jet)) : 0;
+  const artyCount   = n >= 2 ? Math.min(9, Math.round(Math.floor(n / 2) * m.arty)) : 0;
+  const soldierSquads = Math.max(0, Math.round(Math.floor((n + 1) / 2) * m.soldier));
 
   for (let i = 0; i < tankCount; i++) {
     const [x, z] = spawnPos(160 + Math.random() * 80);
@@ -4555,7 +4557,14 @@ function startWave(n, reinforce = false) {
       const sol = new Soldier(sx, sz); scene.add(sol.root); enemies.push(sol);
     }
   }
-  // Elites (Havoc runs, wave 5 on): a few of the wave's tanks, helicopters and mechs
+  // Armour thickens as the run goes on: +7% health a wave on everything in this drop (up to double),
+  // and the bosses carry a quarter more on top
+  const tough = Math.min(2, 1 + 0.07 * (n - 1));
+  for (let i = spawn0; i < enemies.length; i++) {
+    const e = enemies[i], k = e === state.boss ? tough * 1.25 : tough;
+    if (k > 1 && e.maxHp) { e.maxHp = Math.round(e.maxHp * k); e.hp = e.maxHp; }
+  }
+  // Elites (Havoc runs, wave 4 on): a few of the wave's tanks, helicopters and mechs
   if (run) {
     let left = 6;
     for (const type of ['tank', 'heli', 'mech']) {
@@ -4627,7 +4636,8 @@ function addScore(base) {
 }
 function addRage(amount) {
   if (_dmgSrc) return;
-  state.rage = Math.min(state.maxRage, state.rage + amount * (state.upgrades?.rageGainMult || 1));
+  // (a Havoc run pays out a fifth less: the ultimate is earned, not waited for)
+  state.rage = Math.min(state.maxRage, state.rage + amount * (state.run ? 0.8 : 1) * (state.upgrades?.rageGainMult || 1));
   if (state.rage >= state.maxRage && !state._announcedUlt) {
     state._announcedUlt = true;
     toastMini('ULTIMATE READY · Q', 'good');
@@ -6810,7 +6820,7 @@ function updateWorld(dt, dtReal = dt) {
   if (_rival) _rivalWorldTick(dt); // the rival kaiju wades and crushes what it stands on, as the player does
 
   // Slowly regenerate small rage when idle (rageGain upgrade)
-  if (_rules.passiveRage) state.rage = Math.min(state.maxRage, state.rage + dt * (duel ? 5 : 1.5) * state.upgrades.rageGainMult);
+  if (_rules.passiveRage) state.rage = Math.min(state.maxRage, state.rage + dt * (duel ? 5 : state.run ? 1 : 1.5) * state.upgrades.rageGainMult);
   // Adrenal Glands: the share of the cooldown tick the upgrade adds
   if (state.upgrades.cdMult > 1) {
     const extra = dt * (state.upgrades.cdMult - 1);
@@ -8282,8 +8292,8 @@ function _havocRunUpdate(dt) {
   const boss = state.boss && !state.boss.dead;
   let live = 0;
   for (const e of world.enemies) if (!e.dead) live++;
-  // (from wave 7 a thinned-out wave calls in a second drop, once)
-  if (state.wave >= 7 && !run.reinforced && run.spawned > 0 && live > 0 && live <= run.spawned * 0.35 && !boss) {
+  // (from wave 4 a thinned-out wave calls in a second drop, once)
+  if (state.wave >= 4 && !run.reinforced && run.spawned > 0 && live > 0 && live <= run.spawned * 0.4 && !boss) {
     run.reinforced = true; run.stragT = -1;
     startWave(state.wave, true);
     return;
@@ -8333,12 +8343,12 @@ function _eliteAttacks(dt) {
     if (e.type === 'tank') {
       _eliteAim(e, kp);
       if (d > 115 || world.fireBlocked(_elFrom, _elTo.set(kp.x, 8, kp.z))) { e._eliteT = 0.6; continue; }
-      e._burst = 3; e._burstT = 0; e._eliteT = 5.5;
+      e._burst = 3; e._burstT = 0; e._eliteT = 4.6;
     } else if (e.type === 'heli') {
       if (d > 130) { e._eliteT = 0.6; continue; }
       for (const yaw of [-0.21, -0.07, 0.07, 0.21]) { _eliteAim(e, kp, yaw); world.spawnShell(_elFrom, _elDir, 'rocket'); }
       world.spawnMuzzleFlash(_elFrom, 0.7);
-      e._eliteT = 6.5;
+      e._eliteT = 5.5;
     } else if (e.type === 'mech' || e.mk2) {
       if (d > 190 || d < 28) { e._eliteT = 0.6; continue; }
       _eliteAim(e, kp);
@@ -8348,7 +8358,7 @@ function _eliteAttacks(dt) {
         world.spawnArtilleryShell(_elFrom.clone(), new THREE.Vector3(kp.x + Math.cos(a) * r, 0, kp.z + Math.sin(a) * r));
       }
       world.spawnMuzzleFlash(_elFrom, 0.8);
-      e._eliteT = e.mk2 ? 8 : 7;
+      e._eliteT = e.mk2 ? 6.5 : 6;
     } else e._eliteT = 1e9;
   }
 }

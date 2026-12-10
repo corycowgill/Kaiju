@@ -33,8 +33,8 @@ export const stageStarts = (wave) => STAGES.some((s) => s.from === wave && wave 
 
 /** How many of a wave's units of one kind are elites (tougher, bigger, worth more). */
 export function eliteCount(wave, count) {
-  if (wave < 5 || count <= 0) return 0;
-  return Math.min(count, Math.max(1, Math.floor(count * Math.min(0.5, 0.12 + (wave - 5) * 0.05))));
+  if (wave < 4 || count <= 0) return 0;
+  return Math.min(count, Math.max(1, Math.floor(count * Math.min(0.5, 0.12 + (wave - 4) * 0.05))));
 }
 
 /** DNA paid for a finished run. */

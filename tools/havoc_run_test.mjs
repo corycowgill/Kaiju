@@ -66,7 +66,8 @@ test('threat stages, elites and run payout scale with the wave', () => {
   assert.equal(threatStage(FINAL_WAVE + 1).name, 'ENDLESS RAMPAGE');
   assert.equal(stageStarts(1), false);
   assert.equal(stageStarts(4), true);
-  assert.equal(eliteCount(4, 10), 0);
+  assert.equal(eliteCount(3, 10), 0);
+  assert.equal(eliteCount(4, 10), 1);
   assert.equal(eliteCount(5, 10), 1);
   assert.ok(eliteCount(12, 10) <= 5);
   assert.equal(eliteCount(9, 0), 0);
