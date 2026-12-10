@@ -1343,9 +1343,11 @@ const helix = (L, r, turns, ph, n = 22, z0 = 0) => Array.from({ length: n + 1 },
 const ORIGINALS = {
   gojira: {
     // PRIMAL ROAR: the street splits and throws its dust and stone up in a ring
-    roar(fx, g, R) {
+    roar(fx, g, R, world) {
       cinder.cracks(fx, g, 10, R * 0.8, 0.02, 3.4, 0xe6ffe0, 0x2aff6a);
+      // (dust and stone come up off the street only: a burst that would land on water is pulled in to the feet)
       const K = 10, ring = Array.from({ length: K }, (_, k) => ({ a: (k / K) * TAU + rs(k + 40, -0.3, 0.3), r: R * rs(k + 41, 0.3, 0.85) }));
+      if (world?.isWater) for (const q of ring) if (world.isWater(g.position.x + Math.sin(q.a) * q.r, g.position.z + Math.cos(q.a) * q.r)) q.r = R * 0.08;
       cloud(fx, g, K * 4, dust(0x9a8468), (i, T, p) => {
         const q = ring[i % K], j = Math.floor(i / K), age = T - 0.04 - (q.r / R) * 0.35 - j * 0.04;
         if (age < 0) return;

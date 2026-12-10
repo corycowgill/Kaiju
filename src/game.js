@@ -8379,6 +8379,11 @@ function _eliteAttacks(dt) {
 /** A command tank: gold marker, tougher, and it drives the units round it. */
 const CMD_MAT = new THREE.MeshBasicMaterial({ color: 0xffc83a, fog: false });
 const CMD_RANGE = 85;
+// Its reach, drawn on the street: a gold rim at the range, and a pulse that runs out to it
+const CMD_RING_GEOM = new THREE.RingGeometry(0.958, 1, 72).rotateX(-Math.PI / 2);
+const CMD_PULSE_GEOM = new THREE.RingGeometry(0.86, 1, 72).rotateX(-Math.PI / 2);
+CMD_RING_GEOM.userData.shared = CMD_PULSE_GEOM.userData.shared = true;
+const _cmdRingMat = () => new THREE.MeshBasicMaterial({ color: 0xffc83a, fog: false, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false });
 function _makeCommander(e) {
   e.commander = true;
   (state.run.cmds ||= []).push(e);
@@ -8387,6 +8392,13 @@ function _makeCommander(e) {
   const flag = new THREE.Mesh(ELITE_GEOM, CMD_MAT);
   flag.position.y = 7; flag.scale.set(1.3, 2, 1.3);
   e.root.add(flag);
+  const k = CMD_RANGE / e.root.scale.x;
+  const rim = new THREE.Mesh(CMD_RING_GEOM, _cmdRingMat()), pulse = new THREE.Mesh(CMD_PULSE_GEOM, _cmdRingMat());
+  rim.scale.set(k, 1, k); rim.position.y = pulse.position.y = 0.45 / e.root.scale.x;
+  rim.renderOrder = pulse.renderOrder = 3;
+  rim.castShadow = pulse.castShadow = false;
+  e.root.add(rim, pulse);
+  e._cmdRim = rim; e._cmdPulse = pulse; e._cmdK = k;
 }
 // Units inside a live command tank's range tick their weapon cooldowns 60% faster. Destroying one
 // (not a retreat) stuns everything that was taking its orders and pays a bonus.
@@ -8398,14 +8410,32 @@ function _commandTanks(dt) {
   // (the run's own list: a destroyed unit leaves world.enemies before this runs)
   for (let i = list.length - 1; i >= 0; i--) if (list[i]._cmdDone) list.splice(i, 1);
   for (const e of list) {
-    if (!e.dead) { _cmds.push(e); e._cmdAt = e._cmdAt || new THREE.Vector3(); e._cmdAt.copy(e.root.position); continue; }
+    if (!e.dead) {
+      _cmds.push(e); e._cmdAt = e._cmdAt || new THREE.Vector3(); e._cmdAt.copy(e.root.position);
+      // (the rim breathes; the pulse runs out from the hull every 1.6 s and fades as it arrives)
+      const u = (world.time / 1.6 + (e._unitId || 0) * 0.37) % 1;
+      e._cmdRim.material.opacity = 0.7 + 0.2 * Math.sin(world.time * 3);
+      e._cmdPulse.scale.set(e._cmdK * (0.06 + 0.94 * u), 1, e._cmdK * (0.06 + 0.94 * u));
+      e._cmdPulse.material.opacity = 0.8 * (1 - u) * (1 - u);
+      continue;
+    }
     if (e._cmdDone) continue;
     e._cmdDone = true;
+    if (e._cmdRim) { e._cmdRim.visible = e._cmdPulse.visible = false; e._cmdRim.material.dispose(); e._cmdPulse.material.dispose(); }
     if (!(e.hp <= 0 || e._crushed) || !e._cmdAt) continue;
     for (const o of world.enemies) {
-      if (!o.dead && o.type !== 'boss' && Math.hypot(o.root.position.x - e._cmdAt.x, o.root.position.z - e._cmdAt.z) <= CMD_RANGE) o._stunT = Math.max(o._stunT || 0, 3);
+      if (o.dead || o.type === 'boss' || Math.hypot(o.root.position.x - e._cmdAt.x, o.root.position.z - e._cmdAt.z) > CMD_RANGE) continue;
+      o._stunT = Math.max(o._stunT || 0, 3);
+      // (each unit that loses its orders shorts out where it stands)
+      _tmpV3.copy(o.root.position); _tmpV3.y += o.type === 'mech' ? 8 : 3;
+      world.spawnHitPulse(_tmpV3, 0xffc83a); world.spawnSparks(_tmpV3.clone(), 10);
     }
-    world.spawnShockwave(e._cmdAt.clone().setY(1), 0xffc83a, CMD_RANGE * 0.6);
+    // (the tank goes up harder than a line tank, and the ring it drew runs out to its full range)
+    const at = e._cmdAt.clone().setY(1);
+    world.spawnShockwave(at, 0xffc83a, CMD_RANGE);
+    world.spawnExplosion(at.clone().setY(4), 2.2);
+    world.spawnSmokeColumn?.(at, 26);
+    world.shake?.(0.7, 0.4);
     addScore(600); addRage(10);
     havocCallout('COMMAND TANK DOWN', 'THEIR LINE BREAKS');
   }
