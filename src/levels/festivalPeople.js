@@ -117,17 +117,23 @@ function animatedMaterial(source, time) {
         float frame = progress*(clip.y-1.0);
         return skinAt(clip.x+floor(frame))*(1.0-fract(frame)) + skinAt(clip.x+min(ceil(frame),clip.y-1.0))*fract(frame);
       }
+      // Only the clips that weigh in are looked up (a pose is 32 texel reads a vertex, and the crowd a
+      // million vertices a frame, nearly all of them just dancing)
       mat4 personPose() {
-        if(crowdDeath >= 0.0) return clipPose(deathClip,max(0.0,crowdTime-crowdDeath),false);
-        float t = crowdTime + crowdMotion.x;
-        vec3 dance = fract(crowdMotion.x*.73)>.5 ? danceA : danceB;
-        vec3 run = fract(crowdMotion.x*.47)>.6 ? sprintClip : runClip;
-        mat4 rest = clipPose(dance,t,true);
-        mat4 walk = clipPose(walkClip,t,true);
-        float runBlend = smoothstep(.2,1.0,crowdMotion.y);
-        mat4 travel = walk*(1.0-runBlend) + clipPose(run,t,true)*runBlend;
-        float blend = smoothstep(0.0,.2,crowdMotion.y);
-        return rest*(1.0-blend) + travel*blend;
+        mat4 pose = mat4(0.0);
+        if(crowdDeath >= 0.0) pose = clipPose(deathClip,max(0.0,crowdTime-crowdDeath),false);
+        else {
+          float t = crowdTime + crowdMotion.x;
+          float runBlend = smoothstep(.2,1.0,crowdMotion.y), blend = smoothstep(0.0,.2,crowdMotion.y);
+          if(blend < 1.0) pose += clipPose(fract(crowdMotion.x*.73)>.5 ? danceA : danceB,t,true)*(1.0-blend);
+          if(blend > 0.0) {
+            mat4 travel = mat4(0.0);
+            if(runBlend < 1.0) travel += clipPose(walkClip,t,true)*(1.0-runBlend);
+            if(runBlend > 0.0) travel += clipPose(fract(crowdMotion.x*.47)>.6 ? sprintClip : runClip,t,true)*runBlend;
+            pose += travel*blend;
+          }
+        }
+        return pose;
       }
     ` + shader.vertexShader
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
@@ -152,9 +158,14 @@ function animatedMaterial(source, time) {
         #endif
         #include <opaque_fragment>`);
   };
-  material.customProgramCacheKey = () => 'festival-shared-skeleton-safe-normals-v2';
+  material.customProgramCacheKey = () => 'festival-shared-skeleton-safe-normals-v3';
   return material;
 }
+
+const VIEW_TURN = 0.15, VIEW_MOVE = 6; // rad, u: how far the camera may go before what is drawn is chosen again
+let live = null;
+/** game.js, right before each frame is drawn: the festival crowd's batches hold what the camera can see. */
+export function cullFestivalCrowd(camera) { if (live && live.parent) live.cull(camera); }
 
 /** Logical instances retain stable IDs for steering/hits. Visible instances are
  * compacted into 27 model/LOD batches, with no per-attendee Object3D or mixer. */
@@ -209,10 +220,12 @@ export function createFestivalPeople(count, time) {
   const contacts=new THREE.InstancedMesh(contactGeometry,contactMaterial,Math.max(1,contactLimit));contacts.name='festival_contacts';contacts.count=0;contacts.frustumCulled=false;
   contacts.instanceMatrix.setUsage(THREE.DynamicDrawUsage);group.add(contacts);
   const matrix = new THREE.Matrix4(),contactPose=new THREE.Object3D();
+  // What sync decided for each person (its batch, or none) and their death times then; the batches
+  // are filled from these by fill(), which leaves out who is outside the camera's view (cullCrowd)
+  const lodOf = new Uint8Array(count).fill(255), deathsThen = new Float32Array(count).fill(-1);
   group.sync = viewpoint => {
     const motion = group.geometry.getAttribute('crowdMotion');
     if (!motion) return;
-    for (const pair of buckets) for (const mesh of pair) mesh.count = 0;
     // Reserve the detail budget for the nearest people, independent of spawn order.
     const close = [];
     for (let i=0;i<count;i++) {
@@ -240,21 +253,72 @@ export function createFestivalPeople(count, time) {
       const midRadius = lodState[i] === 1 ? 72 : 60;
       const lod = isMobile&&Q_LOW ? (d2<30*30?1:2) : near ? 0 : d2 < midRadius*midRadius ? 1 : 2;
       lodState[i] = lod;
+    }
+    for (let i = 0; i < count; i++) {
+      const at = i * 16;
+      lodOf[i] = (transforms[at] === 0 && transforms[at+5] === 0) || (viewpoint && (transforms[at+12]-viewpoint.x)**2 + (transforms[at+14]-viewpoint.z)**2 > 230*230) ? 255 : lodState[i];
+    }
+    deathsThen.set(deaths);
+    contacts.visible=contacts.count>0;contacts.instanceMatrix.needsUpdate=true;
+    if (view.camera) view.dirty = true; else fill(null);
+  };
+  // Who is drawn, from what sync decided: everyone it kept, or (frustum) those of them a camera within
+  // VIEW_TURN of the given view and VIEW_MOVE of its position can see. Most of the festival lies
+  // behind or beside the camera: each person is ~250 vertices skinned from a texture, and the
+  // whole crowd was 2.3 ms of GPU a frame at 1080p on an RTX 4060 wherever the camera looked.
+  const view = { camera: null, dirty: true, q: new THREE.Quaternion(), p: new THREE.Vector3(), proj: new Float32Array(16), frustum: new THREE.Frustum() };
+  const _sphere = new THREE.Sphere(), _wide = new THREE.Matrix4(), _vp = new THREE.Matrix4();
+  function fill(frustum) {
+    const motion = group.geometry.getAttribute('crowdMotion');
+    if (!motion) return;
+    for (const pair of buckets) for (const mesh of pair) mesh.count = 0;
+    for (let i = 0; i < count; i++) {
+      const lod = lodOf[i];
+      if (lod === 255) continue;
+      const at = i * 16;
+      if (frustum) {
+        _sphere.center.set(transforms[at+12], transforms[at+13] + 1, transforms[at+14]);
+        _sphere.radius = 3 + VIEW_MOVE;   // (a person lying down reaches 2 u from their feet)
+        if (!frustum.intersectsSphere(_sphere)) continue;
+      }
       const mesh = buckets[i % buckets.length][lod], slot = mesh.count++;
       matrix.fromArray(transforms, at); mesh.setMatrixAt(slot,matrix);
       mesh.geometry.attributes.crowdMotion.setXYZ(slot,motion.getX(i),motion.getY(i),motion.getZ(i));
-      mesh.geometry.attributes.crowdDeath.setX(slot,deaths[i]);
+      mesh.geometry.attributes.crowdDeath.setX(slot,deathsThen[i]);
     }
     for (const pair of buckets) for (const mesh of pair) {
       mesh.visible = mesh.count > 0;
-      mesh.instanceMatrix.needsUpdate = true;
-      mesh.geometry.attributes.crowdMotion.needsUpdate = true;
-      mesh.geometry.attributes.crowdDeath.needsUpdate = true;
+      if (!mesh.visible) continue;
+      // (what is in use goes up: the rest of each buffer is never drawn)
+      for (const [a, n] of [[mesh.instanceMatrix, 16], [mesh.geometry.attributes.crowdMotion, 3], [mesh.geometry.attributes.crowdDeath, 1]]) {
+        a.clearUpdateRanges(); a.addUpdateRange(0, mesh.count * n); a.needsUpdate = true;
+      }
     }
-    contacts.visible=contacts.count>0;contacts.instanceMatrix.needsUpdate=true;
+  }
+  /** Before a frame of camera is drawn: the batches for what it can see. */
+  group.cull = camera => {
+    view.camera = camera;
+    const e = camera.projectionMatrix.elements;
+    let same = !view.dirty && view.p.distanceToSquared(camera.position) <= VIEW_MOVE * VIEW_MOVE && 2 * Math.acos(Math.min(1, Math.abs(view.q.dot(camera.quaternion)))) <= VIEW_TURN;
+    for (let k = 0; same && k < 16; k++) same = view.proj[k] === e[k];
+    if (same) return;
+    view.dirty = false; view.q.copy(camera.quaternion); view.p.copy(camera.position); view.proj.set(e);
+    // The frustum with each side turned twice VIEW_TURN outward (a symmetric perspective: tan of the
+    // half angles; twice: a turn moves a direction near a corner across a side by more than its angle)
+    const ax = Math.atan(1 / e[0]) + 2 * VIEW_TURN, ay = Math.atan(1 / e[5]) + 2 * VIEW_TURN;
+    if (ax > 1.45 || ay > 1.45 || e[8] !== 0 || e[9] !== 0 || !camera.isPerspectiveCamera) { fill(null); return; }
+    const tx = Math.tan(ax), ty = Math.tan(ay);
+    _wide.copy(camera.projectionMatrix); _wide.elements[0] = 1 / tx; _wide.elements[5] = 1 / ty;
+    camera.updateMatrixWorld();
+    view.frustum.setFromProjectionMatrix(_vp.multiplyMatrices(_wide, camera.matrixWorldInverse));
+    // (no near or far plane: the camera's spot is covered by the margin, and sync's 230 u reach is the limit)
+    for (const k of [4, 5]) view.frustum.planes[k].set(view.frustum.planes[k].normal.set(0, 0, 0), 1);
+    fill(view.frustum);
   };
+  live = group;
   group.userData.festivalPeople = true;
   group.addEventListener('removed', () => {
+    if (live === group) live = null;
     contactMaterial.dispose();contactGeometry.dispose();
     for (const pair of buckets) for (const mesh of pair) mesh.material.dispose();
   });

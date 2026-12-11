@@ -67,6 +67,7 @@ import { SEATTLE_LOOK } from './levels/seattleLook.js';
 import { SF_LOOK } from './levels/sfLook.js';
 import { TOKYO_LOOK } from './levels/tokyoLook.js';
 import { padFamily, setPadFamily, onPadFamily, padName } from './padGlyphs.js';
+import { cullFestivalCrowd } from './levels/festivalPeople.js';
 import { lookData, initLook, bindLook, setLookLevel, updateLook, buildLookMap, tagLookScene, styleKaiju, makeLookSky, resetLookClock, lookSunDir, lookSunUp, withLookEnvSky, setLookDip, setKaijuGlow } from './look.js';
 i18n.bindStorage(playerStorage);
 installLocalizationDOM(i18n);
@@ -8866,6 +8867,7 @@ function tick(now) {
     _batchSets[0][0] = state.cars; _batchSets[1][0] = world.debris; _batchSets[2][0] = state.civilians;
     batchMovers(_batchSets, scene, camera);
     cullRubble(camera);
+    cullFestivalCrowd(camera);
     // This frame's view, for next frame's off-screen skips (civilian mixers)
     _viewPM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     _viewFrustum.setFromProjectionMatrix(_viewPM);
