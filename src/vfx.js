@@ -179,6 +179,8 @@ class VFXEffect {
   }
 }
 
+const _NOTHING = new THREE.Object3D(); // what an effect with nothing in the scene has for a mesh
+
 // ----- Effect material pool -----
 //
 // An effect's material used to be built per spawn and disposed at the end of
@@ -274,6 +276,9 @@ export function emitParticles(world, pos, n, o) {
     _pGrav[i] = o.gravity !== undefined ? o.gravity : 18;
   }
 }
+function _uploadUsed(attribute, n) {
+  attribute.clearUpdateRanges(); attribute.addUpdateRange(0, n * attribute.itemSize); attribute.needsUpdate = true;
+}
 export function tickParticles(dt) {
   if (!_pIM || _pCount === 0) { if (_pIM) _pIM.count = 0; return; }
   const m = _pIM.instanceMatrix.array, c = _pIM.instanceColor.array;
@@ -308,8 +313,9 @@ export function tickParticles(dt) {
     i++;
   }
   _pIM.count = _pCount;
-  _pIM.instanceMatrix.needsUpdate = true;
-  _pIM.instanceColor.needsUpdate = true;
+  // (the live ones only: the whole pool is 58 KB a frame)
+  _uploadUsed(_pIM.instanceMatrix, _pCount);
+  _uploadUsed(_pIM.instanceColor, _pCount);
 }
 
 // Concurrency limiters (timestamp-based so dropped effects can't leak).
@@ -466,9 +472,15 @@ function _disposeFlip(m) {
 
 // Persistent ground scorch decals left by explosions. Pooled ring buffer
 // so heavy combat can't grow the scene; each fades out over its life.
+// (Marks not fading yet share one material: three re-sends the whole lit material's uniforms
+// for every draw whose material is not the last one's, and a fight's 18 marks draw in a row.)
 const _MAX_SCORCH = 28;
 const _scorchPool = [];
-let _scorchCursor = 0;
+let _scorchCursor = 0, _scorchMat = null;
+const _scorchMaterial = (map) => new THREE.MeshStandardMaterial({
+  map, transparent: true, opacity: 0.9, depthWrite: false, roughness: 1.0, metalness: 0,
+  polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
+});
 const _G_SCORCH = new THREE.PlaneGeometry(1, 1);
 _G_SCORCH.rotateX(-Math.PI / 2);
 function _placeScorch(world, pos, radius) {
@@ -476,11 +488,8 @@ function _placeScorch(world, pos, radius) {
   if (!tex || pos.y > 4 || world.isWater?.(pos.x, pos.z)) return; // (nothing scorches open water)
   let d = _scorchPool[_scorchCursor];
   if (!d) {
-    const mat = new THREE.MeshStandardMaterial({
-      map: tex, transparent: true, depthWrite: false, roughness: 1.0, metalness: 0,
-      polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
-    });
-    d = { mesh: new THREE.Mesh(_G_SCORCH, mat), born: 0 };
+    _scorchMat ||= _scorchMaterial(tex);
+    d = { mesh: new THREE.Mesh(_G_SCORCH, _scorchMat), own: null, born: 0 };
     d.mesh.renderOrder = -1;
     d.mesh.receiveShadow = true;
     _scorchPool[_scorchCursor] = d;
@@ -489,7 +498,7 @@ function _placeScorch(world, pos, radius) {
   d.mesh.position.set(pos.x, 0.11, pos.z);
   d.mesh.rotation.y = Math.random() * Math.PI * 2;
   d.mesh.scale.setScalar(radius * 2);
-  d.mesh.material.opacity = 0.9;
+  d.mesh.material = _scorchMat;
   d.born = world.time || 0;
   d.world = world;
   if (d.mesh.parent !== world.scene) world.scene.add(d.mesh);
@@ -500,7 +509,9 @@ function _tickScorch() {
     if (!d || !d.mesh.parent) continue;
     const age = (d.world.time || 0) - d.born;
     if (age > _SCORCH_LIFE) { d.mesh.parent.remove(d.mesh); continue; }
-    d.mesh.material.opacity = 0.9 * Math.min(1, (_SCORCH_LIFE - age) / 8);
+    if (age <= _SCORCH_LIFE - 8) continue;
+    d.mesh.material = d.own ||= _scorchMaterial(_scorchMat.map);
+    d.own.opacity = 0.9 * Math.min(1, (_SCORCH_LIFE - age) / 8);
   }
 }
 
@@ -958,7 +969,7 @@ function _spawnSmokePuffShader(opts) {
   // Concurrency cap: a collapse spawns 8 dust puffs; 10 collapses were 80
   // sprites. Over the cap the puff is skipped (no-op effect).
   if (_flipTex.smoke_plume_8x8 && !_smokePuffSlot(2.5)) {
-    return new VFXEffect(new THREE.Object3D(), 1e-3, () => {});
+    return new VFXEffect(_NOTHING, 1e-3, () => {});
   }
   const fb = _flipSprite('smoke_plume_8x8', 1, { tint: 0xa8a4a0 });
   if (fb) {
@@ -1148,7 +1159,7 @@ function _spawnSparksShader(opts) {
   });
   // Callers push the return value onto world.effects; hand back a no-op
   // effect (no scene object, finishes on its first tick).
-  return new VFXEffect(new THREE.Object3D(), 1e-3, () => {});
+  return new VFXEffect(_NOTHING, 1e-3, () => {});
 }
 
 // ----- Shader-based ring/arc (wingSlash, tailSweep, wingFlap) -----
@@ -2211,13 +2222,42 @@ const _ARC_FS = `
     gl_FragColor = vec4(col * fade, 1.0);
   }
 `;
-function _arcRibbonGeometry(curve, n) {
-  const pts = curve.getSpacedPoints(n);
-  const pos = new Float32Array((n + 1) * 6);
-  const dir = new Float32Array((n + 1) * 6);
+// A bolt's strip, n pieces long: kept when the bolt ends, and rewritten in place when it
+// re-strikes (every one used to make and free five GPU buffers).
+const _arcFree = new Map(); // n -> strips
+function _arcStrip(n) {
+  const old = _arcFree.get(n)?.pop();
+  if (old) return old;
   const side = new Float32Array((n + 1) * 2);
   const uv = new Float32Array((n + 1) * 4);
   const idx = [];
+  for (let i = 0; i <= n; i++) {
+    for (let k = 0; k < 2; k++) {
+      const j = i * 2 + k;
+      side[j] = k ? 1 : -1;
+      uv[j * 2] = i / n; uv[j * 2 + 1] = k;
+    }
+    if (i < n) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((n + 1) * 6), 3).setUsage(THREE.DynamicDrawUsage));
+  g.setAttribute('aDir', new THREE.BufferAttribute(new Float32Array((n + 1) * 6), 3).setUsage(THREE.DynamicDrawUsage));
+  g.setAttribute('aSide', new THREE.BufferAttribute(side, 1));
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.userData.shared = true; g.userData.arc = n;
+  return g;
+}
+function _giveArc(g) {
+  const n = g.userData.arc;
+  if (!_arcFree.has(n)) _arcFree.set(n, []);
+  const free = _arcFree.get(n);
+  if (free.includes(g)) return;
+  if (free.length < 24) free.push(g); else g.dispose();
+}
+function _arcRibbonGeometry(curve, n, g = _arcStrip(n)) {
+  const pts = curve.getSpacedPoints(n);
+  const pos = g.attributes.position.array, dir = g.attributes.aDir.array;
   for (let i = 0; i <= n; i++) {
     const p = pts[i];
     const q = pts[Math.min(n, i + 1)], o = pts[Math.max(0, i - 1)];
@@ -2226,17 +2266,9 @@ function _arcRibbonGeometry(curve, n) {
       const j = i * 2 + k;
       pos[j * 3] = p.x; pos[j * 3 + 1] = p.y; pos[j * 3 + 2] = p.z;
       dir[j * 3] = dx; dir[j * 3 + 1] = dy; dir[j * 3 + 2] = dz;
-      side[j] = k ? 1 : -1;
-      uv[j * 2] = i / n; uv[j * 2 + 1] = k;
     }
-    if (i < n) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
   }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.setAttribute('aDir', new THREE.BufferAttribute(dir, 3));
-  g.setAttribute('aSide', new THREE.BufferAttribute(side, 1));
-  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-  g.setIndex(idx);
+  g.attributes.position.needsUpdate = g.attributes.aDir.needsUpdate = true;
   g.computeBoundingSphere();
   // Ribbon is expanded in the vertex shader; pad the cull sphere for it.
   g.boundingSphere.radius += 10;
@@ -2244,7 +2276,7 @@ function _arcRibbonGeometry(curve, n) {
 }
 function _spawnArcRibbon(world, curve, len, color, life, segs, restrike) {
   const nPts = Math.max(8, segs * 4);
-  let geom = _arcRibbonGeometry(curve, nPts);
+  const geom = _arcRibbonGeometry(curve, nPts);
   const group = new THREE.Group();
   const layers = [];
   // Widths scale with arc length so long beam-length bolts stay readable
@@ -2279,10 +2311,7 @@ function _spawnArcRibbon(world, curve, len, color, life, segs, restrike) {
     nextStrike -= dt;
     if (nextStrike <= 0 && t < 0.85) {
       nextStrike = 0.18 + Math.random() * 0.12;
-      const g2 = _arcRibbonGeometry(restrike(), nPts);
-      for (const L of layers) L.mesh.geometry = g2;
-      geom.dispose();
-      geom = g2;
+      _arcRibbonGeometry(restrike(), nPts, geom);
     }
     for (const L of layers) {
       L.next -= dt;
@@ -2295,7 +2324,7 @@ function _spawnArcRibbon(world, curve, len, color, life, segs, restrike) {
     }
     if (t >= 1) {
       world.scene.remove(group);
-      geom.dispose();
+      _giveArc(geom);
       for (const L of layers) _matPut(L.mat);
     }
   });
