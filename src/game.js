@@ -6988,6 +6988,7 @@ function updateWorld(dt, dtReal = dt) {
     const closeness = Math.max(0, (60 - edgeDist) / 60); // 0 beyond 60u from the edge, 1 at limit
     const pulse = 0.5 + 0.5 * Math.sin(world.time * 6);
     window.__barrier.mat.opacity = closeness * (0.18 + 0.20 * pulse);
+    window.__barrier.mesh.visible = closeness > 0; // (fully clear, it still drew: both its sides, each with its program looked up again)
   }
 
   // ----- Cars -----

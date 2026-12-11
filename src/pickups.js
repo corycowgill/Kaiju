@@ -14,14 +14,23 @@ const TYPE_INFO = {
 // pickup. Each `new Pickup` used to build 4-5 geometries and 3 materials of
 // its own: an ultimate that levelled 200 buildings dropped ~130 at once, i.e.
 // ~600 geometry uploads and ~390 program lookups in one frame.
+// (the bars of a cross or a star in one geometry: one draw a body, not two or three)
+function _joined(...parts) {
+  const g = new THREE.BufferGeometry(), index = [];
+  let base = 0;
+  for (const p of parts) { for (const i of p.index.array) index.push(base + i); base += p.attributes.position.count; }
+  for (const name of ['position', 'normal', 'uv']) g.setAttribute(name, new THREE.Float32BufferAttribute(parts.flatMap((p) => [...p.attributes[name].array]), parts[0].attributes[name].itemSize));
+  g.setIndex(index);
+  return g;
+}
 const _G = {
-  hp:    [new THREE.BoxGeometry(2.0, 0.6, 0.6), new THREE.BoxGeometry(0.6, 2.0, 0.6)],
-  rage:  [new THREE.SphereGeometry(0.9, 14, 14)],
-  score: [new THREE.BoxGeometry(1.8, 0.4, 0.4), new THREE.BoxGeometry(0.4, 1.8, 0.4), new THREE.BoxGeometry(0.4, 0.4, 1.8)],
+  hp:    _joined(new THREE.BoxGeometry(2.0, 0.6, 0.6), new THREE.BoxGeometry(0.6, 2.0, 0.6)),
+  rage:  new THREE.SphereGeometry(0.9, 14, 14),
+  score: _joined(new THREE.BoxGeometry(1.8, 0.4, 0.4), new THREE.BoxGeometry(0.4, 1.8, 0.4), new THREE.BoxGeometry(0.4, 0.4, 1.8)),
   halo:  new THREE.SphereGeometry(1.6, 12, 12),
   beam:  new THREE.CylinderGeometry(0.2, 0.6, 6, 8, 1, true),
 };
-markShared(..._G.hp, ..._G.rage, ..._G.score, _G.halo, _G.beam);
+markShared(_G.hp, _G.rage, _G.score, _G.halo, _G.beam);
 const _M = {};
 function _mats(type) {
   if (_M[type]) return _M[type];
@@ -32,7 +41,10 @@ function _mats(type) {
     // a white-blue flare next to the kaiju when wave-end kills dropped several.
     body: new THREE.MeshStandardMaterial({ color: info.color, emissive: info.color, emissiveIntensity: 0.4, roughness: 0.4, metalness: 0.2 }),
     halo: new THREE.MeshBasicMaterial({ color: info.glow, transparent: true, opacity: 0.14, depthWrite: false }),
-    beam: new THREE.MeshBasicMaterial({ color: info.glow, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false }),
+    beam: new THREE.MeshBasicMaterial({ color: info.glow, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false,
+      // (one draw, not three's back faces then front faces with the program looked up again for
+      // each: the column is one flat colour, so which side blends first makes no difference)
+      forceSinglePass: true }),
   });
 }
 
@@ -48,10 +60,7 @@ export class Pickup {
     root.position.set(x, y, z);
 
     // hp: red cross; rage: orb; score: 4-point star (stretched cubes)
-    const parts = _G[type];
-    let body;
-    if (parts.length === 1) body = new THREE.Mesh(parts[0], M.body);
-    else { body = new THREE.Group(); for (const g of parts) body.add(new THREE.Mesh(g, M.body)); }
+    const body = new THREE.Mesh(_G[type], M.body);
     root.add(body);
     this.body = body;
 
