@@ -15,6 +15,7 @@
 //  - Timers run on dtReal from update() / updateIdle(), never setTimeout.
 //  - No DOM at import or in the factory (the smoke test runs in Node).
 import { EV } from './events.js';
+import { padName } from '../padGlyphs.js';
 import { BINDINGS, wheelLayout } from './input.js';
 import { FINISHERS } from './grapple.js';
 import { PERSONAS } from './rivalAI.js';
@@ -48,10 +49,10 @@ export function glyph(tok) {
   if (MOUSE[tok]) return `<svg class="wr-g" viewBox="0 0 16 22" aria-label="${tok === 'M0' ? 'left' : 'right'} mouse button"><rect x="1.5" y="1.5" width="13" height="19" rx="6.5"/><path class="on" d="${MOUSE[tok]}"/></svg>`;
   if (tok === 'M1') return '<svg class="wr-g" viewBox="0 0 16 22" aria-label="middle mouse button"><rect x="1.5" y="1.5" width="13" height="19" rx="6.5"/><rect class="on" x="6.5" y="4" width="3" height="6" rx="1.5"/></svg>';
   if (DPAD[tok]) return `<svg class="wr-g" viewBox="0 0 22 22" aria-label="d-pad"><path d="M8 1h6v7h7v6h-7v7H8v-7H1V8h7z"/><path class="on" d="${DPAD[tok]}"/></svg>`;
-  if (tok.length === 2 && tok[0] === 'P') return `<i class="wr-k pb ${tok[1].toLowerCase()}">${tok[1]}</i>`;
+  if (tok.length === 2 && tok[0] === 'P') return `<i class="wr-k pb ${tok[1].toLowerCase()}">${padName(tok[1])}</i>`; // (the face button's own name on this pad: ✕, B, ...)
   if (tok === 'LS') return '<i class="wr-k pb">L</i>';
   if (tok === 'L3' || tok === 'R3') return `<i class="wr-k pb">${tok}</i>`;
-  if (tok === 'LT' || tok === 'RT' || tok === 'LB' || tok === 'RB' || tok === 'START') return `<i class="wr-k sh">${tok}</i>`;
+  if (tok === 'LT' || tok === 'RT' || tok === 'LB' || tok === 'RB' || tok === 'START') return `<i class="wr-k sh">${padName(tok)}</i>`;
   if (tok.startsWith('T:')) { const n = tok.slice(2); return `<i class="wr-k tk ${TOUCH_CLASS[n] !== undefined ? TOUCH_CLASS[n] : 'plain'}">${n}</i>`; }
   return `<i class="wr-k">${tok}</i>`;
 }

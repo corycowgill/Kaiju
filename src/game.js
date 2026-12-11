@@ -65,6 +65,7 @@ import { NYC_LOOK } from './levels/nycLook.js';
 import { SEATTLE_LOOK } from './levels/seattleLook.js';
 import { SF_LOOK } from './levels/sfLook.js';
 import { TOKYO_LOOK } from './levels/tokyoLook.js';
+import { padFamily, setPadFamily, onPadFamily, padName } from './padGlyphs.js';
 import { initLook, bindLook, setLookLevel, updateLook, buildLookMap, tagLookScene, styleKaiju, makeLookSky, resetLookClock, lookSunDir, lookSunUp, withLookEnvSky, setLookDip, setKaijuGlow } from './look.js';
 i18n.bindStorage(playerStorage);
 installLocalizationDOM(i18n);
@@ -1024,6 +1025,7 @@ function hurtKaiju(amount) {
   state._dmgWindow = (state._dmgWindow || 0) + dmg;
   if (state.run) state.run.waveHurt = (state.run.waveHurt || 0) + dmg;
   state.hp -= dmg;
+  if (dmg >= state.maxHp * 0.03) rumble(0.45, 0.75, 120); // (a real hit, not chip fire)
   state._lastHurtT = world.time;
   if (state.hp <= 0 && !state.gameOver) {
     // A mode that scores knockouts itself (wrestling: a KO is a fall) ends the run when it decides to
@@ -1167,6 +1169,8 @@ const world = {
   buildings: [], // populated below
   enemies: [],
   shake: function (mag, dur) {
+    // (the camera shakes, and so does the pad in the player's hands)
+    if (mag >= 0.3) rumble(Math.min(1, mag * 0.45), Math.min(1, mag * 0.6), Math.max(80, Math.min(400, dur * 400)));
     this._shakeMag = Math.max(this._shakeMag || 0, mag);
     this._shakeTime = Math.max(this._shakeTime || 0, dur);
   },
@@ -1826,6 +1830,39 @@ const padInput = {
 // Buttons a mode has taken over from their classic job (6 = LT sprint, 8 = Back pause)
 const _padReserved = new Set();
 
+// What the player is driving with right now (body[data-input]): 'pad' once a pad button or stick
+// moves, 'key' on a key. The powers bar and help name that device's buttons.
+let _inputNow = '';
+function _setInput(kind) {
+  if (kind === _inputNow) return;
+  _inputNow = kind;
+  document.body.dataset.input = kind;
+}
+window.addEventListener('keydown', () => _setInput('key'), true);
+/** Every [data-pad-btn] prompt in the page renamed for the pad in hand (✕ on a PlayStation pad, ...). */
+function _padPrompts() {
+  for (const el of document.querySelectorAll('[data-pad-btn]')) el.textContent = padName(el.dataset.padBtn);
+  const go = document.getElementById('startBtn');
+  if (go) go.dataset.pad = padName('START');
+}
+_padPrompts();
+onPadFamily(() => { _padPrompts(); if (typeof _menuLegend === 'function' && document.getElementById('mn-legend')) _menuLegend(); });
+function _padSeen(pad) {
+  setPadFamily(padFamily(pad.id));
+  if (_inputNow !== 'pad' && (pad.buttons.some((b) => b && b.pressed) || pad.axes.some((v) => Math.abs(v) > 0.5))) _setInput('pad');
+}
+// ---- rumble: a short kick in the hands on the big moments, only while a pad is what is being played with
+const _rumbleAt = { t: 0 };
+function rumble(strong = 0.6, weak = 0.4, ms = 140) {
+  if (_inputNow !== 'pad' || !navigator.getGamepads) return;
+  const now = performance.now();
+  if (now - _rumbleAt.t < 70) return; // (a burst of hits is one kick, not a buzz)
+  _rumbleAt.t = now;
+  for (const p of navigator.getGamepads()) {
+    const a = p && p.connected && p.vibrationActuator;
+    if (a && a.playEffect) { a.playEffect('dual-rumble', { duration: ms, strongMagnitude: Math.min(1, strong), weakMagnitude: Math.min(1, weak) }).catch(() => {}); break; }
+  }
+}
 function readGamepad() {
   if (!navigator.getGamepads) return false;
   const pads = navigator.getGamepads();
@@ -1842,6 +1879,7 @@ function readGamepad() {
     }
     return false;
   }
+  _padSeen(pad);
   // Standard mapping (Xbox / PS layout):
   //  axes 0,1 = left stick; axes 2,3 = right stick
   //  buttons 0=A,1=B,2=X,3=Y, 4=LB,5=RB, 6=LT,7=RT, 8=Back,9=Start
@@ -1921,12 +1959,11 @@ function _menuRows() {
   ] : step === 'fighter' ? [
     ..._rosterRows(),
     Array.from(document.querySelectorAll('#levelCards .level-card')).filter(shown),
-    Array.from(document.querySelectorAll('#menu .deployment-options select, #online-fighter-btn')).filter(shown),
+    Array.from(document.querySelectorAll('#menu .deployment-options select, #online-fighter-btn, #lab-btn')).filter(shown),
     [document.getElementById('startBtn')],
   ] : [];
-  // (the Evolution Lab button: Havoc only, under the command bar)
-  if (step !== 'title') rows.push([document.getElementById('lab-btn')].filter((el) => el && shown(el)));
-  if (step !== 'title') rows.push([document.querySelector('#menu [data-open-profiles]')]);
+  // Profiles live on the mode screen; on fighter select the badge would cover the mode chip.
+  if (step === 'mode') rows.push([document.querySelector('#menu [data-open-profiles]')]);
   return rows.filter((r) => r.length && r[0]);
 }
 function _menuTargets() {
@@ -2004,6 +2041,7 @@ function pollMenuGamepad(dt) {
   const pads = navigator.getGamepads();
   let pad = null;
   for (const p of pads) { if (p && p.connected) { pad = p; break; } }
+  if (pad) _padSeen(pad);
   if (!pad) {
     // Still keep visible focus from keyboard navigation
     if (_menuPad.focused >= 0) _setFocus(_menuTargets(), _menuPad.focused);
@@ -2053,10 +2091,17 @@ function pollMenuGamepad(dt) {
     if (aPressed || bPressed || startPressed) _menuAdvance();
   } else if (titleMenu) {
     const ay = pad.axes[1] || 0;
-    if (_menuPad.cool === 0) {
-      const dx = wantLeft ? -1 : wantRight ? 1 : 0;
-      const dy = (dpadD || ay > 0.6) ? 1 : (dpadU || ay < -0.6) ? -1 : 0;
-      if (dx || dy) { _menuNav(dx, dx ? 0 : dy); _menuPad.cool = 0.20; }
+    // A held direction repeats like a console menu: one step, a pause, then a quicker run
+    const dx = wantLeft ? -1 : wantRight ? 1 : 0;
+    const dy = (dpadD || ay > 0.6) ? 1 : (dpadU || ay < -0.6) ? -1 : 0;
+    const dir = dx || dy ? `${dx},${dy}` : '';
+    if (dir !== _menuPad.dir) { _menuPad.dir = dir; _menuPad.cool = 0; _menuPad.reps = 0; }
+    if (dir && _menuPad.cool === 0) { _menuNav(dx, dx ? 0 : dy); _menuPad.cool = _menuPad.reps++ ? 0.11 : 0.34; }
+    // Shoulders on the fighter screen: LB / RB change the city, LT / RT the difficulty, without moving the cursor
+    const edge = (i) => !!pad.buttons[i]?.pressed && !_menuPad.prevDown[i];
+    if (step === 'fighter') {
+      if (edge(4) || edge(5)) _menuCycleStage(edge(4) ? -1 : 1);
+      if (edge(6) || edge(7)) _menuCycleLevel(edge(6) ? -1 : 1);
     }
     if (bPressed) _menuBack();
     else if (aPressed) confirmMenu();
@@ -2081,6 +2126,7 @@ function pollMenuGamepad(dt) {
       if (d) { navigateMenu(d); _menuPad.cool = 0.2; audio.ui?.('move'); }
     }
     if (aPressed) confirmMenu();
+    else if (bPressed && _pauseMenuShown && !state.gameOver) togglePause(false); // (B backs out of the pause menu, as on a console)
   } else {
     if (_menuPad.cool === 0) {
       if (wantLeft)  { navigateMenu(-1); _menuPad.cool = 0.20; }
@@ -2089,9 +2135,27 @@ function pollMenuGamepad(dt) {
     if (aPressed) confirmMenu();
   }
   // Cache button state for next frame's edge detection
-  for (const i of [0, 1, 9, 12, 13, 14, 15]) {
+  for (const i of [0, 1, 4, 5, 6, 7, 9, 12, 13, 14, 15]) {
     _menuPad.prevDown[i] = !!(pad.buttons[i] && pad.buttons[i].pressed);
   }
+}
+/** Fighter screen: the next / previous city this mode offers (LB / RB). */
+function _menuCycleStage(d) {
+  const cards = [...document.querySelectorAll('#levelCards .level-card')].filter((el) => el.getClientRects().length && !el.disabled && !el.classList.contains('locked'));
+  if (cards.length < 2) return;
+  const i = Math.max(0, cards.findIndex((el) => el.classList.contains('selected')));
+  cards[(i + d + cards.length) % cards.length].click();
+  audio.ui?.('move');
+}
+/** Fighter screen: the difficulty list on show (Havoc's DIFFICULTY or the title match's AI LEVEL) one step along (LT / RT). */
+function _menuCycleLevel(d) {
+  const sel = [...document.querySelectorAll('#havoc-level, #ai-level')].find((el) => el.getClientRects().length);
+  if (!sel) return;
+  const n = sel.options.length, i = Math.max(0, Math.min(n - 1, sel.selectedIndex + d));
+  if (i === sel.selectedIndex) return;
+  sel.selectedIndex = i;
+  sel.dispatchEvent(new Event('change'));
+  audio.ui?.('move');
 }
 
 // Keyboard fallback: arrow keys + Enter while the menu / upgrade modal are open.
@@ -2647,12 +2711,17 @@ function _menuLegend() {
   const pad = _menuInput === 'pad', step = _menuStepNow();
   const g = (t, cls = '') => `<span class="g${cls}">${t}</span>`;
   const back = document.querySelector('#mn-back .g');
-  back.textContent = pad ? 'B' : 'ESC';
+  back.textContent = pad ? padName('B') : 'ESC';
   back.hidden = _menuInput === 'touch';
   document.getElementById('mn-legend').innerHTML = _menuInput === 'touch'
     ? `<span>${step === 'mode' ? 'TAP A MODE' : 'TAP TO PICK'}</span>`
-    : `<span>${pad ? g('✥', ' pad') : g('←') + g('→')} SELECT</span><span>${pad ? g('A', ' pad') : g('ENTER')} CONFIRM</span>`
-      + (step === 'fighter' ? `<span>${pad ? g('START') + ' FIGHT' : g('↑') + g('↓') + ' ROWS'}</span>` : '');
+    // On the fighter screen the pad legend drops SELECT (the stick is obvious) and FIGHT
+    // (the GO button wears the START glyph itself) to make room for the shoulder shortcuts.
+    : (pad && step === 'fighter' ? '' : `<span>${pad ? g('✥', ' pad') : g('←') + g('→')} SELECT</span>`)
+      + `<span>${pad ? g(padName('A'), ' pad') : g('ENTER')} CONFIRM</span>`
+      + (step === 'fighter' ? (pad
+        ? `<span>${g(padName('LB'))}${g(padName('RB'))} CITY</span>${document.querySelector('#havoc-level-label:not([hidden]), #ai-level-label:not([hidden])') ? `<span>${g(padName('LT'))}${g(padName('RT'))} LEVEL</span>` : ''}`
+        : `<span>${g('↑') + g('↓')} ROWS</span>`) : '');
 }
 function _menuDefaultFocus(rows) {
   const items = rows.flat();
@@ -4142,11 +4211,11 @@ function buildPowersBar() {
   _pwState = {};
   delete _hudKey.ultR;
   const items = [
-    { key: '1', id: 'beam', name: cfg.beam.name, cost: cfg.beam.cost },
-    { key: '2', id: 'roar', name: cfg.roar.name, cost: cfg.roar.cost },
-    { key: '3', id: 'charge', name: cfg.charge.name, cost: cfg.charge.cost },
-    { key: 'SPC', id: 'stomp', name: 'STOMP', cost: 15 },
-    { key: 'Q',   id: 'ult',   name: cfg.ultimateName || 'ULTIMATE', cost: 100 },
+    { key: '1', pad: 'X', id: 'beam', name: cfg.beam.name, cost: cfg.beam.cost },
+    { key: '2', pad: 'B', id: 'roar', name: cfg.roar.name, cost: cfg.roar.cost },
+    { key: '3', pad: 'Y', id: 'charge', name: cfg.charge.name, cost: cfg.charge.cost },
+    { key: 'SPC', pad: 'RB', id: 'stomp', name: 'STOMP', cost: 15 },
+    { key: 'Q',   pad: 'RT', id: 'ult',   name: cfg.ultimateName || 'ULTIMATE', cost: 100 },
   ];
   for (const it of items) {
     it.short = it.id === 'ult' ? 'ULT' : it.name.trim().split(/\s+/).pop();
@@ -4156,7 +4225,7 @@ function buildPowersBar() {
       <div class="power" id="pw-${it.id}" role="button" aria-label="${it.name}${touchUI ? '' : ' (' + it.key + ')'}">
         <svg viewBox="0 0 32 32" aria-hidden="true">${POWER_ICONS[it.id]}</svg>
         <span class="name">${it.name}</span>
-        <span class="key">${it.key}</span>
+        <span class="key"><span class="kk">${it.key}</span><span class="pk" data-pad-btn="${it.pad}">${padName(it.pad)}</span></span>
         <svg class="cooldown" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
       </div>
       <span class="cd-num" id="cd-${it.id}"></span>
@@ -7618,6 +7687,7 @@ let _lastDt = 0;       // last frame's simulation dt (QA)
 /** Freeze the simulation for sec real seconds (0.5 at most). Overlapping
  *  calls keep the later end; see tick for how it sits over slow-mo. */
 function hitStop(sec) {
+  rumble(Math.min(1, sec * 6), Math.min(1, sec * 8), 90 + sec * 600); // (every landed blow the fight freezes on is felt)
   _hitStopUntil = Math.max(_hitStopUntil, performance.now() + Math.min(0.5, sec) * 1000);
 }
 

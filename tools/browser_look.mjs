@@ -10,7 +10,8 @@
 // --shots <n>      screenshots to take                                   default 1
 // --every <ms>     time between them                                     default 500
 // --settle <ms>    time in the run before the power / first shot         default 2500
-// --menu           screenshot the menu instead of starting a run
+// --menu           screenshot the menu instead of starting a run (with --script: the script walks the menu)
+// --pad            give the page a fake standard gamepad, window.__pad (press / down / up / axis), for --script
 // --click <css>    click this in the menu first (repeatable), e.g. --click "#lab-btn"
 // --mode <m>      the menu's MODE list (havoc | title | vs | lone); --players <p> its PLAYERS list (solo | local | tutorial)
 // --eval <js>      run this in the page before the first shot (window.__qa is there)
@@ -70,6 +71,21 @@ const problems = [];
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') problems.push(`[${m.type()}] ${m.text().slice(0, 400)}`); });
 page.on('pageerror', (e) => problems.push(`[pageerror] ${String(e && e.stack || e).slice(0, 600)}`));
 // three from node_modules where the page asks the CDN for it; nothing else leaves the machine
+// A fake gamepad the page sees through navigator.getGamepads (window.__pad.press(i) / .axis(i, v)), for menu scripts
+if (flag('pad')) await page.addInitScript(() => {
+  const btn = () => ({ pressed: false, touched: false, value: 0 });
+  const pad = { id: 'Fake Xbox Controller (STANDARD GAMEPAD)', index: 0, connected: true, mapping: 'standard', timestamp: 0,
+    buttons: Array.from({ length: 17 }, btn), axes: [0, 0, 0, 0] };
+  navigator.getGamepads = () => [pad, null, null, null];
+  window.__pad = {
+    pad,
+    down(i) { pad.buttons[i].pressed = true; pad.buttons[i].value = 1; pad.timestamp++; },
+    up(i) { pad.buttons[i].pressed = false; pad.buttons[i].value = 0; pad.timestamp++; },
+    async press(i, ms = 120) { this.down(i); await new Promise((r) => setTimeout(r, ms)); this.up(i); await new Promise((r) => setTimeout(r, ms)); },
+    axis(i, v) { pad.axes[i] = v; pad.timestamp++; },
+  };
+  setTimeout(() => window.dispatchEvent(Object.assign(new Event('gamepadconnected'), { gamepad: pad })), 500);
+});
 await page.route((u) => !u.href.startsWith(base), (route) => {
   const m = route.request().url().match(/unpkg\.com\/three@[^/]+\/(.+?)(\?.*)?$/);
   const file = m && path.join(REPO, 'node_modules', 'three', m[1]);
@@ -102,6 +118,12 @@ try {
   if (flag('menu')) {
     await page.waitForTimeout(settle);
     if (opt('eval', '')) await page.evaluate(opt('eval', ''));
+    // (--menu --script: the script walks the menu itself; window.__pad is a fake gamepad it can press)
+    if (opt('script', '')) {
+      const mod = await import(pathToFileURL(path.resolve(opt('script', ''))).href);
+      await mod.default({ page, shot, wait: (ms) => page.waitForTimeout(ms) });
+      await finish(0);
+    }
     for (let i = 0; i < shots; i++) { await shot('menu'); if (i < shots - 1) await page.waitForTimeout(every); }
     await finish(0);
   }
