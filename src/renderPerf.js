@@ -81,6 +81,9 @@ export function installFastDraw(renderer, block) {
   if (!slow || !render0 || !state || !state.useProgram || !state.setMaterial || !properties || !info.update) return null;
   const ctl = { on: true, fast: 0, slow: 0 };
   let textures = null;       // three's WebGLTextures, met on the first upload
+  // A lost context: three makes its state, texture and property managers anew when it comes back, and
+  // every GL object is gone. Three draws everything from then on.
+  renderer.domElement.addEventListener('webglcontextlost', () => { ctl.on = false; textures = null; threeVAO = glVAO = null; inFast = false; P = C = OFF; });
 
   // ---- what three has bound and uploaded
   const bindVAO = gl.bindVertexArray;

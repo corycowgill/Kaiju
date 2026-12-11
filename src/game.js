@@ -457,12 +457,11 @@ function _nearItem(it) {
   const bs = it.object.boundingSphere || it.geometry.boundingSphere;
   return !!bs && bs.radius < _NEAR_MAX_R && !_isFlat(it.object, it.geometry);
 }
-const _renderInfo = renderer.info.render;
 function _opaqueSort(a, b) {
   if (a.groupOrder !== b.groupOrder) return a.groupOrder - b.groupOrder;
   if (a.renderOrder !== b.renderOrder) return a.renderOrder - b.renderOrder;
   // (asked once per item and frame: a sort of 700 compares some 6,000 pairs)
-  const f = _renderInfo.frame;
+  const f = renderer.info.render.frame; // (renderer.info: three makes a new one when a lost context comes back)
   if (a.sortFrame !== f) { a.sortFrame = f; a.near = _nearItem(a); }
   if (b.sortFrame !== f) { b.sortFrame = f; b.near = _nearItem(b); }
   const an = a.near, bn = b.near;
