@@ -27,9 +27,43 @@ const _chunkGeo = () => _cg || (_cg = _shared(new THREE.DodecahedronGeometry(.13
 const _chunkMat = () => _cm || (_cm = _shared(new THREE.MeshStandardMaterial({ color: 0x59534b, roughness: 1 })));
 const _missileGeo = () => _mg || (_mg = _shared(new THREE.ConeGeometry(.22, 1.6, 6)));
 const _missileMat = () => _mm || (_mm = _shared(new THREE.MeshStandardMaterial({ color: 0x48535e, roughness: .55, metalness: .65 })));
+// Every explosion's rock fragments in one instanced draw per scene (it was one per explosion: ~21
+// of a fight frame's draws). Explosion k owns instances [k, k + 1) * ROCKS, written in world
+// space; the last one takes the place of one that ends.
+const ROCKS = count(10), ROCK_OWNERS = isMobile ? 96 : 256; // (world.effects is capped at 45-60 / 180)
+const _rocks = new WeakMap();
+function _takeRocks(scene) {
+  let R = _rocks.get(scene);
+  if (!R) {
+    const mesh = new THREE.InstancedMesh(_chunkGeo(), _chunkMat(), ROCKS * ROCK_OWNERS);
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    mesh.frustumCulled = false; mesh.boundingSphere = new THREE.Sphere(); mesh.count = 0;
+    mesh.name = 'blast_ballistic_fragments'; mesh.userData.vfxPool = true; // (game.js's teardown keeps its buffer)
+    _rocks.set(scene, R = { mesh, owners: [] });
+  }
+  if (R.mesh.parent !== scene) scene.add(R.mesh);
+  if (R.owners.length >= ROCK_OWNERS) return null;
+  const own = { R, k: R.owners.length };
+  R.owners.push(own);
+  R.mesh.count = R.owners.length * ROCKS;
+  return own;
+}
+function _dirtyRocks({ mesh }) {
+  const a = mesh.instanceMatrix;
+  a.clearUpdateRanges(); a.addUpdateRange(0, mesh.count * 16); a.needsUpdate = true;
+}
+function _giveRocks(own) {
+  const { R, k } = own, last = R.owners.pop();
+  if (last !== own) {
+    R.mesh.instanceMatrix.array.copyWithin(k * ROCKS * 16, last.k * ROCKS * 16, (last.k + 1) * ROCKS * 16);
+    last.k = k; R.owners[k] = last;
+  }
+  R.mesh.count = R.owners.length * ROCKS;
+  if (R.mesh.count) _dirtyRocks(R); else R.mesh.removeFromParent();
+}
 // (the collapse / explosion family runs many at once: a rampage's collapses kept 50-100 of
 // each alive on NYC; the world's effect cap is 180 desktop, 45-60 phones)
-const _HEAVY = /explosion_fireball|^chunks|^puff\|(16|24)\|smoke_plume_8x8\|0\||^puff\|(8|20)\|smoke_plume_8x8\|1\||dust_burst|__grit/;
+const _HEAVY = /explosion_fireball|^puff\|(16|24)\|smoke_plume_8x8\|0\||^puff\|(8|20)\|smoke_plume_8x8\|1\||dust_burst|__grit/;
 /** START loading: every pooled kind topped up (heavy kinds to heavyMin, the rest to min: copies
  *  of the staged parts) and all of them drawn once with the level's fog, so the buffers of a
  *  run's worth of simultaneous powers exist before play. Returns the number of parts. */
@@ -68,8 +102,10 @@ function _give(mesh) {
 }
 
 export class PowerEffect {
-  constructor(world, group, life, animate) {
+  // moves: animate() moves the group itself (else its matrix is worked out once)
+  constructor(world, group, life, animate, moves = false) {
     this.mesh = group; this.life = this.maxLife = life; this.dead = false;
+    if (!moves) { group.updateMatrix(); group.matrixAutoUpdate = false; }
     this.animate = animate; world.scene.add(group); animate(0, 0);
   }
   tick(dt) {
@@ -243,19 +279,16 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
     const smoke=puffs(group,count(16),getTexture,{color:0xaca69c});
     const dust=puffs(group,count(12),getTexture,{sheet:'dust_burst_8x8',color:0xb8ac94,textureWeight:.4});
     const embers=puffs(group,count(20),getTexture,{hot:true,color:0xffa253});
-    // (the fragment batch pooled whole: one shared rock, the same count every time)
-    let chunks=_take('chunks');
-    if(chunks){_reset(chunks);chunks.count=chunks.instanceMatrix.count;}else{
-      chunks=new THREE.InstancedMesh(_chunkGeo(),_chunkMat(),count(10));
-      chunks.frustumCulled=false;chunks.name='blast_ballistic_fragments';chunks.userData.poolKey='chunks';
-    }
-    group.add(chunks);
-    const pose=new THREE.Object3D();
+    const rocks=_takeRocks(world.scene),gx=group.position.x,gy=group.position.y,gz=group.position.z;
+    // (a layer whose every card is out is hidden: half of a live explosion's, most of its life)
+    const flameEnd=.65+flame.n*.024,airborne=pos.y>5;
+    if(airborne)dust.mesh.visible=false;
+    let rocksT=-1;
     if(pos.y<4)placeScorch(world,pos,3.4*scale);
     const lamp=lightBurst(world,pos,scale);
     const effect=new PowerEffect(world,group,life,T=>{
       lamp?.update(T);
-      for(let i=0;i<flame.n;i++) {
+      if(T>flameEnd)flame.mesh.visible=false;else for(let i=0;i<flame.n;i++) {
         const age=Math.max(0,T-i*.024),a=i*2.399,r=age*3;
         const size=2+age*6;
         flame.set(i,Math.sin(a)*r,.4+age*3,Math.cos(a)*r,size,size,a,
@@ -268,24 +301,35 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
           size,size*randStable(i,.8,1.3),a+age*.12,T<delay?0:Math.min(1,age*5)*clamp((life-T)/1.2)*.48,
           Math.min(62,6+age*18));
       }
-      for(let i=0;i<dust.n;i++) {
+      if(T>1.8)dust.mesh.visible=false;else if(!airborne)for(let i=0;i<dust.n;i++) {
         const a=i*2.399,r=(1-Math.exp(-T*3))*randStable(i,3,10),size=1+T*3.5;
         dust.set(i,Math.cos(a)*r,.25+size*.28+T*.3,Math.sin(a)*r,size*1.5,size*.7,a,
-          pos.y>5?0:Math.min(1,T*16)*clamp(1-T/1.8)*.50,Math.min(62,T*37));
+          Math.min(1,T*16)*clamp(1-T/1.8)*.50,Math.min(62,T*37));
       }
-      for(let i=0;i<embers.n;i++) {
+      if(T>1.1)embers.mesh.visible=false;else for(let i=0;i<embers.n;i++) {
         const a=i*2.399,v=randStable(i,3,12),age=Math.min(T,1.1);
         embers.set(i,Math.sin(a)*v*age,Math.max(.12,age*randStable(i,4,12)-8*age*age),Math.cos(a)*v*age,
           .045,.15+clamp(1-T/.5)*.4,a,clamp(1-T/randStable(i,.35,1.1))*.75);
       }
-      for(let i=0;i<chunks.count;i++) {
-        const a=i*2.399,v=randStable(i,2,7),t=Math.min(T,1.8);
-        pose.position.set(Math.sin(a)*v*t,Math.max(.07,randStable(i,3,9)*t-7*t*t),Math.cos(a)*v*t);
-        pose.rotation.set(t*4+i,t*7+i,0);pose.scale.setScalar(clamp((life-T)/.45));pose.updateMatrix();chunks.setMatrixAt(i,pose.matrix);
+      // (the rocks fly for 1.8 s, lie there, and shrink away over the last .45: written only then)
+      const t=Math.min(T,1.8),k=clamp((life-T)/.45);
+      if(rocks&&(t!==rocksT||k<1)) {
+        rocksT=t;
+        const M=rocks.R.mesh.instanceMatrix.array,s=k*scale;
+        for(let i=0,o=rocks.k*ROCKS*16;i<ROCKS;i++,o+=16) {
+          const a=i*2.399,v=randStable(i,2,7)*t;
+          // (turned t*4+i about x after t*7+i about y: three's XYZ Euler)
+          const cx=Math.cos(t*4+i),sx=Math.sin(t*4+i),cy=Math.cos(t*7+i),sy=Math.sin(t*7+i);
+          M[o]=cy*s;M[o+1]=sx*sy*s;M[o+2]=-cx*sy*s;M[o+3]=0;
+          M[o+4]=0;M[o+5]=cx*s;M[o+6]=sx*s;M[o+7]=0;
+          M[o+8]=sy*s;M[o+9]=-sx*cy*s;M[o+10]=cx*cy*s;M[o+11]=0;
+          M[o+12]=gx+Math.sin(a)*v*scale;M[o+13]=gy+Math.max(.07,randStable(i,3,9)*t-7*t*t)*scale;M[o+14]=gz+Math.cos(a)*v*scale;M[o+15]=1;
+        }
+        _dirtyRocks(rocks.R);
       }
-      chunks.instanceMatrix.needsUpdate=true;flame.flush();smoke.flush();dust.flush();embers.flush();
+      flame.flush();smoke.flush();dust.flush();embers.flush();
     });
-    effect.onDispose=()=>lamp?.dispose();return effect;
+    effect.onDispose=()=>{lamp?.dispose();if(rocks)_giveRocks(rocks);};return effect;
   }
 
   function dustBurst({world,pos,args=[]}) {
@@ -300,7 +344,7 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
         dust.set(i,Math.sin(a)*r+age*.6,size*.4+Math.sqrt(age)*radius*.07,Math.cos(a)*r,size*1.4,size,a+age*.06,
           T<delay?0:Math.min(1,age*10)*clamp((life-T)/1.2)*.52,Math.min(62,age*26));
       }
-      for(let i=0;i<grit.n;i++) {
+      if(T>1.1)grit.mesh.visible=false;else for(let i=0;i<grit.n;i++) {
         const a=i*2.399,v=randStable(i,2,radius*.6),t=Math.min(T,1);
         grit.set(i,Math.sin(a)*v*t,Math.max(.04,t*randStable(i,2,6)-6*t*t),Math.cos(a)*v*t,.07,.12,a,clamp(1-T/1.1));
       }
@@ -363,7 +407,7 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
           i?.08:.35+buildup*.6,i?.25:.35+buildup*.6,a,(i?Math.sin(cycle*Math.PI):buildup)*.6);
       }
       motes.flush();
-    });
+    },true);
   }
 
   function pressure({ world, pos, args = [] }, ultimate = false) {
@@ -555,7 +599,7 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
         tr.uniforms.time.value = T; tr.uniforms.reveal.value = clamp(T / .08) * 1.05;
         tr.uniforms.opacity.value = Math.sin(T / .45 * Math.PI) * .65;
       }
-    });
+    }, true);
   }
 
   function contact({ world, pos, args = [], color = 0xffd79b }, launch = false) {
@@ -585,4 +629,10 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
   };
 }
 
-export function randStable(i, a, b) { return a + (Math.sin(i * 12.9898 + 78.233) * 43758.5453 % 1 + 1) % 1 * (b - a); }
+const _stable = Float64Array.from({ length: 1024 }, (_, i) => (Math.sin(i * 12.9898 + 78.233) * 43758.5453 % 1 + 1) % 1);
+/** A fixed random number in [a, b) for i (an effect's i-th particle always gets the same one). */
+export function randStable(i, a, b) {
+  // (asked for ~5,000 times a frame by the live effects: the first 1024 come from a table)
+  const u = i < 1024 && i >= 0 && (i | 0) === i ? _stable[i] : (Math.sin(i * 12.9898 + 78.233) * 43758.5453 % 1 + 1) % 1;
+  return a + u * (b - a);
+}
