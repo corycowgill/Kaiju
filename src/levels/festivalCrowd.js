@@ -137,12 +137,13 @@ export function animateCrowd(c, { world, buildings, gates, isWater, bounds }) {
   }
   // Static obstacle bins retain live building references, so destroyed fences
   // and tents immediately open escape routes without rebuilding a navmesh.
-  const cells = new Map(), cell = 8;
+  // (numbers for keys, not strings: thousands of lookups a tick)
+  const cells = new Map(), cell = 8, cellKey = (x, z) => (x + 8192) * 16384 + z + 8192;
   for (const b of buildings) {
     if (b.isBridge) continue;
     for (let x = Math.floor((b.x - b.w / 2 - .45) / cell); x <= Math.floor((b.x + b.w / 2 + .45) / cell); x++) {
       for (let z = Math.floor((b.z - b.d / 2 - .45) / cell); z <= Math.floor((b.z + b.d / 2 + .45) / cell); z++) {
-        const key = `${x}:${z}`;
+        const key = cellKey(x, z);
         if (!cells.has(key)) cells.set(key, []);
         cells.get(key).push(b);
       }
@@ -151,14 +152,14 @@ export function animateCrowd(c, { world, buildings, gates, isWater, bounds }) {
   const blocked = (x, z) => {
     if (bounds && (x < bounds.minX + 1 || x > bounds.maxX - 1 || z < bounds.minZ + 1 || z > bounds.maxZ - 1)) return true;
     if (isWater?.(x, z)) return true;
-    const bs = cells.get(`${Math.floor(x / cell)}:${Math.floor(z / cell)}`);
+    const bs = cells.get(cellKey(Math.floor(x / cell), Math.floor(z / cell)));
     return bs?.some(b => !b.destroyed && Math.abs(x - b.x) < b.w / 2 + .3 && Math.abs(z - b.z) < b.d / 2 + .3);
   };
   const routes=createCrowdRoutes(c.pts,gates,blocked,bounds);
   const reconsider=new Float32Array(n),loads=new Uint16Array(gates.length);
   const neighbors=new Map(),next=new Int32Array(n),neighborPositions=new Float32Array(n*2),spacing=.75;
   let acc = 0, clock=0, obstacleClock=0;
-  let destroyed=buildings.reduce((sum,b)=>sum+!!b.destroyed,0);
+  const fallen=Uint8Array.from(buildings,b=>b.destroyed?1:0);
   return {
     update(dt) {
       acc += dt;
@@ -167,16 +168,22 @@ export function animateCrowd(c, { world, buildings, gates, isWater, bounds }) {
       clock+=step;obstacleClock+=step;
       if(obstacleClock>1){
         obstacleClock=0;
-        const changed=buildings.reduce((sum,b)=>sum+!!b.destroyed,0);
-        if(changed!==destroyed){destroyed=changed;routes.rebuild();reconsider.fill(0);}
+        const gone=[];
+        for(let k=0;k<buildings.length;k++)if(buildings[k].destroyed&&!fallen[k]){fallen[k]=1;gone.push(buildings[k]);}
+        if(gone.length){routes.rebuild(gone);reconsider.fill(0);}
       }
       // Snapshot neighbors once per tick; steering remains independent of update order.
-      neighbors.clear();loads.fill(0);neighborPositions.set(c.pts);
-      for(let i=0;i<n;i++)if(c.alive[i]){
-        const key=`${Math.floor(c.pts[i*2]/spacing)}:${Math.floor(c.pts[i*2+1]/spacing)}`;
-        next[i]=neighbors.get(key)??-1;neighbors.set(key,i);
-        if(target[i]>=0)loads[target[i]]++;
-      }
+      // (taken when the first one who runs needs it: most ticks nobody does)
+      let snapped = false;
+      const snap = () => {
+        snapped = true;
+        neighbors.clear();loads.fill(0);neighborPositions.set(c.pts);
+        for(let i=0;i<n;i++)if(c.alive[i]){
+          const key=cellKey(Math.floor(c.pts[i*2]/spacing),Math.floor(c.pts[i*2+1]/spacing));
+          next[i]=neighbors.get(key)??-1;neighbors.set(key,i);
+          if(target[i]>=0)loads[target[i]]++;
+        }
+      };
       const kp = world?.kaijuPos;
       let dirty = false;
       for (let i = 0; i < n; i++) {
@@ -193,6 +200,7 @@ export function animateCrowd(c, { world, buildings, gates, isWater, bounds }) {
           if (motion.getY(i)) { motion.setY(i, 0); dirty = true; }
           continue;
         }
+        if (!snapped) snap();
         if ((target[i] < 0 || clock>=reconsider[i]) && gates.length) {
           let best = Infinity,choice=target[i];
           gates.forEach((g, j) => {
@@ -220,7 +228,7 @@ export function animateCrowd(c, { world, buildings, gates, isWater, bounds }) {
         let sx=0,sz=0,checked=0;
         const cx=Math.floor(x/spacing),cz=Math.floor(z/spacing);
         for(let ox=-1;ox<=1;ox++)for(let oz=-1;oz<=1;oz++){
-          let j=neighbors.get(`${cx+ox}:${cz+oz}`)??-1;
+          let j=neighbors.get(cellKey(cx+ox,cz+oz))??-1;
           while(j>=0&&checked<36){
             if(j!==i){checked++;let ax=x-neighborPositions[j*2],az=z-neighborPositions[j*2+1];const distance=Math.hypot(ax,az);
               if(distance<.68){if(distance<.001){ax=Math.sin(i*2.399);az=Math.cos(i*2.399);}

@@ -11,40 +11,76 @@ export function createCrowdRoutes(points, gates, blocked, bounds) {
   const maxZ=Math.min(bounds?.maxZ??Infinity,Math.max(...zs)+24);
   const cell=Math.max(1.5,(maxX-minX)/240,(maxZ-minZ)/240);
   const width=Math.ceil((maxX-minX)/cell)+1,height=Math.ceil((maxZ-minZ)/cell)+1;
-  const count=width*height,edges=new Uint8Array(count),queue=new Int32Array(count);
-  const fields=[];
+  const count=width*height,edges=new Uint8Array(count),open=new Uint8Array(count),queue=new Int32Array(count);
+  const fields=[],seeds=[];
   const xy=i=>[minX+(i%width)*cell,minZ+Math.floor(i/width)*cell];
   const index=(x,z)=>Math.max(0,Math.min(height-1,Math.round((z-minZ)/cell)))*width+Math.max(0,Math.min(width-1,Math.round((x-minX)/cell)));
   const offsets=[1,-1,width,-width];
-  function rebuild(){
-    const open=new Uint8Array(count);
-    for(let i=0;i<count;i++){const [x,z]=xy(i);open[i]=blocked(x,z)?0:1;}
-    edges.fill(0);
-    for(let i=0;i<count;i++)if(open[i])for(let k=0;k<4;k++){
+  // The edges to the right (0) and below (2) of cell i; their other halves with them.
+  // Thin fences between cell centers must also block the graph edge.
+  function link(i,made){
+    if(!open[i])return;
+    const [x,z]=xy(i);
+    for(let k=0;k<4;k+=2){
       const j=i+offsets[k];
-      if(j<0||j>=count||!open[j]||(k<2&&Math.floor(i/width)!==Math.floor(j/width)))continue;
-      const [x,z]=xy(i),[nx,nz]=xy(j);
-      // Thin fences between cell centers must also block the graph edge.
-      if(!blocked((x+nx)/2,(z+nz)/2))edges[i]|=1<<k;
+      if(j>=count||!open[j]||edges[i]&(1<<k)||(k===0&&j%width===0))continue;
+      const [nx,nz]=xy(j);
+      if(blocked((x+nx)/2,(z+nz)/2))continue;
+      edges[i]|=1<<k;edges[j]|=2<<k;made?.push(i,j);
     }
-    fields.length=0;
-    for(const gate of gates){
-      const distances=new Int32Array(count).fill(-1);
-      let seed=-1,best=Infinity;
-      const center=index(gate.x,gate.z);
-      for(let dz=-3;dz<=3;dz++)for(let dx=-3;dx<=3;dx++){
-        const i=center+dz*width+dx;
-        if(i<0||i>=count||!open[i])continue;
-        const [x,z]=xy(i),d=Math.hypot(x-gate.x,z-gate.z);
-        if(d<best){best=d;seed=i;}
+  }
+  function seedOf(gate){
+    let seed=-1,best=Infinity;
+    const center=index(gate.x,gate.z);
+    for(let dz=-3;dz<=3;dz++)for(let dx=-3;dx<=3;dx++){
+      const i=center+dz*width+dx;
+      if(i<0||i>=count||!open[i])continue;
+      const [x,z]=xy(i),d=Math.hypot(x-gate.x,z-gate.z);
+      if(d<best){best=d;seed=i;}
+    }
+    return seed;
+  }
+  function flood(g){
+    const distances=fields[g]||(fields[g]=new Int32Array(count));
+    distances.fill(-1);
+    const seed=seeds[g]=seedOf(gates[g]);
+    if(seed<0)return;
+    let head=0,tail=1;queue[0]=seed;distances[seed]=0;
+    while(head<tail){const i=queue[head++];for(let k=0;k<4;k++)if(edges[i]&(1<<k)){
+      const j=i+offsets[k];if(distances[j]>=0)continue;
+      distances[j]=distances[i]+1;queue[tail++]=j;
+    }}
+  }
+  // gone: the structures ({x,z,w,d}) that stopped blocking since the last call. Ground only ever opens, so
+  // only the cells they covered are looked at and the distances that got shorter are passed on from there: the
+  // same fields as from scratch (which took 8-20 ms, once a second while any of Chicago's 3,800 buildings fell).
+  function rebuild(gone){
+    if(!gone){
+      for(let i=0;i<count;i++){const [x,z]=xy(i);open[i]=blocked(x,z)?0:1;}
+      edges.fill(0);
+      for(let i=0;i<count;i++)link(i);
+      for(let g=0;g<gates.length;g++)flood(g);
+      return;
+    }
+    const made=[],opened=[];
+    for(const b of gone){
+      const x0=Math.max(0,Math.floor((b.x-b.w/2-.3-minX)/cell)-1),x1=Math.min(width-1,Math.ceil((b.x+b.w/2+.3-minX)/cell)+1);
+      const z0=Math.max(0,Math.floor((b.z-b.d/2-.3-minZ)/cell)-1),z1=Math.min(height-1,Math.ceil((b.z+b.d/2+.3-minZ)/cell)+1);
+      if(x0>x1||z0>z1)continue;
+      opened.push([x0,x1,z0,z1]);
+      for(let iz=z0;iz<=z1;iz++)for(let ix=x0;ix<=x1;ix++){
+        const i=iz*width+ix;
+        if(!open[i]){const [x,z]=xy(i);if(!blocked(x,z))open[i]=1;}
       }
-      if(seed>=0){let head=0,tail=1;queue[0]=seed;distances[seed]=0;
-        while(head<tail){const i=queue[head++];for(let k=0;k<4;k++)if(edges[i]&(1<<k)){
-          const j=i+offsets[k];if(distances[j]>=0)continue;
-          distances[j]=distances[i]+1;queue[tail++]=j;
-        }}
-      }
-      fields.push(distances);
+    }
+    for(const [x0,x1,z0,z1] of opened)for(let iz=Math.max(0,z0-1);iz<=z1;iz++)for(let ix=Math.max(0,x0-1);ix<=x1;ix++)link(iz*width+ix,made);
+    if(!opened.length)return;
+    for(let g=0;g<gates.length;g++){
+      if(seedOf(gates[g])!==seeds[g]){flood(g);continue;}
+      const d=fields[g],shorter=[];
+      const step=(i,j)=>{if(d[i]>=0&&(d[j]<0||d[j]>d[i]+1)){d[j]=d[i]+1;shorter.push(j);}};
+      for(let m=0;m<made.length;m+=2){step(made[m],made[m+1]);step(made[m+1],made[m]);}
+      for(let head=0;head<shorter.length;head++){const i=shorter[head];for(let k=0;k<4;k++)if(edges[i]&(1<<k))step(i,i+offsets[k]);}
     }
   }
   rebuild();
