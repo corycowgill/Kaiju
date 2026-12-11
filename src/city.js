@@ -1645,8 +1645,9 @@ function _takePiece(s, both = false) {
   if (!pool) _pieces.set(src, pool = { one: [], both: [] });
   let im = (both ? pool.both : pool.one).pop();
   if (im) {
-    const U = im.userData.carve;
-    im.material.copy(src);   // (as it is now: the light may have changed)
+    const U = im.userData.carve, defines = im.material.defines;
+    im.material.copy(src);   // (as it is now: the light may have changed. Its defines are the piece's own: copy() resets them)
+    im.material.defines = defines;
     im.geometry = s.g;
     for (let i = 0; i < 3; i++) { U.uCarveMin.value[i].setScalar(_FBIG); U.uCarveMax.value[i].setScalar(-_FBIG); }
     im.matrix.identity(); im.matrixWorld.identity();
@@ -2639,7 +2640,7 @@ function _stageFalls(stage, scene, buildings) {
     for (const both of [false, true]) {
       const im = _takePiece(s, both);
       im.userData.carve.uCarveMode.value = 0;
-      if (sl.im.castShadow) _castPiece(im);
+      if (!isMobile && sl.im.castShadow) _castPiece(im);
       pieces.push(im); stage.add(im);
     }
     _doneNear([s]);
@@ -3037,8 +3038,7 @@ export function stageDestruction(stage, scene = null, buildings = null) {
     _placeBoxRubble(stage, c, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     ims.push(_boxRubble.im);
   }
-  // (phones link these when they come, as before: their loading stays as short as it was)
-  const unstage = scene && buildings && !isMobile ? _stageFalls(stage, scene, buildings) : null;
+  const unstage = scene && buildings ? _stageFalls(stage, scene, buildings) : null;
   return {
     debris, cars,
     release() {
