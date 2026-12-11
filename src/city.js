@@ -2634,7 +2634,7 @@ function _resetFalls() {
 /** Stages them; returns what to call once the warm frame is drawn. */
 function _stageFalls(stage, scene, buildings) {
   _makeCores(scene); _makeFires(scene); _makeScorches(scene);   // (in the scene for good, hidden until there is something in them)
-  const pieces = [], wrecks = [], seen = new Set(), made = new Map();
+  const t0 = performance.now(), pieces = [], wrecks = [], seen = new Set(), made = new Map();
   const wreckG = new THREE.BufferGeometry();   // (as _bakeWreck makes them)
   for (const [k, n] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) wreckG.setAttribute(k, new THREE.Float32BufferAttribute(new Float32Array(3 * n), n));
   for (const b of buildings) for (const sl of b._glbSlots || []) {
@@ -2661,13 +2661,16 @@ function _stageFalls(stage, scene, buildings) {
       pieces.push(im); stage.add(im);
     }
     _doneNear([s]);
-    const wreck = isMobile ? like : mat;
+    // (one wreck material of each program: a city has up to ~1,800 building materials, and the rest cost a few
+    // tenths of a millisecond each when their wreck is first drawn, not a link)
+    const wreck = like;
     if (seen.has(wreck)) continue;
     seen.add(wreck);
     const im = new THREE.InstancedMesh(wreckG, _wreckMat(mat), 1);
     im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = sl.im.receiveShadow;
     wrecks.push(im); stage.add(im);
   }
+  console.log(`[prewarm:falls] ${pieces.length} pieces, ${wrecks.length} wreck materials staged in ${(performance.now() - t0).toFixed(0)} ms`);
   return () => {
     for (const im of pieces) _givePiece(im);
     for (const im of wrecks) { im.removeFromParent(); im.dispose(); }
