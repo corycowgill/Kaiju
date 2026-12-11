@@ -98,6 +98,9 @@ export function createAchievementTracker({ storage, now = Date.now, onUnlock = (
   stats['m.championCities'] = sets.championCities.size;
   stats['m.trophies'] = immortalRequirements.filter((a) => a.id in unlocked).length;
 
+  // (a commit comes with every building, kill, score and combo step: only what is still to be earned is looked at)
+  let locked = ACHIEVEMENTS.filter((a) => !(a.id in unlocked)), totals = null;
+
   function flush() {
     if (timer !== null) clearTimeout(timer);
     timer = null;
@@ -112,12 +115,13 @@ export function createAchievementTracker({ storage, now = Date.now, onUnlock = (
   function commit() {
     dirty = true;
     const earned = [];
-    for (const a of ACHIEVEMENTS) {
-      if (a.stat === 'm.trophies') stats[a.stat] = immortalRequirements.filter((t) => t.id in unlocked).length;
-      if (!(a.id in unlocked) && (stats[a.stat] || 0) >= a.goal) {
+    for (const a of locked) {
+      if (a.stat === 'm.trophies' && earned.length) stats[a.stat] = immortalRequirements.filter((t) => t.id in unlocked).length;
+      if ((stats[a.stat] || 0) >= a.goal) {
         unlocked[a.id] = now(); earned.push(a);
       }
     }
+    if (earned.length) { locked = locked.filter((a) => !(a.id in unlocked)); totals = null; }
     // Unlocks are durable before presentation. High-frequency progress coalesces.
     if (earned.length) flush();
     else if (timer === null) timer = setTimeout(flush, 350);
@@ -136,9 +140,11 @@ export function createAchievementTracker({ storage, now = Date.now, onUnlock = (
     progress(a) { return a.id in unlocked ? a.goal : Math.min(a.goal, stats[a.stat] || 0); },
     unlockedAt(id) { return unlocked[id] ?? null; },
     summary() {
+      if (totals) return { ...totals };
       const earned = ACHIEVEMENTS.filter((a) => a.id in unlocked);
-      return { unlocked: earned.length, total: ACHIEVEMENTS.length, points: earned.reduce((s, a) => s + a.points, 0),
+      totals = { unlocked: earned.length, total: ACHIEVEMENTS.length, points: earned.reduce((s, a) => s + a.points, 0),
         totalPoints: ACHIEVEMENTS.reduce((s, a) => s + a.points, 0) };
+      return { ...totals };
     },
     beginRun({ mode, monster, level }) {
       api.endRun();
