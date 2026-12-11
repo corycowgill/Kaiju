@@ -328,6 +328,9 @@ try {
       const p0 = rd.info.programs.length, WARM = 90;
       // (undrawn time in the hold let the GPU idle down: a second and a half of play first, not measured)
       if (!B.pinned) { // (what the menu and the loading frames left running for a different length of time)
+        // (the clock too, at a round value past any load time: started from the real clock, the low bits of each frame's dt
+        // differ per run, and a 0.35 s wind-up, exactly 21 frames, ended on frame 21 or 22)
+        B.virt = 2 ** 20;
         B.pinned = true; qa.world.time = 100; const k = S.kaiju;
         k.mixer && k.mixer.setTime(0); qa.camera.position.copy(k.root.position); qa.camera.position.y += 40; qa.camera.position.z -= 40;
       }
