@@ -3635,7 +3635,12 @@ export class Car {
     // right of the centreline ((-dz, dx) is "right" of heading (dx, dz)).
     const off = e.laneOff;
     this.root.position.set(a.x + dx * this.t - dz * off, this.root.position.y, a.z + dz * this.t + dx * off);
-    this.root.rotation.y = Math.atan2(dx, dz);
+    // (a car faces along its edge until it turns off it: setting an angle, even the same one, works
+    // out the quaternion again)
+    if (this._posedEdge !== e || this._posedFrom !== this.from) {
+      this._posedEdge = e; this._posedFrom = this.from;
+      this.root.rotation.y = Math.atan2(dx, dz);
+    }
   }
 
   _updateNet(dt) {
@@ -4002,7 +4007,7 @@ export class Civilian {
     if (myPos.z > lim)  myPos.z = -lim;
     if (myPos.z < -lim) myPos.z =  lim;
 
-    this.root.rotation.y = this.heading + Math.PI;
+    if (this._facing !== this.heading) { this._facing = this.heading; this.root.rotation.y = this.heading + Math.PI; }
 
     // Animate: walk normally, run/sprint when panicking
     if (this._actions) {

@@ -30,45 +30,49 @@ function inspectBuilding(b) {
   const pz = (b.obb?.hd ?? b.d / 2) + queryRadius - Math.abs(lz);
   if (px > 0 && pz > 0) penetration = Math.max(penetration, Math.min(px, pz));
 }
-// (cells small enough that a query meets only the two or three buildings round it: 32 u ones held
-// a dozen)
-const NAV_CELL = 20;
 // Index footprint coverage once per city. Centre-indexed city grids can have
 // very wide bridges; scanning their maximum extent for every soldier is costly.
-function navigationCells(world, radius) {
+// Two indexes: a building is listed in every cell within reach of it, so one
+// padded for the widest unit (the Dreadnought, 10.8 u) has every soldier's query
+// meet the two dozen buildings round it; its own, padded for what a soldier, a
+// tank or a mech is (4 u at most), half a dozen.
+const NAV_FINE = { cell: 12, pad: 4 }, NAV_WIDE = { cell: 20, pad: 11 };
+function navigationIndex(world, radius) {
   const buildings = world.buildings;
   if (!Array.isArray(buildings)) return null;
   let cache = world._militaryNavigation;
-  if (cache?.source === buildings && cache.count === buildings.length && cache.padding >= radius && cache.grid === world.buildingGrid) return cache.cells;
-  const padding = Math.max(6, radius), cells = new Map();
+  if (!cache || cache.source !== buildings || cache.count !== buildings.length || cache.grid !== world.buildingGrid) cache = world._militaryNavigation = { source: buildings, count: buildings.length, grid: world.buildingGrid, fine: null, wide: null };
+  if (radius <= NAV_FINE.pad) return cache.fine || (cache.fine = indexBuildings(buildings, NAV_FINE.cell, NAV_FINE.pad));
+  if (!cache.wide || cache.wide.pad < radius) cache.wide = indexBuildings(buildings, NAV_WIDE.cell, Math.max(NAV_WIDE.pad, radius));
+  return cache.wide;
+}
+function indexBuildings(buildings, cell, pad) {
+  const cells = new Map();
   for (const b of buildings) {
     if (b.destroyed || b.isBridge || b.h < 1) continue;
-    const hw = b.obb ? Math.abs(b.obb.hw * b.obb.c) + Math.abs(b.obb.hd * b.obb.s) : b.w / 2;
-    const hd = b.obb ? Math.abs(b.obb.hw * b.obb.s) + Math.abs(b.obb.hd * b.obb.c) : b.d / 2;
-    const pad = padding * Math.SQRT2;
-    for (let x = Math.floor((b.x - hw - pad) / NAV_CELL); x <= Math.floor((b.x + hw + pad) / NAV_CELL); x++) {
-      for (let z = Math.floor((b.z - hd - pad) / NAV_CELL); z <= Math.floor((b.z + hd + pad) / NAV_CELL); z++) {
+    const hw = (b.obb ? Math.abs(b.obb.hw * b.obb.c) + Math.abs(b.obb.hd * b.obb.s) + pad * Math.SQRT2 : b.w / 2 + pad);
+    const hd = (b.obb ? Math.abs(b.obb.hw * b.obb.s) + Math.abs(b.obb.hd * b.obb.c) + pad * Math.SQRT2 : b.d / 2 + pad);
+    for (let x = Math.floor((b.x - hw) / cell); x <= Math.floor((b.x + hw) / cell); x++) {
+      for (let z = Math.floor((b.z - hd) / cell); z <= Math.floor((b.z + hd) / cell); z++) {
         const key = x * 8192 + z;
         let bucket = cells.get(key); if (!bucket) { bucket = []; cells.set(key, bucket); } bucket.push(b);
       }
     }
   }
-  world._militaryNavigation = { source: buildings, count: buildings.length, padding, grid: world.buildingGrid, cells };
-  return cells;
+  return { cells, cell, pad };
 }
-/** Index the city for navigationCells behind the loading screen (Tokyo: 5,400 buildings, some 10 ms),
- *  not on the first frame of the first wave; padded for the widest unit (the Dreadnought's 10.8 u), or
- *  its arrival would index it all again. */
-export function prepareMilitaryNavigation(world) { navigationCells(world, 11); }
+/** Build both indexes behind the loading screen (Tokyo: 5,400 buildings, some 15 ms), not on the first
+ *  frame of the first wave or as the Dreadnought arrives. */
+export function prepareMilitaryNavigation(world) { navigationIndex(world, NAV_FINE.pad); navigationIndex(world, NAV_WIDE.pad); }
 function obstruction(world, x, z, radius) {
   const b = world.bounds;
   if (b && (x < b.minX + radius || x > b.maxX - radius || z < b.minZ + radius || z > b.maxZ - radius)) return Infinity;
   if (world.isWater?.(x, z)) return Infinity;
   queryX = x; queryZ = z; queryRadius = radius; penetration = 0;
-  const cells = navigationCells(world, radius);
-  if (cells) {
-    const bucket = cells.get(Math.floor(x / NAV_CELL) * 8192 + Math.floor(z / NAV_CELL));
-    if (bucket) for (const building of bucket) inspectBuilding(building);
+  const nav = navigationIndex(world, radius);
+  if (nav) {
+    const bucket = nav.cells.get(Math.floor(x / nav.cell) * 8192 + Math.floor(z / nav.cell));
+    if (bucket) for (let i = 0; i < bucket.length; i++) inspectBuilding(bucket[i]);
     return penetration;
   }
   const grid = world.buildingGrid;

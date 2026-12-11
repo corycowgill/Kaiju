@@ -6809,9 +6809,9 @@ function updateWorldEffects(dt) {
     if (d.userData.sunk) d.userData.vel.y = -2.5;
     else d.userData.vel.y -= 30 * dt;
     d.position.addScaledVector(d.userData.vel, dt);
-    d.rotation.x += d.userData.angVel.x * dt;
-    d.rotation.y += d.userData.angVel.y * dt;
-    d.rotation.z += d.userData.angVel.z * dt;
+    // (the three angles in one: each one set on its own works out the quaternion again)
+    const av = d.userData.angVel, dr = d.rotation;
+    dr.set(dr.x + av.x * dt, dr.y + av.y * dt, dr.z + av.z * dt);
     if (d.userData.sunk) {
       if (d.position.y < -5) d.userData.life = 0;
     } else if (d.position.y < 0 && !d.userData.landed && (d.userData.landed = true)
