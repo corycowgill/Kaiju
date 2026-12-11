@@ -71,7 +71,7 @@ export function warmPowerPool(renderer, camera, fog = null, min = 8, heavyMin = 
   const sc = new THREE.Scene(); sc.fog = fog;
   let n = 0;
   for (const [key, a] of _pool) {
-    const want = _HEAVY.test(key) ? heavyMin : min;
+    const want = _HEAVY.test(key) ? heavyMin : key.startsWith('matter|') ? 1 : min; // (solid pieces: a few live at most)
     while (a.length && a.length < want) {
       const src = a[0], c = src.clone();
       if (src.isFxMesh) { c.fx = _puffData(src.fx.n, src.fx.kind, src.fx.weight); c.matrixAutoUpdate = false; }
@@ -87,6 +87,9 @@ export function warmPowerPool(renderer, camera, fog = null, min = 8, heavyMin = 
   for (const [, a] of _pool) for (const m of a) sc.remove(m); // (every pooled part is frustumCulled false already)
   return n;
 }
+/** A part of this kind from the pool, back at its parent's origin (null: none free, the caller
+ *  makes one and tags it userData.poolKey = key). */
+export function takePowerPart(key) { const m = _take(key); if (m) _reset(m); return m; }
 /** A pooled part back to the pool (an effect that does its own teardown: kaijuPowers.js). */
 export function releasePowerPart(mesh) { _give(mesh); }
 // (a part comes back where its last effect left it: placed at its parent's origin again)
@@ -95,6 +98,7 @@ function _give(mesh) {
   const k = mesh.userData.poolKey;
   _poolStats.given++;
   mesh.removeFromParent();
+  if (mesh.userData.once) return; // (nothing of its own to keep or to free)
   let a = _pool.get(k);
   if (!a) _pool.set(k, a = []);
   if (a.length < _cap) a.push(mesh);
