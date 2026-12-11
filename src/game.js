@@ -968,6 +968,7 @@ function _makeTracers() {
     _tracerTrails = new THREE.InstancedMesh(SHARED_TRAIL_GEOM, _trailMat(0xffffff), TRACER_MAX);
     _tracerTrails.renderOrder = 3;
     for (const im of [_tracerCores, _tracerTrails]) {
+      im.userData.vfxPool = true; // (kept across restarts: _teardownScene must not free their buffers)
       im.frustumCulled = false; im.castShadow = im.receiveShadow = false;
       im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       im.setColorAt(0, _tracerWhite); im.instanceColor.setUsage(THREE.DynamicDrawUsage);
@@ -3470,14 +3471,44 @@ function _drawableCounts(root) {
  *  took 0.2-4.5 s for some: as the loading screen went, Kaiju Havoc's powers
  *  bar and Lone Soldier's HUD froze the first frame for that long. */
 let _settling = false;
+// ?debug only: a shader program first built in play is a freeze the prewarm missed (100-300 ms each on
+// ANGLE/D3D11). Named once each, with what drew it; programs built behind the loading screen are expected.
+let _lateLinkId = -1;
+function _watchLateLinks() {
+  const last = () => { const ps = renderer.info.programs; return ps.length ? ps[ps.length - 1].id : -1; };
+  if (!window.__qa) return;
+  if (_lateLinkId < 0) {
+    const draw = renderer.renderBufferDirect;
+    renderer.renderBufferDirect = function (cam, sc, geo, mat, obj, group) {
+      draw.call(this, cam, sc, geo, mat, obj, group);
+      if (last() <= _lateLinkId) return;
+      _lateLinkId = last();
+      if (_loadingScreenEl.classList.contains('visible') || _startingGame || _settling || !state.kaiju || state.gameOver) return;
+      const path = [];
+      for (let o = obj; o && o.parent; o = o.parent) path.push((o.name || o.type) + (Object.keys(o.userData).length ? `{${Object.keys(o.userData).slice(0, 3)}}` : ''));
+      const p = renderer.info.programs[renderer.info.programs.length - 1];
+      console.warn(`[prewarm:miss] shader program built in play: ${p.name || p.cacheKey.slice(0, 60)} for ${mat.type}${mat.name ? ':' + mat.name : ''} (side ${mat.side}, map ${!!mat.map}, transparent ${mat.transparent}, instanced ${!!obj.isInstancedMesh}) drawing ${path.slice(0, 4).join(' < ')}`);
+    };
+  }
+  _lateLinkId = last();
+}
 async function _settleGpu(extraRoots = [], timeoutMs = 8000) {
   const t0 = performance.now();
   const ls = document.getElementById('loading-screen');
   if (ls) ls.style.opacity = '0.992';
-  const culled = [];
+  const culled = [], shown = [];
   for (const root of extraRoots) {
     if (!root) continue;
-    root.traverse((o) => { if (o.isMesh && o.frustumCulled) { o.frustumCulled = false; culled.push(o); } });
+    root.traverse((o) => {
+      if ((o.isMesh || o.isSprite) && o.frustumCulled) { o.frustumCulled = false; culled.push(o); }
+      // (and what they show only now and then: Lone Soldier's view model has a sprite whose program was
+      // built on the first shot, 5 frames into play. Drawn once here, before any of the game's own frames)
+      if (!o.visible && (o.isMesh || o.isSprite || o.isPoints || o.isLine)) { o.visible = true; shown.push(o); }
+    });
+  }
+  if (shown.length) {
+    try { if (composer) composer.render(); else renderer.render(scene, camera); } catch (e) { /* drawn when first shown instead */ }
+    for (const o of shown) o.visible = false;
   }
   _settling = true;
   try {
@@ -3486,6 +3517,7 @@ async function _settleGpu(extraRoots = [], timeoutMs = 8000) {
     _settling = false;
     for (const o of culled) o.frustumCulled = true;
   }
+  _watchLateLinks();
   // A match opens on its entrance (letterboxed, HUD away): the page as the
   // bell leaves it is drawn here too, then put back (letterbox included) while
   // still covered. Its first raster at the bell cost 0.2-2.5 s.
