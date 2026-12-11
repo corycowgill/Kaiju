@@ -2,6 +2,7 @@
 // flashes and long cool aftermath. No full-screen additive shells or domes.
 import * as THREE from 'three';
 import { isMobile, QUALITY_PROFILE } from './quality.js';
+import { FxMesh, sheetLayer, FX_MATTER, FX_FIRE, FX_HOT, FX_NOISE } from './fxBatch.js';
 
 const TAU = Math.PI * 2;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -39,6 +40,7 @@ export function warmPowerPool(renderer, camera, fog = null, min = 8, heavyMin = 
     const want = _HEAVY.test(key) ? heavyMin : min;
     while (a.length && a.length < want) {
       const src = a[0], c = src.clone();
+      if (src.isFxMesh) { c.fx = _puffData(src.fx.n, src.fx.kind, src.fx.weight); c.matrixAutoUpdate = false; }
       if (!src.geometry.userData.shared) c.geometry = src.geometry.clone();
       if (!src.material.userData.shared) c.material = src.material.clone();
       if (src.geometry.isInstancedBufferGeometry) c.geometry.instanceCount = src.geometry.instanceCount;
@@ -90,107 +92,35 @@ export class PowerEffect {
   }
 }
 
-const NOISE = `
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
-float noise(vec2 p) {
- vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
- return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.0),f.x),f.y);
-}
-float fbm(vec2 p) { return noise(p)*.57 + noise(p*2.07+3.1)*.28 + noise(p*4.13)*.15; }
-`;
-const PUFF_VS = `
-attribute vec3 center; attribute vec4 shape; attribute vec2 state;
-attribute vec3 tint;
-varying vec2 vUv; varying vec2 vState; varying vec3 vTint; varying float vNear;
-#include <fog_pars_vertex>
-void main() {
- vUv=uv; vState=state; vTint=tint;
- vec4 mvPosition=modelViewMatrix*vec4(center,1.0);
- float c=cos(shape.z), s=sin(shape.z);
- vec2 p=position.xy*shape.xy*length(modelMatrix[0].xyz);
- // Fade cards near the chase camera and cap their angular size.
- float lim=min(1.0,max(0.0,-mvPosition.z)*.65/max(shape.x,shape.y));
- mvPosition.xy+=mat2(c,s,-s,c)*p*lim;
- vNear=smoothstep(2.0,9.0,-mvPosition.z)*shape.w;
- gl_Position=projectionMatrix*mvPosition;
- #include <fog_vertex>
-}`;
-const PUFF_FS = `
-uniform sampler2D sheet; uniform float hasSheet; uniform float hot; uniform float textureWeight;
-varying vec2 vUv; varying vec2 vState; varying vec3 vTint; varying float vNear;
-#include <fog_pars_fragment>
-${NOISE}
-vec4 frame(float f) {
- return texture2D(sheet,(vec2(mod(f,8.0),floor(f/8.0))+vec2(vUv.x,1.0-vUv.y))/8.0);
-}
-void main() {
- vec2 p=vUv*2.0-1.0;
- float n=fbm(p*3.2+vec2(vState.y,vState.x*.025));
- float soft=1.0-smoothstep(.24,.98,length(p)+(.5-n)*.55);
- vec3 rgb=vTint*(.62+.55*n+.22*vUv.y);
- float alpha=soft*(.45+.55*n);
- if(hasSheet>.5) {
-   float f=min(62.9,vState.x);
-   vec4 tex=mix(frame(floor(f)),frame(min(63.0,floor(f)+1.0)),fract(f));
-   rgb=mix(rgb,tex.rgb*vTint,textureWeight);
-   alpha=mix(alpha*.65,tex.a*soft,textureWeight);
- }
- if(hot>.5) {
-   alpha=pow(max(0.0,1.0-dot(p,p)),2.0);
-   rgb=mix(vTint,vec3(1.7,1.5,1.1),pow(alpha,4.0));
- }
- gl_FragColor=vec4(rgb,alpha*vNear);
- if(gl_FragColor.a<.004) discard;
- #include <fog_fragment>
-}`;
-
-// Every puff in a layer is one instanced draw, with per-puff atlas frame,
-// rotation and opacity. A procedural wispy mask also works before load ends.
+// A layer of puffs (per-puff atlas frame, size, rotation and opacity; a procedural wispy mask
+// before its sheet loads). Nothing of its own on the GPU: fxBatch.js draws every live layer's
+// puffs together, in the order three sorts the layers in.
+const _puffData = (n, kind, weight) => ({ kind, n, d: new Float32Array(n * 8), t: new Float32Array(n * 3), sheet: -1, weight });
+const _pc = new THREE.Color();
 export function puffs(group, n, getTexture, { sheet = 'smoke_plume_8x8', hot = false, color = 0xffffff, textureWeight = 1, additive = false } = {}) {
   const key = `puff|${n}|${sheet}|${+hot}|${+additive}|${textureWeight}`, old = _take(key);
-  if (old) return _puffApi(group, old, n, getTexture, sheet, color, true);
-  const base = new THREE.PlaneGeometry(1, 1);
-  const g = new THREE.InstancedBufferGeometry().copy(base); base.dispose();
-  const attr = (name, size) => {
-    const a = new THREE.InstancedBufferAttribute(new Float32Array(n * size), size);
-    a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(name, a); return a;
-  };
-  const center = attr('center', 3), shape = attr('shape', 4), state = attr('state', 2), tint = attr('tint', 3);
-  const c = new THREE.Color(color);
-  for (let i = 0; i < n; i++) tint.setXYZ(i, c.r, c.g, c.b);
-  g.instanceCount = n;
-  const mat = new THREE.ShaderMaterial({
-    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
-      sheet: { value: getTexture(sheet) || null }, hasSheet: { value: getTexture(sheet) ? 1 : 0 }, hot: { value: +hot }, textureWeight: {value:textureWeight},
-    }]), vertexShader: PUFF_VS, fragmentShader: PUFF_FS,
-    transparent: true, depthWrite: false, fog: true,
-    blending: hot || additive ? THREE.AdditiveBlending : THREE.NormalBlending,
-  });
-  const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false; mesh.name = hot ? 'power_embers' : 'power_textured_matter';
-  mesh.userData.poolKey = key;
-  return _puffApi(group, mesh, n, getTexture, sheet, color, false);
-}
-// (a pooled layer comes back with the last effect's puffs: all hidden and retinted first)
-function _puffApi(group, mesh, n, getTexture, sheet, color, reused) {
-  const g = mesh.geometry, mat = mesh.material, A = g.attributes;
-  const center = A.center, shape = A.shape, state = A.state, tint = A.tint, c = new THREE.Color(color);
-  if (reused) {
+  const mesh = old || new FxMesh(_puffData(n, hot ? FX_HOT : additive ? FX_FIRE : FX_MATTER, textureWeight));
+  const fx = mesh.fx, d = fx.d, t = fx.t;
+  _pc.set(color);
+  for (let i = 0; i < n; i++) { t[i * 3] = _pc.r; t[i * 3 + 1] = _pc.g; t[i * 3 + 2] = _pc.b; }
+  if (old) {
+    // (a pooled layer comes back with the last effect's puffs: hidden)
     _reset(mesh);
-    for (let i = 0; i < n; i++) { tint.setXYZ(i, c.r, c.g, c.b); shape.setW(i, 0); }
-    tint.needsUpdate = shape.needsUpdate = true;
+    for (let i = 0; i < n; i++) d[i * 8 + 6] = 0;
+  } else {
+    mesh.frustumCulled = false; mesh.matrixAutoUpdate = false; // (always at its group's origin)
+    mesh.name = hot ? 'power_embers' : 'power_textured_matter'; mesh.userData.poolKey = key;
   }
   group.add(mesh);
   return {
     n, mesh,
-    tint(i, hex) { c.setHex(hex); tint.setXYZ(i, c.r, c.g, c.b); tint.needsUpdate = true; },
+    tint(i, hex) { _pc.setHex(hex); t[i * 3] = _pc.r; t[i * 3 + 1] = _pc.g; t[i * 3 + 2] = _pc.b; },
     set(i, x, y, z, w, h, rotation, opacity, frame = 0) {
-      center.setXYZ(i, x, y, z); shape.setXYZW(i, w, h, rotation, clamp(opacity)); state.setXY(i, frame, i * 2.31);
+      const o = i * 8;
+      d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = w; d[o + 4] = h; d[o + 5] = rotation;
+      d[o + 6] = opacity < 0 ? 0 : opacity > 1 ? 1 : opacity; d[o + 7] = frame;
     },
-    flush() {
-      const tex = getTexture(sheet);
-      mat.uniforms.sheet.value = tex || null; mat.uniforms.hasSheet.value = tex ? 1 : 0;
-      center.needsUpdate = shape.needsUpdate = state.needsUpdate = true;
-    },
+    flush() { fx.sheet = hot ? -1 : sheetLayer(getTexture(sheet)); },
   };
 }
 
@@ -213,7 +143,7 @@ uniform vec3 color; uniform float time; uniform float opacity;
 uniform float reveal; uniform float energy;
 varying vec2 vUv;
 #include <fog_pars_fragment>
-${NOISE}
+${FX_NOISE}
 void main() {
  float edge=pow(max(0.0,1.0-abs(vUv.y*2.0-1.0)),2.5);
  float n=fbm(vec2(vUv.x*37.0-time*22.0,vUv.y*4.0));

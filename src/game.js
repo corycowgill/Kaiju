@@ -392,7 +392,7 @@ scene.background = new THREE.Color(0x281a30);
 // All current upgrades are pure THREE.ShaderMaterial builders; init/tick
 // are no-ops today but the integration is wired up for future per-frame
 // VFX state (particle systems, etc).
-vfx.init(scene);
+vfx.init(scene, renderer);
 vfx.registerAllBuilders(legacyEffects);
 // Phase 6: exponential fog matched to the sunset palette. Distance buildings
 // fade smoothly into haze instead of popping at a linear cut. Density tuned

@@ -13,6 +13,7 @@
 
 import * as THREE from 'three';
 import { powerBuilders } from './powerVfx.js';
+import { FxMesh, installFxBatch, sheetLayer, warmSheets, FX_FLIP, FLIP_MAX_SIZE, FLIP_MAX_ANG, FLIP_FADE_NEAR, FLIP_FADE_FAR } from './fxBatch.js';
 import { QUALITY_PROFILE, LEGACY_VFX, Q_HIGH, isMobile } from './quality.js';
 import { disposeInstance, markShared, warnOnce, reportLoadError } from './assetCache.js';
 
@@ -75,8 +76,9 @@ const FLIPBOOKS = ['explosion_fireball_8x8', 'smoke_plume_8x8', 'dust_burst_8x8'
 const _flipTex = Object.create(null);
 
 // init kicks off the flipbook preloads; tick is still a no-op hook.
-export function init(_scene) {
+export function init(_scene, renderer = null) {
   initialized = true;
+  installFxBatch(renderer);
   while (_vfxLightPool.length < _MAX_LIGHTS) _acquireLight(_scene);
   if (LEGACY_VFX) return;
   for (const name of FLIPBOOKS) {
@@ -100,7 +102,11 @@ export function flipbooksReady() {
 export function flipTexture(name) { return _flipTex[name] || null; }
 /** A ground scorch decal (pooled; fades over 30 s). */
 export function placeScorch(world, pos, radius) { _placeScorch(world, pos, radius); }
-export function effectTextures() { return [...Object.values(_flipTex), NOISE_TEX]; }
+export function effectTextures() {
+  // (the 8x8 sheets are drawn from one array texture: uploaded here, not one by one)
+  warmSheets(Object.keys(_flipTex).filter((name) => name.endsWith('_8x8')).map((name) => _flipTex[name]));
+  return [...Object.entries(_flipTex).filter(([name]) => !name.endsWith('_8x8')).map(([, tex]) => tex), NOISE_TEX];
+}
 
 export function tick(_dt) {
   if (!initialized) return;
@@ -324,10 +330,6 @@ const _fullExplosionSlot = _slotLimiter(PMUL >= 1 ? 8 : (PMUL >= 0.5 ? 6 : 4));
 const _smokePuffSlot = _slotLimiter(PMUL >= 1 ? 24 : (PMUL >= 0.5 ? 14 : 8));
 
 // ----- Flipbook billboards -----
-const FLIP_MAX_SIZE = 30;    // world units
-const FLIP_MAX_ANG = 0.85;   // max size / view distance
-const FLIP_FADE_NEAR = 6;    // fully faded at this camera distance
-const FLIP_FADE_FAR = 22;    // fully visible beyond this
 // Concurrent large fireballs (main sprite >= 10u). Beyond the cap new
 // explosions spawn smaller, without secondary bursts.
 // Tracked as expiry timestamps (not a counter) so effects dropped without
@@ -355,6 +357,8 @@ function _bigFireballSlot(lifeSec) {
 //    covers at most ~60% of the screen height at fov 70;
 //  - sprites fade out between FLIP_FADE_FAR and FLIP_FADE_NEAR units from
 //    the camera, so nothing pops through the near plane as a hard card.
+// Drawn by fxBatch.js, with the powers' puffs (a few draws for all of them, in sorted order);
+// _FLIP_VS / _FLIP_ADD_FS below are the additive variant's, which nothing spawns any more.
 const _FLIP_VS = `
   uniform float rot;
   varying vec2 vUv;
@@ -373,84 +377,18 @@ const _FLIP_VS = `
     #include <fog_vertex>
   }
 `;
-const _FLIP_FS = `
-  uniform sampler2D map;
-  varying float vNearFade;
-  uniform float frame;
-  uniform vec3 tint;
-  uniform float opacity;
-  uniform float glow;
-  uniform float rot;
-  varying vec2 vUv;
-  #include <fog_pars_fragment>
-  vec4 frameTex(float f) {
-    float col = mod(f, 8.0);
-    float row = floor(f / 8.0);
-    // Sheet is loaded with flipY=false: v=0 is the top image row.
-    return texture2D(map, vec2((col + vUv.x) / 8.0, (row + 1.0 - vUv.y) / 8.0));
-  }
-  void main() {
-    float f0 = floor(frame);
-    vec4 c = mix(frameTex(f0), frameTex(min(f0 + 1.0, 63.0)), frame - f0);
-    vec3 col = c.rgb * tint;
-    float hot = max(col.r, max(col.g, col.b));
-    col *= 1.0 + glow * smoothstep(0.55, 1.0, hot);
-    #ifdef USE_FOG
-    if (uLook[0].w > 0.5) {
-      // Look layer on (look.js): the sheets' smoke was lit for flat daylight.
-      // It takes the scene's ambient instead and catches the low sun on the
-      // side that faces it; flame texels stay as they are.
-      // (only the fire sheets carry glow; smoke and dust sheets are all smoke)
-      float smoke = glow > 0.0 ? 1.0 - smoothstep(0.3, 0.75, hot) : 1.0;
-      float cr = cos(rot), sr = sin(rot);
-      vec2 q = vUv - 0.5;
-      q = vec2(cr * q.x - sr * q.y, sr * q.x + cr * q.y);
-      float lit = clamp(dot(q, (viewMatrix * vec4(uLook[0].xyz, 0.0)).xy) * 1.8 + 0.45, 0.0, 1.0);
-      col = mix(col, col * uLook[19].rgb * 1.5 + uLook[3].rgb * (0.05 + 0.2 * lit * lit), smoke);
-    }
-    #endif
-    // Soft quad border (5%) so a card edge never reads as a hard line.
-    vec2 eb = smoothstep(vec2(0.0), vec2(0.05), vUv) * smoothstep(vec2(0.0), vec2(0.05), 1.0 - vUv);
-    gl_FragColor = vec4(col, c.a * opacity * vNearFade * eb.x * eb.y);
-    if (gl_FragColor.a < 0.004) discard;
-    #include <fog_fragment>
-  }
-`;
 const _G_FLIP = new THREE.PlaneGeometry(1, 1);
 const _flipProtos = new Map();
-function _flipMaterial(name) {
-  let proto = _flipProtos.get(name);
-  if (!proto) {
-    proto = new THREE.ShaderMaterial({
-      uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
-        map: { value: null }, frame: { value: 0 }, rot: { value: 0 },
-        tint: { value: new THREE.Color(1, 1, 1) }, opacity: { value: 1 }, glow: { value: 0 },
-      }]),
-      vertexShader: _FLIP_VS,
-      fragmentShader: _FLIP_FS,
-      transparent: true,
-      depthWrite: false,
-      fog: true,
-    });
-    _flipProtos.set(name, proto);
-  }
-  const m = _matGet(proto, () => proto.clone());
-  const u = m.uniforms;
-  u.map.value = _flipTex[name];
-  u.frame.value = 0; u.opacity.value = 1; u.tint.value.setRGB(1, 1, 1);
-  return m;
-}
+const _flipTint = new THREE.Color();
 
 // Returns a billboard Mesh for the named sheet, or null if the sheet
-// isn't loaded (caller falls back to the procedural effect).
+// isn't loaded (caller falls back to the procedural effect). Its frame,
+// opacity and so on are in mesh.fx (fxBatch.js).
 function _flipSprite(name, size, opts = {}) {
   if (!_flipTex[name]) return null;
-  const mat = _flipMaterial(name);
-  const u = mat.uniforms;
-  u.rot.value = opts.rot !== undefined ? opts.rot : Math.random() * Math.PI * 2;
-  if (opts.tint !== undefined) u.tint.value.set(opts.tint);
-  u.glow.value = opts.glow || 0;
-  const m = new THREE.Mesh(_G_FLIP, mat);
+  const rot = opts.rot !== undefined ? opts.rot : Math.random() * Math.PI * 2;
+  if (opts.tint !== undefined) _flipTint.set(opts.tint); else _flipTint.setRGB(1, 1, 1);
+  const m = new FxMesh({ kind: FX_FLIP, frame: 0, rot, r: _flipTint.r, g: _flipTint.g, b: _flipTint.b, opacity: 1, glow: opts.glow || 0, sheet: sheetLayer(_flipTex[name]) });
   m.scale.setScalar(size);
   m.frustumCulled = true;
   return m;
@@ -519,12 +457,11 @@ function _flipSpriteAdd(name, size, tint, glow = 1.2) {
  *  part of the program key. Never disposed by the caller (that would
  *  release the programs again). */
 export function flipbookWarmMeshes() {
-  return [_flipMaterial('__warm'), _flipAddMaterial('__warm')].map((m) => new THREE.Mesh(_G_FLIP, m));
+  return [new FxMesh(), new THREE.Mesh(_G_FLIP, _flipAddMaterial('__warm'))];
 }
 
 function _disposeFlip(m) {
   if (m.parent) m.parent.remove(m);
-  _matPut(m.material);
 }
 
 // Persistent ground scorch decals left by explosions. Pooled ring buffer
@@ -806,7 +743,7 @@ function _spawnExplosionShader(opts) {
     }
     const sm = lite ? null : _flipSprite('smoke_plume_8x8', 1, { tint: 0x8c8680 });
     if (sm) {
-      sm.material.uniforms.opacity.value = crowded ? 0.55 : 0.85;
+      sm.fx.opacity = crowded ? 0.55 : 0.85;
       flips.push({ m: sm, delay: 0.25, dur: 2.6, size: 17 * scale * (crowded ? 0.6 : 1), y: 4 * scale, rise: 9 * scale, smoke: true });
     }
     for (const f of flips) {
@@ -868,7 +805,7 @@ function _spawnExplosionShader(opts) {
       const p = (T - f.delay) / f.dur;
       f.m.visible = p >= 0 && p < 1;
       if (!f.m.visible) continue;
-      f.m.material.uniforms.frame.value = p * 63;
+      f.m.fx.frame = p * 63;
       f.m.scale.setScalar(f.size * (0.9 + 0.2 * p));
       f.m.position.y = f.y + f.rise * p;
     }
@@ -891,7 +828,6 @@ function _spawnExplosionShader(opts) {
     if (tTotal >= 1) {
       if (light._seq === seq) light.intensity = 0;
       world.scene.remove(group);
-      for (const f of flips) _matPut(f.m.material);
       _matPut(ballMat);
       _matPut(ringMat);
       _matPut(smokeMat);
@@ -1028,12 +964,12 @@ function _spawnSmokePuffShader(opts) {
   if (fb) {
     fb.position.copy(pos);
     world.scene.add(fb);
-    const u = fb.material.uniforms;
+    const u = fb.fx;
     return new VFXEffect(fb, 2.5, (dt, t) => {
       fb.position.y += dt * 1.6;
       fb.scale.setScalar(scale * (4 + t * 5));
-      u.frame.value = t * 63;
-      u.opacity.value = 0.8;
+      u.frame = t * 63;
+      u.opacity = 0.8;
       if (t >= 1) _disposeFlip(fb);
     });
   }
@@ -1108,13 +1044,13 @@ function _spawnSmokeColumnShader(opts) {
     }
     if (t >= 1) ctl.done = true;
     for (const f of fires) {
-      const u = f.material.uniforms;
+      const u = f.fx;
       f.userData.phase = (f.userData.phase + dt * 30) % 64; // 30 fps loop
       // Frame 63 -> 0 wrap is seamless in the sheet; avoid cross-fading
       // the last frame into an out-of-range index.
-      u.frame.value = Math.min(f.userData.phase, 62.999);
+      u.frame = Math.min(f.userData.phase, 62.999);
       const k = 1 - Math.min(1, t / 0.7);
-      u.opacity.value = Math.min(1, k * 1.6) * killK;
+      u.opacity = Math.min(1, k * 1.6) * killK;
       f.scale.setScalar(f.userData.sz * (0.55 + 0.45 * k));
       if (t >= 1) _disposeFlip(f);
     }
@@ -1136,14 +1072,14 @@ function _spawnSmokeColumnShader(opts) {
       const vy = 2.4 + Math.random() * 1.6;
       const vx = (Math.random() - 0.5) * 1.5 + 0.8; // slight shared wind drift
       const vz = (Math.random() - 0.5) * 1.5;
-      const u = m.material.uniforms;
+      const u = m.fx;
       world.effects.push(new VFXEffect(m, 5.0, (dt2, t2) => {
         m.position.x += vx * dt2;
         m.position.y += vy * dt2;
         m.position.z += vz * dt2;
         m.scale.setScalar(sz * (1 + t2 * 2.2));
-        u.frame.value = t2 * 63;
-        u.opacity.value = 0.85 * (0.4 + 0.6 * intensity);
+        u.frame = t2 * 63;
+        u.opacity = 0.85 * (0.4 + 0.6 * intensity);
         if (t2 >= 1) _disposeFlip(m);
       }));
     } else if (nextEmit <= 0 && t < 1) {
@@ -1516,8 +1452,8 @@ function _spawnDustBurstShader(opts) {
         m.position.addScaledVector(m.userData.vel, dt);
         m.userData.vel.multiplyScalar(Math.max(0, 1 - 2.2 * dt)); // drag
         m.scale.setScalar(m.userData.sz * (0.7 + t * 0.9));
-        m.material.uniforms.frame.value = Math.min(63, m.userData.f0 + t * 63);
-        m.material.uniforms.opacity.value = 0.9;
+        m.fx.frame = Math.min(63, m.userData.f0 + t * 63);
+        m.fx.opacity = 0.9;
         if (t >= 1) _disposeFlip(m);
       }
       if (t >= 1) world.scene.remove(proxy);
