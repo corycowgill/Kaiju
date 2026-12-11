@@ -2,6 +2,7 @@
 // flashes and long cool aftermath. No full-screen additive shells or domes.
 import * as THREE from 'three';
 import { isMobile, QUALITY_PROFILE } from './quality.js';
+import { FxMesh, sheetLayer, FX_MATTER, FX_FIRE, FX_HOT, FX_NOISE } from './fxBatch.js';
 
 const TAU = Math.PI * 2;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -26,9 +27,43 @@ const _chunkGeo = () => _cg || (_cg = _shared(new THREE.DodecahedronGeometry(.13
 const _chunkMat = () => _cm || (_cm = _shared(new THREE.MeshStandardMaterial({ color: 0x59534b, roughness: 1 })));
 const _missileGeo = () => _mg || (_mg = _shared(new THREE.ConeGeometry(.22, 1.6, 6)));
 const _missileMat = () => _mm || (_mm = _shared(new THREE.MeshStandardMaterial({ color: 0x48535e, roughness: .55, metalness: .65 })));
+// Every explosion's rock fragments in one instanced draw per scene (it was one per explosion: ~21
+// of a fight frame's draws). Explosion k owns instances [k, k + 1) * ROCKS, written in world
+// space; the last one takes the place of one that ends.
+const ROCKS = count(10), ROCK_OWNERS = isMobile ? 96 : 256; // (world.effects is capped at 45-60 / 180)
+const _rocks = new WeakMap();
+function _takeRocks(scene) {
+  let R = _rocks.get(scene);
+  if (!R) {
+    const mesh = new THREE.InstancedMesh(_chunkGeo(), _chunkMat(), ROCKS * ROCK_OWNERS);
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    mesh.frustumCulled = false; mesh.boundingSphere = new THREE.Sphere(); mesh.count = 0;
+    mesh.name = 'blast_ballistic_fragments'; mesh.userData.vfxPool = true; // (game.js's teardown keeps its buffer)
+    _rocks.set(scene, R = { mesh, owners: [] });
+  }
+  if (R.mesh.parent !== scene) scene.add(R.mesh);
+  if (R.owners.length >= ROCK_OWNERS) return null;
+  const own = { R, k: R.owners.length };
+  R.owners.push(own);
+  R.mesh.count = R.owners.length * ROCKS;
+  return own;
+}
+function _dirtyRocks({ mesh }) {
+  const a = mesh.instanceMatrix;
+  a.clearUpdateRanges(); a.addUpdateRange(0, mesh.count * 16); a.needsUpdate = true;
+}
+function _giveRocks(own) {
+  const { R, k } = own, last = R.owners.pop();
+  if (last !== own) {
+    R.mesh.instanceMatrix.array.copyWithin(k * ROCKS * 16, last.k * ROCKS * 16, (last.k + 1) * ROCKS * 16);
+    last.k = k; R.owners[k] = last;
+  }
+  R.mesh.count = R.owners.length * ROCKS;
+  if (R.mesh.count) _dirtyRocks(R); else R.mesh.removeFromParent();
+}
 // (the collapse / explosion family runs many at once: a rampage's collapses kept 50-100 of
 // each alive on NYC; the world's effect cap is 180 desktop, 45-60 phones)
-const _HEAVY = /explosion_fireball|^chunks|^puff\|(16|24)\|smoke_plume_8x8\|0\||^puff\|(8|20)\|smoke_plume_8x8\|1\||dust_burst|__grit/;
+const _HEAVY = /explosion_fireball|^puff\|(16|24)\|smoke_plume_8x8\|0\||^puff\|(8|20)\|smoke_plume_8x8\|1\||dust_burst|__grit/;
 /** START loading: every pooled kind topped up (heavy kinds to heavyMin, the rest to min: copies
  *  of the staged parts) and all of them drawn once with the level's fog, so the buffers of a
  *  run's worth of simultaneous powers exist before play. Returns the number of parts. */
@@ -36,9 +71,10 @@ export function warmPowerPool(renderer, camera, fog = null, min = 8, heavyMin = 
   const sc = new THREE.Scene(); sc.fog = fog;
   let n = 0;
   for (const [key, a] of _pool) {
-    const want = _HEAVY.test(key) ? heavyMin : min;
+    const want = _HEAVY.test(key) ? heavyMin : key.startsWith('matter|') ? 1 : min; // (solid pieces: a few live at most)
     while (a.length && a.length < want) {
       const src = a[0], c = src.clone();
+      if (src.isFxMesh) { c.fx = _puffData(src.fx.n, src.fx.kind, src.fx.weight); c.matrixAutoUpdate = false; }
       if (!src.geometry.userData.shared) c.geometry = src.geometry.clone();
       if (!src.material.userData.shared) c.material = src.material.clone();
       if (src.geometry.isInstancedBufferGeometry) c.geometry.instanceCount = src.geometry.instanceCount;
@@ -51,6 +87,9 @@ export function warmPowerPool(renderer, camera, fog = null, min = 8, heavyMin = 
   for (const [, a] of _pool) for (const m of a) sc.remove(m); // (every pooled part is frustumCulled false already)
   return n;
 }
+/** A part of this kind from the pool, back at its parent's origin (null: none free, the caller
+ *  makes one and tags it userData.poolKey = key). */
+export function takePowerPart(key) { const m = _take(key); if (m) _reset(m); return m; }
 /** A pooled part back to the pool (an effect that does its own teardown: kaijuPowers.js). */
 export function releasePowerPart(mesh) { _give(mesh); }
 // (a part comes back where its last effect left it: placed at its parent's origin again)
@@ -59,6 +98,7 @@ function _give(mesh) {
   const k = mesh.userData.poolKey;
   _poolStats.given++;
   mesh.removeFromParent();
+  if (mesh.userData.once) return; // (nothing of its own to keep or to free)
   let a = _pool.get(k);
   if (!a) _pool.set(k, a = []);
   if (a.length < _cap) a.push(mesh);
@@ -66,8 +106,10 @@ function _give(mesh) {
 }
 
 export class PowerEffect {
-  constructor(world, group, life, animate) {
+  // moves: animate() moves the group itself (else its matrix is worked out once)
+  constructor(world, group, life, animate, moves = false) {
     this.mesh = group; this.life = this.maxLife = life; this.dead = false;
+    if (!moves) { group.updateMatrix(); group.matrixAutoUpdate = false; }
     this.animate = animate; world.scene.add(group); animate(0, 0);
   }
   tick(dt) {
@@ -90,107 +132,35 @@ export class PowerEffect {
   }
 }
 
-const NOISE = `
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
-float noise(vec2 p) {
- vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
- return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.0),f.x),f.y);
-}
-float fbm(vec2 p) { return noise(p)*.57 + noise(p*2.07+3.1)*.28 + noise(p*4.13)*.15; }
-`;
-const PUFF_VS = `
-attribute vec3 center; attribute vec4 shape; attribute vec2 state;
-attribute vec3 tint;
-varying vec2 vUv; varying vec2 vState; varying vec3 vTint; varying float vNear;
-#include <fog_pars_vertex>
-void main() {
- vUv=uv; vState=state; vTint=tint;
- vec4 mvPosition=modelViewMatrix*vec4(center,1.0);
- float c=cos(shape.z), s=sin(shape.z);
- vec2 p=position.xy*shape.xy*length(modelMatrix[0].xyz);
- // Fade cards near the chase camera and cap their angular size.
- float lim=min(1.0,max(0.0,-mvPosition.z)*.65/max(shape.x,shape.y));
- mvPosition.xy+=mat2(c,s,-s,c)*p*lim;
- vNear=smoothstep(2.0,9.0,-mvPosition.z)*shape.w;
- gl_Position=projectionMatrix*mvPosition;
- #include <fog_vertex>
-}`;
-const PUFF_FS = `
-uniform sampler2D sheet; uniform float hasSheet; uniform float hot; uniform float textureWeight;
-varying vec2 vUv; varying vec2 vState; varying vec3 vTint; varying float vNear;
-#include <fog_pars_fragment>
-${NOISE}
-vec4 frame(float f) {
- return texture2D(sheet,(vec2(mod(f,8.0),floor(f/8.0))+vec2(vUv.x,1.0-vUv.y))/8.0);
-}
-void main() {
- vec2 p=vUv*2.0-1.0;
- float n=fbm(p*3.2+vec2(vState.y,vState.x*.025));
- float soft=1.0-smoothstep(.24,.98,length(p)+(.5-n)*.55);
- vec3 rgb=vTint*(.62+.55*n+.22*vUv.y);
- float alpha=soft*(.45+.55*n);
- if(hasSheet>.5) {
-   float f=min(62.9,vState.x);
-   vec4 tex=mix(frame(floor(f)),frame(min(63.0,floor(f)+1.0)),fract(f));
-   rgb=mix(rgb,tex.rgb*vTint,textureWeight);
-   alpha=mix(alpha*.65,tex.a*soft,textureWeight);
- }
- if(hot>.5) {
-   alpha=pow(max(0.0,1.0-dot(p,p)),2.0);
-   rgb=mix(vTint,vec3(1.7,1.5,1.1),pow(alpha,4.0));
- }
- gl_FragColor=vec4(rgb,alpha*vNear);
- if(gl_FragColor.a<.004) discard;
- #include <fog_fragment>
-}`;
-
-// Every puff in a layer is one instanced draw, with per-puff atlas frame,
-// rotation and opacity. A procedural wispy mask also works before load ends.
+// A layer of puffs (per-puff atlas frame, size, rotation and opacity; a procedural wispy mask
+// before its sheet loads). Nothing of its own on the GPU: fxBatch.js draws every live layer's
+// puffs together, in the order three sorts the layers in.
+const _puffData = (n, kind, weight) => ({ kind, n, d: new Float32Array(n * 8), t: new Float32Array(n * 3), sheet: -1, weight });
+const _pc = new THREE.Color();
 export function puffs(group, n, getTexture, { sheet = 'smoke_plume_8x8', hot = false, color = 0xffffff, textureWeight = 1, additive = false } = {}) {
   const key = `puff|${n}|${sheet}|${+hot}|${+additive}|${textureWeight}`, old = _take(key);
-  if (old) return _puffApi(group, old, n, getTexture, sheet, color, true);
-  const base = new THREE.PlaneGeometry(1, 1);
-  const g = new THREE.InstancedBufferGeometry().copy(base); base.dispose();
-  const attr = (name, size) => {
-    const a = new THREE.InstancedBufferAttribute(new Float32Array(n * size), size);
-    a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(name, a); return a;
-  };
-  const center = attr('center', 3), shape = attr('shape', 4), state = attr('state', 2), tint = attr('tint', 3);
-  const c = new THREE.Color(color);
-  for (let i = 0; i < n; i++) tint.setXYZ(i, c.r, c.g, c.b);
-  g.instanceCount = n;
-  const mat = new THREE.ShaderMaterial({
-    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
-      sheet: { value: getTexture(sheet) || null }, hasSheet: { value: getTexture(sheet) ? 1 : 0 }, hot: { value: +hot }, textureWeight: {value:textureWeight},
-    }]), vertexShader: PUFF_VS, fragmentShader: PUFF_FS,
-    transparent: true, depthWrite: false, fog: true,
-    blending: hot || additive ? THREE.AdditiveBlending : THREE.NormalBlending,
-  });
-  const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false; mesh.name = hot ? 'power_embers' : 'power_textured_matter';
-  mesh.userData.poolKey = key;
-  return _puffApi(group, mesh, n, getTexture, sheet, color, false);
-}
-// (a pooled layer comes back with the last effect's puffs: all hidden and retinted first)
-function _puffApi(group, mesh, n, getTexture, sheet, color, reused) {
-  const g = mesh.geometry, mat = mesh.material, A = g.attributes;
-  const center = A.center, shape = A.shape, state = A.state, tint = A.tint, c = new THREE.Color(color);
-  if (reused) {
+  const mesh = old || new FxMesh(_puffData(n, hot ? FX_HOT : additive ? FX_FIRE : FX_MATTER, textureWeight));
+  const fx = mesh.fx, d = fx.d, t = fx.t;
+  _pc.set(color);
+  for (let i = 0; i < n; i++) { t[i * 3] = _pc.r; t[i * 3 + 1] = _pc.g; t[i * 3 + 2] = _pc.b; }
+  if (old) {
+    // (a pooled layer comes back with the last effect's puffs: hidden)
     _reset(mesh);
-    for (let i = 0; i < n; i++) { tint.setXYZ(i, c.r, c.g, c.b); shape.setW(i, 0); }
-    tint.needsUpdate = shape.needsUpdate = true;
+    for (let i = 0; i < n; i++) d[i * 8 + 6] = 0;
+  } else {
+    mesh.frustumCulled = false; mesh.matrixAutoUpdate = false; // (always at its group's origin)
+    mesh.name = hot ? 'power_embers' : 'power_textured_matter'; mesh.userData.poolKey = key;
   }
   group.add(mesh);
   return {
     n, mesh,
-    tint(i, hex) { c.setHex(hex); tint.setXYZ(i, c.r, c.g, c.b); tint.needsUpdate = true; },
+    tint(i, hex) { _pc.setHex(hex); t[i * 3] = _pc.r; t[i * 3 + 1] = _pc.g; t[i * 3 + 2] = _pc.b; },
     set(i, x, y, z, w, h, rotation, opacity, frame = 0) {
-      center.setXYZ(i, x, y, z); shape.setXYZW(i, w, h, rotation, clamp(opacity)); state.setXY(i, frame, i * 2.31);
+      const o = i * 8;
+      d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = w; d[o + 4] = h; d[o + 5] = rotation;
+      d[o + 6] = opacity < 0 ? 0 : opacity > 1 ? 1 : opacity; d[o + 7] = frame;
     },
-    flush() {
-      const tex = getTexture(sheet);
-      mat.uniforms.sheet.value = tex || null; mat.uniforms.hasSheet.value = tex ? 1 : 0;
-      center.needsUpdate = shape.needsUpdate = state.needsUpdate = true;
-    },
+    flush() { fx.sheet = hot ? -1 : sheetLayer(getTexture(sheet)); },
   };
 }
 
@@ -213,7 +183,7 @@ uniform vec3 color; uniform float time; uniform float opacity;
 uniform float reveal; uniform float energy;
 varying vec2 vUv;
 #include <fog_pars_fragment>
-${NOISE}
+${FX_NOISE}
 void main() {
  float edge=pow(max(0.0,1.0-abs(vUv.y*2.0-1.0)),2.5);
  float n=fbm(vec2(vUv.x*37.0-time*22.0,vUv.y*4.0));
@@ -313,19 +283,16 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
     const smoke=puffs(group,count(16),getTexture,{color:0xaca69c});
     const dust=puffs(group,count(12),getTexture,{sheet:'dust_burst_8x8',color:0xb8ac94,textureWeight:.4});
     const embers=puffs(group,count(20),getTexture,{hot:true,color:0xffa253});
-    // (the fragment batch pooled whole: one shared rock, the same count every time)
-    let chunks=_take('chunks');
-    if(chunks){_reset(chunks);chunks.count=chunks.instanceMatrix.count;}else{
-      chunks=new THREE.InstancedMesh(_chunkGeo(),_chunkMat(),count(10));
-      chunks.frustumCulled=false;chunks.name='blast_ballistic_fragments';chunks.userData.poolKey='chunks';
-    }
-    group.add(chunks);
-    const pose=new THREE.Object3D();
+    const rocks=_takeRocks(world.scene),gx=group.position.x,gy=group.position.y,gz=group.position.z;
+    // (a layer whose every card is out is hidden: half of a live explosion's, most of its life)
+    const flameEnd=.65+flame.n*.024,airborne=pos.y>5;
+    if(airborne)dust.mesh.visible=false;
+    let rocksT=-1;
     if(pos.y<4)placeScorch(world,pos,3.4*scale);
     const lamp=lightBurst(world,pos,scale);
     const effect=new PowerEffect(world,group,life,T=>{
       lamp?.update(T);
-      for(let i=0;i<flame.n;i++) {
+      if(T>flameEnd)flame.mesh.visible=false;else for(let i=0;i<flame.n;i++) {
         const age=Math.max(0,T-i*.024),a=i*2.399,r=age*3;
         const size=2+age*6;
         flame.set(i,Math.sin(a)*r,.4+age*3,Math.cos(a)*r,size,size,a,
@@ -338,24 +305,35 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
           size,size*randStable(i,.8,1.3),a+age*.12,T<delay?0:Math.min(1,age*5)*clamp((life-T)/1.2)*.48,
           Math.min(62,6+age*18));
       }
-      for(let i=0;i<dust.n;i++) {
+      if(T>1.8)dust.mesh.visible=false;else if(!airborne)for(let i=0;i<dust.n;i++) {
         const a=i*2.399,r=(1-Math.exp(-T*3))*randStable(i,3,10),size=1+T*3.5;
         dust.set(i,Math.cos(a)*r,.25+size*.28+T*.3,Math.sin(a)*r,size*1.5,size*.7,a,
-          pos.y>5?0:Math.min(1,T*16)*clamp(1-T/1.8)*.50,Math.min(62,T*37));
+          Math.min(1,T*16)*clamp(1-T/1.8)*.50,Math.min(62,T*37));
       }
-      for(let i=0;i<embers.n;i++) {
+      if(T>1.1)embers.mesh.visible=false;else for(let i=0;i<embers.n;i++) {
         const a=i*2.399,v=randStable(i,3,12),age=Math.min(T,1.1);
         embers.set(i,Math.sin(a)*v*age,Math.max(.12,age*randStable(i,4,12)-8*age*age),Math.cos(a)*v*age,
           .045,.15+clamp(1-T/.5)*.4,a,clamp(1-T/randStable(i,.35,1.1))*.75);
       }
-      for(let i=0;i<chunks.count;i++) {
-        const a=i*2.399,v=randStable(i,2,7),t=Math.min(T,1.8);
-        pose.position.set(Math.sin(a)*v*t,Math.max(.07,randStable(i,3,9)*t-7*t*t),Math.cos(a)*v*t);
-        pose.rotation.set(t*4+i,t*7+i,0);pose.scale.setScalar(clamp((life-T)/.45));pose.updateMatrix();chunks.setMatrixAt(i,pose.matrix);
+      // (the rocks fly for 1.8 s, lie there, and shrink away over the last .45: written only then)
+      const t=Math.min(T,1.8),k=clamp((life-T)/.45);
+      if(rocks&&(t!==rocksT||k<1)) {
+        rocksT=t;
+        const M=rocks.R.mesh.instanceMatrix.array,s=k*scale;
+        for(let i=0,o=rocks.k*ROCKS*16;i<ROCKS;i++,o+=16) {
+          const a=i*2.399,v=randStable(i,2,7)*t;
+          // (turned t*4+i about x after t*7+i about y: three's XYZ Euler)
+          const cx=Math.cos(t*4+i),sx=Math.sin(t*4+i),cy=Math.cos(t*7+i),sy=Math.sin(t*7+i);
+          M[o]=cy*s;M[o+1]=sx*sy*s;M[o+2]=-cx*sy*s;M[o+3]=0;
+          M[o+4]=0;M[o+5]=cx*s;M[o+6]=sx*s;M[o+7]=0;
+          M[o+8]=sy*s;M[o+9]=-sx*cy*s;M[o+10]=cx*cy*s;M[o+11]=0;
+          M[o+12]=gx+Math.sin(a)*v*scale;M[o+13]=gy+Math.max(.07,randStable(i,3,9)*t-7*t*t)*scale;M[o+14]=gz+Math.cos(a)*v*scale;M[o+15]=1;
+        }
+        _dirtyRocks(rocks.R);
       }
-      chunks.instanceMatrix.needsUpdate=true;flame.flush();smoke.flush();dust.flush();embers.flush();
+      flame.flush();smoke.flush();dust.flush();embers.flush();
     });
-    effect.onDispose=()=>lamp?.dispose();return effect;
+    effect.onDispose=()=>{lamp?.dispose();if(rocks)_giveRocks(rocks);};return effect;
   }
 
   function dustBurst({world,pos,args=[]}) {
@@ -370,7 +348,7 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
         dust.set(i,Math.sin(a)*r+age*.6,size*.4+Math.sqrt(age)*radius*.07,Math.cos(a)*r,size*1.4,size,a+age*.06,
           T<delay?0:Math.min(1,age*10)*clamp((life-T)/1.2)*.52,Math.min(62,age*26));
       }
-      for(let i=0;i<grit.n;i++) {
+      if(T>1.1)grit.mesh.visible=false;else for(let i=0;i<grit.n;i++) {
         const a=i*2.399,v=randStable(i,2,radius*.6),t=Math.min(T,1);
         grit.set(i,Math.sin(a)*v*t,Math.max(.04,t*randStable(i,2,6)-6*t*t),Math.cos(a)*v*t,.07,.12,a,clamp(1-T/1.1));
       }
@@ -433,7 +411,7 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
           i?.08:.35+buildup*.6,i?.25:.35+buildup*.6,a,(i?Math.sin(cycle*Math.PI):buildup)*.6);
       }
       motes.flush();
-    });
+    },true);
   }
 
   function pressure({ world, pos, args = [] }, ultimate = false) {
@@ -625,7 +603,7 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
         tr.uniforms.time.value = T; tr.uniforms.reveal.value = clamp(T / .08) * 1.05;
         tr.uniforms.opacity.value = Math.sin(T / .45 * Math.PI) * .65;
       }
-    });
+    }, true);
   }
 
   function contact({ world, pos, args = [], color = 0xffd79b }, launch = false) {
@@ -655,4 +633,10 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
   };
 }
 
-export function randStable(i, a, b) { return a + (Math.sin(i * 12.9898 + 78.233) * 43758.5453 % 1 + 1) % 1 * (b - a); }
+const _stable = Float64Array.from({ length: 1024 }, (_, i) => (Math.sin(i * 12.9898 + 78.233) * 43758.5453 % 1 + 1) % 1);
+/** A fixed random number in [a, b) for i (an effect's i-th particle always gets the same one). */
+export function randStable(i, a, b) {
+  // (asked for ~5,000 times a frame by the live effects: the first 1024 come from a table)
+  const u = i < 1024 && i >= 0 && (i | 0) === i ? _stable[i] : (Math.sin(i * 12.9898 + 78.233) * 43758.5453 % 1 + 1) % 1;
+  return a + u * (b - a);
+}

@@ -9,7 +9,7 @@
 // work only writes instance attributes and uniforms.
 import * as THREE from 'three';
 import vfx, { flipTexture, placeScorch, acquirePooledLight } from './vfx.js';
-import { puffs, trail, randStable as rs, releasePowerPart } from './powerVfx.js';
+import { puffs, trail, randStable as rs, releasePowerPart, takePowerPart } from './powerVfx.js';
 import { QUALITY_PROFILE, isMobile } from './quality.js';
 
 const TAU = Math.PI * 2, PI = Math.PI;
@@ -145,36 +145,52 @@ function geo(name) {
     col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = v;
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  g.userData.keep = true;
+  g.userData.keep = g.userData.shared = true;
   // (the same shape with white at its foot fading to black a third of the way up: drawn
   // additively in the element's hot colour over a piece, it is the glow where it left the ground)
   const hot = g.clone(), hc = hot.attributes.color;
   for (let i = 0; i < P.count; i++) { const t = (P.getY(i) - y0) / yh, v = 0.8 * Math.pow(Math.max(0, 1 - t / 0.42), 2); hc.setXYZ(i, v, v, v); }
-  hot.userData.keep = true;
+  hot.userData.keep = hot.userData.shared = true;
   _geoHot[name] = hot;
   return (_geo[name] = g);
 }
+const _matterMats = new Map(); // look -> its material (shared by every piece that has it)
 const _o = new THREE.Object3D();
 _o.rotation.order = 'YXZ';
 /** Instanced solid pieces; fn poses _o per piece (scale 0 = hidden). mat.heat: the colour
  *  each piece glows at its foot (a second, additive mesh on the same poses). */
 function shards(fx, parent, shape, n, { heat = null, tex = null, gain = 1, ...mat }, fn) {
-  const k = count(n);
+  const k = count(n), spec = JSON.stringify(mat);
   // (its surface tile, once loaded: the tile carries the colour, so the material only scales it)
   const map = tex && flipTexture(`matter_${tex}_color`), normalMap = tex && flipTexture(`matter_${tex}_normal`);
   if (map) { mat.map = map; mat.color = new THREE.Color().setScalar(gain); if (normalMap) { mat.normalMap = normalMap; mat.normalScale = new THREE.Vector2(1.4, 1.4); } }
-  const mesh = new THREE.InstancedMesh(geo(shape), new THREE.MeshStandardMaterial({ ...mat, vertexColors: true }), k);
+  // (pooled like the puff layers, with one material per kind: a new material has its program
+  // looked up from scratch on its first draw, in the very frame the power goes off)
+  const look = `${spec}|${gain}|${map ? tex : ''}|${!!normalMap}`, key = `matter|${shape}|${k}|${look}`;
+  let mesh = takePowerPart(key);
+  if (!mesh) {
+    const m = _matterMats.get(look) || new THREE.MeshStandardMaterial({ ...mat, vertexColors: true });
+    _matterMats.set(look, m); m.userData.shared = true;
+    mesh = new THREE.InstancedMesh(geo(shape), m, k);
+    mesh.frustumCulled = false;
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    mesh.name = 'kaiju_power_matter'; mesh.userData.poolKey = key; mesh.userData.vfxPool = true; // (game.js's teardown keeps its buffer)
+  }
   let glowMesh = null;
   if (heat != null) {
-    glowMesh = new THREE.InstancedMesh(_geoHot[shape], new THREE.MeshBasicMaterial({ color: heat, vertexColors: true, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, fog: false }), k);
+    const hot = `heat|${heat}`;
+    const m = _matterMats.get(hot) || new THREE.MeshBasicMaterial({ color: heat, vertexColors: true, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, fog: false });
+    _matterMats.set(hot, m); m.userData.shared = true;
+    // (a new mesh each time, over the pooled one's matrices: three draws what is equally far in the
+    // order it was made, and the glow goes over the power's smoke, whose layers come from the pool)
+    glowMesh = new THREE.InstancedMesh(_geoHot[shape], m, 0);
+    glowMesh.count = k;
     glowMesh.frustumCulled = false;
-    glowMesh.instanceMatrix = mesh.instanceMatrix;
     glowMesh.name = 'kaiju_power_matter_heat';
+    Object.assign(glowMesh.userData, { poolKey: 'heat', once: true, vfxPool: true });
+    glowMesh.instanceMatrix = mesh.instanceMatrix;
     parent.add(glowMesh);
   }
-  mesh.frustumCulled = false;
-  mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  mesh.name = 'kaiju_power_matter';
   parent.add(mesh);
   fx.layers.push((T) => {
     for (let i = 0; i < k; i++) {

@@ -1,0 +1,333 @@
+// Every camera-facing effect card (powerVfx.js puff layers, vfx.js flipbook sprites) drawn in
+// a few instanced calls, in exactly the order three would have drawn them one by one.
+//
+// A layer used to be a mesh with a material and three instance buffers of its own: a fight's
+// ~190 layers and ~40 sprites were 230 of the frame's ~930 draws, each a full uniform and
+// texture re-bind, plus ~570 buffer uploads (a fifth of the CPU frame). Most of them are
+// normal-blended, so their order is part of the picture and they can't just be thrown in one
+// heap. Instead the renderer sorts them as it always has (each layer is still a Mesh in the
+// scene, so depth, renderOrder, visibility and parents all work), and once the transparent
+// list is sorted every RUN of neighbouring cards in it is replaced by one instanced draw that
+// holds their instances in that same order: instances are drawn in order, so the blending
+// comes out the same. What used to differ per material is per instance: the sheet (a layer
+// of one array texture), the look (kind below), and the blending, through premultiplied
+// alpha (additive = the same colour with an alpha of 0).
+import * as THREE from 'three';
+import { QUALITY_PROFILE } from './quality.js';
+
+// What a card is: atlas matter (normal or additive blending), a hot ember, a flipbook sprite
+export const FX_MATTER = 0, FX_FIRE = 1, FX_HOT = 2, FX_FLIP = 3;
+
+// vfx.js flipbook sprites' screen-fill guards (see there)
+export const FLIP_MAX_SIZE = 30;    // world units
+export const FLIP_MAX_ANG = 0.85;   // max size / view distance
+export const FLIP_FADE_NEAR = 6;    // fully faded at this camera distance
+export const FLIP_FADE_FAR = 22;    // fully visible beyond this
+
+export const FX_NOISE = `
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+float noise(vec2 p) {
+ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.0),f.x),f.y);
+}
+float fbm(vec2 p) { return noise(p)*.57 + noise(p*2.07+3.1)*.28 + noise(p*4.13)*.15; }
+`;
+
+// inst: [0] world centre, sheet frame | [1] width, height (world), rotation, opacity
+//       [2] tint, seed (puffs) or glow (sprites) | [3] size before the group's scale, kind, sheet, texture weight
+const VS = `
+attribute mat4 inst;
+varying vec2 vUv; varying vec4 vState; varying vec4 vTint; varying vec3 vMore;
+#include <fog_pars_vertex>
+void main() {
+ vUv=uv; vTint=inst[2];
+ vMore=vec3(inst[1].z,inst[3].z,inst[3].w);
+ vec4 mvPosition=viewMatrix*vec4(inst[0].xyz,1.0);
+ float c=cos(inst[1].z), s=sin(inst[1].z);
+ float near;
+ if(inst[3].y>2.5) {
+  // (a sprite: capped in size and by view distance, faded out near the camera)
+  float dist=max(0.001,-mvPosition.z);
+  float sc=min(inst[1].x,min(${FLIP_MAX_SIZE.toFixed(1)},dist*${FLIP_MAX_ANG.toFixed(2)}));
+  mvPosition.xy+=mat2(c,s,-s,c)*(position.xy*sc);
+  near=smoothstep(${FLIP_FADE_NEAR.toFixed(1)},${FLIP_FADE_FAR.toFixed(1)},dist);
+ } else {
+  // (a puff: faded near the chase camera, its angular size capped)
+  float lim=min(1.0,max(0.0,-mvPosition.z)*.65/inst[3].x);
+  mvPosition.xy+=mat2(c,s,-s,c)*(position.xy*inst[1].xy)*lim;
+  near=smoothstep(2.0,9.0,-mvPosition.z);
+ }
+ vState=vec4(inst[0].w,near*inst[1].w,inst[3].y,0.0);
+ gl_Position=projectionMatrix*mvPosition;
+ #include <fog_vertex>
+}`;
+const FS = `
+uniform sampler2DArray sheets; uniform float ldr;
+varying vec2 vUv; varying vec4 vState; varying vec4 vTint; varying vec3 vMore;
+#include <fog_pars_fragment>
+${FX_NOISE}
+// (a sheet is 8x8 frames, loaded with flipY=false: v=0 is the top image row)
+vec4 frame(float f) {
+ return texture(sheets,vec3((vec2(mod(f,8.0),floor(f/8.0))+vec2(vUv.x,1.0-vUv.y))/8.0,max(0.0,floor(vMore.y+.5))));
+}
+void main() {
+ float kind=vState.z, f=kind>2.5?vState.x:min(62.9,vState.x), f0=floor(f);
+ vec4 tex=mix(frame(f0),frame(min(63.0,f0+1.0)),f-f0);
+ vec2 p=vUv*2.0-1.0;
+ vec3 rgb; float alpha;
+ if(kind>2.5) {
+  // A sprite: straight-alpha fire or smoke; glow pushes only its hottest texels past 1 for the bloom
+  float glow=vTint.a, rot=vMore.x;
+  rgb=tex.rgb*vTint.rgb;
+  float hot=max(rgb.r,max(rgb.g,rgb.b));
+  rgb*=1.0+glow*smoothstep(0.55,1.0,hot);
+  #ifdef USE_FOG
+  if(uLook[0].w>0.5) {
+   // Look layer on (look.js): the sheets' smoke was lit for flat daylight.
+   // It takes the scene's ambient instead and catches the low sun on the
+   // side that faces it; flame texels stay as they are.
+   // (only the fire sheets carry glow; smoke and dust sheets are all smoke)
+   float smoke=glow>0.0?1.0-smoothstep(0.3,0.75,hot):1.0;
+   float cr=cos(rot), sr=sin(rot);
+   vec2 q=vUv-0.5;
+   q=vec2(cr*q.x-sr*q.y,sr*q.x+cr*q.y);
+   float lit=clamp(dot(q,(viewMatrix*vec4(uLook[0].xyz,0.0)).xy)*1.8+0.45,0.0,1.0);
+   rgb=mix(rgb,rgb*uLook[19].rgb*1.5+uLook[3].rgb*(0.05+0.2*lit*lit),smoke);
+  }
+  #endif
+  // Soft quad border (5%) so a card edge never reads as a hard line.
+  vec2 eb=smoothstep(vec2(0.0),vec2(0.05),vUv)*smoothstep(vec2(0.0),vec2(0.05),1.0-vUv);
+  alpha=tex.a*eb.x*eb.y;
+ } else if(kind>1.5) {
+  // A hot ember
+  alpha=pow(max(0.0,1.0-dot(p,p)),2.0);
+  rgb=mix(vTint.rgb,vec3(1.7,1.5,1.1),pow(alpha,4.0));
+ } else {
+  // Matter: its sheet's frame under a wispy mask (the mask alone while the sheet loads)
+  float n=fbm(p*3.2+vec2(vTint.a,vState.x*.025));
+  float soft=1.0-smoothstep(.24,.98,length(p)+(.5-n)*.55);
+  rgb=vTint.rgb*(.62+.55*n+.22*vUv.y);
+  alpha=soft*(.45+.55*n);
+  if(vMore.y>-.5) {
+   rgb=mix(rgb,tex.rgb*vTint.rgb,vMore.z);
+   alpha=mix(alpha*.65,tex.a*soft,vMore.z);
+  }
+ }
+ gl_FragColor=vec4(rgb,alpha*vState.y);
+ if(gl_FragColor.a<.004) discard;
+ #include <fog_fragment>
+ // Premultiplied, as the blending wants it. (Straight alpha into a canvas clamps the colour
+ // before it blends; here the product would clamp, so a tier drawn without the post chain
+ // clamps it first: the same result.)
+ if(ldr>.5) gl_FragColor.rgb=clamp(gl_FragColor.rgb,0.0,1.0);
+ gl_FragColor.rgb*=gl_FragColor.a;
+ if(kind>.5&&kind<2.5) gl_FragColor.a=0.0; // additive
+}`;
+
+let _quad = null, _mat = null, _used = false;
+function fxGeometry() {
+  if (_quad) return _quad;
+  _quad = new THREE.PlaneGeometry(1, 1);
+  _quad.userData.shared = true;
+  _quad.computeBoundingSphere();
+  return _quad;
+}
+/** The one material of every card (made on first use: look.js has patched three's fog by then). */
+function fxMaterial() {
+  if (_mat) return _mat;
+  _mat = new THREE.ShaderMaterial({
+    name: 'fx_batch',
+    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { sheets: { value: null }, ldr: { value: 0 } }]),
+    vertexShader: VS, fragmentShader: FS,
+    transparent: true, depthWrite: false, fog: true, premultipliedAlpha: true,
+  });
+  _mat.uniforms.sheets.value = _array;
+  _mat.userData.shared = true;
+  return _mat;
+}
+
+/** A layer of cards in the scene: a Mesh only so that three places, culls and sorts it. What is
+ *  drawn is `fx`: for puffs { kind, n, d, t, sheet, weight } (d: x y z w h rotation opacity frame
+ *  per card, in the mesh's space; t: its tint), for a sprite { kind, frame, rot, r, g, b,
+ *  opacity, glow, sheet } (at the mesh's position, the size of its scale). */
+export class FxMesh extends THREE.Mesh {
+  constructor(fx = null) {
+    super(fxGeometry(), fxMaterial());
+    this.fx = fx;
+    _used = true;
+  }
+}
+FxMesh.prototype.isFxMesh = true;
+
+// ---------------------------------------------------------------- the sheets
+// One array texture, a layer per 8x8 flipbook sheet (they share a size: 1024, or 512 on
+// phones), in place of the sheets' own textures: the same texels, mips and memory.
+// (never uploaded by three, version 0: only the handle the uniform binds; an array texture to
+// three too, so the loading screen's texture pre-upload binds it to the right target)
+const _array = new THREE.DataArrayTexture();
+const _sheets = [];
+let _made = 0, _dirty = false, _size = 0;
+const SHEETS = 5; // layers made at once: the sheets vfx.js loads
+/** The layer a loaded sheet is (-1: none, not loaded or not the size of the others). */
+export function sheetLayer(tex) {
+  if (!tex) return -1;
+  let i = tex._fxLayer;
+  if (i === undefined) {
+    const w = tex.image && tex.image.width, ok = w > 0 && w === tex.image.height && (!_size || w === _size);
+    if (ok) { _size = w; i = _sheets.length; _sheets.push(tex); _dirty = true; } else i = -1;
+    tex._fxLayer = i;
+  }
+  return i;
+}
+function uploadSheets(r) {
+  _dirty = false;
+  const gl = r.getContext(), T = gl.TEXTURE_2D_ARRAY, props = r.properties.get(_array);
+  if (_sheets.length > _made) {
+    if (props.__webglTexture) gl.deleteTexture(props.__webglTexture);
+    _made = Math.max(SHEETS, _sheets.length);
+    props.__webglInit = true; props.__webglTexture = gl.createTexture();
+    r.state.bindTexture(T, props.__webglTexture);
+    gl.texStorage3D(T, Math.floor(Math.log2(_size)) + 1, gl.SRGB8_ALPHA8, _size, _size, _made);
+    gl.texParameteri(T, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(T, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(T, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(T, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    const e = r.extensions.get('EXT_texture_filter_anisotropic');
+    if (e) gl.texParameterf(T, e.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(QUALITY_PROFILE.anisotropy, r.capabilities.getMaxAnisotropy()));
+    for (const t of _sheets) t._fxUp = false;
+  } else r.state.bindTexture(T, props.__webglTexture);
+  // (as three uploads an sRGB image with straight alpha)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+  _sheets.forEach((t, i) => {
+    if (t._fxUp) return;
+    gl.texSubImage3D(T, 0, 0, 0, i, _size, _size, 1, gl.RGBA, gl.UNSIGNED_BYTE, t.image);
+    t._fxUp = true;
+  });
+  gl.generateMipmap(T);
+}
+/** Upload the given sheets now (behind the loading screen) instead of on the first card drawn. */
+export function warmSheets(textures) {
+  for (const t of textures) sheetLayer(t);
+  if (_renderer && _dirty) uploadSheets(_renderer);
+}
+
+// ---------------------------------------------------------------- the runs
+const STRIDE = 16;       // floats per card
+const RUNS = 32;         // draws a frame: one per run of cards between other transparent things (~10 in a fight)
+let _renderer = null, _buf = new Float32Array(STRIDE * 2048), _n = 0; // (_n: floats written)
+const _pools = []; // per nesting depth of render(): its run draws
+export const fxBatchStats = { runs: 0, cards: 0 }; // (the last render's: QA)
+
+function makeRuns(gl) {
+  const q = fxGeometry(), hide = new THREE.MeshBasicMaterial({ visible: false });
+  const P = { group: new THREE.Group(), runs: [], ready: false };
+  for (let i = 0; i < RUNS; i++) {
+    const g = new THREE.InstancedBufferGeometry(), buffer = gl.createBuffer();
+    g.index = q.index; g.setAttribute('position', q.attributes.position); g.setAttribute('uv', q.attributes.uv);
+    g.boundingSphere = q.boundingSphere;
+    // (a buffer of our own: three uploads its attributes before it sorts, and the cards are only known after)
+    const inst = new THREE.GLBufferAttribute(buffer, gl.FLOAT, 16, 4, 65536);
+    inst.isInstancedBufferAttribute = true; inst.meshPerAttribute = 1;
+    g.setAttribute('inst', inst);
+    g.userData.shared = true;
+    const mesh = new THREE.Mesh(g, hide);
+    mesh.frustumCulled = false; mesh.layers.mask = -1; mesh.name = 'fx_batch';
+    P.group.add(mesh);
+    P.runs.push({ buffer, geometry: g, item: { id: mesh.id, object: mesh, geometry: g, material: fxMaterial(), groupOrder: 0, renderOrder: 0, z: 0, group: null } });
+  }
+  return P;
+}
+
+/** Append a layer's cards to the run being gathered, in world space. */
+function gather(mesh) {
+  const f = mesh.fx;
+  if (!f) return;
+  const m = mesh.matrixWorld.elements, scale = Math.sqrt(m[0] * m[0] + m[1] * m[1] + m[2] * m[2]);
+  const need = _n + (f.n || 1) * STRIDE;
+  if (need > _buf.length) { const b = new Float32Array(Math.max(_buf.length * 2, need)); b.set(_buf); _buf = b; }
+  const B = _buf;
+  let o = _n;
+  if (f.kind === FX_FLIP) {
+    if (!(f.opacity >= .004)) return; // (the shader discards it)
+    B[o] = m[12]; B[o + 1] = m[13]; B[o + 2] = m[14]; B[o + 3] = f.frame;
+    B[o + 4] = B[o + 5] = scale; B[o + 6] = f.rot; B[o + 7] = f.opacity;
+    B[o + 8] = f.r; B[o + 9] = f.g; B[o + 10] = f.b; B[o + 11] = f.glow;
+    B[o + 12] = scale; B[o + 13] = FX_FLIP; B[o + 14] = f.sheet; B[o + 15] = 1;
+    _n = o + STRIDE;
+    return;
+  }
+  const d = f.d, t = f.t, kind = f.kind, sheet = f.sheet, weight = f.weight;
+  const m0 = m[0], m1 = m[1], m2 = m[2], m4 = m[4], m5 = m[5], m6 = m[6], m8 = m[8], m9 = m[9], m10 = m[10], m12 = m[12], m13 = m[13], m14 = m[14];
+  for (let i = 0, k = 0, j = 0; i < f.n; i++, k += 8, j += 3) {
+    const op = d[k + 6], w = d[k + 3], h = d[k + 4], size = w > h ? w : h;
+    if (!(op >= .004) || !(size > 0)) continue; // (the shader discards every pixel of it)
+    const x = d[k], y = d[k + 1], z = d[k + 2];
+    B[o] = m0 * x + m4 * y + m8 * z + m12;
+    B[o + 1] = m1 * x + m5 * y + m9 * z + m13;
+    B[o + 2] = m2 * x + m6 * y + m10 * z + m14;
+    B[o + 3] = d[k + 7];
+    B[o + 4] = w * scale; B[o + 5] = h * scale; B[o + 6] = d[k + 5]; B[o + 7] = op;
+    B[o + 8] = t[j]; B[o + 9] = t[j + 1]; B[o + 10] = t[j + 2]; B[o + 11] = i * 2.31;
+    B[o + 12] = size; B[o + 13] = kind; B[o + 14] = sheet; B[o + 15] = weight;
+    o += STRIDE;
+  }
+  _n = o;
+}
+
+/** The sorted transparent list, with every run of cards in it made one draw. */
+function merge(r, list, P) {
+  const T = list.transparent, n = T.length;
+  let i = 0;
+  while (i < n && T[i].object.isFxMesh !== true) i++;
+  if (i === n) return;
+  if (_dirty) uploadSheets(r);
+  const gl = r.getContext(), target = r.getRenderTarget();
+  fxMaterial().uniforms.ldr.value = target && target.texture.type !== THREE.UnsignedByteType ? 0 : 1;
+  let out = i, used = 0, cards = 0;
+  const flush = () => {
+    const run = P.runs[used++], g = run.geometry;
+    gl.bindBuffer(gl.ARRAY_BUFFER, run.buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, _buf, gl.STREAM_DRAW, 0, _n);
+    g.instanceCount = _n / STRIDE; cards += g.instanceCount;
+    T[out++] = run.item;
+    _n = 0;
+  };
+  _n = 0;
+  for (; i < n; i++) {
+    const it = T[i];
+    if (it.object.isFxMesh === true) { gather(it.object); continue; }
+    // (the last run draw, were there ever so many, waits and takes all the cards that are left)
+    if (_n && used < RUNS - 1) flush();
+    T[out++] = it;
+  }
+  if (_n) flush();
+  T.length = out;
+  fxBatchStats.runs = used; fxBatchStats.cards = cards;
+}
+
+/** Hook the renderer's render lists (three r160: render() sorts a list right before drawing it). */
+export function installFxBatch(renderer) {
+  if (_renderer || !renderer || !renderer.renderLists || !renderer.capabilities.isWebGL2) return;
+  _renderer = renderer;
+  const lists = renderer.renderLists, get = lists.get;
+  lists.get = (scene, depth) => {
+    const list = get(scene, depth);
+    if (!_used) return list;
+    const P = _pools[depth] || (_pools[depth] = makeRuns(renderer.getContext()));
+    // Once: the run draws in the scene for the length of this one projectObject, where three
+    // makes the buffers of what it meets (their material is hidden: they aren't listed)
+    const first = !P.ready && scene.isScene === true;
+    if (first) scene.children.push(P.group);
+    if (!list._fxSort) {
+      const sort = list._fxSort = list.sort;
+      list.sort = (a, b) => {
+        sort(a, b);
+        if (list._fxFirst) { const c = list._fxFirst.children, at = c.indexOf(P.group); if (at >= 0) c.splice(at, 1); list._fxFirst = null; P.ready = true; }
+        if (P.ready) merge(renderer, list, P);
+      };
+    }
+    if (first) list._fxFirst = scene;
+    return list;
+  };
+}
