@@ -22,6 +22,7 @@ import { TOKYO_DEBRIS_GLBS } from './levels/tokyoManifest.js';
 import { setArenaSite } from './levels/chicago_arena.js';
 import { carveUniforms, carveCloneMat, carveDepthMat } from './wrestling/carve.js';
 import { originalMatrix, rememberBuilding } from './online/buildings.js';
+import { trimClips, hideBones } from './enemies.js';
 
 // Shared GLTFLoader instance — must be declared early because loadTreeTemplates()
 // and loadPedestrianTemplates() run at module-load time via top-level await in game.js.
@@ -3884,7 +3885,12 @@ export class Car {
     // right of the centreline ((-dz, dx) is "right" of heading (dx, dz)).
     const off = e.laneOff;
     this.root.position.set(a.x + dx * this.t - dz * off, this.root.position.y, a.z + dz * this.t + dx * off);
-    this.root.rotation.y = Math.atan2(dx, dz);
+    // (a car faces along its edge until it turns off it: setting an angle, even the same one, works
+    // out the quaternion again)
+    if (this._posedEdge !== e || this._posedFrom !== this.from) {
+      this._posedEdge = e; this._posedFrom = this.from;
+      this.root.rotation.y = Math.atan2(dx, dz);
+    }
   }
 
   _updateNet(dt) {
@@ -4093,6 +4099,8 @@ export async function loadPedestrianTemplates(onProgress) {
     const gltf = await _cachedGLB(PED_FILE);
     scene = gltf.scene;
     scene.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; } }); // ~2u tall: no shadow pass
+    trimClips(scene, gltf.animations);
+    hideBones(scene);
     const clips = new Map(gltf.animations.map((c) => [c.name, c]));
     for (const name of animNames) {
       const clip = clips.get(PED_ANIMS[name].replace(/\.glb$/, ''));
@@ -4249,7 +4257,7 @@ export class Civilian {
     if (myPos.z > lim)  myPos.z = -lim;
     if (myPos.z < -lim) myPos.z =  lim;
 
-    this.root.rotation.y = this.heading + Math.PI;
+    if (this._facing !== this.heading) { this._facing = this.heading; this.root.rotation.y = this.heading + Math.PI; }
 
     // Animate: walk normally, run/sprint when panicking
     if (this._actions) {

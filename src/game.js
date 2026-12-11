@@ -18,7 +18,8 @@ import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
 import { Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction } from './city.js';
-import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates } from './enemies.js';
+import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates, cullMilitary } from './enemies.js';
+import { prepareMilitaryNavigation } from './militaryMotion.js';
 import * as legacyEffects from './effects.js';
 import {
   Effect, finishEffect, makeExplosion, makeSparks, makeShockwave,
@@ -4105,6 +4106,7 @@ async function _startGameInner(key) {
   // and ~100 civilians for a properly populated Tokyo. Mobile gets a
   // smaller cap (60 cars, 50 civilians) so the per-frame AI loop stays
   // under budget on weaker GPUs.
+  prepareMilitaryNavigation(world);
   state.cars = spawnCars(scene, isMobile ? 40 : 200, 380, isMobile ? 48 : 40);
   // Spawn ambient pedestrians who panic + flee when the kaiju approaches
   state.civilians = spawnCivilians(scene, isMobile ? 30 : 100, 350);
@@ -6826,9 +6828,9 @@ function updateWorldEffects(dt) {
     if (d.userData.sunk) d.userData.vel.y = -2.5;
     else d.userData.vel.y -= 30 * dt;
     d.position.addScaledVector(d.userData.vel, dt);
-    d.rotation.x += d.userData.angVel.x * dt;
-    d.rotation.y += d.userData.angVel.y * dt;
-    d.rotation.z += d.userData.angVel.z * dt;
+    // (the three angles in one: each one set on its own works out the quaternion again)
+    const av = d.userData.angVel, dr = d.rotation;
+    dr.set(dr.x + av.x * dt, dr.y + av.y * dt, dr.z + av.z * dt);
     if (d.userData.sunk) {
       if (d.position.y < -5) d.userData.life = 0;
     } else if (d.position.y < 0 && !d.userData.landed && (d.userData.landed = true)
@@ -8893,6 +8895,7 @@ function tick(now) {
     _viewPM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     _viewFrustum.setFromProjectionMatrix(_viewPM);
     world.viewFrustum = _viewFrustum;
+    cullMilitary(world.enemies, _viewFrustum, camera.position, sun);
     _flushTracers();
     if (composer) composer.render();
     else renderer.render(scene, camera);
@@ -8904,6 +8907,11 @@ const IDLE_RENDER_MS = 66;
 // pedestrians stay individual), drawn batched (carBatch.js); items set per frame
 const _batchSets = [[null, (c) => c.root, 12, RP.carFar || 0], [null, (d) => d, 8], [null, (c) => c.root, 8, RP.civFar || 0]];
 const _viewFrustum = new THREE.Frustum(), _viewPM = new THREE.Matrix4();
+// The scene itself never moves. With matrixAutoUpdate on, three recomposes its matrix every frame
+// and takes that for a move: it then multiplies the world matrix of every object under it, all
+// 5,000-8,000, static tiles and the off-screen crowd (matrixWorldAutoUpdate off: carBatch.js)
+// included. Off, what did not move is left alone.
+scene.matrixAutoUpdate = false;
 const _loadingScreenEl = document.getElementById('loading-screen');
 let _lastIdleRender = -Infinity;
 requestAnimationFrame(tick);

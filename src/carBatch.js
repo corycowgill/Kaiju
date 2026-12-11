@@ -17,6 +17,9 @@ const _camPos = new THREE.Vector3();
 const _batches = new Map(); // `${geometry.id}:${material.id}` -> { im, n }
 
 function _batchFor(part, root) {
+  // (the one it was in last frame, nearly always: no key built, no lookup)
+  const last = part._batch;
+  if (last && last.geometry === part.geometry && last.material === part.material && last.im && last.n < last.im.instanceMatrix.count && last.im.parent === root) return last;
   const key = part.geometry.id + ':' + part.material.id;
   let b = _batches.get(key);
   if (!b || b.n >= b.im.instanceMatrix.count) {
@@ -35,11 +38,12 @@ function _batchFor(part, root) {
       b.im.dispose();
       b.im = im;
     } else {
-      b = { im, n: 0, idle: 0 };
+      b = { im, n: 0, idle: 0, geometry: part.geometry, material: part.material };
       _batches.set(key, b);
     }
   }
   if (b.im.parent !== root) root.add(b.im);
+  part._batch = b;
   return b;
 }
 
@@ -64,9 +68,12 @@ const _parts = (c, r) => {
  *  this camera distance the item isn't drawn at all, its own meshes hidden
  *  too, while its AI and gameplay carry on).
  *  The movers' world matrices are kept here, not by the renderer (their
- *  roots get matrixWorldAutoUpdate off): updated once, and only for movers
- *  whose reach is in view. Off-screen ones (skinned civilians: ~700 bones)
- *  aren't drawn, so their matrices wait until they're back in view.
+ *  roots get matrixWorldAutoUpdate off, which takes a scene that does not
+ *  move: game.js sets its matrixAutoUpdate off): updated once, and only for
+ *  movers whose reach is in view. Off-screen ones (skinned civilians: ~2,800
+ *  nodes) aren't drawn, so their matrices wait until they're back in view, and
+ *  what they draw themselves is hidden until then: left visible, a mesh
+ *  would be drawn where it was last seen. (Nothing here casts a shadow.)
  *  cull=false (shader prewarm): batch every part, in view or not. */
 export function batchMovers(sets, root, camera, cull = true) {
   for (const b of _batches.values()) b.n = 0;
@@ -93,8 +100,9 @@ export function batchMovers(sets, root, camera, cull = true) {
           if (_sphere.center.distanceToSquared(_camPos) > lim * lim) { _hideFar(c, r); continue; }
           if (c._farHidden) _showFar(c);
         }
-        if (!_frustum.intersectsSphere(_sphere)) continue;
+        if (!_frustum.intersectsSphere(_sphere)) { _sleep(c, r); continue; }
       } else if (c._farHidden) _showFar(c);
+      if (c._asleep) _wake(c);
       r.updateMatrixWorld(true);
       for (const p of _parts(c, r)) {
         if (!p.visible && !p.userData.batched) continue; // hidden by someone else
@@ -115,13 +123,20 @@ export function batchMovers(sets, root, camera, cull = true) {
     else if (++b.idle >= 60) {
       b.im.removeFromParent();
       b.im.dispose();
+      b.im = null; // (a part that still points here asks again)
       _batches.delete(key);
       continue;
     }
     b.im.count = b.n;
     b.im.visible = b.n > 0 || !cull;
-    if (b.n) b.im.instanceMatrix.needsUpdate = true;
+    if (b.n) uploadFirst(b.im.instanceMatrix, b.n);
   }
+}
+/** Upload a rewritten instance attribute's first n entries, not all it has room for. */
+export function uploadFirst(attr, n) {
+  attr.clearUpdateRanges();
+  attr.addUpdateRange(0, n * attr.itemSize);
+  attr.needsUpdate = true;
 }
 
 // Far movers: their batched parts just aren't added; the meshes drawn on
@@ -137,6 +152,20 @@ function _showFar(c) {
   c._farHidden = null;
 }
 
+// Out of view: everything under the root hidden, so neither the draw list nor the shadow pass
+// walks it (the batched parts are drawn by their batches). A root that is itself a mesh of its own
+// (the procedural debris boxes) has only its matrix to keep.
+function _sleep(c, r) {
+  if (r.isMesh && !r.userData.batched) { r.updateMatrixWorld(true); return; }
+  if (c._asleep) return;
+  c._asleep = [];
+  for (const o of r.children) if (o.visible) { o.visible = false; c._asleep.push(o); }
+}
+function _wake(c) {
+  for (const o of c._asleep) o.visible = true;
+  c._asleep = null;
+}
+
 const _carRoot = (c) => c.root;
 /** Cars only (the START shader prewarm's staged traffic). */
 export function batchCars(cars, root, camera, cull = true) { batchMovers([[cars, _carRoot]], root, camera, cull); }
@@ -147,6 +176,7 @@ export function resetMoverBatches() {
   for (const b of _batches.values()) {
     b.im.removeFromParent();
     b.im.dispose();
+    b.im = null;
   }
   _batches.clear();
 }
