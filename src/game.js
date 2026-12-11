@@ -7353,11 +7353,13 @@ function _hudPrewarmBegin() {
   const $ = (id) => document.getElementById(id);
   const hud = $('hud'), powers = $('powers'), obj = $('wave-objective'), boss = $('boss-bar');
   const modal = $('upgrade-modal'), cards = $('upgrade-cards'), msg = $('message'), banner = $('wave-banner');
-  const extra = [];
+  const extra = [], bounty = $('bounty-chip');
   const touchIds = ['joy-zone', 'joystick', 'attack-btn', 'sprint-btn'];
-  _hudPrewarm = { imgs: [], anim: 0, wr: null, restore: () => {
+  _hudPrewarm = { imgs: [], anim: 0, wr: null, trophy: null, restore: () => {
     clearInterval(_hudPrewarm && _hudPrewarm.anim);
     try { if (_hudPrewarm && _hudPrewarm.wr) _hudPrewarm.wr(); } catch (e) { /* hud.start() restores it too */ }
+    if (_hudPrewarm && _hudPrewarm.trophy) _hudPrewarm.trophy.restore();
+    if (bounty) { bounty.hidden = true; bounty.classList.remove('urgent'); $('bounty-text').textContent = ''; $('bounty-count').textContent = ''; }
     for (const el of extra) el.remove();
     hud.style.removeProperty('opacity'); powers.style.removeProperty('opacity');
     for (const id of ['hud-toasts', 'mini-toasts']) { const w = $(id); if (w) w.innerHTML = ''; }
@@ -7464,6 +7466,8 @@ function _hudPrewarmBegin() {
         _sweep(w, 1 - (tick % 8) / 8);
       }
       if (u) _ring(u, (tick % 20) / 20);
+      // the trophy toast slides in and out
+      if (tick % 14 === 0) _hudPrewarm?.trophy?.step();
       // the callouts' fade transitions (ultimate / wave banner)
       if (tick % 16 === 0) { msg.classList.toggle('show'); banner.classList.toggle('show'); }
       // match runs: the classic HUD and powers fade in at each bell (wr-mode's
@@ -7474,6 +7478,15 @@ function _hudPrewarmBegin() {
       }
     }, 50);
     for (const v of [0, 0.25, 0.75, 1]) variant(hudRefs.pw.ult, 'is-low', _ring, v);
+    variant(hudRefs.pw.ult, 'is-cd', _sweep, 0.5);
+    // The trophy toast; the mark of a hit (tick() owns the real one: copies); the bounty's chip
+    _hudPrewarm.trophy = trophyUI.prewarm();
+    for (const cls of ['', 'kill']) {
+      const m = combatMarker.cloneNode(false); // (same id, after the real one, as the help card's copy above)
+      m.hidden = false; m.className = cls;
+      combatMarker.after(m); extra.push(m);
+    }
+    if (bounty) { bounty.hidden = false; $('bounty-text').textContent = 'WARM UP'; $('bounty-count').textContent = '0:26 · 900m'; }
     _prewarmMinimap();
     // Bars part-filled (the rage fill starts at scaleX(0): nothing to raster)
     if (hudRefs.hpInner) hudRefs.hpInner.style.transform = 'scaleX(0.6)';
@@ -7506,7 +7519,8 @@ function _hudPrewarmBegin() {
     }
     // Upgrade picker (with its art) and the pause sheet
     cards.innerHTML = '';
-    _hudPrewarm.imgs = UPGRADE_POOL.slice(0, 3).map((u) => { const c = document.createElement('div'); cards.appendChild(c); return _fillUpgradeCard(c, u); });
+    _hudPrewarm.imgs.push(...(_hudPrewarm.trophy ? _hudPrewarm.trophy.imgs : []));
+    _hudPrewarm.imgs.push(...UPGRADE_POOL.slice(0, 3).map((u) => { const c = document.createElement('div'); cards.appendChild(c); return _fillUpgradeCard(c, u); }).filter(Boolean));
     modal.style.display = 'flex';
     _pauseMenu?.classList.remove('hidden');
   } catch (e) {

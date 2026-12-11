@@ -53,11 +53,16 @@ export function createAchievementUI(tracker, { onOpen = () => {}, onClose = () =
   const results = dialog.querySelector('#trophy-results');
   const filters = [...dialog.querySelectorAll('[data-trophy-mode]')];
   let mode = 'all', returnFocus = null, queue = [], active = null, toastTime = 0, gap = 0;
-  let previousButtons = {}, padCooldown = 0;
+  let previousButtons = {}, padCooldown = 0, shownCount = '';
 
   function refresh() {
-    const s = tracker.summary();
-    document.querySelectorAll('[data-trophy-count]').forEach((el) => { el.textContent = `${s.unlocked} / ${s.total}`; });
+    const s = tracker.summary(), count = `${s.unlocked} / ${s.total}`;
+    // (the menus' counters: written only when the count moves. Every building, kill and combo step of a run
+    // comes through here, and the write set the translator's observer to work too: 1-3 ms in the frame of an ultimate)
+    if (count !== shownCount) {
+      shownCount = count;
+      document.querySelectorAll('[data-trophy-count]').forEach((el) => { el.textContent = count; });
+    }
     if (!dialog.open) return;
     dialog.querySelector('#trophy-total').innerHTML = `${s.unlocked} <small>/ ${s.total}</small>`;
     dialog.querySelector('#trophy-points').textContent = number(s.points);
@@ -137,8 +142,28 @@ export function createAchievementUI(tracker, { onOpen = () => {}, onClose = () =
     }
     for (const i of [0, 1, 9, 12, 13, 14, 15]) previousButtons[i] = !!pad.buttons[i]?.pressed;
   }
+  function fillToast(a) {
+    toast.className = `tier-${a.tier}`;
+    toast.innerHTML = `${icon(a)}<div class="achievement-toast-copy"><span class="achievement-toast-eyebrow">${a.tier === 'platinum' ? 'PLATINUM TROPHY EARNED' : 'ACHIEVEMENT UNLOCKED'} <b>+${a.points} TP</b></span><strong>${a.name}</strong><span class="achievement-toast-description">${a.description}</span></div><span class="achievement-toast-check" aria-hidden="true">✓</span><span class="achievement-toast-timer" aria-hidden="true"></span>`;
+  }
+  /** START prewarm (game.js _hudPrewarmBegin): the toast, art and all, drawn under the loading screen. Its first
+   *  appearance built Chrome's raster programs for it: 110 + 25 ms of the first trophy of a run (traced, RTX 4060).
+   *  Returns { imgs to wait for, step: slides it in or out, restore }, or null when a real one is up. */
+  function prewarm() {
+    if (active) return null;
+    fillToast(ACHIEVEMENTS[0]);
+    toast.setAttribute('aria-live', 'off');
+    toast.style.zIndex = '150'; // (the loading screen is at 200)
+    const imgs = ['trophies', 'challenges'].map((n) => { const im = new Image(); im.src = `assets/ui/achievements/${n}.webp`; return im; });
+    return {
+      imgs,
+      step() { toast.classList.toggle('visible'); },
+      restore() { toast.className = ''; toast.innerHTML = ''; toast.style.zIndex = ''; toast.setAttribute('aria-live', 'polite'); },
+    };
+  }
   return {
     get isOpen() { return dialog.open; },
+    prewarm,
     open, close, refresh,
     enqueue(a) { queue.push(a); },
     update(dt, notificationsAllowed = true) {
@@ -151,8 +176,7 @@ export function createAchievementUI(tracker, { onOpen = () => {}, onClose = () =
       } else if (gap > 0) { gap -= dt; }
       else if (queue.length) {
         active = queue.shift(); toastTime = 0;
-        toast.className = `tier-${active.tier}`;
-        toast.innerHTML = `${icon(active)}<div class="achievement-toast-copy"><span class="achievement-toast-eyebrow">${active.tier === 'platinum' ? 'PLATINUM TROPHY EARNED' : 'ACHIEVEMENT UNLOCKED'} <b>+${active.points} TP</b></span><strong>${active.name}</strong><span class="achievement-toast-description">${active.description}</span></div><span class="achievement-toast-check" aria-hidden="true">✓</span><span class="achievement-toast-timer" aria-hidden="true"></span>`;
+        fillToast(active);
         // Separate the enter transition from content insertion, including back-to-back unlocks.
         void toast.offsetWidth;
         toast.classList.add('visible');
