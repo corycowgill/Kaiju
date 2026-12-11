@@ -33,6 +33,7 @@ import audio from './audio.js';
 import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps } from './assetCache.js';
 import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, setQualityAndReload } from './quality.js';
 import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
+import { cutLightCost } from './renderPerf.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, updateKaijuPowers, resetKaijuPowers } from './kaijuPowers.js';
@@ -311,6 +312,7 @@ game.appendChild(renderer.domElement);
 // The shared look layer (look.js) patches three's shader chunks: before any
 // material compiles. Phone LOW runs it without the city map; tiers without a
 // shadow map get the kaiju's shadows analytically.
+cutLightCost();
 initLook({
   q: isMobile ? (Q_LOW ? 0 : 1) : (Q_HIGH ? 2 : 1),
   blob: !RP.shadows,
