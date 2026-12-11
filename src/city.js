@@ -1619,11 +1619,30 @@ function _dropCores() {
   _core = null;
 }
 // ---- Pieces: a building's mesh seen through the boxes of the tear shader (a band, a block, a
-// damaged wall). A finished one waits in a pool for the next building of the same material:
+// damaged wall). A finished one waits in a pool for the next building of such a material:
 // a fresh material each cost three 0.1 ms on its first draw (its uniforms copied, its program
 // looked up) on top of the copy itself, and the first frame of an ultimate makes a hundred.
 // All the pieces of one building's mesh share one vertex array and one instance matrix.
-const _pieces = new Map();   // a building's material -> { one: [spare, ...], both: [...] } (both: drawn from both sides)
+const _pieces = new Map();   // _pieceKey of a building's material -> its spares
+const _pieceKeys = new WeakMap();
+/** What decides a material's shader program: pieces of two materials that agree in all of this can stand in for each
+ *  other (everything else is a uniform, and _takePiece copies those). Every flag, text and texture slot it has, and
+ *  which of its numbers are not 0: more than three looks at, never less. */
+function _pieceKey(mat) {
+  let key = _pieceKeys.get(mat);
+  if (key !== undefined) return key;
+  const { uuid, name, userData, version, defines, ...rest } = mat, exact = /^(side|blending|blend|depthFunc|normalMapType|combine|depthPacking|stencil|precision)/;
+  // (a shader hook may bring uniforms of its own: only with itself)
+  key = mat.type + '|' + (mat.onBeforeCompile === THREE.Material.prototype.onBeforeCompile ? '' : mat.uuid) + '|' + JSON.stringify(defines || null);
+  for (const k of Object.keys(rest).sort()) {
+    const v = rest[k];
+    if (v && v.isTexture) key += `|${k}:${v.mapping},${v.channel},${v.colorSpace},${v.isVideoTexture === true},${v.type},${v.format}`;
+    else if (typeof v === 'number') { if (exact.test(k)) key += `|${k}=${v}`; else if (v !== 0) key += '|' + k; }
+    else if (typeof v === 'boolean' || typeof v === 'string') key += `|${k}=${v}`;
+  }
+  _pieceKeys.set(mat, key);
+  return key;
+}
 /** A building's meshes (near: [{ im, m0 }, ...]) about to be drawn as pieces. */
 function _readyNear(near) {
   for (const s of near) {
@@ -1640,10 +1659,10 @@ function _doneNear(near) {
 }
 /** One piece of building mesh s (after _readyNear): an InstancedMesh, its boxes in userData.carve (all of them empty). */
 function _takePiece(s, both = false) {
-  const src = s.im.material;
-  let pool = _pieces.get(src);
-  if (!pool) _pieces.set(src, pool = { one: [], both: [] });
-  let im = (both ? pool.both : pool.one).pop();
+  const src = s.im.material, key = (both ? '2' : '1') + _pieceKey(src);
+  let spare = _pieces.get(key);
+  if (!spare) _pieces.set(key, spare = []);
+  let im = spare.pop();
   if (im) {
     const U = im.userData.carve, defines = im.material.defines;
     im.material.copy(src);   // (as it is now: the light may have changed. Its defines are the piece's own: copy() resets them)
@@ -1655,7 +1674,7 @@ function _takePiece(s, both = false) {
     const U = carveUniforms();
     im = new THREE.InstancedMesh(s.g, carveCloneMat(src, U), 1);
     im.matrixAutoUpdate = false;
-    im.userData.carve = U; im.userData.spare = both ? pool.both : pool.one;
+    im.userData.carve = U; im.userData.spare = spare;
   }
   im.material.side = both ? THREE.DoubleSide : src.side;   // (both: through a hole the far wall is seen from within, dark; see the tear shader)
   im.instanceMatrix = s.at;
@@ -1674,7 +1693,7 @@ function _givePiece(im) {
   im.userData.spare.push(im);
 }
 function _dropPieces() {
-  for (const pool of _pieces.values()) for (const im of [...pool.one, ...pool.both]) { im.material.dispose(); im.customDepthMaterial?.dispose(); im.dispose(); }
+  for (const spare of _pieces.values()) for (const im of spare) { im.material.dispose(); im.customDepthMaterial?.dispose(); im.dispose(); }
   _pieces.clear();
 }
 /** The triangles of f's own meshes in world space, as they stood (once a fall; null: too many to be worth it). */
@@ -1686,36 +1705,23 @@ function _nearTris(near) {
   let n = 0;
   for (const s of near) { const g = s.im.geometry; n += (g.index ? g.index.count : g.attributes.position.count); }
   if (n > 36000) return null;
-  const out = new Float32Array(n * 3);
-  let o = 0;
-  for (const s of near) {
-    const g = s.im.geometry, pos = g.attributes.position, ix = g.index, cnt = ix ? ix.count : pos.count;
-    if (ix && pos.count <= cnt) {
-      // (each vertex once: an ultimate asks this of a dozen buildings in one frame)
-      const m = pos.count;
-      if (_ntV.length < m * 3) _ntV = new Float32Array(m * 3);
-      const il = pos.isInterleavedBufferAttribute, a = il ? pos.data.array : pos.array, st = il ? pos.data.stride : pos.itemSize, o0 = il ? pos.offset : 0;
-      const e = s.m0.elements, div = !pos.normalized ? 1 : a instanceof Int16Array ? 32767 : a instanceof Int8Array ? 127 : a instanceof Uint16Array ? 65535 : a instanceof Uint8Array ? 255 : a instanceof Float32Array ? 1 : 0;
-      if (div) for (let i = 0, v = 0, p = o0; i < m; i++, p += st) {
-        const x = Math.max(a[p] / div, div > 1 ? -1 : -Infinity), y = Math.max(a[p + 1] / div, div > 1 ? -1 : -Infinity), z = Math.max(a[p + 2] / div, div > 1 ? -1 : -Infinity);
-        const w = 1 / (e[3] * x + e[7] * y + e[11] * z + e[15]);
-        _ntV[v++] = (e[0] * x + e[4] * y + e[8] * z + e[12]) * w; _ntV[v++] = (e[1] * x + e[5] * y + e[9] * z + e[13]) * w; _ntV[v++] = (e[2] * x + e[6] * y + e[10] * z + e[14]) * w;
-      } else for (let i = 0, v = 0; i < m; i++) {
-        _fV.fromBufferAttribute(pos, i).applyMatrix4(s.m0);
-        _ntV[v++] = _fV.x; _ntV[v++] = _fV.y; _ntV[v++] = _fV.z;
-      }
-      const ia = ix.array;
-      for (let i = 0; i < cnt; i++) { const v = ia[i] * 3; out[o++] = _ntV[v]; out[o++] = _ntV[v + 1]; out[o++] = _ntV[v + 2]; }
-      continue;
+  // (a list, per mesh: V, its vertices; ix, the triangles' corners in it, or null: in order. An ultimate asks this of
+  // a dozen buildings in one frame, so nothing is copied out per triangle)
+  return near.map((s) => {
+    const g = s.im.geometry, pos = g.attributes.position, m = pos.count, V = new Float32Array(m * 3);
+    const il = pos.isInterleavedBufferAttribute, a = il ? pos.data.array : pos.array, st = il ? pos.data.stride : pos.itemSize, o0 = il ? pos.offset : 0;
+    const e = s.m0.elements, div = !pos.normalized || a instanceof Float32Array ? 1 : a instanceof Int16Array ? 32767 : a instanceof Int8Array ? 127 : a instanceof Uint16Array ? 65535 : a instanceof Uint8Array ? 255 : 0;
+    if (div) for (let i = 0, v = 0, p = o0, least = div > 1 ? -1 : -Infinity; i < m; i++, p += st) {
+      const x = Math.max(a[p] / div, least), y = Math.max(a[p + 1] / div, least), z = Math.max(a[p + 2] / div, least);
+      const w = 1 / (e[3] * x + e[7] * y + e[11] * z + e[15]);
+      V[v++] = (e[0] * x + e[4] * y + e[8] * z + e[12]) * w; V[v++] = (e[1] * x + e[5] * y + e[9] * z + e[13]) * w; V[v++] = (e[2] * x + e[6] * y + e[10] * z + e[14]) * w;
+    } else for (let i = 0, v = 0; i < m; i++) {
+      _fV.fromBufferAttribute(pos, i).applyMatrix4(s.m0);
+      V[v++] = _fV.x; V[v++] = _fV.y; V[v++] = _fV.z;
     }
-    for (let i = 0; i < cnt; i++) {
-      _fV.fromBufferAttribute(pos, ix ? ix.getX(i) : i).applyMatrix4(s.m0);
-      out[o++] = _fV.x; out[o++] = _fV.y; out[o++] = _fV.z;
-    }
-  }
-  return out;
+    return { V, ix: g.index ? g.index.array : null, n: g.index ? g.index.count : m };
+  });
 }
-let _ntV = new Float32Array(0);
 /** Where the line z = c (alongX) or x = c crosses the outline: the places along it, in order. */
 function _crossings(segs, alongX, c) {
   const out = [];
@@ -1729,13 +1735,17 @@ function _crossings(segs, alongX, c) {
 }
 /** The building's outline at height y: where its triangles cross that level, as plan segments (x, z, x, z ...). */
 function _outlineAt(tris, y) {
-  const out = [];
-  for (let i = 0; i < tris.length; i += 9) {
+  const out = [], c = [0, 0, 0];
+  for (const { V, ix, n: count } of tris) for (let i = 0; i + 2 < count; i += 3) {
+    const c0 = (ix ? ix[i] : i) * 3, c1 = (ix ? ix[i + 1] : i + 1) * 3, c2 = (ix ? ix[i + 2] : i + 2) * 3;
+    const up = V[c0 + 1] > y;
+    if (up === V[c1 + 1] > y && up === V[c2 + 1] > y) continue;   // (nearly all: they do not cross it)
+    c[0] = c0; c[1] = c1; c[2] = c2;
     let n = 0, px = 0, pz = 0;
     for (let e = 0; e < 3; e++) {
-      const a = i + e * 3, b = i + ((e + 1) % 3) * 3, ya = tris[a + 1], yb = tris[b + 1];
+      const a = c[e], b = c[(e + 1) % 3], ya = V[a + 1], yb = V[b + 1];
       if ((ya > y) === (yb > y)) continue;
-      const t = (y - ya) / (yb - ya), x = tris[a] + (tris[b] - tris[a]) * t, z = tris[a + 2] + (tris[b + 2] - tris[a + 2]) * t;
+      const t = (y - ya) / (yb - ya), x = V[a] + (V[b] - V[a]) * t, z = V[a + 2] + (V[b + 2] - V[a + 2]) * t;
       if (n++) out.push(px, pz, x, z); else { px = x; pz = z; }
     }
   }

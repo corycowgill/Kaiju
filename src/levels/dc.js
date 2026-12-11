@@ -107,7 +107,13 @@ function _pickGeneric(h, avoid, rnd = Math.random, fedTri = false) {
 // marble chunks with it): a manifest entry's `stone` (0xRRGGBB) when given,
 // else by the model's name
 const STONE = { marble: 0xd6d0c4, limestone: 0xcdbfa4, sandstone: 0x86493e, brick: 0x8a4a3a, concrete: 0xa9a397 };
-function _stoneOf(file) {
+function _stoneOf(file) { // (asked at every collapse: found once per file)
+  let stone = _stones.get(file);
+  if (stone === undefined) _stones.set(file, (stone = _findStone(file)));
+  return stone;
+}
+const _stones = new Map();
+function _findStone(file) {
   const all = [...DC_LANDMARK_GLBS, ...DC_GENERIC_GLBS, ...Object.values(DC_KIT_GLBS)];
   const def = all.find((g) => g.file === file || DC_BASE + g.file === file);
   if (def && def.stone != null) return def.stone;
