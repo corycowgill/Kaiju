@@ -243,8 +243,9 @@ try {
   for (const scenario of scenarios) {
     const shotsHere = [];
     if (shotDir) await page.exposeFunction(`__saveShot_${scenario}`, (n, b64) => { const f = path.join(shotDir, `${level}_${scenario}_${String(n).padStart(4, '0')}.png`); fs.writeFileSync(f, Buffer.from(b64.split(',')[1], 'base64')); shotsHere.push(f); });
-    if (cdp) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 200 }); await cdp.send('Profiler.start'); }
-    const profNow = cdp ? await page.evaluate(() => window.__bench.realNow()) : 0;
+    if (cdp) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 200 }); await cdp.send('Profiler.start'); await new Promise((r) => setTimeout(r, 100)); }
+    // (the profiler's clock against the page's: a busy loop both can see, 200-320 ms apart without it)
+    const profNow = cdp ? await page.evaluate(() => { const now = () => window.__bench.realNow(); function __clockMark(t0) { let x = 0; while (now() - t0 < 40) x += Math.sqrt(x + 1); return x; } const t0 = now(); __clockMark(t0); return t0; }) : 0;
     const r = await page.evaluate(async ({ scenario, mode, frames, wave, passes, shots, shotEvery, rng }) => {
       const B = window.__bench, qa = window.__qa, S = qa.state, rd = qa.renderer, gl = rd.getContext();
       const ext = gl.getExtension('EXT_disjoint_timer_query_webgl2');
@@ -285,11 +286,13 @@ try {
 
       // Shader programs first built during play (each one is a stall), and what drew with them
       out.compiles = [];
-      { const o = rd.renderBufferDirect; let n = rd.info.programs.length;
+      { const o = rd.renderBufferDirect; let n = rd.info.programs.length, top = Math.max(-1, ...rd.info.programs.map((p) => p.id));
         rd.renderBufferDirect = function (cam, sc, g, m, ob, gr) {
           o.call(this, cam, sc, g, m, ob, gr);
           if (rd.info.programs.length !== n) {
             n = rd.info.programs.length; const p = rd.info.programs[n - 1], path = [];
+            if (!p || p.id <= top) return; // (one was deleted)
+            top = p.id;
             for (let x = ob; x && x.parent; x = x.parent) path.push((x.name || x.type) + (Object.keys(x.userData).length ? '{' + Object.keys(x.userData).slice(0, 3) + '}' : ''));
             out.compiles.push({ f: B.frame, prog: p && p.name, mat: `${m.type}${m.name ? ':' + m.name : ''} transp=${m.transparent} map=${!!m.map} nrm=${!!m.normalMap} inst=${!!ob.isInstancedMesh} skin=${!!ob.isSkinnedMesh} vc=${m.vertexColors} side=${m.side} fog=${m.fog} cam=${cam.isOrthographicCamera ? 'ortho' : 'persp'} frag=${(m.fragmentShader || '').replace(/\s+/g, ' ').slice(0, 70)}`, obj: path.slice(0, 4).join(' < '), keyLen: p && p.cacheKey.length });
           }
@@ -374,8 +377,10 @@ try {
         show(incl, 'CPU inclusive time (game code)', (k) => !/three\.module|^\(|pump|:0$/.test(k));
       }
       if (+opt('hitch', 0)) {
-        // (the profiler's clock against the page's: both read at Profiler.start)
-        const T = []; let t = profile.startTime; for (const d of dts) { t += d; T.push((t - profile.startTime) / 1000 + profNow); }
+        const T = []; let t = profile.startTime; for (const d of dts) { t += d; T.push((t - profile.startTime) / 1000); }
+        const i0 = profile.samples.findIndex((id) => byId.get(id).callFrame.functionName === '__clockMark');
+        if (i0 < 0) console.log('   (profiler clock not calibrated: stacks may belong to a neighbouring frame)');
+        const off = profNow - (i0 >= 0 ? T[i0] : 0); for (let i = 0; i < T.length; i++) T[i] += off;
         const m = r.marks, worst = m.slice(1).map((x, i) => ({ f: i + 1, a: m[i], d: x - m[i] })).sort((a, b) => b.d - a.d).slice(0, +opt('hitch', 0));
         console.log(`   -- worst frames, ${scenario}`);
         for (const w of worst.sort((a, b) => a.f - b.f)) {
