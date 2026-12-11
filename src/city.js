@@ -2634,28 +2634,36 @@ function _resetFalls() {
 /** Stages them; returns what to call once the warm frame is drawn. */
 function _stageFalls(stage, scene, buildings) {
   _makeCores(scene); _makeFires(scene); _makeScorches(scene);   // (in the scene for good, hidden until there is something in them)
-  const pieces = [], wrecks = [], seen = new Set();
+  const pieces = [], wrecks = [], seen = new Set(), made = new Map();
   const wreckG = new THREE.BufferGeometry();   // (as _bakeWreck makes them)
   for (const [k, n] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) wreckG.setAttribute(k, new THREE.Float32BufferAttribute(new Float32Array(3 * n), n));
   for (const b of buildings) for (const sl of b._glbSlots || []) {
     const { material: mat, geometry: g } = sl.im;
-    if (sl.im.userData.lodFar || !mat || Array.isArray(mat)) continue;
-    let key = mat.uuid;
-    for (const k in g.attributes) { const a = g.attributes[k]; key += `|${k}${a.itemSize}${a.array.constructor.name}${a.normalized}`; }
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const s = { im: sl.im, m0: new THREE.Matrix4() };
+    if (seen.has(sl.im) || sl.im.userData.lodFar || !mat || Array.isArray(mat)) continue;
+    seen.add(sl.im);
+    const like = _pieceKey(mat);
+    let layout = '';
+    for (const k in g.attributes) { const a = g.attributes[k]; layout += `|${k}${a.itemSize}${a.array.constructor.name}${a.normalized}`; }
+    if (seen.has(mat.uuid + layout)) continue;
+    seen.add(mat.uuid + layout);
+    // (one of each program and layout there is; more of them, up to what can be in the scene at once, fill the pool)
+    const first = !seen.has(like + layout), s = { im: sl.im, m0: new THREE.Matrix4() };
+    seen.add(like + layout);
     sl.im.getMatrixAt(sl.idx, s.m0);
     _readyNear([s]);
     for (const both of [false, true]) {
+      const n = made.get(like + both) || 0;
+      if (!first && n >= (both ? _DMG_MESHES : _FALL_PIECE_MESHES)) continue;
+      made.set(like + both, n + 1);
       const im = _takePiece(s, both);
       im.userData.carve.uCarveMode.value = 0;
       if (!isMobile && sl.im.castShadow) _castPiece(im);
       pieces.push(im); stage.add(im);
     }
     _doneNear([s]);
-    if (seen.has(mat)) continue;
-    seen.add(mat);
+    const wreck = isMobile ? like : mat;
+    if (seen.has(wreck)) continue;
+    seen.add(wreck);
     const im = new THREE.InstancedMesh(wreckG, _wreckMat(mat), 1);
     im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = sl.im.receiveShadow;
     wrecks.push(im); stage.add(im);
