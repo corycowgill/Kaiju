@@ -64,9 +64,12 @@ const _parts = (c, r) => {
  *  this camera distance the item isn't drawn at all, its own meshes hidden
  *  too, while its AI and gameplay carry on).
  *  The movers' world matrices are kept here, not by the renderer (their
- *  roots get matrixWorldAutoUpdate off): updated once, and only for movers
- *  whose reach is in view. Off-screen ones (skinned civilians: ~700 bones)
- *  aren't drawn, so their matrices wait until they're back in view.
+ *  roots get matrixWorldAutoUpdate off, which takes a scene that does not
+ *  move: game.js sets its matrixAutoUpdate off): updated once, and only for
+ *  movers whose reach is in view. Off-screen ones (skinned civilians: ~2,800
+ *  nodes) aren't drawn, so their matrices wait until they're back in view, and
+ *  what they draw themselves is hidden until then: left visible, a mesh
+ *  would be drawn where it was last seen. (Nothing here casts a shadow.)
  *  cull=false (shader prewarm): batch every part, in view or not. */
 export function batchMovers(sets, root, camera, cull = true) {
   for (const b of _batches.values()) b.n = 0;
@@ -93,8 +96,9 @@ export function batchMovers(sets, root, camera, cull = true) {
           if (_sphere.center.distanceToSquared(_camPos) > lim * lim) { _hideFar(c, r); continue; }
           if (c._farHidden) _showFar(c);
         }
-        if (!_frustum.intersectsSphere(_sphere)) continue;
+        if (!_frustum.intersectsSphere(_sphere)) { _sleep(c, r); continue; }
       } else if (c._farHidden) _showFar(c);
+      if (c._asleep) _wake(c);
       r.updateMatrixWorld(true);
       for (const p of _parts(c, r)) {
         if (!p.visible && !p.userData.batched) continue; // hidden by someone else
@@ -135,6 +139,20 @@ function _hideFar(c, r) {
 function _showFar(c) {
   for (const o of c._farHidden) o.visible = true;
   c._farHidden = null;
+}
+
+// Out of view: everything under the root hidden, so neither the draw list nor the shadow pass
+// walks it (the batched parts are drawn by their batches). A root that is itself a mesh of its own
+// (the procedural debris boxes) has only its matrix to keep.
+function _sleep(c, r) {
+  if (r.isMesh && !r.userData.batched) { r.updateMatrixWorld(true); return; }
+  if (c._asleep) return;
+  c._asleep = [];
+  for (const o of r.children) if (o.visible) { o.visible = false; c._asleep.push(o); }
+}
+function _wake(c) {
+  for (const o of c._asleep) o.visible = true;
+  c._asleep = null;
 }
 
 const _carRoot = (c) => c.root;

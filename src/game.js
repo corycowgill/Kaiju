@@ -8868,6 +8868,11 @@ const IDLE_RENDER_MS = 66;
 // pedestrians stay individual), drawn batched (carBatch.js); items set per frame
 const _batchSets = [[null, (c) => c.root, 12, RP.carFar || 0], [null, (d) => d, 8], [null, (c) => c.root, 8, RP.civFar || 0]];
 const _viewFrustum = new THREE.Frustum(), _viewPM = new THREE.Matrix4();
+// The scene itself never moves. With matrixAutoUpdate on, three recomposes its matrix every frame
+// and takes that for a move: it then multiplies the world matrix of every object under it, all
+// 5,000-8,000, static tiles and the off-screen crowd (matrixWorldAutoUpdate off: carBatch.js)
+// included. Off, what did not move is left alone.
+scene.matrixAutoUpdate = false;
 const _loadingScreenEl = document.getElementById('loading-screen');
 let _lastIdleRender = -Infinity;
 requestAnimationFrame(tick);
