@@ -8,8 +8,6 @@
 // Transparent and skinned parts stay individual meshes (sort order;
 // per-mesh skeletons), and so does any part hidden by other code. Works for
 // any list of { root, dead } movers (cars; the phone-LOW box civilians).
-// The skinned pedestrians of a desktop crowd have a batch of their own: see
-// "Skinned crowds".
 import * as THREE from 'three';
 
 const _frustum = new THREE.Frustum();
@@ -19,9 +17,6 @@ const _camPos = new THREE.Vector3();
 const _batches = new Map(); // `${geometry.id}:${material.id}` -> { im, n }
 
 function _batchFor(part, root) {
-  // (the one it was in last frame, nearly always: no key built, no lookup)
-  const last = part._batch;
-  if (last && last.geometry === part.geometry && last.material === part.material && last.im && last.n < last.im.instanceMatrix.count && last.im.parent === root) return last;
   const key = part.geometry.id + ':' + part.material.id;
   let b = _batches.get(key);
   if (!b || b.n >= b.im.instanceMatrix.count) {
@@ -40,12 +35,11 @@ function _batchFor(part, root) {
       b.im.dispose();
       b.im = im;
     } else {
-      b = { im, n: 0, idle: 0, geometry: part.geometry, material: part.material };
+      b = { im, n: 0, idle: 0 };
       _batches.set(key, b);
     }
   }
   if (b.im.parent !== root) root.add(b.im);
-  part._batch = b;
   return b;
 }
 
@@ -79,7 +73,6 @@ const _parts = (c, r) => {
  *  cull=false (shader prewarm): batch every part, in view or not. */
 export function batchMovers(sets, root, camera, cull = true) {
   for (const b of _batches.values()) b.n = 0;
-  for (const w of _crowds.values()) w.n = 0;
   if (cull) {
     camera.updateMatrixWorld();
     _pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
@@ -105,7 +98,6 @@ export function batchMovers(sets, root, camera, cull = true) {
         }
         if (!_frustum.intersectsSphere(_sphere)) { _sleep(c, r); continue; }
       } else if (c._farHidden) _showFar(c);
-      if (c.crowd && _addToCrowd(c, r, root)) continue;
       if (c._asleep) _wake(c);
       r.updateMatrixWorld(true);
       for (const p of _parts(c, r)) {
@@ -127,21 +119,13 @@ export function batchMovers(sets, root, camera, cull = true) {
     else if (++b.idle >= 60) {
       b.im.removeFromParent();
       b.im.dispose();
-      b.im = null; // (a part that still points here asks again)
       _batches.delete(key);
       continue;
     }
     b.im.count = b.n;
     b.im.visible = b.n > 0 || !cull;
-    if (b.n) uploadFirst(b.im.instanceMatrix, b.n);
+    if (b.n) b.im.instanceMatrix.needsUpdate = true;
   }
-  for (const w of _crowds.values()) _showCrowd(w);
-}
-/** Upload a rewritten instance attribute's first n entries, not all it has room for. */
-export function uploadFirst(attr, n) {
-  attr.clearUpdateRanges();
-  attr.addUpdateRange(0, n * attr.itemSize);
-  attr.needsUpdate = true;
 }
 
 // Far movers: their batched parts just aren't added; the meshes drawn on
@@ -171,125 +155,6 @@ function _wake(c) {
   c._asleep = null;
 }
 
-// ---- Skinned crowds ----
-// A hundred pedestrians are clones of one rigged model: the same geometry, material and 24 bones, in
-// a hundred poses. One by one that is a draw, a bone texture upload and ~28 scene nodes' world
-// matrices each, every frame (47 of them in view in Tokyo: 0.5 ms of a 3.3 ms frame). A mover with
-// `crowd` set is drawn instead in one instanced draw for the lot: three's own skinning shader, over
-// one bone texture with a row for each. Bones are posed in the mover's own frame and its root's
-// matrix is the instance matrix, so a pose is worked out when its mixer has moved, not every frame
-// (far pedestrians: every fourth).
-const _crowds = new Map(); // `${geometry.id}:${material.id}` -> crowd
-const _chain = [];
-function _crowdFor(skin) {
-  const key = skin.geometry.id + ':' + skin.material.id;
-  let w = _crowds.get(key);
-  if (!w) {
-    const bones = skin.skeleton.bones.length, material = skin.material.clone();
-    w = { key, skin, bones, n: 0, im: null, rows: null, texs: new Map(), uniforms: { boneTexture: { value: null }, bindMatrix: { value: skin.bindMatrix.clone() }, bindMatrixInverse: { value: new THREE.Matrix4() } }, material };
-    material.defines = { ...material.defines, USE_SKINNING: '' }; // (three only sets it for a SkinnedMesh)
-    const src = skin.material;
-    material.onBeforeCompile = (shader, renderer) => {
-      src.onBeforeCompile(shader, renderer);
-      Object.assign(shader.uniforms, w.uniforms);
-      shader.vertexShader = shader.vertexShader.replace('#include <skinning_pars_vertex>',
-        THREE.ShaderChunk.skinning_pars_vertex.replace('int( i ) * 4', `( gl_InstanceID * ${bones} + int( i ) ) * 4`));
-    };
-    material.customProgramCacheKey = () => 'crowd' + bones + src.customProgramCacheKey();
-    _growCrowd(w, 64);
-    _crowds.set(key, w);
-  }
-  return w;
-}
-function _growCrowd(w, cap) {
-  const old = w.im, im = new THREE.InstancedMesh(w.skin.geometry, w.material, cap);
-  im.count = w.n;
-  im.frustumCulled = false; // only those in view are in it
-  im.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e4);
-  im.matrixAutoUpdate = false;
-  im.castShadow = false; im.receiveShadow = w.skin.receiveShadow;
-  im.raycast = () => {};
-  im.userData.carBatch = im.userData.crowdBatch = true;
-  im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  const rows = new Float32Array(cap * w.bones * 16);
-  if (old) {
-    im.instanceMatrix.array.set(old.instanceMatrix.array); rows.set(w.rows);
-    if (old.parent) old.parent.add(im);
-    old.removeFromParent(); old.dispose();
-    for (const t of w.texs.values()) t.dispose();
-    w.texs.clear();
-  }
-  w.im = im; w.rows = rows; w.cap = cap;
-  w.uniforms.boneTexture.value = _crowdTex(w, 16);
-}
-/** The bone texture of the first n rows' power of two: what a small crowd uploads is small. */
-function _crowdTex(w, n) {
-  let size = 16;
-  while (size < n) size *= 2;
-  let t = w.texs.get(size);
-  if (!t) w.texs.set(size, t = new THREE.DataTexture(w.rows.subarray(0, size * w.bones * 16), w.bones * 4, size, THREE.RGBAFormat, THREE.FloatType));
-  return t;
-}
-/** The crowd's mesh for items (built and shown in `parent` if it is not yet), for a shader prewarm
- *  that links what it finds in the scene. */
-export function stageCrowd(items, rootOf, parent) {
-  for (const c of items) {
-    const rig = c.crowd && _rigOf(c, rootOf(c));
-    if (!rig) continue;
-    const im = _crowdFor(rig.skin).im;
-    if (im.parent !== parent) parent.add(im);
-    return;
-  }
-}
-/** c's skinned mesh, and every node its bones hang from, parents first. False: not a crowd's. */
-function _rigOf(c, r) {
-  if (c._rig !== undefined) return c._rig;
-  const skins = [];
-  let others = 0;
-  r.traverse((o) => { if (o.isSkinnedMesh) skins.push(o); else if (o.isMesh) others++; });
-  const skin = skins[0];
-  if (skins.length !== 1 || others || Array.isArray(skin.material) || skin.material.transparent) return (c._rig = false);
-  const nodes = [], up = [], at = new Map();
-  const add = (o) => {
-    let i = at.get(o);
-    if (i === undefined) { const p = o.parent === r ? -1 : add(o.parent); at.set(o, i = nodes.length); nodes.push(o); up.push(p); }
-    return i;
-  };
-  const bones = skin.skeleton.bones.map(add);
-  return (c._rig = { skin, nodes, up, bones, posed: NaN, pose: new Float32Array(bones.length * 16) });
-}
-function _addToCrowd(c, r, root) {
-  const rig = _rigOf(c, r);
-  if (!rig) return false;
-  const { skin } = rig;
-  _sleep(c, r); // its own meshes and bones stay hidden, in view or not
-  if (rig.posed !== c.mixer.time) {
-    rig.posed = c.mixer.time;
-    const { nodes, up, bones, pose } = rig, inv = skin.skeleton.boneInverses;
-    for (let i = 0; i < nodes.length; i++) {
-      const o = nodes[i], m = _chain[i] || (_chain[i] = new THREE.Matrix4());
-      m.compose(o.position, o.quaternion, o.scale);
-      if (up[i] >= 0) m.premultiply(_chain[up[i]]);
-    }
-    for (let i = 0; i < bones.length; i++) _pm.multiplyMatrices(_chain[bones[i]], inv[i]).toArray(pose, i * 16);
-  }
-  r.updateMatrix();
-  if (r.parent === root) r.matrixWorld.copy(r.matrix); else r.matrixWorld.multiplyMatrices(r.parent.matrixWorld, r.matrix);
-  const w = _crowdFor(skin);
-  if (w.n === w.cap) _growCrowd(w, w.cap * 2);
-  if (w.im.parent !== root) root.add(w.im);
-  w.rows.set(rig.pose, w.n * w.bones * 16);
-  w.im.setMatrixAt(w.n++, r.matrixWorld);
-  return true;
-}
-function _showCrowd(w) {
-  w.im.count = w.n;
-  w.im.visible = w.n > 0;
-  if (!w.n) return;
-  uploadFirst(w.im.instanceMatrix, w.n);
-  (w.uniforms.boneTexture.value = _crowdTex(w, w.n)).needsUpdate = true;
-}
-
 const _carRoot = (c) => c.root;
 /** Cars only (the START shader prewarm's staged traffic). */
 export function batchCars(cars, root, camera, cull = true) { batchMovers([[cars, _carRoot]], root, camera, cull); }
@@ -300,8 +165,6 @@ export function resetMoverBatches() {
   for (const b of _batches.values()) {
     b.im.removeFromParent();
     b.im.dispose();
-    b.im = null;
   }
   _batches.clear();
-  for (const w of _crowds.values()) { w.im.removeFromParent(); w.n = w.im.count = 0; } // (its model and program are the next run's too)
 }

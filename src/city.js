@@ -23,7 +23,6 @@ import { setArenaSite } from './levels/chicago_arena.js';
 import { carveUniforms, carveCloneMat, carveDepthMat } from './wrestling/carve.js';
 import { originalMatrix, rememberBuilding } from './online/buildings.js';
 import { trimClips, hideBones } from './enemies.js';
-import { stageCrowd } from './carBatch.js';
 
 // Shared GLTFLoader instance — must be declared early because loadTreeTemplates()
 // and loadPedestrianTemplates() run at module-load time via top-level await in game.js.
@@ -3904,7 +3903,6 @@ export class Civilian {
       this.mixer = ped.mixer;
       this._actions = ped.actions;
       if (ped.actions.walk) { ped.actions.walk.play(); this._currentAnim = 'walk'; }
-      this.crowd = !isMobile; // drawn with the rest of the crowd (carBatch.js)
     } else {
       // Minimal procedural fallback (phone LOW: no pedestrian GLB). Every
       // fallback civilian shares one set of materials and boxes, so the
@@ -4034,11 +4032,6 @@ let _pedRiverMin = NaN, _pedRiverMax = NaN;
 let _pedCfg = null;
 
 export function spawnCivilians(scene, count, cityRadius) {
-  const arr = _spawnCivilians(scene, count, cityRadius);
-  stageCrowd(arr, (c) => c.root, scene);
-  return arr;
-}
-function _spawnCivilians(scene, count, cityRadius) {
   const arr = [];
   if (_pedCfg) {
     for (let i = 0; i < count; i++) {
