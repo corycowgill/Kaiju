@@ -17,6 +17,9 @@ const _camPos = new THREE.Vector3();
 const _batches = new Map(); // `${geometry.id}:${material.id}` -> { im, n }
 
 function _batchFor(part, root) {
+  // (the one it was in last frame, nearly always: no key built, no lookup)
+  const last = part._batch;
+  if (last && last.geometry === part.geometry && last.material === part.material && last.im && last.n < last.im.instanceMatrix.count && last.im.parent === root) return last;
   const key = part.geometry.id + ':' + part.material.id;
   let b = _batches.get(key);
   if (!b || b.n >= b.im.instanceMatrix.count) {
@@ -35,11 +38,12 @@ function _batchFor(part, root) {
       b.im.dispose();
       b.im = im;
     } else {
-      b = { im, n: 0, idle: 0 };
+      b = { im, n: 0, idle: 0, geometry: part.geometry, material: part.material };
       _batches.set(key, b);
     }
   }
   if (b.im.parent !== root) root.add(b.im);
+  part._batch = b;
   return b;
 }
 
@@ -119,13 +123,20 @@ export function batchMovers(sets, root, camera, cull = true) {
     else if (++b.idle >= 60) {
       b.im.removeFromParent();
       b.im.dispose();
+      b.im = null; // (a part that still points here asks again)
       _batches.delete(key);
       continue;
     }
     b.im.count = b.n;
     b.im.visible = b.n > 0 || !cull;
-    if (b.n) b.im.instanceMatrix.needsUpdate = true;
+    if (b.n) uploadFirst(b.im.instanceMatrix, b.n);
   }
+}
+/** Upload a rewritten instance attribute's first n entries, not all it has room for. */
+export function uploadFirst(attr, n) {
+  attr.clearUpdateRanges();
+  attr.addUpdateRange(0, n * attr.itemSize);
+  attr.needsUpdate = true;
 }
 
 // Far movers: their batched parts just aren't added; the meshes drawn on
@@ -165,6 +176,7 @@ export function resetMoverBatches() {
   for (const b of _batches.values()) {
     b.im.removeFromParent();
     b.im.dispose();
+    b.im = null;
   }
   _batches.clear();
 }
