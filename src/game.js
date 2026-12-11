@@ -35,7 +35,7 @@ import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, 
 import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
-import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, updateKaijuPowers, resetKaijuPowers } from './kaijuPowers.js';
+import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, updateKaijuPowers, resetKaijuPowers, stagePowerDecals } from './kaijuPowers.js';
 import { releasePowerPart, warmPowerPool } from './powerVfx.js';
 import { bindWater, wadeSpeedMult, wadeSink, updateWading, footfall as waterFootfall, impact as waterImpact, boatSunk, waterDepth } from './waterPlay.js';
 import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady } from './vfx.js';
@@ -948,10 +948,8 @@ function makeTracer(profile, origin, dir) {
 const TRACER_MAX = 320;
 let _tracerCores = null, _tracerTrails = null;
 const _trM = new THREE.Matrix4(), _trS = new THREE.Vector3(), _trT = new THREE.Matrix4();
-function _flushTracers() {
-  const n = world.shells.length + state.artyShells.length;
+function _makeTracers() {
   if (!_tracerCores) {
-    if (!n) return;
     _tracerCores = new THREE.InstancedMesh(SHARED_SHELL_GEOM, new THREE.MeshBasicMaterial({ color: 0xffffff }), TRACER_MAX);
     _tracerTrails = new THREE.InstancedMesh(SHARED_TRAIL_GEOM, _trailMat(0xffffff), TRACER_MAX);
     _tracerTrails.renderOrder = 3;
@@ -961,6 +959,14 @@ function _flushTracers() {
       im.setColorAt(0, _tracerWhite); im.instanceColor.setUsage(THREE.DynamicDrawUsage);
       im.count = 0;
     }
+  }
+  return [_tracerCores, _tracerTrails];
+}
+function _flushTracers() {
+  const n = world.shells.length + state.artyShells.length;
+  if (!_tracerCores) {
+    if (!n) return;
+    _makeTracers();
   }
   // (a restart tears the scene down: back in on the next shot)
   if (n && !_tracerCores.parent) scene.add(_tracerCores, _tracerTrails);
@@ -3259,7 +3265,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   // every batch) and the rubble pools (city.js stageDestruction). The first
   // collapse of a run linked their instanced variants and made their buffers.
   let destr = null;
-  try { destr = stageDestruction(stage); } catch (e) { warnOnce('prewarm|debris', '[prewarm] debris not prewarmed:', e); }
+  try { destr = stageDestruction(stage, scene, world.buildings); } catch (e) { warnOnce('prewarm|debris', '[prewarm] debris not prewarmed:', e); }
   for (const t of ['hp', 'rage', 'score']) stage.add(new Pickup(t, 0, 0, 0).root); // the first building's drop
   // ...the artillery shell, its ground marker and the air-strike ring (made when the first one is
   // fired: their unlit transparent double-sided variant linked mid-run, measured by the up-front
@@ -3281,6 +3287,13 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
       }
     }
   }
+  // ...and what a Havoc run makes when it first needs it: every tracer in the air (two instanced
+  // draws), the elites' and command tanks' markers, the gold lines and rings of their orders, the
+  // bounty's beam. Their unlit variants were linked on the frame of the first shot / wave 3 / bounty.
+  const lent = [..._makeTracers(), _cmdLinkMesh(), _bountyBeamMesh()];
+  for (const o of lent) { o.visible = true; stage.add(o); }
+  for (const m of [ELITE_MAT, CMD_MAT]) stage.add(new THREE.Mesh(ELITE_GEOM, m));
+  stage.add(new THREE.Mesh(CMD_RING_GEOM, _cmdRingMat()));
   try { batchMovers([[spawnCars(stage, 16, 10, 40).concat(destr ? destr.cars : []), (c) => c.root], [destr ? destr.debris : null, (d) => d]], stage, camera, false); } catch (e) { warnOnce('prewarm|cars', '[prewarm] car spawn failed:', e); }
   try { spawnCivilians(stage, 2, 10); } catch (e) { warnOnce('prewarm|civs', '[prewarm] civilian spawn failed:', e); }
   // Gameplay set first: kaiju + enemies, and the whole scene (the GLB
@@ -3305,6 +3318,11 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
     for (const g of _stageVfx()) _vfxStaged.add(g);
     _vfxLinked = fxLink = _linkAsync(_vfxStaged);
   }
+  // ...the marks the powers leave on the street (after the sheets: each needs its pattern)
+  const marks = new THREE.Group();
+  stagePowerDecals(marks, [state.monsterCfg, _rivalCache && _rivalCache.cfg]);
+  const marksLink = _linkAsync(marks);
+  stage.add(marks);
   // ...and the shadow pass's depth variants of all of it. That pass draws
   // with the scene's lights but a null scene, so no fog in their keys.
   const fog = scene.fog;
@@ -3312,7 +3330,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   const depth = _linkAsync(_depthStandIns([scene, stage, kaijuRoot, rivalRoot].filter(Boolean)));
   scene.fog = fog;
   let finished = false;
-  const all = Promise.all([run, city, fxLink, depth]).then(() => { finished = true; });
+  const all = Promise.all([run, city, fxLink, marksLink, depth]).then(() => { finished = true; });
   while (!finished && performance.now() - t0 < 60000) {
     if (onProgress) {
       const progs = renderer.info.programs;
@@ -3390,7 +3408,8 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
     _vfxWarmLevel = world.level;
   }
   if (destr) destr.release();
-  resetKaijuPowers(); // (the staged powers: their parts into the pool)
+  for (const o of lent) o.removeFromParent(); // (each goes into the scene when it is first used)
+  resetKaijuPowers(); // (the staged powers: their parts into the pool; the marks away)
   // ...topped up to a run's worth of simultaneous effects and drawn once (no buffers made in play)
   try { warmPowerPool(renderer, camera, scene.fog, isMobile ? 4 : 8, isMobile ? 24 : 80); } catch (e) { warnOnce('prewarm|pool', '[prewarm] power pool not warmed:', e && e.message); }
   if (kaijuRoot) stage.remove(kaijuRoot);
@@ -8316,6 +8335,14 @@ function _bountyClear() {
   const chip = document.getElementById('bounty-chip');
   if (chip) chip.hidden = true;
 }
+function _bountyBeamMesh() {
+  if (!_bountyBeam) {
+    _bountyBeam = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 600, 10, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xffd24a, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    _bountyBeam.frustumCulled = false;
+  }
+  return _bountyBeam;
+}
 function _bountyStart() {
   const run = state.run, kp = state.kaiju.root.position;
   run.bountyTried = true;
@@ -8334,12 +8361,7 @@ function _bountyStart() {
   cands.sort((x, y) => x.rank - y.rank);
   const c = cands[Math.floor(Math.random() * Math.min(5, cands.length))];
   run.bounty = { target: c.b, name: c.name, t: 26 + c.d / 9, total: 26 + c.d / 9 };
-  if (!_bountyBeam) {
-    _bountyBeam = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 600, 10, 1, true),
-      new THREE.MeshBasicMaterial({ color: 0xffd24a, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
-    _bountyBeam.frustumCulled = false;
-  }
-  _bountyBeam.position.set(c.b.group.position.x, 300, c.b.group.position.z);
+  _bountyBeamMesh().position.set(c.b.group.position.x, 300, c.b.group.position.z);
   scene.add(_bountyBeam);
   havocCallout('BOUNTY', c.name.toUpperCase());
   toast(`BOUNTY · ${c.name.toUpperCase()} · FOLLOW THE BEAM`, 'good');

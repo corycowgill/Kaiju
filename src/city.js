@@ -1560,12 +1560,33 @@ const _fAx = new THREE.Vector3(), _fV = new THREE.Vector3(), _fS = new THREE.Vec
 const _FBIG = 1e5;
 const _FALL_TOPPLE = 0.45;                       // of slender towers go over sideways rather than straight down
 const _FALL_CORES = isMobile ? 260 : 3000;        // boxes of blocks' insides at once (one instanced mesh: one draw)
-let _core = null;   // { im, free: [slot, ...], scene }
+let _core = null;   // { im, free: [slot, ...], scene, hi: one past the highest slot ever in use }
 /** The inside of a block: a box of bare floors and columns, a little within the walls, so a
  *  block lying in the street is solid and not a shell to see through. All of them are one
  *  instanced mesh. Returns a slot, or -1 when they are all out. */
 function _coreSlot(world) {
-  if (_core && _core.scene !== world.scene) _dropCores();
+  _makeCores(world.scene);
+  if (!_core.free.length) return -1;
+  const slot = _core.free.pop();
+  if (slot >= _core.hi) _core.im.count = _core.hi = slot + 1;
+  _core.im.visible = true;
+  return slot;
+}
+/** A slot's box is gone. The last one out takes the mesh with it: nothing to draw until the next. */
+function _freeCore(slot) {
+  _core.im.setMatrixAt(slot, _zeroMatrix);
+  _core.free.push(slot);
+  if (_core.free.length >= _FALL_CORES) { _core.im.count = _core.hi = 0; _core.im.visible = false; }
+}
+/** Some slots' matrices changed: only the part of the buffer ever in use goes up (a falling tower
+ *  moves its boxes every frame, and the whole of it is 190 KB). */
+function _coresMoved() {
+  const a = _core.im.instanceMatrix;
+  a.clearUpdateRanges(); a.addUpdateRange(0, _core.hi * 16);
+  a.needsUpdate = true;
+}
+function _makeCores(scene) {
+  if (_core && _core.scene !== scene) _dropCores();
   if (!_core) {
     const W = 16, H = 64, px = new Uint8Array(W * H * 4);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -1579,10 +1600,10 @@ function _coreSlot(world) {
     const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ map }), _FALL_CORES);
     for (let i = 0; i < _FALL_CORES; i++) { im.setMatrixAt(i, _zeroMatrix); im.setColorAt(i, _coreWhite); }
     im.frustumCulled = false; im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = true; im.userData.fallCore = true;
-    world.scene.add(im);
-    _core = { im, free: Array.from({ length: _FALL_CORES }, (_, i) => _FALL_CORES - 1 - i), scene: world.scene };
+    im.count = 0; im.visible = false;
+    scene.add(im);
+    _core = { im, free: Array.from({ length: _FALL_CORES }, (_, i) => _FALL_CORES - 1 - i), scene, hi: 0 };
   }
-  return _core.free.length ? _core.free.pop() : -1;
 }
 const _coreWhite = new THREE.Color(1, 1, 1), _coreCol = new THREE.Color();
 function _dropCores() {
@@ -1605,6 +1626,17 @@ function _nearTris(near) {
   let o = 0;
   for (const s of near) {
     const g = s.im.geometry, pos = g.attributes.position, ix = g.index, cnt = ix ? ix.count : pos.count;
+    if (ix && pos.count <= cnt) {
+      // (each vertex once: an ultimate asks this of a dozen buildings in one frame)
+      if (_ntV.length < pos.count * 3) _ntV = new Float32Array(pos.count * 3);
+      for (let i = 0, v = 0; i < pos.count; i++) {
+        _fV.fromBufferAttribute(pos, i).applyMatrix4(s.m0);
+        _ntV[v++] = _fV.x; _ntV[v++] = _fV.y; _ntV[v++] = _fV.z;
+      }
+      const ia = ix.array;
+      for (let i = 0; i < cnt; i++) { const v = ia[i] * 3; out[o++] = _ntV[v]; out[o++] = _ntV[v + 1]; out[o++] = _ntV[v + 2]; }
+      continue;
+    }
     for (let i = 0; i < cnt; i++) {
       _fV.fromBufferAttribute(pos, ix ? ix.getX(i) : i).applyMatrix4(s.m0);
       out[o++] = _fV.x; out[o++] = _fV.y; out[o++] = _fV.z;
@@ -1612,6 +1644,7 @@ function _nearTris(near) {
   }
   return out;
 }
+let _ntV = new Float32Array(0);
 /** Where the line z = c (alongX) or x = c crosses the outline: the places along it, in order. */
 function _crossings(segs, alongX, c) {
   const out = [];
@@ -1949,7 +1982,7 @@ function _moveBlocks(world, f, band, dt, sink) {
     _fM2.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y - (k.keep ? Math.min(sink, k.keepSink) : sink), k.p.z);
     _fM2.multiply(k.A);
     for (const im of k.meshes) { im.matrix.copy(_fM2); im.matrixWorld.copy(_fM2); }
-    if (k.cores.length && _core) { for (const c of k.cores) _core.im.setMatrixAt(c.slot, _fM.multiplyMatrices(_fM2, c.C0)); _core.im.instanceMatrix.needsUpdate = true; }
+    if (k.cores.length && _core) { for (const c of k.cores) _core.im.setMatrixAt(c.slot, _fM.multiplyMatrices(_fM2, c.C0)); _coresMoved(); }
   }
 }
 // ---- Damage that shows before the fall. A building does not stand whole until the moment it
@@ -2054,7 +2087,7 @@ function _damageHole(world, b, hit) {
     if (slot < 0) break;
     _core.im.setMatrixAt(slot, _fM.makeTranslation((xa + xb) / 2, (lo[1] + hiB[1]) / 2, (rows[r + 2] + rows[r + 3]) / 2).multiply(_fM2.makeScale(xb - xa, hiB[1] - lo[1], rows[r + 3] - rows[r + 2])));
     _core.im.setColorAt(slot, tint);
-    _core.im.instanceColor.needsUpdate = true; _core.im.instanceMatrix.needsUpdate = true;
+    _core.im.instanceColor.needsUpdate = true; _coresMoved();
     d.fill.push(slot);
   }
   // The blow: sparks and a puff from the wall; a hole a falling tower made, and some others, catch fire
@@ -2078,7 +2111,7 @@ function _dropDamage(b, restore) {
   if (i >= 0) _dmgs.splice(i, 1);
   for (const im of d.meshes) { im.parent && im.parent.remove(im); im.material.dispose(); im.dispose(); _dmgMeshes--; }
   if (d.depth) d.depth.dispose();
-  if (_core && d.fill.length) { for (const slot of d.fill) { _core.im.setMatrixAt(slot, _zeroMatrix); _core.free.push(slot); } _core.im.instanceMatrix.needsUpdate = true; }
+  if (_core && d.fill.length) { for (const slot of d.fill) _freeCore(slot); _coresMoved(); }
   for (let k = _fires.length - 1; k >= 0; k--) if (_fires[k].owner === d) _fires.splice(k, 1);
   if (restore) for (const s of d.slots) { s.im.setMatrixAt(s.idx, s.m0); s.im.instanceMatrix.needsUpdate = true; }
 }
@@ -2111,10 +2144,9 @@ function _dropFires() {
   if (_fireIM) { _fireIM.parent && _fireIM.parent.remove(_fireIM); _fireIM.geometry.dispose(); _fireIM.material.dispose(); _fireIM.dispose(); _fireIM = null; }
 }
 const _fireOuter = new THREE.Color(1.0, 0.36, 0.06), _fireInner = new THREE.Color(1.0, 0.78, 0.25);
-function _updateFires(world, now) {
-  if (!_fires.length && !_fireIM) return;
-  if (_fireIM && _fireIM.parent !== world.scene) _dropFiresMesh();
-  if (!_fireIM && world.scene) {
+function _makeFires(scene) {
+  if (_fireIM && _fireIM.parent !== scene) _dropFiresMesh();
+  if (!_fireIM && scene) {
     const geo = new THREE.ConeGeometry(0.5, 1, 8, 5, true);
     geo.translate(0, 0.5, 0);
     // A flame, not a cone: pale and solid at the foot, its colour and then nothing toward the
@@ -2157,11 +2189,17 @@ function _updateFires(world, now) {
     });
     _fireIM = new THREE.InstancedMesh(geo, mat, _FIRE_MAX * 2);
     for (let i = 0; i < _FIRE_MAX * 2; i++) { _fireIM.setMatrixAt(i, _zeroMatrix); _fireIM.setColorAt(i, i & 1 ? _fireInner : _fireOuter); }
-    _fireIM.frustumCulled = false; _fireIM.matrixAutoUpdate = false; _fireIM.castShadow = false; _fireIM.receiveShadow = false; _fireIM.renderOrder = 5; _fireIM.userData.fallFire = true;
-    world.scene.add(_fireIM);
+    _fireIM.frustumCulled = false; _fireIM.matrixAutoUpdate = false; _fireIM.castShadow = false; _fireIM.receiveShadow = false; _fireIM.renderOrder = 5; _fireIM.userData.fallFire = true; _fireIM.visible = false;
+    scene.add(_fireIM);
   }
+}
+function _updateFires(world, now) {
+  if (!_fires.length && !(_fireIM && _fireIM.visible)) return;
+  _makeFires(world.scene);
   if (!_fireIM) return;
   for (let i = _fires.length - 1; i >= 0; i--) if (now >= _fires[i].t1 || now < _fires[i].t0 - 0.01) _fires.splice(i, 1);
+  _fireIM.visible = _fires.length > 0;
+  if (!_fires.length) return;
   for (let i = 0; i < _FIRE_MAX; i++) {
     const f = _fires[i];
     if (!f) { _fireIM.setMatrixAt(i * 2, _zeroMatrix); _fireIM.setMatrixAt(i * 2 + 1, _zeroMatrix); continue; }
@@ -2229,7 +2267,7 @@ const _wreckOff = carveUniforms();
 _wreckOff.uCarveMode.value = 3; _wreckOff.uCarveGlow.value = 0.7;   // (the tear shader's wreckage look: sooted, greyed, a few embers)
 // Burnt ground under a wreck: a dark stain, soft at its edge (all of them one instanced mesh)
 let _scorch = null;   // { im, free, scene }
-function _scorchAt(scene, x, z, r) {
+function _makeScorches(scene) {
   if (_scorch && _scorch.scene !== scene) _dropScorch();
   if (!_scorch) {
     const W = 32, px = new Uint8Array(W * W * 4);
@@ -2245,11 +2283,15 @@ function _scorchAt(scene, x, z, r) {
     const cap = _WRECK_MAX + 6;
     const im = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3, fog: true }), cap);
     for (let i = 0; i < cap; i++) im.setMatrixAt(i, _zeroMatrix);
-    im.frustumCulled = false; im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = false; im.renderOrder = 1; im.userData.fallScorch = true;
+    im.frustumCulled = false; im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = false; im.renderOrder = 1; im.userData.fallScorch = true; im.visible = false;
     scene.add(im);
     _scorch = { im, free: Array.from({ length: cap }, (_, i) => cap - 1 - i), scene };
   }
+}
+function _scorchAt(scene, x, z, r) {
+  _makeScorches(scene);
   if (!_scorch.free.length) return -1;
+  _scorch.im.visible = true;
   const slot = _scorch.free.pop();
   _scorch.im.setMatrixAt(slot, _fM.makeTranslation(x, 0.07 + slot * 0.002, z).multiply(_fM2.makeRotationY(rand(0, 6.28))).multiply(_fM2.makeScale(r * rand(0.9, 1.15), 1, r * rand(0.9, 1.15))));
   _scorch.im.instanceMatrix.needsUpdate = true;
@@ -2271,7 +2313,7 @@ const _bakes = [];   // { f, keep, gen }: wreckage being merged, a few milliseco
 function _freeBlock(k) {
   for (const im of k.meshes) { im.parent && im.parent.remove(im); im.material.dispose(); im.dispose(); _fallMeshes--; }
   k.meshes.length = 0;
-  if (_core && k.cores.length) { for (const c of k.cores) { _core.im.setMatrixAt(c.slot, _zeroMatrix); _core.free.push(c.slot); } _core.im.instanceMatrix.needsUpdate = true; }
+  if (_core && k.cores.length) { for (const c of k.cores) _freeCore(c.slot); _coresMoved(); }
   k.cores.length = 0;
 }
 /** The kept blocks of f become its wreckage. A generator: it yields between slices of the work
@@ -2370,7 +2412,7 @@ function* _bakeWreck(f, keep) {
     if (rec.meshes.length && _core) {
       _wX.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y - k.keepSink, k.p.z).multiply(k.A);
       for (const c of k.cores) { const m = new THREE.Matrix4().multiplyMatrices(_wX, c.C0); _core.im.setMatrixAt(c.slot, m); rec.cores.push({ slot: c.slot, m }); }
-      _core.im.instanceMatrix.needsUpdate = true;
+      _coresMoved();
       k.cores.length = 0;
     }
     _freeBlock(k);
@@ -2409,12 +2451,12 @@ function _updateWrecks(now) {
     if (u >= 1 || u < 0) { _dropWreck(w); _wrecks.splice(i, 1); continue; }
     _fM.makeTranslation(0, -u * u * 9, 0);
     for (const im of w.meshes) { im.matrix.copy(_fM); im.matrixWorld.copy(_fM); }
-    if (_core && w.cores.length) { for (const c of w.cores) _core.im.setMatrixAt(c.slot, _fM2.multiplyMatrices(_fM, c.m)); _core.im.instanceMatrix.needsUpdate = true; }
+    if (_core && w.cores.length) { for (const c of w.cores) _core.im.setMatrixAt(c.slot, _fM2.multiplyMatrices(_fM, c.m)); _coresMoved(); }
   }
 }
 function _dropWreck(rec) {
   for (const im of rec.meshes) { im.parent && im.parent.remove(im); im.geometry.dispose(); im.dispose(); }
-  if (_core && rec.cores.length) { for (const c of rec.cores) { _core.im.setMatrixAt(c.slot, _zeroMatrix); _core.free.push(c.slot); } _core.im.instanceMatrix.needsUpdate = true; }
+  if (_core && rec.cores.length) { for (const c of rec.cores) _freeCore(c.slot); _coresMoved(); }
   if (_scorch && rec.scorch >= 0) { _scorch.im.setMatrixAt(rec.scorch, _zeroMatrix); _scorch.im.instanceMatrix.needsUpdate = true; _scorch.free.push(rec.scorch); rec.scorch = -1; }
 }
 function _endFall(f, inScene = true) {
@@ -2462,7 +2504,56 @@ function _resetFalls() {
   for (const rec of _wrecks) _dropWreck(rec);
   _wrecks.length = 0; _dropCores(); _dropFires(); _dropScorch();
   for (const m of _wreckMats.values()) m.dispose();
-  _wreckMats.clear();
+  _wreckMats.clear(); _dropStaged();
+}
+
+// ---- The falls' shaders, behind the loading screen (stageDestruction, below).
+// A building coming down is drawn with materials nothing standing in the city has: its
+// bands and blocks (a clone of the building's own material, which may not keep all of its
+// program's options), a damaged building's walls drawn from both sides, the wreckage's
+// vertex colours, the insides, the flames, the burnt ground, and the shadows of all that.
+// Each was first met by the driver on the frame the first such building was hit: 100-320 ms
+// a program on ANGLE/D3D11 (measured, RTX 4060), up to four times a run in Tokyo. So one of
+// each is drawn in the warm frame, made from the materials the buildings of THIS city have,
+// with the geometry they will have in play (the driver builds a vertex shader per attribute
+// layout). The materials are kept for as long as the city stands: a program whose last
+// material is disposed is deleted, and the damaged walls' one was linked again for every
+// building hit after the last damaged one had fallen.
+let _stagedMats = [];
+/** Stages them; returns what to call once the warm frame is drawn. */
+function _stageFalls(stage, scene, buildings) {
+  _dropStaged();
+  _makeCores(scene); _makeFires(scene); _makeScorches(scene);   // (in the scene for good, hidden until there is something in them)
+  const ims = [], U = carveUniforms(), seen = new Set();
+  const wreckG = new THREE.BufferGeometry();   // (as _bakeWreck makes them)
+  for (const [k, n] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) wreckG.setAttribute(k, new THREE.Float32BufferAttribute(new Float32Array(3 * n), n));
+  const add = (geo, mat, m0, cast, recv) => {
+    const im = new THREE.InstancedMesh(geo, mat, 1);
+    im.setMatrixAt(0, m0);
+    im.matrixAutoUpdate = false; im.frustumCulled = false; im.castShadow = cast; im.receiveShadow = recv;
+    if (cast) _stagedMats.push(im.customDepthMaterial = carveDepthMat(U));
+    _stagedMats.push(mat); ims.push(im); stage.add(im);
+  };
+  for (const b of buildings) for (const s of b._glbSlots || []) {
+    const { material: mat, geometry: g } = s.im;
+    if (s.im.userData.lodFar || !mat || Array.isArray(mat)) continue;
+    let key = mat.uuid;
+    for (const k in g.attributes) { const a = g.attributes[k]; key += `|${k}${a.itemSize}${a.array.constructor.name}${a.normalized}`; }
+    if (seen.has(key)) continue;
+    const m0 = new THREE.Matrix4();
+    s.im.getMatrixAt(s.idx, m0);
+    if (!seen.has(mat)) add(wreckG, _wreckMat(mat), m0, false, s.im.receiveShadow);
+    seen.add(key); seen.add(mat);
+    add(g, carveCloneMat(mat, U), m0, s.im.castShadow, s.im.receiveShadow);
+    const both = carveCloneMat(mat, U);
+    both.side = THREE.DoubleSide;
+    add(g, both, m0, s.im.castShadow, s.im.receiveShadow);
+  }
+  return () => { for (const im of ims) { im.removeFromParent(); im.dispose(); } wreckG.dispose(); };
+}
+function _dropStaged() {
+  for (const m of _stagedMats) m.dispose();
+  _stagedMats = [];
 }
 
 // --------------- GLB building system ---------------
@@ -2816,9 +2907,10 @@ export function cullRubble(camera, all = false) {
  *  (drawn through carBatch: the caller batches the returned `debris`), every
  *  rubble pool with one (zero-sized) instance, and on the procedural tier the
  *  box chunk and box rubble. The first collapse of a run used to create these
- *  buffers and link the instanced variants on its own frame. Call release()
- *  after the warm frame. */
-export function stageDestruction(stage) {
+ *  buffers and link the instanced variants on its own frame. Also every
+ *  material the falls of this city's buildings are drawn with (_stageFalls).
+ *  Call release() after the warm frame. */
+export function stageDestruction(stage, scene = null, buildings = null) {
   const debris = [], ims = [], cars = [];
   // Every vehicle model of the level, near and far (LOD1) geometry: traffic is a
   // weighted random pick, so a handful of staged cars missed the rare models,
@@ -2845,9 +2937,12 @@ export function stageDestruction(stage) {
     _placeBoxRubble(stage, c, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     ims.push(_boxRubble.im);
   }
+  // (phones link these when they come, as before: their loading stays as short as it was)
+  const unstage = scene && buildings && !isMobile ? _stageFalls(stage, scene, buildings) : null;
   return {
     debris, cars,
     release() {
+      if (unstage) unstage();
       for (const d of debris) if (d.parent) d.parent.remove(d);
       // Off the stage with nothing in them: the first real piece re-adds each to the scene
       for (const im of ims) { im.count = 0; if (im.parent) im.parent.remove(im); }

@@ -1267,8 +1267,20 @@ function _tickDecal(d, dt) {
   u.stainOp.value = D.op * Math.min(1, 0.55 + 0.45 * d.strength) * out;
   u.time.value = d.age;
 }
+/** Shader prewarm (game.js _prewarmShaders): every pooled mark, drawn on `stage` in the warm
+ *  frame in this run's kaiju's own pattern; resetKaijuPowers puts them away again. (The first
+ *  mark of a run linked the program on its own frame, and each of the first few made a grid.) */
+export function stagePowerDecals(stage, cfgs) {
+  for (const cfg of cfgs) {
+    const D = cfg && DECALS[cfg.variant], map = D && flipTexture(`power_decal_${D.tex}`);
+    if (!map) continue;
+    while (_decals.length < MAX_DECALS) _decals.push({ mesh: _decalMesh(), on: false });
+    for (const d of _decals) { d.mesh.material.uniforms.map.value = map; d.mesh.visible = true; stage.add(d.mesh); }
+    return;   // (one program for all of them)
+  }
+}
 function _dropDecals() {
-  for (const d of _decals) { d.on = false; d.mesh.visible = false; d.mesh.parent && d.mesh.parent.remove(d.mesh); }
+  for (const d of _decals) { d.on = false; d.mesh.visible = false; d.mesh.frustumCulled = true; d.mesh.parent && d.mesh.parent.remove(d.mesh); }
 }
 /** The live ground marks (tests, QA). */
 export function livePowerDecals() { return _decals.filter((d) => d.on); }
