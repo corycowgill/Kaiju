@@ -97,18 +97,32 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
   '.webm': 'video/webm', '.woff2': 'font/woff2', '.bin': 'application/octet-stream' };
 // (cross-origin isolated: performance.now at 5 us instead of 100 us)
 const ISO = { 'cross-origin-opener-policy': 'same-origin', 'cross-origin-embedder-policy': 'credentialless', 'cross-origin-resource-policy': 'cross-origin', 'cache-control': 'no-store' };
+const warnedRewrite = new Set();
 const server = http.createServer((rq, res) => {
   const p = decodeURIComponent(new URL(rq.url, 'http://x').pathname);
   const file = path.join(REPO, p === '/' ? 'index.html' : p);
   if (!file.startsWith(REPO)) { res.writeHead(403); res.end(); return; }
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404, ISO); res.end(); return; }
-    // (car and debris models are listed in the order their downloads finish, and the game picks them by a random
-    // index: put in URL order, or two runs of one build drive different traffic)
+    // (car, tree and debris models are listed in the order their downloads finish, and the game picks them by a
+    // random index, parked cars and street trees already while the city is built: kept in URL order after every
+    // load, or one extra module file in a build moves which model stands where)
     if (/[\\/]src[\\/]city\.js$/.test(file)) {
-      const src = fs.readFileSync(file, 'utf8'), out = src.replace('export function spawnCars(', `const __byUrl = (a) => a.sort((x, y) => (x.__url < y.__url ? -1 : x.__url > y.__url ? 1 : 0));
-export function spawnCars(`).replace(/(export function spawnCars\([^{]*\{)/, '$1 __byUrl(_carTemplates); __byUrl(_debrisTemplates); __byUrl(_treeTemplates);')
-        .replace('_carTemplates.push({', '_carTemplates.push({ __url: def.url,').replace('_treeTemplates.push({ scene: s,', '_treeTemplates.push({ __url: url, scene: s,').replace('_debrisTemplates.push({', '_debrisTemplates.push({ __url: url,');
+      let out = fs.readFileSync(file, 'utf8');
+      const edits = [
+        ['export function spawnCars(', 'const __byUrl = (a) => a.sort((x, y) => (x.__url < y.__url ? -1 : x.__url > y.__url ? 1 : 0));\nexport function spawnCars('],
+        ['_carTemplates.push({', '_carTemplates.push({ __url: def.url,'],
+        ['if (onProgress) onProgress(idx + 1, list.length, def.url', '__byUrl(_carTemplates); if (onProgress) onProgress(idx + 1, list.length, def.url'],
+        ['_treeTemplates.push({ scene: s,', '__byUrl(_treeTemplates.push({ __url: url, scene: s,'],
+        ['_debrisTemplates.push({', '__byUrl(_debrisTemplates.push({ __url: url,'],
+      ];
+      for (const [from, to] of edits) {
+        if (!out.includes(from)) { if (!warnedRewrite.has(from)) { warnedRewrite.add(from); console.log(`!! perf_bench: city.js no longer contains "${from}": runs may not be deterministic`); } continue; }
+        out = out.replace(from, to);
+      }
+      // (the two push() calls wrapped above: close them and sort)
+      out = out.replace(/__byUrl\(_treeTemplates\.push\((\{[^;]*?\})\);/, '_treeTemplates.push($1); __byUrl(_treeTemplates);')
+        .replace(/__byUrl\(_debrisTemplates\.push\((\{[^;]*?\})\);/, '_debrisTemplates.push($1); __byUrl(_debrisTemplates);');
       res.writeHead(200, { ...ISO, 'content-type': MIME['.js'] }); res.end(out); return;
     }
     res.writeHead(200, { ...ISO, 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'content-length': st.size });
