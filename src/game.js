@@ -34,6 +34,7 @@ import audio from './audio.js';
 import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps } from './assetCache.js';
 import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, setQualityAndReload } from './quality.js';
 import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
+import { cutLightCost, installFastDraw } from './renderPerf.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, updateKaijuPowers, resetKaijuPowers, stagePowerDecals } from './kaijuPowers.js';
@@ -67,7 +68,8 @@ import { SEATTLE_LOOK } from './levels/seattleLook.js';
 import { SF_LOOK } from './levels/sfLook.js';
 import { TOKYO_LOOK } from './levels/tokyoLook.js';
 import { padFamily, setPadFamily, onPadFamily, padName } from './padGlyphs.js';
-import { initLook, bindLook, setLookLevel, updateLook, buildLookMap, tagLookScene, styleKaiju, makeLookSky, resetLookClock, lookSunDir, lookSunUp, withLookEnvSky, setLookDip, setKaijuGlow } from './look.js';
+import { cullFestivalCrowd } from './levels/festivalPeople.js';
+import { lookData, initLook, bindLook, setLookLevel, updateLook, buildLookMap, tagLookScene, styleKaiju, makeLookSky, resetLookClock, lookSunDir, lookSunUp, withLookEnvSky, setLookDip, setKaijuGlow } from './look.js';
 i18n.bindStorage(playerStorage);
 installLocalizationDOM(i18n);
 let localMatch = null;
@@ -290,6 +292,7 @@ try {
     '<h2>WebGL Not Available</h2><p>This game requires WebGL support.</p></div>';
   throw e;
 }
+const _fastDraw = installFastDraw(renderer, lookData);
 const QUALITY_PR = RP.pr;
 // Current (possibly dynamically lowered) pixel ratio; see _dynResTick.
 let _curPR = Math.min(window.devicePixelRatio, QUALITY_PR);
@@ -312,6 +315,7 @@ game.appendChild(renderer.domElement);
 // The shared look layer (look.js) patches three's shader chunks: before any
 // material compiles. Phone LOW runs it without the city map; tiers without a
 // shadow map get the kaiju's shadows analytically.
+cutLightCost();
 initLook({
   q: isMobile ? (Q_LOW ? 0 : 1) : (Q_HIGH ? 2 : 1),
   blob: !RP.shadows,
@@ -454,10 +458,15 @@ function _nearItem(it) {
   const bs = it.object.boundingSphere || it.geometry.boundingSphere;
   return !!bs && bs.radius < _NEAR_MAX_R && !_isFlat(it.object, it.geometry);
 }
+const _renderInfo = renderer.info.render;
 function _opaqueSort(a, b) {
   if (a.groupOrder !== b.groupOrder) return a.groupOrder - b.groupOrder;
   if (a.renderOrder !== b.renderOrder) return a.renderOrder - b.renderOrder;
-  const an = _nearItem(a), bn = _nearItem(b);
+  // (asked once per item and frame: a sort of 700 compares some 6,000 pairs)
+  const f = _renderInfo.frame;
+  if (a.sortFrame !== f) { a.sortFrame = f; a.near = _nearItem(a); }
+  if (b.sortFrame !== f) { b.sortFrame = f; b.near = _nearItem(b); }
+  const an = a.near, bn = b.near;
   if (an !== bn) return an ? -1 : 1;
   if (an && a.z !== b.z) return a.z - b.z;
   if (a.material.id !== b.material.id) return a.material.id - b.material.id;
@@ -526,9 +535,14 @@ class GodRayPass extends Pass {
     this.fsQuad = new FullScreenQuad(this.material);
   }
   setSize(w, h) {
+    this.dark = false;
     this.rt.setSize(Math.max(1, Math.round(w * this.scale)), Math.max(1, Math.round(h * this.scale)));
   }
   render(renderer, writeBuffer, readBuffer) {
+    // No sun on screen: the target is black, and stays so until there is one
+    const off = this.uniforms.godStr.value <= 0;
+    if (off && this.dark) return;
+    this.dark = off;
     this.uniforms.tDiffuse.value = readBuffer.texture;
     renderer.setRenderTarget(this.rt);
     this.fsQuad.render(renderer);
@@ -3716,7 +3730,7 @@ if (/[?&]debug\b/.test(location.search)) {
     power: (name) => {
       const action = { beam: fireBeam, roar: fireRoar, charge: fireCharge, stomp: fireStomp, ult: fireUltimate }[name];
       if (action && state.kaiju) { state.rage = 100; state.cooldowns[name] = 0; action(); }
-    }, composer: () => composer, opaqueSort: isMobile ? null : _opaqueSort, ult: () => { state.rage = 100; state.cooldowns.ult = 0; fireUltimate(); }, wave: (n) => startWave(n), objective: (kind) => progressObjective(kind), pause: (on) => togglePause(on), gameOver: (v) => gameOver(!!v), upgrades: () => offerUpgrades() };
+    }, composer: () => composer, fastDraw: _fastDraw, opaqueSort: isMobile ? null : _opaqueSort, ult: () => { state.rage = 100; state.cooldowns.ult = 0; fireUltimate(); }, wave: (n) => startWave(n), objective: (kind) => progressObjective(kind), pause: (on) => togglePause(on), gameOver: (v) => gameOver(!!v), upgrades: () => offerUpgrades() };
 }
 async function startGame(key) {
   if (_startingGame) return false;
@@ -8892,6 +8906,7 @@ function tick(now) {
     _batchSets[0][0] = state.cars; _batchSets[1][0] = world.debris; _batchSets[2][0] = state.civilians;
     batchMovers(_batchSets, scene, camera);
     cullRubble(camera);
+    cullFestivalCrowd(camera);
     // This frame's view, for next frame's off-screen skips (civilian mixers)
     _viewPM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     _viewFrustum.setFromProjectionMatrix(_viewPM);

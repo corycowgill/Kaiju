@@ -7,14 +7,14 @@
 //   bite   a wide building (a stadium, a museum): a kaiju-sized block comes
 //          out of the wall nearest the kaiju, all the way up. The third bite
 //          brings the rest down.
-// How it is drawn: no new models and no new shader programs. The lit and
-// depth shaders of three itself carry a small addition (installed below, when
-// this module loads, before anything compiles) that can discard what lies
-// inside / outside up to three boxes given in a building's ORIGINAL world
-// space; it is off (one uniform test) on every ordinary material. A torn
-// building leaves the city's shared instanced meshes and is drawn as a few
-// one-instance copies of its own meshes with cloned materials (same program,
-// their own boxes): the standing parts and the chunk are the same model seen
+// How it is drawn: no new models. The lit and depth shaders of three itself
+// carry a small addition (installed below, when this module loads, before
+// anything compiles) that can discard what lies inside / outside up to three
+// boxes given in a building's ORIGINAL world space; it is compiled only into
+// materials that carry the KAIJU_CARVE define. A torn building leaves the
+// city's shared instanced meshes and is drawn as a few one-instance copies of
+// its own meshes with cloned materials (the define, and their own boxes):
+// the standing parts and the chunk are the same model seen
 // through complementary boxes, each with its own rigid transform, so the piece
 // in the kaiju's hands is exactly the piece missing from the building. The box
 // edges jog by blocks (broken storeys) and the surface chars toward them.
@@ -51,15 +51,18 @@ const mkU = () => ({
   uCarveMin: { value: [new THREE.Vector3(BIG, BIG, BIG), new THREE.Vector3(BIG, BIG, BIG), new THREE.Vector3(BIG, BIG, BIG)] },
   uCarveMax: { value: [new THREE.Vector3(-BIG, -BIG, -BIG), new THREE.Vector3(-BIG, -BIG, -BIG), new THREE.Vector3(-BIG, -BIG, -BIG)] },
 });
-const VERT_HEAD = 'varying vec3 vCarveW;\n';
+const VERT_HEAD = '#ifdef KAIJU_CARVE\nvarying vec3 vCarveW;\n#endif\n';
 const VERT_MAIN = `
+#ifdef KAIJU_CARVE
 	#ifdef USE_INSTANCING
 		vCarveW = ( instanceMatrix * vec4( position, 1.0 ) ).xyz;
 	#else
 		vCarveW = position;
 	#endif
+#endif
 `;
 const FRAG_HEAD = `
+#ifdef KAIJU_CARVE
 uniform float uCarveMode;
 uniform float uCarveGlow;
 uniform vec3 uCarveMin[ 3 ];
@@ -67,8 +70,10 @@ uniform vec3 uCarveMax[ 3 ];
 varying vec3 vCarveW;
 float carveH( vec2 p ) { return fract( sin( dot( floor( p ), vec2( 127.1, 311.7 ) ) ) * 43758.5453 ); }
 float carveD( vec3 p, vec3 a, vec3 b ) { vec3 d = max( a - p, p - b ); return max( d.x, max( d.y, d.z ) ); }
+#endif
 `;
 const FRAG_MAIN = `
+#ifdef KAIJU_CARVE
 	float carveShade = 1.0;
 	float carveEmber = 0.0;
 	float carveGrey = 0.0;
@@ -92,10 +97,19 @@ const FRAG_MAIN = `
 		// embers in the broken edge
 		carveEmber = uCarveGlow * smoothstep( 1.5, 0.0, ce ) * step( 0.55, carveH( vCarveW.xz * 2.3 + vCarveW.y * 3.1 ) );
 	}
+#endif
 `;
+const FRAG_END = `
+#ifdef KAIJU_CARVE
+	gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( dot( gl_FragColor.rgb, vec3( 0.3, 0.59, 0.11 ) ) ) * vec3( 1.0, 0.95, 0.88 ), carveGrey ) * carveShade + vec3( 1.0, 0.32, 0.05 ) * carveEmber;
+#endif`;
 // Into three's own lit and depth shaders, once, at module load (game.js imports the wrestling modules before the
-// renderer links anything). Program keys do not change, so no material variant is added: a material draws carved
-// only when its uniforms say so, and only the piece materials below ever do.
+// renderer links anything), under a define only the piece materials below carry. It used to be in every lit and
+// depth program behind a uniform, to save the pieces a program of their own; but a shader that may discard cannot
+// fill the depth buffer early, so nothing the city draws hid what is behind it until after that was shaded:
+// 4K Tokyo, RTX 4060: GPU 9.9 -> 8.0 ms. (The pieces' programs are linked behind the loading screen, city.js
+// stageDestruction.)
+const CARVE_DEFINE = 'KAIJU_CARVE';
 const CARVE_LIBS = ['standard', 'physical', 'lambert', 'phong', 'depth'];
 let _installed = false;
 function installCarveShader() {
@@ -103,26 +117,27 @@ function installCarveShader() {
   _installed = true;
   for (const id of CARVE_LIBS) {
     const L = THREE.ShaderLib[id];
-    if (!L || L.fragmentShader.includes('uCarveMode') || !L.vertexShader.includes('void main() {') || !L.fragmentShader.includes('void main() {')) continue;
+    if (!L || L.fragmentShader.includes(CARVE_DEFINE) || !L.vertexShader.includes('void main() {') || !L.fragmentShader.includes('void main() {')) continue;
     L.vertexShader = VERT_HEAD + L.vertexShader.replace('void main() {', 'void main() {' + VERT_MAIN);
     L.fragmentShader = FRAG_HEAD + L.fragmentShader.replace('void main() {', 'void main() {' + FRAG_MAIN)
-      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\n\tgl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( dot( gl_FragColor.rgb, vec3( 0.3, 0.59, 0.11 ) ) ) * vec3( 1.0, 0.95, 0.88 ), carveGrey ) * carveShade + vec3( 1.0, 0.32, 0.05 ) * carveEmber;');
-    Object.assign(L.uniforms, mkU());
+      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\n' + FRAG_END);
   }
 }
 installCarveShader();
 const _defaultKey = THREE.Material.prototype.customProgramCacheKey;
-/** A copy of a building material with its own carve uniforms U. Same program as the source: the key is the source's. */
+/** A copy of a building material with its own carve uniforms U. The source's program plus the define: one program for all its pieces. */
 function cloneMat(src, U) {
   const c = src.clone();
+  c.defines = Object.assign({}, src.defines, { [CARVE_DEFINE]: '' }); // (three's clone() drops a standard material's defines)
   const hook = src.onBeforeCompile;
   c.onBeforeCompile = function (sh, r) { hook.call(src, sh, r); sh.uniforms.uCarveMode = U.uCarveMode; sh.uniforms.uCarveGlow = U.uCarveGlow; sh.uniforms.uCarveMin = U.uCarveMin; sh.uniforms.uCarveMax = U.uCarveMax; };
   c.customProgramCacheKey = () => src.customProgramCacheKey();
   return c;
 }
-/** The shadow pass of a piece (three's own depth program, with the piece's boxes). */
+/** The shadow pass of a piece (three's own depth program plus the define, with the piece's boxes). */
 function depthMat(U) {
   const d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  d.defines = { [CARVE_DEFINE]: '' };
   d.onBeforeCompile = (sh) => { sh.uniforms.uCarveMode = U.uCarveMode; sh.uniforms.uCarveGlow = U.uCarveGlow; sh.uniforms.uCarveMin = U.uCarveMin; sh.uniforms.uCarveMax = U.uCarveMax; };
   d.customProgramCacheKey = () => _defaultKey.call(_plain);
   return d;
