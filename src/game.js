@@ -33,7 +33,7 @@ import audio from './audio.js';
 import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps } from './assetCache.js';
 import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, setQualityAndReload } from './quality.js';
 import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
-import { cutLightCost } from './renderPerf.js';
+import { cutLightCost, installFastDraw } from './renderPerf.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, updateKaijuPowers, resetKaijuPowers } from './kaijuPowers.js';
@@ -67,7 +67,7 @@ import { SEATTLE_LOOK } from './levels/seattleLook.js';
 import { SF_LOOK } from './levels/sfLook.js';
 import { TOKYO_LOOK } from './levels/tokyoLook.js';
 import { padFamily, setPadFamily, onPadFamily, padName } from './padGlyphs.js';
-import { initLook, bindLook, setLookLevel, updateLook, buildLookMap, tagLookScene, styleKaiju, makeLookSky, resetLookClock, lookSunDir, lookSunUp, withLookEnvSky, setLookDip, setKaijuGlow } from './look.js';
+import { lookData, initLook, bindLook, setLookLevel, updateLook, buildLookMap, tagLookScene, styleKaiju, makeLookSky, resetLookClock, lookSunDir, lookSunUp, withLookEnvSky, setLookDip, setKaijuGlow } from './look.js';
 i18n.bindStorage(playerStorage);
 installLocalizationDOM(i18n);
 let localMatch = null;
@@ -290,6 +290,7 @@ try {
     '<h2>WebGL Not Available</h2><p>This game requires WebGL support.</p></div>';
   throw e;
 }
+const _fastDraw = installFastDraw(renderer, lookData);
 const QUALITY_PR = RP.pr;
 // Current (possibly dynamically lowered) pixel ratio; see _dynResTick.
 let _curPR = Math.min(window.devicePixelRatio, QUALITY_PR);
@@ -3698,7 +3699,7 @@ if (/[?&]debug\b/.test(location.search)) {
     power: (name) => {
       const action = { beam: fireBeam, roar: fireRoar, charge: fireCharge, stomp: fireStomp, ult: fireUltimate }[name];
       if (action && state.kaiju) { state.rage = 100; state.cooldowns[name] = 0; action(); }
-    }, composer: () => composer, opaqueSort: isMobile ? null : _opaqueSort, ult: () => { state.rage = 100; state.cooldowns.ult = 0; fireUltimate(); }, wave: (n) => startWave(n), objective: (kind) => progressObjective(kind), pause: (on) => togglePause(on), gameOver: (v) => gameOver(!!v), upgrades: () => offerUpgrades() };
+    }, composer: () => composer, fastDraw: _fastDraw, opaqueSort: isMobile ? null : _opaqueSort, ult: () => { state.rage = 100; state.cooldowns.ult = 0; fireUltimate(); }, wave: (n) => startWave(n), objective: (kind) => progressObjective(kind), pause: (on) => togglePause(on), gameOver: (v) => gameOver(!!v), upgrades: () => offerUpgrades() };
 }
 async function startGame(key) {
   if (_startingGame) return false;
