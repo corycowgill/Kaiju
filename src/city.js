@@ -2901,13 +2901,16 @@ function _placeBoxRubble(scene, color, w, h, d, x, y, z, rx, ry, rz) {
 // its program re-resolved on every draw). Rubble used to be 3-4 cloned
 // meshes per collapse that never went away (and cast shadows). Each
 // instance matrix is rubbleTransform x the sub-mesh's transform inside the
-// template. Every instance is kept in pool.all; cullRubble() packs the ones
-// in view into the InstancedMeshes each frame (late game: ~960 pieces of
-// ~4k tris city-wide, mostly off screen). After an in-place restart sweeps
-// the IMs out of the scene, the next placement re-adds them with count
-// reset to 0.
-const RUBBLE_CAP = 240; // instances per template (oldest overwritten)
-const _rubblePools = new Map(); // tpl -> { parts: [{ im, local }], next, count }
+// template. A level's own kit takes the fallen building's stone: the colour
+// of the instance (a tinted template used to be a pool of its own: ~90 of
+// them in a fight, a draw and a material switch each, and each made on the
+// frame of the first collapse in that stone, 1-4 ms). Every instance is kept
+// in pool.sets (one set per stone); cullRubble() packs the ones in view into
+// the InstancedMeshes each frame (late game: ~960 pieces of ~4k tris
+// city-wide, mostly off screen). After an in-place restart sweeps the IMs
+// out of the scene, the next placement re-adds them with their sets empty.
+const RUBBLE_CAP = 240; // instances per template and stone (oldest overwritten)
+const _rubblePools = new Map(); // tpl -> { parts: [{ im, local }], sets: Map(stone | null -> { k, next, count, at, all }), cap }
 const _rubM = new THREE.Matrix4();
 const _rubQ = new THREE.Quaternion();
 const _rubE = new THREE.Euler();
@@ -2925,26 +2928,42 @@ function _rubblePool(tpl, scene) {
       const im = new THREE.InstancedMesh(o.geometry, o.material.clone(), RUBBLE_CAP);
       im.count = 0;
       im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      if (tpl.set !== 'default') (im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(RUBBLE_CAP * 3), 3)).setUsage(THREE.DynamicDrawUsage);
       im.castShadow = false;   // permanent, low and static: receive only
       im.receiveShadow = true;
       im.frustumCulled = false; // instances span the whole city
       im.userData.rubblePool = true;
-      parts.push({ im, local: o.matrixWorld.clone(), all: new Float32Array(RUBBLE_CAP * 16) });
+      parts.push({ im, local: o.matrixWorld.clone() });
     });
     // Bounding sphere of the whole template, for the per-instance cull
     const sphere = tpl.box.getBoundingSphere(new THREE.Sphere());
-    pool = { parts, next: 0, count: 0, sphere, at: new Float32Array(RUBBLE_CAP * 4) };
+    pool = { parts, sets: new Map(), sphere, cap: RUBBLE_CAP };
     _rubblePools.set(tpl, pool);
   }
   if (pool.parts.length && pool.parts[0].im.parent !== scene) {
-    pool.next = 0; pool.count = 0; pool.dirty = true;
-    for (const pt of pool.parts) { pt.im.count = 0; scene.add(pt.im); }
+    for (const set of pool.sets.values()) set.next = set.count = 0;
+    pool.dirty = true;
+    for (const pt of pool.parts) { pt.im.count = 0; pt.im.visible = true; scene.add(pt.im); }
   }
   return pool;
 }
+/** The pieces of one stone in a pool (tint: 0xRRGGBB, or null: as the model is). */
+function _rubbleSet(pool, tint) {
+  let set = pool.sets.get(tint);
+  if (!set) {
+    const c = tint == null ? null : new THREE.Color(tint);   // (as _tintedDebris)
+    const k = c ? [c.r / DEBRIS_MARBLE.r, c.g / DEBRIS_MARBLE.g, c.b / DEBRIS_MARBLE.b] : [1, 1, 1];
+    pool.sets.set(tint, set = { k, next: 0, count: 0, room: 0, at: null, all: pool.parts.map(() => null) });
+  }
+  if (set.next >= set.room) {
+    const room = Math.min(RUBBLE_CAP, Math.max(16, set.room * 2)), grow = (old, w) => { const a = new Float32Array(room * w); if (old) a.set(old); return a; };
+    set.at = grow(set.at, 4); set.all = set.all.map((m) => grow(m, 16)); set.room = room;
+  }
+  return set;
+}
 /** Place one rubble piece (instanced). Returns false if no template. */
 function _placeRubbleInstanced(scene, targetSize, tint, x, y, z, rx, ry, rz) {
-  const tpl = _pickDebrisTemplate(tint);
+  const tpl = _pickDebrisTemplate();
   if (!tpl) return false;
   const rawSize = Math.max(
     tpl.box.max.x - tpl.box.min.x,
@@ -2952,22 +2971,31 @@ function _placeRubbleInstanced(scene, targetSize, tint, x, y, z, rx, ry, rz) {
     tpl.box.max.z - tpl.box.min.z,
   );
   const sc = rawSize > 0 ? targetSize / rawSize : 1;
-  const pool = _rubblePool(tpl, scene);
+  // (the shared kit's rubble stays as it is: _pickDebrisTemplate)
+  const pool = _rubblePool(tpl, scene), set = _rubbleSet(pool, tpl.set === 'default' ? null : tint ?? null);
   _rubQ.setFromEuler(_rubE.set(rx, ry, rz));
   _rubM.compose(_rubP.set(x, y, z), _rubQ, _rubS.setScalar(sc));
-  const idx = pool.next;
-  pool.next = (pool.next + 1) % RUBBLE_CAP;
-  pool.count = Math.min(RUBBLE_CAP, pool.count + 1);
-  for (const pt of pool.parts) {
-    _rubW.multiplyMatrices(_rubM, pt.local);
-    _rubW.toArray(pt.all, idx * 16);
-  }
+  const idx = set.next;
+  set.next = (set.next + 1) % RUBBLE_CAP;
+  set.count = Math.min(RUBBLE_CAP, Math.max(set.count, idx + 1));
+  pool.parts.forEach((pt, i) => _rubW.multiplyMatrices(_rubM, pt.local).toArray(set.all[i], idx * 16));
   // World-space bounding sphere of this piece
   _rubSph.copy(pool.sphere).applyMatrix4(_rubM);
-  pool.at[idx * 4] = _rubSph.center.x; pool.at[idx * 4 + 1] = _rubSph.center.y;
-  pool.at[idx * 4 + 2] = _rubSph.center.z; pool.at[idx * 4 + 3] = _rubSph.radius;
+  set.at[idx * 4] = _rubSph.center.x; set.at[idx * 4 + 1] = _rubSph.center.y;
+  set.at[idx * 4 + 2] = _rubSph.center.z; set.at[idx * 4 + 3] = _rubSph.radius;
   pool.dirty = true;
   return true;
+}
+/** Room for n pieces in view at once. */
+function _growRubble(pool, n) {
+  while (pool.cap < n) pool.cap *= 2;
+  for (const { im } of pool.parts) {
+    const m = new THREE.InstancedBufferAttribute(new Float32Array(pool.cap * 16), 16), col = im.instanceColor && new THREE.InstancedBufferAttribute(new Float32Array(pool.cap * 3), 3);
+    m.array.set(im.instanceMatrix.array); if (col) col.array.set(im.instanceColor.array);
+    im.dispose();   // (the old buffers)
+    im.instanceMatrix = m.setUsage(THREE.DynamicDrawUsage);
+    if (col) im.instanceColor = col.setUsage(THREE.DynamicDrawUsage);
+  }
 }
 
 /** Pack the rubble pieces in the camera's view into the pools'
@@ -2989,15 +3017,21 @@ export function cullRubble(camera, all = false) {
     if (!camMoved && !pool.dirty && !all) continue;
     pool.dirty = false;
     let n = 0;
-    for (let i = 0; i < pool.count; i++) {
-      _rubSph.center.fromArray(pool.at, i * 4); _rubSph.radius = pool.at[i * 4 + 3];
+    for (const set of pool.sets.values()) for (let i = 0; i < set.count; i++) {
+      _rubSph.center.fromArray(set.at, i * 4); _rubSph.radius = set.at[i * 4 + 3];
       if (!all && !_rubFr.intersectsSphere(_rubSph)) continue;
-      for (const pt of pool.parts) pt.im.instanceMatrix.array.set(pt.all.subarray(i * 16, i * 16 + 16), n * 16);
+      if (n >= pool.cap) _growRubble(pool, n + 1);
+      for (let p = 0; p < pool.parts.length; p++) {
+        const { im } = pool.parts[p], from = set.all[p], to = im.instanceMatrix.array;
+        for (let e = 0, f = i * 16, t = n * 16; e < 16; e++) to[t++] = from[f++];
+        if (im.instanceColor) { const c = im.instanceColor.array; c[n * 3] = set.k[0]; c[n * 3 + 1] = set.k[1]; c[n * 3 + 2] = set.k[2]; }
+      }
       n++;
     }
-    for (const pt of pool.parts) {
-      pt.im.count = n;
-      pt.im.instanceMatrix.needsUpdate = true;
+    for (const { im } of pool.parts) {
+      im.count = n;
+      im.visible = n > 0;
+      if (n) for (const a of [im.instanceMatrix, im.instanceColor]) if (a) { a.clearUpdateRanges(); a.addUpdateRange(0, n * a.itemSize); a.needsUpdate = true; }
     }
   }
 }
