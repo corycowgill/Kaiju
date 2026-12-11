@@ -3473,7 +3473,7 @@ function _watchLateLinks() {
       const path = [];
       for (let o = obj; o && o.parent; o = o.parent) path.push((o.name || o.type) + (Object.keys(o.userData).length ? `{${Object.keys(o.userData).slice(0, 3)}}` : ''));
       const p = renderer.info.programs[renderer.info.programs.length - 1];
-      console.warn(`[prewarm:miss] shader program built in play: ${p.name || '?'} for ${mat.type}${mat.name ? ':' + mat.name : ''} (side ${mat.side}, map ${!!mat.map}, transparent ${mat.transparent}, instanced ${!!obj.isInstancedMesh}) drawing ${path.slice(0, 4).join(' < ')}`);
+      console.warn(`[prewarm:miss] shader program built in play: ${p.name || p.cacheKey.slice(0, 60)} for ${mat.type}${mat.name ? ':' + mat.name : ''} (side ${mat.side}, map ${!!mat.map}, transparent ${mat.transparent}, instanced ${!!obj.isInstancedMesh}) drawing ${path.slice(0, 4).join(' < ')}`);
     };
   }
   _lateLinkId = last();
@@ -3482,10 +3482,19 @@ async function _settleGpu(extraRoots = [], timeoutMs = 8000) {
   const t0 = performance.now();
   const ls = document.getElementById('loading-screen');
   if (ls) ls.style.opacity = '0.992';
-  const culled = [];
+  const culled = [], shown = [];
   for (const root of extraRoots) {
     if (!root) continue;
-    root.traverse((o) => { if (o.isMesh && o.frustumCulled) { o.frustumCulled = false; culled.push(o); } });
+    root.traverse((o) => {
+      if ((o.isMesh || o.isSprite) && o.frustumCulled) { o.frustumCulled = false; culled.push(o); }
+      // (and what they show only now and then: Lone Soldier's view model has a sprite whose program was
+      // built on the first shot, 5 frames into play. Drawn once here, before any of the game's own frames)
+      if (!o.visible && (o.isMesh || o.isSprite || o.isPoints || o.isLine)) { o.visible = true; shown.push(o); }
+    });
+  }
+  if (shown.length) {
+    try { if (composer) composer.render(); else renderer.render(scene, camera); } catch (e) { /* drawn when first shown instead */ }
+    for (const o of shown) o.visible = false;
   }
   _settling = true;
   try {
