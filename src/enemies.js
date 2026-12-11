@@ -216,12 +216,27 @@ function _cloneBiped(tpl) {
   // (Box3.setFromObject -> computeBoundingBox) collapsed the mesh to ~0 height
   // and the spawn code scaled soldiers ~100x and mechs ~500x into the sky.
   // Pose the bones and drop any stale cached box before anyone measures it.
+  // (The box is a CPU-skinned pass over every vertex, and every fresh clone of a template stands the same:
+  // measured once. A wave's 75 soldiers measuring themselves were 35 of the 63 ms of the frame it spawned on.)
   clone.updateMatrixWorld(true);
-  clone.traverse((o) => { if (o.isSkinnedMesh) { o.skeleton.update(); o.boundingBox = null; } });
+  const boxes = tpl.boxes || (tpl.boxes = []);
+  let k = 0;
+  clone.traverse((o) => {
+    if (!o.isSkinnedMesh) return;
+    o.skeleton.update();
+    o.boundingBox = null;
+    if (!boxes[k]) { o.computeBoundingBox(); boxes[k] = o.boundingBox.clone(); } else o.boundingBox = boxes[k].clone();
+    k++;
+  });
   const mixer = new THREE.AnimationMixer(clone);
+  // (each clip's action made when it is first played: binding all of a soldier's costs more than cloning it)
   const actions = {};
   for (const [name, clip] of Object.entries(tpl.animations)) {
-    actions[name] = mixer.clipAction(clip);
+    Object.defineProperty(actions, name, { configurable: true, enumerable: true, get() {
+      const value = mixer.clipAction(clip);
+      Object.defineProperty(actions, name, { configurable: true, enumerable: true, writable: true, value });
+      return value;
+    } });
   }
   return { root: clone, mixer, actions };
 }

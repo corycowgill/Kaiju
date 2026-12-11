@@ -143,7 +143,13 @@ function _pickGeneric(h, avoid, rnd = Math.random, style = null) {
 // level kit's chunks with it): a manifest entry's `stone` (0xRRGGBB) when
 // given, else by the model's name
 const STONE = { limestone: 0xcdbfa4, brownstone: 0x6e4a3a, brick: 0x8a4a3a, concrete: 0xa9a397, glass: 0x8f9aa4, granite: 0x9a948c };
-function _stoneOf(file) {
+function _stoneOf(file) { // (asked at every collapse: found once per file)
+  let stone = _stones.get(file);
+  if (stone === undefined) _stones.set(file, (stone = _findStone(file)));
+  return stone;
+}
+const _stones = new Map();
+function _findStone(file) {
   const all = [...NYC_LANDMARK_GLBS, ...NYC_GENERIC_GLBS, ...Object.values(NYC_KIT_GLBS)];
   const def = all.find((g) => g.file === file || NYC_BASE + g.file === file);
   if (def && def.stone != null) return def.stone;
