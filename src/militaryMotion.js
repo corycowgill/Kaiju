@@ -30,6 +30,9 @@ function inspectBuilding(b) {
   const pz = (b.obb?.hd ?? b.d / 2) + queryRadius - Math.abs(lz);
   if (px > 0 && pz > 0) penetration = Math.max(penetration, Math.min(px, pz));
 }
+// (cells small enough that a query meets only the two or three buildings round it: 32 u ones held
+// a dozen)
+const NAV_CELL = 20;
 // Index footprint coverage once per city. Centre-indexed city grids can have
 // very wide bridges; scanning their maximum extent for every soldier is costly.
 function navigationCells(world, radius) {
@@ -43,8 +46,8 @@ function navigationCells(world, radius) {
     const hw = b.obb ? Math.abs(b.obb.hw * b.obb.c) + Math.abs(b.obb.hd * b.obb.s) : b.w / 2;
     const hd = b.obb ? Math.abs(b.obb.hw * b.obb.s) + Math.abs(b.obb.hd * b.obb.c) : b.d / 2;
     const pad = padding * Math.SQRT2;
-    for (let x = Math.floor((b.x - hw - pad) / 32); x <= Math.floor((b.x + hw + pad) / 32); x++) {
-      for (let z = Math.floor((b.z - hd - pad) / 32); z <= Math.floor((b.z + hd + pad) / 32); z++) {
+    for (let x = Math.floor((b.x - hw - pad) / NAV_CELL); x <= Math.floor((b.x + hw + pad) / NAV_CELL); x++) {
+      for (let z = Math.floor((b.z - hd - pad) / NAV_CELL); z <= Math.floor((b.z + hd + pad) / NAV_CELL); z++) {
         const key = x * 8192 + z;
         let bucket = cells.get(key); if (!bucket) { bucket = []; cells.set(key, bucket); } bucket.push(b);
       }
@@ -53,6 +56,10 @@ function navigationCells(world, radius) {
   world._militaryNavigation = { source: buildings, count: buildings.length, padding, grid: world.buildingGrid, cells };
   return cells;
 }
+/** Index the city for navigationCells behind the loading screen (Tokyo: 5,400 buildings, some 10 ms),
+ *  not on the first frame of the first wave; padded for the widest unit (the Dreadnought's 10.8 u), or
+ *  its arrival would index it all again. */
+export function prepareMilitaryNavigation(world) { navigationCells(world, 11); }
 function obstruction(world, x, z, radius) {
   const b = world.bounds;
   if (b && (x < b.minX + radius || x > b.maxX - radius || z < b.minZ + radius || z > b.maxZ - radius)) return Infinity;
@@ -60,7 +67,7 @@ function obstruction(world, x, z, radius) {
   queryX = x; queryZ = z; queryRadius = radius; penetration = 0;
   const cells = navigationCells(world, radius);
   if (cells) {
-    const bucket = cells.get(Math.floor(x / 32) * 8192 + Math.floor(z / 32));
+    const bucket = cells.get(Math.floor(x / NAV_CELL) * 8192 + Math.floor(z / NAV_CELL));
     if (bucket) for (const building of bucket) inspectBuilding(building);
     return penetration;
   }
@@ -85,8 +92,9 @@ export function moveMilitary(actor, dt, world, dx, dz, speed, radius = 2, airbor
   actor._vz += ((length && !stopped ? dz / length * speed : 0) - actor._vz) * a;
   let vx = actor._vx, vz = actor._vz;
   if (!airborne) {
-    const before = obstruction(world, pos.x, pos.z, radius);
-    let found = false;
+    // (before: how deep in a structure it stands now. Only a step that would end in one asks, so on
+    // open ground a third of these queries are never made)
+    let before = -1, found = false;
     for (let i = 0; i < 5; i++) {
       const angle = i === 0 ? 0 : (i < 3 ? .95 : 1.65) * actor._side * (i % 2 ? 1 : -1);
       const c = Math.cos(angle), s = Math.sin(angle), x = vx * c - vz * s, z = vx * s + vz * c;
@@ -94,6 +102,7 @@ export function moveMilitary(actor, dt, world, dx, dz, speed, radius = 2, airbor
       // inside a structure to move toward its nearest free edge.
       const look = Math.max(dt, .25), depth = obstruction(world, pos.x + x * look, pos.z + z * look, radius);
       const actual = obstruction(world, pos.x + x * dt, pos.z + z * dt, radius);
+      if (before < 0 && (depth !== 0 || actual !== 0)) before = obstruction(world, pos.x, pos.z, radius);
       if ((depth === 0 || Number.isFinite(before) && depth < before) && (actual === 0 || Number.isFinite(before) && actual < before)) { vx = x; vz = z; found = true; break; }
     }
     if (!found) vx = vz = 0;

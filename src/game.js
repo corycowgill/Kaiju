@@ -18,7 +18,8 @@ import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
 import { Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction } from './city.js';
-import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates } from './enemies.js';
+import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates, cullMilitary } from './enemies.js';
+import { prepareMilitaryNavigation } from './militaryMotion.js';
 import * as legacyEffects from './effects.js';
 import {
   Effect, finishEffect, makeExplosion, makeSparks, makeShockwave,
@@ -4086,6 +4087,7 @@ async function _startGameInner(key) {
   // and ~100 civilians for a properly populated Tokyo. Mobile gets a
   // smaller cap (60 cars, 50 civilians) so the per-frame AI loop stays
   // under budget on weaker GPUs.
+  prepareMilitaryNavigation(world);
   state.cars = spawnCars(scene, isMobile ? 40 : 200, 380, isMobile ? 48 : 40);
   // Spawn ambient pedestrians who panic + flee when the kaiju approaches
   state.civilians = spawnCivilians(scene, isMobile ? 30 : 100, 350);
@@ -8857,6 +8859,7 @@ function tick(now) {
     _viewPM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     _viewFrustum.setFromProjectionMatrix(_viewPM);
     world.viewFrustum = _viewFrustum;
+    cullMilitary(world.enemies, _viewFrustum, camera.position, sun);
     _flushTracers();
     if (composer) composer.render();
     else renderer.render(scene, camera);

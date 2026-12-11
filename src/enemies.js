@@ -59,6 +59,30 @@ function _padSkinnedBounds(root, clips = []) {
   for (const m of meshes) m.boundingSphere.radius *= 1.3;
 }
 
+/** Drop the tracks of a skinned template's clips that only ever say "where the bone already is".
+ *  These rigs key the position, rotation and scale of all 24 bones, but only the rotations (and the
+ *  hips' position) move: the other 47 of a clip's 72 tracks hold the rest pose, to 2e-6 of the model's
+ *  size, and cost two thirds of every mixer update (75 soldiers: 0.39 ms a frame in a fight). */
+export function trimClips(root, clips) {
+  let size = 0;
+  root.traverse((o) => { if (o.isBone) size = Math.max(size, Math.abs(o.position.x), Math.abs(o.position.y), Math.abs(o.position.z)); });
+  const tol = { position: size * 2e-6, scale: 5e-5 }, rest = [];
+  for (const clip of clips) clip.tracks = clip.tracks.filter((t) => {
+    const at = t.name.lastIndexOf('.'), eps = tol[t.name.slice(at + 1)], node = eps && root.getObjectByName(t.name.slice(0, at));
+    if (!node) return true;
+    node[t.name.slice(at + 1)].toArray(rest);
+    return t.values.some((v, i) => Math.abs(v - rest[i % 3]) > eps);
+  });
+}
+/** Bones are not drawn, but the draw list and the shadow pass both walk a visible one's whole
+ *  subtree looking for something that is: 24 nodes a soldier or a pedestrian, ~4,000 a frame.
+ *  Hidden, the skeleton still poses the skin. (Not where a mesh hangs from a bone.) */
+export function hideBones(root) {
+  const tops = [];
+  root.traverse((o) => { if (o.isBone && !(o.parent && o.parent.isBone)) tops.push(o); });
+  for (const top of tops) { let bare = true; top.traverse((o) => { if (!o.isBone && o.type !== 'Object3D') bare = false; }); if (bare) top.visible = false; }
+}
+
 function _cachedGLB(url) {
   return cachedFetch(url).then((buf) => withParseSlot(() =>
     new Promise((resolve, reject) => _glbLoader.parse(buf, '', resolve, reject))
@@ -100,6 +124,8 @@ async function _loadBipedSet(file, animFiles, label, onProgress, startIdx, total
     const gltf = await _cachedGLB(file);
     scene = gltf.scene;
     scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    trimClips(scene, gltf.animations);
+    hideBones(scene);
     _padSkinnedBounds(scene, gltf.animations);
     const clips = new Map(gltf.animations.map((c) => [c.name, c]));
     for (const [name, animFile] of Object.entries(animFiles)) {
@@ -236,6 +262,65 @@ function setupMilitary(actor) {
 function faceMilitary(actor, x, z, dt, rate = 2.4) {
   if (x || z) actor.root.rotation.y = turnToward(actor.root.rotation.y, Math.atan2(x, z), rate * dt);
 }
+// A unit out of sight (cullMilitary) keeps its animation's time: how long, and how far the clip in
+// play would have run at its changing rate. Back in view, or on the way to another clip, one mixer
+// update of that much puts it in the pose it would have had.
+const _clipOf = (actor) => actor._actions?.[actor._currentAnim] || actor._driveAction || null;
+function tickMixer(actor, dt) {
+  if (!actor._asleep) { actor.mixer.update(dt); return; }
+  const a = _clipOf(actor);
+  actor._mixDt = (actor._mixDt || 0) + dt;
+  actor._mixRun = (actor._mixRun || 0) + dt * (a ? a.timeScale : 1);
+}
+function settleMixer(actor) {
+  const dt = actor._mixDt;
+  if (!(dt > 0)) return;
+  const a = _clipOf(actor), rate = a ? a.timeScale : 1;
+  if (a) a.setEffectiveTimeScale(actor._mixRun / dt);
+  actor._mixDt = actor._mixRun = 0;
+  actor.mixer.update(dt);
+  if (a) a.setEffectiveTimeScale(rate);
+}
+// ---- Units out of sight ----
+// How far from its feet a unit's model (elites are 1.3x) and what is attached to it reach.
+const SLEEP_REACH = { soldier: 7, tank: 22, heli: 22, jet: 22, artillery: 26, mech: 26 };
+const _updateMatrixWorld = THREE.Object3D.prototype.updateMatrixWorld, _stay = () => {};
+const _cullC = new THREE.Vector3(), _cullS = new THREE.Vector3();
+/** Put every unit that cannot be seen to sleep, nor its shadow: hidden, its ~30 nodes (a soldier's
+ *  bones, mostly) not walked for matrices, draws or shadows, its clip not evaluated. It moves, aims
+ *  and fires as ever: its root's position is real, and a muzzle's getWorldPosition brings its own
+ *  parents up to date. Call each frame with the camera's frustum, before the render.
+ *  What is seen: the sphere round the unit, swept down the sun's light to the ground (that is where
+ *  its shadow falls), against the view, with a margin that grows with distance: the shadow map is
+ *  a frame old every other frame, and the view may have turned since. */
+export function cullMilitary(enemies, frustum, eye, sun) {
+  let down = 0;
+  if (sun && sun.castShadow) {
+    _cullS.subVectors(sun.target.position, sun.position).normalize();
+    down = Math.max(0.05, -_cullS.y);
+  }
+  for (const e of enemies) {
+    const reach = SLEEP_REACH[e.type];
+    if (!reach || e.dead || e.commander) continue; // (a command tank's ring lies far outside it)
+    const p = _cullC.copy(e.root.position), r = reach + p.distanceTo(eye) * 0.12;
+    const run = down ? (p.y + reach + 10) / down : 0; // (to 10 u below the street)
+    let seen = true;
+    for (const pl of frustum.planes) {
+      const d = pl.distanceToPoint(p);
+      if (d < -r && d + pl.normal.dot(_cullS) * run < -r) { seen = false; break; }
+    }
+    if (seen === !e._asleep) continue;
+    _sleep(e, !seen);
+  }
+}
+function _sleep(actor, on) {
+  actor._asleep = on;
+  actor.root.visible = !on;
+  // (the instance's own update, not matrixWorldAutoUpdate: that one also stops a child's
+  // getWorldPosition at this root, and the muzzle would fire from where it was)
+  actor.root.updateMatrixWorld = on ? _stay : _updateMatrixWorld;
+  if (!on && actor.mixer) settleMixer(actor);
+}
 function animateMilitary(actor, dt, bank = 0, pitch = 0) {
   const v = actor._visual, speed = actor._moveSpeed || 0;
   const gait = actor.type === 'soldier' ? 11 : 5;
@@ -249,7 +334,7 @@ function animateMilitary(actor, dt, bank = 0, pitch = 0) {
   const action = actor._actions?.[actor._currentAnim];
   if (action && ['run', 'walk', 'quickWalk', 'runFast', 'runAndShoot'].includes(actor._currentAnim)) action.setEffectiveTimeScale(moving < .02 ? 0 : Math.max(.45, moving * (actor._currentAnim === 'walk' ? 1.2 : 1)) * (actor._reverse ? -1 : 1));
   if (actor._actions && actor._currentAnim === 'attack') action?.setEffectiveTimeScale(1);
-  if (actor.mixer && (actor.root.position.x - actor._targetX) ** 2 + (actor.root.position.z - actor._targetZ) ** 2 < MIXER_CULL_DIST_SQ) actor.mixer.update(dt);
+  if (actor.mixer && (actor.root.position.x - actor._targetX) ** 2 + (actor.root.position.z - actor._targetZ) ** 2 < MIXER_CULL_DIST_SQ) tickMixer(actor, dt);
 }
 // Muzzle velocities of world.spawnShell's profiles (game.js SHELL_PROFILES), for the lead
 const SHELL_SPEED = { tank: 80, heli: 90, mech: 70, jet: 110, rifle: 140, boss: 75, rocket: 62 };
@@ -373,6 +458,7 @@ class Wreck {
 // Leave a wreck if this world runs effects and the cap allows; false = remove the unit as before.
 function leaveWreck(actor, world, kind) {
   if (!world.effects || !actor.root.parent || _wrecks[kind] >= WRECK_CAP[kind]) return false;
+  if (actor._asleep) _sleep(actor, false); // (a wreck is the effects' to run)
   world.effects.push(new Wreck(actor, world, kind));
   return true;
 }
@@ -656,6 +742,7 @@ export class Mech {
       action.setEffectiveTimeScale(rate);
       return;
     }
+    if (this._asleep) settleMixer(this);
     this._actions[this._currentAnim]?.fadeOut(.2);
     action.reset().setEffectiveTimeScale(rate);
     if (reverse) action.time = action.getClip().duration;
@@ -995,6 +1082,7 @@ export class Soldier {
 
   _playAnim(name) {
     if (!this._actions || this._currentAnim === name || !this._actions[name]) return;
+    if (this._asleep) settleMixer(this);
     if (this._actions[this._currentAnim]) this._actions[this._currentAnim].fadeOut(0.15);
     this._actions[name].reset().fadeIn(0.15).play();
     this._currentAnim = name;

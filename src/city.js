@@ -22,6 +22,7 @@ import { TOKYO_DEBRIS_GLBS } from './levels/tokyoManifest.js';
 import { setArenaSite } from './levels/chicago_arena.js';
 import { carveUniforms, carveCloneMat, carveDepthMat } from './wrestling/carve.js';
 import { originalMatrix, rememberBuilding } from './online/buildings.js';
+import { trimClips, hideBones } from './enemies.js';
 
 // Shared GLTFLoader instance — must be declared early because loadTreeTemplates()
 // and loadPedestrianTemplates() run at module-load time via top-level await in game.js.
@@ -3843,6 +3844,8 @@ export async function loadPedestrianTemplates(onProgress) {
     const gltf = await _cachedGLB(PED_FILE);
     scene = gltf.scene;
     scene.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; } }); // ~2u tall: no shadow pass
+    trimClips(scene, gltf.animations);
+    hideBones(scene);
     const clips = new Map(gltf.animations.map((c) => [c.name, c]));
     for (const name of animNames) {
       const clip = clips.get(PED_ANIMS[name].replace(/\.glb$/, ''));
