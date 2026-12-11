@@ -456,10 +456,15 @@ function _nearItem(it) {
   const bs = it.object.boundingSphere || it.geometry.boundingSphere;
   return !!bs && bs.radius < _NEAR_MAX_R && !_isFlat(it.object, it.geometry);
 }
+const _renderInfo = renderer.info.render;
 function _opaqueSort(a, b) {
   if (a.groupOrder !== b.groupOrder) return a.groupOrder - b.groupOrder;
   if (a.renderOrder !== b.renderOrder) return a.renderOrder - b.renderOrder;
-  const an = _nearItem(a), bn = _nearItem(b);
+  // (asked once per item and frame: a sort of 700 compares some 6,000 pairs)
+  const f = _renderInfo.frame;
+  if (a.sortFrame !== f) { a.sortFrame = f; a.near = _nearItem(a); }
+  if (b.sortFrame !== f) { b.sortFrame = f; b.near = _nearItem(b); }
+  const an = a.near, bn = b.near;
   if (an !== bn) return an ? -1 : 1;
   if (an && a.z !== b.z) return a.z - b.z;
   if (a.material.id !== b.material.id) return a.material.id - b.material.id;
@@ -528,9 +533,14 @@ class GodRayPass extends Pass {
     this.fsQuad = new FullScreenQuad(this.material);
   }
   setSize(w, h) {
+    this.dark = false;
     this.rt.setSize(Math.max(1, Math.round(w * this.scale)), Math.max(1, Math.round(h * this.scale)));
   }
   render(renderer, writeBuffer, readBuffer) {
+    // No sun on screen: the target is black, and stays so until there is one
+    const off = this.uniforms.godStr.value <= 0;
+    if (off && this.dark) return;
+    this.dark = off;
     this.uniforms.tDiffuse.value = readBuffer.texture;
     renderer.setRenderTarget(this.rt);
     this.fsQuad.render(renderer);
