@@ -79,8 +79,11 @@ export function installFastDraw(renderer, block) {
   const gl = renderer.getContext(), state = renderer.state, properties = renderer.properties, info = renderer.info;
   const slow = renderer.renderBufferDirect, render0 = renderer.render;
   if (!slow || !render0 || !state || !state.useProgram || !state.setMaterial || !properties || !info.update) return null;
-  const ctl = { on: true, fast: 0, slow: 0 };
+  const ctl = { on: true, fast: 0, slow: 0, vaos: 0 }; // (vaos: vertex arrays of ours alive now)
   let textures = null;       // three's WebGLTextures, met on the first upload
+  // A lost context: three makes its state, texture and property managers anew when it comes back, and
+  // every GL object is gone. Three draws everything from then on.
+  renderer.domElement.addEventListener('webglcontextlost', () => { ctl.on = false; textures = null; threeVAO = glVAO = null; inFast = false; P = C = OFF; });
 
   // ---- what three has bound and uploaded
   const bindVAO = gl.bindVertexArray;
@@ -99,7 +102,7 @@ export function installFastDraw(renderer, block) {
     if (old !== undefined) epoch++;
     bufOf.set(data, old && !gone.has(old) ? null : b); // (two attributes over one array: which buffer is whose? three draws those)
   };
-  gl.deleteBuffer = function (b) { if (b) gone.add(b); deleteBuffer.call(gl, b); };
+  gl.deleteBuffer = function (b) { if (b) { gone.add(b); epoch++; } deleteBuffer.call(gl, b); }; // (vertex arrays over it are checked again)
   // A geometry given another attribute
   for (const f of ['setAttribute', 'deleteAttribute']) {
     const o = THREE.BufferGeometry.prototype[f];
@@ -329,6 +332,7 @@ export function installFastDraw(renderer, block) {
     const index = g.index;
     if (index !== null) { const b = bufferOf(index); if (!b) return null; src.push(index); bufs.push(b); }
     const vao = gl.createVertexArray();
+    ctl.vaos++;
     bindVAO.call(gl, vao); glVAO = vao;
     for (const [a, ga, data, b] of list) {
       const type = glType(data), bytes = data.array.BYTES_PER_ELEMENT, size = ga.itemSize / a.n;
@@ -345,16 +349,37 @@ export function installFastDraw(renderer, block) {
       }
     }
     if (index !== null) gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufs[bufs.length - 1]);
-    return { vao, sig: pi.sig, src, bufs, epoch, index, indexV: index !== null ? index.version : 0, indexType: index !== null ? glType(index) : 0, indexBytes: index !== null ? index.array.BYTES_PER_ELEMENT : 0, gv: g._fv, position: g.attributes.position };
+    return { vao, g, sig: pi.sig, src, bufs, epoch, index, indexV: index !== null ? index.version : 0, indexType: index !== null ? glType(index) : 0, indexBytes: index !== null ? index.array.BYTES_PER_ELEMENT : 0, gv: g._fv, position: g.attributes.position };
   }
   const live = (vd) => {
     if (vd.epoch === epoch) return true;
     if (vd.vao === null) return false;
-    for (let i = 0; i < vd.src.length; i++) if (bufOf.get(vd.src[i].array) !== vd.bufs[i]) return false;
+    for (let i = 0; i < vd.src.length; i++) if (bufOf.get(vd.src[i].array) !== vd.bufs[i] || gone.has(vd.bufs[i])) return false;
     vd.epoch = epoch;
     return true;
   };
-  const dropVAO = (vd) => { if (vd.vao) gl.deleteVertexArray(vd.vao); vd.vao = null; vd.epoch = -1; };
+  // Ours go with what they were made for: a geometry's when it is disposed (three may upload it and draw it
+  // again later: they are made again then), an instanced mesh's own when it or its geometry is.
+  const dropVAO = (vd) => {
+    if (vd.vao) { gl.deleteVertexArray(vd.vao); ctl.vaos--; }
+    vd.vao = null; vd.epoch = -1;
+    if (vd.g._fgi) vd.g._fgi.delete(vd);
+  };
+  function geometryGone(e) {
+    const g = e.target;
+    g.removeEventListener('dispose', geometryGone);
+    if (g._fg) for (const vd of g._fg) dropVAO(vd);
+    if (g._fgi) for (const vd of [...g._fgi]) dropVAO(vd);
+    g._fg = g._fgi = undefined;
+  }
+  function meshGone(e) {
+    const o = e.target;
+    o.removeEventListener('dispose', meshGone);
+    o._fdl = false;
+    for (const r of [o._fd, o._fs]) if (r && r.vd && r.inst) dropVAO(r.vd);
+    o._fd = o._fs = undefined;
+  }
+  const watch = (g) => { if (!g._fg && !g._fgi) g.addEventListener('dispose', geometryGone); };
   function vaoFor(pi, g, o, m, r) {
     if (o.isInstancedMesh) {
       const old = r && r.vd;
@@ -363,8 +388,15 @@ export function installFastDraw(renderer, block) {
         r.vd = null;
         dropVAO(old);
       }
-      return makeVAO(pi, g, o, m);
+      const vd = makeVAO(pi, g, o, m);
+      if (vd) {
+        watch(g);
+        (g._fgi || (g._fgi = new Set())).add(vd);
+        if (!o._fdl) { o._fdl = true; o.addEventListener('dispose', meshGone); }
+      }
+      return vd;
     }
+    watch(g);
     const list = g._fg || (g._fg = []);
     for (let i = list.length - 1; i >= 0; i--) {
       const vd = list[i];
@@ -392,7 +424,12 @@ export function installFastDraw(renderer, block) {
     }
     return put(o, { g, m, gv: g._fv, ok: pp.ok, pp, vd, inst, im: inst ? o.instanceMatrix : null, ic: inst ? o.instanceColor : null, kind });
   }
-  const put = (o, r) => { if (C.shadow) o._fs = r; else o._fd = r; return r; };
+  const put = (o, r) => {
+    const old = C.shadow ? o._fs : o._fd;
+    if (old && old.inst && old.vd && old.vd !== (r && r.vd)) dropVAO(old.vd); // (an instanced mesh's own)
+    if (C.shadow) o._fs = r; else o._fd = r;
+    return r;
+  };
   function learn(camera, scene, g, m, o) {
     toThree(true);
     ctl.slow++;
