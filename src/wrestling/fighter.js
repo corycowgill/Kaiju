@@ -553,7 +553,8 @@ export class Fighter {
     // Fired up: it takes a share of the foe's offence and sells none of it (the reactions are skipped below)
     const nosell = this.comebackPhase !== '' && !blocked && !!this.opponent && by === this.opponent.id && kind !== 'finisher';
     if (nosell) amount *= TUNE.cbNoSell;
-    if (!KO_KINDS[kind] && amount >= this.hp) amount = this.hp - 1;
+    // (on Easy the player can put the rival away with anything: a child punching it to nothing wins the fall)
+    if (!KO_KINDS[kind] && amount >= this.hp && !this._easyKO(by)) amount = this.hp - 1;
     if (amount <= 0) return 0;
     let dealt;
     if (this.isPlayer) {
@@ -584,6 +585,12 @@ export class Fighter {
     if (this.state === 'taunting' && dealt > 1 && this.comebackPhase !== 'fire') this._tauntInterrupted(by);
     if (this.hp <= 0) this._ko(by, x, y, z);
     return dealt;
+  }
+
+  /** Easy solo match: the player's plain strikes, stomps and powers can knock the rival out. */
+  _easyKO(by) {
+    const c = this.ctx;
+    return !this.isPlayer && !!this.opponent && by === this.opponent.id && c.aiLevel === 'easy' && !c.tutorial && !c.local?.enabled && !this.W.online;
   }
 
   _ko(by, x, y, z) {

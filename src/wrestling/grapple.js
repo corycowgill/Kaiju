@@ -65,6 +65,7 @@ export const GRAPPLE = {
   // (made easier: was 0.07 + 0.22 S per press, 0.22 drain, so a hurt kaiju needed 5+ presses a second
   //  and could not get out before 2.7 even then; now ~3 a second gets a hurt one out)
   pinGain: 0.15, pinGainS: 0.22, pinDecay: 0.12, pinLate: 2.3,
+  pinEasy: 1.6, pinEasyRival: 0.2,     // Easy (solo): x the player's kick-out mashing, and less fight in the rival's kick-out strength
   pinFirstMatch: 1.6,                  // x the player's kick-out mashing in the first title match (defense 0)
   pinLateS: 0.2,                       // a human's kick-out cannot come before pinLate while its strength is under this (then earlier: any time from 0.6)
   kickSpan: 0.78,                       // the rival's kick-out curve: strength 0.13 .. 0.13 + span maps 2.95 s .. 0.45 s (wider = more 2.9s)
@@ -289,7 +290,8 @@ export function createGrapple(ctx, W) {
     if ((!hold.locked && hold.phase === 'lockup') || hold.phase === 'carry' || hold.phase === 'hoist' || (hold.phase === 'swing' && hold.turns < 2)) {
       if (iv.mash > 0) {
         const g = G.escapeGain * (0.35 + 0.65 * V.stamina / V.maxStamina) * (1 + 0.5 * Math.max(0, V.grabChain - 1)) * (hold.phase === 'lockup' ? 1 : hold.locked ? 0.25 : 0.45);
-        hold.escape += iv.mash * g;
+        // (Easy: the player breaks the rival's holds with about half the mashing)
+        hold.escape += iv.mash * g * (V.isPlayer && ctx.aiLevel === 'easy' && !ctx.tutorial && !ctx.local?.enabled && !W.online ? 1.8 : 1);
       }
       hold.escape = Math.max(0, hold.escape - G.escapeDecay * dt);
       if (hold.phase === 'lockup' && !hold.noRev && t <= ((V.isPlayer || (ctx.local?.enabled || W.online)) ? G.revWindowPlayer : G.revWindow) && iv.grab) { reverse(); return; }
@@ -799,13 +801,15 @@ export function createGrapple(ctx, W) {
     take(A, V);
     pin.active = true; pin.done = false; pin.A = A; pin.V = V; pin.who = A.id; pin.target = V.id;
     pin.t = 0; pin.count = 0; pin.meter = 0; pin.forced = !!forced; pin.nearSent = false;
-    const S = pinStrength(V) + ((V.isPlayer || (ctx.local?.enabled || W.online)) ? 0 : 0.05 * (W.match.state.difficulty || 0));
+    const easy = ctx.aiLevel === 'easy' && !ctx.tutorial && !ctx.local?.enabled && !W.online;
+    const S = pinStrength(V) + ((V.isPlayer || (ctx.local?.enabled || W.online)) ? 0 : 0.05 * (W.match.state.difficulty || 0) - (easy ? GRAPPLE.pinEasyRival : 0));
     pin.strength = S;
     // Off a finisher: over, unless the roll gives this kaiju the one kick-out of its match (and then only at 2.9)
     const hpF = Math.max(0, V.hp) / Math.max(1, V.maxHp);
     pin.fin = !forced && V.finished > 0;
     // (the first title match: a new player gets a real chance at the rival's finisher, mashing still decides it)
-    const firstP = (V.isPlayer || (ctx.local?.enabled || W.online)) && !(W.match.state.defense > 0);
+    // (and on Easy, every match: a child gets the same real chance at the rival's finisher)
+    const firstP = (V.isPlayer || (ctx.local?.enabled || W.online)) && (!(W.match.state.defense > 0) || easy);
     pin.finOk = pin.fin && (firstP
       ? V.finKicked < GRAPPLE.finFirstKicks && hpF >= GRAPPLE.finFirstHpMin && Math.random() < GRAPPLE.finFirstChance
       : !V.finKicked && hpF >= GRAPPLE.finKickHpMin && Math.random() < Math.min(GRAPPLE.finKickMax, GRAPPLE.finKickBase + GRAPPLE.finKickHp * (hpF - GRAPPLE.finKickHpMin)));
@@ -901,7 +905,8 @@ export function createGrapple(ctx, W) {
       const S = clamp01(pin.strength);
       // (presses come in real time: in the slow motion each one is worth its share of a real second, not more)
       // (the first title match is forgiving: a new player's mashing counts for more)
-      const first = W.match.state.defense > 0 ? 1 : G.pinFirstMatch;
+      const easy = ctx.aiLevel === 'easy' && !ctx.tutorial && !ctx.local?.enabled && !W.online;
+      const first = Math.max(W.match.state.defense > 0 ? 1 : G.pinFirstMatch, easy ? G.pinEasy : 1);
       if (V.intent.mash > 0) pin.meter += V.intent.mash * (G.pinGain + G.pinGainS * S) * first * Math.min(1, W.match.timeScale || 1);
       pin.meter = Math.max(0, pin.meter - G.pinDecay * dt);
       // The more beaten it is, the later even perfect mashing can get the shoulder up: a hurt kaiju's kick-outs are near falls

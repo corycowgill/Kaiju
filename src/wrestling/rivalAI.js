@@ -167,6 +167,16 @@ export const AI_TUNE = {
   farGap: 62,                 // further than this it is not a fight but a chase
 };
 
+/** How the menu's AI LEVEL changes the brain (solo matches only; medium and hard are the curve above).
+ *  Easy is for a child: it reacts late, rarely defends, never turns a grab around or mashes out of a
+ *  hold, attacks one move at a time with long breaks, and stays down longer. Each is a multiplier. */
+export const AI_BRAIN = Object.freeze({
+  easy: Object.freeze({ react: 1.6, guard: 0.1, reversal: 0, block: 0.3, grabRev: 0, grabDodge: 0, counter: 0, punish: 0.2,
+    holdMash: 0, downMash: 0.5, lull: 2.4, pause: 2.2, burstMax: 1, power: 0.4, lock: 2, fireUp: 0 }),
+});
+const BRAIN_NONE = Object.freeze({ react: 1, guard: 1, reversal: 1, block: 1, grabRev: 1, grabDodge: 1, counter: 1, punish: 1,
+  holdMash: 1, downMash: 1, lull: 1, pause: 1, burstMax: Infinity, power: 1, lock: 1, fireUp: 1 });
+
 /** What the commentary says when a persona beat happens ({0} = the rival's name). */
 const VOICE = Object.freeze({
   godzilla: {
@@ -281,8 +291,10 @@ export function createRivalAI(ctx, W) {
   };
   const T = AI_TUNE;
   const sk = (pair) => lerp(pair[0], pair[1], S.k);
+  // (the AI LEVEL's brain: solo matches only, never a training partner, a local or an online one)
+  const B = () => (!ctx.local?.enabled && !W.online && !ctx.tutorial && AI_BRAIN[ctx.aiLevel]) || BRAIN_NONE;
   const note = (tag, a, b) => { if (ai.onNote) ai.onNote(tag, a, b); };
-  const react = () => sk(T.react) * P.react * (now < S.rockedUntil ? 1.6 : 1) * (0.85 + 0.3 * rnd());
+  const react = () => sk(T.react) * P.react * B().react * (now < S.rockedUntil ? 1.6 : 1) * (0.85 + 0.3 * rnd());
   const hpF = (f) => Math.max(0, f.hp) / Math.max(1, f.maxHp);
   // Heel tricks (cheap shots, boo-bait stomps, gloating reversals) are for the heels (roster.js): a face with a high
   // `cheap` number is a sharp opportunist, never a cheat
@@ -377,12 +389,12 @@ export function createRivalAI(ctx, W) {
     const des = 1 + 0.8 * S.desperate, lazy = 1 - 0.6 * S.cocky;
     if (st === 'staggered' || st === 'blocking') {
       // Between the hits of a string: the reflex to cover up as soon as it can
-      if (rnd() < lerp(T.guardOut[0], T.guardOut[1], Math.pow(S.k, 1.5)) * P.guardOut * des * lazy + (st === 'blocking' ? 0.5 : 0)) { S.thrDo = 1; S.thrActAt = now; }
+      if (rnd() < lerp(T.guardOut[0], T.guardOut[1], Math.pow(S.k, 1.5)) * P.guardOut * des * lazy * B().guard + (st === 'blocking' ? 0.5 : 0)) { S.thrDo = 1; S.thrActAt = now; }
       return;
     }
     const braced = (me.gapTo(foe) < 16 && S.foeAggro > 1.2) || kind === 'clothesline'; // it saw the run-up
     const see = now + react() * (braced ? T.expect : 1);
-    const u = rnd(), pRev = sk(T.reversal) * P.reversal * des * lazy, pBlk = sk(T.block) * (0.4 + 0.6 * P.guard) * des * lazy;
+    const u = rnd(), pRev = sk(T.reversal) * P.reversal * des * lazy * B().reversal, pBlk = sk(T.block) * (0.4 + 0.6 * P.guard) * des * lazy * B().block;
     if (now < S.rockedUntil) return; // still seeing stars: it eats this one
     if (u < pRev) {
       const lead = 0.06 + rnd() * 0.1 + (rnd() - 0.5) * 2 * sk(T.revJitter);
@@ -414,7 +426,7 @@ export function createRivalAI(ctx, W) {
     // It blocked one: answer once the string is over (a poor fighter answers too soon and eats the next hit)
     const last = e.kind !== 'light' || e.combo >= 3;
     const early = !last && rnd() < lerp(0.22, 0.02, S.k);
-    if ((last || early) && rnd() < P.counter * lerp(0.45, 1, S.k)) {
+    if ((last || early) && rnd() < P.counter * lerp(0.45, 1, S.k) * B().counter) {
       S.counterAt = now + TUNE.blockStun + 0.03 + rnd() * lerp(0.2, 0.04, S.k);
       S.counterAct = chooseOf(P.counterAct);
     }
@@ -433,17 +445,17 @@ export function createRivalAI(ctx, W) {
   function open(dur, weight) {
     if (now + dur <= S.openUntil) return;
     S.openUntil = now + dur; S.openSeen = now + react();
-    S.openGo = rnd() < sk(T.punish) * P.punish * weight * (1 - 0.5 * S.cocky) * (1 + 0.5 * S.desperate);
+    S.openGo = rnd() < sk(T.punish) * P.punish * B().punish * weight * (1 - 0.5 * S.cocky) * (1 + 0.5 * S.desperate);
   }
   function onGrabAttempt(e) {
     if (e.who !== 'player') return;
     S.gthr = true; S.gthrAt = now + MOVES.grab.startup; S.gthrSeen = now + react();
-    S.gthrDo = rnd() < sk(T.grabDodge) * (0.4 + P.evade) && S.gthrSeen < S.gthrAt - 0.12 ? 1 : 0;
+    S.gthrDo = rnd() < sk(T.grabDodge) * (0.4 + P.evade) * B().grabDodge && S.gthrSeen < S.gthrAt - 0.12 ? 1 : 0;
   }
   function onGrabStart(e) {
     if (e.who === 'player') {
       // In the tie-up: turn it around at once (a read, decided here), else fight the hold
-      const p = sk(T.grabRev) * P.grabRev * (1 + 0.6 * S.desperate);
+      const p = sk(T.grabRev) * P.grabRev * B().grabRev * (1 + 0.6 * S.desperate);
       S.grabRevAt = rnd() < p ? now + 0.06 + rnd() * 0.15 : -1;
       S.mashFrom = now + react();
       S.thr = false; S.gthr = false;
@@ -463,7 +475,7 @@ export function createRivalAI(ctx, W) {
     const reach = pw === 'stomp' ? 55 : pw === 'charge' ? 95 : pw === 'ult' ? 150 : 0;
     if (eta > 0 && d < reach && (me.state === 'neutral' || me.state === 'blocking') && now >= S.rockedUntil) {
       const see = now + react() * (S.beamEye > 0.5 ? T.expect : 1);
-      if (see < now + eta - 0.05 && rnd() < sk(T.block) * (0.5 + 0.5 * P.guard) * (1 + 0.8 * S.desperate) * (1 - 0.6 * S.cocky)) {
+      if (see < now + eta - 0.05 && rnd() < sk(T.block) * (0.5 + 0.5 * P.guard) * B().block * (1 + 0.8 * S.desperate) * (1 - 0.6 * S.cocky)) {
         S.thr = true; S.thrKind = pw; S.thrHitAt = now + eta + 0.35; S.thrDo = 1; S.thrActAt = see;
       }
     }
@@ -522,12 +534,12 @@ export function createRivalAI(ctx, W) {
   // ------------------------------------------------------------------ tempo
   function enterEngage() {
     S.mode = 'engage';
-    S.budget = P.burst[0] + Math.floor(rnd() * (P.burst[1] - P.burst[0] + 1) + sk(T.burst) * rnd() + S.desperate);
+    S.budget = Math.min(B().burstMax, P.burst[0] + Math.floor(rnd() * (P.burst[1] - P.burst[0] + 1) + sk(T.burst) * rnd() + S.desperate));
     S.pauseT = 0;
   }
   function enterLull(dur) {
     S.mode = 'lull';
-    S.modeT = dur !== undefined ? dur : lerp(P.lull[0], P.lull[1], rnd()) * sk(T.lull) * (1 + 0.5 * S.cocky) * (1 - 0.45 * S.desperate);
+    S.modeT = dur !== undefined ? dur : lerp(P.lull[0], P.lull[1], rnd()) * sk(T.lull) * B().lull * (1 + 0.5 * S.cocky) * (1 - 0.45 * S.desperate);
     S.strafe = rnd() < 0.35 ? -S.strafe : S.strafe;
   }
 
@@ -770,7 +782,7 @@ export function createRivalAI(ctx, W) {
   function powerW(me, name, gap) {
     const canName = name === 'stomp' ? 'pstomp' : name;
     if (!me.can(canName) || !spendOk(me, POWERS[name].cost)) return 0;
-    const rate = sk(T.powerRate) * (1 + 0.8 * S.desperate) * P.pw[name];
+    const rate = sk(T.powerRate) * B().power * (1 + 0.8 * S.desperate) * P.pw[name];
     if (name === 'beam') return gap > 26 && gap < 165 ? rate * (gap > 45 ? 1.2 : 0.6) : 0;
     if (name === 'roar') return gap < 20 ? rate * 0.7 * (gap < 11 && S.foeAggro > 1 ? lerp(0.8, 0.1, S.k) : 1) : 0; // (a jab stops it cold: the better ones wait for room)
     if (name === 'charge') return gap > 12 && gap < 36 ? rate * 0.8 : 0;
@@ -954,7 +966,7 @@ else {
     S.plan = '';
     if (S.mode !== 'engage') return;
     if (S.budget <= 0 || me.gapTo(foe) > 40) { S.budget = Math.min(S.budget, 0); return; } // think() turns that into the lull
-    S.pauseT = sk(T.pause) * (1 + rnd());
+    S.pauseT = sk(T.pause) * B().pause * (1 + rnd());
   }
 
   function runPlan(dt, me, foe, it, gap) {
@@ -1356,7 +1368,7 @@ else {
   function struggle(dt, me, it) {
     const h = W.grapple.hold;
     if (S.grabRevAt >= 0 && now >= S.grabRevAt) { S.grabRevAt = -1; if (h.phase === 'lockup' && !h.noRev) it.grab = true; }
-    if (now >= S.mashFrom) mash(dt, it, sk(T.mash) * (0.55 + 0.45 * hpF(me)));
+    if (now >= S.mashFrom && B().holdMash > 0) mash(dt, it, sk(T.mash) * B().holdMash * (0.55 + 0.45 * hpF(me)));
   }
   // It has the foe: pick the move (once), then steer the whip / carry / swing
   function driveHold(dt, me, foe, it) {
@@ -1384,7 +1396,7 @@ else {
           if (S.holdMove === 'sig2' && S.dozerOn) voice('building');
           else voice('sig');
         } else S.dozerOn = false;
-        S.holdAt = Math.min(G.lockAuto - 0.08, G.lockMin + 0.05 + sk(T.lockDelay) * (0.5 + rnd())); // (left any longer, the core makes it the lift)
+        S.holdAt = Math.min(G.lockAuto - 0.08, G.lockMin + 0.05 + sk(T.lockDelay) * B().lock * (0.5 + rnd())); // (left any longer, the core makes it the lift)
         S.turns = Math.max(1, P.swingTurns - (rnd() < 0.4 ? 1 : 0));
         S.showT = 0.25 + P.showHold * (0.4 + rnd() * 0.8) * (1 + 0.6 * S.cocky);
         if (S.holdMove === 'slam') {
@@ -1547,7 +1559,7 @@ else {
       // The comeback: hurt and behind, it fires up (Gorrak hulks up at once; the machine is slower to)
       // (one roll per offer: a yes fires after a short sell, a no waits 6 s; about half the offers at the first match)
       if (me.comebackReady) {
-        if (S.fireTry === 0) S.fireTry = rnd() < P.fireUp * lerp(0.55, 1, S.k) ? 0.3 + rnd() * 0.5 : -6;
+        if (S.fireTry === 0) S.fireTry = rnd() < P.fireUp * B().fireUp * lerp(0.55, 1, S.k) ? 0.3 + rnd() * 0.5 : -6;
         else if (S.fireTry > 0) {
           S.fireTry -= dt;
           if (S.fireTry <= 0) { S.fireTry = -6; it.taunt = true; voice('fire'); note('fire-up', '', ''); }
@@ -1565,7 +1577,7 @@ else {
         case 'blocking': guarding(me, foe, it); break;
         case 'downed':
           // Mashing gets it up sooner; a hurt one stays down longer (and sells it)
-          if (!me.held && me.falling <= 0) mash(dt, it, sk(T.mash) * (0.35 + 0.65 * hpF(me)));
+          if (!me.held && me.falling <= 0) mash(dt, it, sk(T.mash) * B().downMash * (0.35 + 0.65 * hpF(me)));
           break;
         default: break;
       }

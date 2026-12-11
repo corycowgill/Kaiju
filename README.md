@@ -97,6 +97,13 @@ Use a shared keyboard, P1 keyboard + P2 controller, or two standard controllers.
 
 New to the Title Match? Pick **Training · learn the moves** in the PLAYERS list on the fighter screen: seventeen short lessons against a partner who will not fight back, from moving and striking through blocks, reversals, every grapple, powers and the finisher to the pin. Nothing in a training session is recorded.
 
+The solo Title Match's **AI LEVEL** sets the rival. **Easy** is meant for a child: the rival reacts
+late, attacks one move at a time with long breaks, rarely blocks, never reverses a grab or mashes out
+of your hold, hits half as hard with 70% of the health, and can be knocked out with plain punches. Your
+kick-outs and hold escapes need about half the mashing, its kick-outs come less often, and you get a
+real chance to kick out of its finisher. Medium is the game as tuned; Hard reacts faster, defends more
+and hits harder (`AI_LEVELS` in `src/wrestling/match.js`, `AI_BRAIN` in `src/wrestling/rivalAI.js`).
+
 Grab a downed opponent: hold to pin, tap to pick up. In a lock-up, move and strike to choose a throw; grab performs a slam. Mash your own strike, grab or power buttons to escape a pin or hold. The in-game **CONTROLS** panel shows these bindings. Some keyboards limit simultaneous keys; a controller layout avoids that hardware limitation.
 
 P2 is a guest. The active P1 profile records local wins, losses, falls and the opponent separately from solo modes. Local matches do not advance solo trophies, high scores, challenges or championship campaigns. **Play Again** rematches the same setup.

@@ -20,7 +20,9 @@ import { placeText } from './venue.js';
  *  skill scales and shifts the difficulty the AI turns into reactions, blocks and reversals
  *  (rivalAI.js AI_TUNE), floor is the least it may be; atk and hp scale its damage and health. */
 export const AI_LEVELS = {
-  easy: { skillMul: 0.45, skillAdd: 0, floor: 0, cap: 0.3, atk: 0.75, hp: 0.82 },
+  // (easy is for a child: it also gets a gentler brain, rivalAI.js AI_BRAIN, can be finished with plain strikes,
+  //  fighter.js, and kicks out of pins less while the player kicks out more easily, grapple.js)
+  easy: { skillMul: 0, skillAdd: 0, floor: 0, cap: 0, atk: 0.5, hp: 0.7 },
   medium: { skillMul: 1, skillAdd: 0, floor: 0, cap: Infinity, atk: 1, hp: 1 },
   hard: { skillMul: 1.15, skillAdd: 0.45, floor: 0.45, cap: Infinity, atk: 1.2, hp: 1.15 },
 };

@@ -553,10 +553,12 @@ if (mode === 'wrestling') await step('wrestling', async () => {
   // Scripted input for both fighters: merged into their intents after input.js and the AI have written theirs
   const drive = { player: {}, rival: {} };
   const EDGES = ['strike', 'heavy', 'grab', 'pin', 'taunt', 'finisher', 'mash', 'power'];
+  let rivalHeldMash = 0; // (frames the rival's brain mashed while the player held it)
   {
     const g = wr.W.grapple, gu = g.update;
     g.update = function (dt) {
       for (const id of ['player', 'rival']) { Object.assign(wr.W[id].intent, drive[id]); for (const k of EDGES) delete drive[id][k]; }
+      if (this.hold.active && this.hold.V === wr.W.rival && wr.W.rival.intent.mash > 0) rivalHeldMash++;
       return gu.call(this, dt);
     };
   }
@@ -754,8 +756,25 @@ if (mode === 'wrestling') await step('wrestling', async () => {
       expect(until(() => M.phase === 'fight' && M.fall === 2, 12), 'no second fall after the first');
       expect(upgradesOffered === 0, 'the title match offered a power-up pick between falls (owner: it must not)');
       expect(pl.state === 'neutral' && rv.state === 'neutral' && rv.hp > rv.maxHp * 0.5, 'fighters were not reset for the second fall');
-      // ---- a knockout is a fall: forced cover, three count, the match is won ----
-      qa.ko('rival');
+      // ---- Easy: the rival never mashes out of the player's hold, and plain strikes finish it ----
+      ctx.aiLevel = 'easy';
+      faceOff();
+      const esc0 = qa.events.list.filter((e) => e.ev === EV.GRAB_ESCAPED && e.who === 'rival').length;
+      rivalHeldMash = 0;
+      drive.player.grab = true;
+      expect(until(() => W.grapple.hold.active && W.grapple.hold.A === pl, 2), 'easy: the player\'s grab did not take hold');
+      W.ai.enabled = true; // (its brain, held: on Easy it must not fight the grip)
+      for (let f = 0; f < 150 && W.grapple.hold.active; f++) tick();
+      W.ai.enabled = false;
+      expect(qa.events.list.filter((e) => e.ev === EV.GRAB_ESCAPED && e.who === 'rival').length === esc0 && rivalHeldMash === 0, `easy: the rival fought the player's hold (mashed ${rivalHeldMash} frames)`);
+      drive.player = {};
+      until(() => !W.grapple.active && pl.state === 'neutral' && (rv.state === 'neutral' || rv.state === 'downed'), 8);
+      until(() => rv.state === 'neutral', 8);
+      // ---- a knockout is a fall: forced cover, three count, the match is won (on Easy, by punching it out) ----
+      faceOff(); rv.hp = 2; rv.invulnT = 0;
+      for (let i = 0; i < 180 && rv.state !== 'ko'; i++) { if (i % 10 === 0) drive.player.strike = true; tick(); }
+      ctx.aiLevel = 'medium';
+      if (rv.state !== 'ko') { fail(`easy: plain strikes did not knock out a rival on ${rv.hp} HP (${rv.state})`); qa.ko('rival'); }
       expect(n(EV.KO) === 1, 'no ko event');
       expect(until(() => !!over, 20), 'a rival KO in the deciding fall did not end the match');
       if (!over || over.victory !== true || !over.text || !over.text.title) fail('wrestling: a rival KO did not end the match as a win with result text');
