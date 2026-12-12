@@ -14,7 +14,7 @@ export const FIGHTERS = Object.freeze([
   'thornwake',
   'ferrumaw',
 ]);
-export const CITIES = Object.freeze(['chicago', 'tokyo', 'dc', 'nyc', 'seattle', 'sf']);
+export const CITIES = Object.freeze(['chicago', 'nyc', 'tokyo', 'seattle', 'sf', 'dc']); // (the menu's order)
 export const EDGES = Object.freeze(['strike', 'heavy', 'grab', 'pin', 'taunt', 'finisher', 'skip']);
 export function sanitizeInput(value = {}) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) value = {};

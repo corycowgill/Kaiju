@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.81', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.82', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -110,15 +110,15 @@ function trySetHighScore(s) {
 }
 
 // ------------------------- Level select -------------------------
-// ?level= wins (testing), then the saved menu pick, then Washington DC. The menu lists the
-// cities in this object's order.
+// ?level= wins (testing), then the saved menu pick, then the first city here. The menu lists
+// the cities in this object's order.
 const LEVELS = {
-  dc: { name: 'WASHINGTON DC', short: 'DC', jp: 'ワシントン', tag: 'LATE MORNING · THE NATIONAL MALL', h2: 'WASHINGTON DC DESTRUCTION', h2jp: 'ワシントン破壊', arena: true, data: true, title: 'NATIONAL MALL HEAVYWEIGHT TITLE' },
   chicago: { name: 'CHICAGO', short: 'CHICAGO', jp: 'シカゴ', tag: 'GOLDEN HOUR · THE LOOP', h2: 'CHICAGO DESTRUCTION', h2jp: 'シカゴ破壊', arena: true, data: true, title: 'CHICAGO HEAVYWEIGHT TITLE' },
   nyc: { name: 'NEW YORK CITY', short: 'NYC', jp: 'ニューヨーク', tag: 'AFTERNOON · MIDTOWN MANHATTAN', h2: 'NEW YORK CITY DESTRUCTION', h2jp: 'ニューヨーク破壊', arena: true, data: true, title: 'NEW YORK HEAVYWEIGHT TITLE' },
+  tokyo: { name: 'TOKYO', short: 'TOKYO', jp: '東京', tag: 'NEON DUSK · TOKYO BAY', h2: 'TOKYO DESTRUCTION', h2jp: '東京破壊', arena: true, data: true, title: 'TOKYO HEAVYWEIGHT TITLE' },
   seattle: { name: 'SEATTLE', short: 'SEATTLE', jp: 'シアトル', tag: 'LATE AFTERNOON · ELLIOTT BAY', h2: 'SEATTLE DESTRUCTION', h2jp: 'シアトル破壊', arena: true, data: true, title: 'SEATTLE HEAVYWEIGHT TITLE' },
   sf: { name: 'SAN FRANCISCO', short: 'SF', jp: 'サンフランシスコ', tag: 'MORNING · SAN FRANCISCO BAY', h2: 'SAN FRANCISCO DESTRUCTION', h2jp: 'サンフランシスコ破壊', arena: true, data: true, title: 'SAN FRANCISCO HEAVYWEIGHT TITLE' },
-  tokyo: { name: 'TOKYO', short: 'TOKYO', jp: '東京', tag: 'NEON DUSK · TOKYO BAY', h2: 'TOKYO DESTRUCTION', h2jp: '東京破壊', arena: true, data: true, title: 'TOKYO HEAVYWEIGHT TITLE' },
+  dc: { name: 'WASHINGTON DC', short: 'DC', jp: 'ワシントン', tag: 'LATE MORNING · THE NATIONAL MALL', h2: 'WASHINGTON DC DESTRUCTION', h2jp: 'ワシントン破壊', arena: true, data: true, title: 'NATIONAL MALL HEAVYWEIGHT TITLE' },
 };
 // data: built from a map layout (src/levels/<level>.js): GLB buildings on
 // every tier, the look layer, open water, explicit bounds and spawns
@@ -140,7 +140,7 @@ function _detectLevel() {
     const saved = playerStorage.getItem(LEVEL_KEY);
     if (saved && LEVELS[saved]) return saved;
   } catch (e) { /* storage blocked: default */ }
-  return 'dc';
+  return Object.keys(LEVELS)[0];
 }
 let selectedLevel = _detectLevel();
 function _setLevel(level) {
