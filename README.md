@@ -556,8 +556,9 @@ Then visit `http://localhost:8000` and start stomping.
 `tools/perf_bench.mjs` plays scripted runs in your installed Chrome on your own graphics card
 (not the software rasteriser `browser_look.mjs` uses) and reports frame rate, 1% lows,
 p50/p99/max frame times, the CPU/GPU split, draws, the JS behind the worst frames, and every
-shader program the game had to build mid-play (each one is a freeze). It needs `playwright-core`
-(`npm i -g playwright-core`, or point `PW_DIR` at a folder that has it).
+shader program the game had to build mid-play (each one is a freeze). It needs Google Chrome
+installed and `playwright-core` where Node can find it: on `NODE_PATH`, or in a folder named by
+`PW_DIR` (`npm i playwright-core` there).
 
 ```bash
 node tools/perf_bench.mjs --level chicago --scenario spin,run,fight --frames 900 --repeat 3
