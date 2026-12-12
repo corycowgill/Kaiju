@@ -551,6 +551,33 @@ npx serve
 
 Then visit `http://localhost:8000` and start stomping.
 
+## Measuring Performance
+
+`tools/perf_bench.mjs` plays scripted runs in your installed Chrome on your own graphics card
+(not the software rasteriser `browser_look.mjs` uses) and reports frame rate, 1% lows,
+p50/p99/max frame times, the CPU/GPU split, draws, the JS behind the worst frames, and every
+shader program the game had to build mid-play (each one is a freeze). It needs `playwright-core`
+(`npm i -g playwright-core`, or point `PW_DIR` at a folder that has it).
+
+```bash
+node tools/perf_bench.mjs --level chicago --scenario spin,run,fight --frames 900 --repeat 3
+node tools/perf_bench.mjs --root ../other-checkout --level tokyo --scenario fight --hitch 8
+```
+
+Runs are deterministic (seeded RNG, a virtual 1/60 s clock), so frame *n* of two builds is the
+same moment of the same fight. That makes "faster, and nothing looks different" provable:
+
+```bash
+node tools/perf_bench.mjs --root ../before --level tokyo --shots .look/a --frames 600
+node tools/perf_bench.mjs --root .         --level tokyo --shots .look/b --frames 600
+node tools/perf_diff.mjs .look/a .look/b --out .look/diff
+```
+
+A change that alters nothing on screen comes out at 0.000% of pixels in `spin` and at most
+~0.06% in fights. Wrestling (`--mode title`) is not deterministic yet: its arena crowd draws
+random numbers on its own schedule. Read the header of `perf_bench.mjs` for the rest
+(`--passes`, `--profile`, `--vsync`, phone mode with `--query "&mobile=1"`).
+
 ---
 
 ## More Hallucinated Games
