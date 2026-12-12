@@ -3276,12 +3276,16 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   { const m = new THREE.Mesh(new THREE.RingGeometry(18, 22, 32), new THREE.MeshBasicMaterial({ color: 0xff5544, side: THREE.DoubleSide, transparent: true, opacity: 0.7 })); stagedEnemies.push(m); stage.add(m); }
   // ...and every element power of the run's kaiju (player and rival): drawn in the warm frame,
   // then their puff layers and ribbons go to powerVfx's pool, so a power in play reuses them
-  // instead of making buffers (resetKaijuPowers after the warm frame)
+  // instead of making buffers (resetKaijuPowers after the warm frame). A VS duel's rival is
+  // loaded after this (startDuel), but who it is is known now: its beam and impact (another
+  // element's programs and mark) were first built in play, the first time it fired from range.
+  const fighters = [state.monsterCfg, _rivalCache && _rivalCache.cfg,
+    modePicker.value === 'vs' && !localMatch && !onlineSession ? MONSTERS[rivalKey(state.monsterKey)] : null];
   {
     const stub = Object.create(world);
     stub.scene = stage; stub.effects = []; stub.shells = []; stub.debris = [];
     const P = new THREE.Vector3(0, 2, 0), D = new THREE.Vector3(0, 0, 1);
-    for (const cfg of [state.monsterCfg, _rivalCache && _rivalCache.cfg]) {
+    for (const cfg of fighters) {
       if (!cfg) continue;
       for (const move of ['beam', 'impact', 'roar', 'charge', 'ult']) {
         try { spawnKaijuPower(stub, cfg, move, P, { direction: D, extent: 20 }); } catch (e) { warnOnce('prewarm|kp|' + move, '[prewarm] kaiju power not staged:', e && e.message); }
@@ -3321,7 +3325,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   }
   // ...the marks the powers leave on the street (after the sheets: each needs its pattern)
   const marks = new THREE.Group();
-  stagePowerDecals(marks, [state.monsterCfg, _rivalCache && _rivalCache.cfg]);
+  stagePowerDecals(marks, fighters);
   const marksLink = _linkAsync(marks);
   stage.add(marks);
   // ...and the shadow pass's depth variants of all of it. That pass draws
