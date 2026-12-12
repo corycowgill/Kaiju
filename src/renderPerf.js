@@ -73,9 +73,15 @@ const PER_PASS = new Set(['ambientLightColor', 'directionalLights', 'directional
 const SAMPLER_2D = 0x8b5e, PMREM = 306, TRIANGLES = 4;
 
 /** @param renderer the game's  @param block a Float32Array uniform every material shares (look.js lookData)
- *  Returns { on } (set false: three draws everything), or null where it does not apply. ?fastdraw=0 leaves it out. */
+ *  Returns { on } (set false: three draws everything), or null where it does not apply.
+ *  OFF unless the page has ?fastdraw=1. Measured on the finished build (RTX 4060, i9-13900F, three-run
+ *  medians, 900 frames): 4-6% more frames a second uncapped in Tokyo and Chicago fights (fewer in NYC),
+ *  but the worst frames got worse: Tokyo spin's 1% low 112 -> 33 fps, its slowest frame 12 -> 97 ms,
+ *  single GL calls held 20-36 ms by a GPU process that fell behind. At 60 Hz with vsync the two were
+ *  identical (spin 1% low 58 / 55, fight 42 / 42). Kept, to be measured again on slower CPUs, where
+ *  its 1.3 ms of CPU a fight frame (6.2 vs 7.5) may be worth more. */
 export function installFastDraw(renderer, block) {
-  if (THREE.REVISION !== '160' || !renderer.capabilities.isWebGL2 || /[?&]fastdraw=0\b/.test(location.search)) return null;
+  if (THREE.REVISION !== '160' || !renderer.capabilities.isWebGL2 || !/[?&]fastdraw=1\b/.test(location.search)) return null;
   const gl = renderer.getContext(), state = renderer.state, properties = renderer.properties, info = renderer.info;
   const slow = renderer.renderBufferDirect, render0 = renderer.render;
   if (!slow || !render0 || !state || !state.useProgram || !state.setMaterial || !properties || !info.update) return null;
