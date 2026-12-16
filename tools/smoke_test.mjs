@@ -1451,7 +1451,7 @@ await step('squash', () => {
     if (!m4.elements.every(Number.isFinite)) { bad++; return; }
     const e0 = before[i][j].elements, sy0 = Math.hypot(e0[4], e0[5], e0[6]), sy = Math.hypot(m4.elements[4], m4.elements[5], m4.elements[6]);
     if (sy0 < 1e-6) return;
-    if (sy < 0.01 * sy0) gone++; else if (sy / sy0 > 0.12 && sy / sy0 < 0.45) flat++; else bad++;
+    if (sy < 0.01 * sy0) gone++; else if (sy / sy0 > 0.12 && sy / sy0 < 0.75) flat++; else bad++;
   }));
   if (bad) fail(`squash: ${bad} slots of squashed buildings neither flattened nor finite`);
   if (!flat) fail('squash: no squashed building is left lying flattened');

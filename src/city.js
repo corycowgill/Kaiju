@@ -1333,12 +1333,13 @@ export class Building {
     const rubMin = Math.min(2.5, Math.max(0.5, big * 0.3));
     for (let i = 0; i < rubbleCount && world; i++) {
       const rubSize = THREE.MathUtils.clamp(big * (ruin ? rand(0.18, 0.32) : rand(0.15, 0.3)), rubMin, 9);
-      // (a crushed one's pieces lie along its walls, not under it)
-      const ra = rand(0, Math.PI * 2), rx = ruin ? Math.cos(ra) * (this.w * 0.55 + rubSize * 0.3) : rand(-this.w / 2.7, this.w / 2.7),
-        rz = ruin ? Math.sin(ra) * (this.d * 0.55 + rubSize * 0.3) : rand(-this.d / 2.7, this.d / 2.7);
-      if (useGLBDebris && _placeRubbleInstanced(world.scene, rubSize, _tintOf(this),
+      // (a crushed one's pieces lie along its walls, not under it, and one on its caved-in roof)
+      const onTop = ruin && i === 0, ra = rand(0, Math.PI * 2);
+      const rx = onTop ? rand(-0.2, 0.2) * this.w : ruin ? Math.cos(ra) * (this.w * 0.55 + rubSize * 0.3) : rand(-this.w / 2.7, this.w / 2.7),
+        rz = onTop ? rand(-0.2, 0.2) * this.d : ruin ? Math.sin(ra) * (this.d * 0.55 + rubSize * 0.3) : rand(-this.d / 2.7, this.d / 2.7);
+      if (useGLBDebris && _placeRubbleInstanced(world.scene, onTop ? rubSize * 0.8 : rubSize, _tintOf(this),
           this.group.position.x + rx,
-          rubSize * 0.15,
+          onTop ? this.h * fall.flat * 0.85 : rubSize * 0.15,
           this.group.position.z + rz,
           rand(-0.2, 0.2), rand(0, Math.PI), rand(-0.2, 0.2))) {
         continue;
@@ -1902,12 +1903,14 @@ function _startFall(world, b) {
     f.squash = true; f.ruin = lowRuin;
     f.n = 2; f.step = 0.08;
     f.T = f.ruin ? 0.42 + Math.min(0.45, b.h * 0.07) : 0.9 + Math.min(1.1, b.h / 45);
-    f.flat = f.ruin ? rand(0.2, 0.32) : THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16);
+    // (a ruin keeps ~1.5 u of itself above its foot, at most 70 % of it: the lot under it may be
+    // raised, a curb or a pier deck 0.8 u up, and a 2.8 u shed crushed to a quarter went under the deck)
+    f.flat = f.ruin ? Math.max(rand(0.2, 0.32), Math.min(0.7, 1.5 / b.h)) : THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16);
     f.splay = f.ruin ? rand(1.05, 1.14) : 1.03;
-    f.lean = rand(0.05, 0.2) * (Math.random() < 0.8 ? 1 : -1);
-    f.roll = rand(-0.09, 0.09);   // (and a little about the other axis: crumpled, not tipped as a block)
+    f.lean = rand(0.08, 0.26) * (Math.random() < 0.8 ? 1 : -1);
+    f.roll = rand(0.04, 0.14) * (Math.random() < 0.5 ? 1 : -1);   // (and a little about the other axis: crumpled, not tipped as a block)
     f.twist = rand(-0.12, 0.12);
-    f.bed = f.ruin ? b.h * rand(0.04, 0.1) : 0;
+    f.bed = f.ruin ? rand(0.03, 0.12) : 0;
     if (flatNow) {
       // Its last pose now (the landing's dust and fire come with it); it never joins the falls
       f.stage = f.n;

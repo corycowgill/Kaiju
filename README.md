@@ -206,8 +206,32 @@ concrete takes the building's stone. A tower or landmark the player fells holds
 a beat of slow motion as it starts to go. A handful of buildings fall in bands
 at once (110 band and block meshes on desktop, 14 on phones; a band that
 would go over is crushed flat instead); the rest of a burst sink and
-flatten as one mass at no extra draws; fences, festival kit and anything under
-5 u still go at once (`_startFall` in `src/city.js`).
+flatten as one mass at no extra draws, and past 44 falls at once (12 on phones)
+they still do, instead of vanishing. Fences and festival kit go at once
+(`_startFall` in `src/city.js`).
+
+**Low buildings are crushed, not deleted.** Houses, shops, garages and
+warehouses under 5 u are most of every city (46 % of Tokyo's buildings, 74 % of
+Chicago's, 84 % of San Francisco's) and used to vanish behind a fireball sized for
+a tower. Now each is squashed where it stands: a jolt, the roof caves, the walls
+splay out, it lists away from the blow and beds into its lot, and it stays lying
+there for the round, crushed to about 1.5 u (a lot may be a raised pier deck). It
+runs on its own instance matrices, no draws of its own, 240 at once on desktop
+and 70 on phones; past that a low building takes its crushed pose in the same
+frame, so an ultimate over a district flattens every house. Its show is its own
+size (`_squashFx`, through the same per-frame budget as every collapse): a puff
+of dust, crumbs the size of its storeys, a spark, now and then a gas flash, and
+about a third of them catch fire. Bridges under 5 u sink into the river.
+
+**Rubble heaps.** Every building of 5 u and up that comes down (not over water)
+leaves a heap of its own floors on its lot (`src/rubbleHeap.js`): a faceted mound
+of slabs, chunks and bent beams in the building's stone, as wide as its
+footprint, that rises while the building falls into it. All of them are one
+instanced mesh (400 lots on desktop, 120 on phones, the oldest reused). Each
+band that gives way also blows dust out of every side at the crush line, not
+only at the street. Flying chunks lose spin and speed at each bounce, come to rest
+on the street instead of skating, a big one kicks up a puff when it lands hard,
+and every chunk shrinks away over its last half-second.
 
 **Damage and wrecks.** A unit below half health trails smoke, thicker below a
 quarter. A killed unit does not vanish: helicopters and jets spin down trailing
