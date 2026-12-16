@@ -22,6 +22,7 @@ import { TOKYO_DEBRIS_GLBS } from './levels/tokyoManifest.js';
 import { setArenaSite } from './levels/chicago_arena.js';
 import { carveUniforms, carveCloneMat, carveDepthMat } from './wrestling/carve.js';
 import { originalMatrix, rememberBuilding } from './online/buildings.js';
+import { addRubbleHeap, updateRubbleHeaps, stageRubbleHeaps } from './rubbleHeap.js';
 import { trimClips, hideBones } from './enemies.js';
 
 // Shared GLTFLoader instance — must be declared early because loadTreeTemplates()
@@ -1324,13 +1325,21 @@ export class Building {
     // Ground rubble (stays permanently): placed at once, so the lot is never bare
     const useGLBDebris = !festival && _debrisTemplates.length > 0;
     // (the pile is as big as the lot: a pair of pieces for a kiosk, nine across a city block)
-    const rubbleCount = festival ? 2 : THREE.MathUtils.clamp(2 + Math.round(this.w * this.d / 110) + Math.floor(Math.random() * 2), 3, 9);
+    // A low building lies crushed on its own lot (_startFall squash): a few smaller pieces at its feet
+    const ruin = !!(fall && fall.ruin), big = Math.max(this.w, this.d);
+    const rubbleCount = festival ? 2 : ruin ? THREE.MathUtils.clamp(1 + Math.round(this.w * this.d / 60), 2, 4)
+      : THREE.MathUtils.clamp(2 + Math.round(this.w * this.d / 110) + Math.floor(Math.random() * 2), 3, 9);
+    // (no piece bigger than the building it came from: a 2 u shop used to leave 2.5 u slabs)
+    const rubMin = Math.min(2.5, Math.max(0.5, big * 0.3));
     for (let i = 0; i < rubbleCount && world; i++) {
-      const rubSize = THREE.MathUtils.clamp(Math.max(this.w, this.d) * rand(0.15, 0.3), 2.5, 9);
+      const rubSize = THREE.MathUtils.clamp(big * (ruin ? rand(0.18, 0.32) : rand(0.15, 0.3)), rubMin, 9);
+      // (a crushed one's pieces lie along its walls, not under it)
+      const ra = rand(0, Math.PI * 2), rx = ruin ? Math.cos(ra) * (this.w * 0.55 + rubSize * 0.3) : rand(-this.w / 2.7, this.w / 2.7),
+        rz = ruin ? Math.sin(ra) * (this.d * 0.55 + rubSize * 0.3) : rand(-this.d / 2.7, this.d / 2.7);
       if (useGLBDebris && _placeRubbleInstanced(world.scene, rubSize, _tintOf(this),
-          this.group.position.x + rand(-this.w / 2.7, this.w / 2.7),
+          this.group.position.x + rx,
           rubSize * 0.15,
-          this.group.position.z + rand(-this.d / 2.7, this.d / 2.7),
+          this.group.position.z + rz,
           rand(-0.2, 0.2), rand(0, Math.PI), rand(-0.2, 0.2))) {
         continue;
       }
@@ -1345,13 +1354,21 @@ export class Building {
         rand(-0.2, 0.2), rand(0, Math.PI), rand(-0.2, 0.2));
     }
 
+    // ...and the heap of its own floors, rising as it comes down into it (rubbleHeap.js).
+    // (Not a crushed low one: it lies there itself. Not a bridge, nor anything over water.)
+    if (world && world.scene && !festival && !ruin && !this.isBridge && this.h >= _SQUASH_H
+        && !(world.isWater && world.isWater(this.group.position.x, this.group.position.z))) {
+      addRubbleHeap(world.scene, this.group.position.x, this.group.position.z, this.w, this.d, this.h, _tintOf(this),
+        typeof world.time === 'number' ? world.time : 0, fall ? fall.T * 0.9 + 0.25 : 0.4);
+    }
     if (world) {
-      if (fall) _fallBegin(world, fall);   // (its effects come in stages, as each section goes)
+      if (fall && !fall.squash) _fallBegin(world, fall);   // (its effects come in stages, as each section goes)
       else {
-        world.shake(festival ? .16 : .9 + Math.min(.7, this.h / 40), festival ? .18 : .7);
+        world.shake(festival ? .16 : ruin ? .2 + Math.min(.35, this.h * .06) : .9 + Math.min(.7, this.h / 40), festival ? .18 : ruin ? .25 : .7);
         // Fireballs, flying debris, the dust plume and ring, the burning column:
-        // queued, and built a few buildings per frame (_drainCollapseFx)
-        _queueCollapseFx(world, this);
+        // queued, and built a few buildings per frame (_drainCollapseFx). A crushed
+        // low building gets a show its own size (_squashFx).
+        _queueCollapseFx(world, this, ruin);
       }
       world.onBuildingDestroyed?.(this);
     }
@@ -1404,11 +1421,11 @@ function _tintOf(b) {
   if (b._tint === undefined || b._tintFor !== b.glbUrl) { b._tintFor = b.glbUrl; b._tint = b.debrisTint ?? null; }
   return b._tint;
 }
-function _queueCollapseFx(world, b) {
+function _queueCollapseFx(world, b, squash = false) {
   const t = typeof world.time === 'number' ? world.time : 0;
   const kp = world.kaijuPos; // chunks fly away from the kaiju
   _fxJobs.push({ x: b.group.position.x, z: b.group.position.z, w: b.w, d: b.d, h: b.h, color: _tintOf(b) != null ? new THREE.Color(_tintOf(b)) : _boxDebrisTint || b.body.material.color, tint: _tintOf(b), t,
-    fest: !!b.fest, fence: !!b.isFence, metal: b.destructionMaterial === 'metal', kx: kp ? kp.x : NaN, kz: kp ? kp.z : NaN });
+    fest: !!b.fest, fence: !!b.isFence, metal: b.destructionMaterial === 'metal', squash, kx: kp ? kp.x : NaN, kz: kp ? kp.z : NaN });
   if (_fxInlineT !== t) { _fxInlineT = t; _fxInlineN = 0; }
   if (_fxJobs.length - _fxHead === 1 && _fxInlineN < _FX_INLINE) {
     _fxInlineN++;
@@ -1448,6 +1465,7 @@ function _resetCollapseFx() {
  *  built). 1: one follow-up explosion, half the chunks and dust puffs.
  *  0: the fireball and the dust ring. -1: the fireball. */
 function _collapseFx(world, j, level) {
+  if (j.squash) { _squashFx(world, j, level); return; }
   const now = typeof world.time === 'number' ? world.time : 0;
   // Festival fabric and truss collapse into dust and sparks, not a row of
   // petrol fireballs. Masonry keeps the larger explosive silhouette (one
@@ -1483,6 +1501,25 @@ function _collapseFx(world, j, level) {
   if (!festival) world.spawnSmokeColumn?.(_fxV.set(j.x, 0, j.z).clone(), j.h);
 }
 
+/** A low building crushed where it stands (_startFall squash): no fireball the size of a block,
+ *  but its own: a puff of its dust, crumbs and tiles thrown off its walls the size of its
+ *  storeys, a spark or two, and now and then a gas main going up. Same levels as _collapseFx. */
+function _squashFx(world, j, level) {
+  const big = Math.max(j.w, j.d);
+  if (level >= 1 && Math.random() < 0.2) world.spawnExplosion(new THREE.Vector3(j.x, j.h * 0.6, j.z), 0.35 + Math.min(0.45, big / 28));
+  if (level >= 0) world.spawnDustBurst?.(new THREE.Vector3(j.x, 0, j.z), Math.max(2.5, big * 0.9 + 1.5), level >= 2 ? 6 : 3);
+  if (level < 1) return;
+  if (level >= 2) world.spawnSparks(new THREE.Vector3(j.x, j.h * 0.5, j.z), 4);
+  let awayX = j.x - j.kx, awayZ = j.z - j.kz;
+  if (!(awayX === awayX)) { awayX = 0; awayZ = 0; }
+  const awayL = Math.hypot(awayX, awayZ) || 1;
+  let chunks = level >= 2 ? 4 + Math.min(6, Math.round(big / 3.5)) : 2;
+  const room = typeof world.debrisRoom === 'function' ? world.debrisRoom(chunks) : chunks;
+  if (Number.isFinite(room)) chunks = room;
+  _throwChunks(world, j, chunks, j.h * 0.35, j.h * 1.05, 5 + j.h * 1.5, awayX / awayL * 0.6, awayZ / awayL * 0.6, 0.7, [0.22, THREE.MathUtils.clamp(0.25 + big * 0.1, 0.45, 1.6)]);
+  if (level >= 2) world.spawnSmoke?.(new THREE.Vector3(j.x, j.h * 0.5 + 0.5, j.z), 0.5 + Math.min(0.9, big * 0.07));
+}
+
 /** n small pieces of b's wall break off at `at` and fly out along (ox, oz), a unit vector: the
  *  chips of a blow, the burst of a hole opening, the crumbs of a hole that keeps crumbling.
  *  size: [min, max] u; speed: how hard they leave; spread: how far along the wall (and up
@@ -1503,7 +1540,7 @@ function _shed(world, b, at, n, ox, oz, size, speed, spread = 0) {
     (u.vel || (u.vel = new THREE.Vector3())).set(ox * v + rand(-1.5, 1.5), speed * rand(0.05, 0.55), oz * v + rand(-1.5, 1.5));
     (u.angVel || (u.angVel = new THREE.Vector3())).set(rand(-6, 6), rand(-6, 6), rand(-6, 6));
     u.life = 4.5;
-    u.landed = false; u.sunk = false;
+    u.landed = false; u.sunk = false; u.rest = false; u.dusted = false; u.s0 = null;
     world.scene.add(m);
     world.debris.push(m);
   }
@@ -1514,12 +1551,13 @@ const _shedCol = new THREE.Color();
 /** Throw n chunks of the building j (a collapse job: x, z, w, d, h, color, tint, fest) from
  *  heights y0..y1, up at about `up` u/s and away along (ax, az). A chunk's size follows the
  *  building's (a tower sheds slabs, a shop bricks) and, where the kit allows, its stone. */
-function _throwChunks(world, j, n, y0, y1, up, ax, az, out = 1) {
+function _throwChunks(world, j, n, y0, y1, up, ax, az, out = 1, sizes = null) {
   const festival = j.fest, useGLBDebris = !festival && _debrisTemplates.length > 0;
   const big = Math.max(j.w, j.d), tall = Math.min(1.5, 0.85 + j.h / 90);
   for (let i = 0; i < n; i++) {
     // Capped in world units so wide GLB footprints don't throw kaiju-sized chunks
-    const targetSize = useGLBDebris
+    // (sizes: [min, max] u, for a low building's crumbs)
+    const targetSize = sizes ? rand(sizes[0], sizes[1]) : useGLBDebris
       ? THREE.MathUtils.clamp(big * rand(0.05, 0.15) * tall, 1.0, 7)
       : big * rand(0.25, 0.65);
     let m;
@@ -1527,6 +1565,7 @@ function _throwChunks(world, j, n, y0, y1, up, ax, az, out = 1) {
     if (!m) {
       // Fallback to a procedural box if GLBs not loaded (pooled, see _boxDebris)
       m = festival ? _boxDebris(j.color, rand(.25, 1.1), rand(.04, .16), rand(.2, .8))
+        : sizes ? _boxDebris(j.color, targetSize, targetSize * rand(0.3, 0.7), targetSize * rand(0.5, 1))
         : _boxDebris(j.color, j.w * rand(0.18, 0.55), j.h * rand(0.08, 0.32), j.d * rand(0.18, 0.55));
     }
     // (from the walls, not the middle: the faces are what breaks off)
@@ -1537,8 +1576,8 @@ function _throwChunks(world, j, n, y0, y1, up, ax, az, out = 1) {
     const u = m.userData, ol = Math.hypot(px, pz) || 1;
     (u.vel || (u.vel = new THREE.Vector3())).set(rand(-4, 4) + ax * 7 + px / ol * 6 * out, up * rand(0.6, 1.35), rand(-4, 4) + az * 7 + pz / ol * 6 * out);
     (u.angVel || (u.angVel = new THREE.Vector3())).set(rand(-5, 5), rand(-5, 5), rand(-5, 5));
-    u.life = 6.5;
-    u.landed = false; u.sunk = false; // a reused chunk's last flight
+    u.life = 6.5; u.big = targetSize >= 2.2;
+    u.landed = false; u.sunk = false; u.rest = false; u.dusted = false; u.s0 = null; // a reused chunk's last flight
     world.scene.add(m);
     world.debris.push(m);
   }
@@ -1554,9 +1593,15 @@ function _throwChunks(world, j, n, y0, y1, up, ax, az, out = 1) {
 // settles into the rubble. Time, dust, chunks and shake all follow the building's size.
 // Caps: a handful of buildings fall in pieces at once (each band is a draw per mesh); the
 // rest of a burst sink and flatten as one mass (their instance matrices: no extra draws);
-// past that, and for fences, festival kit and anything under 5 u, a building goes at once.
+// past that they are squashed (below). Fences and festival kit go at once.
 const _FALL_PIECE_MESHES = isMobile ? 14 : 110;  // band and block meshes in the scene at once
 const _FALL_MAX = isMobile ? 12 : 44;            // buildings falling at once, either way
+// Low buildings (houses, shops, garages: under _SQUASH_H, most of a city) and the falls past
+// _FALL_MAX are squashed: crushed in place on their own instance matrices (no draws of their
+// own, so a stomp can flatten a street of them at once) and, the low ones, left lying flattened.
+const _SQUASH_H = 5;                             // u: lower than this is a squash, not a fall in bands
+const _SQUASH_MAX = isMobile ? 70 : 240;         // squashes animating at once (past it a low one is crushed flat in the same frame)
+let _squashN = 0;
 const _FALL_HOLD = 1.5, _FALL_SETTLE = 1.4;      // s the wreckage lies, then sinks away
 const _falls = [];
 let _fallMeshes = 0;
@@ -1791,10 +1836,17 @@ function _coreRows(outA, outB, lo, hi, fine = false) {
   return out;
 }
 /** Falls in progress: { all, pieces (in bands), meshes (band meshes in the scene), bands (most in one fall), blocks } (tests). */
-export function getFallStats() { return { all: _falls.length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, scorched: _scorch ? _scorch.im.count - _scorch.free.length : 0, baking: _bakes.length, fading: _wrecks.filter((w) => w.fade >= 0).length, damaged: _dmgs.length, holes: _dmgs.reduce((n, d) => n + d.holes.length, 0), dmgMeshes: _dmgMeshes, dmgFill: _dmgs.reduce((n, d) => n + d.fill.length, 0), fires: _fires.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
+export function getFallStats() { return { all: _falls.length, squashing: _falls.filter((f) => f.squash).length, ruins: _falls.filter((f) => f.ruin).length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, scorched: _scorch ? _scorch.im.count - _scorch.free.length : 0, baking: _bakes.length, fading: _wrecks.filter((w) => w.fade >= 0).length, damaged: _dmgs.length, holes: _dmgs.reduce((n, d) => n + d.holes.length, 0), dmgMeshes: _dmgMeshes, dmgFill: _dmgs.reduce((n, d) => n + d.fill.length, 0), fires: _fires.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
 
 function _startFall(world, b) {
-  if (!world.scene || typeof world.time !== 'number' || b.fest || b.isFence || b._wound || !(b.h >= 5) || _falls.length >= _FALL_MAX) return null;
+  if (!world.scene || typeof world.time !== 'number' || b.fest || b.isFence || b._wound || !(b.h > 0)) return null;
+  // (low, or a fall past the cap: squashed on its instance matrices, under a cap of its own)
+  const squash = b.h < _SQUASH_H || _falls.length - _squashN >= _FALL_MAX;
+  // (past the squash cap a low one is crushed flat in this frame, with no animation to run;
+  // a tall one goes at once, as every building used to)
+  const lowRuin = b.h < _SQUASH_H && !b.isBridge;
+  const flatNow = squash && _squashN >= _SQUASH_MAX;
+  if (flatNow && !lowRuin) return null;
   const real = b.customMesh && b.customMesh !== _GLB_MARKER && b.customMesh.parent ? b.customMesh : null;
   const orig = (im, idx) => { const m = new THREE.Matrix4(); originalMatrix(b, im, idx, m); return m; };
   const slots = (b._glbSlots || []).map((s) => ({ im: s.im, idx: s.idx, m0: orig(s.im, s.idx) }));
@@ -1811,7 +1863,7 @@ function _startFall(world, b) {
     flat: THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16) };
   // In bands, if it is in view as its own meshes and the budget allows two or more
   const near = slots.filter((s) => !s.im.userData.lodFar);
-  const shown = near.length && near.length <= 8 && near.every((s) => s.im.visible !== false && s.im.parent);
+  const shown = !squash && near.length && near.length <= 8 && near.every((s) => s.im.visible !== false && s.im.parent);
   // (a tower, over ~180 m, goes in more and shorter bands: up to nine, so it comes down floor group by floor group)
   let K = b.h >= 36 && !isMobile ? THREE.MathUtils.clamp(Math.round(b.h / 8.5), 5, 9) : THREE.MathUtils.clamp(Math.round(b.h / 11), 2, 5);
   if (shown) K = Math.min(K, Math.floor((_FALL_PIECE_MESHES - _fallMeshes) / near.length));
@@ -1843,6 +1895,29 @@ function _startFall(world, b) {
   f.step = 0.2 + Math.min(0.22, b.h / 260); f.crush = 0.42 + Math.min(0.5, b.h / 110);
   f.n = n; f.T = (n - 1) * f.step + f.crush;
   f.size = Math.min(1, (b.h + Math.max(b.w, b.d)) / 110);   // 0..1: a shop .. a skyscraper
+  if (squash) {
+    // Crushed where it stands: a jolt, then the roof caves and the walls burst out, it lists away
+    // from the blow and settles a little into its own rubble. A low one stays like that (ruin);
+    // a tall one past the cap, or a bridge, sinks away into its dust (the river) as before.
+    f.squash = true; f.ruin = lowRuin;
+    f.n = 2; f.step = 0.08;
+    f.T = f.ruin ? 0.42 + Math.min(0.45, b.h * 0.07) : 0.9 + Math.min(1.1, b.h / 45);
+    f.flat = f.ruin ? rand(0.2, 0.32) : THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16);
+    f.splay = f.ruin ? rand(1.05, 1.14) : 1.03;
+    f.lean = rand(0.05, 0.2) * (Math.random() < 0.8 ? 1 : -1);
+    f.roll = rand(-0.09, 0.09);   // (and a little about the other axis: crumpled, not tipped as a block)
+    f.twist = rand(-0.12, 0.12);
+    f.bed = f.ruin ? b.h * rand(0.04, 0.1) : 0;
+    if (flatNow) {
+      // Its last pose now (the landing's dust and fire come with it); it never joins the falls
+      f.stage = f.n;
+      _updateSquash(world, f, f.T + 1);
+      f.done = true;
+      return f;
+    }
+    f.counted = true;
+    _squashN++;
+  }
   // A slender tower in bands may go over sideways instead: its foot is crushed, the rest
   // turns about the far edge of the foot as one piece, away from the blow, and breaks into
   // blocks along the street where it lands (on whatever stands there: world.onTowerCrush).
@@ -1864,6 +1939,19 @@ function _fallBegin(world, f) {
 /** Band i has started to go (i = n: the last one is down). */
 function _fallStage(world, f, i) {
   f.stage = i;
+  if (f.squash) {
+    // (its dust, chunks and flash came with the collapse, in the queued show: here only the landing)
+    if (i < f.n) return;
+    f.landed = true;
+    if (f.ruin) {
+      const big = Math.max(f.w, f.d);
+      world.spawnDustBurst?.(_fV.set(f.x, 0, f.z).clone(), Math.max(2, big * 0.7 + 1), _falls.length > 30 ? 2 : 4);
+      // Some of the crushed houses and shops catch fire (the fires' own cap keeps a street of them sane)
+      if (Math.random() < 0.3) _addFire(world, f.x + rand(-0.25, 0.25) * f.w, f.h * f.flat * 0.6, f.z + rand(-0.25, 0.25) * f.d, THREE.MathUtils.clamp(big * 0.22, 0.7, 2.2), rand(7, 13));
+    }
+    world.onBuildingFell?.(f.b, f.size);
+    return;
+  }
   const spread = Math.max(1.5, Math.min(24, Math.hypot(f.w, f.d) * .65));
   const busy = _falls.length > 10, at = _fV.set(f.x, 0, f.z);
   if (i >= f.n && f.topple) {
@@ -1911,6 +1999,13 @@ function _fallStage(world, f, i) {
   if (!busy) {
     world.spawnSparks(new THREE.Vector3(f.x + rand(-f.w, f.w) * 0.4, pileTop + 2, f.z + rand(-f.d, f.d) * 0.4), 6 + Math.round(f.size * 8));
     world.spawnSmoke?.(new THREE.Vector3(f.x + rand(-f.w, f.w) * 0.3, pileTop + f.h / f.n * 0.5, f.z + rand(-f.d, f.d) * 0.3), 1.4 + f.size * 1.6);
+    // The floor giving way blows its dust out of every side at the crush line, not only at the
+    // street: puffs just outside the walls at that height, out from the side away from the blow first
+    const puffs = 2 + Math.round(f.size * 2), a0 = Math.atan2(f.az, f.ax);
+    for (let k = 0; k < puffs; k++) {
+      const a = a0 + (k / puffs) * Math.PI * 2 + rand(-0.4, 0.4), ca = Math.cos(a), sa = Math.sin(a);
+      world.spawnSmoke?.(new THREE.Vector3(f.x + ca * (f.w * 0.5 + 1.2), pileTop + rand(0.3, 1.5), f.z + sa * (f.d * 0.5 + 1.2)), 1.1 + f.size * 1.3);
+    }
   }
   if (i) world.shake(0.22 + f.size * 0.4, 0.22);
 }
@@ -1927,7 +2022,34 @@ function _fallMatrix(f, out, y0, base, s, lean, twist, drift) {
   out.multiply(_fM2.makeTranslation(-f.x, -y0, -f.z));
   return out;
 }
+/** A squashed building's transform: crushed to s of its height about its foot, its walls
+ *  splayed out by `splay`, listing `lean` away from the blow and `roll` across it, turned by
+ *  `twist`, bedded `bed` into the ground. */
+function _squashMatrix(f, out, s, splay, lean, roll, twist, drift, bed) {
+  out.makeTranslation(f.x + f.ax * drift, -bed, f.z + f.az * drift);
+  out.multiply(_fM2.makeRotationAxis(_fAx.set(f.az, 0, -f.ax), lean));
+  out.multiply(_fM2.makeRotationAxis(_fAx.set(f.ax, 0, f.az), roll));
+  if (twist) out.multiply(_fM2.makeRotationY(twist));
+  out.multiply(_fM2.makeScale(splay, s, splay));
+  out.multiply(_fM2.makeTranslation(-f.x, 0, -f.z));
+  return out;
+}
+function _updateSquash(world, f, t) {
+  const u = Math.min(1, t / f.T);
+  // A jolt (the first 15 %), the roof gives and the walls go, then a small over-squash as it lands and comes back
+  const c = _fallEase((u - 0.15) / 0.85), over = u > 0.78 && u < 1 ? Math.sin((u - 0.78) / 0.22 * Math.PI) * 0.1 : 0;
+  const s = Math.max(f.flat * 0.8, 1 - (1 - f.flat) * (c + over));
+  const jolt = u < 0.2 ? Math.sin(t * 70) * Math.min(0.25, 0.03 * Math.max(f.w, f.d)) * (1 - u / 0.2) : 0;
+  const splay = 1 + (f.splay - 1) * c, lean = f.lean * c * c, drift = jolt + c * Math.min(0.6, f.w * 0.04);
+  _squashMatrix(f, _fM, s, splay, lean, f.roll * c, f.twist * c, drift, f.bed * c);
+  for (const sl of f.slots) { sl.im.setMatrixAt(sl.idx, _fM2.multiplyMatrices(_fM, sl.m0)); sl.im.instanceMatrix.needsUpdate = true; }
+  if (f.body) { f.body.im.setMatrixAt(f.body.idx, _fM2.multiplyMatrices(_fM, f.body.m0)); f.body.im._matrixDirty = true; }
+  if (f.obj) { const o = f.obj, o0 = f.obj0; o.scale.y = o0.sy * s; o.position.y = o0.y * s - f.bed * c; o.rotation.x = o0.rx + f.az * lean; o.rotation.z = o0.rz - f.ax * lean; }
+  if (t >= f.T && f.stage < f.n) _fallStage(world, f, f.n);
+  if (t >= f.T + 0.05) _endFall(f);
+}
 function _updateFall(world, f, t) {
+  if (f.ruin) { _updateSquash(world, f, t); return; }
   const n = f.n, end = f.T + _FALL_HOLD + _FALL_SETTLE;
   for (let i = f.stage + 1; i <= n; i++) if (t >= (i < n ? i * f.step : f.T)) _fallStage(world, f, i); else break;
   // (settling: the flattened stack sinks into the rubble that was laid when it broke)
@@ -2575,6 +2697,8 @@ function _dropWreck(rec) {
 function _endFall(f, inScene = true) {
   if (f.done) return;
   f.done = true;
+  if (f.counted) { f.counted = false; _squashN--; }
+  if (f.ruin) return;   // (it lies there flattened for the rest of the round: nothing to take away)
   // (the blocks that stay are handed to the merge; everything else goes now)
   const keep = [];
   if (f.bands && inScene && f.scene) for (const band of f.bands) if (band.blocks) { for (const k of band.blocks) if (k.keep) keep.push(k); band.blocks = band.blocks.filter((k) => !k.keep); }
@@ -2603,6 +2727,7 @@ function _updateFalls(world) {
     if (f.done) { _falls[i] = _falls[_falls.length - 1]; _falls.pop(); }
   }
   _runBakes();
+  updateRubbleHeaps(now);
   _updateWrecks(now);
   _updateDamage(world, now);
   _updateFires(world, now);
@@ -2613,7 +2738,7 @@ function _resetFalls() {
   for (const j of _bakes) for (const k of j.keep) _freeBlock(k);
   _bakes.length = 0;
   while (_dmgs.length) _dropDamage(_dmgs[0].b, false);
-  _falls.length = 0; _fallMeshes = 0; _dmgMeshes = 0;
+  _falls.length = 0; _fallMeshes = 0; _dmgMeshes = 0; _squashN = 0;
   for (const rec of _wrecks) _dropWreck(rec);
   _wrecks.length = 0; _dropCores(); _dropFires(); _dropScorch();
   for (const m of _wreckMats.values()) m.dispose();
@@ -3095,10 +3220,12 @@ export function stageDestruction(stage, scene = null, buildings = null) {
     ims.push(_boxRubble.im);
   }
   const unstage = scene && buildings ? _stageFalls(stage, scene, buildings) : null;
+  const unheap = stageRubbleHeaps(stage);
   return {
     debris, cars,
     release() {
       if (unstage) unstage();
+      unheap();
       for (const d of debris) if (d.parent) d.parent.remove(d);
       // Off the stage with nothing in them: the first real piece re-adds each to the scene
       for (const im of ims) { im.count = 0; if (im.parent) im.parent.remove(im); }

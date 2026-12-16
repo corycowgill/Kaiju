@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.82', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.83', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -6870,30 +6870,45 @@ function updateWorldEffects(dt) {
     world.effects.splice(0, drop);
   }
 
-  // Debris physics
+  // Debris physics: falls, bounces with friction and tumbles less each bounce, comes to
+  // rest on the street (a slab kicks up a puff of dust when it first lands hard), and
+  // shrinks away over its last half-second instead of blinking out
   for (let i = world.debris.length - 1; i >= 0; i--) {
-    const d = world.debris[i];
-    // A chunk that fell into water sinks slowly instead of bouncing
-    if (d.userData.sunk) d.userData.vel.y = -2.5;
-    else d.userData.vel.y -= 30 * dt;
-    d.position.addScaledVector(d.userData.vel, dt);
-    // (the three angles in one: each one set on its own works out the quaternion again)
-    const av = d.userData.angVel, dr = d.rotation;
-    dr.set(dr.x + av.x * dt, dr.y + av.y * dt, dr.z + av.z * dt);
-    if (d.userData.sunk) {
-      if (d.position.y < -5) d.userData.life = 0;
-    } else if (d.position.y < 0 && !d.userData.landed && (d.userData.landed = true)
-      && waterImpact(world, d.position.x, d.position.z, 0.6, 'debris')) {
-      d.userData.sunk = true;
-      d.userData.vel.x *= 0.2; d.userData.vel.z *= 0.2;
-    } else if (d.position.y < 0) {
-      d.position.y = 0;
-      d.userData.vel.multiplyScalar(0.4);
-      d.userData.vel.y = Math.abs(d.userData.vel.y) * 0.3;
-      d.userData.life -= dt * 2;
+    const d = world.debris[i], u = d.userData;
+    if (!u.rest) {
+      // A chunk that fell into water sinks slowly instead of bouncing
+      if (u.sunk) u.vel.y = -2.5;
+      else u.vel.y -= 30 * dt;
+      d.position.addScaledVector(u.vel, dt);
+      // (the three angles in one: each one set on its own works out the quaternion again)
+      const av = u.angVel, dr = d.rotation;
+      dr.set(dr.x + av.x * dt, dr.y + av.y * dt, dr.z + av.z * dt);
     }
-    d.userData.life -= dt;
-    if (d.userData.life <= 0) {
+    if (u.sunk) {
+      if (d.position.y < -5) u.life = 0;
+    } else if (d.position.y < 0 && !u.landed && (u.landed = true)
+      && waterImpact(world, d.position.x, d.position.z, 0.6, 'debris')) {
+      u.sunk = true;
+      u.vel.x *= 0.2; u.vel.z *= 0.2;
+    } else if (d.position.y < 0 && !u.rest) {
+      if (u.big && !u.dusted && u.vel.y < -9) {
+        u.dusted = true;
+        world.spawnDustBurst(new THREE.Vector3(d.position.x, 0, d.position.z), 2 + d.scale.x * 0.4, 3);
+      }
+      d.position.y = 0;
+      u.vel.x *= 0.5; u.vel.z *= 0.5;
+      u.vel.y = Math.abs(u.vel.y) * 0.3;
+      u.angVel.multiplyScalar(0.55);
+      if (u.vel.y < 1.2 && Math.abs(u.vel.x) + Math.abs(u.vel.z) < 1.5) u.rest = true;
+      u.life -= dt;
+    }
+    u.life -= dt;
+    if (u.life > 0 && u.life < 0.5) {
+      if (!u.s0) u.s0 = d.scale.clone();
+      d.scale.copy(u.s0).multiplyScalar(Math.max(0.02, u.life / 0.5));
+    }
+    if (u.life <= 0) {
+      if (u.s0) { d.scale.copy(u.s0); u.s0 = null; }   // (a pooled chunk goes back at its size)
       scene.remove(d);
       _disposeDebris(d);
       world.debris.splice(i, 1);

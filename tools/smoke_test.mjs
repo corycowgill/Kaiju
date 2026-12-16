@@ -1427,6 +1427,49 @@ if (Q.GLB_CONTENT) {
     + `soldier clips ${en.soldier.loaded.join('+')} (${trisOf(spawned.Soldier && spawned.Soldier.root)} tris), mech clips ${en.mech.loaded.length}/${en.mech.expected.length}`;
 }
 
+
+// Squash: low buildings (houses, shops: under 5 u, most of every city) used to vanish in a
+// fireball. Now each is crushed where it stands on its own instance matrices (no meshes added,
+// so a stomp can flatten a street) and stays lying flattened; a show its own size is queued.
+await step('squash', () => {
+  const lowB = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && !b.fest && !b.isFence && b.h < 5 && b.h >= 0.4 && b._glbSlots?.length).slice(0, 30);
+  if (!lowB.length) { summary += 'squash: no low buildings; '; return; }
+  const s0 = city.getFallStats(), m4 = new THREE.Matrix4(), deb0 = world.debris.length;
+  const before = lowB.map((b) => b._glbSlots.map((sl) => { const m = new THREE.Matrix4(); sl.im.getMatrixAt(sl.idx, m); return m; }));
+  for (const b of lowB) b.collapse(world);
+  const s1 = city.getFallStats();
+  if (s1.squashing - s0.squashing !== lowB.length) fail(`squash: ${s1.squashing - s0.squashing} squashes from ${lowB.length} low buildings`);
+  if (s1.meshes !== s0.meshes) fail('squash: squashed buildings added band meshes');
+  for (let k = 0; k < 20; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
+  const s2 = city.getFallStats();
+  if (s2.squashing) fail(`squash: ${s2.squashing} squashes still running after 2 s`);
+  // (its dust, smoke and crumbs come and go; nothing of the building's own is added)
+  if (scene.children.some((o) => o.userData.fallBand || o.userData.fallDamage)) fail('squash: band or damage meshes in the scene for squashed buildings');
+  let flat = 0, gone = 0, bad = 0;
+  lowB.forEach((b, i) => b._glbSlots.forEach((sl, j) => {
+    sl.im.getMatrixAt(sl.idx, m4);
+    if (!m4.elements.every(Number.isFinite)) { bad++; return; }
+    const e0 = before[i][j].elements, sy0 = Math.hypot(e0[4], e0[5], e0[6]), sy = Math.hypot(m4.elements[4], m4.elements[5], m4.elements[6]);
+    if (sy0 < 1e-6) return;
+    if (sy < 0.01 * sy0) gone++; else if (sy / sy0 > 0.12 && sy / sy0 < 0.45) flat++; else bad++;
+  }));
+  if (bad) fail(`squash: ${bad} slots of squashed buildings neither flattened nor finite`);
+  if (!flat) fail('squash: no squashed building is left lying flattened');
+  if (gone) fail(`squash: ${gone} slots of squashed buildings vanished`);
+  // Past the cap of squashes at once (an ultimate over a district of houses): the rest are crushed flat in
+  // the same frame, not removed
+  const cap = device === 'desktop' ? 240 : 70;
+  const more = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && !b.fest && !b.isFence && b.h < 5 && b._glbSlots?.length).slice(0, cap + 25);
+  for (const b of more) b.collapse(world);
+  const s3 = city.getFallStats();
+  if (more.length > cap && s3.squashing !== cap) fail(`squash: ${s3.squashing} squashes running from ${more.length} at once (cap ${cap})`);
+  for (let k = 0; k < 20; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
+  let lost = 0;
+  for (const b of more) for (const sl of b._glbSlots) { sl.im.getMatrixAt(sl.idx, m4); if (Math.hypot(m4.elements[4], m4.elements[5], m4.elements[6]) < 1e-3) lost++; }
+  if (lost) fail(`squash: ${lost} slots of ${more.length} low buildings crushed at once vanished`);
+  summary += `squash ${lowB.length} low buildings (${flat} slots flattened, ${world.debris.length - deb0} crumbs), ${more.length} at once; `;
+});
+
 // Rampage: collapses, car smashes and a traffic refill, then frames of
 // traffic, traffic/debris batching and rubble packing as play runs them. A
 // throw in that path stalled the game loop mid-run while smoke was green
@@ -1444,9 +1487,11 @@ await step('rampage', () => {
   for (const b of live) b.collapse(world);
   // The fall: a building of any size comes down over a second or more (in bands of its own
   // model while the budget lasts, else as one sinking mass), then leaves the shared meshes
+  // (a low one, under 5 u, is squashed where it stands instead: see the squash step)
   const falling = live.filter((b) => b.h >= 5 && !b.fest && !b.isFence);
+  const low = live.filter((b) => b.h < 5 && b.h > 0 && !b.fest && !b.isFence);
   const fall0 = city.getFallStats();
-  if (falling.length && fall0.all !== Math.min(falling.length, device === 'desktop' ? 44 : 12)) fail(`rampage: ${fall0.all} falls from ${falling.length} collapsed buildings`);
+  if (falling.length + low.length && fall0.all !== falling.length + low.length) fail(`rampage: ${fall0.all} falls from ${falling.length} + ${low.length} low collapsed buildings`);
   if (falling.length && live.slice(0, 4).some((b) => falling.includes(b) && b._glbSlots?.length) && !fall0.pieces) fail('rampage: no building fell in bands of its own model');
   if (device === 'desktop' && fall0.pieces && !fall0.blocks) fail('rampage: no band broke into blocks of the building');
   if (fall0.solid > fall0.blocks || fall0.cores < fall0.solid) fail(`rampage: ${fall0.solid} solid blocks (${fall0.cores} boxes) of ${fall0.blocks}`);
@@ -1472,8 +1517,15 @@ await step('rampage', () => {
     if (fall1.wrecks && !wm.length) fail('rampage: the wreckage is not in the scene');
     if (bad) fail(`rampage: ${bad} wreckage vertices out of place`); }
   if (fall1.all || fall1.meshes) fail(`rampage: falls not over after 9 s: ${JSON.stringify(fall1)}`);
+  { // (each fallen building's lot has a heap of its floors, risen in full and in place)
+    const heap = scene.children.find((o) => o.userData.rubbleHeap);
+    const want = falling.filter((b) => !(world.isWater && world.isWater(b.group.position.x, b.group.position.z))).length;
+    if (want && !(heap && heap.count >= want)) fail(`rampage: ${heap ? heap.count : 0} rubble heaps for ${want} fallen buildings`);
+    if (heap) { let bad = 0; for (let i = 0; i < heap.count; i++) { heap.getMatrixAt(i, m4); const e = m4.elements; if (!e.every(Number.isFinite) || Math.abs(e[5]) < 0.5 || Math.abs(e[5]) > 9) bad++; } if (bad) fail(`rampage: ${bad} rubble heaps not risen or out of shape`); }
+    summary += `heaps ${heap ? heap.count : 0}; `;
+  }
   if (scene.children.some((o) => o.userData.fallBand)) fail('rampage: band meshes left in the scene after the falls');
-  for (const b of live) for (const sl of b._glbSlots || []) { sl.im.getMatrixAt(sl.idx, m4); if (Math.abs(m4.elements[0]) + Math.abs(m4.elements[5]) + Math.abs(m4.elements[10]) > 0.01) { fail('rampage: a fallen building is still drawn in a shared mesh'); break; } }
+  for (const b of live) if (!low.includes(b)) for (const sl of b._glbSlots || []) { sl.im.getMatrixAt(sl.idx, m4); if (Math.abs(m4.elements[0]) + Math.abs(m4.elements[5]) + Math.abs(m4.elements[10]) > 0.01) { fail('rampage: a fallen building is still drawn in a shared mesh'); break; } }
   summary += `falls ${fall0.all} (${fall0.pieces} in bands, ${fall0.blocks} blocks, ${fall0.solid} solid, ${fall0.meshes} meshes), wrecks ${fall1.wrecks} (${Math.round(fall1.wreckTris)} tris); `;
   { // (the wreckage is charred at its breaks: vertex colours, some dark, none over 1)
     let dark = 0, n = 0, bad = 0;
