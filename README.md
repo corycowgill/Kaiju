@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.29.83** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.29.84** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -314,7 +314,19 @@ and 70 on phones; past that a low building takes its crushed pose in the same
 frame, so an ultimate over a district flattens every house. Its show is its own
 size (`_squashFx`, through the same per-frame budget as every collapse): a puff
 of dust, crumbs the size of its storeys, a spark, now and then a gas flash, and
-about a third of them catch fire. Bridges under 5 u sink into the river.
+about a third of them catch fire. A low, sooty mound of its broken roof and floors
+lies on what is left of it, tilted with it, so it reads as a wreck and not as a
+shorter building (`addRuinCap` in `src/rubbleHeap.js`: one instanced mesh, 1,200 on
+desktop, 240 on phones). Bridges under 5 u sink into the river.
+
+**Falls land on things.** When a building comes down, the ground units, cars,
+civilians and festival crowd in its footprint and the spill of its rubble are
+crushed, to the credit of whoever felled it (`_fallCrush` in `src/game.js`; not
+buildings, so a pancaking block cannot set off its whole street, not the rival
+kaiju, and not online). The damage follows its height: a crushed house kills
+soldiers and civilians but not a tank; a mid-rise kills anything on the ground.
+Two or more units at once: **BURIED**. A toppled tower still flattens everything
+it falls across, buildings included.
 
 **Rubble heaps.** Every building of 5 u and up that comes down (not over water)
 leaves a heap of its own floors on its lot (`src/rubbleHeap.js`): a faceted mound
@@ -324,7 +336,9 @@ instanced mesh (400 lots on desktop, 120 on phones, the oldest reused). Each
 band that gives way also blows dust out of every side at the crush line, not
 only at the street. Flying chunks lose spin and speed at each bounce, come to rest
 on the street instead of skating, a big one kicks up a puff when it lands hard,
-and every chunk shrinks away over its last half-second.
+and every chunk shrinks away over its last half-second. A block or tower that
+comes down (or goes over) leaves a pale dust haze hanging over its street for 7 to
+9 s, drifting downwind (`dustHaze` in `src/vfx.js`, five at once on desktop).
 
 ---
 

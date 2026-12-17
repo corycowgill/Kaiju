@@ -2412,6 +2412,51 @@ export function spawn(name, opts) {
 // called from game.js *after* this runs, so we need to re-apply the
 // upgrade overrides after the legacy pass too. Handled by exporting a
 // helper that runs both phases in the correct order).
+// ----- Dust haze: what a big collapse leaves hanging over the street -----
+//
+// The dust burst of a fall is gone in under two seconds. A tower or a block that came down
+// also leaves a low, pale haze over its lot and the streets round it: a few wide, slow plume
+// cards that drift out and downwind, swell, and thin away over 7-9 s. A handful at once
+// (the oldest keep their slot until they are done); past that, and with the legacy effects or
+// before the sheet has loaded, nothing.
+const _hazeSlot = _slotLimiter(PMUL >= 1 ? 5 : (PMUL >= 0.5 ? 3 : 1));
+const _hazeWind = new THREE.Vector2(0.8, 0.35);
+function _spawnDustHaze(opts) {
+  const { world, pos, args = [] } = opts;
+  const radius = args[0] !== undefined ? args[0] : 20, life = args[1] !== undefined ? args[1] : 8;
+  if (LEGACY_VFX || !world || !world.scene || !_flipTex.smoke_plume_8x8 || !_hazeSlot(life)) return null;
+  const n = Math.max(3, Math.round(7 * Math.max(0.5, PMUL)));
+  const fl = [], proxy = new THREE.Object3D();
+  world.scene.add(proxy);
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + Math.random() * 0.6, r = radius * (0.15 + Math.random() * 0.7);
+    // (pale concrete dust: the plume sheet is a grey smoke, lifted past 1 so it reads light)
+    const m = _flipSprite('smoke_plume_8x8', 1, { tint: 0xd9cdb8 });
+    m.fx.r *= 1.6; m.fx.g *= 1.6; m.fx.b *= 1.6;
+    m.position.set(pos.x + Math.cos(a) * r, 2 + Math.random() * 3, pos.z + Math.sin(a) * r);
+    const out = 0.6 + Math.random();
+    m.userData.vel = new THREE.Vector3(Math.cos(a) * out + _hazeWind.x, 0.12 + Math.random() * 0.2, Math.sin(a) * out + _hazeWind.y);
+    m.userData.sz = radius * (0.6 + Math.random() * 0.45);
+    m.userData.f0 = 14 + Math.random() * 8;   // (from a full-grown frame of the puff, played slowly)
+    m.userData.t0 = Math.random() * 0.15;     // (not all at once)
+    world.scene.add(m);
+    fl.push(m);
+  }
+  return new VFXEffect(proxy, life, (dt, t) => {
+    for (const m of fl) {
+      const u = m.userData, k = Math.max(0, (t - u.t0) / (1 - u.t0));
+      m.position.addScaledVector(u.vel, dt);
+      m.scale.setScalar(u.sz * (0.8 + 0.55 * k));
+      m.fx.frame = Math.min(63, u.f0 + k * (63 - u.f0));
+      m.fx.opacity = 0.5 * Math.min(1, k * 6) * (1 - Math.max(0, (k - 0.55) / 0.45));
+      if (t >= 1) _disposeFlip(m);
+    }
+    if (t >= 1) world.scene.remove(proxy);
+  });
+}
+// (registered whatever the effects path: the caller gets null when there is nothing to draw)
+registerBuilder('dustHaze', _spawnDustHaze);
+
 function _registerUpgradedBuilders() {
   if (LEGACY_VFX) return;
   registerBuilder('beam',              _spawnBeamShader);

@@ -154,12 +154,92 @@ export function updateRubbleHeaps(now) {
 /** For the loading screen's warm frame: the heaps' mesh, with one instance, on `stage`
  *  (its program linked before the first heap); returns how to take it off again. */
 export function stageRubbleHeaps(stage) {
-  _ensure(stage);
-  _im.count = 1;
-  _im.setMatrixAt(0, _M.makeScale(1, 1, 1));
-  _im.instanceMatrix.needsUpdate = true;
-  return () => { _im.count = 0; _count = 0; _next = 0; _heaps.length = 0; _growing.length = 0; if (_im.parent) _im.parent.remove(_im); };
+  _ensure(stage); _capEnsure(stage);
+  _im.count = 1; _capIM.count = 1;
+  _im.setMatrixAt(0, _M.makeScale(1, 1, 1)); _capIM.setMatrixAt(0, _M);
+  _im.instanceMatrix.needsUpdate = true; _capIM.instanceMatrix.needsUpdate = true;
+  return () => {
+    _im.count = 0; _count = 0; _next = 0; _heaps.length = 0; _growing.length = 0; if (_im.parent) _im.parent.remove(_im);
+    _capIM.count = 0; _capCount = 0; _capNext = 0; if (_capIM.parent) _capIM.parent.remove(_capIM);
+  };
 }
 
 /** Heaps on the ground now (tests). */
 export function rubbleHeapCount() { return _count; }
+
+// ---- Caps: the rubble lying on a crushed low building (city.js squash). A house or shop crushed
+// where it stands keeps its own model, flattened and tilted; a low, sooty mound of its broken roof
+// and floors strewn over what is left of it makes it read as a wreck, not as a shorter building.
+// Placed with the ruin's own transform, so it lies on the tilted roof. One instanced mesh of the
+// low-poly mound, a ring of CAP_CAP, the oldest reused.
+const CAP_CAP = isMobile ? 240 : 1200;
+/** The unit cap: broken slabs, chunks and bent beams strewn over a 1 x 1 roof, 1 high at most,
+ *  foot at y 0. No mound: a dome on a crushed house read as a grey boulder on the lot. */
+function _capGeometry() {
+  let seed = 11;
+  const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); };
+  const parts = [];
+  const box = (sx, sy, sz, x, y, z, rx, ry, rz, col) => {
+    const g = new THREE.BoxGeometry(sx, sy, sz).toNonIndexed();
+    g.deleteAttribute('uv');
+    g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(1, 1, 1)));
+    const n = g.attributes.position.count, c = new Float32Array(n * 3);
+    for (let i = 0; i < n; i += 3) { const [r, gg, b] = col(); for (let k = 0; k < 3; k++) { c[(i + k) * 3] = r; c[(i + k) * 3 + 1] = gg; c[(i + k) * 3 + 2] = b; } }
+    g.setAttribute('color', new THREE.BufferAttribute(c, 3));
+    parts.push(g);
+  };
+  const grey = (lo, hi) => () => { const v = rnd(lo, hi); return [v, v * 0.97, v * 0.93]; };
+  // Roof and floor slabs, broken and tipped, heaped a little toward the middle
+  for (let i = 0; i < 12; i++) {
+    const x = rnd(-0.4, 0.4), z = rnd(-0.4, 0.4), mid = 1 - Math.max(Math.abs(x), Math.abs(z)) / 0.45;
+    box(rnd(0.16, 0.36), rnd(0.06, 0.12), rnd(0.14, 0.32), x, rnd(0.05, 0.3) + mid * 0.35, z, rnd(-0.6, 0.6), rnd(0, Math.PI), rnd(-0.6, 0.6), grey(0.3, 0.62));
+  }
+  // Chunks and blocks
+  for (let i = 0; i < 10; i++) {
+    const s = rnd(0.06, 0.15);
+    box(s, s * rnd(0.7, 1.2), s * rnd(0.8, 1.3), rnd(-0.45, 0.45), rnd(0.03, 0.45), rnd(-0.45, 0.45), rnd(0, 3), rnd(0, 3), rnd(0, 3), grey(0.22, 0.5));
+  }
+  // Bent beams and rebar, rust brown, sticking up at angles
+  for (let i = 0; i < 4; i++) {
+    const len = rnd(0.35, 0.7);
+    box(0.03, len, 0.03, rnd(-0.35, 0.35), len * 0.35, rnd(-0.35, 0.35), rnd(0.5, 1.2) * (rnd(0, 1) < 0.5 ? -1 : 1), rnd(0, Math.PI), rnd(-0.4, 0.4), () => { const v = rnd(0.2, 0.32); return [v * 1.3, v * 0.8, v * 0.6]; });
+  }
+  for (const g of parts) g.computeVertexNormals();
+  const geo = mergeGeometries(parts);
+  geo.computeBoundingSphere();
+  return geo;
+}
+let _capIM = null, _capNext = 0, _capCount = 0;
+function _capEnsure(scene) {
+  if (!_capIM) {
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 });
+    _capIM = new THREE.InstancedMesh(_capGeometry(), mat, CAP_CAP);
+    _capIM.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(CAP_CAP * 3), 3);
+    _capIM.count = 0;
+    _capIM.castShadow = false; _capIM.receiveShadow = true;
+    _capIM.frustumCulled = false; _capIM.matrixAutoUpdate = false;
+    _capIM.userData.ruinCap = true;
+  }
+  if (_capIM.parent !== scene) { _capNext = 0; _capCount = 0; _capIM.count = 0; scene.add(_capIM); }
+}
+const _soot = new THREE.Color(0.16, 0.15, 0.14);
+/** A cap on a crushed building: M places the unit mound (radius 0.5, height 1, foot at y 0) in
+ *  the world; color: the building's stone (or null). Returns its slot. */
+export function addRuinCap(scene, M, color = null) {
+  if (!scene || !M) return -1;
+  _capEnsure(scene);
+  const i = _capNext;
+  _capNext = (_capNext + 1) % CAP_CAP;
+  _capCount = Math.min(CAP_CAP, _capCount + 1);
+  _capIM.setMatrixAt(i, M);
+  _capIM.instanceMatrix.needsUpdate = true;
+  // Its stone, greyed with dust and darkened with soot (some burnt nearly black)
+  if (color != null) _stone.set(color); else _stone.setRGB(0.6, 0.57, 0.53);
+  _col.setRGB(0.55, 0.53, 0.5).lerp(_stone, 0.35).lerp(_soot, _rand(0.35, 0.72));
+  _capIM.setColorAt(i, _col);
+  _capIM.instanceColor.needsUpdate = true;
+  _capIM.count = _capCount;
+  return i;
+}
+/** Caps on the ground now (tests). */
+export function ruinCapCount() { return _capCount; }

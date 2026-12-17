@@ -1456,6 +1456,11 @@ await step('squash', () => {
   if (bad) fail(`squash: ${bad} slots of squashed buildings neither flattened nor finite`);
   if (!flat) fail('squash: no squashed building is left lying flattened');
   if (gone) fail(`squash: ${gone} slots of squashed buildings vanished`);
+  { // (each crushed one has sooty rubble lying on what is left of its roof, at its height, finite)
+    const caps = scene.children.find((o) => o.userData.ruinCap);
+    if (!(caps && caps.count >= lowB.length)) fail(`squash: ${caps ? caps.count : 0} rubble caps on ${lowB.length} crushed buildings`);
+    else { let bad = 0; for (let i = 0; i < caps.count; i++) { caps.getMatrixAt(i, m4); const e = m4.elements; if (!e.every(Number.isFinite) || e[13] < -0.5 || e[13] > 4.5) bad++; } if (bad) fail(`squash: ${bad} rubble caps out of place`); }
+  }
   // Past the cap of squashes at once (an ultimate over a district of houses): the rest are crushed flat in
   // the same frame, not removed
   const cap = device === 'desktop' ? 240 : 70;
@@ -1467,7 +1472,7 @@ await step('squash', () => {
   let lost = 0;
   for (const b of more) for (const sl of b._glbSlots) { sl.im.getMatrixAt(sl.idx, m4); if (Math.hypot(m4.elements[4], m4.elements[5], m4.elements[6]) < 1e-3) lost++; }
   if (lost) fail(`squash: ${lost} slots of ${more.length} low buildings crushed at once vanished`);
-  summary += `squash ${lowB.length} low buildings (${flat} slots flattened, ${world.debris.length - deb0} crumbs), ${more.length} at once; `;
+  summary += `squash ${lowB.length} low buildings (${flat} slots flattened, ${world.debris.length - deb0} crumbs), ${more.length} at once, ${scene.children.find((o) => o.userData.ruinCap)?.count || 0} caps; `;
 });
 
 // Rampage: collapses, car smashes and a traffic refill, then frames of

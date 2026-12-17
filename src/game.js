@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.83', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.84', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -1219,6 +1219,8 @@ const world = {
   spawnSmoke: function (pos, s) { if (this._fxRoom()) this.effects.push(makeSmokePuff(this, pos, s)); },
   spawnHitPulse: function (pos, color) { if (this._fxRoom()) this.effects.push(makeHitPulse(this, pos, color)); },
   spawnDustBurst: function (pos, r, n = 8) { if (this._fxRoom()) this.effects.push(makeDustBurst(this, pos, r, n)); },
+  // The pale haze a big collapse leaves over the street (vfx.js dustHaze: nothing when over its cap)
+  spawnDustHaze: function (pos, r, life = 8) { if (this._fxRoom()) { const e = vfx.spawn('dustHaze', { world: this, pos, args: [r, life] }); if (e) this.effects.push(e); } },
   spawnSmokeColumn: function (pos, height) { if (this._fxRoom()) this.effects.push(makeSmokeColumn(this, pos, height)); },
   spawnBeam: function (origin, dir, len, color, glow) {
     this.effects.push(makeBeam(this, origin, dir, len, color, glow));
@@ -4968,6 +4970,7 @@ function progressObjective(kind) {
 }
 
 world.onBuildingDestroyed = (b) => {
+  b._fellBy = _dmgSrc || 'player'; // (whoever felled it is credited with what its fall lands on: _fallCrush)
   challengeMode?.building(b, _dmgSrc || 'player');
   _miniErase(b); // its minimap dot goes
   if (_mode.onBuildingDestroyed) _mode.onBuildingDestroyed(b, _dmgSrc || 'player');
@@ -5007,7 +5010,50 @@ world.onBuildingFalling = (b, size) => {
   _bigFallAt = world.time;
   slowMo(0.5, 0.4);
 };
-world.onBuildingFell = (b, size) => { if (size >= 0.35) audio.collapse(); };
+world.onBuildingFell = (b, size) => { if (size >= 0.35) audio.collapse(); _fallCrush(b, size); };
+// A fallen building lands on what stood at its feet: the ground units, cars and people in its
+// footprint and in the spill of its rubble are crushed, to the credit of whoever felled it.
+// (A tower that went over also flattens what it fell across: onTowerCrush.) Not buildings: a
+// pancaking block must not set off its whole street. Not the rival kaiju. Not online, where
+// each client runs its own falls.
+let _buriedAt = -10;
+function _fallCrush(b, size) {
+  if (state.gameOver || onlineSession || !state.kaiju || !b.group) return;
+  const x = b.group.position.x, z = b.group.position.z;
+  const r = Math.hypot(b.w, b.d) * 0.5 + Math.min(10, 1.5 + b.h * 0.2), r2 = r * r;
+  const amount = 30 + b.h * 6;   // (a 2 u house: 42, a soldier or a light vehicle; a 30 u block: 210; a tower: a tank)
+  const other = b._fellBy && b._fellBy !== 'player' ? b._fellBy : null;
+  const srcWas = _dmgSrc;
+  _dmgSrc = other;
+  let killed = 0;
+  try {
+    for (let i = 0; i < world.enemies.length; i++) {
+      const e = world.enemies[i];
+      if (e.dead || e === duel || e.type === 'heli' || e.type === 'jet') continue;
+      const dx = e.root.position.x - x, dz = e.root.position.z - z;
+      if (dx * dx + dz * dz >= r2) continue;
+      e.damage(amount * (e.armored ? 0.6 : 1), world);
+      if (e.dead) killed++;
+    }
+    for (const c of state.cars || []) {
+      if (c.dead) continue;
+      const dx = c.root.position.x - x, dz = c.root.position.z - z;
+      if (dx * dx + dz * dz < r2) c.explode(world);
+    }
+    for (const cv of state.civilians || []) {
+      if (cv.dead) continue;
+      const dx = cv.root.position.x - x, dz = cv.root.position.z - z;
+      if (dx * dx + dz * dz < r2) cv.die(world);
+    }
+    if (world.crowdHit) {
+      const n = world.crowdHit(x, z, r2);
+      if (!other) for (let i = 0; i < Math.min(n, 3); i++) world.onCivilianStomped();
+    }
+  } finally { _dmgSrc = srcWas; }
+  // (the player's, and not every frame of an ultimate's worth of them)
+  if (killed >= 2 && !other && world.time - _buriedAt > 1.5) { _buriedAt = world.time; toastMini(`BURIED · ${killed} UNITS`, 'good'); }
+  return killed;
+}
 // A tower that went over sideways has landed (city.js): it flattens what it fell on, to the
 // player's credit. (Not online: which towers topple is each client's own dice.)
 world.onTowerCrush = (b, pts, radius, amount) => {

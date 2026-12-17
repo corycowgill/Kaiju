@@ -22,7 +22,7 @@ import { TOKYO_DEBRIS_GLBS } from './levels/tokyoManifest.js';
 import { setArenaSite } from './levels/chicago_arena.js';
 import { carveUniforms, carveCloneMat, carveDepthMat } from './wrestling/carve.js';
 import { originalMatrix, rememberBuilding } from './online/buildings.js';
-import { addRubbleHeap, updateRubbleHeaps, stageRubbleHeaps } from './rubbleHeap.js';
+import { addRubbleHeap, updateRubbleHeaps, stageRubbleHeaps, addRuinCap } from './rubbleHeap.js';
 import { trimClips, hideBones } from './enemies.js';
 
 // Shared GLTFLoader instance — must be declared early because loadTreeTemplates()
@@ -1915,6 +1915,7 @@ function _startFall(world, b) {
       // Its last pose now (the landing's dust and fire come with it); it never joins the falls
       f.stage = f.n;
       _updateSquash(world, f, f.T + 1);
+      _ruinCap(f);
       f.done = true;
       return f;
     }
@@ -1947,6 +1948,7 @@ function _fallStage(world, f, i) {
     if (i < f.n) return;
     f.landed = true;
     if (f.ruin) {
+      _ruinCap(f);
       const big = Math.max(f.w, f.d);
       world.spawnDustBurst?.(_fV.set(f.x, 0, f.z).clone(), Math.max(2, big * 0.7 + 1), _falls.length > 30 ? 2 : 4);
       // Some of the crushed houses and shops catch fire (the fires' own cap keeps a street of them sane)
@@ -1970,6 +1972,7 @@ function _fallStage(world, f, i) {
     const mid = pts[pts.length >> 1];
     world.spawnShockwave(mid.clone(), 0xaa8866, Math.max(spread, len * 0.55) * 1.4);
     world.spawnSmokeColumn?.(mid.clone(), Math.max(10, wide * 1.2));
+    world.spawnDustHaze?.(mid.clone(), Math.max(14, len * 0.45 + wide), 8 + f.size * 2);
     world.spawnSmokeColumn?.(at.clone(), Math.max(8, wide));
     world.shake(1.0 + f.size * 1.1, 0.6 + f.size * 0.4);
     world.onBuildingFell?.(f.b, f.size);
@@ -1988,6 +1991,8 @@ function _fallStage(world, f, i) {
     world.spawnShockwave(at.clone(), 0xaa8866, spread * (1.5 + f.size * 0.6));
     world.spawnDustBurst?.(at.clone(), spread * (1.1 + f.size * 0.5), busy ? 6 : 9 + Math.round(f.size * 5));
     world.spawnSmokeColumn?.(at.clone(), Math.max(10, f.h * 0.6));
+    // (a block or a tower: its dust hangs over the street for a while)
+    if (f.size >= 0.3) world.spawnDustHaze?.(at.clone(), spread * (1.2 + f.size), 7 + f.size * 2);
     world.shake(0.7 + f.size * 0.9, 0.5 + f.size * 0.4);
     world.onBuildingFell?.(f.b, f.size);
     return;
@@ -2036,6 +2041,18 @@ function _squashMatrix(f, out, s, splay, lean, roll, twist, drift, bed) {
   out.multiply(_fM2.makeScale(splay, s, splay));
   out.multiply(_fM2.makeTranslation(-f.x, 0, -f.z));
   return out;
+}
+/** The sooty rubble lying on a crushed low building, laid with its final pose (rubbleHeap.js). */
+function _ruinCap(f) {
+  if (f.capped || !f.scene) return;
+  f.capped = true;
+  _squashMatrix(f, _fM, f.flat, f.splay, f.lean, f.roll, f.twist, Math.min(0.6, f.w * 0.04), f.bed);
+  const capH = THREE.MathUtils.clamp(Math.min(f.w, f.d) * 0.09, 0.3, 0.8) * rand(0.8, 1.2);
+  // (the unit mound on its roof: the pose squashes y by flat, so the cap is made that much taller first)
+  // (the lot's own shape: the footprint's axes are the world's, the mound turned end for end at random)
+  _fM.multiply(_fM2.makeTranslation(f.x, f.h - 0.05, f.z)).multiply(_fM2.makeRotationY(Math.random() < 0.5 ? 0 : Math.PI))
+    .multiply(_fM2.makeScale(f.w * rand(0.82, 0.96), capH / Math.max(0.05, f.flat), f.d * rand(0.82, 0.96)));
+  addRuinCap(f.scene, _fM, f.tint);
 }
 function _updateSquash(world, f, t) {
   const u = Math.min(1, t / f.T);
