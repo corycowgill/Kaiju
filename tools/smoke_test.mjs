@@ -1453,6 +1453,12 @@ await step('critical', () => {
   for (let k = 0; k < 90; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
   for (let k = 0; k < 4000 && city.getFallStats().baking; k++) for (const a of res.cityAnimators) a.update(0, world.time);
   summary += `critical ${c1 - c0} (${tilted} sagging); `;
+  { // (a building's fall comes from its own stream: the same lot, the same dice; another lot, others)
+    const [p, q] = B, a = city.fallDice(p, 6), b2 = city.fallDice(p, 6), c = city.fallDice(q, 6);
+    if (a.join() !== b2.join()) fail('critical: a building\'s fall dice differ between two reads');
+    if (a.join() === c.join()) fail('critical: two buildings share their fall dice');
+    if (!a.every((v) => v >= 0 && v < 1)) fail('critical: fall dice out of [0, 1)');
+  }
 });
 
 // Squash: low buildings (houses, shops: under 5 u, most of every city) used to vanish in a

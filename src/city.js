@@ -175,8 +175,23 @@ function makeNeonSignTexture(text, colorHex, vertical = false) {
   return tex;
 }
 
-function rand(min, max) { return min + Math.random() * (max - min); }
-function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+// rand / pick draw from _rnd: Math.random, except while a building falls (_seeded), when it is
+// that building's own stream, so a collapse comes out the same for every player, run and replay
+// (docs/destruction-plan.md 1.5). Effects that only show (chunks, grit, sparks, smoke) use vrand,
+// always Math.random: how many of them a frame affords must not shift the building's dice.
+let _rnd = Math.random;
+function rand(min, max) { return min + _rnd() * (max - min); }
+function pick(arr) { return arr[Math.floor(_rnd() * arr.length)]; }
+function vrand(min, max) { return min + Math.random() * (max - min); }
+/** A building's own random stream (mulberry32, seeded by where its lot is). */
+function _rngFor(b) {
+  let a = (Math.round(b.x * 8) * 73856093 ^ Math.round(b.z * 8) * 19349663 ^ Math.round(b.h * 16) * 83492791) | 0;
+  return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+/** fn run with rand / pick on stream r (nests). */
+function _seeded(r, fn) { const prev = _rnd; _rnd = r; try { return fn(); } finally { _rnd = prev; } }
+/** The first n numbers of b's stream (tests: the same lot, the same dice). */
+export function fallDice(b, n = 4) { const r = _rngFor(b); return Array.from({ length: n }, () => r()); }
 
 // ----------------------- Landmark mesh helpers -----------------------
 
@@ -1281,6 +1296,11 @@ export class Building {
 
   collapse(world) {
     if (this.destroyed) return;
+    // (its fall, rubble and wreck from its own random stream: _seeded)
+    _seeded(this._rng || (this._rng = _rngFor(this)), () => this._collapse(world));
+  }
+
+  _collapse(world) {
     this.destroyed = true;
     if (this._crit) _clearCritical(this, true);   // (upright again: the fall starts from its own pose)
     // Drop out of the spatial grid so future queries skip us
@@ -1332,7 +1352,7 @@ export class Building {
     // A low building lies crushed on its own lot (_startFall squash): a few smaller pieces at its feet
     const ruin = !!(fall && fall.ruin), big = Math.max(this.w, this.d);
     const rubbleCount = festival ? 2 : ruin ? THREE.MathUtils.clamp(1 + Math.round(this.w * this.d / 60), 2, 4)
-      : THREE.MathUtils.clamp(2 + Math.round(this.w * this.d / 110) + Math.floor(Math.random() * 2), 3, 9);
+      : THREE.MathUtils.clamp(2 + Math.round(this.w * this.d / 110) + Math.floor(_rnd() * 2), 3, 9);
     // (no piece bigger than the building it came from: a 2 u shop used to leave 2.5 u slabs)
     const rubMin = Math.min(2.5, Math.max(0.5, big * 0.3));
     for (let i = 0; i < rubbleCount && world; i++) {
@@ -1537,15 +1557,15 @@ function _shed(world, b, at, n, ox, oz, size, speed, spread = 0) {
   if (Number.isFinite(room)) n = room;
   const color = _tintOf(b) != null ? _shedCol.set(_tintOf(b)) : _boxDebrisTint || (b.body && b.body.material.color) || _coreWhite;
   for (let i = 0; i < n; i++) {
-    const sz = rand(size[0], size[1]);
+    const sz = vrand(size[0], size[1]);
     const m = (_debrisTemplates.length ? _cloneDebris(sz, _pickDebrisTemplate(_tintOf(b), true)) : null)
-      || _boxDebris(color, sz, sz * rand(0.3, 0.7), sz * rand(0.5, 1));
-    const along = rand(-spread, spread);
-    m.position.set(at.x - oz * along + ox * 0.2, Math.max(0.3, at.y + rand(-spread, spread) * 0.8), at.z + ox * along + oz * 0.2);
-    m.rotation.set(rand(0, Math.PI), rand(0, Math.PI), rand(0, Math.PI));
-    const u = m.userData, v = speed * rand(0.45, 1.1);
-    (u.vel || (u.vel = new THREE.Vector3())).set(ox * v + rand(-1.5, 1.5), speed * rand(0.05, 0.55), oz * v + rand(-1.5, 1.5));
-    (u.angVel || (u.angVel = new THREE.Vector3())).set(rand(-6, 6), rand(-6, 6), rand(-6, 6));
+      || _boxDebris(color, sz, sz * vrand(0.3, 0.7), sz * vrand(0.5, 1));
+    const along = vrand(-spread, spread);
+    m.position.set(at.x - oz * along + ox * 0.2, Math.max(0.3, at.y + vrand(-spread, spread) * 0.8), at.z + ox * along + oz * 0.2);
+    m.rotation.set(vrand(0, Math.PI), vrand(0, Math.PI), vrand(0, Math.PI));
+    const u = m.userData, v = speed * vrand(0.45, 1.1);
+    (u.vel || (u.vel = new THREE.Vector3())).set(ox * v + vrand(-1.5, 1.5), speed * vrand(0.05, 0.55), oz * v + vrand(-1.5, 1.5));
+    (u.angVel || (u.angVel = new THREE.Vector3())).set(vrand(-6, 6), vrand(-6, 6), vrand(-6, 6));
     u.life = 4.5;
     u.landed = false; u.sunk = false; u.rest = false; u.dusted = false; u.s0 = null;
     world.scene.add(m);
@@ -1561,8 +1581,8 @@ function _gritAt(world, x, y, z, n, spread, speed, size, color, glass = 0, dir =
   if (!world.scene) return;
   emitGrit(world.scene, _gV.set(x, y, z), n, { spread, speed: [speed * 0.3, speed], up: [-0.5, speed * 0.6], size, color, dir });
   for (let k = 0; k < glass; k++) {
-    const a = rand(0, Math.PI * 2);
-    world.spawnGlass?.(new THREE.Vector3(x + Math.cos(a) * spread, y + rand(-0.5, 1.5), z + Math.sin(a) * spread), 5);
+    const a = vrand(0, Math.PI * 2);
+    world.spawnGlass?.(new THREE.Vector3(x + Math.cos(a) * spread, y + vrand(-0.5, 1.5), z + Math.sin(a) * spread), 5);
   }
 }
 
@@ -1575,25 +1595,25 @@ function _throwChunks(world, j, n, y0, y1, up, ax, az, out = 1, sizes = null) {
   for (let i = 0; i < n; i++) {
     // Capped in world units so wide GLB footprints don't throw kaiju-sized chunks
     // (sizes: [min, max] u, for a low building's crumbs)
-    const targetSize = sizes ? rand(sizes[0], sizes[1]) : useGLBDebris
-      ? THREE.MathUtils.clamp(big * rand(0.05, 0.15) * tall, 1.0, 7)
-      : big * rand(0.25, 0.65);
+    const targetSize = sizes ? vrand(sizes[0], sizes[1]) : useGLBDebris
+      ? THREE.MathUtils.clamp(big * vrand(0.05, 0.15) * tall, 1.0, 7)
+      : big * vrand(0.25, 0.65);
     let m;
     if (useGLBDebris) m = _cloneDebris(targetSize, _pickDebrisTemplate(j.tint, true));
     if (!m) {
       // Fallback to a procedural box if GLBs not loaded (pooled, see _boxDebris)
-      m = festival ? _boxDebris(j.color, rand(.25, 1.1), rand(.04, .16), rand(.2, .8))
-        : sizes ? _boxDebris(j.color, targetSize, targetSize * rand(0.3, 0.7), targetSize * rand(0.5, 1))
-        : _boxDebris(j.color, j.w * rand(0.18, 0.55), j.h * rand(0.08, 0.32), j.d * rand(0.18, 0.55));
+      m = festival ? _boxDebris(j.color, vrand(.25, 1.1), vrand(.04, .16), vrand(.2, .8))
+        : sizes ? _boxDebris(j.color, targetSize, targetSize * vrand(0.3, 0.7), targetSize * vrand(0.5, 1))
+        : _boxDebris(j.color, j.w * vrand(0.18, 0.55), j.h * vrand(0.08, 0.32), j.d * vrand(0.18, 0.55));
     }
     // (from the walls, not the middle: the faces are what breaks off)
     const edge = Math.random() < 0.5, sx = Math.random() < 0.5 ? -1 : 1, sz = Math.random() < 0.5 ? -1 : 1;
-    const px = edge ? sx * j.w * 0.46 : rand(-j.w / 2.2, j.w / 2.2), pz = edge ? rand(-j.d / 2.2, j.d / 2.2) : sz * j.d * 0.46;
-    m.position.set(j.x + px, rand(y0, y1), j.z + pz);
-    m.rotation.set(rand(0, Math.PI), rand(0, Math.PI), rand(0, Math.PI));
+    const px = edge ? sx * j.w * 0.46 : vrand(-j.w / 2.2, j.w / 2.2), pz = edge ? vrand(-j.d / 2.2, j.d / 2.2) : sz * j.d * 0.46;
+    m.position.set(j.x + px, vrand(y0, y1), j.z + pz);
+    m.rotation.set(vrand(0, Math.PI), vrand(0, Math.PI), vrand(0, Math.PI));
     const u = m.userData, ol = Math.hypot(px, pz) || 1;
-    (u.vel || (u.vel = new THREE.Vector3())).set(rand(-4, 4) + ax * 7 + px / ol * 6 * out, up * rand(0.6, 1.35), rand(-4, 4) + az * 7 + pz / ol * 6 * out);
-    (u.angVel || (u.angVel = new THREE.Vector3())).set(rand(-5, 5), rand(-5, 5), rand(-5, 5));
+    (u.vel || (u.vel = new THREE.Vector3())).set(vrand(-4, 4) + ax * 7 + px / ol * 6 * out, up * vrand(0.6, 1.35), vrand(-4, 4) + az * 7 + pz / ol * 6 * out);
+    (u.angVel || (u.angVel = new THREE.Vector3())).set(vrand(-5, 5), vrand(-5, 5), vrand(-5, 5));
     u.life = 6.5; u.big = targetSize >= 2.2;
     u.landed = false; u.sunk = false; u.rest = false; u.dusted = false; u.s0 = null; // a reused chunk's last flight
     world.scene.add(m);
@@ -1877,7 +1897,7 @@ function _startFall(world, b) {
   const dm = b._dmg || null;
   const f = { b, scene: world.scene, world, holes: dm ? dm.holes : [], tris: dm && dm.tris ? dm.tris : undefined, x, z, w: b.w, d: b.d, h: b.h, t0: world.time, ax, az, slots, body, obj: real, bands: null, stage: 0, landed: false, done: false,
     color: _tintOf(b) != null ? new THREE.Color(_tintOf(b)) : _boxDebrisTint || b.body.material.color, tint: _tintOf(b), fest: false,
-    lean: rand(0.14, 0.3) * (Math.random() < 0.85 ? 1 : -0.5), twist: rand(-0.16, 0.16),
+    rng: _rnd, lean: rand(0.14, 0.3) * (_rnd() < 0.85 ? 1 : -0.5), twist: rand(-0.16, 0.16),
     flat: THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16) };
   // In bands, if it is in view as its own meshes and the budget allows two or more
   const near = slots.filter((s) => !s.im.userData.lodFar);
@@ -1924,8 +1944,8 @@ function _startFall(world, b) {
     // raised, a curb or a pier deck 0.8 u up, and a 2.8 u shed crushed to a quarter went under the deck)
     f.flat = f.ruin ? Math.max(rand(0.2, 0.32), Math.min(0.7, 1.5 / b.h)) : THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16);
     f.splay = f.ruin ? rand(1.05, 1.14) : 1.03;
-    f.lean = rand(0.08, 0.26) * (Math.random() < 0.8 ? 1 : -1);
-    f.roll = rand(0.04, 0.14) * (Math.random() < 0.5 ? 1 : -1);   // (and a little about the other axis: crumpled, not tipped as a block)
+    f.lean = rand(0.08, 0.26) * (_rnd() < 0.8 ? 1 : -1);
+    f.roll = rand(0.04, 0.14) * (_rnd() < 0.5 ? 1 : -1);   // (and a little about the other axis: crumpled, not tipped as a block)
     f.twist = rand(-0.12, 0.12);
     f.bed = f.ruin ? rand(0.03, 0.12) : 0;
     if (flatNow) {
@@ -1942,7 +1962,7 @@ function _startFall(world, b) {
   // A slender tower in bands may go over sideways instead: its foot is crushed, the rest
   // turns about the far edge of the foot as one piece, away from the blow, and breaks into
   // blocks along the street where it lands (on whatever stands there: world.onTowerCrush).
-  if (f.bands && n >= 3 && b.h >= 28 && b.h >= Math.max(b.w, b.d) * 1.8 && (world.fallTopple ?? Math.random() < _FALL_TOPPLE)) {
+  if (f.bands && n >= 3 && b.h >= 28 && b.h >= Math.max(b.w, b.d) * 1.8 && (world.fallTopple ?? _rnd() < _FALL_TOPPLE)) {
     f.topple = { e: (Math.abs(ax) * b.w + Math.abs(az) * b.d) * 0.42, t0: 0.3, D: 1.5 + Math.min(1.3, b.h / 55) };
     f.T = f.topple.t0 + f.topple.D; f.step = f.T / n;
   }
@@ -1969,7 +1989,7 @@ function _fallStage(world, f, i) {
       const big = Math.max(f.w, f.d);
       world.spawnDustBurst?.(_fV.set(f.x, 0, f.z).clone(), Math.max(2, big * 0.7 + 1), _falls.length > 30 ? 2 : 4);
       // Some of the crushed houses and shops catch fire (the fires' own cap keeps a street of them sane)
-      if (Math.random() < 0.3) _addFire(world, f.x + rand(-0.25, 0.25) * f.w, f.h * f.flat * 0.6, f.z + rand(-0.25, 0.25) * f.d, THREE.MathUtils.clamp(big * 0.22, 0.7, 2.2), rand(7, 13));
+      if (Math.random() < 0.3) _addFire(world, f.x + vrand(-0.25, 0.25) * f.w, f.h * f.flat * 0.6, f.z + vrand(-0.25, 0.25) * f.d, THREE.MathUtils.clamp(big * 0.22, 0.7, 2.2), vrand(7, 13));
     }
     world.onBuildingFell?.(f.b, f.size);
     return;
@@ -2026,14 +2046,14 @@ function _fallStage(world, f, i) {
   _gritAt(world, f.x, pileTop + 0.6, f.z, (busy ? 8 : 18) + Math.round(f.size * 34), Math.max(f.w, f.d) * 0.5, 4 + f.size * 7,
     [0.12, 0.22 + f.size * 0.4], f.color, busy ? 1 : 2 + Math.round(f.size * 3));
   if (!busy) {
-    world.spawnSparks(new THREE.Vector3(f.x + rand(-f.w, f.w) * 0.4, pileTop + 2, f.z + rand(-f.d, f.d) * 0.4), 6 + Math.round(f.size * 8));
-    world.spawnSmoke?.(new THREE.Vector3(f.x + rand(-f.w, f.w) * 0.3, pileTop + f.h / f.n * 0.5, f.z + rand(-f.d, f.d) * 0.3), 1.4 + f.size * 1.6);
+    world.spawnSparks(new THREE.Vector3(f.x + vrand(-f.w, f.w) * 0.4, pileTop + 2, f.z + vrand(-f.d, f.d) * 0.4), 6 + Math.round(f.size * 8));
+    world.spawnSmoke?.(new THREE.Vector3(f.x + vrand(-f.w, f.w) * 0.3, pileTop + f.h / f.n * 0.5, f.z + vrand(-f.d, f.d) * 0.3), 1.4 + f.size * 1.6);
     // The floor giving way blows its dust out of every side at the crush line, not only at the
     // street: puffs just outside the walls at that height, out from the side away from the blow first
     const puffs = 2 + Math.round(f.size * 2), a0 = Math.atan2(f.az, f.ax);
     for (let k = 0; k < puffs; k++) {
-      const a = a0 + (k / puffs) * Math.PI * 2 + rand(-0.4, 0.4), ca = Math.cos(a), sa = Math.sin(a);
-      world.spawnSmoke?.(new THREE.Vector3(f.x + ca * (f.w * 0.5 + 1.2), pileTop + rand(0.3, 1.5), f.z + sa * (f.d * 0.5 + 1.2)), 1.1 + f.size * 1.3);
+      const a = a0 + (k / puffs) * Math.PI * 2 + vrand(-0.4, 0.4), ca = Math.cos(a), sa = Math.sin(a);
+      world.spawnSmoke?.(new THREE.Vector3(f.x + ca * (f.w * 0.5 + 1.2), pileTop + vrand(0.3, 1.5), f.z + sa * (f.d * 0.5 + 1.2)), 1.1 + f.size * 1.3);
     }
   }
   if (i) world.shake(0.22 + f.size * 0.4, 0.22);
@@ -2071,7 +2091,7 @@ function _ruinCap(f) {
   const capH = THREE.MathUtils.clamp(Math.min(f.w, f.d) * 0.09, 0.3, 0.8) * rand(0.8, 1.2);
   // (the unit mound on its roof: the pose squashes y by flat, so the cap is made that much taller first)
   // (the lot's own shape: the footprint's axes are the world's, the mound turned end for end at random)
-  _fM.multiply(_fM2.makeTranslation(f.x, f.h - 0.05, f.z)).multiply(_fM2.makeRotationY(Math.random() < 0.5 ? 0 : Math.PI))
+  _fM.multiply(_fM2.makeTranslation(f.x, f.h - 0.05, f.z)).multiply(_fM2.makeRotationY(_rnd() < 0.5 ? 0 : Math.PI))
     .multiply(_fM2.makeScale(f.w * rand(0.82, 0.96), capH / Math.max(0.05, f.flat), f.d * rand(0.82, 0.96)));
   addRuinCap(f.scene, _fM, f.tint);
 }
@@ -2545,14 +2565,14 @@ function _pickKeepers(f) {
   const per = [];
   let all = 0;
   for (const band of f.bands) {
-    const ks = (band.blocks || []).filter((k) => k.hits >= 1).sort((p, q) => (q.cores.length ? 1 : 0) - (p.cores.length ? 1 : 0) || Math.random() - 0.5);
+    const ks = (band.blocks || []).filter((k) => k.hits >= 1).sort((p, q) => (q.cores.length ? 1 : 0) - (p.cores.length ? 1 : 0) || _rnd() - 0.5);
     if (ks.length) { per.push(ks); all += ks.length; }
   }
   let n = Math.min(all, _WRECK_BLOCKS, Math.max(2, Math.ceil(all * 0.5)));
   const kept = [];
   for (let r = 0; n > 0 && r < 9; r++) for (const ks of per) if (n > 0 && ks[r]) { ks[r].keep = true; ks[r].keepSink = ks[r].rest * 0.3 + 0.15; kept.push(ks[r]); n--; }
   // Some of it burns for a while: more of a tower's than of a shop's, less when the whole street is coming down
-  let fires = f.size >= 0.7 ? 3 : f.size >= 0.3 ? 2 : Math.random() < 0.5 ? 1 : 0;
+  let fires = f.size >= 0.7 ? 3 : f.size >= 0.3 ? 2 : _rnd() < 0.5 ? 1 : 0;
   if (_falls.length > 10) fires = Math.min(fires, 1);
   for (let i = 0; i < kept.length && fires > 0; i += Math.max(1, Math.floor(kept.length / fires))) {
     const k = kept[i];
@@ -2841,7 +2861,7 @@ function _updateFalls(world) {
   const now = typeof world.time === 'number' ? world.time : 0;
   for (let i = _falls.length - 1; i >= 0; i--) {
     const f = _falls[i];
-    if (!f.done) _updateFall(world, f, Math.max(0, now - f.t0));
+    if (!f.done) _seeded(f.rng || _rnd, () => _updateFall(world, f, Math.max(0, now - f.t0)));
     if (f.done) { _falls[i] = _falls[_falls.length - 1]; _falls.pop(); }
   }
   _runBakes();
