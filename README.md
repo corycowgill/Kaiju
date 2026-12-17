@@ -1,10 +1,12 @@
 # KAIJU HAVOC
 
-> A 100% browser-based, three.js-powered Tokyo destruction simulator. Pick a giant monster. Stomp the city. Vaporize the army. Repeat until the high score weeps.
+> A 100% browser-based, three.js-powered city destruction game. Pick one of nine giant monsters. Pick one of six real cities. Stomp it flat. Vaporize the army. Wrestle a rival kaiju through the skyline. Repeat until the high score weeps.
 
-**GitHub Pages URL (once enabled):** [corycowgill.github.io/Kaiju](https://corycowgill.github.io/Kaiju/). Works on iPhone Safari (landscape) too.
+**GitHub Pages URL (once enabled):** [corycowgill.github.io/Kaiju](https://corycowgill.github.io/Kaiju/). Works on desktop, with a gamepad, and on iPhone Safari (landscape).
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
+
+Current build: **v1.29.83** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -12,25 +14,56 @@ A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio th
 
 You are a building-sized rage problem.
 
-Tokyo has not consented. Their tanks, helicopters, jets, walking war-mechs, twitchy infantry squads, and a particularly grumpy boss kaiju are about to make their feelings known. Your feelings are *primarily* a chest beam. Your secondary feelings are a roar, a tail-sweep dash, and a building-pulverizing stomp. Your *ultimate* feeling is best described as "an apology, but cinematic."
+Chicago, New York, Tokyo, Seattle, San Francisco and Washington DC have not consented. Their tanks, helicopters, jets, rocket teams, walking war-mechs, twitchy infantry squads, artillery batteries and, eventually, a very large land battleship called the Dreadnought are about to make their feelings known. Your feelings are *primarily* a beam. Your secondary feelings are a roar, a charge, a stomp and your fists. Your *ultimate* feeling is best described as "an apology, but cinematic."
 
-There is no plot. There is a city. There is you. There is gravity and the sound of glass.
+There is no plot. There is a city, built from the real one. There is you. There is gravity and the sound of glass.
 
-Pick your monster:
+### Pick your monster
 
-| Name | Vibe |
+| Kaiju | Vibe | Beam / Roar / Charge |
+|---|---|---|
+| Gorrak | Reptilian tyrant. Big HP, atomic breath. The classic. | Atomic Breath / Primal Roar / Tail Sweep |
+| Tridon | Three-headed storm brute. Faster, electric. Loud at parties. | Volt Beam / Storm Cry / Thunder Slam |
+| Mechra | Cybernetic war machine. Plasma cannon, missile barrage. Doesn't sleep. | Plasma Cannon / Missile Barrage / Rocket Dash |
+| Cindervault | A basalt gorilla with molten seams and fists that crack the ground. | Magma Jet / Caldera Burst / Basalt Ram |
+| Brineveil | A deep-sea angler with a luminous lure and a pressure wave that scatters enemies. | Abyssal Lance / Pressure Wave / Riptide Lunge |
+| Rimehorn | A glacier-armored musk ox that takes heavy punishment and charges through the line. | Rime Ray / Whiteout / Glacier Ram |
+| Vesperax | A quick amethyst mantis with scythe-like forearms. | Prism Cutter / Chitin Shriek / Scythe Dash |
+| Thornwake | A walking siege engine of ancient bark and living roots. | Thorn Volley / Root Eruption / Timber Rush |
+| Ferrumaw | A bio-metal pangolin that fires scrap from its magnetic scales. | Rail Burst / Polarity Surge / Coil Crash |
+
+Each one has its own beam, roar, charge and ultimate, with its own colors, costs, damage and effects (`src/monsters.js`; the six newer kaiju's elemental powers live in `src/kaijuPowers.js`). Mostly the differences will be cosmetic until wave 4, when they will be very, very not. The **MODEL GALLERY** button on the menu lets you turn every model over and play its animations.
+
+### Pick your city
+
+Every city is a real map at 0.2 game units per metre: real street grids, water, parks and landmarks, with each lot at its real angle (`src/levels/<city>.js`, layouts in `assets/levels/`). Thousands of buildings are one-off models of the actual building on that lot, built from public data (OpenStreetMap footprints and parts, Wikidata, reference photos) by the pipeline in `tools/chicago_buildings/`.
+
+| City | Time of day · area | Notes |
+|---|---|---|
+| Chicago (default) | Golden hour · The Loop | ~580 real towers, the Grant Park festival and wrestling ring, the river, Lake Michigan harbor |
+| New York City | Afternoon · Midtown Manhattan | all 1,627 blocks of 30 m and up as one-off models |
+| Tokyo | Neon dusk · Tokyo Bay | Otemachi to Odaiba: the Imperial Palace, Tokyo Tower, the Yamanote viaduct, Shinkansen, Monorail and Shuto Expressway, Mount Fuji on the horizon |
+| Seattle | Late afternoon · Elliott Bay | 844 one-off models |
+| San Francisco | Morning · San Francisco Bay | ~1,150 placed, Fisherman's Wharf and the Embarcadero piers |
+| Washington DC | Late morning · The National Mall | 631 real buildings with real rooftops |
+
+---
+
+## Game Modes
+
+| Mode | What it is |
 |---|---|
-| Gorrak | Reptilian tyrant. Big HP, atomic breath. The classic. |
-| Tridon | Three-headed storm brute. Faster, electric. Loud at parties. |
-| Mechra | Cybernetic war machine. Plasma cannon, missile barrage. Doesn't sleep. |
-| Cindervault | A basalt gorilla with molten seams and fists that crack the ground. |
-| Brineveil | A deep-sea angler with a luminous lure and a pressure wave that scatters enemies. |
-| Rimehorn | A glacier-armored musk ox that takes heavy punishment and charges through the line. |
-| Vesperax | A quick amethyst mantis with scythe-like forearms. |
-| Thornwake | A walking siege engine of ancient bark and living roots. |
-| Ferrumaw | A bio-metal pangolin that fires scrap from its magnetic scales. |
+| **Kaiju Havoc** | The main event: raze a city across 12 waves of an escalating army, then claim it or go endless. Easy / Medium / Hard. |
+| **Title Match · Wrestling** | Best of three falls in the city's ring against a rival kaiju: strikes, grapples, throws through buildings, signatures, finishers and pins, called by a two-man announce booth. |
+| **Championship Tour** | A saved wrestling campaign: win a belt in every city, then the World Heavyweight Championship. |
+| **City Challenges** | 24 timed missions with bronze, silver and gold medals, four per city. |
+| **Training** | Seventeen short Title Match lessons against a partner who won't fight back. |
+| **Local 2 Player** | Title Match or VS on one screen, keyboard and/or controllers. |
+| **Online Multiplayer** | Private Wrestling or VS rooms against a friend (needs the match server). |
+| **VS · Kaiju Duel** | "Two Kaiju Enter, One Kaiju Leaves": a one-fall brawl through the open city. |
+| **Lone Soldier · First Person** | Defend the city as infantry, a tank or a helicopter against an AI kaiju. |
 
-Each one has a unique beam, roar, and charge attack with their own colors, costs, and damage profiles. Mostly the differences will be cosmetic until wave 4, when they will be very, very not.
+VS and Lone Soldier are hidden from the mode cards for now (one CSS rule in `index.html`); VS is still played through Local 2 Player and Online. The menu also has the **Trophy Room**, the **Evolution Lab** (spend DNA from Havoc runs on starting perks), **Player Profile**, and the **Model Gallery**.
 
 ---
 
@@ -95,6 +128,14 @@ Use a shared keyboard, P1 keyboard + P2 controller, or two standard controllers.
 | Sprint / signature modifier | Left Shift | Right Shift | LB |
 | Pause | Esc | Esc | Start |
 
+P2 is a guest. The active P1 profile records local wins, losses, falls and the opponent separately from solo modes. Local matches do not advance solo trophies, high scores, challenges or championship campaigns. **Play Again** rematches the same setup.
+
+### Title Match (wrestling)
+
+Pick **Title Match · Wrestling** on the mode screen. Each city has a ring and a title (Chicago's is in Grant Park) and a best-of-three-falls match against a rival kaiju. Strike, block, grab and reverse; whip the rival into the ropes or through the buildings around the ring; build up to signature moves and a finisher; pin for the three-count. Military run-ins, foreign objects and carried buildings are part of it. A two-man announce booth calls the match with 2,945 voiced lines (`?vo=0`, or the setting, mutes the voices). The rules and moves live in `src/wrestling/`.
+
+Grab a downed opponent: hold to pin, tap to pick up. In a lock-up, move and strike to choose a throw; grab performs a slam. Mash your own strike, grab or power buttons to escape a pin or hold. The in-game **CONTROLS** panel shows these bindings. Some keyboards limit simultaneous keys; a controller layout avoids that hardware limitation.
+
 New to the Title Match? Pick **Training · learn the moves** in the PLAYERS list on the fighter screen: seventeen short lessons against a partner who will not fight back, from moving and striking through blocks, reversals, every grapple, powers and the finisher to the pin. Nothing in a training session is recorded.
 
 The solo Title Match's **AI LEVEL** sets the rival. **Easy** is meant for a child: the rival reacts
@@ -104,19 +145,48 @@ kick-outs and hold escapes need about half the mashing, its kick-outs come less 
 real chance to kick out of its finisher. Medium is the game as tuned; Hard reacts faster, defends more
 and hits harder (`AI_LEVELS` in `src/wrestling/match.js`, `AI_BRAIN` in `src/wrestling/rivalAI.js`).
 
-Grab a downed opponent: hold to pin, tap to pick up. In a lock-up, move and strike to choose a throw; grab performs a slam. Mash your own strike, grab or power buttons to escape a pin or hold. The in-game **CONTROLS** panel shows these bindings. Some keyboards limit simultaneous keys; a controller layout avoids that hardware limitation.
+---
 
-P2 is a guest. The active P1 profile records local wins, losses, falls and the opponent separately from solo modes. Local matches do not advance solo trophies, high scores, challenges or championship campaigns. **Play Again** rematches the same setup.
+## Kaiju Havoc
 
 ### The loop
-1. Stomp buildings, eat the score.
+1. Smash buildings, eat the score. Every building comes down for real (see [Destruction](#destruction)).
 2. Pop pickups for HP / rage / bonus score (they fall out of the rubble).
-3. Survive a wave of military.
-4. **Pick an upgrade card** (HP, damage, speed, regen, rage, combo, refill).
-5. Wave gets meaner. Boss every 4 waves.
-6. Die. Yell. Restart. Beat your high score (yes, it's saved).
+3. Survive a wave of military. Each wave also marks one named landmark as a **bounty**: raze it in time for score, full rage and a second upgrade pick.
+4. **Pick an upgrade card**: Titan Heart, Crushing Blows, Kaiju Fury, Regen Scales, Wrath Overflow, Blood Frenzy, Battle Ready, or a power modifier (Aftershock, Paralyzing Roar, Chain Reaction, Devourer, Adrenal Glands).
+5. The army escalates (Local Defense, National Guard, Total War, Last Line). A boss arrives every 4 waves, each followed by an **evolution** (Apex Form, Storm Hide, Blood Rage, Second Wind).
+6. Wave 12 is the finale against the **Dreadnought**. Claim the city, or go endless.
+7. Die. Yell. Bank your **DNA** in the Evolution Lab. Restart. Beat your high score (yes, it's saved, per profile).
 
-Chained kills/destruction ramp a **combo multiplier** up to 5x. Big kills and the Ultimate trigger a **brief slow-mo** because we're not above it.
+Chained kills and destruction ramp a **combo multiplier** up to 5x. Big kills, felling a tower or landmark, and the Ultimate trigger a **brief slow-mo** because we're not above it. Each city keeps a checklist of the landmarks you have razed.
+
+**The Havoc run.** `src/havocRun.js` owns what a Havoc run builds towards and what
+it leaves behind; `src/game.js` wires it in (`_havocRunStart`, `_havocRunUpdate`,
+`_afterWave`). Each wave marks one named landmark as a bounty (gold beam, minimap
+diamond, timer): razing it in time pays score, full rage and a second upgrade pick.
+Upgrades include power modifiers (Aftershock, Paralyzing Roar, Chain Reaction,
+Devourer, Adrenal Glands) and each boss (waves 4, 8, 12) is followed by an
+evolution. Elites and reinforcements arrive at wave 4; from wave 3 a gold-marked command
+tank makes the units round it reload faster until it is destroyed, which stuns
+them. Clearing a wave fast (SWIFT) or nearly unhurt (UNTOUCHED) pays a bonus.
+The menu's DIFFICULTY (Easy / Medium / Hard, `HAVOC_LEVELS` in `src/havocRun.js`)
+scales drop size, enemy health, damage taken, gunnery, rage and DNA, and delays the
+special units by one or two waves; Hard is the army at full strength.
+Wave 12 is the
+finale: claim the city or go endless. The last few units of a wave close in and
+then retreat instead of being hunted. Runs bank DNA for the Evolution Lab (menu),
+which sells starting perks, and each city keeps a checklist of landmarks razed.
+Saved under `kaiju_havoc_meta_v1` (per player profile, included in backups).
+
+Elites have an attack of their own (`_eliteAttacks`): the Siege Tank fires three-round
+bursts, the Gunship a fan of rockets, the War Mech lobbed shells. The wave-8 boss is the
+Mk II mech (tougher, shells from range). The finale's boss is the `Dreadnought`
+(`src/enemies.js`, model `assets/military/dreadnought.glb`: Meshy text-to-3D, 24k tris,
+split in Blender into hull, turret, barrels, radar and two racks, front on +Z, WebP textures): its turret tracks the kaiju but cannot traverse past 100 degrees either side of the bow
+(the parts are posed in code each frame: turret yaw, gun elevation and recoil, racks raising
+to launch, radar spin, hull shudder and track dust),
+its rocket rain marks where each rocket lands, its hull crushes what is alongside, and it
+goes into overdrive below half health.
 
 ### Military combat and hit feedback
 
@@ -140,6 +210,12 @@ queries local even when a city contains very wide bridges.
 - **Artillery** relocates if approached, pauses to aim, and fires at a fixed,
   slightly leading target. The warning ring shows the actual 18-unit blast radius,
   with a shrinking countdown ring. Environmental blasts do not award player credit.
+- **Rocket teams**: from wave 5 one soldier in each squad (up to six a drop) carries
+  a rocket launcher: a flash, then a rocket.
+- **Strike jets**: from wave 6 every other jet drops one bomb per pass, led to where
+  the kaiju is walking, with a ground ring. Elite bursts, rocket fans and shells
+  are preceded by 0.6 s of red flashes at the muzzle.
+- **Damaged units fight differently**, and artillery batteries shoot and shift.
 
 Confirmed hits produce impact sparks, a brief hit marker (gold on a kill), and
 local flinch/recoil without changing shared model materials. Surviving ordinary
@@ -149,7 +225,24 @@ kick, and a short hit pause. Continuous beams do not repeatedly freeze combat.
 Reduced-motion preferences disable that extra camera kick and hit pause. Ground
 melee and trample damage no longer hit jets overhead.
 
-`src/militaryMotion.js` owns steering, collision and hit reactions;
+**Damage and wrecks.** A unit below half health trails smoke, thicker below a
+quarter. A killed unit does not vanish: helicopters and jets spin down trailing
+smoke and blow up where they land (hurting ground units there), tanks and guns
+burn out as charred hulks (flattened if they were stepped on), mechs topple and
+then go up, and soldiers drop. Wrecks run as world effects (`Wreck` in
+`src/enemies.js`), are capped per kind and clear themselves after a few seconds.
+
+`src/militaryMotion.js` owns steering, collision and hit reactions; `src/enemies.js` owns tactics and model animation. `npm test` covers the actual
+enemy classes, movement bounds, obstacle avoidance, attack cadence, interrupts,
+freeze behavior, and continuous jet passes. Asset smoke checks also verify that
+the loaded mech attack and infantry locomotion clips stay active correctly.
+
+---
+
+## Destruction
+
+Destruction is the reward, so it gets the most attention. Everything here is in `src/city.js` (the fall, damage, fire, wreckage) and `src/rubbleHeap.js`, and runs the same in every mode and city.
+
 **Buildings fall.** A destroyed building does not vanish in a fireball: it comes
 down. Its own model is drawn as two to five storey-bands (the tear shader's
 boxes, so the break is jogged and charred) that give way from the bottom while
@@ -233,17 +326,112 @@ only at the street. Flying chunks lose spin and speed at each bounce, come to re
 on the street instead of skating, a big one kicks up a puff when it lands hard,
 and every chunk shrinks away over its last half-second.
 
-**Damage and wrecks.** A unit below half health trails smoke, thicker below a
-quarter. A killed unit does not vanish: helicopters and jets spin down trailing
-smoke and blow up where they land (hurting ground units there), tanks and guns
-burn out as charred hulks (flattened if they were stepped on), mechs topple and
-then go up, and soldiers drop. Wrecks run as world effects (`Wreck` in
-`src/enemies.js`), are capped per kind and clear themselves after a few seconds.
+---
 
-`src/enemies.js` owns tactics and model animation. `npm test` covers the actual
-enemy classes, movement bounds, obstacle avoidance, attack cadence, interrupts,
-freeze behavior, and continuous jet passes. Asset smoke checks also verify that
-the loaded mech attack and infantry locomotion clips stay active correctly.
+## Campaigns and Missions
+
+### Championship Tour
+
+Select **Championship Tour** on the mode screen to start or resume a saved
+wrestling campaign. Choose any of the nine kaiju; each fighter keeps a separate
+career and faces seven distinct rivals, with no mirror matches.
+
+Win city belts in **Chicago → Washington DC → New York City → Seattle →
+San Francisco → Tokyo**. Each city is best of three falls. Rivals gain health,
+damage, and stronger AI pressure as the route advances. Winning all six city
+belts unlocks the **World Heavyweight Championship** in Tokyo: the toughest
+rival and a best-of-five match, requiring three winning falls. The final victory
+awards the saved world crown and a championship trophy celebration.
+
+Losses never remove earned belts: retry the current match from its results
+screen or resume from the tour board later. An interrupted match restarts at
+the same city. Wins save as soon as the match is decided. The board shows your
+belts, opponents, match scores, times, attempts, and the next unlocked stop.
+Progress is saved in this browser on this device; if browser storage is blocked
+or full, the board identifies that progress will only last for the session.
+
+Open the board during a paused match to inspect progress; close it to return to
+the pause menu. Tour matches advance existing wrestling trophies. Ordinary
+Title Match, including its title defenses, remains available separately.
+
+The campaign model is `src/championshipTour.js`; the board and responsive styles
+are `src/championshipTourUI.js` and `src/championshipTour.css`. `npm test` checks
+campaign progression and saves. The asset smoke test also exercises the real
+best-of-five final, its difficulty, and its result callback.
+
+The tour uses the main menu’s full-screen poster style, portrait roster,
+red-and-gold command bar, and keyboard/controller navigation. Choose a contender,
+continue to the title route, then fight or retry the next unlocked stop. Back
+returns from the route to contender selection before closing; opening the tour
+from match results goes straight to the next title on the route. During a paused
+match the route is read-only and closing it preserves the pause.
+
+### Havoc City Challenges
+
+Open **City Challenges** from the mode screen for 24 replayable missions:
+four in each city along **Chicago → Washington DC → New York City → Seattle →
+San Francisco → Tokyo**. Earn a medal in all four missions to unlock the next
+city. Any of the nine kaiju can play; medals and personal bests are shared across
+fighters, with the fastest run's fighter recorded in the save.
+
+City Challenges uses the same full-screen campaign menu as Championship Tour:
+choose a kaiju from the portrait roster, continue to city/mission selection, then
+start the selected mission from the fixed command bar. Scenic city cards show
+locks and medal counts; mission cards show medal targets and saved records.
+Arrow keys and D-pad navigate the cards, Enter/A confirms, and Escape/B steps
+back before closing. The mission board opens directly from results or pause;
+during a live run it is read-only, and closing it preserves the pause.
+
+- **Demolition Run:** destroy every gold-marked building before the deadline.
+- **Military Siege:** clear three assaults, including the boss in the final one.
+- **Precision Rampage:** destroy the marked landmark while preserving all three
+  green-marked neighboring buildings. Losing any protected building fails the mission.
+- **Power Trial:** destroy the marked buildings using only melee and the city's
+  listed ability. Restricted abilities are disabled for all input devices.
+
+Gold beacons and minimap diamonds identify targets; green markers identify
+protected buildings. Marked targets have weakened foundations. Every mission
+shows its bronze deadline and faster silver/gold thresholds, active countdown,
+objective progress, and medal pace. Loading, pauses, and background tabs do not
+consume mission time. The ordinary wave/upgrade loop is suspended during missions.
+
+Mission results save medals, fastest completion time, best score, attempts, and
+personal-best dates locally on this device. Slower replays and failures never
+remove an earned medal. The mission board reports unavailable browser storage;
+progress then remains available for the current session. Six new custom badge
+trophies reward mission completion, gold medals, precision, siege and power
+mastery, and all 24 gold medals. The original Platinum requirement is unchanged.
+
+`src/havocChallenges.js` owns mission definitions, saves and rules;
+`src/havocChallengeMode.js` owns in-world markers and the objective HUD;
+`src/havocChallengesUI.js` owns the mission menu, with shared campaign shell and
+roster styles in `src/championshipTour.css` and mission-specific styles in
+`src/havocChallenges.css`. `npm test` covers progression,
+medal boundaries, power restrictions, timing, and same-frame collateral. Asset
+smoke checks validate actual mission targets and protected structures in every city.
+
+---
+
+## Lone Soldier
+
+*(Hidden from the mode cards for now; delete the marked rule in `index.html` to bring it back.)*
+
+Choose **Lone Soldier · First Person** in the main menu, select Infantry,
+Tank, or Helicopter, then choose the opposing Kaiju and deploy. Each role
+has its own health, movement speed, weapon damage and firing cadence.
+The AI Kaiju pursues you, crushes buildings and telegraphs aimed beam attacks.
+Move out of its firing solution or use buildings as cover. Defeat its health
+bar to win; losing your unit ends the sortie.
+
+WASD moves, mouse aims, hold left mouse / controller attack fires, Shift
+sprints, and Escape pauses. Helicopter altitude uses E/Space to ascend and
+Q/C to descend. A first-person weapon/cockpit view, crosshair, unit health and
+Kaiju health replace the monster powers HUD. The regular Havoc mode remains
+available from the mode selector.
+
+---
+
+## Profiles, Trophies and Languages
 
 ### Local player profiles
 
@@ -362,195 +550,155 @@ The ledger lives in `src/achievements.js`, its collection and toasts in
 in `src/wrestling/achievements.js`. Run `npm test` for progression and save tests;
 `npm run smoke` also checks trophy unlocks through the real wrestling director.
 
-### Championship Tour
+---
 
-Select **Championship Tour** on the mode screen to start or resume a saved
-wrestling campaign. Choose any of the nine kaiju; each fighter keeps a separate
-career and faces seven distinct rivals, with no mirror matches.
+## Look and Effects
 
-Win city belts in **Chicago → Washington DC → New York City → Seattle →
-San Francisco → Tokyo**. Each city is best of three falls. Rivals gain health,
-damage, and stronger AI pressure as the route advances. Winning all six city
-belts unlocks the **World Heavyweight Championship** in Tokyo: the toughest
-rival and a best-of-five match, requiring three winning falls. The final victory
-awards the saved world crown and a championship trophy celebration.
+Every lit material in the main scene goes through one shared stylized shading layer (`src/look.js`), driven by one uniform block per city: its time of day and light (each city's `*Look.js`), contact darkening around footprints and a sun-shadow height field that updates as buildings fall. Bloom and god rays sit on top, gated by the quality tier.
 
-Losses never remove earned belts: retry the current match from its results
-screen or resume from the tour board later. An interrupted match restarts at
-the same city. Wins save as soon as the match is decided. The board shows your
-belts, opponents, match scores, times, attempts, and the next unlocked stop.
-Progress is saved in this browser on this device; if browser storage is blocked
-or full, the board identifies that progress will only last for the session.
+### Chicago festival
 
-Open the board during a paused match to inspect progress; close it to return to
-the pause menu. Tour matches advance existing wrestling trophies. Ordinary
-Title Match, including its title defenses, remains available separately.
+Grant Park festival crowds now have articulated limbs and individual reaction
+speeds. Nearby guests flee toward safer entrances, steer around live structures
+and water, and escape when they reach a gate. Crowd movement uses one instanced
+draw with GPU limb animation and a 30 Hz steering update.
 
-The campaign model is `src/championshipTour.js`; the board and responsive styles
-are `src/championshipTourUI.js` and `src/championshipTour.css`. `npm test` checks
-campaign progression and saves. The asset smoke test also exercises the real
-best-of-five final, its difficulty, and its result callback.
+Festival lawns have varied wear, concession and entrance pennants move in the
+wind, and lakefront foam advances toward the shore with subtle offshore whitecaps.
+Tents, fences, and buildings below the kaiju's lower-body clearance crush on
+contact without pushing it back. Bridges and taller buildings remain solid.
+Festival destruction uses small panels, dust, and sparks, with lighter camera
+shake; masonry retains heavier debris and smoke.
 
-The tour uses the main menu’s full-screen poster style, portrait roster,
-red-and-gold command bar, and keyboard/controller navigation. Choose a contender,
-continue to the title route, then fight or retry the next unlocked stop. Back
-returns from the route to contender selection before closing; opening the tour
-from match results goes straight to the next title on the route. During a paused
-match the route is read-only and closing it preserves the pause.
+Power effects now run their complete expiry callback when removed by the effect
+budget or a scene reset. Missile trails also clean up on expiry and retirement.
 
-### Havoc City Challenges
+### Power effects
 
-Open **City Challenges** from the mode screen for 24 replayable missions:
-four in each city along **Chicago → Washington DC → New York City → Seattle →
-San Francisco → Tokyo**. Earn a medal in all four missions to unlock the next
-city. Any of the nine kaiju can play; medals and personal bests are shared across
-fighters, with the fastest run's fighter recorded in the save.
+Power VFX combine the shipped animated fire/smoke/dust sprite sheets with
+camera-facing energy ribbons, instanced debris and short impact flashes.
+Roars use broken condensation fronts; tail and wing attacks leave directional
+vapor and dust; the plasma cannon reveals narrow moving strands; electrical
+attacks use thin branching arcs. Missile volleys launch in sequence above the
+ground with ballistic flight and textured exhaust. Atomic detonations combine
+a short flame eruption, flying embers, and an irregular rising smoke column.
+The former luminous domes and large spherical hit flashes are removed from
+the upgraded path. Bloom is narrower, and sun shafts no longer smear every
+bright effect across the scene. Existing impact scorch decals remain bounded
+and fade out.
 
-City Challenges uses the same full-screen campaign menu as Championship Tour:
-choose a kaiju from the portrait roster, continue to city/mission selection, then
-start the selected mission from the fixed command bar. Scenic city cards show
-locks and medal counts; mission cards show medal targets and saved records.
-Arrow keys and D-pad navigate the cards, Enter/A confirms, and Escape/B steps
-back before closing. The mission board opens directly from results or pause;
-during a live run it is read-only, and closing it preserves the pause.
-
-- **Demolition Run:** destroy every gold-marked building before the deadline.
-- **Military Siege:** clear three assaults, including the boss in the final one.
-- **Precision Rampage:** destroy the marked landmark while preserving all three
-  green-marked neighboring buildings. Losing any protected building fails the mission.
-- **Power Trial:** destroy the marked buildings using only melee and the city's
-  listed ability. Restricted abilities are disabled for all input devices.
-
-Gold beacons and minimap diamonds identify targets; green markers identify
-protected buildings. Marked targets have weakened foundations. Every mission
-shows its bronze deadline and faster silver/gold thresholds, active countdown,
-objective progress, and medal pace. Loading, pauses, and background tabs do not
-consume mission time. The ordinary wave/upgrade loop is suspended during missions.
-
-Mission results save medals, fastest completion time, best score, attempts, and
-personal-best dates locally on this device. Slower replays and failures never
-remove an earned medal. The mission board reports unavailable browser storage;
-progress then remains available for the current session. Six new custom badge
-trophies reward mission completion, gold medals, precision, siege and power
-mastery, and all 24 gold medals. The original Platinum requirement is unchanged.
-
-`src/havocChallenges.js` owns mission definitions, saves and rules;
-`src/havocChallengeMode.js` owns in-world markers and the objective HUD;
-`src/havocChallengesUI.js` owns the mission menu, with shared campaign shell and
-roster styles in `src/championshipTour.css` and mission-specific styles in
-`src/havocChallenges.css`. `npm test` covers progression,
-medal boundaries, power restrictions, timing, and same-frame collateral. Asset
-smoke checks validate actual mission targets and protected structures in every city.
-
-**The Havoc run.** `src/havocRun.js` owns what a Havoc run builds towards and what
-it leaves behind; `src/game.js` wires it in (`_havocRunStart`, `_havocRunUpdate`,
-`_afterWave`). Each wave marks one named landmark as a bounty (gold beam, minimap
-diamond, timer): razing it in time pays score, full rage and a second upgrade pick.
-Upgrades include power modifiers (Aftershock, Paralyzing Roar, Chain Reaction,
-Devourer, Adrenal Glands) and each boss (waves 4, 8, 12) is followed by an
-evolution. Elites and reinforcements arrive at wave 4; from wave 3 a gold-marked command
-tank makes the units round it reload faster until it is destroyed, which stuns
-them. Clearing a wave fast (SWIFT) or nearly unhurt (UNTOUCHED) pays a bonus.
-The menu's DIFFICULTY (Easy / Medium / Hard, `HAVOC_LEVELS` in `src/havocRun.js`)
-scales drop size, enemy health, damage taken, gunnery, rage and DNA, and delays the
-special units by one or two waves; Hard is the army at full strength.
-Wave 12 is the
-finale: claim the city or go endless. The last few units of a wave close in and
-then retreat instead of being hunted. Runs bank DNA for the Evolution Lab (menu),
-which sells starting perks, and each city keeps a checklist of landmarks razed.
-Saved under `kaiju_havoc_meta_v1` (per player profile, included in backups).
-
-Elites have an attack of their own (`_eliteAttacks`): the Siege Tank fires three-round
-bursts, the Gunship a fan of rockets, the War Mech lobbed shells. The wave-8 boss is the
-Mk II mech (tougher, shells from range). The finale's boss is the `Dreadnought`
-(`src/enemies.js`, model `assets/military/dreadnought.glb`: Meshy text-to-3D, 24k tris,
-split in Blender into hull, turret, barrels, radar and two racks, front on +Z, WebP textures): its turret tracks the kaiju but cannot traverse past 100 degrees either side of the bow
-(the parts are posed in code each frame: turret yaw, gun elevation and recoil, racks raising
-to launch, radar spin, hull shudder and track dust),
-its rocket rain marks where each rocket lands, its hull crushes what is alongside, and it
-goes into overdrive below half health.
+The textured particles share one instanced draw per layer, with fewer particles
+on lower quality tiers. The shader fallback also works before the sheets load.
+`npm test` checks cleanup, finite instance data, draw counts, and missile
+impacts/cancellation. `?vfx=legacy` retains the original effects for comparison.
 
 ---
 
 ## How It Was Built
 
-This is a single-page web app -- no build step, no bundler, no npm install ritual. Just static files and an `<script type="importmap">` pointing at three.js on a CDN. Offline play needs only static hosting. Online rooms use the separate relay described in [Online multiplayer](docs/online-multiplayer.md).
+This is a single-page web app -- no build step, no bundler, no npm install ritual to play. Just static files and an `<script type="importmap">` pointing at three.js on a CDN. Offline play needs only static hosting. Online rooms use the separate relay described in [Online multiplayer](docs/online-multiplayer.md) (`server/`).
 
 ### Stack
-- **[three.js](https://threejs.org/) 0.160.0** for the WebGL renderer, scene graph, shaders, and `EffectComposer` postprocessing (bloom, god rays)
-- **[Meshy AI](https://www.meshy.ai/)** for all 3D models -- kaiju, buildings, and debris are GLB assets generated with Meshy, loaded via GLTFLoader
-- **Web Audio API** -- every sound effect is procedurally synthesized at runtime (oscillators + filtered noise). Zero audio assets besides background music.
-- **HTML / CSS** for HUD, menus, and on-screen popups (positioned via 3D-to-2D projection each frame)
+- **[three.js](https://threejs.org/) 0.160.0** for the WebGL renderer, scene graph, custom GLSL shaders, and `EffectComposer` postprocessing (bloom, god rays, the shared stylized "look" layer in `src/look.js`)
+- **GLB models** for the kaiju, military, vehicles, props, trees, debris and every building, loaded with GLTFLoader; desktop building textures are GPU-compressed KTX2, phones get reduced-texture variants (`assets/m/`)
+- **Real-data buildings**: a Blender pipeline (`tools/chicago_buildings/`, one city at a time via `KAIJU_CITY`) builds one-off models from OpenStreetMap, Wikidata and reference photos
+- **Web Audio API** for all sound: sampled SFX (`assets/sfx/`, 360+ files) with random variations, pitch jitter and voice limits, a procedural synth fallback for every sound until (or unless) its sample decodes, per-city stage music, wrestling themes, and the announce booth's voice lines (`assets/vo/`)
+- **HTML / CSS** for HUD, menus and on-screen popups (positioned via 3D-to-2D projection each frame)
 - **Vanilla ES modules** -- no framework, no transpiler, no virtual DOM
-- **`localStorage`** for the high score so your shame persists across sessions
+- **`localStorage` / IndexedDB** for profiles, trophies, campaign saves and high scores, and an IndexedDB asset cache (content-hashed by `src/assetManifest.js`) so a second visit loads from disk
+- **Node** only for the tests, the tools and the optional online match server
 
 ### Files
 ```
-index.html            # Shell, HUD, mobile controls, CSS, importmap
+index.html                # Shell, HUD, menus, mobile controls, CSS, importmap (every src module, versioned)
 src/
-  game.js             # Main loop, scene/camera, player + powers, waves, upgrades
-  monsters.js         # Selectable kaiju, stats, powers, and procedural fallback meshes
-  city.js             # Procedural Tokyo layout + GLB building/debris placement
-  enemies.js          # Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech
-  effects.js          # Legacy particle effects (explosions, sparks, beams)
-  vfx.js              # Shader-based VFX manager with quality tiers + flipbook cache
-  kaijuLoader.js      # GLB model and animation loading for the kaiju roster
-  pickups.js          # HP / rage / score pickups
-  audio.js            # Procedural Web Audio synthesis
-  quality.js          # Device detection + graphics quality tiers (low/med/high)
-assets/
-  buildings/          # 22 Meshy AI GLB building models (landmarks + generic)
-  debris/             # 6 Meshy AI GLB debris/rubble models
-  kaiju_model/        # Gorrak and the six new kaiju, each in one animated GLB
-  ghidorah_model/     # Ghidorah GLB animations (21 clips)
-  mecha_model/        # Mecha GLB animations (20 clips)
-  godzilla.webp       # Character select portrait
-  ghidorah.webp       # Character select portrait
-  mecha.webp          # Character select portrait
-  music.mp3           # Background music loop
+  game.js                 # Main loop, scene/camera, player + powers, waves, upgrades, modes, menus
+  monsters.js             # The nine kaiju: stats, powers, models, previews
+  kaijuLoader.js          # GLB model + animation loading for the roster
+  kaijuPowers.js          # The six newer kaiju's elemental powers
+  powerVfx.js, atomicBlast.js, vfx.js, effects.js, fxBatch.js
+                          # Power art, Gorrak's atomic breath, shader VFX manager, legacy effects, batched effect cards
+  city.js                 # Buildings, collapse / fall / squash / damage / fire / wreckage, traffic, civilians
+  rubbleHeap.js           # The rubble mound every fallen building leaves
+  levels/                 # One module per city (+ landscape, look, materials, manifest, generated *_heroes.js),
+                          # Chicago's festival, harbor, water and wrestling arena
+  enemies.js              # Tanks, helicopters, jets, mechs, artillery, soldiers, bosses, the Dreadnought, wrecks
+  militaryMotion.js       # Unit steering, collision and hit reactions
+  havocRun.js             # Havoc progression: bounties, evolutions, finale, DNA lab, difficulty
+  havocChallenges*.js     # City Challenges: missions, in-world markers, menu
+  championshipTour*.js    # Championship Tour campaign and board
+  wrestling/              # Title Match: fighters, grapples, signatures, rival AI, fight camera, HUD, booth, tutorial
+  kaijuDuel.js, kaijuWrestling.js, kaijuMelee.js, kaijuPursuit.js
+                          # VS duel staging, paired poses, contact timing, rival routing
+  loneSoldier*.js, loneKaijuAI.js, loneInstruments.js, firstPersonLighting.js
+                          # Lone Soldier first-person mode
+  localMultiplayer.js, localCamera.js, online/
+                          # Local 2 player seats and camera; online client, host, protocol and world sync
+  playerProfiles*.js, playerHistory.js, playerStorage.js, achievements*.js, achievementUI.js
+                          # Profiles, history, backups, trophies
+  i18n.js, i18nDOM.js, locales/
+                          # Five text languages
+  audio.js                # Sampled + procedural audio, music, voice
+  waterPlay.js            # Wading, splashes, boats
+  look.js, renderPerf.js, framePerformance.js, quality.js
+                          # Shared shading, draw-cost work, frame pacing, quality tiers
+  buildingGrid.js, buildingCollision.js, structureRayQuery.js, carBatch.js
+                          # Spatial queries, collision, instanced movers
+  assetCache.js, assetManifest.js, ktx2Assets.js, mobileAssets.js
+                          # Asset cache and generated asset lists
+  intro.js, modelGallery.js, padGlyphs.js, pickups.js
+server/                   # Optional online match server (Node, Docker)
+docs/                     # Online multiplayer, VS wrestling notes
+tools/                    # Smoke test, browser look, perf bench, asset and art pipelines
+assets/                   # Buildings per city, kaiju, military, cars, props, trees, debris,
+                          # textures, VFX sheets, music, sfx, voice, video, UI art
 ```
 
-### 3D Models
-
-The original models were generated with [Meshy AI](https://www.meshy.ai/) and exported as `.glb` files. The game loads building and debris templates once during the loading screen and clones them as needed.
-
-**Kaiju** share a GLB format that packs each model, skin, textures, and animation clips into one file. The `kaijuLoader.js` module creates an `AnimationMixer` and exposes `play()` and `playOnce()` for animation blending.
-
-**Buildings** -- 22 unique building models spanning skyscrapers, condos, shopping centers, and Tokyo landmarks (Tokyo Tower, Skytree, Tokyo Dome, Buddhist temple, Shinto shrine, nuclear plant, etc.). Each is auto-scaled to a target height and given an AABB collision hitbox derived from its bounding box.
-
-**Debris** -- 6 unique concrete/twisted debris models replace the old procedural box chunks. When a building collapses, random debris GLBs are cloned, scaled to the building's proportions, and launched with physics (gravity, bounce, angular velocity). Ground rubble also uses GLB models.
-
 ### Notable design choices
-- **GLB models + procedural layout.** The city layout, streets, and building placement are procedurally generated, but every visible mesh is a Meshy AI GLB model. The loading screen front-loads all assets in parallel.
-- **Building destruction is GLB debris + physics.** When a tower's HP hits zero, it pops a fireball cluster, sprays 10-20 GLB debris chunks with gravity/bounce physics, leaves 3-5 ground rubble pieces, drops a 10-second smoke column, and shakes the camera proportionally to its height.
-- **Shader-based VFX.** Explosions, beams, shockwaves, chain lightning, and all other effects use custom GLSL shaders registered through a VFX manager, with quality-tiered particle counts and texture resolutions.
+- **Real cities, real buildings.** Layouts come from map data and the skyline is the actual skyline; generic kit blocks remain only where no one-off model has been built yet.
+- **Buildings come down, never just disappear** (see [Destruction](#destruction)), and every collapse effect goes through a per-frame budget, so an ultimate that drops a district doesn't drop the frame rate with it.
+- **Shader-based VFX.** Explosions, beams, shockwaves, chain lightning and all other effects use custom GLSL shaders and flipbook sheets registered through a VFX manager, with quality-tiered particle counts. `?vfx=legacy` keeps the original effects for comparison.
 - **Three graphics tiers** (low/med/high) auto-detected by device or overridden via `?q=low`. Controls shadows, bloom, particle density, god rays, texture resolution, and anisotropic filtering.
-- **Bloom + god ray postprocessing** gated behind quality checks. iPhone gets a lighter render path.
+- **Instancing everywhere.** Buildings, windows, traffic, debris, rubble, fires, crowds and effect cards draw as instanced batches; a city of thousands of buildings costs hundreds of draws, not thousands.
+- **No mid-play shader hitches.** Every collapse, Havoc and effect material is linked and drawn once behind the loading screen; `?debug` names any program that still gets built in play.
 - **Touch controls** use `visualViewport` + `env(safe-area-inset-*)` so the joystick / SMASH button never end up under the notch on landscape iPhone.
 - **Camera-vs-building raycast** clamps the third-person camera distance so it never sits inside a tower.
 - **Audio is lazily inited** on first user gesture (click / tap) to satisfy iOS autoplay policy, and resumed after tab background.
-- **Loading screen** shows combined progress as kaiju animations, building templates, and debris models load in parallel. Building placement happens synchronously after all templates are ready.
 
 ### How it was *actually* written
-By an AI agent, iteratively, in conversation with a human who kept saying things like "the buildings are too tanky" and "the lighting is too dark" and "the strafe is reversed." That's the Hallucinated Games house style: prompt, ship, refine, ship again. The full commit log on `claude/kaiju-game-threejs-YQ0SP` reads like a director's cut of the design process.
+By an AI agent, iteratively, in conversation with a human who kept saying things like "the buildings are too tanky" and "the lighting is too dark" and "the strafe is reversed." That's the Hallucinated Games house style: prompt, ship, refine, ship again. The full commit log on `main` reads like a director's cut of the design process.
+
+### Blender art sources
+
+The infantry first-person rifle, camouflage sleeves and posed gloves are
+loaded from `assets/viewmodels/infantry_view.glb`; its editable `.blend` and
+rebuild script `tools/build_infantry_view.py` are included. The model uses seven
+material batches, embedded camouflage texture, beveled rifle details, recoil
+and movement sway.
+
+Festival guests use a Blender-authored 756-triangle human mesh, with shaped
+faces, hair, separate shoes, rounded limbs and muted clothing colours.
+`tools/build_festival_person.py` rebuilds its editable `.blend` and runtime
+`festival_person.json`, including shader articulation metadata. Knee and
+elbow bends and varied complexions remain in the single instanced crowd draw.
+The deployment selectors and Lone Soldier HUD share the main HUD's colour,
+font, panel and spacing tokens.
+
+The crowd's shared 16-style cotton atlas adds weave, fabric folds, stripes,
+plaid, seam wear and original Chicago/lakefront/festival prints. It uses one
+texture sampler within the existing crowd material, with per-person atlas
+selection; it does not add a draw call per person. Rebuild the atlas with
+`python tools/build_crowd_shirts.py`.
 
 ---
 
-## Soundtrack
+## Audio
 
-Drop a music file at one of these paths and it'll loop automatically when
-the level starts:
+Sound effects are samples in `assets/sfx/` (OGG with MP3/M4A fallbacks), each with a procedural Web Audio fallback, so the game is never silent while they load. The Havoc loop plays `assets/music.mp3` (or `.ogg` / `.wav` if you drop one in; with none, a synthesized ambient drone), the Chicago festival stages have their own tracks (`assets/music/stages/`), each of Gorrak, Tridon and Mechra has a wrestling theme, and the announce booth's lines are in `assets/vo/`. The cues in `assets/music/` are for the promo videos; `assets/music/README.md` documents how they were made.
 
-```
-assets/music.mp3
-assets/music.ogg
-assets/music.wav
-```
+The speaker button mutes everything (SFX, music and voice).
 
-If no file is found, the game falls back to a synthesized ambient drone
-generated live by the Web Audio API, so there's always something playing.
-
-The speaker button mutes everything (SFX + music).
+---
 
 ## Run It Locally
 
@@ -574,6 +722,32 @@ npx serve
 ```
 
 Then visit `http://localhost:8000` and start stomping.
+
+### URL options
+
+| Option | Effect |
+|---|---|
+| `?level=chicago` (`nyc`, `tokyo`, `seattle`, `sf`, `dc`) | Start in that city |
+| `?q=low` / `med` / `high` | Force a graphics tier |
+| `?mobile=1` | The phone path on a desktop browser |
+| `?mode=wrestling` | Preselect the Title Match |
+| `?debug` | Debug banner and `window.__qa` test hooks |
+| `?vo=0` | Mute the announce booth |
+| `?nointro` / `?intro=0` | Skip the intro video |
+| `?vfx=legacy` | Original procedural effects |
+| `?fastdraw=1` | Try the experimental fast draw path |
+| `?ktx2=0`, `?mtex=full` | Original textures instead of KTX2 / phone variants (testing) |
+| `?tod=0.5` | Fix the time of day, 0 to 1 (look testing) |
+
+### Tests
+
+```bash
+npm install          # three, ws and the asset tools
+npm test             # unit tests (node --test): progression, saves, enemies, modes, online, i18n ...
+npm run smoke        # headless asset + gameplay smoke test: every city on desktop and phone tiers,
+                     # destruction, wrestling, powers, trophies; fails on any console warning
+node tools/browser_look.mjs --level nyc --power ult --shots 6   # look at it in a headless browser
+```
 
 ## Measuring Performance
 
@@ -610,85 +784,3 @@ random numbers on its own schedule. Read the header of `perf_bench.mjs` for the 
 This game lives at **[hallucinatedgames.com](https://www.hallucinatedgames.com)** along with whatever else we let the model dream up next week.
 
 Built fast. Built loud. Built by hallucination.
-
-
-## Chicago graphics and gameplay pass
-
-Grant Park festival crowds now have articulated limbs and individual reaction
-speeds. Nearby guests flee toward safer entrances, steer around live structures
-and water, and escape when they reach a gate. Crowd movement uses one instanced
-draw with GPU limb animation and a 30 Hz steering update.
-
-Festival lawns have varied wear, concession and entrance pennants move in the
-wind, and lakefront foam advances toward the shore with subtle offshore whitecaps.
-Tents, fences, and buildings below the kaiju's lower-body clearance crush on
-contact without pushing it back. Bridges and taller buildings remain solid.
-Festival destruction uses small panels, dust, and sparks, with lighter camera
-shake; masonry retains heavier debris and smoke.
-
-Power effects now run their complete expiry callback when removed by the effect
-budget or a scene reset. Missile trails also clean up on expiry and retirement.
-
-Run `npm install`, `npm test`, and `npm run smoke` for the regression and asset
-checks. To play locally, run `python -m http.server 8765` from the repository,
-then open `http://localhost:8765/?level=chicago`.
-
-
-### Power effects
-
-Power VFX combine the shipped animated fire/smoke/dust sprite sheets with
-camera-facing energy ribbons, instanced debris and short impact flashes.
-Roars use broken condensation fronts; tail and wing attacks leave directional
-vapor and dust; the plasma cannon reveals narrow moving strands; electrical
-attacks use thin branching arcs. Missile volleys launch in sequence above the
-ground with ballistic flight and textured exhaust. Atomic detonations combine
-a short flame eruption, flying embers, and an irregular rising smoke column.
-The former luminous domes and large spherical hit flashes are removed from
-the upgraded path. Bloom is narrower, and sun shafts no longer smear every
-bright effect across the scene. Existing impact scorch decals remain bounded
-and fade out.
-
-The textured particles share one instanced draw per layer, with fewer particles
-on lower quality tiers. The shader fallback also works before the sheets load.
-`npm test` checks cleanup, finite instance data, draw counts, and missile
-impacts/cancellation. `?vfx=legacy` retains the original effects for comparison.
-
-
-## Lone Soldier
-
-Choose **Lone Soldier · First Person** in the main menu, select Infantry,
-Tank, or Helicopter, then choose the opposing Kaiju and deploy. Each role
-has its own health, movement speed, weapon damage and firing cadence.
-The AI Kaiju pursues you, crushes buildings and telegraphs aimed beam attacks.
-Move out of its firing solution or use buildings as cover. Defeat its health
-bar to win; losing your unit ends the sortie.
-
-WASD moves, mouse aims, hold left mouse / controller attack fires, Shift
-sprints, and Escape pauses. Helicopter altitude uses E/Space to ascend and
-Q/C to descend. A first-person weapon/cockpit view, crosshair, unit health and
-Kaiju health replace the monster powers HUD. The regular Havoc mode remains
-available from the mode selector.
-
-
-### Blender art sources
-
-The infantry first-person rifle, camouflage sleeves and posed gloves are
-loaded from `assets/viewmodels/infantry_view.glb`; its editable `.blend` and
-rebuild script `tools/build_infantry_view.py` are included. The model uses seven
-material batches, embedded camouflage texture, beveled rifle details, recoil
-and movement sway.
-
-Festival guests use a Blender-authored 756-triangle human mesh, with shaped
-faces, hair, separate shoes, rounded limbs and muted clothing colours.
-`tools/build_festival_person.py` rebuilds its editable `.blend` and runtime
-`festival_person.json`, including shader articulation metadata. Knee and
-elbow bends and varied complexions remain in the single instanced crowd draw.
-The deployment selectors and Lone Soldier HUD share the main HUD's colour,
-font, panel and spacing tokens.
-
-
-The crowd's shared 16-style cotton atlas adds weave, fabric folds, stripes,
-plaid, seam wear and original Chicago/lakefront/festival prints. It uses one
-texture sampler within the existing crowd material, with per-person atlas
-selection; it does not add a draw call per person. Rebuild the atlas with
-`python tools/build_crowd_shirts.py`.
