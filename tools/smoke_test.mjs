@@ -1506,6 +1506,7 @@ await step('squash', () => {
   const lowB = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && !b.fest && !b.isFence && b.h < 5 && b.h >= 0.4 && b._glbSlots?.length).slice(0, 30);
   if (!lowB.length) { summary += 'squash: no low buildings; '; return; }
   const s0 = city.getFallStats(), m4 = new THREE.Matrix4(), deb0 = world.debris.length;
+  const cap0 = scene.children.find((o) => o.userData.ruinCap)?.count || 0;   // (earlier steps' caps: tower stumps)
   const before = lowB.map((b) => b._glbSlots.map((sl) => { const m = new THREE.Matrix4(); sl.im.getMatrixAt(sl.idx, m); return m; }));
   for (const b of lowB) b.collapse(world);
   const s1 = city.getFallStats();
@@ -1529,8 +1530,8 @@ await step('squash', () => {
   if (gone) fail(`squash: ${gone} slots of squashed buildings vanished`);
   { // (each crushed one has sooty rubble lying on what is left of its roof, at its height, finite)
     const caps = scene.children.find((o) => o.userData.ruinCap);
-    if (!(caps && caps.count >= lowB.length)) fail(`squash: ${caps ? caps.count : 0} rubble caps on ${lowB.length} crushed buildings`);
-    else { let bad = 0; for (let i = 0; i < caps.count; i++) { caps.getMatrixAt(i, m4); const e = m4.elements; if (!e.every(Number.isFinite) || e[13] < -0.5 || e[13] > 4.5) bad++; } if (bad) fail(`squash: ${bad} rubble caps out of place`); }
+    if (!(caps && caps.count - cap0 >= lowB.length)) fail(`squash: ${caps ? caps.count - cap0 : 0} rubble caps on ${lowB.length} crushed buildings`);
+    else { let bad = 0; for (let i = cap0; i < caps.count; i++) { caps.getMatrixAt(i, m4); const e = m4.elements; if (!e.every(Number.isFinite) || e[13] < -0.5 || e[13] > 4.5) bad++; } if (bad) fail(`squash: ${bad} rubble caps out of place`); }
   }
   // Past the cap of squashes at once (an ultimate over a district of houses): the rest are crushed flat in
   // the same frame, not removed
@@ -1576,7 +1577,8 @@ await step('rampage', () => {
   if (scene.children.filter((o) => o.userData.fallBand).length !== fall0.meshes) fail('rampage: the band meshes in the scene are not the ones counted');
   const tFall = world.time, m4 = new THREE.Matrix4();
   for (let k = 0; k < 4; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
-  if (falling.length && city.getFallStats().all !== fall0.all) fail('rampage: a fall ended in its first 0.4 s');
+  // (a block landing on a low building squashes it: falls are added, none may have ended)
+  if (falling.length && city.getFallStats().all < fall0.all) fail('rampage: a fall ended in its first 0.4 s');
   { // (grit raining from the breaks: one instanced mesh, live shards, finite)
     const g = scene.children.find((o) => o.userData.grit);
     if (falling.length && !(g && g.count > 0)) fail('rampage: no grit from the falls');
@@ -1695,6 +1697,11 @@ await step('rampage', () => {
     delete world.onTowerCrush;
     if (solid > most) fail(`rampage: ${solid} solid blocks of the tower's ${most}`);
     if (tw1.cores) fail('rampage: block insides left after the tower');
+    { // (a tower's foot may stand as wreckage where it stood; a model can be taller than its lot's height, so no height test here)
+      const tx = tower.group.position.x, tz = tower.group.position.z;
+      const near = scene.children.filter((o) => o.userData.fallWreck).filter((o) => { o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox; return bb.min.x < tx + 1 && bb.max.x > tx - 1 && bb.min.z < tz + 1 && bb.max.z > tz - 1 && bb.min.y < 1; });
+      summary += `stump ${near.length ? 'yes' : 'no'}; `;
+    }
     if (most && !tw1.wrecks) fail('rampage: the tower left no wreckage');
     summary += `tower ${tower.h.toFixed(0)} u: ${tw0.bands} bands, ${most} blocks (${solid} solid)${tw0.toppling ? ', toppled' : ''}; `;
   }

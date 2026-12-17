@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.87', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.88', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -5041,9 +5041,17 @@ world.onBuildingFell = (b, size) => { if (size >= 0.2) audio.collapseLayer('land
 let _buriedAt = -10;
 function _fallCrush(b, size) {
   if (state.gameOver || onlineSession || !state.kaiju || !b.group) return;
-  const x = b.group.position.x, z = b.group.position.z;
-  const r = Math.hypot(b.w, b.d) * 0.5 + Math.min(10, 1.5 + b.h * 0.2), r2 = r * r;
-  const amount = 30 + b.h * 6;   // (a 2 u house: 42, a soldier or a light vehicle; a 30 u block: 210; a tower: a tank)
+  const r = Math.hypot(b.w, b.d) * 0.5 + Math.min(10, 1.5 + b.h * 0.2);
+  // (a 2 u house: 42, a soldier or a light vehicle; a 30 u block: 210; a tower: a tank)
+  return _crushAt(b, b.group.position.x, b.group.position.z, r, 30 + b.h * 6);
+}
+// A block of a falling building landed (city.js _blockLands): what is under it is crushed too
+world.onBlockLanded = (b, x, z, r, rest) => {
+  if (state.gameOver || onlineSession || !state.kaiju) return;
+  _crushAt(b, x, z, r, 25 + rest * 30);
+};
+function _crushAt(b, x, z, r, amount) {
+  const r2 = r * r;
   const other = b._fellBy && b._fellBy !== 'player' ? b._fellBy : null;
   const srcWas = _dmgSrc;
   _dmgSrc = other;

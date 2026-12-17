@@ -1662,7 +1662,11 @@ const _fallVAO = new Map();   // a building mesh's geometry -> our spare copies 
 const _fM = new THREE.Matrix4(), _fM2 = new THREE.Matrix4(), _fQ = new THREE.Quaternion();
 const _fAx = new THREE.Vector3(), _fV = new THREE.Vector3(), _fS = new THREE.Vector3();
 const _FBIG = 1e5;
-const _FALL_TOPPLE = 0.45;                       // of slender towers go over sideways rather than straight down
+const _FALL_TOPPLE = 0.45;
+/** How far past its footprint a building's pieces reach: a model may hold parts far off (some San Francisco
+ *  heroes), which must not fall with it or end up in its wreckage. */
+const _reach = (f) => Math.max(2, 0.15 * Math.max(f.w, f.d));
+const _STUMP_H = 36;                              // u: a tower this tall leaves its foot standing (2.3)                       // of slender towers go over sideways rather than straight down
 const _FALL_CORES = isMobile ? 260 : 3000;        // boxes of blocks' insides at once (one instanced mesh: one draw)
 let _core = null;   // { im, free: [slot, ...], scene, hi: one past the highest slot ever in use }
 /** The inside of a block: a box of bare floors and columns, a little within the walls, so a
@@ -1931,13 +1935,18 @@ function _startFall(world, b) {
   if (shown && K >= 2) {
     f.bands = []; f.near = near;
     _readyNear(near);
+    // A tower leaves its foot standing (docs/destruction-plan.md 2.3): band 0 is its lowest 10-22 %, it is never
+    // crushed or broken, it stands through the fall and stays for good as wreckage (_endFall, _bakeWreck)
+    const stumpH = b.h >= _STUMP_H && K >= 4 && (!isMobile || b.h >= 50) && _rnd() < 0.75 && _fallTris(f) ? b.h * rand(0.1, 0.22) : 0;
+    const cutAt = (i) => (i <= 0 ? 0 : i >= K ? b.h : stumpH ? stumpH + (b.h - stumpH) * (i - 1) / (K - 1) : b.h * i / K);
     for (let i = 0; i < K; i++) {
-      const y0 = b.h * i / K, y1 = b.h * (i + 1) / K;
-      const band = { y0, y1, i, hgt: y1 - y0, meshes: [], blocks: null, broke: false, wob: rand(-1, 1), slip: rand(-1, 1) * Math.min(2.5, Math.min(b.w, b.d) * 0.07) };
+      const y0 = cutAt(i), y1 = cutAt(i + 1);
+      const band = { y0, y1, i, hgt: y1 - y0, meshes: [], blocks: null, broke: !!(stumpH && !i), stub: !!(stumpH && !i), standing: !!(stumpH && !i), wob: rand(-1, 1), slip: rand(-1, 1) * Math.min(2.5, Math.min(b.w, b.d) * 0.07) };
       for (const s of near) {
         const im = _takePiece(s), U = im.userData.carve;
         U.uCarveMode.value = 2; U.uCarveGlow.value = 0.7;
-        U.uCarveMin.value[0].set(-_FBIG, i ? y0 : -_FBIG, -_FBIG); U.uCarveMax.value[0].set(_FBIG, i < K - 1 ? y1 : (b._crownCut ?? _FBIG), _FBIG);
+        const m = _reach(f);
+        U.uCarveMin.value[0].set(f.x - f.w / 2 - m, i ? y0 : -_FBIG, f.z - f.d / 2 - m); U.uCarveMax.value[0].set(f.x + f.w / 2 + m, i < K - 1 ? y1 : (b._crownCut ?? _FBIG), f.z + f.d / 2 + m);
         f.holes.forEach((h, j) => { U.uCarveMin.value[j + 1].copy(h.min); U.uCarveMax.value[j + 1].copy(h.max); });
         im.frustumCulled = false; im.userData.fallBand = true;
         if (!isMobile && s.im.castShadow) _castPiece(im);
@@ -2167,14 +2176,16 @@ function _updateFall(world, f, t) {
         if (band.blocks) _moveBlocks(world, f, band, 0, sink);
         else for (const im of band.meshes) { im.matrix.copy(_fM); im.matrixWorld.copy(_fM); }
       } else {
-        _fallMatrix(f, _fM, band.y0, base, s, f.lean * up * g * g * (1.2 - 0.5 * c) + band.wob * 0.035 * c, f.twist * up * g + band.wob * 0.05 * c, up * g * g * Math.min(5, f.h * 0.07) + band.slip * c + shudder);
+        if (band.standing) _fM.identity();   // (the foot that stays: where it stood)
+        else _fallMatrix(f, _fM, band.y0, base, s, f.lean * up * g * g * (1.2 - 0.5 * c) + band.wob * 0.035 * c, f.twist * up * g + band.wob * 0.05 * c, up * g * g * Math.min(5, f.h * 0.07) + band.slip * c + shudder);
         // Its turn: it breaks into blocks of its own walls (if the budget has room; else it is crushed flat)
         if (!band.broke && t >= i * f.step) { band.broke = true; _breakBand(world, f, band, _fM); }
         if (band.blocks) _moveBlocks(world, f, band, 0, sink);
         else for (const im of band.meshes) { im.matrix.copy(_fM); im.matrixWorld.copy(_fM); }
       }
       base += band.hgt * s;
-      if (!i) f.toppleBase = base;
+      if (band.standing) base = band.hgt - sink;   // (what is above lands on it and settles with the rest)
+      if (!i) f.toppleBase = band.standing ? band.hgt : base;
     }
   } else {
     // One mass: it sinks into its own dust as its storeys go, a little askew
@@ -2200,8 +2211,9 @@ function _breakBand(world, f, band, M, lying = false) {
   const K = f.bands.length, x0 = f.x - f.w / 2, z0 = f.z - f.d / 2, cw = f.w / nx, cd = f.d / nz;
   band.blocks = [];
   for (const [ix, iz] of cells) {
-    const bmin = new THREE.Vector3(ix ? x0 + ix * cw : -_FBIG, band.i ? band.y0 : -_FBIG, iz ? z0 + iz * cd : -_FBIG);
-    const bmax = new THREE.Vector3(ix < nx - 1 ? x0 + (ix + 1) * cw : _FBIG, band.i < K - 1 ? band.y1 : (f.crown ? _FBIG : f.b._crownCut ?? _FBIG), iz < nz - 1 ? z0 + (iz + 1) * cd : _FBIG);
+    const m = _reach(f);
+    const bmin = new THREE.Vector3(ix ? x0 + ix * cw : x0 - m, band.i ? band.y0 : -_FBIG, iz ? z0 + iz * cd : z0 - m);
+    const bmax = new THREE.Vector3(ix < nx - 1 ? x0 + (ix + 1) * cw : x0 + f.w + m, band.i < K - 1 ? band.y1 : (f.crown ? _FBIG : f.b._crownCut ?? _FBIG), iz < nz - 1 ? z0 + (iz + 1) * cd : z0 + f.d + m);
     const c0 = new THREE.Vector3(x0 + (ix + 0.5) * cw, band.y0 + band.hgt / 2, z0 + (iz + 0.5) * cd);
     const pc = c0.clone().applyMatrix4(M);
     // (out from the middle of the building, and away from the blow; the higher bands are thrown wider)
@@ -2254,6 +2266,24 @@ function _breakBand(world, f, band, M, lying = false) {
   for (const im of band.meshes) { _givePiece(im); _fallMeshes--; }
   band.meshes.length = 0;
 }
+/** A block of a broken band has hit the ground (docs/destruction-plan.md 2.2): it lands on things. A low building
+ *  under it is crushed (a few a fall, so a tower cannot flatten a district); the ground units, cars and people
+ *  under it are the game's to crush (world.onBlockLanded). Not online, where each client throws its own blocks. */
+const _BLOCK_SQUASH = 4;
+function _blockLands(world, f, k) {
+  if (world.noCrownSnap === true) return;
+  const r = k.rest * 1.4 + 0.8, grid = f.b._grid || world.buildingGrid;
+  if ((f.blockSquash || 0) < _BLOCK_SQUASH && grid && typeof grid.forEachNear === 'function') {
+    grid.forEachNear(k.p.x, k.p.z, r + 8, (n) => {
+      if ((f.blockSquash || 0) >= _BLOCK_SQUASH || n.destroyed || n === f.b || !(n.h < _SQUASH_H) || n.fest || n.isFence || n.isBridge) return;
+      if (Math.abs(n.x - k.p.x) > n.w / 2 + r * 0.6 || Math.abs(n.z - k.p.z) > n.d / 2 + r * 0.6) return;
+      f.blockSquash = (f.blockSquash || 0) + 1;
+      n.damage(Infinity, new THREE.Vector3(k.p.x, n.h, k.p.z), world);
+    });
+  }
+  world.onBlockLanded?.(f.b, k.p.x, k.p.z, r, k.rest);
+}
+
 /** The blocks of a broken band: thrown, falling, turning; each bounces once and lies where it stops. */
 function _moveBlocks(world, f, band, dt, sink) {
   for (const k of band.blocks) {
@@ -2265,6 +2295,7 @@ function _moveBlocks(world, f, band, dt, sink) {
         k.p.y = k.rest; k.hits++;
         if (k.hits === 1) {
           if (k.v.y < -9 && _falls.length <= 10) world.spawnDustBurst?.(new THREE.Vector3(k.p.x, 0, k.p.z), 2.5 + k.rest * 1.5, 3);
+          _blockLands(world, f, k);
           k.v.set(k.v.x * 0.35, -k.v.y * 0.22, k.v.z * 0.35); k.spin *= 0.3;
         } else k.v.set(0, 0, 0);
       }
@@ -2468,7 +2499,8 @@ function _crownSnap(world, b) {
     for (const s of near) {
       const im = _takePiece(s), U = im.userData.carve;
       U.uCarveMode.value = 2; U.uCarveGlow.value = 0.8;
-      U.uCarveMin.value[0].set(-_FBIG, y0, -_FBIG); U.uCarveMax.value[0].set(_FBIG, i < K ? y1 : _FBIG, _FBIG);
+      const m = _reach(f);
+      U.uCarveMin.value[0].set(x - b.w / 2 - m, y0, z - b.d / 2 - m); U.uCarveMax.value[0].set(x + b.w / 2 + m, i < K ? y1 : _FBIG, z + b.d / 2 + m);
       im.frustumCulled = false; im.userData.fallBand = true;
       if (!isMobile && s.im.castShadow) _castPiece(im);
       world.scene.add(im);
@@ -2984,6 +3016,16 @@ function _endFall(f, inScene = true) {
   // (the blocks that stay are handed to the merge; everything else goes now)
   const keep = [];
   if (f.bands && inScene && f.scene) for (const band of f.bands) if (band.blocks) { for (const k of band.blocks) if (k.keep) keep.push(k); band.blocks = band.blocks.filter((k) => !k.keep); }
+  // The tower's foot, standing where it stood: kept like a block that never moved, charred at its break, rubble on it
+  const stand = f.bands && inScene && f.scene ? f.bands.find((bd) => bd.standing && bd.meshes.length) : null;
+  if (stand) {
+    const pc = new THREE.Vector3(f.x, stand.hgt / 2, f.z);
+    // (its box: its own footprint, a little over, from just under the street to the break; a model may hold parts far off)
+    keep.unshift({ meshes: stand.meshes.splice(0), cores: [], keep: true, keepSink: 0, stump: true,
+      bmin: new THREE.Vector3(f.x - f.w / 2 - 1.5, -0.5, f.z - f.d / 2 - 1.5), bmax: new THREE.Vector3(f.x + f.w / 2 + 1.5, stand.hgt, f.z + f.d / 2 + 1.5),
+      p: pc, q: new THREE.Quaternion(), A: new THREE.Matrix4().makeTranslation(-pc.x, -pc.y, -pc.z), rest: stand.hgt / 2, hits: 1 });
+    addRuinCap(f.scene, _fM.makeTranslation(f.x, stand.hgt - 0.1, f.z).multiply(_fM2.makeScale(f.w * 0.9, Math.min(2.2, 0.6 + f.size * 1.6), f.d * 0.9)), f.tint);
+  }
   if (keep.length) _bakes.push({ f, keep, gen: _bakeWreck(f, keep) });
   if (f.bands) for (const band of f.bands) {
     for (const im of band.meshes) { _givePiece(im); _fallMeshes--; }
