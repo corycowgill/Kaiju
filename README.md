@@ -241,7 +241,7 @@ the loaded mech attack and infantry locomotion clips stay active correctly.
 
 ## Destruction
 
-Destruction is the reward, so it gets the most attention. Everything here is in `src/city.js` (the fall, damage, fire, wreckage) and `src/rubbleHeap.js`, and runs the same in every mode and city.
+Destruction is the reward, so it gets the most attention. Everything here is in `src/city.js` (the fall, damage, fire, wreckage) and `src/rubbleHeap.js`, and runs the same in every mode and city. What comes next, and how it compares with the games known for destruction: [docs/destruction-plan.md](docs/destruction-plan.md).
 
 **Buildings fall.** A destroyed building does not vanish in a fireball: it comes
 down. Its own model is drawn as two to five storey-bands (the tear shader's
