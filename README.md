@@ -96,7 +96,7 @@ These are the defaults. Every kaiju action can be rebound (see below).
 
 ### Controls screen and remapping
 - **Loading screen:** a card shows a picture of the device detected (keyboard + mouse,
-  the gamepad in hand, or the touch layout) with every key or button labelled with its action.
+  the gamepad in hand, or the phone's touch layout) with every key or button labelled with its action.
 - **Setup menu → CONTROLS:** a thumbnail of the device and its bindings. Click it
   (or select it with the pad) to open the full **CONTROLS** screen. The pause menu has a
   **CONTROLS** button too.
@@ -107,6 +107,11 @@ These are the defaults. Every kaiju action can be rebound (see below).
   layout. Hover or select an action and its key lights up on the device picture.
 - Bindings are saved per player profile (`kaiju_controls_v1`) and included in profile backups.
   The powers bar shows the keys and buttons you chose.
+- **Touch (phones / tablets):** the TOUCH tab draws the real on-screen layout (floating
+  stick zone, RUN, SMASH, the power arc, drag-to-look, pause) and sets it up: right- or
+  **left-handed** (the whole cluster mirrors), button size (small / medium / large),
+  floating or fixed joystick, RUN as toggle or hold, and look sensitivity. Phones show the
+  touch card on the loading screen and the TOUCH tab opens by default.
 - Fixed: mouse / right-stick look, left-stick move, Esc / Start pause. Title Match,
   Lone Soldier, local 2 player and online matches keep their own move sets.
 
@@ -115,8 +120,10 @@ These are the defaults. Every kaiju action can be rebound (see below).
 - **Drag right side** -- look
 - **SMASH button** -- melee
 - **Power buttons** at the bottom -- beam / roar / charge / stomp / ult
-- **RUN** -- toggle sprint
+- **RUN** -- toggle sprint (or hold, in CONTROLS → TOUCH)
 - **II** -- pause
+
+Left-handed layout, button size, fixed joystick and look sensitivity are in CONTROLS → TOUCH.
 
 ### Online multiplayer
 

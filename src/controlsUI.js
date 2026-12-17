@@ -6,7 +6,7 @@
 //  - the CONTROLS screen (createControlsUI): remap any action, two slots per
 //    device, conflicts swap, reset to defaults; mouse, keys or a pad drive it.
 // Bindings live in controls.js; this module only draws and edits them.
-import { ACTIONS, FIXED, keyLabel, actionById, kbBindable, padBindable } from './controls.js';
+import { ACTIONS, FIXED, keyLabel, actionById, kbBindable, padBindable, TOUCH_OPTIONS, TOUCH_DEFAULTS, TOUCH_SCALE } from './controls.js';
 import { PAD_NAMES, padFamilyNow } from './padGlyphs.js';
 import { i18n } from './i18n.js';
 
@@ -25,8 +25,8 @@ const calloutName = (a) => a.name.replace(/^POWER \d · /, '');
 /** Which device the player is using: 'pad' | 'touch' | 'kb'. */
 export function detectDevice() {
   const body = typeof document !== 'undefined' ? document.body : null;
+  if (body?.dataset.input === 'pad') return 'pad'; // (a pad on a tablet: the pad is what is in hand)
   if (body?.classList.contains('touch')) return 'touch';
-  if (body?.dataset.input === 'pad') return 'pad';
   if (body?.dataset.input === 'key') return 'kb';
   try { if ([...(navigator.getGamepads?.() || [])].some((p) => p?.connected)) return 'pad'; } catch { /* no gamepad API */ }
   return 'kb';
@@ -194,14 +194,47 @@ export function padSVG(controls, { family = padFamilyNow(), callouts = true, cls
 }
 
 // ---------------------------------------------------------------- touch
-export function touchSVG({ cls = '' } = {}) {
-  const b = (x, y, r, id, name) => `<g class="tb on" data-act="${id}" style="--c:${actionColor(id)}"><circle cx="${x}" cy="${y}" r="${r}"/><text class="tag" x="${x}" y="${y + 4}">${tr(name)}</text></g>`;
-  let s = `<svg data-l10n-skip class="cx-dev cx-touch ${cls}" viewBox="0 0 760 320" role="img" aria-label="${tr('Touch')}" xmlns="http://www.w3.org/2000/svg">`;
-  s += '<rect class="ph-body" x="90" y="24" width="580" height="276" rx="38"/><rect class="ph-screen" x="122" y="44" width="516" height="236" rx="14"/>';
-  s += `<g class="tb on" data-act="move" style="--c:${actionColor('move')}"><circle class="ring" cx="214" cy="206" r="50"/><circle cx="214" cy="206" r="22"/><text class="tag" x="214" y="272">${tr('MOVE')}</text></g>`;
-  s += `<g class="tb on" data-act="look" style="--c:${actionColor('look')}"><path class="drag" d="M330 120 h100 M330 120 l10 -7 v14 Z M430 120 l-10 -7 v14 Z"/><text class="tag" x="380" y="104">${tr('DRAG · LOOK')}</text></g>`;
-  s += b(574, 222, 30, 'melee', 'SMASH') + b(510, 246, 19, 'stomp', 'STOMP') + b(500, 190, 19, 'beam', 'BEAM') + b(540, 154, 19, 'roar', 'ROAR') + b(596, 146, 19, 'charge', 'CHARGE') + b(600, 82, 19, 'ult', 'ULT') + b(316, 250, 19, 'sprint', 'RUN');
-  s += `<g class="tb on" data-act="pause" style="--c:${actionColor('pause')}"><rect x="150" y="60" width="30" height="24" rx="6"/><text class="tag" x="165" y="77">II</text></g>`;
+// The real phone layout (index.html #mobile-ui on an 844 x 390 landscape phone), drawn
+// at 0.8 scale with the player's touch settings: mirrored for the left hand, button
+// size, floating zone or fixed stick, RUN toggle / hold.
+const PH_W = 844, PH_H = 390, PH_K = 0.8, PH_X = 112, PH_Y = 46;
+const POWER_ARC = [['stomp', 192, 'STOMP'], ['beam', 166, 'BEAM'], ['roar', 140, 'ROAR'], ['charge', 114, 'CHARGE'], ['ult', 88, 'ULT']];
+export function touchSVG(controls, { cls = '', labels = true } = {}) {
+  const t = controls?.touch ? controls.touch() : { ...TOUCH_DEFAULTS };
+  const left = t.hand === 'left', sc = TOUCH_SCALE[t.size] || 1;
+  const M = (x, y, mirror = true) => [PH_X + (mirror && left ? PH_W - x : x) * PH_K, PH_Y + y * PH_K];
+  const pad = 16, joy = 125 * sc, smash = 86 * sc, pw = 48 * sc, arcR = (pw + 22) / 0.47;
+  const lbl = (x, y, text, c = '', size = 13) => labels ? `<text class="tl${c}" x="${x}" y="${y}" style="font-size:${size}px">${esc(i18n.t(text))}</text>` : '';
+  let s = `<svg data-l10n-skip class="cx-dev cx-touch ${cls}" viewBox="0 0 900 410" role="img" aria-label="${tr('Touch controls')}" xmlns="http://www.w3.org/2000/svg">`;
+  s += '<rect class="ph-body" x="78" y="22" width="744" height="366" rx="48"/><rect class="ph-screen" x="112" y="46" width="675.2" height="312" rx="16"/><circle class="ph-cam" cx="96" cy="205" r="5"/>';
+  // floating stick: the zone it can appear in (lower 68% of the stick-side 45%)
+  if (t.stick === 'float') {
+    const zx = PH_X + (left ? 0.55 * PH_W : 0) * PH_K, zy = PH_Y + PH_H * 0.32 * PH_K, zw = PH_W * 0.45 * PH_K;
+    s += `<g class="tb zone" data-act="move" style="--c:${actionColor('move')}"><rect x="${zx}" y="${zy}" width="${zw}" height="${PH_H * 0.68 * PH_K}" rx="12"/>${lbl(zx + zw / 2, zy + 18, 'TOUCH ANYWHERE HERE', ' dim', 14)}</g>`;
+  }
+  // stick
+  const [jx, jy] = M(pad + joy / 2, PH_H - pad - joy / 2), jr = joy / 2 * PH_K;
+  s += `<g class="tb on" data-act="move" style="--c:${actionColor('move')}"><circle class="ring" cx="${jx}" cy="${jy}" r="${jr}"/><circle cx="${jx}" cy="${jy}" r="${jr * 0.44}"/>${lbl(jx, jy + 6, 'MOVE', ' in', 18)}</g>`;
+  // RUN above the stick
+  const [rx, ry] = M(pad + 24, PH_H - (pad + joy + pad) - 24);
+  s += `<g class="tb on" data-act="sprint" style="--c:${actionColor('sprint')}"><circle cx="${rx}" cy="${ry}" r="${24 * PH_K}"/>${lbl(rx, ry + 5, 'RUN', ' in', 14)}${lbl(rx + (left ? -1 : 1) * 30, ry + 6, t.run === 'hold' ? 'HOLD' : 'TAP TO TOGGLE', ' side' + (left ? ' end' : ''), 16)}</g>`;
+  // SMASH + the power arc round it
+  const scx = PH_W - pad - smash / 2, scy = PH_H - pad - smash / 2;
+  const [sx, sy] = M(scx, scy);
+  s += `<g class="tb on big" data-act="melee" style="--c:${actionColor('melee')}"><circle cx="${sx}" cy="${sy}" r="${smash / 2 * PH_K}"/>${lbl(sx, sy + 7, 'SMASH', ' in', 19)}</g>`;
+  for (const [id, a, name] of POWER_ARC) {
+    const r = (id === 'ult' ? pw * 1.25 : pw) / 2 * PH_K, rad = a * Math.PI / 180;
+    const [px, py] = M(scx + Math.cos(rad) * arcR, scy - Math.sin(rad) * arcR);
+    // label outward from SMASH, so neighbours on the arc never collide
+    const ux = Math.cos(rad) * (left ? -1 : 1), uy = Math.sin(rad), side = Math.abs(ux) > 0.3;
+    const tx = px + ux * (r + 7), ty = side ? py - uy * (r + 7) + 6 : py - r - 8;
+    s += `<g class="tb on" data-act="${id}" style="--c:${actionColor(id)}"><circle cx="${px}" cy="${py}" r="${r}"/>${lbl(tx, ty, name, side ? (ux < 0 ? ' side end' : ' side') : '', 16)}</g>`;
+  }
+  // drag to look, pause
+  const [lx, ly] = M(PH_W * (left ? 0.36 : 0.64), 120, false);
+  s += `<g class="tb look" data-act="look" style="--c:${actionColor('look')}"><path class="drag" d="M${lx - 60} ${ly} h120 M${lx - 66} ${ly} l12 -8 v16 Z M${lx + 66} ${ly} l-12 -8 v16 Z"/><circle class="tap" cx="${lx}" cy="${ly}" r="10"/>${lbl(lx, ly - 20, 'DRAG ANYWHERE TO LOOK', '', 20)}</g>`;
+  const [qx, qy] = M(PH_W - 34, 30, false);
+  s += `<g class="tb on" data-act="pause" style="--c:${actionColor('pause')}"><circle cx="${qx}" cy="${qy}" r="15"/><path class="pz" d="M${qx - 4} ${qy - 6} v12 M${qx + 4} ${qy - 6} v12"/>${lbl(qx - 22, qy + 6, 'PAUSE', ' side end', 16)}</g>`;
   return s + '</svg>';
 }
 
@@ -228,6 +261,10 @@ export function legendHTML(controls, dev, family = padFamilyNow()) {
       out.push(chip([i >= 0 ? padGlyph(i, family) : '—'], a.id, calloutName(a)));
     }
     out.push(chip([padGlyph(9, family)], 'pause', 'PAUSE'));
+  } else if (dev === 'touch') {
+    const t = controls.touch();
+    out.push(chip(['◎'], 'move', 'MOVE'), chip(['☝'], 'look', 'DRAG TO LOOK'), chip(['SMASH'], 'melee', 'SMASH'),
+      chip(['◔'], 'beam', 'POWER ARC'), chip(['RUN'], 'sprint', t.run === 'hold' ? 'HOLD TO RUN' : 'TAP TO RUN'), chip(['II'], 'pause', 'PAUSE'));
   }
   return out.join('');
 }
@@ -241,18 +278,18 @@ const DEV_ICON = { kb: '⌨', pad: '🎮', touch: '☝' };
 export function renderDeviceCard(el, controls) {
   if (!el) return;
   const dev = detectDevice(), family = padFamilyNow();
-  const pic = dev === 'pad' ? padSVG(controls, { family }) : dev === 'touch' ? touchSVG() : keyboardSVG(controls);
+  const pic = dev === 'pad' ? padSVG(controls, { family }) : dev === 'touch' ? touchSVG(controls) : keyboardSVG(controls);
   el.dataset.dev = dev;
   el.innerHTML = `<div class="cx-card-head"><span class="cx-ico" aria-hidden="true">${DEV_ICON[dev]}</span><span class="cx-kick">${tr('CONTROLS')} <span class="jp">操作</span></span><b>${tr(deviceName(dev, family))}</b><span class="cx-det">${tr('DETECTED')}</span></div>
     <div class="cx-card-pic">${pic}</div>${dev === 'kb' ? `<div class="cx-legend">${legendHTML(controls, dev, family)}</div>` : ''}
-    ${dev === 'touch' ? '' : `<p class="cx-card-foot">${tr('REMAP IN SETUP · CONTROLS')}</p>`}`;
+    <p class="cx-card-foot">${tr(dev === 'touch' ? 'CHANGE THE LAYOUT IN SETUP · CONTROLS' : 'REMAP IN SETUP · CONTROLS')}</p>`;
 }
 
 /** The setup menu's CONTROLS panel: a thumbnail of the device and the chips, opening the CONTROLS screen. */
 export function renderMenuPanel(el, controls) {
   if (!el) return;
-  const dev = detectDevice() === 'pad' ? 'pad' : 'kb', family = padFamilyNow();
-  const pic = dev === 'pad' ? padSVG(controls, { family, callouts: false, cls: 'mini' }) : keyboardSVG(controls, { tags: false, cls: 'mini' });
+  const dev = detectDevice(), family = padFamilyNow();
+  const pic = dev === 'pad' ? padSVG(controls, { family, callouts: false, cls: 'mini' }) : dev === 'touch' ? touchSVG(controls, { cls: 'mini', labels: false }) : keyboardSVG(controls, { tags: false, cls: 'mini' });
   el.dataset.dev = dev;
   el.innerHTML = `<span class="cx-mini-pic">${pic}</span><span class="cx-legend mini">${legendHTML(controls, dev, family)}</span>`;
 }
@@ -260,6 +297,21 @@ export function renderMenuPanel(el, controls) {
 // ---------------------------------------------------------------- the CONTROLS screen
 const KB_HINT = 'CLICK A SLOT, THEN PRESS A KEY OR MOUSE BUTTON';
 const PAD_HINT = 'SELECT A SLOT, THEN PRESS A BUTTON';
+const TOUCH_HINT = 'TAP A SETTING TO CHANGE IT · THE PICTURE SHOWS YOUR LAYOUT';
+const DEVS = ['kb', 'pad', 'touch'];
+// How each kaiju action is done on a touch screen (the TOUCH tab's list)
+const TOUCH_HOW = [
+  ['move', 'MOVE', (t) => t.stick === 'fixed' ? 'FIXED STICK' : 'FLOATING STICK'],
+  ['look', 'LOOK', () => 'DRAG ANYWHERE'],
+  ['sprint', 'SPRINT', (t) => t.run === 'hold' ? 'HOLD RUN' : 'TAP RUN'],
+  ['melee', 'SMASH', () => 'HOLD SMASH'],
+  ['stomp', 'STOMP', () => 'POWER ARC'],
+  ['beam', 'POWER 1 · BEAM', () => 'POWER ARC'],
+  ['roar', 'POWER 2 · ROAR', () => 'POWER ARC'],
+  ['charge', 'POWER 3 · CHARGE', () => 'POWER ARC'],
+  ['ult', 'ULTIMATE', () => 'TOP OF THE ARC'],
+  ['pause', 'PAUSE', () => 'II BUTTON'],
+];
 
 /**
  * The remap screen. hooks: onOpen() / onClose() (pause the run, clear held keys).
@@ -276,6 +328,7 @@ export function createControlsUI(controls, { onOpen = () => {}, onClose = () => 
       <span class="cx-bump" data-pad-btn="LB">LB</span>
       <button type="button" role="tab" class="cx-tab" data-dev="kb"><span aria-hidden="true">⌨</span> ${tr('KEYBOARD & MOUSE')}</button>
       <button type="button" role="tab" class="cx-tab" data-dev="pad"><span aria-hidden="true">🎮</span> ${tr('GAMEPAD')}</button>
+      <button type="button" role="tab" class="cx-tab" data-dev="touch"><span aria-hidden="true">☝</span> ${tr('TOUCH')}</button>
       <span class="cx-bump" data-pad-btn="RB">RB</span>
     </div>
     <span class="cx-detected" aria-live="polite"></span>
@@ -310,10 +363,14 @@ export function createControlsUI(controls, { onOpen = () => {}, onClose = () => 
     dialog.dataset.dev = dev;
     for (const t of dialog.querySelectorAll('.cx-tab')) { t.setAttribute('aria-selected', String(t.dataset.dev === dev)); t.classList.toggle('on', t.dataset.dev === dev); }
     const padNow = [...(navigator.getGamepads?.() || [])].some((p) => p?.connected);
-    $('.cx-detected').textContent = dev === 'pad' ? (padNow ? `${i18n.t('DETECTED')}: ${i18n.t(padLabelOf(family))}` : i18n.t('NO CONTROLLER CONNECTED · SHOWING XBOX LAYOUT')) : `${i18n.t('DETECTED')}: ${i18n.t('KEYBOARD & MOUSE')}`;
-    visual.innerHTML = dev === 'pad' ? padSVG(controls, { family: padNow ? family : 'xbox' }) : keyboardSVG(controls);
-    $('.cx-help').textContent = i18n.t(dev === 'pad' ? PAD_HINT : KB_HINT);
+    const touchNow = document.body.classList.contains('touch');
+    $('.cx-detected').textContent = dev === 'pad' ? (padNow ? `${i18n.t('DETECTED')}: ${i18n.t(padLabelOf(family))}` : i18n.t('NO CONTROLLER CONNECTED · SHOWING XBOX LAYOUT'))
+      : dev === 'touch' ? (touchNow ? `${i18n.t('DETECTED')}: ${i18n.t('TOUCH SCREEN')}` : i18n.t('FOR PHONES AND TABLETS'))
+      : `${i18n.t('DETECTED')}: ${i18n.t('KEYBOARD & MOUSE')}`;
+    visual.innerHTML = dev === 'pad' ? padSVG(controls, { family: padNow ? family : 'xbox' }) : dev === 'touch' ? touchSVG(controls) : keyboardSVG(controls);
+    $('.cx-help').textContent = i18n.t(dev === 'pad' ? PAD_HINT : dev === 'touch' ? TOUCH_HINT : KB_HINT);
     $('.cx-reset').disabled = controls.isDefault(dev);
+    if (dev === 'touch') { renderTouch(); return; }
     let html = '', group = '';
     const head = (g) => `<h3 class="cx-group"><span>${tr(g)}</span>${g === 'SYSTEM' ? '' : `<em>${tr('PRIMARY')}</em><em>${tr('ALTERNATE')}</em>`}</h3>`;
     for (const a of ACTIONS) {
@@ -340,6 +397,26 @@ export function createControlsUI(controls, { onOpen = () => {}, onClose = () => 
       if (focusEl) focus(focusEl, false);
     }
   }
+  /** TOUCH tab: how each action is done, then the layout settings (segmented buttons). */
+  function renderTouch() {
+    const t = controls.touch();
+    let html = `<h3 class="cx-group solo"><span>${tr('TOUCH LAYOUT')}</span></h3>`;
+    for (const o of TOUCH_OPTIONS) {
+      html += `<div class="cx-row opt" role="listitem" data-opt="${o.id}"><span class="cx-name">${tr(o.name)}</span><span class="cx-seg" role="radiogroup" aria-label="${tr(o.name)}">`;
+      for (const [v, name] of o.values) html += `<button type="button" role="radio" class="${t[o.id] === v ? 'on' : ''}" aria-checked="${t[o.id] === v}" data-opt="${o.id}" data-val="${v}">${tr(name)}</button>`;
+      html += '</span></div>';
+    }
+    html += `<h3 class="cx-group solo"><span>${tr('HOW TO PLAY ON TOUCH')}</span></h3>`;
+    for (const [id, name, how] of TOUCH_HOW) {
+      html += `<div class="cx-row fixed how" role="listitem" data-act="${id}" style="--c:${actionColor(id)}"><span class="cx-name"><i aria-hidden="true"></i>${tr(name)}</span><span class="cx-how">${tr(how(t))}</span></div>`;
+    }
+    html += `<p class="cx-note">${tr('Title Match adds GRAB, BLOCK, TAUNT and LOCK buttons; Lone Soldier keeps its own layout.')}</p>`;
+    list.innerHTML = html;
+    if (focusEl && !focusEl.isConnected && focusEl.dataset?.opt) {
+      focusEl = list.querySelector(`.cx-seg button[data-opt="${focusEl.dataset.opt}"].on`);
+      if (focusEl) focus(focusEl, false);
+    }
+  }
   function highlight(id) {
     for (const el of visual.querySelectorAll('.hl')) el.classList.remove('hl');
     for (const el of list.querySelectorAll('.cx-row.hl')) el.classList.remove('hl');
@@ -349,7 +426,7 @@ export function createControlsUI(controls, { onOpen = () => {}, onClose = () => 
   }
   function navGrid() {
     const rows = [[...dialog.querySelectorAll('.cx-tab')]];
-    for (const r of list.querySelectorAll('.cx-row:not(.fixed)')) rows.push([...r.querySelectorAll('.cx-slot')]);
+    for (const r of list.querySelectorAll('.cx-row:not(.fixed)')) rows.push([...r.querySelectorAll('.cx-slot, .cx-seg button')]);
     rows.push([$('.cx-reset'), $('.cx-done')].filter((b) => !b.disabled));
     return rows.filter((r) => r.length);
   }
@@ -367,14 +444,19 @@ export function createControlsUI(controls, { onOpen = () => {}, onClose = () => 
     let r = rows.findIndex((row) => row.includes(focusEl));
     if (r < 0) { focus(rows[1]?.[0] || rows[0][0]); return; }
     let c = rows[r].indexOf(focusEl);
-    if (dy) { r = Math.max(0, Math.min(rows.length - 1, r + dy)); c = Math.min(c, rows[r].length - 1); if (r === 0) c = rows[0].findIndex((t) => t.dataset.dev === dev); }
+    if (dy) {
+      r = Math.max(0, Math.min(rows.length - 1, r + dy)); c = Math.min(c, rows[r].length - 1);
+      if (r === 0) c = rows[0].findIndex((t) => t.dataset.dev === dev);
+      const on = rows[r].findIndex((b) => b.matches('.cx-seg button.on')); if (on >= 0) c = on; // (a setting row: land on its value)
+    }
     if (dx) {
-      if (r === 0) { setDev(dx < 0 ? 'kb' : 'pad'); c = rows[0].findIndex((t) => t.dataset.dev === dev); }
+      if (r === 0) { stepDev(dx); c = rows[0].findIndex((t) => t.dataset.dev === dev); }
       else c = Math.max(0, Math.min(rows[r].length - 1, c + dx));
     }
     focus(rows[r][Math.max(0, c)]);
     sound('move');
   }
+  function stepDev(dir) { setDev(DEVS[Math.max(0, Math.min(DEVS.length - 1, DEVS.indexOf(dev) + dir))]); }
   function setDev(d) {
     if (d === dev) return;
     dev = d; resetArmed = 0;
@@ -431,21 +513,21 @@ export function createControlsUI(controls, { onOpen = () => {}, onClose = () => 
     if (!resetArmed) { resetArmed = 2.5; say(i18n.t('PRESS AGAIN TO RESET ALL TO DEFAULTS'), 'bad'); $('.cx-reset').classList.add('armed'); return; }
     resetArmed = 0; $('.cx-reset').classList.remove('armed');
     controls.reset(dev);
-    say(i18n.t(dev === 'kb' ? 'KEYBOARD & MOUSE RESET TO DEFAULTS' : 'GAMEPAD RESET TO DEFAULTS'), 'good');
+    say(i18n.t(dev === 'kb' ? 'KEYBOARD & MOUSE RESET TO DEFAULTS' : dev === 'touch' ? 'TOUCH LAYOUT RESET TO DEFAULTS' : 'GAMEPAD RESET TO DEFAULTS'), 'good');
     sound('confirm');
   }
   let returnFocus = null;
   function open(d) {
     if (dialog.open) return;
     returnFocus = document.activeElement;
-    dev = d || (detectDevice() === 'pad' ? 'pad' : 'kb');
+    dev = d || detectDevice();
     onOpen();
     render();
     dialog.showModal();
     prev = {}; cooldown = 0.3; resetArmed = 0; status.textContent = '';
     const pad = [...(navigator.getGamepads?.() || [])].find((p) => p?.connected);
     if (pad) pad.buttons.forEach((b, i) => { prev[i] = !!b?.pressed; });
-    focus(list.querySelector('.cx-slot'));
+    focus(list.querySelector('.cx-slot, .cx-seg button.on'));
   }
   function close() {
     if (!dialog.open) return;
@@ -466,6 +548,12 @@ export function createControlsUI(controls, { onOpen = () => {}, onClose = () => 
     if (performance.now() < suppressClick || listen) { e.preventDefault(); e.stopPropagation(); return; }
     const tab = e.target.closest('.cx-tab'); if (tab) { setDev(tab.dataset.dev); focus(tab, false); return; }
     const slot = e.target.closest('.cx-slot'); if (slot) { focus(slot, false); startListen(slot.dataset.act, +slot.dataset.slot); return; }
+    const seg = e.target.closest('.cx-seg button');
+    if (seg) {
+      const o = TOUCH_OPTIONS.find((x) => x.id === seg.dataset.opt), v = o?.values.find(([x]) => String(x) === seg.dataset.val);
+      if (v) { focus(seg, false); controls.setTouch(o.id, v[0]); const now = list.querySelector(`.cx-seg button[data-opt="${o.id}"].on`); if (now) focus(now, false); say(`${i18n.t(o.name)} · ${i18n.t(v[1])}`, 'good'); sound('confirm'); }
+      return;
+    }
     if (e.target.closest('.cx-reset')) { reset(); return; }
     if (e.target.closest('.cx-done, .cx-close')) { close(); }
   }, true);
@@ -492,14 +580,18 @@ export function createControlsUI(controls, { onOpen = () => {}, onClose = () => 
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(k)) { e.preventDefault(); nav(k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0); return; }
     if (k === 'Enter' || k === ' ') { e.preventDefault(); if (focusEl) focusEl.click(); return; }
     if (k === 'Delete' || k === 'Backspace') { e.preventDefault(); clearFocused(); return; }
-    if (k === 'q' || k === 'Q' || k === 'PageUp') { setDev('kb'); return; }
-    if (k === 'e' || k === 'E' || k === 'PageDown') { setDev('pad'); return; }
+    if (k === 'q' || k === 'Q' || k === 'PageUp') { stepDev(-1); return; }
+    if (k === 'e' || k === 'E' || k === 'PageDown') { stepDev(1); return; }
   }, true);
   window.addEventListener('keyup', (e) => { if (dialog.open) e.stopImmediatePropagation(); }, true);
+  // (a finger tap also fires mouse events: on a touch it cancels instead of binding LMB)
+  let lastTouch = -1e9;
+  window.addEventListener('touchstart', () => { lastTouch = performance.now(); }, { capture: true, passive: true });
   const mouseBind = (e) => {
     if (!dialog.open) return;
     if (!listen) return;
     e.preventDefault(); e.stopImmediatePropagation();
+    if (performance.now() - lastTouch < 800) { endListen(); return; }
     if (listen.dev !== 'kb' || e.button > 4) return;
     commit('Mouse' + e.button);
   };
@@ -536,8 +628,8 @@ export function createControlsUI(controls, { onOpen = () => {}, onClose = () => 
         if (!cooldown) {
           const ax = pad.axes[0] || 0, ay = pad.axes[1] || 0;
           if (press(1) || press(9)) { close(); sound('back'); }
-          else if (press(4)) setDev('kb');
-          else if (press(5)) setDev('pad');
+          else if (press(4)) stepDev(-1);
+          else if (press(5)) stepDev(1);
           else if (press(2)) clearFocused();
           else if (press(3)) reset();
           else if (press(12) || press(13) || press(14) || press(15) || Math.abs(ax) > 0.55 || Math.abs(ay) > 0.55) {

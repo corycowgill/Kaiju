@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.93', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.94', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -56,7 +56,7 @@ import { i18n } from './i18n.js';
 import { installLocalizationDOM } from './i18nDOM.js';
 import { createPlayerHistory } from './playerHistory.js';
 import { createPlayerProfilesUI } from './playerProfilesUI.js';
-import { createControls, keyLabel } from './controls.js';
+import { createControls, keyLabel, TOUCH_SCALE } from './controls.js';
 import { createControlsUI, renderDeviceCard, renderMenuPanel } from './controlsUI.js';
 import { createHavocChallenges } from './havocChallenges.js';
 import { createHavocMeta, PERKS, FINAL_WAVE, threatStage, stageStarts, eliteCount, dnaForRun, HAVOC_LEVELS, havocLevel } from './havocRun.js';
@@ -2281,6 +2281,19 @@ const touchInput = {
   lookId: null, lookLastX: 0, lookLastY: 0,
 };
 
+// The player's touch layout (controls.js touch settings, set on the CONTROLS screen):
+// mirrored for the left hand (not in Lone Soldier, which has its own HUD), button
+// scale, fixed or floating stick, RUN toggle or hold, look sensitivity.
+let _touchCfg = controls.touch();
+function _applyTouchSettings() {
+  _touchCfg = controls.touch();
+  document.body.classList.toggle('touch-left', _touchCfg.hand === 'left');
+  document.documentElement.style.setProperty('--touch-scale', String(TOUCH_SCALE[_touchCfg.size] || 1));
+}
+const _touchLeft = () => _touchCfg.hand === 'left' && !document.body.classList.contains('lone-mode');
+_applyTouchSettings();
+controls.onChange(_applyTouchSettings);
+
 const joystickEl = document.getElementById('joystick');
 const joyZone = document.getElementById('joy-zone');
 const knobEl = joystickEl ? joystickEl.querySelector('.knob') : null;
@@ -2325,8 +2338,10 @@ if (joystickEl && joyZone) {
     const r = joystickEl.getBoundingClientRect();
     const rad = r.width / 2;
     joyMax = rad * 0.6;
-    const x = Math.max(rad + 8, Math.min(window.innerWidth / 2, cx));
-    const y = Math.max(rad + 8, Math.min(window.innerHeight - rad - 8, cy));
+    // Fixed stick: the base stays at its rest spot and the knob follows the thumb from there
+    const fixed = _touchCfg.stick === 'fixed';
+    const x = fixed ? r.left + rad : _touchLeft() ? Math.min(window.innerWidth - rad - 8, Math.max(window.innerWidth / 2, cx)) : Math.max(rad + 8, Math.min(window.innerWidth / 2, cx));
+    const y = fixed ? r.top + rad : Math.max(rad + 8, Math.min(window.innerHeight - rad - 8, cy));
     joystickEl.style.transform = `translate(${x - (r.left + rad)}px, ${y - (r.top + rad)}px)`;
     joystickEl.classList.add('active');
     touchInput.joyCx = x;
@@ -2379,11 +2394,18 @@ if (attackBtn) {
 }
 
 if (sprintBtn) {
+  // RUN: a toggle, or (touch setting run: 'hold') only while the thumb is on it
   sprintBtn.addEventListener('touchstart', (e) => {
     e.preventDefault();
-    touchInput.sprint = !touchInput.sprint;
+    touchInput.sprint = _touchCfg.run === 'hold' ? true : !touchInput.sprint;
     sprintBtn.classList.toggle('on', touchInput.sprint);
   }, { passive: false });
+  const endRun = (e) => {
+    if (_touchCfg.run !== 'hold') return;
+    e.preventDefault(); touchInput.sprint = false; sprintBtn.classList.remove('on');
+  };
+  sprintBtn.addEventListener('touchend', endRun);
+  sprintBtn.addEventListener('touchcancel', endRun);
 }
 
 // HUD menu button (touch and mouse) + the pause sheet's buttons
@@ -2431,8 +2453,9 @@ window.addEventListener('touchmove', (e) => {
     touchInput.lookLastX = t.clientX;
     touchInput.lookLastY = t.clientY;
     if (!_pctl.look) continue;
-    if (_pctl.faceYaw === null) state.yaw -= dx * 0.005;
-    state.pitch -= dy * 0.004;
+    const sens = _touchCfg.look || 1;
+    if (_pctl.faceYaw === null) state.yaw -= dx * 0.005 * sens;
+    state.pitch -= dy * 0.004 * sens;
     state.pitch = THREE.MathUtils.clamp(state.pitch, lone ? -1.35 : -0.6, lone ? 1.35 : 0.4);
   }
 }, { passive: true });

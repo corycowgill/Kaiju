@@ -42,6 +42,23 @@ export const FIXED = Object.freeze({
     { id: 'pause', name: 'PAUSE', short: 'PAUSE', btn: 9 },
   ]),
 });
+/**
+ * Touch layout settings (phones and tablets have no keys to remap: the layout is what moves).
+ * hand: which side the action buttons sit on; size: button scale; stick: floating (jumps under
+ * the thumb) or fixed; run: RUN toggles or works while held; look: drag-to-look sensitivity.
+ */
+export const TOUCH_OPTIONS = Object.freeze([
+  { id: 'hand', name: 'LAYOUT', values: [['right', 'RIGHT-HANDED'], ['left', 'LEFT-HANDED']] },
+  { id: 'size', name: 'BUTTON SIZE', values: [['s', 'SMALL'], ['m', 'MEDIUM'], ['l', 'LARGE']] },
+  { id: 'stick', name: 'JOYSTICK', values: [['float', 'FLOATING'], ['fixed', 'FIXED']] },
+  { id: 'run', name: 'RUN BUTTON', values: [['toggle', 'TOGGLE'], ['hold', 'HOLD']] },
+  { id: 'look', name: 'LOOK SENSITIVITY', values: [[0.6, 'LOW'], [1, 'NORMAL'], [1.5, 'HIGH'], [2, 'MAX']] },
+]);
+export const TOUCH_DEFAULTS = Object.freeze({ hand: 'right', size: 'm', stick: 'float', run: 'toggle', look: 1 });
+/** Button scale per size setting. */
+export const TOUCH_SCALE = Object.freeze({ s: 0.84, m: 1, l: 1.18 });
+const touchValid = (id, v) => !!TOUCH_OPTIONS.find((o) => o.id === id)?.values.some(([x]) => x === v);
+
 /** Keys that cannot be bound (they open menus / leave the page). */
 const KB_BLOCKED = new Set(['Escape', 'MetaLeft', 'MetaRight', 'ContextMenu', 'F5', 'F11', 'F12']);
 /** Pad buttons that cannot be bound: Start / Back pause, Home belongs to the system. */
@@ -53,7 +70,7 @@ export const padBindable = (i) => Number.isInteger(i) && i >= 0 && i < 16 && !PA
 function defaults() {
   const kb = {}, pad = {};
   for (const a of ACTIONS) { kb[a.id] = [...a.kb]; pad[a.id] = a.pad ? [...a.pad] : null; }
-  return { kb, pad };
+  return { kb, pad, touch: { ...TOUCH_DEFAULTS } };
 }
 
 /**
@@ -74,6 +91,7 @@ export function createControls(storage) {
         const p = saved.pad?.[a.id];
         if (a.pad && Array.isArray(p)) map.pad[a.id] = [0, 1].map((s) => (p[s] === null || padBindable(p[s])) ? p[s] ?? null : map.pad[a.id][s]);
       }
+      if (saved.touch && typeof saved.touch === 'object') for (const o of TOUCH_OPTIONS) if (touchValid(o.id, saved.touch[o.id])) map.touch[o.id] = saved.touch[o.id];
       // (a hand-edited save could bind one code twice: first action wins)
       for (const dev of ['kb', 'pad']) {
         const seen = new Set();
@@ -121,6 +139,7 @@ export function createControls(storage) {
     const d = defaults();
     if (!dev || dev === 'kb') map.kb = d.kb;
     if (!dev || dev === 'pad') map.pad = d.pad;
+    if (!dev || dev === 'touch') map.touch = d.touch;
     save(); emit();
   }
   load();
@@ -134,6 +153,16 @@ export function createControls(storage) {
     /** First bound pad button of an action (for prompts), or -1. */
     padFirst(id) { const s = map.pad[id]; return s ? (s[0] ?? s[1] ?? -1) : -1; },
     isDefault(dev) { const d = defaults(); return JSON.stringify(d[dev]) === JSON.stringify(map[dev]); },
+    /** The touch layout settings (a copy). */
+    touch: () => ({ ...map.touch }),
+    /** Set one touch setting; dir (+1 / -1) steps through its values instead of naming one. */
+    setTouch(id, value, dir = 0) {
+      const o = TOUCH_OPTIONS.find((x) => x.id === id); if (!o) return false;
+      if (dir) { const i = o.values.findIndex(([x]) => x === map.touch[id]); value = o.values[(i + dir + o.values.length) % o.values.length][0]; }
+      if (!touchValid(id, value)) return false;
+      if (map.touch[id] === value) return true;
+      map.touch[id] = value; save(); emit(); return true;
+    },
     snapshot: () => JSON.parse(JSON.stringify(map)),
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   };

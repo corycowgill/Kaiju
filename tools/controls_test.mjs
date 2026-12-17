@@ -79,3 +79,23 @@ test('labels and profile-bound storage', () => {
   assert.deepEqual(createControls(p.storage).kb('stomp'), ['KeyX', null]);
   assert.ok(ACTIONS.every((a) => a.kb.length === 2));
 });
+
+test('touch layout settings: defaults, stepping, validation, save and reset', async () => {
+  const { TOUCH_DEFAULTS } = await import('../src/controls.js');
+  const s = storage(), c = createControls(s);
+  assert.deepEqual(c.touch(), { ...TOUCH_DEFAULTS });
+  assert.ok(c.setTouch('hand', 'left'));
+  assert.ok(c.setTouch('size', null, 1));            // m -> l
+  assert.equal(c.touch().size, 'l');
+  assert.ok(c.setTouch('size', null, 1));            // wraps to s
+  assert.equal(c.touch().size, 's');
+  assert.equal(c.setTouch('look', 7), false);
+  assert.equal(c.setTouch('nope', 1), false);
+  assert.ok(c.setTouch('look', 1.5));
+  const again = createControls(s);
+  assert.deepEqual(again.touch(), { hand: 'left', size: 's', stick: 'float', run: 'toggle', look: 1.5 });
+  s.setItem(CONTROLS_KEY, JSON.stringify({ touch: { hand: 'up', look: 2 } }));
+  assert.deepEqual(createControls(s).touch(), { ...TOUCH_DEFAULTS, look: 2 });
+  again.reset('touch');
+  assert.ok(again.isDefault('touch'));
+});

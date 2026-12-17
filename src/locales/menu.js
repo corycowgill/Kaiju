@@ -253,5 +253,43 @@ Title Match, Lone Soldier and online matches keep their own move sets.|El Combat
 Remap in setup|Reasigna en la configuración|Réassignez dans les réglages|設定で変更|在设置中更改
 Customize controls|Personalizar controles|Personnaliser les commandes|操作をカスタマイズ|自定义操作
 Drag|Arrastrar|Glisser|ドラッグ|拖动
+Touch screen|Pantalla táctil|Écran tactile|タッチスクリーン|触摸屏
+For phones and tablets|Para móviles y tabletas|Pour téléphones et tablettes|スマホ・タブレット用|适用于手机和平板
+Tap a setting to change it|Toca un ajuste para cambiarlo|Touchez un réglage pour le modifier|設定をタップして変更|点击设置进行更改
+The picture shows your layout|La imagen muestra tu disposición|L’image montre votre disposition|図があなたの配置です|图中显示你的布局
+Touch layout|Disposición táctil|Disposition tactile|タッチ配置|触屏布局
+How to play on touch|Cómo jugar en táctil|Jouer en tactile|タッチでの遊び方|触屏玩法
+Layout|Disposición|Disposition|配置|布局
+Button size|Tamaño de botones|Taille des boutons|ボタンサイズ|按钮大小
+Joystick|Joystick|Joystick|スティック|摇杆
+Run button|Botón de correr|Bouton de course|ダッシュボタン|奔跑按钮
+Look sensitivity|Sensibilidad de cámara|Sensibilité de la vue|視点感度|视角灵敏度
+Right-handed|Diestro|Droitier|右利き|右手
+Left-handed|Zurdo|Gaucher|左利き|左手
+Small|Pequeño|Petit|小|小
+Large|Grande|Grand|大|大
+Floating|Flotante|Flottant|フローティング|浮动
+Toggle|Alternar|Bascule|切り替え|切换
+Normal|Normal|Normale|標準|标准
+Max|Máx.|Max|最大|最大
+Fixed stick|Joystick fijo|Joystick fixe|固定スティック|固定摇杆
+Floating stick|Joystick flotante|Joystick flottant|フローティングスティック|浮动摇杆
+Drag anywhere|Arrastra en cualquier sitio|Glissez n’importe où|どこでもドラッグ|任意位置拖动
+Hold run|Mantén correr|Maintenir course|ダッシュ長押し|按住奔跑
+Tap run|Toca correr|Touchez course|ダッシュをタップ|点击奔跑
+Hold smash|Mantén aplastar|Maintenir écraser|破壊を長押し|按住粉碎
+Power arc|Arco de poderes|Arc des pouvoirs|パワーアーク|技能弧
+Top of the arc|Arriba del arco|Haut de l’arc|アークの一番上|技能弧顶部
+II button|Botón II|Bouton II|II ボタン|II 按钮
+Title Match adds GRAB, BLOCK, TAUNT and LOCK buttons; Lone Soldier keeps its own layout.|El Combate por el Título añade GRAB, BLOCK, TAUNT y LOCK; Soldado Solitario usa su propia disposición.|Le Match pour le titre ajoute GRAB, BLOCK, TAUNT et LOCK ; Soldat solitaire garde sa disposition.|タイトルマッチでは GRAB・BLOCK・TAUNT・LOCK が加わります。ローンソルジャーは専用の配置です。|冠军赛增加 GRAB、BLOCK、TAUNT 和 LOCK 按钮；孤胆士兵使用自己的布局。
+Touch layout reset to defaults|Disposición táctil restablecida|Disposition tactile réinitialisée|タッチ配置を初期設定に戻しました|触屏布局已恢复默认
+Change the layout in setup|Cambia la disposición en la configuración|Modifiez la disposition dans les réglages|設定で配置を変更|在设置中更改布局
+Drag to look|Arrastra para mirar|Glissez pour regarder|ドラッグで視点|拖动查看
+Hold to run|Mantén para correr|Maintenez pour courir|長押しでダッシュ|按住奔跑
+Tap to run|Toca para correr|Touchez pour courir|タップでダッシュ|点击奔跑
+Touch anywhere here|Toca en cualquier sitio aquí|Touchez n’importe où ici|ここならどこでもタッチ|触摸此区域任意位置
+The stick follows|El joystick te sigue|Le joystick suit|スティックが追従|摇杆会跟随
+Drag anywhere to look|Arrastra en cualquier sitio para mirar|Glissez n’importe où pour regarder|どこでもドラッグで視点移動|任意位置拖动以查看
+Tap to toggle|Toca para alternar|Touchez pour basculer|タップで切り替え|点击切换
 `;
 export default rows;
