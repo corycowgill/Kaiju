@@ -1461,6 +1461,44 @@ await step('critical', () => {
   }
 });
 
+// Collapse follows the damage (docs/destruction-plan.md 2.1): blows high on a tower snap its crown off and
+// the rest stands, shorter, for good; blows at the foot from one side bring it down toward that side
+await step('crown', () => {
+  const towers = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && !b.fest && b.h >= 40 && b._glbSlots?.length && b._glbSlots.filter((sl) => !sl.im.userData.lodFar).length === 1);
+  if (towers.length < 2) { summary += 'crown: no towers; '; return; }
+  const settle = (s) => { for (let k = 0; k < s * 10; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); } for (let k = 0; k < 4000 && city.getFallStats().baking; k++) for (const a of res.cityAnimators) a.update(0, world.time); };
+  const [t, u] = towers;
+  for (const b of [t, u]) for (const sl of b._glbSlots) if (!sl.im.userData.lodFar) sl.im.visible = true;
+  const h0 = t.h, x = t.group.position.x, z = t.group.position.z;
+  t.damage(t.maxHp * 0.36 * city.BUILDING_TOUGHNESS, new THREE.Vector3(x + t.w / 2, h0 * 0.85, z), world);
+  const s1 = city.getFallStats();
+  if (t.destroyed) fail('crown: the tower fell instead of losing its crown');
+  else if (s1.crowns !== 1) fail(`crown: ${s1.crowns} crowns falling after blows high on a ${h0.toFixed(0)} u tower`);
+  else {
+    const fo = city.fallOf(t);
+    if (!(t.h < h0 * 0.85 && t.h > h0 * 0.35)) fail(`crown: the stump is ${t.h.toFixed(1)} u of ${h0.toFixed(1)}`);
+    if (!fo || !fo.topple || fo.ax > -0.5) fail(`crown: the crown does not go over away from the blows (${JSON.stringify(fo)})`);
+    settle(9);
+    if (t.destroyed) fail('crown: the stump fell when its crown landed');
+    if (city.getFallStats().crowns) fail('crown: the crown still falling after 9 s');
+    const im = t._dmg && t._dmg.meshes[0];
+    if (!t._dmg || !t._dmg.keep || !im || Math.abs(im.userData.carve.uCarveMin.value[2].y - t.h) > 0.01) fail('crown: the stump is not drawn carved at its cut');
+    // ...and when it falls, its bands stop at the cut
+    world.fallTopple = false; t.collapse(world); delete world.fallTopple;
+    const tops = scene.children.filter((o) => o.userData.fallBand).map((o) => o.userData.carve.uCarveMax.value[0].y);
+    if (tops.length && Math.max(...tops) > t.h + 0.01) fail('crown: the stump\'s bands reach above its cut');
+    settle(9);
+  }
+  // Base kick: blows at its foot from +x: it goes over (or leans) toward +x
+  const ux = u.group.position.x, uz = u.group.position.z;
+  for (let k = 0; k < 4; k++) u.damage(u.maxHp * 0.3 * city.BUILDING_TOUGHNESS, new THREE.Vector3(ux + u.w / 2, u.h * 0.1, uz), world);
+  const fu = city.fallOf(u);
+  if (!u.destroyed || !fu) fail('crown: the undercut tower did not fall');
+  else if (fu.ax < 0.9) fail(`crown: the undercut tower falls toward ${fu.ax.toFixed(2)}, ${fu.az.toFixed(2)}, not the side it was hit from (+x)`);
+  settle(9);
+  summary += `crown: ${h0.toFixed(0)} u -> ${t.h.toFixed(0)} u stump; undercut falls toward the blows; `;
+});
+
 // Squash: low buildings (houses, shops: under 5 u, most of every city) used to vanish in a
 // fireball. Now each is crushed where it stands on its own instance matrices (no meshes added,
 // so a stomp can flatten a street) and stays lying flattened; a show its own size is queued.
@@ -1522,6 +1560,7 @@ await step('rampage', () => {
   world.fallTopple = false;   // (straight down here; the tower below goes over)
   // (wreckage is merged a few milliseconds a frame: frames with the clock stopped until it is done)
   const settleBakes = () => { for (let k = 0; k < 4000 && city.getFallStats().baking; k++) for (const a of res.cityAnimators) a.update(0, world.time); };
+  const wreck0 = city.getFallStats().wrecks;   // (the earlier steps' wreckage lies about too)
   for (const b of live) b.collapse(world);
   // The fall: a building of any size comes down over a second or more (in bands of its own
   // model while the budget lasts, else as one sinking mass), then leaves the shared meshes
@@ -1551,7 +1590,7 @@ await step('rampage', () => {
   if (fall1.cores) fail(`rampage: ${fall1.cores} block insides left after the falls`);
   // What stays: a few blocks of each building that fell in bands, as merged wreckage of its own model
   if (fall0.blocks && !fall1.wrecks) fail('rampage: no wreckage was left by the buildings that fell in blocks');
-  if (fall1.wrecks > fall0.pieces) fail(`rampage: ${fall1.wrecks} wrecks from ${fall0.pieces} buildings in bands`);
+  if (fall1.wrecks - wreck0 > fall0.pieces) fail(`rampage: ${fall1.wrecks - wreck0} wrecks from ${fall0.pieces} buildings in bands`);
   if (fall1.wrecks && !(fall1.wreckTris > 0)) fail('rampage: wreckage with no triangles');
   if (fall1.wreckTris > fall1.wrecks * (device === 'desktop' ? 20500 : 4100)) fail(`rampage: ${fall1.wreckTris} triangles of wreckage in ${fall1.wrecks} wrecks`);
   if (fall1.coreSlots !== fall1.wreckCores + fall1.dmgFill) fail(`rampage: ${fall1.coreSlots} inside boxes in use, ${fall1.wreckCores} belong to wreckage`);

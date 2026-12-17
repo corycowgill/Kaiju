@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.85', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.86', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -5011,6 +5011,17 @@ world.onBuildingFalling = (b, size) => {
   if (_dmgSrc || state.gameOver || !(size >= 0.6 || b.landmarkId) || world.time - _bigFallAt < 2.5 && world.time >= _bigFallAt) return;
   _bigFallAt = world.time;
   slowMo(0.5, 0.4);
+};
+// A tower's crown broke off (city.js _crownSnap): the player's, a share of its score, a beat of slow
+// motion for a big one. (Not online: which crowns snap would be each client's own.)
+Object.defineProperty(world, 'noCrownSnap', { get: () => !!onlineSession, configurable: true });
+world.onCrownSnap = (b, size) => {
+  audio.collapse();
+  if (_dmgSrc || state.gameOver) return;
+  const base = Math.floor(b.maxHp * 0.6);
+  addScore(base); addRage(4); bumpCombo();
+  toastMini(`TOPPED · +${Math.floor(base * comboMult())}`, 'good');
+  if (size >= 0.45 && world.time - _bigFallAt > 2.5) { _bigFallAt = world.time; slowMo(0.5, 0.35); }
 };
 // A building about to go creaks (city.js _setCritical), quieter the farther it is from the kaiju
 world.onBuildingCritical = (b, size) => {

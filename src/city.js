@@ -1247,7 +1247,7 @@ export class Building {
   }
 
   damage(amount, hitPoint, world) {
-    if (this.destroyed) return 0;
+    if (this.destroyed || this._noCrush) return 0;
     // (Infinity: a blow meant to bring it down whatever its health)
     amount = amount === Infinity ? this.hp + 1 : amount / BUILDING_TOUGHNESS;
     const before = this.hp;
@@ -1283,9 +1283,23 @@ export class Building {
       world.spawnSmoke(this.group.position.clone().setY(this.h * 0.7), 1.8);
       world.spawnSparks(this.group.position.clone().setY(this.h * 0.6), 8);
     }
+    // Where it is hurt (docs/destruction-plan.md 2.1): high up (the crown), at the foot, and from which side
+    if (hitPoint) {
+      const rel = hitPoint.y / Math.max(1, this.h);
+      if (rel >= 0.62) { this._crownDmg = (this._crownDmg || 0) + amount; this._crownLow = Math.min(this._crownLow ?? Infinity, hitPoint.y); }
+      else if (rel < 0.3) this._baseDmg = (this._baseDmg || 0) + amount;
+      const sx = hitPoint.x - this.group.position.x, sz = hitPoint.z - this.group.position.z, sl = Math.hypot(sx, sz);
+      if (sl > 0.3) { this._sideX = (this._sideX || 0) + sx / sl * amount; this._sideZ = (this._sideZ || 0) + sz / sl * amount; }
+    }
+    this._dmgTot = (this._dmgTot || 0) + amount;
     if (this.hp <= 0) {
       this.collapse(world);
       return this.maxHp; // score
+    }
+    // Hit hard enough high up, a tower's crown breaks off and falls; the rest stands, shorter (_crownSnap)
+    if (world && this._crownDmg >= this.maxHp * _CROWN_SHARE && this.h >= _CROWN_H && !this._crownCut && nowPct > _CRIT_AT) {
+      if (_seeded(this._rng || (this._rng = _rngFor(this)), () => _crownSnap(world, this))) return amount;
+      this._crownDmg = 0;   // (no room for it now: it takes another round of blows)
     }
     // A hole where it was hit, as it passes 60 % and 30 % (_damageHole)
     if (world && (halfPct > 0.6 && nowPct <= 0.6 || halfPct > 0.3 && nowPct <= 0.3)) _damageHole(world, this, hitPoint);
@@ -1874,7 +1888,9 @@ function _coreRows(outA, outB, lo, hi, fine = false) {
   return out;
 }
 /** Falls in progress: { all, pieces (in bands), meshes (band meshes in the scene), bands (most in one fall), blocks } (tests). */
-export function getFallStats() { return { critical: _crits.length, all: _falls.length, squashing: _falls.filter((f) => f.squash).length, ruins: _falls.filter((f) => f.ruin).length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, scorched: _scorch ? _scorch.im.count - _scorch.free.length : 0, baking: _bakes.length, fading: _wrecks.filter((w) => w.fade >= 0).length, damaged: _dmgs.length, holes: _dmgs.reduce((n, d) => n + d.holes.length, 0), dmgMeshes: _dmgMeshes, dmgFill: _dmgs.reduce((n, d) => n + d.fill.length, 0), fires: _fires.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
+/** b's fall in progress, for tests: { ax, az, topple, crown } or null. */
+export function fallOf(b) { const f = _falls.find((q) => q.b === b && !q.done); return f ? { ax: f.ax, az: f.az, topple: !!f.topple, crown: f.crown || 0 } : null; }
+export function getFallStats() { return { crowns: _falls.filter((f) => f.crown).length, critical: _crits.length, all: _falls.length, squashing: _falls.filter((f) => f.squash).length, ruins: _falls.filter((f) => f.ruin).length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, scorched: _scorch ? _scorch.im.count - _scorch.free.length : 0, baking: _bakes.length, fading: _wrecks.filter((w) => w.fade >= 0).length, damaged: _dmgs.length, holes: _dmgs.reduce((n, d) => n + d.holes.length, 0), dmgMeshes: _dmgMeshes, dmgFill: _dmgs.reduce((n, d) => n + d.fill.length, 0), fires: _fires.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
 
 function _startFall(world, b) {
   if (!world.scene || typeof world.time !== 'number' || b.fest || b.isFence || b._wound || !(b.h > 0)) return null;
@@ -1888,12 +1904,18 @@ function _startFall(world, b) {
   const real = b.customMesh && b.customMesh !== _GLB_MARKER && b.customMesh.parent ? b.customMesh : null;
   const orig = (im, idx) => { const m = new THREE.Matrix4(); originalMatrix(b, im, idx, m); return m; };
   const slots = (b._glbSlots || []).map((s) => ({ im: s.im, idx: s.idx, m0: orig(s.im, s.idx) }));
+  // (a stump whose crown has gone: as one mass it is its whole model squeezed to the stump's height)
+  if (b._crownCut && b._h0) { const k = b._crownCut / b._h0; for (const s of slots) s.m0.premultiply(_fM2.makeScale(1, k, 1)); }
   const body = !slots.length && !real && b._bodyIM && b._bodyIndex >= 0 ? { im: b._bodyIM, idx: b._bodyIndex, m0: orig(b._bodyIM, b._bodyIndex) } : null;
   if (!slots.length && !real && !body) return null;
   const kp = world.kaijuPos, x = b.group.position.x, z = b.group.position.z;
   let ax = kp ? x - kp.x : NaN, az = kp ? z - kp.z : NaN;
   if (!Number.isFinite(ax) || !Number.isFinite(az) || !(ax || az)) { ax = rand(-1, 1); az = rand(-1, 1) || 1; }
   const al = Math.hypot(ax, az) || 1; ax /= al; az /= al;
+  // Undercut: most of its damage at the foot, from one side: it goes over toward that side (2.1)
+  const tot = b._dmgTot || 0, sideL = Math.hypot(b._sideX || 0, b._sideZ || 0);
+  const baseKick = tot > 0 && (b._baseDmg || 0) >= tot * 0.5 && sideL >= tot * 0.35;
+  if (baseKick) { ax = b._sideX / sideL; az = b._sideZ / sideL; }
   const dm = b._dmg || null;
   const f = { b, scene: world.scene, world, holes: dm ? dm.holes : [], tris: dm && dm.tris ? dm.tris : undefined, x, z, w: b.w, d: b.d, h: b.h, t0: world.time, ax, az, slots, body, obj: real, bands: null, stage: 0, landed: false, done: false,
     color: _tintOf(b) != null ? new THREE.Color(_tintOf(b)) : _boxDebrisTint || b.body.material.color, tint: _tintOf(b), fest: false,
@@ -1914,7 +1936,7 @@ function _startFall(world, b) {
       for (const s of near) {
         const im = _takePiece(s), U = im.userData.carve;
         U.uCarveMode.value = 2; U.uCarveGlow.value = 0.7;
-        U.uCarveMin.value[0].set(-_FBIG, i ? y0 : -_FBIG, -_FBIG); U.uCarveMax.value[0].set(_FBIG, i < K - 1 ? y1 : _FBIG, _FBIG);
+        U.uCarveMin.value[0].set(-_FBIG, i ? y0 : -_FBIG, -_FBIG); U.uCarveMax.value[0].set(_FBIG, i < K - 1 ? y1 : (b._crownCut ?? _FBIG), _FBIG);
         f.holes.forEach((h, j) => { U.uCarveMin.value[j + 1].copy(h.min); U.uCarveMax.value[j + 1].copy(h.max); });
         im.frustumCulled = false; im.userData.fallBand = true;
         if (!isMobile && s.im.castShadow) _castPiece(im);
@@ -1962,7 +1984,7 @@ function _startFall(world, b) {
   // A slender tower in bands may go over sideways instead: its foot is crushed, the rest
   // turns about the far edge of the foot as one piece, away from the blow, and breaks into
   // blocks along the street where it lands (on whatever stands there: world.onTowerCrush).
-  if (f.bands && n >= 3 && b.h >= 28 && b.h >= Math.max(b.w, b.d) * 1.8 && (world.fallTopple ?? _rnd() < _FALL_TOPPLE)) {
+  if (f.bands && n >= 3 && b.h >= 28 && b.h >= Math.max(b.w, b.d) * 1.8 && (world.fallTopple ?? _rnd() < (baseKick ? 0.8 : _FALL_TOPPLE))) {
     f.topple = { e: (Math.abs(ax) * b.w + Math.abs(az) * b.d) * 0.42, t0: 0.3, D: 1.5 + Math.min(1.3, b.h / 55) };
     f.T = f.topple.t0 + f.topple.D; f.step = f.T / n;
   }
@@ -2015,7 +2037,9 @@ function _fallStage(world, f, i) {
     world.shake(1.0 + f.size * 1.1, 0.6 + f.size * 0.4);
     world.onBuildingFell?.(f.b, f.size);
     _crushNow = true;
-    try { world.onTowerCrush?.(f.b, pts, wide * 0.55 + 2, 90 + f.h * 3); } finally { _crushNow = false; }
+    // (a crown lands on the street, not on the stump it broke from)
+    if (f.crown) f.b._noCrush = true;
+    try { world.onTowerCrush?.(f.b, pts, wide * 0.55 + 2, 90 + f.h * 3); } finally { _crushNow = false; f.b._noCrush = false; }
     return;
   }
   if (f.topple && i > 0) {
@@ -2121,7 +2145,7 @@ function _updateFall(world, f, t) {
   if (f.bands) {
     let base = -sink;
     for (let i = 0; i < n; i++) {
-      const band = f.bands[i], c = _fallEase((t - i * f.step) / f.crush), s = 1 - (1 - f.flat) * c;
+      const band = f.bands[i], c = band.stub ? 0 : _fallEase((t - i * f.step) / f.crush), s = 1 - (1 - f.flat) * c;
       const up = i / Math.max(1, n - 1);   // (the higher the band, the further it leans and slides)
       if (band.blocks) _moveBlocks(world, f, band, dt, sink);
       else if (f.topple && i) {
@@ -2169,7 +2193,7 @@ function _breakBand(world, f, band, M, lying = false) {
   band.blocks = [];
   for (const [ix, iz] of cells) {
     const bmin = new THREE.Vector3(ix ? x0 + ix * cw : -_FBIG, band.i ? band.y0 : -_FBIG, iz ? z0 + iz * cd : -_FBIG);
-    const bmax = new THREE.Vector3(ix < nx - 1 ? x0 + (ix + 1) * cw : _FBIG, band.i < K - 1 ? band.y1 : _FBIG, iz < nz - 1 ? z0 + (iz + 1) * cd : _FBIG);
+    const bmax = new THREE.Vector3(ix < nx - 1 ? x0 + (ix + 1) * cw : _FBIG, band.i < K - 1 ? band.y1 : (f.crown ? _FBIG : f.b._crownCut ?? _FBIG), iz < nz - 1 ? z0 + (iz + 1) * cd : _FBIG);
     const c0 = new THREE.Vector3(x0 + (ix + 0.5) * cw, band.y0 + band.hgt / 2, z0 + (iz + 0.5) * cd);
     const pc = c0.clone().applyMatrix4(M);
     // (out from the middle of the building, and away from the blow; the higher bands are thrown wider)
@@ -2257,7 +2281,7 @@ let _dmgMeshes = 0, _crushNow = false;
 function _damageHole(world, b, hit) {
   if (!world.scene || typeof world.time !== 'number' || b.destroyed || b.fest || b.isFence || b.isBridge || b._wound || !(b.h >= 8) || !b._glbSlots || !b._glbSlots.length) return;
   let d = b._dmg, fresh = false;
-  if (d && d.holes.length >= 2) return;
+  if (d && (d.holes.length >= 2 || !d.tris)) return;
   if (!d) {
     const near = b._glbSlots.filter((s) => !s.im.userData.lodFar);
     if (!near.length || near.length > 6 || near.length > _DMG_MESHES || !near.every((s) => s.im.visible !== false && s.im.parent)) return;
@@ -2302,12 +2326,7 @@ function _damageHole(world, b, hit) {
     max: onX ? new THREE.Vector3(a1, cy + hh, lc + half) : new THREE.Vector3(lc + half, cy + hh, a1) };
   if (fresh) {
     // (room for it: the building damaged longest ago is whole again)
-    while (_dmgs.length && _dmgMeshes + d.near.length > _DMG_MESHES) {
-      // (the one farthest from the kaiju, where it is least seen to mend; no kaiju: the oldest)
-      let far = _dmgs[0], best = -1;
-      if (kp0) for (const q of _dmgs) { const r = (q.b.group.position.x - kp0.x) ** 2 + (q.b.group.position.z - kp0.z) ** 2; if (r > best) { best = r; far = q; } }
-      _dropDamage(far.b, true);
-    }
+    if (!_dmgRoom(d.near.length, kp0)) return;
     _readyNear(d.near);
     for (const s of d.near) {
       const im = _takePiece(s, true), U = im.userData.carve;
@@ -2354,6 +2373,123 @@ function _damageHole(world, b, hit) {
   _gritAt(world, mouth.x, mouth.y, mouth.z, 14, Math.min(half, hh) * 0.6, 7, [0.08, 0.28], _tintOf(b), 1, { x: hole.ox, z: hole.oz });
   if (_crushNow || Math.random() < 0.4) _addFire(world, mouth.x, cy - hh * 0.7, mouth.z, THREE.MathUtils.clamp(hh * 0.8, 1.2, 3.2), rand(9, 15), d);
 }
+/** Room for n more meshes of damaged buildings: the one farthest from the kaiju (no kaiju: the oldest) is made
+ *  whole again, never a crowned stump (it would grow its crown back). false: there is no room. */
+function _dmgRoom(n, kp0) {
+  while (_dmgMeshes + n > _DMG_MESHES) {
+    let far = null, best = -1;
+    for (const q of _dmgs) {
+      if (q.keep) continue;
+      const r = kp0 ? (q.b.group.position.x - kp0.x) ** 2 + (q.b.group.position.z - kp0.z) ** 2 : 0;
+      if (!far || r > best) { best = r; far = q; }
+    }
+    if (!far) return false;
+    _dropDamage(far.b, true);
+  }
+  return true;
+}
+/** b drawn as one-instance copies of its own meshes through the tear shader (as _damageHole makes them), out of
+ *  the shared meshes; null when it cannot be (too many meshes, not in view as its own meshes, no room). */
+function _ensureDamaged(world, b, needTris = true) {
+  if (b._dmg) return (!needTris || b._dmg.tris) ? b._dmg : null;
+  if (!world.scene || b.destroyed || b.fest || b.isFence || b.isBridge || b._wound || !(b.h >= 8) || !b._glbSlots || !b._glbSlots.length) return null;
+  const near0 = b._glbSlots.filter((s) => !s.im.userData.lodFar);
+  if (!near0.length || near0.length > 6 || near0.length > _DMG_MESHES || !near0.every((s) => s.im.visible !== false && s.im.parent)) return null;
+  const kp = world.kaijuPos, kp0 = kp && Number.isFinite(kp.x) && Number.isFinite(kp.z) ? kp : null;
+  if (!_dmgRoom(near0.length, kp0)) return null;
+  rememberBuilding(b);
+  const slots = b._glbSlots.map((s) => { const m0 = new THREE.Matrix4(); originalMatrix(b, s.im, s.idx, m0); return { im: s.im, idx: s.idx, m0 }; });
+  const d = { b, slots, near: slots.filter((s) => !s.im.userData.lodFar), meshes: [], holes: [], fill: [], tris: null, smokeT: 0, drop: () => _dropDamage(b, false) };
+  // (its triangles, for the holes' outlines and floors; a detailed tower has too many to be worth it: no holes then)
+  d.tris = _nearTris(d.near);
+  if (!d.tris && needTris) return null;
+  _readyNear(d.near);
+  for (const s of d.near) {
+    const im = _takePiece(s, true), U = im.userData.carve;
+    U.uCarveMode.value = 1; U.uCarveGlow.value = 0.85;
+    im.frustumCulled = true; im.userData.fallDamage = true;
+    if (!isMobile && s.im.castShadow) _castPiece(im);
+    im.computeBoundingSphere();
+    world.scene.add(im);
+    d.meshes.push(im);
+    _dmgMeshes++;
+  }
+  for (const s of d.slots) { s.im.setMatrixAt(s.idx, _zeroMatrix); s.im.instanceMatrix.needsUpdate = true; }
+  b._dmg = d;
+  _dmgs.push(d);
+  return d;
+}
+
+// ---- The crown snaps (docs/destruction-plan.md 2.1). A tower (_CROWN_H and up) that takes _CROWN_SHARE of its
+// health in blows high up (the top 38 %) loses its top: from a little below the lowest of those blows it breaks
+// off, tips over away from them as one piece, and breaks into blocks of its own walls that tumble into the street
+// (and onto whatever is there: onTowerCrush). The rest stands, shorter, burning at the break, drawn as damaged
+// copies of its own meshes with everything above the cut carved away (the carve's third box) and kept that way
+// for good; its health is capped. When it falls later its bands and wreckage stop at the cut.
+const _CROWN_H = 34, _CROWN_SHARE = 0.3;
+function _crownSnap(world, b) {
+  if (b._crownCut || b.destroyed || world.noCrownSnap === true || typeof world.time !== 'number' || _falls.length >= _FALL_MAX) return false;
+  // (the break: well below the lowest of the blows, so it is a good part of the tower that goes)
+  const h0 = b.h, cut = THREE.MathUtils.clamp((Number.isFinite(b._crownLow) ? b._crownLow : h0 * 0.7) - h0 * 0.14, h0 * 0.42, h0 * 0.7);
+  const near0 = (b._glbSlots || []).filter((s) => !s.im.userData.lodFar);
+  const K = THREE.MathUtils.clamp(Math.round((h0 - cut) / 8.5), 2, isMobile ? 2 : 4);
+  if (!near0.length || _fallMeshes + (K + 1) * near0.length > _FALL_PIECE_MESHES) return false;
+  const d = _ensureDamaged(world, b, false);
+  if (!d) return false;
+  // The stump: everything above the cut carved away, for good
+  for (const im of d.meshes) { const U = im.userData.carve; U.uCarveMin.value[2].set(-_FBIG, cut, -_FBIG); U.uCarveMax.value[2].set(_FBIG, _FBIG, _FBIG); }
+  d.keep = true;
+  // The crown: bands of its own meshes above the cut, over the far edge, away from the blows
+  const x = b.group.position.x, z = b.group.position.z;
+  let ax = -(b._sideX || 0), az = -(b._sideZ || 0);
+  const kp = world.kaijuPos;
+  if (Math.hypot(ax, az) < 1e-3 && kp) { ax = x - kp.x; az = z - kp.z; }
+  if (Math.hypot(ax, az) < 1e-3) { ax = rand(-1, 1); az = rand(-1, 1) || 1; }
+  const al = Math.hypot(ax, az); ax /= al; az /= al;
+  const slots = b._glbSlots.map((s) => { const m0 = new THREE.Matrix4(); originalMatrix(b, s.im, s.idx, m0); return { im: s.im, idx: s.idx, m0 }; });
+  const near = slots.filter((s) => !s.im.userData.lodFar);
+  _readyNear(near);
+  const f = { b, scene: world.scene, world, holes: [], tris: undefined, x, z, w: b.w, d: b.d, h: h0, t0: world.time, ax, az, slots: [], body: null, obj: null, bands: [], near,
+    stage: 0, landed: false, done: false, color: _tintOf(b) != null ? new THREE.Color(_tintOf(b)) : _boxDebrisTint || b.body.material.color, tint: _tintOf(b), fest: false,
+    rng: _rnd, lean: 0.2, twist: rand(-0.1, 0.1), flat: 0.12, crown: cut };
+  // (band 0 is the stump: no meshes of its own, never crushed; the crown turns about its top)
+  f.bands.push({ y0: 0, y1: cut, i: 0, hgt: cut, meshes: [], blocks: null, broke: true, stub: true, wob: 0, slip: 0 });
+  for (let i = 1; i <= K; i++) {
+    const y0 = cut + (h0 - cut) * (i - 1) / K, y1 = cut + (h0 - cut) * i / K;
+    const band = { y0, y1, i, hgt: y1 - y0, meshes: [], blocks: null, broke: false, wob: rand(-1, 1), slip: rand(-1, 1) * Math.min(2, Math.min(b.w, b.d) * 0.07) };
+    for (const s of near) {
+      const im = _takePiece(s), U = im.userData.carve;
+      U.uCarveMode.value = 2; U.uCarveGlow.value = 0.8;
+      U.uCarveMin.value[0].set(-_FBIG, y0, -_FBIG); U.uCarveMax.value[0].set(_FBIG, i < K ? y1 : _FBIG, _FBIG);
+      im.frustumCulled = false; im.userData.fallBand = true;
+      if (!isMobile && s.im.castShadow) _castPiece(im);
+      world.scene.add(im);
+      band.meshes.push(im);
+      _fallMeshes++;
+    }
+    f.bands.push(band);
+  }
+  f.n = f.bands.length;
+  f.size = Math.min(1, (h0 - cut + Math.max(b.w, b.d)) / 110);
+  f.topple = { e: (Math.abs(ax) * b.w + Math.abs(az) * b.d) * 0.42, t0: 0.12, D: 1.0 + Math.min(1, (h0 - cut) / 45) };
+  f.T = f.topple.t0 + f.topple.D; f.step = f.T / f.n; f.crush = 0.4;
+  _falls.push(f);
+  _updateFall(world, f, 0);
+  // It stands shorter now, its health capped
+  b._h0 = h0; b._crownCut = cut; b.h = cut;
+  b.hp = Math.min(b.hp, b.maxHp * 0.55);
+  // The break: a blast, sparks and grit at the cut, dust off it, and a fire in the stump's top
+  const at = new THREE.Vector3(x - ax * b.w * 0.2, cut, z - az * b.d * 0.2);
+  world.spawnExplosion(at.clone(), 1.0 + f.size);
+  world.spawnSparks?.(at.clone(), 14);
+  _gritAt(world, x, cut, z, 30, Math.max(b.w, b.d) * 0.5, 8, [0.15, 0.5], f.color, 3);
+  for (let k = 0; k < 4; k++) { const a = vrand(0, Math.PI * 2); world.spawnSmoke?.(new THREE.Vector3(x + Math.cos(a) * b.w * 0.55, cut + vrand(0, 2), z + Math.sin(a) * b.d * 0.55), 1.4 + f.size); }
+  _addFire(world, x + rand(-0.25, 0.25) * b.w, cut - 1.2, z + rand(-0.25, 0.25) * b.d, THREE.MathUtils.clamp(Math.min(b.w, b.d) * 0.25, 1.5, 3.5), rand(14, 22), d);
+  world.shake(0.6 + f.size * 0.8, 0.5);
+  world.onCrownSnap?.(b, f.size);
+  return true;
+}
+
 /** b is no longer drawn as a damaged building (it fell, was torn, or made room): its copies
  *  and the floors behind its holes go; restore: it stands whole in the shared meshes again. */
 function _dropDamage(b, restore) {
