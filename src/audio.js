@@ -264,6 +264,7 @@ class Audio {
     this.ctx = null;
     this.master = null;
     this.muted = false;
+    this.vol = { master: 1, music: 0.8, sfx: 1, voice: 1 }; // settings volumes (setVolumes)
     this.musicGain = null;
     this.sfx = {};          // name -> [AudioBuffer]
     this._voices = {};      // name -> [{ src, end }]
@@ -298,9 +299,12 @@ class Audio {
     if (!AC) return false;
     this.ctx = new AC();
     this.master = this.ctx.createGain();
-    this.master.gain.value = this.muted ? 0 : 0.45;
+    this.master.gain.value = this.muted ? 0 : 0.45 * this.vol.master;
     this.master.connect(this.ctx.destination);
-    this.sfxOut = this.master;
+    // Settings volumes, applied where each kind of sound enters the mix (so the match mix's
+    // rerouting below never has to know about them): effects, music, festival stages.
+    this.fxVol = this.ctx.createGain(); this.fxVol.gain.value = this.vol.sfx; this.fxVol.connect(this.master);
+    this.sfxOut = this.fxVol;
     // Keep coincident cannon reports, debris and slam tails from overloading the mix.
     this.combatBus = this.ctx.createDynamicsCompressor();
     this.combatBus.threshold.value = -10;
@@ -308,12 +312,14 @@ class Audio {
     this.combatBus.ratio.value = 6;
     this.combatBus.attack.value = 0.002;
     this.combatBus.release.value = 0.13;
-    this.combatBus.connect(this.master);
+    this.combatBus.connect(this.fxVol);
     // Background music goes through its own duck stage so festival stages can pull it down
     this.musicDuck = this.ctx.createGain();
     this.musicDuck.connect(this.master);
+    this.musicVol = this.ctx.createGain(); this.musicVol.gain.value = this.vol.music; this.musicVol.connect(this.musicDuck);
     this.stageBus = this.ctx.createGain();
     this.stageBus.connect(this.master);
+    this.stageVol = this.ctx.createGain(); this.stageVol.gain.value = this.vol.music; this.stageVol.connect(this.stageBus);
     // Fade ambience loops out when updateAmbience() stops being called (pause, menus).
     setInterval(() => {
       if (this._amb && this.ctx && this._now() - this._ambT > 0.5) this._setAmbience(0, 0, 0);
@@ -327,7 +333,18 @@ class Audio {
 
   setMuted(m) {
     this.muted = m;
-    if (this.master) this.master.gain.value = m ? 0 : 0.45;
+    if (this.master) this.master.gain.value = m ? 0 : 0.45 * this.vol.master;
+  }
+  /** Settings volumes, 0..1 each: { master, music, sfx, voice } (any subset). */
+  setVolumes(v = {}) {
+    for (const k of ['master', 'music', 'sfx', 'voice']) if (typeof v[k] === 'number' && Number.isFinite(v[k])) this.vol[k] = Math.max(0, Math.min(1, v[k]));
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime, set = (g, x) => { if (g) { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(x, t, 0.03); } };
+    if (!this.muted) set(this.master, 0.45 * this.vol.master);
+    set(this.fxVol, this.vol.sfx); set(this.musicVol, this.vol.music); set(this.stageVol, this.vol.music);
+    if (this._voOut) set(this._voOut, VO_GAIN * this.vol.voice);
+    const mm = this._mm;
+    if (mm) for (const g of [mm.classic, mm.fx, mm.ui, mm.crowd]) set(g, this.vol.sfx);
   }
 
   // Resume on backgrounded tabs (iOS suspends the AudioContext)
@@ -378,7 +395,7 @@ class Audio {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(vol, t + att);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(this.master);
+    o.connect(g); g.connect(this.fxVol);
     o.onended = () => { try { o.disconnect(); g.disconnect(); } catch (e) {} };
     o.start(t); o.stop(t + dur + 0.02);
   }
@@ -399,7 +416,7 @@ class Audio {
       g.gain.linearRampToValueAtTime(vol, t + att);
       g.gain.setTargetAtTime(0.0001, t + att, Math.max(0.005, (dur - att) / 4));
     }
-    s.connect(f); f.connect(g); g.connect(this.master);
+    s.connect(f); f.connect(g); g.connect(this.fxVol);
     s.onended = () => { try { s.disconnect(); f.disconnect(); g.disconnect(); } catch (e) {} };
     s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.02);
   }
@@ -525,7 +542,7 @@ class Audio {
         }
         const g = this.ctx.createGain();
         g.gain.value = 0;
-        src.connect(g); g.connect(this.master);
+        src.connect(g); g.connect(this.fxVol);
         src.start(0, src.loopStart);
         this._amb[name] = { src, g };
       }
@@ -609,7 +626,7 @@ class Audio {
       lp.type = 'lowpass'; lp.frequency.value = 1800;
       const g = this.ctx.createGain();
       g.gain.value = 0;
-      src.connect(lp); lp.connect(g); g.connect(this.master);
+      src.connect(lp); lp.connect(g); g.connect(this.fxVol);
       src.start(0, src.loopStart + (t % 5));
       this._wade = { src, g };
     }
@@ -633,7 +650,7 @@ class Audio {
       this._setLoopPoints(src, LOOP_SAMPLES.loop_lapping);
       const g = this.ctx.createGain();
       g.gain.value = 0;
-      src.connect(g); g.connect(this.master);
+      src.connect(g); g.connect(this.fxVol);
       src.start(0, src.loopStart);
       this._shore = { src, g };
     }
@@ -780,7 +797,7 @@ class Audio {
     g.gain.value = 0;
     const pan = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : null;
     src.connect(lp); lp.connect(g);
-    if (pan) { g.connect(pan); pan.connect(this.stageBus); } else g.connect(this.stageBus);
+    if (pan) { g.connect(pan); pan.connect(this.stageVol); } else g.connect(this.stageVol);
     // the show keeps going while you're away: resume at the "live" position
     src.start(0, src.loopStart + (this._now() % loopLen));
     return (this._stageV[id] = { src, g, lp, pan });
@@ -1176,7 +1193,7 @@ class Audio {
       // presence and a little squeeze so the booth sits on top of the crowd and the collapses
       const g = c.createGain(), comp = c.createDynamicsCompressor();
       comp.threshold.value = -18; comp.knee.value = 10; comp.ratio.value = 3; comp.attack.value = 0.004; comp.release.value = 0.2;
-      g.gain.value = VO_GAIN; g.connect(comp);
+      g.gain.value = VO_GAIN * this.vol.voice; g.connect(comp);
       this._voOut = g; this._voComp = comp;
     }
     // (into the match mix's limiter when there is one, else straight to the master)
@@ -1215,6 +1232,7 @@ class Audio {
     mm.classic.connect(mm.shelf); mm.music.connect(mm.shelf);
     mm.shelf.connect(mm.lp); mm.lp.connect(mm.bedDuck); mm.bedDuck.connect(mm.pre);
     mm.fx.connect(mm.pre); mm.ui.connect(mm.pre); mm.pre.connect(this.master);
+    for (const g of [mm.classic, mm.fx, mm.ui, mm.crowd]) g.gain.value = this.vol.sfx; // (the effects volume)
     // Limiter for the worst pile-up (finisher + collapses + crowd roar): a fast compressor
     // does the work, a soft clip guarantees the ceiling. The compressor node adds its own
     // make-up gain (0 dBFS in -> its curve's output, to the power 0.6); `trim` takes that
@@ -1275,11 +1293,11 @@ class Audio {
     this._wrStopLoops(0.3);
     this.themeStop(0.3);
     mm.on = false; mm.won = null;
-    this.sfxOut = this.master;
+    this.sfxOut = this.fxVol;
     try { this.musicDuck.disconnect(); } catch (e) {}
     this.musicDuck.connect(this.master);
     try { this.combatBus.disconnect(); } catch (e) {}
-    this.combatBus.connect(this.master);
+    this.combatBus.connect(this.fxVol);
     try { this.stageBus.disconnect(); } catch (e) {}
     this.stageBus.connect(this.master);
     try { this.master.disconnect(); } catch (e) {}
@@ -1644,7 +1662,7 @@ class Audio {
       const g = this.ctx.createGain();
       g.gain.setValueAtTime(0.0001, t);
       g.gain.linearRampToValueAtTime(volume, t + 1.0);
-      src.connect(g); g.connect(this.musicDuck);
+      src.connect(g); g.connect(this.musicVol);
       src.start(t);
       this.musicSource = src;
       this.musicGain = g;
@@ -1682,7 +1700,7 @@ class Audio {
     masterG.gain.linearRampToValueAtTime(volume, t + 2.0);
     const lp = this.ctx.createBiquadFilter();
     lp.type = 'lowpass'; lp.frequency.value = 700;
-    masterG.connect(this.musicDuck);
+    masterG.connect(this.musicVol);
     lp.connect(masterG);
 
     // Bass drone with subtle pitch-LFO

@@ -22,7 +22,7 @@ function populated() {
  const h=createPlayerHistory({storage:p.storage,now});h.begin({mode:'local-title',fighter:'godzilla',opponent:'mecha',city:'chicago'});h.finish('won',{playerFalls:2,rivalFalls:1,seconds:90,score:12345});
  const meta=createHavocMeta(p.storage);meta.setTotal('chicago',40);meta.markLandmark('chicago','Willis Tower');meta.earn(900);meta.buy('hide');
  p.storage.setItem('kaiju_highscore','12345');p.storage.setItem('kaijuLevel','chicago');p.storage.setItem('kaijuMenuPick',JSON.stringify({mode:'title',monster:'godzilla',rival:'mecha',role:'infantry',players:'local',devices:'keyboard'}));p.storage.setItem('kaijuWrTut',JSON.stringify({strike:3,block:1}));p.storage.setItem(LANGUAGE_KEY,'zh-CN');
- p.storage.setItem('kaiju_controls_v1',JSON.stringify({kb:{beam:['KeyV',null]},pad:{stomp:[0,null]}}));
+ p.storage.setItem('kaiju_controls_v1',JSON.stringify({kb:{beam:['KeyV',null]},pad:{stomp:[0,null]}}));p.storage.setItem('kaiju_settings_v1',JSON.stringify({music:40,fov:80,invertY:true}));
  return {f,p};
 }
 test('portable backup round-trips all real career ledgers, preferences and language without changing the active player',()=>{

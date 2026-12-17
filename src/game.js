@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.94', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.95', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -58,6 +58,8 @@ import { createPlayerHistory } from './playerHistory.js';
 import { createPlayerProfilesUI } from './playerProfilesUI.js';
 import { createControls, keyLabel, TOUCH_SCALE } from './controls.js';
 import { createControlsUI, renderDeviceCard, renderMenuPanel } from './controlsUI.js';
+import { createSettings } from './settings.js';
+import { createSettingsUI } from './settingsUI.js';
 import { createHavocChallenges } from './havocChallenges.js';
 import { createHavocMeta, PERKS, FINAL_WAVE, threatStage, stageStarts, eliteCount, dnaForRun, HAVOC_LEVELS, havocLevel } from './havocRun.js';
 import { createHavocChallengesUI } from './havocChallengesUI.js';
@@ -75,6 +77,9 @@ import { lookData, initLook, bindLook, setLookLevel, updateLook, buildLookMap, t
 i18n.bindStorage(playerStorage);
 // The player's key / button bindings (controls.js; remapped on the CONTROLS screen)
 const controls = createControls(playerStorage);
+// Game settings (settings.js; edited on the SETTINGS screen). Commentary defaults to the
+// old kh_vo switch for players who had turned it off before settings existed.
+const settings = createSettings(playerStorage, { commentary: (() => { try { return localStorage.getItem('kh_vo') !== '0'; } catch { return true; } })() });
 installLocalizationDOM(i18n);
 let localMatch = null;
 let tutorialRun = false; // a Title Match training session (PLAYERS: Training): wrestling/tutorial.js
@@ -410,7 +415,7 @@ vfx.registerAllBuilders(legacyEffects);
 // which tinted every surface pink and flattened the city).
 scene.fog = new THREE.FogExp2(0x3a3048, 0.0032);
 
-const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.5, 2000);
+const camera = new THREE.PerspectiveCamera(settings.get('fov'), window.innerWidth / window.innerHeight, 0.5, 2000);
 
 // Opaque draw order (desktop). three sorts the opaque list by material id
 // first and depth second, so the city's ~75 materials drew in effectively
@@ -485,6 +490,7 @@ if (!isMobile) renderer.setOpaqueSort(_opaqueSort);
 // composer chain matches the colour pipeline regardless of pass order.
 let composer = null;
 let bloomPass = null;
+let _bloomBase = 0, _bloomOut = -1; // (reduce flashing: the look's bloom strength and what was written)
 
 // God rays at reduced resolution: the 12-tap radial blur toward the sun
 // used to run per full-res pixel inside the cine pass. This pass renders
@@ -1196,6 +1202,8 @@ const world = {
   shake: function (mag, dur) {
     // (the camera shakes, and so does the pad in the player's hands)
     if (mag >= 0.3) rumble(Math.min(1, mag * 0.45), Math.min(1, mag * 0.6), Math.max(80, Math.min(400, dur * 400)));
+    mag *= settings.get('shake'); // (SETTINGS · camera shake; 0 = off)
+    if (mag <= 0) return;
     this._shakeMag = Math.max(this._shakeMag || 0, mag);
     this._shakeTime = Math.max(this._shakeTime || 0, dur);
   },
@@ -1739,6 +1747,44 @@ function _refreshControlsPanels() {
 }
 controls.onChange(_refreshControlsPanels);
 for (const el of document.querySelectorAll('[data-open-controls]')) el.addEventListener('click', () => controlsUI.open());
+// The SETTINGS screen (settingsUI.js) and what each setting changes in the running game
+let _settingsWasPaused = false;
+const settingsUI = createSettingsUI(settings, {
+  onOpen() {
+    _settingsWasPaused = state.paused;
+    if (state.kaiju && !state.gameOver) state.paused = true;
+    state.mouseDown = state.aimDown = false;
+    for (const code of Object.keys(keys)) _setKey(code, false);
+    document.exitPointerLock?.();
+  },
+  onClose() {
+    if (state.kaiju && !state.gameOver && !state.upgradePending) state.paused = _settingsWasPaused;
+    const pad = [...(navigator.getGamepads?.() || [])].find((p) => p?.connected);
+    if (pad) for (let i = 0; i < pad.buttons.length; i++) { _menuPad.prevDown[i] = !!pad.buttons[i]?.pressed; padInput.prevDown[i] = !!pad.buttons[i]?.pressed; }
+  },
+  sound: (k) => audio.ui?.(k),
+  blocked: () => controlsUI.isOpen,
+  openControls: () => controlsUI.open(),
+  quality: {
+    get: () => QUALITY,
+    // (a run in progress is thrown away by the reload: the first press only warns)
+    set(tier, confirmed) { if (state.kaiju && !state.gameOver && !confirmed) return 'confirm'; setQualityAndReload(tier); return 'reload'; },
+  },
+  language: { get: () => i18n.getLanguage(), set: (code) => { try { i18n.setLanguage(code); } catch (e) { /* unsupported */ } profileUI.refresh?.(); } },
+});
+for (const el of document.querySelectorAll('[data-open-settings]')) el.addEventListener('click', () => settingsUI.open());
+function _applySettings(id) {
+  const v = settings.all();
+  if (!id || ['master', 'music', 'sfx', 'voice'].includes(id)) audio.setVolumes({ master: v.master / 100, music: v.music / 100, sfx: v.sfx / 100, voice: v.voice / 100 });
+  if (id === 'fov') { // (live changes only: the camera and CAM_FOV start from the setting)
+    CAM_FOV = v.fov;
+    if (!_camOverridden && !lone && camera.fov !== CAM_FOV) { camera.fov = CAM_FOV; camera.updateProjectionMatrix(); }
+  }
+  if (!id || id === 'hud') document.documentElement.style.setProperty('--hud-scale', String(v.hud));
+  if (!id || id === 'reduceFlash') document.body.classList.toggle('reduce-flash', !!v.reduceFlash);
+}
+settings.onChange(_applySettings);
+_applySettings();
 _refreshControlsPanels();
 // The loading screen's device card is drawn whenever the screen comes up
 new MutationObserver(() => { const ls = document.getElementById('loading-screen'); if (ls.classList.contains('visible')) renderDeviceCard(document.getElementById('ld-controls'), controls); })
@@ -1836,8 +1882,9 @@ window.addEventListener('mousemove', (e) => {
   if (document.pointerLockElement === renderer.domElement && _pctl.look) {
     const aimSensitivity=1-(lone?.aimBlend||0)*.45;
     if(lone)lone.lookSway.add(new THREE.Vector2(e.movementX*.00025,e.movementY*.00025)).clampLength(0,.035);
-    if (_pctl.faceYaw === null) state.yaw -= e.movementX * 0.0024*aimSensitivity;
-    state.pitch -= e.movementY * 0.0018*aimSensitivity;
+    const ms = settings.get('mouseSens'), inv = settings.get('invertY') ? -1 : 1; // (SETTINGS · controls)
+    if (_pctl.faceYaw === null) state.yaw -= e.movementX * 0.0024*aimSensitivity*ms;
+    state.pitch -= e.movementY * 0.0018*aimSensitivity*ms*inv;
     state.pitch = THREE.MathUtils.clamp(state.pitch, lone ? -1.35 : -0.6, lone ? 1.35 : 0.4);
   }
 });
@@ -1922,7 +1969,7 @@ function _padSeen(pad) {
 // ---- rumble: a short kick in the hands on the big moments, only while a pad is what is being played with
 const _rumbleAt = { t: 0 };
 function rumble(strong = 0.6, weak = 0.4, ms = 140) {
-  if (_inputNow !== 'pad' || !navigator.getGamepads) return;
+  if (_inputNow !== 'pad' || !navigator.getGamepads || !settings.get('vibration')) return;
   const now = performance.now();
   if (now - _rumbleAt.t < 70) return; // (a burst of hits is one kick, not a buzz)
   _rumbleAt.t = now;
@@ -2110,7 +2157,7 @@ function confirmMenu() {
 }
 function pollMenuGamepad(dt) {
   if (_startingGame) return;
-  if (trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen || controlsUI.isOpen || document.getElementById('online-lobby')?.open) return;
+  if (trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen || controlsUI.isOpen || settingsUI.isOpen || document.getElementById('online-lobby')?.open) return;
   const sheet = !_menuVisible() && !_upgradeVisible() && _sheetTargets().length > 0;
   if (!sheet) _sheetWasUp = false;
   if (!_menuVisible() && !_upgradeVisible() && !sheet) return;
@@ -2314,7 +2361,18 @@ function resetJoystick() {
 
 // Reset held controls at focus/menu/match boundaries; a lost key-up must not
 // carry a held attack, joystick or keyboard direction into the next match.
+// SMASH held, from mouse / keys, the touch button or the pad. SETTINGS · SMASH 'toggle':
+// a press starts attacking and the next press stops (edges, so two reads a frame agree).
+let _atkLatch = false, _atkPrev = false;
+function _attackHeld() {
+  const raw = !!(actDown('melee') || touchInput.attackHeld || padInput.attack);
+  if (settings.get('holdAttack') !== 'toggle') { _atkPrev = raw; _atkLatch = false; return raw; }
+  if (raw && !_atkPrev) _atkLatch = !_atkLatch;
+  _atkPrev = raw;
+  return _atkLatch;
+}
 function clearRunInput() {
+  _atkLatch = false;
   state.mouseDown = state.aimDown = false;
   for (const code of Object.keys(keys)) keys[code] = false;
   for (const code of Object.keys(_keyHit)) delete _keyHit[code];
@@ -2455,7 +2513,7 @@ window.addEventListener('touchmove', (e) => {
     if (!_pctl.look) continue;
     const sens = _touchCfg.look || 1;
     if (_pctl.faceYaw === null) state.yaw -= dx * 0.005 * sens;
-    state.pitch -= dy * 0.004 * sens;
+    state.pitch -= dy * 0.004 * sens * (settings.get('invertY') ? -1 : 1);
     state.pitch = THREE.MathUtils.clamp(state.pitch, lone ? -1.35 : -0.6, lone ? 1.35 : 0.4);
   }
 }, { passive: true });
@@ -4159,7 +4217,7 @@ async function _startGameInner(key) {
       // The booth: every line this match can speak, fetched now (the opening's decoded too), so
       // the commentary never fetches in play (audio.voPreload). Off with the booth's voice off.
       let vo = true;
-      try { vo = !/[?&]vo=0/.test(location.search) && localStorage.getItem('kh_vo') !== '0'; } catch (e) { /* private mode */ }
+      vo = !/[?&]vo=0\b/.test(location.search) && settings.get('commentary'); // (SETTINGS · commentary)
       const voKey = `${key}|${rivalKey}|${world.level}`;
       if (vo && rivalKey && _voKey !== voKey) {
         audio.voRelease();
@@ -4439,7 +4497,7 @@ function _hudSet(k, v, write) {
   write(v);
 }
 function updateHUDFast() {
-  if (hudRefs.damageFlash) hudRefs.damageFlash.style.opacity = String(state.damageFlash * 0.85);
+  if (hudRefs.damageFlash) hudRefs.damageFlash.style.opacity = String(state.damageFlash * (settings.get('reduceFlash') ? 0.3 : 0.85));
   if (hudRefs.lowHp) {
     const low = state.hp / state.maxHp < 0.3 && !state.gameOver;
     if (low !== _hudLowHp) {
@@ -6342,8 +6400,9 @@ function updatePlayer(dt, lookDt = 1 / 60) {
   const C = _pctl;
   // Right stick aims the camera
   if (C.look && (padInput.lookX !== 0 || padInput.lookY !== 0)) {
-    if (C.faceYaw === null) state.yaw -= padInput.lookX * 0.045 * lookDt * 60;
-    state.pitch -= padInput.lookY * 0.030 * lookDt * 60;
+    const ps = settings.get('padSens'), inv = settings.get('invertY') ? -1 : 1;
+    if (C.faceYaw === null) state.yaw -= padInput.lookX * 0.045 * lookDt * 60 * ps;
+    state.pitch -= padInput.lookY * 0.030 * lookDt * 60 * ps * inv;
     state.pitch = THREE.MathUtils.clamp(state.pitch, lone ? -1.35 : -0.6, lone ? 1.35 : 0.4);
   }
   if (wrestling) {
@@ -6393,7 +6452,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     const l = Math.hypot(mx, mz), s = l > 1 ? 1 / l : 1;
     _in.moveX = mx * s; _in.moveZ = mz * s;
     _in.sprint = !!sprint;
-    _in.attack = !!(actDown('melee') || touchInput.attackHeld || padInput.attack);
+    _in.attack = _attackHeld();
   }
 
   if (onlineSession?.seat === 1) { if (padInput.pressed.pause) togglePause(); return; }
@@ -6801,7 +6860,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     if (C.ult && (actDown('ult') || padInput.pressed.ult)) fireUltimate();
     if (actDown('stomp') || padInput.pressed.stomp) fireStomp();
   }
-  if (!ext && C.melee && !_onlineInputBlocked && (actDown('melee') || touchInput.attackHeld || padInput.attack)) fireMelee();
+  if (!ext && C.melee && !_onlineInputBlocked && _attackHeld()) fireMelee();
   if (padInput.pressed.pause) togglePause();
 }
 
@@ -7985,7 +8044,7 @@ const _in = { moveX: 0, moveZ: 0, sprint: false, attack: false, wheel: 0 };
 const _rules = { oocRegen: true, passiveRage: true };
 
 // ---- camera ----
-const CAM_FOV = 70; // the chase cam's; an override that changes it gets it put back
+let CAM_FOV = settings.get('fov'); // the chase cam's (SETTINGS · field of view); an override that changes it gets it put back
 let _camOverride = null, _camOverridden = false;
 function setCameraOverride(fn) { _camOverride = fn || null; }
 /** This frame's world.shake offset for a camera that replaces the chase cam
@@ -8140,7 +8199,7 @@ async function loadRival(key) {
     await _linkAsync(glb.root);
     try { await prebakeAnims(glb); } catch (e) { warnOnce('prewarm|anims', '[prewarm] anim bake failed (bakes at the bell instead):', e && e.message); }
     let vo = true;
-    try { vo = !/[?&]vo=0/.test(location.search) && localStorage.getItem('kh_vo') !== '0'; } catch (e) { /* private mode */ }
+    vo = !/[?&]vo=0\b/.test(location.search) && settings.get('commentary'); // (SETTINGS · commentary)
     if (vo) {
       const { all, first } = matchVoiceIds(state.monsterKey, key, world.level, world.buildings.filter((b) => b.landmarkId).map((b) => b.landmarkId));
       await audio.voPreload(all, first, (n, total) => { if (status) status.textContent = `THE NEXT CHALLENGER • ${n}/${total} LINES`; });
@@ -9002,7 +9061,7 @@ function tick(now) {
     const missing = localMatch.missing;
     document.getElementById('local-connection').textContent = missing.length ? `P${missing.join(' / P')} CONTROLLER DISCONNECTED · RECONNECT TO RESUME` : '';
     if (missing.length && !state.paused && !onlineSession) togglePause(true);
-    else if (localMatch.pausePressed && !onlineUI.isOpen && !trophyUI.isOpen && !tourUI.isOpen && !challengeUI.isOpen && !profileUI.isOpen && !controlsUI.isOpen) togglePause();
+    else if (localMatch.pausePressed && !onlineUI.isOpen && !trophyUI.isOpen && !tourUI.isOpen && !challengeUI.isOpen && !profileUI.isOpen && !controlsUI.isOpen && !settingsUI.isOpen) togglePause();
   }
   const markerHidden = now > combatHitUntil || state.paused || state.gameOver || !state.kaiju;
   if (combatMarker.hidden !== markerHidden) combatMarker.hidden = markerHidden;
@@ -9016,7 +9075,7 @@ function tick(now) {
   const dt = frozen ? 0 : dtReal * (slowActive ? state.slowMoScale : 1);
   _lastDt = dt;
   if(!localMatch&&state.paused&&state.kaiju&&!state.gameOver&&!state.upgradePending){
-    readGamepad();if(padInput.pressed.pause&&!trophyUI.isOpen&&!tourUI.isOpen&&!challengeUI.isOpen&&!profileUI.isOpen&&!controlsUI.isOpen)togglePause(false);
+    readGamepad();if(padInput.pressed.pause&&!trophyUI.isOpen&&!tourUI.isOpen&&!challengeUI.isOpen&&!profileUI.isOpen&&!controlsUI.isOpen&&!settingsUI.isOpen)togglePause(false);
   }
   const loadingUp = _loadingScreenEl && _loadingScreenEl.classList.contains('visible') && !_settling; // (_settleGpu: the first frames play under it)
   const onlineHost = onlineSession?.seat === 0 && state.kaiju && !loadingUp && onlineSession.room?.phase === 'playing' && !state.gameOver;
@@ -9083,12 +9142,13 @@ function tick(now) {
   clearFrameEdges();
   // Menu navigation (gamepad) -- runs whenever the menu or upgrade modal
   // is on screen, regardless of paused/gameOver state.
-  const trophyWasOpen = trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen || controlsUI.isOpen;
+  const trophyWasOpen = trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen || controlsUI.isOpen || settingsUI.isOpen;
   trophyUI.update(dtRaw, !_startingGame && !_loadingScreenEl?.classList.contains('visible'));
   tourUI.update(dtRaw);
   challengeUI.update(dtRaw);
   profileUI.update(dtRaw);
   controlsUI.update(dtRaw);
+  settingsUI.update(dtRaw);
   onlineUI.update(dtRaw);
   challengeMode?.pause(state.paused || state.gameOver || _startingGame);
   if (!trophyWasOpen) pollMenuGamepad(dtRaw);
@@ -9101,6 +9161,12 @@ function tick(now) {
     const ultT = k && state.cooldowns.ult > 0 ? 20 - state.cooldowns.ult : 9;
     setLookDip(ultT < 2.6 ? Math.min(1, ultT / 0.12) * Math.min(1, (2.6 - ultT) / 1.3) : 0);
     updateLook(playing ? dt : 0, world.time, camera, k ? k.root : null, _rival?.root ?? duel?.glb.root ?? null);
+    // SETTINGS · reduce flashing: the bloom glare (the look or a level sets it; scaled once per value)
+    if (bloomPass) {
+      if (bloomPass.strength !== _bloomOut) _bloomBase = bloomPass.strength;
+      _bloomOut = _bloomBase * (settings.get('reduceFlash') ? 0.5 : 1);
+      bloomPass.strength = _bloomOut;
+    }
   }
   if (window.__cinePass) {
     window.__cinePass.uniforms.time.value = world.time;

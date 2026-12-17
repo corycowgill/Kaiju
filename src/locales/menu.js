@@ -291,5 +291,49 @@ Touch anywhere here|Toca en cualquier sitio aquí|Touchez n’importe où ici|�
 The stick follows|El joystick te sigue|Le joystick suit|スティックが追従|摇杆会跟随
 Drag anywhere to look|Arrastra en cualquier sitio para mirar|Glissez n’importe où pour regarder|どこでもドラッグで視点移動|任意位置拖动以查看
 Tap to toggle|Toca para alternar|Touchez pour basculer|タップで切り替え|点击切换
+Settings|Ajustes|Paramètres|設定|设置
+Audio|Audio|Audio|オーディオ|音频
+Display|Pantalla|Affichage|画面|显示
+Accessibility|Accesibilidad|Accessibilité|アクセシビリティ|辅助功能
+Master volume|Volumen general|Volume général|全体音量|主音量
+Music|Música|Musique|音楽|音乐
+Sound effects|Efectos de sonido|Effets sonores|効果音|音效
+Commentary volume|Volumen de los comentarios|Volume des commentaires|実況の音量|解说音量
+Commentary|Comentarios|Commentaires|実況|解说
+Field of view|Campo de visión|Champ de vision|視野角|视野
+Camera shake|Vibración de cámara|Tremblement de caméra|画面の揺れ|镜头震动
+HUD size|Tamaño del HUD|Taille de l’interface|HUD のサイズ|界面大小
+Mouse sensitivity|Sensibilidad del ratón|Sensibilité de la souris|マウス感度|鼠标灵敏度
+Gamepad look speed|Velocidad de cámara del mando|Vitesse de vue à la manette|ゲームパッドの視点速度|手柄视角速度
+Invert look up / down|Invertir eje vertical|Inverser haut / bas|上下の視点を反転|反转上下视角
+Controller vibration|Vibración del mando|Vibration de la manette|コントローラーの振動|手柄震动
+Reduce flashing|Reducir destellos|Réduire les flashs|点滅を抑える|减少闪光
+Open|Abrir|Ouvrir|開く|打开
+Default|Predeterminado|Par défaut|初期値|默认
+Reset tab|Restablecer pestaña|Réinitialiser l’onglet|このタブを初期化|重置此页
+↑↓ select|↑↓ elegir|↑↓ choisir|↑↓ 選択|↑↓ 选择
+←→ adjust|←→ ajustar|←→ régler|←→ 調整|←→ 调整
+Changes apply right away|Los cambios se aplican al instante|Les changements s’appliquent aussitôt|変更はすぐに反映されます|更改立即生效
+Press again to reload|Pulsa de nuevo para recargar|Appuyez à nouveau pour recharger|もう一度押すと再読み込み|再按一次重新加载
+Press again to reset this tab|Pulsa de nuevo para restablecer esta pestaña|Appuyez à nouveau pour réinitialiser l’onglet|もう一度押すとこのタブを初期化|再按一次重置此页
+Less|Menos|Moins|下げる|减少
+More|Más|Plus|上げる|增加
+Overall loudness of the game.|Volumen general del juego.|Volume global du jeu.|ゲーム全体の音量です。|游戏的整体音量。
+Score and city music, including the festival stages.|Música del juego y de la ciudad, incluidos los escenarios del festival.|Musique du jeu et de la ville, scènes du festival comprises.|BGM と街の音楽（フェスのステージを含む）。|配乐与城市音乐，包括音乐节舞台。
+Roars, powers, explosions, collapsing buildings, the crowd and menu sounds.|Rugidos, poderes, explosiones, derrumbes, el público y los sonidos del menú.|Rugissements, pouvoirs, explosions, effondrements, la foule et les sons des menus.|咆哮、パワー、爆発、建物の崩壊、観客、メニュー音。|咆哮、技能、爆炸、建筑倒塌、观众和菜单音效。
+The announcers in the Title Match broadcast booth.|Los comentaristas de la cabina del Combate por el Título.|Les commentateurs de la cabine du Match pour le titre.|タイトルマッチの実況席のアナウンサー。|冠军赛解说席的解说员。
+Voiced commentary in matches. Captions still show when it is off.|Comentarios con voz en los combates. Los subtítulos siguen visibles si se desactivan.|Commentaires vocaux en match. Les sous-titres restent affichés s’ils sont désactivés.|試合中の音声実況。オフでも字幕は表示されます。|比赛中的语音解说。关闭后仍显示字幕。
+How wide the chase camera sees. Wider shows more of the city; narrower makes the kaiju look bigger.|Amplitud de la cámara. Más amplio muestra más ciudad; más estrecho hace al kaiju más grande.|Largeur de vue de la caméra. Plus large montre plus de ville ; plus étroit grandit le kaiju.|カメラの見える範囲。広いと街がよく見え、狭いと怪獣が大きく見えます。|追踪镜头的视野宽度。越宽看到的城市越多，越窄怪兽越显得巨大。
+Camera shake from stomps, blasts and collapsing buildings.|Vibración de cámara por pisotones, explosiones y derrumbes.|Tremblement de caméra des piétinements, explosions et effondrements.|踏みつけ・爆発・崩壊による画面の揺れ。|踩踏、爆炸和建筑倒塌造成的镜头震动。
+Size of the health, rage, score and powers display.|Tamaño de la salud, la furia, la puntuación y los poderes.|Taille de la santé, de la rage, du score et des pouvoirs.|体力・怒り・スコア・パワー表示の大きさ。|生命、怒气、分数和技能显示的大小。
+Shadows, bloom, particles and texture detail. Changing it reloads the game.|Sombras, resplandor, partículas y texturas. Al cambiarlo se recarga el juego.|Ombres, halo, particules et textures. Le changer recharge le jeu.|影・ブルーム・パーティクル・テクスチャの品質。変更すると再読み込みします。|阴影、泛光、粒子和纹理细节。更改后会重新加载游戏。
+How far the camera turns for a mouse movement.|Cuánto gira la cámara al mover el ratón.|Rotation de la caméra pour un mouvement de souris.|マウスを動かしたときのカメラの回転量。|移动鼠标时镜头的转动幅度。
+How fast the right stick turns the camera.|Rapidez con la que el stick derecho gira la cámara.|Vitesse de rotation de la caméra au stick droit.|右スティックでのカメラの回転速度。|右摇杆转动镜头的速度。
+Push up to look down, for mouse, right stick and touch.|Empuja hacia arriba para mirar abajo, con ratón, stick derecho y táctil.|Poussez vers le haut pour regarder en bas, à la souris, au stick et au tactile.|上に動かすと下を向きます（マウス・右スティック・タッチ）。|向上推动则向下看，适用于鼠标、右摇杆和触屏。
+Rumble on big hits, stomps and collapses.|Vibración en grandes golpes, pisotones y derrumbes.|Vibration lors des gros coups, piétinements et effondrements.|大きな攻撃・踏みつけ・崩壊で振動します。|重击、踩踏和倒塌时震动。
+Remap keys, mouse and gamepad buttons, or set up the touch layout.|Reasigna teclas, ratón y botones del mando, o ajusta la disposición táctil.|Réassignez touches, souris et manette, ou réglez la disposition tactile.|キー・マウス・ゲームパッドの割り当てやタッチ配置を変更します。|重新设置按键、鼠标和手柄按钮，或调整触屏布局。
+Dims bloom glare, the ultimate’s burst and the red damage flash.|Atenúa el resplandor, el estallido de la definitiva y el destello rojo de daño.|Atténue le halo, l’éclat de l’ultime et le flash rouge des dégâts.|ブルームのまぶしさ、アルティメットの閃光、被ダメージの赤い点滅を抑えます。|减弱泛光、终极技能的爆闪和受伤红闪。
+Keep attacking without holding the button: tap SMASH once to start, again to stop.|Ataca sin mantener el botón: toca SMASH para empezar y otra vez para parar.|Attaquez sans maintenir : touchez SMASH pour commencer, à nouveau pour arrêter.|ボタンを押し続けずに攻撃：SMASH を1回押すと開始、もう1回で停止。|无需按住即可持续攻击：点一次 SMASH 开始，再点一次停止。
+Menus and on-screen text. Audio remains in English.|Menús y texto en pantalla. El audio permanece en inglés.|Menus et textes à l’écran. L’audio reste en anglais.|メニューと画面上の文字。音声は英語のままです。|菜单和屏幕文字。语音仍为英语。
 `;
 export default rows;

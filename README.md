@@ -94,6 +94,19 @@ Switch Pro pads are recognised and every prompt shows that pad's own button name
 
 These are the defaults. Every kaiju action can be rebound (see below).
 
+### Settings
+**⚙ SETTINGS** is on the title screen, the mode select and the pause menu. Every change
+applies immediately and is saved per player profile (`kaiju_settings_v1`, included in
+profile backups). Mouse, touch, keyboard (↑↓ select, ←→ adjust, Q / E tabs) and gamepad
+(d-pad / stick, LB / RB tabs, Y resets the tab) all work; a side panel explains each row.
+
+| Tab | Settings |
+|---|---|
+| **Audio** | Master, music, sound effects and commentary volume; commentary on / off |
+| **Display** | Field of view (55°–95°), camera shake (off / low / normal / high), HUD size, graphics quality (reloads) |
+| **Controls** | Mouse sensitivity, gamepad look speed, invert look up / down, controller vibration, **Customize controls** (the remap screen below) |
+| **Accessibility** | Reduce flashing (bloom glare, the ultimate's burst, the red damage flash), SMASH hold or tap-to-toggle, text language |
+
 ### Controls screen and remapping
 - **Loading screen:** a card shows a picture of the device detected (keyboard + mouse,
   the gamepad in hand, or the phone's touch layout) with every key or button labelled with its action.
@@ -691,6 +704,8 @@ src/
   city.js                 # Buildings, collapse / fall / squash / damage / fire / wreckage, traffic, civilians
   rubbleHeap.js           # The rubble mound every fallen building leaves
   controls.js             # Key / mouse / pad bindings per action: defaults, swap-on-conflict, per-profile save
+  settings.js, settingsUI.js
+                          # Game settings (schema + per-profile store) and the SETTINGS screen
   controlsUI.js, controls.css
                           # Device pictures, the loading screen's device card, the CONTROLS remap screen
   levels/                 # One module per city (+ landscape, look, materials, manifest, generated *_heroes.js),

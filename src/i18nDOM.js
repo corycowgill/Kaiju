@@ -1,6 +1,6 @@
 // Adapt the legacy HTML and dynamically rendered menus without replacing
 // elements, IDs, key bindings, or listeners. Keep original text for live swaps.
-const skip = 'script,style,noscript,code,pre,textarea,[translate="no"],[data-l10n-skip],.mn-logo,.tour-brand,.studio b,[data-player-name],.pp-player>b,.pp-show-name,.pp-current,.pp-selection,.wr-k,kbd';
+const skip = 'script,style,noscript,code,pre,textarea,[translate="no"],[data-l10n-skip],.jp,.jp-sub,.jp-line,.mn-logo,.tour-brand,.studio b,[data-player-name],.pp-player>b,.pp-show-name,.pp-current,.pp-selection,.wr-k,kbd';
 const attributes = ['aria-label', 'aria-description', 'placeholder', 'title'];
 export function installLocalizationDOM(locale, doc = document) {
   const originals = new WeakMap(), originalAttrs = new WeakMap();

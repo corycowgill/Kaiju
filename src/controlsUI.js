@@ -280,7 +280,7 @@ export function renderDeviceCard(el, controls) {
   const dev = detectDevice(), family = padFamilyNow();
   const pic = dev === 'pad' ? padSVG(controls, { family }) : dev === 'touch' ? touchSVG(controls) : keyboardSVG(controls);
   el.dataset.dev = dev;
-  el.innerHTML = `<div class="cx-card-head"><span class="cx-ico" aria-hidden="true">${DEV_ICON[dev]}</span><span class="cx-kick">${tr('CONTROLS')} <span class="jp">操作</span></span><b>${tr(deviceName(dev, family))}</b><span class="cx-det">${tr('DETECTED')}</span></div>
+  el.innerHTML = `<div class="cx-card-head"><span class="cx-ico" aria-hidden="true">${DEV_ICON[dev]}</span><span class="cx-kick">${tr('CONTROLS')} <span class="jp" data-l10n-skip>操作</span></span><b>${tr(deviceName(dev, family))}</b><span class="cx-det">${tr('DETECTED')}</span></div>
     <div class="cx-card-pic">${pic}</div>${dev === 'kb' ? `<div class="cx-legend">${legendHTML(controls, dev, family)}</div>` : ''}
     <p class="cx-card-foot">${tr(dev === 'touch' ? 'CHANGE THE LAYOUT IN SETUP · CONTROLS' : 'REMAP IN SETUP · CONTROLS')}</p>`;
 }
