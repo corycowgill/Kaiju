@@ -954,7 +954,13 @@ const _zeroMatrix = new THREE.Matrix4().makeScale(0.0001, 0.0001, 0.0001);
 /** Every blow to a building is divided by this: how much punishment buildings take, in one
  *  place (their health itself is set per level and per landmark). Building.damage(Infinity)
  *  still razes one outright. */
-export const BUILDING_TOUGHNESS = 1.3;
+export const BUILDING_TOUGHNESS = 1.4;
+/** A building's own toughness: BUILDING_TOUGHNESS, and more for a tall one (as it stood, before a crown
+ *  snapped): from 30 u up it takes up to 30 % more again, all of it from 66 u. A blow to it is divided by this. */
+export function toughnessOf(b) {
+  const h = b._h0 || b.h || 0;
+  return BUILDING_TOUGHNESS * (1 + THREE.MathUtils.clamp((h - 30) / 120, 0, 0.3));
+}
 
 export class Building {
   constructor(x, z, w, d, h, opts = {}) {
@@ -1250,7 +1256,7 @@ export class Building {
   damage(amount, hitPoint, world) {
     if (this.destroyed || this._noCrush) return 0;
     // (Infinity: a blow meant to bring it down whatever its health)
-    amount = amount === Infinity ? this.hp + 1 : amount / BUILDING_TOUGHNESS;
+    amount = amount === Infinity ? this.hp + 1 : amount / toughnessOf(this);
     const before = this.hp;
     this.hp -= amount;
     // Tint darker as it weakens -- write into the IM but DEFER the
@@ -2651,7 +2657,7 @@ function _updateBurning(world, now) {
     // (its fire stays on what is left of its roof)
     if (!c.fire && now >= c.next - 2) c.fire = _addFire(world, b.x, b.h * 0.92, b.z, THREE.MathUtils.clamp(Math.min(b.w, b.d) * 0.3, 1.2, 3.8), 40);
     if (c.fire) { c.fire.y = b.h * 0.92; if (c.fire.t1 < now + 1) c.fire.t1 = now + 5; }
-    if (dt > 0) b.damage(c.dps * dt * BUILDING_TOUGHNESS, null, world);
+    if (dt > 0) b.damage(c.dps * dt * toughnessOf(b), null, world);
     if (b.destroyed) continue;
     if (now >= c.next && !c.jumped && c.gen < _BURN_GEN && world.noFireSpread !== true) {
       c.next = now + rand(3.5, 6.5) * (_burning.length > 6 ? 1.5 : 1);

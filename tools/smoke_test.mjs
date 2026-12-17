@@ -1437,7 +1437,7 @@ await step('critical', () => {
   if (!B.length) return;
   const m4 = new THREE.Matrix4(), c0 = city.getFallStats().critical;
   const orig = B.map((b) => b._glbSlots.map((sl) => { const m = new THREE.Matrix4(); sl.im.getMatrixAt(sl.idx, m); return m; }));
-  for (const b of B) b.damage(b.maxHp * 0.85 * city.BUILDING_TOUGHNESS, new THREE.Vector3(b.group.position.x + b.w, b.h * 0.5, b.group.position.z), world);
+  for (const b of B) b.damage(b.maxHp * 0.85 * city.toughnessOf(b), new THREE.Vector3(b.group.position.x + b.w, b.h * 0.5, b.group.position.z), world);
   const c1 = city.getFallStats().critical;
   if (c1 - c0 < Math.min(B.length, device === 'desktop' ? 24 : 8) - 1) fail(`critical: ${c1 - c0} of ${B.length} buildings at 15 % are about to go`);
   for (let k = 0; k < 20; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
@@ -1472,7 +1472,7 @@ await step('crown', () => {
   const [t, u] = towers;
   for (const b of [t, u]) for (const sl of b._glbSlots) if (!sl.im.userData.lodFar) sl.im.visible = true;
   const h0 = t.h, x = t.group.position.x, z = t.group.position.z;
-  t.damage(t.maxHp * 0.36 * city.BUILDING_TOUGHNESS, new THREE.Vector3(x + t.w / 2, h0 * 0.85, z), world);
+  t.damage(t.maxHp * 0.36 * city.toughnessOf(t), new THREE.Vector3(x + t.w / 2, h0 * 0.85, z), world);
   const s1 = city.getFallStats();
   if (t.destroyed) fail('crown: the tower fell instead of losing its crown');
   else if (s1.crowns !== 1) fail(`crown: ${s1.crowns} crowns falling after blows high on a ${h0.toFixed(0)} u tower`);
@@ -1493,7 +1493,7 @@ await step('crown', () => {
   }
   // Base kick: blows at its foot from +x: it goes over (or leans) toward +x
   const ux = u.group.position.x, uz = u.group.position.z;
-  for (let k = 0; k < 4; k++) u.damage(u.maxHp * 0.3 * city.BUILDING_TOUGHNESS, new THREE.Vector3(ux + u.w / 2, u.h * 0.1, uz), world);
+  for (let k = 0; k < 4; k++) u.damage(u.maxHp * 0.3 * city.toughnessOf(u), new THREE.Vector3(ux + u.w / 2, u.h * 0.1, uz), world);
   const fu = city.fallOf(u);
   if (!u.destroyed || !fu) fail('crown: the undercut tower did not fall');
   else if (fu.ax < 0.9) fail(`crown: the undercut tower falls toward ${fu.ax.toFixed(2)}, ${fu.az.toFixed(2)}, not the side it was hit from (+x)`);
@@ -1666,7 +1666,7 @@ await step('rampage', () => {
     const hurt = [], deb0 = world.debris.length;
     for (const b of cand.slice(0, 14)) {
       for (const sl of b._glbSlots) if (!sl.im.userData.lodFar) sl.im.visible = true;
-      b.damage(b.maxHp * 0.45 * city.BUILDING_TOUGHNESS, new THREE.Vector3(b.group.position.x + b.w, b.h * 0.5, b.group.position.z), world);
+      b.damage(b.maxHp * 0.45 * city.toughnessOf(b), new THREE.Vector3(b.group.position.x + b.w, b.h * 0.5, b.group.position.z), world);
       if (b._dmg) hurt.push(b);
     }
     const d1 = city.getFallStats(), capM = device === 'desktop' ? 40 : 8;
@@ -1690,7 +1690,7 @@ await step('rampage', () => {
     const still = hurt.filter((b) => b._dmg);
     if (still.length) {
       const b = still[still.length - 1];
-      b.damage(b.maxHp * 0.3 * city.BUILDING_TOUGHNESS, null, world);
+      b.damage(b.maxHp * 0.3 * city.toughnessOf(b), null, world);
       if (!b.destroyed && b._dmg && b._dmg.holes.length !== 2) fail(`damage: ${b._dmg.holes.length} holes at 25 % health (2 expected)`);
       for (let k = 0; k < 30; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
       world.fallTopple = false;

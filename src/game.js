@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.91', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.92', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -5487,7 +5487,11 @@ function kaijuOneShot(names, fade = 0.15, timeScale = 1, opts) {
 // detonation instant, when the bolt arrives). Radial damage with
 // falloff: the core flattens what it touches, the outer ring softens.
 const ATOMIC_RANGE = 190;
-const ATOMIC_CORE_R = 30, ATOMIC_OUTER_R = 60;
+// The special moves' blast radii, and the rings and effects that show them, are this share of what they were
+// (v1.29.92: they read too large). The per-kaiju numbers (monsters.js roar radius, kaijuPowers.js impact and
+// ult) were cut by the same quarter where they are defined.
+const POWER_RADIUS = 0.75;
+const ATOMIC_CORE_R = 30 * POWER_RADIUS, ATOMIC_OUTER_R = 60 * POWER_RADIUS;
 function _atomicDetonate(pos) {
   if (state.gameOver || !state.kaiju) return;
   const cfg = state.monsterCfg.beam;
@@ -5917,11 +5921,11 @@ function fireCharge() {
     if (state.kaiju.glb) {
       // GLB model: apply tail sweep damage directly (animation handles visuals)
       const sweepCenter = state.kaiju.root.position.clone().addScaledVector(forward, -11);
-      damageInRadius(sweepCenter, 25, cfg.damage, false, false, 'charge');
-      world.spawnShockwave(sweepCenter, cfg.color, 28);
+      damageInRadius(sweepCenter, 25 * POWER_RADIUS, cfg.damage, false, false, 'charge');
+      world.spawnShockwave(sweepCenter, cfg.color, 28 * POWER_RADIUS);
       world.shake(0.8, 0.4);
       world.effects.push(makeTailSweep(world, state.kaiju.root.position, state.yaw, cfg.color));
-      spawnPowerAccent(world, variant, 'charge', state.kaiju.root.position, 25, forward);
+      spawnPowerAccent(world, variant, 'charge', state.kaiju.root.position, 25 * POWER_RADIUS, forward);
     } else {
       state._tailSwingT     = 0.75;
       state._tailSwingD     = 0.75;
@@ -5950,14 +5954,14 @@ function fireCharge() {
     damageInRadius(cone, profile.impact, cfg.damage, false, false, 'charge');
   } else {
     const cone = startPos.clone().addScaledVector(forward, 17);
-    damageInRadius(cone, 28, cfg.damage, false, false, 'charge');
+    damageInRadius(cone, 28 * POWER_RADIUS, cfg.damage, false, false, 'charge');
     rootPos.addScaledVector(forward, dash);
     resolveBuildingCollisions(rootPos, 0.5);
   }
   const endPos = state.kaiju.root.position.clone();
-  world.spawnShockwave(endPos, cfg.color, profile?.impact ?? 32);
+  world.spawnShockwave(endPos, cfg.color, profile?.impact ?? 32 * POWER_RADIUS);
   world.shake(0.7, 0.4);
-  damageInRadius(endPos, profile ? profile.impact * .9 : 25, cfg.damage * 0.5, false, false, 'charge');
+  damageInRadius(endPos, profile ? profile.impact * .9 : 25 * POWER_RADIUS, cfg.damage * 0.5, false, false, 'charge');
   audio.charge();
 
   // Universal motion read: 10 wind streaks fanning forward from the dash
@@ -6016,9 +6020,9 @@ function _aftershock(pos) {
   const at = pos.clone();
   setTimeout(() => {
     if (state.gameOver || state.paused) return;
-    world.spawnShockwave(at, 0xffb347, 60);
+    world.spawnShockwave(at, 0xffb347, 60 * POWER_RADIUS);
     world.shake(0.7, 0.35);
-    damageInRadius(at, 60, 130, true, false, 'stomp');
+    damageInRadius(at, 60 * POWER_RADIUS, 130, true, false, 'stomp');
   }, 450);
 }
 
@@ -6055,7 +6059,7 @@ function fireUltimate() {
 
   world.shake(2.5, 1.4);
   const center = state.kaiju.root.position.clone();
-  damageInRadius(center, profile?.ult ?? 130, 250, true, false, 'ult');
+  damageInRadius(center, profile?.ult ?? 130 * POWER_RADIUS, 250, true, false, 'ult');
   waterImpact(world, center.x, center.z, 3, 'ult');
   if (profile) {
     const surface = center.clone().setY(Math.max(.3, center.y));
@@ -6064,7 +6068,7 @@ function fireUltimate() {
   }
 
   // (what the blast leaves behind for a few seconds: embers, sparks, small fires, haze)
-  spawnPowerAftermath(world, cfg.variant, center, 130);
+  spawnPowerAftermath(world, cfg.variant, center, 130 * POWER_RADIUS);
   if (cfg.variant === 'gojira') {
     // GOJIRA -- ATOMIC DEVASTATION
     // Mushroom-cloud nuke. Mega beam + radial blast + radioactive green
@@ -6073,15 +6077,15 @@ function fireUltimate() {
     // second after impact.
     world.spawnBeam(origin, dir, 360, cfg.beam.color, cfg.beam.glow);
     // Initial green hemispherical blast
-    world.effects.push(makeAtomicDome(world, center, 160, cfg.beam.color));
+    world.effects.push(makeAtomicDome(world, center, 160 * POWER_RADIUS, cfg.beam.color));
     // Mushroom cloud + flash + debris + rising wisps (the showpiece)
     world.effects.push(makeAtomicDevastation(world, center, cfg.beam.color));
     // Big rolling dust ring at ground zero
-    world.effects.push(makeDustBurst(world, center, 110, 22));
+    world.effects.push(makeDustBurst(world, center, 110 * POWER_RADIUS, 22));
     // Cascading shockwaves so the blast keeps "radiating" outward
-    setTimeout(() => world.spawnShockwave(center.clone(), cfg.beam.color, 200), 180);
-    setTimeout(() => world.spawnShockwave(center.clone(), cfg.beam.glow,  260), 380);
-    setTimeout(() => world.spawnShockwave(center.clone(), 0xeeffaa,       320), 620);
+    setTimeout(() => world.spawnShockwave(center.clone(), cfg.beam.color, 200 * POWER_RADIUS), 180);
+    setTimeout(() => world.spawnShockwave(center.clone(), cfg.beam.glow,  260 * POWER_RADIUS), 380);
+    setTimeout(() => world.spawnShockwave(center.clone(), 0xeeffaa,       320 * POWER_RADIUS), 620);
     setTimeout(() => world.shake(2.0, 0.9), 200);
     showMessage('☢\uFE0E ATOMIC DEVASTATION ☢\uFE0E', 1.4);
   } else if (cfg.variant === 'ghidorah') {
@@ -6096,7 +6100,7 @@ function fireUltimate() {
       if (e.dead || arcs > 16) continue;
       const ep = e.root.position.clone();
       const dx = ep.x - center.x, dz = ep.z - center.z;
-      if (dx * dx + dz * dz > 130 * 130) continue;
+      if (dx * dx + dz * dz > (130 * POWER_RADIUS) ** 2) continue;
       ep.y += 4;
       const fromH = heads[arcs % heads.length];
       const fromP = new THREE.Vector3();
@@ -6107,32 +6111,32 @@ function fireUltimate() {
     // Random sky-to-ground strikes
     for (let i = 0; i < 12; i++) {
       const a = Math.random() * Math.PI * 2;
-      const r = 130 * (0.4 + Math.random() * 0.55);
+      const r = 130 * POWER_RADIUS * (0.4 + Math.random() * 0.55);
       const skyP = new THREE.Vector3(center.x + Math.cos(a) * r, 80, center.z + Math.sin(a) * r);
       const groundP = new THREE.Vector3(skyP.x, 0.6, skyP.z);
       world.effects.push(makeChainLightning(world, skyP, groundP, cfg.beam.color, 0.5, 12));
       // Each strike kicks a small explosion at impact
       setTimeout(() => world.spawnExplosion?.(groundP, 0.8), 250);
     }
-    setTimeout(() => world.spawnShockwave(center.clone(), cfg.beam.glow, 160), 200);
+    setTimeout(() => world.spawnShockwave(center.clone(), cfg.beam.glow, 160 * POWER_RADIUS), 200);
     showMessage('ϟ THUNDERSTORM ϟ', 1.4);
   } else if (cfg.variant === 'mecha') {
     // MECHAKAI -- MISSILE BARRAGE + PLASMA BEAM
     // 16 missiles ringing outward in two staggered waves + a giant plasma
     // beam covering the front arc + secondary shockwaves.
     world.spawnBeam(origin, dir, 360, cfg.beam.color, cfg.beam.glow);
-    makeMissileSwarm(world, center, 120, 10);
+    makeMissileSwarm(world, center, 120 * POWER_RADIUS, 10);
     world.effects.push(makeMissileLaunchFlash(world, origin));
     setTimeout(() => {
-      makeMissileSwarm(world, center, 130, 8);
+      makeMissileSwarm(world, center, 130 * POWER_RADIUS, 8);
       world.effects.push(makeMissileLaunchFlash(world, origin));
     }, 280);
-    setTimeout(() => world.spawnShockwave(center.clone(), cfg.beam.color, 170), 180);
+    setTimeout(() => world.spawnShockwave(center.clone(), cfg.beam.color, 170 * POWER_RADIUS), 180);
     showMessage('☄\uFE0E MISSILE BARRAGE ☄\uFE0E', 1.4);
   } else {
     // Generic fallback (shouldn't hit, but kept for safety)
     world.spawnBeam(origin, dir, 360, cfg.beam.color, cfg.beam.glow);
-    world.spawnShockwave(center, 0xffffff, 100);
+    world.spawnShockwave(center, 0xffffff, 100 * POWER_RADIUS);
   }
 
   // Beam line damage too -- pierce up to 3 buildings along the path.
@@ -6432,12 +6436,12 @@ function updatePlayer(dt, lookDt = 1 / 60) {
         state._stompImpacted = true;
         state._stompJumpD = 0;
         const impactPos = _impact.copy(k.root.position);
-        world.spawnShockwave(impactPos, 0xffcc44, 55);
-        world.spawnShockwave(impactPos, 0xffaa66, 30);
+        world.spawnShockwave(impactPos, 0xffcc44, 55 * POWER_RADIUS);
+        world.spawnShockwave(impactPos, 0xffaa66, 30 * POWER_RADIUS);
         // In water the splash replaces the dust (dust read as dirt on the lake)
-        if (!waterImpact(world, impactPos.x, impactPos.z, 2, 'stomp')) world.effects.push(makeDustBurst(world, impactPos, 22, 14));
+        if (!waterImpact(world, impactPos.x, impactPos.z, 2, 'stomp')) world.effects.push(makeDustBurst(world, impactPos, 22 * POWER_RADIUS, 14));
         world.shake(1.2, 0.55);
-        damageInRadius(impactPos, 36, 220, true, false, 'stomp');
+        damageInRadius(impactPos, 36 * POWER_RADIUS, 220, true, false, 'stomp');
         audio.stomp();
         _aftershock(impactPos);
       }
@@ -6526,11 +6530,11 @@ function updatePlayer(dt, lookDt = 1 / 60) {
       state._stompImpacted = true;
       state._stompJumpD = 0;
       const impactPos = _impact.copy(k.root.position);
-      world.spawnShockwave(impactPos, 0xffcc44, 56);
-      world.spawnShockwave(impactPos, 0xffaa66, 34);
-      if (!waterImpact(world, impactPos.x, impactPos.z, 2, 'stomp')) world.effects.push(makeDustBurst(world, impactPos, 28, 14));
+      world.spawnShockwave(impactPos, 0xffcc44, 56 * POWER_RADIUS);
+      world.spawnShockwave(impactPos, 0xffaa66, 34 * POWER_RADIUS);
+      if (!waterImpact(world, impactPos.x, impactPos.z, 2, 'stomp')) world.effects.push(makeDustBurst(world, impactPos, 28 * POWER_RADIUS, 14));
       world.shake(1.1, 0.5);
-      damageInRadius(impactPos, 38, 220, true);
+      damageInRadius(impactPos, 38 * POWER_RADIUS, 220, true);
       audio.stomp();
       _aftershock(impactPos);
     }
@@ -6597,7 +6601,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
       _tmpV1.set(0, -3, -10);
       tail.localToWorld(_tmpV1);
       const dmg = chargeCfg ? chargeCfg.damage * 0.07 : 8;
-      damageInRadius(_tmpV1, 14, dmg, false);
+      damageInRadius(_tmpV1, 14 * POWER_RADIUS, dmg, false);
       // Sparks + dust along the tip path for readability
       if (Math.random() < 0.55) world.effects.push(makeSparks(world, _tmpV1, 5));
       if (Math.random() < 0.30) world.effects.push(makeDustBurst(world, _tmpV1, 8, 4));

@@ -1144,7 +1144,7 @@ export class Fighter {
     const e = bus.ev(EV.POWER_FIRED);
     e.who = this.id; e.power = fired; e.name = this._powerName(fired); e.x = p.x; e.y = p.y + this.hc; e.z = p.z;
     e.dirX = Math.sin(y); e.dirZ = Math.cos(y);
-    e.range = fired === 'beam' ? 190 : 0; e.radius = fired === 'roar' ? c.roar.radius : fired === 'stomp' ? 36 : fired === 'ult' ? 130 : 0;
+    e.range = fired === 'beam' ? 190 : 0; e.radius = fired === 'roar' ? c.roar.radius : fired === 'stomp' ? 27 : fired === 'ult' ? 98 : 0;   // (the stomp's and ultimate's blasts, a quarter smaller since v1.29.92)
     bus.emit(EV.POWER_FIRED);
     if (fired === 'ult') { this._momFull = false; this._emitWho(EV.MOMENTUM_SPENT); }
     if (this.state === 'neutral' || this.state === 'attacking') {

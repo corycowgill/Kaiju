@@ -15,14 +15,15 @@ import { QUALITY_PROFILE, isMobile } from './quality.js';
 const TAU = Math.PI * 2, PI = Math.PI;
 
 // Gameplay numbers per kaiju: beam range / hit half-width, charge dash and
-// blast radius, ultimate radius (game.js fireBeam / fireCharge / fireUltimate).
+// blast radius, ultimate radius (game.js fireBeam / fireCharge / fireUltimate). (impact and ult were cut by
+// a quarter in v1.29.92: the blasts read too large)
 export const KAIJU_POWERS = Object.freeze({
-  cindervault: { range: 205, width: 8, dash: 26, impact: 34, ult: 110 },
-  brineveil: { range: 265, width: 6, dash: 38, impact: 22, ult: 124 },
-  rimehorn: { range: 295, width: 5, dash: 27, impact: 34, ult: 140 },
-  vesperax: { range: 230, width: 7, dash: 46, impact: 20, ult: 100 },
-  thornwake: { range: 220, width: 8, dash: 29, impact: 29, ult: 136 },
-  ferrumaw: { range: 320, width: 4, dash: 34, impact: 25, ult: 120 },
+  cindervault: { range: 205, width: 8, dash: 26, impact: 26, ult: 82 },
+  brineveil: { range: 265, width: 6, dash: 38, impact: 16, ult: 93 },
+  rimehorn: { range: 295, width: 5, dash: 27, impact: 26, ult: 105 },
+  vesperax: { range: 230, width: 7, dash: 46, impact: 15, ult: 75 },
+  thornwake: { range: 220, width: 8, dash: 29, impact: 22, ult: 102 },
+  ferrumaw: { range: 320, width: 4, dash: 34, impact: 19, ult: 90 },
 });
 
 // ---------------------------------------------------------------- helpers
