@@ -1428,6 +1428,33 @@ if (Q.GLB_CONTENT) {
 }
 
 
+// About to go: below 20 % of its health a building sags a few degrees toward the blow, on its own
+// instance matrices, and stands upright again the moment it falls
+await step('critical', () => {
+  const B = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && !b.fest && !b.isFence && b.h >= 3 && b._glbSlots?.length).slice(40, 46);
+  if (!B.length) return;
+  const m4 = new THREE.Matrix4(), c0 = city.getFallStats().critical;
+  const orig = B.map((b) => b._glbSlots.map((sl) => { const m = new THREE.Matrix4(); sl.im.getMatrixAt(sl.idx, m); return m; }));
+  for (const b of B) b.damage(b.maxHp * 0.85 * city.BUILDING_TOUGHNESS, new THREE.Vector3(b.group.position.x + b.w, b.h * 0.5, b.group.position.z), world);
+  const c1 = city.getFallStats().critical;
+  if (c1 - c0 < Math.min(B.length, device === 'desktop' ? 24 : 8) - 1) fail(`critical: ${c1 - c0} of ${B.length} buildings at 15 % are about to go`);
+  for (let k = 0; k < 20; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
+  let tilted = 0, bad = 0;
+  B.forEach((b, i) => { if (!b._crit || b._dmg) return; const sl = b._glbSlots[0]; sl.im.getMatrixAt(sl.idx, m4); if (!m4.elements.every(Number.isFinite)) { bad++; return; }
+    // (the angle between its up axis now and then)
+    const u0 = new THREE.Vector3().setFromMatrixColumn(orig[i][0], 1).normalize(), u1 = new THREE.Vector3().setFromMatrixColumn(m4, 1).normalize();
+    const a = Math.acos(Math.min(1, u0.dot(u1))) * 180 / Math.PI; if (a > 0.4 && a < 6) tilted++; else bad++; });
+  if (bad) fail(`critical: ${bad} sagging buildings out of range (0.4-6 degrees, finite)`);
+  if (!tilted && B.some((b) => b._crit && !b._dmg)) fail('critical: no building sags');
+  world.fallTopple = false;
+  for (const b of B) b.collapse(world);
+  delete world.fallTopple;
+  if (city.getFallStats().critical !== c0) fail(`critical: ${city.getFallStats().critical - c0} still about to go after they fell`);
+  for (let k = 0; k < 90; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
+  for (let k = 0; k < 4000 && city.getFallStats().baking; k++) for (const a of res.cityAnimators) a.update(0, world.time);
+  summary += `critical ${c1 - c0} (${tilted} sagging); `;
+});
+
 // Squash: low buildings (houses, shops: under 5 u, most of every city) used to vanish in a
 // fireball. Now each is crushed where it stands on its own instance matrices (no meshes added,
 // so a stomp can flatten a street) and stays lying flattened; a show its own size is queued.
@@ -1505,6 +1532,11 @@ await step('rampage', () => {
   const tFall = world.time, m4 = new THREE.Matrix4();
   for (let k = 0; k < 4; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
   if (falling.length && city.getFallStats().all !== fall0.all) fail('rampage: a fall ended in its first 0.4 s');
+  { // (grit raining from the breaks: one instanced mesh, live shards, finite)
+    const g = scene.children.find((o) => o.userData.grit);
+    if (falling.length && !(g && g.count > 0)) fail('rampage: no grit from the falls');
+    if (g) { let bad = 0; for (let i = 0; i < g.count; i += 7) { g.getMatrixAt(i, m4); if (!m4.elements.every(Number.isFinite)) bad++; } if (bad) fail(`rampage: ${bad} grit shards not finite`); summary += `grit ${g.count}; `; }
+  }
   for (const b of falling) if (!b._glbSlots?.length && !b._bodyIM && !(b.group.parent)) fail('rampage: a building with its own meshes left the scene before its fall ended');
   for (let k = 0; k < 86; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
   settleBakes();

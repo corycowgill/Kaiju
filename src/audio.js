@@ -1027,6 +1027,34 @@ class Audio {
     this._combatFallback('collapse', .82, 490, .61);
   }
 
+  // A building about to go (city.js _setCritical): a low metal groan that bends down in pitch and
+  // shudders, with a crackle of masonry under it. Synthesized (no sample). size 0..1: a shop ..
+  // a skyscraper; vol 0..1 (the caller's distance). At most one every half-second.
+  creak(size = 0.5, vol = 1) {
+    if (!this.ctx || this.muted || vol < 0.03) return;
+    const ctx = this.ctx, t = this._now();
+    if (t - (this._creakT ?? -9) < 0.5) return;
+    this._creakT = t;
+    const dur = 0.7 + size * 0.9, f0 = 95 - size * 45 + Math.random() * 20;
+    const osc = ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(f0, t);
+    osc.frequency.linearRampToValueAtTime(f0 * (0.7 + Math.random() * 0.1), t + dur);
+    const lfo = ctx.createOscillator(), lg = ctx.createGain();
+    lfo.frequency.value = 6 + Math.random() * 6; lg.gain.value = f0 * 0.05;
+    lfo.connect(lg); lg.connect(osc.frequency);
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass'; bp.frequency.value = 420 - size * 160; bp.Q.value = 5;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.2 * vol, t + 0.15);
+    g.gain.setValueAtTime(0.2 * vol, t + dur * 0.6);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(bp); bp.connect(g); g.connect(this.sfxOut);
+    osc.start(t); lfo.start(t); osc.stop(t + dur + 0.05); lfo.stop(t + dur + 0.05);
+    this.noise(0.22 + size * 0.2, 900, 0.1 * vol);
+  }
+
   carCrush() {
     if (this._play('car_crush')) return;
     this._combatFallback('car_crush', .19, 1700, .51);

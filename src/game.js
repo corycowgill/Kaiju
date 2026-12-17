@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.84', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.85', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -1219,6 +1219,8 @@ const world = {
   spawnSmoke: function (pos, s) { if (this._fxRoom()) this.effects.push(makeSmokePuff(this, pos, s)); },
   spawnHitPulse: function (pos, color) { if (this._fxRoom()) this.effects.push(makeHitPulse(this, pos, color)); },
   spawnDustBurst: function (pos, r, n = 8) { if (this._fxRoom()) this.effects.push(makeDustBurst(this, pos, r, n)); },
+  // Glass glinting off a breaking facade (the shared glowing particles: one draw for all of them)
+  spawnGlass: function (pos, n = 5) { vfx.emitParticles(this, pos, Math.max(1, Math.round(n * (QUALITY_PROFILE.particleMul || 1))), { speed: [2, 8], up: [-1, 5], gravity: 24, life: [0.6, 1.3], size: 0.09, color: 0xd6f0ff, hdr: 1.6 }); },
   // The pale haze a big collapse leaves over the street (vfx.js dustHaze: nothing when over its cap)
   spawnDustHaze: function (pos, r, life = 8) { if (this._fxRoom()) { const e = vfx.spawn('dustHaze', { world: this, pos, args: [r, life] }); if (e) this.effects.push(e); } },
   spawnSmokeColumn: function (pos, height) { if (this._fxRoom()) this.effects.push(makeSmokeColumn(this, pos, height)); },
@@ -5009,6 +5011,12 @@ world.onBuildingFalling = (b, size) => {
   if (_dmgSrc || state.gameOver || !(size >= 0.6 || b.landmarkId) || world.time - _bigFallAt < 2.5 && world.time >= _bigFallAt) return;
   _bigFallAt = world.time;
   slowMo(0.5, 0.4);
+};
+// A building about to go creaks (city.js _setCritical), quieter the farther it is from the kaiju
+world.onBuildingCritical = (b, size) => {
+  const kp = state.kaiju && state.kaiju.root.position;
+  const d = kp ? Math.hypot(b.x - kp.x, b.z - kp.z) : 100;
+  audio.creak(size, THREE.MathUtils.clamp(1.1 - d / 260, 0, 1));
 };
 world.onBuildingFell = (b, size) => { if (size >= 0.35) audio.collapse(); _fallCrush(b, size); };
 // A fallen building lands on what stood at its feet: the ground units, cars and people in its

@@ -23,6 +23,7 @@ import { setArenaSite } from './levels/chicago_arena.js';
 import { carveUniforms, carveCloneMat, carveDepthMat } from './wrestling/carve.js';
 import { originalMatrix, rememberBuilding } from './online/buildings.js';
 import { addRubbleHeap, updateRubbleHeaps, stageRubbleHeaps, addRuinCap } from './rubbleHeap.js';
+import { emitGrit, tickGrit, resetGrit, stageGrit } from './grit.js';
 import { trimClips, hideBones } from './enemies.js';
 
 // Shared GLTFLoader instance — must be declared early because loadTreeTemplates()
@@ -1273,12 +1274,15 @@ export class Building {
     }
     // A hole where it was hit, as it passes 60 % and 30 % (_damageHole)
     if (world && (halfPct > 0.6 && nowPct <= 0.6 || halfPct > 0.3 && nowPct <= 0.3)) _damageHole(world, this, hitPoint);
+    // ...and below 20 % it is about to go: it sags toward the side that was hit and creaks (_setCritical)
+    if (world && nowPct <= _CRIT_AT && !this._crit) _setCritical(world, this, hitPoint);
     return amount;
   }
 
   collapse(world) {
     if (this.destroyed) return;
     this.destroyed = true;
+    if (this._crit) _clearCritical(this, true);   // (upright again: the fall starts from its own pose)
     // Drop out of the spatial grid so future queries skip us
     if (this._grid) this._grid.remove(this);
     // The fall: the building comes down as sections of its own model (or, past the caps,
@@ -1498,6 +1502,7 @@ function _collapseFx(world, j, level) {
 
   // Dust plume spreading from the base
   world.spawnDustBurst?.(new THREE.Vector3(j.x, 0, j.z), spread, festival ? 5 : (level >= 2 ? 9 : 5));
+  if (!festival) _gritAt(world, j.x, j.h * 0.4, j.z, level >= 2 ? 24 : 10, Math.max(j.w, j.d) * 0.5, 8, [0.12, 0.45], j.color, level >= 2 ? 2 : 0);
   // Lingering smoke column visible from afar
   if (!festival) world.spawnSmokeColumn?.(_fxV.set(j.x, 0, j.z).clone(), j.h);
 }
@@ -1511,6 +1516,7 @@ function _squashFx(world, j, level) {
   if (level >= 0) world.spawnDustBurst?.(new THREE.Vector3(j.x, 0, j.z), Math.max(2.5, big * 0.9 + 1.5), level >= 2 ? 6 : 3);
   if (level < 1) return;
   if (level >= 2) world.spawnSparks(new THREE.Vector3(j.x, j.h * 0.5, j.z), 4);
+  _gritAt(world, j.x, j.h * 0.7, j.z, level >= 2 ? 10 + Math.min(14, Math.round(big)) : 5, big * 0.45, 4 + j.h, [0.08, Math.min(0.3, 0.1 + big * 0.02)], j.color, level >= 2 ? 1 : 0);
   let awayX = j.x - j.kx, awayZ = j.z - j.kz;
   if (!(awayX === awayX)) { awayX = 0; awayZ = 0; }
   const awayL = Math.hypot(awayX, awayZ) || 1;
@@ -1548,6 +1554,17 @@ function _shed(world, b, at, n, ox, oz, size, speed, spread = 0) {
   return n;
 }
 const _shedCol = new THREE.Color();
+/** Grit (grit.js) and glass (the shared glowing particles, world.spawnGlass) off a break: n grit
+ *  shards round `at` within `spread`, `glass` glints from the facade. color: the stone. */
+const _gV = new THREE.Vector3();
+function _gritAt(world, x, y, z, n, spread, speed, size, color, glass = 0, dir = null) {
+  if (!world.scene) return;
+  emitGrit(world.scene, _gV.set(x, y, z), n, { spread, speed: [speed * 0.3, speed], up: [-0.5, speed * 0.6], size, color, dir });
+  for (let k = 0; k < glass; k++) {
+    const a = rand(0, Math.PI * 2);
+    world.spawnGlass?.(new THREE.Vector3(x + Math.cos(a) * spread, y + rand(-0.5, 1.5), z + Math.sin(a) * spread), 5);
+  }
+}
 
 /** Throw n chunks of the building j (a collapse job: x, z, w, d, h, color, tint, fest) from
  *  heights y0..y1, up at about `up` u/s and away along (ax, az). A chunk's size follows the
@@ -1837,7 +1854,7 @@ function _coreRows(outA, outB, lo, hi, fine = false) {
   return out;
 }
 /** Falls in progress: { all, pieces (in bands), meshes (band meshes in the scene), bands (most in one fall), blocks } (tests). */
-export function getFallStats() { return { all: _falls.length, squashing: _falls.filter((f) => f.squash).length, ruins: _falls.filter((f) => f.ruin).length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, scorched: _scorch ? _scorch.im.count - _scorch.free.length : 0, baking: _bakes.length, fading: _wrecks.filter((w) => w.fade >= 0).length, damaged: _dmgs.length, holes: _dmgs.reduce((n, d) => n + d.holes.length, 0), dmgMeshes: _dmgMeshes, dmgFill: _dmgs.reduce((n, d) => n + d.fill.length, 0), fires: _fires.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
+export function getFallStats() { return { critical: _crits.length, all: _falls.length, squashing: _falls.filter((f) => f.squash).length, ruins: _falls.filter((f) => f.ruin).length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, scorched: _scorch ? _scorch.im.count - _scorch.free.length : 0, baking: _bakes.length, fading: _wrecks.filter((w) => w.fade >= 0).length, damaged: _dmgs.length, holes: _dmgs.reduce((n, d) => n + d.holes.length, 0), dmgMeshes: _dmgMeshes, dmgFill: _dmgs.reduce((n, d) => n + d.fill.length, 0), fires: _fires.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
 
 function _startFall(world, b) {
   if (!world.scene || typeof world.time !== 'number' || b.fest || b.isFence || b._wound || !(b.h > 0)) return null;
@@ -1967,6 +1984,7 @@ function _fallStage(world, f, i) {
     for (let j = 0; j < k; j++) pts.push(new THREE.Vector3(f.x + f.ax * (e + len * (j + 0.5) / k), 0, f.z + f.az * (e + len * (j + 0.5) / k)));
     for (const p of pts) {
       world.spawnDustBurst?.(p.clone(), wide * 0.9 + 4, busy ? 4 : 7);
+      _gritAt(world, p.x, 1.5, p.z, busy ? 8 : 20, wide * 0.5, 7, [0.15, 0.5], f.color, busy ? 0 : 1, { x: f.ax * 0.4, z: f.az * 0.4 });
       if (!busy) world.spawnSparks(p.clone().setY(2), 6);
     }
     const mid = pts[pts.length >> 1];
@@ -2004,6 +2022,9 @@ function _fallStage(world, f, i) {
   const room = typeof world.debrisRoom === 'function' ? world.debrisRoom(chunks) : chunks;
   if (Number.isFinite(room)) chunks = room;
   _throwChunks(world, f, chunks, pileTop, pileTop + Math.max(3, f.h / f.n * 0.6), 9 + f.size * 10, f.ax, f.az, 1.5);
+  // Grit raining from the crush line, glass bursting from the storeys above it
+  _gritAt(world, f.x, pileTop + 0.6, f.z, (busy ? 8 : 18) + Math.round(f.size * 34), Math.max(f.w, f.d) * 0.5, 4 + f.size * 7,
+    [0.12, 0.22 + f.size * 0.4], f.color, busy ? 1 : 2 + Math.round(f.size * 3));
   if (!busy) {
     world.spawnSparks(new THREE.Vector3(f.x + rand(-f.w, f.w) * 0.4, pileTop + 2, f.z + rand(-f.d, f.d) * 0.4), 6 + Math.round(f.size * 8));
     world.spawnSmoke?.(new THREE.Vector3(f.x + rand(-f.w, f.w) * 0.3, pileTop + f.h / f.n * 0.5, f.z + rand(-f.d, f.d) * 0.3), 1.4 + f.size * 1.6);
@@ -2310,6 +2331,7 @@ function _damageHole(world, b, hit) {
   hole.ox = onX ? sign : 0; hole.oz = onX ? 0 : sign;
   _shed(world, b, mouth, isMobile ? 3 : 6 + Math.floor(rand(0, 3)), hole.ox, hole.oz, [0.6, Math.min(2.4, 0.9 + hh * 0.4)], 11, Math.min(half, hh) * 0.8);
   world.spawnDustBurst?.(mouth.clone(), Math.max(half, hh) * 0.9, isMobile ? 2 : 4);
+  _gritAt(world, mouth.x, mouth.y, mouth.z, 14, Math.min(half, hh) * 0.6, 7, [0.08, 0.28], _tintOf(b), 1, { x: hole.ox, z: hole.oz });
   if (_crushNow || Math.random() < 0.4) _addFire(world, mouth.x, cy - hh * 0.7, mouth.z, THREE.MathUtils.clamp(hh * 0.8, 1.2, 3.2), rand(9, 15), d);
 }
 /** b is no longer drawn as a damaged building (it fell, was torn, or made room): its copies
@@ -2336,6 +2358,82 @@ function _updateDamage(world, now) {
     // (and a hole keeps crumbling: a piece off its lip now and then)
     const c = d.holes[Math.floor(Math.random() * d.holes.length)];
     if (c && c.mouth && Math.random() < 0.45) _shed(world, d.b, _fV.copy(c.mouth).setY(c.cy - c.hh * rand(0.5, 1)), 1, c.ox, c.oz, [0.3, 0.8], 2.2, c.half * 0.7);
+  }
+}
+
+// ---- About to go (docs/destruction-plan.md 1.1). Below _CRIT_AT of its health a building
+// shows that one more blow will bring it down: it sags a few degrees toward the side it was hit
+// from, pivoting on that side's foot, settles a little and sways; dust trickles from its upper
+// floors on that side, a piece falls now and then, and it creaks (world.onBuildingCritical).
+// On its instance matrices (or on its damaged copies' object matrices), no draws of its own; a
+// few at once, the one farthest from the kaiju made still again for room. Upright again the
+// moment it falls.
+const _CRIT_AT = 0.2;
+const _CRIT_MAX = isMobile ? 8 : 24;
+const _crits = [];   // { b, t0, ax, az, px, pz, ang, slots, dripT, creakT }
+function _setCritical(world, b, hit) {
+  if (!world.scene || typeof world.time !== 'number' || b.destroyed || b._crit || b.fest || b.isFence || b.isBridge || b._wound || !(b.h >= 2.5)) return;
+  const slots = (b._glbSlots || []).map((s) => { const m0 = new THREE.Matrix4(); originalMatrix(b, s.im, s.idx, m0); return { im: s.im, idx: s.idx, m0 }; });
+  if (!slots.length) return;
+  if (_crits.length >= _CRIT_MAX) {
+    // (room: the one farthest from the kaiju stands still again)
+    const kp = world.kaijuPos;
+    let far = 0, best = -1;
+    if (kp) _crits.forEach((c, i) => { const r = (c.b.x - kp.x) ** 2 + (c.b.z - kp.z) ** 2; if (r > best) { best = r; far = i; } });
+    _clearCritical(_crits[far].b, true);
+  }
+  const x = b.group.position.x, z = b.group.position.z;
+  let dx = hit ? hit.x - x : 0, dz = hit ? hit.z - z : 0;
+  const kp = world.kaijuPos;
+  if (Math.abs(dx) + Math.abs(dz) < 0.3 && kp) { dx = kp.x - x; dz = kp.z - z; }
+  const dl = Math.hypot(dx, dz);
+  if (dl < 1e-3) { const a = rand(0, Math.PI * 2); dx = Math.cos(a); dz = Math.sin(a); } else { dx /= dl; dz /= dl; }
+  // (the pivot: the foot of the wall on the hit side; a tall one leans less but its top travels further)
+  const half = Math.abs(dx) * b.w / 2 + Math.abs(dz) * b.d / 2;
+  const c = { b, t0: world.time, ax: dx, az: dz, px: x + dx * half, pz: z + dz * half, ang: THREE.MathUtils.clamp(1.3 / b.h, 0.018, 0.07) * rand(0.8, 1.15),
+    slots, dripT: world.time + rand(0.2, 0.5), creakT: world.time + rand(0.05, 0.3), phase: rand(0, 6.28), world };
+  b._crit = c;
+  _crits.push(c);
+}
+function _critMatrix(c, k, out) {
+  _fQ.setFromAxisAngle(_fAx.set(c.az, 0, -c.ax), c.ang * k);
+  out.makeTranslation(c.px, -Math.min(0.25, c.b.h * 0.01) * k, c.pz).multiply(_fM2.makeRotationFromQuaternion(_fQ)).multiply(_fM2.makeTranslation(-c.px, 0, -c.pz));
+  return out;
+}
+function _applyCrit(c, M) {
+  const d = c.b._dmg;
+  if (d) { for (const im of d.meshes) { im.matrix.copy(M); im.matrixWorld.copy(M); } return; }
+  for (const s of c.slots) { s.im.setMatrixAt(s.idx, _fM2.multiplyMatrices(M, s.m0)); s.im.instanceMatrix.needsUpdate = true; }
+}
+/** b stands still again (it fell, or made room); restore: upright, where it was. */
+function _clearCritical(b, restore) {
+  const c = b._crit;
+  if (!c) return;
+  b._crit = null;
+  const i = _crits.indexOf(c);
+  if (i >= 0) _crits.splice(i, 1);
+  if (!restore) return;
+  const d = b._dmg;
+  if (d) for (const im of d.meshes) { im.matrix.identity(); im.matrixWorld.identity(); }
+  else for (const s of c.slots) { s.im.setMatrixAt(s.idx, s.m0); s.im.instanceMatrix.needsUpdate = true; }
+}
+function _updateCriticals(world, now) {
+  for (let i = _crits.length - 1; i >= 0; i--) {
+    const c = _crits[i], b = c.b;
+    if (b.destroyed) { _clearCritical(b, false); continue; }
+    // (it gives over a second and a half, then sways a little, as if each gust could finish it)
+    const g = Math.min(1, Math.max(0, now - c.t0) / 1.6), k = g * g * (3 - 2 * g) * (1 + 0.12 * Math.sin(now * 1.9 + c.phase));
+    _applyCrit(c, _critMatrix(c, k, _fM));
+    if (now >= c.dripT && _falls.length <= 20) {
+      c.dripT = now + rand(0.7, 1.4) * (_crits.length > 8 ? 1.8 : 1);
+      // Dust and a piece off the upper floors of the side it leans to
+      const y = b.h * rand(0.55, 0.95), along = rand(-0.4, 0.4), half = Math.abs(c.ax) * b.w / 2 + Math.abs(c.az) * b.d / 2 + 0.3;
+      const at = _fV.set(b.x + c.ax * half - c.az * along * b.w, y, b.z + c.az * half + c.ax * along * b.d);
+      world.spawnSmoke?.(at.clone(), 0.45 + Math.min(1, b.h * 0.02));
+      if (Math.random() < 0.6) _shed(world, b, at, 1, c.ax, c.az, [0.3, Math.min(1.4, 0.4 + b.h * 0.02)], 2.5, 0.5);
+      _gritAt(world, at.x, at.y, at.z, 4, 0.8, 1.5, [0.06, 0.16], _tintOf(b), 0, { x: c.ax * 0.5, z: c.az * 0.5 });
+    }
+    if (now >= c.creakT) { c.creakT = now + rand(1.6, 3.2); world.onBuildingCritical?.(b, Math.min(1, (b.h + Math.max(b.w, b.d)) / 110)); }
   }
 }
 
@@ -2747,6 +2845,8 @@ function _updateFalls(world) {
     if (f.done) { _falls[i] = _falls[_falls.length - 1]; _falls.pop(); }
   }
   _runBakes();
+  _updateCriticals(world, now);
+  tickGrit(now);
   updateRubbleHeaps(now);
   _updateWrecks(now);
   _updateDamage(world, now);
@@ -2759,6 +2859,8 @@ function _resetFalls() {
   _bakes.length = 0;
   while (_dmgs.length) _dropDamage(_dmgs[0].b, false);
   _falls.length = 0; _fallMeshes = 0; _dmgMeshes = 0; _squashN = 0;
+  for (const c of _crits.splice(0)) c.b._crit = null;
+  resetGrit();
   for (const rec of _wrecks) _dropWreck(rec);
   _wrecks.length = 0; _dropCores(); _dropFires(); _dropScorch();
   for (const m of _wreckMats.values()) m.dispose();
@@ -3240,12 +3342,12 @@ export function stageDestruction(stage, scene = null, buildings = null) {
     ims.push(_boxRubble.im);
   }
   const unstage = scene && buildings ? _stageFalls(stage, scene, buildings) : null;
-  const unheap = stageRubbleHeaps(stage);
+  const unheap = stageRubbleHeaps(stage), ungrit = stageGrit(stage);
   return {
     debris, cars,
     release() {
       if (unstage) unstage();
-      unheap();
+      unheap(); ungrit();
       for (const d of debris) if (d.parent) d.parent.remove(d);
       // Off the stage with nothing in them: the first real piece re-adds each to the scene
       for (const im of ims) { im.count = 0; if (im.parent) im.parent.remove(im); }
