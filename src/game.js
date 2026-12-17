@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.88', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.89', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -6923,6 +6923,28 @@ function _disposeDebris(d) {
   });
 }
 
+let _debrisFrame = 0;
+const _dwN = new THREE.Vector3();
+function _debrisWall(d, u) {
+  const p = d.position, r = 0.25;
+  world.buildingGrid.forEachNear(p.x, p.z, 12, (b) => {
+    if (b.destroyed || p.y > b.h || b.fest || b.isFence) return;
+    const ox = p.x, oz = p.z;
+    if (b.obb) { const t = obbTouch(p, r, b); if (!t) return; obbPush(p, r, b, t); }
+    else {
+      const px = b.w / 2 + r - Math.abs(p.x - b.x), pz = b.d / 2 + r - Math.abs(p.z - b.z);
+      if (px <= 0 || pz <= 0) return;
+      if (px < pz) p.x += Math.sign(p.x - b.x || 1) * px; else p.z += Math.sign(p.z - b.z || 1) * pz;
+    }
+    // (out along the wall's normal: what was flying into it comes back off it, slower)
+    _dwN.set(p.x - ox, 0, p.z - oz);
+    const nl = _dwN.length();
+    if (nl < 1e-5) return;
+    _dwN.multiplyScalar(1 / nl);
+    const vn = u.vel.x * _dwN.x + u.vel.z * _dwN.z;
+    if (vn < 0) { u.vel.x -= 1.35 * vn * _dwN.x; u.vel.z -= 1.35 * vn * _dwN.z; u.vel.x *= 0.7; u.vel.z *= 0.7; u.angVel.multiplyScalar(0.7); }
+  });
+}
 function updateWorldEffects(dt) {
   world._fxSpawned = 0;
   world._dbSpawned = 0;
@@ -6946,6 +6968,7 @@ function updateWorldEffects(dt) {
     world.effects.splice(0, drop);
   }
 
+  _debrisFrame++;
   // Debris physics: falls, bounces with friction and tumbles less each bounce, comes to
   // rest on the street (a slab kicks up a puff of dust when it first lands hard), and
   // shrinks away over its last half-second instead of blinking out
@@ -6959,6 +6982,9 @@ function updateWorldEffects(dt) {
       // (the three angles in one: each one set on its own works out the quaternion again)
       const av = u.angVel, dr = d.rotation;
       dr.set(dr.x + av.x * dt, dr.y + av.y * dt, dr.z + av.z * dt);
+      // A chunk that flies into a standing building bounces off its wall (docs/destruction-plan.md 3.3; every
+      // other frame per chunk, the buildings within a cell or so: a wide one centred far off is missed)
+      if (!u.sunk && d.position.y > 0.3 && ((i + _debrisFrame) & 1) === 0 && world.buildingGrid) _debrisWall(d, u);
     }
     if (u.sunk) {
       if (d.position.y < -5) u.life = 0;

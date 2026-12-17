@@ -1895,7 +1895,7 @@ function _coreRows(outA, outB, lo, hi, fine = false) {
 /** Falls in progress: { all, pieces (in bands), meshes (band meshes in the scene), bands (most in one fall), blocks } (tests). */
 /** b's fall in progress, for tests: { ax, az, topple, crown } or null. */
 export function fallOf(b) { const f = _falls.find((q) => q.b === b && !q.done); return f ? { ax: f.ax, az: f.az, topple: !!f.topple, crown: f.crown || 0 } : null; }
-export function getFallStats() { return { crowns: _falls.filter((f) => f.crown).length, critical: _crits.length, all: _falls.length, squashing: _falls.filter((f) => f.squash).length, ruins: _falls.filter((f) => f.ruin).length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, scorched: _scorch ? _scorch.im.count - _scorch.free.length : 0, baking: _bakes.length, fading: _wrecks.filter((w) => w.fade >= 0).length, damaged: _dmgs.length, holes: _dmgs.reduce((n, d) => n + d.holes.length, 0), dmgMeshes: _dmgMeshes, dmgFill: _dmgs.reduce((n, d) => n + d.fill.length, 0), fires: _fires.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
+export function getFallStats() { return { burning: _burning.length, crowns: _falls.filter((f) => f.crown).length, critical: _crits.length, all: _falls.length, squashing: _falls.filter((f) => f.squash).length, ruins: _falls.filter((f) => f.ruin).length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, scorched: _scorch ? _scorch.im.count - _scorch.free.length : 0, baking: _bakes.length, fading: _wrecks.filter((w) => w.fade >= 0).length, damaged: _dmgs.length, holes: _dmgs.reduce((n, d) => n + d.holes.length, 0), dmgMeshes: _dmgMeshes, dmgFill: _dmgs.reduce((n, d) => n + d.fill.length, 0), fires: _fires.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
 
 function _startFall(world, b) {
   if (!world.scene || typeof world.time !== 'number' || b.fest || b.isFence || b._wound || !(b.h > 0)) return null;
@@ -2410,7 +2410,7 @@ function _damageHole(world, b, hit) {
   _shed(world, b, mouth, isMobile ? 3 : 6 + Math.floor(rand(0, 3)), hole.ox, hole.oz, [0.6, Math.min(2.4, 0.9 + hh * 0.4)], 11, Math.min(half, hh) * 0.8);
   world.spawnDustBurst?.(mouth.clone(), Math.max(half, hh) * 0.9, isMobile ? 2 : 4);
   _gritAt(world, mouth.x, mouth.y, mouth.z, 14, Math.min(half, hh) * 0.6, 7, [0.08, 0.28], _tintOf(b), 1, { x: hole.ox, z: hole.oz });
-  if (_crushNow || Math.random() < 0.4) _addFire(world, mouth.x, cy - hh * 0.7, mouth.z, THREE.MathUtils.clamp(hh * 0.8, 1.2, 3.2), rand(9, 15), d);
+  if (_crushNow || Math.random() < 0.4) { _addFire(world, mouth.x, cy - hh * 0.7, mouth.z, THREE.MathUtils.clamp(hh * 0.8, 1.2, 3.2), rand(9, 15), d); if (Math.random() < 0.5) _ignite(world, b); }
 }
 /** Room for n more meshes of damaged buildings: the one farthest from the kaiju (no kaiju: the oldest) is made
  *  whole again, never a crowned stump (it would grow its crown back). false: there is no room. */
@@ -2525,6 +2525,7 @@ function _crownSnap(world, b) {
   _gritAt(world, x, cut, z, 30, Math.max(b.w, b.d) * 0.5, 8, [0.15, 0.5], f.color, 3);
   for (let k = 0; k < 4; k++) { const a = vrand(0, Math.PI * 2); world.spawnSmoke?.(new THREE.Vector3(x + Math.cos(a) * b.w * 0.55, cut + vrand(0, 2), z + Math.sin(a) * b.d * 0.55), 1.4 + f.size); }
   _addFire(world, x + rand(-0.25, 0.25) * b.w, cut - 1.2, z + rand(-0.25, 0.25) * b.d, THREE.MathUtils.clamp(Math.min(b.w, b.d) * 0.25, 1.5, 3.5), rand(14, 22), d);
+  if (Math.random() < 0.5) _ignite(world, b);   // (b.h is the stump's by the time it burns: see below)
   world.shake(0.6 + f.size * 0.8, 0.5);
   world.onCrownSnap?.(b, f.size);
   return true;
@@ -2557,6 +2558,80 @@ function _updateDamage(world, now) {
   }
 }
 
+// ---- Fire spreads (docs/destruction-plan.md 2.4). A building that catches burns down: a fire on its roof, it
+// loses its health over 20-34 s and falls (or is crushed, a low one) when it runs out, to the credit of whoever
+// set it going. Every few seconds the fire may jump to a neighbour close enough (Far Cry's cell model, on the
+// building grid), never across water. What lights one: a hole that catches, the fire at a crown's break, and the
+// fires on wreckage, next to which a standing building may catch. A few at once; not online.
+const _BURN_MAX = isMobile ? 4 : 12;
+const _burning = [];   // { b, t1, next, dps, fire }
+let _burnLastNow = null;
+// (gen: how many jumps from where it started; a fire jumps at most once, and not past _BURN_GEN: it dies out)
+const _BURN_GEN = 2;
+function _ignite(world, b, gen = 0, force = false) {
+  if (!b || b.destroyed || b._burn || b.fest || b.isFence || b.isBridge || b._wound || !(b.h > 0.5) || _burning.length >= _BURN_MAX
+      || world.noCrownSnap === true || (world.noFireSpread === true && !force) || typeof world.time !== 'number') return false;
+  const now = world.time;
+  // (its flames when there is a fire slot free; it burns all the same when there is not, and takes one later)
+  const fire = _addFire(world, b.x + rand(-0.25, 0.25) * b.w, b.h * 0.92, b.z + rand(-0.25, 0.25) * b.d, THREE.MathUtils.clamp(Math.min(b.w, b.d) * 0.3, 1.2, 3.8), 40);
+  const c = { b, t1: now + rand(20, 34), next: now + rand(3, 6), fire, gen, jumped: false };
+  c.dps = b.hp / (c.t1 - now);
+  b._burn = c;
+  _burning.push(c);
+  world.onBuildingIgnited?.(b);
+  return true;
+}
+/** Set b alight (tests, and the game's own fire sources). */
+export function igniteBuilding(world, b) { return _ignite(world, b, 0, true); }
+function _updateBurning(world, now) {
+  const dt = _burnLastNow === null ? 0 : Math.min(0.1, Math.max(0, now - _burnLastNow));
+  _burnLastNow = now;
+  for (let i = _burning.length - 1; i >= 0; i--) {
+    const c = _burning[i], b = c.b;
+    if (b.destroyed) { _burning.splice(i, 1); b._burn = null; if (c.fire) c.fire.t1 = Math.min(c.fire.t1, now + 3); continue; }
+    // (its fire stays on what is left of its roof)
+    if (!c.fire && now >= c.next - 2) c.fire = _addFire(world, b.x, b.h * 0.92, b.z, THREE.MathUtils.clamp(Math.min(b.w, b.d) * 0.3, 1.2, 3.8), 40);
+    if (c.fire) { c.fire.y = b.h * 0.92; if (c.fire.t1 < now + 1) c.fire.t1 = now + 5; }
+    if (dt > 0) b.damage(c.dps * dt * BUILDING_TOUGHNESS, null, world);
+    if (b.destroyed) continue;
+    if (now >= c.next && !c.jumped && c.gen < _BURN_GEN && world.noFireSpread !== true) {
+      c.next = now + rand(3.5, 6.5) * (_burning.length > 6 ? 1.5 : 1);
+      const grid = b._grid || world.buildingGrid;
+      if (grid && typeof grid.forEachNear === 'function' && Math.random() < 0.4) {
+        // (the nearest neighbour whose wall is within 6 u of its own, not across water)
+        let best = null, bd = Infinity;
+        grid.forEachNear(b.x, b.z, Math.max(b.w, b.d) * 0.5 + 18, (n) => {
+          if (n === b || n.destroyed || n._burn || n.fest || n.isBridge) return;
+          const gx = Math.max(0, Math.abs(n.x - b.x) - (n.w + b.w) / 2), gz = Math.max(0, Math.abs(n.z - b.z) - (n.d + b.d) / 2), gap = Math.hypot(gx, gz);
+          if (gap > 6 || gap >= bd) return;
+          if (world.isWater && world.isWater((n.x + b.x) / 2, (n.z + b.z) / 2)) return;
+          best = n; bd = gap;
+        });
+        if (best && _ignite(world, best, c.gen + 1)) c.jumped = true;
+      }
+    }
+  }
+}
+/** Fires on wreckage now and then set the building next to them alight. */
+function _wreckFiresSpread(world, now) {
+  if (!_fires.length || _burning.length >= _BURN_MAX || world.noFireSpread === true) return;
+  if (now < (_wreckFiresSpread.t || 0)) return;
+  _wreckFiresSpread.t = now + 2.5;
+  for (const fr of _fires) {
+    if (fr.owner || fr.burnTried || Math.random() > 0.3) continue;
+    fr.burnTried = true;
+    const grid = world.buildingGrid;
+    if (!grid || typeof grid.forEachNear !== 'function') return;
+    let best = null, bd = Infinity;
+    grid.forEachNear(fr.x, fr.z, 20, (n) => {
+      if (n.destroyed || n._burn || n.fest || n.isBridge) return;
+      const gx = Math.max(0, Math.abs(n.x - fr.x) - n.w / 2), gz = Math.max(0, Math.abs(n.z - fr.z) - n.d / 2), gap = Math.hypot(gx, gz);
+      if (gap < 5 && gap < bd) { best = n; bd = gap; }
+    });
+    if (best) _ignite(world, best, 1);
+  }
+}
+
 // ---- About to go (docs/destruction-plan.md 1.1). Below _CRIT_AT of its health a building
 // shows that one more blow will bring it down: it sags a few degrees toward the side it was hit
 // from, pivoting on that side's foot, settles a little and sways; dust trickles from its upper
@@ -2581,9 +2656,9 @@ function _setCritical(world, b, hit) {
   const x = b.group.position.x, z = b.group.position.z;
   let dx = hit ? hit.x - x : 0, dz = hit ? hit.z - z : 0;
   const kp = world.kaijuPos;
-  if (Math.abs(dx) + Math.abs(dz) < 0.3 && kp) { dx = kp.x - x; dz = kp.z - z; }
+  if (Math.abs(dx) + Math.abs(dz) < 0.3 && kp && Number.isFinite(kp.x) && Number.isFinite(kp.z)) { dx = kp.x - x; dz = kp.z - z; }
   const dl = Math.hypot(dx, dz);
-  if (dl < 1e-3) { const a = rand(0, Math.PI * 2); dx = Math.cos(a); dz = Math.sin(a); } else { dx /= dl; dz /= dl; }
+  if (!(dl >= 1e-3)) { const a = rand(0, Math.PI * 2); dx = Math.cos(a); dz = Math.sin(a); } else { dx /= dl; dz /= dl; }
   // (the pivot: the foot of the wall on the hit side; a tall one leans less but its top travels further)
   const half = Math.abs(dx) * b.w / 2 + Math.abs(dz) * b.d / 2;
   const c = { b, t0: world.time, ax: dx, az: dz, px: x + dx * half, pz: z + dz * half, ang: THREE.MathUtils.clamp(1.3 / b.h, 0.018, 0.07) * rand(0.8, 1.15),
@@ -3052,6 +3127,8 @@ function _updateFalls(world) {
   }
   _runBakes();
   _updateCriticals(world, now);
+  _updateBurning(world, now);
+  _wreckFiresSpread(world, now);
   tickGrit(now);
   updateRubbleHeaps(now);
   _updateWrecks(now);
@@ -3066,6 +3143,8 @@ function _resetFalls() {
   while (_dmgs.length) _dropDamage(_dmgs[0].b, false);
   _falls.length = 0; _fallMeshes = 0; _dmgMeshes = 0; _squashN = 0;
   for (const c of _crits.splice(0)) c.b._crit = null;
+  for (const c of _burning.splice(0)) c.b._burn = null;
+  _burnLastNow = null;
   resetGrit();
   for (const rec of _wrecks) _dropWreck(rec);
   _wrecks.length = 0; _dropCores(); _dropFires(); _dropScorch();

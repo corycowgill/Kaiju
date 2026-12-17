@@ -200,7 +200,9 @@ const effects = await imp('effects.js');
 const KP = await imp('kaijuPowers.js');
 
 const scene = new THREE.Scene();
-const world = new Proxy({ scene, enemies: [], effects: [], shells: [], debris: [], time: 0 },
+// (noFireSpread: fires do not set buildings alight on their own here, or a building lit by one step's wreckage
+// would come down in the middle of another's; the fire step turns it on)
+const world = new Proxy({ scene, enemies: [], effects: [], shells: [], debris: [], time: 0, noFireSpread: true },
   { get: (t, k) => (k in t ? t[k] : noop) });
 await step('vfx.init', () => { vfx.init(scene); vfx.registerAllBuilders(effects); });
 for (const role of ['infantry','tank','helicopter']) await step(`first-person ${role} asset`, async () => {
@@ -1497,6 +1499,27 @@ await step('crown', () => {
   else if (fu.ax < 0.9) fail(`crown: the undercut tower falls toward ${fu.ax.toFixed(2)}, ${fu.az.toFixed(2)}, not the side it was hit from (+x)`);
   settle(9);
   summary += `crown: ${h0.toFixed(0)} u -> ${t.h.toFixed(0)} u stump; undercut falls toward the blows; `;
+});
+
+// Fire spreads (docs/destruction-plan.md 2.4): a building set alight burns down within its time, may set its
+// close neighbours going, never more than the cap at once, and none burn once the fire has nothing left
+await step('fire', () => {
+  const B = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && !b.fest && !b.isFence && b.h >= 3 && b._glbSlots?.length);
+  const b = B[Math.floor(B.length * 0.6)];
+  if (!b) return;
+  const d0 = B.filter((q) => q.destroyed).length;
+  delete world.noFireSpread;   // (spreading, for this step only: see the top)
+  if (!city.igniteBuilding(world, b)) { fail('fire: a building would not catch'); world.noFireSpread = true; return; }
+  let most = 0;
+  for (let k = 0; k < 400; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); most = Math.max(most, city.getFallStats().burning); }
+  if (!b.destroyed) fail(`fire: a building set alight still stands after 40 s (${b.hp.toFixed(0)} of ${b.maxHp} left)`);
+  if (most > (device === 'desktop' ? 12 : 4)) fail(`fire: ${most} buildings burning at once (over the cap)`);
+  for (let k = 0; k < 900 && city.getFallStats().burning; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
+  if (city.getFallStats().burning) fail(`fire: ${city.getFallStats().burning} buildings still burning 130 s on`);
+  for (let k = 0; k < 200 && city.getFallStats().all; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }   // (the last one's fall)
+  for (let k = 0; k < 4000 && city.getFallStats().baking; k++) for (const a of res.cityAnimators) a.update(0, world.time);
+  world.noFireSpread = true;
+  summary += `fire: burnt down, ${B.filter((q) => q.destroyed).length - d0 - 1} neighbours caught, ${most} at most; `;
 });
 
 // Squash: low buildings (houses, shops: under 5 u, most of every city) used to vanish in a
