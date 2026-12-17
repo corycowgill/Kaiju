@@ -73,6 +73,17 @@ What we already do well, measured against those lessons:
 | Set pieces | GigaBash | None | **Medium**: no gas stations, substations, fuel tanks, water mains |
 | Determinism | Teardown | Each client rolls its own dice (topple, lean, blocks); online skips crush | **Small**: seeded per building would make online, replays and perf diffs agree |
 
+## Status (v1.29.90)
+
+Done: 1.1 About to go, 1.2 Grit and glass, 1.3 Dust settles, 1.4 Sound layers, 1.5 Seeded falls,
+2.1 Collapse follows the damage (crown snap, base kick), 2.2 Debris that hits, 2.3 Standing stumps,
+2.4 Fire spreads, 3.2 Set pieces (generic: plants and fuel sites, gas and water mains; per-city
+hand-placed ones still to come), 3.3 Debris meets walls.
+
+Open: 3.1 Throw the rubble (needs its own controls and tutorial design), 3.4 Real-device budget
+pass (needs a phone and a real GPU; headless, the destruction systems cost 0.1 ms a frame at p50
+and at most ~6 ms in a 66-building cascade, measured in Node).
+
 ## 3. The plan
 
 Ordered by reward for the work. S = one short session, M = a full session, L = more than one.

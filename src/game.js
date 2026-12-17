@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.89', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.90', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -1221,6 +1221,8 @@ const world = {
   spawnDustBurst: function (pos, r, n = 8) { if (this._fxRoom()) this.effects.push(makeDustBurst(this, pos, r, n)); },
   // Glass glinting off a breaking facade (the shared glowing particles: one draw for all of them)
   spawnGlass: function (pos, n = 5) { vfx.emitParticles(this, pos, Math.max(1, Math.round(n * (QUALITY_PROFILE.particleMul || 1))), { speed: [2, 8], up: [-1, 5], gravity: 24, life: [0.6, 1.3], size: 0.09, color: 0xd6f0ff, hdr: 1.6 }); },
+  // A burst water main's spray (city.js set pieces): the shared particles, pale and soft
+  spawnWater: function (pos, n = 10) { vfx.emitParticles(this, pos, Math.max(2, Math.round(n * (QUALITY_PROFILE.particleMul || 1))), { speed: [0.6, 2.4], up: [13, 20], gravity: 22, life: [0.8, 1.4], size: 0.24, color: 0xdff2ff, hdr: 0.9 }); },
   // The pale haze a big collapse leaves over the street (vfx.js dustHaze: nothing when over its cap)
   spawnDustHaze: function (pos, r, life = 8) { if (this._fxRoom()) { const e = vfx.spawn('dustHaze', { world: this, pos, args: [r, life] }); if (e) this.effects.push(e); } },
   spawnSmokeColumn: function (pos, height) { if (this._fxRoom()) this.effects.push(makeSmokeColumn(this, pos, height)); },
@@ -5025,6 +5027,16 @@ world.onCrownSnap = (b, size) => {
   addScore(base); addRage(4); bumpCombo();
   toastMini(`TOPPED · +${Math.floor(base * comboMult())}`, 'good');
   if (size >= 0.45 && world.time - _bigFallAt > 2.5) { _bigFallAt = world.time; slowMo(0.5, 0.35); }
+};
+// What a fall breaks under the street (city.js set pieces): a plant's or a gas main's blast hurts what is
+// round it, to the credit of whoever felled the building; a water main just sprays
+world.onSetPiece = (kind, b, x, z, r) => {
+  if (state.gameOver || onlineSession || !state.kaiju) return;
+  if (kind === 'water') { audio.waterSplash?.(1.2, 'collapse'); return; }
+  const other = b && b._fellBy && b._fellBy !== 'player' ? b._fellBy : null;
+  audio.explosion(kind === 'plant' ? 3 : 1.6);
+  damageInRadius(new THREE.Vector3(x, 0, z), r, kind === 'plant' ? 160 : 60, false, false, 'aoe', other);
+  if (!other) toastMini(kind === 'plant' ? 'PLANT GOES UP' : 'GAS MAIN', 'good');
 };
 // A building about to go creaks (city.js _setCritical), quieter the farther it is from the kaiju
 world.onBuildingCritical = (b, size) => {

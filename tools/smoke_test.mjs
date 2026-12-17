@@ -1522,6 +1522,21 @@ await step('fire', () => {
   summary += `fire: burnt down, ${B.filter((q) => q.destroyed).length - d0 - 1} neighbours caught, ${most} at most; `;
 });
 
+// Set pieces (docs/destruction-plan.md 3.2): a power plant that comes down goes up a moment later
+await step('setpieces', () => {
+  const plant = ((res && res.buildings) || []).find((b) => !b.destroyed && /power|plant|thermal|substation|refiner|fuel|gas_station|depot|generator/i.test(String(b.glbUrl || '') + ' ' + String(b.landmarkId || '')));
+  if (!plant) { summary += 'set pieces: no plant; '; return; }
+  const calls = [];
+  world.onSetPiece = (kind, b, x, z, r) => { calls.push(kind); if (![x, z, r].every(Number.isFinite)) fail('setpieces: a blast with no place'); };
+  plant.collapse(world);
+  for (let k = 0; k < 30; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
+  if (!calls.includes('plant')) fail(`setpieces: ${plant.glbUrl || plant.landmarkId} came down and did not go up`);
+  for (let k = 0; k < 150 && city.getFallStats().mains + city.getFallStats().all; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
+  if (city.getFallStats().mains) fail(`setpieces: ${city.getFallStats().mains} still waiting 18 s on`);
+  delete world.onSetPiece;
+  summary += `set pieces: ${calls.join('+')}; `;
+});
+
 // Squash: low buildings (houses, shops: under 5 u, most of every city) used to vanish in a
 // fireball. Now each is crushed where it stands on its own instance matrices (no meshes added,
 // so a stomp can flatten a street) and stays lying flattened; a show its own size is queued.

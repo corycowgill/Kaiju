@@ -1401,6 +1401,7 @@ export class Building {
       addRubbleHeap(world.scene, this.group.position.x, this.group.position.z, this.w, this.d, this.h, _tintOf(this),
         typeof world.time === 'number' ? world.time : 0, fall ? fall.T * 0.9 + 0.25 : 0.4);
     }
+    if (world) _setPieces(world, this);
     if (world) {
       if (fall && !fall.squash) _fallBegin(world, fall);   // (its effects come in stages, as each section goes)
       else {
@@ -1895,7 +1896,7 @@ function _coreRows(outA, outB, lo, hi, fine = false) {
 /** Falls in progress: { all, pieces (in bands), meshes (band meshes in the scene), bands (most in one fall), blocks } (tests). */
 /** b's fall in progress, for tests: { ax, az, topple, crown } or null. */
 export function fallOf(b) { const f = _falls.find((q) => q.b === b && !q.done); return f ? { ax: f.ax, az: f.az, topple: !!f.topple, crown: f.crown || 0 } : null; }
-export function getFallStats() { return { burning: _burning.length, crowns: _falls.filter((f) => f.crown).length, critical: _crits.length, all: _falls.length, squashing: _falls.filter((f) => f.squash).length, ruins: _falls.filter((f) => f.ruin).length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, scorched: _scorch ? _scorch.im.count - _scorch.free.length : 0, baking: _bakes.length, fading: _wrecks.filter((w) => w.fade >= 0).length, damaged: _dmgs.length, holes: _dmgs.reduce((n, d) => n + d.holes.length, 0), dmgMeshes: _dmgMeshes, dmgFill: _dmgs.reduce((n, d) => n + d.fill.length, 0), fires: _fires.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
+export function getFallStats() { return { mains: _mains.length, burning: _burning.length, crowns: _falls.filter((f) => f.crown).length, critical: _crits.length, all: _falls.length, squashing: _falls.filter((f) => f.squash).length, ruins: _falls.filter((f) => f.ruin).length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, scorched: _scorch ? _scorch.im.count - _scorch.free.length : 0, baking: _bakes.length, fading: _wrecks.filter((w) => w.fade >= 0).length, damaged: _dmgs.length, holes: _dmgs.reduce((n, d) => n + d.holes.length, 0), dmgMeshes: _dmgMeshes, dmgFill: _dmgs.reduce((n, d) => n + d.fill.length, 0), fires: _fires.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
 
 function _startFall(world, b) {
   if (!world.scene || typeof world.time !== 'number' || b.fest || b.isFence || b._wound || !(b.h > 0)) return null;
@@ -2558,6 +2559,64 @@ function _updateDamage(world, now) {
   }
 }
 
+// ---- Set pieces (docs/destruction-plan.md 3.2): what a fall breaks under the street. A power plant or a fuel
+// site that comes down goes up a moment later in a blast of its own that hurts everything round it and sets its
+// neighbours alight; any collapse may rupture a gas main (a fireball, then a burning pillar by the lot that may
+// light the next building) or burst a water main (a white geyser over the street for a few seconds). Each from
+// the building's own dice; the game deals the blast's damage (world.onSetPiece). Not online.
+const _PLANT_RE = /power|plant|thermal|substation|refiner|fuel|gas_station|depot|generator/i;
+const _mains = [];   // { kind, x, z, at, until, b, r }
+function _setPieces(world, b) {
+  if (world.noCrownSnap === true || typeof world.time !== 'number' || b.fest || b.isFence || b.isBridge) return;
+  const now = world.time, x = b.group.position.x, z = b.group.position.z, big = Math.max(b.w, b.d);
+  if (_PLANT_RE.test(String(b.glbUrl || '') + ' ' + String(b.landmarkId || ''))) {
+    _mains.push({ kind: 'plant', x, z, at: now + rand(0.6, 1.1), b, r: Math.max(26, big * 1.4) });
+    return;
+  }
+  const low = b.h < _SQUASH_H, roll = _rnd();
+  // (a side of the lot, on the street)
+  const a = rand(0, Math.PI * 2), sx = x + Math.cos(a) * (b.w / 2 + 2.5), sz = z + Math.sin(a) * (b.d / 2 + 2.5);
+  if (world.isWater && world.isWater(sx, sz)) return;
+  if (roll < (low ? 0.03 : 0.06)) _mains.push({ kind: 'gas', x: sx, z: sz, at: now + rand(1.0, 2.4), b, r: 12 });
+  else if (roll < (low ? 0.06 : 0.12)) _mains.push({ kind: 'water', x: sx, z: sz, at: now + rand(0.4, 1.2), until: 0, b });
+}
+function _updateMains(world, now) {
+  for (let i = _mains.length - 1; i >= 0; i--) {
+    const m = _mains[i];
+    if (now < m.at) continue;
+    if (m.kind === 'water') {
+      if (!m.until) { m.until = now + rand(5, 8); world.onSetPiece?.('water', m.b, m.x, m.z, 0); }
+      if (now >= m.until) { _mains.splice(i, 1); continue; }
+      // (a spray a few times a second: the shared glowing particles, pale)
+      if (now >= (m.next || 0)) { m.next = now + 0.12; world.spawnWater?.(new THREE.Vector3(m.x, 0.4, m.z), 10); }
+      continue;
+    }
+    _mains.splice(i, 1);
+    const at = new THREE.Vector3(m.x, 1.5, m.z);
+    if (m.kind === 'plant') {
+      world.spawnExplosion(at.clone().setY(6), 3.4);
+      world.spawnExplosion(at.clone().add(new THREE.Vector3(vrand(-6, 6), 3, vrand(-6, 6))), 2.2);
+      world.spawnShockwave(at.clone().setY(0), 0xffaa55, m.r * 1.6);
+      world.spawnDustHaze?.(at.clone().setY(0), m.r, 9);
+      world.spawnSparks?.(at.clone().setY(4), 24);
+      world.shake(1.4, 0.8);
+    } else {
+      world.spawnExplosion(at.clone(), 1.5);
+      _addFire(world, m.x, 0.2, m.z, 3.2, rand(10, 16));
+      world.shake(0.5, 0.35);
+    }
+    world.onSetPiece?.(m.kind, m.b, m.x, m.z, m.r);
+    // (what is next to it catches)
+    const grid = m.b._grid || world.buildingGrid;
+    if (grid && typeof grid.forEachNear === 'function') {
+      const near = [];
+      grid.forEachNear(m.x, m.z, m.r, (n) => { if (!n.destroyed && Math.hypot(n.x - m.x, n.z - m.z) < m.r) near.push(n); });
+      near.sort((p, q) => Math.hypot(p.x - m.x, p.z - m.z) - Math.hypot(q.x - m.x, q.z - m.z));
+      for (const n of near.slice(0, m.kind === 'plant' ? 3 : 1)) _ignite(world, n, 1);
+    }
+  }
+}
+
 // ---- Fire spreads (docs/destruction-plan.md 2.4). A building that catches burns down: a fire on its roof, it
 // loses its health over 20-34 s and falls (or is crushed, a low one) when it runs out, to the credit of whoever
 // set it going. Every few seconds the fire may jump to a neighbour close enough (Far Cry's cell model, on the
@@ -3128,6 +3187,7 @@ function _updateFalls(world) {
   _runBakes();
   _updateCriticals(world, now);
   _updateBurning(world, now);
+  _updateMains(world, now);
   _wreckFiresSpread(world, now);
   tickGrit(now);
   updateRubbleHeaps(now);
@@ -3144,6 +3204,7 @@ function _resetFalls() {
   _falls.length = 0; _fallMeshes = 0; _dmgMeshes = 0; _squashN = 0;
   for (const c of _crits.splice(0)) c.b._crit = null;
   for (const c of _burning.splice(0)) c.b._burn = null;
+  _mains.length = 0;
   _burnLastNow = null;
   resetGrit();
   for (const rec of _wrecks) _dropWreck(rec);

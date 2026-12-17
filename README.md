@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.29.84** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.29.90** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -319,6 +319,28 @@ lies on what is left of it, tilted with it, so it reads as a wreck and not as a
 shorter building (`addRuinCap` in `src/rubbleHeap.js`: one instanced mesh, 1,200 on
 desktop, 240 on phones). Bridges under 5 u sink into the river.
 
+**Collapse follows the damage.** A building keeps where it was hurt. Blows high on
+a tower (34 u and up; 30 % of its health in its top 38 %) snap its crown off: from
+well below the blows it breaks away, tips over away from them as one piece and
+breaks into blocks in the street, onto whatever is there; the rest stands, shorter,
+burning at the break, carved at its cut for good (`_crownSnap`: TOPPED, a share of
+its score, a beat of slow motion). A building hurt mostly at its foot from one side
+falls toward that side, and a slender one goes over four times in five. Below 20 %
+of its health a building is **about to go**: it sags a few degrees toward the
+blows, dust trickles and pieces fall from its upper floors, and it creaks
+(`_setCritical`, `audio.creak`).
+
+**Standing stumps.** A tower of 36 u and up keeps its foot: its lowest 10-22 %
+stands through the fall and stays as wreckage, charred at the break, rubble on top.
+
+**Fire spreads.** A building that catches (from a burning hole, a crown's break, a
+gas main or the fires on wreckage next to it) burns down over 20-34 s and falls;
+its fire may jump once to a neighbour within 6 u, at most two jumps from where it
+started (12 burning at once on desktop, 4 on phones). **Set pieces**: a power plant
+or fuel site that falls goes up a moment later and sets its neighbours alight; any
+collapse may rupture a gas main (a fireball and a burning pillar) or burst a water
+main (a white geyser).
+
 **Falls land on things.** When a building comes down, the ground units, cars,
 civilians and festival crowd in its footprint and the spill of its rubble are
 crushed, to the credit of whoever felled it (`_fallCrush` in `src/game.js`; not
@@ -326,7 +348,8 @@ buildings, so a pancaking block cannot set off its whole street, not the rival
 kaiju, and not online). The damage follows its height: a crushed house kills
 soldiers and civilians but not a tank; a mid-rise kills anything on the ground.
 Two or more units at once: **BURIED**. A toppled tower still flattens everything
-it falls across, buildings included.
+it falls across, buildings included, and the blocks of a breaking band crush what
+they land on: units, cars, and up to four low buildings a fall.
 
 **Rubble heaps.** Every building of 5 u and up that comes down (not over water)
 leaves a heap of its own floors on its lot (`src/rubbleHeap.js`): a faceted mound
@@ -336,7 +359,14 @@ instanced mesh (400 lots on desktop, 120 on phones, the oldest reused). Each
 band that gives way also blows dust out of every side at the crush line, not
 only at the street. Flying chunks lose spin and speed at each bounce, come to rest
 on the street instead of skating, a big one kicks up a puff when it lands hard,
-and every chunk shrinks away over its last half-second. A block or tower that
+and every chunk shrinks away over its last half-second; a chunk that flies into
+a standing building bounces off its wall. Every break rains fine grit (`src/grit.js`,
+one instanced mesh) and glints of glass; the street round a fallen block is left
+coated in its dust, and the paving cracks where a tower lands (`src/groundMarks.js`).
+A collapse sounds in layers: a crack as it gives way, a rumble under the fall, the
+landing and a rain of gravel after it (`audio.collapseLayer`). Every random choice
+of a fall comes from the building's own seeded stream, so the same lot falls the
+same way for every player and run. A block or tower that
 comes down (or goes over) leaves a pale dust haze hanging over its street for 7 to
 9 s, drifting downwind (`dustHaze` in `src/vfx.js`, five at once on desktop).
 
