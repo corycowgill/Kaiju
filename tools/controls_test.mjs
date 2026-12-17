@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createControls, ACTIONS, CONTROLS_KEY, keyLabel, kbBindable, padBindable } from '../src/controls.js';
+import { createPlayerProfiles, PROFILE_SAVE_KEYS } from '../src/playerProfiles.js';
+const storage = () => { const v = new Map(); return { getItem: (k) => v.get(k) ?? null, setItem: (k, x) => v.set(k, String(x)), removeItem: (k) => v.delete(k), v }; };
+
+test('defaults match the classic layout', () => {
+  const c = createControls(storage());
+  assert.deepEqual(c.kb('fwd'), ['KeyW', null]);
+  assert.deepEqual(c.kb('sprint'), ['ShiftLeft', 'ShiftRight']);
+  assert.deepEqual(c.kb('melee'), ['Mouse0', null]);
+  assert.deepEqual(c.pad('beam'), [2, null]);
+  assert.deepEqual(c.pad('sprint'), [4, 6]);
+  assert.equal(c.pad('fwd'), null);
+  assert.ok(c.isDefault('kb') && c.isDefault('pad'));
+  const held = new Set(['Digit1']);
+  assert.ok(c.kbDown('beam', (k) => held.has(k)));
+  assert.ok(!c.kbDown('roar', (k) => held.has(k)));
+});
+
+test('binding a key another action holds swaps them; clearing and saving work', () => {
+  const s = storage(), c = createControls(s);
+  let heard = 0; c.onChange(() => heard++);
+  const r = c.bind('kb', 'beam', 0, 'Digit2'); // roar's key
+  assert.ok(r.ok);
+  assert.deepEqual(r.swapped, { id: 'roar', slot: 0, code: 'Digit1' });
+  assert.deepEqual(c.kb('beam'), ['Digit2', null]);
+  assert.deepEqual(c.kb('roar'), ['Digit1', null]);
+  assert.ok(c.bind('kb', 'beam', 1, 'KeyV').ok);
+  assert.ok(c.bind('kb', 'beam', 0, null).ok);
+  assert.deepEqual(c.kb('beam'), [null, 'KeyV']);
+  // moving a code between an action's own slots
+  c.bind('kb', 'beam', 0, 'KeyV');
+  assert.deepEqual(c.kb('beam'), ['KeyV', null]);
+  assert.equal(heard, 4);
+  assert.ok(!c.isDefault('kb'));
+  const saved = JSON.parse(s.getItem(CONTROLS_KEY));
+  assert.deepEqual(saved.kb.beam, ['KeyV', null]);
+  const again = createControls(s);
+  assert.deepEqual(again.kb('roar'), ['Digit1', null]);
+  again.reset('kb');
+  assert.ok(again.isDefault('kb'));
+});
+
+test('pad remaps swap too; pause, home and stick-only actions are refused', () => {
+  const c = createControls(storage());
+  const r = c.bind('pad', 'stomp', 0, 0); // A, held by smash
+  assert.deepEqual(r.swapped, { id: 'melee', slot: 0, code: 5 });
+  assert.equal(c.padFirst('melee'), 5);
+  assert.equal(c.bind('pad', 'beam', 0, 9).ok, false);
+  assert.equal(c.bind('pad', 'beam', 0, 16).ok, false);
+  assert.equal(c.bind('pad', 'fwd', 0, 3).ok, false);
+  assert.equal(c.bind('kb', 'beam', 0, 'Escape').ok, false);
+  assert.ok(padBindable(12) && !padBindable(8));
+  assert.ok(kbBindable('Mouse2') && kbBindable('ArrowUp') && !kbBindable('MetaLeft') && !kbBindable('nope'));
+});
+
+test('a corrupt or duplicated save falls back safely', () => {
+  const s = storage();
+  s.setItem(CONTROLS_KEY, '{nope');
+  assert.ok(createControls(s).isDefault('kb'));
+  s.setItem(CONTROLS_KEY, JSON.stringify({ kb: { beam: ['KeyQ', 'Escape'], ult: ['KeyQ', null] }, pad: { roar: [99, 2] } }));
+  const c = createControls(s);
+  assert.deepEqual(c.kb('beam'), ['KeyQ', null]); // Escape refused
+  assert.deepEqual(c.kb('ult'), [null, null]);    // KeyQ already beam's
+  assert.deepEqual(c.pad('roar'), [1, null]);     // 99 refused -> default; 2 is beam's
+});
+
+test('labels and profile-bound storage', () => {
+  assert.equal(keyLabel('KeyW'), 'W');
+  assert.equal(keyLabel('Digit3'), '3');
+  assert.equal(keyLabel('Mouse0'), 'LMB');
+  assert.equal(keyLabel('ShiftLeft'), 'L-SHIFT');
+  assert.equal(keyLabel('Numpad5'), 'NUM 5');
+  assert.ok(PROFILE_SAVE_KEYS.includes(CONTROLS_KEY));
+  const s = storage(); let id = 1;
+  const p = createPlayerProfiles({ storage: s, makeId: () => `player-${++id}` });
+  createControls(p.storage).bind('kb', 'stomp', 0, 'KeyX');
+  assert.deepEqual(createControls(p.storage).kb('stomp'), ['KeyX', null]);
+  assert.ok(ACTIONS.every((a) => a.kb.length === 2));
+});

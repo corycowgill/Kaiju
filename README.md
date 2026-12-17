@@ -89,7 +89,26 @@ VS and Lone Soldier are hidden from the mode cards for now (one CSS rule in `ind
 - **RB** -- stomp / **RT** -- Ultimate
 - **LB** -- sprint / **Start** -- pause
 
-Plug it in. The game auto-detects it via the Gamepad API.
+Plug it in. The game auto-detects it via the Gamepad API (Xbox, PlayStation and
+Switch Pro pads are recognised and every prompt shows that pad's own button names).
+
+These are the defaults. Every kaiju action can be rebound (see below).
+
+### Controls screen and remapping
+- **Loading screen:** a card shows a picture of the device detected (keyboard + mouse,
+  the gamepad in hand, or the touch layout) with every key or button labelled with its action.
+- **Setup menu → CONTROLS:** a thumbnail of the device and its bindings. Click it
+  (or select it with the pad) to open the full **CONTROLS** screen. The pause menu has a
+  **CONTROLS** button too.
+- **Remapping:** pick the Keyboard & Mouse or Gamepad tab (Q / E or LB / RB), select a
+  primary or alternate slot, then press the new key, mouse button or pad button. If
+  another action already uses it, the two actions swap. Backspace (keyboard) or X (pad)
+  clears a slot, Esc / Start cancels, and **RESET TO DEFAULTS** (press twice) restores the
+  layout. Hover or select an action and its key lights up on the device picture.
+- Bindings are saved per player profile (`kaiju_controls_v1`) and included in profile backups.
+  The powers bar shows the keys and buttons you chose.
+- Fixed: mouse / right-stick look, left-stick move, Esc / Start pause. Title Match,
+  Lone Soldier, local 2 player and online matches keep their own move sets.
 
 ### iPhone / touchscreen
 - **Left joystick** -- move
@@ -664,6 +683,9 @@ src/
                           # Power art, Gorrak's atomic breath, shader VFX manager, legacy effects, batched effect cards
   city.js                 # Buildings, collapse / fall / squash / damage / fire / wreckage, traffic, civilians
   rubbleHeap.js           # The rubble mound every fallen building leaves
+  controls.js             # Key / mouse / pad bindings per action: defaults, swap-on-conflict, per-profile save
+  controlsUI.js, controls.css
+                          # Device pictures, the loading screen's device card, the CONTROLS remap screen
   levels/                 # One module per city (+ landscape, look, materials, manifest, generated *_heroes.js),
                           # Chicago's festival, harbor, water and wrestling arena
   enemies.js              # Tanks, helicopters, jets, mechs, artillery, soldiers, bosses, the Dreadnought, wrecks

@@ -205,5 +205,53 @@ San Francisco|San Francisco|San Francisco|サンフランシスコ|旧金山
 DC|DC|DC|DC|华盛顿
 NYC|NYC|NYC|NYC|纽约
 SF|SF|SF|SF|旧金山
+Move forward|Avanzar|Avancer|前進|前进
+Move back|Retroceder|Reculer|後退|后退
+Move left|Mover a la izquierda|Aller à gauche|左へ移動|向左移动
+Move right|Mover a la derecha|Aller à droite|右へ移動|向右移动
+Power 1|Poder 1|Pouvoir 1|パワー1|技能 1
+Power 2|Poder 2|Pouvoir 2|パワー2|技能 2
+Power 3|Poder 3|Pouvoir 3|パワー3|技能 3
+Movement|Movimiento|Déplacement|移動|移动
+Combat|Combate|Combat|戦闘|战斗
+Duel|Duelo|Duel|決闘|对决
+System|Sistema|Système|システム|系统
+Primary|Principal|Principale|メイン|主要
+Alternate|Alternativa|Secondaire|サブ|备用
+Setup|Configuración|Réglages|設定|设置
+Keyboard & mouse|Teclado y ratón|Clavier et souris|キーボードとマウス|键盘和鼠标
+Gamepad|Mando|Manette|ゲームパッド|手柄
+Touch|Táctil|Tactile|タッチ|触屏
+Touch controls|Controles táctiles|Commandes tactiles|タッチ操作|触屏操作
+Xbox controller|Mando de Xbox|Manette Xbox|Xbox コントローラー|Xbox 手柄
+PlayStation controller|Mando de PlayStation|Manette PlayStation|PlayStation コントローラー|PlayStation 手柄
+Switch Pro controller|Mando Pro de Switch|Manette Pro Switch|Switch Pro コントローラー|Switch Pro 手柄
+Detected|Detectado|Détecté|検出|已检测
+Reset to defaults|Restablecer valores|Réinitialiser|初期設定に戻す|恢复默认
+Done|Listo|Terminé|完了|完成
+Rebind|Reasignar|Réassigner|割り当て変更|重新绑定
+Unbound|Sin asignar|Non assigné|未割り当て|未绑定
+Fixed|Fijo|Fixe|固定|固定
+No controller connected|Ningún mando conectado|Aucune manette connectée|コントローラー未接続|未连接手柄
+Showing Xbox layout|Mostrando diseño de Xbox|Disposition Xbox affichée|Xbox 配置を表示中|显示 Xbox 布局
+Click a slot, then press a key or mouse button|Haz clic en una casilla y pulsa una tecla o botón del ratón|Cliquez sur un emplacement, puis appuyez sur une touche ou un bouton de souris|枠をクリックして、キーかマウスボタンを押してください|点击一个栏位，然后按下按键或鼠标按钮
+Select a slot, then press a button|Elige una casilla y pulsa un botón|Choisissez un emplacement, puis appuyez sur un bouton|枠を選んでボタンを押してください|选择一个栏位，然后按下按钮
+Press a key or mouse button|Pulsa una tecla o botón del ratón|Appuyez sur une touche ou un bouton de souris|キーかマウスボタンを押してください|按下按键或鼠标按钮
+Press a button on your controller|Pulsa un botón del mando|Appuyez sur un bouton de la manette|コントローラーのボタンを押してください|按下手柄上的按钮
+Connect a controller and press a button|Conecta un mando y pulsa un botón|Connectez une manette et appuyez sur un bouton|コントローラーを接続してボタンを押してください|连接手柄并按下按钮
+Esc cancel|Esc cancelar|Échap annuler|Esc キャンセル|Esc 取消
+Backspace clear|Retroceso borrar|Retour arrière effacer|Backspace 解除|退格键 清除
+Back / Backspace clear|Back / Retroceso borrar|Back / Retour arrière effacer|Back / Backspace 解除|Back / 退格键 清除
+Start / Esc cancel|Start / Esc cancelar|Start / Échap annuler|Start / Esc キャンセル|Start / Esc 取消
+That key cannot be bound|Esa tecla no se puede asignar|Cette touche ne peut pas être assignée|このキーは割り当てできません|无法绑定该按键
+Press again to reset all to defaults|Pulsa de nuevo para restablecer todo|Appuyez à nouveau pour tout réinitialiser|もう一度押すとすべて初期設定に戻ります|再按一次恢复全部默认
+Keyboard & mouse reset to defaults|Teclado y ratón restablecidos|Clavier et souris réinitialisés|キーボードとマウスを初期設定に戻しました|键盘和鼠标已恢复默认
+Gamepad reset to defaults|Mando restablecido|Manette réinitialisée|ゲームパッドを初期設定に戻しました|手柄已恢复默认
+No input|Sin entrada|Aucune saisie|入力なし|无输入
+Rebind cancelled|Reasignación cancelada|Réassignation annulée|割り当て変更を中止|已取消重新绑定
+Title Match, Lone Soldier and online matches keep their own move sets.|El Combate por el Título, Soldado Solitario y las partidas en línea usan sus propios controles.|Le Match pour le titre, Soldat solitaire et les matchs en ligne gardent leurs propres commandes.|タイトルマッチ、ローンソルジャー、オンライン対戦は専用の操作を使います。|冠军赛、孤胆士兵和在线对战使用各自的操作。
+Remap in setup|Reasigna en la configuración|Réassignez dans les réglages|設定で変更|在设置中更改
+Customize controls|Personalizar controles|Personnaliser les commandes|操作をカスタマイズ|自定义操作
+Drag|Arrastrar|Glisser|ドラッグ|拖动
 `;
 export default rows;

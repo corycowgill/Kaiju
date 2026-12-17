@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.92', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.93', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -56,6 +56,8 @@ import { i18n } from './i18n.js';
 import { installLocalizationDOM } from './i18nDOM.js';
 import { createPlayerHistory } from './playerHistory.js';
 import { createPlayerProfilesUI } from './playerProfilesUI.js';
+import { createControls, keyLabel } from './controls.js';
+import { createControlsUI, renderDeviceCard, renderMenuPanel } from './controlsUI.js';
 import { createHavocChallenges } from './havocChallenges.js';
 import { createHavocMeta, PERKS, FINAL_WAVE, threatStage, stageStarts, eliteCount, dnaForRun, HAVOC_LEVELS, havocLevel } from './havocRun.js';
 import { createHavocChallengesUI } from './havocChallengesUI.js';
@@ -67,10 +69,12 @@ import { NYC_LOOK } from './levels/nycLook.js';
 import { SEATTLE_LOOK } from './levels/seattleLook.js';
 import { SF_LOOK } from './levels/sfLook.js';
 import { TOKYO_LOOK } from './levels/tokyoLook.js';
-import { padFamily, setPadFamily, onPadFamily, padName } from './padGlyphs.js';
+import { padFamily, setPadFamily, onPadFamily, padName, PAD_KEY } from './padGlyphs.js';
 import { cullFestivalCrowd } from './levels/festivalPeople.js';
 import { lookData, initLook, bindLook, setLookLevel, updateLook, buildLookMap, tagLookScene, styleKaiju, makeLookSky, resetLookClock, lookSunDir, lookSunUp, withLookEnvSky, setLookDip, setKaijuGlow } from './look.js';
 i18n.bindStorage(playerStorage);
+// The player's key / button bindings (controls.js; remapped on the CONTROLS screen)
+const controls = createControls(playerStorage);
 installLocalizationDOM(i18n);
 let localMatch = null;
 let tutorialRun = false; // a Title Match training session (PLAYERS: Training): wrestling/tutorial.js
@@ -1708,6 +1712,37 @@ const profileUI = createPlayerProfilesUI(playerProfiles, playerHistory, MONSTERS
 });
 profileUI.refresh();
 window.addEventListener('pagehide', () => playerHistory.flush());
+// The CONTROLS screen (controlsUI.js): remap keys / mouse / pad, opened from the
+// setup menu's CONTROLS panel and the pause sheet. It pauses a run while open.
+let _controlsWasPaused = false;
+const controlsUI = createControlsUI(controls, {
+  onOpen() {
+    _controlsWasPaused = state.paused;
+    if (state.kaiju && !state.gameOver) state.paused = true;
+    state.mouseDown = state.aimDown = false;
+    for (const code of Object.keys(keys)) _setKey(code, false);
+    document.exitPointerLock?.();
+  },
+  onClose() {
+    if (state.kaiju && !state.gameOver && !state.upgradePending) state.paused = _controlsWasPaused;
+    const pad = [...(navigator.getGamepads?.() || [])].find((p) => p?.connected);
+    if (pad) for (let i = 0; i < pad.buttons.length; i++) { _menuPad.prevDown[i] = !!pad.buttons[i]?.pressed; padInput.prevDown[i] = !!pad.buttons[i]?.pressed; }
+    _refreshControlsPanels();
+  },
+  sound: (k) => audio.ui?.(k),
+});
+/** The setup menu's CONTROLS panel and (while up) the loading screen's device card, from the bindings and the device in hand. */
+function _refreshControlsPanels() {
+  renderMenuPanel(document.getElementById('fs-controls-panel'), controls);
+  const ls = document.getElementById('loading-screen');
+  if (ls?.classList.contains('visible')) renderDeviceCard(document.getElementById('ld-controls'), controls);
+}
+controls.onChange(_refreshControlsPanels);
+for (const el of document.querySelectorAll('[data-open-controls]')) el.addEventListener('click', () => controlsUI.open());
+_refreshControlsPanels();
+// The loading screen's device card is drawn whenever the screen comes up
+new MutationObserver(() => { const ls = document.getElementById('loading-screen'); if (ls.classList.contains('visible')) renderDeviceCard(document.getElementById('ld-controls'), controls); })
+  .observe(document.getElementById('loading-screen'), { attributes: true, attributeFilter: ['class'] });
 window.addEventListener('pagehide', () => cityChallenges.flush());
 window.addEventListener('pagehide', () => championshipTour.flush());
 window.addEventListener('pagehide', () => achievements.flush());
@@ -1752,6 +1787,10 @@ function _setKey(code, down) {
   (down ? _keyHit : _keyUp)[code] = true;
   _edgeCodes.push(code);
 }
+// Is a remappable action held on the keyboard / mouse (controls.js bindings).
+// The mouse buttons read the run's own latches (cleared on menus and blur).
+const _codeDown = (c) => c === 'Mouse0' ? state.mouseDown : c === 'Mouse2' ? state.aimDown : !!keys[c];
+const actDown = (id) => controls.kbDown(id, _codeDown);
 function clearFrameEdges() {
   for (const code of _edgeCodes) { _keyHit[code] = false; _keyUp[code] = false; }
   _edgeCodes.length = 0;
@@ -1761,8 +1800,9 @@ window.addEventListener('keydown', (e) => {
   if (_startingGame && !state.kaiju) return;
   if (galleryDialog.open || _labDialog?.open) return;
   if (wrestling && !state.paused && !state.gameOver && !e.repeat) {
-    if (e.code === 'KeyE') wrestleInput.grab = true;
-    if (e.code === 'KeyF') wrestleInput.kick = true;
+    const [g0, g1] = controls.kb('grab'), [k0, k1] = controls.kb('kick');
+    if (e.code === g0 || e.code === g1) wrestleInput.grab = true;
+    if (e.code === k0 || e.code === k1) wrestleInput.kick = true;
   }
   if(e.code==='Space' && lone && !state.paused && !state.gameOver){
     e.preventDefault();if(!e.repeat&&lone.role==='infantry')lone.jumpRequested=true;
@@ -1864,6 +1904,7 @@ function _setInput(kind) {
   if (kind === _inputNow) return;
   _inputNow = kind;
   document.body.dataset.input = kind;
+  _refreshControlsPanels();
 }
 window.addEventListener('keydown', () => _setInput('key'), true);
 /** Every [data-pad-btn] prompt in the page renamed for the pad in hand (✕ on a PlayStation pad, ...). */
@@ -1873,7 +1914,7 @@ function _padPrompts() {
   if (go) go.dataset.pad = padName('START');
 }
 _padPrompts();
-onPadFamily(() => { _padPrompts(); if (typeof _menuLegend === 'function' && document.getElementById('mn-legend')) _menuLegend(); });
+onPadFamily(() => { _padPrompts(); _refreshControlsPanels(); if (typeof _menuLegend === 'function' && document.getElementById('mn-legend')) _menuLegend(); });
 function _padSeen(pad) {
   setPadFamily(padFamily(pad.id));
   if (_inputNow !== 'pad' && (pad.buttons.some((b) => b && b.pressed) || pad.axes.some((v) => Math.abs(v) > 0.5))) _setInput('pad');
@@ -1918,21 +1959,27 @@ function readGamepad() {
 
   const isDown = (i) => !!(pad.buttons[i] && pad.buttons[i].pressed);
   const press = (i) => isDown(i) && !padInput.prevDown[i];
+  // The player's pad bindings (controls.js; defaults A smash, X / B / Y powers,
+  // RB stomp, RT ult, LB / LT sprint, d-pad up / down grab / kick). A button a
+  // mode has reserved (ctx.input.pad.reserve) skips its job here. A trigger
+  // counts as down past 40% travel.
+  const btnDown = (i) => isDown(i) || ((i === 6 || i === 7) && (pad.buttons[i]?.value || 0) > 0.4);
+  const held = (id) => { const s = controls.pad(id); return !!s && s.some((i) => i !== null && !_padReserved.has(i) && btnDown(i)); };
+  const hit = (id) => { const s = controls.pad(id); return !!s && s.some((i) => i !== null && !_padReserved.has(i) && (press(i) || ((i === 6 || i === 7) && (pad.buttons[i]?.value || 0) > 0.6 && !padInput.prevDown[i]))); };
   // Continuous
-  // (a button a mode has reserved - ctx.input.pad.reserve - skips its job here)
-  padInput.attack = !_padReserved.has(0) && isDown(0); // A held = melee
+  padInput.attack = held('melee');
   padInput.soldierFire=(pad.buttons[7]?.value||0)>.4;
   padInput.soldierAim=(pad.buttons[6]?.value||0)>.4;
   padInput.soldierSprint=isDown(10)||isDown(4);
-  padInput.sprint = isDown(4) || (!_padReserved.has(6) && (pad.buttons[6]?.value || 0) > 0.4); // LB or LT
+  padInput.sprint = held('sprint');
   // Edge-triggered: only fire once per press
-  padInput.pressed.beam   = !_padReserved.has(2) && press(2); // X
-  padInput.pressed.roar   = !_padReserved.has(1) && press(1); // B
-  padInput.pressed.charge = !_padReserved.has(3) && press(3); // Y
-  padInput.pressed.stomp  = !_padReserved.has(5) && press(5); // RB
-  padInput.pressed.ult    = !_padReserved.has(7) && (press(7) || ((pad.buttons[7]?.value || 0) > 0.6 && !padInput.prevDown[7])); // RT
-  padInput.pressed.grab = press(12); // D-pad up
-  padInput.pressed.kick = press(13); // D-pad down
+  padInput.pressed.beam   = hit('beam');
+  padInput.pressed.roar   = hit('roar');
+  padInput.pressed.charge = hit('charge');
+  padInput.pressed.stomp  = hit('stomp');
+  padInput.pressed.ult    = hit('ult');
+  padInput.pressed.grab = hit('grab');
+  padInput.pressed.kick = hit('kick');
   padInput.pressed.pause  = press(9) || (!_padReserved.has(8) && press(8)); // Start / Back
 
   padInput.connected = true;
@@ -1951,9 +1998,12 @@ function readGamepad() {
 
 window.addEventListener('gamepadconnected', (e) => {
   toastMini('GAMEPAD CONNECTED · ' + (e.gamepad?.id?.slice(0, 24) || ''), 'good');
+  if (e.gamepad) setPadFamily(padFamily(e.gamepad.id));
+  _refreshControlsPanels(); if (controlsUI.isOpen) controlsUI.render();
 });
 window.addEventListener('gamepaddisconnected', () => {
   toastMini('GAMEPAD DISCONNECTED', 'bad');
+  _refreshControlsPanels();
 });
 
 // ------------------------- Menu navigation (gamepad + keyboard) -------------------------
@@ -1987,6 +2037,7 @@ function _menuRows() {
     ..._rosterRows(),
     Array.from(document.querySelectorAll('#levelCards .level-card')).filter(shown),
     Array.from(document.querySelectorAll('#menu .deployment-options select, #online-fighter-btn, #lab-btn')).filter(shown),
+    [document.getElementById('fs-controls-btn')].filter((el) => el && shown(el)),
     [document.getElementById('startBtn')],
   ] : [];
   // Profiles live on the mode screen; on fighter select the badge would cover the mode chip.
@@ -2059,7 +2110,7 @@ function confirmMenu() {
 }
 function pollMenuGamepad(dt) {
   if (_startingGame) return;
-  if (trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen || document.getElementById('online-lobby')?.open) return;
+  if (trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen || controlsUI.isOpen || document.getElementById('online-lobby')?.open) return;
   const sheet = !_menuVisible() && !_upgradeVisible() && _sheetTargets().length > 0;
   if (!sheet) _sheetWasUp = false;
   if (!_menuVisible() && !_upgradeVisible() && !sheet) return;
@@ -2523,13 +2574,15 @@ function _syncDeployment() {
   document.querySelector('#menu .starring').textContent=active?'CHOOSE YOUR OPPONENT':vs||title?'CHOOSE YOUR FIGHTER':'CHOOSE YOUR KAIJU';
   document.querySelector('#rotate-hint .rh-sub').textContent=active?'Move with your left thumb · Look and fire with your right':'Kaiju Havoc plays sideways: one thumb moves, the other smashes';
   const hints={infantry:'SPACE / A JUMP · RMB / LT AIM · R / X RELOAD',tank:'MOUSE AIM · LMB / RT CANNON · SHIFT MOVE FASTER',helicopter:'E / SPACE ASCEND · Q / C DESCEND · LMB / RT FIRE'};
-  document.querySelector('#menu .menu-hint').innerHTML=active
-    ? `WASD MOVE · MOUSE LOOK · LMB / RT FIRE<br>${hints[document.getElementById('lone-role').value]}`
-    : 'WASD MOVE · MOUSE LOOK · LMB ATTACK<br>1-3 POWERS · SPACE STOMP · ESC PAUSE';
+  // (Lone Soldier keeps its own fixed controls: a hint in place of the kaiju's CONTROLS panel)
+  const loneHint = document.querySelector('#menu .menu-hint.lone-hint');
+  const fixedHint = active ? `WASD MOVE · MOUSE LOOK · LMB / RT FIRE<br>${hints[document.getElementById('lone-role').value]}`
+    : local ? 'P1: WASD · V STRIKE · F HEAVY · E GRAB · C BLOCK<br>P2: ARROWS · J STRIKE · K HEAVY · L GRAB · O BLOCK<br>CONTROLLERS: STICK MOVE · A STRIKE · B GRAB · LT BLOCK · START PAUSE' : '';
+  if (loneHint) loneHint.innerHTML = fixedHint;
+  document.getElementById('menu').classList.toggle('fixed-controls', !!fixedHint);
   const monster=MONSTERS[state.monsterKey],role=document.getElementById('lone-role').selectedOptions[0]?.textContent.split(' · ')[0];
   if (local) {
     document.getElementById('startBtn').textContent = title ? 'FIGHT · LOCAL WRESTLING' : 'FIGHT · LOCAL BRAWL';
-    document.querySelector('#menu .menu-hint').innerHTML = 'P1: WASD · V STRIKE · F HEAVY · E GRAB · C BLOCK<br>P2: ARROWS · J STRIKE · K HEAVY · L GRAB · O BLOCK<br>CONTROLLERS: STICK MOVE · A STRIKE · B GRAB · LT BLOCK · START PAUSE';
     if (vs) document.getElementById('vs-menu-help').textContent = 'Local brawl: one fall decides it. Fight in the city ring, grapple and pin, or knock your opponent out.';
   } else document.getElementById('vs-menu-help').textContent = 'Two Kaiju Enter, One Kaiju Leaves. Punch, grapple, and throw your rival through the city.';
   const matchup = (vs || local) && monster ? `${monster.name} vs ${MONSTERS[rivalKey(state.monsterKey)].name}` : null;
@@ -4142,13 +4195,7 @@ async function _startGameInner(key) {
   document.getElementById('hud').classList.remove('hidden');
   document.getElementById('powers').classList.remove('hidden');
   document.getElementById('minimap').classList.remove('hidden');
-  if (!touchUI) {
-    const help = document.getElementById('help');
-    help.classList.remove('hidden', 'dim');
-    // The help card fades back once the player has had time to read it
-    clearTimeout(_helpDimTimer);
-    _helpDimTimer = setTimeout(() => help.classList.add('dim'), 20000);
-  } else {
+  if (touchUI) {
     // Reveal touch controls
     document.getElementById('joy-zone').classList.remove('hidden');
     document.getElementById('joystick').classList.remove('hidden');
@@ -4185,7 +4232,6 @@ async function _startGameInner(key) {
         document.getElementById('goSubtitle').textContent = won ? 'The city survives. You held the line.' : 'The Kaiju prevailed. Redeploy and try again.';
       }});
     document.getElementById('powers').classList.add('hidden');
-    document.getElementById('help').classList.add('hidden');
     document.getElementById('hud').classList.add('hidden');
     document.getElementById('minimap').classList.add('hidden');
   } else if (duel) {
@@ -4210,7 +4256,6 @@ async function _startGameInner(key) {
   else setTimeout(_linkVfxInSlices, 500);
   if (!touchUI) _requestPointerLock();
 }
-let _helpDimTimer = 0;
 let _voKey = ''; // the match whose voice lines are loaded (audio.voPreload)
 /** Hide the in-run HUD (game over, quit to menu). */
 function _hideRunHUD() {
@@ -4219,7 +4264,6 @@ function _hideRunHUD() {
   document.exitPointerLock?.();
   document.getElementById('hud').classList.add('hidden');
   document.getElementById('powers').classList.add('hidden');
-  document.getElementById('help').classList.add('hidden');
   document.getElementById('boss-bar').style.display = 'none';
   grappleControls.hidden = true;
   document.getElementById('vs-controls-hint').hidden = true;
@@ -4278,6 +4322,18 @@ function _initStaticHUDRefs() {
 }
 _initStaticHUDRefs();
 
+// The powers bar's key / button caps, from the player's bindings
+function _powerKey(id) { const [a, b] = controls.kb(id); const l = keyLabel(a ?? b); return l === 'SPACE' ? 'SPC' : l || '—'; }
+function _powerPad(id) { const i = controls.padFirst(id); return i >= 0 ? (PAD_KEY[i] ?? String(i)) : ''; }
+function _refreshPowerKeys() {
+  for (const id of ['beam', 'roar', 'charge', 'stomp', 'ult']) {
+    const el = document.getElementById('pw-' + id); if (!el) continue;
+    const kk = el.querySelector('.kk'), pk = el.querySelector('.pk');
+    if (kk) kk.textContent = _powerKey(id);
+    if (pk) { pk.dataset.padBtn = _powerPad(id); pk.textContent = pk.dataset.padBtn ? padName(pk.dataset.padBtn) : '—'; }
+  }
+}
+controls.onChange(_refreshPowerKeys);
 function buildPowersBar() {
   const cfg = state.monsterCfg;
   const bar = document.getElementById('powers');
@@ -4287,13 +4343,14 @@ function buildPowersBar() {
   _pwState = {};
   delete _hudKey.ultR;
   const items = [
-    { key: '1', pad: 'X', id: 'beam', name: cfg.beam.name, cost: cfg.beam.cost },
-    { key: '2', pad: 'B', id: 'roar', name: cfg.roar.name, cost: cfg.roar.cost },
-    { key: '3', pad: 'Y', id: 'charge', name: cfg.charge.name, cost: cfg.charge.cost },
-    { key: 'SPC', pad: 'RB', id: 'stomp', name: 'STOMP', cost: 15 },
-    { key: 'Q',   pad: 'RT', id: 'ult',   name: cfg.ultimateName || 'ULTIMATE', cost: 100 },
+    { id: 'beam', name: cfg.beam.name, cost: cfg.beam.cost },
+    { id: 'roar', name: cfg.roar.name, cost: cfg.roar.cost },
+    { id: 'charge', name: cfg.charge.name, cost: cfg.charge.cost },
+    { id: 'stomp', name: 'STOMP', cost: 15 },
+    { id: 'ult', name: cfg.ultimateName || 'ULTIMATE', cost: 100 },
   ];
   for (const it of items) {
+    it.key = _powerKey(it.id); it.pad = _powerPad(it.id);
     it.short = it.id === 'ult' ? 'ULT' : it.name.trim().split(/\s+/).pop();
     const w = document.createElement('div');
     w.className = 'power-wrap ' + it.id;
@@ -4301,7 +4358,7 @@ function buildPowersBar() {
       <div class="power" id="pw-${it.id}" role="button" aria-label="${it.name}${touchUI ? '' : ' (' + it.key + ')'}">
         <svg viewBox="0 0 32 32" aria-hidden="true">${POWER_ICONS[it.id]}</svg>
         <span class="name">${it.name}</span>
-        <span class="key"><span class="kk">${it.key}</span><span class="pk" data-pad-btn="${it.pad}">${padName(it.pad)}</span></span>
+        <span class="key"><span class="kk">${it.key}</span><span class="pk" data-pad-btn="${it.pad}">${it.pad ? padName(it.pad) : '—'}</span></span>
         <svg class="cooldown" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
       </div>
       <span class="cd-num" id="cd-${it.id}"></span>
@@ -6286,17 +6343,17 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     const d = C.faceYaw - state.yaw;
     state.yaw += Math.atan2(Math.sin(d), Math.cos(d)) * (1 - Math.exp(-C.faceRate * dt));
   }
-  const sprint = keys.ShiftLeft || keys.ShiftRight || touchInput.sprint || padInput.sprint;
+  const sprint = actDown('sprint') || touchInput.sprint || padInput.sprint;
   // Speed multipliers bumped: walk ~16 (was 11), sprint ~28 (was 18). Combined
   // with the per-monster `stats.speed` scalar this is roughly +50% across the
   // board so the kaiju actually feels like a kaiju.
   const speed = state.monsterCfg.stats.speed * (sprint ? 32 : 18) * state.upgrades.speedMult * (_bloodRaging() ? 1.2 : 1) * wadeSpeedMult() * C.move;
 
   let mx = 0, mz = 0;
-  if (keys.KeyW) mz += 1;
-  if (keys.KeyS) mz -= 1;
-  if (keys.KeyA) mx -= 1;
-  if (keys.KeyD) mx += 1;
+  if (actDown('fwd')) mz += 1;
+  if (actDown('back')) mz -= 1;
+  if (actDown('left')) mx -= 1;
+  if (actDown('right')) mx += 1;
   // Add touch joystick input (overrides if pressed)
   if (touchInput.moveX !== 0 || touchInput.moveZ !== 0) {
     mx += touchInput.moveX;
@@ -6313,7 +6370,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     const l = Math.hypot(mx, mz), s = l > 1 ? 1 / l : 1;
     _in.moveX = mx * s; _in.moveZ = mz * s;
     _in.sprint = !!sprint;
-    _in.attack = !!(state.mouseDown || touchInput.attackHeld || padInput.attack);
+    _in.attack = !!(actDown('melee') || touchInput.attackHeld || padInput.attack);
   }
 
   if (onlineSession?.seat === 1) { if (padInput.pressed.pause) togglePause(); return; }
@@ -6389,7 +6446,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     const mecha = state.monsterCfg.variant === 'mecha';
     const backingUp = mecha && mz < 0 && Math.abs(mz) >= Math.abs(mx);
     if (moving) {
-      const sprint = keys.ShiftLeft || keys.ShiftRight || touchInput.sprint || padInput.sprint;
+      const sprint = actDown('sprint') || touchInput.sprint || padInput.sprint;
       if (mecha) {
         loco = backingUp ? 'walkBackIP' : sprint ? 'run' : 'walk';
         fade = .2;
@@ -6455,7 +6512,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
 
     // Walk phase for footstep damage (keep it ticking for game logic)
     if (moving) {
-      const sprint = keys.ShiftLeft || keys.ShiftRight || touchInput.sprint || padInput.sprint;
+      const sprint = actDown('sprint') || touchInput.sprint || padInput.sprint;
       state.walkPhase += dt * (sprint ? 6.5 : 4.5);
       const phase = state.walkPhase % (Math.PI * 2);
       if (!state._lastPhase) state._lastPhase = phase;
@@ -6715,13 +6772,13 @@ function updatePlayer(dt, lookDt = 1 / 60) {
 
   // Trigger powers (each group only while the control gate leaves it to the input)
   if (!ext && C.powers && !_onlineInputBlocked) {
-    if (keys.Digit1 || padInput.pressed.beam) fireBeam();
-    if (keys.Digit2 || padInput.pressed.roar) fireRoar();
-    if (keys.Digit3 || padInput.pressed.charge) fireCharge();
-    if (C.ult && (keys.KeyQ || padInput.pressed.ult)) fireUltimate();
-    if (keys.Space  || padInput.pressed.stomp) fireStomp();
+    if (actDown('beam') || padInput.pressed.beam) fireBeam();
+    if (actDown('roar') || padInput.pressed.roar) fireRoar();
+    if (actDown('charge') || padInput.pressed.charge) fireCharge();
+    if (C.ult && (actDown('ult') || padInput.pressed.ult)) fireUltimate();
+    if (actDown('stomp') || padInput.pressed.stomp) fireStomp();
   }
-  if (!ext && C.melee && !_onlineInputBlocked && (state.mouseDown || touchInput.attackHeld || padInput.attack)) fireMelee();
+  if (!ext && C.melee && !_onlineInputBlocked && (actDown('melee') || touchInput.attackHeld || padInput.attack)) fireMelee();
   if (padInput.pressed.pause) togglePause();
 }
 
@@ -7563,7 +7620,6 @@ function _hudPrewarmBegin() {
     modal.style.display = 'none'; cards.innerHTML = '';
     _pauseMenu?.classList.add('hidden');
     if (!state.kaiju) minimapCanvas?.classList.add('hidden');
-    $('help')?.classList.add('hidden'); // (startGame shows it again on desktop)
     _hudComboOn = false; _hudLowHp = false; _hudKey = {};
     if (_hudPrewarm && _hudPrewarm.wrMode) document.body.classList.remove('wr-mode'); // (the match's hud.start() sets it again)
     document.body.classList.remove('hud-prewarm');
@@ -7605,17 +7661,6 @@ function _hudPrewarmBegin() {
     hud.classList.remove('hidden');
     powers.classList.remove('hidden');
     if (touchUI) for (const id of touchIds) $(id)?.classList.remove('hidden');
-    // The controls card (desktop) and its dimmed copy: a blurred, rounded
-    // backdrop over the game, shown as play starts (a 0.4-0.8 s raster
-    // program build there on a cold cache, Kaiju Havoc)
-    const help = $('help');
-    if (help && !touchUI) {
-      help.classList.remove('hidden', 'dim');
-      const dim = help.cloneNode(true);
-      dim.classList.add('dim'); // (same id, after the real one: getElementById still finds that)
-      dim.style.cssText = 'right:40%!important;opacity:0.28!important;pointer-events:none';
-      help.parentElement.appendChild(dim); extra.push(dim);
-    }
     // Every power state: ready, cooling (sweep + badge), short of rage, ult charging / ready
     buildPowersBar();
     const st = { beam: 'is-ready', roar: 'is-cd', charge: 'is-low', stomp: 'is-ready', ult: 'is-ready' };
@@ -8231,8 +8276,7 @@ function continueRun() {
   document.getElementById('gameover').classList.add('hidden');
   document.getElementById('hud').classList.remove('hidden');
   document.getElementById('powers').classList.remove('hidden');
-  if (!touchUI) document.getElementById('help').classList.remove('hidden');
-  else for (const id of ['joy-zone', 'joystick', 'attack-btn', 'sprint-btn']) document.getElementById(id)?.classList.remove('hidden');
+  if (touchUI) for (const id of ['joy-zone', 'joystick', 'attack-btn', 'sprint-btn']) document.getElementById(id)?.classList.remove('hidden');
   audio.startMusic();
   if (!touchUI) _requestPointerLock();
   return true;
@@ -8935,7 +8979,7 @@ function tick(now) {
     const missing = localMatch.missing;
     document.getElementById('local-connection').textContent = missing.length ? `P${missing.join(' / P')} CONTROLLER DISCONNECTED · RECONNECT TO RESUME` : '';
     if (missing.length && !state.paused && !onlineSession) togglePause(true);
-    else if (localMatch.pausePressed && !onlineUI.isOpen && !trophyUI.isOpen && !tourUI.isOpen && !challengeUI.isOpen && !profileUI.isOpen) togglePause();
+    else if (localMatch.pausePressed && !onlineUI.isOpen && !trophyUI.isOpen && !tourUI.isOpen && !challengeUI.isOpen && !profileUI.isOpen && !controlsUI.isOpen) togglePause();
   }
   const markerHidden = now > combatHitUntil || state.paused || state.gameOver || !state.kaiju;
   if (combatMarker.hidden !== markerHidden) combatMarker.hidden = markerHidden;
@@ -8949,7 +8993,7 @@ function tick(now) {
   const dt = frozen ? 0 : dtReal * (slowActive ? state.slowMoScale : 1);
   _lastDt = dt;
   if(!localMatch&&state.paused&&state.kaiju&&!state.gameOver&&!state.upgradePending){
-    readGamepad();if(padInput.pressed.pause&&!trophyUI.isOpen&&!tourUI.isOpen&&!challengeUI.isOpen&&!profileUI.isOpen)togglePause(false);
+    readGamepad();if(padInput.pressed.pause&&!trophyUI.isOpen&&!tourUI.isOpen&&!challengeUI.isOpen&&!profileUI.isOpen&&!controlsUI.isOpen)togglePause(false);
   }
   const loadingUp = _loadingScreenEl && _loadingScreenEl.classList.contains('visible') && !_settling; // (_settleGpu: the first frames play under it)
   const onlineHost = onlineSession?.seat === 0 && state.kaiju && !loadingUp && onlineSession.room?.phase === 'playing' && !state.gameOver;
@@ -9016,11 +9060,12 @@ function tick(now) {
   clearFrameEdges();
   // Menu navigation (gamepad) -- runs whenever the menu or upgrade modal
   // is on screen, regardless of paused/gameOver state.
-  const trophyWasOpen = trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen;
+  const trophyWasOpen = trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen || controlsUI.isOpen;
   trophyUI.update(dtRaw, !_startingGame && !_loadingScreenEl?.classList.contains('visible'));
   tourUI.update(dtRaw);
   challengeUI.update(dtRaw);
   profileUI.update(dtRaw);
+  controlsUI.update(dtRaw);
   onlineUI.update(dtRaw);
   challengeMode?.pause(state.paused || state.gameOver || _startingGame);
   if (!trophyWasOpen) pollMenuGamepad(dtRaw);
