@@ -24,6 +24,7 @@ import { carveUniforms, carveCloneMat, carveDepthMat } from './wrestling/carve.j
 import { originalMatrix, rememberBuilding } from './online/buildings.js';
 import { addRubbleHeap, updateRubbleHeaps, stageRubbleHeaps, addRuinCap } from './rubbleHeap.js';
 import { emitGrit, tickGrit, resetGrit, stageGrit } from './grit.js';
+import { addGroundDust, addGroundCracks, stageGroundMarks } from './groundMarks.js';
 import { trimClips, hideBones } from './enemies.js';
 
 // Shared GLTFLoader instance — must be declared early because loadTreeTemplates()
@@ -2009,6 +2010,7 @@ function _fallStage(world, f, i) {
     if (f.ruin) {
       _ruinCap(f);
       const big = Math.max(f.w, f.d);
+      if (!(world.isWater && world.isWater(f.x, f.z))) addGroundDust(f.scene, f.x, f.z, big * 0.9 + 2, f.color);
       world.spawnDustBurst?.(_fV.set(f.x, 0, f.z).clone(), Math.max(2, big * 0.7 + 1), _falls.length > 30 ? 2 : 4);
       // Some of the crushed houses and shops catch fire (the fires' own cap keeps a street of them sane)
       if (Math.random() < 0.3) _addFire(world, f.x + vrand(-0.25, 0.25) * f.w, f.h * f.flat * 0.6, f.z + vrand(-0.25, 0.25) * f.d, THREE.MathUtils.clamp(big * 0.22, 0.7, 2.2), vrand(7, 13));
@@ -2030,6 +2032,8 @@ function _fallStage(world, f, i) {
       if (!busy) world.spawnSparks(p.clone().setY(2), 6);
     }
     const mid = pts[pts.length >> 1];
+    // (the street it fell along: split where it hit, coated in its dust)
+    for (const p of pts) if (!(world.isWater && world.isWater(p.x, p.z))) { addGroundCracks(f.scene, p.x, p.z, wide * 0.65 + 2); addGroundDust(f.scene, p.x, p.z, wide * 1.4 + 6, f.color); }
     world.spawnShockwave(mid.clone(), 0xaa8866, Math.max(spread, len * 0.55) * 1.4);
     world.spawnSmokeColumn?.(mid.clone(), Math.max(10, wide * 1.2));
     world.spawnDustHaze?.(mid.clone(), Math.max(14, len * 0.45 + wide), 8 + f.size * 2);
@@ -2053,8 +2057,12 @@ function _fallStage(world, f, i) {
     world.spawnShockwave(at.clone(), 0xaa8866, spread * (1.5 + f.size * 0.6));
     world.spawnDustBurst?.(at.clone(), spread * (1.1 + f.size * 0.5), busy ? 6 : 9 + Math.round(f.size * 5));
     world.spawnSmokeColumn?.(at.clone(), Math.max(10, f.h * 0.6));
-    // (a block or a tower: its dust hangs over the street for a while)
+    // (a block or a tower: its dust hangs over the street for a while, and settles on it)
     if (f.size >= 0.3) world.spawnDustHaze?.(at.clone(), spread * (1.2 + f.size), 7 + f.size * 2);
+    if (!(world.isWater && world.isWater(f.x, f.z))) {
+      if (f.size >= 0.2) addGroundDust(f.scene, f.x, f.z, spread * (1.4 + f.size) + 3, f.color);
+      if (f.size >= 0.5) addGroundCracks(f.scene, f.x, f.z, Math.max(f.w, f.d) * 0.7 + 3);
+    }
     world.shake(0.7 + f.size * 0.9, 0.5 + f.size * 0.4);
     world.onBuildingFell?.(f.b, f.size);
     return;
@@ -3498,12 +3506,12 @@ export function stageDestruction(stage, scene = null, buildings = null) {
     ims.push(_boxRubble.im);
   }
   const unstage = scene && buildings ? _stageFalls(stage, scene, buildings) : null;
-  const unheap = stageRubbleHeaps(stage), ungrit = stageGrit(stage);
+  const unheap = stageRubbleHeaps(stage), ungrit = stageGrit(stage), unmarks = stageGroundMarks(stage);
   return {
     debris, cars,
     release() {
       if (unstage) unstage();
-      unheap(); ungrit();
+      unheap(); ungrit(); unmarks();
       for (const d of debris) if (d.parent) d.parent.remove(d);
       // Off the stage with nothing in them: the first real piece re-adds each to the scene
       for (const im of ims) { im.count = 0; if (im.parent) im.parent.remove(im); }

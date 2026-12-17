@@ -1605,6 +1605,10 @@ await step('rampage', () => {
     if (want && !(heap && heap.count >= want)) fail(`rampage: ${heap ? heap.count : 0} rubble heaps for ${want} fallen buildings`);
     if (heap) { let bad = 0; for (let i = 0; i < heap.count; i++) { heap.getMatrixAt(i, m4); const e = m4.elements; if (!e.every(Number.isFinite) || Math.abs(e[5]) < 0.5 || Math.abs(e[5]) > 9) bad++; } if (bad) fail(`rampage: ${bad} rubble heaps not risen or out of shape`); }
     summary += `heaps ${heap ? heap.count : 0}; `;
+    // (the street round them coated in their dust; split where the tower landed)
+    const dust = scene.children.find((o) => o.userData.groundDust), crack = scene.children.find((o) => o.userData.groundCrack);
+    if (want && !(dust && dust.count > 0)) fail('rampage: no dust settled round the fallen buildings');
+    summary += `dust ${dust ? dust.count : 0}, cracks ${crack ? crack.count : 0}; `;
   }
   if (scene.children.some((o) => o.userData.fallBand)) fail('rampage: band meshes left in the scene after the falls');
   for (const b of live) if (!low.includes(b)) for (const sl of b._glbSlots || []) { sl.im.getMatrixAt(sl.idx, m4); if (Math.abs(m4.elements[0]) + Math.abs(m4.elements[5]) + Math.abs(m4.elements[10]) > 0.01) { fail('rampage: a fallen building is still drawn in a shared mesh'); break; } }

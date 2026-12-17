@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.86', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.87', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -5007,7 +5007,10 @@ let _chainBlast = false;
 // A building's fall (city.js _startFall): a big one the player brought down holds the moment as
 // it starts to go, and lands with a second boom. size 0..1: a shop .. a skyscraper.
 let _bigFallAt = -10;
+// How loud a building's fall is where the kaiju stands (city.js falls: audio.collapseLayer)
+function _fallVol(b) { const kp = state.kaiju && state.kaiju.root.position; return kp ? THREE.MathUtils.clamp(1.15 - Math.hypot(b.x - kp.x, b.z - kp.z) / 320, 0.08, 1) : 0.5; }
 world.onBuildingFalling = (b, size) => {
+  if (size >= 0.15) { const v = _fallVol(b); audio.collapseLayer('crack', size, v); audio.collapseLayer('rumble', size, v); }
   if (_dmgSrc || state.gameOver || !(size >= 0.6 || b.landmarkId) || world.time - _bigFallAt < 2.5 && world.time >= _bigFallAt) return;
   _bigFallAt = world.time;
   slowMo(0.5, 0.4);
@@ -5029,7 +5032,7 @@ world.onBuildingCritical = (b, size) => {
   const d = kp ? Math.hypot(b.x - kp.x, b.z - kp.z) : 100;
   audio.creak(size, THREE.MathUtils.clamp(1.1 - d / 260, 0, 1));
 };
-world.onBuildingFell = (b, size) => { if (size >= 0.35) audio.collapse(); _fallCrush(b, size); };
+world.onBuildingFell = (b, size) => { if (size >= 0.2) audio.collapseLayer('land', size, _fallVol(b)); _fallCrush(b, size); };
 // A fallen building lands on what stood at its feet: the ground units, cars and people in its
 // footprint and in the spill of its rubble are crushed, to the credit of whoever felled it.
 // (A tower that went over also flattens what it fell across: onTowerCrush.) Not buildings: a

@@ -1027,6 +1027,45 @@ class Audio {
     this._combatFallback('collapse', .82, 490, .61);
   }
 
+  // A shaped noise layer: filter type / frequency / Q, held at vol from `attack` to `hold` s after `delay`, then gone by `dur`
+  _noiseLayer(dur, type, freq, q, vol, delay = 0, attack = 0.02, hold = 0) {
+    const ctx = this.ctx, t = this._now() + delay, len = Math.floor(ctx.sampleRate * dur);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate), data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + attack);
+    if (hold > attack) g.gain.setValueAtTime(Math.max(0.0002, vol), t + hold);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(this.sfxOut);
+    src.start(t); src.stop(t + dur + 0.05);
+  }
+
+  // A collapse in layers (city.js falls, docs/destruction-plan.md 1.4). 'crack': the moment it gives
+  // way, a sharp snap over a low thump; 'rumble': the roar under the fall, as long as a fall that
+  // size takes; 'land': the collapse sample as the last of it comes down, a rain of gravel after
+  // it and, often, glass. size 0..1: a shop .. a skyscraper; vol 0..1 (the caller's distance).
+  collapseLayer(phase, size = 0.5, vol = 1) {
+    if (!this.ctx || this.muted || vol < 0.03) return;
+    const t = this._now(), key = '_cl_' + phase;
+    if (t - (this[key] ?? -9) < (phase === 'rumble' ? 0.6 : 0.15)) return;   // (a burst of collapses: one of each at a time)
+    this[key] = t;
+    if (phase === 'crack') {
+      this._noiseLayer(0.14, 'highpass', 2200, 0.7, 0.4 * vol, 0, 0.004);
+      this.tone(60 + (1 - size) * 45, 0.4, 'sine', 0.5 * vol, -30);
+    } else if (phase === 'rumble') {
+      const dur = 1.3 + size * 2.4;
+      this._noiseLayer(dur, 'lowpass', 150 + size * 60, 0.8, (0.25 + 0.45 * size) * vol, 0, 0.35, dur * 0.6);
+      this._noiseLayer(dur * 0.8, 'bandpass', 600, 1.2, 0.06 * vol, 0.2, 0.3, dur * 0.4);
+    } else if (phase === 'land') {
+      if (!this._play('collapse', 0.6 + 0.5 * size, 1.02 - 0.12 * size)) this._combatFallback('collapse', .82, 490, .61);
+      this._noiseLayer(1.2 + size * 1.2, 'bandpass', 2600, 0.9, (0.08 + 0.1 * size) * vol, 0.12, 0.05, 0.3);
+      if (Math.random() < 0.5) this._play('glass', 0.6 * vol, 1, 0.1 + Math.random() * 0.3);
+    }
+  }
+
   // A building about to go (city.js _setCritical): a low metal groan that bends down in pitch and
   // shudders, with a crackle of masonry under it. Synthesized (no sample). size 0..1: a shop ..
   // a skyscraper; vol 0..1 (the caller's distance). At most one every half-second.
