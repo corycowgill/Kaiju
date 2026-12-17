@@ -300,7 +300,7 @@ export function createControlsUI(controls, { onOpen = () => {}, onClose = () => 
   const visual = $('.cx-visual'), list = $('.cx-list'), status = $('.cx-status'), listenEl = $('.cx-listen');
   let dev = 'kb', listen = null, focusEl = null, prev = {}, cooldown = 0.3, resetArmed = 0, statusTimer = 0, suppressClick = 0;
 
-  function say(msg, kind = '') { status.textContent = msg; status.dataset.kind = kind; clearTimeout(statusTimer); statusTimer = setTimeout(() => { status.textContent = ''; }, 3200); }
+  function say(msg, kind = '') { status.textContent = msg; status.dataset.kind = kind; clearTimeout(statusTimer); statusTimer = setTimeout(() => { status.textContent = ''; }, 4500); }
   function slotLabel(d, code) {
     if (code === null || code === undefined) return null;
     return d === 'kb' ? keyLabel(code) : padGlyph(code);
