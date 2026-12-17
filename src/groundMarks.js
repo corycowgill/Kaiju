@@ -55,10 +55,12 @@ function _crackTexture() {
   return t;
 }
 
-function _pool(cap, map, order, tag) {
+function _pool(cap, map, order, tag, lit) {
   const geo = new THREE.PlaneGeometry(1, 1);
   geo.rotateX(-Math.PI / 2);
-  const mat = new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3, fog: true });
+  // (dust is lit like the street it lies on, or it glows white in a night city; the cracks are dark either way)
+  const opts = { map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3, fog: true };
+  const mat = lit ? new THREE.MeshLambertMaterial(opts) : new THREE.MeshBasicMaterial(opts);
   const im = new THREE.InstancedMesh(geo, mat, cap);
   im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(cap * 3).fill(1), 3);
   im.count = 0; im.frustumCulled = false; im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = false;
@@ -67,7 +69,7 @@ function _pool(cap, map, order, tag) {
 }
 let _dust = null, _crack = null;
 function _ensure(scene) {
-  if (!_dust) { _dust = _pool(DUST_CAP, _dustTexture(), 1, 'groundDust'); _crack = _pool(CRACK_CAP, _crackTexture(), 2, 'groundCrack'); }
+  if (!_dust) { _dust = _pool(DUST_CAP, _dustTexture(), 1, 'groundDust', true); _crack = _pool(CRACK_CAP, _crackTexture(), 2, 'groundCrack', false); }
   for (const p of [_dust, _crack]) if (p.im.parent !== scene) { p.next = 0; p.count = 0; p.im.count = 0; scene.add(p.im); }
 }
 function _place(p, x, z, r, y, color) {
@@ -84,7 +86,7 @@ function _place(p, x, z, r, y, color) {
 export function addGroundDust(scene, x, z, r, stone = null) {
   if (!scene || !(r > 0)) return;
   _ensure(scene);
-  _col.setRGB(0.86, 0.83, 0.78);
+  _col.setRGB(0.8, 0.77, 0.72);
   if (stone) _col.lerp(stone, 0.25);
   _place(_dust, x, z, r, 0.09, _col.multiplyScalar(_rnd(0.9, 1.05)));
 }

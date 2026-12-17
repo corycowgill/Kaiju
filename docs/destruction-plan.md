@@ -73,7 +73,7 @@ What we already do well, measured against those lessons:
 | Set pieces | GigaBash | None | **Medium**: no gas stations, substations, fuel tanks, water mains |
 | Determinism | Teardown | Each client rolls its own dice (topple, lean, blocks); online skips crush | **Small**: seeded per building would make online, replays and perf diffs agree |
 
-## Status (v1.29.90)
+## Status (v1.29.91)
 
 Done: 1.1 About to go, 1.2 Grit and glass, 1.3 Dust settles, 1.4 Sound layers, 1.5 Seeded falls,
 2.1 Collapse follows the damage (crown snap, base kick), 2.2 Debris that hits, 2.3 Standing stumps,
