@@ -25,11 +25,11 @@ const FRAMES = {
   rimehorn: { az: -35, el: 5, zoom: 1.45, aim: 0.7 }, vesperax: { az: -30, el: 4, zoom: 1.45, aim: 0.7 },
   thornwake: { az: -35, el: 4, zoom: 1.4, aim: 0.7 }, ferrumaw: { az: -40, el: 4, zoom: 1.4, aim: 0.65 },
   mecha: { az: -40, el: 5, zoom: 1.4, aim: 0.8 },   // the long tail drags the body centre back
-  godzilla: { az: -25, el: 3, zoom: 1.32, aim: 0.85 }, // (three-quarter, head turned toward camera-right)
+  godzilla: { az: -25, el: 3, zoom: 1.3, aim: 0.8 },
 };
 // Pose: the clip (name pattern) and time each portrait is taken at; default the alert clip at
-// 0.6 s. Gorrak's alert pose catches its jaw mid-snarl and twisted off-line: a closed-mouth pose.
-const POSES = { godzilla: { clip: 'alert', t: 2.5 } };
+// 0.6 s. Gorrak's alert pose catches its jaw mid-snarl and twisted off-line: mid-walk instead.
+const POSES = { godzilla: { clip: 'walking', t: 0.6 } }; // (mid-stride, both arms out)
 const qs = new URLSearchParams(location.search);
 const selected = qs.get('kaiju');
 // (?clip=&t=&az=&el=&zoom=&aim= override the tables for one kaiju: for trying framings)
