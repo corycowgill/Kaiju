@@ -25,8 +25,14 @@ const FRAMES = {
   rimehorn: { az: -35, el: 5, zoom: 1.45, aim: 0.7 }, vesperax: { az: -30, el: 4, zoom: 1.45, aim: 0.7 },
   thornwake: { az: -35, el: 4, zoom: 1.4, aim: 0.7 }, ferrumaw: { az: -40, el: 4, zoom: 1.4, aim: 0.65 },
   mecha: { az: -40, el: 5, zoom: 1.4, aim: 0.8 },   // the long tail drags the body centre back
+  godzilla: { az: -25, el: 3, zoom: 1.32, aim: 0.85 }, // (three-quarter, head turned toward camera-right)
 };
-const selected = new URLSearchParams(location.search).get('kaiju');
+// Pose: the clip (name pattern) and time each portrait is taken at; default the alert clip at
+// 0.6 s. Gorrak's alert pose catches its jaw mid-snarl and twisted off-line: a closed-mouth pose.
+const POSES = { godzilla: { clip: 'alert', t: 2.5 } };
+const qs = new URLSearchParams(location.search);
+const selected = qs.get('kaiju');
+// (?clip=&t=&az=&el=&zoom=&aim= override the tables for one kaiju: for trying framings)
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W * SS, H * SS, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
@@ -41,8 +47,12 @@ for (const [key, monster] of Object.entries(MONSTERS)) {
   const root = gltf.scene;
   root.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; for (const m of [].concat(o.material)) m.envMapIntensity = 0.35; } });
   // idle pose
-  const clip = gltf.animations.find((c) => /alert/i.test(c.name)) || gltf.animations.find((c) => /idle/i.test(c.name)) || gltf.animations[0];
-  if (clip) { const mixer = new THREE.AnimationMixer(root); mixer.clipAction(clip).play(); mixer.setTime(Math.min(0.6, clip.duration / 2)); }
+  const P = { clip: 'alert', t: 0.6, ...POSES[key] };
+  if (qs.has('clip')) P.clip = qs.get('clip');
+  if (qs.has('t')) P.t = +qs.get('t');
+  const want = new RegExp(P.clip, 'i');
+  const clip = gltf.animations.find((c) => want.test(c.name)) || gltf.animations.find((c) => /idle/i.test(c.name)) || gltf.animations[0];
+  if (clip) { const mixer = new THREE.AnimationMixer(root); mixer.clipAction(clip).play(); mixer.setTime(Math.min(P.t, clip.duration - 0.01)); }
   root.updateMatrixWorld(true);
   const box = new THREE.Box3();
   root.traverse((o) => { if (o.isSkinnedMesh) { o.computeBoundingBox(); box.union(o.boundingBox.clone().applyMatrix4(o.matrixWorld)); } else if (o.isMesh) box.expandByObject(o); });
@@ -50,7 +60,8 @@ for (const [key, monster] of Object.entries(MONSTERS)) {
   const scene = new THREE.Scene(); scene.environment = env; scene.add(root);
   const cam = new THREE.PerspectiveCamera(26, W / H, 0.01, 1000);
   let head = null; root.traverse((o) => { if (!head && o.isBone && o.name === 'Head') head = o; });
-  const F = FRAMES[key] || FRAME;
+  const F = { ...(FRAMES[key] || FRAME) };
+  for (const k of ['az', 'el', 'zoom', 'aim']) if (qs.has(k)) F[k] = +qs.get(k);
   const tg = head ? c.clone().lerp(head.getWorldPosition(new THREE.Vector3()), F.aim) : c.clone();
   const dist = 0.5 * s.y / F.zoom / Math.tan(THREE.MathUtils.degToRad(13));
   const a = THREE.MathUtils.degToRad(F.az), e = THREE.MathUtils.degToRad(F.el);
