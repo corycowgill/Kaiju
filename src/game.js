@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.95', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.96', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -5724,11 +5724,12 @@ function beginAtomicBreath(cfg) {
 // matches use), energy gathers at its head, and the lens kicks on the release (the film
 // pass's fringe and vignette, back to rest within a third of a second). With a full rage
 // bar the body keeps a slow pulse of the ultimate's colour: the power is ready.
+// (glows toned down a third: the body flashed white under the bloom)
 const _CAST = {
-  beam: { glow: 0.6, hold: 0.35, fade: 0.7, gather: 0.35, punch: 0.5 },
-  roar: { glow: 0.55, hold: 0.45, fade: 0.8, gather: 0, punch: 0.6 },
-  charge: { glow: 0.7, hold: 0.3, fade: 0.6, gather: 0, punch: 0.8 },
-  ult: { glow: 1.0, hold: 1.0, fade: 1.6, gather: 0.55, punch: 1.6 },
+  beam: { glow: 0.4, hold: 0.35, fade: 0.7, gather: 0.35, punch: 0.5 },
+  roar: { glow: 0.36, hold: 0.45, fade: 0.8, gather: 0, punch: 0.6 },
+  charge: { glow: 0.46, hold: 0.3, fade: 0.6, gather: 0, punch: 0.8 },
+  ult: { glow: 0.66, hold: 1.0, fade: 1.6, gather: 0.55, punch: 1.6 },
 };
 const _cast = { hex: 0, peak: 0, t: 0, hold: 0, fade: 0, shown: 0, shownHex: -1, punch: 0, punchT: 0, ca0: null, vig0: null, clock: 0 };
 function castPresence(kind, colorHex) {
@@ -5750,7 +5751,7 @@ function updateCastPresence(dt) {
       if (u <= 0) _cast.peak = 0; else g = _cast.peak * u;
     }
     if (!lone && state.rage >= 100 && !(state.cooldowns.ult > 0) && state.monsterCfg) {
-      const ready = 0.2 + 0.12 * Math.sin(_cast.clock * 3.2);
+      const ready = 0.13 + 0.07 * Math.sin(_cast.clock * 3.2);
       if (ready > g) { g = ready; hex = state.monsterCfg.beam.glow ?? state.monsterCfg.beam.color; }
     }
     g = Math.round(g * 50) / 50;
@@ -6319,6 +6320,9 @@ function fireMelee() {
   }
   const dmg = state.monsterCfg.stats.melee;
   const contacts = damageInRadius(center, 17, dmg, false, false, 'melee');
+  // Swat: for the length of the swing, a helicopter or jet in arm's reach is knocked out of the sky
+  _swat.t = 0.32; _swat.hit.clear(); _swat.n = 0;
+  _swatTick(0);
   state.rage = Math.min(state.maxRage, state.rage + 4);
   // Animate arm swing (GLB uses punch combo, procedural uses armR swing)
   if (state.kaiju.glb) {
@@ -6329,6 +6333,44 @@ function fireMelee() {
     if (armR) armR.userData.swing = 0.4;
   }
   if (!contacts) audio.hit();
+}
+
+// SMASH swats aircraft. The swing stays live for ~0.3 s (a jet crosses its reach in a
+// blink): any helicopter or jet within arm's reach of the kaiju - in front of it, or
+// right overhead - goes down in one blow. Reach scales with the kaiju: horizontally
+// 34 u x scale, vertically up to ~1.8x its head height (Gorrak: head ~22 u, so
+// helicopters at 18-26 u and low jet passes at 38-46 u are both in reach).
+const _swat = { t: 0, n: 0, hit: new Set() };
+const _swatHead = new THREE.Vector3();
+function _swatTick(dt) {
+  if (_swat.t <= 0) return;
+  _swat.t -= dt;
+  const k = state.kaiju;
+  if (!k || !state.monsterCfg || state.gameOver) { _swat.t = 0; return; }
+  const kp = k.root.position, sc = state.monsterCfg.stats.scale || 1;
+  let headY = 22 * sc;
+  if (k.head) { k.head.getWorldPosition(_swatHead); headY = Math.max(8, _swatHead.y - kp.y); }
+  const top = kp.y + headY * 1.8 + 4, reach = 34 * sc, near = 16 * sc, cosMax = Math.cos(1.4);
+  const fx = Math.sin(state.yaw), fz = Math.cos(state.yaw);
+  let n = 0;
+  for (let i = 0; i < world.enemies.length; i++) {
+    const e = world.enemies[i];
+    if (e.dead || (e.type !== 'heli' && e.type !== 'jet') || _swat.hit.has(e)) continue;
+    const p = e.root.position, dx = p.x - kp.x, dz = p.z - kp.z, d = Math.hypot(dx, dz);
+    if (d > reach || p.y > top) continue;
+    if (d > near && (dx * fx + dz * fz) / d < cosMax) continue; // (beyond arm's length: only in front)
+    _swat.hit.add(e);
+    world.spawnHitPulse(p.clone(), 0xffcc66);
+    world.spawnSparks(p.clone(), 10);
+    e.damage(Math.max(e.hp + 1, state.monsterCfg.stats.melee), world);
+    n++;
+  }
+  if (n) {
+    _swat.n += n;
+    world.shake(0.45, 0.25);
+    rumble(0.7, 0.5, 160);
+    toastMini(_swat.n > 1 ? `SWATTED ×${_swat.n}!` : 'SWATTED!', 'good');
+  }
 }
 
 // ------------------------- Collision -------------------------
@@ -6861,6 +6903,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     if (actDown('stomp') || padInput.pressed.stomp) fireStomp();
   }
   if (!ext && C.melee && !_onlineInputBlocked && _attackHeld()) fireMelee();
+  _swatTick(dt);
   if (padInput.pressed.pause) togglePause();
 }
 

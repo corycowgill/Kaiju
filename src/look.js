@@ -324,9 +324,16 @@ if ( lkCls > 3.5 ) {
   vec4 lkGlow = lkCls > 4.5 ? uLook[25] : uLook[24];
   vec3 lkRn = inverseTransformDirection( normal, viewMatrix );
   float lkNV = 1.0 - clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 );
-  float lkFres = pow( lkNV, lkRimC.w );
+  // (half strength, and a tighter falloff: only the true silhouette edge catches it, not every
+  //  thin spine and wing - at full strength the body read as lit from inside and bloomed)
+  float lkFres = pow( lkNV, lkRimC.w + 1.2 );
   float lkSide = clamp( dot( lkRn, uLook[0].xyz ) * 0.6 + 0.5, 0.0, 1.0 );
-  outgoingLight += mix( uLook[23].rgb, lkRimC.rgb, lkSide ) * ( lkFres * uLook[23].w * ( 0.45 + 0.55 * clamp( lkRn.y + 0.75, 0.0, 1.0 ) ) );
+  outgoingLight += mix( uLook[23].rgb, lkRimC.rgb, lkSide ) * ( lkFres * uLook[23].w * 0.5 * ( 0.45 + 0.55 * clamp( lkRn.y + 0.75, 0.0, 1.0 ) ) );
+  // The body's own light stays under the bloom threshold (0.92-1.1 by city): a soft knee from
+  // 0.7 that never passes 0.88, so sunlit skin and specular glints shade but do not glow.
+  // The fight glow below is added after it: a power or a full rage bar still lights the body up.
+  float lkPk = max( max( outgoingLight.r, outgoingLight.g ), outgoingLight.b );
+  if ( lkPk > 0.7 ) outgoingLight *= ( 0.7 + 0.18 * ( 1.0 - exp( -( lkPk - 0.7 ) / 0.18 ) ) ) / lkPk;
   // (steep: wings and tails are full of grazing angles, a soft falloff tints the whole body)
   float lkNV2 = lkNV * lkNV;
   outgoingLight += lkGlow.rgb * ( lkGlow.w * ( 0.05 + 2.2 * lkNV2 * lkNV2 ) );

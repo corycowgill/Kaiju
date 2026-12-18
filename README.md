@@ -73,7 +73,7 @@ VS and Lone Soldier are hidden from the mode cards for now (one CSS rule in `ind
 - **WASD** -- move
 - **Mouse** -- look (click the canvas to lock the pointer)
 - **Shift** -- sprint
-- **LMB** -- melee smash
+- **LMB** -- melee smash (also swats helicopters and jets in arm's reach out of the sky)
 - **1 / 2 / 3** -- beam / roar / charge
 - **Space** -- stomp shockwave
 - **Q** -- Ultimate (when rage is full)
