@@ -26,6 +26,8 @@ import { addRubbleHeap, updateRubbleHeaps, stageRubbleHeaps, addRuinCap } from '
 import { emitGrit, tickGrit, resetGrit, stageGrit } from './grit.js';
 import { addGroundDust, addGroundCracks, stageGroundMarks } from './groundMarks.js';
 import { trimClips, hideBones } from './enemies.js';
+import { createStructure, strike, settle, fail, detach, crushCells, crushOf, freeChunk, splitChunk, groupsOf, boxesOf, massOf, integrity, standingLevels, shownId, columnStands, crushEnergy } from './structure.js';
+import { createChunkWorld, loadChunkPhysics, chunkPhysicsReady, GRAVITY } from './chunkPhysics.js';
 
 // Shared GLTFLoader instance — must be declared early because loadTreeTemplates()
 // and loadPedestrianTemplates() run at module-load time via top-level await in game.js.
@@ -1259,7 +1261,8 @@ export class Building {
     //  raycasts use the global body InstancedMesh + instanceId now.)
   }
 
-  damage(amount, hitPoint, world) {
+  /** blow: { r } the reach of the blow about hitPoint (a fist, a beam, a body), for a building with a structure. */
+  damage(amount, hitPoint, world, blow = null) {
     if (this.destroyed || this._noCrush) return 0;
     // (Infinity: a blow meant to bring it down whatever its health)
     amount = amount === Infinity ? this.hp + 1 : amount / toughnessOf(this);
@@ -1305,10 +1308,18 @@ export class Building {
       if (sl > 0.3) { this._sideX = (this._sideX || 0) + sx / sl * amount; this._sideZ = (this._sideZ || 0) + sz / sl * amount; }
     }
     this._dmgTot = (this._dmgTot || 0) + amount;
+    // Its structure takes the blow where it landed, and is solved again: what was holding gives way or not,
+    // what is no longer held comes loose (_structFor, structure.js). Its health is what is left standing.
+    const st = world && amount > 0 ? _structFor(world, this) : null;
+    if (st) {
+      _seeded(this._rng || (this._rng = _rngFor(this)), () => { _stSolve(world, st, _stStrike(world, st, amount, hitPoint, blow)); });
+      _stHealth(st);
+    }
     if (this.hp <= 0) {
       this.collapse(world);
       return this.maxHp; // score
     }
+    if (st) return amount;
     // Hit hard enough high up, a tower's crown breaks off and falls; the rest stands, shorter (_crownSnap)
     if (world && this._crownDmg >= this.maxHp * _CROWN_SHARE && this.h >= _CROWN_H && !this._crownCut && nowPct > _CRIT_AT) {
       if (_seeded(this._rng || (this._rng = _rngFor(this)), () => _crownSnap(world, this))) return amount;
@@ -1335,7 +1346,10 @@ export class Building {
     // The fall: the building comes down as sections of its own model (or, past the caps,
     // as one sinking mass), and only then leaves the scene (_startFall / _updateFalls).
     // null: it goes at once, as every building used to.
-    const fall = world ? _startFall(world, this) : null;
+    // (with a structure: what is left of it gives up, _stCollapse, and comes down as its pieces)
+    const st = world ? _structFor(world, this) : null;
+    const fall = world ? (st ? _stCollapse(world, this, st) : _startFall(world, this)) : null;
+    if (_chunkWorld && !st) _chunkWorld.removeStatic(this);
     if (this._dmg) _dropDamage(this, false);   // (its bands and blocks have its holes now)
     // Hide our slot in the global body InstancedMesh (deferred flush)
     if (!fall && this._bodyIM && this._bodyIndex >= 0) {
@@ -1415,7 +1429,12 @@ export class Building {
     }
     if (world) _setPieces(world, this);
     if (world) {
-      if (fall && !fall.squash) _fallBegin(world, fall);   // (its effects come in stages, as each section goes)
+      if (fall && fall.struct) {
+        // (the blow that breaks it; the rest of its show is its pieces')
+        world.spawnExplosion(new THREE.Vector3(st.x - st.blowX * this.w * 0.3, Math.min(st.H * 0.3, 9), st.z - st.blowZ * this.d * 0.3), 0.9 + fall.size * 1.3);
+        world.shake(0.5 + fall.size * 0.7, 0.5);
+        world.onBuildingFalling?.(this, fall.size);
+      } else if (fall && !fall.squash) _fallBegin(world, fall);   // (its effects come in stages, as each section goes)
       else {
         world.shake(festival ? .16 : ruin ? .2 + Math.min(.35, this.h * .06) : .9 + Math.min(.7, this.h / 40), festival ? .18 : ruin ? .25 : .7);
         // Fireballs, flying debris, the dust plume and ring, the burning column:
@@ -3188,6 +3207,711 @@ function _endFall(f, inScene = true) {
     b.group.traverse((o) => { const g = o.geometry; if (g && !g.userData.template && !g.userData.shared) g.dispose(); });
   }
 }
+// ---- Structure: buildings that break where they are hit and fall as their structure decides ----
+// (docs/destruction-plan.md, part 4.) A building of _ST_MIN_H and up that is hit gets a structure
+// (structure.js): a coarse grid of load-bearing cells fitted to its own model (the outline of
+// its triangles level by level: setbacks, round plans and podiums are in it), in the frame of
+// its lot. Every blow takes health from the cells where it landed and crushes those that run
+// out; the structure is solved again, and what is no longer held up comes loose as rigid
+// chunks that fall, tip, slide and pile up in a rigid-body world (chunkPhysics.js), and crush
+// and bring down what they land on, their own building first: a storey cut through drops the
+// top onto the rest, which gives way floor by floor if it cannot take it; a tower undermined on
+// one side goes over that way.
+// How it is drawn: the tear shader's mode 4. The building leaves the city's shared meshes and
+// is drawn as copies of its own meshes that look each fragment's cell up in a small texture
+// (the mask: a level a row; r the id of the piece the cell belongs to, g how near a break);
+// what stands draws id 1, every chunk its own id with its body's transform. So a piece in the
+// street is exactly the piece missing from the building, whatever its shape, at a draw per
+// mesh. Behind every break the structure shows: floors and columns (the instanced insides).
+// Budgets: _ST_MAX buildings with a structure, _ST_CHUNKS loose pieces and _ST_MESHES draws at
+// once; past them, and for low buildings, bridges, festival kit, landmarks built as their
+// own meshes, buildings seen only as their far model, and online, the fall above is used.
+const _ST_MAX = isMobile ? 4 : 26;
+const _ST_CHUNKS = isMobile ? 10 : 80;
+const _ST_MESHES = isMobile ? 16 : 150;
+const _ST_CELL = isMobile ? 4 : 3;               // u: a structural cell (a few bays, three or four storeys)
+const _ST_DIM = isMobile ? [5, 14] : [8, 30];    // most cells across, and up
+const _ST_MIN_H = 8;
+const _ST_PER_FRAME = isMobile ? 1 : 3;          // structures made in one frame (each slices its model level by level)
+const _ST_HP = 0.5;                              // a full level's cells together hold this share of the building's health
+const _ST_DOWN = 0.4;                            // less than this of its structure standing: the building is down
+const _ST_K_HIT = 0.004;                         // health a building takes from a piece landing on it, per unit of energy
+const _ST_BREAK = 55;                            // energy per cell (u2/s2) a piece loses in a blow before it breaks up
+const _ST_LOSE = [0.1, 0.05, 0.02, 0];           // share of its cells a piece may lose to one blow, by how often it has broken up
+const _ST_RUIN = 2.0;                            // s a ruin that must make room takes to sink away
+const _structs = [];
+const _stRecs = [];        // every loose piece: { st, id, cells, n, body, meshes, cores, inv0, M, ... }
+let _chunkWorld = null, _stChunks = 0, _stMeshes = 0, _stMadeT = -1, _stMadeN = 0, _stLast = null, _stSeq = 0, _stDustT = -1;
+const _stQ = new THREE.Quaternion(), _stP = new THREE.Vector3(), _stOne = new THREE.Vector3(1, 1, 1), _stM = new THREE.Matrix4(), _stV = new THREE.Vector3();
+
+/** Is (px, pz) within the outline's reach along both axes (walls to either side of it both ways)? Not the
+ *  even-odd rule: a model of several shells that overlap, or one left open, has no reliable inside. */
+function _stInside(segs, px, pz) {
+  let l = false, r = false, u = false, d = false;
+  for (let i = 0; i < segs.length; i += 4) {
+    const ax = segs[i], az = segs[i + 1], bx = segs[i + 2], bz = segs[i + 3];
+    if ((az > pz) !== (bz > pz)) { const x = ax + (pz - az) / (bz - az) * (bx - ax); if (x > px) r = true; else l = true; }
+    if ((ax > px) !== (bx > px)) { const z = az + (px - ax) / (bx - ax) * (bz - az); if (z > pz) d = true; else u = true; }
+    if (l && r && u && d) return true;
+  }
+  return false;
+}
+/** Room for a structure of n meshes: a ruin that has lain longest starts to sink away (and this one waits for
+ *  the fall above); a damaged building far off is made whole again. false: none now. */
+function _stRoom(world, n) {
+  const kp = world.kaijuPos, kp0 = kp && Number.isFinite(kp.x) && Number.isFinite(kp.z) ? kp : null;
+  for (let guard = 0; guard < 8 && (_structs.length >= _ST_MAX || _stMeshes + n > _ST_MESHES); guard++) {
+    let pick = null, best = -Infinity;
+    for (const q of _structs) {
+      if (q.fade >= 0 || q.chunks.size) continue;
+      // (ruins first, the oldest; then the standing one farthest from the kaiju)
+      const score = q.down ? 1e9 - q.seq : kp0 ? (q.x - kp0.x) ** 2 + (q.z - kp0.z) ** 2 : -q.seq;
+      if (score > best) { best = score; pick = q; }
+    }
+    if (!pick) return false;
+    if (pick.down) { pick.fade = world.time; return false; }
+    _stDrop(pick, true);
+  }
+  return _structs.length < _ST_MAX && _stMeshes + n <= _ST_MESHES;
+}
+/** b's structure: the one it has, or a new one if it can have one now. null: it keeps the old damage and fall. */
+function _structFor(world, b) {
+  if (b._st) return b._st.fade >= 0 ? null : b._st;
+  if (world.noStructure || world.noCrownSnap === true || !world.scene || typeof world.time !== 'number') return null;
+  if (b.fest || b.isFence || b.isBridge || b._wound || b._crownCut || !(b.h >= _ST_MIN_H) || !b._glbSlots || !b._glbSlots.length) return null;
+  const near0 = b._glbSlots.filter((s) => !s.im.userData.lodFar);
+  if (!near0.length || near0.length > 6 || !near0.every((s) => s.im.visible !== false && s.im.parent)) return null;
+  if (_stMadeT !== world.time) { _stMadeT = world.time; _stMadeN = 0; }
+  if (_stMadeN >= _ST_PER_FRAME || !_stRoom(world, near0.length)) return null;
+  _stMadeN++;
+  if (b._crit) _clearCritical(b, true);
+  if (b._dmg) _dropDamage(b, true);
+  rememberBuilding(b);
+  const slots = b._glbSlots.map((s) => { const m0 = new THREE.Matrix4(); originalMatrix(b, s.im, s.idx, m0); return { im: s.im, idx: s.idx, m0 }; });
+  const near = slots.filter((s) => !s.im.userData.lodFar);
+  const tris = _nearTris(near);
+  const ob = b.obb, bx = b.group.position.x, bz = b.group.position.z, c = ob ? ob.c : 1, s = ob ? ob.s : 0;
+  let W = ob ? ob.hw * 2 : b.w, D = ob ? ob.hd * 2 : b.d, cx = bx, cz = bz;
+  const H = b.h;
+  if (tris) {
+    // (the grid sits on the model itself, in the lot's frame: a model may be off its lot's middle. Parts far
+    // off it, which some hold, are left to the cells at the grid's edge)
+    const m = Math.max(2, 0.15 * Math.max(W, D));
+    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+    for (const { V } of tris) for (let i = 0; i < V.length; i += 3) {
+      const rx = V[i] - bx, rz = V[i + 2] - bz, lx = c * rx - s * rz, lz = s * rx + c * rz;
+      if (lx < x0) x0 = lx; if (lx > x1) x1 = lx; if (lz < z0) z0 = lz; if (lz > z1) z1 = lz;
+    }
+    x0 = Math.max(x0, -W / 2 - m); x1 = Math.min(x1, W / 2 + m); z0 = Math.max(z0, -D / 2 - m); z1 = Math.min(z1, D / 2 + m);
+    if (x1 - x0 > 1 && z1 - z0 > 1) {
+      const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+      cx = bx + mx * c + mz * s; cz = bz - mx * s + mz * c;
+      W = x1 - x0; D = z1 - z0;
+    }
+  }
+  const dim = (len, most) => (len < _ST_CELL * 1.5 ? 1 : THREE.MathUtils.clamp(Math.round(len / _ST_CELL), 2, most));
+  const nx = dim(W, _ST_DIM[0]), nz = dim(D, _ST_DIM[0]), ny = THREE.MathUtils.clamp(Math.round(H / _ST_CELL), 2, _ST_DIM[1]);
+  const sx = W / nx, sy = H / ny, sz = D / nz, N = nx * ny * nz;
+  // Where there is building in each cell: four points of it against the model's outline at its level
+  const solid = new Uint8Array(N), fill = new Uint8Array(N).fill(4);
+  if (tris) {
+    let low = 0;
+    for (let iy = 0; iy < ny; iy++) {
+      const segs = _outlineAt(tris, (iy + 0.5) * sy);
+      for (let iz = 0; iz < nz; iz++) for (let ix = 0; ix < nx; ix++) {
+        let n = 0;
+        for (let k = 0; k < 4; k++) {
+          const lx = (ix + (k & 1 ? 0.72 : 0.28)) * sx - W / 2, lz = (iz + (k & 2 ? 0.72 : 0.28)) * sz - D / 2;
+          if (_stInside(segs, cx + lx * c + lz * s, cz - lx * s + lz * c)) n++;
+        }
+        const i = ix + nx * (iz + nz * iy);
+        fill[i] = n;
+        if (n >= 2) { solid[i] = 1; if (iy < ny / 2) low++; }
+      }
+    }
+    // (a model the slices make nothing of: it is taken for its box)
+    if (low < 0.25 * nx * nz * Math.ceil(ny / 2)) { solid.fill(1); fill.fill(4); }
+  } else solid.fill(1);
+  let perLevel = 1;
+  for (let iy = 0; iy < ny; iy++) { let n = 0; for (let k = 0; k < nx * nz; k++) n += solid[k + nx * nz * iy]; perLevel = Math.max(perLevel, n); }
+  const S = createStructure({ nx, ny, nz, sx, sy, sz, solid, type: H >= 15 ? 'frame' : 'masonry', cellHp: b.maxHp * _ST_HP / perLevel });
+  if (!S.solidCount) return null;
+  const tex = new THREE.DataTexture(new Uint8Array(N * 4), nx * nz, ny, THREE.RGBAFormat);
+  tex.magFilter = tex.minFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.flipY = false;
+  const tint = _tintOf(b);
+  const st = { b, S, tris, slots, near, tex, x: cx, z: cz, c, s, rot: Math.atan2(s, c), W, D, H, nx, ny, nz, sx, sy, sz, fill,
+    meshes: [], chunks: new Map(), cores: new Map(), sid: new Uint8Array(N), brk: new Uint8Array(N), rev: -1, down: false, fell: false, landedBig: false,
+    fade: -1, t0: world.time, downT: -1, seq: _stSeq++, statics: false, boxes: [], blowX: 0, blowZ: 0, rams: 0, dustT: -1, size: Math.min(1, (H + Math.max(b.w, b.d)) / 110),
+    color: tint != null ? new THREE.Color(tint) : _boxDebrisTint || b.body.material.color, tint, world, far: null, touch: null, drop: null };
+  st.touch = (px, pz, radius, top) => _stTouch(st, px, pz, radius, top);
+  st.drop = () => _stDrop(st, true);
+  _readyNear(near);
+  for (const sl of near) {
+    const im = _stPiece(st, sl, 1);
+    im.frustumCulled = true; im.computeBoundingSphere();
+    world.scene.add(im);
+    st.meshes.push(im);
+  }
+  for (const sl of slots) { sl.im.setMatrixAt(sl.idx, _zeroMatrix); sl.im.instanceMatrix.needsUpdate = true; }
+  // (and out of the far merged mesh of its tile: its triangles are kept, to put back if it is made whole again)
+  if (b._farProxy) {
+    const { index, start, count } = b._farProxy;
+    st.far = { index, start, saved: index.array.slice(start, start + count) };
+    index.array.fill(0, start, start + count); index.needsUpdate = true;
+  }
+  b._st = st;
+  b._h0 = b._h0 || b.h;
+  _structs.push(st);
+  _stRefresh(world, st);
+  return st;
+}
+/** A copy of building mesh sl of st that draws the cells with this id. */
+function _stPiece(st, sl, id) {
+  const im = _takePiece(sl, true), U = im.userData.carve;
+  U.uCarveMode.value = 4; U.uCarveGlow.value = 0.8; U.uCarveMask.value = st.tex;
+  U.uCarveG0.value.set(st.x, 0, st.z, id); U.uCarveG1.value.set(st.c, st.s, st.nx, st.nz); U.uCarveG2.value.set(1 / st.sx, 1 / st.sy, 1 / st.sz, st.ny);
+  im.userData.fallDamage = true; im.userData.structId = id;
+  if (!isMobile && sl.im.castShadow) _castPiece(im);
+  _stMeshes++;
+  return im;
+}
+function _stGive(im) {
+  const U = im.userData.carve;
+  U.uCarveMask.value = null; U.uCarveMode.value = 0;
+  im.matrix.identity(); im.matrixWorld.identity();
+  _givePiece(im);
+  _stMeshes--;
+}
+/** The middle of cell i, in the world as the building stood. */
+function _stCellAt(st, i, out) {
+  const ix = i % st.nx, iz = ((i / st.nx) | 0) % st.nz, iy = (i / (st.nx * st.nz)) | 0;
+  const lx = (ix + 0.5) * st.sx - st.W / 2, lz = (iz + 0.5) * st.sz - st.D / 2;
+  return out.set(st.x + lx * st.c + lz * st.s, (iy + 0.5) * st.sy, st.z - lx * st.s + lz * st.c);
+}
+/** A point of the world in the grid's coordinates (structure.js), into out [x, y, z]. */
+function _stLocal(st, x, y, z, out) {
+  const rx = x - st.x, rz = z - st.z;
+  out[0] = st.c * rx - st.s * rz + st.W / 2; out[1] = y; out[2] = st.s * rx + st.c * rz + st.D / 2;
+  return out;
+}
+const _stL = [0, 0, 0];
+/** The nearest point of what still stands of st, below `top`, to (px, pz): { x, z, d2 } or null (none within radius).
+ *  The kaiju walks into the holes it has made. */
+function _stTouch(st, px, pz, radius, top = radius * 2) {
+  const S = st.S, l = _stLocal(st, px, 0, pz, _stL), lx = l[0], lz = l[2], y1 = Math.max(1, Math.ceil(top / st.sy));
+  const x0 = Math.max(0, Math.floor((lx - radius) / st.sx)), x1 = Math.min(st.nx - 1, Math.floor((lx + radius) / st.sx));
+  const z0 = Math.max(0, Math.floor((lz - radius) / st.sz)), z1 = Math.min(st.nz - 1, Math.floor((lz + radius) / st.sz));
+  let bd = radius * radius, bx = 0, bz = 0, any = false;
+  for (let iz = z0; iz <= z1; iz++) for (let ix = x0; ix <= x1; ix++) {
+    if (!columnStands(S, ix, iz, 0, y1)) continue;
+    const qx = Math.max(ix * st.sx, Math.min((ix + 1) * st.sx, lx)), qz = Math.max(iz * st.sz, Math.min((iz + 1) * st.sz, lz));
+    const d2 = (lx - qx) ** 2 + (lz - qz) ** 2;
+    if (d2 < bd) { bd = d2; bx = qx; bz = qz; any = true; }
+  }
+  if (!any) return null;
+  const gx = bx - st.W / 2, gz = bz - st.D / 2;
+  return { x: st.x + gx * st.c + gz * st.s, z: st.z - gx * st.s + gz * st.c, d2: bd };
+}
+
+/** The structure has changed: the mask, the floors that show behind the breaks, what the pieces can land on,
+ *  how high the building stands now. */
+function _stRefresh(world, st) {
+  const S = st.S;
+  if (st.rev === S.rev) return;
+  st.rev = S.rev;
+  const { nx, ny, nz, N } = S, L = nx * nz, sid = st.sid, brk = st.brk, px = st.tex.image.data;
+  for (let i = 0; i < N; i++) sid[i] = shownId(S, i);
+  for (let i = 0; i < N; i++) {
+    const ix = i % nx, iz = ((i / nx) | 0) % nz, iy = (i / L) | 0, v = sid[i];
+    // (which of its faces are breaks: -x, +x, -y, +y, -z, +z, a bit each, for the shader to char the wall toward them)
+    const bits = (ix > 0 && sid[i - 1] !== v ? 1 : 0) | (ix < nx - 1 && sid[i + 1] !== v ? 2 : 0) | (iy > 0 && sid[i - L] !== v ? 4 : 0) | (iy < ny - 1 && sid[i + L] !== v ? 8 : 0)
+      | (iz > 0 && sid[i - nx] !== v ? 16 : 0) | (iz < nz - 1 && sid[i + nx] !== v ? 32 : 0);
+    brk[i] = bits ? 255 : 0;
+    px[i * 4 + 2] = bits;
+  }
+  for (let i = 0; i < N; i++) {
+    let g = brk[i];
+    if (!g) {
+      // (a cell away from a break: sooted a little)
+      const ix = i % nx, iz = ((i / nx) | 0) % nz, iy = (i / L) | 0;
+      if ((ix > 0 && brk[i - 1]) || (ix < nx - 1 && brk[i + 1]) || (iz > 0 && brk[i - nx]) || (iz < nz - 1 && brk[i + nx]) || (iy > 0 && brk[i - L]) || (iy < ny - 1 && brk[i + L])) g = 105;
+    }
+    px[i * 4] = sid[i]; px[i * 4 + 1] = g; px[i * 4 + 3] = 255;
+  }
+  st.tex.needsUpdate = true;
+  // The structure behind every break: a box of bare floors and columns in each cell that has lost a neighbour
+  let moved = false;
+  const tintC = _coreCol.copy(st.tint != null ? _coreCol.set(st.tint) : _coreWhite).lerp(_coreWhite, 0.55).multiplyScalar(0.85);
+  for (const [i, c] of st.cores) {
+    if (S.id[i] && brk[i] === 255 && S.solid[i]) { c.id = S.id[i]; continue; }
+    if (_core) { _freeCore(c.slot); moved = true; }
+    st.cores.delete(i);
+  }
+  for (let i = 0; i < N; i++) {
+    if (!S.solid[i] || !S.id[i] || brk[i] !== 255 || st.fill[i] < 4 || st.cores.has(i)) continue;
+    const ix = i % nx, iz = ((i / nx) | 0) % nz, iy = (i / L) | 0;
+    // (within the walls: drawn in where the cell is at the edge of the plan)
+    const out = (x, z) => x < 0 || z < 0 || x >= nx || z >= nz || !S.solid[x + nx * (z + nz * iy)];
+    const in0 = 0.3, xa = ix * st.sx + (out(ix - 1, iz) ? in0 : 0), xb = (ix + 1) * st.sx - (out(ix + 1, iz) ? in0 : 0);
+    const za = iz * st.sz + (out(ix, iz - 1) ? in0 : 0), zb = (iz + 1) * st.sz - (out(ix, iz + 1) ? in0 : 0);
+    const ya = iy * st.sy + (iy ? 0 : 0.05), yb = (iy + 1) * st.sy - (iy === ny - 1 || !S.solid[i + L] ? 0.25 : 0);
+    if (xb - xa < 0.4 || zb - za < 0.4 || yb - ya < 0.4) continue;
+    const slot = _coreSlot(world);
+    if (slot < 0) break;
+    const C0 = new THREE.Matrix4().makeTranslation(st.x, 0, st.z).multiply(_fM2.makeRotationY(st.rot))
+      .multiply(_fM2.makeTranslation((xa + xb) / 2 - st.W / 2, (ya + yb) / 2, (za + zb) / 2 - st.D / 2)).multiply(_fM2.makeScale(xb - xa, yb - ya, zb - za));
+    st.cores.set(i, { slot, C0, id: S.id[i] });
+    _core.im.setMatrixAt(slot, C0);
+    _core.im.setColorAt(slot, tintC);
+    _core.im.instanceColor.needsUpdate = true;
+    moved = true;
+  }
+  for (const rec of st.chunks.values()) { rec.cores = null; rec.still = false; }
+  if (moved && _core) _coresMoved();
+  if (st.statics) _stStatic(st);
+  if (!st.b.destroyed) st.b.h = Math.max(st.sy, standingLevels(S) * st.sy);
+}
+/** What still stands of st, for the pieces to land on. */
+function _stStatic(st) {
+  if (!_chunkWorld || _chunkWorld.engine !== 'rapier') return;
+  st.boxes = boxesOf(st.S, 1);
+  _chunkWorld.addStatic(st.b, { x: st.x, y: 0, z: st.z, rot: st.rot },
+    st.boxes.map(([x0, y0, z0, x1, y1, z1]) => [(x0 + x1) / 2 * st.sx - st.W / 2, (y0 + y1) / 2 * st.sy, (z0 + z1) / 2 * st.sz - st.D / 2, (x1 - x0) * st.sx / 2, (y1 - y0) * st.sy / 2, (z1 - z0) * st.sz / 2]),
+    { st, b: st.b });
+  st.statics = true;
+}
+/** The rigid-body world, and in it what st's pieces may hit: what stands of st, and the buildings round it (each a box). */
+function _stWorld(world, st) {
+  if (_chunkWorld && _chunkWorld.engine === 'simple' && !isMobile && chunkPhysicsReady() && !_chunkWorld.count) { _chunkWorld.dispose(); _chunkWorld = null; }
+  if (!_chunkWorld) { _chunkWorld = createChunkWorld({ simple: isMobile }); for (const q of _structs) q.statics = false; }
+  if (_chunkWorld.engine !== 'rapier') return;
+  if (!st.statics) _stStatic(st);
+  const grid = world.buildingGrid || st.b._grid;
+  if (!grid || typeof grid.forEachNear !== 'function' || st.ring) return;
+  st.ring = true;
+  grid.forEachNear(st.x, st.z, st.H * 0.9 + 30, (n) => {
+    if (n === st.b || n.destroyed || n._st || n.fest || n.isFence || !(n.h > 1) || _chunkWorld.hasStatic(n)) return;
+    const hw = n.obb ? n.obb.hw : n.w / 2, hd = n.obb ? n.obb.hd : n.d / 2;
+    _chunkWorld.addStatic(n, { x: n.x, y: 0, z: n.z, rot: n.obb ? Math.atan2(n.obb.s, n.obb.c) : 0 }, [[0, n.h / 2, 0, hw, n.h / 2, hd]], { b: n });
+  });
+}
+
+/** A blow of `amount` at `hit` (null: all over it, a fire) on st. Returns the cells it crushed. */
+function _stStrike(world, st, amount, hit, blow) {
+  let r, l;
+  if (hit) {
+    l = _stLocal(st, hit.x, hit.y, hit.z, _stL);
+    l[0] = THREE.MathUtils.clamp(l[0], 0, st.W); l[1] = THREE.MathUtils.clamp(l[1], 0, st.H); l[2] = THREE.MathUtils.clamp(l[2], 0, st.D);
+    r = blow && blow.r > 0 ? blow.r : 3.5;
+    // (which way the blow went: into the building from where it landed)
+    const ox = st.x - hit.x, oz = st.z - hit.z, ol = Math.hypot(ox, oz);
+    if (ol > 0.5) { st.blowX = ox / ol; st.blowZ = oz / ol; }
+  } else { l = _stL; l[0] = st.W / 2; l[1] = st.H * 0.6; l[2] = st.D / 2; r = Math.max(st.W, st.D, st.H); }
+  return strike(st.S, l[0], l[1], l[2], r, amount).crushed;
+}
+/** Cells of st have gone (struck: by a blow): solve it again, show what gave way, drop what came loose. */
+function _stSolve(world, st, struck, failNow = false) {
+  const S = st.S, r = failNow && !S.failing ? fail(S) : settle(S), b = st.b;
+  const quiet = world.time - st.dustT < 0.12 && world.time >= st.dustT;
+  if (struck.length && !quiet) {
+    // The blow: the wall bursts where it landed
+    st.dustT = world.time;
+    const at = _stV.set(0, 0, 0);
+    for (const i of struck) at.add(_stCellAt(st, i, _stP));
+    at.multiplyScalar(1 / struck.length);
+    const ox = at.x - st.x, oz = at.z - st.z, ol = Math.hypot(ox, oz) || 1, n = struck.length;
+    _gritAt(world, at.x, at.y, at.z, Math.min(40, 8 + n * 4), st.sx * 0.8, 7, [0.1, 0.4], st.color, Math.min(3, n), { x: ox / ol, z: oz / ol });
+    world.spawnDustBurst?.(at.clone(), st.sx * (0.8 + 0.15 * Math.min(8, n)), Math.min(6, 2 + n));
+    _shed(world, b, at, Math.min(isMobile ? 2 : 6, 1 + n), ox / ol, oz / ol, [0.5, Math.min(2.2, 0.8 + st.sx * 0.3)], 10, st.sx * 0.6);
+    if (Math.random() < 0.12 * Math.min(3, n)) _addFire(world, at.x, Math.max(0.5, at.y - st.sy * 0.4), at.z, THREE.MathUtils.clamp(st.sx * 0.5, 1.0, 2.6), rand(8, 14), st);
+  }
+  if (r.crushed.length) {
+    // Given way under the load: dust blown out at that level, grit, a jolt
+    const at = _stV.set(0, 0, 0);
+    for (const i of r.crushed) at.add(_stCellAt(st, i, _stP));
+    at.multiplyScalar(1 / r.crushed.length);
+    world.spawnDustBurst?.(at.clone(), Math.max(st.W, st.D) * 0.45 + 2, Math.min(8, 3 + Math.round(r.crushed.length / 4)));
+    _gritAt(world, at.x, at.y, at.z, Math.min(60, 10 + r.crushed.length * 2), Math.max(st.W, st.D) * 0.45, 6, [0.12, 0.45], st.color, 2);
+    world.spawnSmoke?.(at.clone(), 1.4 + st.size * 1.4);
+    world.shake?.(0.15 + st.size * 0.3, 0.2);
+  }
+  for (const ch of r.chunks) _stSpawn(world, st, ch.id, ch.cells, null, null);
+  _stRefresh(world, st);
+  return r;
+}
+/** The building's health follows its structure: what has come away of it is lost, and with too little of it left
+ *  standing it is down. */
+function _stHealth(st) {
+  const b = st.b, left = integrity(st.S);
+  if (b.destroyed) return;
+  b.hp = Math.min(b.hp, b.maxHp * (0.08 + 0.92 * left));
+  if (left < _ST_DOWN || standingLevels(st.S) * st.sy < 0.3 * st.H) b.hp = Math.min(b.hp, 0);
+}
+/** b, which has a structure, is destroyed: what is left of it gives up, and stands as a ruin where it does. */
+function _stCollapse(world, b, st) {
+  if (!st.S.failing) _stSolve(world, st, [], true);
+  if (isMobile || !chunkPhysicsReady()) {
+    // Without rigid bodies nothing that falls brings down what it lands on: so what still stands above its foot
+    // is let go too, in a few bands, and the building comes down as its pieces all the same
+    const S = st.S, L = S.nx * S.nz, cells = [];
+    for (let i = L; i < S.N; i++) if (S.solid[i] && S.id[i] === 1) cells.push(i);
+    const loose = cells.length ? detach(S, cells) : null;
+    if (loose) {
+      const groups = groupsOf(S, loose.cells, Math.max(2, Math.ceil(loose.cells.length / (isMobile ? 3 : 6))));
+      groups.sort((p, q) => q.length - p.length || p[0] - q[0]);
+      for (const g of splitChunk(S, loose.id, groups)) _stSpawn(world, st, g.id, g.cells, null, null);
+      _stRefresh(world, st);
+    }
+  }
+  st.down = true; st.downT = world.time;
+  return { struct: true, st, ruin: false, squash: false, flat: 0.1, T: 2.2 + st.size * 1.6, obj: null, size: st.size };
+}
+
+/** Cells of st (id, loose in the structure) become a piece: a rigid body, and copies of the building's meshes that
+ *  draw those cells with its transform. from: the piece they broke out of (they start where it is, as it moves). */
+function _stSpawn(world, st, id, cells, from, kick, tumble = false) {
+  const S = st.S, n = cells.length, per = st.near.length;
+  if (!n) { freeChunk(S, id); return null; }
+  if ((_stChunks >= _ST_CHUNKS || _stMeshes + per > _ST_MESHES) && !_stEvict(world, per)) { _stPulverise(world, st, id, cells, from ? from.M : null); return null; }
+  const m = massOf(S, cells), gx = m.x - st.W / 2, gz = m.z - st.D / 2;
+  const h = st.rot / 2;
+  _stP.set(st.x + gx * st.c + gz * st.s, m.y, st.z - gx * st.s + gz * st.c);
+  _stQ.set(0, Math.sin(h), 0, Math.cos(h));
+  const rec = { st, id, cells, n, body: null, meshes: [], cores: null, inv0: new THREE.Matrix4().compose(_stP, _stQ, _stOne).invert(), M: new THREE.Matrix4(),
+    t0: world.time, hits: 0, landed: false, restT: -1, fade: -1, dead: false, still: false, wasMoving: true, gen: from ? from.gen + 1 : 0, lastBreak: world.time, r: Math.cbrt(n) * Math.max(st.sx, st.sz) * 0.62 + 0.6 };
+  let vx = 0, vy = 0, vz = 0, spin = null;
+  if (from) {
+    // (where the piece it came out of has carried it, and as that was moving)
+    _stP.applyMatrix4(from.M);
+    _stQ.premultiply(_fQ.setFromRotationMatrix(from.M));
+    rec.M.copy(from.M);
+    if (kick) { vx = kick[0]; vy = kick[1]; vz = kick[2]; }
+    if (tumble) spin = [vrand(-1.5, 1.5), vrand(-1, 1), vrand(-1.5, 1.5)];
+    else if (from.spin0) spin = from.spin0;
+  } else {
+    const ox = _stP.x - st.x, oz = _stP.z - st.z, ol = Math.hypot(ox, oz);
+    if (n >= 12 && m.max[1] - m.min[1] > 2.5 * st.sy && ol <= 0.2 * Math.min(st.W, st.D) && (st.blowX || st.blowZ)) {
+      // (a good part of the building, come loose over a break: it leans the way it was hit from, and goes over that way)
+      const w = vrand(0.1, 0.22);
+      spin = [-st.blowZ * w, 0, st.blowX * w];
+      vx = -st.blowX * 0.8; vz = -st.blowZ * 0.8;
+    } else {
+      // (out from the middle of the building if it came out of a wall, and on the way the blow went)
+      if (ol > 0.2 * Math.min(st.W, st.D)) { vx = ox / ol * 1.8; vz = oz / ol * 1.8; }
+      vx += st.blowX * 1.4; vz += st.blowZ * 1.4;
+    }
+  }
+  const boxes = boxesOf(S, id, cells).map(([x0, y0, z0, x1, y1, z1]) => [(x0 + x1) / 2 * st.sx - m.x, (y0 + y1) / 2 * st.sy - m.y, (z0 + z1) / 2 * st.sz - m.z,
+    Math.max(0.1, (x1 - x0) * st.sx / 2 - 0.07), Math.max(0.1, (y1 - y0) * st.sy / 2 - 0.07), Math.max(0.1, (z1 - z0) * st.sz / 2 - 0.07)]);
+  _stWorld(world, st);
+  rec.body = _chunkWorld.addBody({ x: _stP.x, y: _stP.y, z: _stP.z, q: [_stQ.x, _stQ.y, _stQ.z, _stQ.w], boxes, density: 1 / (st.sx * st.sy * st.sz), vel: [vx, vy, vz], spin, tag: rec });
+  for (const sl of st.near) {
+    const im = _stPiece(st, sl, id);
+    im.frustumCulled = false;
+    im.matrix.copy(rec.M); im.matrixWorld.copy(rec.M);
+    world.scene.add(im);
+    rec.meshes.push(im);
+  }
+  st.chunks.set(id, rec);
+  _stRecs.push(rec);
+  _stChunks++;
+  return rec;
+}
+/** A piece is done with: its body and meshes go; freeCells: so do its cells (else something else has them now). */
+function _stKill(rec, freeCells = true) {
+  if (rec.dead) return;
+  rec.dead = true;
+  if (rec.body && _chunkWorld) _chunkWorld.removeBody(rec.body);
+  rec.body = null;
+  for (const im of rec.meshes) _stGive(im);
+  rec.meshes.length = 0;
+  if (rec.st.chunks.get(rec.id) === rec) rec.st.chunks.delete(rec.id);
+  if (rec.fade < 0) _stChunks--;
+  if (freeCells) { freeChunk(rec.st.S, rec.id); rec.st.revDirty = true; }
+}
+/** Room for one more piece: the one that has lain still longest starts to sink away. false: none lies still. */
+function _stEvict(world, per) {
+  let pick = null;
+  for (const r of _stRecs) if (!r.dead && r.fade < 0 && r.restT >= 0 && (!pick || r.restT < pick.restT)) pick = r;
+  if (!pick) return false;
+  pick.fade = world.time;
+  if (pick.body && _chunkWorld) { _chunkWorld.removeBody(pick.body); pick.body = null; }
+  _stChunks--;
+  return _stMeshes + per <= _ST_MESHES + 24;   // (its meshes go when it has sunk: a little over for that long)
+}
+/** Cells that go to dust and flying rubble instead of a piece (no room for one, or too small to be one). */
+function _stPulverise(world, st, id, cells, M) {
+  const n = Math.min(cells.length, isMobile ? 2 : 4);
+  for (let k = 0; k < n; k++) {
+    const at = _stCellAt(st, cells[Math.floor(k * cells.length / n)], _stP);
+    if (M) at.applyMatrix4(M);
+    const ox = at.x - st.x, oz = at.z - st.z, ol = Math.hypot(ox, oz) || 1;
+    _shed(world, st.b, at.clone(), isMobile ? 1 : 2, ox / ol, oz / ol, [0.6, Math.min(2.4, st.sx * 0.7)], 6, st.sx * 0.4);
+    if (k === 0) { _gritAt(world, at.x, at.y, at.z, 12, st.sx * 0.6, 5, [0.1, 0.4], st.color, 1); world.spawnDustBurst?.(at.clone(), st.sx * 0.9, 2); }
+  }
+  freeChunk(st.S, id);
+  st.revDirty = true;
+}
+
+/** A piece has hit something hard (chunkPhysics step). The blow has energy (what it took out of the piece's
+ *  motion), and it is spent in order: on what the piece landed on (a building's structure: its cells are crushed,
+ *  _stRam; a building without one: it is struck), then on the piece itself, whose cells at the blow are crushed
+ *  (_stBreak). What is left carries it on: so the top of a tower that has come loose goes down through the floors
+ *  under it, and is itself crushed from below as it lands, floor by floor, until the energy is gone. */
+function _stHit(world, h, now) {
+  const rec = h.body.tag;
+  if (!rec || rec.dead || rec.fade >= 0) return;
+  const st = rec.st, n = Math.max(1, (st.S.chunks.get(rec.id) || rec.cells).length);
+  const before = 0.5 * h.body.mass * h.speed * h.speed, E = Math.min(before, h.energy), spec = E / n;
+  if (!(E > 0)) return;
+  rec.hits++;
+  const target = h.tag && h.tag.b ? h.tag : null;
+  if (h.tag === 'ground') {
+    if (!rec.landed) {
+      rec.landed = true;
+      // (what it landed on in the street is the game's to crush)
+      if (world.noCrownSnap !== true) world.onBlockLanded?.(st.b, h.x, h.z, rec.r, Math.min(3, rec.r * 0.5));
+      if (st.down && rec.n >= 0.12 * st.S.solidCount) st.landedBig = true;
+    }
+    if (spec > 6) {
+      const big = Math.min(1, E / 60000);
+      if (now - _stDustT > 0.05 || now < _stDustT) {
+        _stDustT = now;
+        world.spawnDustBurst?.(_stP.set(h.x, 0, h.z).clone(), rec.r * 1.1 + 1, Math.min(7, 2 + Math.round(rec.r)));
+        _gritAt(world, h.x, 0.8, h.z, Math.min(30, 6 + n), rec.r * 0.7, 6, [0.1, 0.45], st.color, n > 6 ? 1 : 0);
+      }
+      if (n >= 8) {
+        world.shake?.(0.12 + big * 1.1, 0.2 + big * 0.4);
+        world.onChunkLanded?.(st.b, h.x, h.z, big);
+        if (!(world.isWater && world.isWater(h.x, h.z))) { addGroundDust(st.world.scene, h.x, h.z, rec.r * 1.6 + 2, st.color); if (big > 0.25) addGroundCracks(st.world.scene, h.x, h.z, rec.r + 2); }
+      }
+    }
+  }
+  let spent = 0;
+  if (target && rec.hits <= 200) {
+    const T0 = target.b._st, T = T0 && T0.fade < 0 ? T0 : null;
+    if (T) spent += _stRam(world, rec, T, h, E * 0.55);
+    else if (!target.b.destroyed && spec > 10 && st.rams < 14 && world.noCrownSnap !== true) {
+      // A building beside it: struck where the piece landed on it (and from then on it may have a structure of its own)
+      st.rams++;
+      const amount = Math.min(target.b.maxHp * 0.7, E * _ST_K_HIT);
+      if (amount > 1) { _crushNow = true; try { target.b.damage(amount * toughnessOf(target.b), _stP.set(h.x, h.y, h.z).clone(), world, { r: THREE.MathUtils.clamp(rec.r, 2, 6) }); } finally { _crushNow = false; } }
+    }
+  }
+  if (rec.dead) return;
+  _stBreak(world, rec, h, E, spent, before, spec, now);
+}
+/** A piece lands on what stands of T with `budget` of energy to spend there: the cells under it are crushed while
+ *  it lasts (each costs what it takes to crush it, structure.js crushEnergy). Returns what was spent. */
+function _stRam(world, rec, T, h, budget) {
+  const S = T.S, l = _stLocal(T, h.x, h.y, h.z, _stL);
+  const R = THREE.MathUtils.clamp(Math.cbrt(rec.n), 1, 6) * Math.max(T.sx, T.sz) * 0.8, R2 = R * R;
+  const cand = [];
+  const x0 = Math.max(0, Math.floor((l[0] - R) / T.sx)), x1 = Math.min(T.nx - 1, Math.floor((l[0] + R) / T.sx));
+  const z0 = Math.max(0, Math.floor((l[2] - R) / T.sz)), z1 = Math.min(T.nz - 1, Math.floor((l[2] + R) / T.sz));
+  const y0 = Math.max(0, Math.floor((l[1] - R * 0.5) / T.sy)), y1 = Math.min(T.ny - 1, Math.floor((l[1] + R * 0.5) / T.sy));
+  for (let iy = y0; iy <= y1; iy++) for (let iz = z0; iz <= z1; iz++) for (let ix = x0; ix <= x1; ix++) {
+    const i = ix + T.nx * (iz + T.nz * iy);
+    if (!S.solid[i] || S.id[i] !== 1) continue;
+    // (the floor it landed on first, then outward; a level down counts three times as far)
+    const d2 = ((ix + 0.5) * T.sx - l[0]) ** 2 + ((iz + 0.5) * T.sz - l[2]) ** 2 + (((iy + 0.5) * T.sy - l[1]) * 3) ** 2;
+    if (d2 < R2 * 9) cand.push([d2, i]);
+  }
+  if (!cand.length) return 0;
+  cand.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  let left = budget;
+  const crushed = [];
+  for (const [, i] of cand) {
+    const e = crushEnergy(S, i, GRAVITY);
+    if (left < e) break;
+    left -= e; crushed.push(i);
+  }
+  if (!crushed.length) return 0;
+  crushCells(S, crushed);
+  _stSolve(world, T, [], false);
+  world.shake?.(0.1 + T.size * 0.25, 0.15);
+  if (!T.b.destroyed) {
+    _stHealth(T);
+    if (T.b.hp <= 0) { _crushNow = true; try { T.b.collapse(world); } finally { _crushNow = false; } }
+  }
+  return budget - left;
+}
+/** The piece itself at a blow of energy E (`spent` of it already on what it hit): its cells nearest the blow are
+ *  crushed while three quarters of the rest lasts; hit hard enough it also breaks into smaller pieces, which fly
+ *  apart. Whatever is left of it goes on with the speed there is energy for (nothing was crushed: as it bounced). */
+function _stBreak(world, rec, h, E, spent, before, spec, now) {
+  const st = rec.st, S = st.S, cells = (S.chunks.get(rec.id) || []).slice(), b0 = rec.body;
+  if (!cells.length) { _stKill(rec); return; }
+  const speed = h.speed || 1, ux = b0.pvx / speed, uy = b0.pvy / speed, uz = b0.pvz / speed;
+  // (the cells that lead, the way it was going, first; then outward from the blow)
+  const key = new Map();
+  for (const i of cells) {
+    const p = _stCellAt(st, i, _stP).applyMatrix4(rec.M), dx = p.x - h.x, dy = p.y - h.y, dz = p.z - h.z, along = -(dx * ux + dy * uy + dz * uz);
+    key.set(i, along + 0.25 * Math.sqrt(Math.max(0, dx * dx + dy * dy + dz * dz - along * along)));
+  }
+  cells.sort((p, q) => key.get(p) - key.get(q) || p - q);
+  // (no more than a layer of it at a blow, and less of a piece that has broken before: what is left of a fall is
+  // pieces lying in the street, not dust)
+  const most = Math.ceil(cells.length * (_ST_LOSE[Math.min(rec.gen, _ST_LOSE.length - 1)]));
+  let left = (E - spent) * 0.75, lose = 0;
+  if (spec > 5) for (; lose < most; lose++) {
+    const e = crushEnergy(S, cells[lose], GRAVITY);
+    if (left < e) break;
+    left -= e;
+  }
+  spent += (E - spent) * 0.75 - left;
+  const gone = cells.slice(0, lose), rest = cells.slice(lose);
+  // (what there is energy left for: the blow took E out of its motion, and what was not spent crushing is still in it)
+  const keep = spent > 0 ? Math.sqrt(THREE.MathUtils.clamp((before - E + (E - spent) * 0.9) / Math.max(1e-6, before), 0, 0.81)) : -1;
+  const vel = keep > 0.1 ? [b0.pvx * keep, b0.pvy * keep, b0.pvz * keep] : [b0.vx, b0.vy, b0.vz];
+  if (gone.length) {
+    crushOf(S, rec.id, gone);
+    st.revDirty = true;
+    const at = _stCellAt(st, gone[0], _stP).applyMatrix4(rec.M);
+    if (now - st.dustT > 0.08 || now < st.dustT) {
+      st.dustT = now;
+      _gritAt(world, at.x, Math.max(0.5, at.y), at.z, Math.min(40, 8 + gone.length * 2), st.sx * 1.2, 7, [0.1, 0.45], st.color, 1);
+      world.spawnDustBurst?.(at.clone().setY(Math.max(0, at.y)), st.sx * (1 + Math.min(3, gone.length * 0.1)), Math.min(6, 2 + Math.round(gone.length / 4)));
+      const ox = at.x - st.x, oz = at.z - st.z, ol = Math.hypot(ox, oz) || 1;
+      _shed(world, st.b, at.clone(), Math.min(isMobile ? 1 : 5, 1 + Math.round(gone.length / 3)), ox / ol, oz / ol, [0.5, Math.min(2.2, st.sx * 0.6)], 8, st.sx);
+    }
+  }
+  if (!rest.length) { _stKill(rec); return; }
+  const shatter = spec > _ST_BREAK * (1 + rec.gen * 1.5) && now - rec.lastBreak > 0.2 && rest.length >= 8;
+  const parts = shatter ? THREE.MathUtils.clamp(Math.round(spec / _ST_BREAK) + 1, 2, isMobile ? 2 : rec.gen ? 3 : 4) : 1;
+  // (in one piece if it can be: what was crushed may have cut it in two all the same)
+  const groups = groupsOf(S, rest, shatter ? Math.max(1, Math.ceil(rest.length / parts)) : rest.length);
+  if (groups.length < 2 && !gone.length) {
+    if (keep > 0.1 && b0 && _chunkWorld) _chunkWorld.setVelocity(b0, vel[0], vel[1], vel[2]);
+    return;
+  }
+  // (largest first: it keeps the id, and the pieces there is room for are the big ones)
+  groups.sort((p, q) => q.length - p.length || p[0] - q[0]);
+  // (a crumb beside a piece is not a piece: a single cell broken off goes to rubble and dust)
+  while (groups.length > 1 && groups[groups.length - 1].length === 1) {
+    const g = groups.pop(), at = _stCellAt(st, g[0], _stP).applyMatrix4(rec.M);
+    crushOf(S, rec.id, g);
+    const ox = at.x - st.x, oz = at.z - st.z, ol = Math.hypot(ox, oz) || 1;
+    _shed(world, st.b, at.clone(), isMobile ? 1 : 2, ox / ol, oz / ol, [0.7, Math.min(2.4, st.sx * 0.7)], 6, st.sx * 0.4);
+  }
+  const made = splitChunk(S, rec.id, groups), w0 = b0 && b0.rb ? b0.rb.angvel() : null;
+  rec.spin0 = w0 ? [w0.x, w0.y, w0.z] : null;   // (it goes on turning as it was)
+  _stKill(rec, false);
+  st.revDirty = true;
+  const out = groups.length > 1 ? Math.min(7, Math.sqrt(spec) * 0.4) : 0;
+  for (const g of made) {
+    let kick = vel;
+    if (out) {
+      const c = massOf(S, g.cells), gx = c.x - st.W / 2, gz = c.z - st.D / 2;
+      const at = _stP.set(st.x + gx * st.c + gz * st.s, c.y, st.z - gx * st.s + gz * st.c).applyMatrix4(rec.M);
+      const ox = at.x - h.x, oy = at.y - h.y, oz = at.z - h.z, ol = Math.hypot(ox, oy, oz) || 1;
+      kick = [vel[0] * 0.7 + ox / ol * out, vel[1] * 0.7 + Math.abs(oy / ol) * out * 0.4, vel[2] * 0.7 + oz / ol * out];
+    }
+    const nr = _stSpawn(world, st, g.id, g.cells, rec, kick, out > 0);
+    if (nr) { nr.landed = rec.landed; nr.hits = rec.hits; nr.lastBreak = shatter ? now : rec.lastBreak; nr.gen = rec.gen + (shatter ? 1 : 0); }
+  }
+}
+
+/** st leaves: its pieces, floors, mask and what the pieces could land on. restore: the building stands whole in the
+ *  city's shared meshes again (it made room; its health is as it was left). */
+function _stDrop(st, restore) {
+  const b = st.b, i = _structs.indexOf(st);
+  if (i >= 0) _structs.splice(i, 1);
+  for (const rec of [...st.chunks.values()]) _stKill(rec, false);
+  for (const rec of _stRecs) if (rec.st === st) _stKill(rec, false);
+  for (const im of st.meshes) _stGive(im);
+  st.meshes.length = 0;
+  _doneNear(st.near);
+  if (_core && st.cores.size) { for (const c of st.cores.values()) _freeCore(c.slot); _coresMoved(); }
+  st.cores.clear();
+  for (let k = _fires.length - 1; k >= 0; k--) if (_fires[k].owner === st) _fires.splice(k, 1);
+  if (_chunkWorld) _chunkWorld.removeStatic(b);
+  st.tex.dispose();
+  st.fade = Math.max(st.fade, 0);
+  if (b._st === st) b._st = null;
+  if (restore && !b.destroyed) {
+    for (const s of st.slots) { s.im.setMatrixAt(s.idx, s.m0); s.im.instanceMatrix.needsUpdate = true; }
+    if (st.far && b._farProxy) { st.far.index.array.set(st.far.saved, st.far.start); st.far.index.needsUpdate = true; }
+    b.h = st.H;
+  }
+}
+
+/** Once a frame: the pieces move, hit, break and come to rest; ruins that must make room sink away. */
+function _updateStructs(world, now) {
+  const dt = _stLast == null || now < _stLast ? 0 : Math.min(0.05, now - _stLast);
+  _stLast = now;
+  if (_chunkWorld && _stRecs.length && dt > 0) _chunkWorld.step(dt, (h) => _stHit(world, h, now));
+  let coreMoved = false;
+  for (let k = _stRecs.length - 1; k >= 0; k--) {
+    const rec = _stRecs[k];
+    if (!rec.dead && rec.fade >= 0) {
+      // (sinking away: straight down from where it lay)
+      const u = (now - rec.fade) / 1.4;
+      if (u >= 1 || u < 0) _stKill(rec);
+      else {
+        if (!rec.M1) rec.M1 = rec.M.clone();
+        rec.M.makeTranslation(0, -u * u * (rec.r * 2 + 2), 0).multiply(rec.M1);
+        rec.still = false;
+      }
+    } else if (!rec.dead && rec.body) {
+      const b = rec.body;
+      if (b.y < -40 || now - rec.t0 > 90) { _stKill(rec); }
+      else {
+        const moving = !b.sleeping && (b.vx * b.vx + b.vy * b.vy + b.vz * b.vz > 0.05 || now - rec.t0 < 0.3);
+        if (!moving) { if (rec.restT < 0) rec.restT = now; } else rec.restT = -1;
+        // (drawn once more where it stopped, then left alone)
+        if (moving || rec.wasMoving || !rec.still) { rec.M.compose(_stP.set(b.x, b.y, b.z), _stQ.set(b.q[0], b.q[1], b.q[2], b.q[3]), _stOne).multiply(rec.inv0); rec.still = false; }
+        rec.wasMoving = moving;
+      }
+    }
+    if (rec.dead) { _stRecs[k] = _stRecs[_stRecs.length - 1]; _stRecs.pop(); continue; }
+    if (rec.still) continue;
+    rec.still = true;
+    for (const im of rec.meshes) { im.matrix.copy(rec.M); im.matrixWorld.copy(rec.M); }
+    if (_core) {
+      if (!rec.cores) { rec.cores = []; for (const [, c] of rec.st.cores) if (c.id === rec.id) rec.cores.push(c); }
+      for (const c of rec.cores) { _core.im.setMatrixAt(c.slot, _stM.multiplyMatrices(rec.M, c.C0)); coreMoved = true; }
+    }
+  }
+  if (coreMoved) _coresMoved();
+  for (let k = _structs.length - 1; k >= 0; k--) {
+    const st = _structs[k];
+    if (st.revDirty) { st.revDirty = false; st.S.rev++; }
+    _stRefresh(world, st);
+    if (st.down && !st.fell && (st.landedBig || now - st.downT > 3.2 || now < st.downT)) {
+      // The fall has landed: its smoke and dust, and what stood at its feet (the game's hook)
+      st.fell = true;
+      const at = new THREE.Vector3(st.x, 0, st.z), spread = Math.max(1.5, Math.min(24, Math.hypot(st.W, st.D) * 0.65));
+      world.spawnSmokeColumn?.(at.clone(), Math.max(10, st.H * 0.5));
+      if (st.size >= 0.3) world.spawnDustHaze?.(at.clone(), spread * (1.2 + st.size), 7 + st.size * 2);
+      world.spawnShockwave?.(at.clone(), 0xaa8866, spread * (1.3 + st.size * 0.6));
+      world.onBuildingFell?.(st.b, st.size);
+    }
+    if (st.fade >= 0) {
+      const u = (now - st.fade) / _ST_RUIN;
+      if (u >= 1 || u < 0) { _stDrop(st, false); continue; }
+      _stM.makeTranslation(0, -u * u * (st.b.h + 3), 0);
+      for (const im of st.meshes) { im.matrix.copy(_stM); im.matrixWorld.copy(_stM); }
+      if (_core && st.cores.size) { for (const c of st.cores.values()) if (c.id === 1) _core.im.setMatrixAt(c.slot, _fM.multiplyMatrices(_stM, c.C0)); _coresMoved(); }
+    }
+  }
+}
+function _resetStructs() {
+  while (_structs.length) _stDrop(_structs[0], false);
+  _stRecs.length = 0; _stChunks = 0; _stMeshes = 0; _stLast = null; _stMadeT = -1; _stDustT = -1;
+  if (_chunkWorld) { _chunkWorld.dispose(); _chunkWorld = null; }
+}
+/** For tests and the debug overlay: the structures and their pieces. */
+export function getStructStats() {
+  return { structs: _structs.length, down: _structs.filter((s) => s.down).length, fading: _structs.filter((s) => s.fade >= 0).length, chunks: _stChunks, pieces: _stRecs.length,
+    resting: _stRecs.filter((r) => r.restT >= 0 && r.fade < 0).length, meshes: _stMeshes, cores: _structs.reduce((n, s) => n + s.cores.size, 0), engine: _chunkWorld ? _chunkWorld.engine : 'none', bodies: _chunkWorld ? _chunkWorld.count : 0 };
+}
+/** b's structure, for tests: { nx, ny, nz, standing (0..1), levels (standing), chunks, down, failing } or null. */
+export function structOf(b) {
+  const st = b._st;
+  return st ? { nx: st.nx, ny: st.ny, nz: st.nz, cells: st.S.solidCount, standing: integrity(st.S), levels: standingLevels(st.S), chunks: st.chunks.size, down: st.down, failing: st.S.failing, type: st.S.type, st } : null;
+}
+
 /** Once a frame (a city animator): every fall, on game time. */
 function _updateFalls(world) {
   const now = typeof world.time === 'number' ? world.time : 0;
@@ -3196,6 +3920,7 @@ function _updateFalls(world) {
     if (!f.done) _seeded(f.rng || _rnd, () => _updateFall(world, f, Math.max(0, now - f.t0)));
     if (f.done) { _falls[i] = _falls[_falls.length - 1]; _falls.pop(); }
   }
+  _updateStructs(world, now);
   _runBakes();
   _updateCriticals(world, now);
   _updateBurning(world, now);
@@ -3209,6 +3934,7 @@ function _updateFalls(world) {
 }
 /** A new city: the old one's falls are dropped with it (their bands freed; its instances are gone already). */
 function _resetFalls() {
+  _resetStructs();
   for (const f of _falls) _endFall(f, false);
   for (const j of _bakes) for (const k of j.keep) _freeBlock(k);
   _bakes.length = 0;
@@ -4240,6 +4966,9 @@ export function buildCity(scene, world, opts = {}) {
     : (MAP_LEVELS[opts.level] || MAP_LEVELS.tokyo).build(scene, world, opts, CITY_KIT);
   // Queued collapse effects, a few buildings per frame (see _drainCollapseFx)
   (res.cityAnimators || (res.cityAnimators = [])).push({ update: () => { _drainCollapseFx(world); _updateFalls(world); } });
+  // (the rigid-body engine for the pieces of a collapse: fetched now, off the loading path; until it is there they fall by the simple rule)
+  // (not on phones: their few pieces fall by the simple rule, and the download and the solver's time are saved)
+  if (!world.noStructure && !isMobile) loadChunkPhysics();
   return res;
 }
 

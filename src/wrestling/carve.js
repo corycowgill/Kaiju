@@ -47,7 +47,13 @@ const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 // ------------------------------------------------------------------ the shader addition
 const mkU = () => ({
   uCarveGlow: { value: 0 }, // embers along the break, 0..1
-  uCarveMode: { value: 0 }, // 0 off | 1 discard inside the boxes | 2 keep inside box 0 (and still discard inside boxes 1, 2) | 3 nothing cut: sooted wreckage
+  uCarveMode: { value: 0 }, // 0 off | 1 discard inside the boxes | 2 keep inside box 0 (and still discard inside boxes 1, 2) | 3 nothing cut: sooted wreckage | 4 keep the cells of the mask that carry this piece's id (city.js, a building's structure)
+  // mode 4: the building's grid of structural cells as a texture (a level a row, x + nx * z along it; r: the id of the piece
+  // the cell belongs to, 0 gone; g: how near a break it is), and where the grid sits
+  uCarveMask: { value: null },
+  uCarveG0: { value: new THREE.Vector4() },   // the grid's middle at its foot (x, y, z), and this piece's id
+  uCarveG1: { value: new THREE.Vector4(1, 0, 1, 1) },   // cos and sin of the lot's turn, cells along x and z
+  uCarveG2: { value: new THREE.Vector4(1, 1, 1, 1) },   // 1 / a cell's size (x, y, z), levels
   uCarveMin: { value: [new THREE.Vector3(BIG, BIG, BIG), new THREE.Vector3(BIG, BIG, BIG), new THREE.Vector3(BIG, BIG, BIG)] },
   uCarveMax: { value: [new THREE.Vector3(-BIG, -BIG, -BIG), new THREE.Vector3(-BIG, -BIG, -BIG), new THREE.Vector3(-BIG, -BIG, -BIG)] },
 });
@@ -67,6 +73,10 @@ uniform float uCarveMode;
 uniform float uCarveGlow;
 uniform vec3 uCarveMin[ 3 ];
 uniform vec3 uCarveMax[ 3 ];
+uniform sampler2D uCarveMask;
+uniform vec4 uCarveG0;
+uniform vec4 uCarveG1;
+uniform vec4 uCarveG2;
 varying vec3 vCarveW;
 float carveH( vec2 p ) { return fract( sin( dot( floor( p ), vec2( 127.1, 311.7 ) ) ) * 43758.5453 ); }
 float carveD( vec3 p, vec3 a, vec3 b ) { vec3 d = max( a - p, p - b ); return max( d.x, max( d.y, d.z ) ); }
@@ -77,7 +87,32 @@ const FRAG_MAIN = `
 	float carveShade = 1.0;
 	float carveEmber = 0.0;
 	float carveGrey = 0.0;
-	if ( uCarveMode > 2.5 ) {
+	if ( uCarveMode > 3.5 ) {
+		// a piece of a building's structure: the cells of the grid that carry its id. The break between two cells jogs by
+		// blocks (the same on both sides of it: both pieces look the same cell up), and the wall chars toward it
+		vec3 cq = vCarveW + ( vec3( carveH( vCarveW.yz * 0.9 + 3.0 ), carveH( vCarveW.xz * 0.8 ), carveH( vCarveW.xy * 0.9 + 9.0 ) ) - 0.5 ) * vec3( 1.3, 1.1, 1.3 );
+		vec3 cr = cq - uCarveG0.xyz;
+		vec3 cdim = vec3( uCarveG1.z, uCarveG2.w, uCarveG1.w );
+		vec3 cg = vec3( uCarveG1.x * cr.x - uCarveG1.y * cr.z, cr.y, uCarveG1.y * cr.x + uCarveG1.x * cr.z ) * uCarveG2.xyz + vec3( cdim.x * 0.5, 0.0, cdim.z * 0.5 );
+		vec3 cc = clamp( floor( cg ), vec3( 0.0 ), cdim - 1.0 );
+		vec4 cm = texture2D( uCarveMask, ( vec2( cc.x + cc.z * cdim.x, cc.y ) + 0.5 ) / vec2( cdim.x * cdim.z, cdim.y ) );
+		if ( abs( cm.r * 255.0 - uCarveG0.w ) > 0.5 ) discard;
+		// (b: which of the cell's six faces are breaks, a bit each: how far this fragment is from the nearest of them)
+		float cbits = floor( cm.b * 255.0 + 0.5 );
+		vec3 cf = clamp( cg - cc, 0.0, 1.0 );
+		vec3 cs = 1.0 / uCarveG2.xyz;
+		float ce = 1e3;
+		if ( mod( cbits, 2.0 ) >= 1.0 ) ce = min( ce, cf.x * cs.x );
+		if ( mod( floor( cbits / 2.0 ), 2.0 ) >= 1.0 ) ce = min( ce, ( 1.0 - cf.x ) * cs.x );
+		if ( mod( floor( cbits / 4.0 ), 2.0 ) >= 1.0 ) ce = min( ce, cf.y * cs.y );
+		if ( mod( floor( cbits / 8.0 ), 2.0 ) >= 1.0 ) ce = min( ce, ( 1.0 - cf.y ) * cs.y );
+		if ( mod( floor( cbits / 16.0 ), 2.0 ) >= 1.0 ) ce = min( ce, cf.z * cs.z );
+		if ( mod( floor( cbits / 32.0 ), 2.0 ) >= 1.0 ) ce = min( ce, ( 1.0 - cf.z ) * cs.z );
+		ce += ( carveH( vCarveW.xz * 1.7 + vCarveW.y * 1.3 ) - 0.5 ) * 0.9;
+		carveShade = ( 0.3 + 0.7 * smoothstep( 0.0, 1.5, ce ) ) * ( 1.0 - 0.12 * cm.g );
+		if ( ! gl_FrontFacing ) carveShade *= 0.3;
+		carveEmber = uCarveGlow * smoothstep( 0.45, 0.0, ce ) * step( 0.9, carveH( vCarveW.xz * 2.3 + vCarveW.y * 3.1 ) );
+	} else if ( uCarveMode > 2.5 ) {
 		// wreckage that lies in the street (city.js): soot in blocks of three sizes, most of the colour gone out of it, an ember here and there
 		float cs = carveH( vCarveW.xz * 0.8 + vCarveW.y * 0.6 ) * 0.5 + carveH( vCarveW.xz * 2.6 + vCarveW.y * 2.1 + 5.0 ) * 0.3 + carveH( vCarveW.xy * 5.5 + vCarveW.z * 4.7 ) * 0.2;
 		carveShade = 0.3 + 0.5 * cs;
@@ -130,7 +165,7 @@ function cloneMat(src, U) {
   const c = src.clone();
   c.defines = Object.assign({}, src.defines, { [CARVE_DEFINE]: '' }); // (three's clone() drops a standard material's defines)
   const hook = src.onBeforeCompile;
-  c.onBeforeCompile = function (sh, r) { hook.call(src, sh, r); sh.uniforms.uCarveMode = U.uCarveMode; sh.uniforms.uCarveGlow = U.uCarveGlow; sh.uniforms.uCarveMin = U.uCarveMin; sh.uniforms.uCarveMax = U.uCarveMax; };
+  c.onBeforeCompile = function (sh, r) { hook.call(src, sh, r); sh.uniforms.uCarveMode = U.uCarveMode; sh.uniforms.uCarveGlow = U.uCarveGlow; sh.uniforms.uCarveMin = U.uCarveMin; sh.uniforms.uCarveMax = U.uCarveMax; sh.uniforms.uCarveMask = U.uCarveMask; sh.uniforms.uCarveG0 = U.uCarveG0; sh.uniforms.uCarveG1 = U.uCarveG1; sh.uniforms.uCarveG2 = U.uCarveG2; };
   c.customProgramCacheKey = () => src.customProgramCacheKey();
   return c;
 }
@@ -138,7 +173,7 @@ function cloneMat(src, U) {
 function depthMat(U) {
   const d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
   d.defines = { [CARVE_DEFINE]: '' };
-  d.onBeforeCompile = (sh) => { sh.uniforms.uCarveMode = U.uCarveMode; sh.uniforms.uCarveGlow = U.uCarveGlow; sh.uniforms.uCarveMin = U.uCarveMin; sh.uniforms.uCarveMax = U.uCarveMax; };
+  d.onBeforeCompile = (sh) => { sh.uniforms.uCarveMode = U.uCarveMode; sh.uniforms.uCarveGlow = U.uCarveGlow; sh.uniforms.uCarveMin = U.uCarveMin; sh.uniforms.uCarveMax = U.uCarveMax; sh.uniforms.uCarveMask = U.uCarveMask; sh.uniforms.uCarveG0 = U.uCarveG0; sh.uniforms.uCarveG1 = U.uCarveG1; sh.uniforms.uCarveG2 = U.uCarveG2; };
   d.customProgramCacheKey = () => _defaultKey.call(_plain);
   return d;
 }
@@ -297,6 +332,7 @@ export function createCarver(ctx, W) {
       smoke: 0, smokeT: 0, sx: b.x, sy: T.stump, sz: b.z, bitesAt: [], biteHalf: T.bite };
     if (!wd.slots.length) return null;
     b._dmg?.drop();   // (city.js: holes broken into it by damage; the tear takes over how it is drawn)
+    b._st?.drop();    // (and its structure, with what had been broken out of it: it stands whole for the tear)
     // out of the city's shared instanced meshes (near and far twins): from here on it is drawn as its own pieces
     for (const s of b._glbSlots) { s.im.setMatrixAt(s.idx, _zero); s.im.instanceMatrix.needsUpdate = true; }
     b._wound = wd;

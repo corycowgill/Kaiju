@@ -2,6 +2,25 @@
 // collapse before displacement so tents cannot steal a frame of movement.
 export function resolveStructureContact(pos, radius, b, dt, world, hit) {
   if (b.destroyed) return;
+  // A building with a structure (city.js): the contact is with what still stands of it at the body's height,
+  // cell by cell, so a kaiju walks into the holes it has made and its push lands where it touches
+  if (b._st && b._st.fade < 0) {
+    const t = b._st.touch(pos.x, pos.z, radius);
+    if (!t) return;
+    hit.set(t.x, Math.min(b.h * 0.6, radius * 1.4), t.z);
+    b.damage(35 * dt, hit, world, { r: radius * 0.9 });
+    const t2 = !b.destroyed && b._st ? b._st.touch(pos.x, pos.z, radius) : null;
+    if (!t2) return;
+    if (t2.d2 > 1e-6) {
+      const d = Math.sqrt(t2.d2);
+      pos.x = t2.x + (pos.x - t2.x) / d * radius; pos.z = t2.z + (pos.z - t2.z) / d * radius;
+    } else {
+      // (inside a column that stands: out the way it came, away from the building's middle)
+      const dx = pos.x - b.x, dz = pos.z - b.z, l = Math.hypot(dx, dz) || 1;
+      pos.x += dx / l * radius * 0.5; pos.z += dz / l * radius * 0.5;
+    }
+    return;
+  }
   // A turned lot (b.obb, the Manhattan grid): the same contact in its own frame
   // (one bitten into keeps its axis box: the bites are axis squares)
   if (b.obb && !(b._wound && b._wound.bitesAt && b._wound.bitesAt.length)) {

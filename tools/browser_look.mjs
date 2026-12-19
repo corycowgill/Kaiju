@@ -87,8 +87,9 @@ if (flag('pad')) await page.addInitScript(() => {
   setTimeout(() => window.dispatchEvent(Object.assign(new Event('gamepadconnected'), { gamepad: pad })), 500);
 });
 await page.route((u) => !u.href.startsWith(base), (route) => {
-  const m = route.request().url().match(/unpkg\.com\/three@[^/]+\/(.+?)(\?.*)?$/);
-  const file = m && path.join(REPO, 'node_modules', 'three', m[1]);
+  // (three, and the rigid-body engine of the collapses: any package the page asks unpkg for that is installed here)
+  const m = route.request().url().match(/unpkg\.com\/((?:@[^/]+\/)?[^/@]+)@[^/]+\/(.+?)(\?.*)?$/);
+  const file = m && path.join(REPO, 'node_modules', m[1], m[2]);
   if (file && fs.existsSync(file)) return route.fulfill({ path: file, contentType: MIME[path.extname(file)] || 'application/octet-stream' });
   return route.abort();
 });

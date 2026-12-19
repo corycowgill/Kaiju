@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.29.98** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.30.1** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -281,6 +281,50 @@ the loaded mech attack and infantry locomotion clips stay active correctly.
 ## Destruction
 
 Destruction is the reward, so it gets the most attention. Everything here is in `src/city.js` (the fall, damage, fire, wreckage) and `src/rubbleHeap.js`, and runs the same in every mode and city. What comes next, and how it compares with the games known for destruction: [docs/destruction-plan.md](docs/destruction-plan.md).
+
+**Structure.** A building of 8 u (40 m) and up has a load-bearing structure under its model,
+and breaks and falls by it (`src/structure.js`, the structure section of `src/city.js`,
+`src/chunkPhysics.js`). The first blow gives it a coarse grid of structural cells, about
+3 u a side (a few bays, three or four storeys; up to 8 x 30 x 8 on desktop, 5 x 14 x 5 on
+phones), fitted to the model itself: its outline is sliced level by level, so setbacks,
+podiums and round plans are in the grid, and a spire or cornice rides the cell nearest it. A
+framed tower (15 u and up) has a core 2.4 times as strong as its perimeter; lower buildings
+are masonry, with shorter spans. Every cell is sized for the load it carries when the
+building is whole, 2.6 times over.
+
+- **A blow lands where it lands.** Melee, stomps, beams, charges, thrown wrecks and the
+  kaiju's own body report the point and reach of the blow; three quarters of its damage goes
+  into the cells nearest it until they are crushed (a bite out of the wall), the rest weakens
+  everything in reach. The kaiju walks into the holes it has made.
+- **The structure is solved after every change.** A cell stands if what is under it stands
+  (floors corbel and arch over a gap) or if it reaches a standing cell sideways within its
+  span. Every cell's weight flows down through what holds it, and from a floor that hangs
+  over a hole onto the columns beside it; a cell asked for more than it has left is crushed
+  and its load moves on, which may be too much for its neighbours in turn. Where everything
+  above a level has its centre of mass out past the cells left under it, that level's joints
+  break and it goes over. So a bite out of the top costs only the top; a storey cut through
+  drops everything above it; a tower undermined on one side goes over that way, for a
+  fraction of the damage it takes to grind it down.
+- **What comes loose is a rigid body.** Loose cells leave in connected pieces that fall, tip,
+  slide and pile up in a rigid-body world (Rapier, WebAssembly, 2 MB fetched after the city
+  has loaded; until it is there, or where it cannot be had, pieces fall by a simple rule of
+  their own). A piece that lands spends its energy in order: on the structure it landed on
+  (its own building's floors first: they are crushed one after another while the energy
+  lasts, so a loose top pancakes down through the rest or is stopped by it), on the building
+  beside it (struck where the piece hit, and from then on with a structure of its own), and
+  on itself (it loses the layer that hit and breaks into smaller pieces). What stood in the
+  street under it is crushed.
+- **How it is drawn.** No new models. The building leaves the shared instanced meshes and is
+  drawn as copies of its own meshes that look each fragment's cell up in a small mask texture
+  (the tear shader's mode 4): what stands is one draw per mesh, every loose piece another
+  with its body's transform, so the piece in the street is exactly the piece missing from the
+  wall. Breaks jog by blocks and char toward the broken face; behind every break the bare
+  floors and columns show (the instanced insides).
+- **Budgets.** 26 buildings with a structure, 80 loose pieces and 150 draws at once on
+  desktop (4 / 10 / 16 on phones). A ruin that must make room sinks away; a damaged building
+  far off is made whole again. Past the budgets, and for low buildings, bridges, festival
+  kit, buildings seen only as their far model, wrestling's torn buildings and online play,
+  the fall below is used unchanged.
 
 **Buildings fall.** A destroyed building does not vanish in a fireball: it comes
 down. Its own model is drawn as two to five storey-bands (the tear shader's
@@ -702,6 +746,8 @@ src/
   powerVfx.js, atomicBlast.js, vfx.js, effects.js, fxBatch.js
                           # Power art, Gorrak's atomic breath, shader VFX manager, legacy effects, batched effect cards
   city.js                 # Buildings, collapse / fall / squash / damage / fire / wreckage, traffic, civilians
+  structure.js            # A building's load-bearing structure: cells, load paths, what is crushed, what comes loose
+  chunkPhysics.js         # The rigid-body world its loose pieces fall in (Rapier, with a simple fallback)
   rubbleHeap.js           # The rubble mound every fallen building leaves
   controls.js             # Key / mouse / pad bindings per action: defaults, swap-on-conflict, per-profile save
   settings.js, settingsUI.js

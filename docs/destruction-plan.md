@@ -73,7 +73,7 @@ What we already do well, measured against those lessons:
 | Set pieces | GigaBash | None | **Medium**: no gas stations, substations, fuel tanks, water mains |
 | Determinism | Teardown | Each client rolls its own dice (topple, lean, blocks); online skips crush | **Small**: seeded per building would make online, replays and perf diffs agree |
 
-## Status (v1.29.92)
+## Status (v1.29.92; structural destruction added in v1.30, see below)
 
 Done: 1.1 About to go, 1.2 Grit and glass, 1.3 Dust settles, 1.4 Sound layers, 1.5 Seeded falls,
 2.1 Collapse follows the damage (crown snap, base kick), 2.2 Debris that hits, 2.3 Standing stumps,
@@ -83,6 +83,28 @@ hand-placed ones still to come), 3.3 Debris meets walls.
 Open: 3.1 Throw the rubble (needs its own controls and tutorial design), 3.4 Real-device budget
 pass (needs a phone and a real GPU; headless, the destruction systems cost 0.1 ms a frame at p50
 and at most ~6 ms in a 66-building cascade, measured in Node).
+
+## Structural destruction (v1.30)
+
+The step past 2.1: a building no longer has three damage zones but a structure, and its
+collapse is solved, not chosen. `src/structure.js` (the cells, support, load flow and
+overturning; no three.js, runs in node: `tools/structure_test.mjs`), `src/chunkPhysics.js`
+(the rigid bodies: Rapier, with a simple fallback), and the structure section of
+`src/city.js` (the grid fitted to each model, the mask drawing, the pieces, what they do to
+what they land on). The README's Destruction section describes the behaviour.
+
+Still to do:
+- **Online.** Structures are off in online play (each client would solve its own). The
+  solver is deterministic; what is missing is the host sending each damaged building's cell
+  mask and the clients drawing from it.
+- **Wreckage merge.** Pieces at rest stay as live draws until the budget needs them, then
+  sink. Baking them into one mesh per building, as the old fall does (`_bakeWreck`), would
+  let more lie about.
+- **Landmarks built as their own meshes, bridges, lattice towers** keep the old fall.
+- **The kaiju and the pieces.** Pieces land on the kaiju's enemies but pass through the
+  kaiju; a body for it in the rigid-body world would let it shoulder wreckage aside.
+- **Real-device pass** (3.4): draws and frame time of a district coming down on a phone and
+  on a mid-range desktop GPU.
 
 ## 3. The plan
 

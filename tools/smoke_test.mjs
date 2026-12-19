@@ -202,7 +202,7 @@ const KP = await imp('kaijuPowers.js');
 const scene = new THREE.Scene();
 // (noFireSpread: fires do not set buildings alight on their own here, or a building lit by one step's wreckage
 // would come down in the middle of another's; the fire step turns it on)
-const world = new Proxy({ scene, enemies: [], effects: [], shells: [], debris: [], time: 0, noFireSpread: true },
+const world = new Proxy({ scene, enemies: [], effects: [], shells: [], debris: [], time: 0, noFireSpread: true, noStructure: true },
   { get: (t, k) => (k in t ? t[k] : noop) });
 await step('vfx.init', () => { vfx.init(scene); vfx.registerAllBuilders(effects); });
 for (const role of ['infantry','tank','helicopter']) await step(`first-person ${role} asset`, async () => {
@@ -1589,7 +1589,7 @@ await step('squash', () => {
 // traffic, traffic/debris batching and rubble packing as play runs them. A
 // throw in that path stalled the game loop mid-run while smoke was green
 // (e0af72e); this runs it headless.
-await step('rampage', () => {
+await step('rampage', async () => {
   const cam = new THREE.PerspectiveCamera(60, 16 / 9, 0.5, 2000);
   const live = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge).slice(0, 12);
   if (live.length) cam.position.set(live[0].group.position.x, 80, live[0].group.position.z + 120);
@@ -1742,6 +1742,76 @@ await step('rampage', () => {
     }
     if (most && !tw1.wrecks) fail('rampage: the tower left no wreckage');
     summary += `tower ${tower.h.toFixed(0)} u: ${tw0.bands} bands, ${most} blocks (${solid} solid)${tw0.toppling ? ', toppled' : ''}; `;
+  }
+  // Structure (src/structure.js, the structure section of city.js): a building breaks where it is hit, and falls as
+  // what is left of its structure decides; its pieces are rigid bodies (src/chunkPhysics.js)
+  {
+    const { loadChunkPhysics } = await import('../src/chunkPhysics.js');
+    const engine = await loadChunkPhysics();
+    const runFor = (s) => { for (let k = 0; k < s * 20; k++) { world.time += 0.05; for (const a of res.cityAnimators) a.update(0.05, world.time); } };
+    const finite = () => { let bad = 0; scene.traverse((o) => { if (o.userData.structId && !o.matrix.elements.every(Number.isFinite)) bad++; }); return bad; };
+    world.noStructure = false;
+    const ok = (b) => !b.destroyed && !b.isBridge && !b.fest && !b.isFence && !b._wound && !b._crownCut && !b._dmg && !b._st && b.h >= 14 && b._glbSlots?.length && b._glbSlots.filter((sl) => !sl.im.userData.lodFar).length <= 3;
+    const pool = ((res && res.buildings) || []).filter(ok).sort((p, q) => q.h - p.h);
+    const show = (b) => { for (const sl of b._glbSlots) if (!sl.im.userData.lodFar) sl.im.visible = true; };
+    if (pool.length >= 4) {
+      const s0 = city.getStructStats();
+      if (s0.structs || s0.pieces) fail(`structure: ${JSON.stringify(s0)} before any was made`);
+      // A blow high up: a bite out of the top, and it stands
+      const a = pool[Math.min(pool.length - 1, 3)];
+      show(a);
+      const h0 = a.h, hp0 = a.hp;
+      a.damage(a.maxHp * 0.3 * city.toughnessOf(a), new THREE.Vector3(a.x + a.w / 2, a.h * 0.92, a.z), world, { r: 4 });
+      const sa = city.structOf(a);
+      if (!sa) fail('structure: a tower that was hit has no structure');
+      else {
+        if (!(sa.standing < 1)) fail('structure: the blow crushed nothing');
+        if (a.destroyed) fail('structure: one blow at the top brought it down');
+        if (!(a.hp < hp0)) fail('structure: the blow took no health');
+        if (!scene.children.some((o) => o.userData.structId === 1 && o.userData.carve && o.userData.carve.uCarveMode.value === 4)) fail('structure: the building is not drawn through its mask');
+        // (what the kaiju walks into: the wall at its foot is there, the air beside it is not)
+        const st = sa.st, foot = st.touch(st.x + (st.W / 2 + 1) * st.c, st.z - (st.W / 2 + 1) * st.s, 3);
+        if (!foot || !(foot.d2 < 9)) fail('structure: nothing to touch at the foot of a standing tower');
+        if (st.touch(st.x + (st.W / 2 + 40) * st.c, st.z - (st.W / 2 + 40) * st.s, 3)) fail('structure: a touch 40 u from the tower');
+        runFor(4);
+        if (a.destroyed) fail('structure: it came down seconds after a blow at the top');
+        if (finite()) fail('structure: a piece with a matrix that is not finite');
+        summary += `structure ${sa.nx}x${sa.ny}x${sa.nz} (${sa.cells} cells, ${sa.type}): top blow leaves ${(city.structOf(a).standing * 100).toFixed(0)} % standing, ${h0.toFixed(0)} -> ${a.h.toFixed(0)} u; `;
+      }
+      // Blows at the foot, from one side: it comes down for less than its health, and its pieces land and lie still
+      const u = pool[0];
+      show(u);
+      let blows = 0, spent = 0;
+      const per = u.maxHp * 0.07;
+      for (; blows < 40 && !u.destroyed; blows++) {
+        u.damage(per * city.toughnessOf(u), new THREE.Vector3(u.x - u.w / 2, 2 + (blows % 2) * 3, u.z + ((blows % 5) - 2) * u.d * 0.2), world, { r: 5 });
+        spent += per;
+        runFor(0.1);
+      }
+      if (!u.destroyed) fail(`structure: ${blows} blows at its foot did not bring the tower down`);
+      const su = city.structOf(u), mid = city.getStructStats();
+      if (su && !su.down) fail('structure: the tower is destroyed but its structure is not down');
+      if (!(spent < u.maxHp * 0.95)) fail(`structure: undermining cost ${(spent / u.maxHp * 100).toFixed(0)} % of its health (less than all of it expected)`);
+      let most = mid.pieces;
+      for (let k = 0; k < 40; k++) { runFor(0.5); most = Math.max(most, city.getStructStats().pieces); if (finite()) { fail('structure: a falling piece with a matrix that is not finite'); break; } }
+      const end = city.getStructStats();
+      if (!most) fail('structure: the tower came down without a single piece');
+      if (end.engine !== (device === 'desktop' ? 'rapier' : 'simple')) fail(`structure: the pieces fell by '${end.engine}' on ${device}`);
+      if (end.pieces && end.resting < end.pieces - 2) fail(`structure: ${end.pieces - end.resting} pieces still moving 20 s on`);
+      summary += `undermined ${u.h.toFixed(0)} u tower down after ${blows} blows (${(spent / u.maxHp * 100).toFixed(0)} % of its health), ${most} pieces at most, ${end.resting} lying (${end.engine}${engine ? '' : ', engine not loaded'}); `;
+      // A burst: more collapses in a frame than there may be structures; the rest take the old fall, and the caps hold
+      const burst = ((res && res.buildings) || []).filter(ok).slice(0, 60);
+      for (const b of burst) show(b);
+      for (const b of burst) b.collapse(world);
+      let worst = city.getStructStats();
+      for (let k = 0; k < 30; k++) { runFor(0.5); const s = city.getStructStats(); if (s.chunks > worst.chunks) worst = s; }
+      const capS = device === 'desktop' ? 26 : 4, capC = device === 'desktop' ? 80 : 10, capM = device === 'desktop' ? 150 : 16;
+      if (worst.structs > capS || worst.chunks > capC || worst.meshes > capM + 24) fail(`structure: caps broken in a burst: ${JSON.stringify(worst)}`);
+      if (burst.some((b) => !b.destroyed)) fail('structure: a building of the burst still stands');
+      if (finite()) fail('structure: a piece of the burst with a matrix that is not finite');
+      summary += `burst of ${burst.length}: ${worst.structs} structures, ${worst.chunks} pieces at most; `;
+    } else summary += 'structure: no towers to try; ';
+    world.noStructure = true;
   }
   world.time = tFall;
   for (const c of traffic.cars.slice(0, 4)) c.explode(world);

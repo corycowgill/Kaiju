@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.98', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.30.1', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -5287,6 +5287,13 @@ world.onBuildingCritical = (b, size) => {
   const d = kp ? Math.hypot(b.x - kp.x, b.z - kp.z) : 100;
   audio.creak(size, THREE.MathUtils.clamp(1.1 - d / 260, 0, 1));
 };
+// A piece of a collapsing building has landed hard (city.js, the structure's pieces): its thud, a few a second at most
+let _chunkThudT = -1;
+world.onChunkLanded = (b, x, z, size) => {
+  if (world.time - _chunkThudT < 0.22 && world.time >= _chunkThudT) return;
+  _chunkThudT = world.time;
+  if (size >= 0.05) audio.collapseLayer('land', Math.min(1, 0.25 + size), _fallVol(b) * 0.7);
+};
 world.onBuildingFell = (b, size) => { if (size >= 0.2) audio.collapseLayer('land', size, _fallVol(b)); _fallCrush(b, size); };
 // A fallen building lands on what stood at its feet: the ground units, cars and people in its
 // footprint and in the spill of its rubble are crushed, to the credit of whoever felled it.
@@ -5557,8 +5564,11 @@ function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample =
       const r = Math.max(b.w, b.d) * 0.5;
       const reach = radius + r;
       if (dx * dx + dz * dz < reach * reach) {
-        _tmpV1.set(b.group.position.x, b.h * 0.6, b.group.position.z);
-        b.damage(amount, _tmpV1, world);
+        // Where the blow lands on it: the point of its footprint nearest the blow, at the blow's height (a stomp
+        // at its foot, a fist where the fist is). The building breaks there, and falls as that leaves it.
+        const bx = b.group.position.x, bz = b.group.position.z;
+        _tmpV1.set(Math.max(bx - b.w / 2, Math.min(bx + b.w / 2, center.x)), Math.max(1, Math.min(b.h, center.y)), Math.max(bz - b.d / 2, Math.min(bz + b.d / 2, center.z)));
+        b.damage(amount, _tmpV1, world, { r: Math.max(3, Math.min(10, radius * 0.35)) });
       }
     });
   }
