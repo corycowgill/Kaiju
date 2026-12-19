@@ -3376,7 +3376,7 @@ let _boxDebrisTint = null;
 /** The shared debris kit, plus the level's own (call again for a level picked later). */
 export async function loadDebrisTemplates(level = 'tokyo') {
   if (!_debrisLoaded.has(DEBRIS_GLBS[0])) {
-    await _loadDebrisList(DEBRIS_GLBS);
+    await Promise.all([_loadDebrisList(DEBRIS_GLBS), loadHeldRubble()]);
     if (!_debrisTemplates.some((t) => t.set === 'default')) await _loadDebrisList(DEBRIS_GLBS_FALLBACK);
   }
   if (LEVEL_DEBRIS[level]) await _loadDebrisList(LEVEL_DEBRIS[level], level);
@@ -3461,6 +3461,54 @@ function _cloneDebris(targetSize, tpl = _pickDebrisTemplate()) {
   const s = rawSize > 0 ? targetSize / rawSize : 1;
   root.scale.setScalar(s);
   return root;
+}
+
+// The rubble the kaiju tears out of a heap and throws is seen close, in the hand: it gets the
+// detailed broken-concrete models (the kit's flying chunks are 100-300 triangle blocks, made
+// to be seen small and for a second). Loaded with the debris kit, behind the loading screen.
+const HELD_RUBBLE_GLBS = [
+  DEBRIS_GLB_BASE + 'debris_chunk_1.glb',
+  DEBRIS_GLB_BASE + 'debris_concrete_3.glb',
+];
+const _heldRubble = []; // { scene, box }
+let _heldRubbleLoad = null;
+export function loadHeldRubble() {
+  return _heldRubbleLoad || (_heldRubbleLoad = Promise.all(HELD_RUBBLE_GLBS.map((url) =>
+    _cachedGLB(url).then((gltf) => {
+      const s = gltf.scene;
+      s.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      s.updateMatrixWorld(true);
+      _heldRubble.push({ scene: s, box: new THREE.Box3().setFromObject(s) });
+    }).catch((err) => { reportLoadError('DebrisGLB', url, err); }))));
+}
+
+/** A hunk of rubble for the kaiju to tear out of a heap and throw: a broken mass of concrete,
+ *  centred on its origin and about 2 x radius across, with a lesser piece or two bedded into
+ *  it so no two are alike. Null until loadHeldRubble() has a model (the caller has a
+ *  stand-in). Its own clones; geometry and materials are the templates'. */
+export function makeRubbleChunk(radius) {
+  if (!_heldRubble.length) return null;
+  const pick = () => _heldRubble[Math.floor(Math.random() * _heldRubble.length)];
+  const group = new THREE.Group(), _sz = new THREE.Vector3(), _c = new THREE.Vector3();
+  const piece = (tpl, size, x, y, z) => {
+    const m = tpl.scene.clone(true);
+    tpl.box.getSize(_sz); tpl.box.getCenter(_c);
+    const s = size / (Math.max(_sz.x, _sz.y, _sz.z) || 1);
+    const holder = new THREE.Group();   // (turned about the piece's own middle)
+    m.scale.multiplyScalar(s); m.position.sub(_c).multiplyScalar(s);
+    holder.add(m);
+    holder.position.set(x, y, z);
+    holder.rotation.set(Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28);
+    group.add(holder);
+  };
+  const r = radius;
+  piece(pick(), r * 2.1, 0, 0, 0);
+  const n = 2 + (Math.random() < 0.5 ? 1 : 0);
+  for (let k = 0; k < n; k++) {
+    const a = Math.random() * 6.28, e = (Math.random() - 0.5) * 1.4, d = r * (0.22 + Math.random() * 0.18);
+    piece(pick(), r * (1.3 + Math.random() * 0.5), Math.cos(a) * Math.cos(e) * d, Math.sin(e) * d, Math.sin(a) * Math.cos(e) * d);
+  }
+  return group;
 }
 
 // The procedural stand-ins (no debris GLBs: phone LOW). Each chunk and each

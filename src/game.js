@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.97', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.98', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -17,7 +17,7 @@ import { MONSTERS, buildKaiju, renderMonsterPreviews } from './monsters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
-import { Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction } from './city.js';
+import { Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk } from './city.js';
 import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates, cullMilitary, wakeUnit } from './enemies.js';
 import { createFlight, pickFlingYaw } from './flungWreck.js';
 import { createGrabThrow } from './grabThrow.js';
@@ -8808,6 +8808,7 @@ const _grab = createGrabThrow({
   aim: (out) => _aimDir(out),
   cars: () => state.cars,
   heap: nearestRubbleHeap,
+  rubble: makeRubbleChunk,
   // (a throw is helped onto a unit near the aim: ~17 degrees for aircraft, ~23 for ground units)
   assist: (origin, dir) => { const e = _assistTarget(origin, dir, 0.3, 190, false, 0.4); return e && e !== _rivalView ? e : null; },
   oneShot: (names, fade, ts, opts) => kaijuOneShot(names, fade, ts, opts),

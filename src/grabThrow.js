@@ -140,6 +140,7 @@ function makeBoulder(radius) {
  *   aim(out)           the aim direction (a unit Vector3)
  *   cars()             the traffic ([{ root, dead }])
  *   heap(x, z, reach)  the rubble heap within reach ({ x, z, r }) or null
+ *   rubble(radius)     a hunk of the level's rubble to hold (an Object3D centred on its origin), or null
  *   assist(origin, dir)  the unit a throw along dir is helped onto, or null
  *   oneShot(names, fade, timeScale, opts)   play a kaiju clip
  *   wake(unit)         a unit asleep off screen is woken
@@ -225,7 +226,7 @@ export function createGrabThrow(deps) {
     }
     // A boulder out of the heap: from the side of it nearest the kaiju
     const h = t.heap, dx = kp.x - h.x, dz = kp.z - h.z, d = Math.hypot(dx, dz) || 1, radius = 2.7 + Math.random() * 0.7;
-    const m = makeBoulder(radius);
+    const m = deps.rubble?.(radius) || makeBoulder(radius);
     const edge = Math.min(d, h.r * 0.7);
     m.position.set(h.x + dx / d * edge, 1, h.z + dz / d * edge);
     scene.add(m);
