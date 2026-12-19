@@ -301,6 +301,9 @@ Sound effects|Efectos de sonido|Effets sonores|効果音|音效
 Commentary volume|Volumen de los comentarios|Volume des commentaires|実況の音量|解说音量
 Commentary|Comentarios|Commentaires|実況|解说
 Field of view|Campo de visión|Champ de vision|視野角|视野
+Camera distance|Distancia de cámara|Distance de la caméra|カメラ距離|镜头距离
+Near|Cerca|Proche|近い|近
+Far|Lejos|Loin|遠い|远
 Camera shake|Vibración de cámara|Tremblement de caméra|画面の揺れ|镜头震动
 HUD size|Tamaño del HUD|Taille de l’interface|HUD のサイズ|界面大小
 Mouse sensitivity|Sensibilidad del ratón|Sensibilité de la souris|マウス感度|鼠标灵敏度
@@ -324,6 +327,7 @@ Roars, powers, explosions, collapsing buildings, the crowd and menu sounds.|Rugi
 The announcers in the Title Match broadcast booth.|Los comentaristas de la cabina del Combate por el Título.|Les commentateurs de la cabine du Match pour le titre.|タイトルマッチの実況席のアナウンサー。|冠军赛解说席的解说员。
 Voiced commentary in matches. Captions still show when it is off.|Comentarios con voz en los combates. Los subtítulos siguen visibles si se desactivan.|Commentaires vocaux en match. Les sous-titres restent affichés s’ils sont désactivés.|試合中の音声実況。オフでも字幕は表示されます。|比赛中的语音解说。关闭后仍显示字幕。
 How wide the chase camera sees. Wider shows more of the city; narrower makes the kaiju look bigger.|Amplitud de la cámara. Más amplio muestra más ciudad; más estrecho hace al kaiju más grande.|Largeur de vue de la caméra. Plus large montre plus de ville ; plus étroit grandit le kaiju.|カメラの見える範囲。広いと街がよく見え、狭いと怪獣が大きく見えます。|追踪镜头的视野宽度。越宽看到的城市越多，越窄怪兽越显得巨大。
+How close the chase camera follows in Havoc. Nearer makes the kaiju tower over the street; Far looks down on the city from high behind. The mouse wheel changes it during a run.|Lo cerca que sigue la cámara en Caos. Más cerca, el kaiju se alza sobre la calle; Lejos mira la ciudad desde lo alto. La rueda del ratón la cambia durante la partida.|Distance de la caméra en mode Chaos. Plus proche, le kaiju domine la rue ; Loin regarde la ville de haut. La molette de la souris la change en cours de partie.|大暴れモードで追跡カメラが近づく距離。近いほど怪獣が街にそびえ立ち、「遠い」は高い位置から街を見下ろします。プレイ中はマウスホイールで切り替えられます。|浩劫模式中追踪镜头的远近。越近怪兽越显得高耸于街道之上；“远”则从高处俯瞰城市。游戏中可用鼠标滚轮切换。
 Camera shake from stomps, blasts and collapsing buildings.|Vibración de cámara por pisotones, explosiones y derrumbes.|Tremblement de caméra des piétinements, explosions et effondrements.|踏みつけ・爆発・崩壊による画面の揺れ。|踩踏、爆炸和建筑倒塌造成的镜头震动。
 Size of the health, rage, score and powers display.|Tamaño de la salud, la furia, la puntuación y los poderes.|Taille de la santé, de la rage, du score et des pouvoirs.|体力・怒り・スコア・パワー表示の大きさ。|生命、怒气、分数和技能显示的大小。
 Shadows, bloom, particles and texture detail. Changing it reloads the game.|Sombras, resplandor, partículas y texturas. Al cambiarlo se recarga el juego.|Ombres, halo, particules et textures. Le changer recharge le jeu.|影・ブルーム・パーティクル・テクスチャの品質。変更すると再読み込みします。|阴影、泛光、粒子和纹理细节。更改后会重新加载游戏。
@@ -334,6 +338,8 @@ Rumble on big hits, stomps and collapses.|Vibración en grandes golpes, pisotone
 Remap keys, mouse and gamepad buttons, or set up the touch layout.|Reasigna teclas, ratón y botones del mando, o ajusta la disposición táctil.|Réassignez touches, souris et manette, ou réglez la disposition tactile.|キー・マウス・ゲームパッドの割り当てやタッチ配置を変更します。|重新设置按键、鼠标和手柄按钮，或调整触屏布局。
 Dims bloom glare, the ultimate’s burst and the red damage flash.|Atenúa el resplandor, el estallido de la definitiva y el destello rojo de daño.|Atténue le halo, l’éclat de l’ultime et le flash rouge des dégâts.|ブルームのまぶしさ、アルティメットの閃光、被ダメージの赤い点滅を抑えます。|减弱泛光、终极技能的爆闪和受伤红闪。
 Keep attacking without holding the button: tap SMASH once to start, again to stop.|Ataca sin mantener el botón: toca SMASH para empezar y otra vez para parar.|Attaquez sans maintenir : touchez SMASH pour commencer, à nouveau pour arrêter.|ボタンを押し続けずに攻撃：SMASH を1回押すと開始、もう1回で停止。|无需按住即可持续攻击：点一次 SMASH 开始，再点一次停止。
+Hit pause|Pausa de impacto|Pause d’impact|ヒットストップ|打击停顿
+A split-second freeze as a heavy blow lands. Turn it off for unbroken motion.|Una breve congelación cuando conecta un golpe fuerte. Desactívala para un movimiento continuo.|Un bref arrêt sur image quand un coup lourd porte. Désactivez-le pour un mouvement continu.|強い一撃が当たった瞬間、一瞬だけ画面が止まります。オフにすると動きが途切れません。|重击命中时画面会短暂定格。关闭后动作不再停顿。
 Menus and on-screen text. Audio remains in English.|Menús y texto en pantalla. El audio permanece en inglés.|Menus et textes à l’écran. L’audio reste en anglais.|メニューと画面上の文字。音声は英語のままです。|菜单和屏幕文字。语音仍为英语。
 `;
 export default rows;

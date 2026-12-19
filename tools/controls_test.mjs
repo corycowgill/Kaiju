@@ -12,6 +12,10 @@ test('defaults match the classic layout', () => {
   assert.deepEqual(c.pad('beam'), [2, null]);
   assert.deepEqual(c.pad('sprint'), [4, 6]);
   assert.equal(c.pad('fwd'), null);
+  // GRAB / THROW (Havoc: grabThrow.js; a duel's grapple): E, d-pad up or the right stick's click
+  assert.deepEqual(c.kb('grab'), ['KeyE', null]);
+  assert.deepEqual(c.pad('grab'), [12, 11]);
+  assert.equal(ACTIONS.find((a) => a.id === 'grab').group, 'COMBAT');
   assert.ok(c.isDefault('kb') && c.isDefault('pad'));
   const held = new Set(['Digit1']);
   assert.ok(c.kbDown('beam', (k) => held.has(k)));
@@ -52,6 +56,11 @@ test('pad remaps swap too; pause, home and stick-only actions are refused', () =
   assert.equal(c.bind('pad', 'fwd', 0, 3).ok, false);
   assert.equal(c.bind('kb', 'beam', 0, 'Escape').ok, false);
   assert.ok(padBindable(12) && !padBindable(8));
+  // GRAB takes SMASH's key: SMASH gets E; a save from before GRAB had its second pad button keeps its one
+  assert.deepEqual(c.bind('kb', 'grab', 0, 'Mouse0').swapped, { id: 'melee', slot: 0, code: 'KeyE' });
+  assert.deepEqual(c.kb('melee'), ['KeyE', null]);
+  const old = storage(); old.setItem(CONTROLS_KEY, JSON.stringify({ pad: { grab: [12, null] } }));
+  assert.deepEqual(createControls(old).pad('grab'), [12, null]);
   assert.ok(kbBindable('Mouse2') && kbBindable('ArrowUp') && !kbBindable('MetaLeft') && !kbBindable('nope'));
 });
 

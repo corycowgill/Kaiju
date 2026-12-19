@@ -166,6 +166,22 @@ export function stageRubbleHeaps(stage) {
 
 /** Heaps on the ground now (tests). */
 export function rubbleHeapCount() { return _count; }
+/** The risen heap whose mound comes nearest (x, z), within `reach` of its edge: { x, z, r } (a scratch
+ *  object), or null. grabThrow.js pulls its boulders out of it. */
+const _near = { x: 0, z: 0, r: 0 };
+export function nearestRubbleHeap(x, z, reach) {
+  let best = -1, bd = Infinity;
+  for (let i = 0; i < _count; i++) {
+    const h = _heaps[i];
+    if (!h || h.grow < 0.6) continue;
+    const r = (h.sx + h.sz) * 0.25, d = Math.hypot(h.x - x, h.z - z) - r;
+    if (d < reach && d < bd) { bd = d; best = i; }
+  }
+  if (best < 0) return null;
+  const h = _heaps[best];
+  _near.x = h.x; _near.z = h.z; _near.r = (h.sx + h.sz) * 0.25;
+  return _near;
+}
 
 // ---- Caps: the rubble lying on a crushed low building (city.js squash). A house or shop crushed
 // where it stands keeps its own model, flattened and tilted; a low, sooty mound of its broken roof

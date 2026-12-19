@@ -13,6 +13,16 @@ Melee|Cuerpo a cuerpo|Corps à corps|近接攻撃|近战
 Melee Smash|Golpe cuerpo a cuerpo|Frappe de mêlée|近接攻撃|近战猛击
 Stomp|Pisotón|Piétinement|踏みつけ|踩踏
 Stomp Shockwave|Onda de pisotón|Onde de piétinement|踏みつけ衝撃波|踩踏冲击波
+Grab / Throw|Agarrar / Lanzar|Saisir / Lancer|つかむ / 投げる|抓取 / 投掷
+Button appears in reach|El botón aparece al alcance|Le bouton apparaît à portée|届く距離でボタン表示|可抓取时显示按钮
+Artillery|Artillería|Artillerie|砲台|火炮
+Car|Coche|Voiture|車|汽车
+Rubble|Escombros|Gravats|瓦礫|瓦砾
+Crash landing|Aterrizaje forzoso|Atterrissage forcé|墜落|坠机
+Direct hit|Impacto directo|Coup direct|直撃|直接命中
+Demolished|Demolido|Démoli|粉砕|夷为平地
+Midair collision|Colisión aérea|Collision en vol|空中衝突|空中相撞
+Bullseye|En el blanco|Dans le mille|命中|正中靶心
 Beam|Rayo|Rayon|ビーム|光束
 Breath|Aliento|Souffle|ブレス|吐息
 Roar|Rugido|Rugissement|咆哮|咆哮
@@ -192,5 +202,41 @@ Soldier down|Soldado caído|Soldat à terre|兵士が倒れた|士兵阵亡
 The city survives. You held the line.|La ciudad sobrevive. Resististe.|La ville survit. Vous avez tenu bon.|街は守られました。よく持ちこたえました。|城市幸存，你守住了防线。
 The Kaiju prevailed. Redeploy and try again.|El kaiju ganó. Despliega y reinténtalo.|Le kaiju a gagné. Redéployez-vous et réessayez.|怪獣が勝利しました。再出撃して挑みましょう。|怪兽获胜。重新出战，再试一次。
 The kaiju reigns supreme.|El kaiju reina supremo.|Le kaiju règne en maître.|怪獣が君臨する。|怪兽称霸。
+First response|Primera respuesta|Première riposte|初動対応|第一波反击
+Street ambush|Emboscada callejera|Embuscade de rue|市街地の待ち伏せ|街头伏击
+Gunship wing|Escuadrilla de helicópteros|Escadrille d’hélicoptères|ガンシップ編隊|武装直升机编队
+Siege line|Línea de asedio|Ligne de siège|包囲砲列|攻城阵线
+Drone swarm|Enjambre de drones|Essaim de drones|ドローンの群れ|无人机蜂群
+Pincer attack|Ataque en pinza|Attaque en tenaille|挟み撃ち|钳形攻势
+Missile carriers|Helicópteros lanzamisiles|Hélicoptères lance-missiles|ミサイルヘリ|导弹直升机
+Blackout|Apagón|Black-out|ブラックアウト|电磁封锁
+Encirclement|Cerco|Encerclement|包囲網|合围
+New threat|Nueva amenaza|Nouvelle menace|新たな脅威|新威胁
+Rocket teams|Equipos lanzacohetes|Équipes lance-roquettes|ロケット兵|火箭小队
+Gunship wings|Escuadrillas de helicópteros|Escadrilles d’hélicoptères|ガンシップ編隊群|武装直升机编队群
+Juggernaut tanks|Tanques Juggernaut|Chars Juggernaut|ジャガーノート戦車|巨无霸坦克
+Kamikaze drones|Drones kamikaze|Drones kamikazes|自爆ドローン|自杀式无人机
+Shock trucks|Camiones de choque eléctrico|Camions à arc électrique|電撃車両|电击车
+Rocket teams in the side streets|Equipos lanzacohetes en las calles laterales|Équipes lance-roquettes dans les rues adjacentes|脇道にロケット兵|侧街有火箭小队
+Watch your flanks|Vigila tus flancos|Surveillez vos flancs|側面に注意|注意两翼
+Gunship wings strafe together|Las escuadrillas atacan juntas|Les escadrilles mitraillent ensemble|ガンシップ編隊は一斉に掃射する|武装直升机编队协同扫射
+Jets hunt in pairs|Los cazas atacan en parejas|Les jets chassent par paires|戦闘機は2機1組で襲う|战机成对出击
+Juggernauts|Juggernauts|Juggernauts|ジャガーノート|巨无霸
+Heavy armour and a long gun|Blindaje pesado y cañón largo|Blindage lourd et canon long|重装甲と長砲身|重甲长炮
+Get in close|Acércate|Venez au contact|接近して叩け|贴近攻击
+Drones dive at you|Los drones se lanzan contra ti|Les drones piquent sur vous|ドローンが突っ込んでくる|无人机会俯冲撞向你
+Swat them or roar them down|Derríbalos a manotazos o con un rugido|Balayez-les ou abattez-les d’un rugissement|はたき落とすか咆哮で落とせ|拍落它们或用咆哮震落
+They are coming from both sides|Vienen por ambos lados|Ils arrivent des deux côtés|両側から来るぞ|敌人从两侧夹击
+Missile carriers hang back and ripple rockets|Los lanzamisiles se quedan lejos y disparan salvas|Les lance-missiles restent à distance et tirent en salves|ミサイルヘリは遠距離からロケットを連射|导弹直升机在远处齐射火箭
+Use the buildings|Usa los edificios|Servez-vous des immeubles|ビルを盾にしろ|利用建筑掩护
+Shock trucks slow you|Los camiones de choque te ralentizan|Les camions à arc vous ralentissent|電撃車両は動きを鈍らせる|电击车会让你减速
+Break their line of sight or kill them first|Rompe su línea de visión o elimínalos primero|Coupez leur ligne de vue ou détruisez-les d’abord|射線を切るか先に倒せ|切断其视线或优先消灭
+Surrounded|Rodeado|Encerclé|包囲された|已被包围
+Break out through one side|Rompe el cerco por un lado|Percez d’un côté|一方を突破しろ|从一侧突围
+Shocked|Electrocutado|Électrocuté|感電|遭电击
+Slowed|Ralentizado|Ralenti|減速|已减速
+Juggernaut down|Juggernaut destruido|Juggernaut détruit|ジャガーノート撃破|巨无霸已被摧毁
+Missile carrier down|Lanzamisiles derribado|Lance-missiles abattu|ミサイルヘリ撃墜|导弹直升机被击落
+Shock truck down|Camión de choque destruido|Camion à arc détruit|電撃車両撃破|电击车已被摧毁
 `;
 export default rows;

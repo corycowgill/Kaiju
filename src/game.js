@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.29.96', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.29.97', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -18,7 +18,10 @@ import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
 import { Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction } from './city.js';
-import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates, cullMilitary } from './enemies.js';
+import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates, cullMilitary, wakeUnit } from './enemies.js';
+import { createFlight, pickFlingYaw } from './flungWreck.js';
+import { createGrabThrow } from './grabThrow.js';
+import { nearestRubbleHeap } from './rubbleHeap.js';
 import { prepareMilitaryNavigation } from './militaryMotion.js';
 import * as legacyEffects from './effects.js';
 import {
@@ -37,7 +40,7 @@ import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
 import { cutLightCost, installFastDraw } from './renderPerf.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
-import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, updateKaijuPowers, resetKaijuPowers, stagePowerDecals } from './kaijuPowers.js';
+import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, updateKaijuPowers, resetKaijuPowers, stagePowerDecals, ensurePowerArt } from './kaijuPowers.js';
 import { releasePowerPart, warmPowerPool } from './powerVfx.js';
 import { bindWater, wadeSpeedMult, wadeSink, updateWading, footfall as waterFootfall, impact as waterImpact, boatSunk, waterDepth } from './waterPlay.js';
 import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady } from './vfx.js';
@@ -61,10 +64,15 @@ import { createControlsUI, renderDeviceCard, renderMenuPanel } from './controlsU
 import { createSettings } from './settings.js';
 import { createSettingsUI } from './settingsUI.js';
 import { createHavocChallenges } from './havocChallenges.js';
+import { wavePlan, placeGroup, pickAxis, AIR_KINDS } from './waveDirector.js';
+import { VARIANT_CLASSES } from './enemyVariants.js';
 import { createHavocMeta, PERKS, FINAL_WAVE, threatStage, stageStarts, eliteCount, dnaForRun, HAVOC_LEVELS, havocLevel } from './havocRun.js';
 import { createHavocChallengesUI } from './havocChallengesUI.js';
 import { createHavocChallengeMode, missionClock } from './havocChallengeMode.js';
 import { prebakeAnims } from './wrestling/anims.js';
+import { COMBO, createCombo, createHitStopBudget, createHitReact, attackKind, targetClass, impactMaterial, isArmored } from './meleeCombo.js';
+import { prebakeMeleeClips, playMeleeSwing, applyHitTilt } from './meleeAnims.js';
+import { createScorePops } from './hitFeedback.js';
 import { matchVoiceIds } from './wrestling/commentary.js';
 import { DC_LOOK } from './levels/dcLook.js';
 import { NYC_LOOK } from './levels/nycLook.js';
@@ -1056,6 +1064,7 @@ function hurtKaiju(amount) {
   state._dmgWindow = (state._dmgWindow || 0) + dmg;
   if (state.run) state.run.waveHurt = (state.run.waveHurt || 0) + dmg;
   state.hp -= dmg;
+  _reactDmg += dmg; // (the kaiju flinches, or staggers: _reactTick)
   if (dmg >= state.maxHp * 0.03) rumble(0.45, 0.75, 120); // (a real hit, not chip fire)
   state._lastHurtT = world.time;
   if (state.hp <= 0 && !state.gameOver) {
@@ -1780,6 +1789,7 @@ function _applySettings(id) {
     CAM_FOV = v.fov;
     if (!_camOverridden && !lone && camera.fov !== CAM_FOV) { camera.fov = CAM_FOV; camera.updateProjectionMatrix(); }
   }
+  if (id === 'camDist' && CAM_RIGS[v.camDist]) _camRigKey = v.camDist; // (live changes only, like the field of view)
   if (!id || id === 'hud') document.documentElement.style.setProperty('--hud-scale', String(v.hud));
   if (!id || id === 'reduceFlash') document.body.classList.toggle('reduce-flash', !!v.reduceFlash);
 }
@@ -1873,7 +1883,19 @@ window.addEventListener('mouseup', (e) => { if (e.button === 0) state.mouseDown 
 window.addEventListener('contextmenu', (e) => { if (state.kaiju && !state.gameOver && _mode !== MODES.waves) e.preventDefault(); });
 renderer.domElement.addEventListener('contextmenu',e=>{if(lone)e.preventDefault();});
 
-window.addEventListener('wheel', (e) => { _in.wheel += e.deltaY; }, { passive: true });
+window.addEventListener('wheel', (e) => {
+  _in.wheel += e.deltaY;
+  // Havoc: the wheel steps the chase cam through its distances (SETTINGS · camera distance)
+  if (_mode !== MODES.waves || lone || duel || wrestling || !state.kaiju || state.paused || state.gameOver) return;
+  if (document.pointerLockElement !== renderer.domElement && !e.target?.closest?.('canvas')) return; // (not while a panel scrolls)
+  const now = performance.now();
+  if (now - _camWheelAt > 600) _camWheelAcc = 0;
+  _camWheelAcc += e.deltaY;
+  if (Math.abs(_camWheelAcc) < 60 || now - _camWheelStep < 220) { _camWheelAt = now; return; }
+  settings.step('camDist', Math.sign(_camWheelAcc)); // wheel back: further out
+  _camWheelAcc = 0; _camWheelAt = _camWheelStep = now;
+}, { passive: true });
+let _camWheelAcc = 0, _camWheelAt = 0, _camWheelStep = 0;
 
 renderer.domElement.addEventListener('click', () => {
   if (!state.gameOver && state.kaiju) _requestPointerLock();
@@ -2489,7 +2511,7 @@ const _touchControls = []; // extra control elements a mode registered (ctx.inpu
 function isOnControl(target) {
   if (!target || !target.closest) return false;
   for (let i = 0; i < _touchControls.length; i++) if (_touchControls[i].contains(target)) return true;
-  return !!target.closest('#joy-zone, #attack-btn, #sprint-btn, #pause-btn, #vs-moves, #lone-hud button, #powers, #menu, #gameover, #pause-menu, #upgrade-modal, #trophy-room, #championship-tour, #havoc-challenges, #player-profiles, #local-controls');
+  return !!target.closest('#joy-zone, #attack-btn, #sprint-btn, #grab-btn,#pause-btn, #vs-moves, #lone-hud button, #powers, #menu, #gameover, #pause-menu, #upgrade-modal, #trophy-room, #championship-tour, #havoc-challenges, #player-profiles, #local-controls');
 }
 window.addEventListener('touchstart', (e) => {
   if (!touchUI || state.gameOver || !state.kaiju) return;
@@ -2543,7 +2565,7 @@ let _showLevel = () => {}; // highlights a level card (set by the block below)
       const card = document.createElement('div');
       card.className = 'level-card';
       card.dataset.level = lv;
-      card.innerHTML = `<b><span class="jp">${L.jp}</span><span class="nm">${L.name}</span><span class="sn">${L.short || L.name}</span></b><span>${L.tag}</span>`;
+      card.innerHTML = `<b><span class="jp">${L.jp}</span><span class="nm">${L.name}</span><span class="sn">${L.short || L.name}</span></b><span>${L.tag.replace(/^(.*?·)\s*/, '<i>$1</i> ')}</span>`; // (<i>: "TIME ·" stays whole, so a tag that wraps breaks after the dot)
       card.title = L.name;
       card.addEventListener('click', () => {
         // The Title Match needs an arena: another city goes back to Kaiju Havoc
@@ -3398,6 +3420,11 @@ function _linkVfxInSlices() {
 }
 
 async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
+  // The fighters' power sheets, in before anything is staged: each kaiju's come with its model
+  // (kaijuLoader), but a VS duel's rival is loaded after this, and a move staged without its
+  // sheet links the plain variant, not the one it plays with (the `fighters` below).
+  await Promise.race([ensurePowerArt(state.monsterCfg && state.monsterCfg.variant, _rivalCache && _rivalCache.cfg.variant,
+    modePicker.value === 'vs' && !localMatch && !onlineSession ? MONSTERS[rivalKey(state.monsterKey)].variant : null), new Promise((r) => setTimeout(r, 4000))]);
   const t0 = performance.now();
   // Look layer: tag the level's facade / backdrop materials and the two
   // kaiju for their shader variants before anything links (look.js)
@@ -3819,6 +3846,7 @@ function restartInPlace(preserveOnline = false) {
   world.shells.length = 0;
   world.debris.length = 0;
   world.enemies.length = 0;
+  _grabReset();
   world._shakeMag = 0; world._shakeTime = 0;
   for (const k of Object.keys(state)) {
     if (!(k in _STATE_INIT)) { if (k[0] === '_') delete state[k]; continue; }
@@ -4060,6 +4088,7 @@ async function _startGameInner(key) {
   audio.setMonster(state.monsterCfg.variant);
   state.maxHp = gameMode === 'vs' ? duelHealth(state.monsterCfg) : state.monsterCfg.stats.hp;
   state.hp = state.maxHp;
+  state.shockT = 0; state._waveAxis = NaN;
   state.score = 0;
   state.rage = 0;
   state.wave = 0;
@@ -4210,6 +4239,8 @@ async function _startGameInner(key) {
       loadingPct.textContent = pct + '%';
       loadingStatus.textContent = `WARMING UP SHADERS \u2022 ${ready}/${total}`;
     }, rivalKey ? _rivalCache.glb.root : null);
+    // Havoc's SMASH swings (meleeAnims.js), baked here so the first blow of a run does not hitch
+    if (_mode.id !== 'wrestling') { try { await prebakeMeleeClips(glb); } catch (e) { warnOnce('prewarm|melee', '[prewarm] melee clip bake failed (bakes on the first swing instead):', e && e.message); } }
     // The match's procedural clips, both kaiju (once per model: see prebakeAnims)
     if (_mode.id === 'wrestling') {
       loadingStatus.textContent = 'REHEARSING THE MATCH';
@@ -4353,7 +4384,7 @@ function _hideRunHUD() {
   const ce = document.getElementById('combo');
   if (ce) ce.style.opacity = '0';
   _hudComboOn = false;
-  for (const id of ['joy-zone', 'joystick', 'attack-btn', 'sprint-btn']) document.getElementById(id)?.classList.add('hidden');
+  for (const id of ['joy-zone', 'joystick', 'attack-btn', 'sprint-btn', 'grab-btn']) document.getElementById(id)?.classList.add('hidden');
   resetJoystick();
   touchInput.attackHeld = false;
 }
@@ -4415,6 +4446,41 @@ function _refreshPowerKeys() {
   }
 }
 controls.onChange(_refreshPowerKeys);
+// Names that must always show whole (a power's on its button, a stage's on its card): the type is
+// shrunk until the text fits its box, so a long name, a longer translation or a wide fallback font
+// is never cut off. `together`: the group shares the smallest size. Runs when the text, the
+// language, the fonts or the window change, never per frame.
+function _fitText(sel, minPx, together, boxSel) { // boxSel: the ancestor that must not overflow (default: the element itself)
+  const els = [...document.querySelectorAll(sel)].filter((el) => el.clientWidth > 0);
+  for (const el of els) el.style.fontSize = '';
+  for (let pass = 0; pass < 4; pass++) { // (letter-spacing and neighbours do not shrink with the type, so one step can fall short)
+    let worst = 1;
+    const ks = els.map((el) => { const box = boxSel ? el.closest(boxSel) : el, k = box.clientWidth / Math.max(1, box.scrollWidth); worst = Math.min(worst, k); return k; });
+    if (worst >= 1) return;
+    els.forEach((el, i) => {
+      const k = together ? worst : ks[i];
+      if (k < 1) el.style.fontSize = Math.max(minPx, Math.floor(parseFloat(getComputedStyle(el).fontSize) * k * 9.7) / 10) + 'px';
+    });
+  }
+}
+let _fitTextQueued = false;
+function _fitTextSoon() {
+  if (_fitTextQueued) return;
+  _fitTextQueued = true;
+  requestAnimationFrame(() => {
+    _fitTextQueued = false;
+    _fitText('#levelCards .level-card b', 9, true);
+    _fitText('#powers .power .name', 7.5, false);
+    _fitText('#menu .mn-head b', 16, false, '.mn-head'); // the step's title gives way before the mode chip runs off the screen
+  });
+}
+for (const head of document.querySelectorAll('#menu .mn-head')) new MutationObserver(_fitTextSoon).observe(head, { childList: true, subtree: true, characterData: true });
+window.addEventListener('resize', _fitTextSoon);
+document.fonts?.addEventListener?.('loadingdone', _fitTextSoon);
+i18n.subscribe(() => setTimeout(_fitTextSoon, 0)); // (after the page's text has been swapped)
+new MutationObserver(_fitTextSoon).observe(document.getElementById('levelCards'), { childList: true, subtree: true, characterData: true });
+new MutationObserver(_fitTextSoon).observe(document.getElementById('powers'), { childList: true }); // (the bar rebuilt; not its cooldown ticks)
+new MutationObserver(_fitTextSoon).observe(document.getElementById('menu'), { attributes: true, attributeFilter: ['data-step', 'data-mode'] });
 function buildPowersBar() {
   const cfg = state.monsterCfg;
   const bar = document.getElementById('powers');
@@ -4716,21 +4782,10 @@ function startWave(n, reinforce = false) {
   }
 
   const isBossWave = n > 0 && n % 4 === 0;
-  // Wave themes pick a flavour for non-boss waves so each wave feels
-  // distinct rather than "more of the same". Each theme tweaks the
-  // baseline counts plus shows a unique sub-banner.
-  const THEMES = [
-    { id: 'standard', name: 'THE MILITARY STRIKES BACK', mods: { tank: 1.0, heli: 1.0, mech: 1.0, jet: 1.0, arty: 1.0, soldier: 1.0 } },
-    { id: 'swarm',    name: 'INFANTRY SWARM',            mods: { tank: 0.5, heli: 0.5, mech: 0.0, jet: 0.0, arty: 0.0, soldier: 4.0 } },
-    { id: 'armor',    name: 'ARMORED COLUMN',            mods: { tank: 2.0, heli: 0.5, mech: 1.5, jet: 0.0, arty: 0.5, soldier: 0.0 } },
-    { id: 'air',      name: 'AIR DOMINANCE',             mods: { tank: 0.5, heli: 2.5, mech: 0.0, jet: 2.5, arty: 0.0, soldier: 0.0 } },
-    { id: 'siege',    name: 'ARTILLERY SIEGE',           mods: { tank: 0.5, heli: 0.5, mech: 1.2, jet: 0.5, arty: 3.0, soldier: 0.5 } },
-  ];
-  // Wave 2 only rolls the gentle themes (standard / infantry swarm); the
-  // spiky ones (armor x2 tanks, air x2.5 helis+jets, siege x3 artillery)
-  // unlock from wave 3 so pressure ramps instead of spiking at wave 2.
-  const themePool = n <= 2 ? THEMES.slice(0, 2) : THEMES;
-  const theme = reinforce ? (state._waveTheme || THEMES[0]) : isBossWave ? null : (n <= 1 ? THEMES[0] : themePool[Math.floor(Math.random() * themePool.length)]);
+  // What this wave sends, from where and in what formation: the scripted escalation (waveDirector.js).
+  // Every two or three waves bring a unit or a way of fighting the run has not shown yet.
+  const plan = wavePlan(n, { count: _hv().count, reinforce });
+  const theme = isBossWave ? null : plan;
   const waveName = run && !run.endless ? (n === FINAL_WAVE ? 'FINAL WAVE' : `WAVE ${n} / ${FINAL_WAVE}`) : `WAVE ${n}`;
   if (reinforce) {
     toast('⚠\uFE0E REINFORCEMENTS INBOUND ⚠\uFE0E', 'bad');
@@ -4745,8 +4800,10 @@ function startWave(n, reinforce = false) {
     if (run && stageStarts(n)) toast(`${stage.tag} · ${stage.name}${n - _hv().late === 4 ? ' · ELITES DEPLOYED · THEY WILL REINFORCE' : ''}`, 'bad');
     else if (run && n - _hv().late === 4) toast('ELITES DEPLOYED · THEY WILL REINFORCE', 'bad');
     audio.waveStart();
+    // Something the run has not shown yet: named as the banner clears, and how to fight it a moment later
+    if (plan.intro) setTimeout(() => { if (!state.gameOver && state.wave === n) havocCallout(plan.intro, '', 'move', 'NEW THREAT'); }, 2500);
+    if (plan.hint) setTimeout(() => { if (!state.gameOver && state.wave === n) toastMini(plan.hint, 'bad'); }, 4300);
   }
-  if (!reinforce) state._waveTheme = theme;
 
   const enemies = world.enemies;
   const kpos = state.kaiju.root.position;
@@ -4791,9 +4848,21 @@ function startWave(n, reinforce = false) {
     return [x, z];
   }
 
+  // The side this wave's main force arrives from (a reinforcement keeps its wave's axis: the plan turns it about),
+  // and where a formation may stand: inside the city, on land, and clear of buildings
+  const openAt = (x, z) => {
+    for (const [ox, oz] of [[0, 0], [3.5, 0], [-3.5, 0], [0, 3.5], [0, -3.5]]) if (_shellHitsBuilding(_tmpV1.set(x + ox, 1, z + oz))) return false;
+    return true;
+  };
+  const place = { kx: kpos.x, kz: kpos.z, ok: spawnOK, free: openAt,
+    axis: reinforce && Number.isFinite(state._waveAxis) ? state._waveAxis : pickAxis(kpos.x, kpos.z, (x, z) => spawnOK(x, z, false)) };
+  state._waveAxis = place.axis;
+
   // Boss replaces big mech spawn on boss waves
   if (isBossWave && !reinforce) {
-    const [bx, bz] = spawnPos(170);
+    // (it arrives at the head of its escort)
+    const bossAt = placeGroup({ kind: 'mech', n: 1, form: 'line', bearing: 0, range: 186 }, place)[0];
+    const [bx, bz] = bossAt.placed ? [bossAt.x, bossAt.z] : spawnPos(170);
     // Havoc runs: the wave-8 boss is the Mk II mech (tougher, and it shells you from range);
     // the finale (and every other boss of an endless run after it) is the Dreadnought
     const fortress = run && n >= FINAL_WAVE && n % 8 === 4;
@@ -4807,48 +4876,41 @@ function startWave(n, reinforce = false) {
     document.getElementById('boss-bar').style.display = 'block';
   }
 
-  // Baseline scaling, then theme-modulated
-  // Boss waves: the boss is the fight, so the escort is halved (wave 4 was
-  // 7-9 tanks + 2-3 helis + artillery on top of the boss).
-  const m0 = theme ? theme.mods : { tank: 0.65, heli: 0.65, mech: 1.0, jet: 0.65, arty: 0.65, soldier: 0.65 };
-  const diff = _hv(), late = diff.late, rf = (reinforce ? 0.5 : 1) * diff.count;
-  const m = { tank: m0.tank * rf, heli: m0.heli * rf, mech: m0.mech * rf, jet: m0.jet * rf, arty: m0.arty * rf, soldier: m0.soldier * rf };
-  // (a bigger army, and everything a wave sooner: was 2 + 2n tanks, 1.2n helicopters, mechs and guns from wave 3)
-  const tankCount   = Math.round((3 + n * 2.2) * m.tank);
-  const heliCount   = Math.min(14, Math.round((1 + Math.floor(n * 1.3)) * m.heli));
-  const mechCount   = (n >= 2 && !isBossWave) ? Math.max(0, Math.round((n - 1) * m.mech)) : 0;
-  const jetCount    = n >= 2 ? Math.min(10, Math.round(Math.floor((n + 1) / 2) * m.jet)) : 0;
-  const artyCount   = n >= 2 ? Math.min(9, Math.round(Math.floor(n / 2) * m.arty)) : 0;
-  const soldierSquads = Math.max(0, Math.round(Math.floor((n + 1) / 2) * m.soldier));
-
-  for (let i = 0; i < tankCount; i++) {
-    const [x, z] = spawnPos(160 + Math.random() * 80);
-    const t = new Tank(x, z); scene.add(t.root); enemies.push(t);
-  }
-  for (let i = 0; i < heliCount; i++) {
-    const [x, z] = spawnPos(180 + Math.random() * 90, true);
-    const h = new Helicopter(x, z); scene.add(h.root); enemies.push(h);
-  }
-  for (let i = 0; i < mechCount; i++) {
-    const [x, z] = spawnPos(150 + Math.random() * 60);
-    const m = new Mech(x, z); markShadowCaster(m.root); scene.add(m.root); enemies.push(m);
-  }
-  for (let i = 0; i < jetCount; i++) {
-    const [x, z] = spawnPos(220 + Math.random() * 60, true);
-    const j = new Jet(x, z); scene.add(j.root); enemies.push(j);
-  }
-  for (let i = 0; i < artyCount; i++) {
-    const [x, z] = spawnPos(240 + Math.random() * 80);
-    const a = new Artillery(x, z); scene.add(a.root); enemies.push(a);
-  }
-  // Soldier squads of 5 each
-  for (let s = 0; s < soldierSquads; s++) {
-    const [cx, cz] = spawnPos(120 + Math.random() * 50);
-    for (let i = 0; i < 5; i++) {
-      const sx = cx + (Math.random() - 0.5) * 8;
-      const sz = cz + (Math.random() - 0.5) * 8;
-      const sol = new Soldier(sx, sz); scene.add(sol.root); enemies.push(sol);
+  // The drop: each group of the plan in its formation, on its bearing from the wave's axis (waveDirector.js).
+  // A formation is slid onto open ground (a column finds the street); a unit with nowhere to stand in it is dropped as before.
+  const diff = _hv(), late = diff.late;
+  const KIND = { tank: Tank, mech: Mech, arty: Artillery, heli: Helicopter, jet: Jet, ...VARIANT_CLASSES };
+  const put = (e) => { scene.add(e.root); enemies.push(e); return e; };
+  for (const grp of plan.groups) {
+    const air = AIR_KINDS.includes(grp.kind);
+    let lead = null;
+    for (const s of placeGroup(grp, place)) {
+      const [x, z] = s.placed ? [s.x, s.z] : spawnPos(grp.range * (0.8 + Math.random() * 0.4), air);
+      if (grp.kind === 'soldier') {
+        // (a place in the line is a squad of five; an ambush squad brings a rocket man)
+        for (let i = 0; i < 5; i++) {
+          const sol = put(new Soldier(x + (Math.random() - 0.5) * 8, z + (Math.random() - 0.5) * 8));
+          if (grp.rpg && i === 0) { sol.rpg = true; sol.root.scale.multiplyScalar(1.25); }
+        }
+        continue;
+      }
+      const e = put(new KIND[grp.kind](x, z));
+      if (grp.kind === 'mech') markShadowCaster(e.root);
+      e.root.rotation.y = Math.atan2(kpos.x - x, kpos.z - z); // (they arrive facing the kaiju)
+      if (e.passDir) e.passDir.set(kpos.x - x, 0, kpos.z - z).normalize();
+      if (!lead) lead = e;
+      else if (grp.form === 'wing' || grp.form === 'pair') {
+        // Wingmen: a slot off the leader's tail, its circle and its gun run (enemies.js Helicopter / Jet)
+        e._lead = lead; e._slotX = s.slot.x; e._slotZ = s.slot.z; e._slotI = s.index; e._side = lead._side;
+        e.altitude = lead.altitude + s.index * 1.2; e.root.position.y = e.altitude;
+      } else if (grp.form === 'swarm') { e._side = lead._side; e._armT = lead._armT + s.index * 0.75; } // (one circle, and they peel off into their dives one by one)
     }
+  }
+  // (a tank objective never asks for more tanks than the wave brings)
+  if (!reinforce && state.waveObjective.kind === 'tanks') {
+    let tanks = 0;
+    for (let i = spawn0; i < enemies.length; i++) if (enemies[i].type === 'tank') tanks++;
+    if (tanks < state.waveObjective.goal) { state.waveObjective.goal = Math.max(1, tanks); updateWaveObjectiveText(); }
   }
   // Armour thickens as the run goes on: +7% health a wave on everything in this drop (up to double),
   // and the bosses carry a quarter more on top
@@ -4861,20 +4923,20 @@ function startWave(n, reinforce = false) {
   if (run) {
     let left = 6;
     for (const type of ['tank', 'heli', 'mech']) {
-      const fresh = enemies.filter((e, i) => i >= spawn0 && e.type === type);
+      const fresh = enemies.filter((e, i) => i >= spawn0 && e.type === type && !e.variant);
       for (const e of fresh.slice(0, Math.min(left, eliteCount(n - late, fresh.length)))) { _makeElite(e); left--; }
     }
     // Specialists: from wave 5 each infantry squad (the first six of a drop) has a rocket man, and from wave 6 every other jet carries a bomb
     let sq = 0, jt = 0;
     for (let i = spawn0; i < enemies.length; i++) {
       const e = enemies[i];
-      if (e.type === 'soldier' && n - late >= 5 && sq++ % 5 === 0 && sq <= 30) { e.rpg = true; e.root.scale.multiplyScalar(1.25); }
+      if (e.type === 'soldier' && n - late >= 5 && sq++ % 5 === 0 && sq <= 30 && !e.rpg) { e.rpg = true; e.root.scale.multiplyScalar(1.25); }
       if (e.type === 'jet' && n - late >= 6 && jt++ % 2 === 0) e.bomber = true;
     }
     if (!reinforce && (n - late === 5 || n - late === 6)) setTimeout(() => { if (!state.gameOver) toastMini(n - late === 5 ? 'ROCKET TEAMS IN THE INFANTRY' : 'STRIKE JETS · WATCH THE GROUND RINGS', 'bad'); }, 5200);
     // A command tank (wave 3 on, two from wave 9): units near it reload faster until it is destroyed
     if (!reinforce && n - late >= 3) {
-      const tanks = enemies.filter((e, i) => i >= spawn0 && e.type === 'tank' && !e.elite);
+      const tanks = enemies.filter((e, i) => i >= spawn0 && e.type === 'tank' && !e.elite && !e.variant);
       for (const e of tanks.slice(0, n - late >= 9 ? 2 : 1)) _makeCommander(e);
       if (n - late === 3 && tanks.length) setTimeout(() => { if (!state.gameOver) toastMini('COMMAND TANK ON THE FIELD · GOLD MARKER · KILL IT FIRST', 'bad'); }, 3500);
     }
@@ -5037,6 +5099,49 @@ world.onBossSlam = () => {
   hurtKaiju(22);
   world.shake(1.0, 0.5);
 };
+// ---- the escalation units (enemyVariants.js) ----
+const VARIANT_BOUNTY = { juggernaut: ['JUGGERNAUT', 400], carrier: ['MISSILE CARRIER', 400], shock: ['SHOCK TRUCK', 300] };
+world.onVariantKilled = (e) => {
+  const b = VARIANT_BOUNTY[e.variant];
+  if (!b || _dmgSrc) return;
+  addScore(b[1]); addRage(8);
+  toastMini(`${b[0]} DOWN · +${b[1]}`, 'good');
+};
+world.onDroneKilled = () => {
+  audio.vehicleDestroyed('heli');
+  addScore(80); addRage(3); bumpCombo(); registerKill();
+};
+// A drone that reaches the kaiju goes off on its hide
+world.onDroneStrike = (e) => {
+  const dealt = hurtKaiju(9);
+  world.shake(0.35, 0.25);
+  state.damageFlash = Math.min(1, state.damageFlash + dealt / 60);
+  addDamageIndicator(e.root.position.x, e.root.position.z);
+  audio.shellHit();
+};
+// A shock truck's arc: no damage, but the kaiju is slowed while it lasts (_shockSlow, read by the movement code)
+world.onShockStrike = (e, seconds) => {
+  if (!state.kaiju || state.gameOver) return;
+  const fresh = !(state.shockT > 0);
+  state.shockT = Math.max(state.shockT || 0, seconds);
+  const kp = state.kaiju.root.position;
+  world.spawnShockwave(kp.clone().setY(0.4), 0x58d8ff, 26);
+  world.shake(0.3, 0.3);
+  addDamageIndicator(e.root.position.x, e.root.position.z);
+  if (fresh) toastMini('SHOCKED · SLOWED', 'bad');
+};
+/** The kaiju's speed while a shock truck's arc is on it (1 otherwise). Arcs crawl over it until it wears off. */
+const SHOCK_SLOW = 0.5;
+function _shockSlow() { return state.shockT > 0 ? SHOCK_SLOW : 1; }
+function _shockTick(dt) {
+  if (!(state.shockT > 0)) return;
+  state.shockT -= dt;
+  if (!state.kaiju || (state._shockFx = (state._shockFx || 0) - dt) > 0) return;
+  state._shockFx = 0.14;
+  const kp = state.kaiju.root.position;
+  _tmpV1.set(kp.x + (Math.random() - 0.5) * 12, kp.y + 3 + Math.random() * 20, kp.z + (Math.random() - 0.5) * 12);
+  world.spawnHitPulse(_tmpV1, 0x9fe8ff); world.spawnSparks(_tmpV1.clone(), 3);
+}
 world.onBoatSunk = (x, z) => boatSunk(world, x, z);
 world.onCarDestroyed = () => {
   audio.carCrush();
@@ -5265,12 +5370,13 @@ world.onMilitaryHit = (enemy, damage, killed) => {
   world.spawnSparks(_tmpV1, enemy.armored ? 6 : 3);
 };
 function militaryContactFeedback(kind, armored) {
+  if (kind === 'melee') return; // (a SMASH answers for its own blow: _swingLand)
   const now = performance.now();
   if (now - lastCombatImpact < 180 || achievements.mode !== 'havoc') return;
   lastCombatImpact = now;
   audio.meleeImpact(kind === 'stomp' ? 'stomp' : 'punch', armored ? .85 : .55);
   if (!reducedCombatMotion) {
-    hitStop(kind === 'stomp' ? .055 : armored ? .045 : .03);
+    feelStop(kind === 'stomp' ? .055 : armored ? .045 : .03);
     world.shake(kind === 'stomp' ? .22 : .12, .12);
   }
 }
@@ -6304,35 +6410,178 @@ function fireMelee() {
   if (onlineSession?.seat === 1) return;
   if (lone) { lone.shoot(); return; }
   if (wrestling) { wrestling.punch(state.yaw); return; }
-  if (state.cooldowns.melee > 0) return;
-  state.cooldowns.melee = 0.6;
+  _combo.queue(); // (thrown by _meleeTick as the next blow of the chain)
+}
+
+// ---- SMASH: a three-hit combo (src/meleeCombo.js) ----
+// Holding SMASH, or tapping it in time, throws two quick blows and a heavy finisher. A swing
+// starts on the press and lands `windup` seconds later, on the clip's contact frame; where it is
+// aimed is read at the start and picks the motion (src/meleeAnims.js): up at an aircraft in
+// reach, down at a tank or anything else at the kaiju's feet, straight punches at tall things.
+const _combo = createCombo();
+const _stopBudget = createHitStopBudget();
+const _scorePops = createScorePops(document);
+const _swing = { kind: 'mid', index: 0, rate: 1 };
+const _scan = { enemies: [], armored: 0, soft: 0, structure: 0, air: 0, buildingH: 0 };
+const _popAt = new THREE.Vector3();
+/** Hit-stop for a landed blow, through the budget: blows landing together share one freeze, and
+ *  a crowd of them cannot stall the game. Off with SETTINGS · hit pause, reduced motion, online. */
+function feelStop(sec) {
+  if (reducedCombatMotion || !settings.get('hitStop') || onlineSession) return;
+  const ms = _stopBudget.request(sec * 1000, performance.now(), _hitStopUntil);
+  if (ms > 0) hitStop(ms / 1000);
+}
+/** A small "+250" over a world position (src/hitFeedback.js: pooled, merged, four at most). */
+function _scorePop(pos, value, big) {
+  if (!(value >= 50) || state.paused || state.gameOver) return;
+  _popAt.copy(pos).project(camera);
+  if (_popAt.z > 1) return;
+  _scorePops.show(value, (_popAt.x * 0.5 + 0.5) * window.innerWidth, (0.5 - _popAt.y * 0.5) * window.innerHeight, big);
+}
+// What stands in a blow's circle, read before the blow lands (what it kills is gone afterwards)
+function _meleeScan(center, radius) {
+  const S = _scan, r2 = radius * radius;
+  S.enemies.length = 0; S.armored = S.soft = S.structure = S.air = S.buildingH = 0;
+  for (let i = 0; i < world.enemies.length; i++) {
+    const e = world.enemies[i];
+    if (e.dead || e.type === 'heli' || e.type === 'jet') continue;
+    const p = e.root.position, dx = p.x - center.x, dz = p.z - center.z;
+    if (dx * dx + dz * dz >= r2) continue;
+    S.enemies.push(e);
+    if (isArmored(e)) S.armored++; else S.soft++;
+  }
+  for (const list of [state.cars, state.civilians]) {
+    if (!list || S.soft) continue;
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i];
+      if (c.dead) continue;
+      const p = c.root.position, dx = p.x - center.x, dz = p.z - center.z;
+      if (dx * dx + dz * dz < r2) { S.soft++; break; }
+    }
+  }
+  world.buildingGrid?.forEachNear(center.x, center.z, radius + 30, (b) => {
+    if (b.destroyed) return;
+    const dx = b.group.position.x - center.x, dz = b.group.position.z - center.z, reach = radius + Math.max(b.w, b.d) * 0.5;
+    if (dx * dx + dz * dz < reach * reach) { S.structure++; S.buildingH = Math.max(S.buildingH, b.h); }
+  });
+  return S;
+}
+// Where the blow lands: ahead of the kaiju, or on a ground unit within 36 u and ~70 deg of its
+// facing (the assist; capped at reach + 16 u from the kaiju). Returns that unit, if any.
+function _meleeCentre(step, out) {
+  const kp = state.kaiju.root.position;
   const forward = _fwd.set(Math.sin(state.yaw), 0, Math.cos(state.yaw));
+  out.copy(kp).addScaledVector(forward, step.reach);
+  const mt = _assistTarget(kp, forward, 1.2, 36, true);
+  if (mt) {
+    out.copy(mt.root.position).setY(0);
+    _tmpV3.subVectors(out, kp).setY(0);
+    if (_tmpV3.length() > step.reach + 16) out.copy(kp).addScaledVector(_tmpV3.normalize(), step.reach + 16);
+  }
+  return mt;
+}
+function _kaijuHeadH() {
+  const k = state.kaiju, sc = state.monsterCfg.stats.scale || 1;
+  if (!k.head) return 22 * sc;
+  k.head.getWorldPosition(_swatHead);
+  return Math.max(8, _swatHead.y - k.root.position.y);
+}
+function _swingStart(index, step) {
+  const k = state.kaiju;
   // _impact is safe here -- damageInRadius internally writes to _tmpV1/_tmpV2
   // but never touches _impact, so the center vector survives the loop.
-  const center = _impact.copy(state.kaiju.root.position).addScaledVector(forward, 14);
-  // Assist: a ground unit within 36 u and ~70 deg of facing pulls the
-  // swing centre onto it (capped at 30 u from the kaiju).
-  const mt = _assistTarget(state.kaiju.root.position, forward, 1.2, 36, true);
-  if (mt) {
-    center.copy(mt.root.position).setY(0);
-    _tmpV3.subVectors(center, state.kaiju.root.position).setY(0);
-    if (_tmpV3.length() > 30) center.copy(state.kaiju.root.position).addScaledVector(_tmpV3.normalize(), 30);
+  const mt = _meleeCentre(step, _impact);
+  const S = _meleeScan(_impact, step.radius);
+  _swing.kind = attackKind({ air: _swatReach(1.3, null) > 0, target: mt ? targetClass(mt.type) : null,
+    small: S.soft > 0, buildingH: S.buildingH, headH: _kaijuHeadH() });
+  _swing.index = index;
+  state.rage = Math.min(state.maxRage, state.rage + step.rage);
+  // Swat: from halfway through the wind-up until a quarter second past the contact frame, a
+  // helicopter or jet in arm's reach is knocked out of the sky (an upward swing reaches further)
+  _swat.delay = step.windup * 0.5; _swat.t = step.windup * 0.5 + 0.25; _swat.hit.clear(); _swat.n = 0;
+  _swat.reach = _swing.kind === 'air' ? (step.heavy ? 1.25 : 1.1) : 1; _swat.heavy = step.heavy;
+  if (k.glb) playMeleeSwing(k.glb, _swing.kind, index, step, _swing.rate);
+  else { const armR = k.bones?.armR; if (armR) armR.userData.swing = 0.4; }
+}
+function _swingLand(index, step) {
+  const k = state.kaiju, low = _swing.kind === 'low';
+  _meleeCentre(step, _impact);
+  const S = _meleeScan(_impact, step.radius);
+  const score0 = state.score;
+  damageInRadius(_impact, step.radius, state.monsterCfg.stats.melee * step.dmg, false, false, 'melee');
+  let bigKill = false;
+  for (const e of S.enemies) {
+    if (e.dead) bigKill ||= e.type === 'mech' || e.type === 'boss' || !!e.elite;
+    // the finisher leaves what it does not kill reeling (the boss shrugs it off)
+    else if (step.heavy && e.type !== 'boss' && e !== duel) e._stunT = Math.max(e._stunT || 0, e.type === 'mech' ? 0.35 : 0.7);
   }
-  const dmg = state.monsterCfg.stats.melee;
-  const contacts = damageInRadius(center, 17, dmg, false, false, 'melee');
-  // Swat: for the length of the swing, a helicopter or jet in arm's reach is knocked out of the sky
-  _swat.t = 0.32; _swat.hit.clear(); _swat.n = 0;
-  _swatTick(0);
-  state.rage = Math.min(state.maxRage, state.rage + 4);
-  // Animate arm swing (GLB uses punch combo, procedural uses armR swing)
-  if (state.kaiju.glb) {
-    // Full combo when standing; walking may cut in after 0.6 s.
-    state.kaiju.glb.playOnce('punch', 0.1, 1.4, { commit: 0.6 });
+  const material = impactMaterial(S);
+  if (material) {
+    audio.meleeHit(material, material === 'armor' ? 0.9 : 0.75, step.heavy);
+    // (masonry alone gives a little less than a unit does; a big kill a little more)
+    feelStop(step.stop * (S.enemies.length ? 1 : 0.6) + (bigKill ? 0.04 : 0));
+    world.shake(step.shake[0], step.shake[1]);
   } else {
-    const armR = state.kaiju.bones?.armR;
-    if (armR) armR.userData.swing = 0.4;
+    audio.hit();
+    if (step.heavy) world.shake(0.2, 0.2);
   }
-  if (!contacts) audio.hit();
+  if (step.heavy) {
+    // the finisher shows its bigger circle; a slam also throws up the street
+    _tmpV2.copy(_impact).setY(0.3);
+    world.spawnShockwave(_tmpV2.clone(), 0xffcc66, step.radius);
+    if (!waterImpact(world, _impact.x, _impact.z, 1, 'stomp')) world.effects.push(makeDustBurst(world, _tmpV2, low ? 14 : 9, low ? 10 : 6));
+    rumble(0.6, 0.8, 140);
+  } else if (low && material && !waterDepth(_impact.x, _impact.z)) {
+    world.effects.push(makeDustBurst(world, _tmpV2.copy(_impact).setY(0.3), 6, 4));
+  }
+  _scorePop(_tmpV2.copy(_impact).setY(low ? 5 : 11), state.score - score0, step.heavy);
+}
+function _meleeTick(dt, held) {
+  // (modes with a strike of their own: unchanged)
+  if (lone || wrestling || onlineSession?.seat === 1) { if (held) fireMelee(); _swatTick(dt); return; }
+  if (!state.kaiju || !state.monsterCfg || state.gameOver) { _combo.reset(); _swat.t = 0; return; }
+  // Adrenal Glands shortens every cooldown: the chain (and its clips) run that much faster
+  _swing.rate = Math.min(1.6, Math.max(1, state.upgrades?.cdMult || 1));
+  for (const ev of _combo.update(dt * _swing.rate, held)) {
+    if (ev.type === 'start') _swingStart(ev.index, ev.step);
+    else if (ev.type === 'contact') _swingLand(ev.index, ev.step);
+  }
+  state.cooldowns.melee = _combo.cooldown / _swing.rate;
+  _swatTick(dt);
+}
+function _meleeReset() {
+  _combo.reset(); _stopBudget.reset(); _react.reset(); _scorePops.clear();
+  _swat.t = 0; _reactDmg = 0; _reactFresh = false;
+  if (state.kaiju?.glb) applyHitTilt(state.kaiju.glb, 0, 0);
+}
+
+// ---- The kaiju's own reaction to being shot (src/meleeCombo.js createHitReact) ----
+// Every hit rocks it away from where the shot came from (a lean of the whole body laid over
+// whatever clip is playing: nothing is interrupted); a heavy hit - artillery, the boss's slam, a
+// burst that takes a tenth of its health - staggers it: a bigger rock and 0.4 s at a third of
+// its speed, once every 2.5 s at most. Quiet while an outside system owns the body, in the air
+// of a stomp jump and through the ultimate.
+const _react = createHitReact();
+let _reactDmg = 0, _reactFresh = false, _reactX = 0, _reactZ = 0;
+function _reactTick(dt, k, ext) {
+  const quiet = ext || !!wrestling || !!lone || state.gameOver || state.cooldowns.ult > 17.4 || (state._stompJumpT || 0) > 0;
+  if (_reactDmg > 0) {
+    const frac = _reactDmg / Math.max(1, state.maxHp);
+    let dx = 0, dz = 1; // (no direction given: from the front)
+    if (_reactFresh) {
+      const yaw = k.root.rotation.y, wx = _reactX - k.root.position.x, wz = _reactZ - k.root.position.z;
+      dx = wx * Math.cos(yaw) - wz * Math.sin(yaw); dz = wx * Math.sin(yaw) + wz * Math.cos(yaw);
+    }
+    _reactDmg = 0; _reactFresh = false;
+    if (!quiet && _react.hit(frac, dx, dz) === 'stagger') {
+      world.shake(0.5, 0.3);
+      feelStop(0.045);
+      audio.meleeHit('soft', 0.9, true);
+    }
+  }
+  if (quiet) { if (_react.active || _react.staggerT > 0) _react.reset(); }
+  else _react.update(dt);
+  if (k.glb) applyHitTilt(k.glb, _react.tiltX, _react.tiltZ);
 }
 
 // SMASH swats aircraft. The swing stays live for ~0.3 s (a jet crosses its reach in a
@@ -6340,28 +6589,49 @@ function fireMelee() {
 // right overhead - goes down in one blow. Reach scales with the kaiju: horizontally
 // 34 u x scale, vertically up to ~1.8x its head height (Gorrak: head ~22 u, so
 // helicopters at 18-26 u and low jet passes at 38-46 u are both in reach).
-const _swat = { t: 0, n: 0, hit: new Set() };
+// (the combo: the window opens halfway through a swing's wind-up - _swat.delay - and an upward
+// swing reaches a little further - _swat.reach, x the reach and the ceiling.)
+const _swat = { t: 0, n: 0, hit: new Set(), delay: 0, reach: 1, heavy: false };
 const _swatHead = new THREE.Vector3();
+// Aircraft in swatting reach (x mult). hit: the set of those already struck this swing, which
+// are skipped and to which the ones found are added; null only counts. -> how many were found.
+const _swatFound = [];
+function _swatReach(mult, hit) {
+  const k = state.kaiju;
+  const kp = k.root.position, sc = state.monsterCfg.stats.scale || 1;
+  let headY = 22 * sc;
+  if (k.head) { k.head.getWorldPosition(_swatHead); headY = Math.max(8, _swatHead.y - kp.y); }
+  const top = kp.y + (headY * 1.8 + 4) * mult, reach = 34 * sc * mult, near = 16 * sc, cosMax = Math.cos(1.4);
+  const fx = Math.sin(state.yaw), fz = Math.cos(state.yaw);
+  _swatFound.length = 0;
+  for (let i = 0; i < world.enemies.length; i++) {
+    const e = world.enemies[i];
+    if (e.dead || (e.type !== 'heli' && e.type !== 'jet') || (hit && hit.has(e))) continue;
+    const p = e.root.position, dx = p.x - kp.x, dz = p.z - kp.z, d = Math.hypot(dx, dz);
+    if (d > reach || p.y > top) continue;
+    if (d > near && (dx * fx + dz * fz) / d < cosMax) continue; // (beyond arm's length: only in front)
+    _swatFound.push(e);
+  }
+  return _swatFound.length;
+}
 function _swatTick(dt) {
   if (_swat.t <= 0) return;
   _swat.t -= dt;
   const k = state.kaiju;
   if (!k || !state.monsterCfg || state.gameOver) { _swat.t = 0; return; }
-  const kp = k.root.position, sc = state.monsterCfg.stats.scale || 1;
-  let headY = 22 * sc;
-  if (k.head) { k.head.getWorldPosition(_swatHead); headY = Math.max(8, _swatHead.y - kp.y); }
-  const top = kp.y + headY * 1.8 + 4, reach = 34 * sc, near = 16 * sc, cosMax = Math.cos(1.4);
-  const fx = Math.sin(state.yaw), fz = Math.cos(state.yaw);
-  let n = 0;
-  for (let i = 0; i < world.enemies.length; i++) {
-    const e = world.enemies[i];
-    if (e.dead || (e.type !== 'heli' && e.type !== 'jet') || _swat.hit.has(e)) continue;
-    const p = e.root.position, dx = p.x - kp.x, dz = p.z - kp.z, d = Math.hypot(dx, dz);
-    if (d > reach || p.y > top) continue;
-    if (d > near && (dx * fx + dz * fz) / d < cosMax) continue; // (beyond arm's length: only in front)
+  if (_swat.delay > 0 && (_swat.delay -= dt) > 0) return;
+  const kp = k.root.position, fx = Math.sin(state.yaw), fz = Math.cos(state.yaw);
+  const score0 = state.score;
+  let n = 0, jet = false;
+  _swatReach(_swat.reach, _swat.hit);
+  for (let i = 0; i < _swatFound.length; i++) {
+    const e = _swatFound[i];
+    const p = e.root.position, dx = p.x - kp.x, dz = p.z - kp.z;
+    _popAt.copy(p); jet ||= e.type === 'jet';
     _swat.hit.add(e);
     world.spawnHitPulse(p.clone(), 0xffcc66);
     world.spawnSparks(p.clone(), 10);
+    e._fling = { x: dx + fx * 14, z: dz + fz * 14 }; // (the blow's direction: it is flung that way and crashes, flungWreck.js)
     e.damage(Math.max(e.hp + 1, state.monsterCfg.stats.melee), world);
     n++;
   }
@@ -6369,6 +6639,9 @@ function _swatTick(dt) {
     _swat.n += n;
     world.shake(0.45, 0.25);
     rumble(0.7, 0.5, 160);
+    audio.meleeHit('air', 0.85, _swat.heavy);
+    feelStop(jet ? 0.08 : 0.065);
+    _scorePop(_tmpV2.copy(_popAt), state.score - score0, n > 1);
     toastMini(_swat.n > 1 ? `SWATTED ×${_swat.n}!` : 'SWATTED!', 'good');
   }
 }
@@ -6471,7 +6744,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
   // Speed multipliers bumped: walk ~16 (was 11), sprint ~28 (was 18). Combined
   // with the per-monster `stats.speed` scalar this is roughly +50% across the
   // board so the kaiju actually feels like a kaiju.
-  const speed = state.monsterCfg.stats.speed * (sprint ? 32 : 18) * state.upgrades.speedMult * (_bloodRaging() ? 1.2 : 1) * wadeSpeedMult() * C.move;
+  const speed = state.monsterCfg.stats.speed * (sprint ? 32 : 18) * state.upgrades.speedMult * (_bloodRaging() ? 1.2 : 1) * wadeSpeedMult() * C.move * _shockSlow() * _react.moveScale;
 
   let mx = 0, mz = 0;
   if (actDown('fwd')) mz += 1;
@@ -6511,12 +6784,21 @@ function updatePlayer(dt, lookDt = 1 / 60) {
   move.addScaledVector(right, mx);
   if (move.lengthSq() > 0) move.normalize();
 
-  state.vel.x = move.x * speed;
-  state.vel.z = move.z * speed;
+  // The body reaches its pace in LOCO_ACCEL s and stops in LOCO_STOP s. That is quick enough
+  // to feel instant on the stick, and it gives the walk cycle something to blend against:
+  // the body used to start and stop dead under a cycle that took 0.25-0.4 s to fade.
+  {
+    const tx = move.x * speed, tz = move.z * speed;
+    const dvx = tx - state.vel.x, dvz = tz - state.vel.z, dv = Math.hypot(dvx, dvz);
+    const step = Math.max(speed, Math.hypot(state.vel.x, state.vel.z), 1) * dt / (tx || tz ? LOCO_ACCEL : LOCO_STOP);
+    if (dv <= step) { state.vel.x = tx; state.vel.z = tz; }
+    else { state.vel.x += dvx / dv * step; state.vel.z += dvz / dv * step; }
+  }
 
   // ext: an outside system (a grapple, a knockdown, a cinematic) owns the
   // root for now, so nothing below moves, turns or poses it from input
   const ext = C.external || _onlineInputBlocked;
+  const _px = k.root.position.x, _pz = k.root.position.z;
   if (ext) {
     state.vel.x = 0; state.vel.z = 0;
   } else {
@@ -6537,6 +6819,12 @@ function updatePlayer(dt, lookDt = 1 / 60) {
 
   // ============== Animation ==============
   const moving = !ext && speed > 0 && move.lengthSq() > 0;
+  // The ground actually covered this frame (walls, wading and upgrades included), eased:
+  // the walk cycle below plays at this pace, not at the pace the stick asked for.
+  if (dt > 1e-5) {
+    const gs = Math.hypot(k.root.position.x - _px, k.root.position.z - _pz) / dt;
+    state._groundSpeed = (state._groundSpeed || 0) + (gs - (state._groundSpeed || 0)) * (1 - Math.exp(-dt / 0.08));
+  }
 
   // --- GLB model animation (Godzilla with loaded model) ---
   if (k.glb) {
@@ -6544,21 +6832,25 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     // Update the animation mixer
     glb.mixer.update(dt);
 
-    // Turn detection on a SMOOTHED yaw rate (rad/s). The raw per-frame
-    // delta is 0 on frames without a mousemove, which made the turn test
-    // flicker and restart Walk_Turn <-> Walking ~60x/s. EMA (~0.15 s) +
-    // hysteresis (enter 1.1 rad/s, leave 0.55 rad/s) + a 0.3 s minimum
-    // hold on each locomotion clip.
-    const yawDelta = (state._prevYaw != null) ? (state.yaw - state._prevYaw) : 0;
-    state._prevYaw = state.yaw;
-    const rawRate = dt > 0 ? yawDelta / dt : 0;
-    const ema = 1 - Math.exp(-dt / 0.15);
-    state._yawRate = (state._yawRate || 0) + (rawRate - (state._yawRate || 0)) * ema;
-    const yr = state._yawRate;
-    if (!state._turnDir) {
-      if (Math.abs(yr) > 1.1) state._turnDir = Math.sign(yr);
-    } else if (Math.abs(yr) < 0.55 || Math.sign(yr) !== state._turnDir) {
-      state._turnDir = 0;
+    // Facing. With the stick free (no lock-on, no clip that owns the pose) the body points
+    // the way it walks and turns there at a bounded rate: a strafe is a walk to the side and
+    // not a forward cycle sliding sideways, and backing up keeps the front to the enemy under
+    // a reversed cycle. An attack swings it back onto the aim. Everything else is the aim itself.
+    const mecha = state.monsterCfg.variant === 'mecha';
+    const free = !ext && C.loco && C.faceYaw === null;
+    // (sticky: a stick held between back and sideways does not swing the body round and round)
+    const backingUp = moving && mz < 0 && Math.abs(mz) >= Math.abs(mx) * (state._backing ? .6 : 1);
+    state._backing = backingUp;
+    if (ext) { /* an outside system owns the root's facing */ }
+    else if (!free || k._faceInit !== true) { k.root.rotation.y = state.yaw; k._faceInit = true; state._bodyYawRate = 0; }
+    else {
+      const stepping = moving && !glb.oneShotActive, sign = backingUp ? -1 : 1;
+      const want = stepping ? Math.atan2(move.x * sign, move.z * sign) : state.yaw;
+      const cur = k.root.rotation.y, d = Math.atan2(Math.sin(want - cur), Math.cos(want - cur));
+      const turn = Math.sign(d) * Math.min(Math.abs(d), (glb.oneShotActive ? FACE_RATE_ATTACK : FACE_RATE) * dt);
+      k.root.rotation.y = cur + turn;
+      // (eased: the mouse turns the aim on some frames and not on others)
+      if (dt > 1e-5) state._bodyYawRate = (state._bodyYawRate || 0) + (turn / dt - (state._bodyYawRate || 0)) * (1 - Math.exp(-dt / 0.15));
     }
     state._locoHoldT = Math.max(0, (state._locoHoldT || 0) - dt);
 
@@ -6566,40 +6858,38 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     // functions and locked inside glb.playOnce; locomotion requests made
     // meanwhile are deferred by glb.play until the clip's commit window
     // passes (moving) or it finishes (idle), then crossfade back.
-    let loco, fade;
-    const mecha = state.monsterCfg.variant === 'mecha';
-    const backingUp = mecha && mz < 0 && Math.abs(mz) >= Math.abs(mx);
+    // The gait is the plain walk or run, played at the pace of the ground the body really
+    // covered. (The turn clips are gone from here: Gorrak's "walk turn" is a running turn,
+    // and under a walking body its feet ran across the street.)
+    let loco, fade, rate = 1;
     if (moving) {
       const sprint = actDown('sprint') || touchInput.sprint || padInput.sprint;
-      if (mecha) {
-        loco = backingUp ? 'walkBackIP' : sprint ? 'run' : 'walk';
-        fade = .2;
-      } else if (state._turnDir) {
-        // Turning while moving — fall back to walk turns if run turns unavailable
-        const left = state._turnDir > 0;
-        if (sprint && glb.actions.turnLeft) loco = left ? 'turnLeft' : 'turnRight';
-        else loco = left ? 'walkTurnL' : 'walkTurnR';
-        fade = 0.2;
-      } else {
-        loco = sprint ? 'run' : 'walk';
-        fade = 0.25;
+      const back = backingUp && (free || mecha);
+      if (back) loco = mecha && glb.actions.walkBackIP ? 'walkBackIP' : 'walk';
+      else loco = sprint && glb.actions.run ? 'run' : 'walk';
+      fade = mecha ? .2 : .25;
+      const nominal = state.monsterCfg.stats.speed * 18 * (loco === 'run' ? 1.78 : 1);
+      const pace = THREE.MathUtils.clamp((state._groundSpeed || 0) / nominal, .35, 1.35);
+      rate = THREE.MathUtils.clamp(locoRate(state.monsterCfg, loco) * pace, .3, 2) * (back && loco === 'walk' ? -1 : 1);
+    } else {
+      loco = 'idle'; fade = 0.3;
+    }
+    if (C.loco && !ext) {
+      // (a short hold between two gaits, so a stick on the edge of one does not flutter;
+      // stopping and starting are never held)
+      const held = loco !== glb.currentName && loco !== 'idle' && glb.currentName !== 'idle' && state._locoHoldT > 0 && !glb.oneShotActive;
+      if (!held) {
+        const fresh = loco !== glb.currentName;
+        if (glb.play(loco, fade, rate) && fresh) state._locoHoldT = 0.2;
       }
-      if (!glb.actions[loco]) loco = 'walk';
-    } else {
-      loco = 'idle'; fade = 0.4;
     }
-    if (C.loco && !ext && loco !== glb.currentName && (mecha || state._locoHoldT <= 0 || glb.oneShotActive)) {
-      if (glb.play(loco, fade, locoRate(state.monsterCfg, loco))) state._locoHoldT = 0.3;
-    }
-
-    // Mechra's turn clips contain baked translation and rotation. Use its
-    // in-place gait and point the actor along the movement the game applied.
-    if (ext) { /* an outside system owns the root's facing */ }
-    else if (mecha && moving && !glb.oneShotActive && C.faceYaw === null) {
-      const sign = backingUp ? -1 : 1;
-      k.root.rotation.y = Math.atan2(move.x * sign, move.z * sign);
-    } else {
-      k.root.rotation.y = state.yaw;
+    // A turn on the spot: the feet shuffle under it for as long as the body is really
+    // turning, and stand still when it is not
+    {
+      const yr = Math.abs(state._bodyYawRate || 0);
+      const want = free && !moving && !glb.oneShotActive ? THREE.MathUtils.clamp((yr - .4) / 1.6, 0, 1) * .5 : 0;
+      state._shuffle = (state._shuffle || 0) + (want - (state._shuffle || 0)) * (1 - Math.exp(-dt / 0.12));
+      glb.overlay('walk', state._shuffle > .03 ? state._shuffle : 0, Math.min(1.3, .6 + .2 * yr));
     }
 
     // Vertical bob for stomp jump (parabolic arc)
@@ -6902,8 +7192,9 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     if (C.ult && (actDown('ult') || padInput.pressed.ult)) fireUltimate();
     if (actDown('stomp') || padInput.pressed.stomp) fireStomp();
   }
-  if (!ext && C.melee && !_onlineInputBlocked && _attackHeld()) fireMelee();
-  _swatTick(dt);
+  _grabTick(dt, !ext && C.melee && !_onlineInputBlocked); // (GRAB / THROW: after the mixer, it raises the carrying arm)
+  _meleeTick(dt, !ext && C.melee && !_onlineInputBlocked && !_grab.busy() && _attackHeld());
+  _reactTick(dt, k, ext);
   if (padInput.pressed.pause) togglePause();
 }
 
@@ -6915,6 +7206,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
 const _dmgInd = [];
 const DMG_IND_LIFE = 1.6;
 function addDamageIndicator(srcX, srcZ) {
+  _reactX = srcX; _reactZ = srcZ; _reactFresh = true; // (which way the hit rocks the kaiju)
   const root = document.getElementById('dmg-indicators');
   if (!root) return;
   let ind = _dmgInd.find((d) => d.t <= 0);
@@ -7034,20 +7326,45 @@ function updateCamera(dt=1/60) {
     if (camera.fov !== CAM_FOV) { camera.fov = CAM_FOV; camera.updateProjectionMatrix(); }
   }
   k.head.getWorldPosition(_camHead);
-  let desiredDist = 51;
   const grapple = wrestling?.action;
   const paired = grapple?.paired;
+  // Havoc frames the kaiju from behind its shoulder, looking up the street (CAM_RIGS);
+  // a duel, a match's fallback and a grapple keep the high boom on the head.
+  const rigKey = _mode === MODES.waves && !duel && !wrestling && !paired ? _camRigKey : 'far';
+  const rig = CAM_RIGS[rigKey];
+  if (rigKey !== _camRigNow) { _camRigNow = rigKey; _camRigBlend = 0; }
+  let desiredDist = rig.len, side = 0;
   if (paired) {
     const a = grapple.attacker.root.position, b = grapple.defender.root.position;
     _camHead.addVectors(a, b).multiplyScalar(.5);
     _camHead.y += 14;
     desiredDist = 51 + Math.min(19, a.distanceTo(b) * .32);
   }
+  const sinY = Math.sin(state.yaw), cosY = Math.cos(state.yaw);
+  if (rig.shoulder) {
+    // Pivot: over the feet, at the height of Gorrak's neck on a kaiju of this height. Not the
+    // head bone: it sways with every step and swing (a camera this close would sway with it)
+    // and sits anywhere from the neck to the crown, rig by rig.
+    const rp = k.root.position, tall = k._camH || CAM_REF_TALL;
+    _camHead.set(rp.x, rp.y + tall * CAM_PIVOT, rp.z);
+    // (sized to the kaiju: the nine stand 0.9-1.2 of Gorrak's height)
+    const s = THREE.MathUtils.clamp(tall / CAM_REF_TALL, .85, 1.25);
+    desiredDist = rig.len * s;
+    side = rig.side * s;
+    _camOffset.set(-sinY, (rig.up - state.pitch * rig.pitchCam) / rig.len, -cosY).normalize().multiplyScalar(desiredDist);
+    // over the right shoulder: the kaiju stands left of centre and the street ahead is clear
+    _camOffset.x += -cosY * side; _camOffset.z += sinY * side;
+    // never under the street
+    if (_camHead.y + _camOffset.y < CAM_FLOOR) _camOffset.y = CAM_FLOOR - _camHead.y;
+    desiredDist = _camOffset.length();
+    _camOffset.multiplyScalar(1 / desiredDist);
+  } else {
   _camOffset.set(
-    -Math.sin(state.yaw),
-    (28 - state.pitch * 25) / desiredDist,
-    -Math.cos(state.yaw)
+    -sinY,
+    (rig.up - state.pitch * rig.pitchCam) / desiredDist,
+    -cosY
   ).normalize();
+  }
 
   if (paired) {
     const {x, z} = grapple.direction;
@@ -7075,11 +7392,14 @@ function updateCamera(dt=1/60) {
   // body (Tridon's wings filled the screen in melee against the boss).
   // If the target lands within the body cylinder, lift it over the
   // shoulders instead, easing so the move isn't a snap.
-  if (k._camR) {
+  // (the shoulder rigs stand inside that cylinder by design: for them this is only for a
+  // camera a wall has pushed in, which also rises as it closes so the back never fills the frame)
+  if (k._camR && (!rig.shoulder || dist < desiredDist - .01)) {
     const rp = k.root.position;
-    const hx = target.x - rp.x, hz = target.z - rp.z;
     const r = k._camR + 3;
     const top = rp.y + k._camH + 4;
+    if (rig.shoulder) { const f = 1 - dist / desiredDist; target.y += Math.max(0, top - target.y) * Math.min(1, f * 1.6); }
+    const hx = target.x - rp.x, hz = target.z - rp.z;
     if (hx * hx + hz * hz < r * r && target.y < top) {
       const inside = 1 - Math.sqrt(hx * hx + hz * hz) / r; // 0 at edge, 1 at axis
       target.y = Math.max(target.y, target.y + (top - target.y) * Math.min(1, 0.6 + inside));
@@ -7095,7 +7415,18 @@ function updateCamera(dt=1/60) {
   }
   camera.position.lerp(target, cameraFollowAlpha(dt));
   _camLook.copy(_camHead);
-  if (!paired) _camLook.y += state.pitch * 27;
+  if (!paired) {
+    // The look point: down the facing, where the beam goes, so the middle of the screen is
+    // what the kaiju is aimed at (the far rig looks at the head itself)
+    _camLook.x += sinY * rig.ahead; _camLook.z += cosY * rig.ahead;
+    _camLook.y += rig.lift + state.pitch * rig.pitchLook;
+  }
+  // A change of rig (the setting, the wheel) eases the look point over instead of snapping it
+  if (_camRigBlend < 1) {
+    _camRigBlend = Math.min(1, _camRigBlend + dt * 2.5);
+    if (_camLookPrev.lengthSq() > 0) _camLook.lerpVectors(_camLookPrev, _camLook, cameraFollowAlpha(dt));
+  }
+  _camLookPrev.copy(_camLook);
   camera.lookAt(_camLook);
 }
 
@@ -7380,6 +7711,7 @@ function updateWorld(dt, dtReal = dt) {
   for (let i = state.cars.length - 1; i >= 0; i--) {
     const c = state.cars[i];
     if (c.dead) { state.cars.splice(i, 1); continue; }
+    if (c._held) continue; // (in the kaiju's hand: grabThrow.js)
     c.update(dt, world, kpos, 380, isMobile ? 48 : 40);
   }
 
@@ -7515,7 +7847,7 @@ function _miniLayer(scale) {
     wc.width = cw; wc.height = chh;
     _miniWater = { canvas: wc, water: world.mapWater, key: wk };
     const c = wc.getContext('2d');
-    c.fillStyle = 'rgba(40, 110, 170, 0.55)';
+    c.fillStyle = '#2f7fc9';
     // One path per body so overlaps (river mouth into the lake) don't cancel
     for (const w of world.mapWater) {
       c.beginPath();
@@ -7530,13 +7862,19 @@ function _miniLayer(scale) {
     }
   }
   if (wk) c.drawImage(_miniWater.canvas, 0, 0);
-  // Buildings (simple dots, sampled)
-  c.fillStyle = 'rgba(180, 180, 200, 0.35)';
-  for (let i = 0; i < world.buildings.length; i += 3) {
-    const b = world.buildings[i];
+  // The play area's edge
+  c.strokeStyle = 'rgba(255, 214, 140, 0.55)'; c.lineWidth = 1.5;
+  c.strokeRect((bd.minX - x0) * scale, (bd.minZ - z0) * scale, (bd.maxX - bd.minX) * scale, (bd.maxZ - bd.minZ) * scale);
+  // Buildings: every footprint at its own size, a pixel short so the streets between them stay
+  // open (dark ground). Brighter with height, landmarks gold. Painted once per city, like the water.
+  for (const b of world.buildings) {
     if (b.destroyed) continue;
-    c.fillRect((b.group.position.x - x0) * scale - 1, (b.group.position.z - z0) * scale - 1, 2, 2);
-    b._miniDot = true;
+    const turned = Math.abs(Math.sin(b.group.rotation.y)) > 0.7071;
+    const w = Math.max(2, Math.round(((turned ? b.d : b.w) || 8) * scale) - 1), d = Math.max(2, Math.round(((turned ? b.w : b.d) || 8) * scale) - 1);
+    const x = Math.round((b.group.position.x - x0) * scale - w / 2), y = Math.round((b.group.position.z - z0) * scale - d / 2);
+    c.fillStyle = b.landmarkId ? '#ffcf5a' : b.h > 70 ? '#e6ebf5' : b.h > 28 ? '#b4bccb' : '#8b94a6';
+    c.fillRect(x, y, w, d);
+    b._miniDot = [x, y, w, d];
   }
   _mini = { canvas, x0, z0, scale, buildings: world.buildings, water: world.mapWater };
   return _mini;
@@ -7548,10 +7886,12 @@ function _miniLayer(scale) {
 function _miniErase(b) {
   if (!_mini || _mini.buildings !== world.buildings) { _miniDirty = true; return; }
   if (!b._miniDot) return;
-  b._miniDot = false;
-  const c = _mini.canvas.getContext('2d'), x = Math.floor((b.group.position.x - _mini.x0) * _mini.scale - 1), y = Math.floor((b.group.position.z - _mini.z0) * _mini.scale - 1);
-  c.clearRect(x, y, 3, 3);
-  if (_miniWater) c.drawImage(_miniWater.canvas, x, y, 3, 3, x, y, 3, 3);
+  const [x, y, w, d] = b._miniDot;
+  b._miniDot = null;
+  const c = _mini.canvas.getContext('2d');
+  c.clearRect(x, y, w, d);
+  if (_miniWater) c.drawImage(_miniWater.canvas, x, y, w, d, x, y, w, d);
+  c.fillStyle = 'rgba(96, 58, 44, 0.85)'; c.fillRect(x, y, w, d); // the lot it left: rubble
 }
 /** START prewarm: the layer painted and every op a run makes on it (an erase,
  *  the blit into the minimap) done once while the loading screen is up. */
@@ -7559,6 +7899,7 @@ function _miniWarm() {
   if (!minimapCtx || !world.buildings) return;
   try {
     const L = _miniLayer((minimapCanvas.width / 2) / MINIMAP_RANGE), c = L.canvas.getContext('2d');
+    c.fillStyle = 'rgba(96, 58, 44, 0.85)'; c.fillRect(0, 0, 3, 3);
     c.clearRect(0, 0, 3, 3);
     if (_miniWater) c.drawImage(_miniWater.canvas, 0, 0, 3, 3, 0, 0, 3, 3);
     minimapCtx.drawImage(L.canvas, 0, 0);
@@ -7570,10 +7911,11 @@ function drawMinimap() {
   const cw = minimapCanvas.width, ch = minimapCanvas.height;
   const ctx = minimapCtx;
   ctx.clearRect(0, 0, cw, ch);
-  // Background grid
-  ctx.fillStyle = 'rgba(20, 0, 30, 0.6)';
+  // Ground: opaque and dark, so the light building blocks, blue water and bright blips all read
+  // against it (the streets are the ground left between the blocks). A faint grid for scale.
+  ctx.fillStyle = '#16201d';
   ctx.fillRect(0, 0, cw, ch);
-  ctx.strokeStyle = 'rgba(255, 80, 100, 0.18)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
   ctx.lineWidth = 1;
   for (let i = 1; i < 4; i++) {
     const v = i * cw / 4;
@@ -7592,50 +7934,60 @@ function drawMinimap() {
   const L = _miniLayer(scale);
   ctx.drawImage(L.canvas, cw / 2 - (kx - L.x0) * scale, ch / 2 - (kz - L.z0) * scale);
 
+  // (Every blip is a bright fill on a black backing a pixel larger: it stays legible over light
+  // buildings and water, and survives the canvas being shown smaller than it is drawn.)
   // Pickups (gold)
-  ctx.fillStyle = '#ffcc44';
   for (const p of state.pickups) {
     if (p.dead) continue;
     const [x, y] = w2m(p.root.position.x, p.root.position.z);
     if (x < 0 || y < 0 || x > cw || y > ch) continue;
-    ctx.fillRect(x - 2, y - 2, 4, 4);
+    ctx.fillStyle = '#000'; ctx.fillRect(x - 4, y - 4, 8, 8);
+    ctx.fillStyle = '#ffd84a'; ctx.fillRect(x - 3, y - 3, 6, 6);
   }
 
   // The bounty: a gold diamond, pinned to the map's edge while it is off it
   if (state.run?.bounty) {
     const tp = state.run.bounty.target.group.position;
     const [bx, by] = w2m(tp.x, tp.z);
-    const x = Math.max(6, Math.min(cw - 6, bx)), y = Math.max(6, Math.min(ch - 6, by));
-    const r = 5 + Math.sin(world.time * 6);
-    ctx.fillStyle = '#ffd24a'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1;
+    const x = Math.max(10, Math.min(cw - 10, bx)), y = Math.max(10, Math.min(ch - 10, by));
+    const r = 8 + 1.5 * Math.sin(world.time * 6);
+    ctx.fillStyle = '#ffd24a'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath(); ctx.fill(); ctx.stroke();
   }
 
-  // Air strikes (red ring)
-  ctx.strokeStyle = '#ff3344';
-  ctx.lineWidth = 1.5;
+  // Air strikes (red ring on a black one)
   for (const a of state.airstrikes) {
     const [x, y] = w2m(a.x, a.z);
     if (x < 0 || y < 0 || x > cw || y > ch) continue;
-    ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#ff3344'; ctx.lineWidth = 2.5; ctx.stroke();
   }
 
-  // Enemies
+  // Enemies. Ground: red squares (infantry: small orange ones). Air: cyan crosses. Boss: big magenta.
   for (const e of world.enemies) {
     if (e.dead) continue;
     const [x, y] = w2m(e.root.position.x, e.root.position.z);
     if (x < 0 || y < 0 || x > cw || y > ch) continue;
-    if (e.type === 'boss') { ctx.fillStyle = '#ff44aa'; ctx.fillRect(x - 4, y - 4, 8, 8); }
-    else if (e.type === 'jet' || e.type === 'heli') { ctx.fillStyle = '#88ccff'; ctx.fillRect(x - 2, y - 2, 4, 4); }
-    else if (e.type === 'soldier') { ctx.fillStyle = '#ffaa66'; ctx.fillRect(x - 1, y - 1, 2, 2); }
-    else { ctx.fillStyle = '#ff5544'; ctx.fillRect(x - 2, y - 2, 4, 4); }
+    if (e.type === 'boss') {
+      ctx.fillStyle = '#fff'; ctx.fillRect(x - 8, y - 8, 16, 16);
+      ctx.fillStyle = '#ff2fa0'; ctx.fillRect(x - 6, y - 6, 12, 12);
+    } else if (e.type === 'jet' || e.type === 'heli') {
+      ctx.fillStyle = '#001018'; ctx.fillRect(x - 6, y - 3, 12, 6); ctx.fillRect(x - 3, y - 6, 6, 12);
+      ctx.fillStyle = '#5ce1ff'; ctx.fillRect(x - 5, y - 2, 10, 4); ctx.fillRect(x - 2, y - 5, 4, 10);
+    } else if (e.type === 'soldier') {
+      ctx.fillStyle = '#000'; ctx.fillRect(x - 3, y - 3, 5, 5);
+      ctx.fillStyle = '#ffb057'; ctx.fillRect(x - 2, y - 2, 3, 3);
+    } else {
+      ctx.fillStyle = '#000'; ctx.fillRect(x - 5, y - 5, 9, 9);
+      ctx.fillStyle = '#ff3b30'; ctx.fillRect(x - 4, y - 4, 7, 7);
+    }
   }
   // The rival kaiju: a large marker, pinned to the map's edge when it is off it
   if (_rival) {
     const [rx, ry] = w2m(_rival.root.position.x, _rival.root.position.z);
-    const x = Math.max(5, Math.min(cw - 5, rx)), y = Math.max(5, Math.min(ch - 5, ry));
-    ctx.fillStyle = '#ff44aa'; ctx.fillRect(x - 5, y - 5, 10, 10);
-    ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.strokeRect(x - 5, y - 5, 10, 10);
+    const x = Math.max(9, Math.min(cw - 9, rx)), y = Math.max(9, Math.min(ch - 9, ry));
+    ctx.fillStyle = '#fff'; ctx.fillRect(x - 9, y - 9, 18, 18);
+    ctx.fillStyle = '#ff2fa0'; ctx.fillRect(x - 7, y - 7, 14, 14);
   }
 
   // Kaiju arrow at center.
@@ -7648,11 +8000,12 @@ function drawMinimap() {
   ctx.save();
   ctx.translate(cw / 2, ch / 2);
   ctx.rotate(Math.PI - state.yaw);
-  ctx.fillStyle = '#66ff99';
+  // (a chevron: green on a wide black edge, large enough to find at a glance)
   ctx.beginPath();
-  ctx.moveTo(0, -7); ctx.lineTo(5, 5); ctx.lineTo(-5, 5); ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.moveTo(0, -13); ctx.lineTo(9, 9); ctx.lineTo(0, 4); ctx.lineTo(-9, 9); ctx.closePath();
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.fillStyle = '#6dff8f'; ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
   ctx.restore();
 }
 
@@ -7900,7 +8253,7 @@ function _prewarmMinimap() {
   ctx.beginPath(); ctx.arc(150, 150, 5, 0, Math.PI * 2); ctx.stroke();
   ctx.save(); ctx.translate(cw / 2, cw / 2); ctx.rotate(0.7);
   ctx.fillStyle = '#66ff99'; ctx.beginPath(); ctx.moveTo(0, -7); ctx.lineTo(5, 5); ctx.lineTo(-5, 5); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.stroke(); // (the arrow's wide round-joined edge)
   ctx.restore();
 }
 async function _hudPrewarmEnd() {
@@ -8089,6 +8442,20 @@ const _rules = { oocRegen: true, passiveRage: true };
 // ---- camera ----
 let CAM_FOV = settings.get('fov'); // the chase cam's (SETTINGS · field of view); an override that changes it gets it put back
 let _camOverride = null, _camOverridden = false;
+// The chase cam's framings (SETTINGS · camera distance; the mouse wheel steps through them in Havoc).
+// len / up: the boom behind the pivot and its height over it, for a kaiju of Gorrak's size;
+// pitchCam / pitchLook: how far looking up or down swings the boom and the look point;
+// side: over the right shoulder; ahead / lift: the look point, down the facing from the pivot.
+// near and default sit below the head and look up the street, so the kaiju stands as tall as
+// the buildings; far is the high boom the game shipped with (it looks down at the head).
+const CAM_RIGS = {
+  near:    { shoulder: true, len: 30, up: -4,  pitchCam: 20, side: 9,  ahead: 90, lift: 8, pitchLook: 60 },
+  default: { shoulder: true, len: 40, up: -2,  pitchCam: 22, side: 12, ahead: 90, lift: 8, pitchLook: 60 },
+  far:     { shoulder: false, len: 51, up: 28, pitchCam: 25, side: 0, ahead: 0,  lift: 0, pitchLook: 27 },
+};
+const CAM_REF_TALL = 32, CAM_PIVOT = 0.72, CAM_FLOOR = 3; // (Gorrak stands 32 u tall)
+const _camLookPrev = new THREE.Vector3();
+let _camRigKey = CAM_RIGS[settings.get('camDist')] ? settings.get('camDist') : 'default', _camRigNow = null, _camRigBlend = 1;
 function setCameraOverride(fn) { _camOverride = fn || null; }
 /** This frame's world.shake offset for a camera that replaces the chase cam
  *  (which applies it itself); spends the shake timer the same way. */
@@ -8103,6 +8470,12 @@ function shakeOffset(out) {
  *  camera override (a fight cam is not behind the kaiju) the kaiju's facing. */
 function _aimDir(out) {
   if (_camOverridden) return out.set(Math.sin(state.yaw), -0.12, Math.cos(state.yaw)).normalize();
+  if (CAM_RIGS[_camRigNow]?.shoulder) {
+    // The shoulder rigs look up the street, and a beam along that line would clear every
+    // tank. It keeps the line it always had: the far boom's forward for this yaw and pitch.
+    const f = CAM_RIGS.far, t = (f.up - state.pitch * f.pitchCam) / f.len, h = f.len / Math.sqrt(1 + t * t);
+    return out.set(Math.sin(state.yaw) * h, (state.pitch * f.pitchLook - h * t) * 0.4, Math.cos(state.yaw) * h).normalize();
+  }
   camera.getWorldDirection(out);
   out.y *= 0.4;
   return out.normalize();
@@ -8131,6 +8504,9 @@ function setRivalBody(body) {
 // Walk / run playback speed, so the planted foot keeps pace with the ground the body
 // covers. MONSTERS[key].stride holds each clip's planted-foot speed (model m/s); the body
 // moves at stats.speed walking and 1.78 x stats.speed running in the same units.
+// Locomotion feel: seconds to reach walking pace and to stop; how fast the body turns to
+// face the way it walks (rad/s), and back onto the aim when an attack starts.
+const LOCO_ACCEL = 0.12, LOCO_STOP = 0.14, FACE_RATE = 11, FACE_RATE_ATTACK = 20;
 function locoRate(cfg, loco) {
   const clip = cfg.stride?.[loco];
   if (!clip) return 1;
@@ -8238,6 +8614,7 @@ async function loadRival(key) {
     _rivalCache = { key, cfg: MONSTERS[key], glb };
     styleKaiju(glb.root, 1, key);
     markShadowCaster(glb.root);
+    for (const t of effectTextures()) _texQueue.add(t); // (the challenger's power sheets came with its model: uploaded here too)
     await _preuploadTextures([glb.root]);
     await _linkAsync(glb.root);
     try { await prebakeAnims(glb); } catch (e) { warnOnce('prewarm|anims', '[prewarm] anim bake failed (bakes at the bell instead):', e && e.message); }
@@ -8355,6 +8732,131 @@ function landmarkName(b) {
       : b.landmarkId.replace(/_(rear|twin)$/, '').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
   }
   return b._lmName;
+}
+
+// ---- flung aircraft, GRAB and THROW (src/flungWreck.js, src/grabThrow.js) ----
+// What a projectile's impact catches round it: units (by distance in the air too, so a wreck
+// going off beside a helicopter takes it along), cars, people. Returns the units killed.
+function _flingBlast(x, y, z, r, amount, skip) {
+  const r2 = r * r;
+  let killed = 0;
+  for (let i = 0; i < world.enemies.length; i++) {
+    const e = world.enemies[i];
+    if (e.dead || e === skip || e === duel) continue;
+    const q = e.root.position, dx = q.x - x, dz = q.z - z, dy = Math.max(0, Math.abs(q.y - y) - 6);
+    if (dx * dx + dz * dz + dy * dy >= r2) continue;
+    e.damage(amount * (e.armored ? 0.6 : 1), world);
+    if (e.dead) killed++;
+  }
+  if (y < 8) {
+    for (const c of state.cars || []) { if (c.dead || c._held) continue; const dx = c.root.position.x - x, dz = c.root.position.z - z; if (dx * dx + dz * dz < r2) c.explode(world); }
+    for (const cv of state.civilians || []) { if (cv.dead) continue; const dx = cv.root.position.x - x, dz = cv.root.position.z - z; if (dx * dx + dz * dz < r2) cv.die(world); }
+    if (world.crowdHit) { const n = world.crowdHit(x, z, r2); for (let i = 0; i < Math.min(n, 3); i++) world.onCivilianStomped(); }
+  }
+  return killed;
+}
+const _flight = createFlight({
+  world, point: new THREE.Vector3(),
+  damageBuilding: (b, amount, point) => damageBuilding(b, amount === Infinity ? amount : amount * (state.upgrades?.dmgMult || 1), point),
+  blast: _flingBlast,
+  embers: (pos, n) => vfx.emitParticles(world, pos, Math.max(1, Math.round(n * (QUALITY_PROFILE.particleMul || 1))), { speed: [0.5, 3.5], up: [-1, 4], gravity: 8, life: [0.35, 0.8], size: 0.3, color: 0xff7a22, hdr: 2.2 }),
+  // The payoff: a wreck or a thrown thing that lands on something is called out and paid for
+  onImpact(proj, hit) {
+    const swat = proj.tag === 'swat';
+    if (hit.kind === 'water') { waterImpact(world, hit.x, hit.z, 1.6, 'debris'); return; }
+    audio.meleeImpact('stomp', hit.kind === 'building' ? 1 : 0.7);
+    if (hit.kind === 'building' && hit.b && !(hit.b.isFence || hit.b.fest)) {
+      const bonus = (swat ? 300 : 200) + (hit.felled ? 300 : 0);
+      addScore(bonus); addRage(swat ? 6 : 4);
+      toastMini(`${i18n.t(hit.felled ? 'DEMOLISHED' : swat ? 'CRASH LANDING' : 'DIRECT HIT')} · +${Math.floor(bonus * comboMult())}`, 'good');
+      if (hit.felled) hitStop(0.05);
+    } else if (hit.kind === 'unit' && hit.unit) {
+      addScore(400); addRage(6);
+      toastMini(`${i18n.t(swat ? 'MIDAIR COLLISION' : 'BULLSEYE')} · +${Math.floor(400 * comboMult())}`, 'good');
+      hitStop(0.05);
+    } else if (hit.kills > 0 && !swat) toastMini(`${i18n.t('DIRECT HIT')} · ${hit.kills}`, 'good');
+  },
+});
+// A swatted helicopter or jet (enemies.js die -> flungOut) leaves along the blow: away from the
+// kaiju, up a little, to one side or the other, toward a building if one is in its way.
+const _FLING_OFFS = [0, 0.22, -0.22, 0.45, -0.45, 0.7, -0.7];
+world.flingAircraft = (actor, dir) => {
+  if (!state.kaiju || lone || onlineSession || _mode.id === 'wrestling') return false;
+  const p = actor.root.position, jet = actor.type === 'jet';
+  const speed = (jet ? 78 : 64) * (0.9 + Math.random() * 0.25), vy = 7 + Math.random() * 11;
+  // (the offsets tried in a shuffled order past the first two, so it is not always dead ahead)
+  const offs = _FLING_OFFS.slice().sort((a, b) => (Math.abs(a) < 0.3 && Math.abs(b) < 0.3 ? Math.random() - 0.5 : Math.abs(a) - Math.abs(b) + (Math.random() - 0.5) * 0.3));
+  const yaw = pickFlingYaw({ x: p.x, y: p.y + 1, z: p.z, r: 3.2 }, Math.atan2(dir.x, dir.z), speed, vy,
+    { grid: world.buildingGrid, isWater: world.isWater }, offs);
+  const vx = Math.sin(yaw) * speed, vz = Math.cos(yaw) * speed;
+  const proj = _flight.launch({
+    kind: jet ? 'jet' : 'heli', root: actor.root, actor, vx, vy, vz, cy: 1,
+    spin: (jet ? 9 : 7) * (Math.random() < 0.5 ? -1 : 1) * (0.8 + Math.random() * 0.5), roll: jet ? 7 : 3.5,
+    axis: new THREE.Vector3(vz, 0, -vx).normalize(), tag: 'swat',
+    onEnd: (pr) => { const root = pr.root; if (root.parent) root.parent.remove(root); disposeInstance(root); },
+  });
+  return !!proj;
+};
+const _grabEl = { prompt: document.createElement('div'), btn: document.getElementById('grab-btn'), shown: '' };
+_grabEl.prompt.id = 'grab-prompt'; _grabEl.prompt.hidden = true; _grabEl.prompt.setAttribute('role', 'status');
+_grabEl.prompt.innerHTML = '<span class="key" data-l10n-skip><span class="kk"></span><span class="pk"></span></span><span class="what"></span>';
+document.getElementById('hud')?.appendChild(_grabEl.prompt); // (in the HUD: hidden with it on the menus and the result screen)
+const _GRAB_NAMES = { tank: 'TANK', artillery: 'ARTILLERY', car: 'CAR', boulder: 'RUBBLE' };
+const _grab = createGrabThrow({
+  world, scene, flight: _flight,
+  kaiju: () => state.kaiju, yaw: () => state.yaw, scale: () => state.monsterCfg?.stats.scale || 1,
+  aim: (out) => _aimDir(out),
+  cars: () => state.cars,
+  heap: nearestRubbleHeap,
+  // (a throw is helped onto a unit near the aim: ~17 degrees for aircraft, ~23 for ground units)
+  assist: (origin, dir) => { const e = _assistTarget(origin, dir, 0.3, 190, false, 0.4); return e && e !== _rivalView ? e : null; },
+  oneShot: (names, fade, ts, opts) => kaijuOneShot(names, fade, ts, opts),
+  wake: wakeUnit,
+  onEvent(name, item) {
+    if (name === 'grab') { audio.meleeImpact('punch', 0.6); rumble(0.4, 0.3, 90); world.shake(0.15, 0.15); }
+    else if (name === 'throw') { audio.hit(); rumble(0.6, 0.4, 120); }
+  },
+});
+// GRAB went down this frame: its key or mouse button, its pad button (readGamepad), the touch button
+var _grabReady = true; // (var: _grabReset is reachable before this line has run)
+/** A restart: the hand is empty and nothing is in the air. */
+function _grabReset() { if (_grabReady) { _grab.reset(); _flight.reset(); _grabShow(''); } }
+let _grabTouch = false, _grabSmashWas = false;
+function _grabPressed() {
+  const [a, b] = controls.kb('grab');
+  const hit = (a !== null && !!_keyHit[a]) || (b !== null && !!_keyHit[b]) || padInput.pressed.grab || _grabTouch;
+  _grabTouch = false;
+  return hit;
+}
+if (_grabEl.btn) _grabEl.btn.addEventListener('touchstart', (e) => { e.preventDefault(); _grabTouch = true; }, { passive: false });
+/** Once a frame from updatePlayer (after the mixer): `on` while the classic kaiju is the player's to drive. */
+function _grabTick(dt, on) {
+  const active = on && !state.gameOver && !lone && !wrestling && !localMatch && !onlineSession && _mode.id !== 'wrestling';
+  if (!active && !_grab.holding) { _grabTouch = false; if (_grabEl.shown) _grabShow(''); return; }
+  const smash = _attackHeld(), smashHit = smash && !_grabSmashWas; // (a fresh press of SMASH throws: one held since before the grab does not)
+  _grabSmashWas = smash;
+  _grab.update(dt, { press: _grabPressed(), smash: smashHit, active });
+  const t = _grab.target;
+  _grabShow(_grab.state.phase === 'hold' ? 'THROW' : t ? 'GRAB ' + (_GRAB_NAMES[t.kind] || '') : '');
+}
+// The contextual prompt (keyboard / pad: a key cap and a word by the reticle; touch: the button appears)
+function _grabShow(what) {
+  if (what === _grabEl.shown) return;
+  _grabEl.shown = what;
+  const { prompt, btn } = _grabEl;
+  if (prompt) {
+    prompt.hidden = !what || touchUI;
+    if (what) {
+      const kk = prompt.querySelector('.kk'), pk = prompt.querySelector('.pk'), w = prompt.querySelector('.what');
+      if (kk) kk.textContent = _powerKey('grab');
+      if (pk) { pk.dataset.padBtn = _powerPad('grab'); pk.textContent = pk.dataset.padBtn ? padName(pk.dataset.padBtn) : '—'; }
+      if (w) w.textContent = what === 'THROW' ? i18n.t('THROW') : i18n.t('GRAB') + ' ' + i18n.t(what.slice(5));
+    }
+  }
+  if (btn) {
+    btn.classList.toggle('hidden', !what || !touchUI);
+    if (what) { btn.textContent = i18n.t(what === 'THROW' ? 'THROW' : 'GRAB'); btn.classList.toggle('throw', what === 'THROW'); }
+  }
 }
 
 // ---- military run-ins (wrestling interference) ----
@@ -8603,6 +9105,7 @@ function startCityChallenge() {
 function _wavesUpdate(dt = 0) {
   if (challengeRun) return;
   _havocRunUpdate(dt);
+  _shockTick(dt);
   // Wave check
   if (state.inWave && world.enemies.length === 0) {
     state.inWave = false;
@@ -9037,6 +9540,7 @@ function _resetSeams() {
   Object.assign(_pctl, _PCTL_DEFAULTS);
   _camOverride = null;
   _hitStopUntil = 0; _slowPrio = 0; _dmgSrc = null;
+  _meleeReset();
   _rules.oocRegen = true; _rules.passiveRage = true;
   _padReserved.clear();
   setRivalBody(null);
@@ -9050,11 +9554,21 @@ if (window.__qa) {
     rivalKey: () => (_rivalCache ? _rivalCache.key : null),
     control: _pctl,
     hitStop: (sec) => hitStop(sec),
+    // SMASH: melee() the combo and the reaction as they stand; holdMelee(on) holds the button;
+    // hitFrom(amount, x, z) a shot from (x, z), through the wave scaling like a shell
+    melee: () => ({ next: _combo.next, swinging: _combo.swinging, t: _combo.state.t, landed: _combo.state.landed, kind: _swing.kind, index: _swing.index,
+      clip: state.kaiju?.glb?.currentName, react: { x: _react.tiltX, z: _react.tiltZ, last: _react.last, move: _react.moveScale, active: _react.active } }),
+    holdMelee: (on) => { touchInput.attackHeld = !!on; },
+    hitFrom: (amount, x, z) => { const d = hurtKaiju(amount); addDamageIndicator(x, z); return d; },
     slowMo: (scale, sec, prio) => slowMo(scale, sec, prio),
     time: () => ({ now: world.time, dt: _lastDt, frozen: performance.now() < _hitStopUntil, slow: performance.now() < state.slowMoUntil ? state.slowMoScale : 1, slowPrio: _slowPrio }),
     camOverride: (fn) => setCameraOverride(fn),
+    camRigs: CAM_RIGS, // the chase cam's framings, tunable live
+    camRig: (key) => { if (CAM_RIGS[key]) _camRigKey = key; return _camRigNow; },
     hurt: (amount, raw = true) => hurtPlayer(amount, { raw }),
     runIn: (kind, n, o) => spawnRunIn(kind, n, o),
+    // GRAB / THROW and flung wrecks: the hand (grab.held, grab.target, grab.state), the projectiles in the air, a press of GRAB
+    grab: _grab, flight: _flight, grabPress: () => { _grabTouch = true; },
     // fire('melee' | 'beam' | 'roar' | 'charge' | 'stomp' | 'ult'): rage and cooldown topped up first
     fire: (what) => {
       state.rage = state.maxRage;

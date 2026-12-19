@@ -71,10 +71,16 @@ function _loadDataTex(file, repeatX, repeatY) { return _groundTex(file, repeatX,
 // Ground plane (large area, coarse tiling)
 const GROUND_TILE = 80; // world units per texture repeat
 const GROUND_REPEATS = 1600 / GROUND_TILE;
-const _groundColor = _loadTileTex('concrete_color.jpg', GROUND_REPEATS, GROUND_REPEATS);
-const _groundNorm  = _loadDataTex('concrete_normal.jpg', GROUND_REPEATS, GROUND_REPEATS);
-const _groundRough = _loadDataTex('concrete_roughness.jpg', GROUND_REPEATS, GROUND_REPEATS);
-const _groundAO    = _loadDataTex('concrete_ao.jpg', GROUND_REPEATS, GROUND_REPEATS);
+// The concrete set, fetched when a level asks for it (kit.groundMaps), not when this module loads:
+// no level's ground uses it today (each lays its own), and at import it was 1.95 MB on desktop
+// (0.45 MB on phones) downloaded before the menu for nothing. _groundTex caches, so every call
+// returns the same four textures.
+const _groundMaps = () => ({
+  map: _loadTileTex('concrete_color.jpg', GROUND_REPEATS, GROUND_REPEATS),
+  normalMap: _loadDataTex('concrete_normal.jpg', GROUND_REPEATS, GROUND_REPEATS),
+  roughnessMap: _loadDataTex('concrete_roughness.jpg', GROUND_REPEATS, GROUND_REPEATS),
+  aoMap: _loadDataTex('concrete_ao.jpg', GROUND_REPEATS, GROUND_REPEATS),
+});
 
 // Building lot ground patches (dark concrete)
 const LOT_TILE = 12; // world units per texture repeat
@@ -4944,7 +4950,7 @@ const CITY_KIT = {
   propSize: (n) => _propTemplates.get(n)?.size || null,
   propScene: (n) => _propTemplates.get(n)?.scene || null,
   loadTileTex: _loadTileTex, loadDataTex: _loadDataTex,
-  groundMaps: () => ({ map: _groundColor, normalMap: _groundNorm, roughnessMap: _groundRough, aoMap: _groundAO }),
+  groundMaps: _groundMaps,
   signTex: makeNeonSignTexture,
   wornPaintTex: () => _wornPaintTex || (_wornPaintTex = _makeWornPaintTexture()),
   queueGLB: (entry) => _pendingGLBBuildings.push(entry),

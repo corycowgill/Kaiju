@@ -8,7 +8,7 @@
 // explosion's fragments. Everything is built once at spawn; the per-frame
 // work only writes instance attributes and uniforms.
 import * as THREE from 'three';
-import vfx, { flipTexture, placeScorch, acquirePooledLight } from './vfx.js';
+import vfx, { flipTexture, placeScorch, acquirePooledLight, loadSheets } from './vfx.js';
 import { puffs, trail, randStable as rs, releasePowerPart, takePowerPart } from './powerVfx.js';
 import { QUALITY_PROFILE, isMobile } from './quality.js';
 
@@ -156,6 +156,9 @@ function geo(name) {
   return (_geo[name] = g);
 }
 const _matterMats = new Map(); // look -> its material (shared by every piece that has it)
+let _staging = false;          // inside the 'kaijuPowers' prewarm builder (see shards)
+const _STAND_IN = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1), _STAND_IN_N = new THREE.DataTexture(new Uint8Array([128, 128, 255, 255]), 1, 1);
+_STAND_IN.colorSpace = THREE.SRGBColorSpace; _STAND_IN.needsUpdate = _STAND_IN_N.needsUpdate = true;
 const _o = new THREE.Object3D();
 _o.rotation.order = 'YXZ';
 /** Instanced solid pieces; fn poses _o per piece (scale 0 = hidden). mat.heat: the colour
@@ -163,7 +166,10 @@ _o.rotation.order = 'YXZ';
 function shards(fx, parent, shape, n, { heat = null, tex = null, gain = 1, ...mat }, fn) {
   const k = count(n), spec = JSON.stringify(mat);
   // (its surface tile, once loaded: the tile carries the colour, so the material only scales it)
-  const map = tex && flipTexture(`matter_${tex}_color`), normalMap = tex && flipTexture(`matter_${tex}_normal`);
+  let map = tex && flipTexture(`matter_${tex}_color`, !_staging), normalMap = tex && flipTexture(`matter_${tex}_normal`, !_staging);
+  // (the effect-set prewarm stages every element, also those whose tiles are not loaded, as they
+  // load with their kaiju: a 1x1 stand-in in each slot gives the same program without the download)
+  if (_staging && tex && !map) { map = _STAND_IN; normalMap = _STAND_IN_N; }
   if (map) { mat.map = map; mat.color = new THREE.Color().setScalar(gain); if (normalMap) { mat.normalMap = normalMap; mat.normalScale = new THREE.Vector2(1.4, 1.4); } }
   // (pooled like the puff layers, with one material per kind: a new material has its program
   // looked up from scratch on its first draw, in the very frame the power goes off)
@@ -177,6 +183,10 @@ function shards(fx, parent, shape, n, { heat = null, tex = null, gain = 1, ...ma
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     mesh.name = 'kaiju_power_matter'; mesh.userData.poolKey = key; mesh.userData.vfxPool = true; // (game.js's teardown keeps its buffer)
   }
+  // (a material staged with the stand-ins takes its real tiles the first time they are there:
+  // a texture swap, same program)
+  if (map && map !== _STAND_IN && mesh.material.map === _STAND_IN) mesh.material.map = map;
+  if (normalMap && normalMap !== _STAND_IN_N && mesh.material.normalMap === _STAND_IN_N) mesh.material.normalMap = normalMap;
   let glowMesh = null;
   if (heat != null) {
     const hot = `heat|${heat}`;
@@ -1161,6 +1171,19 @@ const DECALS = {
   ghidorah: { tex: 'vesp', tint: 0x9fe8ff, stain: 0x080c12, op: 0.75, hot: 2.6, ember: 0.25, cool: 3.5 },
   mecha: { tex: 'cinder', stain: 0x0b0705, op: 0.9, hot: 2.8, ember: 0.25, cool: 4 },
 };
+// The sheets a kaiju's powers draw with: its mark (DECALS) and the surface tiles of the matter
+// its moves throw up (the `tex` of BASALT, ICEMAT, AMETHYST, ROOT / THORN, SCRAP above; gojira's
+// own roar and stomp throw basalt). vfx.js loads these per kaiju, not at boot: keep this table in
+// step with the moves. A sheet missing from it still loads, on its first use (vfx.flipTexture),
+// and that one effect is drawn plain until it is in.
+const MATTER = { cindervault: ['basalt'], rimehorn: ['ice'], vesperax: ['amethyst'], thornwake: ['bark'], ferrumaw: ['iron'], gojira: ['basalt'] };
+/** The power sheets of a kaiju variant (names for vfx.loadSheets). */
+export function powerArt(variant) {
+  const D = DECALS[variant];
+  return [...(D ? [`power_decal_${D.tex}`] : []), ...(MATTER[variant] || []).flatMap((n) => [`matter_${n}_color`, `matter_${n}_normal`])];
+}
+/** Load them (once each); resolves when they are in. Awaited wherever a kaiju is loaded. */
+export function ensurePowerArt(...variants) { return loadSheets([...new Set(variants.filter(Boolean).flatMap(powerArt))]); }
 const DECAL_LIFE = 38, DECAL_FADE = 9, MAX_DECALS = isMobile ? 4 : 9;
 const _DECAL_VS = `
 attribute float land;
@@ -1687,6 +1710,7 @@ vfx.registerBuilder('kaijuPowers', (opts) => {
   stub.effects = [];
   stub.spawnExplosion = stub.spawnShockwave = stub.shake = () => {};
   // (built, never ticked: the staged copies keep their programs acquired)
-  for (const variant of Object.keys(ELEMENTS)) build(stub, { variant }, 'impact', new THREE.Vector3(0, 2, 0), { extent: 30 });
+  _staging = true;
+  try { for (const variant of Object.keys(ELEMENTS)) build(stub, { variant }, 'impact', new THREE.Vector3(0, 2, 0), { extent: 30 }); } finally { _staging = false; }
   return null;
 });

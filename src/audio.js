@@ -931,6 +931,48 @@ class Audio {
     this._combatFallback(name, kind === 'slam' ? .40 : .18, 550, .62 * gain);
   }
 
+  // What a SMASH landed on (meleeCombo.js impactMaterial): 'armor' rings (tanks, mechs, the
+  // boss), 'air' is an aircraft's thinner metal, 'structure' is masonry giving way, 'soft' is a
+  // dull wet thud (infantry, cars). The punch sample is the body of all four; the material is
+  // synthesised over it. heavy: the combo's finisher (lower, longer, with the slam under it).
+  meleeHit(material, strength = 1, heavy = false) {
+    if (!this.ctx || this.muted || !material) return;
+    const t = this._now();
+    if (t - (this._lastPlay['meleeHit:' + material] ?? -1e9) < 0.07) return;
+    this._lastPlay['meleeHit:' + material] = t;
+    const g = Math.min(1.2, Math.max(.2, strength)) * (heavy ? 1.15 : 1);
+    const metal = material === 'armor' || material === 'air';
+    if (!this._play(heavy ? 'melee_slam' : 'melee_punch', g * (metal ? .6 : material === 'soft' ? .7 : .85), material === 'soft' ? 1.18 : material === 'structure' ? .82 : 1)) {
+      this.noise(heavy ? .3 : .16, 520, .5 * g, this.combatBus);
+    }
+    if (metal) {
+      // a struck plate: the modes of a free bar over a hard tick
+      const f0 = (material === 'air' ? 560 : 300) * (heavy ? .78 : 1) * (0.94 + Math.random() * 0.12), len = (material === 'air' ? .2 : .42) * (heavy ? 1.4 : 1);
+      const modes = [[1, .34, 1], [2.76, .26, .7], [5.4, .16, .45], [8.93, .09, .3]];
+      for (const [ratio, vol, life] of modes) {
+        const o = this.ctx.createOscillator(), og = this.ctx.createGain();
+        o.type = ratio === 1 ? 'triangle' : 'square';
+        o.frequency.setValueAtTime(f0 * ratio, t);
+        o.frequency.exponentialRampToValueAtTime(f0 * ratio * .985, t + len * life);
+        og.gain.setValueAtTime(vol * .32 * g, t);
+        og.gain.exponentialRampToValueAtTime(0.0001, t + len * life);
+        o.connect(og); og.connect(this.combatBus || this.sfxOut);
+        o.onended = () => { try { o.disconnect(); og.disconnect(); } catch (e) {} };
+        o.start(t); o.stop(t + len * life + 0.03);
+      }
+      this._noiseLayer(.05, 'highpass', 3200, .7, .3 * g, 0, 0.002);
+    } else if (material === 'structure') {
+      // masonry: a low thump and a spill of grit
+      this.tone(heavy ? 58 : 74, heavy ? .3 : .2, 'sine', .55 * g, -26);
+      this._noiseLayer(heavy ? .42 : .26, 'lowpass', 950, .6, .42 * g, 0, 0.004);
+      this._noiseLayer(.3, 'bandpass', 2600, 1.2, .12 * g, .05, 0.02);
+    } else {
+      // soft: a short dull thud, nothing ringing
+      this.tone(150, .11, 'sine', .42 * g, -95);
+      this._noiseLayer(.07, 'lowpass', 1900, .7, .26 * g, 0, 0.003);
+    }
+  }
+
   stomp(strength = 1) {
     const gain = Math.min(1.2, Math.max(.12, strength));
     if (this._play('stomp', gain)) return;

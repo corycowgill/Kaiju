@@ -71,9 +71,10 @@ export function createHavocChallengeMode({ mission, scene, world, state, onStart
       if (attempt.result) return;
       for (const { b, protected: ally } of marked) {
         if (b.destroyed) continue;
-        const [mx, my] = w2m(b.x, b.z), x = Math.max(5, Math.min(width - 5, mx)), y = Math.max(5, Math.min(height - 5, my));
-        ctx.strokeStyle = ally ? '#62ffc0' : '#ffcb60'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(x, y - 5); ctx.lineTo(x + 5, y); ctx.lineTo(x, y + 5); ctx.lineTo(x - 5, y); ctx.closePath(); ctx.stroke();
+        const [mx, my] = w2m(b.x, b.z), x = Math.max(9, Math.min(width - 9, mx)), y = Math.max(9, Math.min(height - 9, my));
+        ctx.beginPath(); ctx.moveTo(x, y - 8); ctx.lineTo(x + 8, y); ctx.lineTo(x, y + 8); ctx.lineTo(x - 8, y); ctx.closePath();
+        ctx.fillStyle = ally ? '#62ffc0' : '#ffcb60'; ctx.fill();
+        ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.stroke();
       }
     },
     dispose() {

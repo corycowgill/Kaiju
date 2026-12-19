@@ -479,6 +479,18 @@ function leaveWreck(actor, world, kind) {
 }
 /** Wrecks in the scene now, by kind (tests). */
 export function getWreckCounts() { return { ..._wrecks }; }
+// A swatted aircraft (game.js _swatTick sets actor._fling, the blow's direction) does not spin down
+// where it was: it leaves as a projectile and crashes into what is in its way (src/flungWreck.js,
+// through world.flingAircraft, which returns false when it cannot take it).
+function flungOut(actor, world) {
+  if (!actor._fling || !world.flingAircraft || !world.effects || !actor.root.parent) return false;
+  if (actor._asleep) _sleep(actor, false);
+  return !!world.flingAircraft(actor, actor._fling);
+}
+/** grabThrow.js: a unit picked up by the kaiju is the hand's to move (not asleep off screen). */
+export function wakeUnit(actor) { if (actor._asleep) _sleep(actor, false); }
+// The parts a unit is built from, for the variants in enemyVariants.js (Juggernaut, drone, missile carrier, shock truck)
+export { setupMilitary, faceMilitary, animateMilitary, muzzleShot, fireBlocked, hurtSmoke, leaveWreck };
 
 // Military units. Each has hp, type, mesh, ai().
 
@@ -653,11 +665,25 @@ export class Helicopter {
     const skill = world.militarySkill ? world.militarySkill() : 0;
     // A trained pilot in a damaged machine stops flying gun runs through claw range: it stands off and fires from there
     const hurt = skill >= .3 && this.hp < this.maxHp * .45 && !this._rush, far = hurt ? 124 : 82, close = hurt ? 100 : 58;
+    // A wingman (game.js wave formations set _lead and its slot) flies off its leader's tail: the same circle,
+    // and its gun run a beat after the leader's. A damaged one drops out of the wing and fights alone.
+    const lead = this._lead && !this._lead.dead && !hurt ? this._lead : null;
+    if (lead) {
+      this._side = lead._side;
+      if (lead._passT > 0) { if (!this._passT && !this._wingRun) this.cooldown = Math.min(this.cooldown, .22 * (this._slotI || 1)); if (this._passT > 0) this._wingRun = true; }
+      else { this._wingRun = false; if (this.cooldown < .5) this.cooldown = .5; }
+    }
     if (!this._passT && this.cooldown <= 0 && dist < (hurt ? 150 : 125) && this._stagger <= 0) { this._passT = 1.05 + skill * .35; this._burstCD = 0; this._rockets = skill >= .25 ? 2 : 0; this.cooldown = 4.8 - skill * 1.2; }
     const pass = this._passT > 0, breaking = !pass && this.cooldown > 1.2;
     this.tactic = pass ? 'strafe' : breaking ? 'break' : 'ingress';
     const radial = breaking ? (dist < (hurt ? 140 : 125) ? -1 : 0) : dist > far ? 1 : dist < close ? -1 : 0;
-    moveMilitary(this, dt, world, nx * radial - nz * this._side * .8, nz * radial + nx * this._side * .8, this.speed * (breaking ? 1.2 : 1), 0, true);
+    let mx = nx * radial - nz * this._side * .8, mz = nz * radial + nx * this._side * .8, pace = breaking ? 1.2 : 1;
+    if (lead) {
+      const ly = lead.root.rotation.y, lp = lead.root.position, sx = this._slotX || 0, sz = this._slotZ || 0;
+      const ex = lp.x + Math.cos(ly) * sx - Math.sin(ly) * sz - p.x, ez = lp.z - Math.sin(ly) * sx - Math.cos(ly) * sz - p.z, ed = Math.hypot(ex, ez);
+      if (ed > 2) { const pull = Math.min(2.2, ed / 7); mx = mx * .5 + ex / ed * pull; mz = mz * .5 + ez / ed * pull; pace = ed > 14 ? 1.4 : 1.15; }
+    }
+    moveMilitary(this, dt, world, mx, mz, this.speed * pace, 0, true);
     faceMilitary(this, nx, nz, dt, 2.3);
     p.y += (this.altitude + Math.sin(this._tacticalTime * 1.5 + this._phase) * .45 - p.y) * (1 - Math.exp(-dt * 3));
     const lateral = this._vx * nz - this._vz * nx, forward = this._vx * nx + this._vz * nz;
@@ -686,7 +712,7 @@ export class Helicopter {
   die(world) {
     if (this.dead) return;
     this.dead = true;
-    const crash = leaveWreck(this, world, 'crash');   // (hit: it spins down and blows up where it lands)
+    const crash = flungOut(this, world) || leaveWreck(this, world, 'crash');   // (swatted: it is flung; hit: it spins down and blows up where it lands)
     world.spawnExplosion(this.root.position.clone(), crash ? .7 : 1.2);
     world.shake(0.4, 0.4);
     if (!crash) { this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
@@ -892,7 +918,15 @@ export class Jet {
     observeTarget(this, kaijuPos, dt);
     const p = this.root.position, dx = kaijuPos.x - p.x, dz = kaijuPos.z - p.z, dist = Math.hypot(dx, dz);
     const oldYaw = this.root.rotation.y;
-    if (this.state === 'approach') {
+    // A wingman (game.js wave formations) flies its leader's pass from a slot off its wing: the pair comes in together
+    const lead = this._lead && !this._lead.dead ? this._lead : null;
+    if (lead) {
+      if (this.state !== lead.state) { this.state = lead.state; if (this.state === 'approach') this._bombed = false; }
+      const lp = lead.root.position, d = lead.passDir, sx = this._slotX || 0, sz = this._slotZ || 0;
+      const ex = lp.x + d.z * sx - d.x * sz - p.x, ez = lp.z - d.x * sx - d.z * sz - p.z;
+      this.passDir.set(d.x + Math.max(-.5, Math.min(.5, ex * .03)), 0, d.z + Math.max(-.5, Math.min(.5, ez * .03)));
+    }
+    if (lead && this.state !== 'strafe') { /* (the leader flies the approach and the egress) */ } else if (this.state === 'approach') {
       const heading = turnToward(Math.atan2(this.passDir.x, this.passDir.z), Math.atan2(dx, dz), dt * 1.15);
       this.passDir.set(Math.sin(heading), 0, Math.cos(heading));
       if (dist < 75) this.state = 'strafe';
@@ -929,7 +963,7 @@ export class Jet {
   die(world) {
     if (this.dead) return;
     this.dead = true;
-    const crash = leaveWreck(this, world, 'crash');   // (it rolls in trailing smoke and hits the ground)
+    const crash = flungOut(this, world) || leaveWreck(this, world, 'crash');   // (swatted: it is flung; else it rolls in trailing smoke and hits the ground)
     world.spawnExplosion(this.root.position.clone(), crash ? .7 : 1.4);
     world.shake(0.5, 0.4);
     if (!crash) { this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }

@@ -18,6 +18,7 @@ export const SETTINGS = Object.freeze([
   { id: 'commentary', tab: 'AUDIO', name: 'COMMENTARY', type: 'toggle', def: true, desc: 'Voiced commentary in matches. Captions still show when it is off.' },
   // ---- DISPLAY
   { id: 'fov', tab: 'DISPLAY', name: 'FIELD OF VIEW', type: 'slider', min: 55, max: 95, step: 5, def: 70, unit: '°', desc: 'How wide the chase camera sees. Wider shows more of the city; narrower makes the kaiju look bigger.' },
+  { id: 'camDist', tab: 'DISPLAY', name: 'CAMERA DISTANCE', type: 'choice', values: [['near', 'NEAR'], ['default', 'DEFAULT'], ['far', 'FAR']], def: 'default', desc: 'How close the chase camera follows in Havoc. Nearer makes the kaiju tower over the street; Far looks down on the city from high behind. The mouse wheel changes it during a run.' },
   { id: 'shake', tab: 'DISPLAY', name: 'CAMERA SHAKE', type: 'choice', values: [[0, 'OFF'], [0.5, 'LOW'], [1, 'NORMAL'], [1.5, 'HIGH']], def: 1, desc: 'Camera shake from stomps, blasts and collapsing buildings.' },
   { id: 'hud', tab: 'DISPLAY', name: 'HUD SIZE', type: 'choice', values: [[0.85, 'SMALL'], [1, 'MEDIUM'], [1.15, 'LARGE']], def: 1, desc: 'Size of the health, rage, score and powers display.' },
   { id: 'quality', tab: 'DISPLAY', name: 'GRAPHICS QUALITY', type: 'choice', values: [['low', 'LOW'], ['med', 'MED'], ['high', 'HIGH']], def: null, special: true, desc: 'Shadows, bloom, particles and texture detail. Changing it reloads the game.' },
@@ -29,6 +30,7 @@ export const SETTINGS = Object.freeze([
   { id: 'remap', tab: 'CONTROLS', name: 'CUSTOMIZE CONTROLS', type: 'button', special: true, desc: 'Remap keys, mouse and gamepad buttons, or set up the touch layout.' },
   // ---- ACCESSIBILITY
   { id: 'reduceFlash', tab: 'ACCESSIBILITY', name: 'REDUCE FLASHING', type: 'toggle', def: false, desc: 'Dims bloom glare, the ultimate\u2019s burst and the red damage flash.' },
+  { id: 'hitStop', tab: 'ACCESSIBILITY', name: 'HIT PAUSE', type: 'toggle', def: true, desc: 'A split-second freeze as a heavy blow lands. Turn it off for unbroken motion.' },
   { id: 'holdAttack', tab: 'ACCESSIBILITY', name: 'SMASH', type: 'choice', values: [['hold', 'HOLD'], ['toggle', 'TAP TO TOGGLE']], def: 'hold', desc: 'Keep attacking without holding the button: tap SMASH once to start, again to stop.' },
   { id: 'language', tab: 'ACCESSIBILITY', name: 'TEXT LANGUAGE', type: 'choice', values: [], def: null, special: true, desc: 'Menus and on-screen text. Audio remains in English.' },
 ]);

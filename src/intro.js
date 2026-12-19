@@ -72,7 +72,10 @@ const MENU_IMAGES = ['assets/ui/menu/bg_still.webp', 'assets/ui/menu/mode_havoc.
   ...Object.values(MONSTERS).map((m) => `assets/${m.portrait}`)];
 // The desktop backdrop reel (game.js _menuReel; phones and reduced motion keep the still)
 const REEL_OK = !isMobile && !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
-const MENU_VIDEOS = [...new Set(Object.values(MONSTERS).map((m) => m.previewVideo).filter(Boolean))].map((f) => VID + f);
+// Phones (no hover: only the picked card's preview ever plays) fetch a card's clip when that card
+// first plays it (previewSrc): one 0.2-0.4 MB clip instead of all nine (2.6 MB) before the menu.
+const PREVIEWS_AT_BOOT = !isMobile;
+const MENU_VIDEOS = PREVIEWS_AT_BOOT ? [...new Set(Object.values(MONSTERS).map((m) => m.previewVideo).filter(Boolean))].map((f) => VID + f) : [];
 if (REEL_OK) MENU_VIDEOS.push(VID + 'menu_loop.mp4');
 const _bootImgs = [];                         // (held: the decoded copies stay in the memory cache)
 const _bootVideos = new Map();                // 'assets/video/x.mp4' -> blob: URL
@@ -135,7 +138,8 @@ async function bootMedia() {
 }
 /** Plays each card's preview once (muted, under the boot screen) and parks it on its first frame. */
 function warmCardVideos() {
-  const cards = [...document.querySelectorAll('#monsterCards .monster-card')].filter((c) => c.dataset.previewVideo);
+  // (only the clips that are in memory: a phone's arrive with the first card that plays one)
+  const cards = [...document.querySelectorAll('#monsterCards .monster-card')].filter((c) => c.dataset.previewVideo && _bootVideos.has(VID + c.dataset.previewVideo));
   return Promise.all(cards.map((card) => new Promise((resolve) => {
     const v = ensurePreview(card);
     if (!v) { resolve(); return; }
@@ -195,8 +199,11 @@ function playIntro() {
   const wrap = document.createElement('div');
   wrap.id = 'intro-video';
   const v = makeVideo('', { muted: false });
-  // The trailer opens on the studio card, so it doubles as the intro.
-  const lastSource = addSources(v, 'kaiju_havoc_trailer');
+  // The trailer opens on the studio card, so it doubles as the intro. While the intro is only
+  // that card, it plays studio_card*: the trailer's first 3.2 s (its first GOP, stream-copied,
+  // so the same frames and sound) in 0.23 MB. The 44 s trailer file was fetched whole behind
+  // those 3 s (preload=auto: 9.9 MB on desktop, 4.8 MB on phones, measured).
+  const lastSource = addSources(v, INTRO_CARD_ONLY_S ? 'studio_card' : 'kaiju_havoc_trailer');
   const skip = document.createElement('div');
   skip.className = 'iv-skip'; skip.textContent = 'SKIP ▸';
   const snd = document.createElement('button');
@@ -271,6 +278,21 @@ function playIntro() {
 // from the same blob: URL, no network.
 const menuEl = document.getElementById('menu');
 const menuShown = () => !!menuEl && !menuEl.classList.contains('hidden');
+// A card's preview source. Loaded at boot: its blob: URL. On demand (phones): fetched whole the
+// first time the card plays it and kept as a blob: URL like the boot ones (back at the menu after
+// a run it reloads from memory); '' until it is in, and the card shows its portrait meanwhile, as
+// it does until any preview's first frame. A failed fetch streams from the file instead.
+const _previewAsked = new Map();              // path -> true once fetched (or failed)
+function previewSrc(card) {
+  const path = VID + card.dataset.previewVideo;
+  if (PREVIEWS_AT_BOOT || _bootVideos.has(path) || _previewAsked.get(path) === true) return bootVideoURL(path);
+  if (!_previewAsked.has(path)) {
+    _previewAsked.set(path, false);
+    fetchWhole(path + VIDEO_V, () => {}).then((blob) => { _bootVideos.set(path, URL.createObjectURL(blob)); }, () => {})
+      .then(() => { _previewAsked.set(path, true); updateCard(card, card.matches(':hover')); });
+  }
+  return '';
+}
 function ensurePreview(card) {
   let v = card.querySelector('video.card-video');
   if (v || card.dataset.noVideo) return v;
@@ -281,7 +303,8 @@ function ensurePreview(card) {
   v.className = 'card-video';
   v.addEventListener('error', () => { if (!v.getAttribute('src')) return; card.dataset.noVideo = '1'; v.remove(); });
   v.addEventListener('playing', () => v.classList.add('on'));
-  v.src = bootVideoURL(VID + file);
+  const src = previewSrc(card);
+  if (src) v.src = src;
   prev.appendChild(v);
   return v;
 }
@@ -289,8 +312,8 @@ function updateCard(card, hovered) {
   const active = menuShown() && (hovered || card.classList.contains('selected') || card.classList.contains('pad-focus'));
   if (active) {
     const v = ensurePreview(card);
-    if (v && !v.getAttribute('src')) v.src = bootVideoURL(VID + card.dataset.previewVideo);
-    if (v && v.paused) v.play().catch(() => {});
+    if (v && !v.getAttribute('src')) { const src = previewSrc(card); if (src) v.src = src; }
+    if (v && v.paused && v.getAttribute('src')) v.play().catch(() => {});
   } else {
     const v = card.querySelector('video.card-video');
     if (v && !v.paused) v.pause();

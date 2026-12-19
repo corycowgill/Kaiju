@@ -68,11 +68,31 @@ export function loadFlipbook(baseName) {
 // available, so a missing file never breaks an effect.
 const FLIPBOOKS = ['explosion_fireball_8x8', 'smoke_plume_8x8', 'dust_burst_8x8', 'fire_loop_8x8', 'scorch_decal',
   // Grayscale-intensity sheets, tinted per monster with additive blending:
-  'energy_burst_8x8', 'impact_glow_decal', 'arc_strip_1x8',
-  // The kaiju powers' art (tools/build_power_textures.py): a ground mark per element
-  // (RGB its glow, A the stain it leaves) and surface tiles for the matter they throw up
-  ...['cinder', 'rime', 'brine', 'vesp', 'thorn', 'ferr'].map((n) => `power_decal_${n}`),
-  ...['basalt', 'ice', 'amethyst', 'bark', 'iron'].flatMap((n) => [`matter_${n}_color`, `matter_${n}_normal`])];
+  'energy_burst_8x8', 'impact_glow_decal', 'arc_strip_1x8'];
+// The kaiju powers' art (tools/build_power_textures.py): a ground mark per element
+// (power_decal_*: RGB its glow, A the stain it leaves) and surface tiles for the matter they
+// throw up (matter_*_color / _normal). Each kaiju uses two or three of these sixteen sheets, so
+// they are not in the boot set: a kaiju's own load with its model (kaijuPowers.ensurePowerArt,
+// called by kaijuLoader.loadKaijuModel and by the START prewarm for every fighter of the run),
+// which left 2.1 MB of the other kaijus' sheets out of a first run on desktop. One asked for
+// without that (flipTexture) starts loading then, and its effect takes the plain look until
+// it is in, exactly as a sheet that failed to load does.
+const _POWER_SHEET = /^(power_decal_|matter_)/;
+const _sheetAsked = new Map();   // name -> promise, settled once the sheet is in _flipTex (or failed)
+function _askSheet(name) {
+  let p = _sheetAsked.get(name);
+  if (!p) {
+    p = loadFlipbook(name).then((tex) => { _flipTex[name] = tex; })
+      .catch((e) => reportLoadError('Flipbook', name, e instanceof Error ? e : new Error('image load failed'))); // procedural fallback
+    _sheetAsked.set(name, p);
+  }
+  return p;
+}
+/** Load these sheets (power art, by name); resolves once each is in or has failed. */
+export function loadSheets(names) {
+  if (LEGACY_VFX) return Promise.resolve();
+  return Promise.all(names.map(_askSheet));
+}
 const _flipTex = Object.create(null);
 
 // init kicks off the flipbook preloads; tick is still a no-op hook.
@@ -81,10 +101,7 @@ export function init(_scene, renderer = null) {
   installFxBatch(renderer);
   while (_vfxLightPool.length < _MAX_LIGHTS) _acquireLight(_scene);
   if (LEGACY_VFX) return;
-  for (const name of FLIPBOOKS) {
-    loadFlipbook(name).then((tex) => { _flipTex[name] = tex; })
-      .catch((e) => reportLoadError('Flipbook', name, e instanceof Error ? e : new Error('image load failed'))); // procedural fallback
-  }
+  for (const name of FLIPBOOKS) _askSheet(name);
 }
 
 /** Resolves once every flipbook sheet has loaded (or failed). The shader
@@ -93,13 +110,21 @@ export function init(_scene, renderer = null) {
  *  then be first drawn (and its sheet first uploaded) in play. */
 export function flipbooksReady() {
   if (LEGACY_VFX || !initialized) return Promise.resolve();
-  return Promise.all(FLIPBOOKS.map((name) => loadFlipbook(name).then((tex) => { _flipTex[name] = tex; }, () => null)));
+  // (the boot set, and every power sheet asked for so far)
+  for (const name of FLIPBOOKS) _askSheet(name);
+  return Promise.all([..._sheetAsked.values()]);
 }
 
 /** Every effect texture loaded so far (flipbook sheets, the noise texture),
  *  for uploading behind the loading screen instead of on first use. */
 /** A loaded flipbook sheet by name (null until it has loaded). */
-export function flipTexture(name) { return _flipTex[name] || null; }
+export function flipTexture(name, lazy = true) {
+  const tex = _flipTex[name];
+  if (tex) return tex;
+  // (a power sheet nobody loaded ahead: on its way now, for the next time; lazy false: only asking)
+  if (lazy && initialized && !LEGACY_VFX && _POWER_SHEET.test(name)) _askSheet(name);
+  return null;
+}
 /** A ground scorch decal (pooled; fades over 30 s). */
 export function placeScorch(world, pos, radius) { _placeScorch(world, pos, radius); }
 export function effectTextures() {

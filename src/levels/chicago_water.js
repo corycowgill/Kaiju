@@ -206,6 +206,14 @@ export function makeWaterMaterial(field, opts = {}) {
     uSunCol: { value: new THREE.Color(0xfff3e2) },
     uWaveAmp: { value: 0.25 },
     uGrid: { value: new THREE.Vector3(0, 0, 0) },
+    // Dusk / night water (off at 0, 0: Chicago's noon lake). uDusk: xy the
+    // bearing of the afterglow where the look layer gives no sun, z how
+    // strongly wave faces turned to it catch uDuskCol, w the strength of the
+    // city lights (uNeonA / uNeonB) glittering on the water along the shores
+    uDusk: { value: new THREE.Vector4(-0.7, 0.7, 0, 0) },
+    uDuskCol: { value: new THREE.Color(0x000000) },
+    uNeonA: { value: new THREE.Color(0x000000) },
+    uNeonB: { value: new THREE.Color(0x000000) },
     // Kaiju interaction (waterFX): ripple / surge sources, the wake, its trail
     uRings: { value: Array.from({ length: NRING }, () => new THREE.Vector4(0, 0, -1e4, 0)) },
     uWake: { value: new THREE.Vector4(0, 0, 1, 0) },
@@ -237,8 +245,11 @@ export function makeWaterMaterial(field, opts = {}) {
       uniform float uTime, uWaveAmp, uSwellOn;
       ${SWELL_GLSL}
       uniform vec3 uDeep, uMid, uShallow, uShore, uRiver, uRiverEdge, uSky, uSunDir, uSunCol;
-      float wShore, wPool, wFoam, wRiver;
+      float wShore, wPool, wFoam, wRiver, wHgt;
       vec3 wN;
+      vec2 wRaw;
+      uniform vec4 uDusk;
+      uniform vec3 uDuskCol, uNeonA, uNeonB;
       vec2 wFxSlope;
       uniform vec4 uRings[${NRING}];
       uniform vec4 uWake;
@@ -341,8 +352,11 @@ export function makeWaterMaterial(field, opts = {}) {
       // Wave normal: two scrolling octaves of the tileable map, world space
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         {
-          vec2 s1 = texture2D(uWave, vWXZ * 0.048 + vec2(uTime * 0.010, uTime * 0.006)).rg * 2.0 - 1.0;
-          vec2 s2 = texture2D(uWave, vWXZ * 0.115 + vec2(-uTime * 0.017, uTime * 0.013)).rg * 2.0 - 1.0;
+          vec4 t1 = texture2D(uWave, vWXZ * 0.048 + vec2(uTime * 0.010, uTime * 0.006));
+          vec4 t2 = texture2D(uWave, vWXZ * 0.115 + vec2(-uTime * 0.017, uTime * 0.013));
+          vec2 s1 = t1.rg * 2.0 - 1.0, s2 = t2.rg * 2.0 - 1.0;
+          wRaw = s1 * 0.6 + s2 * 0.4;
+          wHgt = t1.a * 0.6 + t2.a * 0.4;
           // Calmer near walls (harbours sit behind breakwaters) and on the river
           float calm = mix(1.0, 0.45, wPool) * (1.0 - wFoam * 0.6) * mix(0.55, 1.0, smoothstep(8.0, 60.0, wShore)) * mix(1.0, 0.55, wRiver);
           vec2 sl = (s1 * 0.6 + s2 * 0.4) * uWaveAmp * calm + wFxSlope;
@@ -382,10 +396,37 @@ export function makeWaterMaterial(field, opts = {}) {
             float g = pow(max(dot(R, uSunDir), 0.0), 380.0);
             outgoingLight += uSunCol * g * 0.20 * (1.0 - wFoam);
           }
+          if (uDusk.z + uDusk.w > 0.0) {
+            // Dusk water, readable from the high chase camera where the sky
+            // fresnel is near nothing: wave faces turned to the afterglow
+            // catch its colour and the far faces and troughs fall darker,
+            // calmer in the lee of the piers like the normals
+            vec2 gl = uDusk.xy;
+            #ifdef USE_FOG
+              if (lookOn) gl = uLook[1].xy;
+            #endif
+            float open = mix(0.5, 1.0, smoothstep(6.0, 50.0, wShore)) * mix(1.0, 0.4, wRiver) * (1.0 - wPool);
+            float face = -dot(wRaw, gl) * 2.2;
+            float still = 1.0 - wFoam;
+            outgoingLight *= 1.0 + uDusk.z * open * (clamp(face, -0.45, 0.0) + (wHgt - 0.5) * 0.5);
+            outgoingLight += uDuskCol * (uDusk.z * open * still * (smoothstep(0.08, 0.75, face) * 0.55 + smoothstep(0.66, 0.9, wHgt) * 0.22));
+            if (uDusk.w > 0.0) {
+              // The waterfront's windows and signs: a band of broken glitter
+              // along every shore, its colour drifting from one stretch of
+              // quay to the next, wobbling with the waves
+              float prox = exp(-wShore / 15.0) * (1.0 - wPool) * (1.0 - 0.6 * wRiver);
+              if (prox > 0.02) {
+                float pick = texture2D(uWave, vWXZ * 0.0065).a;
+                float gt = texture2D(uWave, (vWXZ + wRaw * 5.0) * vec2(0.19, 0.23) + vec2(uTime * 0.03, -uTime * 0.022)).a;
+                vec3 nc = mix(uNeonA, uNeonB, smoothstep(0.38, 0.62, pick));
+                outgoingLight += nc * (uDusk.w * prox * still * (0.22 + 1.25 * smoothstep(0.52, 0.86, gt)));
+              }
+            }
+          }
         }
         #include <opaque_fragment>`);
   };
-  mat.customProgramCacheKey = () => 'chi-water-lakefront-v3';
+  mat.customProgramCacheKey = () => 'chi-water-lakefront-v4';
   return mat;
 }
 

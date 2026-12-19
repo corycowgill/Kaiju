@@ -306,6 +306,7 @@ const TOUCH_HOW = [
   ['sprint', 'SPRINT', (t) => t.run === 'hold' ? 'HOLD RUN' : 'TAP RUN'],
   ['melee', 'SMASH', () => 'HOLD SMASH'],
   ['stomp', 'STOMP', () => 'POWER ARC'],
+  ['grab', 'GRAB / THROW', () => 'BUTTON APPEARS IN REACH'],
   ['beam', 'POWER 1 · BEAM', () => 'POWER ARC'],
   ['roar', 'POWER 2 · ROAR', () => 'POWER ARC'],
   ['charge', 'POWER 3 · CHARGE', () => 'POWER ARC'],

@@ -557,7 +557,7 @@ export function buildTokyo(scene, world, opts, K) {
     const waterMat = makeWaterMaterial(field);
     for (const wm of waterMeshes) wm.material = waterMat;
     const WU = waterUniforms(waterMat);
-    tokyoWater(WU); // (tokyo-design's Sound colours)
+    tokyoWater(WU, lite); // (the bay at dusk: colours, afterglow on the waves, the waterfront's lights)
     animators.push({ update(dt, time) { WU.uTime.value = time; } });
     waterSplash = splashPool(scene, lite ? 200 : 600, lite ? 12 : 32);
     animators.push(waterSplash);

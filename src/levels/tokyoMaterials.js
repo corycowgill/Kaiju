@@ -51,11 +51,17 @@ export function tokyoFacade(material, file) {
 export function tickTokyoMaterials(time) { tickChicagoMaterials(time); }
 /** Park / street tree factory: (x, z, scale, kind) => Object3D (tokyoLandscape.js: scale 0.8 = true size). */
 export function createTokyoTrees(K, lite = false, glb = true) { return createTrees(K, lite, glb); }
-/** Tokyo water colours on the shared water material's uniforms: the bay and the moats at dusk, dark slate blue catching the sky. */
-export function tokyoWater(WU) {
-  WU.uDeep.value.setHex(0x161e34); WU.uMid.value.setHex(0x20294a);
-  WU.uShallow.value.setHex(0x2e3a5c); WU.uShore.value.setHex(0x3e4868);
+/** Tokyo water on the shared water material's uniforms: the bay and the moats at dusk. Deep indigo channels shelving to
+ *  slate blue at the quays, wave faces catching the afterglow, and the waterfront's lights glittering along the shores
+ *  (lite: the phone and low tiers keep the wave shading and drop the glitter's extra texture reads). */
+export function tokyoWater(WU, lite = false) {
+  WU.uDeep.value.setHex(0x121a38); WU.uMid.value.setHex(0x1f2c54);
+  WU.uShallow.value.setHex(0x30446e); WU.uShore.value.setHex(0x465a84);
   WU.uRiver.value.setHex(0x141a2a); WU.uRiverEdge.value.setHex(0x1e2638);
   WU.uSky.value.setHex(0x6a70a8);
-  WU.uWaveAmp.value = 0.24;
+  WU.uWaveAmp.value = 0.3;
+  WU.uDusk.value.set(-0.75, -0.66, 0.6, lite ? 0 : 1.0);
+  WU.uDuskCol.value.setHex(0xc8846c).multiplyScalar(0.36);
+  WU.uNeonA.value.setHex(0xffb060).multiplyScalar(0.3);
+  WU.uNeonB.value.setHex(0xff5aa8).multiplyScalar(0.26);
 }

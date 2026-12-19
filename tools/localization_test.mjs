@@ -22,6 +22,7 @@ test('profile-bound languages persist and old-profile writes stay isolated after
 test('live switching keeps English source, placeholders, names and key bindings intact',()=>{
  const l=createLocalization({storage:storage()});let calls=0;const off=l.subscribe(()=>calls++);
  l.setLanguage('es');const title=l.t('PLAYER PROFILES');assert.equal(title,'PERFILES DE JUGADOR');assert.equal(l.t('WASD MOVE · SPACE STOMP'),'WASD MOVER · SPACE PISOTÓN');assert.equal(l.t('SMASH 5 BUILDINGS'),'APLASTA 5 EDIFICIOS');
+ assert.equal(l.t('GRAB / THROW'),'AGARRAR / LANZAR');assert.equal(l.t('CRASH LANDING'),'ATERRIZAJE FORZOSO');assert.equal(l.t('RUBBLE'),'ESCOMBROS');
  assert.equal(l.t('{player}’s career',{player:'Gold 🦖'}),'Carrera de Gold 🦖');assert.equal(l.t('P2 · CONTROLLER 3'),'P2 · MANDO 3');
  l.setLanguage('ja');assert.equal(l.t(title),'プレイヤープロフィール');assert.equal(l.t('WAVE 3'),'ウェーブ 3');l.setLanguage('en');assert.equal(l.t(title),'PLAYER PROFILES');assert.equal(calls,3);off();
 });

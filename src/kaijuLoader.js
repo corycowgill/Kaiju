@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { cachedFetch, normalizeGLTFMaterials, withParseSlot, reportLoadError } from './assetCache.js';
 import { MONSTERS } from './monsters.js';
+import { ensurePowerArt } from './kaijuPowers.js';
 
 /** Fetch a GLB via the asset cache, then parse it with GLTFLoader. */
 function _cachedGLB(loader, url) {
@@ -124,7 +125,10 @@ export async function loadKaijuModel(monsterKey, onProgress) {
   const totalSteps = 1;
 
   if (onProgress) onProgress(0, totalSteps, 'Loading model');
+  // (the sheets its powers draw with come with the model: vfx.js no longer loads every kaiju's at boot)
+  const art = ensurePowerArt(MONSTERS[monsterKey].variant);
   const gltf = await _cachedGLB(loader, file);
+  await art; // (never rejects: a failed sheet is reported and its effects take the plain look)
   const root = gltf.scene;
   root.name = 'kaiju';
   if (onProgress) onProgress(1, totalSteps, 'Model loaded');
@@ -226,7 +230,31 @@ export async function loadKaijuModel(monsterKey, onProgress) {
     oneShot = null;
   }
 
+  // A looping clip mixed over the current one at a part weight (overlay()), e.g. the
+  // shuffle of the feet under a turn on the spot. Any clip that starts ends it.
+  let overlayAction = null;
+  function _endOverlay(keep) {
+    if (overlayAction && overlayAction !== keep && overlayAction !== currentAction) overlayAction.stop();
+    overlayAction = null;
+  }
+  /** Mix a looping clip over whatever is playing at weight (0..1; 0 = take it off). The
+   *  mixer normalises, so 0.5 over an idle at 1 is a third of the pose. Does nothing during
+   *  a one-shot, under the locomotion lock, or for the clip that is already the current one. */
+  function overlay(name, weight, timeScale = 1) {
+    const action = actions[name];
+    if (!action || !(weight > 0) || oneShot || locoLocked || action === currentAction) { _endOverlay(); return false; }
+    if (overlayAction !== action) {
+      if (action.isRunning()) return false; // (still fading out of its own turn as the current clip)
+      _endOverlay();
+      action.reset().play();
+      overlayAction = action;
+    }
+    action.setEffectiveWeight(weight).setEffectiveTimeScale(timeScale);
+    return true;
+  }
+
   function _start(action, name, fadeTime, timeScale) {
+    _endOverlay(action);
     if (currentAction === action) {
       // Restarting the clip that is already up: it cannot crossfade with itself
       action.reset().setEffectiveTimeScale(timeScale).setEffectiveWeight(1).play();
@@ -342,6 +370,7 @@ export async function loadKaijuModel(monsterKey, onProgress) {
     locoLocked = false;
     wanted = 'idle';
     mixer.stopAllAction();
+    overlayAction = null;
     mixer.timeScale = 1; // a death topple freezes the mixer
     currentAction = null;
     currentName = '';
@@ -362,7 +391,7 @@ export async function loadKaijuModel(monsterKey, onProgress) {
   return {
     root, mixer, animations, actions, head, tail, melee,
     play, playOnce, resetAnim,
-    key: monsterKey, rest, loop, addClip,
+    key: monsterKey, rest, loop, addClip, overlay,
     lockLoco(on) { locoLocked = !!on; },
     get currentName() { return currentName; },
     get currentAction() { return currentAction; },

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSettings, settingDefaults, SETTINGS, SETTINGS_KEY, SETTING_TABS, formatSetting, settingDef } from '../src/settings.js';
 import { PROFILE_SAVE_KEYS, createPlayerProfiles } from '../src/playerProfiles.js';
+import { createLocalization, LANGUAGES } from '../src/i18n.js';
 const storage = () => { const v = new Map(); return { getItem: (k) => v.get(k) ?? null, setItem: (k, x) => v.set(k, String(x)), removeItem: (k) => v.delete(k) }; };
 
 test('schema: every row has a tab, legal defaults and a description', () => {
@@ -30,6 +31,8 @@ test('set, step, snapping, validation and change events', () => {
   s.step('fov', 1); assert.equal(s.get('fov'), 75);
   s.step('shake', -1); assert.equal(s.get('shake'), 0.5);
   s.step('invertY', 1); assert.equal(s.get('invertY'), true);
+  assert.equal(s.get('camDist'), 'default'); s.step('camDist', 1); assert.equal(s.get('camDist'), 'far'); s.step('camDist', 1); assert.equal(s.get('camDist'), 'far');
+  s.step('camDist', -1); s.step('camDist', -1); assert.equal(s.get('camDist'), 'near'); assert.equal(s.set('camDist', 'orbit'), false);
   s.step('mouseSens', 1); assert.equal(s.get('mouseSens'), 1.1);
   for (let i = 0; i < 40; i++) s.step('mouseSens', 1);
   assert.equal(s.get('mouseSens'), 2.5);
@@ -60,4 +63,13 @@ test('formatting', () => {
   assert.equal(formatSetting(settingDef('mouseSens'), 1.3), '1.3x');
   assert.equal(formatSetting(settingDef('shake'), 0), 'OFF');
   assert.equal(formatSetting(settingDef('invertY'), true), 'ON');
+});
+
+test('camera distance: the row, its choices and its help line are translated in every language', () => {
+  const s = settingDef('camDist'), l = createLocalization({ storage: storage() });
+  assert.deepEqual(s.values.map(([v]) => v), ['near', 'default', 'far']);
+  for (const { code } of LANGUAGES) if (code !== 'en') {
+    l.setLanguage(code);
+    for (const text of [s.name, s.desc, ...s.values.map(([, label]) => label)]) assert.notEqual(l.t(text), text, `${code}: ${text}`);
+  }
 });

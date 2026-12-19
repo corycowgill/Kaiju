@@ -1,6 +1,7 @@
-// Chicago harbors: Monroe Harbor's mooring field (OSM mooring cans) and
-// DuSable Harbor's slips, filled with boats instanced per part (one draw per
-// part for the whole harbour), plus a few boats under sail out on the lake.
+// Chicago harbors: Monroe Harbor's mooring cans (OSM) taken in a handful of
+// mooring fields with open fairways between them, and DuSable Harbor's slips
+// filled dock by dock, each boat its own size, instanced per
+// part (one draw per part per kind), plus a few boats under way on the lake.
 // Boats in the kaiju's path are smashed: the instance tips over and sinks
 // with a splash, like a car. Geometry: assets/levels/chicago_millennium.json
 // (cartographer: harbors.monroe.moorings, harbors.dusable.slipFingers).
@@ -8,6 +9,22 @@ import * as THREE from 'three';
 
 const SAIL_SCALE = 1.5; // boats at 1.5x true size, like the rest of the street furniture
 const WIND_RY = -2.356; // August SW wind: local +X (the bow) points south-west
+
+// The mooring fields inside the Monroe breakwater: [x, z, radius x, radius z,
+// how full]. Cans outside every field stay empty (the fairways to the harbour
+// mouth and the yacht club docks, and open water round the kaiju's spawn).
+const FIELDS = [
+  [156, -161, 13, 13, 0.9],  // the north basin by the Columbia Yacht Club
+  [101, -129, 24, 11, 0.85], // off the Chicago Yacht Club
+  [143, -104, 21, 12, 0.8],
+  [94, -74, 16, 15, 0.8],
+  [142, -52, 19, 11, 0.75],
+  [100, -26, 17, 7, 0.7],    // the south end of the field
+];
+// Size range per kind, as a factor on the model's own length
+const SIZES = { sail: [0.72, 1.2], boat_cruiser_sail: [0.8, 1.3], boat_motor_yacht: [0.75, 1.4], boat_center_console: [0.8, 1.2] };
+/** Seeded, so the harbour is the same every run */
+function _rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 /** Template parts of a boat GLB, centred, hull bottom at y 0, bow along +X
  *  (bowZ: a model built bow +Z is turned a quarter first). */
@@ -28,29 +45,45 @@ function _parts(tpl, scale, bowZ = false) {
  */
 export function buildHarbor(H, ctx) {
   const { K, scene, lite, spawn, animators, S } = ctx;
-  const rnd = Math.random;
+  const rnd = _rng(0x4d6f6e72);
   const spots = [];
-  // Monroe: the mooring cans, ~95% taken, none within 12u of the kaiju spawn
-  // (it starts in open water and wades west through the field, smashing boats)
-  const cap = lite ? 150 : 420;
+  // Monroe: only the cans inside a mooring field, fuller at its middle and
+  // thinning toward its edge, one row in each field left open as a lane; none
+  // within 12u of the kaiju spawn (it starts in open water and wades west)
+  const cap = lite ? 80 : 150;
+  const fields = FIELDS.map(([x, z, rx, rz, fill]) => ({ x, z, rx, rz, fill, swing: (rnd() - 0.5) * 0.5, lane: z + (rnd() - 0.5) * rz * 0.7, sail: 0.55 + rnd() * 0.35 }));
   for (const [x, z] of H.monroe?.moorings?.points || []) {
-    if (rnd() > 0.95) continue;
     if (spawn && Math.hypot(x - spawn.x, z - spawn.z) < 12) continue;
-    spots.push({ x, z, ry: WIND_RY + (rnd() - 0.5) * 0.87, kind: rnd() < 0.75 ? 'sail' : 'power' });
+    let f = null, e = 1;
+    for (const g of fields) { const d = Math.hypot((x - g.x) / g.rx, (z - g.z) / g.rz); if (d < e) { e = d; f = g; } }
+    if (!f || Math.abs(z - f.lane) < 2.2) continue;
+    if (rnd() > f.fill * (e < 0.6 ? 1 : 1 - (e - 0.6) * 1.6)) continue;
+    // Boats on a can swing to the wind, each field a little differently; a few lie across it
+    const ry = WIND_RY + f.swing + (rnd() - 0.5) * 0.7 + (rnd() < 0.1 ? (rnd() - 0.5) * 2.4 : 0);
+    spots.push({ x: x + (rnd() - 0.5) * 1.6, z: z + (rnd() - 0.5) * 1.6, ry, kind: rnd() < f.sail ? 'sail' : 'power' });
   }
-  // DuSable: a boat bow-in beside each slip finger (toward its dock)
+  // DuSable: a boat bow-in beside a slip finger (toward its dock); every dock
+  // has its own share of slips taken, in runs with empty slips between
   const docks = (H.dusable?.docks || []).map((d) => d.points);
   const distToDocks = (x, z) => Math.min(...docks.map((p) => _distLine(x, z, p)));
+  const nearestDock = (x, z) => { let bi = 0, bd = Infinity; docks.forEach((p, i) => { const d = _distLine(x, z, p); if (d < bd) { bd = d; bi = i; } }); return bi; };
+  const dockFill = docks.map(() => 0.25 + rnd() * 0.5);
+  let run = 0;
   for (const f of H.dusable?.slipFingers || []) {
-    if (rnd() > 0.95 || f.points.length < 2) continue;
+    if (f.points.length < 2) continue;
     const [a, b] = [f.points[0], f.points[f.points.length - 1]];
+    const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+    // (runs: the slip after a taken one is likelier taken, after an empty one likelier empty)
+    const p = (docks.length ? dockFill[nearestDock(mx, mz)] : 0.5) + (run > 0 ? 0.22 : -0.15);
+    if (rnd() > p) { run = 0; continue; }
+    run++;
     const [dockEnd, outEnd] = distToDocks(a[0], a[1]) < distToDocks(b[0], b[1]) ? [a, b] : [b, a];
     const dx = dockEnd[0] - outEnd[0], dz = dockEnd[1] - outEnd[1], l = Math.hypot(dx, dz) || 1;
-    // Beside the finger (half a slip), middle of its length, bow toward the dock
+    // Beside the finger (half a slip), middle of its length, bow toward the dock (a few backed in)
     const side = 0.55;
-    spots.push({ x: (a[0] + b[0]) / 2 - dz / l * side, z: (a[1] + b[1]) / 2 + dx / l * side, ry: Math.atan2(-dz, dx), kind: rnd() < 0.35 ? 'sail' : 'power', slip: true });
+    spots.push({ x: mx - dz / l * side, z: mz + dx / l * side, ry: Math.atan2(-dz, dx) + (rnd() < 0.2 ? Math.PI : 0) + (rnd() - 0.5) * 0.06, kind: rnd() < 0.3 ? 'sail' : 'power', slip: true });
   }
-  // Keep the cap: drop at random, slips last
+  // Keep the cap: drop at random
   while (spots.length > cap) spots.splice(Math.floor(rnd() * spots.length), 1);
 
   K.onTemplatesReady((sc, get) => {
@@ -85,9 +118,13 @@ export function buildHarbor(H, ctx) {
       if (!byKind.has(k)) byKind.set(k, []);
       byKind.get(k).push(sp);
     }
-    const sink = sinkOf.sail;
     const all = [];
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1);
+    const sv = new THREE.Vector3();
+    // Its own length (skewed to the small end of the kind's range; slips hold
+    // the bigger boats); the keel depth scales with the boat. No per-boat tint:
+    // instanceColor would add a lit program per boat material (smoke budget)
+    const sizeOf = (k, slip) => { const [a, b] = SIZES[k] || [0.8, 1.2], r = rnd(); return a + (b - a) * (slip ? 0.25 + 0.75 * r : r * r * 0.4 + r * 0.6); };
     // Near / far: every boat kind has a full-detail InstancedMesh set and an
     // LOD1 set (the ~300-tri twins). Boats within NEAR_R of the camera are
     // packed into the near set's first slots and the rest into the far set
@@ -111,7 +148,8 @@ export function buildHarbor(H, ctx) {
       const group = [];
       list.forEach((sp) => {
         q.setFromAxisAngle(up, sp.ry);
-        const base = new THREE.Matrix4().compose(new THREE.Vector3(sp.x, sinkOf[k], sp.z), q, one);
+        const s = sizeOf(k, sp.slip);
+        const base = new THREE.Matrix4().compose(new THREE.Vector3(sp.x, 0.2 - (0.2 - sinkOf[k]) * s, sp.z), q, sv.set(s, s, s));
         const b = { sp, ims, base, cur: base.clone(), alive: true, sinkT: -1, near: false, slot: 0 };
         all.push(b); group.push(b);
       });
@@ -194,21 +232,35 @@ export function buildHarbor(H, ctx) {
       },
     });
 
-    // A few boats under sail out on the lake, east of the breakwaters
-    const n = lite ? 2 : 5, parts = kinds.sail;
-    const sailing = parts.map((p) => { const im = new THREE.InstancedMesh(p.geom, p.mat, n); im.castShadow = false; im.frustumCulled = false; scene.add(im); return { im, p }; });
-    const paths = Array.from({ length: n }, (_, i) => ({ cx: 230 + i * 28, cz: -220 + i * 95, r: 24 + rnd() * 30, w: (0.025 + rnd() * 0.02) * (i % 2 ? 1 : -1), a: rnd() * 6.28 }));
+    // A few boats under way out on the lake, east of the breakwaters: sloops
+    // heeling on long slow loops, motor boats on wider, faster ones
+    const n = lite ? 3 : 7;
+    const under = Array.from({ length: n }, (_, i) => {
+      const power = i % 3 === 2, k = power ? (kinds.boat_motor_yacht ? 'boat_motor_yacht' : 'sail') : (i % 2 && kinds.boat_cruiser_sail ? 'boat_cruiser_sail' : 'sail');
+      const s = sizeOf(k, true);
+      return { k, s, y: 0.2 - (0.2 - sinkOf[k]) * s, heel: /sail/.test(k) ? 0.12 : 0.02, cx: 215 + rnd() * 110, cz: -260 + i * (420 / n) + rnd() * 30, r: (power ? 45 : 22) + rnd() * 30, w: (power ? 0.05 : 0.025) * (0.8 + rnd() * 0.6) * (rnd() < 0.5 ? 1 : -1), a: rnd() * 6.28 };
+    });
+    const sailing = new Map();
+    for (const u of under) {
+      if (!sailing.has(u.k)) sailing.set(u.k, { list: [], ims: null });
+      sailing.get(u.k).list.push(u);
+    }
+    for (const [k, g] of sailing) {
+      g.ims = kinds[k].map((p) => { const im = new THREE.InstancedMesh(p.geom, p.mat, g.list.length); im.castShadow = false; im.frustumCulled = false; scene.add(im); return { im, p }; });
+    }
     animators.push({
       update(dt) {
-        paths.forEach((pa, i) => {
-          pa.a += pa.w * dt * 3;
-          const x = pa.cx + Math.cos(pa.a) * pa.r, z = pa.cz + Math.sin(pa.a) * pa.r;
-          // Bow (+X) along the direction of travel, heeled a little to leeward
-          q.setFromAxisAngle(up, Math.atan2(-Math.cos(pa.a) * Math.sign(pa.w), -Math.sin(pa.a) * Math.sign(pa.w)));
-          const base = new THREE.Matrix4().compose(new THREE.Vector3(x, sink, z), q, one).multiply(tilt.makeRotationX(0.12));
-          for (const { im, p } of sailing) im.setMatrixAt(i, m.multiplyMatrices(base, p.m));
-        });
-        for (const { im } of sailing) im.instanceMatrix.needsUpdate = true;
+        for (const g of sailing.values()) {
+          g.list.forEach((pa, i) => {
+            pa.a += pa.w * dt * 3;
+            const x = pa.cx + Math.cos(pa.a) * pa.r, z = pa.cz + Math.sin(pa.a) * pa.r;
+            // Bow (+X) along the direction of travel, a sloop heeled a little to leeward
+            q.setFromAxisAngle(up, Math.atan2(-Math.cos(pa.a) * Math.sign(pa.w), -Math.sin(pa.a) * Math.sign(pa.w)));
+            const base = new THREE.Matrix4().compose(new THREE.Vector3(x, pa.y, z), q, sv.set(pa.s, pa.s, pa.s)).multiply(tilt.makeRotationX(pa.heel));
+            for (const { im, p } of g.ims) im.setMatrixAt(i, m.multiplyMatrices(base, p.m));
+          });
+          for (const { im } of g.ims) im.instanceMatrix.needsUpdate = true;
+        }
       },
     });
   });

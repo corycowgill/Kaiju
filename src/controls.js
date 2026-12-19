@@ -21,11 +21,12 @@ export const ACTIONS = Object.freeze([
   { id: 'sprint', name: 'SPRINT', short: 'SPRINT', group: 'MOVEMENT', kb: ['ShiftLeft', 'ShiftRight'], pad: [4, 6] },
   { id: 'melee', name: 'SMASH', short: 'SMASH', group: 'COMBAT', kb: ['Mouse0', null], pad: [0, null] },
   { id: 'stomp', name: 'STOMP', short: 'STOMP', group: 'COMBAT', kb: ['Space', null], pad: [5, null] },
+  // (Havoc: pick up a tank, a car or rubble and throw it, grabThrow.js; a duel: grapple the rival)
+  { id: 'grab', name: 'GRAB / THROW', short: 'GRAB', group: 'COMBAT', kb: ['KeyE', null], pad: [12, 11] },
   { id: 'beam', name: 'POWER 1 · BEAM', short: 'BEAM', group: 'POWERS', kb: ['Digit1', null], pad: [2, null] },
   { id: 'roar', name: 'POWER 2 · ROAR', short: 'ROAR', group: 'POWERS', kb: ['Digit2', null], pad: [1, null] },
   { id: 'charge', name: 'POWER 3 · CHARGE', short: 'CHARGE', group: 'POWERS', kb: ['Digit3', null], pad: [3, null] },
   { id: 'ult', name: 'ULTIMATE', short: 'ULT', group: 'POWERS', kb: ['KeyQ', null], pad: [7, null] },
-  { id: 'grab', name: 'GRAPPLE', short: 'GRAB', group: 'DUEL', kb: ['KeyE', null], pad: [12, null] },
   { id: 'kick', name: 'KICK', short: 'KICK', group: 'DUEL', kb: ['KeyF', null], pad: [13, null] },
 ]);
 const BY_ID = new Map(ACTIONS.map((a) => [a.id, a]));

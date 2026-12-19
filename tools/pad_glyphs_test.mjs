@@ -19,6 +19,10 @@ test('button names follow the family', () => {
   assert.equal(padName('RT'), 'R2');
   setPadFamily('switch');
   assert.equal(padName('A'), 'B');
+  // GRAB / THROW's default buttons (d-pad up, the right stick's click) have a name on every pad
+  assert.equal(padName(11), 'RS'); assert.equal(padName('DU'), 'D↑');
+  setPadFamily('ps');
+  assert.equal(padName(11), 'R3'); assert.equal(padName(12), 'D↑');
   setPadFamily('xbox');
   assert.equal(padName('START'), 'MENU');
 });

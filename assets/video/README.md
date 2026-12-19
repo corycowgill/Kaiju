@@ -8,6 +8,7 @@ battle clips).
 | File | Length | Use |
 |---|---|---|
 | `kaiju_havoc_trailer.mp4` / `_480p.mp4` / `.webm` | 44.2 s | On-load intro + trailer modal |
+| `studio_card.mp4` / `_480p.mp4` / `.webm` | 3.2 s | The on-load intro while it is only the studio card (intro.js `INTRO_CARD_ONLY_S`): the trailer's first GOP, cut without re-encoding (`ffmpeg -i kaiju_havoc_trailer.mp4 -t 3.2 -c copy -movflags +faststart studio_card.mp4`; re-cut if the trailer's opening changes) |
 | `battle_gorrak.mp4` / `_480p.mp4` | 10.0 s | Gorrak: evacuation, military, ATOMIC BREATH to mushroom cloud |
 | `battle_tridon.mp4` / `_480p.mp4` | 10.0 s | Tridon: station evacuation, helicopters and tanks, VOLT BEAM and lightning over Tokyo Tower |
 | `battle_mechra.mp4` / `_480p.mp4` | 10.0 s | Mechra: police-directed evacuation, tanks and jets, MISSILE BARRAGE into PLASMA CANNON |
