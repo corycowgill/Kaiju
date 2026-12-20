@@ -1800,6 +1800,11 @@ await step('rampage', async () => {
       // Blows at the foot, from one side: it comes down for less than its health, and its pieces land and lie still
       const u = pool[0];
       show(u);
+      // (how it came down, and what its pieces met in the air, are the game's to reward: the hooks are called)
+      const styles = [];
+      let flown = 0;
+      world.onStructStyle = (kind) => { styles.push(kind); };
+      world.onChunkFly = (b, x, y, z, r, speed, mass) => { if (b && Number.isFinite(x + y + z + r + speed + mass)) flown++; else flown = -1e9; };
       let blows = 0, spent = 0;
       const per = u.maxHp * 0.07;
       for (; blows < 40 && !u.destroyed; blows++) {
@@ -1818,6 +1823,31 @@ await step('rampage', async () => {
       if (!most) fail('structure: the tower came down without a single piece');
       if (end.engine !== (device === 'desktop' ? 'rapier' : 'simple')) fail(`structure: the pieces fell by '${end.engine}' on ${device}`);
       if (end.moving > Math.max(4, end.pieces * 0.1)) fail(`structure: ${end.moving} of ${end.pieces} pieces still moving 20 s on: ${JSON.stringify(city.getStructMoving(world.time).slice(0, 6))}`);
+      if (device === 'desktop' && !(flown > 0)) fail(`structure: the tower's pieces were never reported in the air (${flown})`);
+      // A piece of it, picked up: it follows the handle it is given, and is a body again when the handle is let go
+      const pc = city.nearestPiece(u.x, u.z, 400);
+      if (pc) {
+        const root = pc.take(), s0 = city.getStructStats();
+        if (!root || s0.held !== 1) fail(`structure: a piece taken in hand is not held (${s0.held})`);
+        else {
+          scene.add(root);
+          runFor(0.1);
+          // (where every piece is drawn now; then the handle goes up 25 u, and the piece on it must have gone up with it)
+          const y0 = new Map();
+          for (const o of scene.children) if (o.userData.structId > 1) y0.set(o, o.matrix.elements[13]);
+          root.position.y += 25;
+          runFor(0.2);
+          const lifted = scene.children.some((o) => y0.has(o) && Math.abs(o.matrix.elements[13] - y0.get(o) - 25) < 0.5);
+          if (!lifted) fail('structure: the piece in hand did not follow its handle');
+          if (city.nearestPiece(root.position.x, root.position.z, 2) && city.getStructStats().held !== 1) fail('structure: the held piece was let go while its handle was in the scene');
+          scene.remove(root);
+          runFor(3);
+          if (city.getStructStats().held) fail('structure: a piece is still held after its handle left the scene');
+          if (finite()) fail('structure: a thrown piece with a matrix that is not finite');
+        }
+      } else if (device === 'desktop' && end.resting > 4) fail('structure: no piece of the fallen tower can be picked up');
+      delete world.onStructStyle; delete world.onChunkFly;
+      summary += `styles [${[...new Set(styles)].join(' ')}], ${flown} flying pieces reported${pc ? ', a piece picked up and let go' : ''}; `;
       summary += `undermined ${u.h.toFixed(0)} u tower down after ${blows} blows (${(spent / u.maxHp * 100).toFixed(0)} % of its health), ${most} pieces at most, ${end.resting} lying (${end.engine}${engine ? '' : ', engine not loaded'}); `;
       // A low building: a blow kicks it apart (pieces, the foot of its walls left); a foot coming down on one crushes it as ever
       const lows = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && !b.fest && !b.isFence && !b._st && !b.landmarkId && b.h >= 2.8 && b.h < 4.8 && b._glbSlots?.length && b._glbSlots.filter((sl) => !sl.im.userData.lodFar).length <= 3);

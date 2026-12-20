@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.30.6** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.30.7** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -355,6 +355,17 @@ building is whole, 2.7 times over.
   turning, and land in the street as what they are, a corner or a bay of three floors. With
   them fly broken masonry in the building's stone, shards of floor slab and lengths of steel.
   The kaiju shoulders aside what lies in its way.
+- **Breaking it well is rewarded.** How a building came down is said and scored
+  (`world.onStructStyle`): **UNDERMINED** when it gives out with a quarter of its health or more
+  to spare because its foot was cut (worth more the more it had left), **TIMBER!** when a fifth of
+  a tower or more lands on its side, **PANCAKED** when its top goes down through three of its own
+  floors, **DOMINO** when a piece of it brings down another building. Each feeds the combo.
+- **Its pieces are weapons.** A piece in the air (knocked out of a wall, coming down with a
+  tower, thrown) hits the units it meets as hard as it is heavy and fast (`world.onChunkFly`): a
+  helicopter caught by a falling slab is **SWATTED**. And GRAB picks up the pieces themselves: a
+  piece of a building lying where it fell is taken before a boulder out of a heap, carried and
+  thrown as the thing it is, a corner with its floors in it, and is a rigid body again where it
+  lands (`nearestPiece` in `src/city.js`, `src/grabThrow.js`).
 - **What it was made of.** Among the rubble where parts of a building were crushed lie pieces of
   its frame (`src/heroDebris.js`: made in code, a couple of seeded variants each, instanced on
   the rubble heaps' material): tangles of bent and wrung I-beams, slabs of floor with their

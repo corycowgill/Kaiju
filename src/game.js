@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.30.6', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.30.7', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -17,7 +17,7 @@ import { MONSTERS, buildKaiju, renderMonsterPreviews } from './monsters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
-import { Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk } from './city.js';
+import { Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece } from './city.js';
 import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates, cullMilitary, wakeUnit } from './enemies.js';
 import { createFlight, pickFlingYaw } from './flungWreck.js';
 import { createGrabThrow } from './grabThrow.js';
@@ -5302,6 +5302,54 @@ world.onGlassBreak = (b, size) => {
   _glassT = world.time;
   audio.glassBreak(_fallVol(b) * (0.45 + 0.4 * size));
 };
+// A piece of a building in the air (knocked out of a wall, coming down with a tower, thrown) meets a unit: it is
+// hit as hard as the piece is heavy and fast, to the credit of whoever felled the building. An aircraft swatted
+// out of the sky this way is worth saying so.
+let _swatAt = -10;
+world.onChunkFly = (b, x, y, z, r, speed, mass) => {
+  if (state.gameOver || onlineSession || !state.kaiju) return;
+  const other = b._fellBy && b._fellBy !== 'player' ? b._fellBy : null, srcWas = _dmgSrc;
+  _dmgSrc = other;
+  try {
+    for (let i = 0; i < world.enemies.length; i++) {
+      const e = world.enemies[i];
+      if (e.dead || e === duel || !e.root) continue;
+      const p = e.root.position, reach = r + (e.type === 'heli' || e.type === 'jet' ? 3.5 : 2.2);
+      const dx = p.x - x, dy = p.y - y, dz = p.z - z;
+      if (dx * dx + dy * dy + dz * dz >= reach * reach || (e._chunkT !== undefined && world.time - e._chunkT < 0.6 && world.time >= e._chunkT)) continue;
+      e._chunkT = world.time;
+      const air = e.type === 'heli' || e.type === 'jet';
+      e.damage(Math.min(600, 18 + mass * speed * 1.6) * (e.armored ? 0.6 : 1), world);
+      world.spawnSparks?.(p.clone(), 8);
+      if (e.dead && !other && world.time - _swatAt > 0.8) {
+        _swatAt = world.time;
+        if (air) { addScore(250); bumpCombo(); toastMini(`SWATTED · +${Math.floor(250 * comboMult())}`, 'good'); }
+        else toastMini('FLATTENED BY DEBRIS', 'good');
+      }
+    }
+  } finally { _dmgSrc = srcWas; }
+};
+// How a building came down (city.js, a building with a structure), where it was the player's doing:
+//   undermined  it fell with a good share of its health left, because its foot was cut (share: 0..1)
+//   timber      a great length of it went over and landed on its side
+//   pancake     its top came down through its own floors
+//   domino      a piece of it brought down another building (other: that building)
+// Each is said, and is worth something: the reward for breaking a building well rather than grinding it down.
+const _styleAt = { undermined: -10, timber: -10, pancake: -10, domino: -10 };
+world.onStructStyle = (kind, b, v) => {
+  if (state.gameOver || onlineSession || !state.kaiju || (b._fellBy && b._fellBy !== 'player') || _dmgSrc) return;
+  if (!(kind in _styleAt) || (world.time - _styleAt[kind] < 1.2 && world.time >= _styleAt[kind])) return;
+  _styleAt[kind] = world.time;
+  const size = Math.min(1, ((b._h0 || b.h || 0) + Math.max(b.w, b.d)) / 110);
+  let base = 0, label = '';
+  if (kind === 'undermined') { base = Math.floor(b.maxHp * 0.6 * Math.max(0.3, Math.min(1, v || 0))); label = 'UNDERMINED'; }
+  else if (kind === 'timber') { base = Math.floor(120 + 380 * size); label = 'TIMBER!'; }
+  else if (kind === 'pancake') { base = Math.floor(80 + 220 * size); label = 'PANCAKED'; }
+  else if (kind === 'domino') { base = Math.floor(150 + ((v && v.maxHp) || 0) * 0.4); label = 'DOMINO'; }
+  if (!base) return;
+  addScore(base); addRage(kind === 'timber' ? 4 : 2); bumpCombo();
+  toastMini(`${label} · +${Math.floor(base * comboMult())}`, 'good');
+};
 world.onChunkSplash = (x, z, r) => { waterImpact(world, x, z, Math.max(0.6, Math.min(3, r * 0.45)), 'debris'); };
 world.onBuildingFell = (b, size) => { if (size >= 0.2) audio.collapseLayer('land', size, _fallVol(b)); _fallCrush(b, size); };
 // A fallen building lands on what stood at its feet: the ground units, cars and people in its
@@ -8828,6 +8876,7 @@ const _grab = createGrabThrow({
   cars: () => state.cars,
   heap: nearestRubbleHeap,
   rubble: makeRubbleChunk,
+  piece: (x, z, reach) => (onlineSession ? null : nearestPiece(x, z, reach)),
   // (a throw is helped onto a unit near the aim: ~17 degrees for aircraft, ~23 for ground units)
   assist: (origin, dir) => { const e = _assistTarget(origin, dir, 0.3, 190, false, 0.4); return e && e !== _rivalView ? e : null; },
   oneShot: (names, fade, ts, opts) => kaijuOneShot(names, fade, ts, opts),

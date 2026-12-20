@@ -109,6 +109,10 @@ Since v1.30.5: a fine grid (about 5 m) for chips, pieces and layered break-up ov
 structural one; pieces that draw only their part of the model; steel that hangs and folds,
 masonry that crumbles, glass that goes round a blow (`_ST_MAT`).
 
+Since v1.30.7: destruction as play. Style rewards (UNDERMINED, TIMBER!, PANCAKED, DOMINO), flying
+pieces that hit units and swat aircraft, and GRAB picks up the real pieces of a fallen building.
+(3.1 Throw the rubble, open since the first plan, is done with it.)
+
 Still to do:
 - **Metre-scale fracture and real deformation.** The fine grid is 5 m, and nothing bends: steel
   hangs from a pin and folds at a pin. Glass is particles: the models' windows are painted on.

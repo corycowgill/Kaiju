@@ -205,6 +205,9 @@ export function createGrabThrow(deps) {
     frame();
     const h = deps.heap ? deps.heap(kp.x + _F.x * 8 * sc, kp.z + _F.z * 8 * sc, reach - 8 * sc) : null;
     if (h) cands.push({ x: h.x, z: h.z, r: h.r, prio: 6, kind: 'boulder', heap: h });
+    // (a piece of a building, lying where it fell: the thing itself, before a boulder out of a heap)
+    const pc = deps.piece ? deps.piece(kp.x + _F.x * 8 * sc, kp.z + _F.z * 8 * sc, reach - 8 * sc) : null;
+    if (pc) cands.push({ x: pc.x, z: pc.z, r: pc.r, prio: 9, kind: 'boulder', piece: pc });
     return pickGrabTarget(kp.x, kp.z, _F.x, _F.z, cands, reach, GRAB.near * sc);
   }
 
@@ -223,6 +226,14 @@ export function createGrabThrow(deps) {
       if (t.car.dead) return null;
       t.car._held = true;
       return { kind: 'car', root: t.car.root, car: t.car, r: 1.6, cy: 0 };
+    }
+    if (t.piece) {
+      // The piece itself: what the hand moves is a handle, and the piece (city.js) goes where the handle goes
+      const m = t.piece.take();
+      if (!m) return null;
+      scene.add(m);
+      world.spawnDustBurst?.(m.position.clone().setY(0.5), 6, 5);
+      return { kind: 'boulder', root: m, r: Math.min(4.2, Math.max(2.2, t.piece.r)), cy: 0, own: true, piece: true };
     }
     // A boulder out of the heap: from the side of it nearest the kaiju
     const h = t.heap, dx = kp.x - h.x, dz = kp.z - h.z, d = Math.hypot(dx, dz) || 1, radius = 2.7 + Math.random() * 0.7;

@@ -1316,7 +1316,10 @@ export class Building {
     const st = world && amount > 0 ? _structFor(world, this, !razed) : null;
     if (st) {
       _seeded(this._rng || (this._rng = _rngFor(this)), () => { _stSolve(world, st, _stStrike(world, st, amount, hitPoint, blow), false, hitPoint ? amount / this.maxHp : 0); });
+      const had = this.hp;
       _stHealth(st);
+      // (it gives out with health to spare: its structure was cut from under it, not ground down)
+      if (this.hp <= 0 && had > this.maxHp * 0.25 && !razed) st.undermined = had / this.maxHp;
     }
     if (this.hp <= 0) {
       this.collapse(world);
@@ -1439,6 +1442,7 @@ export class Building {
         world.spawnExplosion(new THREE.Vector3(st.x - st.blowX * this.w * 0.3, Math.min(st.H * 0.3, 9), st.z - st.blowZ * this.d * 0.3), 0.9 + fall.size * 1.3);
         world.shake(0.5 + fall.size * 0.7, 0.5);
         world.onBuildingFalling?.(this, fall.size);
+        if (st.undermined && !st.low) world.onStructStyle?.('undermined', this, st.undermined);
       } else if (fall && !fall.squash) _fallBegin(world, fall);   // (its effects come in stages, as each section goes)
       else {
         world.shake(festival ? .16 : ruin ? .2 + Math.min(.35, this.h * .06) : .9 + Math.min(.7, this.h / 40), festival ? .18 : ruin ? .25 : .7);
@@ -3432,7 +3436,7 @@ function _structFor(world, b, low = false) {
   const st = { b, S, tris, slots, near, tex, x: cx, z: cz, c, s, rot: Math.atan2(s, c), W, D, H, nx, ny, nz, sx, sy, sz, fill,
     F, K, K3: K * K * K, deco, chip: new Uint8Array(N), stand: new Uint8Array(N), mat: _ST_MAT[S.type] || _ST_MAT.frame, buckets: undefined,
     meshes: [], chunks: new Map(), cores: new Map(), sid: new Uint8Array(F.N), brk: new Uint8Array(F.N), rev: -1, down: false, fell: false, landedBig: false,
-    fade: -1, t0: world.time, downT: -1, seq: _stSeq++, statics: false, boxes: [], blowX: 0, blowZ: 0, rams: 0, dustT: -1, inner: null, foot: null, rub: 0, scorch: -1, slab: null, hero: 0, heroTank: false, heroStairs: 0, rooms, hollow, own: !!own, sagK: 0, sagM: null, stress: null, creakT: -1, low: H < _ST_KICK_H, size: Math.min(1, (H + Math.max(b.w, b.d)) / 110),
+    fade: -1, t0: world.time, downT: -1, seq: _stSeq++, statics: false, boxes: [], blowX: 0, blowZ: 0, rams: 0, dustT: -1, inner: null, foot: null, rub: 0, scorch: -1, slab: null, undermined: 0, pancake: 0, styled: 0, hero: 0, heroTank: false, heroStairs: 0, rooms, hollow, own: !!own, sagK: 0, sagM: null, stress: null, creakT: -1, low: H < _ST_KICK_H, size: Math.min(1, (H + Math.max(b.w, b.d)) / 110),
     color: tint != null ? new THREE.Color(tint) : _boxDebrisTint || b.body.material.color, tint, world, far: null, touch: null, drop: null };
   st.touch = (px, pz, radius, top) => _stTouch(st, px, pz, radius, top);
   st.drop = () => _stDrop(st, true);
@@ -4461,6 +4465,8 @@ function _stHit(world, h, now) {
       // (what it landed on in the street is the game's to crush)
       if (world.noCrownSnap !== true) world.onBlockLanded?.(st.b, h.x, h.z, rec.r, Math.min(3, rec.r * 0.5));
       if (st.down && rec.mass >= 0.12 * st.S.solidCount) st.landedBig = true;
+      // (a good part of a tower, down on its side: it went over)
+      if (!(st.styled & 2) && !st.low && rec.mass >= 0.2 * st.S.solidCount && st.H >= 20 && h.body && Math.abs(1 - 2 * (h.body.q[0] * h.body.q[0] + h.body.q[2] * h.body.q[2])) < 0.5) { st.styled |= 2; world.onStructStyle?.('timber', st.b, rec.mass); }
     }
     if (spec > 6) {
       const big = Math.min(1, E / 60000);
@@ -4486,6 +4492,7 @@ function _stHit(world, h, now) {
       st.rams++;
       const amount = Math.min(target.b.maxHp * 0.7, E * _ST_K_HIT);
       if (amount > 1) { _crushNow = true; try { target.b.damage(amount * toughnessOf(target.b), _stP.set(h.x, h.y, h.z).clone(), world, { r: THREE.MathUtils.clamp(rec.r, 2, 6) }); } finally { _crushNow = false; } }
+      if (target.b.destroyed && target.b.h >= _SQUASH_H) world.onStructStyle?.('domino', st.b, target.b);
     }
   }
   if (rec.dead) return;
@@ -4524,9 +4531,14 @@ function _stRam(world, rec, T, h, budget) {
   crushCells(S, crushed);
   _stSolve(world, T, [], false);
   world.shake?.(0.1 + T.size * 0.25, 0.15);
+  if (T === rec.st) {
+    // (its own floors, gone under its own top: enough of them, and it has pancaked)
+    T.pancake += crushed.length;
+    if (!(T.styled & 1) && T.pancake >= T.nx * T.nz * 3 && T.pancake >= 12) { T.styled |= 1; world.onStructStyle?.('pancake', T.b, T.pancake); }
+  }
   if (!T.b.destroyed) {
     _stHealth(T);
-    if (T.b.hp <= 0) { _crushNow = true; try { T.b.collapse(world); } finally { _crushNow = false; } }
+    if (T.b.hp <= 0) { _crushNow = true; try { T.b.collapse(world); } finally { _crushNow = false; } if (T !== rec.st) world.onStructStyle?.('domino', rec.st.b, T.b); }
   }
   return budget - left;
 }
@@ -4663,6 +4675,25 @@ function _updateStructs(world, now) {
         rec.M.makeTranslation(0, -u * u * (rec.r * 2 + 2), 0).multiply(rec.M1);
         rec.still = false;
       }
+    } else if (!rec.dead && rec.held) {
+      // In a kaiju's hand, or thrown: it goes where its handle goes; the handle gone, it is a body again
+      const hd = rec.held, root = hd.root;
+      if (root.parent) {
+        root.updateWorldMatrix(true, false);
+        rec.M.multiplyMatrices(root.matrixWorld, hd.base);
+        if (dt > 0) hd.vel.copy(root.position).sub(hd.last).multiplyScalar(1 / dt);
+        hd.last.copy(root.position);
+        rec.still = false;
+        // (thrown, it hits what is in its way as any flying piece does)
+        if (hd.vel.lengthSq() > 400) world.onChunkFly?.(rec.st.b, root.position.x, root.position.y, root.position.z, rec.r, hd.vel.length(), rec.mass);
+      } else {
+        rec.held = null;
+        const v = hd.vel, cells = rec.st.F.chunks.get(rec.id) || rec.cells, st = rec.st, id = rec.id;
+        _stKill(rec, false);
+        // (what it hit took most of its speed: it drops from there, and breaks as it lands)
+        const nr = _stSpawn(world, st, id, cells, rec, [v.x * 0.25, Math.min(0, v.y * 0.25), v.z * 0.25], true);
+        if (nr) { nr.gen = rec.gen; nr.landed = true; }
+      }
     } else if (!rec.dead && rec.body) {
       const b = rec.body;
       if (b.y < -40 || now - rec.t0 > 90) { _stKill(rec); }
@@ -4693,6 +4724,18 @@ function _updateStructs(world, now) {
       if (!b || rec.dead || rec.mass < 5 || rec.restT >= 0 || puffs >= (isMobile ? 1 : 3) || b.vx * b.vx + b.vy * b.vy + b.vz * b.vz < 36) continue;
       puffs++;
       world.spawnSmoke?.(new THREE.Vector3(b.x + vrand(-1, 1) * rec.r * 0.4, Math.max(1, b.y - rec.r * 0.4), b.z + vrand(-1, 1) * rec.r * 0.4), 1.2 + rec.r * 0.22);
+    }
+  }
+  // (and meets what is in its way: the game's to hurt, world.onChunkFly. The fastest dozen a frame)
+  if (world.onChunkFly && world.noCrownSnap !== true) {
+    let n = 0;
+    for (const rec of _stRecs) {
+      const b = rec.body;
+      if (!b || rec.dead || rec.restT >= 0 || rec.fade >= 0) continue;
+      const s2 = b.vx * b.vx + b.vy * b.vy + b.vz * b.vz;
+      if (s2 < 64) continue;
+      world.onChunkFly(rec.st.b, b.x, b.y, b.z, rec.r, Math.sqrt(s2), rec.mass);
+      if (++n >= 12) break;
     }
   }
   _stWaves(world, now);
@@ -4806,7 +4849,33 @@ function _resetStructs() {
 /** For tests and the debug overlay: the structures and their pieces. */
 export function getStructStats() {
   return { structs: _structs.length, down: _structs.filter((s) => s.down).length, fading: _structs.filter((s) => s.fade >= 0).length, chunks: _stChunks, pieces: _stRecs.length,
-    resting: _stRecs.filter((r) => r.restT >= 0 && r.fade < 0).length, moving: _stRecs.filter((r) => !r.dead && r.body && r.restT < 0 && r.fade < 0).length, meshes: _stMeshes, cores: _structs.reduce((n, s) => n + s.cores.size, 0), engine: _chunkWorld ? _chunkWorld.engine : 'none', bodies: _chunkWorld ? _chunkWorld.count : 0 };
+    resting: _stRecs.filter((r) => r.restT >= 0 && r.fade < 0).length, held: _stRecs.filter((r) => r.held).length, moving: _stRecs.filter((r) => !r.dead && r.body && r.restT < 0 && r.fade < 0).length, meshes: _stMeshes, cores: _structs.reduce((n, s) => n + s.cores.size, 0), engine: _chunkWorld ? _chunkWorld.engine : 'none', bodies: _chunkWorld ? _chunkWorld.count : 0 };
+}
+/** The piece of a building lying nearest (x, z) within reach that a kaiju could pick up: { x, z, r, take() }, or
+ *  null. take(): the piece leaves the rigid-body world and follows the handle it returns (an Object3D for the hand
+ *  to move, and to throw: grabThrow.js); when the handle leaves the scene (the throw has landed, the hand dropped
+ *  it) the piece is a rigid body again where the handle left it, with the speed it had. */
+export function nearestPiece(x, z, reach) {
+  let best = null, bd = Infinity;
+  for (const rec of _stRecs) {
+    if (rec.dead || rec.held || rec.fade >= 0 || rec.restT < 0 || !rec.body || rec.mass < 0.25 || rec.mass > 9) continue;
+    const d = Math.hypot(rec.body.x - x, rec.body.z - z) - rec.r;
+    if (d < reach && d < bd) { bd = d; best = rec; }
+  }
+  if (!best) return null;
+  const rec = best;
+  return { x: rec.body.x, z: rec.body.z, r: rec.r, take() {
+    if (rec.dead || rec.held || !rec.body) return null;
+    const root = new THREE.Object3D();
+    root.position.set(rec.body.x, rec.body.y, rec.body.z);
+    root.updateMatrixWorld(true);
+    // (the piece as it lies, about the handle)
+    rec.held = { root, base: new THREE.Matrix4().makeTranslation(-rec.body.x, -rec.body.y, -rec.body.z).multiply(rec.M), last: root.position.clone(), vel: new THREE.Vector3() };
+    if (_chunkWorld) _chunkWorld.removeBody(rec.body);
+    rec.body = null; rec.restT = -1;
+    for (const im of rec.meshes) im.userData.carve.uCarveGlow.value = 0.2;
+    return root;
+  } };
 }
 /** The pieces still moving, for tests: [{ y, speed, mass, age, held }]. */
 export function getStructMoving(now = 0) {
