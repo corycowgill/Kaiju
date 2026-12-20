@@ -24,6 +24,7 @@
 // everything lit is a plain MeshStandardMaterial with a map.
 import * as THREE from 'three';
 import { festCrowdMaterial, festCrowdUniforms, FEST_RING_GAPS } from './chicago_fest.js';
+import { createFestivalPeople, festivalPersonHeight, festivalPeopleReady } from './festivalPeople.js';
 import { EV } from '../wrestling/events.js';
 import * as LOOK from '../look.js';
 
@@ -1293,8 +1294,67 @@ export function buildArena(scene, world, o) {
         seats.push(x, z, 0, T.scale); got++;
       }
     }
+    // (a modelled person is some 280 triangles where a box person was 84: on the full tier seven seats in ten are
+    // taken, which fills the stands as well with people that are each more to look at, for a million triangles
+    // and not a million and a half)
+    if (o.glb && tier === 2 && festivalPeopleReady()) {
+      let w = 0;
+      for (let r = 0; r < seats.length; r += 4) if (Math.random() < 0.7) { seats[w++] = seats[r]; seats[w++] = seats[r + 1]; seats[w++] = seats[r + 2]; seats[w++] = seats[r + 3]; }
+      seats.length = w;
+    }
     const count = seats.length / 4;
-    if (count) {
+    // The audience is the festival's people (festivalPeople.js: nine rigged models, skinned on the GPU from one
+    // baked animation texture, in three levels of detail), where they are loaded: dancing in their seats, and
+    // driven by the match as the old box people were (its heat, the pop, the wave, the flinch, fear). Where they
+    // are not (the procedural tier, a failed fetch) the box people below stand in.
+    const people = count && o.glb ? createFestivalPeople(count, AS.crowdU.uTime, { arena: AS.crowdU }) : null;
+    if (people) {
+      const pts = new Float32Array(count * 2), by = new Float32Array(count), yaw = new Float32Array(count), sc = new Float32Array(count);
+      const motion = new THREE.InstancedBufferAttribute(new Float32Array(count * 3), 3);
+      // (a spectator of the old kind stood 1.25 u at scale 1: the people are sized to stand as tall, a little over)
+      const fit = 1.38 / festivalPersonHeight();
+      for (let i = 0; i < count; i++) {
+        pts[i * 2] = seats[i * 4]; pts[i * 2 + 1] = seats[i * 4 + 1]; by[i] = seats[i * 4 + 2];
+        yaw[i] = Math.atan2(cx - pts[i * 2], cz - pts[i * 2 + 1]) + (Math.random() - 0.5) * 0.5;
+        // seated rows look straight across; the corners turn to the centre
+        if (by[i] > 0) yaw[i] = (pts[i * 2 + 1] < cz ? 0 : Math.PI) + (Math.random() - 0.5) * 0.5 + Math.max(-0.5, Math.min(0.5, (cx - pts[i * 2]) / 90)) * (pts[i * 2 + 1] < cz ? 1 : -1);
+        sc[i] = seats[i * 4 + 3] * (0.9 + Math.random() * 0.25);
+        // (their own beat in the dance, and which of the two dances; standing where they are)
+        motion.setXYZ(i, Math.random() * Math.PI * 2, 0, 1);
+      }
+      people.geometry.setAttribute('crowdMotion', motion);
+      scene.add(people);
+      crowd = { im: people, people, pts, alive: new Uint8Array(count).fill(1), uTime: AS.crowdU.uTime, by, yaw, sc, count, dirty: true, syncT: 0 };
+      const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+      /** Spectator i where it stands (lower, where its stand has caved in under it). Someone crushed is not moved: they lie where they fell. */
+      const place = (i) => {
+        const x = pts[i * 2], z = pts[i * 2 + 1];
+        people.setMatrixAt(i, m4.compose(p3.set(x, by[i] * (1 - crushAt(x, z)) + 0.04, z), q4.setFromAxisAngle(UP, yaw[i]), s3.setScalar(sc[i] * fit)));
+      };
+      crowd.place = place;
+      for (let i = 0; i < count; i++) place(i);
+      people.sync(null);
+      // Stomped / slammed spectators go down as the festival's do (game.js damageInRadius -> world.crowdHit);
+      // a hit on a grandstand also caves it in under them
+      const prev = world.crowdHit;
+      world.crowdHit = (x, z, r2) => {
+        let n = (prev ? prev(x, z, r2) : 0) || 0;
+        if (x < VEN.x0 - 30 || x > VEN.x1 + 30 || z < VEN.z0 - 30 || z > VEN.z1 + 30) return n;
+        const r = Math.sqrt(r2);
+        const caved = seatY(x, z) > 0 || seatY(x + r * 0.6, z) > 0 || seatY(x - r * 0.6, z) > 0 || seatY(x, z + r * 0.6) > 0 || seatY(x, z - r * 0.6) > 0;
+        if (caved) rt.crush(x, z, r);
+        const ro = caved ? (r * 1.3 + 3) * (r * 1.3 + 3) : r2;
+        for (let i = 0; i < count; i++) {
+          const dx = pts[i * 2] - x, dz = pts[i * 2 + 1] - z, d2 = dx * dx + dz * dz;
+          if (d2 > ro) continue;
+          if (d2 <= r2 && crowd.alive[i]) { crowd.alive[i] = 0; people.kill(i); n++; }
+          else if (!caved) continue;
+          place(i); crowd.dirty = true;
+        }
+        if (n) { rt.crushed += n; crowd.dirty = true; }
+        return n;
+      };
+    } else if (count) {
       const im = new THREE.InstancedMesh(_fanGeom(), AS.mCrowd, count);
       im.name = 'arena_crowd';
       const pts = new Float32Array(count * 2), by = new Float32Array(count), yaw = new Float32Array(count), sc = new Float32Array(count);
@@ -1407,7 +1467,7 @@ export function buildArena(scene, world, o) {
     rt.ledGeom.attributes.uv.array.set(rt.ledUV0); rt.ledGeom.attributes.uv.needsUpdate = true;
     rt.ledGeom.attributes.position.array.set(rt.ledPos0); rt.ledGeom.attributes.position.needsUpdate = true;
     for (const q of rt.ledQuads) q.dead = false;
-    if (crowd) { crowd.alive.fill(1); for (let i = 0; i < crowd.count; i++) crowd.place(i); crowd.im.instanceMatrix.needsUpdate = true; }
+    if (crowd) { crowd.alive.fill(1); if (crowd.people) { crowd.people.revive(); crowd.dirty = true; } for (let i = 0; i < crowd.count; i++) crowd.place(i); crowd.im.instanceMatrix.needsUpdate = true; }
     rt.crushed = 0;
   };
 
@@ -1847,6 +1907,9 @@ export function createArena(ctx, W) {
 
   const simCrowd = (A, dt, dtReal) => {
     const rt = A._rt, U = rt.AS.crowdU, F = fighters();
+    // (the people: who is drawn, and how finely, follows the camera; a few times a second, and at once when someone falls)
+    const C0 = A.crowd;
+    if (C0 && C0.people && ((C0.syncT -= dtReal) <= 0 || C0.dirty)) { C0.syncT = 0.3; C0.dirty = false; C0.people.sync(ctx.camera ? ctx.camera.position : null); }
     // heat: our own reading of the action, overridden upward by the match director's level
     cr.heat = Math.max(0.12, cr.heat - dtReal * 0.05);
     cr.celebrate = Math.max(0, cr.celebrate - dtReal);

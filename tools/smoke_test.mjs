@@ -257,6 +257,8 @@ if (Q.GLB_CONTENT) await step('tree/ped/car templates', () => Promise.all([city.
 else if (DATA) await step('car templates', () => city.loadCarTemplates(undefined, level)); // as game.js: GLB cars on Chicago / DC LOW
 // Chicago without a mode argument: the Title Match build, ring included (game.js: MODE = Title Match)
 const mode = modeArg || (DATA ? 'wrestling' : 'waves');
+// (as game.js _loadRingAudience: the audience of a title match is the festival's people, fetched before the ring is built)
+if (mode === 'wrestling' && Q.GLB_CONTENT) await step('ringside audience', async () => { const { loadFestivalPeople } = await import('../src/levels/festivalPeople.js'); await loadFestivalPeople(); });
 const res = await step('buildCity', () => city.buildCity(scene, world, { lite: Q.isMobile, glb: Q.GLB_CONTENT, level, mode }));
 if (res) await step('City Challenge objectives', async () => {
   const { CHALLENGES, selectChallengeTargets } = await imp('havocChallenges.js');
@@ -1003,7 +1005,31 @@ if (mode === 'wrestling') await step('wrestling', async () => {
 
   scene.remove(kaijuGLB.godzilla.root);
   if (!(A.throwables && A.throwables.items.length >= 8)) fail(`wrestling: only ${A.throwables ? A.throwables.items.length : 0} park throwables placed round the ring (spots)`);
-  wrestlingSummary = `wrestling ok (${Object.keys(EVENTS).length} events, ${Object.keys(ANIMS).length} anims, ring at ${A.cx}, ${A.cz}, crowd ${A.crowd ? A.crowd.alive.length : 0}, throwables ${A.throwables ? A.throwables.items.length : 0}); `;
+  // The audience: the festival's rigged people where they are loaded (27 batches: nine models, three levels of
+  // detail, every spectator in one of them), the box people on the procedural tier
+  let audience = 'box people';
+  if (A.crowd) {
+    const P = A.crowd.people;
+    if (Q.GLB_CONTENT && !P) fail('wrestling: the audience is not the festival people');
+    if (!Q.GLB_CONTENT && P) fail('wrestling: festival people on the procedural tier');
+    if (P) {
+      P.sync(null);
+      const batches = P.children.filter((o) => o.name === 'festival_GLB'), drawn = batches.reduce((s, m) => s + m.count, 0);
+      if (batches.length !== 27) fail(`wrestling: ${batches.length} audience batches (27 expected)`);
+      if (drawn !== A.crowd.count) fail(`wrestling: ${drawn} of ${A.crowd.count} spectators drawn`);
+      const m4 = new THREE.Matrix4(); let bad = 0, tall = 0;
+      for (let i = 0; i < A.crowd.count; i++) { P.getMatrixAt(i, m4); if (!m4.elements.every(Number.isFinite)) bad++; tall += Math.hypot(m4.elements[4], m4.elements[5], m4.elements[6]); }
+      if (bad) fail(`wrestling: ${bad} spectators with a matrix that is not finite`);
+      // someone under a blow goes down, and is up again for the next match
+      const k = Math.floor(A.crowd.count / 2), was = A.crowd.alive.reduce((s, v) => s + v, 0);
+      const got = world.crowdHit ? world.crowdHit(A.crowd.pts[k * 2], A.crowd.pts[k * 2 + 1], 9) : 0;
+      if (!(got > 0) || A.crowd.alive.reduce((s, v) => s + v, 0) !== was - got) fail(`wrestling: a blow in the audience felled ${got}`);
+      A._rt.restore();
+      if (A.crowd.alive.reduce((s, v) => s + v, 0) !== A.crowd.count) fail('wrestling: the audience was not restored');
+      audience = `festival people x${(tall / A.crowd.count).toFixed(2)}`;
+    }
+  }
+  wrestlingSummary = `wrestling ok (${Object.keys(EVENTS).length} events, ${Object.keys(ANIMS).length} anims, ring at ${A.cx}, ${A.cz}, crowd ${A.crowd ? A.crowd.alive.length : 0} (${audience}), throwables ${A.throwables ? A.throwables.items.length : 0}); `;
 });
 await new Promise((r) => setTimeout(r, 300)); // flipbooks + ground textures (async image loads) settle
 

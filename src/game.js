@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.30.7', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.30.8', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -80,7 +80,13 @@ import { SEATTLE_LOOK } from './levels/seattleLook.js';
 import { SF_LOOK } from './levels/sfLook.js';
 import { TOKYO_LOOK } from './levels/tokyoLook.js';
 import { padFamily, setPadFamily, onPadFamily, padName, PAD_KEY } from './padGlyphs.js';
-import { cullFestivalCrowd } from './levels/festivalPeople.js';
+import { cullFestivalCrowd, loadFestivalPeople } from './levels/festivalPeople.js';
+/** The audience of a title match is the festival's people (chicago_arena.js): fetched before the ring is built.
+ *  A failed fetch is not the end of the match: the box people stand in. */
+async function _loadRingAudience(level) {
+  if (!GLB_CONTENT || _runModeId(level) !== 'wrestling') return;
+  try { await loadFestivalPeople(); } catch (e) { console.info('[arena] the audience models did not load; the box people stand in:', e && e.message ? e.message : e); }
+}
 import { lookData, initLook, bindLook, setLookLevel, updateLook, buildLookMap, tagLookScene, styleKaiju, makeLookSky, resetLookClock, lookSunDir, lookSunUp, withLookEnvSky, setLookDip, setKaijuGlow } from './look.js';
 i18n.bindStorage(playerStorage);
 // The player's key / button bindings (controls.js; remapped on the CONTROLS screen)
@@ -1305,6 +1311,7 @@ try {
   reportLoadError('PreLoad', 'level ' + selectedLevel, e);
   selectedLevel = 'tokyo';
 }
+await _loadRingAudience(selectedLevel);   // (a boot straight into a title match: ?mode=wrestling)
 
 // Pre-load tree + pedestrian GLB templates so buildCity can use them.
 // Skipped only on the procedural-only path (phone on LOW); phones on MED/HIGH
@@ -3914,6 +3921,7 @@ function _teardownScene() {
 async function _switchLevel(loadingStatus) {
   if (loadingStatus) loadingStatus.textContent = 'TRAVELLING TO ' + LEVELS[selectedLevel].name;
   await loadLevelData(selectedLevel);
+  await _loadRingAudience(selectedLevel);
   if (GLB_CONTENT) await loadLevelTemplates(selectedLevel);
   _teardownScene();
   buildWorldCity();

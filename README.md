@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.30.7** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.30.8** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -171,7 +171,7 @@ P2 is a guest. The active P1 profile records local wins, losses, falls and the o
 
 ### Title Match (wrestling)
 
-Pick **Title Match · Wrestling** on the mode screen. Each city has a ring and a title (Chicago's is in Grant Park) and a best-of-three-falls match against a rival kaiju. Strike, block, grab and reverse; whip the rival into the ropes or through the buildings around the ring; build up to signature moves and a finisher; pin for the three-count. Military run-ins, foreign objects and carried buildings are part of it. A two-man announce booth calls the match with 2,945 voiced lines (`?vo=0`, or the setting, mutes the voices). The rules and moves live in `src/wrestling/`.
+Pick **Title Match · Wrestling** on the mode screen. Each city has a ring and a title (Chicago's is in Grant Park) and a best-of-three-falls match against a rival kaiju. Strike, block, grab and reverse; whip the rival into the ropes or through the buildings around the ring; build up to signature moves and a finisher; pin for the three-count. Military run-ins, foreign objects and carried buildings are part of it. A two-man announce booth calls the match with 2,945 voiced lines (`?vo=0`, or the setting, mutes the voices). The rules and moves live in `src/wrestling/`. The audience in the stands and at ringside is the festival's people (`src/levels/festivalPeople.js`: nine rigged models skinned on the GPU, three levels of detail), about 3,600 of them on desktop: they dance in their seats, and the match drives them as it drove the box people they replace (they jump with its heat, come off the ground on a pop, rise with the wave, duck from an impact, back away from a kaiju's feet, and go down when one lands on them). The procedural phone tier keeps the box people.
 
 Grab a downed opponent: hold to pin, tap to pick up. In a lock-up, move and strike to choose a throw; grab performs a slam. Mash your own strike, grab or power buttons to escape a pin or hold. The in-game **CONTROLS** panel shows these bindings. Some keyboards limit simultaneous keys; a controller layout avoids that hardware limitation.
 

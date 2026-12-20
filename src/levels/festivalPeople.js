@@ -5,7 +5,7 @@ import { cachedFetch } from '../assetCache.js';
 import { Q_LOW, isMobile } from '../quality.js';
 
 const BASE = './assets/enemies/festival/';
-let templates, atlas, clips, loading;
+let templates, atlas, clips, loading, personHeight = 1.8;
 const FPS = 30;
 
 async function loadGLB(file) {
@@ -76,15 +76,28 @@ export async function loadFestivalPeople() {
       return result;
     }));
     templates = loaded;
+    // (how tall a person stands, as modelled: whoever places them sizes them by it)
+    { const g = loaded[0][0].geometry; if (!g.boundingBox) g.computeBoundingBox(); const h = g.boundingBox.max.y - g.boundingBox.min.y; if (h > 0.2 && Number.isFinite(h)) personHeight = h; }
     library.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.skeleton) o.skeleton.dispose(); });
   })().catch(error => { loading = null; throw error; });
   return loading;
 }
 
-function animatedMaterial(source, time) {
+/** The people are loaded and can be placed. */
+export function festivalPeopleReady() { return !!templates; }
+/** How tall a person stands, in the models' own units. */
+export function festivalPersonHeight() { return personHeight; }
+
+/** arena: the ringside audience's uniforms (chicago_fest.js _crowdUniforms: uBounce, uWave, uShock, uFear, uRing),
+ *  or null: the festival at rest. With them the people are an audience: on top of their own dancing they jump to
+ *  the match's heat, come off the ground together on a pop, rise with the wave as it passes, duck from an impact
+ *  and back away from a kaiju's feet, and the side of them toward the ring is lit by its floodlights. All of it
+ *  is done after the skinning, to the whole person. */
+function animatedMaterial(source, time, arena = null) {
   const material = source.clone();
-  material.name = 'festival_shared_rig';
+  material.name = arena ? 'festival_shared_rig_arena' : 'festival_shared_rig';
   material.onBeforeCompile = shader => {
+    if (arena) Object.assign(shader.uniforms, { uBounce: arena.uBounce, uWave: arena.uWave, uShock: arena.uShock, uRing: arena.uRing, uFear: arena.uFear });
     shader.uniforms.crowdTime = time;
     shader.uniforms.crowdBones = { value: atlas };
     shader.uniforms.crowdAtlasSize = { value: new THREE.Vector2(atlas.image.width, atlas.image.height) };
@@ -102,6 +115,7 @@ function animatedMaterial(source, time) {
       attribute vec4 skinIndex, skinWeight;
       attribute vec3 crowdMotion;
       attribute float crowdDeath;
+      ${arena ? 'uniform vec4 uBounce, uWave, uShock, uRing, uFear[3];\n      varying float vCrowdGlow;' : ''}
       mat4 boneAt(float bone, float row) {
         float x = bone * 4.0;
         vec2 p = vec2(x+.5,row+.5);
@@ -141,11 +155,60 @@ function animatedMaterial(source, time) {
         vec3 skinnedNormal = mat3(festivalPose)*objectNormal;
         float normalLength2 = dot(skinnedNormal,skinnedNormal);
         objectNormal = normalLength2 > 1e-8 ? skinnedNormal*inversesqrt(max(normalLength2,1e-8)) : vec3(0.0,1.0,0.0);`)
-      .replace('#include <begin_vertex>', 'vec3 transformed = (festivalPose * vec4(position,1.0)).xyz;');
+      .replace('#include <begin_vertex>', 'vec3 transformed = (festivalPose * vec4(position,1.0)).xyz;' + (arena ? `
+        vCrowdGlow = 0.0;
+        #ifdef USE_INSTANCING
+        {
+          // (each person their own: the phase they were given, which no batch or cull changes)
+          float ph = crowdMotion.x * 3.7, h1 = fract(ph * 0.37), h2 = fract(ph * 0.731 + 0.19);
+          vec3 ip = instanceMatrix[3].xyz;
+          float sc2 = dot(instanceMatrix[0].xyz, instanceMatrix[0].xyz);
+          float up = crowdDeath >= 0.0 ? 0.0 : 1.0;   // (someone down stays down)
+          // jumping to the match: a share of them, each on their own beat; and on a pop, everybody
+          float jumper = step(uBounce.x, h1);
+          float hop = jumper * max(0.0, sin(crowdTime * uBounce.z + ph * 6.2831)) * uBounce.y;
+          hop += uBounce.w * (0.35 + 0.65 * h2) * abs(sin(crowdTime * (8.0 + 3.0 * h1) + ph * 6.2831)) * 0.75;
+          // the wave: a crest running round the ring lifts people as it passes
+          vec2 wv = ip.xz - uWave.xy;
+          float wd = atan(wv.y, wv.x) - uWave.z;
+          wd = abs(mod(wd + 3.14159265, 6.2831853) - 3.14159265);
+          float crest = (1.0 - smoothstep(0.0, 0.55, wd)) * uWave.w;
+          float tall = 1.0 + 0.1 * crest;
+          hop += 0.4 * crest;
+          // the flinch: a ring spreading from an impact, people duck as it passes
+          vec2 sv = ip.xz - uShock.xy;
+          float sd = length(sv), st = crowdTime - uShock.z - sd / 70.0;
+          float flinch = uShock.w * exp(-sd / 110.0) * smoothstep(0.0, 0.07, st) * (1.0 - smoothstep(0.12, 0.85, st));
+          tall *= 1.0 - 0.3 * flinch;
+          vec2 push = sv / max(sd, 0.001) * flinch * 0.9;
+          // fear: back away from a kaiju's feet (and from where one just landed), leaning as they go
+          float lean = 0.0;
+          for (int i = 0; i < 3; i++) {
+            vec2 fv = ip.xz - uFear[i].xy;
+            float fd = length(fv);
+            float f = (1.0 - smoothstep(uFear[i].z * 0.35, uFear[i].z, fd)) * uFear[i].w;
+            push += fv / max(fd, 0.001) * f * (2.2 + 1.6 * h2);
+            lean += f;
+            hop *= 1.0 - 0.8 * f;
+          }
+          float tallness = max(transformed.y, 0.0);
+          transformed.y = transformed.y * mix(1.0, tall, up) + hop * up;
+          vec3 shove = vec3(push.x, 0.0, push.y) * (1.0 + min(lean, 1.0) * 0.45 * tallness) * up;
+          transformed += (shove * mat3(instanceMatrix)) / max(sc2, 1e-4);
+          // the floodlit side of the audience: falls off with distance from the ring
+          vec2 rv = uRing.xy - ip.xz;
+          float rd = length(rv);
+          vec3 wn = normalize(mat3(instanceMatrix) * objectNormal);
+          float facing = 0.45 + 0.55 * clamp(dot(wn.xz, rv / max(rd, 0.001)) + 0.35 * wn.y, 0.0, 1.0);
+          vCrowdGlow = uRing.w * facing * (1.0 - smoothstep(uRing.z * 0.45, uRing.z, rd)) * up;
+        }
+        #endif` : ''));
     // Zero/interpolated opposing normals must not introduce NaNs into the HDR
     // buffer: bloom spreads one invalid lighting pixel over the entire screen.
     const normalChunk = THREE.ShaderChunk.normal_fragment_begin.replace('vec3 normal = normalize( vNormal );',
       'vec3 normal = dot(vNormal,vNormal)>1e-8 ? vNormal*inversesqrt(max(dot(vNormal,vNormal),1e-8)) : vec3(0.0,0.0,1.0);');
+    if (arena) shader.fragmentShader = 'varying float vCrowdGlow;\n' + shader.fragmentShader
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n        totalEmissiveRadiance += diffuseColor.rgb * vCrowdGlow * 0.6;');
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <normal_fragment_begin>', normalChunk)
       .replace('#include <opaque_fragment>', `
@@ -158,7 +221,7 @@ function animatedMaterial(source, time) {
         #endif
         #include <opaque_fragment>`);
   };
-  material.customProgramCacheKey = () => 'festival-shared-skeleton-safe-normals-v3';
+  material.customProgramCacheKey = () => (arena ? 'festival-shared-skeleton-arena-v1' : 'festival-shared-skeleton-safe-normals-v3');
   return material;
 }
 
@@ -169,9 +232,10 @@ export function cullFestivalCrowd(camera) { if (live && live.parent) live.cull(c
 
 /** Logical instances retain stable IDs for steering/hits. Visible instances are
  * compacted into 27 model/LOD batches, with no per-attendee Object3D or mixer. */
-export function createFestivalPeople(count, time) {
+/** opts.arena: the ringside audience's uniforms (see animatedMaterial): the people of a title match. */
+export function createFestivalPeople(count, time, opts = {}) {
   if (!templates) return null;
-  const group = new THREE.Group(); group.name = 'Chicago rigged festival crowd';
+  const group = new THREE.Group(); group.name = opts.arena ? 'Title match audience' : 'Chicago rigged festival crowd';
   const transforms = new Float32Array(count * 16);
   group.geometry = new THREE.BufferGeometry();
   group.instanceMatrix = new THREE.InstancedBufferAttribute(transforms, 16);
@@ -182,6 +246,7 @@ export function createFestivalPeople(count, time) {
   const deaths = new Float32Array(count).fill(-1);
   const lodState = new Uint8Array(count).fill(2);
   group.kill = i => { deaths[i] = time.value; };
+  group.revive = () => { deaths.fill(-1); };
   const capacity = Math.ceil(count / templates.length), buckets = [];
   for (const pair of templates) {
     buckets.push(pair.map(template => {
@@ -191,7 +256,7 @@ export function createFestivalPeople(count, time) {
       const death = new THREE.InstancedBufferAttribute(new Float32Array(capacity).fill(-1), 1);
       motion.setUsage(THREE.DynamicDrawUsage); death.setUsage(THREE.DynamicDrawUsage);
       geometry.setAttribute('crowdMotion', motion); geometry.setAttribute('crowdDeath', death);
-      const mesh = new THREE.InstancedMesh(geometry, animatedMaterial(template.material, time), capacity);
+      const mesh = new THREE.InstancedMesh(geometry, animatedMaterial(template.material, time, opts.arena || null), capacity);
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       mesh.frustumCulled = false; mesh.count = 0; mesh.name = 'festival_GLB';
       mesh.receiveShadow=true;
