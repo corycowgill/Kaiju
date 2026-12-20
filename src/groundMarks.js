@@ -90,6 +90,21 @@ export function addGroundDust(scene, x, z, r, stone = null) {
   if (stone) _col.lerp(stone, 0.25);
   _place(_dust, x, z, r, 0.09, _col.multiplyScalar(_rnd(0.9, 1.05)));
 }
+/** Pale dust the shape of a lot: w x d about (x, z), turned by rot (three's rotation.y), toward the building's stone. */
+export function addGroundStain(scene, x, z, w, d, rot = 0, stone = null) {
+  if (!scene || !(w > 0 && d > 0)) return;
+  _ensure(scene);
+  _col.setRGB(0.8, 0.77, 0.72);
+  if (stone) _col.lerp(stone, 0.3);
+  const p = _dust, i = p.next;
+  p.next = (p.next + 1) % p.cap;
+  p.count = Math.min(p.cap, p.count + 1);
+  _M.makeTranslation(x, 0.09 + (i % 7) * 0.002, z).multiply(_M2.makeRotationY(rot)).multiply(_M2.makeScale(w, 1, d));
+  p.im.setMatrixAt(i, _M);
+  p.im.instanceMatrix.needsUpdate = true;
+  p.im.setColorAt(i, _col.multiplyScalar(_rnd(0.92, 1.04))); p.im.instanceColor.needsUpdate = true;
+  p.im.count = p.count;
+}
 /** A star of cracks of radius r at (x, z). */
 export function addGroundCracks(scene, x, z, r) {
   if (!scene || !(r > 0)) return;

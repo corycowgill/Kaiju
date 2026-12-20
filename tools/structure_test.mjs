@@ -238,3 +238,53 @@ for (const simple of [true, false]) test(`pieces fall, land and lie still (${sim
   assert.equal(W.count, 0);
   W.dispose();
 });
+
+// ---- what lies in the rubble (src/heroDebris.js): made in code, the same on every machine
+import * as THREE_ from 'three';
+import { HERO_KINDS, placeHero, heroCounts, heroTris, resetHero } from '../src/heroDebris.js';
+
+test('hero debris: every kind is a modest, finite mesh that faces outward, and is placed in instanced batches', () => {
+  const tris = heroTris();
+  for (const k of HERO_KINDS) assert.ok(tris[k] > 60 && tris[k] < 2500, `${k}: ${tris[k]} triangles`);
+  const scene = new THREE_.Scene();
+  for (const k of HERO_KINDS) assert.ok(placeHero(scene, k, 1, 0, 2, 0.5, 0.1, 1, new THREE_.Color(0.6, 0.5, 0.4), 0));
+  assert.equal(placeHero(scene, 'nothing', 0, 0, 0), false);
+  const n = heroCounts();
+  for (const k of HERO_KINDS) assert.equal(n[k], 1);
+  for (const im of scene.children) {
+    const p = im.geometry.attributes.position, nm = im.geometry.attributes.normal;
+    assert.ok(Array.from(p.array).every(Number.isFinite) && Array.from(nm.array).every(Number.isFinite), `${im.userData.heroDebris}: finite`);
+    im.geometry.computeBoundingBox();
+    const s = im.geometry.boundingBox.getSize(new THREE_.Vector3());
+    assert.ok(Math.max(s.x, s.y, s.z) > 1.5 && Math.max(s.x, s.y, s.z) < 9, `${im.userData.heroDebris}: ${Math.max(s.x, s.y, s.z).toFixed(1)} u across`);
+    assert.ok(im.geometry.boundingBox.min.y > -1.2, `${im.userData.heroDebris}: lies on the ground`);
+  }
+  resetHero();
+  assert.equal(heroCounts().steel, 0);
+});
+
+test('a piece hangs from a point, swings about it, and falls when it is let go; two pinned together stay together', async () => {
+  assert.ok(await loadChunkPhysics());
+  const W = createChunkWorld();
+  const a = W.addBody({ x: 3, y: 20, z: 0, boxes: [[0, 0, 0, 1, 1, 1]], density: 1 / 8, tag: 'a' });
+  W.hang(a, 0, 22, 0, 1.0);
+  assert.ok(W.held(a));
+  for (let k = 0; k < 30; k++) W.step(1 / 60);
+  assert.ok(Math.abs(Math.hypot(a.x, a.y - 22, a.z) - Math.hypot(3, 2)) < 0.4, `it keeps its distance from the pin (${Math.hypot(a.x, a.y - 22, a.z).toFixed(2)})`);
+  assert.ok(a.y > 17, 'and has not fallen');
+  for (let k = 0; k < 120; k++) W.step(1 / 60);
+  assert.ok(!W.held(a), 'the pin lets go after its time');
+  assert.ok(a.y < 10, `then it falls (${a.y.toFixed(1)})`);
+  const b = W.addBody({ x: 20, y: 30, z: 0, boxes: [[0, 0, 0, 1, 1, 1]], density: 1 / 8, vel: [4, 0, 0] }), c2 = W.addBody({ x: 20, y: 33, z: 0, boxes: [[0, 0, 0, 1, 1, 1]], density: 1 / 8, vel: [-4, 0, 0] });
+  W.link(b, c2, 20, 31.5, 0, 5);
+  for (let k = 0; k < 40; k++) W.step(1 / 60);
+  assert.ok(Math.hypot(b.x - c2.x, b.y - c2.y, b.z - c2.z) < 3.6, 'the two stay pinned though thrown apart');
+  W.release(b);
+  assert.ok(!W.held(b) && !W.held(c2));
+  W.removeBody(a); W.removeBody(b); W.removeBody(c2);
+  W.dispose();
+  // (the simple rule has no pins: asking for one is nothing)
+  const Sw = createChunkWorld({ simple: true }), d = Sw.addBody({ x: 0, y: 5, z: 0, boxes: [[0, 0, 0, 1, 1, 1]] });
+  Sw.hang(d, 0, 8, 0, 1); Sw.link(d, d, 0, 0, 0, 1); Sw.release(d);
+  assert.equal(Sw.held(d), false);
+});

@@ -24,10 +24,11 @@ import { carveUniforms, carveCloneMat, carveDepthMat } from './wrestling/carve.j
 import { originalMatrix, rememberBuilding } from './online/buildings.js';
 import { addRubbleHeap, updateRubbleHeaps, stageRubbleHeaps, addRuinCap } from './rubbleHeap.js';
 import { emitGrit, tickGrit, resetGrit, stageGrit } from './grit.js';
-import { addGroundDust, addGroundCracks, stageGroundMarks } from './groundMarks.js';
+import { addGroundDust, addGroundCracks, addGroundStain, stageGroundMarks } from './groundMarks.js';
 import { trimClips, hideBones } from './enemies.js';
-import { createStructure, strike, settle, fail, detach, crushCells, crushOf, freeChunk, splitChunk, groupsOf, boxesOf, massOf, integrity, standingLevels, shownId, columnStands, crushEnergy } from './structure.js';
+import { createStructure, strike, settle, fail, allocId, stressOf, crushCells, crushOf, freeChunk, splitChunk, groupsOf, boxesOf, massOf, integrity, standingLevels, shownId, columnStands, crushEnergy } from './structure.js';
 import { createChunkWorld, loadChunkPhysics, chunkPhysicsReady, GRAVITY } from './chunkPhysics.js';
+import { placeHero, resetHero, stageHero, configureHero } from './heroDebris.js';
 
 // Shared GLTFLoader instance — must be declared early because loadTreeTemplates()
 // and loadPedestrianTemplates() run at module-load time via top-level await in game.js.
@@ -1265,7 +1266,8 @@ export class Building {
   damage(amount, hitPoint, world, blow = null) {
     if (this.destroyed || this._noCrush) return 0;
     // (Infinity: a blow meant to bring it down whatever its health)
-    amount = amount === Infinity ? this.hp + 1 : amount / toughnessOf(this);
+    const razed = amount === Infinity;
+    amount = razed ? this.hp + 1 : amount / toughnessOf(this);
     const before = this.hp;
     this.hp -= amount;
     // Tint darker as it weakens -- write into the IM but DEFER the
@@ -1310,9 +1312,10 @@ export class Building {
     this._dmgTot = (this._dmgTot || 0) + amount;
     // Its structure takes the blow where it landed, and is solved again: what was holding gives way or not,
     // what is no longer held comes loose (_structFor, structure.js). Its health is what is left standing.
-    const st = world && amount > 0 ? _structFor(world, this) : null;
+    // (a low building gets one for a blow; under a foot, or in a blast that razes it outright, it is crushed as ever)
+    const st = world && amount > 0 ? _structFor(world, this, !razed) : null;
     if (st) {
-      _seeded(this._rng || (this._rng = _rngFor(this)), () => { _stSolve(world, st, _stStrike(world, st, amount, hitPoint, blow)); });
+      _seeded(this._rng || (this._rng = _rngFor(this)), () => { _stSolve(world, st, _stStrike(world, st, amount, hitPoint, blow), false, hitPoint ? amount / this.maxHp : 0); });
       _stHealth(st);
     }
     if (this.hp <= 0) {
@@ -1347,7 +1350,7 @@ export class Building {
     // as one sinking mass), and only then leaves the scene (_startFall / _updateFalls).
     // null: it goes at once, as every building used to.
     // (with a structure: what is left of it gives up, _stCollapse, and comes down as its pieces)
-    const st = world ? _structFor(world, this) : null;
+    const st = world ? _structFor(world, this) : null;   // (a low one only if a blow has given it one: see damage)
     const fall = world ? (st ? _stCollapse(world, this, st) : _startFall(world, this)) : null;
     if (_chunkWorld && !st) _chunkWorld.removeStatic(this);
     if (this._dmg) _dropDamage(this, false);   // (its bands and blocks have its holes now)
@@ -1424,8 +1427,10 @@ export class Building {
     // (Not a crushed low one: it lies there itself. Not a bridge, nor anything over water.)
     if (world && world.scene && !festival && !ruin && !this.isBridge && this.h >= _SQUASH_H
         && !(world.isWater && world.isWater(this.group.position.x, this.group.position.z))) {
-      addRubbleHeap(world.scene, this.group.position.x, this.group.position.z, this.w, this.d, this.h, _tintOf(this),
-        typeof world.time === 'number' ? world.time : 0, fall ? fall.T * 0.9 + 0.25 : 0.4);
+      // (the mound lies as the lot lies, turned with it; under a building that came down in pieces it is their bed)
+      const ob = this.obb;
+      addRubbleHeap(world.scene, st ? st.x : this.group.position.x, st ? st.z : this.group.position.z, st ? st.W : ob ? ob.hw * 2 : this.w, st ? st.D : ob ? ob.hd * 2 : this.d, st ? st.H : this.h, _tintOf(this),
+        typeof world.time === 'number' ? world.time : 0, fall ? fall.T * 0.9 + 0.25 : 0.4, st ? st.rot : ob ? Math.atan2(ob.s, ob.c) : 0, st ? 0.55 : 1);
     }
     if (world) _setPieces(world, this);
     if (world) {
@@ -3227,17 +3232,28 @@ function _endFall(f, inScene = true) {
 // once; past them, and for low buildings, bridges, festival kit, landmarks built as their
 // own meshes, buildings seen only as their far model, and online, the fall above is used.
 const _ST_MAX = isMobile ? 4 : 26;
-const _ST_CHUNKS = isMobile ? 10 : 80;
-const _ST_MESHES = isMobile ? 16 : 150;
+const _ST_CHUNKS = isMobile ? 10 : 120;
+const _ST_MESHES = isMobile ? 16 : 400;
 const _ST_CELL = isMobile ? 4 : 3;               // u: a structural cell (a few bays, three or four storeys)
 const _ST_DIM = isMobile ? [5, 14] : [8, 30];    // most cells across, and up
-const _ST_MIN_H = 8;
+const _ST_MIN_H = 2.5;                            // u: lower than this (a kiosk, a shed) is only ever crushed
+const _ST_KICK_H = 6;                            // u: lower than this it has no structure worth solving: a blow that fells it kicks it apart
 const _ST_PER_FRAME = isMobile ? 1 : 3;          // structures made in one frame (each slices its model level by level)
 const _ST_HP = 0.5;                              // a full level's cells together hold this share of the building's health
 const _ST_DOWN = 0.4;                            // less than this of its structure standing: the building is down
 const _ST_K_HIT = 0.004;                         // health a building takes from a piece landing on it, per unit of energy
 const _ST_BREAK = 55;                            // energy per cell (u2/s2) a piece loses in a blow before it breaks up
 const _ST_LOSE = [0.1, 0.05, 0.02, 0];           // share of its cells a piece may lose to one blow, by how often it has broken up
+// How a building breaks, by what it is built of. A steel frame holds together: large pieces, some left hanging by
+// what has not yet torn, glass all round a blow. Masonry and low concrete crumble: more of a piece is lost to every
+// blow, it breaks into more and smaller ones, with more dust, and nothing hangs.
+//   lose: x the share of its cells a piece loses to a blow; parts: more pieces when it breaks up; flung: the most
+//   fine cells in a piece a blow knocks out; hang: the chance a piece that comes loose beside standing structure
+//   hangs from it first; dust: x the dust; glass: x the glass
+const _ST_MAT = {
+  frame: { lose: 1, parts: 0, flung: 14, hang: 0.6, dust: 1, glass: 1 },
+  masonry: { lose: 1.9, parts: 1, flung: 6, hang: 0, dust: 1.5, glass: 0.25 },
+};
 const _ST_RUIN = 2.0;                            // s a ruin that must make room takes to sink away
 const _structs = [];
 const _stRecs = [];        // every loose piece: { st, id, cells, n, body, meshes, cores, inv0, M, ... }
@@ -3275,20 +3291,43 @@ function _stRoom(world, n) {
   return _structs.length < _ST_MAX && _stMeshes + n <= _ST_MESHES;
 }
 /** b's structure: the one it has, or a new one if it can have one now. null: it keeps the old damage and fall. */
-function _structFor(world, b) {
+/** The meshes of a landmark built as its own objects (a great wheel, a pavilion), as the slots an instanced building
+ *  has: { im: the mesh, idx: -1, m0: where it stands, real: true }. null: not such a building, or too many. */
+function _stOwnSlots(b) {
+  const top = b.customMesh;
+  if (!top || top === _GLB_MARKER || !top.isObject3D || !top.parent) return null;
+  top.updateWorldMatrix(true, true);
+  const out = [];
+  let bad = false;
+  top.traverse((o) => {
+    if (!o.isMesh || !o.visible) return;
+    if (o.isSkinnedMesh || o.isInstancedMesh || Array.isArray(o.material) || !o.geometry.attributes.position) { bad = true; return; }
+    out.push({ im: o, idx: -1, m0: o.matrixWorld.clone(), real: true });
+  });
+  return bad || !out.length || out.length > 10 ? null : out;
+}
+/** A slot of the building leaves the city's shared meshes (or, a mesh of its own, is hidden); back: it returns. */
+function _stHide(sl, back = false) {
+  if (sl.real) { sl.im.visible = back; return; }
+  sl.im.setMatrixAt(sl.idx, back ? sl.m0 : _zeroMatrix); sl.im.instanceMatrix.needsUpdate = true;
+}
+/** low: a building under _SQUASH_H may have one too (a blow, not a foot coming down on it: that one is crushed). */
+function _structFor(world, b, low = false) {
   if (b._st) return b._st.fade >= 0 ? null : b._st;
   if (world.noStructure || world.noCrownSnap === true || !world.scene || typeof world.time !== 'number') return null;
-  if (b.fest || b.isFence || b.isBridge || b._wound || b._crownCut || !(b.h >= _ST_MIN_H) || !b._glbSlots || !b._glbSlots.length) return null;
-  const near0 = b._glbSlots.filter((s) => !s.im.userData.lodFar);
-  if (!near0.length || near0.length > 6 || !near0.every((s) => s.im.visible !== false && s.im.parent)) return null;
+  if (b.fest || b.isFence || b._wound || b._crownCut || !(b.h >= (low ? _ST_MIN_H : _SQUASH_H))) return null;
+  const own = b._glbSlots && b._glbSlots.length ? null : _stOwnSlots(b);
+  if (!own && !(b._glbSlots && b._glbSlots.length)) return null;
+  const near0 = own || b._glbSlots.filter((s) => !s.im.userData.lodFar);
+  if (!near0.length || near0.length > 10 || !near0.every((s) => s.im.visible !== false && s.im.parent)) return null;
   if (_stMadeT !== world.time) { _stMadeT = world.time; _stMadeN = 0; }
   if (_stMadeN >= _ST_PER_FRAME || !_stRoom(world, near0.length)) return null;
   _stMadeN++;
   if (b._crit) _clearCritical(b, true);
   if (b._dmg) _dropDamage(b, true);
   rememberBuilding(b);
-  const slots = b._glbSlots.map((s) => { const m0 = new THREE.Matrix4(); originalMatrix(b, s.im, s.idx, m0); return { im: s.im, idx: s.idx, m0 }; });
-  const near = slots.filter((s) => !s.im.userData.lodFar);
+  const slots = own || b._glbSlots.map((s) => { const m0 = new THREE.Matrix4(); originalMatrix(b, s.im, s.idx, m0); return { im: s.im, idx: s.idx, m0 }; });
+  const near = own || slots.filter((s) => !s.im.userData.lodFar);
   const tris = _nearTris(near);
   const ob = b.obb, bx = b.group.position.x, bz = b.group.position.z, c = ob ? ob.c : 1, s = ob ? ob.s : 0;
   let W = ob ? ob.hw * 2 : b.w, D = ob ? ob.hd * 2 : b.d, cx = bx, cz = bz;
@@ -3309,11 +3348,15 @@ function _structFor(world, b) {
       W = x1 - x0; D = z1 - z0;
     }
   }
-  const dim = (len, most) => (len < _ST_CELL * 1.5 ? 1 : THREE.MathUtils.clamp(Math.round(len / _ST_CELL), 2, most));
-  const nx = dim(W, _ST_DIM[0]), nz = dim(D, _ST_DIM[0]), ny = THREE.MathUtils.clamp(Math.round(H / _ST_CELL), 2, _ST_DIM[1]);
+  // (a low building: smaller cells, so that kicked apart it is a handful of pieces and not two halves; one level if it is one)
+  const cell = H < _ST_KICK_H ? Math.min(_ST_CELL, isMobile ? 3 : 2) : _ST_CELL;
+  const dim = (len, most) => (len < cell * 1.5 ? 1 : THREE.MathUtils.clamp(Math.round(len / cell), 2, most));
+  const nx = dim(W, _ST_DIM[0]), nz = dim(D, _ST_DIM[0]), ny = H < 4.5 ? 1 : THREE.MathUtils.clamp(Math.round(H / _ST_CELL), 2, _ST_DIM[1]);
   const sx = W / nx, sy = H / ny, sz = D / nz, N = nx * ny * nz;
   // Where there is building in each cell: four points of it against the model's outline at its level
   const solid = new Uint8Array(N), fill = new Uint8Array(N).fill(4);
+  // (hollow: there are no rooms in it: a bridge, a wheel or a pavilion, a lattice the slices make nothing of)
+  let hollow = !!b.isBridge || !!own || (b.h < _SQUASH_H && !!b.landmarkId);
   if (tris) {
     let low = 0;
     for (let iy = 0; iy < ny; iy++) {
@@ -3330,21 +3373,71 @@ function _structFor(world, b) {
       }
     }
     // (a model the slices make nothing of: it is taken for its box)
-    if (low < 0.25 * nx * nz * Math.ceil(ny / 2)) { solid.fill(1); fill.fill(4); }
+    if (low < 0.25 * nx * nz * Math.ceil(ny / 2)) { solid.fill(1); fill.fill(4); hollow = true; }
   } else solid.fill(1);
+  // Where there may be rooms: under a roof. Every triangle of the model is laid over a plan of points (four a
+  // cell) and the highest that covers each is kept; a cell has rooms if it is building all through and there is
+  // model over all four of its points at its height or above. So the field of a stadium, a courtyard and the air
+  // inside a lattice stay empty, and only what is roofed is furnished.
+  let rooms = null;
+  if (tris && !hollow && !isMobile) {
+    const gx = nx * 2, gz = nz * 2, cover = new Float32Array(gx * gz).fill(-1);
+    const px = (k) => ((k >> 1) + (k & 1 ? 0.72 : 0.28)) * sx - W / 2, pz = (k) => ((k >> 1) + (k & 1 ? 0.72 : 0.28)) * sz - D / 2;
+    const kx = (lx) => { const f = (lx + W / 2) / sx, i = Math.floor(f); return i * 2 + (f - i >= 0.72 ? 2 : f - i >= 0.28 ? 1 : 0); };   // (the first point at or past lx)
+    for (const { V, ix: index, n: count } of tris) for (let t = 0; t + 2 < count; t += 3) {
+      const a = (index ? index[t] : t) * 3, b2 = (index ? index[t + 1] : t + 1) * 3, c2 = (index ? index[t + 2] : t + 2) * 3;
+      const ax = c * (V[a] - cx) - s * (V[a + 2] - cz), az = s * (V[a] - cx) + c * (V[a + 2] - cz), bx2 = c * (V[b2] - cx) - s * (V[b2 + 2] - cz), bz2 = s * (V[b2] - cx) + c * (V[b2 + 2] - cz);
+      const ccx = c * (V[c2] - cx) - s * (V[c2 + 2] - cz), ccz = s * (V[c2] - cx) + c * (V[c2 + 2] - cz);
+      const det = (bz2 - ccz) * (ax - ccx) + (ccx - bx2) * (az - ccz);
+      if (Math.abs(det) < 1e-6) continue;   // (a wall, seen from above: it covers nothing)
+      const i0 = Math.max(0, kx(Math.min(ax, bx2, ccx))), i1 = Math.min(gx - 1, kx(Math.max(ax, bx2, ccx)));
+      const fz = (lz) => { const f = (lz + D / 2) / sz, i = Math.floor(f); return i * 2 + (f - i >= 0.72 ? 2 : f - i >= 0.28 ? 1 : 0); };
+      const j0 = Math.max(0, fz(Math.min(az, bz2, ccz))), j1 = Math.min(gz - 1, fz(Math.max(az, bz2, ccz)));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const x = px(i), z = pz(j), l1 = ((bz2 - ccz) * (x - ccx) + (ccx - bx2) * (z - ccz)) / det, l2 = ((ccz - az) * (x - ccx) + (ax - ccx) * (z - ccz)) / det, l3 = 1 - l1 - l2;
+        if (l1 < -1e-4 || l2 < -1e-4 || l3 < -1e-4) continue;
+        const y = l1 * V[a + 1] + l2 * V[b2 + 1] + l3 * V[c2 + 1];
+        if (y > cover[i + gx * j]) cover[i + gx * j] = y;
+      }
+    }
+    rooms = new Uint8Array(N);
+    let any = 0;
+    for (let iy = 0; iy < ny; iy++) for (let iz = 0; iz < nz; iz++) for (let ix = 0; ix < nx; ix++) {
+      const i = ix + nx * (iz + nz * iy);
+      if (!solid[i] || fill[i] < 4) continue;
+      const need = (iy + 0.6) * sy;
+      if (cover[ix * 2 + gx * (iz * 2)] >= need && cover[ix * 2 + 1 + gx * (iz * 2)] >= need && cover[ix * 2 + gx * (iz * 2 + 1)] >= need && cover[ix * 2 + 1 + gx * (iz * 2 + 1)] >= need) { rooms[i] = 1; any++; }
+    }
+    if (!any) rooms = null;
+  }
   let perLevel = 1;
   for (let iy = 0; iy < ny; iy++) { let n = 0; for (let k = 0; k < nx * nz; k++) n += solid[k + nx * nz * iy]; perLevel = Math.max(perLevel, n); }
   const S = createStructure({ nx, ny, nz, sx, sy, sz, solid, type: H >= 15 ? 'frame' : 'masonry', cellHp: b.maxHp * _ST_HP / perLevel });
   if (!S.solidCount) return null;
-  const tex = new THREE.DataTexture(new Uint8Array(N * 4), nx * nz, ny, THREE.RGBAFormat);
+  // The fine grid. The structure is solved on cells of about 15 m; what is seen and what flies is three times as fine
+  // each way (about 5 m): a blow chips the cells it weakens before it crushes them, a piece that breaks up breaks into
+  // lumps of these, and the mask the shader reads is this grid. F is laid out as a structure is, so the same
+  // helpers (structure.js groupsOf, boxesOf, massOf, splitChunk...) work on it: id 1 stands (if its cell of the
+  // structure does), 0 is gone, 2 and up a piece. (Phones, and a model too heavy to slice: the cells themselves.)
+  let K = isMobile || !tris ? 1 : cell >= 2.6 ? 3 : 2;
+  while (K > 1 && (nx * K * nz * K > 1024 || ny * K > 128)) K--;
+  const F = { nx: nx * K, ny: ny * K, nz: nz * K, sx: sx / K, sy: sy / K, sz: sz / K, N: N * K * K * K, id: null, solid: null, chunks: new Map(), freeIds: [], nextId: 2, rev: 0 };
+  F.id = new Uint8Array(F.N).fill(1); F.solid = new Uint8Array(F.N).fill(1);
+  // (what has no structure of its own goes with the cell that owns it: which cells each owns)
+  const deco = new Map();
+  for (let i = 0; i < N; i++) if (!S.solid[i] && S.owner[i] >= 0) { const o = S.owner[i]; if (!deco.has(o)) deco.set(o, []); deco.get(o).push(i); }
+  const tex = new THREE.DataTexture(new Uint8Array(F.N * 4), F.nx * F.nz, F.ny, THREE.RGBAFormat);
   tex.magFilter = tex.minFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.flipY = false;
   const tint = _tintOf(b);
   const st = { b, S, tris, slots, near, tex, x: cx, z: cz, c, s, rot: Math.atan2(s, c), W, D, H, nx, ny, nz, sx, sy, sz, fill,
-    meshes: [], chunks: new Map(), cores: new Map(), sid: new Uint8Array(N), brk: new Uint8Array(N), rev: -1, down: false, fell: false, landedBig: false,
-    fade: -1, t0: world.time, downT: -1, seq: _stSeq++, statics: false, boxes: [], blowX: 0, blowZ: 0, rams: 0, dustT: -1, size: Math.min(1, (H + Math.max(b.w, b.d)) / 110),
+    F, K, K3: K * K * K, deco, chip: new Uint8Array(N), stand: new Uint8Array(N), mat: _ST_MAT[S.type] || _ST_MAT.frame, buckets: undefined,
+    meshes: [], chunks: new Map(), cores: new Map(), sid: new Uint8Array(F.N), brk: new Uint8Array(F.N), rev: -1, down: false, fell: false, landedBig: false,
+    fade: -1, t0: world.time, downT: -1, seq: _stSeq++, statics: false, boxes: [], blowX: 0, blowZ: 0, rams: 0, dustT: -1, inner: null, foot: null, rub: 0, scorch: -1, slab: null, hero: 0, heroTank: false, heroStairs: 0, rooms, hollow, own: !!own, sagK: 0, sagM: null, stress: null, creakT: -1, low: H < _ST_KICK_H, size: Math.min(1, (H + Math.max(b.w, b.d)) / 110),
     color: tint != null ? new THREE.Color(tint) : _boxDebrisTint || b.body.material.color, tint, world, far: null, touch: null, drop: null };
   st.touch = (px, pz, radius, top) => _stTouch(st, px, pz, radius, top);
   st.drop = () => _stDrop(st, true);
+  st.slab = new THREE.Color(0.62, 0.6, 0.56).lerp(st.color, 0.25);
+  st.inner = isMobile || !rooms ? null : _stInnerGeometry(st);
   _readyNear(near);
   for (const sl of near) {
     const im = _stPiece(st, sl, 1);
@@ -3352,7 +3445,13 @@ function _structFor(world, b) {
     world.scene.add(im);
     st.meshes.push(im);
   }
-  for (const sl of slots) { sl.im.setMatrixAt(sl.idx, _zeroMatrix); sl.im.instanceMatrix.needsUpdate = true; }
+  if (st.inner) {
+    const im = _stInner(st, 1);
+    im.frustumCulled = true; im.computeBoundingSphere();
+    world.scene.add(im);
+    st.meshes.push(im);
+  }
+  for (const sl of slots) _stHide(sl);
   // (and out of the far merged mesh of its tile: its triangles are kept, to put back if it is made whole again)
   if (b._farProxy) {
     const { index, start, count } = b._farProxy;
@@ -3369,7 +3468,7 @@ function _structFor(world, b) {
 function _stPiece(st, sl, id) {
   const im = _takePiece(sl, true), U = im.userData.carve;
   U.uCarveMode.value = 4; U.uCarveGlow.value = 0.8; U.uCarveMask.value = st.tex;
-  U.uCarveG0.value.set(st.x, 0, st.z, id); U.uCarveG1.value.set(st.c, st.s, st.nx, st.nz); U.uCarveG2.value.set(1 / st.sx, 1 / st.sy, 1 / st.sz, st.ny);
+  U.uCarveG0.value.set(st.x, 0, st.z, id); U.uCarveG1.value.set(st.c, st.s, st.F.nx, st.F.nz); U.uCarveG2.value.set(1 / st.F.sx, 1 / st.F.sy, 1 / st.F.sz, st.F.ny);
   im.userData.fallDamage = true; im.userData.structId = id;
   if (!isMobile && sl.im.castShadow) _castPiece(im);
   _stMeshes++;
@@ -3379,14 +3478,583 @@ function _stGive(im) {
   const U = im.userData.carve;
   U.uCarveMask.value = null; U.uCarveMode.value = 0;
   im.matrix.identity(); im.matrixWorld.identity();
-  _givePiece(im);
   _stMeshes--;
+  if (im.userData.sub) { im.userData.sub.pool.push(im.userData.sub); im.userData.sub = null; }
+  if (im.userData.structInner) { im.removeFromParent(); _stInnerSpare.push(im); return; }
+  _givePiece(im);
+}
+// ---- A piece draws only its own part of the model. Drawn whole through the mask, every piece put all of its
+// building's triangles through the vertex shader and threw nearly all of them away a fragment at a time: eighty
+// pieces of a 20,000-triangle tower, with its rooms, were five million triangles a frame. So the triangles of every
+// mesh of a building are sorted once into the cells of its structure they pass through (their box, a little over
+// for the jog of the break), and a piece is given an index of its own: the triangles of the cells it has any part
+// of. Its vertices are the building's own, shared; only the index is new, on a geometry from a pool.
+function _stBuckets(st) {
+  if (st.buckets !== undefined) return st.buckets;
+  st.buckets = null;
+  if (!st.tris || isMobile) return null;
+  const { nx, ny, nz, sx, sy, sz, W, D, c, s } = st, m = 0.9;
+  st.buckets = st.tris.map(({ V, ix: index, n: count }) => {
+    const cells = new Array(nx * ny * nz).fill(null), big = [], nT = (count / 3) | 0;
+    for (let t = 0; t < nT; t++) {
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+      for (let q = 0; q < 3; q++) {
+        const a = (index ? index[t * 3 + q] : t * 3 + q) * 3, rx = V[a] - st.x, rz = V[a + 2] - st.z, lx = c * rx - s * rz + W / 2, lz = s * rx + c * rz + D / 2, y = V[a + 1];
+        if (lx < x0) x0 = lx; if (lx > x1) x1 = lx; if (y < y0) y0 = y; if (y > y1) y1 = y; if (lz < z0) z0 = lz; if (lz > z1) z1 = lz;
+      }
+      const a0 = Math.max(0, Math.floor((x0 - m) / sx)), a1 = Math.min(nx - 1, Math.floor((x1 + m) / sx)), b0 = Math.max(0, Math.floor((y0 - m) / sy)), b1 = Math.min(ny - 1, Math.floor((y1 + m) / sy));
+      const c0 = Math.max(0, Math.floor((z0 - m) / sz)), c1 = Math.min(nz - 1, Math.floor((z1 + m) / sz));
+      // (a triangle of a whole wall is in every piece near that wall: kept apart, in all of them)
+      if ((a1 - a0 + 1) * (b1 - b0 + 1) * (c1 - c0 + 1) > 60 || a1 < a0 || b1 < b0 || c1 < c0) { big.push(t); continue; }
+      for (let iy = b0; iy <= b1; iy++) for (let iz = c0; iz <= c1; iz++) for (let k = a0; k <= a1; k++) { const i = k + nx * (iz + nz * iy); (cells[i] || (cells[i] = [])).push(t); }
+    }
+    return { cells, big, nT, mark: new Uint8Array(nT), index };
+  });
+  return st.buckets;
+}
+const _stSubPools = new Map();   // a mesh's geometry -> spare geometries on its vertices, each with an index of its own
+/** A geometry on the vertices of src with room for n indices; from pool, or new. */
+function _stSubTake(src, pool, n) {
+  let g = null;
+  for (let i = 0; i < pool.length; i++) if (pool[i].cap >= n) { g = pool.splice(i, 1)[0]; break; }
+  if (!g) {
+    let cap = 256; while (cap < n) cap *= 2;
+    const geo = _ownVAO(src);
+    geo.index = new THREE.BufferAttribute(new Uint32Array(cap), 1);
+    geo.index.setUsage(THREE.DynamicDrawUsage);
+    geo.drawRange = { start: 0, count: 0 };
+    g = { geo, cap, pool };
+  }
+  return g;
+}
+/** The part of near mesh k of st that the piece with these cells (of the structure: a Set) draws; null: all of it. */
+function _stSubset(st, k, coarse) {
+  const B = _stBuckets(st);
+  if (!B || !B[k] || B[k].nT < 200 || coarse.size > st.S.N * 0.6) return null;
+  const { cells, big, mark, index } = B[k], list = [];
+  for (const t of big) list.push(t);
+  for (const i of coarse) { const a = cells[i]; if (a) for (const t of a) if (!mark[t]) { mark[t] = 1; list.push(t); } }
+  for (const i of coarse) { const a = cells[i]; if (a) for (const t of a) mark[t] = 0; }
+  const src = st.near[k].g || st.near[k].im.geometry;
+  let pool = _stSubPools.get(src);
+  if (!pool) _stSubPools.set(src, pool = []);
+  const sub = _stSubTake(src, pool, Math.max(3, list.length * 3)), out = sub.geo.index.array;
+  let n = 0;
+  for (const t of list) { if (index) { out[n++] = index[t * 3]; out[n++] = index[t * 3 + 1]; out[n++] = index[t * 3 + 2]; } else { out[n++] = t * 3; out[n++] = t * 3 + 1; out[n++] = t * 3 + 2; } }
+  sub.geo.index.clearUpdateRanges(); sub.geo.index.addUpdateRange(0, Math.max(3, n)); sub.geo.index.needsUpdate = true;
+  sub.geo.drawRange.count = n;
+  return sub;
+}
+/** The same for its rooms: the floors of the cells it has any part of (they were made cell by cell: a run of the index each). */
+function _stInnerSubset(st, coarse) {
+  const inn = st.inner;
+  if (!inn || !inn.ranges || coarse.size > st.S.N * 0.6) return null;
+  let n = 0;
+  for (const i of coarse) n += inn.ranges[i * 2 + 1];
+  const sub = _stSubTake(inn.g, inn.pool, Math.max(3, n)), out = sub.geo.index.array, src = inn.g.index.array;
+  n = 0;
+  for (const i of coarse) { const s0 = inn.ranges[i * 2], cnt = inn.ranges[i * 2 + 1]; for (let q = 0; q < cnt; q++) out[n++] = src[s0 + q]; }
+  sub.geo.index.clearUpdateRanges(); sub.geo.index.addUpdateRange(0, Math.max(3, n)); sub.geo.index.needsUpdate = true;
+  sub.geo.drawRange.count = n;
+  return sub;
+}
+
+// ---- What is inside: a building's model is a shell, and a piece of a shell in the street is a box with nothing in
+// it. So every building with a structure gets its insides too, made here from its grid: a floor slab at every
+// storey of every cell there is building in (joined into as few rectangles a level as the plan allows), and two
+// walls crossing in each column of cells, floor to roof. One mesh a building, a few thousand triangles, drawn
+// through the same mask as the shell: what stands draws its part of it, and every loose piece its own, so a break
+// shows the floors in section, sheared where the wall was sheared, and a piece that lands on its side lies there as
+// the stack of floors it is. (Not on phones, which keep the boxes of _makeCores behind a break.)
+const _ST_STOREY = 0.75;     // u: about a storey (3.75 m)
+const _ST_INNER_TRIS = 40000;   // most triangles of one building's insides (a piece draws all of them through its mask)
+const _stInnerSpare = [];
+let _stInnerBase = null, _stRoomTex = null;
+const _stSteel = new THREE.Color(0x2b2724);
+// The rooms. A cell of the structure is about 15 m a side: four rooms about its middle, where its two walls cross.
+// Each kind of room has a floor seen from above (painted for one of the four and mirrored into the others), a wall
+// seen from the side, and a few pieces of furniture that stand up from the floor where the floor shows them. All of
+// it is one small texture, painted here (no image to fetch, and node has it too).
+//   kind: 0 open office, 1 meeting rooms, 2 lunch room, 3 private offices, 4 lobby, 5 plant room, 6 flat, 7 lift core,
+//         8 servers, 9 gym, 10 hotel rooms, 11 cafe
+// furniture: [x0, z0, x1, z1 (in the room's 16 x 16 plan), height u, r, g, b]
+const _ST_ROOMS = [
+  { name: 'office', items: [[3, 2, 5, 13, 0.15, 0.78, 0.65, 0.48], [9, 2, 11, 13, 0.15, 0.78, 0.65, 0.48], [6.6, 1, 7.4, 14, 0.27, 0.42, 0.5, 0.6], [13, 12, 14.5, 14.5, 0.3, 0.2, 0.5, 0.22]] },
+  { name: 'meeting', items: [[5, 4, 11, 12, 0.15, 0.3, 0.2, 0.13], [1, 1, 2, 9, 0.3, 0.86, 0.86, 0.84], [12.5, 12.5, 14.5, 14.5, 0.28, 0.2, 0.5, 0.22]] },
+  { name: 'lunch', items: [[1, 13, 10, 15, 0.18, 0.6, 0.62, 0.64], [11, 13, 13, 15, 0.38, 0.8, 0.16, 0.16], [3, 3, 7, 7, 0.15, 0.93, 0.93, 0.9], [9, 8, 13, 12, 0.15, 0.93, 0.93, 0.9], [13.2, 13, 15, 15, 0.38, 0.18, 0.28, 0.8]] },
+  { name: 'private', items: [[4, 4, 10, 7, 0.15, 0.4, 0.27, 0.17], [1, 2, 2.4, 13, 0.36, 0.45, 0.3, 0.2], [10, 9, 14, 13, 0.12, 0.24, 0.44, 0.36], [12.4, 2, 14, 3.6, 0.3, 0.2, 0.5, 0.22]] },
+  { name: 'lobby', items: [[5, 9, 12, 11, 0.2, 0.36, 0.24, 0.16], [2, 2, 4, 4, 0.26, 0.2, 0.5, 0.22], [12, 12, 14, 14, 0.26, 0.2, 0.5, 0.22], [1, 6, 3, 12, 0.12, 0.5, 0.18, 0.2]] },
+  { name: 'plant', items: [[3, 3, 9, 9, 0.36, 0.2, 0.32, 0.24], [10.5, 1, 13.5, 14, 0.22, 0.6, 0.6, 0.62], [3, 11, 9, 13, 0.2, 0.6, 0.24, 0.16]] },
+  { name: 'flat', items: [[2, 2, 7, 9, 0.1, 0.9, 0.9, 0.92], [9, 10, 13.5, 13, 0.13, 0.7, 0.2, 0.2], [1, 13, 9, 15, 0.18, 0.55, 0.56, 0.58], [10, 3, 13, 6, 0.14, 0.47, 0.33, 0.21]] },
+  { name: 'core', items: [[2, 2, 8.5, 8.5, 9, 0.22, 0.23, 0.26], [10, 2, 14, 6, 9, 0.3, 0.3, 0.33]] },
+  { name: 'servers', items: [[2, 2, 4, 13, 0.38, 0.1, 0.11, 0.13], [6, 2, 8, 13, 0.38, 0.1, 0.11, 0.13], [10, 2, 12, 13, 0.38, 0.1, 0.11, 0.13], [13.4, 4, 15, 9, 0.3, 0.7, 0.72, 0.75]] },
+  { name: 'gym', items: [[2, 2, 4.4, 6, 0.2, 0.14, 0.14, 0.16], [5.6, 2, 8, 6, 0.2, 0.14, 0.14, 0.16], [10, 2, 14, 3.4, 0.24, 0.55, 0.56, 0.6], [2, 9, 6, 13, 0.03, 0.5, 0.3, 0.7], [8, 9, 12, 13, 0.03, 0.3, 0.6, 0.4]] },
+  { name: 'hotel', items: [[3, 2, 9, 9, 0.11, 0.95, 0.95, 0.96], [1, 2, 2.6, 4, 0.12, 0.4, 0.27, 0.17], [9.4, 2, 11, 4, 0.12, 0.4, 0.27, 0.17], [10, 10, 13.5, 13, 0.13, 0.6, 0.48, 0.2], [2, 12, 8, 14, 0.15, 0.4, 0.27, 0.17]] },
+  { name: 'cafe', items: [[1, 12.6, 11, 14.6, 0.2, 0.33, 0.21, 0.13], [3, 3, 6, 6, 0.15, 0.96, 0.96, 0.94], [9, 3, 12, 6, 0.15, 0.96, 0.96, 0.94], [6, 8, 9, 11, 0.15, 0.96, 0.96, 0.94], [12, 12.6, 14.6, 14.6, 0.36, 0.62, 0.64, 0.66]] },
+];
+const _ST_TILE = 64, _ST_ATLAS_W = 1024, _ST_ATLAS_H = 160;
+function _stRoomAtlas() {
+  if (_stRoomTex) return _stRoomTex;
+  const W = _ST_ATLAS_W, H = _ST_ATLAS_H, px = new Uint8Array(W * H * 4).fill(255);
+  const put = (x, y, c2) => { if (x < 0 || y < 0 || x >= W || y >= H) return; const o = (y * W + x) * 4; px[o] = c2[0]; px[o + 1] = c2[1]; px[o + 2] = c2[2]; };
+  // (a room's plan, mirrored into the four rooms of tile t. It is drawn on a 16 x 16 plan, two texels to the unit;
+  // f / frect put single texels, on the 32 x 32 one, for what is smaller: a keyboard, a plate, a chair's back)
+  const plan = (t, paint) => {
+    const f = (x, y, c2) => { if (x < 0 || y < 0 || x > 31 || y > 31) return; x |= 0; y |= 0; for (const [mx, my] of [[x, y], [63 - x, y], [x, 63 - y], [63 - x, 63 - y]]) put(t * 64 + mx, my, c2); };
+    const frect = (x0, y0, x1, y1, c2) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) f(x, y, c2); };
+    const q = (x, y, c2) => { x |= 0; y |= 0; frect(x * 2, y * 2, x * 2 + 1, y * 2 + 1, c2); };
+    const rect = (x0, y0, x1, y1, c2) => frect(x0 * 2, y0 * 2, x1 * 2 + 1, y1 * 2 + 1, c2);
+    const disc = (cx, cy, r, c2) => { for (let y = Math.floor(cy * 2 - r * 2); y <= cy * 2 + r * 2; y++) for (let x = Math.floor(cx * 2 - r * 2); x <= cx * 2 + r * 2; x++) if ((x + 0.5 - cx * 2) ** 2 + (y + 0.5 - cy * 2) ** 2 <= r * r * 4) f(x, y, c2); };
+    const floor = (fn) => { for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) f(x, y, fn(x, y)); };
+    paint({ q, rect, disc, floor, f, frect });
+  };
+  const n = (x, y) => ((x * 7 + y * 13) % 5) - 2;
+  const chair = (f, x, y, c2, back) => { f(x, y, c2); f(x + 1, y, c2); f(x, y + 1, c2); f(x + 1, y + 1, c2); f(x + (back === 1 ? 2 : back === -1 ? -1 : 0), y, [c2[0] * 0.6, c2[1] * 0.6, c2[2] * 0.6]); f(x + (back === 1 ? 2 : back === -1 ? -1 : 0), y + 1, [c2[0] * 0.6, c2[1] * 0.6, c2[2] * 0.6]); };
+  // 0 open office: carpet tiles, two rows of desks with screens, keyboards and papers, chairs, a partition, a plant
+  plan(0, ({ rect, floor, f, frect, disc }) => {
+    floor((x, y) => (x % 8 === 0 || y % 8 === 0 ? [78, 90, 110] : [84 + n(x, y) * 2, 97 + n(x, y) * 2, 118 + n(x, y) * 2]));
+    for (const dx of [3, 9]) {
+      rect(dx, 2, dx + 1, 12, [198, 166, 122]);
+      for (let y = 5; y <= 23; y += 6) {
+        const lft = dx === 3;
+        frect(dx * 2 + (lft ? 2 : 0), y, dx * 2 + (lft ? 3 : 1), y + 2, [26, 28, 36]); f(dx * 2 + (lft ? 2 : 1), y + 1, [90, 160, 230]);
+        frect(dx * 2 + (lft ? 0 : 2), y, dx * 2 + (lft ? 0 : 3) + (lft ? 0 : -1), y + 2, [228, 228, 224]); f(dx * 2 + (lft ? 1 : 2), y + 3, [250, 250, 246]);
+        chair(f, dx * 2 + (lft ? -3 : 5), y, [44, 70, 130], lft ? -1 : 1);
+      }
+    }
+    rect(7, 1, 7, 13, [108, 128, 152]); disc(14, 13.5, 0.9, [50, 128, 56]); f(27, 26, [120, 80, 50]);
+  });
+  // 1 meeting rooms: boards, a rug, a long dark table with laptops and cups, chairs round it, a screen on the wall
+  plan(1, ({ rect, floor, f, frect, disc }) => {
+    floor((x, y) => (x % 8 === 0 ? [128, 92, 60] : [152 + n(x, y) * 2, 112 + n(x, y) * 2, 76]));
+    rect(3, 2, 12, 13, [124, 44, 48]); frect(6, 4, 25, 4, [150, 70, 70]); frect(6, 27, 25, 27, [150, 70, 70]);
+    rect(5, 4, 10, 11, [72, 48, 32]); frect(11, 9, 20, 22, [84, 56, 38]);
+    for (let y = 9; y <= 21; y += 4) { frect(12, y, 13, y + 1, [190, 194, 200]); frect(18, y + 1, 19, y + 2, [190, 194, 200]); f(15, y, [250, 250, 250]); chair(f, 7, y, [232, 232, 226], -1); chair(f, 22, y, [232, 232, 226], 1); }
+    chair(f, 15, 5, [232, 232, 226], 0); chair(f, 15, 25, [232, 232, 226], 0);
+    rect(1, 1, 1, 9, [220, 222, 224]); frect(2, 6, 2, 14, [40, 60, 90]); disc(13.5, 13.5, 0.9, [50, 128, 56]);
+  });
+  // 2 lunch room: checkered tiles, round tables with plates and orange chairs, a counter with a sink, a fridge, vending machines
+  plan(2, ({ rect, floor, f, frect, disc }) => {
+    floor((x, y) => (((x >> 2) + (y >> 2)) & 1 ? [234, 234, 228] : [96, 172, 170]));
+    for (const [cx, cy] of [[5, 5], [11, 10]]) {
+      disc(cx, cy, 2.2, [246, 246, 242]);
+      for (const [ox, oy] of [[-2, 0], [2, 0], [0, -2], [0, 2]]) { f(cx * 2 + ox, cy * 2 + oy, [210, 214, 220]); f(cx * 2 + ox * 3, cy * 2 + oy * 3, [238, 142, 44]); f(cx * 2 + ox * 3 + (ox ? 0 : 1), cy * 2 + oy * 3 + (oy ? 0 : 1), [238, 142, 44]); }
+      f(cx * 2, cy * 2, [200, 60, 50]);
+    }
+    rect(1, 13, 9, 14, [152, 158, 162]); frect(6, 26, 9, 28, [110, 116, 122]); frect(12, 26, 14, 27, [60, 64, 70]);
+    rect(11, 13, 12, 14, [204, 42, 42]); rect(13, 13, 14, 14, [44, 74, 204]); f(23, 27, [250, 230, 230]); f(27, 27, [220, 230, 250]);
+  });
+  // 3 private offices: a beige carpet, a desk with its screen, a wall of books, a green sofa and a low table, a plant
+  plan(3, ({ rect, floor, f, frect, disc }) => {
+    floor((x, y) => [170 + n(x, y) * 2, 152 + n(x, y) * 2, 126 + n(x, y)]);
+    frect(6, 16, 26, 28, [150, 132, 108]);
+    rect(4, 4, 9, 6, [104, 70, 44]); frect(12, 9, 15, 10, [26, 28, 36]); frect(17, 11, 19, 12, [240, 240, 236]); chair(f, 13, 15, [50, 50, 56], 0);
+    for (let y = 4; y <= 25; y++) { f(2, y, [[170, 50, 44], [44, 90, 150], [200, 170, 60], [60, 120, 70], [120, 70, 130]][y % 5]); f(3, y, [90, 60, 40]); }
+    rect(10, 9, 13, 12, [62, 112, 92]); frect(20, 18, 27, 19, [44, 84, 68]); frect(14, 20, 17, 23, [120, 84, 54]); disc(13, 3, 1.2, [50, 128, 56]);
+  });
+  // 4 lobby: veined marble with a dark border, a reception desk, a red runner, planters, a ring of seats
+  plan(4, ({ rect, disc, floor, f, frect }) => {
+    floor((x, y) => ((x + y) % 13 === 0 || (x * 3 - y) % 17 === 0 ? [196, 192, 186] : x <= 1 || y <= 1 ? [74, 70, 68] : [226, 222, 212]));
+    rect(7, 1, 9, 8, [152, 34, 44]); frect(14, 2, 14, 17, [210, 170, 80]); frect(19, 2, 19, 17, [210, 170, 80]);
+    rect(5, 9, 12, 10, [92, 62, 40]); rect(5, 11, 12, 11, [58, 40, 28]); frect(14, 19, 15, 20, [26, 28, 36]); frect(20, 19, 21, 20, [26, 28, 36]);
+    disc(3, 3, 1.3, [52, 128, 58]); disc(13, 13, 1.3, [52, 128, 58]); f(6, 6, [120, 80, 50]); f(26, 26, [120, 80, 50]);
+    frect(2, 14, 5, 23, [130, 50, 56]); frect(2, 13, 2, 24, [96, 36, 40]);
+  });
+  // 5 plant room: bare concrete, machines with their fans, ducts, pipes, a hazard line
+  plan(5, ({ rect, floor, f, frect, disc }) => {
+    floor((x, y) => (x <= 3 && x >= 2 || y <= 3 && y >= 2 ? ((x + y) % 4 < 2 ? [226, 190, 40] : [30, 30, 30]) : [72 + n(x, y) * 2, 72 + n(x, y) * 2, 76]));
+    rect(3, 3, 8, 8, [52, 84, 62]); disc(4.5, 4.5, 1.1, [30, 40, 34]); disc(7.5, 7.5, 1.1, [30, 40, 34]); f(9, 9, [200, 200, 200]); f(15, 15, [200, 200, 200]);
+    rect(11, 2, 13, 13, [152, 152, 158]); for (let y = 6; y <= 26; y += 5) frect(22, y, 27, y, [110, 110, 116]);
+    rect(3, 11, 8, 12, [150, 60, 40]); frect(6, 26, 17, 26, [50, 90, 180]); frect(6, 28, 17, 28, [220, 190, 50]);
+  });
+  // 6 flat: pale boards, a bed with pillows and a blue cover, a red sofa on a rug before a screen, a kitchen counter with its hob, a round table
+  plan(6, ({ rect, floor, f, frect, disc }) => {
+    floor((x, y) => (y % 6 === 0 ? [168, 132, 90] : (x + (y / 6 | 0) * 5) % 11 === 0 ? [176, 140, 96] : [190 + n(x, y) * 2, 152 + n(x, y) * 2, 106]));
+    rect(2, 2, 6, 8, [236, 236, 240]); rect(2, 4, 6, 8, [70, 100, 170]); frect(5, 4, 8, 6, [252, 252, 252]); frect(10, 4, 13, 6, [252, 252, 252]); frect(4, 8, 13, 8, [56, 82, 140]);
+    frect(1, 4, 2, 7, [120, 84, 54]); f(2, 5, [250, 230, 160]);
+    rect(8, 9, 13, 13, [206, 190, 150]); rect(9, 10, 13, 12, [178, 52, 52]); frect(18, 20, 27, 20, [140, 40, 40]); frect(20, 28, 25, 28, [22, 22, 26]);
+    rect(1, 13, 8, 14, [140, 142, 148]); frect(6, 27, 9, 28, [40, 40, 44]); f(7, 27, [200, 80, 40]); f(13, 27, [180, 184, 190]); disc(11, 4, 1.4, [120, 84, 54]); f(22, 8, [240, 240, 236]);
+  });
+  // 7 lift core: dark floor, the shafts with their doors, the stair
+  plan(7, ({ rect, floor, frect }) => {
+    floor((x, y) => [50 + n(x, y) * 2, 50 + n(x, y) * 2, 56]);
+    rect(2, 2, 8, 8, [18, 18, 22]); frect(4, 4, 9, 9, [10, 10, 12]); frect(12, 4, 16, 9, [10, 10, 12]); frect(6, 17, 9, 17, [170, 174, 180]); frect(12, 17, 15, 17, [170, 174, 180]);
+    for (let y = 4; y <= 13; y++) frect(20, y, 27, y, y % 2 ? [120, 120, 126] : [84, 84, 90]);
+    frect(19, 4, 19, 13, [200, 180, 60]);
+  });
+  // 8 servers: a raised floor, three rows of racks with their lights, a cold aisle, a desk
+  plan(8, ({ rect, floor, f, frect }) => {
+    floor((x, y) => (x % 4 === 0 || y % 4 === 0 ? [44, 52, 70] : [58, 68, 90]));
+    frect(10, 4, 11, 27, [150, 190, 220]);
+    for (const dx of [2, 6, 10]) { rect(dx, 2, dx + 1, 12, [22, 24, 28]); for (let y = 5; y <= 25; y += 2) { f(dx * 2 + 3, y, (y * 7 + dx) % 5 === 0 ? [250, 170, 40] : [60, 230, 110]); f(dx * 2, y, [50, 120, 220]); } }
+    frect(27, 8, 29, 17, [180, 184, 190]); f(28, 12, [26, 28, 36]);
+  });
+  // 9 gym: a rubber floor with a lane round it, treadmills, a rack of weights, mats
+  plan(9, ({ rect, floor, f, frect, disc }) => {
+    floor((x, y) => (x === 2 || y === 2 ? [230, 200, 60] : [52 + n(x, y) * 2, 54 + n(x, y) * 2, 60]));
+    for (const dx of [2, 6]) { frect(dx * 2 + 1, 5, dx * 2 + 4, 12, [28, 28, 32]); frect(dx * 2 + 2, 6, dx * 2 + 3, 11, [90, 90, 96]); frect(dx * 2 + 1, 4, dx * 2 + 4, 4, [200, 60, 50]); }
+    rect(10, 2, 13, 3, [140, 142, 150]); for (let x = 20; x <= 27; x += 2) disc(x / 2 + 0.25, 4.6, 0.6, [30, 30, 34]);
+    rect(2, 9, 5, 12, [128, 76, 180]); rect(8, 9, 11, 12, [76, 154, 102]); frect(4, 28, 27, 29, [170, 200, 214]);
+  });
+  // 10 hotel: a patterned carpet, a double bed with its runner, night stands with lamps, an armchair, a desk
+  plan(10, ({ rect, floor, f, frect, disc }) => {
+    floor((x, y) => ((x + y) % 6 === 0 || (x - y + 60) % 6 === 0 ? [136, 44, 60] : [112 + n(x, y) * 2, 34, 48]));
+    rect(3, 2, 8, 8, [244, 244, 246]); frect(7, 4, 10, 6, [255, 255, 255]); frect(13, 4, 16, 6, [255, 255, 255]); frect(6, 13, 17, 15, [206, 170, 70]);
+    frect(2, 4, 4, 7, [104, 70, 44]); frect(19, 4, 21, 7, [104, 70, 44]); f(3, 5, [255, 236, 170]); f(20, 5, [255, 236, 170]);
+    rect(10, 10, 13, 12, [156, 124, 52]); disc(11.75, 11.5, 0.7, [190, 156, 70]); rect(2, 12, 7, 13, [104, 70, 44]); frect(8, 25, 10, 26, [26, 28, 36]); chair(f, 8, 21, [60, 50, 44], 0);
+  });
+  // 11 cafe: warm boards, round tables with white cloths and settings, a bar with stools, a coffee machine
+  plan(11, ({ rect, floor, f, frect, disc }) => {
+    floor((x, y) => (x % 6 === 0 ? [118, 80, 52] : [142 + n(x, y) * 2, 100 + n(x, y) * 2, 66]));
+    for (const [cx, cy] of [[4.5, 4.5], [10.5, 4.5], [7.5, 9.5]]) {
+      disc(cx, cy, 1.5, [250, 250, 246]); f(cx * 2, cy * 2, [200, 60, 60]);
+      for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) { f(cx * 2 + ox * 2, cy * 2 + oy * 2, [214, 218, 224]); f(cx * 2 + ox * 4, cy * 2 + oy * 4, [60, 44, 36]); f(cx * 2 + ox * 4 + (ox ? 0 : 1), cy * 2 + oy * 4 + (oy ? 0 : 1), [60, 44, 36]); }
+    }
+    rect(1, 13, 10, 14, [84, 54, 34]); frect(2, 25, 21, 25, [50, 34, 24]); for (let x = 3; x <= 20; x += 4) { f(x, 23, [200, 60, 50]); f(x + 1, 23, [200, 60, 50]); }
+    rect(12, 13, 14, 14, [158, 162, 168]); f(26, 27, [40, 40, 44]); f(28, 27, [220, 200, 120]);
+  });
+  // The walls, from the side: 64 wide, 16 high, floor at the bottom (r: on a 32 x 8 plan, two texels to the unit; fr: single texels)
+  const wall = (t, base, paint) => {
+    const fr = (x0, y0, x1, y1, c2) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) put(t * 64 + x, 64 + y, c2); };
+    const r = (x0, y0, x1, y1, c2) => fr(x0 * 2, y0 * 2, x1 * 2 + 1, y1 * 2 + 1, c2);
+    fr(0, 0, 63, 15, base); fr(0, 0, 63, 1, [base[0] * 0.6, base[1] * 0.6, base[2] * 0.6]);
+    paint(r, fr);
+  };
+  const door = (fr, x, c2) => { fr(x, 0, x + 6, 11, c2); fr(x + 5, 5, x + 5, 6, [230, 200, 90]); fr(x, 12, x + 6, 12, [c2[0] * 0.6, c2[1] * 0.6, c2[2] * 0.6]); };
+  wall(0, [228, 226, 218], (r, fr) => { r(4, 3, 12, 6, [150, 150, 150]); r(5, 4, 11, 5, [252, 252, 252]); fr(12, 9, 16, 9, [200, 60, 50]); fr(13, 10, 19, 10, [50, 90, 180]); door(fr, 40, [122, 86, 58]); r(26, 0, 30, 3, [100, 112, 124]); fr(53, 4, 54, 5, [60, 66, 72]); fr(57, 4, 58, 5, [60, 66, 72]); fr(30, 10, 33, 13, [250, 250, 250]); fr(31, 11, 32, 12, [30, 30, 30]); });
+  wall(1, [150, 190, 206], (r, fr) => { r(0, 2, 31, 4, [216, 232, 238]); for (let x = 0; x < 64; x += 16) fr(x, 0, x, 15, [60, 66, 72]); fr(0, 15, 63, 15, [60, 66, 72]); r(12, 0, 15, 5, [110, 140, 152]); fr(29, 5, 29, 6, [230, 230, 230]); });
+  wall(2, [238, 238, 232], (r, fr) => { r(0, 5, 31, 6, [84, 160, 158]); for (let x = 2; x < 64; x += 8) fr(x, 12, x, 12, [230, 230, 230]); r(3, 0, 5, 5, [204, 42, 42]); fr(7, 3, 9, 8, [250, 230, 230]); fr(10, 3, 10, 4, [40, 40, 40]); r(6, 0, 8, 5, [44, 74, 204]); fr(13, 3, 15, 8, [220, 230, 250]); r(12, 0, 14, 5, [176, 180, 186]); fr(27, 0, 27, 11, [120, 124, 130]); r(17, 0, 28, 2, [150, 156, 160]); fr(40, 6, 45, 8, [40, 40, 44]); fr(48, 6, 50, 9, [200, 200, 204]); });
+  wall(3, [206, 190, 162], (r, fr) => { for (let x = 4; x <= 25; x++) for (let y = 1; y <= 12; y++) if (y % 4 !== 0) fr(x, y, x, y, [[170, 50, 44], [44, 90, 150], [200, 170, 60], [60, 120, 70], [120, 70, 130], [230, 226, 210]][(x * 3 + (y >> 2) * 5 + (x >> 2)) % 6]); for (const y of [0, 4, 8, 12]) fr(4, y, 25, y, [90, 60, 40]); door(fr, 40, [122, 86, 58]); r(26, 3, 29, 5, [60, 90, 120]); fr(53, 7, 58, 10, [226, 220, 200]); fr(52, 6, 59, 6, [90, 60, 40]); fr(52, 11, 59, 11, [90, 60, 40]); });
+  wall(4, [134, 94, 60], (r, fr) => { r(0, 6, 31, 6, [222, 182, 84]); for (let x = 6; x < 64; x += 14) fr(x, 0, x, 11, [104, 72, 46]); r(12, 2, 19, 4, [222, 182, 84]); fr(26, 5, 37, 8, [134, 94, 60]); fr(28, 6, 29, 7, [250, 240, 200]); fr(32, 6, 35, 7, [250, 240, 200]); });
+  wall(5, [82, 82, 88], (r, fr) => { r(0, 5, 31, 5, [190, 50, 44]); r(0, 3, 31, 3, [50, 90, 180]); r(0, 1, 31, 1, [220, 190, 50]); r(8, 0, 9, 7, [150, 150, 156]); r(22, 0, 26, 4, [52, 84, 62]); fr(46, 2, 51, 7, [30, 40, 34]); fr(56, 9, 59, 12, [226, 190, 40]); fr(57, 10, 58, 11, [30, 30, 30]); });
+  wall(6, [216, 202, 182], (r, fr) => { r(4, 3, 7, 5, [70, 50, 36]); r(5, 4, 6, 4, [120, 170, 200]); r(12, 1, 18, 4, [22, 22, 26]); fr(26, 3, 35, 7, [40, 60, 90]); door(fr, 44, [122, 86, 58]); r(28, 3, 29, 5, [200, 120, 60]); fr(0, 13, 63, 13, [196, 182, 162]); });
+  wall(7, [122, 126, 132], (r, fr) => { for (const x of [8, 28, 48]) { fr(x, 0, x + 11, 11, [168, 172, 178]); fr(x + 5, 0, x + 6, 11, [70, 72, 78]); fr(x + 13, 5, x + 13, 6, [230, 200, 80]); fr(x + 3, 13, x + 8, 13, [240, 80, 60]); } });
+  wall(8, [40, 46, 60], (r, fr) => { for (let x = 3; x < 64; x += 10) { fr(x, 0, x + 6, 12, [22, 24, 28]); for (let y = 2; y <= 11; y += 2) { fr(x + 1, y, x + 1, y, [60, 230, 110]); fr(x + 3, y, x + 3, y, (x + y) % 3 ? [50, 120, 220] : [250, 170, 40]); } } fr(0, 14, 63, 14, [150, 190, 220]); });
+  wall(9, [170, 200, 214], (r, fr) => { fr(0, 2, 63, 12, [190, 218, 230]); for (let x = 0; x < 64; x += 12) fr(x, 2, x, 12, [120, 150, 166]); fr(6, 0, 11, 3, [30, 30, 34]); fr(18, 0, 23, 3, [30, 30, 34]); fr(40, 4, 52, 4, [140, 142, 150]); for (let x = 41; x <= 51; x += 3) fr(x, 3, x + 1, 5, [30, 30, 34]); });
+  wall(10, [196, 170, 140], (r, fr) => { fr(0, 6, 63, 6, [156, 124, 52]); fr(8, 2, 27, 5, [110, 40, 54]); fr(8, 2, 27, 2, [70, 46, 32]); fr(12, 8, 23, 12, [226, 214, 180]); fr(11, 7, 24, 7, [156, 124, 52]); fr(11, 13, 24, 13, [156, 124, 52]); door(fr, 44, [104, 70, 44]); fr(34, 9, 36, 12, [255, 236, 170]); });
+  wall(11, [150, 104, 70], (r, fr) => { fr(0, 9, 63, 15, [58, 70, 62]); fr(4, 10, 23, 13, [30, 36, 32]); for (let x = 6; x <= 21; x += 3) fr(x, 11, x + 1, 11, [230, 230, 220]); fr(30, 0, 55, 4, [84, 54, 34]); for (let x = 32; x <= 53; x += 3) { fr(x, 6, x, 8, [[60, 120, 70], [170, 50, 44], [200, 170, 60], [230, 230, 220]][x % 4]); } fr(30, 5, 55, 5, [50, 34, 24]); fr(58, 0, 61, 6, [158, 162, 168]); });
+  // The ceiling, from below: panels, the lights in them, a vent here and there
+  for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) put(x, 96 + y, x % 16 === 0 || y % 16 === 0 ? [178, 178, 174] : (x % 32 >= 12 && x % 32 <= 19 && y % 32 >= 4 && y % 32 <= 27) ? [255, 252, 232] : (x % 32 >= 2 && x % 32 <= 6 && y % 32 >= 2 && y % 32 <= 6) ? ((x + y) % 2 ? [150, 150, 150] : [210, 210, 206]) : [232, 232, 226]);
+  // (and, right of it, plain white: for what is coloured by its corners alone: furniture, the edge of a floor)
+  const map = new THREE.DataTexture(px, W, H, THREE.RGBAFormat);
+  map.colorSpace = THREE.SRGBColorSpace; map.magFilter = THREE.NearestFilter; map.minFilter = THREE.LinearMipmapLinearFilter; map.generateMipmaps = true; map.flipY = false; map.needsUpdate = true;
+  return (_stRoomTex = map);
+}
+/** The insides of st: every storey of every cell with building in it is a floor of rooms (its plan on the slab, a
+ *  lit ceiling under the slab above, two walls crossing in its middle), furnished as far as the building's
+ *  triangles go. The ground floor is a lobby, the top a plant room, the core lifts and stairs, the rest what such a
+ *  building holds: offices, meeting rooms and lunch rooms in a framed tower, flats in a low block. */
+function _stInnerGeometry(st) {
+  const S = st.S, { nx, ny, nz } = S, W = st.W, D = st.D, sx = st.sx, sy = st.sy, sz = st.sz;
+  const at3 = (ix, iy, iz) => ix + nx * (iz + nz * iy);
+  const full = (ix, iy, iz) => ix >= 0 && iz >= 0 && iy >= 0 && ix < nx && iz < nz && iy < ny && S.solid[at3(ix, iy, iz)] === 1 && st.rooms[at3(ix, iy, iz)] === 1;
+  let cellsFull = 0;
+  for (let iy = 0; iy < ny; iy++) for (let iz = 0; iz < nz; iz++) for (let ix = 0; ix < nx; ix++) if (full(ix, iy, iz)) cellsFull++;
+  if (!cellsFull) return null;
+  // (storeys to a cell: as near a real storey as the triangles allow; and the furniture each floor of rooms can have)
+  let spc = THREE.MathUtils.clamp(Math.round(sy / _ST_STOREY), 1, 6);
+  while (spc > 1 && cellsFull * spc * 10 > _ST_INNER_TRIS * 0.75) spc--;
+  const rooms = cellsFull * spc, hs = sy / spc, th = Math.min(0.14, hs * 0.2), in0 = 0.32;
+  // (so many pieces a floor of rooms: the fraction over is had by that share of the floors)
+  const perRoomF = THREE.MathUtils.clamp((_ST_INNER_TRIS - rooms * 10) / (rooms * 10), 0, 12), perRoom = Math.floor(perRoomF);
+  const P = [], C = [], NM = [], UV = [], I = [];
+  const base = new THREE.Color(0.66, 0.64, 0.6).lerp(st.color, 0.18), side = [base.r * 0.72, base.g * 0.72, base.b * 0.72], white = [1, 1, 1];
+  const wu = 96 / _ST_ATLAS_W, wv = 112 / _ST_ATLAS_H;   // (the white patch)
+  // (corners a b c d go round; their texture corners follow uv: [u0, v0, u1, v1], turned by `turn` quarter turns)
+  const quad = (a, b, c2, d, n, col, uv = null, turn = 0) => {
+    const o = P.length / 3, pts = [a, b, c2, d];
+    const t = uv ? [[uv[0], uv[1]], [uv[2], uv[1]], [uv[2], uv[3]], [uv[0], uv[3]]] : null;
+    for (let k = 0; k < 4; k++) {
+      const p = pts[k];
+      P.push(p[0], p[1], p[2]); NM.push(n[0], n[1], n[2]); C.push(col[0], col[1], col[2]);
+      if (t) { const q = t[(k + turn) & 3]; UV.push(q[0], q[1]); } else UV.push(wu, wv);
+    }
+    I.push(o, o + 1, o + 2, o, o + 2, o + 3);
+  };
+  const T = _ST_TILE;
+  const tile = (t, row) => (row === 0 ? [(t * T + 0.5) / _ST_ATLAS_W, 0.5 / _ST_ATLAS_H, (t * T + T - 0.5) / _ST_ATLAS_W, (T - 0.5) / _ST_ATLAS_H]
+    : row === 1 ? [(t * T + 0.5) / _ST_ATLAS_W, (T + 0.5) / _ST_ATLAS_H, (t * T + T - 0.5) / _ST_ATLAS_W, (T + 15.5) / _ST_ATLAS_H]
+      : [0.5 / _ST_ATLAS_W, 96.5 / _ST_ATLAS_H, (T - 0.5) / _ST_ATLAS_W, (96 + T - 0.5) / _ST_ATLAS_H]);
+  const hash = (a, b, c2) => { let h = (a * 374761393 + b * 668265263 + c2 * 2147483647 + (st.seq + 1) * 1274126177) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const flats = S.type === 'masonry';
+  const topLevel = (ix, iz) => { for (let y = ny - 1; y >= 0; y--) if (full(ix, y, iz)) return y; return -1; };
+  const ranges = new Int32Array(S.N * 2);
+  for (let iy = 0; iy < ny; iy++) for (let iz = 0; iz < nz; iz++) for (let ix = 0; ix < nx; ix++) {
+    if (!full(ix, iy, iz)) continue;
+    ranges[at3(ix, iy, iz) * 2] = I.length;
+    const e0 = !full(ix - 1, iy, iz), e1 = !full(ix + 1, iy, iz), f0 = !full(ix, iy, iz - 1), f1 = !full(ix, iy, iz + 1);
+    const xa = ix * sx - W / 2 + (e0 ? in0 : 0), xb = (ix + 1) * sx - W / 2 - (e1 ? in0 : 0), za = iz * sz - D / 2 + (f0 ? in0 : 0), zb = (iz + 1) * sz - D / 2 - (f1 ? in0 : 0);
+    const cx = (ix + 0.5) * sx - W / 2, cz = (iz + 0.5) * sz - D / 2, core = S.str[at3(ix, iy, iz)] > 1.5, roof = topLevel(ix, iz) === iy;
+    for (let k = 0; k < spc; k++) {
+      const storey = iy * spc + k, y = iy * sy + k * hs + (storey ? 0 : 0.04), yt = y + th, yc = y + hs;
+      const r = hash(ix, iz, storey), r2 = hash(storey, 7, 3);
+      // (what this floor of rooms is: a storey is mostly one thing, as a floor of a real building is)
+      // (a floor has a use: now and then a whole storey of a tower is hotel rooms, servers or a gym, or has its cafe;
+      // within an office floor, some of the cells are meeting rooms, a lunch room, private offices)
+      const kind = core ? 7 : storey === 0 ? 4 : roof && k === spc - 1 && !flats ? 5
+        : flats ? (storey === 1 && r < 0.3 ? 11 : r < 0.74 ? 6 : r < 0.9 ? 10 : 2)
+          : r2 < 0.07 ? 10 : r2 < 0.12 ? 8 : r2 < 0.17 ? (r < 0.6 ? 9 : 2) : r2 < 0.22 ? (r < 0.5 ? 11 : 2) : r2 < 0.27 ? 6
+            : r < 0.13 ? 1 : r < 0.22 ? 2 : r < 0.36 ? 3 : 0;
+      const room = _ST_ROOMS[kind], turn = kind === 7 ? 0 : Math.floor(hash(storey, ix + 3, iz + 5) * 4);
+      // the floor, its plan on it; the ceiling of the rooms below on its underside; its edge where the plan ends
+      quad([xa, yt, zb], [xb, yt, zb], [xb, yt, za], [xa, yt, za], [0, 1, 0], white, tile(kind, 0), turn);
+      if (storey) quad([xa, y, za], [xb, y, za], [xb, y, zb], [xa, y, zb], [0, -1, 0], white, tile(0, 2));
+      if (e0) quad([xa, y, za], [xa, y, zb], [xa, yt, zb], [xa, yt, za], [-1, 0, 0], side);
+      if (e1) quad([xb, y, zb], [xb, y, za], [xb, yt, za], [xb, yt, zb], [1, 0, 0], side);
+      if (f0) quad([xb, y, za], [xa, y, za], [xa, yt, za], [xb, yt, za], [0, 0, -1], side);
+      if (f1) quad([xa, y, zb], [xb, y, zb], [xb, yt, zb], [xa, yt, zb], [0, 0, 1], side);
+      // the two walls that cross in its middle (seen from either side)
+      const wt = tile(kind, 1), wy = Math.min(yc - 0.02, iy * sy + (k + 1) * hs);
+      quad([xa, yt, cz], [xb, yt, cz], [xb, wy, cz], [xa, wy, cz], [0, 0, 1], white, wt);
+      quad([cx, yt, zb], [cx, yt, za], [cx, wy, za], [cx, wy, zb], [1, 0, 0], white, wt);
+      // its furniture, in the four rooms in turn (a room's plan is mirrored into the others, and turned with the floor)
+      const pieces = perRoom + (hash(storey + 11, ix * 5 + 1, iz * 3 + 2) < perRoomF - perRoom ? 1 : 0);
+      for (let f = 0, q0 = Math.floor(r * 4); f < pieces && f < room.items.length * 4; f++) {
+        const it = room.items[Math.floor(f / 4) % room.items.length], q = (q0 + f) & 3;
+        let u0 = it[0] / 32, v0 = it[1] / 32, u1 = it[2] / 32, v1 = it[3] / 32;
+        if (q & 1) { const t = 1 - u1; u1 = 1 - u0; u0 = t; }
+        if (q & 2) { const t = 1 - v1; v1 = 1 - v0; v0 = t; }
+        // (the plan's u runs along the floor quad's first edge, turned as the floor's texture was)
+        for (let t = 0; t < turn; t++) { const a0 = u0, a1 = u1; u0 = 1 - v1; u1 = 1 - v0; v0 = a0; v1 = a1; }
+        const bx0 = xa + (xb - xa) * u0, bx1 = xa + (xb - xa) * u1, bz0 = zb - (zb - za) * v1, bz1 = zb - (zb - za) * v0, by1 = Math.min(wy, yt + it[4]);
+        const col = [it[5], it[6], it[7]], dk = [it[5] * 0.7, it[6] * 0.7, it[7] * 0.7];
+        quad([bx0, by1, bz1], [bx1, by1, bz1], [bx1, by1, bz0], [bx0, by1, bz0], [0, 1, 0], col);
+        quad([bx1, yt, bz1], [bx1, yt, bz0], [bx1, by1, bz0], [bx1, by1, bz1], [1, 0, 0], dk);
+        quad([bx0, yt, bz0], [bx0, yt, bz1], [bx0, by1, bz1], [bx0, by1, bz0], [-1, 0, 0], dk);
+        quad([bx0, yt, bz1], [bx1, yt, bz1], [bx1, by1, bz1], [bx0, by1, bz1], [0, 0, 1], dk);
+        quad([bx1, yt, bz0], [bx0, yt, bz0], [bx0, by1, bz0], [bx1, by1, bz0], [0, 0, -1], dk);
+      }
+    }
+    ranges[at3(ix, iy, iz) * 2 + 1] = I.length - ranges[at3(ix, iy, iz) * 2];
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(NM, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2));
+  g.setIndex(P.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(I, 1) : new THREE.Uint16BufferAttribute(I, 1));
+  g.computeBoundingSphere(); g.computeBoundingBox();
+  const at = new THREE.InstancedBufferAttribute(new Float32Array(16), 16);
+  _fM.makeTranslation(st.x, 0, st.z).multiply(_fM2.makeRotationY(st.rot)).toArray(at.array);
+  return { g, at, tris: I.length / 3, rooms, perRoom: +perRoomF.toFixed(1), ranges, pool: [] };
+}
+/** A mesh of insides (geometry g, placed by at), with carve uniforms of its own; from the pool if one is spare. */
+function _stInnerTake(g, at) {
+  // (lit by the day outside, and by its own lights: the rooms show in a hole on the shaded side, and at night)
+  if (!_stInnerBase) { const map = _stRoomAtlas(); _stInnerBase = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, map, emissiveMap: map, emissive: new THREE.Color(0.3, 0.29, 0.26) }); _stInnerBase.defines = { KAIJU_CARVE_ROOMS: '' }; }
+  let im = _stInnerSpare.pop();
+  if (!im) {
+    const U = carveUniforms();
+    im = new THREE.InstancedMesh(g, carveCloneMat(_stInnerBase, U), 1);
+    im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = true;
+    im.userData.carve = U; im.userData.structInner = true;
+  }
+  const U = im.userData.carve;
+  for (let i = 0; i < 3; i++) { U.uCarveMin.value[i].setScalar(_FBIG); U.uCarveMax.value[i].setScalar(-_FBIG); }
+  im.geometry = g; im.instanceMatrix = at;
+  im.matrix.identity(); im.matrixWorld.identity();
+  _stMeshes++;
+  return im;
+}
+/** The insides of st that go with the cells of this id. */
+function _stInner(st, id) {
+  const im = _stInnerTake(st.inner.g, st.inner.at), U = im.userData.carve;
+  U.uCarveMode.value = 4; U.uCarveGlow.value = 0.6; U.uCarveMask.value = st.tex;
+  U.uCarveG0.value.set(st.x, 0, st.z, id); U.uCarveG1.value.set(st.c, st.s, st.F.nx, st.F.nz); U.uCarveG2.value.set(1 / st.F.sx, 1 / st.F.sy, 1 / st.F.sz, st.F.ny);
+  im.userData.structId = id;
+  return im;
+}
+/** What is left where a building with a structure stood, once little of its ground floor stands: the foot of its
+ *  own walls, broken off ragged a storey or two up, along its real plan (the tear shader's box: everything of the
+ *  model under a low, jogged line), and its ground slab. So the lot keeps the building's outline, not a round
+ *  mound. Drawn a hair behind what still stands of it, which is the same triangles. */
+function _stFoot(world, st) {
+  if (st.foot || st.fade >= 0 || st.b.isBridge || st.own || (world.isWater && world.isWater(st.x, st.z))) return;
+  const S = st.S, L = S.nx * S.nz;
+  let had = 0, have = 0;
+  for (let k = 0; k < L; k++) if (S.solid[k]) { had++; if (S.id[k] === 1) have++; }
+  if (have > had * 0.35 || _stMeshes + st.near.length + 1 > _ST_MESHES + 24) return;
+  st.foot = [];
+  const top = THREE.MathUtils.clamp(0.9 + 0.05 * Math.min(st.W, st.D), 1.1, 2.0), R = Math.hypot(st.W, st.D) / 2 + Math.max(2, 0.15 * Math.max(st.W, st.D));
+  const set = (im) => {
+    const U = im.userData.carve;
+    U.uCarveMode.value = 2; U.uCarveGlow.value = 0.45; U.uCarveMask.value = null;
+    U.uCarveMin.value[0].set(st.x - R, -_FBIG, st.z - R); U.uCarveMax.value[0].set(st.x + R, top, st.z + R);
+    im.material.polygonOffset = true; im.material.polygonOffsetFactor = 1; im.material.polygonOffsetUnits = 2;
+    im.frustumCulled = false; im.userData.fallDamage = true; im.userData.structId = 255;
+    world.scene.add(im);
+    st.foot.push(im);
+  };
+  for (const sl of st.near) { const im = _takePiece(sl, true); _stMeshes++; set(im); }
+  if (st.inner) set(_stInnerTake(st.inner.g, st.inner.at));
+}
+/** Rubble that stays, where part of st was crushed against the street: the building lies where it came down. */
+function _stRubble(world, st, x, z, size) {
+  if (st.rub >= (isMobile ? 6 : 34) || !world.scene || (world.isWater && world.isWater(x, z))) return;
+  st.rub++;
+  const s = THREE.MathUtils.clamp(size * vrand(0.7, 1.25), 0.8, 5), jx = vrand(-0.5, 0.5) * size, jz = vrand(-0.5, 0.5) * size;
+  if (_debrisTemplates.length && _placeRubbleInstanced(world.scene, s, st.tint, x + jx, s * 0.15, z + jz, vrand(-0.25, 0.25), vrand(0, Math.PI), vrand(-0.25, 0.25))) return;
+  _placeBoxRubble(world.scene, st.color, s, s * 0.45, s * 0.8, x + jx, s * 0.2, z + jz, vrand(-0.2, 0.2), vrand(0, Math.PI), vrand(-0.2, 0.2));
+}
+/** Among the rubble where part of st was crushed, something of what a building is made of (heroDebris.js): by what
+ *  was in the cells that went. The core had the stairs; the roof, on a building tall enough to have one, the water
+ *  tank; a framed tower is steel, with slabs of floor and columns; a low block mostly slabs. A few a building. */
+function _stHero(world, st, x, z, crushed) {
+  if (st.hero >= (isMobile ? 2 : 8) || !world.scene || (world.isWater && world.isWater(x, z))) return;
+  const S = st.S, L = S.nx * S.nz;
+  let kind;
+  if (st.hollow) kind = 'steel';
+  else if (!st.heroTank && st.H >= 12 && crushed.some((i) => ((i / L) | 0) >= st.ny - 1)) { kind = 'tank'; st.heroTank = true; }
+  else if (st.heroStairs < 2 && crushed.some((i) => S.str[i] > 1.5)) { kind = 'stairs'; st.heroStairs++; }
+  else { const r = Math.random(); kind = S.type === 'frame' ? (r < 0.45 ? 'steel' : r < 0.8 ? 'slab' : 'column') : (r < 0.6 ? 'slab' : r < 0.85 ? 'column' : 'steel'); }
+  st.hero++;
+  const j = st.sx * 0.6, sc = THREE.MathUtils.clamp(Math.min(st.W, st.D) / 9, 0.55, 1.25) * vrand(0.85, 1.15);
+  placeHero(world.scene, kind, x + vrand(-j, j), vrand(0, 0.2), z + vrand(-j, j), vrand(0, Math.PI * 2), vrand(-0.14, 0.14), sc, st.color);
+}
+/** Cars that stood at the kerb when it came down: crushed flat, half under what fell (the city's own car models,
+ *  pressed down and askew; a dozen in all, the oldest taken away for the next). */
+const _stCarList = [];
+configureHero(isMobile);
+function _stCars(world, st) {
+  const tpls = _carTemplates.filter(_carFor).filter((t) => !t.len || t.len < 7);
+  if (!tpls.length || isMobile || st.hollow || st.size < 0.12 || !world.scene) return;
+  for (let k = 0, n = st.size >= 0.5 ? 2 : 1; k < n; k++) {
+    const a = vrand(0, Math.PI * 2), ca = Math.cos(a), sa = Math.sin(a);
+    // (at the edge of the lot, a little out: the kerb)
+    const reach = Math.abs(ca * st.c - sa * st.s) * st.W / 2 + Math.abs(ca * st.s + sa * st.c) * st.D / 2 + vrand(0.8, 2.2);
+    const x = st.x + ca * reach, z = st.z + sa * reach;
+    if (world.isWater && world.isWater(x, z)) continue;
+    const tpl = tpls[Math.floor(Math.random() * tpls.length)], car = _cloneCarScene(tpl);
+    const size = tpl.box.getSize(_stV), s = _carTargetLen(tpl) / Math.max(size.x, size.y, size.z);
+    car.scale.set(s * vrand(1.02, 1.12), s * vrand(0.3, 0.45), s * vrand(1.0, 1.08));
+    car.rotation.set(vrand(-0.12, 0.12), vrand(0, Math.PI * 2), vrand(-0.22, 0.22));
+    car.updateMatrixWorld(true);
+    car.position.set(x, -new THREE.Box3().setFromObject(car).min.y + 0.03, z);
+    car.userData.crushedCar = true;
+    world.scene.add(car);
+    _stCarList.push(car);
+    if (_stCarList.length > 12) _stCarList.shift().removeFromParent();
+  }
+}
+/** What flies from a break in st: broken masonry in its stone (the debris kit), and with it what a building is
+ *  made of: shards of floor slab and lengths of steel. n pieces from at, out along (ox, oz). */
+function _stDebris(world, st, at, n, ox, oz, speed, spread) {
+  if (!world.scene || !world.debris || n <= 0) return;
+  const stone = Math.ceil(n * 0.4);
+  _shed(world, st.b, at, stone, ox, oz, [0.5, Math.min(2.2, 0.8 + st.sx * 0.3)], speed, spread);
+  let rest = n - stone;
+  const room = typeof world.debrisRoom === 'function' ? world.debrisRoom(rest) : rest;
+  if (Number.isFinite(room)) rest = room;
+  for (let i = 0; i < rest; i++) {
+    const beam = Math.random() < 0.35, s = vrand(0.7, 2.0);
+    const m = beam ? _boxDebris(_stSteel, 0.15, 0.15, s * 1.7) : _boxDebris(st.slab, s * 1.3, 0.12, s);
+    const along = vrand(-spread, spread);
+    m.position.set(at.x - oz * along + ox * 0.2, Math.max(0.3, at.y + vrand(-spread, spread) * 0.8), at.z + ox * along + oz * 0.2);
+    m.rotation.set(vrand(0, Math.PI), vrand(0, Math.PI), vrand(0, Math.PI));
+    const u = m.userData, v = speed * vrand(0.45, 1.1);
+    (u.vel || (u.vel = new THREE.Vector3())).set(ox * v + vrand(-1.5, 1.5), speed * vrand(0.05, 0.55), oz * v + vrand(-1.5, 1.5));
+    (u.angVel || (u.angVel = new THREE.Vector3())).set(vrand(-6, 6), vrand(-6, 6), vrand(-6, 6));
+    u.life = 5; u.big = false;
+    u.landed = false; u.sunk = false; u.rest = false; u.dusted = false; u.s0 = null;
+    world.scene.add(m);
+    world.debris.push(m);
+  }
 }
 /** The middle of cell i, in the world as the building stood. */
 function _stCellAt(st, i, out) {
   const ix = i % st.nx, iz = ((i / st.nx) | 0) % st.nz, iy = (i / (st.nx * st.nz)) | 0;
   const lx = (ix + 0.5) * st.sx - st.W / 2, lz = (iz + 0.5) * st.sz - st.D / 2;
   return out.set(st.x + lx * st.c + lz * st.s, (iy + 0.5) * st.sy, st.z - lx * st.s + lz * st.c);
+}
+/** The middle of fine cell f, in the world as the building stood. */
+function _stFineAt(st, f, out) {
+  const F = st.F, fx = f % F.nx, fz = ((f / F.nx) | 0) % F.nz, fy = (f / (F.nx * F.nz)) | 0;
+  const lx = (fx + 0.5) * F.sx - st.W / 2, lz = (fz + 0.5) * F.sz - st.D / 2;
+  return out.set(st.x + lx * st.c + lz * st.s, (fy + 0.5) * F.sy, st.z - lx * st.s + lz * st.c);
+}
+/** The cell of the structure fine cell f is in. */
+function _stCoarse(st, f) {
+  const F = st.F, K = st.K;
+  return ((f % F.nx) / K | 0) + st.nx * ((((f / F.nx) | 0) % F.nz) / K | 0) + st.nx * st.nz * (((f / (F.nx * F.nz)) | 0) / K | 0);
+}
+/** The fine cells of cell c of the structure that still stand, onto out. */
+function _stFineOf(st, c, out) {
+  const F = st.F, K = st.K, cx = c % st.nx, cz = ((c / st.nx) | 0) % st.nz, cy = (c / (st.nx * st.nz)) | 0;
+  for (let y = cy * K; y < cy * K + K; y++) for (let z = cz * K; z < cz * K + K; z++) for (let x = cx * K; x < cx * K + K; x++) { const f = x + F.nx * (z + F.nz * y); if (F.id[f] === 1) out.push(f); }
+  return out;
+}
+/** Cells of the structure leave it as one piece of fine cells: all that still stands in them, and in what they own
+ *  (a spire, a cornice). sId: their chunk in the structure (settle made it), or 0: they stood until now.
+ *  Returns { id, cells } on the fine grid, or null (nothing of them left, or no id: they are simply gone). */
+function _stLoose(st, coarse, sId) {
+  const S = st.S, F = st.F, cells = [];
+  for (const c2 of coarse) { _stFineOf(st, c2, cells); const d = st.deco.get(c2); if (d) for (const e of d) _stFineOf(st, e, cells); }
+  if (sId) freeChunk(S, sId); else crushCells(S, coarse);
+  if (!cells.length) return null;
+  const id = allocId(F);
+  if (!id) return null;
+  for (const f of cells) F.id[f] = id;
+  F.chunks.set(id, cells);
+  F.rev++;
+  return { id, cells };
+}
+/** The cells of the structure that fine cells are in: a Set. */
+function _stCoarseSet(st, cells) { const out = new Set(); for (const f of cells) out.add(_stCoarse(st, f)); return out; }
+/** A blow has weakened cells without crushing them: each loses the fine cells nearest the blow, as many as the
+ *  health it has lost. So a wall is chipped away a few metres at a time before a whole bay of it goes. */
+function _stChip(st, l, r) {
+  const S = st.S, F = st.F, K = st.K, K3 = st.K3;
+  if (K < 2) return;
+  const R = r + 0.5 * Math.max(st.sx, st.sy, st.sz), list = [];
+  const x0 = Math.max(0, Math.floor((l[0] - R) / st.sx)), x1 = Math.min(st.nx - 1, Math.floor((l[0] + R) / st.sx));
+  const y0 = Math.max(0, Math.floor((l[1] - R) / st.sy)), y1 = Math.min(st.ny - 1, Math.floor((l[1] + R) / st.sy));
+  const z0 = Math.max(0, Math.floor((l[2] - R) / st.sz)), z1 = Math.min(st.nz - 1, Math.floor((l[2] + R) / st.sz));
+  let any = false;
+  for (let iy = y0; iy <= y1; iy++) for (let iz = z0; iz <= z1; iz++) for (let ix = x0; ix <= x1; ix++) {
+    const c2 = ix + st.nx * (iz + st.nz * iy);
+    if (!S.solid[c2] || S.id[c2] !== 1 || !(S.hp[c2] < S.hp0[c2])) continue;
+    const want = Math.min(K3 - 1, Math.floor((1 - S.hp[c2] / S.hp0[c2]) * 0.9 * K3));
+    if (want <= st.chip[c2]) continue;
+    list.length = 0;
+    _stFineOf(st, c2, list);
+    const d2 = (f) => ((f % F.nx + 0.5) * F.sx - l[0]) ** 2 + ((((f / F.nx) | 0) % F.nz + 0.5) * F.sz - l[2]) ** 2 + ((((f / (F.nx * F.nz)) | 0) + 0.5) * F.sy - l[1]) ** 2;
+    list.sort((p, q) => d2(p) - d2(q) || p - q);
+    for (let k = 0; k < want - st.chip[c2] && k < list.length - 1; k++) { F.id[list[k]] = 0; any = true; }
+    st.chip[c2] = want;
+  }
+  if (any) F.rev++;
+}
+/** Where a piece of these cells of the structure could hang from: the middle of a face it shares with a cell that
+ *  still stands, above it or beside it (the highest there is), in the world; null: it touches nothing standing. */
+function _stAnchor(st, coarse) {
+  const S = st.S, { nx, ny, nz } = st, L = nx * nz;
+  let best = null, by = -1;
+  for (const c2 of coarse) {
+    const ix = c2 % nx, iz = ((c2 / nx) | 0) % nz, iy = (c2 / L) | 0;
+    for (const [dx, dy, dz] of [[0, 1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]]) {
+      const x = ix + dx, y = iy + dy, z = iz + dz;
+      if (x < 0 || y < 0 || z < 0 || x >= nx || y >= ny || z >= nz) continue;
+      const j = x + nx * (z + nz * y);
+      if (!S.solid[j] || S.id[j] !== 1) continue;
+      const ay = (iy + 0.5 + dy * 0.5 + (dy ? 0 : 0.4)) * st.sy;
+      if (ay <= by) continue;
+      by = ay;
+      const lx = (ix + 0.5 + dx * 0.5) * st.sx - st.W / 2, lz = (iz + 0.5 + dz * 0.5) * st.sz - st.D / 2;
+      best = new THREE.Vector3(st.x + lx * st.c + lz * st.s, ay, st.z - lx * st.s + lz * st.c);
+    }
+  }
+  return best;
+}
+/** Glass going round a blow on a building that has it: glints off the wall about `at`, and its crash. */
+function _stGlass(world, st, at, ox, oz, n) {
+  n = Math.round(n * st.mat.glass);
+  if (n <= 0 || st.hollow) return;
+  const R = Math.max(st.sx, st.sy) * 1.4;
+  for (let k = 0; k < n; k++) {
+    const a = vrand(-R, R), up = vrand(-R, R);
+    world.spawnGlass?.(new THREE.Vector3(at.x - oz * a + ox * 0.4, Math.max(0.5, at.y + up), at.z + ox * a + oz * 0.4), 6);
+  }
+  world.onGlassBreak?.(st.b, st.size);
 }
 /** A point of the world in the grid's coordinates (structure.js), into out [x, y, z]. */
 function _stLocal(st, x, y, z, out) {
@@ -3416,11 +4084,16 @@ function _stTouch(st, px, pz, radius, top = radius * 2) {
 /** The structure has changed: the mask, the floors that show behind the breaks, what the pieces can land on,
  *  how high the building stands now. */
 function _stRefresh(world, st) {
-  const S = st.S;
-  if (st.rev === S.rev) return;
-  st.rev = S.rev;
-  const { nx, ny, nz, N } = S, L = nx * nz, sid = st.sid, brk = st.brk, px = st.tex.image.data;
-  for (let i = 0; i < N; i++) sid[i] = shownId(S, i);
+  const S = st.S, F = st.F, K = st.K;
+  if (st.rev === S.rev + F.rev) return;
+  st.rev = S.rev + F.rev;
+  const { nx, ny, nz } = F, N = F.N, L = nx * nz, sid = st.sid, brk = st.brk, px = st.tex.image.data, stand = st.stand;
+  // (does each cell of the structure stand: its own, or the one that owns it)
+  for (let i = 0; i < S.N; i++) { const o = S.solid[i] ? i : S.owner[i]; stand[i] = o < 0 || S.id[o] === 1 ? 1 : 0; }
+  for (let fy = 0, f = 0; fy < ny; fy++) for (let fz = 0; fz < nz; fz++) for (let fx = 0; fx < nx; fx++, f++) {
+    const v = F.id[f];
+    sid[f] = v === 1 && !stand[((fx / K) | 0) + st.nx * (((fz / K) | 0) + st.nz * ((fy / K) | 0))] ? 0 : v;
+  }
   for (let i = 0; i < N; i++) {
     const ix = i % nx, iz = ((i / nx) | 0) % nz, iy = (i / L) | 0, v = sid[i];
     // (which of its faces are breaks: -x, +x, -y, +y, -z, +z, a bit each, for the shader to char the wall toward them)
@@ -3442,13 +4115,14 @@ function _stRefresh(world, st) {
   // The structure behind every break: a box of bare floors and columns in each cell that has lost a neighbour
   let moved = false;
   const tintC = _coreCol.copy(st.tint != null ? _coreCol.set(st.tint) : _coreWhite).lerp(_coreWhite, 0.55).multiplyScalar(0.85);
+  // (only where the fine grid is the structure's own: phones, and models too heavy to slice)
   for (const [i, c] of st.cores) {
-    if (S.id[i] && brk[i] === 255 && S.solid[i]) { c.id = S.id[i]; continue; }
+    if (K === 1 && sid[i] && brk[i] === 255 && S.solid[i]) { c.id = sid[i]; continue; }
     if (_core) { _freeCore(c.slot); moved = true; }
     st.cores.delete(i);
   }
-  for (let i = 0; i < N; i++) {
-    if (!S.solid[i] || !S.id[i] || brk[i] !== 255 || st.fill[i] < 4 || st.cores.has(i)) continue;
+  for (let i = 0; i < N && K === 1 && !st.inner && !st.hollow && (isMobile || !st.tris); i++) {
+    if (!S.solid[i] || !sid[i] || brk[i] !== 255 || st.fill[i] < 4 || st.cores.has(i)) continue;
     const ix = i % nx, iz = ((i / nx) | 0) % nz, iy = (i / L) | 0;
     // (within the walls: drawn in where the cell is at the edge of the plan)
     const out = (x, z) => x < 0 || z < 0 || x >= nx || z >= nz || !S.solid[x + nx * (z + nz * iy)];
@@ -3460,7 +4134,7 @@ function _stRefresh(world, st) {
     if (slot < 0) break;
     const C0 = new THREE.Matrix4().makeTranslation(st.x, 0, st.z).multiply(_fM2.makeRotationY(st.rot))
       .multiply(_fM2.makeTranslation((xa + xb) / 2 - st.W / 2, (ya + yb) / 2, (za + zb) / 2 - st.D / 2)).multiply(_fM2.makeScale(xb - xa, yb - ya, zb - za));
-    st.cores.set(i, { slot, C0, id: S.id[i] });
+    st.cores.set(i, { slot, C0, id: sid[i] });
     _core.im.setMatrixAt(slot, C0);
     _core.im.setColorAt(slot, tintC);
     _core.im.instanceColor.needsUpdate = true;
@@ -3507,11 +4181,32 @@ function _stStrike(world, st, amount, hit, blow) {
     const ox = st.x - hit.x, oz = st.z - hit.z, ol = Math.hypot(ox, oz);
     if (ol > 0.5) { st.blowX = ox / ol; st.blowZ = oz / ol; }
   } else { l = _stL; l[0] = st.W / 2; l[1] = st.H * 0.6; l[2] = st.D / 2; r = Math.max(st.W, st.D, st.H); }
-  return strike(st.S, l[0], l[1], l[2], r, amount).crushed;
+  const crushed = strike(st.S, l[0], l[1], l[2], r, amount).crushed;
+  if (hit) _stChip(st, l, r);
+  return crushed;
 }
 /** Cells of st have gone (struck: by a blow): solve it again, show what gave way, drop what came loose. */
-function _stSolve(world, st, struck, failNow = false) {
-  const S = st.S, r = failNow && !S.failing ? fail(S) : settle(S), b = st.b;
+function _stSolve(world, st, struck, failNow = false, blow = 0) {
+  const S = st.S, F = st.F, b = st.b, mat = st.mat;
+  // A real blow (blow: its share of the building's health) knocks what it crushed out of the wall in pieces: the
+  // largest connected lumps of the fine cells that stood there, three at most, thrown out from the building and up,
+  // turning; the rest is dust and flying rubble. They land in the street as what they are: a corner, a few floors of a bay.
+  const flung = [];
+  if (blow >= 0.05 && struck.length && !isMobile && world.noCrownSnap !== true) {
+    const fine = [];
+    for (const c2 of struck) { _stFineOf(st, c2, fine); const d = st.deco.get(c2); if (d) for (const e of d) _stFineOf(st, e, fine); }
+    const groups = groupsOf(F, fine, mat.flung).sort((p, q) => q.length - p.length || p[0] - q[0]);
+    for (const g of groups.slice(0, st.K > 1 ? 3 : 2)) {
+      if (g.length < (st.K > 1 ? 3 : 1)) break;
+      if (_stChunks >= _ST_CHUNKS - 4 && !_stEvict(world, st.near.length + 1)) break;
+      const id = allocId(F);
+      if (!id) break;
+      for (const f of g) F.id[f] = id;
+      F.chunks.set(id, g); F.rev++;
+      flung.push({ id, cells: g });
+    }
+  }
+  const r = failNow && !S.failing ? fail(S) : settle(S);
   const quiet = world.time - st.dustT < 0.12 && world.time >= st.dustT;
   if (struck.length && !quiet) {
     // The blow: the wall bursts where it landed
@@ -3520,9 +4215,10 @@ function _stSolve(world, st, struck, failNow = false) {
     for (const i of struck) at.add(_stCellAt(st, i, _stP));
     at.multiplyScalar(1 / struck.length);
     const ox = at.x - st.x, oz = at.z - st.z, ol = Math.hypot(ox, oz) || 1, n = struck.length;
-    _gritAt(world, at.x, at.y, at.z, Math.min(40, 8 + n * 4), st.sx * 0.8, 7, [0.1, 0.4], st.color, Math.min(3, n), { x: ox / ol, z: oz / ol });
-    world.spawnDustBurst?.(at.clone(), st.sx * (0.8 + 0.15 * Math.min(8, n)), Math.min(6, 2 + n));
-    _shed(world, b, at, Math.min(isMobile ? 2 : 6, 1 + n), ox / ol, oz / ol, [0.5, Math.min(2.2, 0.8 + st.sx * 0.3)], 10, st.sx * 0.6);
+    _gritAt(world, at.x, at.y, at.z, Math.min(40, 8 + n * 4), st.sx * 0.8, 7, [0.1, 0.4], st.color, 0, { x: ox / ol, z: oz / ol });
+    world.spawnDustBurst?.(at.clone(), st.sx * (0.8 + 0.15 * Math.min(8, n)) * mat.dust, Math.min(7, Math.round((2 + n) * mat.dust)));
+    _stGlass(world, st, at, ox / ol, oz / ol, Math.min(7, 3 + n));
+    _stDebris(world, st, at.clone(), Math.min(isMobile ? 2 : 9, 2 + n), ox / ol, oz / ol, 10, st.sx * 0.6);
     if (Math.random() < 0.12 * Math.min(3, n)) _addFire(world, at.x, Math.max(0.5, at.y - st.sy * 0.4), at.z, THREE.MathUtils.clamp(st.sx * 0.5, 1.0, 2.6), rand(8, 14), st);
   }
   if (r.crushed.length) {
@@ -3535,8 +4231,37 @@ function _stSolve(world, st, struck, failNow = false) {
     world.spawnSmoke?.(at.clone(), 1.4 + st.size * 1.4);
     world.shake?.(0.15 + st.size * 0.3, 0.2);
   }
-  for (const ch of r.chunks) _stSpawn(world, st, ch.id, ch.cells, null, null);
+  for (const ch of flung) {
+    // (out from the building's middle where it came out of the wall, a little along it, and up)
+    const p = _stFineAt(st, ch.cells[0], _stP), ox = p.x - st.x, oz = p.z - st.z, ol = Math.hypot(ox, oz) || 1, sp = vrand(6, 11), side = vrand(-3, 3);
+    _stSpawn(world, st, ch.id, ch.cells, null, [ox / ol * sp - oz / ol * side, vrand(3, 8), oz / ol * sp + ox / ol * side], true, 0.7);
+  }
+  const engine = _chunkWorld ? _chunkWorld.engine === 'rapier' : chunkPhysicsReady() && !isMobile;
+  for (const ch of r.chunks) {
+    const info = massOf(S, ch.cells), span = Math.round((info.max[1] - info.min[1]) / st.sy), big = ch.cells.length;
+    // A piece of a steel frame that comes loose beside what still stands may hang there a moment, by what has not
+    // torn yet, and swing, before it drops
+    const anchor = engine && mat.hang > 0 && big <= 10 && !failNow && Math.random() < mat.hang ? _stAnchor(st, ch.cells) : null;
+    const piece = _stLoose(st, ch.cells, ch.id);
+    if (!piece) continue;
+    if (engine && S.type === 'frame' && span >= 8 && big >= 24 && _stChunks + 3 < _ST_CHUNKS) {
+      // The top of a tower, come loose in one: it does not go over as a stick. It is two or three lengths pinned end
+      // to end, so it folds where it is weakest as it falls, and breaks its back on what it lands across
+      const parts = span >= 14 ? 3 : 2, L2 = F.nx * F.nz, y0 = info.min[1] / F.sy, per = (info.max[1] - info.min[1]) / F.sy / parts, groups = Array.from({ length: parts }, () => []);
+      for (const f of piece.cells) groups[Math.min(parts - 1, Math.max(0, Math.floor((((f / L2) | 0) - y0) / per)))].push(f);
+      const recs = splitChunk(F, piece.id, groups.filter((g) => g.length)).map((g) => _stSpawn(world, st, g.id, g.cells, null, null));
+      for (let k = 0; k + 1 < recs.length; k++) {
+        const a = recs[k], z = recs[k + 1];
+        if (!a || !z || !a.body || !z.body) continue;
+        _chunkWorld.link(a.body, z.body, (a.body.x + z.body.x) / 2, (a.body.y + z.body.y) / 2, (a.body.z + z.body.z) / 2, vrand(2.2, 3.4));
+      }
+      continue;
+    }
+    const rec = _stSpawn(world, st, piece.id, piece.cells, null, null, false, anchor ? 0.5 : 0);
+    if (rec && anchor && rec.body) { if (st.sagM && st.sagK > 0.02) anchor.applyMatrix4(st.sagM); _chunkWorld.hang(rec.body, anchor.x, anchor.y, anchor.z, vrand(0.7, 1.9)); }
+  }
   _stRefresh(world, st);
+  st.stress = stressOf(S);
   return r;
 }
 /** The building's health follows its structure: what has come away of it is lost, and with too little of it left
@@ -3549,36 +4274,72 @@ function _stHealth(st) {
 }
 /** b, which has a structure, is destroyed: what is left of it gives up, and stands as a ruin where it does. */
 function _stCollapse(world, b, st) {
-  if (!st.S.failing) _stSolve(world, st, [], true);
-  if (isMobile || !chunkPhysicsReady()) {
+  if (st.low && !st.S.failing) {
+    // A low building has no structure worth solving: the blow that fells it kicks it apart. All of it comes loose,
+    // in a handful of pieces, thrown the way the blow went and up, turning: a toy house off a table.
+    const S = st.S, cells = [];
+    S.failing = true;
+    for (let i = 0; i < S.N; i++) if (S.solid[i] && S.id[i] === 1) cells.push(i);
+    const loose = cells.length ? _stLoose(st, cells, 0) : null;
+    if (loose) {
+      const groups = groupsOf(st.F, loose.cells, Math.max(1, Math.ceil(loose.cells.length / (isMobile ? 2 : st.mat.parts ? 6 : 4))));
+      groups.sort((p, q) => q.length - p.length || p[0] - q[0]);
+      let bx = st.blowX, bz = st.blowZ;
+      if (!bx && !bz) { const a = vrand(0, Math.PI * 2); bx = Math.cos(a); bz = Math.sin(a); }
+      for (const g of splitChunk(st.F, loose.id, groups)) {
+        const sp = vrand(4, 9), side = vrand(-3.5, 3.5);
+        _stSpawn(world, st, g.id, g.cells, null, [bx * sp - bz * side, vrand(4, 9), bz * sp + bx * side], true, 0.35);
+      }
+      const at = new THREE.Vector3(st.x, Math.min(2, st.H * 0.5), st.z);
+      world.spawnDustBurst?.(at.clone(), Math.max(st.W, st.D) * 0.6 + 1, 4);
+      _gritAt(world, at.x, at.y, at.z, 24, Math.max(st.W, st.D) * 0.4, 7, [0.1, 0.4], st.color, 2, { x: bx, z: bz });
+      _stDebris(world, st, at.clone(), isMobile ? 2 : 6, bx, bz, 9, Math.max(st.W, st.D) * 0.3);
+    }
+    _stRefresh(world, st);
+  } else if (!st.S.failing) _stSolve(world, st, [], true);
+  if (!st.low && (isMobile || !chunkPhysicsReady())) {
     // Without rigid bodies nothing that falls brings down what it lands on: so what still stands above its foot
     // is let go too, in a few bands, and the building comes down as its pieces all the same
     const S = st.S, L = S.nx * S.nz, cells = [];
     for (let i = L; i < S.N; i++) if (S.solid[i] && S.id[i] === 1) cells.push(i);
-    const loose = cells.length ? detach(S, cells) : null;
+    const loose = cells.length ? _stLoose(st, cells, 0) : null;
     if (loose) {
-      const groups = groupsOf(S, loose.cells, Math.max(2, Math.ceil(loose.cells.length / (isMobile ? 3 : 6))));
+      const groups = groupsOf(st.F, loose.cells, Math.max(2, Math.ceil(loose.cells.length / (isMobile ? 3 : 6))));
       groups.sort((p, q) => q.length - p.length || p[0] - q[0]);
-      for (const g of splitChunk(S, loose.id, groups)) _stSpawn(world, st, g.id, g.cells, null, null);
+      for (const g of splitChunk(st.F, loose.id, groups)) _stSpawn(world, st, g.id, g.cells, null, null);
       _stRefresh(world, st);
     }
   }
   st.down = true; st.downT = world.time;
+  _stFoot(world, st);
+  if (world.scene && !(world.isWater && world.isWater(st.x, st.z))) {
+    // (its dust and its burn, the shape of its lot)
+    const m = Math.min(6, 1 + st.H * 0.25);
+    addGroundStain(world.scene, st.x, st.z, st.W * 1.6 + m, st.D * 1.6 + m, st.rot, st.color);
+    _makeScorches(world.scene);
+    if (_scorch.free.length) {
+      st.scorch = _scorch.free.pop();
+      _scorch.im.visible = true;
+      _scorch.im.setMatrixAt(st.scorch, _fM.makeTranslation(st.x, 0.07 + st.scorch * 0.002, st.z).multiply(_fM2.makeRotationY(st.rot)).multiply(_fM2.makeScale(st.W * 0.75 + 1, 1, st.D * 0.75 + 1)));
+      _scorch.im.instanceMatrix.needsUpdate = true;
+    }
+  }
   return { struct: true, st, ruin: false, squash: false, flat: 0.1, T: 2.2 + st.size * 1.6, obj: null, size: st.size };
 }
 
 /** Cells of st (id, loose in the structure) become a piece: a rigid body, and copies of the building's meshes that
  *  draw those cells with its transform. from: the piece they broke out of (they start where it is, as it moves). */
-function _stSpawn(world, st, id, cells, from, kick, tumble = false) {
-  const S = st.S, n = cells.length, per = st.near.length;
-  if (!n) { freeChunk(S, id); return null; }
+function _stSpawn(world, st, id, cells, from, kick, tumble = false, ghost = 0) {
+  const F = st.F, n = cells.length, per = st.near.length + (st.inner ? 1 : 0), mass = n / st.K3;
+  if (!n) { freeChunk(F, id); return null; }
   if ((_stChunks >= _ST_CHUNKS || _stMeshes + per > _ST_MESHES) && !_stEvict(world, per)) { _stPulverise(world, st, id, cells, from ? from.M : null); return null; }
-  const m = massOf(S, cells), gx = m.x - st.W / 2, gz = m.z - st.D / 2;
+  const m = massOf(F, cells), gx = m.x - st.W / 2, gz = m.z - st.D / 2;
   const h = st.rot / 2;
   _stP.set(st.x + gx * st.c + gz * st.s, m.y, st.z - gx * st.s + gz * st.c);
   _stQ.set(0, Math.sin(h), 0, Math.cos(h));
-  const rec = { st, id, cells, n, body: null, meshes: [], cores: null, inv0: new THREE.Matrix4().compose(_stP, _stQ, _stOne).invert(), M: new THREE.Matrix4(),
-    t0: world.time, hits: 0, landed: false, restT: -1, fade: -1, dead: false, still: false, wasMoving: true, gen: from ? from.gen + 1 : 0, lastBreak: world.time, r: Math.cbrt(n) * Math.max(st.sx, st.sz) * 0.62 + 0.6 };
+  // (n: its fine cells; mass: in cells of the structure, as the energies are)
+  const rec = { st, id, cells, n, mass, body: null, meshes: [], cores: null, inv0: new THREE.Matrix4().compose(_stP, _stQ, _stOne).invert(), M: new THREE.Matrix4(),
+    t0: world.time, hits: 0, landed: false, restT: -1, fade: -1, dead: false, still: false, wasMoving: true, gen: from ? from.gen + 1 : 0, lastBreak: world.time, r: Math.cbrt(mass) * Math.max(st.sx, st.sz) * 0.62 + 0.6 };
   let vx = 0, vy = 0, vz = 0, spin = null;
   if (from) {
     // (where the piece it came out of has carried it, and as that was moving)
@@ -3588,9 +4349,16 @@ function _stSpawn(world, st, id, cells, from, kick, tumble = false) {
     if (kick) { vx = kick[0]; vy = kick[1]; vz = kick[2]; }
     if (tumble) spin = [vrand(-1.5, 1.5), vrand(-1, 1), vrand(-1.5, 1.5)];
     else if (from.spin0) spin = from.spin0;
+  } else if (kick) {
+    vx = kick[0]; vy = kick[1]; vz = kick[2];
+    if (tumble) spin = [vrand(-2.2, 2.2), vrand(-1.2, 1.2), vrand(-2.2, 2.2)];
+  } else if (st.sagM && st.sagK > 0.02) {
+    _stP.applyMatrix4(st.sagM);
+    _stQ.premultiply(_fQ.setFromRotationMatrix(st.sagM));
+    rec.M.copy(st.sagM);
   } else {
     const ox = _stP.x - st.x, oz = _stP.z - st.z, ol = Math.hypot(ox, oz);
-    if (n >= 12 && m.max[1] - m.min[1] > 2.5 * st.sy && ol <= 0.2 * Math.min(st.W, st.D) && (st.blowX || st.blowZ)) {
+    if (mass >= 12 && m.max[1] - m.min[1] > 2.5 * st.sy && ol <= 0.2 * Math.min(st.W, st.D) && (st.blowX || st.blowZ)) {
       // (a good part of the building, come loose over a break: it leans the way it was hit from, and goes over that way)
       const w = vrand(0.1, 0.22);
       spin = [-st.blowZ * w, 0, st.blowX * w];
@@ -3601,12 +4369,23 @@ function _stSpawn(world, st, id, cells, from, kick, tumble = false) {
       vx += st.blowX * 1.4; vz += st.blowZ * 1.4;
     }
   }
-  const boxes = boxesOf(S, id, cells).map(([x0, y0, z0, x1, y1, z1]) => [(x0 + x1) / 2 * st.sx - m.x, (y0 + y1) / 2 * st.sy - m.y, (z0 + z1) / 2 * st.sz - m.z,
-    Math.max(0.1, (x1 - x0) * st.sx / 2 - 0.07), Math.max(0.1, (y1 - y0) * st.sy / 2 - 0.07), Math.max(0.1, (z1 - z0) * st.sz / 2 - 0.07)]);
+  const boxes = boxesOf(F, id, cells).map(([x0, y0, z0, x1, y1, z1]) => [(x0 + x1) / 2 * F.sx - m.x, (y0 + y1) / 2 * F.sy - m.y, (z0 + z1) / 2 * F.sz - m.z,
+    Math.max(0.1, (x1 - x0) * F.sx / 2 - 0.07), Math.max(0.1, (y1 - y0) * F.sy / 2 - 0.07), Math.max(0.1, (z1 - z0) * F.sz / 2 - 0.07)]);
   _stWorld(world, st);
-  rec.body = _chunkWorld.addBody({ x: _stP.x, y: _stP.y, z: _stP.z, q: [_stQ.x, _stQ.y, _stQ.z, _stQ.w], boxes, density: 1 / (st.sx * st.sy * st.sz), vel: [vx, vy, vz], spin, tag: rec });
-  for (const sl of st.near) {
-    const im = _stPiece(st, sl, id);
+  rec.body = _chunkWorld.addBody({ x: _stP.x, y: _stP.y, z: _stP.z, q: [_stQ.x, _stQ.y, _stQ.z, _stQ.w], boxes, density: 1 / (st.sx * st.sy * st.sz), vel: [vx, vy, vz], spin, tag: rec, ghost });
+  // (it draws the part of the model its cells are in, not all of it: _stSubset)
+  const coarse = _stCoarseSet(st, cells);
+  st.near.forEach((sl, k) => {
+    const im = _stPiece(st, sl, id), sub = _stSubset(st, k, coarse);
+    if (sub) { im.geometry = sub.geo; im.userData.sub = sub; }
+    im.frustumCulled = false;
+    im.matrix.copy(rec.M); im.matrixWorld.copy(rec.M);
+    world.scene.add(im);
+    rec.meshes.push(im);
+  });
+  if (st.inner) {
+    const im = _stInner(st, id), sub = _stInnerSubset(st, coarse);
+    if (sub) { im.geometry = sub.geo; im.userData.sub = sub; }
     im.frustumCulled = false;
     im.matrix.copy(rec.M); im.matrixWorld.copy(rec.M);
     world.scene.add(im);
@@ -3627,7 +4406,7 @@ function _stKill(rec, freeCells = true) {
   rec.meshes.length = 0;
   if (rec.st.chunks.get(rec.id) === rec) rec.st.chunks.delete(rec.id);
   if (rec.fade < 0) _stChunks--;
-  if (freeCells) { freeChunk(rec.st.S, rec.id); rec.st.revDirty = true; }
+  if (freeCells) freeChunk(rec.st.F, rec.id);
 }
 /** Room for one more piece: the one that has lain still longest starts to sink away. false: none lies still. */
 function _stEvict(world, per) {
@@ -3643,14 +4422,13 @@ function _stEvict(world, per) {
 function _stPulverise(world, st, id, cells, M) {
   const n = Math.min(cells.length, isMobile ? 2 : 4);
   for (let k = 0; k < n; k++) {
-    const at = _stCellAt(st, cells[Math.floor(k * cells.length / n)], _stP);
+    const at = _stFineAt(st, cells[Math.floor(k * cells.length / n)], _stP);
     if (M) at.applyMatrix4(M);
     const ox = at.x - st.x, oz = at.z - st.z, ol = Math.hypot(ox, oz) || 1;
     _shed(world, st.b, at.clone(), isMobile ? 1 : 2, ox / ol, oz / ol, [0.6, Math.min(2.4, st.sx * 0.7)], 6, st.sx * 0.4);
-    if (k === 0) { _gritAt(world, at.x, at.y, at.z, 12, st.sx * 0.6, 5, [0.1, 0.4], st.color, 1); world.spawnDustBurst?.(at.clone(), st.sx * 0.9, 2); }
+    if (k === 0) { _gritAt(world, at.x, at.y, at.z, 12, st.sx * 0.6, 5, [0.1, 0.4], st.color, 1); world.spawnDustBurst?.(at.clone(), st.sx * 0.9, 2); if (at.y < st.sy * 2) _stRubble(world, st, at.x, at.z, st.sx * 0.8); }
   }
-  freeChunk(st.S, id);
-  st.revDirty = true;
+  freeChunk(st.F, id);
 }
 
 /** A piece has hit something hard (chunkPhysics step). The blow has energy (what it took out of the piece's
@@ -3661,28 +4439,40 @@ function _stPulverise(world, st, id, cells, M) {
 function _stHit(world, h, now) {
   const rec = h.body.tag;
   if (!rec || rec.dead || rec.fade >= 0) return;
-  const st = rec.st, n = Math.max(1, (st.S.chunks.get(rec.id) || rec.cells).length);
+  const st = rec.st, n = Math.max(1, (st.F.chunks.get(rec.id) || rec.cells).length) / st.K3;   // (its mass, in cells of the structure)
   const before = 0.5 * h.body.mass * h.speed * h.speed, E = Math.min(before, h.energy), spec = E / n;
   if (!(E > 0)) return;
   rec.hits++;
+  // (a hard knock: whatever it hung by, or was pinned to, lets go)
+  if (spec > 18 && rec.body && _chunkWorld.held(rec.body) && world.time - rec.t0 > 0.35) _chunkWorld.release(rec.body);
   const target = h.tag && h.tag.b ? h.tag : null;
+  if (h.tag === 'ground' && world.isWater && world.isWater(h.x, h.z)) {
+    // In the river, the lake, the bay: a splash, and it goes down
+    world.onChunkSplash?.(h.x, h.z, rec.r);
+    if (st.down && rec.mass >= 0.12 * st.S.solidCount) st.landedBig = true;
+    rec.fade = now;
+    if (rec.body && _chunkWorld) { _chunkWorld.removeBody(rec.body); rec.body = null; }
+    _stChunks--;
+    return;
+  }
   if (h.tag === 'ground') {
     if (!rec.landed) {
       rec.landed = true;
       // (what it landed on in the street is the game's to crush)
       if (world.noCrownSnap !== true) world.onBlockLanded?.(st.b, h.x, h.z, rec.r, Math.min(3, rec.r * 0.5));
-      if (st.down && rec.n >= 0.12 * st.S.solidCount) st.landedBig = true;
+      if (st.down && rec.mass >= 0.12 * st.S.solidCount) st.landedBig = true;
     }
     if (spec > 6) {
       const big = Math.min(1, E / 60000);
       if (now - _stDustT > 0.05 || now < _stDustT) {
         _stDustT = now;
         world.spawnDustBurst?.(_stP.set(h.x, 0, h.z).clone(), rec.r * 1.1 + 1, Math.min(7, 2 + Math.round(rec.r)));
-        _gritAt(world, h.x, 0.8, h.z, Math.min(30, 6 + n), rec.r * 0.7, 6, [0.1, 0.45], st.color, n > 6 ? 1 : 0);
+        _gritAt(world, h.x, 0.8, h.z, Math.min(30, Math.round(6 + n)), rec.r * 0.7, 6, [0.1, 0.45], st.color, n > 6 ? 1 : 0);
       }
-      if (n >= 8) {
+      if (n >= 6) {
         world.shake?.(0.12 + big * 1.1, 0.2 + big * 0.4);
         world.onChunkLanded?.(st.b, h.x, h.z, big);
+        if (big > 0.3) _stWave(world, h.x, h.z, rec.r, rec.r + 10 + 22 * big, 1.2 + big, st.color);
         if (!(world.isWater && world.isWater(h.x, h.z))) { addGroundDust(st.world.scene, h.x, h.z, rec.r * 1.6 + 2, st.color); if (big > 0.25) addGroundCracks(st.world.scene, h.x, h.z, rec.r + 2); }
       }
     }
@@ -3690,7 +4480,7 @@ function _stHit(world, h, now) {
   let spent = 0;
   if (target && rec.hits <= 200) {
     const T0 = target.b._st, T = T0 && T0.fade < 0 ? T0 : null;
-    if (T) spent += _stRam(world, rec, T, h, E * 0.55);
+    if (T && spec > 6) spent += _stRam(world, rec, T, h, E * 0.55);
     else if (!target.b.destroyed && spec > 10 && st.rams < 14 && world.noCrownSnap !== true) {
       // A building beside it: struck where the piece landed on it (and from then on it may have a structure of its own)
       st.rams++;
@@ -3699,13 +4489,17 @@ function _stHit(world, h, now) {
     }
   }
   if (rec.dead) return;
+  // (a knock, not a blow, does nothing to a piece: or a heap would grind itself away, every small piece in it losing
+  // a cell and being made again at each shiver. Nor is a piece made again more than a few times a second.)
+  if (spec <= 5 && !spent) return;
+  if (now - rec.t0 < 0.12 && now >= rec.t0) return;
   _stBreak(world, rec, h, E, spent, before, spec, now);
 }
 /** A piece lands on what stands of T with `budget` of energy to spend there: the cells under it are crushed while
  *  it lasts (each costs what it takes to crush it, structure.js crushEnergy). Returns what was spent. */
 function _stRam(world, rec, T, h, budget) {
   const S = T.S, l = _stLocal(T, h.x, h.y, h.z, _stL);
-  const R = THREE.MathUtils.clamp(Math.cbrt(rec.n), 1, 6) * Math.max(T.sx, T.sz) * 0.8, R2 = R * R;
+  const R = THREE.MathUtils.clamp(Math.cbrt(rec.mass), 1, 6) * Math.max(T.sx, T.sz) * 0.8, R2 = R * R;
   const cand = [];
   const x0 = Math.max(0, Math.floor((l[0] - R) / T.sx)), x1 = Math.min(T.nx - 1, Math.floor((l[0] + R) / T.sx));
   const z0 = Math.max(0, Math.floor((l[2] - R) / T.sz)), z1 = Math.min(T.nz - 1, Math.floor((l[2] + R) / T.sz));
@@ -3740,70 +4534,77 @@ function _stRam(world, rec, T, h, budget) {
  *  crushed while three quarters of the rest lasts; hit hard enough it also breaks into smaller pieces, which fly
  *  apart. Whatever is left of it goes on with the speed there is energy for (nothing was crushed: as it bounced). */
 function _stBreak(world, rec, h, E, spent, before, spec, now) {
-  const st = rec.st, S = st.S, cells = (S.chunks.get(rec.id) || []).slice(), b0 = rec.body;
+  const st = rec.st, S = st.S, F = st.F, mat = st.mat, cells = (F.chunks.get(rec.id) || []).slice(), b0 = rec.body;
   if (!cells.length) { _stKill(rec); return; }
   const speed = h.speed || 1, ux = b0.pvx / speed, uy = b0.pvy / speed, uz = b0.pvz / speed;
   // (the cells that lead, the way it was going, first; then outward from the blow)
   const key = new Map();
   for (const i of cells) {
-    const p = _stCellAt(st, i, _stP).applyMatrix4(rec.M), dx = p.x - h.x, dy = p.y - h.y, dz = p.z - h.z, along = -(dx * ux + dy * uy + dz * uz);
+    const p = _stFineAt(st, i, _stP).applyMatrix4(rec.M), dx = p.x - h.x, dy = p.y - h.y, dz = p.z - h.z, along = -(dx * ux + dy * uy + dz * uz);
     key.set(i, along + 0.25 * Math.sqrt(Math.max(0, dx * dx + dy * dy + dz * dz - along * along)));
   }
   cells.sort((p, q) => key.get(p) - key.get(q) || p - q);
   // (no more than a layer of it at a blow, and less of a piece that has broken before: what is left of a fall is
-  // pieces lying in the street, not dust)
-  const most = Math.ceil(cells.length * (_ST_LOSE[Math.min(rec.gen, _ST_LOSE.length - 1)]));
+  // pieces lying in the street, not dust. Masonry gives up more of itself than a frame does)
+  const most = Math.ceil(cells.length * Math.min(0.5, _ST_LOSE[Math.min(rec.gen, _ST_LOSE.length - 1)] * mat.lose));
   let left = (E - spent) * 0.75, lose = 0;
-  if (spec > 5) for (; lose < most; lose++) {
-    const e = crushEnergy(S, cells[lose], GRAVITY);
+  // (a small piece is rubble already: only a hard blow takes more off it)
+  if (spec > (rec.mass < 2 ? _ST_BREAK * 0.6 : 5)) for (; lose < most; lose++) {
+    const e = crushEnergy(S, _stCoarse(st, cells[lose]), GRAVITY) / st.K3;
     if (left < e) break;
     left -= e;
   }
   spent += (E - spent) * 0.75 - left;
   const gone = cells.slice(0, lose), rest = cells.slice(lose);
   // (what there is energy left for: the blow took E out of its motion, and what was not spent crushing is still in it)
-  const keep = spent > 0 ? Math.sqrt(THREE.MathUtils.clamp((before - E + (E - spent) * 0.9) / Math.max(1e-6, before), 0, 0.81)) : -1;
+  // (only a piece of some size going at some speed carries on through what it crushed; a small one has stopped)
+  const keep = spent > 0 && spec > 8 && rec.mass >= 3 ? Math.sqrt(THREE.MathUtils.clamp((before - E + (E - spent) * 0.9) / Math.max(1e-6, before), 0, 0.81)) : -1;
   const vel = keep > 0.1 ? [b0.pvx * keep, b0.pvy * keep, b0.pvz * keep] : [b0.vx, b0.vy, b0.vz];
   if (gone.length) {
-    crushOf(S, rec.id, gone);
-    st.revDirty = true;
-    const at = _stCellAt(st, gone[0], _stP).applyMatrix4(rec.M);
+    crushOf(F, rec.id, gone);
+    const at = _stFineAt(st, gone[0], _stP).applyMatrix4(rec.M), lump = gone.length / st.K3;
     if (now - st.dustT > 0.08 || now < st.dustT) {
       st.dustT = now;
-      _gritAt(world, at.x, Math.max(0.5, at.y), at.z, Math.min(40, 8 + gone.length * 2), st.sx * 1.2, 7, [0.1, 0.45], st.color, 1);
-      world.spawnDustBurst?.(at.clone().setY(Math.max(0, at.y)), st.sx * (1 + Math.min(3, gone.length * 0.1)), Math.min(6, 2 + Math.round(gone.length / 4)));
+      _gritAt(world, at.x, Math.max(0.5, at.y), at.z, Math.min(40, Math.round(8 + lump * 2 * mat.dust)), st.sx * 1.2, 7, [0.1, 0.45], st.color, 1);
+      world.spawnDustBurst?.(at.clone().setY(Math.max(0, at.y)), st.sx * (1 + Math.min(3, lump * 0.1)) * mat.dust, Math.min(7, Math.round((2 + lump / 4) * mat.dust)));
       const ox = at.x - st.x, oz = at.z - st.z, ol = Math.hypot(ox, oz) || 1;
-      _shed(world, st.b, at.clone(), Math.min(isMobile ? 1 : 5, 1 + Math.round(gone.length / 3)), ox / ol, oz / ol, [0.5, Math.min(2.2, st.sx * 0.6)], 8, st.sx);
+      _stDebris(world, st, at.clone(), Math.min(isMobile ? 1 : 7, 2 + Math.round(lump / 3)), ox / ol, oz / ol, 8, st.sx);
+      if (at.y < st.sy * 2) {
+        _stRubble(world, st, at.x, at.z, st.sx * 0.9);
+        if (lump > 6) _stRubble(world, st, at.x, at.z, st.sx * 1.3);
+        if (Math.random() < 0.55) _stHero(world, st, at.x, at.z, [...new Set(gone.slice(0, 40).map((f) => _stCoarse(st, f)))]);
+      }
     }
   }
   if (!rest.length) { _stKill(rec); return; }
+  // It breaks up in layers: a great piece into a few large ones, each of those, hit again, into smaller, down to
+  // lumps of a few fine cells; a crumb of one or two is rubble
   const shatter = spec > _ST_BREAK * (1 + rec.gen * 1.5) && now - rec.lastBreak > 0.2 && rest.length >= 8;
-  const parts = shatter ? THREE.MathUtils.clamp(Math.round(spec / _ST_BREAK) + 1, 2, isMobile ? 2 : rec.gen ? 3 : 4) : 1;
+  const parts = shatter ? THREE.MathUtils.clamp(Math.round(spec / _ST_BREAK) + 1 + mat.parts, 2, isMobile ? 2 : rec.gen ? 3 + mat.parts : 4 + mat.parts) : 1;
   // (in one piece if it can be: what was crushed may have cut it in two all the same)
-  const groups = groupsOf(S, rest, shatter ? Math.max(1, Math.ceil(rest.length / parts)) : rest.length);
+  const groups = groupsOf(F, rest, shatter ? Math.max(1, Math.ceil(rest.length / parts)) : rest.length);
   if (groups.length < 2 && !gone.length) {
     if (keep > 0.1 && b0 && _chunkWorld) _chunkWorld.setVelocity(b0, vel[0], vel[1], vel[2]);
     return;
   }
   // (largest first: it keeps the id, and the pieces there is room for are the big ones)
   groups.sort((p, q) => q.length - p.length || p[0] - q[0]);
-  // (a crumb beside a piece is not a piece: a single cell broken off goes to rubble and dust)
-  while (groups.length > 1 && groups[groups.length - 1].length === 1) {
-    const g = groups.pop(), at = _stCellAt(st, g[0], _stP).applyMatrix4(rec.M);
-    crushOf(S, rec.id, g);
-    const ox = at.x - st.x, oz = at.z - st.z, ol = Math.hypot(ox, oz) || 1;
-    _shed(world, st.b, at.clone(), isMobile ? 1 : 2, ox / ol, oz / ol, [0.7, Math.min(2.4, st.sx * 0.7)], 6, st.sx * 0.4);
+  const crumb = st.K > 1 ? 2 : 1;
+  let shed = 0;
+  while (groups.length > 1 && groups[groups.length - 1].length <= crumb) {
+    const g = groups.pop(), at = _stFineAt(st, g[0], _stP).applyMatrix4(rec.M);
+    crushOf(F, rec.id, g);
+    if (shed++ < (isMobile ? 1 : 4)) { const ox = at.x - st.x, oz = at.z - st.z, ol = Math.hypot(ox, oz) || 1; _shed(world, st.b, at.clone(), isMobile ? 1 : 2, ox / ol, oz / ol, [0.7, Math.min(2.4, st.sx * 0.7)], 6, st.sx * 0.4); }
   }
-  const made = splitChunk(S, rec.id, groups), w0 = b0 && b0.rb ? b0.rb.angvel() : null;
+  const made = splitChunk(F, rec.id, groups), w0 = b0 && b0.rb ? b0.rb.angvel() : null;
   rec.spin0 = w0 ? [w0.x, w0.y, w0.z] : null;   // (it goes on turning as it was)
   _stKill(rec, false);
-  st.revDirty = true;
   const out = groups.length > 1 ? Math.min(7, Math.sqrt(spec) * 0.4) : 0;
   for (const g of made) {
     let kick = vel;
     if (out) {
-      const c = massOf(S, g.cells), gx = c.x - st.W / 2, gz = c.z - st.D / 2;
-      const at = _stP.set(st.x + gx * st.c + gz * st.s, c.y, st.z - gx * st.s + gz * st.c).applyMatrix4(rec.M);
+      const c2 = massOf(F, g.cells), gx = c2.x - st.W / 2, gz = c2.z - st.D / 2;
+      const at = _stP.set(st.x + gx * st.c + gz * st.s, c2.y, st.z - gx * st.s + gz * st.c).applyMatrix4(rec.M);
       const ox = at.x - h.x, oy = at.y - h.y, oz = at.z - h.z, ol = Math.hypot(ox, oy, oz) || 1;
       kick = [vel[0] * 0.7 + ox / ol * out, vel[1] * 0.7 + Math.abs(oy / ol) * out * 0.4, vel[2] * 0.7 + oz / ol * out];
     }
@@ -3821,6 +4622,10 @@ function _stDrop(st, restore) {
   for (const rec of _stRecs) if (rec.st === st) _stKill(rec, false);
   for (const im of st.meshes) _stGive(im);
   st.meshes.length = 0;
+  if (st.foot) { for (const im of st.foot) _stGive(im); st.foot = null; }
+  if (st.inner) { for (const sub of st.inner.pool) { _vaoCopies.delete(sub.geo); sub.geo.dispose(); } st.inner.g.dispose(); st.inner = null; }
+  if (_scorch && st.scorch >= 0) { _scorch.im.setMatrixAt(st.scorch, _zeroMatrix); _scorch.im.instanceMatrix.needsUpdate = true; _scorch.free.push(st.scorch); }
+  st.scorch = -1;
   _doneNear(st.near);
   if (_core && st.cores.size) { for (const c of st.cores.values()) _freeCore(c.slot); _coresMoved(); }
   st.cores.clear();
@@ -3830,7 +4635,7 @@ function _stDrop(st, restore) {
   st.fade = Math.max(st.fade, 0);
   if (b._st === st) b._st = null;
   if (restore && !b.destroyed) {
-    for (const s of st.slots) { s.im.setMatrixAt(s.idx, s.m0); s.im.instanceMatrix.needsUpdate = true; }
+    for (const s of st.slots) _stHide(s, true);
     if (st.far && b._farProxy) { st.far.index.array.set(st.far.saved, st.far.start); st.far.index.needsUpdate = true; }
     b.h = st.H;
   }
@@ -3840,7 +4645,12 @@ function _stDrop(st, restore) {
 function _updateStructs(world, now) {
   const dt = _stLast == null || now < _stLast ? 0 : Math.min(0.05, now - _stLast);
   _stLast = now;
-  if (_chunkWorld && _stRecs.length && dt > 0) _chunkWorld.step(dt, (h) => _stHit(world, h, now));
+  if (_chunkWorld && _stRecs.length && dt > 0) {
+    // (the kaiju wades through what lies in the street and shoulders it aside: its legs, as a ball)
+    const kp = world.kaijuPos, on = kp && Number.isFinite(kp.x) && Number.isFinite(kp.z);
+    _chunkWorld.pusher(on ? kp.x : 0, 4.2, on ? kp.z : 0, on ? 4.2 : 0);
+    _chunkWorld.step(dt, (h) => _stHit(world, h, now));
+  }
   let coreMoved = false;
   for (let k = _stRecs.length - 1; k >= 0; k--) {
     const rec = _stRecs[k];
@@ -3858,7 +4668,7 @@ function _updateStructs(world, now) {
       if (b.y < -40 || now - rec.t0 > 90) { _stKill(rec); }
       else {
         const moving = !b.sleeping && (b.vx * b.vx + b.vy * b.vy + b.vz * b.vz > 0.05 || now - rec.t0 < 0.3);
-        if (!moving) { if (rec.restT < 0) rec.restT = now; } else rec.restT = -1;
+        if (!moving) { if (rec.restT < 0) { rec.restT = now; for (const im of rec.meshes) im.userData.carve.uCarveGlow.value = 0.2; } } else rec.restT = -1;
         // (drawn once more where it stopped, then left alone)
         if (moving || rec.wasMoving || !rec.still) { rec.M.compose(_stP.set(b.x, b.y, b.z), _stQ.set(b.q[0], b.q[1], b.q[2], b.q[3]), _stOne).multiply(rec.inv0); rec.still = false; }
         rec.wasMoving = moving;
@@ -3874,10 +4684,23 @@ function _updateStructs(world, now) {
     }
   }
   if (coreMoved) _coresMoved();
+  // (what falls trails its dust: the biggest pieces in the air, a puff each a few times a second)
+  if (now - _stTrailT > 0.16 || now < _stTrailT) {
+    _stTrailT = now;
+    let puffs = 0;
+    for (const rec of _stRecs) {
+      const b = rec.body;
+      if (!b || rec.dead || rec.mass < 5 || rec.restT >= 0 || puffs >= (isMobile ? 1 : 3) || b.vx * b.vx + b.vy * b.vy + b.vz * b.vz < 36) continue;
+      puffs++;
+      world.spawnSmoke?.(new THREE.Vector3(b.x + vrand(-1, 1) * rec.r * 0.4, Math.max(1, b.y - rec.r * 0.4), b.z + vrand(-1, 1) * rec.r * 0.4), 1.2 + rec.r * 0.22);
+    }
+  }
+  _stWaves(world, now);
   for (let k = _structs.length - 1; k >= 0; k--) {
     const st = _structs[k];
     if (st.revDirty) { st.revDirty = false; st.S.rev++; }
     _stRefresh(world, st);
+    _stSag(world, st, now, dt);
     if (st.down && !st.fell && (st.landedBig || now - st.downT > 3.2 || now < st.downT)) {
       // The fall has landed: its smoke and dust, and what stood at its feet (the game's hook)
       st.fell = true;
@@ -3885,6 +4708,10 @@ function _updateStructs(world, now) {
       world.spawnSmokeColumn?.(at.clone(), Math.max(10, st.H * 0.5));
       if (st.size >= 0.3) world.spawnDustHaze?.(at.clone(), spread * (1.2 + st.size), 7 + st.size * 2);
       world.spawnShockwave?.(at.clone(), 0xaa8866, spread * (1.3 + st.size * 0.6));
+      // (in its rubble: something of its frame, and the cars that stood at its kerb)
+      if (!st.low) _stHero(world, st, st.x + vrand(-0.3, 0.3) * st.W, st.z + vrand(-0.3, 0.3) * st.D, []);
+      _stCars(world, st);
+      if (st.size >= 0.2) _stWave(world, st.x, st.z, Math.hypot(st.W, st.D) * 0.5, Math.hypot(st.W, st.D) * 0.5 + 12 + 30 * st.size, 1.5 + st.size * 1.3, st.color);
       world.onBuildingFell?.(st.b, st.size);
     }
     if (st.fade >= 0) {
@@ -3892,19 +4719,98 @@ function _updateStructs(world, now) {
       if (u >= 1 || u < 0) { _stDrop(st, false); continue; }
       _stM.makeTranslation(0, -u * u * (st.b.h + 3), 0);
       for (const im of st.meshes) { im.matrix.copy(_stM); im.matrixWorld.copy(_stM); }
+      if (st.foot) for (const im of st.foot) { im.matrix.copy(_stM); im.matrixWorld.copy(_stM); }
       if (_core && st.cores.size) { for (const c of st.cores.values()) if (c.id === 1) _core.im.setMatrixAt(c.slot, _fM.multiplyMatrices(_stM, c.C0)); _coresMoved(); }
     }
   }
 }
+/** About to go. A building whose structure is near giving way (the cells asked for most have little left: stressOf),
+ *  or with little health, leans a few degrees toward its weak side, about the foot of that wall, and shudders as
+ *  it leans further; it groans, and dust and bits fall from the top of that side. What stands of it is drawn so; what
+ *  comes loose of it starts from where the lean has it. */
+function _stSag(world, st, now, dt) {
+  if (st.fade >= 0 || st.low || st.own) return;
+  const b = st.b, s = st.stress;
+  const want = st.down ? st.sagK : THREE.MathUtils.clamp(Math.max(s ? (s.max - 0.7) / 0.3 : 0, b.maxHp > 0 ? (0.3 - b.hp / b.maxHp) / 0.3 : 0), 0, 1);
+  if (want <= 0 && st.sagK <= 0) return;
+  // (it gives quickly and never quite comes back)
+  st.sagK += (Math.max(want, st.sagK * 0.6) - st.sagK) * Math.min(1, dt * (want > st.sagK ? 1.6 : 0.4));
+  if (!st.sagM) {
+    st.sagM = new THREE.Matrix4();
+    // (toward the cells that carry most; none stands out: toward the side it was hit from)
+    let lx = s ? s.x : 0, lz = s ? s.z : 0;
+    let ax = lx * st.c + lz * st.s, az = -lx * st.s + lz * st.c;
+    if (Math.hypot(ax, az) < 0.15 * Math.min(st.W, st.D)) { ax = -st.blowX; az = -st.blowZ; }
+    const al = Math.hypot(ax, az);
+    if (al < 1e-3) { ax = 1; az = 0; } else { ax /= al; az /= al; }
+    st.sagAx = ax; st.sagAz = az;
+    // (a lean to be seen from the street: the top of a tower moves a couple of units, a low block tips a few degrees)
+    st.sagAng = THREE.MathUtils.clamp(2.6 / st.H, 0.022, 0.09) * vrand(0.85, 1.15);
+    st.creakT = now + vrand(0.05, 0.3);
+  }
+  const ax = st.sagAx, az = st.sagAz, half = Math.abs(ax * st.c - az * st.s) * st.W / 2 + Math.abs(ax * st.s + az * st.c) * st.D / 2;
+  const px = st.x + ax * half, pz = st.z + az * half, moving = !st.down && want > st.sagK + 0.02;
+  const ang = st.sagAng * st.sagK * (1 + (moving ? Math.sin(now * 31) * 0.05 : 0));
+  _fQ.setFromAxisAngle(_fAx.set(az, 0, -ax), ang);
+  st.sagM.makeTranslation(px, -Math.min(0.3, st.H * 0.008) * st.sagK, pz).multiply(_fM2.makeRotationFromQuaternion(_fQ)).multiply(_fM2.makeTranslation(-px, 0, -pz));
+  for (const im of st.meshes) { im.matrix.copy(st.sagM); im.matrixWorld.copy(st.sagM); }
+  if (st.down || st.sagK < 0.25) return;
+  if (now >= st.creakT) {
+    st.creakT = now + vrand(1.5, 3.0);
+    world.onBuildingCritical?.(b, st.size);
+    // (dust and a piece or two off the top of the side it leans to)
+    const top = Math.max(st.sy, b.h * vrand(0.6, 0.95)), at = new THREE.Vector3(st.x + ax * half * 0.95, top, st.z + az * half * 0.95);
+    _gritAt(world, at.x, at.y, at.z, 10, half * 0.6, 3, [0.08, 0.3], st.color, 1, { x: ax, z: az });
+    world.spawnSmoke?.(at.clone(), 0.9 + st.size);
+    if (Math.random() < 0.6) _stDebris(world, st, at.clone(), isMobile ? 1 : 2, ax, az, 4, half * 0.5);
+  }
+}
+// Dust that rolls out from where a building, or a great piece of one, came down: a ring of puffs that widens over
+// a second or two, down the streets and through the gaps: where a building still stands in its way there is none.
+const _stWaveList = [];
+let _stTrailT = -1;
+function _stWave(world, x, z, r0, r1, dur, color) {
+  if (_stWaveList.length >= (isMobile ? 2 : 6)) return;
+  _stWaveList.push({ x, z, r0, r1, t0: world.time, dur, color, next: 0, k: Math.floor(vrand(0, 50)) });
+}
+function _stWaves(world, now) {
+  const grid = world.buildingGrid;
+  for (let i = _stWaveList.length - 1; i >= 0; i--) {
+    const w = _stWaveList[i], u = (now - w.t0) / w.dur;
+    if (u >= 1 || u < 0) { _stWaveList.splice(i, 1); continue; }
+    if (now < w.next) continue;
+    w.next = now + 0.085;
+    const r = w.r0 + (w.r1 - w.r0) * (1 - (1 - u) * (1 - u));
+    for (let n = 0; n < (isMobile ? 1 : 3); n++) {
+      const a = (w.k++) * 2.39996, x = w.x + Math.cos(a) * r, z = w.z + Math.sin(a) * r;
+      let blocked = !!(world.isWater && world.isWater(x, z));
+      if (!blocked && grid && typeof grid.forEachNear === 'function') grid.forEachNear(x, z, 1, (b) => { if (!blocked && !b.destroyed && b.h > 3 && Math.abs(x - b.x) < b.w / 2 && Math.abs(z - b.z) < b.d / 2) blocked = true; });
+      if (blocked) continue;
+      world.spawnDustBurst?.(new THREE.Vector3(x, 0, z), 2.2 + (1 - u) * 3.5, 2);
+      if (!n && u < 0.6) _gritAt(world, x, 0.6, z, 5, 1.5, 4, [0.08, 0.3], w.color, 0, { x: Math.cos(a), z: Math.sin(a) });
+    }
+  }
+}
 function _resetStructs() {
+  _stWaveList.length = 0; _stTrailT = -1;
+  resetHero();
+  for (const car of _stCarList.splice(0)) car.removeFromParent();
   while (_structs.length) _stDrop(_structs[0], false);
+  _stSubPools.clear();
   _stRecs.length = 0; _stChunks = 0; _stMeshes = 0; _stLast = null; _stMadeT = -1; _stDustT = -1;
+  for (const im of _stInnerSpare.splice(0)) { im.material.dispose(); im.dispose(); }
+  if (_stInnerBase) { _stInnerBase.dispose(); _stInnerBase = null; }
+  if (_stRoomTex) { _stRoomTex.dispose(); _stRoomTex = null; }
   if (_chunkWorld) { _chunkWorld.dispose(); _chunkWorld = null; }
 }
 /** For tests and the debug overlay: the structures and their pieces. */
 export function getStructStats() {
   return { structs: _structs.length, down: _structs.filter((s) => s.down).length, fading: _structs.filter((s) => s.fade >= 0).length, chunks: _stChunks, pieces: _stRecs.length,
-    resting: _stRecs.filter((r) => r.restT >= 0 && r.fade < 0).length, meshes: _stMeshes, cores: _structs.reduce((n, s) => n + s.cores.size, 0), engine: _chunkWorld ? _chunkWorld.engine : 'none', bodies: _chunkWorld ? _chunkWorld.count : 0 };
+    resting: _stRecs.filter((r) => r.restT >= 0 && r.fade < 0).length, moving: _stRecs.filter((r) => !r.dead && r.body && r.restT < 0 && r.fade < 0).length, meshes: _stMeshes, cores: _structs.reduce((n, s) => n + s.cores.size, 0), engine: _chunkWorld ? _chunkWorld.engine : 'none', bodies: _chunkWorld ? _chunkWorld.count : 0 };
+}
+/** The pieces still moving, for tests: [{ y, speed, mass, age, held }]. */
+export function getStructMoving(now = 0) {
+  return _stRecs.filter((r) => !r.dead && r.body && r.restT < 0 && r.fade < 0).map((r) => ({ y: +r.body.y.toFixed(1), speed: +Math.hypot(r.body.vx, r.body.vy, r.body.vz).toFixed(2), mass: +r.mass.toFixed(1), age: +(now - r.t0).toFixed(1), hits: r.hits, held: !!(_chunkWorld && _chunkWorld.held(r.body)) }));
 }
 /** b's structure, for tests: { nx, ny, nz, standing (0..1), levels (standing), chunks, down, failing } or null. */
 export function structOf(b) {
@@ -4002,8 +4908,19 @@ function _stageFalls(stage, scene, buildings) {
     im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = sl.im.receiveShadow;
     wrecks.push(im); stage.add(im);
   }
+  // (the insides of a building with a structure, _stInnerTake: one program, drawn once here)
+  let innerG = null, innerIm = null;
+  if (!isMobile) {
+    innerG = new THREE.BufferGeometry();
+    for (const [k, n] of [['position', 3], ['normal', 3], ['color', 3], ['uv', 2]]) innerG.setAttribute(k, new THREE.Float32BufferAttribute(new Float32Array(3 * n), n));
+    innerG.setIndex([0, 1, 2]);
+    innerIm = _stInnerTake(innerG, new THREE.InstancedBufferAttribute(new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), 16));
+    innerIm.userData.carve.uCarveMode.value = 0;
+    stage.add(innerIm);
+  }
   console.log(`[prewarm:falls] ${pieces.length} pieces, ${wrecks.length} wreck materials staged in ${(performance.now() - t0).toFixed(0)} ms`);
   return () => {
+    if (innerIm) { _stGive(innerIm); innerG.dispose(); }
     for (const im of pieces) _givePiece(im);
     for (const im of wrecks) { im.removeFromParent(); im.dispose(); }
     wreckG.dispose();
@@ -4474,12 +5391,12 @@ export function stageDestruction(stage, scene = null, buildings = null) {
     ims.push(_boxRubble.im);
   }
   const unstage = scene && buildings ? _stageFalls(stage, scene, buildings) : null;
-  const unheap = stageRubbleHeaps(stage), ungrit = stageGrit(stage), unmarks = stageGroundMarks(stage);
+  const unheap = stageRubbleHeaps(stage), ungrit = stageGrit(stage), unmarks = stageGroundMarks(stage), unhero = stageHero(stage);
   return {
     debris, cars,
     release() {
       if (unstage) unstage();
-      unheap(); ungrit(); unmarks();
+      unheap(); ungrit(); unmarks(); unhero();
       for (const d of debris) if (d.parent) d.parent.remove(d);
       // Off the stage with nothing in them: the first real piece re-adds each to the scene
       for (const im of ims) { im.count = 0; if (im.parent) im.parent.remove(im); }

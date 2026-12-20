@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.30.1** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.30.5** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -282,7 +282,7 @@ the loaded mech attack and infantry locomotion clips stay active correctly.
 
 Destruction is the reward, so it gets the most attention. Everything here is in `src/city.js` (the fall, damage, fire, wreckage) and `src/rubbleHeap.js`, and runs the same in every mode and city. What comes next, and how it compares with the games known for destruction: [docs/destruction-plan.md](docs/destruction-plan.md).
 
-**Structure.** A building of 8 u (40 m) and up has a load-bearing structure under its model,
+**Structure.** A building of 5 u (25 m) and up has a load-bearing structure under its model,
 and breaks and falls by it (`src/structure.js`, the structure section of `src/city.js`,
 `src/chunkPhysics.js`). The first blow gives it a coarse grid of structural cells, about
 3 u a side (a few bays, three or four storeys; up to 8 x 30 x 8 on desktop, 5 x 14 x 5 on
@@ -314,17 +314,82 @@ building is whole, 2.6 times over.
   beside it (struck where the piece hit, and from then on with a structure of its own), and
   on itself (it loses the layer that hit and breaks into smaller pieces). What stood in the
   street under it is crushed.
+- **Two grids.** The structure is solved on cells of about 15 m; what is seen and what flies is
+  three times as fine each way, about 5 m (`st.F`: the same helpers work on both). A blow
+  chips the cells it weakens, a few metres at a time, before it crushes a whole bay; what it
+  knocks out, and what a piece breaks into when it lands, are lumps of the fine cells; and a
+  piece breaks up in layers, a great one into a few large, each of those into smaller, down
+  to crumbs that go to rubble.
+- **What it is built of.** A steel frame (a tower of 15 u and up) holds together: large pieces;
+  a piece that comes loose beside standing structure may hang there by what has not torn,
+  swing, and drop a second or two later (a pin in the rigid-body world, let go on a timer or a
+  hard knock); the top of a tower that comes loose in one is two or three lengths pinned end to
+  end, so it folds as it goes over and breaks its back on what it lands across; and the glass
+  goes all round a blow, with its crash. Masonry and low concrete crumble: every blow takes
+  nearly twice as much of a piece, it breaks into more and smaller ones, with half as much
+  dust again, and nothing hangs (`_ST_MAT`).
 - **How it is drawn.** No new models. The building leaves the shared instanced meshes and is
   drawn as copies of its own meshes that look each fragment's cell up in a small mask texture
   (the tear shader's mode 4): what stands is one draw per mesh, every loose piece another
   with its body's transform, so the piece in the street is exactly the piece missing from the
-  wall. Breaks jog by blocks and char toward the broken face; behind every break the bare
-  floors and columns show (the instanced insides).
-- **Budgets.** 26 buildings with a structure, 80 loose pieces and 150 draws at once on
-  desktop (4 / 10 / 16 on phones). A ruin that must make room sinks away; a damaged building
-  far off is made whole again. Past the budgets, and for low buildings, bridges, festival
-  kit, buildings seen only as their far model, wrestling's torn buildings and online play,
-  the fall below is used unchanged.
+  wall. Breaks jog by bays and storeys, in two sizes of block, and char toward the broken face.
+  A piece draws only its own part of the model: every mesh's triangles are sorted once into the
+  cells they pass through, and a piece gets an index of the triangles of its cells, on the
+  building's own vertices (`_stSubset`; its rooms likewise). Drawn whole, eighty pieces of a
+  tower with its rooms were five million triangles a frame.
+- **What is inside.** A shell in the street is an empty box, so every building with a structure
+  has its insides too (`_stInnerGeometry`, desktop): a floor of rooms at every storey of every
+  cell, a lit ceiling under the floor above, two walls crossing in each cell, and furniture as
+  far as the building's 40,000 triangles go. The ground floor is a lobby (marble, a reception
+  desk, planters), the core lifts and stairs, the top a plant room; a framed tower is open
+  offices (desks with screens and keyboards, chairs, partitions), meeting rooms, lunch rooms
+  with their vending machines and private offices, and now and then a whole storey of hotel
+  rooms, servers, a gym or a cafe; a low block is flats, with a cafe on its first floor. Twelve
+  kinds of room, each a painted plan, a painted wall and a few pieces of furniture
+  (`_ST_ROOMS`, `_stRoomAtlas`: one 1024 x 160 texture made in code). It is one mesh a building with one small painted texture, drawn through the
+  same mask as the shell: a hole in a wall shows the rooms in section, lit from within, and
+  a piece that lands on its side lies there as the stack of floors it is. (Phones keep the
+  boxes of bare floors behind a break.)
+- **A blow knocks pieces out.** What a real blow crushes does not all go to dust: its two
+  largest lumps leave the wall as rigid pieces, thrown out from the building and up,
+  turning, and land in the street as what they are, a corner or a bay of three floors. With
+  them fly broken masonry in the building's stone, shards of floor slab and lengths of steel.
+  The kaiju shoulders aside what lies in its way.
+- **What it was made of.** Among the rubble where parts of a building were crushed lie pieces of
+  its frame (`src/heroDebris.js`: made in code, a couple of seeded variants each, instanced on
+  the rubble heaps' material): tangles of bent and wrung I-beams, slabs of floor with their
+  reinforcing bars torn out, a flight of stairs with the next broken off it (where the core
+  went), a rooftop water tank on its side (where the roof went), columns snapped with their
+  cages splayed. A framed tower leaves mostly steel, a low block mostly slabs. The cars that
+  stood at its kerb are there too, crushed flat and askew, half under what fell.
+- **What is left.** Where little of the ground floor stands, the foot of the building's own
+  walls is left, broken off ragged a storey or two up along its real plan, with its ground
+  slab. Rubble stays where parts of the building were crushed against the street, so a tower
+  that went over lies along the street it fell on. The dust and the burn on the ground are
+  the shape of the lot, and the mound under it all is turned with the lot.
+- **About to go.** A building whose structure is near giving way (its hardest-pressed cells have
+  little left), or with under a third of its health, leans a few degrees toward its weak side
+  about the foot of that wall, shudders as it leans further, groans, and sheds dust and bits
+  from the top of that side (`_stSag`). What comes loose of it starts from where the lean has it.
+- **The fall as a show.** What falls trails smoke; where a building or a great piece of one
+  lands, dust rolls out in a widening ring down the streets and through the gaps, not through
+  the buildings still standing in its way (`_stWave`); pieces that land in the river, the lake
+  or the bay go in with a splash and sink. A tower or landmark the player fells still holds its
+  beat of slow motion as it starts to go.
+- **Low buildings, bridges, landmarks.** Under 6 u a building has no structure worth solving: a
+  blow that fells it kicks it apart, all of it, in a handful of pieces thrown the way the blow
+  went, and the foot of its walls is left on the lot. Under 5 u that is for blows only: a foot
+  coming down on a house, or a blast that razes it outright, still crushes it flat where it
+  stands (by the hundred, at no draws). Bridges break up too, their decks into the water;
+  landmarks built as their own meshes (the great wheels) come apart as their own pieces.
+  Neither has rooms in it, nor has anything else that is not roofed over: the model's
+  triangles are laid over a plan of points, and only cells with building all through and model
+  above them are furnished, so a stadium's field, a courtyard and a lattice stay empty.
+- **Budgets.** 26 buildings with a structure, 120 loose pieces and 400 draws at once on
+  desktop (4 / 10 / 16 on phones), three new structures a frame. A ruin that must make room
+  sinks away; a damaged building far off is made whole again. Past the budgets, and for
+  festival kit, buildings seen only as their far model, wrestling's torn buildings and online
+  play, the fall below is used unchanged.
 
 **Buildings fall.** A destroyed building does not vanish in a fireball: it comes
 down. Its own model is drawn as two to five storey-bands (the tear shader's
@@ -748,6 +813,7 @@ src/
   city.js                 # Buildings, collapse / fall / squash / damage / fire / wreckage, traffic, civilians
   structure.js            # A building's load-bearing structure: cells, load paths, what is crushed, what comes loose
   chunkPhysics.js         # The rigid-body world its loose pieces fall in (Rapier, with a simple fallback)
+  heroDebris.js           # What lies in the rubble: twisted steel, rebar slabs, stairs, water tanks, columns (made in code)
   rubbleHeap.js           # The rubble mound every fallen building leaves
   controls.js             # Key / mouse / pad bindings per action: defaults, swap-on-conflict, per-profile save
   settings.js, settingsUI.js

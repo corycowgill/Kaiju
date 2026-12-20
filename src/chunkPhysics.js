@@ -33,6 +33,11 @@ export function loadChunkPhysics() {
 export function chunkPhysicsReady() { return !!RAPIER; }
 
 const _STEP = 1 / 60;
+// Who meets whom (Rapier's interaction groups: membership << 16 | filter): the street and plain buildings, what
+// stands of a building with a structure, the pieces. A piece knocked out of a wall is made inside the wall it came
+// out of: for its first moments it does not meet standing structure, or it would wedge in its own socket.
+const _G_PLAIN = 1, _G_STRUCT = 2, _G_BODY = 4, _G_ALL = 0xffff;
+const _groups = (member, filter) => ((member << 16) | filter) >>> 0;
 
 /** A world. opts.simple: never the engine (tests of the fallback). */
 export function createChunkWorld(opts = {}) {
@@ -53,6 +58,15 @@ function _rapierWorld() {
   const bodies = new Set();
   let pusher = null, acc = 0;
   const _hits = new Map();
+  const joints = new Set();   // { j, t }: a pin that lets go after t more seconds
+  // (a point of the world in a body's own space)
+  const local = (rb, x, y, z) => {
+    const t = rb.translation(), q = rb.rotation(), px = x - t.x, py = y - t.y, pz = z - t.z;
+    // (turned back by the body's turn: v' = q* v q)
+    const ix = -q.x, iy = -q.y, iz = -q.z, iw = q.w;
+    const tx = 2 * (iy * pz - iz * py), ty = 2 * (iz * px - ix * pz), tz = 2 * (ix * py - iy * px);
+    return { x: px + iw * tx + (iy * tz - iz * ty), y: py + iw * ty + (iz * tx - ix * tz), z: pz + iw * tz + (ix * ty - iy * tx) };
+  };
 
   const api = {
     engine: 'rapier',
@@ -66,7 +80,8 @@ function _rapierWorld() {
       const body = world.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(frame.x, frame.y || 0, frame.z).setRotation({ x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }));
       const colliders = [];
       boxes.forEach((b, k) => {
-        const c = world.createCollider(R.ColliderDesc.cuboid(b[3], b[4], b[5]).setTranslation(b[0], b[1], b[2]).setFriction(0.9).setRestitution(0), body);
+        const c = world.createCollider(R.ColliderDesc.cuboid(b[3], b[4], b[5]).setTranslation(b[0], b[1], b[2]).setFriction(0.9).setRestitution(0)
+          .setCollisionGroups(_groups(tag && tag.st ? _G_STRUCT : _G_PLAIN, _G_ALL)), body);
         owner.set(c.handle, { key, tag, box: k, b });
         colliders.push(c);
       });
@@ -82,15 +97,16 @@ function _rapierWorld() {
     hasStatic(key) { return statics.has(key); },
     /** A body of boxes [cx, cy, cz, hx, hy, hz] (its own space, about its origin) at (x, y, z), turned by q.
      *  density: mass per unit of volume. */
-    addBody({ x, y, z, q = null, boxes, density = 1, vel = null, spin = null, tag = null }) {
+    addBody({ x, y, z, q = null, boxes, density = 1, vel = null, spin = null, tag = null, ghost = 0 }) {
       const desc = R.RigidBodyDesc.dynamic().setTranslation(x, y, z).setLinearDamping(0.03).setAngularDamping(0.25).setCanSleep(true);
       if (q) desc.setRotation({ x: q[0], y: q[1], z: q[2], w: q[3] });
       if (vel) desc.setLinvel(vel[0], vel[1], vel[2]);
       if (spin) desc.setAngvel({ x: spin[0], y: spin[1], z: spin[2] });
       const rb = world.createRigidBody(desc);
-      const body = { rb, tag, x, y, z, q: q ? q.slice() : [0, 0, 0, 1], vx: 0, vy: 0, vz: 0, pvx: 0, pvy: 0, pvz: 0, mass: 0, sleeping: false, colliders: [], still: 0 };
+      const body = { rb, tag, x, y, z, q: q ? q.slice() : [0, 0, 0, 1], vx: 0, vy: 0, vz: 0, pvx: 0, pvy: 0, pvz: 0, mass: 0, sleeping: false, colliders: [], still: 0, ghost };
+      const grp = _groups(_G_BODY, ghost > 0 ? _G_ALL & ~_G_STRUCT : _G_ALL);
       for (const b of boxes) {
-        const c = world.createCollider(R.ColliderDesc.cuboid(b[3], b[4], b[5]).setTranslation(b[0], b[1], b[2]).setDensity(density).setFriction(0.85).setRestitution(0.02), rb);
+        const c = world.createCollider(R.ColliderDesc.cuboid(b[3], b[4], b[5]).setTranslation(b[0], b[1], b[2]).setDensity(density).setFriction(0.85).setRestitution(0.02).setCollisionGroups(grp), rb);
         owner.set(c.handle, { body });
         body.colliders.push(c);
       }
@@ -104,10 +120,31 @@ function _rapierWorld() {
     removeBody(body) {
       if (!bodies.delete(body)) return;
       for (const c of body.colliders) owner.delete(c.handle);
+      // (its pins go with it: the engine takes a body's joints away with the body)
+      for (const rec of body.joints || []) { rec.j = null; joints.delete(rec); }
       world.removeRigidBody(body.rb);
       body.rb = null;
     },
     setVelocity(body, vx, vy, vz) { if (body.rb) { body.rb.setLinvel({ x: vx, y: vy, z: vz }, true); body.vx = vx; body.vy = vy; body.vz = vz; } },
+    /** The body hangs from the point (x, y, z) of the world, free to swing about it, for `seconds`: a piece of a
+     *  steel frame held by what has not yet torn. */
+    hang(body, x, y, z, seconds) {
+      if (!body.rb) return;
+      const rec = { j: world.createImpulseJoint(R.JointData.spherical({ x, y, z }, local(body.rb, x, y, z)), ground, body.rb, true), t: seconds };
+      joints.add(rec); (body.joints || (body.joints = [])).push(rec);
+    },
+    /** Two bodies pinned to each other at (x, y, z) for `seconds`: they turn about it but do not part. */
+    link(a, b, x, y, z, seconds) {
+      if (!a.rb || !b.rb) return;
+      const rec = { j: world.createImpulseJoint(R.JointData.spherical(local(a.rb, x, y, z), local(b.rb, x, y, z)), a.rb, b.rb, true), t: seconds };
+      joints.add(rec); (a.joints || (a.joints = [])).push(rec); (b.joints || (b.joints = [])).push(rec);
+    },
+    /** Whatever holds the body lets go. */
+    release(body) {
+      for (const rec of body.joints || []) { if (rec.j) { world.removeImpulseJoint(rec.j, true); rec.j = null; } joints.delete(rec); }
+      if (body.joints) body.joints.length = 0;
+    },
+    held(body) { return !!(body.joints && body.joints.some((r) => r.j)); },
     wake(body) { if (body.rb) body.rb.wakeUp(); },
     /** Something that shoves the pieces about without being moved by them (the kaiju): a ball at (x, y, z). */
     pusher(x, y, z, r) {
@@ -117,9 +154,12 @@ function _rapierWorld() {
         const rb = world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(x, y, z));
         const c = world.createCollider(R.ColliderDesc.ball(r).setFriction(0.6), rb);
         owner.set(c.handle, { tag: 'pusher' });
-        pusher = { rb, c, r };
+        pusher = { rb, c, r, x, y, z };
       }
-      pusher.rb.setNextKinematicTranslation({ x, y, z });
+      // (a step: it shoves what is in its way. A jump, a respawn: it is simply there, and shoves nothing across the map)
+      if ((x - pusher.x) ** 2 + (z - pusher.z) ** 2 > 36) pusher.rb.setTranslation({ x, y, z }, true);
+      else pusher.rb.setNextKinematicTranslation({ x, y, z });
+      pusher.x = x; pusher.y = y; pusher.z = z;
     },
     /** Step by dt (game time). onHit({ body, tag, other, energy, speed, x, y, z, box }): a body hit something hard:
      *  tag / box: the static it hit (tag 'ground': the street), other: the body it hit; energy: what the blow took out
@@ -128,8 +168,14 @@ function _rapierWorld() {
       acc = Math.min(acc + dt, _STEP * 5);
       while (acc >= _STEP - 1e-9) {
         acc -= _STEP;
-        for (const b of bodies) { const v = b.rb.linvel(); b.pvx = v.x; b.pvy = v.y; b.pvz = v.z; }
+        for (const b of bodies) {
+          const v = b.rb.linvel(); b.pvx = v.x; b.pvy = v.y; b.pvz = v.z;
+          if (b.ghost > 0 && (b.ghost -= _STEP) <= 0) for (const c of b.colliders) c.setCollisionGroups(_groups(_G_BODY, _G_ALL));
+        }
+        for (const rec of joints) if ((rec.t -= _STEP) <= 0) { if (rec.j) world.removeImpulseJoint(rec.j, true); rec.j = null; joints.delete(rec); }
         world.step(queue);
+        // (nothing leaves at more than this, whatever squeezed it out: a piece made inside something else is pushed clear, not shot)
+        for (const b of bodies) { const v = b.rb.linvel(), s2 = v.x * v.x + v.y * v.y + v.z * v.z; if (s2 > 4900) { const k = 70 / Math.sqrt(s2); b.rb.setLinvel({ x: v.x * k, y: v.y * k, z: v.z * k }, true); } }
         _hits.clear();
         queue.drainContactForceEvents((e) => {
           const a = owner.get(e.collider1()), c = owner.get(e.collider2());
@@ -162,10 +208,16 @@ function _rapierWorld() {
         b.x = t.x; b.y = t.y; b.z = t.z; b.q[0] = r.x; b.q[1] = r.y; b.q[2] = r.z; b.q[3] = r.w;
         b.vx = v.x; b.vy = v.y; b.vz = v.z;
         b.sleeping = b.rb.isSleeping();
+        // (a piece in a heap is kept awake by its neighbours' last shivers, and they by it: one that has barely moved for
+        // a second is put to sleep. Anything that really hits it wakes it.)
+        if (!b.sleeping) {
+          const w = b.rb.angvel();
+          if (v.x * v.x + v.y * v.y + v.z * v.z < 0.5 && w.x * w.x + w.y * w.y + w.z * w.z < 0.5 && !(b.joints && b.joints.some((r) => r.j))) { if ((b.still += dt) > 1) { b.rb.sleep(); b.sleeping = true; b.still = 0; } } else b.still = 0;
+        }
       }
     },
     dispose() {
-      bodies.clear(); statics.clear(); owner.clear();
+      bodies.clear(); statics.clear(); owner.clear(); joints.clear();
       queue.free(); world.free();
     },
   };
@@ -179,8 +231,8 @@ function _simpleWorld() {
   const api = {
     engine: 'simple',
     get count() { return bodies.size; },
-    addStatic() {}, removeStatic() {}, hasStatic() { return false; }, pusher() {}, wake() {},
-    addBody({ x, y, z, q = null, boxes, density = 1, vel = null, spin = null, tag = null }) {
+    addStatic() {}, removeStatic() {}, hasStatic() { return false; }, pusher() {}, wake() {}, hang() {}, link() {}, release() {}, held() { return false; },
+    addBody({ x, y, z, q = null, boxes, density = 1, vel = null, spin = null, tag = null, ghost = 0 }) {
       let lo = Infinity, vol = 0, ext = 0;
       for (const b of boxes) { lo = Math.min(lo, b[1] - b[4]); vol += 8 * b[3] * b[4] * b[5]; ext = Math.max(ext, Math.abs(b[0]) + b[3], Math.abs(b[2]) + b[5]); }
       const body = { rb: null, tag, x, y, z, q: q ? q.slice() : [0, 0, 0, 1], vx: vel ? vel[0] : 0, vy: vel ? vel[1] : 0, vz: vel ? vel[2] : 0, pvx: 0, pvy: 0, pvz: 0,

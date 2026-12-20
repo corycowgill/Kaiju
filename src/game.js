@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.30.1', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.30.5', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -5294,6 +5294,15 @@ world.onChunkLanded = (b, x, z, size) => {
   _chunkThudT = world.time;
   if (size >= 0.05) audio.collapseLayer('land', Math.min(1, 0.25 + size), _fallVol(b) * 0.7);
 };
+// ...or in the water (a bridge's deck, a tower on the river): its splash
+// A tower's glass has gone round a blow: its crash, a few a second at most
+let _glassT = -1;
+world.onGlassBreak = (b, size) => {
+  if (world.time - _glassT < 0.18 && world.time >= _glassT) return;
+  _glassT = world.time;
+  audio.glassBreak(_fallVol(b) * (0.45 + 0.4 * size));
+};
+world.onChunkSplash = (x, z, r) => { waterImpact(world, x, z, Math.max(0.6, Math.min(3, r * 0.45)), 'debris'); };
 world.onBuildingFell = (b, size) => { if (size >= 0.2) audio.collapseLayer('land', size, _fallVol(b)); _fallCrush(b, size); };
 // A fallen building lands on what stood at its feet: the ground units, cars and people in its
 // footprint and in the spill of its rubble are crushed, to the credit of whoever felled it.

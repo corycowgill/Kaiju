@@ -90,7 +90,12 @@ const FRAG_MAIN = `
 	if ( uCarveMode > 3.5 ) {
 		// a piece of a building's structure: the cells of the grid that carry its id. The break between two cells jogs by
 		// blocks (the same on both sides of it: both pieces look the same cell up), and the wall chars toward it
-		vec3 cq = vCarveW + ( vec3( carveH( vCarveW.yz * 0.9 + 3.0 ), carveH( vCarveW.xz * 0.8 ), carveH( vCarveW.xy * 0.9 + 9.0 ) ) - 0.5 ) * vec3( 1.3, 1.1, 1.3 );
+		// (two sizes of block: bays and groups of storeys, then single storeys and mullions; a floor breaks along its own line,
+		// so the jog up and down goes by whole storeys)
+		// (as much as the cells are big: a third of a cell at most, or a fine grid's pieces would dissolve into each other)
+		float cj = clamp( 0.36 / max( uCarveG2.x, uCarveG2.z ), 0.3, 1.0 );
+		vec3 cq = vCarveW + cj * ( ( vec3( carveH( vCarveW.yz * 0.42 + 3.0 ), carveH( vCarveW.xz * 0.5 ), carveH( vCarveW.xy * 0.42 + 9.0 ) ) - 0.5 ) * vec3( 1.9, 1.5, 1.9 )
+			+ ( vec3( carveH( vCarveW.yz * 1.7 + 11.0 ), carveH( vCarveW.xz * 1.9 + 5.0 ), carveH( vCarveW.xy * 1.7 + 2.0 ) ) - 0.5 ) * vec3( 0.7, 0.5, 0.7 ) );
 		vec3 cr = cq - uCarveG0.xyz;
 		vec3 cdim = vec3( uCarveG1.z, uCarveG2.w, uCarveG1.w );
 		vec3 cg = vec3( uCarveG1.x * cr.x - uCarveG1.y * cr.z, cr.y, uCarveG1.y * cr.x + uCarveG1.x * cr.z ) * uCarveG2.xyz + vec3( cdim.x * 0.5, 0.0, cdim.z * 0.5 );
@@ -109,8 +114,11 @@ const FRAG_MAIN = `
 		if ( mod( floor( cbits / 16.0 ), 2.0 ) >= 1.0 ) ce = min( ce, cf.z * cs.z );
 		if ( mod( floor( cbits / 32.0 ), 2.0 ) >= 1.0 ) ce = min( ce, ( 1.0 - cf.z ) * cs.z );
 		ce += ( carveH( vCarveW.xz * 1.7 + vCarveW.y * 1.3 ) - 0.5 ) * 0.9;
-		carveShade = ( 0.3 + 0.7 * smoothstep( 0.0, 1.5, ce ) ) * ( 1.0 - 0.12 * cm.g );
-		if ( ! gl_FrontFacing ) carveShade *= 0.3;
+		carveShade = ( 0.42 + 0.58 * smoothstep( 0.0, 0.3 + 0.8 * cj, ce ) ) * ( 1.0 - 0.08 * cm.g );
+		// (a shell's wall seen from inside is the dark of the building; the rooms themselves, city.js, are drawn from both sides as they are)
+		#ifndef KAIJU_CARVE_ROOMS
+		if ( ! gl_FrontFacing ) carveShade *= 0.34;
+		#endif
 		carveEmber = uCarveGlow * smoothstep( 0.45, 0.0, ce ) * step( 0.9, carveH( vCarveW.xz * 2.3 + vCarveW.y * 3.1 ) );
 	} else if ( uCarveMode > 2.5 ) {
 		// wreckage that lies in the street (city.js): soot in blocks of three sizes, most of the colour gone out of it, an ember here and there

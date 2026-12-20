@@ -93,14 +93,31 @@ overturning; no three.js, runs in node: `tools/structure_test.mjs`), `src/chunkP
 `src/city.js` (the grid fitted to each model, the mask drawing, the pieces, what they do to
 what they land on). The README's Destruction section describes the behaviour.
 
+Since v1.30.2 the rubble is the building: rooms inside every structural building (lobby,
+offices, meeting and lunch rooms, flats, lift core), rougher breaks, pieces knocked out of
+the wall by every real blow, the foot of the walls left standing along the real plan, and
+dust, burn, rubble and mound that follow the lot and where the building actually fell.
+
+Since v1.30.3: a building near failure sags and groans; falls trail smoke and roll dust down
+the streets; pieces splash into water; buildings from 5 u have structures, lower ones are
+kicked apart by a blow, bridges and own-mesh landmarks break up too.
+
+Since v1.30.4: hero debris in the rubble (`src/heroDebris.js`), crushed cars at the kerb, and
+twelve kinds of room at twice the texture detail.
+
+Since v1.30.5: a fine grid (about 5 m) for chips, pieces and layered break-up over the
+structural one; pieces that draw only their part of the model; steel that hangs and folds,
+masonry that crumbles, glass that goes round a blow (`_ST_MAT`).
+
 Still to do:
+- **Metre-scale fracture and real deformation.** The fine grid is 5 m, and nothing bends: steel
+  hangs from a pin and folds at a pin. Glass is particles: the models' windows are painted on.
 - **Online.** Structures are off in online play (each client would solve its own). The
   solver is deterministic; what is missing is the host sending each damaged building's cell
   mask and the clients drawing from it.
 - **Wreckage merge.** Pieces at rest stay as live draws until the budget needs them, then
   sink. Baking them into one mesh per building, as the old fall does (`_bakeWreck`), would
   let more lie about.
-- **Landmarks built as their own meshes, bridges, lattice towers** keep the old fall.
 - **The kaiju and the pieces.** Pieces land on the kaiju's enemies but pass through the
   kaiju; a body for it in the rigid-body world would let it shoulder wreckage aside.
 - **Real-device pass** (3.4): draws and frame time of a district coming down on a phone and

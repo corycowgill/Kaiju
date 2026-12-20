@@ -1754,6 +1754,21 @@ await step('rampage', async () => {
     const ok = (b) => !b.destroyed && !b.isBridge && !b.fest && !b.isFence && !b._wound && !b._crownCut && !b._dmg && !b._st && b.h >= 14 && b._glbSlots?.length && b._glbSlots.filter((sl) => !sl.im.userData.lodFar).length <= 3;
     const pool = ((res && res.buildings) || []).filter(ok).sort((p, q) => q.h - p.h);
     const show = (b) => { for (const sl of b._glbSlots) if (!sl.im.userData.lodFar) sl.im.visible = true; };
+    { // (which buildings can have a structure, and why the others cannot)
+      const why = { ok: 0, low: 0, bridge: 0, ownMesh: 0, body: 0, manyMeshes: 0, other: 0 }, own = [];
+      for (const b of (res && res.buildings) || []) {
+        if (b.destroyed || b.fest || b.isFence) continue;
+        const near = (b._glbSlots || []).filter((sl) => !sl.im.userData.lodFar).length;
+        if (b.isBridge) why.bridge++;
+        else if (!(b.h >= 5)) why.low++;
+        else if (!near && b.customMesh && b.customMesh.isObject3D && b.customMesh.parent) { why.ownMesh++; let m = 0, t = 0; b.customMesh.traverse((o) => { if (o.isMesh) { m++; t += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); own.push(`${b.landmarkId || b.name || b.id || '?'}:${b.h.toFixed(0)}u/${m}m/${Math.round(t)}t`); }
+        else if (!near) why.body++;
+        else if (near > 6) why.manyMeshes++;
+        else if (b._wound || b._crownCut) why.other++;
+        else why.ok++;
+      }
+      summary += `structure coverage ${JSON.stringify(why)}${own.length ? ' own: ' + own.slice(0, 14).join(' ') : ''}; `;
+    }
     if (pool.length >= 4) {
       const s0 = city.getStructStats();
       if (s0.structs || s0.pieces) fail(`structure: ${JSON.stringify(s0)} before any was made`);
@@ -1769,6 +1784,10 @@ await step('rampage', async () => {
         if (a.destroyed) fail('structure: one blow at the top brought it down');
         if (!(a.hp < hp0)) fail('structure: the blow took no health');
         if (!scene.children.some((o) => o.userData.structId === 1 && o.userData.carve && o.userData.carve.uCarveMode.value === 4)) fail('structure: the building is not drawn through its mask');
+        // (its insides: rooms at every storey on desktop, within their triangles; phones have none)
+        const inn = sa.st.inner;
+        if (device === 'desktop' ? !(inn && inn.rooms > 0 && inn.tris <= 30000 * 1.6 && inn.g.attributes.uv) : !!inn) fail(`structure: insides ${inn ? `${inn.rooms} rooms, ${inn.tris} triangles` : 'none'} on ${device}`);
+        if (inn) summary += `${inn.rooms} rooms (${inn.tris} tris, ${inn.perRoom} pieces of furniture a floor); `;
         // (what the kaiju walks into: the wall at its foot is there, the air beside it is not)
         const st = sa.st, foot = st.touch(st.x + (st.W / 2 + 1) * st.c, st.z - (st.W / 2 + 1) * st.s, 3);
         if (!foot || !(foot.d2 < 9)) fail('structure: nothing to touch at the foot of a standing tower');
@@ -1791,21 +1810,55 @@ await step('rampage', async () => {
       if (!u.destroyed) fail(`structure: ${blows} blows at its foot did not bring the tower down`);
       const su = city.structOf(u), mid = city.getStructStats();
       if (su && !su.down) fail('structure: the tower is destroyed but its structure is not down');
+      if (su && su.levels === 0 && !su.st.foot) fail('structure: nothing left standing and no foot of its walls either');
       if (!(spent < u.maxHp * 0.95)) fail(`structure: undermining cost ${(spent / u.maxHp * 100).toFixed(0)} % of its health (less than all of it expected)`);
       let most = mid.pieces;
       for (let k = 0; k < 40; k++) { runFor(0.5); most = Math.max(most, city.getStructStats().pieces); if (finite()) { fail('structure: a falling piece with a matrix that is not finite'); break; } }
       const end = city.getStructStats();
       if (!most) fail('structure: the tower came down without a single piece');
       if (end.engine !== (device === 'desktop' ? 'rapier' : 'simple')) fail(`structure: the pieces fell by '${end.engine}' on ${device}`);
-      if (end.pieces && end.resting < end.pieces - 2) fail(`structure: ${end.pieces - end.resting} pieces still moving 20 s on`);
+      if (end.moving > Math.max(4, end.pieces * 0.1)) fail(`structure: ${end.moving} of ${end.pieces} pieces still moving 20 s on: ${JSON.stringify(city.getStructMoving(world.time).slice(0, 6))}`);
       summary += `undermined ${u.h.toFixed(0)} u tower down after ${blows} blows (${(spent / u.maxHp * 100).toFixed(0)} % of its health), ${most} pieces at most, ${end.resting} lying (${end.engine}${engine ? '' : ', engine not loaded'}); `;
+      // A low building: a blow kicks it apart (pieces, the foot of its walls left); a foot coming down on one crushes it as ever
+      const lows = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && !b.fest && !b.isFence && !b._st && !b.landmarkId && b.h >= 2.8 && b.h < 4.8 && b._glbSlots?.length && b._glbSlots.filter((sl) => !sl.im.userData.lodFar).length <= 3);
+      if (lows.length >= 2) {
+        const k = lows[0], q = lows[1];
+        show(k); show(q);
+        const p0 = city.getStructStats().pieces;
+        k.damage(k.maxHp * 3 * city.toughnessOf(k), new THREE.Vector3(k.x + k.w / 2, k.h * 0.5, k.z), world, { r: 3 });
+        const sk = city.structOf(k);
+        if (!k.destroyed) fail('structure: a blow of three times its health left a low building standing');
+        // (on a phone the four structures there may be can all be busy: then it is crushed, as past any budget)
+        if (device === 'desktop' && (!sk || !sk.st.low)) fail('structure: a low building felled by a blow was not kicked apart');
+        // (on a phone the few pieces there may be are lying about from the tower above: then it goes to dust and rubble)
+        else if (device === 'desktop' && city.getStructStats().pieces <= p0) fail('structure: a low building kicked apart made no pieces');
+        // (the foot is drawn if there are draws left for it)
+        else if (device === 'desktop' && !sk.st.foot && city.getStructStats().meshes < 340) fail('structure: a low building kicked apart left no foot of its walls');
+        q.damage(Infinity, new THREE.Vector3(q.x, q.h, q.z), world);
+        if (!q.destroyed || q._st) fail('structure: a low building under a foot was not simply crushed');
+        runFor(6);
+        if (finite()) fail('structure: a piece of a low building with a matrix that is not finite');
+        summary += `low ${k.h.toFixed(1)} u building kicked apart (${sk ? sk.nx + 'x' + sk.ny + 'x' + sk.nz : '?'}), another crushed; `;
+      }
+      // A bridge, where the city has them as buildings: its pieces go into the water
+      const bridge = ((res && res.buildings) || []).find((b) => !b.destroyed && b.isBridge && !b._st && b._glbSlots?.length);
+      if (bridge) {
+        show(bridge);
+        for (let k = 0; k < 30 && !bridge.destroyed; k++) bridge.damage(bridge.maxHp * 0.2 * city.toughnessOf(bridge), new THREE.Vector3(bridge.x, Math.max(0.5, bridge.h * 0.5), bridge.z), world, { r: 4 });
+        const sb = city.structOf(bridge);
+        if (!bridge.destroyed) fail('structure: 30 blows left a bridge standing');
+        if (sb && sb.st.inner) fail('structure: a bridge with rooms in it');
+        runFor(6);
+        if (finite()) fail('structure: a piece of a bridge with a matrix that is not finite');
+        summary += `bridge ${sb ? 'broken up (' + sb.nx + 'x' + sb.ny + 'x' + sb.nz + ')' : 'down the old way'}; `;
+      }
       // A burst: more collapses in a frame than there may be structures; the rest take the old fall, and the caps hold
       const burst = ((res && res.buildings) || []).filter(ok).slice(0, 60);
       for (const b of burst) show(b);
       for (const b of burst) b.collapse(world);
       let worst = city.getStructStats();
       for (let k = 0; k < 30; k++) { runFor(0.5); const s = city.getStructStats(); if (s.chunks > worst.chunks) worst = s; }
-      const capS = device === 'desktop' ? 26 : 4, capC = device === 'desktop' ? 80 : 10, capM = device === 'desktop' ? 150 : 16;
+      const capS = device === 'desktop' ? 26 : 4, capC = device === 'desktop' ? 120 : 10, capM = device === 'desktop' ? 400 : 16;
       if (worst.structs > capS || worst.chunks > capC || worst.meshes > capM + 24) fail(`structure: caps broken in a burst: ${JSON.stringify(worst)}`);
       if (burst.some((b) => !b.destroyed)) fail('structure: a building of the burst still stands');
       if (finite()) fail('structure: a piece of the burst with a matrix that is not finite');

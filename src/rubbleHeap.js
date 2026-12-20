@@ -114,7 +114,9 @@ function _pose(i, g) {
 /** A heap on a fallen building's lot. (x, z): its middle; w, d: its footprint; h: how tall it
  *  stood; color: its stone (a THREE.Color or 0xRRGGBB, or null: concrete). It rises from
  *  nothing at `now` over `dur` s (0: at once). Returns its slot. */
-export function addRubbleHeap(scene, x, z, w, d, h, color, now = 0, dur = 0) {
+/** rot: the lot's turn (three's rotation.y: w and d are then its own sides); low: a share of the usual height
+ *  (a building that came down as pieces lies on its heap: the heap is the bed, not the show). */
+export function addRubbleHeap(scene, x, z, w, d, h, color, now = 0, dur = 0, rot = 0, low = 1) {
   if (!scene) return -1;
   _ensure(scene);
   const i = _next;
@@ -127,8 +129,8 @@ export function addRubbleHeap(scene, x, z, w, d, h, color, now = 0, dur = 0) {
     x: x + _rand(-0.04, 0.04) * fw, z: z + _rand(-0.04, 0.04) * fd,
     // (a quarter-turned mound swaps its axes, to keep the lot's shape; a little over the lot's edges)
     sx: (quarter ? fd : fw) * _rand(1.0, 1.15), sz: (quarter ? fw : fd) * _rand(1.0, 1.15),
-    sy: THREE.MathUtils.clamp(h * 0.07, 1.1, 7.5) * _rand(0.85, 1.15),
-    ry: (quarter ? Math.PI / 2 : 0) + (Math.random() < 0.5 ? 0 : Math.PI), t0: now, dur, grow: 0,
+    sy: THREE.MathUtils.clamp(h * 0.07, 1.1, 7.5) * _rand(0.85, 1.15) * low,
+    ry: rot + (quarter ? Math.PI / 2 : 0) + (Math.random() < 0.5 ? 0 : Math.PI), t0: now, dur, grow: 0,
   };
   // Concrete grey, toward the building's own stone, a little lighter or darker
   if (color != null) _stone.set(color); else _stone.setRGB(0.62, 0.6, 0.57);

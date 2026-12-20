@@ -1077,6 +1077,8 @@ class Audio {
     this._combatFallback('atomic_blast', .70, 550, .76);
   }
 
+  // A curtain wall's glass going where a blow landed (city.js, a building with a structure)
+  glassBreak(vol = 1) { this._play('glass', Math.max(0.05, Math.min(1, vol)), 0.9 + Math.random() * 0.35); }
   // Building destroyed: concrete collapse, sometimes with a glass shatter on top
   collapse() {
     if (this._play('collapse')) {

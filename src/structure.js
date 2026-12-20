@@ -412,6 +412,19 @@ export function detach(S, cells) {
   return { id, cells: mine };
 }
 
+/** Cells a blow has just crushed (strike's result) go on as a loose chunk instead of to dust: the piece the blow
+ *  knocked out of the wall. Returns { id, cells } or null (no id left: they stay crushed). */
+export function reclaim(S, cells) {
+  const mine = cells.filter((i) => S.solid[i] && S.id[i] === 0);
+  if (!mine.length) return null;
+  const id = allocId(S);
+  if (!id) return null;
+  for (const i of mine) S.id[i] = id;
+  S.chunks.set(id, mine);
+  S.rev++;
+  return { id, cells: mine };
+}
+
 export function allocId(S) {
   if (S.freeIds.length) return S.freeIds.pop();
   if (S.nextId < 2 + STRUCT_TUNE.maxIds) return S.nextId++;
@@ -517,6 +530,22 @@ export function massOf(S, cells) {
   }
   const n = cells.length || 1;
   return { n: cells.length, x: x / n * sx, y: y / n * sy, z: z / n * sz, min: [x0 * sx, y0 * sy, z0 * sz], max: [x1 * sx, y1 * sy, z1 * sz] };
+}
+
+/** How near the structure is to giving way, as of the last settle(): { max: the most any standing cell is asked for
+ *  against what it has (1: it fails), x, z: where the cells asked for most are, from the middle of the plan (the
+ *  grid's units) }. What sags a building toward its weak side before it goes. */
+export function stressOf(S) {
+  const { nx, nz, N } = S;
+  let max = 0;
+  for (let i = 0; i < N; i++) if (S.d[i] === 0 && S.id[i] === 1 && S.ratio[i] > max) max = S.ratio[i];
+  let x = 0, z = 0, w = 0;
+  if (max > 0) for (let i = 0; i < N; i++) {
+    if (S.d[i] !== 0 || S.id[i] !== 1 || S.ratio[i] < max * 0.7) continue;
+    const r = S.ratio[i];
+    x += r * ((i % nx) + 0.5 - nx / 2) * S.sx; z += r * ((((i / nx) | 0) % nz) + 0.5 - nz / 2) * S.sz; w += r;
+  }
+  return { max, x: w ? x / w : 0, z: w ? z / w : 0 };
 }
 
 /** How much of the structure still stands, 0..1. */
