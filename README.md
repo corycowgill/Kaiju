@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.30.5** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.30.6** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -290,7 +290,7 @@ phones), fitted to the model itself: its outline is sliced level by level, so se
 podiums and round plans are in the grid, and a spire or cornice rides the cell nearest it. A
 framed tower (15 u and up) has a core 2.4 times as strong as its perimeter; lower buildings
 are masonry, with shorter spans. Every cell is sized for the load it carries when the
-building is whole, 2.6 times over.
+building is whole, 2.7 times over.
 
 - **A blow lands where it lands.** Melee, stomps, beams, charges, thrown wrecks and the
   kaiju's own body report the point and reach of the blow; three quarters of its damage goes

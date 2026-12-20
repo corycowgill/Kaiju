@@ -24,11 +24,11 @@
 // Cell index: ix + nx * (iz + nz * iy)  (a level is a row of the mask texture, city.js).
 
 export const STRUCT_TUNE = {
-  safety: 2.6,                            // an intact level carries its load this many times over
+  safety: 2.7,                            // an intact level carries its load this many times over
   tip: 0.85,                              // it goes over once the centre of mass above is this far out toward the edge of what carries it
   span: { frame: 2, masonry: 1 },         // cells a floor reaches sideways past its last support
   core: 2.4,                              // a core cell's strength against a perimeter cell's
-  weak: 0.3,                              // share of its capacity a cell keeps at no health
+  weak: 0.33,                              // share of its capacity a cell keeps at no health
   failing: 0.3,                           // capacity left once the building as a whole has given up (fail)
   bite: 0.75,                             // share of a blow that goes into the nearest cells until they are gone (the rest weakens all in reach)
   crushK: 0.2,                            // energy to crush a cell: this * its capacity * g * its height

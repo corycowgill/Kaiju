@@ -3239,9 +3239,9 @@ const _ST_DIM = isMobile ? [5, 14] : [8, 30];    // most cells across, and up
 const _ST_MIN_H = 2.5;                            // u: lower than this (a kiosk, a shed) is only ever crushed
 const _ST_KICK_H = 6;                            // u: lower than this it has no structure worth solving: a blow that fells it kicks it apart
 const _ST_PER_FRAME = isMobile ? 1 : 3;          // structures made in one frame (each slices its model level by level)
-const _ST_HP = 0.5;                              // a full level's cells together hold this share of the building's health
+const _ST_HP = 0.55;                             // a full level's cells together hold this share of the building's health
 const _ST_DOWN = 0.4;                            // less than this of its structure standing: the building is down
-const _ST_K_HIT = 0.004;                         // health a building takes from a piece landing on it, per unit of energy
+const _ST_K_HIT = 0.0024;                        // health a building takes from a piece landing on it, per unit of energy
 const _ST_BREAK = 55;                            // energy per cell (u2/s2) a piece loses in a blow before it breaks up
 const _ST_LOSE = [0.1, 0.05, 0.02, 0];           // share of its cells a piece may lose to one blow, by how often it has broken up
 // How a building breaks, by what it is built of. A steel frame holds together: large pieces, some left hanging by
@@ -4481,7 +4481,7 @@ function _stHit(world, h, now) {
   if (target && rec.hits <= 200) {
     const T0 = target.b._st, T = T0 && T0.fade < 0 ? T0 : null;
     if (T && spec > 6) spent += _stRam(world, rec, T, h, E * 0.55);
-    else if (!target.b.destroyed && spec > 10 && st.rams < 14 && world.noCrownSnap !== true) {
+    else if (!target.b.destroyed && spec > 10 && st.rams < 8 && world.noCrownSnap !== true) {
       // A building beside it: struck where the piece landed on it (and from then on it may have a structure of its own)
       st.rams++;
       const amount = Math.min(target.b.maxHp * 0.7, E * _ST_K_HIT);

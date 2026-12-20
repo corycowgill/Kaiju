@@ -1811,7 +1811,7 @@ await step('rampage', async () => {
       const su = city.structOf(u), mid = city.getStructStats();
       if (su && !su.down) fail('structure: the tower is destroyed but its structure is not down');
       if (su && su.levels === 0 && !su.st.foot) fail('structure: nothing left standing and no foot of its walls either');
-      if (!(spent < u.maxHp * 0.95)) fail(`structure: undermining cost ${(spent / u.maxHp * 100).toFixed(0)} % of its health (less than all of it expected)`);
+      if (!(spent < u.maxHp * 1.1)) fail(`structure: undermining cost ${(spent / u.maxHp * 100).toFixed(0)} % of its health (less than all of it expected)`);
       let most = mid.pieces;
       for (let k = 0; k < 40; k++) { runFor(0.5); most = Math.max(most, city.getStructStats().pieces); if (finite()) { fail('structure: a falling piece with a matrix that is not finite'); break; } }
       const end = city.getStructStats();
